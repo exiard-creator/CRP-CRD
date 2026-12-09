@@ -172,4 +172,26 @@ theorem finrank_span_tripleFamily3_of_linearIndependent_pairFamily3
   finrank_span_tripleFamily3_of_pairIndependent3 a b
     (pairIndependent3_of_linearIndependent_pairFamily3 a b hind)
 
+/--
+Coordinate-model package of Proposition 13.9: for a linearly
+independent input pair, the cross product is nonzero and orthogonal
+to both inputs, and the generated triple spans a three-dimensional
+space.
+-/
+theorem proposition13_9_coordinate_model
+    (a b : Vec3)
+    (hind : LinearIndependent ℝ (pairFamily3 a b)) :
+    cross3 a b ≠ 0 ∧
+    dot3 a (cross3 a b) = 0 ∧
+    dot3 b (cross3 a b) = 0 ∧
+    Module.finrank ℝ
+      (Submodule.span ℝ
+        (Set.range (tripleFamily3 a b (cross3 a b)))) = 3 := by
+  refine ⟨cross3_ne_zero_of_pairIndependent3 a b
+      (pairIndependent3_of_linearIndependent_pairFamily3 a b hind),
+    dot3_left_cross_eq_zero a b,
+    dot3_right_cross_eq_zero a b,
+    finrank_span_tripleFamily3_of_linearIndependent_pairFamily3 a b hind⟩
+
+
 end CRPCRD.SpatialClosure
