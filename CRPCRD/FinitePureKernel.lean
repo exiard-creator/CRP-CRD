@@ -49,10 +49,10 @@ theorem pureKernelOperator_mem_span (ψ f : Fin n → ℝ) :
   unfold pureKernelOperator
   have hψ : ψ ∈ Submodule.span ℝ ({ψ} : Set (Fin n → ℝ)) :=
     Submodule.subset_span (by simp)
-  simpa [smul_eq_mul] using
-    (Submodule.smul_mem
-      (Submodule.span ℝ ({ψ} : Set (Fin n → ℝ)))
-      (∑ j, ψ j * f j) hψ)
+  have hm := Submodule.smul_mem
+    (Submodule.span ℝ ({ψ} : Set (Fin n → ℝ)))
+    (∑ j, ψ j * f j) hψ
+  simpa [pureKernelOperator, mul_comm] using hm
 
 /-- Every output of the finite pure-kernel operator lies in span{ψ}. -/
 theorem pureKernelOperator_range_in_span (ψ : Fin n → ℝ) :
