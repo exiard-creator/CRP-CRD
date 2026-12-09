@@ -65,6 +65,37 @@ theorem pureKernelQuadratic_nonneg (ψ f : Fin n → ℝ) :
 def pureKernelOperator (ψ f : Fin n → ℝ) : Fin n → ℝ :=
   fun i => ψ i * (∑ j, ψ j * f j)
 
+/-!
+The following identity connects the quadratic form to the action of
+the finite kernel operator. It is a finite real statement; it makes
+no claim about complex-valued or continuum operators.
+-/
+
+/-- Quadratic pairing of f with the finite kernel-operator output. -/
+def pureKernelOperatorQuadratic (ψ f : Fin n → ℝ) : ℝ :=
+  ∑ i, f i * pureKernelOperator ψ f i
+
+/-- The operator quadratic pairing equals the factorized square form. -/
+theorem pureKernelOperatorQuadratic_eq (ψ f : Fin n → ℝ) :
+    pureKernelOperatorQuadratic ψ f = pureKernelQuadratic ψ f := by
+  unfold pureKernelOperatorQuadratic pureKernelOperator
+    pureKernelQuadratic
+  calc
+    (∑ i, f i * (ψ i * (∑ j, ψ j * f j))) =
+        ∑ i, (ψ i * f i) * (∑ j, ψ j * f j) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          ring
+    _ = (∑ i, ψ i * f i) * (∑ j, ψ j * f j) := by
+          rw [← Finset.sum_mul]
+    _ = (∑ i, ψ i * f i) ^ 2 := by ring
+
+/-- The finite real kernel operator has a nonnegative quadratic pairing. -/
+theorem pureKernelOperatorQuadratic_nonneg (ψ f : Fin n → ℝ) :
+    0 ≤ pureKernelOperatorQuadratic ψ f := by
+  rw [pureKernelOperatorQuadratic_eq]
+  exact pureKernelQuadratic_nonneg ψ f
+
 /-- The operator output lies in the one-dimensional span of ψ. -/
 theorem pureKernelOperator_mem_span (ψ f : Fin n → ℝ) :
     pureKernelOperator ψ f ∈
