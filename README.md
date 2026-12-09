@@ -73,6 +73,12 @@ The degree calculation alone does not classify all natural return maps.
 It does not disprove the existence of a 7D vector cross product with
 additional exceptional algebraic structure.
 
+## Source audit
+
+See [SOURCE_AUDIT.md](SOURCE_AUDIT.md) for a proposition-by-proposition
+comparison with the two papers, including known gaps and the complex
+kernel convention issue in Proposition 4.2.
+
 ## Not yet formalized
 
 The coordinate nonzero-minor condition in Proposition 13.9 has not yet
