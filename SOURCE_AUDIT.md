@@ -41,9 +41,12 @@ Current Lean status:
 - LinearIndependence.lean now proves the two-vector coefficient criterion
   from the coordinate minor and the three-vector coefficient criterion
   for (A, B, A × B).
-- These explicit coefficient predicates have not yet been connected to
-  Mathlib's LinearIndependent predicate.
-- The full Submodule.span finrank conclusion is still not yet proved.
+- The coefficient criterion is now connected to Mathlib's
+  `LinearIndependent` for the indexed family `(A, B, A × B)`.
+- `finrank_span_tripleFamily3_of_nonzero_coordinate_minor` proves that
+  the span of this indexed family has dimension three.
+- The bridge from the paper's abstract pairwise linear-independence
+  hypothesis to the explicit coordinate-minor condition remains open.
 
 Proposition 13.10 also states vanishing of the wedge product and of
 the Hodge return. The current file proves only the corresponding
