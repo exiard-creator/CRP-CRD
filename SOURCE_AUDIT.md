@@ -38,6 +38,11 @@ Current Lean status:
 - ThirdDirection.lean now proves that the generated cross product is
   outside the explicit set of linear combinations of A and B, using
   the paper's orthogonality argument.
+- LinearIndependence.lean now proves the two-vector coefficient criterion
+  from the coordinate minor and the three-vector coefficient criterion
+  for (A, B, A × B).
+- These explicit coefficient predicates have not yet been connected to
+  Mathlib's LinearIndependent predicate.
 - The full Submodule.span finrank conclusion is still not yet proved.
 
 Proposition 13.10 also states vanishing of the wedge product and of
