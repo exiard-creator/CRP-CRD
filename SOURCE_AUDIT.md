@@ -38,8 +38,10 @@ Current Lean status:
 - NondegenerateGeneration.lean proves that nonvanishing of the
   coordinate cross product is equivalent to at least one nonzero
   2x2 coordinate minor.
-- The bridge from abstract linear independence to that minor condition
-  is not yet proved.
+- AbstractIndependence.lean now proves the bridge from the project's
+  coefficient-based pair-independence predicate to a nonzero coordinate
+  minor. It then derives nonvanishing of A × B, Mathlib linear
+  independence of (A, B, A × B), and finrank = 3 under that predicate.
 - ThirdDirection.lean proves that, under the same nonzero-minor
   condition, the generated cross product is outside the explicit
   set of linear combinations of A and B.
@@ -50,8 +52,10 @@ Current Lean status:
   indexed family and the corresponding finrank = 3 theorem, both
   under the coordinate-minor hypothesis. These source-level proofs
   remain uncompiled and unverified.
-- The abstract-linear-independence-to-coordinate-minor bridge remains
-  open.
+- The remaining interface issue is to connect the coefficient-based
+  PairIndependent3 predicate to Mathlib's indexed LinearIndependent
+  hypothesis in a separately stated theorem. The new bridge proof and
+  its downstream results have not been compiler-checked.
 
 Proposition 13.10 also states vanishing of the wedge product and of
 the Hodge return. The current file proves only the corresponding
@@ -133,6 +137,7 @@ non-injectivity (Proposition 5.1), and global closure (Proposition
 ## Verification
 
 All current Lean source files are committed to GitHub, but no Lean/Lake
-build has been run in the current work environment. No compilation
-success is claimed. Any later compile errors must be fixed before a
-module is treated as verified.
+build has been run in the current work environment. In particular,
+AbstractIndependence.lean is a source-level proof attempt and is not
+yet compiler-verified. No compilation success is claimed. Any later
+compile errors must be fixed before a module is treated as verified.
