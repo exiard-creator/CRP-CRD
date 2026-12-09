@@ -1,0 +1,118 @@
+# Source-to-formalization audit
+
+This audit compares the current Lean files with the two source papers.
+It is intentionally conservative: a file is not described as proving a
+paper proposition unless its hypotheses and conclusion have actually
+been represented.
+
+## Three-Dimensional Closure paper
+
+### Theorem 13.7 — degree matching
+
+Source: Section 13, equations (148) and Theorem 13.7 (PDF pp. 34–35).
+
+The paper assumes an oriented inner-product space and defines
+R_n(α, β) = ⋆(α ∧ β). Since the inputs have degree 1 and the
+output degree is n - 2, matching degrees gives n = 3.
+
+Current Lean status: SpatialClosure.lean proves the natural-number
+degree equation only. It does not construct exterior powers, a metric,
+orientation, or the Hodge star. This is a faithful formalization of the
+arithmetic core, not the full geometric theorem.
+
+### Propositions 13.9–13.10 — cross-product generation
+
+Source: Section 13, Propositions 13.9 and 13.10 (PDF pp. 35–36).
+
+Proposition 13.9 assumes abstract linear independence of A and B,
+then concludes C = A × B is nonzero, orthogonal to both, and that
+span{A,B,C} has dimension 3.
+
+Current Lean status:
+- CrossProduct.lean proves the two orthogonality identities.
+- NondegenerateGeneration.lean proves nonzero cross product from
+  an explicit nonzero coordinate minor.
+- The bridge from abstract linear independence to that minor condition
+  is not yet proved.
+- The full span-dimension conclusion is not yet proved.
+
+Proposition 13.10 also states vanishing of the wedge product and of
+the Hodge return. The current file proves only the corresponding
+coordinate cross-product vanishing for zero inputs or a scalar-multiple
+pair. It does not formalize wedge or Hodge operations.
+
+### Theorem 13.11 — repeated cross products
+
+Source: Section 13, equations (152)–(154) (PDF p. 36).
+
+The two vector triple-product identities in CrossProduct.lean
+match the displayed equations, and the span-membership theorems follow
+from those identities. This is the most complete correspondence among
+the current geometric modules.
+
+### Definition 20.1 / Proposition 20.2 — minimal primitive structures
+
+Source: Section 20 (PDF p. 43).
+
+The paper's argument depends on primitive-free naturality from
+Definition 13.3 and the classification theorem (Theorem 13.4), as well
+as the Hodge-degree observation. The current Minimality.lean
+proves only the degree observation. It does not formalize the
+equivariant-map classification and must not be cited as a formal proof
+of Proposition 20.2.
+
+### Theorem 24.1 — main conditional package
+
+Source: Section 24 (PDF pp. 58–59).
+
+The theorem has eight assumptions and nine conclusions, including
+pair balance, complex structure, gauge covariance, continuity,
+three-dimensional closure, and nodal winding. The current repository
+does not formalize this theorem as a whole.
+
+## Omnidirectional Relational Dynamics paper
+
+### Proposition 4.2 — pure relation kernel
+
+Source: Section 4.1, equations (30)–(34) (PDF pp. 9–10).
+
+There is a source-level convention issue that must be resolved before
+formalizing the complex statement as printed:
+
+- Equation (32) prints Γ_Ψ(Ω,Ω') = Ψ(Ω) Ψ(Ω').
+- The same text says the kernel is unchanged by one common global
+  phase. The printed product acquires a factor e^(2 i θ) under
+  Ψ ↦ e^(iθ) Ψ, so it is not invariant as written.
+- Equation (33) is printed without an explicit conjugation in either
+  factor, while the proof identifies it with
+  |∫ Ψ(Ω) f(Ω) dμ(Ω)|². That identity does not follow from the
+  printed expression for arbitrary complex-valued Ψ and f without a
+  conjugation or a different convention.
+
+The current FinitePureKernel.lean therefore proves only a finite
+real-valued specialization. It does not resolve or conceal this
+complex-convention issue, and it does not formalize the continuum
+integral-operator theorem.
+
+### Proposition 4.4 — cocycle condition
+
+Source: Section 4.2, equations (37)–(38) (PDF p. 10).
+
+The proposition concerns transition functions of local bundle
+representatives. The current Cocycle.lean proves only a scalar
+consequence from three representative equations when the local value
+is nonzero. It does not formalize the bundle transition-function
+axioms or the global gluing statement.
+
+### Remaining omnidirectional results
+
+Finite sampling positivity (Proposition 4.3), single-readout
+non-injectivity (Proposition 5.1), and global closure (Proposition
+12.2) are not yet formalized.
+
+## Verification
+
+All current Lean source files are committed to GitHub, but no Lean/Lake
+build has been run in the current work environment. No compilation
+success is claimed. Any later compile errors must be fixed before a
+module is treated as verified.
