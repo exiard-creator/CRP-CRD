@@ -1,5 +1,10 @@
 # Source-to-formalization audit
 
+## Source paper identifiers
+
+1. **Complementary Relational Dynamics and Three-Dimensional Closure: From the CRP to Pair Exchange, Phase Flux, and Same-Type Hodge Return** — DOI: [10.5281/zenodo.22313447](https://doi.org/10.5281/zenodo.22313447).
+2. **Omnidirectional Complementary Relational Dynamics: Sphere-Indexed Kernels, Gauge Transport, Memory, and Two-Turn Return** — DOI: [10.5281/zenodo.23114723](https://doi.org/10.5281/zenodo.23114723).
+
 This audit compares the current Lean files with the two source papers.
 It is intentionally conservative: a file is not described as proving a
 paper proposition unless its hypotheses and conclusion have actually
