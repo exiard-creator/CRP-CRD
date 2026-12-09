@@ -36,6 +36,20 @@ coordinate nondegeneracy condition. Its equivalence to abstract
 `finrank (span {A,B,C}) = 3`, are not yet formalized. The file does
 not claim those missing steps.
 
+### `CRPCRD/FinitePureKernel.lean` — finite real specialization of Proposition 4.2
+
+For a finite real-valued state, formalizes:
+- nonnegativity of the factorized pure-kernel quadratic form;
+- the fact that the associated finite operator maps every input into
+  the span of the state vector (rank-at-most-one range property).
+
+**Source-convention limitation:** the paper writes the complex kernel as
+`Psi(Ω) Psi(Ω')`, but its positivity proof uses an absolute-square
+identity. A complex version generally needs a conjugate in one factor.
+Rather than silently changing the paper's formula, this module proves
+only the finite real-valued specialization. The continuum and complex
+Hilbert-space statement remains open for formalization.
+
 ### `CRPCRD/Minimality.lean` — Definition 20.1 / Proposition 20.2
 
 Formalizes the degree consequence of the minimal Hodge-only return rule:
@@ -49,6 +63,10 @@ additional exceptional algebraic structure. The paper distinguishes
 that broader construction from its minimal class.
 
 ## Not yet formalized
+
+The coordinate nonzero-minor condition in Proposition 13.9 has not yet
+been connected formally to abstract pairwise linear independence, and
+the full three-vector span dimension conclusion remains open.
 
 The papers contain many further results. In particular, the current
 repository does not yet formalize the full main conditional theorem
