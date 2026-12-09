@@ -118,10 +118,13 @@ formalizing the complex statement as printed:
 The current FinitePureKernel.lean therefore proves only partial finite
 real-valued algebra: it proves nonnegativity of a square-form scalar
 pairing and that the defined finite operator has range in span{Ψ}.
-It does not yet prove that the square-form expression equals the
-double sum built from the separately defined kernel. It does not
-resolve or conceal the complex-convention issue, and it does not
-formalize the continuum integral-operator theorem.
+It now proves that the finite real square-form expression equals the
+explicit double sum built from the separately defined kernel. This
+establishes the finite real factorized-kernel identity and its
+nonnegativity without assuming the conclusion. It does not resolve
+the complex-convention issue, and it does not formalize the continuum
+integral-operator theorem. The newly added double-sum identity still
+requires confirmation by the user's next local build.
 
 ### Proposition 4.4 — cocycle condition
 
@@ -141,8 +144,15 @@ non-injectivity (Proposition 5.1), and global closure (Proposition
 
 ## Verification
 
-All current Lean source files are committed to GitHub, but no Lean/Lake
-build has been run in the current work environment. In particular,
-AbstractIndependence.lean is a source-level proof attempt and is not
-yet compiler-verified. No compilation success is claimed. Any later
-compile errors must be fixed before a module is treated as verified.
+The user ran `lake build` locally with the repository's pinned
+Lean 4.19.0 and Mathlib v4.19.0 toolchain. The complete build reported
+`Build completed successfully`, including AbstractIndependence.lean.
+The warnings reported there concern unreachable tactics and redundant
+`ring` calls; they were not build errors.
+
+That successful build verifies the repository state before the
+subsequent addition of `pureKernelQuadratic_eq_explicit`. The new
+finite double-sum identity has been committed but is pending the
+user's next local build. No claim is made that the full source papers,
+their continuum results, or their global geometric conclusions have
+been formalized.
