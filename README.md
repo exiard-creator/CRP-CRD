@@ -50,32 +50,37 @@ Rather than silently changing the paper's formula, this module proves
 only the finite real-valued specialization. The continuum and complex
 Hilbert-space statement remains open for formalization.
 
-### `CRPCRD/Cocycle.lean` — pointwise core of Proposition 4.4
+### `CRPCRD/Cocycle.lean` — scalar consequence related to Proposition 4.4
 
-For three nonzero-compatible local representatives over the complex
-numbers, proves that consistency around a triple overlap forces
-`g_ab * g_bc * g_ca = 1`.
+Proves that if a local scalar value is nonzero and three representative
+equations hold at that value, then the three transition scalars have
+product one.
 
-This is the scalar algebraic identity only; it does not construct a
-line bundle, an open cover, or continuous transition functions.
+This is weaker than Proposition 4.4 itself: it does not formalize
+transition functions as bundle data or construct a line bundle/open cover.
 
-### `CRPCRD/Minimality.lean` — Definition 20.1 / Proposition 20.2
+### `CRPCRD/Minimality.lean` — Hodge-degree consequence used in Proposition 20.2
 
-Formalizes the degree consequence of the minimal Hodge-only return rule:
+Formalizes only the elementary degree consequence of the Hodge-only return rule:
 - same one-form output type requires `n - 2 = 1`;
 - for dimensions at least 2, this forces `n = 3`;
 - in dimension 7, the Hodge dual of a 2-form has degree 5, not 1.
 
-This is a conditional exclusion within the minimal Hodge-only rule.
+This is not a formalization of Definition 20.1 or the full proof of
+Proposition 20.2. In particular, the primitive-free naturality
+classification in Theorems 13.1 and 13.4 remains unformalized.
+The degree calculation alone does not classify all natural return maps.
 It does not disprove the existence of a 7D vector cross product with
-additional exceptional algebraic structure. The paper distinguishes
-that broader construction from its minimal class.
+additional exceptional algebraic structure.
 
 ## Not yet formalized
 
 The coordinate nonzero-minor condition in Proposition 13.9 has not yet
 been connected formally to abstract pairwise linear independence, and
 the full three-vector span dimension conclusion remains open.
+The representation-theoretic naturality classification of Theorems
+13.1 and 13.4, required for the full Proposition 20.2 argument, is
+also not formalized.
 
 The papers contain many further results. In particular, the current
 repository does not yet formalize the full main conditional theorem
