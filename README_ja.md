@@ -1,6 +1,6 @@
-# CRP-CRO Lean
+# CRP-CRD Lean
 
-Complementary Relational Principle（CRP）および Complementary Relational Oynamics（CRD）に関する論文中の数学的命題を、Lean 4で形式化するプロジェクトです。
+Complementary Relational Principle（CRP）および Complementary Relational Dynamics（CRD）に関する論文中の数学的命題を、Lean 4で形式化するプロジェクトです。
 
 ## 参照論文
 
@@ -10,7 +10,7 @@ Complementary Relational Principle（CRP）および Complementary Relational Oy
    CRP/CRDの枠組みを定式化し、対の交換、複素構造、量子論と整合する時間発展、測定、および三次元Hodge閉包との条件付きの数学的関係を扱う。空間次元に関する結論は、明示された幾何学的条件と自然性の仮定に基づく条件付きの結果であり、物理空間の存在や次元を無条件に導くものではない。
 
 2. **Yoshida, “Omnidirectional Complementary Relational Dynamics: Sphere-Indexed Kernels, Gauge Transport, Memory, and Two-Turn Return” (2026年9月21日)**  
-   DOI：提供されたPDFには記載なし。
+   DOI: [10.5281/zenodo.23114723](https://doi.org/10.5281/zenodo.23114723)
 
    方向で添字付けされた状態と関係カーネルを導入し、ゲージ輸送、ホロノミー、角度方向の縮約、時間メモリ、多視点再構成、カーネル・接続の連成力学、およびSU(2)による二回転帰還を扱う。
 
@@ -22,15 +22,15 @@ Complementary Relational Principle（CRP）および Complementary Relational Oy
 - `CRPCRD/CrossProduct.lean` — `Fin 3 → ℝ` 上の座標外積、両入力との直交性、2つのベクトル三重積恒等式（式153・154）、および反復外積が元の2ベクトルの張る空間に属すること。
 - `CRPCRD/NondegenerateGeneration.lean` — 座標外積が非ゼロであることと、少なくとも1つの2×2座標小行列式が非ゼロであることの同値性。直交性、および入力がゼロまたはスカラー倍の関係にある場合の外積の消失。
 - `CRPCRD/ThirdDirection.lean` — 非ゼロ小行列式の条件のもとで、生成された外積が入力2ベクトルの線形結合では表せないこと。命題13.9の証明にある直交性を用いた議論に対応する。
-- `CRPCRD/LinearIndependence.lean` — 非ゼロ座標小行列式から入力2ベクトルの係数独立性を導き、さらに `(A, B, A × B)` が3係数による独立性条件を満たすことを証明する。
+- `CRPCRD/LinearIndependence.lean` — 非ゼロ座標小行列式から入力2ベクトルの係数独立性を導き、さらに `(A, B, A × B)` が3係数による独立性条件を満たすことを証明するコードを含む。
 
-係数による独立性条件をMathlibの `LinearIndependent` に接続し、
-`(A, B, A × B)` を添字付き族として扱う定理を追加した。
-`finrank_span_tripleFamily3_of_nonzero_coordinate_minor` により、
-この族の張る部分空間の次元が3であることも形式化した。
-残る課題は、論文の仮定である「AとBが抽象的に線形独立」から、
-現在の座標計算で用いている「非ゼロの座標小行列式が存在する」
-という条件への橋渡しである。
+Mathlibの `LinearIndependent` に接続する定理と、
+対応する `finrank = 3` の定理も、非ゼロ座標小行列式を仮定して
+ソースコードに記述している。ただし、これらの証明はまだ
+Leanコンパイラによる検証を受けていない。残る数学的課題は、
+論文の仮定である「AとBが線形独立」から、現在の座標計算で
+用いている「非ゼロの座標小行列式が存在する」という条件を
+導くことである。添字付き族による表現を採用している。
 
 ### その他の結果
 
