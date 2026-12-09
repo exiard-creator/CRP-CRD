@@ -48,7 +48,6 @@ def pureKernelOperator (ψ f : Fin n → ℝ) : Fin n → ℝ :=
 theorem pureKernelOperator_mem_span (ψ f : Fin n → ℝ) :
     pureKernelOperator ψ f ∈
       Submodule.span ℝ ({ψ} : Set (Fin n → ℝ)) := by
-  unfold pureKernelOperator
   have hψ : ψ ∈ Submodule.span ℝ ({ψ} : Set (Fin n → ℝ)) :=
     Submodule.subset_span (by simp)
   have hm := Submodule.smul_mem
