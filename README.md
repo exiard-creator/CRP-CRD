@@ -50,6 +50,15 @@ Rather than silently changing the paper's formula, this module proves
 only the finite real-valued specialization. The continuum and complex
 Hilbert-space statement remains open for formalization.
 
+### `CRPCRD/Cocycle.lean` — pointwise core of Proposition 4.4
+
+For three nonzero-compatible local representatives over the complex
+numbers, proves that consistency around a triple overlap forces
+`g_ab * g_bc * g_ca = 1`.
+
+This is the scalar algebraic identity only; it does not construct a
+line bundle, an open cover, or continuous transition functions.
+
 ### `CRPCRD/Minimality.lean` — Definition 20.1 / Proposition 20.2
 
 Formalizes the degree consequence of the minimal Hodge-only return rule:
