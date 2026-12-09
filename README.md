@@ -39,9 +39,13 @@ not claim those missing steps.
 ### `CRPCRD/FinitePureKernel.lean` — finite real specialization of Proposition 4.2
 
 For a finite real-valued state, formalizes:
-- nonnegativity of the factorized pure-kernel quadratic form;
-- the fact that the associated finite operator maps every input into
-  the span of the state vector (rank-at-most-one range property).
+- nonnegativity of a square-form scalar pairing;
+- the fact that the explicitly defined finite operator maps every
+  input into the span of the state vector.
+
+The identification of the square-form expression with the double sum
+formed from the separately defined kernel is not yet proved. Thus the
+positivity part is not yet a complete formalization of Proposition 4.2.
 
 **Source-convention limitation:** the paper writes the complex kernel as
 `Psi(Ω) Psi(Ω')`, but its positivity proof uses an absolute-square
