@@ -2,10 +2,16 @@ import Mathlib
 import CRPCRD.SpatialClosure
 
 /-!
-# Minimal primitive-structure condition and the 7D boundary
+# Hodge degree obstruction in the 7D case
 
-This file formalizes the degree/type consequence of Definition 20.1
-and Proposition 20.2 in "CRP/CRD Three-Dimensional Closure".
+This file formalizes only the elementary Hodge-degree consequence
+used in Theorem 13.7 and Proposition 20.2 of
+"CRP/CRD Three-Dimensional Closure".
+
+It does NOT formalize Definition 13.3, the equivariant-map
+classification in Theorems 13.1 and 13.4, or the full proof of
+Proposition 20.2. Those require a separate representation-theoretic
+formalization.
 
 Scope:
 * A two-one-form input is first combined by the wedge product (degree 2).
@@ -52,11 +58,11 @@ theorem seven_dimensions_no_minimal_same_type_return :
   norm_num
 
 /--
-Conditional form of Proposition 20.2:
-if the return rule is restricted to the Hodge-only degree rule and
-the output must be a one-form, then the dimension is 3.
+The elementary degree implication used in Proposition 20.2:
+if the Hodge return has one-form degree, then the dimension is 3.
+This does not establish the primitive-free naturality classification.
 -/
-theorem proposition_20_2_conditional
+theorem minimal_hodge_degree_condition_forces_three
     (n : ℕ) (hn : 2 ≤ n)
     (hminimal : HasSameOneFormTypeReturn n) :
     n = 3 :=
