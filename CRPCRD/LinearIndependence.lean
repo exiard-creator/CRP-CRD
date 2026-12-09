@@ -131,4 +131,43 @@ theorem tripleIndependent3_cross3
   have hpair := pairIndependent3_of_nonzero_coordinate_minor a b hminor x y hab
   exact ⟨hpair.1, hpair.2, hz⟩
 
+
+/-- The ordered family consisting of the two inputs and their cross product. -/
+def tripleFamily3 (a b c : Vec3) : Fin 3 → Vec3 := ![a, b, c]
+
+/--
+The indexed family (A, B, A × B) is linearly independent in the
+Mathlib sense, assuming a nonzero coordinate minor for A and B.
+-/
+theorem linearIndependent_tripleFamily3_of_nonzero_coordinate_minor
+    (a b : Vec3) (hminor : HasNonzeroCoordinateMinor a b) :
+    LinearIndependent ℝ (tripleFamily3 a b (cross3 a b)) := by
+  rw [Fintype.linearIndependent_iff]
+  intro g hsum i
+  have hvec :
+      smul3 (g 0) a + smul3 (g 1) b +
+        smul3 (g 2) (cross3 a b) = 0 := by
+    simpa [tripleFamily3, Fin.sum_univ_succ, smul3] using hsum
+  have hcoeff :=
+    tripleIndependent3_cross3 a b hminor (g 0) (g 1) (g 2) hvec
+  fin_cases i
+  · exact hcoeff.1
+  · exact hcoeff.2.1
+  · exact hcoeff.2.2
+
+/--
+The span of the indexed family (A, B, A × B) has dimension three.
+This is the finite-dimensional span conclusion corresponding to
+Proposition 13.9, under the explicit coordinate-minor hypothesis.
+-/
+theorem finrank_span_tripleFamily3_of_nonzero_coordinate_minor
+    (a b : Vec3) (hminor : HasNonzeroCoordinateMinor a b) :
+    Module.finrank ℝ
+      (Submodule.span ℝ
+        (Set.range (tripleFamily3 a b (cross3 a b)))) = 3 := by
+  have hlin :=
+    linearIndependent_tripleFamily3_of_nonzero_coordinate_minor a b hminor
+  simpa [tripleFamily3] using
+    (finrank_span_eq_card hlin)
+
 end CRPCRD.SpatialClosure
