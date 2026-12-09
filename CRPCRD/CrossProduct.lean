@@ -24,7 +24,7 @@ def dot3 (a b : Vec3) : ℝ :=
 def normSq3 (a : Vec3) : ℝ := dot3 a a
 
 /-- Scalar multiplication, written explicitly for coordinate vectors. -/
-def smul3 (r : ℝ) (a : Vec3) : Vec3 := fun i => r * a i
+def smul3 (r : ℝ) (a : Vec3) : Vec3 := r • a
 
 /-- The standard oriented cross product on ℝ³. -/
 def cross3 (a b : Vec3) : Vec3 :=
@@ -76,5 +76,35 @@ theorem repeated_cross_products_are_linear_combinations
     (cross3 b (cross3 a b) =
         smul3 (normSq3 b) a - smul3 (dot3 a b) b) :=
   ⟨cross3_left_triple_product a b, cross3_right_triple_product a b⟩
+
+/-- The first repeated cross product belongs to the span of the inputs. -/
+theorem cross3_left_mem_span (a b : Vec3) :
+    cross3 a (cross3 a b) ∈
+      Submodule.span ℝ ({a, b} : Set Vec3) := by
+  rw [cross3_left_triple_product]
+  have ha : a ∈ Submodule.span ℝ ({a, b} : Set Vec3) :=
+    Submodule.subset_span (by simp)
+  have hb : b ∈ Submodule.span ℝ ({a, b} : Set Vec3) :=
+    Submodule.subset_span (by simp)
+  exact Submodule.sub_mem _ (Submodule.smul_mem _ _ ha)
+    (Submodule.smul_mem _ _ hb)
+
+/-- The second repeated cross product belongs to the span of the inputs. -/
+theorem cross3_right_mem_span (a b : Vec3) :
+    cross3 b (cross3 a b) ∈
+      Submodule.span ℝ ({a, b} : Set Vec3) := by
+  rw [cross3_right_triple_product]
+  have ha : a ∈ Submodule.span ℝ ({a, b} : Set Vec3) :=
+    Submodule.subset_span (by simp)
+  have hb : b ∈ Submodule.span ℝ ({a, b} : Set Vec3) :=
+    Submodule.subset_span (by simp)
+  exact Submodule.sub_mem _ (Submodule.smul_mem _ _ ha)
+    (Submodule.smul_mem _ _ hb)
+
+/-- Both repeated cross products stay in the original two-vector span. -/
+theorem repeated_cross_products_stay_in_span (a b : Vec3) :
+    cross3 a (cross3 a b) ∈ Submodule.span ℝ ({a, b} : Set Vec3) ∧
+    cross3 b (cross3 a b) ∈ Submodule.span ℝ ({a, b} : Set Vec3) :=
+  ⟨cross3_left_mem_span a b, cross3_right_mem_span a b⟩
 
 end CRPCRD.SpatialClosure
