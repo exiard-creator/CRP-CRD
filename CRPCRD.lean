@@ -2,3 +2,4 @@ import CRPCRD.SpatialClosure
 import CRPCRD.CrossProduct
 import CRPCRD.Minimality
 import CRPCRD.NondegenerateGeneration
+import CRPCRD.FinitePureKernel
