@@ -60,7 +60,7 @@ theorem cross3_not_mem_span2
   rcases hspan with ⟨x, y, hxy⟩
   have hzero :
       dot3 (cross3 a b) (cross3 a b) = 0 := by
-    rw [hxy, dot3_symm]
+    nth_rewrite 2 [hxy]
     exact dot3_cross_with_input_span_eq_zero a b x y
   have hpos :
       0 < dot3 (cross3 a b) (cross3 a b) :=
