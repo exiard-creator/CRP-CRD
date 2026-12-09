@@ -3,13 +3,15 @@ import Mathlib
 /-!
 # Finite overlap cocycle identity
 
-Algebraic core of Proposition 4.4 in "Omnidirectional Relational
-Dynamics": consistent local representatives on a triple overlap
-require the product of transition scalars around the cycle to be one.
+A pointwise scalar consequence related to Proposition 4.4 in
+"Omnidirectional Relational Dynamics".
 
-This file proves the pointwise scalar identity over ℂ. It does not
-construct a line bundle, an open cover, or continuous transition
-functions.
+The proposition states a cocycle condition for transition functions
+of a line bundle. This file proves only that, if a local scalar value
+is nonzero and three local representative equations hold at that
+value, then the product of the three transition scalars is one.
+It does not formalize the bundle transition-function axioms, an open
+cover, or continuous transition functions.
 -/
 
 namespace CRPCRD.Omnidirectional
@@ -18,7 +20,7 @@ namespace CRPCRD.Omnidirectional
 If three nonzero-compatible local representatives are related around
 a triple overlap, the transition factors satisfy the cocycle identity.
 -/
-theorem triple_overlap_cocycle
+theorem triple_overlap_cocycle_from_nonzero_local_value
     (za zb zc gab gbc gca : ℂ)
     (hab : za = gab * zb)
     (hbc : zb = gbc * zc)
