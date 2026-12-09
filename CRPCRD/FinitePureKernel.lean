@@ -56,6 +56,20 @@ theorem pureKernelQuadratic_eq_explicit (ψ f : Fin n → ℝ) :
           intro j hj
           ring
 
+/-- The finite real pure kernel is symmetric in its sample indices. -/
+theorem pureKernel_symmetric (ψ : Fin n → ℝ) (i j : Fin n) :
+    pureKernel ψ i j = pureKernel ψ j i := by
+  simp [pureKernel, mul_comm]
+
+/--
+Finite-sampling positivity: the quadratic form of the sampled pure
+kernel is nonnegative for every real coefficient vector.
+-/
+theorem pureKernelQuadraticExplicit_nonneg (ψ f : Fin n → ℝ) :
+    0 ≤ pureKernelQuadraticExplicit ψ f := by
+  rw [← pureKernelQuadratic_eq_explicit]
+  exact sq_nonneg _
+
 /-- Positivity of the finite real pure-kernel quadratic form. -/
 theorem pureKernelQuadratic_nonneg (ψ f : Fin n → ℝ) :
     0 ≤ pureKernelQuadratic ψ f := by
