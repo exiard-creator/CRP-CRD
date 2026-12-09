@@ -48,6 +48,9 @@ theorem cross3_ne_zero_iff_nonzero_coordinate_minor
   constructor
   · intro h
     by_contra hminor
+    change ¬ ((a 1 * b 2 - a 2 * b 1 ≠ 0) ∨
+      (a 2 * b 0 - a 0 * b 2 ≠ 0) ∨
+      (a 0 * b 1 - a 1 * b 0 ≠ 0)) at hminor
     push_neg at hminor
     rcases hminor with ⟨h12, h20, h01⟩
     apply h
