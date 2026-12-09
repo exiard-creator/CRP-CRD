@@ -54,7 +54,13 @@ theorem pureKernelOperator_mem_span (ψ f : Fin n → ℝ) :
   have hm := Submodule.smul_mem
     (Submodule.span ℝ ({ψ} : Set (Fin n → ℝ)))
     (∑ j, ψ j * f j) hψ
-  simpa [pureKernelOperator, mul_comm] using hm
+  have hEq :
+      pureKernelOperator ψ f =
+        (∑ j, ψ j * f j) • ψ := by
+    ext i
+    simp [pureKernelOperator, mul_comm]
+  rw [hEq]
+  exact hm
 
 /-- Every output of the finite pure-kernel operator lies in span{ψ}. -/
 theorem pureKernelOperator_range_in_span (ψ : Fin n → ℝ) :
