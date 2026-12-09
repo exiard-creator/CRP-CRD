@@ -113,10 +113,11 @@ theorem tripleIndependent3_cross3
       z * dot3 (cross3 a b) (cross3 a b) = 0 := by
     have h' := congrArg (fun v => dot3 (cross3 a b) v) h
     change dot3 (cross3 a b)
-      (smul3 x a + smul3 y b + smul3 z (cross3 a b)) = 0 at h'
+      (smul3 x a + smul3 y b + smul3 z (cross3 a b)) =
+      dot3 (cross3 a b) 0 at h'
     rw [dot3_add_right, dot3_add_right,
       dot3_smul3_right, dot3_smul3_right, dot3_smul3_right] at h'
-    exact h'
+    simpa [dot3] using h'
   have hzprod :
       z * dot3 (cross3 a b) (cross3 a b) = 0 := by
     rw [hca, hcb] at hdot
