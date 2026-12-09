@@ -50,7 +50,7 @@ theorem nonzero_coordinate_minor_of_pairIndependent3
     have hvec : b = smul3 r a := by
       ext i
       fin_cases i
-      · simp [smul3, r]
+      · simp [smul3, r, ha0]
       · simp [smul3, hb1]
       · simp [smul3, hb2]
     have hrel : smul3 (-r) a + smul3 1 b = 0 := by
@@ -73,7 +73,7 @@ theorem nonzero_coordinate_minor_of_pairIndependent3
       ext i
       fin_cases i
       · simp [smul3, hb0]
-      · simp [smul3, r]
+      · simp [smul3, r, ha1]
       · simp [smul3, hb2]
     have hrel : smul3 (-r) a + smul3 1 b = 0 := by
       ext i
@@ -96,7 +96,7 @@ theorem nonzero_coordinate_minor_of_pairIndependent3
       fin_cases i
       · simp [smul3, hb0]
       · simp [smul3, hb1]
-      · simp [smul3, r]
+      · simp [smul3, r, ha2]
     have hrel : smul3 (-r) a + smul3 1 b = 0 := by
       ext i
       fin_cases i <;> simp [smul3, hvec] <;> ring
@@ -112,5 +112,28 @@ theorem cross3_ne_zero_of_pairIndependent3
     cross3 a b ≠ 0 :=
   cross3_ne_zero_of_nonzero_coordinate_minor a b
     (nonzero_coordinate_minor_of_pairIndependent3 a b hind)
+
+/--
+The indexed family (A, B, A × B) is linearly independent directly
+from the abstract coefficient-independence hypothesis on A and B.
+-/
+theorem linearIndependent_tripleFamily3_of_pairIndependent3
+    (a b : Vec3) (hind : PairIndependent3 a b) :
+    LinearIndependent ℝ (tripleFamily3 a b (cross3 a b)) :=
+  linearIndependent_tripleFamily3_of_nonzero_coordinate_minor a b
+    (nonzero_coordinate_minor_of_pairIndependent3 a b hind)
+
+/--
+The span of (A, B, A × B) has dimension three under the abstract
+pair-independence hypothesis, matching the algebraic conclusion
+of Proposition 13.9 in the coordinate model.
+-/
+theorem finrank_span_tripleFamily3_of_pairIndependent3
+    (a b : Vec3) (hind : PairIndependent3 a b) :
+    Module.finrank ℝ
+      (Submodule.span ℝ
+        (Set.range (tripleFamily3 a b (cross3 a b)))) = 3 := by
+  have hlin := linearIndependent_tripleFamily3_of_pairIndependent3 a b hind
+  simpa [tripleFamily3] using (finrank_span_eq_card hlin)
 
 end CRPCRD.SpatialClosure
