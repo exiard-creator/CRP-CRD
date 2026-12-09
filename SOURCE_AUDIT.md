@@ -38,10 +38,14 @@ Current Lean status:
 - NondegenerateGeneration.lean proves that nonvanishing of the
   coordinate cross product is equivalent to at least one nonzero
   2x2 coordinate minor.
-- AbstractIndependence.lean now proves the bridge from the project's
-  coefficient-based pair-independence predicate to a nonzero coordinate
-  minor. It then derives nonvanishing of A × B, Mathlib linear
-  independence of (A, B, A × B), and finrank = 3 under that predicate.
+- AbstractIndependence.lean now attempts the missing bridge: the
+  coefficient criterion for independence implies a nonzero coordinate
+  minor. It also converts Mathlib's indexed LinearIndependent hypothesis
+  for the pair (A, B) into that coefficient criterion.
+- From the Mathlib pair hypothesis, the file states a combined
+  coordinate-model result: A × B is nonzero, is orthogonal to both
+  inputs, and the span of (A, B, A × B) has finrank 3.
+- These new source-level proofs are not yet compiler-verified.
 - ThirdDirection.lean proves that, under the same nonzero-minor
   condition, the generated cross product is outside the explicit
   set of linear combinations of A and B.
@@ -52,10 +56,11 @@ Current Lean status:
   indexed family and the corresponding finrank = 3 theorem, both
   under the coordinate-minor hypothesis. These source-level proofs
   remain uncompiled and unverified.
-- The remaining interface issue is to connect the coefficient-based
-  PairIndependent3 predicate to Mathlib's indexed LinearIndependent
-  hypothesis in a separately stated theorem. The new bridge proof and
-  its downstream results have not been compiler-checked.
+- The remaining issue is verification: compile the new file with the
+  repository's pinned Lean and Mathlib versions, then repair any errors.
+  The theorem is stated in the coordinate model over ℝ³; it does not
+  formalize arbitrary oriented inner-product spaces or the Hodge-star
+  construction from the paper.
 
 Proposition 13.10 also states vanishing of the wedge product and of
 the Hodge return. The current file proves only the corresponding
