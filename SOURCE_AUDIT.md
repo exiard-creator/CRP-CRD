@@ -30,8 +30,9 @@ span{A,B,C} has dimension 3.
 
 Current Lean status:
 - CrossProduct.lean proves the two orthogonality identities.
-- NondegenerateGeneration.lean proves nonzero cross product from
-  an explicit nonzero coordinate minor.
+- NondegenerateGeneration.lean proves that nonvanishing of the
+  coordinate cross product is equivalent to at least one nonzero
+  2x2 coordinate minor.
 - The bridge from abstract linear independence to that minor condition
   is not yet proved.
 - ThirdDirection.lean now proves that the generated cross product is
