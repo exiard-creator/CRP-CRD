@@ -32,11 +32,14 @@ Dynamics (CRD) papers.
 - `CRPCRD/CrossProduct.lean` — Coordinate cross product on `Fin 3 → ℝ`; orthogonality to both inputs; the two vector triple-product identities (equations 153–154); and span membership of the repeated cross products.
 - `CRPCRD/NondegenerateGeneration.lean` — Equivalence between nonvanishing of the coordinate cross product and the existence of a nonzero 2×2 coordinate minor; orthogonality; and vanishing for zero or scalar-multiple inputs.
 - `CRPCRD/ThirdDirection.lean` — Under the nonzero-minor condition, proves that the generated cross product is not a linear combination of the two inputs. This formalizes the orthogonality argument in Proposition 13.9.
+- `CRPCRD/LinearIndependence.lean` — Proves the coefficient criterion for independence of the input pair from a nonzero coordinate minor, then proves that the three-vector family `(A, B, A × B)` satisfies the three-coefficient independence criterion.
 
-The abstract `LinearIndependent` hypothesis and the full
-`finrank (span {A, B, C}) = 3` conclusion of Proposition 13.9 are not
-yet formalized. The current third-direction result uses an explicit
-coordinate condition and an explicit two-vector span predicate.
+The new coefficient-independence results state the two- and three-vector
+criteria explicitly as local predicates. They are not yet connected to
+Mathlib's `LinearIndependent` predicate, and the full
+`finrank (span {A, B, C}) = 3` conclusion of Proposition 13.9 is not
+yet formalized. The hypotheses remain the explicit coordinate-minor
+condition.
 
 ### Other results
 
