@@ -30,7 +30,7 @@ def pureKernel (ψ : Fin n → ℝ) (i j : Fin n) : ℝ :=
 Finite kernel quadratic form in its factorized form.
 For real-valued ψ and f, this is the square of the scalar pairing.
 The equality of this definition with the explicit double sum built
-from pureKernel is not yet proved in this file.
+from pureKernel is proved below.
 -/
 def pureKernelQuadratic (ψ f : Fin n → ℝ) : ℝ :=
   (∑ i, ψ i * f i) ^ 2
