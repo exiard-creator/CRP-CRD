@@ -10,6 +10,42 @@ three-dimensional generation argument in Proposition 13.9.
 
 namespace CRPCRD.SpatialClosure
 
+
+/-- The ordered two-element family (A, B). -/
+def pairFamily3 (a b : Vec3) : Fin 2 → Vec3 := ![a, b]
+
+/--
+Mathlib's indexed linear-independence hypothesis implies the
+coefficient criterion used by the coordinate bridge.
+-/
+theorem pairIndependent3_of_linearIndependent_pairFamily3
+    (a b : Vec3)
+    (hind : LinearIndependent ℝ (pairFamily3 a b)) :
+    PairIndependent3 a b := by
+  rw [Fintype.linearIndependent_iff] at hind
+  intro x y h
+  let g : Fin 2 → ℝ := ![x, y]
+  have hsum :
+      ∑ i : Fin 2, smul3 (g i) (pairFamily3 a b i) = 0 := by
+    simpa [g, pairFamily3, Fin.sum_univ_succ] using h
+  have hg := hind g hsum
+  constructor
+  · simpa [g] using congrFun hg 0
+  · simpa [g] using congrFun hg 1
+
+/--
+Proposition 13.9's full coordinate-model dimension conclusion from
+Mathlib's standard linear-independence hypothesis on the input pair.
+-/
+theorem finrank_span_tripleFamily3_of_linearIndependent_pairFamily3
+    (a b : Vec3)
+    (hind : LinearIndependent ℝ (pairFamily3 a b)) :
+    Module.finrank ℝ
+      (Submodule.span ℝ
+        (Set.range (tripleFamily3 a b (cross3 a b)))) = 3 :=
+  finrank_span_tripleFamily3_of_pairIndependent3 a b
+    (pairIndependent3_of_linearIndependent_pairFamily3 a b hind)
+
 /--
 If the first two vectors are coefficient-independent, at least one
 of their three 2×2 coordinate minors is nonzero.
