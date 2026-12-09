@@ -38,9 +38,10 @@ family of linear endomorphisms and a linear observation map:
   observation channel.
 
 The formalization captures the linear-algebraic implication in the
-paper. It does not assume or prove continuity, a time-parameter
-semigroup law, a differential equation, or a physical realization of
-the evolution family. This new module is awaiting local Lean build
+paper. The time index is abstract, so the strict positivity of t*
+is not represented. It does not assume or prove continuity, a
+time-parameter semigroup law, a differential equation, or a physical
+realization of the evolution family. This new module is awaiting local Lean build
 verification.
 
 ### Theorem 13.7 — degree matching
@@ -197,11 +198,11 @@ Lean 4.19.0 and Mathlib v4.19.0 toolchain. The complete build reported
 The warnings reported there concern unreachable tactics and redundant
 `ring` calls; they were not build errors.
 
-That successful build verifies the repository state before the
-subsequent addition of `pureKernelQuadratic_eq_explicit`. The finite double-sum identity, operator-pairing identity/positivity,
-finite-sampling symmetry/positivity results, finite real
+That successful build verifies an earlier repository state. The finite
+double-sum identity, operator-pairing identity and positivity,
+finite-sampling symmetry and positivity results, finite real
 single-readout kernel lemma, complementary zero-readout result, and
-observation-kernel dynamics results have been committed after that
-successful build; these additions are pending local build verification. No claim is made that the full source papers,
+observation-kernel dynamics results were committed after that build.
+These additions are pending local build verification. No claim is made that the full source papers,
 their continuum results, or their global geometric conclusions have
 been formalized.
