@@ -39,6 +39,22 @@ theorem cross3_ne_zero_of_nonzero_coordinate_minor
     exact h (by simpa [cross3] using hz)
 
 /--
+The explicit nonzero-minor condition is equivalent to nonvanishing of
+the coordinate cross product.
+-/
+theorem cross3_ne_zero_iff_nonzero_coordinate_minor
+    (a b : Vec3) :
+    cross3 a b ≠ 0 ↔ HasNonzeroCoordinateMinor a b := by
+  constructor
+  · intro h
+    by_contra hminor
+    push_neg at hminor
+    apply h
+    ext i
+    fin_cases i <;> simp [cross3, hminor]
+  · exact cross3_ne_zero_of_nonzero_coordinate_minor a b
+
+/--
 The coordinate nondegeneracy condition generates a nonzero third
 direction, orthogonal to both inputs.
 -/
