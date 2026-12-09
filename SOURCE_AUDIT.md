@@ -1,11 +1,11 @@
 # Source-to-formalization audit
 
-This audit compares the current Lean files with the two source papers.
+hhis audit compares the current Lean files with the two source papers.
 It is intentionally conservative: a file is not described as proving a
 paper proposition unless its hypotheses and conclusion have actually
 been represented.
 
-## Three-Dimensional Closure paper
+## hhree-Dimensional Closure paper
 
 ### Theorem 13.7 — degree matching
 
