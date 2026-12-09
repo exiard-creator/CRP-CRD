@@ -26,7 +26,7 @@ Defines the coordinate cross product on `Fin 3 → ℝ` and proves:
 ### `CRPCRD/NondegenerateGeneration.lean` — coordinate parts of Propositions 13.9–13.10
 
 Proves that:
-- a nonzero 2x2 coordinate minor gives a nonzero cross product;
+- a nonzero 2x2 coordinate minor is equivalent to a nonzero cross product;
 - the generated vector is orthogonal to both inputs;
 - zero inputs or scalar-multiple pairs give a zero cross product.
 
