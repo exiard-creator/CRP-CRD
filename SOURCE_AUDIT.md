@@ -1,11 +1,11 @@
 # Source-to-formalization audit
 
-hhis audit compares the current Lean files with the two source papers.
+This audit compares the current Lean files with the two source papers.
 It is intentionally conservative: a file is not described as proving a
 paper proposition unless its hypotheses and conclusion have actually
 been represented.
 
-## hhree-Dimensional Closure paper
+## Three-Dimensional Closure paper
 
 ### Theorem 13.7 — degree matching
 
@@ -35,18 +35,18 @@ Current Lean status:
   2x2 coordinate minor.
 - The bridge from abstract linear independence to that minor condition
   is not yet proved.
-- ThirdDirection.lean now proves that the generated cross product is
-  outside the explicit set of linear combinations of A and B, using
-  the paper's orthogonality argument.
-- LinearIndependence.lean now proves the two-vector coefficient criterion
-  from the coordinate minor and the three-vector coefficient criterion
-  for (A, B, A × B).
-- The coefficient criterion is now connected to Mathlib's
-  `LinearIndependent` for the indexed family `(A, B, A × B)`.
-- `finrank_span_tripleFamily3_of_nonzero_coordinate_minor` proves that
-  the span of this indexed family has dimension three.
-- The bridge from the paper's abstract pairwise linear-independence
-  hypothesis to the explicit coordinate-minor condition remains open.
+- ThirdDirection.lean proves that, under the same nonzero-minor
+  condition, the generated cross product is outside the explicit
+  set of linear combinations of A and B.
+- LinearIndependence.lean proves the coefficient criterion for the
+  input pair from the coordinate-minor condition and the three-vector
+  coefficient criterion for (A, B, A × B).
+- It also contains the Mathlib LinearIndependent theorem for the
+  indexed family and the corresponding finrank = 3 theorem, both
+  under the coordinate-minor hypothesis. These source-level proofs
+  remain uncompiled and unverified.
+- The abstract-linear-independence-to-coordinate-minor bridge remains
+  open.
 
 Proposition 13.10 also states vanishing of the wedge product and of
 the Hodge return. The current file proves only the corresponding
@@ -98,8 +98,8 @@ formalizing the complex statement as printed:
 - Equation (33) is printed without an explicit conjugation in either
   factor, while the proof identifies it with
   |∫ Ψ(Ω) f(Ω) dμ(Ω)|². That identity does not follow from the
-  printed expression for arbitrary complex-valued Ψ and f without a
-  conjugation or a different convention.
+  printed expression for arbitrary complex-valued Ψ and f without
+  a conjugation or a different convention.
 
 The current FinitePureKernel.lean therefore proves only partial finite
 real-valued algebra: it proves nonnegativity of a square-form scalar
