@@ -22,6 +22,7 @@ Complementary Relational Principle（CRP）および Complementary Relational Dy
 - `CRPCRD/CrossProduct.lean` — `Fin 3 → ℝ` 上の座標外積、両入力との直交性、2つのベクトル三重積恒等式（式153・154）、および反復外積が元の2ベクトルの張る空間に属すること。
 - `CRPCRD/NondegenerateGeneration.lean` — 座標外積が非ゼロであることと、少なくとも1つの2×2座標小行列式が非ゼロであることの同値性。直交性、および入力がゼロまたはスカラー倍の関係にある場合の外積の消失。
 - `CRPCRD/ThirdDirection.lean` — 非ゼロ小行列式の条件のもとで、生成された外積が入力2ベクトルの線形結合では表せないこと。命題13.9の証明にある直交性を用いた議論に対応する。
+- `CRPCRD/LinearIndependence.lean` — 非ゼロ座標小行列式から入力2ベクトルの係数独立性を導き、さらに `(A, B, A × B)` が3係数による独立性条件を満たすことを証明する。
 
 命題13.9の抽象的な `LinearIndependent` の仮定、および
 `finrank (span {A, B, C}) = 3` という最終結論は、まだ形式化されていない。現在の第3方向に関する定理は、明示的な座標条件と2ベクトルの線形結合による表現を用いている。
