@@ -16,6 +16,18 @@ Submodule.finrank conclusion is kept separate.
 
 namespace CRPCRD.SpatialClosure
 
+/-- Linearity of the coordinate inner product in its second argument. -/
+theorem dot3_add_right (a b c : Vec3) :
+    dot3 a (b + c) = dot3 a b + dot3 a c := by
+  simp [dot3]
+  ring
+
+/-- Scalar linearity of the coordinate inner product in its second argument. -/
+theorem dot3_smul3_right (a : Vec3) (r : ℝ) (b : Vec3) :
+    dot3 a (smul3 r b) = r * dot3 a b := by
+  simp [dot3, smul3]
+  ring
+
 /-- The coefficient criterion for independence of a pair of vectors. -/
 def PairIndependent3 (a b : Vec3) : Prop :=
   ∀ x y : ℝ, smul3 x a + smul3 y b = 0 → x = 0 ∧ y = 0
@@ -100,7 +112,11 @@ theorem tripleIndependent3_cross3
       y * dot3 (cross3 a b) b +
       z * dot3 (cross3 a b) (cross3 a b) = 0 := by
     have h' := congrArg (fun v => dot3 (cross3 a b) v) h
-    simpa [dot3, smul3] using h'
+    change dot3 (cross3 a b)
+      (smul3 x a + smul3 y b + smul3 z (cross3 a b)) = 0 at h'
+    rw [dot3_add_right, dot3_add_right,
+      dot3_smul3_right, dot3_smul3_right, dot3_smul3_right] at h'
+    exact h'
   have hzprod :
       z * dot3 (cross3 a b) (cross3 a b) = 0 := by
     rw [hca, hcb] at hdot
@@ -110,8 +126,7 @@ theorem tripleIndependent3_cross3
     · exact hz
     · exact (ne_of_gt hc_pos) hnorm
   have hab : smul3 x a + smul3 y b = 0 := by
-    rw [hz, smul3, zero_smul, add_zero] at h
-    exact h
+    simpa [smul3, hz] using h
   have hpair := pairIndependent3_of_nonzero_coordinate_minor a b hminor x y hab
   exact ⟨hpair.1, hpair.2, hz⟩
 
