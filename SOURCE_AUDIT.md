@@ -168,8 +168,8 @@ The warnings reported there concern unreachable tactics and redundant
 
 That successful build verifies the repository state before the
 subsequent addition of `pureKernelQuadratic_eq_explicit`. The finite double-sum identity, operator-pairing identity/positivity,
-and finite-sampling symmetry/positivity results have been committed
-after that successful build; these additions are pending the user's
-next local build. No claim is made that the full source papers,
+finite-sampling symmetry/positivity results, and finite real
+single-readout kernel lemma have been committed after that successful
+build; these additions are pending the user's next local build. No claim is made that the full source papers,
 their continuum results, or their global geometric conclusions have
 been formalized.
