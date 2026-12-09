@@ -30,8 +30,8 @@ theorem pairIndependent3_of_linearIndependent_pairFamily3
     simpa [g, pairFamily3, Fin.sum_univ_succ] using h
   have hg := hind g hsum
   constructor
-  · simpa [g] using congrFun hg 0
-  · simpa [g] using congrFun hg 1
+  · simpa [g] using hg 0
+  · simpa [g] using hg 1
 
 /--
 If the first two vectors are coefficient-independent, at least one
