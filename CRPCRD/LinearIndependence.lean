@@ -120,12 +120,12 @@ theorem tripleIndependent3_cross3
     simpa [dot3] using h'
   have hzprod :
       z * dot3 (cross3 a b) (cross3 a b) = 0 := by
-    rw [hca, hcb] at hdot
-    exact hdot
+    simpa [hca, hcb] using hdot
   have hz : z = 0 := by
     rcases mul_eq_zero.mp hzprod with hz | hnorm
     · exact hz
-    · exact (ne_of_gt hc_pos) hnorm
+    · exfalso
+      exact (ne_of_gt hc_pos) hnorm
   have hab : smul3 x a + smul3 y b = 0 := by
     simpa [smul3, hz] using h
   have hpair := pairIndependent3_of_nonzero_coordinate_minor a b hminor x y hab
@@ -147,7 +147,7 @@ theorem linearIndependent_tripleFamily3_of_nonzero_coordinate_minor
   have hvec :
       smul3 (g 0) a + smul3 (g 1) b +
         smul3 (g 2) (cross3 a b) = 0 := by
-    simpa [tripleFamily3, Fin.sum_univ_succ, smul3] using hsum
+    simpa [tripleFamily3, Fin.sum_univ_succ, smul3, add_assoc] using hsum
   have hcoeff :=
     tripleIndependent3_cross3 a b hminor (g 0) (g 1) (g 2) hvec
   fin_cases i
