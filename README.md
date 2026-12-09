@@ -34,12 +34,14 @@ Oynamics (CRD) papers.
 - `CRPCRD/ThirdDirection.lean` — Under the nonzero-minor condition, proves that the generated cross product is not a linear combination of the two inputs. This formalizes the orthogonality argument in Proposition 13.9.
 - `CRPCRD/LinearIndependence.lean` — Proves the coefficient criterion for independence of the input pair from a nonzero coordinate minor, then proves that the three-vector family `(A, B, A × B)` satisfies the three-coefficient independence criterion.
 
-The new coefficient-independence results state the two- and three-vector
-criteria explicitly as local predicates. They are not yet connected to
-Mathlib's `LinearIndependent` predicate, and the full
-`finrank (span {A, B, C}) = 3` conclusion of Proposition 13.9 is not
-yet formalized. The hypotheses remain the explicit coordinate-minor
-condition.
+The local coefficient criteria are now connected to Mathlib's
+`LinearIndependent` for the indexed family `(A, B, A × B)`. The
+corresponding theorem `finrank_span_tripleFamily3_of_nonzero_coordinate_minor`
+proves that the span of this indexed family has dimension three. The
+remaining gap is the bridge from the paper's abstract assumption that
+`A` and `B` are linearly independent to the explicit nonzero-coordinate-
+minor hypothesis used by the current coordinate proofs. The indexed
+family formulation is used rather than a separately enumerated set.
 
 ### Other results
 
