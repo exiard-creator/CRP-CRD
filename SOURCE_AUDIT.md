@@ -140,9 +140,12 @@ axioms or the global gluing statement.
 
 ### Remaining omnidirectional results
 
-Finite sampling positivity (Proposition 4.3), single-readout
-non-injectivity (Proposition 5.1), and global closure (Proposition
-12.2) are not yet formalized.
+Finite sampling positivity (Proposition 4.3) now has a finite real
+specialization: the sampled factorized kernel is symmetric and its
+quadratic form is nonnegative for every real coefficient vector.
+This does not establish the paper's full complex-valued or continuum
+statement. Single-readout non-injectivity (Proposition 5.1) and global
+closure (Proposition 12.2) remain unformalized.
 
 ## Verification
 
@@ -153,8 +156,9 @@ The warnings reported there concern unreachable tactics and redundant
 `ring` calls; they were not build errors.
 
 That successful build verifies the repository state before the
-subsequent addition of `pureKernelQuadratic_eq_explicit`. The finite double-sum identity and the subsequent operator-pairing
-identity/positivity theorem have been committed after that successful
-build; both additions are pending the user's next local build. No claim is made that the full source papers,
+subsequent addition of `pureKernelQuadratic_eq_explicit`. The finite double-sum identity, operator-pairing identity/positivity,
+and finite-sampling symmetry/positivity results have been committed
+after that successful build; these additions are pending the user's
+next local build. No claim is made that the full source papers,
 their continuum results, or their global geometric conclusions have
 been formalized.
