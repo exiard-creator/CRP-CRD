@@ -23,6 +23,26 @@ is a nonzero state with zero readout. It then derives that this
 observation is not injective. This is the finite real two-component
 statement in the paper, not a claim about arbitrary observation maps.
 
+### Theorem 6.2 and Proposition 6.3 — observation-kernel dynamics
+
+Source: Section 6, equations (11)–(12), Theorem 6.2, and
+Proposition 6.3 (PDF p. 10).
+
+ObservationKernel.lean formalizes both statements for an arbitrary
+family of linear endomorphisms and a linear observation map:
+- If a state lies in the observation kernel but has a nonzero later
+  readout under one allowed evolution, then replacing it by zero
+  changes that later readout in the same observation channel.
+- If every allowed evolution preserves the observation kernel, then
+  every state initially in that kernel remains invisible to the same
+  observation channel.
+
+The formalization captures the linear-algebraic implication in the
+paper. It does not assume or prove continuity, a time-parameter
+semigroup law, a differential equation, or a physical realization of
+the evolution family. This new module is awaiting local Lean build
+verification.
+
 ### Theorem 13.7 — degree matching
 
 Source: Section 13, equations (148) and Theorem 13.7 (PDF pp. 34–35).
@@ -180,8 +200,8 @@ The warnings reported there concern unreachable tactics and redundant
 That successful build verifies the repository state before the
 subsequent addition of `pureKernelQuadratic_eq_explicit`. The finite double-sum identity, operator-pairing identity/positivity,
 finite-sampling symmetry/positivity results, finite real
-single-readout kernel lemma, and complementary zero-readout result
-have been committed after that successful build; these additions are
-pending the user's next local build. No claim is made that the full source papers,
+single-readout kernel lemma, complementary zero-readout result, and
+observation-kernel dynamics results have been committed after that
+successful build; these additions are pending local build verification. No claim is made that the full source papers,
 their continuum results, or their global geometric conclusions have
 been formalized.
