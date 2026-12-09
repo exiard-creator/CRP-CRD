@@ -4,10 +4,8 @@ import CRPCRD.LinearIndependence
 /-!
 # From abstract pair independence to a nonzero coordinate minor
 
-This module supplies the missing coordinate bridge needed by the
+This module supplies the coordinate bridge needed by the
 three-dimensional generation argument in Proposition 13.9.
-The proof is stated for the coefficient-based pair-independence
-predicate already used by the project.
 -/
 
 namespace CRPCRD.SpatialClosure
@@ -19,6 +17,12 @@ of their three 2×2 coordinate minors is nonzero.
 theorem nonzero_coordinate_minor_of_pairIndependent3
     (a b : Vec3) (hind : PairIndependent3 a b) :
     HasNonzeroCoordinateMinor a b := by
+  by_contra hnot
+  have hminor0 :
+      a 1 * b 2 - a 2 * b 1 = 0 ∧
+      a 2 * b 0 - a 0 * b 2 = 0 ∧
+      a 0 * b 1 - a 1 * b 0 = 0 := by
+    simpa [HasNonzeroCoordinateMinor] using hnot
   have ha : a ≠ 0 := by
     intro hzero
     have hrel : smul3 1 a + smul3 0 b = 0 := by
@@ -31,31 +35,17 @@ theorem nonzero_coordinate_minor_of_pairIndependent3
     apply ha
     ext i
     fin_cases i <;> simp [h]
-  have hminor0 :
-      a 1 * b 2 - a 2 * b 1 = 0 ∧
-      a 2 * b 0 - a 0 * b 2 = 0 ∧
-      a 0 * b 1 - a 1 * b 0 = 0 := by
-    by_contra h
-    push_neg at h
-    exact h (by
-      change (a 1 * b 2 - a 2 * b 1 ≠ 0) ∨
-        (a 2 * b 0 - a 0 * b 2 ≠ 0) ∨
-        (a 0 * b 1 - a 1 * b 0 ≠ 0)
-      exact Or.inl h.1)
   rcases hcoord with ha0 | ha1 | ha2
-  · right
-    right
-    intro hzero
-    have h01 := hminor0.2.2
-    have h02 := hminor0.2.1
-    let r : ℝ := b 0 / a 0
+  · let r : ℝ := b 0 / a 0
     have hb1 : b 1 = r * a 1 := by
       dsimp [r]
-      field_simp [ha0]
+      have h01 := hminor0.2.2
+      field_simp [ha0] at h01 ⊢
       nlinarith
     have hb2 : b 2 = r * a 2 := by
       dsimp [r]
-      field_simp [ha0]
+      have h02 := hminor0.2.1
+      field_simp [ha0] at h02 ⊢
       nlinarith
     have hvec : b = smul3 r a := by
       ext i
@@ -63,21 +53,21 @@ theorem nonzero_coordinate_minor_of_pairIndependent3
       · simp [smul3, r]
       · simp [smul3, hb1]
       · simp [smul3, hb2]
-    apply hzero
-    exact hzero
-  · right
-    left
-    intro hzero
-    have h01 := hminor0.2.2
-    have h12 := hminor0.1
-    let r : ℝ := b 1 / a 1
+    have hrel : smul3 (-r) a + smul3 1 b = 0 := by
+      ext i
+      fin_cases i <;> simp [smul3, hvec] <;> ring
+    have hcoeff := hind (-r) 1 hrel
+    norm_num at hcoeff
+  · let r : ℝ := b 1 / a 1
     have hb0 : b 0 = r * a 0 := by
       dsimp [r]
-      field_simp [ha1]
+      have h01 := hminor0.2.2
+      field_simp [ha1] at h01 ⊢
       nlinarith
     have hb2 : b 2 = r * a 2 := by
       dsimp [r]
-      field_simp [ha1]
+      have h12 := hminor0.1
+      field_simp [ha1] at h12 ⊢
       nlinarith
     have hvec : b = smul3 r a := by
       ext i
@@ -85,20 +75,21 @@ theorem nonzero_coordinate_minor_of_pairIndependent3
       · simp [smul3, hb0]
       · simp [smul3, r]
       · simp [smul3, hb2]
-    apply hzero
-    exact hzero
-  · left
-    intro hzero
-    have h12 := hminor0.1
-    have h20 := hminor0.2.1
-    let r : ℝ := b 2 / a 2
+    have hrel : smul3 (-r) a + smul3 1 b = 0 := by
+      ext i
+      fin_cases i <;> simp [smul3, hvec] <;> ring
+    have hcoeff := hind (-r) 1 hrel
+    norm_num at hcoeff
+  · let r : ℝ := b 2 / a 2
     have hb0 : b 0 = r * a 0 := by
       dsimp [r]
-      field_simp [ha2]
+      have h20 := hminor0.2.1
+      field_simp [ha2] at h20 ⊢
       nlinarith
     have hb1 : b 1 = r * a 1 := by
       dsimp [r]
-      field_simp [ha2]
+      have h12 := hminor0.1
+      field_simp [ha2] at h12 ⊢
       nlinarith
     have hvec : b = smul3 r a := by
       ext i
@@ -106,12 +97,15 @@ theorem nonzero_coordinate_minor_of_pairIndependent3
       · simp [smul3, hb0]
       · simp [smul3, hb1]
       · simp [smul3, r]
-    apply hzero
-    exact hzero
+    have hrel : smul3 (-r) a + smul3 1 b = 0 := by
+      ext i
+      fin_cases i <;> simp [smul3, hvec] <;> ring
+    have hcoeff := hind (-r) 1 hrel
+    norm_num at hcoeff
 
 /--
-Proposition 13.9's pair-independence hypothesis now yields the
-coordinate nondegeneracy condition used by the cross-product results.
+Proposition 13.9's pair-independence hypothesis yields the coordinate
+nondegeneracy condition used by the cross-product results.
 -/
 theorem cross3_ne_zero_of_pairIndependent3
     (a b : Vec3) (hind : PairIndependent3 a b) :
