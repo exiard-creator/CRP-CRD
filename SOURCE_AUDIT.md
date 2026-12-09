@@ -89,10 +89,13 @@ formalizing the complex statement as printed:
   printed expression for arbitrary complex-valued Ψ and f without a
   conjugation or a different convention.
 
-The current FinitePureKernel.lean therefore proves only a finite
-real-valued specialization. It does not resolve or conceal this
-complex-convention issue, and it does not formalize the continuum
-integral-operator theorem.
+The current FinitePureKernel.lean therefore proves only partial finite
+real-valued algebra: it proves nonnegativity of a square-form scalar
+pairing and that the defined finite operator has range in span{Ψ}.
+It does not yet prove that the square-form expression equals the
+double sum built from the separately defined kernel. It does not
+resolve or conceal the complex-convention issue, and it does not
+formalize the continuum integral-operator theorem.
 
 ### Proposition 4.4 — cocycle condition
 
