@@ -1,0 +1,64 @@
+import Mathlib
+
+/-!
+# Finite-dimensional single-readout obstruction
+
+This file formalizes a finite real linear-algebra analogue of the
+information-loss point in Proposition 5.1 of
+"Omnidirectional Complementary Relational Dynamics".
+
+A scalar linear readout on a three-coordinate real state space has a
+nontrivial kernel, hence cannot be injective. This is only a
+finite-dimensional linear-functional lemma. It does not formalize
+trace-class operators, density operators, complex Hilbert spaces, or
+the rank-one detector construction in the paper.
+-/
+
+namespace CRPCRD.Omnidirectional
+
+/-- A scalar linear readout specified by three real coefficients. -/
+def singleScalarReadout (m x : Fin 3 → ℝ) : ℝ :=
+  m 0 * x 0 + m 1 * x 1 + m 2 * x 2
+
+/-- An explicit nonzero vector in the kernel of a scalar readout. -/
+def singleScalarReadoutKernelWitness (m : Fin 3 → ℝ) : Fin 3 → ℝ :=
+  if h : m 0 = 0 ∧ m 1 = 0 then
+    fun i => if i = 0 then 1 else 0
+  else
+    fun i => if i = 0 then -m 1 else if i = 1 then m 0 else 0
+
+/-- The constructed kernel witness is nonzero. -/
+theorem singleScalarReadoutKernelWitness_ne_zero (m : Fin 3 → ℝ) :
+    singleScalarReadoutKernelWitness m ≠ 0 := by
+  by_cases h : m 0 = 0 ∧ m 1 = 0
+  · intro hx
+    have h0 := congrFun hx 0
+    simp [singleScalarReadoutKernelWitness, h] at h0
+  · intro hx
+    have h0 := congrFun hx 0
+    have h1 := congrFun hx 1
+    simp [singleScalarReadoutKernelWitness, h] at h0 h1
+    apply h
+    exact ⟨neg_eq_zero.mp h0, h1⟩
+
+/-- Every scalar linear readout on this three-coordinate space has a
+nonzero kernel vector. -/
+theorem singleScalarReadoutKernel_nontrivial (m : Fin 3 → ℝ) :
+    ∃ x : Fin 3 → ℝ, x ≠ 0 ∧ singleScalarReadout m x = 0 := by
+  refine ⟨singleScalarReadoutKernelWitness m,
+    singleScalarReadoutKernelWitness_ne_zero m, ?_⟩
+  by_cases h : m 0 = 0 ∧ m 1 = 0
+  · simp [singleScalarReadout, singleScalarReadoutKernelWitness, h]
+  · simp [singleScalarReadout, singleScalarReadoutKernelWitness, h]
+    <;> ring
+
+/-- Consequently, a single scalar linear readout is not injective. -/
+theorem singleScalarReadout_not_injective (m : Fin 3 → ℝ) :
+    ¬ Function.Injective (singleScalarReadout m) := by
+  intro hinj
+  obtain ⟨x, hx, hzero⟩ := singleScalarReadoutKernel_nontrivial m
+  have hEq : singleScalarReadout m x = singleScalarReadout m 0 := by
+    simp [singleScalarReadout, hzero]
+  exact hx (hinj hEq)
+
+end CRPCRD.Omnidirectional
