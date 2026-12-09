@@ -11,8 +11,9 @@ The results distinguish an initially invisible state that later becomes
 visible from a state whose observation-kernel membership is preserved
 by every allowed evolution.
 
-No topology, continuity, differential equation, or physical realization
-of the evolution family is assumed here.
+No ordering or positivity structure on the time index, topology,
+continuity, semigroup law, differential equation, or physical
+realization of the evolution family is assumed here.
 -/
 
 namespace CRPCRD
