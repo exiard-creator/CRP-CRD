@@ -123,8 +123,10 @@ explicit double sum built from the separately defined kernel. This
 establishes the finite real factorized-kernel identity and its
 nonnegativity without assuming the conclusion. It does not resolve
 the complex-convention issue, and it does not formalize the continuum
-integral-operator theorem. The newly added double-sum identity still
-requires confirmation by the user's next local build.
+integral-operator theorem. The newly added double-sum identity and operator-pairing positivity
+theorem require confirmation by the user's next local build. The
+operator-pairing theorem identifies the finite quadratic pairing
+with the factorized square form and derives nonnegativity from it.
 
 ### Proposition 4.4 — cocycle condition
 
@@ -151,8 +153,8 @@ The warnings reported there concern unreachable tactics and redundant
 `ring` calls; they were not build errors.
 
 That successful build verifies the repository state before the
-subsequent addition of `pureKernelQuadratic_eq_explicit`. The new
-finite double-sum identity has been committed but is pending the
-user's next local build. No claim is made that the full source papers,
+subsequent addition of `pureKernelQuadratic_eq_explicit`. The finite double-sum identity and the subsequent operator-pairing
+identity/positivity theorem have been committed after that successful
+build; both additions are pending the user's next local build. No claim is made that the full source papers,
 their continuum results, or their global geometric conclusions have
 been formalized.
