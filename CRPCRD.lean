@@ -5,3 +5,4 @@ import CRPCRD.NondegenerateGeneration
 import CRPCRD.FinitePureKernel
 import CRPCRD.Cocycle
 import CRPCRD.ThirdDirection
+import CRPCRD.LinearIndependence
