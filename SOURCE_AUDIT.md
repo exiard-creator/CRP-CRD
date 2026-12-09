@@ -144,8 +144,19 @@ Finite sampling positivity (Proposition 4.3) now has a finite real
 specialization: the sampled factorized kernel is symmetric and its
 quadratic form is nonnegative for every real coefficient vector.
 This does not establish the paper's full complex-valued or continuum
-statement. Single-readout non-injectivity (Proposition 5.1) and global
-closure (Proposition 12.2) remain unformalized.
+statement.
+
+Proposition 5.1 states that one fixed detector intensity is a
+non-injective linear functional on density operators when the
+admitted Hilbert space has dimension at least two. SingleReadout.lean
+proves a narrower finite real analogue: every scalar linear functional
+on a three-coordinate real state space has a nontrivial kernel and is
+therefore non-injective. This captures the elementary dimensional
+obstruction, but does not formalize trace-class operators, density
+operators, positivity of perturbed states, complex Hilbert spaces, or
+the rank-one detector operator used in the paper's proof. The full
+Proposition 5.1 remains unformalized. Global closure (Proposition
+12.2) also remains unformalized.
 
 ## Verification
 
