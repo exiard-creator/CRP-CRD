@@ -4,44 +4,59 @@ Lean 4 formalization project for mathematical statements in the
 Complementary Relational Principle (CRP) and Complementary Relational
 Dynamics (CRD) papers.
 
-## Formalized so far
+## Formalized modules
 
-### Theorem 13.7: same-type Hodge degree criterion
+### `CRPCRD/SpatialClosure.lean` — Theorem 13.7
 
 - The wedge product of two one-forms has degree 2.
-- In dimension \\(n\\), its Hodge dual has degree \\(n-2\\).
-- For \\(n \\ge 2\\), this output has degree 1 if and only if \\(n=3\\).
+- In dimension `n`, its Hodge dual has degree `n - 2`.
+- For `n ≥ 2`, this output has degree 1 if and only if `n = 3`.
 
-This is a conditional statement about form degrees. It does not prove
-that physical space must be three-dimensional, nor derive a metric,
-orientation, or Hodge star from CRP/CRD alone.
+This is a degree-counting result under the Hodge setup. It does not
+derive a metric, orientation, or physical space from CRP/CRD alone.
 
-### Proposition 13.9 and Theorem 13.11: coordinate cross-product identities
+### `CRPCRD/CrossProduct.lean` — Theorem 13.11
 
-The file `CRPCRD/CrossProduct.lean` defines vectors as coordinate
-functions `Fin 3 → ℝ` and defines the usual cross product explicitly.
-It proves:
-- orthogonality of the cross product to each input;
+Defines the coordinate cross product on `Fin 3 → ℝ` and proves:
+
+- orthogonality to both inputs;
 - both vector triple-product identities (equations (153) and (154));
-- membership of the two repeated cross products in the linear span
-  of the original two vectors.
+- membership of the repeated cross products in the span of the inputs.
 
-The nonzero conclusion under linear independence and the resulting
-three-dimensional span statement in the full Proposition 13.9 are not
-yet formalized.
+### `CRPCRD/NondegenerateGeneration.lean` — coordinate parts of Propositions 13.9–13.10
 
-### Definition 20.1 / Proposition 20.2: minimal Hodge-only return
+Proves that:
+- a nonzero 2x2 coordinate minor gives a nonzero cross product;
+- the generated vector is orthogonal to both inputs;
+- zero inputs or scalar-multiple pairs give a zero cross product.
 
-The file `CRPCRD/Minimality.lean` formalizes the degree consequence
-of the minimal Hodge-only return rule:
-- same one-form output type requires degree `n - 2 = 1`;
+**Scope limitation:** the nonzero-minor condition is an explicit
+coordinate nondegeneracy condition. Its equivalence to abstract
+`LinearIndependent` for the pair, and the full theorem
+`finrank (span {A,B,C}) = 3`, are not yet formalized. The file does
+not claim those missing steps.
+
+### `CRPCRD/Minimality.lean` — Definition 20.1 / Proposition 20.2
+
+Formalizes the degree consequence of the minimal Hodge-only return rule:
+- same one-form output type requires `n - 2 = 1`;
 - for dimensions at least 2, this forces `n = 3`;
 - in dimension 7, the Hodge dual of a 2-form has degree 5, not 1.
 
 This is a conditional exclusion within the minimal Hodge-only rule.
 It does not disprove the existence of a 7D vector cross product with
-additional exceptional algebraic structure. The paper explicitly
-distinguishes that broader construction from its minimal class.
+additional exceptional algebraic structure. The paper distinguishes
+that broader construction from its minimal class.
+
+## Not yet formalized
+
+The papers contain many further results. In particular, the current
+repository does not yet formalize the full main conditional theorem
+package (Theorem 24.1), the global CRD dynamics, all quantum/decoherence
+results, or the omnidirectional kernel and connection theory.
+
+The next modules should be built theorem-by-theorem from the papers,
+with assumptions and conditional status retained explicitly.
 
 ## Project setup
 
@@ -55,14 +70,11 @@ lake exe cache get
 lake build
 ```
 
-## Next formalization steps
+No GitHub Actions workflow is required.
 
-1. Complete Proposition 13.9: prove the cross product is nonzero when
-   the two input vectors are linearly independent, then formalize the
-   three-dimensional span conclusion.
-2. Formalize selected omnidirectional relation-kernel results, starting
-   with finite-dimensional versions where the hypotheses can be stated
-   precisely.
+**Verification status:** files have been committed to GitHub, but a
+Lean/Lake compiler has not yet been run against this repository.
+Consequently, compilation success is not asserted.
 
 Formal proof of a mathematical statement does not by itself establish
 its physical interpretation or empirical validity.
