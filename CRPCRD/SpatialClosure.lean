@@ -27,7 +27,7 @@ assuming the dimension is at least 2.
 theorem sameTypeHodgeClosure_iff_threeDimensions
     (n : ℕ) (hn : 2 ≤ n) :
     hodgeDegreeOfTwoForm n = 1 ↔ n = 3 := by
-  simp [hodgeDegreeOfTwoForm]
+  unfold hodgeDegreeOfTwoForm
   omega
 
 /-- The forward direction of the same-type degree criterion. -/
