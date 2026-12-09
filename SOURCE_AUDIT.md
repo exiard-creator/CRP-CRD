@@ -34,7 +34,10 @@ Current Lean status:
   an explicit nonzero coordinate minor.
 - The bridge from abstract linear independence to that minor condition
   is not yet proved.
-- The full span-dimension conclusion is not yet proved.
+- ThirdDirection.lean now proves that the generated cross product is
+  outside the explicit set of linear combinations of A and B, using
+  the paper's orthogonality argument.
+- The full Submodule.span finrank conclusion is still not yet proved.
 
 Proposition 13.10 also states vanishing of the wedge product and of
 the Hodge return. The current file proves only the corresponding
