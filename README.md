@@ -36,6 +36,14 @@ coordinate nondegeneracy condition. Its equivalence to abstract
 `finrank (span {A,B,C}) = 3`, are not yet formalized. The file does
 not claim those missing steps.
 
+### `CRPCRD/ThirdDirection.lean` — geometric step in Proposition 13.9
+
+Proves that, under the explicit nonzero-coordinate-minor condition,
+the generated cross product is not a linear combination of the two
+input vectors. This formalizes the key orthogonality argument in the
+paper's proof. It does not yet prove the full `finrank` statement for
+the submodule span.
+
 ### `CRPCRD/FinitePureKernel.lean` — finite real specialization of Proposition 4.2
 
 For a finite real-valued state, formalizes:
@@ -86,8 +94,10 @@ kernel convention issue in Proposition 4.2.
 ## Not yet formalized
 
 The coordinate nonzero-minor condition in Proposition 13.9 has not yet
-been connected formally to abstract pairwise linear independence, and
-the full three-vector span dimension conclusion remains open.
+been connected formally to abstract pairwise linear independence.
+The new ThirdDirection.lean proves that the cross product is outside
+the explicit span of the inputs, but the full submodule finrank
+conclusion remains open.
 The representation-theoretic naturality classification of Theorems
 13.1 and 13.4, required for the full Proposition 20.2 argument, is
 also not formalized.
