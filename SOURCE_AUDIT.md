@@ -12,6 +12,17 @@ been represented.
 
 ## Three-Dimensional Closure paper
 
+### Proposition 4.8 and Corollary 4.9 — complementary zero readout
+
+Source: Section 4, equations (7)–(8) and Corollary 4.9
+(PDF pp. 8–9).
+
+ComplementaryZeroReadout.lean formalizes the pair-sum observation
+B(x₊, x₋) = x₊ + x₋ and proves that every pair (a, -a) with a ≠ 0
+is a nonzero state with zero readout. It then derives that this
+observation is not injective. This is the finite real two-component
+statement in the paper, not a claim about arbitrary observation maps.
+
 ### Theorem 13.7 — degree matching
 
 Source: Section 13, equations (148) and Theorem 13.7 (PDF pp. 34–35).
@@ -168,8 +179,9 @@ The warnings reported there concern unreachable tactics and redundant
 
 That successful build verifies the repository state before the
 subsequent addition of `pureKernelQuadratic_eq_explicit`. The finite double-sum identity, operator-pairing identity/positivity,
-finite-sampling symmetry/positivity results, and finite real
-single-readout kernel lemma have been committed after that successful
-build; these additions are pending the user's next local build. No claim is made that the full source papers,
+finite-sampling symmetry/positivity results, finite real
+single-readout kernel lemma, and complementary zero-readout result
+have been committed after that successful build; these additions are
+pending the user's next local build. No claim is made that the full source papers,
 their continuum results, or their global geometric conclusions have
 been formalized.
