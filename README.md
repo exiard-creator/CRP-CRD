@@ -1,8 +1,8 @@
-# CRP-CRD Lean
+# CRP-CRO Lean
 
 A Lean 4 formalization project for selected mathematical results in the
 Complementary Relational Principle (CRP) and Complementary Relational
-Dynamics (CRD) papers.
+Oynamics (CRD) papers.
 
 ## Source papers
 
