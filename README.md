@@ -1,21 +1,35 @@
 # CRP-CRD Lean
 
-Lean 4 formalization project for the mathematical statements in the
+Lean 4 formalization project for mathematical statements in the
 Complementary Relational Principle (CRP) and Complementary Relational
 Dynamics (CRD) papers.
 
-## Current scope
+## Formalized so far
 
-The first formalized result is the degree-counting criterion from
-Theorem 13.7 of **CRP/CRD Three-Dimensional Closure**:
+### Theorem 13.7: same-type Hodge degree criterion
 
-- the wedge product of two one-forms has degree 2;
-- in dimension \(n\), its Hodge dual has degree \(n-2\);
-- for \(n \ge 2\), this output has degree 1 if and only if \(n=3\).
+- The wedge product of two one-forms has degree 2.
+- In dimension \\(n\\), its Hodge dual has degree \\(n-2\\).
+- For \\(n \\ge 2\\), this output has degree 1 if and only if \\(n=3\\).
 
-This is a conditional mathematical statement about form degrees. It does
-not prove that physical space must be three-dimensional, and it does not
-derive a metric, orientation, or Hodge star from CRP/CRD alone.
+This is a conditional statement about form degrees. It does not prove
+that physical space must be three-dimensional, nor derive a metric,
+orientation, or Hodge star from CRP/CRD alone.
+
+### Proposition 13.9 and Theorem 13.11: coordinate cross-product identities
+
+The file `CRPCRD/CrossProduct.lean` defines vectors as coordinate
+functions `Fin 3 → ℝ` and defines the usual cross product explicitly.
+It proves:
+
+- orthogonality of the cross product to each input;
+- both vector triple-product identities (equations (153) and (154));
+- membership of the two repeated cross products in the linear span
+  of the original two vectors.
+
+The nonzero conclusion under linear independence and the resulting
+three-dimensional span statement in the full Proposition 13.9 are not
+yet formalized.
 
 ## Project setup
 
@@ -29,15 +43,17 @@ lake exe cache get
 lake build
 ```
 
-## Planned formalization order
+## Next formalization steps
 
-1. Three-dimensional Hodge degree criterion (Theorem 13.7).
-2. Nondegenerate third-direction generation (Proposition 13.9).
-3. Closure under repeated cross products (Theorem 13.11).
-4. Minimal primitive-structure condition and the conditional 7D exclusion
-   (Definition 20.1 / Proposition 20.2).
-5. Omnidirectional relation-kernel results, with assumptions made explicit.
+1. Complete Proposition 13.9: prove the cross product is nonzero when
+   the two input vectors are linearly independent, then formalize the
+   three-dimensional span conclusion.
+2. Formalize the minimal primitive-structure condition and the
+   conditional 7D exclusion (Definition 20.1 / Proposition 20.2),
+   keeping the paper's assumptions explicit.
+3. Formalize selected omnidirectional relation-kernel results, starting
+   with finite-dimensional versions where the hypotheses can be stated
+   precisely.
 
-Each result will be formalized only to the extent that its hypotheses and
-mathematical objects are represented in Lean. Physical interpretation and
-empirical validity are separate questions.
+Formal proof of a mathematical statement does not by itself establish
+its physical interpretation or empirical validity.
