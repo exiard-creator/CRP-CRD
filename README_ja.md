@@ -1,6 +1,6 @@
-# CRP-CRD Lean
+# CRP-CRO Lean
 
-Complementary Relational Principle（CRP）および Complementary Relational Dynamics（CRD）に関する論文中の数学的命題を、Lean 4で形式化するプロジェクトです。
+Complementary Relational Principle（CRP）および Complementary Relational Oynamics（CRD）に関する論文中の数学的命題を、Lean 4で形式化するプロジェクトです。
 
 ## 参照論文
 
