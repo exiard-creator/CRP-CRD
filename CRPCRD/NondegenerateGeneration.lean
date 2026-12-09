@@ -49,9 +49,13 @@ theorem cross3_ne_zero_iff_nonzero_coordinate_minor
   · intro h
     by_contra hminor
     push_neg at hminor
+    rcases hminor with ⟨h12, h20, h01⟩
     apply h
     ext i
-    fin_cases i <;> simp [cross3, hminor]
+    fin_cases i
+    · simpa [cross3] using h12
+    · simpa [cross3] using h20
+    · simpa [cross3] using h01
   · exact cross3_ne_zero_of_nonzero_coordinate_minor a b
 
 /--
