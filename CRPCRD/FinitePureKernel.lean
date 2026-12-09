@@ -1,0 +1,63 @@
+import Mathlib
+
+/-!
+# Finite real pure-kernel model
+
+A finite-dimensional, real-scalar specialization of the factorized
+pure relation kernel in Section 4.1, especially Proposition 4.2, of
+"Omnidirectional Relational Dynamics".
+
+The paper writes Gamma_Psi(Ω,Ω') = Psi(Ω) Psi(Ω') and states positivity
+for a complex L2 space, while its proof identifies the quadratic form
+with an absolute square. For a complex-valued kernel, that identity
+normally requires a conjugation in one factor. To avoid silently
+repairing that convention, this file formalizes only the unambiguous
+finite real-valued specialization.
+
+No continuum integration, complex bundle, or trace-class operator
+claim is made here.
+-/
+
+namespace CRPCRD.Omnidirectional
+
+variable {n : ℕ}
+
+/-- The finite real pure kernel Γ(i,j) = ψ(i) ψ(j). -/
+def pureKernel (ψ : Fin n → ℝ) (i j : Fin n) : ℝ :=
+  ψ i * ψ j
+
+/--
+Finite kernel quadratic form in its factorized form.
+For real-valued ψ and f, this is the square of the scalar pairing.
+-/
+def pureKernelQuadratic (ψ f : Fin n → ℝ) : ℝ :=
+  (∑ i, ψ i * f i) ^ 2
+
+/-- Positivity of the finite real pure-kernel quadratic form. -/
+theorem pureKernelQuadratic_nonneg (ψ f : Fin n → ℝ) :
+    0 ≤ pureKernelQuadratic ψ f := by
+  exact sq_nonneg _
+
+/-- The integral-operator analogue: the output is a scalar multiple of ψ. -/
+def pureKernelOperator (ψ f : Fin n → ℝ) : Fin n → ℝ :=
+  fun i => ψ i * (∑ j, ψ j * f j)
+
+/-- The operator output lies in the one-dimensional span of ψ. -/
+theorem pureKernelOperator_mem_span (ψ f : Fin n → ℝ) :
+    pureKernelOperator ψ f ∈
+      Submodule.span ℝ ({ψ} : Set (Fin n → ℝ)) := by
+  unfold pureKernelOperator
+  have hψ : ψ ∈ Submodule.span ℝ ({ψ} : Set (Fin n → ℝ)) :=
+    Submodule.subset_span (by simp)
+  simpa [smul_eq_mul] using
+    (Submodule.smul_mem
+      (Submodule.span ℝ ({ψ} : Set (Fin n → ℝ)))
+      (∑ j, ψ j * f j) hψ)
+
+/-- Every output of the finite pure-kernel operator lies in span{ψ}. -/
+theorem pureKernelOperator_range_in_span (ψ : Fin n → ℝ) :
+    ∀ f, pureKernelOperator ψ f ∈
+      Submodule.span ℝ ({ψ} : Set (Fin n → ℝ)) :=
+  fun f => pureKernelOperator_mem_span ψ f
+
+end CRPCRD.Omnidirectional
