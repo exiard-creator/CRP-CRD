@@ -35,6 +35,27 @@ from pureKernel is not yet proved in this file.
 def pureKernelQuadratic (ψ f : Fin n → ℝ) : ℝ :=
   (∑ i, ψ i * f i) ^ 2
 
+/-- Explicit double-sum form of the finite real kernel quadratic form. -/
+def pureKernelQuadraticExplicit (ψ f : Fin n → ℝ) : ℝ :=
+  ∑ i, ∑ j, f i * pureKernel ψ i j * f j
+
+/-- The factorized quadratic form equals the explicit kernel double sum. -/
+theorem pureKernelQuadratic_eq_explicit (ψ f : Fin n → ℝ) :
+    pureKernelQuadratic ψ f = pureKernelQuadraticExplicit ψ f := by
+  unfold pureKernelQuadratic pureKernelQuadraticExplicit pureKernel
+  rw [pow_two]
+  calc
+    (∑ i, ψ i * f i) * (∑ j, ψ j * f j) =
+        ∑ i, ∑ j, (ψ i * f i) * (ψ j * f j) := by
+          rw [Finset.sum_mul]
+          simp_rw [Finset.mul_sum]
+    _ = ∑ i, ∑ j, f i * (ψ i * ψ j) * f j := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          apply Finset.sum_congr rfl
+          intro j hj
+          ring
+
 /-- Positivity of the finite real pure-kernel quadratic form. -/
 theorem pureKernelQuadratic_nonneg (ψ f : Fin n → ℝ) :
     0 ≤ pureKernelQuadratic ψ f := by
