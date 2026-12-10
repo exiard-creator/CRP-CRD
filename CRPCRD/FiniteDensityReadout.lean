@@ -600,4 +600,52 @@ theorem blochBallLinearDetector_constant_iff
   · rintro ⟨rfl, rfl, rfl⟩ ρ₁ ρ₂
     simp [blochBallLinearDetector]
 
+/--
+Rank-one intensity detector in Bloch coordinates for the normalized
+complex vector (p + i q, r + i s). This is the real-coordinate
+expansion of the expectation value against its rank-one projector.
+-/
+def complexRankOneBlochDetector (p q r s : ℝ)
+    (ρ : FiniteBlochBallState) : ℝ :=
+  ((p ^ 2 + q ^ 2) * (1 + ρ.z) +
+    (r ^ 2 + s ^ 2) * (1 - ρ.z)) / 2 +
+    (p * r + q * s) * ρ.x + (p * s - q * r) * ρ.y
+
+/--
+For a normalized complex detector vector, its Bloch-coordinate
+intensity is one-half plus a real linear functional of the Bloch vector.
+-/
+theorem complexRankOneBlochDetector_eq_const_add_linear
+    (p q r s : ℝ)
+    (hunit : p ^ 2 + q ^ 2 + r ^ 2 + s ^ 2 = 1)
+    (ρ : FiniteBlochBallState) :
+    complexRankOneBlochDetector p q r s ρ =
+      1 / 2 + blochBallLinearDetector
+        (p * r + q * s) (p * s - q * r)
+        ((p ^ 2 + q ^ 2 - r ^ 2 - s ^ 2) / 2) ρ := by
+  simp [complexRankOneBlochDetector, blochBallLinearDetector]
+  nlinarith [hunit]
+
+/--
+Every normalized complex rank-one intensity detector, expressed in
+Bloch coordinates, is non-injective on the three-dimensional unit ball.
+This remains a Bloch-coordinate statement; the state-to-Hermitian-
+matrix equivalence is not formalized in this module.
+-/
+theorem complexRankOneBlochDetector_not_injective
+    (p q r s : ℝ)
+    (hunit : p ^ 2 + q ^ 2 + r ^ 2 + s ^ 2 = 1) :
+    ¬ Function.Injective (complexRankOneBlochDetector p q r s) := by
+  intro hinj
+  let α : ℝ := p * r + q * s
+  let β : ℝ := p * s - q * r
+  let γ : ℝ := (p ^ 2 + q ^ 2 - r ^ 2 - s ^ 2) / 2
+  have hlin : Function.Injective (blochBallLinearDetector α β γ) := by
+    intro ρ₁ ρ₂ hread
+    apply hinj
+    rw [complexRankOneBlochDetector_eq_const_add_linear p q r s hunit ρ₁,
+      complexRankOneBlochDetector_eq_const_add_linear p q r s hunit ρ₂]
+    simpa [α, β, γ] using congrArg (fun x : ℝ => 1 / 2 + x) hread
+  exact blochBallLinearDetector_not_injective α β γ hlin
+
 end CRPCRD.Omnidirectional
