@@ -1067,4 +1067,42 @@ theorem HermitianMatrix2Entries.positive_iff_det_nonneg
   · exact H.det_nonneg_of_positive htrace
   · exact H.positive_of_det_nonneg htrace
 
+/--
+A Hermitian observable has constant expectation on every trace-one
+density state exactly when it is a scalar multiple of the identity.
+-/
+theorem hermitianLinearDetector_constant_iff
+    (α β γ δ : ℝ) :
+    (∀ ρ₁ ρ₂ : FiniteHermitianDensity2,
+      hermitianLinearDetector α β γ δ ρ₁ =
+        hermitianLinearDetector α β γ δ ρ₂) ↔
+      α = δ ∧ β = 0 ∧ γ = 0 := by
+  constructor
+  · intro h
+    have hBloch :
+        ∀ ρ₁ ρ₂ : FiniteBlochBallState,
+          blochBallLinearDetector β γ ((α - δ) / 2) ρ₁ =
+            blochBallLinearDetector β γ ((α - δ) / 2) ρ₂ := by
+      intro ρ₁ ρ₂
+      have hdet := h
+        (blochBallToHermitianDensity ρ₁)
+        (blochBallToHermitianDensity ρ₂)
+      rw [hermitianLinearDetector_eq_bloch,
+        hermitianLinearDetector_eq_bloch] at hdet
+      linarith
+    have hcoeff :=
+      (blochBallLinearDetector_constant_iff
+        β γ ((α - δ) / 2)).mp hBloch
+    exact ⟨by linarith [hcoeff.2.2], hcoeff.1, hcoeff.2.1⟩
+  · rintro ⟨hαδ, hβ, hγ⟩ ρ₁ ρ₂
+    calc
+      hermitianLinearDetector α β γ δ ρ₁ = α := by
+        simp [hermitianLinearDetector, hβ, hγ, hαδ]
+        rw [ρ₁.trace_one]
+        ring
+      _ = hermitianLinearDetector α β γ δ ρ₂ := by
+        simp [hermitianLinearDetector, hβ, hγ, hαδ]
+        rw [ρ₂.trace_one]
+        ring
+
 end CRPCRD.Omnidirectional
