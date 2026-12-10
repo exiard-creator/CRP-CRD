@@ -457,6 +457,16 @@ prediction; the maximum of their two target errors is at least half
 the distance between their true targets.
 
 
+### Proposition 9.3 — finite weighted-graph Dirichlet form
+
+FiniteDirichlet.lean defines a weighted finite directional energy as a
+sum of nonnegative edge weights times squared differences. It proves
+nonnegativity and exact equality with the expanded off-diagonal
+kernel expression. This is a finite graph analogue; the sphere-
+indexed continuum Laplacian, its spectrum, and its analytic domain
+remain unformalized.
+
+
 ### Theorem 9.4 and Corollary 9.5 — finite spectral-sector analogue
 
 FiniteSpectralSectors.lean defines a diagonal finite-mode operator
@@ -466,15 +476,6 @@ entries between distinct spectral values preserves each spectral
 sector. This is a finite coordinate analogue only; the continuum
 sphere-indexed Laplacian, spherical harmonics, and anisotropic
 coupling estimates remain unformalized.
-
-### Proposition 9.3 — finite weighted-graph Dirichlet form
-
-FiniteDirichlet.lean defines a weighted finite directional energy as a
-sum of nonnegative edge weights times squared differences. It proves
-nonnegativity and exact equality with the expanded off-diagonal
-kernel expression. This is a finite graph analogue; the sphere-
-indexed continuum Laplacian, its spectrum, and its analytic domain
-remain unformalized.
 
 
 ### Theorem 10.1 — finite discrete block-memory analogue
