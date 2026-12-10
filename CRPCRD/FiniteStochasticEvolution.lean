@@ -28,6 +28,29 @@ structure FiniteStochasticKernel (n : ℕ) where
   weight_nonneg : ∀ i j, 0 ≤ weight i j
   column_sum_one : ∀ j, ∑ i, weight i j = 1
 
+/--
+Composition of two column-stochastic kernels, with K acting after L.
+-/
+def finiteStochasticKernelComp {n : ℕ}
+    (K L : FiniteStochasticKernel n) : FiniteStochasticKernel n where
+  weight i j := ∑ k, K.weight i k * L.weight k j
+  weight_nonneg i j := by
+    apply Finset.sum_nonneg
+    intro k hk
+    exact mul_nonneg (K.weight_nonneg i k) (L.weight_nonneg k j)
+  column_sum_one j := by
+    calc
+      (∑ i, ∑ k, K.weight i k * L.weight k j) =
+          ∑ k, ∑ i, K.weight i k * L.weight k j := by
+            rw [Finset.sum_comm]
+      _ = ∑ k, (∑ i, K.weight i k) * L.weight k j := by
+            apply Finset.sum_congr rfl
+            intro k hk
+            rw [← Finset.sum_mul]
+      _ = ∑ k, L.weight k j := by
+            simp [K.column_sum_one]
+      _ = 1 := L.column_sum_one j
+
 /-- One discrete evolution step by a column-stochastic kernel. -/
 def finiteStochasticEvolution {n : ℕ}
     (K : FiniteStochasticKernel n) (ρ : FiniteProbabilityState n) :
