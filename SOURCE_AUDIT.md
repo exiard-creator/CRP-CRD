@@ -163,7 +163,7 @@ A further kernel-characterization theorem has been added: for nonzero
 ψ, the finite rank-one operator annihilates f exactly when the scalar
 pairing Σᵢ ψ(i)f(i) vanishes. This is a finite real algebraic statement;
 it does not assert the continuum or complex-valued operator result.
-The module also proves symmetry of the mixed pairing
+The operator is now explicitly shown to factor as the scalar pairing with ψ times ψ itself. Pairing its output again with ψ gives the original scalar pairing multiplied by the coordinate squared norm Σᵢ ψ(i)². The module also proves symmetry of the mixed pairing
 Σᵢ g(i)(Kψ f)(i) = Σᵢ f(i)(Kψ g)(i), which is the finite
 real self-adjointness identity for this rank-one operator, and proves
 that the operator maps the zero input to zero.
@@ -209,9 +209,10 @@ argument was made explicit, the conditional kernel witness was marked
 noncomputable, and the coefficient and kernel calculations were corrected.
 The user reported `Build completed successfully.` for the repository
 state before the finite-kernel kernel-characterization theorem was added.
-The kernel-characterization theorem and the later mixed-pairing symmetry
-and zero-input lemmas were committed after that report and therefore
-remain unverified by a subsequent local build. The assistant environment
+The kernel-characterization theorem, mixed-pairing symmetry and zero-input
+lemmas, and the later factorization and state-pairing identities were
+committed after that report and therefore remain unverified by a subsequent
+local build. The assistant environment
 does not have Lean or Lake installed, so it cannot honestly report a
 local compiler check. Warnings in AbstractIndependence.lean concerned
 unreachable tactics and redundant `ring` calls; they did not prevent the
