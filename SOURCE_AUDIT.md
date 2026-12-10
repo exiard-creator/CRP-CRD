@@ -245,7 +245,10 @@ non-injective linear functional on density operators when the
 admitted Hilbert space has dimension at least two. SingleReadout.lean
 proves a finite real linear-functional analogue: every scalar linear
 functional on a three-coordinate real state space has a nontrivial
-kernel and is therefore non-injective.
+kernel and is therefore non-injective. It now also proves the general
+rank-nullity statement that every real linear map from a finite-
+dimensional vector space of dimension at least two into ℝ is
+non-injective.
 
 FiniteDensityReadout.lean adds an explicit finite-dimensional
 density-matrix example. It represents real symmetric 2×2 matrices by
