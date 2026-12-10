@@ -1,0 +1,77 @@
+import Mathlib
+
+/-!
+# Finite algebraic gauge transport
+
+This module isolates the group-theoretic part of local gauge transport:
+cocycle identities are preserved by vertex-wise changes of frame, and
+closed-loop holonomy changes by conjugation at its base vertex.
+
+No topology, bundles, continuity, or analytic parallel transport is
+assumed here.
+-/
+
+namespace CRPCRD.Omnidirectional
+
+variable {V G : Type*} [Group G]
+
+/--
+Gauge-transform an arrow from vertex i to vertex j. The convention is
+that arrows compose as g(j,k) * g(i,j) = g(i,k).
+-/
+def gaugeTransform (h : V → G) (g : V → V → G)
+    (i j : V) : G :=
+  h j * g i j * (h i)⁻¹
+
+/-- The identity frame change leaves every transport element unchanged. -/
+theorem gaugeTransform_one (g : V → V → G) (i j : V) :
+    gaugeTransform (fun _ : V => (1 : G)) g i j = g i j := by
+  simp [gaugeTransform]
+
+/--
+A vertex-wise gauge transformation preserves the transition cocycle.
+The composition convention is g(j,k) * g(i,j) = g(i,k).
+-/
+theorem gaugeTransform_cocycle
+    (h : V → G) (g : V → V → G)
+    (hcocycle : ∀ i j k, g j k * g i j = g i k)
+    (i j k : V) :
+    gaugeTransform h g j k * gaugeTransform h g i j =
+      gaugeTransform h g i k := by
+  simp [gaugeTransform, mul_assoc, hcocycle]
+
+/--
+Applying gauge changes h and then k is the same as applying the
+single gauge change whose value at each vertex is k(v) * h(v).
+-/
+theorem gaugeTransform_compose
+    (h k : V → G) (g : V → V → G) (i j : V) :
+    gaugeTransform k (gaugeTransform h g) i j =
+      gaugeTransform (fun v => k v * h v) g i j := by
+  simp [gaugeTransform, mul_assoc]
+
+/--
+The holonomy around the three-edge loop i → j → k → i is conjugated
+by the gauge element at its base vertex i.
+-/
+theorem gaugeTransform_triangle_holonomy
+    (h : V → G) (g : V → V → G) (i j k : V) :
+    gaugeTransform h g k i *
+        (gaugeTransform h g j k * gaugeTransform h g i j) =
+      h i * (g k i * (g j k * g i j)) * (h i)⁻¹ := by
+  simp [gaugeTransform, mul_assoc]
+
+/--
+The conjugacy class of a triangle holonomy is unchanged by a
+vertex-wise gauge transformation: the transformed holonomy is
+obtained by conjugating the original one at the base vertex.
+-/
+theorem gaugeTransform_triangle_holonomy_conjugate
+    (h : V → G) (g : V → V → G) (i j k : V) :
+    ∃ q : G,
+      gaugeTransform h g k i *
+          (gaugeTransform h g j k * gaugeTransform h g i j) =
+        q * (g k i * (g j k * g i j)) * q⁻¹ :=
+  ⟨h i, gaugeTransform_triangle_holonomy h g i j k⟩
+
+end CRPCRD.Omnidirectional
