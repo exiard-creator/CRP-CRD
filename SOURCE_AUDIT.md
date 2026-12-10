@@ -617,6 +617,7 @@ in progress:
 - Exact finite discrete block-memory decomposition for a coupled resolved–unresolved scalar system.
 - Nonlinear causal-history dependence and exact homogeneous-plus-accumulated-memory decomposition for a finite discrete recurrence.
 - Positivity and total-mass preservation under finite column-stochastic evolution, closure and associativity of kernel composition, and sequential/composed evolution equivalence.
+- Two-level diagonal-unitary conjugation preserving Hermitian trace-one positivity, phase-composition law, and a bounded-readout scalar damped connection recurrence estimate.
 - Exact four-cell double-odd phase contrast and cancellation of preparation-only and loop-only terms.
 - Finite weighted-graph Dirichlet positivity, expanded off-diagonal kernel identity, and exact constant-profile characterization of the zero-energy kernel for positive complete graphs.
 - Nonnegativity, strict monotonicity, injectivity, and unique zero mode of the scalar spherical degree eigenvalue ℓ(ℓ+1), finite spectral-sector support, and preservation under block-diagonal mode coupling.
