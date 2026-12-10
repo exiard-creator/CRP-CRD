@@ -95,31 +95,32 @@ theorem firstCoordinateDetector_not_injective :
 A one-parameter family of real density matrices with fixed diagonal
 entries and variable off-diagonal coherence.
 -/
-def densityStateOffDiagonal (t : ℝ) : FiniteRealDensity2 where
+def densityStateOffDiagonal (t : ℝ) (ht : |t| ≤ 1 / 2) :
+    FiniteRealDensity2 where
   matrix := ⟨(1 / 2 : ℝ), t, (1 / 2 : ℝ)⟩
   positive := by
     intro x y
     simp [RealSymmetricMatrix2.quadratic]
-    intro ht
-    have hxy1 : 0 ≤ (x + y) ^ 2 := sq_nonneg (x + y)
-    have hxy2 : 0 ≤ (x - y) ^ 2 := sq_nonneg (x - y)
-    constructor <;> linarith
+    have ht' := abs_le.mp ht
+    rcases ht' with ⟨htlo, hthi⟩
+    nlinarith [sq_nonneg (x + y), sq_nonneg (x - y)]
   trace_one := by
     simp [RealSymmetricMatrix2.HasTraceOne]
 
 /-- The diagonal detector is independent of the coherence parameter. -/
-theorem offDiagonal_family_same_detector (s t : ℝ) :
-    firstCoordinateDetector (densityStateOffDiagonal s) =
-      firstCoordinateDetector (densityStateOffDiagonal t) := by
+theorem offDiagonal_family_same_detector
+    (s t : ℝ) (hs : |s| ≤ 1 / 2) (ht : |t| ≤ 1 / 2) :
+    firstCoordinateDetector (densityStateOffDiagonal s hs) =
+      firstCoordinateDetector (densityStateOffDiagonal t ht) := by
   rfl
 
 /-- A nonzero coherence parameter gives a state distinct from the
 maximally mixed state, without changing the diagonal detector output. -/
 theorem offDiagonal_family_noninjective
-    {t : ℝ} (ht : t ≠ 0) :
-    densityStateOffDiagonal t ≠ densityStateOffDiagonal 0 ∧
-      firstCoordinateDetector (densityStateOffDiagonal t) =
-        firstCoordinateDetector (densityStateOffDiagonal 0) := by
+    {t : ℝ} (ht : |t| ≤ 1 / 2) (ht0 : t ≠ 0) :
+    densityStateOffDiagonal t ht ≠ densityStateOffDiagonal 0 (by norm_num) ∧
+      firstCoordinateDetector (densityStateOffDiagonal t ht) =
+        firstCoordinateDetector (densityStateOffDiagonal 0 (by norm_num)) := by
   constructor
   · intro h
     have hb := congrArg
