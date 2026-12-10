@@ -274,12 +274,12 @@ model. A separate `FiniteBlochBallState` model now represents a
 three-coordinate unit ball and proves that every real linear scalar
 detector on that ball is non-injective. It also characterizes the
 constant detectors exactly: all three coefficients must vanish.
-The module further writes the intensity of an arbitrary normalized
-complex two-component detector vector (p+iq,r+is) as one-half plus
-a real linear functional of the Bloch coordinates, and derives
-non-injectivity for every such detector. It proves that the three
-real Bloch coefficients of a normalized complex detector vector
-have unit squared norm. A finite Hermitian 2×2 density-state encoding
+The module further writes the intensity of an arbitrary complex
+two-component detector vector (p+iq,r+is) as a constant plus a real
+linear functional of the Bloch coordinates, and derives
+non-injectivity without requiring the detector vector to be
+normalized. For normalized detector vectors, it also proves that the
+three real Bloch coefficients have unit squared norm. A finite Hermitian 2×2 density-state encoding
 is now defined by its two real diagonal entries and the real and
 imaginary parts of the upper off-diagonal entry. Positivity is encoded
 by the standard 2×2 determinant condition re²+im² ≤ a*d; trace one
@@ -289,8 +289,8 @@ nonnegative for every vector, establishing positive semidefiniteness
 of the encoded Hermitian matrix. The module constructs conversions
 between this Hermitian encoding and the three-coordinate unit ball
 and proves both roundtrip identities. It also transfers the
-normalized complex rank-one detector non-injectivity theorem to this
-Hermitian density-state encoding.
+complex rank-one detector non-injectivity theorem, without a
+normalization restriction, to this Hermitian density-state encoding.
 This is a finite two-dimensional complex-state formalization, not
 the arbitrary-dimensional complex Hilbert-space theorem in
 Proposition 5.1, which remains unformalized. Global closure (Proposition
