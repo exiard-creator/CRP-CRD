@@ -213,4 +213,81 @@ theorem firstCoordinateDetector_family_noninjective :
     (offDiagonal_family_noninjective (by norm_num) (by norm_num)).1,
     (offDiagonal_family_noninjective (by norm_num) (by norm_num)).2⟩
 
+/--
+The rank-one detector associated with the real unit vector (u,v):
+D(ρ) = (u,v) ρ (u,v)ᵀ.
+-/
+def realRankOneDetector (u v : ℝ) (ρ : FiniteRealDensity2) : ℝ :=
+  u ^ 2 * ρ.matrix.a + (2 * u * v) * ρ.matrix.b +
+    v ^ 2 * ρ.matrix.c
+
+/--
+A pure density state whose detector vector has overlap 1/√2.
+Its matrix entries are written without square roots.
+-/
+def densityStateForVectorPlus (u v : ℝ)
+    (hunit : u ^ 2 + v ^ 2 = 1) : FiniteRealDensity2 where
+  matrix := ⟨(1 / 2 : ℝ) - u * v,
+    (u ^ 2 - v ^ 2) / 2, (1 / 2 : ℝ) + u * v⟩
+  positive := by
+    intro x y
+    simp [RealSymmetricMatrix2.quadratic]
+    nlinarith [
+      sq_nonneg ((u - v) * x + (u + v) * y)
+    ]
+  trace_one := by
+    simp [RealSymmetricMatrix2.HasTraceOne]
+
+/--
+The second pure state has the same rank-one detector value, but the
+opposite off-diagonal coherence.
+-/
+def densityStateForVectorMinus (u v : ℝ)
+    (hunit : u ^ 2 + v ^ 2 = 1) : FiniteRealDensity2 where
+  matrix := ⟨(1 / 2 : ℝ) + u * v,
+    -(u ^ 2 - v ^ 2) / 2, (1 / 2 : ℝ) - u * v⟩
+  positive := by
+    intro x y
+    simp [RealSymmetricMatrix2.quadratic]
+    nlinarith [
+      sq_nonneg ((u + v) * x + (v - u) * y)
+    ]
+  trace_one := by
+    simp [RealSymmetricMatrix2.HasTraceOne]
+
+/-- Both distinct states give exactly one-half for the same
+normalized real rank-one detector. -/
+theorem realRankOneDetector_same_on_constructed_states
+    (u v : ℝ) (hunit : u ^ 2 + v ^ 2 = 1) :
+    realRankOneDetector u v (densityStateForVectorPlus u v hunit) =
+      realRankOneDetector u v (densityStateForVectorMinus u v hunit) := by
+  simp [realRankOneDetector, densityStateForVectorPlus,
+    densityStateForVectorMinus]
+  nlinarith [hunit]
+
+/-- The two constructed density matrices are distinct for every
+normalized real detector vector. -/
+theorem densityStateForVectorPlus_ne_minus
+    (u v : ℝ) (hunit : u ^ 2 + v ^ 2 = 1) :
+    densityStateForVectorPlus u v hunit ≠
+      densityStateForVectorMinus u v hunit := by
+  intro h
+  have ha := congrArg
+    (fun ρ : FiniteRealDensity2 => ρ.matrix.a) h
+  have hb := congrArg
+    (fun ρ : FiniteRealDensity2 => ρ.matrix.b) h
+  simp [densityStateForVectorPlus, densityStateForVectorMinus] at ha hb
+  nlinarith [hunit]
+
+/--
+No normalized real rank-one detector is injective on the finite
+real 2×2 density-state space.
+-/
+theorem realRankOneDetector_not_injective
+    (u v : ℝ) (hunit : u ^ 2 + v ^ 2 = 1) :
+    ¬ Function.Injective (realRankOneDetector u v) := by
+  intro hinj
+  exact densityStateForVectorPlus_ne_minus u v hunit
+    (hinj (realRankOneDetector_same_on_constructed_states u v hunit))
+
 end CRPCRD.Omnidirectional
