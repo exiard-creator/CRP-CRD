@@ -245,7 +245,8 @@ unformalized.
 FiniteWinding.lean proves that the sum of consecutive increments
 along a finite real phase lift telescopes to the endpoint difference.
 A perturbation with equal endpoint values therefore preserves the
-total increment. This is an endpoint-increment identity only; the
+total increment and its integer winding label. This is a finite
+real phase-lift identity only; the
 topological degree of a continuous circle-valued field and the full
 nodal winding conservation theorem remain unformalized.
 
