@@ -1,0 +1,48 @@
+import Mathlib
+
+/-!
+# Finite phase-increment conservation
+
+A discrete endpoint-increment analogue of the nodal winding
+conservation claim in Theorem 24.1 of
+"Complementary Relational Dynamics and Three-Dimensional Closure".
+
+The sum of consecutive phase increments telescopes to the endpoint
+difference. Adding a perturbation with equal values at the two
+endpoints therefore leaves the total increment unchanged. This is a
+finite real phase-lift identity; it does not define the topological
+degree of a continuous circle-valued field or prove the full nodal
+winding theorem.
+-/
+
+namespace CRPCRD
+
+/-- Sum of consecutive phase increments along a finite sampled path. -/
+def finitePhaseIncrementSum (θ : ℕ → ℝ) (n : ℕ) : ℝ :=
+  ∑ i ∈ Finset.range n, (θ (i + 1) - θ i)
+
+/-- The total finite phase increment telescopes to the endpoint difference. -/
+theorem finitePhaseIncrementSum_eq_endpoint_difference
+    (θ : ℕ → ℝ) (n : ℕ) :
+    finitePhaseIncrementSum θ n = θ n - θ 0 := by
+  induction n with
+  | zero =>
+      simp [finitePhaseIncrementSum]
+  | succ n ih =>
+      simp [finitePhaseIncrementSum, Finset.sum_range_succ, ih]
+      ring
+
+/--
+A perturbation with equal endpoint values leaves the total finite
+phase increment unchanged.
+-/
+theorem finitePhaseIncrementSum_invariant_of_periodic_perturbation
+    (θ δ : ℕ → ℝ) (n : ℕ) (hperiodic : δ n = δ 0) :
+    finitePhaseIncrementSum (fun i => θ i + δ i) n =
+      finitePhaseIncrementSum θ n := by
+  rw [finitePhaseIncrementSum_eq_endpoint_difference,
+    finitePhaseIncrementSum_eq_endpoint_difference]
+  rw [hperiodic]
+  ring
+
+end CRPCRD
