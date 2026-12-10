@@ -424,4 +424,39 @@ theorem realEntryLinearDetector_not_injective
     · have : λ * A = 0 := by linarith [hb]
       exact ht this
 
+/--
+A real entry-linear detector is constant on the entire trace-one
+density-state space exactly when its diagonal coefficients agree
+and its off-diagonal coefficient vanishes.
+-/
+theorem realEntryLinearDetector_constant_iff
+    (α β γ : ℝ) :
+    (∀ ρ₁ ρ₂ : FiniteRealDensity2,
+      realEntryLinearDetector α β γ ρ₁ =
+        realEntryLinearDetector α β γ ρ₂) ↔
+      α = γ ∧ β = 0 := by
+  constructor
+  · intro h
+    have hdiag := h densityStateA
+      (densityStateDiagonalShift (1 / 4) (by norm_num))
+    have hoff := h densityStateA
+      (densityStateOffDiagonal (1 / 4) (by norm_num))
+    constructor
+    · simp [realEntryLinearDetector, densityStateA,
+        densityStateDiagonalShift] at hdiag
+      nlinarith
+    · simp [realEntryLinearDetector, densityStateA,
+        densityStateOffDiagonal] at hoff
+      nlinarith
+  · rintro ⟨hαγ, hβ⟩ ρ₁ ρ₂
+    have ht₁ := ρ₁.trace_one
+    have ht₂ := ρ₂.trace_one
+    simp [realEntryLinearDetector, hβ, hαγ]
+    calc
+      α * ρ₁.matrix.a + α * ρ₁.matrix.c =
+          α * (ρ₁.matrix.a + ρ₁.matrix.c) := by ring
+      _ = α := by rw [ht₁]; ring
+      _ = α * (ρ₂.matrix.a + ρ₂.matrix.c) := by rw [ht₂]; ring
+      _ = α * ρ₂.matrix.a + α * ρ₂.matrix.c := by ring
+
 end CRPCRD.Omnidirectional
