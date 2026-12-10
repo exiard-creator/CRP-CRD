@@ -188,9 +188,10 @@ theorem pathTransport_relative_loop
         (pathTransport g start first).1⁻¹ *
           (pathTransport g start second).1 := by
   rw [pathTransport_append]
+  dsimp
   rw [← hend]
   rw [pathTransport_reverse g hinv start first]
-  simp
+  rfl
 
 /--
 Traversing any finite path and then traversing its constructed reverse
@@ -203,7 +204,9 @@ theorem pathTransport_path_reverse_roundtrip
     pathTransport g start
       (vertices ++ reversePathVertices start vertices) =
         (1, start) := by
-  rw [pathTransport_append, pathTransport_reverse g hinv start vertices]
+  rw [pathTransport_append]
+  dsimp
+  rw [pathTransport_reverse g hinv start vertices]
   simp
 
 /--
