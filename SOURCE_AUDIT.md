@@ -549,7 +549,7 @@ in progress:
 - Finite spinor half-angle composition law and return at 0, 2π, and 4π, together with the coherent-reference interference expansion and the exact cross-term criterion for readout equality.
 - Exact finite discrete block-memory decomposition for a coupled resolved–unresolved scalar system.
 - Exact four-cell double-odd phase contrast and cancellation of preparation-only and loop-only terms.
-- Finite weighted-graph Dirichlet positivity and expanded off-diagonal kernel identity.
+- Finite weighted-graph Dirichlet positivity, expanded off-diagonal kernel identity, and zero energy for constant profiles.
 - Strict monotonicity of the scalar spherical degree eigenvalue ℓ(ℓ+1), finite spectral-sector support, and preservation under block-diagonal mode coupling.
 - Finite antisymmetric-current divergence cancellation and total-density conservation.
 - Type-level global update composition with explicit observation, promotion, re-insertion, and evolution maps.
