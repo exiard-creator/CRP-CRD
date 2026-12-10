@@ -93,4 +93,48 @@ theorem nonzero_futureReadout_breaks_invariance
     LinearMap.mem_ker.mp (hInv tstar σ hσ)
   exact hfuture hzero
 
+/--
+Separation of two states in the same initial observation fiber.
+
+If two states have equal initial readout but different readouts after
+one allowed evolution, their difference is initially invisible and
+becomes visible under that evolution.
+-/
+theorem sameFiber_future_separation
+    [Ring R] [AddCommGroup V] [AddCommGroup W]
+    (U : T → V →ₗ[R] V)
+    (B : V →ₗ[R] W)
+    (σ₁ σ₂ : V) (tstar : T)
+    (hinitial : B σ₁ = B σ₂)
+    (hfuture : B (U tstar σ₁) ≠ B (U tstar σ₂)) :
+    B (σ₁ - σ₂) = 0 ∧
+      B (U tstar (σ₁ - σ₂)) ≠ 0 := by
+  constructor
+  · rw [map_sub, hinitial, sub_self]
+  · have hdiff : B (U tstar σ₁ - U tstar σ₂) ≠ 0 :=
+      sub_ne_zero.mpr hfuture
+    simpa only [map_sub] using hdiff
+
+/--
+A linear evolution that separates one observation fiber cannot
+preserve the observation kernel.
+-/
+theorem sameFiber_separation_breaks_invariance
+    [Ring R] [AddCommGroup V] [AddCommGroup W]
+    (U : T → V →ₗ[R] V)
+    (B : V →ₗ[R] W)
+    (σ₁ σ₂ : V) (tstar : T)
+    (hinitial : B σ₁ = B σ₂)
+    (hfuture : B (U tstar σ₁) ≠ B (U tstar σ₂)) :
+    ¬ (∀ t σ, σ ∈ LinearMap.ker B →
+      U t σ ∈ LinearMap.ker B) := by
+  obtain ⟨hzero, hvisible⟩ :=
+    sameFiber_future_separation U B σ₁ σ₂ tstar hinitial hfuture
+  intro hInv
+  have hhidden :
+      B (U tstar (σ₁ - σ₂)) = 0 :=
+    LinearMap.mem_ker.mp
+      (hInv tstar (σ₁ - σ₂) (LinearMap.mem_ker.mpr hzero))
+  exact hvisible hhidden
+
 end CRPCRD
