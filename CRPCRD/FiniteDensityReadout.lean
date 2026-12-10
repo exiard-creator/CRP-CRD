@@ -704,6 +704,65 @@ theorem finiteHermitianDensity_d_nonneg
       ρ.positive
   linarith
 
+
+/--
+The real quadratic form of the encoded Hermitian matrix
+[[a, re - i im], [re + i im, d]] on a complex vector
+(u₁ + i u₂, v₁ + i v₂).
+-/
+def FiniteHermitianDensity2.quadratic
+    (ρ : FiniteHermitianDensity2)
+    (u₁ u₂ v₁ v₂ : ℝ) : ℝ :=
+  ρ.a * (u₁ ^ 2 + u₂ ^ 2) +
+    ρ.d * (v₁ ^ 2 + v₂ ^ 2) +
+    2 * ρ.re * (u₁ * v₁ + u₂ * v₂) +
+    2 * ρ.im * (u₁ * v₂ - u₂ * v₁)
+
+/--
+The determinant positivity condition for a trace-one Hermitian 2×2
+matrix implies nonnegativity of its quadratic form on every complex
+two-component vector.
+-/
+theorem finiteHermitianDensity_quadratic_nonneg
+    (ρ : FiniteHermitianDensity2)
+    (u₁ u₂ v₁ v₂ : ℝ) :
+    0 ≤ ρ.quadratic u₁ u₂ v₁ v₂ := by
+  by_cases ha : 0 < ρ.a
+  · have hcoef :
+        0 ≤ ρ.d - (ρ.re ^ 2 + ρ.im ^ 2) / ρ.a := by
+      apply sub_nonneg.mpr
+      apply (div_le_iff₀ ha).2
+      nlinarith [ρ.positive]
+    have hfactor :
+        ρ.quadratic u₁ u₂ v₁ v₂ =
+          ρ.a *
+            ((u₁ + (ρ.re * v₁ + ρ.im * v₂) / ρ.a) ^ 2 +
+             (u₂ + (ρ.re * v₂ - ρ.im * v₁) / ρ.a) ^ 2) +
+          (ρ.d - (ρ.re ^ 2 + ρ.im ^ 2) / ρ.a) *
+            (v₁ ^ 2 + v₂ ^ 2) := by
+      unfold FiniteHermitianDensity2.quadratic
+      field_simp [ne_of_gt ha]
+      ring
+    rw [hfactor]
+    exact add_nonneg
+      (mul_nonneg (le_of_lt ha)
+        (add_nonneg (sq_nonneg _) (sq_nonneg _)))
+      (mul_nonneg hcoef (add_nonneg (sq_nonneg _) (sq_nonneg _)))
+  · have ha0 : ρ.a = 0 := by
+      have hnonneg := finiteHermitianDensity_a_nonneg ρ
+      linarith
+    have hpos := ρ.positive
+    rw [ha0] at hpos
+    have hre : ρ.re = 0 := by
+      nlinarith [sq_nonneg ρ.im]
+    have him : ρ.im = 0 := by
+      nlinarith [sq_nonneg ρ.re]
+    have hd : ρ.d = 1 := by
+      linarith [ρ.trace_one]
+    rw [ha0, hre, him, hd]
+    simp [FiniteHermitianDensity2.quadratic]
+    positivity
+
 /--
 Convert a valid Bloch-ball point to the corresponding trace-one
 Hermitian 2×2 matrix data.
