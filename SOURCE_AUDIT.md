@@ -50,6 +50,10 @@ family of linear endomorphisms and a linear observation map:
   different readouts, their difference is an initially invisible
   state that becomes visible. This also certifies failure of kernel
   preservation.
+- The observation fibers are now characterized exactly: two states
+  have equal readouts if and only if their difference belongs to the
+  observation kernel. Equivalently, each nonempty fiber is a translate
+  of that kernel.
 
 The formalization captures the linear-algebraic implications in the
 paper and the exact equivalence between invariant-kernel preservation
@@ -194,8 +198,11 @@ representatives. Cocycle.lean proves the scalar triple-overlap identity
 from three representative equations when one local value is nonzero.
 It now also proves that nonvanishing propagates to the other two local
 representatives and all three transition factors, and packages these
-conclusions together. It does not formalize the bundle transition-function
-axioms, open-cover structure, continuity, or the global gluing statement.
+conclusions together. It also records a counterexample showing that the nonzero local
+representative hypothesis is essential: if all representatives vanish,
+the transition equations alone do not force the cocycle product to be
+one. It does not formalize the bundle transition-function axioms,
+open-cover structure, continuity, or the global gluing statement.
 
 ### Remaining omnidirectional results
 
@@ -247,10 +254,11 @@ theorem as stated in Proposition 5.1. Global closure (Proposition
 The user previously reported a successful full `lake build` with the
 repository's pinned Lean 4.19.0 and Mathlib v4.19.0 toolchain. That
 successful build predates several subsequent additions. The later
-observation-kernel equivalence, contrapositive and fiber-separation
-results; rank-one operator composition and normalized-idempotence
-results; complementary-readout kernel and fiber characterizations;
-and finite density-matrix readout examples, including the arbitrary
+observation-kernel equivalence, contrapositive, fiber-separation and
+exact fiber-characterization results; rank-one operator composition
+and normalized-idempotence results; complementary-readout kernel and
+fiber characterizations; cocycle nonzero-hypothesis counterexample;
+and finite density-matrix readout results, including the arbitrary
 normalized real rank-one detector construction, have not yet been
 confirmed by a subsequent local build.
 
