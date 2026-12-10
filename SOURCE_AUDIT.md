@@ -583,6 +583,7 @@ in progress:
 - Finite spinor half-angle composition law and return at 0, 2π, and 4π, together with the coherent-reference interference expansion and the exact cross-term criterion for readout equality.
 - Exact finite discrete block-memory decomposition for a coupled resolved–unresolved scalar system.
 - Nonlinear causal-history dependence and exact homogeneous-plus-accumulated-memory decomposition for a finite discrete recurrence.
+- Positivity and total-mass preservation under a finite column-stochastic evolution step.
 - Exact four-cell double-odd phase contrast and cancellation of preparation-only and loop-only terms.
 - Finite weighted-graph Dirichlet positivity, expanded off-diagonal kernel identity, and zero energy for constant profiles.
 - Strict monotonicity of the scalar spherical degree eigenvalue ℓ(ℓ+1), finite spectral-sector support, and preservation under block-diagonal mode coupling.
