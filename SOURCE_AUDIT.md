@@ -65,6 +65,15 @@ theorem additionally requires additive groups and a ring of scalars,
 so that differences of states are defined. These new results are
 awaiting local Lean build verification.
 
+### Theorem 16.7 — classical CHSH boundary
+
+BellCHSH.lean proves that four predetermined binary outcomes give
+a CHSH expression with absolute value exactly 2. It then proves the
+classical bound |S| ≤ 2 for any finite probability mixture of such
+local assignments. This formalizes the deterministic/local-hidden-
+variable side of Theorem 16.7 only. The singlet calculation, quantum
+CHSH operator identity, and Tsirelson bound remain unformalized.
+
 ### Theorem 8.2 — finite matrix generator factorization
 
 FiniteGeneratorFactorization.lean gives a matrix-level specialization.
