@@ -42,10 +42,10 @@ def finiteStochasticEvolution {n : ℕ}
       (∑ i, ∑ j, K.weight i j * ρ.population j) =
           ∑ j, ∑ i, K.weight i j * ρ.population j := by
             rw [Finset.sum_comm]
-      _ = ∑ j, ρ.population j * (∑ i, K.weight i j) := by
+      _ = ∑ j, (∑ i, K.weight i j) * ρ.population j := by
             apply Finset.sum_congr rfl
             intro j hj
-            rw [Finset.sum_mul]
+            rw [← Finset.sum_mul]
       _ = ∑ j, ρ.population j := by
             simp [K.column_sum_one]
       _ = 1 := ρ.total_one
