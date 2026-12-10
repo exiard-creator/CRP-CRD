@@ -449,14 +449,14 @@ theorem realEntryLinearDetector_constant_iff
         densityStateOffDiagonal] at hoff
       nlinarith
   · rintro ⟨hαγ, hβ⟩ ρ₁ ρ₂
-    have ht₁ := ρ₁.trace_one
-    have ht₂ := ρ₂.trace_one
-    simp [realEntryLinearDetector, hβ, hαγ]
     calc
-      α * ρ₁.matrix.a + α * ρ₁.matrix.c =
-          α * (ρ₁.matrix.a + ρ₁.matrix.c) := by ring
-      _ = α := by rw [ht₁]; ring
-      _ = α * (ρ₂.matrix.a + ρ₂.matrix.c) := by rw [ht₂]; ring
-      _ = α * ρ₂.matrix.a + α * ρ₂.matrix.c := by ring
+      realEntryLinearDetector α β γ ρ₁ = α := by
+        simp [realEntryLinearDetector, hβ, ← hαγ]
+        rw [ρ₁.trace_one]
+        ring
+      _ = realEntryLinearDetector α β γ ρ₂ := by
+        simp [realEntryLinearDetector, hβ, ← hαγ]
+        rw [ρ₂.trace_one]
+        ring
 
 end CRPCRD.Omnidirectional
