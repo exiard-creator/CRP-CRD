@@ -44,4 +44,67 @@ theorem triple_overlap_cocycle_from_nonzero_local_value
   · exact sub_eq_zero.mp hfactor
   · exact False.elim (hza hstate)
 
+
+/--
+Nonvanishing propagates around a triple overlap: if one local
+representative is nonzero and the three transition equations hold,
+then the other two representatives and all three transition factors
+are nonzero as well.
+-/
+theorem triple_overlap_nonzero_propagation
+    (za zb zc gab gbc gca : ℂ)
+    (hab : za = gab * zb)
+    (hbc : zb = gbc * zc)
+    (hca : zc = gca * za)
+    (hza : za ≠ 0) :
+    zb ≠ 0 ∧ zc ≠ 0 ∧ gab ≠ 0 ∧ gbc ≠ 0 ∧ gca ≠ 0 := by
+  have hzb : zb ≠ 0 := by
+    intro hz
+    apply hza
+    calc
+      za = gab * zb := hab
+      _ = 0 := by simp [hz]
+  have hgab : gab ≠ 0 := by
+    intro hg
+    apply hza
+    calc
+      za = gab * zb := hab
+      _ = 0 := by simp [hg]
+  have hzc : zc ≠ 0 := by
+    intro hz
+    apply hzb
+    calc
+      zb = gbc * zc := hbc
+      _ = 0 := by simp [hz]
+  have hgbc : gbc ≠ 0 := by
+    intro hg
+    apply hzb
+    calc
+      zb = gbc * zc := hbc
+      _ = 0 := by simp [hg]
+  have hgca : gca ≠ 0 := by
+    intro hg
+    apply hzc
+    calc
+      zc = gca * za := hca
+      _ = 0 := by simp [hg]
+  exact ⟨hzb, hzc, hgab, hgbc, hgca⟩
+
+/--
+The triple-overlap cocycle identity and nonvanishing propagation
+hold together under the same local representative hypotheses.
+-/
+theorem triple_overlap_cocycle_and_nonzero
+    (za zb zc gab gbc gca : ℂ)
+    (hab : za = gab * zb)
+    (hbc : zb = gbc * zc)
+    (hca : zc = gca * za)
+    (hza : za ≠ 0) :
+    gab * gbc * gca = 1 ∧
+      zb ≠ 0 ∧ zc ≠ 0 ∧ gab ≠ 0 ∧ gbc ≠ 0 ∧ gca ≠ 0 := by
+  exact ⟨triple_overlap_cocycle_from_nonzero_local_value
+      za zb zc gab gbc gca hab hbc hca hza,
+    triple_overlap_nonzero_propagation
+      za zb zc gab gbc gca hab hbc hca hza⟩
+
 end CRPCRD.Omnidirectional
