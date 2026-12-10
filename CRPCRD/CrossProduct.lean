@@ -170,4 +170,26 @@ theorem dot3_cross3_swap_first_two (a b c : Vec3) :
   simp [dot3, cross3]
   ring
 
+/--
+The general vector triple-product identity (BAC-CAB):
+(a × b) × c = b (a · c) - a (b · c).
+-/
+theorem cross3_cross3_right_triple_product (a b c : Vec3) :
+    cross3 (cross3 a b) c =
+      smul3 (dot3 a c) b - smul3 (dot3 b c) a := by
+  ext i
+  fin_cases i <;> simp [cross3, dot3, smul3] <;> ring
+
+/--
+If c is orthogonal to both a and b, then c is annihilated by
+crossing it with the generated normal a × b.
+-/
+theorem cross3_normal_cross_orthogonal_eq_zero
+    (a b c : Vec3)
+    (hac : dot3 a c = 0)
+    (hbc : dot3 b c = 0) :
+    cross3 (cross3 a b) c = 0 := by
+  rw [cross3_cross3_right_triple_product, hac, hbc]
+  simp [smul3]
+
 end CRPCRD.SpatialClosure
