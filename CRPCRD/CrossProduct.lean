@@ -117,7 +117,7 @@ theorem cross3_swap (a b : Vec3) :
 theorem cross3_self (a : Vec3) :
     cross3 a a = 0 := by
   ext i
-  fin_cases i <;> simp [cross3]
+  fin_cases i <;> simp [cross3] <;> ring
 
 /-- The cross product is additive in its first argument. -/
 theorem cross3_add_left (a b c : Vec3) :
