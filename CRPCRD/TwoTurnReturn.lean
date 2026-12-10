@@ -73,6 +73,24 @@ theorem halfAngleLift_four_pi (J : SpinorComplexStructure)
   have harg : (4 * Real.pi) / 2 = 2 * Real.pi := by ring
   simp [halfAngleLift, harg]
 
+/-- The finite spinor norm squared. -/
+def spinorNormSq (ψ : Spinor2) : ℝ :=
+  ψ.1.re ^ 2 + ψ.1.im ^ 2 +
+    ψ.2.re ^ 2 + ψ.2.im ^ 2
+
+/-- The real part of the standard complex inner product. -/
+def spinorRealPairing (r ψ : Spinor2) : ℝ :=
+  r.1.re * ψ.1.re + r.1.im * ψ.1.im +
+    r.2.re * ψ.2.re + r.2.im * ψ.2.im
+
+/-- The interference intensity of a reference spinor and a state spinor. -/
+def spinorReferenceIntensity (r ψ : Spinor2) : ℝ :=
+  spinorNormSq (r.1 + ψ.1, r.2 + ψ.2)
+
+/-- The reference intensity after the one-turn sign change. -/
+def spinorReferenceIntensityOneTurn (r ψ : Spinor2) : ℝ :=
+  spinorNormSq (r.1 - ψ.1, r.2 - ψ.2)
+
 /--
 Interferometric intensity after applying the half-angle action to
 the signal branch while retaining a fixed reference branch.
@@ -99,24 +117,6 @@ theorem spinorReferenceIntensityAt_four_pi
       spinorReferenceIntensity r ψ := by
   simp [spinorReferenceIntensityAt, spinorReferenceIntensity,
     halfAngleLift_four_pi]
-
-/-- The finite spinor norm squared. -/
-def spinorNormSq (ψ : Spinor2) : ℝ :=
-  ψ.1.re ^ 2 + ψ.1.im ^ 2 +
-    ψ.2.re ^ 2 + ψ.2.im ^ 2
-
-/-- The real part of the standard complex inner product. -/
-def spinorRealPairing (r ψ : Spinor2) : ℝ :=
-  r.1.re * ψ.1.re + r.1.im * ψ.1.im +
-    r.2.re * ψ.2.re + r.2.im * ψ.2.im
-
-/-- The interference intensity of a reference spinor and a state spinor. -/
-def spinorReferenceIntensity (r ψ : Spinor2) : ℝ :=
-  spinorNormSq (r.1 + ψ.1, r.2 + ψ.2)
-
-/-- The reference intensity after the one-turn sign change. -/
-def spinorReferenceIntensityOneTurn (r ψ : Spinor2) : ℝ :=
-  spinorNormSq (r.1 - ψ.1, r.2 - ψ.2)
 
 /--
 Expansion of the coherent-reference intensity before a frame turn.
