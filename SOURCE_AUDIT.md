@@ -173,8 +173,11 @@ vertex path is conjugated by the frame changes at its endpoints. For a
 closed path this gives conjugacy of holonomy at the base vertex; the
 three-edge theorem is a special case. Path concatenation is also
 formalized, with the composite transport equal to the second-segment
-transport multiplied by the first-segment transport. This is a purely
-algebraic finite-path statement. It does not construct a
+transport multiplied by the first-segment transport. It also proves
+that every conjugacy-invariant observable of closed-path holonomy is
+gauge-invariant, and that the holonomy element itself is unchanged
+when the structure group is abelian. This is a purely algebraic
+finite-path statement. It does not construct a
 principal bundle, a topological cover, a continuous connection, or
 parallel transport along general paths.
 
