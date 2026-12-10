@@ -22,7 +22,7 @@ def singleScalarReadout (m x : Fin 3 → ℝ) : ℝ :=
 
 /-- An explicit nonzero vector in the kernel of a scalar readout. -/
 noncomputable def singleScalarReadoutKernelWitness (m : Fin 3 → ℝ) : Fin 3 → ℝ :=
-  if h : m 0 = 0 ∧ m 1 = 0 then
+  if m 0 = 0 ∧ m 1 = 0 then
     fun i => if i = 0 then 1 else 0
   else
     fun i => if i = 0 then -m 1 else if i = 1 then m 0 else 0
@@ -61,7 +61,7 @@ theorem singleScalarReadout_not_injective (m : Fin 3 → ℝ) :
   intro hinj
   obtain ⟨x, hx, hzero⟩ := singleScalarReadoutKernel_nontrivial m
   have hEq : singleScalarReadout m x = singleScalarReadout m 0 := by
-    simp [singleScalarReadout, hzero]
+    simpa [singleScalarReadout] using hzero
   exact hx (hinj hEq)
 
 end CRPCRD.Omnidirectional
