@@ -214,6 +214,18 @@ finite-path statement. It does not construct a
 principal bundle, a topological cover, a continuous connection, or
 parallel transport along general paths.
 
+### Theorem 10.1 — finite discrete block-memory analogue
+
+FiniteBlockMemory.lean defines a coupled two-component scalar
+discrete-time system and proves an exact resolved-state decomposition:
+the resolved component equals the free propagation of its initial
+value plus a causal memory accumulator driven by the unresolved
+trajectory. It also proves that this memory term vanishes when the
+unresolved trajectory is identically zero. This is a finite discrete
+analogue only; the continuous-time variation-of-constants formula,
+operator-valued memory kernel, and Banach-space regularity hypotheses
+of Theorem 10.1 remain unformalized.
+
 ### Theorem 9.1 and Proposition 9.2 — predictive closure and error floor
 
 ObservationKernel.lean now includes a set-level result independent of
