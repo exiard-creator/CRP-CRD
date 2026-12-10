@@ -184,7 +184,7 @@ theorem singletCHSH3_abs_le_two_sqrt_two
     calc
       |dot3 a₀ (b₀ + b₁) + dot3 a₁ (b₀ - b₁)| ≤
           |dot3 a₀ (b₀ + b₁)| + |dot3 a₁ (b₀ - b₁)| :=
-        abs_add _ _
+        abs_add_le _ _
       _ ≤ u + v := by
         dsimp [u, v]
         exact add_le_add h₀ h₁
