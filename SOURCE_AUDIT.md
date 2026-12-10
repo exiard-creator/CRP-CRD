@@ -91,30 +91,28 @@ Current Lean status:
 - NondegenerateGeneration.lean proves that nonvanishing of the
   coordinate cross product is equivalent to at least one nonzero
   2x2 coordinate minor.
-- AbstractIndependence.lean now attempts the missing bridge: the
-  coefficient criterion for independence implies a nonzero coordinate
-  minor. It also converts Mathlib's indexed LinearIndependent hypothesis
-  for the pair (A, B) into that coefficient criterion.
-- From the Mathlib pair hypothesis, the file states a combined
-  coordinate-model result: A × B is nonzero, is orthogonal to both
-  inputs, and the span of (A, B, A × B) has finrank 3.
-- A successful full `lake build` was recorded at this earlier
-  verification checkpoint, after these source-level proofs were added.
+- AbstractIndependence.lean bridges Mathlib's indexed
+  LinearIndependent hypothesis for (A, B) to the coefficient
+  criterion and then to a nonzero coordinate minor. It also states
+  the combined coordinate-model result: A × B is nonzero, is
+  orthogonal to both inputs, and the span of (A, B, A × B) has
+  finrank 3.
 - ThirdDirection.lean proves that, under the same nonzero-minor
   condition, the generated cross product is outside the explicit
   set of linear combinations of A and B.
 - LinearIndependence.lean proves the coefficient criterion for the
   input pair from the coordinate-minor condition and the three-vector
-  coefficient criterion for (A, B, A × B).
-- It also contains the Mathlib LinearIndependent theorem for the
-  indexed family and the corresponding finrank = 3 theorem, both
-  under the coordinate-minor hypothesis. These source-level proofs
-  remain uncompiled and unverified.
-- The coordinate-model bridge and bundled dimension conclusion have
-  were included in a revision that passed a full build with the repository's pinned
-  Lean and Mathlib versions. The theorem remains stated in the coordinate
-  model over ℝ³; it does not formalize arbitrary oriented inner-product
-  spaces or the Hodge-star construction from the paper.
+  coefficient criterion for (A, B, A × B). It also contains the
+  Mathlib LinearIndependent theorem for the indexed family and the
+  corresponding finrank = 3 theorem under the coordinate-minor
+  hypothesis.
+- The coordinate-model bridge and bundled dimension conclusion were
+  included in an earlier revision that passed a full build with the
+  repository's pinned Lean and Mathlib versions. Later additions to
+  the repository have not yet been covered by a new full build.
+  The theorem remains stated in the coordinate model over ℝ³; it
+  does not formalize arbitrary oriented inner-product spaces or the
+  Hodge-star construction from the paper.
 
 Proposition 13.10 also states vanishing of the wedge product and of
 the Hodge return. The current file proves only the corresponding
