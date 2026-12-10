@@ -31,7 +31,7 @@ theorem transpose_eq_neg_of_orthogonal_and_square
   calc
     Jᵀ = Jᵀ * 1 := by simp
     _ = Jᵀ * (J * (-J)) := by simp [hsquare]
-    _ = (Jᵀ * J) * (-J) := by rw [Matrix.mul_assoc]
+    _ = (Jᵀ * J) * (-J) := by rw [mul_assoc]
     _ = 1 * (-J) := by rw [horth]
     _ = -J := by simp
 
@@ -70,7 +70,7 @@ theorem finiteSpatialGenerator_factorization
   calc
     K = -((-1) * K) := by simp
     _ = -((J * J) * K) := by rw [← hsquare]
-    _ = -(J * (J * K)) := by rw [Matrix.mul_assoc]
+    _ = -(J * (J * K)) := by rw [mul_assoc]
     _ = (-J) * (J * K) := by simp
 
 /--
@@ -85,7 +85,7 @@ theorem finiteSpatialGenerator_unique
   have h : J * K = Ω := by
     calc
       J * K = J * ((-J) * Ω) := by rw [hfactor]
-      _ = (J * (-J)) * Ω := by rw [Matrix.mul_assoc]
+      _ = (J * (-J)) * Ω := by rw [mul_assoc]
       _ = -(J * J) * Ω := by simp
       _ = -((-1) * Ω) := by rw [hsquare]
       _ = Ω := by simp
