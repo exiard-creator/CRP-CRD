@@ -295,10 +295,13 @@ normalization restriction, to this Hermitian density-state encoding.
 More generally, an arbitrary Hermitian 2×2 observable is encoded by
 four real coefficients; its expectation is affine-linear in Bloch
 coordinates, and non-injectivity is proved for every such observable.
-Thus the finite two-dimensional result is not restricted to
-rank-one observables. A final identity makes the rank-one detector an
-explicit special case of the general Hermitian-observable detector,
-and derives its non-injectivity directly from the general theorem.
+The constant-observable case is characterized exactly: the
+expectation is the same for every density state if and only if the
+observable is a scalar multiple of the identity. Thus the finite
+two-dimensional result is not restricted to rank-one observables. A
+final identity makes the rank-one detector an explicit special case
+of the general Hermitian-observable detector, and derives its
+non-injectivity directly from the general theorem.
 This is a finite two-dimensional complex-state formalization, not
 the arbitrary-dimensional complex Hilbert-space theorem in
 Proposition 5.1, which remains unformalized. Global closure (Proposition
