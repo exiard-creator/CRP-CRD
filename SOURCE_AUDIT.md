@@ -173,10 +173,12 @@ that the operator maps the zero input to zero.
 Source: Section 4.2, equations (37)–(38) (PDF p. 10).
 
 The proposition concerns transition functions of local bundle
-representatives. The current Cocycle.lean proves only a scalar
-consequence from three representative equations when the local value
-is nonzero. It does not formalize the bundle transition-function
-axioms or the global gluing statement.
+representatives. Cocycle.lean proves the scalar triple-overlap identity
+from three representative equations when one local value is nonzero.
+It now also proves that nonvanishing propagates to the other two local
+representatives and all three transition factors, and packages these
+conclusions together. It does not formalize the bundle transition-function
+axioms, open-cover structure, continuity, or the global gluing statement.
 
 ### Remaining omnidirectional results
 
@@ -210,9 +212,9 @@ noncomputable, and the coefficient and kernel calculations were corrected.
 The user reported `Build completed successfully.` for the repository
 state before the finite-kernel kernel-characterization theorem was added.
 The kernel-characterization theorem, mixed-pairing symmetry and zero-input
-lemmas, and the later factorization and state-pairing identities were
-committed after that report and therefore remain unverified by a subsequent
-local build. The assistant environment
+lemmas, factorization and state-pairing identities, and the later cocycle
+nonvanishing results were committed after that report and therefore remain
+unverified by a subsequent local build. The assistant environment
 does not have Lean or Lake installed, so it cannot honestly report a
 local compiler check. Warnings in AbstractIndependence.lean concerned
 unreachable tactics and redundant `ring` calls; they did not prevent the
