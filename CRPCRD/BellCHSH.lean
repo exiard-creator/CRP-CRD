@@ -124,6 +124,17 @@ def singletCorrelation3 (a b : Vec3) : ℝ :=
 def singletCHSH3 (a₀ a₁ b₀ b₁ : Vec3) : ℝ :=
   -(dot3 a₀ (b₀ + b₁) + dot3 a₁ (b₀ - b₁))
 
+/-- The grouped CHSH expression equals the four singlet correlations. -/
+theorem singletCHSH3_eq_correlation_sum
+    (a₀ a₁ b₀ b₁ : Vec3) :
+    singletCHSH3 a₀ a₁ b₀ b₁ =
+      singletCorrelation3 a₀ b₀ +
+        singletCorrelation3 a₀ b₁ +
+        singletCorrelation3 a₁ b₀ -
+        singletCorrelation3 a₁ b₁ := by
+  simp [singletCHSH3, singletCorrelation3, dot3]
+  ring
+
 /-- Cauchy–Schwarz in the coordinate model with a unit first vector. -/
 theorem abs_dot3_le_sqrt_normSq
     (a b : Vec3) (ha : normSq3 a = 1) :
