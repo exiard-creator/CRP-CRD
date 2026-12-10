@@ -859,9 +859,15 @@ theorem hermitianRankOneDetector_not_injective
     have hmatrix :
         blochBallToHermitianDensity ρ₁ =
           blochBallToHermitianDensity ρ₂ := hinj (by
-      rw [hermitianRankOneDetector_eq_bloch,
-        hermitianRankOneDetector_eq_bloch]
-      exact hread)
+      calc
+        hermitianRankOneDetector p q r s
+            (blochBallToHermitianDensity ρ₁) =
+            complexRankOneBlochDetector p q r s ρ₁ :=
+          hermitianRankOneDetector_eq_bloch p q r s ρ₁
+        _ = complexRankOneBlochDetector p q r s ρ₂ := hread
+        _ = hermitianRankOneDetector p q r s
+            (blochBallToHermitianDensity ρ₂) :=
+          (hermitianRankOneDetector_eq_bloch p q r s ρ₂).symm)
     have hstate := congrArg hermitianDensityToBlochBall hmatrix
     simpa [blochBall_hermitian_roundtrip] using hstate
   exact complexRankOneBlochDetector_not_injective p q r s hunit hlin
