@@ -153,4 +153,21 @@ theorem normSq3_cross3 (a b : Vec3) :
   simp [normSq3, dot3, cross3]
   ring
 
+/--
+Cyclic invariance of the scalar triple product:
+a · (b × c) = b · (c × a).
+-/
+theorem dot3_cross3_cyclic (a b c : Vec3) :
+    dot3 a (cross3 b c) = dot3 b (cross3 c a) := by
+  simp [dot3, cross3]
+  ring
+
+/--
+Swapping two arguments of the scalar triple product reverses its sign.
+-/
+theorem dot3_cross3_swap_first_two (a b c : Vec3) :
+    dot3 a (cross3 b c) = -dot3 b (cross3 a c) := by
+  simp [dot3, cross3]
+  ring
+
 end CRPCRD.SpatialClosure
