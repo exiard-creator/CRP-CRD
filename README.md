@@ -18,7 +18,7 @@ the hypotheses and mathematical structures actually encoded in Lean.
 ### Three-dimensional closure and vector algebra
 
 - `CRPCRD/SpatialClosure.lean` — The degree-counting core of Theorem 13.7: a Hodge dual of a 2-form has degree `n - 2`, which is one exactly when `n = 3` for `n ≥ 2`. This is degree arithmetic, not a construction of the Hodge star.
-- `CRPCRD/CrossProduct.lean` — Coordinate cross product on `Fin 3 → ℝ`, orthogonality, antisymmetry, bilinearity, Lagrange's norm identity, the vector triple-product identities corresponding to equations 153–154, and span membership of repeated cross products.
+- `CRPCRD/CrossProduct.lean` — Coordinate cross product on `Fin 3 → ℝ`, orthogonality, antisymmetry, bilinearity, Lagrange's norm identity, cyclic and alternating scalar triple-product identities, the vector triple-product identities corresponding to equations 153–154, and span membership of repeated cross products.
 - `CRPCRD/NondegenerateGeneration.lean` — Equivalence between a nonzero coordinate cross product and a nonzero 2×2 coordinate minor; orthogonality and degenerate-input cases.
 - `CRPCRD/ThirdDirection.lean` — Under the nonzero-minor condition, the generated cross product is outside the explicit linear-combination set of the two inputs.
 - `CRPCRD/LinearIndependence.lean` and `CRPCRD/AbstractIndependence.lean` — Bridge from linear independence of the input pair to a nonzero coordinate minor, then prove that the indexed family `(A, B, A × B)` is linearly independent and its span has finrank three. The combined coordinate-model result corresponds to the algebraic conclusion of Proposition 13.9.
