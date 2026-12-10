@@ -65,6 +65,15 @@ theorem additionally requires additive groups and a ring of scalars,
 so that differences of states are defined. These new results are
 awaiting local Lean build verification.
 
+### Theorem 8.2 — finite matrix generator factorization
+
+FiniteGeneratorFactorization.lean gives a matrix-level specialization.
+From JᵀJ = I, J² = −I, Kᵀ = −K, and JK = KJ, it proves
+(JK)ᵀ = JK. It then proves K = −J(JK) and uniqueness of the
+factor Ω = JK. The result is restricted to finite real matrices; the
+source theorem's unbounded-operator domains and Hilbert-space
+self-adjointness are not formalized.
+
 ### Proposition 7.2 and Theorem 7.3 — oriented pair exchange
 
 PairExchange.lean defines the standard oriented exchange on the real
