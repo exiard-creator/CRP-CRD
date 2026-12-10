@@ -179,6 +179,17 @@ finite-path statement. It does not construct a
 principal bundle, a topological cover, a continuous connection, or
 parallel transport along general paths.
 
+### Theorem 9.1 and Proposition 9.2 — predictive closure and error floor
+
+ObservationKernel.lean now includes a set-level result independent of
+linearity: a deterministic reduced evolution on the image of a readout
+exists exactly when the readout fibers are preserved by every admitted
+evolution. It also formalizes the two-state prediction-error lower
+bound in an arbitrary pseudometric target space. If two states have
+the same readout, every deterministic predictor assigns them the same
+prediction; the maximum of their two target errors is at least half
+the distance between their true targets.
+
 ### Sections 3.1–3.4 — finite spinor two-turn return
 
 TwoTurnReturn.lean formalizes a two-component complex spinor with an
