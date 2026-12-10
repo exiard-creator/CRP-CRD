@@ -40,15 +40,21 @@ family of linear endomorphisms and a linear observation map:
   equivalent to zero future readout for every initially kernel-valued
   state. Consequently, one nonzero future readout is an explicit
   certificate that kernel preservation fails.
+- A further fiber-separation result handles two distinct states with
+  the same initial observation: if an allowed evolution gives them
+  different readouts, their difference is an initially invisible
+  state that becomes visible. This also certifies failure of kernel
+  preservation.
 
 The formalization captures the linear-algebraic implications in the
 paper and the exact equivalence between invariant-kernel preservation
 and universal future-readout vanishing. The time index is abstract, so
 the strict positivity of t* is not represented. It does not assume or
 prove continuity, a time-parameter semigroup law, a differential
-equation, or a physical realization of the evolution family. The new
-equivalence and contrapositive results are awaiting local Lean build
-verification.
+equation, or a physical realization of the evolution family. The fiber-separation
+theorem additionally requires additive groups and a ring of scalars,
+so that differences of states are defined. These new results are
+awaiting local Lean build verification.
 
 ### Theorem 13.7 — degree matching
 
@@ -221,7 +227,9 @@ The kernel-characterization theorem, mixed-pairing symmetry and zero-input
 lemmas, factorization and state-pairing identities, the later cocycle
 nonvanishing-propagation results, and the latest observation-kernel
 equivalence and contrapositive results were committed after that report
-and therefore remain unverified by a subsequent local build. The assistant environment
+the latest observation-kernel equivalence, contrapositive, and
+fiber-separation results were committed after that report and therefore
+remain unverified by a subsequent local build. The assistant environment
 does not have Lean or Lake installed, so it cannot honestly report a
 local compiler check. Warnings in AbstractIndependence.lean concerned
 unreachable tactics and redundant `ring` calls; they did not prevent the
