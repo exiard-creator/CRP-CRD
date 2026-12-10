@@ -28,14 +28,15 @@ These results use the standard coordinate model over `ℝ³`. They do not establ
 
 ### Observation and information loss
 
-- `CRPCRD/ComplementaryZeroReadout.lean` — Finite real two-component model of Proposition 4.8 and Corollary 4.9: a nonzero complementary pair `(a, -a)` has zero pair-sum readout, so the readout is not injective.
-- `CRPCRD/ObservationKernel.lean` — Linear-map versions of the implication in Theorem 6.2 and the invariant-kernel statement in Proposition 6.3. The time index is abstract; positivity of time, continuity, a semigroup law, differential equations, and physical realizations are not formalized.
-- `CRPCRD/SingleReadout.lean` — A finite real three-coordinate analogue of the single-scalar-readout obstruction in Proposition 5.1. It proves a nontrivial kernel and non-injectivity, but does not formalize density operators, trace-class operators, complex Hilbert spaces, positivity constraints, or the rank-one detector construction.
+- `CRPCRD/ComplementaryZeroReadout.lean` — Finite real two-component model of Proposition 4.8 and Corollary 4.9. It characterizes the pair-sum kernel exactly and proves that equal-readout fibers are translates of the complementary kernel.
+- `CRPCRD/ObservationKernel.lean` — Linear-map versions of Theorem 6.2 and Proposition 6.3. It characterizes invariant kernels by universal future-readout vanishing, proves that a separating evolution breaks invariance, and characterizes each observation fiber as a translate of the kernel. The time index is abstract; positivity of time, continuity, a semigroup law, differential equations, and physical realizations are not formalized.
+- `CRPCRD/SingleReadout.lean` — A finite real three-coordinate analogue of the single-scalar-readout obstruction in Proposition 5.1.
+- `CRPCRD/FiniteDensityReadout.lean` — Finite real 2×2 density matrices (symmetric, positive semidefinite, trace one). It proves non-injectivity for each of the three matrix-entry readouts and, more generally, for every normalized real rank-one detector `(u,v)ρ(u,v)ᵀ`, by constructing two distinct density matrices with the same detector value. It does not yet formalize the arbitrary-dimensional complex theorem.
 
 ### Finite kernels and cocycles
 
-- `CRPCRD/FinitePureKernel.lean` — Finite real specialization of the factorized pure kernel related to Proposition 4.2. It proves symmetry, equality of the factorized quadratic form with its explicit double sum, nonnegativity, the operator-pairing identity, range inclusion in `span{ψ}`, and (for nonzero `ψ`) an exact characterization of the operator kernel by the vanishing scalar pairing. It also gives an explicit scalar-times-state factorization, a formula for pairing the output with its defining state, the mixed-pairing symmetry identity (finite real self-adjointness) and that zero input maps to zero. These additions are awaiting the next local build.
-- `CRPCRD/Cocycle.lean` — The triple-overlap scalar cocycle identity related to Proposition 4.4, plus propagation of nonzero local representatives and transition factors from one nonzero representative. It does not formalize line bundles, open covers, continuity, or global gluing.
+- `CRPCRD/FinitePureKernel.lean` — Finite real specialization of the factorized pure kernel related to Proposition 4.2. It proves symmetry, quadratic-form factorization and nonnegativity, operator range and kernel characterizations, mixed-pairing symmetry, rank-one composition `Kψ² = ||ψ||² Kψ`, and idempotence when `||ψ||² = 1`.
+- `CRPCRD/Cocycle.lean` — The triple-overlap scalar cocycle identity related to Proposition 4.4, propagation of nonzero local representatives and transition factors, and a counterexample showing why the nonzero representative hypothesis is needed. It does not formalize line bundles, open covers, continuity, or global gluing.
 
 ## Source convention and scope limitations
 
@@ -48,7 +49,7 @@ The repository does not formalize the full Theorem 24.1 conditional package, the
 Lean 4: `v4.19.0`  
 Mathlib: `v4.19.0`
 
-The user reported a successful full `lake build` after the preceding corrections. The finite-kernel kernel-characterization, mixed-pairing symmetry, zero-input, factorization, and state-pairing lemmas were added after that successful build and await the next local build.
+The user reported a successful full `lake build` for an earlier repository state. The subsequent extensions listed above have not yet been confirmed by a later local build.
 
 A formal proof establishes only the encoded statement under its formalized assumptions. It does not by itself establish a physical interpretation or empirical validity.
 
