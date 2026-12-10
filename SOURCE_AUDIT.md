@@ -283,11 +283,14 @@ have unit squared norm. A finite Hermitian 2×2 density-state encoding
 is now defined by its two real diagonal entries and the real and
 imaginary parts of the upper off-diagonal entry. Positivity is encoded
 by the standard 2×2 determinant condition re²+im² ≤ a*d; trace one
-then forces both diagonal entries to be nonnegative. The module
-constructs conversions between this Hermitian encoding and the
-three-coordinate unit ball and proves both roundtrip identities.
-It also transfers the normalized complex rank-one detector
-non-injectivity theorem to this Hermitian density-state encoding.
+then forces both diagonal entries to be nonnegative. The associated
+complex-vector quadratic form is explicitly defined and proved
+nonnegative for every vector, establishing positive semidefiniteness
+of the encoded Hermitian matrix. The module constructs conversions
+between this Hermitian encoding and the three-coordinate unit ball
+and proves both roundtrip identities. It also transfers the
+normalized complex rank-one detector non-injectivity theorem to this
+Hermitian density-state encoding.
 This is a finite two-dimensional complex-state formalization, not
 the arbitrary-dimensional complex Hilbert-space theorem in
 Proposition 5.1, which remains unformalized. Global closure (Proposition
@@ -306,7 +309,7 @@ and finite density-matrix results, including the disk perturbation,
 arbitrary real linear detector theorem, and exact constant-detector
 criterion, the bounded Bloch-ball detector result, its constant-detector
 criterion, the normalized complex rank-one Bloch detector identities, the
-unit-sphere coefficient identity, the Hermitian/Bloch conversions
+unit-sphere coefficient identity, the Hermitian quadratic-form positivity proof, Bloch conversions
 and roundtrips, and the transferred Hermitian detector theorem have
 not yet been confirmed by a subsequent local build.
 The pure-kernel eigenvector and unit-residual orthogonality lemmas,
