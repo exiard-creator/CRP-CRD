@@ -255,6 +255,16 @@ from finite-dimensional spaces into their scalar field. This includes
 complex-linear scalar readouts on complex vector spaces of dimension
 at least two.
 
+FiniteDiagonalDensity.lean adds a three-level diagonal density-state
+simplex: three nonnegative real populations with total population one.
+For every real coefficient triple, it constructs a sufficiently small
+trace-preserving population perturbation orthogonal to the detector
+coefficients, proving that every scalar linear detector on this simplex
+is non-injective. It also characterizes the constant case exactly:
+the detector is constant on all states if and only if all three
+coefficients are equal. This is a finite real diagonal-state result;
+it does not formalize arbitrary-dimensional complex density operators.
+
 FiniteDensityReadout.lean adds an explicit finite-dimensional
 density-matrix example. It represents real symmetric 2×2 matrices by
 their three independent entries, defines positive semidefiniteness
