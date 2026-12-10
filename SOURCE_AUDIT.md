@@ -308,23 +308,28 @@ Proposition 5.1, which remains unformalized. Global closure (Proposition
 
 The user previously reported a successful full `lake build` with the
 repository's pinned Lean 4.19.0 and Mathlib v4.19.0 toolchain. That
-successful build predates subsequent additions. The observation-kernel
-equivalence, contrapositive, fiber-separation and exact
-fiber-characterization results; rank-one operator composition and
-normalized-idempotence results; complementary-readout kernel and
-fiber characterizations; cocycle nonzero-hypothesis counterexample;
-and finite density-matrix results, including the disk perturbation,
-arbitrary real linear detector theorem, and exact constant-detector
-criterion, the bounded Bloch-ball detector result, its constant-detector
-criterion, the normalized complex rank-one Bloch detector identities, the
-unit-sphere coefficient identity, the Hermitian quadratic-form positivity proof, Bloch conversions
-and roundtrips, the transferred Hermitian rank-one detector theorem, and the
-arbitrary Hermitian-observable theorem have not yet been confirmed
-by a subsequent local build.
-The pure-kernel eigenvector and unit-residual orthogonality lemmas,
-and the new cross-product algebra, Lagrange identity, scalar
-triple-product identities, BAC-CAB identity, derived Cauchy–Schwarz inequality, and its exact
-equality characterization are also pending local compilation.
+successful build predates subsequent additions. The following newer
+results have not yet been confirmed by a subsequent local build:
+
+- Observation-kernel equivalence, contrapositive, fiber separation,
+  and exact fiber characterization.
+- Rank-one operator composition, normalized idempotence, eigenvector
+  identity, and residual orthogonality.
+- Complementary-readout kernel and fiber characterizations.
+- Cocycle counterexample showing the necessity of a nonzero local
+  representative.
+- Finite real density-state disk perturbation and arbitrary real
+  linear detector results.
+- Bloch-ball detector results, including the complex rank-one
+  intensity formula and its unit-sphere coefficient identity.
+- The exact equivalence between the 2×2 Hermitian determinant
+  criterion and quadratic-form positive semidefiniteness, together
+  with Bloch/Hermitian conversions and roundtrips.
+- Non-injectivity for arbitrary Hermitian observables and its
+  rank-one specialization.
+- New cross-product algebra, Lagrange identity, scalar triple-product
+  identities, BAC-CAB identity, Cauchy–Schwarz inequality, and its
+  exact equality characterization.
 
 The assistant environment does not have Lean or Lake installed, so it
 cannot independently report a compiler check. Warnings previously
