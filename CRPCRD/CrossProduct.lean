@@ -212,14 +212,12 @@ theorem normSq3_eq_zero_iff (a : Vec3) :
     normSq3 a = 0 ↔ a = 0 := by
   constructor
   · intro h
+    change a 0 * a 0 + a 1 * a 1 + a 2 * a 2 = 0 at h
     have h0 : a 0 = 0 := by
-      unfold normSq3 dot3 at h
       nlinarith [sq_nonneg (a 1), sq_nonneg (a 2)]
     have h1 : a 1 = 0 := by
-      unfold normSq3 dot3 at h
       nlinarith [sq_nonneg (a 0), sq_nonneg (a 2)]
     have h2 : a 2 = 0 := by
-      unfold normSq3 dot3 at h
       nlinarith [sq_nonneg (a 0), sq_nonneg (a 1)]
     funext i
     fin_cases i <;> assumption
