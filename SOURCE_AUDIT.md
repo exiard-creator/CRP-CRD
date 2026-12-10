@@ -436,8 +436,10 @@ current formalization:
   derivative.
 - Theorem 11.1: global well-posedness, positivity, and trace
   preservation for the coupled kernel–connection evolution.
-- Proposition 12.2 and Corollary 15.1: typed global closure and the
-  promoted global update composition.
+- Proposition 12.2 and Corollary 15.1: the type-level composition
+  is encoded in TypedGlobalUpdate.lean; existence of the physical
+  promotion/re-insertion maps and the global analytic closure theorem
+  remain unproved.
 - Proposition 14.2: the physical loop model's radial and short-time
   asymptotics. PhaseContrast.lean formalizes only the exact four-cell
   cancellation identity.
