@@ -54,4 +54,27 @@ theorem complementaryPairReadout_not_injective :
     hinj hzero
   exact complementaryPair_ne_zero (by norm_num : (1 : ℝ) ≠ 0) hpair
 
+/--
+Exact kernel characterization for the pair-sum readout: a pair is
+invisible precisely when its second component is the negative of
+its first component.
+-/
+theorem complementaryPairReadout_eq_zero_iff
+    (x : Fin 2 → ℝ) :
+    complementaryPairReadout x = 0 ↔ x 1 = -x 0 := by
+  unfold complementaryPairReadout
+  constructor <;> intro h <;> linarith
+
+/--
+Two pairs have the same readout exactly when their difference is a
+complementary pair. Thus the fibers of the pair-sum observation are
+precisely translates of its complementary kernel.
+-/
+theorem complementaryPairReadout_eq_iff_difference_complementary
+    (x y : Fin 2 → ℝ) :
+    complementaryPairReadout x = complementaryPairReadout y ↔
+      (x 1 - y 1) = -(x 0 - y 0) := by
+  unfold complementaryPairReadout
+  constructor <;> intro h <;> linarith
+
 end CRPCRD
