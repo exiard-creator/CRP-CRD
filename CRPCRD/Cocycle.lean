@@ -107,4 +107,15 @@ theorem triple_overlap_cocycle_and_nonzero
     triple_overlap_nonzero_propagation
       za zb zc gab gbc gca hab hbc hca hza⟩
 
+/--
+The nonzero-local-value hypothesis is essential: when all local
+representatives vanish, the three transition equations alone do not
+force the cocycle product to be one.
+-/
+theorem zero_local_values_do_not_force_cocycle :
+    ∃ (za zb zc gab gbc gca : ℂ),
+      za = gab * zb ∧ zb = gbc * zc ∧ zc = gca * za ∧
+        gab * gbc * gca ≠ 1 := by
+  refine ⟨0, 0, 0, 1, 1, 2, ?_, ?_, ?_, ?_⟩ <;> norm_num
+
 end CRPCRD.Omnidirectional
