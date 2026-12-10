@@ -429,17 +429,6 @@ prediction; the maximum of their two target errors is at least half
 the distance between their true targets.
 
 
-### Proposition 14.1 — factorial phase contrast
-
-PhaseContrast.lean formalizes the four-cell contrast under reversal of
-the prepared-flow sign and loop orientation. It proves exact
-cancellation of the preparation-only and loop-only terms, leaving the
-double-odd prepared-flow contribution plus the residual interaction
-contrast. It also proves that a residual independent of either sign
-has zero double-odd contrast. This is the scalar algebraic identity;
-the physical loop model and its radial/short-time asymptotics are not
-formalized.
-
 ### Proposition 9.3 — finite weighted-graph Dirichlet form
 
 FiniteDirichlet.lean defines a weighted finite directional energy as a
@@ -448,6 +437,7 @@ nonnegativity and exact equality with the expanded off-diagonal
 kernel expression. This is a finite graph analogue; the sphere-
 indexed continuum Laplacian, its spectrum, and its analytic domain
 remain unformalized.
+
 
 ### Theorem 10.1 — finite discrete block-memory analogue
 
@@ -460,6 +450,19 @@ unresolved trajectory is identically zero. This is a finite discrete
 analogue only; the continuous-time variation-of-constants formula,
 operator-valued memory kernel, and Banach-space regularity hypotheses
 of Theorem 10.1 remain unformalized.
+
+
+
+### Proposition 14.1 — factorial phase contrast
+
+PhaseContrast.lean formalizes the four-cell contrast under reversal of
+the prepared-flow sign and loop orientation. It proves exact
+cancellation of the preparation-only and loop-only terms, leaving the
+double-odd prepared-flow contribution plus the residual interaction
+contrast. It also proves that a residual independent of either sign
+has zero double-odd contrast. This is the scalar algebraic identity;
+the physical loop model and its radial/short-time asymptotics are not
+formalized.
 
 
 ## Verification
