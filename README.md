@@ -14,6 +14,7 @@ the hypotheses and mathematical structures actually encoded in Lean.
    DOI: [10.5281/zenodo.23114723](https://doi.org/10.5281/zenodo.23114723)
 
 ## Formalization implemented so far
+- `CRPCRD/PairExchange.lean` — Coordinate model of the oriented exchange on the real pair plane. It proves orthogonality through preservation of the positive quadratic norm, the square-minus-identity law, determinant-one orientation, and correspondence with multiplication by the imaginary unit. It also proves that every real 2×2 skew-symmetric generator is a unique scalar multiple of the exchange matrix. The generator classification is a coordinate result on ℝ², not the general Hilbert-space field-generator factorization.
 
 ### Three-dimensional closure and vector algebra
 
