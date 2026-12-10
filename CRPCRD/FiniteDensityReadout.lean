@@ -626,8 +626,8 @@ theorem complexRankOneBlochDetector_eq_const_add_linear
   ring
 
 /--
-Every normalized complex rank-one intensity detector, expressed in
-Bloch coordinates, is non-injective on the three-dimensional unit ball.
+Every complex rank-one intensity detector, expressed in Bloch
+coordinates, is non-injective on the three-dimensional unit ball.
 This remains a Bloch-coordinate statement; the state-to-Hermitian-
 matrix equivalence is not formalized in this module.
 -/
@@ -641,9 +641,10 @@ theorem complexRankOneBlochDetector_not_injective
   have hlin : Function.Injective (blochBallLinearDetector α β γ) := by
     intro ρ₁ ρ₂ hread
     apply hinj
-    rw [complexRankOneBlochDetector_eq_const_add_linear p q r s hunit ρ₁,
-      complexRankOneBlochDetector_eq_const_add_linear p q r s hunit ρ₂]
-    simpa [α, β, γ] using congrArg (fun x : ℝ => 1 / 2 + x) hread
+    rw [complexRankOneBlochDetector_eq_const_add_linear p q r s ρ₁,
+      complexRankOneBlochDetector_eq_const_add_linear p q r s ρ₂]
+    simpa [α, β, γ] using congrArg
+      (fun x : ℝ => (p ^ 2 + q ^ 2 + r ^ 2 + s ^ 2) / 2 + x) hread
   exact blochBallLinearDetector_not_injective α β γ hlin
 
 /--
@@ -843,9 +844,9 @@ theorem hermitianRankOneDetector_eq_bloch
   ring
 
 /--
-For every normalized complex two-component detector vector, the
-rank-one intensity detector is non-injective on the finite
-trace-one Hermitian 2×2 density-state model.
+For every complex two-component detector vector, the rank-one
+intensity detector is non-injective on the finite trace-one Hermitian
+2×2 density-state model.
 -/
 theorem hermitianRankOneDetector_not_injective
     (p q r s : ℝ) :
