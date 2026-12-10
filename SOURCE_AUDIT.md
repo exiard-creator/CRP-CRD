@@ -213,8 +213,8 @@ The user reported `Build completed successfully.` for the repository
 state before the finite-kernel kernel-characterization theorem was added.
 The kernel-characterization theorem, mixed-pairing symmetry and zero-input
 lemmas, factorization and state-pairing identities, and the later cocycle
-nonvanishing results were committed after that report and therefore remain
-unverified by a subsequent local build. The assistant environment
+nonvanishing-propagation results were committed after that report and
+therefore remain unverified by a subsequent local build. The assistant environment
 does not have Lean or Lake installed, so it cannot honestly report a
 local compiler check. Warnings in AbstractIndependence.lean concerned
 unreachable tactics and redundant `ring` calls; they did not prevent the
