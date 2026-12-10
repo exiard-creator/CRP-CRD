@@ -635,6 +635,7 @@ in progress:
 - Deterministic CHSH identity and the classical bound for finite mixtures of local binary assignments, plus the Pauli-derived sharp 2√2 singlet bound and an explicit strict violation.
 - Finite two-qubit common-kernel characterization of the singlet under all three total Pauli-spin generators, including annihilation by arbitrary real linear combinations.
 - Pauli observable square identity and unit-direction involution, plus explicit finite two-qubit singlet expectation −a·b, singlet norm-squared normalization, and vanishing imaginary amplitude.
+- Finite binary singlet joint probabilities, nonnegativity for unit settings, exact no-signalling marginals, and recovery of the two-qubit correlation.
 - General set-level predictive-closure factorization and the two-state prediction-error lower bound.
 - Exact observation-fiber characterization and trace-difference identity for three-level diagonal density states.
 - Finite-path reverse transport, relative-loop holonomy for two paths with common endpoints, and identity transport for a path followed by its reverse.
