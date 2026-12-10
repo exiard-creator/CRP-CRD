@@ -13,7 +13,7 @@ the hypotheses and mathematical structures actually encoded in Lean.
 2. **Yoshida, “Omnidirectional Complementary Relational Dynamics: Sphere-Indexed Kernels, Gauge Transport, Memory, and Two-Turn Return” (September 21, 2026).**  
    DOI: [10.5281/zenodo.23114723](https://doi.org/10.5281/zenodo.23114723)
 
-## Formalized results
+## Formalization implemented so far
 
 ### Three-dimensional closure and vector algebra
 
