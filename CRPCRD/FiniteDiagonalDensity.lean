@@ -58,33 +58,57 @@ theorem diagonalDensityPerturbation_bound₁ (α β γ : ℝ) :
   rw [diagonalDensityScale, abs_mul, abs_of_pos
     (by positivity : 0 < (1 / (12 * (1 + |β - γ| +
       |γ - α| + |α - β|))) : ℝ)]
-  apply (div_le_iff₀ (by positivity : 0 <
-    12 * (1 + |β - γ| + |γ - α| + |α - β|))).2
-  have h₁ := abs_nonneg (γ - α)
-  have h₂ := abs_nonneg (α - β)
-  nlinarith [abs_nonneg (β - γ)]
+  have hden : 0 < 12 *
+      (1 + |β - γ| + |γ - α| + |α - β|) := by positivity
+  have hnum : |β - γ| ≤
+      1 + |β - γ| + |γ - α| + |α - β| := by
+    have h₁ := abs_nonneg (β - γ)
+    have h₂ := abs_nonneg (γ - α)
+    have h₃ := abs_nonneg (α - β)
+    nlinarith
+  calc
+    (1 / (12 * (1 + |β - γ| + |γ - α| + |α - β|))) *
+        |β - γ| =
+        |β - γ| / (12 * (1 + |β - γ| + |γ - α| + |α - β|)) := by ring
+    _ ≤ 1 / 12 := (div_le_iff₀ hden).2 (by nlinarith [hnum])
 
 theorem diagonalDensityPerturbation_bound₂ (α β γ : ℝ) :
     |diagonalDensityScale α β γ * (γ - α)| ≤ 1 / 12 := by
   rw [diagonalDensityScale, abs_mul, abs_of_pos
     (by positivity : 0 < (1 / (12 * (1 + |β - γ| +
       |γ - α| + |α - β|))) : ℝ)]
-  apply (div_le_iff₀ (by positivity : 0 <
-    12 * (1 + |β - γ| + |γ - α| + |α - β|))).2
-  have h₁ := abs_nonneg (β - γ)
-  have h₂ := abs_nonneg (α - β)
-  nlinarith [abs_nonneg (γ - α)]
+  have hden : 0 < 12 *
+      (1 + |β - γ| + |γ - α| + |α - β|) := by positivity
+  have hnum : |γ - α| ≤
+      1 + |β - γ| + |γ - α| + |α - β| := by
+    have h₁ := abs_nonneg (β - γ)
+    have h₂ := abs_nonneg (γ - α)
+    have h₃ := abs_nonneg (α - β)
+    nlinarith
+  calc
+    (1 / (12 * (1 + |β - γ| + |γ - α| + |α - β|))) *
+        |γ - α| =
+        |γ - α| / (12 * (1 + |β - γ| + |γ - α| + |α - β|)) := by ring
+    _ ≤ 1 / 12 := (div_le_iff₀ hden).2 (by nlinarith [hnum])
 
 theorem diagonalDensityPerturbation_bound₃ (α β γ : ℝ) :
     |diagonalDensityScale α β γ * (α - β)| ≤ 1 / 12 := by
   rw [diagonalDensityScale, abs_mul, abs_of_pos
     (by positivity : 0 < (1 / (12 * (1 + |β - γ| +
       |γ - α| + |α - β|))) : ℝ)]
-  apply (div_le_iff₀ (by positivity : 0 <
-    12 * (1 + |β - γ| + |γ - α| + |α - β|))).2
-  have h₁ := abs_nonneg (β - γ)
-  have h₂ := abs_nonneg (γ - α)
-  nlinarith [abs_nonneg (α - β)]
+  have hden : 0 < 12 *
+      (1 + |β - γ| + |γ - α| + |α - β|) := by positivity
+  have hnum : |α - β| ≤
+      1 + |β - γ| + |γ - α| + |α - β| := by
+    have h₁ := abs_nonneg (β - γ)
+    have h₂ := abs_nonneg (γ - α)
+    have h₃ := abs_nonneg (α - β)
+    nlinarith
+  calc
+    (1 / (12 * (1 + |β - γ| + |γ - α| + |α - β|))) *
+        |α - β| =
+        |α - β| / (12 * (1 + |β - γ| + |γ - α| + |α - β|)) := by ring
+    _ ≤ 1 / 12 := (div_le_iff₀ hden).2 (by nlinarith [hnum])
 
 /--
 A trace-preserving perturbation orthogonal to the detector
