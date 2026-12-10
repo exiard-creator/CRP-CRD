@@ -176,7 +176,7 @@ formalized, with the composite transport equal to the second-segment
 transport multiplied by the first-segment transport. It also proves
 that every conjugacy-invariant observable of closed-path holonomy is
 gauge-invariant, and that the holonomy element itself is unchanged
-when the structure group is abelian. This is a purely algebraic
+when the structure group is abelian. The model also proves preservation of the inverse-edge law g(j,i) = g(i,j)⁻¹ under gauge transformation and gives the one-edge loop conjugation identity. This is a purely algebraic
 finite-path statement. It does not construct a
 principal bundle, a topological cover, a continuous connection, or
 parallel transport along general paths.
