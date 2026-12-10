@@ -4,6 +4,7 @@ import CRPCRD.Minimality
 import CRPCRD.NondegenerateGeneration
 import CRPCRD.FinitePureKernel
 import CRPCRD.SingleReadout
+import CRPCRD.FiniteDensityReadout
 import CRPCRD.ComplementaryZeroReadout
 import CRPCRD.Cocycle
 import CRPCRD.ThirdDirection
