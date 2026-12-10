@@ -186,7 +186,8 @@ proves the 2√2 bound for unit directions using Cauchy–Schwarz and the
 parallelogram identity. It does not derive the singlet state or Pauli
 expectation from a two-qubit Hilbert-space model, nor does it formalize
 the general CHSH operator identity. The sharp value is also
-attained by an explicit coplanar 45-degree setting.
+attained by an explicit coplanar 45-degree setting, which strictly
+exceeds the classical local bound 2.
 
 
 ### Definition 20.1 / Proposition 20.2 — minimal primitive structures
