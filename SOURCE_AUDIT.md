@@ -613,7 +613,7 @@ in progress:
 - Strict monotonicity of the scalar spherical degree eigenvalue ℓ(ℓ+1), finite spectral-sector support, and preservation under block-diagonal mode coupling.
 - Finite antisymmetric-current divergence cancellation and total-density conservation.
 - Finite phase-increment telescoping and preservation of its integer winding label under endpoint-preserving perturbations.
-- Discrete divergence-of-curl cancellation for three pairwise-commuting linear difference operators.
+- Discrete curl-of-gradient and divergence-of-curl cancellation for three pairwise-commuting linear operators.
 - Type-level global update composition with explicit observation, promotion, re-insertion, and evolution maps.
 - Oriented pair exchange, its complex-number correspondence, norm-preserving trigonometric flow and one-parameter composition law, and unique coordinate classification of real 2×2 skew-symmetric generators.
 - Finite real matrix factorization of a commuting skew generator through an orthogonal complex structure.
