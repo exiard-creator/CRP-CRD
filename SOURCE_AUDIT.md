@@ -127,8 +127,12 @@ Source: Section 13, equations (152)–(154) (PDF p. 36).
 
 The two vector triple-product identities in CrossProduct.lean
 match the displayed equations, and the span-membership theorems follow
-from those identities. This is the most complete correspondence among
-the current geometric modules.
+from those identities. The coordinate cross product is now also
+proved antisymmetric, zero on equal inputs, additive and homogeneous
+in each argument. Lagrange's identity is formalized:
+|a × b|² = |a|²|b|² - (a · b)². These remain coordinate identities
+over ℝ³. This is the most complete correspondence among the current
+geometric modules.
 
 ### Definition 20.1 / Proposition 20.2 — minimal primitive structures
 
@@ -274,8 +278,9 @@ fiber characterizations; cocycle nonzero-hypothesis counterexample;
 and finite density-matrix results, including the disk perturbation,
 arbitrary real linear detector theorem, and exact constant-detector
 criterion, have not yet been confirmed by a subsequent local build.
-The pure-kernel eigenvector and unit-residual orthogonality lemmas are
-also pending local compilation.
+The pure-kernel eigenvector and unit-residual orthogonality lemmas,
+and the new cross-product algebra and Lagrange identity, are also
+pending local compilation.
 
 The assistant environment does not have Lean or Lake installed, so it
 cannot independently report a compiler check. Warnings previously
