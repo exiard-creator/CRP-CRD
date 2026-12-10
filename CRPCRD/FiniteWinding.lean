@@ -40,9 +40,14 @@ theorem finitePhaseIncrementSum_invariant_of_periodic_perturbation
     (θ δ : ℕ → ℝ) (n : ℕ) (hperiodic : δ n = δ 0) :
     finitePhaseIncrementSum (fun i => θ i + δ i) n =
       finitePhaseIncrementSum θ n := by
-  rw [finitePhaseIncrementSum_eq_endpoint_difference,
-    finitePhaseIncrementSum_eq_endpoint_difference]
-  rw [hperiodic]
-  ring
+  calc
+    finitePhaseIncrementSum (fun i => θ i + δ i) n =
+        (θ n + δ n) - (θ 0 + δ 0) := by
+          rw [finitePhaseIncrementSum_eq_endpoint_difference]
+    _ = θ n - θ 0 := by
+          rw [hperiodic]
+          ring
+    _ = finitePhaseIncrementSum θ n := by
+          rw [finitePhaseIncrementSum_eq_endpoint_difference]
 
 end CRPCRD
