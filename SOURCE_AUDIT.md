@@ -544,8 +544,8 @@ Fréchet-derivative memory kernel remain unformalized.
 FiniteStochasticEvolution.lean defines finite probability states and
 column-stochastic transition kernels. It proves that one discrete
 evolution step preserves nonnegative populations and total mass,
-that stochastic kernels are closed under composition, and that
-composed evolution equals successive evolution. This is a finite
+that stochastic kernels are closed under associative composition,
+and that composed evolution equals successive evolution. This is a finite
 discrete analogue only; global well-posedness,
 positivity, and trace preservation for the continuum coupled
 kernel–connection evolution remain unformalized.
