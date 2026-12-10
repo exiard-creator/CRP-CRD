@@ -254,8 +254,8 @@ nodal winding conservation theorem remain unformalized.
 
 FiniteVectorCalculus.lean defines curl and divergence from three
 pairwise-commuting linear operators representing abstract discrete
-differences and proves that the divergence of the curl vanishes
-identically. This is the discrete
+differences and proves both that the curl of a gradient vanishes and that
+the divergence of the curl vanishes identically. This is the discrete
 operator-cancellation identity only; the continuum differential
 operators and the paper's physical current construction remain
 unformalized.
