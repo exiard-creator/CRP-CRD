@@ -1,82 +1,57 @@
 # CRP-CRD Lean
 
-A Lean 4 formalization project for selected mathematical results in the
+A Lean 4 project formalizing selected mathematical statements from the
 Complementary Relational Principle (CRP) and Complementary Relational
-Dynamics (CRD) papers.
+Dynamics (CRD) papers. The formalizations are deliberately scoped to
+the hypotheses and mathematical structures actually encoded in Lean.
 
 ## Source papers
 
 1. **Yoshida, “Complementary Relational Dynamics and Three-Dimensional Closure: From the CRP to Pair Exchange, Phase Flux, and Same-Type Hodge Return” (September 4, 2026).**  
    DOI: [10.5281/zenodo.22313447](https://doi.org/10.5281/zenodo.22313447)
 
-   Develops the CRP/CRD framework and examines conditional mathematical
-   connections to pair exchange, complex structure, quantum-compatible
-   evolution, measurement, and three-dimensional Hodge closure. The
-   spatial result is conditional on the stated geometric and naturality
-   assumptions; it is not presented as an unconditional derivation of
-   physical space.
-
 2. **Yoshida, “Omnidirectional Complementary Relational Dynamics: Sphere-Indexed Kernels, Gauge Transport, Memory, and Two-Turn Return” (September 21, 2026).**  
    DOI: [10.5281/zenodo.23114723](https://doi.org/10.5281/zenodo.23114723)
 
-   Extends the framework to direction-indexed states and relational
-   kernels, including gauge transport, holonomy, angular reduction,
-   temporal memory, multiview reconstruction, kernel–connection
-   dynamics, and the SU(2) two-turn return.
-
 ## Formalized results
 
-### Spatial closure
+### Three-dimensional closure and vector algebra
 
-- `CRPCRD/SpatialClosure.lean` — The degree-counting core of Theorem 13.7: the Hodge dual of a 2-form has degree `n - 2`, which equals one precisely when `n = 3` for `n ≥ 2`.
-- `CRPCRD/CrossProduct.lean` — Coordinate cross product on `Fin 3 → ℝ`; orthogonality to both inputs; the two vector triple-product identities (equations 153–154); and span membership of the repeated cross products.
-- `CRPCRD/NondegenerateGeneration.lean` — Equivalence between nonvanishing of the coordinate cross product and the existence of a nonzero 2×2 coordinate minor; orthogonality; and vanishing for zero or scalar-multiple inputs.
-- `CRPCRD/ThirdDirection.lean` — Under the nonzero-minor condition, proves that the generated cross product is not a linear combination of the two inputs. This formalizes the orthogonality argument in Proposition 13.9.
-- `CRPCRD/LinearIndependence.lean` — Proves the coefficient criterion for independence of the input pair from a nonzero coordinate minor, then proves that the three-vector family `(A, B, A × B)` satisfies the three-coefficient independence criterion.
+- `CRPCRD/SpatialClosure.lean` — The degree-counting core of Theorem 13.7: a Hodge dual of a 2-form has degree `n - 2`, which is one exactly when `n = 3` for `n ≥ 2`. This is degree arithmetic, not a construction of the Hodge star.
+- `CRPCRD/CrossProduct.lean` — Coordinate cross product on `Fin 3 → ℝ`, orthogonality to both inputs, the vector triple-product identities corresponding to equations 153–154, and span membership of repeated cross products.
+- `CRPCRD/NondegenerateGeneration.lean` — Equivalence between a nonzero coordinate cross product and a nonzero 2×2 coordinate minor; orthogonality and degenerate-input cases.
+- `CRPCRD/ThirdDirection.lean` — Under the nonzero-minor condition, the generated cross product is outside the explicit linear-combination set of the two inputs.
+- `CRPCRD/LinearIndependence.lean` and `CRPCRD/AbstractIndependence.lean` — Bridge from linear independence of the input pair to a nonzero coordinate minor, then prove that the indexed family `(A, B, A × B)` is linearly independent and its span has finrank three. The combined coordinate-model result corresponds to the algebraic conclusion of Proposition 13.9.
+- `CRPCRD/Minimality.lean` — The Hodge-degree consequence used in Proposition 20.2. It does not formalize the primitive-free naturality classification or the full proposition.
 
-The source also contains the Mathlib `LinearIndependent` theorem for the
-indexed family `(A, B, A × B)` and a corresponding `finrank = 3`
-theorem, both under the explicit nonzero-coordinate-minor hypothesis.
-These source-level proofs have not yet been compiler-checked. The remaining
-mathematical bridge is to derive that coordinate-minor hypothesis from
-the paper's abstract assumption that `A` and `B` are linearly
-independent. The indexed family formulation is used rather than a
-separately enumerated set.
+These results use the standard coordinate model over `ℝ³`. They do not establish the existence of a physical three-dimensional space, nor do they formalize arbitrary oriented inner-product spaces, exterior algebra, or the Hodge-star construction in full.
 
-### Other results
+### Observation and information loss
 
-- `CRPCRD/Minimality.lean` — The Hodge-degree consequence used in Proposition 20.2. It does not formalize the primitive-free naturality classification in Theorems 13.1 and 13.4, or the full Proposition 20.2.
-- `CRPCRD/FinitePureKernel.lean` — Partial finite real-valued algebra related to Proposition 4.2: nonnegativity of a square-form scalar pairing and range-in-span of a defined finite operator.
-- `CRPCRD/Cocycle.lean` — A scalar consequence related to Proposition 4.4, derived from representative equations and a nonzero local value.
+- `CRPCRD/ComplementaryZeroReadout.lean` — Finite real two-component model of Proposition 4.8 and Corollary 4.9: a nonzero complementary pair `(a, -a)` has zero pair-sum readout, so the readout is not injective.
+- `CRPCRD/ObservationKernel.lean` — Linear-map versions of the implication in Theorem 6.2 and the invariant-kernel statement in Proposition 6.3. The time index is abstract; positivity of time, continuity, a semigroup law, differential equations, and physical realizations are not formalized.
+- `CRPCRD/SingleReadout.lean` — A finite real three-coordinate analogue of the single-scalar-readout obstruction in Proposition 5.1. It proves a nontrivial kernel and non-injectivity, but does not formalize density operators, trace-class operators, complex Hilbert spaces, positivity constraints, or the rank-one detector construction.
 
-## Known source and formalization limitations
+### Finite kernels and cocycles
 
-The complex kernel in Proposition 4.2 is printed as
-`Ψ(Ω) Ψ(Ω')`, while the accompanying positivity argument invokes an
-absolute-square identity. For general complex-valued states, the
-printed expression and that identity do not agree without an
-additional conjugation or a different convention. The formalization
-does not silently alter the source formula; the current result is
-restricted to finite real-valued algebra.
+- `CRPCRD/FinitePureKernel.lean` — Finite real specialization of the factorized pure kernel related to Proposition 4.2. It proves symmetry, equality of the factorized quadratic form with its explicit double sum, nonnegativity, the operator-pairing identity, range inclusion in `span{ψ}`, and (for nonzero `ψ`) an exact characterization of the operator kernel by the vanishing scalar pairing. The latest kernel-characterization addition is awaiting the next local build.
+- `CRPCRD/Cocycle.lean` — A scalar consequence related to Proposition 4.4: three representative equations and a nonzero local value imply the product identity for transition scalars. It does not formalize line bundles, open covers, or global gluing.
 
-The current repository does not formalize the full Theorem 24.1
-conditional package, the complete naturality classification, global
-CRD dynamics, the continuum kernel and connection theory, or the full
-line-bundle construction in Proposition 4.4.
+## Source convention and scope limitations
 
-## Verification status
+In Proposition 4.2, the complex kernel is printed as `Ψ(Ω) Ψ(Ω')`, while the accompanying positivity argument invokes an absolute-square identity. For general complex-valued states, those expressions do not agree without a conjugation or a different convention. The formalization does not silently alter the printed formula; the kernel results here are restricted to finite real-valued algebra.
 
-Lean 4 version: `v4.19.0`  
-Mathlib version: `v4.19.0`
+The repository does not formalize the full Theorem 24.1 conditional package, the complete naturality classification, global CRD dynamics, continuum kernel and connection theory, the full line-bundle construction, or the global closure result of Proposition 12.2.
 
-The repository source has not yet been verified by a complete
-Lean/Lake build. No compilation success is claimed.
+## Verification
 
-A formal proof establishes the encoded mathematical statement under
-its formalized assumptions; it does not by itself establish a physical
-interpretation or empirical validity.
+Lean 4: `v4.19.0`  
+Mathlib: `v4.19.0`
+
+The user reported a successful full `lake build` after the preceding corrections. The newest finite-kernel kernel-characterization theorem was added after that successful build and awaits the next local build.
+
+A formal proof establishes only the encoded statement under its formalized assumptions. It does not by itself establish a physical interpretation or empirical validity.
 
 ## Detailed source audit
 
-See [SOURCE_AUDIT.md](SOURCE_AUDIT.md) for the proposition-by-proposition
-comparison and the current formalization boundaries.
+See [SOURCE_AUDIT.md](SOURCE_AUDIT.md) for proposition-by-proposition correspondence and formalization boundaries.
