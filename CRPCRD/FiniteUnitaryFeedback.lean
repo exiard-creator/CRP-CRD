@@ -32,11 +32,20 @@ def finiteUnitaryPhaseConjugation
   im := Real.sin θ * ρ.re + Real.cos θ * ρ.im
   trace_one := ρ.trace_one
   positive := by
+    have hcos : Real.cos θ ^ 2 + Real.sin θ ^ 2 = 1 := by
+      linarith [Real.sin_sq_add_cos_sq θ]
     have hrot :
         (Real.cos θ * ρ.re - Real.sin θ * ρ.im) ^ 2 +
           (Real.sin θ * ρ.re + Real.cos θ * ρ.im) ^ 2 =
         ρ.re ^ 2 + ρ.im ^ 2 := by
-      nlinarith [Real.sin_sq_add_cos_sq θ]
+      calc
+        (Real.cos θ * ρ.re - Real.sin θ * ρ.im) ^ 2 +
+            (Real.sin θ * ρ.re + Real.cos θ * ρ.im) ^ 2 =
+            (Real.cos θ ^ 2 + Real.sin θ ^ 2) * ρ.re ^ 2 +
+              (Real.sin θ ^ 2 + Real.cos θ ^ 2) * ρ.im ^ 2 := by ring
+        _ = ρ.re ^ 2 + ρ.im ^ 2 := by
+          rw [hcos, Real.sin_sq_add_cos_sq θ]
+          ring
     rw [hrot]
     exact ρ.positive
 
