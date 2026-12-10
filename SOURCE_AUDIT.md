@@ -162,6 +162,19 @@ pair balance, complex structure, gauge covariance, continuity,
 three-dimensional closure, and nodal winding. The current repository
 does not formalize this theorem as a whole.
 
+### Algebraic gauge transport — finite group-valued model
+
+GaugeTransport.lean defines arrow transport elements valued in an
+arbitrary group, with composition convention
+g(j,k) * g(i,j) = g(i,k). It proves that vertex-wise changes of frame
+preserve this cocycle, that successive gauge changes compose by
+pointwise group multiplication, and that the holonomy of a three-edge
+closed loop is conjugated by the gauge element at its base vertex.
+Consequently the loop holonomy's conjugacy class is unchanged. This is
+a purely algebraic finite-loop statement. It does not construct a
+principal bundle, a topological cover, a continuous connection, or
+parallel transport along general paths.
+
 ## Omnidirectional Relational Dynamics paper
 
 ### Proposition 4.2 — pure relation kernel
