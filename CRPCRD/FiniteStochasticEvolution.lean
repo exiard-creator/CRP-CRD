@@ -73,6 +73,34 @@ def finiteStochasticEvolution {n : ℕ}
             simp [K.column_sum_one]
       _ = 1 := ρ.total_one
 
+/--
+Evolution by a composed stochastic kernel equals successive
+application of the two kernels.
+-/
+theorem finiteStochasticEvolution_comp
+    {n : ℕ} (K L : FiniteStochasticKernel n)
+    (ρ : FiniteProbabilityState n) :
+    finiteStochasticEvolution (finiteStochasticKernelComp K L) ρ =
+      finiteStochasticEvolution K (finiteStochasticEvolution L ρ) := by
+  ext i
+  change
+    (∑ j, (∑ k, K.weight i k * L.weight k j) * ρ.population j) =
+      ∑ k, K.weight i k *
+        (∑ j, L.weight k j * ρ.population j)
+  calc
+    (∑ j, (∑ k, K.weight i k * L.weight k j) * ρ.population j) =
+        ∑ j, ∑ k, K.weight i k * L.weight k j * ρ.population j := by
+          apply Finset.sum_congr rfl
+          intro j hj
+          rw [Finset.sum_mul]
+    _ = ∑ k, ∑ j, K.weight i k * L.weight k j * ρ.population j := by
+          rw [Finset.sum_comm]
+    _ = ∑ k, K.weight i k *
+          (∑ j, L.weight k j * ρ.population j) := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          rw [← Finset.mul_sum]
+
 /-- A finite stochastic evolution preserves every probability state. -/
 theorem finiteStochasticEvolution_preserves_state
     {n : ℕ} (K : FiniteStochasticKernel n)
