@@ -179,8 +179,8 @@ rotation remain unformalized.
 
 SingletCorrelation.lean defines the Pauli observable for an arbitrary
 real three-vector on each tensor factor, applies their tensor-product
-action to the computational-basis singlet, and evaluates the
-normalized Hilbert-space expectation. It proves exactly
+action to the computational-basis singlet, proves its squared norm is
+2, and evaluates the normalized Hilbert-space expectation. It proves exactly
 ⟨σ(a) ⊗ σ(b)⟩ = −a·b for arbitrary real directions. This is an
 explicit finite two-qubit derivation; it does not formalize the
 general CHSH operator identity.
