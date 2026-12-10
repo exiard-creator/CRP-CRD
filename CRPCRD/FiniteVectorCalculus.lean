@@ -7,15 +7,15 @@ An algebraic discrete analogue of the current-curl identity in
 Theorem 24.1 of "Complementary Relational Dynamics and
 Three-Dimensional Closure".
 
-For three commuting linear difference operators, the divergence
-of the associated curl is identically zero. This captures the
+For three commuting linear operators representing abstract
+differences, the divergence of the associated curl is identically zero. This captures the
 operator cancellation behind div(curl F) = 0; it does not define
 continuum derivatives or formalize the paper's physical current.
 -/
 
 namespace CRPCRD
 
-/-- Three linear difference operators that commute pairwise. -/
+/-- Three abstract linear difference operators that commute pairwise. -/
 structure CommutingLinearDifferences (V : Type*)
     [AddCommGroup V] [Module ℝ V] where
   dx : V →ₗ[ℝ] V
