@@ -195,47 +195,7 @@ pair balance, complex structure, gauge covariance, continuity,
 three-dimensional closure, and nodal winding. The current repository
 does not formalize this theorem as a whole.
 
-### Algebraic gauge transport — finite group-valued model
-
-GaugeTransport.lean defines arrow transport elements valued in an
-arbitrary group, with composition convention
-g(j,k) * g(i,j) = g(i,k). It proves that vertex-wise changes of frame
-preserve this cocycle, that successive gauge changes compose by
-pointwise group multiplication, and that transport along every finite
-vertex path is conjugated by the frame changes at its endpoints. For a
-closed path this gives conjugacy of holonomy at the base vertex; the
-three-edge theorem is a special case. Path concatenation is also
-formalized, with the composite transport equal to the second-segment
-transport multiplied by the first-segment transport. It also proves
-that every conjugacy-invariant observable of closed-path holonomy is
-gauge-invariant, and that the holonomy element itself is unchanged
-when the structure group is abelian. The model also proves preservation of the inverse-edge law g(j,i) = g(i,j)⁻¹ under gauge transformation and gives the one-edge loop conjugation identity. For every finite path satisfying the inverse-edge law, it constructs the reversed vertex sequence and proves that transport along the reversed path is the inverse of forward transport. The single-edge reverse and immediate edge-roundtrip identities are special cases. For two paths with the same endpoints, it identifies the relative-loop transport as the inverse transport of the first path multiplied by the transport of the second. It also proves that traversing any finite path followed by its constructed reverse path has identity transport and returns to the starting vertex. This is a purely algebraic
-finite-path statement. It does not construct a
-principal bundle, a topological cover, a continuous connection, or
-parallel transport along general paths.
-
-### Theorem 10.1 — finite discrete block-memory analogue
-
-FiniteBlockMemory.lean defines a coupled two-component scalar
-discrete-time system and proves an exact resolved-state decomposition:
-the resolved component equals the free propagation of its initial
-value plus a causal memory accumulator driven by the unresolved
-trajectory. It also proves that this memory term vanishes when the
-unresolved trajectory is identically zero. This is a finite discrete
-analogue only; the continuous-time variation-of-constants formula,
-operator-valued memory kernel, and Banach-space regularity hypotheses
-of Theorem 10.1 remain unformalized.
-
-### Theorem 9.1 and Proposition 9.2 — predictive closure and error floor
-
-ObservationKernel.lean now includes a set-level result independent of
-linearity: a deterministic reduced evolution on the image of a readout
-exists exactly when the readout fibers are preserved by every admitted
-evolution. It also formalizes the two-state prediction-error lower
-bound in an arbitrary pseudometric target space. If two states have
-the same readout, every deterministic predictor assigns them the same
-prediction; the maximum of their two target errors is at least half
-the distance between their true targets.
+## Omnidirectional Relational Dynamics paper
 
 ### Sections 3.1–3.4 — finite spinor two-turn return
 
@@ -255,7 +215,6 @@ or associated bundle, or establish a physical frame-rotation realization.
 Those geometric and topological claims remain outside the current Lean
 formalization.
 
-## Omnidirectional Relational Dynamics paper
 
 ### Proposition 4.2 — pure relation kernel
 
@@ -434,6 +393,52 @@ This is a finite two-dimensional complex-state formalization, not
 the arbitrary-dimensional complex Hilbert-space theorem in
 Proposition 5.1, which remains unformalized. Global closure (Proposition
 12.2) also remains unformalized.
+
+
+### Algebraic gauge transport — finite group-valued model
+
+GaugeTransport.lean defines arrow transport elements valued in an
+arbitrary group, with composition convention
+g(j,k) * g(i,j) = g(i,k). It proves that vertex-wise changes of frame
+preserve this cocycle, that successive gauge changes compose by
+pointwise group multiplication, and that transport along every finite
+vertex path is conjugated by the frame changes at its endpoints. For a
+closed path this gives conjugacy of holonomy at the base vertex; the
+three-edge theorem is a special case. Path concatenation is also
+formalized, with the composite transport equal to the second-segment
+transport multiplied by the first-segment transport. It also proves
+that every conjugacy-invariant observable of closed-path holonomy is
+gauge-invariant, and that the holonomy element itself is unchanged
+when the structure group is abelian. The model also proves preservation of the inverse-edge law g(j,i) = g(i,j)⁻¹ under gauge transformation and gives the one-edge loop conjugation identity. For every finite path satisfying the inverse-edge law, it constructs the reversed vertex sequence and proves that transport along the reversed path is the inverse of forward transport. The single-edge reverse and immediate edge-roundtrip identities are special cases. For two paths with the same endpoints, it identifies the relative-loop transport as the inverse transport of the first path multiplied by the transport of the second. It also proves that traversing any finite path followed by its constructed reverse path has identity transport and returns to the starting vertex. This is a purely algebraic
+finite-path statement. It does not construct a
+principal bundle, a topological cover, a continuous connection, or
+parallel transport along general paths.
+
+
+### Theorem 9.1 and Proposition 9.2 — predictive closure and error floor
+
+ObservationKernel.lean now includes a set-level result independent of
+linearity: a deterministic reduced evolution on the image of a readout
+exists exactly when the readout fibers are preserved by every admitted
+evolution. It also formalizes the two-state prediction-error lower
+bound in an arbitrary pseudometric target space. If two states have
+the same readout, every deterministic predictor assigns them the same
+prediction; the maximum of their two target errors is at least half
+the distance between their true targets.
+
+
+### Theorem 10.1 — finite discrete block-memory analogue
+
+FiniteBlockMemory.lean defines a coupled two-component scalar
+discrete-time system and proves an exact resolved-state decomposition:
+the resolved component equals the free propagation of its initial
+value plus a causal memory accumulator driven by the unresolved
+trajectory. It also proves that this memory term vanishes when the
+unresolved trajectory is identically zero. This is a finite discrete
+analogue only; the continuous-time variation-of-constants formula,
+operator-valued memory kernel, and Banach-space regularity hypotheses
+of Theorem 10.1 remain unformalized.
+
 
 ## Verification
 
