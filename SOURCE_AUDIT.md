@@ -583,7 +583,6 @@ in progress:
 - New cross-product algebra, Lagrange identity, scalar triple-product
   identities, BAC-CAB identity, Cauchy–Schwarz inequality, and its
   exact equality characterization.
-
 - Three-level diagonal density-simplex perturbation, non-injectivity,
   constant-detector characterization, and complex rank-one specialization.
 - Group-valued gauge cocycle preservation, gauge composition,
@@ -591,7 +590,6 @@ in progress:
   path concatenation laws, conjugacy-invariant observables, exact
   abelian-group holonomy invariance, inverse-edge preservation,
   one-edge loop conjugation, reverse-edge transport inversion,
-  identity transport for an edge immediately followed by its reverse,
   inverse transport along the reversed sequence of any finite path,
   relative-loop transport from two paths with the same endpoints,
   and identity transport for a path followed by its reverse.
