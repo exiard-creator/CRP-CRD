@@ -106,7 +106,7 @@ is multiplication by the imaginary unit.
 theorem pairExchange_complexCorrespondence (x : RealPair) :
     pairToComplex (pairExchange x) =
       Complex.I * pairToComplex x := by
-  ext <;> simp [pairToComplex, pairExchange]
+  ext <;> simp [pairToComplex, pairExchange, Complex.mul_re, Complex.mul_im]
 
 /--
 A rotation with coefficients c and s preserves the pair norm whenever
