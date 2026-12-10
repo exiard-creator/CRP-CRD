@@ -224,8 +224,9 @@ the distance between their true targets.
 
 TwoTurnReturn.lean formalizes a two-component complex spinor with an
 explicit real-linear complex structure. The declared half-angle action
-is evaluated at zero, 2π, and 4π: it is the identity, minus the identity,
-and the identity, respectively. A finite coherent-reference readout is
+obeys the physical-angle addition law and is evaluated at zero, 2π,
+and 4π: it is the identity, minus the identity, and the identity,
+respectively. A finite coherent-reference readout is
 then expanded into the two spinor norms and twice the real cross term.
 After the one-turn sign change, the cross term reverses. The two
 readouts are therefore distinct exactly when that cross term is nonzero.
