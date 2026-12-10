@@ -444,6 +444,7 @@ remain unverified by a later full local build, so the project is still
 in progress:
 
 - Finite spinor half-angle composition law and return at 0, 2π, and 4π, together with the coherent-reference interference expansion and cross-term distinction.
+- Exact finite discrete block-memory decomposition for a coupled resolved–unresolved scalar system.
 - Oriented pair exchange, its complex-number correspondence, norm-preserving trigonometric flow and one-parameter composition law, and unique coordinate classification of real 2×2 skew-symmetric generators.
 - Finite real matrix factorization of a commuting skew generator through an orthogonal complex structure.
 - Deterministic CHSH identity and the classical bound for finite mixtures of local binary assignments, plus the sharp 2√2 bound for the coordinate singlet-correlation model.
