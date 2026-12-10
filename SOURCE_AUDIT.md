@@ -675,7 +675,7 @@ in progress:
   and identity transport for a path followed by its reverse.
 
 No full `lake build` has been run on the current repository
-state after the additions listed above. A static scan of all 33
+state after the additions listed above. A static scan of all 34
 modules imported by CRPCRD.lean found no `sorry`, `admit`, or `axiom`
 placeholders; this is not a substitute for compilation. Warnings previously reported
 in AbstractIndependence.lean concerned unreachable tactics and
