@@ -373,17 +373,21 @@ theorem realEntryLinearDetector_not_injective
       have hβ' := abs_nonneg β
       linarith
     have hsAbs : |λ * β| ≤ 1 / 4 := by
-      rw [abs_mul, abs_of_pos hλ]
-      dsimp [λ]
-      rw [one_div]
-      apply (div_le_iff₀ hden).2
-      nlinarith
+      calc
+        |λ * β| = |β| / (4 * (1 + |β| + |A|)) := by
+          rw [abs_mul, abs_of_pos hλ]
+          dsimp [λ]
+          ring
+        _ ≤ 1 / 4 :=
+          (div_le_iff₀ hden).2 (by nlinarith [hβ])
     have htAbs : |λ * A| ≤ 1 / 4 := by
-      rw [abs_mul, abs_of_pos hλ]
-      dsimp [λ]
-      rw [one_div]
-      apply (div_le_iff₀ hden).2
-      nlinarith
+      calc
+        |λ * A| = |A| / (4 * (1 + |β| + |A|)) := by
+          rw [abs_mul, abs_of_pos hλ]
+          dsimp [λ]
+          ring
+        _ ≤ 1 / 4 :=
+          (div_le_iff₀ hden).2 (by nlinarith [hAabs])
     have hsSq : (λ * β) ^ 2 ≤ 1 / 16 := by
       nlinarith [abs_nonneg (λ * β), hsAbs]
     have htSq : (λ * A) ^ 2 ≤ 1 / 16 := by
