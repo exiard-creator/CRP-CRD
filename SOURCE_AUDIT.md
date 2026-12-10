@@ -612,7 +612,7 @@ in progress:
 - Positivity and total-mass preservation under finite column-stochastic evolution, closure and associativity of kernel composition, and sequential/composed evolution equivalence.
 - Exact four-cell double-odd phase contrast and cancellation of preparation-only and loop-only terms.
 - Finite weighted-graph Dirichlet positivity, expanded off-diagonal kernel identity, and exact constant-profile characterization of the zero-energy kernel for positive complete graphs.
-- Strict monotonicity of the scalar spherical degree eigenvalue ℓ(ℓ+1), finite spectral-sector support, and preservation under block-diagonal mode coupling.
+- Nonnegativity, strict monotonicity, injectivity, and unique zero mode of the scalar spherical degree eigenvalue ℓ(ℓ+1), finite spectral-sector support, and preservation under block-diagonal mode coupling.
 - Finite antisymmetric-current divergence cancellation and total-density conservation.
 - Finite phase-increment telescoping and preservation of its integer winding label under endpoint-preserving perturbations.
 - Discrete curl-of-gradient and divergence-of-curl cancellation for three pairwise-commuting linear operators.
