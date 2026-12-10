@@ -65,28 +65,6 @@ theorem additionally requires additive groups and a ring of scalars,
 so that differences of states are defined. These new results are
 awaiting local Lean build verification.
 
-### Theorem 16.7 — classical CHSH boundary
-
-BellCHSH.lean proves that four predetermined binary outcomes give
-a CHSH expression with absolute value exactly 2. It then proves the
-classical bound |S| ≤ 2 for any finite probability mixture of such
-local assignments. This formalizes the deterministic/local-hidden-
-variable side of Theorem 16.7 only. A separate coordinate singlet-correlation model in the same module
-proves the 2√2 bound for unit directions using Cauchy–Schwarz and the
-parallelogram identity. It does not derive the singlet state or Pauli
-expectation from a two-qubit Hilbert-space model, nor does it formalize
-the general CHSH operator identity. The sharp value is also
-attained by an explicit coplanar 45-degree setting.
-
-### Theorem 8.2 — finite matrix generator factorization
-
-FiniteGeneratorFactorization.lean gives a matrix-level specialization.
-From JᵀJ = I, J² = −I, Kᵀ = −K, and JK = KJ, it proves
-(JK)ᵀ = JK. It then proves K = −J(JK) and uniqueness of the
-factor Ω = JK. The result is restricted to finite real matrices; the
-source theorem's unbounded-operator domains and Hilbert-space
-self-adjointness are not formalized.
-
 ### Proposition 7.2 and Theorem 7.3 — oriented pair exchange
 
 PairExchange.lean defines the standard oriented exchange on the real
@@ -99,6 +77,16 @@ This is the coordinate-plane version of Proposition 7.2 and
 Theorem 7.3. It does not prove the corresponding classification on an
 arbitrary oriented two-dimensional inner-product space or the
 unbounded field-generator factorization of Theorem 8.2.
+
+### Theorem 8.2 — finite matrix generator factorization
+
+FiniteGeneratorFactorization.lean gives a matrix-level specialization.
+From JᵀJ = I, J² = −I, Kᵀ = −K, and JK = KJ, it proves
+(JK)ᵀ = JK. It then proves K = −J(JK) and uniqueness of the
+factor Ω = JK. The result is restricted to finite real matrices; the
+source theorem's unbounded-operator domains and Hilbert-space
+self-adjointness are not formalized.
+
 
 ### Theorem 13.7 — degree matching
 
@@ -174,6 +162,20 @@ product; combined with the coordinate-minor theorem, this identifies
 the equality case with the coordinate degeneracy condition. These
 remain coordinate identities over ℝ³. This is the most complete
 correspondence among the current geometric modules.
+
+### Theorem 16.7 — classical CHSH boundary
+
+BellCHSH.lean proves that four predetermined binary outcomes give
+a CHSH expression with absolute value exactly 2. It then proves the
+classical bound |S| ≤ 2 for any finite probability mixture of such
+local assignments. This formalizes the deterministic/local-hidden-
+variable side of Theorem 16.7 only. A separate coordinate singlet-correlation model in the same module
+proves the 2√2 bound for unit directions using Cauchy–Schwarz and the
+parallelogram identity. It does not derive the singlet state or Pauli
+expectation from a two-qubit Hilbert-space model, nor does it formalize
+the general CHSH operator identity. The sharp value is also
+attained by an explicit coplanar 45-degree setting.
+
 
 ### Definition 20.1 / Proposition 20.2 — minimal primitive structures
 
