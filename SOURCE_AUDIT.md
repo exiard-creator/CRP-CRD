@@ -549,7 +549,7 @@ in progress:
 - Exact finite discrete block-memory decomposition for a coupled resolved–unresolved scalar system.
 - Exact four-cell double-odd phase contrast and cancellation of preparation-only and loop-only terms.
 - Finite weighted-graph Dirichlet positivity and expanded off-diagonal kernel identity.
-- Finite spectral-sector support and preservation under block-diagonal mode coupling.
+- Strict monotonicity of the scalar spherical degree eigenvalue ℓ(ℓ+1), finite spectral-sector support, and preservation under block-diagonal mode coupling.
 - Finite antisymmetric-current divergence cancellation and total-density conservation.
 - Type-level global update composition with explicit observation, promotion, re-insertion, and evolution maps.
 - Oriented pair exchange, its complex-number correspondence, norm-preserving trigonometric flow and one-parameter composition law, and unique coordinate classification of real 2×2 skew-symmetric generators.
