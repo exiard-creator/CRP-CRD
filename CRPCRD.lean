@@ -17,6 +17,7 @@ import CRPCRD.SingletUniqueness
 import CRPCRD.SingletCorrelation
 import CRPCRD.BellCHSH
 import CRPCRD.FinitePureKernel
+import CRPCRD.FiniteGramKernel
 import CRPCRD.Cocycle
 import CRPCRD.FiniteDensityReadout
 import CRPCRD.FiniteDiagonalDensity
