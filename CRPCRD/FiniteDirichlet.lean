@@ -65,4 +65,34 @@ theorem finiteDirectionalDirichletForm_nonneg
   intro j hj
   exact mul_nonneg (hw i j) (sq_nonneg (f i - f j))
 
+/--
+For a complete finite graph with strictly positive weights, zero
+Dirichlet energy is equivalent to the profile being constant.
+-/
+theorem finiteDirectionalDirichletForm_eq_zero_iff_constant_of_positive_weights
+    {n : ℕ} (w : Fin n → Fin n → ℝ) (f : Fin n → ℝ)
+    (hw : ∀ i j, 0 < w i j) :
+    finiteDirectionalDirichletForm w f = 0 ↔
+      ∀ i j, f i = f j := by
+  constructor
+  · intro h i j
+    have houter :
+        ∀ i, (∑ j, w i j * (f i - f j) ^ 2) = 0 := by
+      have hzero := (Finset.sum_eq_zero_iff_of_nonneg
+        (fun i hi =>
+          Finset.sum_nonneg (fun j hj =>
+            mul_nonneg (le_of_lt (hw i j)) (sq_nonneg (f i - f j))))).mp h
+      intro i
+      exact hzero i (Finset.mem_univ i)
+    have hinner := (Finset.sum_eq_zero_iff_of_nonneg
+      (fun k hk =>
+        mul_nonneg (le_of_lt (hw i k)) (sq_nonneg (f i - f k)))).mp
+          (houter i)
+    have hterm := hinner j (Finset.mem_univ j)
+    have hsq : (f i - f j) ^ 2 = 0 :=
+      (mul_eq_zero.mp hterm).resolve_left (ne_of_gt (hw i j))
+    exact sub_eq_zero.mp (sq_eq_zero_iff.mp hsq)
+  · intro hconst
+    exact finiteDirectionalDirichletForm_eq_zero_of_constant w f hconst
+
 end CRPCRD.Omnidirectional
