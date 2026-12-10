@@ -82,7 +82,8 @@ theorem chsh_local_average_abs_le_two
       (ha₀ i) (ha₁ i) (hb₀ i) (hb₁ i)
     have hle : chshScalar (a₀ i) (a₁ i) (b₀ i) (b₁ i) ≤ 2 :=
       (abs_le.mp hbinary).2
-    exact mul_le_mul_of_nonneg_left hle (hw i)
+    have hmul := mul_le_mul_of_nonneg_left hle (hw i)
+    nlinarith
   have hlower :
       -(∑ i, 2 * w i) ≤ chshLocalAverage w a₀ a₁ b₀ b₁ := by
     unfold chshLocalAverage
