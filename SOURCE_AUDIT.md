@@ -392,7 +392,7 @@ results have not yet been confirmed by a subsequent local build:
 - Three-level diagonal density-simplex perturbation, non-injectivity,
   constant-detector characterization, and complex rank-one specialization.
 - Group-valued gauge cocycle preservation, gauge composition, and
-  finite-path endpoint covariance, closed-loop holonomy conjugacy, and path concatenation laws.
+  finite-path endpoint covariance, closed-loop holonomy conjugacy, path concatenation laws, conjugacy-invariant observables, and exact abelian-group holonomy invariance.
 
 The assistant environment does not have Lean or Lake installed, so it
 cannot independently report a compiler check. Warnings previously
