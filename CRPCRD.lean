@@ -1,4 +1,5 @@
 import CRPCRD.SpatialClosure
+import CRPCRD.PairExchange
 import CRPCRD.CrossProduct
 import CRPCRD.Minimality
 import CRPCRD.NondegenerateGeneration
