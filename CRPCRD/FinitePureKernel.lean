@@ -342,4 +342,28 @@ theorem complexPrintedPureKernel_i_phase_negates
   rw [complexPrintedPureKernel_phase_scales]
   norm_num [complexPrintedPureKernel, Complex.I_mul_I]
 
+/-- The unconjugated complex scalar square suggested by the printed kernel. -/
+def complexPrintedQuadratic (ψ f : Fin n → ℂ) : ℂ :=
+  (∑ i, ψ i * f i) ^ 2
+
+/-- The absolute-square form using the conjugate-factor pairing. -/
+def complexConjugateQuadratic (ψ f : Fin n → ℂ) : ℝ :=
+  (Complex.abs (∑ i, Complex.conj (ψ i) * f i)) ^ 2
+
+/-- The conjugate-factor finite complex quadratic form is nonnegative. -/
+theorem complexConjugateQuadratic_nonneg
+    (ψ f : Fin n → ℂ) :
+    0 ≤ complexConjugateQuadratic ψ f := by
+  exact sq_nonneg _
+
+/--
+The unconjugated complex square can be negative real: for a
+one-point sample with ψ = 1 and f = i, its value is -1.
+-/
+theorem complexPrintedQuadratic_can_be_negative :
+    complexPrintedQuadratic
+      (fun _ : Fin 1 => (1 : ℂ))
+      (fun _ : Fin 1 => Complex.I) = -1 := by
+  simp [complexPrintedQuadratic, Complex.I_mul_I]
+
 end CRPCRD.Omnidirectional
