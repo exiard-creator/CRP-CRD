@@ -110,7 +110,7 @@ theorem chsh_local_average_abs_le_two
   exact abs_le.mpr ⟨hlower, hupper⟩
 
 
-namespace CRPCRD.SpatialClosure
+namespace SpatialClosure
 
 /--
 The singlet correlation model for unit measurement directions.
@@ -189,6 +189,40 @@ theorem singletCHSH3_abs_le_two_sqrt_two
         dsimp [u, v]
         exact add_le_add h₀ h₁
   simpa [singletCHSH3] using htriangle.trans huv
+
+
+
+/-- First orthogonal measurement direction for the attaining CHSH setting. -/
+def chshA₀ : Vec3 := ![1, 0, 0]
+
+/-- Second orthogonal measurement direction for the attaining setting. -/
+def chshA₁ : Vec3 := ![0, 1, 0]
+
+/-- First bisecting measurement direction. -/
+def chshB₀ : Vec3 :=
+  ![Real.sqrt 2 / 2, Real.sqrt 2 / 2, 0]
+
+/-- Second bisecting measurement direction. -/
+def chshB₁ : Vec3 :=
+  ![Real.sqrt 2 / 2, -(Real.sqrt 2 / 2), 0]
+
+/--
+The singlet-correlation CHSH bound is attained by the standard
+coplanar 45-degree measurement arrangement.
+-/
+theorem singletCHSH3_attains_two_sqrt_two :
+    |singletCHSH3 chshA₀ chshA₁ chshB₀ chshB₁| =
+      2 * Real.sqrt 2 := by
+  have hvalue :
+      singletCHSH3 chshA₀ chshA₁ chshB₀ chshB₁ =
+        -(2 * Real.sqrt 2) := by
+    simp [singletCHSH3, chshA₀, chshA₁, chshB₀, chshB₁, dot3]
+    ring
+  rw [hvalue]
+  rw [abs_neg]
+  exact abs_of_nonneg (by positivity)
+
+end SpatialClosure
 
 
 end CRPCRD
