@@ -546,6 +546,7 @@ in progress:
 - Finite weighted-graph Dirichlet positivity and expanded off-diagonal kernel identity.
 - Finite spectral-sector support and preservation under block-diagonal mode coupling.
 - Finite antisymmetric-current divergence cancellation and total-density conservation.
+- Type-level global update composition with explicit observation, promotion, re-insertion, and evolution maps.
 - Oriented pair exchange, its complex-number correspondence, norm-preserving trigonometric flow and one-parameter composition law, and unique coordinate classification of real 2×2 skew-symmetric generators.
 - Finite real matrix factorization of a commuting skew generator through an orthogonal complex structure.
 - Deterministic CHSH identity and the classical bound for finite mixtures of local binary assignments, plus the sharp 2√2 bound for the coordinate singlet-correlation model.
