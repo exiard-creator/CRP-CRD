@@ -142,12 +142,12 @@ Singlet correlation obtained from the explicit two-qubit Pauli
 expectation in SingletCorrelation.lean.
 -/
 def singletCorrelation3 (a b : Vec3) : ℝ :=
-  CRPCRD.singletPauliExpectation a b
+  _root_.CRPCRD.singletPauliExpectation a b
 
 /-- The two-qubit expectation reduces to the coordinate formula −a·b. -/
 theorem singletCorrelation3_eq_neg_dot3 (a b : Vec3) :
     singletCorrelation3 a b = -dot3 a b := by
-  exact CRPCRD.singletPauliExpectation_eq_neg_dot3 a b
+  exact _root_.CRPCRD.singletPauliExpectation_eq_neg_dot3 a b
 
 /-- CHSH combination for the singlet dot-product correlation. -/
 def singletCHSH3 (a₀ a₁ b₀ b₁ : Vec3) : ℝ :=
