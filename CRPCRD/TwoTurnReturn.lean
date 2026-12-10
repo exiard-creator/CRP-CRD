@@ -73,6 +73,33 @@ theorem halfAngleLift_four_pi (J : SpinorComplexStructure)
   have harg : (4 * Real.pi) / 2 = 2 * Real.pi := by ring
   simp [halfAngleLift, harg]
 
+/--
+Interferometric intensity after applying the half-angle action to
+the signal branch while retaining a fixed reference branch.
+-/
+def spinorReferenceIntensityAt
+    (J : SpinorComplexStructure) (θ : ℝ)
+    (r ψ : Spinor2) : ℝ :=
+  spinorNormSq
+    (r.1 + (halfAngleLift J θ ψ).1,
+     r.2 + (halfAngleLift J θ ψ).2)
+
+/-- At 2π, the reference readout is the one-turn sign-reversed value. -/
+theorem spinorReferenceIntensityAt_two_pi
+    (J : SpinorComplexStructure) (r ψ : Spinor2) :
+    spinorReferenceIntensityAt J (2 * Real.pi) r ψ =
+      spinorReferenceIntensityOneTurn r ψ := by
+  simp [spinorReferenceIntensityAt, spinorReferenceIntensityOneTurn,
+    halfAngleLift_two_pi]
+
+/-- At 4π, the reference readout returns to its initial value. -/
+theorem spinorReferenceIntensityAt_four_pi
+    (J : SpinorComplexStructure) (r ψ : Spinor2) :
+    spinorReferenceIntensityAt J (4 * Real.pi) r ψ =
+      spinorReferenceIntensity r ψ := by
+  simp [spinorReferenceIntensityAt, spinorReferenceIntensity,
+    halfAngleLift_four_pi]
+
 /-- The finite spinor norm squared. -/
 def spinorNormSq (ψ : Spinor2) : ℝ :=
   ψ.1.re ^ 2 + ψ.1.im ^ 2 +
