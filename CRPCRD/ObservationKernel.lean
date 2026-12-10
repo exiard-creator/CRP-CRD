@@ -167,4 +167,83 @@ theorem observationFiber_eq_translate_kernel
     B σ = B σ₀ ↔ σ - σ₀ ∈ LinearMap.ker B :=
   sameObservation_iff_difference_mem_kernel B σ σ₀
 
+
+/--
+General set-level predictive-closure criterion from Theorem 9.1 of
+"Omnidirectional Complementary Relational Dynamics".
+
+A deterministic reduced evolution on the image of a readout exists
+for every admitted time exactly when states in the same present
+readout fiber remain in the same readout fiber after evolution.
+No linearity or topology is assumed.
+-/
+theorem exists_reduced_evolution_iff_fiber_compatibility
+    {S Y Time : Type*}
+    (B : S → Y) (U : Time → S → S) :
+    (∀ t, ∃ Ut : Set.range B → Set.range B,
+      ∀ s, Ut ⟨B s, ⟨s, rfl⟩⟩ =
+        ⟨B (U t s), ⟨U t s, rfl⟩⟩) ↔
+    (∀ t s₁ s₂, B s₁ = B s₂ →
+      B (U t s₁) = B (U t s₂)) := by
+  constructor
+  · intro h t s₁ s₂ hsame
+    obtain ⟨Ut, hUt⟩ := h t
+    have harg :
+        (⟨B s₁, ⟨s₁, rfl⟩⟩ : Set.range B) =
+          ⟨B s₂, ⟨s₂, rfl⟩⟩ := by
+      apply Subtype.ext
+      exact hsame
+    have hout := congrArg Ut harg
+    have hval := congrArg (fun x : Set.range B => x.1) hout
+    simpa only [hUt] using hval
+  · intro h t
+    classical
+    let Ut : Set.range B → Set.range B := fun y =>
+      ⟨B (U t (Classical.choose y.2)),
+        ⟨U t (Classical.choose y.2), rfl⟩⟩
+    refine ⟨Ut, ?_⟩
+    intro s
+    apply Subtype.ext
+    change B (U t (Classical.choose
+      (show B s ∈ Set.range B from ⟨s, rfl⟩))) = B (U t s)
+    apply h t (Classical.choose
+      (show B s ∈ Set.range B from ⟨s, rfl⟩)) s
+    exact Classical.choose_spec
+      (show B s ∈ Set.range B from ⟨s, rfl⟩)
+
+/--
+Two states with the same readout cannot both be predicted exactly by
+one deterministic predictor when their target states differ. The
+maximum of the two prediction errors is at least half the target
+separation, as in Proposition 9.2.
+-/
+theorem twoStatePredictionErrorLowerBound
+    {S Y Z : Type*} [PseudoMetricSpace Z]
+    (B : S → Y) (target : S → Z) (predictor : Y → Z)
+    (s₁ s₂ : S) (hsame : B s₁ = B s₂) :
+    max (dist (target s₁) (predictor (B s₁)))
+        (dist (target s₂) (predictor (B s₂))) ≥
+      dist (target s₁) (target s₂) / 2 := by
+  have hpredictor : predictor (B s₁) = predictor (B s₂) :=
+    congrArg predictor hsame
+  have hbound :
+      dist (target s₁) (target s₂) ≤
+        dist (target s₁) (predictor (B s₁)) +
+          dist (target s₂) (predictor (B s₂)) := by
+    calc
+      dist (target s₁) (target s₂) ≤
+          dist (target s₁) (predictor (B s₁)) +
+            dist (predictor (B s₁)) (target s₂) :=
+        dist_triangle _ _ _
+      _ = dist (target s₁) (predictor (B s₁)) +
+            dist (target s₂) (predictor (B s₂)) := by
+          rw [hpredictor, dist_comm]
+  have h₁ := le_max_left
+    (dist (target s₁) (predictor (B s₁)))
+    (dist (target s₂) (predictor (B s₂)))
+  have h₂ := le_max_right
+    (dist (target s₁) (predictor (B s₁)))
+    (dist (target s₂) (predictor (B s₂)))
+  nlinarith
+
 end CRPCRD
