@@ -163,6 +163,16 @@ the equality case with the coordinate degeneracy condition. These
 remain coordinate identities over ℝ³. This is the most complete
 correspondence among the current geometric modules.
 
+### Proposition 16.5 — finite two-qubit singlet generator kernel
+
+SingletUniqueness.lean represents a two-qubit state in the
+computational basis and defines the total x- and z-spin generators.
+It proves that their common kernel is exactly the one-dimensional
+complex line spanned by the singlet vector. This is a finite
+generator-kernel characterization in a fixed basis; the full
+simultaneous SU(2) representation and invariance under every rotation
+remain unformalized.
+
 ### Theorem 16.7 — classical CHSH boundary
 
 BellCHSH.lean proves that four predetermined binary outcomes give
