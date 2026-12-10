@@ -297,4 +297,49 @@ theorem pureKernelOperator_residual_orthogonal_of_unit
   simp [pow_two]
   ring
 
+/-- The printed complex product kernel without conjugation. -/
+def complexPrintedPureKernel (ψ : Fin n → ℂ) (i j : Fin n) : ℂ :=
+  ψ i * ψ j
+
+/-- The conjugate-factor complex kernel. -/
+def complexConjugatePureKernel (ψ : Fin n → ℂ) (i j : Fin n) : ℂ :=
+  ψ i * Complex.conj (ψ j)
+
+/--
+Under a common complex phase c, the printed unconjugated kernel
+scales by c² rather than remaining invariant.
+-/
+theorem complexPrintedPureKernel_phase_scales
+    (ψ : Fin n → ℂ) (c : ℂ) (i j : Fin n) :
+    complexPrintedPureKernel (fun k => c * ψ k) i j =
+      c ^ 2 * complexPrintedPureKernel ψ i j := by
+  simp [complexPrintedPureKernel]
+  ring
+
+/--
+The conjugate-factor kernel is invariant under a common phase c
+satisfying c * conj(c) = 1.
+-/
+theorem complexConjugatePureKernel_phase_invariant
+    (ψ : Fin n → ℂ) (c : ℂ)
+    (hc : c * Complex.conj c = 1) (i j : Fin n) :
+    complexConjugatePureKernel (fun k => c * ψ k) i j =
+      complexConjugatePureKernel ψ i j := by
+  simp [complexConjugatePureKernel, map_mul]
+  calc
+    c * ψ i * (Complex.conj c * Complex.conj (ψ j)) =
+        (c * Complex.conj c) * (ψ i * Complex.conj (ψ j)) := by ring
+    _ = ψ i * Complex.conj (ψ j) := by rw [hc]; ring
+
+/--
+For the phase i, the printed unconjugated kernel changes sign.
+Thus it is not invariant under all unit-modulus global phases.
+-/
+theorem complexPrintedPureKernel_i_phase_negates
+    (ψ : Fin n → ℂ) (i j : Fin n) :
+    complexPrintedPureKernel (fun k => Complex.I * ψ k) i j =
+      -complexPrintedPureKernel ψ i j := by
+  rw [complexPrintedPureKernel_phase_scales]
+  norm_num [complexPrintedPureKernel]
+
 end CRPCRD.Omnidirectional
