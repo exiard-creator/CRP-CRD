@@ -135,6 +135,17 @@ theorem pairRotation_compose
 def pairExchangeFlow (ω t : ℝ) (x : RealPair) : RealPair :=
   pairRotation (Real.cos (ω * t)) (Real.sin (ω * t)) x
 
+/-- The trigonometric pair-exchange flow is a one-parameter group. -/
+theorem pairExchangeFlow_add (ω t s : ℝ) (x : RealPair) :
+    pairExchangeFlow ω (t + s) x =
+      pairExchangeFlow ω t (pairExchangeFlow ω s x) := by
+  have hangle : ω * (t + s) = ω * t + ω * s := by ring
+  unfold pairExchangeFlow
+  rw [hangle, Real.cos_add, Real.sin_add]
+  exact (pairRotation_compose
+    (Real.cos (ω * t)) (Real.sin (ω * t))
+    (Real.cos (ω * s)) (Real.sin (ω * s)) x).symm
+
 /-- The trigonometric pair-exchange flow preserves the positive norm. -/
 theorem pairExchangeFlow_normSq (ω t : ℝ) (x : RealPair) :
     pairNormSq (pairExchangeFlow ω t x) = pairNormSq x := by
