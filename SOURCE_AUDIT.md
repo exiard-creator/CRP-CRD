@@ -11,18 +11,6 @@ paper proposition unless its hypotheses and conclusion have actually
 been represented.
 
 ## Three-Dimensional Closure paper
-### Proposition 7.2 and Theorem 7.3 — oriented pair exchange
-
-PairExchange.lean defines the standard oriented exchange on the real
-pair plane ℝ². It proves J² = −I, preservation of the positive
-quadratic norm, determinant one, and the identification with
-multiplication by i. It also proves that every 2×2 real
-skew-symmetric generator is a unique scalar multiple of this exchange.
-This is the coordinate-plane version of Proposition 7.2 and
-Theorem 7.3. It does not prove the corresponding classification on an
-arbitrary oriented two-dimensional inner-product space or the
-unbounded field-generator factorization of Theorem 8.2.
-
 
 ### Proposition 4.8 and Corollary 4.9 — complementary zero readout
 
@@ -76,6 +64,18 @@ equation, or a physical realization of the evolution family. The fiber-separatio
 theorem additionally requires additive groups and a ring of scalars,
 so that differences of states are defined. These new results are
 awaiting local Lean build verification.
+
+### Proposition 7.2 and Theorem 7.3 — oriented pair exchange
+
+PairExchange.lean defines the standard oriented exchange on the real
+pair plane ℝ². It proves J² = −I, preservation of the positive
+quadratic norm, determinant one, and the identification with
+multiplication by i. It also proves that every 2×2 real
+skew-symmetric generator is a unique scalar multiple of this exchange.
+This is the coordinate-plane version of Proposition 7.2 and
+Theorem 7.3. It does not prove the corresponding classification on an
+arbitrary oriented two-dimensional inner-product space or the
+unbounded field-generator factorization of Theorem 8.2.
 
 ### Theorem 13.7 — degree matching
 
