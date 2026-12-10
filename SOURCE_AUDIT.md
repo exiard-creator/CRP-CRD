@@ -588,7 +588,7 @@ in progress:
 - Nonlinear causal-history dependence and exact homogeneous-plus-accumulated-memory decomposition for a finite discrete recurrence.
 - Positivity and total-mass preservation under finite column-stochastic evolution, closure and associativity of kernel composition, and sequential/composed evolution equivalence.
 - Exact four-cell double-odd phase contrast and cancellation of preparation-only and loop-only terms.
-- Finite weighted-graph Dirichlet positivity, expanded off-diagonal kernel identity, and zero energy for constant profiles.
+- Finite weighted-graph Dirichlet positivity, expanded off-diagonal kernel identity, and exact constant-profile characterization of the zero-energy kernel for positive complete graphs.
 - Strict monotonicity of the scalar spherical degree eigenvalue ℓ(ℓ+1), finite spectral-sector support, and preservation under block-diagonal mode coupling.
 - Finite antisymmetric-current divergence cancellation and total-density conservation.
 - Type-level global update composition with explicit observation, promotion, re-insertion, and evolution maps.
