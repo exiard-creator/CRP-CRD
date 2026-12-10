@@ -260,4 +260,27 @@ theorem pureKernelOperator_idempotent_of_unit
   rw [pureKernelOperator_comp_self, hunit]
   simp
 
+/--
+The defining vector ψ is an eigenvector of its finite pure-kernel
+operator, with eigenvalue equal to its coordinate squared norm.
+-/
+theorem pureKernelOperator_apply_state
+    (ψ : Fin n → ℝ) :
+    pureKernelOperator ψ ψ =
+      (∑ i, ψ i ^ 2) • ψ := by
+  rw [pureKernelOperator_factorization]
+  congr 1
+  simp [pow_two]
+
+/--
+For a normalized state vector, the pure-kernel operator fixes that
+state vector as well as being idempotent on the whole finite space.
+-/
+theorem pureKernelOperator_fixes_unit_state
+    (ψ : Fin n → ℝ)
+    (hunit : (∑ i, ψ i ^ 2) = 1) :
+    pureKernelOperator ψ ψ = ψ := by
+  rw [pureKernelOperator_apply_state, hunit]
+  simp
+
 end CRPCRD.Omnidirectional
