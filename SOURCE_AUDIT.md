@@ -299,6 +299,33 @@ discrete operator-cancellation identity only; the continuum
 differential operators and the paper's physical current construction
 remain unformalized.
 
+### Remaining first-paper formalization gaps
+
+The repository also does not yet formalize several further results
+from the first paper:
+
+- Theorem 8.6: derivation of the wave and Schrödinger equations from
+  the stated self-adjoint generators, including the operator-domain
+  and evolution hypotheses.
+- Theorem 13.4: the pure-power arithmetic closure and its comparison
+  with the relevant prime/exponent constraints. The current
+  Hodge-degree argument does not establish this arithmetic result.
+- Proposition 20.2: the representation-theoretic classification
+  behind the exceptional seven-dimensional cross-product structure.
+  Minimality.lean proves only the Hodge-degree obstruction.
+- Theorem 22.5: derivation of the physical covariant current from the
+  action and its full flux decomposition.
+- Theorem 22.7: regular nodal-zero structure and topological winding
+  conservation. FiniteWinding.lean proves only a phase-lift endpoint
+  identity, not the continuous nodal theorem.
+- Proposition 22.15 and Theorem 22.13: the local radial bound and
+  short-time loop-phase scaling.
+- Proposition 22.18: the paper's specific finite graph dynamics and
+  its flux/update estimates. FiniteContinuity.lean proves only the
+  abstract antisymmetric-current total-divergence cancellation.
+- The full graph-based realization and the associated physical
+  feedback/flux conclusions in the closing sections.
+
 ## Omnidirectional Complementary Relational Dynamics paper
 
 ### Sections 3.1–3.4 — finite spinor two-turn return
