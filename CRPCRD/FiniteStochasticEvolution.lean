@@ -99,7 +99,15 @@ theorem finiteStochasticEvolution_comp
           (∑ j, L.weight k j * ρ.population j) := by
           apply Finset.sum_congr rfl
           intro k hk
-          rw [← Finset.mul_sum]
+          calc
+            (∑ j, K.weight i k * L.weight k j * ρ.population j) =
+                ∑ j, K.weight i k * (L.weight k j * ρ.population j) := by
+                  apply Finset.sum_congr rfl
+                  intro j hj
+                  ring
+            _ = K.weight i k *
+                (∑ j, L.weight k j * ρ.population j) := by
+                  rw [Finset.mul_sum]
 
 /-- A finite stochastic evolution preserves every probability state. -/
 theorem finiteStochasticEvolution_preserves_state
