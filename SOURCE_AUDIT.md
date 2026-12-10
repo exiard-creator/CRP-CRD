@@ -307,24 +307,42 @@ from the first paper:
 - Theorem 8.6: derivation of the wave and Schrödinger equations from
   the stated self-adjoint generators, including the operator-domain
   and evolution hypotheses.
-- Theorem 13.4: the pure-power arithmetic closure and its comparison
-  with the relevant prime/exponent constraints. The current
-  Hodge-degree argument does not establish this arithmetic result.
-- Proposition 20.2: the representation-theoretic classification
-  behind the exceptional seven-dimensional cross-product structure.
-  Minimality.lean proves only the Hodge-degree obstruction.
-- Theorem 22.5: derivation of the physical covariant current from the
-  action and its full flux decomposition.
-- Theorem 22.7: regular nodal-zero structure and topological winding
-  conservation. FiniteWinding.lean proves only a phase-lift endpoint
-  identity, not the continuous nodal theorem.
-- Proposition 22.15 and Theorem 22.13: the local radial bound and
-  short-time loop-phase scaling.
-- Proposition 22.18: the paper's specific finite graph dynamics and
-  its flux/update estimates. FiniteContinuity.lean proves only the
-  abstract antisymmetric-current total-divergence cancellation.
-- The full graph-based realization and the associated physical
-  feedback/flux conclusions in the closing sections.
+- Theorems 13.1 and 13.4: the full SO(V)-equivariant classification
+  of alternating pair relations and natural same-type return maps.
+  SpatialClosure.lean formalizes Hodge-degree matching, but not the
+  representation-theoretic uniqueness and classification.
+- Sections 18–19: the real pure-power closure, zero-insertion
+  degeneracy, and the comparison with nonzero integer solutions of
+  Fermat-type equations. These arithmetic results are not formalized;
+  they do not by themselves imply a spatial-dimension bound.
+- Proposition 20.2: the conditional exclusion of the seven-dimensional
+  branch under the minimal primitive-structure condition.
+  Minimality.lean proves the Hodge-degree obstruction, but not the
+  full naturality and exceptional-structure classification.
+- Propositions 12.2–12.5: finite graph Schrödinger evolution,
+  conservation of total pair weight, antisymmetric edge flux and
+  exact regional balance, graph-distance transfer order and its
+  exponential-tail estimate, and regular-lattice continuum scaling.
+  FiniteContinuity.lean proves only an abstract finite
+  antisymmetric-current divergence cancellation, not this graph
+  evolution model.
+- Theorem 22.5: covariance of the covariant-gradient pair and
+  frame-invariance of the Hodge output.
+- Proposition 22.18: the physical local continuity equation for
+  j_A = (ℏ/m) Im(ψ* D_A ψ) under the stated covariant evolution.
+  FiniteContinuity.lean is only an abstract discrete conservation
+  analogue.
+- Theorem 22.7: the transverse density–phase shear contribution to
+  current curl.
+- Propositions 22.9–22.11 and Theorem 22.13 with Propositions
+  22.14–22.16: tangency and degeneracy conditions, transverse
+  creation, regular defect-line motion, winding conservation, and
+  local creation/annihilation criteria. FiniteWinding.lean proves
+  only a finite phase-lift endpoint identity.
+- Proposition 22.15: the local radial bound and defect-line direction.
+- Theorem 22.21 and Propositions 22.22–22.23: the covariant-gradient
+  Hodge bridge, its reinsertion into the connection update, induced
+  curvature source, and conditional holonomy signature.
 
 ## Omnidirectional Complementary Relational Dynamics paper
 
