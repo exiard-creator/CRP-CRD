@@ -168,10 +168,11 @@ GaugeTransport.lean defines arrow transport elements valued in an
 arbitrary group, with composition convention
 g(j,k) * g(i,j) = g(i,k). It proves that vertex-wise changes of frame
 preserve this cocycle, that successive gauge changes compose by
-pointwise group multiplication, and that the holonomy of a three-edge
-closed loop is conjugated by the gauge element at its base vertex.
-Consequently the loop holonomy's conjugacy class is unchanged. This is
-a purely algebraic finite-loop statement. It does not construct a
+pointwise group multiplication, and that transport along every finite
+vertex path is conjugated by the frame changes at its endpoints. For a
+closed path this gives conjugacy of holonomy at the base vertex; the
+three-edge theorem is a special case. This is a purely algebraic
+finite-path statement. It does not construct a
 principal bundle, a topological cover, a continuous connection, or
 parallel transport along general paths.
 
