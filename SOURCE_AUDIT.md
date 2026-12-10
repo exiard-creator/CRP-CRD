@@ -206,6 +206,41 @@ identity. The sharp value is attained by an explicit coplanar
 2. The general CHSH operator identity remains unformalized.
 
 
+### Remaining quantum readout and measurement results
+
+The repository does not yet formalize the following additional results
+from Sections 8, 10, and 16 of the first paper:
+
+- Theorem 8.14: derivation of squared-norm branch weights from
+  continuous unitary invariance and orthogonal additivity. The current
+  finite Gram and pure-kernel results establish positivity identities,
+  not this characterization theorem.
+- Theorem 8.17 and Corollary 8.18: derivation of affine positive
+  normalized outcome readouts as POVMs.
+- Theorem 8.19 and Proposition 8.20: enlarged-system dilation of
+  generalized measurements and the distinction between outcome
+  probabilities and conditional post-measurement states.
+- Proposition 8.21: apparatus-overlap suppression of local
+  interference while preserving the total correlation state.
+- Theorem 8.22 and Proposition 8.23: pointer-sector characterization
+  through the interaction-Hamiltonian commutant.
+- Theorem 8.26: orthogonality of repeatable distinguishable records.
+- Theorem 8.28 and Proposition 8.29: redundant environment records
+  and independently accessible, mutually agreeing pointer labels.
+- Corollary 10.2 and Theorem 10.7: canonical commutator and the
+  decomposition of momentum variance into phase-gradient variance
+  and amplitude Fisher information.
+- The general noncommutative CHSH operator identity in Theorem 16.7.
+  The repository currently proves the classical local bound and the
+  sharp singlet-expectation bound for the explicit finite two-qubit
+  model, but not the operator identity for arbitrary quantum
+  observables.
+
+FiniteDensityReadout.lean and FiniteSingletProbabilities.lean cover
+restricted finite-dimensional readout and singlet-probability models;
+they do not close these general measurement, decoherence, pointer, or
+broadcasting results.
+
 ### Definition 20.1 / Proposition 20.2 — minimal primitive structures
 
 Source: Section 20 (PDF p. 43).
