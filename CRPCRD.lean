@@ -15,6 +15,7 @@ import CRPCRD.FiniteBlockMemory
 import CRPCRD.PhaseContrast
 import CRPCRD.FiniteDirichlet
 import CRPCRD.SingletUniqueness
+import CRPCRD.FiniteSpectralSectors
 import CRPCRD.ComplementaryZeroReadout
 import CRPCRD.Cocycle
 import CRPCRD.ThirdDirection
