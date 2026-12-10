@@ -215,6 +215,17 @@ conditional implication from all eight assumptions to all nine
 conclusions are not formalized. The repository does not prove
 Theorem 24.1 as a whole.
 
+### Theorem 24.1 — finite discrete continuity identity
+
+FiniteContinuity.lean defines divergence on a finite directed graph.
+For antisymmetric edge currents it proves exact cancellation of the
+total divergence, then defines the density derivative as its negative
+and proves total-density conservation. This is a finite discrete
+continuity identity only; the continuum differential equation and
+the transverse current-curl decomposition in Theorem 24.1 remain
+unformalized.
+
+
 ## Omnidirectional Complementary Relational Dynamics paper
 
 ### Sections 3.1–3.4 — finite spinor two-turn return
@@ -463,16 +474,6 @@ the same readout, every deterministic predictor assigns them the same
 prediction; the maximum of their two target errors is at least half
 the distance between their true targets.
 
-
-### Theorem 24.1 — finite discrete continuity identity
-
-FiniteContinuity.lean defines divergence on a finite directed graph.
-For antisymmetric edge currents it proves exact cancellation of the
-total divergence, then defines the density derivative as its negative
-and proves total-density conservation. This is a finite discrete
-continuity identity only; the continuum differential equation and
-the transverse current-curl decomposition in Theorem 24.1 remain
-unformalized.
 
 ### Proposition 9.3 — finite weighted-graph Dirichlet form
 
