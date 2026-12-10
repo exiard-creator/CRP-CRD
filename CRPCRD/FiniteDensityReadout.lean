@@ -715,8 +715,8 @@ theorem hermitianDensity_bloch_roundtrip
     blochBallToHermitianDensity (hermitianDensityToBlochBall ρ) = ρ := by
   cases ρ with
   | mk a d re im trace_one positive =>
-    simp [blochBallToHermitianDensity, hermitianDensityToBlochBall]
-    constructor <;> simp <;> linarith
+    ext <;> simp [blochBallToHermitianDensity,
+      hermitianDensityToBlochBall] <;> linarith
 
 /-- Matrix conversion followed by Bloch conversion recovers the point. -/
 theorem blochBall_hermitian_roundtrip
@@ -724,7 +724,7 @@ theorem blochBall_hermitian_roundtrip
     hermitianDensityToBlochBall (blochBallToHermitianDensity ρ) = ρ := by
   cases ρ with
   | mk x y z valid =>
-    simp [blochBallToHermitianDensity, hermitianDensityToBlochBall]
-    constructor <;> simp <;> ring
+    ext <;> simp [blochBallToHermitianDensity,
+      hermitianDensityToBlochBall] <;> ring
 
 end CRPCRD.Omnidirectional
