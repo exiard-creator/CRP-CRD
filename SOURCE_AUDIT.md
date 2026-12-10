@@ -175,6 +175,16 @@ infinitesimal simultaneous-rotation statement in a fixed basis; the
 full exponentiated SU(2) representation and invariance under every
 rotation remain unformalized.
 
+### Proposition 16.6 — finite two-qubit singlet correlation
+
+SingletCorrelation.lean defines the Pauli observable for an arbitrary
+real three-vector on each tensor factor, applies their tensor-product
+action to the computational-basis singlet, and evaluates the
+normalized Hilbert-space expectation. It proves exactly
+⟨σ(a) ⊗ σ(b)⟩ = −a·b for arbitrary real directions. This is an
+explicit finite two-qubit derivation; it does not formalize the
+general CHSH operator identity.
+
 ### Theorem 16.7 — classical and singlet CHSH bounds
 
 BellCHSH.lean proves that four predetermined binary outcomes give
@@ -183,10 +193,9 @@ classical bound |S| ≤ 2 for any finite probability mixture of such
 local assignments. This formalizes the deterministic/local-hidden-
 variable side of Theorem 16.7 only. A separate coordinate singlet-correlation model in the same module
 proves the 2√2 bound for unit directions using Cauchy–Schwarz and the
-parallelogram identity. SingletUniqueness.lean separately characterizes the singlet line via
-the total Pauli generators, but the coordinate correlation −a·b is
-not derived from a two-qubit Hilbert-space expectation here. The
-general CHSH operator identity also remains unformalized. The sharp value is also
+parallelogram identity. The correlation used by this model is derived from the explicit
+two-qubit Pauli expectation in SingletCorrelation.lean. The general
+CHSH operator identity remains unformalized. The sharp value is also
 attained by an explicit coplanar 45-degree setting, which strictly
 exceeds the classical local bound 2.
 
