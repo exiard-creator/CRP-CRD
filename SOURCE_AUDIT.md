@@ -75,7 +75,8 @@ variable side of Theorem 16.7 only. A separate coordinate singlet-correlation mo
 proves the 2√2 bound for unit directions using Cauchy–Schwarz and the
 parallelogram identity. It does not derive the singlet state or Pauli
 expectation from a two-qubit Hilbert-space model, nor does it formalize
-the general CHSH operator identity.
+the general CHSH operator identity. The sharp value is also
+attained by an explicit coplanar 45-degree setting.
 
 ### Theorem 8.2 — finite matrix generator factorization
 
