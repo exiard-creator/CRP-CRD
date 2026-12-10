@@ -470,9 +470,10 @@ current formalization:
 - Theorem 10.3: FiniteNonlinearMemory.lean covers discrete causal
   history dependence and exact accumulated memory. The continuum
   nonlinear Volterra equation and its Fréchet-derivative kernel remain.
-- Theorem 11.1: FiniteStochasticEvolution.lean covers finite stochastic steps, composition, positivity, and
-  total-mass preservation. Global well-posedness and the continuum
-  coupled kernel–connection evolution remain unformalized.
+- Theorem 11.1: FiniteStochasticEvolution.lean covers finite
+  stochastic steps, composition, positivity, and total-mass
+  preservation. Global well-posedness and the continuum coupled
+  kernel–connection evolution remain unformalized.
 - Proposition 12.2 and Corollary 15.1: the type-level composition
   is encoded in TypedGlobalUpdate.lean; existence of the physical
   promotion/re-insertion maps and the global analytic closure theorem
