@@ -123,4 +123,14 @@ theorem pairRotation_normSq
   simp [pairNormSq, pairRotation]
   nlinarith
 
+/-- Continuous-angle rotation written in balance–contrast coordinates. -/
+def pairExchangeFlow (ω t : ℝ) (x : RealPair) : RealPair :=
+  pairRotation (Real.cos (ω * t)) (Real.sin (ω * t)) x
+
+/-- The trigonometric pair-exchange flow preserves the positive norm. -/
+theorem pairExchangeFlow_normSq (ω t : ℝ) (x : RealPair) :
+    pairNormSq (pairExchangeFlow ω t x) = pairNormSq x := by
+  apply pairRotation_normSq
+  nlinarith [Real.sin_sq_add_cos_sq (ω * t)]
+
 end CRPCRD
