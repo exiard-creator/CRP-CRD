@@ -34,7 +34,7 @@ These results use the standard coordinate model over `ℝ³`. They do not establ
 
 ### Finite kernels and cocycles
 
-- `CRPCRD/FinitePureKernel.lean` — Finite real specialization of the factorized pure kernel related to Proposition 4.2. It proves symmetry, equality of the factorized quadratic form with its explicit double sum, nonnegativity, the operator-pairing identity, range inclusion in `span{ψ}`, and (for nonzero `ψ`) an exact characterization of the operator kernel by the vanishing scalar pairing. It also proves the mixed-pairing symmetry identity (finite real self-adjointness) and that zero input maps to zero. These additions are awaiting the next local build.
+- `CRPCRD/FinitePureKernel.lean` — Finite real specialization of the factorized pure kernel related to Proposition 4.2. It proves symmetry, equality of the factorized quadratic form with its explicit double sum, nonnegativity, the operator-pairing identity, range inclusion in `span{ψ}`, and (for nonzero `ψ`) an exact characterization of the operator kernel by the vanishing scalar pairing. It also gives an explicit scalar-times-state factorization, a formula for pairing the output with its defining state, the mixed-pairing symmetry identity (finite real self-adjointness) and that zero input maps to zero. These additions are awaiting the next local build.
 - `CRPCRD/Cocycle.lean` — A scalar consequence related to Proposition 4.4: three representative equations and a nonzero local value imply the product identity for transition scalars. It does not formalize line bundles, open covers, or global gluing.
 
 ## Source convention and scope limitations
@@ -48,7 +48,7 @@ The repository does not formalize the full Theorem 24.1 conditional package, the
 Lean 4: `v4.19.0`  
 Mathlib: `v4.19.0`
 
-The user reported a successful full `lake build` after the preceding corrections. The finite-kernel kernel-characterization, mixed-pairing symmetry, and zero-input lemmas were added after that successful build and await the next local build.
+The user reported a successful full `lake build` after the preceding corrections. The finite-kernel kernel-characterization, mixed-pairing symmetry, zero-input, factorization, and state-pairing lemmas were added after that successful build and await the next local build.
 
 A formal proof establishes only the encoded statement under its formalized assumptions. It does not by itself establish a physical interpretation or empirical validity.
 
