@@ -8,9 +8,11 @@ A finite weighted-graph specialization of Proposition 9.3 in
 
 The directional energy is a weighted sum of squared differences.
 It is nonnegative for nonnegative edge weights and equals its
-expanded off-diagonal kernel expression term by term. This does
-not formalize the continuum sphere-indexed Laplacian or its
-functional-analytic domain.
+expanded off-diagonal kernel expression term by term. For complete
+finite graphs with strictly positive weights, its zero-energy
+profiles are exactly the constant profiles. This does not formalize
+the continuum sphere-indexed Laplacian or its functional-analytic
+domain.
 -/
 
 namespace CRPCRD.Omnidirectional
