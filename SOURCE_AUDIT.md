@@ -601,6 +601,7 @@ in progress:
 - Finite weighted-graph Dirichlet positivity, expanded off-diagonal kernel identity, and exact constant-profile characterization of the zero-energy kernel for positive complete graphs.
 - Strict monotonicity of the scalar spherical degree eigenvalue ℓ(ℓ+1), finite spectral-sector support, and preservation under block-diagonal mode coupling.
 - Finite antisymmetric-current divergence cancellation and total-density conservation.
+- Finite phase-increment telescoping and invariance under endpoint-preserving perturbations.
 - Type-level global update composition with explicit observation, promotion, re-insertion, and evolution maps.
 - Oriented pair exchange, its complex-number correspondence, norm-preserving trigonometric flow and one-parameter composition law, and unique coordinate classification of real 2×2 skew-symmetric generators.
 - Finite real matrix factorization of a commuting skew generator through an orthogonal complex structure.
