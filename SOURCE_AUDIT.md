@@ -397,7 +397,7 @@ Proposition 5.1, which remains unformalized. Global closure (Proposition
 12.2) also remains unformalized.
 
 
-### Algebraic gauge transport — finite group-valued model
+### Section 8.3 — finite group-valued gauge transport
 
 GaugeTransport.lean defines arrow transport elements valued in an
 arbitrary group, with composition convention
