@@ -36,12 +36,18 @@ family of linear endomorphisms and a linear observation map:
 - If every allowed evolution preserves the observation kernel, then
   every state initially in that kernel remains invisible to the same
   observation channel.
+- Kernel preservation is now characterized in both directions: it is
+  equivalent to zero future readout for every initially kernel-valued
+  state. Consequently, one nonzero future readout is an explicit
+  certificate that kernel preservation fails.
 
-The formalization captures the linear-algebraic implication in the
-paper. The time index is abstract, so the strict positivity of t*
-is not represented. It does not assume or prove continuity, a
-time-parameter semigroup law, a differential equation, or a physical
-realization of the evolution family. This new module is awaiting local Lean build
+The formalization captures the linear-algebraic implications in the
+paper and the exact equivalence between invariant-kernel preservation
+and universal future-readout vanishing. The time index is abstract, so
+the strict positivity of t* is not represented. It does not assume or
+prove continuity, a time-parameter semigroup law, a differential
+equation, or a physical realization of the evolution family. The new
+equivalence and contrapositive results are awaiting local Lean build
 verification.
 
 ### Theorem 13.7 — degree matching
@@ -212,9 +218,10 @@ noncomputable, and the coefficient and kernel calculations were corrected.
 The user reported `Build completed successfully.` for the repository
 state before the finite-kernel kernel-characterization theorem was added.
 The kernel-characterization theorem, mixed-pairing symmetry and zero-input
-lemmas, factorization and state-pairing identities, and the later cocycle
-nonvanishing-propagation results were committed after that report and
-therefore remain unverified by a subsequent local build. The assistant environment
+lemmas, factorization and state-pairing identities, the later cocycle
+nonvanishing-propagation results, and the latest observation-kernel
+equivalence and contrapositive results were committed after that report
+and therefore remain unverified by a subsequent local build. The assistant environment
 does not have Lean or Lake installed, so it cannot honestly report a
 local compiler check. Warnings in AbstractIndependence.lean concerned
 unreachable tactics and redundant `ring` calls; they did not prevent the
