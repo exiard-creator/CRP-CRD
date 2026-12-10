@@ -283,4 +283,18 @@ theorem pureKernelOperator_fixes_unit_state
   rw [pureKernelOperator_apply_state, hunit]
   simp
 
+/--
+For a unit state vector ψ, subtracting the rank-one operator output
+from f leaves a vector orthogonal to ψ under the finite real pairing.
+This is the residual orthogonality property of the rank-one projector.
+-/
+theorem pureKernelOperator_residual_orthogonal_of_unit
+    (ψ f : Fin n → ℝ)
+    (hunit : (∑ i, ψ i ^ 2) = 1) :
+    (∑ i, ψ i * (f i - pureKernelOperator ψ f i)) = 0 := by
+  rw [Finset.sum_sub_distrib]
+  rw [pureKernelOperator_state_pairing_eq, hunit]
+  simp [pow_two]
+  ring
+
 end CRPCRD.Omnidirectional
