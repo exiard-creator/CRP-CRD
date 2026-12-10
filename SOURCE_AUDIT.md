@@ -166,7 +166,7 @@ correspondence among the current geometric modules.
 ### Proposition 16.5 — finite two-qubit singlet generator kernel
 
 SingletUniqueness.lean represents a two-qubit state in the
-computational basis and defines the total x- and z-spin generators.
+computational basis and defines the total x-, y-, and z-spin generators.
 It proves that the common kernel of all three total x-, y-, and
 z-spin generators is exactly the one-dimensional complex line
 spanned by the singlet vector, and that every real linear combination
@@ -193,13 +193,12 @@ BellCHSH.lean proves that four predetermined binary outcomes give
 a CHSH expression with absolute value exactly 2. It then proves the
 classical bound |S| ≤ 2 for any finite probability mixture of such
 local assignments. This formalizes the deterministic/local-hidden-
-variable side of Theorem 16.7 only. A separate coordinate singlet-correlation model in the same module
-proves the 2√2 bound for unit directions using Cauchy–Schwarz and the
-parallelogram identity. The correlation used by this model is derived from the explicit
-two-qubit Pauli expectation in SingletCorrelation.lean. The general
-CHSH operator identity remains unformalized. The sharp value is also
-attained by an explicit coplanar 45-degree setting, which strictly
-exceeds the classical local bound 2.
+variable side of Theorem 16.7 only. It also proves the sharp 2√2
+bound for the explicit two-qubit singlet Pauli expectation at unit
+measurement directions, using Cauchy–Schwarz and the parallelogram
+identity. The sharp value is attained by an explicit coplanar
+45-degree setting, which strictly exceeds the classical local bound
+2. The general CHSH operator identity remains unformalized.
 
 
 ### Definition 20.1 / Proposition 20.2 — minimal primitive structures
