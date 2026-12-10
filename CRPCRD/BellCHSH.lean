@@ -164,10 +164,11 @@ theorem abs_dot3_le_sqrt_normSq
     (a b : Vec3) (ha : normSq3 a = 1) :
     |dot3 a b| ≤ Real.sqrt (normSq3 b) := by
   have hcs := dot3_cauchy_schwarz_sq a b
-  have hb := normSq3_nonneg b
   have hsq : (dot3 a b) ^ 2 ≤ normSq3 b := by
     nlinarith [hcs, ha]
-  exact abs_le.mpr ((Real.sq_le hb).mp hsq)
+  have hroot := Real.sqrt_monotone hsq
+  rw [Real.sqrt_sq_eq_abs] at hroot
+  exact hroot
 
 /--
 For unit singlet measurement directions, the CHSH expression is
