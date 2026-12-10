@@ -123,6 +123,14 @@ theorem pairRotation_normSq
   simp [pairNormSq, pairRotation]
   nlinarith
 
+/-- Composition law for two real planar rotations. -/
+theorem pairRotation_compose
+    (c₁ s₁ c₂ s₂ : ℝ) (x : RealPair) :
+    pairRotation c₁ s₁ (pairRotation c₂ s₂ x) =
+      pairRotation (c₁ * c₂ - s₁ * s₂)
+        (s₁ * c₂ + c₁ * s₂) x := by
+  ext <;> simp [pairRotation] <;> ring
+
 /-- Continuous-angle rotation written in balance–contrast coordinates. -/
 def pairExchangeFlow (ω t : ℝ) (x : RealPair) : RealPair :=
   pairRotation (Real.cos (ω * t)) (Real.sin (ω * t)) x
