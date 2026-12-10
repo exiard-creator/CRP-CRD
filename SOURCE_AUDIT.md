@@ -470,10 +470,11 @@ current formalization:
 - Theorem 10.3: FiniteNonlinearMemory.lean covers discrete causal
   history dependence and exact accumulated memory. The continuum
   nonlinear Volterra equation and its Fréchet-derivative kernel remain.
-- Theorem 11.1: FiniteStochasticEvolution.lean covers finite
-  stochastic steps, composition, positivity, and total-mass
-  preservation. Global well-posedness and the continuum coupled
-  kernel–connection evolution remain unformalized.
+- Theorem 11.1: FiniteUnitaryFeedback.lean covers a two-level
+  discrete unitary state update and a scalar damped connection bound;
+  FiniteStochasticEvolution.lean is a separate stochastic-channel
+  model. The infinite-dimensional trace-class ODE, general operator
+  feedback, and continuous-time global well-posedness remain.
 - Proposition 12.2 and Corollary 15.1: the type-level composition
   is encoded in TypedGlobalUpdate.lean; existence of the physical
   promotion/re-insertion maps and the global analytic closure theorem
@@ -564,16 +565,22 @@ has an exact decomposition into homogeneous evolution plus accumulated
 nonlinear memory. The continuum nonlinear Volterra equation and its
 Fréchet-derivative memory kernel remain unformalized.
 
-### Theorem 11.1 — finite stochastic positivity and trace preservation
+### Theorem 11.1 — finite unitary feedback analogue
 
-FiniteStochasticEvolution.lean defines finite probability states and
-column-stochastic transition kernels. It proves that one discrete
-evolution step preserves nonnegative populations and total mass,
-that stochastic kernels are closed under associative composition,
-and that composed evolution equals successive evolution. This is a finite
-discrete analogue only; global well-posedness,
-positivity, and trace preservation for the continuum coupled
-kernel–connection evolution remain unformalized.
+FiniteUnitaryFeedback.lean gives a two-level discrete-time analogue
+of the paper's unitary kernel–connection feedback. Diagonal unitary
+phase conjugation preserves the Hermitian trace-one positivity
+conditions and composes by addition of phases. A scalar damped
+connection recurrence with a bounded state readout satisfies an
+explicit geometric accumulation bound. This does not formalize the
+infinite-dimensional trace-class equation, the general affine
+operator H(a), the matrix-valued connection system, or continuous-time
+local/global well-posedness.
+
+FiniteStochasticEvolution.lean is a separate supplementary model:
+column-stochastic kernels preserve finite probability states, compose
+associatively, and act compatibly with successive evolution. It is
+not the unitary feedback system in equations (110)–(111).
 
 ### Proposition 14.1 — factorial phase contrast
 
