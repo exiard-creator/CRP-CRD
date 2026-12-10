@@ -161,4 +161,41 @@ theorem pureKernelOperator_eq_zero_iff
     ext i
     simp [pureKernelOperator, hsum]
 
+
+/--
+The finite real pure-kernel operator is self-adjoint with respect
+to the standard finite-sum pairing. This is the mixed-pairing
+identity underlying symmetry of the rank-one operator.
+-/
+theorem pureKernelOperator_pairing_symmetric
+    (ψ f g : Fin n → ℝ) :
+    (∑ i, g i * pureKernelOperator ψ f i) =
+      (∑ i, f i * pureKernelOperator ψ g i) := by
+  unfold pureKernelOperator
+  calc
+    (∑ i, g i * (ψ i * (∑ j, ψ j * f j))) =
+        ∑ i, (ψ i * g i) * (∑ j, ψ j * f j) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          ring
+    _ = (∑ i, ψ i * g i) * (∑ j, ψ j * f j) := by
+          rw [← Finset.sum_mul]
+    _ = (∑ i, ψ i * f i) * (∑ j, ψ j * g j) := by
+          rw [mul_comm]
+    _ = ∑ i, (ψ i * f i) * (∑ j, ψ j * g j) := by
+          rw [Finset.sum_mul]
+    _ = ∑ i, f i * (ψ i * (∑ j, ψ j * g j)) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          ring
+
+/--
+Applying the finite pure-kernel operator to the zero vector gives
+the zero vector, independently of the state vector ψ.
+-/
+theorem pureKernelOperator_zero_right (ψ : Fin n → ℝ) :
+    pureKernelOperator ψ 0 = 0 := by
+  ext i
+  simp [pureKernelOperator]
+
 end CRPCRD.Omnidirectional
