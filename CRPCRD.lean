@@ -21,6 +21,7 @@ import CRPCRD.FiniteDiagonalDensity
 import CRPCRD.TwoTurnReturn
 import CRPCRD.GaugeTransport
 import CRPCRD.FiniteBlockMemory
+import CRPCRD.FiniteNonlinearMemory
 import CRPCRD.FiniteDirichlet
 import CRPCRD.FiniteSpectralSectors
 import CRPCRD.PhaseContrast
