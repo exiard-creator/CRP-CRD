@@ -469,4 +469,105 @@ theorem realEntryLinearDetector_constant_iff
         rw [← mul_add, ρ₂.trace_one]
         ring
 
+/--
+A finite three-coordinate state constrained to the unit ball.
+This is an abstract Bloch-ball state model; no complex matrix
+representation is assumed in this definition.
+-/
+structure FiniteBlochBallState where
+  x : ℝ
+  y : ℝ
+  z : ℝ
+  valid : x ^ 2 + y ^ 2 + z ^ 2 ≤ 1
+
+/-- A real linear detector on the three Bloch-ball coordinates. -/
+def blochBallLinearDetector (α β γ : ℝ)
+    (ρ : FiniteBlochBallState) : ℝ :=
+  α * ρ.x + β * ρ.y + γ * ρ.z
+
+/-- The center of the unit Bloch ball. -/
+def blochBallCenter : FiniteBlochBallState where
+  x := 0
+  y := 0
+  z := 0
+  valid := by norm_num
+
+/--
+Every real linear scalar detector on the three-dimensional unit ball
+is non-injective. The proof uses a small nonzero perturbation
+orthogonal to the detector coefficient vector.
+-/
+theorem blochBallLinearDetector_not_injective
+    (α β γ : ℝ) :
+    ¬ Function.Injective (blochBallLinearDetector α β γ) := by
+  intro hinj
+  by_cases hconstant : α = 0 ∧ β = 0
+  · let ρ₁ : FiniteBlochBallState :=
+      { x := 1 / 2, y := 0, z := 0, valid := by norm_num }
+    have hread :
+        blochBallLinearDetector α β γ blochBallCenter =
+          blochBallLinearDetector α β γ ρ₁ := by
+      simp [blochBallLinearDetector, blochBallCenter, ρ₁,
+        hconstant.1, hconstant.2]
+    have hstates : blochBallCenter = ρ₁ := hinj hread
+    have hx := congrArg FiniteBlochBallState.x hstates
+    norm_num [blochBallCenter, ρ₁] at hx
+  · let λ : ℝ := 1 / (4 * (1 + |α| + |β| + |γ|))
+    have hden : 0 < 4 * (1 + |α| + |β| + |γ|) := by positivity
+    have hλ : 0 < λ := by
+      dsimp [λ]
+      positivity
+    have hα : |α| ≤ 1 + |α| + |β| + |γ| := by
+      have hβ := abs_nonneg β
+      have hγ := abs_nonneg γ
+      linarith
+    have hβ' : |β| ≤ 1 + |α| + |β| + |γ| := by
+      have hα' := abs_nonneg α
+      have hγ := abs_nonneg γ
+      linarith
+    have hαAbs : |λ * α| ≤ 1 / 4 := by
+      calc
+        |λ * α| = |α| / (4 * (1 + |α| + |β| + |γ|)) := by
+          rw [abs_mul, abs_of_pos hλ]
+          dsimp [λ]
+          ring
+        _ ≤ 1 / 4 :=
+          (div_le_iff₀ hden).2 (by nlinarith [hα])
+    have hβAbs : |λ * β| ≤ 1 / 4 := by
+      calc
+        |λ * β| = |β| / (4 * (1 + |α| + |β| + |γ|)) := by
+          rw [abs_mul, abs_of_pos hλ]
+          dsimp [λ]
+          ring
+        _ ≤ 1 / 4 :=
+          (div_le_iff₀ hden).2 (by nlinarith [hβ'])
+    have hαSq : (λ * α) ^ 2 ≤ 1 / 16 := by
+      nlinarith [abs_nonneg (λ * α), hαAbs]
+    have hβSq : (λ * β) ^ 2 ≤ 1 / 16 := by
+      nlinarith [abs_nonneg (λ * β), hβAbs]
+    have hball : (λ * β) ^ 2 + (-λ * α) ^ 2 + (0 : ℝ) ^ 2 ≤ 1 := by
+      nlinarith
+    have hnonzero : λ * β ≠ 0 ∨ λ * α ≠ 0 := by
+      by_contra h
+      push_neg at h
+      have hαzero : α = 0 := by
+        exact (mul_eq_zero.mp h.2).resolve_left (ne_of_gt hλ)
+      have hβzero : β = 0 := by
+        exact (mul_eq_zero.mp h.1).resolve_left (ne_of_gt hλ)
+      exact hconstant ⟨hαzero, hβzero⟩
+    let ρ₁ : FiniteBlochBallState :=
+      { x := λ * β, y := -λ * α, z := 0, valid := hball }
+    have hread :
+        blochBallLinearDetector α β γ blochBallCenter =
+          blochBallLinearDetector α β γ ρ₁ := by
+      simp [blochBallLinearDetector, blochBallCenter, ρ₁]
+      ring
+    have hstates : blochBallCenter = ρ₁ := hinj hread
+    have hx := congrArg FiniteBlochBallState.x hstates
+    have hy := congrArg FiniteBlochBallState.y hstates
+    simp [blochBallCenter, ρ₁] at hx hy
+    rcases hnonzero with hβnz | hαnz
+    · exact hβnz (by linarith [hx])
+    · exact hαnz (by linarith [hy])
+
 end CRPCRD.Omnidirectional
