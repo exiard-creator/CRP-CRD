@@ -77,7 +77,8 @@ Current Lean status:
 - From the Mathlib pair hypothesis, the file states a combined
   coordinate-model result: A × B is nonzero, is orthogonal to both
   inputs, and the span of (A, B, A × B) has finrank 3.
-- These new source-level proofs are not yet compiler-verified.
+- The user has confirmed a successful full `lake build` after these
+  source-level proofs were added.
 - ThirdDirection.lean proves that, under the same nonzero-minor
   condition, the generated cross product is outside the explicit
   set of linear combinations of A and B.
@@ -88,11 +89,11 @@ Current Lean status:
   indexed family and the corresponding finrank = 3 theorem, both
   under the coordinate-minor hypothesis. These source-level proofs
   remain uncompiled and unverified.
-- The remaining issue is verification: compile the new file with the
-  repository's pinned Lean and Mathlib versions, then repair any errors.
-  The theorem is stated in the coordinate model over ℝ³; it does not
-  formalize arbitrary oriented inner-product spaces or the Hodge-star
-  construction from the paper.
+- The coordinate-model bridge and bundled dimension conclusion have
+  passed the user's reported full build with the repository's pinned
+  Lean and Mathlib versions. The theorem remains stated in the coordinate
+  model over ℝ³; it does not formalize arbitrary oriented inner-product
+  spaces or the Hodge-star construction from the paper.
 
 Proposition 13.10 also states vanishing of the wedge product and of
 the Hodge return. The current file proves only the corresponding
@@ -159,6 +160,10 @@ integral-operator theorem. The newly added double-sum identity and operator-pair
 theorem require confirmation by the user's next local build. The
 operator-pairing theorem identifies the finite quadratic pairing
 with the factorized square form and derives nonnegativity from it.
+A further kernel-characterization theorem has been added: for nonzero
+ψ, the finite rank-one operator annihilates f exactly when the scalar
+pairing Σᵢ ψ(i)f(i) vanishes. This is a finite real algebraic statement;
+it does not assert the continuum or complex-valued operator result.
 
 ### Proposition 4.4 — cocycle condition
 
@@ -199,11 +204,11 @@ Those two files have since been revised to address the reported errors:
 the redundant tactic was removed, the complementary-pair non-injectivity
 argument was made explicit, the conditional kernel witness was marked
 noncomputable, and the coefficient and kernel calculations were corrected.
-The revised files have not yet been confirmed by a subsequent local
-`lake build`. Warnings in AbstractIndependence.lean concern unreachable
-tactics and redundant `ring` calls; they were not build errors.
-
-The current repository state therefore remains pending local build
-verification. No claim is made that the full source papers, their
+The user subsequently reported `Build completed successfully.` This
+confirms a full `lake build` for the repository state immediately before
+the latest finite-kernel kernel-characterization addition. That newest
+addition has not yet been independently or locally build-verified.
+Warnings in AbstractIndependence.lean concerned unreachable tactics and
+redundant `ring` calls; they did not prevent the reported successful build. No claim is made that the full source papers, their
 continuum results, or their global geometric conclusions have been
 formalized.
