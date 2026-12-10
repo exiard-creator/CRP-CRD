@@ -156,14 +156,17 @@ explicit double sum built from the separately defined kernel. This
 establishes the finite real factorized-kernel identity and its
 nonnegativity without assuming the conclusion. It does not resolve
 the complex-convention issue, and it does not formalize the continuum
-integral-operator theorem. The newly added double-sum identity and operator-pairing positivity
-theorem require confirmation by the user's next local build. The
-operator-pairing theorem identifies the finite quadratic pairing
-with the factorized square form and derives nonnegativity from it.
+integral-operator theorem. The double-sum identity and operator-pairing positivity theorem were
+part of the repository state for which the user subsequently reported
+a successful full build.
 A further kernel-characterization theorem has been added: for nonzero
 ψ, the finite rank-one operator annihilates f exactly when the scalar
 pairing Σᵢ ψ(i)f(i) vanishes. This is a finite real algebraic statement;
 it does not assert the continuum or complex-valued operator result.
+The module also proves symmetry of the mixed pairing
+Σᵢ g(i)(Kψ f)(i) = Σᵢ f(i)(Kψ g)(i), which is the finite
+real self-adjointness identity for this rank-one operator, and proves
+that the operator maps the zero input to zero.
 
 ### Proposition 4.4 — cocycle condition
 
@@ -204,11 +207,14 @@ Those two files have since been revised to address the reported errors:
 the redundant tactic was removed, the complementary-pair non-injectivity
 argument was made explicit, the conditional kernel witness was marked
 noncomputable, and the coefficient and kernel calculations were corrected.
-The user subsequently reported `Build completed successfully.` This
-confirms a full `lake build` for the repository state immediately before
-the latest finite-kernel kernel-characterization addition. That newest
-addition has not yet been independently or locally build-verified.
-Warnings in AbstractIndependence.lean concerned unreachable tactics and
-redundant `ring` calls; they did not prevent the reported successful build. No claim is made that the full source papers, their
+The user reported `Build completed successfully.` for the repository
+state before the finite-kernel kernel-characterization theorem was added.
+The kernel-characterization theorem and the later mixed-pairing symmetry
+and zero-input lemmas were committed after that report and therefore
+remain unverified by a subsequent local build. The assistant environment
+does not have Lean or Lake installed, so it cannot honestly report a
+local compiler check. Warnings in AbstractIndependence.lean concerned
+unreachable tactics and redundant `ring` calls; they did not prevent the
+reported successful build. No claim is made that the full source papers, their
 continuum results, or their global geometric conclusions have been
 formalized.
