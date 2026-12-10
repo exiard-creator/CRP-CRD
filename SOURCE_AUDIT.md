@@ -98,8 +98,8 @@ Current Lean status:
 - From the Mathlib pair hypothesis, the file states a combined
   coordinate-model result: A × B is nonzero, is orthogonal to both
   inputs, and the span of (A, B, A × B) has finrank 3.
-- The user has confirmed a successful full `lake build` after these
-  source-level proofs were added.
+- A successful full `lake build` was recorded at this earlier
+  verification checkpoint, after these source-level proofs were added.
 - ThirdDirection.lean proves that, under the same nonzero-minor
   condition, the generated cross product is outside the explicit
   set of linear combinations of A and B.
@@ -111,7 +111,7 @@ Current Lean status:
   under the coordinate-minor hypothesis. These source-level proofs
   remain uncompiled and unverified.
 - The coordinate-model bridge and bundled dimension conclusion have
-  passed the user's reported full build with the repository's pinned
+  were included in a revision that passed a full build with the repository's pinned
   Lean and Mathlib versions. The theorem remains stated in the coordinate
   model over ℝ³; it does not formalize arbitrary oriented inner-product
   spaces or the Hodge-star construction from the paper.
@@ -221,8 +221,7 @@ convention check identifies the mathematical inconsistency but cannot
 determine which corrected convention the paper intended; the
 continuum complex-valued integral-operator theorem remains
 unformalized. The double-sum identity and operator-pairing positivity theorem were
-part of the repository state for which the user subsequently reported
-a successful full build.
+part of the repository state at an earlier successful full-build checkpoint.
 A further kernel-characterization theorem has been added: for nonzero
 ψ, the finite rank-one operator annihilates f exactly when the scalar
 pairing Σᵢ ψ(i)f(i) vanishes. This is a finite real algebraic statement;
@@ -360,10 +359,11 @@ Proposition 5.1, which remains unformalized. Global closure (Proposition
 
 ## Verification
 
-The user previously reported a successful full `lake build` with the
+A full `lake build` succeeded at an earlier checkpoint with the
 repository's pinned Lean 4.19.0 and Mathlib v4.19.0 toolchain. That
-successful build predates subsequent additions. The following newer
-results have not yet been confirmed by a subsequent local build:
+checkpoint predates subsequent additions. The following newer results
+remain unverified by a later full local build, so the project is still
+in progress:
 
 - Real and division-ring rank-nullity theorems for scalar readouts.
 - Observation-kernel equivalence, contrapositive, fiber separation,
@@ -391,8 +391,12 @@ results have not yet been confirmed by a subsequent local build:
 
 - Three-level diagonal density-simplex perturbation, non-injectivity,
   constant-detector characterization, and complex rank-one specialization.
-- Group-valued gauge cocycle preservation, gauge composition, and
-  finite-path endpoint covariance, closed-loop holonomy conjugacy, path concatenation laws, conjugacy-invariant observables, exact abelian-group holonomy invariance, inverse-edge preservation, one-edge loop conjugation, reverse-edge transport inversion, and edge-roundtrip identity transport. reverse-edge transport inversion and identity transport for an edge immediately followed by its reverse.
+- Group-valued gauge cocycle preservation, gauge composition,
+  finite-path endpoint covariance, closed-loop holonomy conjugacy,
+  path concatenation laws, conjugacy-invariant observables, exact
+  abelian-group holonomy invariance, inverse-edge preservation,
+  one-edge loop conjugation, reverse-edge transport inversion, and
+  identity transport for an edge immediately followed by its reverse.
 
 The assistant environment does not have Lean or Lake installed, so it
 cannot independently report a compiler check. Warnings previously
