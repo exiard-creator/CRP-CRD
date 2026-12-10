@@ -225,4 +225,30 @@ theorem diagonalDensityDetector_constant_iff
             simp [diagonalDensityDetector, hαβγ.1, hαβγ.2]
             ring
 
+
+/--
+The diagonal restriction of the rank-one intensity detector generated
+by a complex three-component vector. Only the diagonal populations of
+the density state are observed.
+-/
+def complexDiagonalRankOneDetector
+    (ψ : Fin 3 → ℂ) (ρ : FiniteDiagonalDensity3) : ℝ :=
+  Complex.normSq (ψ 0) * ρ.a +
+    Complex.normSq (ψ 1) * ρ.b +
+    Complex.normSq (ψ 2) * ρ.c
+
+/--
+Every complex rank-one intensity detector restricted to the diagonal
+three-level state simplex is non-injective. This is the diagonal
+three-level specialization; it does not include off-diagonal
+coherences of general density matrices.
+-/
+theorem complexDiagonalRankOneDetector_not_injective
+    (ψ : Fin 3 → ℂ) :
+    ¬ Function.Injective (complexDiagonalRankOneDetector ψ) := by
+  simpa [complexDiagonalRankOneDetector, diagonalDensityDetector] using
+    (diagonalDensityDetector_not_injective
+      (Complex.normSq (ψ 0)) (Complex.normSq (ψ 1))
+      (Complex.normSq (ψ 2)))
+
 end CRPCRD.Omnidirectional
