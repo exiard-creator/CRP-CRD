@@ -80,7 +80,7 @@ theorem common_total_spin_kernel_eq_singlet_line
 theorem totalYGenerator_annihilates_singlet (α : ℂ) :
     totalYGenerator (α • computationalSinglet) = 0 := by
   funext i
-  fin_cases i <;> simp [totalYGenerator, computationalSinglet]
+  fin_cases i <;> simp [totalYGenerator, computationalSinglet] <;> ring
 
 /--
 The common kernel of all three total Pauli-spin generators is exactly
