@@ -15,6 +15,29 @@ coordinate model, not the continuum spherical-harmonic theorem.
 
 namespace CRPCRD.Omnidirectional
 
+/--
+The scalar degree eigenvalue ℓ(ℓ+1) appearing in the spherical
+Laplacian spectrum. This records the degree dependence only; it
+does not construct spherical harmonics.
+-/
+def sphereDegreeEigenvalue (ℓ : ℕ) : ℝ :=
+  (ℓ : ℝ) * ((ℓ : ℝ) + 1)
+
+/-- The degree eigenvalue is strictly increasing with ℓ. -/
+theorem sphereDegreeEigenvalue_strictMono :
+    StrictMono sphereDegreeEigenvalue := by
+  intro ℓ m hℓm
+  have hcast : (ℓ : ℝ) < (m : ℝ) := by exact_mod_cast hℓm
+  have hsum : 0 < (m : ℝ) + (ℓ : ℝ) + 1 := by positivity
+  have hprod := mul_pos hcast hsum
+  dsimp [sphereDegreeEigenvalue]
+  nlinarith
+
+/-- Distinct nonnegative degrees have distinct scalar eigenvalues. -/
+theorem sphereDegreeEigenvalue_injective :
+    Function.Injective sphereDegreeEigenvalue :=
+  sphereDegreeEigenvalue_strictMono.injective
+
 /-- A diagonal operator specified by a spectral value for each mode. -/
 def finiteDiagonalModeOperator {n : ℕ}
     (λ : Fin n → ℝ) (x : Fin n → ℝ) : Fin n → ℝ :=
