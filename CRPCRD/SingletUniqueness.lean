@@ -33,6 +33,14 @@ def totalXGenerator (ψ : TwoQubitState) : TwoQubitState :=
     else if i = 2 then ψ 0 + ψ 3
     else ψ 1 + ψ 2
 
+/-- Total y-spin generator in the computational basis. -/
+def totalYGenerator (ψ : TwoQubitState) : TwoQubitState :=
+  fun i =>
+    if i = 0 then -Complex.I * ψ 1 - Complex.I * ψ 2
+    else if i = 1 then Complex.I * ψ 0 - Complex.I * ψ 3
+    else if i = 2 then -Complex.I * ψ 0 + Complex.I * ψ 3
+    else Complex.I * ψ 1 + Complex.I * ψ 2
+
 /-- The unnormalized two-qubit singlet vector. -/
 def computationalSinglet : TwoQubitState :=
   fun i => if i = 1 then 1 else if i = 2 then -1 else 0
@@ -66,6 +74,32 @@ theorem common_total_spin_kernel_eq_singlet_line
   · rintro ⟨α, rfl⟩
     constructor <;> funext i <;> fin_cases i <;>
       simp [totalZGenerator, totalXGenerator, computationalSinglet]
+
+ 
+/-- The singlet line is also annihilated by the total y-spin generator. -/
+theorem totalYGenerator_annihilates_singlet (α : ℂ) :
+    totalYGenerator (α • computationalSinglet) = 0 := by
+  funext i
+  fin_cases i <;> simp [totalYGenerator, computationalSinglet]
+
+/--
+The common kernel of all three total Pauli-spin generators is exactly
+the one-dimensional complex singlet line.
+-/
+theorem common_three_spin_kernel_eq_singlet_line
+    (ψ : TwoQubitState) :
+    (totalZGenerator ψ = 0 ∧ totalXGenerator ψ = 0 ∧
+      totalYGenerator ψ = 0) ↔
+      ∃ α : ℂ, ψ = α • computationalSinglet := by
+  constructor
+  · rintro ⟨hz, hx, hy⟩
+    exact (common_total_spin_kernel_eq_singlet_line ψ).mp ⟨hz, hx⟩
+  · rintro ⟨α, rfl⟩
+    have hzx := (common_total_spin_kernel_eq_singlet_line
+      (α • computationalSinglet)).mpr ⟨α, rfl⟩
+    exact ⟨hzx.1, hzx.2,
+      totalYGenerator_annihilates_singlet α⟩
+
 
 /-- The computational singlet is nonzero. -/
 theorem computationalSinglet_ne_zero :
