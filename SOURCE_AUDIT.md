@@ -130,9 +130,10 @@ match the displayed equations, and the span-membership theorems follow
 from those identities. The coordinate cross product is now also
 proved antisymmetric, zero on equal inputs, additive and homogeneous
 in each argument. Lagrange's identity is formalized:
-|a × b|² = |a|²|b|² - (a · b)². These remain coordinate identities
-over ℝ³. This is the most complete correspondence among the current
-geometric modules.
+|a × b|² = |a|²|b|² - (a · b)². The scalar triple product is proved
+cyclically invariant and sign-reversing under an argument swap. These
+remain coordinate identities over ℝ³. This is the most complete
+correspondence among the current geometric modules.
 
 ### Definition 20.1 / Proposition 20.2 — minimal primitive structures
 
@@ -279,8 +280,8 @@ and finite density-matrix results, including the disk perturbation,
 arbitrary real linear detector theorem, and exact constant-detector
 criterion, have not yet been confirmed by a subsequent local build.
 The pure-kernel eigenvector and unit-residual orthogonality lemmas,
-and the new cross-product algebra and Lagrange identity, are also
-pending local compilation.
+and the new cross-product algebra, Lagrange identity, and scalar
+triple-product identities, are also pending local compilation.
 
 The assistant environment does not have Lean or Lake installed, so it
 cannot independently report a compiler check. Warnings previously
