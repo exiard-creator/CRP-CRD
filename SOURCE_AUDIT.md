@@ -187,7 +187,11 @@ it does not assert the continuum or complex-valued operator result.
 The operator is now explicitly shown to factor as the scalar pairing with ψ times ψ itself. Pairing its output again with ψ gives the original scalar pairing multiplied by the coordinate squared norm Σᵢ ψ(i)². Composing the operator with itself is now proved to give ||ψ||² times the operator; in particular, it is idempotent when the coordinate squared norm is one. These are finite real rank-one operator identities, not a formalization of the paper's continuum complex operator. The module also proves symmetry of the mixed pairing
 Σᵢ g(i)(Kψ f)(i) = Σᵢ f(i)(Kψ g)(i), which is the finite
 real self-adjointness identity for this rank-one operator, and proves
-that the operator maps the zero input to zero.
+that the operator maps the zero input to zero. The defining state
+vector is also proved to be an eigenvector with eigenvalue equal to
+its squared norm. For unit norm, the operator fixes that state, is
+idempotent, and the residual after applying it is orthogonal to the
+state vector.
 
 ### Proposition 4.4 — cocycle condition
 
@@ -270,6 +274,8 @@ fiber characterizations; cocycle nonzero-hypothesis counterexample;
 and finite density-matrix results, including the disk perturbation,
 arbitrary real linear detector theorem, and exact constant-detector
 criterion, have not yet been confirmed by a subsequent local build.
+The pure-kernel eigenvector and unit-residual orthogonality lemmas are
+also pending local compilation.
 
 The assistant environment does not have Lean or Lake installed, so it
 cannot independently report a compiler check. Warnings previously
