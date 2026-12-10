@@ -192,4 +192,19 @@ theorem cross3_normal_cross_orthogonal_eq_zero
   rw [cross3_cross3_right_triple_product, hac, hbc]
   simp [smul3]
 
+/-- The squared coordinate norm is always nonnegative. -/
+theorem normSq3_nonneg (a : Vec3) : 0 ≤ normSq3 a := by
+  unfold normSq3 dot3
+  positivity
+
+/--
+Cauchy–Schwarz in the coordinate inner product, derived from
+Lagrange's cross-product identity.
+-/
+theorem dot3_cauchy_schwarz_sq (a b : Vec3) :
+    (dot3 a b) ^ 2 ≤ normSq3 a * normSq3 b := by
+  have h := normSq3_cross3 a b
+  have hp := normSq3_nonneg (cross3 a b)
+  nlinarith
+
 end CRPCRD.SpatialClosure
