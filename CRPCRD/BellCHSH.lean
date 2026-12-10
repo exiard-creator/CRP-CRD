@@ -164,6 +164,13 @@ theorem singletCHSH3_eq_correlation_sum
   simp [singletCHSH3, singletCorrelation3_eq_neg_dot3, dot3]
   ring
 
+/-- CHSH combination of the four explicit singlet Pauli expectations. -/
+def singletPauliCHSH3 (a₀ a₁ b₀ b₁ : Vec3) : ℝ :=
+  singletCorrelation3 a₀ b₀ +
+    singletCorrelation3 a₀ b₁ +
+    singletCorrelation3 a₁ b₀ -
+    singletCorrelation3 a₁ b₁
+
 /-- Cauchy–Schwarz in the coordinate model with a unit first vector. -/
 theorem abs_dot3_le_sqrt_normSq
     (a b : Vec3) (ha : normSq3 a = 1) :
@@ -258,6 +265,26 @@ theorem singletCHSH3_attains_two_sqrt_two :
   rw [abs_neg]
   exact abs_of_nonneg (by positivity)
 
+
+/--
+Tsirelson's 2√2 bound for the explicit two-qubit singlet Pauli
+expectation, for unit measurement directions.
+-/
+theorem singletPauliCHSH3_abs_le_two_sqrt_two
+    (a₀ a₁ b₀ b₁ : Vec3)
+    (ha₀ : normSq3 a₀ = 1) (ha₁ : normSq3 a₁ = 1)
+    (hb₀ : normSq3 b₀ = 1) (hb₁ : normSq3 b₁ = 1) :
+    |singletPauliCHSH3 a₀ a₁ b₀ b₁| ≤ 2 * Real.sqrt 2 := by
+  rw [← singletCHSH3_eq_correlation_sum]
+  exact singletCHSH3_abs_le_two_sqrt_two
+    a₀ a₁ b₀ b₁ ha₀ ha₁ hb₀ hb₁
+
+/-- The explicit Pauli-expectation CHSH value attains 2√2 in the coplanar setting. -/
+theorem singletPauliCHSH3_attains_two_sqrt_two :
+    |singletPauliCHSH3 chshA₀ chshA₁ chshB₀ chshB₁| =
+      2 * Real.sqrt 2 := by
+  rw [← singletCHSH3_eq_correlation_sum]
+  exact singletCHSH3_attains_two_sqrt_two
 
 /-- The attaining singlet setting strictly exceeds the local bound 2. -/
 theorem singletCHSH3_exceeds_classical_bound :
