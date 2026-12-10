@@ -355,14 +355,18 @@ theorem realEntryLinearDetector_not_injective
   intro hinj
   let A : ℝ := α - γ
   by_cases hconstant : β = 0 ∧ A = 0
-  · let ρ₀ : FiniteRealDensity2 := densityStateA
+  · rcases hconstant with ⟨hβzero, hAzero⟩
+    have hαγ : α = γ := by
+      dsimp [A] at hAzero
+      linarith
+    let ρ₀ : FiniteRealDensity2 := densityStateA
     let ρ₁ : FiniteRealDensity2 :=
       densityStateDisk (1 / 4) 0 (by norm_num)
     have hread :
         realEntryLinearDetector α β γ ρ₀ =
           realEntryLinearDetector α β γ ρ₁ := by
       simp [realEntryLinearDetector, ρ₀, ρ₁, densityStateA,
-        densityStateDisk, hconstant.1, hconstant.2, A]
+        densityStateDisk, hβzero, hαγ]
     have hstates : ρ₀ = ρ₁ := hinj hread
     have ha := congrArg
       (fun ρ : FiniteRealDensity2 => ρ.matrix.a) hstates
