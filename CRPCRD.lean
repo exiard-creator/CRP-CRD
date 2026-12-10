@@ -26,6 +26,7 @@ import CRPCRD.GaugeTransport
 import CRPCRD.FiniteBlockMemory
 import CRPCRD.FiniteNonlinearMemory
 import CRPCRD.FiniteStochasticEvolution
+import CRPCRD.FiniteUnitaryFeedback
 import CRPCRD.FiniteDirichlet
 import CRPCRD.FiniteSpectralSectors
 import CRPCRD.PhaseContrast
