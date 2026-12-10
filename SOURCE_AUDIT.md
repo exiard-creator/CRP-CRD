@@ -174,7 +174,7 @@ formalized, with the composite transport equal to the second-segment
 transport multiplied by the first-segment transport. It also proves
 that every conjugacy-invariant observable of closed-path holonomy is
 gauge-invariant, and that the holonomy element itself is unchanged
-when the structure group is abelian. The model also proves preservation of the inverse-edge law g(j,i) = g(i,j)⁻¹ under gauge transformation and gives the one-edge loop conjugation identity. For every finite path satisfying the inverse-edge law, it constructs the reversed vertex sequence and proves that transport along the reversed path is the inverse of forward transport. The single-edge reverse and immediate edge-roundtrip identities are special cases. This is a purely algebraic
+when the structure group is abelian. The model also proves preservation of the inverse-edge law g(j,i) = g(i,j)⁻¹ under gauge transformation and gives the one-edge loop conjugation identity. For every finite path satisfying the inverse-edge law, it constructs the reversed vertex sequence and proves that transport along the reversed path is the inverse of forward transport. The single-edge reverse and immediate edge-roundtrip identities are special cases. It also proves that traversing any finite path followed by its constructed reverse path has identity transport and returns to the starting vertex. This is a purely algebraic
 finite-path statement. It does not construct a
 principal bundle, a topological cover, a continuous connection, or
 parallel transport along general paths.
@@ -399,7 +399,8 @@ in progress:
   abelian-group holonomy invariance, inverse-edge preservation,
   one-edge loop conjugation, reverse-edge transport inversion,
   identity transport for an edge immediately followed by its reverse,
-  and inverse transport along the reversed sequence of any finite path.
+  inverse transport along the reversed sequence of any finite path,
+  and identity transport for a path followed by its reverse.
 
 The assistant environment does not have Lean or Lake installed, so it
 cannot independently report a compiler check. Warnings previously
