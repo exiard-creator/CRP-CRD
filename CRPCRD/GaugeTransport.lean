@@ -171,6 +171,20 @@ theorem pathTransport_reverse
         pathTransport, hinv, mul_inv_rev, mul_assoc]
 
 /--
+Traversing any finite path and then traversing its constructed reverse
+path returns to the initial vertex with identity transport.
+-/
+theorem pathTransport_path_reverse_roundtrip
+    (g : V → V → G)
+    (hinv : ∀ i j, g j i = (g i j)⁻¹)
+    (start : V) (vertices : List V) :
+    pathTransport g start
+      (vertices ++ reversePathVertices start vertices) =
+        (1, start) := by
+  rw [pathTransport_append, pathTransport_reverse g hinv start vertices]
+  simp
+
+/--
 For an inverse-oriented pair of edges, traversing the single edge
 backwards gives the inverse transport element.
 -/
