@@ -529,8 +529,9 @@ remain unformalized.
 
 ### Theorem 9.4 and Corollary 9.5 — finite spectral-sector analogue
 
-FiniteSpectralSectors.lean formalizes the strictly increasing scalar
-degree eigenvalue ℓ(ℓ+1), then defines a diagonal finite-mode operator
+FiniteSpectralSectors.lean formalizes nonnegativity, strict
+monotonicity, injectivity, and the unique zero at degree zero for the
+scalar degree eigenvalue ℓ(ℓ+1), then defines a diagonal finite-mode operator
 and proves that an eigenvector is supported only on modes carrying
 its eigenvalue. It also proves that a coupling matrix with zero
 entries between distinct spectral values preserves each spectral
