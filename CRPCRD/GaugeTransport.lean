@@ -192,4 +192,37 @@ theorem pathTransport_closed_eq_of_comm
   rw [pathTransport_closed_conjugate h g start vertices hclosed]
   group
 
+
+/--
+If an edge in the reverse direction is the inverse of the forward
+edge, the same inverse-edge law is preserved by gauge transformation.
+-/ 
+theorem gaugeTransform_reverse
+    (h : V → G) (g : V → V → G)
+    (hinv : ∀ i j, g j i = (g i j)⁻¹)
+    (i j : V) :
+    gaugeTransform h g j i =
+      (gaugeTransform h g i j)⁻¹ := by
+  simp [gaugeTransform, hinv, mul_assoc, mul_inv_rev]
+
+/--
+A loop edge is transformed by conjugation at its single vertex.
+This is the one-edge version of the closed-path holonomy law.
+-/
+theorem gaugeTransform_loop
+    (h : V → G) (g : V → V → G) (i : V) :
+    gaugeTransform h g i i =
+      h i * g i i * (h i)⁻¹ := rfl
+
+/--
+If every edge has an inverse-oriented reverse edge, the property
+continues to hold after any vertex-wise change of frame.
+-/
+theorem gaugeTransform_preserves_inverse_edges
+    (h : V → G) (g : V → V → G)
+    (hinv : ∀ i j, g j i = (g i j)⁻¹) :
+    ∀ i j, gaugeTransform h g j i =
+      (gaugeTransform h g i j)⁻¹ :=
+  gaugeTransform_reverse h g hinv
+
 end CRPCRD.Omnidirectional
