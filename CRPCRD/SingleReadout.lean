@@ -64,4 +64,31 @@ theorem singleScalarReadout_not_injective (m : Fin 3 → ℝ) :
     simpa [singleScalarReadout] using hzero
   exact hx (hinj hEq)
 
+/--
+General finite-dimensional version of the single-scalar-readout
+obstruction: a linear map from a real vector space of dimension at
+least two into ℝ cannot be injective.
+-/
+theorem realScalarLinearMap_not_injective_of_finrank_gt_one
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    [FiniteDimensional ℝ V]
+    (B : V →ₗ[ℝ] ℝ)
+    (hdim : 1 < Module.finrank ℝ V) :
+    ¬ Function.Injective B := by
+  intro hinj
+  have hrank := LinearMap.finrank_range_add_finrank_ker B
+  have hrange : Module.finrank ℝ (LinearMap.range B) ≤ 1 := by
+    simpa using (LinearMap.range B).finrank_le
+  have hkerpos : 0 < Module.finrank ℝ (LinearMap.ker B) := by
+    omega
+  have hkerdim : 1 ≤ Module.finrank ℝ (LinearMap.ker B) := by
+    omega
+  have hkerne : LinearMap.ker B ≠ ⊥ :=
+    (Submodule.one_le_finrank_iff).mp hkerdim
+  obtain ⟨x, hxmem, hxne⟩ :=
+    Submodule.exists_mem_ne_zero_of_ne_bot hkerne
+  have hzero : B x = 0 := LinearMap.mem_ker.mp hxmem
+  have hEq : B x = B 0 := by simpa using hzero
+  exact hxne (hinj hEq)
+
 end CRPCRD.Omnidirectional
