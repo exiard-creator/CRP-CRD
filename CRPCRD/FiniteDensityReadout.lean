@@ -666,4 +666,65 @@ theorem complexRankOneBlochCoefficients_unit
       (p ^ 2 + q ^ 2 + r ^ 2 + s ^ 2) ^ 2 := by ring
     _ = 1 := by rw [hunit]; norm_num
 
+/--
+A trace-one 2×2 Hermitian matrix encoded by its real diagonal entries
+and the real and imaginary parts of its off-diagonal entry. The
+positivity field is the determinant criterion
+re² + im² ≤ a*d for this trace-one Hermitian model.
+-/
+structure FiniteHermitianDensity2 where
+  a : ℝ
+  d : ℝ
+  re : ℝ
+  im : ℝ
+  trace_one : a + d = 1
+  positive : re ^ 2 + im ^ 2 ≤ a * d
+
+/--
+Convert a valid Bloch-ball point to the corresponding trace-one
+Hermitian 2×2 matrix data.
+-/
+def blochBallToHermitianDensity
+    (ρ : FiniteBlochBallState) : FiniteHermitianDensity2 where
+  a := (1 + ρ.z) / 2
+  d := (1 - ρ.z) / 2
+  re := ρ.x / 2
+  im := ρ.y / 2
+  trace_one := by ring
+  positive := by
+    have h := ρ.valid
+    nlinarith
+
+/--
+Convert trace-one Hermitian 2×2 matrix data satisfying the determinant
+positivity criterion to its Bloch-ball coordinates.
+-/
+def hermitianDensityToBlochBall
+    (ρ : FiniteHermitianDensity2) : FiniteBlochBallState where
+  x := 2 * ρ.re
+  y := 2 * ρ.im
+  z := ρ.a - ρ.d
+  valid := by
+    have h := ρ.positive
+    have ht := ρ.trace_one
+    nlinarith [sq_nonneg (ρ.a + ρ.d)]
+
+/-- Bloch conversion followed by matrix conversion recovers the state. -/
+theorem hermitianDensity_bloch_roundtrip
+    (ρ : FiniteHermitianDensity2) :
+    blochBallToHermitianDensity (hermitianDensityToBlochBall ρ) = ρ := by
+  cases ρ with
+  | mk a d re im trace_one positive =>
+    simp [blochBallToHermitianDensity, hermitianDensityToBlochBall]
+    constructor <;> simp <;> linarith
+
+/-- Matrix conversion followed by Bloch conversion recovers the point. -/
+theorem blochBall_hermitian_roundtrip
+    (ρ : FiniteBlochBallState) :
+    hermitianDensityToBlochBall (blochBallToHermitianDensity ρ) = ρ := by
+  cases ρ with
+  | mk x y z valid =>
+    simp [blochBallToHermitianDensity, hermitianDensityToBlochBall]
+    constructor <;> simp <;> ring
+
 end CRPCRD.Omnidirectional
