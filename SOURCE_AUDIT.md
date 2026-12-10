@@ -351,11 +351,12 @@ open-cover structure, continuity, or the global gluing statement.
 
 ### Remaining omnidirectional results
 
-Finite sampling positivity (Proposition 4.3) now has a finite real
-specialization: the sampled factorized kernel is symmetric and its
-quadratic form is nonnegative for every real coefficient vector.
-This does not establish the paper's full complex-valued or continuum
-statement.
+Finite sampling positivity (Proposition 4.3) now has a general
+finite real Gram-kernel specialization in FiniteGramKernel.lean:
+the kernel is symmetric and its quadratic form factors as a sum of
+squares for every finite feature map. FinitePureKernel.lean also
+covers the finite rank-one specialization. These do not establish
+the paper's full complex-valued or continuum statement.
 
 Proposition 5.1 states that one fixed detector intensity is a
 non-injective linear functional on density operators when the
