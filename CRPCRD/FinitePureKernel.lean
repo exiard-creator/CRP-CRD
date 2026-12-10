@@ -227,4 +227,37 @@ theorem pureKernelOperator_zero_right (ψ : Fin n → ℝ) :
   ext i
   simp [pureKernelOperator]
 
+/--
+Composing the finite rank-one kernel operator with itself multiplies
+its output by the coordinate squared norm of ψ.
+This is the finite real rank-one operator identity Kψ² = ||ψ||² Kψ.
+-/
+theorem pureKernelOperator_comp_self
+    (ψ f : Fin n → ℝ) :
+    pureKernelOperator ψ (pureKernelOperator ψ f) =
+      (∑ i, ψ i ^ 2) • pureKernelOperator ψ f := by
+  calc
+    pureKernelOperator ψ (pureKernelOperator ψ f) =
+        (∑ j, ψ j * pureKernelOperator ψ f j) • ψ := by
+          exact pureKernelOperator_factorization ψ
+            (pureKernelOperator ψ f)
+    _ = ((∑ j, ψ j ^ 2) * (∑ j, ψ j * f j)) • ψ := by
+          rw [pureKernelOperator_state_pairing_eq]
+    _ = (∑ j, ψ j ^ 2) • pureKernelOperator ψ f := by
+          rw [pureKernelOperator_factorization]
+          simp [mul_smul]
+
+/--
+When ψ has coordinate squared norm one, its finite pure-kernel
+operator is idempotent.
+-/
+theorem pureKernelOperator_idempotent_of_unit
+    (ψ : Fin n → ℝ)
+    (hunit : (∑ i, ψ i ^ 2) = 1) :
+    ∀ f, pureKernelOperator ψ (pureKernelOperator ψ f) =
+      pureKernelOperator ψ f := by
+  intro f
+  rw [pureKernelOperator_comp_self, hunit]
+  simp
+
 end CRPCRD.Omnidirectional
