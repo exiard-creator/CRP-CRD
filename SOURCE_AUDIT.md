@@ -192,17 +192,18 @@ Proposition 5.1 remains unformalized. Global closure (Proposition
 
 ## Verification
 
-The user ran `lake build` locally with the repository's pinned
-Lean 4.19.0 and Mathlib v4.19.0 toolchain. The complete build reported
-`Build completed successfully`, including AbstractIndependence.lean.
-The warnings reported there concern unreachable tactics and redundant
-`ring` calls; they were not build errors.
+The user previously ran `lake build` successfully with the repository's
+pinned Lean 4.19.0 and Mathlib v4.19.0 toolchain. A later build exposed
+compile errors in ComplementaryZeroReadout.lean and SingleReadout.lean.
+Those two files have since been revised to address the reported errors:
+the redundant tactic was removed, the complementary-pair non-injectivity
+argument was made explicit, the conditional kernel witness was marked
+noncomputable, and the coefficient and kernel calculations were corrected.
+The revised files have not yet been confirmed by a subsequent local
+`lake build`. Warnings in AbstractIndependence.lean concern unreachable
+tactics and redundant `ring` calls; they were not build errors.
 
-That successful build verifies an earlier repository state. The finite
-double-sum identity, operator-pairing identity and positivity,
-finite-sampling symmetry and positivity results, finite real
-single-readout kernel lemma, complementary zero-readout result, and
-observation-kernel dynamics results were committed after that build.
-These additions are pending local build verification. No claim is made that the full source papers,
-their continuum results, or their global geometric conclusions have
-been formalized.
+The current repository state therefore remains pending local build
+verification. No claim is made that the full source papers, their
+continuum results, or their global geometric conclusions have been
+formalized.
