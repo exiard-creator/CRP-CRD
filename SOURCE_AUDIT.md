@@ -498,7 +498,9 @@ the distance between their true targets.
 FiniteDirichlet.lean defines a weighted finite directional energy as a
 sum of nonnegative edge weights times squared differences. It proves
 nonnegativity, exact equality with the expanded off-diagonal kernel
-expression, and zero energy for constant profiles. This is a finite graph analogue; the sphere-
+expression, and zero energy for constant profiles. For complete
+finite graphs with strictly positive weights, it also characterizes
+zero-energy profiles exactly as the constant profiles. This is a finite graph analogue; the sphere-
 indexed continuum Laplacian, its spectrum, and its analytic domain
 remain unformalized.
 
