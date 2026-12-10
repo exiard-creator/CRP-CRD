@@ -16,6 +16,7 @@ import CRPCRD.PhaseContrast
 import CRPCRD.FiniteDirichlet
 import CRPCRD.SingletUniqueness
 import CRPCRD.FiniteSpectralSectors
+import CRPCRD.FiniteContinuity
 import CRPCRD.ComplementaryZeroReadout
 import CRPCRD.Cocycle
 import CRPCRD.ThirdDirection
