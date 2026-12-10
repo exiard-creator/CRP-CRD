@@ -157,4 +157,39 @@ theorem pathTransport_empty
     (g : V → V → G) (start : V) :
     pathTransport g start [] = (1, start) := rfl
 
+
+/--
+A scalar-valued observable on a group is conjugacy-invariant when
+its value is unchanged by every inner automorphism.
+-/
+def IsConjugacyInvariant (F : G → ℝ) : Prop :=
+  ∀ q x, F (q * x * q⁻¹) = F x
+
+/--
+Every conjugacy-invariant observable of a closed-path holonomy is
+unchanged by a vertex-wise gauge transformation.
+-/
+theorem pathTransport_closed_observable_invariant
+    (F : G → ℝ) (hF : IsConjugacyInvariant F)
+    (h : V → G) (g : V → V → G) (start : V)
+    (vertices : List V)
+    (hclosed : (pathTransport g start vertices).2 = start) :
+    F ((pathTransport (gaugeTransform h g) start vertices).1) =
+      F ((pathTransport g start vertices).1) := by
+  rw [pathTransport_closed_conjugate h g start vertices hclosed]
+  exact hF (h start) (pathTransport g start vertices).1
+
+/--
+For an abelian structure group, closed-path holonomy itself (not only
+its conjugacy class) is invariant under gauge transformations.
+-/
+theorem pathTransport_closed_eq_of_comm
+    [CommGroup G] (h : V → G) (g : V → V → G)
+    (start : V) (vertices : List V)
+    (hclosed : (pathTransport g start vertices).2 = start) :
+    (pathTransport (gaugeTransform h g) start vertices).1 =
+      (pathTransport g start vertices).1 := by
+  rw [pathTransport_closed_conjugate h g start vertices hclosed]
+  group
+
 end CRPCRD.Omnidirectional
