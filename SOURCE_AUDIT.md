@@ -208,14 +208,22 @@ statement.
 Proposition 5.1 states that one fixed detector intensity is a
 non-injective linear functional on density operators when the
 admitted Hilbert space has dimension at least two. SingleReadout.lean
-proves a narrower finite real analogue: every scalar linear functional
-on a three-coordinate real state space has a nontrivial kernel and is
-therefore non-injective. This captures the elementary dimensional
-obstruction, but does not formalize trace-class operators, density
-operators, positivity of perturbed states, complex Hilbert spaces, or
-the rank-one detector operator used in the paper's proof. The full
-Proposition 5.1 remains unformalized. Global closure (Proposition
-12.2) also remains unformalized.
+proves a finite real linear-functional analogue: every scalar linear
+functional on a three-coordinate real state space has a nontrivial
+kernel and is therefore non-injective.
+
+FiniteDensityReadout.lean adds an explicit finite-dimensional
+density-matrix example. It represents real symmetric 2×2 matrices by
+their three independent entries, defines positive semidefiniteness
+through the associated quadratic form, and imposes trace one. It
+constructs two distinct positive trace-one states with the same
+first-diagonal-entry detector result, proving non-injectivity for this
+particular detector on this finite real density-state model. This is
+stronger than the unconstrained linear-functional example, but it is
+not the universal theorem for every fixed rank-one detector on
+arbitrary complex density operators. The full Proposition 5.1 remains
+unformalized. Global closure (Proposition 12.2) also remains
+unformalized.
 
 ## Verification
 
@@ -224,8 +232,9 @@ repository's pinned Lean 4.19.0 and Mathlib v4.19.0 toolchain. That
 successful build predates several subsequent additions. The later
 observation-kernel equivalence, contrapositive and fiber-separation
 results; rank-one operator composition and normalized-idempotence
-results; and complementary-readout kernel and fiber characterizations
-have not yet been confirmed by a subsequent local build.
+results; complementary-readout kernel and fiber characterizations;
+and the new finite density-matrix readout module have not yet been
+confirmed by a subsequent local build.
 
 The assistant environment does not have Lean or Lake installed, so it
 cannot independently report a compiler check. Warnings previously
