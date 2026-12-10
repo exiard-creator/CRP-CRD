@@ -648,4 +648,22 @@ theorem complexRankOneBlochDetector_not_injective
     simpa [α, β, γ] using congrArg (fun x : ℝ => 1 / 2 + x) hread
   exact blochBallLinearDetector_not_injective α β γ hlin
 
+/--
+The three Bloch coefficients of a normalized complex rank-one
+detector form a unit vector. This is the finite two-component
+pure-state/Bloch-sphere identity.
+-/
+theorem complexRankOneBlochCoefficients_unit
+    (p q r s : ℝ)
+    (hunit : p ^ 2 + q ^ 2 + r ^ 2 + s ^ 2 = 1) :
+    (2 * (p * r + q * s)) ^ 2 +
+      (2 * (p * s - q * r)) ^ 2 +
+      (p ^ 2 + q ^ 2 - r ^ 2 - s ^ 2) ^ 2 = 1 := by
+  calc
+    (2 * (p * r + q * s)) ^ 2 +
+        (2 * (p * s - q * r)) ^ 2 +
+        (p ^ 2 + q ^ 2 - r ^ 2 - s ^ 2) ^ 2 =
+      (p ^ 2 + q ^ 2 + r ^ 2 + s ^ 2) ^ 2 := by ring
+    _ = 1 := by rw [hunit]; norm_num
+
 end CRPCRD.Omnidirectional
