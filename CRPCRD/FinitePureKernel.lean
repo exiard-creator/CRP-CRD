@@ -133,4 +133,32 @@ theorem pureKernelOperator_range_in_span (ψ : Fin n → ℝ) :
       Submodule.span ℝ ({ψ} : Set (Fin n → ℝ)) :=
   fun f => pureKernelOperator_mem_span ψ f
 
+
+/--
+For a nonzero state vector ψ, the finite rank-one kernel operator
+annihilates f exactly when the scalar pairing of ψ with f is zero.
+Equivalently, its kernel is the orthogonal hyperplane to ψ.
+-/
+theorem pureKernelOperator_eq_zero_iff
+    (ψ f : Fin n → ℝ) (hψ : ψ ≠ 0) :
+    pureKernelOperator ψ f = 0 ↔
+      (∑ j, ψ j * f j) = 0 := by
+  constructor
+  · intro h
+    have hcoord : ∀ i, ψ i * (∑ j, ψ j * f j) = 0 := by
+      intro i
+      have hi := congrFun h i
+      simpa [pureKernelOperator] using hi
+    have hex : ∃ i, ψ i ≠ 0 := by
+      by_contra hnot
+      push_neg at hnot
+      apply hψ
+      funext i
+      exact hnot i
+    obtain ⟨i, hi⟩ := hex
+    exact (mul_eq_zero.mp (hcoord i)).resolve_left hi
+  · intro hsum
+    ext i
+    simp [pureKernelOperator, hsum]
+
 end CRPCRD.Omnidirectional
