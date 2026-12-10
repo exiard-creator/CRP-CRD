@@ -1,4 +1,5 @@
 import Mathlib
+import CRPCRD.CrossProduct
 
 /-!
 # Finite CHSH algebra
@@ -107,5 +108,87 @@ theorem chsh_local_average_abs_le_two
       _ = 2 := by rw [hwsum]; ring
   rw [hweight] at hupper hlower
   exact abs_le.mpr ⟨hlower, hupper⟩
+
+
+namespace CRPCRD.SpatialClosure
+
+/--
+The singlet correlation model for unit measurement directions.
+The quantum expectation is represented by minus the Euclidean dot
+product, as in Proposition 16.6.
+-/
+def singletCorrelation3 (a b : Vec3) : ℝ :=
+  -dot3 a b
+
+/-- CHSH combination for the singlet dot-product correlation. -/
+def singletCHSH3 (a₀ a₁ b₀ b₁ : Vec3) : ℝ :=
+  -(dot3 a₀ (b₀ + b₁) + dot3 a₁ (b₀ - b₁))
+
+/-- Cauchy–Schwarz in the coordinate model with a unit first vector. -/
+theorem abs_dot3_le_sqrt_normSq
+    (a b : Vec3) (ha : normSq3 a = 1) :
+    |dot3 a b| ≤ Real.sqrt (normSq3 b) := by
+  have hcs := dot3_cauchy_schwarz_sq a b
+  have hb := normSq3_nonneg b
+  have hroot : (Real.sqrt (normSq3 b)) ^ 2 = normSq3 b :=
+    Real.sq_sqrt hb
+  have hroot_nonneg : 0 ≤ Real.sqrt (normSq3 b) :=
+    Real.sqrt_nonneg _
+  apply abs_le.mpr
+  constructor <;> nlinarith
+
+/--
+For unit singlet measurement directions, the CHSH expression is
+bounded by 2√2. This is the geometric spin-singlet correlation model;
+the derivation of the singlet state and Pauli expectation is separate.
+-/
+theorem singletCHSH3_abs_le_two_sqrt_two
+    (a₀ a₁ b₀ b₁ : Vec3)
+    (ha₀ : normSq3 a₀ = 1) (ha₁ : normSq3 a₁ = 1)
+    (hb₀ : normSq3 b₀ = 1) (hb₁ : normSq3 b₁ = 1) :
+    |singletCHSH3 a₀ a₁ b₀ b₁| ≤ 2 * Real.sqrt 2 := by
+  have hpar :
+      normSq3 (b₀ + b₁) + normSq3 (b₀ - b₁) =
+        2 * normSq3 b₀ + 2 * normSq3 b₁ := by
+    simp [normSq3, dot3]
+    ring
+  have hsum :
+      normSq3 (b₀ + b₁) + normSq3 (b₀ - b₁) = 4 := by
+    rw [hpar, hb₀, hb₁]
+    norm_num
+  let u := Real.sqrt (normSq3 (b₀ + b₁))
+  let v := Real.sqrt (normSq3 (b₀ - b₁))
+  have hu : 0 ≤ u := by
+    dsimp [u]
+    exact Real.sqrt_nonneg _
+  have hv : 0 ≤ v := by
+    dsimp [v]
+    exact Real.sqrt_nonneg _
+  have hu_sq : u ^ 2 = normSq3 (b₀ + b₁) := by
+    dsimp [u]
+    exact Real.sq_sqrt (normSq3_nonneg _)
+  have hv_sq : v ^ 2 = normSq3 (b₀ - b₁) := by
+    dsimp [v]
+    exact Real.sq_sqrt (normSq3_nonneg _)
+  have huv_sq : (u + v) ^ 2 ≤ 8 := by
+    nlinarith [sq_nonneg (u - v), hu_sq, hv_sq, hsum]
+  have hsqrt_two : (2 * Real.sqrt 2) ^ 2 = 8 := by
+    have h := Real.sq_sqrt (show 0 ≤ (2 : ℝ) by norm_num)
+    nlinarith
+  have huv : u + v ≤ 2 * Real.sqrt 2 := by
+    nlinarith [hu, hv, huv_sq, hsqrt_two]
+  have h₀ := abs_dot3_le_sqrt_normSq a₀ (b₀ + b₁) ha₀
+  have h₁ := abs_dot3_le_sqrt_normSq a₁ (b₀ - b₁) ha₁
+  have htriangle :
+      |dot3 a₀ (b₀ + b₁) + dot3 a₁ (b₀ - b₁)| ≤ u + v := by
+    calc
+      |dot3 a₀ (b₀ + b₁) + dot3 a₁ (b₀ - b₁)| ≤
+          |dot3 a₀ (b₀ + b₁)| + |dot3 a₁ (b₀ - b₁)| :=
+        abs_add _ _
+      _ ≤ u + v := by
+        dsimp [u, v]
+        exact add_le_add h₀ h₁
+  simpa [singletCHSH3] using htriangle.trans huv
+
 
 end CRPCRD
