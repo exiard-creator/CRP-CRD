@@ -35,7 +35,7 @@ These results use the standard coordinate model over `ℝ³`. They do not establ
 
 ### Finite kernels and cocycles
 
-- `CRPCRD/FinitePureKernel.lean` — Finite real specialization of the factorized pure kernel related to Proposition 4.2. It proves symmetry, quadratic-form factorization and nonnegativity, operator range and kernel characterizations, mixed-pairing symmetry, rank-one composition `Kψ² = ||ψ||² Kψ`, the eigenvector identity for ψ, and the normalized projection properties: state fixation, idempotence, and residual orthogonality.
+- `CRPCRD/FinitePureKernel.lean` — Finite real specialization of the factorized pure kernel related to Proposition 4.2. It proves symmetry, quadratic-form factorization and nonnegativity, operator range and kernel characterizations, mixed-pairing symmetry, rank-one composition `Kψ² = ||ψ||² Kψ`, the eigenvector identity for ψ, the exact generated-range span `span{ψ}` for nonzero ψ, and the normalized projection properties: state fixation, idempotence, and residual orthogonality.
 - `CRPCRD/Cocycle.lean` — The triple-overlap scalar cocycle identity related to Proposition 4.4, propagation of nonzero local representatives and transition factors, and a counterexample showing why the nonzero representative hypothesis is needed. It does not formalize line bundles, open covers, continuity, or global gluing.
 
 ## Source convention and scope limitations
