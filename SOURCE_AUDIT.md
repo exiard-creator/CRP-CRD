@@ -205,8 +205,15 @@ Source: Section 24 (PDF pp. 58–59).
 
 The theorem has eight assumptions and nine conclusions, including
 pair balance, complex structure, gauge covariance, continuity,
-three-dimensional closure, and nodal winding. The current repository
-does not formalize this theorem as a whole.
+three-dimensional closure, and nodal winding. Existing modules cover
+some algebraic components in restricted models: complementary
+zero-readout, the real pair-plane complex structure, finite group
+gauge covariance, Hodge-degree matching, and nondegenerate
+cross-product generation. The continuity equation, transverse
+current-curl identity, nodal winding conservation, and the complete
+conditional implication from all eight assumptions to all nine
+conclusions are not formalized. The repository does not prove
+Theorem 24.1 as a whole.
 
 ## Omnidirectional Complementary Relational Dynamics paper
 
