@@ -185,8 +185,12 @@ The current FinitePureKernel.lean therefore proves only partial finite
 real-valued algebra. It also adds a direct complex convention check:
 the printed unconjugated kernel scales by c² under a common phase c,
 so the phase i negates it; the conjugate-factor kernel is invariant
-when c·conj(c)=1. This formally confirms the global-phase discrepancy
-in the printed convention.
+when c·conj(c)=1. The finite complex unconjugated quadratic
+expression is also shown to take the negative real value -1 for
+ψ=1 and f=i on a one-point sample, while the conjugate-factor
+absolute-square form is proved nonnegative. This formally confirms
+both the global-phase and positivity discrepancies in the printed
+convention.
 
 The real-valued algebra proves nonnegativity of a square-form scalar
 pairing and that the defined finite operator has range in span{Ψ}.
