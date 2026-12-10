@@ -30,7 +30,9 @@ theorem chsh_deterministic_abs_eq_two
     (hb₀ : b₀ ^ 2 = 1) (hb₁ : b₁ ^ 2 = 1) :
     |chshScalar a₀ a₁ b₀ b₁| = 2 := by
   have hprod : (b₀ + b₁) * (b₀ - b₁) = 0 := by
-    nlinarith
+    calc
+      (b₀ + b₁) * (b₀ - b₁) = b₀ ^ 2 - b₁ ^ 2 := by ring
+      _ = 0 := by rw [hb₀, hb₁]; ring
   rcases mul_eq_zero.mp hprod with hsum | hdiff
   · have hb₁' : b₁ = -b₀ := by linarith
     have hvalue :
@@ -38,9 +40,20 @@ theorem chsh_deterministic_abs_eq_two
       simp [chshScalar, hb₁']
       ring
     have hproduct : (a₁ * b₀) ^ 2 = 1 := by
-      nlinarith
+      calc
+        (a₁ * b₀) ^ 2 = a₁ ^ 2 * b₀ ^ 2 := by ring
+        _ = 1 := by rw [ha₁, hb₀]; norm_num
+    have hfactor : (a₁ * b₀ - 1) * (a₁ * b₀ + 1) = 0 := by
+      calc
+        (a₁ * b₀ - 1) * (a₁ * b₀ + 1) =
+            (a₁ * b₀) ^ 2 - 1 := by ring
+        _ = 0 := by rw [hproduct]; ring
     have hsign : a₁ * b₀ = 1 ∨ a₁ * b₀ = -1 := by
-      nlinarith
+      rcases mul_eq_zero.mp hfactor with h | h
+      · left
+        linarith
+      · right
+        linarith
     rw [hvalue]
     rcases hsign with h | h <;> simp [h]
   · have hb₁' : b₁ = b₀ := by linarith
@@ -49,9 +62,20 @@ theorem chsh_deterministic_abs_eq_two
       simp [chshScalar, hb₁']
       ring
     have hproduct : (a₀ * b₀) ^ 2 = 1 := by
-      nlinarith
+      calc
+        (a₀ * b₀) ^ 2 = a₀ ^ 2 * b₀ ^ 2 := by ring
+        _ = 1 := by rw [ha₀, hb₀]; norm_num
+    have hfactor : (a₀ * b₀ - 1) * (a₀ * b₀ + 1) = 0 := by
+      calc
+        (a₀ * b₀ - 1) * (a₀ * b₀ + 1) =
+            (a₀ * b₀) ^ 2 - 1 := by ring
+        _ = 0 := by rw [hproduct]; ring
     have hsign : a₀ * b₀ = 1 ∨ a₀ * b₀ = -1 := by
-      nlinarith
+      rcases mul_eq_zero.mp hfactor with h | h
+      · left
+        linarith
+      · right
+        linarith
     rw [hvalue]
     rcases hsign with h | h <;> simp [h]
 
