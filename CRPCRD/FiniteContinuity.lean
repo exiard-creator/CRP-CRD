@@ -45,8 +45,16 @@ theorem finiteDivergence_total_zero
   have hswap : (∑ i, ∑ j, J i j) = ∑ i, ∑ j, J j i := by
     rw [Finset.sum_comm]
   have hneg : (∑ i, ∑ j, J j i) = -∑ i, ∑ j, J i j := by
-    simp_rw [hanti]
-    simp [Finset.sum_neg_distrib]
+    calc
+      (∑ i, ∑ j, J j i) =
+          ∑ i, ∑ j, -J i j := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            apply Finset.sum_congr rfl
+            intro j hj
+            exact hanti i j
+      _ = -∑ i, ∑ j, J i j := by
+            simp [Finset.sum_neg_distrib]
   have hS : S = -S := by
     dsimp [S]
     exact hswap.trans hneg
