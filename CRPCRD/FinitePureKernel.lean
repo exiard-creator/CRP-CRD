@@ -366,4 +366,36 @@ theorem complexPrintedQuadratic_can_be_negative :
       (fun _ : Fin 1 => Complex.I) = -1 := by
   simp [complexPrintedQuadratic, Complex.I_mul_I]
 
+/--
+For nonzero ψ, the span of all outputs of the finite pure-kernel
+operator is exactly span{ψ}. Thus the generated operator range is
+one-dimensional at the level of its linear span.
+-/
+theorem pureKernelOperator_generated_range_eq_span_of_nonzero
+    (ψ : Fin n → ℝ) (hψ : ψ ≠ 0) :
+    Submodule.span ℝ (Set.range (pureKernelOperator ψ)) =
+      Submodule.span ℝ ({ψ} : Set (Fin n → ℝ)) := by
+  apply le_antisymm
+  · apply Submodule.span_le.mpr
+    rintro y ⟨f, rfl⟩
+    exact pureKernelOperator_mem_span ψ f
+  · apply Submodule.span_le.mpr
+    intro y hy
+    have hyEq : y = ψ := by simpa using hy
+    rw [hyEq]
+    have hex : ∃ i, ψ i ≠ 0 := by
+      by_contra hnot
+      push_neg at hnot
+      apply hψ
+      funext i
+      exact hnot i
+    obtain ⟨i, hi⟩ := hex
+    let f : Fin n → ℝ := fun j => if j = i then (ψ i)⁻¹ else 0
+    have hpair : (∑ j, ψ j * f j) = 1 := by
+      simp [f, hi]
+    have hout : pureKernelOperator ψ f = ψ := by
+      rw [pureKernelOperator_factorization, hpair]
+      simp
+    exact Submodule.subset_span ⟨f, hout⟩
+
 end CRPCRD.Omnidirectional
