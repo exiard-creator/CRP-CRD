@@ -177,10 +177,12 @@ rotation remain unformalized.
 
 ### Proposition 16.6 — finite two-qubit singlet correlation
 
-SingletCorrelation.lean defines the Pauli observable for an arbitrary
-real three-vector on each tensor factor, applies their tensor-product
-action to the computational-basis singlet, proves its squared norm is
-2, and evaluates the normalized Hilbert-space expectation. It proves exactly
+SingletCorrelation.lean proves that a one-qubit Pauli observable
+squares to |a|² times the identity (and is an involution for unit
+directions). It defines the Pauli observable for an arbitrary real
+three-vector on each tensor factor, applies their tensor-product
+action to the computational-basis singlet, proves its squared norm
+is 2, and evaluates the normalized Hilbert-space expectation. It proves exactly
 ⟨σ(a) ⊗ σ(b)⟩ = −a·b for arbitrary real directions. This is an
 explicit finite two-qubit derivation; it does not formalize the
 general CHSH operator identity.
