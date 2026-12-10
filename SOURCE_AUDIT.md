@@ -179,6 +179,23 @@ finite-path statement. It does not construct a
 principal bundle, a topological cover, a continuous connection, or
 parallel transport along general paths.
 
+### Sections 3.1–3.4 — finite spinor two-turn return
+
+TwoTurnReturn.lean formalizes a two-component complex spinor with an
+explicit real-linear complex structure. The declared half-angle action
+is evaluated at zero, 2π, and 4π: it is the identity, minus the identity,
+and the identity, respectively. A finite coherent-reference readout is
+then expanded into the two spinor norms and twice the real cross term.
+After the one-turn sign change, the cross term reverses. The two
+readouts are therefore distinct exactly when that cross term is nonzero.
+
+This captures the algebraic endpoint and interference statements in
+Sections 3.1–3.4. It does not construct the SU(2) → SO(3) covering map,
+prove its topological double-cover property, construct a spin structure
+or associated bundle, or establish a physical frame-rotation realization.
+Those geometric and topological claims remain outside the current Lean
+formalization.
+
 ## Omnidirectional Relational Dynamics paper
 
 ### Proposition 4.2 — pure relation kernel
