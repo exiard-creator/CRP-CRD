@@ -393,8 +393,25 @@ of the general Hermitian-observable detector, and derives its
 non-injectivity directly from the general theorem.
 This is a finite two-dimensional complex-state formalization, not
 the arbitrary-dimensional complex Hilbert-space theorem in
-Proposition 5.1, which remains unformalized. Global closure (Proposition
-12.2) also remains unformalized.
+Proposition 5.1, which remains unformalized.
+
+The following further omnidirectional results remain outside the
+current formalization:
+- Theorem 9.4 and Corollary 9.5: the continuum sphere-indexed
+  spherical-harmonic spectrum, harmonic-sector decomposition, and
+  anisotropic-coupling memory bound.
+- The continuous-time form of Theorem 10.1: the operator-valued
+  variation-of-constants memory kernel and its analytic hypotheses.
+  FiniteBlockMemory.lean covers only a discrete scalar analogue.
+- Theorem 10.3: nonlinear Volterra memory and its causal functional
+  derivative.
+- Theorem 11.1: global well-posedness, positivity, and trace
+  preservation for the coupled kernel–connection evolution.
+- Proposition 12.2 and Corollary 15.1: typed global closure and the
+  promoted global update composition.
+- Proposition 14.2: the physical loop model's radial and short-time
+  asymptotics. PhaseContrast.lean formalizes only the exact four-cell
+  cancellation identity.
 
 
 ### Section 8.3 — finite group-valued gauge transport
