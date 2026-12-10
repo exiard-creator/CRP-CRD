@@ -182,7 +182,11 @@ formalizing the complex statement as printed:
   a conjugation or a different convention.
 
 The current FinitePureKernel.lean therefore proves only partial finite
-real-valued algebra: it proves nonnegativity of a square-form scalar
+real-valued algebra, and now adds a direct complex convention check:
+the printed unconjugated kernel scales by c² under a common phase c,
+so the phase i negates it; the conjugate-factor kernel is invariant
+when c·conj(c)=1. This formally confirms the global-phase discrepancy
+in the printed convention. The real-valued algebra includes: it proves nonnegativity of a square-form scalar
 pairing and that the defined finite operator has range in span{Ψ}.
 It now proves that the finite real square-form expression equals the
 explicit double sum built from the separately defined kernel. This
