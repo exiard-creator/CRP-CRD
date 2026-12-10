@@ -763,6 +763,19 @@ theorem finiteHermitianDensity_quadratic_nonneg
     simp [FiniteHermitianDensity2.quadratic]
     positivity
 
+
+/-- Quadratic-form definition of positive semidefiniteness for this Hermitian model. -/
+def FiniteHermitianDensity2.IsPositiveSemidefinite
+    (ρ : FiniteHermitianDensity2) : Prop :=
+  ∀ u₁ u₂ v₁ v₂ : ℝ, 0 ≤ ρ.quadratic u₁ u₂ v₁ v₂
+
+/-- Every encoded Hermitian density state is positive semidefinite. -/
+theorem finiteHermitianDensity_isPositiveSemidefinite
+    (ρ : FiniteHermitianDensity2) :
+    ρ.IsPositiveSemidefinite := by
+  intro u₁ u₂ v₁ v₂
+  exact finiteHermitianDensity_quadratic_nonneg ρ u₁ u₂ v₁ v₂
+
 /--
 Convert a valid Bloch-ball point to the corresponding trace-one
 Hermitian 2×2 matrix data.
