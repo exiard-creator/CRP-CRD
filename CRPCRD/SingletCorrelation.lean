@@ -39,7 +39,7 @@ theorem pauliDirectionAction_square (a : Vec3) (ψ : OneQubitState) :
   rcases ψ with ⟨u, v⟩
   simp only [pauliDirectionAction, Prod.mk.injEq]
   all_goals
-    simp only [normSq3, dot3]
+    simp only [normSq3, dot3, Complex.ofReal_add, Complex.ofReal_mul]
     ring_nf
     simp [Complex.I_sq]
     ring
