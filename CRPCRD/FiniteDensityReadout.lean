@@ -751,4 +751,48 @@ theorem blochBall_hermitian_roundtrip
     ext <;> simp [blochBallToHermitianDensity,
       hermitianDensityToBlochBall] <;> ring
 
+/--
+Rank-one intensity on Hermitian matrix data. The encoded matrix is
+[[a, re - i im], [re + i im, d]], and the detector vector is
+(p + i q, r + i s).
+-/
+def hermitianRankOneDetector (p q r s : ℝ)
+    (ρ : FiniteHermitianDensity2) : ℝ :=
+  (p ^ 2 + q ^ 2) * ρ.a +
+    (r ^ 2 + s ^ 2) * ρ.d +
+    2 * (p * r + q * s) * ρ.re +
+    2 * (p * s - q * r) * ρ.im
+
+/-- The Hermitian-matrix detector agrees with its Bloch-coordinate formula. -/
+theorem hermitianRankOneDetector_eq_bloch
+    (p q r s : ℝ) (ρ : FiniteBlochBallState) :
+    hermitianRankOneDetector p q r s
+        (blochBallToHermitianDensity ρ) =
+      complexRankOneBlochDetector p q r s ρ := by
+  simp [hermitianRankOneDetector, blochBallToHermitianDensity,
+    complexRankOneBlochDetector]
+  ring
+
+/--
+For every normalized complex two-component detector vector, the
+rank-one intensity detector is non-injective on the finite
+trace-one Hermitian 2×2 density-state model.
+-/
+theorem hermitianRankOneDetector_not_injective
+    (p q r s : ℝ)
+    (hunit : p ^ 2 + q ^ 2 + r ^ 2 + s ^ 2 = 1) :
+    ¬ Function.Injective (hermitianRankOneDetector p q r s) := by
+  intro hinj
+  have hlin : Function.Injective (complexRankOneBlochDetector p q r s) := by
+    intro ρ₁ ρ₂ hread
+    have hmatrix :
+        blochBallToHermitianDensity ρ₁ =
+          blochBallToHermitianDensity ρ₂ := hinj (by
+      rw [hermitianRankOneDetector_eq_bloch,
+        hermitianRankOneDetector_eq_bloch]
+      exact hread)
+    have hstate := congrArg hermitianDensityToBlochBall hmatrix
+    simpa [blochBall_hermitian_roundtrip] using hstate
+  exact complexRankOneBlochDetector_not_injective p q r s hunit hlin
+
 end CRPCRD.Omnidirectional
