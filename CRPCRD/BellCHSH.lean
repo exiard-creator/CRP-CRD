@@ -1,5 +1,6 @@
 import Mathlib
 import CRPCRD.CrossProduct
+import CRPCRD.SingletCorrelation
 
 /-!
 # Finite CHSH algebra
@@ -137,12 +138,16 @@ theorem chsh_local_average_abs_le_two
 namespace SpatialClosure
 
 /--
-The singlet correlation model for unit measurement directions.
-The quantum expectation is represented by minus the Euclidean dot
-product, as in Proposition 16.6.
+Singlet correlation obtained from the explicit two-qubit Pauli
+expectation in SingletCorrelation.lean.
 -/
 def singletCorrelation3 (a b : Vec3) : ℝ :=
-  -dot3 a b
+  CRPCRD.singletPauliExpectation a b
+
+/-- The two-qubit expectation reduces to the coordinate formula −a·b. -/
+theorem singletCorrelation3_eq_neg_dot3 (a b : Vec3) :
+    singletCorrelation3 a b = -dot3 a b := by
+  exact CRPCRD.singletPauliExpectation_eq_neg_dot3 a b
 
 /-- CHSH combination for the singlet dot-product correlation. -/
 def singletCHSH3 (a₀ a₁ b₀ b₁ : Vec3) : ℝ :=
@@ -156,7 +161,7 @@ theorem singletCHSH3_eq_correlation_sum
         singletCorrelation3 a₀ b₁ +
         singletCorrelation3 a₁ b₀ -
         singletCorrelation3 a₁ b₁ := by
-  simp [singletCHSH3, singletCorrelation3, dot3]
+  simp [singletCHSH3, singletCorrelation3_eq_neg_dot3, dot3]
   ring
 
 /-- Cauchy–Schwarz in the coordinate model with a unit first vector. -/
