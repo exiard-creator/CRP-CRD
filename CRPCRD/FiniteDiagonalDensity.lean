@@ -45,59 +45,67 @@ def diagonalDensityVertexA : FiniteDiagonalDensity3 where
   c_nonneg := by norm_num
   trace_one := by norm_num
 
+/-- A positive scale for the trace-preserving perturbation. -/
+def diagonalDensityScale (α β γ : ℝ) : ℝ :=
+  1 / (12 * (1 + |β - γ| + |γ - α| + |α - β|))
+
+theorem diagonalDensityScale_pos (α β γ : ℝ) :
+    0 < diagonalDensityScale α β γ := by
+  positivity
+
+theorem diagonalDensityPerturbation_bound₁ (α β γ : ℝ) :
+    |diagonalDensityScale α β γ * (β - γ)| ≤ 1 / 12 := by
+  rw [diagonalDensityScale, abs_mul, abs_of_pos
+    (by positivity : 0 < (1 / (12 * (1 + |β - γ| +
+      |γ - α| + |α - β|))) : ℝ)]
+  apply (div_le_iff₀ (by positivity : 0 <
+    12 * (1 + |β - γ| + |γ - α| + |α - β|))).2
+  have h₁ := abs_nonneg (γ - α)
+  have h₂ := abs_nonneg (α - β)
+  nlinarith [abs_nonneg (β - γ)]
+
+theorem diagonalDensityPerturbation_bound₂ (α β γ : ℝ) :
+    |diagonalDensityScale α β γ * (γ - α)| ≤ 1 / 12 := by
+  rw [diagonalDensityScale, abs_mul, abs_of_pos
+    (by positivity : 0 < (1 / (12 * (1 + |β - γ| +
+      |γ - α| + |α - β|))) : ℝ)]
+  apply (div_le_iff₀ (by positivity : 0 <
+    12 * (1 + |β - γ| + |γ - α| + |α - β|))).2
+  have h₁ := abs_nonneg (β - γ)
+  have h₂ := abs_nonneg (α - β)
+  nlinarith [abs_nonneg (γ - α)]
+
+theorem diagonalDensityPerturbation_bound₃ (α β γ : ℝ) :
+    |diagonalDensityScale α β γ * (α - β)| ≤ 1 / 12 := by
+  rw [diagonalDensityScale, abs_mul, abs_of_pos
+    (by positivity : 0 < (1 / (12 * (1 + |β - γ| +
+      |γ - α| + |α - β|))) : ℝ)]
+  apply (div_le_iff₀ (by positivity : 0 <
+    12 * (1 + |β - γ| + |γ - α| + |α - β|))).2
+  have h₁ := abs_nonneg (β - γ)
+  have h₂ := abs_nonneg (γ - α)
+  nlinarith [abs_nonneg (α - β)]
+
 /--
 A trace-preserving perturbation orthogonal to the detector
-coefficients. The scale is chosen uniformly so that all populations
-remain nonnegative.
+coefficients. The scale keeps all three populations nonnegative.
 -/
 def diagonalDensityPerturbation (α β γ : ℝ) :
-    FiniteDiagonalDensity3 := by
-  let λ : ℝ := 1 /
-    (12 * (1 + |β - γ| + |γ - α| + |α - β|))
-  have hden : 0 < 12 *
-      (1 + |β - γ| + |γ - α| + |α - β|) := by positivity
-  have hλ : 0 < λ := by
-    dsimp [λ]
-    positivity
-  have hab : |λ * (β - γ)| ≤ 1 / 12 := by
-    dsimp [λ]
-    rw [abs_div, abs_of_pos (by positivity : (0:ℝ) <
-      12 * (1 + |β - γ| + |γ - α| + |α - β|))]
-    apply (div_le_iff₀ hden).2
-    have h1 := abs_nonneg (γ - α)
-    have h2 := abs_nonneg (α - β)
-    nlinarith [abs_nonneg (β - γ)]
-  have hbc : |λ * (γ - α)| ≤ 1 / 12 := by
-    dsimp [λ]
-    rw [abs_div, abs_of_pos (by positivity : (0:ℝ) <
-      12 * (1 + |β - γ| + |γ - α| + |α - β|))]
-    apply (div_le_iff₀ hden).2
-    have h1 := abs_nonneg (β - γ)
-    have h2 := abs_nonneg (α - β)
-    nlinarith [abs_nonneg (γ - α)]
-  have hca : |λ * (α - β)| ≤ 1 / 12 := by
-    dsimp [λ]
-    rw [abs_div, abs_of_pos (by positivity : (0:ℝ) <
-      12 * (1 + |β - γ| + |γ - α| + |α - β|))]
-    apply (div_le_iff₀ hden).2
-    have h1 := abs_nonneg (β - γ)
-    have h2 := abs_nonneg (γ - α)
-    nlinarith [abs_nonneg (α - β)]
-  refine
-    { a := 1 / 3 + λ * (β - γ)
-      b := 1 / 3 + λ * (γ - α)
-      c := 1 / 3 + λ * (α - β)
-      a_nonneg := ?_
-      b_nonneg := ?_
-      c_nonneg := ?_
-      trace_one := ?_ }
-  · have := abs_le.mp hab
+    FiniteDiagonalDensity3 where
+  a := 1 / 3 + diagonalDensityScale α β γ * (β - γ)
+  b := 1 / 3 + diagonalDensityScale α β γ * (γ - α)
+  c := 1 / 3 + diagonalDensityScale α β γ * (α - β)
+  a_nonneg := by
+    have h := abs_le.mp (diagonalDensityPerturbation_bound₁ α β γ)
     linarith
-  · have := abs_le.mp hbc
+  b_nonneg := by
+    have h := abs_le.mp (diagonalDensityPerturbation_bound₂ α β γ)
     linarith
-  · have := abs_le.mp hca
+  c_nonneg := by
+    have h := abs_le.mp (diagonalDensityPerturbation_bound₃ α β γ)
     linarith
-  · dsimp
+  trace_one := by
+    dsimp
     ring
 
 /-- The perturbation has the same detector output as the center. -/
@@ -140,23 +148,23 @@ theorem diagonalDensityDetector_not_injective
     by_cases hβγ : β = γ
     · have hγα : γ ≠ α := by
         intro h
-        exact hconstant ⟨hβγ.symm.trans h, hβγ⟩
-      have hλ : 0 <
-          1 / (12 * (1 + |β - γ| + |γ - α| + |α - β|)) := by
-        positivity
-      have : (1 / (12 * (1 + |β - γ| + |γ - α| +
-          |α - β|))) * (γ - α) = 0 := by
+        exact hconstant ⟨h.symm.trans hβγ, hβγ⟩
+      have hλ : 0 < diagonalDensityScale α β γ :=
+        diagonalDensityScale_pos α β γ
+      have hzero :
+          diagonalDensityScale α β γ * (γ - α) = 0 := by
         nlinarith [hb]
-      have : γ - α = 0 := (mul_eq_zero.mp this).resolve_left hλ.ne'
-      exact hγα this
-    · have hλ : 0 <
-          1 / (12 * (1 + |β - γ| + |γ - α| + |α - β|)) := by
-        positivity
-      have : (1 / (12 * (1 + |β - γ| + |γ - α| +
-          |α - β|))) * (β - γ) = 0 := by
+      have : γ - α = 0 :=
+        (mul_eq_zero.mp hzero).resolve_left hλ.ne'
+      exact hγα (sub_eq_zero.mp this)
+    · have hλ : 0 < diagonalDensityScale α β γ :=
+        diagonalDensityScale_pos α β γ
+      have hzero :
+          diagonalDensityScale α β γ * (β - γ) = 0 := by
         nlinarith [ha]
-      have : β - γ = 0 := (mul_eq_zero.mp this).resolve_left hλ.ne'
-      exact hβγ this
+      have : β - γ = 0 :=
+        (mul_eq_zero.mp hzero).resolve_left hλ.ne'
+      exact hβγ (sub_eq_zero.mp this)
 
 /-- The detector is constant on the simplex exactly when all
 three population coefficients agree. -/
@@ -168,24 +176,29 @@ theorem diagonalDensityDetector_constant_iff
       α = β ∧ β = γ := by
   constructor
   · intro h
-    have hab := h diagonalDensityVertexA
-      ({ a := 0, b := 1, c := 0,
-         a_nonneg := by norm_num, b_nonneg := by norm_num,
-         c_nonneg := by norm_num, trace_one := by norm_num } :
-        FiniteDiagonalDensity3)
-    have hbc := h
-      ({ a := 0, b := 1, c := 0,
-         a_nonneg := by norm_num, b_nonneg := by norm_num,
-         c_nonneg := by norm_num, trace_one := by norm_num } :
-        FiniteDiagonalDensity3)
-      ({ a := 0, b := 0, c := 1,
-         a_nonneg := by norm_num, b_nonneg := by norm_num,
-         c_nonneg := by norm_num, trace_one := by norm_num } :
-        FiniteDiagonalDensity3)
-    simp [diagonalDensityDetector, diagonalDensityVertexA] at hab hbc
+    let eA : FiniteDiagonalDensity3 := diagonalDensityVertexA
+    let eB : FiniteDiagonalDensity3 :=
+      ⟨0, 1, 0, by norm_num, by norm_num, by norm_num, by norm_num⟩
+    let eC : FiniteDiagonalDensity3 :=
+      ⟨0, 0, 1, by norm_num, by norm_num, by norm_num, by norm_num⟩
+    have hab := h eA eB
+    have hbc := h eB eC
+    simp [diagonalDensityDetector, eA, eB, eC,
+      diagonalDensityVertexA] at hab hbc
     exact ⟨by linarith, by linarith⟩
   · rintro ⟨hab, hbc⟩ ρ₁ ρ₂
-    simp [diagonalDensityDetector, ← hab, ← hbc]
-    rw [← mul_add, ρ₁.trace_one, ρ₂.trace_one]
+    have hαβγ : α = β ∧ α = γ := ⟨hab, hab.trans hbc⟩
+    calc
+      diagonalDensityDetector α β γ ρ₁ =
+          α * (ρ₁.a + ρ₁.b + ρ₁.c) := by
+            simp [diagonalDensityDetector, hαβγ.1, hαβγ.2]
+            ring
+      _ = α := by rw [ρ₁.trace_one]; ring
+      _ = α * (ρ₂.a + ρ₂.b + ρ₂.c) := by
+            rw [ρ₂.trace_one]
+            ring
+      _ = diagonalDensityDetector α β γ ρ₂ := by
+            simp [diagonalDensityDetector, hαβγ.1, hαβγ.2]
+            ring
 
 end CRPCRD.Omnidirectional
