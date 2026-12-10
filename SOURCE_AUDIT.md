@@ -20,8 +20,13 @@ Source: Section 4, equations (7)–(8) and Corollary 4.9
 ComplementaryZeroReadout.lean formalizes the pair-sum observation
 B(x₊, x₋) = x₊ + x₋ and proves that every pair (a, -a) with a ≠ 0
 is a nonzero state with zero readout. It then derives that this
-observation is not injective. This is the finite real two-component
-statement in the paper, not a claim about arbitrary observation maps.
+observation is not injective. The kernel is now characterized exactly:
+a pair has zero readout if and only if its second component is the
+negative of its first. A corresponding fiber theorem shows that two
+states have equal readouts exactly when their difference is a
+complementary pair. Thus each observation fiber is a translate of the
+complementary kernel. This is the finite real two-component statement
+in the paper, not a claim about arbitrary observation maps.
 
 ### Theorem 6.2 and Proposition 6.3 — observation-kernel dynamics
 
@@ -214,26 +219,18 @@ Proposition 5.1 remains unformalized. Global closure (Proposition
 
 ## Verification
 
-The user previously ran `lake build` successfully with the repository's
-pinned Lean 4.19.0 and Mathlib v4.19.0 toolchain. A later build exposed
-compile errors in ComplementaryZeroReadout.lean and SingleReadout.lean.
-Those two files have since been revised to address the reported errors:
-the redundant tactic was removed, the complementary-pair non-injectivity
-argument was made explicit, the conditional kernel witness was marked
-noncomputable, and the coefficient and kernel calculations were corrected.
-The user reported `Build completed successfully.` for the repository
-state before the finite-kernel kernel-characterization theorem was added.
-The kernel-characterization theorem, mixed-pairing symmetry and zero-input
-lemmas, factorization and state-pairing identities, the later cocycle
-nonvanishing-propagation results, and the latest observation-kernel
-equivalence and contrapositive results were committed after that report
-the latest observation-kernel equivalence, contrapositive, and
-fiber-separation results, and the rank-one operator composition and
-normalized-idempotence results, were committed after that report and
-therefore remain unverified by a subsequent local build. The assistant environment
-does not have Lean or Lake installed, so it cannot honestly report a
-local compiler check. Warnings in AbstractIndependence.lean concerned
-unreachable tactics and redundant `ring` calls; they did not prevent the
-reported successful build. No claim is made that the full source papers, their
+The user previously reported a successful full `lake build` with the
+repository's pinned Lean 4.19.0 and Mathlib v4.19.0 toolchain. That
+successful build predates several subsequent additions. The later
+observation-kernel equivalence, contrapositive and fiber-separation
+results; rank-one operator composition and normalized-idempotence
+results; and complementary-readout kernel and fiber characterizations
+have not yet been confirmed by a subsequent local build.
+
+The assistant environment does not have Lean or Lake installed, so it
+cannot independently report a compiler check. Warnings previously
+reported in AbstractIndependence.lean concerned unreachable tactics and
+redundant `ring` calls; they did not prevent the user's reported build
+from succeeding. No claim is made that the full source papers, their
 continuum results, or their global geometric conclusions have been
 formalized.
