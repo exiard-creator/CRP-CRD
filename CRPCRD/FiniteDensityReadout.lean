@@ -570,4 +570,34 @@ theorem blochBallLinearDetector_not_injective
     · exact hβnz (by linarith [hx])
     · exact hαnz (by linarith [hy])
 
+/--
+A linear detector is constant on the entire unit ball exactly when
+all three of its coefficients vanish.
+-/
+theorem blochBallLinearDetector_constant_iff
+    (α β γ : ℝ) :
+    (∀ ρ₁ ρ₂ : FiniteBlochBallState,
+      blochBallLinearDetector α β γ ρ₁ =
+        blochBallLinearDetector α β γ ρ₂) ↔
+      α = 0 ∧ β = 0 ∧ γ = 0 := by
+  constructor
+  · intro h
+    have hx := h blochBallCenter
+      ({ x := 1 / 2, y := 0, z := 0, valid := by norm_num } :
+        FiniteBlochBallState)
+    have hy := h blochBallCenter
+      ({ x := 0, y := 1 / 2, z := 0, valid := by norm_num } :
+        FiniteBlochBallState)
+    have hz := h blochBallCenter
+      ({ x := 0, y := 0, z := 1 / 2, valid := by norm_num } :
+        FiniteBlochBallState)
+    simp [blochBallLinearDetector, blochBallCenter] at hx hy hz
+    constructor
+    · nlinarith
+    constructor
+    · nlinarith
+    · nlinarith
+  · rintro ⟨rfl, rfl, rfl⟩ ρ₁ ρ₂
+    simp [blochBallLinearDetector]
+
 end CRPCRD.Omnidirectional
