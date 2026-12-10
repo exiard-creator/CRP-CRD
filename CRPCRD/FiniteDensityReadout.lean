@@ -680,6 +680,30 @@ structure FiniteHermitianDensity2 where
   trace_one : a + d = 1
   positive : re ^ 2 + im ^ 2 ≤ a * d
 
+/-- The first diagonal entry of a trace-one positive Hermitian state is nonnegative. -/
+theorem finiteHermitianDensity_a_nonneg
+    (ρ : FiniteHermitianDensity2) : 0 ≤ ρ.a := by
+  by_contra h
+  have ha : ρ.a < 0 := lt_of_not_ge h
+  have hd : 0 < ρ.d := by linarith [ρ.trace_one]
+  have hprod : ρ.a * ρ.d < 0 := mul_neg_of_neg_of_pos ha hd
+  have hprod_nonneg : 0 ≤ ρ.a * ρ.d :=
+    le_trans (add_nonneg (sq_nonneg ρ.re) (sq_nonneg ρ.im))
+      ρ.positive
+  linarith
+
+/-- The second diagonal entry of a trace-one positive Hermitian state is nonnegative. -/
+theorem finiteHermitianDensity_d_nonneg
+    (ρ : FiniteHermitianDensity2) : 0 ≤ ρ.d := by
+  by_contra h
+  have hd : ρ.d < 0 := lt_of_not_ge h
+  have ha : 0 < ρ.a := by linarith [ρ.trace_one]
+  have hprod : ρ.a * ρ.d < 0 := mul_neg_of_pos_of_neg ha hd
+  have hprod_nonneg : 0 ≤ ρ.a * ρ.d :=
+    le_trans (add_nonneg (sq_nonneg ρ.re) (sq_nonneg ρ.im))
+      ρ.positive
+  linarith
+
 /--
 Convert a valid Bloch-ball point to the corresponding trace-one
 Hermitian 2×2 matrix data.
