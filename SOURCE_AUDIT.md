@@ -262,7 +262,9 @@ trace-preserving population perturbation orthogonal to the detector
 coefficients, proving that every scalar linear detector on this simplex
 is non-injective. It also characterizes the constant case exactly:
 the detector is constant on all states if and only if all three
-coefficients are equal. This is a finite real diagonal-state result;
+coefficients are equal. It also derives non-injectivity for every complex
+three-component rank-one intensity detector after restriction to the
+diagonal states. This is a finite real diagonal-state specialization;
 it does not formalize arbitrary-dimensional complex density operators.
 
 FiniteDensityReadout.lean adds an explicit finite-dimensional
