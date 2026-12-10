@@ -58,11 +58,25 @@ def twoQubitInner (ψ φ : TwoQubitState) : ℂ :=
     Complex.conj (ψ 2) * φ 2 +
     Complex.conj (ψ 3) * φ 3
 
+/-- Unnormalized complex singlet amplitude for the Pauli product. -/
+def singletPauliAmplitude (a b : Vec3) : ℂ :=
+  twoQubitInner computationalSinglet
+    (pauliDirectionFirst a
+      (pauliDirectionSecond b computationalSinglet))
+
 /-- Normalized singlet expectation of the tensor-product Pauli observables. -/
 def singletPauliExpectation (a b : Vec3) : ℝ :=
-  (twoQubitInner computationalSinglet
-    (pauliDirectionFirst a
-      (pauliDirectionSecond b computationalSinglet))).re / 2
+  (singletPauliAmplitude a b).re / 2
+
+/-- Hermiticity of the Pauli product makes the singlet amplitude real. -/
+theorem singletPauliAmplitude_im_eq_zero (a b : Vec3) :
+    (singletPauliAmplitude a b).im = 0 := by
+  simp [singletPauliAmplitude, twoQubitInner,
+    pauliDirectionFirst, pauliDirectionSecond,
+    computationalSinglet,
+    Complex.mul_im, Complex.add_im, Complex.sub_im,
+    Complex.I_re, Complex.I_im]
+  ring
 
 /--
 The two-qubit singlet expectation is exactly −a·b for arbitrary
@@ -71,7 +85,7 @@ real measurement directions a and b.
 theorem singletPauliExpectation_eq_neg_dot3
     (a b : Vec3) :
     singletPauliExpectation a b = -dot3 a b := by
-  simp [singletPauliExpectation, twoQubitInner,
+  simp [singletPauliExpectation, singletPauliAmplitude, twoQubitInner,
     pauliDirectionFirst, pauliDirectionSecond,
     computationalSinglet, dot3,
     Complex.mul_re, Complex.mul_im,
