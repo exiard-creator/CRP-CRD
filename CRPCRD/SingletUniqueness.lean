@@ -101,6 +101,25 @@ theorem common_three_spin_kernel_eq_singlet_line
       totalYGenerator_annihilates_singlet α⟩
 
 
+/--
+An arbitrary real linear combination of the three total Pauli-spin
+generators also annihilates the singlet line. This is the
+infinitesimal simultaneous-rotation statement in the finite model.
+-/
+def totalSpinGenerator (n : Fin 3 → ℝ) (ψ : TwoQubitState) :
+    TwoQubitState :=
+  ((n 0 : ℝ) : ℂ) • totalXGenerator ψ +
+    ((n 1 : ℝ) : ℂ) • totalYGenerator ψ +
+    ((n 2 : ℝ) : ℂ) • totalZGenerator ψ
+
+theorem totalSpinGenerator_annihilates_singlet
+    (n : Fin 3 → ℝ) (α : ℂ) :
+    totalSpinGenerator n (α • computationalSinglet) = 0 := by
+  have hzx := (common_total_spin_kernel_eq_singlet_line
+    (α • computationalSinglet)).mpr ⟨α, rfl⟩
+  simp [totalSpinGenerator, hzx.1, hzx.2,
+    totalYGenerator_annihilates_singlet α]
+
 /-- The computational singlet is nonzero. -/
 theorem computationalSinglet_ne_zero :
     computationalSinglet ≠ 0 := by
