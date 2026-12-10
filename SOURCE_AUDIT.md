@@ -222,10 +222,11 @@ three-dimensional closure, and nodal winding. Existing modules cover
 some algebraic components in restricted models: complementary
 zero-readout, the real pair-plane complex structure, finite group
 gauge covariance, Hodge-degree matching, and nondegenerate
-cross-product generation. The continuity equation, transverse
-current-curl identity, nodal winding conservation, and the complete
-conditional implication from all eight assumptions to all nine
-conclusions are not formalized. The repository does not prove
+cross-product generation. The continuum continuity equation, transverse current-curl identity,
+topological nodal winding conservation, and the complete conditional
+implication from all eight assumptions to all nine conclusions are
+not formalized. FiniteContinuity.lean and FiniteWinding.lean provide
+only the discrete conservation analogues described below. The repository does not prove
 Theorem 24.1 as a whole.
 
 ### Theorem 24.1 — finite discrete continuity identity
@@ -238,6 +239,15 @@ continuity identity only; the continuum differential equation and
 the transverse current-curl decomposition in Theorem 24.1 remain
 unformalized.
 
+
+### Theorem 24.1 — finite phase-increment conservation
+
+FiniteWinding.lean proves that the sum of consecutive increments
+along a finite real phase lift telescopes to the endpoint difference.
+A perturbation with equal endpoint values therefore preserves the
+total increment. This is an endpoint-increment identity only; the
+topological degree of a continuous circle-valued field and the full
+nodal winding conservation theorem remain unformalized.
 
 ## Omnidirectional Complementary Relational Dynamics paper
 
