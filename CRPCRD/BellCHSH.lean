@@ -253,6 +253,15 @@ theorem singletCHSH3_attains_two_sqrt_two :
   rw [abs_neg]
   exact abs_of_nonneg (by positivity)
 
+
+/-- The attaining singlet setting strictly exceeds the local bound 2. -/
+theorem singletCHSH3_exceeds_classical_bound :
+    2 < |singletCHSH3 chshA₀ chshA₁ chshB₀ chshB₁| := by
+  rw [singletCHSH3_attains_two_sqrt_two]
+  have hsqrt : 1 < Real.sqrt 2 := Real.one_lt_sqrt_two
+  nlinarith
+
+
 end SpatialClosure
 
 
