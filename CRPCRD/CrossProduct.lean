@@ -107,4 +107,49 @@ theorem repeated_cross_products_stay_in_span (a b : Vec3) :
     cross3 b (cross3 a b) ∈ Submodule.span ℝ ({a, b} : Set Vec3) :=
   ⟨cross3_left_mem_span a b, cross3_right_mem_span a b⟩
 
+/-- Reversing the two inputs reverses the cross-product orientation. -/
+theorem cross3_swap (a b : Vec3) :
+    cross3 a b = -cross3 b a := by
+  ext i
+  fin_cases i <;> simp [cross3] <;> ring
+
+/-- The cross product of a vector with itself vanishes. -/
+theorem cross3_self (a : Vec3) :
+    cross3 a a = 0 := by
+  simpa using cross3_swap a a
+
+/-- The cross product is additive in its first argument. -/
+theorem cross3_add_left (a b c : Vec3) :
+    cross3 (a + b) c = cross3 a c + cross3 b c := by
+  ext i
+  fin_cases i <;> simp [cross3] <;> ring
+
+/-- The cross product is additive in its second argument. -/
+theorem cross3_add_right (a b c : Vec3) :
+    cross3 a (b + c) = cross3 a b + cross3 a c := by
+  ext i
+  fin_cases i <;> simp [cross3] <;> ring
+
+/-- Scalar linearity of the cross product in its first argument. -/
+theorem cross3_smul_left (r : ℝ) (a b : Vec3) :
+    cross3 (r • a) b = r • cross3 a b := by
+  ext i
+  fin_cases i <;> simp [cross3] <;> ring
+
+/-- Scalar linearity of the cross product in its second argument. -/
+theorem cross3_smul_right (r : ℝ) (a b : Vec3) :
+    cross3 a (r • b) = r • cross3 a b := by
+  ext i
+  fin_cases i <;> simp [cross3] <;> ring
+
+/--
+Lagrange's identity for the coordinate cross product:
+|a × b|² = |a|² |b|² - (a · b)².
+-/
+theorem normSq3_cross3 (a b : Vec3) :
+    normSq3 (cross3 a b) =
+      normSq3 a * normSq3 b - (dot3 a b) ^ 2 := by
+  simp [normSq3, dot3, cross3]
+  ring
+
 end CRPCRD.SpatialClosure
