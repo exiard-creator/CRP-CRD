@@ -116,7 +116,8 @@ theorem cross3_swap (a b : Vec3) :
 /-- The cross product of a vector with itself vanishes. -/
 theorem cross3_self (a : Vec3) :
     cross3 a a = 0 := by
-  simpa using cross3_swap a a
+  ext i
+  fin_cases i <;> simp [cross3]
 
 /-- The cross product is additive in its first argument. -/
 theorem cross3_add_left (a b c : Vec3) :
