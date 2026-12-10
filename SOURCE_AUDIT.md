@@ -250,7 +250,10 @@ functional on a three-coordinate real state space has a nontrivial
 kernel and is therefore non-injective. It now also proves the general
 rank-nullity statement that every real linear map from a finite-
 dimensional vector space of dimension at least two into ℝ is
-non-injective.
+non-injective, and a division-ring generalization for linear maps
+from finite-dimensional spaces into their scalar field. This includes
+complex-linear scalar readouts on complex vector spaces of dimension
+at least two.
 
 FiniteDensityReadout.lean adds an explicit finite-dimensional
 density-matrix example. It represents real symmetric 2×2 matrices by
