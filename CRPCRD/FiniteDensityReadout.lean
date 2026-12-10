@@ -934,9 +934,26 @@ Hermitian-observable theorem. -/
 theorem hermitianRankOneDetector_not_injective_of_general
     (p q r s : ℝ) :
     ¬ Function.Injective (hermitianRankOneDetector p q r s) := by
-  rw [hermitianRankOneDetector_eq_hermitianLinearDetector]
+  intro hinj
+  have hgen : Function.Injective
+      (hermitianLinearDetector
+        (p ^ 2 + q ^ 2) (p * r + q * s)
+        (p * s - q * r) (r ^ 2 + s ^ 2)) := by
+    intro ρ₁ ρ₂ hread
+    apply hinj
+    calc
+      hermitianRankOneDetector p q r s ρ₁ =
+          hermitianLinearDetector
+            (p ^ 2 + q ^ 2) (p * r + q * s)
+            (p * s - q * r) (r ^ 2 + s ^ 2) ρ₁ :=
+        hermitianRankOneDetector_eq_hermitianLinearDetector p q r s ρ₁
+      _ = hermitianLinearDetector
+            (p ^ 2 + q ^ 2) (p * r + q * s)
+            (p * s - q * r) (r ^ 2 + s ^ 2) ρ₂ := hread
+      _ = hermitianRankOneDetector p q r s ρ₂ :=
+        (hermitianRankOneDetector_eq_hermitianLinearDetector p q r s ρ₂).symm
   exact hermitianLinearDetector_not_injective
     (p ^ 2 + q ^ 2) (p * r + q * s)
-    (p * s - q * r) (r ^ 2 + s ^ 2)
+    (p * s - q * r) (r ^ 2 + s ^ 2) hgen
 
 end CRPCRD.Omnidirectional
