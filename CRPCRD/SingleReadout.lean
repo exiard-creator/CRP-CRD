@@ -91,4 +91,31 @@ theorem realScalarLinearMap_not_injective_of_finrank_gt_one
   have hEq : B x = B 0 := by simpa using hzero
   exact hxne (hinj hEq)
 
+/--
+Field-general version: over any division ring, a linear functional
+from a finite-dimensional vector space of dimension at least two
+into the scalar field has a nontrivial kernel.
+-/
+theorem scalarLinearMap_not_injective_of_finrank_gt_one
+    {K V : Type*} [DivisionRing K]
+    [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+    (B : V →ₗ[K] K)
+    (hdim : 1 < Module.finrank K V) :
+    ¬ Function.Injective B := by
+  intro hinj
+  have hrank := LinearMap.finrank_range_add_finrank_ker B
+  have hrange : Module.finrank K (LinearMap.range B) ≤ 1 := by
+    simpa using (LinearMap.range B).finrank_le
+  have hkerpos : 0 < Module.finrank K (LinearMap.ker B) := by
+    omega
+  have hkerdim : 1 ≤ Module.finrank K (LinearMap.ker B) := by
+    omega
+  have hkerne : LinearMap.ker B ≠ ⊥ :=
+    (Submodule.one_le_finrank_iff).mp hkerdim
+  obtain ⟨x, hxmem, hxne⟩ :=
+    Submodule.exists_mem_ne_zero_of_ne_bot hkerne
+  have hzero : B x = 0 := LinearMap.mem_ker.mp hxmem
+  have hEq : B x = B 0 := by simpa using hzero
+  exact hxne (hinj hEq)
+
 end CRPCRD.Omnidirectional
