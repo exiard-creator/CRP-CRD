@@ -395,13 +395,14 @@ in progress:
   finite-path endpoint covariance, closed-loop holonomy conjugacy,
   path concatenation laws, conjugacy-invariant observables, exact
   abelian-group holonomy invariance, inverse-edge preservation,
-  one-edge loop conjugation, reverse-edge transport inversion, and
-  identity transport for an edge immediately followed by its reverse.
+  one-edge loop conjugation, reverse-edge transport inversion,
+  identity transport for an edge immediately followed by its reverse,
+  and inverse transport along the reversed sequence of any finite path.
 
 The assistant environment does not have Lean or Lake installed, so it
 cannot independently report a compiler check. Warnings previously
 reported in AbstractIndependence.lean concerned unreachable tactics and
-redundant `ring` calls; they did not prevent the project's reported build
+redundant `ring` calls; they did not prevent the earlier full build
 from succeeding. No claim is made that the full source papers, their
 continuum results, or their global geometric conclusions have been
 formalized.
