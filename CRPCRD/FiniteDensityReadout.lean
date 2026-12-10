@@ -920,4 +920,23 @@ theorem hermitianLinearDetector_not_injective
     simpa [blochBall_hermitian_roundtrip] using hstate
   exact blochBallLinearDetector_not_injective β γ ((α - δ) / 2) hlin
 
+/-- A rank-one intensity detector is a special Hermitian observable. -/
+theorem hermitianRankOneDetector_eq_hermitianLinearDetector
+    (p q r s : ℝ) (ρ : FiniteHermitianDensity2) :
+    hermitianRankOneDetector p q r s ρ =
+      hermitianLinearDetector
+        (p ^ 2 + q ^ 2) (p * r + q * s)
+        (p * s - q * r) (r ^ 2 + s ^ 2) ρ := by
+  rfl
+
+/-- Rank-one detector non-injectivity follows from the general
+Hermitian-observable theorem. -/
+theorem hermitianRankOneDetector_not_injective_of_general
+    (p q r s : ℝ) :
+    ¬ Function.Injective (hermitianRankOneDetector p q r s) := by
+  rw [hermitianRankOneDetector_eq_hermitianLinearDetector]
+  exact hermitianLinearDetector_not_injective
+    (p ^ 2 + q ^ 2) (p * r + q * s)
+    (p * s - q * r) (r ^ 2 + s ^ 2)
+
 end CRPCRD.Omnidirectional
