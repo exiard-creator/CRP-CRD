@@ -218,10 +218,15 @@ their three independent entries, defines positive semidefiniteness
 through the associated quadratic form, and imposes trace one. It
 constructs two distinct positive trace-one states with the same
 first-diagonal-entry detector result, proving non-injectivity for this
-particular detector on this finite real density-state model. This is
-stronger than the unconstrained linear-functional example, but it is
-not the universal theorem for every fixed rank-one detector on
-arbitrary complex density operators. The full Proposition 5.1 remains
+particular detector on this finite real density-state model. It also
+defines a whole one-parameter family of states with fixed diagonal
+entries and bounded off-diagonal coherence. Every member has the same
+detector output, while every nonzero coherence parameter gives a state
+different from the zero-coherence state. The parameter is restricted
+by |t| ≤ 1/2 to ensure positive semidefiniteness. This is stronger
+than the unconstrained linear-functional example, but it is not the
+universal theorem for every fixed rank-one detector on arbitrary
+complex density operators. The full Proposition 5.1 remains
 unformalized. Global closure (Proposition 12.2) also remains
 unformalized.
 
@@ -233,8 +238,9 @@ successful build predates several subsequent additions. The later
 observation-kernel equivalence, contrapositive and fiber-separation
 results; rank-one operator composition and normalized-idempotence
 results; complementary-readout kernel and fiber characterizations;
-and the new finite density-matrix readout module have not yet been
-confirmed by a subsequent local build.
+and finite density-matrix readout examples, including the bounded
+coherence family, have not yet been confirmed by a subsequent local
+build.
 
 The assistant environment does not have Lean or Lake installed, so it
 cannot independently report a compiler check. Warnings previously
