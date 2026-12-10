@@ -1,0 +1,126 @@
+import Mathlib
+
+/-!
+# Oriented exchange on the real pair plane
+
+This module formalizes the coordinate model of Sections 7.1–7.4 of
+"Complementary Relational Dynamics and Three-Dimensional Closure".
+
+The quarter-turn exchange on a real pair plane is orthogonal,
+orientation-preserving, and squares to minus the identity. Every
+2×2 real skew-symmetric generator is a unique real multiple of this
+exchange. The results are coordinate statements on ℝ²; they do not
+derive the physical postulates of CRP.
+-/
+
+namespace CRPCRD
+
+/-- A real pair in balance–contrast coordinates. -/
+abbrev RealPair := ℝ × ℝ
+
+/-- The squared Euclidean norm of a real pair. -/
+def pairNormSq (x : RealPair) : ℝ :=
+  x.1 ^ 2 + x.2 ^ 2
+
+/-- The oriented quarter-turn exchange (b,c) ↦ (-c,b). -/
+def pairExchange (x : RealPair) : RealPair :=
+  (-x.2, x.1)
+
+/-- The exchange squares to minus the identity. -/
+theorem pairExchange_square (x : RealPair) :
+    pairExchange (pairExchange x) = -x := by
+  simp [pairExchange]
+
+/-- The exchange preserves the positive quadratic norm. -/
+theorem pairExchange_normSq (x : RealPair) :
+    pairNormSq (pairExchange x) = pairNormSq x := by
+  simp [pairNormSq, pairExchange]
+  ring
+
+/-- The exchange matrix in the standard ordered basis of ℝ². -/
+def pairJMatrix (i j : Fin 2) : ℝ :=
+  if i = 0 then
+    if j = 1 then -1 else 0
+  else if j = 0 then 1 else 0
+
+/-- The exchange matrix has determinant one. -/
+theorem pairJMatrix_det :
+    pairJMatrix 0 0 * pairJMatrix 1 1 -
+      pairJMatrix 0 1 * pairJMatrix 1 0 = 1 := by
+  norm_num [pairJMatrix]
+
+/-- A scalar multiple of the oriented exchange matrix. -/
+def pairGenerator (ω : ℝ) (i j : Fin 2) : ℝ :=
+  ω * pairJMatrix i j
+
+/--
+Every real 2×2 skew-symmetric matrix has zero diagonal and opposite
+off-diagonal entries.
+-/
+theorem skew2_matrix_entries
+    (G : Fin 2 → Fin 2 → ℝ)
+    (hskew : ∀ i j, G i j = -G j i) :
+    G 0 0 = 0 ∧ G 0 1 = -G 1 0 ∧ G 1 1 = 0 := by
+  have h00 := hskew 0 0
+  have h01 := hskew 0 1
+  have h11 := hskew 1 1
+  constructor
+  · linarith
+  constructor
+  · exact h01
+  · linarith
+
+/--
+Coordinate form of Theorem 7.3: every skew-symmetric generator on
+the real pair plane is a scalar multiple of the oriented exchange.
+-/
+theorem skew2_generator_is_pair_exchange
+    (G : Fin 2 → Fin 2 → ℝ)
+    (hskew : ∀ i j, G i j = -G j i) :
+    ∃ ω : ℝ, ∀ i j, G i j = pairGenerator ω i j := by
+  obtain ⟨h00, h01, h11⟩ := skew2_matrix_entries G hskew
+  refine ⟨G 1 0, ?_⟩
+  intro i j
+  fin_cases i <;> fin_cases j <;>
+    simp [pairGenerator, pairJMatrix] <;> linarith
+
+/-- The angular rate in the skew-generator representation is unique. -/
+theorem skew2_generator_parameter_unique
+    (G : Fin 2 → Fin 2 → ℝ) (ω₁ ω₂ : ℝ)
+    (h₁ : ∀ i j, G i j = pairGenerator ω₁ i j)
+    (h₂ : ∀ i j, G i j = pairGenerator ω₂ i j) :
+    ω₁ = ω₂ := by
+  have h₁₀ := h₁ 1 0
+  have h₂₀ := h₂ 1 0
+  simp [pairGenerator, pairJMatrix] at h₁₀ h₂₀
+  exact h₁₀.symm.trans h₂₀
+
+/-- The complex number corresponding to a real pair. -/
+def pairToComplex (x : RealPair) : ℂ :=
+  ⟨x.1, x.2⟩
+
+/--
+Under the balance–contrast identification, oriented pair exchange
+is multiplication by the imaginary unit.
+-/
+theorem pairExchange_complexCorrespondence (x : RealPair) :
+    pairToComplex (pairExchange x) =
+      Complex.I * pairToComplex x := by
+  ext <;> simp [pairToComplex, pairExchange]
+
+/--
+A rotation with coefficients c and s preserves the pair norm whenever
+c²+s²=1. This is the algebraic norm-preservation identity underlying
+the continuous pair-exchange flow.
+-/
+def pairRotation (c s : ℝ) (x : RealPair) : RealPair :=
+  (c * x.1 - s * x.2, s * x.1 + c * x.2)
+
+theorem pairRotation_normSq
+    (c s : ℝ) (hunit : c ^ 2 + s ^ 2 = 1)
+    (x : RealPair) :
+    pairNormSq (pairRotation c s x) = pairNormSq x := by
+  simp [pairNormSq, pairRotation]
+  nlinarith
+
+end CRPCRD
