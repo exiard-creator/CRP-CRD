@@ -275,6 +275,7 @@ theorem singletPauliCHSH3_abs_le_two_sqrt_two
     (ha₀ : normSq3 a₀ = 1) (ha₁ : normSq3 a₁ = 1)
     (hb₀ : normSq3 b₀ = 1) (hb₁ : normSq3 b₁ = 1) :
     |singletPauliCHSH3 a₀ a₁ b₀ b₁| ≤ 2 * Real.sqrt 2 := by
+  simp only [singletPauliCHSH3]
   rw [← singletCHSH3_eq_correlation_sum]
   exact singletCHSH3_abs_le_two_sqrt_two
     a₀ a₁ b₀ b₁ ha₀ ha₁ hb₀ hb₁
@@ -283,8 +284,16 @@ theorem singletPauliCHSH3_abs_le_two_sqrt_two
 theorem singletPauliCHSH3_attains_two_sqrt_two :
     |singletPauliCHSH3 chshA₀ chshA₁ chshB₀ chshB₁| =
       2 * Real.sqrt 2 := by
+  simp only [singletPauliCHSH3]
   rw [← singletCHSH3_eq_correlation_sum]
   exact singletCHSH3_attains_two_sqrt_two
+
+/-- The explicit Pauli-expectation CHSH value strictly exceeds 2. -/
+theorem singletPauliCHSH3_exceeds_classical_bound :
+    2 < |singletPauliCHSH3 chshA₀ chshA₁ chshB₀ chshB₁| := by
+  simp only [singletPauliCHSH3]
+  rw [← singletCHSH3_eq_correlation_sum]
+  exact singletCHSH3_exceeds_classical_bound
 
 /-- The attaining singlet setting strictly exceeds the local bound 2. -/
 theorem singletCHSH3_exceeds_classical_bound :
