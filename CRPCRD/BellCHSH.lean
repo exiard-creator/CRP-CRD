@@ -182,8 +182,9 @@ theorem abs_dot3_le_sqrt_normSq
 
 /--
 For unit singlet measurement directions, the CHSH expression is
-bounded by 2√2. This is the geometric spin-singlet correlation model;
-the derivation of the singlet state and Pauli expectation is separate.
+bounded by 2√2. The coordinate expression is linked by
+singletCHSH3_eq_correlation_sum to the explicit Pauli expectation;
+the general CHSH operator identity remains separate.
 -/
 theorem singletCHSH3_abs_le_two_sqrt_two
     (a₀ a₁ b₀ b₁ : Vec3)
