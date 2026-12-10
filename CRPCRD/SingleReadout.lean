@@ -38,7 +38,6 @@ theorem singleScalarReadoutKernelWitness_ne_zero (m : Fin 3 → ℝ) :
     have h0 := congrFun hx 0
     have h1 := congrFun hx 1
     simp [singleScalarReadoutKernelWitness, h] at h0 h1
-    apply h
     exact h ⟨h1, h0⟩
 
 /-- Every scalar linear readout on this three-coordinate space has a
