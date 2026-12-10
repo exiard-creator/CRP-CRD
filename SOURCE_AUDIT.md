@@ -426,9 +426,10 @@ Proposition 5.1, which remains unformalized.
 
 The following further omnidirectional results remain outside the
 current formalization:
-- Theorem 9.4 and Corollary 9.5: the continuum sphere-indexed
-  spherical-harmonic spectrum, harmonic-sector decomposition, and
-  anisotropic-coupling memory bound.
+- Theorem 9.4 and Corollary 9.5: FiniteSpectralSectors.lean
+  covers a finite diagonal-mode sector analogue. The continuum
+  sphere-indexed spherical-harmonic spectrum and anisotropic-coupling
+  memory bound remain unformalized.
 - The continuous-time form of Theorem 10.1: the operator-valued
   variation-of-constants memory kernel and its analytic hypotheses.
   FiniteBlockMemory.lean covers only a discrete scalar analogue.
