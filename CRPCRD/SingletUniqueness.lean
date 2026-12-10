@@ -38,7 +38,7 @@ def totalYGenerator (ψ : TwoQubitState) : TwoQubitState :=
   fun i =>
     if i = 0 then -Complex.I * ψ 1 - Complex.I * ψ 2
     else if i = 1 then Complex.I * ψ 0 - Complex.I * ψ 3
-    else if i = 2 then -Complex.I * ψ 0 + Complex.I * ψ 3
+    else if i = 2 then Complex.I * ψ 0 - Complex.I * ψ 3
     else Complex.I * ψ 1 + Complex.I * ψ 2
 
 /-- The unnormalized two-qubit singlet vector. -/
