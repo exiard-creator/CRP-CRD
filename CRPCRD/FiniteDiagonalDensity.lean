@@ -172,7 +172,7 @@ theorem diagonalDensityDetector_not_injective
     by_cases hβγ : β = γ
     · have hγα : γ ≠ α := by
         intro h
-        exact hconstant ⟨h.symm.trans hβγ, hβγ⟩
+        exact hconstant ⟨(hβγ.trans h).symm, hβγ⟩
       have hλ : 0 < diagonalDensityScale α β γ :=
         diagonalDensityScale_pos α β γ
       have hzero :
