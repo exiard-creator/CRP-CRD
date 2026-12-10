@@ -527,6 +527,16 @@ of Theorem 10.1 remain unformalized.
 
 
 
+### Theorem 10.3 — finite nonlinear causal memory
+
+FiniteNonlinearMemory.lean models the nonlinear forcing at each
+discrete step as an arbitrary functional of the history truncated at
+that step. It proves that histories agreeing through the current step
+produce identical forcing, and that every trajectory of the recurrence
+has an exact decomposition into homogeneous evolution plus accumulated
+nonlinear memory. The continuum nonlinear Volterra equation and its
+Fréchet-derivative memory kernel remain unformalized.
+
 ### Proposition 14.1 — factorial phase contrast
 
 PhaseContrast.lean formalizes the four-cell contrast under reversal of
