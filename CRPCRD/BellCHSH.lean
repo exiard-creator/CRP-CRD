@@ -289,13 +289,6 @@ theorem singletPauliCHSH3_attains_two_sqrt_two :
   rw [← singletCHSH3_eq_correlation_sum]
   exact singletCHSH3_attains_two_sqrt_two
 
-/-- The explicit Pauli-expectation CHSH value strictly exceeds 2. -/
-theorem singletPauliCHSH3_exceeds_classical_bound :
-    2 < |singletPauliCHSH3 chshA₀ chshA₁ chshB₀ chshB₁| := by
-  simp only [singletPauliCHSH3]
-  rw [← singletCHSH3_eq_correlation_sum]
-  exact singletCHSH3_exceeds_classical_bound
-
 /-- The attaining singlet setting strictly exceeds the local bound 2. -/
 theorem singletCHSH3_exceeds_classical_bound :
     2 < |singletCHSH3 chshA₀ chshA₁ chshB₀ chshB₁| := by
@@ -303,6 +296,13 @@ theorem singletCHSH3_exceeds_classical_bound :
   have hsqrt : 1 < Real.sqrt 2 := Real.one_lt_sqrt_two
   nlinarith
 
+
+/-- The explicit Pauli-expectation CHSH value strictly exceeds 2. -/
+theorem singletPauliCHSH3_exceeds_classical_bound :
+    2 < |singletPauliCHSH3 chshA₀ chshA₁ chshB₀ chshB₁| := by
+  simp only [singletPauliCHSH3]
+  rw [← singletCHSH3_eq_correlation_sum]
+  exact singletCHSH3_exceeds_classical_bound
 
 end SpatialClosure
 
