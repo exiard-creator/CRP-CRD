@@ -38,6 +38,21 @@ theorem finiteDirectionalDirichletForm_eq_offDiagonal
   intro j hj
   ring
 
+/--
+A constant profile has zero finite directional Dirichlet energy,
+independently of the edge weights.
+-/
+theorem finiteDirectionalDirichletForm_eq_zero_of_constant
+    {n : ℕ} (w : Fin n → Fin n → ℝ) (f : Fin n → ℝ)
+    (hconst : ∀ i j, f i = f j) :
+    finiteDirectionalDirichletForm w f = 0 := by
+  unfold finiteDirectionalDirichletForm
+  apply Finset.sum_eq_zero
+  intro i hi
+  apply Finset.sum_eq_zero
+  intro j hj
+  simp [hconst i j]
+
 /-- Nonnegative edge weights give a nonnegative finite Dirichlet form. -/
 theorem finiteDirectionalDirichletForm_nonneg
     {n : ℕ} (w : Fin n → Fin n → ℝ) (f : Fin n → ℝ)
