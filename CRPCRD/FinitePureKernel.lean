@@ -127,6 +127,35 @@ theorem pureKernelOperator_mem_span (ψ f : Fin n → ℝ) :
   rw [hEq]
   exact hm
 
+
+/--
+Pointwise factorization of the finite rank-one operator: every output
+is the scalar pairing with ψ multiplied by ψ itself.
+-/
+theorem pureKernelOperator_factorization (ψ f : Fin n → ℝ) :
+    pureKernelOperator ψ f =
+      (∑ j, ψ j * f j) • ψ := by
+  ext i
+  simp [pureKernelOperator, mul_comm]
+
+/--
+Pairing the operator output with its defining state ψ multiplies
+the original scalar pairing by the squared norm of ψ (in coordinates).
+-/
+theorem pureKernelOperator_state_pairing_eq
+    (ψ f : Fin n → ℝ) :
+    (∑ i, ψ i * pureKernelOperator ψ f i) =
+      (∑ i, ψ i ^ 2) * (∑ j, ψ j * f j) := by
+  unfold pureKernelOperator
+  calc
+    (∑ i, ψ i * (ψ i * (∑ j, ψ j * f j))) =
+        ∑ i, (ψ i ^ 2) * (∑ j, ψ j * f j) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          ring
+    _ = (∑ i, ψ i ^ 2) * (∑ j, ψ j * f j) := by
+          rw [Finset.sum_mul]
+
 /-- Every output of the finite pure-kernel operator lies in span{ψ}. -/
 theorem pureKernelOperator_range_in_span (ψ : Fin n → ℝ) :
     ∀ f, pureKernelOperator ψ f ∈
