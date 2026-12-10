@@ -249,8 +249,12 @@ theorem diagonalDensity_trace_difference_zero
     (ρ₁ ρ₂ : FiniteDiagonalDensity3) :
     (ρ₁.a - ρ₂.a) + (ρ₁.b - ρ₂.b) +
       (ρ₁.c - ρ₂.c) = 0 := by
-  rw [ρ₁.trace_one, ρ₂.trace_one]
-  ring
+  calc
+    (ρ₁.a - ρ₂.a) + (ρ₁.b - ρ₂.b) +
+        (ρ₁.c - ρ₂.c) =
+      (ρ₁.a + ρ₁.b + ρ₁.c) -
+        (ρ₂.a + ρ₂.b + ρ₂.c) := by ring
+    _ = 0 := by rw [ρ₁.trace_one, ρ₂.trace_one]; ring
 
 /--
 The diagonal restriction of the rank-one intensity detector generated
