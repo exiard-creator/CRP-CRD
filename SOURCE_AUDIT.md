@@ -334,12 +334,15 @@ from the first paper:
   analogue.
 - Theorem 22.7: the transverse density–phase shear contribution to
   current curl.
-- Propositions 22.9–22.11 and Theorem 22.13 with Propositions
-  22.14–22.16: tangency and degeneracy conditions, transverse
-  creation, regular defect-line motion, winding conservation, and
-  local creation/annihilation criteria. FiniteWinding.lean proves
-  only a finite phase-lift endpoint identity.
-- Proposition 22.15: the local radial bound and defect-line direction.
+- Propositions 22.9–22.11: nonzero-amplitude tangency and
+  degeneracy conditions, preserved one-coordinate classes, and
+  transverse-potential creation from a vanishing Hodge relation.
+- Theorem 22.13 and Propositions 22.14–22.16: regular nodal-line
+  direction, normal motion, winding conservation while the observation
+  loop stays nonzero, and the singularity/transversality condition for
+  local creation or annihilation. FiniteWinding.lean proves only a
+  finite phase-lift endpoint identity, not the continuous integer
+  degree and homotopy-invariance theorem.
 - Theorem 22.21 and Propositions 22.22–22.23: the covariant-gradient
   Hodge bridge, its reinsertion into the connection update, induced
   curvature source, and conditional holonomy signature.
