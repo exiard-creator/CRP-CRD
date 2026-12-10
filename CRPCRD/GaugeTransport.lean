@@ -144,6 +144,28 @@ theorem pathTransport_append
       simp [pathTransport, ih, mul_assoc]
 
 /--
+For an inverse-oriented pair of edges, traversing the single edge
+backwards gives the inverse transport element.
+-/
+theorem pathTransport_single_reverse
+    (g : V → V → G)
+    (hinv : ∀ i j, g j i = (g i j)⁻¹)
+    (start next : V) :
+    (pathTransport g next [start]).1 =
+      ((pathTransport g start [next]).1)⁻¹ := by
+  simp [pathTransport, hinv]
+
+/--
+The transport along an edge followed by its reverse is the identity.
+-/
+theorem pathTransport_edge_roundtrip
+    (g : V → V → G)
+    (hinv : ∀ i j, g j i = (g i j)⁻¹)
+    (start next : V) :
+    (pathTransport g start [next, start]).1 = 1 := by
+  simp [pathTransport, hinv]
+
+/--
 A path consisting of a single next vertex has transport equal to
 the corresponding edge element and ends at that vertex.
 -/
