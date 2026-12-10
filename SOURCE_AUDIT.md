@@ -133,8 +133,10 @@ in each argument. Lagrange's identity is formalized:
 |a × b|² = |a|²|b|² - (a · b)². The scalar triple product is proved
 cyclically invariant and sign-reversing under an argument swap. The
 general BAC-CAB identity (a × b) × c = b(a · c) - a(b · c) is also
-proved, together with its orthogonality corollary. These remain
-coordinate identities over ℝ³. This is the most complete
+proved, together with its orthogonality corollary. The squared norm
+is proved nonnegative, and Cauchy–Schwarz for the coordinate inner
+product is derived from Lagrange's identity. These remain coordinate
+identities over ℝ³. This is the most complete
 correspondence among the current geometric modules.
 
 ### Definition 20.1 / Proposition 20.2 — minimal primitive structures
@@ -283,8 +285,8 @@ arbitrary real linear detector theorem, and exact constant-detector
 criterion, have not yet been confirmed by a subsequent local build.
 The pure-kernel eigenvector and unit-residual orthogonality lemmas,
 and the new cross-product algebra, Lagrange identity, scalar
-triple-product identities, and BAC-CAB identity, are also pending
-local compilation.
+triple-product identities, BAC-CAB identity, and derived
+Cauchy–Schwarz inequality are also pending local compilation.
 
 The assistant environment does not have Lean or Lake installed, so it
 cannot independently report a compiler check. Warnings previously
