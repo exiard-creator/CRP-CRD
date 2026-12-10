@@ -83,7 +83,7 @@ by C, the connection coordinate obeys an explicit finite-time bound.
 -/
 theorem finiteConnectionTrajectory_bound
     (r λ a₀ C : ℝ) (j : ℕ → ℝ)
-    (hr : 0 ≤ r) (hC : 0 ≤ C)
+    (hr : 0 ≤ r)
     (hj : ∀ n, |j n| ≤ C) :
     ∀ n,
       |finiteConnectionTrajectory r λ a₀ j n| ≤
@@ -101,7 +101,7 @@ theorem finiteConnectionTrajectory_bound
               |λ * j n| := abs_add_le _ _
         _ = r * |finiteConnectionTrajectory r λ a₀ j n| +
               |λ| * |j n| := by
-                rw [abs_mul, abs_of_nonneg hr, abs_mul]
+                simp only [abs_mul, abs_of_nonneg hr]
         _ ≤ r *
               (r ^ n * |a₀| +
                 |λ| * C * finiteConnectionMemoryFactor r n) +
@@ -111,6 +111,7 @@ theorem finiteConnectionTrajectory_bound
                 · exact mul_le_mul_of_nonneg_left (hj n) (abs_nonneg λ)
         _ = r ^ (n + 1) * |a₀| +
               |λ| * C * (1 + r * finiteConnectionMemoryFactor r n) := by
+                rw [pow_succ]
                 ring
         _ = r ^ (n + 1) * |a₀| +
               |λ| * C * finiteConnectionMemoryFactor r (n + 1) := by
@@ -125,11 +126,14 @@ def finiteKernelConnectionStep
   (finiteUnitaryPhaseConjugation (θ * state.2) state.1,
     r * state.2 + λ * readout state.1)
 
-/-- Every finite feedback step returns an admissible density state. -/
+/-- Every finite feedback step preserves density positivity and trace one. -/
 theorem finiteKernelConnectionStep_preserves_density
     (θ r λ : ℝ) (readout : FiniteHermitianDensity2 → ℝ)
     (state : FiniteHermitianDensity2 × ℝ) :
-    (finiteKernelConnectionStep θ r λ readout state).1 =
-      finiteUnitaryPhaseConjugation (θ * state.2) state.1 := rfl
+    (finiteKernelConnectionStep θ r λ readout state).1.IsPositiveSemidefinite ∧
+      (finiteKernelConnectionStep θ r λ readout state).1.trace_one := by
+  constructor
+  · exact finiteHermitianDensity_isPositiveSemidefinite _
+  · exact (finiteKernelConnectionStep θ r λ readout state).1.trace_one
 
 end CRPCRD.Omnidirectional
