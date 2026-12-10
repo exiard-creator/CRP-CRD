@@ -25,7 +25,6 @@ def complementaryPair (a : ℝ) : Fin 2 → ℝ :=
 theorem complementaryPair_readout_zero (a : ℝ) :
     complementaryPairReadout (complementaryPair a) = 0 := by
   simp [complementaryPairReadout, complementaryPair]
-  ring
 
 /-- A complementary pair is nonzero whenever its component is nonzero. -/
 theorem complementaryPair_ne_zero {a : ℝ} (ha : a ≠ 0) :
@@ -49,7 +48,8 @@ theorem complementaryPairReadout_not_injective :
   have hzero :
       complementaryPairReadout (complementaryPair 1) =
         complementaryPairReadout (0 : Fin 2 → ℝ) := by
-    simp [complementaryPair_readout_zero, complementaryPairReadout]
+    rw [complementaryPair_readout_zero]
+    simp [complementaryPairReadout]
   have hpair : complementaryPair 1 = (0 : Fin 2 → ℝ) :=
     hinj hzero
   exact complementaryPair_ne_zero (by norm_num : (1 : ℝ) ≠ 0) hpair
