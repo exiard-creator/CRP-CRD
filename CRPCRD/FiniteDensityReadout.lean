@@ -128,4 +128,89 @@ theorem offDiagonal_family_noninjective
     simpa [densityStateOffDiagonal] using hb
   · rfl
 
+/-- The detector that reads the second diagonal entry. -/
+def secondCoordinateDetector (ρ : FiniteRealDensity2) : ℝ :=
+  ρ.matrix.c
+
+/-- The detector that reads the off-diagonal entry. -/
+def offDiagonalDetector (ρ : FiniteRealDensity2) : ℝ :=
+  ρ.matrix.b
+
+/--
+A diagonal family of density matrices. The parameter range ensures
+that both diagonal entries are nonnegative.
+-/
+def densityStateDiagonalShift (s : ℝ) (hs : |s| ≤ 1 / 2) :
+    FiniteRealDensity2 where
+  matrix := ⟨(1 / 2 : ℝ) + s, 0, (1 / 2 : ℝ) - s⟩
+  positive := by
+    intro x y
+    simp [RealSymmetricMatrix2.quadratic]
+    have hs' := abs_le.mp hs
+    rcases hs' with ⟨hslo, hshi⟩
+    have ha : 0 ≤ (1 / 2 : ℝ) + s := by linarith
+    have hc : 0 ≤ (1 / 2 : ℝ) - s := by linarith
+    exact add_nonneg (mul_nonneg ha (sq_nonneg x))
+      (mul_nonneg hc (sq_nonneg y))
+  trace_one := by
+    simp [RealSymmetricMatrix2.HasTraceOne]
+    ring
+
+/-- The second diagonal detector also ignores off-diagonal coherence. -/
+theorem offDiagonal_family_same_second_detector
+    (s t : ℝ) (hs : |s| ≤ 1 / 2) (ht : |t| ≤ 1 / 2) :
+    secondCoordinateDetector (densityStateOffDiagonal s hs) =
+      secondCoordinateDetector (densityStateOffDiagonal t ht) := by
+  rfl
+
+/-- Every nonzero off-diagonal coherence gives a counterexample for
+the second-diagonal detector as well. -/
+theorem secondCoordinateDetector_not_injective :
+    ¬ Function.Injective secondCoordinateDetector := by
+  intro hinj
+  have hEq :
+      secondCoordinateDetector
+        (densityStateOffDiagonal (1 / 4) (by norm_num)) =
+      secondCoordinateDetector
+        (densityStateOffDiagonal 0 (by norm_num)) := by
+    rfl
+  have hstates :=
+    hinj hEq
+  have hb := congrArg
+    (fun ρ : FiniteRealDensity2 => ρ.matrix.b) hstates
+  norm_num [densityStateOffDiagonal] at hb
+
+/-- A diagonal shift does not change the off-diagonal detector output. -/
+theorem diagonal_family_same_offDiagonal_detector
+    (s t : ℝ) (hs : |s| ≤ 1 / 2) (ht : |t| ≤ 1 / 2) :
+    offDiagonalDetector (densityStateDiagonalShift s hs) =
+      offDiagonalDetector (densityStateDiagonalShift t ht) := by
+  rfl
+
+/-- The off-diagonal detector is not injective on finite real density states. -/
+theorem offDiagonalDetector_not_injective :
+    ¬ Function.Injective offDiagonalDetector := by
+  intro hinj
+  have hEq :
+      offDiagonalDetector
+        (densityStateDiagonalShift (1 / 4) (by norm_num)) =
+      offDiagonalDetector
+        (densityStateDiagonalShift 0 (by norm_num)) := by
+    rfl
+  have hstates := hinj hEq
+  have ha := congrArg
+    (fun ρ : FiniteRealDensity2 => ρ.matrix.a) hstates
+  norm_num [densityStateDiagonalShift] at ha
+
+/-- The first diagonal detector ignores off-diagonal coherence, as
+already shown by the parameterized family. -/
+theorem firstCoordinateDetector_family_noninjective :
+    ∃ ρ₁ ρ₂ : FiniteRealDensity2,
+      ρ₁ ≠ ρ₂ ∧ firstCoordinateDetector ρ₁ =
+        firstCoordinateDetector ρ₂ :=
+  ⟨densityStateOffDiagonal (1 / 4) (by norm_num),
+    densityStateOffDiagonal 0 (by norm_num),
+    (offDiagonal_family_noninjective (by norm_num) (by norm_num)).1,
+    (offDiagonal_family_noninjective (by norm_num) (by norm_num)).2⟩
+
 end CRPCRD.Omnidirectional
