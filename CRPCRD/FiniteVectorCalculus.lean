@@ -8,9 +8,10 @@ Theorem 24.1 of "Complementary Relational Dynamics and
 Three-Dimensional Closure".
 
 For three commuting linear operators representing abstract
-differences, the divergence of the associated curl is identically zero. This captures the
-operator cancellation behind div(curl F) = 0; it does not define
-continuum derivatives or formalize the paper's physical current.
+differences, the curl of a gradient vanishes and the divergence of
+the associated curl is identically zero. This captures the operator
+cancellations behind curl(grad φ) = 0 and div(curl F) = 0; it does not
+define continuum derivatives or formalize the paper's physical current.
 -/
 
 namespace CRPCRD
