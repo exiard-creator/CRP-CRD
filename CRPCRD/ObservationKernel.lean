@@ -137,4 +137,34 @@ theorem sameFiber_separation_breaks_invariance
       (hInv tstar (σ₁ - σ₂) (LinearMap.mem_ker.mpr hzero))
   exact hvisible hhidden
 
+/--
+Two states have the same observation exactly when their difference
+belongs to the kernel of the observation map. Thus every nonempty
+observation fiber is a translate of the kernel.
+-/
+theorem sameObservation_iff_difference_mem_kernel
+    [Ring R] [AddCommGroup V] [AddCommGroup W]
+    (B : V →ₗ[R] W) (σ₁ σ₂ : V) :
+    B σ₁ = B σ₂ ↔ σ₁ - σ₂ ∈ LinearMap.ker B := by
+  constructor
+  · intro h
+    apply LinearMap.mem_ker.mpr
+    rw [map_sub, h, sub_self]
+  · intro h
+    have hzero : B (σ₁ - σ₂) = 0 :=
+      LinearMap.mem_ker.mp h
+    have hsub : B σ₁ - B σ₂ = 0 := by
+      simpa only [map_sub] using hzero
+    exact sub_eq_zero.mp hsub
+
+/--
+A state lies in the observation fiber of σ₀ exactly when its
+difference from σ₀ lies in the observation kernel.
+-/
+theorem observationFiber_eq_translate_kernel
+    [Ring R] [AddCommGroup V] [AddCommGroup W]
+    (B : V →ₗ[R] W) (σ σ₀ : V) :
+    B σ = B σ₀ ↔ σ - σ₀ ∈ LinearMap.ker B :=
+  sameObservation_iff_difference_mem_kernel B σ σ₀
+
 end CRPCRD
