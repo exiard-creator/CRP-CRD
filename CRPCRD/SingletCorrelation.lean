@@ -97,6 +97,34 @@ theorem computationalSinglet_inner_self :
     twoQubitInner computationalSinglet computationalSinglet = 2 := by
   simp [twoQubitInner, computationalSinglet]
 
+/-- Normalized expectation of a Pauli observable on the first qubit. -/
+def singletFirstPauliExpectation (a : Vec3) : ℝ :=
+  (twoQubitInner computationalSinglet
+    (pauliDirectionFirst a computationalSinglet)).re / 2
+
+/-- Normalized expectation of a Pauli observable on the second qubit. -/
+def singletSecondPauliExpectation (b : Vec3) : ℝ :=
+  (twoQubitInner computationalSinglet
+    (pauliDirectionSecond b computationalSinglet)).re / 2
+
+/-- Each one-qubit Pauli marginal of the singlet is zero. -/
+theorem singletFirstPauliExpectation_eq_zero (a : Vec3) :
+    singletFirstPauliExpectation a = 0 := by
+  simp [singletFirstPauliExpectation, twoQubitInner,
+    pauliDirectionFirst, computationalSinglet,
+    Complex.mul_re, Complex.mul_im, Complex.add_re,
+    Complex.sub_re, Complex.I_re, Complex.I_im]
+  ring
+
+/-- The second one-qubit Pauli marginal of the singlet is zero. -/
+theorem singletSecondPauliExpectation_eq_zero (b : Vec3) :
+    singletSecondPauliExpectation b = 0 := by
+  simp [singletSecondPauliExpectation, twoQubitInner,
+    pauliDirectionSecond, computationalSinglet,
+    Complex.mul_re, Complex.mul_im, Complex.add_re,
+    Complex.sub_re, Complex.I_re, Complex.I_im]
+  ring
+
 /-- Unnormalized complex singlet amplitude for the Pauli product. -/
 def singletPauliAmplitude (a b : Vec3) : ℂ :=
   twoQubitInner computationalSinglet
