@@ -48,7 +48,15 @@ theorem gaugeTransform_compose
     (h k : V → G) (g : V → V → G) (i j : V) :
     gaugeTransform k (gaugeTransform h g) i j =
       gaugeTransform (fun v => k v * h v) g i j := by
-  simp [gaugeTransform, mul_assoc]
+  simp [gaugeTransform, mul_assoc, mul_inv_rev]
+
+
+/-- The inverse vertex-wise frame change undoes a gauge transformation. -/
+theorem gaugeTransform_inverse
+    (h : V → G) (g : V → V → G) (i j : V) :
+    gaugeTransform (fun v => (h v)⁻¹)
+      (gaugeTransform h g) i j = g i j := by
+  simp [gaugeTransform, mul_assoc, mul_inv_rev]
 
 /--
 The holonomy around the three-edge loop i → j → k → i is conjugated
