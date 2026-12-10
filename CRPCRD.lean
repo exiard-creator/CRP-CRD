@@ -13,6 +13,7 @@ import CRPCRD.GaugeTransport
 import CRPCRD.TwoTurnReturn
 import CRPCRD.FiniteBlockMemory
 import CRPCRD.PhaseContrast
+import CRPCRD.FiniteDirichlet
 import CRPCRD.ComplementaryZeroReadout
 import CRPCRD.Cocycle
 import CRPCRD.ThirdDirection
