@@ -90,7 +90,7 @@ pair plane ℝ². It proves J² = −I, preservation of the positive
 quadratic norm, determinant one, and the identification with
 multiplication by i. It also proves that every 2×2 real
 skew-symmetric generator is a unique scalar multiple of this exchange
-and that the explicit trigonometric rotation flow preserves the norm.
+and that the explicit trigonometric rotation flow obeys the one-parameter composition law and preserves the norm.
 This is the coordinate-plane version of Proposition 7.2 and
 Theorem 7.3. It does not prove the corresponding classification on an
 arbitrary oriented two-dimensional inner-product space or the
