@@ -38,6 +38,21 @@ def halfAngleLift (J : SpinorComplexStructure) (θ : ℝ)
   (Real.cos (θ / 2)) • ψ +
     (Real.sin (θ / 2)) • J.exchange ψ
 
+/--
+The half-angle actions compose according to addition of physical
+frame angles. The complex-structure identity J² = -I is essential
+for this one-parameter action law.
+-/
+theorem halfAngleLift_add (J : SpinorComplexStructure)
+    (θ φ : ℝ) (ψ : Spinor2) :
+    halfAngleLift J θ (halfAngleLift J φ ψ) =
+      halfAngleLift J (θ + φ) ψ := by
+  have hangle : (θ + φ) / 2 = θ / 2 + φ / 2 := by ring
+  rw [hangle, Real.cos_add, Real.sin_add]
+  simp only [halfAngleLift, map_add, map_smul, smul_add,
+    add_smul, smul_smul, J.square_neg]
+  module
+
 /-- At zero physical angle, the half-angle action is the identity. -/
 theorem halfAngleLift_zero (J : SpinorComplexStructure)
     (ψ : Spinor2) :
