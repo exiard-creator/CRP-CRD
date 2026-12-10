@@ -291,6 +291,11 @@ between this Hermitian encoding and the three-coordinate unit ball
 and proves both roundtrip identities. It also transfers the
 complex rank-one detector non-injectivity theorem, without a
 normalization restriction, to this Hermitian density-state encoding.
+More generally, an arbitrary Hermitian 2×2 observable is encoded by
+four real coefficients; its expectation is affine-linear in Bloch
+coordinates, and non-injectivity is proved for every such observable.
+Thus the finite two-dimensional result is not restricted to
+rank-one observables.
 This is a finite two-dimensional complex-state formalization, not
 the arbitrary-dimensional complex Hilbert-space theorem in
 Proposition 5.1, which remains unformalized. Global closure (Proposition
@@ -310,8 +315,9 @@ arbitrary real linear detector theorem, and exact constant-detector
 criterion, the bounded Bloch-ball detector result, its constant-detector
 criterion, the normalized complex rank-one Bloch detector identities, the
 unit-sphere coefficient identity, the Hermitian quadratic-form positivity proof, Bloch conversions
-and roundtrips, and the transferred Hermitian detector theorem have
-not yet been confirmed by a subsequent local build.
+and roundtrips, the transferred Hermitian rank-one detector theorem, and the
+arbitrary Hermitian-observable theorem have not yet been confirmed
+by a subsequent local build.
 The pure-kernel eigenvector and unit-residual orthogonality lemmas,
 and the new cross-product algebra, Lagrange identity, scalar
 triple-product identities, BAC-CAB identity, derived Cauchy–Schwarz inequality, and its exact
