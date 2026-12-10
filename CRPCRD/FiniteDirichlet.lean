@@ -76,6 +76,7 @@ theorem finiteDirectionalDirichletForm_eq_zero_iff_constant_of_positive_weights
       ∀ i j, f i = f j := by
   constructor
   · intro h i j
+    unfold finiteDirectionalDirichletForm at h
     have houter :
         ∀ i, (∑ j, w i j * (f i - f j) ^ 2) = 0 := by
       have hzero := (Finset.sum_eq_zero_iff_of_nonneg
