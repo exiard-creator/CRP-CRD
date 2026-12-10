@@ -74,4 +74,46 @@ theorem gaugeTransform_triangle_holonomy_conjugate
         q * (g k i * (g j k * g i j)) * q⁻¹ :=
   ⟨h i, gaugeTransform_triangle_holonomy h g i j k⟩
 
+
+/--
+Transport along a finite vertex path. The first component is the
+composed group element, and the second component is the endpoint.
+The path is given by the successive vertices after the starting point.
+-/
+def pathTransport (g : V → V → G) (start : V) :
+    List V → G × V
+  | [] => (1, start)
+  | next :: rest =>
+      let tail := pathTransport g next rest
+      (tail.1 * g start next, tail.2)
+
+/--
+Along any finite path, a vertex-wise gauge transformation conjugates
+the path transport by the frame changes at the endpoint and startpoint.
+-/
+theorem pathTransport_gauge
+    (h : V → G) (g : V → V → G) (start : V)
+    (vertices : List V) :
+    pathTransport (gaugeTransform h g) start vertices =
+      let p := pathTransport g start vertices
+      (h p.2 * p.1 * (h start)⁻¹, p.2) := by
+  induction vertices generalizing start with
+  | nil =>
+      simp [pathTransport]
+  | cons next rest ih =>
+      simp [pathTransport, ih, gaugeTransform, mul_assoc]
+
+/--
+For a closed finite path, the transformed holonomy is conjugate to
+the original holonomy at the base vertex.
+-/
+theorem pathTransport_closed_conjugate
+    (h : V → G) (g : V → V → G) (start : V)
+    (vertices : List V)
+    (hclosed : (pathTransport g start vertices).2 = start) :
+    (pathTransport (gaugeTransform h g) start vertices).1 =
+      h start * (pathTransport g start vertices).1 * (h start)⁻¹ := by
+  rw [pathTransport_gauge]
+  simp [hclosed]
+
 end CRPCRD.Omnidirectional
