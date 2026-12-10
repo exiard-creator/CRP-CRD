@@ -245,7 +245,10 @@ two-dimensional Cauchy–Schwarz estimate. For any coefficients
 (α,β,γ), the detector αa+βb+γc is therefore non-injective: if its
 restriction to the trace-one plane is constant, any nonzero
 admissible perturbation is invisible; otherwise a nonzero perturbation
-orthogonal to its coefficient direction is invisible. In addition,
+orthogonal to its coefficient direction is invisible. The exact
+constant-detector condition is also characterized: the detector is
+constant on all trace-one states if and only if its two diagonal
+coefficients agree and its off-diagonal coefficient is zero. In addition,
 for every normalized real vector (u,v), it constructs two distinct
 positive trace-one real symmetric matrices whose expectation against
 the rank-one detector (u,v)ρ(u,v)ᵀ is exactly 1/2 for both states.
@@ -264,9 +267,9 @@ equivalence, contrapositive, fiber-separation and exact
 fiber-characterization results; rank-one operator composition and
 normalized-idempotence results; complementary-readout kernel and
 fiber characterizations; cocycle nonzero-hypothesis counterexample;
-and finite density-matrix results, including the disk perturbation
-and arbitrary real linear detector theorem, have not yet been
-confirmed by a subsequent local build.
+and finite density-matrix results, including the disk perturbation,
+arbitrary real linear detector theorem, and exact constant-detector
+criterion, have not yet been confirmed by a subsequent local build.
 
 The assistant environment does not have Lean or Lake installed, so it
 cannot independently report a compiler check. Warnings previously
