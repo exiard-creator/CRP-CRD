@@ -227,6 +227,32 @@ theorem diagonalDensityDetector_constant_iff
 
 
 /--
+Two diagonal states have the same scalar detector output exactly when
+their population difference is orthogonal to the detector coefficient
+triple. This gives an explicit description of every observation fiber.
+-/
+theorem diagonalDensityDetector_eq_iff
+    (α β γ : ℝ) (ρ₁ ρ₂ : FiniteDiagonalDensity3) :
+    diagonalDensityDetector α β γ ρ₁ =
+      diagonalDensityDetector α β γ ρ₂ ↔
+      α * (ρ₁.a - ρ₂.a) +
+        β * (ρ₁.b - ρ₂.b) +
+        γ * (ρ₁.c - ρ₂.c) = 0 := by
+  unfold diagonalDensityDetector
+  constructor <;> intro h <;> linarith
+
+/--
+The population difference of any two trace-one diagonal states has
+zero total mass, independently of whether their detector outputs agree.
+-/
+theorem diagonalDensity_trace_difference_zero
+    (ρ₁ ρ₂ : FiniteDiagonalDensity3) :
+    (ρ₁.a - ρ₂.a) + (ρ₁.b - ρ₂.b) +
+      (ρ₁.c - ρ₂.c) = 0 := by
+  rw [ρ₁.trace_one, ρ₂.trace_one]
+  ring
+
+/--
 The diagonal restriction of the rank-one intensity detector generated
 by a complex three-component vector. Only the diagonal populations of
 the density state are observed.
