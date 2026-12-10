@@ -464,6 +464,16 @@ prediction; the maximum of their two target errors is at least half
 the distance between their true targets.
 
 
+### Theorem 24.1 — finite discrete continuity identity
+
+FiniteContinuity.lean defines divergence on a finite directed graph.
+For antisymmetric edge currents it proves exact cancellation of the
+total divergence, then defines the density derivative as its negative
+and proves total-density conservation. This is a finite discrete
+continuity identity only; the continuum differential equation and
+the transverse current-curl decomposition in Theorem 24.1 remain
+unformalized.
+
 ### Proposition 9.3 — finite weighted-graph Dirichlet form
 
 FiniteDirichlet.lean defines a weighted finite directional energy as a
