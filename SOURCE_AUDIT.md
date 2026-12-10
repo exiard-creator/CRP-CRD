@@ -281,14 +281,15 @@ non-injectivity without requiring the detector vector to be
 normalized. For normalized detector vectors, it also proves that the
 three real Bloch coefficients have unit squared norm. A finite Hermitian 2×2 density-state encoding
 is now defined by its two real diagonal entries and the real and
-imaginary parts of the upper off-diagonal entry. Positivity is encoded
-by the standard 2×2 determinant condition re²+im² ≤ a*d; trace one
-then forces both diagonal entries to be nonnegative. The associated
-complex-vector quadratic form is explicitly defined and proved
-nonnegative for every vector, establishing positive semidefiniteness
-of the encoded Hermitian matrix. The module constructs conversions
-between this Hermitian encoding and the three-coordinate unit ball
-and proves both roundtrip identities. It also transfers the
+imaginary parts of the upper off-diagonal entry. Positivity is characterized exactly by the 2×2 Hermitian
+criterion: at trace one, quadratic-form positive semidefiniteness is
+equivalent to re²+im² ≤ a*d. The forward direction is proved by
+testing the quadratic form (including the zero-diagonal boundary
+case); the reverse direction is proved by completing squares. Trace
+one and determinant positivity also force both diagonal entries to
+be nonnegative. The module constructs conversions between this
+Hermitian encoding and the three-coordinate unit ball and proves
+both roundtrip identities. It also transfers the
 complex rank-one detector non-injectivity theorem, without a
 normalization restriction, to this Hermitian density-state encoding.
 More generally, an arbitrary Hermitian 2×2 observable is encoded by
