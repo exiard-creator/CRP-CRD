@@ -237,29 +237,35 @@ distinguish states whose off-diagonal coherence changes, and that the
 off-diagonal detector cannot distinguish diagonal states whose
 diagonal populations change while preserving trace one. Thus each of
 the three independent matrix-entry readouts is individually
-non-injective on this finite real density-state space. The module now goes beyond the three coordinate-entry detectors:
+non-injective on this finite real density-state space. The module also treats arbitrary linear combinations of the three
+matrix entries on the trace-one state space. It constructs a
+sufficiently small trace-preserving perturbation in the disk
+s²+t² ≤ 1/4 and proves its positive semidefiniteness by a
+two-dimensional Cauchy–Schwarz estimate. For any coefficients
+(α,β,γ), the detector αa+βb+γc is therefore non-injective: if its
+restriction to the trace-one plane is constant, any nonzero
+admissible perturbation is invisible; otherwise a nonzero perturbation
+orthogonal to its coefficient direction is invisible. In addition,
 for every normalized real vector (u,v), it constructs two distinct
 positive trace-one real symmetric matrices whose expectation against
 the rank-one detector (u,v)ρ(u,v)ᵀ is exactly 1/2 for both states.
-The construction uses opposite off-diagonal coherence in the
-detector-adapted basis, with positivity established by explicit
-squares. This proves non-injectivity for every normalized real
-rank-one detector in the two-dimensional real model. It still does
-not establish the full complex Hilbert-space or arbitrary-dimensional
-theorem as stated in Proposition 5.1. Global closure (Proposition
+This proves non-injectivity for every real linear entry detector and
+every normalized real rank-one detector in the two-dimensional real
+model. It still does not establish the full complex Hilbert-space or
+arbitrary-dimensional theorem as stated in Proposition 5.1. Global closure (Proposition
 12.2) also remains unformalized.
 
 ## Verification
 
 The user previously reported a successful full `lake build` with the
 repository's pinned Lean 4.19.0 and Mathlib v4.19.0 toolchain. That
-successful build predates several subsequent additions. The later
-observation-kernel equivalence, contrapositive, fiber-separation and
-exact fiber-characterization results; rank-one operator composition
-and normalized-idempotence results; complementary-readout kernel and
+successful build predates subsequent additions. The observation-kernel
+equivalence, contrapositive, fiber-separation and exact
+fiber-characterization results; rank-one operator composition and
+normalized-idempotence results; complementary-readout kernel and
 fiber characterizations; cocycle nonzero-hypothesis counterexample;
-and finite density-matrix readout results, including the arbitrary
-normalized real rank-one detector construction, have not yet been
+and finite density-matrix results, including the disk perturbation
+and arbitrary real linear detector theorem, have not yet been
 confirmed by a subsequent local build.
 
 The assistant environment does not have Lean or Lake installed, so it
