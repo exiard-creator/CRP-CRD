@@ -567,9 +567,9 @@ in progress:
   relative-loop transport from two paths with the same endpoints,
   and identity transport for a path followed by its reverse.
 
-The assistant environment does not have Lean or Lake installed, so it
-cannot independently report a compiler check. Warnings previously
-reported in AbstractIndependence.lean concerned unreachable tactics and
+No full `lake build` has been run on the current repository
+state after the additions listed above. Warnings previously reported
+in AbstractIndependence.lean concerned unreachable tactics and
 redundant `ring` calls; they did not prevent the earlier full build
 from succeeding. No claim is made that the full source papers, their
 continuum results, or their global geometric conclusions have been
