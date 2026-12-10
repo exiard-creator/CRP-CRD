@@ -392,7 +392,7 @@ results have not yet been confirmed by a subsequent local build:
 - Three-level diagonal density-simplex perturbation, non-injectivity,
   constant-detector characterization, and complex rank-one specialization.
 - Group-valued gauge cocycle preservation, gauge composition, and
-  finite-path endpoint covariance, closed-loop holonomy conjugacy, path concatenation laws, conjugacy-invariant observables, exact abelian-group holonomy invariance, inverse-edge preservation, and one-edge loop conjugation. reverse-edge transport inversion and identity transport for an edge immediately followed by its reverse.
+  finite-path endpoint covariance, closed-loop holonomy conjugacy, path concatenation laws, conjugacy-invariant observables, exact abelian-group holonomy invariance, inverse-edge preservation, one-edge loop conjugation, reverse-edge transport inversion, and edge-roundtrip identity transport. reverse-edge transport inversion and identity transport for an edge immediately followed by its reverse.
 
 The assistant environment does not have Lean or Lake installed, so it
 cannot independently report a compiler check. Warnings previously
