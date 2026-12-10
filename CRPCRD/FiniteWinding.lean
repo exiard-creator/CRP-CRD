@@ -50,4 +50,22 @@ theorem finitePhaseIncrementSum_invariant_of_periodic_perturbation
     _ = finitePhaseIncrementSum θ n := by
           rw [finitePhaseIncrementSum_eq_endpoint_difference]
 
+/-- A finite lifted phase path has winding label m when its total
+increment is exactly 2πm. -/
+def HasFinitePhaseWinding
+    (θ : ℕ → ℝ) (n : ℕ) (m : ℤ) : Prop :=
+  finitePhaseIncrementSum θ n = 2 * Real.pi * (m : ℝ)
+
+/-- Endpoint-preserving perturbations preserve the finite winding label. -/
+theorem finitePhaseWinding_preserved
+    (θ δ : ℕ → ℝ) (n : ℕ) (m : ℤ)
+    (hperiodic : δ n = δ 0)
+    (hwinding : HasFinitePhaseWinding θ n m) :
+    HasFinitePhaseWinding (fun i => θ i + δ i) n m := by
+  unfold HasFinitePhaseWinding at *
+  rw [finitePhaseIncrementSum_invariant_of_periodic_perturbation
+    θ δ n hperiodic]
+  exact hwinding
+
+
 end CRPCRD
