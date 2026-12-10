@@ -124,4 +124,37 @@ theorem pathTransport_closed_conjugate
   rw [pathTransport_gauge]
   simp [hclosed]
 
+
+/--
+Transport along concatenated finite paths is the product of the
+transport on the second segment and that on the first segment.
+The endpoint of the first segment is used as the start of the second.
+-/
+theorem pathTransport_append
+    (g : V → V → G) (start : V)
+    (first second : List V) :
+    pathTransport g start (first ++ second) =
+      let p := pathTransport g start first
+      let q := pathTransport g p.2 second
+      (q.1 * p.1, q.2) := by
+  induction first generalizing start with
+  | nil =>
+      simp [pathTransport]
+  | cons next rest ih =>
+      simp [pathTransport, ih, mul_assoc]
+
+/--
+A path consisting of a single next vertex has transport equal to
+the corresponding edge element and ends at that vertex.
+-/
+theorem pathTransport_single
+    (g : V → V → G) (start next : V) :
+    pathTransport g start [next] = (g start next, next) := by
+  simp [pathTransport]
+
+/-- The empty path has identity transport and returns to its start. -/
+theorem pathTransport_empty
+    (g : V → V → G) (start : V) :
+    pathTransport g start [] = (1, start) := rfl
+
 end CRPCRD.Omnidirectional
