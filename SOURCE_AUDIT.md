@@ -197,9 +197,11 @@ pairing and that the defined finite operator has range in span{Ψ}.
 It now proves that the finite real square-form expression equals the
 explicit double sum built from the separately defined kernel. This
 establishes the finite real factorized-kernel identity and its
-nonnegativity without assuming the conclusion. It does not resolve
-the complex-convention issue, and it does not formalize the continuum
-integral-operator theorem. The double-sum identity and operator-pairing positivity theorem were
+nonnegativity without assuming the conclusion. The complex
+convention check identifies the mathematical inconsistency but cannot
+determine which corrected convention the paper intended; the
+continuum complex-valued integral-operator theorem remains
+unformalized. The double-sum identity and operator-pairing positivity theorem were
 part of the repository state for which the user subsequently reported
 a successful full build.
 A further kernel-characterization theorem has been added: for nonzero
