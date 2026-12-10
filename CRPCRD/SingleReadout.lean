@@ -21,7 +21,7 @@ def singleScalarReadout (m x : Fin 3 → ℝ) : ℝ :=
   m 0 * x 0 + m 1 * x 1 + m 2 * x 2
 
 /-- An explicit nonzero vector in the kernel of a scalar readout. -/
-def singleScalarReadoutKernelWitness (m : Fin 3 → ℝ) : Fin 3 → ℝ :=
+noncomputable def singleScalarReadoutKernelWitness (m : Fin 3 → ℝ) : Fin 3 → ℝ :=
   if h : m 0 = 0 ∧ m 1 = 0 then
     fun i => if i = 0 then 1 else 0
   else
@@ -39,7 +39,7 @@ theorem singleScalarReadoutKernelWitness_ne_zero (m : Fin 3 → ℝ) :
     have h1 := congrFun hx 1
     simp [singleScalarReadoutKernelWitness, h] at h0 h1
     apply h
-    exact ⟨neg_eq_zero.mp h0, h1⟩
+    exact h ⟨h1, h0⟩
 
 /-- Every scalar linear readout on this three-coordinate space has a
 nonzero kernel vector. -/
@@ -49,8 +49,12 @@ theorem singleScalarReadoutKernel_nontrivial (m : Fin 3 → ℝ) :
     singleScalarReadoutKernelWitness_ne_zero m, ?_⟩
   by_cases h : m 0 = 0 ∧ m 1 = 0
   · simp [singleScalarReadout, singleScalarReadoutKernelWitness, h]
-  · simp [singleScalarReadout, singleScalarReadoutKernelWitness, h]
-    <;> ring
+  · have hformula :
+        singleScalarReadout m
+          (fun i => if i = 0 then -m 1 else if i = 1 then m 0 else 0) = 0 := by
+      simp [singleScalarReadout]
+      ring
+    simpa [singleScalarReadoutKernelWitness, h] using hformula
 
 /-- Consequently, a single scalar linear readout is not injective. -/
 theorem singleScalarReadout_not_injective (m : Fin 3 → ℝ) :
