@@ -12,6 +12,7 @@ import CRPCRD.ObservationKernel
 import CRPCRD.Minimality
 import CRPCRD.FiniteContinuity
 import CRPCRD.SingletUniqueness
+import CRPCRD.SingletCorrelation
 import CRPCRD.BellCHSH
 import CRPCRD.FinitePureKernel
 import CRPCRD.Cocycle
