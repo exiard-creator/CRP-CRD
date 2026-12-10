@@ -226,18 +226,17 @@ cross-product generation. The continuum continuity equation, physical current-cu
 topological nodal winding conservation, and the complete conditional
 implication from all eight assumptions to all nine conclusions are
 not formalized. FiniteContinuity.lean, FiniteVectorCalculus.lean, and
-FiniteWinding.lean provide only the discrete analogues described below. The repository does not prove
-Theorem 24.1 as a whole.
+FiniteWinding.lean provide only the discrete analogues described
+below. The repository does not prove Theorem 24.1 as a whole.
 
 ### Theorem 24.1 — finite discrete continuity identity
 
 FiniteContinuity.lean defines divergence on a finite directed graph.
 For antisymmetric edge currents it proves exact cancellation of the
 total divergence, then defines the density derivative as its negative
-and proves total-density conservation. This is a finite discrete
-continuity identity only; the continuum differential equation and
-the transverse current-curl decomposition in Theorem 24.1 remain
-unformalized.
+and proves total-density conservation. This is a finite discrete continuity identity only; the continuum
+differential equation and the physical transverse current-curl
+decomposition in Theorem 24.1 remain unformalized.
 
 
 ### Theorem 24.1 — finite phase-increment conservation
@@ -254,11 +253,11 @@ nodal winding conservation theorem remain unformalized.
 
 FiniteVectorCalculus.lean defines curl and divergence from three
 pairwise-commuting linear operators representing abstract discrete
-differences and proves both that the curl of a gradient vanishes and that
-the divergence of the curl vanishes identically. This is the discrete
-operator-cancellation identity only; the continuum differential
-operators and the paper's physical current construction remain
-unformalized.
+differences and proves both that the curl of a gradient vanishes and
+that the divergence of the curl vanishes identically. This is the
+discrete operator-cancellation identity only; the continuum
+differential operators and the paper's physical current construction
+remain unformalized.
 
 ## Omnidirectional Complementary Relational Dynamics paper
 
