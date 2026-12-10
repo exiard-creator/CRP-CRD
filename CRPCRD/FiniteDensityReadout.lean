@@ -901,23 +901,21 @@ theorem hermitianLinearDetector_not_injective
   have hlin : Function.Injective
       (blochBallLinearDetector β γ ((α - δ) / 2)) := by
     intro ρ₁ ρ₂ hread
-    apply hinj
-    calc
-      hermitianLinearDetector α β γ δ
-          (blochBallToHermitianDensity ρ₁) =
-          (α + δ) / 2 +
-            blochBallLinearDetector β γ ((α - δ) / 2) ρ₁ :=
-        hermitianLinearDetector_eq_bloch α β γ δ ρ₁
-      _ = (α + δ) / 2 +
-            blochBallLinearDetector β γ ((α - δ) / 2) ρ₂ := by
-        rw [hread]
-      _ = hermitianLinearDetector α β γ δ
-          (blochBallToHermitianDensity ρ₂) :=
-        (hermitianLinearDetector_eq_bloch α β γ δ ρ₂).symm
     have hmatrix :
         blochBallToHermitianDensity ρ₁ =
-          blochBallToHermitianDensity ρ₂ := by
-      exact hinj this
+          blochBallToHermitianDensity ρ₂ := hinj (by
+      calc
+        hermitianLinearDetector α β γ δ
+            (blochBallToHermitianDensity ρ₁) =
+            (α + δ) / 2 +
+              blochBallLinearDetector β γ ((α - δ) / 2) ρ₁ :=
+          hermitianLinearDetector_eq_bloch α β γ δ ρ₁
+        _ = (α + δ) / 2 +
+              blochBallLinearDetector β γ ((α - δ) / 2) ρ₂ := by
+          rw [hread]
+        _ = hermitianLinearDetector α β γ δ
+            (blochBallToHermitianDensity ρ₂) :=
+          (hermitianLinearDetector_eq_bloch α β γ δ ρ₂).symm)
     have hstate := congrArg hermitianDensityToBlochBall hmatrix
     simpa [blochBall_hermitian_roundtrip] using hstate
   exact blochBallLinearDetector_not_injective β γ ((α - δ) / 2) hlin
