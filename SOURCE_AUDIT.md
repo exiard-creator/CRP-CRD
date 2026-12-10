@@ -197,7 +197,7 @@ pair balance, complex structure, gauge covariance, continuity,
 three-dimensional closure, and nodal winding. The current repository
 does not formalize this theorem as a whole.
 
-## Omnidirectional Relational Dynamics paper
+## Omnidirectional Complementary Relational Dynamics paper
 
 ### Sections 3.1–3.4 — finite spinor two-turn return
 
