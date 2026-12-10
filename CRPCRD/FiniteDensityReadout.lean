@@ -279,7 +279,13 @@ theorem densityStateForVectorPlus_ne_minus
   have hb := congrArg
     (fun ρ : FiniteRealDensity2 => ρ.matrix.b) h
   simp [densityStateForVectorPlus, densityStateForVectorMinus] at ha hb
-  nlinarith [hunit]
+  have huv : u * v = 0 := by nlinarith [ha]
+  have huv2 : u ^ 2 = v ^ 2 := by nlinarith [hb]
+  rcases mul_eq_zero.mp huv with hu | hv
+  · rw [hu] at huv2 hunit
+    nlinarith
+  · rw [hv] at huv2 hunit
+    nlinarith
 
 /--
 No normalized real rank-one detector is injective on the finite
