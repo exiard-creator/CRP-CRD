@@ -759,9 +759,8 @@ theorem finiteHermitianDensity_quadratic_nonneg
       nlinarith [sq_nonneg ρ.re]
     have hd : ρ.d = 1 := by
       linarith [ρ.trace_one]
-    rw [ha0, hre, him, hd]
-    simp [FiniteHermitianDensity2.quadratic]
-    positivity
+    simp [FiniteHermitianDensity2.quadratic, ha0, hre, him, hd] <;>
+      positivity
 
 
 /-- Quadratic-form definition of positive semidefiniteness for this Hermitian model. -/
