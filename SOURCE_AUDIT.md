@@ -272,9 +272,11 @@ This proves non-injectivity for every real linear entry detector and
 every normalized real rank-one detector in the two-dimensional real
 model. A separate `FiniteBlochBallState` model now represents a
 three-coordinate unit ball and proves that every real linear scalar
-detector on that ball is non-injective. This is an abstract bounded
-three-coordinate state model only: it is not yet connected by a
-formal matrix equivalence to 2×2 complex Hermitian density operators.
+detector on that ball is non-injective. It also characterizes the
+constant detectors exactly: all three coefficients must vanish.
+This is an abstract bounded three-coordinate state model only: it is
+not yet connected by a formal matrix equivalence to 2×2 complex
+Hermitian density operators.
 The full complex Hilbert-space or arbitrary-dimensional theorem as
 stated in Proposition 5.1 remains unformalized. Global closure (Proposition
 12.2) also remains unformalized.
@@ -290,8 +292,8 @@ normalized-idempotence results; complementary-readout kernel and
 fiber characterizations; cocycle nonzero-hypothesis counterexample;
 and finite density-matrix results, including the disk perturbation,
 arbitrary real linear detector theorem, and exact constant-detector
-criterion, and the bounded Bloch-ball detector result, have not yet
-been confirmed by a subsequent local build.
+criterion, the bounded Bloch-ball detector result, and its constant-detector
+criterion, have not yet been confirmed by a subsequent local build.
 The pure-kernel eigenvector and unit-residual orthogonality lemmas,
 and the new cross-product algebra, Lagrange identity, scalar
 triple-product identities, BAC-CAB identity, derived Cauchy–Schwarz inequality, and its exact
