@@ -253,8 +253,9 @@ nodal winding conservation theorem remain unformalized.
 ### Theorem 24.1 — finite discrete divergence-of-curl identity
 
 FiniteVectorCalculus.lean defines curl and divergence from three
-pairwise-commuting linear difference operators and proves that the
-divergence of the curl vanishes identically. This is the discrete
+pairwise-commuting linear operators representing abstract discrete
+differences and proves that the divergence of the curl vanishes
+identically. This is the discrete
 operator-cancellation identity only; the continuum differential
 operators and the paper's physical current construction remain
 unformalized.
