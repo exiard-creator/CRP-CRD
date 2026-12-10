@@ -11,6 +11,7 @@ import CRPCRD.FiniteDensityReadout
 import CRPCRD.FiniteDiagonalDensity
 import CRPCRD.GaugeTransport
 import CRPCRD.TwoTurnReturn
+import CRPCRD.FiniteBlockMemory
 import CRPCRD.ComplementaryZeroReadout
 import CRPCRD.Cocycle
 import CRPCRD.ThirdDirection
