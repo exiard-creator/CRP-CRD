@@ -334,6 +334,7 @@ repository's pinned Lean 4.19.0 and Mathlib v4.19.0 toolchain. That
 successful build predates subsequent additions. The following newer
 results have not yet been confirmed by a subsequent local build:
 
+- Real and division-ring rank-nullity theorems for scalar readouts.
 - Observation-kernel equivalence, contrapositive, fiber separation,
   and exact fiber characterization.
 - Rank-one operator composition, normalized idempotence, eigenvector
@@ -342,6 +343,8 @@ results have not yet been confirmed by a subsequent local build:
 - Complementary-readout kernel and fiber characterizations.
 - Cocycle counterexample showing the necessity of a nonzero local
   representative.
+- Complex pure-kernel global-phase behavior and the finite
+  unconjugated-versus-conjugated positivity contrast.
 - Finite real density-state disk perturbation and arbitrary real
   linear detector results.
 - Bloch-ball detector results, including the complex rank-one
