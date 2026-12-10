@@ -35,7 +35,7 @@ These results use the standard coordinate model over `ℝ³`. They do not establ
 ### Finite kernels and cocycles
 
 - `CRPCRD/FinitePureKernel.lean` — Finite real specialization of the factorized pure kernel related to Proposition 4.2. It proves symmetry, equality of the factorized quadratic form with its explicit double sum, nonnegativity, the operator-pairing identity, range inclusion in `span{ψ}`, and (for nonzero `ψ`) an exact characterization of the operator kernel by the vanishing scalar pairing. It also gives an explicit scalar-times-state factorization, a formula for pairing the output with its defining state, the mixed-pairing symmetry identity (finite real self-adjointness) and that zero input maps to zero. These additions are awaiting the next local build.
-- `CRPCRD/Cocycle.lean` — A scalar consequence related to Proposition 4.4: three representative equations and a nonzero local value imply the product identity for transition scalars. It does not formalize line bundles, open covers, or global gluing.
+- `CRPCRD/Cocycle.lean` — The triple-overlap scalar cocycle identity related to Proposition 4.4, plus propagation of nonzero local representatives and transition factors from one nonzero representative. It does not formalize line bundles, open covers, continuity, or global gluing.
 
 ## Source convention and scope limitations
 
