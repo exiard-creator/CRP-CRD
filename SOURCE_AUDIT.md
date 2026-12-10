@@ -522,6 +522,26 @@ current formalization:
 - Proposition 14.2: the physical loop model's radial and short-time
   asymptotics. PhaseContrast.lean formalizes only the exact four-cell
   cancellation identity.
+- Sections 3.2–3.5: TwoTurnReturn.lean formalizes finite SU(2)
+  matrix and spinor sign-return identities. The associated spinor
+  bundle over a general SO(3) frame bundle, its global lift, and the
+  coherent-reference measurement of the relative sign remain.
+- Sections 4 and 7: FiniteGramKernel.lean and FinitePureKernel.lean
+  cover finite real Gram positivity and finite pure kernels. Continuous
+  positive-kernel sampling, continuous-path interference, and
+  positivity preservation for coherently reference-routed transported
+  kernels in curved connections remain unformalized.
+- Sections 6.1–6.2: calibrated multiview ray relations, visibility
+  probabilities, occlusion-weighted transverse precision, uniqueness
+  of the promoted scene estimate, and its error/covariance bounds are
+  not formalized.
+- Proposition 11.2: pullback of angular connections and curvature,
+  covariance under pullback gauge changes, and equality of angular
+  and spatial loop holonomies are not formalized.
+- Section 14: the listed stereoscopic, coherence-network, holonomy,
+  feedback, two-turn, and factorial-phase tests are operational
+  protocols rather than formalized mathematical theorems.
+
 
 
 ### Section 8.3 — finite group-valued gauge transport
