@@ -616,15 +616,14 @@ For a normalized complex detector vector, its Bloch-coordinate
 intensity is one-half plus a real linear functional of the Bloch vector.
 -/
 theorem complexRankOneBlochDetector_eq_const_add_linear
-    (p q r s : ℝ)
-    (hunit : p ^ 2 + q ^ 2 + r ^ 2 + s ^ 2 = 1)
-    (ρ : FiniteBlochBallState) :
+    (p q r s : ℝ) (ρ : FiniteBlochBallState) :
     complexRankOneBlochDetector p q r s ρ =
-      1 / 2 + blochBallLinearDetector
-        (p * r + q * s) (p * s - q * r)
-        ((p ^ 2 + q ^ 2 - r ^ 2 - s ^ 2) / 2) ρ := by
+      ((p ^ 2 + q ^ 2 + r ^ 2 + s ^ 2) / 2) +
+        blochBallLinearDetector
+          (p * r + q * s) (p * s - q * r)
+          ((p ^ 2 + q ^ 2 - r ^ 2 - s ^ 2) / 2) ρ := by
   simp [complexRankOneBlochDetector, blochBallLinearDetector]
-  nlinarith [hunit]
+  ring
 
 /--
 Every normalized complex rank-one intensity detector, expressed in
@@ -633,8 +632,7 @@ This remains a Bloch-coordinate statement; the state-to-Hermitian-
 matrix equivalence is not formalized in this module.
 -/
 theorem complexRankOneBlochDetector_not_injective
-    (p q r s : ℝ)
-    (hunit : p ^ 2 + q ^ 2 + r ^ 2 + s ^ 2 = 1) :
+    (p q r s : ℝ) :
     ¬ Function.Injective (complexRankOneBlochDetector p q r s) := by
   intro hinj
   let α : ℝ := p * r + q * s
@@ -850,8 +848,7 @@ rank-one intensity detector is non-injective on the finite
 trace-one Hermitian 2×2 density-state model.
 -/
 theorem hermitianRankOneDetector_not_injective
-    (p q r s : ℝ)
-    (hunit : p ^ 2 + q ^ 2 + r ^ 2 + s ^ 2 = 1) :
+    (p q r s : ℝ) :
     ¬ Function.Injective (hermitianRankOneDetector p q r s) := by
   intro hinj
   have hlin : Function.Injective (complexRankOneBlochDetector p q r s) := by
@@ -870,6 +867,6 @@ theorem hermitianRankOneDetector_not_injective
           (hermitianRankOneDetector_eq_bloch p q r s ρ₂).symm)
     have hstate := congrArg hermitianDensityToBlochBall hmatrix
     simpa [blochBall_hermitian_roundtrip] using hstate
-  exact complexRankOneBlochDetector_not_injective p q r s hunit hlin
+  exact complexRankOneBlochDetector_not_injective p q r s hlin
 
 end CRPCRD.Omnidirectional
