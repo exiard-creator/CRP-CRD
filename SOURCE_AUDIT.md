@@ -440,6 +440,15 @@ has zero double-odd contrast. This is the scalar algebraic identity;
 the physical loop model and its radial/short-time asymptotics are not
 formalized.
 
+### Proposition 9.3 — finite weighted-graph Dirichlet form
+
+FiniteDirichlet.lean defines a weighted finite directional energy as a
+sum of nonnegative edge weights times squared differences. It proves
+nonnegativity and exact equality with the expanded off-diagonal
+kernel expression. This is a finite graph analogue; the sphere-
+indexed continuum Laplacian, its spectrum, and its analytic domain
+remain unformalized.
+
 ### Theorem 10.1 — finite discrete block-memory analogue
 
 FiniteBlockMemory.lean defines a coupled two-component scalar
