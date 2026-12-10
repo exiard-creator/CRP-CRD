@@ -17,6 +17,36 @@ namespace CRPCRD
 
 open SpatialClosure
 
+/-- A one-qubit spinor in the computational basis. -/
+abbrev OneQubitState := ℂ × ℂ
+
+/-- Pauli observable in direction a acting on a single qubit. -/
+def pauliDirectionAction (a : Vec3) (ψ : OneQubitState) :
+    OneQubitState :=
+  ((a 2 : ℂ) * ψ.1 +
+      ((a 0 : ℂ) - Complex.I * (a 1 : ℂ)) * ψ.2,
+    ((a 0 : ℂ) + Complex.I * (a 1 : ℂ)) * ψ.1 -
+      (a 2 : ℂ) * ψ.2)
+
+/--
+The square of a Pauli observable in direction a is |a|² times the
+identity on a one-qubit spinor.
+-/
+theorem pauliDirectionAction_square (a : Vec3) (ψ : OneQubitState) :
+    pauliDirectionAction a (pauliDirectionAction a ψ) =
+      (((normSq3 a : ℝ) : ℂ) * ψ.1,
+       ((normSq3 a : ℝ) : ℂ) * ψ.2) := by
+  rcases ψ with ⟨u, v⟩
+  simp [pauliDirectionAction, normSq3, dot3, Complex.I_mul_I]
+  <;> ring
+
+/-- A unit direction gives an involutive Pauli observable. -/
+theorem pauliDirectionAction_involutive_of_unit
+    (a : Vec3) (ψ : OneQubitState) (ha : normSq3 a = 1) :
+    pauliDirectionAction a (pauliDirectionAction a ψ) = ψ := by
+  rw [pauliDirectionAction_square, ha]
+  simp
+
 /-- Pauli observable in the direction a acting on the first qubit. -/
 def pauliDirectionFirst (a : Vec3) (ψ : TwoQubitState) :
     TwoQubitState :=
