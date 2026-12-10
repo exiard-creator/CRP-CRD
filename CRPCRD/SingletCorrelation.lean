@@ -58,6 +58,11 @@ def twoQubitInner (ψ φ : TwoQubitState) : ℂ :=
     Complex.conj (ψ 2) * φ 2 +
     Complex.conj (ψ 3) * φ 3
 
+/-- The unnormalized computational singlet has squared norm 2. -/
+theorem computationalSinglet_inner_self :
+    twoQubitInner computationalSinglet computationalSinglet = 2 := by
+  simp [twoQubitInner, computationalSinglet]
+
 /-- Unnormalized complex singlet amplitude for the Pauli product. -/
 def singletPauliAmplitude (a b : Vec3) : ℂ :=
   twoQubitInner computationalSinglet
