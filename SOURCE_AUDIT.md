@@ -215,7 +215,9 @@ that the operator maps the zero input to zero. The defining state
 vector is also proved to be an eigenvector with eigenvalue equal to
 its squared norm. For unit norm, the operator fixes that state, is
 idempotent, and the residual after applying it is orthogonal to the
-state vector.
+state vector. For nonzero ψ, the span of all operator outputs is
+proved equal to span{ψ}, giving an exact one-dimensional generated-
+range characterization.
 
 ### Proposition 4.4 — cocycle condition
 
@@ -332,7 +334,8 @@ results have not yet been confirmed by a subsequent local build:
 - Observation-kernel equivalence, contrapositive, fiber separation,
   and exact fiber characterization.
 - Rank-one operator composition, normalized idempotence, eigenvector
-  identity, and residual orthogonality.
+  identity, residual orthogonality, and the generated-range
+  characterization.
 - Complementary-readout kernel and fiber characterizations.
 - Cocycle counterexample showing the necessity of a nonzero local
   representative.
