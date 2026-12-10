@@ -452,11 +452,11 @@ theorem realEntryLinearDetector_constant_iff
     calc
       realEntryLinearDetector α β γ ρ₁ = α := by
         simp [realEntryLinearDetector, hβ, ← hαγ]
-        rw [ρ₁.trace_one]
+        rw [← mul_add, ρ₁.trace_one]
         ring
       _ = realEntryLinearDetector α β γ ρ₂ := by
         simp [realEntryLinearDetector, hβ, ← hαγ]
-        rw [ρ₂.trace_one]
+        rw [← mul_add, ρ₂.trace_one]
         ring
 
 end CRPCRD.Omnidirectional
