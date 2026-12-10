@@ -223,10 +223,17 @@ defines a whole one-parameter family of states with fixed diagonal
 entries and bounded off-diagonal coherence. Every member has the same
 detector output, while every nonzero coherence parameter gives a state
 different from the zero-coherence state. The parameter is restricted
-by |t| ≤ 1/2 to ensure positive semidefiniteness. This is stronger
-than the unconstrained linear-functional example, but it is not the
-universal theorem for every fixed rank-one detector on arbitrary
-complex density operators. The full Proposition 5.1 remains
+by |t| ≤ 1/2 to ensure positive semidefiniteness. The module now
+also defines detectors for the second diagonal entry and the
+off-diagonal entry. It proves that the second-diagonal detector cannot
+distinguish states whose off-diagonal coherence changes, and that the
+off-diagonal detector cannot distinguish diagonal states whose
+diagonal populations change while preserving trace one. Thus each of
+the three independent matrix-entry readouts is individually
+non-injective on this finite real density-state space. This still does
+not prove the universal theorem for every arbitrary linear
+combination or every fixed rank-one detector on complex density
+operators. The full Proposition 5.1 remains
 unformalized. Global closure (Proposition 12.2) also remains
 unformalized.
 
@@ -238,9 +245,8 @@ successful build predates several subsequent additions. The later
 observation-kernel equivalence, contrapositive and fiber-separation
 results; rank-one operator composition and normalized-idempotence
 results; complementary-readout kernel and fiber characterizations;
-and finite density-matrix readout examples, including the bounded
-coherence family, have not yet been confirmed by a subsequent local
-build.
+and finite density-matrix readout examples and detector extensions
+have not yet been confirmed by a subsequent local build.
 
 The assistant environment does not have Lean or Lake installed, so it
 cannot independently report a compiler check. Warnings previously
