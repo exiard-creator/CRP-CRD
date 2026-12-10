@@ -207,4 +207,45 @@ theorem dot3_cauchy_schwarz_sq (a b : Vec3) :
   have hp := normSq3_nonneg (cross3 a b)
   nlinarith
 
+/-- A coordinate vector has zero squared norm exactly when it is zero. -/
+theorem normSq3_eq_zero_iff (a : Vec3) :
+    normSq3 a = 0 ↔ a = 0 := by
+  constructor
+  · intro h
+    have h0 : a 0 = 0 := by
+      unfold normSq3 dot3 at h
+      nlinarith [sq_nonneg (a 1), sq_nonneg (a 2)]
+    have h1 : a 1 = 0 := by
+      unfold normSq3 dot3 at h
+      nlinarith [sq_nonneg (a 0), sq_nonneg (a 2)]
+    have h2 : a 2 = 0 := by
+      unfold normSq3 dot3 at h
+      nlinarith [sq_nonneg (a 0), sq_nonneg (a 1)]
+    funext i
+    fin_cases i <;> assumption
+  · intro h
+    rw [h]
+    simp [normSq3, dot3]
+
+/--
+Equality in the coordinate Cauchy–Schwarz inequality holds exactly
+when the cross product vanishes.
+-/
+theorem dot3_cauchy_schwarz_eq_iff_cross3_eq_zero
+    (a b : Vec3) :
+    (dot3 a b) ^ 2 = normSq3 a * normSq3 b ↔
+      cross3 a b = 0 := by
+  constructor
+  · intro h
+    have hnorm : normSq3 (cross3 a b) = 0 := by
+      rw [normSq3_cross3]
+      linarith
+    exact (normSq3_eq_zero_iff (cross3 a b)).mp hnorm
+  · intro hcross
+    have hnorm : normSq3 (cross3 a b) = 0 := by
+      rw [hcross]
+      simp [normSq3, dot3]
+    rw [normSq3_cross3] at hnorm
+    linarith
+
 end CRPCRD.SpatialClosure
