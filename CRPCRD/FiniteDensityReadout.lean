@@ -292,4 +292,112 @@ theorem realRankOneDetector_not_injective
   exact densityStateForVectorPlus_ne_minus u v hunit
     (hinj (realRankOneDetector_same_on_constructed_states u v hunit))
 
+/--
+A trace-one perturbation of the maximally mixed state. The disk
+condition s²+t² ≤ 1/4 is a sufficient positivity condition.
+-/
+def densityStateDisk (s t : ℝ) (h : s ^ 2 + t ^ 2 ≤ 1 / 4) :
+    FiniteRealDensity2 where
+  matrix := ⟨(1 / 2 : ℝ) + s, t, (1 / 2 : ℝ) - s⟩
+  positive := by
+    intro x y
+    simp [RealSymmetricMatrix2.quadratic]
+    let X : ℝ := x ^ 2 - y ^ 2
+    let Y : ℝ := 2 * x * y
+    let R : ℝ := x ^ 2 + y ^ 2
+    have hXY : X ^ 2 + Y ^ 2 = R ^ 2 := by
+      dsimp [X, Y, R]
+      ring
+    have hCauchy :
+        (s * X + t * Y) ^ 2 ≤
+          (s ^ 2 + t ^ 2) * (X ^ 2 + Y ^ 2) := by
+      nlinarith [sq_nonneg (s * Y - t * X)]
+    have hBound :
+        (s * X + t * Y) ^ 2 ≤ (R / 2) ^ 2 := by
+      nlinarith [hCauchy, hXY, h]
+    have hLower : -(R / 2) ≤ s * X + t * Y := by
+      nlinarith [hBound]
+    dsimp [X, Y, R] at hLower
+    nlinarith
+  trace_one := by
+    simp [RealSymmetricMatrix2.HasTraceOne]
+    ring
+
+/-- Every real linear functional of the three matrix entries. -/
+def realEntryLinearDetector (α β γ : ℝ)
+    (ρ : FiniteRealDensity2) : ℝ :=
+  α * ρ.matrix.a + β * ρ.matrix.b + γ * ρ.matrix.c
+
+/--
+On the trace-one real 2×2 density-state space, every linear
+combination of the three matrix entries is non-injective.
+The proof constructs a sufficiently small nonzero perturbation
+orthogonal to the detector's coefficient vector on the trace-one plane.
+-/
+theorem realEntryLinearDetector_not_injective
+    (α β γ : ℝ) :
+    ¬ Function.Injective (realEntryLinearDetector α β γ) := by
+  intro hinj
+  let A : ℝ := α - γ
+  let λ : ℝ := 1 / (4 * (1 + |β| + |A|))
+  have hden : 0 < 4 * (1 + |β| + |A|) := by positivity
+  have hλ : 0 < λ := by
+    dsimp [λ]
+    positivity
+  have hβ : |β| ≤ 1 + |β| + |A| := by
+    have hA := abs_nonneg A
+    linarith
+  have hAabs : |A| ≤ 1 + |β| + |A| := by
+    have hβ' := abs_nonneg β
+    linarith
+  have hsAbs : |λ * β| ≤ 1 / 4 := by
+    rw [abs_mul, abs_of_pos hλ]
+    dsimp [λ]
+    rw [one_div]
+    apply (div_le_iff₀ hden).2
+    nlinarith
+  have htAbs : |λ * A| ≤ 1 / 4 := by
+    rw [abs_mul, abs_of_pos hλ]
+    dsimp [λ]
+    rw [one_div]
+    apply (div_le_iff₀ hden).2
+    nlinarith
+  have hsSq : (λ * β) ^ 2 ≤ 1 / 16 := by
+    nlinarith [abs_nonneg (λ * β), hsAbs]
+  have htSq : (λ * A) ^ 2 ≤ 1 / 16 := by
+    nlinarith [abs_nonneg (λ * A), htAbs]
+  have hdisk : (λ * β) ^ 2 + (λ * A) ^ 2 ≤ 1 / 4 := by
+    nlinarith
+  let ρ₀ : FiniteRealDensity2 := densityStateA
+  let ρ₁ : FiniteRealDensity2 := densityStateDisk
+    (λ * β) (-λ * A) (by nlinarith [hdisk])
+  have hread :
+      realEntryLinearDetector α β γ ρ₀ =
+        realEntryLinearDetector α β γ ρ₁ := by
+    simp [realEntryLinearDetector, ρ₀, ρ₁, densityStateA,
+      densityStateDisk]
+    dsimp [A]
+    ring
+  have hstates : ρ₀ = ρ₁ := hinj hread
+  have ha := congrArg
+    (fun ρ : FiniteRealDensity2 => ρ.matrix.a) hstates
+  have hb := congrArg
+    (fun ρ : FiniteRealDensity2 => ρ.matrix.b) hstates
+  simp [ρ₀, ρ₁, densityStateA, densityStateDisk] at ha hb
+  have hnonzero : λ * β ≠ 0 ∨ λ * A ≠ 0 := by
+    by_contra h
+    push_neg at h
+    have hβzero : β = 0 := by
+      exact (mul_eq_zero.mp h.1).resolve_left (ne_of_gt hλ)
+    have hAzero : A = 0 := by
+      exact (mul_eq_zero.mp h.2).resolve_left (ne_of_gt hλ)
+    subst A
+    simp [A] at hAzero
+    exact hβzero
+  rcases hnonzero with hs | ht
+  · have : λ * β = 0 := by linarith [ha]
+    exact hs this
+  · have : λ * A = 0 := by linarith [hb]
+    exact ht this
+
 end CRPCRD.Omnidirectional
