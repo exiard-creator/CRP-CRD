@@ -1087,8 +1087,11 @@ theorem hermitianLinearDetector_constant_iff
       have hdet := h
         (blochBallToHermitianDensity ρ₁)
         (blochBallToHermitianDensity ρ₂)
-      rw [hermitianLinearDetector_eq_bloch,
-        hermitianLinearDetector_eq_bloch] at hdet
+      have hleft :=
+        hermitianLinearDetector_eq_bloch α β γ δ ρ₁
+      have hright :=
+        hermitianLinearDetector_eq_bloch α β γ δ ρ₂
+      rw [hleft, hright] at hdet
       linarith
     have hcoeff :=
       (blochBallLinearDetector_constant_iff
@@ -1098,11 +1101,11 @@ theorem hermitianLinearDetector_constant_iff
     calc
       hermitianLinearDetector α β γ δ ρ₁ = α := by
         simp [hermitianLinearDetector, hβ, hγ, hαδ]
-        rw [ρ₁.trace_one]
+        rw [← mul_add, ρ₁.trace_one]
         ring
       _ = hermitianLinearDetector α β γ δ ρ₂ := by
         simp [hermitianLinearDetector, hβ, hγ, hαδ]
-        rw [ρ₂.trace_one]
+        rw [← mul_add, ρ₂.trace_one]
         ring
 
 end CRPCRD.Omnidirectional
