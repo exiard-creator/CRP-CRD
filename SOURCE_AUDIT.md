@@ -461,7 +461,7 @@ checkpoint predates subsequent additions. The following newer results
 remain unverified by a later full local build, so the project is still
 in progress:
 
-- Finite spinor half-angle composition law and return at 0, 2π, and 4π, together with the coherent-reference interference expansion and cross-term distinction.
+- Finite spinor half-angle composition law and return at 0, 2π, and 4π, together with the coherent-reference interference expansion and the exact cross-term criterion for readout equality.
 - Exact finite discrete block-memory decomposition for a coupled resolved–unresolved scalar system.
 - Exact four-cell double-odd phase contrast and cancellation of preparation-only and loop-only terms.
 - Oriented pair exchange, its complex-number correspondence, norm-preserving trigonometric flow and one-parameter composition law, and unique coordinate classification of real 2×2 skew-symmetric generators.
