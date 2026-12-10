@@ -237,6 +237,7 @@ def densityStateForVectorPlus (u v : ℝ)
     ]
   trace_one := by
     simp [RealSymmetricMatrix2.HasTraceOne]
+    ring
 
 /--
 The second pure state has the same rank-one detector value, but the
@@ -254,6 +255,7 @@ def densityStateForVectorMinus (u v : ℝ)
     ]
   trace_one := by
     simp [RealSymmetricMatrix2.HasTraceOne]
+    ring
 
 /-- Both distinct states give exactly one-half for the same
 normalized real rank-one detector. -/
