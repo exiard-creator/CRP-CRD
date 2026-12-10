@@ -144,6 +144,33 @@ theorem pathTransport_append
       simp [pathTransport, ih, mul_assoc]
 
 /--
+The reverse list of intermediate vertices for traversing a finite
+vertex path backwards, starting at its endpoint.
+-/
+def reversePathVertices : V → List V → List V
+  | _, [] => []
+  | start, next :: rest => reversePathVertices next rest ++ [start]
+
+/--
+For a path whose reverse edges carry inverse group elements, transport
+along the reversed path is the inverse of the original transport.
+The returned endpoint is the original starting vertex.
+-/
+theorem pathTransport_reverse
+    (g : V → V → G)
+    (hinv : ∀ i j, g j i = (g i j)⁻¹)
+    (start : V) (vertices : List V) :
+    pathTransport g (pathTransport g start vertices).2
+      (reversePathVertices start vertices) =
+        ((pathTransport g start vertices).1⁻¹, start) := by
+  induction vertices generalizing start with
+  | nil =>
+      simp [reversePathVertices, pathTransport]
+  | cons next rest ih =>
+      simp [reversePathVertices, pathTransport_append, ih,
+        pathTransport, hinv, mul_inv_rev, mul_assoc]
+
+/--
 For an inverse-oriented pair of edges, traversing the single edge
 backwards gives the inverse transport element.
 -/
