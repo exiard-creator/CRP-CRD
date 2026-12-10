@@ -57,4 +57,40 @@ theorem invariantKernel_hides_future_readout
   intro t σ hσ
   exact LinearMap.mem_ker.mp (hInv t σ hσ)
 
+/--
+Exact characterization of kernel invariance.
+
+Preservation of the observation kernel by every allowed evolution is
+equivalent to vanishing of every later readout for every initially
+kernel-valued state. This is the converse as well as the forward
+implication recorded above.
+-/
+theorem invariantKernel_iff_futureReadouts_zero
+    (U : T → V →ₗ[R] V)
+    (B : V →ₗ[R] W) :
+    (∀ t σ, σ ∈ LinearMap.ker B →
+      U t σ ∈ LinearMap.ker B) ↔
+    (∀ t σ, σ ∈ LinearMap.ker B → B (U t σ) = 0) := by
+  constructor
+  · exact invariantKernel_hides_future_readout U B
+  · intro h t σ hσ
+    exact LinearMap.mem_ker.mpr (h t σ hσ)
+
+/--
+A single nonzero future readout from an initially invisible state
+certifies failure of kernel invariance.
+-/
+theorem nonzero_futureReadout_breaks_invariance
+    (U : T → V →ₗ[R] V)
+    (B : V →ₗ[R] W)
+    (σ : V) (tstar : T)
+    (hσ : σ ∈ LinearMap.ker B)
+    (hfuture : B (U tstar σ) ≠ 0) :
+    ¬ (∀ t σ, σ ∈ LinearMap.ker B →
+      U t σ ∈ LinearMap.ker B) := by
+  intro hInv
+  have hzero : B (U tstar σ) = 0 :=
+    LinearMap.mem_ker.mp (hInv tstar σ hσ)
+  exact hfuture hzero
+
 end CRPCRD
