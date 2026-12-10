@@ -230,12 +230,17 @@ distinguish states whose off-diagonal coherence changes, and that the
 off-diagonal detector cannot distinguish diagonal states whose
 diagonal populations change while preserving trace one. Thus each of
 the three independent matrix-entry readouts is individually
-non-injective on this finite real density-state space. This still does
-not prove the universal theorem for every arbitrary linear
-combination or every fixed rank-one detector on complex density
-operators. The full Proposition 5.1 remains
-unformalized. Global closure (Proposition 12.2) also remains
-unformalized.
+non-injective on this finite real density-state space. The module now goes beyond the three coordinate-entry detectors:
+for every normalized real vector (u,v), it constructs two distinct
+positive trace-one real symmetric matrices whose expectation against
+the rank-one detector (u,v)ρ(u,v)ᵀ is exactly 1/2 for both states.
+The construction uses opposite off-diagonal coherence in the
+detector-adapted basis, with positivity established by explicit
+squares. This proves non-injectivity for every normalized real
+rank-one detector in the two-dimensional real model. It still does
+not establish the full complex Hilbert-space or arbitrary-dimensional
+theorem as stated in Proposition 5.1. Global closure (Proposition
+12.2) also remains unformalized.
 
 ## Verification
 
@@ -245,8 +250,9 @@ successful build predates several subsequent additions. The later
 observation-kernel equivalence, contrapositive and fiber-separation
 results; rank-one operator composition and normalized-idempotence
 results; complementary-readout kernel and fiber characterizations;
-and finite density-matrix readout examples and detector extensions
-have not yet been confirmed by a subsequent local build.
+and finite density-matrix readout examples, including the arbitrary
+normalized real rank-one detector construction, have not yet been
+confirmed by a subsequent local build.
 
 The assistant environment does not have Lean or Lake installed, so it
 cannot independently report a compiler check. Warnings previously
