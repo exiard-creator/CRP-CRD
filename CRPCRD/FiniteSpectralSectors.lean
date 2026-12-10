@@ -23,6 +23,26 @@ does not construct spherical harmonics.
 def sphereDegreeEigenvalue (ℓ : ℕ) : ℝ :=
   (ℓ : ℝ) * ((ℓ : ℝ) + 1)
 
+/-- The scalar spherical degree eigenvalue is nonnegative. -/
+theorem sphereDegreeEigenvalue_nonneg (ℓ : ℕ) :
+    0 ≤ sphereDegreeEigenvalue ℓ := by
+  positivity
+
+/-- Only the zero degree has zero scalar spherical eigenvalue. -/
+theorem sphereDegreeEigenvalue_eq_zero_iff (ℓ : ℕ) :
+    sphereDegreeEigenvalue ℓ = 0 ↔ ℓ = 0 := by
+  constructor
+  · intro h
+    by_contra hne
+    have hpos : 0 < (ℓ : ℝ) := by
+      exact_mod_cast Nat.pos_of_ne_zero hne
+    have hplus : 0 < (ℓ : ℝ) + 1 := by positivity
+    have hprod := mul_pos hpos hplus
+    dsimp [sphereDegreeEigenvalue] at h
+    linarith
+  · rintro rfl
+    simp [sphereDegreeEigenvalue]
+
 /-- The degree eigenvalue is strictly increasing with ℓ. -/
 theorem sphereDegreeEigenvalue_strictMono :
     StrictMono sphereDegreeEigenvalue := by
