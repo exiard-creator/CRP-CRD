@@ -473,6 +473,7 @@ in progress:
 - Finite spinor half-angle composition law and return at 0, 2π, and 4π, together with the coherent-reference interference expansion and the exact cross-term criterion for readout equality.
 - Exact finite discrete block-memory decomposition for a coupled resolved–unresolved scalar system.
 - Exact four-cell double-odd phase contrast and cancellation of preparation-only and loop-only terms.
+- Finite weighted-graph Dirichlet positivity and expanded off-diagonal kernel identity.
 - Oriented pair exchange, its complex-number correspondence, norm-preserving trigonometric flow and one-parameter composition law, and unique coordinate classification of real 2×2 skew-symmetric generators.
 - Finite real matrix factorization of a commuting skew generator through an orthogonal complex structure.
 - Deterministic CHSH identity and the classical bound for finite mixtures of local binary assignments, plus the sharp 2√2 bound for the coordinate singlet-correlation model.
