@@ -175,7 +175,7 @@ A further kernel-characterization theorem has been added: for nonzero
 ψ, the finite rank-one operator annihilates f exactly when the scalar
 pairing Σᵢ ψ(i)f(i) vanishes. This is a finite real algebraic statement;
 it does not assert the continuum or complex-valued operator result.
-The operator is now explicitly shown to factor as the scalar pairing with ψ times ψ itself. Pairing its output again with ψ gives the original scalar pairing multiplied by the coordinate squared norm Σᵢ ψ(i)². The module also proves symmetry of the mixed pairing
+The operator is now explicitly shown to factor as the scalar pairing with ψ times ψ itself. Pairing its output again with ψ gives the original scalar pairing multiplied by the coordinate squared norm Σᵢ ψ(i)². Composing the operator with itself is now proved to give ||ψ||² times the operator; in particular, it is idempotent when the coordinate squared norm is one. These are finite real rank-one operator identities, not a formalization of the paper's continuum complex operator. The module also proves symmetry of the mixed pairing
 Σᵢ g(i)(Kψ f)(i) = Σᵢ f(i)(Kψ g)(i), which is the finite
 real self-adjointness identity for this rank-one operator, and proves
 that the operator maps the zero input to zero.
@@ -228,8 +228,9 @@ lemmas, factorization and state-pairing identities, the later cocycle
 nonvanishing-propagation results, and the latest observation-kernel
 equivalence and contrapositive results were committed after that report
 the latest observation-kernel equivalence, contrapositive, and
-fiber-separation results were committed after that report and therefore
-remain unverified by a subsequent local build. The assistant environment
+fiber-separation results, and the rank-one operator composition and
+normalized-idempotence results, were committed after that report and
+therefore remain unverified by a subsequent local build. The assistant environment
 does not have Lean or Lake installed, so it cannot honestly report a
 local compiler check. Warnings in AbstractIndependence.lean concerned
 unreachable tactics and redundant `ring` calls; they did not prevent the
