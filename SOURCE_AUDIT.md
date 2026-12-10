@@ -135,8 +135,11 @@ cyclically invariant and sign-reversing under an argument swap. The
 general BAC-CAB identity (a × b) × c = b(a · c) - a(b · c) is also
 proved, together with its orthogonality corollary. The squared norm
 is proved nonnegative, and Cauchy–Schwarz for the coordinate inner
-product is derived from Lagrange's identity. These remain coordinate
-identities over ℝ³. This is the most complete
+product is derived from Lagrange's identity. Equality in that
+inequality is characterized exactly by vanishing of the cross
+product; combined with the coordinate-minor theorem, this identifies
+the equality case with the coordinate degeneracy condition. These
+remain coordinate identities over ℝ³. This is the most complete
 correspondence among the current geometric modules.
 
 ### Definition 20.1 / Proposition 20.2 — minimal primitive structures
@@ -285,8 +288,8 @@ arbitrary real linear detector theorem, and exact constant-detector
 criterion, have not yet been confirmed by a subsequent local build.
 The pure-kernel eigenvector and unit-residual orthogonality lemmas,
 and the new cross-product algebra, Lagrange identity, scalar
-triple-product identities, BAC-CAB identity, and derived
-Cauchy–Schwarz inequality are also pending local compilation.
+triple-product identities, BAC-CAB identity, derived Cauchy–Schwarz inequality, and its exact
+equality characterization are also pending local compilation.
 
 The assistant environment does not have Lean or Lake installed, so it
 cannot independently report a compiler check. Warnings previously
