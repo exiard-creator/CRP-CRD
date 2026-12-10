@@ -8,8 +8,9 @@ claims in Theorem 11.1 of
 "Omnidirectional Complementary Relational Dynamics".
 
 A column-stochastic kernel maps finite probability states to finite
-probability states. This proves positivity and total-mass
-preservation for a finite linear step; it does not establish
+probability states. The module also proves closure and associativity
+of kernel composition and compatibility of composed and successive
+evolution. This is a finite discrete model; it does not establish
 well-posedness or positivity for the continuum coupled
 kernel–connection evolution.
 -/
