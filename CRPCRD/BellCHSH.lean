@@ -166,9 +166,7 @@ theorem abs_dot3_le_sqrt_normSq
   have hcs := dot3_cauchy_schwarz_sq a b
   have hsq : (dot3 a b) ^ 2 ≤ normSq3 b := by
     nlinarith [hcs, ha]
-  have hroot := Real.sqrt_monotone hsq
-  rw [Real.sqrt_sq_eq_abs] at hroot
-  exact hroot
+  exact Real.abs_le_sqrt hsq
 
 /--
 For unit singlet measurement directions, the CHSH expression is
