@@ -325,9 +325,9 @@ theorem complexConjugatePureKernel_phase_invariant
     (hc : c * Complex.conj c = 1) (i j : Fin n) :
     complexConjugatePureKernel (fun k => c * ψ k) i j =
       complexConjugatePureKernel ψ i j := by
-  simp [complexConjugatePureKernel, map_mul]
+  simp [complexConjugatePureKernel, star_mul]
   calc
-    c * ψ i * (Complex.conj c * Complex.conj (ψ j)) =
+    c * ψ i * (Complex.conj (ψ j) * Complex.conj c) =
         (c * Complex.conj c) * (ψ i * Complex.conj (ψ j)) := by ring
     _ = ψ i * Complex.conj (ψ j) := by rw [hc]; ring
 
@@ -340,6 +340,6 @@ theorem complexPrintedPureKernel_i_phase_negates
     complexPrintedPureKernel (fun k => Complex.I * ψ k) i j =
       -complexPrintedPureKernel ψ i j := by
   rw [complexPrintedPureKernel_phase_scales]
-  norm_num [complexPrintedPureKernel]
+  norm_num [complexPrintedPureKernel, Complex.I_mul_I]
 
 end CRPCRD.Omnidirectional
