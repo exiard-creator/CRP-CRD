@@ -429,6 +429,17 @@ prediction; the maximum of their two target errors is at least half
 the distance between their true targets.
 
 
+### Proposition 14.1 — factorial phase contrast
+
+PhaseContrast.lean formalizes the four-cell contrast under reversal of
+the prepared-flow sign and loop orientation. It proves exact
+cancellation of the preparation-only and loop-only terms, leaving the
+double-odd prepared-flow contribution plus the residual interaction
+contrast. It also proves that a residual independent of either sign
+has zero double-odd contrast. This is the scalar algebraic identity;
+the physical loop model and its radial/short-time asymptotics are not
+formalized.
+
 ### Theorem 10.1 — finite discrete block-memory analogue
 
 FiniteBlockMemory.lean defines a coupled two-component scalar
