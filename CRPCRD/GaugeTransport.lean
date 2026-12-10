@@ -171,6 +171,28 @@ theorem pathTransport_reverse
         pathTransport, hinv, mul_inv_rev, mul_assoc]
 
 /--
+For two finite paths with the same start and endpoint, traversing the
+second path and then the reverse of the first produces the relative
+loop transport T(first)⁻¹ * T(second). This is the finite group-valued
+path-dependence/holonomy relation.
+-/
+theorem pathTransport_relative_loop
+    (g : V → V → G)
+    (hinv : ∀ i j, g j i = (g i j)⁻¹)
+    (start : V) (first second : List V)
+    (hend :
+      (pathTransport g start first).2 =
+        (pathTransport g start second).2) :
+    (pathTransport g start
+      (second ++ reversePathVertices start first)).1 =
+        (pathTransport g start first).1⁻¹ *
+          (pathTransport g start second).1 := by
+  rw [pathTransport_append]
+  rw [← hend]
+  rw [pathTransport_reverse g hinv start first]
+  simp
+
+/--
 Traversing any finite path and then traversing its constructed reverse
 path returns to the initial vertex with identity transport.
 -/
