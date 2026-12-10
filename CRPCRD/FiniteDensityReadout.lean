@@ -956,4 +956,115 @@ theorem hermitianRankOneDetector_not_injective_of_general
     (p ^ 2 + q ^ 2) (p * r + q * s)
     (p * s - q * r) (r ^ 2 + s ^ 2) hgen
 
+/-- Raw real-coordinate data for a 2×2 Hermitian matrix. -/
+structure HermitianMatrix2Entries where
+  a : ℝ
+  d : ℝ
+  re : ℝ
+  im : ℝ
+
+/-- Trace-one condition for raw Hermitian matrix entries. -/
+def HermitianMatrix2Entries.HasTraceOne
+    (H : HermitianMatrix2Entries) : Prop :=
+  H.a + H.d = 1
+
+/-- The complex-vector quadratic form of raw Hermitian matrix entries. -/
+def HermitianMatrix2Entries.quadratic
+    (H : HermitianMatrix2Entries)
+    (u₁ u₂ v₁ v₂ : ℝ) : ℝ :=
+  H.a * (u₁ ^ 2 + u₂ ^ 2) +
+    H.d * (v₁ ^ 2 + v₂ ^ 2) +
+    2 * H.re * (u₁ * v₁ + u₂ * v₂) +
+    2 * H.im * (u₁ * v₂ - u₂ * v₁)
+
+/-- Quadratic-form positive semidefiniteness for raw Hermitian entries. -/
+def HermitianMatrix2Entries.IsPositiveSemidefinite
+    (H : HermitianMatrix2Entries) : Prop :=
+  ∀ u₁ u₂ v₁ v₂ : ℝ, 0 ≤ H.quadratic u₁ u₂ v₁ v₂
+
+/--
+For a trace-one 2×2 Hermitian matrix, positive semidefiniteness
+implies the nonnegative determinant condition.
+-/
+theorem HermitianMatrix2Entries.det_nonneg_of_positive
+    (H : HermitianMatrix2Entries)
+    (htrace : H.HasTraceOne)
+    (hpos : H.IsPositiveSemidefinite) :
+    H.re ^ 2 + H.im ^ 2 ≤ H.a * H.d := by
+  have ha : 0 ≤ H.a := by
+    have h := hpos 1 0 0 0
+    simp [HermitianMatrix2Entries.quadratic] at h
+    simpa using h
+  by_cases hapos : 0 < H.a
+  · have htest := hpos (-H.re / H.a) (H.im / H.a) 1 0
+    have hcalc :
+        H.quadratic (-H.re / H.a) (H.im / H.a) 1 0 =
+          H.d - (H.re ^ 2 + H.im ^ 2) / H.a := by
+      unfold HermitianMatrix2Entries.quadratic
+      field_simp [ne_of_gt hapos]
+      ring
+    rw [hcalc] at htest
+    have hdiv : (H.re ^ 2 + H.im ^ 2) / H.a ≤ H.d := by
+      linarith
+    have hmul := (div_le_iff₀ hapos).mp hdiv
+    nlinarith
+  · have ha0 : H.a = 0 := by linarith
+    have hd : H.d = 1 := by
+      dsimp [HermitianMatrix2Entries.HasTraceOne] at htrace
+      linarith
+    have hre : H.re = 0 := by
+      by_contra hne
+      have htest := hpos (-1 / H.re) 0 1 0
+      have hcalc :
+          H.quadratic (-1 / H.re) 0 1 0 = -1 := by
+        unfold HermitianMatrix2Entries.quadratic
+        rw [ha0, hd]
+        field_simp [hne]
+        ring
+      rw [hcalc] at htest
+      norm_num at htest
+    have him : H.im = 0 := by
+      by_contra hne
+      have htest := hpos 0 (1 / H.im) 1 0
+      have hcalc :
+          H.quadratic 0 (1 / H.im) 1 0 = -1 := by
+        unfold HermitianMatrix2Entries.quadratic
+        rw [ha0, hd]
+        field_simp [hne]
+        ring
+      rw [hcalc] at htest
+      norm_num at htest
+    rw [hre, him, ha0]
+    simp
+
+/--
+The determinant condition on trace-one Hermitian entries implies
+quadratic-form positive semidefiniteness.
+-/
+theorem HermitianMatrix2Entries.positive_of_det_nonneg
+    (H : HermitianMatrix2Entries)
+    (htrace : H.HasTraceOne)
+    (hdet : H.re ^ 2 + H.im ^ 2 ≤ H.a * H.d) :
+    H.IsPositiveSemidefinite := by
+  let ρ : FiniteHermitianDensity2 :=
+    ⟨H.a, H.d, H.re, H.im, htrace, hdet⟩
+  intro u₁ u₂ v₁ v₂
+  have h := finiteHermitianDensity_quadratic_nonneg ρ u₁ u₂ v₁ v₂
+  simpa [ρ, FiniteHermitianDensity2.quadratic,
+    HermitianMatrix2Entries.quadratic] using h
+
+/--
+Exact 2×2 Hermitian positivity criterion at trace one:
+the matrix is positive semidefinite exactly when
+re² + im² ≤ a*d.
+-/
+theorem HermitianMatrix2Entries.positive_iff_det_nonneg
+    (H : HermitianMatrix2Entries)
+    (htrace : H.HasTraceOne) :
+    H.IsPositiveSemidefinite ↔
+      H.re ^ 2 + H.im ^ 2 ≤ H.a * H.d := by
+  constructor
+  · exact H.det_nonneg_of_positive htrace
+  · exact H.positive_of_det_nonneg htrace
+
 end CRPCRD.Omnidirectional
