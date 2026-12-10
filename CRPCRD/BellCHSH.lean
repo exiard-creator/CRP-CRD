@@ -130,12 +130,9 @@ theorem abs_dot3_le_sqrt_normSq
     |dot3 a b| ≤ Real.sqrt (normSq3 b) := by
   have hcs := dot3_cauchy_schwarz_sq a b
   have hb := normSq3_nonneg b
-  have hroot : (Real.sqrt (normSq3 b)) ^ 2 = normSq3 b :=
-    Real.sq_sqrt hb
-  have hroot_nonneg : 0 ≤ Real.sqrt (normSq3 b) :=
-    Real.sqrt_nonneg _
-  apply abs_le.mpr
-  constructor <;> nlinarith
+  have hsq : (dot3 a b) ^ 2 ≤ normSq3 b := by
+    nlinarith [hcs, ha]
+  exact abs_le.mpr ((Real.sq_le hb).mp hsq)
 
 /--
 For unit singlet measurement directions, the CHSH expression is
