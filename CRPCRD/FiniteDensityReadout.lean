@@ -870,4 +870,56 @@ theorem hermitianRankOneDetector_not_injective
     simpa [blochBall_hermitian_roundtrip] using hstate
   exact complexRankOneBlochDetector_not_injective p q r s hlin
 
+/--
+Expectation of a general Hermitian 2×2 observable
+[[α, β - i γ], [β + i γ, δ]] on a Hermitian density state.
+-/
+def hermitianLinearDetector (α β γ δ : ℝ)
+    (ρ : FiniteHermitianDensity2) : ℝ :=
+  α * ρ.a + δ * ρ.d + 2 * β * ρ.re + 2 * γ * ρ.im
+
+/-- A Hermitian observable expectation is affine-linear in Bloch coordinates. -/
+theorem hermitianLinearDetector_eq_bloch
+    (α β γ δ : ℝ) (ρ : FiniteBlochBallState) :
+    hermitianLinearDetector α β γ δ
+        (blochBallToHermitianDensity ρ) =
+      (α + δ) / 2 +
+        blochBallLinearDetector β γ ((α - δ) / 2) ρ := by
+  simp [hermitianLinearDetector, blochBallToHermitianDensity,
+    blochBallLinearDetector]
+  ring
+
+/--
+No single real-valued Hermitian observable expectation can distinguish
+all states in the finite 2×2 complex Hermitian density-state model.
+This includes rank-one intensity detectors as a special case.
+-/
+theorem hermitianLinearDetector_not_injective
+    (α β γ δ : ℝ) :
+    ¬ Function.Injective (hermitianLinearDetector α β γ δ) := by
+  intro hinj
+  have hlin : Function.Injective
+      (blochBallLinearDetector β γ ((α - δ) / 2)) := by
+    intro ρ₁ ρ₂ hread
+    apply hinj
+    calc
+      hermitianLinearDetector α β γ δ
+          (blochBallToHermitianDensity ρ₁) =
+          (α + δ) / 2 +
+            blochBallLinearDetector β γ ((α - δ) / 2) ρ₁ :=
+        hermitianLinearDetector_eq_bloch α β γ δ ρ₁
+      _ = (α + δ) / 2 +
+            blochBallLinearDetector β γ ((α - δ) / 2) ρ₂ := by
+        rw [hread]
+      _ = hermitianLinearDetector α β γ δ
+          (blochBallToHermitianDensity ρ₂) :=
+        (hermitianLinearDetector_eq_bloch α β γ δ ρ₂).symm
+    have hmatrix :
+        blochBallToHermitianDensity ρ₁ =
+          blochBallToHermitianDensity ρ₂ := by
+      exact hinj this
+    have hstate := congrArg hermitianDensityToBlochBall hmatrix
+    simpa [blochBall_hermitian_roundtrip] using hstate
+  exact blochBallLinearDetector_not_injective β γ ((α - δ) / 2) hlin
+
 end CRPCRD.Omnidirectional
