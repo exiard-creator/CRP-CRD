@@ -401,7 +401,7 @@ in progress:
 The assistant environment does not have Lean or Lake installed, so it
 cannot independently report a compiler check. Warnings previously
 reported in AbstractIndependence.lean concerned unreachable tactics and
-redundant `ring` calls; they did not prevent the user's reported build
+redundant `ring` calls; they did not prevent the project's reported build
 from succeeding. No claim is made that the full source papers, their
 continuum results, or their global geometric conclusions have been
 formalized.
