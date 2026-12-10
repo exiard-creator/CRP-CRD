@@ -48,8 +48,9 @@ theorem halfAngleLift_add (J : SpinorComplexStructure)
     halfAngleLift J θ (halfAngleLift J φ ψ) =
       halfAngleLift J (θ + φ) ψ := by
   have hangle : (θ + φ) / 2 = θ / 2 + φ / 2 := by ring
+  unfold halfAngleLift
   rw [hangle, Real.cos_add, Real.sin_add]
-  simp only [halfAngleLift, map_add, map_smul, smul_add,
+  simp only [map_add, map_smul, smul_add,
     add_smul, smul_smul, J.square_neg]
   module
 
