@@ -426,6 +426,9 @@ remain unverified by a later full local build, so the project is still
 in progress:
 
 - Finite spinor half-angle return at 0, 2π, and 4π, together with the coherent-reference interference expansion and cross-term distinction.
+- Oriented pair exchange, its complex-number correspondence, and unique coordinate classification of real 2×2 skew-symmetric generators.
+- Finite real matrix factorization of a commuting skew generator through an orthogonal complex structure.
+- Deterministic CHSH identity and the classical bound for finite mixtures of local binary assignments.
 - General set-level predictive-closure factorization and the two-state prediction-error lower bound.
 - Exact observation-fiber characterization and trace-difference identity for three-level diagonal density states.
 - Finite-path reverse transport and identity transport for a path followed by its reverse.
