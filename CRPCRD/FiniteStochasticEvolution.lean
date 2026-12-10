@@ -3,16 +3,15 @@ import Mathlib
 /-!
 # Finite stochastic evolution and state preservation
 
-A finite discrete analogue of the positivity and trace-preservation
-claims in Theorem 11.1 of
+A separate finite stochastic-channel model for positivity and
+total-mass preservation. It is not the unitary kernel–connection
+feedback system of Theorem 11.1 in
 "Omnidirectional Complementary Relational Dynamics".
 
 A column-stochastic kernel maps finite probability states to finite
-probability states. The module also proves closure and associativity
-of kernel composition and compatibility of composed and successive
-evolution. This is a finite discrete model; it does not establish
-well-posedness or positivity for the continuum coupled
-kernel–connection evolution.
+probability states. The module proves closure and associativity of
+kernel composition and compatibility of composed and successive
+evolution.
 -/
 
 namespace CRPCRD.Omnidirectional
