@@ -636,6 +636,7 @@ in progress:
   representative.
 - Complex pure-kernel global-phase behavior and the finite
   unconjugated-versus-conjugated positivity contrast.
+- General finite real Gram-kernel symmetry and sum-of-squares positivity for arbitrary finite feature maps.
 - Finite real density-state disk perturbation and arbitrary real
   linear detector results.
 - Bloch-ball detector results, including the complex rank-one
