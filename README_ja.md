@@ -10,7 +10,7 @@ Complementary Relational Principle（CRP）および Complementary Relational Dy
 2. **Yoshida, “Omnidirectional Complementary Relational Dynamics: Sphere-Indexed Kernels, Gauge Transport, Memory, and Two-Turn Return” (2026年9月21日)**  
    DOI: [10.5281/zenodo.23114723](https://doi.org/10.5281/zenodo.23114723)
 
-## 形式化済みの内容
+## 現在までに実装した形式化
 
 ### 三次元閉包とベクトル代数
 
