@@ -395,6 +395,10 @@ checkpoint predates subsequent additions. The following newer results
 remain unverified by a later full local build, so the project is still
 in progress:
 
+- Finite spinor half-angle return at 0, 2π, and 4π, together with the coherent-reference interference expansion and cross-term distinction.
+- General set-level predictive-closure factorization and the two-state prediction-error lower bound.
+- Exact observation-fiber characterization and trace-difference identity for three-level diagonal density states.
+- Finite-path reverse transport and identity transport for a path followed by its reverse.
 - Real and division-ring rank-nullity theorems for scalar readouts.
 - Observation-kernel equivalence, contrapositive, fiber separation,
   and exact fiber characterization.
