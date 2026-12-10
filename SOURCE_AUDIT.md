@@ -566,7 +566,7 @@ in progress:
 - Type-level global update composition with explicit observation, promotion, re-insertion, and evolution maps.
 - Oriented pair exchange, its complex-number correspondence, norm-preserving trigonometric flow and one-parameter composition law, and unique coordinate classification of real 2×2 skew-symmetric generators.
 - Finite real matrix factorization of a commuting skew generator through an orthogonal complex structure.
-- Deterministic CHSH identity and the classical bound for finite mixtures of local binary assignments, plus the sharp 2√2 coordinate singlet bound and an explicit strict violation.
+- Deterministic CHSH identity and the classical bound for finite mixtures of local binary assignments, plus the Pauli-derived sharp 2√2 singlet bound and an explicit strict violation.
 - Finite two-qubit common-kernel characterization of the singlet under all three total Pauli-spin generators, including annihilation by arbitrary real linear combinations.
 - Explicit finite two-qubit Pauli expectation derivation of the singlet correlation −a·b for arbitrary real directions.
 - General set-level predictive-closure factorization and the two-state prediction-error lower bound.
