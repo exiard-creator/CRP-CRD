@@ -182,10 +182,15 @@ squares to |a|² times the identity (and is an involution for unit
 directions). It defines the Pauli observable for an arbitrary real
 three-vector on each tensor factor, applies their tensor-product
 action to the computational-basis singlet, proves its squared norm
-is 2, and evaluates the normalized Hilbert-space expectation. It proves exactly
-⟨σ(a) ⊗ σ(b)⟩ = −a·b for arbitrary real directions. This is an
-explicit finite two-qubit derivation; it does not formalize the
-general CHSH operator identity.
+is 2, and evaluates the normalized Hilbert-space expectation. It
+proves exactly ⟨σ(a) ⊗ σ(b)⟩ = −a·b for arbitrary real directions
+and derives the vanishing local Pauli marginals.
+FiniteSingletProbabilities.lean then defines the binary joint Born
+probabilities and proves their nonnegativity for unit directions,
+the exact 1/2 no-signalling marginals, and recovery of the singlet
+correlation from the four outcomes. This is an explicit finite
+two-qubit derivation; it does not formalize the general CHSH operator
+identity.
 
 ### Theorem 16.7 — classical and singlet CHSH bounds
 
