@@ -6,8 +6,8 @@ import Mathlib
 A computational-basis algebraic specialization of Proposition 16.5
 in "Complementary Relational Dynamics and Three-Dimensional Closure".
 
-The simultaneous kernel of the total z- and x-spin generators on
-two qubits is exactly the one-dimensional singlet line. This proves
+The simultaneous kernel of all three total Pauli-spin generators
+on two qubits is exactly the one-dimensional singlet line. This proves
 the finite generator-kernel statement in a chosen basis; it does not
 construct the full SU(2) representation or prove invariance under
 every simultaneous rotation.
@@ -75,7 +75,7 @@ theorem common_total_spin_kernel_eq_singlet_line
     constructor <;> funext i <;> fin_cases i <;>
       simp [totalZGenerator, totalXGenerator, computationalSinglet]
 
- 
+
 /-- The singlet line is also annihilated by the total y-spin generator. -/
 theorem totalYGenerator_annihilates_singlet (α : ℂ) :
     totalYGenerator (α • computationalSinglet) = 0 := by
