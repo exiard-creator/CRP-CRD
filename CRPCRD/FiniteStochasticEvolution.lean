@@ -51,6 +51,35 @@ def finiteStochasticKernelComp {n : ℕ}
             simp [K.column_sum_one]
       _ = 1 := L.column_sum_one j
 
+/-- Stochastic-kernel composition is associative. -/
+theorem finiteStochasticKernelComp_assoc
+    {n : ℕ} (K L M : FiniteStochasticKernel n) :
+    finiteStochasticKernelComp (finiteStochasticKernelComp K L) M =
+      finiteStochasticKernelComp K (finiteStochasticKernelComp L M) := by
+  ext i j
+  simp only [finiteStochasticKernelComp]
+  calc
+    (∑ k, (∑ l, K.weight i l * L.weight l k) * M.weight k j) =
+        ∑ k, ∑ l, K.weight i l * L.weight l k * M.weight k j := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          rw [Finset.sum_mul]
+    _ = ∑ l, ∑ k, K.weight i l * L.weight l k * M.weight k j := by
+          rw [Finset.sum_comm]
+    _ = ∑ l, K.weight i l *
+          (∑ k, L.weight l k * M.weight k j) := by
+          apply Finset.sum_congr rfl
+          intro l hl
+          calc
+            (∑ k, K.weight i l * L.weight l k * M.weight k j) =
+                ∑ k, K.weight i l * (L.weight l k * M.weight k j) := by
+                  apply Finset.sum_congr rfl
+                  intro k hk
+                  ring
+            _ = K.weight i l *
+                (∑ k, L.weight l k * M.weight k j) := by
+                  rw [Finset.mul_sum]
+
 /-- One discrete evolution step by a column-stochastic kernel. -/
 def finiteStochasticEvolution {n : ℕ}
     (K : FiniteStochasticKernel n) (ρ : FiniteProbabilityState n) :
