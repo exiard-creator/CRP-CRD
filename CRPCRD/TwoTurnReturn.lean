@@ -149,6 +149,23 @@ theorem spinorNormSq_neg (ψ : Spinor2) :
   simp [spinorNormSq, Complex.neg_re, Complex.neg_im]
 
 /--
+The one-turn and zero-turn reference intensities agree exactly when
+the real reference cross term vanishes.
+-/
+theorem spinorReferenceIntensityOneTurn_eq_iff_pairing_eq_zero
+    (r ψ : Spinor2) :
+    spinorReferenceIntensityOneTurn r ψ =
+      spinorReferenceIntensity r ψ ↔
+      spinorRealPairing r ψ = 0 := by
+  rw [spinorReferenceIntensityOneTurn_eq, spinorReferenceIntensity_eq]
+  constructor
+  · intro h
+    linarith
+  · intro h
+    rw [h]
+    ring
+
+/--
 The one-turn and zero-turn reference intensities differ whenever
 the retained reference cross term is nonzero.
 -/
