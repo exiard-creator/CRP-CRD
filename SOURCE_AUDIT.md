@@ -446,8 +446,9 @@ current formalization:
 - The continuous-time form of Theorem 10.1: the operator-valued
   variation-of-constants memory kernel and its analytic hypotheses.
   FiniteBlockMemory.lean covers only a discrete scalar analogue.
-- Theorem 10.3: nonlinear Volterra memory and its causal functional
-  derivative.
+- Theorem 10.3: FiniteNonlinearMemory.lean covers discrete causal
+  history dependence and exact accumulated memory. The continuum
+  nonlinear Volterra equation and its Fréchet-derivative kernel remain.
 - Theorem 11.1: global well-posedness, positivity, and trace
   preservation for the coupled kernel–connection evolution.
 - Proposition 12.2 and Corollary 15.1: the type-level composition
