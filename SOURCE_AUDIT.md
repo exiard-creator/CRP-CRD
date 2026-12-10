@@ -175,7 +175,7 @@ infinitesimal simultaneous-rotation statement in a fixed basis; the
 full exponentiated SU(2) representation and invariance under every
 rotation remain unformalized.
 
-### Theorem 16.7 — classical CHSH boundary
+### Theorem 16.7 — classical and singlet CHSH bounds
 
 BellCHSH.lean proves that four predetermined binary outcomes give
 a CHSH expression with absolute value exactly 2. It then proves the
