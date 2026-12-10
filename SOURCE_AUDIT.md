@@ -169,10 +169,11 @@ SingletUniqueness.lean represents a two-qubit state in the
 computational basis and defines the total x- and z-spin generators.
 It proves that the common kernel of all three total x-, y-, and
 z-spin generators is exactly the one-dimensional complex line
-spanned by the singlet vector. This is a finite
-generator-kernel characterization in a fixed basis; the full
-simultaneous SU(2) representation and invariance under every rotation
-remain unformalized.
+spanned by the singlet vector, and that every real linear combination
+of those generators also annihilates the singlet line. This is the
+infinitesimal simultaneous-rotation statement in a fixed basis; the
+full exponentiated SU(2) representation and invariance under every
+rotation remain unformalized.
 
 ### Theorem 16.7 — classical CHSH boundary
 
