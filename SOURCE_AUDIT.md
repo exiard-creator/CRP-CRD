@@ -457,6 +457,16 @@ prediction; the maximum of their two target errors is at least half
 the distance between their true targets.
 
 
+### Theorem 9.4 and Corollary 9.5 — finite spectral-sector analogue
+
+FiniteSpectralSectors.lean defines a diagonal finite-mode operator
+and proves that an eigenvector is supported only on modes carrying
+its eigenvalue. It then proves that a coupling matrix with zero
+entries between distinct spectral values preserves each spectral
+sector. This is a finite coordinate analogue only; the continuum
+sphere-indexed Laplacian, spherical harmonics, and anisotropic
+coupling estimates remain unformalized.
+
 ### Proposition 9.3 — finite weighted-graph Dirichlet form
 
 FiniteDirichlet.lean defines a weighted finite directional energy as a
