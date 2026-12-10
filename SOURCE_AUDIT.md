@@ -215,16 +215,6 @@ conditional implication from all eight assumptions to all nine
 conclusions are not formalized. The repository does not prove
 Theorem 24.1 as a whole.
 
-### Propositions 12.2 and Corollary 15.1 — typed global update composition
-
-TypedGlobalUpdate.lean packages the observation, promotion,
-re-insertion, and evolution maps with explicit source and target
-types, then defines their global composition. It proves the composed
-update is a total map from state × input to state. This is the
-type-level composition only; existence of the physical promotion and
-reconstruction maps, and the global well-posedness theorem, remain
-unproved.
-
 ### Theorem 24.1 — finite discrete continuity identity
 
 FiniteContinuity.lean defines divergence on a finite directed graph.
@@ -530,6 +520,17 @@ contrast. It also proves that a residual independent of either sign
 has zero double-odd contrast. This is the scalar algebraic identity;
 the physical loop model and its radial/short-time asymptotics are not
 formalized.
+
+
+### Propositions 12.2 and Corollary 15.1 — typed global update composition
+
+TypedGlobalUpdate.lean packages the observation, promotion,
+re-insertion, and evolution maps with explicit source and target
+types, then defines their global composition. It proves the composed
+update is a total map from state × input to state. This is the
+type-level composition only; existence of the physical promotion and
+reconstruction maps, and the global well-posedness theorem, remain
+unproved.
 
 
 ## Verification
