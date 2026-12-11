@@ -39,6 +39,7 @@ Complementary Relational Principle（CRP）および Complementary Relational Dy
 
 - `CRPCRD/SpatialClosure.lean` — 定理13.7の次数計算部分。2形式のHodge双対の次数は `n - 2` であり、`n ≥ 2` のもとで1となるのは `n = 3` の場合に限られます。Hodge作用素そのものを構成する形式化ではありません。
 - `CRPCRD/CrossProduct.lean` — `Fin 3 → ℝ` 上の座標外積、両入力との直交性、反対称性、双線形性、Lagrangeのノルム恒等式、スカラー三重積の巡回性と符号反転則、一般形のBAC-CAB恒等式、Cauchy–Schwarz不等式と等号成立条件、外積がゼロであることと2入力が線形従属であることの同値性、式153・154に対応するベクトル三重積恒等式、および反復外積の線形包への所属。
+- `CRPCRD/CrossProduct.lean` では、線形独立な入力2ベクトルから得られる第3方向が非ゼロで、両入力に直交し、その二乗長さが正であることも証明します。命題13.9の座標的な非退化条件を補強します。
 - `CRPCRD/NondegenerateGeneration.lean` — 座標外積が非ゼロであることと、非ゼロの2×2座標小行列式が存在することの同値性、直交性、および退化した入力の場合。
 - `CRPCRD/ThirdDirection.lean` — 非ゼロ小行列式の条件のもとで、生成された外積が入力2ベクトルの線形結合では表せないこと。
 - `CRPCRD/LinearIndependence.lean` と `CRPCRD/AbstractIndependence.lean` — 入力2ベクトルの線形独立性から非ゼロ座標小行列式への橋渡しを行い、`(A, B, A × B)` の添字付き族の線形独立性と、その線形包の `finrank = 3` を証明します。命題13.9の代数的結論に対応する座標モデルです。
