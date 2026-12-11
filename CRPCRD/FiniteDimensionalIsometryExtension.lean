@@ -45,10 +45,8 @@ noncomputable def finiteDimensional_extendIsometryEquiv
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
     [FiniteDimensional ℂ E]
     (S : Submodule ℂ E) (L : S →ₗᵢ[ℂ] E) : E ≃ₗᵢ[ℂ] E := by
-  let e : E ≃ₗ[ℂ] E :=
-    LinearEquiv.ofBijective L.extend.toLinearMap
-      ⟨L.extend.injective, LinearMap.surjective_of_injective L.extend.injective⟩
-  exact e.isometryOfInner (fun x y => L.extend.inner_map_map x y)
+  exact LinearIsometryEquiv.ofSurjective L.extend
+    (LinearMap.surjective_of_injective L.extend.injective)
 
 /-- The equivalence extension agrees with the original local isometry. -/
 theorem finiteDimensional_extendIsometryEquiv_apply
