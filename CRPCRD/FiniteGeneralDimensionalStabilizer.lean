@@ -138,13 +138,14 @@ theorem coordinatePlaneQuarterTurn_basis_right
 
 /-- The oriented area of the first two coordinate components of
 two vectors. -/
-def coordinateArea01 {n : ℕ} (u v : VecN n) : ℝ :=
-  u 0 * v 1 - u 1 * v 0
+def coordinateArea01 {n : ℕ} (hn : 2 ≤ n) (u v : VecN n) : ℝ :=
+  u ⟨0, by omega⟩ * v ⟨1, by omega⟩ -
+    u ⟨1, by omega⟩ * v ⟨0, by omega⟩
 
 /-- Rotation in the 01-plane preserves the oriented area coordinate. -/
 theorem coordinatePlaneQuarterTurn_01_preserves_area
     {n : ℕ} (hn : 2 ≤ n) (u v : VecN n) :
-    coordinateArea01
+    coordinateArea01 hn
       (coordinatePlaneQuarterTurn
         (⟨0, by omega⟩ : Fin n) ⟨1, by omega⟩ u)
       (coordinatePlaneQuarterTurn
@@ -158,7 +159,7 @@ oriented area coordinate. -/
 theorem coordinatePlaneQuarterTurn_2k_preserves_area
     {n : ℕ} (hn : 4 ≤ n) (k : Fin n) (hk : 3 ≤ k.val)
     (u v : VecN n) :
-    coordinateArea01
+    coordinateArea01 (by omega)
       (coordinatePlaneQuarterTurn
         (⟨2, by omega⟩ : Fin n) k u)
       (coordinatePlaneQuarterTurn
@@ -182,12 +183,6 @@ theorem coordinatePlaneQuarterTurn_2k_preserves_area
     have hv := congrArg Fin.val h
     simp at hv
     omega
-  have hu0 := coordinatePlaneQuarterTurn_basis_fixed
-    (⟨2, by omega⟩ : Fin n) k
-    (⟨0, by omega⟩ : Fin n) h0i h0k
-  have hu1 := coordinatePlaneQuarterTurn_basis_fixed
-    (⟨2, by omega⟩ : Fin n) k
-    (⟨1, by omega⟩ : Fin n) h1i h1k
   have hcoord0 :
       coordinatePlaneQuarterTurn
         (⟨2, by omega⟩ : Fin n) k u 0 = u 0 := by
@@ -264,11 +259,13 @@ theorem coordinate_stabilizer_equivariant_bilinear_return_vanishes
         (T e0 e1) = T e0 e1 := by
     intro k hk
     have h0 := coordinatePlaneQuarterTurn_basis_fixed
-      (⟨2, by omega⟩ : Fin n) k e0
+      (⟨2, by omega⟩ : Fin n) k
+      (⟨0, by omega⟩ : Fin n)
       (by intro h; have hv := congrArg Fin.val h; simp at hv)
       (by intro h; have hv := congrArg Fin.val h; simp at hv; omega)
     have h1 := coordinatePlaneQuarterTurn_basis_fixed
-      (⟨2, by omega⟩ : Fin n) k e1
+      (⟨2, by omega⟩ : Fin n) k
+      (⟨1, by omega⟩ : Fin n)
       (by intro h; have hv := congrArg Fin.val h; simp at hv; omega)
       (by intro h; have hv := congrArg Fin.val h; simp at hv; omega)
     have h := hequiv2k k hk e0 e1
