@@ -992,6 +992,18 @@ The source is stronger than the degree-counting statement in Theorem 13.7. It as
 Current status: SpatialClosure.lean formalizes only the degree identity n - 2 = 1 ↔ n = 3 (Theorem 13.7). CrossProduct.lean and ThirdDirection.lean formalize coordinate identities and nondegenerate third-direction generation in ℝ³; they do not classify all equivariant linear maps Λ² V* → V* for arbitrary n. Thus Theorem 13.4 itself remains unformalized. In particular, the current finite-coordinate results must not be presented as a proof of the all-dimensions equivariant classification.
 
 
+### Finite three-dimensional inner-product and rotation-covariance extensions
+
+The three-coordinate branch-weight module now also records symmetry,
+additivity and real scalar linearity of the coordinate inner product,
+together with squared Cauchy–Schwarz. A separate
+`Finite3DRotationCovariance.lean` module proves that the cyclic
+coordinate permutation (x,y,z) ↦ (y,z,x) preserves the inner product
+and squared norm and commutes with the coordinate cross product. This
+is one explicit orientation-preserving rotation check. It does not
+prove covariance under every rotation in SO(3), nor the all-dimensional
+equivariant-map classification in Theorem 13.4.
+
 ### Finite three-dimensional branch-weight extension
 
 Added `CRPCRD/FiniteThreeDimensionalBranchWeight.lean`. It defines the squared coordinate norm on `ℝ³` as a branch weight and proves nonnegativity, degree-two homogeneity, orthogonal additivity, positive definiteness, the parallelogram identity, and recovery of the coordinate inner product by polarization. These are finite real-coordinate identities related to the Pythagorean step in Theorem 8.14. They do not establish the theorem's uniqueness claim for arbitrary complex Hilbert spaces and do not prove the unitary-invariance/radial-reduction or continuous-additive-functional-equation steps.
