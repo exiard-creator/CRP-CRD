@@ -95,4 +95,52 @@ theorem finiteGramQuadratic_nonneg {m n : ℕ}
   intro k hk
   exact sq_nonneg _
 
+
+/-- The feature-space coordinate of a coefficient vector. -/
+def finiteGramFeatureCoordinate {m n : ℕ}
+    (φ : Fin m → Fin n → ℝ) (c : Fin m → ℝ) (k : Fin n) : ℝ :=
+  ∑ i, c i * φ i k
+
+/-- The Gram quadratic form is exactly the sum of squared feature
+coordinates. This exposes its nullspace, not only its positivity. -/
+theorem finiteGramQuadratic_eq_feature_norm_sq {m n : ℕ}
+    (φ : Fin m → Fin n → ℝ) (c : Fin m → ℝ) :
+    finiteGramQuadratic φ c =
+      ∑ k, (finiteGramFeatureCoordinate φ c k) ^ 2 := by
+  rw [finiteGramQuadratic_eq_factorized]
+  rfl
+
+/--
+A coefficient vector lies in the nullspace of a finite Gram quadratic
+form exactly when every feature-space coordinate vanishes.
+-/
+theorem finiteGramQuadratic_eq_zero_iff_feature_coordinates
+    {m n : ℕ} (φ : Fin m → Fin n → ℝ) (c : Fin m → ℝ) :
+    finiteGramQuadratic φ c = 0 ↔
+      ∀ k, finiteGramFeatureCoordinate φ c k = 0 := by
+  rw [finiteGramQuadratic_eq_feature_norm_sq]
+  constructor
+  · intro h k
+    have hterm :
+        (finiteGramFeatureCoordinate φ c k) ^ 2 ≤
+          ∑ j, (finiteGramFeatureCoordinate φ c j) ^ 2 :=
+      Finset.single_le_sum
+        (fun j hj => sq_nonneg (finiteGramFeatureCoordinate φ c j))
+        (Finset.mem_univ k)
+    have hnonneg :
+        0 ≤ (finiteGramFeatureCoordinate φ c k) ^ 2 :=
+      sq_nonneg _
+    nlinarith
+  · intro h
+    simp [h]
+
+/-- Every diagonal entry of a finite real Gram kernel is nonnegative. -/
+theorem finiteGramKernel_diagonal_nonneg {m n : ℕ}
+    (φ : Fin m → Fin n → ℝ) (i : Fin m) :
+    0 ≤ finiteGramKernel φ i i := by
+  unfold finiteGramKernel
+  apply Finset.sum_nonneg
+  intro k hk
+  exact sq_nonneg (φ i k)
+
 end CRPCRD.Omnidirectional
