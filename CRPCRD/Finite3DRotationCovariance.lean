@@ -66,7 +66,7 @@ theorem cycle3_cross3_right_orthogonal (u v : Vec3) :
     dot3 (cycle3 v) (cross3 (cycle3 u) (cycle3 v)) = 0 := by
   rw [← cycle3_cross3_covariant]
   rw [← cycle3_preserves_dot]
-  exact dot3_right_cross_eq_zero v (cross3 u v)
+  exact dot3_right_cross_eq_zero u v
 
 
 end CRPCRD.SpatialClosure
