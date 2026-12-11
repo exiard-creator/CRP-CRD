@@ -1295,3 +1295,8 @@ The abstract quadratic proof also does not require the continuity hypothesis sta
 
 
 The finite complex relational Dirichlet energy is also now proved invariant under a common unit-modulus phase applied to the entire amplitude field. This records the expected global U(1) gauge invariance of the finite energy, alongside the Hermitian positive-kernel and diagonal/off-diagonal decomposition results.
+
+
+### General finite-dimensional n ≥ 4 same-type return obstruction
+
+`CRPCRD/FiniteGeneralDimensionalBivectorNoReturn.lean` extends the fixed-stabilizer argument from the four-dimensional coordinate example to every finite coordinate dimension `n ≥ 4`. For each pair of distinct coordinate axes, two further axes exist; quarter-turns in the input plane and in the complementary stabilizer family force the output vector to vanish. Alternation and bilinearity then force the entire pair-to-vector map to be zero. The theorem is stated for an explicit coordinate representation and equivariance under all coordinate-plane quarter-turns; identifying this with the full abstract `SO(V)` exterior-power representation remains a separate step. Lean build verification is pending.
