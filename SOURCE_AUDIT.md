@@ -1023,3 +1023,12 @@ equivariant-map classification in Theorem 13.4.
 ### Finite three-dimensional branch-weight extension
 
 Added `CRPCRD/FiniteThreeDimensionalBranchWeight.lean`. It defines the squared coordinate norm on `ℝ³` as a branch weight and proves nonnegativity, degree-two homogeneity, orthogonal additivity, positive definiteness, the parallelogram identity, and recovery of the coordinate inner product by polarization. These are finite real-coordinate identities related to the Pythagorean step in Theorem 8.14. They do not establish the theorem's uniqueness claim for arbitrary complex Hilbert spaces and do not prove the unitary-invariance/radial-reduction or continuous-additive-functional-equation steps.
+
+
+### Additional finite subgroup and support formalizations
+
+The new `FiniteSO3HalfTurns.lean` module checks the three coordinate-axis π-rotations: involution, preservation of the coordinate inner product and squared norm, and covariance of the cross product. It also records their composition law. These checks cover the coordinate Klein-four subgroup only; they do not establish equivariance under all of SO(3), and they do not close Theorem 13.4.
+
+The existing `TwoTurnReturn.lean` module now includes the exact criterion for relational visibility of the 2π/4π distinction: the two retained-reference intensities differ if and only if the real reference-state pairing is nonzero. This matches the operational qualification in Paper 2, Proposition 3.4. It remains a finite spinor algebra result, not a construction of the global SU(2) → SO(3) covering map or a spin structure.
+
+The new `FiniteWeightedKernelZeros.lean` module proves zero-row, zero-column, and zero-entry results for samples with zero endpoint weights. These are finite consequences of the weighted-kernel formula in Paper 2, Proposition 4.3. The weak-convergence step for discrete measures and the continuous double-integral limit remain unformalized.
