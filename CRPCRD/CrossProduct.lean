@@ -246,4 +246,38 @@ theorem dot3_cauchy_schwarz_eq_iff_cross3_eq_zero
     rw [normSq3_cross3] at hnorm
     linarith
 
+/--
+The three-dimensional cross product vanishes exactly when the
+two input vectors are linearly dependent: either the first vector is
+zero, or the second is a scalar multiple of the first.
+-/
+theorem cross3_eq_zero_iff_parallel (a b : Vec3) :
+    cross3 a b = 0 ↔ a = 0 ∨ ∃ c : ℝ, b = c • a := by
+  constructor
+  · intro hcross
+    by_cases ha : a = 0
+    · exact Or.inl ha
+    · right
+      have hnorm : normSq3 a ≠ 0 := by
+        intro hz
+        exact ha ((normSq3_eq_zero_iff a).mp hz)
+      have htriple := cross3_left_triple_product a b
+      rw [hcross] at htriple
+      simp only [cross3, Pi.zero_apply] at htriple
+      have hcoord : ∀ i, normSq3 a * b i = dot3 a b * a i := by
+        intro i
+        have hi := congrFun htriple i
+        simp [smul3] at hi
+        nlinarith
+      refine ⟨dot3 a b / normSq3 a, ?_⟩
+      ext i
+      have hi := hcoord i
+      simp
+      field_simp [hnorm]
+      nlinarith
+  · rintro (ha | ⟨c, hb⟩)
+    · simp [ha, cross3]
+    · rw [hb, cross3_smul_right, cross3_self]
+      simp
+
 end CRPCRD.SpatialClosure
