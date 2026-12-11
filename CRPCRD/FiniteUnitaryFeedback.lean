@@ -101,7 +101,8 @@ theorem finiteConnectionMemoryFactor_le_inv_one_sub
               exact add_le_add_left
                 (mul_le_mul_of_nonneg_left ih hr0) 1
         _ = 1 / (1 - r) := by
-              field_simp
+              have hne : 1 - r ≠ 0 := ne_of_gt hden
+              field_simp [hne]
               ring
 
 /-- Powers of a damping factor in [0,1) remain at most one. -/
