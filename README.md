@@ -155,3 +155,8 @@ nonnegative radius. The remaining gap to Theorem 8.14 is the
 Hilbert-space step deriving the radial profile from unitary
 invariance, together with the general projection-measurement
 conclusion.
+
+
+### Theorem 8.14 — rational density discharged
+
+AbstractBranchWeightEquation.lean now proves nonneg_rational_density internally, using Mathlib's Archimedean exists_rat_btwn theorem and converting a positive rational's canonical numerator/denominator to natural-number data. The new radialBranchProfile_eq_sq theorem applies this result directly, so the scalar conclusion f(r) = r^2 no longer needs a separately supplied rational-density hypothesis. This remains the scalar functional-equation component only: unitary-invariance-to-radiality on arbitrary complex Hilbert spaces and the general projection-measurement conclusion remain open. The new Lean proofs have not yet been compiled in this environment.
