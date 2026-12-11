@@ -54,8 +54,8 @@ theorem wedge4_add_left (u v w : Vec4) :
 /-- The exterior product is additive in its second input. -/
 theorem wedge4_add_right (u v w : Vec4) :
     wedge4 u (v + w) = wedge4 u v + wedge4 u w := by
-  rw [wedge4_swap, wedge4_add_left, wedge4_swap, wedge4_swap]
-  abel
+  ext i
+  fin_cases i <;> simp [wedge4] <;> ring
 
 /-- The exterior product is homogeneous in its first input. -/
 theorem wedge4_smul_left (a : ℝ) (u v : Vec4) :
@@ -66,7 +66,8 @@ theorem wedge4_smul_left (a : ℝ) (u v : Vec4) :
 /-- The exterior product is homogeneous in its second input. -/
 theorem wedge4_smul_right (a : ℝ) (u v : Vec4) :
     wedge4 u (a • v) = a • wedge4 u v := by
-  rw [wedge4_swap, wedge4_smul_left, smul_neg, neg_smul, wedge4_swap]
+  ext i
+  fin_cases i <;> simp [wedge4] <;> ring
 
 def bivector4_01 : Bivector4 := ![1, 0, 0, 0, 0, 0]
 def bivector4_02 : Bivector4 := ![0, 1, 0, 0, 0, 0]
