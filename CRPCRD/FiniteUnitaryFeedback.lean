@@ -411,16 +411,6 @@ theorem finiteKernelConnectionEvolution_diagonal_observable_bound
       θ r λ c₁ c₂ initial
 
 
-/-- The explicit-Euler feedback step preserves the density-state
-positivity and trace-one invariants. -/
-theorem finiteEulerKernelConnectionStep_preserves_density
-    (h κ k δ λ : ℝ) (readout : FiniteHermitianDensity2 → ℝ)
-    (state : FiniteHermitianDensity2 × ℝ) :
-    (finiteEulerKernelConnectionStep h κ k δ λ readout state).1.IsPositiveSemidefinite ∧
-      (finiteEulerKernelConnectionStep h κ k δ λ readout state).1.trace_one := by
-  exact finiteKernelConnectionStep_preserves_density
-    (δ * h) (finiteEulerDampingFactor (κ * k) δ) (δ * λ) readout state
-
 /-- Iterate the explicit-Euler feedback step with scalar stiffness k. -/
 def finiteEulerKernelConnectionEvolution
     (h κ k δ λ : ℝ) (readout : FiniteHermitianDensity2 → ℝ)
