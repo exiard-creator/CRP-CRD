@@ -27,7 +27,7 @@ theorem branchWeight3_nonneg (v : Vec3) :
 /-- The branch weight is homogeneous of degree two. -/
 theorem branchWeight3_smul (r : ℝ) (v : Vec3) :
     branchWeight3 (r • v) = r ^ 2 * branchWeight3 v := by
-  simp [branchWeight3, normSq3, dot3]
+  simp [branchWeight3, normSq3, dot3, Pi.smul_apply]
   ring
 
 /-- Orthogonal branches have additive squared weights in R^3. -/
