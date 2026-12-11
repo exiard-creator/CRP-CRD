@@ -199,4 +199,41 @@ theorem finiteDiagonalNaimarkLift_isometry
           simp [finiteSpinorNormSq]
 
 
+/--
+Probability assigned to a coarse-grained event consisting of a
+finite subset of POVM outcomes.
+-/
+def finiteDiagonalPOVMEventProbability
+    {N : ℕ} (M : FiniteDiagonalPOVM2 N)
+    (S : Finset (Fin N)) (ρ : FiniteHermitianDensity2) : ℝ :=
+  ∑ k in S, finiteDiagonalPOVMProbability M k ρ
+
+/--
+Coarse-grained outcome probability is the same linear readout with
+the effect populations summed over the selected outcomes.
+-/
+theorem finiteDiagonalPOVMEventProbability_eq
+    {N : ℕ} (M : FiniteDiagonalPOVM2 N)
+    (S : Finset (Fin N)) (ρ : FiniteHermitianDensity2) :
+    finiteDiagonalPOVMEventProbability M S ρ =
+      ρ.a * (∑ k in S, (M.effects k).e0) +
+        ρ.d * (∑ k in S, (M.effects k).e1) := by
+  unfold finiteDiagonalPOVMEventProbability
+    finiteDiagonalPOVMProbability finiteDiagonalEffectProbability
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
+
+/--
+Coarse graining over two disjoint sets is additive: merging
+disjoint outcome classes does not change their total probability.
+-/
+theorem finiteDiagonalPOVMEventProbability_union
+    {N : ℕ} (M : FiniteDiagonalPOVM2 N)
+    (S T : Finset (Fin N)) (hdisj : Disjoint S T)
+    (ρ : FiniteHermitianDensity2) :
+    finiteDiagonalPOVMEventProbability M (S ∪ T) ρ =
+      finiteDiagonalPOVMEventProbability M S ρ +
+        finiteDiagonalPOVMEventProbability M T ρ := by
+  simp [finiteDiagonalPOVMEventProbability, Finset.sum_union, hdisj]
+
+
 end CRPCRD
