@@ -38,6 +38,7 @@ import CRPCRD.GaugeTransport
 import CRPCRD.FinitePullbackConnection
 import CRPCRD.FiniteGaugeCovariantDerivative
 import CRPCRD.FiniteCurvatureEnergy
+import CRPCRD.FiniteHolonomyFeedback
 import CRPCRD.FiniteBlockMemory
 import CRPCRD.FiniteNonlinearMemory
 import CRPCRD.FiniteStochasticEvolution
