@@ -176,3 +176,8 @@ The equivalence interface now exposes separate norm-preservation, injectivity, a
 ### Finite rotation covariance — cross-product consequences
 
 `Finite3DRotationCovariance.lean` now carries the cyclic coordinate rotation through the cross product: the squared norm of the generated cross-product vector is unchanged, and the two orthogonality identities remain valid after rotation. `FiniteSO3HalfTurns.lean` adds the corresponding squared-cross-product-norm invariance for the three coordinate half-turns. These are additional exact checks for the finite subgroup elements represented in the files; they do not establish covariance under arbitrary rotations in SO(3), nor the full classification of Theorem 13.4. The additions have not been checked by a Lean build.
+
+
+### Further coordinate-rotation invariants
+
+The coordinate half-turn module now proves preservation of both cross-product orthogonality relations and of the scalar triple product under each of the three coordinate-axis half-turns. The cyclic-rotation module also proves scalar-triple-product preservation and packages the two orthogonality identities with oriented-volume preservation. These are explicit finite subgroup checks in the coordinate model; they do not establish covariance under arbitrary elements of SO(3), nor the classification in Theorem 13.4. The additions have not been verified by a repository-wide Lean build.
