@@ -789,9 +789,11 @@ in progress:
 - Discrete pullback of edge connections, compatibility with exact gauge changes, triangle-curvature and path-integral pullback, closed-loop additive holonomy invariance, and functoriality under composition.
 
 No full `lake build` has been run on the current repository
-state after the additions listed above. A static scan of all 35
-modules imported by CRPCRD.lean found no `sorry`, `admit`, or `axiom`
-placeholders; this is not a substitute for compilation. Warnings previously reported
+state after the additions listed above. The preceding static scan of
+the 34-module import set found no `sorry`, `admit`, or `axiom`
+placeholders; the subsequently added FinitePullbackConnection.lean
+was checked separately and also contains none. These source scans
+are not a substitute for compilation. Warnings previously reported
 in AbstractIndependence.lean concerned unreachable tactics and
 redundant `ring` calls; they did not prevent the earlier full build
 from succeeding. No claim is made that the full source papers, their
