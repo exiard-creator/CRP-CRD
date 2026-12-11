@@ -256,7 +256,11 @@ from Sections 8, 10, and 16 of the first paper:
   coherence. Theorem 8.28's general spectrum-broadcast measurement
   protocol, independent observer readouts, and nondisturbing
   consensus remain unformalized.
-- Corollary 10.2: the canonical commutator remains unformalized.
+- Corollary 10.2: FiniteCCRObstruction.lean proves the
+  finite-dimensional trace obstruction: no finite complex matrix
+  pair can satisfy [X,P] = iℏI for nonzero ℏ. The paper's continuum
+  canonical commutator and its unbounded-operator domain assumptions
+  remain unformalized.
 - Theorem 10.7: FiniteFisherInformation.lean proves the finite
   weighted-sum amplitude–phase decomposition of momentum variance
   into phase-gradient variance and the nonnegative Fisher term
@@ -841,6 +845,7 @@ in progress:
 - Finite repeatable-record overlap identity and orthogonality of unchanged system states for distinguishable records.
 - Finite multi-fragment record-overlap product, orthogonal-record suppression of off-diagonal coherence, and normalized branch populations.
 - Finite amplitude–phase momentum-variance decomposition into phase-gradient variance and nonnegative Fisher information.
+- Finite-dimensional canonical-commutator trace obstruction for nonzero ℏ.
 - Idempotent pointer-projector commutant equivalence with invariance of range and kernel.
 - The noncommutative CHSH square identity for binary involutions with cross-party commutation.
 
@@ -852,9 +857,10 @@ placeholders. The subsequently added FinitePullbackConnection.lean,
 FiniteHermitianCurrent.lean, FiniteDiagonalPOVM.lean,
 FiniteCHSHOperator.lean, FiniteDecoherence.lean,
 FiniteRepeatableRecords.lean, FinitePointerCommutant.lean,
-FiniteBroadcastRecords.lean and FiniteFisherInformation.lean,
-together with the latest TwoTurnReturn.lean additions, were checked
-separately and contain none. These source scans are not a substitute for compilation. Warnings previously reported
+FiniteBroadcastRecords.lean, FiniteFisherInformation.lean,
+and FiniteCCRObstruction.lean, together with the latest
+TwoTurnReturn.lean additions, were checked separately and contain
+none. These source scans are not a substitute for compilation. Warnings previously reported
 in AbstractIndependence.lean concerned unreachable tactics and
 redundant `ring` calls; they did not prevent the earlier full build
 from succeeding. No claim is made that the full source papers, their
