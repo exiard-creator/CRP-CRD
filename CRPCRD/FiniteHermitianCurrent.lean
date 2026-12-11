@@ -41,7 +41,7 @@ equals minus the outgoing-current divergence. -/
 def finiteHermitianEdgeCurrent {n : ℕ}
     (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
     (i j : Fin n) : ℝ :=
-  -2 * (Complex.conj (ψ i) * H i j * ψ j).im
+  -2 * (Complex.conj (ψ i) * (H i j * ψ j)).im
 
 /-- The finite Schrödinger vector field satisfies the exact
 discrete continuity equation: density rate plus outgoing-current
@@ -77,8 +77,13 @@ theorem finiteQuantumContinuityEquation
   unfold finiteQuantumDensityDerivative finiteSchrodingerDerivative
     finiteHamiltonianAction finiteHermitianCurrentDivergence
     finiteHermitianEdgeCurrent
-  rw [hmul, himsum]
-  simp only [Finset.sum_neg_distrib]
+  have hscale :
+      (∑ j, (-2 : ℝ) *
+        (Complex.conj (ψ i) * (H i j * ψ j)).im) =
+      -2 * ∑ j,
+        (Complex.conj (ψ i) * (H i j * ψ j)).im := by
+    rw [Finset.mul_sum]
+  rw [hmul, himsum, hscale]
   ring
 
 /-- Hermitian pair couplings induce an antisymmetric edge current. -/
@@ -89,10 +94,10 @@ theorem finiteHermitianEdgeCurrent_antisymmetric
     finiteHermitianEdgeCurrent H ψ j i =
       -finiteHermitianEdgeCurrent H ψ i j := by
   have hterm :
-      Complex.conj (ψ j) * H j i * ψ i =
-        Complex.conj (Complex.conj (ψ i) * H i j * ψ j) := by
+      Complex.conj (ψ j) * (H j i * ψ i) =
+        Complex.conj (Complex.conj (ψ i) * (H i j * ψ j)) := by
     simp [hH i j, mul_assoc, mul_comm, mul_left_comm]
-  simp [finiteHermitianEdgeCurrent, hterm]
+  simp [finiteHermitianEdgeCurrent, hterm, Complex.conj_im]
 
 /-- Imaginary part commutes with a finite sum of complex numbers. -/
 private theorem finiteComplex_im_sum {α : Type*}
