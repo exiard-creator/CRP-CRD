@@ -35,6 +35,30 @@ def discreteGaugeTransform
     (χ : DiscreteGaugeParameter V) : DiscreteConnection V :=
   fun i j => A i j + discreteGaugeDifferential χ i j
 
+/-- Gauge transformation of a real phase field. -/
+def discretePhaseGaugeTransform
+    {V : Type*} (ℏ : ℝ) (S χ : V → ℝ) : V → ℝ :=
+  fun x => S x + ℏ * χ x
+
+/-- Gauge-invariant discrete phase-gradient form dS − ℏA. -/
+def discretePhaseVelocity
+    {V : Type*} (ℏ : ℝ) (S : V → ℝ)
+    (A : DiscreteConnection V) (i j : V) : ℝ :=
+  S j - S i - ℏ * A i j
+
+/-- The discrete phase-gradient form is invariant under simultaneous
+phase and connection gauge transformations. -/
+theorem discretePhaseVelocity_gauge_invariant
+    {V : Type*} (ℏ : ℝ) (S χ : V → ℝ)
+    (A : DiscreteConnection V) (i j : V) :
+    discretePhaseVelocity ℏ
+      (discretePhaseGaugeTransform ℏ S χ)
+      (discreteGaugeTransform A χ) i j =
+    discretePhaseVelocity ℏ S A i j := by
+  simp [discretePhaseVelocity, discretePhaseGaugeTransform,
+    discreteGaugeTransform, discreteGaugeDifferential]
+  ring
+
 /-- Pull a vertex scalar back along a map of vertex sets. -/
 def discretePullbackScalar
     {M Q : Type*} (q : M → Q) (χ : DiscreteGaugeParameter Q) :
