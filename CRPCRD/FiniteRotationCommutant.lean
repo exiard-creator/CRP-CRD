@@ -1,0 +1,157 @@
+import Mathlib
+import CRPCRD.FiniteSO3HalfTurns
+
+/-!
+# Commutant of the coordinate rotation subgroup
+
+A real-linear endomorphism of the three-dimensional coordinate
+representation that commutes with the three coordinate half-turns
+and the cyclic coordinate rotation is a scalar multiple of the
+identity. This is a finite-generator commutant statement, not yet
+the full SO(3)-equivariance theorem.
+-/
+
+namespace CRPCRD.SpatialClosure
+
+def basisX3 : Vec3 := ![1, 0, 0]
+def basisY3 : Vec3 := ![0, 1, 0]
+def basisZ3 : Vec3 := ![0, 0, 1]
+
+theorem linearMap_basisX3_has_no_yz
+    (T : Vec3 →ₗ[ℝ] Vec3)
+    (hX : ∀ v, T (halfTurnX v) = halfTurnX (T v)) :
+    T basisX3 1 = 0 ∧ T basisX3 2 = 0 := by
+  have h := hX basisX3
+  have hfix : halfTurnX basisX3 = basisX3 := by
+    ext i
+    fin_cases i <;> simp [halfTurnX, basisX3]
+  rw [hfix] at h
+  constructor
+  · have hc := congrFun h 1
+    simp [halfTurnX] at hc
+    linarith
+  · have hc := congrFun h 2
+    simp [halfTurnX] at hc
+    linarith
+
+theorem linearMap_basisY3_has_no_xz
+    (T : Vec3 →ₗ[ℝ] Vec3)
+    (hY : ∀ v, T (halfTurnY v) = halfTurnY (T v)) :
+    T basisY3 0 = 0 ∧ T basisY3 2 = 0 := by
+  have h := hY basisY3
+  have hfix : halfTurnY basisY3 = basisY3 := by
+    ext i
+    fin_cases i <;> simp [halfTurnY, basisY3]
+  rw [hfix] at h
+  constructor
+  · have hc := congrFun h 0
+    simp [halfTurnY] at hc
+    linarith
+  · have hc := congrFun h 2
+    simp [halfTurnY] at hc
+    linarith
+
+theorem linearMap_basisZ3_has_no_xy
+    (T : Vec3 →ₗ[ℝ] Vec3)
+    (hZ : ∀ v, T (halfTurnZ v) = halfTurnZ (T v)) :
+    T basisZ3 0 = 0 ∧ T basisZ3 1 = 0 := by
+  have h := hZ basisZ3
+  have hfix : halfTurnZ basisZ3 = basisZ3 := by
+    ext i
+    fin_cases i <;> simp [halfTurnZ, basisZ3]
+  rw [hfix] at h
+  constructor
+  · have hc := congrFun h 0
+    simp [halfTurnZ] at hc
+    linarith
+  · have hc := congrFun h 1
+    simp [halfTurnZ] at hc
+    linarith
+
+/-- Commutation with the coordinate half-turns forces the matrix
+of T to be diagonal in the standard coordinate basis. -/
+theorem linearMap_coordinate_basis_diagonal
+    (T : Vec3 →ₗ[ℝ] Vec3)
+    (hX : ∀ v, T (halfTurnX v) = halfTurnX (T v))
+    (hY : ∀ v, T (halfTurnY v) = halfTurnY (T v))
+    (hZ : ∀ v, T (halfTurnZ v) = halfTurnZ (T v)) :
+    T basisX3 1 = 0 ∧ T basisX3 2 = 0 ∧
+    T basisY3 0 = 0 ∧ T basisY3 2 = 0 ∧
+    T basisZ3 0 = 0 ∧ T basisZ3 1 = 0 :=
+  ⟨(linearMap_basisX3_has_no_yz T hX).1,
+   (linearMap_basisX3_has_no_yz T hX).2,
+   (linearMap_basisY3_has_no_xz T hY).1,
+   (linearMap_basisY3_has_no_xz T hY).2,
+   (linearMap_basisZ3_has_no_xy T hZ).1,
+   (linearMap_basisZ3_has_no_xy T hZ).2⟩
+
+/-- The cyclic rotation identifies the three diagonal coefficients. -/
+theorem linearMap_diagonal_coefficients_equal
+    (T : Vec3 →ₗ[ℝ] Vec3)
+    (hC : ∀ v, T (cycle3 v) = cycle3 (T v))
+    (hX : ∀ v, T (halfTurnX v) = halfTurnX (T v))
+    (hY : ∀ v, T (halfTurnY v) = halfTurnY (T v))
+    (hZ : ∀ v, T (halfTurnZ v) = halfTurnZ (T v)) :
+    T basisX3 0 = T basisY3 1 ∧
+    T basisY3 1 = T basisZ3 2 := by
+  have hdiag := linearMap_coordinate_basis_diagonal T hX hY hZ
+  have hcX := hC basisX3
+  have hcZ := hC basisZ3
+  have hcycleX : cycle3 basisX3 = basisZ3 := by
+    ext i
+    fin_cases i <;> simp [cycle3, basisX3, basisZ3]
+  have hcycleZ : cycle3 basisZ3 = basisY3 := by
+    ext i
+    fin_cases i <;> simp [cycle3, basisZ3, basisY3]
+  rw [hcycleX] at hcX
+  rw [hcycleZ] at hcZ
+  constructor
+  · have hc := congrFun hcX 2
+    simp [cycle3] at hc
+    exact hc.symm
+  · have hc := congrFun hcZ 1
+    simp [cycle3] at hc
+    exact hc.symm
+
+/-- Every endomorphism commuting with the three coordinate
+half-turns and the cyclic rotation is a scalar multiple of identity. -/
+theorem coordinate_rotation_commutant_is_scalar
+    (T : Vec3 →ₗ[ℝ] Vec3)
+    (hC : ∀ v, T (cycle3 v) = cycle3 (T v))
+    (hX : ∀ v, T (halfTurnX v) = halfTurnX (T v))
+    (hY : ∀ v, T (halfTurnY v) = halfTurnY (T v))
+    (hZ : ∀ v, T (halfTurnZ v) = halfTurnZ (T v)) :
+    ∃ c : ℝ, ∀ v, T v = c • v := by
+  let c : ℝ := T basisX3 0
+  have hdiag := linearMap_coordinate_basis_diagonal T hX hY hZ
+  have hcoeff := linearMap_diagonal_coefficients_equal T hC hX hY hZ
+  have hx : T basisX3 = c • basisX3 := by
+    ext i
+    fin_cases i
+    · rfl
+    · exact hdiag.1
+    · exact hdiag.2.1
+  have hy : T basisY3 = c • basisY3 := by
+    ext i
+    fin_cases i
+    · exact hdiag.2.2.1.symm.trans (by rw [hcoeff.1])
+    · simp [c]
+      exact hcoeff.1.symm
+    · exact hdiag.2.2.2.1
+  have hz : T basisZ3 = c • basisZ3 := by
+    ext i
+    fin_cases i
+    · exact hdiag.2.2.2.2.1
+    · exact hdiag.2.2.2.2.2
+    · simp [c]
+      exact hcoeff.2.symm.trans hcoeff.1
+  refine ⟨c, ?_⟩
+  intro v
+  have hv : v = v 0 • basisX3 + v 1 • basisY3 + v 2 • basisZ3 := by
+    ext i
+    fin_cases i <;> simp [basisX3, basisY3, basisZ3]
+  rw [hv, map_add, map_add, map_smul, map_smul, map_smul, hx, hy, hz]
+  ext i
+  fin_cases i <;> simp [basisX3, basisY3, basisZ3, c] <;> ring
+
+end CRPCRD.SpatialClosure
