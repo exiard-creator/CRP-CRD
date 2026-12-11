@@ -93,4 +93,63 @@ theorem squaredRadiusBranchProfile_eq_id_gives_square
     f r = r ^ 2 :=
   (squaredRadiusBranchProfile_eq_id_iff f).mp h r hr
 
+
+/--
+Nonnegativity of the squared-radius profile makes its additive law
+monotone on the nonnegative reals. This is the order-theoretic step
+needed before the continuity/rational-density argument in Theorem 8.14.
+-/
+theorem squaredRadiusBranchProfile_monotone
+    (f : ℝ → ℝ)
+    (hadd : ∀ x y : ℝ, 0 ≤ x → 0 ≤ y →
+      squaredRadiusBranchProfile f (x + y) =
+        squaredRadiusBranchProfile f x +
+          squaredRadiusBranchProfile f y)
+    (hnonneg : ∀ x : ℝ, 0 ≤ x →
+      0 ≤ squaredRadiusBranchProfile f x)
+    {x y : ℝ} (hxy : x ≤ y) (hx : 0 ≤ x) :
+    squaredRadiusBranchProfile f x ≤ squaredRadiusBranchProfile f y := by
+  have hdiff : 0 ≤ y - x := sub_nonneg.mpr hxy
+  have h := hadd x (y - x) hx hdiff
+  have hnon := hnonneg (y - x) hdiff
+  rw [← h]
+  linarith
+
+/-- The normalized additive squared-radius profile agrees with the
+identity on every nonnegative natural number. -/
+theorem squaredRadiusBranchProfile_natCast
+    (f : ℝ → ℝ)
+    (hadd : ∀ x y : ℝ, 0 ≤ x → 0 ≤ y →
+      squaredRadiusBranchProfile f (x + y) =
+        squaredRadiusBranchProfile f x +
+          squaredRadiusBranchProfile f y)
+    (hone : squaredRadiusBranchProfile f 1 = 1) :
+    ∀ n : ℕ, squaredRadiusBranchProfile f (n : ℝ) = (n : ℝ) := by
+  intro n
+  induction n with
+  | zero =>
+      have hzero := hadd 0 0 (le_refl 0) (le_refl 0)
+      simp only [zero_add] at hzero
+      linarith
+  | succ n ih =>
+      have hn : 0 ≤ (n : ℝ) := Nat.cast_nonneg n
+      have h := hadd (n : ℝ) 1 hn (by norm_num)
+      rw [ih, hone] at h
+      simpa [Nat.cast_succ] using h
+
+/-- The additive law also fixes every nonnegative integer input;
+this packages the natural-number case in the form used by the
+monotonicity squeeze argument. -/
+theorem squaredRadiusBranchProfile_nonneg_intCast
+    (f : ℝ → ℝ)
+    (hadd : ∀ x y : ℝ, 0 ≤ x → 0 ≤ y →
+      squaredRadiusBranchProfile f (x + y) =
+        squaredRadiusBranchProfile f x +
+          squaredRadiusBranchProfile f y)
+    (hone : squaredRadiusBranchProfile f 1 = 1)
+    (n : ℕ) :
+    squaredRadiusBranchProfile f (n : ℤ) = (n : ℤ) := by
+  have hn := squaredRadiusBranchProfile_natCast f hadd hone n
+  simpa using hn
+
 end CRPCRD
