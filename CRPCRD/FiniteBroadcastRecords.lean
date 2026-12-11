@@ -171,4 +171,33 @@ theorem finiteBroadcastObservers_agree_on_branch
   simp [finiteBroadcastPointerProjector]
 
 
+
+/--
+A branch's total self-overlap is one when every environment fragment
+contains a normalized record for that branch.
+-/
+theorem finiteFragmentOverlapProduct_self_eq_one
+    {K R : ℕ} (overlap : Fin R → Fin K → Fin K → ℂ)
+    (k : Fin K)
+    (hnorm : ∀ r, overlap r k k = 1) :
+    finiteFragmentOverlapProduct overlap k k = 1 := by
+  unfold finiteFragmentOverlapProduct
+  simp [hnorm]
+
+/--
+The diagonal reduced coherence is the branch amplitude times its
+complex conjugate whenever all fragment records are normalized.
+This identifies the reduced diagonal with the original branch
+population without imposing orthogonality between distinct labels.
+-/
+theorem finiteBroadcastReducedCoherence_diagonal_eq
+    {K R : ℕ} (c : Fin K → ℂ)
+    (overlap : Fin R → Fin K → Fin K → ℂ)
+    (k : Fin K)
+    (hnorm : ∀ r, overlap r k k = 1) :
+    finiteBroadcastReducedCoherence c overlap k k =
+      c k * Complex.conj (c k) := by
+  simp [finiteBroadcastReducedCoherence,
+    finiteFragmentOverlapProduct_self_eq_one overlap k hnorm]
+
 end CRPCRD
