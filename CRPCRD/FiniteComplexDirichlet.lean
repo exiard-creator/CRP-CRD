@@ -1,4 +1,5 @@
 import Mathlib
+import CRPCRD.FiniteComplexGramKernel
 
 /-!
 # Finite complex relational Dirichlet form
@@ -35,6 +36,34 @@ theorem finiteComplexRelationalKernel_diagonal {n : ℕ}
     finiteComplexRelationalKernel ψ i i =
       (Complex.normSq (ψ i) : ℂ) := by
   simp [finiteComplexRelationalKernel, Complex.mul_conj]
+
+
+/-- The rank-one relational kernel is a finite complex Gram kernel:
+use the conjugated amplitude as the single feature coordinate. -/
+theorem finiteComplexRelationalKernel_eq_gram {n : ℕ}
+    (ψ : Fin n → ℂ) :
+    finiteComplexRelationalKernel ψ =
+      finiteComplexGramKernel
+        (fun i (_ : Fin 1) => Complex.conj (ψ i)) := by
+  funext i j
+  simp [finiteComplexRelationalKernel, finiteComplexGramKernel]
+
+/-- The rank-one complex relational kernel is positive semidefinite. -/
+theorem finiteComplexRelationalKernel_positive {n : ℕ}
+    (ψ : Fin n → ℂ) (c : Fin n → ℂ) :
+    0 ≤
+      (finiteComplexKernelQuadratic (finiteComplexRelationalKernel ψ) c).re ∧
+      (finiteComplexKernelQuadratic (finiteComplexRelationalKernel ψ) c).im = 0 := by
+  rw [finiteComplexRelationalKernel_eq_gram]
+  exact finiteComplexGramKernel_positive
+    (fun i (_ : Fin 1) => Complex.conj (ψ i)) c
+
+/-- Package the rank-one relational kernel as a finite Hermitian
+positive kernel. -/
+def finiteComplexRelationalPositiveKernel {n : ℕ}
+    (ψ : Fin n → ℂ) : FiniteComplexPositiveKernel n :=
+  finiteComplexGramPositiveKernel
+    (fun i (_ : Fin 1) => Complex.conj (ψ i))
 
 /-- Finite complex relational Dirichlet energy. -/
 def finiteComplexRelationalDirichlet {n : ℕ}
