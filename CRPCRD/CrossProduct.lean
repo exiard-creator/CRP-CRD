@@ -280,7 +280,50 @@ theorem cross3_eq_zero_iff_parallel (a b : Vec3) :
     · rw [hb, cross3_smul_right, cross3_self]
       simp
 
+/--
+If the first vector is nonzero and the second is not its scalar
+multiple, the generated third direction is nonzero. This is the
+nondegeneracy clause in Proposition 13.9.
+-/
+theorem cross3_ne_zero_of_independent_pair
+    (a b : Vec3) (ha : a ≠ 0)
+    (hparallel : ¬ ∃ c : ℝ, b = c • a) :
+    cross3 a b ≠ 0 := by
+  intro hzero
+  have hdep := (cross3_eq_zero_iff_parallel a b).mp hzero
+  rcases hdep with h | ⟨c, hc⟩
+  · exact ha h
+  · exact hparallel ⟨c, hc⟩
+
+/-- Under the same nondegeneracy condition, the generated third
+direction has strictly positive squared length. -/
+theorem cross3_normSq_pos_of_independent_pair
+    (a b : Vec3) (ha : a ≠ 0)
+    (hparallel : ¬ ∃ c : ℝ, b = c • a) :
+    0 < normSq3 (cross3 a b) := by
+  have hne : normSq3 (cross3 a b) ≠ 0 := by
+    intro hz
+    exact cross3_ne_zero_of_independent_pair a b ha hparallel
+      ((normSq3_eq_zero_iff (cross3 a b)).mp hz)
+  have hnonneg := normSq3_nonneg (cross3 a b)
+  by_contra hnot
+  have hz : normSq3 (cross3 a b) = 0 := le_antisymm (le_of_not_gt hnot) hnonneg
+  exact hne hz
+
+/-- The generated third direction is nonzero and orthogonal to
+both inputs whenever the input pair is linearly independent. -/
+theorem cross3_is_nonzero_and_orthogonal
+    (a b : Vec3) (ha : a ≠ 0)
+    (hparallel : ¬ ∃ c : ℝ, b = c • a) :
+    cross3 a b ≠ 0 ∧
+      dot3 a (cross3 a b) = 0 ∧
+      dot3 b (cross3 a b) = 0 :=
+  ⟨cross3_ne_zero_of_independent_pair a b ha hparallel,
+    dot3_left_cross_eq_zero a b,
+    dot3_right_cross_eq_zero a b⟩
+
 /-- The scalar triple product is alternating in its three inputs. -/
+
 theorem dot3_cross3_swap_last_two (a b c : Vec3) :
     dot3 a (cross3 b c) = -dot3 a (cross3 c b) := by
   rw [cross3_swap c b]
