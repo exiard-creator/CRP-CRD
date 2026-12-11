@@ -267,3 +267,6 @@ The three-dimensional intertwiner result has been strengthened from four explici
 ### Finite reference-routed transport and path changes
 
 `CRPCRD/FiniteReferenceRoutedKernel.lean` specializes Theorem 8.5 to a finite family of complex feature vectors. Each endpoint is multiplied by its own selected transport phase into a common reference fiber; the resulting relation kernel is exactly a complex Gram kernel and is therefore Hermitian and positive semidefinite even when the phases vary with direction. A change of path at endpoint i by a unit phase ρᵢ changes the kernel by `conj(ρᵢ) K(i,j) ρⱼ`; diagonal populations remain invariant. This formalizes the finite algebraic content of coherent reference routing and its endpoint-holonomy covariance, not continuous path integrals or bundle topology. Lean build verification is pending.
+
+
+The reference-routed finite kernel is now also packaged as a `FiniteComplexPositiveKernel`, and `finiteWeightedReferenceRoutedKernel_positive` combines it with the nonnegative finite quadrature-weight theorem. Thus both coherent endpoint transport and nonnegative finite sampling preserve the sesquilinear positive-kernel condition in the finite model. Continuous-measure limits remain outside the current formalization.
