@@ -889,6 +889,7 @@ in progress:
 - Exact four-cell double-odd phase contrast and cancellation of preparation-only and loop-only terms.
 - Finite weighted-graph Dirichlet positivity, expanded off-diagonal kernel identity, and exact constant-profile characterization of the zero-energy kernel for positive complete graphs.
 - Nonnegativity, strict monotonicity, injectivity, and unique zero mode of the scalar spherical degree eigenvalue ℓ(ℓ+1), finite spectral-sector support, and preservation under block-diagonal mode coupling.
+- Finite complex weighted-kernel sampling: Hermiticity and the exact square-root-weighted quadratic-form identity, with positivity inherited from the original finite sesquilinear kernel.
 - Finite antisymmetric-current divergence cancellation and total-density conservation.
 - Finite phase-increment telescoping and preservation of its integer winding label under endpoint-preserving perturbations.
 - Discrete curl-of-gradient and divergence-of-curl cancellation for three pairwise-commuting linear operators.
