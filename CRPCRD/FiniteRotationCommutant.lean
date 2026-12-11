@@ -154,4 +154,103 @@ theorem coordinate_rotation_commutant_is_scalar
   ext i
   fin_cases i <;> simp [basisX3, basisY3, basisZ3, c] <;> ring
 
+
+/-- Linear-map versions of the four proper coordinate rotations. -/
+def cycle3Linear : Vec3 →ₗ[ℝ] Vec3 where
+  toFun := cycle3
+  map_add' u v := by
+    ext i
+    fin_cases i <;> simp [cycle3]
+  map_smul' a v := by
+    ext i
+    fin_cases i <;> simp [cycle3]
+
+def halfTurnXLinear : Vec3 →ₗ[ℝ] Vec3 where
+  toFun := halfTurnX
+  map_add' u v := by
+    ext i
+    fin_cases i <;> simp [halfTurnX]
+  map_smul' a v := by
+    ext i
+    fin_cases i <;> simp [halfTurnX]
+
+def halfTurnYLinear : Vec3 →ₗ[ℝ] Vec3 where
+  toFun := halfTurnY
+  map_add' u v := by
+    ext i
+    fin_cases i <;> simp [halfTurnY]
+  map_smul' a v := by
+    ext i
+    fin_cases i <;> simp [halfTurnY]
+
+def halfTurnZLinear : Vec3 →ₗ[ℝ] Vec3 where
+  toFun := halfTurnZ
+  map_add' u v := by
+    ext i
+    fin_cases i <;> simp [halfTurnZ]
+  map_smul' a v := by
+    ext i
+    fin_cases i <;> simp [halfTurnZ]
+
+/-- In three dimensions, a proper rotation is characterized here as
+a real-linear map preserving the Euclidean inner product and the
+oriented cross product. The latter condition records orientation. -/
+def IsProperRotation3 (R : Vec3 →ₗ[ℝ] Vec3) : Prop :=
+  (∀ u v, dot3 (R u) (R v) = dot3 u v) ∧
+  (∀ u v, R (cross3 u v) = cross3 (R u) (R v))
+
+theorem cycle3Linear_isProperRotation3 :
+    IsProperRotation3 cycle3Linear := by
+  constructor
+  · intro u v
+    exact cycle3_preserves_dot u v
+  · intro u v
+    exact cycle3_cross3_covariant u v
+
+theorem halfTurnXLinear_isProperRotation3 :
+    IsProperRotation3 halfTurnXLinear := by
+  constructor
+  · intro u v
+    exact halfTurnX_preserves_dot u v
+  · intro u v
+    exact halfTurnX_cross3_covariant u v
+
+theorem halfTurnYLinear_isProperRotation3 :
+    IsProperRotation3 halfTurnYLinear := by
+  constructor
+  · intro u v
+    exact halfTurnY_preserves_dot u v
+  · intro u v
+    exact halfTurnY_cross3_covariant u v
+
+theorem halfTurnZLinear_isProperRotation3 :
+    IsProperRotation3 halfTurnZLinear := by
+  constructor
+  · intro u v
+    exact halfTurnZ_preserves_dot u v
+  · intro u v
+    exact halfTurnZ_cross3_covariant u v
+
+/-- Equivariance under every proper rotation in the three-dimensional
+coordinate representation implies the scalar-identity classification.
+The proof only needs the four explicit proper rotations above. -/
+theorem properRotationEquivariant_endomorphism_is_scalar
+    (T : Vec3 →ₗ[ℝ] Vec3)
+    (hR : ∀ R : Vec3 →ₗ[ℝ] Vec3, IsProperRotation3 R →
+      ∀ v, T (R v) = R (T v)) :
+    ∃ c : ℝ, ∀ v, T v = c • v := by
+  apply coordinate_rotation_commutant_is_scalar T
+  · intro v
+    simpa [cycle3Linear] using
+      hR cycle3Linear cycle3Linear_isProperRotation3 v
+  · intro v
+    simpa [halfTurnXLinear] using
+      hR halfTurnXLinear halfTurnXLinear_isProperRotation3 v
+  · intro v
+    simpa [halfTurnYLinear] using
+      hR halfTurnYLinear halfTurnYLinear_isProperRotation3 v
+  · intro v
+    simpa [halfTurnZLinear] using
+      hR halfTurnZLinear halfTurnZLinear_isProperRotation3 v
+
 end CRPCRD.SpatialClosure
