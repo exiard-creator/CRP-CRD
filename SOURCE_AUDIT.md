@@ -1036,7 +1036,7 @@ The new `FiniteWeightedKernelZeros.lean` module proves zero-row, zero-column, an
 
 ### Theorem 8.14 — squared-radius functional equation
 
-The `AbstractBranchWeightEquation.lean` module formalizes the substitution in the source proof after equation (51). Assuming the Pythagorean profile identity `f(sqrt(r²+s²)) = f(r) + f(s)` for nonnegative radii, it proves that `g(x)=f(sqrt x)` is additive on nonnegative inputs, and transfers unit normalization and nonnegativity to `g`. It now also proves that `g(x)=x` on the nonnegative domain is equivalent to `f(r)=r²` for nonnegative radii. This closes the final algebraic translation step, but not the continuity-based proof that an additive `g` is linear, nor the derivation of radiality from unitary invariance. The full theorem remains open.
+The `AbstractBranchWeightEquation.lean` module formalizes the substitution in the source proof after equation (51). Assuming the Pythagorean profile identity `f(sqrt(r²+s²)) = f(r) + f(s)` for nonnegative radii, it proves that `g(x)=f(sqrt x)` is additive on nonnegative inputs, and transfers unit normalization and nonnegativity to `g`. It now also proves that `g(x)=x` on the nonnegative domain is equivalent to `f(r)=r²` for nonnegative radii. The module additionally proves that nonnegativity and additivity make `g` monotone on the nonnegative reals, and that unit normalization fixes `g` on all nonnegative natural-number inputs. The continuity/rational-density step extending this to every nonnegative real input, and the derivation of radiality from unitary invariance, remain open. The full theorem remains open.
 
 
 ### Theorem 13.4 — two-dimensional stabilizer obstruction
