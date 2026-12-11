@@ -1032,3 +1032,9 @@ The new `FiniteSO3HalfTurns.lean` module checks the three coordinate-axis π-rot
 The existing `TwoTurnReturn.lean` module now includes the exact criterion for relational visibility of the 2π/4π distinction: the two retained-reference intensities differ if and only if the real reference-state pairing is nonzero. This matches the operational qualification in Paper 2, Proposition 3.4. It remains a finite spinor algebra result, not a construction of the global SU(2) → SO(3) covering map or a spin structure.
 
 The new `FiniteWeightedKernelZeros.lean` module proves zero-row, zero-column, and zero-entry results for samples with zero endpoint weights. These are finite consequences of the weighted-kernel formula in Paper 2, Proposition 4.3. The weak-convergence step for discrete measures and the continuous double-integral limit remain unformalized.
+
+
+### Theorem 8.14 — squared-radius functional equation
+
+The new `AbstractBranchWeightEquation.lean` module formalizes the substitution in the source proof after equation (51). Assuming the Pythagorean profile identity
+`f(sqrt(r²+s²)) = f(r) + f(s)` for nonnegative radii, it proves that `g(x)=f(sqrt x)` is additive on nonnegative inputs. It also transfers unit normalization and nonnegativity to `g`. This is a genuine intermediate step of Theorem 8.14, but it does not prove that a continuous additive function is linear, and it does not derive the radial profile from unitary invariance. The full theorem remains open.
