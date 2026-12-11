@@ -1245,3 +1245,8 @@ The orthogonal-unit-direction premise has now also been discharged: `CRPCRD/Fini
 
 
 The three-dimensional intertwiner result has been strengthened from four explicit generator assumptions to a proper-rotation hypothesis. `IsProperRotation3` is defined by preservation of the Euclidean inner product together with preservation of the oriented cross product, encoding an orientation-preserving orthogonal linear map in the coordinate model. The coordinate cyclic rotation and three half-turns are proved to satisfy this predicate. Consequently, a bivector-to-vector linear map equivariant under every such proper rotation is a scalar multiple of the Hodge identification. This closes the SO(3)-level coordinate classification in the stated representation model; the remaining generalization is to arbitrary oriented Euclidean spaces and the paper's abstract formulation.
+
+
+### Finite complex Gram-kernel positivity
+
+`CRPCRD/FiniteComplexGramKernel.lean` adds a complex-valued finite feature-map construction. For feature vectors φ(i,·), the kernel is `K(i,j)=Σₖ conj(φ(i,k)) φ(j,k)`. Its Hermitian property is proved directly, and the sesquilinear quadratic form factors exactly as `Σₖ normSq(Σᵢ c(i)φ(i,k))`, giving nonnegativity and reality. The construction is packaged as `FiniteComplexPositiveKernel`. A common unit-modulus phase applied to every feature vector leaves the Gram kernel unchanged. This is a finite algebraic Gram-kernel result supporting the reference-fiber positivity mechanism; it does not establish the continuous line-bundle or path-transport theorem. Lean build verification is pending.
