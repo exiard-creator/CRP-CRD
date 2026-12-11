@@ -1207,3 +1207,6 @@ The three-dimensional classification module now adds the bivector-side Hodge coo
 ### General n ≥ 4 coordinate stabilizer lemma
 
 `CRPCRD/FiniteGeneralDimensionalStabilizer.lean` extends the fixed-vector argument from the explicit four-dimensional model to every finite coordinate dimension n ≥ 4. It defines quarter-turns in arbitrary coordinate planes and proves that a vector fixed by the 12-plane turn and by the family of turns mixing the third coordinate with every coordinate from the fourth onward must be zero. Consequently, a linear map from the one-dimensional oriented-area coordinate into the n-dimensional vector representation vanishes under these stabilizer-invariance hypotheses. This is the general-dimensional coordinate fixed-vector core; the remaining step is to construct the full exterior-square action and derive the invariance hypotheses from arbitrary equivariance in Theorem 13.4.
+
+
+The three-dimensional bivector classification module now also gives explicit coordinate formulas for the induced exterior-square actions of all four rotation generators and proves that the Hodge coordinate identification preserves the Euclidean inner product and squared norm. This makes the finite-generator classification's representation correspondence explicit rather than leaving it only as an abstract transported action.
