@@ -34,6 +34,7 @@ theorem finiteDimensional_isometry_extension_maps
     (x y : E) (hx : x ∈ S) (hxy : L ⟨x, hx⟩ = y) :
     ∃ U : E →ₗᵢ[ℂ] E, U x = y := by
   refine ⟨L.extend, ?_⟩
+  change L.extend (⟨x, hx⟩ : S) = y
   rw [LinearIsometry.extend_apply]
   exact hxy
 
