@@ -68,4 +68,5 @@ import CRPCRD.FiniteHodgeDegree
 import CRPCRD.FiniteTwoDimensionalReturn
 import CRPCRD.FiniteWeightedKernelZeros
 import CRPCRD.AbstractBranchWeightEquation
+import CRPCRD.AbstractBranchWeightQuadratic
 import CRPCRD.FiniteDimensionalIsometryExtension
