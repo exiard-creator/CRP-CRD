@@ -37,6 +37,39 @@ theorem quarterTurn34_fourth_power (v : Vec4) :
   ext i
   fin_cases i <;> simp [quarterTurn34]
 
+
+/-- Both stabilizer transformations preserve the Euclidean inner
+product. -/
+def dot4 (u v : Vec4) : ℝ :=
+  u 0 * v 0 + u 1 * v 1 + u 2 * v 2 + u 3 * v 3
+
+def normSq4 (v : Vec4) : ℝ := dot4 v v
+
+theorem quarterTurn12_preserves_dot (u v : Vec4) :
+    dot4 (quarterTurn12 u) (quarterTurn12 v) = dot4 u v := by
+  simp [dot4, quarterTurn12]
+  ring
+
+theorem quarterTurn34_preserves_dot (u v : Vec4) :
+    dot4 (quarterTurn34 u) (quarterTurn34 v) = dot4 u v := by
+  simp [dot4, quarterTurn34]
+  ring
+
+theorem quarterTurn12_preserves_normSq (v : Vec4) :
+    normSq4 (quarterTurn12 v) = normSq4 v :=
+  quarterTurn12_preserves_dot v v
+
+theorem quarterTurn34_preserves_normSq (v : Vec4) :
+    normSq4 (quarterTurn34 v) = normSq4 v :=
+  quarterTurn34_preserves_dot v v
+
+/-- The two independent plane rotations commute. -/
+theorem quarterTurn12_commute_quarterTurn34 (v : Vec4) :
+    quarterTurn12 (quarterTurn34 v) =
+      quarterTurn34 (quarterTurn12 v) := by
+  ext i
+  fin_cases i <;> simp [quarterTurn12, quarterTurn34]
+
 /-- The oriented area coordinate of the 12-plane is invariant under
 the quarter-turn in that plane. -/
 def area12 (u v : Vec4) : ℝ :=
