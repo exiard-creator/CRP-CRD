@@ -1292,3 +1292,6 @@ The finite complex Dirichlet module now also proves that its rank-one relational
 
 
 The abstract quadratic proof also does not require the continuity hypothesis stated in the paper's Theorem 8.14: after radial reduction, nonnegativity and the Pythagorean additivity equation imply monotonicity of the squared-radius profile, and rational density then forces the identity profile. Thus the formal theorem is stronger in this respect, while keeping the unitary-transitivity and orthogonal-unit-vector inputs explicit.
+
+
+The finite complex relational Dirichlet energy is also now proved invariant under a common unit-modulus phase applied to the entire amplitude field. This records the expected global U(1) gauge invariance of the finite energy, alongside the Hermitian positive-kernel and diagonal/off-diagonal decomposition results.
