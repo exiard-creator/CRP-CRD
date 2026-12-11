@@ -43,4 +43,18 @@ theorem branchWeight3_eq_zero_iff (v : Vec3) :
     branchWeight3 v = 0 ↔ v = 0 := by
   simpa [branchWeight3] using normSq3_eq_zero_iff v
 
+/-- Parallelogram identity for the three-coordinate branch weight. -/
+theorem branchWeight3_parallelogram (u v : Vec3) :
+    branchWeight3 (u + v) + branchWeight3 (u - v) =
+      2 * branchWeight3 u + 2 * branchWeight3 v := by
+  simp [branchWeight3, normSq3, dot3]
+  ring
+
+/-- Polarization recovers the coordinate inner product from branch weights. -/
+theorem branchWeight3_polarization (u v : Vec3) :
+    4 * dot3 u v =
+      branchWeight3 (u + v) - branchWeight3 (u - v) := by
+  simp [branchWeight3, normSq3, dot3]
+  ring
+
 end CRPCRD.SpatialClosure
