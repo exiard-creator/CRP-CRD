@@ -1202,3 +1202,8 @@ The four-dimensional stabilizer development now includes an explicit six-coordin
 
 
 The three-dimensional classification module now adds the bivector-side Hodge coordinate maps and transports the coordinate rotation generators to the bivector representation. Under the four generator-intertwining hypotheses, it reduces a bivector-to-vector linear map to an endomorphism of the vector representation and applies the scalar-commutant result. The resulting statement is that the map is a scalar multiple of the coordinate Hodge identification. The new Lean declarations have not yet been checked by a local Lean build; the result is restricted to the chosen finite set of coordinate generators.
+
+
+### General n ≥ 4 coordinate stabilizer lemma
+
+`CRPCRD/FiniteGeneralDimensionalStabilizer.lean` extends the fixed-vector argument from the explicit four-dimensional model to every finite coordinate dimension n ≥ 4. It defines quarter-turns in arbitrary coordinate planes and proves that a vector fixed by the 12-plane turn and by the family of turns mixing the third coordinate with every coordinate from the fourth onward must be zero. Consequently, a linear map from the one-dimensional oriented-area coordinate into the n-dimensional vector representation vanishes under these stabilizer-invariance hypotheses. This is the general-dimensional coordinate fixed-vector core; the remaining step is to construct the full exterior-square action and derive the invariance hypotheses from arbitrary equivariance in Theorem 13.4.
