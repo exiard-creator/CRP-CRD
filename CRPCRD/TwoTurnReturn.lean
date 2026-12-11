@@ -1,4 +1,5 @@
 import Mathlib
+import CRPCRD.SingletCorrelation
 
 /-!
 # Finite spinor two-turn return and relational readout
@@ -24,10 +25,61 @@ namespace CRPCRD.Omnidirectional
 /-- A two-component complex spinor, represented by its components. -/
 abbrev Spinor2 := ℂ × ℂ
 
+/-- A Pauli-axis generator Jₙ = −i σ(n) acting on a one-qubit spinor. -/
+def pauliAxisExchange (n : SpatialClosure.Vec3) (ψ : Spinor2) : Spinor2 :=
+  (-Complex.I) • pauliDirectionAction n ψ
+
+/-- The Pauli action is complex-linear in the spinor argument. -/
+theorem pauliDirectionAction_complex_smul
+    (n : SpatialClosure.Vec3) (z : ℂ) (ψ : Spinor2) :
+    pauliDirectionAction n (z • ψ) =
+      z • pauliDirectionAction n ψ := by
+  ext <;>
+    simp [pauliDirectionAction, mul_add, mul_assoc,
+      mul_comm, mul_left_comm]
+
 /-- A real-linear complex structure on the finite spinor space. -/
 structure SpinorComplexStructure where
   exchange : Spinor2 →ₗ[ℝ] Spinor2
   square_neg : ∀ ψ, exchange (exchange ψ) = -ψ
+
+/-- A unit Pauli direction defines a real-linear complex structure
+Jₙ = −iσ(n), whose square is −I. -/
+def pauliAxisComplexStructure
+    (n : SpatialClosure.Vec3) (hn : SpatialClosure.normSq3 n = 1) :
+    SpinorComplexStructure where
+  exchange := {
+    toFun := pauliAxisExchange n
+    map_add' := by
+      intro ψ φ
+      simp [pauliAxisExchange, pauliDirectionAction, smul_add]
+    map_smul' := by
+      intro r ψ
+      ext <;>
+        simp [pauliAxisExchange, pauliDirectionAction,
+          Complex.ofReal_mul, mul_assoc, mul_comm, mul_left_comm]
+  }
+  square_neg := by
+    intro ψ
+    change pauliAxisExchange n (pauliAxisExchange n ψ) = -ψ
+    simp [pauliAxisExchange, pauliDirectionAction_complex_smul,
+      pauliDirectionAction_square, hn, smul_smul, Complex.I_sq]
+
+/-- The Pauli-axis half-angle lift changes sign after one 2π frame turn. -/
+theorem pauliAxisHalfAngle_two_pi
+    (n : SpatialClosure.Vec3) (hn : SpatialClosure.normSq3 n = 1)
+    (ψ : Spinor2) :
+    halfAngleLift (pauliAxisComplexStructure n hn)
+      (2 * Real.pi) ψ = -ψ :=
+  halfAngleLift_two_pi (pauliAxisComplexStructure n hn) ψ
+
+/-- The Pauli-axis half-angle lift returns after a 4π frame turn. -/
+theorem pauliAxisHalfAngle_four_pi
+    (n : SpatialClosure.Vec3) (hn : SpatialClosure.normSq3 n = 1)
+    (ψ : Spinor2) :
+    halfAngleLift (pauliAxisComplexStructure n hn)
+      (4 * Real.pi) ψ = ψ :=
+  halfAngleLift_four_pi (pauliAxisComplexStructure n hn) ψ
 
 /--
 The half-angle action associated with a declared complex structure.
