@@ -123,3 +123,10 @@ See [SOURCE_AUDIT.md](SOURCE_AUDIT.md) for proposition-by-proposition correspond
 ### Abstract branch-weight functional equation
 
 `CRPCRD.AbstractBranchWeightEquation` formalizes the substitution used in the proof of Theorem 8.14: from the Pythagorean profile equation for `f`, the squared-radius profile `g(x) = f(sqrt x)` is additive for nonnegative `x,y`. Unit-radius normalization and nonnegativity also transfer to this profile. The subsequent theorem that a continuous additive profile is linear, and the derivation of radiality from unitary invariance, remain open.
+
+
+### Latest formalization additions
+
+- `CRPCRD/FiniteTwoDimensionalReturn.lean` formalizes the planar (`n = 2`) stabilizer obstruction from Theorem 13.4: the oriented area coordinate is fixed by a proper quarter-turn, while the only fixed output vector is zero. This proves the corresponding equivariant map is zero in this coordinate model.
+- `CRPCRD/CrossProduct.lean` now also proves that an independent pair in `ℝ³` generates a nonzero third direction orthogonal to both inputs, with strictly positive squared length (the coordinate content of Proposition 13.9).
+- `CRPCRD/AbstractBranchWeightEquation.lean` now proves that the squared-radius profile is the identity exactly when the original nonnegative radial profile is the squared radius. The continuity-based uniqueness of the additive profile and the derivation of radiality from unitary invariance remain open.
