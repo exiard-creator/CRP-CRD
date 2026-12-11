@@ -585,7 +585,8 @@ current formalization:
   not formalized.
 - Proposition 11.2: FinitePullbackConnection.lean formalizes the
   discrete cochain identities for pullback of connection, gauge
-  covariance, triangle curvature, and functoriality. Smooth
+  covariance, triangle curvature, path-integral pullback, closed-loop
+  additive holonomy invariance, and functoriality. Smooth
   principal-bundle connections, differential-form curvature, and
   equality of continuum angular/spatial loop holonomies remain
   unformalized.
@@ -785,7 +786,7 @@ in progress:
   relative-loop transport from two paths with the same endpoints,
   and identity transport for a path followed by its reverse.
 
-- Discrete pullback of edge connections, compatibility with exact gauge changes, triangle-curvature pullback and gauge invariance, and functoriality under composition.
+- Discrete pullback of edge connections, compatibility with exact gauge changes, triangle-curvature and path-integral pullback, closed-loop additive holonomy invariance, and functoriality under composition.
 
 No full `lake build` has been run on the current repository
 state after the additions listed above. A static scan of all 35
