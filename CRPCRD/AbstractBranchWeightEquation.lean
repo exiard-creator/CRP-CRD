@@ -253,4 +253,48 @@ theorem squaredRadiusBranchProfile_nat_div
           rw [hrec]
           exact hratio
 
+
+/--
+Continuity at a limit point upgrades the rational-value theorem to
+that point. The sequence is supplied as nonnegative rational values
+in numerator/positive-denominator form, so this lemma isolates the
+topological passage without choosing a particular rational
+approximation algorithm.
+-/
+theorem squaredRadiusBranchProfile_eq_at_limit_of_rational_sequence
+    (f : ℝ → ℝ)
+    (hadd : ∀ x y : ℝ, 0 ≤ x → 0 ≤ y →
+      squaredRadiusBranchProfile f (x + y) =
+        squaredRadiusBranchProfile f x +
+          squaredRadiusBranchProfile f y)
+    (hone : squaredRadiusBranchProfile f 1 = 1)
+    (x : ℝ) (q : ℕ → ℝ)
+    (hq_nonneg : ∀ n, 0 ≤ q n)
+    (hq_rational : ∀ n, ∃ m k : ℕ, 0 < k ∧
+      q n = (m : ℝ) / (k : ℝ))
+    (hq_limit : Tendsto q atTop (𝓝 x))
+    (hcontinuous :
+      ContinuousAt (squaredRadiusBranchProfile f) x) :
+    squaredRadiusBranchProfile f x = x := by
+  have hq_values : ∀ n,
+      squaredRadiusBranchProfile f (q n) = q n := by
+    intro n
+    obtain ⟨m, k, hk, hrepr⟩ := hq_rational n
+    rw [hrepr]
+    exact squaredRadiusBranchProfile_nat_div f hadd hone m k hk
+  have hsequence :
+      (fun n => squaredRadiusBranchProfile f (q n)) = q := by
+    funext n
+    exact hq_values n
+  have hprofile_limit :
+      Tendsto (fun n =>
+        squaredRadiusBranchProfile f (q n)) atTop
+          (𝓝 (squaredRadiusBranchProfile f x)) :=
+    hcontinuous.tendsto.comp hq_limit
+  have hidentity_limit :
+      Tendsto (fun n =>
+        squaredRadiusBranchProfile f (q n)) atTop (𝓝 x) := by
+    simpa [hsequence] using hq_limit
+  exact tendsto_nhds_unique hprofile_limit hidentity_limit
+
 end CRPCRD
