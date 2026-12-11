@@ -58,3 +58,4 @@ import CRPCRD.FiniteSO3HalfTurns
 import CRPCRD.FiniteTwoDimensionalReturn
 import CRPCRD.FiniteWeightedKernelZeros
 import CRPCRD.AbstractBranchWeightEquation
+import CRPCRD.FiniteDimensionalIsometryExtension
