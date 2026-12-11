@@ -61,9 +61,10 @@ theorem finiteComplexRelationalKernel_positive {n : ℕ}
 /-- Package the rank-one relational kernel as a finite Hermitian
 positive kernel. -/
 def finiteComplexRelationalPositiveKernel {n : ℕ}
-    (ψ : Fin n → ℂ) : FiniteComplexPositiveKernel n :=
-  finiteComplexGramPositiveKernel
-    (fun i (_ : Fin 1) => Complex.conj (ψ i))
+    (ψ : Fin n → ℂ) : FiniteComplexPositiveKernel n where
+  kernel := finiteComplexRelationalKernel ψ
+  hermitian := finiteComplexRelationalKernel_hermitian ψ
+  positive := finiteComplexRelationalKernel_positive ψ
 
 /-- Finite complex relational Dirichlet energy. -/
 def finiteComplexRelationalDirichlet {n : ℕ}
