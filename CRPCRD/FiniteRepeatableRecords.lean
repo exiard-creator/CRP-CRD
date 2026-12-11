@@ -66,7 +66,7 @@ theorem finiteRepeatableRecord_orthogonal_of_record_overlap
       _ = 0 := by rw [← hrelation]; ring
   rcases mul_eq_zero.mp hprod with hs | ha
   · exact hs
-  · have haone : aOverlap = 1 := sub_eq_zero.mp ha
+  · have haone : aOverlap = 1 := (sub_eq_zero.mp ha).symm
     have habs : Complex.abs aOverlap = 1 := by simp [haone]
     linarith
 
