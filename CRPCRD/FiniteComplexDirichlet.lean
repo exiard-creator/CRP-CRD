@@ -150,4 +150,22 @@ theorem finiteComplexRelationalDirichlet_eq_zero_iff_constant
     unfold finiteComplexRelationalDirichlet
     simp [hconst]
 
+
+/-- A common unit-modulus phase applied to the entire amplitude
+field leaves the finite relational Dirichlet energy unchanged. -/
+theorem finiteComplexRelationalDirichlet_globalPhase_invariant
+    {n : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ)
+    (ψ : Fin n → ℂ) (θ : ℂ)
+    (hθ : Complex.normSq θ = 1) :
+    finiteComplexRelationalDirichlet γ W
+      (fun i => θ * ψ i) =
+    finiteComplexRelationalDirichlet γ W ψ := by
+  unfold finiteComplexRelationalDirichlet
+  congr 1
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  rw [← mul_sub, Complex.normSq_mul, hθ, one_mul]
+
 end CRPCRD.Omnidirectional
