@@ -107,4 +107,60 @@ theorem finiteModeCoupling_preserves_spectral_sector
     simp [hsupport j hjneq]
   · simp [hblock i j hEq]
 
+
+/-- Finite diagonal spectral energy for mode amplitudes. -/
+def finiteModeDirichletEnergy {n : ℕ}
+    (λ f : Fin n → ℝ) : ℝ :=
+  ∑ i, λ i * (f i) ^ 2
+
+/-- Energy retained by a selected set of finite modes. -/
+def finiteModeRetainedEnergy {n : ℕ}
+    (λ f : Fin n → ℝ) (P : Fin n → Prop)
+    [DecidablePred P] : ℝ :=
+  ∑ i, if P i then λ i * (f i) ^ 2 else 0
+
+/-- Exact energy in the discarded finite mode tail. -/
+def finiteModeDiscardedTailEnergy {n : ℕ}
+    (λ f : Fin n → ℝ) (P : Fin n → Prop)
+    [DecidablePred P] : ℝ :=
+  ∑ i, if P i then 0 else λ i * (f i) ^ 2
+
+/-- Exact finite spectral-tail identity: total energy is the sum of
+the retained-mode energy and the discarded tail. -/
+theorem finiteModeDirichletEnergy_eq_retained_add_tail
+    {n : ℕ} (λ f : Fin n → ℝ) (P : Fin n → Prop) :
+    finiteModeDirichletEnergy λ f =
+      finiteModeRetainedEnergy λ f P +
+        finiteModeDiscardedTailEnergy λ f P := by
+  classical
+  unfold finiteModeDirichletEnergy finiteModeRetainedEnergy
+    finiteModeDiscardedTailEnergy
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i hi
+  by_cases h : P i <;> simp [h]
+
+/-- Nonnegative spectral values make the discarded finite tail
+nonnegative, independently of the selected cutoff. -/
+theorem finiteModeDiscardedTailEnergy_nonneg
+    {n : ℕ} (λ f : Fin n → ℝ) (P : Fin n → Prop)
+    (hλ : ∀ i, 0 ≤ λ i) :
+    0 ≤ finiteModeDiscardedTailEnergy λ f P := by
+  classical
+  unfold finiteModeDiscardedTailEnergy
+  apply Finset.sum_nonneg
+  intro i hi
+  by_cases h : P i <;> simp [h]
+  exact mul_nonneg (hλ i) (sq_nonneg (f i))
+
+/-- The finite retained-energy truncation error is exactly the
+discarded spectral tail. -/
+theorem finiteModeDirichletEnergy_sub_retained_eq_tail
+    {n : ℕ} (λ f : Fin n → ℝ) (P : Fin n → Prop) :
+    finiteModeDirichletEnergy λ f -
+      finiteModeRetainedEnergy λ f P =
+        finiteModeDiscardedTailEnergy λ f P := by
+  rw [finiteModeDirichletEnergy_eq_retained_add_tail]
+  ring
+
 end CRPCRD.Omnidirectional
