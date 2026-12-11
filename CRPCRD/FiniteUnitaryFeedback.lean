@@ -103,7 +103,7 @@ theorem finiteDiagonalObservableReadout_abs_le
         (mul_le_mul_of_nonneg_left h₁ ha)
         (mul_le_mul_of_nonneg_left h₂ hd)
     _ = max |c₁| |c₂| := by
-      rw [← mul_add, ρ.trace_one]
+      rw [← add_mul, ρ.trace_one]
       ring
 
 /-- Scalar explicit-Euler damping factor for κ>0 and step δ>0. -/
