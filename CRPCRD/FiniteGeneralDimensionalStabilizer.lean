@@ -150,7 +150,7 @@ theorem coordinatePlaneQuarterTurn_01_preserves_area
         (⟨0, by omega⟩ : Fin n) ⟨1, by omega⟩ u)
       (coordinatePlaneQuarterTurn
         (⟨0, by omega⟩ : Fin n) ⟨1, by omega⟩ v) =
-      coordinateArea01 u v := by
+      coordinateArea01 hn u v := by
   simp [coordinateArea01, coordinatePlaneQuarterTurn]
   ring
 
@@ -164,43 +164,43 @@ theorem coordinatePlaneQuarterTurn_2k_preserves_area
         (⟨2, by omega⟩ : Fin n) k u)
       (coordinatePlaneQuarterTurn
         (⟨2, by omega⟩ : Fin n) k v) =
-      coordinateArea01 u v := by
-  have h0i : (⟨0, by omega⟩ : Fin n) ≠ (⟨2, by omega⟩ : Fin n) := by
-    intro h
-    have hv := congrArg Fin.val h
-    simp at hv
-  have h0k : (⟨0, by omega⟩ : Fin n) ≠ k := by
+      coordinateArea01 (by omega) u v := by
+  let i0 : Fin n := ⟨0, by omega⟩
+  let i1 : Fin n := ⟨1, by omega⟩
+  let i2 : Fin n := ⟨2, by omega⟩
+  have h0i : i0 ≠ i2 := by
     intro h
     have hv := congrArg Fin.val h
     simp at hv
     omega
-  have h1i : (⟨1, by omega⟩ : Fin n) ≠ (⟨2, by omega⟩ : Fin n) := by
+  have h0k : i0 ≠ k := by
     intro h
     have hv := congrArg Fin.val h
     simp at hv
-  have h1k : (⟨1, by omega⟩ : Fin n) ≠ k := by
+    omega
+  have h1i : i1 ≠ i2 := by
+    intro h
+    have hv := congrArg Fin.val h
+    simp at hv
+    omega
+  have h1k : i1 ≠ k := by
     intro h
     have hv := congrArg Fin.val h
     simp at hv
     omega
   have hcoord0 :
-      coordinatePlaneQuarterTurn
-        (⟨2, by omega⟩ : Fin n) k u 0 = u 0 := by
-    -- The defining rotation leaves coordinates 0 and 1 unchanged.
-    simp [coordinatePlaneQuarterTurn, h0i, h0k]
+      coordinatePlaneQuarterTurn i2 k u i0 = u i0 := by
+    simp [coordinatePlaneQuarterTurn, i0, i2, h0i, h0k]
   have hcoord1 :
-      coordinatePlaneQuarterTurn
-        (⟨2, by omega⟩ : Fin n) k u 1 = u 1 := by
-    simp [coordinatePlaneQuarterTurn, h1i, h1k]
+      coordinatePlaneQuarterTurn i2 k u i1 = u i1 := by
+    simp [coordinatePlaneQuarterTurn, i1, i2, h1i, h1k]
   have hvcoord0 :
-      coordinatePlaneQuarterTurn
-        (⟨2, by omega⟩ : Fin n) k v 0 = v 0 := by
-    simp [coordinatePlaneQuarterTurn, h0i, h0k]
+      coordinatePlaneQuarterTurn i2 k v i0 = v i0 := by
+    simp [coordinatePlaneQuarterTurn, i0, i2, h0i, h0k]
   have hvcoord1 :
-      coordinatePlaneQuarterTurn
-        (⟨2, by omega⟩ : Fin n) k v 1 = v 1 := by
-    simp [coordinatePlaneQuarterTurn, h1i, h1k]
-  simp [coordinateArea01, hcoord0, hcoord1, hvcoord0, hvcoord1]
+      coordinatePlaneQuarterTurn i2 k v i1 = v i1 := by
+    simp [coordinatePlaneQuarterTurn, i1, i2, h1i, h1k]
+  simp [coordinateArea01, i0, i1, hcoord0, hcoord1, hvcoord0, hvcoord1]
 
 /-- An alternating bilinear return map equivariant under the
 coordinate stabilizer rotations vanishes on the canonical oriented
@@ -261,7 +261,7 @@ theorem coordinate_stabilizer_equivariant_bilinear_return_vanishes
     have h0 := coordinatePlaneQuarterTurn_basis_fixed
       (⟨2, by omega⟩ : Fin n) k
       (⟨0, by omega⟩ : Fin n)
-      (by intro h; have hv := congrArg Fin.val h; simp at hv)
+      (by intro h; have hv := congrArg Fin.val h; simp at hv; omega)
       (by intro h; have hv := congrArg Fin.val h; simp at hv; omega)
     have h1 := coordinatePlaneQuarterTurn_basis_fixed
       (⟨2, by omega⟩ : Fin n) k
