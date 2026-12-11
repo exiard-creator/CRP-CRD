@@ -56,3 +56,4 @@ import CRPCRD.Finite3DRotationCovariance
 import CRPCRD.AbstractRadialBranchWeight
 import CRPCRD.FiniteSO3HalfTurns
 import CRPCRD.FiniteWeightedKernelZeros
+import CRPCRD.AbstractBranchWeightEquation
