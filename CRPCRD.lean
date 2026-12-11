@@ -59,6 +59,7 @@ import CRPCRD.FiniteRotationCommutant
 import CRPCRD.FiniteThreeDimensionalBivectorClassification
 import CRPCRD.FiniteFourDimensionalStabilizer
 import CRPCRD.FiniteGeneralDimensionalStabilizer
+import CRPCRD.FiniteHodgeDegree
 import CRPCRD.FiniteTwoDimensionalReturn
 import CRPCRD.FiniteWeightedKernelZeros
 import CRPCRD.AbstractBranchWeightEquation
