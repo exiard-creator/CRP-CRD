@@ -574,10 +574,13 @@ current formalization:
 - Proposition 14.2: the physical loop model's radial and short-time
   asymptotics. PhaseContrast.lean formalizes only the exact four-cell
   cancellation identity.
-- Sections 3.2–3.5: TwoTurnReturn.lean formalizes finite SU(2)
-  matrix and spinor sign-return identities. The associated spinor
-  bundle over a general SO(3) frame bundle, its global lift, and the
-  coherent-reference measurement of the relative sign remain.
+- Sections 3.2–3.5: TwoTurnReturn.lean formalizes a finite
+  half-angle spinor action and coherent-reference sign readout. It
+  now instantiates the complex-structure generator as Jₙ = −iσ(n)
+  for every unit Pauli direction and proves its square is −I. The
+  actual SU(2) matrix double-cover map, associated spinor bundle over
+  a general SO(3) frame bundle, global lift, and topological loop
+  classification remain unformalized.
 - Sections 4 and 7: FiniteGramKernel.lean and FinitePureKernel.lean
   cover finite real Gram positivity and finite pure kernels. Continuous
   positive-kernel sampling, continuous-path interference, and
