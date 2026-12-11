@@ -126,4 +126,18 @@ theorem stabilizer_invariant_output_eq_zero
     F x = 0 :=
   common_stabilizer_fixed_vector_eq_zero (F x) h12 h34
 
+
+/-- A linear map from the stabilized 12-plane area coordinate into
+the four-dimensional vector representation must vanish if it is
+equivariant under the two stabilizer rotations. This is the
+one-coordinate linear-map form of the n = 4 obstruction. -/
+theorem equivariant_area_coordinate_map_eq_zero
+    (T : ℝ →ₗ[ℝ] Vec4)
+    (h12 : ∀ x, quarterTurn12 (T x) = T x)
+    (h34 : ∀ x, quarterTurn34 (T x) = T x) :
+    T = 0 := by
+  apply LinearMap.ext
+  intro x
+  exact stabilizer_invariant_output_eq_zero T x (h12 x) (h34 x)
+
 end CRPCRD.SpatialClosure
