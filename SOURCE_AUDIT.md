@@ -863,26 +863,20 @@ in progress:
 - Finite multi-fragment record-overlap product, orthogonal-record suppression of off-diagonal coherence, and normalized branch populations.
 - Finite amplitude–phase momentum-variance decomposition into phase-gradient variance and nonnegative Fisher information.
 - Finite-dimensional canonical-commutator trace obstruction for nonzero ℏ.
-- Three-coordinate transverse density–phase shear formula, factorization through logarithmic density gradient and current, and orthogonality to both factors.
+- Three-coordinate transverse density–phase shear formula with the exact m/(2ℏ) prefactor, factorization through logarithmic density gradient and current, orthogonality to both inputs, and equivalence between zero shear and linear dependence when the prefactor is nonzero.
 - Discrete link-covariant derivative gauge covariance under simultaneous field and connection transformations.
 - Idempotent pointer-projector commutant equivalence with invariance of range and kernel.
 - The noncommutative CHSH square identity for binary involutions with cross-party commutation.
 
 The current root import graph contains 46 project modules.
-No full `lake build` has been run on the current repository
-state after the additions listed above. The preceding static scan of
-the 34-module import set found no `sorry`, `admit`, or `axiom`
-placeholders. The subsequently added FinitePullbackConnection.lean,
-FiniteHermitianCurrent.lean, FiniteDiagonalPOVM.lean,
-FiniteCHSHOperator.lean, FiniteDecoherence.lean,
-FiniteRepeatableRecords.lean, FinitePointerCommutant.lean,
-FiniteBroadcastRecords.lean, FiniteFisherInformation.lean,
-FiniteCCRObstruction.lean, FiniteTransverseShear.lean, and
-FiniteGaugeCovariantDerivative.lean, together with the latest
-TwoTurnReturn.lean additions, were checked separately and contain
-none. These source scans are not a substitute for compilation. Warnings previously reported
-in AbstractIndependence.lean concerned unreachable tactics and
-redundant `ring` calls; they did not prevent the earlier full build
+No full `lake build` has been run on the current repository state
+after the recent additions. A repository-wide source search at this
+revision returned no matches for `sorry`, `admit`, or `axiom`.
+This is a textual source check, not a substitute for compilation.
+The earlier successful full build predates the recent additions and
+does not certify the current state. Warnings previously reported in
+AbstractIndependence.lean concerned unreachable tactics and
+redundant `ring` calls; they did not prevent that earlier build
 from succeeding. No claim is made that the full source papers, their
 continuum results, or their global geometric conclusions have been
 formalized.
