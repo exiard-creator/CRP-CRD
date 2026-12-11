@@ -1310,3 +1310,8 @@ The finite complex relational Dirichlet energy is also now proved invariant unde
 ### General finite-dimensional universal property of the exterior square
 
 `CRPCRD/FiniteAlternatingPairFactorizationGeneral.lean` extends the coordinate factorization beyond four dimensions. It models the finite exterior square as the submodule of skew-symmetric `n × n` real coordinate matrices. Every bilinear skew-symmetric pair readout into an arbitrary real module factors through this model, with an explicit factor map using the ordered-pair sum and the factor `1/2`; the skew-matrix basis expansion proves uniqueness. This is a finite-dimensional coordinate realization of Theorem 13.1 for every finite `n`. The abstract construction for arbitrary real vector spaces remains separate. Lean build verification is pending.
+
+
+### Arbitrary finite dimension: skew-matrix model of the exterior square
+
+`CRPCRD/FiniteAlternatingPairFactorizationGeneral.lean` now gives a second, dimension-independent coordinate model of Theorem 13.1. The exterior-square carrier is represented by the submodule of skew-symmetric `n × n` real matrices. It proves a basis expansion with the ordered-pair factor `1/2`, constructs the canonical factor map for a bilinear skew readout into any real module, and proves existence and uniqueness of the factorization for every finite `n`. This complements the four-dimensional six-coordinate presentation. Lean build verification is pending.
