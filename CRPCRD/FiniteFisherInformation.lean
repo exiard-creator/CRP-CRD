@@ -134,19 +134,17 @@ theorem finitePhaseGradientVariance_nonneg
             μ ^ 2 * (∑ i, ρ i) := by
               rw [← Finset.mul_sum, ← Finset.mul_sum]
               ring
+  have hsumSquares' :
+      (∑ i, ρ i * (S i - μ) ^ 2) =
+        (∑ i, ρ i * (S i) ^ 2) - μ ^ 2 := by
+    rw [hmean, hρsum] at hsumSquares
+    nlinarith [hsumSquares]
   have hvariance :
       finitePhaseGradientVariance ρ S =
         ∑ i, ρ i * (S i - μ) ^ 2 := by
     unfold finitePhaseGradientVariance finitePhaseGradientSecondMoment
-    calc
-      (∑ i, ρ i * (S i) ^ 2) -
-          (finitePhaseGradientMean ρ S) ^ 2 =
-        (∑ i, ρ i * (S i) ^ 2) -
-          2 * μ * (∑ i, ρ i * S i) +
-            μ ^ 2 * (∑ i, ρ i) := by
-              rw [hmean, hρsum]
-              ring
-      _ = ∑ i, ρ i * (S i - μ) ^ 2 := hsumSquares.symm
+    rw [hmean]
+    exact hsumSquares'.symm
   rw [hvariance]
   apply Finset.sum_nonneg
   intro i hi
@@ -163,8 +161,6 @@ theorem finiteMomentumVariance_ge_amplitudeFisher
   rw [finiteMomentumVariance_decomposition ℏ ρ ρ' S hρ hρsum]
   have hphase := finitePhaseGradientVariance_nonneg ρ S
     (fun i => le_of_lt (hρ i)) hρsum
-  have hcoef : 0 ≤ ℏ ^ 2 / 4 := by positivity
-  have hfisher := finiteAmplitudeFisherInformation_nonneg ρ ρ' hρ
   nlinarith
 
 end CRPCRD
