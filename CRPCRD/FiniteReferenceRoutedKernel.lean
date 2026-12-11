@@ -98,4 +98,29 @@ theorem finiteReferenceRoutedKernel_diagonal_path_invariant
   rw [hunit]
   ring
 
+
+/-- Package a reference-routed finite kernel with its Hermitian and
+positive-semidefinite proofs. -/
+def finiteReferenceRoutedPositiveKernel {N M : ℕ}
+    (φ : Fin N → Fin M → ℂ) (τ : Fin N → ℂ) :
+    FiniteComplexPositiveKernel N :=
+  finiteComplexGramPositiveKernel (finiteReferenceRoutedFeatures φ τ)
+
+/-- Nonnegative quadrature weights preserve positivity after
+coherent reference routing. This combines the reference-fiber Gram
+construction with the finite weighted-sampling result for Proposition
+4.3. -/
+theorem finiteWeightedReferenceRoutedKernel_positive {N M : ℕ}
+    (φ : Fin N → Fin M → ℂ) (τ : Fin N → ℂ)
+    (w : FiniteNonnegativeWeights N) (c : Fin N → ℂ) :
+    0 ≤
+      (finiteComplexKernelQuadratic
+        (finiteWeightedSampleKernel
+          (finiteReferenceRoutedPositiveKernel φ τ).kernel w) c).re ∧
+      (finiteComplexKernelQuadratic
+        (finiteWeightedSampleKernel
+          (finiteReferenceRoutedPositiveKernel φ τ).kernel w) c).im = 0 :=
+  finiteWeightedSampleKernel_positive
+    (finiteReferenceRoutedPositiveKernel φ τ) w c
+
 end CRPCRD.Omnidirectional
