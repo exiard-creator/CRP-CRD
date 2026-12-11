@@ -53,3 +53,4 @@ import CRPCRD.TypedGlobalUpdate
 
 import CRPCRD.FiniteThreeDimensionalBranchWeight
 import CRPCRD.Finite3DRotationCovariance
+import CRPCRD.AbstractRadialBranchWeight
