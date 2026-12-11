@@ -105,4 +105,6 @@ See [SOURCE_AUDIT.md](SOURCE_AUDIT.md) for proposition-by-proposition correspond
 
 
 ### Additional finite branch-weight result
-`CRPCRD.FiniteThreeDimensionalBranchWeight` extends the orthogonal-additivity calculation to three real coordinates: nonnegativity, degree-two homogeneity, additivity for orthogonal inputs, positive definiteness, the parallelogram identity, and recovery of the coordinate inner product by polarization. This remains a finite real-coordinate result, not the general complex-Hilbert-space uniqueness theorem 8.14.
+`CRPCRD.FiniteThreeDimensionalBranchWeight` extends the orthogonal-additivity calculation to three real coordinates: nonnegativity, degree-two homogeneity, additivity for orthogonal inputs, positive definiteness, the parallelogram identity, polarization, inner-product symmetry and bilinearity, and squared Cauchy–Schwarz. This remains a finite real-coordinate result, not the general complex-Hilbert-space uniqueness theorem 8.14.
+
+`CRPCRD.Finite3DRotationCovariance` proves that the coordinate cycle (x,y,z) ↦ (y,z,x) preserves the inner product and squared norm and commutes with the coordinate cross product. This checks covariance under one explicit orientation-preserving rotation only; it is not the full SO(3)-equivariance theorem 13.4.
