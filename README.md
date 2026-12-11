@@ -288,3 +288,8 @@ The finite reference-routed kernel now also includes a gauge-invariance theorem 
 ### Finite complex relational Dirichlet identity
 
 `CRPCRD/FiniteComplexDirichlet.lean` extends the finite graph energy model to complex amplitudes and their rank-one relational kernel. It proves the exact identity `|ψᵢ−ψⱼ|² = |ψᵢ|²+|ψⱼ|²−2 Re Γᵢⱼ`, summed with arbitrary finite weights, and proves nonnegative energy for nonnegative coupling and edge weights. With strictly positive pair weights and positive coupling, zero energy is equivalent to a constant complex amplitude field. This is the finite algebraic specialization of Proposition 9.3; it does not establish the continuous S² integral or L² operator theory. Lean build verification is pending.
+
+
+### Exact finite spectral-tail energy identity
+
+`FiniteSpectralSectors.lean` now defines a finite diagonal mode energy, the energy retained by an arbitrary decidable mode selection, and its discarded tail. It proves that total energy splits exactly into retained plus discarded contributions, that the truncation error equals the discarded tail, and that the tail is nonnegative whenever all mode eigenvalues are nonnegative. This is the finite algebraic analogue of the exact omitted-tail identity in Theorem 9.4; it does not construct spherical harmonics or the continuum Funk–Hecke operator. Lean build verification is pending.
