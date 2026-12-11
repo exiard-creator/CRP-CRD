@@ -354,13 +354,15 @@ from the first paper:
   branch under the minimal primitive-structure condition.
   Minimality.lean proves the Hodge-degree obstruction, but not the
   full naturality and exceptional-structure classification.
-- Propositions 12.2–12.5: finite graph Schrödinger evolution,
-  conservation of total pair weight, antisymmetric edge flux and
-  exact regional balance, graph-distance transfer order and its
+- Propositions 12.2–12.5: the paper's specific finite graph
+  Schrödinger update, conservation of total pair weight, exact
+  regional balance, graph-distance transfer order and its
   exponential-tail estimate, and regular-lattice continuum scaling.
-  FiniteContinuity.lean proves only an abstract finite
-  antisymmetric-current divergence cancellation, not this graph
-  evolution model.
+  FiniteHermitianCurrent.lean proves a finite Hermitian-Hamiltonian
+  local continuity identity and total-divergence cancellation;
+  FiniteContinuity.lean proves the abstract antisymmetric-current
+  identity. Neither formalizes the paper's graph update, regional
+  flux construction, or continuum scaling estimate.
 - Theorem 22.5: covariance of the covariant-gradient pair and
   frame-invariance of the Hodge output.
 - Proposition 22.18: FiniteHermitianCurrent.lean derives the
