@@ -235,3 +235,6 @@ The three-dimensional bivector classification module now also gives explicit coo
 
 
 The four-dimensional bivector module also now verifies the coordinate wedge product's alternating and bilinear laws: self-wedge vanishes, swapping inputs negates the bivector, and the operation is additive and homogeneous in each input. These lemmas provide the basic exterior-algebra structure used by the coordinate nonexistence proof.
+
+
+All six four-dimensional coordinate-plane quarter-turns now also have explicit proofs of inner-product preservation and fourth-power identity. This records their orthogonal and order-four behavior alongside the wedge-fixing and equivariant-map arguments. The current formalization still uses the finite coordinate generator family and does not claim a full SO(4) group classification.
