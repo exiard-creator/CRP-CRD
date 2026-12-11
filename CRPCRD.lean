@@ -27,6 +27,7 @@ import CRPCRD.FiniteBroadcastRecords
 import CRPCRD.FiniteFisherInformation
 import CRPCRD.FiniteCCRObstruction
 import CRPCRD.FiniteRepeatableRecords
+import CRPCRD.AbstractRepeatableRecords
 import CRPCRD.FinitePointerCommutant
 import CRPCRD.FiniteGramKernel
 import CRPCRD.Cocycle
