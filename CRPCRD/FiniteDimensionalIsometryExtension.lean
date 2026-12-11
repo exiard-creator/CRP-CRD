@@ -144,9 +144,7 @@ noncomputable def spanSingletonLinearIsometry
         rw [spanSingletonCoefficient_spec x z]
       _ = (c * spanSingletonCoefficient x z) • x := by rw [mul_smul]
   norm_map' z := by
-    rw [norm_smul, norm_smul, hxy,
-      ← spanSingletonCoefficient_spec x z]
-    simp
+    rw [← spanSingletonCoefficient_spec x z, norm_smul, norm_smul, ← hxy]
 
 /-- A local isometry between one-dimensional spans extends to a
 global complex-linear isometric equivalence in finite dimension. -/
