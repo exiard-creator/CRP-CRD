@@ -11,6 +11,7 @@ import CRPCRD.SingleReadout
 import CRPCRD.ObservationKernel
 import CRPCRD.Minimality
 import CRPCRD.FiniteContinuity
+import CRPCRD.FiniteHermitianCurrent
 import CRPCRD.FiniteWinding
 import CRPCRD.FiniteVectorCalculus
 import CRPCRD.SingletUniqueness
