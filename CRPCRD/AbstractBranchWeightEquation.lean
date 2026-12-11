@@ -408,4 +408,32 @@ theorem squaredRadiusBranchProfile_eq_id_of_rational_density
     rw [hq] at hbound
     linarith
 
+
+/--
+End-to-end scalar form of the Theorem 8.14 functional-equation
+argument: orthogonal Pythagorean additivity, unit normalization,
+nonnegativity, and the explicit nonnegative-rational density property
+force the radial profile to be the squared radius.  This theorem
+isolates the one-variable uniqueness argument; it does not derive the
+radial profile from unitary invariance on a Hilbert space.
+-/
+theorem radialBranchProfile_eq_sq_of_rational_density
+    (f : ℝ → ℝ)
+    (horth : ∀ r s : ℝ, 0 ≤ r → 0 ≤ s →
+      f (Real.sqrt (r ^ 2 + s ^ 2)) = f r + f s)
+    (hunit : f 1 = 1)
+    (hf_nonneg : ∀ r, 0 ≤ r → 0 ≤ f r)
+    (hdense : ∀ a b : ℝ, 0 ≤ a → a < b →
+      ∃ m n : ℕ, 0 < n ∧
+        a < (m : ℝ) / (n : ℝ) ∧
+        (m : ℝ) / (n : ℝ) < b)
+    (r : ℝ) (hr : 0 ≤ r) :
+    f r = r ^ 2 := by
+  have hadd := squaredRadiusBranchProfile_add f horth
+  have hone := squaredRadiusBranchProfile_one f hunit
+  have hnonneg := squaredRadiusBranchProfile_nonneg f hf_nonneg
+  have hid := squaredRadiusBranchProfile_eq_id_of_rational_density
+    f hadd hone hnonneg hdense (r ^ 2) (sq_nonneg r)
+  exact squaredRadiusBranchProfile_eq_id_gives_square f hid r hr
+
 end CRPCRD
