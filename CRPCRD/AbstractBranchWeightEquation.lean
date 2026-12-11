@@ -456,10 +456,10 @@ theorem nonneg_rational_density
   let n : ℕ := q.den
   have hm : (m : ℤ) = q.num := by
     dsimp [m]
-    exact (Int.toNat_of_nonneg (le_of_lt hnum)).symm
+    exact Int.toNat_of_nonneg (le_of_lt hnum)
   have hn : 0 < n := by
     dsimp [n]
-    exact q.den_pos
+    exact Rat.pos q
   have hqreal : (q : ℝ) = (m : ℝ) / (n : ℝ) := by
     rw [← q.num_divInt_den, Rat.divInt_eq_div]
     simp only [Rat.cast_div, Rat.cast_intCast, Rat.cast_natCast]
