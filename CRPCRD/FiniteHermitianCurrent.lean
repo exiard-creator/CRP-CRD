@@ -18,12 +18,68 @@ Schrödinger continuity equation or the covariant differential current.
 
 namespace CRPCRD
 
+/-- Finite Hamiltonian action on a complex vertex amplitude. -/
+def finiteHamiltonianAction {n : ℕ}
+    (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ) (i : Fin n) : ℂ :=
+  ∑ j, H i j * ψ j
+
+/-- The finite-dimensional Schrödinger vector-field derivative
+ψ̇ = −iHψ at a vertex. -/
+def finiteSchrodingerDerivative {n : ℕ}
+    (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ) (i : Fin n) : ℂ :=
+  -Complex.I * finiteHamiltonianAction H ψ i
+
+/-- Instantaneous derivative of the vertex density |ψᵢ|² along
+the finite Schrödinger vector field. -/
+def finiteQuantumDensityDerivative {n : ℕ}
+    (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ) (i : Fin n) : ℝ :=
+  2 * (Complex.conj (ψ i) * finiteSchrodingerDerivative H ψ i).re
+
 /-- Real edge current induced by a finite complex amplitude and
-Hermitian pair coupling. -/
+Hermitian pair coupling. The sign is chosen so that density rate
+equals minus the outgoing-current divergence. -/
 def finiteHermitianEdgeCurrent {n : ℕ}
     (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
     (i j : Fin n) : ℝ :=
-  2 * (Complex.conj (ψ i) * H i j * ψ j).im
+  -2 * (Complex.conj (ψ i) * H i j * ψ j).im
+
+/-- The finite Schrödinger vector field satisfies the exact
+discrete continuity equation: density rate plus outgoing-current
+divergence is zero. No Hermiticity assumption is needed for this
+algebraic identity; Hermiticity makes the edge current antisymmetric. -/
+theorem finiteQuantumContinuityEquation
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ) (i : Fin n) :
+    finiteQuantumDensityDerivative H ψ i +
+      finiteHermitianCurrentDivergence H ψ i = 0 := by
+  have hfactor :
+      Complex.conj (ψ i) * (∑ j, H i j * ψ j) =
+        ∑ j, Complex.conj (ψ i) * (H i j * ψ j) := by
+    rw [Finset.mul_sum]
+  have himsum :
+      (Complex.conj (ψ i) * (∑ j, H i j * ψ j)).im =
+        ∑ j, (Complex.conj (ψ i) * (H i j * ψ j)).im := by
+    rw [hfactor]
+    exact finiteComplex_im_sum Finset.univ
+      (fun j => Complex.conj (ψ i) * (H i j * ψ j))
+  have hmul :
+      (Complex.conj (ψ i) *
+        (-Complex.I * (∑ j, H i j * ψ j))).re =
+      (Complex.conj (ψ i) * (∑ j, H i j * ψ j)).im := by
+    calc
+      (Complex.conj (ψ i) *
+          (-Complex.I * (∑ j, H i j * ψ j))).re =
+          (-Complex.I *
+            (Complex.conj (ψ i) * (∑ j, H i j * ψ j))).re := by
+              congr 1
+              ring
+      _ = (Complex.conj (ψ i) * (∑ j, H i j * ψ j)).im := by
+        simp [Complex.mul_re]
+  unfold finiteQuantumDensityDerivative finiteSchrodingerDerivative
+    finiteHamiltonianAction finiteHermitianCurrentDivergence
+    finiteHermitianEdgeCurrent
+  rw [hmul, himsum]
+  simp only [Finset.sum_neg_distrib]
+  ring
 
 /-- Hermitian pair couplings induce an antisymmetric edge current. -/
 theorem finiteHermitianEdgeCurrent_antisymmetric
@@ -37,6 +93,16 @@ theorem finiteHermitianEdgeCurrent_antisymmetric
         Complex.conj (Complex.conj (ψ i) * H i j * ψ j) := by
     simp [hH i j, mul_assoc, mul_comm, mul_left_comm]
   simp [finiteHermitianEdgeCurrent, hterm]
+
+/-- Imaginary part commutes with a finite sum of complex numbers. -/
+private theorem finiteComplex_im_sum {α : Type*}
+    (s : Finset α) (f : α → ℂ) :
+    (∑ a ∈ s, f a).im = ∑ a ∈ s, (f a).im := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert a s ha ih =>
+      simp [ha, ih, Complex.add_im]
 
 /-- Divergence of the finite Hermitian-coupling edge current. -/
 def finiteHermitianCurrentDivergence {n : ℕ}
