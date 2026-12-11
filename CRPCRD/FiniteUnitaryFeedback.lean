@@ -262,21 +262,10 @@ positivity and trace-one invariants. -/
 theorem finiteEulerKernelConnectionStep_preserves_density
     (h κ δ λ : ℝ) (readout : FiniteHermitianDensity2 → ℝ)
     (state : FiniteHermitianDensity2 × ℝ) :
-    (finiteEulerKernelConnectionStep h κ δ λ readout state).1
-      .IsPositiveSemidefinite ∧
+    (finiteEulerKernelConnectionStep h κ δ λ readout state).1.IsPositiveSemidefinite ∧
       (finiteEulerKernelConnectionStep h κ δ λ readout state).1.trace_one := by
   exact finiteKernelConnectionStep_preserves_density
     (δ * h) (finiteEulerDampingFactor κ δ) (δ * λ) readout state
-
-/-- Under 0<δκ≤1, the explicit-Euler connection multiplier lies in
-the stable interval [0,1). -/
-theorem finiteEulerKernelConnectionStep_stable_factor
-    (h κ δ λ : ℝ) (readout : FiniteHermitianDensity2 → ℝ)
-    (state : FiniteHermitianDensity2 × ℝ)
-    (hκ : 0 < κ) (hδ : 0 < δ) (hstep : δ * κ ≤ 1) :
-    0 ≤ finiteEulerDampingFactor κ δ ∧
-      finiteEulerDampingFactor κ δ < 1 :=
-  finiteEulerDampingFactor_stable κ δ hκ hδ hstep
 
 /-- Every finite feedback step preserves density positivity and trace one. -/
 theorem finiteKernelConnectionStep_preserves_density
