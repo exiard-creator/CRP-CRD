@@ -921,8 +921,8 @@ in progress:
 - Idempotent pointer-projector commutant equivalence with invariance of range and kernel.
 - The noncommutative CHSH square identity for binary involutions with cross-party commutation, including the commuting-party zero-correction cases.
 - Finite rotation-invariant quadratic pair-weight classification and orthogonal pair-norm additivity.
-- Coarse-grained finite diagonal POVM event linearity, disjoint-event additivity, complement normalization, and conditional post-measurement state positivity/trace normalization and selective-population reconstruction.
-- Finite branch-weight homogeneity, parallelogram identity, polarization, inner-product symmetry, and squared Cauchy–Schwarz.
+- Coarse-grained finite diagonal POVM event linearity, disjoint-event additivity, complement normalization, conditional post-measurement state positivity/trace normalization and selective-population reconstruction, and probability-weighted nonselective reconstruction of both input populations when all outcome probabilities are strictly positive.
+- Finite branch-weight homogeneity, parallelogram identity, polarization, inner-product symmetry and bilinearity in both arguments, and squared Cauchy–Schwarz.
 - Finite spectrum-broadcast pointer projectors: idempotence, orthogonality, cross-fragment commutation, completeness, nonselective preservation of diagonal branch populations, and shared-label agreement.
 
 The current root import graph contains 50 project modules.
