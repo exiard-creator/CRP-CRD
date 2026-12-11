@@ -678,12 +678,15 @@ Fréchet-derivative memory kernel remain unformalized.
 FiniteUnitaryFeedback.lean gives a two-level discrete-time analogue
 of the paper's unitary kernel–connection feedback. Diagonal unitary
 phase conjugation preserves the Hermitian trace-one positivity
-conditions and composes by addition of phases. A scalar damped
-connection recurrence with a bounded state readout satisfies an
-explicit geometric accumulation bound. This does not formalize the
-infinite-dimensional trace-class equation, the general affine
-operator H(a), the matrix-valued connection system, or continuous-time
-local/global well-posedness.
+conditions and composes by addition of phases. The coupled finite
+iteration preserves admissible density states at every step. Its
+connection coordinate is exactly a scalar damped recurrence driven
+by the current state's readout; if that readout is uniformly bounded,
+the connection coordinate satisfies an explicit geometric
+finite-time bound. This does not formalize the infinite-dimensional
+trace-class equation, the general affine operator H(a), the
+matrix-valued connection system, or continuous-time local/global
+well-posedness.
 
 FiniteStochasticEvolution.lean is a separate supplementary model:
 column-stochastic kernels preserve finite probability states, compose
