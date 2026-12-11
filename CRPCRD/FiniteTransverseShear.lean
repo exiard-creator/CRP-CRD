@@ -75,7 +75,32 @@ theorem finiteTransverseShear_log_current
     finitePhaseCurrent
   rw [cross3_smul_left, cross3_smul_right]
   simp only [smul_smul]
-  rw [← mul_assoc, inv_mul_cancel₀ hρ, mul_one]
+  simp [inv_mul_cancel₀ hρ]
+
+/-- For a nonzero physical prefactor, vanishing transverse shear
+is equivalent to equality in the three-dimensional
+Cauchy–Schwarz inequality, hence to degeneracy of the two input
+directions. -/
+theorem finiteTransverseShear_degenerate_iff_cs_equality
+    (m ℏ : ℝ) (hscale : m / (2 * ℏ) ≠ 0)
+    (gradρ v : Vec3) :
+    finiteTransverseShear m ℏ gradρ v = 0 ↔
+      (dot3 gradρ v) ^ 2 = normSq3 gradρ * normSq3 v := by
+  constructor
+  · intro hzero
+    have hcross : cross3 gradρ v = 0 := by
+      have hmul := smul_eq_zero.mp (show
+          (m / (2 * ℏ)) • cross3 gradρ v = 0 from hzero)
+      rcases hmul with hcoeff | hcross
+      · exact (hscale hcoeff).elim
+      · exact hcross
+    exact (dot3_cauchy_schwarz_eq_iff_cross3_eq_zero
+      gradρ v).2 hcross
+  · intro heq
+    have hcross :=
+      (dot3_cauchy_schwarz_eq_iff_cross3_eq_zero
+        gradρ v).1 heq
+    simp [finiteTransverseShear, hcross]
 
 /-- Parallel density gradient and phase velocity produce zero
 transverse shear. -/
