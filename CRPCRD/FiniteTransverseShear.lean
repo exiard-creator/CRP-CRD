@@ -102,6 +102,28 @@ theorem finiteTransverseShear_degenerate_iff_cs_equality
         gradρ v).1 heq
     simp [finiteTransverseShear, hcross]
 
+/-- For a nonzero prefactor, the transverse shear vanishes exactly
+when the density gradient and phase velocity are linearly dependent,
+the coordinate form of Proposition 22.8. -/
+theorem finiteTransverseShear_zero_iff_parallel
+    (m ℏ : ℝ) (hscale : m / (2 * ℏ) ≠ 0)
+    (gradρ v : Vec3) :
+    finiteTransverseShear m ℏ gradρ v = 0 ↔
+      gradρ = 0 ∨ ∃ c : ℝ, v = c • gradρ := by
+  constructor
+  · intro hzero
+    have hcross : cross3 gradρ v = 0 := by
+      have hmul := smul_eq_zero.mp (show
+          (m / (2 * ℏ)) • cross3 gradρ v = 0 from hzero)
+      rcases hmul with hcoeff | hcross
+      · exact (hscale hcoeff).elim
+      · exact hcross
+    exact (cross3_eq_zero_iff_parallel gradρ v).mp hcross
+  · intro hparallel
+    have hcross :=
+      (cross3_eq_zero_iff_parallel gradρ v).mpr hparallel
+    simp [finiteTransverseShear, hcross]
+
 /-- Parallel density gradient and phase velocity produce zero
 transverse shear. -/
 theorem finiteTransverseShear_eq_zero_of_parallel
