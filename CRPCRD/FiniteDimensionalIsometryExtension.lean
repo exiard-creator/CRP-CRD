@@ -8,10 +8,11 @@ the unitary-transitivity step of Theorem 8.14. Mathlib extends a
 linear isometry defined on a subspace to a linear isometry of the
 whole finite-dimensional inner-product space.
 
-The result is an extension principle only: it does not construct the
-initial isometry between the one-dimensional spans of arbitrary
-equal-norm vectors, and it does not address infinite-dimensional
-Hilbert spaces.
+The module also constructs the one-dimensional span isometry for
+nonzero equal-norm vectors and combines it with the extension theorem
+to prove transitivity of the full finite-dimensional unitary group on
+each norm sphere. The infinite-dimensional case remains outside this
+module.
 -/
 
 namespace CRPCRD
