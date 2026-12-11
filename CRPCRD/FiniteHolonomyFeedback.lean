@@ -145,4 +145,41 @@ theorem finiteAffineHolonomy_increment_zero_damping
   rw [hdamping]
   ring
 
+/-- Reversing the returned source reverses its contribution to the
+closed-loop rate while leaving the damping contribution unchanged. -/
+theorem finiteHolonomyFeedback_source_reversal
+    {V : Type*} (η λ : ℝ)
+    (damping returned : DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V)
+    (hclosed : discretePathEndpoint start vertices = start) :
+    discretePathIntegral
+      (finiteHolonomyFeedbackVelocity η λ damping
+        (fun i j => -returned i j) Φ) start vertices =
+      -η * discretePathIntegral damping start vertices -
+        λ * discretePathIntegral returned start vertices := by
+  rw [finiteHolonomyFeedback_closed_rate]
+  simp only [Pi.neg_apply]
+  ring_nf
+  exact finiteHolonomyFeedback_closed_rate η λ damping returned Φ
+    start vertices hclosed
+
+/-- A closed-loop null control: if the returned source has zero
+integral on the selected loop, its contribution to the loop rate
+vanishes, independently of the coupling coefficient. -/
+theorem finiteHolonomyFeedback_null_control
+    {V : Type*} (η λ : ℝ)
+    (damping returned : DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V)
+    (hclosed : discretePathEndpoint start vertices = start)
+    (hnull : discretePathIntegral returned start vertices = 0) :
+    discretePathIntegral
+      (finiteHolonomyFeedbackVelocity η λ damping returned Φ)
+      start vertices =
+      -η * discretePathIntegral damping start vertices := by
+  rw [finiteHolonomyFeedback_closed_rate η λ damping returned Φ
+    start vertices hclosed, hnull]
+  ring
+
 end CRPCRD.Omnidirectional
