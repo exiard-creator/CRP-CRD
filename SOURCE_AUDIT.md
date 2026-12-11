@@ -1065,3 +1065,17 @@ to every nonnegative real input, prove continuity from the source
 hypotheses, or derive radiality from unitary invariance on a general
 Hilbert space. The new proofs have not yet been locally Lean-build
 verified.
+
+### Theorem 8.14 — sequential continuity bridge
+
+AbstractBranchWeightEquation.lean adds a limit theorem: if a sequence
+of nonnegative rational inputs (each explicitly represented by a
+natural numerator and positive natural denominator) converges to x,
+and the squared-radius profile is continuous at x, then the profile
+at x equals x. The proof combines the rational-value result with
+uniqueness of limits. This is the continuity bridge, not yet a
+complete all-real uniqueness proof: a rational approximation
+sequence for each nonnegative real has not yet been constructed
+inside Lean, and the source's unitary-invariance-to-radiality step
+remains outside the current formalization. The new theorem has not
+been locally Lean-build verified.
