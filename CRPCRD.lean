@@ -18,6 +18,7 @@ import CRPCRD.SingletUniqueness
 import CRPCRD.SingletCorrelation
 import CRPCRD.FiniteSingletProbabilities
 import CRPCRD.BellCHSH
+import CRPCRD.FiniteCHSHOperator
 import CRPCRD.FinitePureKernel
 import CRPCRD.FiniteGramKernel
 import CRPCRD.Cocycle
