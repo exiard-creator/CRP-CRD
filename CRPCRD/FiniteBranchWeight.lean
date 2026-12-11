@@ -140,4 +140,33 @@ theorem finitePairInner_sq_le (x y : RealPair) :
   nlinarith [sq_nonneg (x.1 * y.2 - x.2 * y.1)]
 
 
+
+/-- Additivity of the pair inner product in its first argument. -/
+theorem finitePairInner_add_left (x y z : RealPair) :
+    finitePairInner (x.1 + y.1, x.2 + y.2) z =
+      finitePairInner x z + finitePairInner y z := by
+  simp [finitePairInner]
+  ring
+
+/-- Additivity of the pair inner product in its second argument. -/
+theorem finitePairInner_add_right (x y z : RealPair) :
+    finitePairInner x (y.1 + z.1, y.2 + z.2) =
+      finitePairInner x y + finitePairInner x z := by
+  simp [finitePairInner]
+  ring
+
+/-- Real scalar linearity of the pair inner product in its first argument. -/
+theorem finitePairInner_smul_left (r : ℝ) (x y : RealPair) :
+    finitePairInner (r * x.1, r * x.2) y =
+      r * finitePairInner x y := by
+  simp [finitePairInner]
+  ring
+
+/-- Real scalar linearity of the pair inner product in its second argument. -/
+theorem finitePairInner_smul_right (r : ℝ) (x y : RealPair) :
+    finitePairInner x (r * y.1, r * y.2) =
+      r * finitePairInner x y := by
+  simp [finitePairInner]
+  ring
+
 end CRPCRD
