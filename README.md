@@ -165,3 +165,7 @@ AbstractBranchWeightEquation.lean now proves nonneg_rational_density internally,
 ### Theorem 8.14 — unitary-to-radiality reduction
 
 AbstractRadialBranchWeight.lean now formalizes the group-action bridge: if every pair of equal-norm vectors is connected by a complex-linear isometric equivalence, then invariance under all such equivalences implies equal-norm invariance and hence radial factorization. The transitivity condition remains an explicit hypothesis. Constructing the required unitary equivalence for arbitrary complex Hilbert spaces is still open, so this is a reduction of the remaining proof obligation, not a completed proof of Theorem 8.14. No new Lean build has been run.
+
+### Finite-dimensional local-isometry extension
+
+CRPCRD.FiniteDimensionalIsometryExtension packages Mathlib's LinearIsometry.extend theorem: a complex-linear isometry from a subspace into a finite-dimensional complex inner-product space extends to a linear isometry of the full space. A second lemma records that the extension preserves a specified vector's image. This removes the extension step once a suitable local isometry has been constructed. It does not construct that local isometry between arbitrary equal-norm vectors, and it does not cover infinite-dimensional spaces. The new Lean code has not yet been build-verified.
