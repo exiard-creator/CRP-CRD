@@ -156,4 +156,44 @@ theorem squaredRadiusBranchProfile_nonneg_intCast
   have hn := squaredRadiusBranchProfile_natCast f hadd hone n
   simpa using hn
 
+
+/--
+Additivity implies natural-number homogeneity on the nonnegative
+domain. This is the finite-multiple identity used to establish the
+profile on rational inputs.
+-/
+theorem squaredRadiusBranchProfile_nat_mul
+    (f : ℝ → ℝ)
+    (hadd : ∀ x y : ℝ, 0 ≤ x → 0 ≤ y →
+      squaredRadiusBranchProfile f (x + y) =
+        squaredRadiusBranchProfile f x +
+          squaredRadiusBranchProfile f y)
+    (n : ℕ) (x : ℝ) (hx : 0 ≤ x) :
+    squaredRadiusBranchProfile f ((n : ℝ) * x) =
+      (n : ℝ) * squaredRadiusBranchProfile f x := by
+  induction n with
+  | zero =>
+      have hz := hadd 0 0 (le_rfl) (le_rfl)
+      simp only [zero_add] at hz
+      have hzero : squaredRadiusBranchProfile f 0 = 0 := by linarith
+      simp [hzero]
+  | succ n ih =>
+      have hnx : 0 ≤ (n : ℝ) * x :=
+        mul_nonneg (Nat.cast_nonneg n) hx
+      have hadd' := hadd ((n : ℝ) * x) x hnx hx
+      calc
+        squaredRadiusBranchProfile f (((n + 1 : ℕ) : ℝ) * x) =
+            squaredRadiusBranchProfile f ((n : ℝ) * x + x) := by
+              congr 1
+              push_cast
+              ring
+        _ = squaredRadiusBranchProfile f ((n : ℝ) * x) +
+              squaredRadiusBranchProfile f x := hadd'
+        _ = ((n : ℝ) + 1) * squaredRadiusBranchProfile f x := by
+              rw [ih]
+              ring
+        _ = ((n + 1 : ℕ) : ℝ) * squaredRadiusBranchProfile f x := by
+              push_cast
+              ring
+
 end CRPCRD
