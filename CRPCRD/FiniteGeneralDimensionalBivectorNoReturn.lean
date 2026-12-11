@@ -87,7 +87,7 @@ theorem coordinate_stabilizer_fixed_vector_eq_zero_general
   have hpair := coordinatePlaneQuarterTurn_fixed_coordinates
     i j hij v hijfix
   have hkl := coordinatePlaneQuarterTurn_fixed_coordinates
-    k l hlk v (hklfix l hli hlj)
+    k l (Ne.symm hlk) v (hklfix l hli hlj hlk)
   funext m
   by_cases hmi : m = i
   · subst m
@@ -142,7 +142,6 @@ theorem finiteDimensional_alternating_equivariant_return_eq_zero
           _ = T (coordinateBasisN i) (coordinateBasisN j) := by
                 ext m
                 simp
-                ring
       have hfixij :
           coordinatePlaneQuarterTurn i j (T ei ej) = T ei ej := by
         have h := hequiv i j hij ei ej
