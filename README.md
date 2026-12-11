@@ -145,3 +145,13 @@ forces the squared-radius profile to equal the identity at every
 nonnegative real input. The density property is an explicit theorem
 hypothesis; this addition does not yet construct the rational
 approximants internally or prove the full Hilbert-space theorem.
+
+
+The scalar argument is also packaged end-to-end as
+`radialBranchProfile_eq_sq_of_rational_density`: the Pythagorean
+profile equation, unit normalization, nonnegativity, and the explicit
+nonnegative-rational density hypothesis imply `f(r) = r^2` for every
+nonnegative radius. The remaining gap to Theorem 8.14 is the
+Hilbert-space step deriving the radial profile from unitary
+invariance, together with the general projection-measurement
+conclusion.
