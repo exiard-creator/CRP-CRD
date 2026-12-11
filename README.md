@@ -222,3 +222,8 @@ The three-dimensional classification module now adds the bivector-side Hodge coo
 
 
 The three-dimensional bivector classification module now also gives explicit coordinate formulas for the induced exterior-square actions of all four rotation generators and proves that the Hodge coordinate identification preserves the Euclidean inner product and squared norm. This makes the finite-generator classification's representation correspondence explicit rather than leaving it only as an abstract transported action.
+
+
+### Minimal Hodge-degree restriction and the seven-dimensional boundary
+
+`CRPCRD/FiniteHodgeDegree.lean` formalizes the degree calculation behind Proposition 20.2: in dimension n, the Hodge dual of a two-form has degree n−2. For n ≥ 2, this is a one-form exactly when n = 3; in dimension seven it is a five-form. This establishes the degree mismatch for a Hodge-only same-type return and records why the seven-dimensional vector cross product requires additional algebraic structure outside the minimal primitive class. It does not formalize the exceptional three-form or classify seven-dimensional cross products.
