@@ -464,7 +464,7 @@ theorem nonneg_rational_density
     rw [← q.num_divInt_den, Rat.divInt_eq_div]
     simp only [Rat.cast_div, Rat.cast_intCast, Rat.cast_natCast]
     rw [← hm]
-    rfl
+    simp [n, Int.cast_natCast]
   exact ⟨m, n, hn, by simpa [hqreal] using haq,
     by simpa [hqreal] using hqb⟩
 
