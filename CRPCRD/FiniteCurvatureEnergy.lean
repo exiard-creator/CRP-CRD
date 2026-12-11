@@ -89,12 +89,12 @@ theorem finiteCurvatureEnergyPairing_le
     have hsq := sq_nonneg
       (Real.sqrt η * ‖D.δ curvature‖ -
         (|λ| / Real.sqrt η * ‖source‖))
-    nlinarith [sq_nonneg λ, sq_nonneg (‖D.δ curvature‖),
+    nlinarith [sq_abs λ, sq_nonneg (‖D.δ curvature‖),
       sq_nonneg ‖source‖]
   have hterm :
       λ * ⟪D.δ curvature, source⟫_ℝ ≤
         |λ| * (‖D.δ curvature‖ * ‖source‖) :=
-    le_trans (le_abs_self _) (le_trans (abs_le.2 ⟨neg_le_self (λ * _), le_rfl⟩) habs)
+    le_trans (le_abs_self _) habs
   nlinarith
 
 end CRPCRD
