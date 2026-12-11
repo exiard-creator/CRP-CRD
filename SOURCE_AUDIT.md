@@ -1159,3 +1159,8 @@ This addresses only the extension stage. It does not construct the initial isome
 
 The finite-dimensional extension module has been strengthened: the extension is now packaged as a linear isometric equivalence, using injectivity of a linear isometry and the finite-dimensional injective-implies-surjective theorem. Inner-product preservation is exposed as a separate result, and the zero-vector case of equal-norm transitivity is discharged. The remaining finite-dimensional construction is the local isometry between the spans of arbitrary nonzero equal-norm vectors. These declarations have not been checked by a Lean build.
 The equivalence interface additionally exposes reusable norm-preservation, injectivity, and surjectivity results. These support later equal-norm transitivity arguments but do not themselves construct the local map between two nonzero vector spans. No repository Lean build has verified these declarations.
+
+### Theorem 13.4 — additional finite-subgroup consequences
+
+The cyclic coordinate rotation and the three coordinate half-turns now have explicit cross-product norm-preservation consequences. The cyclic rotation also transports both cross-product orthogonality identities. These strengthen the finite-subgroup calculations only; they do not prove full SO(3)-equivariance or the complete dimension classification. No Lean build has verified these additions.
+
