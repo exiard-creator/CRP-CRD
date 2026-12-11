@@ -52,3 +52,4 @@ import CRPCRD.PhaseContrast
 import CRPCRD.TypedGlobalUpdate
 
 import CRPCRD.FiniteThreeDimensionalBranchWeight
+import CRPCRD.Finite3DRotationCovariance
