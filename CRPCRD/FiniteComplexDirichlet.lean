@@ -1,0 +1,123 @@
+import Mathlib
+
+/-!
+# Finite complex relational Dirichlet form
+
+A finite complex-valued specialization of Proposition 9.3 in
+"Omnidirectional Complementary Relational Dynamics".
+
+The squared difference of two complex amplitudes is expressed
+through the diagonal populations and the real part of their
+off-diagonal relational kernel. Nonnegative symmetric weights are
+not needed for the identity; nonnegative weights and coupling are
+sufficient for positivity of the energy.
+-/
+
+namespace CRPCRD.Omnidirectional
+
+/-- Rank-one complex relation kernel of a finite amplitude field. -/
+def finiteComplexRelationalKernel {n : ℕ}
+    (ψ : Fin n → ℂ) (i j : Fin n) : ℂ :=
+  ψ i * Complex.conj (ψ j)
+
+/-- The rank-one relational kernel is Hermitian. -/
+theorem finiteComplexRelationalKernel_hermitian {n : ℕ}
+    (ψ : Fin n → ℂ) (i j : Fin n) :
+    finiteComplexRelationalKernel ψ j i =
+      Complex.conj (finiteComplexRelationalKernel ψ i j) := by
+  simp [finiteComplexRelationalKernel, Complex.conj_mul]
+  ring
+
+/-- The diagonal of the rank-one relational kernel is the
+directional population (squared amplitude). -/
+theorem finiteComplexRelationalKernel_diagonal {n : ℕ}
+    (ψ : Fin n → ℂ) (i : Fin n) :
+    finiteComplexRelationalKernel ψ i i =
+      (Complex.normSq (ψ i) : ℂ) := by
+  simp [finiteComplexRelationalKernel, Complex.mul_conj]
+
+/-- Finite complex relational Dirichlet energy. -/
+def finiteComplexRelationalDirichlet {n : ℕ}
+    (γ : ℝ) (W : Fin n → Fin n → ℝ) (ψ : Fin n → ℂ) : ℝ :=
+  (γ / 2) * ∑ i, ∑ j,
+    W i j * Complex.normSq (ψ i - ψ j)
+
+/-- Kernel expansion of the finite complex relational Dirichlet energy. -/
+def finiteComplexRelationalKernelEnergy {n : ℕ}
+    (γ : ℝ) (W : Fin n → Fin n → ℝ) (ψ : Fin n → ℂ) : ℝ :=
+  (γ / 2) * ∑ i, ∑ j,
+    W i j *
+      (Complex.normSq (ψ i) + Complex.normSq (ψ j) -
+        2 * (finiteComplexRelationalKernel ψ i j).re)
+
+/-- The complex squared-difference energy is exactly its diagonal
+population minus off-diagonal coherence expression. -/
+theorem finiteComplexRelationalDirichlet_eq_kernelEnergy {n : ℕ}
+    (γ : ℝ) (W : Fin n → Fin n → ℝ) (ψ : Fin n → ℂ) :
+    finiteComplexRelationalDirichlet γ W ψ =
+      finiteComplexRelationalKernelEnergy γ W ψ := by
+  unfold finiteComplexRelationalDirichlet
+    finiteComplexRelationalKernelEnergy
+  congr 1
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  simp [finiteComplexRelationalKernel, Complex.normSq_sub,
+    Complex.conj_mul]
+  ring
+
+/-- Nonnegative edge weights and coupling give nonnegative
+finite complex relational Dirichlet energy. -/
+theorem finiteComplexRelationalDirichlet_nonneg {n : ℕ}
+    (γ : ℝ) (W : Fin n → Fin n → ℝ) (ψ : Fin n → ℂ)
+    (hγ : 0 ≤ γ) (hW : ∀ i j, 0 ≤ W i j) :
+    0 ≤ finiteComplexRelationalDirichlet γ W ψ := by
+  unfold finiteComplexRelationalDirichlet
+  apply mul_nonneg
+  · positivity
+  · apply Finset.sum_nonneg
+    intro i hi
+    apply Finset.sum_nonneg
+    intro j hj
+    exact mul_nonneg (hW i j) (Complex.normSq_nonneg _)
+
+/-- If a finite complex relational Dirichlet energy vanishes and
+every pair has strictly positive weight, then the amplitude field
+is constant. -/
+theorem finiteComplexRelationalDirichlet_eq_zero_iff_constant
+    {n : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ) (ψ : Fin n → ℂ)
+    (hγ : 0 < γ) (hW : ∀ i j, 0 < W i j) :
+    finiteComplexRelationalDirichlet γ W ψ = 0 ↔
+      ∀ i j, ψ i = ψ j := by
+  have hscale : γ / 2 ≠ 0 := by positivity
+  constructor
+  · intro h i j
+    unfold finiteComplexRelationalDirichlet at h
+    have hsum :
+        (∑ a, ∑ b, W a b * Complex.normSq (ψ a - ψ b)) = 0 := by
+      exact (mul_eq_zero.mp h).resolve_left hscale
+    have houter :
+        ∀ a, (∑ b, W a b * Complex.normSq (ψ a - ψ b)) = 0 := by
+      have hzero := (Finset.sum_eq_zero_iff_of_nonneg
+        (fun a ha =>
+          Finset.sum_nonneg (fun b hb =>
+            mul_nonneg (le_of_lt (hW a b))
+              (Complex.normSq_nonneg (ψ a - ψ b))))).mp hsum
+      intro a
+      exact hzero a (Finset.mem_univ a)
+    have hinner := (Finset.sum_eq_zero_iff_of_nonneg
+      (fun b hb =>
+        mul_nonneg (le_of_lt (hW i b))
+          (Complex.normSq_nonneg (ψ i - ψ b)))).mp (houter i)
+    have hterm := hinner j (Finset.mem_univ j)
+    have hnorm : Complex.normSq (ψ i - ψ j) = 0 :=
+      (mul_eq_zero.mp hterm).resolve_left (ne_of_gt (hW i j))
+    have hdiff : ψ i - ψ j = 0 :=
+      Complex.normSq_eq_zero.mp hnorm
+    exact sub_eq_zero.mp hdiff
+  · intro hconst
+    unfold finiteComplexRelationalDirichlet
+    simp [hconst]
+
+end CRPCRD.Omnidirectional
