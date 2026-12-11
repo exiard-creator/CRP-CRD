@@ -275,11 +275,14 @@ from Sections 8, 10, and 16 of the first paper:
   evolution for a nondegenerate product coupling remain
   unformalized.
 - Theorem 8.26: FiniteRepeatableRecords.lean formalizes the
-  finite two-component product-state argument. It derives the
-  overlap identity from an inner-product-preserving interaction and
-  proves that distinguishable records force unchanged system states
-  to be orthogonal. The general Hilbert-space unitary interaction
-  theorem remains unformalized.
+  finite two-component product-state argument. AbstractRepeatableRecords.lean
+  generalizes its algebraic core to arbitrary system and apparatus
+  types with complex overlap kernels and an interaction preserving
+  their factorized product. It derives the repeatability overlap
+  identity and proves orthogonality when record overlap has magnitude
+  below one. This remains an overlap-kernel abstraction: the tensor
+  product Hilbert-space construction and derivation of overlap
+  preservation from Hilbert-space unitarity are not formalized.
 - Propositions 8.28–8.29: FiniteBroadcastRecords.lean formalizes the
   finite-fragment overlap product and proves that one discarded
   fragment with orthogonal records removes all off-diagonal branch
@@ -932,7 +935,7 @@ in progress:
 - Finite branch-weight homogeneity, parallelogram identity, polarization, inner-product symmetry and bilinearity in both arguments, and squared Cauchy–Schwarz. Lagrange's identity gives the exact squared-determinant remainder and characterizes equality by vanishing of the coordinate determinant.
 - Finite spectrum-broadcast pointer projectors: idempotence, orthogonality, cross-fragment commutation, completeness, nonselective preservation of diagonal branch populations, and shared-label agreement.
 
-The current root import graph contains 50 project modules.
+The current root import graph contains 51 project modules.
 No full `lake build` has been run on the current repository state
 after the recent additions. A repository-wide source search at this
 revision returned no matches for `sorry`, `admit`, or `axiom`.
