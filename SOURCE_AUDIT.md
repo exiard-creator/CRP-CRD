@@ -236,8 +236,14 @@ from Sections 8, 10, and 16 of the first paper:
   cancellation, and preserves the total correlated branch norm for
   normalized apparatus states. General partial-trace formalization
   remains unproved.
-- Theorem 8.22 and Proposition 8.23: pointer-sector characterization
-  through the interaction-Hamiltonian commutant.
+- Theorem 8.22: FinitePointerCommutant.lean proves the
+  algebraic commutant criterion for an idempotent pointer projector:
+  commutation with the interaction generator is equivalent to
+  invariance of its range and kernel. The continuous unitary-group
+  equivalence remains unformalized.
+- Proposition 8.23: the spectral classification and controlled
+  evolution for a nondegenerate product coupling remain
+  unformalized.
 - Theorem 8.26: FiniteRepeatableRecords.lean formalizes the
   finite two-component product-state argument. It derives the
   overlap identity from an inner-product-preserving interaction and
@@ -819,6 +825,7 @@ in progress:
 - Two-level diagonal effects with probability bounds, uniqueness within the diagonal class, finite diagonal POVM normalization, and a norm-preserving square-root Naimark lift with matching pointer-sector weights.
 - Two-branch finite apparatus-overlap decoherence, quantitative off-diagonal suppression, orthogonal-record cancellation, and preservation of the total correlated branch norm.
 - Finite repeatable-record overlap identity and orthogonality of unchanged system states for distinguishable records.
+- Idempotent pointer-projector commutant equivalence with invariance of range and kernel.
 - The noncommutative CHSH square identity for binary involutions with cross-party commutation.
 
 No full `lake build` has been run on the current repository
@@ -826,10 +833,10 @@ state after the additions listed above. The preceding static scan of
 the 34-module import set found no `sorry`, `admit`, or `axiom`
 placeholders. The subsequently added FinitePullbackConnection.lean,
 FiniteHermitianCurrent.lean, FiniteDiagonalPOVM.lean,
-FiniteCHSHOperator.lean, FiniteDecoherence.lean, and
-FiniteRepeatableRecords.lean, together with the latest
-TwoTurnReturn.lean additions, were checked separately and contain
-none. These source scans are not a substitute for compilation. Warnings previously reported
+FiniteCHSHOperator.lean, FiniteDecoherence.lean,
+FiniteRepeatableRecords.lean, and FinitePointerCommutant.lean,
+together with the latest TwoTurnReturn.lean additions, were checked
+separately and contain none. These source scans are not a substitute for compilation. Warnings previously reported
 in AbstractIndependence.lean concerned unreachable tactics and
 redundant `ring` calls; they did not prevent the earlier full build
 from succeeding. No claim is made that the full source papers, their
