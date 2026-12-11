@@ -141,14 +141,21 @@ theorem finiteComplexGramKernel_commonPhase_invariant
       (fun a k => θ * φ a k) i j =
       finiteComplexGramKernel φ i j := by
   unfold finiteComplexGramKernel
-  apply Finset.sum_congr rfl
-  intro k hk
-  simp only [Complex.conj_mul]
-  rw [← mul_assoc, ← mul_assoc, ← mul_assoc]
   have hθ' : Complex.conj θ * θ = 1 := by
     rw [← Complex.normSq_eq_conj_mul_self, hθ]
     norm_num
-  rw [hθ']
-  ring
+  calc
+    (∑ k, Complex.conj (θ * φ i k) * (θ * φ j k)) =
+      ∑ k, (Complex.conj θ * θ) *
+        (Complex.conj (φ i k) * φ j k) := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          simp only [Complex.conj_mul]
+          ring
+    _ = ∑ k, Complex.conj (φ i k) * φ j k := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          rw [hθ']
+          ring
 
 end CRPCRD.Omnidirectional
