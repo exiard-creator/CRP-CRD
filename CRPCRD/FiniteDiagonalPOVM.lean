@@ -237,4 +237,31 @@ theorem finiteDiagonalPOVMEventProbability_union
   simp [finiteDiagonalPOVMEventProbability, Finset.sum_union, hdisj]
 
 
+/-- The event containing every outcome has probability one. -/
+theorem finiteDiagonalPOVMEventProbability_univ
+    {N : ℕ} (M : FiniteDiagonalPOVM2 N)
+    (ρ : FiniteHermitianDensity2) :
+    finiteDiagonalPOVMEventProbability M Finset.univ ρ = 1 := by
+  simpa [finiteDiagonalPOVMEventProbability,
+    finiteDiagonalPOVMProbability] using
+      finiteDiagonalPOVMProbability_sum M ρ
+
+/--
+An event and its complement have probabilities summing to one.
+This is the finite coarse-grained form of outcome normalization.
+-/
+theorem finiteDiagonalPOVMEventProbability_compl
+    {N : ℕ} (M : FiniteDiagonalPOVM2 N)
+    (S : Finset (Fin N)) (ρ : FiniteHermitianDensity2) :
+    finiteDiagonalPOVMEventProbability M S ρ +
+      finiteDiagonalPOVMEventProbability M Sᶜ ρ = 1 := by
+  have hdisj : Disjoint S Sᶜ := Finset.disjoint_compl_right
+  have hunion : S ∪ Sᶜ = (Finset.univ : Finset (Fin N)) :=
+    Finset.union_compl_self S
+  have htotal :=
+    finiteDiagonalPOVMEventProbability_union M S Sᶜ hdisj ρ
+  rw [hunion, finiteDiagonalPOVMEventProbability_univ] at htotal
+  linarith
+
+
 end CRPCRD
