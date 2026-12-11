@@ -31,6 +31,7 @@ import CRPCRD.AbstractRepeatableRecords
 import CRPCRD.FinitePointerCommutant
 import CRPCRD.FiniteGramKernel
 import CRPCRD.FiniteComplexPositiveKernel
+import CRPCRD.FiniteComplexGramKernel
 import CRPCRD.Cocycle
 import CRPCRD.FiniteDensityReadout
 import CRPCRD.FiniteDiagonalPOVM
