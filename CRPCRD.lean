@@ -58,6 +58,7 @@ import CRPCRD.FiniteSO3HalfTurns
 import CRPCRD.FiniteRotationCommutant
 import CRPCRD.FiniteThreeDimensionalBivectorClassification
 import CRPCRD.FiniteFourDimensionalStabilizer
+import CRPCRD.FiniteGeneralDimensionalStabilizer
 import CRPCRD.FiniteTwoDimensionalReturn
 import CRPCRD.FiniteWeightedKernelZeros
 import CRPCRD.AbstractBranchWeightEquation
