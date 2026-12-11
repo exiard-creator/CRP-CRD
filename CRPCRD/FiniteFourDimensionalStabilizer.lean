@@ -8,9 +8,10 @@ n ≥ 4 nonexistence part of Theorem 13.4. Two independent proper
 quarter-turns stabilize the oriented 12-plane area coordinate. Their
 common fixed subspace in the vector representation is zero.
 
-This is a coordinate stabilizer lemma only. It does not yet define the
-full exterior-square representation or formalize the equivariant-map
-classification in Theorem 13.4.
+This module defines a finite six-coordinate bivector model and its
+two stabilizer actions. It does not define the abstract exterior-square
+representation for arbitrary Euclidean spaces or formalize the full
+equivariant-map classification in Theorem 13.4.
 -/
 
 namespace CRPCRD.SpatialClosure
