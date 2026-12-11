@@ -594,10 +594,14 @@ current formalization:
   history dependence and exact accumulated memory. The continuum
   nonlinear Volterra equation and its Fréchet-derivative kernel remain.
 - Theorem 11.1: FiniteUnitaryFeedback.lean covers a two-level
-  discrete unitary state update and a scalar damped connection bound;
-  FiniteStochasticEvolution.lean is a separate stochastic-channel
-  model. The infinite-dimensional trace-class ODE, general operator
-  feedback, and continuous-time global well-posedness remain.
+  diagonal-unitary density update, its coupled finite iteration,
+  and an explicit-Euler scalar connection equation with positive
+  stiffness and a diagonal-observable readout. Under the Euler step
+  condition it proves the step-independent bound
+  |a₀| + |λ|C/(κk). FiniteStochasticEvolution.lean is a separate
+  stochastic-channel model. The infinite-dimensional trace-class
+  ODE, general operator-valued feedback, and continuous-time
+  global well-posedness remain.
 - Proposition 12.2 and Corollary 15.1: the type-level composition
   is encoded in TypedGlobalUpdate.lean; existence of the physical
   promotion/re-insertion maps and the global analytic closure theorem
