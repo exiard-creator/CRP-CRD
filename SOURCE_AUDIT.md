@@ -328,12 +328,14 @@ from the first paper:
   evolution model.
 - Theorem 22.5: covariance of the covariant-gradient pair and
   frame-invariance of the Hodge output.
-- Proposition 22.18: FiniteHermitianCurrent.lean derives an
-  antisymmetric finite graph edge current from complex amplitudes
-  and Hermitian pair couplings, then proves total-divergence
-  cancellation. FiniteContinuity.lean supplies the abstract discrete
-  continuity identity. The continuum covariant Schrödinger equation,
-  differential current, and local PDE derivation remain unformalized.
+- Proposition 22.18: FiniteHermitianCurrent.lean derives the
+  exact discrete local continuity equation from the finite
+  Schrödinger vector field. Under Hermitian pair coupling, the
+  associated edge current is antisymmetric and its total divergence
+  vanishes. FiniteContinuity.lean supplies the abstract discrete
+  conservation identity. The continuum covariant Schrödinger
+  equation, differential current, and local PDE derivation remain
+  unformalized.
 - Theorem 22.7: the transverse density–phase shear contribution to
   current curl.
 - Propositions 22.9–22.11: nonzero-amplitude tangency and
