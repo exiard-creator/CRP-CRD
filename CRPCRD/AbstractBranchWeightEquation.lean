@@ -64,4 +64,33 @@ theorem squaredRadiusBranchProfile_nonneg
     0 ≤ squaredRadiusBranchProfile f x := by
   exact hf (Real.sqrt x) (Real.sqrt_nonneg x)
 
+/--
+The squared-radius profile is the identity exactly when the original
+radial profile is the squared radius. This isolates the final algebraic
+translation from the additive-function conclusion to the branch-weight
+formula in Theorem 8.14.
+-/
+theorem squaredRadiusBranchProfile_eq_id_iff
+    (f : ℝ → ℝ) :
+    (∀ x, 0 ≤ x → squaredRadiusBranchProfile f x = x) ↔
+      (∀ r, 0 ≤ r → f r = r ^ 2) := by
+  constructor
+  · intro h r hr
+    have hs : Real.sqrt (r ^ 2) = r := by
+      rw [Real.sqrt_sq_eq_abs, abs_of_nonneg hr]
+    simpa [squaredRadiusBranchProfile, hs] using
+      h (r ^ 2) (sq_nonneg r)
+  · intro h x hx
+    have hr := h (Real.sqrt x) (Real.sqrt_nonneg x)
+    simpa [squaredRadiusBranchProfile, Real.sq_sqrt hx] using hr
+
+/-- Once the additive profile is known to be the identity, the
+original radial branch weight is the squared radius. -/
+theorem squaredRadiusBranchProfile_eq_id_gives_square
+    (f : ℝ → ℝ)
+    (h : ∀ x, 0 ≤ x → squaredRadiusBranchProfile f x = x)
+    (r : ℝ) (hr : 0 ≤ r) :
+    f r = r ^ 2 :=
+  (squaredRadiusBranchProfile_eq_id_iff f).mp h r hr
+
 end CRPCRD
