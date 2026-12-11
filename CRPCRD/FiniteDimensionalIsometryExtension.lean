@@ -69,6 +69,31 @@ theorem finiteDimensional_extendIsometryEquiv_inner
       finiteDimensional_extendIsometryEquiv S L y⟫_ℂ = ⟪x, y⟫_ℂ := by
   exact (finiteDimensional_extendIsometryEquiv S L).inner_map_map x y
 
+
+/-- The finite-dimensional extension equivalence preserves every norm. -/
+theorem finiteDimensional_extendIsometryEquiv_norm
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [FiniteDimensional ℂ E]
+    (S : Submodule ℂ E) (L : S →ₗᵢ[ℂ] E) (x : E) :
+    ‖finiteDimensional_extendIsometryEquiv S L x‖ = ‖x‖ :=
+  (finiteDimensional_extendIsometryEquiv S L).norm_map x
+
+/-- The finite-dimensional extension equivalence is surjective. -/
+theorem finiteDimensional_extendIsometryEquiv_surjective
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [FiniteDimensional ℂ E]
+    (S : Submodule ℂ E) (L : S →ₗᵢ[ℂ] E) :
+    Function.Surjective (finiteDimensional_extendIsometryEquiv S L) :=
+  (finiteDimensional_extendIsometryEquiv S L).surjective
+
+/-- The finite-dimensional extension equivalence is injective. -/
+theorem finiteDimensional_extendIsometryEquiv_injective
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [FiniteDimensional ℂ E]
+    (S : Submodule ℂ E) (L : S →ₗᵢ[ℂ] E) :
+    Function.Injective (finiteDimensional_extendIsometryEquiv S L) :=
+  (finiteDimensional_extendIsometryEquiv S L).injective
+
 /-- A zero vector is always mapped to itself by the identity isometry;
 this settles the zero-norm branch of equal-norm transitivity. -/
 theorem zeroVector_equalNorm_isometry
