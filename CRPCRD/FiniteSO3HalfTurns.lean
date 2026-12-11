@@ -114,6 +114,56 @@ theorem halfTurnZ_cross3_preserves_normSq (u v : Vec3) :
   rw [← halfTurnZ_cross3_covariant]
   exact halfTurnZ_preserves_normSq (cross3 u v)
 
+ 
+/-- The cross product remains orthogonal to the first input after
+each coordinate-axis half-turn. -/
+theorem halfTurnX_cross3_left_orthogonal (u v : Vec3) :
+    dot3 (halfTurnX u) (cross3 (halfTurnX u) (halfTurnX v)) = 0 := by
+  rw [← halfTurnX_cross3_covariant, ← halfTurnX_preserves_dot]
+  exact dot3_left_cross_eq_zero u v
 
+theorem halfTurnY_cross3_left_orthogonal (u v : Vec3) :
+    dot3 (halfTurnY u) (cross3 (halfTurnY u) (halfTurnY v)) = 0 := by
+  rw [← halfTurnY_cross3_covariant, ← halfTurnY_preserves_dot]
+  exact dot3_left_cross_eq_zero u v
+
+theorem halfTurnZ_cross3_left_orthogonal (u v : Vec3) :
+    dot3 (halfTurnZ u) (cross3 (halfTurnZ u) (halfTurnZ v)) = 0 := by
+  rw [← halfTurnZ_cross3_covariant, ← halfTurnZ_preserves_dot]
+  exact dot3_left_cross_eq_zero u v
+
+/-- The cross product remains orthogonal to the second input after
+each coordinate-axis half-turn. -/
+theorem halfTurnX_cross3_right_orthogonal (u v : Vec3) :
+    dot3 (halfTurnX v) (cross3 (halfTurnX u) (halfTurnX v)) = 0 := by
+  rw [← halfTurnX_cross3_covariant, ← halfTurnX_preserves_dot]
+  exact dot3_right_cross_eq_zero u v
+
+theorem halfTurnY_cross3_right_orthogonal (u v : Vec3) :
+    dot3 (halfTurnY v) (cross3 (halfTurnY u) (halfTurnY v)) = 0 := by
+  rw [← halfTurnY_cross3_covariant, ← halfTurnY_preserves_dot]
+  exact dot3_right_cross_eq_zero u v
+
+theorem halfTurnZ_cross3_right_orthogonal (u v : Vec3) :
+    dot3 (halfTurnZ v) (cross3 (halfTurnZ u) (halfTurnZ v)) = 0 := by
+  rw [← halfTurnZ_cross3_covariant, ← halfTurnZ_preserves_dot]
+  exact dot3_right_cross_eq_zero u v
+
+/-- Each coordinate half-turn preserves the scalar triple product,
+the oriented volume of three vectors. -/
+theorem halfTurnX_scalar_triple_preserved (u v w : Vec3) :
+    dot3 (halfTurnX u) (cross3 (halfTurnX v) (halfTurnX w)) =
+      dot3 u (cross3 v w) := by
+  rw [← halfTurnX_cross3_covariant, ← halfTurnX_preserves_dot]
+
+theorem halfTurnY_scalar_triple_preserved (u v w : Vec3) :
+    dot3 (halfTurnY u) (cross3 (halfTurnY v) (halfTurnY w)) =
+      dot3 u (cross3 v w) := by
+  rw [← halfTurnY_cross3_covariant, ← halfTurnY_preserves_dot]
+
+theorem halfTurnZ_scalar_triple_preserved (u v w : Vec3) :
+    dot3 (halfTurnZ u) (cross3 (halfTurnZ v) (halfTurnZ w)) =
+      dot3 u (cross3 v w) := by
+  rw [← halfTurnZ_cross3_covariant, ← halfTurnZ_preserves_dot]
 
 end CRPCRD.SpatialClosure
