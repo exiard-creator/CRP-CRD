@@ -178,26 +178,5 @@ theorem finiteGramQuadratic_pos_of_feature_injective
     0 < finiteGramQuadratic φ c :=
   (finiteGramQuadratic_pos_iff_feature_injective φ).2 hinj c hc
 
-/-- If the feature dimension is smaller than the sample dimension,
-the finite Gram quadratic cannot be positive definite.
-This statement isolates the finite-dimensional rank obstruction. -/
-theorem finiteGramQuadratic_not_positive_definite_of_card_lt
-    {m n : ℕ} (φ : Fin m → Fin n → ℝ) (h : n < m) :
-    ¬ (∀ c, c ≠ 0 → 0 < finiteGramQuadratic φ c) := by
-  intro hpos
-  have hinj :=
-    (finiteGramQuadratic_pos_iff_feature_injective φ).1 hpos
-  have hle : m ≤ n := by
-    exact Fintype.card_le_of_injective
-      (fun c => fun k => finiteGramFeatureCoordinate φ c k)
-      (by
-        intro c d hcd
-        have hzero : ∀ k,
-            finiteGramFeatureCoordinate φ (c - d) k = 0 := by
-          intro k
-          simp [finiteGramFeatureCoordinate, hcd]
-        have hz := hinj (c - d) hzero
-        exact sub_eq_zero.mp hz)
-  omega
 
 end CRPCRD.Omnidirectional
