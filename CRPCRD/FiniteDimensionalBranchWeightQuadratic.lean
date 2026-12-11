@@ -65,7 +65,8 @@ theorem finiteDimensional_radialProfile_orthogonal_add
   have hnormv : ‖v‖ = s := by
     simp [v, norm_smul, hf, Real.norm_eq_abs, abs_of_nonneg hs]
   have hsumSq : ‖u + v‖ ^ 2 = r ^ 2 + s ^ 2 := by
-    rw [pow_two, hpyth, hnormu, hnormv, pow_two]
+    rw [pow_two, hpyth, hnormu, hnormv]
+    ring
   have hnormsum : ‖u + v‖ = Real.sqrt (r ^ 2 + s ^ 2) := by
     calc
       ‖u + v‖ = Real.sqrt (‖u + v‖ ^ 2) := by
