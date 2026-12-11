@@ -583,9 +583,12 @@ current formalization:
   probabilities, occlusion-weighted transverse precision, uniqueness
   of the promoted scene estimate, and its error/covariance bounds are
   not formalized.
-- Proposition 11.2: pullback of angular connections and curvature,
-  covariance under pullback gauge changes, and equality of angular
-  and spatial loop holonomies are not formalized.
+- Proposition 11.2: FinitePullbackConnection.lean formalizes the
+  discrete cochain identities for pullback of connection, gauge
+  covariance, triangle curvature, and functoriality. Smooth
+  principal-bundle connections, differential-form curvature, and
+  equality of continuum angular/spatial loop holonomies remain
+  unformalized.
 - Section 14: the listed stereoscopic, coherence-network, holonomy,
   feedback, two-turn, and factorial-phase tests are operational
   protocols rather than formalized mathematical theorems.
@@ -782,8 +785,10 @@ in progress:
   relative-loop transport from two paths with the same endpoints,
   and identity transport for a path followed by its reverse.
 
+- Discrete pullback of edge connections, compatibility with exact gauge changes, triangle-curvature pullback and gauge invariance, and functoriality under composition.
+
 No full `lake build` has been run on the current repository
-state after the additions listed above. A static scan of all 34
+state after the additions listed above. A static scan of all 35
 modules imported by CRPCRD.lean found no `sorry`, `admit`, or `axiom`
 placeholders; this is not a substitute for compilation. Warnings previously reported
 in AbstractIndependence.lean concerned unreachable tactics and
