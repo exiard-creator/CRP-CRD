@@ -32,6 +32,27 @@ theorem finiteUnitPhase_neg_mul (θ : ℝ) :
   rw [← finiteUnitPhase_add]
   simp [finiteUnitPhase]
 
+/-- Oriented area of the real/imaginary components of two complex values. -/
+def finiteComplexPairWedge (z w : ℂ) : ℝ :=
+  z.re * w.im - z.im * w.re
+
+/-- Multiplication of both components by a unit complex scalar
+preserves their real/imaginary wedge. -/
+theorem finiteComplexPairWedge_mul_unit
+    (u z w : ℂ)
+    (hunit : u.re ^ 2 + u.im ^ 2 = 1) :
+    finiteComplexPairWedge (u * z) (u * w) =
+      finiteComplexPairWedge z w := by
+  calc
+    finiteComplexPairWedge (u * z) (u * w) =
+        (u.re ^ 2 + u.im ^ 2) *
+          finiteComplexPairWedge z w := by
+            simp [finiteComplexPairWedge, Complex.mul_re, Complex.mul_im]
+            ring
+    _ = finiteComplexPairWedge z w := by
+      rw [hunit]
+      ring
+
 /-- Gauge transformation of a complex field on vertices. -/
 def finiteComplexGaugeTransform
     {V : Type*} (ψ : V → ℂ) (θ : V → ℝ) : V → ℂ :=
