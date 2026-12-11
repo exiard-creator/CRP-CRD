@@ -97,3 +97,8 @@ A formal proof establishes only the encoded statement under its formalized assum
 ## Detailed source audit
 
 See [SOURCE_AUDIT.md](SOURCE_AUDIT.md) for proposition-by-proposition correspondence and formalization boundaries.
+
+
+## Explicitly outstanding source theorems
+- **Theorem 8.14 (continuous Hilbert-space branch weights)** is not yet fully formalized. FiniteBranchWeight.lean covers the real two-component quadratic-form and Pythagorean identities, but not the theorem's arbitrary complex Hilbert-space assumptions, unitary-invariance-to-radial reduction, continuous additive functional equation, or general projective-measurement probability conclusion.
+- **Theorem 13.4 (natural same-type return)** is not yet formalized. SpatialClosure.lean proves only the Hodge-degree criterion of Theorem 13.7. The coordinate cross-product results do not prove the source theorem's classification of all SO(V)-equivariant linear maps Λ² V* → V* in every dimension. The source theorem's dimension-three conclusion is conditional on its oriented Euclidean structure and equivariance assumptions.
