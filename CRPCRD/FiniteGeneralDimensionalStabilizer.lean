@@ -3,11 +3,11 @@ import Mathlib
 /-!
 # General coordinate stabilizer obstruction for n ≥ 4
 
-For the coordinate bivector e₁∧e₂, rotations in its own oriented
-plane and in every coordinate plane inside the orthogonal complement
-fix the bivector. A vector fixed by this family of rotations must
-vanish. This gives the coordinate n-dimensional fixed-vector core of
-the n ≥ 4 argument in Theorem 13.4.
+For the coordinate bivector e₁∧e₂, a quarter-turn in its own
+oriented plane and quarter-turns in the selected complementary
+coordinate planes (e₂,eₖ), k ≥ 3, fix the bivector. A vector fixed by
+this stabilizer family must vanish. This gives the coordinate
+n-dimensional fixed-vector core of the n ≥ 4 argument in Theorem 13.4.
 -/
 
 namespace CRPCRD.SpatialClosure
