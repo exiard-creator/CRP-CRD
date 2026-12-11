@@ -23,6 +23,7 @@ import CRPCRD.FinitePureKernel
 import CRPCRD.FiniteDecoherence
 import CRPCRD.FiniteBroadcastRecords
 import CRPCRD.FiniteFisherInformation
+import CRPCRD.FiniteCCRObstruction
 import CRPCRD.FiniteRepeatableRecords
 import CRPCRD.FinitePointerCommutant
 import CRPCRD.FiniteGramKernel
