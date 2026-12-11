@@ -1305,3 +1305,8 @@ The finite complex relational Dirichlet energy is also now proved invariant unde
 ### Coordinate universal property of the alternating pair carrier
 
 `CRPCRD/FiniteAlternatingPairFactorization4.lean` formalizes the four-dimensional coordinate form of Theorem 13.1. It defines the unique linear factor map from the six bivector coordinates to any real module-valued readout and proves that its composition with the coordinate wedge reproduces the original bilinear alternating pair relation. A separate uniqueness theorem uses the six coordinate bivectors as a basis. The algebraic hypotheses are stated explicitly as vanishing on equal inputs and skew-symmetry. General arbitrary-dimensional exterior-power packaging remains open. Lean build verification is pending.
+
+
+### General finite-dimensional universal property of the exterior square
+
+`CRPCRD/FiniteAlternatingPairFactorizationGeneral.lean` extends the coordinate factorization beyond four dimensions. It models the finite exterior square as the submodule of skew-symmetric `n × n` real coordinate matrices. Every bilinear skew-symmetric pair readout into an arbitrary real module factors through this model, with an explicit factor map using the ordered-pair sum and the factor `1/2`; the skew-matrix basis expansion proves uniqueness. This is a finite-dimensional coordinate realization of Theorem 13.1 for every finite `n`. The abstract construction for arbitrary real vector spaces remains separate. Lean build verification is pending.
