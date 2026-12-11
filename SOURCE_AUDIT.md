@@ -1172,3 +1172,6 @@ The coordinate half-turn module now proves preservation of both cross-product or
 
 
 The coordinate half-turn module additionally verifies the complete multiplication relations of the three nonidentity coordinate half-turns: each is an involution, they commute pairwise, the product of any two distinct ones is the third, and the product of all three is the identity. Together with the inner-product, cross-product, orthogonality, and scalar-triple-product identities, this gives a concrete verification of the coordinate Klein-four subgroup. It remains a finite subgroup result, not a proof for all of SO(3).
+
+
+The coordinate half-turn module now also formalizes the conjugation action of the cyclic coordinate rotation: it permutes the three coordinate-axis half-turns cyclically. This records the semidirect interaction between the order-three cyclic rotation and the Klein-four half-turn subgroup at the explicit coordinate level. It remains a finite generated subgroup calculation, not a classification of all proper rotations.
