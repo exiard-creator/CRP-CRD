@@ -21,6 +21,7 @@ import CRPCRD.BellCHSH
 import CRPCRD.FiniteCHSHOperator
 import CRPCRD.FinitePureKernel
 import CRPCRD.FiniteDecoherence
+import CRPCRD.FiniteRepeatableRecords
 import CRPCRD.FiniteGramKernel
 import CRPCRD.Cocycle
 import CRPCRD.FiniteDensityReadout
