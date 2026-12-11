@@ -262,3 +262,8 @@ The three-dimensional intertwiner result has been strengthened from four explici
 ### Finite complex Gram-kernel positivity
 
 `CRPCRD/FiniteComplexGramKernel.lean` adds a complex-valued finite feature-map construction. For feature vectors φ(i,·), the kernel is `K(i,j)=Σₖ conj(φ(i,k)) φ(j,k)`. Its Hermitian property is proved directly, and the sesquilinear quadratic form factors exactly as `Σₖ normSq(Σᵢ c(i)φ(i,k))`, giving nonnegativity and reality. The construction is packaged as `FiniteComplexPositiveKernel`. A common unit-modulus phase applied to every feature vector leaves the Gram kernel unchanged. This is a finite algebraic Gram-kernel result supporting the reference-fiber positivity mechanism; it does not establish the continuous line-bundle or path-transport theorem. Lean build verification is pending.
+
+
+### Finite reference-routed transport and path changes
+
+`CRPCRD/FiniteReferenceRoutedKernel.lean` specializes Theorem 8.5 to a finite family of complex feature vectors. Each endpoint is multiplied by its own selected transport phase into a common reference fiber; the resulting relation kernel is exactly a complex Gram kernel and is therefore Hermitian and positive semidefinite even when the phases vary with direction. A change of path at endpoint i by a unit phase ρᵢ changes the kernel by `conj(ρᵢ) K(i,j) ρⱼ`; diagonal populations remain invariant. This formalizes the finite algebraic content of coherent reference routing and its endpoint-holonomy covariance, not continuous path integrals or bundle topology. Lean build verification is pending.
