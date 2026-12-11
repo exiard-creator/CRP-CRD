@@ -106,12 +106,14 @@ theorem linearMap_diagonal_coefficients_equal
   rw [hcycleX] at hcX
   rw [hcycleZ] at hcZ
   constructor
-  · have hc := congrFun hcX 2
-    simp [cycle3] at hc
-    exact hc.symm
+  · have hcX2 := congrFun hcX 2
+    simp [cycle3] at hcX2
+    have hcZ1 := congrFun hcZ 1
+    simp [cycle3] at hcZ1
+    exact hcX2.symm.trans hcZ1
   · have hc := congrFun hcZ 1
     simp [cycle3] at hc
-    exact hc.symm
+    exact hc
 
 /-- Every endomorphism commuting with the three coordinate
 half-turns and the cyclic rotation is a scalar multiple of identity. -/
@@ -142,7 +144,7 @@ theorem coordinate_rotation_commutant_is_scalar
     fin_cases i
     · simpa [basisZ3] using hdiag.2.2.2.2.1
     · simpa [basisZ3] using hdiag.2.2.2.2.2
-    · simpa [c, basisZ3] using (hcoeff.1.trans hcoeff.2.symm).symm
+    · simpa [c, basisZ3] using (hcoeff.1.trans hcoeff.2).symm
   refine ⟨c, ?_⟩
   intro v
   have hv : v = v 0 • basisX3 + v 1 • basisY3 + v 2 • basisZ3 := by
