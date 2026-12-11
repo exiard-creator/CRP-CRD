@@ -464,7 +464,8 @@ theorem finiteEulerKernelConnectionEvolution_diagonal_observable_bound
     (δ * h) (finiteEulerDampingFactor (κ * k) δ) (δ * λ)
     a₀ c₁ c₂ initial hinit hstable.1 hstable.2
   intro n
-  change |(finiteKernelConnectionEvolution h κ k δ λ
+  change |(finiteKernelConnectionEvolution
+    (δ * h) (finiteEulerDampingFactor (κ * k) δ) (δ * λ)
     (finiteDiagonalObservableReadout c₁ c₂) initial n).2| ≤
       |a₀| + |λ| * max |c₁| |c₂| / (κ * k)
   calc
