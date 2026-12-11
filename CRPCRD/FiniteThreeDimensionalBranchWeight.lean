@@ -57,4 +57,42 @@ theorem branchWeight3_polarization (u v : Vec3) :
   simp [branchWeight3, normSq3, dot3]
   ring
 
+/-- Symmetry of the real three-coordinate inner product. -/
+theorem dot3_comm (u v : Vec3) : dot3 u v = dot3 v u := by
+  simp [dot3]
+  ring
+
+/-- The inner product is additive in its first coordinate vector. -/
+theorem dot3_add_left (u v w : Vec3) :
+    dot3 (u + v) w = dot3 u w + dot3 v w := by
+  simp [dot3]
+  ring
+
+/-- The inner product is additive in its second coordinate vector. -/
+theorem dot3_add_right (u v w : Vec3) :
+    dot3 u (v + w) = dot3 u v + dot3 u w := by
+  simp [dot3]
+  ring
+
+/-- Real scalar linearity in the first argument. -/
+theorem dot3_smul_left (r : ℝ) (u v : Vec3) :
+    dot3 (r • u) v = r * dot3 u v := by
+  simp [dot3, Pi.smul_apply]
+  ring
+
+/-- Real scalar linearity in the second argument. -/
+theorem dot3_smul_right (r : ℝ) (u v : Vec3) :
+    dot3 u (r • v) = r * dot3 u v := by
+  simp [dot3, Pi.smul_apply]
+  ring
+
+/-- The inner product of a vector with itself is its branch weight. -/
+theorem dot3_self_eq_branchWeight3 (u : Vec3) :
+    dot3 u u = branchWeight3 u := rfl
+
+/-- Squared Cauchy–Schwarz inequality for the three-coordinate inner product. -/
+theorem dot3_cauchy_schwarz_sq (u v : Vec3) :
+    (dot3 u v) ^ 2 ≤ branchWeight3 u * branchWeight3 v :=
+  dot3_cauchy_schwarz_sq u v
+
 end CRPCRD.SpatialClosure
