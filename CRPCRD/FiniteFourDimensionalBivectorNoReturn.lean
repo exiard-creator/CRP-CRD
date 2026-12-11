@@ -35,6 +35,39 @@ def wedge4 (u v : Vec4) : Bivector4 :=
     u 1 * v 3 - u 3 * v 1,
     u 2 * v 3 - u 3 * v 2]
 
+
+/-- The coordinate exterior product is alternating. -/
+theorem wedge4_self (u : Vec4) : wedge4 u u = 0 := by
+  ext i
+  fin_cases i <;> simp [wedge4]
+
+theorem wedge4_swap (u v : Vec4) : wedge4 u v = -wedge4 v u := by
+  ext i
+  fin_cases i <;> simp [wedge4] <;> ring
+
+/-- The exterior product is additive in its first input. -/
+theorem wedge4_add_left (u v w : Vec4) :
+    wedge4 (u + v) w = wedge4 u w + wedge4 v w := by
+  ext i
+  fin_cases i <;> simp [wedge4] <;> ring
+
+/-- The exterior product is additive in its second input. -/
+theorem wedge4_add_right (u v w : Vec4) :
+    wedge4 u (v + w) = wedge4 u v + wedge4 u w := by
+  rw [wedge4_swap, wedge4_add_left, wedge4_swap, wedge4_swap]
+  abel
+
+/-- The exterior product is homogeneous in its first input. -/
+theorem wedge4_smul_left (a : ℝ) (u v : Vec4) :
+    wedge4 (a • u) v = a • wedge4 u v := by
+  ext i
+  fin_cases i <;> simp [wedge4] <;> ring
+
+/-- The exterior product is homogeneous in its second input. -/
+theorem wedge4_smul_right (a : ℝ) (u v : Vec4) :
+    wedge4 u (a • v) = a • wedge4 u v := by
+  rw [wedge4_swap, wedge4_smul_left, smul_neg, neg_smul, wedge4_swap]
+
 def bivector4_01 : Bivector4 := ![1, 0, 0, 0, 0, 0]
 def bivector4_02 : Bivector4 := ![0, 1, 0, 0, 0, 0]
 def bivector4_03 : Bivector4 := ![0, 0, 1, 0, 0, 0]
