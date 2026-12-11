@@ -232,4 +232,36 @@ theorem spinorReferenceIntensityOneTurn_ne_of_pairing_ne_zero
   have hzero : 4 * spinorRealPairing r ψ = 0 := by linarith
   exact hpair (mul_eq_zero.mp hzero |>.resolve_left (by norm_num))
 
+/-- The coherent reference intensity at one turn differs from that at
+two turns exactly when the retained real cross term is nonzero. -/
+theorem spinorReferenceIntensityAt_two_pi_ne_four_pi_iff_pairing_ne_zero
+    (J : SpinorComplexStructure) (r ψ : Spinor2) :
+    spinorReferenceIntensityAt J (2 * Real.pi) r ψ ≠
+      spinorReferenceIntensityAt J (4 * Real.pi) r ψ ↔
+      spinorRealPairing r ψ ≠ 0 := by
+  rw [spinorReferenceIntensityAt_two_pi,
+    spinorReferenceIntensityAt_four_pi]
+  constructor
+  · intro h hzero
+    apply h
+    rw [hzero]
+    rw [spinorReferenceIntensityOneTurn_eq,
+      spinorReferenceIntensity_eq]
+    ring
+  · exact spinorReferenceIntensityOneTurn_ne_of_pairing_ne_zero r ψ
+
+/-- A quadratic norm readout cannot distinguish the one-turn sign
+change from the original spinor. -/
+theorem spinorNormSq_one_turn_eq (ψ : Spinor2) :
+    spinorNormSq (-ψ) = spinorNormSq ψ :=
+  spinorNormSq_neg ψ
+
+/-- The two-turn reference intensity is exactly the initial intensity. -/
+theorem spinorReferenceIntensityAt_two_turn_return
+    (J : SpinorComplexStructure) (r ψ : Spinor2) :
+    spinorReferenceIntensityAt J (4 * Real.pi) r ψ =
+      spinorReferenceIntensity r ψ :=
+  spinorReferenceIntensityAt_four_pi J r ψ
+
+
 end CRPCRD.Omnidirectional
