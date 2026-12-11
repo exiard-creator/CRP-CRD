@@ -57,7 +57,7 @@ theorem finiteTransverseShear_orthogonal_velocity
     (ℏ : ℝ) (gradρ v : Vec3) :
     dot3 v (finiteTransverseShear ℏ gradρ v) = 0 := by
   unfold finiteTransverseShear
-  rw [dot3_smul_right]
+  rw [finiteDot3_smul_right]
   rw [dot3_cross3_cyclic, cross3_self]
   simp
 
