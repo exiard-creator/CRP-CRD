@@ -63,4 +63,35 @@ theorem halfTurnZ_cross3_covariant (u v : Vec3) :
   ext i
   fin_cases i <;> simp [halfTurnZ, cross3] <;> ring
 
+/-- Each coordinate half-turn preserves the squared Euclidean norm. -/
+theorem halfTurnX_preserves_normSq (v : Vec3) :
+    normSq3 (halfTurnX v) = normSq3 v := by
+  exact halfTurnX_preserves_dot v v
+
+theorem halfTurnY_preserves_normSq (v : Vec3) :
+    normSq3 (halfTurnY v) = normSq3 v := by
+  exact halfTurnY_preserves_dot v v
+
+theorem halfTurnZ_preserves_normSq (v : Vec3) :
+    normSq3 (halfTurnZ v) = normSq3 v := by
+  exact halfTurnZ_preserves_dot v v
+
+/-- The three nontrivial coordinate half-turns compose as the
+Klein-four subgroup of SO(3). -/
+theorem halfTurnX_comp_halfTurnY (v : Vec3) :
+    halfTurnX (halfTurnY v) = halfTurnZ v := by
+  ext i
+  fin_cases i <;> simp [halfTurnX, halfTurnY, halfTurnZ]
+
+theorem halfTurnY_comp_halfTurnZ (v : Vec3) :
+    halfTurnY (halfTurnZ v) = halfTurnX v := by
+  ext i
+  fin_cases i <;> simp [halfTurnX, halfTurnY, halfTurnZ]
+
+theorem halfTurnZ_comp_halfTurnX (v : Vec3) :
+    halfTurnZ (halfTurnX v) = halfTurnY v := by
+  ext i
+  fin_cases i <;> simp [halfTurnX, halfTurnY, halfTurnZ]
+
+
 end CRPCRD.SpatialClosure
