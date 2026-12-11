@@ -1261,3 +1261,8 @@ The reference-routed finite kernel is now also packaged as a `FiniteComplexPosit
 
 
 The finite reference-routed kernel now also includes a gauge-invariance theorem for the actual sesquilinear detector readout. When each endpoint route changes by a unit phase ρᵢ, the kernel transforms as `conj(ρᵢ)Kᵢⱼρⱼ`; transforming the detector coefficients contragrediently by `conj(ρᵢ)` leaves the full finite quadratic readout unchanged. This is stronger than diagonal-population invariance and records cancellation of endpoint gauge phases in the measured relational quantity. It remains a finite algebraic statement, not a continuous detector-integral theorem.
+
+
+### General-dimensional stabilizer: alternating bilinear return maps
+
+`FiniteGeneralDimensionalStabilizer.lean` has been extended beyond the fixed-vector lemma. It now defines the standard coordinate basis and proves that the 01-plane quarter-turn and all complementary 2k-plane quarter-turns preserve the canonical oriented-area coordinate. It then shows that any alternating bilinear map `T : ℝⁿ × ℝⁿ → ℝⁿ` equivariant under this stabilizer family must satisfy `T(e₀,e₁)=0` for every n≥4. This formalizes the stabilizer calculation at the canonical oriented coordinate pair. It does not yet prove transitivity on all oriented two-frames or the full exterior-power classification. Lean build verification is pending.
