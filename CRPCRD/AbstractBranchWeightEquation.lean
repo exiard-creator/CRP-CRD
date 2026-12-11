@@ -436,4 +436,50 @@ theorem radialBranchProfile_eq_sq_of_rational_density
     f hadd hone hnonneg hdense (r ^ 2) (sq_nonneg r)
   exact squaredRadiusBranchProfile_eq_id_gives_square f hid r hr
 
+
+/--
+Every open interval between nonnegative real numbers contains a
+nonnegative rational represented by a natural numerator and a
+positive natural denominator.  The proof uses Mathlib's Archimedean
+rational-density theorem and converts the positive rational's
+canonical integer numerator to a natural number.
+-/
+theorem nonneg_rational_density
+    {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) :
+    ∃ m n : ℕ, 0 < n ∧
+      a < (m : ℝ) / (n : ℝ) ∧
+      (m : ℝ) / (n : ℝ) < b := by
+  obtain ⟨q, haq, hqb⟩ := exists_rat_btwn hab
+  have hqpos : 0 < q := lt_of_le_of_lt ha haq
+  have hnum : 0 < q.num := Rat.num_pos.mpr hqpos
+  let m : ℕ := q.num.toNat
+  let n : ℕ := q.den
+  have hm : (m : ℤ) = q.num := by
+    dsimp [m]
+    exact (Int.toNat_of_nonneg (le_of_lt hnum)).symm
+  have hn : 0 < n := by
+    dsimp [n]
+    exact q.den_pos
+  have hqreal : (q : ℝ) = (m : ℝ) / (n : ℝ) := by
+    rw [← q.num_divInt_den, Rat.divInt_eq_div]
+    simp only [Rat.cast_div, Rat.cast_intCast, Rat.cast_natCast]
+    rw [← hm]
+    rfl
+  exact ⟨m, n, hn, by simpa [hqreal] using haq,
+    by simpa [hqreal] using hqb⟩
+
+/-- The scalar uniqueness theorem with rational density discharged
+internally by Mathlib's Archimedean property of the real numbers. -/
+theorem radialBranchProfile_eq_sq
+    (f : ℝ → ℝ)
+    (horth : ∀ r s : ℝ, 0 ≤ r → 0 ≤ s →
+      f (Real.sqrt (r ^ 2 + s ^ 2)) = f r + f s)
+    (hunit : f 1 = 1)
+    (hf_nonneg : ∀ r, 0 ≤ r → 0 ≤ f r)
+    (r : ℝ) (hr : 0 ≤ r) :
+    f r = r ^ 2 := by
+  exact radialBranchProfile_eq_sq_of_rational_density
+    f horth hunit hf_nonneg
+    (fun a b ha hab => nonneg_rational_density ha hab) r hr
+
 end CRPCRD
