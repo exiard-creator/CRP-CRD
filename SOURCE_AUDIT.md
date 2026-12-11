@@ -960,7 +960,7 @@ in progress:
 - Finite branch-weight homogeneity, parallelogram identity, polarization, inner-product symmetry and bilinearity in both arguments, and squared Cauchy–Schwarz. Lagrange's identity gives the exact squared-determinant remainder and characterizes equality by vanishing of the coordinate determinant.
 - Finite spectrum-broadcast pointer projectors: idempotence, orthogonality, cross-fragment commutation, completeness, nonselective preservation of diagonal branch populations, and shared-label agreement.
 
-The current root import graph contains 52 project modules.
+The current root import graph contains 53 project modules.
 No full `lake build` has been run on the current repository state
 after the recent additions. A repository-wide source search at this
 revision returned no matches for `sorry`, `admit`, or `axiom`.
