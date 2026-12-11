@@ -1266,3 +1266,8 @@ The finite reference-routed kernel now also includes a gauge-invariance theorem 
 ### General-dimensional stabilizer: alternating bilinear return maps
 
 `FiniteGeneralDimensionalStabilizer.lean` has been extended beyond the fixed-vector lemma. It now defines the standard coordinate basis and proves that the 01-plane quarter-turn and all complementary 2k-plane quarter-turns preserve the canonical oriented-area coordinate. It then shows that any alternating bilinear map `T : ℝⁿ × ℝⁿ → ℝⁿ` equivariant under this stabilizer family must satisfy `T(e₀,e₁)=0` for every n≥4. This formalizes the stabilizer calculation at the canonical oriented coordinate pair. It does not yet prove transitivity on all oriented two-frames or the full exterior-power classification. Lean build verification is pending.
+
+
+### Nonnegative phase variance and Fisher lower bound
+
+`FiniteFisherInformation.lean` now proves that for normalized nonnegative finite density weights, the weighted phase-gradient variance is a sum of weighted squares and hence nonnegative. Combining this with the finite amplitude–phase decomposition yields `finiteMomentumVariance_ge_amplitudeFisher`: the momentum variance is bounded below by the amplitude Fisher-information contribution `(ℏ²/4) Σᵢ (ρᵢ')²/ρᵢ`. This is a finite weighted-sum result; the continuum operator-domain and integration-by-parts assumptions remain unformalized. Lean build verification is pending.
