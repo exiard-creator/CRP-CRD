@@ -224,8 +224,9 @@ from Sections 8, 10, and 16 of the first paper:
 - Proposition 8.13: FiniteBranchWeight.lean proves the real pair-plane
   quadratic-form classification using invariance under normalized
   rotations (the quarter-turn member suffices) and unit normalization.
-  It also proves finite pair-norm orthogonal additivity. Theorem 8.14
-  remains open: continuity and unitary invariance of an arbitrary
+  It also proves finite pair-norm orthogonal additivity, scalar
+  homogeneity, the parallelogram identity, and the polarization
+  identity recovering the pair inner product. Theorem 8.14 remains open: continuity and unitary invariance of an arbitrary
   Hilbert-space branch-weight function, the resulting continuous
   additive functional equation, and the general squared-norm
   characterization are not formalized.
@@ -242,9 +243,13 @@ from Sections 8, 10, and 16 of the first paper:
   proves norm preservation, and identifies each pointer-sector
   weight with the corresponding effect probability. General
   non-diagonal Naimark dilation remains unformalized.
-- Proposition 8.20: the distinction between outcome probabilities
-  and conditional post-measurement states, including the general
-  instrument formalism, remains unformalized.
+- Proposition 8.20: FiniteDiagonalPOVM.lean now defines the
+  normalized conditional post-measurement state for a positive-
+  probability outcome of a finite diagonal Lüders instrument. It
+  proves positivity and trace-one normalization, keeping the outcome
+  probability as a separate scalar. General non-diagonal instruments,
+  state-update maps, and the full measurement-instrument formalism
+  remain unformalized.
 - Proposition 8.21: FiniteDecoherence.lean formalizes the
   two-branch finite model. It proves that reduced off-diagonal
   coherence factors by the apparatus-record overlap, gives a
@@ -907,7 +912,8 @@ in progress:
 - Idempotent pointer-projector commutant equivalence with invariance of range and kernel.
 - The noncommutative CHSH square identity for binary involutions with cross-party commutation, including the commuting-party zero-correction cases.
 - Finite rotation-invariant quadratic pair-weight classification and orthogonal pair-norm additivity.
-- Coarse-grained finite diagonal POVM event linearity, disjoint-event additivity, and complement normalization.
+- Coarse-grained finite diagonal POVM event linearity, disjoint-event additivity, complement normalization, and conditional post-measurement state positivity/trace normalization.
+- Finite branch-weight homogeneity, parallelogram identity, and polarization.
 - Finite spectrum-broadcast pointer projectors: idempotence, orthogonality, cross-fragment commutation, completeness, nonselective preservation of diagonal branch populations, and shared-label agreement.
 
 The current root import graph contains 50 project modules.
