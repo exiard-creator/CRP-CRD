@@ -381,6 +381,10 @@ from the first paper:
   conservation identity. The continuum covariant Schrödinger
   equation, differential current, and local PDE derivation remain
   unformalized.
+- Proposition 22.6: FinitePullbackConnection.lean proves the
+  discrete gauge invariance of the phase-gradient form dS−ℏA.
+  The continuum differential-form statement and treatment of phase
+  defects remain unformalized.
 - Theorem 22.7: FiniteTransverseShear.lean proves the
   three-coordinate cross-product form of the transverse shear,
   orthogonality to both density gradient and phase velocity, and
