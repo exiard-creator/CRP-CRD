@@ -135,3 +135,13 @@ See [SOURCE_AUDIT.md](SOURCE_AUDIT.md) for proposition-by-proposition correspond
 The branch-weight functional-equation module now also proves natural-number homogeneity of the squared-radius additive profile on its nonnegative domain: `g(n*x) = n*g(x)`. This is an intermediate step toward determining the profile on rational inputs; the rational-density/continuity argument is not yet complete.
 
 - The continuity step also has a local form: continuity of `f` only at `sqrt x` suffices to obtain continuity of the squared-radius profile at `x` and apply the rational-sequence limit theorem.
+
+
+A second uniqueness route is now formalized in
+`squaredRadiusBranchProfile_eq_id_of_rational_density`: assuming the
+nonnegative-domain additive law, nonnegativity, unit normalization, and
+an explicit density property for nonnegative fractions, monotonicity
+forces the squared-radius profile to equal the identity at every
+nonnegative real input. The density property is an explicit theorem
+hypothesis; this addition does not yet construct the rational
+approximants internally or prove the full Hilbert-space theorem.
