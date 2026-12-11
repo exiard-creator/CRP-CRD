@@ -43,4 +43,30 @@ theorem cycle3_cross3_covariant (u v : Vec3) :
   ext i
   fin_cases i <;> simp [cycle3, cross3] <;> ring
 
+
+/-- The squared norm of the cross product is invariant under the
+orientation-preserving cyclic coordinate permutation. -/
+theorem cycle3_cross3_normSq (u v : Vec3) :
+    normSq3 (cross3 (cycle3 u) (cycle3 v)) =
+      normSq3 (cross3 u v) := by
+  rw [← cycle3_cross3_covariant]
+  exact cycle3_preserves_normSq (cross3 u v)
+
+/-- Orthogonality of the cross product is preserved by the cyclic
+coordinate rotation. -/
+theorem cycle3_cross3_left_orthogonal (u v : Vec3) :
+    dot3 (cycle3 u) (cross3 (cycle3 u) (cycle3 v)) = 0 := by
+  rw [← cycle3_cross3_covariant]
+  rw [← cycle3_preserves_dot]
+  exact cross3_left_orthogonal u v
+
+/-- The right-input orthogonality identity is preserved by the cyclic
+coordinate rotation. -/
+theorem cycle3_cross3_right_orthogonal (u v : Vec3) :
+    dot3 (cycle3 v) (cross3 (cycle3 u) (cycle3 v)) = 0 := by
+  rw [← cycle3_cross3_covariant]
+  rw [← cycle3_preserves_dot]
+  exact cross3_right_orthogonal u v
+
+
 end CRPCRD.SpatialClosure
