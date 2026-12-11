@@ -21,7 +21,7 @@ namespace CRPCRD.Omnidirectional
 
 /--
 Conjugation by the diagonal two-level unitary
-diag(exp(iθ), 1), represented as a rotation of the off-diagonal
+diag(exp(-iθ), 1), represented as a rotation of the off-diagonal
 coherence coordinate.
 -/
 def finiteUnitaryPhaseConjugation
@@ -144,5 +144,82 @@ theorem finiteKernelConnectionStep_preserves_density
   constructor
   · exact finiteHermitianDensity_isPositiveSemidefinite _
   · exact (finiteKernelConnectionStep θ r λ readout state).1.trace_one
+
+/-- Iterate the coupled finite state/connection update from an initial pair. -/
+def finiteKernelConnectionEvolution
+    (θ r λ : ℝ) (readout : FiniteHermitianDensity2 → ℝ)
+    (initial : FiniteHermitianDensity2 × ℝ) : ℕ →
+      FiniteHermitianDensity2 × ℝ
+  | 0 => initial
+  | n + 1 =>
+      finiteKernelConnectionStep θ r λ readout
+        (finiteKernelConnectionEvolution θ r λ readout initial n)
+
+/-- Every state along the finite feedback evolution remains positive semidefinite. -/
+theorem finiteKernelConnectionEvolution_preserves_positivity
+    (θ r λ : ℝ) (readout : FiniteHermitianDensity2 → ℝ)
+    (initial : FiniteHermitianDensity2 × ℝ) (n : ℕ) :
+    (finiteKernelConnectionEvolution θ r λ readout initial n).1
+      .IsPositiveSemidefinite := by
+  induction n with
+  | zero =>
+      exact finiteHermitianDensity_isPositiveSemidefinite initial.1
+  | succ n ih =>
+      exact (finiteKernelConnectionStep_preserves_density
+        θ r λ readout
+        (finiteKernelConnectionEvolution θ r λ readout initial n)).1
+
+/-- Every state along the finite feedback evolution retains trace one. -/
+theorem finiteKernelConnectionEvolution_preserves_trace
+    (θ r λ : ℝ) (readout : FiniteHermitianDensity2 → ℝ)
+    (initial : FiniteHermitianDensity2 × ℝ) (n : ℕ) :
+    (finiteKernelConnectionEvolution θ r λ readout initial n).1.trace_one := by
+  induction n with
+  | zero => exact initial.1.trace_one
+  | succ n =>
+      exact (finiteKernelConnectionStep_preserves_density
+        θ r λ readout
+        (finiteKernelConnectionEvolution θ r λ readout initial n)).2
+
+/-- The connection coordinate of the coupled evolution is exactly
+the scalar recurrence driven by the readout of its current state. -/
+theorem finiteKernelConnectionEvolution_connection
+    (θ r λ : ℝ) (readout : FiniteHermitianDensity2 → ℝ)
+    (initial : FiniteHermitianDensity2 × ℝ) :
+    ∀ n,
+      (finiteKernelConnectionEvolution θ r λ readout initial n).2 =
+        finiteConnectionTrajectory r λ initial.2
+          (fun k => readout
+            (finiteKernelConnectionEvolution θ r λ readout initial k)) n := by
+  intro n
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+      simp [finiteKernelConnectionEvolution, finiteKernelConnectionStep,
+        finiteConnectionTrajectory, ih]
+
+/-- If the state readout stays bounded by C and r is nonnegative,
+the connection coordinate of the coupled evolution obeys the
+same explicit geometric finite-time estimate. -/
+theorem finiteKernelConnectionEvolution_connection_bound
+    (θ r λ a₀ C : ℝ)
+    (readout : FiniteHermitianDensity2 → ℝ)
+    (initial : FiniteHermitianDensity2 × ℝ)
+    (hinit : initial.2 = a₀)
+    (hr : 0 ≤ r)
+    (hreadout : ∀ n,
+      |readout
+        (finiteKernelConnectionEvolution θ r λ readout initial n)| ≤ C) :
+    ∀ n,
+      |(finiteKernelConnectionEvolution θ r λ readout initial n).2| ≤
+        r ^ n * |a₀| +
+          |λ| * C * finiteConnectionMemoryFactor r n := by
+  intro n
+  rw [finiteKernelConnectionEvolution_connection]
+  rw [hinit]
+  exact finiteConnectionTrajectory_bound r λ a₀ C
+    (fun k => readout
+      (finiteKernelConnectionEvolution θ r λ readout initial k))
+    hr hreadout n
 
 end CRPCRD.Omnidirectional
