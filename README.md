@@ -195,3 +195,6 @@ The coordinate half-turn module now also formalizes the conjugation action of th
 
 
 The four-dimensional stabilizer module has been extended to verify that both quarter-turns are Euclidean isometries, preserve squared norm, and commute. This makes the two independent plane rotations explicit as a commuting pair of proper coordinate isometries, in addition to their preservation of the 12-plane area coordinate and their trivial common fixed-vector space. The full equivariant-map argument remains open.
+
+
+A further theorem, `equivariant_area_coordinate_map_eq_zero`, packages the fixed-vector argument for a real-linear map from the stabilized 12-plane area coordinate (modeled by ℝ) into the four-dimensional vector representation. If its output is invariant under both stabilizer quarter-turns, the linear map is zero. This is a concrete one-coordinate model of the equivariance obstruction; it is not yet the full map from Λ²V* to V*.
