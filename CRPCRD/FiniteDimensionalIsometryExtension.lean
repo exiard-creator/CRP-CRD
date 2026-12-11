@@ -123,26 +123,32 @@ noncomputable def spanSingletonLinearIsometry
     (ℂ ∙ x) →ₗᵢ[ℂ] E where
   toFun z := spanSingletonCoefficient x z • y
   map_add' z w := by
-    apply (smul_left_injective ℂ hx)
-    calc
-      spanSingletonCoefficient x (z + w) • x = (z + w).1 :=
-        spanSingletonCoefficient_spec x (z + w)
-      _ = z.1 + w.1 := rfl
-      _ = spanSingletonCoefficient x z • x +
-            spanSingletonCoefficient x w • x := by
-          rw [spanSingletonCoefficient_spec x z,
-            spanSingletonCoefficient_spec x w]
-      _ = (spanSingletonCoefficient x z +
-            spanSingletonCoefficient x w) • x := by rw [add_smul]
+    have hc : spanSingletonCoefficient x (z + w) =
+        spanSingletonCoefficient x z + spanSingletonCoefficient x w := by
+      apply (smul_left_injective ℂ hx)
+      calc
+        spanSingletonCoefficient x (z + w) • x = (z + w).1 :=
+          spanSingletonCoefficient_spec x (z + w)
+        _ = z.1 + w.1 := rfl
+        _ = spanSingletonCoefficient x z • x +
+              spanSingletonCoefficient x w • x := by
+            rw [spanSingletonCoefficient_spec x z,
+              spanSingletonCoefficient_spec x w]
+        _ = (spanSingletonCoefficient x z +
+              spanSingletonCoefficient x w) • x := by rw [add_smul]
+    simp [hc, add_smul]
   map_smul' c z := by
-    apply (smul_left_injective ℂ hx)
-    calc
-      spanSingletonCoefficient x (c • z) • x = (c • z).1 :=
-        spanSingletonCoefficient_spec x (c • z)
-      _ = c • z.1 := rfl
-      _ = c • (spanSingletonCoefficient x z • x) := by
-        rw [spanSingletonCoefficient_spec x z]
-      _ = (c * spanSingletonCoefficient x z) • x := by rw [mul_smul]
+    have hc : spanSingletonCoefficient x (c • z) =
+        c * spanSingletonCoefficient x z := by
+      apply (smul_left_injective ℂ hx)
+      calc
+        spanSingletonCoefficient x (c • z) • x = (c • z).1 :=
+          spanSingletonCoefficient_spec x (c • z)
+        _ = c • z.1 := rfl
+        _ = c • (spanSingletonCoefficient x z • x) := by
+          rw [spanSingletonCoefficient_spec x z]
+        _ = (c * spanSingletonCoefficient x z) • x := by rw [mul_smul]
+    simp [hc, mul_smul]
   norm_map' z := by
     rw [← spanSingletonCoefficient_spec x z, norm_smul, norm_smul, ← hxy]
 
