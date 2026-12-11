@@ -9,9 +9,12 @@ Theorem 8.14. If a weight is already known to be constant on vectors
 with equal norm, then a fixed unit vector defines a one-variable
 profile through which the weight factors.
 
-The module does not derive equal-norm invariance from unitary
-invariance, does not prove continuity or the additive functional
-equation, and does not establish the theorem's final quadratic form.
+The finite-dimensional complex inner-product-space case now
+derives equal-norm invariance from unitary invariance by constructing
+the required unitary transformations. The module still does not prove
+the additive functional equation or the final quadratic form; those
+steps are developed in the finite-dimensional quadratic branch-weight
+module. The infinite-dimensional transitivity problem remains open.
 -/
 
 namespace CRPCRD
