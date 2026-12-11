@@ -10,8 +10,8 @@ The result isolates the algebraic energy estimate used by the paper:
 if the codifferential is adjoint to the curvature map, then the
 instantaneous curvature-energy pairing for
 A_dot = -η δF + λ C is
--η ‖δF‖² + λ ⟪δF,C⟫, and Young's inequality gives the stated
-dissipation/source bound.
+-η ‖δF‖² + λ ⟪δF,C⟫, and Young's inequality gives the dissipation/source
+bound.
 
 This is an abstract finite inner-product-space identity. It does not
 construct differential forms, a Hodge star, an exterior derivative,
@@ -19,8 +19,6 @@ a codifferential on a manifold, or solutions of the coupled PDE.
 -/
 
 namespace CRPCRD
-
-open Real
 
 /-- A curvature map and its adjoint codifferential on real inner
 product spaces. -/
@@ -39,8 +37,8 @@ def finiteConnectionVelocity
     [NormedAddCommGroup A] [InnerProductSpace ℝ A]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     (D : FiniteCurvatureAdjunction A F)
-    (η λ : ℝ) (curvature source : F) : A :=
-  -η • D.δ curvature + λ • D.δ source
+    (η λ : ℝ) (curvature : F) (source : A) : A :=
+  -η • D.δ curvature + λ • source
 
 /-- The curvature-energy pairing equals the damping term plus
 the source term. This is the finite algebraic counterpart of
@@ -50,13 +48,15 @@ theorem finiteCurvatureEnergyPairing
     [NormedAddCommGroup A] [InnerProductSpace ℝ A]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     (D : FiniteCurvatureAdjunction A F)
-    (η λ : ℝ) (curvature source : F) :
+    (η λ : ℝ) (curvature : F) (source : A) :
     ⟪curvature, D.d (finiteConnectionVelocity D η λ curvature source)⟫_ℝ =
       -η * ‖D.δ curvature‖ ^ 2 +
-        λ * ⟪D.δ curvature, D.δ source⟫_ℝ := by
-  rw [map_add, map_smul, map_smul, D.adjoint, D.adjoint]
-  simp only [inner_add_right, inner_smul_right]
-  simp only [real_inner_self_eq_norm_sq]
+        λ * ⟪D.δ curvature, source⟫_ℝ := by
+  rw [real_inner_comm curvature (D.d (finiteConnectionVelocity D η λ curvature source))]
+  rw [D.adjoint]
+  simp only [finiteConnectionVelocity, map_add, map_smul]
+  simp only [inner_add_left, inner_smul_left, real_inner_self_eq_norm_sq]
+  rw [real_inner_comm source (D.δ curvature)]
   ring
 
 /-- Young's inequality bounds the source contribution in the
@@ -66,35 +66,35 @@ theorem finiteCurvatureEnergyPairing_le
     [NormedAddCommGroup A] [InnerProductSpace ℝ A]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     (D : FiniteCurvatureAdjunction A F)
-    (η λ : ℝ) (hη : 0 < η) (curvature source : F) :
+    (η λ : ℝ) (hη : 0 < η) (curvature : F) (source : A) :
     ⟪curvature, D.d (finiteConnectionVelocity D η λ curvature source)⟫_ℝ ≤
       -(η / 2) * ‖D.δ curvature‖ ^ 2 +
-        (λ ^ 2 / (2 * η)) * ‖D.δ source‖ ^ 2 := by
+        (λ ^ 2 / (2 * η)) * ‖source‖ ^ 2 := by
   rw [finiteCurvatureEnergyPairing]
-  have hinner := abs_real_inner_le_norm (D.δ curvature) (D.δ source)
+  have hinner := abs_real_inner_le_norm (D.δ curvature) source
+  have habs : |λ * ⟪D.δ curvature, source⟫_ℝ| ≤
+      |λ| * (‖D.δ curvature‖ * ‖source‖) := by
+    calc
+      |λ * ⟪D.δ curvature, source⟫_ℝ| =
+          |λ| * |⟪D.δ curvature, source⟫_ℝ| := abs_mul _ _
+      _ ≤ |λ| * (‖D.δ curvature‖ * ‖source‖) :=
+        mul_le_mul_of_nonneg_left hinner (abs_nonneg λ)
+  have hsqrt : 0 < Real.sqrt η := Real.sqrt_pos.2 hη
+  have hsqrt_sq : (Real.sqrt η) ^ 2 = η :=
+    Real.sq_sqrt (le_of_lt hη)
   have hyoung :
-      λ * ⟪D.δ curvature, D.δ source⟫_ℝ ≤
+      |λ| * (‖D.δ curvature‖ * ‖source‖) ≤
         (η / 2) * ‖D.δ curvature‖ ^ 2 +
-          (λ ^ 2 / (2 * η)) * ‖D.δ source‖ ^ 2 := by
-    have habs : |λ * ⟪D.δ curvature, D.δ source⟫_ℝ| ≤
-        |λ| * (‖D.δ curvature‖ * ‖D.δ source‖) := by
-      calc
-        |λ * ⟪D.δ curvature, D.δ source⟫_ℝ| =
-            |λ| * |⟪D.δ curvature, D.δ source⟫_ℝ| := abs_mul _ _
-        _ ≤ |λ| * (‖D.δ curvature‖ * ‖D.δ source‖) :=
-          mul_le_mul_of_nonneg_left hinner (abs_nonneg λ)
+          (λ ^ 2 / (2 * η)) * ‖source‖ ^ 2 := by
     have hsq := sq_nonneg
-      ((Real.sqrt η * ‖D.δ curvature‖) -
-        (|λ| / Real.sqrt η * ‖D.δ source‖))
-    have hsqrt : 0 < Real.sqrt η := Real.sqrt_pos.2 hη
-    have hsqrt_sq : (Real.sqrt η) ^ 2 = η := Real.sq_sqrt (le_of_lt hη)
-    have hmul :
-        |λ| * (‖D.δ curvature‖ * ‖D.δ source‖) ≤
-          (η / 2) * ‖D.δ curvature‖ ^ 2 +
-            (λ ^ 2 / (2 * η)) * ‖D.δ source‖ ^ 2 := by
-      nlinarith [sq_nonneg (‖D.δ curvature‖),
-        sq_nonneg (‖D.δ source‖), sq_nonneg λ]
-    exact le_trans (le_of_abs_le habs) hmul
+      (Real.sqrt η * ‖D.δ curvature‖ -
+        (|λ| / Real.sqrt η * ‖source‖))
+    nlinarith [sq_nonneg λ, sq_nonneg (‖D.δ curvature‖),
+      sq_nonneg ‖source‖]
+  have hterm :
+      λ * ⟪D.δ curvature, source⟫_ℝ ≤
+        |λ| * (‖D.δ curvature‖ * ‖source‖) :=
+    le_trans (le_abs_self _) (le_trans (abs_le.2 ⟨neg_le_self (λ * _), le_rfl⟩) habs)
   nlinarith
 
 end CRPCRD
