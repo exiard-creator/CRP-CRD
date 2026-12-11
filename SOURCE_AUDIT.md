@@ -387,11 +387,12 @@ from the first paper:
   The continuum differential-form statement and treatment of phase
   defects remain unformalized.
 - Theorem 22.7: FiniteTransverseShear.lean proves the
-  three-coordinate cross-product form of the transverse shear,
-  orthogonality to both density gradient and phase velocity, and
-  equality of the density-gradient/velocity and logarithmic-
-  density/current formulas. The manifold Hodge identities and the
-  full current-curl/vorticity decomposition remain unformalized.
+  three-coordinate Euclidean identity
+  C = (m/(2ℏ))∇ρ × v = (m/(2ℏ))∇logρ × j, with j = ρv,
+  orthogonality to both input directions, and a nondegeneracy
+  criterion via equality in Cauchy–Schwarz. The manifold Hodge
+  identities, phase-defect condition, and full current-curl/
+  vorticity decomposition remain unformalized.
 - Propositions 22.9–22.11: nonzero-amplitude tangency and
   degeneracy conditions, preserved one-coordinate classes, and
   transverse-potential creation from a vanishing Hodge relation.
