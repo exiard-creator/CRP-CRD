@@ -1175,3 +1175,8 @@ The coordinate half-turn module additionally verifies the complete multiplicatio
 
 
 The coordinate half-turn module now also formalizes the conjugation action of the cyclic coordinate rotation: it permutes the three coordinate-axis half-turns cyclically. This records the semidirect interaction between the order-three cyclic rotation and the Klein-four half-turn subgroup at the explicit coordinate level. It remains a finite generated subgroup calculation, not a classification of all proper rotations.
+
+
+### Four-dimensional stabilizer fixed-vector obstruction
+
+`CRPCRD/FiniteFourDimensionalStabilizer.lean` formalizes a coordinate n = 4 fragment of the stabilizer argument in Theorem 13.4. The oriented area coordinate of the 12-plane is invariant under quarter-turns in the 12-plane and its complementary 34-plane. A vector fixed by both rotations has all four coordinates zero; consequently any output invariant under both stabilizer actions vanishes. The module does not yet define the full exterior-square representation or prove that an arbitrary equivariant linear map must satisfy these invariance hypotheses. It is therefore a stabilizer lemma, not the complete n ≥ 4 theorem. No repository-wide Lean build has verified this addition.
