@@ -65,22 +65,6 @@ def pauliAxisComplexStructure
     simp [pauliAxisExchange, pauliDirectionAction_complex_smul,
       pauliDirectionAction_square, hn, smul_smul, Complex.I_sq]
 
-/-- The Pauli-axis half-angle lift changes sign after one 2π frame turn. -/
-theorem pauliAxisHalfAngle_two_pi
-    (n : SpatialClosure.Vec3) (hn : SpatialClosure.normSq3 n = 1)
-    (ψ : Spinor2) :
-    halfAngleLift (pauliAxisComplexStructure n hn)
-      (2 * Real.pi) ψ = -ψ :=
-  halfAngleLift_two_pi (pauliAxisComplexStructure n hn) ψ
-
-/-- The Pauli-axis half-angle lift returns after a 4π frame turn. -/
-theorem pauliAxisHalfAngle_four_pi
-    (n : SpatialClosure.Vec3) (hn : SpatialClosure.normSq3 n = 1)
-    (ψ : Spinor2) :
-    halfAngleLift (pauliAxisComplexStructure n hn)
-      (4 * Real.pi) ψ = ψ :=
-  halfAngleLift_four_pi (pauliAxisComplexStructure n hn) ψ
-
 /--
 The half-angle action associated with a declared complex structure.
 The parameter θ is the physical frame angle; the internal angle is θ/2.
@@ -125,6 +109,22 @@ theorem halfAngleLift_four_pi (J : SpinorComplexStructure)
     halfAngleLift J (4 * Real.pi) ψ = ψ := by
   have harg : (4 * Real.pi) / 2 = 2 * Real.pi := by ring
   simp [halfAngleLift, harg]
+
+/-- The Pauli-axis half-angle lift changes sign after one 2π frame turn. -/
+theorem pauliAxisHalfAngle_two_pi
+    (n : SpatialClosure.Vec3) (hn : SpatialClosure.normSq3 n = 1)
+    (ψ : Spinor2) :
+    halfAngleLift (pauliAxisComplexStructure n hn)
+      (2 * Real.pi) ψ = -ψ :=
+  halfAngleLift_two_pi (pauliAxisComplexStructure n hn) ψ
+
+/-- The Pauli-axis half-angle lift returns after a 4π frame turn. -/
+theorem pauliAxisHalfAngle_four_pi
+    (n : SpatialClosure.Vec3) (hn : SpatialClosure.normSq3 n = 1)
+    (ψ : Spinor2) :
+    halfAngleLift (pauliAxisComplexStructure n hn)
+      (4 * Real.pi) ψ = ψ :=
+  halfAngleLift_four_pi (pauliAxisComplexStructure n hn) ψ
 
 /-- The finite spinor norm squared. -/
 def spinorNormSq (ψ : Spinor2) : ℝ :=
