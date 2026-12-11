@@ -46,8 +46,11 @@ theorem finiteTransverseShear_orthogonal_density
     dot3 gradρ (finiteTransverseShear ℏ gradρ v) = 0 := by
   unfold finiteTransverseShear
   rw [finiteDot3_smul_right]
-  have h := dot3_cross3_swap_first_two gradρ gradρ v
-  linarith
+  have hx : dot3 gradρ (cross3 gradρ v) = 0 := by
+    have h := dot3_cross3_swap_first_two gradρ gradρ v
+    linarith
+  rw [hx]
+  ring
 
 /-- The transverse shear is orthogonal to the phase velocity. -/
 theorem finiteTransverseShear_orthogonal_velocity
