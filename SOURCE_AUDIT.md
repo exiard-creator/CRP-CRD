@@ -189,8 +189,8 @@ FiniteSingletProbabilities.lean then defines the binary joint Born
 probabilities and proves their nonnegativity for unit directions,
 the exact 1/2 no-signalling marginals, and recovery of the singlet
 correlation from the four outcomes. This is an explicit finite
-two-qubit derivation; it does not formalize the general CHSH operator
-identity.
+two-qubit derivation. The noncommutative CHSH square identity is separately
+formalized in FiniteCHSHOperator.lean.
 
 ### Theorem 16.7 — classical and singlet CHSH bounds
 
@@ -198,12 +198,22 @@ BellCHSH.lean proves that four predetermined binary outcomes give
 a CHSH expression with absolute value exactly 2. It then proves the
 classical bound |S| ≤ 2 for any finite probability mixture of such
 local assignments. This formalizes the deterministic/local-hidden-
-variable side of Theorem 16.7 only. It also proves the sharp 2√2
+variable side of Theorem 16.7. It also proves the sharp 2√2
 bound for the explicit two-qubit singlet Pauli expectation at unit
 measurement directions, using Cauchy–Schwarz and the parallelogram
 identity. The sharp value is attained by an explicit coplanar
 45-degree setting, which strictly exceeds the classical local bound
-2. The general CHSH operator identity remains unformalized.
+2.
+
+FiniteCHSHOperator.lean proves the general algebraic identity
+C² = 4I − [A₀,A₁] ⊗ [B₀,B₁] for binary involutions with cross-party
+commutation, represented in an abstract unital ring. It additionally
+proves that the correction vanishes when either party's two observables
+commute. This is the algebraic identity (180), with the tensor-product
+notation represented by multiplication of commuting cross-party
+operators. The norm estimates ‖[A₀,A₁]‖ ≤ 2 and ‖[B₀,B₁]‖ ≤ 2,
+the C*-algebra/self-adjoint operator-norm argument, and the resulting
+general 2√2 bound are not formalized.
 
 
 ### Remaining quantum readout and measurement results
@@ -269,11 +279,12 @@ from Sections 8, 10, and 16 of the first paper:
   inequality, and Gaussian equality case remain unformalized.
 - Theorem 16.7: FiniteCHSHOperator.lean proves the general
   noncommutative square identity C² = 4I − [A₀,A₁][B₀,B₁] for
-  involutive observables with cross-party commutation. BellCHSH.lean
-  proves the classical local bound and the sharp 2√2 bound for the
-  explicit singlet Pauli model. The general operator-norm argument
-  establishing 2√2 for arbitrary quantum observables remains
-  unformalized.
+  involutive observables with cross-party commutation, and proves
+  that the correction term vanishes if either party's pair commutes.
+  BellCHSH.lean proves the classical local bound and the sharp 2√2
+  bound for the explicit singlet Pauli model. The C*-algebra and
+  operator-norm argument establishing 2√2 for arbitrary quantum
+  observables remains unformalized.
 
 FiniteDensityReadout.lean and FiniteSingletProbabilities.lean cover
 restricted finite-dimensional readout and singlet-probability models;
