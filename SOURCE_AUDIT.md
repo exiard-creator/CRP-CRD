@@ -1189,3 +1189,8 @@ A further theorem, `equivariant_area_coordinate_map_eq_zero`, packages the fixed
 
 
 The four-dimensional stabilizer development now includes an explicit six-coordinate model of Λ²(ℝ⁴), with the induced actions of the two independent plane quarter-turns. The distinguished 12-plane bivector is fixed by both actions. Both induced actions preserve the Euclidean inner product and squared norm and commute. The formalized equivariance lemma states that any bivector fixed by both actions must have zero image under an equivariant linear map into the four-dimensional vector representation; in particular, the 12-plane bivector maps to zero. This is a genuine finite-dimensional representation fragment, but it still does not establish the full classification of all equivariant maps Λ²V* → V* for every n ≥ 4.
+
+
+### Coordinate-rotation commutant in three dimensions
+
+`CRPCRD/FiniteRotationCommutant.lean` proves that a real-linear endomorphism of the three-dimensional coordinate representation commuting with all three coordinate half-turns and the cyclic coordinate rotation is a scalar multiple of the identity. The half-turn conditions force the matrix to be diagonal, and the cyclic condition equates its three diagonal coefficients. This is a finite-generator commutant theorem and provides a concrete algebraic step toward the n = 3 uniqueness part of Theorem 13.4; it does not yet establish equivariance under every element of SO(3), nor does it itself identify the bivector representation with the vector representation.
