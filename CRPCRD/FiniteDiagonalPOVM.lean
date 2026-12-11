@@ -129,4 +129,74 @@ theorem finiteDiagonalPOVMProbability_mem_Icc
     finiteDiagonalPOVMProbability M k ρ ∈ Set.Icc (0 : ℝ) 1 :=
   finiteDiagonalEffectProbability_mem_Icc (M.effects k) ρ
 
+
+/-- Squared norm of a complex scalar in real coordinates. -/
+def finiteComplexNormSq (z : ℂ) : ℝ :=
+  z.re ^ 2 + z.im ^ 2
+
+/-- Squared norm of a two-component complex spinor. -/
+def finiteSpinorNormSq (ψ : ℂ × ℂ) : ℝ :=
+  finiteComplexNormSq ψ.1 + finiteComplexNormSq ψ.2
+
+/-- Multiplication by the square root of a nonnegative real scales
+complex squared norm by that real. -/
+theorem finiteComplexNormSq_real_sqrt_mul
+    (x : ℝ) (hx : 0 ≤ x) (z : ℂ) :
+    finiteComplexNormSq ((Real.sqrt x : ℂ) * z) =
+      x * finiteComplexNormSq z := by
+  simp [finiteComplexNormSq, Complex.mul_re, Complex.mul_im,
+    Real.sq_sqrt hx]
+  ring
+
+/--
+Finite diagonal Naimark lift. Each outcome receives an orthogonal
+ancilla label and the corresponding square-root effect amplitude.
+-/
+def finiteDiagonalNaimarkLift
+    {N : ℕ} (M : FiniteDiagonalPOVM2 N) (ψ : ℂ × ℂ) :
+    Fin N → ℂ × ℂ :=
+  fun k =>
+    ((Real.sqrt (M.effects k).e0 : ℂ) * ψ.1,
+      (Real.sqrt (M.effects k).e1 : ℂ) * ψ.2)
+
+/-- Probability weight in the ancilla sector labelled by outcome k. -/
+def finiteDiagonalNaimarkOutcomeWeight
+    {N : ℕ} (M : FiniteDiagonalPOVM2 N)
+    (ψ : ℂ × ℂ) (k : Fin N) : ℝ :=
+  finiteComplexNormSq (finiteDiagonalNaimarkLift M ψ k).1 +
+    finiteComplexNormSq (finiteDiagonalNaimarkLift M ψ k).2
+
+/-- The Naimark pointer-sector weight is exactly the diagonal-effect
+Born weight for the input spinor. -/
+theorem finiteDiagonalNaimarkOutcomeWeight_eq
+    {N : ℕ} (M : FiniteDiagonalPOVM2 N)
+    (ψ : ℂ × ℂ) (k : Fin N) :
+    finiteDiagonalNaimarkOutcomeWeight M ψ k =
+      (M.effects k).e0 * finiteComplexNormSq ψ.1 +
+        (M.effects k).e1 * finiteComplexNormSq ψ.2 := by
+  unfold finiteDiagonalNaimarkOutcomeWeight finiteDiagonalNaimarkLift
+  rw [finiteComplexNormSq_real_sqrt_mul _ (M.effects k).e0_nonneg,
+    finiteComplexNormSq_real_sqrt_mul _ (M.effects k).e1_nonneg]
+
+/-- The finite diagonal Naimark lift preserves the total spinor
+squared norm; equivalently, the lifted map is an isometry. -/
+theorem finiteDiagonalNaimarkLift_isometry
+    {N : ℕ} (M : FiniteDiagonalPOVM2 N) (ψ : ℂ × ℂ) :
+    ∑ k, finiteDiagonalNaimarkOutcomeWeight M ψ k =
+      finiteSpinorNormSq ψ := by
+  calc
+    (∑ k, finiteDiagonalNaimarkOutcomeWeight M ψ k) =
+        ∑ k, ((M.effects k).e0 * finiteComplexNormSq ψ.1 +
+          (M.effects k).e1 * finiteComplexNormSq ψ.2) := by
+            apply Finset.sum_congr rfl
+            intro k hk
+            exact finiteDiagonalNaimarkOutcomeWeight_eq M ψ k
+    _ = (∑ k, (M.effects k).e0) * finiteComplexNormSq ψ.1 +
+          (∑ k, (M.effects k).e1) * finiteComplexNormSq ψ.2 := by
+            rw [Finset.sum_add_distrib, ← Finset.sum_mul, ← Finset.sum_mul]
+    _ = finiteSpinorNormSq ψ := by
+          rw [M.sum_e0, M.sum_e1]
+          simp [finiteSpinorNormSq]
+
+
 end CRPCRD
