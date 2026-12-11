@@ -158,11 +158,15 @@ theorem finiteHolonomyFeedback_source_reversal
         (fun i j => -returned i j) Φ) start vertices =
       -η * discretePathIntegral damping start vertices -
         λ * discretePathIntegral returned start vertices := by
-  rw [finiteHolonomyFeedback_closed_rate]
-  simp only [Pi.neg_apply]
-  ring_nf
-  exact finiteHolonomyFeedback_closed_rate η λ damping returned Φ
-    start vertices hclosed
+  rw [finiteHolonomyFeedback_closed_rate η λ damping
+    (fun i j => -returned i j) Φ start vertices hclosed]
+  have hneg :
+      discretePathIntegral (fun i j => -returned i j) start vertices =
+        -discretePathIntegral returned start vertices := by
+    simpa using
+      (discretePathIntegral_smul (-1) returned start vertices)
+  rw [hneg]
+  ring
 
 /-- A closed-loop null control: if the returned source has zero
 integral on the selected loop, its contribution to the loop rate
