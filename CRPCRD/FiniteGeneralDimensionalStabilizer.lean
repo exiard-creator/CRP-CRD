@@ -88,4 +88,194 @@ theorem coordinate_stabilizer_area_map_eq_zero
   exact coordinate_stabilizer_fixed_vector_eq_zero hn (T x)
     (h01 x) (fun k hk => h2k k hk x)
 
+
+/-- Standard coordinate basis vector in the n-dimensional model. -/
+def coordinateBasisN {n : ℕ} (i : Fin n) : VecN n :=
+  fun k => if k = i then 1 else 0
+
+/-- A coordinate plane rotation fixes every basis vector outside
+its defining plane. -/
+theorem coordinatePlaneQuarterTurn_basis_fixed
+    {n : ℕ} (i j k : Fin n) (hki : k ≠ i) (hkj : k ≠ j) :
+    coordinatePlaneQuarterTurn i j (coordinateBasisN k) =
+      coordinateBasisN k := by
+  funext l
+  by_cases hli : l = i
+  · subst l
+    simp [coordinatePlaneQuarterTurn, coordinateBasisN, hki, hkj]
+  · by_cases hlj : l = j
+    · subst l
+      simp [coordinatePlaneQuarterTurn, coordinateBasisN, hki, hkj]
+    · simp [coordinatePlaneQuarterTurn, coordinateBasisN, hli, hlj]
+
+/-- The positive quarter-turn sends the first basis vector to the
+second and the second to the negative first. -/
+theorem coordinatePlaneQuarterTurn_basis_left
+    {n : ℕ} (i j : Fin n) (hij : i ≠ j) :
+    coordinatePlaneQuarterTurn i j (coordinateBasisN i) =
+      coordinateBasisN j := by
+  funext k
+  by_cases hki : k = i
+  · subst k
+    simp [coordinatePlaneQuarterTurn, coordinateBasisN, hij]
+  · by_cases hkj : k = j
+    · subst k
+      simp [coordinatePlaneQuarterTurn, coordinateBasisN, hij]
+    · simp [coordinatePlaneQuarterTurn, coordinateBasisN, hki, hkj]
+
+theorem coordinatePlaneQuarterTurn_basis_right
+    {n : ℕ} (i j : Fin n) (hij : i ≠ j) :
+    coordinatePlaneQuarterTurn i j (coordinateBasisN j) =
+      -coordinateBasisN i := by
+  funext k
+  by_cases hki : k = i
+  · subst k
+    simp [coordinatePlaneQuarterTurn, coordinateBasisN, hij]
+  · by_cases hkj : k = j
+    · subst k
+      simp [coordinatePlaneQuarterTurn, coordinateBasisN, hij]
+  · simp [coordinatePlaneQuarterTurn, coordinateBasisN, hki, hkj]
+
+/-- The oriented area of the first two coordinate components of
+two vectors. -/
+def coordinateArea01 {n : ℕ} (u v : VecN n) : ℝ :=
+  u 0 * v 1 - u 1 * v 0
+
+/-- Rotation in the 01-plane preserves the oriented area coordinate. -/
+theorem coordinatePlaneQuarterTurn_01_preserves_area
+    {n : ℕ} (hn : 2 ≤ n) (u v : VecN n) :
+    coordinateArea01
+      (coordinatePlaneQuarterTurn
+        (⟨0, by omega⟩ : Fin n) ⟨1, by omega⟩ u)
+      (coordinatePlaneQuarterTurn
+        (⟨0, by omega⟩ : Fin n) ⟨1, by omega⟩ v) =
+      coordinateArea01 u v := by
+  simp [coordinateArea01, coordinatePlaneQuarterTurn]
+  ring
+
+/-- Rotations in planes orthogonal to the 01-plane preserve its
+oriented area coordinate. -/
+theorem coordinatePlaneQuarterTurn_2k_preserves_area
+    {n : ℕ} (hn : 4 ≤ n) (k : Fin n) (hk : 3 ≤ k.val)
+    (u v : VecN n) :
+    coordinateArea01
+      (coordinatePlaneQuarterTurn
+        (⟨2, by omega⟩ : Fin n) k u)
+      (coordinatePlaneQuarterTurn
+        (⟨2, by omega⟩ : Fin n) k v) =
+      coordinateArea01 u v := by
+  have h0i : (⟨0, by omega⟩ : Fin n) ≠ (⟨2, by omega⟩ : Fin n) := by
+    intro h
+    have hv := congrArg Fin.val h
+    simp at hv
+  have h0k : (⟨0, by omega⟩ : Fin n) ≠ k := by
+    intro h
+    have hv := congrArg Fin.val h
+    simp at hv
+    omega
+  have h1i : (⟨1, by omega⟩ : Fin n) ≠ (⟨2, by omega⟩ : Fin n) := by
+    intro h
+    have hv := congrArg Fin.val h
+    simp at hv
+  have h1k : (⟨1, by omega⟩ : Fin n) ≠ k := by
+    intro h
+    have hv := congrArg Fin.val h
+    simp at hv
+    omega
+  have hu0 := coordinatePlaneQuarterTurn_basis_fixed
+    (⟨2, by omega⟩ : Fin n) k
+    (⟨0, by omega⟩ : Fin n) h0i h0k
+  have hu1 := coordinatePlaneQuarterTurn_basis_fixed
+    (⟨2, by omega⟩ : Fin n) k
+    (⟨1, by omega⟩ : Fin n) h1i h1k
+  have hcoord0 :
+      coordinatePlaneQuarterTurn
+        (⟨2, by omega⟩ : Fin n) k u 0 = u 0 := by
+    -- The defining rotation leaves coordinates 0 and 1 unchanged.
+    simp [coordinatePlaneQuarterTurn, h0i, h0k]
+  have hcoord1 :
+      coordinatePlaneQuarterTurn
+        (⟨2, by omega⟩ : Fin n) k u 1 = u 1 := by
+    simp [coordinatePlaneQuarterTurn, h1i, h1k]
+  have hvcoord0 :
+      coordinatePlaneQuarterTurn
+        (⟨2, by omega⟩ : Fin n) k v 0 = v 0 := by
+    simp [coordinatePlaneQuarterTurn, h0i, h0k]
+  have hvcoord1 :
+      coordinatePlaneQuarterTurn
+        (⟨2, by omega⟩ : Fin n) k v 1 = v 1 := by
+    simp [coordinatePlaneQuarterTurn, h1i, h1k]
+  simp [coordinateArea01, hcoord0, hcoord1, hvcoord0, hvcoord1]
+
+/-- An alternating bilinear return map equivariant under the
+coordinate stabilizer rotations vanishes on the canonical oriented
+coordinate pair in every dimension n ≥ 4. This packages the fixed
+vector argument of Theorem 13.4 without yet invoking transitivity on
+all oriented two-frames. -/
+theorem coordinate_stabilizer_equivariant_bilinear_return_vanishes
+    {n : ℕ} (hn : 4 ≤ n)
+    (T : VecN n →ₗ[ℝ] VecN n →ₗ[ℝ] VecN n)
+    (halt : ∀ u v, T u v = -T v u)
+    (hequiv01 : ∀ u v,
+      T
+        (coordinatePlaneQuarterTurn
+          (⟨0, by omega⟩ : Fin n) ⟨1, by omega⟩ u)
+        (coordinatePlaneQuarterTurn
+          (⟨0, by omega⟩ : Fin n) ⟨1, by omega⟩ v) =
+        coordinatePlaneQuarterTurn
+          (⟨0, by omega⟩ : Fin n) ⟨1, by omega⟩ (T u v))
+    (hequiv2k : ∀ k : Fin n, 3 ≤ k.val → ∀ u v,
+      T
+        (coordinatePlaneQuarterTurn
+          (⟨2, by omega⟩ : Fin n) k u)
+        (coordinatePlaneQuarterTurn
+          (⟨2, by omega⟩ : Fin n) k v) =
+        coordinatePlaneQuarterTurn
+          (⟨2, by omega⟩ : Fin n) k (T u v)) :
+    T (coordinateBasisN ⟨0, by omega⟩)
+      (coordinateBasisN ⟨1, by omega⟩) = 0 := by
+  let e0 : VecN n := coordinateBasisN ⟨0, by omega⟩
+  let e1 : VecN n := coordinateBasisN ⟨1, by omega⟩
+  have h01ne : (⟨0, by omega⟩ : Fin n) ≠ ⟨1, by omega⟩ := by decide
+  have hR0 := coordinatePlaneQuarterTurn_basis_left
+    (⟨0, by omega⟩ : Fin n) ⟨1, by omega⟩ h01ne
+  have hR1 := coordinatePlaneQuarterTurn_basis_right
+    (⟨0, by omega⟩ : Fin n) ⟨1, by omega⟩ h01ne
+  have hleft :
+      T
+        (coordinatePlaneQuarterTurn
+          (⟨0, by omega⟩ : Fin n) ⟨1, by omega⟩ e0)
+        (coordinatePlaneQuarterTurn
+          (⟨0, by omega⟩ : Fin n) ⟨1, by omega⟩ e1) =
+        T e0 e1 := by
+    rw [hR0, hR1]
+    simp only [LinearMap.map_neg]
+    rw [halt]
+    simp
+  have hfix01 :
+      coordinatePlaneQuarterTurn
+        (⟨0, by omega⟩ : Fin n) ⟨1, by omega⟩ (T e0 e1) =
+        T e0 e1 := by
+    have h := hequiv01 e0 e1
+    rw [hleft] at h
+    exact h.symm
+  have hfix2k : ∀ k : Fin n, 3 ≤ k.val →
+      coordinatePlaneQuarterTurn (⟨2, by omega⟩ : Fin n) k
+        (T e0 e1) = T e0 e1 := by
+    intro k hk
+    have h0 := coordinatePlaneQuarterTurn_basis_fixed
+      (⟨2, by omega⟩ : Fin n) k e0
+      (by intro h; have hv := congrArg Fin.val h; simp at hv)
+      (by intro h; have hv := congrArg Fin.val h; simp at hv; omega)
+    have h1 := coordinatePlaneQuarterTurn_basis_fixed
+      (⟨2, by omega⟩ : Fin n) k e1
+      (by intro h; have hv := congrArg Fin.val h; simp at hv; omega)
+      (by intro h; have hv := congrArg Fin.val h; simp at hv; omega)
+    have h := hequiv2k k hk e0 e1
+    rw [h0, h1] at h
+    exact h.symm
+  have hzero := coordinate_stabilizer_fixed_vector_eq_zero
+    hn (T e0 e1) hfix01 hfix2k
+  simpa [e0, e1] using hzero
+
 end CRPCRD.SpatialClosure
