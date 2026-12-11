@@ -56,7 +56,8 @@ theorem finiteDimensional_radialProfile_orthogonal_add
   let u : E := r • e
   let v : E := s • f
   have huv : ⟪u, v⟫_ℂ = 0 := by
-    simp [u, v, hef]
+    simp [u, v, hef, inner_smul_left_eq_smul,
+      inner_smul_right_eq_smul]
   have hpyth := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero u v huv
   have hnormu : ‖u‖ = r := by
     simp [u, norm_smul, he, Real.norm_eq_abs, abs_of_nonneg hr]
