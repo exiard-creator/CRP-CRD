@@ -298,3 +298,6 @@ The finite reference-routed kernel now also includes a gauge-invariance theorem 
 ### Abstract (dimension-independent) quadratic branch-weight theorem
 
 `CRPCRD/AbstractBranchWeightQuadratic.lean` now formalizes the full functional-analytic conclusion of Theorem 8.14 without a finite-dimensional assumption. Its explicit geometric inputs are (i) transitivity of the complex-linear isometry group on equal-norm spheres and (ii) a unit vector orthogonal to the chosen unit reference vector. From these, unitary invariance, orthogonal additivity, normalization, and nonnegativity imply `w(x)=‖x‖²` for every state. The finite-dimensional modules construct both geometric inputs when the complex dimension is at least two. The abstract theorem itself is conditional on those inputs and does not claim a general infinite-dimensional extension construction. Lean build verification is pending.
+
+
+The finite complex Dirichlet module now also proves that its rank-one relational kernel is itself a positive semidefinite Gram kernel, by representing each amplitude as a single complex feature coordinate. It is packaged directly as `FiniteComplexPositiveKernel`; this links the coherence kernel in Proposition 9.3 to the already formalized finite Gram-positivity machinery.
