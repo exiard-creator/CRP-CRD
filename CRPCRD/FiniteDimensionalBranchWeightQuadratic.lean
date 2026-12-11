@@ -76,11 +76,11 @@ theorem finiteDimensional_radialProfile_orthogonal_add
     simp [norm_smul, he, Real.norm_eq_abs,
       abs_of_nonneg (Real.sqrt_nonneg _), hnormsum]
   have hradial := hinv (u + v)
-    ((Real.sqrt (r ^ 2 + s ^ 2) : ℂ) • e) htargetNorm.symm
+    (Real.sqrt (r ^ 2 + s ^ 2) • e) htargetNorm.symm
   calc
     finiteDimensionalNonnegativeRadialProfile w e
         (Real.sqrt (r ^ 2 + s ^ 2)) =
-        w ((Real.sqrt (r ^ 2 + s ^ 2) : ℂ) • e) := by
+        w (Real.sqrt (r ^ 2 + s ^ 2) • e) := by
           exact finiteDimensionalNonnegativeRadialProfile_of_nonneg
             w e _ (Real.sqrt_nonneg _)
     _ = w (u + v) := hradial.symm
@@ -114,12 +114,12 @@ theorem finiteDimensional_unitaryInvariant_branchWeight_eq_normSq
   have hone : g 1 = 1 := by
     simp [g, finiteDimensionalNonnegativeRadialProfile,
       max_eq_right (show 0 ≤ (1 : ℝ) by norm_num), hnormalized]
-  have hnonneg : ∀ r : ℝ, 0 ≤ r → 0 ≤ g r := by
+  have hprofile_nonneg : ∀ r : ℝ, 0 ≤ r → 0 ≤ g r := by
     intro r hr
     exact hnonneg ((max 0 r : ℝ) • e)
   have hquadratic : ∀ r : ℝ, 0 ≤ r → g r = r ^ 2 := by
     intro r hr
-    exact radialBranchProfile_eq_sq g hadd hone hnonneg r hr
+    exact radialBranchProfile_eq_sq g hadd hone hprofile_nonneg r hr
   have hinv := finiteDimensional_unitaryInvariant_implies_equalNormInvariant
     w hunitary
   intro x
