@@ -65,6 +65,39 @@ def bivectorHalfTurnZ (b : Bivector3) : Bivector3 :=
 def bivectorCycle3 (b : Bivector3) : Bivector3 :=
   hodgeInverse3 (cycle3 (bivectorToVec3 b))
 
+
+/-- Explicit exterior-square coordinate action of the x-axis
+half-turn: (b₁₂,b₁₃,b₂₃) ↦ (-b₁₂,-b₁₃,b₂₃). -/
+theorem bivectorHalfTurnX_coordinates (b : Bivector3) :
+    bivectorHalfTurnX b = ![-b 0, -b 1, b 2] := by
+  ext i
+  fin_cases i <;> simp [bivectorHalfTurnX, bivectorToVec3,
+    hodgeInverse3, halfTurnX]
+
+/-- Explicit exterior-square coordinate action of the y-axis
+half-turn: (b₁₂,b₁₃,b₂₃) ↦ (-b₁₂,b₁₃,-b₂₃). -/
+theorem bivectorHalfTurnY_coordinates (b : Bivector3) :
+    bivectorHalfTurnY b = ![-b 0, b 1, -b 2] := by
+  ext i
+  fin_cases i <;> simp [bivectorHalfTurnY, bivectorToVec3,
+    hodgeInverse3, halfTurnY]
+
+/-- Explicit exterior-square coordinate action of the z-axis
+half-turn: (b₁₂,b₁₃,b₂₃) ↦ (b₁₂,-b₁₃,-b₂₃). -/
+theorem bivectorHalfTurnZ_coordinates (b : Bivector3) :
+    bivectorHalfTurnZ b = ![b 0, -b 1, -b 2] := by
+  ext i
+  fin_cases i <;> simp [bivectorHalfTurnZ, bivectorToVec3,
+    hodgeInverse3, halfTurnZ]
+
+/-- Explicit exterior-square coordinate action of the cyclic
+rotation: (b₁₂,b₁₃,b₂₃) ↦ (-b₁₃,-b₂₃,b₁₂). -/
+theorem bivectorCycle3_coordinates (b : Bivector3) :
+    bivectorCycle3 b = ![-b 1, -b 2, b 0] := by
+  ext i
+  fin_cases i <;> simp [bivectorCycle3, bivectorToVec3,
+    hodgeInverse3, cycle3]
+
 /-- Equivariance under the coordinate generators forces a
 bivector-to-vector linear map to be a scalar Hodge identification. -/
 theorem equivariant_bivector3_map_is_scalar_hodge
