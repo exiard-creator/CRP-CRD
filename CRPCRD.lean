@@ -18,6 +18,7 @@ import CRPCRD.FiniteVectorCalculus
 import CRPCRD.SingletUniqueness
 import CRPCRD.SingletCorrelation
 import CRPCRD.FiniteSingletProbabilities
+import CRPCRD.FiniteSingletCHSHExample
 import CRPCRD.BellCHSH
 import CRPCRD.FiniteCHSHOperator
 import CRPCRD.FinitePureKernel
