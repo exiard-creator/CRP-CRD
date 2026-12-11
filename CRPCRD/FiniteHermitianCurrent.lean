@@ -43,6 +43,21 @@ def finiteHermitianEdgeCurrent {n : ℕ}
     (i j : Fin n) : ℝ :=
   -2 * (Complex.conj (ψ i) * (H i j * ψ j)).im
 
+/-- Imaginary part commutes with a finite sum of complex numbers. -/
+private theorem finiteComplex_im_sum {α : Type*}
+    (s : Finset α) (f : α → ℂ) :
+    (∑ a ∈ s, f a).im = ∑ a ∈ s, (f a).im := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert a s ha ih =>
+      simp [ha, ih, Complex.add_im]
+
+/-- Divergence of the finite Hermitian-coupling edge current. -/
+def finiteHermitianCurrentDivergence {n : ℕ}
+    (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ) (i : Fin n) : ℝ :=
+  ∑ j, finiteHermitianEdgeCurrent H ψ i j
+
 /-- The finite Schrödinger vector field satisfies the exact
 discrete continuity equation: density rate plus outgoing-current
 divergence is zero. No Hermiticity assumption is needed for this
@@ -98,21 +113,6 @@ theorem finiteHermitianEdgeCurrent_antisymmetric
         Complex.conj (Complex.conj (ψ i) * (H i j * ψ j)) := by
     simp [hH i j, mul_assoc, mul_comm, mul_left_comm]
   simp [finiteHermitianEdgeCurrent, hterm, Complex.conj_im]
-
-/-- Imaginary part commutes with a finite sum of complex numbers. -/
-private theorem finiteComplex_im_sum {α : Type*}
-    (s : Finset α) (f : α → ℂ) :
-    (∑ a ∈ s, f a).im = ∑ a ∈ s, (f a).im := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | @insert a s ha ih =>
-      simp [ha, ih, Complex.add_im]
-
-/-- Divergence of the finite Hermitian-coupling edge current. -/
-def finiteHermitianCurrentDivergence {n : ℕ}
-    (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ) (i : Fin n) : ℝ :=
-  ∑ j, finiteHermitianEdgeCurrent H ψ i j
 
 /-- The total divergence of the Hermitian-coupling current vanishes. -/
 theorem finiteHermitianCurrent_total_divergence_zero
