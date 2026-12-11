@@ -105,4 +105,4 @@ See [SOURCE_AUDIT.md](SOURCE_AUDIT.md) for proposition-by-proposition correspond
 
 
 ### Additional finite branch-weight result
-`CRPCRD.FiniteThreeDimensionalBranchWeight` extends the orthogonal-additivity calculation to three real coordinates: nonnegativity, degree-two homogeneity, additivity for orthogonal inputs, and positive definiteness of the squared coordinate norm. This remains a finite real-coordinate result, not the general complex-Hilbert-space uniqueness theorem 8.14.
+`CRPCRD.FiniteThreeDimensionalBranchWeight` extends the orthogonal-additivity calculation to three real coordinates: nonnegativity, degree-two homogeneity, additivity for orthogonal inputs, positive definiteness, the parallelogram identity, and recovery of the coordinate inner product by polarization. This remains a finite real-coordinate result, not the general complex-Hilbert-space uniqueness theorem 8.14.
