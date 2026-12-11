@@ -58,6 +58,7 @@ import CRPCRD.FiniteSO3HalfTurns
 import CRPCRD.FiniteRotationCommutant
 import CRPCRD.FiniteThreeDimensionalBivectorClassification
 import CRPCRD.FiniteFourDimensionalStabilizer
+import CRPCRD.FiniteFourDimensionalBivectorNoReturn
 import CRPCRD.FiniteGeneralDimensionalStabilizer
 import CRPCRD.FiniteHodgeDegree
 import CRPCRD.FiniteTwoDimensionalReturn
