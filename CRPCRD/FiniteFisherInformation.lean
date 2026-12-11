@@ -143,6 +143,7 @@ theorem finitePhaseGradientVariance_nonneg
       finitePhaseGradientVariance ρ S =
         ∑ i, ρ i * (S i - μ) ^ 2 := by
     unfold finitePhaseGradientVariance finitePhaseGradientSecondMoment
+      finitePhaseGradientMean
     rw [hmean]
     exact hsumSquares'.symm
   rw [hvariance]
