@@ -1037,3 +1037,17 @@ The new `FiniteWeightedKernelZeros.lean` module proves zero-row, zero-column, an
 ### Theorem 8.14 — squared-radius functional equation
 
 The `AbstractBranchWeightEquation.lean` module formalizes the substitution in the source proof after equation (51). Assuming the Pythagorean profile identity `f(sqrt(r²+s²)) = f(r) + f(s)` for nonnegative radii, it proves that `g(x)=f(sqrt x)` is additive on nonnegative inputs, and transfers unit normalization and nonnegativity to `g`. It now also proves that `g(x)=x` on the nonnegative domain is equivalent to `f(r)=r²` for nonnegative radii. This closes the final algebraic translation step, but not the continuity-based proof that an additive `g` is linear, nor the derivation of radiality from unitary invariance. The full theorem remains open.
+
+
+### Theorem 13.4 — two-dimensional stabilizer obstruction
+
+`CRPCRD/FiniteTwoDimensionalReturn.lean` formalizes the planar
+(`n = 2`) obstruction in coordinates. The oriented area coordinate
+of two planar vectors is invariant under the proper quarter-turn. If
+a map from that area coordinate to planar vectors is equivariant under
+the quarter-turn, its output must be fixed by the quarter-turn; the
+only fixed vector is zero. Thus the map is identically zero. This
+matches the stabilizer mechanism used by the source proof for
+Theorem 13.4 in dimension two. It does not formalize the
+`n ≥ 4` stabilizer argument or the `n = 3` classification
+`T = λ⋆`; Theorem 13.4 as a whole remains unformalized.
