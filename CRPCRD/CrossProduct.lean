@@ -283,7 +283,9 @@ theorem cross3_eq_zero_iff_parallel (a b : Vec3) :
 /-- The scalar triple product is alternating in its three inputs. -/
 theorem dot3_cross3_swap_last_two (a b c : Vec3) :
     dot3 a (cross3 b c) = -dot3 a (cross3 c b) := by
-  simp [cross3_swap]
+  rw [cross3_swap c b]
+  simp [dot3]
+  ring
 
 /-- The scalar triple product vanishes when two of its inputs agree. -/
 theorem dot3_cross3_repeated_left (a c : Vec3) :
