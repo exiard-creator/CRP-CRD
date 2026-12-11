@@ -1091,3 +1091,5 @@ The construction of rational approximants for arbitrary nonnegative
 real x and the preceding Hilbert-space radiality argument remain
 unformalized. These additions have not yet been locally Lean-build
 verified.
+
+A local variant is also included: continuity of f only at sqrt(x) suffices for continuity of the squared-radius profile at x and for the rational-sequence limit conclusion. This still assumes the convergent rational sequence as input; it does not construct that sequence.
