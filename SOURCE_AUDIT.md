@@ -868,7 +868,7 @@ FiniteHermitianCurrent.lean, FiniteDiagonalPOVM.lean,
 FiniteCHSHOperator.lean, FiniteDecoherence.lean,
 FiniteRepeatableRecords.lean, FinitePointerCommutant.lean,
 FiniteBroadcastRecords.lean, FiniteFisherInformation.lean,
-FiniteCCRObstruction.lean FiniteTransverseShear.lean and
+FiniteCCRObstruction.lean, FiniteTransverseShear.lean, and
 FiniteGaugeCovariantDerivative.lean, together with the latest
 TwoTurnReturn.lean additions, were checked separately and contain
 none. These source scans are not a substitute for compilation. Warnings previously reported
