@@ -52,7 +52,7 @@ theorem exists_two_axes_complementary
       · simp [hxj]
     have hcard := Finset.card_le_card hsubset
     have hbound : Fintype.card (Fin n) ≤ 2 := by
-      simpa using hcard
+      simpa [hij] using hcard
     simp at hbound
     omega
   obtain ⟨l, hli, hlj, hlk⟩ :
@@ -152,9 +152,9 @@ theorem finiteDimensional_alternating_equivariant_return_eq_zero
           coordinatePlaneQuarterTurn k m (T ei ej) = T ei ej := by
         intro m hmi hmj hmk
         have hei := coordinatePlaneQuarterTurn_basis_fixed_general
-          k m i hki (Ne.symm hmk)
+          k m i (Ne.symm hki) (Ne.symm hmi)
         have hej := coordinatePlaneQuarterTurn_basis_fixed_general
-          k m j hkj (Ne.symm hmk)
+          k m j (Ne.symm hkj) (Ne.symm hmj)
         have h := hequiv k m hmk ei ej
         rw [hei, hej] at h
         exact h.symm
