@@ -160,3 +160,8 @@ conclusion.
 ### Theorem 8.14 — rational density discharged
 
 AbstractBranchWeightEquation.lean now proves nonneg_rational_density internally, using Mathlib's Archimedean exists_rat_btwn theorem and converting a positive rational's canonical numerator/denominator to natural-number data. The new radialBranchProfile_eq_sq theorem applies this result directly, so the scalar conclusion f(r) = r^2 no longer needs a separately supplied rational-density hypothesis. This remains the scalar functional-equation component only: unitary-invariance-to-radiality on arbitrary complex Hilbert spaces and the general projection-measurement conclusion remain open. The new Lean proofs have not yet been compiled in this environment.
+
+
+### Theorem 8.14 — unitary-to-radiality reduction
+
+AbstractRadialBranchWeight.lean now formalizes the group-action bridge: if every pair of equal-norm vectors is connected by a complex-linear isometric equivalence, then invariance under all such equivalences implies equal-norm invariance and hence radial factorization. The transitivity condition remains an explicit hypothesis. Constructing the required unitary equivalence for arbitrary complex Hilbert spaces is still open, so this is a reduction of the remaining proof obligation, not a completed proof of Theorem 8.14. No new Lean build has been run.
