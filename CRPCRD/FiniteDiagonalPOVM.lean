@@ -366,4 +366,50 @@ theorem finiteDiagonalConditionalPostState_scaled_d
   field_simp [ne_of_gt hp]
 
 
+
+/--
+If every outcome has positive probability, the probability-weighted
+conditional first populations sum back to the input first population.
+This is the nonselective reconstruction identity for the diagonal
+instrument.
+-/
+theorem finiteDiagonalConditionalPostState_weighted_sum_a
+    {N : ℕ} (M : FiniteDiagonalPOVM2 N)
+    (ρ : FiniteHermitianDensity2)
+    (hpos : ∀ k, 0 < finiteDiagonalPOVMProbability M k ρ) :
+    ∑ k, finiteDiagonalPOVMProbability M k ρ *
+      (finiteDiagonalConditionalPostState M k ρ (hpos k)).a = ρ.a := by
+  calc
+    (∑ k, finiteDiagonalPOVMProbability M k ρ *
+        (finiteDiagonalConditionalPostState M k ρ (hpos k)).a) =
+        ∑ k, ρ.a * (M.effects k).e0 := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          exact finiteDiagonalConditionalPostState_scaled_a M k ρ (hpos k)
+    _ = ρ.a := by
+      rw [← Finset.mul_sum, M.sum_e0]
+      ring
+
+/--
+If every outcome has positive probability, the probability-weighted
+conditional second populations sum back to the input second population.
+-/
+theorem finiteDiagonalConditionalPostState_weighted_sum_d
+    {N : ℕ} (M : FiniteDiagonalPOVM2 N)
+    (ρ : FiniteHermitianDensity2)
+    (hpos : ∀ k, 0 < finiteDiagonalPOVMProbability M k ρ) :
+    ∑ k, finiteDiagonalPOVMProbability M k ρ *
+      (finiteDiagonalConditionalPostState M k ρ (hpos k)).d = ρ.d := by
+  calc
+    (∑ k, finiteDiagonalPOVMProbability M k ρ *
+        (finiteDiagonalConditionalPostState M k ρ (hpos k)).d) =
+        ∑ k, ρ.d * (M.effects k).e1 := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          exact finiteDiagonalConditionalPostState_scaled_d M k ρ (hpos k)
+    _ = ρ.d := by
+      rw [← Finset.mul_sum, M.sum_e1]
+      ring
+
+
 end CRPCRD
