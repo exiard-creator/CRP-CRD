@@ -238,3 +238,6 @@ The four-dimensional bivector module also now verifies the coordinate wedge prod
 
 
 All six four-dimensional coordinate-plane quarter-turns now also have explicit proofs of inner-product preservation and fourth-power identity. This records their orthogonal and order-four behavior alongside the wedge-fixing and equivariant-map arguments. The current formalization still uses the finite coordinate generator family and does not claim a full SO(4) group classification.
+
+
+Verification status: these recent coordinate-rotation and bivector-classification additions have been written to the repository but have not yet been checked by a Lean build. Their mathematical scope is deliberately stated at the finite coordinate-generator level; they should not be treated as fully verified formal proofs until the local build succeeds.
