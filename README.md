@@ -102,3 +102,7 @@ See [SOURCE_AUDIT.md](SOURCE_AUDIT.md) for proposition-by-proposition correspond
 ## Explicitly outstanding source theorems
 - **Theorem 8.14 (continuous Hilbert-space branch weights)** is not yet fully formalized. FiniteBranchWeight.lean covers the real two-component quadratic-form and Pythagorean identities, but not the theorem's arbitrary complex Hilbert-space assumptions, unitary-invariance-to-radial reduction, continuous additive functional equation, or general projective-measurement probability conclusion.
 - **Theorem 13.4 (natural same-type return)** is not yet formalized. SpatialClosure.lean proves only the Hodge-degree criterion of Theorem 13.7. The coordinate cross-product results do not prove the source theorem's classification of all SO(V)-equivariant linear maps Λ² V* → V* in every dimension. The source theorem's dimension-three conclusion is conditional on its oriented Euclidean structure and equivariance assumptions.
+
+
+### Additional finite branch-weight result
+`CRPCRD.FiniteThreeDimensionalBranchWeight` extends the orthogonal-additivity calculation to three real coordinates: nonnegativity, degree-two homogeneity, additivity for orthogonal inputs, and positive definiteness of the squared coordinate norm. This remains a finite real-coordinate result, not the general complex-Hilbert-space uniqueness theorem 8.14.
