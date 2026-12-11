@@ -71,4 +71,42 @@ theorem finitePairNormSq_nonneg (x : RealPair) :
   simp [pairNormSq]
   positivity
 
+
+/-- Homogeneity of the finite squared branch weight:
+rescaling a pair by r rescales its weight by r squared. -/
+theorem finitePairNormSq_smul (r : ℝ) (x : RealPair) :
+    pairNormSq (r * x.1, r * x.2) =
+      r ^ 2 * pairNormSq x := by
+  simp [pairNormSq]
+  ring
+
+/-- Parallelogram identity for the finite pair-plane branch weight. -/
+theorem finitePairNormSq_parallelogram
+    (x y : RealPair) :
+    pairNormSq (x.1 + y.1, x.2 + y.2) +
+      pairNormSq (x.1 - y.1, x.2 - y.2) =
+      2 * pairNormSq x + 2 * pairNormSq y := by
+  simp [pairNormSq]
+  ring
+
+/-- The squared pair norm vanishes exactly at the zero pair. -/
+theorem finitePairNormSq_eq_zero_iff (x : RealPair) :
+    pairNormSq x = 0 ↔ x = (0, 0) := by
+  constructor
+  · intro h
+    have h₁ : x.1 ^ 2 = 0 := by
+      have hsum : x.1 ^ 2 + x.2 ^ 2 = 0 := by
+        simpa [pairNormSq] using h
+      nlinarith [sq_nonneg x.1, sq_nonneg x.2]
+    have h₂ : x.2 ^ 2 = 0 := by
+      have hsum : x.1 ^ 2 + x.2 ^ 2 = 0 := by
+        simpa [pairNormSq] using h
+      nlinarith [sq_nonneg x.1, sq_nonneg x.2]
+    apply Prod.ext
+    · nlinarith
+    · nlinarith
+  · rintro rfl
+    simp [pairNormSq]
+
+
 end CRPCRD
