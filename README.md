@@ -206,3 +206,8 @@ The four-dimensional stabilizer development now includes an explicit six-coordin
 ### Coordinate-rotation commutant in three dimensions
 
 `CRPCRD/FiniteRotationCommutant.lean` proves that a real-linear endomorphism of the three-dimensional coordinate representation commuting with all three coordinate half-turns and the cyclic coordinate rotation is a scalar multiple of the identity. The half-turn conditions force the matrix to be diagonal, and the cyclic condition equates its three diagonal coefficients. This is a finite-generator commutant theorem and provides a concrete algebraic step toward the n = 3 uniqueness part of Theorem 13.4; it does not yet establish equivariance under every element of SO(3), nor does it itself identify the bivector representation with the vector representation.
+
+
+### Three-dimensional bivector-to-vector intertwiner classification
+
+`CRPCRD/FiniteThreeDimensionalBivectorClassification.lean` defines the three-coordinate bivector model and its Hodge identification with the vector representation. It transports the coordinate half-turn and cyclic-rotation actions to the bivector side and proves that any real-linear map intertwining these four generators is a scalar multiple of the Hodge identification. The proof reduces the intertwiner to an endomorphism commuting with the generators, then applies the scalar-commutant theorem. This is a finite-generator coordinate classification; full SO(3)-equivariance and the general oriented-Euclidean-space statement of Theorem 13.4 remain to be established.
