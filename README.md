@@ -110,3 +110,10 @@ See [SOURCE_AUDIT.md](SOURCE_AUDIT.md) for proposition-by-proposition correspond
 `CRPCRD.Finite3DRotationCovariance` proves that the coordinate cycle (x,y,z) ↦ (y,z,x) preserves the inner product and squared norm and commutes with the coordinate cross product. This checks covariance under one explicit orientation-preserving rotation only; it is not the full SO(3)-equivariance theorem 13.4.
 
 `CRPCRD.AbstractRadialBranchWeight` proves a general normed-real-space factorization: if a weight is already invariant under equal norms, it factors through the norm using any chosen unit reference vector, and the resulting radial profile is independent of that choice. This isolates one step of Theorem 8.14; it does not derive equal-norm invariance from unitary invariance or prove the continuous additive functional equation.
+
+
+### Further finite symmetry, spinor-readout, and kernel-support results
+
+- `CRPCRD.FiniteSO3HalfTurns` formalizes the three coordinate-axis half-turns. Each is involutive, preserves the coordinate inner product and squared norm, and commutes with the oriented cross product. Their compositions give the three nonidentity elements of the coordinate Klein-four subgroup of SO(3). This is a finite subgroup check, not full SO(3) equivariance or the classification in Theorem 13.4.
+- `CRPCRD.TwoTurnReturn` additionally states that the retained-reference intensities after 2π and 4π differ if and only if the real reference-state pairing is nonzero. The result is the finite spinor/readout consequence in Sections 3.2–3.4; it does not construct the global SU(2) double cover or a spin bundle.
+- `CRPCRD.FiniteWeightedKernelZeros` proves that a zero sampling weight produces a zero row and column in the finite weighted kernel, and that an entry vanishes if either endpoint has zero weight. This sharpens the finite matrix statement of Proposition 4.3 but does not formalize weak convergence or the continuous double-integral limit.
