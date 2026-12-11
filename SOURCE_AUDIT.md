@@ -1281,3 +1281,8 @@ The finite reference-routed kernel now also includes a gauge-invariance theorem 
 ### Exact finite spectral-tail energy identity
 
 `FiniteSpectralSectors.lean` now defines a finite diagonal mode energy, the energy retained by an arbitrary decidable mode selection, and its discarded tail. It proves that total energy splits exactly into retained plus discarded contributions, that the truncation error equals the discarded tail, and that the tail is nonnegative whenever all mode eigenvalues are nonnegative. This is the finite algebraic analogue of the exact omitted-tail identity in Theorem 9.4; it does not construct spherical harmonics or the continuum Funk–Hecke operator. Lean build verification is pending.
+
+
+### Abstract (dimension-independent) quadratic branch-weight theorem
+
+`CRPCRD/AbstractBranchWeightQuadratic.lean` now formalizes the full functional-analytic conclusion of Theorem 8.14 without a finite-dimensional assumption. Its explicit geometric inputs are (i) transitivity of the complex-linear isometry group on equal-norm spheres and (ii) a unit vector orthogonal to the chosen unit reference vector. From these, unitary invariance, orthogonal additivity, normalization, and nonnegativity imply `w(x)=‖x‖²` for every state. The finite-dimensional modules construct both geometric inputs when the complex dimension is at least two. The abstract theorem itself is conditional on those inputs and does not claim a general infinite-dimensional extension construction. Lean build verification is pending.
