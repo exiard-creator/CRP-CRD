@@ -327,4 +327,36 @@ theorem squaredRadiusBranchProfile_eq_at_limit_of_rational_sequence_of_continuou
     f hadd hone x q hq_rational hq_limit
     (squaredRadiusBranchProfile_continuousAt f hf x)
 
+
+/-- Local continuity of f at sqrt x is sufficient for continuity of
+the squared-radius profile at x. -/
+theorem squaredRadiusBranchProfile_continuousAt_of_continuousAt
+    (f : ℝ → ℝ) (x : ℝ)
+    (hf : ContinuousAt f (Real.sqrt x)) :
+    ContinuousAt (squaredRadiusBranchProfile f) x := by
+  change ContinuousAt (fun y : ℝ => f (Real.sqrt y)) x
+  exact hf.comp Real.continuous_sqrt.continuousAt
+
+/--
+Local version of the rational-sequence uniqueness result. It requires
+continuity only at the square root of the target radius, rather than
+global continuity of f.
+-/
+theorem squaredRadiusBranchProfile_eq_at_limit_of_rational_sequence_of_continuousAt
+    (f : ℝ → ℝ)
+    (hadd : ∀ x y : ℝ, 0 ≤ x → 0 ≤ y →
+      squaredRadiusBranchProfile f (x + y) =
+        squaredRadiusBranchProfile f x +
+          squaredRadiusBranchProfile f y)
+    (hone : squaredRadiusBranchProfile f 1 = 1)
+    (x : ℝ) (q : ℕ → ℝ)
+    (hq_rational : ∀ n, ∃ m k : ℕ, 0 < k ∧
+      q n = (m : ℝ) / (k : ℝ))
+    (hq_limit : Tendsto q atTop (𝓝 x))
+    (hf : ContinuousAt f (Real.sqrt x)) :
+    squaredRadiusBranchProfile f x = x := by
+  exact squaredRadiusBranchProfile_eq_at_limit_of_rational_sequence
+    f hadd hone x q hq_rational hq_limit
+    (squaredRadiusBranchProfile_continuousAt_of_continuousAt f x hf)
+
 end CRPCRD
