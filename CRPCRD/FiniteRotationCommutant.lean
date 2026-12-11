@@ -128,23 +128,21 @@ theorem coordinate_rotation_commutant_is_scalar
   have hx : T basisX3 = c • basisX3 := by
     ext i
     fin_cases i
-    · rfl
-    · exact hdiag.1
-    · exact hdiag.2.1
+    · simp [c, basisX3]
+    · simpa [basisX3] using hdiag.1
+    · simpa [basisX3] using hdiag.2.1
   have hy : T basisY3 = c • basisY3 := by
     ext i
     fin_cases i
-    · exact hdiag.2.2.1.symm.trans (by rw [hcoeff.1])
-    · simp [c]
-      exact hcoeff.1.symm
-    · exact hdiag.2.2.2.1
+    · simpa [basisY3] using hdiag.2.2.1
+    · simpa [c, basisY3] using hcoeff.1.symm
+    · simpa [basisY3] using hdiag.2.2.2.1
   have hz : T basisZ3 = c • basisZ3 := by
     ext i
     fin_cases i
-    · exact hdiag.2.2.2.2.1
-    · exact hdiag.2.2.2.2.2
-    · simp [c]
-      exact (hcoeff.1.trans hcoeff.2.symm).symm
+    · simpa [basisZ3] using hdiag.2.2.2.2.1
+    · simpa [basisZ3] using hdiag.2.2.2.2.2
+    · simpa [c, basisZ3] using (hcoeff.1.trans hcoeff.2.symm).symm
   refine ⟨c, ?_⟩
   intro v
   have hv : v = v 0 • basisX3 + v 1 • basisY3 + v 2 • basisZ3 := by
