@@ -115,7 +115,7 @@ theorem finiteConnectionDampingPower_le_one
       rw [pow_succ]
       calc
         r ^ n * r ≤ 1 * 1 := by
-          exact mul_le_mul ih hr1 (pow_nonneg hr0 n) (by norm_num)
+          exact mul_le_mul ih hr1 hr0 (by norm_num)
         _ = 1 := by norm_num
 
 /-- One discrete damped connection update with state readout j. -/
