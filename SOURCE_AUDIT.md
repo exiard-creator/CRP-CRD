@@ -221,9 +221,14 @@ from Sections 8, 10, and 16 of the first paper:
   normalization of finite diagonal POVM outcomes. The general
   representation of arbitrary affine positive readouts by
   non-diagonal Hermitian effects remains unformalized.
-- Theorem 8.19 and Proposition 8.20: enlarged-system dilation of
-  generalized measurements and the distinction between outcome
-  probabilities and conditional post-measurement states.
+- Theorem 8.19: FiniteDiagonalPOVM.lean constructs the
+  square-root Naimark lift for a finite two-level diagonal POVM,
+  proves norm preservation, and identifies each pointer-sector
+  weight with the corresponding effect probability. General
+  non-diagonal Naimark dilation remains unformalized.
+- Proposition 8.20: the distinction between outcome probabilities
+  and conditional post-measurement states, including the general
+  instrument formalism, remains unformalized.
 - Proposition 8.21: apparatus-overlap suppression of local
   interference while preserving the total correlation state.
 - Theorem 8.22 and Proposition 8.23: pointer-sector characterization
@@ -799,7 +804,7 @@ in progress:
 
 - Discrete pullback of edge connections, compatibility with exact gauge changes, triangle-curvature and path-integral pullback, closed-loop additive holonomy invariance, and functoriality under composition.
 - Finite Hermitian-coupling quantum edge-current antisymmetry and total-divergence cancellation.
-- Two-level diagonal effects with probability bounds, uniqueness within the diagonal class, and finite diagonal POVM normalization.
+- Two-level diagonal effects with probability bounds, uniqueness within the diagonal class, finite diagonal POVM normalization, and a norm-preserving square-root Naimark lift with matching pointer-sector weights.
 
 No full `lake build` has been run on the current repository
 state after the additions listed above. The preceding static scan of
