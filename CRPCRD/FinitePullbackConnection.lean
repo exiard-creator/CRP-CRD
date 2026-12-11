@@ -58,6 +58,73 @@ theorem discretePullbackConnection_gauge
   simp [discretePullbackConnection, discreteGaugeTransform,
     discretePullbackScalar, discreteGaugeDifferential]
 
+/-- Endpoint of a finite path of successive vertices. -/
+def discretePathEndpoint {V : Type*} (start : V) : List V → V
+  | [] => start
+  | next :: rest => discretePathEndpoint next rest
+
+/-- Additive transport (line integral) along a finite vertex path. -/
+def discretePathIntegral
+    {V : Type*} (A : DiscreteConnection V) (start : V) : List V → ℝ
+  | [] => 0
+  | next :: rest =>
+      A start next + discretePathIntegral A next rest
+
+/-- A path endpoint commutes with mapping every vertex by q. -/
+theorem discretePathEndpoint_map
+    {M Q : Type*} (q : M → Q) (start : M) (vertices : List M) :
+    discretePathEndpoint (q start) (vertices.map q) =
+      q (discretePathEndpoint start vertices) := by
+  induction vertices generalizing start with
+  | nil => rfl
+  | cons next rest ih =>
+      simp [discretePathEndpoint, ih]
+
+/-- Additive transport of a pulled-back connection equals transport
+along the corresponding mapped path in the original vertex set. -/
+theorem discretePathIntegral_pullback
+    {M Q : Type*} (q : M → Q)
+    (A : DiscreteConnection Q) (start : M) (vertices : List M) :
+    discretePathIntegral (discretePullbackConnection q A) start vertices =
+      discretePathIntegral A (q start) (vertices.map q) := by
+  induction vertices generalizing start with
+  | nil => rfl
+  | cons next rest ih =>
+      simp [discretePathIntegral, discretePullbackConnection, ih]
+
+/-- Under an exact discrete gauge change, path transport changes by
+the endpoint-minus-startpoint gauge value. -/
+theorem discretePathIntegral_gauge_transform
+    {V : Type*} (A : DiscreteConnection V)
+    (χ : DiscreteGaugeParameter V) (start : V) (vertices : List V) :
+    discretePathIntegral (discreteGaugeTransform A χ) start vertices =
+      discretePathIntegral A start vertices +
+        χ (discretePathEndpoint start vertices) - χ start := by
+  induction vertices generalizing start with
+  | nil =>
+      simp [discretePathIntegral, discretePathEndpoint]
+  | cons next rest ih =>
+      simp [discretePathIntegral, discreteGaugeTransform,
+        discreteGaugeDifferential, discretePathEndpoint, ih]
+      ring
+
+/-- Additive holonomy around a closed discrete path is gauge invariant. -/
+theorem discretePathIntegral_closed_gauge_invariant
+    {V : Type*} (A : DiscreteConnection V)
+    (χ : DiscreteGaugeParameter V) (start : V) (vertices : List V)
+    (hclosed : discretePathEndpoint start vertices = start) :
+    discretePathIntegral (discreteGaugeTransform A χ) start vertices =
+      discretePathIntegral A start vertices := by
+  rw [discretePathIntegral_gauge_transform, hclosed]
+  ring
+
+/-- The mapped image of a closed path remains closed under pullback. -/
+theorem discretePathEndpoint_map_closed
+    {M Q : Type*} (q : M → Q) (start : M) (vertices : List M)
+    (hclosed : discretePathEndpoint start vertices = start) :
+    discretePathEndpoint (q start) (vertices.map q) = q start := by
+  rw [discretePathEndpoint_map, hclosed]
+
 /-- The discrete triangle curvature (the coboundary of an edge cochain). -/
 def discreteTriangleCurvature
     {V : Type*} (A : DiscreteConnection V) (i j k : V) : ℝ :=
