@@ -377,8 +377,12 @@ from the first paper:
   conservation identity. The continuum covariant Schrödinger
   equation, differential current, and local PDE derivation remain
   unformalized.
-- Theorem 22.7: the transverse density–phase shear contribution to
-  current curl.
+- Theorem 22.7: FiniteTransverseShear.lean proves the
+  three-coordinate cross-product form of the transverse shear,
+  orthogonality to both density gradient and phase velocity, and
+  equality of the density-gradient/velocity and logarithmic-
+  density/current formulas. The manifold Hodge identities and the
+  full current-curl/vorticity decomposition remain unformalized.
 - Propositions 22.9–22.11: nonzero-amplitude tangency and
   degeneracy conditions, preserved one-coordinate classes, and
   transverse-potential creation from a vanishing Hodge relation.
@@ -846,6 +850,7 @@ in progress:
 - Finite multi-fragment record-overlap product, orthogonal-record suppression of off-diagonal coherence, and normalized branch populations.
 - Finite amplitude–phase momentum-variance decomposition into phase-gradient variance and nonnegative Fisher information.
 - Finite-dimensional canonical-commutator trace obstruction for nonzero ℏ.
+- Three-coordinate transverse density–phase shear formula, factorization through logarithmic density gradient and current, and orthogonality to both factors.
 - Idempotent pointer-projector commutant equivalence with invariance of range and kernel.
 - The noncommutative CHSH square identity for binary involutions with cross-party commutation.
 
@@ -858,9 +863,9 @@ FiniteHermitianCurrent.lean, FiniteDiagonalPOVM.lean,
 FiniteCHSHOperator.lean, FiniteDecoherence.lean,
 FiniteRepeatableRecords.lean, FinitePointerCommutant.lean,
 FiniteBroadcastRecords.lean, FiniteFisherInformation.lean,
-and FiniteCCRObstruction.lean, together with the latest
-TwoTurnReturn.lean additions, were checked separately and contain
-none. These source scans are not a substitute for compilation. Warnings previously reported
+FiniteCCRObstruction.lean and FiniteTransverseShear.lean,
+together with the latest TwoTurnReturn.lean additions, were checked
+separately and contain none. These source scans are not a substitute for compilation. Warnings previously reported
 in AbstractIndependence.lean concerned unreachable tactics and
 redundant `ring` calls; they did not prevent the earlier full build
 from succeeding. No claim is made that the full source papers, their
