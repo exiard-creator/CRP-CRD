@@ -50,3 +50,5 @@ import CRPCRD.FiniteDirichlet
 import CRPCRD.FiniteSpectralSectors
 import CRPCRD.PhaseContrast
 import CRPCRD.TypedGlobalUpdate
+
+import CRPCRD.FiniteThreeDimensionalBranchWeight
