@@ -234,9 +234,9 @@ from Sections 8, 10, and 16 of the first paper:
   probability bounds, uniqueness within the diagonal class, and
   normalization of finite diagonal POVM outcomes. It additionally
   proves coarse-grained event linearity and additivity for disjoint
-  outcome classes. The general representation of arbitrary affine
-  positive readouts by non-diagonal Hermitian effects remains
-  unformalized.
+  outcome classes, and complement-event normalization. The general
+  representation of arbitrary affine positive readouts by
+  non-diagonal Hermitian effects remains unformalized.
 - Theorem 8.19: FiniteDiagonalPOVM.lean constructs the
   square-root Naimark lift for a finite two-level diagonal POVM,
   proves norm preservation, and identifies each pointer-sector
@@ -266,12 +266,17 @@ from Sections 8, 10, and 16 of the first paper:
   proves that distinguishable records force unchanged system states
   to be orthogonal. The general Hilbert-space unitary interaction
   theorem remains unformalized.
-- Proposition 8.29: FiniteBroadcastRecords.lean formalizes the
+- Propositions 8.28–8.29: FiniteBroadcastRecords.lean formalizes the
   finite-fragment overlap product and proves that one discarded
   fragment with orthogonal records removes all off-diagonal branch
-  coherence. Theorem 8.28's general spectrum-broadcast measurement
-  protocol, independent observer readouts, and nondisturbing
-  consensus remain unformalized.
+  coherence. It also gives a finite shared-branch-label pointer model:
+  each fragment's diagonal projectors are idempotent, distinct
+  outcomes are orthogonal, projectors commute across fragments, the
+  family is complete, and nonselective readout preserves every
+  diagonal branch population. Every observer reads the same branch
+  label in each branch. General spectrum-broadcast density operators,
+  arbitrary fragment Hilbert spaces, and the full measurement protocol
+  remain unformalized.
 - Corollary 10.2: FiniteCCRObstruction.lean proves the
   finite-dimensional trace obstruction: no finite complex matrix
   pair can satisfy [X,P] = iℏI for nonzero ℏ. The paper's continuum
@@ -902,7 +907,8 @@ in progress:
 - Idempotent pointer-projector commutant equivalence with invariance of range and kernel.
 - The noncommutative CHSH square identity for binary involutions with cross-party commutation, including the commuting-party zero-correction cases.
 - Finite rotation-invariant quadratic pair-weight classification and orthogonal pair-norm additivity.
-- Coarse-grained finite diagonal POVM event linearity and additivity over disjoint outcome classes.
+- Coarse-grained finite diagonal POVM event linearity, disjoint-event additivity, and complement normalization.
+- Finite spectrum-broadcast pointer projectors: idempotence, orthogonality, cross-fragment commutation, completeness, nonselective preservation of diagonal branch populations, and shared-label agreement.
 
 The current root import graph contains 50 project modules.
 No full `lake build` has been run on the current repository state
