@@ -1123,3 +1123,20 @@ density assumption. The Hilbert-space derivation of radiality from
 unitary invariance and the general projection-measurement conclusion
 of Theorem 8.14 remain unformalized. This addition has not yet been
 locally Lean-build verified.
+
+
+### Status correction — Theorem 8.14 scalar uniqueness
+
+The scalar functional-equation component is no longer wholly open.
+The module derives the squared-radius additive equation, its
+nonnegative monotonicity, normalized values on nonnegative rational
+fractions, and the identity conclusion on all nonnegative reals under
+an explicit rational-density hypothesis. The packaged theorem
+`radialBranchProfile_eq_sq_of_rational_density` then gives
+`f(r)=r^2` for nonnegative radii under the source Pythagorean
+profile equation, normalization, nonnegativity, and that density
+hypothesis. Still open are (i) deriving equal-norm invariance/radiality
+from unitary invariance for arbitrary complex Hilbert spaces,
+(ii) proving the rational-density property internally rather than
+assuming it, and (iii) the general projection-measurement conclusion.
+No new Lean build has been run for these additions.
