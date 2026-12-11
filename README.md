@@ -122,7 +122,7 @@ See [SOURCE_AUDIT.md](SOURCE_AUDIT.md) for proposition-by-proposition correspond
 
 ### Abstract branch-weight functional equation
 
-`CRPCRD.AbstractBranchWeightEquation` formalizes the substitution used in the proof of Theorem 8.14: from the Pythagorean profile equation for `f`, the squared-radius profile `g(x) = f(sqrt x)` is additive for nonnegative `x,y`. Unit-radius normalization and nonnegativity also transfer to this profile. The subsequent theorem that a continuous additive profile is linear, and the derivation of radiality from unitary invariance, remain open.
+`CRPCRD.AbstractBranchWeightEquation` formalizes the substitution used in the proof of Theorem 8.14: from the Pythagorean profile equation for `f`, the squared-radius profile `g(x) = f(sqrt x)` is additive for nonnegative `x,y`. Unit-radius normalization and nonnegativity also transfer to this profile. The profile is also proved monotone from nonnegativity and additivity, and agrees with the identity on all nonnegative integer inputs under unit normalization. The continuity-based extension from these order/rational constraints to every nonnegative real input, and the derivation of radiality from unitary invariance, remain open.
 
 
 ### Latest formalization additions
