@@ -237,3 +237,6 @@ CRPCRD.FiniteDimensionalIsometryExtension では、Mathlib の LinearIsometry.ex
 ### 有限次元の二乗ノルム型分岐重み定理
 
 `CRPCRD/FiniteDimensionalBranchWeightQuadratic.lean` を追加し、構成済みのユニタリ推移性、動径因数分解、二乗半径の加法方程式を結合した。単位基準ベクトル e と、それに直交する単位ベクトル f が与えられ、ユニタリ不変性、直交ペアでの加法性、単位正規化、非負性が成立するなら、動径プロファイルのピタゴラス型関数方程式を導き、すべての x について w(x)=‖x‖² を結論する。残る仮定は、複素次元2以上から e に直交する単位ベクトル f の存在を導く幾何学的部分である。この部分を明示した有限次元の分岐重み定理であり、Leanビルドによる検証は未実施。
+
+
+直交する単位方向の存在仮定も解消した。`CRPCRD/FiniteDimensionalOrthogonalUnit.lean` では、有限次元の直交補空間の次元公式を使い、複素次元が2以上なら任意の単位ベクトルに直交する単位ベクトルを構成する。これにより `finiteDimensional_unitaryInvariant_branchWeight_eq_normSq_of_dim_ge_two` は、ユニタリ不変性、直交加法性、単位正規化、非負性から、補助的な直交ベクトルを入力として要求せずに有限次元版定理8.14の結論を導く。無限次元の場合とLeanビルドによる検証は引き続き未完了。
