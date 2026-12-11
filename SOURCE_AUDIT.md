@@ -1093,3 +1093,21 @@ unformalized. These additions have not yet been locally Lean-build
 verified.
 
 A local variant is also included: continuity of f only at sqrt(x) suffices for continuity of the squared-radius profile at x and for the rational-sequence limit conclusion. This still assumes the convergent rational sequence as input; it does not construct that sequence.
+
+
+### Theorem 8.14 — order-density uniqueness route
+
+A further theorem,
+`squaredRadiusBranchProfile_eq_id_of_rational_density`, combines
+the established monotonicity and rational-value results. Under an
+explicit density hypothesis stating that every interval between two
+distinct nonnegative reals contains a fraction with natural numerator
+and positive natural denominator, it proves that the normalized
+nonnegative additive profile equals the identity at every
+nonnegative real input. This avoids choosing a rational sequence and
+does not require continuity once that density property is supplied.
+The density property is still a hypothesis rather than a construction
+proved in this module. The general Hilbert-space radiality argument
+and the remaining measurement-theoretic conclusion of Theorem 8.14
+remain unformalized. This addition has not yet been locally Lean-build
+verified.
