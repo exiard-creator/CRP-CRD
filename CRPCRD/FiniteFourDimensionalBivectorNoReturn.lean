@@ -39,7 +39,7 @@ def wedge4 (u v : Vec4) : Bivector4 :=
 /-- The coordinate exterior product is alternating. -/
 theorem wedge4_self (u : Vec4) : wedge4 u u = 0 := by
   ext i
-  fin_cases i <;> simp [wedge4]
+  fin_cases i <;> simp [wedge4] <;> ring
 
 theorem wedge4_swap (u v : Vec4) : wedge4 u v = -wedge4 v u := by
   ext i
