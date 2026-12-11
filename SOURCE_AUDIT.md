@@ -1180,3 +1180,6 @@ The coordinate half-turn module now also formalizes the conjugation action of th
 ### Four-dimensional stabilizer fixed-vector obstruction
 
 `CRPCRD/FiniteFourDimensionalStabilizer.lean` formalizes a coordinate n = 4 fragment of the stabilizer argument in Theorem 13.4. The oriented area coordinate of the 12-plane is invariant under quarter-turns in the 12-plane and its complementary 34-plane. A vector fixed by both rotations has all four coordinates zero; consequently any output invariant under both stabilizer actions vanishes. The module does not yet define the full exterior-square representation or prove that an arbitrary equivariant linear map must satisfy these invariance hypotheses. It is therefore a stabilizer lemma, not the complete n ≥ 4 theorem. No repository-wide Lean build has verified this addition.
+
+
+The four-dimensional stabilizer module has been extended to verify that both quarter-turns are Euclidean isometries, preserve squared norm, and commute. This makes the two independent plane rotations explicit as a commuting pair of proper coordinate isometries, in addition to their preservation of the 12-plane area coordinate and their trivial common fixed-vector space. The full equivariant-map argument remains open.
