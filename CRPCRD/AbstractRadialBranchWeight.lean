@@ -54,4 +54,44 @@ theorem radialBranchProfile_independent
   rw [norm_smul, norm_smul, he, hf]
   simp [Real.norm_eq_abs]
 
+
+/--
+If the unitary group acts transitively on each norm sphere, invariance
+under every complex-linear isometric equivalence implies invariance
+under equality of norms.  This isolates the precise group-action
+lemma needed to derive radiality in Theorem 8.14.
+The transitivity premise is explicit here; this theorem does not yet
+construct the required unitary equivalence for arbitrary Hilbert
+spaces.
+-/
+theorem unitaryInvariant_implies_equalNormInvariant
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    (w : E → ℝ)
+    (hunitary : ∀ U : E ≃ₗᵢ[ℂ] E, ∀ x : E, w (U x) = w x)
+    (htransitive : ∀ x y : E, ‖x‖ = ‖y‖ →
+      ∃ U : E ≃ₗᵢ[ℂ] E, U x = y) :
+    ∀ x y : E, ‖x‖ = ‖y‖ → w x = w y := by
+  intro x y hnorm
+  obtain ⟨U, hU⟩ := htransitive x y hnorm
+  calc
+    w x = w (U x) := (hunitary U x).symm
+    _ = w y := by rw [hU]
+
+/--
+Combines the unitary-to-radiality group-action bridge with the
+existing radial factorization theorem.  The only additional premise
+beyond unitary invariance is transitivity of the unitary action on
+equal-norm vectors.
+-/
+theorem unitaryInvariant_radial_factorization
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    (w : E → ℝ) (e : E) (he : ‖e‖ = 1)
+    (hunitary : ∀ U : E ≃ₗᵢ[ℂ] E, ∀ x : E, w (U x) = w x)
+    (htransitive : ∀ x y : E, ‖x‖ = ‖y‖ →
+      ∃ U : E ≃ₗᵢ[ℂ] E, U x = y)
+    (x : E) :
+    w x = radialBranchProfile w e ‖x‖₊ := by
+  exact radialBranchWeight_factorization w e he
+    (unitaryInvariant_implies_equalNormInvariant w hunitary htransitive) x
+
 end CRPCRD
