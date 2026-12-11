@@ -256,3 +256,6 @@ CRPCRD.FiniteDimensionalIsometryExtension では、Mathlib の LinearIsometry.ex
 
 
 参照経路輸送核を `FiniteComplexPositiveKernel` としても構成し、`finiteWeightedReferenceRoutedKernel_positive` により非負の有限求積重みを適用した後も sesquilinear 正値性が保たれることを追加した。有限モデルでは、コヒーレントな端点輸送と非負の有限サンプリングの両方について正値性を示した。連続測度への極限は未形式化。
+
+
+有限参照経路核に、sesquilinear な検出器読み出しそのもののゲージ不変性も追加した。各端点の経路を単位位相 ρᵢ で変更すると核は `conj(ρᵢ)Kᵢⱼρⱼ` と変換されるが、検出器係数を反変的に `conj(ρᵢ)` 倍すると、有限二次形式としての読み出し全体は不変となる。これは対角母集団値の不変性より強く、測定される関係量における端点ゲージ位相の相殺を示す。連続検出器積分の定理ではなく、有限代数上の結果である。
