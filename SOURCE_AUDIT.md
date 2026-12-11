@@ -221,16 +221,22 @@ general 2√2 bound are not formalized.
 The repository does not yet formalize the following additional results
 from Sections 8, 10, and 16 of the first paper:
 
-- Theorem 8.14: derivation of squared-norm branch weights from
-  continuous unitary invariance and orthogonal additivity. The current
-  finite Gram and pure-kernel results establish positivity identities,
-  not this characterization theorem.
+- Proposition 8.13: FiniteBranchWeight.lean proves the real pair-plane
+  quadratic-form classification using invariance under normalized
+  rotations (the quarter-turn member suffices) and unit normalization.
+  It also proves finite pair-norm orthogonal additivity. Theorem 8.14
+  remains open: continuity and unitary invariance of an arbitrary
+  Hilbert-space branch-weight function, the resulting continuous
+  additive functional equation, and the general squared-norm
+  characterization are not formalized.
 - Theorem 8.17 and Corollary 8.18: FiniteDiagonalPOVM.lean
   formalizes the two-level diagonal-effect specialization, including
   probability bounds, uniqueness within the diagonal class, and
-  normalization of finite diagonal POVM outcomes. The general
-  representation of arbitrary affine positive readouts by
-  non-diagonal Hermitian effects remains unformalized.
+  normalization of finite diagonal POVM outcomes. It additionally
+  proves coarse-grained event linearity and additivity for disjoint
+  outcome classes. The general representation of arbitrary affine
+  positive readouts by non-diagonal Hermitian effects remains
+  unformalized.
 - Theorem 8.19: FiniteDiagonalPOVM.lean constructs the
   square-root Naimark lift for a finite two-level diagonal POVM,
   proves norm preservation, and identifies each pointer-sector
@@ -882,7 +888,8 @@ in progress:
 
 - Discrete pullback of edge connections, compatibility with exact gauge changes, triangle-curvature and path-integral pullback, closed-loop additive holonomy invariance, and functoriality under composition.
 - Finite Hermitian-coupling quantum edge-current antisymmetry and total-divergence cancellation.
-- Two-level diagonal effects with probability bounds, uniqueness within the diagonal class, finite diagonal POVM normalization, and a norm-preserving square-root Naimark lift with matching pointer-sector weights.
+- Finite rotation-invariant quadratic pair-weight classification and Pythagorean additivity for orthogonal pair vectors.
+- Two-level diagonal effects with probability bounds, uniqueness within the diagonal class, finite diagonal POVM normalization, coarse-grained event additivity, and a norm-preserving square-root Naimark lift with matching pointer-sector weights.
 - Two-branch finite apparatus-overlap decoherence, quantitative off-diagonal suppression, orthogonal-record cancellation, and preservation of the total correlated branch norm.
 - Finite repeatable-record overlap identity and orthogonality of unchanged system states for distinguishable records.
 - Finite multi-fragment record-overlap product, orthogonal-record suppression of off-diagonal coherence, and normalized branch populations.
