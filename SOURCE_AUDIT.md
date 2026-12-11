@@ -288,7 +288,9 @@ from Sections 8, 10, and 16 of the first paper:
   outcomes are orthogonal, projectors commute across fragments, the
   family is complete, and nonselective readout preserves every
   diagonal branch population. Every observer reads the same branch
-  label in each branch. General spectrum-broadcast density operators,
+  label in each branch. When all self-record overlaps are normalized
+  to one, the diagonal reduced coherence is exactly the branch
+  amplitude times its conjugate. General spectrum-broadcast density operators,
   arbitrary fragment Hilbert spaces, and the full measurement protocol
   remain unformalized.
 - Corollary 10.2: FiniteCCRObstruction.lean proves the
@@ -554,7 +556,10 @@ open-cover structure, continuity, or the global gluing statement.
 Finite sampling positivity (Proposition 4.3) now has a general
 finite real Gram-kernel specialization in FiniteGramKernel.lean:
 the kernel is symmetric and its quadratic form factors as a sum of
-squares for every finite feature map. FinitePureKernel.lean also
+squares for every finite feature map. The nullspace of that quadratic
+form is characterized exactly by vanishing of every feature-space
+coordinate, and diagonal kernel entries are nonnegative.
+FinitePureKernel.lean also
 covers the finite rank-one specialization. These do not establish
 the paper's full complex-valued or continuum statement.
 
@@ -921,6 +926,8 @@ in progress:
 - Idempotent pointer-projector commutant equivalence with invariance of range and kernel.
 - The noncommutative CHSH square identity for binary involutions with cross-party commutation, including the commuting-party zero-correction cases.
 - Finite rotation-invariant quadratic pair-weight classification and orthogonal pair-norm additivity.
+- Finite Gram-kernel nullspace characterization by vanishing feature coordinates and nonnegative diagonal entries.
+- Normalized-record diagonal coherence identity in the finite redundant-fragment model.
 - Coarse-grained finite diagonal POVM event linearity, disjoint-event additivity, complement normalization, conditional post-measurement state positivity/trace normalization and selective-population reconstruction, and probability-weighted nonselective reconstruction of both input populations when all outcome probabilities are strictly positive.
 - Finite branch-weight homogeneity, parallelogram identity, polarization, inner-product symmetry and bilinearity in both arguments, and squared Cauchy–Schwarz.
 - Finite spectrum-broadcast pointer projectors: idempotence, orthogonality, cross-fragment commutation, completeness, nonselective preservation of diagonal branch populations, and shared-label agreement.
