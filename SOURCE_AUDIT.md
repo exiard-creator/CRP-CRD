@@ -407,12 +407,18 @@ from the first paper:
   λ/(ℏe) from transverse Gaussian-density and potential gradients.
   The Schrödinger/Madelung PDE derivation and time-evolution formula
   remain unformalized.
-- Theorem 22.13 and Propositions 22.14–22.16: regular nodal-line
-  direction, normal motion, winding conservation while the observation
-  loop stays nonzero, and the singularity/transversality condition for
-  local creation or annihilation. FiniteWinding.lean proves only a
-  finite phase-lift endpoint identity, not the continuous integer
-  degree and homotopy-invariance theorem.
+- Theorem 22.13: CrossProduct.lean and
+  NondegenerateGeneration.lean cover the pointwise coordinate fact
+  that independent gradients generate a nonzero vector orthogonal to
+  both. The regular-level-set theorem, smooth embedded nodal-line
+  structure, tangent-kernel identification, and metric Hodge-dual
+  statement remain unformalized.
+- Proposition 22.14: the normal nodal-line velocity formula remains
+  unformalized.
+- Propositions 22.15–22.16: FiniteWinding.lean proves a finite
+  phase-lift endpoint identity only; continuous integer degree,
+  homotopy-invariance of winding, and local creation/annihilation
+  transversality remain unformalized.
 - Theorem 22.21 and Propositions 22.22–22.23: the covariant-gradient
   Hodge bridge, its reinsertion into the connection update, induced
   curvature source, and conditional holonomy signature.
