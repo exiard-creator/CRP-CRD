@@ -396,9 +396,17 @@ from the first paper:
   transfers this degeneracy criterion to C when its prefactor is
   nonzero. The manifold Hodge identities, phase-defect condition,
   and full current-curl/vorticity decomposition remain unformalized.
-- Propositions 22.9–22.11: nonzero-amplitude tangency and
-  degeneracy conditions, preserved one-coordinate classes, and
-  transverse-potential creation from a vanishing Hodge relation.
+- Proposition 22.9: the time-differentiated two-form identity
+  and its tangency criterion remain unformalized.
+- Proposition 22.10: the pointwise one-coordinate alignment case is
+  covered by the finite parallel-input zero-shear theorem, but the
+  spacetime ansatz and its preservation by an evolution remain
+  unformalized.
+- Proposition 22.11: FiniteShearCreationExample.lean verifies the
+  pointwise coordinate calculation yielding the nonzero component
+  λ/(ℏe) from transverse Gaussian-density and potential gradients.
+  The Schrödinger/Madelung PDE derivation and time-evolution formula
+  remain unformalized.
 - Theorem 22.13 and Propositions 22.14–22.16: regular nodal-line
   direction, normal motion, winding conservation while the observation
   loop stays nonzero, and the singularity/transversality condition for
@@ -868,7 +876,7 @@ in progress:
 - Idempotent pointer-projector commutant equivalence with invariance of range and kernel.
 - The noncommutative CHSH square identity for binary involutions with cross-party commutation.
 
-The current root import graph contains 46 project modules.
+The current root import graph contains 47 project modules.
 No full `lake build` has been run on the current repository state
 after the recent additions. A repository-wide source search at this
 revision returned no matches for `sorry`, `admit`, or `axiom`.
