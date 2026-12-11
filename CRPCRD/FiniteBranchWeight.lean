@@ -169,4 +169,34 @@ theorem finitePairInner_smul_right (r : ℝ) (x y : RealPair) :
   simp [finitePairInner]
   ring
 
+
+
+/--
+Lagrange's identity on the real pair plane: the Cauchy–Schwarz
+remainder is exactly the square of the two-dimensional determinant.
+-/
+theorem finitePairInner_lagrange_identity (x y : RealPair) :
+    pairNormSq x * pairNormSq y - (finitePairInner x y) ^ 2 =
+      (x.1 * y.2 - x.2 * y.1) ^ 2 := by
+  simp [finitePairInner, pairNormSq]
+  ring
+
+/--
+Equality in the squared Cauchy–Schwarz inequality for two real pairs
+holds exactly when their coordinate determinant vanishes.
+-/
+theorem finitePairInner_sq_eq_iff_det_eq_zero (x y : RealPair) :
+    (finitePairInner x y) ^ 2 = pairNormSq x * pairNormSq y ↔
+      x.1 * y.2 - x.2 * y.1 = 0 := by
+  constructor
+  · intro h
+    have hid := finitePairInner_lagrange_identity x y
+    have hsq : (x.1 * y.2 - x.2 * y.1) ^ 2 = 0 := by
+      nlinarith
+    nlinarith [sq_nonneg (x.1 * y.2 - x.2 * y.1)]
+  · intro h
+    have hid := finitePairInner_lagrange_identity x y
+    rw [h] at hid
+    nlinarith
+
 end CRPCRD
