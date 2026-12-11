@@ -963,7 +963,7 @@ in progress:
 - Covariance of the coordinate cross product under the cyclic orientation-preserving coordinate permutation, together with preservation of the coordinate inner product and squared norm.
 - Finite spectrum-broadcast pointer projectors: idempotence, orthogonality, cross-fragment commutation, completeness, nonselective preservation of diagonal branch populations, and shared-label agreement.
 
-The current root import graph contains 57 project modules.
+The current root import graph contains 58 project modules.
 No full `lake build` has been run on the current repository state
 after the recent additions. A repository-wide source review found no
 `sorry` or `admit` proof placeholders and no `axiom` declarations in
