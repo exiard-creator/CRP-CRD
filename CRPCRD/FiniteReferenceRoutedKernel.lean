@@ -55,20 +55,19 @@ unitary phase ρᵢ multiplies the two-point kernel by the inverse phase
 at its first endpoint and the phase at its second endpoint. -/
 theorem finiteReferenceRoutedKernel_path_change {N M : ℕ}
     (φ : Fin N → Fin M → ℂ) (τ ρ : Fin N → ℂ)
-    (hρ : ∀ i, Complex.normSq (ρ i) = 1)
     (i j : Fin N) :
     finiteReferenceRoutedKernel φ (fun a => ρ a * τ a) i j =
       Complex.conj (ρ i) *
         finiteReferenceRoutedKernel φ τ i j * ρ j := by
   change
-    (∑ k, Complex.conj (ρ i * (τ i * φ i k)) *
-      (ρ j * (τ j * φ j k))) =
+    (∑ k, Complex.conj ((ρ i * τ i) * φ i k) *
+      ((ρ j * τ j) * φ j k)) =
       Complex.conj (ρ i) *
         (∑ k, Complex.conj (τ i * φ i k) *
           (τ j * φ j k)) * ρ j
   calc
-    (∑ k, Complex.conj (ρ i * (τ i * φ i k)) *
-        (ρ j * (τ j * φ j k))) =
+    (∑ k, Complex.conj ((ρ i * τ i) * φ i k) *
+        ((ρ j * τ j) * φ j k)) =
       ∑ k, (Complex.conj (ρ i) *
         (Complex.conj (τ i * φ i k) * (τ j * φ j k))) * ρ j := by
           apply Finset.sum_congr rfl
@@ -91,7 +90,7 @@ theorem finiteReferenceRoutedKernel_diagonal_path_invariant
     (i : Fin N) :
     finiteReferenceRoutedKernel φ (fun a => ρ a * τ a) i i =
       finiteReferenceRoutedKernel φ τ i i := by
-  rw [finiteReferenceRoutedKernel_path_change φ τ ρ hρ i i]
+  rw [finiteReferenceRoutedKernel_path_change φ τ ρ i i]
   have hunit : Complex.conj (ρ i) * ρ i = 1 := by
     rw [← Complex.normSq_eq_conj_mul_self, hρ]
     norm_num
@@ -141,7 +140,7 @@ theorem finiteReferenceRoutedKernel_readout_gauge_invariant {N M : ℕ}
   intro i hi
   apply Finset.sum_congr rfl
   intro j hj
-  rw [finiteReferenceRoutedKernel_path_change φ τ ρ hρ i j]
+  rw [finiteReferenceRoutedKernel_path_change φ τ ρ i j]
   simp only [Complex.conj_mul, Complex.conj_conj]
   have hiunit : ρ i * Complex.conj (ρ i) = 1 := by
     rw [Complex.mul_conj, hρ i]
