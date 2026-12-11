@@ -1215,3 +1215,8 @@ The three-dimensional bivector classification module now also gives explicit coo
 ### Minimal Hodge-degree restriction and the seven-dimensional boundary
 
 `CRPCRD/FiniteHodgeDegree.lean` formalizes the degree calculation behind Proposition 20.2: in dimension n, the Hodge dual of a two-form has degree n−2. For n ≥ 2, this is a one-form exactly when n = 3; in dimension seven it is a five-form. This establishes the degree mismatch for a Hodge-only same-type return and records why the seven-dimensional vector cross product requires additional algebraic structure outside the minimal primitive class. It does not formalize the exceptional three-form or classify seven-dimensional cross products.
+
+
+### Four-dimensional coordinate-equivariant map vanishes identically
+
+`CRPCRD/FiniteFourDimensionalBivectorNoReturn.lean` strengthens the single-plane stabilizer result. It defines all six coordinate bivector basis elements as explicit wedge products in ℝ⁴ and the six coordinate-plane quarter-turns. For each bivector basis element, the turn in its own plane and the turn in the complementary plane both preserve that wedge; equivariance forces the output to be fixed by two turns covering all four coordinates, hence zero. Since the six wedge basis elements span the six-coordinate bivector model, linearity gives the zero map. This proves the complete n = 4 coordinate-generator nonexistence statement. The all-dimensional n ≥ 4 argument and the passage from arbitrary SO(4) equivariance to these generators remain separate steps.
