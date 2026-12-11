@@ -11,9 +11,13 @@ identification sends the bivector coordinates (b₁₂,b₁₃,b₂₃) to
 intertwines the three coordinate half-turns and the cyclic rotation
 is a scalar multiple of this Hodge identification.
 
-This proves the finite-generator coordinate version of the
-one-dimensionality statement. It is not yet a proof of equivariance
-under every element of SO(3).
+The module first proves the finite-generator coordinate version,
+then strengthens it to the full proper-rotation hypothesis using
+the characterization of proper rotations in FiniteRotationCommutant.
+This is the SO(3)-level classification in the explicit coordinate
+representation; the identification with arbitrary oriented
+three-dimensional Euclidean spaces and their exterior powers remains
+to be formalized.
 -/
 
 namespace CRPCRD.SpatialClosure
