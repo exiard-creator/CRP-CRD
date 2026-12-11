@@ -32,7 +32,7 @@ theorem finiteDimensionalNonnegativeRadialProfile_of_nonneg
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     (w : E → ℝ) (e : E) (r : ℝ) (hr : 0 ≤ r) :
     finiteDimensionalNonnegativeRadialProfile w e r =
-      w ((r : ℂ) • e) := by
+      w (r • e) := by
   simp [finiteDimensionalNonnegativeRadialProfile, max_eq_right hr]
 
 /-- Orthogonal additivity and unitary invariance force the radial
@@ -53,8 +53,8 @@ theorem finiteDimensional_radialProfile_orthogonal_add
         finiteDimensionalNonnegativeRadialProfile w e r +
           finiteDimensionalNonnegativeRadialProfile w e s := by
   intro r s hr hs
-  let u : E := (r : ℂ) • e
-  let v : E := (s : ℂ) • f
+  let u : E := r • e
+  let v : E := s • f
   have huv : ⟪u, v⟫_ℂ = 0 := by
     simp [u, v, hef]
   have hpyth := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero u v huv
@@ -72,8 +72,8 @@ theorem finiteDimensional_radialProfile_orthogonal_add
   have hinv := finiteDimensional_unitaryInvariant_implies_equalNormInvariant
     w hunitary
   have htargetNorm :
-      ‖(Real.sqrt (r ^ 2 + s ^ 2) : ℂ) • e‖ = ‖u + v‖ := by
-    rw [norm_smul, he, Real.norm_eq_abs,
+      ‖Real.sqrt (r ^ 2 + s ^ 2) • e‖ = ‖u + v‖ := by
+    simp [norm_smul, he, Real.norm_eq_abs,
       abs_of_nonneg (Real.sqrt_nonneg _), hnormsum]
   have hradial := hinv (u + v)
     ((Real.sqrt (r ^ 2 + s ^ 2) : ℂ) • e) htargetNorm.symm
