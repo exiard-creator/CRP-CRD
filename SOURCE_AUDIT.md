@@ -246,8 +246,9 @@ from Sections 8, 10, and 16 of the first paper:
 - Proposition 8.20: FiniteDiagonalPOVM.lean now defines the
   normalized conditional post-measurement state for a positive-
   probability outcome of a finite diagonal Lüders instrument. It
-  proves positivity and trace-one normalization, keeping the outcome
-  probability as a separate scalar. General non-diagonal instruments,
+  proves positivity and trace-one normalization, and shows that
+  multiplying the conditional populations by the outcome probability
+  recovers the unnormalized selective populations. General non-diagonal instruments,
   state-update maps, and the full measurement-instrument formalism
   remain unformalized.
 - Proposition 8.21: FiniteDecoherence.lean formalizes the
@@ -912,7 +913,7 @@ in progress:
 - Idempotent pointer-projector commutant equivalence with invariance of range and kernel.
 - The noncommutative CHSH square identity for binary involutions with cross-party commutation, including the commuting-party zero-correction cases.
 - Finite rotation-invariant quadratic pair-weight classification and orthogonal pair-norm additivity.
-- Coarse-grained finite diagonal POVM event linearity, disjoint-event additivity, complement normalization, and conditional post-measurement state positivity/trace normalization.
+- Coarse-grained finite diagonal POVM event linearity, disjoint-event additivity, complement normalization, and conditional post-measurement state positivity/trace normalization and selective-population reconstruction.
 - Finite branch-weight homogeneity, parallelogram identity, and polarization.
 - Finite spectrum-broadcast pointer projectors: idempotence, orthogonality, cross-fragment commutation, completeness, nonselective preservation of diagonal branch populations, and shared-label agreement.
 
