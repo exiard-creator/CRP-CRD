@@ -1079,3 +1079,15 @@ sequence for each nonnegative real has not yet been constructed
 inside Lean, and the source's unitary-invariance-to-radiality step
 remains outside the current formalization. The new theorem has not
 been locally Lean-build verified.
+
+### Theorem 8.14 — continuity transfer
+
+The module now proves that global continuity of the original radial
+profile f implies continuity of g(x) = f(sqrt x), by composition with
+the continuous real square-root map. It packages this with the
+rational-sequence limit theorem, so a supplied convergent sequence of
+nonnegative rationals is enough to conclude g(x) = x at its limit.
+The construction of rational approximants for arbitrary nonnegative
+real x and the preceding Hilbert-space radiality argument remain
+unformalized. These additions have not yet been locally Lean-build
+verified.
