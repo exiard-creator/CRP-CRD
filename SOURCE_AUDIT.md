@@ -226,7 +226,8 @@ from Sections 8, 10, and 16 of the first paper:
   rotations (the quarter-turn member suffices) and unit normalization.
   It also proves finite pair-norm orthogonal additivity, scalar
   homogeneity, the parallelogram identity, and the polarization
-  identity recovering the pair inner product. Theorem 8.14 remains open: continuity and unitary invariance of an arbitrary
+  identity recovering the pair inner product, symmetry of the inner
+  product, and squared Cauchy–Schwarz. Theorem 8.14 remains open: continuity and unitary invariance of an arbitrary
   Hilbert-space branch-weight function, the resulting continuous
   additive functional equation, and the general squared-norm
   characterization are not formalized.
@@ -914,7 +915,7 @@ in progress:
 - The noncommutative CHSH square identity for binary involutions with cross-party commutation, including the commuting-party zero-correction cases.
 - Finite rotation-invariant quadratic pair-weight classification and orthogonal pair-norm additivity.
 - Coarse-grained finite diagonal POVM event linearity, disjoint-event additivity, complement normalization, and conditional post-measurement state positivity/trace normalization and selective-population reconstruction.
-- Finite branch-weight homogeneity, parallelogram identity, and polarization.
+- Finite branch-weight homogeneity, parallelogram identity, polarization, inner-product symmetry, and squared Cauchy–Schwarz.
 - Finite spectrum-broadcast pointer projectors: idempotence, orthogonality, cross-fragment commutation, completeness, nonselective preservation of diagonal branch populations, and shared-label agreement.
 
 The current root import graph contains 50 project modules.
