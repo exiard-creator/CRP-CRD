@@ -159,8 +159,7 @@ def finiteKernelConnectionEvolution
 theorem finiteKernelConnectionEvolution_preserves_positivity
     (θ r λ : ℝ) (readout : FiniteHermitianDensity2 → ℝ)
     (initial : FiniteHermitianDensity2 × ℝ) (n : ℕ) :
-    (finiteKernelConnectionEvolution θ r λ readout initial n).1
-      .IsPositiveSemidefinite := by
+    (finiteKernelConnectionEvolution θ r λ readout initial n).1.IsPositiveSemidefinite := by
   induction n with
   | zero =>
       exact finiteHermitianDensity_isPositiveSemidefinite initial.1
