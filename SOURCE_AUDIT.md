@@ -989,3 +989,8 @@ Source: Section 13, Definition 13.3 and Theorem 13.4 (PDF pp. 34–35).
 The source is stronger than the degree-counting statement in Theorem 13.7. It assumes an oriented Euclidean space V of dimension n ≥ 2 and asks whether a nonzero linear map T : Λ² V* → V* exists that is equivariant under every orientation-preserving isometry. It proves nonexistence for n ≥ 4 using the stabilizer of e₁ ∧ e₂, nonexistence for n = 2 using planar rotations, and in dimension three proves that every such map is λ⋆. Existence in dimension three requires λ ≠ 0.
 
 Current status: SpatialClosure.lean formalizes only the degree identity n - 2 = 1 ↔ n = 3 (Theorem 13.7). CrossProduct.lean and ThirdDirection.lean formalize coordinate identities and nondegenerate third-direction generation in ℝ³; they do not classify all equivariant linear maps Λ² V* → V* for arbitrary n. Thus Theorem 13.4 itself remains unformalized. In particular, the current finite-coordinate results must not be presented as a proof of the all-dimensions equivariant classification.
+
+
+### Finite three-dimensional branch-weight extension
+
+Added `CRPCRD/FiniteThreeDimensionalBranchWeight.lean`. It defines the squared coordinate norm on `ℝ³` as a branch weight and proves nonnegativity, degree-two homogeneity, orthogonal additivity, and vanishing only at zero. This is a finite real-coordinate specialization of the Pythagorean identity used in Theorem 8.14. It does not establish the theorem's uniqueness claim for arbitrary complex Hilbert spaces and does not prove the unitary-invariance/radial-reduction or continuous-additive-functional-equation steps.
