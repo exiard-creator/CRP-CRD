@@ -109,7 +109,7 @@ theorem halfTurnY_cross3_preserves_normSq (u v : Vec3) :
   exact halfTurnY_preserves_normSq (cross3 u v)
 
 theorem halfTurnZ_cross3_preserves_normSq (u v : Vec3) :
-    normSq3 (cross3 (halfTurnZ u) (cross3 (halfTurnZ v))) =
+    normSq3 (cross3 (halfTurnZ u) (halfTurnZ v)) =
       normSq3 (cross3 u v) := by
   rw [← halfTurnZ_cross3_covariant]
   exact halfTurnZ_preserves_normSq (cross3 u v)
