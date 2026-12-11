@@ -35,6 +35,7 @@ import CRPCRD.FiniteDiagonalDensity
 import CRPCRD.TwoTurnReturn
 import CRPCRD.GaugeTransport
 import CRPCRD.FinitePullbackConnection
+import CRPCRD.FiniteGaugeCovariantDerivative
 import CRPCRD.FiniteBlockMemory
 import CRPCRD.FiniteNonlinearMemory
 import CRPCRD.FiniteStochasticEvolution
