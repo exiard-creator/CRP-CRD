@@ -65,7 +65,6 @@ import CRPCRD.FiniteFourDimensionalStabilizer
 import CRPCRD.FiniteFourDimensionalBivectorNoReturn
 import CRPCRD.FiniteAlternatingPairFactorization4
 import CRPCRD.FiniteAlternatingPairFactorizationGeneral
-import CRPCRD.FiniteAlternatingPairFactorizationGeneral
 import CRPCRD.FiniteGeneralDimensionalStabilizer
 import CRPCRD.FiniteGeneralDimensionalBivectorNoReturn
 import CRPCRD.FiniteHodgeDegree
