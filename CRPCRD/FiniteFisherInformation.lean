@@ -103,4 +103,68 @@ theorem finiteMomentumVariance_decomposition
   rw [finiteMomentumSecondMoment_decomposition ℏ ρ ρ' S hρ]
   ring
 
+
+/-- For normalized nonnegative weights, the weighted phase-gradient
+variance is a sum of weighted squares and is therefore nonnegative. -/
+theorem finitePhaseGradientVariance_nonneg
+    {n : ℕ} (ρ S : Fin n → ℝ)
+    (hρ : ∀ i, 0 ≤ ρ i)
+    (hρsum : ∑ i, ρ i = 1) :
+    0 ≤ finitePhaseGradientVariance ρ S := by
+  let μ := finitePhaseGradientMean ρ S
+  have hmean : (∑ i, ρ i * S i) = μ := rfl
+  have hsumSquares :
+      (∑ i, ρ i * (S i - μ) ^ 2) =
+        (∑ i, ρ i * (S i) ^ 2) -
+          2 * μ * (∑ i, ρ i * S i) +
+            μ ^ 2 * (∑ i, ρ i) := by
+    calc
+      (∑ i, ρ i * (S i - μ) ^ 2) =
+        ∑ i, (ρ i * (S i) ^ 2 -
+          (2 * μ) * (ρ i * S i) + μ ^ 2 * ρ i) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+      _ = (∑ i, ρ i * (S i) ^ 2) -
+          (∑ i, (2 * μ) * (ρ i * S i)) +
+            (∑ i, μ ^ 2 * ρ i) := by
+              rw [Finset.sum_add_distrib, Finset.sum_sub_distrib]
+      _ = (∑ i, ρ i * (S i) ^ 2) -
+          2 * μ * (∑ i, ρ i * S i) +
+            μ ^ 2 * (∑ i, ρ i) := by
+              rw [← Finset.mul_sum, ← Finset.mul_sum]
+              ring
+  have hvariance :
+      finitePhaseGradientVariance ρ S =
+        ∑ i, ρ i * (S i - μ) ^ 2 := by
+    unfold finitePhaseGradientVariance finitePhaseGradientSecondMoment
+    calc
+      (∑ i, ρ i * (S i) ^ 2) -
+          (finitePhaseGradientMean ρ S) ^ 2 =
+        (∑ i, ρ i * (S i) ^ 2) -
+          2 * μ * (∑ i, ρ i * S i) +
+            μ ^ 2 * (∑ i, ρ i) := by
+              rw [hmean, hρsum]
+              ring
+      _ = ∑ i, ρ i * (S i - μ) ^ 2 := hsumSquares.symm
+  rw [hvariance]
+  apply Finset.sum_nonneg
+  intro i hi
+  exact mul_nonneg (hρ i) (sq_nonneg (S i - μ))
+
+/-- The finite amplitude–phase decomposition gives a lower bound by
+the amplitude Fisher-information contribution alone. -/
+theorem finiteMomentumVariance_ge_amplitudeFisher
+    {n : ℕ} (ℏ : ℝ) (ρ ρ' S : Fin n → ℝ)
+    (hρ : ∀ i, 0 < ρ i)
+    (hρsum : ∑ i, ρ i = 1) :
+    (ℏ ^ 2 / 4) * finiteAmplitudeFisherInformation ρ ρ' ≤
+      finiteMomentumVariance ℏ ρ ρ' S := by
+  rw [finiteMomentumVariance_decomposition ℏ ρ ρ' S hρ hρsum]
+  have hphase := finitePhaseGradientVariance_nonneg ρ S
+    (fun i => le_of_lt (hρ i)) hρsum
+  have hcoef : 0 ≤ ℏ ^ 2 / 4 := by positivity
+  have hfisher := finiteAmplitudeFisherInformation_nonneg ρ ρ' hρ
+  nlinarith
+
 end CRPCRD
