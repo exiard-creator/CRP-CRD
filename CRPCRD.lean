@@ -22,6 +22,7 @@ import CRPCRD.FinitePureKernel
 import CRPCRD.FiniteGramKernel
 import CRPCRD.Cocycle
 import CRPCRD.FiniteDensityReadout
+import CRPCRD.FiniteDiagonalPOVM
 import CRPCRD.FiniteDiagonalDensity
 import CRPCRD.TwoTurnReturn
 import CRPCRD.GaugeTransport
