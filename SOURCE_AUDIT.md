@@ -539,6 +539,30 @@ state vector. For nonzero ψ, the span of all operator outputs is
 proved equal to span{ψ}, giving an exact one-dimensional generated-
 range characterization.
 
+### Proposition 4.3 — finite complex weighted-kernel sampling
+
+Source: Section 4.1, equations (34)–(36) (PDF pp. 10–11).
+
+FiniteComplexPositiveKernel.lean defines a finite complex kernel with
+Hermitian symmetry and positivity under the sesquilinear quadratic
+form Σᵢⱼ conj(cᵢ)Kᵢⱼcⱼ. For nonnegative sampling weights, it defines
+the sampled matrix √wᵢ Kᵢⱼ √wⱼ, proves that Hermiticity is preserved,
+and proves the exact quadratic-form identity obtained by replacing
+each coefficient cᵢ with √wᵢcᵢ. Positivity of the sampled matrix
+therefore follows directly from positivity of the original finite
+kernel. This is the finite weighted-sampling statement only; the
+continuum kernel hypotheses, weak convergence of the discrete
+measures, and the double-integral convergence in (36) are not
+formalized.
+
+Source-convention qualification: the displayed positivity formula
+(34) and convergence integrand (36) omit complex conjugation on the
+first coefficient/function, while the proof of Proposition 4.3
+explicitly invokes c*G c. The module follows the sesquilinear
+convention indicated by that proof. It does not silently assert that
+the unconjugated formulas as printed are positive for arbitrary
+complex coefficients.
+
 ### Proposition 4.4 — cocycle condition
 
 Source: Section 4.2, equations (37)–(38) (PDF p. 10).
@@ -935,7 +959,7 @@ in progress:
 - Finite branch-weight homogeneity, parallelogram identity, polarization, inner-product symmetry and bilinearity in both arguments, and squared Cauchy–Schwarz. Lagrange's identity gives the exact squared-determinant remainder and characterizes equality by vanishing of the coordinate determinant.
 - Finite spectrum-broadcast pointer projectors: idempotence, orthogonality, cross-fragment commutation, completeness, nonselective preservation of diagonal branch populations, and shared-label agreement.
 
-The current root import graph contains 51 project modules.
+The current root import graph contains 52 project modules.
 No full `lake build` has been run on the current repository state
 after the recent additions. A repository-wide source search at this
 revision returned no matches for `sorry`, `admit`, or `axiom`.
