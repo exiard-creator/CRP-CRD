@@ -117,3 +117,8 @@ See [SOURCE_AUDIT.md](SOURCE_AUDIT.md) for proposition-by-proposition correspond
 - `CRPCRD.FiniteSO3HalfTurns` formalizes the three coordinate-axis half-turns. Each is involutive, preserves the coordinate inner product and squared norm, and commutes with the oriented cross product. Their compositions give the three nonidentity elements of the coordinate Klein-four subgroup of SO(3). This is a finite subgroup check, not full SO(3) equivariance or the classification in Theorem 13.4.
 - `CRPCRD.TwoTurnReturn` additionally states that the retained-reference intensities after 2π and 4π differ if and only if the real reference-state pairing is nonzero. The result is the finite spinor/readout consequence in Sections 3.2–3.4; it does not construct the global SU(2) double cover or a spin bundle.
 - `CRPCRD.FiniteWeightedKernelZeros` proves that a zero sampling weight produces a zero row and column in the finite weighted kernel, and that an entry vanishes if either endpoint has zero weight. This sharpens the finite matrix statement of Proposition 4.3 but does not formalize weak convergence or the continuous double-integral limit.
+
+
+### Abstract branch-weight functional equation
+
+`CRPCRD.AbstractBranchWeightEquation` formalizes the substitution used in the proof of Theorem 8.14: from the Pythagorean profile equation for `f`, the squared-radius profile `g(x) = f(sqrt x)` is additive for nonnegative `x,y`. Unit-radius normalization and nonnegativity also transfer to this profile. The subsequent theorem that a continuous additive profile is linear, and the derivation of radiality from unitary invariance, remain open.
