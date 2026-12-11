@@ -681,9 +681,10 @@ phase conjugation preserves the Hermitian trace-one positivity
 conditions and composes by addition of phases. The coupled finite
 iteration preserves admissible density states at every step. Its
 connection coordinate is exactly a scalar damped recurrence driven
-by the current state's readout; if that readout is uniformly bounded,
-the connection coordinate satisfies an explicit geometric
-finite-time bound. This does not formalize the infinite-dimensional
+by the current state's readout. When the damping factor lies in
+[0,1) and the readout is uniformly bounded by C, the coupled
+evolution satisfies the step-independent bound
+|a₀| + |λ|C/(1−r). This does not formalize the infinite-dimensional
 trace-class equation, the general affine operator H(a), the
 matrix-valued connection system, or continuous-time local/global
 well-posedness.
