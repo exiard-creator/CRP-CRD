@@ -22,18 +22,19 @@ namespace CRPCRD.SpatialClosure
 /-- A coordinate basis vector is fixed by a coordinate-plane
 quarter-turn whenever its axis is outside the plane. -/
 theorem coordinatePlaneQuarterTurn_basis_fixed_general
-    {n : ℕ} (i j k : Fin n) (hki : k ≠ i) (hkj : k ≠ j) :
+    {n : ℕ} (i j k : Fin n) (hij : i ≠ j)
+    (hki : k ≠ i) (hkj : k ≠ j) :
     coordinatePlaneQuarterTurn i j (coordinateBasisN k) =
       coordinateBasisN k := by
   funext l
   by_cases hli : l = i
   · subst l
     simp [coordinatePlaneQuarterTurn, coordinateBasisN,
-      hki, hki.symm, hkj, hkj.symm]
+      hij, hij.symm, hki, hki.symm, hkj, hkj.symm]
   · by_cases hlj : l = j
     · subst l
       simp [coordinatePlaneQuarterTurn, coordinateBasisN,
-        hki, hkj, hkj.symm]
+        hij, hij.symm, hki, hkj, hkj.symm]
     · simp [coordinatePlaneQuarterTurn, coordinateBasisN, hli, hlj]
 
 /-- In dimension at least four, any two distinct coordinate axes
@@ -151,9 +152,9 @@ theorem finiteDimensional_alternating_equivariant_return_eq_zero
           coordinatePlaneQuarterTurn k m (T ei ej) = T ei ej := by
         intro m hmi hmj hmk
         have hei := coordinatePlaneQuarterTurn_basis_fixed_general
-          k m i (Ne.symm hki) (Ne.symm hmi)
+          k m i (Ne.symm hmk) (Ne.symm hki) (Ne.symm hmi)
         have hej := coordinatePlaneQuarterTurn_basis_fixed_general
-          k m j (Ne.symm hkj) (Ne.symm hmj)
+          k m j (Ne.symm hmk) (Ne.symm hkj) (Ne.symm hmj)
         have h := hequiv k m hmk ei ej
         rw [hei, hej] at h
         exact h.symm
