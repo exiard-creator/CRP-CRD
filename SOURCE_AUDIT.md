@@ -1289,3 +1289,6 @@ The finite reference-routed kernel now also includes a gauge-invariance theorem 
 
 
 The finite complex Dirichlet module now also proves that its rank-one relational kernel is itself a positive semidefinite Gram kernel, by representing each amplitude as a single complex feature coordinate. It is packaged directly as `FiniteComplexPositiveKernel`; this links the coherence kernel in Proposition 9.3 to the already formalized finite Gram-positivity machinery.
+
+
+The abstract quadratic proof also does not require the continuity hypothesis stated in the paper's Theorem 8.14: after radial reduction, nonnegativity and the Pythagorean additivity equation imply monotonicity of the squared-radius profile, and rational density then forces the identity profile. Thus the formal theorem is stronger in this respect, while keeping the unitary-transitivity and orthogonal-unit-vector inputs explicit.
