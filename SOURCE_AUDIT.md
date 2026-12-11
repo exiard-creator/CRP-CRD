@@ -972,3 +972,20 @@ redundant `ring` calls; they did not prevent that earlier build
 from succeeding. No claim is made that the full source papers, their
 continuum results, or their global geometric conclusions have been
 formalized.
+
+
+### Theorem 8.14 — continuous unitary-invariant branch weights
+
+Source: Section 8.3, Theorem 8.14, equations (49)–(51), and Remark 8.15 (PDF pp. 16–17).
+
+The source theorem assumes a complex Hilbert space of dimension at least two and a continuous map w : H → [0,∞). Its three hypotheses are unitary invariance, additivity on orthogonal sums, and value one on unit vectors. The proof first uses unitary invariance to factor the weight through the norm, w(v)=f(‖v‖); orthogonal additivity then gives f(√(r²+s²))=f(r)+f(s). The substitution g(x)=f(√x) produces a continuous additive function on the nonnegative reals, and normalization fixes its slope to one. The conclusion is w(v)=‖v‖². Equation (50) then uses the mutually orthogonal projected branches Pₖψ, their sum ψ, and normalization to obtain total probability one.
+
+Current status: FiniteBranchWeight.lean proves the quadratic-form classification and Pythagorean additivity only on the real two-component pair plane. It does not formalize the arbitrary complex Hilbert space, the reduction from unitary invariance to a radial function, the continuous additive functional-equation step, or the finite projective measurement consequence (50) in generality. Theorem 8.14 is therefore not yet formally verified by the repository. The source's own Remark 8.15 also explicitly leaves the physical origin of Hilbert-orthogonal alternatives, noncontextuality, and apparatus realization outside this theorem.
+
+### Theorem 13.4 — natural same-type return
+
+Source: Section 13, Definition 13.3 and Theorem 13.4 (PDF pp. 34–35).
+
+The source is stronger than the degree-counting statement in Theorem 13.7. It assumes an oriented Euclidean space V of dimension n ≥ 2 and asks whether a nonzero linear map T : Λ² V* → V* exists that is equivariant under every orientation-preserving isometry. It proves nonexistence for n ≥ 4 using the stabilizer of e₁ ∧ e₂, nonexistence for n = 2 using planar rotations, and in dimension three proves that every such map is λ⋆. Existence in dimension three requires λ ≠ 0.
+
+Current status: SpatialClosure.lean formalizes only the degree identity n - 2 = 1 ↔ n = 3 (Theorem 13.7). CrossProduct.lean and ThirdDirection.lean formalize coordinate identities and nondegenerate third-direction generation in ℝ³; they do not classify all equivariant linear maps Λ² V* → V* for arbitrary n. Thus Theorem 13.4 itself remains unformalized. In particular, the current finite-coordinate results must not be presented as a proof of the all-dimensions equivariant classification.
