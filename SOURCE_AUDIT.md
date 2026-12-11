@@ -833,6 +833,7 @@ in progress:
 - Idempotent pointer-projector commutant equivalence with invariance of range and kernel.
 - The noncommutative CHSH square identity for binary involutions with cross-party commutation.
 
+The current root import graph contains 42 project modules.
 No full `lake build` has been run on the current repository
 state after the additions listed above. The preceding static scan of
 the 34-module import set found no `sorry`, `admit`, or `axiom`
