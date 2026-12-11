@@ -269,3 +269,8 @@ CRPCRD.FiniteDimensionalIsometryExtension では、Mathlib の LinearIsometry.ex
 ### 位相分散の非負性と Fisher 情報による下限
 
 `FiniteFisherInformation.lean` を拡張し、正規化された非負の有限密度重みでは、重み付き位相勾配分散が重み付き平方和として表され、非負となることを示した。有限の振幅・位相分解と組み合わせ、運動量分散が振幅 Fisher 情報の寄与 `(ℏ²/4) Σᵢ (ρᵢ')²/ρᵢ` 以上である `finiteMomentumVariance_ge_amplitudeFisher` を追加した。これは有限重み和での結果であり、連続作用素の定義域や部分積分条件は未形式化。Leanビルド検証は未実施。
+
+
+### 有限複素関係 Dirichlet 恒等式
+
+`CRPCRD/FiniteComplexDirichlet.lean` を追加し、有限グラフのエネルギーを複素振幅と rank-one 関係核へ拡張した。`|ψᵢ−ψⱼ|² = |ψᵢ|²+|ψⱼ|²−2 Re Γᵢⱼ` の恒等式を任意の有限重みで総和した形で示し、結合係数と辺重みが非負ならエネルギーも非負であることを証明した。すべてのペア重みと結合係数が正なら、エネルギーがゼロであることと複素振幅場が定数であることが同値となる。これは命題9.3の有限代数版であり、連続 S² 積分や L² 作用素論は未形式化。Leanビルド検証は未実施。
