@@ -120,4 +120,24 @@ theorem finitePairInner_polarization (x y : RealPair) :
   ring
 
 
+
+/-- Symmetry of the real pair inner product. -/
+theorem finitePairInner_comm (x y : RealPair) :
+    finitePairInner x y = finitePairInner y x := by
+  simp [finitePairInner]
+  ring
+
+/-- The pair inner product with itself is the squared pair norm. -/
+theorem finitePairInner_self (x : RealPair) :
+    finitePairInner x x = pairNormSq x := by
+  simp [finitePairInner, pairNormSq]
+
+/-- Cauchy–Schwarz in squared form for the finite pair plane. -/
+theorem finitePairInner_sq_le (x y : RealPair) :
+    (finitePairInner x y) ^ 2 ≤
+      pairNormSq x * pairNormSq y := by
+  simp [finitePairInner, pairNormSq]
+  nlinarith [sq_nonneg (x.1 * y.2 - x.2 * y.1)]
+
+
 end CRPCRD
