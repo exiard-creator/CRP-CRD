@@ -1,5 +1,6 @@
 import Mathlib
 import CRPCRD.CrossProduct
+import CRPCRD.Finite3DRotationCovariance
 
 /-!
 # Explicit proper half-turns in three-dimensional coordinates
@@ -205,5 +206,38 @@ theorem coordinate_half_turns_klein_four_laws (v : Vec3) :
     by rw [halfTurnX_comp_halfTurnY, halfTurnY_comp_halfTurnX],
     by rw [halfTurnY_comp_halfTurnZ, halfTurnZ_comp_halfTurnY],
     by rw [halfTurnZ_comp_halfTurnX, halfTurnX_comp_halfTurnZ]⟩
+/-- The second iterate is the inverse of the cyclic coordinate
+rotation. -/
+theorem cycle3_inverse (v : Vec3) :
+    cycle3 (cycle3 (cycle3 v)) = v :=
+  cycle3_order_three v
+
+/-- Conjugation by the cyclic rotation permutes the coordinate-axis
+half-turns in the same cyclic order. -/
+theorem cycle3_conjugates_halfTurnX_to_Z (v : Vec3) :
+    cycle3 (halfTurnX (cycle3 (cycle3 v))) = halfTurnZ v := by
+  ext i
+  fin_cases i <;> simp [cycle3, halfTurnX, halfTurnZ]
+
+theorem cycle3_conjugates_halfTurnY_to_X (v : Vec3) :
+    cycle3 (halfTurnY (cycle3 (cycle3 v))) = halfTurnX v := by
+  ext i
+  fin_cases i <;> simp [cycle3, halfTurnY, halfTurnX]
+
+theorem cycle3_conjugates_halfTurnZ_to_Y (v : Vec3) :
+    cycle3 (halfTurnZ (cycle3 (cycle3 v))) = halfTurnY v := by
+  ext i
+  fin_cases i <;> simp [cycle3, halfTurnZ, halfTurnY]
+
+/-- The cyclic rotation and coordinate half-turns obey the expected
+conjugation action on the Klein-four subgroup. -/
+theorem cycle3_half_turn_conjugation_laws (v : Vec3) :
+    cycle3 (halfTurnX (cycle3 (cycle3 v))) = halfTurnZ v ∧
+    cycle3 (halfTurnY (cycle3 (cycle3 v))) = halfTurnX v ∧
+    cycle3 (halfTurnZ (cycle3 (cycle3 v))) = halfTurnY v :=
+  ⟨cycle3_conjugates_halfTurnX_to_Z v,
+    cycle3_conjugates_halfTurnY_to_X v,
+    cycle3_conjugates_halfTurnZ_to_Y v⟩
+
 
 end CRPCRD.SpatialClosure
