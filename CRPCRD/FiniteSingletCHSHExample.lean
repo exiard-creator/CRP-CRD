@@ -39,14 +39,15 @@ theorem finiteSingletCHSH_directions_unit :
     normSq3 finiteSingletCHSHB1 = 1 := by
   have hs : Real.sqrt 2 ^ 2 = 2 := by
     exact Real.sq_sqrt (by norm_num)
-  simp [normSq3, dot3, finiteSingletCHSHA0,
-    finiteSingletCHSHA1, finiteSingletCHSHB0,
-    finiteSingletCHSHB1]
   constructor
-  · norm_num
+  · norm_num [normSq3, dot3, finiteSingletCHSHA0]
   constructor
-  · norm_num
-  constructor <;> nlinarith
+  · norm_num [normSq3, dot3, finiteSingletCHSHA1]
+  constructor
+  · simp [normSq3, dot3, finiteSingletCHSHB0]
+    nlinarith
+  · simp [normSq3, dot3, finiteSingletCHSHB1]
+    nlinarith
 
 /-- The CHSH combination of the four singlet correlations. -/
 def finiteSingletCHSHCombination : ℝ :=
