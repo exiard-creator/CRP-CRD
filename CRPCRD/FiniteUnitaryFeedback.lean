@@ -255,6 +255,16 @@ theorem finiteKernelConnectionStep_preserves_density
   · exact finiteHermitianDensity_isPositiveSemidefinite _
   · exact (finiteKernelConnectionStep θ r λ readout state).1.trace_one
 
+/-- Iterate the coupled finite state/connection update from an initial pair. -/
+def finiteKernelConnectionEvolution
+    (θ r λ : ℝ) (readout : FiniteHermitianDensity2 → ℝ)
+    (initial : FiniteHermitianDensity2 × ℝ) : ℕ →
+      FiniteHermitianDensity2 × ℝ
+  | 0 => initial
+  | n + 1 =>
+      finiteKernelConnectionStep θ r λ readout
+        (finiteKernelConnectionEvolution θ r λ readout initial n)
+
 /-- The diagonal-observable readout remains uniformly bounded
 along every finite feedback trajectory. -/
 theorem finiteKernelConnectionEvolution_diagonal_readout_bound
@@ -269,16 +279,6 @@ theorem finiteKernelConnectionEvolution_diagonal_readout_bound
   exact finiteDiagonalObservableReadout_abs_le c₁ c₂
     (finiteKernelConnectionEvolution θ r λ
       (finiteDiagonalObservableReadout c₁ c₂) initial n).1
-
-/-- Iterate the coupled finite state/connection update from an initial pair. -/
-def finiteKernelConnectionEvolution
-    (θ r λ : ℝ) (readout : FiniteHermitianDensity2 → ℝ)
-    (initial : FiniteHermitianDensity2 × ℝ) : ℕ →
-      FiniteHermitianDensity2 × ℝ
-  | 0 => initial
-  | n + 1 =>
-      finiteKernelConnectionStep θ r λ readout
-        (finiteKernelConnectionEvolution θ r λ readout initial n)
 
 /-- Every state along the finite feedback evolution remains positive semidefinite. -/
 theorem finiteKernelConnectionEvolution_preserves_positivity
