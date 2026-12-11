@@ -367,4 +367,26 @@ theorem finiteKernelConnectionEvolution_connection_uniform_bound
       (finiteKernelConnectionEvolution θ r λ readout initial k))
     hr0 hr1 hC hreadout n
 
+/-- A concrete uniform stability estimate for feedback driven by a
+diagonal two-level observable. Its readout bound follows from the
+density-state trace and positivity conditions, rather than an
+independent boundedness assumption. -/
+theorem finiteKernelConnectionEvolution_diagonal_observable_bound
+    (θ r λ a₀ c₁ c₂ : ℝ)
+    (initial : FiniteHermitianDensity2 × ℝ)
+    (hinit : initial.2 = a₀)
+    (hr0 : 0 ≤ r) (hr1 : r < 1) :
+    ∀ n,
+      |(finiteKernelConnectionEvolution θ r λ
+        (finiteDiagonalObservableReadout c₁ c₂) initial n).2| ≤
+          |a₀| + |λ| * max |c₁| |c₂| / (1 - r) := by
+  apply finiteKernelConnectionEvolution_connection_uniform_bound
+    θ r λ a₀ (max |c₁| |c₂|)
+    (finiteDiagonalObservableReadout c₁ c₂) initial
+    hinit hr0 hr1
+  · positivity
+  · exact finiteKernelConnectionEvolution_diagonal_readout_bound
+      θ r λ c₁ c₂ initial
+
+
 end CRPCRD.Omnidirectional
