@@ -4,7 +4,7 @@ import CRPCRD.FiniteRotationCommutant
 /-!
 # Three-dimensional bivector-to-vector intertwiners
 
-The six-dimensional four-dimensional stabilizer work is complemented
+The four-dimensional stabilizer analysis is complemented
 here by an explicit three-coordinate model of Λ²(ℝ³). The Hodge
 identification sends the bivector coordinates (b₁₂,b₁₃,b₂₃) to
 (b₂₃,-b₁₃,b₁₂). Any linear map from this bivector model to ℝ³ that
