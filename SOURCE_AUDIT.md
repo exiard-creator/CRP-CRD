@@ -230,14 +230,21 @@ from Sections 8, 10, and 16 of the first paper:
   product, and squared Cauchy–Schwarz. Theorem 8.14 remains open: continuity and unitary invariance of an arbitrary
   Hilbert-space branch-weight function, the resulting continuous
   additive functional equation, and the general squared-norm
-  characterization are not formalized.
+  characterization are not formalized. The real pair inner product is
+  additionally proved additive and real-linear in each argument; this
+  remains a coordinate-plane result.
 - Theorem 8.17 and Corollary 8.18: FiniteDiagonalPOVM.lean
   formalizes the two-level diagonal-effect specialization, including
   probability bounds, uniqueness within the diagonal class, and
   normalization of finite diagonal POVM outcomes. It additionally
   proves coarse-grained event linearity and additivity for disjoint
-  outcome classes, and complement-event normalization. The general
-  representation of arbitrary affine positive readouts by
+  outcome classes, and complement-event normalization. For the finite
+  diagonal Lüders instrument, it also proves that, when every outcome
+  has strictly positive probability, the probability-weighted
+  conditional first and second populations sum back to the input
+  populations. This is a nonselective reconstruction identity under
+  that positivity condition, not a general instrument theorem. The
+  general representation of arbitrary affine positive readouts by
   non-diagonal Hermitian effects remains unformalized.
 - Theorem 8.19: FiniteDiagonalPOVM.lean constructs the
   square-root Naimark lift for a finite two-level diagonal POVM,
