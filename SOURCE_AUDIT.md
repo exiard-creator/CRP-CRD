@@ -229,8 +229,13 @@ from Sections 8, 10, and 16 of the first paper:
 - Proposition 8.20: the distinction between outcome probabilities
   and conditional post-measurement states, including the general
   instrument formalism, remains unformalized.
-- Proposition 8.21: apparatus-overlap suppression of local
-  interference while preserving the total correlation state.
+- Proposition 8.21: FiniteDecoherence.lean formalizes the
+  two-branch finite model. It proves that reduced off-diagonal
+  coherence factors by the apparatus-record overlap, gives a
+  quantitative suppression bound and exact orthogonal-record
+  cancellation, and preserves the total correlated branch norm for
+  normalized apparatus states. General partial-trace formalization
+  remains unproved.
 - Theorem 8.22 and Proposition 8.23: pointer-sector characterization
   through the interaction-Hamiltonian commutant.
 - Theorem 8.26: orthogonality of repeatable distinguishable records.
@@ -807,15 +812,17 @@ in progress:
 - Discrete pullback of edge connections, compatibility with exact gauge changes, triangle-curvature and path-integral pullback, closed-loop additive holonomy invariance, and functoriality under composition.
 - Finite Hermitian-coupling quantum edge-current antisymmetry and total-divergence cancellation.
 - Two-level diagonal effects with probability bounds, uniqueness within the diagonal class, finite diagonal POVM normalization, and a norm-preserving square-root Naimark lift with matching pointer-sector weights.
+- Two-branch finite apparatus-overlap decoherence, quantitative off-diagonal suppression, orthogonal-record cancellation, and preservation of the total correlated branch norm.
 - The noncommutative CHSH square identity for binary involutions with cross-party commutation.
 
 No full `lake build` has been run on the current repository
 state after the additions listed above. The preceding static scan of
 the 34-module import set found no `sorry`, `admit`, or `axiom`
 placeholders. The subsequently added FinitePullbackConnection.lean,
-FiniteHermitianCurrent.lean, FiniteDiagonalPOVM.lean, and
-FiniteCHSHOperator.lean, together with the latest TwoTurnReturn.lean
-additions, were checked separately and contain none. These source scans are not a substitute for compilation. Warnings previously reported
+FiniteHermitianCurrent.lean, FiniteDiagonalPOVM.lean,
+FiniteCHSHOperator.lean, and FiniteDecoherence.lean, together with
+the latest TwoTurnReturn.lean additions, were checked separately
+and contain none. These source scans are not a substitute for compilation. Warnings previously reported
 in AbstractIndependence.lean concerned unreachable tactics and
 redundant `ring` calls; they did not prevent the earlier full build
 from succeeding. No claim is made that the full source papers, their
