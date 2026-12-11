@@ -264,4 +264,81 @@ theorem finiteDiagonalPOVMEventProbability_compl
   linarith
 
 
+/-! ## Conditional post-measurement states (finite diagonal instrument) -/
+
+/--
+The normalized conditional state after outcome k for the diagonal
+Lüders instrument. This is defined only when the outcome probability
+is strictly positive. The outcome probability and the conditional
+state are separate mathematical objects.
+-/
+def finiteDiagonalConditionalPostState
+    {N : ℕ} (M : FiniteDiagonalPOVM2 N)
+    (k : Fin N) (ρ : FiniteHermitianDensity2)
+    (hp : 0 < finiteDiagonalPOVMProbability M k ρ) :
+    FiniteHermitianDensity2 where
+  a := ρ.a * (M.effects k).e0 /
+    finiteDiagonalPOVMProbability M k ρ
+  d := ρ.d * (M.effects k).e1 /
+    finiteDiagonalPOVMProbability M k ρ
+  re := 0
+  im := 0
+  trace_one := by
+    unfold finiteDiagonalPOVMProbability finiteDiagonalEffectProbability at hp ⊢
+    field_simp [ne_of_gt hp]
+    ring
+  positive := by
+    have haρ := finiteHermitianDensity_a_nonneg ρ
+    have hdρ := finiteHermitianDensity_d_nonneg ρ
+    have he0 := (M.effects k).e0_nonneg
+    have he1 := (M.effects k).e1_nonneg
+    have hden : 0 < finiteDiagonalPOVMProbability M k ρ := hp
+    have ha : 0 ≤
+        ρ.a * (M.effects k).e0 /
+          finiteDiagonalPOVMProbability M k ρ :=
+      div_nonneg (mul_nonneg haρ he0) (le_of_lt hden)
+    have hd : 0 ≤
+        ρ.d * (M.effects k).e1 /
+          finiteDiagonalPOVMProbability M k ρ :=
+      div_nonneg (mul_nonneg hdρ he1) (le_of_lt hden)
+    change (0 : ℝ) ^ 2 + 0 ^ 2 ≤
+      (ρ.a * (M.effects k).e0 /
+        finiteDiagonalPOVMProbability M k ρ) *
+      (ρ.d * (M.effects k).e1 /
+        finiteDiagonalPOVMProbability M k ρ)
+    simpa using mul_nonneg ha hd
+
+/-- The first conditional population is the normalized selected
+first-branch contribution. -/
+theorem finiteDiagonalConditionalPostState_a
+    {N : ℕ} (M : FiniteDiagonalPOVM2 N)
+    (k : Fin N) (ρ : FiniteHermitianDensity2)
+    (hp : 0 < finiteDiagonalPOVMProbability M k ρ) :
+    (finiteDiagonalConditionalPostState M k ρ hp).a =
+      ρ.a * (M.effects k).e0 /
+        finiteDiagonalPOVMProbability M k ρ := rfl
+
+/-- The second conditional population is the normalized selected
+second-branch contribution. -/
+theorem finiteDiagonalConditionalPostState_d
+    {N : ℕ} (M : FiniteDiagonalPOVM2 N)
+    (k : Fin N) (ρ : FiniteHermitianDensity2)
+    (hp : 0 < finiteDiagonalPOVMProbability M k ρ) :
+    (finiteDiagonalConditionalPostState M k ρ hp).d =
+      ρ.d * (M.effects k).e1 /
+        finiteDiagonalPOVMProbability M k ρ := rfl
+
+/--
+The conditional state is trace one, while the probability of obtaining
+the conditioning outcome remains the separate scalar readout.
+-/
+theorem finiteDiagonalConditionalPostState_trace_one
+    {N : ℕ} (M : FiniteDiagonalPOVM2 N)
+    (k : Fin N) (ρ : FiniteHermitianDensity2)
+    (hp : 0 < finiteDiagonalPOVMProbability M k ρ) :
+    (finiteDiagonalConditionalPostState M k ρ hp).a +
+      (finiteDiagonalConditionalPostState M k ρ hp).d = 1 :=
+  (finiteDiagonalConditionalPostState M k ρ hp).trace_one
+
+
 end CRPCRD
