@@ -159,4 +159,37 @@ theorem equivariant_bivector3_map_is_scalar_hodge
     c • bivectorToVec3 b at hb
   simpa [hodgeInverse3_bivectorToVec3] using hb
 
+
+/-- Transport a proper vector rotation to the bivector coordinate
+representation through the Hodge identification. -/
+def bivectorAction3 (R : Vec3 →ₗ[ℝ] Vec3) (b : Bivector3) : Bivector3 :=
+  hodgeInverse3 (R (bivectorToVec3 b))
+
+/-- Full three-dimensional proper-rotation version of the
+bivector-to-vector intertwiner classification. Equivariance under
+every inner-product- and cross-product-preserving linear map implies
+that the map is a scalar multiple of the Hodge identification. -/
+theorem equivariant_bivector3_map_is_scalar_hodge_of_proper_rotations
+    (T : Bivector3 →ₗ[ℝ] Vec3)
+    (hR : ∀ R : Vec3 →ₗ[ℝ] Vec3, IsProperRotation3 R →
+      ∀ b, T (bivectorAction3 R b) = R (T b)) :
+    ∃ c : ℝ, ∀ b, T b = c • bivectorToVec3 b := by
+  have hC : ∀ b, T (bivectorCycle3 b) = cycle3 (T b) := by
+    intro b
+    simpa [bivectorAction3, bivectorCycle3, cycle3Linear] using
+      hR cycle3Linear cycle3Linear_isProperRotation3 b
+  have hX : ∀ b, T (bivectorHalfTurnX b) = halfTurnX (T b) := by
+    intro b
+    simpa [bivectorAction3, bivectorHalfTurnX, halfTurnXLinear] using
+      hR halfTurnXLinear halfTurnXLinear_isProperRotation3 b
+  have hY : ∀ b, T (bivectorHalfTurnY b) = halfTurnY (T b) := by
+    intro b
+    simpa [bivectorAction3, bivectorHalfTurnY, halfTurnYLinear] using
+      hR halfTurnYLinear halfTurnYLinear_isProperRotation3 b
+  have hZ : ∀ b, T (bivectorHalfTurnZ b) = halfTurnZ (T b) := by
+    intro b
+    simpa [bivectorAction3, bivectorHalfTurnZ, halfTurnZLinear] using
+      hR halfTurnZLinear halfTurnZLinear_isProperRotation3 b
+  exact equivariant_bivector3_map_is_scalar_hodge T hC hX hY hZ
+
 end CRPCRD.SpatialClosure
