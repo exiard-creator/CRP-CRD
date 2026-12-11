@@ -269,7 +269,6 @@ theorem squaredRadiusBranchProfile_eq_at_limit_of_rational_sequence
           squaredRadiusBranchProfile f y)
     (hone : squaredRadiusBranchProfile f 1 = 1)
     (x : ℝ) (q : ℕ → ℝ)
-    (hq_nonneg : ∀ n, 0 ≤ q n)
     (hq_rational : ∀ n, ∃ m k : ℕ, 0 < k ∧
       q n = (m : ℝ) / (k : ℝ))
     (hq_limit : Tendsto q atTop (𝓝 x))
