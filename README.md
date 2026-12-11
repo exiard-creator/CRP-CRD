@@ -198,3 +198,6 @@ The four-dimensional stabilizer module has been extended to verify that both qua
 
 
 A further theorem, `equivariant_area_coordinate_map_eq_zero`, packages the fixed-vector argument for a real-linear map from the stabilized 12-plane area coordinate (modeled by ℝ) into the four-dimensional vector representation. If its output is invariant under both stabilizer quarter-turns, the linear map is zero. This is a concrete one-coordinate model of the equivariance obstruction; it is not yet the full map from Λ²V* to V*.
+
+
+The four-dimensional stabilizer development now includes an explicit six-coordinate model of Λ²(ℝ⁴), with the induced actions of the two independent plane quarter-turns. The distinguished 12-plane bivector is fixed by both actions. Both induced actions preserve the Euclidean inner product and squared norm and commute. The formalized equivariance lemma states that any bivector fixed by both actions must have zero image under an equivariant linear map into the four-dimensional vector representation; in particular, the 12-plane bivector maps to zero. This is a genuine finite-dimensional representation fragment, but it still does not establish the full classification of all equivariant maps Λ²V* → V* for every n ≥ 4.
