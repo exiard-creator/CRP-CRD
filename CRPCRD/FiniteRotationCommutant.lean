@@ -7,8 +7,10 @@ import CRPCRD.FiniteSO3HalfTurns
 A real-linear endomorphism of the three-dimensional coordinate
 representation that commutes with the three coordinate half-turns
 and the cyclic coordinate rotation is a scalar multiple of the
-identity. This is a finite-generator commutant statement, not yet
-the full SO(3)-equivariance theorem.
+identity. The module also defines proper rotations by preservation
+of the Euclidean inner product and oriented cross product, then
+derives the same scalar classification from equivariance under every
+such proper rotation.
 -/
 
 namespace CRPCRD.SpatialClosure
