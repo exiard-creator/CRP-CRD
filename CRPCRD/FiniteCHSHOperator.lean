@@ -46,8 +46,7 @@ theorem finiteCHSHOperator_sq
         4 * (1 : R) -
           finiteOperatorCommutator A₀ A₁ *
             finiteOperatorCommutator B₀ B₁ := by
-  simp [finiteCHSHOperator, finiteOperatorCommutator,
+  noncomm_ring [finiteCHSHOperator, finiteOperatorCommutator,
     hA₀, hA₁, hB₀, hB₁, hA₀B₀, hA₀B₁, hA₁B₀, hA₁B₁]
-  noncomm_ring
 
 end CRPCRD
