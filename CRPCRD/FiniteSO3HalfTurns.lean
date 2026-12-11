@@ -166,4 +166,44 @@ theorem halfTurnZ_scalar_triple_preserved (u v w : Vec3) :
       dot3 u (cross3 v w) := by
   rw [← halfTurnZ_cross3_covariant, ← halfTurnZ_preserves_dot]
 
+/-- Coordinate half-turns commute pairwise; they generate an
+abelian subgroup of the proper rotation group. -/
+theorem halfTurnY_comp_halfTurnX (v : Vec3) :
+    halfTurnY (halfTurnX v) = halfTurnZ v := by
+  ext i
+  fin_cases i <;> simp [halfTurnX, halfTurnY, halfTurnZ]
+
+theorem halfTurnZ_comp_halfTurnY (v : Vec3) :
+    halfTurnZ (halfTurnY v) = halfTurnX v := by
+  ext i
+  fin_cases i <;> simp [halfTurnX, halfTurnY, halfTurnZ]
+
+theorem halfTurnX_comp_halfTurnZ (v : Vec3) :
+    halfTurnX (halfTurnZ v) = halfTurnY v := by
+  ext i
+  fin_cases i <;> simp [halfTurnX, halfTurnY, halfTurnZ]
+
+/-- Applying all three nontrivial coordinate half-turns returns the
+original vector. -/
+theorem halfTurnX_comp_halfTurnY_comp_halfTurnZ (v : Vec3) :
+    halfTurnX (halfTurnY (halfTurnZ v)) = v := by
+  ext i
+  fin_cases i <;> simp [halfTurnX, halfTurnY, halfTurnZ]
+
+/-- The three coordinate half-turns form the Klein-four multiplication
+table: each nonidentity element squares to the identity and the product
+of two distinct nonidentity elements is the third. -/
+theorem coordinate_half_turns_klein_four_laws (v : Vec3) :
+    halfTurnX (halfTurnX v) = v ∧
+    halfTurnY (halfTurnY v) = v ∧
+    halfTurnZ (halfTurnZ v) = v ∧
+    halfTurnX (halfTurnY v) = halfTurnY (halfTurnX v) ∧
+    halfTurnY (halfTurnZ v) = halfTurnZ (halfTurnY v) ∧
+    halfTurnZ (halfTurnX v) = halfTurnX (halfTurnZ v) :=
+  ⟨halfTurnX_involutive v, halfTurnY_involutive v,
+    halfTurnZ_involutive v,
+    by rw [halfTurnX_comp_halfTurnY, halfTurnY_comp_halfTurnX],
+    by rw [halfTurnY_comp_halfTurnZ, halfTurnZ_comp_halfTurnY],
+    by rw [halfTurnZ_comp_halfTurnX, halfTurnX_comp_halfTurnZ]⟩
+
 end CRPCRD.SpatialClosure
