@@ -958,6 +958,7 @@ in progress:
 - Normalized-record diagonal coherence identity in the finite redundant-fragment model.
 - Coarse-grained finite diagonal POVM event linearity, disjoint-event additivity, complement normalization, conditional post-measurement state positivity/trace normalization and selective-population reconstruction, and probability-weighted nonselective reconstruction of both input populations when all outcome probabilities are strictly positive.
 - Finite branch-weight homogeneity, parallelogram identity, polarization, inner-product symmetry and bilinearity in both arguments, and squared Cauchy–Schwarz. Lagrange's identity gives the exact squared-determinant remainder and characterizes equality by vanishing of the coordinate determinant.
+- Three-coordinate branch-weight parallelogram identity and polarization identity, in addition to nonnegativity, degree-two homogeneity, orthogonal additivity, and positive definiteness.
 - Finite spectrum-broadcast pointer projectors: idempotence, orthogonality, cross-fragment commutation, completeness, nonselective preservation of diagonal branch populations, and shared-label agreement.
 
 The current root import graph contains 53 project modules.
