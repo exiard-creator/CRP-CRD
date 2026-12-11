@@ -6,15 +6,13 @@ import CRPCRD.FiniteDimensionalOrthogonalUnit
 /-!
 # Finite-dimensional quadratic branch-weight theorem
 
-This module combines unitary transitivity, radial factorization, and
-the squared-radius additive equation. It proves the quadratic weight
-formula in a finite-dimensional complex inner-product space, assuming
-an orthogonal unit reference vector is supplied and the weight is
-additive on orthogonal pairs.
-
-The remaining dimension-only step is to construct such an orthogonal
-unit vector from the hypothesis that the complex dimension is at
-least two.
+This module combines finite-dimensional unitary transitivity,
+radial factorization, and the squared-radius additive equation. It
+proves the quadratic weight formula in a finite-dimensional complex
+inner-product space. The final theorem derives the required
+orthogonal unit direction from the dimension-at-least-two hypothesis,
+so the theorem's input data do not include an auxiliary orthogonal
+vector.
 -/
 
 namespace CRPCRD
