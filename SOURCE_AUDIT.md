@@ -1164,3 +1164,8 @@ The equivalence interface additionally exposes reusable norm-preservation, injec
 
 The cyclic coordinate rotation and the three coordinate half-turns now have explicit cross-product norm-preservation consequences. The cyclic rotation also transports both cross-product orthogonality identities. These strengthen the finite-subgroup calculations only; they do not prove full SO(3)-equivariance or the complete dimension classification. No Lean build has verified these additions.
 
+
+
+### Additional coordinate-rotation invariants
+
+The coordinate half-turn module now proves preservation of both cross-product orthogonality relations and of the scalar triple product under each of the three coordinate-axis half-turns. The cyclic-rotation module also proves scalar-triple-product preservation and packages the two orthogonality identities with oriented-volume preservation. These are explicit finite subgroup checks in the coordinate model; they do not establish covariance under arbitrary elements of SO(3), nor the classification in Theorem 13.4. The additions have not been verified by a repository-wide Lean build.
