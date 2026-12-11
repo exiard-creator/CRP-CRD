@@ -1,4 +1,5 @@
 import Mathlib
+import CRPCRD.FiniteDimensionalIsometryExtension
 
 /-!
 # Abstract radial reduction for branch weights
@@ -93,5 +94,32 @@ theorem unitaryInvariant_radial_factorization
     w x = radialBranchProfile w e ‖x‖₊ := by
   exact radialBranchWeight_factorization w e he
     (unitaryInvariant_implies_equalNormInvariant w hunitary htransitive) x
+
+
+/-- In finite-dimensional complex inner-product spaces, unitary
+invariance alone implies dependence only on the norm: the required
+unitary transitivity is constructed from the one-dimensional spans
+and extended to the whole space. -/
+theorem finiteDimensional_unitaryInvariant_implies_equalNormInvariant
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [FiniteDimensional ℂ E]
+    (w : E → ℝ)
+    (hunitary : ∀ U : E ≃ₗᵢ[ℂ] E, ∀ x : E, w (U x) = w x) :
+    ∀ x y : E, ‖x‖ = ‖y‖ → w x = w y :=
+  unitaryInvariant_implies_equalNormInvariant w hunitary
+    finiteDimensional_unitary_transitive_on_norm_spheres
+
+/-- Finite-dimensional form of the radial factorization step in
+Theorem 8.14, with no separate transitivity assumption. -/
+theorem finiteDimensional_unitaryInvariant_radial_factorization
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [FiniteDimensional ℂ E]
+    (w : E → ℝ) (e : E) (he : ‖e‖ = 1)
+    (hunitary : ∀ U : E ≃ₗᵢ[ℂ] E, ∀ x : E, w (U x) = w x)
+    (x : E) :
+    w x = radialBranchProfile w e ‖x‖₊ :=
+  radialBranchWeight_factorization w e he
+    (finiteDimensional_unitaryInvariant_implies_equalNormInvariant
+      w hunitary) x
 
 end CRPCRD
