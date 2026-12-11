@@ -298,3 +298,8 @@ CRPCRD.FiniteDimensionalIsometryExtension では、Mathlib の LinearIsometry.ex
 ### 有限次元 n ≥ 4 における同型返却の非存在
 
 `CRPCRD/FiniteGeneralDimensionalBivectorNoReturn.lean` を追加し、4次元座標例の固定部分空間による議論を、すべての有限座標次元 `n ≥ 4` に拡張した。異なる2軸ごとに補助となる2軸を取り、入力平面およびその直交補空間内の quarter-turn によって出力ベクトルがゼロとなることを示す。さらに交代性と双線形性から、ペアからベクトルへの写像全体がゼロとなる。定理は明示的な座標表現と、すべての座標平面 quarter-turn に関する同変性を仮定している。これを任意の向き付きユークリッド空間の抽象的な `SO(V)` 外積表現と同一視する段階は別途残る。Leanビルド検証は未実施。
+
+
+### 交代的なペア関係の座標版普遍性
+
+`CRPCRD/FiniteAlternatingPairFactorization4.lean` を追加し、定理13.1の4次元座標版を形式化した。6個の bivector 座標から任意の実加群値 readout への一意な線形因子写像を定義し、それと座標 wedge の合成が元の双線形・交代的ペア関係を再現することを示す。6個の座標 bivector を基底として一意性も証明する。代数的仮定として、同一入力での消滅と反対称性を明示している。任意次元の抽象的な外積空間への一般化は未完了。Leanビルド検証は未実施。
