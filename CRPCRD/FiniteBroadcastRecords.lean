@@ -81,4 +81,78 @@ theorem finiteBroadcastBranchPopulation_sum
     ∑ k, finiteBroadcastBranchPopulation c k = 1 := by
   simpa [finiteBroadcastBranchPopulation] using hnorm
 
+
+/-! ## Finite spectrum-broadcast pointer readout -/
+
+/--
+Diagonal pointer projector for observer fragment r and outcome j,
+acting on the shared finite branch-label basis. The fragment index
+records which observer performs the readout; all fragments address
+the same branch label.
+-/
+def finiteBroadcastPointerProjector
+    {K R : ℕ} (r : Fin R) (j k : Fin K) : ℝ :=
+  if k = j then 1 else 0
+
+/-- Each branch-label pointer projector is idempotent. -/
+theorem finiteBroadcastPointerProjector_idempotent
+    {K R : ℕ} (r : Fin R) (j k : Fin K) :
+    finiteBroadcastPointerProjector r j k ^ 2 =
+      finiteBroadcastPointerProjector r j k := by
+  by_cases h : k = j <;> simp [finiteBroadcastPointerProjector, h]
+
+/-- Distinct outcomes of one observer have orthogonal diagonal projectors. -/
+theorem finiteBroadcastPointerProjector_orthogonal
+    {K R : ℕ} (r : Fin R) (j l k : Fin K) (hjl : j ≠ l) :
+    finiteBroadcastPointerProjector r j k *
+      finiteBroadcastPointerProjector r l k = 0 := by
+  by_cases hj : k = j
+  · have hl : k ≠ l := by
+      intro hkl
+      exact hjl (hj.symm.trans hkl)
+    simp [finiteBroadcastPointerProjector, hj, hl]
+  · simp [finiteBroadcastPointerProjector, hj]
+
+/-- Pointer projectors belonging to different fragments commute:
+they are diagonal in the same branch-label basis. -/
+theorem finiteBroadcastPointerProjector_commute
+    {K R : ℕ} (r s : Fin R) (j l k : Fin K) :
+    finiteBroadcastPointerProjector r j k *
+      finiteBroadcastPointerProjector s l k =
+    finiteBroadcastPointerProjector s l k *
+      finiteBroadcastPointerProjector r j k := by
+  ring
+
+/-- For each branch label, exactly one pointer outcome is selected. -/
+theorem finiteBroadcastPointerProjector_complete
+    {K R : ℕ} (r : Fin R) (k : Fin K) :
+    ∑ j : Fin K, finiteBroadcastPointerProjector r j k = 1 := by
+  classical
+  simp [finiteBroadcastPointerProjector]
+
+/--
+The nonselective pointer measurement leaves every diagonal branch
+population unchanged: summing over all outcomes multiplies each
+branch population by the identity.
+-/
+theorem finiteBroadcastNonselective_preserves_branch_population
+    {K R : ℕ} (r : Fin R) (p : Fin K → ℝ) (k : Fin K) :
+    (∑ j : Fin K,
+      finiteBroadcastPointerProjector r j k *
+        p k * finiteBroadcastPointerProjector r j k) = p k := by
+  rw [← Finset.sum_mul]
+  rw [← Finset.mul_sum]
+  rw [finiteBroadcastPointerProjector_idempotent]
+  rw [finiteBroadcastPointerProjector_complete]
+  ring
+
+/-- Every observer fragment reads the same branch label with unit
+conditional probability in that branch. -/
+theorem finiteBroadcastObservers_agree_on_branch
+    {K R : ℕ} (r s : Fin R) (k : Fin K) :
+    finiteBroadcastPointerProjector r k k = 1 ∧
+      finiteBroadcastPointerProjector s k k = 1 := by
+  simp [finiteBroadcastPointerProjector]
+
+
 end CRPCRD
