@@ -140,4 +140,65 @@ theorem equivariant_area_coordinate_map_eq_zero
   intro x
   exact stabilizer_invariant_output_eq_zero T x (h12 x) (h34 x)
 
+
+/-- Six real coordinates for the bivector basis
+(e₁∧e₂, e₁∧e₃, e₁∧e₄, e₂∧e₃, e₂∧e₄, e₃∧e₄). -/
+abbrev Bivector4 := Fin 6 → ℝ
+
+/-- The induced action of the 12-plane quarter-turn on bivector
+coordinates. -/
+def quarterTurn12Bivector (b : Bivector4) : Bivector4 :=
+  ![b 0, -b 3, -b 4, b 1, b 2, b 5]
+
+/-- The induced action of the complementary 34-plane quarter-turn
+on bivector coordinates. -/
+def quarterTurn34Bivector (b : Bivector4) : Bivector4 :=
+  ![b 0, -b 2, b 1, -b 4, b 3, b 5]
+
+/-- The oriented 12-plane bivector is fixed by both stabilizer
+rotations. -/
+def plane12Bivector : Bivector4 := ![1, 0, 0, 0, 0, 0]
+
+theorem quarterTurn12Bivector_fixes_plane12 :
+    quarterTurn12Bivector plane12Bivector = plane12Bivector := by
+  ext i
+  fin_cases i <;> simp [quarterTurn12Bivector, plane12Bivector]
+
+theorem quarterTurn34Bivector_fixes_plane12 :
+    quarterTurn34Bivector plane12Bivector = plane12Bivector := by
+  ext i
+  fin_cases i <;> simp [quarterTurn34Bivector, plane12Bivector]
+
+/-- An equivariant linear map from the six-dimensional bivector
+coordinate representation to the vector representation must send
+the 12-plane bivector to zero. -/
+theorem equivariant_bivector_map_vanishes_on_plane12
+    (T : Bivector4 →ₗ[ℝ] Vec4)
+    (h12 : ∀ b, T (quarterTurn12Bivector b) =
+      quarterTurn12 (T b))
+    (h34 : ∀ b, T (quarterTurn34Bivector b) =
+      quarterTurn34 (T b)) :
+    T plane12Bivector = 0 := by
+  apply common_stabilizer_fixed_vector_eq_zero
+  · rw [← h12 plane12Bivector, quarterTurn12Bivector_fixes_plane12]
+  · rw [← h34 plane12Bivector, quarterTurn34Bivector_fixes_plane12]
+
+/-- If an equivariant linear map is additionally known to be
+determined by the 12-plane bivector coordinate, the stabilizer
+argument forces that map to vanish. The additional determination
+hypothesis is stated explicitly rather than inferred. -/
+theorem equivariant_bivector_map_eq_zero_of_plane12_spanning
+    (T : Bivector4 →ₗ[ℝ] Vec4)
+    (h12 : ∀ b, T (quarterTurn12Bivector b) =
+      quarterTurn12 (T b))
+    (h34 : ∀ b, T (quarterTurn34Bivector b) =
+      quarterTurn34 (T b))
+    (hspan : ∀ b, ∃ c : ℝ, b = c • plane12Bivector) :
+    T = 0 := by
+  apply LinearMap.ext
+  intro b
+  obtain ⟨c, rfl⟩ := hspan b
+  rw [map_smul, equivariant_bivector_map_vanishes_on_plane12 T h12 h34]
+  simp
+
 end CRPCRD.SpatialClosure
