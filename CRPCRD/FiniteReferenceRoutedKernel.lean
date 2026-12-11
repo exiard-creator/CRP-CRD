@@ -96,8 +96,15 @@ theorem finiteReferenceRoutedKernel_diagonal_path_invariant
   have hunit : Complex.conj (ρ i) * ρ i = 1 := by
     rw [← Complex.normSq_eq_conj_mul_self, hρ]
     norm_num
-  rw [hunit]
-  ring
+  calc
+    Complex.conj (ρ i) *
+        finiteReferenceRoutedKernel φ τ i i * ρ i =
+      (Complex.conj (ρ i) * ρ i) *
+        finiteReferenceRoutedKernel φ τ i i := by
+          ring
+    _ = finiteReferenceRoutedKernel φ τ i i := by
+          rw [hunit]
+          ring
 
 
 /-- Package a reference-routed finite kernel with its Hermitian and
