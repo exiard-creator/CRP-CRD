@@ -64,6 +64,7 @@ import CRPCRD.FiniteThreeDimensionalBivectorClassification
 import CRPCRD.FiniteFourDimensionalStabilizer
 import CRPCRD.FiniteFourDimensionalBivectorNoReturn
 import CRPCRD.FiniteGeneralDimensionalStabilizer
+import CRPCRD.FiniteGeneralDimensionalBivectorNoReturn
 import CRPCRD.FiniteHodgeDegree
 import CRPCRD.FiniteTwoDimensionalReturn
 import CRPCRD.FiniteWeightedKernelZeros
