@@ -51,6 +51,24 @@ theorem hodgeInverse3_bivectorToVec3 (b : Bivector3) :
   ext i
   fin_cases i <;> simp [bivectorToVec3, hodgeInverse3]
 
+
+/-- Euclidean inner product on the three bivector coordinates. -/
+def dotBivector3 (b c : Bivector3) : ℝ :=
+  b 0 * c 0 + b 1 * c 1 + b 2 * c 2
+
+def normSqBivector3 (b : Bivector3) : ℝ :=
+  dotBivector3 b b
+
+theorem bivectorToVec3_preserves_dot (b c : Bivector3) :
+    dot3 (bivectorToVec3 b) (bivectorToVec3 c) =
+      dotBivector3 b c := by
+  simp [dot3, dotBivector3, bivectorToVec3]
+  ring
+
+theorem bivectorToVec3_preserves_normSq (b : Bivector3) :
+    normSq3 (bivectorToVec3 b) = normSqBivector3 b :=
+  bivectorToVec3_preserves_dot b b
+
 /-- The coordinate half-turn actions transported to the bivector
 representation through the Hodge coordinate identification. -/
 def bivectorHalfTurnX (b : Bivector3) : Bivector3 :=
