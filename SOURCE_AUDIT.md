@@ -1300,3 +1300,8 @@ The finite complex relational Dirichlet energy is also now proved invariant unde
 ### General finite-dimensional n ≥ 4 same-type return obstruction
 
 `CRPCRD/FiniteGeneralDimensionalBivectorNoReturn.lean` extends the fixed-stabilizer argument from the four-dimensional coordinate example to every finite coordinate dimension `n ≥ 4`. For each pair of distinct coordinate axes, two further axes exist; quarter-turns in the input plane and in the complementary stabilizer family force the output vector to vanish. Alternation and bilinearity then force the entire pair-to-vector map to be zero. The theorem is stated for an explicit coordinate representation and equivariance under all coordinate-plane quarter-turns; identifying this with the full abstract `SO(V)` exterior-power representation remains a separate step. Lean build verification is pending.
+
+
+### Coordinate universal property of the alternating pair carrier
+
+`CRPCRD/FiniteAlternatingPairFactorization4.lean` formalizes the four-dimensional coordinate form of Theorem 13.1. It defines the unique linear factor map from the six bivector coordinates to any real module-valued readout and proves that its composition with the coordinate wedge reproduces the original bilinear alternating pair relation. A separate uniqueness theorem uses the six coordinate bivectors as a basis. The algebraic hypotheses are stated explicitly as vanishing on equal inputs and skew-symmetry. General arbitrary-dimensional exterior-power packaging remains open. Lean build verification is pending.
