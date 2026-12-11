@@ -1,5 +1,6 @@
 import Mathlib
 import CRPCRD.AbstractBranchWeightEquation
+import CRPCRD.AbstractBranchWeightQuadratic
 import CRPCRD.AbstractRadialBranchWeight
 import CRPCRD.FiniteDimensionalOrthogonalUnit
 
