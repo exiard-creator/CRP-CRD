@@ -1,0 +1,74 @@
+import Mathlib
+import CRPCRD.PairExchange
+
+/-!
+# Rotation-invariant quadratic pair weights and orthogonal branch additivity
+
+Finite-coordinate formalization of Proposition 8.13 and the elementary
+orthogonal-additivity mechanism used in Theorem 8.14 of
+"Complementary Relational Dynamics and Three-Dimensional Closure".
+
+The uniqueness result uses invariance under every normalized planar
+rotation only through its quarter-turn member. It is a quadratic-form
+classification on the real pair plane, not the full Hilbert-space
+functional-equation theorem 8.14.
+-/
+
+namespace CRPCRD
+
+/-- A general real quadratic form on the balance–contrast pair plane. -/
+def finitePairQuadraticForm (α β γ : ℝ) (x : RealPair) : ℝ :=
+  α * x.1 ^ 2 + 2 * β * x.1 * x.2 + γ * x.2 ^ 2
+
+/-- Invariance of a quadratic pair weight under all normalized rotations. -/
+def finitePairRotationInvariant (q : RealPair → ℝ) : Prop :=
+  ∀ c s : ℝ, c ^ 2 + s ^ 2 = 1 →
+    ∀ x : RealPair, q (pairRotation c s x) = q x
+
+/--
+Finite-coordinate form of Proposition 8.13: a quadratic form invariant
+under every oriented planar rotation and normalized at (1,0) is the
+Euclidean squared norm. The proof needs only the quarter-turn rotation.
+-/
+theorem finitePairQuadratic_rotationInvariant_eq_normSq
+    (α β γ : ℝ)
+    (hinv : finitePairRotationInvariant
+      (finitePairQuadraticForm α β γ))
+    (hnorm : finitePairQuadraticForm α β γ (1, 0) = 1) :
+    ∀ x : RealPair,
+      finitePairQuadraticForm α β γ x = pairNormSq x := by
+  have hquarter := hinv 0 1 (by norm_num) (1, 0)
+  have hdiag : γ = α := by
+    simpa [finitePairQuadraticForm, pairRotation] using hquarter
+  have hcross := hinv 0 1 (by norm_num) (1, 1)
+  have hβ : β = 0 := by
+    simp [finitePairQuadraticForm, pairRotation] at hcross
+    linarith
+  have hα : α = 1 := by
+    simpa [finitePairQuadraticForm] using hnorm
+  intro x
+  simp [finitePairQuadraticForm, pairNormSq, hα, hβ, hdiag]
+  ring
+
+/-- The Euclidean inner product on the real pair plane. -/
+def finitePairInner (x y : RealPair) : ℝ :=
+  x.1 * y.1 + x.2 * y.2
+
+/--
+Squared norm is additive for orthogonal pairs. This is the finite
+Pythagorean branch-additivity identity underlying Theorem 8.14.
+-/
+theorem finitePairNormSq_add_of_orthogonal
+    (x y : RealPair) (horth : finitePairInner x y = 0) :
+    pairNormSq (x.1 + y.1, x.2 + y.2) =
+      pairNormSq x + pairNormSq y := by
+  simp [pairNormSq, finitePairInner] at *
+  nlinarith
+
+/-- Pair squared norm is nonnegative. -/
+theorem finitePairNormSq_nonneg (x : RealPair) :
+    0 ≤ pairNormSq x := by
+  simp [pairNormSq]
+  positivity
+
+end CRPCRD
