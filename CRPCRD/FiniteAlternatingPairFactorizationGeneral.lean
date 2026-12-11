@@ -114,17 +114,21 @@ theorem pairBilinear_swapped_basis_sum
     (∑ i : Fin n, ∑ j : Fin n,
       (u j * v i) • R (pairCoordinateBasisN i)
         (pairCoordinateBasisN j)) =
-      ∑ i : Fin n, ∑ j : Fin n,
-        (u j * v i) • (-R (pairCoordinateBasisN j)
-          (pairCoordinateBasisN i)) := by
-            apply Finset.sum_congr rfl
-            intro i hi
+      ∑ j : Fin n, ∑ i : Fin n,
+        (u i * v j) • R (pairCoordinateBasisN j)
+          (pairCoordinateBasisN i) := by
+            rw [Finset.sum_comm]
+    _ = ∑ j : Fin n, ∑ i : Fin n,
+        (u i * v j) • (-R (pairCoordinateBasisN i)
+          (pairCoordinateBasisN j)) := by
             apply Finset.sum_congr rfl
             intro j hj
+            apply Finset.sum_congr rfl
+            intro i hi
             rw [hskew]
-    _ = - ∑ i : Fin n, ∑ j : Fin n,
-        (u j * v i) • R (pairCoordinateBasisN j)
-          (pairCoordinateBasisN i) := by
+    _ = - ∑ j : Fin n, ∑ i : Fin n,
+        (u i * v j) • R (pairCoordinateBasisN i)
+          (pairCoordinateBasisN j) := by
             simp [smul_neg]
     _ = - ∑ i : Fin n, ∑ j : Fin n,
         (u i * v j) • R (pairCoordinateBasisN i)
@@ -143,11 +147,10 @@ theorem alternatingPairFactorN_factors
     (u v : PairVecN n) :
     alternatingPairFactorN R (pairWedgeN u v) = R u v := by
   unfold alternatingPairFactorN pairWedgeN
-  simp only [Finset.sum_congr, Subtype.coe_mk]
-  rw [← Finset.sum_sub_distrib]
+  simp only [Subtype.coe_mk]
   have hfirst := pairBilinear_basis_sum R u v
   have hsecond := pairBilinear_swapped_basis_sum R hskew u v
-  have hsum :
+  have htotal :
       (∑ i : Fin n, ∑ j : Fin n,
         (u i * v j - u j * v i) •
           R (pairCoordinateBasisN i) (pairCoordinateBasisN j)) =
@@ -159,9 +162,9 @@ theorem alternatingPairFactorN_factors
         (∑ i : Fin n, ∑ j : Fin n,
           (u j * v i) •
             R (pairCoordinateBasisN i) (pairCoordinateBasisN j)) := by
-              simp [sub_smul, Finset.sum_sub_distrib]
+              simp_rw [sub_smul, Finset.sum_sub_distrib]
       _ = R u v - (-R u v) := by rw [hfirst, hsecond]
-  rw [hsum]
+  rw [htotal]
   module
 
 /-- Uniqueness of the factor map through the skew-matrix
