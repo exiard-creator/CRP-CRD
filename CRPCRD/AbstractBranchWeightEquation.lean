@@ -296,4 +296,35 @@ theorem squaredRadiusBranchProfile_eq_at_limit_of_rational_sequence
     simpa [hsequence] using hq_limit
   exact tendsto_nhds_unique hprofile_limit hidentity_limit
 
+
+/-- Continuity of the original radial profile transfers to the
+squared-radius profile because the real square-root map is continuous. -/
+theorem squaredRadiusBranchProfile_continuousAt
+    (f : ℝ → ℝ) (hf : Continuous f) (x : ℝ) :
+    ContinuousAt (squaredRadiusBranchProfile f) x := by
+  change ContinuousAt (fun y : ℝ => f (Real.sqrt y)) x
+  exact hf.continuousAt.comp
+    (Real.continuous_sqrt.continuousAt)
+
+/--
+The rational-sequence limit theorem can therefore be applied directly
+when the original radial profile is continuous on the real line.
+-/
+theorem squaredRadiusBranchProfile_eq_at_limit_of_rational_sequence_of_continuous
+    (f : ℝ → ℝ)
+    (hf : Continuous f)
+    (hadd : ∀ x y : ℝ, 0 ≤ x → 0 ≤ y →
+      squaredRadiusBranchProfile f (x + y) =
+        squaredRadiusBranchProfile f x +
+          squaredRadiusBranchProfile f y)
+    (hone : squaredRadiusBranchProfile f 1 = 1)
+    (x : ℝ) (q : ℕ → ℝ)
+    (hq_rational : ∀ n, ∃ m k : ℕ, 0 < k ∧
+      q n = (m : ℝ) / (k : ℝ))
+    (hq_limit : Tendsto q atTop (𝓝 x)) :
+    squaredRadiusBranchProfile f x = x := by
+  exact squaredRadiusBranchProfile_eq_at_limit_of_rational_sequence
+    f hadd hone x q hq_rational hq_limit
+    (squaredRadiusBranchProfile_continuousAt f hf x)
+
 end CRPCRD
