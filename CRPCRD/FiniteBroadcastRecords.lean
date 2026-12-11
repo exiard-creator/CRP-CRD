@@ -140,11 +140,27 @@ theorem finiteBroadcastNonselective_preserves_branch_population
     (∑ j : Fin K,
       finiteBroadcastPointerProjector r j k *
         p k * finiteBroadcastPointerProjector r j k) = p k := by
-  rw [← Finset.sum_mul]
-  rw [← Finset.mul_sum]
-  rw [finiteBroadcastPointerProjector_idempotent]
-  rw [finiteBroadcastPointerProjector_complete]
-  ring
+  calc
+    (∑ j : Fin K,
+      finiteBroadcastPointerProjector r j k *
+        p k * finiteBroadcastPointerProjector r j k) =
+      ∑ j : Fin K,
+        (finiteBroadcastPointerProjector r j k ^ 2) * p k := by
+          apply Finset.sum_congr rfl
+          intro j hj
+          ring
+    _ = (∑ j : Fin K,
+        finiteBroadcastPointerProjector r j k ^ 2) * p k := by
+          rw [Finset.sum_mul]
+    _ = (∑ j : Fin K,
+        finiteBroadcastPointerProjector r j k) * p k := by
+          congr 1
+          apply Finset.sum_congr rfl
+          intro j hj
+          exact finiteBroadcastPointerProjector_idempotent r j k
+    _ = p k := by
+          rw [finiteBroadcastPointerProjector_complete]
+          ring
 
 /-- Every observer fragment reads the same branch label with unit
 conditional probability in that branch. -/
