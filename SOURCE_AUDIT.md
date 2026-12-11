@@ -370,9 +370,10 @@ from the first paper:
 - Theorem 22.5: FiniteGaugeCovariantDerivative.lean proves
   the discrete link-covariant difference transforms by the target
   vertex phase under simultaneous field and connection gauge
-  transformations. The continuum covariant derivative, real/imaginary
-  one-form pair rotation, wedge invariance, and Hodge-output
-  frame-independence remain unformalized.
+  transformations. It also proves real/imaginary wedge invariance
+  under multiplication by any unit complex scalar. The continuum
+  covariant derivative, one-form-valued wedge construction, and
+  Hodge-output frame-independence remain unformalized.
 - Proposition 22.18: FiniteHermitianCurrent.lean derives the
   exact discrete local continuity equation from the finite
   Schrödinger vector field. Under Hermitian pair coupling, the
