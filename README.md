@@ -181,3 +181,6 @@ The equivalence interface now exposes separate norm-preservation, injectivity, a
 ### Further coordinate-rotation invariants
 
 The coordinate half-turn module now proves preservation of both cross-product orthogonality relations and of the scalar triple product under each of the three coordinate-axis half-turns. The cyclic-rotation module also proves scalar-triple-product preservation and packages the two orthogonality identities with oriented-volume preservation. These are explicit finite subgroup checks in the coordinate model; they do not establish covariance under arbitrary elements of SO(3), nor the classification in Theorem 13.4. The additions have not been verified by a repository-wide Lean build.
+
+
+The coordinate half-turn module additionally verifies the complete multiplication relations of the three nonidentity coordinate half-turns: each is an involution, they commute pairwise, the product of any two distinct ones is the third, and the product of all three is the identity. Together with the inner-product, cross-product, orthogonality, and scalar-triple-product identities, this gives a concrete verification of the coordinate Klein-four subgroup. It remains a finite subgroup result, not a proof for all of SO(3).
