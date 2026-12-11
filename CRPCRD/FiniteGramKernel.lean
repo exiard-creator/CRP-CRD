@@ -143,4 +143,61 @@ theorem finiteGramKernel_diagonal_nonneg {m n : ℕ}
   intro k hk
   exact sq_nonneg (φ i k)
 
+/--
+A finite Gram quadratic is strictly positive on every nonzero
+coefficient vector exactly when the feature map has trivial kernel.
+This identifies the precise extra condition needed to upgrade
+positive semidefiniteness to positive definiteness.
+-/
+theorem finiteGramQuadratic_pos_iff_feature_injective
+    {m n : ℕ} (φ : Fin m → Fin n → ℝ) :
+    (∀ c, c ≠ 0 → 0 < finiteGramQuadratic φ c) ↔
+      (∀ c, (∀ k, finiteGramFeatureCoordinate φ c k = 0) → c = 0) := by
+  constructor
+  · intro h c hzero
+    have hq : finiteGramQuadratic φ c = 0 :=
+      (finiteGramQuadratic_eq_zero_iff_feature_coordinates φ c).2 hzero
+    by_contra hc
+    have hpos := h c hc
+    linarith
+  · intro h c hc
+    have hnonneg := finiteGramQuadratic_nonneg φ c
+    by_contra hnot
+    have hq : finiteGramQuadratic φ c = 0 :=
+      le_antisymm (le_of_not_gt hnot) hnonneg
+    have hzero :=
+      (finiteGramQuadratic_eq_zero_iff_feature_coordinates φ c).1 hq
+    exact hc (h c hzero)
+
+/-- A linearly independent feature family gives a strictly positive
+Gram quadratic form on nonzero coefficient vectors. -/
+theorem finiteGramQuadratic_pos_of_feature_injective
+    {m n : ℕ} (φ : Fin m → Fin n → ℝ)
+    (hinj : ∀ c, (∀ k, finiteGramFeatureCoordinate φ c k = 0) → c = 0)
+    (c : Fin m → ℝ) (hc : c ≠ 0) :
+    0 < finiteGramQuadratic φ c :=
+  (finiteGramQuadratic_pos_iff_feature_injective φ).2 hinj c hc
+
+/-- If the feature dimension is smaller than the sample dimension,
+the finite Gram quadratic cannot be positive definite.
+This statement isolates the finite-dimensional rank obstruction. -/
+theorem finiteGramQuadratic_not_positive_definite_of_card_lt
+    {m n : ℕ} (φ : Fin m → Fin n → ℝ) (h : n < m) :
+    ¬ (∀ c, c ≠ 0 → 0 < finiteGramQuadratic φ c) := by
+  intro hpos
+  have hinj :=
+    (finiteGramQuadratic_pos_iff_feature_injective φ).1 hpos
+  have hle : m ≤ n := by
+    exact Fintype.card_le_of_injective
+      (fun c => fun k => finiteGramFeatureCoordinate φ c k)
+      (by
+        intro c d hcd
+        have hzero : ∀ k,
+            finiteGramFeatureCoordinate φ (c - d) k = 0 := by
+          intro k
+          simp [finiteGramFeatureCoordinate, hcd]
+        have hz := hinj (c - d) hzero
+        exact sub_eq_zero.mp hz)
+  omega
+
 end CRPCRD.Omnidirectional
