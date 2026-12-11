@@ -29,7 +29,7 @@ theorem coordinatePlaneQuarterTurn_fixed_coordinates
     v i = 0 ∧ v j = 0 := by
   have hi := congrFun h i
   have hj := congrFun h j
-  simp [coordinatePlaneQuarterTurn, hij] at hi hj
+  simp [coordinatePlaneQuarterTurn, hij, hij.symm] at hi hj
   constructor <;> linarith
 
 /-- The common fixed-vector space of the coordinate stabilizer
@@ -102,7 +102,7 @@ theorem coordinatePlaneQuarterTurn_basis_fixed
   funext l
   by_cases hli : l = i
   · subst l
-    simp [coordinatePlaneQuarterTurn, coordinateBasisN, hki, hkj]
+    simp [coordinatePlaneQuarterTurn, coordinateBasisN, hki, hki.symm, hkj, hkj.symm]
   · by_cases hlj : l = j
     · subst l
       simp [coordinatePlaneQuarterTurn, coordinateBasisN, hki, hkj]
@@ -117,7 +117,7 @@ theorem coordinatePlaneQuarterTurn_basis_left
   funext k
   by_cases hki : k = i
   · subst k
-    simp [coordinatePlaneQuarterTurn, coordinateBasisN, hij]
+    simp [coordinatePlaneQuarterTurn, coordinateBasisN, hij, hij.symm]
   · by_cases hkj : k = j
     · subst k
       simp [coordinatePlaneQuarterTurn, coordinateBasisN, hij]
@@ -190,10 +190,10 @@ theorem coordinatePlaneQuarterTurn_2k_preserves_area
     omega
   have hcoord0 :
       coordinatePlaneQuarterTurn i2 k u i0 = u i0 := by
-    simp [coordinatePlaneQuarterTurn, i0, i2, h0i, h0k]
+    simp [coordinatePlaneQuarterTurn, i0, i2, h0i, h0i.symm, h0k, h0k.symm]
   have hcoord1 :
       coordinatePlaneQuarterTurn i2 k u i1 = u i1 := by
-    simp [coordinatePlaneQuarterTurn, i1, i2, h1i, h1k]
+    simp [coordinatePlaneQuarterTurn, i1, i2, h1i, h1i.symm, h1k, h1k.symm]
   have hvcoord0 :
       coordinatePlaneQuarterTurn i2 k v i0 = v i0 := by
     simp [coordinatePlaneQuarterTurn, i0, i2, h0i, h0k]
