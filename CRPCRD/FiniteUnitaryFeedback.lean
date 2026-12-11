@@ -75,6 +75,50 @@ theorem finiteUnitaryPhaseConjugation_comp
     simp [finiteUnitaryPhaseConjugation, Real.cos_add, Real.sin_add] <;>
     ring
 
+/--
+A finite diagonal-observable readout of a two-level density state.
+This is the expectation of diag(c₁,c₂) in the encoded state.
+-/
+def finiteDiagonalObservableReadout
+    (c₁ c₂ : ℝ) (ρ : FiniteHermitianDensity2) : ℝ :=
+  ρ.a * c₁ + ρ.d * c₂
+
+/-- Uniform bound for a diagonal-observable expectation on all
+two-level density states. -/
+theorem finiteDiagonalObservableReadout_abs_le
+    (c₁ c₂ : ℝ) (ρ : FiniteHermitianDensity2) :
+    |finiteDiagonalObservableReadout c₁ c₂ ρ| ≤ max |c₁| |c₂| := by
+  have ha := finiteHermitianDensity_a_nonneg ρ
+  have hd := finiteHermitianDensity_d_nonneg ρ
+  have h₁ : |c₁| ≤ max |c₁| |c₂| := le_max_left _ _
+  have h₂ : |c₂| ≤ max |c₁| |c₂| := le_max_right _ _
+  calc
+    |finiteDiagonalObservableReadout c₁ c₂ ρ| ≤
+        |ρ.a * c₁| + |ρ.d * c₂| := abs_add_le _ _
+    _ = ρ.a * |c₁| + ρ.d * |c₂| := by
+      simp [finiteDiagonalObservableReadout, abs_of_nonneg ha,
+        abs_of_nonneg hd]
+    _ ≤ ρ.a * max |c₁| |c₂| + ρ.d * max |c₁| |c₂| := by
+      exact add_le_add
+        (mul_le_mul_of_nonneg_left h₁ ha)
+        (mul_le_mul_of_nonneg_left h₂ hd)
+    _ = max |c₁| |c₂| := by
+      rw [← mul_add, ρ.trace_one]
+      ring
+
+/-- Scalar explicit-Euler damping factor for κ>0 and step δ>0. -/
+def finiteEulerDampingFactor (κ δ : ℝ) : ℝ :=
+  1 - δ * κ
+
+/-- An explicit-Euler step with 0<δκ≤1 gives a stable factor in [0,1). -/
+theorem finiteEulerDampingFactor_stable
+    (κ δ : ℝ) (hκ : 0 < κ) (hδ : 0 < δ)
+    (hstep : δ * κ ≤ 1) :
+    0 ≤ finiteEulerDampingFactor κ δ ∧
+      finiteEulerDampingFactor κ δ < 1 := by
+  have hprod : 0 < δ * κ := mul_pos hδ hκ
+  constructor <;> simp [finiteEulerDampingFactor] <;> linarith
+
 /-- Geometric accumulation factor for a scalar damped feedback recurrence. -/
 def finiteConnectionMemoryFactor (r : ℝ) : ℕ → ℝ
   | 0 => 0
