@@ -38,4 +38,42 @@ theorem finiteDimensional_isometry_extension_maps
   rw [LinearIsometry.extend_apply]
   exact hxy
 
+
+/-- In finite dimension, the extended linear isometry is automatically
+surjective and therefore upgrades to a linear isometric equivalence. -/
+noncomputable def finiteDimensional_extendIsometryEquiv
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [FiniteDimensional ℂ E]
+    (S : Submodule ℂ E) (L : S →ₗᵢ[ℂ] E) : E ≃ₗᵢ[ℂ] E := by
+  let e : E ≃ₗ[ℂ] E :=
+    LinearEquiv.ofBijective L.extend.toLinearMap
+      ⟨L.extend.injective, LinearMap.surjective_of_injective L.extend.injective⟩
+  exact e.isometryOfInner (fun x y => L.extend.inner_map_map x y)
+
+/-- The equivalence extension agrees with the original local isometry. -/
+theorem finiteDimensional_extendIsometryEquiv_apply
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [FiniteDimensional ℂ E]
+    (S : Submodule ℂ E) (L : S →ₗᵢ[ℂ] E) (s : S) :
+    finiteDimensional_extendIsometryEquiv S L s = L s := by
+  change L.extend s = L s
+  exact LinearIsometry.extend_apply L s
+
+/-- The finite-dimensional extension equivalence preserves the inner
+product, in addition to preserving norms. -/
+theorem finiteDimensional_extendIsometryEquiv_inner
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [FiniteDimensional ℂ E]
+    (S : Submodule ℂ E) (L : S →ₗᵢ[ℂ] E) (x y : E) :
+    ⟪finiteDimensional_extendIsometryEquiv S L x,
+      finiteDimensional_extendIsometryEquiv S L y⟫_ℂ = ⟪x, y⟫_ℂ := by
+  exact (finiteDimensional_extendIsometryEquiv S L).inner_map_map x y
+
+/-- A zero vector is always mapped to itself by the identity isometry;
+this settles the zero-norm branch of equal-norm transitivity. -/
+theorem zeroVector_equalNorm_isometry :
+    ∀ x : E, ‖x‖ = ‖(0 : E)‖ → x = 0 := by
+  intro x hx
+  exact norm_eq_zero.mp (by simpa using hx)
+
 end CRPCRD
