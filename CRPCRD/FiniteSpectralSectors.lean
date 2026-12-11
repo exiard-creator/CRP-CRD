@@ -128,7 +128,8 @@ def finiteModeDiscardedTailEnergy {n : ℕ}
 /-- Exact finite spectral-tail identity: total energy is the sum of
 the retained-mode energy and the discarded tail. -/
 theorem finiteModeDirichletEnergy_eq_retained_add_tail
-    {n : ℕ} (λ f : Fin n → ℝ) (P : Fin n → Prop) :
+    {n : ℕ} (λ f : Fin n → ℝ) (P : Fin n → Prop)
+    [DecidablePred P] :
     finiteModeDirichletEnergy λ f =
       finiteModeRetainedEnergy λ f P +
         finiteModeDiscardedTailEnergy λ f P := by
@@ -144,7 +145,7 @@ theorem finiteModeDirichletEnergy_eq_retained_add_tail
 nonnegative, independently of the selected cutoff. -/
 theorem finiteModeDiscardedTailEnergy_nonneg
     {n : ℕ} (λ f : Fin n → ℝ) (P : Fin n → Prop)
-    (hλ : ∀ i, 0 ≤ λ i) :
+    [DecidablePred P] (hλ : ∀ i, 0 ≤ λ i) :
     0 ≤ finiteModeDiscardedTailEnergy λ f P := by
   classical
   unfold finiteModeDiscardedTailEnergy
@@ -156,7 +157,8 @@ theorem finiteModeDiscardedTailEnergy_nonneg
 /-- The finite retained-energy truncation error is exactly the
 discarded spectral tail. -/
 theorem finiteModeDirichletEnergy_sub_retained_eq_tail
-    {n : ℕ} (λ f : Fin n → ℝ) (P : Fin n → Prop) :
+    {n : ℕ} (λ f : Fin n → ℝ) (P : Fin n → Prop)
+    [DecidablePred P] :
     finiteModeDirichletEnergy λ f -
       finiteModeRetainedEnergy λ f P =
         finiteModeDiscardedTailEnergy λ f P := by
