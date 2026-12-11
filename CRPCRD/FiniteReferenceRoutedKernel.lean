@@ -123,4 +123,45 @@ theorem finiteWeightedReferenceRoutedKernel_positive {N M : ℕ}
   finiteWeightedSampleKernel_positive
     (finiteReferenceRoutedPositiveKernel φ τ) w c
 
+
+/-- The detector coefficient vector transforms contragrediently to
+the endpoint transport phases. The resulting sesquilinear readout is
+gauge invariant under independent unit-modulus path changes. -/
+theorem finiteReferenceRoutedKernel_readout_gauge_invariant {N M : ℕ}
+    (φ : Fin N → Fin M → ℂ) (τ ρ : Fin N → ℂ)
+    (hρ : ∀ i, Complex.normSq (ρ i) = 1)
+    (c : Fin N → ℂ) :
+    finiteComplexKernelQuadratic
+      (finiteReferenceRoutedKernel φ (fun a => ρ a * τ a))
+      (fun i => Complex.conj (ρ i) * c i) =
+    finiteComplexKernelQuadratic (finiteReferenceRoutedKernel φ τ) c := by
+  classical
+  unfold finiteComplexKernelQuadratic
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  rw [finiteReferenceRoutedKernel_path_change φ τ ρ hρ i j]
+  simp only [Complex.conj_mul, Complex.conj_conj]
+  have hiunit : ρ i * Complex.conj (ρ i) = 1 := by
+    rw [Complex.mul_conj, hρ i]
+    norm_num
+  have hjunit : ρ j * Complex.conj (ρ j) = 1 := by
+    rw [Complex.mul_conj, hρ j]
+    norm_num
+  calc
+    (ρ i * Complex.conj (c i)) *
+        (Complex.conj (ρ i) *
+          finiteReferenceRoutedKernel φ τ i j * ρ j) *
+        (Complex.conj (ρ j) * c j) =
+      (ρ i * Complex.conj (ρ i)) *
+        (ρ j * Complex.conj (ρ j)) *
+        (Complex.conj (c i) *
+          finiteReferenceRoutedKernel φ τ i j * c j) := by
+            ring
+    _ = Complex.conj (c i) *
+        finiteReferenceRoutedKernel φ τ i j * c j := by
+          rw [hiunit, hjunit]
+          ring
+
 end CRPCRD.Omnidirectional
