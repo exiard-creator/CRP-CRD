@@ -51,8 +51,10 @@ theorem finiteReferenceRoutedKernel_positive {N M : ℕ}
     (finiteReferenceRoutedFeatures φ τ) c
 
 /-- The path-change law: changing the route to each endpoint by a
-unitary phase ρᵢ multiplies the two-point kernel by the inverse phase
-at its first endpoint and the phase at its second endpoint. -/
+complex endpoint factor ρᵢ multiplies the two-point kernel by the
+conjugate factor at its first endpoint and the factor at its second
+endpoint. The unit-modulus condition is needed for the invariance
+corollaries below, not for this algebraic covariance identity. -/
 theorem finiteReferenceRoutedKernel_path_change {N M : ℕ}
     (φ : Fin N → Fin M → ℂ) (τ ρ : Fin N → ℂ)
     (i j : Fin N) :
