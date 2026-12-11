@@ -42,8 +42,10 @@ def bivector4_12 : Bivector4 := ![0, 0, 0, 1, 0, 0]
 def bivector4_13 : Bivector4 := ![0, 0, 0, 0, 1, 0]
 def bivector4_23 : Bivector4 := ![0, 0, 0, 0, 0, 1]
 
-def quarterTurn4_01 (v : Vec4) : Vec4 := quarterTurn12 v
-def quarterTurn4_23 (v : Vec4) : Vec4 := quarterTurn34 v
+def quarterTurn4_01 (v : Vec4) : Vec4 :=
+  coordinatePlaneQuarterTurn (⟨0, by decide⟩ : Fin 4) ⟨1, by decide⟩ v
+def quarterTurn4_23 (v : Vec4) : Vec4 :=
+  coordinatePlaneQuarterTurn (⟨2, by decide⟩ : Fin 4) ⟨3, by decide⟩ v
 def quarterTurn4_02 (v : Vec4) : Vec4 :=
   coordinatePlaneQuarterTurn (⟨0, by decide⟩ : Fin 4) ⟨2, by decide⟩ v
 def quarterTurn4_03 (v : Vec4) : Vec4 :=
@@ -89,14 +91,14 @@ theorem quarterTurn4_01_fixes_bivector01 :
     wedge4 (quarterTurn4_01 basis4_0) (quarterTurn4_01 basis4_1) =
       wedge4 basis4_0 basis4_1 := by
   ext i
-  fin_cases i <;> simp [wedge4, quarterTurn4_01, quarterTurn12,
+  fin_cases i <;> simp [wedge4, quarterTurn4_01, coordinatePlaneQuarterTurn,
     basis4_0, basis4_1] <;> ring
 
 theorem quarterTurn4_23_fixes_bivector01 :
     wedge4 (quarterTurn4_23 basis4_0) (quarterTurn4_23 basis4_1) =
       wedge4 basis4_0 basis4_1 := by
   ext i
-  fin_cases i <;> simp [wedge4, quarterTurn4_23, quarterTurn34,
+  fin_cases i <;> simp [wedge4, quarterTurn4_23, coordinatePlaneQuarterTurn,
     basis4_0, basis4_1] <;> ring
 
 theorem quarterTurn4_02_fixes_bivector02 :
@@ -159,14 +161,14 @@ theorem quarterTurn4_23_fixes_bivector23 :
     wedge4 (quarterTurn4_23 basis4_2) (quarterTurn4_23 basis4_3) =
       wedge4 basis4_2 basis4_3 := by
   ext i
-  fin_cases i <;> simp [wedge4, quarterTurn4_23, quarterTurn34,
+  fin_cases i <;> simp [wedge4, quarterTurn4_23, coordinatePlaneQuarterTurn,
     basis4_2, basis4_3] <;> ring
 
 theorem quarterTurn4_01_fixes_bivector23 :
     wedge4 (quarterTurn4_01 basis4_2) (quarterTurn4_01 basis4_3) =
       wedge4 basis4_2 basis4_3 := by
   ext i
-  fin_cases i <;> simp [wedge4, quarterTurn4_01, quarterTurn12,
+  fin_cases i <;> simp [wedge4, quarterTurn4_01, coordinatePlaneQuarterTurn,
     basis4_2, basis4_3] <;> ring
 
 /-- If a linear map intertwines all six coordinate-plane rotations
