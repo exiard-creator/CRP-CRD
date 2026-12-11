@@ -151,10 +151,10 @@ theorem finiteBroadcastNonselective_preserves_branch_population
           ring
     _ = (∑ j : Fin K,
         finiteBroadcastPointerProjector r j k ^ 2) * p k := by
-          rw [Finset.sum_mul]
+          rw [← Finset.sum_mul]
     _ = (∑ j : Fin K,
         finiteBroadcastPointerProjector r j k) * p k := by
-          congr 1
+          apply congrArg (fun x : ℝ => x * p k)
           apply Finset.sum_congr rfl
           intro j hj
           exact finiteBroadcastPointerProjector_idempotent r j k
