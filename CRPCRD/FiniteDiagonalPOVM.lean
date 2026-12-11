@@ -351,7 +351,7 @@ theorem finiteDiagonalConditionalPostState_scaled_a
       (finiteDiagonalConditionalPostState M k ρ hp).a =
       ρ.a * (M.effects k).e0 := by
   rw [finiteDiagonalConditionalPostState_a]
-  field_simp
+  field_simp [ne_of_gt hp]
 
 /-- Multiplying the conditional second population by the outcome
 probability recovers the unnormalized selective second population. -/
@@ -363,7 +363,7 @@ theorem finiteDiagonalConditionalPostState_scaled_d
       (finiteDiagonalConditionalPostState M k ρ hp).d =
       ρ.d * (M.effects k).e1 := by
   rw [finiteDiagonalConditionalPostState_d]
-  field_simp
+  field_simp [ne_of_gt hp]
 
 
 end CRPCRD
