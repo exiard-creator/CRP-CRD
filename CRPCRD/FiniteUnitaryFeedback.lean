@@ -257,16 +257,6 @@ def finiteEulerKernelConnectionStep
   finiteKernelConnectionStep (δ * h)
     (finiteEulerDampingFactor (κ * k) δ) (δ * λ) readout state
 
-/-- The explicit-Euler feedback step preserves the density-state
-positivity and trace-one invariants. -/
-theorem finiteEulerKernelConnectionStep_preserves_density
-    (h κ k δ λ : ℝ) (readout : FiniteHermitianDensity2 → ℝ)
-    (state : FiniteHermitianDensity2 × ℝ) :
-    (finiteEulerKernelConnectionStep h κ k δ λ readout state).1.IsPositiveSemidefinite ∧
-      (finiteEulerKernelConnectionStep h κ k δ λ readout state).1.trace_one := by
-  exact finiteKernelConnectionStep_preserves_density
-    (δ * h) (finiteEulerDampingFactor (κ * k) δ) (δ * λ) readout state
-
 /-- Every finite feedback step preserves density positivity and trace one. -/
 theorem finiteKernelConnectionStep_preserves_density
     (θ r λ : ℝ) (readout : FiniteHermitianDensity2 → ℝ)
@@ -277,66 +267,15 @@ theorem finiteKernelConnectionStep_preserves_density
   · exact finiteHermitianDensity_isPositiveSemidefinite _
   · exact (finiteKernelConnectionStep θ r λ readout state).1.trace_one
 
-/-- Iterate the explicit-Euler feedback step with scalar stiffness k. -/
-def finiteEulerKernelConnectionEvolution
+/-- The explicit-Euler feedback step preserves the density-state
+positivity and trace-one invariants. -/
+theorem finiteEulerKernelConnectionStep_preserves_density
     (h κ k δ λ : ℝ) (readout : FiniteHermitianDensity2 → ℝ)
-    (initial : FiniteHermitianDensity2 × ℝ) : ℕ →
-      FiniteHermitianDensity2 × ℝ
-  | 0 => initial
-  | n + 1 =>
-      finiteEulerKernelConnectionStep h κ k δ λ readout
-        (finiteEulerKernelConnectionEvolution h κ k δ λ readout initial n)
-
-/-- Every state in the explicit-Euler feedback iteration remains a
-positive trace-one density state. -/
-theorem finiteEulerKernelConnectionEvolution_preserves_density
-    (h κ k δ λ : ℝ) (readout : FiniteHermitianDensity2 → ℝ)
-    (initial : FiniteHermitianDensity2 × ℝ) (n : ℕ) :
-    (finiteEulerKernelConnectionEvolution h κ k δ λ readout initial n).1
-      .IsPositiveSemidefinite ∧
-      (finiteEulerKernelConnectionEvolution h κ k δ λ readout initial n).1.trace_one := by
-  induction n with
-  | zero =>
-      exact ⟨finiteHermitianDensity_isPositiveSemidefinite initial.1,
-        initial.1.trace_one⟩
-  | succ n ih =>
-      exact finiteEulerKernelConnectionStep_preserves_density
-        h κ k δ λ readout
-        (finiteEulerKernelConnectionEvolution h κ k δ λ readout initial n)
-
-/-- Under 0<δκk≤1, a diagonal-observable Euler feedback trajectory
-has the uniform bound |a₀| + |λ| max(|c₁|,|c₂|)/(κk). -/
-theorem finiteEulerKernelConnectionEvolution_diagonal_observable_bound
-    (h κ k δ λ a₀ c₁ c₂ : ℝ)
-    (initial : FiniteHermitianDensity2 × ℝ)
-    (hinit : initial.2 = a₀)
-    (hκ : 0 < κ) (hk : 0 < k) (hδ : 0 < δ)
-    (hstep : δ * κ * k ≤ 1) :
-    ∀ n,
-      |(finiteEulerKernelConnectionEvolution h κ k δ λ
-        (finiteDiagonalObservableReadout c₁ c₂) initial n).2| ≤
-          |a₀| + |λ| * max |c₁| |c₂| / (κ * k) := by
-  have hκk : 0 < κ * k := mul_pos hκ hk
-  have hstep' : δ * (κ * k) ≤ 1 := by nlinarith
-  have hstable := finiteEulerDampingFactor_stable
-    (κ * k) δ hκk hδ hstep'
-  have hbound := finiteKernelConnectionEvolution_diagonal_observable_bound
-    (δ * h) (finiteEulerDampingFactor (κ * k) δ) (δ * λ)
-    a₀ c₁ c₂ initial hinit hstable.1 hstable.2
-  intro n
-  have h := hbound n
-  simpa only [finiteEulerKernelConnectionEvolution,
-    finiteEulerKernelConnectionStep, finiteKernelConnectionEvolution] at h
-  calc
-    |(finiteEulerKernelConnectionEvolution
-        (δ * h) (finiteEulerDampingFactor (κ * k) δ) (δ * λ)
-        (finiteDiagonalObservableReadout c₁ c₂) initial n).2| ≤
-        |a₀| + |δ * λ| * max |c₁| |c₂| /
-          (1 - finiteEulerDampingFactor (κ * k) δ) := h
-    _ = |a₀| + |λ| * max |c₁| |c₂| / (κ * k) := by
-      simp [finiteEulerDampingFactor, abs_mul, abs_of_pos hδ]
-      field_simp [ne_of_gt hδ, ne_of_gt hκk]
-      ring
+    (state : FiniteHermitianDensity2 × ℝ) :
+    (finiteEulerKernelConnectionStep h κ k δ λ readout state).1.IsPositiveSemidefinite ∧
+      (finiteEulerKernelConnectionStep h κ k δ λ readout state).1.trace_one := by
+  exact finiteKernelConnectionStep_preserves_density
+    (δ * h) (finiteEulerDampingFactor (κ * k) δ) (δ * λ) readout state
 
 /-- Iterate the coupled finite state/connection update from an initial pair. -/
 def finiteKernelConnectionEvolution
@@ -470,6 +409,75 @@ theorem finiteKernelConnectionEvolution_diagonal_observable_bound
   · positivity
   · exact finiteKernelConnectionEvolution_diagonal_readout_bound
       θ r λ c₁ c₂ initial
+
+
+/-- The explicit-Euler feedback step preserves the density-state
+positivity and trace-one invariants. -/
+theorem finiteEulerKernelConnectionStep_preserves_density
+    (h κ k δ λ : ℝ) (readout : FiniteHermitianDensity2 → ℝ)
+    (state : FiniteHermitianDensity2 × ℝ) :
+    (finiteEulerKernelConnectionStep h κ k δ λ readout state).1.IsPositiveSemidefinite ∧
+      (finiteEulerKernelConnectionStep h κ k δ λ readout state).1.trace_one := by
+  exact finiteKernelConnectionStep_preserves_density
+    (δ * h) (finiteEulerDampingFactor (κ * k) δ) (δ * λ) readout state
+
+/-- Iterate the explicit-Euler feedback step with scalar stiffness k. -/
+def finiteEulerKernelConnectionEvolution
+    (h κ k δ λ : ℝ) (readout : FiniteHermitianDensity2 → ℝ)
+    (initial : FiniteHermitianDensity2 × ℝ) : ℕ →
+      FiniteHermitianDensity2 × ℝ :=
+  finiteKernelConnectionEvolution (δ * h)
+    (finiteEulerDampingFactor (κ * k) δ) (δ * λ) readout initial
+
+/-- Every state in the explicit-Euler feedback iteration remains a
+positive trace-one density state. -/
+theorem finiteEulerKernelConnectionEvolution_preserves_density
+    (h κ k δ λ : ℝ) (readout : FiniteHermitianDensity2 → ℝ)
+    (initial : FiniteHermitianDensity2 × ℝ) (n : ℕ) :
+    (finiteEulerKernelConnectionEvolution h κ k δ λ readout initial n).1.IsPositiveSemidefinite ∧
+      (finiteEulerKernelConnectionEvolution h κ k δ λ readout initial n).1.trace_one := by
+  exact ⟨
+    finiteKernelConnectionEvolution_preserves_positivity
+      (δ * h) (finiteEulerDampingFactor (κ * k) δ) (δ * λ)
+      readout initial n,
+    finiteKernelConnectionEvolution_preserves_trace
+      (δ * h) (finiteEulerDampingFactor (κ * k) δ) (δ * λ)
+      readout initial n⟩
+
+/-- Under 0<δκk≤1, a diagonal-observable Euler feedback trajectory
+has the uniform bound |a₀| + |λ| max(|c₁|,|c₂|)/(κk). -/
+theorem finiteEulerKernelConnectionEvolution_diagonal_observable_bound
+    (h κ k δ λ a₀ c₁ c₂ : ℝ)
+    (initial : FiniteHermitianDensity2 × ℝ)
+    (hinit : initial.2 = a₀)
+    (hκ : 0 < κ) (hk : 0 < k) (hδ : 0 < δ)
+    (hstep : δ * κ * k ≤ 1) :
+    ∀ n,
+      |(finiteEulerKernelConnectionEvolution h κ k δ λ
+        (finiteDiagonalObservableReadout c₁ c₂) initial n).2| ≤
+          |a₀| + |λ| * max |c₁| |c₂| / (κ * k) := by
+  have hκk : 0 < κ * k := mul_pos hκ hk
+  have hstep' : δ * (κ * k) ≤ 1 := by nlinarith
+  have hstable := finiteEulerDampingFactor_stable
+    (κ * k) δ hκk hδ hstep'
+  have hbound := finiteKernelConnectionEvolution_diagonal_observable_bound
+    (δ * h) (finiteEulerDampingFactor (κ * k) δ) (δ * λ)
+    a₀ c₁ c₂ initial hinit hstable.1 hstable.2
+  intro n
+  change |(finiteKernelConnectionEvolution h κ k δ λ
+    (finiteDiagonalObservableReadout c₁ c₂) initial n).2| ≤
+      |a₀| + |λ| * max |c₁| |c₂| / (κ * k)
+  calc
+    |(finiteKernelConnectionEvolution
+        (δ * h) (finiteEulerDampingFactor (κ * k) δ) (δ * λ)
+        (finiteDiagonalObservableReadout c₁ c₂) initial n).2| ≤
+        |a₀| + |δ * λ| * max |c₁| |c₂| /
+          (1 - finiteEulerDampingFactor (κ * k) δ) := hbound n
+    _ = |a₀| + |λ| * max |c₁| |c₂| / (κ * k) := by
+      simp only [finiteEulerDampingFactor]
+      rw [abs_mul, abs_of_pos hδ]
+      field_simp [ne_of_gt hδ, ne_of_gt hκk]
+      ring
 
 
 end CRPCRD.Omnidirectional
