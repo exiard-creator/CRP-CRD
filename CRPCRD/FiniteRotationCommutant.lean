@@ -144,7 +144,7 @@ theorem coordinate_rotation_commutant_is_scalar
     · exact hdiag.2.2.2.2.1
     · exact hdiag.2.2.2.2.2
     · simp [c]
-      exact hcoeff.2.symm.trans hcoeff.1
+      exact (hcoeff.1.trans hcoeff.2.symm).symm
   refine ⟨c, ?_⟩
   intro v
   have hv : v = v 0 • basisX3 + v 1 • basisY3 + v 2 • basisZ3 := by
