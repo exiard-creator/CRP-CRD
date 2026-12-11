@@ -250,8 +250,12 @@ from Sections 8, 10, and 16 of the first paper:
   proves that distinguishable records force unchanged system states
   to be orthogonal. The general Hilbert-space unitary interaction
   theorem remains unformalized.
-- Theorem 8.28 and Proposition 8.29: redundant environment records
-  and independently accessible, mutually agreeing pointer labels.
+- Proposition 8.29: FiniteBroadcastRecords.lean formalizes the
+  finite-fragment overlap product and proves that one discarded
+  fragment with orthogonal records removes all off-diagonal branch
+  coherence. Theorem 8.28's general spectrum-broadcast measurement
+  protocol, independent observer readouts, and nondisturbing
+  consensus remain unformalized.
 - Corollary 10.2 and Theorem 10.7: canonical commutator and the
   decomposition of momentum variance into phase-gradient variance
   and amplitude Fisher information.
@@ -825,6 +829,7 @@ in progress:
 - Two-level diagonal effects with probability bounds, uniqueness within the diagonal class, finite diagonal POVM normalization, and a norm-preserving square-root Naimark lift with matching pointer-sector weights.
 - Two-branch finite apparatus-overlap decoherence, quantitative off-diagonal suppression, orthogonal-record cancellation, and preservation of the total correlated branch norm.
 - Finite repeatable-record overlap identity and orthogonality of unchanged system states for distinguishable records.
+- Finite multi-fragment record-overlap product, orthogonal-record suppression of off-diagonal coherence, and normalized branch populations.
 - Idempotent pointer-projector commutant equivalence with invariance of range and kernel.
 - The noncommutative CHSH square identity for binary involutions with cross-party commutation.
 
@@ -834,9 +839,10 @@ the 34-module import set found no `sorry`, `admit`, or `axiom`
 placeholders. The subsequently added FinitePullbackConnection.lean,
 FiniteHermitianCurrent.lean, FiniteDiagonalPOVM.lean,
 FiniteCHSHOperator.lean, FiniteDecoherence.lean,
-FiniteRepeatableRecords.lean, and FinitePointerCommutant.lean,
-together with the latest TwoTurnReturn.lean additions, were checked
-separately and contain none. These source scans are not a substitute for compilation. Warnings previously reported
+FiniteRepeatableRecords.lean, FinitePointerCommutant.lean,
+and FiniteBroadcastRecords.lean, together with the latest
+TwoTurnReturn.lean additions, were checked separately and contain
+none. These source scans are not a substitute for compilation. Warnings previously reported
 in AbstractIndependence.lean concerned unreachable tactics and
 redundant `ring` calls; they did not prevent the earlier full build
 from succeeding. No claim is made that the full source papers, their
