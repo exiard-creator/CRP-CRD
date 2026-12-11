@@ -183,25 +183,6 @@ theorem equivariant_bivector_map_vanishes_on_plane12
   · rw [← h12 plane12Bivector, quarterTurn12Bivector_fixes_plane12]
   · rw [← h34 plane12Bivector, quarterTurn34Bivector_fixes_plane12]
 
-/-- If an equivariant linear map is additionally known to be
-determined by the 12-plane bivector coordinate, the stabilizer
-argument forces that map to vanish. The additional determination
-hypothesis is stated explicitly rather than inferred. -/
-theorem equivariant_bivector_map_eq_zero_of_plane12_spanning
-    (T : Bivector4 →ₗ[ℝ] Vec4)
-    (h12 : ∀ b, T (quarterTurn12Bivector b) =
-      quarterTurn12 (T b))
-    (h34 : ∀ b, T (quarterTurn34Bivector b) =
-      quarterTurn34 (T b))
-    (hspan : ∀ b, ∃ c : ℝ, b = c • plane12Bivector) :
-    T = 0 := by
-  apply LinearMap.ext
-  intro b
-  obtain ⟨c, rfl⟩ := hspan b
-  rw [map_smul, equivariant_bivector_map_vanishes_on_plane12 T h12 h34]
-  simp
-
-
 /-- Euclidean inner product on the six bivector coordinates. -/
 def dotBivector4 (b c : Bivector4) : ℝ :=
   b 0 * c 0 + b 1 * c 1 + b 2 * c 2 +
