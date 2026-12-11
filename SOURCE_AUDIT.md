@@ -389,10 +389,13 @@ from the first paper:
 - Theorem 22.7: FiniteTransverseShear.lean proves the
   three-coordinate Euclidean identity
   C = (m/(2ℏ))∇ρ × v = (m/(2ℏ))∇logρ × j, with j = ρv,
-  orthogonality to both input directions, and a nondegeneracy
-  criterion via equality in Cauchy–Schwarz. The manifold Hodge
-  identities, phase-defect condition, and full current-curl/
-  vorticity decomposition remain unformalized.
+  and orthogonality to both input directions.
+- Proposition 22.8: CrossProduct.lean proves that the coordinate
+  cross product vanishes exactly when one input is zero or the
+  second is a scalar multiple of the first. FiniteTransverseShear.lean
+  transfers this degeneracy criterion to C when its prefactor is
+  nonzero. The manifold Hodge identities, phase-defect condition,
+  and full current-curl/vorticity decomposition remain unformalized.
 - Propositions 22.9–22.11: nonzero-amplitude tangency and
   degeneracy conditions, preserved one-coordinate classes, and
   transverse-potential creation from a vanishing Hodge relation.
