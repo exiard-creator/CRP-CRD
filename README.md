@@ -172,3 +172,7 @@ CRPCRD.FiniteDimensionalIsometryExtension packages Mathlib's LinearIsometry.exte
 
 The finite-dimensional extension module now also upgrades the extended isometry to a linear isometric equivalence: injectivity of a linear isometry plus finite dimensionality gives surjectivity. It records preservation of the inner product and settles the zero-vector equal-norm case. The remaining finite-dimensional gap is constructing the initial local isometry between the one-dimensional spans of arbitrary nonzero equal-norm vectors. No Lean build has yet verified these additions.
 The equivalence interface now exposes separate norm-preservation, injectivity, and surjectivity lemmas, making the properties needed by later transitivity arguments directly reusable. These additions are source-reviewed against the Mathlib v4.19.0 API but remain unverified by a repository Lean build.
+
+### Finite rotation covariance — cross-product consequences
+
+`Finite3DRotationCovariance.lean` now carries the cyclic coordinate rotation through the cross product: the squared norm of the generated cross-product vector is unchanged, and the two orthogonality identities remain valid after rotation. `FiniteSO3HalfTurns.lean` adds the corresponding squared-cross-product-norm invariance for the three coordinate half-turns. These are additional exact checks for the finite subgroup elements represented in the files; they do not establish covariance under arbitrary rotations in SO(3), nor the full classification of Theorem 13.4. The additions have not been checked by a Lean build.
