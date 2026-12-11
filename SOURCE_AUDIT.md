@@ -256,9 +256,13 @@ from Sections 8, 10, and 16 of the first paper:
   coherence. Theorem 8.28's general spectrum-broadcast measurement
   protocol, independent observer readouts, and nondisturbing
   consensus remain unformalized.
-- Corollary 10.2 and Theorem 10.7: canonical commutator and the
-  decomposition of momentum variance into phase-gradient variance
-  and amplitude Fisher information.
+- Corollary 10.2: the canonical commutator remains unformalized.
+- Theorem 10.7: FiniteFisherInformation.lean proves the finite
+  weighted-sum amplitude–phase decomposition of momentum variance
+  into phase-gradient variance and the nonnegative Fisher term
+  (ℏ²/4)Σ(ρ′)²/ρ for positive normalized weights. The continuum
+  differential operator, integration-by-parts identity, uncertainty
+  inequality, and Gaussian equality case remain unformalized.
 - Theorem 16.7: FiniteCHSHOperator.lean proves the general
   noncommutative square identity C² = 4I − [A₀,A₁][B₀,B₁] for
   involutive observables with cross-party commutation. BellCHSH.lean
@@ -834,6 +838,7 @@ in progress:
 - Two-branch finite apparatus-overlap decoherence, quantitative off-diagonal suppression, orthogonal-record cancellation, and preservation of the total correlated branch norm.
 - Finite repeatable-record overlap identity and orthogonality of unchanged system states for distinguishable records.
 - Finite multi-fragment record-overlap product, orthogonal-record suppression of off-diagonal coherence, and normalized branch populations.
+- Finite amplitude–phase momentum-variance decomposition into phase-gradient variance and nonnegative Fisher information.
 - Idempotent pointer-projector commutant equivalence with invariance of range and kernel.
 - The noncommutative CHSH square identity for binary involutions with cross-party commutation.
 
@@ -845,9 +850,9 @@ placeholders. The subsequently added FinitePullbackConnection.lean,
 FiniteHermitianCurrent.lean, FiniteDiagonalPOVM.lean,
 FiniteCHSHOperator.lean, FiniteDecoherence.lean,
 FiniteRepeatableRecords.lean, FinitePointerCommutant.lean,
-and FiniteBroadcastRecords.lean, together with the latest
-TwoTurnReturn.lean additions, were checked separately and contain
-none. These source scans are not a substitute for compilation. Warnings previously reported
+FiniteBroadcastRecords.lean and FiniteFisherInformation.lean,
+together with the latest TwoTurnReturn.lean additions, were checked
+separately and contain none. These source scans are not a substitute for compilation. Warnings previously reported
 in AbstractIndependence.lean concerned unreachable tactics and
 redundant `ring` calls; they did not prevent the earlier full build
 from succeeding. No claim is made that the full source papers, their
