@@ -263,7 +263,7 @@ theorem cross3_eq_zero_iff_parallel (a b : Vec3) :
         exact ha ((normSq3_eq_zero_iff a).mp hz)
       have htriple := cross3_left_triple_product a b
       rw [hcross] at htriple
-      simp only [cross3, Pi.zero_apply] at htriple
+      simp [cross3] at htriple
       have hcoord : ∀ i, normSq3 a * b i = dot3 a b * a i := by
         intro i
         have hi := congrFun htriple i
