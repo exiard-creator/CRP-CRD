@@ -799,9 +799,10 @@ in progress:
 No full `lake build` has been run on the current repository
 state after the additions listed above. The preceding static scan of
 the 34-module import set found no `sorry`, `admit`, or `axiom`
-placeholders; the subsequently added FinitePullbackConnection.lean
-and FiniteHermitianCurrent.lean were checked separately and also
-contain none. These source scans are not a substitute for compilation. Warnings previously reported
+placeholders. The subsequently added FinitePullbackConnection.lean
+and FiniteHermitianCurrent.lean, together with the latest
+TwoTurnReturn.lean additions, were checked separately and contain
+none. These source scans are not a substitute for compilation. Warnings previously reported
 in AbstractIndependence.lean concerned unreachable tactics and
 redundant `ring` calls; they did not prevent the earlier full build
 from succeeding. No claim is made that the full source papers, their
