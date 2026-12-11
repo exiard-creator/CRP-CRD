@@ -112,8 +112,12 @@ theorem squaredRadiusBranchProfile_monotone
   have hdiff : 0 ≤ y - x := sub_nonneg.mpr hxy
   have h := hadd x (y - x) hx hdiff
   have hnon := hnonneg (y - x) hdiff
-  rw [← h]
-  linarith
+  calc
+    squaredRadiusBranchProfile f x ≤
+        squaredRadiusBranchProfile f x +
+          squaredRadiusBranchProfile f (y - x) :=
+      le_add_of_nonneg_right hnon
+    _ = squaredRadiusBranchProfile f y := h.symm
 
 /-- The normalized additive squared-radius profile agrees with the
 identity on every nonnegative natural number. -/
