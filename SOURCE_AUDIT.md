@@ -215,8 +215,12 @@ from Sections 8, 10, and 16 of the first paper:
   continuous unitary invariance and orthogonal additivity. The current
   finite Gram and pure-kernel results establish positivity identities,
   not this characterization theorem.
-- Theorem 8.17 and Corollary 8.18: derivation of affine positive
-  normalized outcome readouts as POVMs.
+- Theorem 8.17 and Corollary 8.18: FiniteDiagonalPOVM.lean
+  formalizes the two-level diagonal-effect specialization, including
+  probability bounds, uniqueness within the diagonal class, and
+  normalization of finite diagonal POVM outcomes. The general
+  representation of arbitrary affine positive readouts by
+  non-diagonal Hermitian effects remains unformalized.
 - Theorem 8.19 and Proposition 8.20: enlarged-system dilation of
   generalized measurements and the distinction between outcome
   probabilities and conditional post-measurement states.
@@ -795,14 +799,15 @@ in progress:
 
 - Discrete pullback of edge connections, compatibility with exact gauge changes, triangle-curvature and path-integral pullback, closed-loop additive holonomy invariance, and functoriality under composition.
 - Finite Hermitian-coupling quantum edge-current antisymmetry and total-divergence cancellation.
+- Two-level diagonal effects with probability bounds, uniqueness within the diagonal class, and finite diagonal POVM normalization.
 
 No full `lake build` has been run on the current repository
 state after the additions listed above. The preceding static scan of
 the 34-module import set found no `sorry`, `admit`, or `axiom`
-placeholders. The subsequently added FinitePullbackConnection.lean
-and FiniteHermitianCurrent.lean, together with the latest
-TwoTurnReturn.lean additions, were checked separately and contain
-none. These source scans are not a substitute for compilation. Warnings previously reported
+placeholders. The subsequently added FinitePullbackConnection.lean,
+FiniteHermitianCurrent.lean, and FiniteDiagonalPOVM.lean, together
+with the latest TwoTurnReturn.lean additions, were checked separately
+and contain none. These source scans are not a substitute for compilation. Warnings previously reported
 in AbstractIndependence.lean concerned unreachable tactics and
 redundant `ring` calls; they did not prevent the earlier full build
 from succeeding. No claim is made that the full source papers, their
