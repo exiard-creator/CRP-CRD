@@ -196,4 +196,61 @@ theorem squaredRadiusBranchProfile_nat_mul
               push_cast
               ring
 
+
+/-- Additivity and unit normalization determine the profile at every
+positive reciprocal natural number. -/
+theorem squaredRadiusBranchProfile_reciprocal
+    (f : ℝ → ℝ)
+    (hadd : ∀ x y : ℝ, 0 ≤ x → 0 ≤ y →
+      squaredRadiusBranchProfile f (x + y) =
+        squaredRadiusBranchProfile f x +
+          squaredRadiusBranchProfile f y)
+    (hone : squaredRadiusBranchProfile f 1 = 1)
+    (n : ℕ) (hn : 0 < n) :
+    squaredRadiusBranchProfile f (1 / (n : ℝ)) =
+      1 / (n : ℝ) := by
+  have hnR : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.ne_of_gt hn)
+  have hmul := squaredRadiusBranchProfile_nat_mul
+    f hadd n (1 / (n : ℝ)) (by positivity)
+  have harg : (n : ℝ) * (1 / (n : ℝ)) = 1 := by
+    field_simp
+  rw [harg, hone] at hmul
+  have hcancel :
+      (n : ℝ) * squaredRadiusBranchProfile f (1 / (n : ℝ)) =
+        (n : ℝ) * (1 / (n : ℝ)) := by
+    simpa [harg] using hmul.symm
+  exact mul_left_cancel₀ hnR hcancel
+
+/-- The normalized additive profile agrees with the identity on all
+nonnegative fractions with natural numerator and positive natural
+denominator. This is the rational-data step toward uniqueness in
+Theorem 8.14; the extension from rational to arbitrary real inputs
+still requires an order-density argument. -/
+theorem squaredRadiusBranchProfile_nat_div
+    (f : ℝ → ℝ)
+    (hadd : ∀ x y : ℝ, 0 ≤ x → 0 ≤ y →
+      squaredRadiusBranchProfile f (x + y) =
+        squaredRadiusBranchProfile f x +
+          squaredRadiusBranchProfile f y)
+    (hone : squaredRadiusBranchProfile f 1 = 1)
+    (m n : ℕ) (hn : 0 < n) :
+    squaredRadiusBranchProfile f ((m : ℝ) / (n : ℝ)) =
+      (m : ℝ) / (n : ℝ) := by
+  have hrec := squaredRadiusBranchProfile_reciprocal
+    f hadd hone n hn
+  have hmul := squaredRadiusBranchProfile_nat_mul
+    f hadd m (1 / (n : ℝ)) (by positivity)
+  have hratio : (m : ℝ) * (1 / (n : ℝ)) =
+      (m : ℝ) / (n : ℝ) := by
+    field_simp
+  calc
+    squaredRadiusBranchProfile f ((m : ℝ) / (n : ℝ)) =
+        squaredRadiusBranchProfile f ((m : ℝ) * (1 / (n : ℝ))) := by
+          congr 1
+          exact hratio.symm
+    _ = (m : ℝ) * squaredRadiusBranchProfile f (1 / (n : ℝ)) := hmul
+    _ = (m : ℝ) / (n : ℝ) := by
+          rw [hrec]
+          exact hratio
+
 end CRPCRD
