@@ -1,6 +1,7 @@
 import Mathlib
 import CRPCRD.AbstractBranchWeightEquation
 import CRPCRD.AbstractRadialBranchWeight
+import CRPCRD.FiniteDimensionalOrthogonalUnit
 
 /-!
 # Finite-dimensional quadratic branch-weight theorem
@@ -132,5 +133,25 @@ theorem finiteDimensional_unitaryInvariant_branchWeight_eq_normSq
         finiteDimensionalNonnegativeRadialProfile,
         max_eq_right (norm_nonneg x)]
     _ = ‖x‖ ^ 2 := hquadratic ‖x‖ (norm_nonneg x)
+
+
+/-- Finite-dimensional complex Hilbert-space form of Theorem 8.14.
+The dimension bound itself supplies the required orthogonal unit
+direction, so no auxiliary vector needs to be provided. -/
+theorem finiteDimensional_unitaryInvariant_branchWeight_eq_normSq_of_dim_ge_two
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [FiniteDimensional ℂ E]
+    (w : E → ℝ) (e : E)
+    (he : ‖e‖ = 1)
+    (hdim : 2 ≤ finrank ℂ E)
+    (hunitary : ∀ U : E ≃ₗᵢ[ℂ] E, ∀ x : E, w (U x) = w x)
+    (horthAdd : ∀ x y : E, ⟪x, y⟫_ℂ = 0 →
+      w (x + y) = w x + w y)
+    (hnormalized : w e = 1)
+    (hnonneg : ∀ x, 0 ≤ w x) :
+    ∀ x : E, w x = ‖x‖ ^ 2 := by
+  obtain ⟨f, hf, hef⟩ := exists_unit_orthogonal_vector e he hdim
+  exact finiteDimensional_unitaryInvariant_branchWeight_eq_normSq
+    w e f he hf hef hunitary horthAdd hnormalized hnonneg
 
 end CRPCRD
