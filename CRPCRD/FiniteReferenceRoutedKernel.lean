@@ -1,0 +1,86 @@
+import Mathlib
+import CRPCRD.FiniteComplexGramKernel
+
+/-!
+# Finite reference-routed positive kernels
+
+A finite specialization of Theorem 8.5 and Proposition 8.3 in
+"Omnidirectional Complementary Relational Dynamics".
+
+Each directional feature vector is multiplied by its chosen
+unit-modulus transport factor into one common reference fiber.
+The resulting two-point kernel is a Gram kernel, hence Hermitian
+and positive even when the transport phases depend on the endpoint.
+Changing the chosen paths changes the kernel by endpoint holonomy
+factors, preserving positivity.
+-/
+
+namespace CRPCRD.Omnidirectional
+
+/-- Feature values after transporting each endpoint to a common
+reference fiber using its selected path phase. -/
+def finiteReferenceRoutedFeatures {N M : ℕ}
+    (φ : Fin N → Fin M → ℂ) (τ : Fin N → ℂ) :
+    Fin N → Fin M → ℂ :=
+  fun i k => τ i * φ i k
+
+/-- The relation kernel obtained from the reference-routed features. -/
+def finiteReferenceRoutedKernel {N M : ℕ}
+    (φ : Fin N → Fin M → ℂ) (τ : Fin N → ℂ) :
+    Fin N → Fin N → ℂ :=
+  finiteComplexGramKernel (finiteReferenceRoutedFeatures φ τ)
+
+/-- Coherent reference routing preserves Hermiticity. -/
+theorem finiteReferenceRoutedKernel_hermitian {N M : ℕ}
+    (φ : Fin N → Fin M → ℂ) (τ : Fin N → ℂ) (i j : Fin N) :
+    finiteReferenceRoutedKernel φ τ j i =
+      Complex.conj (finiteReferenceRoutedKernel φ τ i j) :=
+  finiteComplexGramKernel_hermitian (finiteReferenceRoutedFeatures φ τ) i j
+
+/-- Coherent reference routing preserves positive semidefiniteness,
+without requiring the transport phase to be independent of direction. -/
+theorem finiteReferenceRoutedKernel_positive {N M : ℕ}
+    (φ : Fin N → Fin M → ℂ) (τ : Fin N → ℂ)
+    (c : Fin N → ℂ) :
+    0 ≤
+      (finiteComplexKernelQuadratic
+        (finiteReferenceRoutedKernel φ τ) c).re ∧
+      (finiteComplexKernelQuadratic
+        (finiteReferenceRoutedKernel φ τ) c).im = 0 :=
+  finiteComplexGramKernel_positive
+    (finiteReferenceRoutedFeatures φ τ) c
+
+/-- The path-change law: changing the route to each endpoint by a
+unitary phase ρᵢ multiplies the two-point kernel by the inverse phase
+at its first endpoint and the phase at its second endpoint. -/
+theorem finiteReferenceRoutedKernel_path_change {N M : ℕ}
+    (φ : Fin N → Fin M → ℂ) (τ ρ : Fin N → ℂ)
+    (hρ : ∀ i, Complex.normSq (ρ i) = 1)
+    (i j : Fin N) :
+    finiteReferenceRoutedKernel φ (fun a => ρ a * τ a) i j =
+      Complex.conj (ρ i) *
+        finiteReferenceRoutedKernel φ τ i j * ρ j := by
+  unfold finiteReferenceRoutedKernel finiteReferenceRoutedFeatures
+    finiteComplexGramKernel
+  simp only [Complex.conj_mul]
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro k hk
+  ring
+
+/-- A unit-modulus route change leaves the diagonal population
+unchanged. -/
+theorem finiteReferenceRoutedKernel_diagonal_path_invariant
+    {N M : ℕ} (φ : Fin N → Fin M → ℂ)
+    (τ ρ : Fin N → ℂ) (hρ : ∀ i, Complex.normSq (ρ i) = 1)
+    (i : Fin N) :
+    finiteReferenceRoutedKernel φ (fun a => ρ a * τ a) i i =
+      finiteReferenceRoutedKernel φ τ i i := by
+  rw [finiteReferenceRoutedKernel_path_change φ τ ρ hρ i i]
+  have hunit : Complex.conj (ρ i) * ρ i = 1 := by
+    rw [← Complex.normSq_eq_conj_mul_self, hρ]
+    norm_num
+  rw [hunit]
+  ring
+
+end CRPCRD.Omnidirectional
