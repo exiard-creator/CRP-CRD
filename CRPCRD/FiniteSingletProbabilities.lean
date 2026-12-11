@@ -54,13 +54,10 @@ theorem singletBinaryJointProbability_nonneg
   have hcs := dot3_cauchy_schwarz_sq a b
   have hsq : (dot3 a b) ^ 2 ≤ 1 := by
     nlinarith [hcs, ha, hb]
-  have habs : |dot3 a b| ≤ 1 := by
-    simpa using (Real.abs_le_sqrt hsq)
-  have habs' := abs_le.mp habs
   rw [singletBinaryJointProbability_eq_dot_formula]
   cases s <;> cases t <;>
     simp [singletOutcomeSign] <;>
-    linarith
+    nlinarith [hsq]
 
 /-- The first-party marginal is 1/2 and is independent of b. -/
 theorem singletBinaryJointProbability_first_marginal
