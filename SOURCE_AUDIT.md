@@ -1051,3 +1051,17 @@ matches the stabilizer mechanism used by the source proof for
 Theorem 13.4 in dimension two. It does not formalize the
 `n ≥ 4` stabilizer argument or the `n = 3` classification
 `T = λ⋆`; Theorem 13.4 as a whole remains unformalized.
+
+### Theorem 8.14 — rational values of the squared-radius profile
+
+AbstractBranchWeightEquation.lean now derives the reciprocal values
+g(1/n) = 1/n for positive natural n, and then
+g(m/n) = m/n for natural m and positive natural n, from the
+nonnegative-domain additive law and unit normalization. The argument
+uses natural-number homogeneity and cancellation by a nonzero
+denominator. This establishes the normalized profile on a dense
+nonnegative rational subset. It does not yet establish the extension
+to every nonnegative real input, prove continuity from the source
+hypotheses, or derive radiality from unitary invariance on a general
+Hilbert space. The new proofs have not yet been locally Lean-build
+verified.
