@@ -239,11 +239,13 @@ from Sections 8, 10, and 16 of the first paper:
 - Corollary 10.2 and Theorem 10.7: canonical commutator and the
   decomposition of momentum variance into phase-gradient variance
   and amplitude Fisher information.
-- The general noncommutative CHSH operator identity in Theorem 16.7.
-  The repository currently proves the classical local bound and the
-  sharp singlet-expectation bound for the explicit finite two-qubit
-  model, but not the operator identity for arbitrary quantum
-  observables.
+- Theorem 16.7: FiniteCHSHOperator.lean proves the general
+  noncommutative square identity C² = 4I − [A₀,A₁][B₀,B₁] for
+  involutive observables with cross-party commutation. BellCHSH.lean
+  proves the classical local bound and the sharp 2√2 bound for the
+  explicit singlet Pauli model. The general operator-norm argument
+  establishing 2√2 for arbitrary quantum observables remains
+  unformalized.
 
 FiniteDensityReadout.lean and FiniteSingletProbabilities.lean cover
 restricted finite-dimensional readout and singlet-probability models;
@@ -805,14 +807,15 @@ in progress:
 - Discrete pullback of edge connections, compatibility with exact gauge changes, triangle-curvature and path-integral pullback, closed-loop additive holonomy invariance, and functoriality under composition.
 - Finite Hermitian-coupling quantum edge-current antisymmetry and total-divergence cancellation.
 - Two-level diagonal effects with probability bounds, uniqueness within the diagonal class, finite diagonal POVM normalization, and a norm-preserving square-root Naimark lift with matching pointer-sector weights.
+- The noncommutative CHSH square identity for binary involutions with cross-party commutation.
 
 No full `lake build` has been run on the current repository
 state after the additions listed above. The preceding static scan of
 the 34-module import set found no `sorry`, `admit`, or `axiom`
 placeholders. The subsequently added FinitePullbackConnection.lean,
-FiniteHermitianCurrent.lean, and FiniteDiagonalPOVM.lean, together
-with the latest TwoTurnReturn.lean additions, were checked separately
-and contain none. These source scans are not a substitute for compilation. Warnings previously reported
+FiniteHermitianCurrent.lean, FiniteDiagonalPOVM.lean, and
+FiniteCHSHOperator.lean, together with the latest TwoTurnReturn.lean
+additions, were checked separately and contain none. These source scans are not a substitute for compilation. Warnings previously reported
 in AbstractIndependence.lean concerned unreachable tactics and
 redundant `ring` calls; they did not prevent the earlier full build
 from succeeding. No claim is made that the full source papers, their
