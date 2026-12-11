@@ -71,7 +71,8 @@ theorem finiteDimensional_extendIsometryEquiv_inner
 
 /-- A zero vector is always mapped to itself by the identity isometry;
 this settles the zero-norm branch of equal-norm transitivity. -/
-theorem zeroVector_equalNorm_isometry :
+theorem zeroVector_equalNorm_isometry
+    {E : Type*} [NormedAddCommGroup E] :
     ∀ x : E, ‖x‖ = ‖(0 : E)‖ → x = 0 := by
   intro x hx
   exact norm_eq_zero.mp (by simpa using hx)
