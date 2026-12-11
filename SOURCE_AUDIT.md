@@ -1229,3 +1229,8 @@ All six four-dimensional coordinate-plane quarter-turns now also have explicit p
 
 
 Verification status: these recent coordinate-rotation and bivector-classification additions have been written to the repository but have not yet been checked by a Lean build. Their mathematical scope is deliberately stated at the finite coordinate-generator level; they should not be treated as fully verified formal proofs until the local build succeeds.
+
+
+### Finite-dimensional unitary transitivity and radiality
+
+`FiniteDimensionalIsometryExtension.lean` now constructs the local complex-linear isometry between the one-dimensional spans of any two nonzero equal-norm vectors: c·x is sent to c·y. The coefficient is extracted uniquely from membership in the singleton span, and equal norms give norm preservation. The existing finite-dimensional extension theorem then produces a global linear isometric equivalence. The zero vector is handled separately. `AbstractRadialBranchWeight.lean` uses this construction to remove the previously explicit transitivity hypothesis and prove that every unitary-invariant weight on a finite-dimensional complex inner-product space depends only on the norm, then factors through a radial profile. This closes the finite-dimensional radiality bridge for Theorem 8.14; the infinite-dimensional case remains open in this formalization. Lean build verification is pending.
