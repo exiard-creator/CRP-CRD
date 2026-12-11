@@ -1150,3 +1150,9 @@ nonneg_rational_density now proves the required nonnegative rational-density pro
 ### Theorem 8.14 — unitary-to-radiality bridge
 
 AbstractRadialBranchWeight.lean now proves the conditional group-action step: if any two equal-norm vectors are related by a complex-linear isometric equivalence, invariance under all such equivalences gives equal-norm invariance and therefore radial factorization. The transitivity premise remains explicit. Establishing this transitivity constructively for arbitrary complex Hilbert spaces remains open, so this is not a complete proof of Theorem 8.14. No new Lean build has been run.
+
+### Theorem 8.14 — finite-dimensional extension of local isometries
+
+FiniteDimensionalIsometryExtension.lean formalizes the extension step available in Mathlib v4.19.0: a complex-linear isometry defined on a subspace of a finite-dimensional complex inner-product space extends to a linear isometry of the entire space. The companion mapping lemma states that a vector in the original subspace retains its prescribed image after extension.
+
+This addresses only the extension stage. It does not construct the initial isometry between the one-dimensional spans of two arbitrary equal-norm vectors, so finite-dimensional unitary transitivity is not yet proved. It also does not cover infinite-dimensional Hilbert spaces. The new declarations have not yet been checked by a Lean build.
