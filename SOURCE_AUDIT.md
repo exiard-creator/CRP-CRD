@@ -1271,3 +1271,8 @@ The finite reference-routed kernel now also includes a gauge-invariance theorem 
 ### Nonnegative phase variance and Fisher lower bound
 
 `FiniteFisherInformation.lean` now proves that for normalized nonnegative finite density weights, the weighted phase-gradient variance is a sum of weighted squares and hence nonnegative. Combining this with the finite amplitude–phase decomposition yields `finiteMomentumVariance_ge_amplitudeFisher`: the momentum variance is bounded below by the amplitude Fisher-information contribution `(ℏ²/4) Σᵢ (ρᵢ')²/ρᵢ`. This is a finite weighted-sum result; the continuum operator-domain and integration-by-parts assumptions remain unformalized. Lean build verification is pending.
+
+
+### Finite complex relational Dirichlet identity
+
+`CRPCRD/FiniteComplexDirichlet.lean` extends the finite graph energy model to complex amplitudes and their rank-one relational kernel. It proves the exact identity `|ψᵢ−ψⱼ|² = |ψᵢ|²+|ψⱼ|²−2 Re Γᵢⱼ`, summed with arbitrary finite weights, and proves nonnegative energy for nonnegative coupling and edge weights. With strictly positive pair weights and positive coupling, zero energy is equivalent to a constant complex amplitude field. This is the finite algebraic specialization of Proposition 9.3; it does not establish the continuous S² integral or L² operator theory. Lean build verification is pending.
