@@ -49,4 +49,43 @@ theorem finiteCHSHOperator_sq
   noncomm_ring [finiteCHSHOperator, finiteOperatorCommutator,
     hA₀, hA₁, hB₀, hB₁, hA₀B₀, hA₀B₁, hA₁B₀, hA₁B₁]
 
+
+/--
+If either party's two binary observables commute, the CHSH square
+collapses to four times the identity. In particular, noncommutativity
+on both sides is necessary for a nontrivial commutator correction.
+-/
+theorem finiteCHSHOperator_sq_of_A_commute
+    (A₀ A₁ B₀ B₁ : R)
+    (hA₀ : A₀ * A₀ = 1) (hA₁ : A₁ * A₁ = 1)
+    (hB₀ : B₀ * B₀ = 1) (hB₁ : B₁ * B₁ = 1)
+    (hA₀B₀ : A₀ * B₀ = B₀ * A₀)
+    (hA₀B₁ : A₀ * B₁ = B₁ * A₀)
+    (hA₁B₀ : A₁ * B₀ = B₀ * A₁)
+    (hA₁B₁ : A₁ * B₁ = B₁ * A₁)
+    (hAcomm : A₀ * A₁ = A₁ * A₀) :
+    finiteCHSHOperator A₀ A₁ B₀ B₁ *
+      finiteCHSHOperator A₀ A₁ B₀ B₁ = 4 * (1 : R) := by
+  rw [finiteCHSHOperator_sq A₀ A₁ B₀ B₁
+    hA₀ hA₁ hB₀ hB₁ hA₀B₀ hA₀B₁ hA₁B₀ hA₁B₁]
+  simp [finiteOperatorCommutator, hAcomm]
+  ring
+
+/-- Symmetric version: commuting B observables also remove the correction. -/
+theorem finiteCHSHOperator_sq_of_B_commute
+    (A₀ A₁ B₀ B₁ : R)
+    (hA₀ : A₀ * A₀ = 1) (hA₁ : A₁ * A₁ = 1)
+    (hB₀ : B₀ * B₀ = 1) (hB₁ : B₁ * B₁ = 1)
+    (hA₀B₀ : A₀ * B₀ = B₀ * A₀)
+    (hA₀B₁ : A₀ * B₁ = B₁ * A₀)
+    (hA₁B₀ : A₁ * B₀ = B₀ * A₁)
+    (hA₁B₁ : A₁ * B₁ = B₁ * A₁)
+    (hBcomm : B₀ * B₁ = B₁ * B₀) :
+    finiteCHSHOperator A₀ A₁ B₀ B₁ *
+      finiteCHSHOperator A₀ A₁ B₀ B₁ = 4 * (1 : R) := by
+  rw [finiteCHSHOperator_sq A₀ A₁ B₀ B₁
+    hA₀ hA₁ hB₀ hB₁ hA₀B₀ hA₀B₁ hA₁B₀ hA₁B₁]
+  simp [finiteOperatorCommutator, hBcomm]
+  ring
+
 end CRPCRD
