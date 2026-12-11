@@ -42,26 +42,45 @@ theorem finiteComplexGramQuadratic_eq_factorized {N M : ℕ}
       ∑ i, ∑ j, ∑ k,
         (Complex.conj (c i) * Complex.conj (φ i k)) *
           (φ j k * c j) := by
-        simp_rw [Finset.mul_sum]
         apply Finset.sum_congr rfl
         intro i hi
         apply Finset.sum_congr rfl
         intro j hj
+        rw [Finset.mul_sum, Finset.sum_mul]
         apply Finset.sum_congr rfl
         intro k hk
         ring
     _ = ∑ k, ∑ i, ∑ j,
         (Complex.conj (c i) * Complex.conj (φ i k)) *
           (φ j k * c j) := by
-        simp_rw [Finset.sum_comm]
+        calc
+          (∑ i, ∑ j, ∑ k,
+              (Complex.conj (c i) * Complex.conj (φ i k)) *
+                (φ j k * c j)) =
+            ∑ i, ∑ k, ∑ j,
+              (Complex.conj (c i) * Complex.conj (φ i k)) *
+                (φ j k * c j) := by
+                  apply Finset.sum_congr rfl
+                  intro i hi
+                  exact Finset.sum_comm
+          _ = ∑ k, ∑ i, ∑ j,
+              (Complex.conj (c i) * Complex.conj (φ i k)) *
+                (φ j k * c j) := Finset.sum_comm
     _ = ∑ k, (∑ i, Complex.conj (c i) * Complex.conj (φ i k)) *
         (∑ j, φ j k * c j) := by
         apply Finset.sum_congr rfl
         intro k hk
-        rw [Finset.sum_mul]
-        apply Finset.sum_congr rfl
-        intro i hi
-        rw [Finset.mul_sum]
+        calc
+          (∑ i, ∑ j,
+              (Complex.conj (c i) * Complex.conj (φ i k)) *
+                (φ j k * c j)) =
+            ∑ i, (Complex.conj (c i) * Complex.conj (φ i k)) *
+              (∑ j, φ j k * c j) := by
+                apply Finset.sum_congr rfl
+                intro i hi
+                exact Finset.mul_sum _ _ _
+          _ = (∑ i, Complex.conj (c i) * Complex.conj (φ i k)) *
+              (∑ j, φ j k * c j) := Finset.sum_mul
     _ = ∑ k, Complex.normSq (∑ i, c i * φ i k) := by
         apply Finset.sum_congr rfl
         intro k hk
