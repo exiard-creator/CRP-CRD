@@ -1145,3 +1145,8 @@ No new Lean build has been run for these additions.
 ### Theorem 8.14 — internal rational-density proof
 
 nonneg_rational_density now proves the required nonnegative rational-density property inside Lean, using Mathlib's Archimedean exists_rat_btwn result and converting the positive rational's canonical numerator and denominator to natural numbers. The new radialBranchProfile_eq_sq theorem applies this result directly, removing the externally supplied density hypothesis from the scalar uniqueness result. This does not close Theorem 8.14: deriving radiality from unitary invariance on arbitrary complex Hilbert spaces and the general projection-measurement conclusion remain unformalized. The new proofs have not been Lean-build verified.
+
+
+### Theorem 8.14 — unitary-to-radiality bridge
+
+AbstractRadialBranchWeight.lean now proves the conditional group-action step: if any two equal-norm vectors are related by a complex-linear isometric equivalence, invariance under all such equivalences gives equal-norm invariance and therefore radial factorization. The transitivity premise remains explicit. Establishing this transitivity constructively for arbitrary complex Hilbert spaces remains open, so this is not a complete proof of Theorem 8.14. No new Lean build has been run.
