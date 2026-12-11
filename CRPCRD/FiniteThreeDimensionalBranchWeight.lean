@@ -91,8 +91,8 @@ theorem dot3_self_eq_branchWeight3 (u : Vec3) :
     dot3 u u = branchWeight3 u := rfl
 
 /-- Squared Cauchy–Schwarz inequality for the three-coordinate inner product. -/
-theorem dot3_cauchy_schwarz_sq (u v : Vec3) :
-    (dot3 u v) ^ 2 ≤ branchWeight3 u * branchWeight3 v :=
-  dot3_cauchy_schwarz_sq u v
+theorem branchWeight3_cauchy_schwarz_sq (u v : Vec3) :
+    (dot3 u v) ^ 2 ≤ branchWeight3 u * branchWeight3 v := by
+  simpa [branchWeight3] using dot3_cauchy_schwarz_sq u v
 
 end CRPCRD.SpatialClosure
