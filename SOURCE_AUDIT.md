@@ -367,8 +367,12 @@ from the first paper:
   FiniteContinuity.lean proves the abstract antisymmetric-current
   identity. Neither formalizes the paper's graph update, regional
   flux construction, or continuum scaling estimate.
-- Theorem 22.5: covariance of the covariant-gradient pair and
-  frame-invariance of the Hodge output.
+- Theorem 22.5: FiniteGaugeCovariantDerivative.lean proves
+  the discrete link-covariant difference transforms by the target
+  vertex phase under simultaneous field and connection gauge
+  transformations. The continuum covariant derivative, real/imaginary
+  one-form pair rotation, wedge invariance, and Hodge-output
+  frame-independence remain unformalized.
 - Proposition 22.18: FiniteHermitianCurrent.lean derives the
   exact discrete local continuity equation from the finite
   Schrödinger vector field. Under Hermitian pair coupling, the
@@ -851,6 +855,7 @@ in progress:
 - Finite amplitude–phase momentum-variance decomposition into phase-gradient variance and nonnegative Fisher information.
 - Finite-dimensional canonical-commutator trace obstruction for nonzero ℏ.
 - Three-coordinate transverse density–phase shear formula, factorization through logarithmic density gradient and current, and orthogonality to both factors.
+- Discrete link-covariant derivative gauge covariance under simultaneous field and connection transformations.
 - Idempotent pointer-projector commutant equivalence with invariance of range and kernel.
 - The noncommutative CHSH square identity for binary involutions with cross-party commutation.
 
@@ -863,9 +868,10 @@ FiniteHermitianCurrent.lean, FiniteDiagonalPOVM.lean,
 FiniteCHSHOperator.lean, FiniteDecoherence.lean,
 FiniteRepeatableRecords.lean, FinitePointerCommutant.lean,
 FiniteBroadcastRecords.lean, FiniteFisherInformation.lean,
-FiniteCCRObstruction.lean and FiniteTransverseShear.lean,
-together with the latest TwoTurnReturn.lean additions, were checked
-separately and contain none. These source scans are not a substitute for compilation. Warnings previously reported
+FiniteCCRObstruction.lean FiniteTransverseShear.lean and
+FiniteGaugeCovariantDerivative.lean, together with the latest
+TwoTurnReturn.lean additions, were checked separately and contain
+none. These source scans are not a substitute for compilation. Warnings previously reported
 in AbstractIndependence.lean concerned unreachable tactics and
 redundant `ring` calls; they did not prevent the earlier full build
 from succeeding. No claim is made that the full source papers, their
