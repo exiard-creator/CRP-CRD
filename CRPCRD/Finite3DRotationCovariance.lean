@@ -69,4 +69,22 @@ theorem cycle3_cross3_right_orthogonal (u v : Vec3) :
   exact dot3_right_cross_eq_zero u v
 
 
+/-- The orientation-preserving cyclic rotation preserves scalar
+triple products, hence preserves oriented volume. -/
+theorem cycle3_scalar_triple_preserved (u v w : Vec3) :
+    dot3 (cycle3 u) (cross3 (cycle3 v) (cycle3 w)) =
+      dot3 u (cross3 v w) := by
+  rw [← cycle3_cross3_covariant, ← cycle3_preserves_dot]
+
+/-- Both orthogonality identities and the oriented volume are
+simultaneously invariant under the cyclic coordinate rotation. -/
+theorem cycle3_spatial_orientation_laws (u v w : Vec3) :
+    dot3 (cycle3 u) (cross3 (cycle3 u) (cycle3 v)) = 0 ∧
+    dot3 (cycle3 v) (cross3 (cycle3 u) (cycle3 v)) = 0 ∧
+    dot3 (cycle3 u) (cross3 (cycle3 v) (cycle3 w)) =
+      dot3 u (cross3 v w) :=
+  ⟨cycle3_cross3_left_orthogonal u v,
+    cycle3_cross3_right_orthogonal u v,
+    cycle3_scalar_triple_preserved u v w⟩
+
 end CRPCRD.SpatialClosure
