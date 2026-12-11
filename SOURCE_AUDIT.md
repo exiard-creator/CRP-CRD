@@ -679,12 +679,13 @@ FiniteUnitaryFeedback.lean gives a two-level discrete-time analogue
 of the paper's unitary kernel–connection feedback. Diagonal unitary
 phase conjugation preserves the Hermitian trace-one positivity
 conditions and composes by addition of phases. The coupled finite
-iteration preserves admissible density states at every step. Its
-connection coordinate is exactly a scalar damped recurrence driven
-by the current state's readout. When the damping factor lies in
-[0,1) and the readout is uniformly bounded by C, the coupled
-evolution satisfies the step-independent bound
-|a₀| + |λ|C/(1−r). This does not formalize the infinite-dimensional
+iteration preserves admissible density states at every step. The
+scalar connection update includes an explicit-Euler specialization
+of ȧ = −κa + λj. A diagonal two-level observable supplies a readout
+whose bound follows directly from the density-state positivity and
+trace-one conditions. When the damping factor lies in [0,1) and
+the readout is uniformly bounded by C, the coupled evolution
+satisfies the step-independent bound |a₀| + |λ|C/(1−r). This does not formalize the infinite-dimensional
 trace-class equation, the general affine operator H(a), the
 matrix-valued connection system, or continuous-time local/global
 well-posedness.
