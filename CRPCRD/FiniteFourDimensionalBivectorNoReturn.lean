@@ -119,6 +119,72 @@ theorem wedge4_basis23 :
   ext i
   fin_cases i <;> simp [wedge4, basis4_2, basis4_3, bivector4_23]
 
+/-- The 01 coordinate-plane quarter-turn is an isometry. -/
+theorem quarterTurn4_01_preserves_dot (u v : Vec4) :
+    dot4 (quarterTurn4_01 u) (quarterTurn4_01 v) = dot4 u v := by
+  simp [dot4, quarterTurn4_01, coordinatePlaneQuarterTurn]
+  ring
+
+theorem quarterTurn4_01_fourth_power (v : Vec4) :
+    quarterTurn4_01 (quarterTurn4_01 (quarterTurn4_01 (quarterTurn4_01 v))) = v := by
+  ext i
+  fin_cases i <;> simp [quarterTurn4_01, coordinatePlaneQuarterTurn]
+
+/-- The 02 coordinate-plane quarter-turn is an isometry. -/
+theorem quarterTurn4_02_preserves_dot (u v : Vec4) :
+    dot4 (quarterTurn4_02 u) (quarterTurn4_02 v) = dot4 u v := by
+  simp [dot4, quarterTurn4_02, coordinatePlaneQuarterTurn]
+  ring
+
+theorem quarterTurn4_02_fourth_power (v : Vec4) :
+    quarterTurn4_02 (quarterTurn4_02 (quarterTurn4_02 (quarterTurn4_02 v))) = v := by
+  ext i
+  fin_cases i <;> simp [quarterTurn4_02, coordinatePlaneQuarterTurn]
+
+/-- The 03 coordinate-plane quarter-turn is an isometry. -/
+theorem quarterTurn4_03_preserves_dot (u v : Vec4) :
+    dot4 (quarterTurn4_03 u) (quarterTurn4_03 v) = dot4 u v := by
+  simp [dot4, quarterTurn4_03, coordinatePlaneQuarterTurn]
+  ring
+
+theorem quarterTurn4_03_fourth_power (v : Vec4) :
+    quarterTurn4_03 (quarterTurn4_03 (quarterTurn4_03 (quarterTurn4_03 v))) = v := by
+  ext i
+  fin_cases i <;> simp [quarterTurn4_03, coordinatePlaneQuarterTurn]
+
+/-- The 12 coordinate-plane quarter-turn is an isometry. -/
+theorem quarterTurn4_12_preserves_dot (u v : Vec4) :
+    dot4 (quarterTurn4_12 u) (quarterTurn4_12 v) = dot4 u v := by
+  simp [dot4, quarterTurn4_12, coordinatePlaneQuarterTurn]
+  ring
+
+theorem quarterTurn4_12_fourth_power (v : Vec4) :
+    quarterTurn4_12 (quarterTurn4_12 (quarterTurn4_12 (quarterTurn4_12 v))) = v := by
+  ext i
+  fin_cases i <;> simp [quarterTurn4_12, coordinatePlaneQuarterTurn]
+
+/-- The 13 coordinate-plane quarter-turn is an isometry. -/
+theorem quarterTurn4_13_preserves_dot (u v : Vec4) :
+    dot4 (quarterTurn4_13 u) (quarterTurn4_13 v) = dot4 u v := by
+  simp [dot4, quarterTurn4_13, coordinatePlaneQuarterTurn]
+  ring
+
+theorem quarterTurn4_13_fourth_power (v : Vec4) :
+    quarterTurn4_13 (quarterTurn4_13 (quarterTurn4_13 (quarterTurn4_13 v))) = v := by
+  ext i
+  fin_cases i <;> simp [quarterTurn4_13, coordinatePlaneQuarterTurn]
+
+/-- The 23 coordinate-plane quarter-turn is an isometry. -/
+theorem quarterTurn4_23_preserves_dot (u v : Vec4) :
+    dot4 (quarterTurn4_23 u) (quarterTurn4_23 v) = dot4 u v := by
+  simp [dot4, quarterTurn4_23, coordinatePlaneQuarterTurn]
+  ring
+
+theorem quarterTurn4_23_fourth_power (v : Vec4) :
+    quarterTurn4_23 (quarterTurn4_23 (quarterTurn4_23 (quarterTurn4_23 v))) = v := by
+  ext i
+  fin_cases i <;> simp [quarterTurn4_23, coordinatePlaneQuarterTurn]
+
 /-- Each pair of complementary quarter-turns fixes the relevant
 oriented coordinate bivector. -/
 theorem quarterTurn4_01_fixes_bivector01 :
