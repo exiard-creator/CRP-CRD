@@ -1,0 +1,96 @@
+import Mathlib
+
+/-!
+# A four-dimensional stabilizer obstruction
+
+This module isolates the coordinate fixed-vector argument used by the
+n ≥ 4 nonexistence part of Theorem 13.4. Two independent proper
+quarter-turns stabilize the oriented 12-plane area coordinate. Their
+common fixed subspace in the vector representation is zero.
+
+This is a coordinate stabilizer lemma only. It does not yet define the
+full exterior-square representation or formalize the equivariant-map
+classification in Theorem 13.4.
+-/
+
+namespace CRPCRD.SpatialClosure
+
+/-- A four-dimensional real coordinate vector. -/
+abbrev Vec4 := Fin 4 → ℝ
+
+/-- Proper quarter-turn in the first coordinate plane. -/
+def quarterTurn12 (v : Vec4) : Vec4 :=
+  ![-v 1, v 0, v 2, v 3]
+
+/-- Proper quarter-turn in the complementary coordinate plane. -/
+def quarterTurn34 (v : Vec4) : Vec4 :=
+  ![v 0, v 1, -v 3, v 2]
+
+/-- The two stabilizer rotations are both of order four. -/
+theorem quarterTurn12_fourth_power (v : Vec4) :
+    quarterTurn12 (quarterTurn12 (quarterTurn12 (quarterTurn12 v))) = v := by
+  ext i
+  fin_cases i <;> simp [quarterTurn12]
+
+theorem quarterTurn34_fourth_power (v : Vec4) :
+    quarterTurn34 (quarterTurn34 (quarterTurn34 (quarterTurn34 v))) = v := by
+  ext i
+  fin_cases i <;> simp [quarterTurn34]
+
+/-- The oriented area coordinate of the 12-plane is invariant under
+the quarter-turn in that plane. -/
+def area12 (u v : Vec4) : ℝ :=
+  u 0 * v 1 - u 1 * v 0
+
+theorem quarterTurn12_preserves_area12 (u v : Vec4) :
+    area12 (quarterTurn12 u) (quarterTurn12 v) = area12 u v := by
+  simp [area12, quarterTurn12]
+  ring
+
+/-- The complementary-plane quarter-turn leaves the 12-plane area
+coordinate unchanged. -/
+theorem quarterTurn34_preserves_area12 (u v : Vec4) :
+    area12 (quarterTurn34 u) (quarterTurn34 v) = area12 u v := by
+  rfl
+
+/-- A vector fixed by the first-plane quarter-turn has zero first
+two coordinates. -/
+theorem quarterTurn12_fixed_first_coordinates (v : Vec4)
+    (h : quarterTurn12 v = v) :
+    v 0 = 0 ∧ v 1 = 0 := by
+  have h0 := congrFun h 0
+  have h1 := congrFun h 1
+  simp [quarterTurn12] at h0 h1
+  constructor <;> linarith
+
+/-- A vector fixed by the complementary-plane quarter-turn has zero
+last two coordinates. -/
+theorem quarterTurn34_fixed_last_coordinates (v : Vec4)
+    (h : quarterTurn34 v = v) :
+    v 2 = 0 ∧ v 3 = 0 := by
+  have h2 := congrFun h 2
+  have h3 := congrFun h 3
+  simp [quarterTurn34] at h2 h3
+  constructor <;> linarith
+
+/-- The common fixed subspace of the two stabilizer rotations is
+trivial. -/
+theorem common_stabilizer_fixed_vector_eq_zero (v : Vec4)
+    (h12 : quarterTurn12 v = v)
+    (h34 : quarterTurn34 v = v) :
+    v = 0 := by
+  obtain ⟨h0, h1⟩ := quarterTurn12_fixed_first_coordinates v h12
+  obtain ⟨h2, h3⟩ := quarterTurn34_fixed_last_coordinates v h34
+  funext i
+  fin_cases i <;> simp [h0, h1, h2, h3]
+
+/-- Any output invariant under both stabilizer rotations must vanish.
+This is the fixed-vector obstruction in the coordinate n = 4 model. -/
+theorem stabilizer_invariant_output_eq_zero
+    (F : ℝ → Vec4) (x : ℝ)
+    (h12 : quarterTurn12 (F x) = F x)
+    (h34 : quarterTurn34 (F x) = F x) :
+    F x = 0 :=
+  common_stabilizer_fixed_vector_eq_zero (F x) h12 h34
+
+end CRPCRD.SpatialClosure
