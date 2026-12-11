@@ -359,4 +359,53 @@ theorem squaredRadiusBranchProfile_eq_at_limit_of_rational_sequence_of_continuou
     f hadd hone x q hq_rational hq_limit
     (squaredRadiusBranchProfile_continuousAt_of_continuousAt f x hf)
 
+
+/--
+Order-density of nonnegative rational inputs, together with
+nonnegativity, additivity, and unit normalization, determines the
+squared-radius profile at every nonnegative real input.  The density
+hypothesis is stated explicitly as the existence of a natural
+numerator and positive natural denominator between any two distinct
+nonnegative reals.  Thus this theorem isolates the order-theoretic
+rational-density step without hiding it inside a chosen sequence.
+-/
+theorem squaredRadiusBranchProfile_eq_id_of_rational_density
+    (f : ℝ → ℝ)
+    (hadd : ∀ x y : ℝ, 0 ≤ x → 0 ≤ y →
+      squaredRadiusBranchProfile f (x + y) =
+        squaredRadiusBranchProfile f x +
+          squaredRadiusBranchProfile f y)
+    (hone : squaredRadiusBranchProfile f 1 = 1)
+    (hnonneg : ∀ x : ℝ, 0 ≤ x →
+      0 ≤ squaredRadiusBranchProfile f x)
+    (hdense : ∀ a b : ℝ, 0 ≤ a → a < b →
+      ∃ m n : ℕ, 0 < n ∧
+        a < (m : ℝ) / (n : ℝ) ∧
+        (m : ℝ) / (n : ℝ) < b)
+    (x : ℝ) (hx : 0 ≤ x) :
+    squaredRadiusBranchProfile f x = x := by
+  have hmono := squaredRadiusBranchProfile_monotone
+    f hadd hnonneg
+  by_cases hle : squaredRadiusBranchProfile f x ≤ x
+  · rcases lt_or_eq_of_le hle with hlt | heq
+    · obtain ⟨m, n, hn, hleft, hright⟩ :=
+        hdense (squaredRadiusBranchProfile f x) x
+          (hnonneg x hx) hlt
+      have hq := squaredRadiusBranchProfile_nat_div
+        f hadd hone m n hn
+      have hbound := hmono (le_of_lt hright)
+        (le_trans (hnonneg x hx) (le_of_lt hleft))
+      rw [hq] at hbound
+      linarith
+    · exact heq
+  · have hlt : x < squaredRadiusBranchProfile f x :=
+      lt_of_not_ge hle
+    obtain ⟨m, n, hn, hleft, hright⟩ :=
+      hdense x (squaredRadiusBranchProfile f x) hx hlt
+    have hq := squaredRadiusBranchProfile_nat_div
+      f hadd hone m n hn
+    have hbound := hmono (le_of_lt hleft) hx
+    rw [hq] at hbound
+    linarith
+
 end CRPCRD
