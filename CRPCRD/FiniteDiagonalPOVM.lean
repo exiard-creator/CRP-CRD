@@ -341,4 +341,29 @@ theorem finiteDiagonalConditionalPostState_trace_one
   (finiteDiagonalConditionalPostState M k ρ hp).trace_one
 
 
+/-- Multiplying the conditional first population by the outcome
+probability recovers the unnormalized selective first population. -/
+theorem finiteDiagonalConditionalPostState_scaled_a
+    {N : ℕ} (M : FiniteDiagonalPOVM2 N)
+    (k : Fin N) (ρ : FiniteHermitianDensity2)
+    (hp : 0 < finiteDiagonalPOVMProbability M k ρ) :
+    finiteDiagonalPOVMProbability M k ρ *
+      (finiteDiagonalConditionalPostState M k ρ hp).a =
+      ρ.a * (M.effects k).e0 := by
+  rw [finiteDiagonalConditionalPostState_a]
+  field_simp
+
+/-- Multiplying the conditional second population by the outcome
+probability recovers the unnormalized selective second population. -/
+theorem finiteDiagonalConditionalPostState_scaled_d
+    {N : ℕ} (M : FiniteDiagonalPOVM2 N)
+    (k : Fin N) (ρ : FiniteHermitianDensity2)
+    (hp : 0 < finiteDiagonalPOVMProbability M k ρ) :
+    finiteDiagonalPOVMProbability M k ρ *
+      (finiteDiagonalConditionalPostState M k ρ hp).d =
+      ρ.d * (M.effects k).e1 := by
+  rw [finiteDiagonalConditionalPostState_d]
+  field_simp
+
+
 end CRPCRD
