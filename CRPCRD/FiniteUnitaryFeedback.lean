@@ -286,4 +286,25 @@ theorem finiteKernelConnectionEvolution_connection_bound
       (finiteKernelConnectionEvolution θ r λ readout initial k))
     hr hreadout n
 
+/-- The coupled finite evolution inherits the uniform stable-feedback
+bound whenever its current-state readout is uniformly bounded. -/
+theorem finiteKernelConnectionEvolution_connection_uniform_bound
+    (θ r λ a₀ C : ℝ)
+    (readout : FiniteHermitianDensity2 → ℝ)
+    (initial : FiniteHermitianDensity2 × ℝ)
+    (hinit : initial.2 = a₀)
+    (hr0 : 0 ≤ r) (hr1 : r < 1) (hC : 0 ≤ C)
+    (hreadout : ∀ n,
+      |readout
+        (finiteKernelConnectionEvolution θ r λ readout initial n)| ≤ C) :
+    ∀ n,
+      |(finiteKernelConnectionEvolution θ r λ readout initial n).2| ≤
+        |a₀| + |λ| * C / (1 - r) := by
+  intro n
+  rw [finiteKernelConnectionEvolution_connection, hinit]
+  exact finiteConnectionTrajectory_uniform_bound r λ a₀ C
+    (fun k => readout
+      (finiteKernelConnectionEvolution θ r λ readout initial k))
+    hr0 hr1 hC hreadout n
+
 end CRPCRD.Omnidirectional
