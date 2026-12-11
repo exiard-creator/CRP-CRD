@@ -303,3 +303,8 @@ CRPCRD.FiniteDimensionalIsometryExtension では、Mathlib の LinearIsometry.ex
 ### 交代的なペア関係の座標版普遍性
 
 `CRPCRD/FiniteAlternatingPairFactorization4.lean` を追加し、定理13.1の4次元座標版を形式化した。6個の bivector 座標から任意の実加群値 readout への一意な線形因子写像を定義し、それと座標 wedge の合成が元の双線形・交代的ペア関係を再現することを示す。6個の座標 bivector を基底として一意性も証明する。代数的仮定として、同一入力での消滅と反対称性を明示している。任意次元の抽象的な外積空間への一般化は未完了。Leanビルド検証は未実施。
+
+
+### 外積空間の有限次元一般版の普遍性
+
+`CRPCRD/FiniteAlternatingPairFactorizationGeneral.lean` を追加し、4次元を超える有限次元にも座標因子分解を拡張した。有限次元の外積平方を、反対称な実 `n × n` 座標行列の部分空間として表現する。任意の実加群を値域とする双線形・反対称なペア readout がこのモデルを通じて因子分解されることを示し、順序付きペアの総和と係数 `1/2` による明示的な因子写像を構成した。反対称行列の基底展開から一意性も示す。これはすべての有限 `n` に対する定理13.1の座標実現であり、任意の実ベクトル空間に対する抽象構成は別途残る。Leanビルド検証は未実施。
