@@ -60,13 +60,28 @@ theorem finiteReferenceRoutedKernel_path_change {N M : ℕ}
     finiteReferenceRoutedKernel φ (fun a => ρ a * τ a) i j =
       Complex.conj (ρ i) *
         finiteReferenceRoutedKernel φ τ i j * ρ j := by
-  unfold finiteReferenceRoutedKernel finiteReferenceRoutedFeatures
-    finiteComplexGramKernel
-  simp only [Complex.conj_mul]
-  rw [Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro k hk
-  ring
+  change
+    (∑ k, Complex.conj (ρ i * (τ i * φ i k)) *
+      (ρ j * (τ j * φ j k))) =
+      Complex.conj (ρ i) *
+        (∑ k, Complex.conj (τ i * φ i k) *
+          (τ j * φ j k)) * ρ j
+  calc
+    (∑ k, Complex.conj (ρ i * (τ i * φ i k)) *
+        (ρ j * (τ j * φ j k))) =
+      ∑ k, (Complex.conj (ρ i) *
+        (Complex.conj (τ i * φ i k) * (τ j * φ j k))) * ρ j := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          simp only [Complex.conj_mul]
+          ring
+    _ = (∑ k, Complex.conj (ρ i) *
+        (Complex.conj (τ i * φ i k) * (τ j * φ j k))) * ρ j := by
+          rw [Finset.sum_mul]
+    _ = (Complex.conj (ρ i) *
+        (∑ k, Complex.conj (τ i * φ i k) *
+          (τ j * φ j k))) * ρ j := by
+          rw [Finset.mul_sum]
 
 /-- A unit-modulus route change leaves the diagonal population
 unchanged. -/
