@@ -965,9 +965,11 @@ in progress:
 
 The current root import graph contains 55 project modules.
 No full `lake build` has been run on the current repository state
-after the recent additions. A repository-wide source search at this
-revision returned no matches for `sorry`, `admit`, or `axiom`.
-This is a textual source check, not a substitute for compilation.
+after the recent additions. A repository-wide source review found no
+`sorry` or `admit` proof placeholders and no `axiom` declarations in
+Lean code. Literal keyword hits in explanatory comments or this audit
+text are not declarations. This source review is not a substitute for
+compilation.
 The earlier successful full build predates the recent additions and
 does not certify the current state. Warnings previously reported in
 AbstractIndependence.lean concerned unreachable tactics and
