@@ -11,9 +11,10 @@ Closure".
 A diagonal effect assigns a probability to a finite Hermitian
 density state through its two populations. The module proves the
 probability bounds, uniqueness of the diagonal effect from its
-readout on all density states, and normalization of a finite family
-of diagonal effects. General non-diagonal effects and arbitrary
-finite-dimensional POVMs are not covered.
+readout on all density states, normalization of a finite family of
+diagonal effects, and coarse-grained event linearity and additivity
+over disjoint outcome classes. General non-diagonal effects and
+arbitrary finite-dimensional POVMs are not covered.
 -/
 
 namespace CRPCRD
