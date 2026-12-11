@@ -32,14 +32,21 @@ def finiteTransverseShear
     (ℏ : ℝ) (gradρ v : Vec3) : Vec3 :=
   (1 / (2 * ℏ)) • cross3 gradρ v
 
+/-- Scalar linearity of the coordinate inner product in its
+second argument. -/
+private theorem finiteDot3_smul_right
+    (r : ℝ) (a b : Vec3) :
+    dot3 a (r • b) = r * dot3 a b := by
+  simp [dot3]
+  ring
+
 /-- The transverse shear is orthogonal to the density gradient. -/
 theorem finiteTransverseShear_orthogonal_density
     (ℏ : ℝ) (gradρ v : Vec3) :
     dot3 gradρ (finiteTransverseShear ℏ gradρ v) = 0 := by
   unfold finiteTransverseShear
-  rw [dot3_smul_right]
+  rw [finiteDot3_smul_right]
   have h := dot3_cross3_swap_first_two gradρ gradρ v
-  simp [dot3, cross3] at h
   linarith
 
 /-- The transverse shear is orthogonal to the phase velocity. -/
