@@ -95,4 +95,26 @@ theorem branchWeight3_cauchy_schwarz_sq (u v : Vec3) :
     (dot3 u v) ^ 2 ≤ branchWeight3 u * branchWeight3 v := by
   simpa [branchWeight3] using dot3_cauchy_schwarz_sq u v
 
+/-- Exact expansion of the branch weight of a sum. -/
+theorem branchWeight3_add_expansion (u v : Vec3) :
+    branchWeight3 (u + v) =
+      branchWeight3 u + branchWeight3 v + 2 * dot3 u v := by
+  simp [branchWeight3, normSq3, dot3]
+  ring
+
+/-- Exact expansion of the branch weight of a difference. -/
+theorem branchWeight3_sub_expansion (u v : Vec3) :
+    branchWeight3 (u - v) =
+      branchWeight3 u + branchWeight3 v - 2 * dot3 u v := by
+  simp [branchWeight3, normSq3, dot3]
+  ring
+
+/-- Orthogonality is exactly the condition for additive branch weights
+    in the sum-expansion identity. -/
+theorem branchWeight3_add_eq_iff_orthogonal (u v : Vec3) :
+    branchWeight3 (u + v) = branchWeight3 u + branchWeight3 v
+      ↔ dot3 u v = 0 := by
+  rw [branchWeight3_add_expansion]
+  constructor <;> intro h <;> nlinarith
+
 end CRPCRD.SpatialClosure
