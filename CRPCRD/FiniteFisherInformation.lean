@@ -101,5 +101,6 @@ theorem finiteMomentumVariance_decomposition
   have _ := hρsum
   unfold finiteMomentumVariance finitePhaseGradientVariance
   rw [finiteMomentumSecondMoment_decomposition ℏ ρ ρ' S hρ]
+  ring
 
 end CRPCRD
