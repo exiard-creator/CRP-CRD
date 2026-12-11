@@ -100,4 +100,95 @@ theorem zeroVector_equalNorm_isometry
   intro x hx
   exact norm_eq_zero.mp (by simpa using hx)
 
+
+/-- The unique scalar coefficient of a vector in the complex span
+of a nonzero vector. -/
+noncomputable def spanSingletonCoefficient
+    {E : Type*} [AddCommGroup E] [Module ℂ E]
+    (x : E) (z : ℂ ∙ x) : ℂ :=
+  Classical.choose (Submodule.mem_span_singleton.mp z.property)
+
+theorem spanSingletonCoefficient_spec
+    {E : Type*} [AddCommGroup E] [Module ℂ E]
+    (x : E) (z : ℂ ∙ x) :
+    spanSingletonCoefficient x z • x = z.1 :=
+  Classical.choose_spec (Submodule.mem_span_singleton.mp z.property)
+
+/-- The map c·x ↦ c·y is a complex-linear isometry between the
+one-dimensional span of x and the ambient space whenever x and y
+have equal norm and x is nonzero. -/
+noncomputable def spanSingletonLinearIsometry
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (x y : E) (hx : x ≠ 0) (hxy : ‖x‖ = ‖y‖) :
+    (ℂ ∙ x) →ₗᵢ[ℂ] E where
+  toFun z := spanSingletonCoefficient x z • y
+  map_add' z w := by
+    apply (smul_left_injective ℂ hx)
+    calc
+      spanSingletonCoefficient x (z + w) • x = (z + w).1 :=
+        spanSingletonCoefficient_spec x (z + w)
+      _ = z.1 + w.1 := rfl
+      _ = spanSingletonCoefficient x z • x +
+            spanSingletonCoefficient x w • x := by
+          rw [spanSingletonCoefficient_spec x z,
+            spanSingletonCoefficient_spec x w]
+      _ = (spanSingletonCoefficient x z +
+            spanSingletonCoefficient x w) • x := by rw [add_smul]
+  map_smul' c z := by
+    apply (smul_left_injective ℂ hx)
+    calc
+      spanSingletonCoefficient x (c • z) • x = (c • z).1 :=
+        spanSingletonCoefficient_spec x (c • z)
+      _ = c • z.1 := rfl
+      _ = c • (spanSingletonCoefficient x z • x) := by
+        rw [spanSingletonCoefficient_spec x z]
+      _ = (c * spanSingletonCoefficient x z) • x := by rw [mul_smul]
+  norm_map' z := by
+    rw [norm_smul, norm_smul, hxy,
+      ← spanSingletonCoefficient_spec x z]
+    simp
+
+/-- A local isometry between one-dimensional spans extends to a
+global complex-linear isometric equivalence in finite dimension. -/
+noncomputable def finiteDimensional_equalNorm_unitary
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [FiniteDimensional ℂ E]
+    (x y : E) (hx : x ≠ 0) (hxy : ‖x‖ = ‖y‖) :
+    E ≃ₗᵢ[ℂ] E :=
+  finiteDimensional_extendIsometryEquiv (ℂ ∙ x)
+    (spanSingletonLinearIsometry x y hx hxy)
+
+/-- The finite-dimensional unitary extension sends x to y. -/
+theorem finiteDimensional_equalNorm_unitary_maps
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [FiniteDimensional ℂ E]
+    (x y : E) (hx : x ≠ 0) (hxy : ‖x‖ = ‖y‖) :
+    finiteDimensional_equalNorm_unitary x y hx hxy x = y := by
+  have hxmem : x ∈ ℂ ∙ x := Submodule.mem_span_singleton_self x
+  have hcoeff :
+      spanSingletonCoefficient x ⟨x, hxmem⟩ = 1 := by
+    apply (smul_left_injective ℂ hx)
+    simpa using spanSingletonCoefficient_spec x ⟨x, hxmem⟩
+  change (finiteDimensional_extendIsometryEquiv (ℂ ∙ x)
+    (spanSingletonLinearIsometry x y hx hxy))
+      (⟨x, hxmem⟩ : ℂ ∙ x) = y
+  rw [finiteDimensional_extendIsometryEquiv_apply]
+  simp [spanSingletonLinearIsometry, hcoeff]
+
+/-- In a finite-dimensional complex inner-product space, the unitary
+group acts transitively on every norm sphere, including the zero
+sphere. This discharges the transitivity premise used in the
+unitary-invariant radial reduction of Theorem 8.14. -/
+theorem finiteDimensional_unitary_transitive_on_norm_spheres
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [FiniteDimensional ℂ E]
+    (x y : E) (hxy : ‖x‖ = ‖y‖) :
+    ∃ U : E ≃ₗᵢ[ℂ] E, U x = y := by
+  by_cases hx : x = 0
+  · subst x
+    have hy : y = 0 := norm_eq_zero.mp (by simpa using hxy.symm)
+    exact ⟨LinearIsometryEquiv.refl ℂ E, by simp [hy]⟩
+  · exact ⟨finiteDimensional_equalNorm_unitary x y hx hxy,
+      finiteDimensional_equalNorm_unitary_maps x y hx hxy⟩
+
 end CRPCRD
