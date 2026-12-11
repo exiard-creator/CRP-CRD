@@ -108,30 +108,11 @@ theorem finiteDimensional_unitaryInvariant_branchWeight_eq_normSq
       w (x + y) = w x + w y)
     (hnormalized : w e = 1)
     (hnonneg : ∀ x, 0 ≤ w x) :
-    ∀ x : E, w x = ‖x‖ ^ 2 := by
-  let g := finiteDimensionalNonnegativeRadialProfile w e
-  have hadd := finiteDimensional_radialProfile_orthogonal_add
-    w e f he hf hef hunitary horthAdd
-  have hone : g 1 = 1 := by
-    simp [g, finiteDimensionalNonnegativeRadialProfile,
-      max_eq_right (show 0 ≤ (1 : ℝ) by norm_num), hnormalized]
-  have hprofile_nonneg : ∀ r : ℝ, 0 ≤ r → 0 ≤ g r := by
-    intro r hr
-    exact hnonneg ((max 0 r : ℝ) • e)
-  have hquadratic : ∀ r : ℝ, 0 ≤ r → g r = r ^ 2 := by
-    intro r hr
-    exact radialBranchProfile_eq_sq g hadd hone hprofile_nonneg r hr
-  have hinv := finiteDimensional_unitaryInvariant_implies_equalNormInvariant
-    w hunitary
-  intro x
-  calc
-    w x = radialBranchProfile w e ‖x‖₊ :=
-      radialBranchWeight_factorization w e he hinv x
-    _ = g ‖x‖ := by
-      simp [g, radialBranchProfile,
-        finiteDimensionalNonnegativeRadialProfile,
-        max_eq_right (norm_nonneg x)]
-    _ = ‖x‖ ^ 2 := hquadratic ‖x‖ (norm_nonneg x)
+    ∀ x : E, w x = ‖x‖ ^ 2 :=
+  abstract_unitaryInvariant_branchWeight_eq_normSq
+    w e f he hf hef
+    finiteDimensional_unitary_transitive_on_norm_spheres
+    hunitary horthAdd hnormalized hnonneg
 
 
 /-- Finite-dimensional complex Hilbert-space form of Theorem 8.14.
