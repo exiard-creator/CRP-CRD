@@ -94,4 +94,26 @@ theorem halfTurnZ_comp_halfTurnX (v : Vec3) :
   fin_cases i <;> simp [halfTurnX, halfTurnY, halfTurnZ]
 
 
+/-- The squared norm of a cross product is preserved by each
+coordinate-axis half-turn. -/
+theorem halfTurnX_cross3_preserves_normSq (u v : Vec3) :
+    normSq3 (cross3 (halfTurnX u) (halfTurnX v)) =
+      normSq3 (cross3 u v) := by
+  rw [← halfTurnX_cross3_covariant]
+  exact halfTurnX_preserves_normSq (cross3 u v)
+
+theorem halfTurnY_cross3_preserves_normSq (u v : Vec3) :
+    normSq3 (cross3 (halfTurnY u) (halfTurnY v)) =
+      normSq3 (cross3 u v) := by
+  rw [← halfTurnY_cross3_covariant]
+  exact halfTurnY_preserves_normSq (cross3 u v)
+
+theorem halfTurnZ_cross3_preserves_normSq (u v : Vec3) :
+    normSq3 (cross3 (halfTurnZ u) (cross3 (halfTurnZ v))) =
+      normSq3 (cross3 u v) := by
+  rw [← halfTurnZ_cross3_covariant]
+  exact halfTurnZ_preserves_normSq (cross3 u v)
+
+
+
 end CRPCRD.SpatialClosure
