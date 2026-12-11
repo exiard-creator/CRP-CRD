@@ -87,4 +87,37 @@ theorem cycle3_spatial_orientation_laws (u v w : Vec3) :
     cycle3_cross3_right_orthogonal u v,
     cycle3_scalar_triple_preserved u v w⟩
 
+/-- The second iterate is the inverse of the cyclic coordinate
+rotation. -/
+theorem cycle3_inverse (v : Vec3) :
+    cycle3 (cycle3 (cycle3 v)) = v :=
+  cycle3_order_three v
+
+/-- Conjugation by the cyclic rotation permutes the coordinate-axis
+half-turns in the same cyclic order. -/
+theorem cycle3_conjugates_halfTurnX_to_Z (v : Vec3) :
+    cycle3 (halfTurnX (cycle3 (cycle3 v))) = halfTurnZ v := by
+  ext i
+  fin_cases i <;> simp [cycle3, halfTurnX, halfTurnZ]
+
+theorem cycle3_conjugates_halfTurnY_to_X (v : Vec3) :
+    cycle3 (halfTurnY (cycle3 (cycle3 v))) = halfTurnX v := by
+  ext i
+  fin_cases i <;> simp [cycle3, halfTurnY, halfTurnX]
+
+theorem cycle3_conjugates_halfTurnZ_to_Y (v : Vec3) :
+    cycle3 (halfTurnZ (cycle3 (cycle3 v))) = halfTurnY v := by
+  ext i
+  fin_cases i <;> simp [cycle3, halfTurnZ, halfTurnY]
+
+/-- The cyclic rotation and coordinate half-turns obey the expected
+conjugation action on the Klein-four subgroup. -/
+theorem cycle3_half_turn_conjugation_laws (v : Vec3) :
+    cycle3 (halfTurnX (cycle3 (cycle3 v))) = halfTurnZ v ∧
+    cycle3 (halfTurnY (cycle3 (cycle3 v))) = halfTurnX v ∧
+    cycle3 (halfTurnZ (cycle3 (cycle3 v))) = halfTurnY v :=
+  ⟨cycle3_conjugates_halfTurnX_to_Z v,
+    cycle3_conjugates_halfTurnY_to_X v,
+    cycle3_conjugates_halfTurnZ_to_Y v⟩
+
 end CRPCRD.SpatialClosure
