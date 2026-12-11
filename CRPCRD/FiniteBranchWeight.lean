@@ -109,4 +109,15 @@ theorem finitePairNormSq_eq_zero_iff (x : RealPair) :
     simp [pairNormSq]
 
 
+
+/-- Polarization identity: the pair inner product is recovered from
+the difference of the two squared branch weights. -/
+theorem finitePairInner_polarization (x y : RealPair) :
+    4 * finitePairInner x y =
+      pairNormSq (x.1 + y.1, x.2 + y.2) -
+        pairNormSq (x.1 - y.1, x.2 - y.2) := by
+  simp [finitePairInner, pairNormSq]
+  ring
+
+
 end CRPCRD
