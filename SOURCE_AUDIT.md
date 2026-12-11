@@ -1140,3 +1140,8 @@ from unitary invariance for arbitrary complex Hilbert spaces,
 (ii) proving the rational-density property internally rather than
 assuming it, and (iii) the general projection-measurement conclusion.
 No new Lean build has been run for these additions.
+
+
+### Theorem 8.14 — internal rational-density proof
+
+nonneg_rational_density now proves the required nonnegative rational-density property inside Lean, using Mathlib's Archimedean exists_rat_btwn result and converting the positive rational's canonical numerator and denominator to natural numbers. The new radialBranchProfile_eq_sq theorem applies this result directly, removing the externally supplied density hypothesis from the scalar uniqueness result. This does not close Theorem 8.14: deriving radiality from unitary invariance on arbitrary complex Hilbert spaces and the general projection-measurement conclusion remain unformalized. The new proofs have not been Lean-build verified.
