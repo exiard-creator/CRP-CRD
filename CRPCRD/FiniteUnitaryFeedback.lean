@@ -80,6 +80,44 @@ def finiteConnectionMemoryFactor (r : ℝ) : ℕ → ℝ
   | 0 => 0
   | n + 1 => 1 + r * finiteConnectionMemoryFactor r n
 
+/--
+For a nonnegative damping factor strictly below one, the accumulated
+geometric memory factor is bounded by the reciprocal damping gap.
+-/
+theorem finiteConnectionMemoryFactor_le_inv_one_sub
+    (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) :
+    ∀ n, finiteConnectionMemoryFactor r n ≤ 1 / (1 - r) := by
+  have hden : 0 < 1 - r := by linarith
+  intro n
+  induction n with
+  | zero =>
+      simp [finiteConnectionMemoryFactor]
+      positivity
+  | succ n ih =>
+      rw [finiteConnectionMemoryFactor]
+      calc
+        1 + r * finiteConnectionMemoryFactor r n ≤
+            1 + r * (1 / (1 - r)) := by
+              exact add_le_add_left
+                (mul_le_mul_of_nonneg_left ih hr0) 1
+        _ = 1 / (1 - r) := by
+              field_simp
+              ring
+
+/-- Powers of a damping factor in [0,1) remain at most one. -/
+theorem finiteConnectionDampingPower_le_one
+    (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) :
+    ∀ n, r ^ n ≤ 1 := by
+  intro n
+  induction n with
+  | zero => simp
+  | succ n ih =>
+      rw [pow_succ]
+      calc
+        r ^ n * r ≤ 1 * 1 := by
+          exact mul_le_mul ih hr1 (pow_nonneg hr0 n) (by norm_num)
+        _ = 1 := by norm_num
+
 /-- One discrete damped connection update with state readout j. -/
 def finiteConnectionTrajectory
     (r λ a₀ : ℝ) (j : ℕ → ℝ) : ℕ → ℝ
@@ -125,6 +163,33 @@ theorem finiteConnectionTrajectory_bound
         _ = r ^ (n + 1) * |a₀| +
               |λ| * C * finiteConnectionMemoryFactor r (n + 1) := by
                 simp [finiteConnectionMemoryFactor]
+
+/--
+For 0 ≤ r < 1 and a uniformly bounded readout, the scalar connection
+trajectory has a bound independent of the step number.
+-/
+theorem finiteConnectionTrajectory_uniform_bound
+    (r λ a₀ C : ℝ) (j : ℕ → ℝ)
+    (hr0 : 0 ≤ r) (hr1 : r < 1) (hC : 0 ≤ C)
+    (hj : ∀ n, |j n| ≤ C) :
+    ∀ n,
+      |finiteConnectionTrajectory r λ a₀ j n| ≤
+        |a₀| + |λ| * C / (1 - r) := by
+  intro n
+  have hfinite := finiteConnectionTrajectory_bound r λ a₀ C j hr0 hj n
+  have hmemory := finiteConnectionMemoryFactor_le_inv_one_sub r hr0 hr1 n
+  have hpower := finiteConnectionDampingPower_le_one r hr0 hr1 n
+  have hcoeff : 0 ≤ |λ| * C :=
+    mul_nonneg (abs_nonneg λ) hC
+  calc
+    |finiteConnectionTrajectory r λ a₀ j n| ≤
+        r ^ n * |a₀| + |λ| * C * finiteConnectionMemoryFactor r n :=
+      hfinite
+    _ ≤ |a₀| + |λ| * C * (1 / (1 - r)) := by
+      apply add_le_add
+      · exact mul_le_mul_of_nonneg_right hpower (abs_nonneg a₀)
+      · exact mul_le_mul_of_nonneg_left hmemory hcoeff
+    _ = |a₀| + |λ| * C / (1 - r) := by ring
 
 /-- A finite kernel–connection feedback step. The state uses the
 current connection; the connection then reads the current state. -/
