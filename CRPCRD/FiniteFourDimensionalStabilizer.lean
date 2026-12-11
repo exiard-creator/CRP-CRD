@@ -201,4 +201,61 @@ theorem equivariant_bivector_map_eq_zero_of_plane12_spanning
   rw [map_smul, equivariant_bivector_map_vanishes_on_plane12 T h12 h34]
   simp
 
+
+/-- Euclidean inner product on the six bivector coordinates. -/
+def dotBivector4 (b c : Bivector4) : ℝ :=
+  b 0 * c 0 + b 1 * c 1 + b 2 * c 2 +
+    b 3 * c 3 + b 4 * c 4 + b 5 * c 5
+
+def normSqBivector4 (b : Bivector4) : ℝ :=
+  dotBivector4 b b
+
+theorem quarterTurn12Bivector_preserves_dot (b c : Bivector4) :
+    dotBivector4 (quarterTurn12Bivector b)
+      (quarterTurn12Bivector c) = dotBivector4 b c := by
+  simp [dotBivector4, quarterTurn12Bivector]
+  ring
+
+theorem quarterTurn34Bivector_preserves_dot (b c : Bivector4) :
+    dotBivector4 (quarterTurn34Bivector b)
+      (quarterTurn34Bivector c) = dotBivector4 b c := by
+  simp [dotBivector4, quarterTurn34Bivector]
+  ring
+
+theorem quarterTurn12Bivector_preserves_normSq (b : Bivector4) :
+    normSqBivector4 (quarterTurn12Bivector b) =
+      normSqBivector4 b :=
+  quarterTurn12Bivector_preserves_dot b b
+
+theorem quarterTurn34Bivector_preserves_normSq (b : Bivector4) :
+    normSqBivector4 (quarterTurn34Bivector b) =
+      normSqBivector4 b :=
+  quarterTurn34Bivector_preserves_dot b b
+
+/-- The two induced bivector actions commute, as do the underlying
+rotations in orthogonal coordinate planes. -/
+theorem quarterTurn12Bivector_commute_quarterTurn34Bivector
+    (b : Bivector4) :
+    quarterTurn12Bivector (quarterTurn34Bivector b) =
+      quarterTurn34Bivector (quarterTurn12Bivector b) := by
+  ext i
+  fin_cases i <;> simp [quarterTurn12Bivector, quarterTurn34Bivector]
+
+/-- Any bivector fixed by both stabilizer actions has zero image
+under an equivariant map into the four-dimensional vector
+representation. -/
+theorem equivariant_bivector_map_vanishes_on_common_fixed
+    (T : Bivector4 →ₗ[ℝ] Vec4)
+    (h12 : ∀ b, T (quarterTurn12Bivector b) =
+      quarterTurn12 (T b))
+    (h34 : ∀ b, T (quarterTurn34Bivector b) =
+      quarterTurn34 (T b))
+    (b : Bivector4)
+    (hb12 : quarterTurn12Bivector b = b)
+    (hb34 : quarterTurn34Bivector b = b) :
+    T b = 0 := by
+  apply common_stabilizer_fixed_vector_eq_zero
+  · rw [← h12 b, hb12]
+  · rw [← h34 b, hb34]
+
 end CRPCRD.SpatialClosure
