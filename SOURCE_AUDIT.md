@@ -1111,3 +1111,15 @@ proved in this module. The general Hilbert-space radiality argument
 and the remaining measurement-theoretic conclusion of Theorem 8.14
 remain unformalized. This addition has not yet been locally Lean-build
 verified.
+
+
+The scalar argument is now packaged end-to-end in
+`radialBranchProfile_eq_sq_of_rational_density`. Given the source
+Pythagorean profile equation, unit normalization, nonnegativity, and
+the explicit nonnegative-rational density hypothesis, it concludes
+`f(r) = r^2` for every nonnegative radius. Thus the one-variable
+functional-equation uniqueness step is represented under that stated
+density assumption. The Hilbert-space derivation of radiality from
+unitary invariance and the general projection-measurement conclusion
+of Theorem 8.14 remain unformalized. This addition has not yet been
+locally Lean-build verified.
