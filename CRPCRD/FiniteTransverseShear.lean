@@ -71,8 +71,9 @@ theorem finiteTransverseShear_log_current
           (finitePhaseCurrent ρ v) := by
   unfold finiteTransverseShear finiteLogDensityGradient
     finitePhaseCurrent
-  rw [cross3_smul_left, cross3_smul_right, smul_smul]
-  simp [inv_mul_cancel₀ hρ]
+  rw [cross3_smul_left, cross3_smul_right]
+  simp only [smul_smul]
+  rw [← mul_assoc, inv_mul_cancel₀ hρ, mul_one]
 
 /-- Parallel density gradient and phase velocity produce zero
 transverse shear. -/
