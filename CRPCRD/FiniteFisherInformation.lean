@@ -93,10 +93,12 @@ theorem finiteMomentumSecondMoment_decomposition
 /-- Finite amplitude–phase momentum variance decomposition. -/
 theorem finiteMomentumVariance_decomposition
     {n : ℕ} (ℏ : ℝ) (ρ ρ' S : Fin n → ℝ)
-    (hρ : ∀ i, 0 < ρ i) :
+    (hρ : ∀ i, 0 < ρ i)
+    (hρsum : ∑ i, ρ i = 1) :
     finiteMomentumVariance ℏ ρ ρ' S =
       finitePhaseGradientVariance ρ S +
         (ℏ ^ 2 / 4) * finiteAmplitudeFisherInformation ρ ρ' := by
+  have _ := hρsum
   unfold finiteMomentumVariance finitePhaseGradientVariance
   rw [finiteMomentumSecondMoment_decomposition ℏ ρ ρ' S hρ]
 
