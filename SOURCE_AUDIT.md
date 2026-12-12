@@ -1824,3 +1824,8 @@ The finite coupled feedback module also now proves an exact phase-accumulation i
 
 
 The nodal pair-creation normal form additionally proves exact cancellation of the two signed transverse Jacobians, with equal absolute Jacobian magnitudes. This is the local orientation-balance identity of the displayed pair; it is not by itself a proof of the global topological degree theorem for arbitrary fields.
+
+
+## Proposition 4.4 — finite overlap cocycle and reference-frame trivialization
+
+`CRPCRD/FiniteOverlapGluing.lean` strengthens the scalar triple-overlap calculation in `Cocycle.lean`. For a finite family of patches, the module assumes exact composition of transition factors on every triple and a unitary normalization relative to a distinguished patch. It then reconstructs each transition as the product of the two reference-relative frame factors and proves that the corresponding reference-frame transformation trivializes every transition. This is the finite algebraic coboundary statement. It does not construct a topological open cover, continuous transition maps, a line bundle, or a sheaf-theoretic gluing result. Lean build verification is pending.
