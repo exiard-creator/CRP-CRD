@@ -398,3 +398,5 @@ The coupled forced recurrence also has a finite-time initial-data sensitivity th
 ### Positive diagonal stiffness: implicit-Euler contraction
 
 The connection module now derives a strict damping factor from a positive diagonal stiffness coefficient: `rᵢ = 1/(1+τκᵢ)` for `τ>0` and `κᵢ>0`. It proves `0<rᵢ<1`, gives the exact `rᵢⁿ` mode solution, and establishes nonincrease of each mode's absolute value. This removes the free contraction-factor assumption in the diagonal positive-stiffness case. It does not establish the corresponding result for a general non-diagonal positive-definite matrix K; Lean build verification remains pending.
+
+The positive-diagonal result has been extended to the forced equation. The module defines the implicit-Euler step for `aᵢ' = -κᵢaᵢ + λjᵢ`, with the readout sampled at the previous time level. It proves the exact update and finite-time and uniform coordinate bounds for bounded readouts. Thus the discrete forced feedback estimate is now derived from positive diagonal stiffness, rather than from a separately supplied damping factor.
