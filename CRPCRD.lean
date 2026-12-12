@@ -16,6 +16,7 @@ import CRPCRD.FiniteTransverseShear
 import CRPCRD.FiniteTransverseShearEvolution
 import CRPCRD.FiniteTransverseShearCreation
 import CRPCRD.FiniteOneCoordinateShear
+import CRPCRD.FiniteNodalVelocity
 import CRPCRD.FiniteStereoDisparity
 import CRPCRD.FiniteTwoPathInterference
 import CRPCRD.FiniteShearCreationExample
