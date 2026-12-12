@@ -282,7 +282,7 @@ theorem squaredRadiusBranchProfile_eq_at_limit_of_rational_sequence
     (x : ℝ) (q : ℕ → ℝ)
     (hq_rational : ∀ n, ∃ m k : ℕ, 0 < k ∧
       q n = (m : ℝ) / (k : ℝ))
-    (hq_limit : Tendsto q atTop (𝓝 x))
+    (hq_limit : Filter.Tendsto q atTop (𝓝 x))
     (hcontinuous :
       ContinuousAt (squaredRadiusBranchProfile f) x) :
     squaredRadiusBranchProfile f x = x := by
@@ -297,12 +297,12 @@ theorem squaredRadiusBranchProfile_eq_at_limit_of_rational_sequence
     funext n
     exact hq_values n
   have hprofile_limit :
-      Tendsto (fun n =>
+      Filter.Tendsto (fun n =>
         squaredRadiusBranchProfile f (q n)) atTop
           (𝓝 (squaredRadiusBranchProfile f x)) :=
     hcontinuous.tendsto.comp hq_limit
   have hidentity_limit :
-      Tendsto (fun n =>
+      Filter.Tendsto (fun n =>
         squaredRadiusBranchProfile f (q n)) atTop (𝓝 x) := by
     simpa [hsequence] using hq_limit
   exact tendsto_nhds_unique hprofile_limit hidentity_limit
@@ -332,7 +332,7 @@ theorem squaredRadiusBranchProfile_eq_at_limit_of_rational_sequence_of_continuou
     (x : ℝ) (q : ℕ → ℝ)
     (hq_rational : ∀ n, ∃ m k : ℕ, 0 < k ∧
       q n = (m : ℝ) / (k : ℝ))
-    (hq_limit : Tendsto q atTop (𝓝 x)) :
+    (hq_limit : Filter.Tendsto q atTop (𝓝 x)) :
     squaredRadiusBranchProfile f x = x := by
   exact squaredRadiusBranchProfile_eq_at_limit_of_rational_sequence
     f hadd hone x q hq_rational hq_limit
@@ -363,7 +363,7 @@ theorem squaredRadiusBranchProfile_eq_at_limit_of_rational_sequence_of_continuou
     (x : ℝ) (q : ℕ → ℝ)
     (hq_rational : ∀ n, ∃ m k : ℕ, 0 < k ∧
       q n = (m : ℝ) / (k : ℝ))
-    (hq_limit : Tendsto q atTop (𝓝 x))
+    (hq_limit : Filter.Tendsto q atTop (𝓝 x))
     (hf : ContinuousAt f (Real.sqrt x)) :
     squaredRadiusBranchProfile f x = x := by
   exact squaredRadiusBranchProfile_eq_at_limit_of_rational_sequence
@@ -395,8 +395,10 @@ theorem squaredRadiusBranchProfile_eq_id_of_rational_density
         (m : ℝ) / (n : ℝ) < b)
     (x : ℝ) (hx : 0 ≤ x) :
     squaredRadiusBranchProfile f x = x := by
-  have hmono := squaredRadiusBranchProfile_monotone
-    f hadd hnonneg
+  have hmono : ∀ {a b : ℝ}, a ≤ b → 0 ≤ a →
+      squaredRadiusBranchProfile f a ≤ squaredRadiusBranchProfile f b := by
+    intro a b hab ha
+    exact squaredRadiusBranchProfile_monotone f hadd hnonneg hab ha
   by_cases hle : squaredRadiusBranchProfile f x ≤ x
   · rcases lt_or_eq_of_le hle with hlt | heq
     · obtain ⟨m, n, hn, hleft, hright⟩ :=
@@ -443,8 +445,11 @@ theorem radialBranchProfile_eq_sq_of_rational_density
   have hadd := squaredRadiusBranchProfile_add f horth
   have hone := squaredRadiusBranchProfile_one f hunit
   have hnonneg := squaredRadiusBranchProfile_nonneg f hf_nonneg
-  have hid := squaredRadiusBranchProfile_eq_id_of_rational_density
-    f hadd hone hnonneg hdense (r ^ 2) (sq_nonneg r)
+  have hid : ∀ x, 0 ≤ x →
+      squaredRadiusBranchProfile f x = x := by
+    intro x hx
+    exact squaredRadiusBranchProfile_eq_id_of_rational_density
+      f hadd hone hnonneg hdense x hx
   exact squaredRadiusBranchProfile_eq_id_gives_square f hid r hr
 
 
@@ -461,7 +466,9 @@ theorem nonneg_rational_density
       a < (m : ℝ) / (n : ℝ) ∧
       (m : ℝ) / (n : ℝ) < b := by
   obtain ⟨q, haq, hqb⟩ := exists_rat_btwn hab
-  have hqpos : 0 < q := lt_of_le_of_lt ha haq
+  have hqposR : (0 : ℝ) < (q : ℝ) :=
+    lt_of_le_of_lt ha haq
+  have hqpos : 0 < q := by exact_mod_cast hqposR
   have hnum : 0 < q.num := Rat.num_pos.mpr hqpos
   let m : ℕ := q.num.toNat
   let n : ℕ := q.den
