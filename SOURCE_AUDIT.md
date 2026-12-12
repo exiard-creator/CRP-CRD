@@ -1612,3 +1612,15 @@ sampling has an explicit Gram factorization using square-root-scaled
 feature vectors. This is a finite-sample result and does not cover
 continuous kernels or weak convergence of measures. Lean build
 verification is pending.
+
+
+### Finite multiview normal-equation solvability
+
+Strict positivity of the information quadratic form now yields
+injectivity of the finite-dimensional endomorphism. Finite-dimensional
+injective endomorphisms are surjective, so every right-hand side has
+exactly one normal-equation solution. Combined with the existing
+strict objective expansion, this closes the algebraic existence and
+uniqueness step after the information operator has been assembled.
+The geometric assembly from visibility-weighted rays remains outside
+the formalization. Lean build verification is pending.
