@@ -2350,7 +2350,11 @@ the pinned Lean 4.19.0 / Mathlib toolchain.
 
 CRPCRD/CoordinateAbelianCurvature.lean now includes the negation and subtraction laws for the connection-potential argument. Under pointwise differentiability, negating a potential negates its antisymmetrized Fréchet derivative, and the curvature of a difference is the difference of the curvatures. The proof of subtraction reuses the previously established addition law and differentiability of the negated potential. This closes the elementary real-linear operations for the potential argument alongside additivity; it does not prove the missing smooth pullback naturality, Stokes, or holonomy statements. The pinned Lean 4.19.0 build remains unverified.
 
+The negation theorem has no differentiability premise: it is a pointwise identity for the Fréchet derivative expression, which is defined even where the derivative map is zero by convention. The theorem documentation has been corrected to match its actual assumptions.
+
 
 ### Complementary-region conservation for the finite Hermitian current
 
 `CRPCRD/FiniteHermitianCurrent.lean` now specializes the general finite cut-flux complement identity to the current induced by a Hermitian coupling. It also proves that the instantaneous density-rate sums over a region and its complement cancel exactly. This makes the finite control-volume conservation result explicit for the quantum current defined in the module. It remains a finite graph result and does not establish the continuum covariant-current equation of Proposition 22.18.
+
+The regional identity is pointwise in the finite Hamiltonian and amplitude data and applies to every finite vertex subset. It is an exact cut-flux statement, not a limit theorem for expanding regions or a continuum boundary-integral result.

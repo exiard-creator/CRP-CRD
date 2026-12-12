@@ -125,8 +125,8 @@ theorem coordinateAbelianCurvature_const
 
 
 /-- Negating an abelian connection potential negates its local
-curvature. Differentiability is stated explicitly because the
-Fréchet derivative is taken pointwise. -/
+curvature. No differentiability hypothesis is needed for this
+identity, since the Fréchet derivative is defined at every point. -/
 theorem coordinateAbelianCurvature_neg
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (A : CoordinateAbelianConnection E) (x u v : E) :
