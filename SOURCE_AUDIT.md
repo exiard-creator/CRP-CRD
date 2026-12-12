@@ -174,8 +174,9 @@ existence of one scalar θ with normSq(θ)=1 such that φ=θψ.
 The proof chooses a nonzero pivot component, obtains equality of
 its squared magnitudes from the diagonal kernel entry, and uses the
 pivot row to recover every component with the same phase. The
-diagonal identity normSq(ψᵢ)=Γᵢᵢ is also formalized. This is a
-finite-coordinate theorem; the continuum projective-space topology
+diagonal identity normSq(ψᵢ)=Γᵢᵢ is also formalized, together
+with equality of component supports and preservation of total
+squared population. This is a finite-coordinate theorem; the continuum projective-space topology
 and measurable-field versions are not covered.
 
 ### Proposition 14.1 — rectified stereo viewpoint exchange
@@ -188,8 +189,10 @@ coordinates xL=fX/Z and xR=f(X−B)/Z. It proves d=xL−xR=fB/Z,
 that exchanging the viewpoints reverses the signed disparity,
 that the magnitude is unchanged, and that a second exchange
 restores the original disparity. At finite nonzero depth, zero
-disparity is equivalent to a zero focal-length/baseline product;
-under positive focal length, baseline, and depth, the chosen
+disparity is equivalent to a zero focal-length/baseline product.
+Disparity is independent of horizontal scene coordinate X and is
+invariant when baseline and depth are scaled by the same nonzero
+factor. Under positive focal length, baseline, and depth, the chosen
 disparity is positive. For nonzero
 disparity the inverse depth formula Z=fB/d is also proved. This is
 the coordinate geometry only: image matching, calibration, noise,
