@@ -134,6 +134,20 @@ theorem coordinateAbelianCurvature_neg
       -coordinateAbelianCurvature A x u v := by
   simp [coordinateAbelianCurvature, coordinateExteriorDerivative]
 
+/-- Scaling an abelian connection potential by a real scalar
+scales its local curvature by the same scalar. Differentiability
+at the point is the hypothesis needed for the Fréchet derivative
+to respect this scalar multiplication. -/
+theorem coordinateAbelianCurvature_smul
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (A : CoordinateAbelianConnection E) (x : E) (r : ℝ)
+    (u v : E) (hA : DifferentiableAt ℝ A x) :
+    coordinateAbelianCurvature (fun y => r • A y) x u v =
+      r * coordinateAbelianCurvature A x u v := by
+  simp [coordinateAbelianCurvature, coordinateExteriorDerivative,
+    fderiv_const_smul hA r]
+  ring
+
 /-- Subtraction of connection potentials induces subtraction of
 their local abelian curvatures. This follows from additivity and
 the negation law. -/
