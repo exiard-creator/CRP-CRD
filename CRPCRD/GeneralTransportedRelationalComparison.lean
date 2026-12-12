@@ -57,8 +57,13 @@ theorem groupPathTransport_gauge_covariant
   | nil =>
       simp [groupPathTransport, discretePathEndpoint]
   | cons next rest ih =>
-      rw [groupPathTransport, ih]
-      simp [groupEdgeGaugeTransform, discretePathEndpoint]
+      change
+        groupPathTransport (groupEdgeGaugeTransform A u) next rest *
+            (u next * A start next * (u start)⁻¹) =
+          u (discretePathEndpoint next rest) *
+            (groupPathTransport A next rest * A start next) *
+              (u start)⁻¹
+      rw [ih]
       group
 
 /-- The transported relational comparison between the endpoint and
@@ -80,7 +85,6 @@ theorem groupTransportedRelationalComparison_gauge_invariant
       groupTransportedRelationalComparison A ψ start vertices := by
   unfold groupTransportedRelationalComparison groupVertexGaugeTransform
   rw [groupPathTransport_gauge_covariant]
-  simp
   group
 
 end CRPCRD.Omnidirectional
