@@ -87,4 +87,29 @@ theorem groupTransportedRelationalComparison_gauge_invariant
   rw [groupPathTransport_gauge_covariant]
   group
 
+/-- Group-valued path transport composes by concatenation. -/
+theorem groupPathTransport_append
+    (A : GroupEdgeTransport V G)
+    (start : V) (first second : List V) :
+    groupPathTransport A start (first ++ second) =
+      groupPathTransport A (discretePathEndpoint start first) second *
+        groupPathTransport A start first := by
+  induction first generalizing start with
+  | nil =>
+      simp [groupPathTransport, discretePathEndpoint]
+  | cons next rest ih =>
+      simp only [List.cons_append, groupPathTransport]
+      rw [ih]
+      group
+
+/-- The holonomy of a closed finite path changes by conjugation
+under a vertex-dependent gauge transformation. -/
+theorem groupClosedPathTransport_gauge_conjugate
+    (A : GroupEdgeTransport V G) (u : V → G)
+    (start : V) (vertices : List V)
+    (hclosed : discretePathEndpoint start vertices = start) :
+    groupPathTransport (groupEdgeGaugeTransform A u) start vertices =
+      u start * groupPathTransport A start vertices * (u start)⁻¹ := by
+  rw [groupPathTransport_gauge_covariant, hclosed]
+
 end CRPCRD.Omnidirectional

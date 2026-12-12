@@ -1912,3 +1912,14 @@ independent continuum holonomy theorem.
 Verification: source equations (117)--(119) were checked against
 Section 11.1. The new module and root import have not been built with
 the pinned Lean 4.19.0 / Mathlib toolchain in this environment.
+
+
+### Additional finite-path group identities
+
+The transported-comparison module also proves the concatenation law for
+group-valued path transport and the conjugation law for closed-loop
+holonomy under a vertex gauge transformation. In a noncommutative group,
+the loop element is generally conjugated rather than fixed as an element;
+its conjugacy class is the gauge-invariant datum. These are algebraic
+finite-path statements, not smooth holonomy results. Build verification
+remains pending.
