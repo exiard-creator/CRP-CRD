@@ -166,6 +166,24 @@ theorem quadraticNode_complete_classification
     exact ⟨hpos, quadraticNode_x_eq_pm_sqrt hpos hxroot, hyzero⟩
 
 
+/-- The two regular branches created for t > 0 have cancelling
+signed transverse Jacobians. This is the local algebraic
+orientation-balance identity for the pair. -/
+theorem quadraticNode_pair_jacobian_sum_zero
+    (t : ℝ) :
+    quadraticNodeJacobian (Real.sqrt t) +
+      quadraticNodeJacobian (-Real.sqrt t) = 0 := by
+  simp [quadraticNodeJacobian]
+
+/-- The two regular branches have equal absolute transverse
+Jacobian, while their signed Jacobians are opposite. -/
+theorem quadraticNode_pair_jacobian_abs_equal
+    (t : ℝ) :
+    |quadraticNodeJacobian (Real.sqrt t)| =
+      |quadraticNodeJacobian (-Real.sqrt t)| := by
+  simp [quadraticNodeJacobian, abs_mul, abs_neg]
+
+
 /-- A point in the three-dimensional normal-form zero set; the
 longitudinal coordinate z is unrestricted. -/
 def IsQuadraticNodalLinePoint (t x y z : ℝ) : Prop :=
