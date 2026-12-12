@@ -353,3 +353,8 @@ The finite spectral module now also includes a diagonal heat evolution `finiteMo
 
 
 The vector feedback module now also gives an exact constant-readout solution. The accumulated memory factor is rewritten as `(1-rⁿ)/(1-r)` for `r ≠ 1`, and the deviation from the fixed point `λc/(1-r)` is exactly `rⁿ` times its initial deviation. The same formulas are lifted coordinatewise to every finite diagonal connection mode. This distinguishes boundedness from actual relaxation: convergence follows when the damping factor additionally satisfies `|r| < 1`; the present stability bounds assume `0 ≤ r < 1`.
+
+
+### Parity projections and vector relaxation energy
+
+The factorial-contrast module now defines the odd projections under prepared-flow reversal and loop reversal, proves that these projections commute and are idempotent, and identifies the four-cell contrast with the double-odd component. Linearity and invariance under adding terms even in either variable are explicit. The vector feedback module also gives an exact finite-sum identity for total squared deviation from the constant-readout equilibrium, mode by mode; under common damping this is expressed as the squared geometric factor times the initial squared deviation. These are algebraic finite-dimensional statements; they do not supply a physical noise model or a continuous-time limit. Lean build verification remains pending.
