@@ -48,7 +48,6 @@ theorem finitePairQuadratic_rotationInvariant_eq_normSq
     simpa [finitePairQuadraticForm] using hnorm
   intro x
   simp [finitePairQuadraticForm, pairNormSq, hα, hβ, hdiag]
-  ring
 
 /-- The Euclidean inner product on the real pair plane. -/
 def finitePairInner (x y : RealPair) : ℝ :=
@@ -132,7 +131,7 @@ theorem finitePairInner_comm (x y : RealPair) :
 /-- The pair inner product with itself is the squared pair norm. -/
 theorem finitePairInner_self (x : RealPair) :
     finitePairInner x x = pairNormSq x := by
-  simp [finitePairInner, pairNormSq]
+  simp [finitePairInner, pairNormSq] <;> ring
 
 /-- Cauchy–Schwarz in squared form for the finite pair plane. -/
 theorem finitePairInner_sq_le (x y : RealPair) :
