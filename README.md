@@ -909,3 +909,6 @@ The module additionally proves local abelian gauge invariance: adding the exact 
 
 
 - `CRPCRD/FinitePairwiseKernelCounterexample.lean` — a concrete two-point counterexample relevant to Proposition 12.2. The kernel is defined on every ordered pair, is Hermitian, and has unit positive diagonal, but its sesquilinear quadratic form equals −2 on the coefficient vector (1,−1). Thus pairwise availability and Hermiticity alone do not imply positive semidefiniteness. This is a finite admissibility counterexample, not a statement that every physically constructed relation kernel fails positivity. The new module has not yet been build-verified with Lean 4.19.0.
+
+
+- `CRPCRD/FinitePairwiseCocycleCounterexample.lean` — a three-index group-valued example for Proposition 12.2. Every ordered pair is assigned a transition, diagonal transitions are identities, and every off-diagonal transition is non-identity. The triple-composition (cocycle) law nevertheless fails. This isolates cocycle consistency as a requirement independent of merely having pairwise data. The example is an abstract group-valued counterexample, not a model of a continuous line bundle. Lean build verification is pending.

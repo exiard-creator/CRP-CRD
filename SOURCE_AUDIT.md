@@ -2294,3 +2294,24 @@ reconstruction or promotion, and compatibility with subsequent
 evolution. Those additional global closure requirements are not
 proved by this counterexample. The new module has not been built with
 the pinned Lean 4.19.0 / Mathlib toolchain.
+
+
+## Proposition 12.2 — pairwise transitions need not satisfy overlap consistency
+
+Source: "Omnidirectional Complementary Relational Dynamics",
+Proposition 12.2, equations (121)--(122), PDF pp. 25--26.
+
+`CRPCRD/FinitePairwiseCocycleCounterexample.lean` assigns a group
+element to every ordered pair of three indices. Diagonal values are
+the identity and off-diagonal values are non-identity, but the
+composition law fails on the triple (0,1,2). Thus pairwise
+availability, even with normalized diagonal values, does not imply
+the triple-overlap/cocycle condition. The example uses the abstract
+group `Additive ℤ`; it is not a continuous U(1) bundle construction.
+
+Together with `FinitePairwiseKernelCounterexample.lean`, this
+separates two independent admissibility conditions named in
+Proposition 12.2: positivity of the relation kernel and consistency
+of overlap transitions. The source's further reconstruction,
+promotion, and evolution-typing requirements remain separate.
+The module has not been build-verified with the pinned Lean toolchain.
