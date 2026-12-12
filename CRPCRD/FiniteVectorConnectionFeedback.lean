@@ -314,3 +314,93 @@ theorem finiteVectorConnectionTrajectory_diagonal_damping_energy_step
 
 
 end CRPCRD.Omnidirectional
+
+/-!
+## General coupled contraction
+
+The paper's equation (111) uses a symmetric positive-definite stiffness
+matrix. The following result isolates a finite-dimensional discrete
+contraction statement for a genuinely coupled matrix (off-diagonal
+entries are allowed). The Euclidean-energy contraction inequality is
+an explicit hypothesis; this module does not derive it from positive
+definiteness of a matrix or identify the recurrence with the continuous
+ODE (110)--(111).
+-/
+
+/-- Sum-of-squares energy of a finite real connection vector. -/
+def finiteConnectionEnergy {m : ℕ} (x : Fin m → ℝ) : ℝ :=
+  ∑ i : Fin m, (x i) ^ 2
+
+/-- One update by an arbitrary finite real coupling matrix. -/
+def finiteCoupledConnectionLinearStep
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (x : Fin m → ℝ) :
+    Fin m → ℝ :=
+  fun i => ∑ j : Fin m, A i j * x j
+
+/-- Iteration of a finite coupled linear connection update. -/
+def finiteCoupledConnectionTrajectory
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (a₀ : Fin m → ℝ) :
+    ℕ → Fin m → ℝ
+  | 0 => a₀
+  | n + 1 =>
+      finiteCoupledConnectionLinearStep A
+        (finiteCoupledConnectionTrajectory A a₀ n)
+
+/-- The finite Euclidean energy is nonnegative. -/
+theorem finiteConnectionEnergy_nonneg
+    {m : ℕ} (x : Fin m → ℝ) :
+    0 ≤ finiteConnectionEnergy x := by
+  unfold finiteConnectionEnergy
+  exact Finset.sum_nonneg fun i hi => sq_nonneg (x i)
+
+/-- A coupled update satisfying the stated energy contraction
+hypothesis is nonincreasing in squared Euclidean energy. -/
+theorem finiteCoupledConnectionLinearStep_energy_le
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (q : ℝ)
+    (hq : q ^ 2 ≤ 1)
+    (hcontract : ∀ x,
+      finiteConnectionEnergy (finiteCoupledConnectionLinearStep A x) ≤
+        q ^ 2 * finiteConnectionEnergy x) :
+    ∀ x, finiteConnectionEnergy (finiteCoupledConnectionLinearStep A x) ≤
+      finiteConnectionEnergy x := by
+  intro x
+  calc
+    finiteConnectionEnergy (finiteCoupledConnectionLinearStep A x) ≤
+        q ^ 2 * finiteConnectionEnergy x := hcontract x
+    _ ≤ finiteConnectionEnergy x :=
+      mul_le_of_le_one_left (finiteConnectionEnergy_nonneg x) hq
+
+/-- Every iterate of an arbitrary coupled matrix contracts at the
+geometric rate q^(2n), provided its one-step energy contraction
+inequality holds. -/
+theorem finiteCoupledConnectionTrajectory_energy_bound
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (q : ℝ)
+    (a₀ : Fin m → ℝ)
+    (hcontract : ∀ x,
+      finiteConnectionEnergy (finiteCoupledConnectionLinearStep A x) ≤
+        q ^ 2 * finiteConnectionEnergy x) :
+    ∀ n,
+      finiteConnectionEnergy (finiteCoupledConnectionTrajectory A a₀ n) ≤
+        q ^ (2 * n) * finiteConnectionEnergy a₀ := by
+  intro n
+  induction n with
+  | zero =>
+      simp [finiteCoupledConnectionTrajectory]
+  | succ n ih =>
+      change finiteConnectionEnergy
+          (finiteCoupledConnectionLinearStep A
+            (finiteCoupledConnectionTrajectory A a₀ n)) ≤
+          q ^ (2 * (n + 1)) * finiteConnectionEnergy a₀
+      calc
+        finiteConnectionEnergy
+            (finiteCoupledConnectionLinearStep A
+              (finiteCoupledConnectionTrajectory A a₀ n)) ≤
+            q ^ 2 *
+              finiteConnectionEnergy
+                (finiteCoupledConnectionTrajectory A a₀ n) :=
+          hcontract _
+        _ ≤ q ^ 2 * (q ^ (2 * n) * finiteConnectionEnergy a₀) :=
+          mul_le_mul_of_nonneg_left ih (sq_nonneg q)
+        _ = q ^ (2 * (n + 1)) * finiteConnectionEnergy a₀ := by
+          rw [Nat.mul_succ, pow_add]
+          ring
