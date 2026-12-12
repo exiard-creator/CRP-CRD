@@ -564,3 +564,9 @@ such vector is zero. Bilinearity and the coordinate basis expansion
 then force the entire return map to vanish. This is the finite
 coordinate version of the two-dimensional case of Theorem 13.4.
 Lean build verification is pending.
+
+
+The three-dimensional classification now also characterizes the
+nonzero case: an equivariant bivector-to-vector map is nonzero exactly
+when its scalar Hodge coefficient is nonzero. This completes the
+nondegeneracy clause of the finite-coordinate SO(3) classification.
