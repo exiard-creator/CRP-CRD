@@ -249,6 +249,8 @@ theorem finiteModeDiscardedTailEnergy_heat_antitone
       apply Real.exp_le_exp.mpr
       nlinarith [hprod]
     have hnonneg₁ : 0 ≤ Real.exp (-κ * t₂ * eigenvalue i) := by positivity
+    have hexp₁_nonneg :
+        0 ≤ Real.exp (-κ * t₁ * eigenvalue i) := by positivity
     have hsquare :
         (Real.exp (-κ * t₂ * eigenvalue i)) ^ 2 ≤
           (Real.exp (-κ * t₁ * eigenvalue i)) ^ 2 := by
@@ -278,6 +280,8 @@ theorem finiteModeDirichletEnergy_heat_antitone
       Real.exp (-κ * t₂ * eigenvalue i) ≤ Real.exp (-κ * t₁ * eigenvalue i) := by
     apply Real.exp_le_exp.mpr
     nlinarith [hprod]
+  have hexp₁_nonneg :
+      0 ≤ Real.exp (-κ * t₁ * eigenvalue i) := by positivity
   have hsquare :
       (Real.exp (-κ * t₂ * eigenvalue i)) ^ 2 ≤
         (Real.exp (-κ * t₁ * eigenvalue i)) ^ 2 := by

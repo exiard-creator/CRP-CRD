@@ -122,7 +122,10 @@ theorem squaredRadiusBranchProfile_monotone
         squaredRadiusBranchProfile f x +
           squaredRadiusBranchProfile f (y - x) :=
       le_add_of_nonneg_right hnon
-    _ = squaredRadiusBranchProfile f y := h.symm
+    _ = squaredRadiusBranchProfile f (x + (y - x)) := h.symm
+    _ = squaredRadiusBranchProfile f y := by
+      congr 1
+      linarith
 
 /-- The normalized additive squared-radius profile agrees with the
 identity on every nonnegative natural number. -/
@@ -223,7 +226,10 @@ theorem squaredRadiusBranchProfile_reciprocal
   have hcancel :
       (n : ℝ) * squaredRadiusBranchProfile f (1 / (n : ℝ)) =
         (n : ℝ) * (1 / (n : ℝ)) := by
-    simpa [harg] using hmul.symm
+    calc
+      (n : ℝ) * squaredRadiusBranchProfile f (1 / (n : ℝ)) = 1 :=
+        hmul.symm
+      _ = (n : ℝ) * (1 / (n : ℝ)) := harg.symm
   exact mul_left_cancel₀ hnR hcancel
 
 /-- The normalized additive profile agrees with the identity on all
