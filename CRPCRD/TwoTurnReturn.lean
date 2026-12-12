@@ -123,7 +123,8 @@ physical angle set to twice the phase parameter. -/
 theorem ordinaryAngleAction_eq_halfAngleLift
     (J : SpinorComplexStructure) (φ : ℝ) (ψ : Spinor2) :
     ordinaryAngleAction J φ ψ = halfAngleLift J (2 * φ) ψ := by
-  simp [ordinaryAngleAction, halfAngleLift]
+  have hangle : (2 * φ) / 2 = φ := by ring
+  simp [ordinaryAngleAction, halfAngleLift, hangle]
 
 /-- Ordinary complex exchange returns after a 2π phase cycle. -/
 theorem ordinaryAngleAction_two_pi
