@@ -812,3 +812,8 @@ The sampled phase-increment sum is additive under pointwise addition of lifted p
 ### Orientation and uniqueness identities
 
 The discrete connection module now records orientation reversal and cyclic invariance of triangle curvature, together with vanishing curvature for a degenerate triangle under edge antisymmetry. The finite winding module proves uniqueness of the integer label and invariance under a constant phase offset. The arbitrary-index cocycle module additionally proves the reverse transition product identity and uniqueness of compatible local representatives once their value at a reference index is fixed. These are algebraic/discrete consequences and do not assert the corresponding smooth bundle or continuous-degree theorems. Lean build verification remains pending.
+
+
+## Further group-valued path identities
+
+- `CRPCRD/GeneralGroupPathLaws.lean` — Extends the finite non-Abelian transport model with the inverse law for reversed paths, identity transport for a path followed by its reverse, ordered composition of closed-loop holonomies, and composition/reversal laws for transported relational comparisons. The multiplication order is stated explicitly to respect the convention that the first traversed edge acts first. These remain finite algebraic path identities; continuum parallel transport and Stokes' theorem are not claimed.

@@ -100,3 +100,4 @@ import CRPCRD.GeneralTransportedRelationalComparison
 import CRPCRD.GeneralGroupTransportPullback
 
 import CRPCRD.GeneralGroupTriangleHolonomy
+import CRPCRD.GeneralGroupPathLaws
