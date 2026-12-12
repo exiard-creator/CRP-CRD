@@ -876,4 +876,55 @@ theorem finiteDiagonalImplicitFeedbackTrajectory_coordinate_uniform_bound
     (finiteImplicitStiffnessFactor_lt_one τ (κ i) hτ (hκ i))
     (hC i) (fun k => hreadout k i) n
 
+
+
+/-- The diagonal implicit-Euler forcing radius simplifies exactly
+to |λ| Cᵢ / κᵢ. This is the discrete counterpart of the
+|λ| Cⱼ / (κ κ*) contribution in the continuous estimate (114),
+with the mode stiffness κᵢ playing the role of the decay rate. -/
+theorem finiteImplicitStiffness_forcing_radius
+    (τ κ λ C : ℝ) (hτ : 0 < τ) (hκ : 0 < κ) :
+    |τ * λ * finiteImplicitStiffnessFactor τ κ| * C /
+      (1 - finiteImplicitStiffnessFactor τ κ) =
+        |λ| * C / κ := by
+  have hden : 0 < 1 + τ * κ := by positivity
+  have hgap :
+      1 - 1 / (1 + τ * κ) = τ * κ / (1 + τ * κ) := by
+    field_simp
+    <;> ring
+  have habs :
+      |τ * λ * (1 / (1 + τ * κ))| =
+        τ * |λ| / (1 + τ * κ) := by
+    rw [abs_mul, abs_mul, abs_of_pos hτ, abs_of_pos hden]
+    simp [div_eq_mul_inv, abs_mul, abs_of_pos hτ, abs_of_pos hden]
+  unfold finiteImplicitStiffnessFactor
+  rw [hgap, habs]
+  have hτne : τ ≠ 0 := ne_of_gt hτ
+  have hκne : κ ≠ 0 := ne_of_gt hκ
+  have hdenne : 1 + τ * κ ≠ 0 := ne_of_gt hden
+  field_simp [hτne, hκne, hdenne]
+  <;> ring
+
+/-- A positive diagonal stiffness mode driven by a uniformly
+bounded readout has the explicit time-uniform radius
+|a₀ᵢ| + |λ| Cᵢ / κᵢ. -/
+theorem finiteDiagonalImplicitFeedbackTrajectory_coordinate_uniform_bound_sharp
+    {m : ℕ} (τ λ : ℝ) (κ a₀ C : Fin m → ℝ)
+    (j : ℕ → Fin m → ℝ)
+    (hτ : 0 < τ) (hκ : ∀ i, 0 < κ i)
+    (hC : ∀ i, 0 ≤ C i)
+    (hreadout : ∀ n i, |j n i| ≤ C i) :
+    ∀ n i,
+      |finiteDiagonalImplicitFeedbackTrajectory τ λ κ a₀ j n i| ≤
+        |a₀ i| + |λ| * C i / κ i := by
+  intro n i
+  have hbound :=
+    finiteDiagonalImplicitFeedbackTrajectory_coordinate_uniform_bound
+      τ λ κ a₀ C j hτ hκ hC hreadout n i
+  have hradius :=
+    finiteImplicitStiffness_forcing_radius
+      τ (κ i) λ (C i) hτ (hκ i)
+  rw [hradius] at hbound
+  exact hbound
+
 end CRPCRD.Omnidirectional
