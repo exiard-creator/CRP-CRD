@@ -150,6 +150,8 @@ The squared-radius uniqueness argument is now complete internally. `nonneg_ratio
 AbstractBranchWeightEquation.lean proves `nonneg_rational_density` internally using Mathlib's Archimedean property and derives `f(r)=r^2` without an externally supplied density hypothesis. Together with finite-dimensional unitary transitivity and orthogonal-unit-vector construction, this completes the finite-dimensional complex Hilbert-space case of Theorem 8.14 for dimension at least two. Arbitrary infinite-dimensional unitary transitivity and the general projection-measurement consequence remain open. Lean build verification is pending.
 
 
+Under the same strict contraction condition, a second estimate now allows a nonzero initial discrepancy bounded by D₀. The uniform bound becomes D₀ + (|B|+Lx)δ/(1−|A|−Ly), separating the initial-state contribution from the persistent input sensitivity.
+
 ### Theorem 8.14 — unitary-to-radiality reduction
 
 AbstractRadialBranchWeight.lean retains the dimension-independent group-action bridge conditional on equal-norm transitivity. FiniteDimensionalIsometryExtension.lean discharges that premise in finite dimension by constructing a local isometry between the one-dimensional spans of nonzero equal-norm vectors and extending it to a global linear isometric equivalence. The arbitrary infinite-dimensional case remains open.
