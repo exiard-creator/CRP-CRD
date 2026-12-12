@@ -206,8 +206,7 @@ theorem coordinatePlaneQuarterTurn_2k_preserves_area
   have hvcoord1 :
       coordinatePlaneQuarterTurn i2 k v i1 = v i1 := by
     simp [coordinatePlaneQuarterTurn, i1, i2, h1i, h1k]
-  simp [coordinateArea01, i0, i1, hcoord0, hcoord1, hvcoord0, hvcoord1]
-  ring
+  simp [coordinateArea01, i0, i1, hcoord0, hcoord1, hvcoord0, hvcoord1] <;> ring
 
 /-- An alternating bilinear return map equivariant under the
 coordinate stabilizer rotations vanishes on the canonical oriented

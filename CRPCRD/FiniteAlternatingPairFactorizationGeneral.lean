@@ -70,7 +70,8 @@ theorem pairBivectorN_basis_expansion {n : ℕ}
           (pairCoordinateBasisN i) (pairCoordinateBasisN j) := by
   apply Subtype.ext
   funext k l
-  simp [pairWedgeN, pairCoordinateBasisN, b.2]
+  simp [pairWedgeN, pairCoordinateBasisN, b.2,
+    Finset.sum_ite_eq', Finset.sum_ite_eq, mul_sub]
   ring
 
 /-- Canonical factor map associated with a bilinear pair readout. -/
@@ -99,7 +100,8 @@ theorem pairBilinear_basis_sum
         (pairCoordinateBasisN j)) = R u v := by
   rw [pairVecN_basis_expansion u, pairVecN_basis_expansion v]
   simp only [map_sum, map_smul, smul_smul]
-  simp [pairCoordinateBasisN, mul_comm, mul_left_comm, mul_assoc]
+  simp only [pairCoordinateBasisN, mul_comm, mul_left_comm, mul_assoc]
+  module
 
 /-- Swapping the two summation indices and using skew-symmetry
 changes the second wedge contribution into the negative of the
@@ -131,7 +133,7 @@ theorem pairBilinear_swapped_basis_sum
     _ = - ∑ j : Fin n, ∑ i : Fin n,
         (u i * v j) • R (pairCoordinateBasisN i)
           (pairCoordinateBasisN j) := by
-            simp [smul_neg]
+            simp only [smul_neg, Finset.sum_neg_distrib]
     _ = - ∑ i : Fin n, ∑ j : Fin n,
         (u i * v j) • R (pairCoordinateBasisN i)
           (pairCoordinateBasisN j) := by
@@ -180,8 +182,8 @@ theorem alternatingPairFactorN_unique
   apply LinearMap.ext
   intro b
   rw [pairBivectorN_basis_expansion b]
-  simp only [map_smul, map_sum]
-  simp [alternatingPairFactorN, hL]
+  simp only [map_smul, map_sum, alternatingPairFactorN]
+  simp_rw [hL]
 
 /-- General finite-dimensional coordinate form of Theorem 13.1:
 every bilinear alternating pair relation factors uniquely through
