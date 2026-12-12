@@ -680,10 +680,13 @@ an oriented finite triangle i → j → k → i for arbitrary group-valued
 edge transport. It proves closedness, conjugation at the base vertex
 under gauge transformation, compatibility with pullback, and the
 corresponding conjugation law when both the connection and gauge field
-are pulled back. This is a finite non-Abelian graph identity, not the
-smooth curvature 2-form, exterior derivative, surface integral, or a
-continuum non-Abelian Stokes theorem. Lean build verification remains
-pending.
+are pulled back. It also proves the cyclic basepoint-change
+identities: moving the base vertex conjugates the triangle holonomy by
+the transport along the intervening edge or two-edge path. Reversing
+the orientation inverts the holonomy when reverse-edge transports are
+inverses. These are finite non-Abelian graph identities, not the smooth
+curvature 2-form, exterior derivative, surface integral, or a continuum
+non-Abelian Stokes theorem. Lean build verification remains pending.
 
 
 The pullback module also proves that a closed finite path remains

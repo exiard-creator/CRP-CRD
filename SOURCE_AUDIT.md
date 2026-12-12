@@ -1944,6 +1944,19 @@ those continuum analytic constructions. The source's distinction
 between pullback of the same connection and an independent spatial
 degree of freedom is unchanged.
 
+The module also proves cyclic basepoint-change formulas. Changing
+the base vertex from i to j conjugates the triangle holonomy by the
+transport along i → j; changing it from i to k uses the transport
+along i → j → k. With inverse transport on reversed edges, reversing
+the triangle orientation inverts its holonomy. These statements make
+the basepoint and orientation dependence explicit in the non-Abelian
+case.
+
+The declarations for these cyclic and reversal laws were moved inside
+the module's namespace. This corrects their declaration scope; it does
+not change the mathematical assumptions or promote the finite model
+to a smooth connection theorem.
+
 The module and root import have been committed but have not been
 checked by the pinned Lean 4.19.0 / Mathlib build in this environment.
 No build-success claim is made.

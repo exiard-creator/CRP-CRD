@@ -68,8 +68,6 @@ theorem groupTriangleHolonomy_pullback_gauge_conjugate
     groupTriangleHolonomy_gauge_conjugate]
   rfl
 
-end CRPCRD.Omnidirectional
-
 
 /-- Moving the base vertex of a triangle from i to j conjugates
 its holonomy by the transport along the edge i → j. -/
@@ -102,3 +100,5 @@ theorem groupTriangleHolonomy_reverse
   simp only [groupTriangleHolonomy, groupPathTransport]
   rw [hA i j, hA j k, hA k i]
   group
+
+end CRPCRD.Omnidirectional
