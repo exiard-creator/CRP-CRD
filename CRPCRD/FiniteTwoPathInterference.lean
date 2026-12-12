@@ -168,8 +168,8 @@ theorem darkFringeState_shifted_readout_angle_ne_zero_iff
   · intro hsin
     have hpos :=
       darkFringeState_shifted_intensity_angle_pos hA hsin
-    exact fun hzero =>
-      (Complex.normSq_eq_zero.mpr hzero) hpos
+    intro hzero
+    exact (ne_of_gt hpos) (Complex.normSq_eq_zero.mpr hzero)
 
 
 /-- A nonzero half-angle sine gives strictly positive recovered
