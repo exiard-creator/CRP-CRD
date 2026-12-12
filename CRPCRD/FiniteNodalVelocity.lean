@@ -36,10 +36,10 @@ private theorem finiteNodalDot3_add_right
 /-- Normal velocity determined by the two moving-node constraints.
 The denominator is the squared length of the nonzero nodal direction. -/
 def finiteNodalNormalVelocity
-    (g h : Vec3) (∂b ∂c : ℝ) : Vec3 :=
+    (g h : Vec3) (dbdt dcdt : ℝ) : Vec3 :=
   let T := cross3 g h
   (-(1 / normSq3 T)) •
-    (∂b • cross3 h T + ∂c • cross3 T g)
+    (dbdt • cross3 h T + dcdt • cross3 T g)
 
 /-- For linearly independent gradients, the nodal direction is nonzero. -/
 theorem finiteNodalDirection_ne_zero
@@ -51,10 +51,10 @@ theorem finiteNodalDirection_ne_zero
 /-- The finite normal velocity satisfies the first differentiated
 nodal constraint g · v = −∂ₜb. -/
 theorem finiteNodalNormalVelocity_satisfies_real_constraint
-    (g h : Vec3) (∂b ∂c : ℝ)
+    (g h : Vec3) (dbdt dcdt : ℝ)
     (hg : g ≠ 0)
     (hindependent : ¬ ∃ r : ℝ, h = r • g) :
-    dot3 g (finiteNodalNormalVelocity g h ∂b ∂c) = -∂b := by
+    dot3 g (finiteNodalNormalVelocity g h dbdt dcdt) = -dbdt := by
   let T := cross3 g h
   have hT : T ≠ 0 :=
     finiteNodalDirection_ne_zero g h hg hindependent
@@ -73,15 +73,15 @@ theorem finiteNodalNormalVelocity_satisfies_real_constraint
   have hother : dot3 g (cross3 T g) = 0 :=
     dot3_right_cross_eq_zero T g
   have hsum :
-      dot3 g (∂b • cross3 h T + ∂c • cross3 T g) =
-        ∂b * normSq3 T := by
+      dot3 g (dbdt • cross3 h T + dcdt • cross3 T g) =
+        dbdt * normSq3 T := by
     rw [finiteNodalDot3_add_right,
       finiteNodalDot3_smul_right,
       finiteNodalDot3_smul_right, htriple, hother]
     ring
   change dot3 g
     ((-(1 / normSq3 T)) •
-      (∂b • cross3 h T + ∂c • cross3 T g)) = -∂b
+      (dbdt • cross3 h T + dcdt • cross3 T g)) = -dbdt
   rw [finiteNodalDot3_smul_right, hsum]
   field_simp [hnorm]
   ring
@@ -89,10 +89,10 @@ theorem finiteNodalNormalVelocity_satisfies_real_constraint
 /-- The finite normal velocity satisfies the second differentiated
 nodal constraint h · v = −∂ₜc. -/
 theorem finiteNodalNormalVelocity_satisfies_imaginary_constraint
-    (g h : Vec3) (∂b ∂c : ℝ)
+    (g h : Vec3) (dbdt dcdt : ℝ)
     (hg : g ≠ 0)
     (hindependent : ¬ ∃ r : ℝ, h = r • g) :
-    dot3 h (finiteNodalNormalVelocity g h ∂b ∂c) = -∂c := by
+    dot3 h (finiteNodalNormalVelocity g h dbdt dcdt) = -dcdt := by
   let T := cross3 g h
   have hT : T ≠ 0 :=
     finiteNodalDirection_ne_zero g h hg hindependent
@@ -108,15 +108,15 @@ theorem finiteNodalNormalVelocity_satisfies_imaginary_constraint
   have hother : dot3 h (cross3 h T) = 0 :=
     dot3_left_cross_eq_zero h T
   have hsum :
-      dot3 h (∂b • cross3 h T + ∂c • cross3 T g) =
-        ∂c * normSq3 T := by
+      dot3 h (dbdt • cross3 h T + dcdt • cross3 T g) =
+        dcdt * normSq3 T := by
     rw [finiteNodalDot3_add_right,
       finiteNodalDot3_smul_right,
       finiteNodalDot3_smul_right, hother, htriple]
     ring
   change dot3 h
     ((-(1 / normSq3 T)) •
-      (∂b • cross3 h T + ∂c • cross3 T g)) = -∂c
+      (dbdt • cross3 h T + dcdt • cross3 T g)) = -dcdt
   rw [finiteNodalDot3_smul_right, hsum]
   field_simp [hnorm]
   ring
@@ -124,9 +124,9 @@ theorem finiteNodalNormalVelocity_satisfies_imaginary_constraint
 /-- The constructed normal velocity is orthogonal to the nodal
 direction, so it has no tangential component. -/
 theorem finiteNodalNormalVelocity_orthogonal
-    (g h : Vec3) (∂b ∂c : ℝ) :
+    (g h : Vec3) (dbdt dcdt : ℝ) :
     dot3 (cross3 g h)
-      (finiteNodalNormalVelocity g h ∂b ∂c) = 0 := by
+      (finiteNodalNormalVelocity g h dbdt dcdt) = 0 := by
   let T := cross3 g h
   have hfirst : dot3 T (cross3 h T) = 0 :=
     dot3_right_cross_eq_zero h T
@@ -134,7 +134,7 @@ theorem finiteNodalNormalVelocity_orthogonal
     dot3_left_cross_eq_zero T g
   change dot3 T
     ((-(1 / normSq3 T)) •
-      (∂b • cross3 h T + ∂c • cross3 T g)) = 0
+      (dbdt • cross3 h T + dcdt • cross3 T g)) = 0
   rw [finiteNodalDot3_smul_right,
     finiteNodalDot3_add_right,
     finiteNodalDot3_smul_right,
