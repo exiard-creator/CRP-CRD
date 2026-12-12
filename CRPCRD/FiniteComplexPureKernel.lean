@@ -24,6 +24,38 @@ def finiteComplexPureKernel {N : ℕ}
     (ψ : Fin N → ℂ) (i j : Fin N) : ℂ :=
   Complex.conj (ψ i) * ψ j
 
+
+/-- A common unit-modulus phase on the state leaves the Hermitian
+pure relation kernel unchanged. -/
+theorem finiteComplexPureKernel_commonPhase_invariant
+    {N : ℕ} (ψ : Fin N → ℂ) (θ : ℂ)
+    (hθ : Complex.normSq θ = 1) (i j : Fin N) :
+    finiteComplexPureKernel (fun k => θ * ψ k) i j =
+      finiteComplexPureKernel ψ i j := by
+  unfold finiteComplexPureKernel
+  have hunit : Complex.conj θ * θ = 1 := by
+    rw [← Complex.normSq_eq_conj_mul_self, hθ]
+    norm_num
+  calc
+    Complex.conj (θ * ψ i) * (θ * ψ j) =
+        (Complex.conj θ * θ) *
+          (Complex.conj (ψ i) * ψ j) := by
+            simp only [Complex.conj_mul]
+            ring
+    _ = Complex.conj (ψ i) * ψ j := by rw [hunit]; ring
+
+/-- Without imposing unit modulus, a common phase multiplies the
+Hermitian pure kernel by its squared magnitude. -/
+theorem finiteComplexPureKernel_commonScalar_scale
+    {N : ℕ} (ψ : Fin N → ℂ) (θ : ℂ) (i j : Fin N) :
+    finiteComplexPureKernel (fun k => θ * ψ k) i j =
+      Complex.normSq θ * finiteComplexPureKernel ψ i j := by
+  unfold finiteComplexPureKernel
+  simp only [Complex.conj_mul]
+  rw [Complex.normSq_eq_conj_mul_self]
+  ring
+
+
 /-- The finite complex operator associated with the pure kernel. -/
 def finiteComplexPureKernelOperator {N : ℕ}
     (ψ f : Fin N → ℂ) : Fin N → ℂ :=
