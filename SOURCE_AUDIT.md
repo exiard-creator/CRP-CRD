@@ -1955,3 +1955,19 @@ of the pulled-back connection, its closed-path transport is conjugated
 by the gauge element at the mapped base vertex. These are finite-path
 endpoint and gauge identities; they do not add smooth holonomy or
 curvature claims.
+
+
+
+## Proposition 22.14 — complete finite nodal-velocity parametrization
+
+`CRPCRD/FiniteNodalVelocity.lean` now also proves the tangential
+freedom stated after equation (246). Under the regular-node condition
+that the two spatial gradients are independent, every velocity
+satisfying both differentiated nodal constraints decomposes uniquely
+as the displayed normal velocity plus a scalar multiple of the nodal
+tangent. The scalar is explicitly recovered by projection onto the
+nonzero tangent. This is still pointwise Euclidean vector algebra; it
+does not establish a smooth nodal submanifold, the implicit-function
+theorem, or existence of a time-dependent nodal-line flow. Source
+checked against Proposition 22.14, equations (245)--(247), PDF p. 50.
+Lean build verification remains pending.

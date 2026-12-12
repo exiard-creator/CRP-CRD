@@ -207,4 +207,58 @@ theorem finiteNodalNormalVelocity_unique
   exact sub_eq_zero.mp hwzero
 
 
+/-- Tangential coefficient of a velocity relative to the nodal
+direction. The regularity assumptions ensure the denominator is
+nonzero. -/
+def finiteNodalTangentialCoefficient
+    (g h v : Vec3) : ℝ :=
+  dot3 (cross3 g h) v / normSq3 (cross3 g h)
+
+/-- Every velocity satisfying the two differentiated nodal
+constraints is the unique normal velocity plus an arbitrary
+tangential component. This makes precise the parametrization freedom
+stated after equation (246) of Proposition 22.14. -/
+theorem finiteNodalVelocity_decomposition
+    (g h v : Vec3) (dbdt dcdt : ℝ)
+    (hg : g ≠ 0)
+    (hindependent : ¬ ∃ r : ℝ, h = r • g)
+    (hreal : dot3 g v = -dbdt)
+    (himaginary : dot3 h v = -dcdt) :
+    v = finiteNodalNormalVelocity g h dbdt dcdt +
+      finiteNodalTangentialCoefficient g h v • cross3 g h := by
+  let T := cross3 g h
+  let c := finiteNodalTangentialCoefficient g h v
+  let vperp := v - c • T
+  have hT : T ≠ 0 :=
+    finiteNodalDirection_ne_zero g h hg hindependent
+  have hnorm : normSq3 T ≠ 0 := by
+    intro hz
+    exact hT ((normSq3_eq_zero_iff T).mp hz)
+  have hgT : dot3 g T = 0 := dot3_right_cross_eq_zero g h
+  have hhT : dot3 h T = 0 := dot3_left_cross_eq_zero g h
+  have hreal' : dot3 g vperp = -dbdt := by
+    dsimp [vperp]
+    rw [finiteNodalDot3_sub_right,
+      finiteNodalDot3_smul_right, hgT, hreal]
+    ring
+  have himaginary' : dot3 h vperp = -dcdt := by
+    dsimp [vperp]
+    rw [finiteNodalDot3_sub_right,
+      finiteNodalDot3_smul_right, hhT, himaginary]
+    ring
+  have htangent' : dot3 T vperp = 0 := by
+    dsimp [vperp, c, finiteNodalTangentialCoefficient]
+    rw [finiteNodalDot3_sub_right,
+      finiteNodalDot3_smul_right]
+    dsimp [T]
+    field_simp [hnorm]
+  have hnormal :
+      vperp = finiteNodalNormalVelocity g h dbdt dcdt :=
+    finiteNodalNormalVelocity_unique g h vperp dbdt dcdt
+      hg hindependent hreal' himaginary' htangent'
+  dsimp [vperp, c, finiteNodalTangentialCoefficient] at hnormal ⊢
+  rw [← hnormal]
+  simp only [sub_add_cancel]
+
+
 end CRPCRD.SpatialClosure

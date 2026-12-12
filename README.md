@@ -690,3 +690,17 @@ The pullback module also proves that a closed finite path remains
 closed under the vertex map, and that gauge-transformed transport along
 the pulled-back closed path is conjugated at the mapped base vertex.
 These are finite-path endpoint and gauge identities only.
+
+
+
+### Complete finite nodal-velocity parametrization
+
+`FiniteNodalVelocity.lean` now proves the tangential freedom stated
+after equations (246)--(247) of Proposition 22.14. Under independence
+of the two spatial gradients, every velocity satisfying both
+differentiated nodal constraints decomposes into the specified normal
+velocity and a unique scalar multiple of the nodal tangent. The scalar
+is recovered by projection onto the nonzero tangent. This remains
+pointwise Euclidean algebra and does not prove a smooth nodal-set
+existence theorem or a time-dependent flow. Lean build verification
+remains pending.
