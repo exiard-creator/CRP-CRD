@@ -403,3 +403,5 @@ CRPCRD.FiniteDimensionalIsometryExtension では、Mathlib の LinearIsometry.ex
 ### 一般 resolvent の非拡大性と右辺に関する安定性
 
 `CRPCRD/GeneralSymmetricImplicitConnection.lean` に、半正定値作用素と `τ ≥ 0` のもとで、resolvent 関係 `dx = dy + τ K dy` から `‖dy‖ ≤ ‖dx‖` を導く定理を追加した。2つの解の差に適用すると、右辺の差に対する Lipschitz 定数1の評価が得られる。解の存在を仮定せずに一意性だけを述べる段階から、存在する解同士の定量的安定性まで進めた。ただし、任意の右辺に対する解の存在や定理11.1の連続時間評価を証明したものではない。Leanビルド検証は未実施。
+
+さらに、2つの候補解 `x₁ = y₁ + τKy₁`、`x₂ = y₂ + τKy₂` に対して、`‖y₁−y₂‖ ≤ ‖x₁−x₂‖` を直接証明する定理を追加した。抽象的な差分関係だけでなく、右辺が異なる2つの解の間で Lipschitz 定数1の評価を明示した。任意の右辺に対する解の存在は依然として未証明である。Leanビルド検証は未実施。
