@@ -69,3 +69,36 @@ theorem groupTriangleHolonomy_pullback_gauge_conjugate
   rfl
 
 end CRPCRD.Omnidirectional
+
+
+/-- Moving the base vertex of a triangle from i to j conjugates
+its holonomy by the transport along the edge i → j. -/
+theorem groupTriangleHolonomy_cyclic_at_j
+    (A : GroupEdgeTransport V G) (i j k : V) :
+    groupTriangleHolonomy A j k i =
+      A i j * groupTriangleHolonomy A i j k * (A i j)⁻¹ := by
+  simp [groupTriangleHolonomy, groupPathTransport]
+  group
+
+/-- Moving the base vertex from i to k conjugates the holonomy by
+the transport along the two-edge path i → j → k. -/
+theorem groupTriangleHolonomy_cyclic_at_k
+    (A : GroupEdgeTransport V G) (i j k : V) :
+    groupTriangleHolonomy A k i j =
+      (A j k * A i j) *
+        groupTriangleHolonomy A i j k *
+        (A j k * A i j)⁻¹ := by
+  simp [groupTriangleHolonomy, groupPathTransport]
+  group
+
+/-- Reversing all three edges of a triangle inverts its holonomy
+when every reverse edge carries the inverse group element. -/
+theorem groupTriangleHolonomy_reverse
+    (A : GroupEdgeTransport V G)
+    (hA : ∀ x y, A y x = (A x y)⁻¹)
+    (i j k : V) :
+    groupTriangleHolonomy A i k j =
+      (groupTriangleHolonomy A i j k)⁻¹ := by
+  simp only [groupTriangleHolonomy, groupPathTransport]
+  rw [hA i j, hA j k, hA k i]
+  group

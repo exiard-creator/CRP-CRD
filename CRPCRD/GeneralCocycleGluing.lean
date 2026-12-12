@@ -99,3 +99,51 @@ theorem generalLocalRepresentatives_unique_of_reference
   rw [hs i r, ht i r, href]
 
 end CRPCRD.Omnidirectional
+
+
+/-- A reference-index potential whose pairwise ratios recover every
+transition in the cocycle. -/
+def generalTransitionReferencePotential
+    (g : I → I → G) (r : I) : I → G :=
+  fun i => g i r
+
+/-- Every transition is the ordered ratio of the two values of the
+reference-index potential. -/
+theorem generalTransitionCocycle_potential_representation
+    (g : I → I → G)
+    (hcomp : ∀ i j k, g i j * g j k = g i k)
+    (r i j : I) :
+    g i j =
+      generalTransitionReferencePotential g r i *
+        (generalTransitionReferencePotential g r j)⁻¹ :=
+  generalTransitionCocycle_reference_factorization g hcomp r i j
+
+/-- A transition system built from a vertex potential automatically
+satisfies the cocycle composition law. -/
+theorem generalTransitionPotential_satisfies_cocycle
+    (p : I → G) (i j k : I) :
+    (p i * (p j)⁻¹) * (p j * (p k)⁻¹) =
+      p i * (p k)⁻¹ := by
+  group
+
+/-- Two potentials representing the same transition system differ
+by one common right factor, independent of the index. -/
+theorem generalTransitionPotential_unique_up_to_right_factor
+    (p q : I → G)
+    (hrep : ∀ i j, p i * (p j)⁻¹ = q i * (q j)⁻¹)
+    (r i : I) :
+    q i = p i * ((p r)⁻¹ * q r) := by
+  calc
+    q i = (q i * (q r)⁻¹) * q r := by group
+    _ = (p i * (p r)⁻¹) * q r := by rw [← hrep i r]
+    _ = p i * ((p r)⁻¹ * q r) := by group
+
+/-- Changing the reference index changes the potential only by a
+common right factor. -/
+theorem generalTransitionReferencePotential_change_reference
+    (g : I → I → G)
+    (hcomp : ∀ i j k, g i j * g j k = g i k)
+    (r s i : I) :
+    generalTransitionReferencePotential g s i =
+      generalTransitionReferencePotential g r i * g r s := by
+  exact hcomp i r s

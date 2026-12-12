@@ -824,3 +824,8 @@ The discrete connection module now records orientation reversal and cyclic invar
 
 
 - `CRPCRD/FiniteWinding.lean` — Adds arbitrary-start finite connection increments and covariant circulation. It proves exact subdivision of connection transport and additivity of covariant circulation across consecutive path segments, including the expression in terms of the sum of the two integer winding labels. This remains a finite sampled phase-lift and edge-increment model.
+
+
+## Reference potentials and non-Abelian triangle orientation
+
+The arbitrary-index transition module now makes the reference-potential representation explicit: every transition is the ordered ratio of two values of a reference-index potential. Conversely, transitions constructed from any group-valued potential satisfy the cocycle composition law. The reference potential is independent of the chosen reference index up to a common right factor, and any two potentials representing the same transition system differ by such a factor. The triangle-holonomy module also records how cyclic changes of base vertex act by edge-transport conjugation and how reversing triangle orientation inverts holonomy when reverse edges carry inverse transports. These are algebraic finite-index/group identities, not continuous bundle or differential-form results. Lean build verification remains pending.
