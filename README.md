@@ -635,3 +635,8 @@ The discrete connection module also proves that traversing a finite path and the
 ### Nodal pair-creation normal form
 
 `CRPCRD/FiniteNodalCreation.lean` formalizes the family ψₜ(x,y,z)=x²−t+iy from Proposition 22.16. It proves absence of nodes for t<0, a singular node at t=0, and two distinct branches x=±√t for t>0 with opposite transverse Jacobian signs. This is the finite algebraic normal form only; global topological degree balance and derivation from physical dynamics remain outside the formalization. Lean build verification is pending.
+
+
+### Finite winding and circulation
+
+`CRPCRD/FiniteWinding.lean` now also formalizes a finite sampled-path circulation. It separates the lifted phase increment, scaled by ℏ/m, from the sampled connection transport; under a finite winding label N, the phase contribution is exactly (ℏ/m)·2πN. This is the discrete analogue of equation (251), not the smooth Stokes/curvature-flux statement or a proof of continuous topological degree. Lean build verification is pending.
