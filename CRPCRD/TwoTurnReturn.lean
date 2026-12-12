@@ -90,6 +90,26 @@ theorem halfAngleLift_add (J : SpinorComplexStructure)
     add_smul, smul_smul, J.square_neg]
   module
 
+/-- At zero physical angle, the half-angle action is the identity. -/
+theorem halfAngleLift_zero (J : SpinorComplexStructure)
+    (ψ : Spinor2) :
+    halfAngleLift J 0 ψ = ψ := by
+  simp [halfAngleLift]
+
+/-- A 2π physical frame turn changes the lifted spinor's sign. -/
+theorem halfAngleLift_two_pi (J : SpinorComplexStructure)
+    (ψ : Spinor2) :
+    halfAngleLift J (2 * Real.pi) ψ = -ψ := by
+  have harg : (2 * Real.pi) / 2 = Real.pi := by ring
+  simp [halfAngleLift, harg]
+
+/-- A 4π physical frame turn returns the lifted spinor. -/
+theorem halfAngleLift_four_pi (J : SpinorComplexStructure)
+    (ψ : Spinor2) :
+    halfAngleLift J (4 * Real.pi) ψ = ψ := by
+  have harg : (4 * Real.pi) / 2 = 2 * Real.pi := by ring
+  simp [halfAngleLift, harg]
+
 /--
 The ordinary complex-exchange action uses the parameter itself,
 rather than the physical-frame half-angle.
@@ -131,26 +151,6 @@ theorem ordinary_and_frame_two_turn_distinction
     halfAngleLift J (4 * Real.pi) ψ = ψ := by
   exact ⟨ordinaryAngleAction_two_pi J ψ,
     halfAngleLift_two_pi J ψ, halfAngleLift_four_pi J ψ⟩
-
-/-- At zero physical angle, the half-angle action is the identity. -/
-theorem halfAngleLift_zero (J : SpinorComplexStructure)
-    (ψ : Spinor2) :
-    halfAngleLift J 0 ψ = ψ := by
-  simp [halfAngleLift]
-
-/-- A 2π physical frame turn changes the lifted spinor's sign. -/
-theorem halfAngleLift_two_pi (J : SpinorComplexStructure)
-    (ψ : Spinor2) :
-    halfAngleLift J (2 * Real.pi) ψ = -ψ := by
-  have harg : (2 * Real.pi) / 2 = Real.pi := by ring
-  simp [halfAngleLift, harg]
-
-/-- A 4π physical frame turn returns the lifted spinor. -/
-theorem halfAngleLift_four_pi (J : SpinorComplexStructure)
-    (ψ : Spinor2) :
-    halfAngleLift J (4 * Real.pi) ψ = ψ := by
-  have harg : (4 * Real.pi) / 2 = 2 * Real.pi := by ring
-  simp [halfAngleLift, harg]
 
 /-- The Pauli-axis half-angle lift changes sign after one 2π frame turn. -/
 theorem pauliAxisHalfAngle_two_pi
