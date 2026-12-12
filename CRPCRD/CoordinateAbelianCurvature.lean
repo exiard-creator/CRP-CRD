@@ -129,8 +129,7 @@ curvature. Differentiability is stated explicitly because the
 Fréchet derivative is taken pointwise. -/
 theorem coordinateAbelianCurvature_neg
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (A : CoordinateAbelianConnection E) (x u v : E)
-    (hA : DifferentiableAt ℝ A x) :
+    (A : CoordinateAbelianConnection E) (x u v : E) :
     coordinateAbelianCurvature (fun y => -A y) x u v =
       -coordinateAbelianCurvature A x u v := by
   simp [coordinateAbelianCurvature, coordinateExteriorDerivative]
