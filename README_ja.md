@@ -247,7 +247,7 @@ CRPCRD.FiniteDimensionalIsometryExtension では、Mathlib の LinearIsometry.ex
 
 ### 有限複素 Gram 核の正値性
 
-`CRPCRD/FiniteComplexGramKernel.lean` を追加し、複素数値の有限特徴写像から正値核を構成した。特徴ベクトル φ(i,·) に対し、核を `K(i,j)=Σₖ conj(φ(i,k)) φ(j,k)` と定義する。Hermite 性を直接示し、sesquilinear な二次形式が `Σₖ normSq(Σᵢ c(i)φ(i,k))` に厳密に因数分解されることから、実数性と非負性を導いた。結果は `FiniteComplexPositiveKernel` として利用できる。また、全特徴ベクトルに共通する絶対値1の位相因子では Gram 核が変化しないことも追加した。これは参照ファイバーでの正値性機構を支える有限代数版であり、連続線束や経路輸送の定理そのものではない。Leanビルド検証は未実施。
+`CRPCRD/FiniteComplexGramKernel.lean` では、複素数値の有限特徴写像から正値核を構成する。特徴ベクトル φ(i,·) に対し、核を `K(i,j)=Σₖ conj(φ(i,k)) φ(j,k)` と定義する。Hermite 性を直接示し、sesquilinear な二次形式が `Σₖ normSq(Σᵢ c(i)φ(i,k))` に厳密に因数分解されることから、実数性と非負性を導く。結果は `FiniteComplexPositiveKernel` として利用できる。全特徴ベクトルに共通する絶対値1の位相だけでなく、特徴座標ごとに独立した絶対値1の位相を掛けても Gram 核が不変であることを証明する。後者は特徴空間における対角ユニタリ変換に対応し、共通位相変換を含む。これは参照ファイバーでの正値性機構を支える有限代数版であり、連続線束や経路輸送の定理そのものではない。Leanビルド検証は未実施。
 
 
 ### 有限参照経路輸送と経路変更
