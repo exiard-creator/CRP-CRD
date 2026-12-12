@@ -1612,8 +1612,9 @@ sampling has an explicit Gram factorization using square-root-scaled
 feature vectors. It also proves invariance under an arbitrary finite unitary change
 of feature basis, assuming the coordinate row-orthonormality identity.
 Independent coordinate phases are the diagonal-unitary special case,
-and a common phase is a further special case. These remain finite
-algebraic results and do not cover
+and a common phase is a further special case. The transformed Gram
+kernel is also shown directly to remain Hermitian positive
+semidefinite. These remain finite algebraic results and do not cover
 continuous kernels or weak convergence of measures. Lean build
 verification is pending.
 
