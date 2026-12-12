@@ -1,0 +1,78 @@
+import Mathlib
+
+/-!
+# Arbitrary-index transition cocycles and reference trivialization
+
+An algebraic extension of the finite patch calculation related to
+Proposition 4.4 of "Omnidirectional Complementary Relational Dynamics".
+
+The index type is arbitrary (not necessarily finite). A group-valued
+transition system satisfying the exact composition law is determined
+by its transitions to one reference index and therefore has a
+coboundary factorization. Local representatives compatible with the
+transitions are reconstructed from their value at the reference index.
+
+This is a pointwise algebraic statement. It does not construct an open
+cover, continuous transition functions, a topological line bundle, or
+a sheaf gluing theorem.
+-/
+
+namespace CRPCRD.Omnidirectional
+
+variable {I G : Type*} [Group G]
+
+/-- A transition cocycle on an arbitrary index type factors through
+any chosen reference index. The composition convention is
+g(i,j) * g(j,k) = g(i,k). -/
+theorem generalTransitionCocycle_reference_factorization
+    (g : I → I → G)
+    (hcomp : ∀ i j k, g i j * g j k = g i k)
+    (r i j : I) :
+    g i j = g i r * (g j r)⁻¹ := by
+  calc
+    g i j = (g i j * g j r) * (g j r)⁻¹ := by group
+    _ = g i r * (g j r)⁻¹ := by rw [hcomp i j r]
+
+/-- Every diagonal transition is the identity when the transition
+system satisfies the cocycle composition law. -/
+theorem generalTransitionCocycle_diagonal
+    (g : I → I → G)
+    (hcomp : ∀ i j k, g i j * g j k = g i k)
+    (i : I) :
+    g i i = 1 := by
+  have h := hcomp i i i
+  have h' : g i i * g i i = g i i * 1 := by simpa using h
+  exact mul_left_cancel h'
+
+/-- Oppositely oriented transitions are mutual inverses. -/
+theorem generalTransitionCocycle_reverse
+    (g : I → I → G)
+    (hcomp : ∀ i j k, g i j * g j k = g i k)
+    (i j : I) :
+    g i j * g j i = 1 := by
+  calc
+    g i j * g j i = g i i := hcomp i j i
+    _ = 1 := generalTransitionCocycle_diagonal g hcomp i
+
+/-- A compatible family of local representatives is determined by
+its representative at any chosen reference index. -/
+theorem generalLocalRepresentatives_reference_reconstruction
+    (g : I → I → G) (s : I → G)
+    (hsection : ∀ i j, s i = g i j * s j)
+    (r i : I) :
+    s i = g i r * s r :=
+  hsection i r
+
+/-- The reference factorization and local-section reconstruction hold
+together for an arbitrary index type. -/
+theorem generalTransitionCocycle_and_section_reconstruction
+    (g : I → I → G) (s : I → G)
+    (hcomp : ∀ i j k, g i j * g j k = g i k)
+    (hsection : ∀ i j, s i = g i j * s j)
+    (r i j : I) :
+    g i j = g i r * (g j r)⁻¹ ∧
+      s i = g i r * s r :=
+  ⟨generalTransitionCocycle_reference_factorization g hcomp r i j,
+    generalLocalRepresentatives_reference_reconstruction g s hsection r i⟩
+
+end CRPCRD.Omnidirectional

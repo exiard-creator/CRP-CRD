@@ -659,3 +659,5 @@ The finite feedback evolution now also has an accumulated-phase theorem: after (
 
 
 For the created pair, the two signed transverse Jacobians sum exactly to zero and have equal absolute magnitude. This is the local orientation-balance identity of the normal form, not a global degree theorem for arbitrary fields.
+
+- CRPCRD/GeneralCocycleGluing.lean — Algebraic extension of Proposition 4.4 to an arbitrary (not necessarily finite) index type and an arbitrary group of transition factors. The cocycle composition law gives an exact factorization through any chosen reference index; it also forces identity diagonal transitions and inverse transitions in opposite directions. Compatible local representatives are reconstructed from their value at the reference index. This removes the finite-index restriction from the pointwise algebraic statement, but it does not construct a topological open cover, continuous transition functions, a line bundle, or a sheaf gluing theorem. The new module has not yet been checked by a local Lean build.

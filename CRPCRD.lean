@@ -95,3 +95,4 @@ import CRPCRD.AbstractBranchWeightQuadratic
 import CRPCRD.FiniteDimensionalIsometryExtension
 
 import CRPCRD.GeneralSymmetricImplicitConnection
+import CRPCRD.GeneralCocycleGluing

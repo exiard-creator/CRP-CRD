@@ -1829,3 +1829,36 @@ The nodal pair-creation normal form additionally proves exact cancellation of th
 ## Proposition 4.4 — finite overlap cocycle and reference-frame trivialization
 
 `CRPCRD/FiniteOverlapGluing.lean` strengthens the scalar triple-overlap calculation in `Cocycle.lean`. For a finite family of patches, the module assumes exact composition of transition factors on every triple and a unitary normalization relative to a distinguished patch. It then reconstructs each transition as the product of the two reference-relative frame factors and proves that the corresponding reference-frame transformation trivializes every transition. It also derives identity diagonal transitions and inverse laws for reversed edges. This is the finite algebraic coboundary statement. It does not construct a topological open cover, continuous transition maps, a line bundle, or a sheaf-theoretic gluing result. Lean build verification is pending.
+
+## Arbitrary-index algebraic extension of Proposition 4.4
+
+Source: "Omnidirectional Complementary Relational Dynamics", Section 4.2,
+Proposition 4.4, equation (38) (PDF p. 11).
+
+CRPCRD/GeneralCocycleGluing.lean replaces the finite patch index in
+FiniteOverlapGluing.lean by an arbitrary type and replaces complex
+unitary scalars by an arbitrary group. Under the exact transition
+composition law g_ij g_jk = g_ik, it proves:
+- every transition factors through any selected reference index as
+  g_ij = g_ir g_jr^{-1};
+- every diagonal transition is the identity;
+- oppositely oriented transitions are mutual inverses;
+- any compatible family of local representatives satisfies
+  s_i = g_ir s_r, so its values are reconstructed from the reference
+  representative.
+
+This is stronger than the previous finite-index algebraic result in
+the index and structure-group generality of the pointwise identities.
+It is not a construction of the source paper's continuous open cover,
+continuous transition functions, complex line bundle, or global
+topological section. The source proposition states the cocycle
+condition as a necessary compatibility condition and gives a
+coboundary trivialization when the transition functions globally have
+that form; the Lean result proves the algebraic factorization only
+under a globally defined group-valued cocycle on the full index type.
+No extra topological conclusion is inferred.
+
+Verification: source equations and hypotheses were checked against
+the attached September 21, 2026 paper. The new Lean module and the
+updated root import have not been run through the pinned Lean 4.19.0 /
+Mathlib build in this environment. No claim of build success is made.
