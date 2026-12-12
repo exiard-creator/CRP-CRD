@@ -412,10 +412,12 @@ theorem realEntryLinearDetector_not_injective
           ring
         _ ≤ 1 / 4 :=
           (div_le_iff₀ hden).2 (by nlinarith [hAabs])
+    have hsAbsBounds := abs_le.mp hsAbs
     have hsSq : (scale * β) ^ 2 ≤ 1 / 16 := by
-      nlinarith [abs_nonneg (scale * β), hsAbs]
+      nlinarith [hsAbsBounds.1, hsAbsBounds.2]
+    have htAbsBounds := abs_le.mp htAbs
     have htSq : (scale * A) ^ 2 ≤ 1 / 16 := by
-      nlinarith [abs_nonneg (scale * A), htAbs]
+      nlinarith [htAbsBounds.1, htAbsBounds.2]
     have hdisk : (scale * β) ^ 2 + (scale * A) ^ 2 ≤ 1 / 4 := by
       nlinarith
     have hnonzero : scale * β ≠ 0 ∨ scale * A ≠ 0 := by
@@ -555,10 +557,12 @@ theorem blochBallLinearDetector_not_injective
           ring
         _ ≤ 1 / 4 :=
           (div_le_iff₀ hden).2 (by nlinarith [hβ'])
+    have hαAbsBounds := abs_le.mp hαAbs
     have hαSq : (scale * α) ^ 2 ≤ 1 / 16 := by
-      nlinarith [abs_nonneg (scale * α), hαAbs]
+      nlinarith [hαAbsBounds.1, hαAbsBounds.2]
+    have hβAbsBounds := abs_le.mp hβAbs
     have hβSq : (scale * β) ^ 2 ≤ 1 / 16 := by
-      nlinarith [abs_nonneg (scale * β), hβAbs]
+      nlinarith [hβAbsBounds.1, hβAbsBounds.2]
     have hball : (scale * β) ^ 2 + (-scale * α) ^ 2 + (0 : ℝ) ^ 2 ≤ 1 := by
       nlinarith
     have hnonzero : scale * β ≠ 0 ∨ scale * α ≠ 0 := by
