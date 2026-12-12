@@ -216,15 +216,9 @@ theorem finitePhaseIncrementSumFrom_eq_endpoint_difference
     (θ : ℕ → ℝ) (start length : ℕ) :
     finitePhaseIncrementSumFrom θ start length =
       θ (start + length) - θ start := by
-  induction length with
-  | zero =>
-      simp [finitePhaseIncrementSumFrom]
-  | succ n ih =>
-      simp [finitePhaseIncrementSumFrom,
-        Finset.sum_range_succ] at *
-      rw [ih]
-      simp only [Nat.add_succ]
-      ring
+  simpa [finitePhaseIncrementSumFrom, Nat.add_assoc] using
+    finitePhaseIncrementSum_eq_endpoint_difference
+      (fun i => θ (start + i)) length
 
 /-- Splitting a sampled phase path at an intermediate index
 decomposes its total increment into the two segment increments. -/
@@ -304,17 +298,12 @@ theorem finiteConnectionIncrementSumFrom_split
       finiteConnectionIncrementSumFrom A start firstLength +
         finiteConnectionIncrementSumFrom A
           (start + firstLength) secondLength := by
-  induction secondLength with
-  | zero =>
-      simp [finiteConnectionIncrementSumFrom]
-  | succ n ih =>
-      rw [show firstLength + Nat.succ n =
-        Nat.succ (firstLength + n) by omega]
-      simp only [finiteConnectionIncrementSumFrom,
-        Finset.sum_range_succ]
-      rw [ih]
-      simp only [Nat.add_assoc]
-      ring
+  unfold finiteConnectionIncrementSumFrom
+  rw [Finset.sum_range_add]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro i hi
+  simp [Nat.add_assoc]
 
 /-- Finite covariant circulation on an interval beginning at an
 arbitrary sample index. -/
