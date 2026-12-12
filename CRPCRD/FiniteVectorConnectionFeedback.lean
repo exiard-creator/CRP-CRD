@@ -11,10 +11,10 @@ connection feedback estimate used in Theorem 11.1 of
 Each connection coordinate is a damped mode with its own factor
 r_i. The state readout may depend on the full history, but each
 coordinate is assumed uniformly bounded. The scalar geometric
-estimate then applies mode by mode. This proves coordinatewise
-finite-time and uniform stability for a diagonal damping operator;
-it does not yet prove the general non-diagonal positive-definite
-matrix estimate or the trace-class ODE.
+estimate then applies mode by mode. Later sections add conditional
+non-diagonal discrete contraction and forced row-sum stability; those
+conditions are not derived from positive definiteness of the paper's
+matrix, and the trace-class ODE remains outside the formalization.
 -/
 
 namespace CRPCRD.Omnidirectional
