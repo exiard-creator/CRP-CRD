@@ -9,9 +9,10 @@ in Proposition 22.14 of "Complementary Relational Dynamics and
 Three-Dimensional Closure".
 
 For independent real and imaginary gradients g and h, the nodal
-direction is T = g × h. The formula constructs the unique velocity
-orthogonal to T that satisfies the two differentiated nodal
-constraints. Tangential velocity remains a free parametrization.
+direction is T = g × h. The formula constructs a velocity orthogonal to T that satisfies
+the two differentiated nodal constraints. Tangential velocity
+remains a free parametrization; uniqueness of the normal solution
+is not asserted by this module.
 This is a finite Euclidean identity, not a smooth nodal-set
 existence or transport theorem.
 -/
@@ -119,7 +120,7 @@ theorem finiteNodalNormalVelocity_satisfies_imaginary_constraint
   ring
 
 /-- The constructed normal velocity is orthogonal to the nodal
-direction, fixing the normal representative uniquely. -/
+direction, so it has no tangential component. -/
 theorem finiteNodalNormalVelocity_orthogonal
     (g h : Vec3) (∂b ∂c : ℝ) :
     dot3 (cross3 g h)
