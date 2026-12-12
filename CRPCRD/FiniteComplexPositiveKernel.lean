@@ -36,6 +36,29 @@ structure FiniteComplexPositiveKernel (N : ℕ) where
     0 ≤ (finiteComplexKernelQuadratic kernel c).re ∧
       (finiteComplexKernelQuadratic kernel c).im = 0
 
+
+/-- Every diagonal entry of a finite Hermitian positive kernel is
+real and nonnegative. This follows by testing positivity on the
+coordinate vector supported at the selected sample. -/
+theorem finiteComplexPositiveKernel_diagonal_nonneg {N : ℕ}
+    (K : FiniteComplexPositiveKernel N) (i : Fin N) :
+    0 ≤ (K.kernel i i).re ∧ (K.kernel i i).im = 0 := by
+  classical
+  let e : Fin N → ℂ := fun j => if j = i then 1 else 0
+  have hq : finiteComplexKernelQuadratic K.kernel e =
+      K.kernel i i := by
+    simp [finiteComplexKernelQuadratic, e]
+  rw [← hq]
+  exact K.positive e
+
+/-- Hermiticity also forces every diagonal entry to equal its own
+complex conjugate. -/
+theorem finiteComplexPositiveKernel_diagonal_conj {N : ℕ}
+    (K : FiniteComplexPositiveKernel N) (i : Fin N) :
+    K.kernel i i = Complex.conj (K.kernel i i) :=
+  K.hermitian i i
+
+
 /-- Nonnegative sampling weights on a finite set. -/
 structure FiniteNonnegativeWeights (N : ℕ) where
   value : Fin N → ℝ
