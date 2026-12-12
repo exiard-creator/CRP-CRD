@@ -484,3 +484,8 @@ A further corollary now controls the entire forced trajectory uniformly in discr
 ### Stability of two forced trajectories with common input
 
 For two finite-dimensional coercive implicit trajectories driven by the same time-dependent forcing sequence, the difference contracts geometrically: `‖uₙ−vₙ‖ ≤ ρⁿ‖u₀−v₀‖`, where `ρ = 1/(1+τκ₀)`. The proof applies the sharp inverse-resolvent Lipschitz estimate to the two forced inputs; the common forcing cancels before the contraction estimate. This establishes stability with respect to initial data for the discrete forced system, without requiring diagonalization. It does not address perturbations of the forcing law or the continuous-time trace-class problem. Lean build verification is pending.
+
+
+### Input-to-state stability under perturbed forcing
+
+The finite-dimensional coercive implicit scheme now compares two trajectories with different initial states and different time-dependent forcing sequences. With `ρ = 1/(1+τκ₀)`, it proves `‖uₙ−vₙ‖ ≤ ρⁿ‖u₀−v₀‖ + τ∑ₖ₌₀ⁿ⁻¹ρ^(n−k)‖fₖ₊₁−gₖ₊₁‖`. The estimate separates the decaying initial discrepancy from the resolvent-weighted history of input perturbations. It is a discrete finite-dimensional input-to-state stability result; it does not establish the continuous-time trace-class formula in Theorem 11.1. Lean build verification is pending.
