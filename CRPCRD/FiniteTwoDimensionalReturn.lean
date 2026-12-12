@@ -1,5 +1,6 @@
 import Mathlib
 import CRPCRD.PairExchange
+import CRPCRD.FiniteGeneralDimensionalStabilizer
 
 /-!
 # The two-dimensional stabilizer obstruction for same-type return
@@ -65,5 +66,91 @@ theorem equivariantPlanarReturn_eq_zero
     simp [planarWedge]
   rw [hleft, hright] at h
   exact (pairExchange_fixed_iff_zero (T t)).mp h.symm
+
+
+/-- In dimension two, every alternating bilinear return map
+equivariant under the proper coordinate quarter-turn is zero.
+The oriented two-form input is fixed by the quarter-turn, while the
+only fixed output vector is zero. -/
+theorem finiteDimensional_alternating_equivariant_return_eq_zero_2
+    (T : VecN 2 →ₗ[ℝ] VecN 2 →ₗ[ℝ] VecN 2)
+    (halt : ∀ u v, T u v = -T v u)
+    (hequiv : ∀ u v,
+      T
+        (coordinatePlaneQuarterTurn
+          (⟨0, by norm_num⟩ : Fin 2) ⟨1, by norm_num⟩ u)
+        (coordinatePlaneQuarterTurn
+          (⟨0, by norm_num⟩ : Fin 2) ⟨1, by norm_num⟩ v) =
+        coordinatePlaneQuarterTurn
+          (⟨0, by norm_num⟩ : Fin 2) ⟨1, by norm_num⟩
+          (T u v)) :
+    T = 0 := by
+  let e0 : VecN 2 := coordinateBasisN ⟨0, by norm_num⟩
+  let e1 : VecN 2 := coordinateBasisN ⟨1, by norm_num⟩
+  have h01 : (⟨0, by norm_num⟩ : Fin 2) ≠ ⟨1, by norm_num⟩ := by decide
+  have hR0 := coordinatePlaneQuarterTurn_basis_left
+    (⟨0, by norm_num⟩ : Fin 2) ⟨1, by norm_num⟩ h01
+  have hR1 := coordinatePlaneQuarterTurn_basis_right
+    (⟨0, by norm_num⟩ : Fin 2) ⟨1, by norm_num⟩ h01
+  have hleft : T
+      (coordinatePlaneQuarterTurn
+        (⟨0, by norm_num⟩ : Fin 2) ⟨1, by norm_num⟩ e0)
+      (coordinatePlaneQuarterTurn
+        (⟨0, by norm_num⟩ : Fin 2) ⟨1, by norm_num⟩ e1) =
+      T e0 e1 := by
+    rw [hR0, hR1]
+    calc
+      T e1 (-e0) = -T e1 e0 := by simp
+      _ = -(-T e0 e1) := by rw [halt]
+      _ = T e0 e1 := by ext k; simp
+  have hfix : coordinatePlaneQuarterTurn
+      (⟨0, by norm_num⟩ : Fin 2) ⟨1, by norm_num⟩
+      (T e0 e1) = T e0 e1 := by
+    have h := hequiv e0 e1
+    rw [hleft] at h
+    exact h.symm
+  have hcoords := coordinatePlaneQuarterTurn_fixed_coordinates
+    (⟨0, by norm_num⟩ : Fin 2) ⟨1, by norm_num⟩ h01
+    (T e0 e1) hfix
+  have hbasis : ∀ i j : Fin 2,
+      T (coordinateBasisN i) (coordinateBasisN j) = 0 := by
+    intro i j
+    fin_cases i <;> fin_cases j
+    · have h := halt e0 e0
+      ext k
+      have hk := congrFun h k
+      simp at hk
+      linarith
+    · simpa [e0, e1] using (by
+        funext k
+        fin_cases k
+        · exact hcoords.1
+        · exact hcoords.2)
+    · have h := halt e1 e1
+      ext k
+      have hk := congrFun h k
+      simp at hk
+      linarith
+    · have h := halt e1 e1
+      have h' : T e1 e0 = -T e0 e1 := halt e1 e0
+      rw [h']
+      ext k
+      simp [e0, e1, hcoords.1, hcoords.2]
+  have hdecomp (v : VecN 2) :
+      v = ∑ i : Fin 2, v i • coordinateBasisN i := by
+    funext k
+    simp [coordinateBasisN]
+  apply LinearMap.ext
+  intro u
+  apply LinearMap.ext
+  intro v
+  rw [hdecomp u, hdecomp v]
+  simp only [map_sum, map_smul]
+  apply Finset.sum_eq_zero
+  intro i hi
+  apply Finset.sum_eq_zero
+  intro j hj
+  rw [hbasis i j]
+  simp
 
 end CRPCRD.SpatialClosure
