@@ -170,8 +170,8 @@ theorem finitePhaseWinding_neg
     (hθ : HasFinitePhaseWinding θ n m) :
     HasFinitePhaseWinding (fun i => -θ i) n (-m) := by
   unfold HasFinitePhaseWinding at *
-  simp only [finitePhaseIncrementSum]
-  rw [Finset.sum_neg_distrib, hθ]
+  rw [finitePhaseIncrementSum_eq_endpoint_difference] at hθ ⊢
+  rw [hθ]
   push_cast
   ring
 
