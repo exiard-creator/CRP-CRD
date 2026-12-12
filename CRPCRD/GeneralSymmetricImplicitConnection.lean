@@ -259,4 +259,68 @@ theorem symmetricImplicitConnection_resolvent_iterated_bound
         _ ≤ ‖u 0‖ := ih
 
 
+/-- Linear operator defining the implicit resolvent equation
+x = y + τ K y. -/
+def symmetricImplicitConnectionResolventMap
+    (K : E →ₗ[ℝ] E) (τ : ℝ) : E →ₗ[ℝ] E :=
+  LinearMap.id + τ • K
+
+@[simp]
+theorem symmetricImplicitConnectionResolventMap_apply
+    (K : E →ₗ[ℝ] E) (τ : ℝ) (y : E) :
+    symmetricImplicitConnectionResolventMap K τ y =
+      y + τ • K y := by
+  simp [symmetricImplicitConnectionResolventMap]
+
+/-- In finite dimension, positive semidefiniteness makes the implicit
+resolvent operator injective, and finite-dimensional linear algebra
+then makes it surjective. Thus every right-hand side has a solution.
+Combined with the uniqueness theorem, this gives existence and
+uniqueness for every x. -/
+theorem symmetricImplicitConnection_resolvent_exists
+    [FiniteDimensional ℝ E]
+    (K : E →ₗ[ℝ] E)
+    (hpos : ∀ z, 0 ≤ @inner ℝ E _ (K z) z)
+    (τ : ℝ) (hτ : 0 ≤ τ) (x : E) :
+    ∃ y : E, x = y + τ • K y := by
+  have hinj : Function.Injective
+      (symmetricImplicitConnectionResolventMap K τ) := by
+    intro y₁ y₂ h
+    have h₁ :
+        symmetricImplicitConnectionResolventMap K τ y₁ =
+          y₁ + τ • K y₁ := by simp
+    have h₂ :
+        symmetricImplicitConnectionResolventMap K τ y₁ =
+          y₂ + τ • K y₂ := by
+      calc
+        symmetricImplicitConnectionResolventMap K τ y₁ =
+            symmetricImplicitConnectionResolventMap K τ y₂ := h
+        _ = y₂ + τ • K y₂ := by simp
+    exact symmetricImplicitConnection_resolvent_unique
+      K hpos τ hτ
+      (symmetricImplicitConnectionResolventMap K τ y₁)
+      y₁ y₂ h₁ h₂
+  have hsurj : Function.Surjective
+      (symmetricImplicitConnectionResolventMap K τ) :=
+    LinearMap.injective_iff_surjective.mp hinj
+  obtain ⟨y, hy⟩ := hsurj x
+  refine ⟨y, ?_⟩
+  simpa using hy.symm
+
+/-- The finite-dimensional positive-semidefinite implicit resolvent
+has exactly one solution for every right-hand side. -/
+theorem symmetricImplicitConnection_resolvent_existsUnique
+    [FiniteDimensional ℝ E]
+    (K : E →ₗ[ℝ] E)
+    (hpos : ∀ z, 0 ≤ @inner ℝ E _ (K z) z)
+    (τ : ℝ) (hτ : 0 ≤ τ) (x : E) :
+    ∃! y : E, x = y + τ • K y := by
+  obtain ⟨y, hy⟩ :=
+    symmetricImplicitConnection_resolvent_exists K hpos τ hτ x
+  refine ⟨y, hy, ?_⟩
+  intro z hz
+  exact symmetricImplicitConnection_resolvent_unique
+    K hpos τ hτ x y z hy hz
+
+
 end CRPCRD.Omnidirectional
