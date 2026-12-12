@@ -552,3 +552,15 @@ The formalization now also identifies that unique normal-equation
 solution as the unique global minimizer of the quadratic objective;
 thus the algebraic least-squares existence, characterization, and
 uniqueness steps are connected in one theorem.
+
+
+### Two-dimensional same-type return obstruction
+
+The alternating bilinear formulation of the n = 2 obstruction has
+been added alongside the existing scalar-area presentation. Under
+equivariance with the proper coordinate quarter-turn, the image of
+the canonical oriented basis pair must be a fixed vector; the only
+such vector is zero. Bilinearity and the coordinate basis expansion
+then force the entire return map to vanish. This is the finite
+coordinate version of the two-dimensional case of Theorem 13.4.
+Lean build verification is pending.
