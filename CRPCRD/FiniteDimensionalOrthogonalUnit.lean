@@ -17,7 +17,7 @@ theorem exists_unit_orthogonal_vector
     [FiniteDimensional ℂ E]
     (e : E) (he : ‖e‖ = 1)
     (hdim : 2 ≤ Module.finrank ℂ E) :
-    ∃ f : E, ‖f‖ = 1 ∧ inner ℂ e f = 0 := by
+    ∃ f : E, ‖f‖ = 1 ∧ ⟪e, f⟫_ℂ = 0 := by
   have he0 : e ≠ 0 := by
     intro h
     simp [h] at he
@@ -41,7 +41,7 @@ theorem exists_unit_orthogonal_vector
     intro h
     apply hg
     exact Subtype.ext h
-  have hgf : inner ℂ e (g : E) = 0 :=
+  have hgf : ⟪e, (g : E)⟫_ℂ = 0 :=
     (Submodule.mem_orthogonal_singleton_iff_inner_right).mp g.property
   have hgnorm : 0 < ‖(g : E)‖ := norm_pos_iff.mpr hg0
   let f : E := (‖(g : E)‖⁻¹ : ℝ) • (g : E)

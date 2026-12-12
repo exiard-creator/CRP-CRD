@@ -29,7 +29,7 @@ structure FiniteCurvatureAdjunction
   d : A →ₗ[ℝ] F
   codifferential : F →ₗ[ℝ] A
   adjoint : ∀ a : A, ∀ f : F,
-    inner ℝ (d a) f = inner ℝ a (codifferential f)
+    inner (d a) f = inner a (codifferential f)
 
 /-- The connection velocity in the finite curvature-feedback model. -/
 def finiteConnectionVelocity
@@ -49,9 +49,9 @@ theorem finiteCurvatureEnergyPairing
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     (D : FiniteCurvatureAdjunction A F)
     (η coupling : ℝ) (curvature : F) (source : A) :
-    inner ℝ curvature (D.d (finiteConnectionVelocity D η coupling curvature source)) =
+    inner curvature (D.d (finiteConnectionVelocity D η coupling curvature source)) =
       -η * ‖D.codifferential curvature‖ ^ 2 +
-        coupling * inner ℝ (D.codifferential curvature) source := by
+        coupling * inner (D.codifferential curvature) source := by
   rw [real_inner_comm curvature (D.d (finiteConnectionVelocity D η coupling curvature source))]
   rw [D.adjoint]
   simp only [finiteConnectionVelocity, map_add, map_smul]
@@ -67,16 +67,16 @@ theorem finiteCurvatureEnergyPairing_le
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     (D : FiniteCurvatureAdjunction A F)
     (η coupling : ℝ) (hη : 0 < η) (curvature : F) (source : A) :
-    inner ℝ curvature (D.d (finiteConnectionVelocity D η coupling curvature source)) ≤
+    inner curvature (D.d (finiteConnectionVelocity D η coupling curvature source)) ≤
       -(η / 2) * ‖D.codifferential curvature‖ ^ 2 +
         (coupling ^ 2 / (2 * η)) * ‖source‖ ^ 2 := by
   rw [finiteCurvatureEnergyPairing]
   have hinner := abs_real_inner_le_norm (D.codifferential curvature) source
-  have habs : |coupling * inner ℝ (D.codifferential curvature) source| ≤
+  have habs : |coupling * inner (D.codifferential curvature) source| ≤
       |coupling| * (‖D.codifferential curvature‖ * ‖source‖) := by
     calc
-      |coupling * inner ℝ (D.codifferential curvature) source| =
-          |coupling| * |inner ℝ (D.codifferential curvature) source| := abs_mul _ _
+      |coupling * inner (D.codifferential curvature) source| =
+          |coupling| * |inner (D.codifferential curvature) source| := abs_mul _ _
       _ ≤ |coupling| * (‖D.codifferential curvature‖ * ‖source‖) :=
         mul_le_mul_of_nonneg_left hinner (abs_nonneg coupling)
   have hsqrt : 0 < Real.sqrt η := Real.sqrt_pos.2 hη
@@ -92,7 +92,7 @@ theorem finiteCurvatureEnergyPairing_le
     nlinarith [sq_abs coupling, sq_nonneg (‖D.codifferential curvature‖),
       sq_nonneg ‖source‖]
   have hterm :
-      coupling * inner ℝ (D.codifferential curvature) source ≤
+      coupling * inner (D.codifferential curvature) source ≤
         |coupling| * (‖D.codifferential curvature‖ * ‖source‖) :=
     le_trans (le_abs_self _) habs
   nlinarith

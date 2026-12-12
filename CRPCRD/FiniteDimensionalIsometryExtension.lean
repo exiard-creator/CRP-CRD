@@ -64,8 +64,8 @@ theorem finiteDimensional_extendIsometryEquiv_inner
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
     [FiniteDimensional ℂ E]
     (S : Submodule ℂ E) (L : S →ₗᵢ[ℂ] E) (x y : E) :
-    inner ℂ (finiteDimensional_extendIsometryEquiv S L x)
-      (finiteDimensional_extendIsometryEquiv S L y) = inner ℂ x y := by
+    ⟪finiteDimensional_extendIsometryEquiv S L x,
+      finiteDimensional_extendIsometryEquiv S L y⟫_ℂ = ⟪x, y⟫_ℂ := by
   exact (finiteDimensional_extendIsometryEquiv S L).inner_map_map x y
 
 
