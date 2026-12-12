@@ -470,3 +470,8 @@ coercivity による逆 resolvent の鋭い評価を、時間依存 forcing を�
 ### 共通 forcing で駆動される2軌道の安定性
 
 同じ時間依存 forcing 系列を受ける2つの有限次元 coercive implicit 軌道について、初期値の差が `‖uₙ−vₙ‖ ≤ ρⁿ‖u₀−v₀‖` と幾何的に収縮することを追加した。ここで `ρ = 1/(1+τκ₀)` である。2つの forcing 入力に対して逆 resolvent の Lipschitz 評価を適用し、共通 forcing が差分で相殺されることを使う。対角化を必要としない離散 forced system の初期値安定性であり、forcing 則自体の摂動や連続時間 trace-class 問題を扱うものではない。Leanビルド検証は未実施。
+
+
+### forcing 摂動を含む input-to-state 安定性
+
+異なる初期値と異なる時間依存 forcing 系列で駆動される2つの有限次元 coercive implicit 軌道を比較する評価を追加した。`ρ = 1/(1+τκ₀)` とすると、`‖uₙ−vₙ‖ ≤ ρⁿ‖u₀−v₀‖ + τ∑ₖ₌₀ⁿ⁻¹ρ^(n−k)‖fₖ₊₁−gₖ₊₁‖` が成立する。初期値の差の幾何減衰と、forcing 摂動の履歴に対する resolvent 重み付き応答を分離して評価する。有限次元の離散 input-to-state 安定性であり、定理11.1の連続時間 trace-class 公式を証明したものではない。Leanビルド検証は未実施。
