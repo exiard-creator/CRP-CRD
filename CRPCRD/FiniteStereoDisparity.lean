@@ -42,6 +42,29 @@ theorem stereoDisparity_eq_fB_div_Z
   field_simp
   <;> ring
 
+
+/-- Rectified disparity is independent of the horizontal scene
+coordinate X; X shifts both image coordinates equally. -/
+theorem stereoDisparity_independent_X
+    (f B X Y Z : ℝ) (hZ : Z ≠ 0) :
+    stereoDisparity f B X Z =
+      stereoDisparity f B Y Z := by
+  rw [stereoDisparity_eq_fB_div_Z f B X Z hZ,
+    stereoDisparity_eq_fB_div_Z f B Y Z hZ]
+
+/-- Scaling baseline and depth by the same nonzero factor leaves
+rectified disparity unchanged. -/
+theorem stereoDisparity_scale_baseline_depth
+    (f B X Z λ : ℝ) (hZ : Z ≠ 0) (hλ : λ ≠ 0) :
+    stereoDisparity f (λ * B) X (λ * Z) =
+      stereoDisparity f B X Z := by
+  have hλZ : λ * Z ≠ 0 := mul_ne_zero hλ hZ
+  rw [stereoDisparity_eq_fB_div_Z f (λ * B) X (λ * Z) hλZ,
+    stereoDisparity_eq_fB_div_Z f B X Z hZ]
+  field_simp [hZ, hλ]
+  <;> ring
+
+
 /-- The exchanged-view disparity is the negative of the original. -/
 theorem stereoDisparityAfterExchange_eq_neg
     (f B X Z : ℝ) :
