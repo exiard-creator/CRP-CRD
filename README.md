@@ -504,3 +504,14 @@ bound and matches the scale of the continuous estimate (114) in the
 diagonal case. It remains a discrete diagonal specialization; it
 does not prove the general matrix-valued trace-class ODE theorem.
 Lean build verification is pending.
+
+
+### Exact response to constant readout
+
+For a constant detector readout in each diagonal mode, the implicit-Euler
+trajectory now has the closed form
+`aₙ,ᵢ = ρᵢⁿ a₀,ᵢ + (λ jᵢ/κᵢ)(1−ρᵢⁿ)`, with
+`ρᵢ = (1+τκᵢ)⁻¹`. Thus the discrete mode interpolates geometrically
+between its initial value and the forced equilibrium `λjᵢ/κᵢ`.
+This is an exact finite-mode identity, not a continuous-time solution
+of the full coupled trace-class system. Lean build verification is pending.
