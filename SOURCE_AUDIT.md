@@ -1730,3 +1730,8 @@ Added `finiteDoubleOddContrast_abs_le_corner_mean`: the absolute residual four-c
 - `FiniteDimensionalBranchWeightOneDimCounterexample.lean`: a one-dimensional counterexample showing that nonnegativity, normalization, unitary invariance, and orthogonal additivity do not imply squared norm when the complex dimension is one.
 
 These latest additions have been committed and fetched back from the repository. They have not yet been checked by a local Lean build; the current environment does not provide `lean` or `lake`. No GitHub Actions workflow was invoked.
+
+
+### Theorem 9.7 — finite complete dephasing and irreversible diagonal reduction
+
+Added `CRPCRD/FiniteDiagonalDephasing.lean`. The finite diagonal-reduction map is proved to preserve diagonal entries, erase off-diagonal entries, and be idempotent. A concrete two-component pure-kernel pair has identical diagonal populations and distinct off-diagonal relational entries, so both reduce to the same diagonal kernel. This establishes non-injectivity of diagonal reduction on the exhibited pure kernels and makes the loss of relative-phase information explicit. The witness is an unnormalized equal-magnitude sign pair; normalization is not needed for the non-injectivity argument. This is a finite algebraic counterpart of Theorem 9.7, not a formalization of the full quantum dephasing channel on arbitrary density operators. Lean build verification is pending.
