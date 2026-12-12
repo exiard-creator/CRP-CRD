@@ -125,6 +125,39 @@ def finiteWeightedSampleKernel {N : ℕ}
     (Real.sqrt (w.value i) : ℂ) * K i j *
       (Real.sqrt (w.value j) : ℂ)
 
+
+/-- The diagonal real part of the weighted sampled matrix is the
+original diagonal population multiplied by its sampling weight. -/
+theorem finiteWeightedSampleKernel_diagonal_re {N : ℕ}
+    (K : FiniteComplexPositiveKernel N)
+    (w : FiniteNonnegativeWeights N) (i : Fin N) :
+    (finiteWeightedSampleKernel K.kernel w i i).re =
+      w.value i * (K.kernel i i).re := by
+  have hdiag := finiteComplexPositiveKernel_diagonal_nonneg K i
+  have hK : K.kernel i i = (K.kernel i i).re := by
+    apply Complex.ext <;> simp [hdiag.2]
+  simp [finiteWeightedSampleKernel, hK,
+    Real.sq_sqrt (w.nonneg i)]
+  ring
+
+/-- The trace of the actual weighted sampled matrix equals the
+weighted diagonal trace defined from the original kernel. -/
+def finiteWeightedSampleKernelTrace {N : ℕ}
+    (K : FiniteComplexPositiveKernel N)
+    (w : FiniteNonnegativeWeights N) : ℝ :=
+  ∑ i, (finiteWeightedSampleKernel K.kernel w i i).re
+
+theorem finiteWeightedSampleKernelTrace_eq {N : ℕ}
+    (K : FiniteComplexPositiveKernel N)
+    (w : FiniteNonnegativeWeights N) :
+    finiteWeightedSampleKernelTrace K w =
+      finiteWeightedPositiveKernelTrace K w := by
+  unfold finiteWeightedSampleKernelTrace finiteWeightedPositiveKernelTrace
+  apply Finset.sum_congr rfl
+  intro i hi
+  exact finiteWeightedSampleKernel_diagonal_re K w i
+
+
 /-- The weighted sampled kernel remains Hermitian. -/
 theorem finiteWeightedSampleKernel_hermitian {N : ℕ}
     (K : FiniteComplexPositiveKernel N)
