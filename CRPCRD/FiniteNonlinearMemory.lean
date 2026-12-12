@@ -222,7 +222,7 @@ theorem finiteNonlinearUnresolved_finite_horizon_sensitivity
     positivity
   have hbound : ∀ n,
       |y n - y' n| ≤
-        r ^ n * D₀ + c * δ * (∑ k ∈ Finset.range n, r ^ k) := by
+        r ^ n * D₀ + c * δ * (∑ k ∈ Finset.range n, r ^ (n - 1 - k)) := by
     intro n
     induction n with
     | zero =>
@@ -245,7 +245,7 @@ theorem finiteNonlinearUnresolved_finite_horizon_sensitivity
           |y (n + 1) - y' (n + 1)| ≤
               r * |y n - y' n| + c * δ := hnext
           _ ≤ r * (r ^ n * D₀ +
-                c * δ * (∑ k ∈ Finset.range n, r ^ k)) + c * δ := by
+                c * δ * (∑ k ∈ Finset.range n, r ^ (n - 1 - k))) + c * δ := by
                 exact add_le_add
                   (mul_le_mul_of_nonneg_left ih hr0) le_rfl
           _ = r ^ (n + 1) * D₀ +
@@ -335,7 +335,7 @@ theorem finiteNonlinearUnresolved_uniform_sensitivity_of_initial_bound
   intro n
   have hfinal := hbound n
   dsimp [C, c, r] at hfinal
-  exact hfinal
+  convert hfinal using 1 <;> ring
 
 
 end CRPCRD.Omnidirectional
