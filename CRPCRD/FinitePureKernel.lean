@@ -294,11 +294,15 @@ theorem pureKernelOperator_residual_orthogonal_of_unit
     (ψ f : Fin n → ℝ)
     (hunit : (∑ i, ψ i ^ 2) = 1) :
     (∑ i, ψ i * (f i - pureKernelOperator ψ f i)) = 0 := by
-  rw [Finset.sum_sub_distrib]
-  rw [pureKernelOperator_state_pairing_eq]
-  rw [hunit]
-  simp [pow_two]
-  ring
+  calc
+    (∑ i, ψ i * (f i - pureKernelOperator ψ f i)) =
+        (∑ i, ψ i * f i) -
+          ∑ i, ψ i * pureKernelOperator ψ f i := by
+            rw [Finset.sum_sub_distrib]
+    _ = (∑ i, ψ i * f i) -
+          (∑ i, ψ i ^ 2) * (∑ i, ψ i * f i) := by
+            rw [pureKernelOperator_state_pairing_eq]
+    _ = 0 := by rw [hunit]; ring
 
 /-- The printed complex product kernel without conjugation. -/
 def complexPrintedPureKernel (ψ : Fin n → ℂ) (i j : Fin n) : ℂ :=

@@ -55,21 +55,30 @@ def finiteStochasticKernelComp {n : ℕ}
 theorem finiteStochasticKernel_ext {n : ℕ}
     {K L : FiniteStochasticKernel n}
     (h : ∀ i j, K.weight i j = L.weight i j) : K = L := by
-  cases K
-  cases L
-  congr
-  funext i j
-  exact h i j
+  cases K with
+  | mk kw hkn hkc =>
+    cases L with
+    | mk lw hln hlc =>
+      have hw : kw = lw := by
+        funext i
+        funext j
+        exact h i j
+      cases hw
+      rfl
 
 /-- Extensionality for finite probability states. -/
 theorem finiteProbabilityState_ext {n : ℕ}
     {ρ σ : FiniteProbabilityState n}
     (h : ∀ i, ρ.population i = σ.population i) : ρ = σ := by
-  cases ρ
-  cases σ
-  congr
-  funext i
-  exact h i
+  cases ρ with
+  | mk rp hrn hrt =>
+    cases σ with
+    | mk sp hsn hst =>
+      have hp : rp = sp := by
+        funext i
+        exact h i
+      cases hp
+      rfl
 
 /-- Stochastic-kernel composition is associative. -/
 theorem finiteStochasticKernelComp_assoc
