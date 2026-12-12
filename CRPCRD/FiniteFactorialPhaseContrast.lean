@@ -175,8 +175,9 @@ theorem finiteDoubleOddPart_add_flow_even
     (heven : ∀ y, G k y = G (-k) y) :
     finiteDoubleOddPart (fun x y => F x y + G x y) k s =
       finiteDoubleOddPart F k s := by
-  dsimp [finiteDoubleOddPart]
-  rw [heven s, heven (-s)]
+  unfold finiteDoubleOddPart
+  simp only [heven]
+
   ring
 
 /-- Adding a term even under loop reversal does not change the
@@ -186,8 +187,9 @@ theorem finiteDoubleOddPart_add_loop_even
     (heven : ∀ x, G x s = G x (-s)) :
     finiteDoubleOddPart (fun x y => F x y + G x y) k s =
       finiteDoubleOddPart F k s := by
-  dsimp [finiteDoubleOddPart]
-  rw [heven k, heven (-k)]
+  unfold finiteDoubleOddPart
+  simp only [heven]
+
   ring
 
 /-- The four-cell contrast is evaluation of the double-odd

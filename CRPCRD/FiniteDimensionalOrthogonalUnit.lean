@@ -30,10 +30,10 @@ theorem exists_unit_orthogonal_vector
     omega
   letI : Fact (Module.finrank ℂ E = n + 1) := ⟨hdim'⟩
   have horthDim :
-      finrank ℂ (ℂ ∙ e)ᗮ = n :=
+      Module.finrank ℂ (ℂ ∙ e)ᗮ = n :=
     Submodule.finrank_orthogonal_span_singleton (n := n) he0
   letI : Nontrivial ((ℂ ∙ e)ᗮ) :=
-    nontrivial_of_finrank_pos (by omega)
+    (inferInstance : Nontrivial ((ℂ ∙ e)ᗮ))
   obtain ⟨g, hg⟩ := exists_ne (0 : (ℂ ∙ e)ᗮ)
   have hg0 : (g : E) ≠ 0 := by
     intro h

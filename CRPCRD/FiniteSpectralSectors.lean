@@ -15,6 +15,8 @@ coordinate model, not the continuum spherical-harmonic theorem.
 
 namespace CRPCRD.Omnidirectional
 
+noncomputable section
+
 /--
 The scalar degree eigenvalue ℓ(ℓ+1) appearing in the spherical
 Laplacian spectrum. This records the degree dependence only; it
@@ -376,5 +378,7 @@ theorem finiteModeDiscardedTailEnergy_heat_gap_bound
             rw [← hfactor]
             ring
 
+
+end
 
 end CRPCRD.Omnidirectional
