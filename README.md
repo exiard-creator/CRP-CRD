@@ -479,3 +479,8 @@ The discrete variation-of-constants estimate is now available in its sharp resol
 ### Uniform bound for bounded time-dependent forcing
 
 A further corollary now controls the entire forced trajectory uniformly in discrete time. If `‖fₙ‖ ≤ C` and the coercive implicit recurrence is `uₙ₊₁ = Rτ⁻¹(uₙ + τfₙ₊₁)`, then `‖uₙ‖ ≤ ‖u₀‖ + C/κ₀` for every n. The proof uses the one-step contraction factor `ρ = 1/(1+τκ₀)` and the balance `ρ(C/κ₀ + τC) = C/κ₀`. No summability of the forcing sequence is required. This is a finite-dimensional discrete bound; it is not the continuous trace-class evolution of Theorem 11.1. Lean build verification is pending.
+
+
+### Stability of two forced trajectories with common input
+
+For two finite-dimensional coercive implicit trajectories driven by the same time-dependent forcing sequence, the difference contracts geometrically: `‖uₙ−vₙ‖ ≤ ρⁿ‖u₀−v₀‖`, where `ρ = 1/(1+τκ₀)`. The proof applies the sharp inverse-resolvent Lipschitz estimate to the two forced inputs; the common forcing cancels before the contraction estimate. This establishes stability with respect to initial data for the discrete forced system, without requiring diagonalization. It does not address perturbations of the forcing law or the continuous-time trace-class problem. Lean build verification is pending.
