@@ -1,6 +1,7 @@
 import Mathlib
 import CRPCRD.AbstractBranchWeightEquation
 import CRPCRD.AbstractRadialBranchWeight
+import CRPCRD.FiniteDimensionalIsometryExtension
 
 /-!
 # Abstract quadratic branch-weight theorem
