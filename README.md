@@ -407,3 +407,6 @@ The positive-diagonal result has been extended to the forced equation. The modul
 `CRPCRD/GeneralSymmetricImplicitConnection.lean` treats a self-adjoint positive-semidefinite linear operator on a real inner-product space, without diagonalizing it or imposing an absolute row-sum contraction. For an implicit-Euler resolvent relation (x=y+\\tau Ky), it proves the exact identity
 `E_K(x) = E_K(y) + 2τ‖Ky‖² + τ² E_K(Ky)`,
 where (E_K(z)=\\langle Kz,z\\rangle), and hence (E_K(y)≤E_K(x)) for (τ≥0). This is a general non-diagonal finite-step Lyapunov result. It does not construct the resolvent, establish a Euclidean operator-norm bound from the smallest eigenvalue, or prove the continuous trace-class ODE, global existence, uniqueness, or finite-time Lipschitz dependence in Theorem 11.1. Lean build verification is pending.
+
+
+The same general self-adjoint positive-semidefinite operator now also has an ambient Hilbert-norm estimate for the implicit step: `⟪y,y⟫ ≤ ⟪y+τKy,y+τKy⟫` for (τ≥0). The proof expands the squared norm and identifies the two cross terms by self-adjointness. This is the non-diagonal resolvent's finite-step nonexpansiveness statement; it is separate from the continuous semigroup estimate (114). Lean build verification is pending.
