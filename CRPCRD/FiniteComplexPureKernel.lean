@@ -150,7 +150,6 @@ theorem finiteComplexPureKernelOperator_fixes_conjugate_state
       (fun i => Complex.conj (ψ i)) =
       (fun i => Complex.conj (ψ i)) := by
   rw [finiteComplexPureKernelOperator_factorization]
-  simp only [Pi.smul_apply, smul_eq_mul]
   have hpair :
       (∑ i, ψ i * Complex.conj (ψ i)) =
         ∑ i, Complex.normSq (ψ i) := by
@@ -158,6 +157,7 @@ theorem finiteComplexPureKernelOperator_fixes_conjugate_state
     intro i hi
     rw [Complex.mul_conj]
   rw [hpair, hnorm]
+  ext i
   simp
 
 
