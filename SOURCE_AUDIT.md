@@ -988,6 +988,10 @@ theorem's unitary invariance, and it does not formalize continuity,
 orthogonal additivity's scalar functional equation, or the final
 quadratic uniqueness conclusion.
 
+### Necessity of the dimension bound in Theorem 8.14
+
+`FiniteDimensionalBranchWeightOneDimCounterexample.lean` formalizes a one-dimensional counterexample. On ℂ, the ordinary norm is nonnegative, normalized at 1, invariant under all complex-linear isometric equivalences, and additive on orthogonal pairs because one factor of every orthogonal pair vanishes. At z = 2 it gives 2 rather than the squared-norm value 4. Thus the source theorem's complex-dimension-at-least-two hypothesis is essential.
+
 ### Theorem 8.14 — continuous unitary-invariant branch weights
 
 Source: Section 8.3, Theorem 8.14, equations (49)–(51), and Remark 8.15 (PDF pp. 16–17).
