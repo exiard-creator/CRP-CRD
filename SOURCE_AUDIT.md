@@ -1372,3 +1372,5 @@ CRPCRD/FiniteVectorConnectionFeedback.lean now includes a finite real matrix upd
 ### Uniform stability with bounded forcing in a coupled connection system
 
 `CRPCRD/FiniteVectorConnectionFeedback.lean` now defines a finite coupled recurrence with time-dependent forcing. Under an absolute row-sum bound `Σⱼ |Aᵢⱼ| ≤ r < 1` and a uniform forcing bound `|fₙᵢ| ≤ C`, it proves `|aᵢ(n)| ≤ M + |λ|C/(1-r)` from `|aᵢ(0)| ≤ M`. This is a discrete sup-norm stability theorem for non-diagonal coupling and bounded time-dependent forcing. The row-sum condition is not derived from symmetric positive-definite `K`; the continuous semigroup estimate (114), trace-class unitary kernel evolution, global existence, and finite-time Lipschitz dependence in Theorem 11.1 remain unformalized. Lean build verification is pending.
+
+The same coupled forced recurrence now also has a finite-time estimate `|aᵢ(n)| ≤ rⁿ M + |λ|C Sₙ(r)`, where `Sₙ` is the finite geometric-memory factor already defined for scalar feedback. This separates the damped initial contribution from accumulated forcing; the uniform estimate is the stable `r<1` consequence. Lean build verification is pending.
