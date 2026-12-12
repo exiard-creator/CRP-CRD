@@ -323,4 +323,54 @@ theorem symmetricImplicitConnection_resolvent_existsUnique
     K hpos τ hτ x y z hy hz
 
 
+/-- The finite-dimensional implicit resolvent map is injective. -/
+theorem symmetricImplicitConnectionResolventMap_injective
+    [FiniteDimensional ℝ E]
+    (K : E →ₗ[ℝ] E)
+    (hpos : ∀ z, 0 ≤ @inner ℝ E _ (K z) z)
+    (τ : ℝ) (hτ : 0 ≤ τ) :
+    Function.Injective (symmetricImplicitConnectionResolventMap K τ) := by
+  intro y₁ y₂ h
+  have h₁ :
+      symmetricImplicitConnectionResolventMap K τ y₁ =
+        y₁ + τ • K y₁ := by simp
+  have h₂ :
+      symmetricImplicitConnectionResolventMap K τ y₁ =
+        y₂ + τ • K y₂ := by
+    calc
+      symmetricImplicitConnectionResolventMap K τ y₁ =
+          symmetricImplicitConnectionResolventMap K τ y₂ := h
+      _ = y₂ + τ • K y₂ := by simp
+  exact symmetricImplicitConnection_resolvent_unique
+    K hpos τ hτ
+    (symmetricImplicitConnectionResolventMap K τ y₁)
+    y₁ y₂ h₁ h₂
+
+/-- In finite dimension, the implicit resolvent operator is a linear
+equivalence. Its inverse maps each right-hand side to its unique
+implicit-step solution. -/
+noncomputable def symmetricImplicitConnectionResolventEquiv
+    [FiniteDimensional ℝ E]
+    (K : E →ₗ[ℝ] E)
+    (hpos : ∀ z, 0 ≤ @inner ℝ E _ (K z) z)
+    (τ : ℝ) (hτ : 0 ≤ τ) : E ≃ₗ[ℝ] E :=
+  LinearEquiv.ofInjectiveEndo
+    (symmetricImplicitConnectionResolventMap K τ)
+    (symmetricImplicitConnectionResolventMap_injective K hpos τ hτ)
+
+/-- Applying the inverse resolvent equivalence produces the unique
+solution of the implicit equation. -/
+theorem symmetricImplicitConnectionResolventEquiv_apply
+    [FiniteDimensional ℝ E]
+    (K : E →ₗ[ℝ] E)
+    (hpos : ∀ z, 0 ≤ @inner ℝ E _ (K z) z)
+    (τ : ℝ) (hτ : 0 ≤ τ) (x : E) :
+    x =
+      (symmetricImplicitConnectionResolventEquiv K hpos τ hτ).symm x
+        + τ • K ((symmetricImplicitConnectionResolventEquiv K hpos τ hτ).symm x) := by
+  have h :=
+    (symmetricImplicitConnectionResolventEquiv K hpos τ hτ).apply_symm_apply x
+  simpa [symmetricImplicitConnectionResolventMap] using h.symm
+
+
 end CRPCRD.Omnidirectional
