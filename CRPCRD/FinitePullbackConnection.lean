@@ -331,8 +331,9 @@ theorem discreteTriangleHolonomy_gauge_invariant
     (hA : ∀ x y, A y x = -A x y) :
     discretePathIntegral (discreteGaugeTransform A χ) i [j, k, i] =
       discreteTriangleCurvature A i j k := by
-  rw [discretePathIntegral_closed_gauge_invariant]
-  · exact discreteTriangleHolonomy_eq_curvature A hA i j k
-  · simp [discretePathEndpoint]
+  have hclosed : discretePathEndpoint i [j, k, i] = i := by
+    simp [discretePathEndpoint]
+  rw [discretePathIntegral_closed_gauge_invariant A χ i [j, k, i] hclosed]
+  exact discreteTriangleHolonomy_eq_curvature A hA i j k
 
 end CRPCRD.Omnidirectional
