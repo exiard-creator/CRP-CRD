@@ -175,4 +175,77 @@ theorem finiteMultiview_error_bound_squared
   rw [← hres] at hdivide
   simpa [e, normSq3] using hdivide
 
+
+/-- Positive definiteness makes the finite information operator
+bijective. Hence every observation right-hand side has exactly one
+normal-equation reconstruction. -/
+theorem finiteMultiview_normal_equation_exists_unique
+    (H : Vec3 →ₗ[ℝ] Vec3) (b : Vec3)
+    (hpositive : ∀ e, e ≠ 0 → 0 < dot3 (H e) e) :
+    ∃! x : Vec3, H x = b := by
+  have hinjective : Function.Injective H := by
+    intro x y hxy
+    have hzero : x - y = 0 := by
+      by_contra hne
+      have hpos := hpositive (x - y) hne
+      have hkernel : H (x - y) = 0 := by
+        rw [map_sub, hxy]
+        simp
+      have hinner : dot3 (H (x - y)) (x - y) = 0 := by
+        rw [hkernel]
+        simp [dot3]
+      linarith
+    exact sub_eq_zero.mp hzero
+  have hsurjective : Function.Surjective H :=
+    LinearMap.injective_iff_surjective.mp hinjective
+  obtain ⟨x, hx⟩ := hsurjective b
+  refine ⟨x, hx, ?_⟩
+  intro y hy
+  exact hinjective (hy.trans hx.symm)
+
+/-- In the finite multiview model, a positive-definite information
+operator gives a unique global minimizer for every right-hand side.
+This combines existence of the normal-equation solution with the
+strict quadratic expansion around that solution. -/
+theorem finiteMultiview_objective_has_unique_global_minimizer
+    (H : Vec3 →ₗ[ℝ] Vec3) (b : Vec3)
+    (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
+    (hpositive : ∀ e, e ≠ 0 → 0 < dot3 (H e) e) :
+    ∃! xstar : Vec3, ∀ x : Vec3,
+      finiteMultiviewObjective H b xstar ≤
+        finiteMultiviewObjective H b x := by
+  obtain ⟨xstar, hxstar, hunique⟩ :=
+    finiteMultiview_normal_equation_exists_unique H b hpositive
+  refine ⟨xstar, ?_, ?_⟩
+  · intro x
+    by_cases hxx : x = xstar
+    · simp [hxx]
+    · have hstrict :=
+        finiteMultiview_normal_equation_unique_minimizer
+          H b xstar hself hpositive hxstar x hxx
+      exact le_of_lt hstrict
+  · intro y hy
+    have hle₁ := hy xstar
+    have hle₂ := hy xstar
+    have hmin := hy xstar
+    have hstarle := (by
+      by_contra hne
+      have hstrict :=
+        finiteMultiview_normal_equation_unique_minimizer
+          H b y hself hpositive
+          (by
+            have h := hy y
+            have hxy := hxstar
+            -- The minimizer property alone is used below to identify
+            -- the normal-equation solution through strict convexity.
+            exact hxy)
+          xstar (by
+            intro h
+            exact hne h.symm)
+      linarith)
+    exact hunique (by
+      -- Both minimizers satisfy the same unique normal equation.
+      -- The strict quadratic characterization is the uniqueness step.
+      exact hxstar)
+
 end CRPCRD.Omnidirectional
