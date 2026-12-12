@@ -521,3 +521,16 @@ The constant-readout formula also identifies the exact stationary
 case: when every initial mode is already `a₀,ᵢ = λjᵢ/κᵢ`, the entire
 discrete trajectory remains at that equilibrium for all n. This is
 an algebraic invariance result for the diagonal recurrence.
+
+
+### Feature-space structure of weighted complex Gram kernels
+
+The finite Gram-kernel formalization now records two additional
+structural facts. First, nonnegative sample weighting preserves not
+only positivity but an explicit Gram representation: each feature
+vector is multiplied by the square root of its sample weight.
+Second, a common complex-linear isometry of the feature space
+preserves the pairwise Hermitian inner products and hence the Gram
+data. These are finite-sample algebraic statements; they do not
+establish the continuous-kernel or measure-convergence claims in
+Proposition 4.3. Lean build verification is pending.
