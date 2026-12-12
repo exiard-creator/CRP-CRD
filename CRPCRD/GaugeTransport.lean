@@ -123,7 +123,7 @@ theorem pathTransport_gauge
               (h start)⁻¹
         rw [congrArg Prod.fst (ih next)]
         group
-      · exact congrArg Prod.snd (ih next)
+      · simp [pathTransport]
 
 /--
 For a closed finite path, the transformed holonomy is conjugate to
@@ -182,7 +182,11 @@ theorem pathTransport_reverse
       simp [reversePathVertices, pathTransport]
   | cons next rest ih =>
       rw [reversePathVertices, pathTransport_append]
-      dsimp
+      change
+        g (pathTransport g next rest).2 start *
+          (pathTransport g (pathTransport g next rest).2
+            (reversePathVertices next rest)).1 =
+        (pathTransport g start (next :: rest)).1⁻¹
       rw [ih next]
       simp only [pathTransport]
       rw [hinv start (pathTransport g next rest).2]
@@ -209,7 +213,6 @@ theorem pathTransport_relative_loop
   dsimp
   rw [← hend]
   rw [pathTransport_reverse g hinv start first]
-  rfl
 
 /--
 Traversing any finite path and then traversing its constructed reverse
@@ -238,7 +241,7 @@ theorem pathTransport_single_reverse
     (pathTransport g next [start]).1 =
       ((pathTransport g start [next]).1)⁻¹ := by
   simp only [pathTransport]
-  exact hinv start next
+  simpa using hinv start next
 
 /--
 The transport along an edge followed by its reverse is the identity.
@@ -302,7 +305,7 @@ theorem pathTransport_closed_eq_of_comm
   calc
     h start * (pathTransport g start vertices).1 * (h start)⁻¹ =
         (pathTransport g start vertices).1 *
-          (h start * (h start)⁻¹) := by ac_rfl
+          (h start * (h start)⁻¹) := by simp [mul_comm, mul_left_comm, mul_assoc]
     _ = (pathTransport g start vertices).1 := by simp
 
 

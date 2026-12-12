@@ -109,7 +109,7 @@ theorem finiteBroadcastPointerProjector_orthogonal
   by_cases hj : k = j
   · have hl : k ≠ l := by
       intro hkl
-      exact hjl (hj.symm.trans hkl)
+      exact hl (hj.trans hkl)
     simp [finiteBroadcastPointerProjector, hj, hl]
   · simp [finiteBroadcastPointerProjector, hj]
 
