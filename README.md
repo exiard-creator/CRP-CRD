@@ -741,3 +741,11 @@ consistency law. Compatibility with vertex-map pullback and invariance
 under exact discrete gauge transformations are also formalized. This
 is not Stokes' theorem for differential forms on a smooth manifold and
 does not establish a continuum surface-integral identity.
+
+
+A further theorem shows that, for an antisymmetric edge connection,
+the alternating sum of the four triangular loop transports on a
+tetrahedral boundary is zero. This is the path-integral formulation
+of the finite simplicial boundary identity, not a proof of the
+continuum Stokes theorem relating smooth curvature and boundary
+line integrals.

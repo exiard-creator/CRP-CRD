@@ -2014,3 +2014,11 @@ derivative statement in Proposition 11.2, equation (118). The source
 papers use smooth differential forms and surface/loop integration;
 those continuum constructions remain outside this module. Lean build
 verification remains pending.
+
+
+The same module additionally proves
+`discreteTetrahedronBoundaryHolonomy_eq_zero`, expressing the
+tetrahedral face-curvature cancellation as an alternating sum of
+finite triangular loop transports when the edge connection is
+antisymmetric. This remains a finite path/cochain statement; it does
+not replace the smooth Stokes argument used in Proposition 22.17.

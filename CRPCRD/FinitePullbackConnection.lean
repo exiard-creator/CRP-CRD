@@ -406,4 +406,22 @@ theorem discreteTetrahedronBoundaryCurvature_gauge_invariant
   exact discreteTetrahedronBoundaryCurvature_eq_zero A i j k l
 
 
+
+/-- The oriented sum of the four triangular boundary holonomies of a
+tetrahedron vanishes for an antisymmetric edge connection. This is a
+finite path-integral form of the simplicial boundary identity. -/
+theorem discreteTetrahedronBoundaryHolonomy_eq_zero
+    {V : Type*} (A : DiscreteConnection V)
+    (hA : ∀ x y, A y x = -A x y) (i j k l : V) :
+    discretePathIntegral A j [k, l, j] -
+      discretePathIntegral A i [k, l, i] +
+      discretePathIntegral A i [j, l, i] -
+      discretePathIntegral A i [j, k, i] = 0 := by
+  rw [discreteTriangleHolonomy_eq_curvature A hA j k l,
+    discreteTriangleHolonomy_eq_curvature A hA i k l,
+    discreteTriangleHolonomy_eq_curvature A hA i j l,
+    discreteTriangleHolonomy_eq_curvature A hA i j k]
+  exact discreteTetrahedronBoundaryCurvature_eq_zero A i j k l
+
+
 end CRPCRD.Omnidirectional
