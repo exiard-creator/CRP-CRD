@@ -81,6 +81,7 @@ import CRPCRD.FiniteVectorKernelConnectionDynamics
 import CRPCRD.FiniteGeneralDimensionalStabilizer
 import CRPCRD.FiniteGeneralDimensionalBivectorNoReturn
 import CRPCRD.FiniteHodgeDegree
+import CRPCRD.FiniteAngularHodgeDegree
 import CRPCRD.FiniteTwoDimensionalReturn
 import CRPCRD.FiniteWeightedKernelZeros
 import CRPCRD.AbstractBranchWeightEquation
