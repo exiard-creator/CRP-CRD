@@ -883,3 +883,8 @@ A source-order review also corrected the declaration order in `GeneralGroupTrans
 
 
 The closed-path pullback result was tightened to return both facts it names: the mapped path is closed at the mapped basepoint, and its ordered transport equals the transport along the image path. The previous statement only returned the transport equality and did not use its closedness premise.
+
+
+### Continuous real two-form pullback
+
+`CRPCRD/GeneralTwoFormPullback.lean` represents a continuous real two-form as a continuous alternating bilinear map. It defines pullback by applying the Fréchet derivative to both tangent-vector arguments, proves the evaluation formula, additivity in the two-form, and functoriality under composition of differentiable maps. This advances the continuous geometry beyond the one-form pullback module. It still does not define the exterior derivative of a general one-form or prove that a connection's curvature is its exterior derivative; therefore it does not yet establish the paper's full curvature pullback identity or holonomy equality.

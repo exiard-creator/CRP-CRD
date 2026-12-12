@@ -2177,3 +2177,24 @@ only the general path-transport pullback equality. It now concludes
 the mapped endpoint is the mapped basepoint together with the
 transport equality. Thus the closed-loop wording is supported by
 an explicit endpoint result rather than an unused hypothesis.
+
+
+## Continuous-calculus pullback of real two-forms
+
+Source: "Omnidirectional Complementary Relational Dynamics", Section 11.1,
+Proposition 11.2, equation (118), PDF pp. 25--26.
+
+`CRPCRD/GeneralTwoFormPullback.lean` represents a continuous real
+two-form by a continuous alternating bilinear map on a real normed
+vector space. For a differentiable map q, it defines pullback by
+precomposing both tangent-vector arguments with the Fréchet
+derivative Dq. It proves the pointwise evaluation formula,
+additivity in the two-form, and functoriality under composition
+using the Fréchet chain rule.
+
+This is the pullback operation for a two-form, not a construction of
+curvature from a connection. The module does not define the exterior
+derivative dA, prove F = dA, or identify the pulled-back two-form
+with the curvature of a pulled-back connection. Loop integration,
+holonomy, and equation (119) remain outside the formalization.
+A pinned Lean 4.19.0 build has not been run in this environment.
