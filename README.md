@@ -433,3 +433,7 @@ The general symmetric implicit connection module now defines the linear resolven
 ### Resolvent as an explicit linear equivalence
 
 The finite-dimensional result is now packaged as `symmetricImplicitConnectionResolventEquiv`: the map `I + τK` is a linear equivalence under the positive-semidefinite hypothesis and `τ≥0`. Its inverse is the solution operator, and the module proves directly that this inverse is nonexpansive: `‖Rτ⁻¹x₁ − Rτ⁻¹x₂‖ ≤ ‖x₁−x₂‖`. This makes the finite-dimensional solution map an actual Lean object rather than only an existence theorem. The inverse stability is for the positive-semidefinite case; the coercive spectral-gap estimate gives the sharper decay bound for a positive lower bound. Infinite-dimensional surjectivity and continuous-time well-posedness remain open in this formalization. Lean build verification is pending.
+
+### Sharp inverse-resolvent stability under coercivity
+
+The finite-dimensional inverse resolvent now also has the sharper estimate `‖Rτ⁻¹x₁ − Rτ⁻¹x₂‖ ≤ ‖x₁−x₂‖/(1+τκ₀)` whenever `⟨Kz,z⟩ ≥ κ₀‖z‖²` with `κ₀>0`. The proof obtains positive semidefiniteness from the coercivity premise, applies the two-solution resolvent estimate to the difference, and divides by the strictly positive spectral-gap factor. This makes the finite-step contraction rate explicit at the solution-operator level.
