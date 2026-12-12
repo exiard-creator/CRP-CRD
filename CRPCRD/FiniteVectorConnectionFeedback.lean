@@ -198,11 +198,22 @@ theorem finiteVectorConnectionTrajectory_common_damping_error_sq_sum
         (fun _ => c) n i - λ * c i / (1 - r)) ^ 2) =
       r ^ (2 * n) *
         (∑ i : Fin m, (a₀ i - λ * c i / (1 - r)) ^ 2) := by
-  rw [finiteVectorConnectionTrajectory_const_equilibrium_error
+  simp_rw [finiteVectorConnectionTrajectory_const_equilibrium_error
     (fun _ : Fin m => r) λ a₀ c (fun _ => hr) n]
-  simp_rw [pow_mul]
-  rw [Finset.mul_sum]
-  simp [mul_pow, pow_mul, mul_comm, mul_left_comm, mul_assoc]
+  calc
+    (∑ i : Fin m,
+        (r ^ n * (a₀ i - λ * c i / (1 - r))) ^ 2) =
+      ∑ i : Fin m,
+        (r ^ n) ^ 2 * (a₀ i - λ * c i / (1 - r)) ^ 2 := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          rw [mul_pow]
+    _ = ∑ i : Fin m,
+        r ^ (n * 2) * (a₀ i - λ * c i / (1 - r)) ^ 2 := by
+          simp_rw [← pow_mul]
+    _ = r ^ (2 * n) *
+        (∑ i : Fin m, (a₀ i - λ * c i / (1 - r)) ^ 2) := by
+          rw [Nat.mul_comm n 2, ← Finset.mul_sum]
 
 
 end CRPCRD.Omnidirectional
