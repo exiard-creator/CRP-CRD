@@ -244,6 +244,53 @@ theorem finiteDoubleOddPart_idempotent
   unfold finiteDoubleOddPart
   ring
 
+
+/-- The arbitrary-amplitude double-odd projection is additive in
+the phase table. -/
+theorem finiteDoubleOddPart_add
+    (F G : ℝ → ℝ → ℝ) (k s : ℝ) :
+    finiteDoubleOddPart (fun x y => F x y + G x y) k s =
+      finiteDoubleOddPart F k s + finiteDoubleOddPart G k s := by
+  unfold finiteDoubleOddPart
+  ring
+
+/-- The arbitrary-amplitude double-odd projection is homogeneous
+under real rescaling of the phase table. -/
+theorem finiteDoubleOddPart_smul
+    (a : ℝ) (F : ℝ → ℝ → ℝ) (k s : ℝ) :
+    finiteDoubleOddPart (fun x y => a * F x y) k s =
+      a * finiteDoubleOddPart F k s := by
+  unfold finiteDoubleOddPart
+  ring
+
+/-- The double-odd projection changes sign under prepared-flow
+reversal. -/
+theorem finiteDoubleOddPart_neg_flow
+    (F : ℝ → ℝ → ℝ) (k s : ℝ) :
+    finiteDoubleOddPart F (-k) s =
+      -finiteDoubleOddPart F k s := by
+  unfold finiteDoubleOddPart
+  ring
+
+/-- The double-odd projection changes sign under loop-orientation
+reversal. -/
+theorem finiteDoubleOddPart_neg_loop
+    (F : ℝ → ℝ → ℝ) (k s : ℝ) :
+    finiteDoubleOddPart F k (-s) =
+      -finiteDoubleOddPart F k s := by
+  unfold finiteDoubleOddPart
+  ring
+
+/-- Reversing both signs leaves the double-odd projection
+unchanged. -/
+theorem finiteDoubleOddPart_neg_both
+    (F : ℝ → ℝ → ℝ) (k s : ℝ) :
+    finiteDoubleOddPart F (-k) (-s) =
+      finiteDoubleOddPart F k s := by
+  unfold finiteDoubleOddPart
+  ring
+
+
 /-- The four-cell contrast is linear in the phase table. -/
 theorem finiteDoubleOddContrast_add
     (F G : ℝ → ℝ → ℝ) (k₀ : ℝ) :
