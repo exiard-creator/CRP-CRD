@@ -481,10 +481,10 @@ theorem discreteTriangleCurvature_reverse
 discrete triangle curvature. -/
 theorem discreteTriangleCurvature_cyclic
     {V : Type*} (A : DiscreteConnection V)
-    (i j k : V) :
+    (hA : ∀ x y, A y x = -A x y) (i j k : V) :
     discreteTriangleCurvature A j k i =
       discreteTriangleCurvature A i j k := by
-  simp [discreteTriangleCurvature]
+  simp [discreteTriangleCurvature, hA]
   ring
 
 /-- A degenerate discrete triangle with a repeated adjacent vertex
@@ -493,6 +493,9 @@ theorem discreteTriangleCurvature_degenerate
     {V : Type*} (A : DiscreteConnection V)
     (hA : ∀ x y, A y x = -A x y) (i j : V) :
     discreteTriangleCurvature A i j j = 0 := by
-  simp [discreteTriangleCurvature, hA]
+  have hdiag : A j j = 0 := by
+    have h := hA j j
+    linarith
+  simp [discreteTriangleCurvature, hdiag]
 
 end CRPCRD.Omnidirectional
