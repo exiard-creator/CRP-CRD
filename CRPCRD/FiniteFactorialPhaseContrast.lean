@@ -123,6 +123,71 @@ def finiteLoopOddPart (F : ℝ → ℝ → ℝ) (k s : ℝ) : ℝ :=
 def finiteDoubleOddPart (F : ℝ → ℝ → ℝ) (k s : ℝ) : ℝ :=
   (F k s - F (-k) s - F k (-s) + F (-k) (-s)) / 4
 
+/-- The double-odd projection of the bilinear prepared-flow
+and loop term returns their product times the coupling coefficient. -/
+theorem finiteDoubleOddPart_bilinear
+    (k s A : ℝ) :
+    finiteDoubleOddPart (fun x y => y * x * A) k s =
+      k * s * A := by
+  unfold finiteDoubleOddPart
+  ring
+
+/-- A term depending only on loop amplitude is removed by the
+double-odd projection at arbitrary amplitudes. -/
+theorem finiteDoubleOddPart_loop_only
+    (k s : ℝ) (G : ℝ → ℝ) :
+    finiteDoubleOddPart (fun _ y => G y) k s = 0 := by
+  unfold finiteDoubleOddPart
+  ring
+
+/-- A term depending only on prepared-flow amplitude is removed by
+the double-odd projection at arbitrary amplitudes. -/
+theorem finiteDoubleOddPart_preparation_only
+    (k s : ℝ) (P : ℝ → ℝ) :
+    finiteDoubleOddPart (fun x _ => P x) k s = 0 := by
+  unfold finiteDoubleOddPart
+  ring
+
+/-- The arbitrary-amplitude factorial model separates its bilinear
+signal from loop-only, preparation-only, and residual terms. -/
+theorem finiteFactorialPhase_doubleOddPart
+    (k s A : ℝ) (G P E : ℝ → ℝ → ℝ) :
+    finiteDoubleOddPart (finiteFactorialPhase k A G P E) k s =
+      k * s * A + finiteDoubleOddPart E k s := by
+  unfold finiteDoubleOddPart finiteFactorialPhase
+  ring
+
+/-- The arbitrary-amplitude aligned-null preparation removes the
+ideal bilinear signal and leaves only the residual double-odd part. -/
+theorem finiteFactorialPhase_doubleOddPart_aligned_null
+    (k s : ℝ) (G P E : ℝ → ℝ → ℝ) :
+    finiteDoubleOddPart (finiteFactorialPhase k 0 G P E) k s =
+      finiteDoubleOddPart E k s := by
+  rw [finiteFactorialPhase_doubleOddPart]
+  ring
+
+/-- Adding a term even under prepared-flow reversal does not change
+the double-odd projection at arbitrary amplitudes. -/
+theorem finiteDoubleOddPart_add_flow_even
+    (F G : ℝ → ℝ → ℝ) (k s : ℝ)
+    (heven : ∀ y, G k y = G (-k) y) :
+    finiteDoubleOddPart (fun x y => F x y + G x y) k s =
+      finiteDoubleOddPart F k s := by
+  unfold finiteDoubleOddPart
+  rw [heven s, heven (-s)]
+  ring
+
+/-- Adding a term even under loop reversal does not change the
+double-odd projection at arbitrary amplitudes. -/
+theorem finiteDoubleOddPart_add_loop_even
+    (F G : ℝ → ℝ → ℝ) (k s : ℝ)
+    (heven : ∀ x, G x s = G x (-s)) :
+    finiteDoubleOddPart (fun x y => F x y + G x y) k s =
+      finiteDoubleOddPart F k s := by
+  unfold finiteDoubleOddPart
+  rw [heven k, heven (-k)]
+  ring
+
 /-- The four-cell contrast is evaluation of the double-odd
 component at the normalized experimental settings. -/
 theorem finiteDoubleOddContrast_eq_doubleOddPart
