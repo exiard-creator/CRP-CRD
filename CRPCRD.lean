@@ -13,6 +13,7 @@ import CRPCRD.Minimality
 import CRPCRD.FiniteContinuity
 import CRPCRD.FiniteHermitianCurrent
 import CRPCRD.FiniteTransverseShear
+import CRPCRD.FiniteStereoDisparity
 import CRPCRD.FiniteShearCreationExample
 import CRPCRD.FiniteWinding
 import CRPCRD.FiniteVectorCalculus
