@@ -305,7 +305,8 @@ theorem finiteNonlinearUnresolved_uniform_sensitivity_of_initial_bound
           r * D₀ + c * δ / (1 - r) := by rw [hgeom]
       _ ≤ D₀ + c * δ / (1 - r) := by
           exact add_le_add
-            (mul_le_of_le_one_left hD₀ hr1.le) le_rfl
+            (by simpa [mul_comm] using
+              (mul_le_of_le_one_left hD₀ hr1.le)) le_rfl
   have hbound : ∀ n, |y n - y' n| ≤ C := by
     intro n
     induction n with
