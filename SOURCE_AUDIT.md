@@ -865,7 +865,12 @@ sphere-indexed Laplacian, construction of spherical harmonics, and
 anisotropic coupling estimates are covered algebraically by `AnisotropicMemoryEstimate.lean`: assuming the off-diagonal coupling blocks have norm at most |ε| C_V and the unresolved propagator has norm at most M exp(−α(t−s)), it proves the second-order memory-kernel bound and the first-order initial-forcing bound. The propagator decay estimate itself and the continuous-time evolution construction remain unformalized.
 
 
-### Proposition 9.6 — anisotropic memory-kernel estimates\n\n`AnisotropicMemoryEstimate.lean` works in a normed algebra and represents the memory kernel as the product of the resolved-to-unresolved coupling, unresolved propagator, and reverse coupling. Under the explicit bounds `‖L_PQ‖, ‖L_QP‖ ≤ |ε| C_V` and `‖V_Q(t,s)‖ ≤ M exp(−α(t−s))`, submultiplicativity gives the stated second-order bound `|ε|² M C_V² exp(−α(t−s))`. The initial unresolved-state forcing is bounded at first order in |ε|. These estimates are conditional on the propagator bound; no continuous-time semigroup or decay theorem is established.\n\n\n### Theorem 10.1 — finite discrete block-memory analogue
+### Proposition 9.6 — anisotropic memory-kernel estimates
+
+`AnisotropicMemoryEstimate.lean` works in a normed algebra and represents the memory kernel as the product of the resolved-to-unresolved coupling, unresolved propagator, and reverse coupling. Under the explicit bounds `‖L_PQ‖, ‖L_QP‖ ≤ |ε| C_V` and `‖V_Q(t,s)‖ ≤ M exp(−α(t−s))`, submultiplicativity gives the stated second-order bound `|ε|² M C_V² exp(−α(t−s))`. The initial unresolved-state forcing is bounded at first order in |ε|. These estimates are conditional on the propagator bound; no continuous-time semigroup or decay theorem is established.
+
+
+### Theorem 10.1 — finite discrete block-memory analogue
 
 FiniteBlockMemory.lean defines a coupled two-component scalar
 discrete-time system and proves an exact resolved-state decomposition:
