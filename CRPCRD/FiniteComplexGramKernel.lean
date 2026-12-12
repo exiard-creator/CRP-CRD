@@ -402,6 +402,70 @@ theorem finiteWeightedSampleGramKernel_eq_gram
   ring
 
 
+
+/-- The positive-semidefinite Gram property is preserved by a
+rectangular isometric feature embedding. -/
+theorem finiteComplexGramKernel_isometricFeatureEmbedding_positive
+    {N M L : ℕ} (φ : Fin N → Fin M → ℂ)
+    (U : Fin M → Fin L → ℂ)
+    (hU : ∀ k m, ∑ l, Complex.conj (U k l) * U m l =
+      if k = m then 1 else 0)
+    (c : Fin N → ℂ) :
+    0 ≤
+      (finiteComplexKernelQuadratic
+        (finiteComplexGramKernel
+          (finiteIsometricFeatureEmbedding φ U)) c).re ∧
+      (finiteComplexKernelQuadratic
+        (finiteComplexGramKernel
+          (finiteIsometricFeatureEmbedding φ U)) c).im = 0 := by
+  have hkernel : finiteComplexGramKernel
+      (finiteIsometricFeatureEmbedding φ U) =
+      finiteComplexGramKernel φ := by
+    funext i j
+    exact finiteComplexGramKernel_isometricFeatureEmbedding_invariant
+      φ U hU i j
+  rw [hkernel]
+  exact finiteComplexGramKernel_positive φ c
+
+/-- Nonnegative weighted sampling also commutes with a rectangular
+isometric embedding of the feature space. -/
+theorem finiteWeightedSampleGramKernel_isometricFeatureEmbedding_invariant
+    {N M L : ℕ} (φ : Fin N → Fin M → ℂ)
+    (U : Fin M → Fin L → ℂ)
+    (hU : ∀ k m, ∑ l, Complex.conj (U k l) * U m l =
+      if k = m then 1 else 0)
+    (w : FiniteNonnegativeWeights N) :
+    finiteWeightedSampleKernel
+      (finiteComplexGramKernel (finiteIsometricFeatureEmbedding φ U)) w =
+    finiteWeightedSampleKernel (finiteComplexGramKernel φ) w := by
+  funext i j
+  simp only [finiteWeightedSampleKernel]
+  rw [finiteComplexGramKernel_isometricFeatureEmbedding_invariant
+    φ U hU i j]
+
+/-- Nonnegative sampling of a Gram kernel remains positive after a
+rectangular isometric feature embedding. -/
+theorem finiteWeightedSampleGramKernel_isometricFeatureEmbedding_positive
+    {N M L : ℕ} (φ : Fin N → Fin M → ℂ)
+    (U : Fin M → Fin L → ℂ)
+    (hU : ∀ k m, ∑ l, Complex.conj (U k l) * U m l =
+      if k = m then 1 else 0)
+    (w : FiniteNonnegativeWeights N) (c : Fin N → ℂ) :
+    0 ≤
+      (finiteComplexKernelQuadratic
+        (finiteWeightedSampleKernel
+          (finiteComplexGramKernel
+            (finiteIsometricFeatureEmbedding φ U)) w) c).re ∧
+      (finiteComplexKernelQuadratic
+        (finiteWeightedSampleKernel
+          (finiteComplexGramKernel
+            (finiteIsometricFeatureEmbedding φ U)) w) c).im = 0 := by
+  rw [finiteWeightedSampleGramKernel_isometricFeatureEmbedding_invariant
+    φ U hU w]
+  exact finiteWeightedSampleKernel_positive
+    (finiteComplexGramPositiveKernel φ) w c
+
+
 /-- Nonnegative sampling commutes with a unitary feature-basis
 change at the level of the resulting Gram kernel. Thus sampling
 weights and feature-coordinate unitaries can be applied in either
