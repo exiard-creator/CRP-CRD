@@ -409,3 +409,148 @@ theorem finiteCoupledConnectionTrajectory_energy_bound
           ring
 
 end CRPCRD.Omnidirectional
+
+namespace CRPCRD.Omnidirectional
+
+/-- One forced update for a finite coupled connection matrix. -/
+def finiteCoupledConnectionForcedStep
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (λ : ℝ)
+    (x f : Fin m → ℝ) : Fin m → ℝ :=
+  fun i => (∑ j : Fin m, A i j * x j) + λ * f i
+
+/-- Iteration of a finite coupled connection matrix with a
+time-dependent bounded forcing vector. -/
+def finiteCoupledConnectionForcedTrajectory
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (λ : ℝ)
+    (a₀ : Fin m → ℝ) (f : ℕ → Fin m → ℝ) :
+    ℕ → Fin m → ℝ
+  | 0 => a₀
+  | n + 1 =>
+      finiteCoupledConnectionForcedStep A λ
+        (finiteCoupledConnectionForcedTrajectory A λ a₀ f n) (f n)
+
+/-- A row-sum bound on the absolute matrix coefficients gives
+a coordinatewise contraction estimate in the sup norm. -/
+theorem finiteCoupledConnectionLinearStep_coordinate_bound
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (r B : ℝ)
+    (hrow : ∀ i, (∑ j : Fin m, |A i j|) ≤ r)
+    (hB : 0 ≤ B) (x : Fin m → ℝ)
+    (hx : ∀ j, |x j| ≤ B) :
+    ∀ i,
+      |finiteCoupledConnectionLinearStep A x i| ≤ r * B := by
+  intro i
+  unfold finiteCoupledConnectionLinearStep
+  calc
+    |∑ j : Fin m, A i j * x j| ≤
+        ∑ j : Fin m, |A i j * x j| :=
+      Finset.abs_sum_le_sum_abs _ _
+    _ = ∑ j : Fin m, |A i j| * |x j| := by
+      simp [abs_mul]
+    _ ≤ ∑ j : Fin m, |A i j| * B := by
+      apply Finset.sum_le_sum
+      intro j hj
+      exact mul_le_mul_of_nonneg_left (hx j) (abs_nonneg _)
+    _ = B * (∑ j : Fin m, |A i j|) := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro j hj
+      ring
+    _ ≤ B * r := mul_le_mul_of_nonneg_left (hrow i) hB
+    _ = r * B := by ring
+
+/-- A bounded forcing term adds at most |λ| C to the
+coordinatewise contraction estimate for one update. -/
+theorem finiteCoupledConnectionForcedStep_coordinate_bound
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (r B λ C : ℝ)
+    (hrow : ∀ i, (∑ j : Fin m, |A i j|) ≤ r)
+    (hB : 0 ≤ B) (hC : 0 ≤ C)
+    (x f : Fin m → ℝ)
+    (hx : ∀ j, |x j| ≤ B)
+    (hf : ∀ i, |f i| ≤ C) :
+    ∀ i,
+      |finiteCoupledConnectionForcedStep A λ x f i| ≤
+        r * B + |λ| * C := by
+  intro i
+  unfold finiteCoupledConnectionForcedStep
+  calc
+    |(∑ j : Fin m, A i j * x j) + λ * f i| ≤
+        |∑ j : Fin m, A i j * x j| + |λ * f i| :=
+      abs_add _ _
+    _ ≤ r * B + |λ| * C :=
+      add_le_add
+        (finiteCoupledConnectionLinearStep_coordinate_bound
+          A r B hrow hB x hx i)
+        (by
+          rw [abs_mul]
+          exact mul_le_mul_of_nonneg_left (hf i) (abs_nonneg λ))
+
+/-- Uniform coordinatewise stability for a finite coupled
+forced system. If every absolute row sum is at most r<1 and
+the forcing is bounded by C, then every coordinate remains
+bounded by M + |λ| C/(1-r), independently of time.
+
+This is a discrete sup-norm counterpart of the connection bound
+in Theorem 11.1. It does not identify the row-sum condition with
+the paper's symmetric positive-definite matrix hypothesis. -/
+theorem finiteCoupledConnectionForcedTrajectory_uniform_bound
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (r λ M C : ℝ)
+    (hr0 : 0 ≤ r) (hr1 : r < 1)
+    (hrow : ∀ i, (∑ j : Fin m, |A i j|) ≤ r)
+    (hM : 0 ≤ M) (hC : 0 ≤ C)
+    (a₀ : Fin m → ℝ) (f : ℕ → Fin m → ℝ)
+    (hinit : ∀ i, |a₀ i| ≤ M)
+    (hforce : ∀ n i, |f n i| ≤ C) :
+    ∀ n i,
+      |finiteCoupledConnectionForcedTrajectory A λ a₀ f n i| ≤
+        M + |λ| * C / (1 - r) := by
+  let P : ℝ := |λ| * C
+  have hP : 0 ≤ P := by
+    dsimp [P]
+    exact mul_nonneg (abs_nonneg λ) hC
+  have hden : 0 < 1 - r := sub_pos.mpr hr1
+  have hB : 0 ≤ M + P / (1 - r) :=
+    add_nonneg hM (div_nonneg hP hden.le)
+  have hfixed :
+      r * (M + P / (1 - r)) + P ≤ M + P / (1 - r) := by
+    have hremoved : 0 ≤ (1 - r) * M :=
+      mul_nonneg (sub_nonneg.mpr hr1.le) hM
+    have heq :
+        r * (M + P / (1 - r)) + P =
+          M + P / (1 - r) - (1 - r) * M := by
+      field_simp [ne_of_gt hden]
+      ring
+    rw [heq]
+    linarith
+  have hbase : M ≤ M + P / (1 - r) :=
+    le_add_of_nonneg_right (div_nonneg hP hden.le)
+  have hbound :
+      ∀ n i,
+        |finiteCoupledConnectionForcedTrajectory A λ a₀ f n i| ≤
+          M + P / (1 - r) := by
+    intro n
+    induction n with
+    | zero =>
+        intro i
+        exact le_trans (hinit i) hbase
+    | succ n ih =>
+        intro i
+        change
+          |finiteCoupledConnectionForcedStep A λ
+              (finiteCoupledConnectionForcedTrajectory A λ a₀ f n)
+              (f n) i| ≤ M + P / (1 - r)
+        calc
+          |finiteCoupledConnectionForcedStep A λ
+              (finiteCoupledConnectionForcedTrajectory A λ a₀ f n)
+              (f n) i| ≤
+              r * (M + P / (1 - r)) + |λ| * C :=
+            finiteCoupledConnectionForcedStep_coordinate_bound
+              A r (M + P / (1 - r)) λ C hrow hB hC
+              (finiteCoupledConnectionForcedTrajectory A λ a₀ f n)
+              (f n) (ih) (hforce n) i
+          _ = r * (M + P / (1 - r)) + P := by
+            simp [P]
+          _ ≤ M + P / (1 - r) := hfixed
+  intro n i
+  simpa [P] using hbound n i
+
+end CRPCRD.Omnidirectional
