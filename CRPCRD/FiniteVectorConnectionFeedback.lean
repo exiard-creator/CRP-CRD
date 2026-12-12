@@ -804,4 +804,74 @@ theorem finiteDiagonalImplicitStiffnessTrajectory_coordinate_bound
   exact finiteImplicitStiffnessMode_abs_le_initial
     τ (κ i) (a₀ i) hτ (hκ i) n
 
+
+/-- Implicit-Euler discretization of the forced diagonal
+stiffness equation a'ᵢ = -κᵢ aᵢ + λ jᵢ, with the readout sampled
+at the previous time level. -/
+def finiteDiagonalImplicitFeedbackTrajectory
+    {m : ℕ} (τ λ : ℝ) (κ a₀ : Fin m → ℝ)
+    (j : ℕ → Fin m → ℝ) : ℕ → Fin m → ℝ :=
+  fun n i =>
+    finiteConnectionTrajectory
+      (finiteImplicitStiffnessFactor τ (κ i))
+      (τ * λ * finiteImplicitStiffnessFactor τ (κ i))
+      (a₀ i) (fun k => j k i) n
+
+/-- One-step equation for the implicit-Euler diagonal feedback
+trajectory. -/
+theorem finiteDiagonalImplicitFeedbackTrajectory_step
+    {m : ℕ} (τ λ : ℝ) (κ a₀ : Fin m → ℝ)
+    (j : ℕ → Fin m → ℝ) (n : ℕ) (i : Fin m) :
+    finiteDiagonalImplicitFeedbackTrajectory τ λ κ a₀ j (n + 1) i =
+      finiteImplicitStiffnessFactor τ (κ i) *
+        finiteDiagonalImplicitFeedbackTrajectory τ λ κ a₀ j n i +
+      τ * λ * finiteImplicitStiffnessFactor τ (κ i) * j n i := by
+  simp [finiteDiagonalImplicitFeedbackTrajectory,
+    finiteConnectionTrajectory]
+  ring
+
+/-- Finite-time bound for the implicit-Euler diagonal feedback
+equation with bounded readout. -/
+theorem finiteDiagonalImplicitFeedbackTrajectory_coordinate_bound
+    {m : ℕ} (τ λ : ℝ) (κ a₀ C : Fin m → ℝ)
+    (j : ℕ → Fin m → ℝ)
+    (hτ : 0 < τ) (hκ : ∀ i, 0 < κ i)
+    (hreadout : ∀ n i, |j n i| ≤ C i) :
+    ∀ n i,
+      |finiteDiagonalImplicitFeedbackTrajectory τ λ κ a₀ j n i| ≤
+        (finiteImplicitStiffnessFactor τ (κ i)) ^ n * |a₀ i| +
+          |τ * λ * finiteImplicitStiffnessFactor τ (κ i)| * C i *
+            finiteConnectionMemoryFactor
+              (finiteImplicitStiffnessFactor τ (κ i)) n := by
+  intro n i
+  exact finiteConnectionTrajectory_bound
+    (finiteImplicitStiffnessFactor τ (κ i))
+    (τ * λ * finiteImplicitStiffnessFactor τ (κ i))
+    (a₀ i) (C i) (fun k => j k i)
+    (finiteImplicitStiffnessFactor_pos τ (κ i) hτ (hκ i)).le
+    (fun k => hreadout k i) n
+
+/-- Uniform bound for the implicit-Euler diagonal feedback
+equation. Positive stiffness makes each mode strictly contractive,
+so bounded detector readouts yield a time-uniform connection bound. -/
+theorem finiteDiagonalImplicitFeedbackTrajectory_coordinate_uniform_bound
+    {m : ℕ} (τ λ : ℝ) (κ a₀ C : Fin m → ℝ)
+    (j : ℕ → Fin m → ℝ)
+    (hτ : 0 < τ) (hκ : ∀ i, 0 < κ i)
+    (hC : ∀ i, 0 ≤ C i)
+    (hreadout : ∀ n i, |j n i| ≤ C i) :
+    ∀ n i,
+      |finiteDiagonalImplicitFeedbackTrajectory τ λ κ a₀ j n i| ≤
+        |a₀ i| +
+          |τ * λ * finiteImplicitStiffnessFactor τ (κ i)| * C i /
+            (1 - finiteImplicitStiffnessFactor τ (κ i)) := by
+  intro n i
+  exact finiteConnectionTrajectory_uniform_bound
+    (finiteImplicitStiffnessFactor τ (κ i))
+    (τ * λ * finiteImplicitStiffnessFactor τ (κ i))
+    (a₀ i) (C i) (fun k => j k i)
+    (finiteImplicitStiffnessFactor_pos τ (κ i) hτ (hκ i)).le
+    (finiteImplicitStiffnessFactor_lt_one τ (κ i) hτ (hκ i))
+    (hC i) (fun k => hreadout k i) n
+
 end CRPCRD.Omnidirectional
