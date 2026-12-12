@@ -39,7 +39,7 @@ theorem groupPathTransport_reverse
       rw [discretePathReverseVertices, groupPathTransport_append]
       rw [discretePathEndpoint_reverse]
       simp only [groupPathTransport]
-      rw [ih, hA next start]
+      rw [ih, hA start next]
       simp only [groupPathTransport]
       group
 
@@ -55,8 +55,7 @@ theorem groupPathTransport_roundtrip
         (vertices ++ discretePathReverseVertices start vertices) = 1 := by
   constructor
   · rw [discretePathEndpoint_append, discretePathEndpoint_reverse]
-  · rw [groupPathTransport_append, discretePathEndpoint_reverse,
-      groupPathTransport_reverse]
+  · rw [groupPathTransport_append, groupPathTransport_reverse]
     group
 
 /-- Closed-path holonomy composes in traversal order: the transport
