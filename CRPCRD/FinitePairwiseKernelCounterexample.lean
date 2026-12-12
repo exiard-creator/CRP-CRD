@@ -28,7 +28,7 @@ def pairwiseAvailableBadCoefficients : Fin 2 → ℂ :=
 /-- The counterexample is Hermitian. -/
 theorem pairwiseAvailableBadKernel_hermitian (i j : Fin 2) :
     pairwiseAvailableBadKernel j i =
-      Complex.conj (pairwiseAvailableBadKernel i j) := by
+      star (pairwiseAvailableBadKernel i j) := by
   fin_cases i <;> fin_cases j <;>
     norm_num [pairwiseAvailableBadKernel]
 

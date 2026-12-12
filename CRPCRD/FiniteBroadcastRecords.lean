@@ -29,7 +29,7 @@ def finiteBroadcastReducedCoherence
     {K R : ℕ} (c : Fin K → ℂ)
     (overlap : Fin R → Fin K → Fin K → ℂ)
     (k l : Fin K) : ℂ :=
-  c k * Complex.conj (c l) *
+  c k * star (c l) *
     finiteFragmentOverlapProduct overlap k l
 
 /-- An orthogonal record pair in one fragment makes the product
@@ -196,7 +196,7 @@ theorem finiteBroadcastReducedCoherence_diagonal_eq
     (k : Fin K)
     (hnorm : ∀ r, overlap r k k = 1) :
     finiteBroadcastReducedCoherence c overlap k k =
-      c k * Complex.conj (c k) := by
+      c k * star (c k) := by
   simp [finiteBroadcastReducedCoherence,
     finiteFragmentOverlapProduct_self_eq_one overlap k hnorm]
 

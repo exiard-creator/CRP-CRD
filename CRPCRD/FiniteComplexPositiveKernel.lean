@@ -26,12 +26,12 @@ namespace CRPCRD.Omnidirectional
 /-- The Hermitian quadratic form associated with a finite complex kernel. -/
 def finiteComplexKernelQuadratic {N : ℕ}
     (K : Fin N → Fin N → ℂ) (c : Fin N → ℂ) : ℂ :=
-  ∑ i, ∑ j, Complex.conj (c i) * K i j * c j
+  ∑ i, ∑ j, star (c i) * K i j * c j
 
 /-- A finite Hermitian positive kernel, using the sesquilinear convention. -/
 structure FiniteComplexPositiveKernel (N : ℕ) where
   kernel : Fin N → Fin N → ℂ
-  hermitian : ∀ i j, kernel j i = Complex.conj (kernel i j)
+  hermitian : ∀ i j, kernel j i = star (kernel i j)
   positive : ∀ c,
     0 ≤ (finiteComplexKernelQuadratic kernel c).re ∧
       (finiteComplexKernelQuadratic kernel c).im = 0
@@ -55,7 +55,7 @@ theorem finiteComplexPositiveKernel_diagonal_nonneg {N : ℕ}
 complex conjugate. -/
 theorem finiteComplexPositiveKernel_diagonal_conj {N : ℕ}
     (K : FiniteComplexPositiveKernel N) (i : Fin N) :
-    K.kernel i i = Complex.conj (K.kernel i i) :=
+    K.kernel i i = star (K.kernel i i) :=
   K.hermitian i i
 
 
@@ -204,8 +204,8 @@ theorem finiteWeightedSampleKernel_hermitian {N : ℕ}
     (K : FiniteComplexPositiveKernel N)
     (w : FiniteNonnegativeWeights N) (i j : Fin N) :
     finiteWeightedSampleKernel K.kernel w j i =
-      Complex.conj (finiteWeightedSampleKernel K.kernel w i j) := by
-  simp [finiteWeightedSampleKernel, K.hermitian, Complex.conj_mul]
+      star (finiteWeightedSampleKernel K.kernel w i j) := by
+  simp [finiteWeightedSampleKernel, K.hermitian, star_mul]
   ring
 
 /--
@@ -224,7 +224,7 @@ theorem finiteWeightedSampleKernel_quadratic_eq {N : ℕ}
   intro i hi
   apply Finset.sum_congr rfl
   intro j hj
-  simp only [Complex.conj_mul, Complex.conj_ofReal]
+  simp only [star_mul, star_ofReal]
   ring
 
 /-- Nonnegative sampling preserves positivity of a finite complex kernel. -/

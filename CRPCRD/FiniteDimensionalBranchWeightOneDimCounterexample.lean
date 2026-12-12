@@ -41,18 +41,18 @@ theorem oneDimensionalNormBranchWeight_unitary_invariant
 /-- In one complex dimension, orthogonal complex scalars have a
 zero factor. -/
 theorem complex_orthogonal_factors_vanish
-    (x y : ℂ) (hxy : Complex.conj x * y = 0) :
+    (x y : ℂ) (hxy : star x * y = 0) :
     x = 0 ∨ y = 0 := by
   rcases mul_eq_zero.mp hxy with hx | hy
   · left
-    have h := congrArg Complex.conj hx
+    have h := congrArg star hx
     simpa using h
   · exact Or.inr hy
 
 /-- The norm weight is additively decomposable on orthogonal pairs
 in the one-dimensional complex space. -/
 theorem oneDimensionalNormBranchWeight_orthogonal_add
-    (x y : ℂ) (hxy : Complex.conj x * y = 0) :
+    (x y : ℂ) (hxy : star x * y = 0) :
     oneDimensionalNormBranchWeight (x + y) =
       oneDimensionalNormBranchWeight x +
         oneDimensionalNormBranchWeight y := by
@@ -74,7 +74,7 @@ theorem oneDimensional_branchWeight_counterexample :
       (∀ z, 0 ≤ w z) ∧
       w 1 = 1 ∧
       (∀ U : ℂ ≃ₗᵢ[ℂ] ℂ, ∀ z, w (U z) = w z) ∧
-      (∀ x y, Complex.conj x * y = 0 → w (x + y) = w x + w y) ∧
+      (∀ x y, star x * y = 0 → w (x + y) = w x + w y) ∧
       (∃ z, w z ≠ ‖z‖ ^ 2) := by
   refine ⟨oneDimensionalNormBranchWeight, ?_, ?_, ?_, ?_, ?_⟩
   · exact oneDimensionalNormBranchWeight_nonneg

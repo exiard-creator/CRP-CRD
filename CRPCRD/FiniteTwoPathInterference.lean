@@ -329,7 +329,7 @@ into the two individual intensities and the interference cross term. -/
 theorem twoPathIntensity_expansion (a b : ℂ) :
     Complex.normSq (a + b) =
       Complex.normSq a + Complex.normSq b +
-        2 * (a * Complex.conj b).re := by
+        2 * (a * star b).re := by
   exact Complex.normSq_add a b
 
 /-- A unit-modulus phase changes only the relative phase: it
@@ -346,7 +346,7 @@ theorem twoPathPhaseShift_intensity_expansion
     (a b u : ℂ) (hu : Complex.normSq u = 1) :
     Complex.normSq (a + u * b) =
       Complex.normSq a + Complex.normSq b +
-        2 * (a * Complex.conj (u * b)).re := by
+        2 * (a * star (u * b)).re := by
   rw [Complex.normSq_add, Complex.normSq_mul, hu, one_mul]
 
 
