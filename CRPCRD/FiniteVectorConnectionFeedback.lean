@@ -463,7 +463,7 @@ coordinatewise contraction estimate for one update. -/
 theorem finiteCoupledConnectionForcedStep_coordinate_bound
     {m : ℕ} (A : Fin m → Fin m → ℝ) (r B λ C : ℝ)
     (hrow : ∀ i, (∑ j : Fin m, |A i j|) ≤ r)
-    (hB : 0 ≤ B) (hC : 0 ≤ C)
+    (hB : 0 ≤ B)
     (x f : Fin m → ℝ)
     (hx : ∀ j, |x j| ≤ B)
     (hf : ∀ i, |f i| ≤ C) :
@@ -494,7 +494,7 @@ in Theorem 11.1. It does not identify the row-sum condition with
 the paper's symmetric positive-definite matrix hypothesis. -/
 theorem finiteCoupledConnectionForcedTrajectory_uniform_bound
     {m : ℕ} (A : Fin m → Fin m → ℝ) (r λ M C : ℝ)
-    (hr0 : 0 ≤ r) (hr1 : r < 1)
+    (hr1 : r < 1)
     (hrow : ∀ i, (∑ j : Fin m, |A i j|) ≤ r)
     (hM : 0 ≤ M) (hC : 0 ≤ C)
     (a₀ : Fin m → ℝ) (f : ℕ → Fin m → ℝ)
@@ -544,7 +544,7 @@ theorem finiteCoupledConnectionForcedTrajectory_uniform_bound
               (f n) i| ≤
               r * (M + P / (1 - r)) + |λ| * C :=
             finiteCoupledConnectionForcedStep_coordinate_bound
-              A r (M + P / (1 - r)) λ C hrow hB hC
+              A r (M + P / (1 - r)) λ C hrow hB
               (finiteCoupledConnectionForcedTrajectory A λ a₀ f n)
               (f n) (ih) (hforce n) i
           _ = r * (M + P / (1 - r)) + P := by
