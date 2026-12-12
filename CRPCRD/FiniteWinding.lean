@@ -139,7 +139,7 @@ theorem finitePhaseWinding_iff_after_periodic_perturbation
     have h' := finitePhaseWinding_preserved
       (fun i => θ i + δ i) (fun i => -δ i) n m
       (by simp [hperiodic]) h
-    simpa using h'
+    simpa [add_assoc] using h'
   · exact finitePhaseWinding_preserved θ δ n m hperiodic
 
 end CRPCRD

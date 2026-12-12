@@ -253,8 +253,12 @@ theorem quadraticNode_branch_jacobian_abs
     |quadraticNodeJacobian (Real.sqrt t)| = 2 * Real.sqrt t ∧
       |quadraticNodeJacobian (-Real.sqrt t)| = 2 * Real.sqrt t := by
   have hs : 0 < Real.sqrt t := Real.sqrt_pos.2 ht
-  constructor <;> simp [quadraticNodeJacobian, abs_of_pos (mul_pos (by norm_num) hs),
-    abs_of_neg (by linarith)]
+  constructor
+  · simp only [quadraticNodeJacobian]
+    rw [abs_of_pos (by positivity)]
+  · simp only [quadraticNodeJacobian]
+    rw [abs_of_neg (by positivity)]
+    ring
 
 /-- The signed Jacobian product is the negative square of the
 branch separation. This links local orientation cancellation
