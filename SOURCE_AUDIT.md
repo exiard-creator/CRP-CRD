@@ -1468,3 +1468,16 @@ The coercive geometric estimate is extended to a constant-forcing recurrence rel
 ### Time-dependent forcing and discrete variation of constants
 
 For the finite-dimensional implicit scheme `uₙ₊₁ = Rτ⁻¹(uₙ + τfₙ₊₁)`, the module now proves `‖uₙ‖ ≤ ‖u₀‖ + τ∑ₖ₌₁ⁿ‖fₖ‖` for arbitrary time-dependent forcing. This follows from inverse-resolvent nonexpansiveness and the triangle inequality and does not require a constant equilibrium. It is a finite-horizon discrete estimate, not the continuous-time integral formula or trace-class well-posedness theorem. Lean build verification is pending.
+
+
+### Coercive one-step estimate with time-dependent forcing
+
+The finite-dimensional forced implicit scheme now has the sharper estimate
+‖uₙ₊₁‖ ≤ (‖uₙ‖ + τ‖fₙ₊₁‖)/(1+τκ₀) under
+⟨Kz,z⟩ ≥ κ₀‖z‖², κ₀>0, and τ≥0. It follows by applying the
+coercive Lipschitz estimate for the inverse resolvent to the input
+uₙ + τfₙ₊₁ and zero, then using the triangle inequality. This is
+stronger than the unweighted finite-horizon accumulation bound at the
+single-step level. The iterated weighted discrete-convolution estimate
+and continuous-time trace-class variation-of-constants formula remain
+unformalized. Lean build verification is pending.
