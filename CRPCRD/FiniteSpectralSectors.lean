@@ -178,9 +178,17 @@ theorem finiteModeHeatEvolution_semigroup
       (finiteModeHeatEvolution κ t λ f) =
     finiteModeHeatEvolution κ (s + t) λ f := by
   funext i
-  simp [finiteModeHeatEvolution, Real.exp_add]
-  congr 1
-  ring
+  simp only [finiteModeHeatEvolution]
+  calc
+    Real.exp (-κ * s * λ i) *
+        (Real.exp (-κ * t * λ i) * f i) =
+      (Real.exp (-κ * s * λ i) *
+        Real.exp (-κ * t * λ i)) * f i := by ring
+    _ = Real.exp ((-κ * s * λ i) + (-κ * t * λ i)) * f i := by
+      rw [← Real.exp_add]
+    _ = Real.exp (-κ * (s + t) * λ i) * f i := by
+      congr 1
+      ring
 
 /-- A selected finite spectral sector, represented by a coordinate
 projection. -/
