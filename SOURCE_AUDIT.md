@@ -1745,3 +1745,7 @@ Added `CRPCRD/FiniteTransverseShearEvolution.lean`. For the coordinate Hodge-dua
 ### Proposition 22.11 — explicit nonzero source from a zero-shear preparation
 
 Added `CRPCRD/FiniteTransverseShearCreation.lean`. The finite coordinate module evaluates the cross-product source from the Gaussian density gradient at the selected point and the gradient of the transverse potential (V=λxy). It proves the exact vector ((0,0,λ/(ℏe))), and proves nonvanishing when the potential coefficient and denominators are nonzero. This captures the local calculation in equations (234)–(239), not the Schrödinger time evolution, Gaussian Madelung derivation, or PDE existence theory. Lean build verification is pending.
+
+### Proposition 22.10 and Theorem 22.13 — one-coordinate degeneracy and regular nodal direction
+
+Added `FiniteOneCoordinateShear.lean`. The common one-coordinate ansatz is represented by two scalar multiples of the same vector, and the cross-product identity proves that the shear vanishes for arbitrary scalar coefficients, including time-dependent coefficients evaluated at any time. This gives a finite-coordinate invariance statement for the degenerate class. The module also proves the pointwise regular-node algebra: independent real- and imaginary-part gradients have a nonzero cross product orthogonal to both gradients. It does not formalize the smooth regular-level-set theorem, embedded defect-line structure, or manifold tangent-bundle claims. Lean build verification is pending.
