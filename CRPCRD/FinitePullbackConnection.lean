@@ -182,10 +182,13 @@ theorem discretePathIntegral_closed_append
     (start : V) (first second : List V)
     (hfirst : discretePathEndpoint start first = start)
     (hsecond : discretePathEndpoint start second = start) :
-    discretePathIntegral A start (first ++ second) =
-      discretePathIntegral A start first +
-        discretePathIntegral A start second := by
-  rw [discretePathIntegral_append, hfirst]
+    discretePathEndpoint start (first ++ second) = start ∧
+      discretePathIntegral A start (first ++ second) =
+        discretePathIntegral A start first +
+          discretePathIntegral A start second := by
+  constructor
+  · rw [discretePathEndpoint_append, hfirst, hsecond]
+  · rw [discretePathIntegral_append, hfirst]
 
 /-- The discrete triangle curvature (the coboundary of an edge cochain). -/
 def discreteTriangleCurvature
