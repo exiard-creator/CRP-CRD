@@ -347,3 +347,8 @@ CRPCRD.FiniteDimensionalIsometryExtension では、Mathlib の LinearIsometry.ex
 
 
 位相コントラストを、任意の二符号位相表に対する4つの parity sector（even-even、even-odd、odd-even、odd-odd）の完全分解へ拡張した。4成分の和が元の位相表を厳密に再構成し、double-odd 成分が可換な flow-odd projection と loop-odd projection の合成に一致することを形式化した。これにより4条件実験がどの対称性 sector を抽出するかが明確になる。ただし、物理的な位相信号が仮定した parity 構造に従うこと自体を証明するものではない。
+
+
+### 共通減衰に対するベクトル接続の Lyapunov 評価
+
+ベクトル接続 feedback に、一定 readout と共通減衰係数 `0 ≤ r ≤ 1`（`r ≠ 1`）のもとで、平衡点からの全モード二乗偏差和が初期値を超えないという離散 Lyapunov 不等式を追加した。既存の厳密恒等式と合わせると、初期二乗偏差和に `r^(2n)` を掛けた値へ正確に縮小する。これは一定 readout に対する有限次元の結果であり、任意の状態依存 readout に対する収束を示すものではない。Leanビルド検証は未実施。
