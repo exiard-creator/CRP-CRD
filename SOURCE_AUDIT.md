@@ -2232,10 +2232,11 @@ one-forms. This captures the first-derivative coordinate-free formula
 for the exterior derivative of a one-form.
 
 The construction is a scalar-valued two-argument operation, not yet
-packaged as a bundled continuous alternating two-form field. It does
-not establish (d^2=0), pullback naturality for nonlinear maps,
-Stokes' theorem, or curvature as the exterior derivative of a
-connection. These remain explicit formalization gaps.
+packaged as a bundled continuous alternating two-form field. It proves
+pullback naturality for affine maps and closure of pulled-back exact
+one-forms under the stated C² composition condition. General nonlinear
+pullback naturality, Stokes' theorem, and curvature as the exterior
+derivative of a general connection remain explicit formalization gaps.
 
 
 ### Exact one-forms are closed under a C² hypothesis
@@ -2271,8 +2272,11 @@ hypothesis, and invariance under addition of a C² exact gauge term.
 The gauge-invariance theorem reuses the second-derivative symmetry
 argument from `CRPCRD/CoordinateExteriorDerivative.lean`.
 
-This remains a local real-normed-space construction. It is not yet
-a bundled smooth principal-bundle connection theory: curvature
+This remains a local real-normed-space construction. It proves
+curvature pullback naturality for affine maps, including continuous
+linear maps, and closure of pulled-back exact one-forms under the
+stated regularity assumptions. It is not a bundled smooth
+principal-bundle connection theory: general nonlinear curvature
 pullback naturality, Stokes' theorem, line integration, and the
 holonomy equality in equation (119) remain unformalized. The module
 has not been build-verified with the pinned Lean 4.19.0 / Mathlib
