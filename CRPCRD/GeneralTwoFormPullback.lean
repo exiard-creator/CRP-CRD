@@ -38,7 +38,7 @@ def pullbackDifferentialForm
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     (q : E → F) {k : ℕ} (ω : RealDifferentialForm F k) :
     RealDifferentialForm E k :=
-  fun x => ω.compContinuousLinearMap (fderiv ℝ q x)
+  fun x => (ω (q x)).compContinuousLinearMap (fderiv ℝ q x)
 
 /-- Pointwise evaluation formula for arbitrary-degree form pullback. -/
 theorem pullbackDifferentialForm_apply
@@ -48,7 +48,7 @@ theorem pullbackDifferentialForm_apply
     (q : E → F) {k : ℕ} (ω : RealDifferentialForm F k)
     (x : E) (v : Fin k → E) :
     pullbackDifferentialForm q ω x v =
-      ω (fun i => fderiv ℝ q x (v i)) := by
+      ω (q x) (fun i => fderiv ℝ q x (v i)) := by
   rfl
 
 /-- Pullback of forms of every finite degree is functorial under
@@ -232,7 +232,7 @@ theorem pullbackTwoForm_apply
     (q : E → F) (Fcurv : RealTwoForm F) (x : E)
     (v : Fin 2 → E) :
     pullbackTwoForm q Fcurv x v =
-      Fcurv (fun i => fderiv ℝ q x (v i)) := by
+      Fcurv (q x) (fun i => fderiv ℝ q x (v i)) := by
   rfl
 
 /-- Pullback of a continuous two-form is functorial under composition.
@@ -274,7 +274,7 @@ theorem pullbackTwoForm_affine
     (q : E → F) (L : E →L[ℝ] F) (b : F)
     (hq : ∀ y, q y = L y + b)
     (Ω : RealTwoForm F) (x : E) :
-    pullbackTwoForm q Ω x = Ω.compContinuousLinearMap L := by
+    pullbackTwoForm q Ω x = (Ω (q x)).compContinuousLinearMap L := by
   exact pullbackDifferentialForm_affine q L b hq Ω x
 
 /-- Scalar homogeneity for the degree-two curvature pullback. -/
