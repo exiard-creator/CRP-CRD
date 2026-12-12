@@ -139,4 +139,131 @@ theorem finiteVectorKernelConnectionEvolution_uniform_bound
     (hr0 i) (hr1 i) (hC0 i)
     (fun k => hreadout k i) n
 
+
+/-!
+## Non-diagonal coupled kernel–connection evolution
+
+This finite discrete extension allows a general real coupling matrix
+in the connection update. The density state is still advanced by the
+unitary phase generated from the current connection vector. Stability
+is obtained under an absolute row-sum contraction condition, not from
+the general positive-definite matrix assumption in the continuous
+paper theorem.
+-/
+
+/-- One coupled kernel–connection update with a general finite
+connection coupling matrix. -/
+def finiteCoupledVectorKernelConnectionStep
+    {m : ℕ} (h : Fin m → ℝ) (A : Fin m → Fin m → ℝ)
+    (λ : ℝ) (readout : FiniteHermitianDensity2 → Fin m → ℝ)
+    (state : FiniteHermitianDensity2 × (Fin m → ℝ)) :
+    FiniteHermitianDensity2 × (Fin m → ℝ) :=
+  (finiteUnitaryPhaseConjugation
+      (∑ i : Fin m, h i * state.2 i) state.1,
+    finiteCoupledConnectionForcedStep A λ state.2 (readout state.1))
+
+/-- Iterate the non-diagonal coupled kernel–connection update. -/
+def finiteCoupledVectorKernelConnectionEvolution
+    {m : ℕ} (h : Fin m → ℝ) (A : Fin m → Fin m → ℝ)
+    (λ : ℝ) (readout : FiniteHermitianDensity2 → Fin m → ℝ)
+    (initial : FiniteHermitianDensity2 × (Fin m → ℝ)) :
+    ℕ → FiniteHermitianDensity2 × (Fin m → ℝ)
+  | 0 => initial
+  | n + 1 =>
+      finiteCoupledVectorKernelConnectionStep h A λ readout
+        (finiteCoupledVectorKernelConnectionEvolution h A λ readout initial n)
+
+/-- The non-diagonal coupled update preserves density positivity
+and unit trace because its density component is unitary conjugation. -/
+theorem finiteCoupledVectorKernelConnectionStep_preserves_density
+    {m : ℕ} (h : Fin m → ℝ) (A : Fin m → Fin m → ℝ)
+    (λ : ℝ) (readout : FiniteHermitianDensity2 → Fin m → ℝ)
+    (state : FiniteHermitianDensity2 × (Fin m → ℝ)) :
+    (finiteCoupledVectorKernelConnectionStep h A λ readout state).1.IsPositiveSemidefinite ∧
+      (finiteCoupledVectorKernelConnectionStep h A λ readout state).1.trace_one := by
+  constructor
+  · exact finiteHermitianDensity_isPositiveSemidefinite _
+  · exact (finiteCoupledVectorKernelConnectionStep h A λ readout state).1.trace_one
+
+/-- Positivity is preserved at every finite step of the
+non-diagonal coupled evolution. -/
+theorem finiteCoupledVectorKernelConnectionEvolution_preserves_positivity
+    {m : ℕ} (h : Fin m → ℝ) (A : Fin m → Fin m → ℝ)
+    (λ : ℝ) (readout : FiniteHermitianDensity2 → Fin m → ℝ)
+    (initial : FiniteHermitianDensity2 × (Fin m → ℝ)) :
+    ∀ n,
+      (finiteCoupledVectorKernelConnectionEvolution h A λ readout initial n).1.IsPositiveSemidefinite := by
+  intro n
+  induction n with
+  | zero => exact finiteHermitianDensity_isPositiveSemidefinite initial.1
+  | succ n ih =>
+      exact (finiteCoupledVectorKernelConnectionStep_preserves_density
+        h A λ readout
+        (finiteCoupledVectorKernelConnectionEvolution h A λ readout initial n)).1
+
+/-- Unit trace is preserved at every finite step of the
+non-diagonal coupled evolution. -/
+theorem finiteCoupledVectorKernelConnectionEvolution_preserves_trace
+    {m : ℕ} (h : Fin m → ℝ) (A : Fin m → Fin m → ℝ)
+    (λ : ℝ) (readout : FiniteHermitianDensity2 → Fin m → ℝ)
+    (initial : FiniteHermitianDensity2 × (Fin m → ℝ)) :
+    ∀ n,
+      (finiteCoupledVectorKernelConnectionEvolution h A λ readout initial n).1.trace_one := by
+  intro n
+  induction n with
+  | zero => exact initial.1.trace_one
+  | succ n ih =>
+      exact (finiteCoupledVectorKernelConnectionStep_preserves_density
+        h A λ readout
+        (finiteCoupledVectorKernelConnectionEvolution h A λ readout initial n)).2
+
+/-- The connection component follows the forced coupled matrix
+recurrence driven by the current density-state readout. -/
+theorem finiteCoupledVectorKernelConnectionEvolution_connection_repr
+    {m : ℕ} (h : Fin m → ℝ) (A : Fin m → Fin m → ℝ)
+    (λ : ℝ) (readout : FiniteHermitianDensity2 → Fin m → ℝ)
+    (initial : FiniteHermitianDensity2 × (Fin m → ℝ)) :
+    ∀ n,
+      (finiteCoupledVectorKernelConnectionEvolution h A λ readout initial n).2 =
+        finiteCoupledConnectionForcedTrajectory A λ initial.2
+          (fun k =>
+            readout
+              (finiteCoupledVectorKernelConnectionEvolution h A λ readout initial k).1) n := by
+  intro n
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+      simp [finiteCoupledVectorKernelConnectionEvolution,
+        finiteCoupledVectorKernelConnectionStep,
+        finiteCoupledConnectionForcedTrajectory,
+        finiteCoupledConnectionForcedStep, ih]
+
+/-- Uniform stability of the full finite coupled kernel–connection
+system under an absolute row-sum contraction and bounded state
+readouts. The density component remains positive with unit trace,
+while every connection coordinate is uniformly bounded. -/
+theorem finiteCoupledVectorKernelConnectionEvolution_uniform_bound
+    {m : ℕ} (h : Fin m → ℝ) (A : Fin m → Fin m → ℝ)
+    (r λ M C : ℝ) (hr1 : r < 1)
+    (hrow : ∀ i, (∑ j : Fin m, |A i j|) ≤ r)
+    (hM : 0 ≤ M) (hC : 0 ≤ C)
+    (readout : FiniteHermitianDensity2 → Fin m → ℝ)
+    (initial : FiniteHermitianDensity2 × (Fin m → ℝ))
+    (hinit : ∀ i, |initial.2 i| ≤ M)
+    (hreadout : ∀ n i,
+      |readout
+        (finiteCoupledVectorKernelConnectionEvolution h A λ readout initial n).1 i| ≤ C) :
+    ∀ n i,
+      |(finiteCoupledVectorKernelConnectionEvolution h A λ readout initial n).2 i| ≤
+        M + |λ| * C / (1 - r) := by
+  intro n i
+  rw [finiteCoupledVectorKernelConnectionEvolution_connection_repr
+    h A λ readout initial n]
+  exact finiteCoupledConnectionForcedTrajectory_uniform_bound
+    A r λ M C hr1 hrow hM hC initial.2
+    (fun k =>
+      readout
+        (finiteCoupledVectorKernelConnectionEvolution h A λ readout initial k).1)
+    hinit hreadout n i
+
 end CRPCRD.Omnidirectional
