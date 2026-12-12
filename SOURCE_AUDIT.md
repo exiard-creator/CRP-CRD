@@ -1609,7 +1609,6 @@ diagonal recurrence.
 
 The finite complex Gram module now proves that nonnegative weighted
 sampling has an explicit Gram factorization using square-root-scaled
-feature vectors. It also records invariance of the feature inner
-products under a common complex-linear isometry. The results remain
-finite-sample and do not cover continuous kernels or weak convergence
-of measures. Lean build verification is pending.
+feature vectors. This is a finite-sample result and does not cover
+continuous kernels or weak convergence of measures. Lean build
+verification is pending.
