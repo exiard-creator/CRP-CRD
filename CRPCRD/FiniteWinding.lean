@@ -33,7 +33,10 @@ theorem finitePhaseIncrementSum_eq_endpoint_difference
   | succ n ih =>
       change (∑ i ∈ Finset.range (n + 1),
         (θ (i + 1) - θ i)) = θ (n + 1) - θ 0
-      rw [Finset.sum_range_succ, ih]
+      rw [Finset.sum_range_succ]
+      change finitePhaseIncrementSum θ n +
+        (θ (n + 1) - θ n) = θ (n + 1) - θ 0
+      rw [ih]
       ring
 
 /--

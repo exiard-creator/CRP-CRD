@@ -221,14 +221,14 @@ theorem diagonalDensityDetector_constant_iff
     calc
       diagonalDensityDetector α β γ ρ₁ =
           α * (ρ₁.a + ρ₁.b + ρ₁.c) := by
-            simp [diagonalDensityDetector, hαβγ.1, hαβγ.2]
+            simp [diagonalDensityDetector, hab, hbc]
             ring
       _ = α := by rw [ρ₁.trace_one]; ring
       _ = α * (ρ₂.a + ρ₂.b + ρ₂.c) := by
             rw [ρ₂.trace_one]
             ring
       _ = diagonalDensityDetector α β γ ρ₂ := by
-            simp [diagonalDensityDetector, hαβγ.1, hαβγ.2]
+            simp [diagonalDensityDetector, hab, hbc]
             ring
 
 

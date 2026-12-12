@@ -419,14 +419,15 @@ theorem realEntryLinearDetector_not_injective
     have hdisk : (scale * β) ^ 2 + (scale * A) ^ 2 ≤ 1 / 4 := by
       nlinarith
     have hnonzero : scale * β ≠ 0 ∨ scale * A ≠ 0 := by
-      by_contra hnot
-      push_neg at hnot
-      rcases hnot with ⟨hβprod, hAprod⟩
-      have hβzero : β = 0 := by
-        exact (mul_eq_zero.mp hβprod).resolve_left (ne_of_gt hscale)
-      have hAzero : A = 0 := by
-        exact (mul_eq_zero.mp hAprod).resolve_left (ne_of_gt hscale)
-      exact hconstant ⟨hβzero, hAzero⟩
+      by_cases hβprod : scale * β = 0
+      · by_cases hAprod : scale * A = 0
+        · have hβzero : β = 0 :=
+            (mul_eq_zero.mp hβprod).resolve_left (ne_of_gt hscale)
+          have hAzero : A = 0 :=
+            (mul_eq_zero.mp hAprod).resolve_left (ne_of_gt hscale)
+          exact (hconstant ⟨hβzero, hAzero⟩).elim
+        · exact Or.inr hAprod
+      · exact Or.inl hβprod
     let ρ₀ : FiniteRealDensity2 := densityStateA
     let ρ₁ : FiniteRealDensity2 := densityStateDisk
       (scale * β) (-scale * A) (by nlinarith [hdisk])
@@ -561,14 +562,15 @@ theorem blochBallLinearDetector_not_injective
     have hball : (scale * β) ^ 2 + (-scale * α) ^ 2 + (0 : ℝ) ^ 2 ≤ 1 := by
       nlinarith
     have hnonzero : scale * β ≠ 0 ∨ scale * α ≠ 0 := by
-      by_contra hnot
-      push_neg at hnot
-      rcases hnot with ⟨hβprod, hαprod⟩
-      have hαzero : α = 0 := by
-        exact (mul_eq_zero.mp hαprod).resolve_left (ne_of_gt hscale)
-      have hβzero : β = 0 := by
-        exact (mul_eq_zero.mp hβprod).resolve_left (ne_of_gt hscale)
-      exact hconstant ⟨hαzero, hβzero⟩
+      by_cases hβprod : scale * β = 0
+      · by_cases hαprod : scale * α = 0
+        · have hαzero : α = 0 :=
+            (mul_eq_zero.mp hαprod).resolve_left (ne_of_gt hscale)
+          have hβzero : β = 0 :=
+            (mul_eq_zero.mp hβprod).resolve_left (ne_of_gt hscale)
+          exact (hconstant ⟨hαzero, hβzero⟩).elim
+        · exact Or.inl hβprod
+      · exact Or.inr hβprod
     let ρ₁ : FiniteBlochBallState :=
       { x := scale * β, y := -scale * α, z := 0, valid := hball }
     have hread :

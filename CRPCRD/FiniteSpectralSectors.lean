@@ -150,7 +150,8 @@ theorem finiteModeDirichletEnergy_eq_retained_add_tail
 nonnegative, independently of the selected cutoff. -/
 theorem finiteModeDiscardedTailEnergy_nonneg
     {n : ℕ} (eigenvalue f : Fin n → ℝ) (P : Fin n → Prop)
-    (heigenvalue : ∀ i, 0 ≤ eigenvalue i) :
+    (heigenvalue : ∀ i, 0 ≤ eigenvalue i)
+    [DecidablePred P] :
     0 ≤ finiteModeDiscardedTailEnergy eigenvalue f P := by
   classical
   unfold finiteModeDiscardedTailEnergy
@@ -169,7 +170,8 @@ theorem finiteModeDirichletEnergy_sub_retained_eq_tail
     finiteModeDirichletEnergy eigenvalue f -
       finiteModeRetainedEnergy eigenvalue f P =
         finiteModeDiscardedTailEnergy eigenvalue f P := by
-  rw [finiteModeDirichletEnergy_eq_retained_add_tail]
+  classical
+  rw [finiteModeDirichletEnergy_eq_retained_add_tail (P := P)]
   ring
 
 
@@ -192,7 +194,7 @@ theorem finiteModeHeatEvolution_semigroup
       (Real.exp (-κ * s * eigenvalue i) *
         Real.exp (-κ * t * eigenvalue i)) * f i := by ring
     _ = Real.exp ((-κ * s * eigenvalue i) + (-κ * t * eigenvalue i)) * f i := by
-      rw [pow_two, ← Real.exp_add]
+      rw [← Real.exp_add]
     _ = Real.exp (-κ * (s + t) * eigenvalue i) * f i := by
       congr 1
       ring

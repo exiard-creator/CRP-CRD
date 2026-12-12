@@ -307,7 +307,7 @@ theorem twoPathAnglePhase_eq_one_iff_integer_turns
     refine ⟨n, ?_⟩
     calc
       δ = 2 * (δ / 2) := by ring
-      _ = 2 * ((n : ℝ) * Real.pi) := by rw [hn]
+      _ = 2 * ((n : ℝ) * Real.pi) := by rw [hn]; ring
       _ = 2 * (n : ℝ) * Real.pi := by ring
   · rintro ⟨n, hn⟩
     refine ⟨n, ?_⟩
@@ -419,7 +419,7 @@ theorem darkFringe_separates_from_zero
         twoPathReadout (twoPathPhaseShift u (0, 0)) := by
   constructor
   · simp [darkFringeState, twoPathReadout]
-  · simpa [twoPathPhaseShift_zero] using
+  · simpa [twoPathPhaseShift_zero, twoPathReadout] using
       darkFringeState_shifted_readout_ne_zero hA u hu
 
 
