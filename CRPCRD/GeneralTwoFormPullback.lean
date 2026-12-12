@@ -391,7 +391,7 @@ theorem pullbackDifferentialForm_const
     have h := (ω c).map_update_smul'
       (fun _ : Fin k => (0 : F)) i (0 : ℝ) (0 : F)
     simpa using h
-  simp [pullbackDifferentialForm, fderiv_const, hω]
+  simp [pullbackDifferentialForm, hq, fderiv_const, hω]
 
 /-- The identity pullback law for arbitrary-degree forms as an
 equality of complete fields. -/

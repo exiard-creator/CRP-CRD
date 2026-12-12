@@ -269,7 +269,7 @@ theorem cross3_eq_zero_iff_parallel (a b : Vec3) :
         intro i
         have hi := congrFun htriple i
         have hi' : 0 = dot3 a b * a i - normSq3 a * b i := by
-          simpa using hi
+          fin_cases i <;> simpa [smul3] using hi
         nlinarith [hi']
       refine ⟨dot3 a b / normSq3 a, ?_⟩
       ext i

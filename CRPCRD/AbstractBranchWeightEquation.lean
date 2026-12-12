@@ -143,8 +143,8 @@ theorem squaredRadiusBranchProfile_natCast
       have hzero := hadd 0 0 (le_refl 0) (le_refl 0)
       simp only [zero_add] at hzero
       have hp : squaredRadiusBranchProfile f 0 = 0 := by
-        linear_combination hzero
-      exact (not_lt_of_ge (le_of_eq hp)) a✝
+        nlinarith [hzero]
+      linarith [hp]
   | succ n ih =>
       have hn : 0 ≤ (n : ℝ) := Nat.cast_nonneg n
       have h := hadd (n : ℝ) 1 hn (by norm_num)
@@ -307,7 +307,7 @@ theorem squaredRadiusBranchProfile_eq_at_limit_of_rational_sequence
       Filter.Tendsto (fun n =>
         squaredRadiusBranchProfile f (q n)) atTop (Filter.nhds x) := by
     simpa [hsequence] using hq_limit
-  exact tendsto_Filter.nhds_unique hprofile_limit hidentity_limit
+  exact tendsto_nhds_unique hprofile_limit hidentity_limit
 
 
 /-- Continuity of the original radial profile transfers to the
