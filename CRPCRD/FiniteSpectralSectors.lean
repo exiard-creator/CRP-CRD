@@ -320,4 +320,58 @@ theorem finiteModeRetainedEnergy_heat_antitone
   · simp [hP]
 
 
+/-- A uniform spectral gap on the discarded modes gives an
+exponential bound on the entire discarded energy tail. The estimate
+is finite-dimensional and assumes nonnegative time, damping, and
+spectral weights. -/
+theorem finiteModeDiscardedTailEnergy_heat_gap_bound
+    {n : ℕ} (κ t μ : ℝ) (λ f : Fin n → ℝ)
+    (P : Fin n → Prop) [DecidablePred P]
+    (hκ : 0 ≤ κ) (ht : 0 ≤ t)
+    (hλ : ∀ i, 0 ≤ λ i)
+    (hgap : ∀ i, ¬ P i → μ ≤ λ i) :
+    finiteModeDiscardedTailEnergy λ
+      (finiteModeHeatEvolution κ t λ f) P ≤
+    Real.exp (-2 * κ * t * μ) *
+      finiteModeDiscardedTailEnergy λ f P := by
+  classical
+  unfold finiteModeDiscardedTailEnergy
+  have hfactor :
+      Real.exp (-κ * t * μ) ^ 2 =
+        Real.exp (-2 * κ * t * μ) := by
+    rw [← Real.exp_add]
+    congr 1
+    ring
+  rw [← Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro i hi
+  by_cases hP : P i
+  · simp [hP]
+  · simp only [if_neg hP]
+    have harg :
+        -κ * t * λ i ≤ -κ * t * μ := by
+      have hmul := mul_le_mul_of_nonneg_left (hgap i hP)
+        (mul_nonneg hκ ht)
+      nlinarith [hmul]
+    have hexp :
+        Real.exp (-κ * t * λ i) ≤ Real.exp (-κ * t * μ) :=
+      Real.exp_le_exp.mpr harg
+    have hsquare :
+        (Real.exp (-κ * t * λ i)) ^ 2 ≤
+          (Real.exp (-κ * t * μ)) ^ 2 := by
+      nlinarith [sq_nonneg
+        (Real.exp (-κ * t * μ) -
+          Real.exp (-κ * t * λ i))]
+    have hweighted := mul_le_mul_of_nonneg_left hsquare (hλ i)
+    have hfield := mul_le_mul_of_nonneg_right hweighted
+      (sq_nonneg (f i))
+    calc
+      λ i * (Real.exp (-κ * t * λ i) * f i) ^ 2 ≤
+          λ i * (Real.exp (-κ * t * μ)) ^ 2 * (f i) ^ 2 := by
+            simpa [mul_pow, mul_assoc, mul_left_comm, mul_comm] using hfield
+      _ = Real.exp (-2 * κ * t * μ) * (λ i * (f i) ^ 2) := by
+            rw [← hfactor]
+            ring
+
+
 end CRPCRD.Omnidirectional
