@@ -2132,3 +2132,28 @@ identity likewise uses the pulled-back vertex gauge at the original
 basepoint. These are formal finite-graph consequences of the
 existing transport laws and make no claim about smooth bundles or
 differential-form curvature.
+
+## Continuous-calculus pullback of real one-forms
+
+Source: "Omnidirectional Complementary Relational Dynamics", Section 11.1,
+Proposition 11.2, equations (117)--(119), PDF pp. 25--26.
+
+`CRPCRD/GeneralOneFormPullback.lean` represents a real one-form on a
+real normed vector space as a pointwise continuous linear functional.
+For a map q, its pullback is defined by
+(q* A)(x) = A(q(x)) ∘ Dq(x), using the Fréchet derivative.
+
+The module proves:
+- additivity of pullback in the one-form;
+- pullback of an exact one-form: q*(dχ) = d(χ ∘ q);
+- the gauge-shift identity q*(A + dχ) = q*A + d(χ ∘ q);
+- functoriality of pullback under composition of differentiable maps.
+
+These are pointwise Fréchet-calculus statements under explicit
+differentiability assumptions. They formalize the chain-rule and
+exact-gauge portion of equation (118), not the entire proposition.
+No exterior derivative for arbitrary one-forms, curvature 2-form,
+loop or surface integral, principal bundle, or Stokes theorem is
+constructed. The curvature pullback identity in (118) and holonomy
+identity in (119) remain unformalized. A pinned Lean 4.19.0 build
+has not been run in this environment.

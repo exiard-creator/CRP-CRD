@@ -1,0 +1,116 @@
+import Mathlib
+
+/-!
+# Pullback of real one-forms and exact gauge shifts
+
+A continuous-calculus formalization of the chain-rule part of
+Proposition 11.2, equations (117)--(118), in
+"Omnidirectional Complementary Relational Dynamics".
+
+A real one-form on a normed real vector space is represented
+pointwise by a continuous linear functional. Its pullback is
+defined by precomposition with the Fréchet derivative. The module
+proves functoriality of pullback and compatibility with exact
+gauge shifts dχ. These are genuine Fréchet-derivative identities,
+not merely finite-graph cochain identities.
+
+The module does not define the exterior derivative of a general
+one-form, curvature, integration over loops or surfaces, principal
+bundles, or a Stokes theorem. In particular, it formalizes the
+chain-rule content of (118), not the full curvature and holonomy
+claims of (118)--(119).
+-/
+
+namespace CRPCRD.Omnidirectional
+
+/-- A real one-form on a real normed vector space, represented
+as a pointwise continuous linear functional. -/
+abbrev RealOneForm (E : Type*)
+    [NormedAddCommGroup E] [NormedSpace ℝ E] :=
+  E → E →L[ℝ] ℝ
+
+/-- Pullback of a real one-form along a differentiable map,
+defined using the Fréchet derivative at each point. -/
+def pullbackOneForm
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (A : RealOneForm F) : RealOneForm E :=
+  fun x => (A (q x)).comp (fderiv ℝ q x)
+
+/-- The exact one-form dχ associated with a scalar potential χ. -/
+def exactRealOneForm
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (χ : E → ℝ) : RealOneForm E :=
+  fun x => fderiv ℝ χ x
+
+/-- An exact gauge shift A ↦ A + dχ of a real one-form. -/
+def addExactGaugeTerm
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (A : RealOneForm E) (χ : E → ℝ) : RealOneForm E :=
+  fun x => A x + exactRealOneForm χ x
+
+/-- Pullback is additive in the one-form. -/
+theorem pullbackOneForm_add
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (A B : RealOneForm F) (x : E) :
+    pullbackOneForm q (fun y => A y + B y) x =
+      pullbackOneForm q A x + pullbackOneForm q B x := by
+  ext v
+  simp [pullbackOneForm, ContinuousLinearMap.comp_apply]
+
+/-- Pullback of an exact one-form is the exact one-form of the
+composed potential. This is the Fréchet chain rule in one-form form. -/
+theorem pullbackOneForm_exact
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (χ : F → ℝ) (x : E)
+    (hχ : DifferentiableAt ℝ χ (q x))
+    (hq : DifferentiableAt ℝ q x) :
+    pullbackOneForm q (exactRealOneForm χ) x =
+      exactRealOneForm (χ ∘ q) x := by
+  ext v
+  simp only [pullbackOneForm, exactRealOneForm,
+    ContinuousLinearMap.comp_apply]
+  rw [fderiv_comp x hχ hq]
+
+/-- Pullback commutes with exact gauge shifts:
+q* (A + dχ) = q*A + d(χ ∘ q).
+This proves the differential-calculus content of the gauge
+covariance formula in equation (118). -/
+theorem pullbackOneForm_gauge_shift
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (A : RealOneForm F) (χ : F → ℝ) (x : E)
+    (hχ : DifferentiableAt ℝ χ (q x))
+    (hq : DifferentiableAt ℝ q x) :
+    pullbackOneForm q (addExactGaugeTerm A χ) x =
+      addExactGaugeTerm (pullbackOneForm q A) (χ ∘ q) x := by
+  change pullbackOneForm q
+    (fun y => A y + exactRealOneForm χ y) x = _
+  rw [pullbackOneForm_add, pullbackOneForm_exact q χ x hχ hq]
+  rfl
+
+/-- Pullback is functorial under composition:
+(r followed by q)*A = r*(q*A).
+The differentiability assumptions are local at the points
+where the Fréchet chain rule is applied. -/
+theorem pullbackOneForm_comp
+    {E F G : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G]
+    (q : F → G) (r : E → F) (A : RealOneForm G) (x : E)
+    (hq : DifferentiableAt ℝ q (r x))
+    (hr : DifferentiableAt ℝ r x) :
+    pullbackOneForm r (pullbackOneForm q A) x =
+      pullbackOneForm (q ∘ r) A x := by
+  ext v
+  simp only [pullbackOneForm, ContinuousLinearMap.comp_apply]
+  rw [fderiv_comp x hq hr]
+
+end CRPCRD.Omnidirectional

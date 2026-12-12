@@ -873,3 +873,7 @@ The same quadrilateral module also proves the second diagonal factorization. For
 
 
 The non-Abelian quadrilateral results now include pullback compatibility for both diagonal subdivisions, including the basepoint-conjugation correction in the j--l decomposition. Gauge conjugation of the quadrilateral holonomy is also shown to commute with pullback of the edge and gauge data. These are still identities for finite vertex maps and group-valued edge transports, not a construction of smooth principal bundles or differential-form curvature.
+
+### Continuous real one-form pullback
+
+`CRPCRD/GeneralOneFormPullback.lean` formalizes the Fréchet-calculus part of Proposition 11.2, equation (118). Real one-forms are represented by pointwise continuous linear functionals, and pullback is defined by composition with the Fréchet derivative. The module proves additivity, functoriality under composition, and the exact gauge-shift identity q*(A + dχ) = q*A + d(χ ∘ q), under the stated pointwise differentiability assumptions. This is a continuous-calculus result rather than a finite graph identity. It does not yet define the exterior derivative of a general one-form, curvature, loop or surface integration, principal bundles, or Stokes' theorem; equation (119) and the curvature equality in (118) remain unformalized.
