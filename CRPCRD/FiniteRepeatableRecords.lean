@@ -23,7 +23,7 @@ abbrev FinitePureState2 := ℂ × ℂ
 /-- Standard complex inner product on the two-component state space. -/
 def finitePureInner2
     (ψ φ : FinitePureState2) : ℂ :=
-  Complex.conj ψ.1 * φ.1 + Complex.conj ψ.2 * φ.2
+  star ψ.1 * φ.1 + star ψ.2 * φ.2
 
 /-- Product inner product on a system–apparatus pair. -/
 def finiteSystemApparatusInner2

@@ -22,7 +22,7 @@ namespace CRPCRD.Omnidirectional
 /-- The complex pure relation kernel with the Hermitian convention. -/
 def finiteComplexPureKernel {N : ℕ}
     (ψ : Fin N → ℂ) (i j : Fin N) : ℂ :=
-  Complex.conj (ψ i) * ψ j
+  star (ψ i) * ψ j
 
 
 /-- A common unit-modulus phase on the state leaves the Hermitian
@@ -33,16 +33,16 @@ theorem finiteComplexPureKernel_commonPhase_invariant
     finiteComplexPureKernel (fun k => θ * ψ k) i j =
       finiteComplexPureKernel ψ i j := by
   unfold finiteComplexPureKernel
-  have hunit : Complex.conj θ * θ = 1 := by
+  have hunit : star θ * θ = 1 := by
     rw [← Complex.normSq_eq_conj_mul_self, hθ]
     norm_num
   calc
-    Complex.conj (θ * ψ i) * (θ * ψ j) =
-        (Complex.conj θ * θ) *
-          (Complex.conj (ψ i) * ψ j) := by
-            simp only [Complex.conj_mul]
+    star (θ * ψ i) * (θ * ψ j) =
+        (star θ * θ) *
+          (star (ψ i) * ψ j) := by
+            simp only [star_mul]
             ring
-    _ = Complex.conj (ψ i) * ψ j := by rw [hunit]; ring
+    _ = star (ψ i) * ψ j := by rw [hunit]; ring
 
 /-- Without imposing unit modulus, a common phase multiplies the
 Hermitian pure kernel by its squared magnitude. -/
@@ -51,7 +51,7 @@ theorem finiteComplexPureKernel_commonScalar_scale
     finiteComplexPureKernel (fun k => θ * ψ k) i j =
       Complex.normSq θ * finiteComplexPureKernel ψ i j := by
   unfold finiteComplexPureKernel
-  simp only [Complex.conj_mul]
+  simp only [star_mul]
   rw [Complex.normSq_eq_conj_mul_self]
   ring
 
@@ -65,30 +65,30 @@ def finiteComplexPureKernelOperator {N : ℕ}
 theorem finiteComplexPureKernelOperator_factorization {N : ℕ}
     (ψ f : Fin N → ℂ) :
     finiteComplexPureKernelOperator ψ f =
-      (∑ j, ψ j * f j) • (fun i => Complex.conj (ψ i)) := by
+      (∑ j, ψ j * f j) • (fun i => star (ψ i)) := by
   funext i
   simp only [finiteComplexPureKernelOperator, Pi.smul_apply, smul_eq_mul,
     finiteComplexPureKernel]
   calc
-    (∑ j, (Complex.conj (ψ i) * ψ j) * f j) =
-        ∑ j, Complex.conj (ψ i) * (ψ j * f j) := by
+    (∑ j, (star (ψ i) * ψ j) * f j) =
+        ∑ j, star (ψ i) * (ψ j * f j) := by
           apply Finset.sum_congr rfl
           intro j hj
           ring
-    _ = Complex.conj (ψ i) * (∑ j, ψ j * f j) := by
+    _ = star (ψ i) * (∑ j, ψ j * f j) := by
           rw [Finset.mul_sum]
-    _ = (∑ j, ψ j * f j) * Complex.conj (ψ i) := by
+    _ = (∑ j, ψ j * f j) * star (ψ i) := by
           ring
 /-- The operator's output always belongs to the span of its defining
 conjugate feature vector. -/
 theorem finiteComplexPureKernelOperator_mem_span {N : ℕ}
     (ψ f : Fin N → ℂ) :
     finiteComplexPureKernelOperator ψ f ∈
-      Submodule.span ℂ ({fun i => Complex.conj (ψ i)} :
+      Submodule.span ℂ ({fun i => star (ψ i)} :
         Set (Fin N → ℂ)) := by
   rw [finiteComplexPureKernelOperator_factorization]
   exact Submodule.smul_mem
-    (Submodule.span ℂ ({fun i => Complex.conj (ψ i)} :
+    (Submodule.span ℂ ({fun i => star (ψ i)} :
       Set (Fin N → ℂ)))
     (∑ j, ψ j * f j)
     (Submodule.subset_span (by simp))
@@ -98,7 +98,7 @@ one dimension. -/
 theorem finiteComplexPureKernelOperator_range_eq_span_of_nonzero
     {N : ℕ} (ψ : Fin N → ℂ) (hψ : ψ ≠ 0) :
     Submodule.span ℂ (Set.range (finiteComplexPureKernelOperator ψ)) =
-      Submodule.span ℂ ({fun i => Complex.conj (ψ i)} :
+      Submodule.span ℂ ({fun i => star (ψ i)} :
         Set (Fin N → ℂ)) := by
   apply le_antisymm
   · apply Submodule.span_le.mpr
@@ -106,7 +106,7 @@ theorem finiteComplexPureKernelOperator_range_eq_span_of_nonzero
     exact finiteComplexPureKernelOperator_mem_span ψ f
   · apply Submodule.span_le.mpr
     intro y hy
-    have hyEq : y = (fun i => Complex.conj (ψ i)) := by
+    have hyEq : y = (fun i => star (ψ i)) := by
       simpa using hy
     rw [hyEq]
     have hex : ∃ i, ψ i ≠ 0 := by
@@ -122,7 +122,7 @@ theorem finiteComplexPureKernelOperator_range_eq_span_of_nonzero
       simp [f, hi]
     have hout :
         finiteComplexPureKernelOperator ψ f =
-          (fun j => Complex.conj (ψ j)) := by
+          (fun j => star (ψ j)) := by
       rw [finiteComplexPureKernelOperator_factorization, hpair]
       simp
     exact Submodule.subset_span ⟨f, hout⟩
@@ -145,7 +145,7 @@ theorem finiteComplexPureKernelOperator_comp_self {N : ℕ}
     rw [finiteComplexPureKernelOperator_factorization ψ f]
     simp only [Pi.smul_apply, smul_eq_mul]
     calc
-      (∑ j, ψ j * ((∑ k, ψ k * f k) * Complex.conj (ψ j))) =
+      (∑ j, ψ j * ((∑ k, ψ k * f k) * star (ψ j))) =
           ∑ j, Complex.normSq (ψ j) *
             (∑ k, ψ k * f k) := by
               apply Finset.sum_congr rfl
@@ -179,11 +179,11 @@ theorem finiteComplexPureKernelOperator_fixes_conjugate_state
     {N : ℕ} (ψ : Fin N → ℂ)
     (hnorm : ∑ i, Complex.normSq (ψ i) = 1) :
     finiteComplexPureKernelOperator ψ
-      (fun i => Complex.conj (ψ i)) =
-      (fun i => Complex.conj (ψ i)) := by
+      (fun i => star (ψ i)) =
+      (fun i => star (ψ i)) := by
   rw [finiteComplexPureKernelOperator_factorization]
   have hpair :
-      (∑ i, ψ i * Complex.conj (ψ i)) =
+      (∑ i, ψ i * star (ψ i)) =
         ∑ i, Complex.normSq (ψ i) := by
     apply Finset.sum_congr rfl
     intro i hi
@@ -215,7 +215,7 @@ theorem finiteComplexPureKernelOperator_eq_zero_iff_pairing_eq_zero
     apply (mul_eq_zero.mp hcoord).resolve_left
     intro hconj
     apply hi
-    have hback := congrArg Complex.conj hconj
+    have hback := congrArg star hconj
     simpa using hback
   · intro hpair
     rw [finiteComplexPureKernelOperator_factorization, hpair]
@@ -226,12 +226,12 @@ with eigenvalue equal to the total squared magnitude of ψ. -/
 theorem finiteComplexPureKernelOperator_conjugate_state_eigen
     {N : ℕ} (ψ : Fin N → ℂ) :
     finiteComplexPureKernelOperator ψ
-      (fun i => Complex.conj (ψ i)) =
+      (fun i => star (ψ i)) =
       (∑ i, Complex.normSq (ψ i)) •
-        (fun i => Complex.conj (ψ i)) := by
+        (fun i => star (ψ i)) := by
   rw [finiteComplexPureKernelOperator_factorization]
   have hpair :
-      (∑ i, ψ i * Complex.conj (ψ i)) =
+      (∑ i, ψ i * star (ψ i)) =
         ∑ i, Complex.normSq (ψ i) := by
     apply Finset.sum_congr rfl
     intro i hi
@@ -246,10 +246,10 @@ theorem finiteComplexPureKernelOperator_normalized_nonzero
     (hψ : ψ ≠ 0)
     (hnorm : ∑ i, Complex.normSq (ψ i) = 1) :
     finiteComplexPureKernelOperator ψ
-      (fun i => Complex.conj (ψ i)) =
-        (fun i => Complex.conj (ψ i)) ∧
+      (fun i => star (ψ i)) =
+        (fun i => star (ψ i)) ∧
       Submodule.span ℂ (Set.range (finiteComplexPureKernelOperator ψ)) =
-        Submodule.span ℂ ({fun i => Complex.conj (ψ i)} :
+        Submodule.span ℂ ({fun i => star (ψ i)} :
           Set (Fin N → ℂ)) :=
   ⟨finiteComplexPureKernelOperator_fixes_conjugate_state ψ hnorm,
     finiteComplexPureKernelOperator_range_eq_span_of_nonzero ψ hψ⟩
@@ -259,8 +259,8 @@ theorem finiteComplexPureKernelOperator_normalized_nonzero
 theorem finiteComplexPureKernel_hermitian {N : ℕ}
     (ψ : Fin N → ℂ) (i j : Fin N) :
     finiteComplexPureKernel ψ j i =
-      Complex.conj (finiteComplexPureKernel ψ i j) := by
-  simp [finiteComplexPureKernel, Complex.conj_mul]
+      star (finiteComplexPureKernel ψ i j) := by
+  simp [finiteComplexPureKernel, star_mul]
   ring
 
 /-- The pure-kernel quadratic form is exactly the squared magnitude
@@ -324,7 +324,7 @@ theorem finiteWeightedSampleComplexPureKernel_eq_pureKernel
         (fun i => (Real.sqrt (w.value i) : ℂ) * ψ i) := by
   funext i j
   simp [finiteWeightedSampleKernel, finiteComplexPureKernel,
-    Complex.conj_mul]
+    star_mul]
   ring
 
 /-- Weighted sampling preserves positivity of the finite complex

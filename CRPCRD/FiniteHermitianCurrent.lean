@@ -33,7 +33,7 @@ def finiteSchrodingerDerivative {n : ℕ}
 the finite Schrödinger vector field. -/
 def finiteQuantumDensityDerivative {n : ℕ}
     (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ) (i : Fin n) : ℝ :=
-  2 * (Complex.conj (ψ i) * finiteSchrodingerDerivative H ψ i).re
+  2 * (star (ψ i) * finiteSchrodingerDerivative H ψ i).re
 
 /-- Real edge current induced by a finite complex amplitude and
 Hermitian pair coupling. The sign is chosen so that density rate
@@ -41,7 +41,7 @@ equals minus the outgoing-current divergence. -/
 def finiteHermitianEdgeCurrent {n : ℕ}
     (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
     (i j : Fin n) : ℝ :=
-  -2 * (Complex.conj (ψ i) * (H i j * ψ j)).im
+  -2 * (star (ψ i) * (H i j * ψ j)).im
 
 /-- Imaginary part commutes with a finite sum of complex numbers. -/
 private theorem finiteComplex_im_sum {α : Type*}
@@ -67,36 +67,36 @@ theorem finiteQuantumContinuityEquation
     finiteQuantumDensityDerivative H ψ i +
       finiteHermitianCurrentDivergence H ψ i = 0 := by
   have hfactor :
-      Complex.conj (ψ i) * (∑ j, H i j * ψ j) =
-        ∑ j, Complex.conj (ψ i) * (H i j * ψ j) := by
+      star (ψ i) * (∑ j, H i j * ψ j) =
+        ∑ j, star (ψ i) * (H i j * ψ j) := by
     rw [Finset.mul_sum]
   have himsum :
-      (Complex.conj (ψ i) * (∑ j, H i j * ψ j)).im =
-        ∑ j, (Complex.conj (ψ i) * (H i j * ψ j)).im := by
+      (star (ψ i) * (∑ j, H i j * ψ j)).im =
+        ∑ j, (star (ψ i) * (H i j * ψ j)).im := by
     rw [hfactor]
     exact finiteComplex_im_sum Finset.univ
-      (fun j => Complex.conj (ψ i) * (H i j * ψ j))
+      (fun j => star (ψ i) * (H i j * ψ j))
   have hmul :
-      (Complex.conj (ψ i) *
+      (star (ψ i) *
         (-Complex.I * (∑ j, H i j * ψ j))).re =
-      (Complex.conj (ψ i) * (∑ j, H i j * ψ j)).im := by
+      (star (ψ i) * (∑ j, H i j * ψ j)).im := by
     calc
-      (Complex.conj (ψ i) *
+      (star (ψ i) *
           (-Complex.I * (∑ j, H i j * ψ j))).re =
           (-Complex.I *
-            (Complex.conj (ψ i) * (∑ j, H i j * ψ j))).re := by
+            (star (ψ i) * (∑ j, H i j * ψ j))).re := by
               congr 1
               ring
-      _ = (Complex.conj (ψ i) * (∑ j, H i j * ψ j)).im := by
+      _ = (star (ψ i) * (∑ j, H i j * ψ j)).im := by
         simp [Complex.mul_re]
   unfold finiteQuantumDensityDerivative finiteSchrodingerDerivative
     finiteHamiltonianAction finiteHermitianCurrentDivergence
     finiteHermitianEdgeCurrent
   have hscale :
       (∑ j, (-2 : ℝ) *
-        (Complex.conj (ψ i) * (H i j * ψ j)).im) =
+        (star (ψ i) * (H i j * ψ j)).im) =
       -2 * ∑ j,
-        (Complex.conj (ψ i) * (H i j * ψ j)).im := by
+        (star (ψ i) * (H i j * ψ j)).im := by
     rw [Finset.mul_sum]
   rw [hmul, himsum, hscale]
   ring
@@ -104,20 +104,20 @@ theorem finiteQuantumContinuityEquation
 /-- Hermitian pair couplings induce an antisymmetric edge current. -/
 theorem finiteHermitianEdgeCurrent_antisymmetric
     {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
-    (hH : ∀ i j, H j i = Complex.conj (H i j))
+    (hH : ∀ i j, H j i = star (H i j))
     (i j : Fin n) :
     finiteHermitianEdgeCurrent H ψ j i =
       -finiteHermitianEdgeCurrent H ψ i j := by
   have hterm :
-      Complex.conj (ψ j) * (H j i * ψ i) =
-        Complex.conj (Complex.conj (ψ i) * (H i j * ψ j)) := by
+      star (ψ j) * (H j i * ψ i) =
+        star (star (ψ i) * (H i j * ψ j)) := by
     simp [hH i j, mul_assoc, mul_comm, mul_left_comm]
-  simp [finiteHermitianEdgeCurrent, hterm, Complex.conj_im]
+  simp [finiteHermitianEdgeCurrent, hterm, star_im]
 
 /-- A Hermitian coupling has real diagonal entries. -/
 theorem finiteHermitianCoupling_diagonal_im_zero
     {n : ℕ} (H : Fin n → Fin n → ℂ)
-    (hH : ∀ i j, H j i = Complex.conj (H i j))
+    (hH : ∀ i j, H j i = star (H i j))
     (i : Fin n) :
     (H i i).im = 0 := by
   have him := congrArg Complex.im (hH i i)
@@ -128,7 +128,7 @@ theorem finiteHermitianCoupling_diagonal_im_zero
 /-- Hermitian edge currents vanish on self-edges. -/
 theorem finiteHermitianEdgeCurrent_self
     {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
-    (hH : ∀ i j, H j i = Complex.conj (H i j))
+    (hH : ∀ i j, H j i = star (H i j))
     (i : Fin n) :
     finiteHermitianEdgeCurrent H ψ i i = 0 := by
   have h := finiteHermitianEdgeCurrent_antisymmetric H ψ hH i i
@@ -137,7 +137,7 @@ theorem finiteHermitianEdgeCurrent_self
 /-- The two orientations of every Hermitian edge cancel exactly. -/
 theorem finiteHermitianEdgeCurrent_pair_cancel
     {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
-    (hH : ∀ i j, H j i = Complex.conj (H i j))
+    (hH : ∀ i j, H j i = star (H i j))
     (i j : Fin n) :
     finiteHermitianEdgeCurrent H ψ i j +
       finiteHermitianEdgeCurrent H ψ j i = 0 := by
@@ -147,7 +147,7 @@ theorem finiteHermitianEdgeCurrent_pair_cancel
 /-- The total divergence of the Hermitian-coupling current vanishes. -/
 theorem finiteHermitianCurrent_total_divergence_zero
     {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
-    (hH : ∀ i j, H j i = Complex.conj (H i j)) :
+    (hH : ∀ i j, H j i = star (H i j)) :
     ∑ i, finiteHermitianCurrentDivergence H ψ i = 0 := by
   exact finiteDivergence_total_zero
     (finiteHermitianEdgeCurrent H ψ)
@@ -157,7 +157,7 @@ theorem finiteHermitianCurrent_total_divergence_zero
 vertex set is zero. -/
 theorem finiteHermitianCurrent_net_flux_zero
     {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
-    (hH : ∀ i j, H j i = Complex.conj (H i j)) :
+    (hH : ∀ i j, H j i = star (H i j)) :
     ∑ i, ∑ j, finiteHermitianEdgeCurrent H ψ i j = 0 := by
   exact finiteHermitianCurrent_total_divergence_zero H ψ hH
 
@@ -169,7 +169,7 @@ of the local continuity equation; it is not a continuum norm-
 conservation theorem for a differential evolution equation. -/
 theorem finiteQuantumTotalDensityDerivative_zero
     {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
-    (hH : ∀ i j, H j i = Complex.conj (H i j)) :
+    (hH : ∀ i j, H j i = star (H i j)) :
     ∑ i, finiteQuantumDensityDerivative H ψ i = 0 := by
   have hlocal :
       ∑ i, (finiteQuantumDensityDerivative H ψ i +
@@ -188,7 +188,7 @@ the negative outward flux of the induced edge current. This is the
 finite-graph control-volume form of the local continuity equation. -/
 theorem finiteQuantumDensityRate_eq_neg_boundaryFlux
     {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
-    (hH : ∀ i j, H j i = Complex.conj (H i j))
+    (hH : ∀ i j, H j i = star (H i j))
     (S : Finset (Fin n)) :
     ∑ i ∈ S, finiteQuantumDensityDerivative H ψ i =
       -finiteCutFlux (finiteHermitianEdgeCurrent H ψ) S := by
@@ -218,7 +218,7 @@ theorem finiteQuantumDensityRate_eq_neg_boundaryFlux
 sign when the region and its complement are exchanged. -/
 theorem finiteHermitianCurrent_cutFlux_complement
     {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
-    (hH : ∀ i j, H j i = Complex.conj (H i j))
+    (hH : ∀ i j, H j i = star (H i j))
     (S : Finset (Fin n)) :
     finiteCutFlux (finiteHermitianEdgeCurrent H ψ) Sᶜ =
       -finiteCutFlux (finiteHermitianEdgeCurrent H ψ) S := by
@@ -232,7 +232,7 @@ the partition-level conservation consequence of the discrete
 continuity equation. -/
 theorem finiteQuantumDensityRate_region_complement
     {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
-    (hH : ∀ i j, H j i = Complex.conj (H i j))
+    (hH : ∀ i j, H j i = star (H i j))
     (S : Finset (Fin n)) :
     (∑ i ∈ S, finiteQuantumDensityDerivative H ψ i) +
       (∑ i ∈ Sᶜ, finiteQuantumDensityDerivative H ψ i) = 0 := by
