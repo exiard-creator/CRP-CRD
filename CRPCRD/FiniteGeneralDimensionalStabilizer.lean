@@ -53,16 +53,13 @@ theorem coordinate_stabilizer_fixed_vector_eq_zero
   funext k
   by_cases hk0 : k.val = 0
   · have hk : k = (⟨0, by omega⟩ : Fin n) := Fin.ext hk0
-    subst k
-    exact h01c.1
+    simpa [hk] using h01c.1
   · by_cases hk1 : k.val = 1
     · have hk : k = (⟨1, by omega⟩ : Fin n) := Fin.ext hk1
-      subst k
-      exact h01c.2
+      simpa [hk] using h01c.2
     · by_cases hk2 : k.val = 2
       · have hk : k = (⟨2, by omega⟩ : Fin n) := Fin.ext hk2
-        subst k
-        exact h23c.1
+        simpa [hk] using h23c.1
       · have hkge : 3 ≤ k.val := by omega
         have hkc := coordinatePlaneQuarterTurn_fixed_coordinates
           (⟨2, by omega⟩ : Fin n) k (by
@@ -170,23 +167,19 @@ theorem coordinatePlaneQuarterTurn_2k_preserves_area
   let i2 : Fin n := ⟨2, by omega⟩
   have h0i : i0 ≠ i2 := by
     intro h
-    have hv := congrArg Fin.val h
-    simp at hv
+    have hv : (0 : ℕ) = 2 := congrArg Fin.val h
     omega
   have h0k : i0 ≠ k := by
     intro h
-    have hv := congrArg Fin.val h
-    simp at hv
+    have hv : (0 : ℕ) = 2 := congrArg Fin.val h
     omega
   have h1i : i1 ≠ i2 := by
     intro h
-    have hv := congrArg Fin.val h
-    simp at hv
+    have hv : (0 : ℕ) = 2 := congrArg Fin.val h
     omega
   have h1k : i1 ≠ k := by
     intro h
-    have hv := congrArg Fin.val h
-    simp at hv
+    have hv : (0 : ℕ) = 2 := congrArg Fin.val h
     omega
   have hcoord0 :
       coordinatePlaneQuarterTurn i2 k u i0 = u i0 := by
@@ -201,6 +194,7 @@ theorem coordinatePlaneQuarterTurn_2k_preserves_area
       coordinatePlaneQuarterTurn i2 k v i1 = v i1 := by
     simp [coordinatePlaneQuarterTurn, i1, i2, h1i, h1k]
   simp [coordinateArea01, i0, i1, hcoord0, hcoord1, hvcoord0, hvcoord1]
+  ring
 
 /-- An alternating bilinear return map equivariant under the
 coordinate stabilizer rotations vanishes on the canonical oriented
@@ -231,7 +225,10 @@ theorem coordinate_stabilizer_equivariant_bilinear_return_vanishes
       (coordinateBasisN ⟨1, by omega⟩) = 0 := by
   let e0 : VecN n := coordinateBasisN ⟨0, by omega⟩
   let e1 : VecN n := coordinateBasisN ⟨1, by omega⟩
-  have h01ne : (⟨0, by omega⟩ : Fin n) ≠ ⟨1, by omega⟩ := by decide
+  have h01ne : (⟨0, by omega⟩ : Fin n) ≠ ⟨1, by omega⟩ := by
+    intro h
+    have hv : (0 : ℕ) = 1 := congrArg Fin.val h
+    omega
   have hR0 := coordinatePlaneQuarterTurn_basis_left
     (⟨0, by omega⟩ : Fin n) ⟨1, by omega⟩ h01ne
   have hR1 := coordinatePlaneQuarterTurn_basis_right

@@ -28,6 +28,7 @@ def PairBivectorN (n : ℕ) :
   add_mem' := by
     intro b c hb hc i j
     simp [hb i j, hc i j]
+    ring
   smul_mem' := by
     intro a b hb i j
     simp [hb i j]
@@ -197,7 +198,7 @@ theorem alternatingPairFactorN_existsUnique
   · intro u v
     exact alternatingPairFactorN_factors R hzero hskew u v
   · intro L hL
-    exact (alternatingPairFactorN_unique R L hL).symm
+    exact alternatingPairFactorN_unique R L hL
 
 end
 
