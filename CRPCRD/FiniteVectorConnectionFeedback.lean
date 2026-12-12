@@ -888,20 +888,21 @@ theorem finiteImplicitStiffness_forcing_radius
       (1 - finiteImplicitStiffnessFactor τ κ) =
         |λ| * C / κ := by
   have hden : 0 < 1 + τ * κ := by positivity
+  have hdenne : 1 + τ * κ ≠ 0 := ne_of_gt hden
   have hgap :
       1 - 1 / (1 + τ * κ) = τ * κ / (1 + τ * κ) := by
-    field_simp
+    field_simp [hdenne]
     <;> ring
+  have hfrac : 0 < 1 / (1 + τ * κ) := div_pos one_pos hden
   have habs :
       |τ * λ * (1 / (1 + τ * κ))| =
         τ * |λ| / (1 + τ * κ) := by
-    rw [abs_mul, abs_mul, abs_of_pos hτ, abs_of_pos hden]
-    simp [div_eq_mul_inv, abs_mul, abs_of_pos hτ, abs_of_pos hden]
+    rw [abs_mul, abs_mul, abs_of_pos hτ, abs_of_pos hfrac]
+    <;> ring
   unfold finiteImplicitStiffnessFactor
   rw [hgap, habs]
   have hτne : τ ≠ 0 := ne_of_gt hτ
   have hκne : κ ≠ 0 := ne_of_gt hκ
-  have hdenne : 1 + τ * κ ≠ 0 := ne_of_gt hden
   field_simp [hτne, hκne, hdenne]
   <;> ring
 
