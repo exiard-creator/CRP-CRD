@@ -131,4 +131,24 @@ theorem finiteHermitianCurrent_net_flux_zero
     ∑ i, ∑ j, finiteHermitianEdgeCurrent H ψ i j = 0 := by
   exact finiteHermitianCurrent_total_divergence_zero H ψ hH
 
+
+
+/-- Hermiticity makes the total instantaneous rate of the finite
+vertex density vanish. This is the global finite-graph consequence
+of the local continuity equation; it is not a continuum norm-
+conservation theorem for a differential evolution equation. -/
+theorem finiteQuantumTotalDensityDerivative_zero
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (hH : ∀ i j, H j i = Complex.conj (H i j)) :
+    ∑ i, finiteQuantumDensityDerivative H ψ i = 0 := by
+  have hlocal :
+      ∑ i, (finiteQuantumDensityDerivative H ψ i +
+        finiteHermitianCurrentDivergence H ψ i) = 0 := by
+    apply Finset.sum_eq_zero
+    intro i hi
+    exact finiteQuantumContinuityEquation H ψ i
+  rw [Finset.sum_add_distrib] at hlocal
+  rw [finiteHermitianCurrent_total_divergence_zero H ψ hH] at hlocal
+  simpa using hlocal
+
 end CRPCRD

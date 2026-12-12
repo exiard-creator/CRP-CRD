@@ -749,3 +749,14 @@ tetrahedral boundary is zero. This is the path-integral formulation
 of the finite simplicial boundary identity, not a proof of the
 continuum Stokes theorem relating smooth curvature and boundary
 line integrals.
+
+
+### Global conservation from the finite Hermitian current
+
+`CRPCRD/FiniteHermitianCurrent.lean` now derives vanishing of the
+total instantaneous vertex-density derivative from the local discrete
+continuity equation and Hermiticity of the coupling matrix. The proof
+sums the local balance law over all vertices; antisymmetry cancels the
+internal edge-current contributions. This is a finite-graph result,
+not a continuum norm-conservation theorem for a differential
+evolution equation. Lean build verification remains pending.
