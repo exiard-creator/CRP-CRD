@@ -45,6 +45,7 @@ import CRPCRD.FiniteDiagonalDephasing
 import CRPCRD.FiniteReferenceRoutedKernel
 import CRPCRD.FiniteComplexDirichlet
 import CRPCRD.Cocycle
+import CRPCRD.FiniteOverlapGluing
 import CRPCRD.FiniteDensityReadout
 import CRPCRD.FiniteDiagonalPOVM
 import CRPCRD.FiniteBranchWeight
