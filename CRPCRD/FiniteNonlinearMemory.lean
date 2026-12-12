@@ -191,4 +191,71 @@ theorem finiteNonlinearUnresolved_uniform_sensitivity
   exact hfinal
 
 
+/-- Finite-horizon sensitivity with a possibly nonzero initial
+unresolved discrepancy. The accumulated input error is represented
+by an exact finite geometric sum, so this estimate does not require
+the feedback factor to be strictly below one. -/
+theorem finiteNonlinearUnresolved_finite_horizon_sensitivity
+    (A B Lx Ly δ D₀ : ℝ) (N : ℕ → ℝ → ℝ → ℝ)
+    (x x' y y' : ℕ → ℝ)
+    (hinit : |y 0 - y' 0| ≤ D₀)
+    (hy : IsFiniteNonlinearUnresolvedTrajectory A B N x y)
+    (hy' : IsFiniteNonlinearUnresolvedTrajectory A B N x' y')
+    (hLx : 0 ≤ Lx) (hLy : 0 ≤ Ly)
+    (hδ : 0 ≤ δ) (hD₀ : 0 ≤ D₀)
+    (hinput : ∀ n, |x n - x' n| ≤ δ)
+    (hNL : ∀ n u u' v v',
+      |N n u v - N n u' v'| ≤
+        Lx * |u - u'| + Ly * |v - v'|) :
+    ∀ n,
+      |y n - y' n| ≤
+        (|A| + Ly) ^ n * D₀ +
+          (|B| + Lx) * δ *
+            (∑ k ∈ Finset.range n, (|A| + Ly) ^ k) := by
+  let r : ℝ := |A| + Ly
+  let c : ℝ := |B| + Lx
+  have hr0 : 0 ≤ r := by
+    dsimp [r]
+    positivity
+  have hc0 : 0 ≤ c := by
+    dsimp [c]
+    positivity
+  have hbound : ∀ n,
+      |y n - y' n| ≤
+        r ^ n * D₀ + c * δ * (∑ k ∈ Finset.range n, r ^ k) := by
+    intro n
+    induction n with
+    | zero =>
+        simpa using hinit
+    | succ n ih =>
+        have hstep :=
+          finiteNonlinearUnresolved_step_difference
+            A B Lx Ly N x x' y y' n hy hy' hNL
+        have hnext :
+            |y (n + 1) - y' (n + 1)| ≤
+              r * |y n - y' n| + c * δ := by
+          calc
+            |y (n + 1) - y' (n + 1)| ≤
+                r * |y n - y' n| + c * |x n - x' n| := by
+                  simpa [r, c] using hstep
+            _ ≤ r * |y n - y' n| + c * δ := by
+                  exact add_le_add_left
+                    (mul_le_mul_of_nonneg_left (hinput n) hc0) _
+        calc
+          |y (n + 1) - y' (n + 1)| ≤
+              r * (r ^ n * D₀ +
+                c * δ * (∑ k ∈ Finset.range n, r ^ k)) + c * δ := by
+                exact add_le_add
+                  (mul_le_mul_of_nonneg_left ih hr0) le_rfl
+          _ = r ^ (n + 1) * D₀ +
+                c * δ * (∑ k ∈ Finset.range (n + 1), r ^ k) := by
+                rw [Finset.sum_range_succ]
+                simp [pow_succ]
+                ring
+  intro n
+  have hfinal := hbound n
+  dsimp [r, c] at hfinal
+  exact hfinal
+
+
 end CRPCRD.Omnidirectional
