@@ -110,4 +110,113 @@ theorem finiteDoubleOddContrast_loop_reversal
   unfold finiteDoubleOddContrast
   ring
 
+
+/-- The odd component under reversal of the prepared-flow sign. -/
+def finiteFlowOddPart (F : ℝ → ℝ → ℝ) (k s : ℝ) : ℝ :=
+  (F k s - F (-k) s) / 2
+
+/-- The odd component under reversal of loop orientation. -/
+def finiteLoopOddPart (F : ℝ → ℝ → ℝ) (k s : ℝ) : ℝ :=
+  (F k s - F k (-s)) / 2
+
+/-- The pointwise component odd under both sign reversals. -/
+def finiteDoubleOddPart (F : ℝ → ℝ → ℝ) (k s : ℝ) : ℝ :=
+  (F k s - F (-k) s - F k (-s) + F (-k) (-s)) / 4
+
+/-- The four-cell contrast is evaluation of the double-odd
+component at the normalized experimental settings. -/
+theorem finiteDoubleOddContrast_eq_doubleOddPart
+    (F : ℝ → ℝ → ℝ) (k₀ : ℝ) :
+    finiteDoubleOddContrast F k₀ = finiteDoubleOddPart F k₀ 1 := by
+  rfl
+
+/-- Flow-odd projection is odd under prepared-flow reversal. -/
+theorem finiteFlowOddPart_neg_flow
+    (F : ℝ → ℝ → ℝ) (k s : ℝ) :
+    finiteFlowOddPart F (-k) s = -finiteFlowOddPart F k s := by
+  unfold finiteFlowOddPart
+  ring
+
+/-- Loop-odd projection is odd under orientation reversal. -/
+theorem finiteLoopOddPart_neg_loop
+    (F : ℝ → ℝ → ℝ) (k s : ℝ) :
+    finiteLoopOddPart F k (-s) = -finiteLoopOddPart F k s := by
+  unfold finiteLoopOddPart
+  ring
+
+/-- Applying the flow-odd projection twice is idempotent. -/
+theorem finiteFlowOddPart_idempotent
+    (F : ℝ → ℝ → ℝ) (k s : ℝ) :
+    finiteFlowOddPart (fun x y => finiteFlowOddPart F x y) k s =
+      finiteFlowOddPart F k s := by
+  unfold finiteFlowOddPart
+  ring
+
+/-- Applying the loop-odd projection twice is idempotent. -/
+theorem finiteLoopOddPart_idempotent
+    (F : ℝ → ℝ → ℝ) (k s : ℝ) :
+    finiteLoopOddPart (fun x y => finiteLoopOddPart F x y) k s =
+      finiteLoopOddPart F k s := by
+  unfold finiteLoopOddPart
+  ring
+
+/-- The flow-odd and loop-odd projections commute. -/
+theorem finiteOddProjections_commute
+    (F : ℝ → ℝ → ℝ) (k s : ℝ) :
+    finiteFlowOddPart
+      (fun x y => finiteLoopOddPart F x y) k s =
+    finiteLoopOddPart
+      (fun x y => finiteFlowOddPart F x y) k s := by
+  unfold finiteFlowOddPart finiteLoopOddPart
+  ring
+
+/-- The double-odd projection is itself idempotent. -/
+theorem finiteDoubleOddPart_idempotent
+    (F : ℝ → ℝ → ℝ) (k s : ℝ) :
+    finiteDoubleOddPart
+      (fun x y => finiteDoubleOddPart F x y) k s =
+      finiteDoubleOddPart F k s := by
+  unfold finiteDoubleOddPart
+  ring
+
+/-- The four-cell contrast is linear in the phase table. -/
+theorem finiteDoubleOddContrast_add
+    (F G : ℝ → ℝ → ℝ) (k₀ : ℝ) :
+    finiteDoubleOddContrast (fun k s => F k s + G k s) k₀ =
+      finiteDoubleOddContrast F k₀ +
+        finiteDoubleOddContrast G k₀ := by
+  unfold finiteDoubleOddContrast
+  ring
+
+/-- The four-cell contrast is homogeneous under real rescaling. -/
+theorem finiteDoubleOddContrast_smul
+    (c : ℝ) (F : ℝ → ℝ → ℝ) (k₀ : ℝ) :
+    finiteDoubleOddContrast (fun k s => c * F k s) k₀ =
+      c * finiteDoubleOddContrast F k₀ := by
+  unfold finiteDoubleOddContrast
+  ring
+
+/-- Adding any term even in the prepared-flow sign leaves the
+double-odd contrast unchanged. -/
+theorem finiteDoubleOddContrast_add_flow_even
+    (F G : ℝ → ℝ → ℝ) (k₀ : ℝ)
+    (heven : ∀ s, G k₀ s = G (-k₀) s) :
+    finiteDoubleOddContrast (fun k s => F k s + G k s) k₀ =
+      finiteDoubleOddContrast F k₀ := by
+  unfold finiteDoubleOddContrast
+  rw [heven 1, heven (-1)]
+  ring
+
+/-- Adding any term even under loop reversal leaves the
+double-odd contrast unchanged. -/
+theorem finiteDoubleOddContrast_add_loop_even
+    (F G : ℝ → ℝ → ℝ) (k₀ : ℝ)
+    (heven : ∀ k, G k 1 = G k (-1)) :
+    finiteDoubleOddContrast (fun k s => F k s + G k s) k₀ =
+      finiteDoubleOddContrast F k₀ := by
+  unfold finiteDoubleOddContrast
+  rw [heven k₀, heven (-k₀)]
+  ring
+
+
 end CRPCRD.Omnidirectional
