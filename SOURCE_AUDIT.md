@@ -1427,3 +1427,12 @@ nonexpansiveness of the resolvent step in the Hilbert norm, in addition
 to monotonicity of the K-energy. This is still a one-step algebraic
 result and does not establish the continuous semigroup estimate (114).
 Lean build verification is pending.
+
+
+The general symmetric implicit module additionally proves monotonicity
+of the resolvent relation and uniqueness for a fixed right-hand side:
+two candidate solutions of (x=y+τKy) must agree when (K) is
+self-adjoint positive semidefinite and (τ≥0). This is uniqueness
+conditional on candidate existence; surjectivity/existence of the
+resolvent for every right-hand side is not established. Lean build
+verification remains pending.
