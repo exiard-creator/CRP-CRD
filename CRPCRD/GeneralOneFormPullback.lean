@@ -268,4 +268,24 @@ theorem pullbackOneForm_zero_fun
   funext x
   exact pullbackOneForm_zero q x
 
+
+/-- Identity pullback as an equality of complete one-form fields. -/
+theorem pullbackOneForm_id_fun
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (A : RealOneForm E) :
+    pullbackOneForm (fun y : E => y) A = A := by
+  funext x
+  exact pullbackOneForm_id A x
+
+/-- Constant-map pullback as an equality of complete one-form fields. -/
+theorem pullbackOneForm_const_fun
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (c : F) (hq : ∀ y, q y = c)
+    (A : RealOneForm F) :
+    pullbackOneForm q A = fun _ => 0 := by
+  funext x
+  exact pullbackOneForm_const q c hq A x
+
 end CRPCRD.Omnidirectional

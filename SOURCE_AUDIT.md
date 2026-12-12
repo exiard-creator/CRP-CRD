@@ -2432,3 +2432,12 @@ as equalities of complete fields, in addition to the pointwise laws.
 This is an interface consolidation; no new regularity assumptions or
 continuum curvature/integration result is inferred from it. Build
 verification remains outstanding.
+
+
+### Degree-two field-level pullback API
+
+The specialized two-form pullback now exposes field-level composition,
+additivity, scalar homogeneity, zero preservation, and identity laws.
+These are wrappers around the arbitrary-degree pullback identities and
+introduce no additional geometric claims. Compilation remains to be
+checked with the pinned toolchain.

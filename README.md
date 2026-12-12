@@ -970,3 +970,12 @@ composition, exact-gauge, and affine formulas, this gives a consistent
 field-level algebraic interface for subsequent differential-form work.
 These identities concern pullback itself and do not claim the missing
 nonlinear exterior-derivative or holonomy theorems.
+
+
+### Specialized degree-two field interface
+
+The degree-two curvature pullback alias now mirrors the arbitrary-degree
+interface at field level: composition, additivity, scalar homogeneity,
+zero preservation, and identity-map invariance are exposed directly
+for `RealTwoForm`. This keeps the curvature-facing API usable
+without repeatedly unfolding the arbitrary-degree specialization.

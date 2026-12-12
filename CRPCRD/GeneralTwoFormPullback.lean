@@ -295,4 +295,60 @@ theorem pullbackTwoForm_zero
   exact pullbackDifferentialForm_zero q x
 
 
+/-- The degree-two pullback composition law as an equality of
+complete two-form fields. -/
+theorem pullbackTwoForm_comp_fun
+    {E F G : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G]
+    (q : F → G) (r : E → F) (Ω : RealTwoForm G)
+    (hq : Differentiable ℝ q) (hr : Differentiable ℝ r) :
+    pullbackTwoForm r (pullbackTwoForm q Ω) =
+      pullbackTwoForm (q ∘ r) Ω := by
+  funext x
+  exact pullbackTwoForm_comp q r Ω x (hq (r x)) (hr x)
+
+/-- Additivity of the degree-two pullback as an equality of fields. -/
+theorem pullbackTwoForm_add_fun
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (Ω Ψ : RealTwoForm F) :
+    pullbackTwoForm q (Ω + Ψ) =
+      fun x => pullbackTwoForm q Ω x + pullbackTwoForm q Ψ x := by
+  funext x
+  exact pullbackTwoForm_add q Ω Ψ x
+
+/-- Scalar homogeneity of the degree-two pullback as an equality
+of complete fields. -/
+theorem pullbackTwoForm_smul_fun
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (r : ℝ) (Ω : RealTwoForm F) :
+    pullbackTwoForm q (r • Ω) =
+      fun x => r • pullbackTwoForm q Ω x := by
+  funext x
+  exact pullbackTwoForm_smul q r Ω x
+
+/-- Zero preservation of degree-two pullback as an equality of fields. -/
+theorem pullbackTwoForm_zero_fun
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) :
+    pullbackTwoForm q (0 : RealTwoForm F) = fun _ => 0 := by
+  funext x
+  exact pullbackTwoForm_zero q x
+
+/-- Identity pullback of a two-form as an equality of fields. -/
+theorem pullbackTwoForm_id_fun
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (Ω : RealTwoForm E) :
+    pullbackTwoForm (fun y : E => y) Ω = Ω := by
+  funext x
+  exact pullbackDifferentialForm_id Ω x
+
+
 end CRPCRD.Omnidirectional
