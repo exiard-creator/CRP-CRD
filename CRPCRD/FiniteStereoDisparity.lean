@@ -65,8 +65,15 @@ theorem stereoDepth_reconstruction
     (f B X Z : ℝ)
     (hZ : Z ≠ 0) (hdisparity : stereoDisparity f B X Z ≠ 0) :
     Z = f * B / stereoDisparity f B X Z := by
-  rw [stereoDisparity_eq_fB_div_Z f B X Z hZ]
-  field_simp
+  have hformula :=
+    stereoDisparity_eq_fB_div_Z f B X Z hZ
+  have hfb : f * B ≠ 0 := by
+    intro hzero
+    apply hdisparity
+    rw [hformula, hzero]
+    simp
+  rw [hformula]
+  field_simp [hZ, hfb]
   <;> ring
 
 /-- The magnitude of disparity is unchanged by viewpoint exchange. -/
