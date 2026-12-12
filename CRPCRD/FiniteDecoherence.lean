@@ -52,12 +52,12 @@ theorem finiteReducedOffDiagonal_factor
 of the apparatus overlap. -/
 theorem finiteReducedOffDiagonal_abs
     (c0 c1 : ℂ) (e0 e1 : FiniteApparatusState2) :
-    Complex.abs (finiteReducedOffDiagonal c0 c1 e0 e1) =
-      Complex.abs c0 * Complex.abs c1 *
-        Complex.abs (finiteApparatusOverlap e0 e1) := by
+    ‖ (finiteReducedOffDiagonal c0 c1 e0 e1) =
+      ‖c0 * ‖c1 *
+        ‖ (finiteApparatusOverlap e0 e1) := by
   simp [finiteReducedOffDiagonal, finiteBranchCoherence,
     finiteApparatusOverlap, finiteApparatusInner,
-    Complex.abs_mul]
+    ‖_mul]
 
 /-- If the apparatus records are orthogonal, the reduced local
 off-diagonal coherence vanishes exactly. -/
@@ -72,12 +72,12 @@ is bounded by the original branch coherence times ε. -/
 theorem finiteReducedOffDiagonal_abs_le
     (c0 c1 : ℂ) (e0 e1 : FiniteApparatusState2)
     (ε : ℝ) (hε : 0 ≤ ε)
-    (hoverlap : Complex.abs (finiteApparatusOverlap e0 e1) ≤ ε) :
-    Complex.abs (finiteReducedOffDiagonal c0 c1 e0 e1) ≤
-      Complex.abs c0 * Complex.abs c1 * ε := by
+    (hoverlap : ‖ (finiteApparatusOverlap e0 e1) ≤ ε) :
+    ‖ (finiteReducedOffDiagonal c0 c1 e0 e1) ≤
+      ‖c0 * ‖c1 * ε := by
   rw [finiteReducedOffDiagonal_abs]
   exact mul_le_mul_of_nonneg_left hoverlap
-    (mul_nonneg (abs_nonneg c0) (abs_nonneg c1))
+    (mul_nonneg (norm_nonneg c0) (norm_nonneg c1))
 
 /-- Squared norm of a two-component apparatus state. -/
 def finiteApparatusNormSq (e : FiniteApparatusState2) : ℝ :=
