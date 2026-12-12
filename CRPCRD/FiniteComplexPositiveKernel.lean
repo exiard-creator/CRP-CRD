@@ -144,6 +144,7 @@ theorem finiteWeightedSampleKernel_diagonal_re {N : ℕ}
       Real.sqrt (w.value i) * Real.sqrt (w.value i) =
         w.value i := by
     simpa [pow_two] using Real.sq_sqrt (w.nonneg i)
+  rw [finiteWeightedSampleKernel, hK]
   change
     (Complex.ofReal (Real.sqrt (w.value i)) *
       Complex.ofReal ((K.kernel i i).re) *
