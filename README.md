@@ -532,7 +532,9 @@ of their sample weights. It also proves invariance under arbitrary finite unitar
 feature basis, characterized by row orthonormality of the change-of-basis
 matrix. Independent unit-modulus phases on individual feature coordinates
 are the diagonal special case; the earlier common-phase result is a
-further special case. These are finite-dimensional algebraic results and do not
+further special case. The transformed kernel is also packaged with
+a direct Hermitian positive-semidefinite proof. These are
+finite-dimensional algebraic results and do not
 establish the continuous-kernel or measure-convergence claims in
 Proposition 4.3. Lean build verification is pending.
 
