@@ -16,19 +16,19 @@ theorem exists_unit_orthogonal_vector
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
     [FiniteDimensional ℂ E]
     (e : E) (he : ‖e‖ = 1)
-    (hdim : 2 ≤ finrank ℂ E) :
+    (hdim : 2 ≤ Module.finrank ℂ E) :
     ∃ f : E, ‖f‖ = 1 ∧ inner e f = 0 := by
   have he0 : e ≠ 0 := by
     intro h
     simp [h] at he
-  let n : ℕ := finrank ℂ E - 1
-  have hdim' : finrank ℂ E = n + 1 := by
+  let n : ℕ := Module.finrank ℂ E - 1
+  have hdim' : Module.finrank ℂ E = n + 1 := by
     dsimp [n]
     omega
   have hn : 0 < n := by
     dsimp [n]
     omega
-  letI : Fact (finrank ℂ E = n + 1) := ⟨hdim'⟩
+  letI : Fact (Module.finrank ℂ E = n + 1) := ⟨hdim'⟩
   have horthDim :
       finrank ℂ (ℂ ∙ e)ᗮ = n :=
     Submodule.finrank_orthogonal_span_singleton (n := n) he0

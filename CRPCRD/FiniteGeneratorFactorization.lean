@@ -21,7 +21,7 @@ abbrev RealOperator (n : ℕ) := Matrix (Fin n) (Fin n) ℝ
 
 /--
 If J is orthogonal and J² = -I, then its transpose is -J.
-The hypothesis Matrix.transpose JJ = I is the coordinate orthogonality condition.
+The hypothesis Matrix.transpose J multiplied by J equals the identity is the coordinate orthogonality condition.
 -/
 theorem transpose_eq_neg_of_orthogonal_and_square
     (J : RealOperator n)
@@ -88,7 +88,7 @@ theorem finiteSpatialGenerator_unique
       _ = (J * (-J)) * Ω := by rw [mul_assoc]
       _ = -(J * J) * Ω := by simp
       _ = -((-1) * Ω) := by rw [hsquare]
-      _ = Ω := by simp
+      _ = Ω := by ring
   exact h.symm
 
 end CRPCRD
