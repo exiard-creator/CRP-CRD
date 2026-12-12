@@ -571,6 +571,10 @@ The three-dimensional classification now also characterizes the
 nonzero case: an equivariant bivector-to-vector map is nonzero exactly
 when its scalar Hodge coefficient is nonzero. This completes the
 nondegeneracy clause of the finite-coordinate SO(3) classification.
+The Hodge scalar is now also proved unique, and injectivity of the
+intertwiner is shown equivalent to a nonzero Hodge scalar. The
+classification is therefore unique at the level of the finite
+coordinate model.
 
 
 ### Finite-dimensional branch-weight theorem (Theorem 8.14)
