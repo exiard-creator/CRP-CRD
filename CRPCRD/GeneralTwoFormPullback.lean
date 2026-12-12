@@ -80,6 +80,33 @@ theorem pullbackDifferentialForm_add
   simp [pullbackDifferentialForm,
     ContinuousAlternatingMap.compContinuousLinearMap_apply]
 
+
+/-- Pullback of an arbitrary-degree form commutes with real scalar
+multiplication in the form argument. -/
+theorem pullbackDifferentialForm_smul
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) {k : ℕ} (r : ℝ)
+    (ω : RealDifferentialForm F k) (x : E) :
+    pullbackDifferentialForm q (r • ω) x =
+      r • pullbackDifferentialForm q ω x := by
+  ext v
+  simp [pullbackDifferentialForm,
+    ContinuousAlternatingMap.compContinuousLinearMap_apply]
+
+/-- The pullback of the zero differential form is zero. -/
+theorem pullbackDifferentialForm_zero
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) {k : ℕ} (x : E) :
+    pullbackDifferentialForm q (0 : RealDifferentialForm F k) x = 0 := by
+  ext v
+  simp [pullbackDifferentialForm,
+    ContinuousAlternatingMap.compContinuousLinearMap_apply]
+
+
 /-- A continuous real two-form on a real normed vector space. -/
 abbrev RealTwoForm (E : Type*)
     [NormedAddCommGroup E] [NormedSpace ℝ E] :=

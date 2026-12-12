@@ -113,4 +113,27 @@ theorem pullbackOneForm_comp
   simp only [pullbackOneForm, ContinuousLinearMap.comp_apply]
   rw [fderiv_comp x hq hr]
 
+
+/-- Pullback of a one-form commutes with real scalar multiplication
+in the one-form argument. -/
+theorem pullbackOneForm_smul
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (r : ℝ) (A : RealOneForm F) (x : E) :
+    pullbackOneForm q (fun y => r • A y) x =
+      r • pullbackOneForm q A x := by
+  ext v
+  simp [pullbackOneForm, ContinuousLinearMap.comp_apply]
+
+/-- The pullback of the zero one-form is zero. -/
+theorem pullbackOneForm_zero
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (x : E) :
+    pullbackOneForm q (fun _ : F => (0 : F →L[ℝ] ℝ)) x = 0 := by
+  ext v
+  simp [pullbackOneForm]
+
 end CRPCRD.Omnidirectional
