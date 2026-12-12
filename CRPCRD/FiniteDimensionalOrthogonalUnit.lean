@@ -33,7 +33,9 @@ theorem exists_unit_orthogonal_vector
       Module.finrank ℂ (ℂ ∙ e)ᗮ = n :=
     Submodule.finrank_orthogonal_span_singleton (n := n) he0
   letI : Nontrivial ((ℂ ∙ e)ᗮ) :=
-    (inferInstance : Nontrivial ((ℂ ∙ e)ᗮ))
+    Module.nontrivial_of_finrank_pos (by
+      rw [horthDim]
+      exact hn)
   obtain ⟨g, hg⟩ := exists_ne (0 : (ℂ ∙ e)ᗮ)
   have hg0 : (g : E) ≠ 0 := by
     intro h
