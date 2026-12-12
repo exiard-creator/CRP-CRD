@@ -437,3 +437,7 @@ The finite-dimensional result is now packaged as `symmetricImplicitConnectionRes
 ### Sharp inverse-resolvent stability under coercivity
 
 The finite-dimensional inverse resolvent now also has the sharper estimate `‖Rτ⁻¹x₁ − Rτ⁻¹x₂‖ ≤ ‖x₁−x₂‖/(1+τκ₀)` whenever `⟨Kz,z⟩ ≥ κ₀‖z‖²` with `κ₀>0`. The proof obtains positive semidefiniteness from the coercivity premise, applies the two-solution resolvent estimate to the difference, and divides by the strictly positive spectral-gap factor. This makes the finite-step contraction rate explicit at the solution-operator level.
+
+### Constant-forcing convergence to an equilibrium
+
+The general symmetric implicit module now handles a constant-forcing trajectory after subtracting an equilibrium `q`. For the recurrence `uₙ = uₙ₊₁ + τK(uₙ₊₁−q)`, it proves `(1+τκ₀)ⁿ‖uₙ−q‖ ≤ ‖u₀−q‖`. This is the coercive, constant-readout forced implicit-Euler case: the equilibrium offset decays geometrically without diagonalizing `K` or assuming a row-sum contraction bound. The result assumes an equilibrium is supplied and does not cover time-varying forcing or the continuous-time trace-class equation.
