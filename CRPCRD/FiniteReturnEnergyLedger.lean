@@ -117,7 +117,10 @@ theorem finiteResolvedReturnWork_nonpos
   have hnorm : 0 ≤ finiteLedgerNormSq y₁ := by
     unfold finiteLedgerNormSq
     exact Finset.sum_nonneg (fun i hi => sq_nonneg (y₁ i))
-  positivity
+  exact neg_nonpos.mpr
+    (add_nonneg
+      (mul_nonneg (by norm_num : (0 : ℝ) ≤ (1 / 2 : ℝ)) hnorm)
+      (mul_nonneg hν hDᵧ))
 
 /-- In the inviscid finite ledger, return work is exactly minus the
 unresolved energy acquired from a zero initial unresolved state. -/

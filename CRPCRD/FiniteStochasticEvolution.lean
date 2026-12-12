@@ -56,7 +56,8 @@ theorem finiteStochasticKernelComp_assoc
     {n : ℕ} (K L M : FiniteStochasticKernel n) :
     finiteStochasticKernelComp (finiteStochasticKernelComp K L) M =
       finiteStochasticKernelComp K (finiteStochasticKernelComp L M) := by
-  ext i j
+  apply FiniteStochasticKernel.ext
+  funext i j
   simp only [finiteStochasticKernelComp]
   calc
     (∑ k, (∑ l, K.weight i l * L.weight l k) * M.weight k j) =
@@ -111,7 +112,8 @@ theorem finiteStochasticEvolution_comp
     (ρ : FiniteProbabilityState n) :
     finiteStochasticEvolution (finiteStochasticKernelComp K L) ρ =
       finiteStochasticEvolution K (finiteStochasticEvolution L ρ) := by
-  ext i
+  apply FiniteProbabilityState.ext
+  funext i
   change
     (∑ j, (∑ k, K.weight i k * L.weight k j) * ρ.population j) =
       ∑ k, K.weight i k *
