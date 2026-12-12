@@ -296,7 +296,11 @@ theorem pureKernelOperator_residual_orthogonal_of_unit
     (∑ i, ψ i * (f i - pureKernelOperator ψ f i)) = 0 := by
   calc
     (∑ i, ψ i * (f i - pureKernelOperator ψ f i)) =
-        (∑ i, ψ i * f i) -
+        ∑ i, (ψ i * f i - ψ i * pureKernelOperator ψ f i) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          ring
+    _ = (∑ i, ψ i * f i) -
           ∑ i, ψ i * pureKernelOperator ψ f i := by
             rw [Finset.sum_sub_distrib]
     _ = (∑ i, ψ i * f i) -
