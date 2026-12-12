@@ -195,7 +195,7 @@ theorem pathTransport_relative_loop
           (pathTransport g start second).1 := by
   rw [pathTransport_append]
   dsimp
-  rw [hend]
+  rw [← hend]
   rw [pathTransport_reverse g hinv start first]
   rfl
 

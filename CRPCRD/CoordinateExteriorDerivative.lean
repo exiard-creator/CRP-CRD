@@ -144,7 +144,7 @@ theorem coordinateExteriorDerivative_pullback_affine
     coordinateExteriorDerivative (pullbackOneForm q A) x u v =
       coordinateExteriorDerivative A (q x) (L u) (L v) := by
   let C : (F →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) :=
-    ContinuousLinearMap.compL ℝ E F ℝ L
+    ContinuousLinearMap.precompL ℝ E F ℝ L
   have hqEq : q = fun y => L y + b := funext hq
   have hqdiff : DifferentiableAt ℝ q x := by
     rw [hqEq]

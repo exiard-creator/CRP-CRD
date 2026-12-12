@@ -139,8 +139,7 @@ theorem finiteAffineHolonomy_increment
     discretePathIntegral_add
       A₀ (fun i j => 0 * velocity i j) start vertices,
     discretePathIntegral_smul τ velocity start vertices]
-  simp
-  ring
+  simp <;> ring
 
 /-- In the affine finite model, the closed-loop phase increment is
 independent of the damping coefficient when the initial discrete

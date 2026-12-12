@@ -143,8 +143,8 @@ theorem squaredRadiusBranchProfile_natCast
       have hzero := hadd 0 0 (le_refl 0) (le_refl 0)
       simp only [zero_add] at hzero
       have hp : squaredRadiusBranchProfile f 0 = 0 := by
-        nlinarith [hzero]
-      exact hp
+        linear_combination hzero
+      exact (not_lt_of_ge (le_of_eq hp)) a✝
   | succ n ih =>
       have hn : 0 ≤ (n : ℝ) := Nat.cast_nonneg n
       have h := hadd (n : ℝ) 1 hn (by norm_num)
