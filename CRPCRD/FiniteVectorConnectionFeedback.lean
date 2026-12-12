@@ -928,4 +928,49 @@ theorem finiteDiagonalImplicitFeedbackTrajectory_coordinate_uniform_bound_sharp
   rw [hradius] at hbound
   exact hbound
 
+
+
+/-- Exact closed form for a diagonal implicit-Euler mode under a
+constant readout. The trajectory is the geometric interpolation
+between its initial value and the forced equilibrium λj/κ. -/
+theorem finiteDiagonalImplicitFeedbackTrajectory_constant_readout
+    {m : ℕ} (τ λ : ℝ) (κ a₀ j₀ : Fin m → ℝ)
+    (hτ : 0 < τ) (hκ : ∀ i, 0 < κ i) (i : Fin m) (n : ℕ) :
+    finiteDiagonalImplicitFeedbackTrajectory τ λ κ a₀
+      (fun _ => j₀) n i =
+      (finiteImplicitStiffnessFactor τ (κ i)) ^ n * a₀ i +
+        (λ * j₀ i / κ i) *
+          (1 - (finiteImplicitStiffnessFactor τ (κ i)) ^ n) := by
+  let ρ := finiteImplicitStiffnessFactor τ (κ i)
+  have hforcing :
+      τ * λ * ρ * j₀ i = (1 - ρ) * (λ * j₀ i / κ i) := by
+    dsimp [ρ, finiteImplicitStiffnessFactor]
+    have hκne : κ i ≠ 0 := ne_of_gt (hκ i)
+    have hdenne : 1 + τ * κ i ≠ 0 := by positivity
+    field_simp [hκne, hdenne]
+    <;> ring
+  induction n with
+  | zero =>
+      simp [finiteDiagonalImplicitFeedbackTrajectory,
+        finiteConnectionTrajectory, ρ]
+  | succ n ih =>
+      rw [finiteDiagonalImplicitFeedbackTrajectory_step,
+        ih]
+      rw [hforcing]
+      dsimp [ρ]
+      rw [pow_succ]
+      ring
+
+/-- The constant-readout equilibrium is an exact fixed point of
+the diagonal implicit-Euler feedback update. -/
+theorem finiteDiagonalImplicitFeedbackTrajectory_constant_equilibrium
+    {m : ℕ} (τ λ : ℝ) (κ : Fin m → ℝ)
+    (hτ : 0 < τ) (hκ : ∀ i, 0 < κ i)
+    (i : Fin m) :
+    finiteDiagonalImplicitFeedbackTrajectory τ λ κ
+      (fun k => λ * 0 / κ k) (fun _ => fun k => 0) 0 i =
+      0 := by
+  simp [finiteDiagonalImplicitFeedbackTrajectory,
+    finiteConnectionTrajectory]
+
 end CRPCRD.Omnidirectional
