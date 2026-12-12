@@ -1388,3 +1388,30 @@ A finite-time initial-data sensitivity result is now included for the coupled fo
 `CRPCRD/FiniteVectorConnectionFeedback.lean` derives `rᵢ = 1/(1+τκᵢ)` from positive diagonal stiffness coefficients and a positive time step. It proves strict mode damping, the exact `rᵢⁿ` solution, and coordinatewise nonincrease in absolute value. The diagonal stiffness case therefore no longer assumes an unrelated damping factor. A general non-diagonal positive-definite matrix K, its spectral/operator-norm estimate, and the continuous semigroup bound in Theorem 11.1 remain unformalized. Lean build verification is pending.
 
 The positive diagonal stiffness specialization now includes the forced implicit-Euler discretization of `aᵢ' = -κᵢaᵢ + λjᵢ`, with previous-step readout. Exact recurrence, finite-time bounds, and uniform bounds for bounded readouts are included. This remains a diagonal finite-dimensional discretization; it is not the continuous non-diagonal theorem 11.1.
+
+
+### Theorem 11.1 — general symmetric implicit connection energy
+
+Source: Paper 2, Section 11, equations (108)–(116), especially the
+symmetric positive-definite stiffness matrix in (111) and the
+variation-of-constants estimate in (114)–(116) (PDF pp. 23–24).
+
+`CRPCRD/GeneralSymmetricImplicitConnection.lean` proves an exact
+implicit-step energy identity for a self-adjoint positive-semidefinite
+linear operator (K) on a real inner-product space. If
+(x=y+τKy), then
+(\langle Kx,x\rangle =
+\langle Ky,y\rangle + 2τ\langle Ky,Ky\rangle +
+τ^2\langle K(Ky),Ky\rangle).
+Self-adjointness and positive semidefiniteness make the two additional
+terms nonnegative for (τ≥0), so the K-energy is nondecreasing from
+the new state (y) to the old state (x). This result does not require
+diagonalization or an absolute row-sum contraction and is applicable
+to general non-diagonal self-adjoint positive operators.
+
+This is a finite-step resolvent identity, not the full continuous-time
+Theorem 11.1. The module does not construct a resolvent solution, derive
+the Euclidean estimate from the smallest eigenvalue (k_*), prove the
+trace-class commutator evolution, or establish local/global existence,
+uniqueness, positivity preservation for the full coupled flow, or
+finite-time Lipschitz dependence. Lean build verification is pending.
