@@ -692,4 +692,116 @@ theorem finiteCoupledConnectionForcedTrajectory_initial_difference_bound
   intro n i
   exact hbound n i
 
+
+/-!
+## Positive diagonal stiffness and implicit-Euler damping
+
+For a diagonal positive stiffness operator K, the implicit Euler
+resolvent has mode factor (1 + τ κᵢ)⁻¹. These results derive strict
+damping from τ>0 and κᵢ>0, rather than assuming an unrelated
+contraction factor. This is the diagonal finite-mode case only; it
+does not diagonalize a general positive-definite matrix.
+-/
+
+/-- Implicit-Euler damping factor for a positive diagonal stiffness
+coefficient. -/
+def finiteImplicitStiffnessFactor (τ κ : ℝ) : ℝ :=
+  1 / (1 + τ * κ)
+
+/-- Positive time step and positive stiffness give a positive
+implicit-Euler factor. -/
+theorem finiteImplicitStiffnessFactor_pos
+    (τ κ : ℝ) (hτ : 0 < τ) (hκ : 0 < κ) :
+    0 < finiteImplicitStiffnessFactor τ κ := by
+  unfold finiteImplicitStiffnessFactor
+  apply div_pos one_pos
+  positivity
+
+/-- Positive time step and positive stiffness make the
+implicit-Euler factor strictly smaller than one. -/
+theorem finiteImplicitStiffnessFactor_lt_one
+    (τ κ : ℝ) (hτ : 0 < τ) (hκ : 0 < κ) :
+    finiteImplicitStiffnessFactor τ κ < 1 := by
+  unfold finiteImplicitStiffnessFactor
+  have hden : 0 < 1 + τ * κ := by positivity
+  have hlt : 1 < 1 + τ * κ := by nlinarith
+  rw [div_lt_iff₀ hden]
+  norm_num
+  exact hlt
+
+/-- Every power of the positive diagonal implicit-Euler factor
+lies in [0,1]. -/
+theorem finiteImplicitStiffnessFactor_pow_le_one
+    (τ κ : ℝ) (hτ : 0 < τ) (hκ : 0 < κ) (n : ℕ) :
+    0 ≤ (finiteImplicitStiffnessFactor τ κ) ^ n ∧
+      (finiteImplicitStiffnessFactor τ κ) ^ n ≤ 1 := by
+  have hpos := finiteImplicitStiffnessFactor_pos τ κ hτ hκ
+  have hle := finiteImplicitStiffnessFactor_lt_one τ κ hτ hκ
+  constructor
+  · exact pow_nonneg hpos.le n
+  · induction n with
+    | zero => norm_num
+    | succ n ih =>
+        rw [pow_succ]
+        calc
+          (finiteImplicitStiffnessFactor τ κ) ^ n *
+              finiteImplicitStiffnessFactor τ κ ≤ 1 * 1 :=
+            mul_le_mul ih hle.le hpos.le (by norm_num)
+          _ = 1 := by norm_num
+
+/-- One diagonal stiffness mode under implicit Euler. -/
+def finiteImplicitStiffnessMode
+    (τ κ a₀ : ℝ) : ℕ → ℝ
+  | 0 => a₀
+  | n + 1 =>
+      finiteImplicitStiffnessFactor τ κ *
+        finiteImplicitStiffnessMode τ κ a₀ n
+
+/-- Exact closed form for a diagonal implicit-Euler mode. -/
+theorem finiteImplicitStiffnessMode_eq
+    (τ κ a₀ : ℝ) (n : ℕ) :
+    finiteImplicitStiffnessMode τ κ a₀ n =
+      (finiteImplicitStiffnessFactor τ κ) ^ n * a₀ := by
+  induction n with
+  | zero => simp [finiteImplicitStiffnessMode]
+  | succ n ih =>
+      simp [finiteImplicitStiffnessMode, ih, pow_succ, mul_assoc]
+
+/-- A positive diagonal stiffness mode never grows in absolute
+value under implicit Euler. -/
+theorem finiteImplicitStiffnessMode_abs_le_initial
+    (τ κ a₀ : ℝ) (hτ : 0 < τ) (hκ : 0 < κ) (n : ℕ) :
+    |finiteImplicitStiffnessMode τ κ a₀ n| ≤ |a₀| := by
+  rw [finiteImplicitStiffnessMode_eq]
+  calc
+    |(finiteImplicitStiffnessFactor τ κ) ^ n * a₀| =
+        |(finiteImplicitStiffnessFactor τ κ) ^ n| * |a₀| := abs_mul _ _
+    _ = (finiteImplicitStiffnessFactor τ κ) ^ n * |a₀| := by
+      rw [abs_of_nonneg
+        (finiteImplicitStiffnessFactor_pow_le_one τ κ hτ hκ n).1]
+    _ ≤ 1 * |a₀| :=
+      mul_le_mul_of_nonneg_right
+        (finiteImplicitStiffnessFactor_pow_le_one τ κ hτ hκ n).2
+        (abs_nonneg a₀)
+    _ = |a₀| := by ring
+
+/-- Finite diagonal positive stiffness vector, evolved modewise by
+implicit Euler. -/
+def finiteDiagonalImplicitStiffnessTrajectory
+    {m : ℕ} (τ : ℝ) (κ a₀ : Fin m → ℝ) :
+    ℕ → Fin m → ℝ :=
+  fun n i => finiteImplicitStiffnessMode τ (κ i) (a₀ i) n
+
+/-- Every mode of a positive diagonal stiffness vector is
+nonincreasing in absolute value under implicit Euler. -/
+theorem finiteDiagonalImplicitStiffnessTrajectory_coordinate_bound
+    {m : ℕ} (τ : ℝ) (κ a₀ : Fin m → ℝ)
+    (hτ : 0 < τ) (hκ : ∀ i, 0 < κ i) :
+    ∀ n i,
+      |finiteDiagonalImplicitStiffnessTrajectory τ κ a₀ n i| ≤
+        |a₀ i| := by
+  intro n i
+  exact finiteImplicitStiffnessMode_abs_le_initial
+    τ (κ i) (a₀ i) hτ (hκ i) n
+
 end CRPCRD.Omnidirectional
