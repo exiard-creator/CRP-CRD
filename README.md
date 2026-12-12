@@ -376,3 +376,7 @@ The same discrete Lyapunov inequality is now proved for heterogeneous diagonal d
 ### Stepwise Lyapunov energy monotonicity
 
 The diagonal-mode feedback module now proves the one-step Lyapunov inequality as well: for constant readout and every mode factor `0 ≤ rᵢ ≤ 1` with `rᵢ ≠ 1`, the total squared deviation from the modewise equilibrium at step `n+1` is no greater than at step `n`. This is stronger in form than a bound only against the initial energy, while retaining the same finite-dimensional diagonal and constant-readout scope. Lean build verification is pending.
+
+### Coupled finite-dimensional connection contraction
+
+The vector feedback module now also defines a general finite real coupling matrix, its induced linear update, and the sum-of-squares connection energy. Off-diagonal matrix entries are permitted. Under an explicit one-step hypothesis that the matrix update contracts this energy by a factor q², it proves both one-step nonincrease when q² ≤ 1 and the iterated bound Eₙ ≤ q^(2n) E₀. This is a genuine coupled-matrix result, but the contraction inequality is an assumption: the module does not yet derive it from the paper's symmetric positive-definite stiffness matrix K, and it does not formalize the continuous trace-class ODE. Lean build verification is pending.
