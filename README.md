@@ -100,6 +100,10 @@ A formal proof establishes only the encoded statement under its formalized assum
 See [SOURCE_AUDIT.md](SOURCE_AUDIT.md) for proposition-by-proposition correspondence and formalization boundaries.
 
 
+### Necessity of the dimension bound in Theorem 8.14
+
+`CRPCRD/FiniteDimensionalBranchWeightOneDimCounterexample.lean` formalizes why the source theorem requires complex dimension at least two. On the one-dimensional space ℂ, the ordinary norm is nonnegative, normalized at 1, invariant under every complex-linear isometry, and additive on orthogonal pairs because one factor of every orthogonal pair is zero. Nevertheless, its value at 2 is 2 rather than 4, so it is not the squared norm. This verifies that the dimension hypothesis is mathematically essential, rather than merely a convenience of the proof.
+
 ## Explicitly outstanding source theorems
 - **Theorem 8.14 (continuous Hilbert-space branch weights)** is formalized for finite-dimensional complex Hilbert spaces of dimension at least two, and in an abstract dimension-independent form conditional on unitary transitivity and an orthogonal unit witness. The scalar uniqueness argument is stronger than the source's continuity-based route: nonnegativity and the Pythagorean additive equation yield monotonicity, and Mathlib's rational-density result is formalized internally, so continuity and an external density premise are not needed for this scalar step. The remaining gaps are constructing the required unitary equivalences in arbitrary infinite-dimensional Hilbert spaces and formalizing the general projective-measurement probability conclusion (50).
 - **Theorem 13.4 (natural same-type return)** has dimension-specific coordinate formalizations: the two-dimensional obstruction, the full proper-rotation three-dimensional Hodge classification with unique scalar and injectivity criterion, and the n ≥ 4 coordinate stabilizer obstruction. The remaining gap is the fully abstract packaging for arbitrary oriented Euclidean spaces, including the exterior-square and Hodge transport that identifies these coordinate results with the source's intrinsic statement.
