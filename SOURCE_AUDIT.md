@@ -1809,3 +1809,6 @@ The same module now also proves two consequences of the inverse law. A path foll
 
 
 The nodal normal-form formalization was further completed with an iff criterion: the family has a transverse zero exactly for nonnegative parameter. A classification theorem states that every zero is either the singular critical origin or one of the two positive-parameter square-root branches. The normal-velocity module documentation was also corrected to reflect the newly added uniqueness theorem.
+
+
+Theorem 11.1's finite feedback coverage has been extended with an exact constant-readout solution in `FiniteUnitaryFeedback.lean`. The equilibrium is `λJ/(1-r)`, and the deviation from equilibrium is exactly multiplied by `r^n) after n updates. This supplies a closed-form finite recurrence result in addition to positivity/trace preservation and uniform boundedness. It remains a discrete scalar-connection model, not the continuous trace-class ODE.
