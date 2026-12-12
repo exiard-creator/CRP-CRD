@@ -178,6 +178,22 @@ disparity the inverse depth formula Z=fB/d is also proved. This is
 the coordinate geometry only: image matching, calibration, noise,
 and perceptual depth inference are not formalized.
 
+### Propositions 15.1 and 15.3 — dark-fringe cancellation and recovery
+
+Source: Section 15, equations (158)–(163) (PDF p. 37).
+
+`FiniteTwoPathInterference.lean` formalizes the two-path complex
+amplitude state and its coherent sum. For A>0, the state (A,−A) is
+nonzero, each path component is nonzero, and the total readout is
+zero. A controlled phase on the second path is represented by a
+complex unit u. The shifted amplitude is exactly A(1−u), and its
+intensity is the corresponding complex norm-square. If u≠1, the
+shifted readout is nonzero; in contrast, the zero state remains zero
+under the same operation. This proves the observation-fiber
+separation mechanism in the finite two-path model. The source's
+trigonometric parametrization and the explicit
+4A² sin²(δ/2) expression are not yet formalized.
+
 ### Proposition 16.5 — finite two-qubit singlet generator kernel
 
 SingletUniqueness.lean represents a two-qubit state in the
