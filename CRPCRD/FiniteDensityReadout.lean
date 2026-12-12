@@ -29,6 +29,9 @@ private theorem abs_zero_le_half :
     |(0 : ℝ)| ≤ 1 / 2 := by
   norm_num
 
+private theorem quarter_ne_zero : (1 / 4 : ℝ) ≠ 0 := by
+  norm_num
+
 private theorem quarter_disk_bound :
     (1 / 4 : ℝ) ^ 2 + (0 : ℝ) ^ 2 ≤ 1 / 4 := by
   norm_num
@@ -223,8 +226,8 @@ theorem firstCoordinateDetector_family_noninjective :
         firstCoordinateDetector ρ₂ :=
   ⟨densityStateOffDiagonal (1 / 4) abs_quarter_le_half,
     densityStateOffDiagonal 0 abs_zero_le_half,
-    (offDiagonal_family_noninjective abs_quarter_le_half abs_quarter_le_half).1,
-    (offDiagonal_family_noninjective abs_quarter_le_half abs_quarter_le_half).2⟩
+    (offDiagonal_family_noninjective abs_quarter_le_half quarter_ne_zero).1,
+    (offDiagonal_family_noninjective abs_quarter_le_half quarter_ne_zero).2⟩
 
 /--
 The rank-one detector associated with the real unit vector (u,v):
@@ -249,8 +252,7 @@ def densityStateForVectorPlus (u v : ℝ)
       sq_nonneg ((u - v) * x + (u + v) * y)
     ]
   trace_one := by
-    norm_num [RealSymmetricMatrix2.HasTraceOne]
-    ring
+    norm_num [RealSymmetricMatrix2.HasTraceOne] <;> ring
 
 /--
 The second pure state has the same rank-one detector value, but the
@@ -267,8 +269,7 @@ def densityStateForVectorMinus (u v : ℝ)
       sq_nonneg ((u + v) * x + (v - u) * y)
     ]
   trace_one := by
-    norm_num [RealSymmetricMatrix2.HasTraceOne]
-    ring
+    norm_num [RealSymmetricMatrix2.HasTraceOne] <;> ring
 
 /-- Both distinct states give exactly one-half for the same
 normalized real rank-one detector. -/
@@ -348,8 +349,7 @@ def densityStateDisk (s t : ℝ) (h : s ^ 2 + t ^ 2 ≤ 1 / 4) :
     dsimp [X, Y, R] at hLower
     nlinarith
   trace_one := by
-    norm_num [RealSymmetricMatrix2.HasTraceOne]
-    ring
+    norm_num [RealSymmetricMatrix2.HasTraceOne] <;> ring
 
 /-- Every real linear functional of the three matrix entries. -/
 def realEntryLinearDetector (α β γ : ℝ)
@@ -656,10 +656,22 @@ theorem complexRankOneBlochDetector_not_injective
   have hlin : Function.Injective (blochBallLinearDetector α β γ) := by
     intro ρ₁ ρ₂ hread
     apply hinj
-    rw [complexRankOneBlochDetector_eq_const_add_linear p q r s ρ₁,
-      complexRankOneBlochDetector_eq_const_add_linear p q r s ρ₂]
-    exact congrArg
-      (fun x : ℝ => (p ^ 2 + q ^ 2 + r ^ 2 + s ^ 2) / 2 + x) hread
+    calc
+      complexRankOneBlochDetector p q r s ρ₁ =
+          (p ^ 2 + q ^ 2 + r ^ 2 + s ^ 2) / 2 +
+            blochBallLinearDetector α β γ ρ₁ := by
+              simpa [α, β, γ] using
+                complexRankOneBlochDetector_eq_const_add_linear
+                  p q r s ρ₁
+      _ = (p ^ 2 + q ^ 2 + r ^ 2 + s ^ 2) / 2 +
+            blochBallLinearDetector α β γ ρ₂ :=
+              congrArg
+                (fun x : ℝ => (p ^ 2 + q ^ 2 + r ^ 2 + s ^ 2) / 2 + x)
+                hread
+      _ = complexRankOneBlochDetector p q r s ρ₂ := by
+              simpa [α, β, γ] using
+                (complexRankOneBlochDetector_eq_const_add_linear
+                  p q r s ρ₂).symm
   exact blochBallLinearDetector_not_injective α β γ hlin
 
 /--
