@@ -16,6 +16,8 @@ manifold Hodge output are not constructed here.
 
 namespace CRPCRD
 
+noncomputable section
+
 /-- Unit-modulus complex phase associated with a real angle. -/
 def finiteUnitPhase (θ : ℝ) : ℂ :=
   Complex.exp (Complex.I * (θ : ℂ))
@@ -106,5 +108,7 @@ theorem finiteCovariantDifference_gauge_covariant
     finiteComplexGaugeTransform
   rw [hprod]
   ring
+
+end
 
 end CRPCRD

@@ -19,6 +19,8 @@ is formalized here.
 
 namespace CRPCRD.Omnidirectional
 
+noncomputable section
+
 /-- A real symmetric 2×2 matrix represented by its three entries. -/
 structure RealSymmetricMatrix2 where
   a : ℝ
@@ -1107,5 +1109,7 @@ theorem hermitianLinearDetector_constant_iff
         simp [hermitianLinearDetector, hβ, hγ, hαδ]
         rw [← mul_add, ρ₂.trace_one]
         ring
+
+end
 
 end CRPCRD.Omnidirectional

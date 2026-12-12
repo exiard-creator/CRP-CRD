@@ -23,6 +23,8 @@ complex coefficients.
 
 namespace CRPCRD.Omnidirectional
 
+noncomputable section
+
 /-- The Hermitian quadratic form associated with a finite complex kernel. -/
 def finiteComplexKernelQuadratic {N : ℕ}
     (K : Fin N → Fin N → ℂ) (c : Fin N → ℂ) : ℂ :=
@@ -271,5 +273,7 @@ theorem finiteWeightedSamplePositiveKernel_trace_nonneg
   exact finiteComplexPositiveKernelTrace_nonneg
     (finiteWeightedSamplePositiveKernel K w)
 
+
+end
 
 end CRPCRD.Omnidirectional

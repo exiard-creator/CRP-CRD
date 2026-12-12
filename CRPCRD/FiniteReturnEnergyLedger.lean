@@ -16,6 +16,8 @@ This is an algebraic finite ledger, not a Navier–Stokes or PDE proof.
 
 namespace CRPCRD.Omnidirectional
 
+noncomputable section
+
 /-- Squared Euclidean energy of a finite real state. -/
 def finiteLedgerNormSq {n : ℕ} (x : Fin n → ℝ) : ℝ :=
   ∑ i, (x i) ^ 2
@@ -166,5 +168,7 @@ theorem finiteLedger_rotation_unweighted_rate_zero (z : ℝ × ℝ) :
   simp [finiteLedgerRotation]
   ring
 
+
+end
 
 end CRPCRD.Omnidirectional

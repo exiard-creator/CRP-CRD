@@ -10,6 +10,8 @@ trace-one matrices, represented by their three populations.
 
 namespace CRPCRD.Omnidirectional
 
+noncomputable section
+
 /-- A diagonal three-level density state, represented by its populations. -/
 structure FiniteDiagonalDensity3 where
   a : ℝ
@@ -280,5 +282,7 @@ theorem complexDiagonalRankOneDetector_not_injective
     (diagonalDensityDetector_not_injective
       (Complex.normSq (ψ 0)) (Complex.normSq (ψ 1))
       (Complex.normSq (ψ 2)))
+
+end
 
 end CRPCRD.Omnidirectional
