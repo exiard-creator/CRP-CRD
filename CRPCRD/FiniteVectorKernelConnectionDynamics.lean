@@ -267,4 +267,51 @@ theorem finiteCoupledVectorKernelConnectionEvolution_uniform_bound
         (finiteCoupledVectorKernelConnectionEvolution h A λ readout initial k).1)
     hinit hreadout n i
 
+
+/-- A vector of diagonal detector observables, one for each
+connection coordinate. -/
+def finiteDiagonalObservableVectorReadout
+    {m : ℕ} (c₁ c₂ : Fin m → ℝ)
+    (ρ : FiniteHermitianDensity2) : Fin m → ℝ :=
+  fun i => finiteDiagonalObservableReadout (c₁ i) (c₂ i) ρ
+
+/-- Each component of the diagonal observable readout is bounded
+by the larger absolute diagonal coefficient. -/
+theorem finiteDiagonalObservableVectorReadout_component_bound
+    {m : ℕ} (c₁ c₂ : Fin m → ℝ)
+    (ρ : FiniteHermitianDensity2) (i : Fin m) :
+    |finiteDiagonalObservableVectorReadout c₁ c₂ ρ i| ≤
+      max |c₁ i| |c₂ i| := by
+  exact finiteDiagonalObservableReadout_abs_le
+    (c₁ i) (c₂ i) ρ
+
+/-- The non-diagonal coupled kernel–connection evolution has a
+concrete uniform bound when each connection mode is driven by a
+diagonal observable of the positive trace-one density state.
+The readout bound follows from the density-state invariants and
+the coefficient envelope C, rather than being assumed separately. -/
+theorem finiteCoupledVectorKernelConnectionEvolution_diagonal_observable_bound
+    {m : ℕ} (h : Fin m → ℝ) (A : Fin m → Fin m → ℝ)
+    (r λ M C : ℝ) (hr1 : r < 1)
+    (hrow : ∀ i, (∑ j : Fin m, |A i j|) ≤ r)
+    (hM : 0 ≤ M) (hC : 0 ≤ C)
+    (c₁ c₂ : Fin m → ℝ)
+    (hcoeff : ∀ i, max |c₁ i| |c₂ i| ≤ C)
+    (initial : FiniteHermitianDensity2 × (Fin m → ℝ))
+    (hinit : ∀ i, |initial.2 i| ≤ M) :
+    ∀ n i,
+      |(finiteCoupledVectorKernelConnectionEvolution h A λ
+        (finiteDiagonalObservableVectorReadout c₁ c₂) initial n).2 i| ≤
+          M + |λ| * C / (1 - r) := by
+  apply finiteCoupledVectorKernelConnectionEvolution_uniform_bound
+    h A r λ M C hr1 hrow hM hC
+    (finiteDiagonalObservableVectorReadout c₁ c₂) initial hinit
+  intro n i
+  exact le_trans
+    (finiteDiagonalObservableVectorReadout_component_bound
+      c₁ c₂
+      (finiteCoupledVectorKernelConnectionEvolution h A λ
+        (finiteDiagonalObservableVectorReadout c₁ c₂) initial n).1 i)
+    (hcoeff i)
+
 end CRPCRD.Omnidirectional
