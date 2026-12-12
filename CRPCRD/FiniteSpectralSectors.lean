@@ -190,7 +190,7 @@ theorem finiteModeHeatEvolution_semigroup
       (Real.exp (-κ * s * eigenvalue i) *
         Real.exp (-κ * t * eigenvalue i)) * f i := by ring
     _ = Real.exp ((-κ * s * eigenvalue i) + (-κ * t * eigenvalue i)) * f i := by
-      rw [← Real.exp_add]
+      rw [pow_two, ← Real.exp_add]
     _ = Real.exp (-κ * (s + t) * eigenvalue i) * f i := by
       congr 1
       ring
@@ -251,6 +251,8 @@ theorem finiteModeDiscardedTailEnergy_heat_antitone
     have hnonneg₁ : 0 ≤ Real.exp (-κ * t₂ * eigenvalue i) := by positivity
     have hexp₁_nonneg :
         0 ≤ Real.exp (-κ * t₁ * eigenvalue i) := by positivity
+    have hexp₂_nonneg :
+        0 ≤ Real.exp (-κ * t₂ * eigenvalue i) := by positivity
     have hsquare :
         (Real.exp (-κ * t₂ * eigenvalue i)) ^ 2 ≤
           (Real.exp (-κ * t₁ * eigenvalue i)) ^ 2 := by

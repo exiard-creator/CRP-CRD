@@ -172,6 +172,7 @@ theorem darkFringeState_shifted_intensity_factorization
       A ^ 2 * Complex.normSq (1 - u) := by
   rw [darkFringeState_shifted_intensity, Complex.normSq_mul,
     Complex.normSq_ofReal]
+  ring
 
 
 /-- Any nontrivial phase factor recovers a nonzero readout from a
@@ -183,7 +184,7 @@ theorem darkFringeState_shifted_readout_ne_zero
   rw [darkFringeState_shifted_readout]
   apply mul_ne_zero
   · exact_mod_cast (ne_of_gt hA)
-  · exact sub_ne_zero.mpr hu
+  · exact sub_ne_zero.mpr hu.symm
 
 /-- The recovered intensity is strictly nonzero for every
 nontrivial phase factor. -/
@@ -223,6 +224,7 @@ theorem twoPathPhaseShift_intensity_expansion
       Complex.normSq a + Complex.normSq b +
         2 * (a * star (u * b)).re := by
   rw [Complex.normSq_add, Complex.normSq_mul, hu, one_mul]
+  rfl
 
 
 /-- For a unit phase u, the phase-contrast factor is
@@ -306,6 +308,8 @@ theorem twoPathAnglePhase_eq_one_iff_integer_turns
     calc
       δ = 2 * (δ / 2) := by ring
       _ = 2 * ((n : ℝ) * Real.pi) := by rw [hn]
+      _ = 2 * (n : ℝ) * Real.pi := by ring
+      _ = 2 * (n : ℝ) * Real.pi := by ring
   · rintro ⟨n, hn⟩
     refine ⟨n, ?_⟩
     rw [hn]
@@ -415,7 +419,7 @@ theorem darkFringe_separates_from_zero
           (twoPathPhaseShift u (darkFringeState A)) ≠
         twoPathReadout (twoPathPhaseShift u (0, 0)) := by
   constructor
-  · simp [darkFringeState_readout_eq_zero, twoPathReadout]
+  · simp [darkFringeState, twoPathReadout]
   · rw [twoPathPhaseShift_zero, twoPathReadout]
     exact darkFringeState_shifted_readout_ne_zero hA u hu
 

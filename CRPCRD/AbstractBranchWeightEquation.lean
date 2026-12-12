@@ -282,7 +282,7 @@ theorem squaredRadiusBranchProfile_eq_at_limit_of_rational_sequence
     (x : ℝ) (q : ℕ → ℝ)
     (hq_rational : ∀ n, ∃ m k : ℕ, 0 < k ∧
       q n = (m : ℝ) / (k : ℝ))
-    (hq_limit : Filter.Tendsto q atTop (𝓝 x))
+    (hq_limit : Filter.Tendsto q atTop (nhds x))
     (hcontinuous :
       ContinuousAt (squaredRadiusBranchProfile f) x) :
     squaredRadiusBranchProfile f x = x := by
@@ -299,11 +299,11 @@ theorem squaredRadiusBranchProfile_eq_at_limit_of_rational_sequence
   have hprofile_limit :
       Filter.Tendsto (fun n =>
         squaredRadiusBranchProfile f (q n)) atTop
-          (𝓝 (squaredRadiusBranchProfile f x)) :=
+          (nhds (squaredRadiusBranchProfile f x)) :=
     hcontinuous.tendsto.comp hq_limit
   have hidentity_limit :
       Filter.Tendsto (fun n =>
-        squaredRadiusBranchProfile f (q n)) atTop (𝓝 x) := by
+        squaredRadiusBranchProfile f (q n)) atTop (nhds x) := by
     simpa [hsequence] using hq_limit
   exact tendsto_nhds_unique hprofile_limit hidentity_limit
 
@@ -332,7 +332,7 @@ theorem squaredRadiusBranchProfile_eq_at_limit_of_rational_sequence_of_continuou
     (x : ℝ) (q : ℕ → ℝ)
     (hq_rational : ∀ n, ∃ m k : ℕ, 0 < k ∧
       q n = (m : ℝ) / (k : ℝ))
-    (hq_limit : Filter.Tendsto q atTop (𝓝 x)) :
+    (hq_limit : Filter.Tendsto q atTop (nhds x)) :
     squaredRadiusBranchProfile f x = x := by
   exact squaredRadiusBranchProfile_eq_at_limit_of_rational_sequence
     f hadd hone x q hq_rational hq_limit
@@ -363,7 +363,7 @@ theorem squaredRadiusBranchProfile_eq_at_limit_of_rational_sequence_of_continuou
     (x : ℝ) (q : ℕ → ℝ)
     (hq_rational : ∀ n, ∃ m k : ℕ, 0 < k ∧
       q n = (m : ℝ) / (k : ℝ))
-    (hq_limit : Filter.Tendsto q atTop (𝓝 x))
+    (hq_limit : Filter.Tendsto q atTop (nhds x))
     (hf : ContinuousAt f (Real.sqrt x)) :
     squaredRadiusBranchProfile f x = x := by
   exact squaredRadiusBranchProfile_eq_at_limit_of_rational_sequence

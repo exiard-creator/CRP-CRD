@@ -110,7 +110,7 @@ theorem symmetricImplicitConnection_resolvent_monotone
   rw [hrel, inner_add_left, inner_smul_left]
   have hterm : 0 ≤ τ * @inner ℝ E _ (K dy) dy :=
     mul_nonneg hτ (hpos dy)
-  linarith
+  exact le_add_of_nonneg_right hterm
 
 /-- The positive-semidefinite implicit resolvent relation has at
 most one solution for each right-hand side. This is an injectivity
@@ -221,7 +221,7 @@ theorem symmetricImplicitConnection_resolvent_coercive_bound
       real_inner_self_eq_norm_sq dy
     have hk := hcoercive dy
     have hτk : 0 ≤ τ * κ₀ := mul_nonneg hτ hκ.le
-    nlinarith
+    nlinarith [hτk, hself, hk]
   have hprod :
       ((1 + τ * κ₀) * ‖dy‖) * ‖dy‖ ≤ ‖dx‖ * ‖dy‖ := by
     calc
@@ -475,7 +475,8 @@ theorem symmetricImplicitConnection_forced_iterated_bound
         (u (n + 1) + τ • K (u (n + 1) - q)) - q := by
           rw [hstep n]
     _ = (u (n + 1) - q) + τ • K (u (n + 1) - q) := by
-          simp [sub_add, add_sub]
+          rw [smul_sub]
+          abel
 
 
 /-- Finite-horizon variation-of-constants bound for time-dependent
@@ -844,9 +845,12 @@ theorem symmetricImplicitConnection_forced_coercive_uniform_bound
             ρ * (‖u 0‖ + C / κ₀ + τ * C) =
                 ρ * ‖u 0‖ + ρ * (C / κ₀ + τ * C) := by ring
             _ = ρ * ‖u 0‖ + C / κ₀ := by rw [hbalance]
-        _ ≤ ‖u 0‖ + C / κ₀ :=
-          add_le_add_right
-            (mul_le_mul_of_nonneg_right hρle (norm_nonneg _)) _
+        _ ≤ ‖u 0‖ + C / κ₀ := by
+          calc
+            ρ * ‖u 0‖ + C / κ₀ ≤ 1 * ‖u 0‖ + C / κ₀ :=
+              add_le_add_right
+                (mul_le_mul_of_nonneg_right hρle (norm_nonneg (u 0))) _
+            _ = ‖u 0‖ + C / κ₀ := by ring
 
 
 /-- Two forced trajectories driven by the same input sequence
