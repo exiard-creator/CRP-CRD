@@ -12,9 +12,11 @@ Each connection coordinate is a damped mode with its own factor
 r_i. The state readout may depend on the full history, but each
 coordinate is assumed uniformly bounded. The scalar geometric
 estimate then applies mode by mode. Later sections add conditional
-non-diagonal discrete contraction and forced row-sum stability; those
-conditions are not derived from positive definiteness of the paper's
-matrix, and the trace-class ODE remains outside the formalization.
+non-diagonal discrete contraction and forced row-sum stability, as well
+as an implicit-Euler derivation for positive diagonal stiffness. The
+row-sum condition is not derived from positive definiteness of a
+general non-diagonal matrix, and the continuous trace-class ODE
+remains outside the formalization.
 -/
 
 namespace CRPCRD.Omnidirectional
