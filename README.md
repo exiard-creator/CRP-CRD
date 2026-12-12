@@ -704,3 +704,15 @@ is recovered by projection onto the nonzero tangent. This remains
 pointwise Euclidean algebra and does not prove a smooth nodal-set
 existence theorem or a time-dependent flow. Lean build verification
 remains pending.
+
+
+### Functoriality of group-valued path transport
+
+`CRPCRD/GeneralGroupTransportPullback.lean` now also proves that
+finite-path transport is compatible with composition of vertex maps:
+pulling an edge transport back along a composite map gives the same
+path transport as applying the two pullbacks successively. This is an
+algebraic consequence of the edge-level composition identity. It does
+not extend Proposition 11.2, equations (117)--(119), to smooth
+pullbacks or exterior differentiation. Lean build verification remains
+pending.

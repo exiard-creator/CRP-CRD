@@ -1971,3 +1971,17 @@ does not establish a smooth nodal submanifold, the implicit-function
 theorem, or existence of a time-dependent nodal-line flow. Source
 checked against Proposition 22.14, equations (245)--(247), PDF p. 50.
 Lean build verification remains pending.
+
+
+## Functoriality of group-valued finite-path transport
+
+`CRPCRD/GeneralGroupTransportPullback.lean` now also proves
+that pulling an arbitrary-group edge transport back along a composite
+vertex map gives exactly the same finite-path transport as applying
+the two pullbacks successively. The result follows from the edge-level
+composition identity and is stated directly at the path-transport
+level. It is an algebraic functoriality property of the finite model;
+it does not add a smooth pullback theorem or differential-form
+construction. The source comparison remains Proposition 11.2,
+equations (117)--(119), whose proof uses smooth pullback and exterior
+differentiation. Lean build verification remains pending.

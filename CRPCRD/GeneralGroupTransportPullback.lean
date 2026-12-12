@@ -107,4 +107,17 @@ theorem groupPathTransport_pullback_gauge_covariant
     groupPathTransport_gauge_covariant]
   rfl
 
+/-- Pullback of group-valued path transport is functorial under
+composition of vertex maps. This is the path-level consequence of
+groupPullbackEdgeTransport_comp. -/
+theorem groupPathTransport_pullback_comp
+    {N : Type*} (p : N → M) (q : M → Q)
+    (A : GroupEdgeTransport Q G) (start : N) (vertices : List N) :
+    groupPathTransport
+        (groupPullbackEdgeTransport (q ∘ p) A) start vertices =
+      groupPathTransport
+        (groupPullbackEdgeTransport p
+          (groupPullbackEdgeTransport q A)) start vertices := by
+  rw [groupPullbackEdgeTransport_comp]
+
 end CRPCRD.Omnidirectional
