@@ -275,4 +275,146 @@ theorem coordinate_stabilizer_equivariant_bilinear_return_vanishes
     hn (T e0 e1) hfix01 hfix2k
   simpa [e0, e1] using hzero
 
+
+/-- A coordinate stabilizer with four distinct axes has no common
+fixed vector. The first quarter-turn kills the i and j components;
+a second one kills p, and the remaining p-k quarter-turns kill every
+other coordinate. This is the index-independent form of the
+n ≥ 4 fixed-vector argument. -/
+theorem coordinate_stabilizer_fixed_vector_eq_zero_four_indices
+    {n : ℕ} (i j p q : Fin n) (v : VecN n)
+    (hij : i ≠ j) (hip : i ≠ p) (hiq : i ≠ q)
+    (hjp : j ≠ p) (hjq : j ≠ q) (hpq : p ≠ q)
+    (hijFix : coordinatePlaneQuarterTurn i j v = v)
+    (hpqFix : coordinatePlaneQuarterTurn p q v = v)
+    (hpkFix : ∀ k : Fin n, k ≠ p → k ≠ i → k ≠ j →
+      coordinatePlaneQuarterTurn p k v = v) :
+    v = 0 := by
+  have hijCoords :=
+    coordinatePlaneQuarterTurn_fixed_coordinates i j hij v hijFix
+  have hpqCoords :=
+    coordinatePlaneQuarterTurn_fixed_coordinates p q hpq v hpqFix
+  funext k
+  by_cases hki : k = i
+  · subst k
+    exact hijCoords.1
+  · by_cases hkj : k = j
+    · subst k
+      exact hijCoords.2
+    · by_cases hkp : k = p
+      · subst k
+        exact hpqCoords.1
+      · have hcoords :=
+          coordinatePlaneQuarterTurn_fixed_coordinates p k
+            (Ne.symm hkp) v (hpkFix k hkp hki hkj)
+        exact hcoords.2
+
+/-- For any chosen oriented coordinate pair (i,j), the alternating
+bilinear return vanishes when four distinct coordinate axes i,j,p,q
+are available and the map is equivariant under the corresponding
+stabilizer quarter-turns. No preferred coordinates 0,1,2,3 are used. -/
+theorem coordinate_stabilizer_equivariant_bilinear_return_vanishes_for_pair
+    {n : ℕ} (i j p q : Fin n)
+    (T : VecN n →ₗ[ℝ] VecN n →ₗ[ℝ] VecN n)
+    (halt : ∀ u v, T u v = -T v u)
+    (hequiv : ∀ a b u v,
+      T (coordinatePlaneQuarterTurn a b u)
+        (coordinatePlaneQuarterTurn a b v) =
+      coordinatePlaneQuarterTurn a b (T u v))
+    (hij : i ≠ j) (hip : i ≠ p) (hiq : i ≠ q)
+    (hjp : j ≠ p) (hjq : j ≠ q) (hpq : p ≠ q) :
+    T (coordinateBasisN i) (coordinateBasisN j) = 0 := by
+  let ei : VecN n := coordinateBasisN i
+  let ej : VecN n := coordinateBasisN j
+  have hRi := coordinatePlaneQuarterTurn_basis_left i j hij
+  have hRj := coordinatePlaneQuarterTurn_basis_right i j hij
+  have hpair :
+      T (coordinatePlaneQuarterTurn i j ei)
+        (coordinatePlaneQuarterTurn i j ej) = T ei ej := by
+    rw [hRi, hRj]
+    simp only [LinearMap.map_neg]
+    rw [halt]
+    simp
+  have hfixij : coordinatePlaneQuarterTurn i j (T ei ej) = T ei ej := by
+    have h := hequiv i j ei ej
+    rw [hpair] at h
+    exact h.symm
+  have hEi : coordinatePlaneQuarterTurn p q ei = ei :=
+    coordinatePlaneQuarterTurn_basis_fixed p q i
+      (Ne.symm hip) (Ne.symm hiq)
+  have hEj : coordinatePlaneQuarterTurn p q ej = ej :=
+    coordinatePlaneQuarterTurn_basis_fixed p q j
+      (Ne.symm hjp) (Ne.symm hjq)
+  have hfixpq : coordinatePlaneQuarterTurn p q (T ei ej) = T ei ej := by
+    have h := hequiv p q ei ej
+    rw [hEi, hEj] at h
+    exact h.symm
+  have hfixpk : ∀ k : Fin n, k ≠ p → k ≠ i → k ≠ j →
+      coordinatePlaneQuarterTurn p k (T ei ej) = T ei ej := by
+    intro k hkp hki hkj
+    have hEi' := coordinatePlaneQuarterTurn_basis_fixed p k i
+      (Ne.symm hki) (Ne.symm (by
+        intro h
+        exact hkp (h ▸ rfl)))
+    have hEj' := coordinatePlaneQuarterTurn_basis_fixed p k j
+      (Ne.symm hkj) (Ne.symm (by
+        intro h
+        exact hkp (h ▸ rfl)))
+    have h := hequiv p k ei ej
+    rw [hEi', hEj'] at h
+    exact h.symm
+  exact coordinate_stabilizer_fixed_vector_eq_zero_four_indices
+    i j p q (T ei ej) hij hip hiq hjp hjq hpq
+    hfixij hfixpq hfixpk
+
+/-- If every distinct coordinate pair has two further complementary
+axes, then an alternating bilinear return map equivariant under all
+coordinate-plane quarter-turns is identically zero. This packages
+the n ≥ 4 coordinate stabilizer argument without fixing a preferred
+basis pair. -/
+theorem coordinate_stabilizer_equivariant_bilinear_return_eq_zero
+    {n : ℕ}
+    (T : VecN n →ₗ[ℝ] VecN n →ₗ[ℝ] VecN n)
+    (halt : ∀ u v, T u v = -T v u)
+    (hequiv : ∀ a b u v,
+      T (coordinatePlaneQuarterTurn a b u)
+        (coordinatePlaneQuarterTurn a b v) =
+      coordinatePlaneQuarterTurn a b (T u v))
+    (hcomplement : ∀ i j : Fin n, i ≠ j →
+      ∃ p q : Fin n,
+        i ≠ p ∧ i ≠ q ∧ j ≠ p ∧ j ≠ q ∧ p ≠ q) :
+    T = 0 := by
+  have hbasis : ∀ i j : Fin n,
+      T (coordinateBasisN i) (coordinateBasisN j) = 0 := by
+    intro i j
+    by_cases hij : i = j
+    · subst j
+      have hdiag : T (coordinateBasisN i) (coordinateBasisN i) = 0 := by
+        ext k
+        have hk := congrFun
+          (halt (coordinateBasisN i) (coordinateBasisN i)) k
+        simp at hk
+        linarith
+      exact hdiag
+    · obtain ⟨p, q, hip, hiq, hjp, hjq, hpq⟩ :=
+        hcomplement i j hij
+      exact coordinate_stabilizer_equivariant_bilinear_return_vanishes_for_pair
+        i j p q T halt hequiv hij hip hiq hjp hjq hpq
+  have hdecomp (v : VecN n) :
+      v = ∑ i : Fin n, v i • coordinateBasisN i := by
+    funext k
+    simp [coordinateBasisN]
+  apply LinearMap.ext
+  intro u
+  apply LinearMap.ext
+  intro v
+  rw [hdecomp u, hdecomp v]
+  simp only [map_sum, map_smul]
+  apply Finset.sum_eq_zero
+  intro i hi
+  apply Finset.sum_eq_zero
+  intro j hj
+  rw [hbasis i j]
+  simp
+
 end CRPCRD.SpatialClosure
