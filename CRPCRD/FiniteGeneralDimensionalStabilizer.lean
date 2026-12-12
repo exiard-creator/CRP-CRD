@@ -317,7 +317,7 @@ theorem coordinate_stabilizer_equivariant_bilinear_return_vanishes_for_pair
     {n : ℕ} (i j p q : Fin n)
     (T : VecN n →ₗ[ℝ] VecN n →ₗ[ℝ] VecN n)
     (halt : ∀ u v, T u v = -T v u)
-    (hequiv : ∀ a b u v,
+    (hequiv : ∀ a b : Fin n, a ≠ b → ∀ u v,
       T (coordinatePlaneQuarterTurn a b u)
         (coordinatePlaneQuarterTurn a b v) =
       coordinatePlaneQuarterTurn a b (T u v))
@@ -336,7 +336,7 @@ theorem coordinate_stabilizer_equivariant_bilinear_return_vanishes_for_pair
     rw [halt]
     simp
   have hfixij : coordinatePlaneQuarterTurn i j (T ei ej) = T ei ej := by
-    have h := hequiv i j ei ej
+    have h := hequiv i j hij ei ej
     rw [hpair] at h
     exact h.symm
   have hEi : coordinatePlaneQuarterTurn p q ei = ei :=
@@ -344,7 +344,7 @@ theorem coordinate_stabilizer_equivariant_bilinear_return_vanishes_for_pair
   have hEj : coordinatePlaneQuarterTurn p q ej = ej :=
     coordinatePlaneQuarterTurn_basis_fixed p q j hjp hjq
   have hfixpq : coordinatePlaneQuarterTurn p q (T ei ej) = T ei ej := by
-    have h := hequiv p q ei ej
+    have h := hequiv p q hpq ei ej
     rw [hEi, hEj] at h
     exact h.symm
   have hfixpk : ∀ k : Fin n, k ≠ p → k ≠ i → k ≠ j →
@@ -354,7 +354,7 @@ theorem coordinate_stabilizer_equivariant_bilinear_return_vanishes_for_pair
       hip (Ne.symm hki)
     have hEj' := coordinatePlaneQuarterTurn_basis_fixed p k j
       hjp (Ne.symm hkj)
-    have h := hequiv p k ei ej
+    have h := hequiv p k (Ne.symm hkp) ei ej
     rw [hEi', hEj'] at h
     exact h.symm
   exact coordinate_stabilizer_fixed_vector_eq_zero_four_indices
@@ -370,7 +370,7 @@ theorem coordinate_stabilizer_equivariant_bilinear_return_eq_zero
     {n : ℕ}
     (T : VecN n →ₗ[ℝ] VecN n →ₗ[ℝ] VecN n)
     (halt : ∀ u v, T u v = -T v u)
-    (hequiv : ∀ a b u v,
+    (hequiv : ∀ a b : Fin n, a ≠ b → ∀ u v,
       T (coordinatePlaneQuarterTurn a b u)
         (coordinatePlaneQuarterTurn a b v) =
       coordinatePlaneQuarterTurn a b (T u v))
@@ -454,7 +454,7 @@ theorem coordinate_stabilizer_equivariant_bilinear_return_eq_zero_of_dim_ge_four
     {n : ℕ} (hn : 4 ≤ n)
     (T : VecN n →ₗ[ℝ] VecN n →ₗ[ℝ] VecN n)
     (halt : ∀ u v, T u v = -T v u)
-    (hequiv : ∀ a b u v,
+    (hequiv : ∀ a b : Fin n, a ≠ b → ∀ u v,
       T (coordinatePlaneQuarterTurn a b u)
         (coordinatePlaneQuarterTurn a b v) =
       coordinatePlaneQuarterTurn a b (T u v)) :
