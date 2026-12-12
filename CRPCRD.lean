@@ -98,3 +98,5 @@ import CRPCRD.GeneralSymmetricImplicitConnection
 import CRPCRD.GeneralCocycleGluing
 import CRPCRD.GeneralTransportedRelationalComparison
 import CRPCRD.GeneralGroupTransportPullback
+
+import CRPCRD.GeneralGroupTriangleHolonomy

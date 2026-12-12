@@ -1923,3 +1923,27 @@ the loop element is generally conjugated rather than fixed as an element;
 its conjugacy class is the gauge-invariant datum. These are algebraic
 finite-path statements, not smooth holonomy results. Build verification
 remains pending.
+
+
+## Finite non-Abelian triangular holonomy
+
+`CRPCRD/GeneralGroupTriangleHolonomy.lean` adds an arbitrary-group
+finite-graph result alongside the discrete pullback identities. The
+oriented triangle is encoded as the based path i → j → k → i. Its
+holonomy is proved to be a closed-path transport, to transform by
+conjugation at the base vertex under a vertex gauge change, and to
+commute with pullback of both the edge transport and gauge field.
+
+This is a finite non-Abelian holonomy identity. It is not the smooth
+curvature 2-form in Proposition 11.2, does not define exterior
+differentiation or surface integration, and is not a continuum
+non-Abelian Stokes theorem. The source paper's equations (117)--(119)
+remain the smooth Abelian differential-form statement; the present
+module is explicitly a discrete algebraic extension, not a proof of
+those continuum analytic constructions. The source's distinction
+between pullback of the same connection and an independent spatial
+degree of freedom is unchanged.
+
+The module and root import have been committed but have not been
+checked by the pinned Lean 4.19.0 / Mathlib build in this environment.
+No build-success claim is made.

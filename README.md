@@ -671,3 +671,16 @@ For the created pair, the two signed transverse Jacobians sum exactly to zero an
 ### Group-valued pullback of finite-path transport
 
 `CRPCRD/GeneralGroupTransportPullback.lean` formalizes a finite-path group-valued analogue of Proposition 11.2, equations (117)--(119). Pulling back an edge transport along a map of vertex sets commutes with gauge transformation and composition, and transport along a pulled-back path equals transport along the mapped path. This is not a construction of smooth one-forms, exterior derivatives, or continuum holonomy.
+
+
+### Finite non-Abelian triangular holonomy
+
+`CRPCRD/GeneralGroupTriangleHolonomy.lean` defines the holonomy of
+an oriented finite triangle i → j → k → i for arbitrary group-valued
+edge transport. It proves closedness, conjugation at the base vertex
+under gauge transformation, compatibility with pullback, and the
+corresponding conjugation law when both the connection and gauge field
+are pulled back. This is a finite non-Abelian graph identity, not the
+smooth curvature 2-form, exterior derivative, surface integral, or a
+continuum non-Abelian Stokes theorem. Lean build verification remains
+pending.
