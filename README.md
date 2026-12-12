@@ -366,3 +366,8 @@ The factorial contrast is now placed within a full four-sector parity decomposit
 ### Common-damping Lyapunov estimate for vector feedback
 
 The vector feedback module now also proves a discrete Lyapunov inequality: under a common damping factor `0 ≤ r ≤ 1` with `r ≠ 1` and constant readout, the total squared deviation from equilibrium cannot increase. Combined with the exact identity, the result is the explicit contraction factor `r^(2n)` multiplying the initial squared deviation. This is a finite-dimensional, constant-readout statement; it does not establish convergence for arbitrary state-dependent readouts. Lean build verification is pending.
+
+
+### Mode-dependent damping Lyapunov estimate
+
+The same discrete Lyapunov inequality is now proved for heterogeneous diagonal damping: each mode may use its own factor `rᵢ ∈ [0,1]`, provided `rᵢ ≠ 1`, while the readout is constant in time. The total squared deviation from the modewise equilibrium is nonincreasing without requiring a common damping rate. This remains a finite-dimensional diagonal result, not a theorem for coupled non-diagonal operators. Lean build verification is pending.
