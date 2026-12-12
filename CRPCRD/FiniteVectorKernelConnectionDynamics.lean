@@ -11,11 +11,12 @@ Dynamics".
 
 A two-level positive trace-one density state is conjugated by the
 unitary phase generated from the current finite connection vector.
-The connection vector is then updated modewise from a bounded
-state-dependent readout. The module proves preservation of the
-density invariants and coordinatewise uniform bounds for all
-connection modes. The continuous trace-class ODE and general
-non-diagonal coupling matrix remain outside this finite result.
+The diagonal model proves preservation of the density invariants and
+coordinatewise uniform bounds for all connection modes. A later section
+adds a separate non-diagonal discrete coupling under an absolute
+row-sum contraction condition. The continuous trace-class ODE and
+derivation of that contraction condition from the paper's
+positive-definite matrix remain outside this finite result.
 -/
 
 namespace CRPCRD.Omnidirectional
