@@ -399,3 +399,7 @@ CRPCRD.FiniteDimensionalIsometryExtension では、Mathlib の LinearIsometry.ex
 
 
 一般の対称 implicit connection モジュールには、resolvent 関係の単調性と、右辺を固定した場合の解の一意性も追加した。作用素が自己共役・半正定値で (τ≥0) であることを仮定する。一意性は候補解が存在する場合の比較定理であり、任意の右辺に対する解の存在までは証明していない。定理11.1の連続時間・trace-class 部分は引き続き未形式化である。
+
+### 一般 resolvent の非拡大性と右辺に関する安定性
+
+`CRPCRD/GeneralSymmetricImplicitConnection.lean` に、半正定値作用素と `τ ≥ 0` のもとで、resolvent 関係 `dx = dy + τ K dy` から `‖dy‖ ≤ ‖dx‖` を導く定理を追加した。2つの解の差に適用すると、右辺の差に対する Lipschitz 定数1の評価が得られる。解の存在を仮定せずに一意性だけを述べる段階から、存在する解同士の定量的安定性まで進めた。ただし、任意の右辺に対する解の存在や定理11.1の連続時間評価を証明したものではない。Leanビルド検証は未実施。
