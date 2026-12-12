@@ -564,4 +564,91 @@ theorem symmetricImplicitConnection_forced_coercive_one_step
   exact le_trans hnorm (div_le_div_of_nonneg_right htriangle (le_of_lt hden))
 
 
+/-- Iterated coercive variation-of-constants estimate. With
+ρ = 1/(1+τκ₀), every time-dependent forcing sequence satisfies
+‖uₙ‖ ≤ ρⁿ‖u₀‖ + τ Σₖ₌₀ⁿ⁻¹ ρ^(n-1-k) ‖fₖ₊₁‖
+for the implicit recurrence uₙ₊₁ = Rτ⁻¹(uₙ + τfₙ₊₁).
+The forcing history is weighted by the remaining number of resolvent
+steps, giving the discrete convolution analogue of variation of
+constants. -/
+theorem symmetricImplicitConnection_forced_coercive_convolution_bound
+    [FiniteDimensional ℝ E]
+    (K : E →ₗ[ℝ] E)
+    (κ₀ τ : ℝ) (hκ : 0 < κ₀) (hτ : 0 ≤ τ)
+    (hcoercive : ∀ z, κ₀ * ‖z‖ ^ 2 ≤ @inner ℝ E _ (K z) z)
+    (f : ℕ → E) (u : ℕ → E)
+    (hstep : ∀ n,
+      u (n + 1) =
+        (symmetricImplicitConnectionResolventEquiv K
+          (fun z => by
+            have h := hcoercive z
+            have hn : 0 ≤ ‖z‖ ^ 2 := sq_nonneg ‖z‖
+            nlinarith) τ hτ).symm (u n + τ • f (n + 1))) :
+    ∀ n,
+      ‖u n‖ ≤
+        (1 / (1 + τ * κ₀)) ^ n * ‖u 0‖ +
+          τ * ∑ k ∈ Finset.range n,
+            (1 / (1 + τ * κ₀)) ^ (n - 1 - k) * ‖f (k + 1)‖ := by
+  let ρ : ℝ := 1 / (1 + τ * κ₀)
+  have hden : 0 < 1 + τ * κ₀ := by positivity
+  have hρnonneg : 0 ≤ ρ := by
+    dsimp [ρ]
+    positivity
+  have hρle : ρ ≤ 1 := by
+    dsimp [ρ]
+    rw [div_le_one hden]
+    nlinarith [mul_nonneg hτ hκ.le]
+  have hone :
+      ∀ n, ‖u (n + 1)‖ ≤ ρ * ‖u n‖ + ρ * τ * ‖f (n + 1)‖ := by
+    intro n
+    have h := symmetricImplicitConnection_forced_coercive_one_step
+      K κ₀ τ hκ hτ hcoercive (u n) (f (n + 1)) (u (n + 1)) (hstep n)
+    have hρeq : ρ = 1 / (1 + τ * κ₀) := rfl
+    rw [hρeq]
+    have hdenpos : 0 < 1 + τ * κ₀ := hden
+    rw [div_le_iff₀ hdenpos] at h
+    nlinarith
+  intro n
+  induction n with
+  | zero =>
+      simp [ρ]
+  | succ n ih =>
+      have hlocal := hone n
+      have hsum :
+          ∑ k ∈ Finset.range (n + 1),
+              ρ ^ (n - k) * ‖f (k + 1)‖ =
+            ρ * (∑ k ∈ Finset.range n,
+                ρ ^ (n - 1 - k) * ‖f (k + 1)‖) +
+              ‖f (n + 1)‖ := by
+        rw [Finset.sum_range_succ]
+        have hshift :
+            ∑ k ∈ Finset.range n,
+                ρ ^ (n - k) * ‖f (k + 1)‖ =
+              ρ * (∑ k ∈ Finset.range n,
+                  ρ ^ (n - 1 - k) * ‖f (k + 1)‖) := by
+          rw [Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro k hk
+          have hkn : k < n := Finset.mem_range.mp hk
+          have hexp : n - k = (n - 1 - k) + 1 := by omega
+          rw [hexp, pow_succ]
+          ring
+        rw [hshift]
+        simp
+      calc
+        ‖u (n + 1)‖ ≤ ρ * ‖u n‖ + ρ * τ * ‖f (n + 1)‖ := hlocal
+        _ ≤ ρ * (ρ ^ n * ‖u 0‖ +
+              τ * ∑ k ∈ Finset.range n,
+                ρ ^ (n - 1 - k) * ‖f (k + 1)‖) +
+              ρ * τ * ‖f (n + 1)‖ := by
+                exact add_le_add_right
+                  (mul_le_mul_of_nonneg_left ih hρnonneg) _
+        _ = ρ ^ (n + 1) * ‖u 0‖ +
+              τ * (∑ k ∈ Finset.range (n + 1),
+                ρ ^ (n - k) * ‖f (k + 1)‖) := by
+                rw [hsum]
+                rw [pow_succ]
+                ring
+
+
 end CRPCRD.Omnidirectional
