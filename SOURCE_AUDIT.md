@@ -2160,8 +2160,7 @@ differentiability assumptions. They formalize the chain-rule and
 exact-gauge portion of equation (118), not the entire proposition.
 No exterior derivative for arbitrary one-forms, curvature 2-form,
 loop or surface integral, principal bundle, or Stokes theorem is
-constructed. The curvature pullback identity in (118) and holonomy
-identity in (119) remain unformalized. A pinned Lean 4.19.0 build
+constructed. The curvature pullback identity in (118) is now proved for continuous linear maps in the coordinate exterior-derivative module; the general nonlinear-map case and holonomy identity in (119) remain unformalized. A pinned Lean 4.19.0 build
 has not been run in this environment.
 
 
@@ -2355,6 +2354,21 @@ the pinned Lean 4.19.0 / Mathlib toolchain.
 CRPCRD/CoordinateAbelianCurvature.lean now includes the negation and subtraction laws for the connection-potential argument. Under pointwise differentiability, negating a potential negates its antisymmetrized Fréchet derivative, and the curvature of a difference is the difference of the curvatures. The proof of subtraction reuses the previously established addition law and differentiability of the negated potential. The module now also proves homogeneity under every real scalar, using the Fréchet derivative's constant-scalar rule. Together with addition, negation, and subtraction, this establishes real-linearity in the connection-potential argument under the stated pointwise differentiability condition for the scalar-multiplication theorem. It does not prove the missing smooth pullback naturality, Stokes, or holonomy statements. The pinned Lean 4.19.0 build remains unverified.
 
 The negation theorem has no differentiability premise: it is a pointwise identity for the Fréchet derivative expression, which is defined even where the derivative map is zero by convention. The theorem documentation has been corrected to match its actual assumptions.
+
+
+## Curvature naturality under continuous linear pullback
+
+`CoordinateExteriorDerivative.lean` now proves that the local
+antisymmetrized Fréchet derivative commutes with pullback along a
+continuous linear map. The proof factors pullback through the
+continuous linear operator that precomposes each covector with the
+fixed map, then applies the Fréchet chain rule. The corresponding
+corollary in `CoordinateAbelianCurvature.lean` states the same result
+in the local abelian-curvature interface. This is the linear-map
+special case of Proposition 11.2's curvature pullback identity; it
+does not yet cover arbitrary nonlinear smooth maps, the second-
+derivative cancellation needed there, or the holonomy equality (119).
+The Lean 4.19.0 build has not been run in this environment.
 
 
 ### Complementary-region conservation for the finite Hermitian current

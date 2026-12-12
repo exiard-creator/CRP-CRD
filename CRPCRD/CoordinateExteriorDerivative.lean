@@ -92,6 +92,43 @@ theorem coordinateExteriorDerivative_smul_right
   simp [coordinateExteriorDerivative, map_smul]
   ring
 
+/-- Naturality of the exterior derivative under a continuous
+linear pullback. Since the derivative of the linear map is the map
+itself, no second-derivative term occurs. The one-form is assumed
+differentiable at the image point. -/
+theorem coordinateExteriorDerivative_pullback_linear
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E →L[ℝ] F) (A : CoordinateRealOneForm F)
+    (x u v : E)
+    (hA : DifferentiableAt ℝ A (q x)) :
+    coordinateExteriorDerivative
+        (pullbackOneForm (fun y : E => q y) A) x u v =
+      coordinateExteriorDerivative A (q x) (q u) (q v) := by
+  let C : (F →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) :=
+    ContinuousLinearMap.compL ℝ E F ℝ q
+  have hC : DifferentiableAt ℝ C (A (q x)) := C.differentiableAt
+  have hCA : DifferentiableAt ℝ (fun z : F => C (A z)) (q x) :=
+    hC.comp hA
+  have hderiv (w z : E) :
+      (fderiv ℝ (fun y : E => C (A (q y))) x w) z =
+        fderiv ℝ A (q x) (q w) (q z) := by
+    calc
+      (fderiv ℝ (fun y : E => C (A (q y))) x w) z =
+          (((fderiv ℝ (fun y : F => C (A y)) (q x)).comp q) w) z := by
+            rw [fderiv_comp x hCA q.differentiableAt]
+      _ = fderiv ℝ A (q x) (q w) (q z) := by
+            rw [fderiv_comp (q x) hC hA]
+            simp [C, ContinuousLinearMap.compL_apply,
+              ContinuousLinearMap.comp_apply]
+  change
+    (fderiv ℝ (fun y : E => C (A (q y))) x u) v -
+      (fderiv ℝ (fun y : E => C (A (q y))) x v) u =
+        coordinateExteriorDerivative A (q x) (q u) (q v)
+  rw [hderiv u v, hderiv v u]
+  rfl
+
 /-- The exterior derivative of an exact one-form vanishes for a C²
 potential. This is the local identity d(dχ) = 0, obtained from
 symmetry of the second Fréchet derivative. -/

@@ -116,6 +116,21 @@ theorem coordinateAbelianCurvature_exact_zero
     coordinateAbelianCurvature (exactRealOneForm χ) x u v = 0 := by
   exact coordinateExteriorDerivative_exact_zero χ x u v hχ
 
+/-- The local abelian curvature obeys pullback naturality along
+continuous linear maps. This is the curvature form of the chain-rule
+identity for the coordinate exterior derivative. -/
+theorem coordinateAbelianCurvature_pullback_linear
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E →L[ℝ] F) (A : CoordinateAbelianConnection F)
+    (x u v : E)
+    (hA : DifferentiableAt ℝ A (q x)) :
+    coordinateAbelianCurvature
+        (pullbackOneForm (fun y : E => q y) A) x u v =
+      coordinateAbelianCurvature A (q x) (q u) (q v) := by
+  exact coordinateExteriorDerivative_pullback_linear q A x u v hA
+
 /-- Constant abelian connection potentials have zero local curvature. -/
 theorem coordinateAbelianCurvature_const
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
