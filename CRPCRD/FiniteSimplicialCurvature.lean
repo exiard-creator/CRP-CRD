@@ -69,7 +69,7 @@ theorem discreteTetrahedronBoundaryCurvature_eq_zero
     (hA : ∀ x y, A y x = -A x y) (i j k l : V) :
     discreteTetrahedronBoundaryCurvature A i j k l = 0 := by
   unfold discreteTetrahedronBoundaryCurvature discreteTriangleCurvature
-  rw [hA l j, hA l i, hA k i]
+  rw [hA l j, hA k i]
   ring
 
 /-- Circulation around the oriented quadrilateral
