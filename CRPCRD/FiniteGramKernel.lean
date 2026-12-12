@@ -141,7 +141,7 @@ theorem finiteGramKernel_diagonal_nonneg {m n : ℕ}
   unfold finiteGramKernel
   apply Finset.sum_nonneg
   intro k hk
-  exact sq_nonneg (φ i k)
+  exact mul_self_nonneg (φ i k)
 
 /--
 A finite Gram quadratic is strictly positive on every nonzero

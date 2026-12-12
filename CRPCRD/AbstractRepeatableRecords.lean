@@ -62,7 +62,7 @@ theorem abstractOverlap_eq_zero_of_abs_right_lt_one
       _ = 0 := by rw [← h]; ring
   rcases mul_eq_zero.mp hprod with hs | haone
   · exact hs
-  · have hone : a = 1 := sub_eq_zero.mp haone
+  · have hone : a = 1 := by linarith [haone]
     have habs : Complex.abs a = 1 := by simp [hone]
     linarith
 

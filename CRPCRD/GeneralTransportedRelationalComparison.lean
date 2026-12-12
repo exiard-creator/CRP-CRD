@@ -101,6 +101,7 @@ theorem groupPathTransport_append
   | cons next rest ih =>
       simp only [List.cons_append, groupPathTransport]
       rw [ih]
+      simp only [discretePathEndpoint]
       group
 
 /-- The holonomy of a closed finite path changes by conjugation

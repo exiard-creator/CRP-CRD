@@ -150,7 +150,7 @@ theorem finiteModeDirichletEnergy_eq_retained_add_tail
 nonnegative, independently of the selected cutoff. -/
 theorem finiteModeDiscardedTailEnergy_nonneg
     {n : ℕ} (eigenvalue f : Fin n → ℝ) (P : Fin n → Prop)
-    [DecidablePred P] (heigenvalue : ∀ i, 0 ≤ eigenvalue i) :
+    (heigenvalue : ∀ i, 0 ≤ eigenvalue i) :
     0 ≤ finiteModeDiscardedTailEnergy eigenvalue f P := by
   classical
   unfold finiteModeDiscardedTailEnergy
@@ -295,9 +295,15 @@ theorem finiteModeDirichletEnergy_heat_antitone
   have hsquare :
       (Real.exp (-κ * t₂ * eigenvalue i)) ^ 2 ≤
         (Real.exp (-κ * t₁ * eigenvalue i)) ^ 2 := by
-    nlinarith [sq_nonneg
-      (Real.exp (-κ * t₁ * eigenvalue i) -
-        Real.exp (-κ * t₂ * eigenvalue i))]
+    have hdiff :
+        0 ≤ Real.exp (-κ * t₁ * eigenvalue i) -
+          Real.exp (-κ * t₂ * eigenvalue i) := sub_nonneg.mpr hexp
+    have hsum :
+        0 ≤ Real.exp (-κ * t₁ * eigenvalue i) +
+          Real.exp (-κ * t₂ * eigenvalue i) :=
+      add_nonneg hexp₁_nonneg hexp₂_nonneg
+    have hprod := mul_nonneg hdiff hsum
+    nlinarith [hprod]
   have hweighted := mul_le_mul_of_nonneg_left hsquare (heigenvalue i)
   have hfield := mul_le_mul_of_nonneg_right hweighted (sq_nonneg (f i))
   simpa [finiteModeHeatEvolution, mul_pow, mul_assoc,

@@ -28,8 +28,20 @@ theorem finiteMatrixTrace_mul_comm
     {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℂ) :
     finiteMatrixTrace (A * B) = finiteMatrixTrace (B * A) := by
   classical
-  simp [finiteMatrixTrace, Matrix.mul_apply, Finset.sum_comm,
-    mul_comm]
+  unfold finiteMatrixTrace
+  calc
+    (∑ i, (A * B) i i) =
+        ∑ i, ∑ j, A i j * B j i := by
+          simp [Matrix.mul_apply]
+    _ = ∑ j, ∑ i, B j i * A i j := by
+          rw [Finset.sum_comm]
+          apply Finset.sum_congr rfl
+          intro j hj
+          apply Finset.sum_congr rfl
+          intro i hi
+          ring
+    _ = ∑ j, (B * A) j j := by
+          simp [Matrix.mul_apply, mul_comm]
 
 /-- Trace of a scalar multiple of the identity matrix. -/
 theorem finiteMatrixTrace_smul_one
