@@ -2259,7 +2259,8 @@ represented by (dA); it is not yet a nonabelian connection result.
 
 `CRPCRD/CoordinateAbelianCurvature.lean` packages the pointwise
 antisymmetrized Fréchet derivative as a local abelian curvature.
-It proves additivity in the connection potential, vanishing for
+It exposes alternation and real bilinearity in both tangent arguments,
+and proves additivity in the connection potential, vanishing for
 constant potentials, vanishing for exact potentials under a C²
 hypothesis, and invariance under addition of a C² exact gauge term.
 The gauge-invariance theorem reuses the second-derivative symmetry

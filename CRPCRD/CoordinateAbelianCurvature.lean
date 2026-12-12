@@ -30,6 +30,56 @@ def coordinateAbelianCurvature
     (A : CoordinateAbelianConnection E) (x u v : E) : ℝ :=
   coordinateExteriorDerivative A x u v
 
+
+/-- Curvature is alternating in its tangent arguments. -/
+theorem coordinateAbelianCurvature_swap
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (A : CoordinateAbelianConnection E) (x u v : E) :
+    coordinateAbelianCurvature A x u v =
+      -coordinateAbelianCurvature A x v u := by
+  exact coordinateExteriorDerivative_swap A x u v
+
+/-- Curvature vanishes on repeated tangent arguments. -/
+theorem coordinateAbelianCurvature_self
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (A : CoordinateAbelianConnection E) (x u : E) :
+    coordinateAbelianCurvature A x u u = 0 := by
+  exact coordinateExteriorDerivative_self A x u
+
+/-- Curvature is additive in its first tangent argument. -/
+theorem coordinateAbelianCurvature_add_left
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (A : CoordinateAbelianConnection E) (x u v w : E) :
+    coordinateAbelianCurvature A x (u + v) w =
+      coordinateAbelianCurvature A x u w +
+        coordinateAbelianCurvature A x v w := by
+  exact coordinateExteriorDerivative_add_left A x u v w
+
+/-- Curvature is additive in its second tangent argument. -/
+theorem coordinateAbelianCurvature_add_right
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (A : CoordinateAbelianConnection E) (x u v w : E) :
+    coordinateAbelianCurvature A x u (v + w) =
+      coordinateAbelianCurvature A x u v +
+        coordinateAbelianCurvature A x u w := by
+  exact coordinateExteriorDerivative_add_right A x u v w
+
+/-- Curvature is homogeneous in its first tangent argument. -/
+theorem coordinateAbelianCurvature_smul_left
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (A : CoordinateAbelianConnection E) (x : E) (r : ℝ) (u v : E) :
+    coordinateAbelianCurvature A x (r • u) v =
+      r * coordinateAbelianCurvature A x u v := by
+  exact coordinateExteriorDerivative_smul_left A x r u v
+
+/-- Curvature is homogeneous in its second tangent argument. -/
+theorem coordinateAbelianCurvature_smul_right
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (A : CoordinateAbelianConnection E) (x : E) (r : ℝ) (u v : E) :
+    coordinateAbelianCurvature A x u (r • v) =
+      r * coordinateAbelianCurvature A x u v := by
+  exact coordinateExteriorDerivative_smul_right A x r u v
+
 /-- Curvature is additive in the abelian connection potential. -/
 theorem coordinateAbelianCurvature_add
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
