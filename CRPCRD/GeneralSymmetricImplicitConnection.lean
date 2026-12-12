@@ -92,4 +92,50 @@ theorem symmetricImplicitConnection_inner_norm_le
     mul_nonneg (sq_nonneg τ) inner_self_nonneg
   linarith
 
+
+/-- Monotonicity of the implicit resolvent relation. If
+x₁ - x₂ = (y₁ - y₂) + τ K (y₁ - y₂), then
+⟪x₁ - x₂, y₁ - y₂⟫ ≥ ‖y₁ - y₂‖².
+This is the key estimate behind uniqueness and nonexpansiveness. -/
+theorem symmetricImplicitConnection_resolvent_monotone
+    (K : E →ₗ[ℝ] E)
+    (hpos : ∀ z, 0 ≤ @inner ℝ E _ (K z) z)
+    (τ : ℝ) (hτ : 0 ≤ τ)
+    (dx dy : E)
+    (hrel : dx = dy + τ • K dy) :
+    @inner ℝ E _ dy dy ≤ @inner ℝ E _ dx dy := by
+  rw [hrel, inner_add_left, inner_smul_left]
+  have hterm : 0 ≤ τ * @inner ℝ E _ (K dy) dy :=
+    mul_nonneg hτ (hpos dy)
+  linarith
+
+/-- The positive-semidefinite implicit resolvent relation has at
+most one solution for each right-hand side. This is an injectivity
+statement; existence of a solution is not assumed or proved here. -/
+theorem symmetricImplicitConnection_resolvent_unique
+    (K : E →ₗ[ℝ] E)
+    (hpos : ∀ z, 0 ≤ @inner ℝ E _ (K z) z)
+    (τ : ℝ) (hτ : 0 ≤ τ)
+    (x y₁ y₂ : E)
+    (h₁ : x = y₁ + τ • K y₁)
+    (h₂ : x = y₂ + τ • K y₂) :
+    y₁ = y₂ := by
+  have hrel : (0 : E) = (y₁ - y₂) + τ • K (y₁ - y₂) := by
+    rw [h₁, h₂]
+    simp [map_sub]
+  have hmono :=
+    symmetricImplicitConnection_resolvent_monotone
+      K hpos τ hτ (0 : E) (y₁ - y₂) hrel
+  have hzero : @inner ℝ E _ (y₁ - y₂) (y₁ - y₂) = 0 := by
+    have hnonneg : 0 ≤ @inner ℝ E _ (y₁ - y₂) (y₁ - y₂) :=
+      inner_self_nonneg
+    have hupper : @inner ℝ E _ (y₁ - y₂) (y₁ - y₂) ≤ 0 := by
+      simpa using hmono
+    linarith
+  have hnorm : ‖y₁ - y₂‖ = 0 := by
+    have hsq : ‖y₁ - y₂‖ ^ 2 = 0 := by
+      simpa [real_inner_self_eq_norm_sq] using hzero
+    nlinarith [sq_nonneg ‖y₁ - y₂‖]
+  exact sub_eq_zero.mp (norm_eq_zero.mp hnorm)
+
 end CRPCRD.Omnidirectional
