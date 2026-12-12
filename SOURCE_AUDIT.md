@@ -1507,3 +1507,20 @@ This controls the accumulated squared state along the discrete path.
 It is not a continuous-time energy identity and does not prove the
 trace-class evolution or well-posedness in Theorem 11.1. Lean build
 verification is pending.
+
+
+### Weighted discrete forcing convolution
+
+The coercive finite-dimensional implicit recurrence now has an iterated
+bound `‖uₙ‖ ≤ ρⁿ‖u₀‖ + τ Σₖ₌₀ⁿ⁻¹ ρ^(n−1−k)‖fₖ₊₁‖`, where
+`ρ = 1/(1+τκ₀)`. This is a discrete convolution estimate for
+arbitrary time-dependent forcing, not the continuous integral formula.
+
+### Cumulative coercive dissipation
+
+With self-adjoint `K` and coercivity `⟨Kz,z⟩ ≥ κ₀‖z‖²`, the module
+also proves `2τκ₀ Σₖ₌₀ⁿ⁻¹ ‖uₖ₊₁‖² ≤ ‖u₀‖²−‖uₙ‖²` along an implicit
+trajectory. The result follows by summing the one-step squared-norm
+loss. It controls accumulated discrete energy but does not establish
+the continuous trace-class flow or its well-posedness. Lean build
+verification is pending.
