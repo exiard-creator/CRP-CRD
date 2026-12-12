@@ -684,3 +684,9 @@ are pulled back. This is a finite non-Abelian graph identity, not the
 smooth curvature 2-form, exterior derivative, surface integral, or a
 continuum non-Abelian Stokes theorem. Lean build verification remains
 pending.
+
+
+The pullback module also proves that a closed finite path remains
+closed under the vertex map, and that gauge-transformed transport along
+the pulled-back closed path is conjugated at the mapped base vertex.
+These are finite-path endpoint and gauge identities only.

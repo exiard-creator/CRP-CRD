@@ -1947,3 +1947,11 @@ degree of freedom is unchanged.
 The module and root import have been committed but have not been
 checked by the pinned Lean 4.19.0 / Mathlib build in this environment.
 No build-success claim is made.
+
+
+The group-valued pullback module also records that a closed finite
+path remains closed after applying the vertex map. For a gauge change
+of the pulled-back connection, its closed-path transport is conjugated
+by the gauge element at the mapped base vertex. These are finite-path
+endpoint and gauge identities; they do not add smooth holonomy or
+curvature claims.
