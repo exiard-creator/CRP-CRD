@@ -344,3 +344,6 @@ CRPCRD.FiniteDimensionalIsometryExtension では、Mathlib の LinearIsometry.ex
 ### 偶奇射影とベクトル緩和エネルギー
 
 位相コントラストのモジュールに、準備位相反転およびループ反転に関する odd projection を定義し、両射影の可換性・冪等性と、4条件 contrast が double-odd 成分に一致することを追加した。線形性と、いずれかの変数について偶関数である項を加えても contrast が変わらないことも明示した。ベクトル feedback には、一定 readout の平衡点からの偏差について、有限個の全モード二乗和の厳密な恒等式を追加した。共通減衰の場合は初期二乗偏差が幾何因子の二乗で縮小する形となる。これらは有限次元の代数的結果であり、物理的 noise model や連続時間極限を与えるものではない。Leanビルド検証は未実施。
+
+
+位相コントラストを、任意の二符号位相表に対する4つの parity sector（even-even、even-odd、odd-even、odd-odd）の完全分解へ拡張した。4成分の和が元の位相表を厳密に再構成し、double-odd 成分が可換な flow-odd projection と loop-odd projection の合成に一致することを形式化した。これにより4条件実験がどの対称性 sector を抽出するかが明確になる。ただし、物理的な位相信号が仮定した parity 構造に従うこと自体を証明するものではない。
