@@ -340,11 +340,9 @@ theorem coordinate_stabilizer_equivariant_bilinear_return_vanishes_for_pair
     rw [hpair] at h
     exact h.symm
   have hEi : coordinatePlaneQuarterTurn p q ei = ei :=
-    coordinatePlaneQuarterTurn_basis_fixed p q i
-      (Ne.symm hip) (Ne.symm hiq)
+    coordinatePlaneQuarterTurn_basis_fixed p q i hip hiq
   have hEj : coordinatePlaneQuarterTurn p q ej = ej :=
-    coordinatePlaneQuarterTurn_basis_fixed p q j
-      (Ne.symm hjp) (Ne.symm hjq)
+    coordinatePlaneQuarterTurn_basis_fixed p q j hjp hjq
   have hfixpq : coordinatePlaneQuarterTurn p q (T ei ej) = T ei ej := by
     have h := hequiv p q ei ej
     rw [hEi, hEj] at h
@@ -353,13 +351,9 @@ theorem coordinate_stabilizer_equivariant_bilinear_return_vanishes_for_pair
       coordinatePlaneQuarterTurn p k (T ei ej) = T ei ej := by
     intro k hkp hki hkj
     have hEi' := coordinatePlaneQuarterTurn_basis_fixed p k i
-      (Ne.symm hki) (Ne.symm (by
-        intro h
-        exact hkp (h ▸ rfl)))
+      hip (Ne.symm hki)
     have hEj' := coordinatePlaneQuarterTurn_basis_fixed p k j
-      (Ne.symm hkj) (Ne.symm (by
-        intro h
-        exact hkp (h ▸ rfl)))
+      hjp (Ne.symm hkj)
     have h := hequiv p k ei ej
     rw [hEi', hEj'] at h
     exact h.symm
