@@ -1494,3 +1494,16 @@ earlier forcing terms acquire one additional factor of `ρ` at each
 subsequent step. It is a discrete finite-dimensional convolution
 estimate, not the continuous-time integral formula or trace-class
 well-posedness result in Theorem 11.1. Lean build verification is pending.
+
+
+### Cumulative coercive Lyapunov dissipation
+
+A further finite-step consequence is now formalized for an implicit
+trajectory with self-adjoint `K` and coercivity
+`⟨Kz,z⟩ ≥ κ₀‖z‖²`. Each step obeys
+`2τκ₀‖uₙ₊₁‖² ≤ ‖uₙ‖²−‖uₙ₊₁‖²`; telescoping yields
+`2τκ₀ Σₖ₌₀ⁿ⁻¹ ‖uₖ₊₁‖² ≤ ‖u₀‖²−‖uₙ‖²`.
+This controls the accumulated squared state along the discrete path.
+It is not a continuous-time energy identity and does not prove the
+trace-class evolution or well-posedness in Theorem 11.1. Lean build
+verification is pending.
