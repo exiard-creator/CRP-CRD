@@ -533,3 +533,17 @@ to a concrete feature-space representation. It remains a finite-sample
 algebraic result and does not establish the continuous-kernel or
 measure-convergence claims in Proposition 4.3. Lean build verification
 is pending.
+
+
+### Existence and uniqueness of the finite multiview reconstruction
+
+The positive-definite information operator is now shown to be
+injective: a vector in its kernel would contradict strict positivity
+of the quadratic form. Since the model is finite-dimensional and the
+operator is an endomorphism, injectivity implies surjectivity.
+Therefore every right-hand side has exactly one normal-equation
+solution. Together with the existing strict objective expansion,
+this supplies the existence side of the finite-dimensional
+least-squares reconstruction. The visibility/ray construction of
+the information operator remains outside this module. Lean build
+verification is pending.
