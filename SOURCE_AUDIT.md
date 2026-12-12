@@ -1643,3 +1643,8 @@ coordinate model. Lean build verification is pending.
 The three-dimensional SO(3)-equivariant classification now includes
 the nondegeneracy equivalence: the intertwiner is nonzero if and only
 if its scalar Hodge coefficient is nonzero.
+
+
+### Finite-dimensional Theorem 8.14 branch-weight closure
+
+Added an end-to-end finite-dimensional complex inner-product-space theorem that no longer assumes unitary transitivity as an external hypothesis. The proof uses the existing extension of a one-dimensional local isometry to a global linear isometric equivalence, then applies the orthogonal-additivity functional equation and its continuity-free monotone/rational-density uniqueness argument to obtain `w(x) = ‖x‖²`. A unit vector orthogonal to the chosen normalized reference vector is still supplied explicitly; deriving that witness solely from `dim H ≥ 2` is not yet included. The infinite-dimensional extension remains open. Lean build verification is pending.
