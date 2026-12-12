@@ -474,3 +474,8 @@ Under self-adjointness and `⟨Kz,z⟩ ≥ κ₀‖z‖²`, each implicit step s
 ### Sharp coercive forcing convolution
 
 The discrete variation-of-constants estimate is now available in its sharp resolvent-weighted form. With ρ = 1/(1+τκ₀), the recurrence uₙ₊₁ = Rτ⁻¹(uₙ + τfₙ₊₁) satisfies ‖uₙ‖ ≤ ρⁿ‖u₀‖ + τ∑ₖ₌₀ⁿ⁻¹ρ^(n−k)‖fₖ₊₁‖. Unlike the earlier, deliberately looser estimate with exponent n−1−k, this bound retains the contraction factor from the step in which each forcing increment enters. It remains a finite-dimensional discrete estimate, not the continuous-time integral formula or trace-class evolution of Theorem 11.1. Lean build verification is pending.
+
+
+### Uniform bound for bounded time-dependent forcing
+
+A further corollary now controls the entire forced trajectory uniformly in discrete time. If `‖fₙ‖ ≤ C` and the coercive implicit recurrence is `uₙ₊₁ = Rτ⁻¹(uₙ + τfₙ₊₁)`, then `‖uₙ‖ ≤ ‖u₀‖ + C/κ₀` for every n. The proof uses the one-step contraction factor `ρ = 1/(1+τκ₀)` and the balance `ρ(C/κ₀ + τC) = C/κ₀`. No summability of the forcing sequence is required. This is a finite-dimensional discrete bound; it is not the continuous trace-class evolution of Theorem 11.1. Lean build verification is pending.
