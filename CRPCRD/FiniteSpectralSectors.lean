@@ -15,7 +15,6 @@ coordinate model, not the continuum spherical-harmonic theorem.
 
 namespace CRPCRD.Omnidirectional
 
-noncomputable section
 
 /--
 The scalar degree eigenvalue ℓ(ℓ+1) appearing in the spherical
