@@ -273,7 +273,7 @@ theorem finiteVectorConnectionTrajectory_diagonal_damping_error_sq_sum_le
     (r i ^ n * (a₀ i - λ * c i / (1 - r i))) ^ 2 =
         (r i) ^ (2 * n) *
           (a₀ i - λ * c i / (1 - r i)) ^ 2 := by
-            rw [mul_pow, ← pow_mul]
+            rw [mul_pow, ← pow_mul, Nat.mul_comm n 2]
     _ ≤ 1 * (a₀ i - λ * c i / (1 - r i)) ^ 2 :=
       mul_le_mul_of_nonneg_right hpow (sq_nonneg _)
     _ = (a₀ i - λ * c i / (1 - r i)) ^ 2 := by ring
