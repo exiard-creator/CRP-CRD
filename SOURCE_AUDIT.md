@@ -1858,6 +1858,20 @@ that form; the Lean result proves the algebraic factorization only
 under a globally defined group-valued cocycle on the full index type.
 No extra topological conclusion is inferred.
 
+The module also defines the reference-index potential p_r(i) = g(i,r)
+and proves that every transition is p_r(i) * p_r(j)^{-1}. Conversely,
+a transition system built from any potential satisfies the cocycle
+composition law. If two potentials represent the same transition
+system, they differ by one common right factor independent of the
+index; changing the reference index has exactly this form. These are
+pointwise group identities and do not add continuity or bundle data.
+
+The potential declarations were moved inside
+CRPCRD.Omnidirectional. They had previously appeared after the
+namespace was closed, where the module's implicit type variables were
+out of scope. This is a declaration-scope correction, not a change to
+the mathematical hypotheses.
+
 Verification: source equations and hypotheses were checked against
 the attached September 21, 2026 paper. The new Lean module and the
 updated root import have not been run through the pinned Lean 4.19.0 /

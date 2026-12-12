@@ -98,8 +98,6 @@ theorem generalLocalRepresentatives_unique_of_reference
   intro i
   rw [hs i r, ht i r, href]
 
-end CRPCRD.Omnidirectional
-
 
 /-- A reference-index potential whose pairwise ratios recover every
 transition in the cocycle. -/
@@ -147,3 +145,5 @@ theorem generalTransitionReferencePotential_change_reference
     generalTransitionReferencePotential g s i =
       generalTransitionReferencePotential g r i * g r s := by
   exact hcomp i r s
+
+end CRPCRD.Omnidirectional
