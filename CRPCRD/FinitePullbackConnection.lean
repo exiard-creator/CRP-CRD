@@ -173,7 +173,7 @@ theorem discretePathIntegral_append
   induction first generalizing start with
   | nil => simp [discretePathIntegral, discretePathEndpoint]
   | cons next rest ih =>
-      simp [discretePathIntegral, discretePathEndpoint, ih]
+      simp [discretePathIntegral, discretePathEndpoint, ih, add_assoc]
 
 /-- Closed-loop additive holonomy is additive under concatenation
 of two based closed paths. -/
