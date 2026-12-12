@@ -126,6 +126,19 @@ theorem ordinaryAngleAction_eq_halfAngleLift
   have hangle : (2 * φ) / 2 = φ := by ring
   simp [ordinaryAngleAction, halfAngleLift, hangle]
 
+/-- The ordinary complex-exchange action obeys the additive
+one-parameter composition law. -/
+theorem ordinaryAngleAction_add
+    (J : SpinorComplexStructure) (φ ψ : ℝ) (χ : Spinor2) :
+    ordinaryAngleAction J φ (ordinaryAngleAction J ψ χ) =
+      ordinaryAngleAction J (φ + ψ) χ := by
+  rw [ordinaryAngleAction_eq_halfAngleLift,
+    ordinaryAngleAction_eq_halfAngleLift,
+    ordinaryAngleAction_eq_halfAngleLift]
+  rw [halfAngleLift_add]
+  congr 1
+  ring
+
 /-- Ordinary complex exchange returns after a 2π phase cycle. -/
 theorem ordinaryAngleAction_two_pi
     (J : SpinorComplexStructure) (ψ : Spinor2) :
