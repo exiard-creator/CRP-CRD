@@ -234,8 +234,8 @@ theorem finiteNodalVelocity_decomposition
   have hnorm : normSq3 T ≠ 0 := by
     intro hz
     exact hT ((normSq3_eq_zero_iff T).mp hz)
-  have hgT : dot3 g T = 0 := dot3_right_cross_eq_zero g h
-  have hhT : dot3 h T = 0 := dot3_left_cross_eq_zero g h
+  have hgT : dot3 g T = 0 := dot3_left_cross_eq_zero g h
+  have hhT : dot3 h T = 0 := dot3_right_cross_eq_zero g h
   have hreal' : dot3 g vperp = -dbdt := by
     dsimp [vperp]
     rw [finiteNodalDot3_sub_right,
