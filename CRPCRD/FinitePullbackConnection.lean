@@ -244,6 +244,35 @@ theorem discretePullbackCurvature_gauge_invariant
     (discretePullbackScalar q χ) x y z
 
 
+/-- A pulled-back closed path has the same additive holonomy as its
+image path in the original vertex set. This is the discrete
+path-integral form of the angular-to-spatial holonomy identity. -/
+theorem discretePathIntegral_pullback_closed
+    {M Q : Type*} (q : M → Q)
+    (A : DiscreteConnection Q) (start : M) (vertices : List M)
+    (hclosed : discretePathEndpoint start vertices = start) :
+    discretePathIntegral (discretePullbackConnection q A) start vertices =
+      discretePathIntegral A (q start) (vertices.map q) := by
+  exact discretePathIntegral_pullback q A start vertices
+
+/-- Exact gauge changes of the angular connection remain invisible
+to every pulled-back closed spatial path. -/
+theorem discretePathIntegral_pullback_closed_gauge_invariant
+    {M Q : Type*} (q : M → Q)
+    (A : DiscreteConnection Q) (χ : DiscreteGaugeParameter Q)
+    (start : M) (vertices : List M)
+    (hclosed : discretePathEndpoint start vertices = start) :
+    discretePathIntegral
+        (discretePullbackConnection q (discreteGaugeTransform A χ))
+        start vertices =
+      discretePathIntegral (discretePullbackConnection q A)
+        start vertices := by
+  rw [discretePullbackConnection_gauge]
+  exact discretePathIntegral_closed_gauge_invariant
+    (discretePullbackConnection q A)
+    (discretePullbackScalar q χ) start vertices hclosed
+
+
 /-- Reverse the vertex list of a path, starting at its endpoint.
 The returned list traverses the original edges in reverse order. -/
 def discretePathReverseVertices
