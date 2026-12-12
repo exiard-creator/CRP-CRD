@@ -87,8 +87,8 @@ def alternatingPairFactorN
   map_add' b c := by
     simp [Finset.sum_add_distrib, add_smul, smul_add]
   map_smul' a b := by
-    simp only [Finset.mul_sum, mul_smul]
-    module
+    simp only [Finset.mul_sum, mul_smul, smul_smul]
+    simp [mul_comm, mul_left_comm, mul_assoc]
 
 /-- The ordered double sum of basis-pair readouts reconstructs
 the original bilinear readout. -/
@@ -101,7 +101,7 @@ theorem pairBilinear_basis_sum
         (pairCoordinateBasisN j)) = R u v := by
   rw [pairVecN_basis_expansion u, pairVecN_basis_expansion v]
   simp only [map_sum, map_smul, smul_smul]
-  simp only [pairCoordinateBasisN, mul_comm, mul_left_comm, mul_assoc]
+  simp [pairCoordinateBasisN, mul_comm, mul_left_comm, mul_assoc]
   module
 
 /-- Swapping the two summation indices and using skew-symmetry
@@ -152,7 +152,6 @@ theorem alternatingPairFactorN_factors
     (u v : PairVecN n) :
     alternatingPairFactorN R (pairWedgeN u v) = R u v := by
   unfold alternatingPairFactorN pairWedgeN
-  simp only [Subtype.coe_mk]
   have hfirst := pairBilinear_basis_sum R u v
   have hsecond := pairBilinear_swapped_basis_sum R hskew u v
   have htotal :
