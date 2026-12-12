@@ -43,9 +43,12 @@ theorem discretePathIntegral_exact
   | nil =>
       simp [discretePathIntegral, discretePathEndpoint]
   | cons next rest ih =>
-      simp [discretePathIntegral, discretePathEndpoint,
-        discreteGaugeDifferential]
+      change discreteGaugeDifferential Φ start next +
+        discretePathIntegral (fun i j => discreteGaugeDifferential Φ i j)
+          next rest =
+        Φ (discretePathEndpoint next rest) - Φ start
       rw [ih]
+      simp [discreteGaugeDifferential]
       ring
 
 /-- Additive path transport is linear in the edge cochain. -/

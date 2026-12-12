@@ -88,8 +88,10 @@ theorem finiteSpatialGenerator_unique
       _ = -(-1) := by rw [hsquare]
       _ = 1 := by norm_num
   have h : J * K = Ω := by
-    rw [hfactor, ← mul_assoc, hJneg]
-    simp
+    calc
+      J * K = J * ((-J) * Ω) := by rw [hfactor]
+      _ = (J * (-J)) * Ω := by rw [mul_assoc]
+      _ = Ω := by rw [hJneg]; simp
   exact h.symm
 
 end CRPCRD

@@ -124,7 +124,10 @@ theorem finiteResolvedReturnWork_nonpos
       (mul_nonneg hν hDᵧ)
   rw [show -(1 / 2 : ℝ) * finiteLedgerNormSq y₁ - ν * Dᵧ =
     -((1 / 2 : ℝ) * finiteLedgerNormSq y₁ + ν * Dᵧ) by ring]
-  exact neg_nonpos.mpr hsum
+  calc
+    -(1 / 2 : ℝ) * finiteLedgerNormSq y₁ - ν * Dᵧ =
+        -((1 / 2 : ℝ) * finiteLedgerNormSq y₁ + ν * Dᵧ) := by ring
+    _ ≤ 0 := neg_nonpos.mpr hsum
 
 /-- In the inviscid finite ledger, return work is exactly minus the
 unresolved energy acquired from a zero initial unresolved state. -/

@@ -113,7 +113,8 @@ theorem sameFiber_future_separation
   · rw [B.map_sub, hinitial, sub_self]
   · have hdiff : B (U tstar σ₁ - U tstar σ₂) ≠ 0 :=
       sub_ne_zero.mpr hfuture
-    simpa only [map_sub] using hdiff
+    rw [(U tstar).map_sub, B.map_sub]
+    exact hdiff
 
 /--
 A linear evolution that separates one observation fiber cannot
