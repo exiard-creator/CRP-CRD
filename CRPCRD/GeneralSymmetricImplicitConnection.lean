@@ -603,11 +603,18 @@ theorem symmetricImplicitConnection_forced_coercive_convolution_bound
     intro n
     have h := symmetricImplicitConnection_forced_coercive_one_step
       K κ₀ τ hκ hτ hcoercive (u n) (f (n + 1)) (u (n + 1)) (hstep n)
-    have hρeq : ρ = 1 / (1 + τ * κ₀) := rfl
-    rw [hρeq]
-    have hdenpos : 0 < 1 + τ * κ₀ := hden
-    rw [div_le_iff₀ hdenpos] at h
-    nlinarith
+    have hscaled :
+        ‖u (n + 1)‖ * (1 + τ * κ₀) ≤
+          ‖u n‖ + τ * ‖f (n + 1)‖ := by
+      rw [div_le_iff₀ hden] at h
+      exact h
+    calc
+      ‖u (n + 1)‖ ≤
+          (‖u n‖ + τ * ‖f (n + 1)‖) / (1 + τ * κ₀) :=
+        (div_le_iff₀ hden).2 hscaled
+      _ = ρ * ‖u n‖ + ρ * τ * ‖f (n + 1)‖ := by
+        dsimp [ρ]
+        ring
   intro n
   induction n with
   | zero =>
