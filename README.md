@@ -652,3 +652,6 @@ The discrete connection formalization now makes the pullback holonomy relation e
 
 
 The constant-readout result also gives the exact absolute error from equilibrium. When (0 le r < 1), that error is nonincreasing and equals (r^n) times its initial value after (n) steps. This is a contraction result for the finite scalar recurrence only.
+
+
+The finite feedback evolution now also has an accumulated-phase theorem: after (n) updates, the density state is the initial state conjugated by the sum of all connection-dependent phase increments. This records the exact composition of the finite unitary updates.
