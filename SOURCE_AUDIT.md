@@ -1572,3 +1572,17 @@ initial discrepancy from the weighted history of input perturbations.
 It is a discrete finite-dimensional input-to-state stability result,
 not the continuous-time trace-class formula in Theorem 11.1. Lean
 build verification is pending.
+
+
+### Sharp diagonal implicit-feedback radius
+
+For the positive diagonal stiffness specialization, the implicit-Euler
+geometric forcing radius has been simplified exactly:
+`|τ λ (1+τκᵢ)⁻¹| Cᵢ / (1−(1+τκᵢ)⁻¹) = |λ| Cᵢ/κᵢ`.
+The module therefore proves the all-step bound
+`|aₙ,ᵢ| ≤ |a₀,ᵢ| + |λ| Cᵢ/κᵢ` for uniformly bounded readout.
+This eliminates the apparent time-step dependence in the earlier
+geometric-series expression and matches the scale of equation (114)
+in the diagonal case. Scope remains finite-dimensional, diagonal,
+and discrete; it is not a proof of the full matrix-valued trace-class
+ODE theorem. Lean build verification is pending.
