@@ -156,7 +156,7 @@ theorem finiteComplexPureKernelOperator_fixes_conjugate_state
         ∑ i, Complex.normSq (ψ i) := by
     apply Finset.sum_congr rfl
     intro i hi
-    rw [Complex.mul_conj, Complex.normSq]
+    rw [Complex.mul_conj]
   rw [hpair, hnorm]
   simp
 
