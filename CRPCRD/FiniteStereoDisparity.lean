@@ -55,13 +55,13 @@ theorem stereoDisparity_independent_X
 /-- Scaling baseline and depth by the same nonzero factor leaves
 rectified disparity unchanged. -/
 theorem stereoDisparity_scale_baseline_depth
-    (f B X Z λ : ℝ) (hZ : Z ≠ 0) (hλ : λ ≠ 0) :
-    stereoDisparity f (λ * B) X (λ * Z) =
+    (f B X Z scale : ℝ) (hZ : Z ≠ 0) (hscale : scale ≠ 0) :
+    stereoDisparity f (scale * B) X (scale * Z) =
       stereoDisparity f B X Z := by
-  have hλZ : λ * Z ≠ 0 := mul_ne_zero hλ hZ
-  rw [stereoDisparity_eq_fB_div_Z f (λ * B) X (λ * Z) hλZ,
+  have hscaleZ : scale * Z ≠ 0 := mul_ne_zero hscale hZ
+  rw [stereoDisparity_eq_fB_div_Z f (scale * B) X (scale * Z) hscaleZ,
     stereoDisparity_eq_fB_div_Z f B X Z hZ]
-  field_simp [hZ, hλ]
+  field_simp [hZ, hscale]
   <;> ring
 
 

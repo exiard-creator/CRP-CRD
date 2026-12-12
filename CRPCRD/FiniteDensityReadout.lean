@@ -371,10 +371,10 @@ theorem realEntryLinearDetector_not_injective
     have ha := congrArg
       (fun ρ : FiniteRealDensity2 => ρ.matrix.a) hstates
     norm_num [ρ₀, ρ₁, densityStateA, densityStateDisk] at ha
-  · let λ : ℝ := 1 / (4 * (1 + |β| + |A|))
+  · let scale : ℝ := 1 / (4 * (1 + |β| + |A|))
     have hden : 0 < 4 * (1 + |β| + |A|) := by positivity
-    have hλ : 0 < λ := by
-      dsimp [λ]
+    have hscale : 0 < scale := by
+      dsimp [scale]
       positivity
     have hβ : |β| ≤ 1 + |β| + |A| := by
       have hA := abs_nonneg A
@@ -382,39 +382,39 @@ theorem realEntryLinearDetector_not_injective
     have hAabs : |A| ≤ 1 + |β| + |A| := by
       have hβ' := abs_nonneg β
       linarith
-    have hsAbs : |λ * β| ≤ 1 / 4 := by
+    have hsAbs : |scale * β| ≤ 1 / 4 := by
       calc
-        |λ * β| = |β| / (4 * (1 + |β| + |A|)) := by
-          rw [abs_mul, abs_of_pos hλ]
-          dsimp [λ]
+        |scale * β| = |β| / (4 * (1 + |β| + |A|)) := by
+          rw [abs_mul, abs_of_pos hscale]
+          dsimp [scale]
           ring
         _ ≤ 1 / 4 :=
           (div_le_iff₀ hden).2 (by nlinarith [hβ])
-    have htAbs : |λ * A| ≤ 1 / 4 := by
+    have htAbs : |scale * A| ≤ 1 / 4 := by
       calc
-        |λ * A| = |A| / (4 * (1 + |β| + |A|)) := by
-          rw [abs_mul, abs_of_pos hλ]
-          dsimp [λ]
+        |scale * A| = |A| / (4 * (1 + |β| + |A|)) := by
+          rw [abs_mul, abs_of_pos hscale]
+          dsimp [scale]
           ring
         _ ≤ 1 / 4 :=
           (div_le_iff₀ hden).2 (by nlinarith [hAabs])
-    have hsSq : (λ * β) ^ 2 ≤ 1 / 16 := by
-      nlinarith [abs_nonneg (λ * β), hsAbs]
-    have htSq : (λ * A) ^ 2 ≤ 1 / 16 := by
-      nlinarith [abs_nonneg (λ * A), htAbs]
-    have hdisk : (λ * β) ^ 2 + (λ * A) ^ 2 ≤ 1 / 4 := by
+    have hsSq : (scale * β) ^ 2 ≤ 1 / 16 := by
+      nlinarith [abs_nonneg (scale * β), hsAbs]
+    have htSq : (scale * A) ^ 2 ≤ 1 / 16 := by
+      nlinarith [abs_nonneg (scale * A), htAbs]
+    have hdisk : (scale * β) ^ 2 + (scale * A) ^ 2 ≤ 1 / 4 := by
       nlinarith
-    have hnonzero : λ * β ≠ 0 ∨ λ * A ≠ 0 := by
+    have hnonzero : scale * β ≠ 0 ∨ scale * A ≠ 0 := by
       by_contra h
       push_neg at h
       have hβzero : β = 0 := by
-        exact (mul_eq_zero.mp h.1).resolve_left (ne_of_gt hλ)
+        exact (mul_eq_zero.mp h.1).resolve_left (ne_of_gt hscale)
       have hAzero : A = 0 := by
-        exact (mul_eq_zero.mp h.2).resolve_left (ne_of_gt hλ)
+        exact (mul_eq_zero.mp h.2).resolve_left (ne_of_gt hscale)
       exact hconstant ⟨hβzero, hAzero⟩
     let ρ₀ : FiniteRealDensity2 := densityStateA
     let ρ₁ : FiniteRealDensity2 := densityStateDisk
-      (λ * β) (-λ * A) (by nlinarith [hdisk])
+      (scale * β) (-scale * A) (by nlinarith [hdisk])
     have hread :
         realEntryLinearDetector α β γ ρ₀ =
           realEntryLinearDetector α β γ ρ₁ := by
@@ -429,9 +429,9 @@ theorem realEntryLinearDetector_not_injective
       (fun ρ : FiniteRealDensity2 => ρ.matrix.b) hstates
     simp [ρ₀, ρ₁, densityStateA, densityStateDisk] at ha hb
     rcases hnonzero with hs | ht
-    · have : λ * β = 0 := by linarith [ha]
+    · have : scale * β = 0 := by linarith [ha]
       exact hs this
-    · have : λ * A = 0 := by linarith [hb]
+    · have : scale * A = 0 := by linarith [hb]
       exact ht this
 
 /--
@@ -512,10 +512,10 @@ theorem blochBallLinearDetector_not_injective
     have hstates : blochBallCenter = ρ₁ := hinj hread
     have hx := congrArg FiniteBlochBallState.x hstates
     norm_num [blochBallCenter, ρ₁] at hx
-  · let λ : ℝ := 1 / (4 * (1 + |α| + |β| + |γ|))
+  · let scale : ℝ := 1 / (4 * (1 + |α| + |β| + |γ|))
     have hden : 0 < 4 * (1 + |α| + |β| + |γ|) := by positivity
-    have hλ : 0 < λ := by
-      dsimp [λ]
+    have hscale : 0 < scale := by
+      dsimp [scale]
       positivity
     have hα : |α| ≤ 1 + |α| + |β| + |γ| := by
       have hβ := abs_nonneg β
@@ -525,38 +525,38 @@ theorem blochBallLinearDetector_not_injective
       have hα' := abs_nonneg α
       have hγ := abs_nonneg γ
       linarith
-    have hαAbs : |λ * α| ≤ 1 / 4 := by
+    have hαAbs : |scale * α| ≤ 1 / 4 := by
       calc
-        |λ * α| = |α| / (4 * (1 + |α| + |β| + |γ|)) := by
-          rw [abs_mul, abs_of_pos hλ]
-          dsimp [λ]
+        |scale * α| = |α| / (4 * (1 + |α| + |β| + |γ|)) := by
+          rw [abs_mul, abs_of_pos hscale]
+          dsimp [scale]
           ring
         _ ≤ 1 / 4 :=
           (div_le_iff₀ hden).2 (by nlinarith [hα])
-    have hβAbs : |λ * β| ≤ 1 / 4 := by
+    have hβAbs : |scale * β| ≤ 1 / 4 := by
       calc
-        |λ * β| = |β| / (4 * (1 + |α| + |β| + |γ|)) := by
-          rw [abs_mul, abs_of_pos hλ]
-          dsimp [λ]
+        |scale * β| = |β| / (4 * (1 + |α| + |β| + |γ|)) := by
+          rw [abs_mul, abs_of_pos hscale]
+          dsimp [scale]
           ring
         _ ≤ 1 / 4 :=
           (div_le_iff₀ hden).2 (by nlinarith [hβ'])
-    have hαSq : (λ * α) ^ 2 ≤ 1 / 16 := by
-      nlinarith [abs_nonneg (λ * α), hαAbs]
-    have hβSq : (λ * β) ^ 2 ≤ 1 / 16 := by
-      nlinarith [abs_nonneg (λ * β), hβAbs]
-    have hball : (λ * β) ^ 2 + (-λ * α) ^ 2 + (0 : ℝ) ^ 2 ≤ 1 := by
+    have hαSq : (scale * α) ^ 2 ≤ 1 / 16 := by
+      nlinarith [abs_nonneg (scale * α), hαAbs]
+    have hβSq : (scale * β) ^ 2 ≤ 1 / 16 := by
+      nlinarith [abs_nonneg (scale * β), hβAbs]
+    have hball : (scale * β) ^ 2 + (-scale * α) ^ 2 + (0 : ℝ) ^ 2 ≤ 1 := by
       nlinarith
-    have hnonzero : λ * β ≠ 0 ∨ λ * α ≠ 0 := by
+    have hnonzero : scale * β ≠ 0 ∨ scale * α ≠ 0 := by
       by_contra h
       push_neg at h
       have hαzero : α = 0 := by
-        exact (mul_eq_zero.mp h.2).resolve_left (ne_of_gt hλ)
+        exact (mul_eq_zero.mp h.2).resolve_left (ne_of_gt hscale)
       have hβzero : β = 0 := by
-        exact (mul_eq_zero.mp h.1).resolve_left (ne_of_gt hλ)
+        exact (mul_eq_zero.mp h.1).resolve_left (ne_of_gt hscale)
       exact hconstant ⟨hαzero, hβzero⟩
     let ρ₁ : FiniteBlochBallState :=
-      { x := λ * β, y := -λ * α, z := 0, valid := hball }
+      { x := scale * β, y := -scale * α, z := 0, valid := hball }
     have hread :
         blochBallLinearDetector α β γ blochBallCenter =
           blochBallLinearDetector α β γ ρ₁ := by

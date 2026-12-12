@@ -60,24 +60,24 @@ theorem sphereDegreeEigenvalue_injective :
 
 /-- A diagonal operator specified by a spectral value for each mode. -/
 def finiteDiagonalModeOperator {n : ℕ}
-    (λ : Fin n → ℝ) (x : Fin n → ℝ) : Fin n → ℝ :=
-  fun i => λ i * x i
+    (eigenvalue : Fin n → ℝ) (x : Fin n → ℝ) : Fin n → ℝ :=
+  fun i => eigenvalue i * x i
 
 /--
 An eigenvector of the diagonal mode operator has zero coordinates
 outside the level set of its eigenvalue.
 -/
 theorem finiteModeEigenvector_support
-    {n : ℕ} (λ x : Fin n → ℝ) (μ : ℝ)
+    {n : ℕ} (eigenvalue x : Fin n → ℝ) (μ : ℝ)
     (heigen :
-      finiteDiagonalModeOperator λ x = fun i => μ * x i) :
-    ∀ i, λ i ≠ μ → x i = 0 := by
+      finiteDiagonalModeOperator eigenvalue x = fun i => μ * x i) :
+    ∀ i, eigenvalue i ≠ μ → x i = 0 := by
   intro i hi
   have hcoord := congrFun heigen i
   dsimp [finiteDiagonalModeOperator] at hcoord
-  have hzero : (λ i - μ) * x i = 0 := by
+  have hzero : (eigenvalue i - μ) * x i = 0 := by
     nlinarith [hcoord]
-  have hne : λ i - μ ≠ 0 := sub_ne_zero.mpr hi
+  have hne : eigenvalue i - μ ≠ 0 := sub_ne_zero.mpr hi
   exact (mul_eq_zero.mp hzero).resolve_left hne
 
 /-- A finite mode-coupling operator represented by a real matrix. -/
@@ -87,21 +87,21 @@ def finiteModeCoupling {n : ℕ}
 
 /--
 A coupling with no matrix entries between distinct spectral values
-preserves every spectral sector. Any vector supported on λ = μ is
-mapped to another vector supported on λ = μ.
+preserves every spectral sector. Any vector supported on eigenvalue = μ is
+mapped to another vector supported on eigenvalue = μ.
 -/
 theorem finiteModeCoupling_preserves_spectral_sector
-    {n : ℕ} (λ : Fin n → ℝ) (V : Fin n → Fin n → ℝ)
+    {n : ℕ} (eigenvalue : Fin n → ℝ) (V : Fin n → Fin n → ℝ)
     (x : Fin n → ℝ) (μ : ℝ)
-    (hsupport : ∀ j, λ j ≠ μ → x j = 0)
-    (hblock : ∀ i j, λ i ≠ λ j → V i j = 0) :
-    ∀ i, λ i ≠ μ → finiteModeCoupling V x i = 0 := by
+    (hsupport : ∀ j, eigenvalue j ≠ μ → x j = 0)
+    (hblock : ∀ i j, eigenvalue i ≠ eigenvalue j → V i j = 0) :
+    ∀ i, eigenvalue i ≠ μ → finiteModeCoupling V x i = 0 := by
   intro i hi
   unfold finiteModeCoupling
   apply Finset.sum_eq_zero
   intro j hj
-  by_cases hEq : λ i = λ j
-  · have hjneq : λ j ≠ μ := by
+  by_cases hEq : eigenvalue i = eigenvalue j
+  · have hjneq : eigenvalue j ≠ μ := by
       intro h
       exact hi (hEq.trans h)
     simp [hsupport j hjneq]
@@ -110,29 +110,29 @@ theorem finiteModeCoupling_preserves_spectral_sector
 
 /-- Finite diagonal spectral energy for mode amplitudes. -/
 def finiteModeDirichletEnergy {n : ℕ}
-    (λ f : Fin n → ℝ) : ℝ :=
-  ∑ i, λ i * (f i) ^ 2
+    (eigenvalue f : Fin n → ℝ) : ℝ :=
+  ∑ i, eigenvalue i * (f i) ^ 2
 
 /-- Energy retained by a selected set of finite modes. -/
 def finiteModeRetainedEnergy {n : ℕ}
-    (λ f : Fin n → ℝ) (P : Fin n → Prop)
+    (eigenvalue f : Fin n → ℝ) (P : Fin n → Prop)
     [DecidablePred P] : ℝ :=
-  ∑ i, if P i then λ i * (f i) ^ 2 else 0
+  ∑ i, if P i then eigenvalue i * (f i) ^ 2 else 0
 
 /-- Exact energy in the discarded finite mode tail. -/
 def finiteModeDiscardedTailEnergy {n : ℕ}
-    (λ f : Fin n → ℝ) (P : Fin n → Prop)
+    (eigenvalue f : Fin n → ℝ) (P : Fin n → Prop)
     [DecidablePred P] : ℝ :=
-  ∑ i, if P i then 0 else λ i * (f i) ^ 2
+  ∑ i, if P i then 0 else eigenvalue i * (f i) ^ 2
 
 /-- Exact finite spectral-tail identity: total energy is the sum of
 the retained-mode energy and the discarded tail. -/
 theorem finiteModeDirichletEnergy_eq_retained_add_tail
-    {n : ℕ} (λ f : Fin n → ℝ) (P : Fin n → Prop)
+    {n : ℕ} (eigenvalue f : Fin n → ℝ) (P : Fin n → Prop)
     [DecidablePred P] :
-    finiteModeDirichletEnergy λ f =
-      finiteModeRetainedEnergy λ f P +
-        finiteModeDiscardedTailEnergy λ f P := by
+    finiteModeDirichletEnergy eigenvalue f =
+      finiteModeRetainedEnergy eigenvalue f P +
+        finiteModeDiscardedTailEnergy eigenvalue f P := by
   classical
   unfold finiteModeDirichletEnergy finiteModeRetainedEnergy
     finiteModeDiscardedTailEnergy
@@ -144,49 +144,49 @@ theorem finiteModeDirichletEnergy_eq_retained_add_tail
 /-- Nonnegative spectral values make the discarded finite tail
 nonnegative, independently of the selected cutoff. -/
 theorem finiteModeDiscardedTailEnergy_nonneg
-    {n : ℕ} (λ f : Fin n → ℝ) (P : Fin n → Prop)
-    [DecidablePred P] (hλ : ∀ i, 0 ≤ λ i) :
-    0 ≤ finiteModeDiscardedTailEnergy λ f P := by
+    {n : ℕ} (eigenvalue f : Fin n → ℝ) (P : Fin n → Prop)
+    [DecidablePred P] (heigenvalue : ∀ i, 0 ≤ eigenvalue i) :
+    0 ≤ finiteModeDiscardedTailEnergy eigenvalue f P := by
   classical
   unfold finiteModeDiscardedTailEnergy
   apply Finset.sum_nonneg
   intro i hi
   by_cases h : P i <;> simp [h]
-  exact mul_nonneg (hλ i) (sq_nonneg (f i))
+  exact mul_nonneg (heigenvalue i) (sq_nonneg (f i))
 
 /-- The finite retained-energy truncation error is exactly the
 discarded spectral tail. -/
 theorem finiteModeDirichletEnergy_sub_retained_eq_tail
-    {n : ℕ} (λ f : Fin n → ℝ) (P : Fin n → Prop)
+    {n : ℕ} (eigenvalue f : Fin n → ℝ) (P : Fin n → Prop)
     [DecidablePred P] :
-    finiteModeDirichletEnergy λ f -
-      finiteModeRetainedEnergy λ f P =
-        finiteModeDiscardedTailEnergy λ f P := by
+    finiteModeDirichletEnergy eigenvalue f -
+      finiteModeRetainedEnergy eigenvalue f P =
+        finiteModeDiscardedTailEnergy eigenvalue f P := by
   rw [finiteModeDirichletEnergy_eq_retained_add_tail]
   ring
 
 
 /-- Finite diagonal heat evolution generated by the spectral values. -/
 def finiteModeHeatEvolution {n : ℕ}
-    (κ t : ℝ) (λ f : Fin n → ℝ) : Fin n → ℝ :=
-  fun i => Real.exp (-κ * t * λ i) * f i
+    (κ t : ℝ) (eigenvalue f : Fin n → ℝ) : Fin n → ℝ :=
+  fun i => Real.exp (-κ * t * eigenvalue i) * f i
 
 /-- The diagonal spectral evolution has the semigroup property. -/
 theorem finiteModeHeatEvolution_semigroup
-    {n : ℕ} (κ s t : ℝ) (λ f : Fin n → ℝ) :
-    finiteModeHeatEvolution κ s λ
-      (finiteModeHeatEvolution κ t λ f) =
-    finiteModeHeatEvolution κ (s + t) λ f := by
+    {n : ℕ} (κ s t : ℝ) (eigenvalue f : Fin n → ℝ) :
+    finiteModeHeatEvolution κ s eigenvalue
+      (finiteModeHeatEvolution κ t eigenvalue f) =
+    finiteModeHeatEvolution κ (s + t) eigenvalue f := by
   funext i
   simp only [finiteModeHeatEvolution]
   calc
-    Real.exp (-κ * s * λ i) *
-        (Real.exp (-κ * t * λ i) * f i) =
-      (Real.exp (-κ * s * λ i) *
-        Real.exp (-κ * t * λ i)) * f i := by ring
-    _ = Real.exp ((-κ * s * λ i) + (-κ * t * λ i)) * f i := by
+    Real.exp (-κ * s * eigenvalue i) *
+        (Real.exp (-κ * t * eigenvalue i) * f i) =
+      (Real.exp (-κ * s * eigenvalue i) *
+        Real.exp (-κ * t * eigenvalue i)) * f i := by ring
+    _ = Real.exp ((-κ * s * eigenvalue i) + (-κ * t * eigenvalue i)) * f i := by
       rw [← Real.exp_add]
-    _ = Real.exp (-κ * (s + t) * λ i) * f i := by
+    _ = Real.exp (-κ * (s + t) * eigenvalue i) * f i := by
       congr 1
       ring
 
@@ -200,22 +200,22 @@ def finiteModeCutoff {n : ℕ}
 /-- A diagonal spectral evolution preserves every selected mode
 sector and commutes with its coordinate cutoff. -/
 theorem finiteModeHeatEvolution_commutes_cutoff
-    {n : ℕ} (κ t : ℝ) (λ f : Fin n → ℝ)
+    {n : ℕ} (κ t : ℝ) (eigenvalue f : Fin n → ℝ)
     (P : Fin n → Prop) [DecidablePred P] :
-    finiteModeCutoff P (finiteModeHeatEvolution κ t λ f) =
-      finiteModeHeatEvolution κ t λ (finiteModeCutoff P f) := by
+    finiteModeCutoff P (finiteModeHeatEvolution κ t eigenvalue f) =
+      finiteModeHeatEvolution κ t eigenvalue (finiteModeCutoff P f) := by
   funext i
   by_cases h : P i <;> simp [finiteModeCutoff, finiteModeHeatEvolution, h]
 
 /-- The exact time-dependent energy carried by discarded finite
 spectral modes under diagonal heat evolution. -/
 theorem finiteModeDiscardedTailEnergy_heat_formula
-    {n : ℕ} (κ t : ℝ) (λ f : Fin n → ℝ)
+    {n : ℕ} (κ t : ℝ) (eigenvalue f : Fin n → ℝ)
     (P : Fin n → Prop) [DecidablePred P] :
-    finiteModeDiscardedTailEnergy λ
-      (finiteModeHeatEvolution κ t λ f) P =
+    finiteModeDiscardedTailEnergy eigenvalue
+      (finiteModeHeatEvolution κ t eigenvalue f) P =
     ∑ i, if P i then 0 else
-      λ i * (Real.exp (-κ * t * λ i) * f i) ^ 2 := by
+      eigenvalue i * (Real.exp (-κ * t * eigenvalue i) * f i) ^ 2 := by
   rfl
 
 
@@ -223,13 +223,13 @@ theorem finiteModeDiscardedTailEnergy_heat_formula
 mode's contribution decreases with time. This is the finite exact
 monotonicity counterpart of the heat evolution in Corollary 9.5. -/
 theorem finiteModeDiscardedTailEnergy_heat_antitone
-    {n : ℕ} (κ t₁ t₂ : ℝ) (λ f : Fin n → ℝ)
+    {n : ℕ} (κ t₁ t₂ : ℝ) (eigenvalue f : Fin n → ℝ)
     (P : Fin n → Prop) [DecidablePred P]
-    (hκ : 0 ≤ κ) (hλ : ∀ i, 0 ≤ λ i) (ht : t₁ ≤ t₂) :
-    finiteModeDiscardedTailEnergy λ
-      (finiteModeHeatEvolution κ t₂ λ f) P ≤
-    finiteModeDiscardedTailEnergy λ
-      (finiteModeHeatEvolution κ t₁ λ f) P := by
+    (hκ : 0 ≤ κ) (heigenvalue : ∀ i, 0 ≤ eigenvalue i) (ht : t₁ ≤ t₂) :
+    finiteModeDiscardedTailEnergy eigenvalue
+      (finiteModeHeatEvolution κ t₂ eigenvalue f) P ≤
+    finiteModeDiscardedTailEnergy eigenvalue
+      (finiteModeHeatEvolution κ t₁ eigenvalue f) P := by
   classical
   unfold finiteModeDiscardedTailEnergy
   apply Finset.sum_le_sum
@@ -237,20 +237,20 @@ theorem finiteModeDiscardedTailEnergy_heat_antitone
   by_cases hP : P i
   · simp [hP]
   · simp only [if_neg hP]
-    have hprod : κ * λ i * t₁ ≤ κ * λ i * t₂ :=
-      mul_le_mul_of_nonneg_left ht (mul_nonneg hκ (hλ i))
+    have hprod : κ * eigenvalue i * t₁ ≤ κ * eigenvalue i * t₂ :=
+      mul_le_mul_of_nonneg_left ht (mul_nonneg hκ (heigenvalue i))
     have hexp :
-        Real.exp (-κ * t₂ * λ i) ≤ Real.exp (-κ * t₁ * λ i) := by
+        Real.exp (-κ * t₂ * eigenvalue i) ≤ Real.exp (-κ * t₁ * eigenvalue i) := by
       apply Real.exp_le_exp.mpr
       nlinarith [hprod]
-    have hnonneg₁ : 0 ≤ Real.exp (-κ * t₂ * λ i) := by positivity
+    have hnonneg₁ : 0 ≤ Real.exp (-κ * t₂ * eigenvalue i) := by positivity
     have hsquare :
-        (Real.exp (-κ * t₂ * λ i)) ^ 2 ≤
-          (Real.exp (-κ * t₁ * λ i)) ^ 2 := by
+        (Real.exp (-κ * t₂ * eigenvalue i)) ^ 2 ≤
+          (Real.exp (-κ * t₁ * eigenvalue i)) ^ 2 := by
       nlinarith [sq_nonneg
-        (Real.exp (-κ * t₁ * λ i) -
-          Real.exp (-κ * t₂ * λ i))]
-    have hweighted := mul_le_mul_of_nonneg_left hsquare (hλ i)
+        (Real.exp (-κ * t₁ * eigenvalue i) -
+          Real.exp (-κ * t₂ * eigenvalue i))]
+    have hweighted := mul_le_mul_of_nonneg_left hsquare (heigenvalue i)
     have hfield := mul_le_mul_of_nonneg_right hweighted (sq_nonneg (f i))
     simpa [finiteModeHeatEvolution, mul_pow, mul_assoc,
       mul_left_comm, mul_comm] using hfield
@@ -258,28 +258,28 @@ theorem finiteModeDiscardedTailEnergy_heat_antitone
 /-- The total finite spectral Dirichlet energy is nonincreasing
 under the same diagonal heat evolution. -/
 theorem finiteModeDirichletEnergy_heat_antitone
-    {n : ℕ} (κ t₁ t₂ : ℝ) (λ f : Fin n → ℝ)
-    (hκ : 0 ≤ κ) (hλ : ∀ i, 0 ≤ λ i) (ht : t₁ ≤ t₂) :
-    finiteModeDirichletEnergy λ
-      (finiteModeHeatEvolution κ t₂ λ f) ≤
-    finiteModeDirichletEnergy λ
-      (finiteModeHeatEvolution κ t₁ λ f) := by
+    {n : ℕ} (κ t₁ t₂ : ℝ) (eigenvalue f : Fin n → ℝ)
+    (hκ : 0 ≤ κ) (heigenvalue : ∀ i, 0 ≤ eigenvalue i) (ht : t₁ ≤ t₂) :
+    finiteModeDirichletEnergy eigenvalue
+      (finiteModeHeatEvolution κ t₂ eigenvalue f) ≤
+    finiteModeDirichletEnergy eigenvalue
+      (finiteModeHeatEvolution κ t₁ eigenvalue f) := by
   unfold finiteModeDirichletEnergy
   apply Finset.sum_le_sum
   intro i hi
-  have hprod : κ * λ i * t₁ ≤ κ * λ i * t₂ :=
-    mul_le_mul_of_nonneg_left ht (mul_nonneg hκ (hλ i))
+  have hprod : κ * eigenvalue i * t₁ ≤ κ * eigenvalue i * t₂ :=
+    mul_le_mul_of_nonneg_left ht (mul_nonneg hκ (heigenvalue i))
   have hexp :
-      Real.exp (-κ * t₂ * λ i) ≤ Real.exp (-κ * t₁ * λ i) := by
+      Real.exp (-κ * t₂ * eigenvalue i) ≤ Real.exp (-κ * t₁ * eigenvalue i) := by
     apply Real.exp_le_exp.mpr
     nlinarith [hprod]
   have hsquare :
-      (Real.exp (-κ * t₂ * λ i)) ^ 2 ≤
-        (Real.exp (-κ * t₁ * λ i)) ^ 2 := by
+      (Real.exp (-κ * t₂ * eigenvalue i)) ^ 2 ≤
+        (Real.exp (-κ * t₁ * eigenvalue i)) ^ 2 := by
     nlinarith [sq_nonneg
-      (Real.exp (-κ * t₁ * λ i) -
-        Real.exp (-κ * t₂ * λ i))]
-  have hweighted := mul_le_mul_of_nonneg_left hsquare (hλ i)
+      (Real.exp (-κ * t₁ * eigenvalue i) -
+        Real.exp (-κ * t₂ * eigenvalue i))]
+  have hweighted := mul_le_mul_of_nonneg_left hsquare (heigenvalue i)
   have hfield := mul_le_mul_of_nonneg_right hweighted (sq_nonneg (f i))
   simpa [finiteModeHeatEvolution, mul_pow, mul_assoc,
     mul_left_comm, mul_comm] using hfield
@@ -288,32 +288,32 @@ theorem finiteModeDirichletEnergy_heat_antitone
 the cutoff commutes with the diagonal evolution and each retained
 mode decays independently. -/
 theorem finiteModeRetainedEnergy_heat_antitone
-    {n : ℕ} (κ t₁ t₂ : ℝ) (λ f : Fin n → ℝ)
+    {n : ℕ} (κ t₁ t₂ : ℝ) (eigenvalue f : Fin n → ℝ)
     (P : Fin n → Prop) [DecidablePred P]
-    (hκ : 0 ≤ κ) (hλ : ∀ i, 0 ≤ λ i) (ht : t₁ ≤ t₂) :
-    finiteModeRetainedEnergy λ
-      (finiteModeHeatEvolution κ t₂ λ f) P ≤
-    finiteModeRetainedEnergy λ
-      (finiteModeHeatEvolution κ t₁ λ f) P := by
+    (hκ : 0 ≤ κ) (heigenvalue : ∀ i, 0 ≤ eigenvalue i) (ht : t₁ ≤ t₂) :
+    finiteModeRetainedEnergy eigenvalue
+      (finiteModeHeatEvolution κ t₂ eigenvalue f) P ≤
+    finiteModeRetainedEnergy eigenvalue
+      (finiteModeHeatEvolution κ t₁ eigenvalue f) P := by
   classical
   unfold finiteModeRetainedEnergy
   apply Finset.sum_le_sum
   intro i hi
   by_cases hP : P i
   · simp only [if_pos hP]
-    have hprod : κ * λ i * t₁ ≤ κ * λ i * t₂ :=
-      mul_le_mul_of_nonneg_left ht (mul_nonneg hκ (hλ i))
+    have hprod : κ * eigenvalue i * t₁ ≤ κ * eigenvalue i * t₂ :=
+      mul_le_mul_of_nonneg_left ht (mul_nonneg hκ (heigenvalue i))
     have hexp :
-        Real.exp (-κ * t₂ * λ i) ≤ Real.exp (-κ * t₁ * λ i) := by
+        Real.exp (-κ * t₂ * eigenvalue i) ≤ Real.exp (-κ * t₁ * eigenvalue i) := by
       apply Real.exp_le_exp.mpr
       nlinarith [hprod]
     have hsquare :
-        (Real.exp (-κ * t₂ * λ i)) ^ 2 ≤
-          (Real.exp (-κ * t₁ * λ i)) ^ 2 := by
+        (Real.exp (-κ * t₂ * eigenvalue i)) ^ 2 ≤
+          (Real.exp (-κ * t₁ * eigenvalue i)) ^ 2 := by
       nlinarith [sq_nonneg
-        (Real.exp (-κ * t₁ * λ i) -
-          Real.exp (-κ * t₂ * λ i))]
-    have hweighted := mul_le_mul_of_nonneg_left hsquare (hλ i)
+        (Real.exp (-κ * t₁ * eigenvalue i) -
+          Real.exp (-κ * t₂ * eigenvalue i))]
+    have hweighted := mul_le_mul_of_nonneg_left hsquare (heigenvalue i)
     have hfield := mul_le_mul_of_nonneg_right hweighted (sq_nonneg (f i))
     simpa [finiteModeHeatEvolution, mul_pow, mul_assoc,
       mul_left_comm, mul_comm] using hfield
@@ -325,15 +325,15 @@ exponential bound on the entire discarded energy tail. The estimate
 is finite-dimensional and assumes nonnegative time, damping, and
 spectral weights. -/
 theorem finiteModeDiscardedTailEnergy_heat_gap_bound
-    {n : ℕ} (κ t μ : ℝ) (λ f : Fin n → ℝ)
+    {n : ℕ} (κ t μ : ℝ) (eigenvalue f : Fin n → ℝ)
     (P : Fin n → Prop) [DecidablePred P]
     (hκ : 0 ≤ κ) (ht : 0 ≤ t)
-    (hλ : ∀ i, 0 ≤ λ i)
-    (hgap : ∀ i, ¬ P i → μ ≤ λ i) :
-    finiteModeDiscardedTailEnergy λ
-      (finiteModeHeatEvolution κ t λ f) P ≤
+    (heigenvalue : ∀ i, 0 ≤ eigenvalue i)
+    (hgap : ∀ i, ¬ P i → μ ≤ eigenvalue i) :
+    finiteModeDiscardedTailEnergy eigenvalue
+      (finiteModeHeatEvolution κ t eigenvalue f) P ≤
     Real.exp (-2 * κ * t * μ) *
-      finiteModeDiscardedTailEnergy λ f P := by
+      finiteModeDiscardedTailEnergy eigenvalue f P := by
   classical
   unfold finiteModeDiscardedTailEnergy
   have hfactor :
@@ -349,27 +349,27 @@ theorem finiteModeDiscardedTailEnergy_heat_gap_bound
   · simp [hP]
   · simp only [if_neg hP]
     have harg :
-        -κ * t * λ i ≤ -κ * t * μ := by
+        -κ * t * eigenvalue i ≤ -κ * t * μ := by
       have hmul := mul_le_mul_of_nonneg_left (hgap i hP)
         (mul_nonneg hκ ht)
       nlinarith [hmul]
     have hexp :
-        Real.exp (-κ * t * λ i) ≤ Real.exp (-κ * t * μ) :=
+        Real.exp (-κ * t * eigenvalue i) ≤ Real.exp (-κ * t * μ) :=
       Real.exp_le_exp.mpr harg
     have hsquare :
-        (Real.exp (-κ * t * λ i)) ^ 2 ≤
+        (Real.exp (-κ * t * eigenvalue i)) ^ 2 ≤
           (Real.exp (-κ * t * μ)) ^ 2 := by
       nlinarith [sq_nonneg
         (Real.exp (-κ * t * μ) -
-          Real.exp (-κ * t * λ i))]
-    have hweighted := mul_le_mul_of_nonneg_left hsquare (hλ i)
+          Real.exp (-κ * t * eigenvalue i))]
+    have hweighted := mul_le_mul_of_nonneg_left hsquare (heigenvalue i)
     have hfield := mul_le_mul_of_nonneg_right hweighted
       (sq_nonneg (f i))
     calc
-      λ i * (Real.exp (-κ * t * λ i) * f i) ^ 2 ≤
-          λ i * (Real.exp (-κ * t * μ)) ^ 2 * (f i) ^ 2 := by
+      eigenvalue i * (Real.exp (-κ * t * eigenvalue i) * f i) ^ 2 ≤
+          eigenvalue i * (Real.exp (-κ * t * μ)) ^ 2 * (f i) ^ 2 := by
             simpa [mul_pow, mul_assoc, mul_left_comm, mul_comm] using hfield
-      _ = Real.exp (-2 * κ * t * μ) * (λ i * (f i) ^ 2) := by
+      _ = Real.exp (-2 * κ * t * μ) * (eigenvalue i * (f i) ^ 2) := by
             rw [← hfactor]
             ring
 

@@ -446,7 +446,7 @@ theorem symmetricImplicitConnectionResolventEquiv_inverse_coercive_lipschitz
 
 /-- Constant forcing with an equilibrium is reduced to the homogeneous
 implicit step by subtracting the equilibrium. If
-uₙ = uₙ₊₁ + τ K (uₙ₊₁ - q), then the distance to q decays
+uₙ = uNext + τ K (uNext - q), then the distance to q decays
 geometrically under a coercivity lower bound. This is the constant-
 readout forced implicit-Euler case. -/
 theorem symmetricImplicitConnection_forced_iterated_bound
@@ -521,23 +521,23 @@ theorem symmetricImplicitConnection_forced_finite_horizon_bound
 
 /-- A coercive resolvent step with time-dependent forcing has a
 strict one-step contraction estimate. For
-uₙ₊₁ = Rτ⁻¹(uₙ + τ fₙ₊₁), the inverse resolvent contributes the
+uNext = Rτ⁻¹(uₙ + τ fNext), the inverse resolvent contributes the
 factor 1/(1+τκ₀), while the forcing enters additively. -/
 theorem symmetricImplicitConnection_forced_coercive_one_step
     [FiniteDimensional ℝ E]
     (K : E →ₗ[ℝ] E)
     (κ₀ τ : ℝ) (hκ : 0 < κ₀) (hτ : 0 ≤ τ)
     (hcoercive : ∀ z, κ₀ * ‖z‖ ^ 2 ≤ @inner ℝ E _ (K z) z)
-    (uₙ fₙ₊₁ uₙ₊₁ : E)
+    (uₙ fNext uNext : E)
     (hstep :
-      uₙ₊₁ =
+      uNext =
         (symmetricImplicitConnectionResolventEquiv K
           (fun z => by
             have h := hcoercive z
             have hn : 0 ≤ ‖z‖ ^ 2 := sq_nonneg ‖z‖
-            nlinarith) τ hτ).symm (uₙ + τ • fₙ₊₁)) :
-    ‖uₙ₊₁‖ ≤
-      (‖uₙ‖ + τ * ‖fₙ₊₁‖) / (1 + τ * κ₀) := by
+            nlinarith) τ hτ).symm (uₙ + τ • fNext)) :
+    ‖uNext‖ ≤
+      (‖uₙ‖ + τ * ‖fNext‖) / (1 + τ * κ₀) := by
   let hpos : ∀ z, 0 ≤ @inner ℝ E _ (K z) z := by
     intro z
     have h := hcoercive z
@@ -548,18 +548,18 @@ theorem symmetricImplicitConnection_forced_coercive_one_step
     map_zero _
   have hcontract :=
     symmetricImplicitConnectionResolventEquiv_inverse_coercive_lipschitz
-      K κ₀ τ hκ hτ hcoercive (uₙ + τ • fₙ₊₁) 0
+      K κ₀ τ hκ hτ hcoercive (uₙ + τ • fNext) 0
   have hnorm :
-      ‖uₙ₊₁‖ ≤
-        ‖uₙ + τ • fₙ₊₁‖ / (1 + τ * κ₀) := by
+      ‖uNext‖ ≤
+        ‖uₙ + τ • fNext‖ / (1 + τ * κ₀) := by
     rw [hstep]
     simpa [hpos, hzero] using hcontract
   have htriangle :
-      ‖uₙ + τ • fₙ₊₁‖ ≤ ‖uₙ‖ + τ * ‖fₙ₊₁‖ := by
+      ‖uₙ + τ • fNext‖ ≤ ‖uₙ‖ + τ * ‖fNext‖ := by
     calc
-      ‖uₙ + τ • fₙ₊₁‖ ≤ ‖uₙ‖ + ‖τ • fₙ₊₁‖ :=
+      ‖uₙ + τ • fNext‖ ≤ ‖uₙ‖ + ‖τ • fNext‖ :=
         norm_add_le _ _
-      _ = ‖uₙ‖ + τ * ‖fₙ₊₁‖ := by
+      _ = ‖uₙ‖ + τ * ‖fNext‖ := by
         simp [norm_smul, Real.norm_eq_abs, abs_of_nonneg hτ]
   have hden : 0 < 1 + τ * κ₀ := by positivity
   exact le_trans hnorm (div_le_div_of_nonneg_right htriangle (le_of_lt hden))
@@ -568,7 +568,7 @@ theorem symmetricImplicitConnection_forced_coercive_one_step
 /-- Iterated coercive variation-of-constants estimate. With
 ρ = 1/(1+τκ₀), every time-dependent forcing sequence satisfies
 ‖uₙ‖ ≤ ρⁿ‖u₀‖ + τ Σₖ₌₀ⁿ⁻¹ ρ^(n-1-k) ‖fₖ₊₁‖
-for the implicit recurrence uₙ₊₁ = Rτ⁻¹(uₙ + τfₙ₊₁).
+for the implicit recurrence uNext = Rτ⁻¹(uₙ + τfNext).
 The forcing history is weighted by the remaining number of resolvent
 steps, giving the discrete convolution analogue of variation of
 constants. -/
