@@ -172,16 +172,24 @@ theorem finiteComplexGramKernel_coordinatePhase_invariant
       (fun a k => θ k * φ a k) i j =
       finiteComplexGramKernel φ i j := by
   unfold finiteComplexGramKernel
-  apply Finset.sum_congr rfl
-  intro k hk
-  have hθ' : Complex.conj (θ k) * θ k = 1 := by
+  have hθ' : ∀ k, Complex.conj (θ k) * θ k = 1 := by
+    intro k
     rw [← Complex.normSq_eq_conj_mul_self, hθ k]
     norm_num
-  simp only [Complex.conj_mul]
-  rw [show Complex.conj (θ k) * θ k *
-      (Complex.conj (φ i k) * φ j k) =
-      1 * (Complex.conj (φ i k) * φ j k) by rw [hθ']]
-  simp
+  calc
+    (∑ k, Complex.conj (θ k * φ i k) *
+        (θ k * φ j k)) =
+      ∑ k, (Complex.conj (θ k) * θ k) *
+        (Complex.conj (φ i k) * φ j k) := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          simp only [Complex.conj_mul]
+          ring
+    _ = ∑ k, Complex.conj (φ i k) * φ j k := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          rw [hθ' k]
+          simp
 
 /-- Nonnegative weighted sampling of a Gram kernel is itself a Gram
 kernel, obtained by multiplying each feature vector by the square
