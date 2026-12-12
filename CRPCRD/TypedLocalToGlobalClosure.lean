@@ -65,11 +65,21 @@ theorem step_covariant (C : TypedClosedCRD G X K Y E)
   simp only [step, C.extract_covariant, C.promote_covariant,
     C.embed_covariant, C.evolve_covariant]
 
-/-- If the promoted type is already the evolution input type,
-the explicit embedding can be chosen as the identity. -/
-def direct (C : TypedClosedCRD G X K Y Y)
-    (hY : MulAction G Y) : X → X :=
-  C.evolve (C.promote (C.extract ·))
+/-- Construct a closed update when the promoted state is already
+the evolution input type. The embedding is then the identity. -/
+def direct (extract : X → K) (promote : K → Y) (evolve : Y → X)
+    (hExtract : ∀ g x, extract (g • x) = g • extract x)
+    (hPromote : ∀ g k, promote (g • k) = g • promote k)
+    (hEvolve : ∀ g y, evolve (g • y) = g • evolve y) :
+    TypedClosedCRD G X K Y Y where
+  extract := extract
+  promote := promote
+  embed := id
+  evolve := evolve
+  extract_covariant := hExtract
+  promote_covariant := hPromote
+  embed_covariant := by intro g y; rfl
+  evolve_covariant := hEvolve
 
 end TypedClosedCRD
 
