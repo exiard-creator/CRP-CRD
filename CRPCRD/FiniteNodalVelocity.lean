@@ -79,8 +79,9 @@ theorem finiteNodalNormalVelocity_satisfies_real_constraint
       finiteNodalDot3_smul_right,
       finiteNodalDot3_smul_right, htriple, hother]
     ring
-  unfold finiteNodalNormalVelocity
-  simp only [T]
+  change dot3 g
+    ((-(1 / normSq3 T)) •
+      (∂b • cross3 h T + ∂c • cross3 T g)) = -∂b
   rw [finiteNodalDot3_smul_right, hsum]
   field_simp [hnorm]
   ring
@@ -113,8 +114,9 @@ theorem finiteNodalNormalVelocity_satisfies_imaginary_constraint
       finiteNodalDot3_smul_right,
       finiteNodalDot3_smul_right, hother, htriple]
     ring
-  unfold finiteNodalNormalVelocity
-  simp only [T]
+  change dot3 h
+    ((-(1 / normSq3 T)) •
+      (∂b • cross3 h T + ∂c • cross3 T g)) = -∂c
   rw [finiteNodalDot3_smul_right, hsum]
   field_simp [hnorm]
   ring
@@ -130,8 +132,9 @@ theorem finiteNodalNormalVelocity_orthogonal
     dot3_right_cross_eq_zero h T
   have hsecond : dot3 T (cross3 T g) = 0 :=
     dot3_left_cross_eq_zero T g
-  unfold finiteNodalNormalVelocity
-  simp only [T]
+  change dot3 T
+    ((-(1 / normSq3 T)) •
+      (∂b • cross3 h T + ∂c • cross3 T g)) = 0
   rw [finiteNodalDot3_smul_right,
     finiteNodalDot3_add_right,
     finiteNodalDot3_smul_right,
