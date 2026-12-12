@@ -649,3 +649,6 @@ For constant state readout (J), `FiniteUnitaryFeedback.lean` now gives the exact
 
 
 The discrete connection formalization now makes the pullback holonomy relation explicit: a path transported with the pulled-back connection has the same additive transport as its image path, and exact gauge changes do not alter closed-path holonomy. This is the finite path-level counterpart of Proposition 11.2; the smooth differential-form statement remains outside the current formalization.
+
+
+The constant-readout result also gives the exact absolute error from equilibrium. When (0 le r < 1), that error is nonincreasing and equals (r^n) times its initial value after (n) steps. This is a contraction result for the finite scalar recurrence only.
