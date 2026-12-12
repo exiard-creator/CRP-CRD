@@ -46,7 +46,7 @@ theorem pairwiseAvailableBadTransition_diagonal (i : Fin 3) :
 theorem pairwiseAvailableBadTransition_off_diagonal
     (i j : Fin 3) (hij : i ≠ j) :
     pairwiseAvailableBadTransition i j ≠ 1 := by
-  simp [pairwiseAvailableBadTransition, hij]
-  exact (by decide : Equiv.swap 0 1 ≠ 1)
+  simpa [pairwiseAvailableBadTransition, hij] using
+    (by decide : Equiv.swap 0 1 ≠ 1)
 
 end CRPCRD.Omnidirectional
