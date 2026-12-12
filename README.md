@@ -817,3 +817,7 @@ The discrete connection module now records orientation reversal and cyclic invar
 ## Further group-valued path identities
 
 - `CRPCRD/GeneralGroupPathLaws.lean` — Extends the finite non-Abelian transport model with the inverse law for reversed paths, identity transport for a path followed by its reverse, ordered composition of closed-loop holonomies, and composition/reversal laws for transported relational comparisons. The multiplication order is stated explicitly to respect the convention that the first traversed edge acts first. These remain finite algebraic path identities; continuum parallel transport and Stokes' theorem are not claimed.
+
+
+- `CRPCRD/FiniteNodalVelocity.lean` — Proposition 22.14の有限座標モデルを補強し、法線速度に接線方向速度を加えても2つの微分拘束が変わらないこと、接線係数が加えた係数だけ平行移動すること、接線成分を除去すれば一意な法線速度に戻ることを証明します。
+- `CRPCRD/FiniteWinding.lean` — 有限位相増分を任意の開始添字から定義し、区間上の望遠鏡和と中間点での分割則を証明します。各区間の整数巻き数ラベルが連結区間で加算され、全体のラベルと一致することも形式化します。連続円周値写像の位相次数そのものではなく、実数値リフトの有限標本モデルです。

@@ -291,5 +291,61 @@ theorem finiteNodalTangentialCoefficient_unique
   ring
 
 
+/-- Adding an arbitrary tangential velocity does not change either
+differentiated nodal constraint, because the nodal direction is
+orthogonal to both gradients. -/
+theorem finiteNodalVelocity_add_tangent_satisfies_constraints
+    (g h v : Vec3) (dbdt dcdt r : ℝ)
+    (hreal : dot3 g v = -dbdt)
+    (himaginary : dot3 h v = -dcdt) :
+    dot3 g (v + r • cross3 g h) = -dbdt ∧
+      dot3 h (v + r • cross3 g h) = -dcdt := by
+  constructor
+  · rw [finiteNodalDot3_add_right,
+      finiteNodalDot3_smul_right,
+      dot3_left_cross_eq_zero, hreal]
+    ring
+  · rw [finiteNodalDot3_add_right,
+      finiteNodalDot3_smul_right,
+      dot3_right_cross_eq_zero, himaginary]
+    ring
+
+/-- The tangential coefficient changes by exactly r when r times
+the nodal direction is added to a velocity. -/
+theorem finiteNodalTangentialCoefficient_add_tangent
+    (g h v : Vec3) (r : ℝ)
+    (hg : g ≠ 0)
+    (hindependent : ¬ ∃ s : ℝ, h = s • g) :
+    finiteNodalTangentialCoefficient g h
+      (v + r • cross3 g h) =
+        finiteNodalTangentialCoefficient g h v + r := by
+  let T := cross3 g h
+  have hT : T ≠ 0 :=
+    finiteNodalDirection_ne_zero g h hg hindependent
+  have hnorm : normSq3 T ≠ 0 := by
+    intro hz
+    exact hT ((normSq3_eq_zero_iff T).mp hz)
+  dsimp [finiteNodalTangentialCoefficient]
+  rw [finiteNodalDot3_add_right,
+    finiteNodalDot3_smul_right]
+  dsimp [T]
+  field_simp [hnorm]
+  ring
+
+/-- Removing the tangential projection from any velocity satisfying
+the moving-node constraints recovers the unique normal velocity. -/
+theorem finiteNodalVelocity_normal_projection
+    (g h v : Vec3) (dbdt dcdt : ℝ)
+    (hg : g ≠ 0)
+    (hindependent : ¬ ∃ s : ℝ, h = s • g)
+    (hreal : dot3 g v = -dbdt)
+    (himaginary : dot3 h v = -dcdt) :
+    v - finiteNodalTangentialCoefficient g h v • cross3 g h =
+      finiteNodalNormalVelocity g h dbdt dcdt := by
+  have hdecomp := finiteNodalVelocity_decomposition
+    g h v dbdt dcdt hg hindependent hreal himaginary
+  rw [hdecomp]
+  simp
+
 
 end CRPCRD.SpatialClosure

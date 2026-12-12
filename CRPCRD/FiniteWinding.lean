@@ -202,4 +202,90 @@ theorem finitePhaseWinding_preserved_of_constant_shift
   rw [finitePhaseIncrementSum_eq_endpoint_difference] at hwinding ⊢
   linarith
 
+
+/-- Sum of consecutive phase increments on a finite interval
+starting at an arbitrary sample index. -/
+def finitePhaseIncrementSumFrom
+    (θ : ℕ → ℝ) (start length : ℕ) : ℝ :=
+  ∑ i ∈ Finset.range length,
+    (θ (start + i + 1) - θ (start + i))
+
+/-- The phase increments on an arbitrary finite interval telescope
+to the difference of its endpoint values. -/
+theorem finitePhaseIncrementSumFrom_eq_endpoint_difference
+    (θ : ℕ → ℝ) (start length : ℕ) :
+    finitePhaseIncrementSumFrom θ start length =
+      θ (start + length) - θ start := by
+  induction length with
+  | zero =>
+      simp [finitePhaseIncrementSumFrom]
+  | succ n ih =>
+      simp [finitePhaseIncrementSumFrom,
+        Finset.sum_range_succ] at *
+      rw [ih]
+      simp only [Nat.add_succ]
+      ring
+
+/-- Splitting a sampled phase path at an intermediate index
+decomposes its total increment into the two segment increments. -/
+theorem finitePhaseIncrementSumFrom_split
+    (θ : ℕ → ℝ) (start firstLength secondLength : ℕ) :
+    finitePhaseIncrementSumFrom θ start
+        (firstLength + secondLength) =
+      finitePhaseIncrementSumFrom θ start firstLength +
+        finitePhaseIncrementSumFrom θ (start + firstLength)
+          secondLength := by
+  rw [finitePhaseIncrementSumFrom_eq_endpoint_difference,
+    finitePhaseIncrementSumFrom_eq_endpoint_difference,
+    finitePhaseIncrementSumFrom_eq_endpoint_difference]
+  simp only [Nat.add_assoc]
+  ring
+
+/-- A winding label assigned to a phase increment on an arbitrary
+finite interval. -/
+def HasFinitePhaseWindingFrom
+    (θ : ℕ → ℝ) (start length : ℕ) (m : ℤ) : Prop :=
+  finitePhaseIncrementSumFrom θ start length =
+    2 * Real.pi * (m : ℝ)
+
+/-- Winding labels add when a finite lifted phase path is split
+into consecutive segments. -/
+theorem finitePhaseWindingFrom_split
+    (θ : ℕ → ℝ) (start firstLength secondLength : ℕ)
+    (m k : ℤ)
+    (hfirst : HasFinitePhaseWindingFrom θ start firstLength m)
+    (hsecond : HasFinitePhaseWindingFrom θ
+      (start + firstLength) secondLength k) :
+    HasFinitePhaseWindingFrom θ start
+      (firstLength + secondLength) (m + k) := by
+  unfold HasFinitePhaseWindingFrom at *
+  rw [finitePhaseIncrementSumFrom_split,
+    hfirst, hsecond]
+  push_cast
+  ring
+
+/-- If a complete finite phase path has a winding label, the sum
+of the labels of any two consecutive segments is that label,
+provided the segment labels are defined. -/
+theorem finitePhaseWindingFrom_total_unique
+    (θ : ℕ → ℝ) (start firstLength secondLength : ℕ)
+    (m k total : ℤ)
+    (hfirst : HasFinitePhaseWindingFrom θ start firstLength m)
+    (hsecond : HasFinitePhaseWindingFrom θ
+      (start + firstLength) secondLength k)
+    (htotal : HasFinitePhaseWindingFrom θ start
+      (firstLength + secondLength) total) :
+    total = m + k := by
+  have hsum := finitePhaseWindingFrom_split
+    θ start firstLength secondLength m k hfirst hsecond
+  have hreal : (2 * Real.pi) * (total : ℝ) =
+      (2 * Real.pi) * ((m + k : ℤ) : ℝ) := by
+    unfold HasFinitePhaseWindingFrom at hsum htotal
+    rw [htotal] at hsum
+    exact hsum.symm
+  have hpi : 2 * Real.pi ≠ 0 := by positivity
+  have hcast : (total : ℝ) = ((m + k : ℤ) : ℝ) :=
+    mul_left_cancel₀ hpi hreal
+  exact_mod_cast hcast
+
 end CRPCRD
