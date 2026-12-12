@@ -7,9 +7,10 @@ A finite-dimensional energy-balance analogue of Proposition 10.4
 in "Omnidirectional Complementary Relational Dynamics".
 
 The resolved and unresolved coordinates are orthogonal components.
-The full energy balance and the resolved energy balance are stated
-separately; subtracting them identifies the integrated return work
-with the negative unresolved energy and unresolved dissipation.
+Return work is defined as the residual in the resolved energy balance.
+The full energy balance then identifies it with the unresolved energy
+change minus unresolved dissipation. The zero-initial-unresolved case
+recovers the nonpositive return identity in Proposition 10.4.
 This is an algebraic finite ledger, not a Navier–Stokes or PDE proof.
 -/
 
