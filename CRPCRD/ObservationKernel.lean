@@ -110,7 +110,7 @@ theorem sameFiber_future_separation
     B (σ₁ - σ₂) = 0 ∧
       B (U tstar (σ₁ - σ₂)) ≠ 0 := by
   constructor
-  · rw [map_sub, hinitial, sub_self]
+  · rw [B.map_sub, hinitial, sub_self]
   · have hdiff : B (U tstar σ₁ - U tstar σ₂) ≠ 0 :=
       sub_ne_zero.mpr hfuture
     simpa only [map_sub] using hdiff
@@ -149,12 +149,12 @@ theorem sameObservation_iff_difference_mem_kernel
   constructor
   · intro h
     apply LinearMap.mem_ker.mpr
-    rw [map_sub, h, sub_self]
+    rw [B.map_sub, h, sub_self]
   · intro h
     have hzero : B (σ₁ - σ₂) = 0 :=
       LinearMap.mem_ker.mp h
     have hsub : B σ₁ - B σ₂ = 0 := by
-      simpa only [map_sub] using hzero
+      simpa only [B.map_sub] using hzero
     exact sub_eq_zero.mp hsub
 
 /--

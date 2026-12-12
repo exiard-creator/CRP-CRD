@@ -56,31 +56,35 @@ theorem finiteStochasticKernelComp_assoc
     {n : ℕ} (K L M : FiniteStochasticKernel n) :
     finiteStochasticKernelComp (finiteStochasticKernelComp K L) M =
       finiteStochasticKernelComp K (finiteStochasticKernelComp L M) := by
-  apply FiniteStochasticKernel.ext
-  funext i j
-  simp only [finiteStochasticKernelComp]
-  calc
-    (∑ k, (∑ l, K.weight i l * L.weight l k) * M.weight k j) =
-        ∑ k, ∑ l, K.weight i l * L.weight l k * M.weight k j := by
-          apply Finset.sum_congr rfl
-          intro k hk
-          rw [Finset.sum_mul]
-    _ = ∑ l, ∑ k, K.weight i l * L.weight l k * M.weight k j := by
-          rw [Finset.sum_comm]
-    _ = ∑ l, K.weight i l *
-          (∑ k, L.weight l k * M.weight k j) := by
-          apply Finset.sum_congr rfl
-          intro l hl
-          calc
-            (∑ k, K.weight i l * L.weight l k * M.weight k j) =
-                ∑ k, K.weight i l * (L.weight l k * M.weight k j) := by
-                  apply Finset.sum_congr rfl
-                  intro k hk
-                  ring
-            _ = K.weight i l *
-                (∑ k, L.weight l k * M.weight k j) := by
-                  rw [Finset.mul_sum]
-
+  cases K with
+  | mk k hk hkc =>
+    cases L with
+    | mk l hl hlc =>
+      congr 1
+      funext i j
+    simp only [finiteStochasticKernelComp]
+    calc
+      (∑ k, (∑ l, K.weight i l * L.weight l k) * M.weight k j) =
+          ∑ k, ∑ l, K.weight i l * L.weight l k * M.weight k j := by
+            apply Finset.sum_congr rfl
+            intro k hk
+            rw [Finset.sum_mul]
+      _ = ∑ l, ∑ k, K.weight i l * L.weight l k * M.weight k j := by
+            rw [Finset.sum_comm]
+      _ = ∑ l, K.weight i l *
+            (∑ k, L.weight l k * M.weight k j) := by
+            apply Finset.sum_congr rfl
+            intro l hl
+            calc
+              (∑ k, K.weight i l * L.weight l k * M.weight k j) =
+                  ∑ k, K.weight i l * (L.weight l k * M.weight k j) := by
+                    apply Finset.sum_congr rfl
+                    intro k hk
+                    ring
+              _ = K.weight i l *
+                  (∑ k, L.weight l k * M.weight k j) := by
+                    rw [Finset.mul_sum]
+  
 /-- One discrete evolution step by a column-stochastic kernel. -/
 def finiteStochasticEvolution {n : ℕ}
     (K : FiniteStochasticKernel n) (ρ : FiniteProbabilityState n) :
@@ -112,34 +116,40 @@ theorem finiteStochasticEvolution_comp
     (ρ : FiniteProbabilityState n) :
     finiteStochasticEvolution (finiteStochasticKernelComp K L) ρ =
       finiteStochasticEvolution K (finiteStochasticEvolution L ρ) := by
-  apply FiniteProbabilityState.ext
-  funext i
-  change
-    (∑ j, (∑ k, K.weight i k * L.weight k j) * ρ.population j) =
-      ∑ k, K.weight i k *
-        (∑ j, L.weight k j * ρ.population j)
-  calc
-    (∑ j, (∑ k, K.weight i k * L.weight k j) * ρ.population j) =
-        ∑ j, ∑ k, K.weight i k * L.weight k j * ρ.population j := by
-          apply Finset.sum_congr rfl
-          intro j hj
-          rw [Finset.sum_mul]
-    _ = ∑ k, ∑ j, K.weight i k * L.weight k j * ρ.population j := by
-          rw [Finset.sum_comm]
-    _ = ∑ k, K.weight i k *
-          (∑ j, L.weight k j * ρ.population j) := by
-          apply Finset.sum_congr rfl
-          intro k hk
-          calc
-            (∑ j, K.weight i k * L.weight k j * ρ.population j) =
-                ∑ j, K.weight i k * (L.weight k j * ρ.population j) := by
-                  apply Finset.sum_congr rfl
-                  intro j hj
-                  ring
-            _ = K.weight i k *
-                (∑ j, L.weight k j * ρ.population j) := by
-                  rw [Finset.mul_sum]
-
+  cases K with
+  | mk k hk hkc =>
+    cases L with
+    | mk l hl hlc =>
+      cases ρ with
+      | mk p hp hpt =>
+        congr 1
+        funext i
+      change
+        (∑ j, (∑ k, K.weight i k * L.weight k j) * ρ.population j) =
+          ∑ k, K.weight i k *
+            (∑ j, L.weight k j * ρ.population j)
+      calc
+        (∑ j, (∑ k, K.weight i k * L.weight k j) * ρ.population j) =
+            ∑ j, ∑ k, K.weight i k * L.weight k j * ρ.population j := by
+              apply Finset.sum_congr rfl
+              intro j hj
+              rw [Finset.sum_mul]
+        _ = ∑ k, ∑ j, K.weight i k * L.weight k j * ρ.population j := by
+              rw [Finset.sum_comm]
+        _ = ∑ k, K.weight i k *
+              (∑ j, L.weight k j * ρ.population j) := by
+              apply Finset.sum_congr rfl
+              intro k hk
+              calc
+                (∑ j, K.weight i k * L.weight k j * ρ.population j) =
+                    ∑ j, K.weight i k * (L.weight k j * ρ.population j) := by
+                      apply Finset.sum_congr rfl
+                      intro j hj
+                      ring
+                _ = K.weight i k *
+                    (∑ j, L.weight k j * ρ.population j) := by
+                      rw [Finset.mul_sum]
+    
 /-- A finite stochastic evolution preserves every probability state. -/
 theorem finiteStochasticEvolution_preserves_state
     {n : ℕ} (K : FiniteStochasticKernel n)

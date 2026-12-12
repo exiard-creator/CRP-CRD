@@ -64,6 +64,7 @@ theorem groupPathTransport_gauge_covariant
             (groupPathTransport A next rest * A start next) *
               (u start)⁻¹
       rw [ih]
+      simp only [discretePathEndpoint]
       group
 
 /-- The transported relational comparison between the endpoint and
