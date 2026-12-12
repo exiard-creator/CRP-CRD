@@ -79,20 +79,6 @@ theorem groupPathEndpoint_pullback_closed
     discretePathEndpoint (q start) (vertices.map q) = q start := by
   rw [discretePathEndpoint_map, hclosed]
 
-/-- For a closed path, the gauge change of its pulled-back transport
-is conjugation by the gauge element at the mapped base vertex. -/
-theorem groupPathTransport_pullback_closed_gauge_conjugate
-    (q : M → Q) (A : GroupEdgeTransport Q G) (u : Q → G)
-    (start : M) (vertices : List M)
-    (hclosed : discretePathEndpoint start vertices = start) :
-    groupPathTransport
-        (groupPullbackEdgeTransport q (groupEdgeGaugeTransform A u))
-        start vertices =
-      u (q start) *
-        groupPathTransport (groupPullbackEdgeTransport q A)
-          start vertices * (u (q start))⁻¹ := by
-  rw [groupPathTransport_pullback_gauge_covariant, hclosed]
-
 /-- Gauge covariance of a pulled-back group path transport. -/
 theorem groupPathTransport_pullback_gauge_covariant
     (q : M → Q) (A : GroupEdgeTransport Q G) (u : Q → G)
@@ -106,6 +92,20 @@ theorem groupPathTransport_pullback_gauge_covariant
   rw [groupPullbackEdgeTransport_gauge,
     groupPathTransport_gauge_covariant]
   rfl
+
+/-- For a closed path, the gauge change of its pulled-back transport
+is conjugation by the gauge element at the mapped base vertex. -/
+theorem groupPathTransport_pullback_closed_gauge_conjugate
+    (q : M → Q) (A : GroupEdgeTransport Q G) (u : Q → G)
+    (start : M) (vertices : List M)
+    (hclosed : discretePathEndpoint start vertices = start) :
+    groupPathTransport
+        (groupPullbackEdgeTransport q (groupEdgeGaugeTransform A u))
+        start vertices =
+      u (q start) *
+        groupPathTransport (groupPullbackEdgeTransport q A)
+          start vertices * (u (q start))⁻¹ := by
+  rw [groupPathTransport_pullback_gauge_covariant, hclosed]
 
 /-- Pullback of group-valued path transport is functorial under
 composition of vertex maps. This is the path-level consequence of

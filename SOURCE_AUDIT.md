@@ -2157,3 +2157,15 @@ loop or surface integral, principal bundle, or Stokes theorem is
 constructed. The curvature pullback identity in (118) and holonomy
 identity in (119) remain unformalized. A pinned Lean 4.19.0 build
 has not been run in this environment.
+
+
+## Declaration-order correction in finite group pullback
+
+A source review found that the closed-loop pullback gauge-conjugation
+corollary referred to `groupPathTransport_pullback_gauge_covariant`
+before that theorem was declared. The theorem block has been moved
+above the corollary. Lean declarations are sequential, so the former
+order was invalid even though the intended algebraic identity was
+correct. The theorem statements and mathematical assumptions were
+not changed. The affected module still requires a pinned Lean build
+to confirm the full dependency chain.

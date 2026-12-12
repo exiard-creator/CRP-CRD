@@ -877,3 +877,6 @@ The non-Abelian quadrilateral results now include pullback compatibility for bot
 ### Continuous real one-form pullback
 
 `CRPCRD/GeneralOneFormPullback.lean` formalizes the Fréchet-calculus part of Proposition 11.2, equation (118). Real one-forms are represented by pointwise continuous linear functionals, and pullback is defined by composition with the Fréchet derivative. The module proves additivity, functoriality under composition, and the exact gauge-shift identity q*(A + dχ) = q*A + d(χ ∘ q), under the stated pointwise differentiability assumptions. This is a continuous-calculus result rather than a finite graph identity. It does not yet define the exterior derivative of a general one-form, curvature, loop or surface integration, principal bundles, or Stokes' theorem; equation (119) and the curvature equality in (118) remain unformalized.
+
+
+A source-order review also corrected the declaration order in `GeneralGroupTransportPullback.lean`: the general pullback gauge-covariance theorem now precedes the closed-loop corollary that uses it. This is a Lean declaration-scope correction; the theorem statements and assumptions are unchanged.
