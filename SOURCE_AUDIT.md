@@ -1481,3 +1481,16 @@ stronger than the unweighted finite-horizon accumulation bound at the
 single-step level. The iterated weighted discrete-convolution estimate
 and continuous-time trace-class variation-of-constants formula remain
 unformalized. Lean build verification is pending.
+
+
+### Coercive discrete variation of constants with weighted forcing
+
+The finite-dimensional coercive implicit scheme now has an iterated
+weighted-forcing estimate. With `ρ = 1/(1+τκ₀)`, the recurrence
+`uₙ₊₁ = Rτ⁻¹(uₙ + τfₙ₊₁)` satisfies
+`‖uₙ‖ ≤ ρⁿ‖u₀‖ + τ Σₖ₌₀ⁿ⁻¹ ρ^(n−1−k)‖fₖ₊₁‖`.
+This follows by induction from the coercive inverse-resolvent bound;
+earlier forcing terms acquire one additional factor of `ρ` at each
+subsequent step. It is a discrete finite-dimensional convolution
+estimate, not the continuous-time integral formula or trace-class
+well-posedness result in Theorem 11.1. Lean build verification is pending.
