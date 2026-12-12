@@ -46,11 +46,12 @@ theorem quadraticNode_singular_at_zero
     (x y : ℝ) (hnode : IsQuadraticNode 0 x y) :
     x = 0 ∧ y = 0 ∧ quadraticNodeJacobian x = 0 := by
   rcases hnode with ⟨hx, hy⟩
-  dsimp [quadraticNodeRealPart, quadraticNodeImagPart] at hx hy
-  have hxzero : x = 0 := (sq_eq_zero_iff).mp (by nlinarith)
-  subst x
-  simp [quadraticNodeJacobian] at *
-  exact ⟨rfl, hy, rfl⟩
+  have hx' : x ^ 2 = 0 := by
+    simpa [quadraticNodeRealPart] using hx
+  have hxzero : x = 0 := (sq_eq_zero_iff).mp hx'
+  refine ⟨hxzero, ?_, ?_⟩
+  · simpa [quadraticNodeImagPart] using hy
+  · simp [quadraticNodeJacobian, hxzero]
 
 /-- Every positive-parameter node lies on one of the two branches
 x = ±√t. -/
@@ -71,7 +72,7 @@ theorem quadraticNode_x_eq_pm_sqrt
 /-- For t > 0, the two normal-form nodal branches are distinct
 and both are actual nodes (with arbitrary z-coordinate). -/
 theorem quadraticNode_two_branches
-    (t z : ℝ) (ht : 0 < t) :
+    (t : ℝ) (ht : 0 < t) :
     IsQuadraticNode t (Real.sqrt t) 0 ∧
       IsQuadraticNode t (-Real.sqrt t) 0 ∧
       Real.sqrt t ≠ -Real.sqrt t := by
@@ -95,7 +96,8 @@ theorem quadraticNodeJacobian_positive_branch
     (t : ℝ) (ht : 0 < t) :
     0 < quadraticNodeJacobian (Real.sqrt t) := by
   dsimp [quadraticNodeJacobian]
-  positivity
+  have hsqrt : 0 < Real.sqrt t := Real.sqrt_pos.2 ht
+  linarith
 
 /-- The transverse Jacobian is negative on the negative branch. -/
 theorem quadraticNodeJacobian_negative_branch
