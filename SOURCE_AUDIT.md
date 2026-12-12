@@ -1735,3 +1735,8 @@ These latest additions have been committed and fetched back from the repository.
 ### Theorem 9.7 — finite complete dephasing and irreversible diagonal reduction
 
 Added `CRPCRD/FiniteDiagonalDephasing.lean`. The finite diagonal-reduction map is proved to preserve diagonal entries, erase off-diagonal entries, and be idempotent. A concrete two-component pure-kernel pair has identical diagonal populations and distinct off-diagonal relational entries, so both reduce to the same diagonal kernel. This establishes non-injectivity of diagonal reduction on the exhibited pure kernels and makes the loss of relative-phase information explicit. The witness is an unnormalized equal-magnitude sign pair; normalization is not needed for the non-injectivity argument. This is a finite algebraic counterpart of Theorem 9.7, not a formalization of the full quantum dephasing channel on arbitrary density operators. Lean build verification is pending.
+
+
+### Proposition 22.9 — exact finite first variation of transverse shear
+
+Added `CRPCRD/FiniteTransverseShearEvolution.lean`. For the coordinate Hodge-dual representation by a cross product, the module proves an exact finite-increment expansion under simultaneous perturbations of both one-form inputs. It isolates the linear first-variation term and the quadratic increment remainder. When the initial shear vanishes, the linear source is the sum of the contribution from variation of the density gradient and the contribution from variation of the gauge-invariant phase one-form. This is a finite algebraic counterpart of equations (231)–(232); it does not formalize smooth time-dependent fields, exterior differentiation, or well-posedness of the coupled PDE. Lean build verification is pending.
