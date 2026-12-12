@@ -30,7 +30,7 @@ theorem finitePointerProjector_range_invariant
     (hcomm : P.map.comp H = H.comp P.map) :
     ∀ v, P.map v = v → P.map (H v) = H v := by
   intro v hv
-  have hc := congrFun hcomm v
+  have hc := (LinearMap.ext_iff.mp hcomm) v
   rw [hc, hv]
 
 /-- Commutation with an interaction generator makes the projector
@@ -41,7 +41,7 @@ theorem finitePointerProjector_kernel_invariant
     (hcomm : P.map.comp H = H.comp P.map) :
     ∀ v, P.map v = 0 → P.map (H v) = 0 := by
   intro v hv
-  have hc := congrFun hcomm v
+  have hc := (LinearMap.ext_iff.mp hcomm) v
   rw [hc, hv]
   simp
 
@@ -55,10 +55,11 @@ theorem finitePointerProjector_commutes_of_invariant
     P.map.comp H = H.comp P.map := by
   ext v
   have hidem : P.map (P.map v) = P.map v :=
-    congrFun P.idempotent v
+    (LinearMap.ext_iff.mp P.idempotent) v
   have hdecomp : v = P.map v + (v - P.map v) := by abel
   have hker : P.map (v - P.map v) = 0 := by
-    simp [map_sub, hidem]
+    rw [P.map.map_sub, hidem]
+    simp
   calc
     P.map (H v) =
         P.map (H (P.map v + (v - P.map v))) := by rw [hdecomp]

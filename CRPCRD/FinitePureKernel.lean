@@ -295,7 +295,8 @@ theorem pureKernelOperator_residual_orthogonal_of_unit
     (hunit : (∑ i, ψ i ^ 2) = 1) :
     (∑ i, ψ i * (f i - pureKernelOperator ψ f i)) = 0 := by
   rw [Finset.sum_sub_distrib]
-  rw [pureKernelOperator_state_pairing_eq, hunit]
+  rw [pureKernelOperator_state_pairing_eq]
+  rw [hunit]
   simp [pow_two]
   ring
 

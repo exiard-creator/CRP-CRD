@@ -69,7 +69,6 @@ theorem finiteCHSHOperator_sq_of_A_commute
   rw [finiteCHSHOperator_sq A₀ A₁ B₀ B₁
     hA₀ hA₁ hB₀ hB₁ hA₀B₀ hA₀B₁ hA₁B₀ hA₁B₁]
   simp [finiteOperatorCommutator, hAcomm]
-  ring
 
 /-- Symmetric version: commuting B observables also remove the correction. -/
 theorem finiteCHSHOperator_sq_of_B_commute
@@ -86,6 +85,5 @@ theorem finiteCHSHOperator_sq_of_B_commute
   rw [finiteCHSHOperator_sq A₀ A₁ B₀ B₁
     hA₀ hA₁ hB₀ hB₁ hA₀B₀ hA₀B₁ hA₁B₀ hA₁B₁]
   simp [finiteOperatorCommutator, hBcomm]
-  ring
 
 end CRPCRD
