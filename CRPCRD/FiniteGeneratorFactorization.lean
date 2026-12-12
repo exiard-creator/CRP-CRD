@@ -82,14 +82,14 @@ theorem finiteSpatialGenerator_unique
     (hfactor : K = (-J) * Ω) :
     Ω = finiteSpatialGenerator J K := by
   unfold finiteSpatialGenerator
-  have h : J * K = Ω := by
+  have hJneg : J * (-J) = 1 := by
     calc
-      J * K = J * ((-J) * Ω) := by rw [hfactor]
-      _ = (J * (-J)) * Ω := by rw [mul_assoc]
-      _ = -(J * J) * Ω := by simp
-      _ = -((-1) * Ω) := by rw [hsquare]
-      ring
-      _ = Ω := by ring
+      J * (-J) = -(J * J) := by simp
+      _ = -(-1) := by rw [hsquare]
+      _ = 1 := by norm_num
+  have h : J * K = Ω := by
+    rw [hfactor, ← mul_assoc, hJneg]
+    simp
   exact h.symm
 
 end CRPCRD

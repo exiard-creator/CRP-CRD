@@ -31,7 +31,8 @@ def pairExchange (x : RealPair) : RealPair :=
 /-- The exchange squares to minus the identity. -/
 theorem pairExchange_square (x : RealPair) :
     pairExchange (pairExchange x) = -x := by
-  simp [pairExchange]
+  rcases x with ⟨a, b⟩
+  rfl
 
 /-- The exchange preserves the positive quadratic norm. -/
 theorem pairExchange_normSq (x : RealPair) :
@@ -108,7 +109,7 @@ is multiplication by the imaginary unit.
 theorem pairExchange_complexCorrespondence (x : RealPair) :
     pairToComplex (pairExchange x) =
       Complex.I * pairToComplex x := by
-  ext <;> simp [pairToComplex, pairExchange, Complex.mul_re, Complex.mul_im]
+  apply Complex.ext <;> simp [pairToComplex, pairExchange, Complex.mul_re, Complex.mul_im]
 
 /--
 A rotation with coefficients c and s preserves the pair norm whenever

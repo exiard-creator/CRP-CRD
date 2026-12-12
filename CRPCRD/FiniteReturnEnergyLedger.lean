@@ -117,10 +117,14 @@ theorem finiteResolvedReturnWork_nonpos
   have hnorm : 0 ≤ finiteLedgerNormSq y₁ := by
     unfold finiteLedgerNormSq
     exact Finset.sum_nonneg (fun i hi => sq_nonneg (y₁ i))
-  exact neg_nonpos.mpr
-    (add_nonneg
+  have hsum :
+      0 ≤ (1 / 2 : ℝ) * finiteLedgerNormSq y₁ + ν * Dᵧ :=
+    add_nonneg
       (mul_nonneg (by norm_num : (0 : ℝ) ≤ (1 / 2 : ℝ)) hnorm)
-      (mul_nonneg hν hDᵧ))
+      (mul_nonneg hν hDᵧ)
+  rw [show -(1 / 2 : ℝ) * finiteLedgerNormSq y₁ - ν * Dᵧ =
+    -((1 / 2 : ℝ) * finiteLedgerNormSq y₁ + ν * Dᵧ) by ring]
+  exact neg_nonpos.mpr hsum
 
 /-- In the inviscid finite ledger, return work is exactly minus the
 unresolved energy acquired from a zero initial unresolved state. -/
@@ -132,8 +136,13 @@ theorem finiteResolvedReturnWork_inviscid
           finiteLedgerNormSq x₀) = 0) :
     finiteResolvedReturnWork x₀ x₁ 0 0 =
       -(1 / 2 : ℝ) * finiteLedgerNormSq y₁ := by
+  have hfull' :
+      (1 / 2 : ℝ) *
+        (finiteLedgerNormSq x₁ + finiteLedgerNormSq y₁ -
+          finiteLedgerNormSq x₀) = -0 * (0 + 0) := by
+    simpa using hfull
   have h := finiteResolvedReturnWork_eq_negative_unresolved_ledger
-    x₀ x₁ y₁ 0 0 0 hfull
+    x₀ x₁ y₁ 0 0 0 hfull'
   simpa using h
 
 /-- A two-coordinate skew generator used to exhibit metric-dependent

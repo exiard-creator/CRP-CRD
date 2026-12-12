@@ -89,7 +89,7 @@ theorem oneDimensional_branchWeight_counterexample :
 
 /-- The complex Hilbert space ℂ has complex dimension one. -/
 theorem complex_finrank_eq_one :
-    finrank ℂ ℂ = 1 := by
+    Module.finrank ℂ ℂ = 1 := by
   simp
 
 end

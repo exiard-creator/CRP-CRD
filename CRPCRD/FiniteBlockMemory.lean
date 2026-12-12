@@ -70,7 +70,10 @@ theorem finiteBlock_resolved_no_memory
     | zero =>
         simp [finiteBlockMemory, finiteResolvedMemory]
     | succ n ih =>
-        simp [finiteBlockMemory, finiteResolvedMemory, ih, hy]
+        change A * finiteBlockMemory A B C D z₀ n +
+          B * (finiteBlockEvolution A B C D z₀ n).2 = 0
+        rw [ih, hy n]
+        ring
   rw [hmem]
   ring
 
