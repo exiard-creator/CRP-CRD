@@ -842,3 +842,8 @@ The additive and non-Abelian finite-path modules now prove cancellation of an im
 
 
 The internal backtrack reduction is also recorded at the level of path endpoints and closed-loop holonomy: inserting the spur preserves the endpoint, and therefore preserves closedness and the based loop transport whenever the original path is closed.
+
+
+### Nodal-pair balance and general Hodge degree
+- `CRPCRD/FiniteNodalDegreeBalance.lean` — Extends the explicit normal form of Proposition 22.16. It proves exact cancellation of the two regular branches' signed transverse Jacobians, equal speed magnitudes, and the reciprocal square-root speed scale obtained from the branch constraint. These are identities for the displayed normal form, not a general moving-nodal-line theorem or global topological degree conservation.
+- `CRPCRD/GeneralHodgeDegree.lean` — General natural-number degree bookkeeping for the Hodge complement of a k-form in n dimensions. It proves degree-complement involution, the same-degree condition n=2k, the three-dimensional two-form-to-one-form criterion, and the seven-dimensional degree-five contrast. It does not construct the geometric Hodge-star operator.

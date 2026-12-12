@@ -101,3 +101,5 @@ import CRPCRD.GeneralGroupTransportPullback
 
 import CRPCRD.GeneralGroupTriangleHolonomy
 import CRPCRD.GeneralGroupPathLaws
+import CRPCRD.FiniteNodalDegreeBalance
+import CRPCRD.GeneralHodgeDegree

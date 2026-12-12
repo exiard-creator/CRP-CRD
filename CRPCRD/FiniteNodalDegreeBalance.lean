@@ -1,0 +1,85 @@
+import Mathlib
+import CRPCRD.FiniteNodalCreation
+
+/-!
+# Signed balance and branch-speed identities for nodal pair creation
+
+This module extends the explicit normal form in Proposition 22.16 of
+"Complementary Relational Dynamics and Three-Dimensional Closure".
+
+It records exact cancellation of the two transverse Jacobians and the
+reciprocal square-root scale obtained from the branch constraint.
+These are identities for the displayed branches, not a general
+existence theorem for moving nodal lines or global degree conservation.
+-/
+
+namespace CRPCRD.SpatialClosure
+
+/-- Algebraic positive-branch speed scale for x(t) = √t. -/
+def quadraticNodePositiveBranchSpeed (t : ℝ) : ℝ :=
+  1 / (2 * Real.sqrt t)
+
+/-- Algebraic negative-branch speed scale for x(t) = -√t. -/
+def quadraticNodeNegativeBranchSpeed (t : ℝ) : ℝ :=
+  -(1 / (2 * Real.sqrt t))
+
+/-- The positive branch speed solves 2 x ẋ = 1 at x = √t. -/
+theorem quadraticNode_positive_branch_speed_constraint
+    (t : ℝ) (ht : 0 < t) :
+    2 * Real.sqrt t * quadraticNodePositiveBranchSpeed t = 1 := by
+  have hs : 0 < Real.sqrt t := Real.sqrt_pos.2 ht
+  dsimp [quadraticNodePositiveBranchSpeed]
+  field_simp
+  <;> ring
+
+/-- The negative branch speed solves 2 x ẋ = 1 at x = -√t. -/
+theorem quadraticNode_negative_branch_speed_constraint
+    (t : ℝ) (ht : 0 < t) :
+    2 * (-Real.sqrt t) * quadraticNodeNegativeBranchSpeed t = 1 := by
+  have hs : 0 < Real.sqrt t := Real.sqrt_pos.2 ht
+  dsimp [quadraticNodeNegativeBranchSpeed]
+  field_simp
+  <;> ring
+
+/-- Both regular branches have the same speed magnitude. -/
+theorem quadraticNode_branch_speed_abs_equal
+    (t : ℝ) (ht : 0 < t) :
+    |quadraticNodePositiveBranchSpeed t| =
+      |quadraticNodeNegativeBranchSpeed t| := by
+  have hs : 0 < Real.sqrt t := Real.sqrt_pos.2 ht
+  have hp : 0 < quadraticNodePositiveBranchSpeed t := by
+    dsimp [quadraticNodePositiveBranchSpeed]
+    positivity
+  have hn : quadraticNodeNegativeBranchSpeed t < 0 := by
+    dsimp [quadraticNodeNegativeBranchSpeed]
+    positivity
+  rw [abs_of_pos hp, abs_of_neg hn]
+  simp [quadraticNodePositiveBranchSpeed,
+    quadraticNodeNegativeBranchSpeed]
+
+/-- The signed transverse Jacobian contributions of the two
+regular branches cancel exactly. -/
+theorem quadraticNode_pair_signed_jacobian_balance
+    (t : ℝ) :
+    quadraticNodeJacobian (Real.sqrt t) +
+      quadraticNodeJacobian (-Real.sqrt t) = 0 := by
+  exact quadraticNode_pair_jacobian_sum_zero t
+
+/-- The positive branch's speed scale has reciprocal square-root
+scaling: multiplying it by √t gives exactly 1/2. -/
+theorem quadraticNode_positive_speed_times_sqrt
+    (t : ℝ) (ht : 0 < t) :
+    Real.sqrt t * quadraticNodePositiveBranchSpeed t = 1 / 2 := by
+  have hs : 0 < Real.sqrt t := Real.sqrt_pos.2 ht
+  dsimp [quadraticNodePositiveBranchSpeed]
+  field_simp
+  <;> ring
+
+/-- The negative branch has the opposite signed speed scale. -/
+theorem quadraticNode_negative_speed_eq_neg_positive
+    (t : ℝ) :
+    quadraticNodeNegativeBranchSpeed t =
+      -quadraticNodePositiveBranchSpeed t := by
+  rfl
+
+end CRPCRD.SpatialClosure
