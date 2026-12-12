@@ -436,3 +436,8 @@ coercivity による一段階評価を、任意の離散軌道に反復適用す
 ### 時間依存 forcing を含む coercive 一段階評価
 
 coercivity による逆 resolvent の鋭い評価を、時間依存 forcing を含む一段階更新へ適用した。uₙ₊₁ = Rτ⁻¹(uₙ + τfₙ₊₁) に対して、‖uₙ₊₁‖ ≤ (‖uₙ‖ + τ‖fₙ₊₁‖)/(1+τκ₀) を証明する。したがって、forcing がない成分はスペクトルギャップ因子で収縮し、forcing の寄与も同じ resolvent によって減衰する。これは有限次元での一段階評価であり、重み付き離散畳み込みの反復評価と連続時間公式は別の課題として残る。Leanビルド検証は未実施。
+
+
+### coercivity に基づく時間依存 forcing の重み付き離散 variation-of-constants
+
+一般の対称 implicit connection モジュールに、時間依存 forcing の一段階評価を反復した重み付き評価を追加した。`ρ = 1/(1+τκ₀)` とすると、`uₙ₊₁ = Rτ⁻¹(uₙ + τfₙ₊₁)` に対して `‖uₙ‖ ≤ ρⁿ‖u₀‖ + τ∑ₖ₌₀ⁿ⁻¹ ρ^(n−1−k)‖fₖ₊₁‖` を証明する。初期状態は幾何的に減衰し、各 forcing 増分はその後に適用される implicit step の回数に応じて重み付けされる。これは有限次元の離散畳み込み型 variation-of-constants 評価である。定理11.1の連続時間積分評価や trace-class 発展を証明したものではない。Leanビルド検証は未実施。
