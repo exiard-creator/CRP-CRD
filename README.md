@@ -588,3 +588,8 @@ A corollary now turns this into a uniform guarantee: if each of the four corner 
 ### Finite complete dephasing and loss of relational information
 
 Added `CRPCRD/FiniteDiagonalDephasing.lean`, a finite-matrix formalization of the diagonal reduction in Theorem 9.7, equations (96)–(98). The map preserves every diagonal population, annihilates every off-diagonal relation, and is idempotent. A two-component pair of pure kernels has identical diagonal entries but different off-diagonal entries; its diagonal reductions therefore coincide although the original kernels differ. This gives an explicit finite witness that diagonal reduction is non-injective and loses relative-phase information. The witness uses equal-magnitude components with a relative sign, which is sufficient for the algebraic non-injectivity statement; the paper's normalized complex-phase example remains the cited presentation. Lean build verification is pending.
+
+
+### First variation of transverse shear
+
+Added `CRPCRD/FiniteTransverseShearEvolution.lean` as a finite-coordinate counterpart of Proposition 22.9, equations (231)–(232). The cross-product representation of the Hodge-dual shear is expanded exactly under simultaneous finite increments of the density-gradient and phase one-form inputs. The identity separates the linear source term from the quadratic remainder. At a zero-shear state, the first-order coefficient is therefore the sum of the two input-variation contributions. This is an algebraic directional-variation theorem; it does not assert differentiability, existence, or stability of solutions to the coupled PDE. Lean build verification is pending.
