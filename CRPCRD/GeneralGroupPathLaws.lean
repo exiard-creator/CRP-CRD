@@ -31,6 +31,9 @@ theorem groupPathTransport_reverse
       (discretePathEndpoint start vertices)
       (discretePathReverseVertices start vertices) =
         (groupPathTransport A start vertices)⁻¹ := by
+  have hA' : ∀ x y, A y x = A x y ^ (-1 : ℤ) := by
+    intro x y
+    simpa only [zpow_neg_one] using hA x y
   induction vertices generalizing start with
   | nil =>
       simp [groupPathTransport, discretePathEndpoint,
@@ -129,42 +132,42 @@ theorem groupTransportedRelationalComparison_cancel_endpoint_spur
 
 
 /-- Inserting an immediately reversed edge pair between an arbitrary
-prefix and suffix leaves the full ordered path transport unchanged. -/
+pre and suffix leaves the full ordered path transport unchanged. -/
 theorem groupPathTransport_cancel_internal_spur
     (A : GroupEdgeTransport V G)
     (hA : ∀ x y, A y x = (A x y)⁻¹)
-    (start : V) (prefix suffix : List V) (next : V) :
+    (start : V) (pre suffix : List V) (next : V) :
     groupPathTransport A start
-      (prefix ++
-        ([next, discretePathEndpoint start prefix] ++ suffix)) =
-      groupPathTransport A start (prefix ++ suffix) := by
-  let pivot := discretePathEndpoint start prefix
+      (pre ++
+        ([next, discretePathEndpoint start pre] ++ suffix)) =
+      groupPathTransport A start (pre ++ suffix) := by
+  let pivot := discretePathEndpoint start pre
   have hspur : groupPathTransport A pivot [next, pivot] = 1 := by
     simp [groupPathTransport, hA]
   calc
     groupPathTransport A start
-        (prefix ++ ([next, pivot] ++ suffix)) =
+        (pre ++ ([next, pivot] ++ suffix)) =
         (groupPathTransport A pivot suffix *
           groupPathTransport A pivot [next, pivot]) *
-          groupPathTransport A start prefix := by
+          groupPathTransport A start pre := by
             rw [groupPathTransport_append, groupPathTransport_append]
             rfl
     _ = groupPathTransport A pivot suffix *
-          groupPathTransport A start prefix := by
+          groupPathTransport A start pre := by
             rw [hspur]
             simp
-    _ = groupPathTransport A start (prefix ++ suffix) := by
+    _ = groupPathTransport A start (pre ++ suffix) := by
             rw [groupPathTransport_append]
             rfl
 
 /-- The endpoint is unchanged by inserting a reversed edge pair
-between any prefix and suffix. -/
+between any pre and suffix. -/
 theorem groupPathEndpoint_cancel_internal_spur
-    (start : V) (prefix suffix : List V) (next : V) :
+    (start : V) (pre suffix : List V) (next : V) :
     discretePathEndpoint start
-      (prefix ++
-        ([next, discretePathEndpoint start prefix] ++ suffix)) =
-      discretePathEndpoint start (prefix ++ suffix) := by
+      (pre ++
+        ([next, discretePathEndpoint start pre] ++ suffix)) =
+      discretePathEndpoint start (pre ++ suffix) := by
   rw [discretePathEndpoint_append, discretePathEndpoint_append]
   rfl
 
@@ -173,12 +176,12 @@ immediate backtrack inserted at any internal path vertex. -/
 theorem groupTransportedRelationalComparison_cancel_internal_spur
     (A : GroupEdgeTransport V G)
     (hA : ∀ x y, A y x = (A x y)⁻¹)
-    (ψ : V → G) (start : V) (prefix suffix : List V) (next : V) :
+    (ψ : V → G) (start : V) (pre suffix : List V) (next : V) :
     groupTransportedRelationalComparison A ψ start
-      (prefix ++
-        ([next, discretePathEndpoint start prefix] ++ suffix)) =
+      (pre ++
+        ([next, discretePathEndpoint start pre] ++ suffix)) =
       groupTransportedRelationalComparison A ψ start
-        (prefix ++ suffix) := by
+        (pre ++ suffix) := by
   unfold groupTransportedRelationalComparison
   rw [groupPathEndpoint_cancel_internal_spur,
     groupPathTransport_cancel_internal_spur A hA]
@@ -189,17 +192,17 @@ immediate backtrack is inserted into a based loop. -/
 theorem groupClosedPathTransport_cancel_internal_spur
     (A : GroupEdgeTransport V G)
     (hA : ∀ x y, A y x = (A x y)⁻¹)
-    (start : V) (prefix suffix : List V) (next : V)
-    (hclosed : discretePathEndpoint start (prefix ++ suffix) = start) :
+    (start : V) (pre suffix : List V) (next : V)
+    (hclosed : discretePathEndpoint start (pre ++ suffix) = start) :
     discretePathEndpoint start
-      (prefix ++
-        ([next, discretePathEndpoint start prefix] ++ suffix)) = start ∧
+      (pre ++
+        ([next, discretePathEndpoint start pre] ++ suffix)) = start ∧
     groupPathTransport A start
-      (prefix ++
-        ([next, discretePathEndpoint start prefix] ++ suffix)) =
-      groupPathTransport A start (prefix ++ suffix) := by
+      (pre ++
+        ([next, discretePathEndpoint start pre] ++ suffix)) =
+      groupPathTransport A start (pre ++ suffix) := by
   constructor
   · rw [groupPathEndpoint_cancel_internal_spur, hclosed]
-  · exact groupPathTransport_cancel_internal_spur A hA start prefix suffix next
+  · exact groupPathTransport_cancel_internal_spur A hA start pre suffix next
 
 end CRPCRD.Omnidirectional
