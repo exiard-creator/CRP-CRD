@@ -466,4 +466,55 @@ theorem symmetricImplicitConnection_forced_iterated_bound
           simp [sub_add, add_sub]
 
 
+/-- Finite-horizon variation-of-constants bound for time-dependent
+forcing in the finite-dimensional implicit scheme. The forcing need
+not be constant: the solution norm is bounded by its initial norm
+plus the accumulated norms of the forcing increments. -/
+theorem symmetricImplicitConnection_forced_finite_horizon_bound
+    [FiniteDimensional ℝ E]
+    (K : E →ₗ[ℝ] E)
+    (hpos : ∀ z, 0 ≤ @inner ℝ E _ (K z) z)
+    (τ : ℝ) (hτ : 0 ≤ τ)
+    (f : ℕ → E) (u : ℕ → E)
+    (hstep : ∀ n,
+      u (n + 1) =
+        (symmetricImplicitConnectionResolventEquiv K hpos τ hτ).symm
+          (u n + τ • f (n + 1))) :
+    ∀ n, ‖u n‖ ≤ ‖u 0‖ +
+      ∑ k ∈ Finset.range n, τ * ‖f (k + 1)‖ := by
+  intro n
+  induction n with
+  | zero =>
+      simp
+  | succ n ih =>
+      have hnonexp :=
+        symmetricImplicitConnectionResolventEquiv_inverse_nonexpansive
+          K hpos τ hτ (u n + τ • f (n + 1)) 0
+      have hzero :
+          (symmetricImplicitConnectionResolventEquiv K hpos τ hτ).symm 0 = 0 :=
+        map_zero _
+      have hlocal :
+          ‖u (n + 1)‖ ≤ ‖u n + τ • f (n + 1)‖ := by
+        rw [hstep n, hzero] at hnonexp
+        simpa using hnonexp
+      have htriangle :
+          ‖u n + τ • f (n + 1)‖ ≤
+            ‖u n‖ + τ * ‖f (n + 1)‖ := by
+        calc
+          ‖u n + τ • f (n + 1)‖ ≤
+              ‖u n‖ + ‖τ • f (n + 1)‖ := norm_add_le _ _
+          _ = ‖u n‖ + τ * ‖f (n + 1)‖ := by
+              simp [norm_smul, Real.norm_eq_abs, abs_of_nonneg hτ]
+      calc
+        ‖u (n + 1)‖ ≤ ‖u n‖ + τ * ‖f (n + 1)‖ :=
+          le_trans hlocal htriangle
+        _ ≤ (‖u 0‖ +
+              ∑ k ∈ Finset.range n, τ * ‖f (k + 1)‖) +
+              τ * ‖f (n + 1)‖ := add_le_add_right ih _
+        _ = ‖u 0‖ +
+              ∑ k ∈ Finset.range (n + 1), τ * ‖f (k + 1)‖ := by
+                rw [Finset.sum_range_succ]
+                ring
+
+
 end CRPCRD.Omnidirectional
