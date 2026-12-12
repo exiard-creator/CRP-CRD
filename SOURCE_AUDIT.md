@@ -2307,8 +2307,11 @@ element to every ordered pair of three indices. Diagonal values are
 the identity and off-diagonal values are non-identity, but the
 composition law fails on the triple (0,1,2). Thus pairwise
 availability, even with normalized diagonal values, does not imply
-the triple-overlap/cocycle condition. The example uses the abstract
-group `Additive ℤ`; it is not a continuous U(1) bundle construction.
+the triple-overlap/cocycle condition. The example uses the permutation group of the three-element set:
+all off-diagonal transitions are the same transposition. In addition
+to normalized diagonal values, the data are symmetric under reversal
+of each pair, yet the triple-composition law still fails. It is a
+finite group counterexample, not a continuous U(1) bundle construction.
 
 Together with `FinitePairwiseKernelCounterexample.lean`, this
 separates two independent admissibility conditions named in
