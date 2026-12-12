@@ -2392,3 +2392,14 @@ law for every finite degree. These are structural pullback laws; they
 do not supply the missing general nonlinear exterior-derivative,
 Stokes, or holonomy results. The additions have not been verified by
 a pinned Lean 4.19.0 build.
+
+
+### Field-level composition laws
+
+The one-form and arbitrary-degree differential-form pullback modules
+now package the pointwise chain-rule composition results as equalities
+of complete form fields under global differentiability of both maps.
+This strengthens the interface needed for later differentiation of
+pullback identities. It does not establish naturality of the exterior
+derivative for general nonlinear maps. Build verification remains
+outstanding.

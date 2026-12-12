@@ -140,6 +140,22 @@ theorem pullbackDifferentialForm_id
   simp [pullbackDifferentialForm]
 
 
+/-- Under global differentiability assumptions, pullback functoriality
+holds as an equality of differential-form fields. -/
+theorem pullbackDifferentialForm_comp_fun
+    {E F G : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G]
+    (q : F → G) (r : E → F) {k : ℕ}
+    (ω : RealDifferentialForm G k)
+    (hq : Differentiable ℝ q) (hr : Differentiable ℝ r) :
+    pullbackDifferentialForm r (pullbackDifferentialForm q ω) =
+      pullbackDifferentialForm (q ∘ r) ω := by
+  funext x
+  exact pullbackDifferentialForm_comp q r ω x (hq (r x)) (hr x)
+
+
 /-- A continuous real two-form on a real normed vector space. -/
 abbrev RealTwoForm (E : Type*)
     [NormedAddCommGroup E] [NormedSpace ℝ E] :=

@@ -177,4 +177,19 @@ theorem pullbackOneForm_const
   ext v
   simp [pullbackOneForm]
 
+
+/-- Under global differentiability assumptions, the pointwise
+composition law assembles into equality of one-form fields. -/
+theorem pullbackOneForm_comp_fun
+    {E F G : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G]
+    (q : F → G) (r : E → F) (A : RealOneForm G)
+    (hq : Differentiable ℝ q) (hr : Differentiable ℝ r) :
+    pullbackOneForm r (pullbackOneForm q A) =
+      pullbackOneForm (q ∘ r) A := by
+  funext x
+  exact pullbackOneForm_comp q r A x (hq (r x)) (hr x)
+
 end CRPCRD.Omnidirectional

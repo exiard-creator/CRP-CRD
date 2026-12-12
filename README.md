@@ -927,3 +927,15 @@ CRPCRD/CoordinateAbelianCurvature.lean additionally proves that negating a diffe
 
 
 The finite Hermitian-current development also proves that the flux across a region boundary reverses sign when the region is replaced by its complement, and that the instantaneous density-rate sums of the two complementary regions cancel. These are partition-level consequences of the finite discrete continuity equation; they are not a continuum PDE proof.
+
+
+### Global functoriality of continuous pullbacks
+
+The one-form and arbitrary-degree differential-form pullback modules
+now lift their pointwise composition identities to equalities of
+whole form fields when both maps are globally differentiable. This
+field-level interface is useful for subsequent derivative arguments:
+it avoids treating a pointwise identity as though it were already an
+identity between fields. The result remains a pullback-functoriality
+statement and does not assert commutation with exterior differentiation.
+The new declarations have not been build-verified with Lean 4.19.0.
