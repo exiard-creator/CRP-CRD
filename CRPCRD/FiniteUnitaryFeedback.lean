@@ -424,10 +424,12 @@ theorem finiteConnectionTrajectory_constant_readout
         r * (finiteConnectionEquilibrium r λ J +
             r ^ n * (a₀ - finiteConnectionEquilibrium r λ J)) +
             λ * J =
-          finiteConnectionEquilibrium r λ J +
+          (r * finiteConnectionEquilibrium r λ J + λ * J) +
             r * (r ^ n * (a₀ - finiteConnectionEquilibrium r λ J)) := by
-              rw [← hfixed]
               ring
+        _ = finiteConnectionEquilibrium r λ J +
+            r * (r ^ n * (a₀ - finiteConnectionEquilibrium r λ J)) := by
+              rw [hfixed]
         _ = finiteConnectionEquilibrium r λ J +
             r ^ (n + 1) * (a₀ - finiteConnectionEquilibrium r λ J) := by
               rw [pow_succ]
