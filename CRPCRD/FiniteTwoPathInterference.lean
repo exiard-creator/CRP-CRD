@@ -25,6 +25,54 @@ def twoPathPhaseShift (u : ℂ) (s : TwoPathAmplitude) :
     TwoPathAmplitude :=
   (s.1, u * s.2)
 
+
+/-- Apply a common phase to both paths. -/
+def twoPathCommonPhase (θ : ℂ) (s : TwoPathAmplitude) :
+    TwoPathAmplitude :=
+  (θ * s.1, θ * s.2)
+
+/-- Controlled phase shifts on the second path compose by
+multiplication of their phase factors. -/
+theorem twoPathPhaseShift_comp
+    (u v : ℂ) (s : TwoPathAmplitude) :
+    twoPathPhaseShift u (twoPathPhaseShift v s) =
+      twoPathPhaseShift (u * v) s := by
+  cases s
+  simp [twoPathPhaseShift, mul_assoc]
+
+/-- The identity phase leaves both path amplitudes unchanged. -/
+theorem twoPathPhaseShift_one (s : TwoPathAmplitude) :
+    twoPathPhaseShift 1 s = s := by
+  cases s
+  simp [twoPathPhaseShift]
+
+/-- A common phase multiplies the coherent readout by that phase. -/
+theorem twoPathReadout_commonPhase
+    (θ : ℂ) (s : TwoPathAmplitude) :
+    twoPathReadout (twoPathCommonPhase θ s) =
+      θ * twoPathReadout s := by
+  cases s
+  simp [twoPathReadout, twoPathCommonPhase]
+  ring
+
+/-- A common phase scales the readout intensity by its squared
+magnitude. -/
+theorem twoPathReadout_commonPhase_intensity
+    (θ : ℂ) (s : TwoPathAmplitude) :
+    Complex.normSq (twoPathReadout (twoPathCommonPhase θ s)) =
+      Complex.normSq θ * Complex.normSq (twoPathReadout s) := by
+  rw [twoPathReadout_commonPhase, Complex.normSq_mul]
+
+/-- The coherent intensity is invariant under every common
+unit-modulus phase. -/
+theorem twoPathReadout_commonUnitPhase_intensity
+    (θ : ℂ) (s : TwoPathAmplitude)
+    (hθ : Complex.normSq θ = 1) :
+    Complex.normSq (twoPathReadout (twoPathCommonPhase θ s)) =
+      Complex.normSq (twoPathReadout s) := by
+  rw [twoPathReadout_commonPhase_intensity, hθ, one_mul]
+
+
 /-- The nonzero two-path state at a perfect cancellation fringe. -/
 def darkFringeState (A : ℝ) : TwoPathAmplitude :=
   ((A : ℂ), -(A : ℂ))
