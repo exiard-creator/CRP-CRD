@@ -1452,3 +1452,7 @@ The coercive one-step estimate is now iterated along an arbitrary discrete traje
 ### Finite-dimensional resolvent existence and uniqueness
 
 `CRPCRD/GeneralSymmetricImplicitConnection.lean` defines `Rτ = I + τK`. Under positive semidefiniteness of `K` and `τ ≥ 0`, the module proves injectivity using the previously established resolvent uniqueness argument. In finite dimension, `LinearMap.injective_iff_surjective` yields surjectivity, and therefore every right-hand side admits exactly one solution of `x = y + τKy`. This is a genuine finite-dimensional existence theorem. It does not establish the corresponding infinite-dimensional surjectivity result, nor a continuous-time generation theorem or trace-class variation-of-constants formula. Lean build verification is pending.
+
+### Linear-equivalence representation and inverse stability
+
+The finite-dimensional resolvent is now packaged as the linear equivalence `symmetricImplicitConnectionResolventEquiv`, obtained from injectivity of `I + τK` and the finite-dimensional injective-implies-surjective theorem. Its inverse is shown to solve the implicit equation and to be nonexpansive in norm. Hence the solution operator is an explicit Lean object with Lipschitz constant one in the positive-semidefinite case. The stronger coercive estimate remains separately available when a positive lower bound is assumed. This does not extend the surjectivity result to infinite-dimensional Hilbert spaces. Lean build verification is pending.
