@@ -906,3 +906,6 @@ The module additionally proves local abelian gauge invariance: adding the exact 
 ### Local abelian curvature package
 
 `CRPCRD/CoordinateAbelianCurvature.lean` packages the antisymmetrized Fréchet derivative as the local curvature of an abelian connection potential. It exposes the alternating and bilinear laws in both tangent arguments and proves additivity in the potential, vanishing for exact C² potentials, vanishing for constant potentials, and invariance under a C² exact gauge shift. The result is local on real normed spaces; it does not construct a principal-bundle connection or prove curvature pullback naturality, Stokes' theorem, or integrated holonomy. The module has not yet been build-verified with the pinned Lean toolchain.
+
+
+- `CRPCRD/FinitePairwiseKernelCounterexample.lean` — a concrete two-point counterexample relevant to Proposition 12.2. The kernel is defined on every ordered pair, is Hermitian, and has unit positive diagonal, but its sesquilinear quadratic form equals −2 on the coefficient vector (1,−1). Thus pairwise availability and Hermiticity alone do not imply positive semidefiniteness. This is a finite admissibility counterexample, not a statement that every physically constructed relation kernel fails positivity. The new module has not yet been build-verified with Lean 4.19.0.

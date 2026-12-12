@@ -110,3 +110,4 @@ import CRPCRD.GeneralOneFormPullback
 import CRPCRD.GeneralTwoFormPullback
 import CRPCRD.CoordinateExteriorDerivative
 import CRPCRD.CoordinateAbelianCurvature
+import CRPCRD.FinitePairwiseKernelCounterexample

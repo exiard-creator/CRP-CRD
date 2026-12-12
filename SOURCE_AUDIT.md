@@ -2272,3 +2272,25 @@ pullback naturality, Stokes' theorem, line integration, and the
 holonomy equality in equation (119) remain unformalized. The module
 has not been build-verified with the pinned Lean 4.19.0 / Mathlib
 toolchain.
+
+
+## Proposition 12.2 — pairwise availability does not ensure global kernel admissibility
+
+Source: "Omnidirectional Complementary Relational Dynamics",
+Proposition 12.2, equations (121)--(122), PDF pp. 25--26.
+
+`CRPCRD/FinitePairwiseKernelCounterexample.lean` gives a two-point
+kernel defined on every ordered pair. It is Hermitian and has unit
+positive diagonal, but the sesquilinear quadratic form is −2 on
+the coefficient vector (1,−1). Therefore pairwise availability,
+Hermiticity, and positive diagonal entries do not by themselves imply
+positive semidefiniteness. This is a concrete finite counterexample
+supporting the paper's distinction between pairwise data and global
+admissibility. It does not challenge the separate construction of
+positive kernels under the paper's explicit positivity assumptions.
+
+The source proposition also discusses overlap/cocycle consistency,
+reconstruction or promotion, and compatibility with subsequent
+evolution. Those additional global closure requirements are not
+proved by this counterexample. The new module has not been built with
+the pinned Lean 4.19.0 / Mathlib toolchain.
