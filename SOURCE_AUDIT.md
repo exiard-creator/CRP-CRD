@@ -1649,6 +1649,4 @@ Added an end-to-end finite-dimensional complex inner-product-space theorem that 
 
 ### Proposition 14.1 — deterministic residual envelope
 
-Added `finiteDoubleOddContrast_abs_le_corner_mean`: the absolute residual four-cell contrast is bounded by the arithmetic mean of the absolute residuals at the four sampled corners. This is a deterministic algebraic envelope and does not presume independent, Gaussian, or otherwise stochastic noise. It should not be interpreted as an experimental confidence interval.
-
-The follow-on corollary states that a common cornerwise residual bound ε is inherited unchanged by the normalized contrast error.
+Added `finiteDoubleOddContrast_abs_le_corner_mean`: the absolute residual four-cell contrast is bounded by the arithmetic mean of the absolute residuals at the four sampled corners. A follow-on corollary states that a common cornerwise residual bound ε is inherited unchanged by the normalized contrast error. These bounds have now been generalized to `finiteDoubleOddPart` at arbitrary prepared-flow and loop amplitudes, with both the four-corner mean bound and the uniform-ε consequence. This is a deterministic algebraic envelope and does not presume independent, Gaussian, or otherwise stochastic noise; it is not an experimental confidence interval.
