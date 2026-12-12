@@ -509,14 +509,22 @@ from the first paper:
 - Proposition 22.14: FiniteNodalVelocity.lean formalizes the finite
   coordinate normal-velocity construction for independent real and
   imaginary gradients. It proves the two differentiated nodal
-  constraints and orthogonality to the generated nodal direction.
-  Uniqueness of the normal representative, smooth nodal-line
-  existence/transport, and the full manifold statement remain
-  unformalized.
-- Propositions 22.15–22.16: FiniteWinding.lean proves a finite
-  phase-lift endpoint identity only; continuous integer degree,
-  homotopy-invariance of winding, and local creation/annihilation
-  transversality remain unformalized.
+  constraints, orthogonality to the generated nodal direction, and
+  uniqueness among velocities satisfying those constraints with zero
+  tangential component. Smooth nodal-line existence/transport and the
+  full manifold statement remain unformalized.
+- Propositions 22.15–22.16: FiniteWinding.lean proves finite
+  phase-lift endpoint and winding-label identities, including the
+  sampled circulation formula; FiniteNodalCreation.lean formalizes
+  the displayed quadratic normal form, singular critical node, two
+  positive-parameter branches, and their opposite transverse
+  Jacobian signs. Continuous integer degree, homotopy invariance, and
+  the global topological degree-balance argument remain unformalized.
+- Proposition 22.17: FiniteWinding.lean proves the finite sampled-path
+  analogue of the phase-winding circulation formula (251), separating
+  the integer phase contribution from discrete connection transport.
+  The continuum Stokes theorem and curvature-flux formula (252)
+  remain unformalized.
 - Theorem 22.21 and Propositions 22.22–22.23: the covariant-gradient
   Hodge bridge, its reinsertion into the connection update, induced
   curvature source, and conditional holonomy signature.
