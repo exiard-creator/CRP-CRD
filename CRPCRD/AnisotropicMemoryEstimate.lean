@@ -36,7 +36,8 @@ theorem anisotropicMemoryKernel_norm_bound
       |ε| ^ 2 * M * C ^ 2 * Real.exp (-α * Δ) := by
   unfold anisotropicMemoryKernel
   calc
-    ‖L * V * R‖ ≤ (‖L‖ * ‖V‖) * ‖R‖ := by
+    ‖L * V * R‖ ≤ ‖L * V‖ * ‖R‖ := norm_mul_le (L * V) R
+    _ ≤ (‖L‖ * ‖V‖) * ‖R‖ := by
       exact mul_le_mul_of_nonneg_right
         (norm_mul_le L V) (norm_nonneg R)
     _ ≤ (|ε| * C) * (M * Real.exp (-α * Δ)) *
@@ -56,7 +57,8 @@ theorem anisotropicInitialForcing_norm_bound
     ‖L * V * y‖ ≤
       |ε| * M * C * Real.exp (-α * t) * ‖y‖ := by
   calc
-    ‖L * V * y‖ ≤ (‖L‖ * ‖V‖) * ‖y‖ := by
+    ‖L * V * y‖ ≤ ‖L * V‖ * ‖y‖ := norm_mul_le (L * V) y
+    _ ≤ (‖L‖ * ‖V‖) * ‖y‖ := by
       exact mul_le_mul_of_nonneg_right
         (norm_mul_le L V) (norm_nonneg y)
     _ ≤ (|ε| * C) * (M * Real.exp (-α * t)) * ‖y‖ := by

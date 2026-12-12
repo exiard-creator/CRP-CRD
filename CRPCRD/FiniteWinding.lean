@@ -31,7 +31,8 @@ theorem finitePhaseIncrementSum_eq_endpoint_difference
   | zero =>
       simp [finitePhaseIncrementSum]
   | succ n ih =>
-      simp [finitePhaseIncrementSum, Finset.sum_range_succ, ih]
+      simp [finitePhaseIncrementSum, Finset.sum_range_succ, ih,
+        Nat.add_comm]
       ring
 
 /--
@@ -153,7 +154,17 @@ theorem finitePhaseIncrementSum_add
       finitePhaseIncrementSum θ n +
         finitePhaseIncrementSum φ n := by
   unfold finitePhaseIncrementSum
-  rw [Finset.sum_add_distrib]
+  calc
+    (∑ i ∈ Finset.range n,
+      ((θ (i + 1) + φ (i + 1)) - (θ i + φ i))) =
+      ∑ i ∈ Finset.range n,
+        ((θ (i + 1) - θ i) + (φ (i + 1) - φ i)) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          ring
+    _ = (∑ i ∈ Finset.range n, (θ (i + 1) - θ i)) +
+        (∑ i ∈ Finset.range n, (φ (i + 1) - φ i)) := by
+          rw [Finset.sum_add_distrib]
 
 /-- Winding labels add when two lifted phase paths are combined. -/
 theorem finitePhaseWinding_add
@@ -173,9 +184,10 @@ theorem finitePhaseWinding_neg
     HasFinitePhaseWinding (fun i => -θ i) n (-m) := by
   unfold HasFinitePhaseWinding at *
   rw [finitePhaseIncrementSum_eq_endpoint_difference] at hθ ⊢
-  rw [hθ]
-  push_cast
-  ring
+  calc
+    -θ n - -θ 0 = -(θ n - θ 0) := by ring
+    _ = -(2 * Real.pi * (m : ℝ)) := by rw [hθ]
+    _ = 2 * Real.pi * ((-m : ℤ) : ℝ) := by push_cast; ring
 
 
 
@@ -218,7 +230,10 @@ theorem finitePhaseIncrementSumFrom_eq_endpoint_difference
     (θ : ℕ → ℝ) (start length : ℕ) :
     finitePhaseIncrementSumFrom θ start length =
       θ (start + length) - θ start := by
-  simpa [finitePhaseIncrementSumFrom, Nat.add_assoc] using
+  change finitePhaseIncrementSum
+    (fun i => θ (start + i)) length =
+      θ (start + length) - θ start
+  simpa [finitePhaseIncrementSum, Nat.add_assoc] using
     finitePhaseIncrementSum_eq_endpoint_difference
       (fun i => θ (start + i)) length
 
@@ -278,7 +293,7 @@ theorem finitePhaseWindingFrom_total_unique
       (2 * Real.pi) * ((m + k : ℤ) : ℝ) := by
     unfold HasFinitePhaseWindingFrom at hsum htotal
     rw [htotal] at hsum
-    exact hsum.symm
+    exact hsum
   have hpi : 2 * Real.pi ≠ 0 := by positivity
   have hcast : (total : ℝ) = ((m + k : ℤ) : ℝ) :=
     mul_left_cancel₀ hpi hreal

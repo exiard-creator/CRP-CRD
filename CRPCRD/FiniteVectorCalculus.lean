@@ -68,7 +68,7 @@ theorem finiteCurl_add
     (D : CommutingLinearDifferences V)
     (F G : V × V × V) :
     finiteCurl D (F + G) = finiteCurl D F + finiteCurl D G := by
-  simp [finiteCurl, map_add]
+  ext <;> simp [finiteCurl, map_add] <;> abel
   
 /-- The discrete curl is homogeneous in its vector-field argument. -/
 theorem finiteCurl_smul
@@ -76,7 +76,7 @@ theorem finiteCurl_smul
     (D : CommutingLinearDifferences V) (r : ℝ)
     (F : V × V × V) :
     finiteCurl D (r • F) = r • finiteCurl D F := by
-  simp [finiteCurl, map_smul]
+  ext <;> simp [finiteCurl, map_smul] <;> abel
 
 /-- The discrete divergence is additive. -/
 theorem finiteDivergence_add
