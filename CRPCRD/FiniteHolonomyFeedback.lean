@@ -184,7 +184,7 @@ theorem finiteAffineHolonomy_increment_zero_damping
       τ * discretePathIntegral
         (finiteHolonomyFeedbackVelocity η coupling damping returned Φ)
         start vertices by
-        simpa [finiteAffineConnection] using hinc]
+        simpa [finiteAffineConnection] using hinc']
   rw [finiteHolonomyFeedback_closed_rate η coupling damping returned Φ
     start vertices hclosed]
   rw [hdamping]

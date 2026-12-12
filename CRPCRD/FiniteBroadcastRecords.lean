@@ -110,7 +110,7 @@ theorem finiteBroadcastPointerProjector_orthogonal
   · have hl : k ≠ l := by
       intro hkl
       exact hjl (hj.symm.trans hkl)
-    simp only [finiteBroadcastPointerProjector, if_pos hj, if_neg hl]
+    simp [finiteBroadcastPointerProjector, hj, hl]
   · simp [finiteBroadcastPointerProjector, hj]
 
 /-- Pointer projectors belonging to different fragments commute:
