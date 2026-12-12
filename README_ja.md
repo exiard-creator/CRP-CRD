@@ -441,3 +441,8 @@ coercivity による逆 resolvent の鋭い評価を、時間依存 forcing を�
 ### coercivity に基づく時間依存 forcing の重み付き離散 variation-of-constants
 
 一般の対称 implicit connection モジュールに、時間依存 forcing の一段階評価を反復した重み付き評価を追加した。`ρ = 1/(1+τκ₀)` とすると、`uₙ₊₁ = Rτ⁻¹(uₙ + τfₙ₊₁)` に対して `‖uₙ‖ ≤ ρⁿ‖u₀‖ + τ∑ₖ₌₀ⁿ⁻¹ ρ^(n−1−k)‖fₖ₊₁‖` を証明する。初期状態は幾何的に減衰し、各 forcing 増分はその後に適用される implicit step の回数に応じて重み付けされる。これは有限次元の離散畳み込み型 variation-of-constants 評価である。定理11.1の連続時間積分評価や trace-class 発展を証明したものではない。Leanビルド検証は未実施。
+
+
+### coercivity による累積 Lyapunov 散逸評価
+
+一般の対称 implicit connection モジュールに、implicit 軌道に沿った累積エネルギー散逸評価を追加した。自己共役性と `⟨Kz,z⟩ ≥ κ₀‖z‖²` を仮定すると、各ステップで `2τκ₀‖uₙ₊₁‖² ≤ ‖uₙ‖²−‖uₙ₊₁‖²` が成立する。これを n ステップ加算し、`2τκ₀∑ₖ₌₀ⁿ⁻¹‖uₖ₊₁‖² ≤ ‖u₀‖²−‖uₙ‖²` を証明する。終端時刻の収縮だけでなく、軌道上の二乗ノルムの累積量を制御する離散 Lyapunov 評価である。連続時間 trace-class 発展を証明したものではない。Leanビルド検証は未実施。
