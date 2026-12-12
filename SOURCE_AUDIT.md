@@ -1782,3 +1782,6 @@ A further uniform estimate permits an initial unresolved discrepancy bounded by 
 ### Proposition 11.2 — discrete inverse transport and path reversal
 
 `FinitePullbackConnection.lean` now defines the reverse vertex sequence of a finite path and proves that it returns to the original starting vertex. For an antisymmetric real edge connection, additive transport along the reversed path is exactly the negative of transport along the original path. Together with the existing pullback, gauge endpoint-shift, closed-loop gauge-invariance, and concatenation identities, this completes the basic finite Abelian path laws at the cochain level. It remains a discrete graph result; smooth path integrals, non-Abelian path ordering, and continuum bundle holonomy are not formalized. Lean build verification is pending.
+
+
+The same module now also proves two consequences of the inverse law. A path followed by its reverse is closed and has exactly zero additive transport. For an antisymmetric edge connection, the transport around an oriented three-edge triangle equals the discrete coboundary curvature; the triangular holonomy is therefore invariant under exact gauge changes. These identities give a finite graph-level Stokes relation. They do not establish the smooth Stokes theorem or non-Abelian holonomy. Lean build verification is pending.
