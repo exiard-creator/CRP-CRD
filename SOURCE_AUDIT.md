@@ -207,8 +207,10 @@ complex unit u. The shifted amplitude is exactly A(1−u). The
 general coherent intensity expansion includes both path populations
 and their interference cross term; for unit phase u, the dark-fringe
 recovery intensity is exactly 2A²(1−Re(u)). It is strictly positive
-for A>0 and u≠1. In contrast, the zero state remains zero under the
-same operation. This proves the observation-fiber
+for A>0 and u≠1. Controlled phase shifts compose by multiplication,
+and the coherent intensity is invariant under a common unit-modulus
+phase on both paths. In contrast, the zero state remains zero under
+the same operation. This proves the observation-fiber
 separation mechanism in the finite two-path model. The source's
 trigonometric parametrization and the explicit
 4A² sin²(δ/2) expression are not yet formalized.
