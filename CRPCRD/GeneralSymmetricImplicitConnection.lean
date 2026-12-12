@@ -658,4 +658,57 @@ theorem symmetricImplicitConnection_forced_coercive_convolution_bound
                 ring
 
 
+/-- Coercivity gives a one-step squared-norm dissipation inequality.
+For x = y + τ K y, the loss in squared norm controls
+2 τ κ₀ ‖y‖². The additional τ²‖Ky‖² term is retained in the
+underlying exact identity but is not needed for this estimate. -/
+theorem symmetricImplicitConnection_coercive_step_dissipation
+    (K : E →ₗ[ℝ] E)
+    (κ₀ τ : ℝ) (hκ : 0 < κ₀) (hτ : 0 ≤ τ)
+    (hcoercive : ∀ z, κ₀ * ‖z‖ ^ 2 ≤ @inner ℝ E _ (K z) z)
+    (x y : E) (hrel : x = y + τ • K y) :
+    2 * τ * κ₀ * ‖y‖ ^ 2 ≤ ‖x‖ ^ 2 - ‖y‖ ^ 2 := by
+  have hidentity :=
+    symmetricImplicitConnection_inner_norm_identity K
+      (fun u v => by
+        simp [real_inner_comm]) τ y
+  have hself : @inner ℝ E _ y y = ‖y‖ ^ 2 :=
+    real_inner_self_eq_norm_sq y
+  have hKy : @inner ℝ E _ (K y) (K y) = ‖K y‖ ^ 2 :=
+    real_inner_self_eq_norm_sq (K y)
+  have hco := hcoercive y
+  have htail : 0 ≤ τ ^ 2 * ‖K y‖ ^ 2 :=
+    mul_nonneg (sq_nonneg τ) (sq_nonneg ‖K y‖)
+  rw [hrel]
+  rw [hidentity, hself, hKy]
+  nlinarith [mul_nonneg hτ (le_of_lt hκ)]
+
+/-- Summed Lyapunov dissipation along an arbitrary implicit trajectory.
+The total squared norm dissipated by the coercive term over the first
+n steps is bounded by the initial squared norm minus the final one. -/
+theorem symmetricImplicitConnection_coercive_trajectory_dissipation
+    (K : E →ₗ[ℝ] E)
+    (κ₀ τ : ℝ) (hκ : 0 < κ₀) (hτ : 0 ≤ τ)
+    (hcoercive : ∀ z, κ₀ * ‖z‖ ^ 2 ≤ @inner ℝ E _ (K z) z)
+    (u : ℕ → E)
+    (hstep : ∀ n, u n = u (n + 1) + τ • K (u (n + 1))) :
+    ∀ n,
+      2 * τ * κ₀ *
+        (∑ k ∈ Finset.range n, ‖u (k + 1)‖ ^ 2) ≤
+          ‖u 0‖ ^ 2 - ‖u n‖ ^ 2 := by
+  intro n
+  induction n with
+  | zero =>
+      simp
+  | succ n ih =>
+      have hlocal :=
+        symmetricImplicitConnection_coercive_step_dissipation
+          K κ₀ τ hκ hτ hcoercive (u n) (u (n + 1)) (hstep n)
+      have hcoef : 0 ≤ 2 * τ * κ₀ :=
+        mul_nonneg (mul_nonneg (by norm_num) hτ) hκ.le
+      rw [Finset.sum_range_succ]
+      have hsum := add_le_add ih hlocal
+      nlinarith
+
+
 end CRPCRD.Omnidirectional
