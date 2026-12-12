@@ -217,7 +217,7 @@ the same operation. This proves the observation-fiber
 separation mechanism in the finite two-path model. The angle
 parametrization u=(cos δ,sin δ) is also formalized, and the exact
 intensity identity 4A² sin²(δ/2) from equation (163) is proved.
-Strict positivity follows whenever A>0 and sin(δ/2)≠0.
+Strict positivity follows whenever A>0 and sin(δ/2)≠0; the phase is the identity exactly at δ=2nπ, so the readout is nonzero precisely away from integer full turns.
 
 ### Proposition 16.5 — finite two-qubit singlet generator kernel
 
