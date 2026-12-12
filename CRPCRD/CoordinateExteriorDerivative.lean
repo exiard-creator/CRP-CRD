@@ -1,4 +1,5 @@
 import Mathlib
+import CRPCRD.GeneralOneFormPullback
 
 /-!
 # Coordinate exterior derivative of a real one-form
@@ -14,11 +15,12 @@ spaces and uses the Fréchet derivative. The file proves its
 antisymmetry, vanishing on repeated arguments, and linearity in each
 tangent argument, together with the vanishing for constant one-forms.
 
-This is the pointwise first-derivative formula for dA. It does not
-yet establish the second-derivative identities needed for d(dχ)=0,
-nor the naturality of d under arbitrary nonlinear pullbacks, Stokes'
-theorem, or the identification with the curvature of a connection
-on a general bundle.
+This is the pointwise first-derivative formula for dA. Under a C²
+assumption, the module also proves that the exterior derivative of an
+exact one-form vanishes, using symmetry of the second Fréchet
+derivative. Naturality under arbitrary nonlinear pullbacks, Stokes'
+theorem, and the identification with the curvature of a connection
+on a general bundle remain outside this file.
 -/
 
 namespace CRPCRD.Omnidirectional
@@ -89,6 +91,18 @@ theorem coordinateExteriorDerivative_smul_right
       r * coordinateExteriorDerivative A x u v := by
   simp [coordinateExteriorDerivative, map_smul]
   ring
+
+/-- The exterior derivative of an exact one-form vanishes for a C²
+potential. This is the local identity d(dχ) = 0, obtained from
+symmetry of the second Fréchet derivative. -/
+theorem coordinateExteriorDerivative_exact_zero
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (χ : E → ℝ) (x u v : E)
+    (hχ : ContDiffAt ℝ 2 χ x) :
+    coordinateExteriorDerivative (exactRealOneForm χ) x u v = 0 := by
+  have hs : IsSymmSndFDerivAt ℝ χ x :=
+    hχ.isSymmSndFDerivAt (by simp [minSmoothness])
+  simp [coordinateExteriorDerivative, exactRealOneForm, hs u v]
 
 /-- A constant one-form has zero exterior derivative. -/
 theorem coordinateExteriorDerivative_const

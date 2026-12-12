@@ -2231,3 +2231,14 @@ packaged as a bundled continuous alternating two-form field. It does
 not establish (d^2=0), pullback naturality for nonlinear maps,
 Stokes' theorem, or curvature as the exterior derivative of a
 connection. These remain explicit formalization gaps.
+
+
+### Exact one-forms are closed under a C² hypothesis
+
+The coordinate exterior-derivative module now proves
+`coordinateExteriorDerivative (exactRealOneForm χ) x u v = 0`
+when `χ` is C² at `x`. The proof uses the Mathlib theorem that the
+second Fréchet derivative of a C² real-valued function is symmetric.
+This formalizes the local identity (d(d\\chi)=0) under the stated
+regularity assumption. It does not establish global exactness from
+closedness or the Poincaré lemma.
