@@ -891,3 +891,9 @@ The closed-path pullback result was tightened to return both facts it names: the
 
 
 The continuous differential-form pullback module has also been generalized from degree two to arbitrary finite degree. `RealDifferentialForm E k` and `pullbackDifferentialForm` represent k-forms as continuous alternating k-linear maps and pull them back by applying the Fréchet derivative to every argument. The evaluation, additivity, and composition laws are proved for every finite degree; the degree-two interface remains available as the curvature-oriented specialization. This is still only the pullback operation: no exterior derivative, curvature-from-connection theorem, or holonomy integral is claimed.
+
+
+### Coordinate exterior derivative of a one-form
+
+`CRPCRD/CoordinateExteriorDerivative.lean` defines the antisymmetrized Fréchet derivative of a real one-form,
+`(D A(x)[u])(v) - (D A(x)[v])(u)`. It proves antisymmetry, vanishing on repeated tangent vectors, additivity and real homogeneity in both tangent arguments, and vanishing for constant one-forms. This is a pointwise coordinate-free formula for the first exterior derivative. It does not yet prove (d(d\chi)=0), naturality under arbitrary nonlinear pullbacks, Stokes' theorem, or the curvature identity for a general bundle connection.

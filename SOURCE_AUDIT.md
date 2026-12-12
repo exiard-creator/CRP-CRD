@@ -2214,3 +2214,20 @@ This degree-general pullback operation does not itself define the
 exterior derivative or curvature of a connection. No identity
 F = dA, curvature pullback theorem for an induced connection, loop
 integral, or holonomy result follows from this module alone.
+
+
+## Coordinate exterior derivative of a real one-form
+
+`CRPCRD/CoordinateExteriorDerivative.lean` defines the pointwise
+antisymmetrized Fréchet derivative
+`(D A(x)[u])(v) - (D A(x)[v])(u)` on real normed spaces. It proves
+antisymmetry, vanishing on repeated arguments, additivity and real
+homogeneity in each tangent argument, and vanishing for constant
+one-forms. This captures the first-derivative coordinate-free formula
+for the exterior derivative of a one-form.
+
+The construction is a scalar-valued two-argument operation, not yet
+packaged as a bundled continuous alternating two-form field. It does
+not establish (d^2=0), pullback naturality for nonlinear maps,
+Stokes' theorem, or curvature as the exterior derivative of a
+connection. These remain explicit formalization gaps.
