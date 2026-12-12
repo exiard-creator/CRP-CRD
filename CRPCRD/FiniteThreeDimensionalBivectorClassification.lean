@@ -197,6 +197,58 @@ theorem equivariant_bivector3_map_is_scalar_hodge_of_proper_rotations
   exact equivariant_bivector3_map_is_scalar_hodge T hC hX hY hZ
 
 
+/-- The Hodge scalar in the proper-rotation classification is
+unique. It can be recovered by evaluating the intertwiner on the
+bivector corresponding to the first coordinate vector. -/
+theorem equivariant_bivector3_map_hodge_scalar_unique
+    (T : Bivector3 →ₗ[ℝ] Vec3)
+    (hR : ∀ R : Vec3 →ₗ[ℝ] Vec3, IsProperRotation3 R →
+      ∀ b, T (bivectorAction3 R b) = R (T b)) :
+    ∃! c : ℝ, ∀ b, T b = c • bivectorToVec3 b := by
+  obtain ⟨c, hc⟩ :=
+    equivariant_bivector3_map_is_scalar_hodge_of_proper_rotations T hR
+  refine ⟨c, hc, ?_⟩
+  intro d hd
+  have hvalue := (hc (hodgeInverse3 ![1, 0, 0])).trans
+    (hd (hodgeInverse3 ![1, 0, 0])).symm
+  have hcoordinate := congrArg (fun v : Vec3 => v 0) hvalue
+  simpa [bivectorToVec3_hodgeInverse3] using hcoordinate
+
+/-- A nonzero intertwiner in the three-dimensional classification
+is an isomorphism of the finite coordinate spaces. The scalar
+classification identifies the only possible kernel: it is trivial
+exactly when the Hodge scalar is nonzero. -/
+theorem equivariant_bivector3_map_injective_iff_hodge_scalar_nonzero
+    (T : Bivector3 →ₗ[ℝ] Vec3)
+    (hR : ∀ R : Vec3 →ₗ[ℝ] Vec3, IsProperRotation3 R →
+      ∀ b, T (bivectorAction3 R b) = R (T b)) :
+    Function.Injective T ↔
+      ∃ c : ℝ, c ≠ 0 ∧
+        ∀ b, T b = c • bivectorToVec3 b := by
+  obtain ⟨c, hc⟩ :=
+    equivariant_bivector3_map_hodge_scalar_unique T hR
+  constructor
+  · intro hinj
+    have hcne : c ≠ 0 := by
+      intro hczero
+      have hzero : T (hodgeInverse3 ![1, 0, 0]) = 0 := by
+        rw [hc, hczero]
+        simp
+      have hinput : hodgeInverse3 ![1, 0, 0] ≠ 0 := by
+        intro hz
+        have := congrArg bivectorToVec3 hz
+        simp [bivectorToVec3_hodgeInverse3] at this
+      exact hinput (hinj hzero)
+    exact ⟨c, hcne, hc⟩
+  · rintro ⟨d, hd, hrepresentation⟩
+    intro x y hxy
+    have hdx : d • bivectorToVec3 x = d • bivectorToVec3 y := by
+      rw [← hrepresentation x, ← hrepresentation y, hxy]
+    have hvec : bivectorToVec3 x = bivectorToVec3 y :=
+      (smul_left_injective ℝ hd) hdx
+    have := congrArg hodgeInverse3 hvec
+    simpa [hodgeInverse3_bivectorToVec3] using this
+
 /-- In the three-dimensional classification, the intertwiner is
 nonzero exactly when its Hodge scalar is nonzero. -/
 theorem equivariant_bivector3_map_nonzero_iff_hodge_scalar_nonzero
