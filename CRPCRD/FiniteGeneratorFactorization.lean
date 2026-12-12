@@ -21,17 +21,17 @@ abbrev RealOperator (n : ℕ) := Matrix (Fin n) (Fin n) ℝ
 
 /--
 If J is orthogonal and J² = -I, then its transpose is -J.
-The hypothesis JᵀJ = I is the coordinate orthogonality condition.
+The hypothesis Matrix.transpose JJ = I is the coordinate orthogonality condition.
 -/
 theorem transpose_eq_neg_of_orthogonal_and_square
     (J : RealOperator n)
-    (horth : Jᵀ * J = 1)
+    (horth : Matrix.transpose J * J = 1)
     (hsquare : J * J = -1) :
-    Jᵀ = -J := by
+    Matrix.transpose J = -J := by
   calc
-    Jᵀ = Jᵀ * 1 := by simp
-    _ = Jᵀ * (J * (-J)) := by simp [hsquare]
-    _ = (Jᵀ * J) * (-J) := by rw [mul_assoc]
+    Matrix.transpose J = Matrix.transpose J * 1 := by simp
+    _ = Matrix.transpose J * (J * (-J)) := by simp [hsquare]
+    _ = (Matrix.transpose J * J) * (-J) := by rw [mul_assoc]
     _ = 1 * (-J) := by rw [horth]
     _ = -J := by simp
 
@@ -47,9 +47,9 @@ J commutes with K, then Ω = JK is symmetric.
 -/
 theorem finiteSpatialGenerator_symmetric
     (J K : RealOperator n)
-    (horth : Jᵀ * J = 1)
+    (horth : Matrix.transpose J * J = 1)
     (hsquare : J * J = -1)
-    (hskew : Kᵀ = -K)
+    (hskew : Matrix.transpose K = -K)
     (hcomm : J * K = K * J) :
     (finiteSpatialGenerator J K)ᵀ =
       finiteSpatialGenerator J K := by

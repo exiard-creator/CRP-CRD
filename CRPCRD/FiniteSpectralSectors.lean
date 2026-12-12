@@ -26,7 +26,9 @@ def sphereDegreeEigenvalue (ℓ : ℕ) : ℝ :=
 /-- The scalar spherical degree eigenvalue is nonnegative. -/
 theorem sphereDegreeEigenvalue_nonneg (ℓ : ℕ) :
     0 ≤ sphereDegreeEigenvalue ℓ := by
-  positivity
+  apply mul_nonneg
+  · exact_mod_cast (Nat.zero_le ℓ)
+  · positivity
 
 /-- Only the zero degree has zero scalar spherical eigenvalue. -/
 theorem sphereDegreeEigenvalue_eq_zero_iff (ℓ : ℕ) :
@@ -49,7 +51,8 @@ theorem sphereDegreeEigenvalue_strictMono :
   intro ℓ m hℓm
   have hcast : (ℓ : ℝ) < (m : ℝ) := by exact_mod_cast hℓm
   have hsum : 0 < (m : ℝ) + (ℓ : ℝ) + 1 := by positivity
-  have hprod := mul_pos hcast hsum
+  have hdiff : 0 < (m : ℝ) - (ℓ : ℝ) := sub_pos.mpr hcast
+  have hprod := mul_pos hdiff hsum
   dsimp [sphereDegreeEigenvalue]
   nlinarith
 

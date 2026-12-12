@@ -60,7 +60,7 @@ def densityStateA : FiniteRealDensity2 where
     simp [RealSymmetricMatrix2.quadratic]
     positivity
   trace_one := by
-    simp [RealSymmetricMatrix2.HasTraceOne]
+    norm_num [RealSymmetricMatrix2.HasTraceOne]
 
 /-- A distinct positive state with the same diagonal entries. -/
 def densityStateB : FiniteRealDensity2 where
@@ -70,7 +70,7 @@ def densityStateB : FiniteRealDensity2 where
     simp [RealSymmetricMatrix2.quadratic]
     nlinarith [sq_nonneg (x + y), sq_nonneg x, sq_nonneg y]
   trace_one := by
-    simp [RealSymmetricMatrix2.HasTraceOne]
+    norm_num [RealSymmetricMatrix2.HasTraceOne]
 
 /-- The two density matrices give the same fixed detector result. -/
 theorem densityStateA_B_same_detector :
@@ -107,7 +107,7 @@ def densityStateOffDiagonal (t : ℝ) (ht : |t| ≤ 1 / 2) :
     rcases ht' with ⟨htlo, hthi⟩
     nlinarith [sq_nonneg (x + y), sq_nonneg (x - y)]
   trace_one := by
-    simp [RealSymmetricMatrix2.HasTraceOne]
+    norm_num [RealSymmetricMatrix2.HasTraceOne]
 
 /-- The diagonal detector is independent of the coherence parameter. -/
 theorem offDiagonal_family_same_detector
@@ -155,7 +155,7 @@ def densityStateDiagonalShift (s : ℝ) (hs : |s| ≤ 1 / 2) :
     exact add_nonneg (mul_nonneg ha (sq_nonneg x))
       (mul_nonneg hc (sq_nonneg y))
   trace_one := by
-    simp [RealSymmetricMatrix2.HasTraceOne]
+    norm_num [RealSymmetricMatrix2.HasTraceOne]
     ring
 
 /-- The second diagonal detector also ignores off-diagonal coherence. -/
@@ -238,7 +238,7 @@ def densityStateForVectorPlus (u v : ℝ)
       sq_nonneg ((u - v) * x + (u + v) * y)
     ]
   trace_one := by
-    simp [RealSymmetricMatrix2.HasTraceOne]
+    norm_num [RealSymmetricMatrix2.HasTraceOne]
     ring
 
 /--
@@ -256,7 +256,7 @@ def densityStateForVectorMinus (u v : ℝ)
       sq_nonneg ((u + v) * x + (v - u) * y)
     ]
   trace_one := by
-    simp [RealSymmetricMatrix2.HasTraceOne]
+    norm_num [RealSymmetricMatrix2.HasTraceOne]
     ring
 
 /-- Both distinct states give exactly one-half for the same
@@ -337,7 +337,7 @@ def densityStateDisk (s t : ℝ) (h : s ^ 2 + t ^ 2 ≤ 1 / 4) :
     dsimp [X, Y, R] at hLower
     nlinarith
   trace_one := by
-    simp [RealSymmetricMatrix2.HasTraceOne]
+    norm_num [RealSymmetricMatrix2.HasTraceOne]
     ring
 
 /-- Every real linear functional of the three matrix entries. -/
