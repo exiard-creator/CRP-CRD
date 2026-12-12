@@ -839,3 +839,6 @@ The group-valued path module now proves that inserting an immediately reversed e
 ## Internal backtrack reduction
 
 The additive and non-Abelian finite-path modules now prove cancellation of an immediately reversed edge pair inserted at any internal vertex, not only at the final endpoint. The non-Abelian result also preserves the endpoint and the transported relational comparison. The hypotheses explicitly require antisymmetric additive edge values or inverse-valued reverse group edges. This is a local finite-path reduction rule; it does not identify arbitrary homotopic continuous paths. Lean build verification remains pending.
+
+
+The internal backtrack reduction is also recorded at the level of path endpoints and closed-loop holonomy: inserting the spur preserves the endpoint, and therefore preserves closedness and the based loop transport whenever the original path is closed.

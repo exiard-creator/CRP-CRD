@@ -183,4 +183,23 @@ theorem groupTransportedRelationalComparison_cancel_internal_spur
   rw [groupPathEndpoint_cancel_internal_spur,
     groupPathTransport_cancel_internal_spur A hA]
 
+
+/-- Closedness and holonomy are both preserved when an internal
+immediate backtrack is inserted into a based loop. -/
+theorem groupClosedPathTransport_cancel_internal_spur
+    (A : GroupEdgeTransport V G)
+    (hA : ∀ x y, A y x = (A x y)⁻¹)
+    (start : V) (prefix suffix : List V) (next : V)
+    (hclosed : discretePathEndpoint start (prefix ++ suffix) = start) :
+    discretePathEndpoint start
+      (prefix ++
+        ([next, discretePathEndpoint start prefix] ++ suffix)) = start ∧
+    groupPathTransport A start
+      (prefix ++
+        ([next, discretePathEndpoint start prefix] ++ suffix)) =
+      groupPathTransport A start (prefix ++ suffix) := by
+  constructor
+  · rw [groupPathEndpoint_cancel_internal_spur, hclosed]
+  · exact groupPathTransport_cancel_internal_spur A hA start prefix suffix next
+
 end CRPCRD.Omnidirectional

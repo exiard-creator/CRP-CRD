@@ -527,4 +527,16 @@ theorem discretePathIntegral_cancel_internal_spur
     _ = discretePathIntegral A start (prefix ++ suffix) := by
             rw [discretePathIntegral_append]
 
+
+/-- Inserting a reversed edge pair internally does not change the
+endpoint of a finite path. -/
+theorem discretePathEndpoint_cancel_internal_spur
+    {V : Type*} (start : V) (prefix suffix : List V) (next : V) :
+    discretePathEndpoint start
+      (prefix ++
+        ([next, discretePathEndpoint start prefix] ++ suffix)) =
+      discretePathEndpoint start (prefix ++ suffix) := by
+  simp only [discretePathEndpoint_append]
+  rfl
+
 end CRPCRD.Omnidirectional
