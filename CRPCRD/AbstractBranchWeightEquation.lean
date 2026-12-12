@@ -3,17 +3,20 @@ import Mathlib
 /-!
 # The squared-radius additive equation for branch weights
 
-This module isolates the functional-equation step in the proof of
-Theorem 8.14 of "Complementary Relational Dynamics and Three-Dimensional
-Closure".
+This module formalizes the scalar functional-equation step in the
+proof of Theorem 8.14 of "Complementary Relational Dynamics and
+Three-Dimensional Closure".
 
 The source obtains
   f (sqrt (r^2 + s^2)) = f r + f s
 from orthogonal additivity, then defines g(x) = f(sqrt x).
-The theorem below formalizes that this substitution makes g additive
-on the nonnegative reals. It does not yet prove continuity-based
-uniqueness of the additive function or derive radiality from unitary
-invariance.
+The module proves additivity, nonnegativity, and monotonicity of g,
+fixes its values on nonnegative rationals, and derives g(x) = x on
+the full nonnegative real domain using rational density. The density
+lemma is discharged internally by the Archimedean property of ℝ.
+Consequently, the scalar uniqueness step does not need the source's
+continuity assumption. Radiality from unitary invariance is handled
+separately in the branch-weight modules.
 -/
 
 namespace CRPCRD
