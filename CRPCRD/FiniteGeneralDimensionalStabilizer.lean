@@ -411,4 +411,55 @@ theorem coordinate_stabilizer_equivariant_bilinear_return_eq_zero
   rw [hbasis i j]
   simp
 
+
+/-- In every coordinate dimension at least four, any two distinct
+axes have two further distinct complementary axes. The construction
+uses the complement of the two-element set {i,j} in Fin n. -/
+theorem exists_two_complementary_coordinate_axes
+    {n : ℕ} (hn : 4 ≤ n) :
+    ∀ i j : Fin n, i ≠ j →
+      ∃ p q : Fin n,
+        i ≠ p ∧ i ≠ q ∧ j ≠ p ∧ j ≠ q ∧ p ≠ q := by
+  intro i j hij
+  let s : Finset (Fin n) := (Finset.univ.erase i).erase j
+  have hjmem : j ∈ Finset.univ.erase i :=
+    Finset.mem_erase.mpr ⟨hij.symm, Finset.mem_univ j⟩
+  have hcard : s.card = n - 2 := by
+    dsimp [s]
+    rw [Finset.card_erase_of_mem hjmem,
+      Finset.card_erase_of_mem (Finset.mem_univ i)]
+    simp
+  have hs : 2 ≤ s.card := by omega
+  obtain ⟨p, hp⟩ :=
+    Finset.card_pos.mp (show 0 < s.card by omega)
+  have hpFacts : p ≠ j ∧ p ≠ i := by
+    simpa [s, Finset.mem_erase] using hp
+  let t : Finset (Fin n) := s.erase p
+  have ht : 0 < t.card := by
+    rw [show t.card = s.card - 1 by
+      dsimp [t]
+      exact Finset.card_erase_of_mem hp]
+    omega
+  obtain ⟨q, hq⟩ := Finset.card_pos.mp ht
+  have hqFacts : q ≠ p ∧ q ≠ j ∧ q ≠ i := by
+    simpa [t, s, Finset.mem_erase] using hq
+  exact ⟨p, q, hpFacts.2.symm, hqFacts.2.2.symm,
+    hpFacts.1.symm, hqFacts.2.1.symm, hqFacts.1⟩
+
+/-- The full n ≥ 4 coordinate stabilizer obstruction: an alternating
+bilinear return map equivariant under every coordinate-plane
+quarter-turn vanishes identically. The two complementary axes needed
+for each input basis pair are constructed from the dimension bound. -/
+theorem coordinate_stabilizer_equivariant_bilinear_return_eq_zero_of_dim_ge_four
+    {n : ℕ} (hn : 4 ≤ n)
+    (T : VecN n →ₗ[ℝ] VecN n →ₗ[ℝ] VecN n)
+    (halt : ∀ u v, T u v = -T v u)
+    (hequiv : ∀ a b u v,
+      T (coordinatePlaneQuarterTurn a b u)
+        (coordinatePlaneQuarterTurn a b v) =
+      coordinatePlaneQuarterTurn a b (T u v)) :
+    T = 0 :=
+  coordinate_stabilizer_equivariant_bilinear_return_eq_zero
+    T halt hequiv (exists_two_complementary_coordinate_axes hn)
+
 end CRPCRD.SpatialClosure
