@@ -124,7 +124,7 @@ theorem pathTransport_gauge
         have hi := congrArg Prod.fst (ih next)
         rw [hi]
         group
-      · simp [pathTransport]
+      · exact congrArg Prod.snd (ih next)
 
 /--
 For a closed finite path, the transformed holonomy is conjugate to
