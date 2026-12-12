@@ -54,6 +54,7 @@ import CRPCRD.FiniteGaugeCovariantDerivative
 import CRPCRD.FiniteCurvatureEnergy
 import CRPCRD.FiniteHolonomyFeedback
 import CRPCRD.FiniteBlockMemory
+import CRPCRD.FiniteReturnEnergyLedger
 import CRPCRD.AnisotropicMemoryEstimate
 import CRPCRD.FiniteNonlinearMemory
 import CRPCRD.FiniteStochasticEvolution
