@@ -19,6 +19,8 @@ or the position–momentum uncertainty inequality.
 
 namespace CRPCRD
 
+noncomputable section
+
 /-- Finite amplitude Fisher information Σ (ρ')²/ρ. -/
 def finiteAmplitudeFisherInformation {n : ℕ}
     (ρ ρ' : Fin n → ℝ) : ℝ :=
@@ -163,5 +165,7 @@ theorem finiteMomentumVariance_ge_amplitudeFisher
   have hphase := finitePhaseGradientVariance_nonneg ρ S
     (fun i => le_of_lt (hρ i)) hρsum
   nlinarith
+
+end
 
 end CRPCRD

@@ -20,6 +20,8 @@ claim is made here.
 
 namespace CRPCRD.Omnidirectional
 
+noncomputable section
+
 variable {n : ℕ}
 
 /-- The finite real pure kernel Γ(i,j) = ψ(i) ψ(j). -/
@@ -397,5 +399,7 @@ theorem pureKernelOperator_generated_range_eq_span_of_nonzero
       rw [pureKernelOperator_factorization, hpair]
       simp
     exact Submodule.subset_span ⟨f, hout⟩
+
+end
 
 end CRPCRD.Omnidirectional

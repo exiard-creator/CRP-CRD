@@ -17,6 +17,8 @@ winding theorem.
 
 namespace CRPCRD
 
+noncomputable section
+
 /-- Sum of consecutive phase increments along a finite sampled path. -/
 def finitePhaseIncrementSum (θ : ℕ → ℝ) (n : ℕ) : ℝ :=
   ∑ i ∈ Finset.range n, (θ (i + 1) - θ i)
@@ -352,5 +354,7 @@ theorem finiteCovariantCirculationFrom_split_winding
     hfirst, hsecond]
   push_cast
   ring
+
+end
 
 end CRPCRD

@@ -13,6 +13,8 @@ without importing a trigonometric parametrization.
 
 namespace CRPCRD
 
+noncomputable section
+
 /-- A two-path amplitude state. -/
 abbrev TwoPathAmplitude := ℂ × ℂ
 
@@ -416,5 +418,7 @@ theorem darkFringe_separates_from_zero
   · rw [twoPathPhaseShift_zero, twoPathReadout]
     exact darkFringeState_shifted_readout_ne_zero hA u hu
 
+
+end
 
 end CRPCRD

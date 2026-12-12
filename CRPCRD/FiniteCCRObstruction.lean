@@ -16,6 +16,8 @@ the continuum canonical commutator itself.
 
 namespace CRPCRD
 
+noncomputable section
+
 /-- Ordinary trace of a finite complex matrix. -/
 def finiteMatrixTrace {n : ℕ}
     (A : Matrix (Fin n) (Fin n) ℂ) : ℂ :=
@@ -68,5 +70,7 @@ theorem finiteMatrix_canonical_commutator_impossible
   have hprod : (n : ℂ) * (Complex.I * (ℏ : ℂ)) = 0 :=
     htrace.symm
   exact (mul_eq_zero.mp hprod).elim hnC hc
+
+end
 
 end CRPCRD
