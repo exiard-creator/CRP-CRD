@@ -15,6 +15,8 @@ derive the physical postulates of CRP.
 
 namespace CRPCRD
 
+noncomputable section
+
 /-- A real pair in balance–contrast coordinates. -/
 abbrev RealPair := ℝ × ℝ
 
@@ -151,5 +153,7 @@ theorem pairExchangeFlow_normSq (ω t : ℝ) (x : RealPair) :
     pairNormSq (pairExchangeFlow ω t x) = pairNormSq x := by
   apply pairRotation_normSq
   nlinarith [Real.sin_sq_add_cos_sq (ω * t)]
+
+end
 
 end CRPCRD

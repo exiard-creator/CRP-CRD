@@ -15,6 +15,8 @@ depth estimator.
 
 namespace CRPCRD
 
+noncomputable section
+
 /-- Left image coordinate for a rectified pinhole stereo pair. -/
 def stereoLeftCoordinate (f X Z : ℝ) : ℝ :=
   f * X / Z
@@ -139,5 +141,7 @@ theorem stereoDisparity_doubleExchange
       stereoDisparity f B X Z := by
   rw [stereoDisparityAfterExchange_eq_neg]
   ring
+
+end
 
 end CRPCRD
