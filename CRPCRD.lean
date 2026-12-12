@@ -77,3 +77,5 @@ import CRPCRD.FiniteWeightedKernelZeros
 import CRPCRD.AbstractBranchWeightEquation
 import CRPCRD.AbstractBranchWeightQuadratic
 import CRPCRD.FiniteDimensionalIsometryExtension
+
+import CRPCRD.GeneralSymmetricImplicitConnection
