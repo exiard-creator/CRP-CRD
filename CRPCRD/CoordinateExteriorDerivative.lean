@@ -189,6 +189,22 @@ theorem coordinateExteriorDerivative_exact_zero
     hχ.isSymmSndFDerivAt (by simp [minSmoothness])
   simp [coordinateExteriorDerivative, exactRealOneForm, hs u v]
 
+/-- The pullback of an exact one-form is closed for any
+differentiable map whose composed potential is C² at the point.
+This combines the chain rule for exact one-forms with d(dχ) = 0. -/
+theorem coordinateExteriorDerivative_pullback_exact_zero
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (χ : F → ℝ) (x u v : E)
+    (hχ : DifferentiableAt ℝ χ (q x))
+    (hq : DifferentiableAt ℝ q x)
+    (hcomp : ContDiffAt ℝ 2 (χ ∘ q) x) :
+    coordinateExteriorDerivative
+        (pullbackOneForm q (exactRealOneForm χ)) x u v = 0 := by
+  rw [pullbackOneForm_exact q χ x hχ hq]
+  exact coordinateExteriorDerivative_exact_zero (χ ∘ q) x u v hcomp
+
 /-- Adding an exact one-form leaves the exterior derivative unchanged
 under a C² potential and differentiability of the original one-form.
 This is the local abelian gauge-invariance identity for curvature. -/

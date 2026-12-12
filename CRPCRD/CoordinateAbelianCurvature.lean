@@ -94,6 +94,22 @@ theorem coordinateAbelianCurvature_add
     fderiv_add hA hB, ContinuousLinearMap.add_apply]
   ring
 
+/-- Pulling back an exact connection potential along a
+differentiable map yields zero local abelian curvature whenever
+the composed potential is C² at the point. -/
+theorem coordinateAbelianCurvature_pullback_exact_zero
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (χ : F → ℝ) (x u v : E)
+    (hχ : DifferentiableAt ℝ χ (q x))
+    (hq : DifferentiableAt ℝ q x)
+    (hcomp : ContDiffAt ℝ 2 (χ ∘ q) x) :
+    coordinateAbelianCurvature
+        (pullbackOneForm q (exactRealOneForm χ)) x u v = 0 := by
+  exact coordinateExteriorDerivative_pullback_exact_zero
+    q χ x u v hχ hq hcomp
+
 /-- A C² exact gauge shift leaves the local abelian curvature
 unchanged. -/
 theorem coordinateAbelianCurvature_gauge_invariant

@@ -2368,7 +2368,7 @@ in the local abelian-curvature interface. This is the linear-map
 special case of Proposition 11.2's curvature pullback identity; it
 does not yet cover arbitrary nonlinear smooth maps, the second-
 derivative cancellation needed there, or the holonomy equality (119).
-The affine theorem covers every map of the form q(y) = L(y) + b. The translation term does not contribute to the derivative; continuous linear maps are the special case b = 0. The Lean 4.19.0 build has not been run in this environment.
+The affine theorem covers every map of the form q(y) = L(y) + b. The translation term does not contribute to the derivative; continuous linear maps are the special case b = 0. A separate theorem also proves that the pullback of an exact one-form remains closed for an arbitrary differentiable map, assuming the composed potential is C² at the point. This exact-form result does not establish naturality for a general non-exact one-form. The Lean 4.19.0 build has not been run in this environment.
 
 
 ### Complementary-region conservation for the finite Hermitian current
