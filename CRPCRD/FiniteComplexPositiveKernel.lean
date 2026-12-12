@@ -226,7 +226,7 @@ theorem finiteWeightedSampleKernel_quadratic_eq {N : ℕ}
   intro i hi
   apply Finset.sum_congr rfl
   intro j hj
-  simp only [star_mul, star_ofReal]
+  simp only [star_mul, Complex.conj_ofReal]
   ring
 
 /-- Nonnegative sampling preserves positivity of a finite complex kernel. -/

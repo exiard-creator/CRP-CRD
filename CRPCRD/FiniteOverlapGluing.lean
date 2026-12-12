@@ -28,7 +28,7 @@ def finiteReferenceFrameFactor {N : ℕ}
 /-- A unitary transition system whose transitions compose exactly
 along every triple of patches is a coboundary relative to patch `0`. -/
 theorem finiteTransitionCocycle_is_coboundary
-    {N : ℕ} (g : FiniteTransitionSystem N)
+    {N : ℕ} [NeZero N] (g : FiniteTransitionSystem N)
     (hcompose : ∀ i j k, g i j * g j k = g i k)
     (hunit : ∀ j, g j 0 * star (g j 0) = 1) :
     ∀ i j,
@@ -48,7 +48,7 @@ theorem finiteTransitionCocycle_is_coboundary
 /-- In the reference frame, all transition factors become the
 identity after removing the recovered local frame factors. -/
 theorem finiteTransitionCocycle_trivialized
-    {N : ℕ} (g : FiniteTransitionSystem N)
+    {N : ℕ} [NeZero N] (g : FiniteTransitionSystem N)
     (hcompose : ∀ i j k, g i j * g j k = g i k)
     (hunit : ∀ j, g j 0 * star (g j 0) = 1) :
     ∀ i j,
@@ -71,7 +71,7 @@ theorem finiteTransitionCocycle_trivialized
 /-- Every diagonal transition is the identity, as follows from the
 reference-frame factorization and unitary normalization. -/
 theorem finiteTransitionCocycle_diagonal
-    {N : ℕ} (g : FiniteTransitionSystem N)
+    {N : ℕ} [NeZero N] (g : FiniteTransitionSystem N)
     (hcompose : ∀ i j k, g i j * g j k = g i k)
     (hunit : ∀ j, g j 0 * star (g j 0) = 1)
     (i : Fin N) :
@@ -81,7 +81,7 @@ theorem finiteTransitionCocycle_diagonal
 
 /-- Oppositely oriented transitions are mutual inverses. -/
 theorem finiteTransitionCocycle_reverse
-    {N : ℕ} (g : FiniteTransitionSystem N)
+    {N : ℕ} [NeZero N] (g : FiniteTransitionSystem N)
     (hcompose : ∀ i j k, g i j * g j k = g i k)
     (hunit : ∀ j, g j 0 * star (g j 0) = 1)
     (i j : Fin N) :
