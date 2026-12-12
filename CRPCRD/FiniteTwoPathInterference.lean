@@ -96,8 +96,15 @@ theorem unitPhase_contrast_angle
     2 * (1 - (twoPathAnglePhase δ).re) =
       4 * (Real.sin (δ / 2)) ^ 2 := by
   rw [twoPathAnglePhase_re]
-  have hδ : δ = 2 * (δ / 2) := by ring
-  rw [hδ, Real.cos_two_mul]
+  have hcos :
+      Real.cos δ = 2 * (Real.cos (δ / 2)) ^ 2 - 1 := by
+    calc
+      Real.cos δ = Real.cos (2 * (δ / 2)) := by
+        congr 1
+        ring
+      _ = 2 * (Real.cos (δ / 2)) ^ 2 - 1 :=
+        Real.cos_two_mul (δ / 2)
+  rw [hcos]
   nlinarith [Real.sin_sq_add_cos_sq (δ / 2)]
 
 /-- Exact angular form of the dark-fringe recovery intensity,
