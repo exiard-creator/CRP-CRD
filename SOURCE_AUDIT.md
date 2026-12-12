@@ -163,6 +163,21 @@ the equality case with the coordinate degeneracy condition. These
 remain coordinate identities over ℝ³. This is the most complete
 correspondence among the current geometric modules.
 
+### Proposition 9.4 — finite pure-state ray reconstruction
+
+Source: Section 9, equations (90)–(92) (PDF p. 24).
+
+`FinitePureStateRay.lean` proves the finite-dimensional complex
+statement: if one component of ψ is nonzero, equality
+conj(ψᵢ)ψⱼ=conj(φᵢ)φⱼ for every pair (i,j) is equivalent to the
+existence of one scalar θ with normSq(θ)=1 such that φ=θψ.
+The proof chooses a nonzero pivot component, obtains equality of
+its squared magnitudes from the diagonal kernel entry, and uses the
+pivot row to recover every component with the same phase. The
+diagonal identity normSq(ψᵢ)=Γᵢᵢ is also formalized. This is a
+finite-coordinate theorem; the continuum projective-space topology
+and measurable-field versions are not covered.
+
 ### Proposition 14.1 — rectified stereo viewpoint exchange
 
 Source: Section 14, equations (155)–(157), Proposition 14.1
@@ -172,8 +187,10 @@ Source: Section 14, equations (155)–(157), Proposition 14.1
 coordinates xL=fX/Z and xR=f(X−B)/Z. It proves d=xL−xR=fB/Z,
 that exchanging the viewpoints reverses the signed disparity,
 that the magnitude is unchanged, and that a second exchange
-restores the original disparity. Under positive focal length,
-baseline, and depth, the chosen disparity is positive; for nonzero
+restores the original disparity. At finite nonzero depth, zero
+disparity is equivalent to a zero focal-length/baseline product;
+under positive focal length, baseline, and depth, the chosen
+disparity is positive. For nonzero
 disparity the inverse depth formula Z=fB/d is also proved. This is
 the coordinate geometry only: image matching, calibration, noise,
 and perceptual depth inference are not formalized.
@@ -186,10 +203,12 @@ Source: Section 15, equations (158)–(163) (PDF p. 37).
 amplitude state and its coherent sum. For A>0, the state (A,−A) is
 nonzero, each path component is nonzero, and the total readout is
 zero. A controlled phase on the second path is represented by a
-complex unit u. The shifted amplitude is exactly A(1−u), and its
-intensity is the corresponding complex norm-square. If u≠1, the
-shifted readout is nonzero; in contrast, the zero state remains zero
-under the same operation. This proves the observation-fiber
+complex unit u. The shifted amplitude is exactly A(1−u). The
+general coherent intensity expansion includes both path populations
+and their interference cross term; for unit phase u, the dark-fringe
+recovery intensity is exactly 2A²(1−Re(u)). It is strictly positive
+for A>0 and u≠1. In contrast, the zero state remains zero under the
+same operation. This proves the observation-fiber
 separation mechanism in the finite two-path model. The source's
 trigonometric parametrization and the explicit
 4A² sin²(δ/2) expression are not yet formalized.
