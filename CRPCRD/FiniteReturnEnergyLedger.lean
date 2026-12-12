@@ -27,6 +27,45 @@ def finiteResolvedReturnWork {n : ℕ}
     ν * Dₓ
 
 /--
+General finite energy ledger with a nonzero initial unresolved
+component. The return work records the decrease in unresolved energy
+minus the unresolved dissipation; unlike the zero-initial case, its
+sign is not fixed unless the unresolved-energy change is controlled.
+-/
+theorem finiteResolvedReturnWork_eq_unresolved_energy_change
+    {n : ℕ} (x₀ x₁ y₀ y₁ : Fin n → ℝ)
+    (ν Dₓ Dᵧ : ℝ)
+    (hfull :
+      (1 / 2 : ℝ) *
+        (finiteLedgerNormSq x₁ + finiteLedgerNormSq y₁ -
+          finiteLedgerNormSq x₀ - finiteLedgerNormSq y₀) =
+        -ν * (Dₓ + Dᵧ)) :
+    finiteResolvedReturnWork x₀ x₁ ν Dₓ =
+      (1 / 2 : ℝ) *
+        (finiteLedgerNormSq y₀ - finiteLedgerNormSq y₁) -
+          ν * Dᵧ := by
+  unfold finiteResolvedReturnWork finiteLedgerNormSq at *
+  nlinarith [hfull]
+
+/-- If unresolved energy does not decrease and dissipation is
+nonnegative, the finite return work is nonpositive even when the
+initial unresolved state is nonzero. -/
+theorem finiteResolvedReturnWork_nonpos_of_unresolved_energy_nondecreasing
+    {n : ℕ} (x₀ x₁ y₀ y₁ : Fin n → ℝ)
+    (ν Dₓ Dᵧ : ℝ)
+    (hfull :
+      (1 / 2 : ℝ) *
+        (finiteLedgerNormSq x₁ + finiteLedgerNormSq y₁ -
+          finiteLedgerNormSq x₀ - finiteLedgerNormSq y₀) =
+        -ν * (Dₓ + Dᵧ))
+    (henergy : finiteLedgerNormSq y₀ ≤ finiteLedgerNormSq y₁)
+    (hν : 0 ≤ ν) (hDᵧ : 0 ≤ Dᵧ) :
+    finiteResolvedReturnWork x₀ x₁ ν Dₓ ≤ 0 := by
+  rw [finiteResolvedReturnWork_eq_unresolved_energy_change
+    x₀ x₁ y₀ y₁ ν Dₓ Dᵧ hfull]
+  nlinarith [henergy, mul_nonneg hν hDᵧ]
+
+/--
 Subtracting the resolved dissipation from the full orthogonal
 energy balance identifies the residual resolved work with the
 negative unresolved energy and unresolved dissipation. The initial
