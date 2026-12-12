@@ -1628,3 +1628,13 @@ the formalization. Lean build verification is pending.
 A combined theorem now states that this unique normal-equation solution
 is also the unique global minimizer of the quadratic objective,
 connecting solvability, characterization, and minimizer uniqueness.
+
+
+### Two-dimensional alternating-return obstruction
+
+A direct bilinear-map version of the n = 2 case of Theorem 13.4
+has been added. Equivariance under the proper coordinate quarter-turn
+forces the image of the canonical oriented pair to be fixed by that
+turn; the fixed-vector space is zero. Alternation and bilinearity then
+extend the vanishing to every pair of inputs. This remains a finite
+coordinate model. Lean build verification is pending.
