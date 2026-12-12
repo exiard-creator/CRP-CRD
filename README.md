@@ -646,3 +646,6 @@ The nodal normal-form module has also been strengthened with an exact existence 
 
 
 For constant state readout (J), `FiniteUnitaryFeedback.lean` now gives the exact connection trajectory: it approaches the algebraic equilibrium (lambda J/(1-r)) through a deviation multiplied by (r^n) after (n) updates. This is an exact discrete recurrence result, not a solution of the continuous trace-class feedback equation.
+
+
+The discrete connection formalization now makes the pullback holonomy relation explicit: a path transported with the pulled-back connection has the same additive transport as its image path, and exact gauge changes do not alter closed-path holonomy. This is the finite path-level counterpart of Proposition 11.2; the smooth differential-form statement remains outside the current formalization.
