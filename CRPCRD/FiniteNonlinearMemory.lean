@@ -243,7 +243,8 @@ theorem finiteNonlinearUnresolved_finite_horizon_sensitivity
                     (mul_le_mul_of_nonneg_left (hinput n) hc0) _
         calc
           |y (n + 1) - y' (n + 1)| ≤
-              r * (r ^ n * D₀ +
+              r * |y n - y' n| + c * δ := hnext
+          _ ≤ r * (r ^ n * D₀ +
                 c * δ * (∑ k ∈ Finset.range n, r ^ k)) + c * δ := by
                 exact add_le_add
                   (mul_le_mul_of_nonneg_left ih hr0) le_rfl
