@@ -373,4 +373,26 @@ theorem symmetricImplicitConnectionResolventEquiv_apply
   simpa [symmetricImplicitConnectionResolventMap] using h.symm
 
 
+/-- The inverse finite-dimensional resolvent is nonexpansive. Thus
+the unique solution depends Lipschitz-continuously, with constant one,
+on the right-hand side in the ambient Hilbert norm. -/
+theorem symmetricImplicitConnectionResolventEquiv_inverse_nonexpansive
+    [FiniteDimensional ℝ E]
+    (K : E →ₗ[ℝ] E)
+    (hpos : ∀ z, 0 ≤ @inner ℝ E _ (K z) z)
+    (τ : ℝ) (hτ : 0 ≤ τ) (x₁ x₂ : E) :
+    ‖(symmetricImplicitConnectionResolventEquiv K hpos τ hτ).symm x₁ -
+      (symmetricImplicitConnectionResolventEquiv K hpos τ hτ).symm x₂‖
+        ≤ ‖x₁ - x₂‖ := by
+  have h₁ :=
+    symmetricImplicitConnectionResolventEquiv_apply K hpos τ hτ x₁
+  have h₂ :=
+    symmetricImplicitConnectionResolventEquiv_apply K hpos τ hτ x₂
+  exact symmetricImplicitConnection_resolvent_solutions_lipschitz
+    K hpos τ hτ x₁ x₂
+    ((symmetricImplicitConnectionResolventEquiv K hpos τ hτ).symm x₁)
+    ((symmetricImplicitConnectionResolventEquiv K hpos τ hτ).symm x₂)
+    h₁ h₂
+
+
 end CRPCRD.Omnidirectional
