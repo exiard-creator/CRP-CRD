@@ -322,6 +322,7 @@ theorem finiteDoubleOddContrast_add_flow_even
     finiteDoubleOddContrast (fun k s => F k s + G k s) k₀ =
       finiteDoubleOddContrast F k₀ := by
   unfold finiteDoubleOddContrast
+  dsimp
   change
     ((F k₀ 1 + G k₀ 1) - (F (-k₀) 1 + G (-k₀) 1) -
       (F k₀ (-1) + G k₀ (-1)) +

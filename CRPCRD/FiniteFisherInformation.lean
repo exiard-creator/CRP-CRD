@@ -134,8 +134,7 @@ theorem finitePhaseGradientVariance_nonneg
       _ = (∑ i, ρ i * (S i) ^ 2) -
           2 * μ * (∑ i, ρ i * S i) +
             μ ^ 2 * (∑ i, ρ i) := by
-              rw [← Finset.mul_sum, ← Finset.mul_sum]
-              ring
+              rw [← Finset.mul_sum, ← Finset.mul_sum] <;> ring
   have hsumSquares' :
       (∑ i, ρ i * (S i - μ) ^ 2) =
         (∑ i, ρ i * (S i) ^ 2) - μ ^ 2 := by

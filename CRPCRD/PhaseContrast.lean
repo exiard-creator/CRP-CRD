@@ -50,7 +50,6 @@ theorem doubleOddContrast_eq_zero_of_residual_loop_independent
     (k₀ : ℝ) (P : ℝ → ℝ) :
     doubleOddContrast k₀ (fun k _ => P k) = 0 := by
   simp [doubleOddContrast]
-  ring
 
 end
 
