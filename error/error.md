@@ -1,4 +1,53 @@
-✖ [6653/6767] Building CRPCRD.FiniteObservationFiberClosure
+✖ [6657/6767] Building CRPCRD.FiniteFactorialPhaseContrast
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteFactorialPhaseContrast.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteFactorialPhaseContrast.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteFactorialPhaseContrast.c --json
+warning: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:29:5: unused variable `k₀`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+error: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:179:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  G k s
+F G : ℝ → ℝ → ℝ
+k s : ℝ
+heven : ∀ (y : ℝ), G k y = G (-k) y
+⊢ ((fun x y => F x y + G x y) k s - (fun x y => F x y + G x y) (-k) s - (fun x y => F x y + G x y) k (-s) +
+        (fun x y => F x y + G x y) (-k) (-s)) /
+      4 =
+    (F k s - F (-k) s - F k (-s) + F (-k) (-s)) / 4
+error: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:190:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  G k s
+F G : ℝ → ℝ → ℝ
+k s : ℝ
+heven : ∀ (x : ℝ), G x s = G x (-s)
+⊢ ((fun x y => F x y + G x y) k s - (fun x y => F x y + G x y) (-k) s - (fun x y => F x y + G x y) k (-s) +
+        (fun x y => F x y + G x y) (-k) (-s)) /
+      4 =
+    (F k s - F (-k) s - F k (-s) + F (-k) (-s)) / 4
+info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:205:2: Try this: ring_nf
+info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:212:2: Try this: ring_nf
+info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:220:2: Try this: ring_nf
+info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:228:2: Try this: ring_nf
+info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:247:2: Try this: ring_nf
+info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:275:2: Try this: ring_nf
+info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:284:2: Try this: ring_nf
+info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:293:2: Try this: ring_nf
+error: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:321:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  G k₀ 1
+F G : ℝ → ℝ → ℝ
+k₀ : ℝ
+heven : ∀ (s : ℝ), G k₀ s = G (-k₀) s
+⊢ ((fun k s => F k s + G k s) k₀ 1 - (fun k s => F k s + G k s) (-k₀) 1 - (fun k s => F k s + G k s) k₀ (-1) +
+        (fun k s => F k s + G k s) (-k₀) (-1)) /
+      4 =
+    (F k₀ 1 - F (-k₀) 1 - F k₀ (-1) + F (-k₀) (-1)) / 4
+error: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:332:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  G k₀ 1
+F G : ℝ → ℝ → ℝ
+k₀ : ℝ
+heven : ∀ (k : ℝ), G k 1 = G k (-1)
+⊢ ((fun k s => F k s + G k s) k₀ 1 - (fun k s => F k s + G k s) (-k₀) 1 - (fun k s => F k s + G k s) k₀ (-1) +
+        (fun k s => F k s + G k s) (-k₀) (-1)) /
+      4 =
+    (F k₀ 1 - F (-k₀) 1 - F k₀ (-1) + F (-k₀) (-1)) / 4
+error: Lean exited with code 1
+✖ [6658/6767] Building CRPCRD.FiniteObservationFiberClosure
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteObservationFiberClosure.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteObservationFiberClosure.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteObservationFiberClosure.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteObservationFiberClosure.c --json
 error: .\.\.\.\CRPCRD\FiniteObservationFiberClosure.lean:48:25: application type mismatch
   Exists.intro s₂ (Eq.symm hobs)
@@ -8,25 +57,49 @@ has type
   B s₂ = B s₁ : Prop
 but is expected to have type
   B s₂ = B s₂ : Prop
-error: .\.\.\.\CRPCRD\FiniteObservationFiberClosure.lean:93:31: unsolved goals
-E : Type u_1
-inst✝ : NormedAddCommGroup E
-x y z : E
-⊢ ‖z - x‖ + ‖z - y‖ = ‖z - x‖ + ‖y - z‖
-error: Lean exited with code 1
-✖ [6654/6767] Building CRPCRD.GeneralCocycleGluing
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\GeneralCocycleGluing.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\GeneralCocycleGluing.olean -i .\.\.lake\build\lib\lean\CRPCRD\GeneralCocycleGluing.ilean -c .\.\.lake\build\ir\CRPCRD\GeneralCocycleGluing.c --json
-error: .\.\.\.\CRPCRD\GeneralCocycleGluing.lean:147:2: type mismatch
-  hcomp i r s
+error: .\.\.\.\CRPCRD\FiniteObservationFiberClosure.lean:51:26: application type mismatch
+  Exists.intro s₂ (Eq.symm hobs)
+argument
+  Eq.symm hobs
 has type
+  B s₂ = B s₁ : Prop
+but is expected to have type
+  B s₂ = B s₂ : Prop
+warning: .\.\.\.\CRPCRD\FiniteObservationFiberClosure.lean:96:50: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+error: Lean exited with code 1
+✖ [6659/6767] Building CRPCRD.GeneralCocycleGluing
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\GeneralCocycleGluing.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\GeneralCocycleGluing.olean -i .\.\.lake\build\lib\lean\CRPCRD\GeneralCocycleGluing.ilean -c .\.\.lake\build\ir\CRPCRD\GeneralCocycleGluing.c --json
+error: .\.\.\.\CRPCRD\GeneralCocycleGluing.lean:147:2: type mismatch, term
+  hcomp i r s
+after simplification has type
   g i r * g r s = g i s : Prop
 but is expected to have type
-  generalTransitionReferencePotential g s i = generalTransitionReferencePotential g r i * g r s : Prop
+  g i s = g i r * g r s : Prop
 error: Lean exited with code 1
-✖ [6656/6767] Building CRPCRD.GeneralOneFormPullback
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\GeneralOneFormPullback.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\GeneralOneFormPullback.olean -i .\.\.lake\build\lib\lean\CRPCRD\GeneralOneFormPullback.ilean -c .\.\.lake\build\ir\CRPCRD\GeneralOneFormPullback.c --json
-error: .\.\.\.\CRPCRD\GeneralOneFormPullback.lean:93:36: unsolved goals
-case h
+✖ [6661/6767] Building CRPCRD.GeneralTwoFormPullback
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\GeneralTwoFormPullback.olean -i .\.\.lake\build\lib\lean\CRPCRD\GeneralTwoFormPullback.ilean -c .\.\.lake\build\ir\CRPCRD\GeneralTwoFormPullback.c --json
+error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:41:11: invalid field 'compContinuousLinearMap', the environment does not contain 'CRPCRD.Omnidirectional.RealDifferentialForm.compContinuousLinearMap'
+  ω
+has type
+  RealDifferentialForm F k
+error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:41:11: invalid field notation, type is not of the form (C ...) where C is a constant
+  ω
+has type
+  F → F [⋀^Fin k]→L[ℝ] ℝ
+error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:51:8: application type mismatch
+  ω fun i => (fderiv ℝ q x) (v i)
+argument
+  fun i => (fderiv ℝ q x) (v i)
+has type
+  Fin k → F : Type u_2
+but is expected to have type
+  F : Type u_2
+error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:52:2: tactic 'rfl' failed, the left-hand side
+  true
+is not definitionally equal to the right-hand side
+  Function.const Lean.Name ()
+    `CRPCRD.GeneralTwoFormPullback.50.4.51.37.4.37._sorry._@.CRPCRD.GeneralTwoFormPullback._hyg.136
 E : Type u_1
 F : Type u_2
 inst✝³ : NormedAddCommGroup E
@@ -34,452 +107,175 @@ inst✝² : NormedSpace ℝ E
 inst✝¹ : NormedAddCommGroup F
 inst✝ : NormedSpace ℝ F
 q : E → F
-χ : F → ℝ
-x : E
-hχ : DifferentiableAt ℝ χ (q x)
-hq : DifferentiableAt ℝ q x
-v : E
-⊢ (fderiv ℝ χ (q x)) ((fderiv ℝ q x) v) = ((fderiv ℝ χ (q x)).comp (fderiv ℝ q x)) v
-error: .\.\.\.\CRPCRD\GeneralOneFormPullback.lean:130:37: unsolved goals
-case h
-E : Type u_1
-F : Type u_2
-G : Type u_3
-inst✝⁵ : NormedAddCommGroup E
-inst✝⁴ : NormedSpace ℝ E
-inst✝³ : NormedAddCommGroup F
-inst✝² : NormedSpace ℝ F
-inst✝¹ : NormedAddCommGroup G
-inst✝ : NormedSpace ℝ G
-q : F → G
-r : E → F
-A : RealOneForm G
-x : E
-hq : DifferentiableAt ℝ q (r x)
-hr : DifferentiableAt ℝ r x
-v : E
-⊢ (A (q (r x))) ((fderiv ℝ q (r x)) ((fderiv ℝ r x) v)) = (A ((q ∘ r) x)) (((fderiv ℝ q (r x)).comp (fderiv ℝ r x)) v)
-error: Lean exited with code 1
-✖ [6657/6767] Building CRPCRD.GeneralTwoFormPullback
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\GeneralTwoFormPullback.olean -i .\.\.lake\build\lib\lean\CRPCRD\GeneralTwoFormPullback.ilean -c .\.\.lake\build\ir\CRPCRD\GeneralTwoFormPullback.c --json
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:41:2: type mismatch
-  fun x => ContinuousAlternatingMap.compContinuousLinearMap ω (fderiv ℝ q x)
-has type
-  E → E [⋀^Fin k]→L[ℝ] ℝ : Type (max u_1 0)
-but is expected to have type
-  RealDifferentialForm E k : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:50:33: application type mismatch
-  (pullbackDifferentialForm q ω) x
-argument
-  x
-has type
-  E : Type u_1
-but is expected to have type
-  Fin k → E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:65:62: application type mismatch
-  (pullbackDifferentialForm r (pullbackDifferentialForm q ω)) x
-argument
-  x
-has type
-  E : Type u_1
-but is expected to have type
-  Fin k → E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:66:41: application type mismatch
-  (pullbackDifferentialForm (q ∘ r) ω) x
-argument
-  x
-has type
-  E : Type u_1
-but is expected to have type
-  Fin k → E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:67:2: no applicable extensionality theorem found for
-  ℝ
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:79:39: application type mismatch
-  (pullbackDifferentialForm q (ω + η)) x
-argument
-  x
-has type
-  E : Type u_1
-but is expected to have type
-  Fin k → E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:80:35: application type mismatch
-  (pullbackDifferentialForm q ω) x
-argument
-  x
-has type
-  E : Type u_1
-but is expected to have type
-  Fin k → E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:80:68: application type mismatch
-  (pullbackDifferentialForm q η) x
-argument
-  x
-has type
-  E : Type u_1
-but is expected to have type
-  Fin k → E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:81:2: no applicable extensionality theorem found for
-  ℝ
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:94:39: application type mismatch
-  (pullbackDifferentialForm q (r • ω)) x
-argument
-  x
-has type
-  E : Type u_1
-but is expected to have type
-  Fin k → E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:95:39: application type mismatch
-  (pullbackDifferentialForm q ω) x
-argument
-  x
-has type
-  E : Type u_1
-but is expected to have type
-  Fin k → E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:96:2: no applicable extensionality theorem found for
-  ℝ
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:106:62: application type mismatch
-  (pullbackDifferentialForm q 0) x
-argument
-  x
-has type
-  E : Type u_1
-but is expected to have type
-  Fin k → E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:107:2: no applicable extensionality theorem found for
-  ℝ
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:123:33: application type mismatch
-  (pullbackDifferentialForm q ω) x
-argument
-  x
-has type
-  E : Type u_1
-but is expected to have type
-  Fin k → E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:124:6: type mismatch
-  ContinuousAlternatingMap.compContinuousLinearMap ω L
-has type
-  E [⋀^Fin k]→L[ℝ] ℝ : Type (max u_1 0)
-but is expected to have type
-  ℝ : Type
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:140:48: application type mismatch
-  (pullbackDifferentialForm (fun y => y) ω) x
-argument
-  x
-has type
-  E : Type u_1
-but is expected to have type
-  Fin k → E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:140:54: application type mismatch
-  ω x
-argument
-  x
-has type
-  E : Type u_1
-but is expected to have type
-  Fin k → E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:141:2: no applicable extensionality theorem found for
-  ℝ
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:157:2: tactic 'apply' failed, failed to unify
-  ?f = ?g
-with
-  pullbackDifferentialForm r (pullbackDifferentialForm q ω) = pullbackDifferentialForm (q ∘ r) ω
-E : Type u_1
-F : Type u_2
-G : Type u_3
-inst✝⁵ : NormedAddCommGroup E
-inst✝⁴ : NormedSpace ℝ E
-inst✝³ : NormedAddCommGroup F
-inst✝² : NormedSpace ℝ F
-inst✝¹ : NormedAddCommGroup G
-inst✝ : NormedSpace ℝ G
-q : F → G
-r : E → F
 k : ℕ
-ω : RealDifferentialForm G k
-hq : Differentiable ℝ q
-hr : Differentiable ℝ r
-⊢ pullbackDifferentialForm r (pullbackDifferentialForm q ω) = pullbackDifferentialForm (q ∘ r) ω
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:171:6: type mismatch
-  fun x => ContinuousAlternatingMap.compContinuousLinearMap ω L
-has type
-  ?m.62460 → E [⋀^Fin k]→L[ℝ] ℝ : Sort (max (max ?u.62459 1) (u_1 + 1))
-but is expected to have type
-  RealDifferentialForm E k : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:187:43: application type mismatch
-  pullbackDifferentialForm_add q ω η x
-argument
-  x
-has type
-  Fin k → E : Type u_1
-but is expected to have type
-  E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:199:44: application type mismatch
-  pullbackDifferentialForm_smul q r ω x
-argument
-  x
-has type
-  Fin k → E : Type u_1
-but is expected to have type
-  E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:208:6: type mismatch
-  fun x => 0
-has type
-  (x : ?m.100100) → ?m.100116 x : Sort (max ?u.100099 (?u.100104 + 1))
-but is expected to have type
-  RealDifferentialForm E k : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:225:2: type mismatch
-  fun x => ContinuousAlternatingMap.compContinuousLinearMap Fcurv (fderiv ℝ q x)
-has type
-  E → E [⋀^Fin 2]→L[ℝ] ℝ : Type (max u_1 0)
-but is expected to have type
-  RealTwoForm E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:234:28: application type mismatch
-  (pullbackTwoForm q Fcurv) x
-argument
-  x
-has type
-  E : Type u_1
-but is expected to have type
-  Fin 2 → E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:249:44: application type mismatch
-  (pullbackTwoForm r (pullbackTwoForm q Ω)) x
-argument
-  x
-has type
-  E : Type u_1
-but is expected to have type
-  Fin 2 → E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:250:32: application type mismatch
-  (pullbackTwoForm (q ∘ r) Ω) x
-argument
-  x
-has type
-  E : Type u_1
-but is expected to have type
-  Fin 2 → E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:251:2: no applicable extensionality theorem found for
-  ℝ
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:262:30: application type mismatch
-  (pullbackTwoForm q (Ω + Ψ)) x
-argument
-  x
-has type
-  E : Type u_1
-but is expected to have type
-  Fin 2 → E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:263:26: application type mismatch
-  (pullbackTwoForm q Ω) x
-argument
-  x
-has type
-  E : Type u_1
-but is expected to have type
-  Fin 2 → E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:263:50: application type mismatch
-  (pullbackTwoForm q Ψ) x
-argument
-  x
-has type
-  E : Type u_1
-but is expected to have type
-  Fin 2 → E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:264:2: no applicable extensionality theorem found for
-  ℝ
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:277:24: application type mismatch
-  (pullbackTwoForm q Ω) x
-argument
-  x
-has type
-  E : Type u_1
-but is expected to have type
-  Fin 2 → E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:277:28: type mismatch
-  ContinuousAlternatingMap.compContinuousLinearMap Ω L
-has type
-  E [⋀^Fin 2]→L[ℝ] ℝ : Type (max u_1 0)
-but is expected to have type
-  ℝ : Type
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:286:30: application type mismatch
-  (pullbackTwoForm q (r • Ω)) x
-argument
-  x
-has type
-  E : Type u_1
-but is expected to have type
-  Fin 2 → E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:287:30: application type mismatch
-  (pullbackTwoForm q Ω) x
-argument
-  x
-has type
-  E : Type u_1
-but is expected to have type
-  Fin 2 → E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:296:42: application type mismatch
-  (pullbackTwoForm q 0) x
-argument
-  x
-has type
-  E : Type u_1
-but is expected to have type
-  Fin 2 → E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:311:2: tactic 'apply' failed, failed to unify
-  ?f = ?g
-with
-  pullbackTwoForm r (pullbackTwoForm q Ω) = pullbackTwoForm (q ∘ r) Ω
+ω : RealDifferentialForm F k
+x : E
+v : Fin k → E
+⊢ sorry
+error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:70:6: no goals to be solved
+warning: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:68:2: declaration uses 'sorry'
+error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:80:73: unsolved goals
+case H
 E : Type u_1
 F : Type u_2
-G : Type u_3
-inst✝⁵ : NormedAddCommGroup E
-inst✝⁴ : NormedSpace ℝ E
-inst✝³ : NormedAddCommGroup F
-inst✝² : NormedSpace ℝ F
-inst✝¹ : NormedAddCommGroup G
-inst✝ : NormedSpace ℝ G
-q : F → G
-r : E → F
-Ω : RealTwoForm G
-hq : Differentiable ℝ q
-hr : Differentiable ℝ r
-⊢ pullbackTwoForm r (pullbackTwoForm q Ω) = pullbackTwoForm (q ∘ r) Ω
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:323:34: application type mismatch
-  pullbackTwoForm_add q Ω Ψ x
-argument
-  x
-has type
-  Fin 2 → E : Type u_1
-but is expected to have type
-  E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:335:35: application type mismatch
-  pullbackTwoForm_smul q r Ω x
-argument
-  x
-has type
-  Fin 2 → E : Type u_1
-but is expected to have type
-  E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:343:44: type mismatch
-  fun x => 0
-has type
-  (x : ?m.194662) → ?m.194678 x : Sort (max ?u.194661 (?u.194666 + 1))
-but is expected to have type
-  RealTwoForm E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:352:2: tactic 'apply' failed, failed to unify
-  ?f = ?g
-with
-  pullbackTwoForm (fun y => y) Ω = Ω
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+q : E → F
+k : ℕ
+ω η : RealDifferentialForm F k
+x : E
+v : Fin k → E
+⊢ (sorry ()) v = 0
+warning: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:82:2: declaration uses 'sorry'
+error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:95:44: unsolved goals
+case H
 E : Type u_1
-inst✝¹ : NormedAddCommGroup E
-inst✝ : NormedSpace ℝ E
-Ω : RealTwoForm E
-⊢ pullbackTwoForm (fun y => y) Ω = Ω
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:364:26: type mismatch
-  fun x => ContinuousAlternatingMap.compContinuousLinearMap Ω L
+F : Type u_2
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+q : E → F
+k : ℕ
+r : ℝ
+ω : RealDifferentialForm F k
+x : E
+v : Fin k → E
+⊢ (sorry ()) v = r * (sorry ()) v
+warning: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:97:2: declaration uses 'sorry'
+error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:106:71: unsolved goals
+case H
+E : Type u_1
+F : Type u_2
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+q : E → F
+k : ℕ
+x : E
+v : Fin k → E
+⊢ (sorry ()) v = 0
+warning: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:108:2: declaration uses 'sorry'
+error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:124:6: invalid field 'compContinuousLinearMap', the environment does not contain 'CRPCRD.Omnidirectional.RealDifferentialForm.compContinuousLinearMap'
+  ω
 has type
-  ?m.210600 → E [⋀^Fin 2]→L[ℝ] ℝ : Sort (max (max ?u.210599 1) (u_1 + 1))
-but is expected to have type
-  RealTwoForm E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:377:33: application type mismatch
-  (pullbackDifferentialForm q ω) x
-argument
-  x
+  RealDifferentialForm F k
+error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:124:6: invalid field notation, type is not of the form (C ...) where C is a constant
+  ω
 has type
-  E : Type u_1
-but is expected to have type
-  Fin k → E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:380:2: no applicable extensionality theorem found for
-  ℝ
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:389:2: tactic 'apply' failed, failed to unify
-  ?f = ?g
-with
-  pullbackDifferentialForm (fun y => y) ω = ω
+  F → F [⋀^Fin k]→L[ℝ] ℝ
+warning: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:131:2: declaration uses 'sorry'
+error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:140:59: unsolved goals
+case H
 E : Type u_1
 inst✝¹ : NormedAddCommGroup E
 inst✝ : NormedSpace ℝ E
 k : ℕ
 ω : RealDifferentialForm E k
-⊢ pullbackDifferentialForm (fun y => y) ω = ω
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:400:35: type mismatch
-  fun x => 0
+x : E
+v : Fin k → E
+⊢ (sorry ()) v = (ω x) v
+warning: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:142:2: declaration uses 'sorry'
+error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:171:15: invalid field 'compContinuousLinearMap', the environment does not contain 'CRPCRD.Omnidirectional.RealDifferentialForm.compContinuousLinearMap'
+  ω
 has type
-  (x : ?m.227182) → ?m.227198 x : Sort (max ?u.227181 (?u.227186 + 1))
-but is expected to have type
-  RealDifferentialForm E k : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:409:39: application type mismatch
-  (pullbackTwoForm (fun y => y) Ω) x
+  RealDifferentialForm F k
+error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:171:15: invalid field notation, type is not of the form (C ...) where C is a constant
+  ω
+has type
+  F → F [⋀^Fin k]→L[ℝ] ℝ
+error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:225:11: invalid field 'compContinuousLinearMap', the environment does not contain 'CRPCRD.Omnidirectional.RealTwoForm.compContinuousLinearMap'
+  Fcurv
+has type
+  RealTwoForm F
+error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:225:11: invalid field notation, type is not of the form (C ...) where C is a constant
+  Fcurv
+has type
+  F → F [⋀^Fin 2]→L[ℝ] ℝ
+error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:235:12: application type mismatch
+  Fcurv fun i => (fderiv ℝ q x) (v i)
 argument
-  x
+  fun i => (fderiv ℝ q x) (v i)
 has type
-  E : Type u_1
+  Fin 2 → F : Type u_2
 but is expected to have type
-  Fin 2 → E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:409:45: application type mismatch
-  Ω x
-argument
-  x
+  F : Type u_2
+error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:236:2: tactic 'rfl' failed, the left-hand side
+  true
+is not definitionally equal to the right-hand side
+  Function.const Lean.Name ()
+    `CRPCRD.GeneralTwoFormPullback.234.4.235.41.4.41._sorry._@.CRPCRD.GeneralTwoFormPullback._hyg.897
+E : Type u_1
+F : Type u_2
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+q : E → F
+Fcurv : RealTwoForm F
+x : E
+v : Fin 2 → E
+⊢ sorry
+error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:254:6: no goals to be solved
+warning: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:252:2: declaration uses 'sorry'
+error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:263:55: unsolved goals
+case H
+E : Type u_1
+F : Type u_2
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+q : E → F
+Ω Ψ : RealTwoForm F
+x : E
+v : Fin 2 → E
+⊢ (sorry ()) v = 0
+warning: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:265:2: declaration uses 'sorry'
+error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:277:28: invalid field 'compContinuousLinearMap', the environment does not contain 'CRPCRD.Omnidirectional.RealTwoForm.compContinuousLinearMap'
+  Ω
 has type
-  E : Type u_1
-but is expected to have type
-  Fin 2 → E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:419:24: application type mismatch
-  (pullbackTwoForm q Ω) x
-argument
-  x
+  RealTwoForm F
+error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:277:28: invalid field notation, type is not of the form (C ...) where C is a constant
+  Ω
 has type
-  E : Type u_1
-but is expected to have type
-  Fin 2 → E : Type u_1
-error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:429:26: type mismatch
-  fun x => 0
+  F → F [⋀^Fin 2]→L[ℝ] ℝ
+error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:364:35: invalid field 'compContinuousLinearMap', the environment does not contain 'CRPCRD.Omnidirectional.RealTwoForm.compContinuousLinearMap'
+  Ω
 has type
-  (x : ?m.246225) → ?m.246241 x : Sort (max ?u.246224 (?u.246229 + 1))
-but is expected to have type
-  RealTwoForm E : Type u_1
+  RealTwoForm F
+error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:364:35: invalid field notation, type is not of the form (C ...) where C is a constant
+  Ω
+has type
+  F → F [⋀^Fin 2]→L[ℝ] ℝ
+error: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:377:42: unsolved goals
+case H
+E : Type u_1
+F : Type u_2
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+c : F
+k : ℕ
+ω : RealDifferentialForm F k
+x : E
+hq : ∀ (y : E), (fun x => c) y = c
+v : Fin k → E
+⊢ (sorry ()) v = 0
+warning: .\.\.\.\CRPCRD\GeneralTwoFormPullback.lean:381:2: declaration uses 'sorry'
 error: Lean exited with code 1
-✖ [6658/6767] Building CRPCRD.FinitePairwiseCocycleCounterexample
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FinitePairwiseCocycleCounterexample.olean -i .\.\.lake\build\lib\lean\CRPCRD\FinitePairwiseCocycleCounterexample.ilean -c .\.\.lake\build\ir\CRPCRD\FinitePairwiseCocycleCounterexample.c --json
-error: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:36:4: type mismatch, term
-  h012
-after simplification has type
-  (1 : Equiv.Perm (Fin 3)) = Equiv.swap 0 1 : Prop
-but is expected to have type
-  (1 : Equiv.Perm ℕ) = Equiv.swap 0 1 : Prop
-error: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:38:12: failed to synthesize
-  Decidable (Equiv.swap 0 1 ≠ 1)
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:61:2: try 'simp' instead of 'simpa'
+⚠ [6662/6767] Built CRPCRD.FinitePairwiseCocycleCounterexample
+warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:64:2: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:62:8: this tactic is never executed
+warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:62:8: 'decide' tactic does nothing
+warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: 'decide' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-error: Lean exited with code 1
-✖ [6659/6767] Building CRPCRD.TypedLocalToGlobalClosure
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\TypedLocalToGlobalClosure.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\TypedLocalToGlobalClosure.olean -i .\.\.lake\build\lib\lean\CRPCRD\TypedLocalToGlobalClosure.ilean -c .\.\.lake\build\ir\CRPCRD\TypedLocalToGlobalClosure.c --json
-error: .\.\.\.\CRPCRD\TypedLocalToGlobalClosure.lean:38:47: typeclass instance problem is stuck, it is often due to metavariables
-  HSMul ?m.1396 K K
-error: .\.\.\.\CRPCRD\TypedLocalToGlobalClosure.lean:51:14: function expected at
-  TypedClosedCRD
-term has type
-  ?m.4674
-error: .\.\.\.\CRPCRD\TypedLocalToGlobalClosure.lean:56:26: function expected at
-  TypedClosedCRD
-term has type
-  ?m.6281
-error: .\.\.\.\CRPCRD\TypedLocalToGlobalClosure.lean:62:28: function expected at
-  TypedClosedCRD
-term has type
-  ?m.7958
-error: .\.\.\.\CRPCRD\TypedLocalToGlobalClosure.lean:65:2: simp made no progress
-warning: .\.\.\.\CRPCRD\TypedLocalToGlobalClosure.lean:65:2: declaration uses 'sorry'
-error: .\.\.\.\CRPCRD\TypedLocalToGlobalClosure.lean:74:4: function expected at
-  TypedClosedCRD
-term has type
-  ?m.15160
-error: Lean exited with code 1
-✖ [6660/6767] Building CRPCRD.GeneralSymmetricImplicitConnection
+✖ [6664/6767] Building CRPCRD.GeneralSymmetricImplicitConnection
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\GeneralSymmetricImplicitConnection.olean -i .\.\.lake\build\lib\lean\CRPCRD\GeneralSymmetricImplicitConnection.ilean -c .\.\.lake\build\ir\CRPCRD\GeneralSymmetricImplicitConnection.c --json
 error: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:53:4: type mismatch
   inner_self_nonneg
@@ -764,9 +560,59 @@ has type
   E : Type u_1
 but is expected to have type
   ℕ : Type
-error: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:531:10: unexpected token '₊'; expected ')'
-error: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:605:14: unknown identifier 'symmetricImplicitConnection_forced_coercive_one_step'
-error: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:711:14: unknown identifier 'symmetricImplicitConnection_forced_coercive_one_step'
+warning: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:537:17: unused variable `hn`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+error: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:610:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ?m.121798 / (1 + τ * κ₀) ≤ ?m.121797
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : InnerProductSpace ℝ E
+inst✝ : FiniteDimensional ℝ E
+K : E →ₗ[ℝ] E
+κ₀ τ : ℝ
+hκ : 0 < κ₀
+hτ : 0 ≤ τ
+hcoercive : ∀ (z : E), κ₀ * ‖z‖ ^ 2 ≤ inner (K z) z
+f u : ℕ → E
+hstep : ∀ (n : ℕ), u (n + 1) = (symmetricImplicitConnectionResolventEquiv K ⋯ τ hτ).symm (u n + τ • f (n + 1))
+ρ : ℝ := 1 / (1 + τ * κ₀)
+hden : 0 < 1 + τ * κ₀
+hρnonneg : 0 ≤ ρ
+hρle : ρ ≤ 1
+n : ℕ
+h : ‖u (n + 1)‖ ≤ (‖u n‖ + τ * ‖f (n + 1)‖) / (1 + τ * κ₀)
+⊢ ‖u (n + 1)‖ * (1 + τ * κ₀) ≤ ‖u n‖ + τ * ‖f (n + 1)‖
+error: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:615:8: type mismatch
+  (div_le_iff₀ hden).mpr ?m.123215
+has type
+  ?m.123187 / (1 + τ * κ₀) ≤ ?m.123186 : Prop
+but is expected to have type
+  ‖u (n + 1)‖ ≤ (‖u n‖ + τ * ‖f (n + 1)‖) / (1 + τ * κ₀) : Prop
+error: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:716:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ?m.127643 / (1 + τ * κ₀) ≤ ?m.127642
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : InnerProductSpace ℝ E
+inst✝ : FiniteDimensional ℝ E
+K : E →ₗ[ℝ] E
+κ₀ τ : ℝ
+hκ : 0 < κ₀
+hτ : 0 ≤ τ
+hcoercive : ∀ (z : E), κ₀ * ‖z‖ ^ 2 ≤ inner (K z) z
+f u : ℕ → E
+hstep : ∀ (n : ℕ), u (n + 1) = (symmetricImplicitConnectionResolventEquiv K ⋯ τ hτ).symm (u n + τ • f (n + 1))
+ρ : ℝ := 1 / (1 + τ * κ₀)
+hden : 0 < 1 + τ * κ₀
+hρnonneg : 0 ≤ ρ
+n : ℕ
+h : ‖u (n + 1)‖ ≤ (‖u n‖ + τ * ‖f (n + 1)‖) / (1 + τ * κ₀)
+⊢ ‖u (n + 1)‖ * (1 + τ * κ₀) ≤ ‖u n‖ + τ * ‖f (n + 1)‖
+error: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:721:8: type mismatch
+  (div_le_iff₀ hden).mpr ?m.129379
+has type
+  ?m.129351 / (1 + τ * κ₀) ≤ ?m.129350 : Prop
+but is expected to have type
+  ‖u (n + 1)‖ ≤ (‖u n‖ + τ * ‖f (n + 1)‖) / (1 + τ * κ₀) : Prop
 error: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:807:9: unsolved goals
 case zero
 E : Type u_1
@@ -787,7 +633,34 @@ hρnonneg : 0 ≤ ρ
 hρle : ρ ≤ 1
 hbalance : ρ * (C / κ₀ + τ * C) = C / κ₀
 ⊢ 0 ≤ C / κ₀
-error: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:811:8: unknown identifier 'symmetricImplicitConnection_forced_coercive_one_step'
+error: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:832:10: 'calc' expression has type
+  ρ * ‖u 0‖ + ρ * (C / κ₀ + τ * C) ≤ ‖u 0‖ + C / κ₀ : Prop
+but is expected to have type
+  ρ * (‖u 0‖ + C / κ₀) + ρ * (τ * C) = ρ * ‖u 0‖ + C / κ₀ : Prop
+error: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:809:14: unsolved goals
+case succ.calc.step
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : InnerProductSpace ℝ E
+inst✝ : FiniteDimensional ℝ E
+K : E →ₗ[ℝ] E
+κ₀ τ C : ℝ
+hκ : 0 < κ₀
+hτ : 0 ≤ τ
+hcoercive : ∀ (z : E), κ₀ * ‖z‖ ^ 2 ≤ inner (K z) z
+f u : ℕ → E
+hforce : ∀ (n : ℕ), ‖f n‖ ≤ C
+hstep : ∀ (n : ℕ), u (n + 1) = (symmetricImplicitConnectionResolventEquiv K ⋯ τ hτ).symm (u n + τ • f (n + 1))
+ρ : ℝ := 1 / (1 + τ * κ₀)
+hden : 0 < 1 + τ * κ₀
+hρnonneg : 0 ≤ ρ
+hρle : ρ ≤ 1
+hbalance : ρ * (C / κ₀ + τ * C) = C / κ₀
+n : ℕ
+ih : ‖u n‖ ≤ ‖u 0‖ + C / κ₀
+hone : ‖u (n + 1)‖ ≤ (‖u n‖ + τ * ‖f (n + 1)‖) / (1 + τ * κ₀)
+hforce_n : ‖f (n + 1)‖ ≤ C
+⊢ ρ * ‖u 0‖ + C / κ₀ ≤ ‖u 0‖ + C / κ₀
 warning: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:856:17: unused variable `hn`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:863:17: unused variable `hn`
@@ -974,39 +847,23 @@ hcontract' :
 warning: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:1077:16: unused variable `hκ`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 error: Lean exited with code 1
-✖ [6661/6767] Building CRPCRD.FiniteDimensionalOrthogonalUnit
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDimensionalOrthogonalUnit.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDimensionalOrthogonalUnit.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDimensionalOrthogonalUnit.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDimensionalOrthogonalUnit.c --json
-error: .\.\.\.\CRPCRD\FiniteDimensionalOrthogonalUnit.lean:20:28: expected token
+✖ [6666/6767] Building CRPCRD.PhaseContrast
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\PhaseContrast.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\PhaseContrast.olean -i .\.\.lake\build\lib\lean\CRPCRD\PhaseContrast.ilean -c .\.\.lake\build\ir\CRPCRD\PhaseContrast.c --json
+error: .\.\.\.\CRPCRD\PhaseContrast.lean:48:2: no goals to be solved
+error: .\.\.\.\CRPCRD\PhaseContrast.lean:55:2: no goals to be solved
 error: Lean exited with code 1
-✖ [6662/6767] Building CRPCRD.FiniteDimensionalBranchWeightOneDimCounterexample
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDimensionalBranchWeightOneDimCounterexample.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDimensionalBranchWeightOneDimCounterexample.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDimensionalBranchWeightOneDimCounterexample.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDimensionalBranchWeightOneDimCounterexample.c --json
-error: .\.\.\.\CRPCRD\FiniteDimensionalBranchWeightOneDimCounterexample.lean:20:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Complex.instNorm', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteDimensionalBranchWeightOneDimCounterexample.lean:44:21: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteDimensionalBranchWeightOneDimCounterexample.lean:48:23: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteDimensionalBranchWeightOneDimCounterexample.lean:55:21: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteDimensionalBranchWeightOneDimCounterexample.lean:77:14: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteDimensionalBranchWeightOneDimCounterexample.lean:90:4: function expected at
-  finrank
-term has type
-  ?m.2890
-error: .\.\.\.\CRPCRD\FiniteDimensionalBranchWeightOneDimCounterexample.lean:90:23: unsolved goals
-x✝ : Sort u_1
-finrank : x✝
-⊢ sorry () = 1
-error: Lean exited with code 1
-✖ [6663/6767] Building CRPCRD.AbstractBranchWeightEquation
+✖ [6667/6767] Building CRPCRD.AbstractBranchWeightEquation
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\AbstractBranchWeightEquation.olean -i .\.\.lake\build\lib\lean\CRPCRD\AbstractBranchWeightEquation.ilean -c .\.\.lake\build\ir\CRPCRD\AbstractBranchWeightEquation.c --json
-error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:26:4: failed to compile definition, compiler IR check failed at 'CRPCRD.squaredRadiusBranchProfile'. Error: depends on declaration 'Real.sqrt', which has no executable code; consider marking definition as 'noncomputable'
-warning: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:66:13: unused variable `hx`
+warning: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:68:13: unused variable `hx`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:123:42: type mismatch
+error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:125:42: type mismatch
   Eq.symm h
 has type
   squaredRadiusBranchProfile f x + squaredRadiusBranchProfile f (y - x) =
     squaredRadiusBranchProfile f (x + (y - x)) : Prop
 but is expected to have type
   squaredRadiusBranchProfile f x + squaredRadiusBranchProfile f (y - x) = squaredRadiusBranchProfile f y : Prop
-error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:140:6: linarith failed to find a contradiction
+error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:142:6: linarith failed to find a contradiction
 case zero.h1.h
 f : ℝ → ℝ
 hadd :
@@ -1017,25 +874,25 @@ hone : squaredRadiusBranchProfile f 1 = 1
 hzero : squaredRadiusBranchProfile f 0 = squaredRadiusBranchProfile f 0 + squaredRadiusBranchProfile f 0
 a✝ : squaredRadiusBranchProfile f ↑0 < ↑0
 ⊢ False failed
-error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:224:4: type mismatch, term
+error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:226:4: type mismatch, term
   Eq.symm hmul
 after simplification has type
   ↑n * squaredRadiusBranchProfile f (↑n)⁻¹ = 1 : Prop
 but is expected to have type
   squaredRadiusBranchProfile f (↑n)⁻¹ = (↑n)⁻¹ ∨ n = 0 : Prop
-error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:277:16: function expected at
+error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:279:16: function expected at
   Tendsto
 term has type
   ?m.5458
-error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:292:6: function expected at
+error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:294:6: function expected at
   Tendsto
 term has type
   x✝
-error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:297:6: function expected at
+error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:299:6: function expected at
   Tendsto
 term has type
   x✝
-error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:280:42: unsolved goals
+error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:282:42: unsolved goals
 x✝ : Sort u_1
 Tendsto : x✝
 f : ℝ → ℝ
@@ -1054,11 +911,11 @@ hsequence : (fun n => squaredRadiusBranchProfile f (q n)) = q
 hprofile_limit : sorry
 hidentity_limit : sorry
 ⊢ squaredRadiusBranchProfile f x = x
-error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:327:16: function expected at
+error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:329:16: function expected at
   Tendsto
 term has type
   ?m.8543
-error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:328:42: unsolved goals
+error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:330:42: unsolved goals
 x✝ : Sort u_1
 Tendsto : x✝
 f : ℝ → ℝ
@@ -1073,11 +930,11 @@ q : ℕ → ℝ
 hq_rational : ∀ (n : ℕ), ∃ m k, 0 < k ∧ q n = ↑m / ↑k
 hq_limit : sorry
 ⊢ squaredRadiusBranchProfile f x = x
-error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:358:16: function expected at
+error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:360:16: function expected at
   Tendsto
 term has type
   ?m.11010
-error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:360:42: unsolved goals
+error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:362:42: unsolved goals
 x✝ : Sort u_1
 Tendsto : x✝
 f : ℝ → ℝ
@@ -1092,7 +949,7 @@ hq_rational : ∀ (n : ℕ), ∃ m k, 0 < k ∧ q n = ↑m / ↑k
 hq_limit : sorry
 hf : ContinuousAt f √x
 ⊢ squaredRadiusBranchProfile f x = x
-error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:390:16: don't know how to synthesize implicit argument 'y'
+error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:392:16: don't know how to synthesize implicit argument 'y'
   @squaredRadiusBranchProfile_monotone f hadd hnonneg ?m.12875 ?m.12876
 context:
 f : ℝ → ℝ
@@ -1106,7 +963,7 @@ hdense : ∀ (a b : ℝ), 0 ≤ a → a < b → ∃ m n, 0 < n ∧ a < ↑m / �
 x : ℝ
 hx : 0 ≤ x
 ⊢ ℝ
-error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:390:16: don't know how to synthesize implicit argument 'x'
+error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:392:16: don't know how to synthesize implicit argument 'x'
   @squaredRadiusBranchProfile_monotone f hadd hnonneg ?m.12875 ?m.12876
 context:
 f : ℝ → ℝ
@@ -1120,8 +977,8 @@ hdense : ∀ (a b : ℝ), 0 ≤ a → a < b → ∃ m n, 0 < n ∧ a < ↑m / �
 x : ℝ
 hx : 0 ≤ x
 ⊢ ℝ
-error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:390:7: failed to infer 'have' declaration type
-error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:389:42: unsolved goals
+error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:392:7: failed to infer 'have' declaration type
+error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:391:42: unsolved goals
 f : ℝ → ℝ
 hadd :
   ∀ (x y : ℝ),
@@ -1133,7 +990,7 @@ hdense : ∀ (a b : ℝ), 0 ≤ a → a < b → ∃ m n, 0 < n ∧ a < ↑m / �
 x : ℝ
 hx : 0 ≤ x
 ⊢ squaredRadiusBranchProfile f x = x
-error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:440:56: application type mismatch
+error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:442:56: application type mismatch
   squaredRadiusBranchProfile_eq_id_gives_square f hid
 argument
   hid
@@ -1141,7 +998,7 @@ has type
   squaredRadiusBranchProfile f (r ^ 2) = r ^ 2 : Prop
 but is expected to have type
   ∀ (x : ℝ), 0 ≤ x → squaredRadiusBranchProfile f x = x : Prop
-error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:456:42: application type mismatch
+error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:458:42: application type mismatch
   lt_of_le_of_lt ?m.15405 haq
 argument
   haq
@@ -1150,7 +1007,99 @@ has type
 but is expected to have type
   ?m.15290 < q : Prop
 error: Lean exited with code 1
-✖ [6665/6767] Building CRPCRD.FiniteGeneralDimensionalStabilizer
+✖ [6668/6767] Building CRPCRD.FiniteSpectralSectors
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteSpectralSectors.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteSpectralSectors.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteSpectralSectors.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteSpectralSectors.c --json
+error: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:168:6: failed to synthesize
+  DecidablePred ?P
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:173:4: failed to compile definition, compiler IR check failed at 'CRPCRD.Omnidirectional.finiteModeHeatEvolution._rarg'. Error: depends on declaration 'Real.exp', which has no executable code; consider marking definition as 'noncomputable'
+info: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:194:6: Try this: ring_nf
+error: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:282:4: linarith failed to find a contradiction
+case a
+n : ℕ
+κ t₁ t₂ : ℝ
+eigenvalue f : Fin n → ℝ
+hκ : 0 ≤ κ
+heigenvalue : ∀ (i : Fin n), 0 ≤ eigenvalue i
+ht : t₁ ≤ t₂
+i : Fin n
+hi : i ∈ Finset.univ
+hprod : κ * eigenvalue i * t₁ ≤ κ * eigenvalue i * t₂
+hexp : Real.exp (-κ * t₂ * eigenvalue i) ≤ Real.exp (-κ * t₁ * eigenvalue i)
+a✝ : Real.exp (-κ * t₂ * eigenvalue i) ^ 2 > Real.exp (-κ * t₁ * eigenvalue i) ^ 2
+⊢ False failed
+error: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:316:6: linarith failed to find a contradiction
+case a
+n : ℕ
+κ t₁ t₂ : ℝ
+eigenvalue f : Fin n → ℝ
+P : Fin n → Prop
+inst✝ : DecidablePred P
+hκ : 0 ≤ κ
+heigenvalue : ∀ (i : Fin n), 0 ≤ eigenvalue i
+ht : t₁ ≤ t₂
+i : Fin n
+hi : i ∈ Finset.univ
+hP : P i
+hprod : κ * eigenvalue i * t₁ ≤ κ * eigenvalue i * t₂
+hexp : Real.exp (-κ * t₂ * eigenvalue i) ≤ Real.exp (-κ * t₁ * eigenvalue i)
+a✝ : Real.exp (-κ * t₂ * eigenvalue i) ^ 2 > Real.exp (-κ * t₁ * eigenvalue i) ^ 2
+⊢ False failed
+error: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:345:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  Real.exp ?x * Real.exp ?y
+n : ℕ
+κ t μ : ℝ
+eigenvalue f : Fin n → ℝ
+P : Fin n → Prop
+inst✝ : DecidablePred P
+hκ : 0 ≤ κ
+ht : 0 ≤ t
+heigenvalue : ∀ (i : Fin n), 0 ≤ eigenvalue i
+hgap : ∀ (i : Fin n), ¬P i → μ ≤ eigenvalue i
+⊢ Real.exp (-κ * t * μ) ^ 2 = Real.exp (-2 * κ * t * μ)
+error: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:348:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ∑ i ∈ ?s, ?a * ?f i
+n : ℕ
+κ t μ : ℝ
+eigenvalue f : Fin n → ℝ
+P : Fin n → Prop
+inst✝ : DecidablePred P
+hκ : 0 ≤ κ
+ht : 0 ≤ t
+heigenvalue : ∀ (i : Fin n), 0 ≤ eigenvalue i
+hgap : ∀ (i : Fin n), ¬P i → μ ≤ eigenvalue i
+hfactor : Real.exp (-κ * t * μ) ^ 2 = Real.exp (-2 * κ * t * μ)
+⊢ (∑ i, if P i then 0 else eigenvalue i * finiteModeHeatEvolution κ t eigenvalue f i ^ 2) ≤
+    Real.exp (-2 * κ * t * μ) * ∑ i, if P i then 0 else eigenvalue i * f i ^ 2
+error: Lean exited with code 1
+✖ [6669/6767] Building CRPCRD.FiniteDimensionalOrthogonalUnit
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDimensionalOrthogonalUnit.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDimensionalOrthogonalUnit.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDimensionalOrthogonalUnit.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDimensionalOrthogonalUnit.c --json
+error: .\.\.\.\CRPCRD\FiniteDimensionalOrthogonalUnit.lean:42:24: expected token
+error: .\.\.\.\CRPCRD\FiniteDimensionalOrthogonalUnit.lean:20:23: failed to synthesize
+  Inner ℕ E
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteDimensionalOrthogonalUnit.lean:33:6: unknown identifier 'finrank'
+error: .\.\.\.\CRPCRD\FiniteDimensionalOrthogonalUnit.lean:36:4: unknown identifier 'nontrivial_of_finrank_pos'
+error: Lean exited with code 1
+✖ [6670/6767] Building CRPCRD.FiniteDimensionalIsometryExtension
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDimensionalIsometryExtension.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDimensionalIsometryExtension.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDimensionalIsometryExtension.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDimensionalIsometryExtension.c --json
+error: .\.\.\.\CRPCRD\FiniteDimensionalIsometryExtension.lean:68:54: typeclass instance problem is stuck, it is often due to metavariables
+  Inner ?m.15802 E
+error: Lean exited with code 1
+✖ [6671/6767] Building CRPCRD.FiniteDimensionalBranchWeightOneDimCounterexample
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDimensionalBranchWeightOneDimCounterexample.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDimensionalBranchWeightOneDimCounterexample.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDimensionalBranchWeightOneDimCounterexample.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDimensionalBranchWeightOneDimCounterexample.c --json
+error: .\.\.\.\CRPCRD\FiniteDimensionalBranchWeightOneDimCounterexample.lean:92:4: function expected at
+  finrank
+term has type
+  ?m.3320
+error: .\.\.\.\CRPCRD\FiniteDimensionalBranchWeightOneDimCounterexample.lean:92:23: unsolved goals
+x✝ : Sort u_1
+finrank : x✝
+⊢ sorry () = 1
+error: Lean exited with code 1
+✖ [6672/6767] Building CRPCRD.FiniteGeneralDimensionalStabilizer
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteGeneralDimensionalStabilizer.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteGeneralDimensionalStabilizer.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteGeneralDimensionalStabilizer.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteGeneralDimensionalStabilizer.c --json
 error: .\.\.\.\CRPCRD\FiniteGeneralDimensionalStabilizer.lean:49:46: expected type must not contain free variables
   ⟨0, ⋯⟩ ≠ ⟨1, ⋯⟩
@@ -1325,72 +1274,17 @@ hR1 : coordinatePlaneQuarterTurn ⟨0, ⋯⟩ ⟨1, ⋯⟩ (coordinateBasisN ⟨
 error: .\.\.\.\CRPCRD\FiniteGeneralDimensionalStabilizer.lean:264:62: no goals to be solved
 error: .\.\.\.\CRPCRD\FiniteGeneralDimensionalStabilizer.lean:269:62: no goals to be solved
 error: Lean exited with code 1
-✖ [6666/6767] Building CRPCRD.FiniteFactorialPhaseContrast
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteFactorialPhaseContrast.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteFactorialPhaseContrast.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteFactorialPhaseContrast.c --json
-error: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:21:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
-warning: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:27:5: unused variable `k₀`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-error: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:115:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:119:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:123:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:177:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  G k s
-F G : ℝ → ℝ → ℝ
-k s : ℝ
-heven : ∀ (y : ℝ), G k y = G (-k) y
-⊢ ((fun x y => F x y + G x y) k s - (fun x y => F x y + G x y) (-k) s - (fun x y => F x y + G x y) k (-s) +
-        (fun x y => F x y + G x y) (-k) (-s)) /
-      4 =
-    (F k s - F (-k) s - F k (-s) + F (-k) (-s)) / 4
-error: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:188:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  G k s
-F G : ℝ → ℝ → ℝ
-k s : ℝ
-heven : ∀ (x : ℝ), G x s = G x (-s)
-⊢ ((fun x y => F x y + G x y) k s - (fun x y => F x y + G x y) (-k) s - (fun x y => F x y + G x y) k (-s) +
-        (fun x y => F x y + G x y) (-k) (-s)) /
-      4 =
-    (F k s - F (-k) s - F k (-s) + F (-k) (-s)) / 4
-info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:203:2: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:210:2: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:218:2: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:226:2: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:245:2: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:273:2: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:282:2: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:291:2: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:319:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  G k₀ 1
-F G : ℝ → ℝ → ℝ
-k₀ : ℝ
-heven : ∀ (s : ℝ), G k₀ s = G (-k₀) s
-⊢ ((fun k s => F k s + G k s) k₀ 1 - (fun k s => F k s + G k s) (-k₀) 1 - (fun k s => F k s + G k s) k₀ (-1) +
-        (fun k s => F k s + G k s) (-k₀) (-1)) /
-      4 =
-    (F k₀ 1 - F (-k₀) 1 - F k₀ (-1) + F (-k₀) (-1)) / 4
-error: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:330:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  G k₀ 1
-F G : ℝ → ℝ → ℝ
-k₀ : ℝ
-heven : ∀ (k : ℝ), G k 1 = G k (-1)
-⊢ ((fun k s => F k s + G k s) k₀ 1 - (fun k s => F k s + G k s) (-k₀) 1 - (fun k s => F k s + G k s) k₀ (-1) +
-        (fun k s => F k s + G k s) (-k₀) (-1)) /
-      4 =
-    (F k₀ 1 - F (-k₀) 1 - F k₀ (-1) + F (-k₀) (-1)) / 4
-error: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:336:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:340:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
-error: Lean exited with code 1
-✖ [6668/6767] Building CRPCRD.FiniteAlternatingPairFactorizationGeneral
+✖ [6673/6767] Building CRPCRD.FiniteAlternatingPairFactorizationGeneral
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteAlternatingPairFactorizationGeneral.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteAlternatingPairFactorizationGeneral.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteAlternatingPairFactorizationGeneral.c --json
-error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:26:14: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:28:14: unsolved goals
 n : ℕ
 b c : Fin n → Fin n → ℝ
 hb : b ∈ {b | ∀ (i j : Fin n), b i j = -b j i}
 hc : c ∈ {b | ∀ (i j : Fin n), b i j = -b j i}
 i j : Fin n
 ⊢ -b j i + -c j i = -c j i + -b j i
-info: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:72:2: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:67:63: unsolved goals
+info: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:74:2: Try this: ring_nf
+error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:69:63: unsolved goals
 case a.h.h
 n : ℕ
 b : ↥(PairBivectorN n)
@@ -1401,7 +1295,7 @@ k l : Fin n
           ((↑b x x_1 * if l = x_1 then if k = x then 1 else 0 else 0) -
             ↑b x x_1 * if k = x_1 then if l = x then 1 else 0 else 0)) *
       (1 / 2)
-error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:86:19: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:88:19: unsolved goals
 n : ℕ
 W : Type u_1
 inst✝¹ : AddCommGroup W
@@ -1411,8 +1305,7 @@ a : ℝ
 b : ↥(PairBivectorN n)
 ⊢ 2⁻¹ • ∑ x, ∑ x_1, a • ↑b x x_1 • (R (pairCoordinateBasisN x)) (pairCoordinateBasisN x_1) =
     a • 2⁻¹ • ∑ i, ∑ j, ↑b i j • (R (pairCoordinateBasisN i)) (pairCoordinateBasisN j)
-error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:75:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instInv', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:97:45: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:99:45: unsolved goals
 n : ℕ
 W : Type u_1
 inst✝¹ : AddCommGroup W
@@ -1424,8 +1317,8 @@ u v : PairVecN n
         ((∑ x_2, u x_2 * pairCoordinateBasisN x_2 x) * ∑ x, v x * pairCoordinateBasisN x x_1) •
           (R (pairCoordinateBasisN x)) (pairCoordinateBasisN x_1) =
     ∑ x, v x • ∑ x_1, u x_1 • (R (pairCoordinateBasisN x_1)) (pairCoordinateBasisN x)
-error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:150:2: simp made no progress
-error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:177:36: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:152:2: simp made no progress
+error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:179:36: unsolved goals
 case h
 n : ℕ
 W : Type u_1
@@ -1445,34 +1338,14 @@ b : ↥(PairBivectorN n)
                 ∑ j,
                   ↑(pairWedgeN (pairCoordinateBasisN x) (pairCoordinateBasisN x_1)) i j •
                     (R (pairCoordinateBasisN i)) (pairCoordinateBasisN j)
-error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:198:4: type mismatch
+error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:200:4: type mismatch
   Eq.symm (alternatingPairFactorN_unique R L hL)
 has type
   alternatingPairFactorN R = L : Prop
 but is expected to have type
   L = alternatingPairFactorN R : Prop
 error: Lean exited with code 1
-✖ [6670/6767] Building CRPCRD.PhaseContrast
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\PhaseContrast.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\PhaseContrast.olean -i .\.\.lake\build\lib\lean\CRPCRD\PhaseContrast.ilean -c .\.\.lake\build\ir\CRPCRD\PhaseContrast.c --json
-error: .\.\.\.\CRPCRD\PhaseContrast.lean:17:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
-error: .\.\.\.\CRPCRD\PhaseContrast.lean:46:2: no goals to be solved
-error: .\.\.\.\CRPCRD\PhaseContrast.lean:53:2: no goals to be solved
-error: Lean exited with code 1
-✖ [6671/6767] Building CRPCRD.FiniteDimensionalIsometryExtension
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDimensionalIsometryExtension.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDimensionalIsometryExtension.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDimensionalIsometryExtension.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDimensionalIsometryExtension.c --json
-error: .\.\.\.\CRPCRD\FiniteDimensionalIsometryExtension.lean:68:49: expected token
-error: .\.\.\.\CRPCRD\FiniteDimensionalIsometryExtension.lean:154:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  ↑z
-E : Type u_1
-inst✝¹ : NormedAddCommGroup E
-inst✝ : NormedSpace ℂ E
-x y : E
-hx : x ≠ 0
-hxy : ‖x‖ = ‖y‖
-z : ↥(Submodule.span ℂ {x})
-⊢ ‖{ toFun := fun z => spanSingletonCoefficient x z • y, map_add' := ⋯, map_smul' := ⋯ } z‖ = ‖z‖
-error: Lean exited with code 1
-✖ [6673/6767] Building CRPCRD.FiniteStochasticEvolution
+✖ [6674/6767] Building CRPCRD.FiniteStochasticEvolution
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteStochasticEvolution.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteStochasticEvolution.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteStochasticEvolution.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteStochasticEvolution.c --json
 error: .\.\.\.\CRPCRD\FiniteStochasticEvolution.lean:59:2: no applicable extensionality theorem found for
   FiniteStochasticKernel n
@@ -1485,7 +1358,29 @@ has type
 but is expected to have type
   ∑ i, (finiteStochasticEvolution K ρ).population i = 1 : Prop
 error: Lean exited with code 1
-✖ [6674/6767] Building CRPCRD.AnisotropicMemoryEstimate
+✖ [6675/6767] Building CRPCRD.FiniteNonlinearMemory
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteNonlinearMemory.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteNonlinearMemory.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteNonlinearMemory.c --json
+error: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:115:12: invalid 'calc' step, left-hand side is
+  |A * (y n - y' n) + B * (x n - x' n)| + |N n (x n) (y n) - N n (x' n) (y' n)| : ℝ
+but is expected to be
+  |A * (y n - y' n) + B * (x n - x' n) + (N n (x n) (y n) - N n (x' n) (y' n))| : ℝ
+warning: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:191:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:205:5: unused variable `hδ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:205:18: unused variable `hD₀`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:361:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+error: Lean exited with code 1
+✖ [6677/6767] Building CRPCRD.FiniteCurvatureEnergy
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteCurvatureEnergy.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteCurvatureEnergy.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteCurvatureEnergy.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteCurvatureEnergy.c --json
+error: .\.\.\.\CRPCRD\FiniteCurvatureEnergy.lean:32:11: expected token
+error: .\.\.\.\CRPCRD\FiniteCurvatureEnergy.lean:40:6: unexpected token 'λ'; expected ')'
+error: .\.\.\.\CRPCRD\FiniteCurvatureEnergy.lean:51:6: unexpected token 'λ'; expected ')'
+error: .\.\.\.\CRPCRD\FiniteCurvatureEnergy.lean:69:6: unexpected token 'λ'; expected ')'
+error: Lean exited with code 1
+✖ [6679/6767] Building CRPCRD.AnisotropicMemoryEstimate
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\AnisotropicMemoryEstimate.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\AnisotropicMemoryEstimate.olean -i .\.\.lake\build\lib\lean\CRPCRD\AnisotropicMemoryEstimate.ilean -c .\.\.lake\build\ir\CRPCRD\AnisotropicMemoryEstimate.c --json
 error: .\.\.\.\CRPCRD\AnisotropicMemoryEstimate.lean:40:6: type mismatch
   mul_le_mul_of_nonneg_right (norm_mul_le L V) (norm_nonneg R)
@@ -1500,186 +1395,7 @@ has type
 but is expected to have type
   ‖L * V * y‖ ≤ ‖L‖ * ‖V‖ * ‖y‖ : Prop
 error: Lean exited with code 1
-✖ [6675/6767] Building CRPCRD.FiniteSpectralSectors
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteSpectralSectors.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteSpectralSectors.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteSpectralSectors.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteSpectralSectors.c --json
-error: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:29:2: failed to prove positivity/nonnegativity/nonzeroness
-error: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:52:24: application type mismatch
-  mul_pos hcast
-argument
-  hcast
-has type
-  ↑ℓ < ↑m : Prop
-but is expected to have type
-  0 < ?m.5495 : Prop
-error: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:63:5: unexpected token 'λ'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:71:13: unexpected token 'λ'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:94:13: unexpected token 'λ'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:113:5: unexpected token 'λ'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:118:5: unexpected token 'λ'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:124:5: unexpected token 'λ'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:131:13: unexpected token 'λ'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:147:13: unexpected token 'λ'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:160:13: unexpected token 'λ'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:171:15: unexpected token 'λ'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:176:25: unexpected token 'λ'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:203:23: unexpected token 'λ'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:213:23: unexpected token 'λ'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:226:27: unexpected token 'λ'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:261:27: unexpected token 'λ'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:291:27: unexpected token 'λ'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:328:25: unexpected token 'λ'; expected '_' or identifier
-error: Lean exited with code 1
-✖ [6676/6767] Building CRPCRD.FiniteNonlinearMemory
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteNonlinearMemory.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteNonlinearMemory.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteNonlinearMemory.c --json
-error: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:93:52: application type mismatch
-  IsFiniteNonlinearUnresolvedTrajectory A B N
-argument
-  N
-has type
-  ℕ → ℝ → ℝ : Type
-but is expected to have type
-  ℕ → ℝ → ℝ → ℝ : Type
-error: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:94:53: application type mismatch
-  IsFiniteNonlinearUnresolvedTrajectory A B N
-argument
-  N
-has type
-  ℕ → ℝ → ℝ : Type
-but is expected to have type
-  ℕ → ℝ → ℝ → ℝ : Type
-error: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:96:7: function expected at
-  N n u
-term has type
-  ℝ
-error: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:96:17: function expected at
-  N n u'
-term has type
-  ℝ
-error: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:103:26: function expected at
-  N n (x n)
-term has type
-  ℝ
-error: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:104:31: function expected at
-  N n (x' n)
-term has type
-  ℝ
-error: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:106:9: function expected at
-  N n (x n)
-term has type
-  ℝ
-error: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:106:27: function expected at
-  N n (x' n)
-term has type
-  ℝ
-error: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:175:22: application type mismatch
-  finiteNonlinearUnresolved_step_difference A B Lx Ly N
-argument
-  N
-has type
-  ℕ → ℝ → ℝ → ℝ : Type
-but is expected to have type
-  ℕ → ℝ → ℝ : Type
-error: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:191:2: type mismatch
-  hfinal
-has type
-  |y n - y' n| ≤ (|B| + Lx) * δ / (1 - (|A| + Ly)) : Prop
-but is expected to have type
-  |y n - y' n| ≤ (|B| + Lx) * δ / (1 - |A| - Ly) : Prop
-error: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:233:22: application type mismatch
-  finiteNonlinearUnresolved_step_difference A B Lx Ly N
-argument
-  N
-has type
-  ℕ → ℝ → ℝ → ℝ : Type
-but is expected to have type
-  ℕ → ℝ → ℝ : Type
-info: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:255:16: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:252:63: unsolved goals
-A B Lx Ly δ D₀ : ℝ
-N : ℕ → ℝ → ℝ → ℝ
-x x' y y' : ℕ → ℝ
-hinit : |y 0 - y' 0| ≤ D₀
-hy : IsFiniteNonlinearUnresolvedTrajectory A B N x y
-hy' : IsFiniteNonlinearUnresolvedTrajectory A B N x' y'
-hLx : 0 ≤ Lx
-hLy : 0 ≤ Ly
-hδ : 0 ≤ δ
-hD₀ : 0 ≤ D₀
-hinput : ∀ (n : ℕ), |x n - x' n| ≤ δ
-hNL : ∀ (n : ℕ) (u u' v v' : ℝ), |N n u v - N n u' v'| ≤ Lx * |u - u'| + Ly * |v - v'|
-r : ℝ := |A| + Ly
-c : ℝ := |B| + Lx
-hr0 : 0 ≤ r
-hc0 : 0 ≤ c
-n : ℕ
-ih : |y n - y' n| ≤ r ^ n * D₀ + c * δ * ∑ k ∈ Finset.range n, r ^ k
-hstep : |y (n + 1) - y' (n + 1)| ≤ (|A| + Ly) * |y n - y' n| + (|B| + Lx) * |x n - x' n|
-hnext : |y (n + 1) - y' (n + 1)| ≤ r * |y n - y' n| + c * δ
-⊢ r * r ^ n * D₀ + r * c * δ * ∑ x ∈ Finset.range n, r ^ x + c * δ =
-    r * r ^ n * D₀ + r ^ n * c * δ + c * δ * ∑ x ∈ Finset.range n, r ^ x
-error: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:304:6: invalid 'calc' step, left-hand side is
-  r * D₀ + r * (c * δ / (1 - r)) + c * δ : ℝ
-but is expected to be
-  r * (D₀ + c * δ / (1 - r)) + c * δ : ℝ
-error: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:305:45: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  r * (c * δ / (1 - r)) + c * δ
-A B Lx Ly δ D₀ : ℝ
-N : ℕ → ℝ → ℝ → ℝ
-x x' y y' : ℕ → ℝ
-hinit : |y 0 - y' 0| ≤ D₀
-hy : IsFiniteNonlinearUnresolvedTrajectory A B N x y
-hy' : IsFiniteNonlinearUnresolvedTrajectory A B N x' y'
-hLx : 0 ≤ Lx
-hLy : 0 ≤ Ly
-hδ : 0 ≤ δ
-hD₀ : 0 ≤ D₀
-hcontract : |A| + Ly < 1
-hinput : ∀ (n : ℕ), |x n - x' n| ≤ δ
-hNL : ∀ (n : ℕ) (u u' v v' : ℝ), |N n u v - N n u' v'| ≤ Lx * |u - u'| + Ly * |v - v'|
-r : ℝ := |A| + Ly
-c : ℝ := |B| + Lx
-C : ℝ := D₀ + c * δ / (1 - r)
-hr0 : 0 ≤ r
-hr1 : r < 1
-hden : 0 < 1 - r
-hc0 : 0 ≤ c
-hC0 : 0 ≤ C
-hne : 1 - r ≠ 0
-hgeom : r * (c * δ / (1 - r)) + c * δ = c * δ / (1 - r)
-⊢ r * D₀ + r * (c * δ / (1 - r)) + c * δ = r * D₀ + c * δ / (1 - r)
-error: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:322:22: application type mismatch
-  finiteNonlinearUnresolved_step_difference A B Lx Ly N
-argument
-  N
-has type
-  ℕ → ℝ → ℝ → ℝ : Type
-but is expected to have type
-  ℕ → ℝ → ℝ : Type
-error: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:337:2: type mismatch
-  hfinal
-has type
-  |y n - y' n| ≤ D₀ + (|B| + Lx) * δ / (1 - (|A| + Ly)) : Prop
-but is expected to have type
-  |y n - y' n| ≤ D₀ + (|B| + Lx) * δ / (1 - |A| - Ly) : Prop
-error: Lean exited with code 1
-✖ [6677/6767] Building CRPCRD.FiniteReturnEnergyLedger
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteReturnEnergyLedger.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteReturnEnergyLedger.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteReturnEnergyLedger.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteReturnEnergyLedger.c --json
-error: .\.\.\.\CRPCRD\FiniteReturnEnergyLedger.lean:24:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
-warning: .\.\.\.\CRPCRD\FiniteReturnEnergyLedger.lean:77:8: unused variable `y₀`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-warning: .\.\.\.\CRPCRD\FiniteReturnEnergyLedger.lean:78:8: unused variable `y₁`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-error: .\.\.\.\CRPCRD\FiniteReturnEnergyLedger.lean:118:2: not a positivity goal
-error: .\.\.\.\CRPCRD\FiniteReturnEnergyLedger.lean:131:19: application type mismatch
-  finiteResolvedReturnWork_eq_negative_unresolved_ledger x₀ x₁ y₁ 0 0 0 hfull
-argument
-  hfull
-has type
-  1 / 2 * (finiteLedgerNormSq x₁ + finiteLedgerNormSq y₁ - finiteLedgerNormSq x₀) = 0 : Prop
-but is expected to have type
-  1 / 2 * (finiteLedgerNormSq x₁ + finiteLedgerNormSq y₁ - finiteLedgerNormSq x₀) = -0 * (0 + 0) : Prop
-error: Lean exited with code 1
-✖ [6678/6767] Building CRPCRD.FiniteBlockMemory
+✖ [6680/6767] Building CRPCRD.FiniteBlockMemory
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteBlockMemory.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteBlockMemory.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteBlockMemory.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteBlockMemory.c --json
 error: .\.\.\.\CRPCRD\FiniteBlockMemory.lean:73:16: unsolved goals
 case succ
@@ -1690,69 +1406,26 @@ n : ℕ
 ih : finiteBlockMemory A B C D z₀ n = 0
 ⊢ A = 0 ∨ finiteResolvedMemory A B (fun k => 0) n = 0
 error: Lean exited with code 1
-✖ [6679/6767] Building CRPCRD.FiniteCurvatureEnergy
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteCurvatureEnergy.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteCurvatureEnergy.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteCurvatureEnergy.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteCurvatureEnergy.c --json
-error: .\.\.\.\CRPCRD\FiniteCurvatureEnergy.lean:32:11: expected token
-error: .\.\.\.\CRPCRD\FiniteCurvatureEnergy.lean:40:6: unexpected token 'λ'; expected ')'
-error: .\.\.\.\CRPCRD\FiniteCurvatureEnergy.lean:51:6: unexpected token 'λ'; expected ')'
-error: .\.\.\.\CRPCRD\FiniteCurvatureEnergy.lean:69:6: unexpected token 'λ'; expected ')'
+✖ [6681/6767] Building CRPCRD.FiniteReturnEnergyLedger
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteReturnEnergyLedger.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteReturnEnergyLedger.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteReturnEnergyLedger.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteReturnEnergyLedger.c --json
+warning: .\.\.\.\CRPCRD\FiniteReturnEnergyLedger.lean:79:8: unused variable `y₀`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: .\.\.\.\CRPCRD\FiniteReturnEnergyLedger.lean:80:8: unused variable `y₁`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+error: .\.\.\.\CRPCRD\FiniteReturnEnergyLedger.lean:120:2: not a positivity goal
+error: .\.\.\.\CRPCRD\FiniteReturnEnergyLedger.lean:133:19: application type mismatch
+  finiteResolvedReturnWork_eq_negative_unresolved_ledger x₀ x₁ y₁ 0 0 0 hfull
+argument
+  hfull
+has type
+  1 / 2 * (finiteLedgerNormSq x₁ + finiteLedgerNormSq y₁ - finiteLedgerNormSq x₀) = 0 : Prop
+but is expected to have type
+  1 / 2 * (finiteLedgerNormSq x₁ + finiteLedgerNormSq y₁ - finiteLedgerNormSq x₀) = -0 * (0 + 0) : Prop
 error: Lean exited with code 1
-✖ [6680/6767] Building CRPCRD.FiniteGaugeCovariantDerivative
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteGaugeCovariantDerivative.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteGaugeCovariantDerivative.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteGaugeCovariantDerivative.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteGaugeCovariantDerivative.c --json
-error: .\.\.\.\CRPCRD\FiniteGaugeCovariantDerivative.lean:20:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Complex.exp', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteGaugeCovariantDerivative.lean:57:4: failed to compile definition, compiler IR check failed at 'CRPCRD.finiteComplexGaugeTransform._rarg'. Error: depends on declaration 'CRPCRD.finiteUnitPhase', which has no executable code; consider marking definition as 'noncomputable'
-error: .\.\.\.\CRPCRD\FiniteGaugeCovariantDerivative.lean:67:4: failed to compile definition, compiler IR check failed at 'CRPCRD.finiteCovariantDifference._rarg'. Error: depends on declaration 'CRPCRD.finiteUnitPhase', which has no executable code; consider marking definition as 'noncomputable'
-error: Lean exited with code 1
-✖ [6681/6767] Building CRPCRD.FinitePullbackConnection
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FinitePullbackConnection.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FinitePullbackConnection.olean -i .\.\.lake\build\lib\lean\CRPCRD\FinitePullbackConnection.ilean -c .\.\.lake\build\ir\CRPCRD\FinitePullbackConnection.c --json
+⚠ [6682/6767] Built CRPCRD.FinitePullbackConnection
 warning: .\.\.\.\CRPCRD\FinitePullbackConnection.lean:253:5: unused variable `hclosed`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-error: .\.\.\.\CRPCRD\FinitePullbackConnection.lean:294:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  discretePathEndpoint (discretePathEndpoint ?start rest) (discretePathReverseVertices ?start rest)
-case cons
-V : Type u_1
-next : V
-rest : List V
-ih :
-  ∀ (start : V), discretePathEndpoint (discretePathEndpoint start rest) (discretePathReverseVertices start rest) = start
-start : V
-⊢ discretePathEndpoint
-      (discretePathEndpoint (discretePathEndpoint start (next :: rest)) (discretePathReverseVertices next rest))
-      [start] =
-    start
-error: .\.\.\.\CRPCRD\FinitePullbackConnection.lean:340:2: unsolved goals
-case right.hA
-V : Type u_1
-A : DiscreteConnection V
-hA : ∀ (x y : V), A y x = -A x y
-start : V
-vertices : List V
-⊢ ∀ (x y : V), A y x = -A x y
-error: .\.\.\.\CRPCRD\FinitePullbackConnection.lean:477:2: tactic 'simp' failed, nested error:
-maximum recursion depth has been reached
-use `set_option maxRecDepth <num>` to increase limit
-use `set_option diagnostics true` to get diagnostic information
-error: .\.\.\.\CRPCRD\FinitePullbackConnection.lean:487:2: tactic 'simp' failed, nested error:
-maximum recursion depth has been reached
-use `set_option maxRecDepth <num>` to increase limit
-use `set_option diagnostics true` to get diagnostic information
-error: .\.\.\.\CRPCRD\FinitePullbackConnection.lean:507:17: unexpected token 'prefix'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FinitePullbackConnection.lean:507:23: unexpected identifier; expected ':'
-error: .\.\.\.\CRPCRD\FinitePullbackConnection.lean:509:13: unexpected token '++'; expected ':'
-error: .\.\.\.\CRPCRD\FinitePullbackConnection.lean:510:49: unexpected token ']'; expected ':'
-error: .\.\.\.\CRPCRD\FinitePullbackConnection.lean:511:42: unexpected token '++'; expected ':'
-error: .\.\.\.\CRPCRD\FinitePullbackConnection.lean:512:48: unexpected token 'have'; expected ':'
-error: .\.\.\.\CRPCRD\FinitePullbackConnection.lean:517:15: unexpected token '++'; expected ':'
-error: .\.\.\.\CRPCRD\FinitePullbackConnection.lean:518:43: unexpected token '+'; expected ':'
-error: .\.\.\.\CRPCRD\FinitePullbackConnection.lean:523:43: unexpected token '+'; expected ':'
-error: .\.\.\.\CRPCRD\FinitePullbackConnection.lean:527:44: unexpected token '++'; expected ':'
-error: .\.\.\.\CRPCRD\FinitePullbackConnection.lean:534:29: unexpected token 'prefix'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FinitePullbackConnection.lean:534:35: unexpected identifier; expected ':'
-error: .\.\.\.\CRPCRD\FinitePullbackConnection.lean:536:13: unexpected token '++'; expected ':'
-error: .\.\.\.\CRPCRD\FinitePullbackConnection.lean:537:49: unexpected token ']'; expected ':'
-error: .\.\.\.\CRPCRD\FinitePullbackConnection.lean:538:40: unexpected token '++'; expected ':'
-error: Lean exited with code 1
-✖ [6682/6767] Building CRPCRD.GaugeTransport
+✖ [6683/6767] Building CRPCRD.GaugeTransport
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\GaugeTransport.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\GaugeTransport.olean -i .\.\.lake\build\lib\lean\CRPCRD\GaugeTransport.ilean -c .\.\.lake\build\ir\CRPCRD\GaugeTransport.c --json
 error: .\.\.\.\CRPCRD\GaugeTransport.lean:40:32: unsolved goals
 V : Type u_1
@@ -1792,26 +1465,309 @@ maximum recursion depth has been reached
 use `set_option maxRecDepth <num>` to increase limit
 use `set_option diagnostics true` to get diagnostic information
 error: Lean exited with code 1
-✖ [6683/6767] Building CRPCRD.FiniteDiagonalDensity
+✖ [6684/6767] Building CRPCRD.FiniteOverlapGluing
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteOverlapGluing.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteOverlapGluing.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteOverlapGluing.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteOverlapGluing.c --json
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:26:6: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:33:22: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:33:36: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:42:21: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:42:35: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:44:21: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:44:36: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:45:12: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:45:26: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:46:23: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:45:32: unsolved goals
+N : ℕ
+g : FiniteTransitionSystem N
+hcompose : ∀ (i j k : Fin N), g i j * g j k = g i k
+hunit : ∀ (j : Fin N), g j sorry * star (g j sorry) = 1
+i j : Fin N
+⊢ g i j * g j sorry * star (g j sorry) = g i sorry * star (g j sorry)
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:53:22: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:53:36: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:60:22: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:60:31: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:62:22: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:62:31: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:65:14: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:66:13: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:66:27: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:66:37: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:67:17: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:67:26: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:68:19: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:68:28: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:76:22: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:76:36: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:86:22: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:86:36: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:92:9: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:92:23: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:93:13: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:93:27: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:94:11: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:94:25: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:95:13: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:95:27: failed to synthesize
+  OfNat (Fin N) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin N
+due to the absence of the instance above
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: Lean exited with code 1
+✖ [6685/6767] Building CRPCRD.FiniteComplexPositiveKernel
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteComplexPositiveKernel.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteComplexPositiveKernel.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteComplexPositiveKernel.c --json
+error: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:141:2: tactic 'simp' failed, nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+error: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:210:2: tactic 'simp' failed, nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+error: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:229:23: unknown identifier 'star_ofReal'
+info: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:230:2: Try this: ring_nf
+error: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:223:56: unsolved goals
+N : ℕ
+K : FiniteComplexPositiveKernel N
+w : FiniteNonnegativeWeights N
+c : Fin N → ℂ
+i : Fin N
+hi : i ∈ Finset.univ
+j : Fin N
+hj : j ∈ Finset.univ
+⊢ star (c i) * ↑√(w.value i) * K.kernel i j * ↑√(w.value j) * c j =
+    star (c i) * K.kernel i j * ↑√(w.value j) * c j * star ↑√(w.value i)
+error: Lean exited with code 1
+✖ [6686/6767] Building CRPCRD.FiniteDiagonalDensity
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDiagonalDensity.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDiagonalDensity.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDiagonalDensity.c --json
-error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:29:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:49:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:54:2: failed to prove positivity/nonnegativity/nonzeroness
-error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:60:26: unexpected token ':'; expected ')'
-error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:57:55: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:56:2: failed to prove positivity/nonnegativity/nonzeroness
+error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:62:26: unexpected token ':'; expected ')'
+error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:59:55: unsolved goals
 α β γ : ℝ
 ⊢ 1 / (12 * (1 + |β - γ| + |γ - α| + |α - β|)) * |β - γ| ≤ 1 / 12
-error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:79:26: unexpected token ':'; expected ')'
-error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:76:55: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:81:26: unexpected token ':'; expected ')'
+error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:78:55: unsolved goals
 α β γ : ℝ
 ⊢ 1 / (12 * (1 + |β - γ| + |γ - α| + |α - β|)) * |γ - α| ≤ 1 / 12
-error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:98:26: unexpected token ':'; expected ')'
-error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:95:55: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:100:26: unexpected token ':'; expected ')'
+error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:97:55: unsolved goals
 α β γ : ℝ
 ⊢ 1 / (12 * (1 + |β - γ| + |γ - α| + |α - β|)) * |α - β| ≤ 1 / 12
-error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:132:4: dsimp made no progress
-error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:117:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:173:4: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:134:4: dsimp made no progress
+error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:175:4: unsolved goals
 case h
 α β γ : ℝ
 hinj : Function.Injective (diagonalDensityDetector α β γ)
@@ -1840,7 +1796,7 @@ hβγ : β = γ
 hγα : γ ≠ α
 h : ?m.12996
 ⊢ False
-error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:165:2: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:167:2: unsolved goals
 case neg
 α β γ : ℝ
 hinj : Function.Injective (diagonalDensityDetector α β γ)
@@ -1853,228 +1809,23 @@ ha : diagonalDensityScale α β γ = 0 ∨ β - γ = 0
 hb : diagonalDensityScale α β γ = 0 ∨ γ - α = 0
 hβγ : ¬β = γ
 ⊢ False
-error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:176:12: unexpected token 'λ'; expected command
-info: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:219:12: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:217:38: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:178:12: unexpected token 'λ'; expected command
+info: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:221:12: Try this: ring_nf
+error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:219:38: unsolved goals
 α β γ : ℝ
 hab : α = β
 hbc : β = γ
 ρ₁ ρ₂ : FiniteDiagonalDensity3
 hαβγ : α = β ∧ α = γ
 ⊢ β * ρ₁.a + β * ρ₁.b + γ * ρ₁.c = β * ρ₁.a + β * ρ₁.b + β * ρ₁.c
-info: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:226:12: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:224:46: unsolved goals
+info: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:228:12: Try this: ring_nf
+error: .\.\.\.\CRPCRD\FiniteDiagonalDensity.lean:226:46: unsolved goals
 α β γ : ℝ
 hab : α = β
 hbc : β = γ
 ρ₁ ρ₂ : FiniteDiagonalDensity3
 hαβγ : α = β ∧ α = γ
 ⊢ β * ρ₂.a + β * ρ₂.b + β * ρ₂.c = β * ρ₂.a + β * ρ₂.b + ρ₂.c * γ
-error: Lean exited with code 1
-✖ [6684/6767] Building CRPCRD.FiniteOverlapGluing
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteOverlapGluing.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteOverlapGluing.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteOverlapGluing.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteOverlapGluing.c --json
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:26:6: failed to synthesize
-  OfNat (Fin N) 0
-numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
-  Fin N
-due to the absence of the instance above
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:33:22: failed to synthesize
-  OfNat (Fin N) 0
-numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
-  Fin N
-due to the absence of the instance above
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:33:26: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:37:10: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:42:21: failed to synthesize
-  OfNat (Fin N) 0
-numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
-  Fin N
-due to the absence of the instance above
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:42:25: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:44:21: failed to synthesize
-  OfNat (Fin N) 0
-numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
-  Fin N
-due to the absence of the instance above
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:44:26: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:45:12: failed to synthesize
-  OfNat (Fin N) 0
-numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
-  Fin N
-due to the absence of the instance above
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:45:16: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:46:23: failed to synthesize
-  OfNat (Fin N) 0
-numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
-  Fin N
-due to the absence of the instance above
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:45:40: unsolved goals
-N : ℕ
-g : FiniteTransitionSystem N
-hcompose : ∀ (i j k : Fin N), g i j * g j k = g i k
-hunit : ∀ (j : Fin N), g j sorry * sorry = 1
-i j : Fin N
-⊢ g i j * g j sorry * sorry = g i sorry * sorry
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:53:22: failed to synthesize
-  OfNat (Fin N) 0
-numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
-  Fin N
-due to the absence of the instance above
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:53:26: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:55:6: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:60:12: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:60:39: failed to synthesize
-  OfNat (Fin N) 0
-numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
-  Fin N
-due to the absence of the instance above
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:62:12: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:62:39: failed to synthesize
-  OfNat (Fin N) 0
-numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
-  Fin N
-due to the absence of the instance above
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:65:4: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:66:13: failed to synthesize
-  OfNat (Fin N) 0
-numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
-  Fin N
-due to the absence of the instance above
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:66:17: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:66:45: failed to synthesize
-  OfNat (Fin N) 0
-numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
-  Fin N
-due to the absence of the instance above
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:67:7: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:67:34: failed to synthesize
-  OfNat (Fin N) 0
-numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
-  Fin N
-due to the absence of the instance above
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:68:9: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:68:36: failed to synthesize
-  OfNat (Fin N) 0
-numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
-  Fin N
-due to the absence of the instance above
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:76:22: failed to synthesize
-  OfNat (Fin N) 0
-numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
-  Fin N
-due to the absence of the instance above
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:76:26: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:86:22: failed to synthesize
-  OfNat (Fin N) 0
-numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
-  Fin N
-due to the absence of the instance above
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:86:26: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:92:9: failed to synthesize
-  OfNat (Fin N) 0
-numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
-  Fin N
-due to the absence of the instance above
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:92:13: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:93:13: failed to synthesize
-  OfNat (Fin N) 0
-numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
-  Fin N
-due to the absence of the instance above
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:93:17: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:94:11: failed to synthesize
-  OfNat (Fin N) 0
-numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
-  Fin N
-due to the absence of the instance above
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:94:15: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:95:13: failed to synthesize
-  OfNat (Fin N) 0
-numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
-  Fin N
-due to the absence of the instance above
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteOverlapGluing.lean:95:17: unknown constant 'Complex.conj'
-error: Lean exited with code 1
-✖ [6686/6767] Building CRPCRD.FiniteComplexPositiveKernel
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteComplexPositiveKernel.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteComplexPositiveKernel.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteComplexPositiveKernel.c --json
-error: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:29:12: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:27:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Complex.instNormedAddCommGroup', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:34:34: unknown constant 'Complex.conj'
-warning: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:34:2: declaration uses 'sorry'
-error: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:49:22: unsolved goals
-N : ℕ
-K : FiniteComplexPositiveKernel N
-i : Fin N
-e : Fin N → ℂ := fun j => if j = i then 1 else 0
-⊢ ∑ x, sorry () * K.kernel x i = K.kernel i i
-warning: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:50:4: declaration uses 'sorry'
-error: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:58:19: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:121:4: failed to compile definition, compiler IR check failed at 'CRPCRD.Omnidirectional.finiteWeightedSampleKernel._rarg'. Error: depends on declaration 'Real.sqrt', which has no executable code; consider marking definition as 'noncomputable'
-error: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:139:2: tactic 'simp' failed, nested error:
-maximum recursion depth has been reached
-use `set_option maxRecDepth <num>` to increase limit
-use `set_option diagnostics true` to get diagnostic information
-error: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:154:4: failed to compile definition, compiler IR check failed at 'CRPCRD.Omnidirectional.finiteWeightedSampleKernelTrace._lambda_1'. Error: depends on declaration 'CRPCRD.Omnidirectional.finiteWeightedSampleKernel', which has no executable code; consider marking definition as 'noncomputable'
-error: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:207:6: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:208:49: unknown constant 'Complex.conj_mul'
-info: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:209:2: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:207:66: unsolved goals
-N : ℕ
-K : FiniteComplexPositiveKernel N
-w : FiniteNonnegativeWeights N
-i j : Fin N
-⊢ ↑√(w.value j) * sorry () * ↑√(w.value i) = sorry ()
-error: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:227:13: unknown constant 'Complex.conj_mul'
-info: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:228:2: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:221:56: unsolved goals
-N : ℕ
-K : FiniteComplexPositiveKernel N
-w : FiniteNonnegativeWeights N
-c : Fin N → ℂ
-i : Fin N
-hi : i ∈ Finset.univ
-j : Fin N
-hj : j ∈ Finset.univ
-⊢ sorry * ↑√(w.value i) * K.kernel i j * ↑√(w.value j) * c j = sorry * K.kernel i j * ↑√(w.value j) * c j
-error: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:249:34: unknown constant 'CRPCRD.Omnidirectional.FiniteComplexPositiveKernel.mk._flat_ctor'
 error: Lean exited with code 1
 ✖ [6687/6767] Building CRPCRD.FiniteGramKernel
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteGramKernel.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteGramKernel.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteGramKernel.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteGramKernel.c --json
@@ -2085,127 +1836,7 @@ has type
 but is expected to have type
   0 ≤ φ i k * φ i k : Prop
 error: Lean exited with code 1
-✖ [6688/6767] Building CRPCRD.FiniteDensityReadout
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityReadout.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityReadout.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityReadout.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityReadout.c --json
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:60:15: unsolved goals
-⊢ 2⁻¹ + 2⁻¹ = 1
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:54:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:70:15: unsolved goals
-⊢ 2⁻¹ + 2⁻¹ = 1
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:64:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:107:15: unsolved goals
-t : ℝ
-ht : |t| ≤ 1 / 2
-⊢ 2⁻¹ + 2⁻¹ = 1
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:98:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:128:4: type mismatch, term
-  hb
-after simplification has type
-  t = 0 : Prop
-but is expected to have type
-  False : Prop
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:153:33: application type mismatch
-  mul_nonneg ha
-argument
-  ha
-has type
-  0 ≤ 1 / 2 + s : Prop
-but is expected to have type
-  0 ≤ 2⁻¹ + s : Prop
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:154:18: application type mismatch
-  mul_nonneg hc
-argument
-  hc
-has type
-  0 ≤ 1 / 2 - s : Prop
-but is expected to have type
-  0 ≤ 2⁻¹ - s : Prop
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:143:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:173:42: unsolved goals
-hinj : Function.Injective secondCoordinateDetector
-⊢ |1 / 4| ≤ 1 / 2
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:196:44: unsolved goals
-hinj : Function.Injective offDiagonalDetector
-⊢ |1 / 4| ≤ 1 / 2
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:211:36: unsolved goals
-⊢ |1 / 4| ≤ 1 / 2
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:213:38: unsolved goals
-⊢ |1 / 4| ≤ 1 / 2
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:214:38: unsolved goals
-⊢ |1 / 4| ≤ 1 / 2
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:228:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:246:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:305:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:367:46: unsolved goals
-α β γ : ℝ
-hinj : Function.Injective (realEntryLinearDetector α β γ)
-A : ℝ := α - γ
-hβzero : β = 0
-hAzero : A = 0
-hαγ : α = γ
-ρ₀ : FiniteRealDensity2 := densityStateA
-ρ₁ : FiniteRealDensity2 := densityStateDisk (1 / 4) 0 ⋯
-⊢ γ * 2⁻¹ + γ * 2⁻¹ = γ * (2⁻¹ + 4⁻¹) + γ * (2⁻¹ - 4⁻¹)
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:374:2: unsolved goals
-case this
-α β γ : ℝ
-hinj : Function.Injective (realEntryLinearDetector α β γ)
-A : ℝ := α - γ
-hconstant : ¬(β = 0 ∧ A = 0)
-⊢ ?m.141200
-
-case neg
-α β γ : ℝ
-hinj : Function.Injective (realEntryLinearDetector α β γ)
-A : ℝ := α - γ
-hconstant : ¬(β = 0 ∧ A = 0)
-this : ?m.141200 := ?this
-⊢ False
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:374:8: unexpected token 'λ'; expected command
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:451:42: unsolved goals
-α β γ : ℝ
-h : ∀ (ρ₁ ρ₂ : FiniteRealDensity2), realEntryLinearDetector α β γ ρ₁ = realEntryLinearDetector α β γ ρ₂
-⊢ |1 / 4| ≤ 1 / 2
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:453:40: unsolved goals
-α β γ : ℝ
-h : ∀ (ρ₁ ρ₂ : FiniteRealDensity2), realEntryLinearDetector α β γ ρ₁ = realEntryLinearDetector α β γ ρ₂
-hdiag :
-  realEntryLinearDetector α β γ densityStateA = realEntryLinearDetector α β γ (densityStateDiagonalShift (1 / 4) ⋯)
-⊢ |1 / 4| ≤ 1 / 2
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:515:2: unsolved goals
-case this
-α β γ : ℝ
-hinj : Function.Injective (blochBallLinearDetector α β γ)
-hconstant : ¬(α = 0 ∧ β = 0)
-⊢ ?m.141600
-
-case neg
-α β γ : ℝ
-hinj : Function.Injective (blochBallLinearDetector α β γ)
-hconstant : ¬(α = 0 ∧ β = 0)
-this : ?m.141600 := ?this
-⊢ False
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:515:8: unexpected token 'λ'; expected command
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:608:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:646:4: type mismatch, term
-  congrArg (fun x => (p ^ 2 + q ^ 2 + r ^ 2 + s ^ 2) / 2 + x) hread
-after simplification has type
-  (p ^ 2 + q ^ 2 + r ^ 2 + s ^ 2) / 2 +
-      blochBallLinearDetector (p * r + q * s) (p * s - q * r) ((p ^ 2 + q ^ 2 - r ^ 2 - s ^ 2) / 2) ρ₁ =
-    (p ^ 2 + q ^ 2 + r ^ 2 + s ^ 2) / 2 +
-      blochBallLinearDetector (p * r + q * s) (p * s - q * r) ((p ^ 2 + q ^ 2 - r ^ 2 - s ^ 2) / 2) ρ₂ : Prop
-but is expected to have type
-  blochBallLinearDetector (p * r + q * s) (p * s - q * r) ((p ^ 2 + q ^ 2 - r ^ 2 - s ^ 2) / 2) ρ₁ =
-    blochBallLinearDetector (p * r + q * s) (p * s - q * r) ((p ^ 2 + q ^ 2 - r ^ 2 - s ^ 2) / 2) ρ₂ : Prop
-warning: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:761:64: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:781:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:812:4: no applicable extensionality theorem found for
-  FiniteHermitianDensity2
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:821:4: no applicable extensionality theorem found for
-  FiniteBlochBallState
-error: Lean exited with code 1
-✖ [6689/6767] Building CRPCRD.FinitePointerCommutant
+✖ [6688/6767] Building CRPCRD.FinitePointerCommutant
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FinitePointerCommutant.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FinitePointerCommutant.olean -i .\.\.lake\build\lib\lean\CRPCRD\FinitePointerCommutant.ilean -c .\.\.lake\build\ir\CRPCRD\FinitePointerCommutant.c --json
 error: .\.\.\.\CRPCRD\FinitePointerCommutant.lean:33:22: application type mismatch
   congrFun hcomm
@@ -2230,7 +1861,7 @@ has type
 but is expected to have type
   P.map (P.map v) = P.map v : Prop
 error: Lean exited with code 1
-✖ [6690/6767] Building CRPCRD.AbstractRepeatableRecords
+✖ [6689/6767] Building CRPCRD.AbstractRepeatableRecords
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\AbstractRepeatableRecords.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\AbstractRepeatableRecords.olean -i .\.\.lake\build\lib\lean\CRPCRD\AbstractRepeatableRecords.ilean -c .\.\.lake\build\ir\CRPCRD\AbstractRepeatableRecords.c --json
 warning: .\.\.\.\CRPCRD\AbstractRepeatableRecords.lean:57:36: `Complex.abs` has been deprecated: use the norm instead
 error: .\.\.\.\CRPCRD\AbstractRepeatableRecords.lean:65:40: application type mismatch
@@ -2244,19 +1875,12 @@ but is expected to have type
 warning: .\.\.\.\CRPCRD\AbstractRepeatableRecords.lean:66:16: `Complex.abs` has been deprecated: use the norm instead
 warning: .\.\.\.\CRPCRD\AbstractRepeatableRecords.lean:80:15: `Complex.abs` has been deprecated: use the norm instead
 error: Lean exited with code 1
-✖ [6691/6767] Building CRPCRD.FiniteRepeatableRecords
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteRepeatableRecords.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteRepeatableRecords.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteRepeatableRecords.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteRepeatableRecords.c --json
-error: .\.\.\.\CRPCRD\FiniteRepeatableRecords.lean:26:2: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteRepeatableRecords.lean:26:27: unknown constant 'Complex.conj'
+⚠ [6690/6767] Built CRPCRD.FiniteRepeatableRecords
 warning: .\.\.\.\CRPCRD\FiniteRepeatableRecords.lean:60:15: `Complex.abs` has been deprecated: use the norm instead
 warning: .\.\.\.\CRPCRD\FiniteRepeatableRecords.lean:70:16: `Complex.abs` has been deprecated: use the norm instead
 warning: .\.\.\.\CRPCRD\FiniteRepeatableRecords.lean:81:15: `Complex.abs` has been deprecated: use the norm instead
-error: Lean exited with code 1
-✖ [6692/6767] Building CRPCRD.FiniteBroadcastRecords
+✖ [6691/6767] Building CRPCRD.FiniteBroadcastRecords
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteBroadcastRecords.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteBroadcastRecords.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteBroadcastRecords.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteBroadcastRecords.c --json
-error: .\.\.\.\CRPCRD\FiniteBroadcastRecords.lean:32:8: unknown constant 'Complex.conj'
-warning: .\.\.\.\CRPCRD\FiniteBroadcastRecords.lean:53:2: declaration uses 'sorry'
-warning: .\.\.\.\CRPCRD\FiniteBroadcastRecords.lean:47:8: declaration uses 'sorry'
 warning: .\.\.\.\CRPCRD\FiniteBroadcastRecords.lean:94:15: unused variable `r`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 error: .\.\.\.\CRPCRD\FiniteBroadcastRecords.lean:110:2: unsolved goals
@@ -2268,79 +1892,303 @@ hjl : j ≠ l
 hj : k = j
 hl : k ≠ l
 ⊢ ¬j = l
-error: .\.\.\.\CRPCRD\FiniteBroadcastRecords.lean:199:12: unknown constant 'Complex.conj'
-warning: .\.\.\.\CRPCRD\FiniteBroadcastRecords.lean:200:2: declaration uses 'sorry'
 error: Lean exited with code 1
-✖ [6693/6767] Building CRPCRD.FiniteFisherInformation
+✖ [6692/6767] Building CRPCRD.FiniteFisherInformation
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteFisherInformation.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteFisherInformation.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteFisherInformation.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteFisherInformation.c --json
-error: .\.\.\.\CRPCRD\FiniteFisherInformation.lean:23:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteFisherInformation.lean:44:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteFisherInformation.lean:49:4: failed to compile definition, compiler IR check failed at 'CRPCRD.finiteMomentumSecondMoment._lambda_1'. Error: depends on declaration 'CRPCRD.finiteLocalMomentumNormSq', which has no executable code; consider marking definition as 'noncomputable'
-error: .\.\.\.\CRPCRD\FiniteFisherInformation.lean:54:4: failed to compile definition, compiler IR check failed at 'CRPCRD.finiteMomentumVariance'. Error: depends on declaration 'CRPCRD.finiteMomentumSecondMoment', which has no executable code; consider marking definition as 'noncomputable'
-warning: .\.\.\.\CRPCRD\FiniteFisherInformation.lean:88:12: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: .\.\.\.\CRPCRD\FiniteFisherInformation.lean:90:12: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-error: .\.\.\.\CRPCRD\FiniteFisherInformation.lean:136:14: no goals to be solved
+error: .\.\.\.\CRPCRD\FiniteFisherInformation.lean:138:14: no goals to be solved
 error: Lean exited with code 1
-✖ [6694/6767] Building CRPCRD.FiniteDecoherence
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDecoherence.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDecoherence.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDecoherence.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDecoherence.c --json
-error: .\.\.\.\CRPCRD\FiniteDecoherence.lean:26:2: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteDecoherence.lean:26:27: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteDecoherence.lean:36:7: unknown constant 'Complex.conj'
-warning: .\.\.\.\CRPCRD\FiniteDecoherence.lean:55:4: `Complex.abs` has been deprecated: use the norm instead
-warning: .\.\.\.\CRPCRD\FiniteDecoherence.lean:56:6: `Complex.abs` has been deprecated: use the norm instead
-warning: .\.\.\.\CRPCRD\FiniteDecoherence.lean:56:23: `Complex.abs` has been deprecated: use the norm instead
-warning: .\.\.\.\CRPCRD\FiniteDecoherence.lean:57:8: `Complex.abs` has been deprecated: use the norm instead
-error: .\.\.\.\CRPCRD\FiniteDecoherence.lean:60:4: unknown constant 'Complex.abs_mul'
-error: .\.\.\.\CRPCRD\FiniteDecoherence.lean:57:54: unsolved goals
-c0 c1 : ℂ
-e0 e1 : FiniteApparatusState2
-⊢ (‖sorry ()‖ = c1.abs ∨ c0 = 0) ∨ sorry () * e0.1 + sorry () * e0.2 = 0
-warning: .\.\.\.\CRPCRD\FiniteDecoherence.lean:58:2: declaration uses 'sorry'
-warning: .\.\.\.\CRPCRD\FiniteDecoherence.lean:58:2: declaration uses 'sorry'
-warning: .\.\.\.\CRPCRD\FiniteDecoherence.lean:75:16: `Complex.abs` has been deprecated: use the norm instead
-warning: .\.\.\.\CRPCRD\FiniteDecoherence.lean:76:4: `Complex.abs` has been deprecated: use the norm instead
-warning: .\.\.\.\CRPCRD\FiniteDecoherence.lean:77:6: `Complex.abs` has been deprecated: use the norm instead
-warning: .\.\.\.\CRPCRD\FiniteDecoherence.lean:77:23: `Complex.abs` has been deprecated: use the norm instead
-error: .\.\.\.\CRPCRD\FiniteDecoherence.lean:80:17: failed to synthesize
-  Lattice ℂ
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteDecoherence.lean:80:33: failed to synthesize
-  Lattice ℂ
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: Lean exited with code 1
-✖ [6695/6767] Building CRPCRD.FiniteCCRObstruction
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteCCRObstruction.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteCCRObstruction.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteCCRObstruction.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteCCRObstruction.c --json
-error: .\.\.\.\CRPCRD\FiniteCCRObstruction.lean:20:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Complex.instNormedAddCommGroup', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteCCRObstruction.lean:29:2: tactic 'simp' failed, nested error:
-maximum recursion depth has been reached
-use `set_option maxRecDepth <num>` to increase limit
-use `set_option diagnostics true` to get diagnostic information
-error: Lean exited with code 1
-✖ [6696/6767] Building CRPCRD.FinitePureKernel
+⚠ [6693/6767] Built CRPCRD.FiniteDecoherence
+warning: .\.\.\.\CRPCRD\FiniteDecoherence.lean:73:13: unused variable `hε`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+✖ [6694/6767] Building CRPCRD.FinitePureKernel
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FinitePureKernel.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FinitePureKernel.olean -i .\.\.lake\build\lib\lean\CRPCRD\FinitePureKernel.ilean -c .\.\.lake\build\ir\CRPCRD\FinitePureKernel.c --json
-error: .\.\.\.\CRPCRD\FinitePureKernel.lean:295:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+error: .\.\.\.\CRPCRD\FinitePureKernel.lean:297:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ∑ x ∈ ?m.19393, (?m.19394 x - ?m.19395 x)
 n : ℕ
 ψ f : Fin n → ℝ
 hunit : ∑ i, ψ i ^ 2 = 1
 ⊢ ∑ i, ψ i * (f i - pureKernelOperator ψ f i) = 0
-error: .\.\.\.\CRPCRD\FinitePureKernel.lean:306:8: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FinitePureKernel.lean:325:14: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FinitePureKernel.lean:330:15: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FinitePureKernel.lean:330:36: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FinitePureKernel.lean:331:13: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FinitePureKernel.lean:331:38: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FinitePureKernel.lean:332:14: unknown constant 'Complex.conj'
-warning: .\.\.\.\CRPCRD\FinitePureKernel.lean:328:2: declaration uses 'sorry'
-error: .\.\.\.\CRPCRD\FinitePureKernel.lean:346:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Complex.instNormedAddCommGroup', and it does not have executable code
-warning: .\.\.\.\CRPCRD\FinitePureKernel.lean:351:3: `Complex.abs` has been deprecated: use the norm instead
-error: .\.\.\.\CRPCRD\FinitePureKernel.lean:351:21: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FinitePureKernel.lean:350:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Complex.instNormedAddCommGroup', and it does not have executable code
-warning: .\.\.\.\CRPCRD\FinitePureKernel.lean:354:8: declaration uses 'sorry'
+warning: .\.\.\.\CRPCRD\FinitePureKernel.lean:353:3: `Complex.abs` has been deprecated: use the norm instead
 error: Lean exited with code 1
-✖ [6697/6767] Building CRPCRD.SingletUniqueness
+✖ [6695/6767] Building CRPCRD.FiniteCHSHOperator
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteCHSHOperator.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteCHSHOperator.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteCHSHOperator.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteCHSHOperator.c --json
+error: .\.\.\.\CRPCRD\FiniteCHSHOperator.lean:48:46: unsolved goals
+R : Type u_1
+inst✝ : Ring R
+A₀ A₁ B₀ B₁ : R
+hA₀ : A₀ * A₀ = 1
+hA₁ : A₁ * A₁ = 1
+hB₀ : B₀ * B₀ = 1
+hB₁ : B₁ * B₁ = 1
+hA₀B₀ : A₀ * B₀ = B₀ * A₀
+hA₀B₁ : A₀ * B₁ = B₁ * A₀
+hA₁B₀ : A₁ * B₀ = B₀ * A₁
+hA₁B₁ : A₁ * B₁ = B₁ * A₁
+⊢ B₀ * (A₀ * (B₀ * A₀)) +
+      (B₁ * (A₀ * (B₀ * A₀)) +
+        (B₀ * (A₁ * (B₀ * A₀)) +
+          (-1 • (B₁ * (A₁ * (B₀ * A₀))) +
+            (B₀ * (A₀ * (B₁ * A₀)) +
+              (B₁ * (A₀ * (B₁ * A₀)) +
+                (B₀ * (A₁ * (B₁ * A₀)) +
+                  (-1 • (B₁ * (A₁ * (B₁ * A₀))) +
+                    (B₀ * (A₀ * (B₀ * A₁)) +
+                      (B₁ * (A₀ * (B₀ * A₁)) +
+                        (B₀ * (A₁ * (B₀ * A₁)) +
+                          (-1 • (B₁ * (A₁ * (B₀ * A₁))) +
+                            (-1 • (B₀ * (A₀ * (B₁ * A₁))) +
+                              (-1 • (B₁ * (A₀ * (B₁ * A₁))) +
+                                (-1 • (B₀ * (A₁ * (B₁ * A₁))) + B₁ * (A₁ * (B₁ * A₁)))))))))))))))) =
+    4 • 1 +
+      (-1 • (A₀ * (A₁ * (B₀ * B₁))) + (A₁ * (A₀ * (B₀ * B₁)) + (A₀ * (A₁ * (B₁ * B₀)) + -1 • (A₁ * (A₀ * (B₁ * B₀))))))
+error: .\.\.\.\CRPCRD\FiniteCHSHOperator.lean:72:2: no goals to be solved
+error: .\.\.\.\CRPCRD\FiniteCHSHOperator.lean:89:2: no goals to be solved
+error: Lean exited with code 1
+✖ [6696/6767] Building CRPCRD.FiniteDensityReadout
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityReadout.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityReadout.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityReadout.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityReadout.c --json
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:130:4: type mismatch, term
+  hb
+after simplification has type
+  t = 0 : Prop
+but is expected to have type
+  False : Prop
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:155:33: application type mismatch
+  mul_nonneg ha
+argument
+  ha
+has type
+  0 ≤ 1 / 2 + s : Prop
+but is expected to have type
+  0 ≤ 2⁻¹ + s : Prop
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:156:18: application type mismatch
+  mul_nonneg hc
+argument
+  hc
+has type
+  0 ≤ 1 / 2 - s : Prop
+but is expected to have type
+  0 ≤ 2⁻¹ - s : Prop
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:159:4: no goals to be solved
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:175:42: unsolved goals
+hinj : Function.Injective secondCoordinateDetector
+⊢ |1 / 4| ≤ 1 / 2
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:198:44: unsolved goals
+hinj : Function.Injective offDiagonalDetector
+⊢ |1 / 4| ≤ 1 / 2
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:213:36: unsolved goals
+⊢ |1 / 4| ≤ 1 / 2
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:215:38: unsolved goals
+⊢ |1 / 4| ≤ 1 / 2
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:216:38: unsolved goals
+⊢ |1 / 4| ≤ 1 / 2
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:242:4: no goals to be solved
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:260:4: no goals to be solved
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:341:4: no goals to be solved
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:369:46: unsolved goals
+α β γ : ℝ
+hinj : Function.Injective (realEntryLinearDetector α β γ)
+A : ℝ := α - γ
+hβzero : β = 0
+hAzero : A = 0
+hαγ : α = γ
+ρ₀ : FiniteRealDensity2 := densityStateA
+ρ₁ : FiniteRealDensity2 := densityStateDisk (1 / 4) 0 ⋯
+⊢ γ * 2⁻¹ + γ * 2⁻¹ = γ * (2⁻¹ + 4⁻¹) + γ * (2⁻¹ - 4⁻¹)
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:404:6: linarith failed to find a contradiction
+case a
+α β γ : ℝ
+hinj : Function.Injective (realEntryLinearDetector α β γ)
+A : ℝ := α - γ
+hconstant : ¬(β = 0 ∧ A = 0)
+scale : ℝ := 1 / (4 * (1 + |β| + |A|))
+hden : 0 < 4 * (1 + |β| + |A|)
+hscale : 0 < scale
+hβ : |β| ≤ 1 + |β| + |A|
+hAabs : |A| ≤ 1 + |β| + |A|
+hsAbs : |scale * β| ≤ 1 / 4
+htAbs : |scale * A| ≤ 1 / 4
+a✝ : (scale * β) ^ 2 > 1 / 16
+⊢ False failed
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:406:6: linarith failed to find a contradiction
+case a
+α β γ : ℝ
+hinj : Function.Injective (realEntryLinearDetector α β γ)
+A : ℝ := α - γ
+hconstant : ¬(β = 0 ∧ A = 0)
+scale : ℝ := 1 / (4 * (1 + |β| + |A|))
+hden : 0 < 4 * (1 + |β| + |A|)
+hscale : 0 < scale
+hβ : |β| ≤ 1 + |β| + |A|
+hAabs : |A| ≤ 1 + |β| + |A|
+hsAbs : |scale * β| ≤ 1 / 4
+htAbs : |scale * A| ≤ 1 / 4
+hsSq : (scale * β) ^ 2 ≤ 1 / 16
+a✝ : (scale * A) ^ 2 > 1 / 16
+⊢ False failed
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:411:18: unknown identifier 'h'
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:434:33: linarith failed to find a contradiction
+case h1.h
+α β γ : ℝ
+hinj : Function.Injective (realEntryLinearDetector α β γ)
+A : ℝ := α - γ
+hconstant : ¬(β = 0 ∧ A = 0)
+scale : ℝ := 1 / (4 * (1 + |β| + |A|))
+hden : 0 < 4 * (1 + |β| + |A|)
+hscale : 0 < scale
+hβ : |β| ≤ 1 + |β| + |A|
+hAabs : |A| ≤ 1 + |β| + |A|
+hsAbs : |scale * β| ≤ 1 / 4
+htAbs : |scale * A| ≤ 1 / 4
+hsSq : (scale * β) ^ 2 ≤ 1 / 16
+htSq : (scale * A) ^ 2 ≤ 1 / 16
+hdisk : (scale * β) ^ 2 + (scale * A) ^ 2 ≤ 1 / 4
+ρ₀ : FiniteRealDensity2 := densityStateA
+ρ₁ : FiniteRealDensity2 := densityStateDisk (scale * β) (-scale * A) ⋯
+hread : realEntryLinearDetector α β γ ρ₀ = realEntryLinearDetector α β γ ρ₁
+hstates : ρ₀ = ρ₁
+ha : scale = 0 ∨ β = 0
+hb : scale = 0 ∨ A = 0
+hs : scale * β ≠ 0
+a✝ : scale * β < 0
+⊢ False failed
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:436:33: linarith failed to find a contradiction
+case h1.h
+α β γ : ℝ
+hinj : Function.Injective (realEntryLinearDetector α β γ)
+A : ℝ := α - γ
+hconstant : ¬(β = 0 ∧ A = 0)
+scale : ℝ := 1 / (4 * (1 + |β| + |A|))
+hden : 0 < 4 * (1 + |β| + |A|)
+hscale : 0 < scale
+hβ : |β| ≤ 1 + |β| + |A|
+hAabs : |A| ≤ 1 + |β| + |A|
+hsAbs : |scale * β| ≤ 1 / 4
+htAbs : |scale * A| ≤ 1 / 4
+hsSq : (scale * β) ^ 2 ≤ 1 / 16
+htSq : (scale * A) ^ 2 ≤ 1 / 16
+hdisk : (scale * β) ^ 2 + (scale * A) ^ 2 ≤ 1 / 4
+ρ₀ : FiniteRealDensity2 := densityStateA
+ρ₁ : FiniteRealDensity2 := densityStateDisk (scale * β) (-scale * A) ⋯
+hread : realEntryLinearDetector α β γ ρ₀ = realEntryLinearDetector α β γ ρ₁
+hstates : ρ₀ = ρ₁
+ha : scale = 0 ∨ β = 0
+hb : scale = 0 ∨ A = 0
+ht : scale * A ≠ 0
+a✝ : scale * A < 0
+⊢ False failed
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:453:42: unsolved goals
+α β γ : ℝ
+h : ∀ (ρ₁ ρ₂ : FiniteRealDensity2), realEntryLinearDetector α β γ ρ₁ = realEntryLinearDetector α β γ ρ₂
+⊢ |1 / 4| ≤ 1 / 2
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:455:40: unsolved goals
+α β γ : ℝ
+h : ∀ (ρ₁ ρ₂ : FiniteRealDensity2), realEntryLinearDetector α β γ ρ₁ = realEntryLinearDetector α β γ ρ₂
+hdiag :
+  realEntryLinearDetector α β γ densityStateA = realEntryLinearDetector α β γ (densityStateDiagonalShift (1 / 4) ⋯)
+⊢ |1 / 4| ≤ 1 / 2
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:547:6: linarith failed to find a contradiction
+case a
+α β γ : ℝ
+hinj : Function.Injective (blochBallLinearDetector α β γ)
+hconstant : ¬(α = 0 ∧ β = 0)
+scale : ℝ := 1 / (4 * (1 + |α| + |β| + |γ|))
+hden : 0 < 4 * (1 + |α| + |β| + |γ|)
+hscale : 0 < scale
+hα : |α| ≤ 1 + |α| + |β| + |γ|
+hβ' : |β| ≤ 1 + |α| + |β| + |γ|
+hαAbs : |scale * α| ≤ 1 / 4
+hβAbs : |scale * β| ≤ 1 / 4
+a✝ : (scale * α) ^ 2 > 1 / 16
+⊢ False failed
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:549:6: linarith failed to find a contradiction
+case a
+α β γ : ℝ
+hinj : Function.Injective (blochBallLinearDetector α β γ)
+hconstant : ¬(α = 0 ∧ β = 0)
+scale : ℝ := 1 / (4 * (1 + |α| + |β| + |γ|))
+hden : 0 < 4 * (1 + |α| + |β| + |γ|)
+hscale : 0 < scale
+hα : |α| ≤ 1 + |α| + |β| + |γ|
+hβ' : |β| ≤ 1 + |α| + |β| + |γ|
+hαAbs : |scale * α| ≤ 1 / 4
+hβAbs : |scale * β| ≤ 1 / 4
+hαSq : (scale * α) ^ 2 ≤ 1 / 16
+a✝ : (scale * β) ^ 2 > 1 / 16
+⊢ False failed
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:554:18: unknown identifier 'h'
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:572:21: linarith failed to find a contradiction
+case h1.h
+α β γ : ℝ
+hinj : Function.Injective (blochBallLinearDetector α β γ)
+hconstant : ¬(α = 0 ∧ β = 0)
+scale : ℝ := 1 / (4 * (1 + |α| + |β| + |γ|))
+hden : 0 < 4 * (1 + |α| + |β| + |γ|)
+hscale : 0 < scale
+hα : |α| ≤ 1 + |α| + |β| + |γ|
+hβ' : |β| ≤ 1 + |α| + |β| + |γ|
+hαAbs : |scale * α| ≤ 1 / 4
+hβAbs : |scale * β| ≤ 1 / 4
+hαSq : (scale * α) ^ 2 ≤ 1 / 16
+hβSq : (scale * β) ^ 2 ≤ 1 / 16
+hball : (scale * β) ^ 2 + (-scale * α) ^ 2 + 0 ^ 2 ≤ 1
+ρ₁ : FiniteBlochBallState := { x := scale * β, y := -scale * α, z := 0, valid := hball }
+hread : blochBallLinearDetector α β γ blochBallCenter = blochBallLinearDetector α β γ ρ₁
+hstates : blochBallCenter = ρ₁
+hx : scale = 0 ∨ β = 0
+hy : scale = 0 ∨ α = 0
+hβnz : scale * β ≠ 0
+a✝ : scale * β < 0
+⊢ False failed
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:573:21: linarith failed to find a contradiction
+case h1.h
+α β γ : ℝ
+hinj : Function.Injective (blochBallLinearDetector α β γ)
+hconstant : ¬(α = 0 ∧ β = 0)
+scale : ℝ := 1 / (4 * (1 + |α| + |β| + |γ|))
+hden : 0 < 4 * (1 + |α| + |β| + |γ|)
+hscale : 0 < scale
+hα : |α| ≤ 1 + |α| + |β| + |γ|
+hβ' : |β| ≤ 1 + |α| + |β| + |γ|
+hαAbs : |scale * α| ≤ 1 / 4
+hβAbs : |scale * β| ≤ 1 / 4
+hαSq : (scale * α) ^ 2 ≤ 1 / 16
+hβSq : (scale * β) ^ 2 ≤ 1 / 16
+hball : (scale * β) ^ 2 + (-scale * α) ^ 2 + 0 ^ 2 ≤ 1
+ρ₁ : FiniteBlochBallState := { x := scale * β, y := -scale * α, z := 0, valid := hball }
+hread : blochBallLinearDetector α β γ blochBallCenter = blochBallLinearDetector α β γ ρ₁
+hstates : blochBallCenter = ρ₁
+hx : scale = 0 ∨ β = 0
+hy : scale = 0 ∨ α = 0
+hαnz : scale * α ≠ 0
+a✝ : scale * α < 0
+⊢ False failed
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:648:4: type mismatch, term
+  congrArg (fun x => (p ^ 2 + q ^ 2 + r ^ 2 + s ^ 2) / 2 + x) hread
+after simplification has type
+  (p ^ 2 + q ^ 2 + r ^ 2 + s ^ 2) / 2 +
+      blochBallLinearDetector (p * r + q * s) (p * s - q * r) ((p ^ 2 + q ^ 2 - r ^ 2 - s ^ 2) / 2) ρ₁ =
+    (p ^ 2 + q ^ 2 + r ^ 2 + s ^ 2) / 2 +
+      blochBallLinearDetector (p * r + q * s) (p * s - q * r) ((p ^ 2 + q ^ 2 - r ^ 2 - s ^ 2) / 2) ρ₂ : Prop
+but is expected to have type
+  blochBallLinearDetector (p * r + q * s) (p * s - q * r) ((p ^ 2 + q ^ 2 - r ^ 2 - s ^ 2) / 2) ρ₁ =
+    blochBallLinearDetector (p * r + q * s) (p * s - q * r) ((p ^ 2 + q ^ 2 - r ^ 2 - s ^ 2) / 2) ρ₂ : Prop
+warning: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:763:64: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:814:4: no applicable extensionality theorem found for
+  FiniteHermitianDensity2
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:823:4: no applicable extensionality theorem found for
+  FiniteBlochBallState
+error: Lean exited with code 1
+✖ [6697/6767] Building CRPCRD.FiniteCCRObstruction
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteCCRObstruction.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteCCRObstruction.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteCCRObstruction.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteCCRObstruction.c --json
+error: .\.\.\.\CRPCRD\FiniteCCRObstruction.lean:31:2: tactic 'simp' failed, nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+error: Lean exited with code 1
+✖ [6700/6767] Building CRPCRD.SingletUniqueness
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\SingletUniqueness.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\SingletUniqueness.olean -i .\.\.lake\build\lib\lean\CRPCRD\SingletUniqueness.ilean -c .\.\.lake\build\ir\CRPCRD\SingletUniqueness.c --json
 error: .\.\.\.\CRPCRD\SingletUniqueness.lean:61:45: unsolved goals
 ψ : TwoQubitState
@@ -2376,41 +2224,7 @@ note: this linter can be disabled with `set_option linter.unreachableTactic fals
 warning: .\.\.\.\CRPCRD\SingletUniqueness.lean:83:67: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 error: Lean exited with code 1
-✖ [6698/6767] Building CRPCRD.FiniteCHSHOperator
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteCHSHOperator.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteCHSHOperator.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteCHSHOperator.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteCHSHOperator.c --json
-error: .\.\.\.\CRPCRD\FiniteCHSHOperator.lean:48:46: unsolved goals
-R : Type u_1
-inst✝ : Ring R
-A₀ A₁ B₀ B₁ : R
-hA₀ : A₀ * A₀ = 1
-hA₁ : A₁ * A₁ = 1
-hB₀ : B₀ * B₀ = 1
-hB₁ : B₁ * B₁ = 1
-hA₀B₀ : A₀ * B₀ = B₀ * A₀
-hA₀B₁ : A₀ * B₁ = B₁ * A₀
-hA₁B₀ : A₁ * B₀ = B₀ * A₁
-hA₁B₁ : A₁ * B₁ = B₁ * A₁
-⊢ B₀ * (A₀ * (B₀ * A₀)) +
-      (B₁ * (A₀ * (B₀ * A₀)) +
-        (B₀ * (A₁ * (B₀ * A₀)) +
-          (-1 • (B₁ * (A₁ * (B₀ * A₀))) +
-            (B₀ * (A₀ * (B₁ * A₀)) +
-              (B₁ * (A₀ * (B₁ * A₀)) +
-                (B₀ * (A₁ * (B₁ * A₀)) +
-                  (-1 • (B₁ * (A₁ * (B₁ * A₀))) +
-                    (B₀ * (A₀ * (B₀ * A₁)) +
-                      (B₁ * (A₀ * (B₀ * A₁)) +
-                        (B₀ * (A₁ * (B₀ * A₁)) +
-                          (-1 • (B₁ * (A₁ * (B₀ * A₁))) +
-                            (-1 • (B₀ * (A₀ * (B₁ * A₁))) +
-                              (-1 • (B₁ * (A₀ * (B₁ * A₁))) +
-                                (-1 • (B₀ * (A₁ * (B₁ * A₁))) + B₁ * (A₁ * (B₁ * A₁)))))))))))))))) =
-    4 • 1 +
-      (-1 • (A₀ * (A₁ * (B₀ * B₁))) + (A₁ * (A₀ * (B₀ * B₁)) + (A₀ * (A₁ * (B₁ * B₀)) + -1 • (A₁ * (A₀ * (B₁ * B₀))))))
-error: .\.\.\.\CRPCRD\FiniteCHSHOperator.lean:72:2: no goals to be solved
-error: .\.\.\.\CRPCRD\FiniteCHSHOperator.lean:89:2: no goals to be solved
-error: Lean exited with code 1
-✖ [6699/6767] Building CRPCRD.FiniteVectorCalculus
+✖ [6701/6767] Building CRPCRD.FiniteVectorCalculus
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteVectorCalculus.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteVectorCalculus.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteVectorCalculus.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteVectorCalculus.c --json
 error: .\.\.\.\CRPCRD\FiniteVectorCalculus.lean:70:62: unsolved goals
 V : Type u_1
@@ -2432,48 +2246,83 @@ F : V × V × V
     r • D.dz F.1 - r • D.dx F.2.2 = r • (D.dz F.1 - D.dx F.2.2) ∧
       r • D.dx F.2.1 - r • D.dy F.1 = r • (D.dx F.2.1 - D.dy F.1)
 error: Lean exited with code 1
-✖ [6700/6767] Building CRPCRD.FiniteTwoPathInterference
+✖ [6702/6767] Building CRPCRD.FiniteWinding
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteWinding.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteWinding.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteWinding.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteWinding.c --json
+info: .\.\.\.\CRPCRD\FiniteWinding.lean:35:6: Try this: ring_nf
+error: .\.\.\.\CRPCRD\FiniteWinding.lean:33:14: unsolved goals
+case succ
+θ : ℕ → ℝ
+n : ℕ
+ih : finitePhaseIncrementSum θ n = θ n - θ 0
+⊢ ∑ x ∈ Finset.range n, θ (1 + x) + θ (1 + n) + (-∑ x ∈ Finset.range n, θ x - θ n) = θ (1 + n) - θ 0
+error: .\.\.\.\CRPCRD\FiniteWinding.lean:156:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ∑ x ∈ ?m.2259, (?m.2261 x + ?m.2262 x)
+θ φ : ℕ → ℝ
+n : ℕ
+⊢ ∑ i ∈ Finset.range n, ((fun i => θ i + φ i) (i + 1) - (fun i => θ i + φ i) i) =
+    ∑ i ∈ Finset.range n, (θ (i + 1) - θ i) + ∑ i ∈ Finset.range n, (φ (i + 1) - φ i)
+error: .\.\.\.\CRPCRD\FiniteWinding.lean:176:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  θ n - θ 0
+θ : ℕ → ℝ
+n : ℕ
+m : ℤ
+hθ : θ n - θ 0 = 2 * Real.pi * ↑m
+⊢ -θ n - -θ 0 = 2 * Real.pi * ↑(-m)
+error: .\.\.\.\CRPCRD\FiniteWinding.lean:221:2: type mismatch, term
+  finitePhaseIncrementSum_eq_endpoint_difference (fun i => θ (start + i)) length
+after simplification has type
+  finitePhaseIncrementSum (fun i => θ (start + i)) length = θ (start + length) - θ start : Prop
+but is expected to have type
+  ∑ x ∈ Finset.range length, θ (start + (x + 1)) - ∑ x ∈ Finset.range length, θ (start + x) =
+    θ (start + length) - θ start : Prop
+error: .\.\.\.\CRPCRD\FiniteWinding.lean:281:4: type mismatch
+  Eq.symm hsum
+has type
+  2 * Real.pi * ↑(m + k) = 2 * Real.pi * ↑total : Prop
+but is expected to have type
+  2 * Real.pi * ↑total = 2 * Real.pi * ↑(m + k) : Prop
+error: Lean exited with code 1
+✖ [6704/6767] Building CRPCRD.FiniteTwoPathInterference
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteTwoPathInterference.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteTwoPathInterference.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteTwoPathInterference.c --json
-error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:78:4: failed to compile definition, compiler IR check failed at 'CRPCRD.twoPathAnglePhase'. Error: depends on declaration 'Real.cos', which has no executable code; consider marking definition as 'noncomputable'
-error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:117:11: function expected at
+error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:119:11: function expected at
   darkFringeState
 term has type
   ?m.1594
-error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:119:6: unknown identifier 'darkFringeState_shifted_intensity_unitPhase'
-error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:118:44: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:121:6: unknown identifier 'darkFringeState_shifted_intensity_unitPhase'
+error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:120:44: unsolved goals
 x✝ : Sort u_1
 darkFringeState : x✝
 A δ : ℝ
 ⊢ Complex.normSq (twoPathReadout (twoPathPhaseShift (twoPathAnglePhase δ) sorry)) = 4 * A ^ 2 * Real.sin (δ / 2) ^ 2
-error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:133:8: unknown identifier 'unitPhase_contrast_normSq'
-error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:164:2: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:135:8: unknown identifier 'unitPhase_contrast_normSq'
+error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:166:2: unsolved goals
 case mp.intro.calc.step
 δ : ℝ
 n : ℤ
 hn : ↑n * Real.pi = δ / 2
 ⊢ 2 * (↑n * Real.pi) = 2 * ↑n * Real.pi
-error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:180:9: function expected at
+error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:182:9: function expected at
   darkFringeState
 term has type
   ?m.3706
-error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:182:6: unknown identifier 'darkFringeState_shifted_readout_angle_ne_zero_iff'
-error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:181:46: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:184:6: unknown identifier 'darkFringeState_shifted_readout_angle_ne_zero_iff'
+error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:183:46: unsolved goals
 x✝ : Sort u_1
 darkFringeState : x✝
 A δ : ℝ
 hA : 0 < A
 ⊢ twoPathReadout (twoPathPhaseShift (twoPathAnglePhase δ) sorry) ≠ 0 ↔ ¬∃ n, δ = 2 * ↑n * Real.pi
-error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:207:9: function expected at
+error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:209:9: function expected at
   darkFringeState
 term has type
   ?m.4392
-error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:213:8: unknown identifier 'darkFringeState_shifted_readout'
-error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:217:6: unknown identifier 'darkFringeState_shifted_intensity_angle_pos'
-error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:231:13: function expected at
+error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:215:8: unknown identifier 'darkFringeState_shifted_readout'
+error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:219:6: unknown identifier 'darkFringeState_shifted_intensity_angle_pos'
+error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:233:13: function expected at
   darkFringeState
 term has type
   ?m.5186
-error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:231:37: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:233:37: unsolved goals
 x✝ : Sort u_1
 darkFringeState : x✝
 A δ : ℝ
@@ -2487,11 +2336,11 @@ A δ : ℝ
 hA : 0 < A
 hsin : Real.sin (δ / 2) ≠ 0
 ⊢ ?m.5816
-error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:297:40: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:299:40: unsolved goals
 A : ℝ
 u : ℂ
 ⊢ A * A * Complex.normSq (1 - u) = A ^ 2 * Complex.normSq (1 - u)
-error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:311:26: application type mismatch
+error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:313:26: application type mismatch
   sub_ne_zero.mpr hu
 argument
   hu
@@ -2499,16 +2348,14 @@ has type
   u ≠ 1 : Prop
 but is expected to have type
   1 ≠ u : Prop
-error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:332:17: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:349:17: unknown constant 'Complex.conj'
-error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:349:45: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:351:37: unsolved goals
 a b u : ℂ
 hu : Complex.normSq u = 1
 ⊢ Complex.normSq a + Complex.normSq b + 2 * (a * (starRingEnd ℂ) (u * b)).re =
-    Complex.normSq a + Complex.normSq b + 2 * (a * sorry).re
-warning: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:361:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+    Complex.normSq a + Complex.normSq b + 2 * (a * star (u * b)).re
+warning: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:363:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:380:44: application type mismatch
+error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:382:44: application type mismatch
   sub_ne_zero.mpr hune
 argument
   hune
@@ -2516,14 +2363,14 @@ has type
   u ≠ 1 : Prop
 but is expected to have type
   1 ≠ u : Prop
-error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:415:2: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:417:2: unsolved goals
 case left
 A : ℝ
 hA : 0 < A
 u : ℂ
 hu : u ≠ 1
 ⊢ (darkFringeState A).1 + (darkFringeState A).2 = 0
-error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:417:4: type mismatch
+error: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:419:4: type mismatch
   darkFringeState_shifted_readout_ne_zero hA u hu
 has type
   twoPathReadout (twoPathPhaseShift u (darkFringeState A)) ≠ 0 : Prop
@@ -2531,59 +2378,40 @@ but is expected to have type
   (twoPathPhaseShift u (darkFringeState A)).1 + (twoPathPhaseShift u (darkFringeState A)).2 ≠
     twoPathReadout (0, 0) : Prop
 error: Lean exited with code 1
-✖ [6701/6767] Building CRPCRD.FiniteWinding
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteWinding.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteWinding.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteWinding.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteWinding.c --json
-info: .\.\.\.\CRPCRD\FiniteWinding.lean:33:6: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteWinding.lean:31:14: unsolved goals
-case succ
-θ : ℕ → ℝ
-n : ℕ
-ih : finitePhaseIncrementSum θ n = θ n - θ 0
-⊢ ∑ x ∈ Finset.range n, θ (1 + x) + θ (1 + n) + (-∑ x ∈ Finset.range n, θ x - θ n) = θ (1 + n) - θ 0
-error: .\.\.\.\CRPCRD\FiniteWinding.lean:77:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteWinding.lean:154:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  ∑ x ∈ ?m.2259, (?m.2261 x + ?m.2262 x)
-θ φ : ℕ → ℝ
-n : ℕ
-⊢ ∑ i ∈ Finset.range n, ((fun i => θ i + φ i) (i + 1) - (fun i => θ i + φ i) i) =
-    ∑ i ∈ Finset.range n, (θ (i + 1) - θ i) + ∑ i ∈ Finset.range n, (φ (i + 1) - φ i)
-error: .\.\.\.\CRPCRD\FiniteWinding.lean:174:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  θ n - θ 0
-θ : ℕ → ℝ
-n : ℕ
-m : ℤ
-hθ : θ n - θ 0 = 2 * Real.pi * ↑m
-⊢ -θ n - -θ 0 = 2 * Real.pi * ↑(-m)
-error: .\.\.\.\CRPCRD\FiniteWinding.lean:219:2: type mismatch, term
-  finitePhaseIncrementSum_eq_endpoint_difference (fun i => θ (start + i)) length
-after simplification has type
-  finitePhaseIncrementSum (fun i => θ (start + i)) length = θ (start + length) - θ start : Prop
-but is expected to have type
-  ∑ x ∈ Finset.range length, θ (start + (x + 1)) - ∑ x ∈ Finset.range length, θ (start + x) =
-    θ (start + length) - θ start : Prop
-error: .\.\.\.\CRPCRD\FiniteWinding.lean:279:4: type mismatch
-  Eq.symm hsum
-has type
-  2 * Real.pi * ↑(m + k) = 2 * Real.pi * ↑total : Prop
-but is expected to have type
-  2 * Real.pi * ↑total = 2 * Real.pi * ↑(m + k) : Prop
-error: .\.\.\.\CRPCRD\FiniteWinding.lean:310:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
-error: Lean exited with code 1
-✖ [6702/6767] Building CRPCRD.FiniteStereoDisparity
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteStereoDisparity.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteStereoDisparity.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteStereoDisparity.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteStereoDisparity.c --json
-error: .\.\.\.\CRPCRD\FiniteStereoDisparity.lean:19:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteStereoDisparity.lean:24:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteStereoDisparity.lean:28:4: failed to compile definition, compiler IR check failed at 'CRPCRD.stereoDisparity'. Error: depends on declaration 'CRPCRD.stereoLeftCoordinate', which has no executable code; consider marking definition as 'noncomputable'
-error: .\.\.\.\CRPCRD\FiniteStereoDisparity.lean:33:4: failed to compile definition, compiler IR check failed at 'CRPCRD.stereoDisparityAfterExchange'. Error: depends on declaration 'CRPCRD.stereoRightCoordinate', which has no executable code; consider marking definition as 'noncomputable'
-warning: .\.\.\.\CRPCRD\FiniteStereoDisparity.lean:43:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+⚠ [6706/6767] Built CRPCRD.FiniteStereoDisparity
+warning: .\.\.\.\CRPCRD\FiniteStereoDisparity.lean:45:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-error: .\.\.\.\CRPCRD\FiniteStereoDisparity.lean:58:12: unexpected token 'λ'; expected ')'
-warning: .\.\.\.\CRPCRD\FiniteStereoDisparity.lean:125:6: this tactic is never executed
+warning: .\.\.\.\CRPCRD\FiniteStereoDisparity.lean:67:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\FiniteStereoDisparity.lean:127:6: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\FiniteStereoDisparity.lean:125:6: 'ring' tactic does nothing
+warning: .\.\.\.\CRPCRD\FiniteStereoDisparity.lean:127:6: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
+✖ [6710/6767] Building CRPCRD.FiniteContinuity
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteContinuity.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteContinuity.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteContinuity.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteContinuity.c --json
+error: .\.\.\.\CRPCRD\FiniteContinuity.lean:118:36: unsolved goals
+n : ℕ
+J : Fin n → Fin n → ℝ
+hanti : ∀ (i j : Fin n), J j i = -J i j
+S : Finset (Fin n)
+a : Fin n
+ha : a ∈ S
+⊢ a ∈ S
+error: .\.\.\.\CRPCRD\FiniteContinuity.lean:115:57: unsolved goals
+case calc.step
+n : ℕ
+J : Fin n → Fin n → ℝ
+hanti : ∀ (i j : Fin n), J j i = -J i j
+S : Finset (Fin n)
+hdisj : Disjoint S Sᶜ
+hsplit : ∀ (i : Fin n), ∑ j, J i j = ∑ j ∈ S, J i j + ∑ j ∈ Sᶜ, J i j
+⊢ 0 + ∑ i ∈ S, ∑ j ∈ Sᶜ, J i j = ∑ i ∈ S, ∑ j ∈ Sᶜ, J i j
+error: .\.\.\.\CRPCRD\FiniteContinuity.lean:166:4: invalid 'calc' step, left-hand side is
+  ∑ i ∈ Sᶜ, ∑ j ∈ S, J i j : ℝ
+but is expected to be
+  ∑ i ∈ Sᶜ, ∑ j ∈ Sᶜᶜ, J i j : ℝ
 error: Lean exited with code 1
-✖ [6704/6767] Building CRPCRD.FiniteNodalCreation
+✖ [6711/6767] Building CRPCRD.FiniteNodalCreation
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteNodalCreation.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteNodalCreation.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteNodalCreation.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteNodalCreation.c --json
 error: .\.\.\.\CRPCRD\FiniteNodalCreation.lean:133:4: unsolved goals
 case mpr.inl
@@ -2611,31 +2439,7 @@ ht : 0 < t
 hst : s ≠ t
 ⊢ -(√t - √s) / (t - s) = -(1 / (√t + √s))
 error: Lean exited with code 1
-✖ [6708/6767] Building CRPCRD.FiniteContinuity
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteContinuity.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteContinuity.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteContinuity.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteContinuity.c --json
-error: .\.\.\.\CRPCRD\FiniteContinuity.lean:118:36: unsolved goals
-n : ℕ
-J : Fin n → Fin n → ℝ
-hanti : ∀ (i j : Fin n), J j i = -J i j
-S : Finset (Fin n)
-a : Fin n
-ha : a ∈ S
-⊢ a ∈ S
-error: .\.\.\.\CRPCRD\FiniteContinuity.lean:115:57: unsolved goals
-case calc.step
-n : ℕ
-J : Fin n → Fin n → ℝ
-hanti : ∀ (i j : Fin n), J j i = -J i j
-S : Finset (Fin n)
-hdisj : Disjoint S Sᶜ
-hsplit : ∀ (i : Fin n), ∑ j, J i j = ∑ j ∈ S, J i j + ∑ j ∈ Sᶜ, J i j
-⊢ 0 + ∑ i ∈ S, ∑ j ∈ Sᶜ, J i j = ∑ i ∈ S, ∑ j ∈ Sᶜ, J i j
-error: .\.\.\.\CRPCRD\FiniteContinuity.lean:166:4: invalid 'calc' step, left-hand side is
-  ∑ i ∈ Sᶜ, ∑ j ∈ S, J i j : ℝ
-but is expected to be
-  ∑ i ∈ Sᶜ, ∑ j ∈ Sᶜᶜ, J i j : ℝ
-error: Lean exited with code 1
-✖ [6739/6767] Building CRPCRD.ObservationKernel
+✖ [6712/6767] Building CRPCRD.ObservationKernel
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\ObservationKernel.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\ObservationKernel.olean -i .\.\.lake\build\lib\lean\CRPCRD\ObservationKernel.ilean -c .\.\.lake\build\ir\CRPCRD\ObservationKernel.c --json
 error: .\.\.\.\CRPCRD\ObservationKernel.lean:113:8: failed to synthesize
   AddMonoidHomClass (V →ₗ[R] W) V W
@@ -2744,27 +2548,31 @@ hpredictor : predictor (B s₁) = predictor (B s₂)
 ⊢ dist (predictor (B s₂)) (target s₁) + dist (predictor (B s₂)) (target s₂) =
     dist (predictor (B s₂)) (target s₁) + dist (target s₂) (predictor (B s₂))
 error: Lean exited with code 1
-✖ [6740/6767] Building CRPCRD.FiniteGeneratorFactorization
+✖ [6732/6767] Building CRPCRD.FiniteGeneratorFactorization
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteGeneratorFactorization.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteGeneratorFactorization.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteGeneratorFactorization.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteGeneratorFactorization.c --json
-error: .\.\.\.\CRPCRD\FiniteGeneratorFactorization.lean:28:14: unexpected token 'ᵀ'; expected ')'
-error: .\.\.\.\CRPCRD\FiniteGeneratorFactorization.lean:50:14: unexpected token 'ᵀ'; expected ')'
 error: .\.\.\.\CRPCRD\FiniteGeneratorFactorization.lean:90:25: unsolved goals
 n : ℕ
 J K Ω : RealOperator n
 hsquare : J * J = -1
 hfactor : K = -J * Ω
 ⊢ - -1 * Ω = -(-1 * Ω)
+info: .\.\.\.\CRPCRD\FiniteGeneratorFactorization.lean:91:18: Try this: ring_nf
+error: .\.\.\.\CRPCRD\FiniteGeneratorFactorization.lean:91:15: unsolved goals
+n : ℕ
+J K Ω : RealOperator n
+hsquare : J * J = -1
+hfactor : K = -J * Ω
+⊢ -(-1 * Ω) = Ω
 error: Lean exited with code 1
-✖ [6741/6767] Building CRPCRD.PairExchange
+✖ [6733/6767] Building CRPCRD.PairExchange
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\PairExchange.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\PairExchange.olean -i .\.\.lake\build\lib\lean\CRPCRD\PairExchange.ilean -c .\.\.lake\build\ir\CRPCRD\PairExchange.c --json
-error: .\.\.\.\CRPCRD\PairExchange.lean:31:42: unsolved goals
+error: .\.\.\.\CRPCRD\PairExchange.lean:33:42: unsolved goals
 x : RealPair
 ⊢ (-x.1, -x.2) = -x
-error: .\.\.\.\CRPCRD\PairExchange.lean:109:2: no applicable extensionality theorem found for
+error: .\.\.\.\CRPCRD\PairExchange.lean:111:2: no applicable extensionality theorem found for
   ℂ
-error: .\.\.\.\CRPCRD\PairExchange.lean:135:4: failed to compile definition, compiler IR check failed at 'CRPCRD.pairExchangeFlow'. Error: depends on declaration 'Real.cos', which has no executable code; consider marking definition as 'noncomputable'
 error: Lean exited with code 1
-✖ [6745/6767] Building CRPCRD.CrossProduct
+✖ [6736/6767] Building CRPCRD.CrossProduct
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\CrossProduct.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\CrossProduct.olean -i .\.\.lake\build\lib\lean\CRPCRD\CrossProduct.ilean -c .\.\.lake\build\ir\CRPCRD\CrossProduct.c --json
 error: .\.\.\.\CRPCRD\CrossProduct.lean:198:2: failed to prove positivity/nonnegativity/nonzeroness
 error: .\.\.\.\CRPCRD\CrossProduct.lean:271:8: linarith failed to find a contradiction
@@ -2779,55 +2587,219 @@ hi : ![0, 0, 0] i = dot3 a b * a i - normSq3 a * b i
 a✝ : normSq3 a * b i < dot3 a b * a i
 ⊢ False failed
 error: Lean exited with code 1
+✖ [6757/6767] Building CRPCRD.FiniteHolonomyFeedback
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteHolonomyFeedback.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteHolonomyFeedback.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteHolonomyFeedback.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteHolonomyFeedback.c --json
+error: .\.\.\.\CRPCRD\FiniteHolonomyFeedback.lean:27:18: unexpected token 'λ'; expected ')'
+info: .\.\.\.\CRPCRD\FiniteHolonomyFeedback.lean:48:6: Try this: ring_nf
+error: .\.\.\.\CRPCRD\FiniteHolonomyFeedback.lean:45:22: unsolved goals
+case cons
+V : Type u_1
+Φ : DiscreteGaugeParameter V
+next : V
+rest : List V
+ih :
+  ∀ (start : V),
+    discretePathIntegral (fun i j => discreteGaugeDifferential Φ i j) start rest =
+      Φ (discretePathEndpoint start rest) - Φ start
+start : V
+⊢ Φ next - Φ start + discretePathIntegral (fun i j => Φ j - Φ i) next rest =
+    -Φ start + Φ (discretePathEndpoint next rest)
+error: .\.\.\.\CRPCRD\FiniteHolonomyFeedback.lean:58:11: tactic 'rfl' failed, the left-hand side
+  discretePathIntegral (fun i j => A i j + B i j) start []
+is not definitionally equal to the right-hand side
+  discretePathIntegral A start [] + discretePathIntegral B start []
+case nil
+V : Type u_1
+A B : DiscreteConnection V
+start : V
+⊢ discretePathIntegral (fun i j => A i j + B i j) start [] =
+    discretePathIntegral A start [] + discretePathIntegral B start []
+error: .\.\.\.\CRPCRD\FiniteHolonomyFeedback.lean:90:18: unexpected token 'λ'; expected ')'
+error: .\.\.\.\CRPCRD\FiniteHolonomyFeedback.lean:121:2: simp made no progress
+error: .\.\.\.\CRPCRD\FiniteHolonomyFeedback.lean:133:40: unexpected token 'λ'; expected ')'
+error: .\.\.\.\CRPCRD\FiniteHolonomyFeedback.lean:151:18: unexpected token 'λ'; expected ')'
+error: .\.\.\.\CRPCRD\FiniteHolonomyFeedback.lean:175:18: unexpected token 'λ'; expected ')'
+error: Lean exited with code 1
+✖ [6758/6767] Building CRPCRD.GeneralTransportedRelationalComparison
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\GeneralTransportedRelationalComparison.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\GeneralTransportedRelationalComparison.olean -i .\.\.lake\build\lib\lean\CRPCRD\GeneralTransportedRelationalComparison.ilean -c .\.\.lake\build\ir\CRPCRD\GeneralTransportedRelationalComparison.c --json
+error: .\.\.\.\CRPCRD\GeneralTransportedRelationalComparison.lean:100:22: unsolved goals
+case cons
+V : Type u_1
+G : Type u_2
+inst✝ : Group G
+A : GroupEdgeTransport V G
+second : List V
+next : V
+rest : List V
+ih :
+  ∀ (start : V),
+    groupPathTransport A start (rest ++ second) =
+      groupPathTransport A (discretePathEndpoint start rest) second * groupPathTransport A start rest
+start : V
+⊢ groupPathTransport A (discretePathEndpoint next rest) second * groupPathTransport A next rest * A start next =
+    groupPathTransport A (discretePathEndpoint start (next :: rest)) second * groupPathTransport A next rest *
+      A start next
+error: Lean exited with code 1
+✖ [6763/6767] Building CRPCRD.FiniteSimplicialCurvature
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteSimplicialCurvature.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteSimplicialCurvature.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteSimplicialCurvature.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteSimplicialCurvature.c --json
+error: .\.\.\.\CRPCRD\FiniteSimplicialCurvature.lean:22:4: 'CRPCRD.Omnidirectional.discreteTriangleCurvature' has already been declared
+error: .\.\.\.\CRPCRD\FiniteSimplicialCurvature.lean:27:8: 'CRPCRD.Omnidirectional.discreteTriangleCurvature_gauge_invariant' has already been declared
+error: .\.\.\.\CRPCRD\FiniteSimplicialCurvature.lean:47:8: 'CRPCRD.Omnidirectional.discreteTriangleCurvature_reverse' has already been declared
+error: .\.\.\.\CRPCRD\FiniteSimplicialCurvature.lean:67:8: 'CRPCRD.Omnidirectional.discreteTetrahedronBoundaryCurvature_eq_zero' has already been declared
+info: .\.\.\.\CRPCRD\FiniteSimplicialCurvature.lean:91:2: Try this: ring_nf
+error: .\.\.\.\CRPCRD\FiniteSimplicialCurvature.lean:88:54: unsolved goals
+V : Type u_1
+A : DiscreteConnection V
+hA : ∀ (x y : V), A y x = -A x y
+i j k l : V
+⊢ A j k + A i j + (A k l - A i l) = A j k + A i j + A k l + A l i
+info: .\.\.\.\CRPCRD\FiniteSimplicialCurvature.lean:103:2: Try this: ring_nf
+error: .\.\.\.\CRPCRD\FiniteSimplicialCurvature.lean:100:54: unsolved goals
+V : Type u_1
+A : DiscreteConnection V
+hA : ∀ (x y : V), A y x = -A x y
+i j k l : V
+⊢ -A i l + A i j + A k l + A j k = A i j + A k l + A j k + A l i
+error: Lean exited with code 1
+✖ [6764/6767] Building CRPCRD.CoordinateExteriorDerivative
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\CoordinateExteriorDerivative.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\CoordinateExteriorDerivative.olean -i .\.\.lake\build\lib\lean\CRPCRD\CoordinateExteriorDerivative.ilean -c .\.\.lake\build\ir\CRPCRD\CoordinateExteriorDerivative.c --json
+error: .\.\.\.\CRPCRD\CoordinateExteriorDerivative.lean:35:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instRCLike', and it does not have executable code
+error: .\.\.\.\CRPCRD\CoordinateExteriorDerivative.lean:47:2: no goals to be solved
+error: .\.\.\.\CRPCRD\CoordinateExteriorDerivative.lean:110:38: application type mismatch
+  (ContinuousLinearMap.compL ℝ E F ℝ) q
+argument
+  q
+has type
+  E →L[ℝ] F : Type (max u_1 u_2)
+but is expected to have type
+  F →L[ℝ] ℝ : Type u_2
+error: .\.\.\.\CRPCRD\CoordinateExteriorDerivative.lean:113:4: type mismatch
+  DifferentiableAt.comp ?m.70530 ?m.70699
+has type
+  DifferentiableAt ?m.70507 ?m.70518 ?m.70530 → DifferentiableAt ?m.70507 (?m.70531 ∘ ?m.70518) ?m.70530 : Prop
+but is expected to have type
+  DifferentiableAt ℝ (fun z => C (A z)) (q x) : Prop
+error: .\.\.\.\CRPCRD\CoordinateExteriorDerivative.lean:113:4: application type mismatch
+  DifferentiableAt.comp ?m.70530 hC
+argument
+  hC
+has type
+  DifferentiableAt ℝ (⇑C) (A (q x)) : Prop
+but is expected to have type
+  DifferentiableAt ?m.70507 ?m.70531 (?m.70518 ?m.70530) : Prop
+error: .\.\.\.\CRPCRD\CoordinateExteriorDerivative.lean:146:38: application type mismatch
+  (ContinuousLinearMap.compL ℝ E F ℝ) L
+argument
+  L
+has type
+  E →L[ℝ] F : Type (max u_1 u_2)
+but is expected to have type
+  F →L[ℝ] ℝ : Type u_2
+error: .\.\.\.\CRPCRD\CoordinateExteriorDerivative.lean:150:4: fun_prop bug: function expected, got `A : CoordinateRealOneForm F, type ctor app
+error: .\.\.\.\CRPCRD\CoordinateExteriorDerivative.lean:154:59: unsolved goals
+case h
+E : Type u_1
+F : Type u_2
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+q : E → F
+L : E →L[ℝ] F
+b : F
+hq : ∀ (y : E), q y = L y + b
+A : CoordinateRealOneForm F
+x u v : E
+hA : DifferentiableAt ℝ A (q x)
+C : (F →L[ℝ] ℝ) →L[ℝ] E →L[ℝ] ℝ := sorry
+hqEq : q = fun y => L y + b
+hqdiff : DifferentiableAt ℝ q x
+hqderiv : ∀ (y : E), fderiv ℝ q y = L
+y : E
+⊢ (A (q y)).comp L = (sorry ()) (A (q y))
+error: .\.\.\.\CRPCRD\CoordinateExteriorDerivative.lean:160:4: type mismatch
+  DifferentiableAt.comp ?m.79397 ?m.79566
+has type
+  DifferentiableAt ?m.79374 ?m.79385 ?m.79397 → DifferentiableAt ?m.79374 (?m.79398 ∘ ?m.79385) ?m.79397 : Prop
+but is expected to have type
+  DifferentiableAt ℝ (fun z => C (A z)) (q x) : Prop
+error: .\.\.\.\CRPCRD\CoordinateExteriorDerivative.lean:160:4: application type mismatch
+  DifferentiableAt.comp ?m.79397 hC
+argument
+  hC
+has type
+  DifferentiableAt ℝ (⇑C) (A (q x)) : Prop
+but is expected to have type
+  DifferentiableAt ?m.79374 ?m.79398 (?m.79385 ?m.79397) : Prop
+error: .\.\.\.\CRPCRD\CoordinateExteriorDerivative.lean:187:67: unsolved goals
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : NormedSpace ℝ E
+χ : E → ℝ
+x u v : E
+hχ : ContDiffAt ℝ 2 χ x
+hs : IsSymmSndFDerivAt ℝ χ x
+⊢ ((fderiv ℝ (exactRealOneForm χ) x) u) v - ((fderiv ℝ (exactRealOneForm χ) x) v) u = 0
+error: .\.\.\.\CRPCRD\CoordinateExteriorDerivative.lean:225:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ((fderiv ℝ (fderiv ℝ χ) x) u) v
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : NormedSpace ℝ E
+A : CoordinateRealOneForm E
+χ : E → ℝ
+x u v : E
+hA : DifferentiableAt ℝ A x
+hExact : DifferentiableAt ℝ (exactRealOneForm χ) x
+hχ : ContDiffAt ℝ 2 χ x
+hs : IsSymmSndFDerivAt ℝ χ x
+⊢ ((fderiv ℝ (fun y => A y + fderiv ℝ χ y) x) u) v - ((fderiv ℝ (fun y => A y + fderiv ℝ χ y) x) v) u =
+    ((fderiv ℝ A x) u) v - ((fderiv ℝ A x) v) u
+error: Lean exited with code 1
 Some required builds logged failures:
+- CRPCRD.FiniteFactorialPhaseContrast
 - CRPCRD.FiniteObservationFiberClosure
 - CRPCRD.GeneralCocycleGluing
-- CRPCRD.GeneralOneFormPullback
 - CRPCRD.GeneralTwoFormPullback
-- CRPCRD.FinitePairwiseCocycleCounterexample
-- CRPCRD.TypedLocalToGlobalClosure
 - CRPCRD.GeneralSymmetricImplicitConnection
-- CRPCRD.FiniteDimensionalOrthogonalUnit
-- CRPCRD.FiniteDimensionalBranchWeightOneDimCounterexample
-- CRPCRD.AbstractBranchWeightEquation
-- CRPCRD.FiniteGeneralDimensionalStabilizer
-- CRPCRD.FiniteFactorialPhaseContrast
-- CRPCRD.FiniteAlternatingPairFactorizationGeneral
 - CRPCRD.PhaseContrast
-- CRPCRD.FiniteDimensionalIsometryExtension
-- CRPCRD.FiniteStochasticEvolution
-- CRPCRD.AnisotropicMemoryEstimate
+- CRPCRD.AbstractBranchWeightEquation
 - CRPCRD.FiniteSpectralSectors
+- CRPCRD.FiniteDimensionalOrthogonalUnit
+- CRPCRD.FiniteDimensionalIsometryExtension
+- CRPCRD.FiniteDimensionalBranchWeightOneDimCounterexample
+- CRPCRD.FiniteGeneralDimensionalStabilizer
+- CRPCRD.FiniteAlternatingPairFactorizationGeneral
+- CRPCRD.FiniteStochasticEvolution
 - CRPCRD.FiniteNonlinearMemory
-- CRPCRD.FiniteReturnEnergyLedger
-- CRPCRD.FiniteBlockMemory
 - CRPCRD.FiniteCurvatureEnergy
-- CRPCRD.FiniteGaugeCovariantDerivative
-- CRPCRD.FinitePullbackConnection
+- CRPCRD.AnisotropicMemoryEstimate
+- CRPCRD.FiniteBlockMemory
+- CRPCRD.FiniteReturnEnergyLedger
 - CRPCRD.GaugeTransport
-- CRPCRD.FiniteDiagonalDensity
 - CRPCRD.FiniteOverlapGluing
 - CRPCRD.FiniteComplexPositiveKernel
+- CRPCRD.FiniteDiagonalDensity
 - CRPCRD.FiniteGramKernel
-- CRPCRD.FiniteDensityReadout
 - CRPCRD.FinitePointerCommutant
 - CRPCRD.AbstractRepeatableRecords
-- CRPCRD.FiniteRepeatableRecords
 - CRPCRD.FiniteBroadcastRecords
 - CRPCRD.FiniteFisherInformation
-- CRPCRD.FiniteDecoherence
-- CRPCRD.FiniteCCRObstruction
 - CRPCRD.FinitePureKernel
-- CRPCRD.SingletUniqueness
 - CRPCRD.FiniteCHSHOperator
+- CRPCRD.FiniteDensityReadout
+- CRPCRD.FiniteCCRObstruction
+- CRPCRD.SingletUniqueness
 - CRPCRD.FiniteVectorCalculus
-- CRPCRD.FiniteTwoPathInterference
 - CRPCRD.FiniteWinding
-- CRPCRD.FiniteStereoDisparity
-- CRPCRD.FiniteNodalCreation
+- CRPCRD.FiniteTwoPathInterference
 - CRPCRD.FiniteContinuity
+- CRPCRD.FiniteNodalCreation
 - CRPCRD.ObservationKernel
 - CRPCRD.FiniteGeneratorFactorization
 - CRPCRD.PairExchange
 - CRPCRD.CrossProduct
+- CRPCRD.FiniteHolonomyFeedback
+- CRPCRD.GeneralTransportedRelationalComparison
+- CRPCRD.FiniteSimplicialCurvature
+- CRPCRD.CoordinateExteriorDerivative
 error: build failed
