@@ -1,0 +1,111 @@
+import Mathlib
+import CRPCRD.FiniteComplexPureKernel
+
+/-!
+# Reconstruction of a finite pure-state ray from its relation kernel
+
+Finite-dimensional complex form of Proposition 9.4 in
+"Omnidirectional Complementary Relational Dynamics".
+
+The result states that equality of all pairwise Hermitian products
+determines a nonzero vector up to one common unit-modulus phase.
+-/
+
+namespace CRPCRD.Omnidirectional
+
+/-- Equality of all entries of two nonzero finite pure relation
+kernels is equivalent to equality of their generating vectors up
+to a common unit-modulus complex phase. -/
+theorem finiteComplexPureKernel_pairwise_eq_iff_commonPhase
+    {N : ℕ} (ψ φ : Fin N → ℂ) (k : Fin N)
+    (hψ : ψ k ≠ 0) :
+    (∀ i j, finiteComplexPureKernel ψ i j =
+        finiteComplexPureKernel φ i j) ↔
+      ∃ θ : ℂ, Complex.normSq θ = 1 ∧
+        ∀ j, φ j = θ * ψ j := by
+  constructor
+  · intro hkernel
+    have hdiag :
+        Complex.conj (ψ k) * ψ k =
+          Complex.conj (φ k) * φ k := by
+      simpa [finiteComplexPureKernel] using hkernel k k
+    have hnormC :
+        (Complex.normSq (ψ k) : ℂ) =
+          Complex.normSq (φ k) := by
+      rw [Complex.normSq_eq_conj_mul_self,
+        Complex.normSq_eq_conj_mul_self]
+      exact hdiag
+    have hnorm : Complex.normSq (ψ k) =
+        Complex.normSq (φ k) := by
+      exact_mod_cast hnormC
+    have hnormpos : 0 < Complex.normSq (ψ k) :=
+      (Complex.normSq_pos).2 hψ
+    let θ : ℂ := φ k / ψ k
+    have hθ : Complex.normSq θ = 1 := by
+      dsimp [θ]
+      rw [Complex.normSq_div, hnorm]
+      exact div_self (ne_of_gt hnormpos)
+    have hφk : φ k = θ * ψ k := by
+      dsimp [θ]
+      field_simp [hψ]
+    have hθunit : θ * Complex.conj θ = 1 := by
+      rw [Complex.mul_conj, hθ]
+      norm_num
+    have hconjψ : Complex.conj (ψ k) ≠ 0 := by
+      intro hzero
+      have hback := congrArg Complex.conj hzero
+      apply hψ
+      simpa using hback
+    refine ⟨θ, hθ, ?_⟩
+    intro j
+    have hpair :
+        Complex.conj (ψ k) * ψ j =
+          Complex.conj (φ k) * φ j := by
+      simpa [finiteComplexPureKernel] using hkernel k j
+    have hcancel :
+        Complex.conj (ψ k) * ψ j =
+          Complex.conj (ψ k) * (Complex.conj θ * φ j) := by
+      calc
+        Complex.conj (ψ k) * ψ j =
+            Complex.conj (φ k) * φ j := hpair
+        _ = Complex.conj (θ * ψ k) * φ j := by rw [hφk]
+        _ = Complex.conj (ψ k) *
+            (Complex.conj θ * φ j) := by
+              simp only [Complex.conj_mul]
+              ring
+    have hrelative :
+        ψ j = Complex.conj θ * φ j :=
+      (mul_left_cancel₀ hconjψ) hcancel
+    calc
+      φ j = 1 * φ j := by simp
+      _ = (θ * Complex.conj θ) * φ j := by rw [hθunit]; ring
+      _ = θ * (Complex.conj θ * φ j) := by ring
+      _ = θ * ψ j := by rw [← hrelative]
+  · rintro ⟨θ, hθ, hφ⟩ i j
+    rw [hφ i, hφ j]
+    exact finiteComplexPureKernel_commonPhase_invariant
+      ψ θ hθ i j
+
+/-- The diagonal of a pure relation kernel is the squared magnitude
+of the corresponding component. -/
+theorem finiteComplexPureKernel_diagonal_eq_normSq
+    {N : ℕ} (ψ : Fin N → ℂ) (i : Fin N) :
+    finiteComplexPureKernel ψ i i = Complex.normSq (ψ i) := by
+  unfold finiteComplexPureKernel
+  exact (Complex.normSq_eq_conj_mul_self).symm
+
+/-- Equality of pure relation kernels preserves every component
+magnitude, including zero components. -/
+theorem finiteComplexPureKernel_pairwise_eq_diagonal
+    {N : ℕ} (ψ φ : Fin N → ℂ)
+    (hkernel : ∀ i j,
+      finiteComplexPureKernel ψ i j =
+        finiteComplexPureKernel φ i j)
+    (i : Fin N) :
+    Complex.normSq (ψ i) = Complex.normSq (φ i) := by
+  have h := hkernel i i
+  rw [finiteComplexPureKernel_diagonal_eq_normSq,
+    finiteComplexPureKernel_diagonal_eq_normSq] at h
+  exact h
+
+end CRPCRD.Omnidirectional
