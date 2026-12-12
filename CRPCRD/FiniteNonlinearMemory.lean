@@ -112,10 +112,13 @@ theorem finiteNonlinearUnresolved_step_difference
         |B| * |x n - x' n| +
         |N n (x n) (y n) - N n (x' n) (y' n)| := by
           calc
+            _ ≤ |A * (y n - y' n) + B * (x n - x' n)| +
+                |N n (x n) (y n) - N n (x' n) (y' n)| :=
+              abs_add_le _ _
             _ ≤ |A * (y n - y' n)| +
                 |B * (x n - x' n)| +
-                |N n (x n) (y n) - N n (x' n) (y' n)| :=
-              add_le_add_right (abs_add_le _ _) _
+                |N n (x n) (y n) - N n (x' n) (y' n)| := by
+              exact add_le_add_right (abs_add_le _ _) _
             _ = _ := by rw [abs_mul, abs_mul]
     _ ≤ |A| * |y n - y' n| +
         |B| * |x n - x' n| +

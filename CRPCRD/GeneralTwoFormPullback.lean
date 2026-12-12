@@ -168,7 +168,7 @@ theorem pullbackDifferentialForm_affine_fun
     (hq : ∀ y, q y = L y + b) {k : ℕ}
     (ω : RealDifferentialForm F k) :
     pullbackDifferentialForm q ω =
-      fun x => ω.compContinuousLinearMap L := by
+      fun x => (ω (q x)).compContinuousLinearMap L := by
   funext x
   exact pullbackDifferentialForm_affine q L b hq ω x
 

@@ -53,8 +53,7 @@ theorem finiteBlock_resolved_exact_memory
   | succ n ih =>
       simp [finiteBlockEvolution, finiteBlockStep,
         finiteBlockMemory, finiteResolvedMemory, ih,
-        pow_succ]
-      ring
+        pow_succ] <;> ring
 
 /--
 If the unresolved trajectory is identically zero, the resolved
