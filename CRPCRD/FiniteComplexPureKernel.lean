@@ -259,14 +259,15 @@ theorem finiteWeightedSampleComplexPureKernel_trace
     (∑ i, finiteWeightedSampleKernel
       (finiteComplexPureKernel ψ) w i i) =
       (∑ i, w.value i * Complex.normSq (ψ i) : ℝ) := by
-  rw [show (∑ i, finiteWeightedSampleKernel
-      (finiteComplexPureKernel ψ) w i i) =
-      ∑ i, (w.value i * Complex.normSq (ψ i) : ℂ) by
+  calc
+    (∑ i, finiteWeightedSampleKernel
+        (finiteComplexPureKernel ψ) w i i) =
+      ∑ i, (w.value i * Complex.normSq (ψ i) : ℂ) := by
         apply Finset.sum_congr rfl
         intro i hi
-        exact finiteWeightedSampleComplexPureKernel_diagonal ψ w i]
-  exact_mod_cast (rfl : (∑ i, w.value i * Complex.normSq (ψ i)) =
-    ∑ i, w.value i * Complex.normSq (ψ i))
+        exact finiteWeightedSampleComplexPureKernel_diagonal ψ w i
+    _ = (∑ i, w.value i * Complex.normSq (ψ i) : ℝ) := by
+        simp
 
 
 /-- The weighted trace of a finite pure kernel is nonnegative. -/
