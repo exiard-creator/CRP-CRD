@@ -817,7 +817,7 @@ theorem symmetricImplicitConnection_forced_coercive_uniform_bound
   intro n
   induction n with
   | zero =>
-      simp
+      exact le_add_of_nonneg_right (div_nonneg hC hκ.le)
   | succ n ih =>
       have hone :=
         symmetricImplicitConnection_forced_coercive_one_step
