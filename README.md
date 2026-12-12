@@ -847,3 +847,7 @@ The internal backtrack reduction is also recorded at the level of path endpoints
 ### Nodal-pair balance and general Hodge degree
 - `CRPCRD/FiniteNodalDegreeBalance.lean` — Extends the explicit normal form of Proposition 22.16. It proves exact cancellation of the two regular branches' signed transverse Jacobians, equal speed magnitudes, the reciprocal square-root speed scale obtained from the branch constraint, and cancellation of the two branches' secant slopes between any two positive parameter values. These are identities for the displayed normal form, not a general moving-nodal-line theorem or global topological degree conservation.
 - `CRPCRD/GeneralHodgeDegree.lean` — General natural-number degree bookkeeping for the Hodge complement of a k-form in n dimensions. It proves degree-complement involution, the same-degree condition n=2k, the three-dimensional two-form-to-one-form criterion, and the seven-dimensional degree-five contrast. It does not construct the geometric Hodge-star operator.
+
+
+### Path-transported relational kernels
+- CRPCRD/GeneralPathTransportedKernel.lean — A group-valued finite-path formalization of Definitions 8.2 and Proposition 8.3. It proves exact gauge invariance of the path-declared two-point relation, its ordered factorization under path concatenation, inversion under path reversal, and the conjugated-holonomy form for closed paths. This remains an algebraic finite-path model, not continuum bundle or differential-form theory.
