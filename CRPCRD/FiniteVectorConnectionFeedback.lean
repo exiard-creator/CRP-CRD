@@ -746,7 +746,7 @@ theorem finiteImplicitStiffnessFactor_pow_le_one
         calc
           (finiteImplicitStiffnessFactor τ κ) ^ n *
               finiteImplicitStiffnessFactor τ κ ≤ 1 * 1 :=
-            mul_le_mul ih hle.le hpos.le (by norm_num)
+            mul_le_mul ih hle.le (by norm_num) hpos.le
           _ = 1 := by norm_num
 
 /-- One diagonal stiffness mode under implicit Euler. -/
