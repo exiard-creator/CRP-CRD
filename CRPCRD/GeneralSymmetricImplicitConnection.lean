@@ -234,6 +234,7 @@ u n = u (n+1) + τ K (u (n+1)), then
 -/
 theorem symmetricImplicitConnection_resolvent_iterated_bound
     (K : E →ₗ[ℝ] E)
+    (hK : ∀ u v, @inner ℝ E _ (K u) v = @inner ℝ E _ u (K v))
     (κ₀ τ : ℝ) (hκ : 0 < κ₀) (hτ : 0 ≤ τ)
     (hcoercive : ∀ z, κ₀ * ‖z‖ ^ 2 ≤ @inner ℝ E _ (K z) z)
     (u : ℕ → E)
@@ -247,7 +248,7 @@ theorem symmetricImplicitConnection_resolvent_iterated_bound
   | succ n ih =>
       have hlocal :=
         symmetricImplicitConnection_resolvent_coercive_bound
-          K κ₀ τ hκ hτ hcoercive (u n) (u (n + 1)) (hstep n)
+          K hK κ₀ τ hκ hτ hcoercive (u n) (u (n + 1)) (hstep n)
       calc
         (1 + τ * κ₀) ^ (n + 1) * ‖u (n + 1)‖ =
             (1 + τ * κ₀) ^ n *
@@ -664,14 +665,13 @@ For x = y + τ K y, the loss in squared norm controls
 underlying exact identity but is not needed for this estimate. -/
 theorem symmetricImplicitConnection_coercive_step_dissipation
     (K : E →ₗ[ℝ] E)
+    (hK : ∀ u v, @inner ℝ E _ (K u) v = @inner ℝ E _ u (K v))
     (κ₀ τ : ℝ) (hκ : 0 < κ₀) (hτ : 0 ≤ τ)
     (hcoercive : ∀ z, κ₀ * ‖z‖ ^ 2 ≤ @inner ℝ E _ (K z) z)
     (x y : E) (hrel : x = y + τ • K y) :
     2 * τ * κ₀ * ‖y‖ ^ 2 ≤ ‖x‖ ^ 2 - ‖y‖ ^ 2 := by
   have hidentity :=
-    symmetricImplicitConnection_inner_norm_identity K
-      (fun u v => by
-        simp [real_inner_comm]) τ y
+    symmetricImplicitConnection_inner_norm_identity K hK τ y
   have hself : @inner ℝ E _ y y = ‖y‖ ^ 2 :=
     real_inner_self_eq_norm_sq y
   have hKy : @inner ℝ E _ (K y) (K y) = ‖K y‖ ^ 2 :=
@@ -680,6 +680,7 @@ theorem symmetricImplicitConnection_coercive_step_dissipation
   have htail : 0 ≤ τ ^ 2 * ‖K y‖ ^ 2 :=
     mul_nonneg (sq_nonneg τ) (sq_nonneg ‖K y‖)
   rw [hrel]
+  rw [← real_inner_self_eq_norm_sq (y + τ • K y)]
   rw [hidentity, hself, hKy]
   nlinarith [mul_nonneg hτ (le_of_lt hκ)]
 
