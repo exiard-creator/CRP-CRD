@@ -635,12 +635,12 @@ The discrete connection module also proves that traversing a finite path and the
 
 ### Nodal pair-creation normal form
 
-`CRPCRD/FiniteNodalCreation.lean` formalizes the family ψₜ(x,y,z)=x²−t+iy from Proposition 22.16. It proves absence of nodes for t<0, a singular node at t=0, and two distinct branches x=±√t for t>0 with opposite transverse Jacobian signs. This is the finite algebraic normal form only; global topological degree balance and derivation from physical dynamics remain outside the formalization. Lean build verification is pending.
+`CRPCRD/FiniteNodalCreation.lean` formalizes the family ψₜ(x,y,z)=x²−t+iy from Proposition 22.16. It proves absence of nodes for t<0, a singular node at t=0, and two distinct branches x=±√t for t>0 with opposite transverse Jacobian signs. The complete three-dimensional zero-set classification is also proved: the longitudinal coordinate is unrestricted, the branch separation is exactly 2√t, and the product of the two transverse Jacobians is −4t. These are exact identities for the displayed normal form; global topological degree balance and derivation from physical dynamics remain outside the formalization. Lean build verification is pending.
 
 
 ### Finite winding and circulation
 
-`CRPCRD/FiniteWinding.lean` now also formalizes a finite sampled-path circulation. It separates the lifted phase increment, scaled by ℏ/m, from the sampled connection transport; under a finite winding label N, the phase contribution is exactly (ℏ/m)·2πN. This is the discrete analogue of equation (251), not the smooth Stokes/curvature-flux statement or a proof of continuous topological degree. Lean build verification is pending.
+`CRPCRD/FiniteWinding.lean` now also formalizes a finite sampled-path circulation. It separates the lifted phase increment, scaled by ℏ/m, from the sampled connection transport; under a finite winding label N, the phase contribution is exactly (ℏ/m)·2πN. A further equivalence identifies the finite winding label exactly with the endpoint-difference condition for the real-valued phase lift. This remains a finite sampled-path statement, not a construction of the degree of a continuous circle-valued field. This is the discrete analogue of equation (251), not the smooth Stokes/curvature-flux statement or a proof of continuous topological degree. Lean build verification is pending.
 
 
 The nodal normal-form module has also been strengthened with an exact existence criterion: a transverse zero exists precisely when the parameter is nonnegative. Every zero is classified as the singular origin at the critical parameter or one of the two distinct square-root branches after it. This completes the algebraic classification of the displayed finite normal form, without extending it to a global continuous-field degree theorem. Lean build verification is pending.

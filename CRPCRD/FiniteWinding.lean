@@ -102,4 +102,14 @@ theorem finiteCovariantCirculation_eq_winding_minus_connection
   rw [hwinding]
 
 
+/-- A finite winding label is equivalent to the corresponding
+endpoint difference of the lifted phase. -/
+theorem finitePhaseWinding_iff_endpoint_difference
+    (θ : ℕ → ℝ) (n : ℕ) (m : ℤ) :
+    HasFinitePhaseWinding θ n m ↔
+      θ n - θ 0 = 2 * Real.pi * (m : ℝ) := by
+  unfold HasFinitePhaseWinding
+  rw [finitePhaseIncrementSum_eq_endpoint_difference]
+
+
 end CRPCRD

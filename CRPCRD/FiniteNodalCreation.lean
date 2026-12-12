@@ -209,4 +209,31 @@ theorem quadraticNode_lines_for_positive_parameter
   simpa [IsQuadraticNodalLinePoint] using
     quadraticNode_two_branches t ht
 
+
+/-- Complete three-dimensional classification of the zero set of the
+normal-form field: the longitudinal coordinate is unrestricted, and
+the transverse coordinates are exactly those in the two-dimensional
+classification. -/
+theorem quadraticNodalLinePoint_complete_classification
+    (t x y z : ℝ) (hnode : IsQuadraticNodalLinePoint t x y z) :
+    (t = 0 ∧ x = 0 ∧ y = 0) ∨
+      (0 < t ∧
+        (x = Real.sqrt t ∨ x = -Real.sqrt t) ∧ y = 0) := by
+  change IsQuadraticNode t x y at hnode
+  exact quadraticNode_complete_classification t x y hnode
+
+/-- The transverse separation of the two positive-parameter branches. -/
+theorem quadraticNode_branch_separation (t : ℝ) :
+    Real.sqrt t - (-Real.sqrt t) = 2 * Real.sqrt t := by
+  ring
+
+/-- The product of the two transverse Jacobians is exactly -4t
+after the critical parameter. -/
+theorem quadraticNode_pair_jacobian_product
+    (t : ℝ) (ht : 0 < t) :
+    quadraticNodeJacobian (Real.sqrt t) *
+      quadraticNodeJacobian (-Real.sqrt t) = -4 * t := by
+  dsimp [quadraticNodeJacobian]
+  nlinarith [Real.sq_sqrt (le_of_lt ht)]
+
 end CRPCRD.SpatialClosure
