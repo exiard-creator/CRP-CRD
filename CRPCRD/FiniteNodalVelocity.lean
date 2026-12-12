@@ -33,6 +33,13 @@ private theorem finiteNodalDot3_add_right
   simp [dot3]
   ring
 
+/-- Scalar product subtraction in the second coordinate argument. -/
+private theorem finiteNodalDot3_sub_right
+    (a b c : Vec3) :
+    dot3 a (b - c) = dot3 a b - dot3 a c := by
+  simp [dot3]
+  ring
+
 /-- Normal velocity determined by the two moving-node constraints.
 The denominator is the squared length of the nonzero nodal direction. -/
 def finiteNodalNormalVelocity
@@ -140,6 +147,62 @@ theorem finiteNodalNormalVelocity_orthogonal
     finiteNodalDot3_smul_right,
     finiteNodalDot3_smul_right, hfirst, hsecond]
   simp
+
+
+/-- The normal solution is unique: any velocity satisfying both
+differentiated nodal constraints and having zero component along the
+nodal tangent equals the constructed normal velocity. -/
+theorem finiteNodalNormalVelocity_unique
+    (g h v : Vec3) (dbdt dcdt : ℝ)
+    (hg : g ≠ 0)
+    (hindependent : ¬ ∃ r : ℝ, h = r • g)
+    (hreal : dot3 g v = -dbdt)
+    (himaginary : dot3 h v = -dcdt)
+    (htangent : dot3 (cross3 g h) v = 0) :
+    v = finiteNodalNormalVelocity g h dbdt dcdt := by
+  let T := cross3 g h
+  let v₀ := finiteNodalNormalVelocity g h dbdt dcdt
+  let w := v - v₀
+  have hT : T ≠ 0 :=
+    finiteNodalDirection_ne_zero g h hg hindependent
+  have hnorm : normSq3 T ≠ 0 := by
+    intro hz
+    exact hT ((normSq3_eq_zero_iff T).mp hz)
+  have hwreal : dot3 g w = 0 := by
+    dsimp [w, v₀]
+    rw [finiteNodalDot3_sub_right, hreal,
+      finiteNodalNormalVelocity_satisfies_real_constraint
+        g h dbdt dcdt hg hindependent]
+    ring
+  have hwimaginary : dot3 h w = 0 := by
+    dsimp [w, v₀]
+    rw [finiteNodalDot3_sub_right, himaginary,
+      finiteNodalNormalVelocity_satisfies_imaginary_constraint
+        g h dbdt dcdt hg hindependent]
+    ring
+  have hwtangent : dot3 T w = 0 := by
+    dsimp [w, v₀]
+    rw [finiteNodalDot3_sub_right, htangent]
+    exact finiteNodalNormalVelocity_orthogonal g h dbdt dcdt
+  have hwcross : cross3 T w = 0 := by
+    rw [cross3_cross3_right_triple_product]
+    rw [hwreal, hwimaginary]
+    simp [smul3]
+  have hdep := (cross3_eq_zero_iff_parallel T w).mp hwcross
+  have hc : ∃ r : ℝ, w = r • T := by
+    rcases hdep with hzero | hmultiple
+    · exact False.elim (hT hzero)
+    · exact hmultiple
+  obtain ⟨r, hr⟩ := hc
+  have hscalar : r * normSq3 T = 0 := by
+    rw [hr, finiteNodalDot3_smul_right] at hwtangent
+    simpa [normSq3] using hwtangent
+  have hrzero : r = 0 := (mul_eq_zero.mp hscalar).resolve_right hnorm
+  have hwzero : w = 0 := by
+    rw [hrzero] at hr
+    simpa using hr
+  dsimp [w, v₀] at hwzero
+  exact (sub_eq_zero.mp hwzero).symm
 
 
 end CRPCRD.SpatialClosure
