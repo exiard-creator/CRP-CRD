@@ -231,12 +231,14 @@ theorem finitePhaseIncrementSumFrom_eq_endpoint_difference
     (θ : ℕ → ℝ) (start length : ℕ) :
     finitePhaseIncrementSumFrom θ start length =
       θ (start + length) - θ start := by
-  change finitePhaseIncrementSum
-    (fun i => θ (start + i)) length =
-      θ (start + length) - θ start
-  simpa [finitePhaseIncrementSum, Nat.add_assoc] using
-    finitePhaseIncrementSum_eq_endpoint_difference
-      (fun i => θ (start + i)) length
+  induction length with
+  | zero =>
+      simp [finitePhaseIncrementSumFrom]
+  | succ n ih =>
+      unfold finitePhaseIncrementSumFrom
+      rw [Finset.sum_range_succ, ih]
+      simp only [Nat.add_assoc]
+      ring
 
 /-- Splitting a sampled phase path at an intermediate index
 decomposes its total increment into the two segment increments. -/

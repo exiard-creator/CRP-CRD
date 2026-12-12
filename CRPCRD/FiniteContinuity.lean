@@ -117,7 +117,7 @@ theorem finiteDivergence_sum_eq_cutFlux
   have hdisj : Disjoint S Sᶜ := by
     exact Finset.disjoint_left.mpr (by
       intro a ha
-      simp)
+      simp [ha])
   have hsplit (i : Fin n) :
       (∑ j, J i j) =
         (∑ j ∈ S, J i j) + (∑ j ∈ Sᶜ, J i j) := by
@@ -139,6 +139,7 @@ theorem finiteDivergence_sum_eq_cutFlux
           rw [Finset.sum_add_distrib]
     _ = 0 + (∑ i ∈ S, ∑ j ∈ Sᶜ, J i j) := by
           rw [finiteInternalCurrent_zero J hanti S]
+    _ = ∑ i ∈ S, ∑ j ∈ Sᶜ, J i j := by simp
 
 /-- The density rate in a finite region is the negative of its
 outward boundary flux: a finite control-volume continuity law. -/
@@ -162,6 +163,7 @@ theorem finiteCutFlux_complement
     finiteCutFlux J Sᶜ = -finiteCutFlux J S := by
   classical
   unfold finiteCutFlux
+  simp only [Finset.compl_compl]
   calc
     (∑ i ∈ Sᶜ, ∑ j ∈ S, J i j) =
         ∑ i ∈ Sᶜ, ∑ j ∈ S, -J j i := by

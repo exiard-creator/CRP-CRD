@@ -322,6 +322,11 @@ theorem finiteDoubleOddContrast_add_flow_even
     finiteDoubleOddContrast (fun k s => F k s + G k s) k₀ =
       finiteDoubleOddContrast F k₀ := by
   unfold finiteDoubleOddContrast
+  change
+    ((F k₀ 1 + G k₀ 1) - (F (-k₀) 1 + G (-k₀) 1) -
+      (F k₀ (-1) + G k₀ (-1)) +
+      (F (-k₀) (-1) + G (-k₀) (-1))) / 4 =
+    (F k₀ 1 - F (-k₀) 1 - F k₀ (-1) + F (-k₀) (-1)) / 4
   rw [heven 1, heven (-1)]
   ring
 
@@ -333,6 +338,11 @@ theorem finiteDoubleOddContrast_add_loop_even
     finiteDoubleOddContrast (fun k s => F k s + G k s) k₀ =
       finiteDoubleOddContrast F k₀ := by
   unfold finiteDoubleOddContrast
+  change
+    ((F k₀ 1 + G k₀ 1) - (F (-k₀) 1 + G (-k₀) 1) -
+      (F k₀ (-1) + G k₀ (-1)) +
+      (F (-k₀) (-1) + G (-k₀) (-1))) / 4 =
+    (F k₀ 1 - F (-k₀) 1 - F k₀ (-1) + F (-k₀) (-1)) / 4
   rw [heven k₀, heven (-k₀)]
   ring
 

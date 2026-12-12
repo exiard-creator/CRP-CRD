@@ -100,12 +100,16 @@ theorem finiteHolonomyFeedback_closed_rate
       start vertices =
       -η * discretePathIntegral damping start vertices +
         coupling * discretePathIntegral returned start vertices := by
-  change discretePathIntegral
-    (fun i j => (-η * damping i j + coupling * returned i j) +
-      discreteGaugeDifferential Φ i j) start vertices = _
-  rw [discretePathIntegral_add, discretePathIntegral_add,
-    discretePathIntegral_smul, discretePathIntegral_smul]
-  rw [discretePathIntegral_exact_closed Φ start vertices hclosed]
+  unfold finiteHolonomyFeedbackVelocity
+  rw [discretePathIntegral_add
+      (fun i j => -η * damping i j + coupling * returned i j)
+      (fun i j => discreteGaugeDifferential Φ i j) start vertices]
+  rw [discretePathIntegral_add
+      (fun i j => -η * damping i j)
+      (fun i j => coupling * returned i j) start vertices]
+  rw [discretePathIntegral_smul (-η) damping start vertices,
+    discretePathIntegral_smul coupling returned start vertices,
+    discretePathIntegral_exact_closed Φ start vertices hclosed]
   ring
 
 /-- A connection evolving affinely with the finite feedback velocity. -/
@@ -124,8 +128,18 @@ theorem finiteAffineHolonomy_increment
       discretePathIntegral (finiteAffineConnection A₀ velocity 0)
         start vertices =
       τ * discretePathIntegral velocity start vertices := by
-  simp [finiteAffineConnection, discretePathIntegral_add,
-    discretePathIntegral_smul]
+  change
+    discretePathIntegral
+      (fun i j => A₀ i j + τ * velocity i j) start vertices -
+    discretePathIntegral
+      (fun i j => A₀ i j + 0 * velocity i j) start vertices =
+      τ * discretePathIntegral velocity start vertices
+  rw [discretePathIntegral_add
+      A₀ (fun i j => τ * velocity i j) start vertices,
+    discretePathIntegral_add
+      A₀ (fun i j => 0 * velocity i j) start vertices,
+    discretePathIntegral_smul τ velocity start vertices]
+  simp
   ring
 
 /-- In the affine finite model, the closed-loop phase increment is
@@ -145,7 +159,19 @@ theorem finiteAffineHolonomy_increment_zero_damping
         start vertices -
       discretePathIntegral A₀ start vertices =
         coupling * τ * discretePathIntegral returned start vertices := by
-  rw [finiteAffineHolonomy_increment]
+  have hinc := finiteAffineHolonomy_increment A₀
+    (finiteHolonomyFeedbackVelocity η coupling damping returned Φ)
+    start vertices τ
+  rw [show
+    discretePathIntegral
+        (finiteAffineConnection A₀
+          (finiteHolonomyFeedbackVelocity η coupling damping returned Φ) τ)
+        start vertices -
+      discretePathIntegral A₀ start vertices =
+      τ * discretePathIntegral
+        (finiteHolonomyFeedbackVelocity η coupling damping returned Φ)
+        start vertices by
+        simpa [finiteAffineConnection] using hinc]
   rw [finiteHolonomyFeedback_closed_rate η coupling damping returned Φ
     start vertices hclosed]
   rw [hdamping]

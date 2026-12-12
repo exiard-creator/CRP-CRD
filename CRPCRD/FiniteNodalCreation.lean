@@ -130,9 +130,11 @@ theorem quadraticNode_exists_iff_nonnegative (t : ℝ) :
     nlinarith [sq_nonneg x]
   · intro ht
     rcases eq_or_lt_of_le ht with hzero | hpositive
-    · refine ⟨0, 0, ?_⟩
+    · have ht0 : t = 0 := hzero.symm
+      subst t
+      refine ⟨0, 0, ?_⟩
       simp [IsQuadraticNode, quadraticNodeRealPart,
-        quadraticNodeImagPart, hzero]
+        quadraticNodeImagPart]
     · refine ⟨Real.sqrt t, 0, ?_⟩
       constructor
       · dsimp [quadraticNodeRealPart]
@@ -254,11 +256,12 @@ theorem quadraticNode_branch_jacobian_abs
       |quadraticNodeJacobian (-Real.sqrt t)| = 2 * Real.sqrt t := by
   have hs : 0 < Real.sqrt t := Real.sqrt_pos.2 ht
   constructor
-  · simp only [quadraticNodeJacobian]
-    rw [abs_of_pos (by positivity)]
-  · simp only [quadraticNodeJacobian]
-    rw [abs_of_neg (by positivity)]
-    ring
+  · change |2 * Real.sqrt t| = 2 * Real.sqrt t
+    exact abs_of_pos (mul_pos (by norm_num) hs)
+  · change |2 * (-Real.sqrt t)| = 2 * Real.sqrt t
+    rw [show 2 * (-Real.sqrt t) = -(2 * Real.sqrt t) by ring,
+      abs_neg]
+    exact abs_of_pos (mul_pos (by norm_num) hs)
 
 /-- The signed Jacobian product is the negative square of the
 branch separation. This links local orientation cancellation
@@ -295,10 +298,11 @@ theorem quadraticNode_negative_branch_secant
     {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : s ≠ t) :
     ((-Real.sqrt t) - (-Real.sqrt s)) / (t - s) =
       -(1 / (Real.sqrt t + Real.sqrt s)) := by
-  rw [show ((-Real.sqrt t) - (-Real.sqrt s)) =
-      -(Real.sqrt t - Real.sqrt s) by ring,
-    quadraticNode_positive_branch_secant hs ht hst]
-  ring
+  calc
+    ((-Real.sqrt t) - (-Real.sqrt s)) / (t - s) =
+        -((Real.sqrt t - Real.sqrt s) / (t - s)) := by ring
+    _ = -(1 / (Real.sqrt t + Real.sqrt s)) := by
+      rw [quadraticNode_positive_branch_secant hs ht hst]
 
 /-- The product of the absolute transverse Jacobians on the two
 regular branches equals the squared branch separation. -/

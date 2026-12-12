@@ -175,7 +175,10 @@ theorem diagonalDensityDetector_not_injective
         diagonalDensityScale_pos α β γ
       have hzero :
           diagonalDensityScale α β γ * (γ - α) = 0 := by
-        linarith [hb]
+        rcases hb with hscaleZero | hdiff
+        · exact (hscalePos.ne' hscaleZero).elim
+        · rw [hdiff]
+          ring
       have : γ - α = 0 :=
         (mul_eq_zero.mp hzero).resolve_left hscalePos.ne'
       exact hγα (sub_eq_zero.mp this)
@@ -183,7 +186,10 @@ theorem diagonalDensityDetector_not_injective
         diagonalDensityScale_pos α β γ
       have hzero :
           diagonalDensityScale α β γ * (β - γ) = 0 := by
-        linarith [ha]
+        rcases ha with hscaleZero | hdiff
+        · exact (hscalePos.ne' hscaleZero).elim
+        · rw [hdiff]
+          ring
       have : β - γ = 0 :=
         (mul_eq_zero.mp hzero).resolve_left hscalePos.ne'
       exact hβγ (sub_eq_zero.mp this)
