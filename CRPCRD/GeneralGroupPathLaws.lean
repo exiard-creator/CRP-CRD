@@ -31,19 +31,15 @@ theorem groupPathTransport_reverse
       (discretePathEndpoint start vertices)
       (discretePathReverseVertices start vertices) =
         (groupPathTransport A start vertices)⁻¹ := by
-  have hA' : ∀ x y, A y x = A x y ^ (-1 : ℤ) := by
-    intro x y
-    simpa only [zpow_neg_one] using hA x y
   induction vertices generalizing start with
   | nil =>
       simp [groupPathTransport, discretePathEndpoint,
         discretePathReverseVertices]
   | cons next rest ih =>
       rw [discretePathReverseVertices, groupPathTransport_append]
-      rw [discretePathEndpoint_reverse]
+      rw [discretePathEndpoint_reverse next rest]
       simp only [groupPathTransport]
-      rw [ih, hA start next]
-      simp only [groupPathTransport]
+      rw [ih next, hA start next]
       group
 
 /-- Traversing a finite path and then its reverse gives identity

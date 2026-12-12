@@ -150,6 +150,5 @@ theorem groupQuadrilateralHolonomy_pullback_gauge_conjugate
   rw [groupQuadrilateralHolonomy_pullback,
     groupQuadrilateralHolonomy_gauge_conjugate,
     groupQuadrilateralHolonomy_pullback]
-  rfl
 
 end CRPCRD.Omnidirectional
