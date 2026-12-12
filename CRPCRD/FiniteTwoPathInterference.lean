@@ -420,7 +420,11 @@ theorem darkFringe_separates_from_zero
   constructor
   · simp [darkFringeState, twoPathReadout]
   · have hread := darkFringeState_shifted_readout_ne_zero hA u hu
-    simpa [twoPathPhaseShift_zero, twoPathReadout] using hread
+    have hzero : twoPathReadout (twoPathPhaseShift u (0, 0)) = 0 := by
+      rw [twoPathPhaseShift_zero]
+      simp [twoPathReadout]
+    rw [hzero]
+    exact hread
 
 
 end

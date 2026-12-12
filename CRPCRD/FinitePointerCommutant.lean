@@ -64,9 +64,11 @@ theorem finitePointerProjector_commutes_of_invariant
     simp
   calc
     P.map (H v) =
-        P.map (H (P.map v + (v - P.map v))) := by rw [hdecomp]
+        P.map (H (P.map v + (v - P.map v))) := by
+          congr 1
+          exact hdecomp
     _ = P.map (H (P.map v)) + P.map (H (v - P.map v)) := by
-          simp [map_add]
+          simp only [map_add]
     _ = H (P.map v) + 0 := by
           rw [hrange (P.map v) hidem, hkernel (v - P.map v) hker]
     _ = H (P.map v) := by simp

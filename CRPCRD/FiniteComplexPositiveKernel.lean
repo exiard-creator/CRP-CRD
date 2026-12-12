@@ -140,19 +140,12 @@ theorem finiteWeightedSampleKernel_diagonal_re {N : ℕ}
     apply Complex.ext
     · rfl
     · exact hdiag.2
-  rw [finiteWeightedSampleKernel, hK]
-  rw [← Complex.ofReal_mul, ← Complex.ofReal_mul]
-  simp only [Complex.ofReal_re]
   have hsqrt :
       Real.sqrt (w.value i) * Real.sqrt (w.value i) =
         w.value i := by
     simpa [pow_two] using Real.sq_sqrt (w.nonneg i)
-  calc
-    (Real.sqrt (w.value i) * (K.kernel i i).re) *
-        Real.sqrt (w.value i) =
-      (Real.sqrt (w.value i) * Real.sqrt (w.value i)) *
-        (K.kernel i i).re := by ring
-    _ = w.value i * (K.kernel i i).re := by rw [hsqrt]
+  simp [finiteWeightedSampleKernel, hK, Complex.ofReal_mul,
+    Complex.ofReal_re, hsqrt, mul_comm, mul_left_comm, mul_assoc]
 
 /-- The trace of the actual weighted sampled matrix equals the
 weighted diagonal trace defined from the original kernel. -/
@@ -213,6 +206,7 @@ theorem finiteWeightedSampleKernel_hermitian {N : ℕ}
   simp only [finiteWeightedSampleKernel, star_mul]
   rw [K.hermitian i j]
   simp [Complex.conj_ofReal, mul_comm, mul_left_comm, mul_assoc]
+  <;> ring_nf
 
 /--
 The sampled quadratic form is the original kernel quadratic form
@@ -232,6 +226,7 @@ theorem finiteWeightedSampleKernel_quadratic_eq {N : ℕ}
   intro j hj
   simp only [star_mul]
   simp [Complex.conj_ofReal, mul_comm, mul_left_comm, mul_assoc]
+  <;> ring_nf
 
 /-- Nonnegative sampling preserves positivity of a finite complex kernel. -/
 theorem finiteWeightedSampleKernel_positive {N : ℕ}
