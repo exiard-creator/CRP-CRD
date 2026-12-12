@@ -547,3 +547,8 @@ this supplies the existence side of the finite-dimensional
 least-squares reconstruction. The visibility/ray construction of
 the information operator remains outside this module. Lean build
 verification is pending.
+
+The formalization now also identifies that unique normal-equation
+solution as the unique global minimizer of the quadratic objective;
+thus the algebraic least-squares existence, characterization, and
+uniqueness steps are connected in one theorem.
