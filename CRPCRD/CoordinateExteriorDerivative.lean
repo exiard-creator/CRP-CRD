@@ -108,7 +108,7 @@ theorem coordinateExteriorDerivative_pullback_linear
         (pullbackOneForm (fun y : E => q y) A) x u v =
       coordinateExteriorDerivative A (q x) (q u) (q v) := by
   let C : (F →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) :=
-    ContinuousLinearMap.precompL ℝ E F ℝ q
+    ContinuousLinearMap.precompL ℝ q
   have hC : DifferentiableAt ℝ C (A (q x)) := C.differentiableAt
   have hCA : DifferentiableAt ℝ (fun z : F => C (A z)) (q x) :=
     hC.comp hA
@@ -144,7 +144,7 @@ theorem coordinateExteriorDerivative_pullback_affine
     coordinateExteriorDerivative (pullbackOneForm q A) x u v =
       coordinateExteriorDerivative A (q x) (L u) (L v) := by
   let C : (F →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) :=
-    ContinuousLinearMap.precompL ℝ E F ℝ L
+    ContinuousLinearMap.precompL ℝ L
   have hqEq : q = fun y => L y + b := funext hq
   have hqdiff : DifferentiableAt ℝ q x := by
     rw [hqEq]
@@ -188,7 +188,7 @@ theorem coordinateExteriorDerivative_exact_zero
     coordinateExteriorDerivative (exactRealOneForm χ) x u v = 0 := by
   have hs : IsSymmSndFDerivAt ℝ χ x :=
     hχ.isSymmSndFDerivAt (by simp [minSmoothness])
-  simp [coordinateExteriorDerivative, exactRealOneForm, hs u v]
+  simp [coordinateExteriorDerivative, exactRealOneForm, hs u v, hs v u]
 
 /-- The pullback of an exact one-form is closed for any
 differentiable map whose composed potential is C² at the point.
@@ -221,9 +221,9 @@ theorem coordinateExteriorDerivative_add_exact_eq
       coordinateExteriorDerivative A x u v := by
   have hs : IsSymmSndFDerivAt ℝ χ x :=
     hχ.isSymmSndFDerivAt (by simp [minSmoothness])
-  simp only [coordinateExteriorDerivative, fderiv_add hA hExact,
-    ContinuousLinearMap.add_apply, exactRealOneForm]
-  rw [hs u v]
+  rw [coordinateExteriorDerivative, fderiv_add hA hExact]
+  simp only [ContinuousLinearMap.add_apply, exactRealOneForm]
+  rw [hs u v, hs v u]
   ring
 
 /-- A constant one-form has zero exterior derivative. -/

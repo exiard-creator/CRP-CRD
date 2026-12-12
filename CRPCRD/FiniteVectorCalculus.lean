@@ -76,7 +76,7 @@ theorem finiteCurl_smul
     (D : CommutingLinearDifferences V) (r : ℝ)
     (F : V × V × V) :
     finiteCurl D (r • F) = r • finiteCurl D F := by
-  ext <;> simp [finiteCurl, map_smul] <;> abel
+  ext <;> simp [finiteCurl, map_smul] <;> ring
 
 /-- The discrete divergence is additive. -/
 theorem finiteDivergence_add

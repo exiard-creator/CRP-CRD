@@ -140,13 +140,7 @@ theorem pullbackDifferentialForm_id
     {k : ℕ} (ω : RealDifferentialForm E k) (x : E) :
     pullbackDifferentialForm (fun y : E => y) ω x = ω x := by
   ext v
-  classical
-  let i : Fin k := ⟨0, hk⟩
-  have hω : (ω c) (fun _ : Fin k => (0 : F)) = 0 := by
-    have h := (ω c).map_update_smul'
-      (fun _ : Fin k => (0 : F)) i (0 : ℝ) (0 : F)
-    simpa using h
-  simp [pullbackDifferentialForm, hω]
+  simp [pullbackDifferentialForm]
 
 
 /-- Under global differentiability assumptions, pullback functoriality
@@ -259,6 +253,7 @@ theorem pullbackTwoForm_comp
   simp only [pullbackTwoForm,
     ContinuousAlternatingMap.compContinuousLinearMap_apply]
   rw [fderiv_comp x hq hr]
+  simp [ContinuousLinearMap.comp_apply, Function.comp_def]
 
 /-- Pullback of a two-form is additive in the form. -/
 theorem pullbackTwoForm_add
@@ -391,7 +386,8 @@ theorem pullbackDifferentialForm_const
     have h := (ω c).map_update_smul'
       (fun _ : Fin k => (0 : F)) i (0 : ℝ) (0 : F)
     simpa using h
-  simp [pullbackDifferentialForm, hq, fderiv_const, hω]
+  change (ω c) (fun _ : Fin k => (0 : F)) = 0
+  exact hω
 
 /-- The identity pullback law for arbitrary-degree forms as an
 equality of complete fields. -/
@@ -412,7 +408,7 @@ theorem pullbackDifferentialForm_const_fun
     {k : ℕ} (ω : RealDifferentialForm F k) :
     pullbackDifferentialForm q ω = fun _ => 0 := by
   funext x
-  exact pullbackDifferentialForm_const q c hq ω x
+  exact pullbackDifferentialForm_const q c hq (by omega) ω x
 
 
 /-- The degree-two pullback identity law, stated pointwise. -/
@@ -430,7 +426,7 @@ theorem pullbackTwoForm_const
     (q : E → F) (c : F) (hq : ∀ y, q y = c)
     (Ω : RealTwoForm F) (x : E) :
     pullbackTwoForm q Ω x = 0 := by
-  exact pullbackDifferentialForm_const q c hq Ω x
+  exact pullbackDifferentialForm_const q c hq (by norm_num) Ω x
 
 /-- Constant-map pullback for two-forms as an equality of fields. -/
 theorem pullbackTwoForm_const_fun

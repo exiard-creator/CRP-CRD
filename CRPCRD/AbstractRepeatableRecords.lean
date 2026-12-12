@@ -64,7 +64,8 @@ theorem abstractOverlap_eq_zero_of_abs_right_lt_one
   · exact hs
   · have hone : a = 1 := by linarith [haone]
     have habs : Complex.abs a = 1 := by simp [hone]
-    linarith
+    have : (1 : ℝ) < 1 := by simpa [habs] using ha
+    exact (lt_irrefl 1) this
 
 /--
 If two unchanged system states write records whose overlap magnitude
