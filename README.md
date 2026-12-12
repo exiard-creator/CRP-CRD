@@ -829,3 +829,8 @@ The discrete connection module now records orientation reversal and cyclic invar
 ## Reference potentials and non-Abelian triangle orientation
 
 The arbitrary-index transition module now makes the reference-potential representation explicit: every transition is the ordered ratio of two values of a reference-index potential. Conversely, transitions constructed from any group-valued potential satisfy the cocycle composition law. The reference potential is independent of the chosen reference index up to a common right factor, and any two potentials representing the same transition system differ by such a factor. The triangle-holonomy module also records how cyclic changes of base vertex act by edge-transport conjugation and how reversing triangle orientation inverts holonomy when reverse edges carry inverse transports. These are algebraic finite-index/group identities, not continuous bundle or differential-form results. Lean build verification remains pending.
+
+
+## Cancellation of finite path backtracks
+
+The group-valued path module now proves that inserting an immediately reversed edge pair at the endpoint of a finite path leaves its ordered transport unchanged. The corresponding transported relational comparison is also unchanged. The result is conditional on reverse-oriented edges carrying inverse group elements; it is a finite path-reduction identity, not a statement about arbitrary continuous path homotopies. Lean build verification remains pending.

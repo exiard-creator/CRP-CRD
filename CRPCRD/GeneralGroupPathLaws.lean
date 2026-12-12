@@ -100,3 +100,31 @@ theorem groupTransportedRelationalComparison_reverse
   group
 
 end CRPCRD.Omnidirectional
+
+
+/-- Inserting an immediately reversed edge pair at the endpoint of
+any finite path leaves its ordered transport unchanged. -/
+theorem groupPathTransport_cancel_endpoint_spur
+    (A : GroupEdgeTransport V G)
+    (hA : ∀ x y, A y x = (A x y)⁻¹)
+    (start : V) (vertices : List V) (next : V) :
+    groupPathTransport A start
+      (vertices ++ [next, discretePathEndpoint start vertices]) =
+        groupPathTransport A start vertices := by
+  rw [groupPathTransport_append]
+  simp only [groupPathTransport]
+  rw [hA (discretePathEndpoint start vertices) next]
+  group
+
+/-- The transported relational comparison is unchanged when an
+immediate endpoint backtrack is inserted into the path. -/
+theorem groupTransportedRelationalComparison_cancel_endpoint_spur
+    (A : GroupEdgeTransport V G)
+    (hA : ∀ x y, A y x = (A x y)⁻¹)
+    (ψ : V → G) (start : V) (vertices : List V) (next : V) :
+    groupTransportedRelationalComparison A ψ start
+      (vertices ++ [next, discretePathEndpoint start vertices]) =
+        groupTransportedRelationalComparison A ψ start vertices := by
+  unfold groupTransportedRelationalComparison
+  rw [discretePathEndpoint_append, groupPathTransport_cancel_endpoint_spur]
+  simp [discretePathEndpoint]
