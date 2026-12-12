@@ -436,6 +436,37 @@ theorem finiteConnectionTrajectory_constant_readout
               ring
 
 
+/-- Exact absolute error relative to equilibrium for a constant
+readout: the deviation is scaled by |r|^n. -/
+theorem finiteConnectionTrajectory_constant_readout_error
+    (r λ a₀ J : ℝ) (hr : r ≠ 1) :
+    ∀ n,
+      |finiteConnectionTrajectory r λ a₀ (fun _ => J) n -
+        finiteConnectionEquilibrium r λ J| =
+      |r| ^ n * |a₀ - finiteConnectionEquilibrium r λ J| := by
+  intro n
+  rw [finiteConnectionTrajectory_constant_readout r λ a₀ J hr n]
+  have hdiff :
+      finiteConnectionEquilibrium r λ J +
+          r ^ n * (a₀ - finiteConnectionEquilibrium r λ J) -
+          finiteConnectionEquilibrium r λ J =
+        r ^ n * (a₀ - finiteConnectionEquilibrium r λ J) := by
+    ring
+  rw [hdiff, abs_mul, abs_pow]
+
+/-- For a nonnegative damping factor, the absolute equilibrium
+error is exactly r^n times its initial value. -/
+theorem finiteConnectionTrajectory_constant_readout_error_nonneg
+    (r λ a₀ J : ℝ) (hr : r ≠ 1) (hr0 : 0 ≤ r) :
+    ∀ n,
+      |finiteConnectionTrajectory r λ a₀ (fun _ => J) n -
+        finiteConnectionEquilibrium r λ J| =
+      r ^ n * |a₀ - finiteConnectionEquilibrium r λ J| := by
+  intro n
+  rw [finiteConnectionTrajectory_constant_readout_error r λ a₀ J hr n,
+    abs_of_nonneg hr0]
+
+
 /-- A concrete uniform stability estimate for feedback driven by a
 diagonal two-level observable. Its readout bound follows from the
 density-state trace and positivity conditions, rather than an
