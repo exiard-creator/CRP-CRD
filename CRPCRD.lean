@@ -82,6 +82,7 @@ import CRPCRD.FiniteGeneralDimensionalStabilizer
 import CRPCRD.FiniteGeneralDimensionalBivectorNoReturn
 import CRPCRD.FiniteHodgeDegree
 import CRPCRD.FiniteAngularHodgeDegree
+import CRPCRD.FiniteObservationFiberClosure
 import CRPCRD.FiniteTwoDimensionalReturn
 import CRPCRD.FiniteWeightedKernelZeros
 import CRPCRD.AbstractBranchWeightEquation
