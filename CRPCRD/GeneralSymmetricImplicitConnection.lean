@@ -141,4 +141,33 @@ theorem symmetricImplicitConnection_resolvent_unique
     nlinarith [sq_nonneg ‖y₁ - y₂‖]
   exact sub_eq_zero.mp (norm_eq_zero.mp hnorm)
 
+
+/-- The implicit resolvent relation is nonexpansive: if
+dx = dy + τ K dy and K is positive semidefinite, then
+‖dy‖ ≤ ‖dx‖. This is the norm estimate for differences of two
+resolvent solutions, and hence gives Lipschitz constant one with
+respect to the right-hand side whenever solutions exist. -/
+theorem symmetricImplicitConnection_resolvent_nonexpansive
+    (K : E →ₗ[ℝ] E)
+    (hpos : ∀ z, 0 ≤ @inner ℝ E _ (K z) z)
+    (τ : ℝ) (hτ : 0 ≤ τ)
+    (dx dy : E)
+    (hrel : dx = dy + τ • K dy) :
+    ‖dy‖ ≤ ‖dx‖ := by
+  have hmono :=
+    symmetricImplicitConnection_resolvent_monotone
+      K hpos τ hτ dx dy hrel
+  have hprod : ‖dy‖ * ‖dy‖ ≤ ‖dx‖ * ‖dy‖ := by
+    calc
+      ‖dy‖ * ‖dy‖ = @inner ℝ E _ dy dy := by
+        rw [real_inner_self_eq_norm_sq]
+        ring
+      _ ≤ @inner ℝ E _ dx dy := hmono
+      _ ≤ ‖dx‖ * ‖dy‖ := real_inner_le_norm dx dy
+  by_cases hdy : dy = 0
+  · simp [hdy]
+  · have hdypos : 0 < ‖dy‖ := norm_pos_iff.mpr hdy
+    exact le_of_mul_le_mul_right hprod hdypos
+
+
 end CRPCRD.Omnidirectional
