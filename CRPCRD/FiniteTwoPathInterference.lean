@@ -121,6 +121,57 @@ theorem darkFringeState_shifted_intensity_angle
     unitPhase_contrast_angle]
   ring
 
+
+/-- The angle phase is the identity exactly when its half-angle
+sine vanishes. This is the phase-period degeneracy in equation (163). -/
+theorem twoPathAnglePhase_eq_one_iff_sin_half_eq_zero
+    (δ : ℝ) :
+    twoPathAnglePhase δ = 1 ↔ Real.sin (δ / 2) = 0 := by
+  have hnorm :
+      Complex.normSq (1 - twoPathAnglePhase δ) =
+        4 * (Real.sin (δ / 2)) ^ 2 := by
+    rw [unitPhase_contrast_normSq (twoPathAnglePhase δ)
+      (twoPathAnglePhase_normSq δ),
+      unitPhase_contrast_angle]
+  constructor
+  · intro hphase
+    have hzero :
+        Complex.normSq (1 - twoPathAnglePhase δ) = 0 := by
+      simp [hphase]
+    rw [hnorm] at hzero
+    have hsquare : (Real.sin (δ / 2)) ^ 2 = 0 := by
+      nlinarith
+    exact (sq_eq_zero_iff).mp hsquare
+  · intro hsin
+    have hzero :
+        Complex.normSq (1 - twoPathAnglePhase δ) = 0 := by
+      rw [hnorm, hsin]
+      norm_num
+    have hsub : 1 - twoPathAnglePhase δ = 0 :=
+      Complex.normSq_eq_zero.mp hzero
+    exact (sub_eq_zero.mp hsub).symm
+
+/-- For positive A, angular phase control recovers a nonzero
+readout exactly when sin(δ/2) is nonzero. -/
+theorem darkFringeState_shifted_readout_angle_ne_zero_iff
+    {A δ : ℝ} (hA : 0 < A) :
+    twoPathReadout
+      (twoPathPhaseShift (twoPathAnglePhase δ)
+        (darkFringeState A)) ≠ 0 ↔
+      Real.sin (δ / 2) ≠ 0 := by
+  constructor
+  · intro hreadout hsin
+    have hphase := twoPathAnglePhase_eq_one_iff_sin_half_eq_zero δ
+    have hu : twoPathAnglePhase δ = 1 := hphase.mpr hsin
+    rw [darkFringeState_shifted_readout] at hreadout
+    simp [hu] at hreadout
+  · intro hsin
+    have hpos :=
+      darkFringeState_shifted_intensity_angle_pos hA hsin
+    exact fun hzero =>
+      (Complex.normSq_eq_zero.mpr hzero) hpos
+
+
 /-- A nonzero half-angle sine gives strictly positive recovered
 intensity in the angular parametrization. -/
 theorem darkFringeState_shifted_intensity_angle_pos
