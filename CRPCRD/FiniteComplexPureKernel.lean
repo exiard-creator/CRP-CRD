@@ -180,8 +180,11 @@ theorem finiteComplexPureKernelOperator_eq_zero_iff_pairing_eq_zero
     have hcoord := congrFun hzero i
     rw [finiteComplexPureKernelOperator_factorization] at hcoord
     simp only [Pi.smul_apply, smul_eq_mul] at hcoord
-    exact (mul_eq_zero.mp hcoord).resolve_left (by
-      exact Complex.conj_ne_zero.mpr hi)
+    apply (mul_eq_zero.mp hcoord).resolve_left
+    intro hconj
+    apply hi
+    have hback := congrArg Complex.conj hconj
+    simpa using hback
   · intro hpair
     rw [finiteComplexPureKernelOperator_factorization, hpair]
     simp
