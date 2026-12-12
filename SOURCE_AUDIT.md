@@ -796,10 +796,11 @@ current formalization:
 - Proposition 11.2: FinitePullbackConnection.lean formalizes the
   discrete cochain identities for pullback of connection, gauge
   covariance, triangle curvature, path-integral pullback, closed-loop
-  additive holonomy invariance, and functoriality. Smooth
-  principal-bundle connections, differential-form curvature, and
-  equality of continuum angular/spatial loop holonomies remain
-  unformalized.
+  additive holonomy invariance, path concatenation, and functoriality.
+  The concatenation theorem gives the additive composition law for
+  based closed-loop integrals. Smooth principal-bundle connections,
+  differential-form curvature, and equality of continuum
+  angular/spatial loop holonomies remain unformalized.
 - Section 14: the listed stereoscopic, coherence-network, holonomy,
   feedback, two-turn, and factorial-phase tests are operational
   protocols rather than formalized mathematical theorems.
