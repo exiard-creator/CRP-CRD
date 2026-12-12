@@ -23,7 +23,7 @@ abbrev FiniteApparatusState2 := ℂ × ℂ
 /-- Complex inner product of two finite apparatus states. -/
 def finiteApparatusInner
     (e f : FiniteApparatusState2) : ℂ :=
-  Complex.conj e.1 * f.1 + Complex.conj e.2 * f.2
+  star e.1 * f.1 + star e.2 * f.2
 
 /-- Overlap of the two apparatus records, with the orientation
 appearing in the reduced off-diagonal system element. -/
@@ -33,7 +33,7 @@ def finiteApparatusOverlap
 
 /-- Initial coherence between two system branches. -/
 def finiteBranchCoherence (c0 c1 : ℂ) : ℂ :=
-  c0 * Complex.conj c1
+  c0 * star c1
 
 /-- Reduced off-diagonal system coherence after correlating each
 branch with its apparatus record. -/

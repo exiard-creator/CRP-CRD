@@ -26,8 +26,8 @@ theorem finiteComplexPureKernel_pairwise_eq_iff_commonPhase
   constructor
   · intro hkernel
     have hdiag :
-        Complex.conj (ψ k) * ψ k =
-          Complex.conj (φ k) * φ k := by
+        star (ψ k) * ψ k =
+          star (φ k) * φ k := by
       simpa [finiteComplexPureKernel] using hkernel k k
     have hnormC :
         (Complex.normSq (ψ k) : ℂ) =
@@ -48,38 +48,38 @@ theorem finiteComplexPureKernel_pairwise_eq_iff_commonPhase
     have hφk : φ k = θ * ψ k := by
       dsimp [θ]
       field_simp [hψ]
-    have hθunit : θ * Complex.conj θ = 1 := by
+    have hθunit : θ * star θ = 1 := by
       rw [Complex.mul_conj, hθ]
       norm_num
-    have hconjψ : Complex.conj (ψ k) ≠ 0 := by
+    have hconjψ : star (ψ k) ≠ 0 := by
       intro hzero
-      have hback := congrArg Complex.conj hzero
+      have hback := congrArg star hzero
       apply hψ
       simpa using hback
     refine ⟨θ, hθ, ?_⟩
     intro j
     have hpair :
-        Complex.conj (ψ k) * ψ j =
-          Complex.conj (φ k) * φ j := by
+        star (ψ k) * ψ j =
+          star (φ k) * φ j := by
       simpa [finiteComplexPureKernel] using hkernel k j
     have hcancel :
-        Complex.conj (ψ k) * ψ j =
-          Complex.conj (ψ k) * (Complex.conj θ * φ j) := by
+        star (ψ k) * ψ j =
+          star (ψ k) * (star θ * φ j) := by
       calc
-        Complex.conj (ψ k) * ψ j =
-            Complex.conj (φ k) * φ j := hpair
-        _ = Complex.conj (θ * ψ k) * φ j := by rw [hφk]
-        _ = Complex.conj (ψ k) *
-            (Complex.conj θ * φ j) := by
-              simp only [Complex.conj_mul]
+        star (ψ k) * ψ j =
+            star (φ k) * φ j := hpair
+        _ = star (θ * ψ k) * φ j := by rw [hφk]
+        _ = star (ψ k) *
+            (star θ * φ j) := by
+              simp only [star_mul]
               ring
     have hrelative :
-        ψ j = Complex.conj θ * φ j :=
+        ψ j = star θ * φ j :=
       (mul_left_cancel₀ hconjψ) hcancel
     calc
       φ j = 1 * φ j := by simp
-      _ = (θ * Complex.conj θ) * φ j := by rw [hθunit]; ring
-      _ = θ * (Complex.conj θ * φ j) := by ring
+      _ = (θ * star θ) * φ j := by rw [hθunit]; ring
+      _ = θ * (star θ * φ j) := by ring
       _ = θ * ψ j := by rw [← hrelative]
   · rintro ⟨θ, hθ, hφ⟩ i j
     rw [hφ i, hφ j]

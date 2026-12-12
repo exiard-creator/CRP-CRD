@@ -303,7 +303,7 @@ def complexPrintedPureKernel (ψ : Fin n → ℂ) (i j : Fin n) : ℂ :=
 
 /-- The conjugate-factor complex kernel. -/
 def complexConjugatePureKernel (ψ : Fin n → ℂ) (i j : Fin n) : ℂ :=
-  ψ i * Complex.conj (ψ j)
+  ψ i * star (ψ j)
 
 /--
 Under a common complex phase c, the printed unconjugated kernel
@@ -322,14 +322,14 @@ satisfying c * conj(c) = 1.
 -/
 theorem complexConjugatePureKernel_phase_invariant
     (ψ : Fin n → ℂ) (c : ℂ)
-    (hc : c * Complex.conj c = 1) (i j : Fin n) :
+    (hc : c * star c = 1) (i j : Fin n) :
     complexConjugatePureKernel (fun k => c * ψ k) i j =
       complexConjugatePureKernel ψ i j := by
   simp [complexConjugatePureKernel, star_mul]
   calc
-    c * ψ i * (Complex.conj (ψ j) * Complex.conj c) =
-        (c * Complex.conj c) * (ψ i * Complex.conj (ψ j)) := by ring
-    _ = ψ i * Complex.conj (ψ j) := by rw [hc]; ring
+    c * ψ i * (star (ψ j) * star c) =
+        (c * star c) * (ψ i * star (ψ j)) := by ring
+    _ = ψ i * star (ψ j) := by rw [hc]; ring
 
 /--
 For the phase i, the printed unconjugated kernel changes sign.
@@ -348,7 +348,7 @@ def complexPrintedQuadratic (ψ f : Fin n → ℂ) : ℂ :=
 
 /-- The absolute-square form using the conjugate-factor pairing. -/
 def complexConjugateQuadratic (ψ f : Fin n → ℂ) : ℝ :=
-  (Complex.abs (∑ i, Complex.conj (ψ i) * f i)) ^ 2
+  (Complex.abs (∑ i, star (ψ i) * f i)) ^ 2
 
 /-- The conjugate-factor finite complex quadratic form is nonnegative. -/
 theorem complexConjugateQuadratic_nonneg

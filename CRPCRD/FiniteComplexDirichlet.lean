@@ -19,14 +19,14 @@ namespace CRPCRD.Omnidirectional
 /-- Rank-one complex relation kernel of a finite amplitude field. -/
 def finiteComplexRelationalKernel {n : ℕ}
     (ψ : Fin n → ℂ) (i j : Fin n) : ℂ :=
-  ψ i * Complex.conj (ψ j)
+  ψ i * star (ψ j)
 
 /-- The rank-one relational kernel is Hermitian. -/
 theorem finiteComplexRelationalKernel_hermitian {n : ℕ}
     (ψ : Fin n → ℂ) (i j : Fin n) :
     finiteComplexRelationalKernel ψ j i =
-      Complex.conj (finiteComplexRelationalKernel ψ i j) := by
-  simp [finiteComplexRelationalKernel, Complex.conj_mul]
+      star (finiteComplexRelationalKernel ψ i j) := by
+  simp [finiteComplexRelationalKernel, star_mul]
   ring
 
 /-- The diagonal of the rank-one relational kernel is the
@@ -44,7 +44,7 @@ theorem finiteComplexRelationalKernel_eq_gram {n : ℕ}
     (ψ : Fin n → ℂ) :
     finiteComplexRelationalKernel ψ =
       finiteComplexGramKernel
-        (fun i (_ : Fin 1) => Complex.conj (ψ i)) := by
+        (fun i (_ : Fin 1) => star (ψ i)) := by
   funext i j
   simp [finiteComplexRelationalKernel, finiteComplexGramKernel]
 
@@ -56,7 +56,7 @@ theorem finiteComplexRelationalKernel_positive {n : ℕ}
       (finiteComplexKernelQuadratic (finiteComplexRelationalKernel ψ) c).im = 0 := by
   rw [finiteComplexRelationalKernel_eq_gram]
   exact finiteComplexGramKernel_positive
-    (fun i (_ : Fin 1) => Complex.conj (ψ i)) c
+    (fun i (_ : Fin 1) => star (ψ i)) c
 
 /-- Package the rank-one relational kernel as a finite Hermitian
 positive kernel. -/
@@ -94,7 +94,7 @@ theorem finiteComplexRelationalDirichlet_eq_kernelEnergy {n : ℕ}
   apply Finset.sum_congr rfl
   intro j hj
   simp [finiteComplexRelationalKernel, Complex.normSq_sub,
-    Complex.conj_mul]
+    star_mul]
   ring
 
 /-- Nonnegative edge weights and coupling give nonnegative

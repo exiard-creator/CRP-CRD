@@ -87,10 +87,10 @@ def pauliDirectionSecond (b : Vec3) (ψ : TwoQubitState) :
 
 /-- The standard complex inner product in the computational basis. -/
 def twoQubitInner (ψ φ : TwoQubitState) : ℂ :=
-  Complex.conj (ψ 0) * φ 0 +
-    Complex.conj (ψ 1) * φ 1 +
-    Complex.conj (ψ 2) * φ 2 +
-    Complex.conj (ψ 3) * φ 3
+  star (ψ 0) * φ 0 +
+    star (ψ 1) * φ 1 +
+    star (ψ 2) * φ 2 +
+    star (ψ 3) * φ 3
 
 /-- The unnormalized computational singlet has squared norm 2. -/
 theorem computationalSinglet_inner_self :
