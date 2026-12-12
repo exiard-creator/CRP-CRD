@@ -919,3 +919,7 @@ The module additionally proves local abelian gauge invariance: adding the exact 
 
 
 The finite admissibility counterexamples also separate local entrywise conditions from global constraints: the two-point kernel has strictly positive entries and positive diagonal but is not positive semidefinite, while the three-index permutation transition data are symmetric under pair reversal but violate triple cocycle composition.
+
+### Linear operations on abelian connection potentials
+
+CRPCRD/CoordinateAbelianCurvature.lean additionally proves that negating a differentiable connection potential negates its local curvature, and that subtracting two differentiable potentials subtracts their curvatures. Together with the existing addition law, this records the real-linear behavior of the local abelian curvature in its connection-potential argument. These remain pointwise Fréchet-calculus identities; they do not supply curvature pullback naturality, integration, or holonomy.

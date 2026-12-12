@@ -123,4 +123,32 @@ theorem coordinateAbelianCurvature_const
     coordinateAbelianCurvature (fun _ : E => A₀) x u v = 0 := by
   exact coordinateExteriorDerivative_const A₀ x u v
 
+
+/-- Negating an abelian connection potential negates its local
+curvature. Differentiability is stated explicitly because the
+Fréchet derivative is taken pointwise. -/
+theorem coordinateAbelianCurvature_neg
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (A : CoordinateAbelianConnection E) (x u v : E)
+    (hA : DifferentiableAt ℝ A x) :
+    coordinateAbelianCurvature (fun y => -A y) x u v =
+      -coordinateAbelianCurvature A x u v := by
+  simp [coordinateAbelianCurvature, coordinateExteriorDerivative]
+
+/-- Subtraction of connection potentials induces subtraction of
+their local abelian curvatures. This follows from additivity and
+the negation law. -/
+theorem coordinateAbelianCurvature_sub
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (A B : CoordinateAbelianConnection E) (x u v : E)
+    (hA : DifferentiableAt ℝ A x)
+    (hB : DifferentiableAt ℝ B x) :
+    coordinateAbelianCurvature (fun y => A y - B y) x u v =
+      coordinateAbelianCurvature A x u v -
+        coordinateAbelianCurvature B x u v := by
+  have hNeg : DifferentiableAt ℝ (fun y => -B y) x := hB.neg
+  have hAdd := coordinateAbelianCurvature_add
+    A (fun y => -B y) x u v hA hNeg
+  simpa [sub_eq_add_neg] using hAdd
+
 end CRPCRD.Omnidirectional

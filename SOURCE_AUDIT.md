@@ -2344,3 +2344,8 @@ well-posed. The absence of undeclared external converters is
 reflected by the explicit list of maps, but is not a physical
 completeness theorem. The module has not been build-verified with
 the pinned Lean 4.19.0 / Mathlib toolchain.
+
+
+## Linear operations on local abelian curvature
+
+CRPCRD/CoordinateAbelianCurvature.lean now includes the negation and subtraction laws for the connection-potential argument. Under pointwise differentiability, negating a potential negates its antisymmetrized Fréchet derivative, and the curvature of a difference is the difference of the curvatures. The proof of subtraction reuses the previously established addition law and differentiability of the negated potential. This closes the elementary real-linear operations for the potential argument alongside additivity; it does not prove the missing smooth pullback naturality, Stokes, or holonomy statements. The pinned Lean 4.19.0 build remains unverified.
