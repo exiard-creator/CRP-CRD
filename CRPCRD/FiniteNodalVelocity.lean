@@ -182,9 +182,11 @@ theorem finiteNodalNormalVelocity_unique
     ring
   have hwtangent : dot3 T w = 0 := by
     dsimp [w, v₀]
-    rw [finiteNodalDot3_sub_right, htangent]
-    exact finiteNodalNormalVelocity_orthogonal g h dbdt dcdt
+    rw [finiteNodalDot3_sub_right, htangent,
+      finiteNodalNormalVelocity_orthogonal]
+    ring
   have hwcross : cross3 T w = 0 := by
+    change cross3 (cross3 g h) w = 0
     rw [cross3_cross3_right_triple_product]
     rw [hwreal, hwimaginary]
     simp [smul3]
@@ -202,7 +204,7 @@ theorem finiteNodalNormalVelocity_unique
     rw [hrzero] at hr
     simpa using hr
   dsimp [w, v₀] at hwzero
-  exact (sub_eq_zero.mp hwzero).symm
+  exact sub_eq_zero.mp hwzero
 
 
 end CRPCRD.SpatialClosure
