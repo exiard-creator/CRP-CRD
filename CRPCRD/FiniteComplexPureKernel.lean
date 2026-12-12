@@ -37,8 +37,16 @@ theorem finiteComplexPureKernelOperator_factorization {N : ℕ}
   funext i
   simp only [finiteComplexPureKernelOperator, Pi.smul_apply, smul_eq_mul,
     finiteComplexPureKernel]
-  rw [← Finset.mul_sum]
-  
+  calc
+    (∑ j, (Complex.conj (ψ i) * ψ j) * f j) =
+        ∑ j, Complex.conj (ψ i) * (ψ j * f j) := by
+          apply Finset.sum_congr rfl
+          intro j hj
+          ring
+    _ = Complex.conj (ψ i) * (∑ j, ψ j * f j) := by
+          rw [Finset.mul_sum]
+    _ = (∑ j, ψ j * f j) * Complex.conj (ψ i) := by
+          ring
 /-- The operator's output always belongs to the span of its defining
 conjugate feature vector. -/
 theorem finiteComplexPureKernelOperator_mem_span {N : ℕ}
