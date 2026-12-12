@@ -202,4 +202,45 @@ theorem finiteWeightedSampleComplexPureKernel_trace
   exact_mod_cast (rfl : (∑ i, w.value i * Complex.normSq (ψ i)) =
     ∑ i, w.value i * Complex.normSq (ψ i))
 
+
+/-- The weighted trace of a finite pure kernel is nonnegative. -/
+theorem finiteWeightedSampleComplexPureKernel_trace_nonneg
+    {N : ℕ} (ψ : Fin N → ℂ)
+    (w : FiniteNonnegativeWeights N) :
+    0 ≤ ∑ i, w.value i * Complex.normSq (ψ i) := by
+  apply Finset.sum_nonneg
+  intro i hi
+  exact mul_nonneg (w.nonneg i) (Complex.normSq_nonneg _)
+
+/-- If every sampling weight is bounded above by B and the state is
+normalized, the weighted sampled trace is at most B. -/
+theorem finiteWeightedSampleComplexPureKernel_trace_le
+    {N : ℕ} (ψ : Fin N → ℂ)
+    (w : FiniteNonnegativeWeights N) (B : ℝ)
+    (hnorm : ∑ i, Complex.normSq (ψ i) = 1)
+    (hweight : ∀ i, w.value i ≤ B) :
+    ∑ i, w.value i * Complex.normSq (ψ i) ≤ B := by
+  calc
+    (∑ i, w.value i * Complex.normSq (ψ i)) ≤
+        ∑ i, B * Complex.normSq (ψ i) := by
+          apply Finset.sum_le_sum
+          intro i hi
+          exact mul_le_mul_of_nonneg_right (hweight i)
+            (Complex.normSq_nonneg _)
+    _ = B * (∑ i, Complex.normSq (ψ i)) := by
+          rw [Finset.mul_sum]
+    _ = B := by rw [hnorm]; ring
+
+/-- If all sampling weights lie in [0,1], the trace of a normalized
+weighted pure kernel is itself in [0,1]. -/
+theorem finiteWeightedSampleComplexPureKernel_trace_le_one
+    {N : ℕ} (ψ : Fin N → ℂ)
+    (w : FiniteNonnegativeWeights N)
+    (hnorm : ∑ i, Complex.normSq (ψ i) = 1)
+    (hweight : ∀ i, w.value i ≤ 1) :
+    0 ≤ ∑ i, w.value i * Complex.normSq (ψ i) ∧
+      ∑ i, w.value i * Complex.normSq (ψ i) ≤ 1 :=
+  ⟨finiteWeightedSampleComplexPureKernel_trace_nonneg ψ w,
+    finiteWeightedSampleComplexPureKernel_trace_le ψ w 1 hnorm hweight⟩
+
 end CRPCRD.Omnidirectional
