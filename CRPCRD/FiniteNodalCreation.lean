@@ -236,4 +236,36 @@ theorem quadraticNode_pair_jacobian_product
   dsimp [quadraticNodeJacobian]
   nlinarith [Real.sq_sqrt (le_of_lt ht)]
 
+
+
+/-- For t > 0, the square of the distance between the two
+transverse branches is exactly 4t. -/
+theorem quadraticNode_branch_separation_sq
+    (t : ℝ) (ht : 0 < t) :
+    (Real.sqrt t - (-Real.sqrt t)) ^ 2 = 4 * t := by
+  rw [quadraticNode_branch_separation]
+  nlinarith [Real.sq_sqrt (le_of_lt ht)]
+
+/-- On either regular branch, the absolute transverse Jacobian
+equals twice the square-root scale. -/
+theorem quadraticNode_branch_jacobian_abs
+    (t : ℝ) (ht : 0 < t) :
+    |quadraticNodeJacobian (Real.sqrt t)| = 2 * Real.sqrt t ∧
+      |quadraticNodeJacobian (-Real.sqrt t)| = 2 * Real.sqrt t := by
+  have hs : 0 < Real.sqrt t := Real.sqrt_pos.2 ht
+  constructor <;> simp [quadraticNodeJacobian, abs_of_pos (mul_pos (by norm_num) hs),
+    abs_of_neg (by linarith)]
+
+/-- The signed Jacobian product is the negative square of the
+branch separation. This links local orientation cancellation
+directly to the geometric separation scale. -/
+theorem quadraticNode_pair_jacobian_eq_neg_separation_sq
+    (t : ℝ) (ht : 0 < t) :
+    quadraticNodeJacobian (Real.sqrt t) *
+      quadraticNodeJacobian (-Real.sqrt t) =
+        -((Real.sqrt t - (-Real.sqrt t)) ^ 2) := by
+  rw [quadraticNode_pair_jacobian_product t ht,
+    quadraticNode_branch_separation_sq t ht]
+  ring
+
 end CRPCRD.SpatialClosure

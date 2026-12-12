@@ -779,3 +779,12 @@ quantum current in `FiniteHermitianCurrent.lean`: the density-rate
 sum over any chosen vertex region equals the negative current crossing
 its boundary. The Hermitian assumption supplies the antisymmetry
 needed for cancellation of internal edges.
+
+
+### Further quantitative consequences of the nodal pair normal form
+
+The finite normal-form development now also records that the squared separation of the two regular branches is exactly (4t), and that the absolute transverse Jacobian on either branch is (2\sqrt t). A further identity equates the signed Jacobian product with the negative squared branch separation. These are exact consequences of the displayed normal form, not a general theorem about arbitrary nodal sets or global topological degree.
+
+### Endpoint-preserving perturbations and circulation
+
+The finite winding module now proves that an endpoint-preserving perturbation leaves the covariant circulation unchanged when the sampled connection is fixed. It also proves the equivalence of the finite winding label before and after such a perturbation. These results concern real-valued phase lifts on a finite sampled path; they do not construct the degree of a continuous circle-valued map.

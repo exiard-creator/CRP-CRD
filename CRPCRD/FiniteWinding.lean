@@ -112,4 +112,34 @@ theorem finitePhaseWinding_iff_endpoint_difference
   rw [finitePhaseIncrementSum_eq_endpoint_difference]
 
 
+
+
+/-- Endpoint-preserving phase perturbations leave the finite
+covariant circulation unchanged when the sampled connection is
+held fixed. -/
+theorem finiteCovariantCirculation_invariant_of_periodic_perturbation
+    (hbar mass : ℝ) (θ δ A : ℕ → ℝ) (n : ℕ)
+    (hperiodic : δ n = δ 0) :
+    finiteCovariantCirculation hbar mass
+      (fun i => θ i + δ i) A n =
+    finiteCovariantCirculation hbar mass θ A n := by
+  unfold finiteCovariantCirculation
+  rw [finitePhaseIncrementSum_invariant_of_periodic_perturbation
+    θ δ n hperiodic]
+
+/-- Under an endpoint-preserving perturbation, the finite winding
+label is equivalent before and after perturbation. -/
+theorem finitePhaseWinding_iff_after_periodic_perturbation
+    (θ δ : ℕ → ℝ) (n : ℕ) (m : ℤ)
+    (hperiodic : δ n = δ 0) :
+    HasFinitePhaseWinding (fun i => θ i + δ i) n m ↔
+      HasFinitePhaseWinding θ n m := by
+  constructor
+  · intro h
+    have h' := finitePhaseWinding_preserved
+      (fun i => θ i + δ i) (fun i => -δ i) n m
+      (by simp [hperiodic]) h
+    simpa using h'
+  · exact finitePhaseWinding_preserved θ δ n m hperiodic
+
 end CRPCRD
