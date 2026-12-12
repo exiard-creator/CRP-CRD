@@ -864,3 +864,6 @@ The internal backtrack reduction is also recorded at the level of path endpoints
 ### Non-Abelian quadrilateral holonomy subdivision
 
 - `CRPCRD/GeneralGroupQuadrilateralHolonomy.lean` — Defines based holonomy around an oriented four-edge loop and proves that it factors, in the correct non-commutative order, into the two based triangular holonomies formed by a chosen diagonal. It also proves base-vertex gauge conjugation, compatibility with pullback along a vertex map, and compatibility of the diagonal factorization with pullback. The reverse-edge inverse law is an explicit hypothesis. This is a finite graph identity; it is not a continuum non-Abelian Stokes theorem or a smooth surface-holonomy construction. Lean build verification remains pending.
+
+
+The same quadrilateral module also proves the second diagonal factorization. For the diagonal j--l, the triangle based at j must first be transported back to the quadrilateral base vertex i; the resulting conjugation by the edge transport i → j is retained explicitly. This makes the non-Abelian order and basepoint dependence visible rather than incorrectly treating holonomies as commuting scalars.

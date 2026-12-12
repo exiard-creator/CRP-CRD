@@ -2085,3 +2085,13 @@ smooth surface holonomy, a non-Abelian Stokes theorem, or the
 continuum curvature formula in Proposition 11.2. The new source module
 and root import are committed, but the pinned Lean 4.19.0 / Mathlib
 build has not been run in this environment.
+
+
+The quadrilateral module also proves the alternative j--l
+subdivision. The triangle based at j is transported to the base
+vertex i by the explicit conjugation A(j,i) * H(j,k,l) * A(i,j),
+and is multiplied on the right of the triangle holonomy based at i.
+This is the correct ordered factorization for the declared
+path-transport convention; it does not assume that the group is
+Abelian. The result remains finite and algebraic, with no continuum
+surface-holonomy claim.

@@ -95,4 +95,22 @@ theorem groupQuadrilateralHolonomy_pullback_split_ik
     (groupPullbackEdgeTransport q A)
     (by intro a b; exact hA (q a) (q b)) x y z w
 
+
+/-- The other diagonal j--l gives a second factorization. Its
+second triangular loop is based at j, so it is transported back to
+the base vertex i by conjugation with the edge i → j. The order is
+essential in a non-Abelian group. -/
+theorem groupQuadrilateralHolonomy_split_jl
+    (A : GroupEdgeTransport V G)
+    (hA : ∀ x y, A y x = (A x y)⁻¹)
+    (i j k l : V) :
+    groupQuadrilateralHolonomy A i j k l =
+      groupTriangleHolonomy A i j l *
+        (A j i * groupTriangleHolonomy A j k l * A i j) := by
+  rw [groupQuadrilateralHolonomy_eq_edges,
+    groupTriangleHolonomy, groupTriangleHolonomy]
+  simp [groupPathTransport]
+  rw [hA i j, hA j l]
+  group
+
 end CRPCRD.Omnidirectional
