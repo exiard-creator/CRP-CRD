@@ -417,3 +417,5 @@ The general symmetric implicit-connection module also proves monotonicity of the
 ### Nonexpansiveness and right-hand-side stability of the general resolvent
 
 `CRPCRD/GeneralSymmetricImplicitConnection.lean` now proves `‖dy‖ ≤ ‖dx‖` directly from the resolvent relation `dx = dy + τ K dy` for a positive-semidefinite operator and `τ ≥ 0`. Applying this to differences of two solutions gives a Lipschitz-one estimate with respect to the right-hand side, conditional only on the compared solutions existing. This strengthens uniqueness to quantitative stability; it still does not construct a solution for every right-hand side or establish the continuous-time estimate in Theorem 11.1. Lean build verification is pending.
+
+The resolvent result is now stated directly for two candidate solutions: if `x₁ = y₁ + τKy₁` and `x₂ = y₂ + τKy₂`, then `‖y₁−y₂‖ ≤ ‖x₁−x₂‖`. Thus the right-hand-side Lipschitz estimate is explicit at the solution-pair level, not merely an estimate for an abstract difference relation. Existence for arbitrary right-hand sides remains unproved. Lean build verification is pending.
