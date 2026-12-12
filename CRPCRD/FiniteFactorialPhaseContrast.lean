@@ -272,4 +272,47 @@ theorem finiteFourSectorParityDecomposition_with_doubleOdd
   exact finiteFourSectorParityDecomposition F k₀ 1
 
 
+
+/-- The residual four-cell contrast is bounded by the mean absolute
+magnitude of its four sampled residual values. This gives a direct
+deterministic error envelope for the factorial estimator. -/
+theorem finiteDoubleOddContrast_abs_le_corner_mean
+    (E : ℝ → ℝ → ℝ) (k₀ : ℝ) :
+    |finiteDoubleOddContrast E k₀| ≤
+      (|E k₀ 1| + |E (-k₀) 1| +
+        |E k₀ (-1)| + |E (-k₀) (-1)|) / 4 := by
+  unfold finiteDoubleOddContrast
+  have hfirst :
+      |E k₀ 1 - E (-k₀) 1| ≤
+        |E k₀ 1| + |E (-k₀) 1| := by
+    simpa only [sub_eq_add_neg, abs_neg] using
+      (abs_add_le (E k₀ 1) (-(E (-k₀) 1)))
+  have hsecond :
+      |(E k₀ 1 - E (-k₀) 1) - E k₀ (-1)| ≤
+        |E k₀ 1| + |E (-k₀) 1| + |E k₀ (-1)| := by
+    calc
+      |(E k₀ 1 - E (-k₀) 1) - E k₀ (-1)| ≤
+          |E k₀ 1 - E (-k₀) 1| + |E k₀ (-1)| := by
+            simpa only [sub_eq_add_neg, abs_neg] using
+              (abs_add_le (E k₀ 1 - E (-k₀) 1) (-(E k₀ (-1))))
+      _ ≤ |E k₀ 1| + |E (-k₀) 1| + |E k₀ (-1)| := by
+            linarith [hfirst]
+  have hthird :
+      |(E k₀ 1 - E (-k₀) 1 - E k₀ (-1)) +
+          E (-k₀) (-1)| ≤
+        |E k₀ 1| + |E (-k₀) 1| +
+          |E k₀ (-1)| + |E (-k₀) (-1)| := by
+    calc
+      |(E k₀ 1 - E (-k₀) 1 - E k₀ (-1)) +
+          E (-k₀) (-1)| ≤
+          |E k₀ 1 - E (-k₀) 1 - E k₀ (-1)| +
+            |E (-k₀) (-1)| := abs_add_le _ _
+      _ ≤ |E k₀ 1| + |E (-k₀) 1| +
+            |E k₀ (-1)| + |E (-k₀) (-1)| := by
+            linarith [hsecond]
+  rw [abs_div]
+  have hfour : (0 : ℝ) ≤ 4 := by norm_num
+  rw [abs_of_nonneg hfour]
+  exact (div_le_div_of_nonneg_right hthird (by norm_num : (0 : ℝ) ≤ 4))
+
 end CRPCRD.Omnidirectional
