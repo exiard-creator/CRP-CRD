@@ -2160,7 +2160,7 @@ differentiability assumptions. They formalize the chain-rule and
 exact-gauge portion of equation (118), not the entire proposition.
 No exterior derivative for arbitrary one-forms, curvature 2-form,
 loop or surface integral, principal bundle, or Stokes theorem is
-constructed. The curvature pullback identity in (118) is now proved for continuous linear maps in the coordinate exterior-derivative module; the general nonlinear-map case and holonomy identity in (119) remain unformalized. A pinned Lean 4.19.0 build
+constructed. The curvature pullback identity in (118) is proved in the coordinate exterior-derivative module for affine maps (including continuous linear maps); the general nonlinear-map case and holonomy identity in (119) remain unformalized. A pinned Lean 4.19.0 build
 has not been run in this environment.
 
 
