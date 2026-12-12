@@ -395,4 +395,52 @@ theorem symmetricImplicitConnectionResolventEquiv_inverse_nonexpansive
     h₁ h₂
 
 
+/-- A strict coercivity lower bound sharpens inverse-resolvent
+stability to Lipschitz constant 1 / (1 + τ κ₀). -/
+theorem symmetricImplicitConnectionResolventEquiv_inverse_coercive_lipschitz
+    [FiniteDimensional ℝ E]
+    (K : E →ₗ[ℝ] E)
+    (κ₀ τ : ℝ) (hκ : 0 < κ₀) (hτ : 0 ≤ τ)
+    (hcoercive : ∀ z, κ₀ * ‖z‖ ^ 2 ≤ @inner ℝ E _ (K z) z)
+    (x₁ x₂ : E) :
+    ‖(symmetricImplicitConnectionResolventEquiv K
+        (fun z => by
+          have h := hcoercive z
+          have hn : 0 ≤ ‖z‖ ^ 2 := sq_nonneg ‖z‖
+          nlinarith) τ hτ).symm x₁ -
+      (symmetricImplicitConnectionResolventEquiv K
+        (fun z => by
+          have h := hcoercive z
+          have hn : 0 ≤ ‖z‖ ^ 2 := sq_nonneg ‖z‖
+          nlinarith) τ hτ).symm x₂‖
+      ≤ ‖x₁ - x₂‖ / (1 + τ * κ₀) := by
+  let hpos : ∀ z, 0 ≤ @inner ℝ E _ (K z) z := by
+    intro z
+    have h := hcoercive z
+    have hn : 0 ≤ ‖z‖ ^ 2 := sq_nonneg ‖z‖
+    nlinarith
+  let y₁ := (symmetricImplicitConnectionResolventEquiv K hpos τ hτ).symm x₁
+  let y₂ := (symmetricImplicitConnectionResolventEquiv K hpos τ hτ).symm x₂
+  have h₁ : x₁ = y₁ + τ • K y₁ := by
+    simpa [y₁] using
+      symmetricImplicitConnectionResolventEquiv_apply K hpos τ hτ x₁
+  have h₂ : x₂ = y₂ + τ • K y₂ := by
+    simpa [y₂] using
+      symmetricImplicitConnectionResolventEquiv_apply K hpos τ hτ x₂
+  have hrel : x₁ - x₂ = (y₁ - y₂) + τ • K (y₁ - y₂) := by
+    calc
+      x₁ - x₂ = (y₁ + τ • K y₁) - (y₂ + τ • K y₂) := by
+        rw [h₁, h₂]
+      _ = (y₁ - y₂) + τ • K (y₁ - y₂) := by
+        simp [map_sub, sub_add, add_sub]
+  have hbound :=
+    symmetricImplicitConnection_resolvent_coercive_bound
+      K κ₀ τ hκ hτ hcoercive (x₁ - x₂) (y₁ - y₂) hrel
+  have hfactor : 0 < 1 + τ * κ₀ := by positivity
+  have hdiv : ‖y₁ - y₂‖ ≤ ‖x₁ - x₂‖ / (1 + τ * κ₀) := by
+    rw [le_div_iff₀ hfactor]
+    nlinarith
+  simpa [y₁, y₂, hpos] using hdiv
+
+
 end CRPCRD.Omnidirectional
