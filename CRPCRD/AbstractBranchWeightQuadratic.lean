@@ -139,7 +139,7 @@ theorem abstract_unitaryInvariant_branchWeight_eq_normSq
 discharged by the explicit finite-dimensional extension theorem.
 The orthogonal unit direction is retained as a geometric witness;
 the theorem does not assume the radial functional equation. -/
-theorem finiteDimensional_unitaryInvariant_branchWeight_eq_normSq
+theorem finiteDimensional_unitaryInvariant_branchWeight_eq_normSq_with_orthogonal_witness
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
     [FiniteDimensional ℂ E]
     (w : E → ℝ) (e f : E)
