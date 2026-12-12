@@ -821,7 +821,9 @@ theorem symmetricImplicitConnection_forced_coercive_uniform_bound
         _ ≤ ρ * (‖u n‖ + τ * C) := by
           have hτf : τ * ‖f (n + 1)‖ ≤ τ * C :=
             mul_le_mul_of_nonneg_left hforce_n hτ
-          nlinarith [mul_nonneg hρnonneg (‖f (n + 1)‖)]
+          have hscaledForce :=
+            mul_le_mul_of_nonneg_left hτf hρnonneg
+          nlinarith
         _ ≤ ρ * (‖u 0‖ + C / κ₀ + τ * C) :=
           mul_le_mul_of_nonneg_left
             (add_le_add_right ih (τ * C)) hρnonneg
