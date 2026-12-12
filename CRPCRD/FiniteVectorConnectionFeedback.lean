@@ -367,8 +367,9 @@ theorem finiteCoupledConnectionLinearStep_energy_le
   calc
     finiteConnectionEnergy (finiteCoupledConnectionLinearStep A x) ≤
         q ^ 2 * finiteConnectionEnergy x := hcontract x
-    _ ≤ finiteConnectionEnergy x :=
-      mul_le_of_le_one_left (finiteConnectionEnergy_nonneg x) hq
+    _ ≤ 1 * finiteConnectionEnergy x :=
+      mul_le_mul_of_nonneg_right hq (finiteConnectionEnergy_nonneg x)
+    _ = finiteConnectionEnergy x := by ring
 
 /-- Every iterate of an arbitrary coupled matrix contracts at the
 geometric rate q^(2n), provided its one-step energy contraction
