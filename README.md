@@ -525,12 +525,11 @@ an algebraic invariance result for the diagonal recurrence.
 
 ### Feature-space structure of weighted complex Gram kernels
 
-The finite Gram-kernel formalization now records two additional
-structural facts. First, nonnegative sample weighting preserves not
-only positivity but an explicit Gram representation: each feature
-vector is multiplied by the square root of its sample weight.
-Second, a common complex-linear isometry of the feature space
-preserves the pairwise Hermitian inner products and hence the Gram
-data. These are finite-sample algebraic statements; they do not
-establish the continuous-kernel or measure-convergence claims in
-Proposition 4.3. Lean build verification is pending.
+The finite Gram-kernel formalization now records an explicit
+factorization for nonnegative weighted sampling: the weighted kernel
+is the Gram kernel of feature vectors multiplied by the square root
+of their sample weights. This strengthens positivity preservation
+to a concrete feature-space representation. It remains a finite-sample
+algebraic result and does not establish the continuous-kernel or
+measure-convergence claims in Proposition 4.3. Lean build verification
+is pending.
