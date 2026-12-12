@@ -172,4 +172,84 @@ theorem finiteReferenceRoutedKernel_readout_gauge_invariant {N M : ℕ}
           rw [hiunit, hjunit]
           ring
 
+
+/-- After nonnegative sampling, a coherently routed kernel is still
+a Gram kernel. Its feature vector includes both the route transport
+and the square-root quadrature weight. -/
+theorem finiteWeightedReferenceRoutedKernel_eq_gram {N M : ℕ}
+    (φ : Fin N → Fin M → ℂ) (τ : Fin N → ℂ)
+    (w : FiniteNonnegativeWeights N) :
+    finiteWeightedSampleKernel
+      (finiteReferenceRoutedKernel φ τ) w =
+    finiteComplexGramKernel
+      (fun i k => (Real.sqrt (w.value i) : ℂ) * τ i * φ i k) := by
+  simpa [finiteReferenceRoutedKernel, finiteReferenceRoutedFeatures,
+    mul_assoc] using
+    (finiteWeightedSampleGramKernel_eq_gram
+      (finiteReferenceRoutedFeatures φ τ) w)
+
+/-- The endpoint path-change law remains valid after weighted
+sampling; the real quadrature factors are unaffected by gauge
+transport. -/
+theorem finiteWeightedReferenceRoutedKernel_path_change
+    {N M : ℕ} (φ : Fin N → Fin M → ℂ)
+    (τ ρ : Fin N → ℂ) (w : FiniteNonnegativeWeights N)
+    (i j : Fin N) :
+    finiteWeightedSampleKernel
+      (finiteReferenceRoutedKernel φ (fun a => ρ a * τ a)) w i j =
+      Complex.conj (ρ i) *
+        finiteWeightedSampleKernel
+          (finiteReferenceRoutedKernel φ τ) w i j * ρ j := by
+  rw [finiteReferenceRoutedKernel_path_change φ τ ρ i j]
+  simp only [finiteWeightedSampleKernel]
+  ring
+
+/-- The weighted coherent readout is gauge invariant when detector
+coefficients are transformed contragrediently with the endpoint
+transport factors. -/
+theorem finiteWeightedReferenceRoutedKernel_readout_gauge_invariant
+    {N M : ℕ} (φ : Fin N → Fin M → ℂ)
+    (τ ρ : Fin N → ℂ) (w : FiniteNonnegativeWeights N)
+    (hρ : ∀ i, Complex.normSq (ρ i) = 1)
+    (c : Fin N → ℂ) :
+    finiteComplexKernelQuadratic
+      (finiteWeightedSampleKernel
+        (finiteReferenceRoutedKernel φ (fun a => ρ a * τ a)) w)
+      (fun i => Complex.conj (ρ i) * c i) =
+    finiteComplexKernelQuadratic
+      (finiteWeightedSampleKernel
+        (finiteReferenceRoutedKernel φ τ) w) c := by
+  classical
+  unfold finiteComplexKernelQuadratic
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  rw [finiteWeightedReferenceRoutedKernel_path_change
+    φ τ ρ w i j]
+  simp only [Complex.conj_mul, Complex.conj_conj]
+  have hiunit : ρ i * Complex.conj (ρ i) = 1 := by
+    rw [Complex.mul_conj, hρ i]
+    norm_num
+  have hjunit : ρ j * Complex.conj (ρ j) = 1 := by
+    rw [Complex.mul_conj, hρ j]
+    norm_num
+  calc
+    (ρ i * Complex.conj (c i)) *
+        (Complex.conj (ρ i) *
+          finiteWeightedSampleKernel
+            (finiteReferenceRoutedKernel φ τ) w i j * ρ j) *
+        (Complex.conj (ρ j) * c j) =
+      (ρ i * Complex.conj (ρ i)) *
+        (ρ j * Complex.conj (ρ j)) *
+        (Complex.conj (c i) *
+          finiteWeightedSampleKernel
+            (finiteReferenceRoutedKernel φ τ) w i j * c j) := by
+              ring
+    _ = Complex.conj (c i) *
+        finiteWeightedSampleKernel
+          (finiteReferenceRoutedKernel φ τ) w i j * c j := by
+            rw [hiunit, hjunit]
+            ring
+
 end CRPCRD.Omnidirectional
