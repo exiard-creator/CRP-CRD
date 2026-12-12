@@ -7,10 +7,11 @@ A continuous-calculus formalization of the two-form pullback operation
 used in the curvature part of Proposition 11.2, equation (118), of
 "Omnidirectional Complementary Relational Dynamics".
 
-A real two-form is represented as a continuous alternating bilinear
-map. Its pullback along a differentiable map is obtained by
-precomposing both arguments with the Fréchet derivative. The module
-proves the evaluation formula and functoriality under composition.
+Forms of arbitrary finite degree are represented as continuous
+alternating multilinear maps. Pullback is obtained by precomposing
+every argument with the Fréchet derivative. The module proves the
+evaluation formula, additivity, and functoriality under composition;
+the degree-two interface is retained as a specialization.
 
 This module defines pullback of a two-form as an independent
 differential-geometric operation. It does not define the exterior
@@ -21,6 +22,63 @@ holonomy or integration.
 -/
 
 namespace CRPCRD.Omnidirectional
+
+/-- Continuous real differential forms of arbitrary finite degree. -/
+abbrev RealDifferentialForm (E : Type*) (k : ℕ)
+    [NormedAddCommGroup E] [NormedSpace ℝ E] :=
+  E [⋀^Fin k]→L[ℝ] ℝ
+
+/-- Pullback of a continuous differential form of arbitrary degree.
+The Fréchet derivative is applied to every vector argument. -/
+def pullbackDifferentialForm
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) {k : ℕ} (ω : RealDifferentialForm F k) :
+    RealDifferentialForm E k :=
+  fun x => ω.compContinuousLinearMap (fderiv ℝ q x)
+
+/-- Pointwise evaluation formula for arbitrary-degree form pullback. -/
+theorem pullbackDifferentialForm_apply
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) {k : ℕ} (ω : RealDifferentialForm F k)
+    (x : E) (v : Fin k → E) :
+    pullbackDifferentialForm q ω x v =
+      ω (fun i => fderiv ℝ q x (v i)) := by
+  rfl
+
+/-- Pullback of forms of every finite degree is functorial under
+composition, by the Fréchet chain rule. -/
+theorem pullbackDifferentialForm_comp
+    {E F G : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G]
+    (q : F → G) (r : E → F) {k : ℕ}
+    (ω : RealDifferentialForm G k) (x : E)
+    (hq : DifferentiableAt ℝ q (r x))
+    (hr : DifferentiableAt ℝ r x) :
+    pullbackDifferentialForm r (pullbackDifferentialForm q ω) x =
+      pullbackDifferentialForm (q ∘ r) ω x := by
+  ext v
+  simp only [pullbackDifferentialForm,
+    ContinuousAlternatingMap.compContinuousLinearMap_apply]
+  rw [fderiv_comp x hq hr]
+
+/-- Pullback of arbitrary-degree forms is additive in the form. -/
+theorem pullbackDifferentialForm_add
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) {k : ℕ}
+    (ω η : RealDifferentialForm F k) (x : E) :
+    pullbackDifferentialForm q (ω + η) x =
+      pullbackDifferentialForm q ω x + pullbackDifferentialForm q η x := by
+  ext v
+  simp [pullbackDifferentialForm,
+    ContinuousAlternatingMap.compContinuousLinearMap_apply]
 
 /-- A continuous real two-form on a real normed vector space. -/
 abbrev RealTwoForm (E : Type*)

@@ -2198,3 +2198,19 @@ derivative dA, prove F = dA, or identify the pulled-back two-form
 with the curvature of a pulled-back connection. Loop integration,
 holonomy, and equation (119) remain outside the formalization.
 A pinned Lean 4.19.0 build has not been run in this environment.
+
+
+### Arbitrary-degree continuous differential-form pullback
+
+The same module now generalizes the pullback construction to every
+finite degree k. `RealDifferentialForm E k` is represented by a
+continuous alternating k-linear map, and `pullbackDifferentialForm`
+applies the Fréchet derivative to every argument. The pointwise
+evaluation formula, additivity, and functoriality under composition
+are proved for arbitrary k. The two-form definitions remain as a
+specialized interface for curvature-oriented work.
+
+This degree-general pullback operation does not itself define the
+exterior derivative or curvature of a connection. No identity
+F = dA, curvature pullback theorem for an induced connection, loop
+integral, or holonomy result follows from this module alone.
