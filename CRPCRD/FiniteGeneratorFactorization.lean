@@ -88,6 +88,7 @@ theorem finiteSpatialGenerator_unique
       _ = (J * (-J)) * Ω := by rw [mul_assoc]
       _ = -(J * J) * Ω := by simp
       _ = -((-1) * Ω) := by rw [hsquare]
+      ring
       _ = Ω := by ring
   exact h.symm
 

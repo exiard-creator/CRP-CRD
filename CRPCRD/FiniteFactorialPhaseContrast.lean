@@ -175,7 +175,7 @@ theorem finiteDoubleOddPart_add_flow_even
     (heven : ∀ y, G k y = G (-k) y) :
     finiteDoubleOddPart (fun x y => F x y + G x y) k s =
       finiteDoubleOddPart F k s := by
-  unfold finiteDoubleOddPart
+  dsimp [finiteDoubleOddPart]
   rw [heven s, heven (-s)]
   ring
 
@@ -186,7 +186,7 @@ theorem finiteDoubleOddPart_add_loop_even
     (heven : ∀ x, G x s = G x (-s)) :
     finiteDoubleOddPart (fun x y => F x y + G x y) k s =
       finiteDoubleOddPart F k s := by
-  unfold finiteDoubleOddPart
+  dsimp [finiteDoubleOddPart]
   rw [heven k, heven (-k)]
   ring
 

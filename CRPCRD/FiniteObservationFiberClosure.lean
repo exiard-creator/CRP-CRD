@@ -45,7 +45,7 @@ theorem observationFiber_iff_exactReducedEvolution
   · rintro ⟨R, hR⟩ s₁ s₂ hobs
     calc
       B (U s₁) = (R ⟨B s₁, ⟨s₁, rfl⟩⟩).val := (hR s₁).symm
-      _ = (R ⟨B s₂, ⟨s₂, hobs.symm⟩⟩).val := by
+      _ = (R ⟨B s₂, ⟨s₂, rfl⟩⟩).val := by
         have hsub :
             (⟨B s₁, ⟨s₁, rfl⟩⟩ : Set.range B) =
               ⟨B s₂, ⟨s₂, hobs.symm⟩⟩ := by
