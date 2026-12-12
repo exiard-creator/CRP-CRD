@@ -652,11 +652,25 @@ theorem symmetricImplicitConnection_forced_coercive_convolution_bound
                 exact add_le_add_right
                   (mul_le_mul_of_nonneg_left ih hρnonneg) _
         _ = ρ ^ (n + 1) * ‖u 0‖ +
+              τ * (ρ *
+                (∑ k ∈ Finset.range n,
+                  ρ ^ (n - 1 - k) * ‖f (k + 1)‖) +
+                ρ * ‖f (n + 1)‖) := by
+                rw [pow_succ]
+                ring
+        _ ≤ ρ ^ (n + 1) * ‖u 0‖ +
+              τ * (ρ *
+                (∑ k ∈ Finset.range n,
+                  ρ ^ (n - 1 - k) * ‖f (k + 1)‖) +
+                ‖f (n + 1)‖) := by
+                apply add_le_add_left
+                apply mul_le_mul_of_nonneg_left _ hτ
+                exact mul_le_of_le_one_left
+                  (mul_nonneg hρnonneg (norm_nonneg _)) hρle
+        _ = ρ ^ (n + 1) * ‖u 0‖ +
               τ * (∑ k ∈ Finset.range (n + 1),
                 ρ ^ (n - k) * ‖f (k + 1)‖) := by
                 rw [hsum]
-                rw [pow_succ]
-                ring
 
 
 /-- Coercivity gives a one-step squared-norm dissipation inequality.
@@ -689,6 +703,7 @@ The total squared norm dissipated by the coercive term over the first
 n steps is bounded by the initial squared norm minus the final one. -/
 theorem symmetricImplicitConnection_coercive_trajectory_dissipation
     (K : E →ₗ[ℝ] E)
+    (hK : ∀ u v, @inner ℝ E _ (K u) v = @inner ℝ E _ u (K v))
     (κ₀ τ : ℝ) (hκ : 0 < κ₀) (hτ : 0 ≤ τ)
     (hcoercive : ∀ z, κ₀ * ‖z‖ ^ 2 ≤ @inner ℝ E _ (K z) z)
     (u : ℕ → E)
@@ -704,7 +719,7 @@ theorem symmetricImplicitConnection_coercive_trajectory_dissipation
   | succ n ih =>
       have hlocal :=
         symmetricImplicitConnection_coercive_step_dissipation
-          K κ₀ τ hκ hτ hcoercive (u n) (u (n + 1)) (hstep n)
+          K hK κ₀ τ hκ hτ hcoercive (u n) (u (n + 1)) (hstep n)
       have hcoef : 0 ≤ 2 * τ * κ₀ :=
         mul_nonneg (mul_nonneg (by norm_num) hτ) hκ.le
       rw [Finset.sum_range_succ]
