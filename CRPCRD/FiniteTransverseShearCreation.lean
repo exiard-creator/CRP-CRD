@@ -43,7 +43,7 @@ theorem gaussianTransverseShearSource_exact
     simp [gaussianTransverseShearSource,
       gaussianDensityGradientAtPoint,
       transversePotentialGradientAtPoint, cross3] <;>
-    field_simp <;> ring
+    field_simp [he, hℏ] <;> ring
 
 /-- A nonzero transverse potential coefficient produces a nonzero
 initial shear source at the selected point. -/
