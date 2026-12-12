@@ -116,4 +116,30 @@ theorem quadraticNode_branches_opposite_orientation
   ⟨quadraticNodeJacobian_positive_branch t ht,
     quadraticNodeJacobian_negative_branch t ht⟩
 
+
+/-- A point in the three-dimensional normal-form zero set; the
+longitudinal coordinate z is unrestricted. -/
+def IsQuadraticNodalLinePoint (t x y z : ℝ) : Prop :=
+  IsQuadraticNode t x y
+
+/-- At t = 0 the singular transverse node extends along the complete
+z-axis. -/
+theorem quadraticNode_critical_line_point (z : ℝ) :
+    IsQuadraticNodalLinePoint 0 0 0 z ∧
+      quadraticNodeJacobian 0 = 0 := by
+  constructor
+  · simp [IsQuadraticNodalLinePoint, IsQuadraticNode,
+      quadraticNodeRealPart, quadraticNodeImagPart]
+  · simp [quadraticNodeJacobian]
+
+/-- For t > 0, both distinct nodal branches extend along every
+longitudinal coordinate z. -/
+theorem quadraticNode_lines_for_positive_parameter
+    (t z : ℝ) (ht : 0 < t) :
+    IsQuadraticNodalLinePoint t (Real.sqrt t) 0 z ∧
+      IsQuadraticNodalLinePoint t (-Real.sqrt t) 0 z ∧
+      Real.sqrt t ≠ -Real.sqrt t := by
+  simpa [IsQuadraticNodalLinePoint] using
+    quadraticNode_two_branches t ht
+
 end CRPCRD.SpatialClosure
