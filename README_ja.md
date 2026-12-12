@@ -316,3 +316,8 @@ CRPCRD.FiniteDimensionalIsometryExtension では、Mathlib の LinearIsometry.ex
 
 
 有限スペクトルモジュールに対角 heat 発展 `finiteModeHeatEvolution` を追加した。半群則、任意の決定可能な座標 cutoff との可換性、時刻 `t` における除外スペクトル尾部エネルギーの明示式を証明した。これは系9.5の有限対角版であり、回転不変な対角生成子が保持モードと除外モードの間で情報を移さないことを表す。連続球面調和半群は未構成。Leanビルド検証は未実施。
+
+
+### 有限多視点の正規方程式による昇格と誤差評価
+
+`CRPCRD/FiniteMultiviewPromotion.lean` を追加し、命題6.2および6.4の有限次元線形代数部分を形式化した。自己共役な情報作用素 H と正規方程式 `H x₀ = b` に対し、正定値性から x₀ が二次再構成目的関数の一意な最小点となることを示した。さらに coercivity 条件 `m‖e‖² ≤ ⟨He,e⟩` から、二乗誤差評価 `m²‖x̂−x*‖² ≤ ‖H x̂−b‖²` を導いた。これは昇格と安定性の線形代数的核心であり、較正済み ray projector の組み立て、visibility likelihood、Gaussian 共分散解釈は未形式化。Leanビルド検証は未実施。
