@@ -1607,9 +1607,12 @@ diagonal recurrence.
 
 ### Weighted Gram feature representation and isometric invariance
 
-The finite complex Gram module now proves that nonnegative weighted
+The finite complex Gram module proves that nonnegative weighted
 sampling has an explicit Gram factorization using square-root-scaled
-feature vectors. This is a finite-sample result and does not cover
+feature vectors. It also proves invariance under an independent
+unit-modulus phase on each feature coordinate, the diagonal-unitary
+action on the finite feature space; common phase invariance is a
+special case. These remain finite algebraic results and do not cover
 continuous kernels or weak convergence of measures. Lean build
 verification is pending.
 
