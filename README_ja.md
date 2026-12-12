@@ -386,3 +386,10 @@ CRPCRD.FiniteDimensionalIsometryExtension では、Mathlib の LinearIsometry.ex
 正の対角 stiffness 係数から implicit Euler の減衰率 `rᵢ = 1/(1+τκᵢ)` を導く形式化を追加した。`τ>0`、`κᵢ>0` から `0<rᵢ<1` を証明し、各モードの厳密解 `rᵢⁿ` と絶対値の非増加を示す。対角正定値の場合には、減衰率を独立した仮定として置く必要がなくなった。ただし、一般の非対角正定値行列 K に対する結果ではない。Leanビルド検証は未実施。
 
 さらに、外力を含む方程式 `aᵢ' = -κᵢaᵢ + λjᵢ` の implicit Euler 離散化を追加した。readout は前時刻で評価し、更新式そのもの、有限時刻評価、有界 readout に対する一様有界性を証明する。これにより、正の対角 stiffness の場合、外力付き離散 feedback の評価も独立に仮定した減衰率ではなく stiffness 係数から導かれる。
+
+
+### 一般の対称正作用素に対する implicit Euler エネルギー評価
+
+`CRPCRD/GeneralSymmetricImplicitConnection.lean` に、実内積空間上の自己共役・半正定値線形作用素を対象とする一般結果を追加した。作用素を対角化せず、絶対行和収縮条件も置かずに、implicit Euler の関係 (x=y+τKy) に対して
+`E_K(x) = E_K(y) + 2τ‖Ky‖² + τ² E_K(Ky)`
+という厳密な恒等式を証明し、(τ≥0) なら (E_K(y)≤E_K(x)) となることを示す。ここで (E_K(z)=⟪Kz,z⟫) である。これは一般の非対角作用素に対する有限ステップの Lyapunov 評価である。ただし、resolvent の存在構成、最小固有値からのユークリッド作用素ノルム評価、定理11.1の連続 trace-class ODE、大域存在・一意性・有限時間 Lipschitz 依存性はまだ形式化していない。Leanビルド検証は未実施。
