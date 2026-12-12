@@ -201,18 +201,6 @@ def finiteComplexPurePositiveKernel {N : ℕ}
   hermitian := finiteComplexPureKernel_hermitian ψ
   positive := finiteComplexPureKernel_positive ψ
 
-/-- The nonnegative weighted sample of a pure kernel is itself a
-finite Hermitian positive kernel. -/
-def finiteWeightedComplexPurePositiveKernel {N : ℕ}
-    (ψ : Fin N → ℂ) (w : FiniteNonnegativeWeights N) :
-    FiniteComplexPositiveKernel N where
-  kernel := finiteWeightedSampleKernel (finiteComplexPureKernel ψ) w
-  hermitian := by
-    intro i j
-    exact finiteWeightedSampleKernel_hermitian
-      (finiteComplexPurePositiveKernel ψ) w i j
-  positive := finiteWeightedSampleComplexPureKernel_positive ψ w
-
 
 /-- The diagonal of the pure kernel is the coordinate squared
 magnitude, hence is real and nonnegative. -/
@@ -258,6 +246,19 @@ theorem finiteWeightedSampleComplexPureKernel_positive
   rw [finiteWeightedSampleComplexPureKernel_eq_pureKernel]
   exact finiteComplexPureKernel_positive
     (fun i => (Real.sqrt (w.value i) : ℂ) * ψ i) c
+
+/-- The nonnegative weighted sample of a pure kernel is itself a
+finite Hermitian positive kernel. -/
+def finiteWeightedComplexPurePositiveKernel {N : ℕ}
+    (ψ : Fin N → ℂ) (w : FiniteNonnegativeWeights N) :
+    FiniteComplexPositiveKernel N where
+  kernel := finiteWeightedSampleKernel (finiteComplexPureKernel ψ) w
+  hermitian := by
+    intro i j
+    exact finiteWeightedSampleKernel_hermitian
+      (finiteComplexPurePositiveKernel ψ) w i j
+  positive := finiteWeightedSampleComplexPureKernel_positive ψ w
+
 
 /-- Each diagonal entry of the weighted pure kernel is the sample
 weight times the original coordinate population. -/
