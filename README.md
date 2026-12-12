@@ -345,3 +345,8 @@ The finite spectral module now also includes a diagonal heat evolution `finiteMo
 ### Finite vector-valued connection feedback
 
 `CRPCRD/FiniteVectorConnectionFeedback.lean` extends the scalar discrete feedback estimate to any finite number of diagonal connection modes. Each coordinate has its own damping factor `rᵢ`; with `0 ≤ rᵢ < 1` and a bounded modewise readout, the module proves both a finite-time geometric estimate and a time-uniform coordinate bound `|aᵢ(n)| ≤ |aᵢ(0)| + |λ| Cᵢ/(1-rᵢ)`. A common readout bound can be shared across all modes. This is a finite diagonal-damping analogue of the connection estimate in Theorem 11.1; non-diagonal positive-definite coupling and the continuous trace-class ODE remain open. Lean build verification is pending.
+
+
+### Coupled finite vector kernel–connection dynamics
+
+`CRPCRD/FiniteVectorKernelConnectionDynamics.lean` connects the finite vector feedback estimate to an evolving positive density state. The current connection vector determines the phase of a unitary density-state update; the updated connection modes receive damped readouts from the current density state. The module proves positive-semidefinite and unit-trace preservation at every step, and a coordinatewise time-uniform bound for each connection mode when its damping factor lies in `[0,1)` and its state readout is bounded. This is a closed finite discrete-time coupled model. It does not establish the continuous trace-class ODE or general non-diagonal coupling matrix in Theorem 11.1. Lean build verification is pending.
