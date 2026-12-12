@@ -1293,9 +1293,6 @@ Verification status: these recent coordinate-rotation and bivector-classificatio
 
 `FiniteDimensionalIsometryExtension.lean` now constructs the local complex-linear isometry between the one-dimensional spans of any two nonzero equal-norm vectors: c·x is sent to c·y. The coefficient is extracted uniquely from membership in the singleton span, and equal norms give norm preservation. The existing finite-dimensional extension theorem then produces a global linear isometric equivalence. The zero vector is handled separately. `AbstractRadialBranchWeight.lean` uses this construction to remove the previously explicit transitivity hypothesis and prove that every unitary-invariant weight on a finite-dimensional complex inner-product space depends only on the norm, then factors through a radial profile. This closes the finite-dimensional radiality bridge for Theorem 8.14; the infinite-dimensional case remains open in this formalization. Lean build verification is pending.
 
-A further uniform estimate permits an initial unresolved discrepancy bounded by D₀. Under the same strict contraction condition, all future discrepancies are bounded by D₀ + (|B|+Lx)δ/(1−|A|−Ly), separating the nondecaying initial-error allowance from the persistent input contribution.
-
-
 ### Finite-dimensional quadratic branch-weight result
 
 `CRPCRD/FiniteDimensionalBranchWeightQuadratic.lean` combines finite-dimensional unitary transitivity, radial factorization, and the squared-radius additive equation. It retains a theorem with an explicit orthogonal unit witness and also proves the dimension-bounded form `finiteDimensional_unitaryInvariant_branchWeight_eq_normSq_of_dim_ge_two`. The latter uses `CRPCRD/FiniteDimensionalOrthogonalUnit.lean` and the orthogonal-complement dimension formula to construct a unit vector orthogonal to any given unit vector whenever the complex dimension is at least two. Thus the finite-dimensional complex Hilbert-space version of Theorem 8.14 no longer requires an auxiliary orthogonal vector as input. The infinite-dimensional case and Lean build verification remain open.
@@ -1764,3 +1761,4 @@ The observation-fiber equivalence is also lifted to an arbitrary indexed family 
 ### Finite-horizon sensitivity for nonlinear unresolved memory
 
 `FiniteNonlinearMemory.lean` adds a perturbation estimate allowing nonidentical initial unresolved states. At step n, the bound is the propagated initial discrepancy `(|A|+Ly)^n D₀` plus the accumulated resolved-input discrepancy multiplied by the exact finite geometric sum. This finite-horizon estimate does not require a strict contraction factor; it is distinct from the uniform-in-time contraction result. Lean build verification is pending.
+
