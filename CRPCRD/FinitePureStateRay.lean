@@ -121,8 +121,15 @@ theorem finiteComplexPureKernel_pairwise_eq_support
     ψ i = 0 ↔ φ i = 0 := by
   have hnorm :=
     finiteComplexPureKernel_pairwise_eq_diagonal ψ φ hkernel i
-  rw [Complex.normSq_eq_zero, Complex.normSq_eq_zero] at hnorm
-  exact hnorm
+  constructor
+  · intro hψzero
+    have hφnorm : Complex.normSq (φ i) = 0 := by
+      simpa [hψzero] using hnorm.symm
+    exact Complex.normSq_eq_zero.mp hφnorm
+  · intro hφzero
+    have hψnorm : Complex.normSq (ψ i) = 0 := by
+      simpa [hφzero] using hnorm
+    exact Complex.normSq_eq_zero.mp hψnorm
 
 /-- Equality of pure relation kernels preserves the total finite
 population, namely the sum of all component squared magnitudes. -/
