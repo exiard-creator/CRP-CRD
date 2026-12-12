@@ -413,3 +413,7 @@ The same general self-adjoint positive-semidefinite operator now also has an amb
 
 
 The general symmetric implicit-connection module also proves monotonicity of the resolvent relation and uniqueness of a solution for each fixed right-hand side, assuming a positive-semidefinite self-adjoint operator and (τ≥0). The uniqueness theorem is conditional on existence of the candidate solutions; it does not prove that a solution exists for every right-hand side. The continuous-time and trace-class parts of Theorem 11.1 remain open.
+
+### Nonexpansiveness and right-hand-side stability of the general resolvent
+
+`CRPCRD/GeneralSymmetricImplicitConnection.lean` now proves `‖dy‖ ≤ ‖dx‖` directly from the resolvent relation `dx = dy + τ K dy` for a positive-semidefinite operator and `τ ≥ 0`. Applying this to differences of two solutions gives a Lipschitz-one estimate with respect to the right-hand side, conditional only on the compared solutions existing. This strengthens uniqueness to quantitative stability; it still does not construct a solution for every right-hand side or establish the continuous-time estimate in Theorem 11.1. Lean build verification is pending.
