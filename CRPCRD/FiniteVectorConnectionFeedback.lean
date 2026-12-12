@@ -97,4 +97,78 @@ theorem finiteVectorConnectionTrajectory_common_source_bound
     exact hC
   · exact hreadout
 
+
+/-- Closed form of the accumulated geometric memory factor when
+the damping factor is not one. -/
+theorem finiteConnectionMemoryFactor_eq_geom
+    (r : ℝ) (hr : r ≠ 1) (n : ℕ) :
+    finiteConnectionMemoryFactor r n = (1 - r ^ n) / (1 - r) := by
+  induction n with
+  | zero =>
+      simp [finiteConnectionMemoryFactor]
+  | succ n ih =>
+      rw [finiteConnectionMemoryFactor, ih, pow_succ]
+      field_simp [hr]
+      ring
+
+/-- Exact solution of a scalar damped feedback recurrence with a
+constant state readout. -/
+theorem finiteConnectionTrajectory_const_readout
+    (r λ a₀ c : ℝ) :
+    ∀ n,
+      finiteConnectionTrajectory r λ a₀ (fun _ => c) n =
+        r ^ n * a₀ +
+          λ * c * finiteConnectionMemoryFactor r n := by
+  intro n
+  induction n with
+  | zero =>
+      simp [finiteConnectionTrajectory, finiteConnectionMemoryFactor]
+  | succ n ih =>
+      rw [finiteConnectionTrajectory, ih, finiteConnectionMemoryFactor]
+      rw [pow_succ]
+      ring
+
+/-- For a constant readout, the deviation from the equilibrium
+connection value is multiplied by r at every step. -/
+theorem finiteConnectionTrajectory_const_equilibrium_error
+    (r λ a₀ c : ℝ) (hr : r ≠ 1) :
+    ∀ n,
+      finiteConnectionTrajectory r λ a₀ (fun _ => c) n -
+        λ * c / (1 - r) =
+      r ^ n * (a₀ - λ * c / (1 - r)) := by
+  intro n
+  rw [finiteConnectionTrajectory_const_readout,
+    finiteConnectionMemoryFactor_eq_geom r hr]
+  field_simp [hr]
+  ring
+
+/-- The exact constant-readout solution for each diagonal mode of
+a finite vector connection. -/
+theorem finiteVectorConnectionTrajectory_const_readout
+    {m : ℕ} (r : Fin m → ℝ) (λ : ℝ)
+    (a₀ c : Fin m → ℝ) (i : Fin m) :
+    ∀ n,
+      finiteVectorConnectionTrajectory r λ a₀
+        (fun _ => c) n i =
+      r i ^ n * a₀ i +
+        λ * c i * finiteConnectionMemoryFactor (r i) n := by
+  intro n
+  exact finiteConnectionTrajectory_const_readout
+    (r i) λ (a₀ i) (c i) n
+
+/-- The equilibrium deviation of every constant-readout mode
+decays by the exact factor rᵢⁿ. -/
+theorem finiteVectorConnectionTrajectory_const_equilibrium_error
+    {m : ℕ} (r : Fin m → ℝ) (λ : ℝ)
+    (a₀ c : Fin m → ℝ) (hr : ∀ i, r i ≠ 1) :
+    ∀ n i,
+      finiteVectorConnectionTrajectory r λ a₀
+        (fun _ => c) n i -
+          λ * c i / (1 - r i) =
+        r i ^ n * (a₀ i - λ * c i / (1 - r i)) := by
+  intro n i
+  exact finiteConnectionTrajectory_const_equilibrium_error
+    (r i) λ (a₀ i) (c i) (hr i) n
+
+
 end CRPCRD.Omnidirectional
