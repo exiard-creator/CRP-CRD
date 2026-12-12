@@ -495,8 +495,8 @@ theorem symmetricImplicitConnection_forced_finite_horizon_bound
         map_zero _
       have hlocal :
           ‖u (n + 1)‖ ≤ ‖u n + τ • f (n + 1)‖ := by
-        rw [hstep n, hzero] at hnonexp
-        simpa using hnonexp
+        rw [hstep n]
+        simpa [hzero] using hnonexp
       have htriangle :
           ‖u n + τ • f (n + 1)‖ ≤
             ‖u n‖ + τ * ‖f (n + 1)‖ := by
