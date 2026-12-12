@@ -213,4 +213,32 @@ theorem finiteQuantumDensityRate_eq_neg_boundaryFlux
         (finiteHermitianEdgeCurrent H ψ)
         (finiteHermitianEdgeCurrent_antisymmetric H ψ hH) S
 
+
+/-- The Hermitian edge current crossing a region boundary changes
+sign when the region and its complement are exchanged. -/
+theorem finiteHermitianCurrent_cutFlux_complement
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (hH : ∀ i j, H j i = Complex.conj (H i j))
+    (S : Finset (Fin n)) :
+    finiteCutFlux (finiteHermitianEdgeCurrent H ψ) Sᶜ =
+      -finiteCutFlux (finiteHermitianEdgeCurrent H ψ) S := by
+  exact finiteCutFlux_complement
+    (finiteHermitianEdgeCurrent H ψ)
+    (finiteHermitianEdgeCurrent_antisymmetric H ψ hH) S
+
+/-- The instantaneous density rates in a region and in its
+complement sum to zero for a Hermitian finite coupling. This is
+the partition-level conservation consequence of the discrete
+continuity equation. -/
+theorem finiteQuantumDensityRate_region_complement
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (hH : ∀ i j, H j i = Complex.conj (H i j))
+    (S : Finset (Fin n)) :
+    (∑ i ∈ S, finiteQuantumDensityDerivative H ψ i) +
+      (∑ i ∈ Sᶜ, finiteQuantumDensityDerivative H ψ i) = 0 := by
+  rw [finiteQuantumDensityRate_eq_neg_boundaryFlux H ψ hH S,
+    finiteQuantumDensityRate_eq_neg_boundaryFlux H ψ hH Sᶜ,
+    finiteHermitianCurrent_cutFlux_complement H ψ hH S]
+  ring
+
 end CRPCRD

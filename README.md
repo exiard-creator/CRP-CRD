@@ -923,3 +923,6 @@ The finite admissibility counterexamples also separate local entrywise condition
 ### Linear operations on abelian connection potentials
 
 CRPCRD/CoordinateAbelianCurvature.lean additionally proves that negating a differentiable connection potential negates its local curvature, and that subtracting two differentiable potentials subtracts their curvatures. Together with the existing addition law, this records the real-linear behavior of the local abelian curvature in its connection-potential argument. These remain pointwise Fréchet-calculus identities; they do not supply curvature pullback naturality, integration, or holonomy.
+
+
+The finite Hermitian-current development also proves that the flux across a region boundary reverses sign when the region is replaced by its complement, and that the instantaneous density-rate sums of the two complementary regions cancel. These are partition-level consequences of the finite discrete continuity equation; they are not a continuum PDE proof.
