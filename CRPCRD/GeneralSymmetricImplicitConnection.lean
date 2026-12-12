@@ -443,4 +443,27 @@ theorem symmetricImplicitConnectionResolventEquiv_inverse_coercive_lipschitz
   simpa [y₁, y₂, hpos] using hdiv
 
 
+/-- Constant forcing with an equilibrium is reduced to the homogeneous
+implicit step by subtracting the equilibrium. If
+uₙ = uₙ₊₁ + τ K (uₙ₊₁ - q), then the distance to q decays
+geometrically under a coercivity lower bound. This is the constant-
+readout forced implicit-Euler case. -/
+theorem symmetricImplicitConnection_forced_iterated_bound
+    (K : E →ₗ[ℝ] E)
+    (κ₀ τ : ℝ) (hκ : 0 < κ₀) (hτ : 0 ≤ τ)
+    (hcoercive : ∀ z, κ₀ * ‖z‖ ^ 2 ≤ @inner ℝ E _ (K z) z)
+    (u : ℕ → E) (q : E)
+    (hstep : ∀ n, u n = u (n + 1) + τ • K (u (n + 1) - q)) :
+    ∀ n, (1 + τ * κ₀) ^ n * ‖u n - q‖ ≤ ‖u 0 - q‖ := by
+  apply symmetricImplicitConnection_resolvent_iterated_bound
+    K κ₀ τ hκ hτ hcoercive (fun n => u n - q)
+  intro n
+  calc
+    u n - q =
+        (u (n + 1) + τ • K (u (n + 1) - q)) - q := by
+          rw [hstep n]
+    _ = (u (n + 1) - q) + τ • K (u (n + 1) - q) := by
+          simp [sub_add, add_sub]
+
+
 end CRPCRD.Omnidirectional
