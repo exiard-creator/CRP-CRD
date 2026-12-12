@@ -772,3 +772,10 @@ region equals the negative outward boundary flux. This is a finite
 control-volume conservation identity; it does not claim a continuum
 divergence theorem or resolve boundary conditions for the smooth
 field theory.
+
+
+The finite-region identity is also specialized to the Hermitian
+quantum current in `FiniteHermitianCurrent.lean`: the density-rate
+sum over any chosen vertex region equals the negative current crossing
+its boundary. The Hermitian assumption supplies the antisymmetry
+needed for cancellation of internal edges.

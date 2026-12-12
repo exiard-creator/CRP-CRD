@@ -151,4 +151,19 @@ theorem finiteQuantumTotalDensityDerivative_zero
   rw [finiteHermitianCurrent_total_divergence_zero H ψ hH] at hlocal
   simpa using hlocal
 
+
+
+/-- In a finite region, the Hermitian quantum density rate equals
+the negative outward flux of the induced edge current. This is the
+finite-graph control-volume form of the local continuity equation. -/
+theorem finiteQuantumDensityRate_eq_neg_boundaryFlux
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (hH : ∀ i j, H j i = Complex.conj (H i j))
+    (S : Finset (Fin n)) :
+    ∑ i ∈ S, finiteQuantumDensityDerivative H ψ i =
+      -finiteCutFlux (finiteHermitianEdgeCurrent H ψ) S := by
+  exact finiteDensityDerivative_sum_eq_neg_cutFlux
+    (finiteHermitianEdgeCurrent H ψ)
+    (finiteHermitianEdgeCurrent_antisymmetric H ψ hH) S
+
 end CRPCRD
