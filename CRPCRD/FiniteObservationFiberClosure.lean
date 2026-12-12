@@ -79,4 +79,35 @@ theorem identityEvolution_hasExactReducedEvolution
   intro s₁ s₂ h
   exact h
 
+
+/-- Any single estimate z for two targets x and y has worst-case
+error at least half their mutual distance. -/
+theorem twoTarget_worstError_lower_bound
+    {E : Type*} [NormedAddCommGroup E]
+    (x y z : E) :
+    ‖x - y‖ / 2 ≤ max ‖x - z‖ ‖y - z‖ := by
+  have htriangle : ‖x - y‖ ≤ ‖x - z‖ + ‖y - z‖ := by
+    calc
+      ‖x - y‖ = ‖(x - z) + (z - y)‖ := by congr 1 <;> abel
+      _ ≤ ‖x - z‖ + ‖z - y‖ := norm_add_le _ _
+      _ = ‖x - z‖ + ‖y - z‖ := by rw [norm_sub_rev]
+  have hx : ‖x - z‖ ≤ max ‖x - z‖ ‖y - z‖ := le_max_left _ _
+  have hy : ‖y - z‖ ≤ max ‖x - z‖ ‖y - z‖ := le_max_right _ _
+  linarith
+
+/-- Proposition 9.2: if two states have the same readout, every
+deterministic predictor based only on that readout incurs worst-case
+error at least half the distance between their target values. -/
+theorem twoState_prediction_error_lower_bound
+    {S Y E : Type*} [NormedAddCommGroup E]
+    (B : S → Y) (target : S → E)
+    (predictor : Y → E) (s₁ s₂ : S)
+    (hobs : B s₁ = B s₂) :
+    ‖target s₁ - target s₂‖ / 2 ≤
+      max ‖target s₁ - predictor (B s₁)‖
+          ‖target s₂ - predictor (B s₂)‖ := by
+  rw [hobs]
+  exact twoTarget_worstError_lower_bound
+    (target s₁) (target s₂) (predictor (B s₂))
+
 end CRPCRD.Omnidirectional
