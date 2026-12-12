@@ -321,3 +321,8 @@ CRPCRD.FiniteDimensionalIsometryExtension では、Mathlib の LinearIsometry.ex
 ### 有限多視点の正規方程式による昇格と誤差評価
 
 `CRPCRD/FiniteMultiviewPromotion.lean` を追加し、命題6.2および6.4の有限次元線形代数部分を形式化した。自己共役な情報作用素 H と正規方程式 `H x₀ = b` に対し、正定値性から x₀ が二次再構成目的関数の一意な最小点となることを示した。さらに coercivity 条件 `m‖e‖² ≤ ⟨He,e⟩` から、二乗誤差評価 `m²‖x̂−x*‖² ≤ ‖H x̂−b‖²` を導いた。これは昇格と安定性の線形代数的核心であり、較正済み ray projector の組み立て、visibility likelihood、Gaussian 共分散解釈は未形式化。Leanビルド検証は未実施。
+
+
+### 要因計画による位相コントラストと nuisance 項の相殺
+
+`CRPCRD/FiniteFactorialPhaseContrast.lean` を追加し、命題14.1の4条件 double-odd contrast を形式化した。準備した位相流とループ向きの積に対応する項が正確に `k₀ A` を与え、ループだけに依存する項と準備だけに依存する項が相殺されることを証明した。全体の contrast は `k₀ A` と残差相互作用の contrast の和となり、いずれか一方の符号に対して偶関数である残差も相殺される。位相流反転・ループ反転はいずれも理想信号の符号を反転し、整列勾配条件 `A = 0` は代数的 null となる。物理的な短時間 radial profile と実験検証は証明対象外。Leanビルド検証は未実施。
