@@ -88,6 +88,11 @@ def alternatingPairFactorN
     simp [Finset.sum_add_distrib, add_smul, smul_add]
   map_smul' a b := by
     simp only [Finset.mul_sum, mul_smul, smul_smul]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro i hi
+    apply Finset.sum_congr rfl
+    intro j hj
     simp [mul_comm, mul_left_comm, mul_assoc]
 
 /-- The ordered double sum of basis-pair readouts reconstructs

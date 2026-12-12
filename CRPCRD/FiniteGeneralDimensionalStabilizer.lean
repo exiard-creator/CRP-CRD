@@ -261,7 +261,7 @@ theorem coordinate_stabilizer_equivariant_bilinear_return_vanishes
     rw [hR0, hR1]
     simp only [LinearMap.map_neg]
     rw [halt]
-    simp [halt]
+    simp
   have hfix01 :
       coordinatePlaneQuarterTurn
         (⟨0, by omega⟩ : Fin n) ⟨1, by omega⟩ (T e0 e1) =
@@ -281,8 +281,8 @@ theorem coordinate_stabilizer_equivariant_bilinear_return_vanishes
     have h1 := coordinatePlaneQuarterTurn_basis_fixed
       (⟨2, by omega⟩ : Fin n) k
       (⟨1, by omega⟩ : Fin n)
-      (by intro h; have hv := congrArg Fin.val h; simp at hv; omega)
-      (by intro h; have hv := congrArg Fin.val h; simp at hv; omega)
+      (by intro h; have hv := congrArg Fin.val h; simp at hv)
+      (by intro h; have hv := congrArg Fin.val h; simp at hv)
     have h := hequiv2k k hk e0 e1
     rw [h0, h1] at h
     exact h.symm
