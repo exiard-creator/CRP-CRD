@@ -134,4 +134,26 @@ theorem abstract_unitaryInvariant_branchWeight_eq_normSq
         max_eq_right (norm_nonneg x)]
     _ = ‖x‖ ^ 2 := hquadratic ‖x‖ (norm_nonneg x)
 
+
+/-- Finite-dimensional Theorem 8.14 with unitary transitivity
+discharged by the explicit finite-dimensional extension theorem.
+The orthogonal unit direction is retained as a geometric witness;
+the theorem does not assume the radial functional equation. -/
+theorem finiteDimensional_unitaryInvariant_branchWeight_eq_normSq
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [FiniteDimensional ℂ E]
+    (w : E → ℝ) (e f : E)
+    (he : ‖e‖ = 1) (hf : ‖f‖ = 1)
+    (hef : ⟪e, f⟫_ℂ = 0)
+    (hunitary : ∀ U : E ≃ₗᵢ[ℂ] E, ∀ x : E, w (U x) = w x)
+    (horthAdd : ∀ x y : E, ⟪x, y⟫_ℂ = 0 →
+      w (x + y) = w x + w y)
+    (hnormalized : w e = 1)
+    (hnonneg : ∀ x, 0 ≤ w x) :
+    ∀ x : E, w x = ‖x‖ ^ 2 := by
+  exact abstract_unitaryInvariant_branchWeight_eq_normSq
+    w e f he hf hef
+    finiteDimensional_unitary_transitive_on_norm_spheres
+    hunitary horthAdd hnormalized hnonneg
+
 end CRPCRD
