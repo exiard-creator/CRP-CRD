@@ -777,7 +777,7 @@ summability assumption on the forcing sequence. -/
 theorem symmetricImplicitConnection_forced_coercive_uniform_bound
     [FiniteDimensional ℝ E]
     (K : E →ₗ[ℝ] E)
-    (κ₀ τ C : ℝ) (hκ : 0 < κ₀) (hτ : 0 ≤ τ) (hC : 0 ≤ C)
+    (κ₀ τ C : ℝ) (hκ : 0 < κ₀) (hτ : 0 ≤ τ)
     (hcoercive : ∀ z, κ₀ * ‖z‖ ^ 2 ≤ @inner ℝ E _ (K z) z)
     (f : ℕ → E) (u : ℕ → E)
     (hforce : ∀ n, ‖f n‖ ≤ C)
