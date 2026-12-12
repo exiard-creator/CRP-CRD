@@ -38,7 +38,12 @@ theorem gaugeTransform_cocycle
     (i j k : V) :
     gaugeTransform h g j k * gaugeTransform h g i j =
       gaugeTransform h g i k := by
-  simp [gaugeTransform, mul_assoc, hcocycle]
+  unfold gaugeTransform
+  calc
+    (h k * g j k * (h j)⁻¹) *
+        (h j * g i j * (h i)⁻¹) =
+      h k * (g j k * g i j) * (h i)⁻¹ := by group
+    _ = h k * g i k * (h i)⁻¹ := by rw [hcocycle]
 
 /--
 Applying gauge changes h and then k is the same as applying the
@@ -167,8 +172,9 @@ theorem pathTransport_reverse
   | nil =>
       simp [reversePathVertices, pathTransport]
   | cons next rest ih =>
-      simp [reversePathVertices, pathTransport_append, ih,
-        pathTransport, hinv, mul_inv_rev, mul_assoc]
+      rw [reversePathVertices, pathTransport_append]
+      rw [ih next]
+      simp [pathTransport, hinv, mul_inv_rev, mul_assoc]
 
 /--
 For two finite paths with the same start and endpoint, traversing the
@@ -189,7 +195,7 @@ theorem pathTransport_relative_loop
           (pathTransport g start second).1 := by
   rw [pathTransport_append]
   dsimp
-  rw [← hend]
+  rw [hend]
   rw [pathTransport_reverse g hinv start first]
   rfl
 

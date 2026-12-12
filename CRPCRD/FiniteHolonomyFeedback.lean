@@ -60,9 +60,7 @@ theorem discretePathIntegral_add
   induction vertices generalizing start with
   | nil => simp [discretePathIntegral]
   | cons next rest ih =>
-      rw [discretePathIntegral]
-      rw [discretePathIntegral]
-      rw [ih]
+      simp [discretePathIntegral, ih]
       ring
 
 /-- Additive path transport respects scalar multiplication. -/

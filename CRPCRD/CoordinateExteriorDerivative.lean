@@ -108,7 +108,7 @@ theorem coordinateExteriorDerivative_pullback_linear
         (pullbackOneForm (fun y : E => q y) A) x u v =
       coordinateExteriorDerivative A (q x) (q u) (q v) := by
   let C : (F →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) :=
-    ContinuousLinearMap.compL ℝ E F ℝ q
+    ContinuousLinearMap.precompL ℝ E F ℝ q
   have hC : DifferentiableAt ℝ C (A (q x)) := C.differentiableAt
   have hCA : DifferentiableAt ℝ (fun z : F => C (A z)) (q x) :=
     hC.comp hA
@@ -121,14 +121,14 @@ theorem coordinateExteriorDerivative_pullback_linear
             rw [fderiv_comp x hCA q.differentiableAt]
       _ = fderiv ℝ A (q x) (q w) (q z) := by
             rw [fderiv_comp (q x) hC hA]
-            simp [C, ContinuousLinearMap.compL_apply,
+            simp [C, ContinuousLinearMap.precompL_apply,
               ContinuousLinearMap.comp_apply]
   change
     (fderiv ℝ (fun y : E => C (A (q y))) x u) v -
       (fderiv ℝ (fun y : E => C (A (q y))) x v) u =
         coordinateExteriorDerivative A (q x) (q u) (q v)
   rw [hderiv u v, hderiv v u]
-  rfl
+  simp [Function.comp_def, ContinuousLinearMap.comp_apply]
 
 /-- Naturality of the coordinate exterior derivative under an
 affine pullback. The map has the form q(y) = L(y) + b, so its
@@ -155,7 +155,7 @@ theorem coordinateExteriorDerivative_pullback_affine
   have hpb : pullbackOneForm q A = fun y => C (A (q y)) := by
     funext y
     simp [pullbackOneForm, C, hqderiv y,
-      ContinuousLinearMap.compL_apply]
+      ContinuousLinearMap.precompL_apply]
   have hC : DifferentiableAt ℝ C (A (q x)) := C.differentiableAt
   have hCA : DifferentiableAt ℝ (fun z : F => C (A z)) (q x) :=
     hC.comp hA
@@ -168,7 +168,7 @@ theorem coordinateExteriorDerivative_pullback_affine
             rw [fderiv_comp x hCA hqdiff, hqderiv x]
       _ = fderiv ℝ A (q x) (L w) (L z) := by
             rw [fderiv_comp (q x) hC hA]
-            simp [C, ContinuousLinearMap.compL_apply,
+            simp [C, ContinuousLinearMap.precompL_apply,
               ContinuousLinearMap.comp_apply]
   rw [hpb]
   change

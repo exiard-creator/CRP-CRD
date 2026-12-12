@@ -53,6 +53,8 @@ def diagonalDensityScale (α β γ : ℝ) : ℝ :=
 
 theorem diagonalDensityScale_pos (α β γ : ℝ) :
     0 < diagonalDensityScale α β γ := by
+  unfold diagonalDensityScale
+  apply one_div_pos.mpr
   positivity
 
 theorem diagonalDensityPerturbation_bound₁ (α β γ : ℝ) :

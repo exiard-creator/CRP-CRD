@@ -68,6 +68,7 @@ theorem pullbackDifferentialForm_comp
   simp only [pullbackDifferentialForm,
     ContinuousAlternatingMap.compContinuousLinearMap_apply]
   rw [fderiv_comp x hq hr]
+  simp [Function.comp_def, ContinuousLinearMap.comp_apply]
 
 /-- Pullback of arbitrary-degree forms is additive in the form. -/
 theorem pullbackDifferentialForm_add
@@ -139,7 +140,13 @@ theorem pullbackDifferentialForm_id
     {k : ℕ} (ω : RealDifferentialForm E k) (x : E) :
     pullbackDifferentialForm (fun y : E => y) ω x = ω x := by
   ext v
-  simp [pullbackDifferentialForm]
+  classical
+  let i : Fin k := ⟨0, hk⟩
+  have hω : (ω c) (fun _ : Fin k => (0 : F)) = 0 := by
+    have h := (ω c).map_update_smul'
+      (fun _ : Fin k => (0 : F)) i (0 : ℝ) (0 : F)
+    simpa using h
+  simp [pullbackDifferentialForm, hω]
 
 
 /-- Under global differentiability assumptions, pullback functoriality
@@ -373,7 +380,7 @@ theorem pullbackDifferentialForm_const
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     (q : E → F) (c : F) (hq : ∀ y, q y = c)
-    {k : ℕ} (ω : RealDifferentialForm F k) (x : E) :
+    {k : ℕ} (hk : 0 < k) (ω : RealDifferentialForm F k) (x : E) :
     pullbackDifferentialForm q ω x = 0 := by
   have hqEq : q = fun _ : E => c := funext hq
   subst q
