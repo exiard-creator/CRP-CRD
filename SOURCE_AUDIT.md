@@ -2095,3 +2095,13 @@ This is the correct ordered factorization for the declared
 path-transport convention; it does not assume that the group is
 Abelian. The result remains finite and algebraic, with no continuum
 surface-holonomy claim.
+
+
+Additional pullback compatibility was added for the alternative
+j--l diagonal subdivision and for gauge conjugation of quadrilateral
+holonomy. In the j--l formula, the conjugating edge transport is
+pulled back along with the two triangular holonomies. The gauge
+identity likewise uses the pulled-back vertex gauge at the original
+basepoint. These are formal finite-graph consequences of the
+existing transport laws and make no claim about smooth bundles or
+differential-form curvature.

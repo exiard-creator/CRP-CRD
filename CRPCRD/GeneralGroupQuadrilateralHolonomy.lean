@@ -113,4 +113,43 @@ theorem groupQuadrilateralHolonomy_split_jl
   rw [hA i j, hA j l]
   group
 
+
+/-- The second diagonal factorization is also preserved by pullback.
+The conjugating edge and the triangle based at the second vertex are
+both pulled back, so the basepoint correction is retained exactly. -/
+theorem groupQuadrilateralHolonomy_pullback_split_jl
+    {M Q : Type*} (q : M → Q)
+    (A : GroupEdgeTransport Q G)
+    (hA : ∀ x y, A y x = (A x y)⁻¹)
+    (x y z w : M) :
+    groupQuadrilateralHolonomy
+      (groupPullbackEdgeTransport q A) x y z w =
+    groupTriangleHolonomy
+      (groupPullbackEdgeTransport q A) x y w *
+      ((groupPullbackEdgeTransport q A) y x *
+        groupTriangleHolonomy
+          (groupPullbackEdgeTransport q A) y z w *
+        (groupPullbackEdgeTransport q A) x y) := by
+  exact groupQuadrilateralHolonomy_split_jl
+    (groupPullbackEdgeTransport q A)
+    (by intro a b; exact hA (q a) (q b)) x y z w
+
+/-- Gauge conjugation of quadrilateral holonomy is compatible with
+pullback of both the edge transport and the vertex gauge. -/
+theorem groupQuadrilateralHolonomy_pullback_gauge_conjugate
+    {M Q : Type*} (q : M → Q)
+    (A : GroupEdgeTransport Q G) (u : Q → G)
+    (x y z w : M) :
+    groupQuadrilateralHolonomy
+        (groupPullbackEdgeTransport q (groupEdgeGaugeTransform A u))
+        x y z w =
+      u (q x) *
+        groupQuadrilateralHolonomy
+          (groupPullbackEdgeTransport q A) x y z w *
+        (u (q x))⁻¹ := by
+  rw [groupQuadrilateralHolonomy_pullback,
+    groupQuadrilateralHolonomy_gauge_conjugate,
+    groupQuadrilateralHolonomy_pullback]
+  rfl
+
 end CRPCRD.Omnidirectional

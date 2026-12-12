@@ -867,3 +867,6 @@ The internal backtrack reduction is also recorded at the level of path endpoints
 
 
 The same quadrilateral module also proves the second diagonal factorization. For the diagonal j--l, the triangle based at j must first be transported back to the quadrilateral base vertex i; the resulting conjugation by the edge transport i → j is retained explicitly. This makes the non-Abelian order and basepoint dependence visible rather than incorrectly treating holonomies as commuting scalars.
+
+
+The non-Abelian quadrilateral results now include pullback compatibility for both diagonal subdivisions, including the basepoint-conjugation correction in the j--l decomposition. Gauge conjugation of the quadrilateral holonomy is also shown to commute with pullback of the edge and gauge data. These are still identities for finite vertex maps and group-valued edge transports, not a construction of smooth principal bundles or differential-form curvature.
