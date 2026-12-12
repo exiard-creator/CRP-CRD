@@ -1806,3 +1806,6 @@ The same module now also proves two consequences of the inverse law. A path foll
 ### Proposition 22.17 — finite winding and connection circulation
 
 `FiniteWinding.lean` now defines a sampled connection integral and a finite covariant circulation for a lifted phase path. It proves that the circulation splits into the endpoint phase increment scaled by ℏ/m minus the connection transport, and that an integer winding label N gives the contribution (ℏ/m)·2πN minus that transport. This is a finite sampled-path analogue of equation (251). It does not formalize smooth differential forms, the continuum Stokes step to curvature flux in equation (252), or topological degree of a continuous circle-valued field. Lean build verification is pending.
+
+
+The nodal normal-form formalization was further completed with an iff criterion: the family has a transverse zero exactly for nonnegative parameter. A classification theorem states that every zero is either the singular critical origin or one of the two positive-parameter square-root branches. The normal-velocity module documentation was also corrected to reflect the newly added uniqueness theorem.
