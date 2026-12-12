@@ -384,7 +384,7 @@ theorem unitPhase_contrast_pos
     (u : ℂ) (hu : Complex.normSq u = 1) (hune : u ≠ 1) :
     0 < 2 * (1 - u.re) := by
   have hpos : 0 < Complex.normSq (1 - u) :=
-    (Complex.normSq_pos).2 (sub_ne_zero.mpr hune)
+    (Complex.normSq_pos).2 (sub_ne_zero.mpr hune.symm)
   rw [unitPhase_contrast_normSq u hu] at hpos
   exact hpos
 
@@ -420,8 +420,8 @@ theorem darkFringe_separates_from_zero
         twoPathReadout (twoPathPhaseShift u (0, 0)) := by
   constructor
   · simp [darkFringeState, twoPathReadout]
-  · rw [twoPathPhaseShift_zero, twoPathReadout]
-    exact darkFringeState_shifted_readout_ne_zero hA u hu
+  · simpa [twoPathPhaseShift_zero, twoPathReadout] using
+      darkFringeState_shifted_readout_ne_zero hA u hu
 
 
 end

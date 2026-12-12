@@ -156,8 +156,10 @@ theorem finiteModeDiscardedTailEnergy_nonneg
   unfold finiteModeDiscardedTailEnergy
   apply Finset.sum_nonneg
   intro i hi
-  by_cases h : P i <;> simp [h]
-  exact mul_nonneg (heigenvalue i) (sq_nonneg (f i))
+  by_cases h : P i
+  · simp [h]
+  · simp [h]
+    exact mul_nonneg (heigenvalue i) (sq_nonneg (f i))
 
 /-- The finite retained-energy truncation error is exactly the
 discarded spectral tail. -/
@@ -253,6 +255,10 @@ theorem finiteModeDiscardedTailEnergy_heat_antitone
         0 ≤ Real.exp (-κ * t₁ * eigenvalue i) := by positivity
     have hexp₂_nonneg :
         0 ≤ Real.exp (-κ * t₂ * eigenvalue i) := by positivity
+    have hexp₁_nonneg :
+        0 ≤ Real.exp (-κ * t₁ * eigenvalue i) := by positivity
+    have hexp₂_nonneg :
+        0 ≤ Real.exp (-κ * t₂ * eigenvalue i) := by positivity
     have hsquare :
         (Real.exp (-κ * t₂ * eigenvalue i)) ^ 2 ≤
           (Real.exp (-κ * t₁ * eigenvalue i)) ^ 2 := by
@@ -284,6 +290,8 @@ theorem finiteModeDirichletEnergy_heat_antitone
     nlinarith [hprod]
   have hexp₁_nonneg :
       0 ≤ Real.exp (-κ * t₁ * eigenvalue i) := by positivity
+  have hexp₂_nonneg :
+      0 ≤ Real.exp (-κ * t₂ * eigenvalue i) := by positivity
   have hsquare :
       (Real.exp (-κ * t₂ * eigenvalue i)) ^ 2 ≤
         (Real.exp (-κ * t₁ * eigenvalue i)) ^ 2 := by
@@ -350,41 +358,53 @@ theorem finiteModeDiscardedTailEnergy_heat_gap_bound
   have hfactor :
       Real.exp (-κ * t * μ) ^ 2 =
         Real.exp (-2 * κ * t * μ) := by
-    rw [← Real.exp_add]
+    rw [pow_two, ← Real.exp_add]
     congr 1
     ring
-  rw [← Finset.mul_sum]
-  apply Finset.sum_le_sum
-  intro i hi
-  by_cases hP : P i
-  · simp [hP]
-  · simp only [if_neg hP]
-    have harg :
-        -κ * t * eigenvalue i ≤ -κ * t * μ := by
-      have hmul := mul_le_mul_of_nonneg_left (hgap i hP)
-        (mul_nonneg hκ ht)
-      nlinarith [hmul]
-    have hexp :
-        Real.exp (-κ * t * eigenvalue i) ≤ Real.exp (-κ * t * μ) :=
-      Real.exp_le_exp.mpr harg
-    have hsquare :
-        (Real.exp (-κ * t * eigenvalue i)) ^ 2 ≤
-          (Real.exp (-κ * t * μ)) ^ 2 := by
-      nlinarith [sq_nonneg
-        (Real.exp (-κ * t * μ) -
-          Real.exp (-κ * t * eigenvalue i))]
-    have hweighted := mul_le_mul_of_nonneg_left hsquare (heigenvalue i)
-    have hfield := mul_le_mul_of_nonneg_right hweighted
-      (sq_nonneg (f i))
-    calc
-      eigenvalue i * (Real.exp (-κ * t * eigenvalue i) * f i) ^ 2 ≤
-          eigenvalue i * (Real.exp (-κ * t * μ)) ^ 2 * (f i) ^ 2 := by
-            simpa [mul_pow, mul_assoc, mul_left_comm, mul_comm] using hfield
-      _ = Real.exp (-2 * κ * t * μ) * (eigenvalue i * (f i) ^ 2) := by
+  calc
+    (∑ i, if P i then 0 else
+      eigenvalue i * (Real.exp (-κ * t * eigenvalue i) * f i) ^ 2) ≤
+      ∑ i, Real.exp (-2 * κ * t * μ) *
+        (if P i then 0 else eigenvalue i * (f i) ^ 2) := by
+      apply Finset.sum_le_sum
+      intro i hi
+      by_cases hP : P i
+      · simp [hP]
+      · simp only [if_neg hP]
+        have harg : -κ * t * eigenvalue i ≤ -κ * t * μ := by
+          have hmul := mul_le_mul_of_nonneg_left (hgap i hP)
+            (mul_nonneg hκ ht)
+          nlinarith [hmul]
+        have hexp :
+            Real.exp (-κ * t * eigenvalue i) ≤
+              Real.exp (-κ * t * μ) :=
+          Real.exp_le_exp.mpr harg
+        have hnonneg₁ :
+            0 ≤ Real.exp (-κ * t * eigenvalue i) := by positivity
+        have hnonneg₂ :
+            0 ≤ Real.exp (-κ * t * μ) := by positivity
+        have hsquare :
+            (Real.exp (-κ * t * eigenvalue i)) ^ 2 ≤
+              (Real.exp (-κ * t * μ)) ^ 2 := by
+          nlinarith [sq_nonneg
+            (Real.exp (-κ * t * μ) -
+              Real.exp (-κ * t * eigenvalue i))]
+        calc
+          eigenvalue i *
+              (Real.exp (-κ * t * eigenvalue i) * f i) ^ 2 =
+            (eigenvalue i *
+              (Real.exp (-κ * t * eigenvalue i)) ^ 2) * (f i) ^ 2 := by ring
+          _ ≤ (eigenvalue i *
+              (Real.exp (-κ * t * μ)) ^ 2) * (f i) ^ 2 := by
+            exact mul_le_mul_of_nonneg_right
+              (mul_le_mul_of_nonneg_left hsquare (heigenvalue i))
+              (sq_nonneg (f i))
+          _ = Real.exp (-2 * κ * t * μ) *
+              (eigenvalue i * (f i) ^ 2) := by
             rw [← hfactor]
             ring
-
-
-end
+    _ = Real.exp (-2 * κ * t * μ) *
+        (∑ i, if P i then 0 else eigenvalue i * (f i) ^ 2) := by
+      rw [Finset.mul_sum]
 
 end CRPCRD.Omnidirectional
