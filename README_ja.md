@@ -427,3 +427,7 @@ coercivity による一段階評価を、任意の離散軌道に反復適用す
 ### 定常 forcing に対する平衡点への収束
 
 一般の対称 implicit connection モジュールに、平衡点 `q` を差し引いた定常 forcing の軌道評価を追加した。漸化式 `uₙ = uₙ₊₁ + τK(uₙ₊₁−q)` に対して、`(1+τκ₀)ⁿ‖uₙ−q‖ ≤ ‖u₀−q‖` を証明する。これは coercivity のもとでの定常 readout に対する forced implicit-Euler 系であり、`K` の対角化や行和収縮条件を必要としない。平衡点が与えられていることを仮定し、時間依存 forcing や連続時間 trace-class 方程式までは扱わない。
+
+### 時間依存 forcing に対する有限時間 variation-of-constants 評価
+
+有限次元 implicit scheme に、任意の時間依存 forcing 増分に対する評価を追加した。`uₙ₊₁ = Rτ⁻¹(uₙ + τfₙ₊₁)` のとき、`‖uₙ‖ ≤ ‖u₀‖ + τ∑ₖ₌₁ⁿ‖fₖ‖` を証明する。逆 resolvent の非拡大性と三角不等式を使うため、forcing が定常であることや、あらかじめ平衡点が与えられていることを必要としない。これは有限時間の離散 variation-of-constants 評価であり、定理11.1の連続時間積分評価そのものではない。
