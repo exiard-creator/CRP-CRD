@@ -655,3 +655,6 @@ The constant-readout result also gives the exact absolute error from equilibrium
 
 
 The finite feedback evolution now also has an accumulated-phase theorem: after (n) updates, the density state is the initial state conjugated by the sum of all connection-dependent phase increments. This records the exact composition of the finite unitary updates.
+
+
+For the created pair, the two signed transverse Jacobians sum exactly to zero and have equal absolute magnitude. This is the local orientation-balance identity of the normal form, not a global degree theorem for arbitrary fields.
