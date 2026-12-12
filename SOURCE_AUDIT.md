@@ -1415,3 +1415,15 @@ the Euclidean estimate from the smallest eigenvalue (k_*), prove the
 trace-class commutator evolution, or establish local/global existence,
 uniqueness, positivity preservation for the full coupled flow, or
 finite-time Lipschitz dependence. Lean build verification is pending.
+
+
+The same module also proves an ambient inner-product norm identity
+for the implicit step:
+\(\langle y+τKy,y+τKy\rangle =
+\langle y,y\rangle + 2τ\langle Ky,y\rangle +
+τ^2\langle Ky,Ky\rangle\).
+Under positive semidefiniteness and (τ≥0), this yields
+nonexpansiveness of the resolvent step in the Hilbert norm, in addition
+to monotonicity of the K-energy. This is still a one-step algebraic
+result and does not establish the continuous semigroup estimate (114).
+Lean build verification is pending.
