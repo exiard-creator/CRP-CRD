@@ -223,6 +223,8 @@ theorem symmetricImplicitConnection_resolvent_coercive_bound
     have hτk : 0 ≤ τ * κ₀ := mul_nonneg hτ hκ.le
     have hscaled := mul_le_mul_of_nonneg_left hk hτ
     rw [hself]
+    have hstar : starRingEnd ℝ τ = τ := by simp
+    rw [hstar]
     nlinarith [hτk, hscaled]
   have hprod :
       ((1 + τ * κ₀) * ‖dy‖) * ‖dy‖ ≤ ‖dx‖ * ‖dy‖ := by
