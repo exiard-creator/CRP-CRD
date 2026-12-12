@@ -1,0 +1,88 @@
+import Mathlib
+
+/-!
+# Finite pinhole-stereo disparity
+
+Coordinate formalization of equations (155)–(157) and
+Proposition 14.1 in "Complementary Relational Dynamics and
+Three-Dimensional Closure".
+
+The result is purely geometric: it records the disparity convention
+and its sign under exchange of the two viewpoints. It does not
+formalize image matching, calibration uncertainty, or a physical
+depth estimator.
+-/
+
+namespace CRPCRD
+
+/-- Left image coordinate for a rectified pinhole stereo pair. -/
+def stereoLeftCoordinate (f X Z : ℝ) : ℝ :=
+  f * X / Z
+
+/-- Right image coordinate for a rectified pinhole stereo pair
+with positive baseline B. -/
+def stereoRightCoordinate (f B X Z : ℝ) : ℝ :=
+  f * (X - B) / Z
+
+/-- Disparity under the convention d = xL - xR. -/
+def stereoDisparity (f B X Z : ℝ) : ℝ :=
+  stereoLeftCoordinate f X Z -
+    stereoRightCoordinate f B X Z
+
+/-- Exchanging viewpoints reverses the signed disparity. -/
+def stereoDisparityAfterExchange (f B X Z : ℝ) : ℝ :=
+  stereoRightCoordinate f B X Z -
+    stereoLeftCoordinate f X Z
+
+/-- The pinhole disparity is exactly fB/Z. -/
+theorem stereoDisparity_eq_fB_div_Z
+    (f B X Z : ℝ) (hZ : Z ≠ 0) :
+    stereoDisparity f B X Z = f * B / Z := by
+  unfold stereoDisparity stereoLeftCoordinate stereoRightCoordinate
+  field_simp
+  <;> ring
+
+/-- The exchanged-view disparity is the negative of the original. -/
+theorem stereoDisparityAfterExchange_eq_neg
+    (f B X Z : ℝ) :
+    stereoDisparityAfterExchange f B X Z =
+      -stereoDisparity f B X Z := by
+  unfold stereoDisparityAfterExchange stereoDisparity
+  ring
+
+/-- Under positive focal length, baseline, and depth, disparity is
+strictly positive in the chosen left-minus-right convention. -/
+theorem stereoDisparity_pos
+    (f B X Z : ℝ)
+    (hf : 0 < f) (hB : 0 < B) (hZ : 0 < Z) :
+    0 < stereoDisparity f B X Z := by
+  rw [stereoDisparity_eq_fB_div_Z f B X Z (ne_of_gt hZ)]
+  exact div_pos (mul_pos hf hB) hZ
+
+/-- Nonzero disparity reconstructs depth by the inverse formula
+Z = fB/d. -/
+theorem stereoDepth_reconstruction
+    (f B X Z : ℝ)
+    (hZ : Z ≠ 0) (hdisparity : stereoDisparity f B X Z ≠ 0) :
+    Z = f * B / stereoDisparity f B X Z := by
+  rw [stereoDisparity_eq_fB_div_Z f B X Z hZ]
+  field_simp
+  <;> ring
+
+/-- The magnitude of disparity is unchanged by viewpoint exchange. -/
+theorem stereoDisparityAfterExchange_abs
+    (f B X Z : ℝ) :
+    |stereoDisparityAfterExchange f B X Z| =
+      |stereoDisparity f B X Z| := by
+  rw [stereoDisparityAfterExchange_eq_neg]
+  exact abs_neg _
+
+/-- Swapping viewpoints twice restores the original disparity. -/
+theorem stereoDisparity_doubleExchange
+    (f B X Z : ℝ) :
+    -stereoDisparityAfterExchange f B X Z =
+      stereoDisparity f B X Z := by
+  rw [stereoDisparityAfterExchange_eq_neg]
+  ring
+
+end CRPCRD
