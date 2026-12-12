@@ -1818,3 +1818,6 @@ The discrete pullback module now states the path-holonomy bridge explicitly: tra
 
 
 For constant readout, the finite feedback result now includes an exact absolute-error identity and a nonincreasing-error theorem for (0 le r < 1). The deviation from equilibrium is precisely (r^n) times the initial deviation, so the discrete scalar recurrence is contractive toward its equilibrium. This does not establish convergence rates or stability for the full continuous operator-valued feedback system beyond the finite model.
+
+
+The finite coupled feedback module also now proves an exact phase-accumulation identity: its density component at step n equals the initial density conjugated by the sum of the connection-dependent phase increments over all preceding steps. This makes explicit how the feedback trajectory composes its unitary relational updates. It is a finite two-level/discrete-time identity and does not establish the corresponding infinite-dimensional continuous-time evolution.
