@@ -515,3 +515,9 @@ trajectory now has the closed form
 between its initial value and the forced equilibrium `λjᵢ/κᵢ`.
 This is an exact finite-mode identity, not a continuous-time solution
 of the full coupled trace-class system. Lean build verification is pending.
+
+
+The constant-readout formula also identifies the exact stationary
+case: when every initial mode is already `a₀,ᵢ = λjᵢ/κᵢ`, the entire
+discrete trajectory remains at that equilibrium for all n. This is
+an algebraic invariance result for the diagonal recurrence.
