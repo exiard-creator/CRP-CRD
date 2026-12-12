@@ -949,3 +949,13 @@ potential are globally differentiable. The exact-form closure result
 uses the field-level chain-rule theorem directly before differentiating
 the resulting one-form. This makes the equality scope explicit and
 avoids relying on a pointwise identity as a field identity.
+
+
+### Field-level affine pullback formulas
+
+The affine pullback formulas for one-forms and arbitrary finite-degree
+forms are now also available as equalities of complete fields, rather
+than only pointwise statements. The affine map's translation affects
+the base point, while its fixed linear part acts on tangent arguments.
+These are structural identities for pullback; they do not extend the
+exterior-derivative naturality theorem beyond the affine case.

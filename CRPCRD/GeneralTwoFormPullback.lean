@@ -156,6 +156,21 @@ theorem pullbackDifferentialForm_comp_fun
   exact pullbackDifferentialForm_comp q r ω x (hq (r x)) (hr x)
 
 
+/-- The affine pullback formula for arbitrary-degree forms holds
+as an equality of complete differential-form fields. -/
+theorem pullbackDifferentialForm_affine_fun
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (L : E →L[ℝ] F) (b : F)
+    (hq : ∀ y, q y = L y + b) {k : ℕ}
+    (ω : RealDifferentialForm F k) :
+    pullbackDifferentialForm q ω =
+      fun x => ω.compContinuousLinearMap L := by
+  funext x
+  exact pullbackDifferentialForm_affine q L b hq ω x
+
+
 /-- A continuous real two-form on a real normed vector space. -/
 abbrev RealTwoForm (E : Type*)
     [NormedAddCommGroup E] [NormedSpace ℝ E] :=

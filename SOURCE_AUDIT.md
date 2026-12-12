@@ -2413,3 +2413,12 @@ global differentiability assumptions. The exact-form closure proof
 uses this field-level identity. These additions do not establish
 general nonlinear curvature naturality for arbitrary one-forms;
 that remains a separate second-derivative cancellation result.
+
+
+### Global affine pullback interfaces
+
+The affine pullback identities for one-forms and arbitrary-degree
+forms have been lifted to field-level equalities by function
+extensionality. This records the base-point and tangent-map roles
+separately and provides a reusable interface for subsequent calculus.
+The general nonlinear exterior-derivative naturality gap remains.

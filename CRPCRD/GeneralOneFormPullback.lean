@@ -220,4 +220,17 @@ theorem pullbackOneForm_gauge_shift_fun
   exact pullbackOneForm_gauge_shift q A χ x
     (hχ (q x)) (hq x)
 
+
+/-- The affine one-form pullback formula holds as an equality of
+complete one-form fields. -/
+theorem pullbackOneForm_affine_fun
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (L : E →L[ℝ] F) (b : F)
+    (hq : ∀ y, q y = L y + b) (A : RealOneForm F) :
+    pullbackOneForm q A = fun x => (A (L x + b)).comp L := by
+  funext x
+  exact pullbackOneForm_affine q L b hq A x
+
 end CRPCRD.Omnidirectional
