@@ -71,7 +71,6 @@ theorem finiteDoubleOddContrast_residual_zero_of_even_flow
     (heven : ∀ s, E k₀ s = E (-k₀) s) :
     finiteDoubleOddContrast E k₀ = 0 := by
   unfold finiteDoubleOddContrast
-  dsimp
   rw [heven 1, heven (-1)]
   ring
 
@@ -82,7 +81,6 @@ theorem finiteDoubleOddContrast_residual_zero_of_even_loop
     (heven : ∀ k, E k 1 = E k (-1)) :
     finiteDoubleOddContrast E k₀ = 0 := by
   unfold finiteDoubleOddContrast
-  dsimp
   rw [heven k₀, heven (-k₀)]
   ring
 

@@ -144,7 +144,7 @@ theorem squaredRadiusBranchProfile_natCast
       simp only [zero_add] at hzero
       have hp : squaredRadiusBranchProfile f 0 = 0 := by
         nlinarith [hzero]
-      linarith [hp]
+      simpa [hp]
   | succ n ih =>
       have hn : 0 ≤ (n : ℝ) := Nat.cast_nonneg n
       have h := hadd (n : ℝ) 1 hn (by norm_num)
@@ -284,7 +284,7 @@ theorem squaredRadiusBranchProfile_eq_at_limit_of_rational_sequence
     (x : ℝ) (q : ℕ → ℝ)
     (hq_rational : ∀ n, ∃ m k : ℕ, 0 < k ∧
       q n = (m : ℝ) / (k : ℝ))
-    (hq_limit : Filter.Tendsto q atTop (Filter.nhds x))
+    (hq_limit : Filter.Tendsto q atTop (nhds x))
     (hcontinuous :
       ContinuousAt (squaredRadiusBranchProfile f) x) :
     squaredRadiusBranchProfile f x = x := by

@@ -221,7 +221,9 @@ theorem symmetricImplicitConnection_resolvent_coercive_bound
       real_inner_self_eq_norm_sq dy
     have hk := hcoercive dy
     have hτk : 0 ≤ τ * κ₀ := mul_nonneg hτ hκ.le
-    nlinarith [hτk, hself, hk]
+    have hscaled := mul_le_mul_of_nonneg_left hk hτ
+    rw [hself]
+    nlinarith [hτk, hscaled]
   have hprod :
       ((1 + τ * κ₀) * ‖dy‖) * ‖dy‖ ≤ ‖dx‖ * ‖dy‖ := by
     calc
@@ -475,7 +477,6 @@ theorem symmetricImplicitConnection_forced_iterated_bound
         (u (n + 1) + τ • K (u (n + 1) - q)) - q := by
           rw [hstep n]
     _ = (u (n + 1) - q) + τ • K (u (n + 1) - q) := by
-          rw [smul_sub]
           abel
 
 

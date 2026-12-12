@@ -419,8 +419,7 @@ theorem darkFringe_separates_from_zero
         twoPathReadout (twoPathPhaseShift u (0, 0)) := by
   constructor
   · simp [darkFringeState, twoPathReadout]
-  · simpa [twoPathPhaseShift_zero, twoPathReadout] using
-      darkFringeState_shifted_readout_ne_zero hA u hu
+  · exact darkFringeState_shifted_readout_ne_zero hA u hu
 
 
 end
