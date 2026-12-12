@@ -149,9 +149,6 @@ The squared-radius uniqueness argument is now complete internally. `nonneg_ratio
 
 AbstractBranchWeightEquation.lean proves `nonneg_rational_density` internally using Mathlib's Archimedean property and derives `f(r)=r^2` without an externally supplied density hypothesis. Together with finite-dimensional unitary transitivity and orthogonal-unit-vector construction, this completes the finite-dimensional complex Hilbert-space case of Theorem 8.14 for dimension at least two. Arbitrary infinite-dimensional unitary transitivity and the general projection-measurement consequence remain open. Lean build verification is pending.
 
-
-Under the same strict contraction condition, a second estimate now allows a nonzero initial discrepancy bounded by D₀. The uniform bound becomes D₀ + (|B|+Lx)δ/(1−|A|−Ly), separating the initial-state contribution from the persistent input sensitivity.
-
 ### Theorem 8.14 — unitary-to-radiality reduction
 
 AbstractRadialBranchWeight.lean retains the dimension-independent group-action bridge conditional on equal-norm transitivity. FiniteDimensionalIsometryExtension.lean discharges that premise in finite dimension by constructing a local isometry between the one-dimensional spans of nonzero equal-norm vectors and extending it to a global linear isometric equivalence. The arbitrary infinite-dimensional case remains open.
@@ -611,3 +608,4 @@ Added `CRPCRD/FiniteTransverseShearCreation.lean`, formalizing the pointwise coo
 ### Finite-horizon nonlinear-memory sensitivity
 
 `FiniteNonlinearMemory.lean` now also proves a finite-horizon perturbation bound when the two unresolved trajectories may start from different initial values. The bound separates the propagated initial discrepancy, `(|A|+Ly)^n D₀`, from the accumulated resolved-input discrepancy, represented by an exact finite geometric sum. Unlike the uniform contraction estimate, this finite-time statement does not require `|A|+Ly<1`; it only uses nonnegative Lipschitz constants and the stated uniform input bound. Lean build verification is pending.
+
