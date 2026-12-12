@@ -167,6 +167,38 @@ theorem finiteWeightedSampleKernelTrace_eq {N : ℕ}
   exact finiteWeightedSampleKernel_diagonal_re K w i
 
 
+
+/-- The trace of the actual weighted sampled positive matrix is
+nonnegative. -/
+theorem finiteWeightedSampleKernelTrace_nonneg {N : ℕ}
+    (K : FiniteComplexPositiveKernel N)
+    (w : FiniteNonnegativeWeights N) :
+    0 ≤ finiteWeightedSampleKernelTrace K w := by
+  rw [finiteWeightedSampleKernelTrace_eq]
+  exact finiteWeightedPositiveKernelTrace_nonneg K w
+
+/-- A uniform upper bound B on the sampling weights bounds the
+trace of the actual sampled matrix by B times the original trace. -/
+theorem finiteWeightedSampleKernelTrace_le {N : ℕ}
+    (K : FiniteComplexPositiveKernel N)
+    (w : FiniteNonnegativeWeights N) (B : ℝ)
+    (hweight : ∀ i, w.value i ≤ B) :
+    finiteWeightedSampleKernelTrace K w ≤
+      B * finiteComplexPositiveKernelTrace K := by
+  rw [finiteWeightedSampleKernelTrace_eq]
+  exact finiteWeightedPositiveKernelTrace_le K w B hweight
+
+/-- If all sampling weights lie in [0,1], sampling cannot increase
+the trace of a finite positive kernel. -/
+theorem finiteWeightedSampleKernelTrace_le_original {N : ℕ}
+    (K : FiniteComplexPositiveKernel N)
+    (w : FiniteNonnegativeWeights N)
+    (hweight : ∀ i, w.value i ≤ 1) :
+    finiteWeightedSampleKernelTrace K w ≤
+      finiteComplexPositiveKernelTrace K := by
+  simpa using finiteWeightedSampleKernelTrace_le K w 1 hweight
+
+
 /-- The weighted sampled kernel remains Hermitian. -/
 theorem finiteWeightedSampleKernel_hermitian {N : ℕ}
     (K : FiniteComplexPositiveKernel N)
