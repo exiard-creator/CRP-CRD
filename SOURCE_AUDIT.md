@@ -1740,3 +1740,8 @@ Added `CRPCRD/FiniteDiagonalDephasing.lean`. The finite diagonal-reduction map i
 ### Proposition 22.9 — exact finite first variation of transverse shear
 
 Added `CRPCRD/FiniteTransverseShearEvolution.lean`. For the coordinate Hodge-dual representation by a cross product, the module proves an exact finite-increment expansion under simultaneous perturbations of both one-form inputs. It isolates the linear first-variation term and the quadratic increment remainder. When the initial shear vanishes, the linear source is the sum of the contribution from variation of the density gradient and the contribution from variation of the gauge-invariant phase one-form. This is a finite algebraic counterpart of equations (231)–(232); it does not formalize smooth time-dependent fields, exterior differentiation, or well-posedness of the coupled PDE. Lean build verification is pending.
+
+
+### Proposition 22.11 — explicit nonzero source from a zero-shear preparation
+
+Added `CRPCRD/FiniteTransverseShearCreation.lean`. The finite coordinate module evaluates the cross-product source from the Gaussian density gradient at the selected point and the gradient of the transverse potential (V=λxy). It proves the exact vector ((0,0,λ/(ℏe))), and proves nonvanishing when the potential coefficient and denominators are nonzero. This captures the local calculation in equations (234)–(239), not the Schrödinger time evolution, Gaussian Madelung derivation, or PDE existence theory. Lean build verification is pending.
