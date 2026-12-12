@@ -528,11 +528,12 @@ an algebraic invariance result for the diagonal recurrence.
 The finite Gram-kernel formalization now records an explicit
 factorization for nonnegative weighted sampling: the weighted kernel
 is the Gram kernel of feature vectors multiplied by the square root
-of their sample weights. This strengthens positivity preservation
-to a concrete feature-space representation. It remains a finite-sample
-algebraic result and does not establish the continuous-kernel or
-measure-convergence claims in Proposition 4.3. Lean build verification
-is pending.
+of their sample weights. It also proves invariance under an independent
+unit-modulus phase on each feature coordinate, i.e. a diagonal unitary
+change of feature-space frame; the earlier common-phase result is a
+special case. These are finite-dimensional algebraic results and do not
+establish the continuous-kernel or measure-convergence claims in
+Proposition 4.3. Lean build verification is pending.
 
 
 ### Existence and uniqueness of the finite multiview reconstruction
