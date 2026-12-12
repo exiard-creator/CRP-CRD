@@ -76,4 +76,119 @@ theorem finiteNonlinearTrajectory_memory_decomposition
       simp [pow_succ]
       ring
 
+/-- A finite-step nonlinear unresolved recurrence driven by the
+resolved scalar history. -/
+def IsFiniteNonlinearUnresolvedTrajectory
+    (A B : ℝ) (N : ℕ → ℝ → ℝ → ℝ)
+    (x y : ℕ → ℝ) : Prop :=
+  ∀ n, y (n + 1) =
+    A * y n + B * x n + N n (x n) (y n)
+
+/-- If the nonlinear term is Lipschitz separately in its resolved
+and unresolved arguments, then two unresolved updates differ by
+the corresponding weighted sum of the two input discrepancies. -/
+theorem finiteNonlinearUnresolved_step_difference
+    (A B Lx Ly : ℝ) (N : ℕ → ℝ → ℝ)
+    (x x' y y' : ℕ → ℝ) (n : ℕ)
+    (hy : IsFiniteNonlinearUnresolvedTrajectory A B N x y)
+    (hy' : IsFiniteNonlinearUnresolvedTrajectory A B N x' y')
+    (hNL : ∀ n u u' v v',
+      |N n u v - N n u' v'| ≤
+        Lx * |u - u'| + Ly * |v - v'|) :
+    |y (n + 1) - y' (n + 1)| ≤
+      (|A| + Ly) * |y n - y' n| +
+        (|B| + Lx) * |x n - x' n| := by
+  rw [hy n, hy' n]
+  have hdecomp :
+      A * y n + B * x n + N n (x n) (y n) -
+        (A * y' n + B * x' n + N n (x' n) (y' n)) =
+      A * (y n - y' n) + B * (x n - x' n) +
+        (N n (x n) (y n) - N n (x' n) (y' n)) := by ring
+  rw [hdecomp]
+  calc
+    |A * (y n - y' n) + B * (x n - x' n) +
+        (N n (x n) (y n) - N n (x' n) (y' n))| ≤
+      |A| * |y n - y' n| +
+        |B| * |x n - x' n| +
+        |N n (x n) (y n) - N n (x' n) (y' n)| := by
+          calc
+            _ ≤ |A * (y n - y' n)| +
+                |B * (x n - x' n)| +
+                |N n (x n) (y n) - N n (x' n) (y' n)| :=
+              add_le_add_right (abs_add_le _ _) _
+            _ = _ := by rw [abs_mul, abs_mul]
+    _ ≤ |A| * |y n - y' n| +
+        |B| * |x n - x' n| +
+        (Lx * |x n - x' n| + Ly * |y n - y' n|) := by
+          exact add_le_add_left
+            (hNL n (x n) (x' n) (y n) (y' n)) _
+    _ = (|A| + Ly) * |y n - y' n| +
+        (|B| + Lx) * |x n - x' n| := by ring
+
+/-- Discrete nonlinear-memory sensitivity estimate. If the
+unresolved self-feedback is contractive with factor |A| + Ly < 1,
+then uniformly bounded differences in the resolved history produce
+a uniformly bounded difference in the unresolved history. The gain
+is (|B| + Lx) / (1 - |A| - Ly). -/
+theorem finiteNonlinearUnresolved_uniform_sensitivity
+    (A B Lx Ly δ : ℝ) (N : ℕ → ℝ → ℝ → ℝ)
+    (x x' y y' : ℕ → ℝ)
+    (hy0 : y 0 = y' 0)
+    (hy : IsFiniteNonlinearUnresolvedTrajectory A B N x y)
+    (hy' : IsFiniteNonlinearUnresolvedTrajectory A B N x' y')
+    (hLx : 0 ≤ Lx) (hLy : 0 ≤ Ly) (hδ : 0 ≤ δ)
+    (hcontract : |A| + Ly < 1)
+    (hinput : ∀ n, |x n - x' n| ≤ δ)
+    (hNL : ∀ n u u' v v',
+      |N n u v - N n u' v'| ≤
+        Lx * |u - u'| + Ly * |v - v'|) :
+    ∀ n,
+      |y n - y' n| ≤
+        (|B| + Lx) * δ / (1 - |A| - Ly) := by
+  let r : ℝ := |A| + Ly
+  let c : ℝ := |B| + Lx
+  let C : ℝ := c * δ / (1 - r)
+  have hr0 : 0 ≤ r := by
+    dsimp [r]
+    positivity
+  have hr1 : r < 1 := by exact hcontract
+  have hden : 0 < 1 - r := by linarith
+  have hc0 : 0 ≤ c := by
+    dsimp [c]
+    positivity
+  have hC0 : 0 ≤ C := by
+    dsimp [C]
+    exact div_nonneg (mul_nonneg hc0 hδ) hden.le
+  have hfixed : r * C + c * δ = C := by
+    dsimp [C]
+    have hne : 1 - r ≠ 0 := ne_of_gt hden
+    field_simp [hne]
+    ring
+  have hbound : ∀ n, |y n - y' n| ≤ C := by
+    intro n
+    induction n with
+    | zero =>
+        simp [hy0, hC0]
+    | succ n ih =>
+        have hstep :=
+          finiteNonlinearUnresolved_step_difference
+            A B Lx Ly N x x' y y' n hy hy' hNL
+        have hstep' :
+            |y (n + 1) - y' (n + 1)| ≤ r * C + c * δ := by
+          calc
+            |y (n + 1) - y' (n + 1)| ≤
+                r * |y n - y' n| + c * |x n - x' n| := by
+                  simpa [r, c] using hstep
+            _ ≤ r * C + c * δ := by
+              exact add_le_add
+                (mul_le_mul_of_nonneg_left ih hr0)
+                (mul_le_mul_of_nonneg_left (hinput n) hc0)
+        rw [hfixed] at hstep'
+        exact hstep'
+  intro n
+  have hfinal := hbound n
+  dsimp [C, c, r] at hfinal
+  exact hfinal
+
+
 end CRPCRD.Omnidirectional
