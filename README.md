@@ -410,3 +410,6 @@ where (E_K(z)=\\langle Kz,z\\rangle), and hence (E_K(y)≤E_K(x)) for (τ≥0). 
 
 
 The same general self-adjoint positive-semidefinite operator now also has an ambient Hilbert-norm estimate for the implicit step: `⟪y,y⟫ ≤ ⟪y+τKy,y+τKy⟫` for (τ≥0). The proof expands the squared norm and identifies the two cross terms by self-adjointness. This is the non-diagonal resolvent's finite-step nonexpansiveness statement; it is separate from the continuous semigroup estimate (114). Lean build verification is pending.
+
+
+The general symmetric implicit-connection module also proves monotonicity of the resolvent relation and uniqueness of a solution for each fixed right-hand side, assuming a positive-semidefinite self-adjoint operator and (τ≥0). The uniqueness theorem is conditional on existence of the candidate solutions; it does not prove that a solution exists for every right-hand side. The continuous-time and trace-class parts of Theorem 11.1 remain open.
