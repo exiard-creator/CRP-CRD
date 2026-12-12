@@ -1815,3 +1815,6 @@ Theorem 11.1's finite feedback coverage has been extended with an exact constant
 
 
 The discrete pullback module now states the path-holonomy bridge explicitly: transport along a path with the pulled-back connection equals transport along its mapped path, and exact gauge changes of the pulled-back connection leave every closed spatial path's additive holonomy unchanged. These strengthen the finite path-level counterpart of Proposition 11.2. The smooth pullback formula for differential forms and continuum loop holonomy remain unformalized.
+
+
+For constant readout, the finite feedback result now includes an exact absolute-error identity and a nonincreasing-error theorem for (0 le r < 1). The deviation from equilibrium is precisely (r^n) times the initial deviation, so the discrete scalar recurrence is contractive toward its equilibrium. This does not establish convergence rates or stability for the full continuous operator-valued feedback system beyond the finite model.
