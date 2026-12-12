@@ -643,3 +643,6 @@ The discrete connection module also proves that traversing a finite path and the
 
 
 The nodal normal-form module has also been strengthened with an exact existence criterion: a transverse zero exists precisely when the parameter is nonnegative. Every zero is classified as the singular origin at the critical parameter or one of the two distinct square-root branches after it. This completes the algebraic classification of the displayed finite normal form, without extending it to a global continuous-field degree theorem. Lean build verification is pending.
+
+
+For constant state readout (J), `FiniteUnitaryFeedback.lean` now gives the exact connection trajectory: it approaches the algebraic equilibrium (lambda J/(1-r)) through a deviation multiplied by (r^n) after (n) updates. This is an exact discrete recurrence result, not a solution of the continuous trace-class feedback equation.
