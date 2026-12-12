@@ -331,3 +331,8 @@ CRPCRD.FiniteDimensionalIsometryExtension では、Mathlib の LinearIsometry.ex
 ### 有限次元ベクトル接続の feedback
 
 `CRPCRD/FiniteVectorConnectionFeedback.lean` を追加し、離散 feedback のスカラー評価を有限個の対角接続モードへ拡張した。各座標は固有の減衰係数 `rᵢ` を持ち、`0 ≤ rᵢ < 1` とモードごとの readout 有界性から、有限時刻の幾何級数評価と一様上界 `|aᵢ(n)| ≤ |aᵢ(0)| + |λ| Cᵢ/(1-rᵢ)` を証明した。全モードで共通の readout 上界を使う場合も示した。これは定理11.1の接続評価の有限対角減衰版であり、非対角の正定値結合行列および連続 trace-class ODE は未完了。Leanビルド検証は未実施。
+
+
+### 有限ベクトル kernel–connection の結合ダイナミクス
+
+`CRPCRD/FiniteVectorKernelConnectionDynamics.lean` を追加し、有限ベクトル feedback と正値密度状態の発展を結合した。現在の接続ベクトルがユニタリ密度状態更新の位相を決め、接続各モードは現在の密度状態からの readout によって減衰更新される。各ステップで半正定値性と trace 1 が保たれること、また減衰係数が `[0,1)` にあり状態 readout が有界なら各接続モードに時間一様上界があることを証明した。これは閉じた有限離散時間の結合モデルであり、定理11.1の連続 trace-class ODE や一般の非対角結合行列を証明するものではない。Leanビルド検証は未実施。
