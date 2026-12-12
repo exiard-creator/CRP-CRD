@@ -460,3 +460,12 @@ The general symmetric implicit module now iterates the coercive one-step estimat
 ### Cumulative coercive Lyapunov dissipation
 
 The general symmetric implicit module now also proves a cumulative energy-loss estimate along an arbitrary implicit trajectory. Under self-adjointness and the coercivity bound `⟨Kz,z⟩ ≥ κ₀‖z‖²`, each step satisfies `2τκ₀‖uₙ₊₁‖² ≤ ‖uₙ‖²−‖uₙ₊₁‖²`. Summing gives `2τκ₀∑ₖ₌₀ⁿ⁻¹‖uₖ₊₁‖² ≤ ‖u₀‖²−‖uₙ‖²`. This is a discrete Lyapunov dissipation bound that controls the accumulated squared state, not only the endpoint contraction. It remains a finite-step result and does not establish the continuous trace-class dynamics. Lean build verification is pending.
+
+
+### Coercive discrete variation of constants with weighted forcing history
+
+The finite-dimensional implicit scheme now has an iterated forcing estimate. With `ρ = 1/(1+τκ₀)`, it proves `‖uₙ‖ ≤ ρⁿ‖u₀‖ + τ∑ₖ₌₀ⁿ⁻¹ ρ^(n−1−k)‖fₖ₊₁‖`. Earlier forcing increments are attenuated according to the number of subsequent implicit steps. This is a discrete finite-dimensional convolution bound; it is not the continuous-time integral formula or trace-class evolution in Theorem 11.1. Lean build verification is pending.
+
+### Cumulative coercive Lyapunov dissipation
+
+Under self-adjointness and `⟨Kz,z⟩ ≥ κ₀‖z‖²`, each implicit step satisfies `2τκ₀‖uₙ₊₁‖² ≤ ‖uₙ‖²−‖uₙ₊₁‖²`. Summing gives `2τκ₀∑ₖ₌₀ⁿ⁻¹‖uₖ₊₁‖² ≤ ‖u₀‖²−‖uₙ‖²`. This controls the accumulated squared state along the discrete trajectory. It remains a finite-step result, not the continuous trace-class dynamics. Lean build verification is pending.
