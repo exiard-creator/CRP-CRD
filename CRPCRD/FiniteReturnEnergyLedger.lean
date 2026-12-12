@@ -88,4 +88,41 @@ theorem finiteResolvedReturnWork_inviscid
   unfold finiteLedgerNormSq at hfull' hresolved'
   nlinarith [hfull', hresolved']
 
+
+/-- A two-coordinate skew generator used to exhibit metric-dependent
+energy derivatives. -/
+def finiteLedgerRotation (z : ℝ × ℝ) : ℝ × ℝ :=
+  (-z.2, z.1)
+
+/-- Positive diagonal quadratic energy with independently weighted
+coordinates. -/
+def finiteLedgerWeightedEnergy (w₁ w₂ : ℝ) (z : ℝ × ℝ) : ℝ :=
+  w₁ * z.1 ^ 2 + w₂ * z.2 ^ 2
+
+/-- Directional derivative of the weighted quadratic energy along
+the finite rotation generator. -/
+def finiteLedgerWeightedEnergyRate
+    (w₁ w₂ : ℝ) (z : ℝ × ℝ) : ℝ :=
+  2 * (w₁ * z.1 * (finiteLedgerRotation z).1 +
+    w₂ * z.2 * (finiteLedgerRotation z).2)
+
+/-- The same skew evolution has opposite weighted-energy rates at
+two states, even for one fixed positive-definite diagonal metric.
+Thus a sign conclusion cannot be transferred to an arbitrary
+weighted metric without its own energy ledger. -/
+theorem finiteLedger_weighted_rate_has_both_signs :
+    0 < 2 ∧ 0 < 1 ∧
+    finiteLedgerWeightedEnergyRate 2 1 (1, 1) = -2 ∧
+    finiteLedgerWeightedEnergyRate 2 1 (1, -1) = 2 := by
+  norm_num [finiteLedgerWeightedEnergyRate, finiteLedgerRotation]
+
+/-- The same rotation generator conserves the unweighted Euclidean
+quadratic energy, while the weighted example above has nonzero rates. -/
+theorem finiteLedger_rotation_unweighted_rate_zero (z : ℝ × ℝ) :
+    2 * (z.1 * (finiteLedgerRotation z).1 +
+      z.2 * (finiteLedgerRotation z).2) = 0 := by
+  simp [finiteLedgerRotation]
+  ring
+
+
 end CRPCRD.Omnidirectional
