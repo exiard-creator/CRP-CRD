@@ -39,7 +39,7 @@ theorem groupPathTransport_reverse
       rw [discretePathReverseVertices, groupPathTransport_append]
       rw [discretePathEndpoint_reverse]
       simp only [groupPathTransport]
-      rw [ih, hA next start]
+      rw [ih, hA start next]
       simp only [groupPathTransport]
       group
 
