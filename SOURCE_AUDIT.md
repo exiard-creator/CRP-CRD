@@ -1785,3 +1785,6 @@ A further uniform estimate permits an initial unresolved discrepancy bounded by 
 
 
 The same module now also proves two consequences of the inverse law. A path followed by its reverse is closed and has exactly zero additive transport. For an antisymmetric edge connection, the transport around an oriented three-edge triangle equals the discrete coboundary curvature; the triangular holonomy is therefore invariant under exact gauge changes. These identities give a finite graph-level Stokes relation. They do not establish the smooth Stokes theorem or non-Abelian holonomy. Lean build verification is pending.
+
+
+`FiniteNodalVelocity.lean` now also proves uniqueness of the normal solution. If a velocity satisfies both differentiated nodal constraints and is orthogonal to the nodal tangent, it must equal the explicitly constructed normal velocity. The proof applies the three-dimensional vector triple-product identity to show that the difference is parallel to the nodal tangent, then uses orthogonality and nonzero tangent length to force that difference to vanish. This closes the finite pointwise algebraic uniqueness statement in Proposition 22.14; it does not establish smooth nodal-line existence or transport. Lean build verification is pending.
