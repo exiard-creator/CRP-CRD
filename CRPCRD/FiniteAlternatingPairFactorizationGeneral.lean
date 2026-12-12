@@ -71,8 +71,7 @@ theorem pairBivectorN_basis_expansion {n : ℕ}
   apply Subtype.ext
   funext k l
   simp [pairWedgeN, pairCoordinateBasisN,
-    Finset.sum_ite_eq', Finset.sum_ite_eq]
-  linear_combination (b.2 k l) / 2
+    Finset.sum_ite_eq', Finset.sum_ite_eq, b.2] <;> ring
 
 /-- Canonical factor map associated with a bilinear pair readout. -/
 def alternatingPairFactorN
@@ -87,13 +86,8 @@ def alternatingPairFactorN
   map_add' b c := by
     simp [Finset.sum_add_distrib, add_smul, smul_add]
   map_smul' a b := by
-    simp only [Finset.mul_sum, mul_smul, smul_smul]
-    congr 1
-    apply Finset.sum_congr rfl
-    intro i hi
-    apply Finset.sum_congr rfl
-    intro j hj
-    simp [mul_comm, mul_left_comm, mul_assoc]
+    simp [Finset.mul_sum, mul_smul, smul_smul,
+      mul_comm, mul_left_comm, mul_assoc]
 
 /-- The ordered double sum of basis-pair readouts reconstructs
 the original bilinear readout. -/
@@ -106,8 +100,8 @@ theorem pairBilinear_basis_sum
         (pairCoordinateBasisN j)) = R u v := by
   rw [pairVecN_basis_expansion u, pairVecN_basis_expansion v]
   simp only [map_sum, map_smul, smul_smul]
-  simp [pairCoordinateBasisN, mul_comm, mul_left_comm, mul_assoc]
-  module
+  simp [pairCoordinateBasisN, Finset.sum_ite_eq',
+    Finset.sum_ite_eq, mul_comm, mul_left_comm, mul_assoc]
 
 /-- Swapping the two summation indices and using skew-symmetry
 changes the second wedge contribution into the negative of the
@@ -174,7 +168,7 @@ theorem alternatingPairFactorN_factors
               simp only [sub_smul, Finset.sum_sub_distrib]
       _ = R u v - (-R u v) := by rw [hfirst, hsecond]
   rw [htotal, sub_neg_eq_add, ← two_smul ℝ (R u v), smul_smul]
-  norm_num
+  simp
 
 /-- Uniqueness of the factor map through the skew-matrix
 representation of the exterior square. -/
@@ -187,8 +181,22 @@ theorem alternatingPairFactorN_unique
   apply LinearMap.ext
   intro b
   rw [pairBivectorN_basis_expansion b]
-  simp only [map_smul, map_sum, alternatingPairFactorN]
-  simp_rw [hL]
+  simp only [map_smul, map_sum]
+  change
+    (2 : ℝ)⁻¹ •
+      ∑ i : Fin n, ∑ j : Fin n,
+        b.1 i j • L (pairWedgeN
+          (pairCoordinateBasisN i) (pairCoordinateBasisN j)) =
+    (2 : ℝ)⁻¹ •
+      ∑ i : Fin n, ∑ j : Fin n,
+        b.1 i j • R (pairCoordinateBasisN i)
+          (pairCoordinateBasisN j)
+  congr 1
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  rw [hL]
 
 /-- General finite-dimensional coordinate form of Theorem 13.1:
 every bilinear alternating pair relation factors uniquely through
