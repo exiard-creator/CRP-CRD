@@ -218,4 +218,106 @@ theorem finiteModeDiscardedTailEnergy_heat_formula
       λ i * (Real.exp (-κ * t * λ i) * f i) ^ 2 := by
   rfl
 
+
+/-- Under nonnegative damping and spectral values, every discarded
+mode's contribution decreases with time. This is the finite exact
+monotonicity counterpart of the heat evolution in Corollary 9.5. -/
+theorem finiteModeDiscardedTailEnergy_heat_antitone
+    {n : ℕ} (κ t₁ t₂ : ℝ) (λ f : Fin n → ℝ)
+    (P : Fin n → Prop) [DecidablePred P]
+    (hκ : 0 ≤ κ) (hλ : ∀ i, 0 ≤ λ i) (ht : t₁ ≤ t₂) :
+    finiteModeDiscardedTailEnergy λ
+      (finiteModeHeatEvolution κ t₂ λ f) P ≤
+    finiteModeDiscardedTailEnergy λ
+      (finiteModeHeatEvolution κ t₁ λ f) P := by
+  classical
+  unfold finiteModeDiscardedTailEnergy
+  apply Finset.sum_le_sum
+  intro i hi
+  by_cases hP : P i
+  · simp [hP]
+  · simp only [if_neg hP]
+    have hprod : κ * λ i * t₁ ≤ κ * λ i * t₂ :=
+      mul_le_mul_of_nonneg_left ht (mul_nonneg hκ (hλ i))
+    have hexp :
+        Real.exp (-κ * t₂ * λ i) ≤ Real.exp (-κ * t₁ * λ i) := by
+      apply Real.exp_le_exp.mpr
+      nlinarith [hprod]
+    have hnonneg₁ : 0 ≤ Real.exp (-κ * t₂ * λ i) := by positivity
+    have hsquare :
+        (Real.exp (-κ * t₂ * λ i)) ^ 2 ≤
+          (Real.exp (-κ * t₁ * λ i)) ^ 2 := by
+      nlinarith [sq_nonneg
+        (Real.exp (-κ * t₁ * λ i) -
+          Real.exp (-κ * t₂ * λ i))]
+    have hweighted := mul_le_mul_of_nonneg_left hsquare (hλ i)
+    have hfield := mul_le_mul_of_nonneg_right hweighted (sq_nonneg (f i))
+    simpa [finiteModeHeatEvolution, mul_pow, mul_assoc,
+      mul_left_comm, mul_comm] using hfield
+
+/-- The total finite spectral Dirichlet energy is nonincreasing
+under the same diagonal heat evolution. -/
+theorem finiteModeDirichletEnergy_heat_antitone
+    {n : ℕ} (κ t₁ t₂ : ℝ) (λ f : Fin n → ℝ)
+    (hκ : 0 ≤ κ) (hλ : ∀ i, 0 ≤ λ i) (ht : t₁ ≤ t₂) :
+    finiteModeDirichletEnergy λ
+      (finiteModeHeatEvolution κ t₂ λ f) ≤
+    finiteModeDirichletEnergy λ
+      (finiteModeHeatEvolution κ t₁ λ f) := by
+  unfold finiteModeDirichletEnergy
+  apply Finset.sum_le_sum
+  intro i hi
+  have hprod : κ * λ i * t₁ ≤ κ * λ i * t₂ :=
+    mul_le_mul_of_nonneg_left ht (mul_nonneg hκ (hλ i))
+  have hexp :
+      Real.exp (-κ * t₂ * λ i) ≤ Real.exp (-κ * t₁ * λ i) := by
+    apply Real.exp_le_exp.mpr
+    nlinarith [hprod]
+  have hsquare :
+      (Real.exp (-κ * t₂ * λ i)) ^ 2 ≤
+        (Real.exp (-κ * t₁ * λ i)) ^ 2 := by
+    nlinarith [sq_nonneg
+      (Real.exp (-κ * t₁ * λ i) -
+        Real.exp (-κ * t₂ * λ i))]
+  have hweighted := mul_le_mul_of_nonneg_left hsquare (hλ i)
+  have hfield := mul_le_mul_of_nonneg_right hweighted (sq_nonneg (f i))
+  simpa [finiteModeHeatEvolution, mul_pow, mul_assoc,
+    mul_left_comm, mul_comm] using hfield
+
+/-- The retained finite spectral energy is also nonincreasing:
+the cutoff commutes with the diagonal evolution and each retained
+mode decays independently. -/
+theorem finiteModeRetainedEnergy_heat_antitone
+    {n : ℕ} (κ t₁ t₂ : ℝ) (λ f : Fin n → ℝ)
+    (P : Fin n → Prop) [DecidablePred P]
+    (hκ : 0 ≤ κ) (hλ : ∀ i, 0 ≤ λ i) (ht : t₁ ≤ t₂) :
+    finiteModeRetainedEnergy λ
+      (finiteModeHeatEvolution κ t₂ λ f) P ≤
+    finiteModeRetainedEnergy λ
+      (finiteModeHeatEvolution κ t₁ λ f) P := by
+  classical
+  unfold finiteModeRetainedEnergy
+  apply Finset.sum_le_sum
+  intro i hi
+  by_cases hP : P i
+  · simp only [if_pos hP]
+    have hprod : κ * λ i * t₁ ≤ κ * λ i * t₂ :=
+      mul_le_mul_of_nonneg_left ht (mul_nonneg hκ (hλ i))
+    have hexp :
+        Real.exp (-κ * t₂ * λ i) ≤ Real.exp (-κ * t₁ * λ i) := by
+      apply Real.exp_le_exp.mpr
+      nlinarith [hprod]
+    have hsquare :
+        (Real.exp (-κ * t₂ * λ i)) ^ 2 ≤
+          (Real.exp (-κ * t₁ * λ i)) ^ 2 := by
+      nlinarith [sq_nonneg
+        (Real.exp (-κ * t₁ * λ i) -
+          Real.exp (-κ * t₂ * λ i))]
+    have hweighted := mul_le_mul_of_nonneg_left hsquare (hλ i)
+    have hfield := mul_le_mul_of_nonneg_right hweighted (sq_nonneg (f i))
+    simpa [finiteModeHeatEvolution, mul_pow, mul_assoc,
+      mul_left_comm, mul_comm] using hfield
+  · simp [hP]
+
+
 end CRPCRD.Omnidirectional
