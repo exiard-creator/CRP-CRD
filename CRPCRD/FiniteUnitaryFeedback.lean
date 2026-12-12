@@ -389,6 +389,51 @@ theorem finiteKernelConnectionEvolution_connection_uniform_bound
       (finiteKernelConnectionEvolution θ r λ readout initial k))
     hr0 hr1 hC hreadout n
 
+/-- Equilibrium of the scalar connection recurrence under a
+constant state readout. -/
+def finiteConnectionEquilibrium (r λ J : ℝ) : ℝ :=
+  λ * J / (1 - r)
+
+/-- The constant-readout equilibrium is a fixed point of the
+damped connection update whenever r ≠ 1. -/
+theorem finiteConnectionEquilibrium_fixed
+    (r λ J : ℝ) (hr : r ≠ 1) :
+    r * finiteConnectionEquilibrium r λ J + λ * J =
+      finiteConnectionEquilibrium r λ J := by
+  unfold finiteConnectionEquilibrium
+  field_simp [hr]
+  ring
+
+/-- Exact closed form for the finite connection trajectory when its
+readout is constant. The deviation from equilibrium is multiplied
+by r at every step. -/
+theorem finiteConnectionTrajectory_constant_readout
+    (r λ a₀ J : ℝ) (hr : r ≠ 1) :
+    ∀ n,
+      finiteConnectionTrajectory r λ a₀ (fun _ => J) n =
+        finiteConnectionEquilibrium r λ J +
+          r ^ n * (a₀ - finiteConnectionEquilibrium r λ J) := by
+  intro n
+  induction n with
+  | zero =>
+      simp [finiteConnectionTrajectory]
+  | succ n ih =>
+      rw [finiteConnectionTrajectory, ih]
+      have hfixed := finiteConnectionEquilibrium_fixed r λ J hr
+      calc
+        r * (finiteConnectionEquilibrium r λ J +
+            r ^ n * (a₀ - finiteConnectionEquilibrium r λ J)) +
+            λ * J =
+          finiteConnectionEquilibrium r λ J +
+            r * (r ^ n * (a₀ - finiteConnectionEquilibrium r λ J)) := by
+              rw [← hfixed]
+              ring
+        _ = finiteConnectionEquilibrium r λ J +
+            r ^ (n + 1) * (a₀ - finiteConnectionEquilibrium r λ J) := by
+              rw [pow_succ]
+              ring
+
+
 /-- A concrete uniform stability estimate for feedback driven by a
 diagonal two-level observable. Its readout bound follows from the
 density-state trace and positivity conditions, rather than an
