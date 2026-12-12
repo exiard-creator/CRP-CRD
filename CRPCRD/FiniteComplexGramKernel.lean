@@ -314,4 +314,46 @@ theorem finiteWeightedSampleGramKernel_eq_gram
     Complex.conj_mul]
   ring
 
+
+/-- Nonnegative sampling commutes with a unitary feature-basis
+change at the level of the resulting Gram kernel. Thus sampling
+weights and feature-coordinate unitaries can be applied in either
+order without changing the sampled kernel. -/
+theorem finiteWeightedSampleGramKernel_unitaryFeatureChange_invariant
+    {N M : ℕ} (φ : Fin N → Fin M → ℂ)
+    (U : Fin M → Fin M → ℂ)
+    (hU : ∀ k m, ∑ l, Complex.conj (U k l) * U m l =
+      if k = m then 1 else 0)
+    (w : FiniteNonnegativeWeights N) :
+    finiteWeightedSampleKernel
+      (finiteComplexGramKernel (finiteUnitaryFeatureTransform φ U)) w =
+    finiteWeightedSampleKernel (finiteComplexGramKernel φ) w := by
+  funext i j
+  simp only [finiteWeightedSampleKernel]
+  rw [finiteComplexGramKernel_unitaryFeatureChange_invariant
+    φ U hU i j]
+
+/-- A sampled Gram kernel remains positive after an arbitrary
+unitary feature-coordinate change. This combines feature-basis
+invariance with nonnegative sample-weight preservation. -/
+theorem finiteWeightedSampleGramKernel_unitaryFeatureChange_positive
+    {N M : ℕ} (φ : Fin N → Fin M → ℂ)
+    (U : Fin M → Fin M → ℂ)
+    (hU : ∀ k m, ∑ l, Complex.conj (U k l) * U m l =
+      if k = m then 1 else 0)
+    (w : FiniteNonnegativeWeights N) (c : Fin N → ℂ) :
+    0 ≤
+      (finiteComplexKernelQuadratic
+        (finiteWeightedSampleKernel
+          (finiteComplexGramKernel
+            (finiteUnitaryFeatureTransform φ U)) w) c).re ∧
+      (finiteComplexKernelQuadratic
+        (finiteWeightedSampleKernel
+          (finiteComplexGramKernel
+            (finiteUnitaryFeatureTransform φ U)) w) c).im = 0 := by
+  have hK : finiteComplexGramPositiveKernel
+      (finiteUnitaryFeatureTransform φ U) :=
+    finiteComplexGramPositiveKernel _
+  exact finiteWeightedSampleKernel_positive hK w c
+
 end CRPCRD.Omnidirectional
