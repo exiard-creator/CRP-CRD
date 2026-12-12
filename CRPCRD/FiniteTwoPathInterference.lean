@@ -179,10 +179,23 @@ theorem darkFringeState_shifted_readout_angle_ne_zero_iff_not_integer_turns
       (twoPathPhaseShift (twoPathAnglePhase δ)
         (darkFringeState A)) ≠ 0 ↔
       ¬ ∃ n : ℤ, δ = 2 * (n : ℝ) * Real.pi := by
-  rw [darkFringeState_shifted_readout_angle_ne_zero_iff hA,
-    ← twoPathAnglePhase_eq_one_iff_sin_half_eq_zero,
-    twoPathAnglePhase_eq_one_iff_integer_turns]
-  simp
+  rw [darkFringeState_shifted_readout_angle_ne_zero_iff hA]
+  constructor
+  · intro hsin hturns
+    rcases hturns with ⟨n, hn⟩
+    have hzero : Real.sin (δ / 2) = 0 := by
+      apply Real.sin_eq_zero_iff.mpr
+      refine ⟨n, ?_⟩
+      rw [hn]
+      ring
+    exact hsin hzero
+  · intro hturns hsin
+    rcases (Real.sin_eq_zero_iff).mp hsin with ⟨n, hn⟩
+    apply hturns
+    refine ⟨n, ?_⟩
+    calc
+      δ = 2 * (δ / 2) := by ring
+      _ = 2 * ((n : ℝ) * Real.pi) := by rw [hn]
 
 
 /-- For positive A, angular phase control recovers a nonzero
