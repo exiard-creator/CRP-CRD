@@ -55,7 +55,8 @@ theorem gaussianTransverseShearSource_ne_zero
   intro hzero
   have hlast := congrArg (fun v : Vec3 => v 2) hzero
   simp at hlast
-  exact hλ (div_eq_zero_iff.mp hlast |>.resolve_right
-    (mul_ne_zero hℏ he))
+  apply hλ
+  field_simp [hℏ, he] at hlast
+  exact hlast
 
 end CRPCRD.SpatialClosure
