@@ -409,3 +409,5 @@ CRPCRD.FiniteDimensionalIsometryExtension では、Mathlib の LinearIsometry.ex
 ### coercivity による resolvent の減衰評価
 
 一般の対称 implicit connection モジュールに、作用素の対角化を必要としないスペクトルギャップ評価を追加した。`⟪Kz,z⟫ ≥ κ₀‖z‖²`（`κ₀>0`）を仮定すると、`τ≥0` に対して resolvent 方程式 `x = y + τKy` の任意の解は `(1+τκ₀)‖y‖ ≤ ‖x‖` を満たす。したがって、正の下限 stiffness に対応する implicit-step の収縮率 `1/(1+τκ₀)` が得られる。これは解が存在する場合の評価であり、resolvent の全射性や連続時間の variation-of-constants 評価を証明したものではない。Leanビルド検証は未実施。
+
+coercivity による一段階評価を、任意の離散軌道に反復適用する定理も追加した。各ステップが `uₙ = uₙ₊₁ + τKuₙ₊₁` を満たすとき、全ての離散時刻 n について `(1+τκ₀)ⁿ‖uₙ‖ ≤ ‖u₀‖` を証明する。独立の収縮定数を仮定せず、coercivity の下限から幾何減衰率を導く。連続半群の定理ではなく、implicit 離散時間系の結果である。
