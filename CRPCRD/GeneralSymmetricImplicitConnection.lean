@@ -32,8 +32,7 @@ theorem symmetricImplicitConnection_energy_identity
   have hmap : K (y + τ • K y) = K y + τ • K (K y) := by
     simp
   rw [hmap]
-  simp only [inner_add_left, inner_add_right,
-    inner_smul_left, inner_smul_right, smul_eq_mul]
+  simp [inner_add_left, inner_add_right, inner_smul_left, inner_smul_right]
   have hcross : @inner ℝ E _ (K (K y)) y =
       @inner ℝ E _ (K y) (K y) := by
     rw [hK (K y) y]
