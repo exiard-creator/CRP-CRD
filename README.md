@@ -593,3 +593,8 @@ Added `CRPCRD/FiniteDiagonalDephasing.lean`, a finite-matrix formalization of th
 ### First variation of transverse shear
 
 Added `CRPCRD/FiniteTransverseShearEvolution.lean` as a finite-coordinate counterpart of Proposition 22.9, equations (231)–(232). The cross-product representation of the Hodge-dual shear is expanded exactly under simultaneous finite increments of the density-gradient and phase one-form inputs. The identity separates the linear source term from the quadratic remainder. At a zero-shear state, the first-order coefficient is therefore the sum of the two input-variation contributions. This is an algebraic directional-variation theorem; it does not assert differentiability, existence, or stability of solutions to the coupled PDE. Lean build verification is pending.
+
+
+### Explicit transverse-shear creation source
+
+Added `CRPCRD/FiniteTransverseShearCreation.lean`, formalizing the pointwise coordinate evaluation in Proposition 22.11, equations (234)–(239). For the Gaussian density gradient at the selected point and the gradient of the transverse potential (V(x,y,z)=λxy), the module computes the exact source vector ((0,0,λ/(ℏe))) and proves it is nonzero when (λ), (ℏ), and (e) are nonzero. This verifies the local algebraic source calculation only; the Schrödinger evolution and Madelung-equation derivation are not formalized here. Lean build verification is pending.
