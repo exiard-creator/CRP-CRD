@@ -935,7 +935,7 @@ constant readout. The trajectory is the geometric interpolation
 between its initial value and the forced equilibrium λj/κ. -/
 theorem finiteDiagonalImplicitFeedbackTrajectory_constant_readout
     {m : ℕ} (τ λ : ℝ) (κ a₀ j₀ : Fin m → ℝ)
-    (hτ : 0 < τ) (hκ : ∀ i, 0 < κ i) (i : Fin m) (n : ℕ) :
+    (hκ : ∀ i, 0 < κ i) (i : Fin m) (n : ℕ) :
     finiteDiagonalImplicitFeedbackTrajectory τ λ κ a₀
       (fun _ => j₀) n i =
       (finiteImplicitStiffnessFactor τ (κ i)) ^ n * a₀ i +
