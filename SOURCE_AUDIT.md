@@ -1586,3 +1586,14 @@ geometric-series expression and matches the scale of equation (114)
 in the diagonal case. Scope remains finite-dimensional, diagonal,
 and discrete; it is not a proof of the full matrix-valued trace-class
 ODE theorem. Lean build verification is pending.
+
+
+### Exact constant-readout solution for diagonal implicit feedback
+
+For a time-independent readout in each positive diagonal stiffness
+mode, the module now proves the closed form
+`aₙ,ᵢ = ρᵢⁿ a₀,ᵢ + (λjᵢ/κᵢ)(1−ρᵢⁿ)`, with
+`ρᵢ = (1+τκᵢ)⁻¹`. This identifies the exact discrete equilibrium
+and geometric transient for each mode. It is a finite-dimensional
+diagonal recurrence identity, not a solution of the continuous
+trace-class coupled ODE. Lean build verification is pending.
