@@ -110,4 +110,27 @@ theorem twoState_prediction_error_lower_bound
   exact twoTarget_worstError_lower_bound
     (target s₁) (target s₂) (predictor (B s₂))
 
+
+/-- A family of admitted evolutions has exact reduced dynamics when
+each time-indexed evolution descends to the readout image. -/
+def HasExactReducedEvolutionFamily
+    {S Y T : Type*} (B : S → Y) (U : T → S → S) : Prop :=
+  ∀ t : T, HasExactReducedEvolution B (U t)
+
+/-- Time-uniform observation-fiber criterion: a deterministic
+reduced evolution exists at every admitted time exactly when every
+observation fiber is preserved by every evolved readout. -/
+theorem observationFiber_iff_exactReducedEvolutionFamily
+    {S Y T : Type*} (B : S → Y) (U : T → S → S) :
+    (∀ t : T, ∀ s₁ s₂ : S, B s₁ = B s₂ →
+      B (U t s₁) = B (U t s₂)) ↔
+    HasExactReducedEvolutionFamily B U := by
+  constructor
+  · intro hfiber t
+    exact (observationFiber_iff_exactReducedEvolution B (U t)).mp
+      (hfiber t)
+  · intro h t
+    exact (observationFiber_iff_exactReducedEvolution B (U t)).mpr
+      (h t)
+
 end CRPCRD.Omnidirectional
