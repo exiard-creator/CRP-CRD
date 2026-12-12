@@ -450,3 +450,8 @@ The finite-dimensional implicit scheme now includes a bound for arbitrary time-d
 ### Sharp one-step estimate with time-dependent forcing
 
 The coercive inverse-resolvent estimate is now applied directly to a forced step. For uₙ₊₁ = Rτ⁻¹(uₙ + τfₙ₊₁), the module proves ‖uₙ₊₁‖ ≤ (‖uₙ‖ + τ‖fₙ₊₁‖)/(1+τκ₀). Thus the homogeneous part contracts by the spectral-gap factor while the forcing contribution is attenuated by the same resolvent. This is a one-step finite-dimensional estimate; a fully iterated weighted discrete-convolution bound and the continuous-time formula remain separate targets. Lean build verification is pending.
+
+
+### Coercive discrete variation of constants with weighted forcing history
+
+The general symmetric implicit module now iterates the coercive one-step estimate for arbitrary time-dependent forcing. With `ρ = 1/(1+τκ₀)`, it proves `‖uₙ‖ ≤ ρⁿ‖u₀‖ + τ∑ₖ₌₀ⁿ⁻¹ ρ^(n−1−k)‖fₖ₊₁‖` for `uₙ₊₁ = Rτ⁻¹(uₙ + τfₙ₊₁)`. Each earlier forcing increment is weighted by the number of subsequent implicit steps, while the initial state decays geometrically. This is the finite-dimensional discrete convolution form of variation of constants. It does not yet establish the continuous-time integral estimate or trace-class evolution in Theorem 11.1. Lean build verification is pending.
