@@ -68,4 +68,31 @@ theorem finiteTransitionCocycle_trivialized
         (Complex.conj (g j 0) * g j 0) := by ring
     _ = 1 := by rw [hi, hj]; norm_num
 
+/-- Every diagonal transition is the identity, as follows from the
+reference-frame factorization and unitary normalization. -/
+theorem finiteTransitionCocycle_diagonal
+    {N : ℕ} (g : FiniteTransitionSystem N)
+    (hcompose : ∀ i j k, g i j * g j k = g i k)
+    (hunit : ∀ j, g j 0 * Complex.conj (g j 0) = 1)
+    (i : Fin N) :
+    g i i = 1 := by
+  rw [finiteTransitionCocycle_is_coboundary g hcompose hunit i i]
+  exact hunit i
+
+/-- Oppositely oriented transitions are mutual inverses. -/
+theorem finiteTransitionCocycle_reverse
+    {N : ℕ} (g : FiniteTransitionSystem N)
+    (hcompose : ∀ i j k, g i j * g j k = g i k)
+    (hunit : ∀ j, g j 0 * Complex.conj (g j 0) = 1)
+    (i j : Fin N) :
+    g i j * g j i = 1 := by
+  rw [finiteTransitionCocycle_is_coboundary g hcompose hunit i j,
+    finiteTransitionCocycle_is_coboundary g hcompose hunit j i]
+  calc
+    (g i 0 * Complex.conj (g j 0)) *
+        (g j 0 * Complex.conj (g i 0)) =
+      (g i 0 * Complex.conj (g i 0)) *
+        (g j 0 * Complex.conj (g j 0)) := by ring
+    _ = 1 := by rw [hunit i, hunit j]; norm_num
+
 end CRPCRD.Omnidirectional
