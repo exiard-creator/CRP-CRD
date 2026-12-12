@@ -243,4 +243,39 @@ theorem finiteVectorConnectionTrajectory_common_damping_error_sq_sum_le
           _ = 1 := by norm_num
   exact mul_le_mul_of_nonneg_right hpow (sq_nonneg _)
 
+
+/-- With mode-dependent damping factors in [0,1], the total
+squared equilibrium error is nonincreasing under constant readout.
+No common damping factor is required. -/
+theorem finiteVectorConnectionTrajectory_diagonal_damping_error_sq_sum_le
+    {m : ℕ} (r : Fin m → ℝ) (λ : ℝ)
+    (a₀ c : Fin m → ℝ)
+    (hr0 : ∀ i, 0 ≤ r i) (hr1 : ∀ i, r i ≤ 1)
+    (hr : ∀ i, r i ≠ 1) (n : ℕ) :
+    (∑ i : Fin m,
+      (finiteVectorConnectionTrajectory r λ a₀
+        (fun _ => c) n i - λ * c i / (1 - r i)) ^ 2) ≤
+      ∑ i : Fin m, (a₀ i - λ * c i / (1 - r i)) ^ 2 := by
+  apply Finset.sum_le_sum
+  intro i hi
+  rw [finiteVectorConnectionTrajectory_const_equilibrium_error
+    r λ a₀ c hr n i]
+  have hpow : (r i) ^ (2 * n) ≤ 1 := by
+    induction 2 * n with
+    | zero => norm_num
+    | succ k ih =>
+        rw [pow_succ]
+        calc
+          (r i) ^ k * r i ≤ 1 * 1 :=
+            mul_le_mul ih (hr1 i) (hr0 i) (by norm_num)
+          _ = 1 := by norm_num
+  calc
+    (r i ^ n * (a₀ i - λ * c i / (1 - r i))) ^ 2 =
+        (r i) ^ (2 * n) *
+          (a₀ i - λ * c i / (1 - r i)) ^ 2 := by
+            rw [mul_pow, ← pow_mul]
+    _ ≤ 1 * (a₀ i - λ * c i / (1 - r i)) ^ 2 :=
+      mul_le_mul_of_nonneg_right hpow (sq_nonneg _)
+    _ = (a₀ i - λ * c i / (1 - r i)) ^ 2 := by ring
+
 end CRPCRD.Omnidirectional
