@@ -207,7 +207,8 @@ theorem finiteWeightedSampleKernel_hermitian {N : ℕ}
     (w : FiniteNonnegativeWeights N) (i j : Fin N) :
     finiteWeightedSampleKernel K.kernel w j i =
       star (finiteWeightedSampleKernel K.kernel w i j) := by
-  simp [finiteWeightedSampleKernel, K.hermitian, star_mul]
+  simp only [finiteWeightedSampleKernel, star_mul,
+    Complex.conj_ofReal, K.hermitian]
   ring
 
 /--

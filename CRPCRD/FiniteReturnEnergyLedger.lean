@@ -122,8 +122,6 @@ theorem finiteResolvedReturnWork_nonpos
     add_nonneg
       (mul_nonneg (by norm_num : (0 : ℝ) ≤ (1 / 2 : ℝ)) hnorm)
       (mul_nonneg hν hDᵧ)
-  rw [show -(1 / 2 : ℝ) * finiteLedgerNormSq y₁ - ν * Dᵧ =
-    -((1 / 2 : ℝ) * finiteLedgerNormSq y₁ + ν * Dᵧ) by ring]
   calc
     -(1 / 2 : ℝ) * finiteLedgerNormSq y₁ - ν * Dᵧ =
         -((1 / 2 : ℝ) * finiteLedgerNormSq y₁ + ν * Dᵧ) := by ring
