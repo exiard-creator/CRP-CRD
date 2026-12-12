@@ -1793,3 +1793,8 @@ The same module now also proves two consequences of the inverse law. A path foll
 ### Proposition 22.16 — singular normal form for nodal-line pair creation
 
 `FiniteNodalCreation.lean` formalizes the displayed family ψₜ(x,y,z)=x²−t+iy. It proves that no transverse node exists for t<0; at t=0 the only transverse node is x=y=0 and the transverse Jacobian vanishes; and for t>0 the only possible branches are x=±√t, both branches are realized, and their transverse Jacobian determinants have opposite signs. This captures the local algebraic normal form and its opposite branch orientations. It does not prove the global topological degree balance, nor does it derive this kinematic family from a physical evolution equation. Lean build verification is pending.
+
+
+### Proposition 22.17 — finite winding and connection circulation
+
+`FiniteWinding.lean` now defines a sampled connection integral and a finite covariant circulation for a lifted phase path. It proves that the circulation splits into the endpoint phase increment scaled by ℏ/m minus the connection transport, and that an integer winding label N gives the contribution (ℏ/m)·2πN minus that transport. This is a finite sampled-path analogue of equation (251). It does not formalize smooth differential forms, the continuum Stokes step to curvature flux in equation (252), or topological degree of a continuous circle-valued field. Lean build verification is pending.
