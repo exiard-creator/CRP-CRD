@@ -315,4 +315,25 @@ theorem finiteDoubleOddContrast_abs_le_corner_mean
   rw [abs_of_nonneg hfour]
   exact (div_le_div_of_nonneg_right hthird (by norm_num : (0 : ℝ) ≤ 4))
 
+
+/-- Uniform cornerwise residual control by ε implies the same
+absolute error bound for the normalized four-cell contrast. -/
+theorem finiteDoubleOddContrast_abs_le_of_cornerwise_bound
+    (E : ℝ → ℝ → ℝ) (k₀ ε : ℝ) (hε : 0 ≤ ε)
+    (h11 : |E k₀ 1| ≤ ε)
+    (h_11 : |E (-k₀) 1| ≤ ε)
+    (h1_1 : |E k₀ (-1)| ≤ ε)
+    (h_1_1 : |E (-k₀) (-1)| ≤ ε) :
+    |finiteDoubleOddContrast E k₀| ≤ ε := by
+  have hmean := finiteDoubleOddContrast_abs_le_corner_mean E k₀
+  have hsum :
+      |E k₀ 1| + |E (-k₀) 1| +
+        |E k₀ (-1)| + |E (-k₀) (-1)| ≤ 4 * ε := by
+    linarith
+  have hdiv := div_le_div_of_nonneg_right hsum
+    (by norm_num : (0 : ℝ) ≤ 4)
+  have hfour : (4 : ℝ) ≠ 0 := by norm_num
+  rw [div_le_iff₀ (by norm_num : (0 : ℝ) < 4)] at hdiv
+  nlinarith
+
 end CRPCRD.Omnidirectional
