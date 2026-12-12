@@ -191,6 +191,90 @@ theorem finiteComplexGramKernel_coordinatePhase_invariant
           rw [hθ' k]
           simp
 
+/-- Change the finite feature basis by a complex matrix U.
+The row-orthonormality condition used below is U U* = I in coordinates. -/
+def finiteUnitaryFeatureTransform {N M : ℕ}
+    (φ : Fin N → Fin M → ℂ)
+    (U : Fin M → Fin M → ℂ) : Fin N → Fin M → ℂ :=
+  fun i l => ∑ k, φ i k * U k l
+
+/-- A finite complex Gram kernel is invariant under every
+row-unitary change of feature coordinates, not merely diagonal phase
+changes. The proof contracts the unitary matrix against its adjoint. -/
+theorem finiteComplexGramKernel_unitaryFeatureChange_invariant
+    {N M : ℕ} (φ : Fin N → Fin M → ℂ)
+    (U : Fin M → Fin M → ℂ)
+    (hU : ∀ k m, ∑ l, Complex.conj (U k l) * U m l =
+      if k = m then 1 else 0)
+    (i j : Fin N) :
+    finiteComplexGramKernel (finiteUnitaryFeatureTransform φ U) i j =
+      finiteComplexGramKernel φ i j := by
+  classical
+  unfold finiteComplexGramKernel finiteUnitaryFeatureTransform
+  calc
+    (∑ l, Complex.conj (∑ k, φ i k * U k l) *
+        (∑ m, φ j m * U m l)) =
+      ∑ l, ∑ k, ∑ m,
+        (Complex.conj (φ i k) * φ j m) *
+          (Complex.conj (U k l) * U m l) := by
+            apply Finset.sum_congr rfl
+            intro l hl
+            rw [map_sum, Finset.sum_mul]
+            apply Finset.sum_congr rfl
+            intro k hk
+            rw [Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro m hm
+            simp only [Complex.conj_mul]
+            ring
+    _ = ∑ k, ∑ m, ∑ l,
+        (Complex.conj (φ i k) * φ j m) *
+          (Complex.conj (U k l) * U m l) := by
+            calc
+              (∑ l, ∑ k, ∑ m,
+                  (Complex.conj (φ i k) * φ j m) *
+                    (Complex.conj (U k l) * U m l)) =
+                ∑ l, ∑ m, ∑ k,
+                  (Complex.conj (φ i k) * φ j m) *
+                    (Complex.conj (U k l) * U m l) := by
+                      apply Finset.sum_congr rfl
+                      intro l hl
+                      exact Finset.sum_comm
+              _ = ∑ m, ∑ l, ∑ k,
+                  (Complex.conj (φ i k) * φ j m) *
+                    (Complex.conj (U k l) * U m l) :=
+                    Finset.sum_comm
+              _ = ∑ m, ∑ k, ∑ l,
+                  (Complex.conj (φ i k) * φ j m) *
+                    (Complex.conj (U k l) * U m l) := by
+                      apply Finset.sum_congr rfl
+                      intro m hm
+                      exact Finset.sum_comm
+              _ = ∑ k, ∑ m, ∑ l,
+                  (Complex.conj (φ i k) * φ j m) *
+                    (Complex.conj (U k l) * U m l) :=
+                    Finset.sum_comm
+    _ = ∑ k, ∑ m,
+        (Complex.conj (φ i k) * φ j m) *
+          (∑ l, Complex.conj (U k l) * U m l) := by
+            apply Finset.sum_congr rfl
+            intro k hk
+            apply Finset.sum_congr rfl
+            intro m hm
+            rw [← Finset.mul_sum]
+    _ = ∑ k, ∑ m,
+        (Complex.conj (φ i k) * φ j m) *
+          (if k = m then 1 else 0) := by
+            apply Finset.sum_congr rfl
+            intro k hk
+            apply Finset.sum_congr rfl
+            intro m hm
+            rw [hU k m]
+    _ = ∑ k, Complex.conj (φ i k) * φ j k := by
+            apply Finset.sum_congr rfl
+            intro k hk
+            simp
+
 /-- Nonnegative weighted sampling of a Gram kernel is itself a Gram
 kernel, obtained by multiplying each feature vector by the square
 root of its sample weight. This strengthens positivity preservation
