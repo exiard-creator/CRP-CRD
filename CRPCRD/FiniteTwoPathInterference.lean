@@ -129,6 +129,17 @@ theorem twoPathPhaseShift_second_path_intensity
     Complex.normSq (u * y) = Complex.normSq y := by
   rw [Complex.normSq_mul, hu, one_mul]
 
+
+/-- The full phase-controlled two-path intensity, including the
+relative-phase cross term, for arbitrary complex path amplitudes. -/
+theorem twoPathPhaseShift_intensity_expansion
+    (a b u : ℂ) (hu : Complex.normSq u = 1) :
+    Complex.normSq (a + u * b) =
+      Complex.normSq a + Complex.normSq b +
+        2 * (a * Complex.conj (u * b)).re := by
+  rw [Complex.normSq_add, Complex.normSq_mul, hu, one_mul]
+
+
 /-- For a unit phase u, the phase-contrast factor is
 normSq(1-u) = 2(1-Re(u)). -/
 theorem unitPhase_contrast_normSq
