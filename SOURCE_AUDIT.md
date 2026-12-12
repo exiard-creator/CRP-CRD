@@ -1524,3 +1524,15 @@ trajectory. The result follows by summing the one-step squared-norm
 loss. It controls accumulated discrete energy but does not establish
 the continuous trace-class flow or its well-posedness. Lean build
 verification is pending.
+
+
+### Sharp coercive forcing convolution
+
+The forced coercive implicit recurrence now has the sharper estimate
+‖uₙ‖ ≤ ρⁿ‖u₀‖ + τ Σₖ₌₀ⁿ⁻¹ ρ^(n−k)‖fₖ₊₁‖, where
+ρ = 1/(1+τκ₀). This retains the resolvent contraction at the step
+where each forcing increment enters; the previous exponent
+n−1−k gave a valid but looser upper bound. The result remains a
+finite-dimensional discrete estimate, not the continuous-time
+integral formula or trace-class evolution in Theorem 11.1. Lean build
+verification is pending.
