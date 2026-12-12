@@ -254,11 +254,5 @@ theorem darkFringe_separates_from_zero
   · rw [twoPathPhaseShift_zero, twoPathReadout]
     exact darkFringeState_shifted_readout_ne_zero hA u hu
 
-/-- Unit-modulus phase control preserves the magnitude of each
-individual path amplitude. -/
-theorem twoPathPhaseShift_second_path_normSq
-    (u y : ℂ) (hu : Complex.normSq u = 1) :
-    Complex.normSq (u * y) = Complex.normSq y := by
-  rw [Complex.normSq_mul, hu, one_mul]
 
 end CRPCRD
