@@ -228,8 +228,11 @@ theorem equivariant_bivector3_map_nonzero_iff_hodge_scalar_nonzero
         ![1, 0, 0] := by
       exact bivectorToVec3_hodgeInverse3 ![1, 0, 0]
     rw [hvector] at hvalue
-    have hfirst := congrArg (fun v : Vec3 => v 0) hvalue
-    simp at hfirst
-    exact hd (by simpa using hfirst.symm)
+    have hfirst0 := congrArg
+      (fun v : Vec3 => v 0) hzero
+    have hfirst := congrArg
+      (fun v : Vec3 => v 0) hvalue
+    simp at hfirst0 hfirst
+    exact hd (by linarith)
 
 end CRPCRD.SpatialClosure
