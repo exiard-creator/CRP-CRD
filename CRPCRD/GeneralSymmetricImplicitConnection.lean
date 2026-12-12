@@ -837,6 +837,73 @@ theorem symmetricImplicitConnection_forced_coercive_uniform_bound
             (mul_le_mul_of_nonneg_right hρle (norm_nonneg _)) _
 
 
+/-- Two forced trajectories driven by the same input sequence
+contract toward one another at the coercive resolvent rate.
+If both use the same K, τ, and forcing f, then their difference
+satisfies ‖uₙ-vₙ‖ ≤ ρⁿ‖u₀-v₀‖ with ρ = 1/(1+τκ₀).
+This is a discrete initial-data stability theorem. -/
+theorem symmetricImplicitConnection_forced_same_input_stability
+    [FiniteDimensional ℝ E]
+    (K : E →ₗ[ℝ] E)
+    (κ₀ τ : ℝ) (hκ : 0 < κ₀) (hτ : 0 ≤ τ)
+    (hcoercive : ∀ z, κ₀ * ‖z‖ ^ 2 ≤ @inner ℝ E _ (K z) z)
+    (f : ℕ → E) (u v : ℕ → E)
+    (hstepU : ∀ n,
+      u (n + 1) =
+        (symmetricImplicitConnectionResolventEquiv K
+          (fun z => by
+            have h := hcoercive z
+            have hn : 0 ≤ ‖z‖ ^ 2 := sq_nonneg ‖z‖
+            nlinarith) τ hτ).symm (u n + τ • f (n + 1)))
+    (hstepV : ∀ n,
+      v (n + 1) =
+        (symmetricImplicitConnectionResolventEquiv K
+          (fun z => by
+            have h := hcoercive z
+            have hn : 0 ≤ ‖z‖ ^ 2 := sq_nonneg ‖z‖
+            nlinarith) τ hτ).symm (v n + τ • f (n + 1))) :
+    ∀ n,
+      ‖u n - v n‖ ≤
+        (1 / (1 + τ * κ₀)) ^ n * ‖u 0 - v 0‖ := by
+  let hpos : ∀ z, 0 ≤ @inner ℝ E _ (K z) z := by
+    intro z
+    have h := hcoercive z
+    have hn : 0 ≤ ‖z‖ ^ 2 := sq_nonneg ‖z‖
+    nlinarith
+  let ρ : ℝ := 1 / (1 + τ * κ₀)
+  have hden : 0 < 1 + τ * κ₀ := by positivity
+  have hρnonneg : 0 ≤ ρ := by
+    dsimp [ρ]
+    positivity
+  have hone : ∀ n, ‖u (n + 1) - v (n + 1)‖ ≤
+      ρ * ‖u n - v n‖ := by
+    intro n
+    have hcontract :=
+      symmetricImplicitConnectionResolventEquiv_inverse_coercive_lipschitz
+        K κ₀ τ hκ hτ hcoercive
+        (u n + τ • f (n + 1)) (v n + τ • f (n + 1))
+    have hinput :
+        ‖(u n + τ • f (n + 1)) -
+          (v n + τ • f (n + 1))‖ = ‖u n - v n‖ := by
+      congr 1
+      abel
+    rw [hstepU n, hstepV n]
+    simpa [ρ, hpos, hinput] using hcontract
+  intro n
+  induction n with
+  | zero =>
+      simp
+  | succ n ih =>
+      calc
+        ‖u (n + 1) - v (n + 1)‖ ≤
+            ρ * ‖u n - v n‖ := hone n
+        _ ≤ ρ * (ρ ^ n * ‖u 0 - v 0‖) :=
+          mul_le_mul_of_nonneg_left ih hρnonneg
+        _ = ρ ^ (n + 1) * ‖u 0 - v 0‖ := by
+          rw [pow_succ]
+          ring
+
+
 /-- Coercivity gives a one-step squared-norm dissipation inequality.
 For x = y + τ K y, the loss in squared norm controls
 2 τ κ₀ ‖y‖². The additional τ²‖Ky‖² term is retained in the
