@@ -244,8 +244,13 @@ theorem equivariant_bivector3_map_injective_iff_hodge_scalar_nonzero
     intro x y hxy
     have hdx : d • bivectorToVec3 x = d • bivectorToVec3 y := by
       rw [← hrepresentation x, ← hrepresentation y, hxy]
+    have hsub : d • (bivectorToVec3 x - bivectorToVec3 y) = 0 := by
+      rw [smul_sub, hdx]
+      simp
+    have hdiff : bivectorToVec3 x - bivectorToVec3 y = 0 :=
+      (smul_eq_zero.mp hsub).resolve_left hd
     have hvec : bivectorToVec3 x = bivectorToVec3 y :=
-      (smul_left_injective ℝ hd) hdx
+      sub_eq_zero.mp hdiff
     have := congrArg hodgeInverse3 hvec
     simpa [hodgeInverse3_bivectorToVec3] using this
 
