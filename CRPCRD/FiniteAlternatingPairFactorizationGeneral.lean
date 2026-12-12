@@ -70,8 +70,7 @@ theorem pairBivectorN_basis_expansion {n : ℕ}
           (pairCoordinateBasisN i) (pairCoordinateBasisN j) := by
   apply Subtype.ext
   funext k l
-  simp [pairWedgeN, pairCoordinateBasisN]
-  rw [b.2 k l]
+  simp [pairWedgeN, pairCoordinateBasisN, b.2]
   ring
 
 /-- Canonical factor map associated with a bilinear pair readout. -/
@@ -100,7 +99,7 @@ theorem pairBilinear_basis_sum
         (pairCoordinateBasisN j)) = R u v := by
   rw [pairVecN_basis_expansion u, pairVecN_basis_expansion v]
   simp only [map_sum, map_smul, smul_smul]
-  simp [mul_comm, mul_left_comm, mul_assoc]
+  simp [pairCoordinateBasisN, mul_comm, mul_left_comm, mul_assoc]
 
 /-- Swapping the two summation indices and using skew-symmetry
 changes the second wedge contribution into the negative of the
@@ -167,8 +166,8 @@ theorem alternatingPairFactorN_factors
             R (pairCoordinateBasisN i) (pairCoordinateBasisN j)) := by
               simp_rw [sub_smul, Finset.sum_sub_distrib]
       _ = R u v - (-R u v) := by rw [hfirst, hsecond]
-  rw [htotal]
-  module
+  rw [htotal, sub_neg_eq_add, ← two_smul ℝ (R u v), smul_smul]
+  norm_num
 
 /-- Uniqueness of the factor map through the skew-matrix
 representation of the exterior square. -/
