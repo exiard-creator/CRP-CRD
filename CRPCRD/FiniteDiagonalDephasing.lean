@@ -1,0 +1,112 @@
+import Mathlib
+import CRPCRD.FiniteComplexPureKernel
+
+/-!
+# Finite diagonal reduction and loss of relational information
+
+Finite-dimensional algebraic formalization of the complete-dephasing
+example in Theorem 9.7, equations (96)--(98), of
+"Complementary Relational Dynamics and Three-Dimensional Closure".
+
+The diagonal map retains every diagonal population and erases every
+off-diagonal relation. An explicit pair of pure kernels witnesses
+non-injectivity already in dimension two.
+-/
+
+namespace CRPCRD.Omnidirectional
+
+/-- Keep the diagonal entries of a finite complex kernel and set all
+off-diagonal entries to zero. -/
+def finiteDiagonalReduction {N : ℕ}
+    (K : Fin N → Fin N → ℂ) (i j : Fin N) : ℂ :=
+  if i = j then K i j else 0
+
+/-- Diagonal reduction leaves each diagonal entry unchanged. -/
+theorem finiteDiagonalReduction_diagonal
+    {N : ℕ} (K : Fin N → Fin N → ℂ) (i : Fin N) :
+    finiteDiagonalReduction K i i = K i i := by
+  simp [finiteDiagonalReduction]
+
+/-- Diagonal reduction annihilates every off-diagonal entry. -/
+theorem finiteDiagonalReduction_offDiagonal
+    {N : ℕ} (K : Fin N → Fin N → ℂ) {i j : Fin N}
+    (hij : i ≠ j) :
+    finiteDiagonalReduction K i j = 0 := by
+  simp [finiteDiagonalReduction, hij]
+
+/-- Applying diagonal reduction twice has the same result as
+applying it once. -/
+theorem finiteDiagonalReduction_idempotent
+    {N : ℕ} (K : Fin N → Fin N → ℂ) :
+    finiteDiagonalReduction (finiteDiagonalReduction K) =
+      finiteDiagonalReduction K := by
+  funext i j
+  by_cases h : i = j
+  · subst j
+    simp [finiteDiagonalReduction]
+  · simp [finiteDiagonalReduction, h]
+
+/-- Two kernels with equal diagonal entries have the same diagonal
+reduction. -/
+theorem finiteDiagonalReduction_eq_of_diagonal_eq
+    {N : ℕ} (K L : Fin N → Fin N → ℂ)
+    (hdiag : ∀ i, K i i = L i i) :
+    finiteDiagonalReduction K = finiteDiagonalReduction L := by
+  funext i j
+  by_cases h : i = j
+  · subst j
+    simp [finiteDiagonalReduction, hdiag]
+  · simp [finiteDiagonalReduction, h]
+
+/-- A two-component state with equal positive amplitudes. -/
+def diagonalLossStateA : Fin 2 → ℂ := fun _ => 1
+
+/-- A second state with the same component populations but a
+different relative phase (represented here by a sign). -/
+def diagonalLossStateB : Fin 2 → ℂ :=
+  fun i => if i.val = 0 then 1 else -1
+
+/-- The two pure kernels have identical diagonal populations. -/
+theorem diagonalLossStates_same_diagonal :
+    ∀ i : Fin 2,
+      finiteComplexPureKernel diagonalLossStateA i i =
+        finiteComplexPureKernel diagonalLossStateB i i := by
+  intro i
+  fin_cases i <;>
+    simp [finiteComplexPureKernel, diagonalLossStateA,
+      diagonalLossStateB]
+
+/-- Their off-diagonal relational entries differ. -/
+theorem diagonalLossStates_offDiagonal_differ :
+    finiteComplexPureKernel diagonalLossStateA 0 1 ≠
+      finiteComplexPureKernel diagonalLossStateB 0 1 := by
+  norm_num [finiteComplexPureKernel, diagonalLossStateA,
+    diagonalLossStateB]
+
+/-- Complete diagonal reduction identifies two distinct pure
+relation kernels: it is therefore not injective, even for two
+components. -/
+theorem finiteDiagonalReduction_not_injective_on_pureKernels :
+    finiteDiagonalReduction
+        (finiteComplexPureKernel diagonalLossStateA) =
+      finiteDiagonalReduction
+        (finiteComplexPureKernel diagonalLossStateB) ∧
+    finiteComplexPureKernel diagonalLossStateA ≠
+      finiteComplexPureKernel diagonalLossStateB := by
+  constructor
+  · exact finiteDiagonalReduction_eq_of_diagonal_eq
+      _ _ diagonalLossStates_same_diagonal
+  · intro h
+    have h01 := congrFun (congrFun h 0) 1
+    exact diagonalLossStates_offDiagonal_differ h01
+
+/-- The two witness vectors cannot be related by a common scalar. -/
+theorem diagonalLossStates_not_common_scalar :
+    ¬ ∃ θ : ℂ, ∀ i : Fin 2,
+      diagonalLossStateB i = θ * diagonalLossStateA i := by
+  rintro ⟨θ, hθ⟩
+  have h0 := hθ 0
+  have h1 := hθ 1
+  norm_num [diagonalLossStateA, diagonalLossStateB] at h0 h1
+
+end CRPCRD.Omnidirectional
