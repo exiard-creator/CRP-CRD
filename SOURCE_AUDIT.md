@@ -1536,3 +1536,14 @@ n−1−k gave a valid but looser upper bound. The result remains a
 finite-dimensional discrete estimate, not the continuous-time
 integral formula or trace-class evolution in Theorem 11.1. Lean build
 verification is pending.
+
+
+### Uniform bound for bounded time-dependent forcing
+
+The coercive finite-dimensional forced recurrence now also satisfies
+`‖uₙ‖ ≤ ‖u₀‖ + C/κ₀` whenever `‖fₙ‖ ≤ C` for every n.
+The proof combines the one-step factor `ρ = 1/(1+τκ₀)` with
+`ρ(C/κ₀ + τC) = C/κ₀`. No summability assumption on the forcing
+sequence is needed. This is a uniform discrete-time bound, not the
+continuous trace-class evolution in Theorem 11.1. Lean build
+verification is pending.
