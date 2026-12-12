@@ -149,6 +149,44 @@ theorem discretePathEndpoint_map_closed
     discretePathEndpoint (q start) (vertices.map q) = q start := by
   rw [discretePathEndpoint_map, hclosed]
 
+/-- The endpoint of a concatenated path is the endpoint of
+the second segment, started at the endpoint of the first segment. -/
+theorem discretePathEndpoint_append
+    {V : Type*} (start : V) (first second : List V) :
+    discretePathEndpoint start (first ++ second) =
+      discretePathEndpoint (discretePathEndpoint start first) second := by
+  induction first generalizing start with
+  | nil => rfl
+  | cons next rest ih =>
+      simp [discretePathEndpoint, ih]
+
+/-- Additive transport along concatenated finite paths is the sum
+of the transport along each segment, with the second segment based
+at the first segment's endpoint. -/
+theorem discretePathIntegral_append
+    {V : Type*} (A : DiscreteConnection V)
+    (start : V) (first second : List V) :
+    discretePathIntegral A start (first ++ second) =
+      discretePathIntegral A start first +
+        discretePathIntegral A
+          (discretePathEndpoint start first) second := by
+  induction first generalizing start with
+  | nil => simp [discretePathIntegral, discretePathEndpoint]
+  | cons next rest ih =>
+      simp [discretePathIntegral, discretePathEndpoint, ih]
+
+/-- Closed-loop additive holonomy is additive under concatenation
+of two based closed paths. -/
+theorem discretePathIntegral_closed_append
+    {V : Type*} (A : DiscreteConnection V)
+    (start : V) (first second : List V)
+    (hfirst : discretePathEndpoint start first = start)
+    (hsecond : discretePathEndpoint start second = start) :
+    discretePathIntegral A start (first ++ second) =
+      discretePathIntegral A start first +
+        discretePathIntegral A start second := by
+  rw [discretePathIntegral_append, hfirst]
+
 /-- The discrete triangle curvature (the coboundary of an edge cochain). -/
 def discreteTriangleCurvature
     {V : Type*} (A : DiscreteConnection V) (i j k : V) : ℝ :=
