@@ -898,7 +898,7 @@ The continuous differential-form pullback module has also been generalized from 
 ### Coordinate exterior derivative of a one-form
 
 `CRPCRD/CoordinateExteriorDerivative.lean` defines the antisymmetrized Fréchet derivative of a real one-form,
-`(D A(x)[u])(v) - (D A(x)[v])(u)`. It proves antisymmetry, vanishing on repeated tangent vectors, additivity and real homogeneity in both tangent arguments, and vanishing for constant one-forms. This is a pointwise coordinate-free formula for the first exterior derivative. It does not yet prove (d(d\chi)=0), naturality under arbitrary nonlinear pullbacks, Stokes' theorem, or the curvature identity for a general bundle connection.
+`(D A(x)[u])(v) - (D A(x)[v])(u)`. It proves antisymmetry, vanishing on repeated tangent vectors, additivity and real homogeneity in both tangent arguments, and vanishing for constant one-forms. This is a pointwise coordinate-free formula for the first exterior derivative. It also proves (d(d\\chi)=0) for C² potentials, exact-gauge invariance, and pullback naturality for affine maps. General nonlinear pullback naturality, Stokes' theorem, and the curvature identity for a general bundle connection remain outside scope.
 
 
 For potentials of class C², the module now also proves the local identity (d(d\\chi)=0): the exact one-form (d\\chi) has zero exterior derivative because the second Fréchet derivative is symmetric. This is a genuine second-derivative result, not merely a formal cancellation.
