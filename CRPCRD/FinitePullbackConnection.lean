@@ -291,8 +291,7 @@ theorem discretePathEndpoint_reverse
   | nil => rfl
   | cons next rest ih =>
       rw [discretePathReverseVertices, discretePathEndpoint_append]
-      rw [ih]
-      rfl
+      simp [discretePathEndpoint, ih]
 
 /-- For an antisymmetric edge connection, reversing a finite path
 negates its additive transport. This is the discrete inverse law
@@ -337,7 +336,7 @@ theorem discretePathIntegral_roundtrip
         (vertices ++ discretePathReverseVertices start vertices) = 0 := by
   constructor
   · rw [discretePathEndpoint_append, discretePathEndpoint_reverse]
-  · rw [discretePathIntegral_append, discretePathIntegral_reverse]
+  · rw [discretePathIntegral_append, discretePathIntegral_reverse A hA]
     ring
 
 /-- The additive transport around an oriented discrete triangle is
@@ -474,7 +473,8 @@ theorem discreteTriangleCurvature_reverse
     (hA : ∀ x y, A y x = -A x y) (i j k : V) :
     discreteTriangleCurvature A i k j =
       -discreteTriangleCurvature A i j k := by
-  simp [discreteTriangleCurvature, hA]
+  simp only [discreteTriangleCurvature]
+  rw [hA j k]
   ring
 
 /-- Cyclically rotating the vertices preserves the oriented
@@ -484,7 +484,8 @@ theorem discreteTriangleCurvature_cyclic
     (hA : ∀ x y, A y x = -A x y) (i j k : V) :
     discreteTriangleCurvature A j k i =
       discreteTriangleCurvature A i j k := by
-  simp [discreteTriangleCurvature, hA]
+  simp only [discreteTriangleCurvature]
+  rw [hA i k, hA i j]
   ring
 
 /-- A degenerate discrete triangle with a repeated adjacent vertex
@@ -504,38 +505,38 @@ internal vertex contributes zero to additive path transport. -/
 theorem discretePathIntegral_cancel_internal_spur
     {V : Type*} (A : DiscreteConnection V)
     (hA : ∀ x y, A y x = -A x y)
-    (start : V) (prefix suffix : List V) (next : V) :
+    (start : V) (pathPrefix suffix : List V) (next : V) :
     discretePathIntegral A start
-      (prefix ++
-        ([next, discretePathEndpoint start prefix] ++ suffix)) =
-      discretePathIntegral A start (prefix ++ suffix) := by
-  let pivot := discretePathEndpoint start prefix
+      (pathPrefix ++
+        ([next, discretePathEndpoint start pathPrefix] ++ suffix)) =
+      discretePathIntegral A start (pathPrefix ++ suffix) := by
+  let pivot := discretePathEndpoint start pathPrefix
   have hspur : discretePathIntegral A pivot [next, pivot] = 0 := by
     simp [discretePathIntegral, hA]
   calc
     discretePathIntegral A start
-        (prefix ++ ([next, pivot] ++ suffix)) =
-        discretePathIntegral A start prefix +
+        (pathPrefix ++ ([next, pivot] ++ suffix)) =
+        discretePathIntegral A start pathPrefix +
           (discretePathIntegral A pivot [next, pivot] +
             discretePathIntegral A pivot suffix) := by
               rw [discretePathIntegral_append, discretePathIntegral_append]
               rfl
-    _ = discretePathIntegral A start prefix +
+    _ = discretePathIntegral A start pathPrefix +
           discretePathIntegral A pivot suffix := by
             rw [hspur]
             ring
-    _ = discretePathIntegral A start (prefix ++ suffix) := by
+    _ = discretePathIntegral A start (pathPrefix ++ suffix) := by
             rw [discretePathIntegral_append]
 
 
 /-- Inserting a reversed edge pair internally does not change the
 endpoint of a finite path. -/
 theorem discretePathEndpoint_cancel_internal_spur
-    {V : Type*} (start : V) (prefix suffix : List V) (next : V) :
+    {V : Type*} (start : V) (pathPrefix suffix : List V) (next : V) :
     discretePathEndpoint start
-      (prefix ++
-        ([next, discretePathEndpoint start prefix] ++ suffix)) =
-      discretePathEndpoint start (prefix ++ suffix) := by
+      (pathPrefix ++
+        ([next, discretePathEndpoint start pathPrefix] ++ suffix)) =
+      discretePathEndpoint start (pathPrefix ++ suffix) := by
   simp only [discretePathEndpoint_append]
   rfl
 

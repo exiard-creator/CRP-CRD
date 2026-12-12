@@ -88,7 +88,7 @@ def IsFiniteNonlinearUnresolvedTrajectory
 and unresolved arguments, then two unresolved updates differ by
 the corresponding weighted sum of the two input discrepancies. -/
 theorem finiteNonlinearUnresolved_step_difference
-    (A B Lx Ly : ℝ) (N : ℕ → ℝ → ℝ)
+    (A B Lx Ly : ℝ) (N : ℕ → ℝ → ℝ → ℝ)
     (x x' y y' : ℕ → ℝ) (n : ℕ)
     (hy : IsFiniteNonlinearUnresolvedTrajectory A B N x y)
     (hy' : IsFiniteNonlinearUnresolvedTrajectory A B N x' y')
@@ -188,7 +188,7 @@ theorem finiteNonlinearUnresolved_uniform_sensitivity
   intro n
   have hfinal := hbound n
   dsimp [C, c, r] at hfinal
-  exact hfinal
+  convert hfinal using 1 <;> ring
 
 
 /-- Finite-horizon sensitivity with a possibly nonzero initial
@@ -252,7 +252,7 @@ theorem finiteNonlinearUnresolved_finite_horizon_sensitivity
                 c * δ * (∑ k ∈ Finset.range (n + 1), r ^ k) := by
                 rw [Finset.sum_range_succ]
                 simp [pow_succ]
-                ring
+                ring_nf
   intro n
   have hfinal := hbound n
   dsimp [r, c] at hfinal
@@ -301,8 +301,9 @@ theorem finiteNonlinearUnresolved_uniform_sensitivity_of_initial_bound
       field_simp [hne]
       ring
     calc
-      r * D₀ + r * (c * δ / (1 - r)) + c * δ =
-          r * D₀ + c * δ / (1 - r) := by rw [hgeom]
+      r * (D₀ + c * δ / (1 - r)) + c * δ =
+          r * D₀ + (r * (c * δ / (1 - r)) + c * δ) := by ring
+      _ = r * D₀ + c * δ / (1 - r) := by rw [hgeom]
       _ ≤ D₀ + c * δ / (1 - r) := by
           exact add_le_add
             (by simpa [mul_comm] using
