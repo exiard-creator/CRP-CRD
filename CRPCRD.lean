@@ -35,6 +35,7 @@ import CRPCRD.FiniteGramKernel
 import CRPCRD.FiniteComplexPositiveKernel
 import CRPCRD.FiniteComplexGramKernel
 import CRPCRD.FiniteComplexPureKernel
+import CRPCRD.FinitePureStateRay
 import CRPCRD.FiniteReferenceRoutedKernel
 import CRPCRD.FiniteComplexDirichlet
 import CRPCRD.Cocycle
