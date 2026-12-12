@@ -625,4 +625,71 @@ theorem finiteCoupledConnectionForcedTrajectory_finite_time_bound
   intro n i
   exact hbound n i
 
+
+/-- Finite-time sensitivity to the initial connection vector when
+two coupled trajectories share the same forcing sequence. Under the
+absolute row-sum contraction, an initial coordinatewise discrepancy
+M decays at least as r^n M. -/
+theorem finiteCoupledConnectionForcedTrajectory_initial_difference_bound
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (r λ M : ℝ)
+    (hr0 : 0 ≤ r)
+    (hrow : ∀ i, (∑ j : Fin m, |A i j|) ≤ r)
+    (hM : 0 ≤ M)
+    (a b : Fin m → ℝ) (f : ℕ → Fin m → ℝ)
+    (hinit : ∀ i, |a i - b i| ≤ M) :
+    ∀ n i,
+      |finiteCoupledConnectionForcedTrajectory A λ a f n i -
+        finiteCoupledConnectionForcedTrajectory A λ b f n i| ≤
+          r ^ n * M := by
+  have hbound :
+      ∀ n i,
+        |finiteCoupledConnectionForcedTrajectory A λ a f n i -
+          finiteCoupledConnectionForcedTrajectory A λ b f n i| ≤
+            r ^ n * M := by
+    intro n
+    induction n with
+    | zero =>
+        intro i
+        simpa [finiteCoupledConnectionForcedTrajectory] using hinit i
+    | succ n ih =>
+        intro i
+        have hB : 0 ≤ r ^ n * M :=
+          mul_nonneg (pow_nonneg hr0 n) hM
+        have heq :
+            (finiteCoupledConnectionForcedStep A λ
+                (finiteCoupledConnectionForcedTrajectory A λ a f n) (f n) i) -
+            (finiteCoupledConnectionForcedStep A λ
+                (finiteCoupledConnectionForcedTrajectory A λ b f n) (f n) i) =
+              finiteCoupledConnectionLinearStep A
+                (fun j =>
+                  finiteCoupledConnectionForcedTrajectory A λ a f n j -
+                  finiteCoupledConnectionForcedTrajectory A λ b f n j) i := by
+          simp [finiteCoupledConnectionForcedStep,
+            finiteCoupledConnectionLinearStep, Finset.sum_sub_distrib]
+          ring
+        change
+          |finiteCoupledConnectionForcedStep A λ
+              (finiteCoupledConnectionForcedTrajectory A λ a f n) (f n) i -
+            finiteCoupledConnectionForcedStep A λ
+              (finiteCoupledConnectionForcedTrajectory A λ b f n) (f n) i| ≤
+            r ^ (n + 1) * M
+        rw [heq]
+        calc
+          |finiteCoupledConnectionLinearStep A
+              (fun j =>
+                finiteCoupledConnectionForcedTrajectory A λ a f n j -
+                finiteCoupledConnectionForcedTrajectory A λ b f n j) i| ≤
+              r * (r ^ n * M) :=
+            finiteCoupledConnectionLinearStep_coordinate_bound
+              A r (r ^ n * M) hrow hB
+              (fun j =>
+                finiteCoupledConnectionForcedTrajectory A λ a f n j -
+                finiteCoupledConnectionForcedTrajectory A λ b f n j)
+              ih i
+          _ = r ^ (n + 1) * M := by
+            rw [pow_succ]
+            ring
+  intro n i
+  exact hbound n i
+
 end CRPCRD.Omnidirectional
