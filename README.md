@@ -979,3 +979,14 @@ interface at field level: composition, additivity, scalar homogeneity,
 zero preservation, and identity-map invariance are exposed directly
 for `RealTwoForm`. This keeps the curvature-facing API usable
 without repeatedly unfolding the arbitrary-degree specialization.
+
+
+### Constant-map and identity laws for arbitrary-degree pullbacks
+
+The arbitrary finite-degree pullback interface now includes both
+identity-map invariance and vanishing under a constant map, with
+field-level versions of each result. The constant-map result follows
+from the zero Fréchet derivative. These are pointwise structural
+pullback laws; the module does not impose base-point continuity on
+the form field and does not prove exterior-derivative naturality.
+The additions have not been build-verified with Lean 4.19.0.

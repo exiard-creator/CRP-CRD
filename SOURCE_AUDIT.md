@@ -2447,3 +2447,15 @@ The degree-two interface also exposes the affine pullback formula
 as a complete-field equality, matching the arbitrary-degree and
 one-form interfaces. The base-point translation and fixed tangent
 map are therefore explicit without unfolding the specialization.
+
+
+## Identity and constant-map laws for arbitrary-degree forms
+
+`CRPCRD/GeneralTwoFormPullback.lean` now states the identity-map
+and constant-map pullback laws for forms of every finite degree, both
+pointwise and as equalities of complete fields. The constant-map
+theorem uses the vanishing Fréchet derivative. The form values are
+continuous alternating multilinear maps at each base point; this
+representation does not itself assume continuity of the field in its
+base-point argument. The new declarations have not been build-verified
+with the pinned Lean 4.19.0 / Mathlib toolchain.

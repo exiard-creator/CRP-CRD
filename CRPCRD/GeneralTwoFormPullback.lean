@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Pullback of continuous real two-forms
+# Pullback of pointwise continuous real differential forms
 
 A continuous-calculus formalization of the two-form pullback operation
 used in the curvature part of Proposition 11.2, equation (118), of
@@ -14,7 +14,9 @@ evaluation formula, additivity, and functoriality under composition;
 the degree-two interface is retained as a specialization.
 
 This module defines pullback of a two-form as an independent
-differential-geometric operation. It does not define the exterior
+pointwise differential-geometric operation. The word continuous refers
+to the multilinear map in tangent arguments, not to dependence on the
+base point. It does not define the exterior
 derivative of a one-form, does not prove that curvature is dA, and
 does not establish the curvature identity q*F = F_M from the paper
 without that missing construction. It also does not define loop
@@ -362,6 +364,42 @@ theorem pullbackTwoForm_affine_fun
     pullbackTwoForm q Ω = fun x => Ω.compContinuousLinearMap L := by
   funext x
   exact pullbackTwoForm_affine q L b hq Ω x
+
+
+/-- Pullback of an arbitrary-degree form along a constant map is
+zero, since the derivative of the map vanishes. -/
+theorem pullbackDifferentialForm_const
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (c : F) (hq : ∀ y, q y = c)
+    {k : ℕ} (ω : RealDifferentialForm F k) (x : E) :
+    pullbackDifferentialForm q ω x = 0 := by
+  have hqEq : q = fun _ : E => c := funext hq
+  subst q
+  ext v
+  simp [pullbackDifferentialForm]
+
+/-- The identity pullback law for arbitrary-degree forms as an
+equality of complete fields. -/
+theorem pullbackDifferentialForm_id_fun
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {k : ℕ} (ω : RealDifferentialForm E k) :
+    pullbackDifferentialForm (fun y : E => y) ω = ω := by
+  funext x
+  exact pullbackDifferentialForm_id ω x
+
+/-- Constant-map pullback for arbitrary-degree forms as an equality
+of complete fields. -/
+theorem pullbackDifferentialForm_const_fun
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (c : F) (hq : ∀ y, q y = c)
+    {k : ℕ} (ω : RealDifferentialForm F k) :
+    pullbackDifferentialForm q ω = fun _ => 0 := by
+  funext x
+  exact pullbackDifferentialForm_const q c hq ω x
 
 
 end CRPCRD.Omnidirectional
