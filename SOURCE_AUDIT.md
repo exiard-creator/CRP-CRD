@@ -2441,3 +2441,9 @@ additivity, scalar homogeneity, zero preservation, and identity laws.
 These are wrappers around the arbitrary-degree pullback identities and
 introduce no additional geometric claims. Compilation remains to be
 checked with the pinned toolchain.
+
+
+The degree-two interface also exposes the affine pullback formula
+as a complete-field equality, matching the arbitrary-degree and
+one-form interfaces. The base-point translation and fixed tangent
+map are therefore explicit without unfolding the specialization.

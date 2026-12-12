@@ -351,4 +351,17 @@ theorem pullbackTwoForm_id_fun
   exact pullbackDifferentialForm_id Ω x
 
 
+/-- The affine degree-two pullback formula as an equality of
+complete two-form fields. -/
+theorem pullbackTwoForm_affine_fun
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (L : E →L[ℝ] F) (b : F)
+    (hq : ∀ y, q y = L y + b) (Ω : RealTwoForm F) :
+    pullbackTwoForm q Ω = fun x => Ω.compContinuousLinearMap L := by
+  funext x
+  exact pullbackTwoForm_affine q L b hq Ω x
+
+
 end CRPCRD.Omnidirectional
