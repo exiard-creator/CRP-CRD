@@ -31,7 +31,7 @@ theorem finitePointerProjector_range_invariant
     ∀ v, P.map v = v → P.map (H v) = H v := by
   intro v hv
   have hc : P.map (H v) = H (P.map v) := by
-    simpa only [LinearMap.comp_apply] using congrFun hcomm v
+    exact congrArg (fun L : V →ₗ[ℂ] V => L v) hcomm
   rw [hc, hv]
 
 /-- Commutation with an interaction generator makes the projector
@@ -43,7 +43,7 @@ theorem finitePointerProjector_kernel_invariant
     ∀ v, P.map v = 0 → P.map (H v) = 0 := by
   intro v hv
   have hc : P.map (H v) = H (P.map v) := by
-    simpa only [LinearMap.comp_apply] using congrFun hcomm v
+    exact congrArg (fun L : V →ₗ[ℂ] V => L v) hcomm
   rw [hc, hv]
   simp
 

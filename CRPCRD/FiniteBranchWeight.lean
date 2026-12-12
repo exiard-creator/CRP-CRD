@@ -103,8 +103,10 @@ theorem finitePairNormSq_eq_zero_iff (x : RealPair) :
         simpa [pairNormSq] using h
       nlinarith [sq_nonneg x.1, sq_nonneg x.2]
     apply Prod.ext
-    · nlinarith [h₁]
-    · nlinarith [h₂]
+    · have hx : x.1 * x.1 = 0 := by simpa [pow_two] using h₁
+      exact mul_self_eq_zero.mp hx
+    · have hy : x.2 * x.2 = 0 := by simpa [pow_two] using h₂
+      exact mul_self_eq_zero.mp hy
   · rintro rfl
     simp [pairNormSq]
 
@@ -117,7 +119,6 @@ theorem finitePairInner_polarization (x y : RealPair) :
       pairNormSq (x.1 + y.1, x.2 + y.2) -
         pairNormSq (x.1 - y.1, x.2 - y.2) := by
   unfold finitePairInner pairNormSq
-  ring
   ring
 
 

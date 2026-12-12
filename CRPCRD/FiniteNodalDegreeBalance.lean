@@ -15,6 +15,8 @@ existence theorem for moving nodal lines or global degree conservation.
 
 namespace CRPCRD.SpatialClosure
 
+noncomputable section
+
 /-- Algebraic positive-branch speed scale for x(t) = √t. -/
 def quadraticNodePositiveBranchSpeed (t : ℝ) : ℝ :=
   1 / (2 * Real.sqrt t)
