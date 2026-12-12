@@ -114,14 +114,18 @@ theorem finiteDivergence_sum_eq_cutFlux
     (S : Finset (Fin n)) :
     ∑ i ∈ S, finiteDivergence J i = finiteCutFlux J S := by
   classical
+  have hdisj : Disjoint S Sᶜ := by
+    exact Finset.disjoint_left.mpr (by
+      intro a ha
+      simp)
   have hsplit (i : Fin n) :
       (∑ j, J i j) =
         (∑ j ∈ S, J i j) + (∑ j ∈ Sᶜ, J i j) := by
     calc
       (∑ j, J i j) = ∑ j ∈ S ∪ Sᶜ, J i j := by
-        rw [Finset.union_compl_self]
+        rw [Finset.union_compl]
       _ = (∑ j ∈ S, J i j) + (∑ j ∈ Sᶜ, J i j) := by
-        rw [Finset.sum_union Finset.disjoint_compl_right]
+        rw [Finset.sum_union hdisj]
   unfold finiteDivergence finiteCutFlux
   calc
     (∑ i ∈ S, ∑ j, J i j) =
