@@ -162,8 +162,25 @@ theorem finiteQuantumDensityRate_eq_neg_boundaryFlux
     (S : Finset (Fin n)) :
     ∑ i ∈ S, finiteQuantumDensityDerivative H ψ i =
       -finiteCutFlux (finiteHermitianEdgeCurrent H ψ) S := by
-  exact finiteDensityDerivative_sum_eq_neg_cutFlux
-    (finiteHermitianEdgeCurrent H ψ)
-    (finiteHermitianEdgeCurrent_antisymmetric H ψ hH) S
+  have hrate (i : Fin n) :
+      finiteQuantumDensityDerivative H ψ i =
+        finiteDensityDerivative (finiteHermitianEdgeCurrent H ψ) i := by
+    have hl := finiteQuantumContinuityEquation H ψ i
+    change finiteQuantumDensityDerivative H ψ i =
+      -∑ j, finiteHermitianEdgeCurrent H ψ i j
+    change finiteQuantumDensityDerivative H ψ i +
+      ∑ j, finiteHermitianEdgeCurrent H ψ i j = 0 at hl
+    linarith
+  calc
+    (∑ i ∈ S, finiteQuantumDensityDerivative H ψ i) =
+        ∑ i ∈ S,
+          finiteDensityDerivative (finiteHermitianEdgeCurrent H ψ) i := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            exact hrate i
+    _ = -finiteCutFlux (finiteHermitianEdgeCurrent H ψ) S :=
+      finiteDensityDerivative_sum_eq_neg_cutFlux
+        (finiteHermitianEdgeCurrent H ψ)
+        (finiteHermitianEdgeCurrent_antisymmetric H ψ hH) S
 
 end CRPCRD
