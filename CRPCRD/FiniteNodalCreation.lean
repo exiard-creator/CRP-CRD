@@ -161,9 +161,10 @@ theorem quadraticNode_complete_classification
   · have : x ^ 2 < 0 := by linarith
     nlinarith [sq_nonneg x]
   · left
-    subst t
-    have hxzero : x = 0 := (sq_eq_zero_iff).mp (by simpa using hxroot)
-    exact ⟨rfl, hxzero, hyzero⟩
+    have hxzero : x = 0 := by
+      have hxt : x ^ 2 = 0 := by simpa [heq] using hxroot
+      nlinarith [sq_nonneg x]
+    exact ⟨heq, hxzero, hyzero⟩
   · right
     exact ⟨hpos, quadraticNode_x_eq_pm_sqrt hpos hxroot, hyzero⟩
 

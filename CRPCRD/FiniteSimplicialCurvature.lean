@@ -38,7 +38,7 @@ theorem discreteQuadrilateralCirculation_split_ik
         discreteQuadrilateralCirculation A i j k l := by
   simp only [discreteTriangleCurvature, discreteQuadrilateralCirculation]
   rw [hA l i]
-  ring
+  ring_nf
 
 /-- The diagonal j--l triangulation reproduces the same
 quadrilateral boundary circulation. -/
@@ -50,7 +50,7 @@ theorem discreteQuadrilateralCirculation_split_jl
         discreteQuadrilateralCirculation A i j k l := by
   simp only [discreteTriangleCurvature, discreteQuadrilateralCirculation]
   rw [hA l j]
-  ring
+  ring_nf
 
 /-- The total triangular curvature is independent of which diagonal
 triangulates a quadrilateral, provided edge values are antisymmetric. -/

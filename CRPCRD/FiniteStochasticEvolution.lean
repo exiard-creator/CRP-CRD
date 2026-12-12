@@ -173,7 +173,7 @@ theorem finiteStochasticEvolution_comp
 theorem finiteStochasticEvolution_preserves_state
     {n : ℕ} (K : FiniteStochasticKernel n)
     (ρ : FiniteProbabilityState n) :
-    (finiteStochasticEvolution K ρ).total_one = 1 :=
+    (∑ i, (finiteStochasticEvolution K ρ).population i) = 1 :=
   (finiteStochasticEvolution K ρ).total_one
 
 end CRPCRD.Omnidirectional

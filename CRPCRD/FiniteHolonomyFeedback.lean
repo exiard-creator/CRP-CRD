@@ -139,7 +139,12 @@ theorem finiteAffineHolonomy_increment
     discretePathIntegral_add
       A₀ (fun i j => 0 * velocity i j) start vertices,
     discretePathIntegral_smul τ velocity start vertices]
-  simp <;> ring
+  have hz : discretePathIntegral (fun _ _ => 0) start vertices = 0 := by
+    induction vertices generalizing start with
+    | nil => simp [discretePathIntegral]
+    | cons next rest ih => simp [discretePathIntegral, ih]
+  simp [hz]
+
 
 /-- In the affine finite model, the closed-loop phase increment is
 independent of the damping coefficient when the initial discrete
@@ -161,6 +166,15 @@ theorem finiteAffineHolonomy_increment_zero_damping
   have hinc := finiteAffineHolonomy_increment A₀
     (finiteHolonomyFeedbackVelocity η coupling damping returned Φ)
     start vertices τ
+  have hinc' :
+      discretePathIntegral
+        (finiteAffineConnection A₀
+          (finiteHolonomyFeedbackVelocity η coupling damping returned Φ) τ)
+        start vertices - discretePathIntegral A₀ start vertices =
+      τ * discretePathIntegral
+        (finiteHolonomyFeedbackVelocity η coupling damping returned Φ)
+        start vertices := by
+    simpa [finiteAffineConnection] using hinc
   rw [show
     discretePathIntegral
         (finiteAffineConnection A₀
