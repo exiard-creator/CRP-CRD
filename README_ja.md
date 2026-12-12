@@ -260,6 +260,9 @@ CRPCRD.FiniteDimensionalIsometryExtension では、Mathlib の LinearIsometry.ex
 `CRPCRD/FiniteReferenceRoutedKernel.lean` で定理8.5の有限版を形式化した。各方向の複素特徴ベクトルに、それぞれ選択した輸送位相を掛けて共通の参照ファイバーへ移す。得られる関係核は複素 Gram 核そのものなので、方向ごとに位相が異なっても Hermite 性と半正定値性が保たれる。端点 i の経路を単位位相 ρᵢ で変更すると、核は `conj(ρᵢ) K(i,j) ρⱼ` と変化し、対角の母集団値は不変である。これはコヒーレントな参照経路輸送と端点ホロノミー共変性の有限代数部分を形式化したもので、連続経路積分や線束の位相的構造までは含まない。Leanビルド検証は未実施。
 
 
+重み付き参照経路核についても、輸送位相と平方根サンプリング重みを各特徴量へ組み込んだ明示的な Gram 表現を追加した。サンプリング後の端点経路変更則と、検出器係数を反変的に変換したときの読み出し全体のゲージ不変性も証明した。
+
+
 参照経路輸送核を `FiniteComplexPositiveKernel` としても構成し、`finiteWeightedReferenceRoutedKernel_positive` により非負の有限求積重みを適用した後も sesquilinear 正値性が保たれることを追加した。有限モデルでは、コヒーレントな端点輸送と非負の有限サンプリングの両方について正値性を示した。連続測度への極限は未形式化。
 
 
