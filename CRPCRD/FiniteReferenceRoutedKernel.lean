@@ -252,4 +252,57 @@ theorem finiteWeightedReferenceRoutedKernel_readout_gauge_invariant
             rw [hiunit, hjunit]
             ring
 
+
+/-- A finite endpoint gauge transformation of a complex field. -/
+def finiteGaugeTransformField {N : ℕ}
+    (g ψ : Fin N → ℂ) : Fin N → ℂ :=
+  fun i => g i * ψ i
+
+/-- Gauge-covariant transformation of an oriented edge transport
+factor. The first endpoint contributes the inverse phase and the
+second endpoint contributes the phase. -/
+def finiteGaugeTransformTransport {N : ℕ}
+    (g : Fin N → ℂ) (T : Fin N → Fin N → ℂ) :
+    Fin N → Fin N → ℂ :=
+  fun i j => Complex.conj (g i) * T i j * g j
+
+/-- Two-point relational amplitude after transport along a declared
+oriented edge. -/
+def finiteTransportedRelationalAmplitude {N : ℕ}
+    (ψ : Fin N → ℂ) (T : Fin N → Fin N → ℂ) :
+    Fin N → Fin N → ℂ :=
+  fun i j => ψ i * Complex.conj (ψ j) * T i j
+
+/-- Finite edge-level gauge invariance: transforming the endpoint
+fields and the connection transport together leaves the transported
+two-point relation exactly unchanged. -/
+theorem finiteTransportedRelationalAmplitude_gauge_invariant
+    {N : ℕ} (g ψ : Fin N → ℂ)
+    (T : Fin N → Fin N → ℂ)
+    (hunit : ∀ i, Complex.normSq (g i) = 1)
+    (i j : Fin N) :
+    finiteTransportedRelationalAmplitude
+      (finiteGaugeTransformField g ψ)
+      (finiteGaugeTransformTransport g T) i j =
+    finiteTransportedRelationalAmplitude ψ T i j := by
+  unfold finiteTransportedRelationalAmplitude
+    finiteGaugeTransformField finiteGaugeTransformTransport
+  have hi : g i * Complex.conj (g i) = 1 := by
+    rw [Complex.mul_conj, hunit i]
+    norm_num
+  have hj : Complex.conj (g j) * g j = 1 := by
+    rw [← Complex.normSq_eq_conj_mul_self, hunit j]
+    norm_num
+  calc
+    (g i * ψ i) * Complex.conj (g j * ψ j) *
+        (Complex.conj (g i) * T i j * g j) =
+      (g i * Complex.conj (g i)) *
+        (Complex.conj (g j) * g j) *
+        (ψ i * Complex.conj (ψ j) * T i j) := by
+          simp only [Complex.conj_mul]
+          ring
+    _ = ψ i * Complex.conj (ψ j) * T i j := by
+      rw [hi, hj]
+      ring
+
 end CRPCRD.Omnidirectional
