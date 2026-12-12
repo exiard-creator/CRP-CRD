@@ -161,6 +161,65 @@ theorem finiteComplexPureKernelOperator_fixes_conjugate_state
   simp
 
 
+
+/-- The operator annihilates an input exactly when its scalar
+feature pairing vanishes, provided the defining state is nonzero. -/
+theorem finiteComplexPureKernelOperator_eq_zero_iff_pairing_eq_zero
+    {N : ℕ} (ψ f : Fin N → ℂ) (hψ : ψ ≠ 0) :
+    finiteComplexPureKernelOperator ψ f = 0 ↔
+      (∑ j, ψ j * f j) = 0 := by
+  constructor
+  · intro hzero
+    have hex : ∃ i, ψ i ≠ 0 := by
+      by_contra hnot
+      push_neg at hnot
+      apply hψ
+      funext i
+      exact hnot i
+    obtain ⟨i, hi⟩ := hex
+    have hcoord := congrFun hzero i
+    rw [finiteComplexPureKernelOperator_factorization] at hcoord
+    simp only [Pi.smul_apply, smul_eq_mul] at hcoord
+    exact (mul_eq_zero.mp hcoord).resolve_left (by
+      exact Complex.conj_ne_zero.mpr hi)
+  · intro hpair
+    rw [finiteComplexPureKernelOperator_factorization, hpair]
+    simp
+
+/-- The conjugate feature vector is an eigenvector of the operator,
+with eigenvalue equal to the total squared magnitude of ψ. -/
+theorem finiteComplexPureKernelOperator_conjugate_state_eigen
+    {N : ℕ} (ψ : Fin N → ℂ) :
+    finiteComplexPureKernelOperator ψ
+      (fun i => Complex.conj (ψ i)) =
+      (∑ i, Complex.normSq (ψ i)) •
+        (fun i => Complex.conj (ψ i)) := by
+  rw [finiteComplexPureKernelOperator_factorization]
+  have hpair :
+      (∑ i, ψ i * Complex.conj (ψ i)) =
+        ∑ i, Complex.normSq (ψ i) := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [Complex.mul_conj]
+  rw [hpair]
+  rfl
+
+/-- A nonzero normalized pure state has a nonzero one-dimensional
+operator range and a unit eigenvalue on its conjugate feature vector. -/
+theorem finiteComplexPureKernelOperator_normalized_nonzero
+    {N : ℕ} (ψ : Fin N → ℂ)
+    (hψ : ψ ≠ 0)
+    (hnorm : ∑ i, Complex.normSq (ψ i) = 1) :
+    finiteComplexPureKernelOperator ψ
+      (fun i => Complex.conj (ψ i)) =
+        (fun i => Complex.conj (ψ i)) ∧
+      Submodule.span ℂ (Set.range (finiteComplexPureKernelOperator ψ)) =
+        Submodule.span ℂ ({fun i => Complex.conj (ψ i)} :
+          Set (Fin N → ℂ)) :=
+  ⟨finiteComplexPureKernelOperator_fixes_conjugate_state ψ hnorm,
+    finiteComplexPureKernelOperator_range_eq_span_of_nonzero ψ hψ⟩
+
+
 /-- The finite complex pure kernel is Hermitian. -/
 theorem finiteComplexPureKernel_hermitian {N : ℕ}
     (ψ : Fin N → ℂ) (i j : Fin N) :
