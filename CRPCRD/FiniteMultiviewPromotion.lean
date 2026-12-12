@@ -203,4 +203,29 @@ theorem finiteMultiview_normal_equation_exists_unique
   intro y hy
   exact hinjective (hy.trans hx.symm)
 
+
+/-- Every finite multiview objective with a positive-definite
+self-adjoint information operator has a unique minimizer, and that
+minimizer is exactly the unique solution of the normal equation. -/
+theorem finiteMultiview_normal_equation_is_unique_minimizer
+    (H : Vec3 →ₗ[ℝ] Vec3) (b : Vec3)
+    (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
+    (hpositive : ∀ e, e ≠ 0 → 0 < dot3 (H e) e) :
+    ∃! xstar : Vec3,
+      H xstar = b ∧
+        ∀ x : Vec3,
+          finiteMultiviewObjective H b xstar ≤
+            finiteMultiviewObjective H b x := by
+  obtain ⟨xstar, hxstar, hunique⟩ :=
+    finiteMultiview_normal_equation_exists_unique H b hpositive
+  refine ⟨xstar, ⟨hxstar, ?_⟩, ?_⟩
+  · intro x
+    by_cases hxx : x = xstar
+    · simp [hxx]
+    · exact le_of_lt
+        (finiteMultiview_normal_equation_unique_minimizer
+          H b xstar hself hpositive hxstar x hxx)
+  · intro y hy
+    exact hunique y hy.1
+
 end CRPCRD.Omnidirectional
