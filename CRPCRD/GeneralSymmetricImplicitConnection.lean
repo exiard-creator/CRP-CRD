@@ -665,8 +665,11 @@ theorem symmetricImplicitConnection_forced_coercive_convolution_bound
                 ‖f (n + 1)‖) := by
                 apply add_le_add_left
                 apply mul_le_mul_of_nonneg_left _ hτ
-                exact mul_le_of_le_one_left
-                  (mul_nonneg hρnonneg (norm_nonneg _)) hρle
+                apply add_le_add_left
+                calc
+                  ρ * ‖f (n + 1)‖ ≤ 1 * ‖f (n + 1)‖ :=
+                    mul_le_mul_of_nonneg_right hρle (norm_nonneg _)
+                  _ = ‖f (n + 1)‖ := by ring
         _ = ρ ^ (n + 1) * ‖u 0‖ +
               τ * (∑ k ∈ Finset.range (n + 1),
                 ρ ^ (n - k) * ‖f (k + 1)‖) := by
