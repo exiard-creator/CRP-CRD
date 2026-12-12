@@ -61,4 +61,38 @@ theorem finiteDivergence_finiteCurl_eq_zero
   rw [D.commute_xy F.2.2, D.commute_xz F.2.1, D.commute_yz F.1]
   abel
 
+
+/-- The discrete curl is additive in its vector-field argument. -/
+theorem finiteCurl_add
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (D : CommutingLinearDifferences V)
+    (F G : V × V × V) :
+    finiteCurl D (F + G) = finiteCurl D F + finiteCurl D G := by
+  simp [finiteCurl, map_add]
+  
+/-- The discrete curl is homogeneous in its vector-field argument. -/
+theorem finiteCurl_smul
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (D : CommutingLinearDifferences V) (r : ℝ)
+    (F : V × V × V) :
+    finiteCurl D (r • F) = r • finiteCurl D F := by
+  simp [finiteCurl, map_smul]
+
+/-- The discrete divergence is additive. -/
+theorem finiteDivergence_add
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (D : CommutingLinearDifferences V)
+    (F G : V × V × V) :
+    finiteDivergence D (F + G) =
+      finiteDivergence D F + finiteDivergence D G := by
+  simp [finiteDivergence, map_add, add_assoc, add_left_comm, add_comm]
+
+/-- The discrete divergence is homogeneous. -/
+theorem finiteDivergence_smul
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (D : CommutingLinearDifferences V) (r : ℝ)
+    (F : V × V × V) :
+    finiteDivergence D (r • F) = r • finiteDivergence D F := by
+  simp [finiteDivergence, map_smul, smul_add]
+
 end CRPCRD

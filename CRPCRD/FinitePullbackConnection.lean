@@ -424,4 +424,45 @@ theorem discreteTetrahedronBoundaryHolonomy_eq_zero
   exact discreteTetrahedronBoundaryCurvature_eq_zero A i j k l
 
 
+
+/-- Additive transport is linear in the edge connection. -/
+theorem discretePathIntegral_add_connection
+    {V : Type*} (A B : DiscreteConnection V)
+    (start : V) (vertices : List V) :
+    discretePathIntegral (fun x y => A x y + B x y) start vertices =
+      discretePathIntegral A start vertices +
+        discretePathIntegral B start vertices := by
+  induction vertices generalizing start with
+  | nil => simp [discretePathIntegral]
+  | cons next rest ih =>
+      simp [discretePathIntegral, ih, add_assoc, add_left_comm, add_comm]
+
+/-- Scaling an edge connection scales every finite path integral. -/
+theorem discretePathIntegral_smul_connection
+    {V : Type*} (r : ℝ) (A : DiscreteConnection V)
+    (start : V) (vertices : List V) :
+    discretePathIntegral (fun x y => r * A x y) start vertices =
+      r * discretePathIntegral A start vertices := by
+  induction vertices generalizing start with
+  | nil => simp [discretePathIntegral]
+  | cons next rest ih =>
+      simp [discretePathIntegral, ih, mul_add]
+
+/-- Triangle curvature is additive in the connection. -/
+theorem discreteTriangleCurvature_add
+    {V : Type*} (A B : DiscreteConnection V) (i j k : V) :
+    discreteTriangleCurvature (fun x y => A x y + B x y) i j k =
+      discreteTriangleCurvature A i j k +
+        discreteTriangleCurvature B i j k := by
+  simp [discreteTriangleCurvature]
+  ring
+
+/-- Triangle curvature is homogeneous in the connection. -/
+theorem discreteTriangleCurvature_smul
+    {V : Type*} (r : ℝ) (A : DiscreteConnection V) (i j k : V) :
+    discreteTriangleCurvature (fun x y => r * A x y) i j k =
+      r * discreteTriangleCurvature A i j k := by
+  simp [discreteTriangleCurvature]
+  ring
+
 end CRPCRD.Omnidirectional

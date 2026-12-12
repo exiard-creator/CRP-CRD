@@ -142,4 +142,37 @@ theorem finitePhaseWinding_iff_after_periodic_perturbation
     simpa [add_assoc] using h'
   · exact finitePhaseWinding_preserved θ δ n m hperiodic
 
+
+/-- Finite phase increments are additive under pointwise addition
+of two lifted phase paths. -/
+theorem finitePhaseIncrementSum_add
+    (θ φ : ℕ → ℝ) (n : ℕ) :
+    finitePhaseIncrementSum (fun i => θ i + φ i) n =
+      finitePhaseIncrementSum θ n +
+        finitePhaseIncrementSum φ n := by
+  unfold finitePhaseIncrementSum
+  rw [Finset.sum_add_distrib]
+
+/-- Winding labels add when two lifted phase paths are combined. -/
+theorem finitePhaseWinding_add
+    (θ φ : ℕ → ℝ) (n : ℕ) (m k : ℤ)
+    (hθ : HasFinitePhaseWinding θ n m)
+    (hφ : HasFinitePhaseWinding φ n k) :
+    HasFinitePhaseWinding (fun i => θ i + φ i) n (m + k) := by
+  unfold HasFinitePhaseWinding at *
+  rw [finitePhaseIncrementSum_add, hθ, hφ]
+  push_cast
+  ring
+
+/-- Reversing a lifted phase path negates its finite winding label. -/
+theorem finitePhaseWinding_neg
+    (θ : ℕ → ℝ) (n : ℕ) (m : ℤ)
+    (hθ : HasFinitePhaseWinding θ n m) :
+    HasFinitePhaseWinding (fun i => -θ i) n (-m) := by
+  unfold HasFinitePhaseWinding at *
+  simp only [finitePhaseIncrementSum]
+  rw [Finset.sum_neg_distrib, hθ]
+  push_cast
+  ring
+
 end CRPCRD

@@ -788,3 +788,12 @@ The finite normal-form development now also records that the squared separation 
 ### Endpoint-preserving perturbations and circulation
 
 The finite winding module now proves that an endpoint-preserving perturbation leaves the covariant circulation unchanged when the sampled connection is fixed. It also proves the equivalence of the finite winding label before and after such a perturbation. These results concern real-valued phase lifts on a finite sampled path; they do not construct the degree of a continuous circle-valued map.
+
+
+### Linearity and composition laws for finite operators
+
+The finite vector-calculus module now records additivity and real homogeneity of the discrete curl and divergence. The discrete connection module also proves additivity and scalar homogeneity of path transport and triangle curvature with respect to the connection. These are linear-operator/cochain properties of the finite model; they do not introduce continuum differential forms.
+
+### Algebra of finite winding labels
+
+The sampled phase-increment sum is additive under pointwise addition of lifted paths. Consequently, finite winding labels add under addition of phase lifts and change sign when the lifted path is negated. This is an algebraic statement for real-valued finite lifts, not a construction of the degree of a continuous map from a circle to a circle.
