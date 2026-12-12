@@ -68,6 +68,7 @@ import CRPCRD.FiniteAlternatingPairFactorizationGeneral
 import CRPCRD.FiniteMultiviewPromotion
 import CRPCRD.FiniteFactorialPhaseContrast
 import CRPCRD.FiniteVectorConnectionFeedback
+import CRPCRD.FiniteVectorKernelConnectionDynamics
 import CRPCRD.FiniteGeneralDimensionalStabilizer
 import CRPCRD.FiniteGeneralDimensionalBivectorNoReturn
 import CRPCRD.FiniteHodgeDegree
