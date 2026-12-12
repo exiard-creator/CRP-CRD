@@ -113,6 +113,68 @@ theorem darkFringeState_shifted_intensity_ne_zero
   exact (darkFringeState_shifted_readout_ne_zero hA u hu)
     hreadout
 
+
+/-- The intensity of a general coherent two-path readout expands
+into the two individual intensities and the interference cross term. -/
+theorem twoPathIntensity_expansion (a b : ℂ) :
+    Complex.normSq (a + b) =
+      Complex.normSq a + Complex.normSq b +
+        2 * (a * Complex.conj b).re := by
+  exact Complex.normSq_add a b
+
+/-- A unit-modulus phase changes only the relative phase: it
+preserves the second path's individual intensity. -/
+theorem twoPathPhaseShift_second_path_intensity
+    (u y : ℂ) (hu : Complex.normSq u = 1) :
+    Complex.normSq (u * y) = Complex.normSq y := by
+  rw [Complex.normSq_mul, hu, one_mul]
+
+/-- For a unit phase u, the phase-contrast factor is
+normSq(1-u) = 2(1-Re(u)). -/
+theorem unitPhase_contrast_normSq
+    (u : ℂ) (hu : Complex.normSq u = 1) :
+    Complex.normSq (1 - u) = 2 * (1 - u.re) := by
+  have hrewrite : (1 : ℂ) - u = 1 + (-u) := by ring
+  rw [hrewrite, Complex.normSq_add]
+  simp [hu]
+  <;> ring
+
+/-- At a dark fringe, the recovered intensity under a unit phase
+is exactly 2A²(1-Re(u)). -/
+theorem darkFringeState_shifted_intensity_unitPhase
+    (A : ℝ) (u : ℂ) (hu : Complex.normSq u = 1) :
+    Complex.normSq
+      (twoPathReadout
+        (twoPathPhaseShift u (darkFringeState A))) =
+      A ^ 2 * (2 * (1 - u.re)) := by
+  rw [darkFringeState_shifted_intensity_factorization,
+    unitPhase_contrast_normSq u hu]
+
+/-- Every unit phase other than one has strictly positive phase
+contrast, hence strictly positive recovered intensity for A>0. -/
+theorem unitPhase_contrast_pos
+    (u : ℂ) (hu : Complex.normSq u = 1) (hune : u ≠ 1) :
+    0 < 2 * (1 - u.re) := by
+  have hpos : 0 < Complex.normSq (1 - u) :=
+    (Complex.normSq_pos).2 (sub_ne_zero.mpr hune)
+  rw [unitPhase_contrast_normSq u hu] at hpos
+  exact hpos
+
+/-- The recovered intensity is strictly positive for a positive
+dark-fringe amplitude and any nontrivial unit phase. -/
+theorem darkFringeState_shifted_intensity_pos
+    {A : ℝ} (hA : 0 < A) (u : ℂ)
+    (hu : Complex.normSq u = 1) (hune : u ≠ 1) :
+    0 <
+      Complex.normSq
+        (twoPathReadout
+          (twoPathPhaseShift u (darkFringeState A))) := by
+  rw [darkFringeState_shifted_intensity_unitPhase A u hu]
+  have hcontrast := unitPhase_contrast_pos u hu hune
+  have hAsq : 0 < A ^ 2 := sq_pos_of_pos hA
+  exact mul_pos hAsq hcontrast
+
+
 /-- The zero state remains zero under the same phase operation. -/
 theorem twoPathPhaseShift_zero (u : ℂ) :
     twoPathPhaseShift u (0, 0) = (0, 0) := by
