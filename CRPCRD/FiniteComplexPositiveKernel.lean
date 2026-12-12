@@ -239,4 +239,37 @@ theorem finiteWeightedSampleKernel_positive {N : ℕ}
   rw [finiteWeightedSampleKernel_quadratic_eq]
   exact K.positive (fun i => (Real.sqrt (w.value i) : ℂ) * c i)
 
+
+/-- Package nonnegative sampling as a new finite Hermitian positive
+kernel, rather than merely a positivity theorem about its quadratic
+form. -/
+def finiteWeightedSamplePositiveKernel {N : ℕ}
+    (K : FiniteComplexPositiveKernel N)
+    (w : FiniteNonnegativeWeights N) :
+    FiniteComplexPositiveKernel N where
+  kernel := finiteWeightedSampleKernel K.kernel w
+  hermitian := finiteWeightedSampleKernel_hermitian K w
+  positive := finiteWeightedSampleKernel_positive K w
+
+/-- The sampled positive kernel has real nonnegative diagonal
+entries, just like the original kernel. -/
+theorem finiteWeightedSamplePositiveKernel_diagonal_nonneg
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (w : FiniteNonnegativeWeights N) (i : Fin N) :
+    0 ≤ (finiteWeightedSamplePositiveKernel K w).kernel i i |>.re ∧
+      ((finiteWeightedSamplePositiveKernel K w).kernel i i).im = 0 :=
+  finiteComplexPositiveKernel_diagonal_nonneg
+    (finiteWeightedSamplePositiveKernel K w) i
+
+/-- The packaged weighted sample has the same trace bounds as its
+explicit weighted diagonal trace. -/
+theorem finiteWeightedSamplePositiveKernel_trace_nonneg
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (w : FiniteNonnegativeWeights N) :
+    0 ≤ finiteComplexPositiveKernelTrace
+      (finiteWeightedSamplePositiveKernel K w) := by
+  exact finiteComplexPositiveKernelTrace_nonneg
+    (finiteWeightedSamplePositiveKernel K w)
+
+
 end CRPCRD.Omnidirectional
