@@ -14,9 +14,11 @@ unitary phase generated from the current finite connection vector.
 The diagonal model proves preservation of the density invariants and
 coordinatewise uniform bounds for all connection modes. A later section
 adds a separate non-diagonal discrete coupling under an absolute
-row-sum contraction condition. The continuous trace-class ODE and
-derivation of that contraction condition from the paper's
-positive-definite matrix remain outside this finite result.
+row-sum contraction condition. The state update uses a scalar phase
+linear in the connection coordinates, hence a commuting diagonal
+Hamiltonian specialization rather than a general noncommuting H(a).
+The continuous trace-class ODE and derivation of the row-sum condition
+from the paper's positive-definite matrix remain outside this result.
 -/
 
 namespace CRPCRD.Omnidirectional
