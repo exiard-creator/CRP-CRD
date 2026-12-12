@@ -393,3 +393,6 @@ CRPCRD.FiniteDimensionalIsometryExtension では、Mathlib の LinearIsometry.ex
 `CRPCRD/GeneralSymmetricImplicitConnection.lean` に、実内積空間上の自己共役・半正定値線形作用素を対象とする一般結果を追加した。作用素を対角化せず、絶対行和収縮条件も置かずに、implicit Euler の関係 (x=y+τKy) に対して
 `E_K(x) = E_K(y) + 2τ‖Ky‖² + τ² E_K(Ky)`
 という厳密な恒等式を証明し、(τ≥0) なら (E_K(y)≤E_K(x)) となることを示す。ここで (E_K(z)=⟪Kz,z⟫) である。これは一般の非対角作用素に対する有限ステップの Lyapunov 評価である。ただし、resolvent の存在構成、最小固有値からのユークリッド作用素ノルム評価、定理11.1の連続 trace-class ODE、大域存在・一意性・有限時間 Lipschitz 依存性はまだ形式化していない。Leanビルド検証は未実施。
+
+
+同じ一般の自己共役・半正定値作用素について、implicit Euler ステップの通常のHilbertノルム二乗評価も追加した。(τ≥0) なら `⟪y,y⟫ ≤ ⟪y+τKy,y+τKy⟫` が成立することを証明する。二乗ノルムを展開し、自己共役性によって交差項をまとめる有限ステップの非拡大評価である。これは連続半群の評価式(114)とは別の結果である。Leanビルド検証は未実施。
