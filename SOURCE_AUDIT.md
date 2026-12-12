@@ -882,7 +882,7 @@ that step. It proves that histories agreeing through the current step
 produce identical forcing, and that every trajectory of the recurrence
 has an exact decomposition into homogeneous evolution plus accumulated
 nonlinear memory. The continuum nonlinear Volterra equation and its
-Fréchet-derivative memory kernel remain unformalized.
+Fréchet-derivative memory kernel remain unformalized. The module also proves a finite-step sensitivity estimate: under a contraction condition on the unresolved self-feedback and a uniform δ bound on the difference of two resolved histories, the unresolved trajectories differ by at most (|B|+Lx)δ/(1−|A|−Ly). This is a discrete analogue of estimate (100); the continuous Banach-space fixed-point argument and its function-space regularity remain unformalized.
 
 ### Theorem 11.1 — finite unitary feedback analogue
 
