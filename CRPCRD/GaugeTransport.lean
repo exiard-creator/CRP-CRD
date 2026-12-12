@@ -114,7 +114,16 @@ theorem pathTransport_gauge
   | nil =>
       simp [pathTransport]
   | cons next rest ih =>
-      simp [pathTransport, ih, gaugeTransform, mul_assoc]
+      apply Prod.ext
+      · change
+          (pathTransport (gaugeTransform h g) next rest).1 *
+            (h next * g start next * (h start)⁻¹) =
+          h (pathTransport g next rest).2 *
+            ((pathTransport g next rest).1 * g start next) *
+              (h start)⁻¹
+        rw [congrArg Prod.fst (ih next)]
+        group
+      · exact congrArg Prod.snd (ih next)
 
 /--
 For a closed finite path, the transformed holonomy is conjugate to
@@ -173,8 +182,11 @@ theorem pathTransport_reverse
       simp [reversePathVertices, pathTransport]
   | cons next rest ih =>
       rw [reversePathVertices, pathTransport_append]
+      dsimp
       rw [ih next]
-      simp [pathTransport, hinv, mul_inv_rev, mul_assoc]
+      simp only [pathTransport]
+      rw [hinv start next]
+      simp [mul_inv_rev, mul_assoc]
 
 /--
 For two finite paths with the same start and endpoint, traversing the
@@ -225,7 +237,8 @@ theorem pathTransport_single_reverse
     (start next : V) :
     (pathTransport g next [start]).1 =
       ((pathTransport g start [next]).1)⁻¹ := by
-  simp [pathTransport, hinv]
+  simp only [pathTransport]
+  exact hinv start next
 
 /--
 The transport along an edge followed by its reverse is the identity.
@@ -235,7 +248,9 @@ theorem pathTransport_edge_roundtrip
     (hinv : ∀ i j, g j i = (g i j)⁻¹)
     (start next : V) :
     (pathTransport g start [next, start]).1 = 1 := by
-  simp [pathTransport, hinv]
+  simp only [pathTransport]
+  rw [hinv start next]
+  simp
 
 /--
 A path consisting of a single next vertex has transport equal to
@@ -284,7 +299,11 @@ theorem pathTransport_closed_eq_of_comm
     (pathTransport (gaugeTransform h g) start vertices).1 =
       (pathTransport g start vertices).1 := by
   rw [pathTransport_closed_conjugate h g start vertices hclosed]
-  group
+  calc
+    h start * (pathTransport g start vertices).1 * (h start)⁻¹ =
+        (pathTransport g start vertices).1 *
+          (h start * (h start)⁻¹) := by ac_rfl
+    _ = (pathTransport g start vertices).1 := by simp
 
 
 /--
@@ -297,7 +316,9 @@ theorem gaugeTransform_reverse
     (i j : V) :
     gaugeTransform h g j i =
       (gaugeTransform h g i j)⁻¹ := by
-  simp [gaugeTransform, hinv, mul_assoc, mul_inv_rev]
+  unfold gaugeTransform
+  rw [hinv i j]
+  group
 
 /--
 A loop edge is transformed by conjugation at its single vertex.

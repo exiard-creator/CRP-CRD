@@ -136,10 +136,10 @@ theorem coordinatePlaneQuarterTurn_basis_right
   funext k
   by_cases hki : k = i
   · subst k
-    simp [coordinatePlaneQuarterTurn, coordinateBasisN, hij]
+    simp [coordinatePlaneQuarterTurn, coordinateBasisN, hij, hij.symm]
   · by_cases hkj : k = j
     · subst k
-      simp [coordinatePlaneQuarterTurn, coordinateBasisN, hij]
+      simp [coordinatePlaneQuarterTurn, coordinateBasisN, hij, hij.symm]
   · simp [coordinatePlaneQuarterTurn, coordinateBasisN, hki, hkj]
 
 /-- The oriented area of the first two coordinate components of
@@ -206,7 +206,7 @@ theorem coordinatePlaneQuarterTurn_2k_preserves_area
   have hvcoord1 :
       coordinatePlaneQuarterTurn i2 k v i1 = v i1 := by
     simp [coordinatePlaneQuarterTurn, i1, i2, h1i, h1k]
-  simp [coordinateArea01, i0, i1, hcoord0, hcoord1, hvcoord0, hvcoord1] <;> ring
+  simp [coordinateArea01, i0, i1, hcoord0, hcoord1, hvcoord0, hvcoord1]
 
 /-- An alternating bilinear return map equivariant under the
 coordinate stabilizer rotations vanishes on the canonical oriented
