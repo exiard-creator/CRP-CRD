@@ -60,6 +60,11 @@ theorem finiteComplexPositiveKernel_diagonal_conj {N : ℕ}
 
 
 
+/-- Nonnegative sampling weights on a finite set. -/
+structure FiniteNonnegativeWeights (N : ℕ) where
+  value : Fin N → ℝ
+  nonneg : ∀ i, 0 ≤ value i
+
 /-- The real trace of a finite Hermitian positive kernel. -/
 def finiteComplexPositiveKernelTrace {N : ℕ}
     (K : FiniteComplexPositiveKernel N) : ℝ :=
@@ -111,10 +116,6 @@ theorem finiteWeightedPositiveKernelTrace_le {N : ℕ}
           rw [Finset.mul_sum]
 
 
-/-- Nonnegative sampling weights on a finite set. -/
-structure FiniteNonnegativeWeights (N : ℕ) where
-  value : Fin N → ℝ
-  nonneg : ∀ i, 0 ≤ value i
 
 /-- The weighted finite sample of a complex kernel. -/
 def finiteWeightedSampleKernel {N : ℕ}
