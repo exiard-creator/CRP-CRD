@@ -1752,3 +1752,6 @@ Added `FiniteOneCoordinateShear.lean`. The common one-coordinate ansatz is repre
 ### Proposition 2.2 — angular indexing and physical Hodge degree
 
 Added `FiniteAngularHodgeDegree.lean`. An angular parameter is represented by a finite index with the three parameter-space dimensions (S¹, S², SO(3)). The physical Hodge output degree depends only on physical dimension and input form degree. The module proves that a two-form family has one-form output for every angular index exactly in physical dimension three (assuming dimension at least two), and that the degree is constant across all three angular domains. This is discrete degree bookkeeping, not a formalization of smooth parameterized differential forms or bundles.
+### Theorem 9.1 — observation-fiber criterion for predictive closure
+
+Added `FiniteObservationFiberClosure.lean`. For arbitrary state and readout types, the module proves the exact equivalence between fiber invariance under the evolved readout and existence of a deterministic reduced evolution on the readout image. It also derives the obstruction from two states in one observation fiber with distinct future readouts, the injective-readout sufficient condition, and identity evolution. This is the set-theoretic theorem; no topology or analytic dynamics is assumed.
