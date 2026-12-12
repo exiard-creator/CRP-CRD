@@ -1547,3 +1547,15 @@ The proof combines the one-step factor `ρ = 1/(1+τκ₀)` with
 sequence is needed. This is a uniform discrete-time bound, not the
 continuous trace-class evolution in Theorem 11.1. Lean build
 verification is pending.
+
+
+### Initial-data stability for a common forced input
+
+For two finite-dimensional coercive implicit trajectories with the same
+forcing sequence, the module proves
+`‖uₙ−vₙ‖ ≤ ρⁿ‖u₀−v₀‖`, with `ρ = 1/(1+τκ₀)`.
+The common forcing cancels in the difference of the two resolvent
+inputs, after which the sharp inverse-resolvent Lipschitz estimate
+applies at every step. This is discrete initial-data stability; it
+does not cover perturbations of the forcing law or the continuous-time
+trace-class dynamics. Lean build verification is pending.
