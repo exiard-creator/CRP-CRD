@@ -211,7 +211,7 @@ theorem finiteNonlinearUnresolved_finite_horizon_sensitivity
       |y n - y' n| ≤
         (|A| + Ly) ^ n * D₀ +
           (|B| + Lx) * δ *
-            (∑ k ∈ Finset.range n, (|A| + Ly) ^ k) := by
+            (∑ k ∈ Finset.range n, (|A| + Ly) ^ (n - 1 - k)) := by
   let r : ℝ := |A| + Ly
   let c : ℝ := |B| + Lx
   have hr0 : 0 ≤ r := by
@@ -241,6 +241,30 @@ theorem finiteNonlinearUnresolved_finite_horizon_sensitivity
             _ ≤ r * |y n - y' n| + c * δ := by
                   exact add_le_add_left
                     (mul_le_mul_of_nonneg_left (hinput n) hc0) _
+        have hsum :
+            r * (∑ k ∈ Finset.range n, r ^ (n - 1 - k)) + 1 =
+              ∑ k ∈ Finset.range (n + 1), r ^ (n - k) := by
+          rw [Finset.mul_sum]
+          have hterms : ∀ k ∈ Finset.range n,
+              r * r ^ (n - 1 - k) = r ^ (n - k) := by
+            intro k hk
+            have hklt : k < n := Finset.mem_range.mp hk
+            have heq : n - 1 - k + 1 = n - k := by omega
+            calc
+              r * r ^ (n - 1 - k) =
+                  r ^ (n - 1 - k) * r := by ring
+              _ = r ^ (n - 1 - k + 1) := by rw [← pow_succ]
+              _ = r ^ (n - k) := by rw [heq]
+          calc
+            (∑ k ∈ Finset.range n, r * r ^ (n - 1 - k)) + 1 =
+                (∑ k ∈ Finset.range n, r ^ (n - k)) + 1 := by
+                  congr 1
+                  apply Finset.sum_congr rfl
+                  intro k hk
+                  exact hterms k hk
+            _ = ∑ k ∈ Finset.range (n + 1), r ^ (n - k) := by
+                  rw [Finset.sum_range_succ]
+                  simp
         calc
           |y (n + 1) - y' (n + 1)| ≤
               r * |y n - y' n| + c * δ := hnext
@@ -249,10 +273,9 @@ theorem finiteNonlinearUnresolved_finite_horizon_sensitivity
                 exact add_le_add
                   (mul_le_mul_of_nonneg_left ih hr0) le_rfl
           _ = r ^ (n + 1) * D₀ +
-                c * δ * (∑ k ∈ Finset.range (n + 1), r ^ k) := by
-                rw [Finset.sum_range_succ]
-                simp [pow_succ]
-                ring_nf
+                c * δ * (∑ k ∈ Finset.range (n + 1), r ^ (n - k)) := by
+                rw [pow_succ, ← hsum]
+                ring
   intro n
   have hfinal := hbound n
   dsimp [r, c] at hfinal
