@@ -182,3 +182,5 @@ theorem groupTransportedRelationalComparison_cancel_internal_spur
   unfold groupTransportedRelationalComparison
   rw [groupPathEndpoint_cancel_internal_spur,
     groupPathTransport_cancel_internal_spur A hA]
+
+end CRPCRD.Omnidirectional

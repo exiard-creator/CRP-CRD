@@ -498,8 +498,6 @@ theorem discreteTriangleCurvature_degenerate
     linarith
   simp [discreteTriangleCurvature, hdiag]
 
-end CRPCRD.Omnidirectional
-
 
 /-- An immediately reversed edge pair inserted at an arbitrary
 internal vertex contributes zero to additive path transport. -/
@@ -528,3 +526,5 @@ theorem discretePathIntegral_cancel_internal_spur
             ring
     _ = discretePathIntegral A start (prefix ++ suffix) := by
             rw [discretePathIntegral_append]
+
+end CRPCRD.Omnidirectional
