@@ -579,7 +579,7 @@ coordinate model.
 
 ### Finite-dimensional branch-weight theorem (Theorem 8.14)
 
-The finite-dimensional complex inner-product-space version now discharges the unitary-transitivity premise internally. The one-dimensional local isometry is extended to a global linear isometric equivalence, so invariance under every unitary implies dependence only on norm. Combined with orthogonal additivity, nonnegativity, unit normalization, and an explicit orthogonal unit direction, the squared-radius additive equation yields `w(x) = ‖x‖²`. The orthogonal direction remains an explicit witness; the theorem does not derive the existence of that witness from a dimension hypothesis. The infinite-dimensional unitary-extension case remains open. Lean build verification is pending.
+The finite-dimensional complex inner-product-space version now discharges the unitary-transitivity premise internally. The one-dimensional local isometry is extended to a global linear isometric equivalence, so invariance under every unitary implies dependence only on norm. Combined with orthogonal additivity, nonnegativity, unit normalization, and an explicit orthogonal unit direction, the squared-radius additive equation yields `w(x) = ‖x‖²`. A separate dimension-at-least-two theorem now constructs the orthogonal unit direction internally from the finite-dimensional orthogonal-complement result, so that witness is not required as input in the dimension-bounded version. The infinite-dimensional unitary-extension case remains open. Lean build verification is pending.
 
 
 ### Factorial-contrast residual error envelope
