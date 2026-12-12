@@ -144,8 +144,18 @@ theorem finiteWeightedSampleKernel_diagonal_re {N : ℕ}
       Real.sqrt (w.value i) * Real.sqrt (w.value i) =
         w.value i := by
     simpa [pow_two] using Real.sq_sqrt (w.nonneg i)
-  simp [finiteWeightedSampleKernel, hK, Complex.ofReal_mul,
-    Complex.ofReal_re, hsqrt, mul_comm, mul_left_comm, mul_assoc]
+  change
+    (Complex.ofReal (Real.sqrt (w.value i)) *
+      Complex.ofReal ((K.kernel i i).re) *
+      Complex.ofReal (Real.sqrt (w.value i))).re =
+        w.value i * (K.kernel i i).re
+  simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im]
+  calc
+    (Real.sqrt (w.value i) * (K.kernel i i).re) *
+        Real.sqrt (w.value i) =
+      (Real.sqrt (w.value i) * Real.sqrt (w.value i)) *
+        (K.kernel i i).re := by ring
+    _ = w.value i * (K.kernel i i).re := by rw [hsqrt]
 
 /-- The trace of the actual weighted sampled matrix equals the
 weighted diagonal trace defined from the original kernel. -/
