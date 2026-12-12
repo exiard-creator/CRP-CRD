@@ -1293,6 +1293,8 @@ Verification status: these recent coordinate-rotation and bivector-classificatio
 
 `FiniteDimensionalIsometryExtension.lean` now constructs the local complex-linear isometry between the one-dimensional spans of any two nonzero equal-norm vectors: c·x is sent to c·y. The coefficient is extracted uniquely from membership in the singleton span, and equal norms give norm preservation. The existing finite-dimensional extension theorem then produces a global linear isometric equivalence. The zero vector is handled separately. `AbstractRadialBranchWeight.lean` uses this construction to remove the previously explicit transitivity hypothesis and prove that every unitary-invariant weight on a finite-dimensional complex inner-product space depends only on the norm, then factors through a radial profile. This closes the finite-dimensional radiality bridge for Theorem 8.14; the infinite-dimensional case remains open in this formalization. Lean build verification is pending.
 
+A further uniform estimate permits an initial unresolved discrepancy bounded by D₀. Under the same strict contraction condition, all future discrepancies are bounded by D₀ + (|B|+Lx)δ/(1−|A|−Ly), separating the nondecaying initial-error allowance from the persistent input contribution.
+
 
 ### Finite-dimensional quadratic branch-weight result
 
