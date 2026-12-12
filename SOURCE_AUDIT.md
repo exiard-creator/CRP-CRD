@@ -2359,15 +2359,15 @@ The negation theorem has no differentiability premise: it is a pointwise identit
 ## Curvature naturality under affine pullback
 
 `CoordinateExteriorDerivative.lean` now proves that the local
-antisymmetrized Fréchet derivative commutes with pullback along a
-continuous linear map. The proof factors pullback through the
+antisymmetrized Fréchet derivative commutes with pullback along an
+affine map q(y) = L(y) + b. The proof factors pullback through the
 continuous linear operator that precomposes each covector with the
-fixed map, then applies the Fréchet chain rule. The corresponding
-corollary in `CoordinateAbelianCurvature.lean` states the same result
-in the local abelian-curvature interface. This is the linear-map
-special case of Proposition 11.2's curvature pullback identity; it
-does not yet cover arbitrary nonlinear smooth maps, the second-
-derivative cancellation needed there, or the holonomy equality (119).
+fixed linear part L, then applies the Fréchet chain rule. The
+corresponding corollary in `CoordinateAbelianCurvature.lean` states
+the same result in the local abelian-curvature interface. This is
+the affine-map case of Proposition 11.2's curvature pullback
+identity; arbitrary nonlinear smooth maps and the holonomy equality
+(119) remain unformalized.
 The affine theorem covers every map of the form q(y) = L(y) + b. The translation term does not contribute to the derivative; continuous linear maps are the special case b = 0. A separate theorem also proves that the pullback of an exact one-form remains closed when the map and potential are globally differentiable and the composed potential is C² at the point. The global differentiability hypotheses ensure the pointwise chain-rule identity holds as an equality of one-form fields, so their Fréchet derivatives can be compared. This exact-form result does not establish naturality for a general non-exact one-form. The Lean 4.19.0 build has not been run in this environment.
 
 
