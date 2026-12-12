@@ -73,7 +73,7 @@ theorem coordinate_stabilizer_fixed_vector_eq_zero
           (⟨2, by omega⟩ : Fin n) k (by
             intro hEq
             have hv := congrArg Fin.val hEq
-            simp at hv
+            change (2 : ℕ) = k.val at hv
             omega) v (h2k k hkge)
         exact hkc.2
 
@@ -110,7 +110,8 @@ theorem coordinatePlaneQuarterTurn_basis_fixed
     simp [coordinatePlaneQuarterTurn, coordinateBasisN, hki, hki.symm, hkj, hkj.symm]
   · by_cases hlj : l = j
     · subst l
-      simp [coordinatePlaneQuarterTurn, coordinateBasisN, hki, hkj]
+      simp [coordinatePlaneQuarterTurn, coordinateBasisN, hli,
+        hki, hki.symm, hkj, hkj.symm]
     · simp [coordinatePlaneQuarterTurn, coordinateBasisN, hli, hlj]
 
 /-- The positive quarter-turn sends the first basis vector to the
@@ -125,7 +126,7 @@ theorem coordinatePlaneQuarterTurn_basis_left
     simp [coordinatePlaneQuarterTurn, coordinateBasisN, hij, hij.symm]
   · by_cases hkj : k = j
     · subst k
-      simp [coordinatePlaneQuarterTurn, coordinateBasisN, hij]
+      simp [coordinatePlaneQuarterTurn, coordinateBasisN, hij, hij.symm]
     · simp [coordinatePlaneQuarterTurn, coordinateBasisN, hki, hkj]
 
 theorem coordinatePlaneQuarterTurn_basis_right
@@ -175,19 +176,23 @@ theorem coordinatePlaneQuarterTurn_2k_preserves_area
   let i2 : Fin n := ⟨2, by omega⟩
   have h0i : i0 ≠ i2 := by
     intro h
-    have hv : (0 : ℕ) = 2 := congrArg Fin.val h
-    omega
+    have hv := congrArg Fin.val h
+    change (0 : ℕ) = 2 at hv
+    norm_num at hv
   have h0k : i0 ≠ k := by
     intro h
-    have hv : (0 : ℕ) = k.val := congrArg Fin.val h
+    have hv := congrArg Fin.val h
+    change (0 : ℕ) = k.val at hv
     omega
   have h1i : i1 ≠ i2 := by
     intro h
-    have hv : (1 : ℕ) = 2 := congrArg Fin.val h
-    omega
+    have hv := congrArg Fin.val h
+    change (1 : ℕ) = 2 at hv
+    norm_num at hv
   have h1k : i1 ≠ k := by
     intro h
-    have hv : (1 : ℕ) = k.val := congrArg Fin.val h
+    have hv := congrArg Fin.val h
+    change (1 : ℕ) = k.val at hv
     omega
   have hcoord0 :
       coordinatePlaneQuarterTurn i2 k u i0 = u i0 := by
