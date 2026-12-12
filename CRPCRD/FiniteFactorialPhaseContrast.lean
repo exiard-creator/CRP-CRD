@@ -273,6 +273,68 @@ theorem finiteFourSectorParityDecomposition_with_doubleOdd
 
 
 
+/-- At arbitrary prepared-flow and loop amplitudes, the
+double-odd projection is bounded by the mean absolute magnitude of
+its four sampled residual values. -/
+theorem finiteDoubleOddPart_abs_le_corner_mean
+    (E : ℝ → ℝ → ℝ) (k s : ℝ) :
+    |finiteDoubleOddPart E k s| ≤
+      (|E k s| + |E (-k) s| +
+        |E k (-s)| + |E (-k) (-s)|) / 4 := by
+  unfold finiteDoubleOddPart
+  have hfirst :
+      |E k s - E (-k) s| ≤ |E k s| + |E (-k) s| := by
+    simpa only [sub_eq_add_neg, abs_neg] using
+      (abs_add_le (E k s) (-(E (-k) s)))
+  have hsecond :
+      |(E k s - E (-k) s) - E k (-s)| ≤
+        |E k s| + |E (-k) s| + |E k (-s)| := by
+    calc
+      |(E k s - E (-k) s) - E k (-s)| ≤
+          |E k s - E (-k) s| + |E k (-s)| := by
+            simpa only [sub_eq_add_neg, abs_neg] using
+              (abs_add_le (E k s - E (-k) s) (-(E k (-s))))
+      _ ≤ |E k s| + |E (-k) s| + |E k (-s)| := by
+            linarith [hfirst]
+  have hthird :
+      |(E k s - E (-k) s - E k (-s)) +
+          E (-k) (-s)| ≤
+        |E k s| + |E (-k) s| +
+          |E k (-s)| + |E (-k) (-s)| := by
+    calc
+      |(E k s - E (-k) s - E k (-s)) +
+          E (-k) (-s)| ≤
+          |E k s - E (-k) s - E k (-s)| +
+            |E (-k) (-s)| := abs_add_le _ _
+      _ ≤ |E k s| + |E (-k) s| +
+            |E k (-s)| + |E (-k) (-s)| := by
+            linarith [hsecond]
+  rw [abs_div]
+  have hfour : (0 : ℝ) ≤ 4 := by norm_num
+  rw [abs_of_nonneg hfour]
+  exact (div_le_div_of_nonneg_right hthird
+    (by norm_num : (0 : ℝ) ≤ 4))
+
+/-- If the residual at each of the four arbitrary-amplitude corners
+is bounded by ε, then the double-odd projection has the same error
+bound. -/
+theorem finiteDoubleOddPart_abs_le_of_cornerwise_bound
+    (E : ℝ → ℝ → ℝ) (k s ε : ℝ)
+    (h11 : |E k s| ≤ ε)
+    (h_11 : |E (-k) s| ≤ ε)
+    (h1_1 : |E k (-s)| ≤ ε)
+    (h_1_1 : |E (-k) (-s)| ≤ ε) :
+    |finiteDoubleOddPart E k s| ≤ ε := by
+  have hmean := finiteDoubleOddPart_abs_le_corner_mean E k s
+  have hsum :
+      |E k s| + |E (-k) s| +
+        |E k (-s)| + |E (-k) (-s)| ≤ 4 * ε := by
+    linarith
+  have hdiv := div_le_div_of_nonneg_right hsum
+    (by norm_num : (0 : ℝ) ≤ 4)
+  rw [div_le_iff₀ (by norm_num : (0 : ℝ) < 4)] at hdiv
+  nlinarith
+
 /-- The residual four-cell contrast is bounded by the mean absolute
 magnitude of its four sampled residual values. This gives a direct
 deterministic error envelope for the factorial estimator. -/
