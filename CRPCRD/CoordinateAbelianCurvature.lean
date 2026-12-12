@@ -102,8 +102,8 @@ theorem coordinateAbelianCurvature_pullback_exact_zero
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     (q : E → F) (χ : F → ℝ) (x u v : E)
-    (hχ : DifferentiableAt ℝ χ (q x))
-    (hq : DifferentiableAt ℝ q x)
+    (hχ : Differentiable ℝ χ)
+    (hq : Differentiable ℝ q)
     (hcomp : ContDiffAt ℝ 2 (χ ∘ q) x) :
     coordinateAbelianCurvature
         (pullbackOneForm q (exactRealOneForm χ)) x u v = 0 := by
