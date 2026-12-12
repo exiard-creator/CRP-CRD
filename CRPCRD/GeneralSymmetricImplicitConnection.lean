@@ -921,6 +921,152 @@ theorem symmetricImplicitConnection_forced_same_input_stability
           ring
 
 
+/-- Stability under perturbations of both initial data and forcing.
+For two coercive implicit trajectories with forcing sequences f and g,
+the difference is bounded by the initial discrepancy plus the
+resolvent-weighted history of forcing discrepancies:
+‖uₙ-vₙ‖ ≤ ρⁿ‖u₀-v₀‖ +
+  τ Σₖ₌₀ⁿ⁻¹ ρ^(n-k) ‖fₖ₊₁-gₖ₊₁‖.
+This is the discrete input-to-state stability estimate. -/
+theorem symmetricImplicitConnection_forced_perturbation_stability
+    [FiniteDimensional ℝ E]
+    (K : E →ₗ[ℝ] E)
+    (κ₀ τ : ℝ) (hκ : 0 < κ₀) (hτ : 0 ≤ τ)
+    (hcoercive : ∀ z, κ₀ * ‖z‖ ^ 2 ≤ @inner ℝ E _ (K z) z)
+    (f g : ℕ → E) (u v : ℕ → E)
+    (hstepU : ∀ n,
+      u (n + 1) =
+        (symmetricImplicitConnectionResolventEquiv K
+          (fun z => by
+            have h := hcoercive z
+            have hn : 0 ≤ ‖z‖ ^ 2 := sq_nonneg ‖z‖
+            nlinarith) τ hτ).symm (u n + τ • f (n + 1)))
+    (hstepV : ∀ n,
+      v (n + 1) =
+        (symmetricImplicitConnectionResolventEquiv K
+          (fun z => by
+            have h := hcoercive z
+            have hn : 0 ≤ ‖z‖ ^ 2 := sq_nonneg ‖z‖
+            nlinarith) τ hτ).symm (v n + τ • g (n + 1))) :
+    ∀ n,
+      ‖u n - v n‖ ≤
+        (1 / (1 + τ * κ₀)) ^ n * ‖u 0 - v 0‖ +
+          τ * ∑ k ∈ Finset.range n,
+            (1 / (1 + τ * κ₀)) ^ (n - k) *
+              ‖f (k + 1) - g (k + 1)‖ := by
+  let hpos : ∀ z, 0 ≤ @inner ℝ E _ (K z) z := by
+    intro z
+    have h := hcoercive z
+    have hn : 0 ≤ ‖z‖ ^ 2 := sq_nonneg ‖z‖
+    nlinarith
+  let ρ : ℝ := 1 / (1 + τ * κ₀)
+  have hden : 0 < 1 + τ * κ₀ := by positivity
+  have hρnonneg : 0 ≤ ρ := by
+    dsimp [ρ]
+    positivity
+  have hone :
+      ∀ n, ‖u (n + 1) - v (n + 1)‖ ≤
+        ρ * ‖u n - v n‖ +
+          ρ * τ * ‖f (n + 1) - g (n + 1)‖ := by
+    intro n
+    have hcontract :=
+      symmetricImplicitConnectionResolventEquiv_inverse_coercive_lipschitz
+        K κ₀ τ hκ hτ hcoercive
+        (u n + τ • f (n + 1)) (v n + τ • g (n + 1))
+    have hcontract' :
+        ‖(symmetricImplicitConnectionResolventEquiv K hpos τ hτ).symm
+            (u n + τ • f (n + 1)) -
+          (symmetricImplicitConnectionResolventEquiv K hpos τ hτ).symm
+            (v n + τ • g (n + 1))‖ ≤
+          ‖(u n + τ • f (n + 1)) -
+            (v n + τ • g (n + 1))‖ / (1 + τ * κ₀) := by
+      simpa [hpos] using hcontract
+    have hinput :
+        (u n + τ • f (n + 1)) -
+          (v n + τ • g (n + 1)) =
+        (u n - v n) + τ • (f (n + 1) - g (n + 1)) := by
+      simp [sub_add, add_sub, smul_sub]
+    have htriangle :
+        ‖(u n + τ • f (n + 1)) -
+            (v n + τ • g (n + 1))‖ ≤
+          ‖u n - v n‖ + τ * ‖f (n + 1) - g (n + 1)‖ := by
+      rw [hinput]
+      calc
+        ‖(u n - v n) + τ • (f (n + 1) - g (n + 1))‖ ≤
+            ‖u n - v n‖ + ‖τ • (f (n + 1) - g (n + 1))‖ :=
+          norm_add_le _ _
+        _ = ‖u n - v n‖ +
+            τ * ‖f (n + 1) - g (n + 1)‖ := by
+          simp [norm_smul, Real.norm_eq_abs, abs_of_nonneg hτ]
+    rw [hstepU n, hstepV n]
+    have hscaled :=
+      div_le_div_of_nonneg_right htriangle (le_of_lt hden)
+    calc
+      ‖(symmetricImplicitConnectionResolventEquiv K hpos τ hτ).symm
+          (u n + τ • f (n + 1)) -
+        (symmetricImplicitConnectionResolventEquiv K hpos τ hτ).symm
+          (v n + τ • g (n + 1))‖ ≤
+          ‖(u n + τ • f (n + 1)) -
+            (v n + τ • g (n + 1))‖ / (1 + τ * κ₀) := hcontract'
+      _ ≤
+          (‖u n - v n‖ +
+            τ * ‖f (n + 1) - g (n + 1)‖) /
+              (1 + τ * κ₀) := hscaled
+      _ = ρ * ‖u n - v n‖ +
+          ρ * τ * ‖f (n + 1) - g (n + 1)‖ := by
+        dsimp [ρ]
+        ring
+  intro n
+  induction n with
+  | zero =>
+      simp [ρ]
+  | succ n ih =>
+      have hlocal := hone n
+      have hsum :
+          ∑ k ∈ Finset.range (n + 1),
+              ρ ^ (n + 1 - k) * ‖f (k + 1) - g (k + 1)‖ =
+            ρ * (∑ k ∈ Finset.range n,
+                ρ ^ (n - k) * ‖f (k + 1) - g (k + 1)‖) +
+              ρ * ‖f (n + 1) - g (n + 1)‖ := by
+        rw [Finset.sum_range_succ]
+        have hshift :
+            ∑ k ∈ Finset.range n,
+                ρ ^ (n + 1 - k) * ‖f (k + 1) - g (k + 1)‖ =
+              ρ * (∑ k ∈ Finset.range n,
+                  ρ ^ (n - k) * ‖f (k + 1) - g (k + 1)‖) := by
+          rw [Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro k hk
+          have hkn : k < n := Finset.mem_range.mp hk
+          have hexp : n + 1 - k = (n - k) + 1 := by omega
+          rw [hexp, pow_succ]
+          ring
+        rw [hshift]
+        simp
+      calc
+        ‖u (n + 1) - v (n + 1)‖ ≤
+            ρ * ‖u n - v n‖ +
+              ρ * τ * ‖f (n + 1) - g (n + 1)‖ := hlocal
+        _ ≤ ρ * (ρ ^ n * ‖u 0 - v 0‖ +
+              τ * ∑ k ∈ Finset.range n,
+                ρ ^ (n - k) * ‖f (k + 1) - g (k + 1)‖) +
+              ρ * τ * ‖f (n + 1) - g (n + 1)‖ := by
+                exact add_le_add_right
+                  (mul_le_mul_of_nonneg_left ih hρnonneg) _
+        _ = ρ ^ (n + 1) * ‖u 0 - v 0‖ +
+              τ * (ρ *
+                (∑ k ∈ Finset.range n,
+                  ρ ^ (n - k) * ‖f (k + 1) - g (k + 1)‖) +
+                ρ * ‖f (n + 1) - g (n + 1)‖) := by
+                rw [pow_succ]
+                ring
+        _ = ρ ^ (n + 1) * ‖u 0 - v 0‖ +
+              τ * (∑ k ∈ Finset.range (n + 1),
+                ρ ^ (n + 1 - k) *
+                  ‖f (k + 1) - g (k + 1)‖) := by
+                rw [hsum]
+
+
 /-- Coercivity gives a one-step squared-norm dissipation inequality.
 For x = y + τ K y, the loss in squared norm controls
 2 τ κ₀ ‖y‖². The additional τ²‖Ky‖² term is retained in the
