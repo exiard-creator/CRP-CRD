@@ -168,4 +168,58 @@ theorem finiteComplexRelationalDirichlet_globalPhase_invariant
   intro j hj
   rw [← mul_sub, Complex.normSq_mul, hθ, one_mul]
 
+
+/-- Constant unit amplitude on a two-point direction set. -/
+def twoPointUnitAmplitude : Fin 2 → ℂ := fun _ => 1
+
+/-- A phase-alternating unit amplitude on a two-point direction set. -/
+def twoPointPhaseAlternatingAmplitude : Fin 2 → ℂ :=
+  fun i => if i = 0 then 1 else -1
+
+/-- Complete unit coupling on the two-point direction set. -/
+def twoPointCompleteUnitWeight : Fin 2 → Fin 2 → ℝ :=
+  fun _ _ => 1
+
+/-- The constant and phase-alternating fields have identical
+pointwise directional intensities. -/
+theorem twoPoint_phaseFields_same_intensity :
+    ∀ i : Fin 2,
+      Complex.normSq (twoPointUnitAmplitude i) =
+        Complex.normSq (twoPointPhaseAlternatingAmplitude i) := by
+  intro i
+  fin_cases i <;>
+    norm_num [twoPointUnitAmplitude,
+      twoPointPhaseAlternatingAmplitude]
+
+/-- The constant unit field has zero relational Dirichlet energy. -/
+theorem twoPoint_constantAmplitude_zero_energy :
+    finiteComplexRelationalDirichlet 1
+      twoPointCompleteUnitWeight twoPointUnitAmplitude = 0 := by
+  norm_num [finiteComplexRelationalDirichlet,
+    twoPointCompleteUnitWeight, twoPointUnitAmplitude]
+
+/-- Despite identical pointwise intensities, the phase-alternating
+field has strictly positive relational Dirichlet energy. -/
+theorem twoPoint_phaseAlternating_positive_energy :
+    0 < finiteComplexRelationalDirichlet 1
+      twoPointCompleteUnitWeight
+      twoPointPhaseAlternatingAmplitude := by
+  norm_num [finiteComplexRelationalDirichlet,
+    twoPointCompleteUnitWeight, twoPointPhaseAlternatingAmplitude]
+
+/-- Finite counterexample to determining relational dissipation
+from diagonal intensities alone. -/
+theorem equal_intensity_different_relational_dissipation :
+    (∀ i : Fin 2,
+      Complex.normSq (twoPointUnitAmplitude i) =
+        Complex.normSq (twoPointPhaseAlternatingAmplitude i)) ∧
+    finiteComplexRelationalDirichlet 1
+      twoPointCompleteUnitWeight twoPointUnitAmplitude = 0 ∧
+    0 < finiteComplexRelationalDirichlet 1
+      twoPointCompleteUnitWeight
+      twoPointPhaseAlternatingAmplitude := by
+  exact ⟨twoPoint_phaseFields_same_intensity,
+    twoPoint_constantAmplitude_zero_energy,
+    twoPoint_phaseAlternating_positive_energy⟩
+
 end CRPCRD.Omnidirectional
