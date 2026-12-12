@@ -21,7 +21,7 @@ abbrev FiniteTransitionSystem (N : ℕ) := Fin N → Fin N → ℂ
 
 /-- The reference-relative frame factor obtained by transporting
 each patch to the distinguished patch `0`. -/
-def finiteReferenceFrameFactor {N : ℕ}
+def finiteReferenceFrameFactor {N : ℕ} [NeZero N]
     (g : FiniteTransitionSystem N) (i : Fin N) : ℂ :=
   g i 0
 
