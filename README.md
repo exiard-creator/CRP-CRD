@@ -729,3 +729,15 @@ of the regular nodal direction. This remains pointwise Euclidean
 algebra for Proposition 22.14 and does not prove existence of a
 smooth time-dependent nodal line. Lean build verification remains
 pending.
+
+
+### Discrete curvature cancellation on a tetrahedral boundary
+
+`FinitePullbackConnection.lean` now proves that the alternating sum
+of the discrete curvatures on the four oriented triangular faces of a
+tetrahedron is zero. This is the finite simplicial identity
+\(\partial^2=0\), expressing a discrete Stokes/Bianchi-type
+consistency law. Compatibility with vertex-map pullback and invariance
+under exact discrete gauge transformations are also formalized. This
+is not Stokes' theorem for differential forms on a smooth manifold and
+does not establish a continuum surface-integral identity.

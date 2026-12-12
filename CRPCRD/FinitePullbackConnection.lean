@@ -365,4 +365,45 @@ theorem discreteTriangleHolonomy_gauge_invariant
   rw [discretePathIntegral_closed_gauge_invariant A χ i [j, k, i] hclosed]
   exact discreteTriangleHolonomy_eq_curvature A hA i j k
 
+
+/-- The oriented sum of the four face curvatures on the boundary of
+a tetrahedron vanishes. This is the finite simplicial identity
+\partial² = 0 (a discrete Stokes/Bianchi identity). -/
+theorem discreteTetrahedronBoundaryCurvature_eq_zero
+    {V : Type*} (A : DiscreteConnection V) (i j k l : V) :
+    discreteTriangleCurvature A j k l -
+      discreteTriangleCurvature A i k l +
+      discreteTriangleCurvature A i j l -
+      discreteTriangleCurvature A i j k = 0 := by
+  simp [discreteTriangleCurvature]
+  ring
+
+/-- The tetrahedral boundary-curvature identity is preserved by
+pullback of the vertex set. -/
+theorem discreteTetrahedronBoundaryCurvature_pullback
+    {M Q : Type*} (q : M → Q) (A : DiscreteConnection Q)
+    (i j k l : M) :
+    discreteTriangleCurvature (discretePullbackConnection q A) j k l -
+      discreteTriangleCurvature (discretePullbackConnection q A) i k l +
+      discreteTriangleCurvature (discretePullbackConnection q A) i j l -
+      discreteTriangleCurvature (discretePullbackConnection q A) i j k =
+    discreteTriangleCurvature A (q j) (q k) (q l) -
+      discreteTriangleCurvature A (q i) (q k) (q l) +
+      discreteTriangleCurvature A (q i) (q j) (q l) -
+      discreteTriangleCurvature A (q i) (q j) (q k) := by
+  rfl
+
+/-- The tetrahedral boundary-curvature identity is invariant under
+an exact discrete gauge transformation. -/
+theorem discreteTetrahedronBoundaryCurvature_gauge_invariant
+    {V : Type*} (A : DiscreteConnection V)
+    (χ : DiscreteGaugeParameter V) (i j k l : V) :
+    discreteTriangleCurvature (discreteGaugeTransform A χ) j k l -
+      discreteTriangleCurvature (discreteGaugeTransform A χ) i k l +
+      discreteTriangleCurvature (discreteGaugeTransform A χ) i j l -
+      discreteTriangleCurvature (discreteGaugeTransform A χ) i j k = 0 := by
+  simp only [discreteTriangleCurvature_gauge_invariant]
+  exact discreteTetrahedronBoundaryCurvature_eq_zero A i j k l
+
+
 end CRPCRD.Omnidirectional

@@ -1998,3 +1998,19 @@ normal component and non-vanishing of the regular nodal direction.
 This is still a pointwise Euclidean algebra result for Proposition
 22.14; it does not establish smooth time-dependent nodal-line
 existence. Lean build verification remains pending.
+
+
+## Tetrahedral boundary identity for discrete curvature
+
+The finite simplicial connection module now proves
+`discreteTetrahedronBoundaryCurvature_eq_zero`: the oriented
+alternating sum of the triangle coboundary on the four faces of a
+tetrahedron vanishes. Two companion results record compatibility with
+vertex-map pullback and invariance under exact discrete gauge changes.
+This formalizes the finite cochain identity corresponding to
+\(\partial^2=0\), not the smooth Stokes theorem in Proposition
+22.17, equations (251)--(252), nor the smooth pullback/exterior
+derivative statement in Proposition 11.2, equation (118). The source
+papers use smooth differential forms and surface/loop integration;
+those continuum constructions remain outside this module. Lean build
+verification remains pending.
