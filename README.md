@@ -455,3 +455,8 @@ The coercive inverse-resolvent estimate is now applied directly to a forced step
 ### Coercive discrete variation of constants with weighted forcing history
 
 The general symmetric implicit module now iterates the coercive one-step estimate for arbitrary time-dependent forcing. With `ρ = 1/(1+τκ₀)`, it proves `‖uₙ‖ ≤ ρⁿ‖u₀‖ + τ∑ₖ₌₀ⁿ⁻¹ ρ^(n−1−k)‖fₖ₊₁‖` for `uₙ₊₁ = Rτ⁻¹(uₙ + τfₙ₊₁)`. Each earlier forcing increment is weighted by the number of subsequent implicit steps, while the initial state decays geometrically. This is the finite-dimensional discrete convolution form of variation of constants. It does not yet establish the continuous-time integral estimate or trace-class evolution in Theorem 11.1. Lean build verification is pending.
+
+
+### Cumulative coercive Lyapunov dissipation
+
+The general symmetric implicit module now also proves a cumulative energy-loss estimate along an arbitrary implicit trajectory. Under self-adjointness and the coercivity bound `⟨Kz,z⟩ ≥ κ₀‖z‖²`, each step satisfies `2τκ₀‖uₙ₊₁‖² ≤ ‖uₙ‖²−‖uₙ₊₁‖²`. Summing gives `2τκ₀∑ₖ₌₀ⁿ⁻¹‖uₖ₊₁‖² ≤ ‖u₀‖²−‖uₙ‖²`. This is a discrete Lyapunov dissipation bound that controls the accumulated squared state, not only the endpoint contraction. It remains a finite-step result and does not establish the continuous trace-class dynamics. Lean build verification is pending.
