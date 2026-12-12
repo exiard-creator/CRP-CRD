@@ -21,6 +21,18 @@ namespace CRPCRD.Omnidirectional
 
 noncomputable section
 
+private theorem abs_quarter_le_half :
+    |(1 / 4 : ℝ)| ≤ 1 / 2 := by
+  norm_num [abs_of_nonneg]
+
+private theorem abs_zero_le_half :
+    |(0 : ℝ)| ≤ 1 / 2 := by
+  norm_num
+
+private theorem quarter_disk_bound :
+    (1 / 4 : ℝ) ^ 2 + (0 : ℝ) ^ 2 ≤ 1 / 4 := by
+  norm_num
+
 /-- A real symmetric 2×2 matrix represented by its three entries. -/
 structure RealSymmetricMatrix2 where
   a : ℝ
@@ -120,14 +132,14 @@ theorem offDiagonal_family_same_detector
 maximally mixed state, without changing the diagonal detector output. -/
 theorem offDiagonal_family_noninjective
     {t : ℝ} (ht : |t| ≤ 1 / 2) (ht0 : t ≠ 0) :
-    densityStateOffDiagonal t ht ≠ densityStateOffDiagonal 0 (by norm_num) ∧
+    densityStateOffDiagonal t ht ≠ densityStateOffDiagonal 0 abs_zero_le_half ∧
       firstCoordinateDetector (densityStateOffDiagonal t ht) =
-        firstCoordinateDetector (densityStateOffDiagonal 0 (by norm_num)) := by
+        firstCoordinateDetector (densityStateOffDiagonal 0 abs_zero_le_half) := by
   constructor
   · intro h
     have hb := congrArg
       (fun ρ : FiniteRealDensity2 => ρ.matrix.b) h
-    simpa [densityStateOffDiagonal] using hb
+    exact ht0 hb
   · rfl
 
 /-- The detector that reads the second diagonal entry. -/
@@ -152,11 +164,10 @@ def densityStateDiagonalShift (s : ℝ) (hs : |s| ≤ 1 / 2) :
     rcases hs' with ⟨hslo, hshi⟩
     have ha : 0 ≤ (1 / 2 : ℝ) + s := by linarith
     have hc : 0 ≤ (1 / 2 : ℝ) - s := by linarith
-    exact add_nonneg (mul_nonneg ha (sq_nonneg x))
+    simpa using add_nonneg (mul_nonneg ha (sq_nonneg x))
       (mul_nonneg hc (sq_nonneg y))
   trace_one := by
     norm_num [RealSymmetricMatrix2.HasTraceOne]
-    ring
 
 /-- The second diagonal detector also ignores off-diagonal coherence. -/
 theorem offDiagonal_family_same_second_detector
@@ -172,9 +183,9 @@ theorem secondCoordinateDetector_not_injective :
   intro hinj
   have hEq :
       secondCoordinateDetector
-        (densityStateOffDiagonal (1 / 4) (by norm_num)) =
+        (densityStateOffDiagonal (1 / 4) abs_quarter_le_half) =
       secondCoordinateDetector
-        (densityStateOffDiagonal 0 (by norm_num)) := by
+        (densityStateOffDiagonal 0 abs_zero_le_half) := by
     rfl
   have hstates :=
     hinj hEq
@@ -195,9 +206,9 @@ theorem offDiagonalDetector_not_injective :
   intro hinj
   have hEq :
       offDiagonalDetector
-        (densityStateDiagonalShift (1 / 4) (by norm_num)) =
+        (densityStateDiagonalShift (1 / 4) abs_quarter_le_half) =
       offDiagonalDetector
-        (densityStateDiagonalShift 0 (by norm_num)) := by
+        (densityStateDiagonalShift 0 abs_zero_le_half) := by
     rfl
   have hstates := hinj hEq
   have ha := congrArg
@@ -210,10 +221,10 @@ theorem firstCoordinateDetector_family_noninjective :
     ∃ ρ₁ ρ₂ : FiniteRealDensity2,
       ρ₁ ≠ ρ₂ ∧ firstCoordinateDetector ρ₁ =
         firstCoordinateDetector ρ₂ :=
-  ⟨densityStateOffDiagonal (1 / 4) (by norm_num),
-    densityStateOffDiagonal 0 (by norm_num),
-    (offDiagonal_family_noninjective (by norm_num) (by norm_num)).1,
-    (offDiagonal_family_noninjective (by norm_num) (by norm_num)).2⟩
+  ⟨densityStateOffDiagonal (1 / 4) abs_quarter_le_half,
+    densityStateOffDiagonal 0 abs_zero_le_half,
+    (offDiagonal_family_noninjective abs_quarter_le_half abs_quarter_le_half).1,
+    (offDiagonal_family_noninjective abs_quarter_le_half abs_quarter_le_half).2⟩
 
 /--
 The rank-one detector associated with the real unit vector (u,v):
@@ -363,12 +374,14 @@ theorem realEntryLinearDetector_not_injective
       linarith
     let ρ₀ : FiniteRealDensity2 := densityStateA
     let ρ₁ : FiniteRealDensity2 :=
-      densityStateDisk (1 / 4) 0 (by norm_num)
+      densityStateDisk (1 / 4) 0 quarter_disk_bound
     have hread :
         realEntryLinearDetector α β γ ρ₀ =
           realEntryLinearDetector α β γ ρ₁ := by
-      simp [realEntryLinearDetector, ρ₀, ρ₁, densityStateA,
-        densityStateDisk, hβzero, hαγ]
+      change α * (1 / 2 : ℝ) + β * 0 + γ * (1 / 2) =
+        α * (1 / 2 + 1 / 4) + β * 0 + γ * (1 / 2 - 1 / 4)
+      rw [hβzero, hαγ]
+      ring
     have hstates : ρ₀ = ρ₁ := hinj hread
     have ha := congrArg
       (fun ρ : FiniteRealDensity2 => ρ.matrix.a) hstates
@@ -379,11 +392,9 @@ theorem realEntryLinearDetector_not_injective
       dsimp [scale]
       positivity
     have hβ : |β| ≤ 1 + |β| + |A| := by
-      have hA := abs_nonneg A
-      linarith
+      nlinarith [abs_nonneg A]
     have hAabs : |A| ≤ 1 + |β| + |A| := by
-      have hβ' := abs_nonneg β
-      linarith
+      nlinarith [abs_nonneg β]
     have hsAbs : |scale * β| ≤ 1 / 4 := by
       calc
         |scale * β| = |β| / (4 * (1 + |β| + |A|)) := by
@@ -407,12 +418,13 @@ theorem realEntryLinearDetector_not_injective
     have hdisk : (scale * β) ^ 2 + (scale * A) ^ 2 ≤ 1 / 4 := by
       nlinarith
     have hnonzero : scale * β ≠ 0 ∨ scale * A ≠ 0 := by
-      by_contra h
-      push_neg at h
+      by_contra hnot
+      push_neg at hnot
+      rcases hnot with ⟨hβprod, hAprod⟩
       have hβzero : β = 0 := by
-        exact (mul_eq_zero.mp h.1).resolve_left (ne_of_gt hscale)
+        exact (mul_eq_zero.mp hβprod).resolve_left (ne_of_gt hscale)
       have hAzero : A = 0 := by
-        exact (mul_eq_zero.mp h.2).resolve_left (ne_of_gt hscale)
+        exact (mul_eq_zero.mp hAprod).resolve_left (ne_of_gt hscale)
       exact hconstant ⟨hβzero, hAzero⟩
     let ρ₀ : FiniteRealDensity2 := densityStateA
     let ρ₁ : FiniteRealDensity2 := densityStateDisk
@@ -420,8 +432,9 @@ theorem realEntryLinearDetector_not_injective
     have hread :
         realEntryLinearDetector α β γ ρ₀ =
           realEntryLinearDetector α β γ ρ₁ := by
-      simp [realEntryLinearDetector, ρ₀, ρ₁, densityStateA,
-        densityStateDisk]
+      change α * (1 / 2 : ℝ) + β * 0 + γ * (1 / 2) =
+        α * (1 / 2 + scale * β) +
+          β * (-scale * A) + γ * (1 / 2 - scale * β)
       dsimp [A]
       ring
     have hstates : ρ₀ = ρ₁ := hinj hread
@@ -429,7 +442,8 @@ theorem realEntryLinearDetector_not_injective
       (fun ρ : FiniteRealDensity2 => ρ.matrix.a) hstates
     have hb := congrArg
       (fun ρ : FiniteRealDensity2 => ρ.matrix.b) hstates
-    simp [ρ₀, ρ₁, densityStateA, densityStateDisk] at ha hb
+    change (1 / 2 : ℝ) = 1 / 2 + scale * β at ha
+    change (0 : ℝ) = -scale * A at hb
     rcases hnonzero with hs | ht
     · have : scale * β = 0 := by linarith [ha]
       exact hs this
@@ -450,9 +464,9 @@ theorem realEntryLinearDetector_constant_iff
   constructor
   · intro h
     have hdiag := h densityStateA
-      (densityStateDiagonalShift (1 / 4) (by norm_num))
+      (densityStateDiagonalShift (1 / 4) abs_quarter_le_half)
     have hoff := h densityStateA
-      (densityStateOffDiagonal (1 / 4) (by norm_num))
+      (densityStateOffDiagonal (1 / 4) abs_quarter_le_half)
     constructor
     · simp [realEntryLinearDetector, densityStateA,
         densityStateDiagonalShift] at hdiag
@@ -520,13 +534,9 @@ theorem blochBallLinearDetector_not_injective
       dsimp [scale]
       positivity
     have hα : |α| ≤ 1 + |α| + |β| + |γ| := by
-      have hβ := abs_nonneg β
-      have hγ := abs_nonneg γ
-      linarith
+      nlinarith [abs_nonneg β, abs_nonneg γ]
     have hβ' : |β| ≤ 1 + |α| + |β| + |γ| := by
-      have hα' := abs_nonneg α
-      have hγ := abs_nonneg γ
-      linarith
+      nlinarith [abs_nonneg α, abs_nonneg γ]
     have hαAbs : |scale * α| ≤ 1 / 4 := by
       calc
         |scale * α| = |α| / (4 * (1 + |α| + |β| + |γ|)) := by
@@ -550,26 +560,29 @@ theorem blochBallLinearDetector_not_injective
     have hball : (scale * β) ^ 2 + (-scale * α) ^ 2 + (0 : ℝ) ^ 2 ≤ 1 := by
       nlinarith
     have hnonzero : scale * β ≠ 0 ∨ scale * α ≠ 0 := by
-      by_contra h
-      push_neg at h
+      by_contra hnot
+      push_neg at hnot
+      rcases hnot with ⟨hβprod, hαprod⟩
       have hαzero : α = 0 := by
-        exact (mul_eq_zero.mp h.2).resolve_left (ne_of_gt hscale)
+        exact (mul_eq_zero.mp hαprod).resolve_left (ne_of_gt hscale)
       have hβzero : β = 0 := by
-        exact (mul_eq_zero.mp h.1).resolve_left (ne_of_gt hscale)
+        exact (mul_eq_zero.mp hβprod).resolve_left (ne_of_gt hscale)
       exact hconstant ⟨hαzero, hβzero⟩
     let ρ₁ : FiniteBlochBallState :=
       { x := scale * β, y := -scale * α, z := 0, valid := hball }
     have hread :
         blochBallLinearDetector α β γ blochBallCenter =
           blochBallLinearDetector α β γ ρ₁ := by
-      simp [blochBallLinearDetector, blochBallCenter, ρ₁]
+      change α * 0 + β * 0 + γ * 0 =
+        α * (scale * β) + β * (-scale * α) + γ * 0
       ring
     have hstates : blochBallCenter = ρ₁ := hinj hread
     have hx := congrArg FiniteBlochBallState.x hstates
     have hy := congrArg FiniteBlochBallState.y hstates
-    simp [blochBallCenter, ρ₁] at hx hy
+    change (0 : ℝ) = scale * β at hx
+    change (0 : ℝ) = -scale * α at hy
     rcases hnonzero with hβnz | hαnz
-    · exact hβnz (by linarith [hx])
+    · exact hβnz hx.symm
     · exact hαnz (by linarith [hy])
 
 /--
@@ -645,7 +658,7 @@ theorem complexRankOneBlochDetector_not_injective
     apply hinj
     rw [complexRankOneBlochDetector_eq_const_add_linear p q r s ρ₁,
       complexRankOneBlochDetector_eq_const_add_linear p q r s ρ₂]
-    simpa [α, β, γ] using congrArg
+    exact congrArg
       (fun x : ℝ => (p ^ 2 + q ^ 2 + r ^ 2 + s ^ 2) / 2 + x) hread
   exact blochBallLinearDetector_not_injective α β γ hlin
 
@@ -811,8 +824,8 @@ theorem hermitianDensity_bloch_roundtrip
     blochBallToHermitianDensity (hermitianDensityToBlochBall ρ) = ρ := by
   cases ρ with
   | mk a d re im trace_one positive =>
-    ext <;> simp [blochBallToHermitianDensity,
-      hermitianDensityToBlochBall] <;> linarith
+    simp [blochBallToHermitianDensity, hermitianDensityToBlochBall]
+    <;> nlinarith [trace_one]
 
 /-- Matrix conversion followed by Bloch conversion recovers the point. -/
 theorem blochBall_hermitian_roundtrip
@@ -820,8 +833,8 @@ theorem blochBall_hermitian_roundtrip
     hermitianDensityToBlochBall (blochBallToHermitianDensity ρ) = ρ := by
   cases ρ with
   | mk x y z valid =>
-    ext <;> simp [blochBallToHermitianDensity,
-      hermitianDensityToBlochBall] <;> ring
+    simp [blochBallToHermitianDensity, hermitianDensityToBlochBall]
+    <;> ring
 
 /--
 Rank-one intensity on Hermitian matrix data. The encoded matrix is
