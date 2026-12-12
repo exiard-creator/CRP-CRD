@@ -58,8 +58,7 @@ theorem diagonalDensityScale_pos (α β γ : ℝ) :
 theorem diagonalDensityPerturbation_bound₁ (α β γ : ℝ) :
     |diagonalDensityScale α β γ * (β - γ)| ≤ 1 / 12 := by
   rw [diagonalDensityScale, abs_mul, abs_of_pos
-    (by positivity : 0 < (1 / (12 * (1 + |β - γ| +
-      |γ - α| + |α - β|))) : ℝ)]
+    (by positivity)]
   have hden : 0 < 12 *
       (1 + |β - γ| + |γ - α| + |α - β|) := by positivity
   have hnum : |β - γ| ≤
@@ -77,8 +76,7 @@ theorem diagonalDensityPerturbation_bound₁ (α β γ : ℝ) :
 theorem diagonalDensityPerturbation_bound₂ (α β γ : ℝ) :
     |diagonalDensityScale α β γ * (γ - α)| ≤ 1 / 12 := by
   rw [diagonalDensityScale, abs_mul, abs_of_pos
-    (by positivity : 0 < (1 / (12 * (1 + |β - γ| +
-      |γ - α| + |α - β|))) : ℝ)]
+    (by positivity)]
   have hden : 0 < 12 *
       (1 + |β - γ| + |γ - α| + |α - β|) := by positivity
   have hnum : |γ - α| ≤
@@ -96,8 +94,7 @@ theorem diagonalDensityPerturbation_bound₂ (α β γ : ℝ) :
 theorem diagonalDensityPerturbation_bound₃ (α β γ : ℝ) :
     |diagonalDensityScale α β γ * (α - β)| ≤ 1 / 12 := by
   rw [diagonalDensityScale, abs_mul, abs_of_pos
-    (by positivity : 0 < (1 / (12 * (1 + |β - γ| +
-      |γ - α| + |α - β|))) : ℝ)]
+    (by positivity)]
   have hden : 0 < 12 *
       (1 + |β - γ| + |γ - α| + |α - β|) := by positivity
   have hnum : |α - β| ≤
@@ -131,7 +128,6 @@ def diagonalDensityPerturbation (α β γ : ℝ) :
     have h := abs_le.mp (diagonalDensityPerturbation_bound₃ α β γ)
     linarith
   trace_one := by
-    dsimp
     ring
 
 /-- The perturbation has the same detector output as the center. -/
@@ -175,21 +171,21 @@ theorem diagonalDensityDetector_not_injective
     · have hγα : γ ≠ α := by
         intro h
         exact hconstant ⟨(hβγ.trans h).symm, hβγ⟩
-      have hλ : 0 < diagonalDensityScale α β γ :=
+      have hscalePos : 0 < diagonalDensityScale α β γ :=
         diagonalDensityScale_pos α β γ
       have hzero :
           diagonalDensityScale α β γ * (γ - α) = 0 := by
         nlinarith [hb]
       have : γ - α = 0 :=
-        (mul_eq_zero.mp hzero).resolve_left hλ.ne'
+        (mul_eq_zero.mp hzero).resolve_left hscalePos.ne'
       exact hγα (sub_eq_zero.mp this)
-    · have hλ : 0 < diagonalDensityScale α β γ :=
+    · have hscalePos : 0 < diagonalDensityScale α β γ :=
         diagonalDensityScale_pos α β γ
       have hzero :
           diagonalDensityScale α β γ * (β - γ) = 0 := by
         nlinarith [ha]
       have : β - γ = 0 :=
-        (mul_eq_zero.mp hzero).resolve_left hλ.ne'
+        (mul_eq_zero.mp hzero).resolve_left hscalePos.ne'
       exact hβγ (sub_eq_zero.mp this)
 
 /-- The detector is constant on the simplex exactly when all
