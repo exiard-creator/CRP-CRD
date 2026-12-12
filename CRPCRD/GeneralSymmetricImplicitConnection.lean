@@ -120,9 +120,12 @@ theorem symmetricImplicitConnection_resolvent_unique
     (h₁ : x = y₁ + τ • K y₁)
     (h₂ : x = y₂ + τ • K y₂) :
     y₁ = y₂ := by
+  have hx : y₁ + τ • K y₁ = y₂ + τ • K y₂ :=
+    h₁.symm.trans h₂
   have hrel : (0 : E) = (y₁ - y₂) + τ • K (y₁ - y₂) := by
-    rw [h₁, h₂]
-    simp [map_sub]
+    calc
+      0 = (y₁ + τ • K y₁) - (y₂ + τ • K y₂) := by rw [hx]; simp
+      _ = (y₁ - y₂) + τ • K (y₁ - y₂) := by simp [map_sub, sub_add, add_sub]
   have hmono :=
     symmetricImplicitConnection_resolvent_monotone
       K hpos τ hτ (0 : E) (y₁ - y₂) hrel
