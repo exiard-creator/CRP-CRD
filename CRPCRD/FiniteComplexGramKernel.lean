@@ -351,9 +351,9 @@ theorem finiteWeightedSampleGramKernel_unitaryFeatureChange_positive
         (finiteWeightedSampleKernel
           (finiteComplexGramKernel
             (finiteUnitaryFeatureTransform φ U)) w) c).im = 0 := by
-  have hK : finiteComplexGramPositiveKernel
-      (finiteUnitaryFeatureTransform φ U) :=
-    finiteComplexGramPositiveKernel _
-  exact finiteWeightedSampleKernel_positive hK w c
+  rw [finiteWeightedSampleGramKernel_unitaryFeatureChange_invariant
+    φ U hU w]
+  exact finiteWeightedSampleKernel_positive
+    (finiteComplexGramPositiveKernel φ) w c
 
 end CRPCRD.Omnidirectional
