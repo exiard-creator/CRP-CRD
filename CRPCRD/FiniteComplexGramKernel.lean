@@ -158,4 +158,40 @@ theorem finiteComplexGramKernel_commonPhase_invariant
           rw [hθ']
           ring
 
+
+/-- Nonnegative weighted sampling of a Gram kernel is itself a Gram
+kernel, obtained by multiplying each feature vector by the square
+root of its sample weight. This strengthens positivity preservation
+to an explicit feature-space factorization. -/
+theorem finiteWeightedSampleGramKernel_eq_gram
+    {N M : ℕ} (φ : Fin N → Fin M → ℂ)
+    (w : FiniteNonnegativeWeights N) :
+    finiteWeightedSampleKernel (finiteComplexGramKernel φ) w =
+      finiteComplexGramKernel
+        (fun i k => (Real.sqrt (w.value i) : ℂ) * φ i k) := by
+  funext i j
+  simp [finiteWeightedSampleKernel, finiteComplexGramKernel,
+    Complex.conj_mul]
+  ring
+
+/-- A common complex-linear isometry of the feature space leaves
+every finite Gram-kernel entry unchanged. The kernel therefore
+depends on feature vectors only through their pairwise inner products. -/
+theorem finiteComplexGramKernel_isometry_invariant
+    {N M : ℕ} (φ : Fin N → EuclideanSpace ℂ (Fin M))
+    (U : EuclideanSpace ℂ (Fin M) →ₗᵢ[ℂ]
+      EuclideanSpace ℂ (Fin M)) (i j : Fin N) :
+    @inner ℂ _ _ (U (φ i)) (U (φ j)) =
+      @inner ℂ _ _ (φ i) (φ j) := by
+  exact U.inner_map_map (φ i) (φ j)
+
+/-- The coordinate formula for the Gram kernel agrees with the
+Hermitian inner product of its feature vectors. -/
+theorem finiteComplexGramKernel_eq_inner
+    {N M : ℕ} (φ : Fin N → Fin M → ℂ) (i j : Fin N) :
+    finiteComplexGramKernel φ i j =
+      @inner ℂ (EuclideanSpace ℂ (Fin M)) _ _
+        (fun k => φ i k) (fun k => φ j k) := by
+  simp [finiteComplexGramKernel, EuclideanSpace.inner_eq_sum]
+
 end CRPCRD.Omnidirectional
