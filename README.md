@@ -604,3 +604,8 @@ Added `CRPCRD/FiniteTransverseShearCreation.lean`, formalizing the pointwise coo
 - `CRPCRD/FiniteObservationFiberClosure.lean` — Set-theoretic formalization of Theorem 9.1. It proves that a deterministic evolution on the image of a readout exists exactly when states with equal current readouts have equal evolved readouts. It also proves the obstruction from a fiber collision with distinct futures, the injective-readout case, and identity evolution.
   The same module also formalizes Proposition 9.2: any predictor receiving only a shared readout for two states has worst-case target error at least half the distance between their two target values.
   The predictive-closure criterion is also extended from a single update to an arbitrary indexed family of admitted evolutions, with exact reduced dynamics required at every time.
+
+
+### Finite-horizon nonlinear-memory sensitivity
+
+`FiniteNonlinearMemory.lean` now also proves a finite-horizon perturbation bound when the two unresolved trajectories may start from different initial values. The bound separates the propagated initial discrepancy, `(|A|+Ly)^n D₀`, from the accumulated resolved-input discrepancy, represented by an exact finite geometric sum. Unlike the uniform contraction estimate, this finite-time statement does not require `|A|+Ly<1`; it only uses nonnegative Lipschitz constants and the stated uniform input bound. Lean build verification is pending.
