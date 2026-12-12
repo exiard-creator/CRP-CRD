@@ -214,9 +214,10 @@ for A>0 and u≠1. Controlled phase shifts compose by multiplication,
 and the coherent intensity is invariant under a common unit-modulus
 phase on both paths. In contrast, the zero state remains zero under
 the same operation. This proves the observation-fiber
-separation mechanism in the finite two-path model. The source's
-trigonometric parametrization and the explicit
-4A² sin²(δ/2) expression are not yet formalized.
+separation mechanism in the finite two-path model. The angle
+parametrization u=(cos δ,sin δ) is also formalized, and the exact
+intensity identity 4A² sin²(δ/2) from equation (163) is proved.
+Strict positivity follows whenever A>0 and sin(δ/2)≠0.
 
 ### Proposition 16.5 — finite two-qubit singlet generator kernel
 
