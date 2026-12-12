@@ -17,8 +17,6 @@ namespace CRPCRD.SpatialClosure
 
 noncomputable section
 
-noncomputable section
-
 /-- Algebraic positive-branch speed scale for x(t) = √t. -/
 def quadraticNodePositiveBranchSpeed (t : ℝ) : ℝ :=
   1 / (2 * Real.sqrt t)
@@ -56,7 +54,7 @@ theorem quadraticNode_branch_speed_abs_equal
     positivity
   have hn : quadraticNodeNegativeBranchSpeed t < 0 := by
     dsimp [quadraticNodeNegativeBranchSpeed]
-    positivity
+    exact neg_lt_zero.mpr (by positivity)
   rw [abs_of_pos hp, abs_of_neg hn]
   simp [quadraticNodePositiveBranchSpeed,
     quadraticNodeNegativeBranchSpeed]

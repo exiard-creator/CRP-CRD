@@ -53,7 +53,10 @@ theorem groupPathTransport_roundtrip
       groupPathTransport A start
         (vertices ++ discretePathReverseVertices start vertices) = 1 := by
   constructor
-  · rw [discretePathEndpoint_append, discretePathEndpoint_reverse]
+  · change discretePathEndpoint
+      (discretePathEndpoint start vertices)
+      (discretePathReverseVertices start vertices) = start
+    exact discretePathEndpoint_reverse start vertices
   · rw [groupPathTransport_append, groupPathTransport_reverse]
     group
 
