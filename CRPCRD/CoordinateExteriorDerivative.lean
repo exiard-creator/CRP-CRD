@@ -104,6 +104,26 @@ theorem coordinateExteriorDerivative_exact_zero
     hχ.isSymmSndFDerivAt (by simp [minSmoothness])
   simp [coordinateExteriorDerivative, exactRealOneForm, hs u v]
 
+/-- Adding an exact one-form leaves the exterior derivative unchanged
+under a C² potential and differentiability of the original one-form.
+This is the local abelian gauge-invariance identity for curvature. -/
+theorem coordinateExteriorDerivative_add_exact_eq
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (A : CoordinateRealOneForm E) (χ : E → ℝ)
+    (x u v : E)
+    (hA : DifferentiableAt ℝ A x)
+    (hExact : DifferentiableAt ℝ (exactRealOneForm χ) x)
+    (hχ : ContDiffAt ℝ 2 χ x) :
+    coordinateExteriorDerivative
+        (fun y => A y + exactRealOneForm χ y) x u v =
+      coordinateExteriorDerivative A x u v := by
+  have hs : IsSymmSndFDerivAt ℝ χ x :=
+    hχ.isSymmSndFDerivAt (by simp [minSmoothness])
+  simp only [coordinateExteriorDerivative, fderiv_add hA hExact,
+    ContinuousLinearMap.add_apply, exactRealOneForm]
+  rw [hs u v]
+  ring
+
 /-- A constant one-form has zero exterior derivative. -/
 theorem coordinateExteriorDerivative_const
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

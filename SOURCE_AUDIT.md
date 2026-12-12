@@ -2242,3 +2242,14 @@ second Fréchet derivative of a C² real-valued function is symmetric.
 This formalizes the local identity (d(d\\chi)=0) under the stated
 regularity assumption. It does not establish global exactness from
 closedness or the Poincaré lemma.
+
+
+### Local abelian gauge invariance of the exterior derivative
+
+The module proves that adding the exact one-form (d\\chi) to a
+one-form (A) leaves the antisymmetrized derivative unchanged, under
+explicit assumptions that (A) and (d\\chi) are differentiable at
+the point and that \\(\\chi\\) is C² there. The proof applies
+`fderiv_add` and symmetry of the second Fréchet derivative. This is
+the local abelian gauge-invariance identity for the curvature
+represented by (dA); it is not yet a nonabelian connection result.

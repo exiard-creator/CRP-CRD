@@ -900,3 +900,5 @@ The continuous differential-form pullback module has also been generalized from 
 
 
 For potentials of class C², the module now also proves the local identity (d(d\\chi)=0): the exact one-form (d\\chi) has zero exterior derivative because the second Fréchet derivative is symmetric. This is a genuine second-derivative result, not merely a formal cancellation.
+
+The module additionally proves local abelian gauge invariance: adding the exact one-form (d\\chi) to a differentiable one-form (A) leaves the antisymmetrized derivative unchanged, provided the potential is C² and its exact one-form is differentiable at the point. The proof reduces the added term to the symmetry of the second Fréchet derivative.
