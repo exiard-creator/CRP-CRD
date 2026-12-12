@@ -1821,3 +1821,6 @@ For constant readout, the finite feedback result now includes an exact absolute-
 
 
 The finite coupled feedback module also now proves an exact phase-accumulation identity: its density component at step n equals the initial density conjugated by the sum of the connection-dependent phase increments over all preceding steps. This makes explicit how the feedback trajectory composes its unitary relational updates. It is a finite two-level/discrete-time identity and does not establish the corresponding infinite-dimensional continuous-time evolution.
+
+
+The nodal pair-creation normal form additionally proves exact cancellation of the two signed transverse Jacobians, with equal absolute Jacobian magnitudes. This is the local orientation-balance identity of the displayed pair; it is not by itself a proof of the global topological degree theorem for arbitrary fields.
