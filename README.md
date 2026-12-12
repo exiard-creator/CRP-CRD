@@ -489,3 +489,18 @@ For two finite-dimensional coercive implicit trajectories driven by the same tim
 ### Input-to-state stability under perturbed forcing
 
 The finite-dimensional coercive implicit scheme now compares two trajectories with different initial states and different time-dependent forcing sequences. With `ρ = 1/(1+τκ₀)`, it proves `‖uₙ−vₙ‖ ≤ ρⁿ‖u₀−v₀‖ + τ∑ₖ₌₀ⁿ⁻¹ρ^(n−k)‖fₖ₊₁−gₖ₊₁‖`. The estimate separates the decaying initial discrepancy from the resolvent-weighted history of input perturbations. It is a discrete finite-dimensional input-to-state stability result; it does not establish the continuous-time trace-class formula in Theorem 11.1. Lean build verification is pending.
+
+
+### Sharp uniform bound for diagonal implicit feedback
+
+The diagonal specialization of Theorem 11.1 now has a closed-form
+uniform bound. For mode stiffness κᵢ > 0 and time step τ > 0, the
+implicit-Euler forcing radius simplifies exactly:
+`|τ λ (1+τκᵢ)⁻¹| Cᵢ / (1−(1+τκᵢ)⁻¹) = |λ| Cᵢ/κᵢ`.
+Consequently, a readout bounded by Cᵢ gives
+`|aₙ,ᵢ| ≤ |a₀,ᵢ| + |λ| Cᵢ/κᵢ` at every discrete time. This removes
+the apparent time-step dependence from the earlier geometric-series
+bound and matches the scale of the continuous estimate (114) in the
+diagonal case. It remains a discrete diagonal specialization; it
+does not prove the general matrix-valued trace-class ODE theorem.
+Lean build verification is pending.
