@@ -315,6 +315,23 @@ theorem finiteVectorConnectionTrajectory_diagonal_damping_energy_step
         (a₀ i - λ * c i / (1 - r i))) ^ 2 := by ring
 
 
+
+/-- If the initial diagonal connection already equals the
+constant-readout equilibrium in every mode, the implicit feedback
+trajectory is stationary at every discrete time. -/
+theorem finiteDiagonalImplicitFeedbackTrajectory_constant_equilibrium
+    {m : ℕ} (τ λ : ℝ) (κ a₀ j₀ : Fin m → ℝ)
+    (hκ : ∀ i, 0 < κ i)
+    (hinitial : ∀ i, a₀ i = λ * j₀ i / κ i) :
+    ∀ n i,
+      finiteDiagonalImplicitFeedbackTrajectory τ λ κ a₀
+        (fun _ => j₀) n i = λ * j₀ i / κ i := by
+  intro n i
+  rw [finiteDiagonalImplicitFeedbackTrajectory_constant_readout
+    τ λ κ a₀ j₀ hκ i n]
+  rw [hinitial i]
+  ring
+
 end CRPCRD.Omnidirectional
 
 /-!
