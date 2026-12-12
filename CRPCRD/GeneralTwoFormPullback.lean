@@ -402,4 +402,33 @@ theorem pullbackDifferentialForm_const_fun
   exact pullbackDifferentialForm_const q c hq ω x
 
 
+/-- The degree-two pullback identity law, stated pointwise. -/
+theorem pullbackTwoForm_id
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (Ω : RealTwoForm E) (x : E) :
+    pullbackTwoForm (fun y : E => y) Ω x = Ω x := by
+  exact pullbackDifferentialForm_id Ω x
+
+/-- Pullback of a two-form along a constant map is zero. -/
+theorem pullbackTwoForm_const
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (c : F) (hq : ∀ y, q y = c)
+    (Ω : RealTwoForm F) (x : E) :
+    pullbackTwoForm q Ω x = 0 := by
+  exact pullbackDifferentialForm_const q c hq Ω x
+
+/-- Constant-map pullback for two-forms as an equality of fields. -/
+theorem pullbackTwoForm_const_fun
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (c : F) (hq : ∀ y, q y = c)
+    (Ω : RealTwoForm F) :
+    pullbackTwoForm q Ω = fun _ => 0 := by
+  funext x
+  exact pullbackTwoForm_const q c hq Ω x
+
+
 end CRPCRD.Omnidirectional

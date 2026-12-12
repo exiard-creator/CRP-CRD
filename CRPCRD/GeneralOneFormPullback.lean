@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # Pullback of real one-forms and exact gauge shifts
 
-A continuous-calculus formalization of the chain-rule part of
+A Fréchet-calculus formalization of the chain-rule part of
 Proposition 11.2, equations (117)--(118), in
 "Omnidirectional Complementary Relational Dynamics".
 
@@ -14,8 +14,8 @@ proves functoriality of pullback and compatibility with exact
 gauge shifts dχ. These are genuine Fréchet-derivative identities,
 not merely finite-graph cochain identities.
 
-The module does not define the exterior derivative of a general
-one-form, curvature, integration over loops or surfaces, principal
+The module does not impose base-point regularity on arbitrary one-form
+fields and does not define the exterior derivative of a general one-form, curvature, integration over loops or surfaces, principal
 bundles, or a Stokes theorem. In particular, it formalizes the
 chain-rule content of (118), not the full curvature and holonomy
 claims of (118)--(119).

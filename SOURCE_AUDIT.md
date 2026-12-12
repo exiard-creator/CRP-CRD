@@ -2459,3 +2459,13 @@ continuous alternating multilinear maps at each base point; this
 representation does not itself assume continuity of the field in its
 base-point argument. The new declarations have not been build-verified
 with the pinned Lean 4.19.0 / Mathlib toolchain.
+
+
+## Degree-two identity and constant-map specializations
+
+The degree-two curvature-facing API now provides pointwise identity
+invariance and constant-map vanishing, plus a field-level constant-map
+equality. These results are specializations of the arbitrary-degree
+pullback theorems; they do not define curvature as an exterior
+derivative or establish nonlinear curvature naturality. Build
+verification remains outstanding.

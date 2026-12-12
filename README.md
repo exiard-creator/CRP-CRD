@@ -990,3 +990,13 @@ from the zero Fréchet derivative. These are pointwise structural
 pullback laws; the module does not impose base-point continuity on
 the form field and does not prove exterior-derivative naturality.
 The additions have not been build-verified with Lean 4.19.0.
+
+
+### Degree-two identity and constant-map pullback laws
+
+The specialized degree-two interface now exposes pointwise identity
+invariance and vanishing under a constant map, as well as a
+field-level constant-map theorem. These are direct specializations
+of the arbitrary-degree results and introduce no additional
+regularity or curvature claims. The declarations have not been
+build-verified with Lean 4.19.0.
