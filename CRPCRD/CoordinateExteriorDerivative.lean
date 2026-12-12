@@ -25,6 +25,8 @@ and exterior differentiation on general bundles remain outside this file.
 
 namespace CRPCRD.Omnidirectional
 
+noncomputable section
+
 /-- A real one-form represented by a field of continuous linear maps. -/
 abbrev CoordinateRealOneForm (E : Type*)
     [NormedAddCommGroup E] [NormedSpace ℝ E] :=
@@ -44,7 +46,6 @@ theorem coordinateExteriorDerivative_swap
     coordinateExteriorDerivative A x u v =
       -coordinateExteriorDerivative A x v u := by
   simp [coordinateExteriorDerivative]
-  ring
 
 /-- The exterior derivative vanishes when its two tangent arguments
 coincide, as required of an alternating two-form. -/
@@ -231,5 +232,7 @@ theorem coordinateExteriorDerivative_const
     (A₀ : E →L[ℝ] ℝ) (x u v : E) :
     coordinateExteriorDerivative (fun _ : E => A₀) x u v = 0 := by
   simp [coordinateExteriorDerivative]
+
+end
 
 end CRPCRD.Omnidirectional

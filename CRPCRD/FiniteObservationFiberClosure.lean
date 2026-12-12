@@ -48,7 +48,7 @@ theorem observationFiber_iff_exactReducedEvolution
       _ = (R ⟨B s₂, ⟨s₂, rfl⟩⟩).val := by
         have hsub :
             (⟨B s₁, ⟨s₁, rfl⟩⟩ : Set.range B) =
-              ⟨B s₂, ⟨s₂, hobs.symm⟩⟩ := by
+              ⟨B s₂, ⟨s₂, rfl⟩⟩ := by
           apply Subtype.ext
           exact hobs
         rw [hsub]

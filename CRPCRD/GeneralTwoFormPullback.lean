@@ -121,7 +121,7 @@ theorem pullbackDifferentialForm_affine
     (hq : ∀ y, q y = L y + b)
     {k : ℕ} (ω : RealDifferentialForm F k) (x : E) :
     pullbackDifferentialForm q ω x =
-      ω.compContinuousLinearMap L := by
+      (ω (q x)).compContinuousLinearMap L := by
   have hqEq : q = fun y => L y + b := funext hq
   have hqderiv : fderiv ℝ q x = L := by
     rw [hqEq, fderiv_add L.differentiableAt
@@ -222,7 +222,7 @@ def pullbackTwoForm
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     (q : E → F) (Fcurv : RealTwoForm F) : RealTwoForm E :=
-  fun x => Fcurv.compContinuousLinearMap (fderiv ℝ q x)
+  fun x => (Fcurv (q x)).compContinuousLinearMap (fderiv ℝ q x)
 
 /-- Evaluation of the pulled-back two-form on two tangent vectors. -/
 theorem pullbackTwoForm_apply
@@ -361,7 +361,7 @@ theorem pullbackTwoForm_affine_fun
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     (q : E → F) (L : E →L[ℝ] F) (b : F)
     (hq : ∀ y, q y = L y + b) (Ω : RealTwoForm F) :
-    pullbackTwoForm q Ω = fun x => Ω.compContinuousLinearMap L := by
+    pullbackTwoForm q Ω = fun x => (Ω (q x)).compContinuousLinearMap L := by
   funext x
   exact pullbackTwoForm_affine q L b hq Ω x
 

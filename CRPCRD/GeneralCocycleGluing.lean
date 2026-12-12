@@ -144,6 +144,6 @@ theorem generalTransitionReferencePotential_change_reference
     (r s i : I) :
     generalTransitionReferencePotential g s i =
       generalTransitionReferencePotential g r i * g r s := by
-  simpa [generalTransitionReferencePotential] using (hcomp i r s).symm
+  simpa [generalTransitionReferencePotential] using hcomp i r s
 
 end CRPCRD.Omnidirectional

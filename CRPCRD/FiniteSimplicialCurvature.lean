@@ -1,3 +1,4 @@
+
 import Mathlib
 import CRPCRD.FinitePullbackConnection
 
@@ -5,10 +6,9 @@ import CRPCRD.FinitePullbackConnection
 # Finite simplicial curvature identities
 
 A real edge cochain defines oriented triangle curvature by summing
-its three edge values. This module proves pullback compatibility,
-quadrilateral triangulation independence, and closed-path gauge
-invariance. The triangle and tetrahedron identities are defined in
-FinitePullbackConnection and reused here.
+its three edge values. This module adds quadrilateral triangulation
+identities and pullback compatibility to the basic definitions in
+FinitePullbackConnection.
 -/
 
 namespace CRPCRD.Omnidirectional
@@ -63,16 +63,5 @@ theorem discreteQuadrilateral_diagonal_independence
       discreteTriangleCurvature A j k l := by
   rw [discreteQuadrilateralCirculation_split_ik A hA,
     discreteQuadrilateralCirculation_split_jl A hA]
-
-/-- A closed finite path has gauge-invariant additive holonomy.
-The vertices list is interpreted as successive targets, so the
-closedness hypothesis states that its final endpoint is the start. -/
-theorem discreteClosedPathHolonomy_gauge_invariant
-    {V : Type*} (A : DiscreteConnection V)
-    (χ : DiscreteGaugeParameter V) (start : V) (vertices : List V)
-    (hclosed : discretePathEndpoint start vertices = start) :
-    discretePathIntegral (discreteGaugeTransform A χ) start vertices =
-      discretePathIntegral A start vertices := by
-  exact discretePathIntegral_closed_gauge_invariant A χ start vertices hclosed
 
 end CRPCRD.Omnidirectional
