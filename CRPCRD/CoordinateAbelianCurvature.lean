@@ -117,6 +117,20 @@ theorem coordinateAbelianCurvature_exact_zero
   exact coordinateExteriorDerivative_exact_zero χ x u v hχ
 
 /-- The local abelian curvature obeys pullback naturality along
+affine maps between real normed spaces. -/
+theorem coordinateAbelianCurvature_pullback_affine
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (L : E →L[ℝ] F) (b : F)
+    (hq : ∀ y, q y = L y + b)
+    (A : CoordinateAbelianConnection F) (x u v : E)
+    (hA : DifferentiableAt ℝ A (q x)) :
+    coordinateAbelianCurvature (pullbackOneForm q A) x u v =
+      coordinateAbelianCurvature A (q x) (L u) (L v) := by
+  exact coordinateExteriorDerivative_pullback_affine q L b hq A x u v hA
+
+/-- The local abelian curvature obeys pullback naturality along
 continuous linear maps. This is the curvature form of the chain-rule
 identity for the coordinate exterior derivative. -/
 theorem coordinateAbelianCurvature_pullback_linear

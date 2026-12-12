@@ -129,6 +129,54 @@ theorem coordinateExteriorDerivative_pullback_linear
   rw [hderiv u v, hderiv v u]
   rfl
 
+/-- Naturality of the coordinate exterior derivative under an
+affine pullback. The map has the form q(y) = L(y) + b, so its
+Fréchet derivative is the fixed continuous linear map L. -/
+theorem coordinateExteriorDerivative_pullback_affine
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (L : E →L[ℝ] F) (b : F)
+    (hq : ∀ y, q y = L y + b)
+    (A : CoordinateRealOneForm F) (x u v : E)
+    (hA : DifferentiableAt ℝ A (q x)) :
+    coordinateExteriorDerivative (pullbackOneForm q A) x u v =
+      coordinateExteriorDerivative A (q x) (L u) (L v) := by
+  let C : (F →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) :=
+    ContinuousLinearMap.compL ℝ E F ℝ L
+  have hqEq : q = fun y => L y + b := funext hq
+  have hqdiff : DifferentiableAt ℝ q x := by
+    rw [hqEq]
+    fun_prop
+  have hqderiv (y : E) : fderiv ℝ q y = L := by
+    rw [hqEq, fderiv_add L.differentiableAt (differentiableAt_const b)]
+    simp
+  have hpb : pullbackOneForm q A = fun y => C (A (q y)) := by
+    funext y
+    simp [pullbackOneForm, C, hqderiv y,
+      ContinuousLinearMap.compL_apply]
+  have hC : DifferentiableAt ℝ C (A (q x)) := C.differentiableAt
+  have hCA : DifferentiableAt ℝ (fun z : F => C (A z)) (q x) :=
+    hC.comp hA
+  have hderiv (w z : E) :
+      (fderiv ℝ (fun y : E => C (A (q y))) x w) z =
+        fderiv ℝ A (q x) (L w) (L z) := by
+    calc
+      (fderiv ℝ (fun y : E => C (A (q y))) x w) z =
+          (((fderiv ℝ (fun y : F => C (A y)) (q x)).comp L) w) z := by
+            rw [fderiv_comp x hCA hqdiff, hqderiv x]
+      _ = fderiv ℝ A (q x) (L w) (L z) := by
+            rw [fderiv_comp (q x) hC hA]
+            simp [C, ContinuousLinearMap.compL_apply,
+              ContinuousLinearMap.comp_apply]
+  rw [hpb]
+  change
+    (fderiv ℝ (fun y : E => C (A (q y))) x u) v -
+      (fderiv ℝ (fun y : E => C (A (q y))) x v) u =
+        coordinateExteriorDerivative A (q x) (L u) (L v)
+  rw [hderiv u v, hderiv v u]
+  rfl
+
 /-- The exterior derivative of an exact one-form vanishes for a C²
 potential. This is the local identity d(dχ) = 0, obtained from
 symmetry of the second Fréchet derivative. -/

@@ -2368,7 +2368,7 @@ in the local abelian-curvature interface. This is the linear-map
 special case of Proposition 11.2's curvature pullback identity; it
 does not yet cover arbitrary nonlinear smooth maps, the second-
 derivative cancellation needed there, or the holonomy equality (119).
-The Lean 4.19.0 build has not been run in this environment.
+The result has now been extended from linear maps to all affine maps q(y) = L(y) + b; the translation term does not contribute to the derivative. The linear-map theorem remains as the special case b = 0. The Lean 4.19.0 build has not been run in this environment.
 
 
 ### Complementary-region conservation for the finite Hermitian current
