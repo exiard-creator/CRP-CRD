@@ -14,6 +14,7 @@ import CRPCRD.FiniteContinuity
 import CRPCRD.FiniteHermitianCurrent
 import CRPCRD.FiniteTransverseShear
 import CRPCRD.FiniteStereoDisparity
+import CRPCRD.FiniteTwoPathInterference
 import CRPCRD.FiniteShearCreationExample
 import CRPCRD.FiniteWinding
 import CRPCRD.FiniteVectorCalculus
