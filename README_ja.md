@@ -336,3 +336,6 @@ CRPCRD.FiniteDimensionalIsometryExtension では、Mathlib の LinearIsometry.ex
 ### 有限ベクトル kernel–connection の結合ダイナミクス
 
 `CRPCRD/FiniteVectorKernelConnectionDynamics.lean` を追加し、有限ベクトル feedback と正値密度状態の発展を結合した。現在の接続ベクトルがユニタリ密度状態更新の位相を決め、接続各モードは現在の密度状態からの readout によって減衰更新される。各ステップで半正定値性と trace 1 が保たれること、また減衰係数が `[0,1)` にあり状態 readout が有界なら各接続モードに時間一様上界があることを証明した。これは閉じた有限離散時間の結合モデルであり、定理11.1の連続 trace-class ODE や一般の非対角結合行列を証明するものではない。Leanビルド検証は未実施。
+
+
+ベクトル feedback モジュールに、readout が一定の場合の厳密解も追加した。累積 memory factor を `r ≠ 1` のもとで `(1-rⁿ)/(1-r)` と表し、固定点 `λc/(1-r)` からの偏差が初期偏差の正確に `rⁿ` 倍となることを証明した。同じ式を有限個の対角接続モードへ座標ごとに拡張した。これにより有界性と実際の緩和を区別できる。収束には追加で `|r| < 1` が必要であり、ここまでの安定性評価は `0 ≤ r < 1` を仮定する。
