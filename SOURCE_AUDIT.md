@@ -1603,3 +1603,13 @@ The constant-readout result also proves that the modewise equilibrium
 `a₀,ᵢ = λjᵢ/κᵢ` is stationary under every discrete update when the
 readout is held fixed. This is an exact invariance statement for the
 diagonal recurrence.
+
+
+### Weighted Gram feature representation and isometric invariance
+
+The finite complex Gram module now proves that nonnegative weighted
+sampling has an explicit Gram factorization using square-root-scaled
+feature vectors. It also records invariance of the feature inner
+products under a common complex-linear isometry. The results remain
+finite-sample and do not cover continuous kernels or weak convergence
+of measures. Lean build verification is pending.
