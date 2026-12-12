@@ -171,6 +171,43 @@ theorem pullbackDifferentialForm_affine_fun
   exact pullbackDifferentialForm_affine q L b hq ω x
 
 
+/-- Additivity of arbitrary-degree pullback as an equality of
+complete differential-form fields. -/
+theorem pullbackDifferentialForm_add_fun
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) {k : ℕ} (ω η : RealDifferentialForm F k) :
+    pullbackDifferentialForm q (ω + η) =
+      fun x => pullbackDifferentialForm q ω x +
+        pullbackDifferentialForm q η x := by
+  funext x
+  exact pullbackDifferentialForm_add q ω η x
+
+/-- Scalar homogeneity of arbitrary-degree pullback as an equality
+of complete differential-form fields. -/
+theorem pullbackDifferentialForm_smul_fun
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) {k : ℕ} (r : ℝ) (ω : RealDifferentialForm F k) :
+    pullbackDifferentialForm q (r • ω) =
+      fun x => r • pullbackDifferentialForm q ω x := by
+  funext x
+  exact pullbackDifferentialForm_smul q r ω x
+
+/-- The zero arbitrary-degree form pulls back to the zero field. -/
+theorem pullbackDifferentialForm_zero_fun
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) {k : ℕ} :
+    pullbackDifferentialForm q (0 : RealDifferentialForm F k) =
+      fun _ => 0 := by
+  funext x
+  exact pullbackDifferentialForm_zero q x
+
+
 /-- A continuous real two-form on a real normed vector space. -/
 abbrev RealTwoForm (E : Type*)
     [NormedAddCommGroup E] [NormedSpace ℝ E] :=

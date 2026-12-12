@@ -959,3 +959,14 @@ than only pointwise statements. The affine map's translation affects
 the base point, while its fixed linear part acts on tangent arguments.
 These are structural identities for pullback; they do not extend the
 exterior-derivative naturality theorem beyond the affine case.
+
+
+### Field-level linearity of continuous pullback
+
+The one-form and arbitrary finite-degree pullback interfaces now expose
+additivity, real scalar homogeneity, and zero preservation as equalities
+of complete fields. Alongside the previously added field-level identity,
+composition, exact-gauge, and affine formulas, this gives a consistent
+field-level algebraic interface for subsequent differential-form work.
+These identities concern pullback itself and do not claim the missing
+nonlinear exterior-derivative or holonomy theorems.

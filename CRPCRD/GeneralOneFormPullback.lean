@@ -233,4 +233,39 @@ theorem pullbackOneForm_affine_fun
   funext x
   exact pullbackOneForm_affine q L b hq A x
 
+
+/-- Additivity of pullback as an equality of complete one-form fields. -/
+theorem pullbackOneForm_add_fun
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (A B : RealOneForm F) :
+    pullbackOneForm q (fun y => A y + B y) =
+      fun x => pullbackOneForm q A x + pullbackOneForm q B x := by
+  funext x
+  exact pullbackOneForm_add q A B x
+
+/-- Scalar homogeneity of pullback as an equality of complete
+one-form fields. -/
+theorem pullbackOneForm_smul_fun
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (r : ℝ) (A : RealOneForm F) :
+    pullbackOneForm q (fun y => r • A y) =
+      fun x => r • pullbackOneForm q A x := by
+  funext x
+  exact pullbackOneForm_smul q r A x
+
+/-- The zero one-form pulls back to the zero field. -/
+theorem pullbackOneForm_zero_fun
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) :
+    pullbackOneForm q (fun _ : F => (0 : F →L[ℝ] ℝ)) =
+      fun _ => 0 := by
+  funext x
+  exact pullbackOneForm_zero q x
+
 end CRPCRD.Omnidirectional

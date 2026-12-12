@@ -2422,3 +2422,13 @@ forms have been lifted to field-level equalities by function
 extensionality. This records the base-point and tangent-map roles
 separately and provides a reusable interface for subsequent calculus.
 The general nonlinear exterior-derivative naturality gap remains.
+
+
+### Field-level linearity and zero laws
+
+For one-forms and arbitrary finite-degree continuous forms, pullback
+additivity, scalar homogeneity, and zero preservation are now packaged
+as equalities of complete fields, in addition to the pointwise laws.
+This is an interface consolidation; no new regularity assumptions or
+continuum curvature/integration result is inferred from it. Build
+verification remains outstanding.
