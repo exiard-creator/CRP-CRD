@@ -760,3 +760,15 @@ sums the local balance law over all vertices; antisymmetry cancels the
 internal edge-current contributions. This is a finite-graph result,
 not a continuum norm-conservation theorem for a differential
 evolution equation. Lean build verification remains pending.
+
+
+### Finite-region boundary-flux conservation
+
+`CRPCRD/FiniteContinuity.lean` now defines the outward current
+across the cut of an arbitrary finite vertex region. For an
+antisymmetric edge current, all contributions from edges internal to
+the region cancel, so the sum of density derivatives inside the
+region equals the negative outward boundary flux. This is a finite
+control-volume conservation identity; it does not claim a continuum
+divergence theorem or resolve boundary conditions for the smooth
+field theory.

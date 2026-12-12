@@ -68,4 +68,83 @@ theorem finiteDensityDerivative_total_zero
     ∑ i, finiteDensityDerivative J i = 0 := by
   simp [finiteDensityDerivative, finiteDivergence_total_zero J hanti]
 
+
+
+/-- Net current leaving a finite region of vertices. -/
+def finiteCutFlux {n : ℕ}
+    (J : Fin n → Fin n → ℝ) (S : Finset (Fin n)) : ℝ :=
+  ∑ i ∈ S, ∑ j ∈ Sᶜ, J i j
+
+/-- Antisymmetry cancels every current contribution internal to a
+finite region, including all pairs of vertices in that region. -/
+theorem finiteInternalCurrent_zero
+    {n : ℕ} (J : Fin n → Fin n → ℝ)
+    (hanti : ∀ i j, J j i = -J i j)
+    (S : Finset (Fin n)) :
+    ∑ i ∈ S, ∑ j ∈ S, J i j = 0 := by
+  classical
+  let I : ℝ := ∑ i ∈ S, ∑ j ∈ S, J i j
+  have hswap :
+      (∑ i ∈ S, ∑ j ∈ S, J i j) =
+        ∑ i ∈ S, ∑ j ∈ S, J j i := by
+    dsimp [I]
+    rw [Finset.sum_comm]
+  have hneg :
+      (∑ i ∈ S, ∑ j ∈ S, J j i) = -I := by
+    calc
+      (∑ i ∈ S, ∑ j ∈ S, J j i) =
+          ∑ i ∈ S, ∑ j ∈ S, -J i j := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            apply Finset.sum_congr rfl
+            intro j hj
+            exact hanti i j
+      _ = -I := by
+        simp [I, Finset.sum_neg_distrib]
+  have hI : I = -I := by
+    dsimp [I]
+    exact hswap.trans hneg
+  linarith
+
+/-- The sum of divergences inside a finite region equals the current
+crossing its boundary. Contributions from internal edges cancel. -/
+theorem finiteDivergence_sum_eq_cutFlux
+    {n : ℕ} (J : Fin n → Fin n → ℝ)
+    (hanti : ∀ i j, J j i = -J i j)
+    (S : Finset (Fin n)) :
+    ∑ i ∈ S, finiteDivergence J i = finiteCutFlux J S := by
+  classical
+  have hsplit (i : Fin n) :
+      (∑ j, J i j) =
+        (∑ j ∈ S, J i j) + (∑ j ∈ Sᶜ, J i j) := by
+    calc
+      (∑ j, J i j) = ∑ j ∈ S ∪ Sᶜ, J i j := by
+        rw [Finset.union_compl_self]
+      _ = (∑ j ∈ S, J i j) + (∑ j ∈ Sᶜ, J i j) := by
+        rw [Finset.sum_union Finset.disjoint_compl_right]
+  unfold finiteDivergence finiteCutFlux
+  calc
+    (∑ i ∈ S, ∑ j, J i j) =
+        ∑ i ∈ S,
+          ((∑ j ∈ S, J i j) + (∑ j ∈ Sᶜ, J i j)) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            exact hsplit i
+    _ = (∑ i ∈ S, ∑ j ∈ S, J i j) +
+        (∑ i ∈ S, ∑ j ∈ Sᶜ, J i j) := by
+          rw [Finset.sum_add_distrib]
+    _ = 0 + (∑ i ∈ S, ∑ j ∈ Sᶜ, J i j) := by
+          rw [finiteInternalCurrent_zero J hanti S]
+
+/-- The density rate in a finite region is the negative of its
+outward boundary flux: a finite control-volume continuity law. -/
+theorem finiteDensityDerivative_sum_eq_neg_cutFlux
+    {n : ℕ} (J : Fin n → Fin n → ℝ)
+    (hanti : ∀ i j, J j i = -J i j)
+    (S : Finset (Fin n)) :
+    ∑ i ∈ S, finiteDensityDerivative J i =
+      -finiteCutFlux J S := by
+  simp [finiteDensityDerivative, finiteDivergence_sum_eq_cutFlux
+    J hanti S, Finset.sum_neg_distrib]
+
 end CRPCRD
