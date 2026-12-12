@@ -11,8 +11,8 @@ Three-Dimensional Closure".
 For independent real and imaginary gradients g and h, the nodal
 direction is T = g × h. The formula constructs a velocity orthogonal to T that satisfies
 the two differentiated nodal constraints. Tangential velocity
-remains a free parametrization; uniqueness of the normal solution
-is not asserted by this module.
+remains a free parametrization; the module proves uniqueness after
+requiring zero tangential component.
 This is a finite Euclidean identity, not a smooth nodal-set
 existence or transport theorem.
 -/
