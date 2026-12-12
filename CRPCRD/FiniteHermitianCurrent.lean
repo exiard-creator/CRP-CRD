@@ -114,6 +114,36 @@ theorem finiteHermitianEdgeCurrent_antisymmetric
     simp [hH i j, mul_assoc, mul_comm, mul_left_comm]
   simp [finiteHermitianEdgeCurrent, hterm, Complex.conj_im]
 
+/-- A Hermitian coupling has real diagonal entries. -/
+theorem finiteHermitianCoupling_diagonal_im_zero
+    {n : ℕ} (H : Fin n → Fin n → ℂ)
+    (hH : ∀ i j, H j i = Complex.conj (H i j))
+    (i : Fin n) :
+    (H i i).im = 0 := by
+  have him := congrArg Complex.im (hH i i)
+  have hneg : (H i i).im = -(H i i).im := by
+    simpa using him
+  linarith
+
+/-- Hermitian edge currents vanish on self-edges. -/
+theorem finiteHermitianEdgeCurrent_self
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (hH : ∀ i j, H j i = Complex.conj (H i j))
+    (i : Fin n) :
+    finiteHermitianEdgeCurrent H ψ i i = 0 := by
+  have h := finiteHermitianEdgeCurrent_antisymmetric H ψ hH i i
+  linarith
+
+/-- The two orientations of every Hermitian edge cancel exactly. -/
+theorem finiteHermitianEdgeCurrent_pair_cancel
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (hH : ∀ i j, H j i = Complex.conj (H i j))
+    (i j : Fin n) :
+    finiteHermitianEdgeCurrent H ψ i j +
+      finiteHermitianEdgeCurrent H ψ j i = 0 := by
+  rw [finiteHermitianEdgeCurrent_antisymmetric H ψ hH j i]
+  ring
+
 /-- The total divergence of the Hermitian-coupling current vanishes. -/
 theorem finiteHermitianCurrent_total_divergence_zero
     {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)

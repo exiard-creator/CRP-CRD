@@ -471,8 +471,10 @@ from the first paper:
 - Proposition 22.18: FiniteHermitianCurrent.lean derives the
   exact discrete local continuity equation from the finite
   Schrödinger vector field. Under Hermitian pair coupling, the
-  associated edge current is antisymmetric and its total divergence
-  vanishes. FiniteContinuity.lean supplies the abstract discrete
+  associated edge current is antisymmetric, vanishes on self-edges,
+  cancels pairwise across opposite orientations, and has zero total
+  divergence. Hermiticity also forces each diagonal coupling entry
+  to be real. FiniteContinuity.lean supplies the abstract discrete
   conservation identity. The continuum covariant Schrödinger
   equation, differential current, and local PDE derivation remain
   unformalized.
