@@ -887,8 +887,25 @@ theorem symmetricImplicitConnection_forced_same_input_stability
           (v n + τ • f (n + 1))‖ = ‖u n - v n‖ := by
       congr 1
       abel
+    have hcontract' :
+        ‖(symmetricImplicitConnectionResolventEquiv K hpos τ hτ).symm
+            (u n + τ • f (n + 1)) -
+          (symmetricImplicitConnectionResolventEquiv K hpos τ hτ).symm
+            (v n + τ • f (n + 1))‖ ≤
+          ‖(u n + τ • f (n + 1)) -
+            (v n + τ • f (n + 1))‖ / (1 + τ * κ₀) := by
+      simpa [hpos] using hcontract
     rw [hstepU n, hstepV n]
-    simpa [ρ, hpos, hinput] using hcontract
+    rw [hinput] at hcontract'
+    calc
+      ‖(symmetricImplicitConnectionResolventEquiv K hpos τ hτ).symm
+          (u n + τ • f (n + 1)) -
+        (symmetricImplicitConnectionResolventEquiv K hpos τ hτ).symm
+          (v n + τ • f (n + 1))‖ ≤
+          ‖u n - v n‖ / (1 + τ * κ₀) := hcontract'
+      _ = ρ * ‖u n - v n‖ := by
+        dsimp [ρ]
+        ring
   intro n
   induction n with
   | zero =>
