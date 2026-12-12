@@ -49,8 +49,9 @@ theorem symmetricImplicitConnection_energy_le
     @inner ℝ E _ (K y) y ≤
       @inner ℝ E _ (K (y + τ • K y)) (y + τ • K y) := by
   rw [symmetricImplicitConnection_energy_identity K hK τ y]
-  have hnorm : 0 ≤ @inner ℝ E _ (K y) (K y) :=
-    inner_self_nonneg
+  have hnorm : 0 ≤ @inner ℝ E _ (K y) (K y) := by
+    rw [real_inner_self_eq_norm_sq]
+    positivity
   have hlast : 0 ≤ @inner ℝ E _ (K (K y)) (K y) :=
     hpos (K y)
   have hmiddle : 0 ≤ (2 * τ) * @inner ℝ E _ (K y) (K y) :=
@@ -89,7 +90,9 @@ theorem symmetricImplicitConnection_inner_norm_le
   have hmiddle : 0 ≤ (2 * τ) * @inner ℝ E _ (K y) y :=
     mul_nonneg (mul_nonneg (by norm_num) hτ) (hpos y)
   have htail : 0 ≤ τ ^ 2 * @inner ℝ E _ (K y) (K y) :=
-    mul_nonneg (sq_nonneg τ) inner_self_nonneg
+    mul_nonneg (sq_nonneg τ) (by
+      rw [real_inner_self_eq_norm_sq]
+      positivity)
   linarith
 
 
@@ -125,13 +128,17 @@ theorem symmetricImplicitConnection_resolvent_unique
   have hrel : (0 : E) = (y₁ - y₂) + τ • K (y₁ - y₂) := by
     calc
       0 = (y₁ + τ • K y₁) - (y₂ + τ • K y₂) := by rw [hx]; simp
-      _ = (y₁ - y₂) + τ • K (y₁ - y₂) := by simp [map_sub, sub_add, add_sub]
+      _ = (y₁ - y₂) + τ • K (y₁ - y₂) := by
+        rw [map_sub, smul_sub]
+        abel
   have hmono :=
     symmetricImplicitConnection_resolvent_monotone
       K hpos τ hτ (0 : E) (y₁ - y₂) hrel
   have hzero : @inner ℝ E _ (y₁ - y₂) (y₁ - y₂) = 0 := by
     have hnonneg : 0 ≤ @inner ℝ E _ (y₁ - y₂) (y₁ - y₂) :=
-      inner_self_nonneg
+      by
+        rw [real_inner_self_eq_norm_sq]
+        positivity
     have hupper : @inner ℝ E _ (y₁ - y₂) (y₁ - y₂) ≤ 0 := by
       simpa using hmono
     linarith
@@ -189,7 +196,8 @@ theorem symmetricImplicitConnection_resolvent_solutions_lipschitz
     x₁ - x₂ = (y₁ + τ • K y₁) - (y₂ + τ • K y₂) := by
       rw [h₁, h₂]
     _ = (y₁ - y₂) + τ • K (y₁ - y₂) := by
-      simp [map_sub, sub_add, add_sub]
+      rw [map_sub, smul_sub]
+      abel
 
 
 /-- Coercivity of the stiffness operator yields the resolvent decay
@@ -248,7 +256,7 @@ theorem symmetricImplicitConnection_resolvent_iterated_bound
   | succ n ih =>
       have hlocal :=
         symmetricImplicitConnection_resolvent_coercive_bound
-          K hK κ₀ τ hκ hτ hcoercive (u n) (u (n + 1)) (hstep n)
+          K κ₀ τ hκ hτ hcoercive (u n) (u (n + 1)) (hstep n)
       calc
         (1 + τ * κ₀) ^ (n + 1) * ‖u (n + 1)‖ =
             (1 + τ * κ₀) ^ n *
