@@ -2064,3 +2064,24 @@ not establish independence under arbitrary smooth surface
 triangulations or the continuum Stokes theorem. The closed-path result
 uses the endpoint telescoping identity for an exact discrete gauge
 change; it is not a theorem about general continuous connections.
+
+
+## Non-Abelian quadrilateral holonomy subdivision
+
+`CRPCRD/GeneralGroupQuadrilateralHolonomy.lean` adds a finite
+non-Abelian four-edge loop and proves:
+- its endpoint is the base vertex;
+- its ordered transport factors into the two based triangular
+  holonomies formed by the diagonal i--k;
+- gauge transformation conjugates the holonomy at the base vertex;
+- vertex-map pullback preserves the quadrilateral holonomy and the
+  ordered diagonal factorization.
+
+The diagonal factorization explicitly assumes that reversing an edge
+inverts its group transport. The order of the two triangle factors is
+essential and follows the path-transport convention; no commutativity
+is assumed. This is a finite graph identity and does not establish
+smooth surface holonomy, a non-Abelian Stokes theorem, or the
+continuum curvature formula in Proposition 11.2. The new source module
+and root import are committed, but the pinned Lean 4.19.0 / Mathlib
+build has not been run in this environment.

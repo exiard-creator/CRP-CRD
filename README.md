@@ -859,3 +859,8 @@ The internal backtrack reduction is also recorded at the level of path endpoints
 ### Quadrilateral triangulation and closed-path holonomy
 
 - `CRPCRD/FiniteSimplicialCurvature.lean` now proves that the boundary circulation of a quadrilateral is recovered from either of its two diagonal triangulations, and hence that the summed triangle curvature is independent of the chosen diagonal. It also exposes gauge invariance of additive holonomy on an arbitrary finite closed path. These are finite cochain identities, not a continuum Stokes theorem.
+
+
+### Non-Abelian quadrilateral holonomy subdivision
+
+- `CRPCRD/GeneralGroupQuadrilateralHolonomy.lean` — Defines based holonomy around an oriented four-edge loop and proves that it factors, in the correct non-commutative order, into the two based triangular holonomies formed by a chosen diagonal. It also proves base-vertex gauge conjugation, compatibility with pullback along a vertex map, and compatibility of the diagonal factorization with pullback. The reverse-edge inverse law is an explicit hypothesis. This is a finite graph identity; it is not a continuum non-Abelian Stokes theorem or a smooth surface-holonomy construction. Lean build verification remains pending.

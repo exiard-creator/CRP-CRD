@@ -105,3 +105,4 @@ import CRPCRD.FiniteNodalDegreeBalance
 import CRPCRD.GeneralHodgeDegree
 import CRPCRD.GeneralPathTransportedKernel
 import CRPCRD.FiniteSimplicialCurvature
+import CRPCRD.GeneralGroupQuadrilateralHolonomy
