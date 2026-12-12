@@ -75,4 +75,27 @@ theorem generalTransitionCocycle_and_section_reconstruction
   ⟨generalTransitionCocycle_reference_factorization g hcomp r i j,
     generalLocalRepresentatives_reference_reconstruction g s hsection r i⟩
 
+
+
+/-- The reverse-oriented transition product is also the identity. -/
+theorem generalTransitionCocycle_reverse_left
+    (g : I → I → G)
+    (hcomp : ∀ i j k, g i j * g j k = g i k)
+    (i j : I) :
+    g j i * g i j = 1 := by
+  calc
+    g j i * g i j = g j j := hcomp j i j
+    _ = 1 := generalTransitionCocycle_diagonal g hcomp j
+
+/-- Two compatible local representative families agreeing at one
+reference index agree at every index. -/
+theorem generalLocalRepresentatives_unique_of_reference
+    (g : I → I → G) (s t : I → G)
+    (hs : ∀ i j, s i = g i j * s j)
+    (ht : ∀ i j, t i = g i j * t j)
+    (r : I) (href : s r = t r) :
+    ∀ i, s i = t i := by
+  intro i
+  rw [hs i r, ht i r, href]
+
 end CRPCRD.Omnidirectional

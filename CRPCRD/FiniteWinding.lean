@@ -175,4 +175,31 @@ theorem finitePhaseWinding_neg
   push_cast
   ring
 
+
+
+/-- A sampled phase path cannot carry two distinct integer winding
+labels: the finite winding label is unique. -/
+theorem finitePhaseWinding_unique
+    (θ : ℕ → ℝ) (n : ℕ) (m k : ℤ)
+    (hm : HasFinitePhaseWinding θ n m)
+    (hk : HasFinitePhaseWinding θ n k) :
+    m = k := by
+  have hreal : (m : ℝ) = (k : ℝ) := by
+    unfold HasFinitePhaseWinding at hm hk
+    rw [hm] at hk
+    have hpi : (2 * Real.pi) ≠ 0 := by
+      positivity
+    exact (mul_left_cancel₀ hpi hk)
+  exact_mod_cast hreal
+
+/-- Adding a constant phase offset changes no finite phase
+increment and therefore preserves every existing winding label. -/
+theorem finitePhaseWinding_preserved_of_constant_shift
+    (θ : ℕ → ℝ) (c : ℝ) (n : ℕ) (m : ℤ)
+    (hwinding : HasFinitePhaseWinding θ n m) :
+    HasFinitePhaseWinding (fun i => θ i + c) n m := by
+  unfold HasFinitePhaseWinding at *
+  rw [finitePhaseIncrementSum_eq_endpoint_difference] at hwinding ⊢
+  linarith
+
 end CRPCRD

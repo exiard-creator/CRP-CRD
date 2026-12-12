@@ -807,3 +807,8 @@ The sampled phase-increment sum is additive under pointwise addition of lifted p
 ### Complementary-region flux balance
 
 `FiniteContinuity.lean` now proves that, for an antisymmetric finite edge current, the outward flux of a region is the negative of the outward flux of its complement. The density-rate sums over the two complementary regions therefore cancel exactly. This makes the partition form of finite global conservation explicit; it remains a finite-graph statement rather than a continuum boundary theorem. Lean build verification remains pending.
+
+
+### Orientation and uniqueness identities
+
+The discrete connection module now records orientation reversal and cyclic invariance of triangle curvature, together with vanishing curvature for a degenerate triangle under edge antisymmetry. The finite winding module proves uniqueness of the integer label and invariance under a constant phase offset. The arbitrary-index cocycle module additionally proves the reverse transition product identity and uniqueness of compatible local representatives once their value at a reference index is fixed. These are algebraic/discrete consequences and do not assert the corresponding smooth bundle or continuous-degree theorems. Lean build verification remains pending.

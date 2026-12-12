@@ -465,4 +465,34 @@ theorem discreteTriangleCurvature_smul
   simp [discreteTriangleCurvature]
   ring
 
+
+
+/-- Reversing the orientation of a discrete triangle negates its
+curvature when the edge connection is antisymmetric. -/
+theorem discreteTriangleCurvature_reverse
+    {V : Type*} (A : DiscreteConnection V)
+    (hA : ∀ x y, A y x = -A x y) (i j k : V) :
+    discreteTriangleCurvature A i k j =
+      -discreteTriangleCurvature A i j k := by
+  simp [discreteTriangleCurvature, hA]
+  ring
+
+/-- Cyclically rotating the vertices preserves the oriented
+discrete triangle curvature. -/
+theorem discreteTriangleCurvature_cyclic
+    {V : Type*} (A : DiscreteConnection V)
+    (i j k : V) :
+    discreteTriangleCurvature A j k i =
+      discreteTriangleCurvature A i j k := by
+  simp [discreteTriangleCurvature]
+  ring
+
+/-- A degenerate discrete triangle with a repeated adjacent vertex
+has zero curvature for an antisymmetric edge connection. -/
+theorem discreteTriangleCurvature_degenerate
+    {V : Type*} (A : DiscreteConnection V)
+    (hA : ∀ x y, A y x = -A x y) (i j : V) :
+    discreteTriangleCurvature A i j j = 0 := by
+  simp [discreteTriangleCurvature, hA]
+
 end CRPCRD.Omnidirectional
