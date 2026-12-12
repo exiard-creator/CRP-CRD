@@ -117,6 +117,32 @@ theorem quadraticNode_branches_opposite_orientation
     quadraticNodeJacobian_negative_branch t ht⟩
 
 
+/-- Complete classification of every transverse zero of the
+quadratic normal-form family. Before the critical parameter no zero
+exists; at the critical parameter the zero is singular; afterwards
+the only two zeros are the opposite square-root branches. -/
+theorem quadraticNode_complete_classification
+    (t x y : ℝ) (hnode : IsQuadraticNode t x y) :
+    (t = 0 ∧ x = 0 ∧ y = 0) ∨
+      (0 < t ∧
+        (x = Real.sqrt t ∨ x = -Real.sqrt t) ∧ y = 0) := by
+  rcases hnode with ⟨hx, hy⟩
+  have hxroot : x ^ 2 = t := by
+    dsimp [quadraticNodeRealPart] at hx
+    linarith
+  have hyzero : y = 0 := by
+    simpa [quadraticNodeImagPart] using hy
+  rcases lt_trichotomy t 0 with hneg | heq | hpos
+  · have : x ^ 2 < 0 := by linarith
+    nlinarith [sq_nonneg x]
+  · left
+    subst t
+    have hxzero : x = 0 := (sq_eq_zero_iff).mp (by simpa using hxroot)
+    exact ⟨rfl, hxzero, hyzero⟩
+  · right
+    exact ⟨hpos, quadraticNode_x_eq_pm_sqrt hpos hxroot, hyzero⟩
+
+
 /-- A point in the three-dimensional normal-form zero set; the
 longitudinal coordinate z is unrestricted. -/
 def IsQuadraticNodalLinePoint (t x y z : ℝ) : Prop :=
