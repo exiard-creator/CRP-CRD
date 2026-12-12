@@ -1721,10 +1721,11 @@ Added `finiteDoubleOddContrast_abs_le_corner_mean`: the absolute residual four-c
 
 ### Additional finite results added in the current continuation
 
+- `FinitePureStateRay.lean`: equality of finite pure Hermitian relation kernels iff the generating vectors differ by a common unit-modulus phase (given a nonzero pivot), plus equality of component support and total squared population.
 - `FiniteComplexPureKernel.lean`: common unit-modulus phase invariance, arbitrary common-scalar squared-magnitude scaling, exact complex rank-one nullspace and range, eigenvalue and composition laws, normalized projector behavior, and weighted pure-kernel trace bounds.
 - `FiniteComplexPositiveKernel.lean`: the weighted sample is packaged as a new finite Hermitian positive-kernel structure. The trace of the actual square-root-weighted sampled matrix is identified with the weighted diagonal trace; it is nonnegative and does not exceed the original trace when all weights are at most one.
-- `FiniteStereoDisparity.lean`: pinhole stereo disparity, viewpoint-exchange sign reversal, magnitude invariance, double-exchange return, positivity, and inverse depth.
-- `FiniteTwoPathInterference.lean`: nonzero two-path dark-fringe state, zero coherent readout, exact phase-shifted amplitude, its intensity factorization as `A² normSq(1−u)`, and recovery of a nonzero readout under every nontrivial unit phase while the zero state remains zero.
+- `FiniteStereoDisparity.lean`: pinhole stereo disparity, viewpoint-exchange sign reversal, magnitude invariance, double-exchange return, positivity, inverse depth, horizontal-position independence, common baseline/depth scale invariance, and the finite-depth zero-disparity degeneracy criterion.
+- `FiniteTwoPathInterference.lean`: nonzero two-path dark-fringe state, zero coherent readout, exact phase-shifted amplitude, general two-path intensity expansion, unit-phase contrast `2A²(1−Re(u))`, strict recovery positivity, controlled-phase composition, and common-phase intensity invariance.
 - `FiniteDimensionalBranchWeightOneDimCounterexample.lean`: a one-dimensional counterexample showing that nonnegativity, normalization, unitary invariance, and orthogonal additivity do not imply squared norm when the complex dimension is one.
 
 These latest additions have been committed and fetched back from the repository. They have not yet been checked by a local Lean build; the current environment does not provide `lean` or `lake`. No GitHub Actions workflow was invoked.
