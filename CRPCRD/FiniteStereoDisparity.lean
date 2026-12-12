@@ -50,6 +50,31 @@ theorem stereoDisparityAfterExchange_eq_neg
   unfold stereoDisparityAfterExchange stereoDisparity
   ring
 
+
+/-- At finite nonzero depth, zero disparity is equivalent to a
+degenerate zero focal-length/baseline product. -/
+theorem stereoDisparity_eq_zero_iff_fB_eq_zero
+    (f B X Z : ℝ) (hZ : Z ≠ 0) :
+    stereoDisparity f B X Z = 0 ↔ f * B = 0 := by
+  rw [stereoDisparity_eq_fB_div_Z f B X Z hZ]
+  constructor
+  · intro h
+    simpa [hZ] using h
+  · intro h
+    simp [h]
+
+/-- With positive focal length and baseline, a finite nonzero depth
+cannot produce zero disparity. -/
+theorem stereoDisparity_ne_zero
+    (f B X Z : ℝ)
+    (hf : 0 < f) (hB : 0 < B) (hZ : Z ≠ 0) :
+    stereoDisparity f B X Z ≠ 0 := by
+  intro hzero
+  have hfb := (stereoDisparity_eq_zero_iff_fB_eq_zero
+    f B X Z hZ).1 hzero
+  exact (mul_ne_zero (ne_of_gt hf) (ne_of_gt hB)) hfb
+
+
 /-- Under positive focal length, baseline, and depth, disparity is
 strictly positive in the chosen left-minus-right convention. -/
 theorem stereoDisparity_pos
