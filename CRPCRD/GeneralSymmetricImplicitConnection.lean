@@ -242,7 +242,6 @@ u n = u (n+1) + τ K (u (n+1)), then
 -/
 theorem symmetricImplicitConnection_resolvent_iterated_bound
     (K : E →ₗ[ℝ] E)
-    (hK : ∀ u v, @inner ℝ E _ (K u) v = @inner ℝ E _ u (K v))
     (κ₀ τ : ℝ) (hκ : 0 < κ₀) (hτ : 0 ≤ τ)
     (hcoercive : ∀ z, κ₀ * ‖z‖ ^ 2 ≤ @inner ℝ E _ (K z) z)
     (u : ℕ → E)
@@ -328,8 +327,8 @@ theorem symmetricImplicitConnection_resolvent_existsUnique
     symmetricImplicitConnection_resolvent_exists K hpos τ hτ x
   refine ⟨y, hy, ?_⟩
   intro z hz
-  exact symmetricImplicitConnection_resolvent_unique
-    K hpos τ hτ x y z hy hz
+  exact (symmetricImplicitConnection_resolvent_unique
+    K hpos τ hτ x y z hy hz).symm
 
 
 /-- The finite-dimensional implicit resolvent map is injective. -/
@@ -379,7 +378,10 @@ theorem symmetricImplicitConnectionResolventEquiv_apply
         + τ • K ((symmetricImplicitConnectionResolventEquiv K hpos τ hτ).symm x) := by
   have h :=
     (symmetricImplicitConnectionResolventEquiv K hpos τ hτ).apply_symm_apply x
-  simpa [symmetricImplicitConnectionResolventMap] using h.symm
+  change x =
+    (symmetricImplicitConnectionResolventEquiv K hpos τ hτ)
+      ((symmetricImplicitConnectionResolventEquiv K hpos τ hτ).symm x)
+  exact h.symm
 
 
 /-- The inverse finite-dimensional resolvent is nonexpansive. Thus
@@ -441,7 +443,8 @@ theorem symmetricImplicitConnectionResolventEquiv_inverse_coercive_lipschitz
       x₁ - x₂ = (y₁ + τ • K y₁) - (y₂ + τ • K y₂) := by
         rw [h₁, h₂]
       _ = (y₁ - y₂) + τ • K (y₁ - y₂) := by
-        simp [map_sub, sub_add, add_sub]
+        rw [map_sub, smul_sub]
+        abel
   have hbound :=
     symmetricImplicitConnection_resolvent_coercive_bound
       K κ₀ τ hκ hτ hcoercive (x₁ - x₂) (y₁ - y₂) hrel
@@ -615,12 +618,12 @@ theorem symmetricImplicitConnection_forced_coercive_convolution_bound
     have hscaled :
         ‖u (n + 1)‖ * (1 + τ * κ₀) ≤
           ‖u n‖ + τ * ‖f (n + 1)‖ := by
-      rw [div_le_iff₀ hden] at h
+      rw [le_div_iff₀ hden] at h
       exact h
     calc
       ‖u (n + 1)‖ ≤
           (‖u n‖ + τ * ‖f (n + 1)‖) / (1 + τ * κ₀) :=
-        (div_le_iff₀ hden).2 hscaled
+        (le_div_iff₀ hden).2 hscaled
       _ = ρ * ‖u n‖ + ρ * τ * ‖f (n + 1)‖ := by
         dsimp [ρ]
         ring
@@ -721,12 +724,12 @@ theorem symmetricImplicitConnection_forced_coercive_sharp_convolution_bound
     have hscaled :
         ‖u (n + 1)‖ * (1 + τ * κ₀) ≤
           ‖u n‖ + τ * ‖f (n + 1)‖ := by
-      rw [div_le_iff₀ hden] at h
+      rw [le_div_iff₀ hden] at h
       exact h
     calc
       ‖u (n + 1)‖ ≤
           (‖u n‖ + τ * ‖f (n + 1)‖) / (1 + τ * κ₀) :=
-        (div_le_iff₀ hden).2 hscaled
+        (le_div_iff₀ hden).2 hscaled
       _ = ρ * ‖u n‖ + ρ * τ * ‖f (n + 1)‖ := by
         dsimp [ρ]
         ring
@@ -810,6 +813,7 @@ theorem symmetricImplicitConnection_forced_coercive_uniform_bound
     dsimp [ρ]
     field_simp
     ring
+  have hC : 0 ≤ C := le_trans (norm_nonneg (f 0)) (hforce 0)
   intro n
   induction n with
   | zero =>
@@ -836,10 +840,10 @@ theorem symmetricImplicitConnection_forced_coercive_uniform_bound
           mul_le_mul_of_nonneg_left
             (add_le_add_right ih (τ * C)) hρnonneg
         _ = ρ * ‖u 0‖ + C / κ₀ := by
-          rw [mul_add]
           calc
-            ρ * ‖u 0‖ + ρ * (C / κ₀ + τ * C) =
-                ρ * ‖u 0‖ + C / κ₀ := by rw [hbalance]
+            ρ * (‖u 0‖ + C / κ₀ + τ * C) =
+                ρ * ‖u 0‖ + ρ * (C / κ₀ + τ * C) := by ring
+            _ = ρ * ‖u 0‖ + C / κ₀ := by rw [hbalance]
         _ ≤ ‖u 0‖ + C / κ₀ :=
           add_le_add_right
             (mul_le_mul_of_nonneg_right hρle (norm_nonneg _)) _
@@ -993,7 +997,8 @@ theorem symmetricImplicitConnection_forced_perturbation_stability
         (u n + τ • f (n + 1)) -
           (v n + τ • g (n + 1)) =
         (u n - v n) + τ • (f (n + 1) - g (n + 1)) := by
-      simp [sub_add, add_sub, smul_sub]
+      rw [smul_sub]
+      abel
     have htriangle :
         ‖(u n + τ • f (n + 1)) -
             (v n + τ • g (n + 1))‖ ≤
