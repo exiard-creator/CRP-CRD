@@ -142,4 +142,64 @@ theorem finiteComplexPureKernel_trace_eq_one {N : ℕ}
   simp_rw [finiteComplexPureKernel_diagonal]
   exact_mod_cast hnorm
 
+
+/-- Weighted sampling of a pure kernel remains a pure kernel, with
+the state vector multiplied pointwise by the square root of the
+sampling weight. -/
+theorem finiteWeightedSampleComplexPureKernel_eq_pureKernel
+    {N : ℕ} (ψ : Fin N → ℂ)
+    (w : FiniteNonnegativeWeights N) :
+    finiteWeightedSampleKernel (finiteComplexPureKernel ψ) w =
+      finiteComplexPureKernel
+        (fun i => (Real.sqrt (w.value i) : ℂ) * ψ i) := by
+  funext i j
+  simp [finiteWeightedSampleKernel, finiteComplexPureKernel,
+    Complex.conj_mul]
+  ring
+
+/-- Weighted sampling preserves positivity of the finite complex
+pure kernel. -/
+theorem finiteWeightedSampleComplexPureKernel_positive
+    {N : ℕ} (ψ : Fin N → ℂ)
+    (w : FiniteNonnegativeWeights N) (c : Fin N → ℂ) :
+    0 ≤
+      (finiteComplexKernelQuadratic
+        (finiteWeightedSampleKernel (finiteComplexPureKernel ψ) w) c).re ∧
+      (finiteComplexKernelQuadratic
+        (finiteWeightedSampleKernel (finiteComplexPureKernel ψ) w) c).im = 0 := by
+  rw [finiteWeightedSampleComplexPureKernel_eq_pureKernel]
+  exact finiteComplexPureKernel_positive
+    (fun i => (Real.sqrt (w.value i) : ℂ) * ψ i) c
+
+/-- Each diagonal entry of the weighted pure kernel is the sample
+weight times the original coordinate population. -/
+theorem finiteWeightedSampleComplexPureKernel_diagonal
+    {N : ℕ} (ψ : Fin N → ℂ)
+    (w : FiniteNonnegativeWeights N) (i : Fin N) :
+    finiteWeightedSampleKernel (finiteComplexPureKernel ψ) w i i =
+      (w.value i * Complex.normSq (ψ i) : ℂ) := by
+  rw [finiteWeightedSampleComplexPureKernel_eq_pureKernel]
+  rw [finiteComplexPureKernel_diagonal]
+  simp only [Complex.normSq_mul, Complex.normSq_ofReal]
+  rw [Real.sq_sqrt (w.nonneg i)]
+  simp
+  ring
+
+/-- The trace of the weighted sampled pure kernel is the total
+weighted population. -/
+theorem finiteWeightedSampleComplexPureKernel_trace
+    {N : ℕ} (ψ : Fin N → ℂ)
+    (w : FiniteNonnegativeWeights N) :
+    (∑ i, finiteWeightedSampleKernel
+      (finiteComplexPureKernel ψ) w i i) =
+      (∑ i, w.value i * Complex.normSq (ψ i) : ℝ) := by
+  rw [show (∑ i, finiteWeightedSampleKernel
+      (finiteComplexPureKernel ψ) w i i) =
+      ∑ i, (w.value i * Complex.normSq (ψ i) : ℂ) by
+        apply Finset.sum_congr rfl
+        intro i hi
+        exact finiteWeightedSampleComplexPureKernel_diagonal ψ w i]
+  exact_mod_cast (rfl : (∑ i, w.value i * Complex.normSq (ψ i)) =
+    ∑ i, w.value i * Complex.normSq (ψ i))
+
 end CRPCRD.Omnidirectional
