@@ -1386,3 +1386,5 @@ A finite-time initial-data sensitivity result is now included for the coupled fo
 ### Positive diagonal stiffness and implicit Euler
 
 `CRPCRD/FiniteVectorConnectionFeedback.lean` derives `rᵢ = 1/(1+τκᵢ)` from positive diagonal stiffness coefficients and a positive time step. It proves strict mode damping, the exact `rᵢⁿ` solution, and coordinatewise nonincrease in absolute value. The diagonal stiffness case therefore no longer assumes an unrelated damping factor. A general non-diagonal positive-definite matrix K, its spectral/operator-norm estimate, and the continuous semigroup bound in Theorem 11.1 remain unformalized. Lean build verification is pending.
+
+The positive diagonal stiffness specialization now includes the forced implicit-Euler discretization of `aᵢ' = -κᵢaᵢ + λjᵢ`, with previous-step readout. Exact recurrence, finite-time bounds, and uniform bounds for bounded readouts are included. This remains a diagonal finite-dimensional discretization; it is not the continuous non-diagonal theorem 11.1.
