@@ -34,13 +34,13 @@ theorem pairwiseAvailableBadTransition_not_cocycle :
 
 /-- Every diagonal transition is the group identity. -/
 theorem pairwiseAvailableBadTransition_diagonal (i : Fin 3) :
-    pairwiseAvailableBadTransition i i = 1 := by
+    pairwiseAvailableBadTransition i i = 0 := by
   simp [pairwiseAvailableBadTransition]
 
 /-- Every off-diagonal transition is non-identity. -/
 theorem pairwiseAvailableBadTransition_off_diagonal
     (i j : Fin 3) (hij : i ≠ j) :
-    pairwiseAvailableBadTransition i j ≠ 1 := by
+    pairwiseAvailableBadTransition i j ≠ 0 := by
   simp [pairwiseAvailableBadTransition, hij]
 
 end CRPCRD.Omnidirectional
