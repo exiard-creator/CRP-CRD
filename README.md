@@ -851,3 +851,7 @@ The internal backtrack reduction is also recorded at the level of path endpoints
 
 ### Path-transported relational kernels
 - CRPCRD/GeneralPathTransportedKernel.lean — A group-valued finite-path formalization of Definitions 8.2 and Proposition 8.3. It proves exact gauge invariance of the path-declared two-point relation, its ordered factorization under path concatenation, inversion under path reversal, and the conjugated-holonomy form for closed paths. This remains an algebraic finite-path model, not continuum bundle or differential-form theory.
+
+### Finite simplicial curvature and boundary cancellation
+
+- `CRPCRD/FiniteSimplicialCurvature.lean` — Defines oriented triangle curvature as the sum of an edge connection and proves exact gauge invariance, compatibility with vertex-map pullback, and orientation reversal under antisymmetry. It also proves cancellation of the alternating sum over the four faces of a tetrahedron. These are finite simplicial cochain identities related to the circulation-curvature and pullback statements in Propositions 22.17 and 11.2. They do not formalize differential forms, the continuum Stokes theorem, or continuum holonomy.

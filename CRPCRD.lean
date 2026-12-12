@@ -104,3 +104,4 @@ import CRPCRD.GeneralGroupPathLaws
 import CRPCRD.FiniteNodalDegreeBalance
 import CRPCRD.GeneralHodgeDegree
 import CRPCRD.GeneralPathTransportedKernel
+import CRPCRD.FiniteSimplicialCurvature

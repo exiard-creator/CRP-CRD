@@ -2022,3 +2022,28 @@ tetrahedral face-curvature cancellation as an alternating sum of
 finite triangular loop transports when the edge connection is
 antisymmetric. This remains a finite path/cochain statement; it does
 not replace the smooth Stokes argument used in Proposition 22.17.
+
+## Finite simplicial curvature and tetrahedral boundary cancellation
+
+Source: "Complementary Relational Dynamics and Three-Dimensional Closure",
+Proposition 22.17, equations (251)--(252), PDF pp. 51--52; and
+"Omnidirectional Complementary Relational Dynamics", Proposition 11.2,
+equations (117)--(119), PDF pp. 25--26.
+
+`CRPCRD/FiniteSimplicialCurvature.lean` defines the oriented triangle
+curvature of a real edge cochain and proves exact vertex-gauge
+invariance, compatibility with pullback along a vertex map, orientation
+reversal under edge antisymmetry, and cancellation of the alternating
+sum of the four face curvatures on a tetrahedron.
+
+The tetrahedral identity is finite simplicial boundary-of-boundary
+cancellation. It is not the smooth Stokes theorem used to pass from the
+loop integral of a connection to the surface integral of its curvature
+in equation (252). Pullback compatibility is likewise an edge-cochain
+identity, not a formalization of smooth differential forms or exterior
+differentiation. The continuum analytic statements remain unformalized.
+
+The source equations were checked directly against the supplied PDFs.
+The module has been committed, but the pinned Lean 4.19.0 / Mathlib
+build has not been run in this environment. No build-success claim is
+made.
