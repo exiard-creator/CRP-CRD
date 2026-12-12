@@ -2283,8 +2283,7 @@ Proposition 12.2, equations (121)--(122), PDF pp. 25--26.
 
 `CRPCRD/FinitePairwiseKernelCounterexample.lean` gives a two-point
 kernel defined on every ordered pair. It is Hermitian and has unit
-positive diagonal, but the sesquilinear quadratic form is −2 on
-the coefficient vector (1,−1). Therefore pairwise availability,
+positive diagonal and strictly positive entries, but its quadratic form is negative on (1,-1), so it is not positive semidefinite. Therefore pairwise availability,
 Hermiticity, and positive diagonal entries do not by themselves imply
 positive semidefiniteness. This is a concrete finite counterexample
 supporting the paper's distinction between pairwise data and global

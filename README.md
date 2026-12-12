@@ -916,3 +916,6 @@ The module additionally proves local abelian gauge invariance: adding the exact 
 
 
 - `CRPCRD/TypedLocalToGlobalClosure.lean` — a type-explicit model of the update chain in equation (120) and the type-compatibility requirements in Definition 12.1. Extraction, promotion, optional embedding into the evolution domain, and evolution are separate typed maps. The complete update is proved covariant when every stage is covariant. The type signature prevents a promoted object from being supplied to an evolution with an incompatible input type. This is an abstract composition theorem; it does not construct a physical promotion map or prove analytic well-posedness. Build verification with Lean 4.19.0 is pending.
+
+
+The finite admissibility counterexamples also separate local entrywise conditions from global constraints: the two-point kernel has strictly positive entries and positive diagonal but is not positive semidefinite, while the three-index permutation transition data are symmetric under pair reversal but violate triple cocycle composition.

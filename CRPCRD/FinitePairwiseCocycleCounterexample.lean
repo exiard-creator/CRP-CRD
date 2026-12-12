@@ -42,6 +42,18 @@ theorem pairwiseAvailableBadTransition_diagonal (i : Fin 3) :
     pairwiseAvailableBadTransition i i = 1 := by
   simp [pairwiseAvailableBadTransition]
 
+/-- The pairwise transition data are symmetric under reversal
+of the ordered pair, despite failing the triple cocycle law. -/
+theorem pairwiseAvailableBadTransition_symmetric
+    (i j : Fin 3) :
+    pairwiseAvailableBadTransition j i =
+      pairwiseAvailableBadTransition i j := by
+  by_cases h : i = j
+  · subst j
+    simp [pairwiseAvailableBadTransition]
+  · have h' : j ≠ i := Ne.symm h
+    simp [pairwiseAvailableBadTransition, h, h']
+
 /-- Every off-diagonal transition is non-identity. -/
 theorem pairwiseAvailableBadTransition_off_diagonal
     (i j : Fin 3) (hij : i ≠ j) :

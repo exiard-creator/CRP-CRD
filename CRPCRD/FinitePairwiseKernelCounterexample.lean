@@ -37,6 +37,15 @@ theorem pairwiseAvailableBadKernel_diagonal (i : Fin 2) :
     pairwiseAvailableBadKernel i i = 1 := by
   simp [pairwiseAvailableBadKernel]
 
+/-- Every matrix entry is strictly positive as a real number.
+Thus entrywise positivity, even together with Hermiticity and a
+positive diagonal, is still weaker than positive semidefiniteness. -/
+theorem pairwiseAvailableBadKernel_entries_positive
+    (i j : Fin 2) :
+    0 < (pairwiseAvailableBadKernel i j).re := by
+  fin_cases i <;> fin_cases j <;>
+    norm_num [pairwiseAvailableBadKernel]
+
 /-- The Hermitian quadratic form takes the negative value -2 on
 the coefficient vector (1,-1). -/
 theorem pairwiseAvailableBadKernel_quadratic_negative :
