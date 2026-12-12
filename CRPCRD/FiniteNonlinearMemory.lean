@@ -259,4 +259,81 @@ theorem finiteNonlinearUnresolved_finite_horizon_sensitivity
   exact hfinal
 
 
+/-- Uniform nonlinear-memory sensitivity with a bounded but
+nonzero initial discrepancy. Under strict unresolved contraction,
+the initial error contributes at most D₀ and the persistent input
+error contributes at most cδ/(1-r). -/
+theorem finiteNonlinearUnresolved_uniform_sensitivity_of_initial_bound
+    (A B Lx Ly δ D₀ : ℝ) (N : ℕ → ℝ → ℝ → ℝ)
+    (x x' y y' : ℕ → ℝ)
+    (hinit : |y 0 - y' 0| ≤ D₀)
+    (hy : IsFiniteNonlinearUnresolvedTrajectory A B N x y)
+    (hy' : IsFiniteNonlinearUnresolvedTrajectory A B N x' y')
+    (hLx : 0 ≤ Lx) (hLy : 0 ≤ Ly)
+    (hδ : 0 ≤ δ) (hD₀ : 0 ≤ D₀)
+    (hcontract : |A| + Ly < 1)
+    (hinput : ∀ n, |x n - x' n| ≤ δ)
+    (hNL : ∀ n u u' v v',
+      |N n u v - N n u' v'| ≤
+        Lx * |u - u'| + Ly * |v - v'|) :
+    ∀ n,
+      |y n - y' n| ≤
+        D₀ + (|B| + Lx) * δ / (1 - |A| - Ly) := by
+  let r : ℝ := |A| + Ly
+  let c : ℝ := |B| + Lx
+  let C : ℝ := D₀ + c * δ / (1 - r)
+  have hr0 : 0 ≤ r := by
+    dsimp [r]
+    positivity
+  have hr1 : r < 1 := hcontract
+  have hden : 0 < 1 - r := by linarith
+  have hc0 : 0 ≤ c := by
+    dsimp [c]
+    positivity
+  have hC0 : 0 ≤ C := by
+    dsimp [C]
+    positivity
+  have hfixed : r * C + c * δ ≤ C := by
+    dsimp [C]
+    have hne : 1 - r ≠ 0 := ne_of_gt hden
+    have hgeom : r * (c * δ / (1 - r)) + c * δ =
+        c * δ / (1 - r) := by
+      field_simp [hne]
+      ring
+    calc
+      r * D₀ + r * (c * δ / (1 - r)) + c * δ =
+          r * D₀ + c * δ / (1 - r) := by rw [hgeom]
+      _ ≤ D₀ + c * δ / (1 - r) := by
+          exact add_le_add
+            (mul_le_of_le_one_left hD₀ hr1.le) le_rfl
+  have hbound : ∀ n, |y n - y' n| ≤ C := by
+    intro n
+    induction n with
+    | zero =>
+        dsimp [C, c, r]
+        exact le_trans hinit (by
+          have hterm : 0 ≤ (|B| + Lx) * δ /
+              (1 - (|A| + Ly)) := by positivity
+          linarith)
+    | succ n ih =>
+        have hstep :=
+          finiteNonlinearUnresolved_step_difference
+            A B Lx Ly N x x' y y' n hy hy' hNL
+        have hstep' :
+            |y (n + 1) - y' (n + 1)| ≤ r * C + c * δ := by
+          calc
+            |y (n + 1) - y' (n + 1)| ≤
+                r * |y n - y' n| + c * |x n - x' n| := by
+                  simpa [r, c] using hstep
+            _ ≤ r * C + c * δ := by
+                  exact add_le_add
+                    (mul_le_mul_of_nonneg_left ih hr0)
+                    (mul_le_mul_of_nonneg_left (hinput n) hc0)
+        exact le_trans hstep' hfixed
+  intro n
+  have hfinal := hbound n
+  dsimp [C, c, r] at hfinal
+  exact hfinal
+
+
 end CRPCRD.Omnidirectional
