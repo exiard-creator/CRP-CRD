@@ -73,6 +73,63 @@ theorem twoPathReadout_commonUnitPhase_intensity
   rw [twoPathReadout_commonPhase_intensity, hθ, one_mul]
 
 
+
+/-- The unit complex phase associated with a real angle δ. -/
+def twoPathAnglePhase (δ : ℝ) : ℂ :=
+  ⟨Real.cos δ, Real.sin δ⟩
+
+/-- Euler-circle parametrization has unit squared magnitude. -/
+theorem twoPathAnglePhase_normSq (δ : ℝ) :
+    Complex.normSq (twoPathAnglePhase δ) = 1 := by
+  rw [twoPathAnglePhase, Complex.normSq_mk]
+  nlinarith [Real.sin_sq_add_cos_sq δ]
+
+/-- The real part of the angle phase is cos δ. -/
+theorem twoPathAnglePhase_re (δ : ℝ) :
+    (twoPathAnglePhase δ).re = Real.cos δ :=
+  rfl
+
+/-- The double-angle identity converts the unit-phase contrast
+into four times the squared half-angle sine. -/
+theorem unitPhase_contrast_angle
+    (δ : ℝ) :
+    2 * (1 - (twoPathAnglePhase δ).re) =
+      4 * (Real.sin (δ / 2)) ^ 2 := by
+  rw [twoPathAnglePhase_re]
+  have hδ : δ = 2 * (δ / 2) := by ring
+  rw [hδ, Real.cos_two_mul]
+  nlinarith [Real.sin_sq_add_cos_sq (δ / 2)]
+
+/-- Exact angular form of the dark-fringe recovery intensity,
+matching equation (163): 4A² sin²(δ/2). -/
+theorem darkFringeState_shifted_intensity_angle
+    (A δ : ℝ) :
+    Complex.normSq
+      (twoPathReadout
+        (twoPathPhaseShift (twoPathAnglePhase δ)
+          (darkFringeState A))) =
+      4 * A ^ 2 * (Real.sin (δ / 2)) ^ 2 := by
+  rw [darkFringeState_shifted_intensity_unitPhase
+    A (twoPathAnglePhase δ) (twoPathAnglePhase_normSq δ),
+    unitPhase_contrast_angle]
+  ring
+
+/-- A nonzero half-angle sine gives strictly positive recovered
+intensity in the angular parametrization. -/
+theorem darkFringeState_shifted_intensity_angle_pos
+    {A δ : ℝ} (hA : 0 < A)
+    (hsin : Real.sin (δ / 2) ≠ 0) :
+    0 <
+      Complex.normSq
+        (twoPathReadout
+          (twoPathPhaseShift (twoPathAnglePhase δ)
+            (darkFringeState A))) := by
+  rw [darkFringeState_shifted_intensity_angle]
+  have hsinpos : 0 < (Real.sin (δ / 2)) ^ 2 :=
+    sq_pos_of_ne_zero hsin
+  positivity
+
+
 /-- The nonzero two-path state at a perfect cancellation fringe. -/
 def darkFringeState (A : ℝ) : TwoPathAmplitude :=
   ((A : ℂ), -(A : ℂ))
