@@ -627,3 +627,6 @@ Under the same strict contraction condition, a second estimate now allows a nonz
 
 
 The discrete connection module also proves that traversing a finite path and then its reverse gives zero net transport. For an antisymmetric edge connection, transport around an oriented triangle equals the discrete triangle curvature and is invariant under exact gauge changes. These are finite Abelian graph identities; smooth Stokes theory and non-Abelian holonomy remain outside this module. Lean build verification is pending.
+
+
+`FiniteNodalVelocity.lean` now also proves uniqueness of the normal solution: any velocity satisfying both differentiated nodal constraints and orthogonality to the nodal tangent equals the constructed formula. This completes the finite pointwise algebraic uniqueness statement, but not smooth nodal-line existence or transport. Lean build verification is pending.
