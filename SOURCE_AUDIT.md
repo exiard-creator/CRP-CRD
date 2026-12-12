@@ -2315,3 +2315,28 @@ Proposition 12.2: positivity of the relation kernel and consistency
 of overlap transitions. The source's further reconstruction,
 promotion, and evolution-typing requirements remain separate.
 The module has not been build-verified with the pinned Lean toolchain.
+
+
+## Definition 12.1 and equation (120) — typed local-to-global update
+
+Source: "Omnidirectional Complementary Relational Dynamics",
+Definition 12.1 and equation (120), PDF p. 25.
+
+`CRPCRD/TypedLocalToGlobalClosure.lean` represents the update
+chain as four separately typed maps: state-to-kernel extraction,
+kernel-to-promoted-state reconstruction, an explicit embedding of
+that promoted state into the next evolution's input type, and
+evolution back to the declared CRD state type. The composition is
+proved covariant under a common group action when each stage is
+covariant. The embedding makes the type-compatibility alternative
+in Definition 12.1(ii) explicit; if no embedding is needed, the
+promoted and evolution-input types can be identified.
+
+The theorem is structural: it proves covariance of a declared
+well-typed composition. It does not prove that a particular
+extraction or promotion exists, that overlap data can be globally
+reconstructed, or that the chosen evolution is analytically
+well-posed. The absence of undeclared external converters is
+reflected by the explicit list of maps, but is not a physical
+completeness theorem. The module has not been build-verified with
+the pinned Lean 4.19.0 / Mathlib toolchain.

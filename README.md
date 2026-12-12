@@ -912,3 +912,6 @@ The module additionally proves local abelian gauge invariance: adding the exact 
 
 
 - `CRPCRD/FinitePairwiseCocycleCounterexample.lean` — a three-index group-valued example for Proposition 12.2. Every ordered pair is assigned a transition, diagonal transitions are identities, and every off-diagonal transition is non-identity. The triple-composition (cocycle) law nevertheless fails. This isolates cocycle consistency as a requirement independent of merely having pairwise data. The example is an abstract group-valued counterexample, not a model of a continuous line bundle. Lean build verification is pending.
+
+
+- `CRPCRD/TypedLocalToGlobalClosure.lean` — a type-explicit model of the update chain in equation (120) and the type-compatibility requirements in Definition 12.1. Extraction, promotion, optional embedding into the evolution domain, and evolution are separate typed maps. The complete update is proved covariant when every stage is covariant. The type signature prevents a promoted object from being supplied to an evolution with an incompatible input type. This is an abstract composition theorem; it does not construct a physical promotion map or prove analytic well-posedness. Build verification with Lean 4.19.0 is pending.

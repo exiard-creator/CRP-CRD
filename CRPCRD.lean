@@ -112,3 +112,4 @@ import CRPCRD.CoordinateExteriorDerivative
 import CRPCRD.CoordinateAbelianCurvature
 import CRPCRD.FinitePairwiseKernelCounterexample
 import CRPCRD.FinitePairwiseCocycleCounterexample
+import CRPCRD.TypedLocalToGlobalClosure
