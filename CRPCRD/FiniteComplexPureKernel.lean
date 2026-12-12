@@ -192,6 +192,28 @@ theorem finiteComplexPureKernel_positive {N : ℕ}
   rw [finiteComplexPureKernel_quadratic_eq_normSq]
   exact ⟨Complex.normSq_nonneg _, by simp⟩
 
+
+/-- Package the finite complex pure kernel together with its
+Hermitian and positive-semidefinite proofs. -/
+def finiteComplexPurePositiveKernel {N : ℕ}
+    (ψ : Fin N → ℂ) : FiniteComplexPositiveKernel N where
+  kernel := finiteComplexPureKernel ψ
+  hermitian := finiteComplexPureKernel_hermitian ψ
+  positive := finiteComplexPureKernel_positive ψ
+
+/-- The nonnegative weighted sample of a pure kernel is itself a
+finite Hermitian positive kernel. -/
+def finiteWeightedComplexPurePositiveKernel {N : ℕ}
+    (ψ : Fin N → ℂ) (w : FiniteNonnegativeWeights N) :
+    FiniteComplexPositiveKernel N where
+  kernel := finiteWeightedSampleKernel (finiteComplexPureKernel ψ) w
+  hermitian := by
+    intro i j
+    exact finiteWeightedSampleKernel_hermitian
+      (finiteComplexPurePositiveKernel ψ) w i j
+  positive := finiteWeightedSampleComplexPureKernel_positive ψ w
+
+
 /-- The diagonal of the pure kernel is the coordinate squared
 magnitude, hence is real and nonnegative. -/
 theorem finiteComplexPureKernel_diagonal {N : ℕ}
