@@ -282,9 +282,17 @@ theorem discretePathIntegral_reverse
         discretePathEndpoint]
   | cons next rest ih =>
       rw [discretePathReverseVertices, discretePathIntegral_append]
+      change
+        discretePathIntegral A (discretePathEndpoint next rest)
+            (discretePathReverseVertices next rest) +
+          discretePathIntegral A
+            (discretePathEndpoint
+              (discretePathEndpoint next rest)
+              (discretePathReverseVertices next rest)) [start] =
+          -(A start next + discretePathIntegral A next rest)
       rw [ih, discretePathEndpoint_reverse]
-      rw [discretePathIntegral]
-      rw [hA]
+      simp only [discretePathIntegral]
+      rw [hA next start]
       ring
 
 end CRPCRD.Omnidirectional
