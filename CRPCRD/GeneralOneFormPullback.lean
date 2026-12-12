@@ -192,4 +192,32 @@ theorem pullbackOneForm_comp_fun
   funext x
   exact pullbackOneForm_comp q r A x (hq (r x)) (hr x)
 
+
+/-- For globally differentiable q and χ, pullback of the exact
+one-form is an equality of complete one-form fields. -/
+theorem pullbackOneForm_exact_fun
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (χ : F → ℝ)
+    (hχ : Differentiable ℝ χ) (hq : Differentiable ℝ q) :
+    pullbackOneForm q (exactRealOneForm χ) =
+      exactRealOneForm (χ ∘ q) := by
+  funext x
+  exact pullbackOneForm_exact q χ x (hχ (q x)) (hq x)
+
+/-- The exact-gauge pullback law holds as an equality of complete
+one-form fields under global differentiability assumptions. -/
+theorem pullbackOneForm_gauge_shift_fun
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (A : RealOneForm F) (χ : F → ℝ)
+    (hχ : Differentiable ℝ χ) (hq : Differentiable ℝ q) :
+    pullbackOneForm q (addExactGaugeTerm A χ) =
+      addExactGaugeTerm (pullbackOneForm q A) (χ ∘ q) := by
+  funext x
+  exact pullbackOneForm_gauge_shift q A χ x
+    (hχ (q x)) (hq x)
+
 end CRPCRD.Omnidirectional

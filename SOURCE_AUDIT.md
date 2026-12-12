@@ -2403,3 +2403,13 @@ This strengthens the interface needed for later differentiation of
 pullback identities. It does not establish naturality of the exterior
 derivative for general nonlinear maps. Build verification remains
 outstanding.
+
+
+### Global exact-form and gauge-shift pullback identities
+
+The continuous one-form interface now packages exact-form pullback
+and exact-gauge covariance as equalities of complete fields under
+global differentiability assumptions. The exact-form closure proof
+uses this field-level identity. These additions do not establish
+general nonlinear curvature naturality for arbitrary one-forms;
+that remains a separate second-derivative cancellation result.

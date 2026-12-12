@@ -939,3 +939,13 @@ it avoids treating a pointwise identity as though it were already an
 identity between fields. The result remains a pullback-functoriality
 statement and does not assert commutation with exterior differentiation.
 The new declarations have not been build-verified with Lean 4.19.0.
+
+
+### Field-level exact-gauge pullback identities
+
+The one-form module now provides global field equalities for pullbacks
+of exact one-forms and for exact gauge shifts, assuming the map and
+potential are globally differentiable. The exact-form closure result
+uses the field-level chain-rule theorem directly before differentiating
+the resulting one-form. This makes the equality scope explicit and
+avoids relying on a pointwise identity as a field identity.

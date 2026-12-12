@@ -202,12 +202,7 @@ theorem coordinateExteriorDerivative_pullback_exact_zero
     (hcomp : ContDiffAt ℝ 2 (χ ∘ q) x) :
     coordinateExteriorDerivative
         (pullbackOneForm q (exactRealOneForm χ)) x u v = 0 := by
-  have hEq :
-      pullbackOneForm q (exactRealOneForm χ) =
-        exactRealOneForm (χ ∘ q) := by
-    funext y
-    exact pullbackOneForm_exact q χ y (hχ (q y)) (hq y)
-  rw [hEq]
+  rw [pullbackOneForm_exact_fun q χ hχ hq]
   exact coordinateExteriorDerivative_exact_zero (χ ∘ q) x u v hcomp
 
 /-- Adding an exact one-form leaves the exterior derivative unchanged
