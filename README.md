@@ -441,3 +441,7 @@ The finite-dimensional inverse resolvent now also has the sharper estimate `‖R
 ### Constant-forcing convergence to an equilibrium
 
 The general symmetric implicit module now handles a constant-forcing trajectory after subtracting an equilibrium `q`. For the recurrence `uₙ = uₙ₊₁ + τK(uₙ₊₁−q)`, it proves `(1+τκ₀)ⁿ‖uₙ−q‖ ≤ ‖u₀−q‖`. This is the coercive, constant-readout forced implicit-Euler case: the equilibrium offset decays geometrically without diagonalizing `K` or assuming a row-sum contraction bound. The result assumes an equilibrium is supplied and does not cover time-varying forcing or the continuous-time trace-class equation.
+
+### Time-dependent forcing: finite-horizon variation-of-constants bound
+
+The finite-dimensional implicit scheme now includes a bound for arbitrary time-dependent forcing increments. If `uₙ₊₁ = Rτ⁻¹(uₙ + τfₙ₊₁)`, the module proves `‖uₙ‖ ≤ ‖u₀‖ + τ∑ₖ₌₁ⁿ‖fₖ‖`. The proof uses nonexpansiveness of the inverse resolvent and the triangle inequality, so it does not require the forcing to be constant or to have a preselected equilibrium. This is a finite-horizon discrete variation-of-constants estimate; it is not yet the continuous-time integral estimate of Theorem 11.1.
