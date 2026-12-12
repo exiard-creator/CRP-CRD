@@ -666,3 +666,8 @@ For the created pair, the two signed transverse Jacobians sum exactly to zero an
 ### Group-valued transported relational comparison
 
 `CRPCRD/GeneralTransportedRelationalComparison.lean` formalizes an algebraic extension of the gauge-invariant transported two-point comparison in the omnidirectional paper, Section 8.2, Proposition 8.3, equation (60). It allows an arbitrary group-valued edge transport and vertex-dependent gauge action. The path transport transforms by the gauge factors at its endpoints, and the transported comparison is invariant under the simultaneous change of representatives and connection. This is a finite-path group-algebraic theorem; it does not construct a continuous Hermitian line bundle, smooth connection one-form, or the continuum holonomy ratio in equation (61). Lean build verification remains pending.
+
+
+### Group-valued pullback of finite-path transport
+
+`CRPCRD/GeneralGroupTransportPullback.lean` formalizes a finite-path group-valued analogue of Proposition 11.2, equations (117)--(119). Pulling back an edge transport along a map of vertex sets commutes with gauge transformation and composition, and transport along a pulled-back path equals transport along the mapped path. This is not a construction of smooth one-forms, exterior derivatives, or continuum holonomy.

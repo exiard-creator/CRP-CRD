@@ -1889,3 +1889,26 @@ Verification: the source definition and gauge law were checked against
 the attached paper, Section 8.2. The new Lean module and root import
 have not been run through the pinned Lean 4.19.0 / Mathlib build in
 this environment. No build-success claim is made.
+
+
+## Proposition 11.2 — angular-to-spatial pullback transport
+
+Source: "Omnidirectional Complementary Relational Dynamics", Section 11.1,
+Proposition 11.2, equations (117)--(119) (PDF pp. 25--26).
+
+`CRPCRD/GeneralGroupTransportPullback.lean` gives a finite-path,
+group-valued discrete analogue. It defines pullback of edge transport
+along a map of vertex sets and proves compatibility with endpoint gauge
+transformation and composition of maps. It also proves that transport
+along a pulled-back path equals transport along its mapped path.
+
+The source proposition is a smooth differential-form statement:
+pullback commutes with exterior differentiation and line integration.
+The Lean result does not formalize smooth manifolds, differential
+forms, exterior differentiation, or continuum line integrals. The
+closed-path statement is the finite-path transport identity, not an
+independent continuum holonomy theorem.
+
+Verification: source equations (117)--(119) were checked against
+Section 11.1. The new module and root import have not been built with
+the pinned Lean 4.19.0 / Mathlib toolchain in this environment.
