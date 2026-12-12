@@ -1609,10 +1609,11 @@ diagonal recurrence.
 
 The finite complex Gram module proves that nonnegative weighted
 sampling has an explicit Gram factorization using square-root-scaled
-feature vectors. It also proves invariance under an independent
-unit-modulus phase on each feature coordinate, the diagonal-unitary
-action on the finite feature space; common phase invariance is a
-special case. These remain finite algebraic results and do not cover
+feature vectors. It also proves invariance under an arbitrary finite unitary change
+of feature basis, assuming the coordinate row-orthonormality identity.
+Independent coordinate phases are the diagonal-unitary special case,
+and a common phase is a further special case. These remain finite
+algebraic results and do not cover
 continuous kernels or weak convergence of measures. Lean build
 verification is pending.
 
