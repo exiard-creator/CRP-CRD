@@ -108,4 +108,35 @@ theorem finiteComplexPureKernel_pairwise_eq_diagonal
     finiteComplexPureKernel_diagonal_eq_normSq] at h
   exact h
 
+
+/-- Equal pure relation kernels have exactly the same component
+support: a component vanishes in one vector iff it vanishes in the
+other. -/
+theorem finiteComplexPureKernel_pairwise_eq_support
+    {N : ℕ} (ψ φ : Fin N → ℂ)
+    (hkernel : ∀ i j,
+      finiteComplexPureKernel ψ i j =
+        finiteComplexPureKernel φ i j)
+    (i : Fin N) :
+    ψ i = 0 ↔ φ i = 0 := by
+  have hnorm :=
+    finiteComplexPureKernel_pairwise_eq_diagonal ψ φ hkernel i
+  rw [Complex.normSq_eq_zero, Complex.normSq_eq_zero] at hnorm
+  exact hnorm
+
+/-- Equality of pure relation kernels preserves the total finite
+population, namely the sum of all component squared magnitudes. -/
+theorem finiteComplexPureKernel_pairwise_eq_totalPopulation
+    {N : ℕ} (ψ φ : Fin N → ℂ)
+    (hkernel : ∀ i j,
+      finiteComplexPureKernel ψ i j =
+        finiteComplexPureKernel φ i j) :
+    (∑ i, Complex.normSq (ψ i)) =
+      ∑ i, Complex.normSq (φ i) := by
+  apply Finset.sum_congr rfl
+  intro i hi
+  exact finiteComplexPureKernel_pairwise_eq_diagonal
+    ψ φ hkernel i
+
+
 end CRPCRD.Omnidirectional
