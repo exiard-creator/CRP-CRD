@@ -1460,3 +1460,7 @@ The finite-dimensional resolvent is now packaged as the linear equivalence `symm
 ### Sharp coercive stability of the inverse resolvent
 
 Under `⟨Kz,z⟩ ≥ κ₀‖z‖²` with `κ₀ > 0`, the finite-dimensional inverse resolvent is now proved Lipschitz with constant `1/(1+τκ₀)`. Positive semidefiniteness is derived from coercivity, and the two-solution coercive estimate is applied to the difference of the two right-hand sides. This is sharper than the general nonexpansive estimate and expresses the finite-step spectral-gap contraction at the operator level. Lean build verification is pending.
+
+### Constant-forcing implicit trajectory
+
+The coercive geometric estimate is extended to a constant-forcing recurrence relative to a supplied equilibrium `q`: if `uₙ = uₙ₊₁ + τK(uₙ₊₁−q)`, then `(1+τκ₀)ⁿ‖uₙ−q‖ ≤ ‖u₀−q‖`. This follows by subtracting `q` and applying the homogeneous iterated resolvent estimate. It covers a constant-readout forced implicit step, not arbitrary time-dependent forcing or the continuous trace-class dynamics. Lean build verification is pending.
