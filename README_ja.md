@@ -465,3 +465,8 @@ coercivity による逆 resolvent の鋭い評価を、時間依存 forcing を�
 ### 有界な時間依存 forcing に対する一様評価
 
 時間依存 forcing が一様に `‖fₙ‖ ≤ C` を満たす場合、coercive implicit recurrence の全離散時刻について `‖uₙ‖ ≤ ‖u₀‖ + C/κ₀` を証明する定理を追加した。収縮率 `ρ = 1/(1+τκ₀)` と `ρ(C/κ₀ + τC) = C/κ₀` の釣り合いを使うため、forcing 系列の総和可能性は必要ない。有限次元の離散軌道に対する一様評価であり、定理11.1の連続 trace-class 発展を証明したものではない。Leanビルド検証は未実施。
+
+
+### 共通 forcing で駆動される2軌道の安定性
+
+同じ時間依存 forcing 系列を受ける2つの有限次元 coercive implicit 軌道について、初期値の差が `‖uₙ−vₙ‖ ≤ ρⁿ‖u₀−v₀‖` と幾何的に収縮することを追加した。ここで `ρ = 1/(1+τκ₀)` である。2つの forcing 入力に対して逆 resolvent の Lipschitz 評価を適用し、共通 forcing が差分で相殺されることを使う。対角化を必要としない離散 forced system の初期値安定性であり、forcing 則自体の摂動や連続時間 trace-class 問題を扱うものではない。Leanビルド検証は未実施。
