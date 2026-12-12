@@ -1812,3 +1812,6 @@ The nodal normal-form formalization was further completed with an iff criterion:
 
 
 Theorem 11.1's finite feedback coverage has been extended with an exact constant-readout solution in `FiniteUnitaryFeedback.lean`. The equilibrium is `λJ/(1-r)`, and the deviation from equilibrium is exactly multiplied by `r^n) after n updates. This supplies a closed-form finite recurrence result in addition to positivity/trace preservation and uniform boundedness. It remains a discrete scalar-connection model, not the continuous trace-class ODE.
+
+
+The discrete pullback module now states the path-holonomy bridge explicitly: transport along a path with the pulled-back connection equals transport along its mapped path, and exact gauge changes of the pulled-back connection leave every closed spatial path's additive holonomy unchanged. These strengthen the finite path-level counterpart of Proposition 11.2. The smooth pullback formula for differential forms and continuum loop holonomy remain unformalized.
