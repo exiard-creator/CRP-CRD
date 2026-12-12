@@ -469,3 +469,8 @@ The finite-dimensional implicit scheme now has an iterated forcing estimate. Wit
 ### Cumulative coercive Lyapunov dissipation
 
 Under self-adjointness and `⟨Kz,z⟩ ≥ κ₀‖z‖²`, each implicit step satisfies `2τκ₀‖uₙ₊₁‖² ≤ ‖uₙ‖²−‖uₙ₊₁‖²`. Summing gives `2τκ₀∑ₖ₌₀ⁿ⁻¹‖uₖ₊₁‖² ≤ ‖u₀‖²−‖uₙ‖²`. This controls the accumulated squared state along the discrete trajectory. It remains a finite-step result, not the continuous trace-class dynamics. Lean build verification is pending.
+
+
+### Sharp coercive forcing convolution
+
+The discrete variation-of-constants estimate is now available in its sharp resolvent-weighted form. With ρ = 1/(1+τκ₀), the recurrence uₙ₊₁ = Rτ⁻¹(uₙ + τfₙ₊₁) satisfies ‖uₙ‖ ≤ ρⁿ‖u₀‖ + τ∑ₖ₌₀ⁿ⁻¹ρ^(n−k)‖fₖ₊₁‖. Unlike the earlier, deliberately looser estimate with exponent n−1−k, this bound retains the contraction factor from the step in which each forcing increment enters. It remains a finite-dimensional discrete estimate, not the continuous-time integral formula or trace-class evolution of Theorem 11.1. Lean build verification is pending.
