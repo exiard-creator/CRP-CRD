@@ -340,3 +340,8 @@ The finite spectral module now also includes a diagonal heat evolution `finiteMo
 ### Factorial phase contrast and nuisance cancellation
 
 `CRPCRD/FiniteFactorialPhaseContrast.lean` formalizes Proposition 14.1's four-cell double-odd contrast. It proves that the bilinear prepared-flow × loop-orientation term contributes exactly `k₀ A`, while loop-only and preparation-only terms cancel. The full contrast equals `k₀ A` plus the residual interaction contrast; residual terms even in either factor cancel as well. Flow reversal and loop reversal each reverse the ideal signal, and the aligned-gradient setting `A = 0` is an algebraic null. This is the finite algebraic identity only; the physical short-time radial profile and experimental validation remain outside the proof. Lean build verification is pending.
+
+
+### Finite vector-valued connection feedback
+
+`CRPCRD/FiniteVectorConnectionFeedback.lean` extends the scalar discrete feedback estimate to any finite number of diagonal connection modes. Each coordinate has its own damping factor `rᵢ`; with `0 ≤ rᵢ < 1` and a bounded modewise readout, the module proves both a finite-time geometric estimate and a time-uniform coordinate bound `|aᵢ(n)| ≤ |aᵢ(0)| + |λ| Cᵢ/(1-rᵢ)`. A common readout bound can be shared across all modes. This is a finite diagonal-damping analogue of the connection estimate in Theorem 11.1; non-diagonal positive-definite coupling and the continuous trace-class ODE remain open. Lean build verification is pending.
