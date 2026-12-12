@@ -136,9 +136,18 @@ theorem finiteWeightedSampleKernel_diagonal_re {N : ℕ}
   have hdiag := finiteComplexPositiveKernel_diagonal_nonneg K i
   have hK : K.kernel i i = (K.kernel i i).re := by
     apply Complex.ext <;> simp [hdiag.2]
-  simp [finiteWeightedSampleKernel, hK,
-    Real.sq_sqrt (w.nonneg i)]
-  ring
+  simp only [finiteWeightedSampleKernel, hK,
+    Complex.ofReal_mul, Complex.ofReal_re]
+  have hsqrt :
+      Real.sqrt (w.value i) * Real.sqrt (w.value i) =
+        w.value i := by
+    simpa [pow_two] using Real.sq_sqrt (w.nonneg i)
+  calc
+    (Real.sqrt (w.value i) * (K.kernel i i).re) *
+        Real.sqrt (w.value i) =
+      (Real.sqrt (w.value i) * Real.sqrt (w.value i)) *
+        (K.kernel i i).re := by ring
+    _ = w.value i * (K.kernel i i).re := by rw [hsqrt]
 
 /-- The trace of the actual weighted sampled matrix equals the
 weighted diagonal trace defined from the original kernel. -/
