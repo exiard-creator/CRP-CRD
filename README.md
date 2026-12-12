@@ -380,3 +380,7 @@ The diagonal-mode feedback module now proves the one-step Lyapunov inequality as
 ### Coupled finite-dimensional connection contraction
 
 The vector feedback module now also defines a general finite real coupling matrix, its induced linear update, and the sum-of-squares connection energy. Off-diagonal matrix entries are permitted. Under an explicit one-step hypothesis that the matrix update contracts this energy by a factor q², it proves both one-step nonincrease when q² ≤ 1 and the iterated bound Eₙ ≤ q^(2n) E₀. This is a genuine coupled-matrix result, but the contraction inequality is an assumption: the module does not yet derive it from the paper's symmetric positive-definite stiffness matrix K, and it does not formalize the continuous trace-class ODE. Lean build verification is pending.
+
+### Uniform stability with bounded forcing in a coupled connection system
+
+The same module now defines a finite coupled recurrence with a time-dependent forcing vector. If every absolute row sum of the coupling matrix is bounded by r<1 and every forcing coordinate is bounded by C, it proves the time-uniform coordinate estimate `|aᵢ(n)| ≤ M + |λ|C/(1-r)` from the initial coordinate bound `|aᵢ(0)| ≤ M`. This permits off-diagonal coupling and time-varying forcing. Its stability condition is an absolute row-sum contraction in the sup norm; it is not yet derived from the symmetric positive-definite stiffness matrix in Theorem 11.1, nor does it prove the continuous-time estimate (114). Lean build verification is pending.
