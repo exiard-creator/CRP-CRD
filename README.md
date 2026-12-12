@@ -384,3 +384,5 @@ The vector feedback module now also defines a general finite real coupling matri
 ### Uniform stability with bounded forcing in a coupled connection system
 
 The same module now defines a finite coupled recurrence with a time-dependent forcing vector. If every absolute row sum of the coupling matrix is bounded by r<1 and every forcing coordinate is bounded by C, it proves the time-uniform coordinate estimate `|aᵢ(n)| ≤ M + |λ|C/(1-r)` from the initial coordinate bound `|aᵢ(0)| ≤ M`. This permits off-diagonal coupling and time-varying forcing. Its stability condition is an absolute row-sum contraction in the sup norm; it is not yet derived from the symmetric positive-definite stiffness matrix in Theorem 11.1, nor does it prove the continuous-time estimate (114). Lean build verification is pending.
+
+The coupled forced-system result also now has a finite-time estimate: `|aᵢ(n)| ≤ rⁿ M + |λ|C Sₙ(r)`, where `Sₙ(r)` is the existing finite geometric-memory factor. The two terms separate the decayed initial condition from accumulated forcing. The uniform bound follows as a corollary when `0 ≤ r < 1`.
