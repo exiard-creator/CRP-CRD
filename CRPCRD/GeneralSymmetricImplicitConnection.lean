@@ -170,4 +170,26 @@ theorem symmetricImplicitConnection_resolvent_nonexpansive
     exact le_of_mul_le_mul_right hprod hdypos
 
 
+
+/-- Two existing solutions of the same positive-semidefinite
+implicit resolvent equation satisfy a Lipschitz-one estimate in
+their right-hand sides. No existence assumption beyond the displayed
+candidate equations is needed. -/
+theorem symmetricImplicitConnection_resolvent_solutions_lipschitz
+    (K : E →ₗ[ℝ] E)
+    (hpos : ∀ z, 0 ≤ @inner ℝ E _ (K z) z)
+    (τ : ℝ) (hτ : 0 ≤ τ)
+    (x₁ x₂ y₁ y₂ : E)
+    (h₁ : x₁ = y₁ + τ • K y₁)
+    (h₂ : x₂ = y₂ + τ • K y₂) :
+    ‖y₁ - y₂‖ ≤ ‖x₁ - x₂‖ := by
+  apply symmetricImplicitConnection_resolvent_nonexpansive
+    K hpos τ hτ (x₁ - x₂) (y₁ - y₂)
+  calc
+    x₁ - x₂ = (y₁ + τ • K y₁) - (y₂ + τ • K y₂) := by
+      rw [h₁, h₂]
+    _ = (y₁ - y₂) + τ • K (y₁ - y₂) := by
+      simp [map_sub, sub_add, add_sub]
+
+
 end CRPCRD.Omnidirectional
