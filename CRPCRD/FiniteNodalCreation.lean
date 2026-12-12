@@ -272,4 +272,43 @@ theorem quadraticNode_pair_jacobian_eq_neg_separation_sq
     quadraticNode_branch_separation_sq t ht]
   ring
 
+
+
+/-- For two positive parameter values, the positive nodal branch has
+an exact secant-slope formula. This is the finite-difference identity
+behind its local speed scale. -/
+theorem quadraticNode_positive_branch_secant
+    {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : s ≠ t) :
+    (Real.sqrt t - Real.sqrt s) / (t - s) =
+      1 / (Real.sqrt t + Real.sqrt s) := by
+  have hden : Real.sqrt t + Real.sqrt s ≠ 0 :=
+    ne_of_gt (add_pos (Real.sqrt_pos.2 ht) (Real.sqrt_pos.2 hs))
+  have hts : t - s ≠ 0 := sub_ne_zero.mpr (Ne.symm hst)
+  field_simp [hden, hts]
+  nlinarith [Real.sq_sqrt (le_of_lt ht),
+    Real.sq_sqrt (le_of_lt hs)]
+
+/-- The negative nodal branch has the opposite secant slope to the
+positive branch. Thus the two branches separate symmetrically as the
+control parameter changes. -/
+theorem quadraticNode_negative_branch_secant
+    {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : s ≠ t) :
+    ((-Real.sqrt t) - (-Real.sqrt s)) / (t - s) =
+      -(1 / (Real.sqrt t + Real.sqrt s)) := by
+  rw [show ((-Real.sqrt t) - (-Real.sqrt s)) =
+      -(Real.sqrt t - Real.sqrt s) by ring,
+    quadraticNode_positive_branch_secant hs ht hst]
+  ring
+
+/-- The product of the absolute transverse Jacobians on the two
+regular branches equals the squared branch separation. -/
+theorem quadraticNode_abs_jacobian_product_eq_separation_sq
+    (t : ℝ) (ht : 0 < t) :
+    |quadraticNodeJacobian (Real.sqrt t)| *
+      |quadraticNodeJacobian (-Real.sqrt t)| =
+        (Real.sqrt t - (-Real.sqrt t)) ^ 2 := by
+  rcases quadraticNode_branch_jacobian_abs t ht with ⟨hpos, hneg⟩
+  rw [hpos, hneg, quadraticNode_branch_separation]
+  nlinarith [Real.sq_sqrt (le_of_lt ht)]
+
 end CRPCRD.SpatialClosure

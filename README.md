@@ -797,3 +797,8 @@ The finite vector-calculus module now records additivity and real homogeneity of
 ### Algebra of finite winding labels
 
 The sampled phase-increment sum is additive under pointwise addition of lifted paths. Consequently, finite winding labels add under addition of phase lifts and change sign when the lifted path is negated. This is an algebraic statement for real-valued finite lifts, not a construction of the degree of a continuous map from a circle to a circle.
+
+
+### Secant dynamics of the nodal-pair normal form
+
+`FiniteNodalCreation.lean` now proves exact finite-difference formulas for both regular branches at any two distinct positive parameter values. The positive and negative branches have equal-magnitude, opposite secant slopes, with magnitude given by the reciprocal of the sum of the two square-root scales. It also proves that the product of the absolute transverse Jacobians equals the squared separation of the branches. These identities sharpen the quantitative analysis of the displayed normal form; they do not assert differentiable branch dynamics for general nodal sets. Lean build verification remains pending.
