@@ -1757,3 +1757,8 @@ Added `FiniteAngularHodgeDegree.lean`. An angular parameter is represented by a 
 Added `FiniteObservationFiberClosure.lean`. For arbitrary state and readout types, the module proves the exact equivalence between fiber invariance under the evolved readout and existence of a deterministic reduced evolution on the readout image. It also derives the obstruction from two states in one observation fiber with distinct future readouts, the injective-readout sufficient condition, and identity evolution. This is the set-theoretic theorem; no topology or analytic dynamics is assumed.
 The same module additionally proves Proposition 9.2 in a normed additive group: for two states with a common readout, every deterministic predictor based on that readout has maximum target error at least half the distance between the two target values. This is the exact two-state lower bound, with no assumption that the readout fibers are singletons.
 The observation-fiber equivalence is also lifted to an arbitrary indexed family of admitted evolutions: exact reduced dynamics at every index is equivalent to preservation of every observation fiber by every indexed future readout.
+
+
+### Finite-horizon sensitivity for nonlinear unresolved memory
+
+`FiniteNonlinearMemory.lean` adds a perturbation estimate allowing nonidentical initial unresolved states. At step n, the bound is the propagated initial discrepancy `(|A|+Ly)^n D₀` plus the accumulated resolved-input discrepancy multiplied by the exact finite geometric sum. This finite-horizon estimate does not require a strict contraction factor; it is distinct from the uniform-in-time contraction result. Lean build verification is pending.
