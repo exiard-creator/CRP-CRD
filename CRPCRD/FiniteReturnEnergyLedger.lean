@@ -27,44 +27,38 @@ def finiteResolvedReturnWork {n : ℕ}
     ν * Dₓ
 
 /--
-Subtracting the resolved energy balance from the full orthogonal
-energy balance gives the exact unresolved return ledger. The initial
+Subtracting the resolved dissipation from the full orthogonal
+energy balance identifies the residual resolved work with the
+negative unresolved energy and unresolved dissipation. The initial
 unresolved state is zero, as in Proposition 10.4.
 -/
 theorem finiteResolvedReturnWork_eq_negative_unresolved_ledger
     {n : ℕ} (x₀ x₁ y₁ : Fin n → ℝ)
-    (ν Dₓ Dᵧ W : ℝ)
+    (ν Dₓ Dᵧ : ℝ)
     (hfull :
       (1 / 2 : ℝ) *
         (finiteLedgerNormSq x₁ + finiteLedgerNormSq y₁ -
           finiteLedgerNormSq x₀) =
-        -ν * (Dₓ + Dᵧ))
-    (hresolved :
-      (1 / 2 : ℝ) *
-        (finiteLedgerNormSq x₁ - finiteLedgerNormSq x₀) =
-        -ν * Dₓ + W) :
-    W = -(1 / 2 : ℝ) * finiteLedgerNormSq y₁ - ν * Dᵧ := by
-  unfold finiteLedgerNormSq at hfull hresolved
-  nlinarith [hfull, hresolved]
+        -ν * (Dₓ + Dᵧ)) :
+    finiteResolvedReturnWork x₀ x₁ ν Dₓ =
+      -(1 / 2 : ℝ) * finiteLedgerNormSq y₁ - ν * Dᵧ := by
+  unfold finiteResolvedReturnWork finiteLedgerNormSq at *
+  nlinarith [hfull]
 
 /-- Nonnegative viscosity and unresolved dissipation force the
 integrated return work to be nonpositive. -/
 theorem finiteResolvedReturnWork_nonpos
     {n : ℕ} (x₀ x₁ y₁ : Fin n → ℝ)
-    (ν Dₓ Dᵧ W : ℝ)
+    (ν Dₓ Dᵧ : ℝ)
     (hfull :
       (1 / 2 : ℝ) *
         (finiteLedgerNormSq x₁ + finiteLedgerNormSq y₁ -
           finiteLedgerNormSq x₀) =
         -ν * (Dₓ + Dᵧ))
-    (hresolved :
-      (1 / 2 : ℝ) *
-        (finiteLedgerNormSq x₁ - finiteLedgerNormSq x₀) =
-        -ν * Dₓ + W)
     (hν : 0 ≤ ν) (hDᵧ : 0 ≤ Dᵧ) :
-    W ≤ 0 := by
+    finiteResolvedReturnWork x₀ x₁ ν Dₓ ≤ 0 := by
   rw [finiteResolvedReturnWork_eq_negative_unresolved_ledger
-    x₀ x₁ y₁ ν Dₓ Dᵧ W hfull hresolved]
+    x₀ x₁ y₁ ν Dₓ Dᵧ hfull]
   have hnorm : 0 ≤ finiteLedgerNormSq y₁ := by
     unfold finiteLedgerNormSq
     exact Finset.sum_nonneg (fun i hi => sq_nonneg (y₁ i))
@@ -74,20 +68,15 @@ theorem finiteResolvedReturnWork_nonpos
 unresolved energy acquired from a zero initial unresolved state. -/
 theorem finiteResolvedReturnWork_inviscid
     {n : ℕ} (x₀ x₁ y₁ : Fin n → ℝ)
-    (Dₓ Dᵧ W : ℝ)
     (hfull :
       (1 / 2 : ℝ) *
         (finiteLedgerNormSq x₁ + finiteLedgerNormSq y₁ -
-          finiteLedgerNormSq x₀) = 0)
-    (hresolved :
-      (1 / 2 : ℝ) *
-        (finiteLedgerNormSq x₁ - finiteLedgerNormSq x₀) = W) :
-    W = -(1 / 2 : ℝ) * finiteLedgerNormSq y₁ := by
-  have hfull' := hfull
-  have hresolved' := hresolved
-  unfold finiteLedgerNormSq at hfull' hresolved'
-  nlinarith [hfull', hresolved']
-
+          finiteLedgerNormSq x₀) = 0) :
+    finiteResolvedReturnWork x₀ x₁ 0 0 =
+      -(1 / 2 : ℝ) * finiteLedgerNormSq y₁ := by
+  have h := finiteResolvedReturnWork_eq_negative_unresolved_ledger
+    x₀ x₁ y₁ 0 0 0 hfull
+  simpa using h
 
 /-- A two-coordinate skew generator used to exhibit metric-dependent
 energy derivatives. -/
