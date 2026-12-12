@@ -68,4 +68,38 @@ theorem finitePhaseWinding_preserved
   exact hwinding
 
 
+/-- Finite sampled connection transport along the same n-edge path. -/
+def finiteConnectionIncrementSum (A : ℕ → ℝ) (n : ℕ) : ℝ :=
+  ∑ i ∈ Finset.range n, A i
+
+/-- Circulation of a lifted phase gradient coupled to a sampled
+connection along a finite path. -/
+def finiteCovariantCirculation
+    (hbar mass : ℝ) (θ A : ℕ → ℝ) (n : ℕ) : ℝ :=
+  (hbar / mass) * finitePhaseIncrementSum θ n -
+    finiteConnectionIncrementSum A n
+
+/-- The finite covariant circulation separates into the lifted phase
+increment and the connection transport. -/
+theorem finiteCovariantCirculation_eq_phase_minus_connection
+    (hbar mass : ℝ) (θ A : ℕ → ℝ) (n : ℕ) :
+    finiteCovariantCirculation hbar mass θ A n =
+      (hbar / mass) * (θ n - θ 0) -
+        finiteConnectionIncrementSum A n := by
+  rw [finiteCovariantCirculation,
+    finitePhaseIncrementSum_eq_endpoint_difference]
+
+/-- Finite analogue of the circulation formula (251): if the lifted
+phase increment has winding label N, its contribution is
+(ℏ/m)·2πN, minus the sampled connection transport. -/
+theorem finiteCovariantCirculation_eq_winding_minus_connection
+    (hbar mass : ℝ) (θ A : ℕ → ℝ) (n : ℕ) (N : ℤ)
+    (hwinding : HasFinitePhaseWinding θ n N) :
+    finiteCovariantCirculation hbar mass θ A n =
+      (hbar / mass) * (2 * Real.pi * (N : ℝ)) -
+        finiteConnectionIncrementSum A n := by
+  unfold finiteCovariantCirculation HasFinitePhaseWinding at *
+  rw [hwinding]
+
+
 end CRPCRD
