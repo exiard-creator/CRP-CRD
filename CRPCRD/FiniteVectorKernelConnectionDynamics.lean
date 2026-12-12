@@ -130,11 +130,9 @@ theorem finiteVectorKernelConnectionEvolution_uniform_bound
     induction k with
     | zero => rfl
     | succ k ih =>
-        rw [finiteVectorConnectionTrajectory_step]
-        · simp [finiteVectorKernelConnectionEvolution,
-            finiteVectorKernelConnectionStep, ih, j,
-            finiteConnectionTrajectory]
-        · exact r i
+        simp [finiteVectorKernelConnectionEvolution,
+          finiteVectorKernelConnectionStep, finiteConnectionTrajectory,
+          ih, j]
   rw [hconn]
   exact finiteConnectionTrajectory_uniform_bound
     (r i) λ (initial.2 i) (hC i) (fun k => j k i)
