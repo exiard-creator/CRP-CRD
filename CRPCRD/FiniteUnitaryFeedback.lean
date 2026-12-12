@@ -467,6 +467,23 @@ theorem finiteConnectionTrajectory_constant_readout_error_nonneg
     abs_of_nonneg hr0]
 
 
+/-- If 0 ≤ r < 1, the distance to the constant-readout equilibrium
+never exceeds its initial value. -/
+theorem finiteConnectionTrajectory_constant_readout_error_nonincreasing
+    (r λ a₀ J : ℝ) (hr : r ≠ 1)
+    (hr0 : 0 ≤ r) (hr1 : r < 1) :
+    ∀ n,
+      |finiteConnectionTrajectory r λ a₀ (fun _ => J) n -
+        finiteConnectionEquilibrium r λ J| ≤
+      |a₀ - finiteConnectionEquilibrium r λ J| := by
+  intro n
+  rw [finiteConnectionTrajectory_constant_readout_error_nonneg
+    r λ a₀ J hr hr0 n]
+  exact mul_le_mul_of_nonneg_right
+    (finiteConnectionDampingPower_le_one r hr0 hr1 n)
+    (abs_nonneg _)
+
+
 /-- A concrete uniform stability estimate for feedback driven by a
 diagonal two-level observable. Its readout bound follows from the
 density-state trace and positivity conditions, rather than an
