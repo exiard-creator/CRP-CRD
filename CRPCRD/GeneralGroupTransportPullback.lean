@@ -61,23 +61,19 @@ theorem groupPathTransport_pullback
         List.map_cons]
       rw [ih]
 
-/-- The group-valued holonomy of a closed finite path is unchanged
-when the connection and path are pulled back together. -/
+/-- Pullback preserves both closedness and the ordered transport
+of a closed finite path. The endpoint identity is stated explicitly
+alongside the holonomy identity. -/
 theorem groupPathTransport_pullback_closed
     (q : M → Q) (A : GroupEdgeTransport Q G)
     (start : M) (vertices : List M)
     (hclosed : discretePathEndpoint start vertices = start) :
-    groupPathTransport (groupPullbackEdgeTransport q A) start vertices =
-      groupPathTransport A (q start) (vertices.map q) := by
-  exact groupPathTransport_pullback q A start vertices
-
-/-- A closed finite path remains closed after mapping every vertex
-through the pullback map. -/
-theorem groupPathEndpoint_pullback_closed
-    (q : M → Q) (start : M) (vertices : List M)
-    (hclosed : discretePathEndpoint start vertices = start) :
-    discretePathEndpoint (q start) (vertices.map q) = q start := by
-  rw [discretePathEndpoint_map, hclosed]
+    discretePathEndpoint (q start) (vertices.map q) = q start ∧
+      groupPathTransport (groupPullbackEdgeTransport q A) start vertices =
+        groupPathTransport A (q start) (vertices.map q) := by
+  constructor
+  · rw [discretePathEndpoint_map, hclosed]
+  · exact groupPathTransport_pullback q A start vertices
 
 /-- Gauge covariance of a pulled-back group path transport. -/
 theorem groupPathTransport_pullback_gauge_covariant

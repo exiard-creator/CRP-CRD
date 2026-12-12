@@ -2169,3 +2169,11 @@ order was invalid even though the intended algebraic identity was
 correct. The theorem statements and mathematical assumptions were
 not changed. The affected module still requires a pinned Lean build
 to confirm the full dependency chain.
+
+
+The closed-path pullback declaration was strengthened after review.
+Its former closedness premise was unused and the conclusion stated
+only the general path-transport pullback equality. It now concludes
+the mapped endpoint is the mapped basepoint together with the
+transport equality. Thus the closed-loop wording is supported by
+an explicit endpoint result rather than an unused hypothesis.

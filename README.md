@@ -880,3 +880,6 @@ The non-Abelian quadrilateral results now include pullback compatibility for bot
 
 
 A source-order review also corrected the declaration order in `GeneralGroupTransportPullback.lean`: the general pullback gauge-covariance theorem now precedes the closed-loop corollary that uses it. This is a Lean declaration-scope correction; the theorem statements and assumptions are unchanged.
+
+
+The closed-path pullback result was tightened to return both facts it names: the mapped path is closed at the mapped basepoint, and its ordered transport equals the transport along the image path. The previous statement only returned the transport equality and did not use its closedness premise.
