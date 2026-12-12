@@ -557,6 +557,9 @@ uniqueness steps are connected in one theorem.
 
 ### Two-dimensional same-type return obstruction
 
+The higher-dimensional stabilizer proof has also been generalized from the fixed pair (e₀,e₁) to every distinct coordinate pair. For n ≥ 4, two complementary axes are constructed for each pair, and the alternating bilinear return is proved to vanish when equivariance holds for all coordinate-plane quarter-turns. This is still the coordinate model; the abstract exterior-power and oriented-isometry packaging remains open.
+
+
 The alternating bilinear formulation of the n = 2 obstruction has
 been added alongside the existing scalar-area presentation. Under
 equivariance with the proper coordinate quarter-turn, the image of
