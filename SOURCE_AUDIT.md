@@ -1559,3 +1559,16 @@ inputs, after which the sharp inverse-resolvent Lipschitz estimate
 applies at every step. This is discrete initial-data stability; it
 does not cover perturbations of the forcing law or the continuous-time
 trace-class dynamics. Lean build verification is pending.
+
+
+### Input-to-state stability under forcing perturbations
+
+For two finite-dimensional coercive implicit trajectories with
+possibly different initial data and forcing sequences, the module
+proves
+`‖uₙ−vₙ‖ ≤ ρⁿ‖u₀−v₀‖ + τ Σₖ₌₀ⁿ⁻¹ ρ^(n−k)‖fₖ₊₁−gₖ₊₁‖`,
+where `ρ = 1/(1+τκ₀)`. The estimate separates geometric decay of the
+initial discrepancy from the weighted history of input perturbations.
+It is a discrete finite-dimensional input-to-state stability result,
+not the continuous-time trace-class formula in Theorem 11.1. Lean
+build verification is pending.
