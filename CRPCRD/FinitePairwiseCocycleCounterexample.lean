@@ -29,13 +29,16 @@ theorem pairwiseAvailableBadTransition_not_cocycle :
         pairwiseAvailableBadTransition j k =
           pairwiseAvailableBadTransition i k) := by
   intro h
-  have h012 := h 0 1 2
+  have h012 := h (0 : Fin 3) (1 : Fin 3) (2 : Fin 3)
   have hcancel :
-      Equiv.swap 0 1 * Equiv.swap 0 1 =
-        Equiv.swap 0 1 * 1 := by
+      Equiv.swap (0 : Fin 3) (1 : Fin 3) *
+          Equiv.swap (0 : Fin 3) (1 : Fin 3) =
+        Equiv.swap (0 : Fin 3) (1 : Fin 3) * 1 := by
     simpa [pairwiseAvailableBadTransition] using h012
-  have hEq : Equiv.swap 0 1 = 1 := mul_left_cancel hcancel
-  exact (by decide : Equiv.swap 0 1 ≠ 1) hEq
+  have hEq : Equiv.swap (0 : Fin 3) (1 : Fin 3) = 1 :=
+    mul_left_cancel hcancel
+  exact (by decide :
+    Equiv.swap (0 : Fin 3) (1 : Fin 3) ≠ 1) hEq
 
 /-- Every diagonal transition is the group identity. -/
 theorem pairwiseAvailableBadTransition_diagonal (i : Fin 3) :
@@ -59,6 +62,7 @@ theorem pairwiseAvailableBadTransition_off_diagonal
     (i j : Fin 3) (hij : i ≠ j) :
     pairwiseAvailableBadTransition i j ≠ 1 := by
   simpa [pairwiseAvailableBadTransition, hij] using
-    (by decide : Equiv.swap 0 1 ≠ 1)
+    (by decide :
+      Equiv.swap (0 : Fin 3) (1 : Fin 3) ≠ 1)
 
 end CRPCRD.Omnidirectional

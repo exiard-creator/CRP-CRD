@@ -46,7 +46,12 @@ theorem observationFiber_iff_exactReducedEvolution
     calc
       B (U s₁) = (R ⟨B s₁, ⟨s₁, rfl⟩⟩).val := (hR s₁).symm
       _ = (R ⟨B s₂, ⟨s₂, hobs.symm⟩⟩).val := by
-        simp [hobs]
+        have hsub :
+            (⟨B s₁, ⟨s₁, rfl⟩⟩ : Set.range B) =
+              ⟨B s₂, ⟨s₂, hobs.symm⟩⟩ := by
+          apply Subtype.ext
+          exact hobs
+        rw [hsub]
       _ = B (U s₂) := hR s₂
 
 /-- A readout that identifies two states with different evolved
@@ -90,7 +95,9 @@ theorem twoTarget_worstError_lower_bound
     calc
       ‖x - y‖ = ‖(x - z) + (z - y)‖ := by congr 1 <;> abel
       _ ≤ ‖x - z‖ + ‖z - y‖ := norm_add_le _ _
-      _ = ‖x - z‖ + ‖y - z‖ := by rw [norm_sub_rev]
+      _ = ‖x - z‖ + ‖y - z‖ := by
+        congr 1
+        simpa [sub_eq_add_neg, add_comm]
   have hx : ‖x - z‖ ≤ max ‖x - z‖ ‖y - z‖ := le_max_left _ _
   have hy : ‖y - z‖ ≤ max ‖x - z‖ ‖y - z‖ := le_max_right _ _
   linarith
