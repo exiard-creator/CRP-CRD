@@ -76,6 +76,19 @@ theorem darkFringeState_shifted_intensity
       Complex.normSq ((A : ℂ) * (1 - u)) := by
   rw [darkFringeState_shifted_readout]
 
+
+/-- The recovered intensity separates into the squared path
+amplitude A² and the phase-contrast factor normSq(1-u). -/
+theorem darkFringeState_shifted_intensity_factorization
+    (A : ℝ) (u : ℂ) :
+    Complex.normSq
+      (twoPathReadout
+        (twoPathPhaseShift u (darkFringeState A))) =
+      A ^ 2 * Complex.normSq (1 - u) := by
+  rw [darkFringeState_shifted_intensity, Complex.normSq_mul,
+    Complex.normSq_ofReal]
+
+
 /-- Any nontrivial phase factor recovers a nonzero readout from a
 nonzero dark-fringe state. -/
 theorem darkFringeState_shifted_readout_ne_zero
