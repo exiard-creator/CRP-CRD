@@ -490,8 +490,7 @@ from the first paper:
   transfers this degeneracy criterion to C when its prefactor is
   nonzero. The manifold Hodge identities, phase-defect condition,
   and full current-curl/vorticity decomposition remain unformalized.
-- Proposition 22.9: the time-differentiated two-form identity
-  and its tangency criterion remain unformalized.
+- Proposition 22.9: FiniteTransverseShearEvolution.lean formalizes the finite-coordinate first variation of the Hodge-dual shear, its exact quadratic finite-increment remainder, and the criterion that a zero-shear state has a nonzero first-order source exactly when the linearized cross-product coefficient is nonzero. The full smooth time-dependent differential-form identity, fixed-metric Hodge differentiation, and continuum tangency statement remain unformalized.
 - Proposition 22.10: the pointwise one-coordinate alignment case is
   covered by the finite parallel-input zero-shear theorem, but the
   spacetime ansatz and its preservation by an evolution remain
