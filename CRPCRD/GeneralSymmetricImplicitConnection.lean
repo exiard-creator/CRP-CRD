@@ -31,8 +31,9 @@ theorem symmetricImplicitConnection_energy_identity
         + τ ^ 2 * @inner ℝ E _ (K (K y)) (K y) := by
   have hmap : K (y + τ • K y) = K y + τ • K (K y) := by
     simp
-  simp only [hmap, inner_add_left, inner_add_right,
-    inner_smul_left, inner_smul_right]
+  rw [hmap]
+  simp only [inner_add_left, inner_add_right,
+    inner_smul_left, inner_smul_right, smul_eq_mul]
   have hcross : @inner ℝ E _ (K (K y)) y =
       @inner ℝ E _ (K y) (K y) := by
     rw [hK (K y) y]
@@ -51,9 +52,8 @@ theorem symmetricImplicitConnection_energy_le
   rw [symmetricImplicitConnection_energy_identity K hK τ y]
   have hnorm : 0 ≤ @inner ℝ E _ (K y) (K y) :=
     inner_self_nonneg
-  have hlast : 0 ≤ @inner ℝ E _ (K (K y)) (K y) := by
-    rw [hK (K y) (K y)]
-    exact hpos (K y)
+  have hlast : 0 ≤ @inner ℝ E _ (K (K y)) (K y) :=
+    hpos (K y)
   have hmiddle : 0 ≤ (2 * τ) * @inner ℝ E _ (K y) (K y) :=
     mul_nonneg (mul_nonneg (by norm_num) hτ) hnorm
   have htail : 0 ≤ τ ^ 2 * @inner ℝ E _ (K (K y)) (K y) :=
