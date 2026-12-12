@@ -1256,6 +1256,8 @@ The three-dimensional intertwiner result has been strengthened from four explici
 The reference-routed finite kernel is now also packaged as a `FiniteComplexPositiveKernel`, and `finiteWeightedReferenceRoutedKernel_positive` combines it with the nonnegative finite quadrature-weight theorem. Thus both coherent endpoint transport and nonnegative finite sampling preserve the sesquilinear positive-kernel condition in the finite model. Continuous-measure limits remain outside the current formalization.
 
 
+The weighted reference-routed kernel now has an explicit Gram-feature representation containing both endpoint transport and square-root sampling weights. Its endpoint path-change law and detector-readout gauge invariance are also proved after sampling, so the finite weighted sesquilinear readout is unchanged under the corresponding contragredient coefficient transformation.
+
 The finite reference-routed kernel now also includes a gauge-invariance theorem for the actual sesquilinear detector readout. When each endpoint route changes by a unit phase ρᵢ, the kernel transforms as `conj(ρᵢ)Kᵢⱼρⱼ`; transforming the detector coefficients contragrediently by `conj(ρᵢ)` leaves the full finite quadratic readout unchanged. This is stronger than diagonal-population invariance and records cancellation of endpoint gauge phases in the measured relational quantity. It remains a finite algebraic statement, not a continuous detector-integral theorem.
 
 
