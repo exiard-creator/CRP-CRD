@@ -1597,3 +1597,9 @@ mode, the module now proves the closed form
 and geometric transient for each mode. It is a finite-dimensional
 diagonal recurrence identity, not a solution of the continuous
 trace-class coupled ODE. Lean build verification is pending.
+
+
+The constant-readout result also proves that the modewise equilibrium
+`a₀,ᵢ = λjᵢ/κᵢ` is stationary under every discrete update when the
+readout is held fixed. This is an exact invariance statement for the
+diagonal recurrence.
