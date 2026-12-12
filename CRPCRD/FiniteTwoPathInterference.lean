@@ -94,8 +94,11 @@ theorem darkFringeState_shifted_intensity_ne_zero
     Complex.normSq
       (twoPathReadout
         (twoPathPhaseShift u (darkFringeState A))) ≠ 0 := by
-  apply mt Complex.normSq_eq_zero.mp
-  exact darkFringeState_shifted_readout_ne_zero hA u hu
+  intro hzero
+  have hreadout :=
+    Complex.normSq_eq_zero.mp hzero
+  exact (darkFringeState_shifted_readout_ne_zero hA u hu)
+    hreadout
 
 /-- The zero state remains zero under the same phase operation. -/
 theorem twoPathPhaseShift_zero (u : ℂ) :
