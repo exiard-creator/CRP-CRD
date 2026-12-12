@@ -371,3 +371,8 @@ The vector feedback module now also proves a discrete Lyapunov inequality: under
 ### Mode-dependent damping Lyapunov estimate
 
 The same discrete Lyapunov inequality is now proved for heterogeneous diagonal damping: each mode may use its own factor `rᵢ ∈ [0,1]`, provided `rᵢ ≠ 1`, while the readout is constant in time. The total squared deviation from the modewise equilibrium is nonincreasing without requiring a common damping rate. This remains a finite-dimensional diagonal result, not a theorem for coupled non-diagonal operators. Lean build verification is pending.
+
+
+### Stepwise Lyapunov energy monotonicity
+
+The diagonal-mode feedback module now proves the one-step Lyapunov inequality as well: for constant readout and every mode factor `0 ≤ rᵢ ≤ 1` with `rᵢ ≠ 1`, the total squared deviation from the modewise equilibrium at step `n+1` is no greater than at step `n`. This is stronger in form than a bound only against the initial energy, while retaining the same finite-dimensional diagonal and constant-readout scope. Lean build verification is pending.
