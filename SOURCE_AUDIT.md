@@ -1638,3 +1638,8 @@ forces the image of the canonical oriented pair to be fixed by that
 turn; the fixed-vector space is zero. Alternation and bilinearity then
 extend the vanishing to every pair of inputs. This remains a finite
 coordinate model. Lean build verification is pending.
+
+
+The three-dimensional SO(3)-equivariant classification now includes
+the nondegeneracy equivalence: the intertwiner is nonzero if and only
+if its scalar Hodge coefficient is nonzero.
