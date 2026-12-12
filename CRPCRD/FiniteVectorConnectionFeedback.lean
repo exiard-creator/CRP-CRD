@@ -961,16 +961,4 @@ theorem finiteDiagonalImplicitFeedbackTrajectory_constant_readout
       rw [pow_succ]
       ring
 
-/-- The constant-readout equilibrium is an exact fixed point of
-the diagonal implicit-Euler feedback update. -/
-theorem finiteDiagonalImplicitFeedbackTrajectory_constant_equilibrium
-    {m : ℕ} (τ λ : ℝ) (κ : Fin m → ℝ)
-    (hτ : 0 < τ) (hκ : ∀ i, 0 < κ i)
-    (i : Fin m) :
-    finiteDiagonalImplicitFeedbackTrajectory τ λ κ
-      (fun k => λ * 0 / κ k) (fun _ => fun k => 0) 0 i =
-      0 := by
-  simp [finiteDiagonalImplicitFeedbackTrajectory,
-    finiteConnectionTrajectory]
-
 end CRPCRD.Omnidirectional
