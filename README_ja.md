@@ -326,3 +326,8 @@ CRPCRD.FiniteDimensionalIsometryExtension では、Mathlib の LinearIsometry.ex
 ### 要因計画による位相コントラストと nuisance 項の相殺
 
 `CRPCRD/FiniteFactorialPhaseContrast.lean` を追加し、命題14.1の4条件 double-odd contrast を形式化した。準備した位相流とループ向きの積に対応する項が正確に `k₀ A` を与え、ループだけに依存する項と準備だけに依存する項が相殺されることを証明した。全体の contrast は `k₀ A` と残差相互作用の contrast の和となり、いずれか一方の符号に対して偶関数である残差も相殺される。位相流反転・ループ反転はいずれも理想信号の符号を反転し、整列勾配条件 `A = 0` は代数的 null となる。物理的な短時間 radial profile と実験検証は証明対象外。Leanビルド検証は未実施。
+
+
+### 有限次元ベクトル接続の feedback
+
+`CRPCRD/FiniteVectorConnectionFeedback.lean` を追加し、離散 feedback のスカラー評価を有限個の対角接続モードへ拡張した。各座標は固有の減衰係数 `rᵢ` を持ち、`0 ≤ rᵢ < 1` とモードごとの readout 有界性から、有限時刻の幾何級数評価と一様上界 `|aᵢ(n)| ≤ |aᵢ(0)| + |λ| Cᵢ/(1-rᵢ)` を証明した。全モードで共通の readout 上界を使う場合も示した。これは定理11.1の接続評価の有限対角減衰版であり、非対角の正定値結合行列および連続 trace-class ODE は未完了。Leanビルド検証は未実施。
