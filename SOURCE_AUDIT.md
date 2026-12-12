@@ -1777,3 +1777,8 @@ The observation-fiber equivalence is also lifted to an arbitrary indexed family 
 `FiniteNonlinearMemory.lean` adds a perturbation estimate allowing nonidentical initial unresolved states. At step n, the bound is the propagated initial discrepancy `(|A|+Ly)^n D₀` plus the accumulated resolved-input discrepancy multiplied by the exact finite geometric sum. This finite-horizon estimate does not require a strict contraction factor; it is distinct from the uniform-in-time contraction result. Lean build verification is pending.
 
 A further uniform estimate permits an initial unresolved discrepancy bounded by D₀. Under the same strict contraction condition, all future discrepancies are bounded by D₀ + (|B|+Lx)δ/(1−|A|−Ly), separating the nondecaying initial-error allowance from the persistent input contribution.
+
+
+### Proposition 11.2 — discrete inverse transport and path reversal
+
+`FinitePullbackConnection.lean` now defines the reverse vertex sequence of a finite path and proves that it returns to the original starting vertex. For an antisymmetric real edge connection, additive transport along the reversed path is exactly the negative of transport along the original path. Together with the existing pullback, gauge endpoint-shift, closed-loop gauge-invariance, and concatenation identities, this completes the basic finite Abelian path laws at the cochain level. It remains a discrete graph result; smooth path integrals, non-Abelian path ordering, and continuum bundle holonomy are not formalized. Lean build verification is pending.
