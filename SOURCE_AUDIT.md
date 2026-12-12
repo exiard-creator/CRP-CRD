@@ -1464,3 +1464,7 @@ Under `⟨Kz,z⟩ ≥ κ₀‖z‖²` with `κ₀ > 0`, the finite-dimensional i
 ### Constant-forcing implicit trajectory
 
 The coercive geometric estimate is extended to a constant-forcing recurrence relative to a supplied equilibrium `q`: if `uₙ = uₙ₊₁ + τK(uₙ₊₁−q)`, then `(1+τκ₀)ⁿ‖uₙ−q‖ ≤ ‖u₀−q‖`. This follows by subtracting `q` and applying the homogeneous iterated resolvent estimate. It covers a constant-readout forced implicit step, not arbitrary time-dependent forcing or the continuous trace-class dynamics. Lean build verification is pending.
+
+### Time-dependent forcing and discrete variation of constants
+
+For the finite-dimensional implicit scheme `uₙ₊₁ = Rτ⁻¹(uₙ + τfₙ₊₁)`, the module now proves `‖uₙ‖ ≤ ‖u₀‖ + τ∑ₖ₌₁ⁿ‖fₖ‖` for arbitrary time-dependent forcing. This follows from inverse-resolvent nonexpansiveness and the triangle inequality and does not require a constant equilibrium. It is a finite-horizon discrete estimate, not the continuous-time integral formula or trace-class well-posedness theorem. Lean build verification is pending.
