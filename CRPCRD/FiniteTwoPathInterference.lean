@@ -151,6 +151,40 @@ theorem twoPathAnglePhase_eq_one_iff_sin_half_eq_zero
       Complex.normSq_eq_zero.mp hzero
     exact (sub_eq_zero.mp hsub).symm
 
+
+/-- The angular phase is the identity exactly at integer full
+turns, δ = 2nπ. -/
+theorem twoPathAnglePhase_eq_one_iff_integer_turns
+    (δ : ℝ) :
+    twoPathAnglePhase δ = 1 ↔
+      ∃ n : ℤ, δ = 2 * (n : ℝ) * Real.pi := by
+  rw [twoPathAnglePhase_eq_one_iff_sin_half_eq_zero,
+    Real.sin_eq_zero_iff]
+  constructor
+  · rintro ⟨n, hn⟩
+    refine ⟨n, ?_⟩
+    calc
+      δ = 2 * (δ / 2) := by ring
+      _ = 2 * ((n : ℝ) * Real.pi) := by rw [hn]
+  · rintro ⟨n, hn⟩
+    refine ⟨n, ?_⟩
+    rw [hn]
+    ring
+
+/-- The dark-fringe readout is recovered precisely away from
+integer full-turn phase shifts. -/
+theorem darkFringeState_shifted_readout_angle_ne_zero_iff_not_integer_turns
+    {A δ : ℝ} (hA : 0 < A) :
+    twoPathReadout
+      (twoPathPhaseShift (twoPathAnglePhase δ)
+        (darkFringeState A)) ≠ 0 ↔
+      ¬ ∃ n : ℤ, δ = 2 * (n : ℝ) * Real.pi := by
+  rw [darkFringeState_shifted_readout_angle_ne_zero_iff hA,
+    ← twoPathAnglePhase_eq_one_iff_sin_half_eq_zero,
+    twoPathAnglePhase_eq_one_iff_integer_turns]
+  simp
+
+
 /-- For positive A, angular phase control recovers a nonzero
 readout exactly when sin(δ/2) is nonzero. -/
 theorem darkFringeState_shifted_readout_angle_ne_zero_iff
