@@ -137,9 +137,11 @@ theorem finiteWeightedSampleKernel_diagonal_re {N : ℕ}
       w.value i * (K.kernel i i).re := by
   have hdiag := finiteComplexPositiveKernel_diagonal_nonneg K i
   have hK : K.kernel i i = (K.kernel i i).re := by
-    apply Complex.ext <;> simp [hdiag.2]
-  simp only [finiteWeightedSampleKernel, hK,
-    Complex.ofReal_mul, Complex.ofReal_re]
+    apply Complex.ext
+    · rfl
+    · exact hdiag.2
+  rw [finiteWeightedSampleKernel, hK]
+  simp only [Complex.ofReal_mul, Complex.ofReal_re]
   have hsqrt :
       Real.sqrt (w.value i) * Real.sqrt (w.value i) =
         w.value i := by
@@ -208,7 +210,8 @@ theorem finiteWeightedSampleKernel_hermitian {N : ℕ}
     finiteWeightedSampleKernel K.kernel w j i =
       star (finiteWeightedSampleKernel K.kernel w i j) := by
   simp only [finiteWeightedSampleKernel, star_mul,
-    Complex.conj_ofReal, K.hermitian]
+    Complex.conj_ofReal]
+  rw [K.hermitian i j]
   ring
 
 /--
@@ -228,7 +231,7 @@ theorem finiteWeightedSampleKernel_quadratic_eq {N : ℕ}
   apply Finset.sum_congr rfl
   intro j hj
   simp only [star_mul, Complex.conj_ofReal]
-  ring
+  ring_nf
 
 /-- Nonnegative sampling preserves positivity of a finite complex kernel. -/
 theorem finiteWeightedSampleKernel_positive {N : ℕ}

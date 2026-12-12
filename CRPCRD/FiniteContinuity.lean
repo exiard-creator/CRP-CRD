@@ -163,6 +163,7 @@ theorem finiteCutFlux_complement
     finiteCutFlux J Sᶜ = -finiteCutFlux J S := by
   classical
   unfold finiteCutFlux
+  simp [Finset.compl]
   calc
     (∑ i ∈ Sᶜ, ∑ j ∈ S, J i j) =
         ∑ i ∈ Sᶜ, ∑ j ∈ S, -J j i := by

@@ -110,10 +110,14 @@ theorem sameFiber_future_separation
     B (σ₁ - σ₂) = 0 ∧
       B (U tstar (σ₁ - σ₂)) ≠ 0 := by
   constructor
-  · rw [B.map_sub, hinitial, sub_self]
-  · have hdiff : B (U tstar σ₁ - U tstar σ₂) ≠ 0 :=
+  · have hsub : B (σ₁ - σ₂) = B σ₁ - B σ₂ := map_sub B σ₁ σ₂
+    rw [hsub, hinitial, sub_self]
+  · have hdiff : B (U tstar σ₁) - B (U tstar σ₂) ≠ 0 :=
       sub_ne_zero.mpr hfuture
-    rw [(U tstar).map_sub, B.map_sub]
+    have hsub : B (U tstar (σ₁ - σ₂)) =
+        B (U tstar σ₁) - B (U tstar σ₂) := by
+      rw [map_sub, map_sub]
+    rw [hsub]
     exact hdiff
 
 /--
@@ -155,7 +159,7 @@ theorem sameObservation_iff_difference_mem_kernel
     have hzero : B (σ₁ - σ₂) = 0 :=
       LinearMap.mem_ker.mp h
     have hsub : B σ₁ - B σ₂ = 0 := by
-      simpa only [B.map_sub] using hzero
+      simpa only [map_sub] using hzero
     exact sub_eq_zero.mp hsub
 
 /--
@@ -238,7 +242,7 @@ theorem twoStatePredictionErrorLowerBound
         dist_triangle _ _ _
       _ = dist (target s₁) (predictor (B s₁)) +
             dist (target s₂) (predictor (B s₂)) := by
-          rw [hpredictor, dist_comm]
+          rw [hpredictor, dist_comm (predictor (B s₂)) (target s₂)]
   have h₁ := le_max_left
     (dist (target s₁) (predictor (B s₁)))
     (dist (target s₂) (predictor (B s₂)))
