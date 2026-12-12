@@ -506,7 +506,12 @@ from the first paper:
   both. The regular-level-set theorem, smooth embedded nodal-line
   structure, tangent-kernel identification, and metric Hodge-dual
   statement remain unformalized.
-- Proposition 22.14: the normal nodal-line velocity formula remains
+- Proposition 22.14: FiniteNodalVelocity.lean formalizes the finite
+  coordinate normal-velocity construction for independent real and
+  imaginary gradients. It proves the two differentiated nodal
+  constraints and orthogonality to the generated nodal direction.
+  Uniqueness of the normal representative, smooth nodal-line
+  existence/transport, and the full manifold statement remain
   unformalized.
 - Propositions 22.15–22.16: FiniteWinding.lean proves a finite
   phase-lift endpoint identity only; continuous integer degree,
