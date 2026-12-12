@@ -19,9 +19,9 @@ realization of the evolution family is assumed here.
 namespace CRPCRD
 
 variable {R V W T : Type*}
-variable [Semiring R]
-variable [AddCommMonoid V] [Module R V]
-variable [AddCommMonoid W] [Module R W]
+variable [Ring R]
+variable [AddCommGroup V] [Module R V]
+variable [AddCommGroup W] [Module R W]
 
 /--
 Future-readout test (Theorem 6.2).
@@ -101,7 +101,7 @@ one allowed evolution, their difference is initially invisible and
 becomes visible under that evolution.
 -/
 theorem sameFiber_future_separation
-    [Ring R] [AddCommGroup V] [AddCommGroup W]
+    
     (U : T → V →ₗ[R] V)
     (B : V →ₗ[R] W)
     (σ₁ σ₂ : V) (tstar : T)
@@ -125,7 +125,7 @@ A linear evolution that separates one observation fiber cannot
 preserve the observation kernel.
 -/
 theorem sameFiber_separation_breaks_invariance
-    [Ring R] [AddCommGroup V] [AddCommGroup W]
+    
     (U : T → V →ₗ[R] V)
     (B : V →ₗ[R] W)
     (σ₁ σ₂ : V) (tstar : T)
@@ -148,7 +148,7 @@ belongs to the kernel of the observation map. Thus every nonempty
 observation fiber is a translate of the kernel.
 -/
 theorem sameObservation_iff_difference_mem_kernel
-    [Ring R] [AddCommGroup V] [AddCommGroup W]
+    
     (B : V →ₗ[R] W) (σ₁ σ₂ : V) :
     B σ₁ = B σ₂ ↔ σ₁ - σ₂ ∈ LinearMap.ker B := by
   constructor
@@ -167,7 +167,7 @@ A state lies in the observation fiber of σ₀ exactly when its
 difference from σ₀ lies in the observation kernel.
 -/
 theorem observationFiber_eq_translate_kernel
-    [Ring R] [AddCommGroup V] [AddCommGroup W]
+    
     (B : V →ₗ[R] W) (σ σ₀ : V) :
     B σ = B σ₀ ↔ σ - σ₀ ∈ LinearMap.ker B :=
   sameObservation_iff_difference_mem_kernel B σ σ₀

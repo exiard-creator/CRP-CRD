@@ -195,7 +195,7 @@ theorem cross3_normal_cross_orthogonal_eq_zero
 /-- The squared coordinate norm is always nonnegative. -/
 theorem normSq3_nonneg (a : Vec3) : 0 ≤ normSq3 a := by
   unfold normSq3 dot3
-  positivity
+  nlinarith [sq_nonneg (a 0), sq_nonneg (a 1), sq_nonneg (a 2)]
 
 /--
 Cauchy–Schwarz in the coordinate inner product, derived from
