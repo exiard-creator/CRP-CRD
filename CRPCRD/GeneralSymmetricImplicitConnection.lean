@@ -227,4 +227,36 @@ theorem symmetricImplicitConnection_resolvent_coercive_bound
     exact le_of_mul_le_mul_right hprod hdypos
 
 
+/-- Iterating the coercive implicit step gives a geometric decay
+estimate at every discrete time. If each consecutive pair satisfies
+u n = u (n+1) + τ K (u (n+1)), then
+(1 + τ κ₀)^n ‖u n‖ ≤ ‖u 0‖.
+-/
+theorem symmetricImplicitConnection_resolvent_iterated_bound
+    (K : E →ₗ[ℝ] E)
+    (κ₀ τ : ℝ) (hκ : 0 < κ₀) (hτ : 0 ≤ τ)
+    (hcoercive : ∀ z, κ₀ * ‖z‖ ^ 2 ≤ @inner ℝ E _ (K z) z)
+    (u : ℕ → E)
+    (hstep : ∀ n, u n = u (n + 1) + τ • K (u (n + 1))) :
+    ∀ n, (1 + τ * κ₀) ^ n * ‖u n‖ ≤ ‖u 0‖ := by
+  have hfactor : 0 ≤ 1 + τ * κ₀ := by positivity
+  intro n
+  induction n with
+  | zero =>
+      simp
+  | succ n ih =>
+      have hlocal :=
+        symmetricImplicitConnection_resolvent_coercive_bound
+          K κ₀ τ hκ hτ hcoercive (u n) (u (n + 1)) (hstep n)
+      calc
+        (1 + τ * κ₀) ^ (n + 1) * ‖u (n + 1)‖ =
+            (1 + τ * κ₀) ^ n *
+              ((1 + τ * κ₀) * ‖u (n + 1)‖) := by
+                rw [pow_succ]
+                ring
+        _ ≤ (1 + τ * κ₀) ^ n * ‖u n‖ :=
+          mul_le_mul_of_nonneg_left hlocal (pow_nonneg hfactor n)
+        _ ≤ ‖u 0‖ := ih
+
+
 end CRPCRD.Omnidirectional
