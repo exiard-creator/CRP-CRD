@@ -335,3 +335,8 @@ The finite spectral module now also includes a diagonal heat evolution `finiteMo
 ### Finite multiview normal-equation promotion and error bound
 
 `CRPCRD/FiniteMultiviewPromotion.lean` formalizes the finite-dimensional core of Propositions 6.2 and 6.4. For a self-adjoint information operator H and normal-equation solution `H x₀ = b`, positive definiteness makes x₀ the unique minimizer of the quadratic reconstruction objective. A coercivity lower bound `m‖e‖² ≤ ⟨He,e⟩` yields the squared error estimate `m²‖x̂−x*‖² ≤ ‖H x̂−b‖²`. This isolates the linear-algebraic promotion and stability argument; the calibrated-ray projector assembly, visibility likelihood, and Gaussian covariance interpretation are not yet formalized. Lean build verification is pending.
+
+
+### Factorial phase contrast and nuisance cancellation
+
+`CRPCRD/FiniteFactorialPhaseContrast.lean` formalizes Proposition 14.1's four-cell double-odd contrast. It proves that the bilinear prepared-flow × loop-orientation term contributes exactly `k₀ A`, while loop-only and preparation-only terms cancel. The full contrast equals `k₀ A` plus the residual interaction contrast; residual terms even in either factor cancel as well. Flow reversal and loop reversal each reverse the ideal signal, and the aligned-gradient setting `A = 0` is an algebraic null. This is the finite algebraic identity only; the physical short-time radial profile and experimental validation remain outside the proof. Lean build verification is pending.
