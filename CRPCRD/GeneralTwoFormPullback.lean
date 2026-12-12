@@ -185,4 +185,36 @@ theorem pullbackTwoForm_add
   simp [pullbackTwoForm,
     ContinuousAlternatingMap.compContinuousLinearMap_apply]
 
+
+/-- Affine pullback formula for the degree-two curvature interface. -/
+theorem pullbackTwoForm_affine
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (L : E →L[ℝ] F) (b : F)
+    (hq : ∀ y, q y = L y + b)
+    (Ω : RealTwoForm F) (x : E) :
+    pullbackTwoForm q Ω x = Ω.compContinuousLinearMap L := by
+  exact pullbackDifferentialForm_affine q L b hq Ω x
+
+/-- Scalar homogeneity for the degree-two curvature pullback. -/
+theorem pullbackTwoForm_smul
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (r : ℝ) (Ω : RealTwoForm F) (x : E) :
+    pullbackTwoForm q (r • Ω) x =
+      r • pullbackTwoForm q Ω x := by
+  exact pullbackDifferentialForm_smul q r Ω x
+
+/-- The pullback of the zero two-form is zero. -/
+theorem pullbackTwoForm_zero
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (x : E) :
+    pullbackTwoForm q (0 : RealTwoForm F) x = 0 := by
+  exact pullbackDifferentialForm_zero q x
+
+
 end CRPCRD.Omnidirectional
