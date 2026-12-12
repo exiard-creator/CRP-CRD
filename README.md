@@ -855,3 +855,7 @@ The internal backtrack reduction is also recorded at the level of path endpoints
 ### Finite simplicial curvature and boundary cancellation
 
 - `CRPCRD/FiniteSimplicialCurvature.lean` — Defines oriented triangle curvature as the sum of an edge connection and proves exact gauge invariance, compatibility with vertex-map pullback, and orientation reversal under antisymmetry. It also proves cancellation of the alternating sum over the four faces of a tetrahedron. These are finite simplicial cochain identities related to the circulation-curvature and pullback statements in Propositions 22.17 and 11.2. They do not formalize differential forms, the continuum Stokes theorem, or continuum holonomy.
+
+### Quadrilateral triangulation and closed-path holonomy
+
+- `CRPCRD/FiniteSimplicialCurvature.lean` now proves that the boundary circulation of a quadrilateral is recovered from either of its two diagonal triangulations, and hence that the summed triangle curvature is independent of the chosen diagonal. It also exposes gauge invariance of additive holonomy on an arbitrary finite closed path. These are finite cochain identities, not a continuum Stokes theorem.

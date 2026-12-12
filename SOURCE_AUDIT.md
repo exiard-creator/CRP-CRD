@@ -2047,3 +2047,20 @@ The source equations were checked directly against the supplied PDFs.
 The module has been committed, but the pinned Lean 4.19.0 / Mathlib
 build has not been run in this environment. No build-success claim is
 made.
+
+## Quadrilateral subdivision and finite closed-path holonomy
+
+The finite simplicial curvature module was extended with:
+- the oriented quadrilateral boundary circulation;
+- its decomposition into two oriented triangle curvatures along
+  either diagonal;
+- equality of the two diagonal decompositions, assuming edge
+  antisymmetry;
+- gauge invariance of additive holonomy on any finite closed path.
+
+These statements refine the finite cochain analogue of the circulation
+and curvature relation in Proposition 22.17, equation (252). They do
+not establish independence under arbitrary smooth surface
+triangulations or the continuum Stokes theorem. The closed-path result
+uses the endpoint telescoping identity for an exact discrete gauge
+change; it is not a theorem about general continuous connections.
