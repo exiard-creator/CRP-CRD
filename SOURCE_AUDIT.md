@@ -761,7 +761,7 @@ current formalization:
 - Theorem 10.3: FiniteNonlinearMemory.lean covers discrete causal
   history dependence and exact accumulated memory. The continuum
   nonlinear Volterra equation and its Fréchet-derivative kernel remain.
-- Proposition 10.4: FiniteReturnEnergyLedger.lean formalizes a finite orthogonal energy-balance ledger. Given separate full-state and resolved-state balances with zero initial unresolved state, it derives the exact negative unresolved-energy plus unresolved-dissipation return identity and its nonpositive sign under nonnegative dissipation. The incompressible Navier–Stokes energy equality, projection commuting with the Laplacian, and continuum boundary hypotheses remain unformalized.
+- Proposition 10.4: FiniteReturnEnergyLedger.lean formalizes a finite orthogonal energy-balance ledger. Given separate full-state and resolved-state balances with zero initial unresolved state, it derives the exact negative unresolved-energy plus unresolved-dissipation return identity and its nonpositive sign under nonnegative dissipation. The module also supplies a two-coordinate counterexample: a Euclidean-skew rotation has zero unweighted energy rate but opposite rates at two states under one fixed positive diagonal weighted metric. The incompressible Navier–Stokes energy equality, projection commuting with the Laplacian, nonlinear weighted flux terms, and continuum boundary hypotheses remain unformalized.
 - Theorem 11.1: FiniteUnitaryFeedback.lean covers a two-level
   diagonal-unitary density update, its coupled finite iteration,
   and an explicit-Euler scalar connection equation with positive
