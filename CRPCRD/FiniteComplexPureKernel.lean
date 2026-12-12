@@ -1,0 +1,137 @@
+import Mathlib
+import CRPCRD.FiniteComplexGramKernel
+
+/-!
+# Finite complex pure relation kernels
+
+A finite sesquilinear specialization of Proposition 4.2 in
+"Omnidirectional Complementary Relational Dynamics".
+
+The kernel is the rank-one Gram kernel
+  Γ(i,j) = conj(ψ(i)) * ψ(j).
+Its quadratic form is an absolute square, and its associated
+finite integral operator has range exactly the one-dimensional
+span of the conjugate feature vector when ψ is nonzero.
+
+The conjugation follows the Hermitian convention used in the proof
+of Proposition 4.3. This module makes no continuum or bundle claim.
+-/
+
+namespace CRPCRD.Omnidirectional
+
+/-- The complex pure relation kernel with the Hermitian convention. -/
+def finiteComplexPureKernel {N : ℕ}
+    (ψ : Fin N → ℂ) (i j : Fin N) : ℂ :=
+  Complex.conj (ψ i) * ψ j
+
+/-- The finite complex operator associated with the pure kernel. -/
+def finiteComplexPureKernelOperator {N : ℕ}
+    (ψ f : Fin N → ℂ) : Fin N → ℂ :=
+  fun i => ∑ j, finiteComplexPureKernel ψ i j * f j
+
+/-- The rank-one operator factors through one scalar pairing. -/
+theorem finiteComplexPureKernelOperator_factorization {N : ℕ}
+    (ψ f : Fin N → ℂ) :
+    finiteComplexPureKernelOperator ψ f =
+      (∑ j, ψ j * f j) • (fun i => Complex.conj (ψ i)) := by
+  funext i
+  simp only [finiteComplexPureKernelOperator, Pi.smul_apply, smul_eq_mul,
+    finiteComplexPureKernel]
+  rw [← Finset.mul_sum]
+  
+/-- The operator's output always belongs to the span of its defining
+conjugate feature vector. -/
+theorem finiteComplexPureKernelOperator_mem_span {N : ℕ}
+    (ψ f : Fin N → ℂ) :
+    finiteComplexPureKernelOperator ψ f ∈
+      Submodule.span ℂ ({fun i => Complex.conj (ψ i)} :
+        Set (Fin N → ℂ)) := by
+  rw [finiteComplexPureKernelOperator_factorization]
+  exact Submodule.smul_mem
+    (Submodule.span ℂ ({fun i => Complex.conj (ψ i)} :
+      Set (Fin N → ℂ)))
+    (∑ j, ψ j * f j)
+    (Submodule.subset_span (by simp))
+
+/-- If the state vector is nonzero, the operator range spans exactly
+one dimension. -/
+theorem finiteComplexPureKernelOperator_range_eq_span_of_nonzero
+    {N : ℕ} (ψ : Fin N → ℂ) (hψ : ψ ≠ 0) :
+    Submodule.span ℂ (Set.range (finiteComplexPureKernelOperator ψ)) =
+      Submodule.span ℂ ({fun i => Complex.conj (ψ i)} :
+        Set (Fin N → ℂ)) := by
+  apply le_antisymm
+  · apply Submodule.span_le.mpr
+    rintro y ⟨f, rfl⟩
+    exact finiteComplexPureKernelOperator_mem_span ψ f
+  · apply Submodule.span_le.mpr
+    intro y hy
+    have hyEq : y = (fun i => Complex.conj (ψ i)) := by
+      simpa using hy
+    rw [hyEq]
+    have hex : ∃ i, ψ i ≠ 0 := by
+      by_contra hnot
+      push_neg at hnot
+      apply hψ
+      funext i
+      exact hnot i
+    obtain ⟨i, hi⟩ := hex
+    let f : Fin N → ℂ := fun j =>
+      if j = i then (ψ i)⁻¹ else 0
+    have hpair : (∑ j, ψ j * f j) = 1 := by
+      simp [f, hi]
+    have hout :
+        finiteComplexPureKernelOperator ψ f =
+          (fun j => Complex.conj (ψ j)) := by
+      rw [finiteComplexPureKernelOperator_factorization, hpair]
+      simp
+    exact Submodule.subset_span ⟨f, hout⟩
+
+/-- The finite complex pure kernel is Hermitian. -/
+theorem finiteComplexPureKernel_hermitian {N : ℕ}
+    (ψ : Fin N → ℂ) (i j : Fin N) :
+    finiteComplexPureKernel ψ j i =
+      Complex.conj (finiteComplexPureKernel ψ i j) := by
+  simp [finiteComplexPureKernel, Complex.conj_mul]
+  ring
+
+/-- The pure-kernel quadratic form is exactly the squared magnitude
+of the feature pairing. -/
+theorem finiteComplexPureKernel_quadratic_eq_normSq {N : ℕ}
+    (ψ c : Fin N → ℂ) :
+    finiteComplexKernelQuadratic (finiteComplexPureKernel ψ) c =
+      (Complex.normSq (∑ i, c i * ψ i) : ℂ) := by
+  have hkernel :
+      finiteComplexPureKernel ψ =
+        finiteComplexGramKernel (fun i (_ : Fin 1) => ψ i) := by
+    funext i j
+    simp [finiteComplexPureKernel, finiteComplexGramKernel]
+  rw [hkernel, finiteComplexGramQuadratic_eq_factorized]
+  simp [finiteComplexGramFactorized, Complex.normSq]
+
+/-- The finite complex pure kernel is positive semidefinite. -/
+theorem finiteComplexPureKernel_positive {N : ℕ}
+    (ψ c : Fin N → ℂ) :
+    0 ≤
+      (finiteComplexKernelQuadratic (finiteComplexPureKernel ψ) c).re ∧
+      (finiteComplexKernelQuadratic (finiteComplexPureKernel ψ) c).im = 0 := by
+  rw [finiteComplexPureKernel_quadratic_eq_normSq]
+  exact ⟨Complex.normSq_nonneg _, by simp⟩
+
+/-- The diagonal of the pure kernel is the coordinate squared
+magnitude, hence is real and nonnegative. -/
+theorem finiteComplexPureKernel_diagonal {N : ℕ}
+    (ψ : Fin N → ℂ) (i : Fin N) :
+    finiteComplexPureKernel ψ i i =
+      (Complex.normSq (ψ i) : ℂ) := by
+  rw [finiteComplexPureKernel, ← Complex.normSq_eq_conj_mul_self]
+
+/-- A normalized finite pure state has unit total diagonal mass. -/
+theorem finiteComplexPureKernel_trace_eq_one {N : ℕ}
+    (ψ : Fin N → ℂ)
+    (hnorm : ∑ i, Complex.normSq (ψ i) = 1) :
+    (∑ i, finiteComplexPureKernel ψ i i) = 1 := by
+  simp_rw [finiteComplexPureKernel_diagonal]
+  exact_mod_cast hnorm
+
+end CRPCRD.Omnidirectional
