@@ -619,3 +619,8 @@ Added `CRPCRD/FiniteTransverseShearCreation.lean`, formalizing the pointwise coo
 `FiniteNonlinearMemory.lean` now also proves a finite-horizon perturbation bound when the two unresolved trajectories may start from different initial values. The bound separates the propagated initial discrepancy, `(|A|+Ly)^n D₀`, from the accumulated resolved-input discrepancy, represented by an exact finite geometric sum. Unlike the uniform contraction estimate, this finite-time statement does not require `|A|+Ly<1`; it only uses nonnegative Lipschitz constants and the stated uniform input bound. Lean build verification is pending.
 
 Under the same strict contraction condition, a second estimate now allows a nonzero initial discrepancy bounded by D₀. The uniform bound becomes D₀ + (|B|+Lx)δ/(1−|A|−Ly), separating the initial-state contribution from the persistent input sensitivity.
+
+
+### Discrete path reversal
+
+`CRPCRD/FinitePullbackConnection.lean` now also defines path reversal and proves that the reversed path returns to its starting vertex. For an antisymmetric real edge connection, reversing a finite path negates its additive transport. This complements the existing gauge invariance, pullback, and path-concatenation laws. The result is a finite Abelian graph analogue, not a proof for smooth or non-Abelian connections. Lean build verification is pending.
