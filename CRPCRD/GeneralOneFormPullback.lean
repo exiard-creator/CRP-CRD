@@ -50,6 +50,25 @@ def addExactGaugeTerm
     (A : RealOneForm E) (χ : E → ℝ) : RealOneForm E :=
   fun x => A x + exactRealOneForm χ x
 
+
+/-- For an affine map y ↦ L y + b, the pullback of a one-form
+at x is the one-form at L x + b precomposed with L. -/
+theorem pullbackOneForm_affine
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (L : E →L[ℝ] F) (b : F)
+    (hq : ∀ y, q y = L y + b)
+    (A : RealOneForm F) (x : E) :
+    pullbackOneForm q A x = (A (L x + b)).comp L := by
+  have hqEq : q = fun y => L y + b := funext hq
+  have hqderiv : fderiv ℝ q x = L := by
+    rw [hqEq, fderiv_add L.differentiableAt
+      (differentiableAt_const b)]
+    simp
+  simp [pullbackOneForm, hq x, hqderiv]
+
+
 /-- Pullback is additive in the one-form. -/
 theorem pullbackOneForm_add
     {E F : Type*}

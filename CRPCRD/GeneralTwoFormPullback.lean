@@ -107,6 +107,29 @@ theorem pullbackDifferentialForm_zero
     ContinuousAlternatingMap.compContinuousLinearMap_apply]
 
 
+
+/-- For an affine map y ↦ L y + b, pullback of a differential
+form is composition with the fixed linear part L. The translation
+does not act on tangent vectors. -/
+theorem pullbackDifferentialForm_affine
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (L : E →L[ℝ] F) (b : F)
+    (hq : ∀ y, q y = L y + b)
+    {k : ℕ} (ω : RealDifferentialForm F k) (x : E) :
+    pullbackDifferentialForm q ω x =
+      ω.compContinuousLinearMap L := by
+  have hqEq : q = fun y => L y + b := funext hq
+  have hqderiv : fderiv ℝ q x = L := by
+    rw [hqEq, fderiv_add L.differentiableAt
+      (differentiableAt_const b)]
+    simp
+  ext v
+  simp [pullbackDifferentialForm, hqderiv,
+    ContinuousAlternatingMap.compContinuousLinearMap_apply]
+
+
 /-- A continuous real two-form on a real normed vector space. -/
 abbrev RealTwoForm (E : Type*)
     [NormedAddCommGroup E] [NormedSpace ℝ E] :=

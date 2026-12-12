@@ -12,9 +12,10 @@ a C² exact gauge shift.
 
 The result is local on real normed vector spaces. It proves
 curvature naturality for affine pullbacks, including continuous
-linear maps. It is not a construction of a principal-bundle
-connection, and it does not establish naturality for general
-nonlinear smooth maps, Stokes' theorem, or holonomy by integration.
+linear maps, and closedness of pulled-back exact one-forms under the
+stated regularity assumptions. It is not a construction of a
+principal-bundle connection; general nonlinear curvature naturality,
+Stokes' theorem, and holonomy by integration remain outside this module.
 -/
 
 namespace CRPCRD.Omnidirectional

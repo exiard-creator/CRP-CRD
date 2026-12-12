@@ -16,11 +16,11 @@ antisymmetry, vanishing on repeated arguments, and linearity in each
 tangent argument, together with the vanishing for constant one-forms.
 
 This is the pointwise first-derivative formula for dA. Under a C²
-assumption, the module also proves that the exterior derivative of an
-exact one-form vanishes, using symmetry of the second Fréchet
-derivative. Naturality under arbitrary nonlinear pullbacks, Stokes'
-theorem, and the identification with the curvature of a connection
-on a general bundle remain outside this file.
+assumption, the module proves that the exterior derivative of an exact
+one-form vanishes. Pullback naturality is established for affine maps,
+and pulled-back exact forms are closed under the stated regularity
+conditions. General nonlinear pullback naturality, Stokes' theorem,
+and exterior differentiation on general bundles remain outside this file.
 -/
 
 namespace CRPCRD.Omnidirectional
