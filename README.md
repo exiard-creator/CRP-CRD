@@ -580,3 +580,5 @@ The finite-dimensional complex inner-product-space version now discharges the un
 ### Factorial-contrast residual error envelope
 
 Proposition 14.1's finite four-cell contrast now has a deterministic absolute-error bound: the magnitude of the residual contrast is no greater than the arithmetic mean of the four corner residual magnitudes. This makes the algebraic cancellation result quantitative without assuming a statistical noise model. It is an exact finite-sample inequality, not an experimental uncertainty estimate.
+
+A corollary now turns this into a uniform guarantee: if each of the four corner residuals is bounded in absolute value by ε, then the normalized contrast error is also bounded by ε.
