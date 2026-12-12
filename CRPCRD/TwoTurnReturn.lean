@@ -139,6 +139,12 @@ theorem ordinaryAngleAction_add
   congr 1
   ring
 
+/-- Ordinary complex exchange changes sign at a phase angle π. -/
+theorem ordinaryAngleAction_pi
+    (J : SpinorComplexStructure) (ψ : Spinor2) :
+    ordinaryAngleAction J Real.pi ψ = -ψ := by
+  simp [ordinaryAngleAction]
+
 /-- Ordinary complex exchange returns after a 2π phase cycle. -/
 theorem ordinaryAngleAction_two_pi
     (J : SpinorComplexStructure) (ψ : Spinor2) :
