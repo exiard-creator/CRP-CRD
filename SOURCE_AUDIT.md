@@ -1862,3 +1862,30 @@ Verification: source equations and hypotheses were checked against
 the attached September 21, 2026 paper. The new Lean module and the
 updated root import have not been run through the pinned Lean 4.19.0 /
 Mathlib build in this environment. No claim of build success is made.
+
+
+## Proposition 8.3 — transported relational comparison under gauge changes
+
+Source: "Omnidirectional Complementary Relational Dynamics", Section 8.2,
+Proposition 8.3, equations (59)--(61) (PDF pp. 15--16).
+
+`CRPCRD/GeneralTransportedRelationalComparison.lean` formalizes the
+gauge-invariance mechanism of equation (60) on finite paths. The source
+uses a Hermitian line bundle with U(1) connection and a path integral.
+The Lean extension instead uses an arbitrary group, group-valued edge
+transports, and vertex representatives. It proves that path transport
+changes by the endpoint gauge element and inverse starting gauge
+element, and that the transported endpoint-to-startpoint comparison
+is invariant under the simultaneous gauge transformation.
+
+The arbitrary-group statement is an algebraic generalization of the
+endpoint-cancellation identity. It is not a construction of the
+source's continuous line bundle or differential connection. Equation
+(61), which identifies the ratio of two continuum path comparisons
+with inverse loop holonomy, is not claimed here; nor are smooth
+curvature, Stokes' theorem, or continuous path integration formalized.
+
+Verification: the source definition and gauge law were checked against
+the attached paper, Section 8.2. The new Lean module and root import
+have not been run through the pinned Lean 4.19.0 / Mathlib build in
+this environment. No build-success claim is made.
