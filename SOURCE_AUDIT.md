@@ -1446,3 +1446,5 @@ The module also packages this as a direct two-solution theorem: for candidate eq
 ### Coercive spectral-gap estimate for the general resolvent
 
 `CRPCRD/GeneralSymmetricImplicitConnection.lean` now derives `(1 + τκ₀)‖y‖ ≤ ‖x‖` from the resolvent equation `x = y + τKy`, assuming `τ ≥ 0` and the coercivity lower bound `⟨Kz,z⟩ ≥ κ₀‖z‖²` with `κ₀ > 0`. This is the implicit-step contraction estimate corresponding to a positive smallest stiffness eigenvalue, proved abstractly on a real inner-product space and without diagonalization. It is conditional on a candidate solution and does not prove resolvent surjectivity or the continuous-time estimate (114)–(116). Lean build verification is pending.
+
+The coercive one-step estimate is now iterated along an arbitrary discrete trajectory. Under the recurrence `uₙ = uₙ₊₁ + τKuₙ₊₁`, the module proves `(1+τκ₀)ⁿ‖uₙ‖ ≤ ‖u₀‖` for every natural-number time index. The geometric decay factor is derived from the coercivity lower bound. This remains a discrete implicit-Euler statement and does not identify the limit with the continuous semigroup solution. Lean build verification is pending.
