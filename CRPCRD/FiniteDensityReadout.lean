@@ -569,8 +569,8 @@ theorem blochBallLinearDetector_not_injective
           have hβzero : β = 0 :=
             (mul_eq_zero.mp hβprod).resolve_left (ne_of_gt hscale)
           exact (hconstant ⟨hαzero, hβzero⟩).elim
-        · exact Or.inl hβprod
-      · exact Or.inr hβprod
+        · exact Or.inr hαprod
+      · exact Or.inl hβprod
     let ρ₁ : FiniteBlochBallState :=
       { x := scale * β, y := -scale * α, z := 0, valid := hball }
     have hread :
@@ -839,8 +839,8 @@ theorem hermitianDensity_bloch_roundtrip
     blochBallToHermitianDensity (hermitianDensityToBlochBall ρ) = ρ := by
   cases ρ with
   | mk a d re im trace_one positive =>
-    ext <;> simp [blochBallToHermitianDensity, hermitianDensityToBlochBall]
-    <;> nlinarith [trace_one]
+    simp [blochBallToHermitianDensity, hermitianDensityToBlochBall]
+    <;> ring
 
 /-- Matrix conversion followed by Bloch conversion recovers the point. -/
 theorem blochBall_hermitian_roundtrip
@@ -849,7 +849,7 @@ theorem blochBall_hermitian_roundtrip
   cases ρ with
   | mk x y z valid =>
     simp [blochBallToHermitianDensity, hermitianDensityToBlochBall]
-    <;> trivial
+    <;> ring
 
 /--
 Rank-one intensity on Hermitian matrix data. The encoded matrix is

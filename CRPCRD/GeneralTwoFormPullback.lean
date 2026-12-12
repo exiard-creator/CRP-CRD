@@ -380,14 +380,7 @@ theorem pullbackDifferentialForm_const
   have hqEq : q = fun _ : E => c := funext hq
   subst q
   ext v
-  classical
-  let i : Fin k := ⟨0, hk⟩
-  have hω : (ω c) (fun _ : Fin k => (0 : F)) = 0 := by
-    have h := (ω c).map_update_smul'
-      (fun _ : Fin k => (0 : F)) i (0 : ℝ) (0 : F)
-    simpa using h
-  change (ω c) (fun _ : Fin k => (0 : F)) = 0
-  exact hω
+  simp [pullbackDifferentialForm, fderiv_const]
 
 /-- The identity pullback law for arbitrary-degree forms as an
 equality of complete fields. -/
@@ -405,10 +398,10 @@ theorem pullbackDifferentialForm_const_fun
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     (q : E → F) (c : F) (hq : ∀ y, q y = c)
-    {k : ℕ} (ω : RealDifferentialForm F k) :
+    {k : ℕ} (hk : 0 < k) (ω : RealDifferentialForm F k) :
     pullbackDifferentialForm q ω = fun _ => 0 := by
   funext x
-  exact pullbackDifferentialForm_const q c hq (by omega) ω x
+  exact pullbackDifferentialForm_const q c hq hk ω x
 
 
 /-- The degree-two pullback identity law, stated pointwise. -/

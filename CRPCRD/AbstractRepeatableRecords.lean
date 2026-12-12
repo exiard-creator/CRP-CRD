@@ -54,7 +54,7 @@ theorem abstractRepeatableRecord_overlap_relation
 A complex overlap satisfying s = s*a must vanish when |a| < 1.
 -/
 theorem abstractOverlap_eq_zero_of_abs_right_lt_one
-    (s a : ℂ) (h : s = s * a) (ha : Complex.norm a < 1) :
+    (s a : ℂ) (h : s = s * a) (ha : ‖a‖ < 1) :
     s = 0 := by
   have hprod : s * (1 - a) = 0 := by
     calc
@@ -62,10 +62,9 @@ theorem abstractOverlap_eq_zero_of_abs_right_lt_one
       _ = 0 := by rw [← h]; ring
   rcases mul_eq_zero.mp hprod with hs | haone
   · exact hs
-  · have hone : a = 1 := by linarith [haone]
-    have habs : Complex.norm a = 1 := by simp [hone]
-    have : (1 : ℝ) < 1 := by simpa [habs] using ha
-    exact (lt_irrefl 1) this
+  · have hone : a = 1 := (sub_eq_zero.mp haone).symm
+    have habs : ‖a‖ = 1 := by simp [hone]
+    exact (not_lt_of_ge (le_of_eq habs)) ha
 
 /--
 If two unchanged system states write records whose overlap magnitude
