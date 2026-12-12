@@ -151,4 +151,42 @@ theorem finiteDensityDerivative_sum_eq_neg_cutFlux
   simp [finiteDensityDerivative, finiteDivergence_sum_eq_cutFlux
     J hanti S, Finset.sum_neg_distrib]
 
+
+
+/-- The outward flux of a region is the negative of the outward flux
+of its complement, provided the edge current is antisymmetric. -/
+theorem finiteCutFlux_complement
+    {n : ℕ} (J : Fin n → Fin n → ℝ)
+    (hanti : ∀ i j, J j i = -J i j)
+    (S : Finset (Fin n)) :
+    finiteCutFlux J Sᶜ = -finiteCutFlux J S := by
+  classical
+  unfold finiteCutFlux
+  calc
+    (∑ i ∈ Sᶜ, ∑ j ∈ S, J i j) =
+        ∑ i ∈ Sᶜ, ∑ j ∈ S, -J j i := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          apply Finset.sum_congr rfl
+          intro j hj
+          rw [hanti j i]
+    _ = -(∑ i ∈ Sᶜ, ∑ j ∈ S, J j i) := by
+          simp [Finset.sum_neg_distrib]
+    _ = -(∑ i ∈ S, ∑ j ∈ Sᶜ, J i j) := by
+          congr 1
+          rw [Finset.sum_comm]
+
+/-- The density-rate sums on a region and its complement cancel
+exactly. This is the partition form of finite global conservation. -/
+theorem finiteDensityDerivative_region_complement
+    {n : ℕ} (J : Fin n → Fin n → ℝ)
+    (hanti : ∀ i j, J j i = -J i j)
+    (S : Finset (Fin n)) :
+    (∑ i ∈ S, finiteDensityDerivative J i) +
+      (∑ i ∈ Sᶜ, finiteDensityDerivative J i) = 0 := by
+  rw [finiteDensityDerivative_sum_eq_neg_cutFlux J hanti S,
+    finiteDensityDerivative_sum_eq_neg_cutFlux J hanti Sᶜ,
+    finiteCutFlux_complement J hanti S]
+  ring
+
 end CRPCRD

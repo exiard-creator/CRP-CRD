@@ -802,3 +802,8 @@ The sampled phase-increment sum is additive under pointwise addition of lifted p
 ### Secant dynamics of the nodal-pair normal form
 
 `FiniteNodalCreation.lean` now proves exact finite-difference formulas for both regular branches at any two distinct positive parameter values. The positive and negative branches have equal-magnitude, opposite secant slopes, with magnitude given by the reciprocal of the sum of the two square-root scales. It also proves that the product of the absolute transverse Jacobians equals the squared separation of the branches. These identities sharpen the quantitative analysis of the displayed normal form; they do not assert differentiable branch dynamics for general nodal sets. Lean build verification remains pending.
+
+
+### Complementary-region flux balance
+
+`FiniteContinuity.lean` now proves that, for an antisymmetric finite edge current, the outward flux of a region is the negative of the outward flux of its complement. The density-rate sums over the two complementary regions therefore cancel exactly. This makes the partition form of finite global conservation explicit; it remains a finite-graph statement rather than a continuum boundary theorem. Lean build verification remains pending.
