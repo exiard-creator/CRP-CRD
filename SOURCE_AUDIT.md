@@ -1456,3 +1456,7 @@ The coercive one-step estimate is now iterated along an arbitrary discrete traje
 ### Linear-equivalence representation and inverse stability
 
 The finite-dimensional resolvent is now packaged as the linear equivalence `symmetricImplicitConnectionResolventEquiv`, obtained from injectivity of `I + τK` and the finite-dimensional injective-implies-surjective theorem. Its inverse is shown to solve the implicit equation and to be nonexpansive in norm. Hence the solution operator is an explicit Lean object with Lipschitz constant one in the positive-semidefinite case. The stronger coercive estimate remains separately available when a positive lower bound is assumed. This does not extend the surjectivity result to infinite-dimensional Hilbert spaces. Lean build verification is pending.
+
+### Sharp coercive stability of the inverse resolvent
+
+Under `⟨Kz,z⟩ ≥ κ₀‖z‖²` with `κ₀ > 0`, the finite-dimensional inverse resolvent is now proved Lipschitz with constant `1/(1+τκ₀)`. Positive semidefiniteness is derived from coercivity, and the two-solution coercive estimate is applied to the difference of the two right-hand sides. This is sharper than the general nonexpansive estimate and expresses the finite-step spectral-gap contraction at the operator level. Lean build verification is pending.
