@@ -445,3 +445,8 @@ The general symmetric implicit module now handles a constant-forcing trajectory 
 ### Time-dependent forcing: finite-horizon variation-of-constants bound
 
 The finite-dimensional implicit scheme now includes a bound for arbitrary time-dependent forcing increments. If `uₙ₊₁ = Rτ⁻¹(uₙ + τfₙ₊₁)`, the module proves `‖uₙ‖ ≤ ‖u₀‖ + τ∑ₖ₌₁ⁿ‖fₖ‖`. The proof uses nonexpansiveness of the inverse resolvent and the triangle inequality, so it does not require the forcing to be constant or to have a preselected equilibrium. This is a finite-horizon discrete variation-of-constants estimate; it is not yet the continuous-time integral estimate of Theorem 11.1.
+
+
+### Sharp one-step estimate with time-dependent forcing
+
+The coercive inverse-resolvent estimate is now applied directly to a forced step. For uₙ₊₁ = Rτ⁻¹(uₙ + τfₙ₊₁), the module proves ‖uₙ₊₁‖ ≤ (‖uₙ‖ + τ‖fₙ₊₁‖)/(1+τκ₀). Thus the homogeneous part contracts by the spectral-gap factor while the forcing contribution is attenuated by the same resolvent. This is a one-step finite-dimensional estimate; a fully iterated weighted discrete-convolution bound and the continuous-time formula remain separate targets. Lean build verification is pending.
