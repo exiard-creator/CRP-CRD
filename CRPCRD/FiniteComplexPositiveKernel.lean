@@ -59,6 +59,58 @@ theorem finiteComplexPositiveKernel_diagonal_conj {N : ℕ}
   K.hermitian i i
 
 
+
+/-- The real trace of a finite Hermitian positive kernel. -/
+def finiteComplexPositiveKernelTrace {N : ℕ}
+    (K : FiniteComplexPositiveKernel N) : ℝ :=
+  ∑ i, (K.kernel i i).re
+
+/-- The weighted trace associated with nonnegative finite sampling. -/
+def finiteWeightedPositiveKernelTrace {N : ℕ}
+    (K : FiniteComplexPositiveKernel N)
+    (w : FiniteNonnegativeWeights N) : ℝ :=
+  ∑ i, w.value i * (K.kernel i i).re
+
+/-- The trace of a finite positive kernel is nonnegative. -/
+theorem finiteComplexPositiveKernelTrace_nonneg {N : ℕ}
+    (K : FiniteComplexPositiveKernel N) :
+    0 ≤ finiteComplexPositiveKernelTrace K := by
+  unfold finiteComplexPositiveKernelTrace
+  apply Finset.sum_nonneg
+  intro i hi
+  exact (finiteComplexPositiveKernel_diagonal_nonneg K i).1
+
+/-- The weighted trace of a finite positive kernel is nonnegative. -/
+theorem finiteWeightedPositiveKernelTrace_nonneg {N : ℕ}
+    (K : FiniteComplexPositiveKernel N)
+    (w : FiniteNonnegativeWeights N) :
+    0 ≤ finiteWeightedPositiveKernelTrace K w := by
+  unfold finiteWeightedPositiveKernelTrace
+  apply Finset.sum_nonneg
+  intro i hi
+  exact mul_nonneg (w.nonneg i)
+    (finiteComplexPositiveKernel_diagonal_nonneg K i).1
+
+/-- If all sampling weights are bounded by B, the weighted trace
+is bounded by B times the original positive-kernel trace. -/
+theorem finiteWeightedPositiveKernelTrace_le {N : ℕ}
+    (K : FiniteComplexPositiveKernel N)
+    (w : FiniteNonnegativeWeights N) (B : ℝ)
+    (hweight : ∀ i, w.value i ≤ B) :
+    finiteWeightedPositiveKernelTrace K w ≤
+      B * finiteComplexPositiveKernelTrace K := by
+  unfold finiteWeightedPositiveKernelTrace finiteComplexPositiveKernelTrace
+  calc
+    (∑ i, w.value i * (K.kernel i i).re) ≤
+        ∑ i, B * (K.kernel i i).re := by
+          apply Finset.sum_le_sum
+          intro i hi
+          exact mul_le_mul_of_nonneg_right (hweight i)
+            (finiteComplexPositiveKernel_diagonal_nonneg K i).1
+    _ = B * (∑ i, (K.kernel i i).re) := by
+          rw [Finset.mul_sum]
+
+
 /-- Nonnegative sampling weights on a finite set. -/
 structure FiniteNonnegativeWeights (N : ℕ) where
   value : Fin N → ℝ
