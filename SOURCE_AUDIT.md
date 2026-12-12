@@ -1349,3 +1349,8 @@ The factorial-contrast module now defines the odd projections under prepared-flo
 
 
 The factorial contrast is now placed within a full four-sector parity decomposition of an arbitrary two-sign phase table: even-even, even-odd, odd-even, and odd-odd. The four components reconstruct the original table exactly, and the double-odd sector is identified with the composition of the commuting flow-odd and loop-odd projections. This makes explicit which symmetry sector the four-cell experimental contrast selects; it does not by itself establish that a physical phase signal obeys the assumed parity structure.
+
+
+### Common-damping Lyapunov estimate for vector feedback
+
+The vector feedback module now also proves a discrete Lyapunov inequality: under a common damping factor `0 ≤ r ≤ 1` with `r ≠ 1` and constant readout, the total squared deviation from equilibrium cannot increase. Combined with the exact identity, the result is the explicit contraction factor `r^(2n)` multiplying the initial squared deviation. This is a finite-dimensional, constant-readout statement; it does not establish convergence for arbitrary state-dependent readouts. Lean build verification is pending.
