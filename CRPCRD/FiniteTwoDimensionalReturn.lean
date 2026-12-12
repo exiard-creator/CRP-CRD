@@ -133,8 +133,8 @@ theorem finiteDimensional_alternating_equivariant_return_eq_zero_2
     fin_cases i <;> fin_cases j
     · simpa [e0] using hdiag0
     · simpa [e0, e1] using hzero
-    · rw [halt]
-      simp [e0, e1, hzero]
+    · rw [halt e1 e0, hzero]
+      simp
     · simpa [e1] using hdiag1
   have hdecomp (v : VecN 2) :
       v = ∑ i : Fin 2, v i • coordinateBasisN i := by
