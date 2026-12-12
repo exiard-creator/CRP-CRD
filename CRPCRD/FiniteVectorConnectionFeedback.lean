@@ -553,4 +553,76 @@ theorem finiteCoupledConnectionForcedTrajectory_uniform_bound
   intro n i
   simpa [P] using hbound n i
 
+
+/-- Finite-time coordinatewise estimate for the coupled forced
+recurrence. The first term records the damped initial condition;
+the second is the accumulated bounded forcing. -/
+theorem finiteCoupledConnectionForcedTrajectory_finite_time_bound
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (r λ M C : ℝ)
+    (hr0 : 0 ≤ r) (hrow : ∀ i, (∑ j : Fin m, |A i j|) ≤ r)
+    (hM : 0 ≤ M) (hC : 0 ≤ C)
+    (a₀ : Fin m → ℝ) (f : ℕ → Fin m → ℝ)
+    (hinit : ∀ i, |a₀ i| ≤ M)
+    (hforce : ∀ n i, |f n i| ≤ C) :
+    ∀ n i,
+      |finiteCoupledConnectionForcedTrajectory A λ a₀ f n i| ≤
+        r ^ n * M +
+          |λ| * C * finiteConnectionMemoryFactor r n := by
+  have hmem_nonneg : ∀ n, 0 ≤ finiteConnectionMemoryFactor r n := by
+    intro n
+    induction n with
+    | zero => simp [finiteConnectionMemoryFactor]
+    | succ n ih =>
+        simp [finiteConnectionMemoryFactor]
+        positivity
+  have hbound :
+      ∀ n i,
+        |finiteCoupledConnectionForcedTrajectory A λ a₀ f n i| ≤
+          r ^ n * M +
+            |λ| * C * finiteConnectionMemoryFactor r n := by
+    intro n
+    induction n with
+    | zero =>
+        intro i
+        simpa [finiteCoupledConnectionForcedTrajectory,
+          finiteConnectionMemoryFactor] using hinit i
+    | succ n ih =>
+        intro i
+        have hB :
+            0 ≤ r ^ n * M +
+              |λ| * C * finiteConnectionMemoryFactor r n :=
+          add_nonneg
+            (mul_nonneg (pow_nonneg hr0 n) hM)
+            (mul_nonneg
+              (mul_nonneg (abs_nonneg λ) hC) (hmem_nonneg n))
+        change
+          |finiteCoupledConnectionForcedStep A λ
+              (finiteCoupledConnectionForcedTrajectory A λ a₀ f n)
+              (f n) i| ≤
+            r ^ (n + 1) * M +
+              |λ| * C * finiteConnectionMemoryFactor r (n + 1)
+        calc
+          |finiteCoupledConnectionForcedStep A λ
+              (finiteCoupledConnectionForcedTrajectory A λ a₀ f n)
+              (f n) i| ≤
+              r * (r ^ n * M +
+                |λ| * C * finiteConnectionMemoryFactor r n) +
+                |λ| * C :=
+            finiteCoupledConnectionForcedStep_coordinate_bound
+              A r (r ^ n * M +
+                |λ| * C * finiteConnectionMemoryFactor r n)
+              λ C hrow hB
+              (finiteCoupledConnectionForcedTrajectory A λ a₀ f n)
+              (f n) ih (hforce n) i
+          _ = r ^ (n + 1) * M +
+                |λ| * C *
+                  (1 + r * finiteConnectionMemoryFactor r n) := by
+            rw [pow_succ]
+            ring
+          _ = r ^ (n + 1) * M +
+                |λ| * C * finiteConnectionMemoryFactor r (n + 1) := by
+            simp [finiteConnectionMemoryFactor]
+  intro n i
+  exact hbound n i
+
 end CRPCRD.Omnidirectional
