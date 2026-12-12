@@ -95,6 +95,72 @@ theorem finiteComplexPureKernelOperator_range_eq_span_of_nonzero
       simp
     exact Submodule.subset_span ⟨f, hout⟩
 
+
+/-- Applying the pure-kernel operator twice multiplies its output
+by the squared norm of the defining state. -/
+theorem finiteComplexPureKernelOperator_comp_self {N : ℕ}
+    (ψ f : Fin N → ℂ) :
+    finiteComplexPureKernelOperator ψ
+      (finiteComplexPureKernelOperator ψ f) =
+      (∑ i, Complex.normSq (ψ i)) •
+        finiteComplexPureKernelOperator ψ f := by
+  rw [finiteComplexPureKernelOperator_factorization ψ
+    (finiteComplexPureKernelOperator ψ f)]
+  have hpair :
+      (∑ j, ψ j * finiteComplexPureKernelOperator ψ f j) =
+        (∑ j, Complex.normSq (ψ j)) *
+          (∑ j, ψ j * f j) := by
+    rw [finiteComplexPureKernelOperator_factorization ψ f]
+    simp only [Pi.smul_apply, smul_eq_mul]
+    calc
+      (∑ j, ψ j * ((∑ k, ψ k * f k) * Complex.conj (ψ j))) =
+          ∑ j, Complex.normSq (ψ j) *
+            (∑ k, ψ k * f k) := by
+              apply Finset.sum_congr rfl
+              intro j hj
+              rw [← Complex.normSq_eq_conj_mul_self]
+              ring
+      _ = (∑ j, Complex.normSq (ψ j)) *
+            (∑ k, ψ k * f k) := by
+              rw [Finset.sum_mul]
+  rw [hpair]
+  rw [finiteComplexPureKernelOperator_factorization ψ f]
+  simp only [Pi.smul_apply, smul_eq_mul]
+  ext i
+  ring
+
+/-- A normalized finite complex pure state gives an idempotent
+rank-one operator. -/
+theorem finiteComplexPureKernelOperator_idempotent_of_normalized
+    {N : ℕ} (ψ : Fin N → ℂ)
+    (hnorm : ∑ i, Complex.normSq (ψ i) = 1) :
+    ∀ f, finiteComplexPureKernelOperator ψ
+      (finiteComplexPureKernelOperator ψ f) =
+      finiteComplexPureKernelOperator ψ f := by
+  intro f
+  rw [finiteComplexPureKernelOperator_comp_self, hnorm]
+  simp
+
+/-- The conjugate feature vector is fixed by the normalized
+rank-one pure-kernel operator. -/
+theorem finiteComplexPureKernelOperator_fixes_conjugate_state
+    {N : ℕ} (ψ : Fin N → ℂ)
+    (hnorm : ∑ i, Complex.normSq (ψ i) = 1) :
+    finiteComplexPureKernelOperator ψ
+      (fun i => Complex.conj (ψ i)) =
+      (fun i => Complex.conj (ψ i)) := by
+  rw [finiteComplexPureKernelOperator_factorization]
+  simp only [Pi.smul_apply, smul_eq_mul]
+  have hpair :
+      (∑ i, ψ i * Complex.conj (ψ i)) =
+        ∑ i, Complex.normSq (ψ i) := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [Complex.mul_conj, Complex.normSq]
+  rw [hpair, hnorm]
+  simp
+
+
 /-- The finite complex pure kernel is Hermitian. -/
 theorem finiteComplexPureKernel_hermitian {N : ℕ}
     (ψ : Fin N → ℂ) (i j : Fin N) :
