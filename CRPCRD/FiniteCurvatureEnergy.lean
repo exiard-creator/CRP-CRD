@@ -75,7 +75,7 @@ theorem finiteCurvatureEnergyPairing_le
   have habs : |coupling * inner ℝ (D.codifferential curvature) source| ≤
       |coupling| * (‖D.codifferential curvature‖ * ‖source‖) := by
     calc
-      |coupling * ⟪D.codifferential curvature, source⟫_ℝ| =
+      |coupling * inner ℝ (D.codifferential curvature) source| =
           |coupling| * |inner ℝ (D.codifferential curvature) source| := abs_mul _ _
       _ ≤ |coupling| * (‖D.codifferential curvature‖ * ‖source‖) :=
         mul_le_mul_of_nonneg_left hinner (abs_nonneg coupling)

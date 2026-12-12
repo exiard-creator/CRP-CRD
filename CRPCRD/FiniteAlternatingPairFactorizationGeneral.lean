@@ -70,9 +70,9 @@ theorem pairBivectorN_basis_expansion {n : ℕ}
           (pairCoordinateBasisN i) (pairCoordinateBasisN j) := by
   apply Subtype.ext
   funext k l
-  simp [pairWedgeN, pairCoordinateBasisN, b.2,
-    Finset.sum_ite_eq', Finset.sum_ite_eq, mul_sub]
-  ring
+  simp [pairWedgeN, pairCoordinateBasisN,
+    Finset.sum_ite_eq', Finset.sum_ite_eq]
+  linear_combination (b.2 k l) / 2
 
 /-- Canonical factor map associated with a bilinear pair readout. -/
 def alternatingPairFactorN
@@ -87,7 +87,8 @@ def alternatingPairFactorN
   map_add' b c := by
     simp [Finset.sum_add_distrib, add_smul, smul_add]
   map_smul' a b := by
-    simp [Finset.mul_sum, mul_smul]
+    simp only [Finset.mul_sum, mul_smul]
+    module
 
 /-- The ordered double sum of basis-pair readouts reconstructs
 the original bilinear readout. -/
@@ -166,7 +167,7 @@ theorem alternatingPairFactorN_factors
         (∑ i : Fin n, ∑ j : Fin n,
           (u j * v i) •
             R (pairCoordinateBasisN i) (pairCoordinateBasisN j)) := by
-              simp_rw [sub_smul, Finset.sum_sub_distrib]
+              simp only [sub_smul, Finset.sum_sub_distrib]
       _ = R u v - (-R u v) := by rw [hfirst, hsecond]
   rw [htotal, sub_neg_eq_add, ← two_smul ℝ (R u v), smul_smul]
   norm_num
