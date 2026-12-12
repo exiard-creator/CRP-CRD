@@ -1624,3 +1624,7 @@ strict objective expansion, this closes the algebraic existence and
 uniqueness step after the information operator has been assembled.
 The geometric assembly from visibility-weighted rays remains outside
 the formalization. Lean build verification is pending.
+
+A combined theorem now states that this unique normal-equation solution
+is also the unique global minimizer of the quadratic objective,
+connecting solvability, characterization, and minimizer uniqueness.
