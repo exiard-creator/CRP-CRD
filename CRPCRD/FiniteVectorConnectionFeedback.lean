@@ -216,4 +216,31 @@ theorem finiteVectorConnectionTrajectory_common_damping_error_sq_sum
           rw [Nat.mul_comm n 2, ← Finset.mul_sum]
 
 
+
+/-- For a common damping factor in [0,1], the total squared
+equilibrium error under constant readout never exceeds its initial
+value. This is a discrete Lyapunov estimate; it is an inequality
+rather than an assertion of a continuous-time limit. -/
+theorem finiteVectorConnectionTrajectory_common_damping_error_sq_sum_le
+    {m : ℕ} (r λ : ℝ) (a₀ c : Fin m → ℝ)
+    (hr0 : 0 ≤ r) (hr1 : r ≤ 1) (hr : r ≠ 1) (n : ℕ) :
+    (∑ i : Fin m,
+      (finiteVectorConnectionTrajectory (fun _ : Fin m => r) λ a₀
+        (fun _ => c) n i - λ * c i / (1 - r)) ^ 2) ≤
+      ∑ i : Fin m, (a₀ i - λ * c i / (1 - r)) ^ 2 := by
+  rw [finiteVectorConnectionTrajectory_common_damping_error_sq_sum
+    r λ a₀ c hr n]
+  apply Finset.sum_le_sum
+  intro i hi
+  have hpow : r ^ (2 * n) ≤ 1 := by
+    induction 2 * n with
+    | zero => norm_num
+    | succ k ih =>
+        rw [pow_succ]
+        calc
+          r ^ k * r ≤ 1 * 1 :=
+            mul_le_mul ih hr1 hr0 (by norm_num)
+          _ = 1 := by norm_num
+  exact mul_le_mul_of_nonneg_right hpow (sq_nonneg _)
+
 end CRPCRD.Omnidirectional
