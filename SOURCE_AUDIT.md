@@ -1318,3 +1318,8 @@ The finite complex relational Dirichlet energy is also now proved invariant unde
 
 
 The finite spectral module now also includes a diagonal heat evolution `finiteModeHeatEvolution`. It proves the semigroup law, exact commutation with every decidable coordinate cutoff, and an explicit formula for the discarded-tail energy at time `t`. This is the finite diagonal analogue of Corollary 9.5: a rotation-invariant diagonal generator does not transfer information between retained and discarded mode sectors. It does not construct the continuum spherical-harmonic semigroup. Lean build verification is pending.
+
+
+### Finite multiview normal-equation promotion and error bound
+
+`CRPCRD/FiniteMultiviewPromotion.lean` formalizes the finite-dimensional core of Propositions 6.2 and 6.4. For a self-adjoint information operator H and normal-equation solution `H x₀ = b`, positive definiteness makes x₀ the unique minimizer of the quadratic reconstruction objective. A coercivity lower bound `m‖e‖² ≤ ⟨He,e⟩` yields the squared error estimate `m²‖x̂−x*‖² ≤ ‖H x̂−b‖²`. This isolates the linear-algebraic promotion and stability argument; the calibrated-ray projector assembly, visibility likelihood, and Gaussian covariance interpretation are not yet formalized. Lean build verification is pending.
