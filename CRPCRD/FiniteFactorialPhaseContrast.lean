@@ -219,4 +219,57 @@ theorem finiteDoubleOddContrast_add_loop_even
   ring
 
 
+
+/-- The even component under prepared-flow reversal. -/
+def finiteFlowEvenPart (F : ℝ → ℝ → ℝ) (k s : ℝ) : ℝ :=
+  (F k s + F (-k) s) / 2
+
+/-- The even component under loop reversal. -/
+def finiteLoopEvenPart (F : ℝ → ℝ → ℝ) (k s : ℝ) : ℝ :=
+  (F k s + F k (-s)) / 2
+
+/-- The double-odd component is the composition of the two
+commuting odd projections. -/
+theorem finiteDoubleOddPart_eq_composed_projections
+    (F : ℝ → ℝ → ℝ) (k s : ℝ) :
+    finiteDoubleOddPart F k s =
+      finiteFlowOddPart
+        (fun x y => finiteLoopOddPart F x y) k s := by
+  unfold finiteDoubleOddPart finiteFlowOddPart finiteLoopOddPart
+  ring
+
+/-- Every two-sign phase table splits into its four parity sectors:
+even-even, even-odd, odd-even, and odd-odd. -/
+theorem finiteFourSectorParityDecomposition
+    (F : ℝ → ℝ → ℝ) (k s : ℝ) :
+    finiteFlowEvenPart
+        (fun x y => finiteLoopEvenPart F x y) k s +
+      finiteFlowEvenPart
+        (fun x y => finiteLoopOddPart F x y) k s +
+      finiteFlowOddPart
+        (fun x y => finiteLoopEvenPart F x y) k s +
+      finiteFlowOddPart
+        (fun x y => finiteLoopOddPart F x y) k s =
+      F k s := by
+  unfold finiteFlowEvenPart finiteLoopEvenPart
+    finiteFlowOddPart finiteLoopOddPart
+  ring
+
+/-- The four parity sectors are an additive reconstruction of the
+entire phase table, with the double-odd sector isolated by the
+factorial contrast. -/
+theorem finiteFourSectorParityDecomposition_with_doubleOdd
+    (F : ℝ → ℝ → ℝ) (k₀ : ℝ) :
+    finiteFlowEvenPart
+        (fun x y => finiteLoopEvenPart F x y) k₀ 1 +
+      finiteFlowEvenPart
+        (fun x y => finiteLoopOddPart F x y) k₀ 1 +
+      finiteFlowOddPart
+        (fun x y => finiteLoopEvenPart F x y) k₀ 1 +
+      finiteDoubleOddPart F k₀ 1 =
+      F k₀ 1 := by
+  rw [← finiteDoubleOddPart_eq_composed_projections]
+  exact finiteFourSectorParityDecomposition F k₀ 1
+
+
 end CRPCRD.Omnidirectional
