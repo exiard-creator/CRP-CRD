@@ -589,3 +589,8 @@ SO(3) 分類における非退化条件も明示した。さらに、Hodge 写�
 ### transverse shear の一次変分
 
 `CRPCRD/FiniteTransverseShearEvolution.lean` を追加し、命題22.9の式 (231)–(232) に対応する有限座標版を形式化した。Hodge 双対 shear を表す cross product について、密度勾配と位相 one-form の両方に有限変分を与えたときの展開を厳密な恒等式として証明する。式は一次の source 項と二次の remainder に分離される。初期 shear が零の場合、一次変分係数は2つの入力 one-form の変化による寄与の和となる。これは代数的な方向変分の結果であり、連成 PDE 解の微分可能性・存在・安定性を主張するものではない。Leanビルド検証は未実施。
+
+
+### transverse shear の明示的な生成 source
+
+`CRPCRD/FiniteTransverseShearCreation.lean` を追加し、命題22.11の式 (234)–(239) にある点ごとの座標計算を形式化した。選択点における Gaussian 密度勾配と、横方向ポテンシャル (V(x,y,z)=λxy) の勾配から、source ベクトルが厳密に ((0,0,λ/(ℏe))) となることを証明する。さらに (λ)、(ℏ)、(e) が非零なら source も非零となる。ここで形式化したのは局所的な代数計算であり、Schrödinger 発展や Madelung 方程式の導出そのものではない。Leanビルド検証は未実施。
