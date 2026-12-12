@@ -275,6 +275,93 @@ theorem finiteComplexGramKernel_unitaryFeatureChange_invariant
             intro k hk
             simp
 
+
+/-- Embed a finite feature space isometrically into a possibly
+larger finite coordinate space. The matrix U has orthonormal rows,
+so the embedding preserves inner products of feature coordinates. -/
+def finiteIsometricFeatureEmbedding {N M L : ℕ}
+    (φ : Fin N → Fin M → ℂ)
+    (U : Fin M → Fin L → ℂ) : Fin N → Fin L → ℂ :=
+  fun i l => ∑ k, φ i k * U k l
+
+/-- A rectangular isometric feature embedding preserves the Gram
+kernel. Unlike a square unitary change of basis, the target feature
+dimension L may be strictly larger than the source dimension M. -/
+theorem finiteComplexGramKernel_isometricFeatureEmbedding_invariant
+    {N M L : ℕ} (φ : Fin N → Fin M → ℂ)
+    (U : Fin M → Fin L → ℂ)
+    (hU : ∀ k m, ∑ l, Complex.conj (U k l) * U m l =
+      if k = m then 1 else 0)
+    (i j : Fin N) :
+    finiteComplexGramKernel (finiteIsometricFeatureEmbedding φ U) i j =
+      finiteComplexGramKernel φ i j := by
+  classical
+  unfold finiteComplexGramKernel finiteIsometricFeatureEmbedding
+  calc
+    (∑ l, Complex.conj (∑ k, φ i k * U k l) *
+        (∑ m, φ j m * U m l)) =
+      ∑ l, ∑ k, ∑ m,
+        (Complex.conj (φ i k) * φ j m) *
+          (Complex.conj (U k l) * U m l) := by
+            apply Finset.sum_congr rfl
+            intro l hl
+            rw [map_sum, Finset.sum_mul]
+            apply Finset.sum_congr rfl
+            intro k hk
+            rw [Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro m hm
+            simp only [Complex.conj_mul]
+            ring
+    _ = ∑ k, ∑ m, ∑ l,
+        (Complex.conj (φ i k) * φ j m) *
+          (Complex.conj (U k l) * U m l) := by
+            calc
+              (∑ l, ∑ k, ∑ m,
+                  (Complex.conj (φ i k) * φ j m) *
+                    (Complex.conj (U k l) * U m l)) =
+                ∑ l, ∑ m, ∑ k,
+                  (Complex.conj (φ i k) * φ j m) *
+                    (Complex.conj (U k l) * U m l) := by
+                      apply Finset.sum_congr rfl
+                      intro l hl
+                      exact Finset.sum_comm
+              _ = ∑ m, ∑ l, ∑ k,
+                  (Complex.conj (φ i k) * φ j m) *
+                    (Complex.conj (U k l) * U m l) :=
+                    Finset.sum_comm
+              _ = ∑ m, ∑ k, ∑ l,
+                  (Complex.conj (φ i k) * φ j m) *
+                    (Complex.conj (U k l) * U m l) := by
+                      apply Finset.sum_congr rfl
+                      intro m hm
+                      exact Finset.sum_comm
+              _ = ∑ k, ∑ m, ∑ l,
+                  (Complex.conj (φ i k) * φ j m) *
+                    (Complex.conj (U k l) * U m l) :=
+                    Finset.sum_comm
+    _ = ∑ k, ∑ m,
+        (Complex.conj (φ i k) * φ j m) *
+          (∑ l, Complex.conj (U k l) * U m l) := by
+            apply Finset.sum_congr rfl
+            intro k hk
+            apply Finset.sum_congr rfl
+            intro m hm
+            rw [← Finset.mul_sum]
+    _ = ∑ k, ∑ m,
+        (Complex.conj (φ i k) * φ j m) *
+          (if k = m then 1 else 0) := by
+            apply Finset.sum_congr rfl
+            intro k hk
+            apply Finset.sum_congr rfl
+            intro m hm
+            rw [hU k m]
+    _ = ∑ k, Complex.conj (φ i k) * φ j k := by
+            apply Finset.sum_congr rfl
+            intro k hk
+            simp
+
+
 /-- Unitary changes of the finite feature basis preserve the
 Hermitian positive-semidefinite property of the Gram kernel. -/
 theorem finiteComplexGramKernel_unitaryFeatureChange_positive
