@@ -44,7 +44,8 @@ theorem discretePathIntegral_exact
       simp [discretePathIntegral, discretePathEndpoint]
   | cons next rest ih =>
       simp [discretePathIntegral, discretePathEndpoint,
-        discreteGaugeDifferential, ih]
+        discreteGaugeDifferential]
+      rw [ih]
       ring
 
 /-- Additive path transport is linear in the edge cochain. -/
@@ -55,7 +56,7 @@ theorem discretePathIntegral_add
       discretePathIntegral A start vertices +
         discretePathIntegral B start vertices := by
   induction vertices generalizing start with
-  | nil => rfl
+  | nil => simp [discretePathIntegral]
   | cons next rest ih =>
       simp [discretePathIntegral, ih]
       ring
@@ -97,7 +98,9 @@ theorem finiteHolonomyFeedback_closed_rate
       start vertices =
       -η * discretePathIntegral damping start vertices +
         coupling * discretePathIntegral returned start vertices := by
-  rw [finiteHolonomyFeedbackVelocity]
+  change discretePathIntegral
+    (fun i j => -η * damping i j + coupling * returned i j +
+      discreteGaugeDifferential Φ i j) start vertices = _
   simp only [discretePathIntegral_add, discretePathIntegral_smul]
   rw [discretePathIntegral_exact_closed Φ start vertices hclosed]
   ring

@@ -37,7 +37,7 @@ theorem discreteQuadrilateralCirculation_split_ik
       discreteTriangleCurvature A i k l =
         discreteQuadrilateralCirculation A i j k l := by
   simp only [discreteTriangleCurvature, discreteQuadrilateralCirculation]
-  rw [hA k i]
+  rw [hA l i]
   ring
 
 /-- The diagonal j--l triangulation reproduces the same
