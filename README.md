@@ -716,3 +716,16 @@ algebraic consequence of the edge-level composition identity. It does
 not extend Proposition 11.2, equations (117)--(119), to smooth
 pullbacks or exterior differentiation. Lean build verification remains
 pending.
+
+
+### Uniqueness of the nodal tangential coefficient
+
+`FiniteNodalVelocity.lean` now states the uniqueness of the
+tangential coefficient separately. Whenever a velocity is represented
+as the normal velocity plus a scalar multiple of the nodal tangent,
+that scalar equals the projection coefficient defined in the module.
+The proof uses orthogonality of the normal component and non-vanishing
+of the regular nodal direction. This remains pointwise Euclidean
+algebra for Proposition 22.14 and does not prove existence of a
+smooth time-dependent nodal line. Lean build verification remains
+pending.

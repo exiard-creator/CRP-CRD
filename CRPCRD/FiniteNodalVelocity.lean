@@ -262,4 +262,34 @@ theorem finiteNodalVelocity_decomposition
   simp only [sub_add_cancel]
 
 
+
+/-- The scalar tangential coefficient in the nodal-velocity
+decomposition is unique. Any representation using the normal velocity
+and a multiple of the nonzero nodal tangent has this same coefficient. -/
+theorem finiteNodalTangentialCoefficient_unique
+    (g h v : Vec3) (dbdt dcdt r : ℝ)
+    (hg : g ≠ 0)
+    (hindependent : ¬ ∃ s : ℝ, h = s • g)
+    (hdecomposition :
+      v = finiteNodalNormalVelocity g h dbdt dcdt +
+        r • cross3 g h) :
+    finiteNodalTangentialCoefficient g h v = r := by
+  let T := cross3 g h
+  have hT : T ≠ 0 :=
+    finiteNodalDirection_ne_zero g h hg hindependent
+  have hnorm : normSq3 T ≠ 0 := by
+    intro hz
+    exact hT ((normSq3_eq_zero_iff T).mp hz)
+  have hprojection : dot3 T v = r * normSq3 T := by
+    rw [hdecomposition, finiteNodalDot3_add_right,
+      finiteNodalNormalVelocity_orthogonal,
+      finiteNodalDot3_smul_right]
+    simp [T, normSq3]
+  dsimp [finiteNodalTangentialCoefficient]
+  rw [hprojection]
+  field_simp [hnorm]
+  ring
+
+
+
 end CRPCRD.SpatialClosure

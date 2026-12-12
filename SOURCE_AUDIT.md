@@ -1985,3 +1985,16 @@ it does not add a smooth pullback theorem or differential-form
 construction. The source comparison remains Proposition 11.2,
 equations (117)--(119), whose proof uses smooth pullback and exterior
 differentiation. Lean build verification remains pending.
+
+
+## Uniqueness of the nodal tangential coefficient
+
+`CRPCRD/FiniteNodalVelocity.lean` now states coefficient
+uniqueness separately from the decomposition identity. If a velocity
+is represented as the normal solution plus a scalar multiple of the
+nodal tangent, the scalar must equal the projection coefficient
+already defined in the module. The proof uses orthogonality of the
+normal component and non-vanishing of the regular nodal direction.
+This is still a pointwise Euclidean algebra result for Proposition
+22.14; it does not establish smooth time-dependent nodal-line
+existence. Lean build verification remains pending.
