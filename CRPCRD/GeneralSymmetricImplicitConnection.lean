@@ -769,6 +769,72 @@ theorem symmetricImplicitConnection_forced_coercive_sharp_convolution_bound
                 ρ ^ (n + 1 - k) * ‖f (k + 1)‖) := by
                 rw [hsum]
 
+/-- Uniform boundedness under uniformly bounded forcing.
+If every forcing value has norm at most C, then the coercive
+implicit recurrence remains in the ball of radius ‖u₀‖ + C/κ₀.
+The estimate is uniform in the time index and does not require a
+summability assumption on the forcing sequence. -/
+theorem symmetricImplicitConnection_forced_coercive_uniform_bound
+    [FiniteDimensional ℝ E]
+    (K : E →ₗ[ℝ] E)
+    (κ₀ τ C : ℝ) (hκ : 0 < κ₀) (hτ : 0 ≤ τ) (hC : 0 ≤ C)
+    (hcoercive : ∀ z, κ₀ * ‖z‖ ^ 2 ≤ @inner ℝ E _ (K z) z)
+    (f : ℕ → E) (u : ℕ → E)
+    (hforce : ∀ n, ‖f n‖ ≤ C)
+    (hstep : ∀ n,
+      u (n + 1) =
+        (symmetricImplicitConnectionResolventEquiv K
+          (fun z => by
+            have h := hcoercive z
+            have hn : 0 ≤ ‖z‖ ^ 2 := sq_nonneg ‖z‖
+            nlinarith) τ hτ).symm (u n + τ • f (n + 1))) :
+    ∀ n, ‖u n‖ ≤ ‖u 0‖ + C / κ₀ := by
+  let ρ : ℝ := 1 / (1 + τ * κ₀)
+  have hden : 0 < 1 + τ * κ₀ := by positivity
+  have hρnonneg : 0 ≤ ρ := by
+    dsimp [ρ]
+    positivity
+  have hρle : ρ ≤ 1 := by
+    dsimp [ρ]
+    rw [div_le_one hden]
+    nlinarith [mul_nonneg hτ hκ.le]
+  have hbalance : ρ * (C / κ₀ + τ * C) = C / κ₀ := by
+    dsimp [ρ]
+    field_simp
+    ring
+  intro n
+  induction n with
+  | zero =>
+      simp
+  | succ n ih =>
+      have hone :=
+        symmetricImplicitConnection_forced_coercive_one_step
+          K κ₀ τ hκ hτ hcoercive
+          (u n) (f (n + 1)) (u (n + 1)) (hstep n)
+      have hforce_n := hforce (n + 1)
+      calc
+        ‖u (n + 1)‖ ≤
+            (‖u n‖ + τ * ‖f (n + 1)‖) / (1 + τ * κ₀) := hone
+        _ = ρ * ‖u n‖ + ρ * τ * ‖f (n + 1)‖ := by
+          dsimp [ρ]
+          ring
+        _ ≤ ρ * (‖u n‖ + τ * C) := by
+          have hτf : τ * ‖f (n + 1)‖ ≤ τ * C :=
+            mul_le_mul_of_nonneg_left hforce_n hτ
+          nlinarith [mul_nonneg hρnonneg (‖f (n + 1)‖)]
+        _ ≤ ρ * (‖u 0‖ + C / κ₀ + τ * C) :=
+          mul_le_mul_of_nonneg_left
+            (add_le_add_right ih (τ * C)) hρnonneg
+        _ = ρ * ‖u 0‖ + C / κ₀ := by
+          rw [mul_add]
+          calc
+            ρ * ‖u 0‖ + ρ * (C / κ₀ + τ * C) =
+                ρ * ‖u 0‖ + C / κ₀ := by rw [hbalance]
+        _ ≤ ‖u 0‖ + C / κ₀ :=
+          add_le_add_right
+            (mul_le_mul_of_nonneg_right hρle (norm_nonneg _)) _
+
+
 /-- Coercivity gives a one-step squared-norm dissipation inequality.
 For x = y + τ K y, the loss in squared norm controls
 2 τ κ₀ ‖y‖². The additional τ²‖Ky‖² term is retained in the
