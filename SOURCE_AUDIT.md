@@ -1436,3 +1436,7 @@ self-adjoint positive semidefinite and (τ≥0). This is uniqueness
 conditional on candidate existence; surjectivity/existence of the
 resolvent for every right-hand side is not established. Lean build
 verification remains pending.
+
+### General resolvent nonexpansiveness and data stability
+
+`CRPCRD/GeneralSymmetricImplicitConnection.lean` now proves the norm estimate `‖dy‖ ≤ ‖dx‖` from `dx = dy + τ K dy` under positive semidefiniteness and `τ ≥ 0`. The proof combines resolvent monotonicity with the real inner-product Cauchy–Schwarz inequality. Consequently, any two existing solutions depend Lipschitz-continuously on their right-hand sides with constant one. This is conditional stability of existing solutions, not a surjectivity or existence theorem. The continuous-time trace-class estimate and well-posedness claims in Theorem 11.1 remain outside this module. Lean build verification is pending.
