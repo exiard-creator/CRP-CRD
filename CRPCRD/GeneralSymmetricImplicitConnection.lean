@@ -696,10 +696,14 @@ theorem symmetricImplicitConnection_coercive_step_dissipation
   have hco := hcoercive y
   have htail : 0 ≤ τ ^ 2 * ‖K y‖ ^ 2 :=
     mul_nonneg (sq_nonneg τ) (sq_nonneg ‖K y‖)
+  have hscaled :
+      0 ≤ (2 * τ) *
+        (@inner ℝ E _ (K y) y - κ₀ * ‖y‖ ^ 2) :=
+    mul_nonneg (by positivity) (sub_nonneg.mpr hco)
   rw [hrel]
   rw [← real_inner_self_eq_norm_sq (y + τ • K y)]
   rw [hidentity, hself, hKy]
-  nlinarith [mul_nonneg hτ (le_of_lt hκ)]
+  nlinarith
 
 /-- Summed Lyapunov dissipation along an arbitrary implicit trajectory.
 The total squared norm dissipated by the coercive term over the first
