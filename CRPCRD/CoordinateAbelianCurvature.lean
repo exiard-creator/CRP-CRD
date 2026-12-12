@@ -10,10 +10,11 @@ connection potential. It proves additivity in the potential,
 vanishing for exact and constant potentials, and invariance under
 a C² exact gauge shift.
 
-The result is local on real normed vector spaces. It is not a
-construction of a principal-bundle connection, and it does not
-establish pullback naturality of curvature, Stokes' theorem, or
-holonomy by integration.
+The result is local on real normed vector spaces. It proves
+curvature naturality for affine pullbacks, including continuous
+linear maps. It is not a construction of a principal-bundle
+connection, and it does not establish naturality for general
+nonlinear smooth maps, Stokes' theorem, or holonomy by integration.
 -/
 
 namespace CRPCRD.Omnidirectional

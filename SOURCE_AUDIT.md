@@ -2356,7 +2356,7 @@ CRPCRD/CoordinateAbelianCurvature.lean now includes the negation and subtraction
 The negation theorem has no differentiability premise: it is a pointwise identity for the Fréchet derivative expression, which is defined even where the derivative map is zero by convention. The theorem documentation has been corrected to match its actual assumptions.
 
 
-## Curvature naturality under continuous linear pullback
+## Curvature naturality under affine pullback
 
 `CoordinateExteriorDerivative.lean` now proves that the local
 antisymmetrized Fréchet derivative commutes with pullback along a
@@ -2368,7 +2368,7 @@ in the local abelian-curvature interface. This is the linear-map
 special case of Proposition 11.2's curvature pullback identity; it
 does not yet cover arbitrary nonlinear smooth maps, the second-
 derivative cancellation needed there, or the holonomy equality (119).
-The result has now been extended from linear maps to all affine maps q(y) = L(y) + b; the translation term does not contribute to the derivative. The linear-map theorem remains as the special case b = 0. The Lean 4.19.0 build has not been run in this environment.
+The affine theorem covers every map of the form q(y) = L(y) + b. The translation term does not contribute to the derivative; continuous linear maps are the special case b = 0. The Lean 4.19.0 build has not been run in this environment.
 
 
 ### Complementary-region conservation for the finite Hermitian current
