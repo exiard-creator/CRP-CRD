@@ -159,6 +159,30 @@ theorem finiteComplexGramKernel_commonPhase_invariant
           ring
 
 
+/-- Independent unit phases on the feature coordinates preserve
+the Gram kernel. This is the finite diagonal-unitary action on the
+feature space, stronger than applying one common phase to every
+coordinate. -/
+theorem finiteComplexGramKernel_coordinatePhase_invariant
+    {N M : ℕ} (φ : Fin N → Fin M → ℂ)
+    (θ : Fin M → ℂ)
+    (hθ : ∀ k, Complex.normSq (θ k) = 1)
+    (i j : Fin N) :
+    finiteComplexGramKernel
+      (fun a k => θ k * φ a k) i j =
+      finiteComplexGramKernel φ i j := by
+  unfold finiteComplexGramKernel
+  apply Finset.sum_congr rfl
+  intro k hk
+  have hθ' : Complex.conj (θ k) * θ k = 1 := by
+    rw [← Complex.normSq_eq_conj_mul_self, hθ k]
+    norm_num
+  simp only [Complex.conj_mul]
+  rw [show Complex.conj (θ k) * θ k *
+      (Complex.conj (φ i k) * φ j k) =
+      1 * (Complex.conj (φ i k) * φ j k) by rw [hθ']]
+  simp
+
 /-- Nonnegative weighted sampling of a Gram kernel is itself a Gram
 kernel, obtained by multiplying each feature vector by the square
 root of its sample weight. This strengthens positivity preservation
