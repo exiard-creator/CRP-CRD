@@ -13,6 +13,8 @@ cancel exactly. No approximation or physical phase model is assumed.
 
 namespace CRPCRD.Omnidirectional
 
+noncomputable section
+
 /-- Four-cell contrast under reversal of the preparation and loop signs. -/
 def doubleOddContrast (k₀ : ℝ) (f : ℝ → ℝ → ℝ) : ℝ :=
   (f k₀ 1 - f (-k₀) 1 - f k₀ (-1) + f (-k₀) (-1)) / 4
@@ -51,5 +53,7 @@ theorem doubleOddContrast_eq_zero_of_residual_loop_independent
     doubleOddContrast k₀ (fun k _ => P k) = 0 := by
   simp [doubleOddContrast]
   ring
+
+end
 
 end CRPCRD.Omnidirectional

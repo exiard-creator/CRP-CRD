@@ -21,6 +21,8 @@ separately in the branch-weight modules.
 
 namespace CRPCRD
 
+noncomputable section
+
 /-- The profile obtained by expressing a radial branch weight in
 squared-radius coordinates. -/
 def squaredRadiusBranchProfile (f : ℝ → ℝ) (x : ℝ) : ℝ :=
@@ -484,5 +486,7 @@ theorem radialBranchProfile_eq_sq
   exact radialBranchProfile_eq_sq_of_rational_density
     f horth hunit hf_nonneg
     (fun a b ha hab => nonneg_rational_density ha hab) r hr
+
+end
 
 end CRPCRD

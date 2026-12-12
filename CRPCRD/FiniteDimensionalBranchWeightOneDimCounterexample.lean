@@ -15,6 +15,8 @@ convention on ℂ is ⟪x,y⟫ = conj(x) * y.
 
 namespace CRPCRD
 
+noncomputable section
+
 /-- The one-dimensional counterexample weight: the norm rather than
 its square. -/
 def oneDimensionalNormBranchWeight (z : ℂ) : ℝ :=
@@ -89,5 +91,7 @@ theorem oneDimensional_branchWeight_counterexample :
 theorem complex_finrank_eq_one :
     finrank ℂ ℂ = 1 := by
   simp
+
+end
 
 end CRPCRD

@@ -17,6 +17,8 @@ validation or a derivation of the physical radial profile.
 
 namespace CRPCRD.Omnidirectional
 
+noncomputable section
+
 /-- The four-cell phase contrast, with the paper's normalization. -/
 def finiteDoubleOddContrast (F : ℝ → ℝ → ℝ) (k₀ : ℝ) : ℝ :=
   (F k₀ 1 - F (-k₀) 1 - F k₀ (-1) + F (-k₀) (-1)) / 4
@@ -508,5 +510,7 @@ theorem finiteDoubleOddContrast_abs_le_of_cornerwise_bound
     (by norm_num : (0 : ℝ) ≤ 4)
   rw [div_le_iff₀ (by norm_num : (0 : ℝ) < 4)] at hdiv
   nlinarith
+
+end
 
 end CRPCRD.Omnidirectional

@@ -12,6 +12,8 @@ to every finite dimension.
 
 namespace CRPCRD.SpatialClosure
 
+noncomputable section
+
 /-- Coordinate vector space of dimension n. -/
 abbrev PairVecN (n : ℕ) := Fin n → ℝ
 
@@ -196,5 +198,7 @@ theorem alternatingPairFactorN_existsUnique
     exact alternatingPairFactorN_factors R hzero hskew u v
   · intro L hL
     exact (alternatingPairFactorN_unique R L hL).symm
+
+end
 
 end CRPCRD.SpatialClosure
