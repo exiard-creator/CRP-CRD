@@ -1315,3 +1315,6 @@ The finite complex relational Dirichlet energy is also now proved invariant unde
 ### Arbitrary finite dimension: skew-matrix model of the exterior square
 
 `CRPCRD/FiniteAlternatingPairFactorizationGeneral.lean` now gives a second, dimension-independent coordinate model of Theorem 13.1. The exterior-square carrier is represented by the submodule of skew-symmetric `n × n` real matrices. It proves a basis expansion with the ordered-pair factor `1/2`, constructs the canonical factor map for a bilinear skew readout into any real module, and proves existence and uniqueness of the factorization for every finite `n`. This complements the four-dimensional six-coordinate presentation. Lean build verification is pending.
+
+
+The finite spectral module now also includes a diagonal heat evolution `finiteModeHeatEvolution`. It proves the semigroup law, exact commutation with every decidable coordinate cutoff, and an explicit formula for the discarded-tail energy at time `t`. This is the finite diagonal analogue of Corollary 9.5: a rotation-invariant diagonal generator does not transfer information between retained and discarded mode sectors. It does not construct the continuum spherical-harmonic semigroup. Lean build verification is pending.
