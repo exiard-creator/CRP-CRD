@@ -411,3 +411,7 @@ CRPCRD.FiniteDimensionalIsometryExtension では、Mathlib の LinearIsometry.ex
 一般の対称 implicit connection モジュールに、作用素の対角化を必要としないスペクトルギャップ評価を追加した。`⟪Kz,z⟫ ≥ κ₀‖z‖²`（`κ₀>0`）を仮定すると、`τ≥0` に対して resolvent 方程式 `x = y + τKy` の任意の解は `(1+τκ₀)‖y‖ ≤ ‖x‖` を満たす。したがって、正の下限 stiffness に対応する implicit-step の収縮率 `1/(1+τκ₀)` が得られる。これは解が存在する場合の評価であり、resolvent の全射性や連続時間の variation-of-constants 評価を証明したものではない。Leanビルド検証は未実施。
 
 coercivity による一段階評価を、任意の離散軌道に反復適用する定理も追加した。各ステップが `uₙ = uₙ₊₁ + τKuₙ₊₁` を満たすとき、全ての離散時刻 n について `(1+τκ₀)ⁿ‖uₙ‖ ≤ ‖u₀‖` を証明する。独立の収縮定数を仮定せず、coercivity の下限から幾何減衰率を導く。連続半群の定理ではなく、implicit 離散時間系の結果である。
+
+### 一般 resolvent の有限次元での存在・一意性
+
+一般の対称 implicit connection モジュールに、線形 resolvent 作用素 `Rτ = I + τK` を定義し、有限次元実内積空間での存在定理を追加した。`K` の半正定値性と `τ≥0` から `Rτ` の単射性を証明し、有限次元線形代数の `LinearMap.injective_iff_surjective` によって全射性を導く。これにより、任意の右辺 `x` に対して `x = y + τKy` を満たす `y` がただ1つ存在する。存在を仮定した一意性だけでなく、有限次元 implicit step の存在まで閉じた。ただし、無限次元 Hilbert 空間での全射性や、定理11.1の連続時間 trace-class 発展を証明したものではない。Leanビルド検証は未実施。
