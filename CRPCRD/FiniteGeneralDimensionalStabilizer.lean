@@ -45,10 +45,18 @@ theorem coordinate_stabilizer_fixed_vector_eq_zero
     (h2k : ∀ k : Fin n, 3 ≤ k.val →
       coordinatePlaneQuarterTurn (⟨2, by omega⟩ : Fin n) k v = v) :
     v = 0 := by
+  have h01ne : (⟨0, by omega⟩ : Fin n) ≠ ⟨1, by omega⟩ := by
+    intro h
+    have hv := congrArg Fin.val h
+    norm_num at hv
   have h01c := coordinatePlaneQuarterTurn_fixed_coordinates
-    (⟨0, by omega⟩ : Fin n) ⟨1, by omega⟩ (by decide) v h01
+    (⟨0, by omega⟩ : Fin n) ⟨1, by omega⟩ h01ne v h01
+  have h23ne : (⟨2, by omega⟩ : Fin n) ≠ ⟨3, by omega⟩ := by
+    intro h
+    have hv := congrArg Fin.val h
+    norm_num at hv
   have h23c := coordinatePlaneQuarterTurn_fixed_coordinates
-    (⟨2, by omega⟩ : Fin n) ⟨3, by omega⟩ (by decide) v
+    (⟨2, by omega⟩ : Fin n) ⟨3, by omega⟩ h23ne v
     (h2k ⟨3, by omega⟩ (by norm_num))
   funext k
   by_cases hk0 : k.val = 0
@@ -171,15 +179,15 @@ theorem coordinatePlaneQuarterTurn_2k_preserves_area
     omega
   have h0k : i0 ≠ k := by
     intro h
-    have hv : (0 : ℕ) = 2 := congrArg Fin.val h
+    have hv : (0 : ℕ) = k.val := congrArg Fin.val h
     omega
   have h1i : i1 ≠ i2 := by
     intro h
-    have hv : (0 : ℕ) = 2 := congrArg Fin.val h
+    have hv : (1 : ℕ) = 2 := congrArg Fin.val h
     omega
   have h1k : i1 ≠ k := by
     intro h
-    have hv : (0 : ℕ) = 2 := congrArg Fin.val h
+    have hv : (1 : ℕ) = k.val := congrArg Fin.val h
     omega
   have hcoord0 :
       coordinatePlaneQuarterTurn i2 k u i0 = u i0 := by
