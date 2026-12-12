@@ -287,6 +287,47 @@ def finiteKernelConnectionEvolution
       finiteKernelConnectionStep θ r λ readout
         (finiteKernelConnectionEvolution θ r λ readout initial n)
 
+
+/-- Zero accumulated phase acts as the identity on the finite
+relational density state. -/
+theorem finiteUnitaryPhaseConjugation_zero
+    (ρ : FiniteHermitianDensity2) :
+    finiteUnitaryPhaseConjugation 0 ρ = ρ := by
+  ext <;> simp [finiteUnitaryPhaseConjugation]
+
+/-- Total phase accumulated by the density state along a finite
+kernel–connection feedback trajectory. -/
+def finiteKernelConnectionAccumulatedPhase
+    (θ r λ : ℝ) (readout : FiniteHermitianDensity2 → ℝ)
+    (initial : FiniteHermitianDensity2 × ℝ) : ℕ → ℝ
+  | 0 => 0
+  | n + 1 =>
+      θ * (finiteKernelConnectionEvolution θ r λ readout initial n).2 +
+        finiteKernelConnectionAccumulatedPhase θ r λ readout initial n
+
+/-- The density component of the coupled feedback evolution is
+exactly the initial density state acted on by the sum of all
+connection-dependent phase increments. -/
+theorem finiteKernelConnectionEvolution_state_accumulated_phase
+    (θ r λ : ℝ) (readout : FiniteHermitianDensity2 → ℝ)
+    (initial : FiniteHermitianDensity2 × ℝ) :
+    ∀ n,
+      (finiteKernelConnectionEvolution θ r λ readout initial n).1 =
+        finiteUnitaryPhaseConjugation
+          (finiteKernelConnectionAccumulatedPhase θ r λ readout initial n)
+          initial.1 := by
+  intro n
+  induction n with
+  | zero =>
+      simpa [finiteKernelConnectionEvolution,
+        finiteKernelConnectionAccumulatedPhase] using
+        (finiteUnitaryPhaseConjugation_zero initial.1).symm
+  | succ n ih =>
+      simp only [finiteKernelConnectionEvolution,
+        finiteKernelConnectionStep]
+      rw [ih, finiteUnitaryPhaseConjugation_comp]
+      rfl
+
 /-- The diagonal-observable readout remains uniformly bounded
 along every finite feedback trajectory. -/
 theorem finiteKernelConnectionEvolution_diagonal_readout_bound
