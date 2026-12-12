@@ -185,7 +185,7 @@ theorem pathTransport_reverse
       dsimp
       rw [ih next]
       simp only [pathTransport]
-      rw [hinv start next]
+      rw [hinv start (pathTransport g next rest).2]
       simp [mul_inv_rev, mul_assoc]
 
 /--

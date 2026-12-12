@@ -839,7 +839,7 @@ theorem hermitianDensity_bloch_roundtrip
     blochBallToHermitianDensity (hermitianDensityToBlochBall ρ) = ρ := by
   cases ρ with
   | mk a d re im trace_one positive =>
-    simp [blochBallToHermitianDensity, hermitianDensityToBlochBall]
+    ext <;> simp [blochBallToHermitianDensity, hermitianDensityToBlochBall]
     <;> nlinarith [trace_one]
 
 /-- Matrix conversion followed by Bloch conversion recovers the point. -/

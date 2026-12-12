@@ -206,7 +206,13 @@ theorem coordinatePlaneQuarterTurn_2k_preserves_area
   have hvcoord1 :
       coordinatePlaneQuarterTurn i2 k v i1 = v i1 := by
     simp [coordinatePlaneQuarterTurn, i1, i2, h1i, h1k]
-  simp [coordinateArea01, i0, i1, hcoord0, hcoord1, hvcoord0, hvcoord1]
+  change
+    coordinatePlaneQuarterTurn i2 k u i0 *
+        coordinatePlaneQuarterTurn i2 k v i1 -
+      coordinatePlaneQuarterTurn i2 k u i1 *
+        coordinatePlaneQuarterTurn i2 k v i0 =
+      u i0 * v i1 - u i1 * v i0
+  rw [hcoord0, hcoord1, hvcoord0, hvcoord1]
 
 /-- An alternating bilinear return map equivariant under the
 coordinate stabilizer rotations vanishes on the canonical oriented
@@ -270,8 +276,8 @@ theorem coordinate_stabilizer_equivariant_bilinear_return_vanishes
     have h0 := coordinatePlaneQuarterTurn_basis_fixed
       (⟨2, by omega⟩ : Fin n) k
       (⟨0, by omega⟩ : Fin n)
-      (by intro h; have hv := congrArg Fin.val h; simp at hv; omega)
-      (by intro h; have hv := congrArg Fin.val h; simp at hv; omega)
+      (by intro h; have hv := congrArg Fin.val h; simp at hv)
+      (by intro h; have hv := congrArg Fin.val h; simp at hv)
     have h1 := coordinatePlaneQuarterTurn_basis_fixed
       (⟨2, by omega⟩ : Fin n) k
       (⟨1, by omega⟩ : Fin n)

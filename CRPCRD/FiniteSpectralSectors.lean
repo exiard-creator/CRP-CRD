@@ -339,12 +339,17 @@ theorem finiteModeRetainedEnergy_heat_antitone
         Real.exp (-κ * t₂ * eigenvalue i) ≤ Real.exp (-κ * t₁ * eigenvalue i) := by
       apply Real.exp_le_exp.mpr
       nlinarith [hprod]
+    have hnonneg₁ : 0 ≤ Real.exp (-κ * t₁ * eigenvalue i) := by positivity
+    have hnonneg₂ : 0 ≤ Real.exp (-κ * t₂ * eigenvalue i) := by positivity
+    have hdiff : 0 ≤ Real.exp (-κ * t₁ * eigenvalue i) -
+        Real.exp (-κ * t₂ * eigenvalue i) := sub_nonneg.mpr hexp
+    have hsum : 0 ≤ Real.exp (-κ * t₁ * eigenvalue i) +
+        Real.exp (-κ * t₂ * eigenvalue i) := add_nonneg hnonneg₁ hnonneg₂
     have hsquare :
         (Real.exp (-κ * t₂ * eigenvalue i)) ^ 2 ≤
           (Real.exp (-κ * t₁ * eigenvalue i)) ^ 2 := by
-      nlinarith [sq_nonneg
-        (Real.exp (-κ * t₁ * eigenvalue i) -
-          Real.exp (-κ * t₂ * eigenvalue i))]
+      have hp := mul_nonneg hdiff hsum
+      nlinarith [hp]
     have hweighted := mul_le_mul_of_nonneg_left hsquare (heigenvalue i)
     have hfield := mul_le_mul_of_nonneg_right hweighted (sq_nonneg (f i))
     simpa [finiteModeHeatEvolution, mul_pow, mul_assoc,
