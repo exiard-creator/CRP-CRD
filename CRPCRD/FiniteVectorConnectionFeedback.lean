@@ -171,4 +171,38 @@ theorem finiteVectorConnectionTrajectory_const_equilibrium_error
     (r i) λ (a₀ i) (c i) (hr i) n
 
 
+
+/-- Exact finite-dimensional squared-error identity for constant
+readout: every equilibrium-deviation coordinate is multiplied by
+its own factor rᵢⁿ. -/
+theorem finiteVectorConnectionTrajectory_const_equilibrium_error_sq_sum
+    {m : ℕ} (r : Fin m → ℝ) (λ : ℝ)
+    (a₀ c : Fin m → ℝ) (hr : ∀ i, r i ≠ 1) (n : ℕ) :
+    (∑ i : Fin m,
+      (finiteVectorConnectionTrajectory r λ a₀
+        (fun _ => c) n i - λ * c i / (1 - r i)) ^ 2) =
+    ∑ i : Fin m,
+      (r i ^ n * (a₀ i - λ * c i / (1 - r i))) ^ 2 := by
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [finiteVectorConnectionTrajectory_const_equilibrium_error
+    r λ a₀ c hr n i]
+
+/-- If all modes share one damping factor, the total squared
+equilibrium error scales by its exact squared geometric factor. -/
+theorem finiteVectorConnectionTrajectory_common_damping_error_sq_sum
+    {m : ℕ} (r λ : ℝ) (a₀ c : Fin m → ℝ)
+    (hr : r ≠ 1) (n : ℕ) :
+    (∑ i : Fin m,
+      (finiteVectorConnectionTrajectory (fun _ : Fin m => r) λ a₀
+        (fun _ => c) n i - λ * c i / (1 - r)) ^ 2) =
+      r ^ (2 * n) *
+        (∑ i : Fin m, (a₀ i - λ * c i / (1 - r)) ^ 2) := by
+  rw [finiteVectorConnectionTrajectory_const_equilibrium_error
+    (fun _ : Fin m => r) λ a₀ c (fun _ => hr) n]
+  simp_rw [pow_mul]
+  rw [Finset.mul_sum]
+  simp [mul_pow, pow_mul, mul_comm, mul_left_comm, mul_assoc]
+
+
 end CRPCRD.Omnidirectional
