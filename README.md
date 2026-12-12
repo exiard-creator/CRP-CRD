@@ -624,3 +624,6 @@ Under the same strict contraction condition, a second estimate now allows a nonz
 ### Discrete path reversal
 
 `CRPCRD/FinitePullbackConnection.lean` now also defines path reversal and proves that the reversed path returns to its starting vertex. For an antisymmetric real edge connection, reversing a finite path negates its additive transport. This complements the existing gauge invariance, pullback, and path-concatenation laws. The result is a finite Abelian graph analogue, not a proof for smooth or non-Abelian connections. Lean build verification is pending.
+
+
+The discrete connection module also proves that traversing a finite path and then its reverse gives zero net transport. For an antisymmetric edge connection, transport around an oriented triangle equals the discrete triangle curvature and is invariant under exact gauge changes. These are finite Abelian graph identities; smooth Stokes theory and non-Abelian holonomy remain outside this module. Lean build verification is pending.
