@@ -400,3 +400,10 @@ The coupled forced recurrence also has a finite-time initial-data sensitivity th
 The connection module now derives a strict damping factor from a positive diagonal stiffness coefficient: `rᵢ = 1/(1+τκᵢ)` for `τ>0` and `κᵢ>0`. It proves `0<rᵢ<1`, gives the exact `rᵢⁿ` mode solution, and establishes nonincrease of each mode's absolute value. This removes the free contraction-factor assumption in the diagonal positive-stiffness case. It does not establish the corresponding result for a general non-diagonal positive-definite matrix K; Lean build verification remains pending.
 
 The positive-diagonal result has been extended to the forced equation. The module defines the implicit-Euler step for `aᵢ' = -κᵢaᵢ + λjᵢ`, with the readout sampled at the previous time level. It proves the exact update and finite-time and uniform coordinate bounds for bounded readouts. Thus the discrete forced feedback estimate is now derived from positive diagonal stiffness, rather than from a separately supplied damping factor.
+
+
+### General symmetric implicit connection energy
+
+`CRPCRD/GeneralSymmetricImplicitConnection.lean` treats a self-adjoint positive-semidefinite linear operator on a real inner-product space, without diagonalizing it or imposing an absolute row-sum contraction. For an implicit-Euler resolvent relation (x=y+\\tau Ky), it proves the exact identity
+`E_K(x) = E_K(y) + 2τ‖Ky‖² + τ² E_K(Ky)`,
+where (E_K(z)=\\langle Kz,z\\rangle), and hence (E_K(y)≤E_K(x)) for (τ≥0). This is a general non-diagonal finite-step Lyapunov result. It does not construct the resolvent, establish a Euclidean operator-norm bound from the smallest eigenvalue, or prove the continuous trace-class ODE, global existence, uniqueness, or finite-time Lipschitz dependence in Theorem 11.1. Lean build verification is pending.
