@@ -196,4 +196,40 @@ theorem equivariant_bivector3_map_is_scalar_hodge_of_proper_rotations
       hR halfTurnZLinear halfTurnZLinear_isProperRotation3 b
   exact equivariant_bivector3_map_is_scalar_hodge T hC hX hY hZ
 
+
+/-- In the three-dimensional classification, the intertwiner is
+nonzero exactly when its Hodge scalar is nonzero. -/
+theorem equivariant_bivector3_map_nonzero_iff_hodge_scalar_nonzero
+    (T : Bivector3 →ₗ[ℝ] Vec3)
+    (hR : ∀ R : Vec3 →ₗ[ℝ] Vec3, IsProperRotation3 R →
+      ∀ b, T (bivectorAction3 R b) = R (T b)) :
+    (T ≠ 0) ↔
+      ∃ c : ℝ, c ≠ 0 ∧
+        ∀ b, T b = c • bivectorToVec3 b := by
+  obtain ⟨c, hc⟩ :=
+    equivariant_bivector3_map_is_scalar_hodge_of_proper_rotations
+      T hR
+  constructor
+  · intro hT
+    have hcne : c ≠ 0 := by
+      intro hczero
+      apply hT
+      apply LinearMap.ext
+      intro b
+      rw [hc b, hczero]
+      simp
+    exact ⟨c, hcne, hc⟩
+  · rintro ⟨d, hd, hrepresentation⟩ hTzero
+    have hvalue := hrepresentation (hodgeInverse3 ![1, 0, 0])
+    have hzero : T (hodgeInverse3 ![1, 0, 0]) = 0 := by
+      rw [hTzero]
+      simp
+    have hvector : bivectorToVec3 (hodgeInverse3 ![1, 0, 0]) =
+        ![1, 0, 0] := by
+      exact bivectorToVec3_hodgeInverse3 ![1, 0, 0]
+    rw [hvector] at hvalue
+    have hfirst := congrArg (fun v : Vec3 => v 0) hvalue
+    simp at hfirst
+    exact hd (by simpa using hfirst.symm)
+
 end CRPCRD.SpatialClosure
