@@ -528,10 +528,11 @@ an algebraic invariance result for the diagonal recurrence.
 The finite Gram-kernel formalization now records an explicit
 factorization for nonnegative weighted sampling: the weighted kernel
 is the Gram kernel of feature vectors multiplied by the square root
-of their sample weights. It also proves invariance under an independent
-unit-modulus phase on each feature coordinate, i.e. a diagonal unitary
-change of feature-space frame; the earlier common-phase result is a
-special case. These are finite-dimensional algebraic results and do not
+of their sample weights. It also proves invariance under arbitrary finite unitary changes of
+feature basis, characterized by row orthonormality of the change-of-basis
+matrix. Independent unit-modulus phases on individual feature coordinates
+are the diagonal special case; the earlier common-phase result is a
+further special case. These are finite-dimensional algebraic results and do not
 establish the continuous-kernel or measure-convergence claims in
 Proposition 4.3. Lean build verification is pending.
 
