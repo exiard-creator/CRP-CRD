@@ -1000,3 +1000,14 @@ field-level constant-map theorem. These are direct specializations
 of the arbitrary-degree results and introduce no additional
 regularity or curvature claims. The declarations have not been
 build-verified with Lean 4.19.0.
+
+
+### Build-error corrections (2026-12-13)
+
+The arbitrary-degree and degree-two form aliases now explicitly include
+the base-point argument, so a differential form is a field assigning
+a continuous alternating multilinear map to each point. The one-form
+exact-pullback and composition proofs now explicitly close the
+continuous-linear-map application goals after the Fréchet chain rule.
+These changes address the corresponding diagnostics recorded in
+`error/error.md`; a fresh Lean build is still required.

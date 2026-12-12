@@ -2469,3 +2469,16 @@ equality. These results are specializations of the arbitrary-degree
 pullback theorems; they do not define curvature as an exterior
 derivative or establish nonlinear curvature naturality. Build
 verification remains outstanding.
+
+
+## Build-error corrections (2026-12-13)
+
+The form aliases in `GeneralTwoFormPullback.lean` were corrected to
+include the base-point field argument:
+`E → (E [⋀^Fin k]→L[ℝ] ℝ)`, with the degree-two specialization
+adjusted identically. This resolves the root type-shape mismatch that
+generated the downstream application/extensionality errors in that
+module. In `GeneralOneFormPullback.lean`, the exact-pullback and
+composition proofs now explicitly reduce the remaining continuous
+linear-map applications after the Fréchet chain rule. These edits
+remain pending a fresh Lean build.

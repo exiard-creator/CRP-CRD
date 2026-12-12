@@ -28,7 +28,7 @@ namespace CRPCRD.Omnidirectional
 /-- Continuous real differential forms of arbitrary finite degree. -/
 abbrev RealDifferentialForm (E : Type*) (k : ℕ)
     [NormedAddCommGroup E] [NormedSpace ℝ E] :=
-  E [⋀^Fin k]→L[ℝ] ℝ
+  E → E [⋀^Fin k]→L[ℝ] ℝ
 
 /-- Pullback of a continuous differential form of arbitrary degree.
 The Fréchet derivative is applied to every vector argument. -/
@@ -213,7 +213,7 @@ theorem pullbackDifferentialForm_zero_fun
 /-- A continuous real two-form on a real normed vector space. -/
 abbrev RealTwoForm (E : Type*)
     [NormedAddCommGroup E] [NormedSpace ℝ E] :=
-  E [⋀^Fin 2]→L[ℝ] ℝ
+  E → E [⋀^Fin 2]→L[ℝ] ℝ
 
 /-- Pull back a continuous two-form by applying the Fréchet derivative
 to each of its two vector arguments. -/

@@ -95,6 +95,7 @@ theorem pullbackOneForm_exact
   simp only [pullbackOneForm, exactRealOneForm,
     ContinuousLinearMap.comp_apply]
   rw [fderiv_comp x hχ hq]
+  rfl
 
 /-- Pullback commutes with exact gauge shifts:
 q* (A + dχ) = q*A + d(χ ∘ q).
@@ -131,6 +132,7 @@ theorem pullbackOneForm_comp
   ext v
   simp only [pullbackOneForm, ContinuousLinearMap.comp_apply]
   rw [fderiv_comp x hq hr]
+  simp [Function.comp_def]
 
 
 /-- Pullback of a one-form commutes with real scalar multiplication
