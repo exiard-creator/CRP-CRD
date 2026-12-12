@@ -327,6 +327,8 @@ definiteness of a matrix or identify the recurrence with the continuous
 ODE (110)--(111).
 -/
 
+namespace CRPCRD.Omnidirectional
+
 /-- Sum-of-squares energy of a finite real connection vector. -/
 def finiteConnectionEnergy {m : ℕ} (x : Fin m → ℝ) : ℝ :=
   ∑ i : Fin m, (x i) ^ 2
@@ -405,3 +407,5 @@ theorem finiteCoupledConnectionTrajectory_energy_bound
         _ = q ^ (2 * (n + 1)) * finiteConnectionEnergy a₀ := by
           rw [Nat.mul_succ, pow_add]
           ring
+
+end CRPCRD.Omnidirectional
