@@ -2255,7 +2255,6 @@ the local abelian gauge-invariance identity for the curvature
 represented by (dA); it is not yet a nonabelian connection result.
 
 
-
 ## Local abelian curvature of a connection potential
 
 `CRPCRD/CoordinateAbelianCurvature.lean` packages the pointwise
@@ -2264,12 +2263,11 @@ It proves additivity in the connection potential, vanishing for
 constant potentials, vanishing for exact potentials under a C²
 hypothesis, and invariance under addition of a C² exact gauge term.
 The gauge-invariance theorem reuses the second-derivative symmetry
-argument from `CoordinateExteriorDerivative.lean`.
+argument from `CRPCRD/CoordinateExteriorDerivative.lean`.
 
-This makes the local identity F = dA and its abelian gauge invariance
-explicit at the level of the current coordinate-free Fréchet model.
-It is not yet a bundled smooth principal-bundle connection theory:
-curvature pullback naturality, Stokes' theorem, line integration,
-and the holonomy equality in equation (119) remain unformalized.
-The module and root import have not been build-verified with the
-pinned Lean 4.19.0 / Mathlib toolchain.
+This remains a local real-normed-space construction. It is not yet
+a bundled smooth principal-bundle connection theory: curvature
+pullback naturality, Stokes' theorem, line integration, and the
+holonomy equality in equation (119) remain unformalized. The module
+has not been build-verified with the pinned Lean 4.19.0 / Mathlib
+toolchain.

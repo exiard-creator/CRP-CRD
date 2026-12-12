@@ -5,9 +5,10 @@ import CRPCRD.CoordinateExteriorDerivative
 # Local abelian curvature of a real connection potential
 
 This module packages the antisymmetrized Fréchet derivative from
-CoordinateExteriorDerivative as the curvature of an abelian
-connection potential. It proves additivity in the potential and
-invariance under a C² exact gauge shift.
+CoordinateExteriorDerivative as the local curvature of an abelian
+connection potential. It proves additivity in the potential,
+vanishing for exact and constant potentials, and invariance under
+a C² exact gauge shift.
 
 The result is local on real normed vector spaces. It is not a
 construction of a principal-bundle connection, and it does not
