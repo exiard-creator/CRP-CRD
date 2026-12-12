@@ -295,4 +295,44 @@ theorem discretePathIntegral_reverse
       rw [hA next start]
       ring
 
+
+/-- A path followed by its reverse is a closed path with zero
+additive transport for an antisymmetric edge connection. -/
+theorem discretePathIntegral_roundtrip
+    {V : Type*} (A : DiscreteConnection V)
+    (hA : ∀ x y, A y x = -A x y)
+    (start : V) (vertices : List V) :
+    discretePathEndpoint start
+        (vertices ++ discretePathReverseVertices start vertices) = start ∧
+      discretePathIntegral A start
+        (vertices ++ discretePathReverseVertices start vertices) = 0 := by
+  constructor
+  · rw [discretePathEndpoint_append, discretePathEndpoint_reverse]
+  · rw [discretePathIntegral_append, discretePathIntegral_reverse]
+    ring
+
+/-- The additive transport around an oriented discrete triangle is
+exactly its coboundary curvature. -/
+theorem discreteTriangleHolonomy_eq_curvature
+    {V : Type*} (A : DiscreteConnection V)
+    (hA : ∀ x y, A y x = -A x y)
+    (i j k : V) :
+    discretePathIntegral A i [j, k, i] =
+      discreteTriangleCurvature A i j k := by
+  simp only [discretePathIntegral, discreteTriangleCurvature]
+  rw [hA i k]
+  ring
+
+/-- The oriented triangular loop is closed and its holonomy is the
+gauge-invariant discrete curvature. -/
+theorem discreteTriangleHolonomy_gauge_invariant
+    {V : Type*} (A : DiscreteConnection V)
+    (χ : DiscreteGaugeParameter V) (i j k : V)
+    (hA : ∀ x y, A y x = -A x y) :
+    discretePathIntegral (discreteGaugeTransform A χ) i [j, k, i] =
+      discreteTriangleCurvature A i j k := by
+  rw [discretePathIntegral_closed_gauge_invariant]
+  · exact discreteTriangleHolonomy_eq_curvature A hA i j k
+  · simp [discretePathEndpoint]
+
 end CRPCRD.Omnidirectional
