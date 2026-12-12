@@ -640,3 +640,6 @@ The discrete connection module also proves that traversing a finite path and the
 ### Finite winding and circulation
 
 `CRPCRD/FiniteWinding.lean` now also formalizes a finite sampled-path circulation. It separates the lifted phase increment, scaled by ℏ/m, from the sampled connection transport; under a finite winding label N, the phase contribution is exactly (ℏ/m)·2πN. This is the discrete analogue of equation (251), not the smooth Stokes/curvature-flux statement or a proof of continuous topological degree. Lean build verification is pending.
+
+
+The nodal normal-form module has also been strengthened with an exact existence criterion: a transverse zero exists precisely when the parameter is nonnegative. Every zero is classified as the singular origin at the critical parameter or one of the two distinct square-root branches after it. This completes the algebraic classification of the displayed finite normal form, without extending it to a global continuous-field degree theorem. Lean build verification is pending.
