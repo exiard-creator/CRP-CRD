@@ -288,4 +288,80 @@ theorem finitePhaseWindingFrom_total_unique
     mul_left_cancel₀ hpi hreal
   exact_mod_cast hcast
 
+
+/-- Sum of sampled connection increments on a finite interval
+with an arbitrary starting index. -/
+def finiteConnectionIncrementSumFrom
+    (A : ℕ → ℝ) (start length : ℕ) : ℝ :=
+  ∑ i ∈ Finset.range length, A (start + i)
+
+/-- Connection increments split additively at an intermediate
+sample index. -/
+theorem finiteConnectionIncrementSumFrom_split
+    (A : ℕ → ℝ) (start firstLength secondLength : ℕ) :
+    finiteConnectionIncrementSumFrom A start
+        (firstLength + secondLength) =
+      finiteConnectionIncrementSumFrom A start firstLength +
+        finiteConnectionIncrementSumFrom A
+          (start + firstLength) secondLength := by
+  induction secondLength with
+  | zero =>
+      simp [finiteConnectionIncrementSumFrom]
+  | succ n ih =>
+      rw [show firstLength + Nat.succ n =
+        Nat.succ (firstLength + n) by omega]
+      simp only [finiteConnectionIncrementSumFrom,
+        Finset.sum_range_succ]
+      rw [ih]
+      simp only [Nat.add_assoc]
+      ring
+
+/-- Finite covariant circulation on an interval beginning at an
+arbitrary sample index. -/
+def finiteCovariantCirculationFrom
+    (hbar mass : ℝ) (θ A : ℕ → ℝ)
+    (start length : ℕ) : ℝ :=
+  (hbar / mass) * finitePhaseIncrementSumFrom θ start length -
+    finiteConnectionIncrementSumFrom A start length
+
+/-- Covariant circulation is additive when a sampled path is split
+at an intermediate point; the second segment starts at the first
+segment's endpoint. -/
+theorem finiteCovariantCirculationFrom_split
+    (hbar mass : ℝ) (θ A : ℕ → ℝ)
+    (start firstLength secondLength : ℕ) :
+    finiteCovariantCirculationFrom hbar mass θ A start
+        (firstLength + secondLength) =
+      finiteCovariantCirculationFrom hbar mass θ A
+        (start + firstLength) secondLength +
+      finiteCovariantCirculationFrom hbar mass θ A
+        start firstLength := by
+  unfold finiteCovariantCirculationFrom
+  rw [finitePhaseIncrementSumFrom_split,
+    finiteConnectionIncrementSumFrom_split]
+  ring
+
+/-- When two consecutive phase segments carry winding labels m and k,
+the phase contribution to the combined covariant circulation is
+the contribution of the summed integer label m + k. -/
+theorem finiteCovariantCirculationFrom_split_winding
+    (hbar mass : ℝ) (θ A : ℕ → ℝ)
+    (start firstLength secondLength : ℕ)
+    (m k : ℤ)
+    (hfirst : HasFinitePhaseWindingFrom θ start firstLength m)
+    (hsecond : HasFinitePhaseWindingFrom θ
+      (start + firstLength) secondLength k) :
+    finiteCovariantCirculationFrom hbar mass θ A start
+        (firstLength + secondLength) =
+      (hbar / mass) * (2 * Real.pi * ((m + k : ℤ) : ℝ)) -
+        (finiteConnectionIncrementSumFrom A start firstLength +
+          finiteConnectionIncrementSumFrom A
+            (start + firstLength) secondLength) := by
+  unfold finiteCovariantCirculationFrom HasFinitePhaseWindingFrom at *
+  rw [finitePhaseIncrementSumFrom_split,
+    finiteConnectionIncrementSumFrom_split,
+    hfirst, hsecond]
+  push_cast
+  ring
+
 end CRPCRD

@@ -821,3 +821,6 @@ The discrete connection module now records orientation reversal and cyclic invar
 
 - `CRPCRD/FiniteNodalVelocity.lean` — Extends the finite-coordinate model of Proposition 22.14. It proves that adding an arbitrary tangential velocity preserves both differentiated nodal constraints, that the tangential coefficient shifts by exactly the added amount, and that removing the tangential projection recovers the unique normal velocity.
 - `CRPCRD/FiniteWinding.lean` — Defines phase increments on finite intervals with arbitrary starting indices and proves telescoping and subdivision identities. Integer winding labels on consecutive segments add to the label on the combined interval. This is a finite sampled model of real-valued phase lifts, not the topological degree of a continuous circle-valued map.
+
+
+- `CRPCRD/FiniteWinding.lean` — Adds arbitrary-start finite connection increments and covariant circulation. It proves exact subdivision of connection transport and additivity of covariant circulation across consecutive path segments, including the expression in terms of the sum of the two integer winding labels. This remains a finite sampled phase-lift and edge-increment model.
