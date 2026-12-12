@@ -275,6 +275,30 @@ theorem finiteComplexGramKernel_unitaryFeatureChange_invariant
             intro k hk
             simp
 
+/-- Unitary changes of the finite feature basis preserve the
+Hermitian positive-semidefinite property of the Gram kernel. -/
+theorem finiteComplexGramKernel_unitaryFeatureChange_positive
+    {N M : ℕ} (φ : Fin N → Fin M → ℂ)
+    (U : Fin M → Fin M → ℂ)
+    (hU : ∀ k m, ∑ l, Complex.conj (U k l) * U m l =
+      if k = m then 1 else 0)
+    (c : Fin N → ℂ) :
+    0 ≤
+      (finiteComplexKernelQuadratic
+        (finiteComplexGramKernel
+          (finiteUnitaryFeatureTransform φ U)) c).re ∧
+      (finiteComplexKernelQuadratic
+        (finiteComplexGramKernel
+          (finiteUnitaryFeatureTransform φ U)) c).im = 0 := by
+  have hkernel : finiteComplexGramKernel
+      (finiteUnitaryFeatureTransform φ U) =
+      finiteComplexGramKernel φ := by
+    funext i j
+    exact finiteComplexGramKernel_unitaryFeatureChange_invariant
+      φ U hU i j
+  rw [hkernel]
+  exact finiteComplexGramKernel_positive φ c
+
 /-- Nonnegative weighted sampling of a Gram kernel is itself a Gram
 kernel, obtained by multiplying each feature vector by the square
 root of its sample weight. This strengthens positivity preservation
