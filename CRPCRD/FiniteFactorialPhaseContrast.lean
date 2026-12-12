@@ -268,7 +268,7 @@ theorem finiteFourSectorParityDecomposition_with_doubleOdd
         (fun x y => finiteLoopEvenPart F x y) k₀ 1 +
       finiteDoubleOddPart F k₀ 1 =
       F k₀ 1 := by
-  rw [← finiteDoubleOddPart_eq_composed_projections]
+  rw [finiteDoubleOddPart_eq_composed_projections]
   exact finiteFourSectorParityDecomposition F k₀ 1
 
 
