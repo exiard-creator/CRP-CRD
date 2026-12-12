@@ -676,6 +676,99 @@ theorem symmetricImplicitConnection_forced_coercive_convolution_bound
                 rw [hsum]
 
 
+/-- Sharp coercive discrete variation-of-constants estimate.
+For ρ = 1/(1+τκ₀), the forcing increment introduced at step k+1
+is attenuated by every resolvent step, including the step at which it
+enters. Thus the exact discrete convolution is
+‖uₙ‖ ≤ ρⁿ‖u₀‖ + τ Σₖ₌₀ⁿ⁻¹ ρ^(n-k) ‖fₖ₊₁‖.
+-/
+theorem symmetricImplicitConnection_forced_coercive_sharp_convolution_bound
+    [FiniteDimensional ℝ E]
+    (K : E →ₗ[ℝ] E)
+    (κ₀ τ : ℝ) (hκ : 0 < κ₀) (hτ : 0 ≤ τ)
+    (hcoercive : ∀ z, κ₀ * ‖z‖ ^ 2 ≤ @inner ℝ E _ (K z) z)
+    (f : ℕ → E) (u : ℕ → E)
+    (hstep : ∀ n,
+      u (n + 1) =
+        (symmetricImplicitConnectionResolventEquiv K
+          (fun z => by
+            have h := hcoercive z
+            have hn : 0 ≤ ‖z‖ ^ 2 := sq_nonneg ‖z‖
+            nlinarith) τ hτ).symm (u n + τ • f (n + 1))) :
+    ∀ n,
+      ‖u n‖ ≤
+        (1 / (1 + τ * κ₀)) ^ n * ‖u 0‖ +
+          τ * ∑ k ∈ Finset.range n,
+            (1 / (1 + τ * κ₀)) ^ (n - k) * ‖f (k + 1)‖ := by
+  let ρ : ℝ := 1 / (1 + τ * κ₀)
+  have hden : 0 < 1 + τ * κ₀ := by positivity
+  have hρnonneg : 0 ≤ ρ := by
+    dsimp [ρ]
+    positivity
+  have hone :
+      ∀ n, ‖u (n + 1)‖ ≤ ρ * ‖u n‖ + ρ * τ * ‖f (n + 1)‖ := by
+    intro n
+    have h := symmetricImplicitConnection_forced_coercive_one_step
+      K κ₀ τ hκ hτ hcoercive (u n) (f (n + 1)) (u (n + 1)) (hstep n)
+    have hscaled :
+        ‖u (n + 1)‖ * (1 + τ * κ₀) ≤
+          ‖u n‖ + τ * ‖f (n + 1)‖ := by
+      rw [div_le_iff₀ hden] at h
+      exact h
+    calc
+      ‖u (n + 1)‖ ≤
+          (‖u n‖ + τ * ‖f (n + 1)‖) / (1 + τ * κ₀) :=
+        (div_le_iff₀ hden).2 hscaled
+      _ = ρ * ‖u n‖ + ρ * τ * ‖f (n + 1)‖ := by
+        dsimp [ρ]
+        ring
+  intro n
+  induction n with
+  | zero =>
+      simp [ρ]
+  | succ n ih =>
+      have hlocal := hone n
+      have hsum :
+          ∑ k ∈ Finset.range (n + 1),
+              ρ ^ (n + 1 - k) * ‖f (k + 1)‖ =
+            ρ * (∑ k ∈ Finset.range n,
+                ρ ^ (n - k) * ‖f (k + 1)‖) +
+              ρ * ‖f (n + 1)‖ := by
+        rw [Finset.sum_range_succ]
+        have hshift :
+            ∑ k ∈ Finset.range n,
+                ρ ^ (n + 1 - k) * ‖f (k + 1)‖ =
+              ρ * (∑ k ∈ Finset.range n,
+                  ρ ^ (n - k) * ‖f (k + 1)‖) := by
+          rw [Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro k hk
+          have hkn : k < n := Finset.mem_range.mp hk
+          have hexp : n + 1 - k = (n - k) + 1 := by omega
+          rw [hexp, pow_succ]
+          ring
+        rw [hshift]
+        simp
+      calc
+        ‖u (n + 1)‖ ≤ ρ * ‖u n‖ + ρ * τ * ‖f (n + 1)‖ := hlocal
+        _ ≤ ρ * (ρ ^ n * ‖u 0‖ +
+              τ * ∑ k ∈ Finset.range n,
+                ρ ^ (n - k) * ‖f (k + 1)‖) +
+              ρ * τ * ‖f (n + 1)‖ := by
+                exact add_le_add_right
+                  (mul_le_mul_of_nonneg_left ih hρnonneg) _
+        _ = ρ ^ (n + 1) * ‖u 0‖ +
+              τ * (ρ *
+                (∑ k ∈ Finset.range n,
+                  ρ ^ (n - k) * ‖f (k + 1)‖) +
+                ρ * ‖f (n + 1)‖) := by
+                rw [pow_succ]
+                ring
+        _ = ρ ^ (n + 1) * ‖u 0‖ +
+              τ * (∑ k ∈ Finset.range (n + 1),
+                ρ ^ (n + 1 - k) * ‖f (k + 1)‖) := by
+                rw [hsum]
+
 /-- Coercivity gives a one-step squared-norm dissipation inequality.
 For x = y + τ K y, the loss in squared norm controls
 2 τ κ₀ ‖y‖². The additional τ²‖Ky‖² term is retained in the
