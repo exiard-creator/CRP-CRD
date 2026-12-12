@@ -1,0 +1,117 @@
+import Mathlib
+
+/-!
+# Finite algebraic normal form for nodal-line pair creation
+
+A coordinate formalization of Proposition 22.16 in
+"Complementary Relational Dynamics and Three-Dimensional Closure".
+
+The field is represented by
+  ψ_t(x,y,z) = x² - t + i y.
+Its zero set is independent of z and is determined by x² = t and y = 0.
+The module proves absence of nodes for negative t, one singular line at
+t = 0, and two regular branches with opposite transverse Jacobian signs
+for positive t. It formalizes the displayed normal form, not the full
+topological degree theory or a dynamical creation mechanism.
+-/
+
+namespace CRPCRD.SpatialClosure
+
+/-- Real part of the normal-form field x² − t + i y. -/
+def quadraticNodeRealPart (t x : ℝ) : ℝ := x ^ 2 - t
+
+/-- Imaginary part of the normal-form field x² − t + i y. -/
+def quadraticNodeImagPart (y : ℝ) : ℝ := y
+
+/-- Transverse Jacobian determinant of (x² − t, y). -/
+def quadraticNodeJacobian (x : ℝ) : ℝ := 2 * x
+
+/-- A transverse point is a node exactly when both field components vanish. -/
+def IsQuadraticNode (t x y : ℝ) : Prop :=
+  quadraticNodeRealPart t x = 0 ∧ quadraticNodeImagPart y = 0
+
+/-- The normal-form family has no nodes when t is negative. -/
+theorem quadraticNode_absent_of_negative
+    (t : ℝ) (ht : t < 0) :
+    ¬ ∃ x y : ℝ, IsQuadraticNode t x y := by
+  rintro ⟨x, y, hx, hy⟩
+  have hroot : x ^ 2 = t := by
+    dsimp [IsQuadraticNode, quadraticNodeRealPart] at hx
+    linarith
+  nlinarith [sq_nonneg x]
+
+/-- At the critical parameter t = 0, the unique transverse node is
+the origin, and its transverse Jacobian is singular. -/
+theorem quadraticNode_singular_at_zero
+    (x y : ℝ) (hnode : IsQuadraticNode 0 x y) :
+    x = 0 ∧ y = 0 ∧ quadraticNodeJacobian x = 0 := by
+  rcases hnode with ⟨hx, hy⟩
+  dsimp [quadraticNodeRealPart, quadraticNodeImagPart] at hx hy
+  have hxzero : x = 0 := (sq_eq_zero_iff).mp (by nlinarith)
+  subst x
+  simp [quadraticNodeJacobian] at *
+  exact ⟨rfl, hy, rfl⟩
+
+/-- Every positive-parameter node lies on one of the two branches
+x = ±√t. -/
+theorem quadraticNode_x_eq_pm_sqrt
+    {t x : ℝ} (ht : 0 < t)
+    (hroot : x ^ 2 = t) :
+    x = Real.sqrt t ∨ x = -Real.sqrt t := by
+  have hsqrt : (Real.sqrt t) ^ 2 = t :=
+    Real.sq_sqrt (le_of_lt ht)
+  have hfactor : (x - Real.sqrt t) * (x + Real.sqrt t) = 0 := by
+    nlinarith [hroot, hsqrt]
+  rcases mul_eq_zero.mp hfactor with h | h
+  · left
+    linarith
+  · right
+    linarith
+
+/-- For t > 0, the two normal-form nodal branches are distinct
+and both are actual nodes (with arbitrary z-coordinate). -/
+theorem quadraticNode_two_branches
+    (t z : ℝ) (ht : 0 < t) :
+    IsQuadraticNode t (Real.sqrt t) 0 ∧
+      IsQuadraticNode t (-Real.sqrt t) 0 ∧
+      Real.sqrt t ≠ -Real.sqrt t := by
+  have hsqrt : (Real.sqrt t) ^ 2 = t :=
+    Real.sq_sqrt (le_of_lt ht)
+  have hpos : 0 < Real.sqrt t := Real.sqrt_pos.2 ht
+  constructor
+  · constructor
+    · dsimp [quadraticNodeRealPart]
+      nlinarith [hsqrt]
+    · rfl
+  constructor
+  · constructor
+    · dsimp [quadraticNodeRealPart]
+      nlinarith [hsqrt]
+    · rfl
+  · linarith
+
+/-- The transverse Jacobian is positive on the positive branch. -/
+theorem quadraticNodeJacobian_positive_branch
+    (t : ℝ) (ht : 0 < t) :
+    0 < quadraticNodeJacobian (Real.sqrt t) := by
+  dsimp [quadraticNodeJacobian]
+  positivity
+
+/-- The transverse Jacobian is negative on the negative branch. -/
+theorem quadraticNodeJacobian_negative_branch
+    (t : ℝ) (ht : 0 < t) :
+    quadraticNodeJacobian (-Real.sqrt t) < 0 := by
+  dsimp [quadraticNodeJacobian]
+  have hsqrt : 0 < Real.sqrt t := Real.sqrt_pos.2 ht
+  linarith
+
+/-- The two regular branches have opposite transverse orientation,
+as encoded by the signs of their Jacobian determinants. -/
+theorem quadraticNode_branches_opposite_orientation
+    (t : ℝ) (ht : 0 < t) :
+    0 < quadraticNodeJacobian (Real.sqrt t) ∧
+      quadraticNodeJacobian (-Real.sqrt t) < 0 :=
+  ⟨quadraticNodeJacobian_positive_branch t ht,
+    quadraticNodeJacobian_negative_branch t ht⟩
+
+end CRPCRD.SpatialClosure
