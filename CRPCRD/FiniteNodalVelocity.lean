@@ -252,6 +252,7 @@ theorem finiteNodalVelocity_decomposition
       finiteNodalDot3_smul_right]
     dsimp [T]
     field_simp [hnorm]
+    ring
   have hnormal :
       vperp = finiteNodalNormalVelocity g h dbdt dcdt :=
     finiteNodalNormalVelocity_unique g h vperp dbdt dcdt
