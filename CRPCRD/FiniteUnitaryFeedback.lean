@@ -416,7 +416,7 @@ theorem finiteConnectionTrajectory_constant_readout
   intro n
   induction n with
   | zero =>
-      simp [finiteConnectionTrajectory]
+      simp [finiteConnectionTrajectory] <;> ring
   | succ n ih =>
       rw [finiteConnectionTrajectory, ih]
       have hfixed := finiteConnectionEquilibrium_fixed r λ J hr
