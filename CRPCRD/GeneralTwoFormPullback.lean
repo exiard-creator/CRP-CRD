@@ -130,6 +130,16 @@ theorem pullbackDifferentialForm_affine
     ContinuousAlternatingMap.compContinuousLinearMap_apply]
 
 
+/-- Pullback along the identity map leaves every differential form
+of finite degree unchanged. -/
+theorem pullbackDifferentialForm_id
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {k : ℕ} (ω : RealDifferentialForm E k) (x : E) :
+    pullbackDifferentialForm (fun y : E => y) ω x = ω x := by
+  ext v
+  simp [pullbackDifferentialForm]
+
+
 /-- A continuous real two-form on a real normed vector space. -/
 abbrev RealTwoForm (E : Type*)
     [NormedAddCommGroup E] [NormedSpace ℝ E] :=

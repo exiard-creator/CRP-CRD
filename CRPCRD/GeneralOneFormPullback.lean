@@ -155,4 +155,26 @@ theorem pullbackOneForm_zero
   ext v
   simp [pullbackOneForm]
 
+
+/-- Pullback along the identity map leaves a one-form unchanged. -/
+theorem pullbackOneForm_id
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (A : RealOneForm E) (x : E) :
+    pullbackOneForm (fun y : E => y) A x = A x := by
+  ext v
+  simp [pullbackOneForm]
+
+/-- Pullback of a one-form along a constant map is zero. -/
+theorem pullbackOneForm_const
+    {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (q : E → F) (c : F) (hq : ∀ y, q y = c)
+    (A : RealOneForm F) (x : E) :
+    pullbackOneForm q A x = 0 := by
+  have hqEq : q = fun _ : E => c := funext hq
+  subst q
+  ext v
+  simp [pullbackOneForm]
+
 end CRPCRD.Omnidirectional

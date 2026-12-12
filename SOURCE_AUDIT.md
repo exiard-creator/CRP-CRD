@@ -2380,3 +2380,15 @@ The affine theorem covers every map of the form q(y) = L(y) + b. The translation
 `CRPCRD/FiniteHermitianCurrent.lean` now specializes the general finite cut-flux complement identity to the current induced by a Hermitian coupling. It also proves that the instantaneous density-rate sums over a region and its complement cancel exactly. This makes the finite control-volume conservation result explicit for the quantum current defined in the module. It remains a finite graph result and does not establish the continuum covariant-current equation of Proposition 22.18.
 
 The regional identity is pointwise in the finite Hamiltonian and amplitude data and applies to every finite vertex subset. It is an exact cut-flux statement, not a limit theorem for expanding regions or a continuum boundary-integral result.
+
+
+### Identity and constant-map pullback laws
+
+The continuous one-form module now includes the identity-map law and
+shows that pulling a one-form back along a constant map gives zero,
+reflecting the vanishing differential of a constant map. The
+arbitrary-degree differential-form module includes the identity-map
+law for every finite degree. These are structural pullback laws; they
+do not supply the missing general nonlinear exterior-derivative,
+Stokes, or holonomy results. The additions have not been verified by
+a pinned Lean 4.19.0 build.
