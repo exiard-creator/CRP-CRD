@@ -2253,3 +2253,23 @@ the point and that \\(\\chi\\) is C² there. The proof applies
 `fderiv_add` and symmetry of the second Fréchet derivative. This is
 the local abelian gauge-invariance identity for the curvature
 represented by (dA); it is not yet a nonabelian connection result.
+
+
+
+## Local abelian curvature of a connection potential
+
+`CRPCRD/CoordinateAbelianCurvature.lean` packages the pointwise
+antisymmetrized Fréchet derivative as a local abelian curvature.
+It proves additivity in the connection potential, vanishing for
+constant potentials, vanishing for exact potentials under a C²
+hypothesis, and invariance under addition of a C² exact gauge term.
+The gauge-invariance theorem reuses the second-derivative symmetry
+argument from `CoordinateExteriorDerivative.lean`.
+
+This makes the local identity F = dA and its abelian gauge invariance
+explicit at the level of the current coordinate-free Fréchet model.
+It is not yet a bundled smooth principal-bundle connection theory:
+curvature pullback naturality, Stokes' theorem, line integration,
+and the holonomy equality in equation (119) remain unformalized.
+The module and root import have not been build-verified with the
+pinned Lean 4.19.0 / Mathlib toolchain.

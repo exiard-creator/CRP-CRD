@@ -1,0 +1,75 @@
+import Mathlib
+import CRPCRD.CoordinateExteriorDerivative
+
+/-!
+# Local abelian curvature of a real connection potential
+
+This module packages the antisymmetrized Fréchet derivative from
+CoordinateExteriorDerivative as the curvature of an abelian
+connection potential. It proves additivity in the potential and
+invariance under a C² exact gauge shift.
+
+The result is local on real normed vector spaces. It is not a
+construction of a principal-bundle connection, and it does not
+establish pullback naturality of curvature, Stokes' theorem, or
+holonomy by integration.
+-/
+
+namespace CRPCRD.Omnidirectional
+
+/-- A real abelian connection potential represented by a one-form. -/
+abbrev CoordinateAbelianConnection (E : Type*)
+    [NormedAddCommGroup E] [NormedSpace ℝ E] :=
+  CoordinateRealOneForm E
+
+/-- The local curvature of an abelian connection potential,
+represented by the antisymmetrized Fréchet derivative. -/
+def coordinateAbelianCurvature
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (A : CoordinateAbelianConnection E) (x u v : E) : ℝ :=
+  coordinateExteriorDerivative A x u v
+
+/-- Curvature is additive in the abelian connection potential. -/
+theorem coordinateAbelianCurvature_add
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (A B : CoordinateAbelianConnection E) (x u v : E)
+    (hA : DifferentiableAt ℝ A x)
+    (hB : DifferentiableAt ℝ B x) :
+    coordinateAbelianCurvature (fun y => A y + B y) x u v =
+      coordinateAbelianCurvature A x u v +
+        coordinateAbelianCurvature B x u v := by
+  simp only [coordinateAbelianCurvature, coordinateExteriorDerivative,
+    fderiv_add hA hB, ContinuousLinearMap.add_apply]
+  ring
+
+/-- A C² exact gauge shift leaves the local abelian curvature
+unchanged. -/
+theorem coordinateAbelianCurvature_gauge_invariant
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (A : CoordinateAbelianConnection E) (χ : E → ℝ)
+    (x u v : E)
+    (hA : DifferentiableAt ℝ A x)
+    (hExact : DifferentiableAt ℝ (exactRealOneForm χ) x)
+    (hχ : ContDiffAt ℝ 2 χ x) :
+    coordinateAbelianCurvature
+        (fun y => A y + exactRealOneForm χ y) x u v =
+      coordinateAbelianCurvature A x u v := by
+  exact coordinateExteriorDerivative_add_exact_eq
+    A χ x u v hA hExact hχ
+
+/-- The curvature of an exact C² connection potential vanishes. -/
+theorem coordinateAbelianCurvature_exact_zero
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (χ : E → ℝ) (x u v : E)
+    (hχ : ContDiffAt ℝ 2 χ x) :
+    coordinateAbelianCurvature (exactRealOneForm χ) x u v = 0 := by
+  exact coordinateExteriorDerivative_exact_zero χ x u v hχ
+
+/-- Constant abelian connection potentials have zero local curvature. -/
+theorem coordinateAbelianCurvature_const
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (A₀ : E →L[ℝ] ℝ) (x u v : E) :
+    coordinateAbelianCurvature (fun _ : E => A₀) x u v = 0 := by
+  exact coordinateExteriorDerivative_const A₀ x u v
+
+end CRPCRD.Omnidirectional
