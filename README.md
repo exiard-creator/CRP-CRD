@@ -834,3 +834,8 @@ The arbitrary-index transition module now makes the reference-potential represen
 ## Cancellation of finite path backtracks
 
 The group-valued path module now proves that inserting an immediately reversed edge pair at the endpoint of a finite path leaves its ordered transport unchanged. The corresponding transported relational comparison is also unchanged. The result is conditional on reverse-oriented edges carrying inverse group elements; it is a finite path-reduction identity, not a statement about arbitrary continuous path homotopies. Lean build verification remains pending.
+
+
+## Internal backtrack reduction
+
+The additive and non-Abelian finite-path modules now prove cancellation of an immediately reversed edge pair inserted at any internal vertex, not only at the final endpoint. The non-Abelian result also preserves the endpoint and the transported relational comparison. The hypotheses explicitly require antisymmetric additive edge values or inverse-valued reverse group edges. This is a local finite-path reduction rule; it does not identify arbitrary homotopic continuous paths. Lean build verification remains pending.

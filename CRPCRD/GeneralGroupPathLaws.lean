@@ -99,8 +99,6 @@ theorem groupTransportedRelationalComparison_reverse
   rw [discretePathEndpoint_reverse, groupPathTransport_reverse]
   group
 
-end CRPCRD.Omnidirectional
-
 
 /-- Inserting an immediately reversed edge pair at the endpoint of
 any finite path leaves its ordered transport unchanged. -/
@@ -128,3 +126,59 @@ theorem groupTransportedRelationalComparison_cancel_endpoint_spur
   unfold groupTransportedRelationalComparison
   rw [discretePathEndpoint_append, groupPathTransport_cancel_endpoint_spur]
   simp [discretePathEndpoint]
+
+
+/-- Inserting an immediately reversed edge pair between an arbitrary
+prefix and suffix leaves the full ordered path transport unchanged. -/
+theorem groupPathTransport_cancel_internal_spur
+    (A : GroupEdgeTransport V G)
+    (hA : ∀ x y, A y x = (A x y)⁻¹)
+    (start : V) (prefix suffix : List V) (next : V) :
+    groupPathTransport A start
+      (prefix ++
+        ([next, discretePathEndpoint start prefix] ++ suffix)) =
+      groupPathTransport A start (prefix ++ suffix) := by
+  let pivot := discretePathEndpoint start prefix
+  have hspur : groupPathTransport A pivot [next, pivot] = 1 := by
+    simp [groupPathTransport, hA]
+  calc
+    groupPathTransport A start
+        (prefix ++ ([next, pivot] ++ suffix)) =
+        (groupPathTransport A pivot suffix *
+          groupPathTransport A pivot [next, pivot]) *
+          groupPathTransport A start prefix := by
+            rw [groupPathTransport_append, groupPathTransport_append]
+            rfl
+    _ = groupPathTransport A pivot suffix *
+          groupPathTransport A start prefix := by
+            rw [hspur]
+            simp
+    _ = groupPathTransport A start (prefix ++ suffix) := by
+            rw [groupPathTransport_append]
+            rfl
+
+/-- The endpoint is unchanged by inserting a reversed edge pair
+between any prefix and suffix. -/
+theorem groupPathEndpoint_cancel_internal_spur
+    (start : V) (prefix suffix : List V) (next : V) :
+    discretePathEndpoint start
+      (prefix ++
+        ([next, discretePathEndpoint start prefix] ++ suffix)) =
+      discretePathEndpoint start (prefix ++ suffix) := by
+  rw [discretePathEndpoint_append, discretePathEndpoint_append]
+  rfl
+
+/-- The transported relational comparison is unchanged by an
+immediate backtrack inserted at any internal path vertex. -/
+theorem groupTransportedRelationalComparison_cancel_internal_spur
+    (A : GroupEdgeTransport V G)
+    (hA : ∀ x y, A y x = (A x y)⁻¹)
+    (ψ : V → G) (start : V) (prefix suffix : List V) (next : V) :
+    groupTransportedRelationalComparison A ψ start
+      (prefix ++
+        ([next, discretePathEndpoint start prefix] ++ suffix)) =
+      groupTransportedRelationalComparison A ψ start
+        (prefix ++ suffix) := by
+  unfold groupTransportedRelationalComparison
+  rw [groupPathEndpoint_cancel_internal_spur,
+    groupPathTransport_cancel_internal_spur A hA]

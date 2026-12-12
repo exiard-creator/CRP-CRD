@@ -499,3 +499,32 @@ theorem discreteTriangleCurvature_degenerate
   simp [discreteTriangleCurvature, hdiag]
 
 end CRPCRD.Omnidirectional
+
+
+/-- An immediately reversed edge pair inserted at an arbitrary
+internal vertex contributes zero to additive path transport. -/
+theorem discretePathIntegral_cancel_internal_spur
+    {V : Type*} (A : DiscreteConnection V)
+    (hA : ∀ x y, A y x = -A x y)
+    (start : V) (prefix suffix : List V) (next : V) :
+    discretePathIntegral A start
+      (prefix ++
+        ([next, discretePathEndpoint start prefix] ++ suffix)) =
+      discretePathIntegral A start (prefix ++ suffix) := by
+  let pivot := discretePathEndpoint start prefix
+  have hspur : discretePathIntegral A pivot [next, pivot] = 0 := by
+    simp [discretePathIntegral, hA]
+  calc
+    discretePathIntegral A start
+        (prefix ++ ([next, pivot] ++ suffix)) =
+        discretePathIntegral A start prefix +
+          (discretePathIntegral A pivot [next, pivot] +
+            discretePathIntegral A pivot suffix) := by
+              rw [discretePathIntegral_append, discretePathIntegral_append]
+              rfl
+    _ = discretePathIntegral A start prefix +
+          discretePathIntegral A pivot suffix := by
+            rw [hspur]
+            ring
+    _ = discretePathIntegral A start (prefix ++ suffix) := by
+            rw [discretePathIntegral_append]
