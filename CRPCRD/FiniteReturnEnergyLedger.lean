@@ -65,6 +65,19 @@ theorem finiteResolvedReturnWork_nonpos_of_unresolved_energy_nondecreasing
     x₀ x₁ y₀ y₁ ν Dₓ Dᵧ hfull]
   nlinarith [henergy, mul_nonneg hν hDᵧ]
 
+/-- A concrete zero-dissipation example: when initially stored
+unresolved energy is transferred into the resolved component, the
+resolved return work is positive. This shows why the zero-initial
+unresolved-state hypothesis matters for the sign in Proposition 10.4.
+-/
+theorem finiteResolvedReturnWork_positive_for_unresolved_release :
+    let x₀ : Fin 1 → ℝ := fun _ => 0
+    let x₁ : Fin 1 → ℝ := fun _ => 1
+    let y₀ : Fin 1 → ℝ := fun _ => 1
+    let y₁ : Fin 1 → ℝ := fun _ => 0
+    finiteResolvedReturnWork x₀ x₁ 0 0 = 1 / 2 := by
+  norm_num [finiteResolvedReturnWork, finiteLedgerNormSq]
+
 /--
 Subtracting the resolved dissipation from the full orthogonal
 energy balance identifies the residual resolved work with the
