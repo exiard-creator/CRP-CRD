@@ -1,0 +1,110 @@
+import Mathlib
+import CRPCRD.FiniteHodgeDegree
+
+/-!
+# Angular indexing does not change physical Hodge degree
+
+Finite degree bookkeeping for Proposition 2.2 of
+"Omnidirectional Complementary Relational Dynamics".
+
+An angular parameter indexes a family of physical differential forms.
+The Hodge degree is determined by the physical dimension and form
+degree, pointwise in the angular parameter. The parameter-space
+dimension does not enter the degree calculation.
+This is degree bookkeeping only; no smooth family of forms or
+geometric bundle over the parameter space is constructed.
+-/
+
+namespace CRPCRD.Omnidirectional
+
+/-- The three angular parameter-space dimensions used in the paper. -/
+inductive AngularDomain
+  | circle
+  | sphere
+  | orientedFrames
+  deriving DecidableEq, Repr
+
+/-- Dimension of the angular parameter space, not physical space. -/
+def angularParameterDimension : AngularDomain → ℕ
+  | .circle => 1
+  | .sphere => 2
+  | .orientedFrames => 3
+
+/-- The physical Hodge output degree for a k-form in dimension n. -/
+def physicalHodgeDegree (physicalDimension formDegree : ℕ) : ℕ :=
+  physicalDimension - formDegree
+
+/-- An angularly indexed family of physical form degrees. -/
+def indexedHodgeDegree
+    (physicalDimension formDegree : ℕ) (_q : AngularDomain) : ℕ :=
+  physicalHodgeDegree physicalDimension formDegree
+
+/-- The angular parameter dimension is not an input to the
+physical Hodge-degree calculation. -/
+theorem indexedHodgeDegree_independent_of_angular_domain
+    (n k : ℕ) (q r : AngularDomain) :
+    indexedHodgeDegree n k q = indexedHodgeDegree n k r := rfl
+
+/-- For a two-form family, requiring one-form output at every
+angular parameter forces physical dimension three. -/
+theorem indexed_two_form_same_type_iff_three
+    (n : ℕ) (hn : 2 ≤ n) :
+    (∀ q : AngularDomain, indexedHodgeDegree n 2 q = 1) ↔ n = 3 := by
+  constructor
+  · intro h
+    exact (CRPCRD.SpatialClosure.hodge_two_form_same_type_iff_three_dimensional
+      n hn).mp (h .sphere)
+  · intro h q
+    subst n
+    rfl
+
+/-- The same-type return criterion is unchanged if the angular
+domain is the circle. -/
+theorem circle_indexed_two_form_same_type_iff_three
+    (n : ℕ) (hn : 2 ≤ n) :
+    indexedHodgeDegree n 2 .circle = 1 ↔ n = 3 := by
+  exact CRPCRD.SpatialClosure.hodge_two_form_same_type_iff_three_dimensional
+    n hn
+
+/-- The same-type return criterion is unchanged if the angular
+domain is the sphere. -/
+theorem sphere_indexed_two_form_same_type_iff_three
+    (n : ℕ) (hn : 2 ≤ n) :
+    indexedHodgeDegree n 2 .sphere = 1 ↔ n = 3 := by
+  exact CRPCRD.SpatialClosure.hodge_two_form_same_type_iff_three_dimensional
+    n hn
+
+/-- The same-type return criterion is unchanged if the angular
+domain is the oriented-frame space. -/
+theorem frame_indexed_two_form_same_type_iff_three
+    (n : ℕ) (hn : 2 ≤ n) :
+    indexedHodgeDegree n 2 .orientedFrames = 1 ↔ n = 3 := by
+  exact CRPCRD.SpatialClosure.hodge_two_form_same_type_iff_three_dimensional
+    n hn
+
+/-- The angular parameter-space dimension can vary while the
+physical Hodge output degree remains fixed. -/
+theorem physical_hodge_degree_constant_across_angular_domains
+    (n k : ℕ) :
+    indexedHodgeDegree n k .circle =
+      indexedHodgeDegree n k .sphere ∧
+    indexedHodgeDegree n k .sphere =
+      indexedHodgeDegree n k .orientedFrames := by
+  constructor <;> rfl
+
+/-- The dimensions of the angular parameter spaces are distinct,
+but none is used as the physical dimension in the Hodge operation. -/
+theorem angular_dimensions_are_distinct :
+    angularParameterDimension .circle ≠
+      angularParameterDimension .sphere ∧
+    angularParameterDimension .sphere ≠
+      angularParameterDimension .orientedFrames := by
+  norm_num [angularParameterDimension]
+
+/-- In physical dimension seven, every angularly indexed two-form
+still has five-form Hodge degree. -/
+theorem indexed_seven_dimensional_two_form_degree
+    (q : AngularDomain) :
+    indexedHodgeDegree 7 2 q = 5 := rfl
+
+end CRPCRD.Omnidirectional
