@@ -82,4 +82,14 @@ theorem quadraticNode_negative_speed_eq_neg_positive
       -quadraticNodePositiveBranchSpeed t := by
   rfl
 
+/-- The positive and negative branch secant slopes cancel for any
+two distinct positive parameter values. -/
+theorem quadraticNode_branch_secant_sum_zero
+    {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : s ≠ t) :
+    (Real.sqrt t - Real.sqrt s) / (t - s) +
+      ((-Real.sqrt t) - (-Real.sqrt s)) / (t - s) = 0 := by
+  rw [quadraticNode_positive_branch_secant hs ht hst,
+    quadraticNode_negative_branch_secant hs ht hst]
+  ring
+
 end CRPCRD.SpatialClosure
