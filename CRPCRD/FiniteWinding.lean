@@ -235,7 +235,7 @@ theorem finitePhaseIncrementSumFrom_eq_endpoint_difference
   | zero =>
       simp [finitePhaseIncrementSumFrom]
   | succ n ih =>
-      unfold finitePhaseIncrementSumFrom
+      unfold finitePhaseIncrementSumFrom at ih ⊢
       rw [Finset.sum_range_succ, ih]
       simp only [Nat.add_assoc]
       ring

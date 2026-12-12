@@ -38,14 +38,12 @@ theorem doubleOddContrast_factorialPhaseModel
     doubleOddContrast k₀ (factorialPhaseModel A G P E) =
       k₀ * A + doubleOddContrast k₀ E := by
   simp [doubleOddContrast, factorialPhaseModel]
-  ring
 
 /-- A preparation-independent residual has zero double-odd contrast. -/
 theorem doubleOddContrast_eq_zero_of_residual_preparation_independent
     (k₀ : ℝ) (G : ℝ → ℝ) :
     doubleOddContrast k₀ (fun _ s => G s) = 0 := by
   simp [doubleOddContrast]
-  ring
 
 /-- A loop-independent residual has zero double-odd contrast. -/
 theorem doubleOddContrast_eq_zero_of_residual_loop_independent

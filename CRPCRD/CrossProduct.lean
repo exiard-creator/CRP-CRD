@@ -195,7 +195,8 @@ theorem cross3_normal_cross_orthogonal_eq_zero
 /-- The squared coordinate norm is always nonnegative. -/
 theorem normSq3_nonneg (a : Vec3) : 0 ≤ normSq3 a := by
   unfold normSq3 dot3
-  positivity
+  exact add_nonneg (add_nonneg (sq_nonneg _) (sq_nonneg _))
+    (sq_nonneg _)
 
 /--
 Cauchy–Schwarz in the coordinate inner product, derived from
@@ -267,8 +268,9 @@ theorem cross3_eq_zero_iff_parallel (a b : Vec3) :
       have hcoord : ∀ i, normSq3 a * b i = dot3 a b * a i := by
         intro i
         have hi := congrFun htriple i
-        simp [smul3] at hi
-        nlinarith
+        have hi' : 0 = dot3 a b * a i - normSq3 a * b i := by
+          simpa using hi
+        nlinarith [hi']
       refine ⟨dot3 a b / normSq3 a, ?_⟩
       ext i
       have hi := hcoord i

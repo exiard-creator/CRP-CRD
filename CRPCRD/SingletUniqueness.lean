@@ -58,7 +58,7 @@ theorem common_total_spin_kernel_eq_singlet_line
     have h₀ : ψ 0 = 0 := by
       have h := congrFun hz 0
       simp [totalZGenerator] at h
-      exact (mul_eq_zero.mp h).resolve_left (by norm_num)
+      exact h
     have h₃ : ψ 3 = 0 := by
       have h := congrFun hz 3
       simp [totalZGenerator] at h
