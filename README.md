@@ -630,3 +630,8 @@ The discrete connection module also proves that traversing a finite path and the
 
 
 `FiniteNodalVelocity.lean` now also proves uniqueness of the normal solution: any velocity satisfying both differentiated nodal constraints and orthogonality to the nodal tangent equals the constructed formula. This completes the finite pointwise algebraic uniqueness statement, but not smooth nodal-line existence or transport. Lean build verification is pending.
+
+
+### Nodal pair-creation normal form
+
+`CRPCRD/FiniteNodalCreation.lean` formalizes the family ψₜ(x,y,z)=x²−t+iy from Proposition 22.16. It proves absence of nodes for t<0, a singular node at t=0, and two distinct branches x=±√t for t>0 with opposite transverse Jacobian signs. This is the finite algebraic normal form only; global topological degree balance and derivation from physical dynamics remain outside the formalization. Lean build verification is pending.
