@@ -1788,3 +1788,8 @@ The same module now also proves two consequences of the inverse law. A path foll
 
 
 `FiniteNodalVelocity.lean` now also proves uniqueness of the normal solution. If a velocity satisfies both differentiated nodal constraints and is orthogonal to the nodal tangent, it must equal the explicitly constructed normal velocity. The proof applies the three-dimensional vector triple-product identity to show that the difference is parallel to the nodal tangent, then uses orthogonality and nonzero tangent length to force that difference to vanish. This closes the finite pointwise algebraic uniqueness statement in Proposition 22.14; it does not establish smooth nodal-line existence or transport. Lean build verification is pending.
+
+
+### Proposition 22.16 — singular normal form for nodal-line pair creation
+
+`FiniteNodalCreation.lean` formalizes the displayed family ψₜ(x,y,z)=x²−t+iy. It proves that no transverse node exists for t<0; at t=0 the only transverse node is x=y=0 and the transverse Jacobian vanishes; and for t>0 the only possible branches are x=±√t, both branches are realized, and their transverse Jacobian determinants have opposite signs. This captures the local algebraic normal form and its opposite branch orientations. It does not prove the global topological degree balance, nor does it derive this kinematic family from a physical evolution equation. Lean build verification is pending.
