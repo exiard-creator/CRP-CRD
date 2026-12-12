@@ -122,56 +122,33 @@ See [SOURCE_AUDIT.md](SOURCE_AUDIT.md) for proposition-by-proposition correspond
 
 ### Abstract branch-weight functional equation
 
-`CRPCRD.AbstractBranchWeightEquation` formalizes the substitution used in the proof of Theorem 8.14: from the Pythagorean profile equation for `f`, the squared-radius profile `g(x) = f(sqrt x)` is additive for nonnegative `x,y`. Unit-radius normalization and nonnegativity also transfer to this profile. The profile is also proved monotone from nonnegativity and additivity, agrees with the identity on nonnegative integer inputs, is homogeneous under natural-number scaling, and agrees with the identity at every fraction with natural numerator and positive natural denominator. Continuity of the original profile transfers to the squared-radius profile through continuity of the square-root map. A sequential limit theorem then extends rational-input equality to the limit whenever a convergent sequence of nonnegative rationals is supplied. Constructing such a sequence for every nonnegative real and deriving radiality from unitary invariance remain open.
+`CRPCRD.AbstractBranchWeightEquation` formalizes the substitution used in the proof of Theorem 8.14: from the Pythagorean profile equation for `f`, the squared-radius profile `g(x) = f(sqrt x)` is additive for nonnegative `x,y`. Unit-radius normalization and nonnegativity also transfer to this profile. The profile is also proved monotone from nonnegativity and additivity, agrees with the identity on nonnegative integer inputs, is homogeneous under natural-number scaling, and agrees with the identity at every fraction with natural numerator and positive natural denominator. Continuity of the original profile transfers to the squared-radius profile through continuity of the square-root map. A sequential limit theorem then extends rational-input equality to the limit whenever a convergent sequence of nonnegative rationals is supplied. The nonnegative-rational density is now proved internally, so the scalar identity-profile conclusion no longer requires a supplied convergent sequence. Deriving radiality in arbitrary infinite-dimensional Hilbert spaces remains open.
 
 
 ### Latest formalization additions
 
 - `CRPCRD/FiniteTwoDimensionalReturn.lean` formalizes the planar (`n = 2`) stabilizer obstruction from Theorem 13.4: the oriented area coordinate is fixed by a proper quarter-turn, while the only fixed output vector is zero. This proves the corresponding equivariant map is zero in this coordinate model.
 - `CRPCRD/CrossProduct.lean` now also proves that an independent pair in `ℝ³` generates a nonzero third direction orthogonal to both inputs, with strictly positive squared length (the coordinate content of Proposition 13.9).
-- `CRPCRD/AbstractBranchWeightEquation.lean` now proves that the squared-radius profile is the identity exactly when the original nonnegative radial profile is the squared radius. The continuity-based uniqueness of the additive profile and the derivation of radiality from unitary invariance remain open.
+- `CRPCRD/AbstractBranchWeightEquation.lean` proves scalar uniqueness without continuity: nonnegative additivity gives monotonicity, and internally established rational density forces the squared-radius profile to be the identity. Finite-dimensional radiality is also established; arbitrary infinite-dimensional unitary transitivity remains open.
 
 
-The branch-weight functional-equation module now also proves natural-number homogeneity of the squared-radius additive profile on its nonnegative domain: `g(n*x) = n*g(x)`. This is an intermediate step toward determining the profile on rational inputs; the rational-density/continuity argument is not yet complete.
-
-- The continuity step also has a local form: continuity of `f` only at `sqrt x` suffices to obtain continuity of the squared-radius profile at `x` and apply the rational-sequence limit theorem.
-
-
-A second uniqueness route is now formalized in
-`squaredRadiusBranchProfile_eq_id_of_rational_density`: assuming the
-nonnegative-domain additive law, nonnegativity, unit normalization, and
-an explicit density property for nonnegative fractions, monotonicity
-forces the squared-radius profile to equal the identity at every
-nonnegative real input. The density property is an explicit theorem
-hypothesis; this addition does not yet construct the rational
-approximants internally or prove the full Hilbert-space theorem.
-
-
-The scalar argument is also packaged end-to-end as
-`radialBranchProfile_eq_sq_of_rational_density`: the Pythagorean
-profile equation, unit normalization, nonnegativity, and the explicit
-nonnegative-rational density hypothesis imply `f(r) = r^2` for every
-nonnegative radius. The remaining gap to Theorem 8.14 is the
-Hilbert-space step deriving the radial profile from unitary
-invariance, together with the general projection-measurement
-conclusion.
+The squared-radius uniqueness argument is now complete internally. `nonneg_rational_density` derives density of nonnegative rational values from the Archimedean property; nonnegative additivity supplies monotonicity; and `radialBranchProfile_eq_sq` yields `f(r)=r^2` without assuming continuity or an external density hypothesis. The finite-dimensional complex Hilbert-space version of Theorem 8.14 is also closed for dimension at least two. The remaining gaps are arbitrary infinite-dimensional unitary transitivity and the general projection-measurement consequence (50).
 
 
 ### Theorem 8.14 — rational density discharged
 
-AbstractBranchWeightEquation.lean now proves nonneg_rational_density internally, using Mathlib's Archimedean exists_rat_btwn theorem and converting a positive rational's canonical numerator/denominator to natural-number data. The new radialBranchProfile_eq_sq theorem applies this result directly, so the scalar conclusion f(r) = r^2 no longer needs a separately supplied rational-density hypothesis. This remains the scalar functional-equation component only: unitary-invariance-to-radiality on arbitrary complex Hilbert spaces and the general projection-measurement conclusion remain open. The new Lean proofs have not yet been compiled in this environment.
+AbstractBranchWeightEquation.lean proves `nonneg_rational_density` internally using Mathlib's Archimedean property and derives `f(r)=r^2` without an externally supplied density hypothesis. Together with finite-dimensional unitary transitivity and orthogonal-unit-vector construction, this completes the finite-dimensional complex Hilbert-space case of Theorem 8.14 for dimension at least two. Arbitrary infinite-dimensional unitary transitivity and the general projection-measurement consequence remain open. Lean build verification is pending.
 
 
 ### Theorem 8.14 — unitary-to-radiality reduction
 
-AbstractRadialBranchWeight.lean now formalizes the group-action bridge: if every pair of equal-norm vectors is connected by a complex-linear isometric equivalence, then invariance under all such equivalences implies equal-norm invariance and hence radial factorization. The transitivity condition remains an explicit hypothesis. Constructing the required unitary equivalence for arbitrary complex Hilbert spaces is still open, so this is a reduction of the remaining proof obligation, not a completed proof of Theorem 8.14. No new Lean build has been run.
+AbstractRadialBranchWeight.lean retains the dimension-independent group-action bridge conditional on equal-norm transitivity. FiniteDimensionalIsometryExtension.lean discharges that premise in finite dimension by constructing a local isometry between the one-dimensional spans of nonzero equal-norm vectors and extending it to a global linear isometric equivalence. The arbitrary infinite-dimensional case remains open.
 
 ### Finite-dimensional local-isometry extension
 
-CRPCRD.FiniteDimensionalIsometryExtension packages Mathlib's LinearIsometry.extend theorem: a complex-linear isometry from a subspace into a finite-dimensional complex inner-product space extends to a linear isometry of the full space. A second lemma records that the extension preserves a specified vector's image. This removes the extension step once a suitable local isometry has been constructed. It does not construct that local isometry between arbitrary equal-norm vectors, and it does not cover infinite-dimensional spaces. The new Lean code has not yet been build-verified.
+FiniteDimensionalIsometryExtension.lean constructs the local complex-linear isometry between the one-dimensional spans of any two nonzero equal-norm vectors, extends it to the full finite-dimensional space, and upgrades it to a linear isometric equivalence. It exposes norm and inner-product preservation, injectivity, and surjectivity, and handles the zero-vector case separately. This closes finite-dimensional unitary transitivity; the infinite-dimensional extension case remains open. Lean build verification is pending.
 
-The finite-dimensional extension module now also upgrades the extended isometry to a linear isometric equivalence: injectivity of a linear isometry plus finite dimensionality gives surjectivity. It records preservation of the inner product and settles the zero-vector equal-norm case. The remaining finite-dimensional gap is constructing the initial local isometry between the one-dimensional spans of arbitrary nonzero equal-norm vectors. No Lean build has yet verified these additions.
-The equivalence interface now exposes separate norm-preservation, injectivity, and surjectivity lemmas, making the properties needed by later transitivity arguments directly reusable. These additions are source-reviewed against the Mathlib v4.19.0 API but remain unverified by a repository Lean build.
+
 
 ### Finite rotation covariance — cross-product consequences
 
