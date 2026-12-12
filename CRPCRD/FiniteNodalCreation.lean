@@ -117,6 +117,29 @@ theorem quadraticNode_branches_opposite_orientation
     quadraticNodeJacobian_negative_branch t ht⟩
 
 
+/-- The quadratic normal-form family has a transverse zero
+if and only if the parameter is nonnegative. -/
+theorem quadraticNode_exists_iff_nonnegative (t : ℝ) :
+    (∃ x y : ℝ, IsQuadraticNode t x y) ↔ 0 ≤ t := by
+  constructor
+  · rintro ⟨x, y, hnode⟩
+    rcases hnode with ⟨hx, hy⟩
+    have hxroot : x ^ 2 = t := by
+      dsimp [quadraticNodeRealPart] at hx
+      linarith
+    nlinarith [sq_nonneg x]
+  · intro ht
+    rcases eq_or_lt_of_le ht with hzero | hpositive
+    · refine ⟨0, 0, ?_⟩
+      simp [IsQuadraticNode, quadraticNodeRealPart,
+        quadraticNodeImagPart, hzero]
+    · refine ⟨Real.sqrt t, 0, ?_⟩
+      constructor
+      · dsimp [quadraticNodeRealPart]
+        nlinarith [Real.sq_sqrt (le_of_lt hpositive)]
+      · rfl
+
+
 /-- Complete classification of every transverse zero of the
 quadratic normal-form family. Before the critical parameter no zero
 exists; at the critical parameter the zero is singular; afterwards
