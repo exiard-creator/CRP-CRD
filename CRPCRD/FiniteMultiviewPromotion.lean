@@ -2,19 +2,18 @@ import Mathlib
 import CRPCRD.CrossProduct
 
 /-!
-# Finite multiview ray promotion
+# Finite multiview promotion by a positive information operator
 
-A finite coordinate formalization of the normal-equation structure
-in Section 6 of "Omnidirectional Complementary Relational Dynamics".
+A finite-dimensional normal-equation formalization of Propositions
+6.2 and 6.4 in "Omnidirectional Complementary Relational Dynamics".
 
-Each calibrated unit ray contributes the orthogonal projector onto
-its transverse plane. Weighted sums give the information matrix and
-right-hand side. The module proves projector orthogonality and
-self-adjointness, then proves uniqueness of the quadratic promotion
-whenever the assembled information operator is positive definite.
-Visibility weights and transverse corrections are included in the
-finite data model. The continuum camera model and statistical
-Gaussian covariance interpretation remain separate.
+The visibility-weighted ray geometry of the paper assembles an
+information operator H and a right-hand side b. This module isolates
+the finite-dimensional theorem after that assembly: positive
+definiteness gives a unique least-squares minimizer, and a coercivity
+constant gives a quantitative reconstruction-error bound. The
+camera/ray construction and the Gaussian covariance interpretation
+remain separate.
 -/
 
 namespace CRPCRD.Omnidirectional
@@ -22,139 +21,43 @@ namespace CRPCRD.Omnidirectional
 open CRPCRD.SpatialClosure
 
 /-- Symmetry of the coordinate Euclidean inner product. -/
-theorem dot3_comm (u v : Vec3) : dot3 u v = dot3 v u := by
+theorem multiview_dot3_comm (u v : Vec3) :
+    dot3 u v = dot3 v u := by
   simp [dot3]
   ring
 
 /-- Additivity of the coordinate inner product in its first slot. -/
-theorem dot3_add_left (u v w : Vec3) :
+theorem multiview_dot3_add_left (u v w : Vec3) :
     dot3 (u + v) w = dot3 u w + dot3 v w := by
   simp [dot3]
   ring
 
 /-- Additivity of the coordinate inner product in its second slot. -/
-theorem dot3_add_right (u v w : Vec3) :
+theorem multiview_dot3_add_right (u v w : Vec3) :
     dot3 u (v + w) = dot3 u v + dot3 u w := by
   simp [dot3]
   ring
 
-/-- Homogeneity of the coordinate inner product in its first slot. -/
-theorem dot3_smul_left (a : ℝ) (u v : Vec3) :
-    dot3 (a • u) v = a * dot3 u v := by
+/-- Subtraction in the first slot of the coordinate inner product. -/
+theorem multiview_dot3_sub_left (u v w : Vec3) :
+    dot3 (u - v) w = dot3 u w - dot3 v w := by
   simp [dot3]
   ring
 
-/-- Homogeneity of the coordinate inner product in its second slot. -/
-theorem dot3_smul_right (a : ℝ) (u v : Vec3) :
-    dot3 u (a • v) = a * dot3 u v := by
+/-- Subtraction in the second slot of the coordinate inner product. -/
+theorem multiview_dot3_sub_right (u v w : Vec3) :
+    dot3 u (v - w) = dot3 u v - dot3 u w := by
   simp [dot3]
   ring
 
-/-- Orthogonal projector onto the plane transverse to a unit ray r:
-Pᵣ x = x − (r·x)r. -/
-def transverseRayProjector (r : Vec3) : Vec3 →ₗ[ℝ] Vec3 where
-  toFun x := x - (dot3 r x) • r
-  map_add' x y := by
-    ext i
-    simp [dot3, Fin.sum_univ_succ]
-    ring
-  map_smul' a x := by
-    ext i
-    simp [dot3, Fin.sum_univ_succ]
-    ring
-
-/-- The transverse projector annihilates its defining unit ray. -/
-theorem transverseRayProjector_ray
-    (r : Vec3) (hr : normSq3 r = 1) :
-    transverseRayProjector r r = 0 := by
-  ext i
-  simp [transverseRayProjector, normSq3, dot3, hr]
-
-/-- The transverse projector produces a vector orthogonal to the
-unit ray. -/
-theorem transverseRayProjector_orthogonal
-    (r x : Vec3) (hr : normSq3 r = 1) :
-    dot3 r (transverseRayProjector r x) = 0 := by
-  simp [transverseRayProjector, dot3_add_right, dot3_smul_right,
-    normSq3, dot3, hr]
-  ring
-
-/-- The transverse projector is self-adjoint. -/
-theorem transverseRayProjector_selfAdjoint
-    (r : Vec3) (hr : normSq3 r = 1) (x y : Vec3) :
-    dot3 (transverseRayProjector r x) y =
-      dot3 x (transverseRayProjector r y) := by
-  simp [transverseRayProjector, dot3_add_left, dot3_add_right,
-    dot3_smul_left, dot3_smul_right, dot3_comm]
-  ring
-
-/-- The quadratic form of a transverse projector is the squared
-norm of the projected vector. -/
-theorem transverseRayProjector_quadratic
-    (r x : Vec3) (hr : normSq3 r = 1) :
-    dot3 (transverseRayProjector r x) x =
-      normSq3 (transverseRayProjector r x) := by
-  have horth := transverseRayProjector_orthogonal r x hr
-  have hdecomp :
-      x = transverseRayProjector r x + (dot3 r x) • r := by
-    ext i
-    simp [transverseRayProjector]
-  rw [hdecomp, dot3_add_right, dot3_smul_right, horth]
+/-- The squared Euclidean norm is nonnegative. -/
+theorem multiview_normSq3_nonneg (x : Vec3) :
+    0 ≤ normSq3 x := by
   simp [normSq3, dot3]
+  positivity
 
-/-- A finite family of calibrated rays, nonnegative visibility
-weights, camera centers, and transverse correction vectors. -/
-structure FiniteMultiviewData (n : ℕ) where
-  ray : Fin n → Vec3
-  center : Fin n → Vec3
-  correction : Fin n → Vec3
-  visibility : Fin n → ℝ
-  unit_ray : ∀ q, normSq3 (ray q) = 1
-  visibility_nonneg : ∀ q, 0 ≤ visibility q
-
-/-- The visibility-weighted information operator
-H = Σq πq PqᵀPq. For orthogonal projectors Pq, this is Σq πq Pq. -/
-def finiteMultiviewInformation {n : ℕ}
-    (D : FiniteMultiviewData n) : Vec3 →ₗ[ℝ] Vec3 :=
-  ∑ q : Fin n, D.visibility q •
-    transverseRayProjector (D.ray q)
-
-/-- The right-hand side of the visibility-weighted normal equation:
-b = Σq πq Pqᵀ(Pq cq + eq). -/
-def finiteMultiviewRightHandSide {n : ℕ}
-    (D : FiniteMultiviewData n) : Vec3 :=
-  ∑ q : Fin n, D.visibility q •
-    transverseRayProjector (D.ray q)
-      (transverseRayProjector (D.ray q) (D.center q) +
-        D.correction q)
-
-/-- The assembled multiview information operator is self-adjoint. -/
-theorem finiteMultiviewInformation_selfAdjoint
-    {n : ℕ} (D : FiniteMultiviewData n) (x y : Vec3) :
-    dot3 (finiteMultiviewInformation D x) y =
-      dot3 x (finiteMultiviewInformation D y) := by
-  simp [finiteMultiviewInformation, dot3_add_left, dot3_smul_left,
-    dot3_smul_right]
-  apply Finset.sum_congr rfl
-  intro q hq
-  exact transverseRayProjector_selfAdjoint
-    (D.ray q) (D.unit_ray q) x y
-
-/-- The assembled information operator has a nonnegative quadratic
-form whenever all visibility weights are nonnegative. -/
-theorem finiteMultiviewInformation_quadratic_nonneg
-    {n : ℕ} (D : FiniteMultiviewData n) (x : Vec3) :
-    0 ≤ dot3 (finiteMultiviewInformation D x) x := by
-  simp [finiteMultiviewInformation, dot3_add_left, dot3_smul_left]
-  apply Finset.sum_nonneg
-  intro q hq
-  rw [transverseRayProjector_quadratic
-    (D.ray q) x (D.unit_ray q)]
-  exact mul_nonneg (D.visibility_nonneg q)
-    (add_nonneg (sq_nonneg _) (add_nonneg (sq_nonneg _) (sq_nonneg _)))
-
-/-- Quadratic objective associated with an information operator and
-its normal-equation right-hand side. -/
+/-- The finite multiview least-squares objective with information
+operator H and normal-equation right-hand side b. -/
 def finiteMultiviewObjective
     (H : Vec3 →ₗ[ℝ] Vec3) (b x : Vec3) : ℝ :=
   dot3 (H x) x - 2 * dot3 b x
@@ -174,21 +77,20 @@ theorem finiteMultiviewObjective_difference
   have hHx : H x = H x₀ + H e := by
     rw [hx]
     simp [e]
-  unfold finiteMultiviewObjective
-  rw [hHx, hx, hnormal, dot3_add_left, dot3_add_right,
-    dot3_add_left, dot3_add_right]
   have hcross : dot3 (H e) x₀ = dot3 b e := by
     calc
       dot3 (H e) x₀ = dot3 e (H x₀) := hself e x₀
       _ = dot3 e b := by rw [hnormal]
-      _ = dot3 b e := dot3_comm e b
+      _ = dot3 b e := multiview_dot3_comm e b
+  unfold finiteMultiviewObjective
+  rw [hHx, hx, hnormal]
+  simp only [multiview_dot3_add_left, multiview_dot3_add_right]
   rw [hcross]
-  simp [e, dot3_sub_left, dot3_sub_right]
+  simp [e, multiview_dot3_sub_left, multiview_dot3_sub_right]
   ring
 
-/-- Positive definiteness of the assembled information operator
-makes the normal-equation solution the unique minimizer of the
-finite multiview quadratic objective. -/
+/-- Positive definiteness of H makes the normal-equation solution
+the unique minimizer of the finite multiview quadratic objective. -/
 theorem finiteMultiview_normal_equation_unique_minimizer
     (H : Vec3 →ₗ[ℝ] Vec3) (b x₀ : Vec3)
     (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
@@ -208,12 +110,25 @@ theorem finiteMultiview_normal_equation_unique_minimizer
   unfold finiteMultiviewObjective at hdiff ⊢
   linarith
 
-/-- A positive coercivity constant supplies the finite-dimensional
-least-squares error bound in squared norm. -/
+/-- Lagrange's identity for the coordinate cross product. -/
+theorem multiview_lagrange_identity (u v : Vec3) :
+    normSq3 u * normSq3 v =
+      dot3 u v ^ 2 + normSq3 (cross3 u v) := by
+  simp [normSq3, dot3, cross3]
+  ring
+
+/-- The coordinate Cauchy–Schwarz inequality, obtained from
+Lagrange's identity. -/
+theorem multiview_dot3_cauchy (u v : Vec3) :
+    dot3 u v ^ 2 ≤ normSq3 u * normSq3 v := by
+  rw [multiview_lagrange_identity]
+  exact le_add_of_nonneg_right (multiview_normSq3_nonneg (cross3 u v))
+
+/-- A coercivity constant for the information operator gives a
+squared-norm reconstruction-error estimate. -/
 theorem finiteMultiview_error_bound_squared
     (H : Vec3 →ₗ[ℝ] Vec3) (b xstar xhat : Vec3)
     (m : ℝ) (hm : 0 < m)
-    (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
     (hcoercive : ∀ e, m * normSq3 e ≤ dot3 (H e) e)
     (hnormal : H xstar = b) :
     m ^ 2 * normSq3 (xhat - xstar) ≤
@@ -223,46 +138,41 @@ theorem finiteMultiview_error_bound_squared
     dsimp [e]
     rw [map_sub, hnormal]
     rfl
-  have hcoer := hcoercive e
-  have hpair : dot3 (H e) e = dot3 (H e) e := rfl
-  have hcauchy :
-      (dot3 (H e) e) ^ 2 ≤
-        normSq3 (H e) * normSq3 e := by
-    have hlagrange :
-        normSq3 (H e) * normSq3 e -
-          (dot3 (H e) e) ^ 2 =
-            normSq3 (cross3 (H e) e) := by
-      simp [normSq3, dot3, cross3]
-      ring
-    rw [← hlagrange]
-    positivity
-  have hnorme : 0 ≤ normSq3 e := by
+  have hne : e ≠ 0 := by
+    by_cases h : e = 0
+    · simp [e, h, normSq3, dot3]
+    · exact h
+  have hnormpos : 0 < normSq3 e := by
+    have hcoord : e 0 ≠ 0 ∨ e 1 ≠ 0 ∨ e 2 ≠ 0 := by
+      by_contra h
+      push_neg at h
+      apply hne
+      funext i
+      fin_cases i <;> simp [h]
     simp [normSq3, dot3]
-    positivity
-  have hdot_nonneg : 0 ≤ dot3 (H e) e :=
-    le_trans (mul_nonneg (le_of_lt hm) hnorme) hcoer
-  have hsq := sq_le_sq₀ hdot_nonneg (le_trans
-    (mul_nonneg (le_of_lt hm) hnorme) hcoer) hcoer
+    rcases hcoord with h0 | h1 | h2
+    · have hp := sq_pos_of_ne_zero h0
+      nlinarith [sq_nonneg (e 1), sq_nonneg (e 2)]
+    · have hp := sq_pos_of_ne_zero h1
+      nlinarith [sq_nonneg (e 0), sq_nonneg (e 2)]
+    · have hp := sq_pos_of_ne_zero h2
+      nlinarith [sq_nonneg (e 0), sq_nonneg (e 1)]
+  have hcoer := hcoercive e
+  have hlow : 0 ≤ m * normSq3 e :=
+    mul_nonneg (le_of_lt hm) (multiview_normSq3_nonneg e)
+  have hdot : 0 ≤ dot3 (H e) e := le_trans hlow hcoer
+  have hsq : (m * normSq3 e) ^ 2 ≤ (dot3 (H e) e) ^ 2 := by
+    nlinarith
+  have hcauchy := multiview_dot3_cauchy (H e) e
   have hmain :
-      m ^ 2 * normSq3 e ^ 2 ≤
+      (m ^ 2 * normSq3 e) * normSq3 e ≤
         normSq3 (H e) * normSq3 e := by
     nlinarith [hsq, hcauchy]
-  by_cases he0 : e = 0
-  · simp [he0]
-  · have hnormpos : 0 < normSq3 e := by
-      simp [normSq3, dot3]
-      have hne : ∃ i, e i ≠ 0 := by
-        by_contra h
-        push_neg at h
-        apply he0
-        funext i
-        exact h i
-      obtain ⟨i, hi⟩ := hne
-      have hsqpos : 0 < (e i) ^ 2 := sq_pos_of_ne_zero hi
-      have hsum : 0 ≤ (e 0) ^ 2 + (e 1) ^ 2 + (e 2) ^ 2 := by positivity
-      fin_cases i <;> norm_num [dot3] at * <;> nlinarith
-    have hdivide := (mul_le_mul_right hnormpos).mp hmain
-    rw [hres] at hdivide
-    simpa [e, normSq3] using hdivide
+  have hdivide :
+      m ^ 2 * normSq3 e ≤ normSq3 (H e) := by
+    exact (mul_le_mul_right hnormpos).mp (by
+      simpa [pow_two, mul_assoc] using hmain)
+  rw [← hres] at hdivide
+  simpa [e, normSq3] using hdivide
 
 end CRPCRD.Omnidirectional
