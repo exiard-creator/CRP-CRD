@@ -112,30 +112,30 @@ theorem finiteDimensional_alternating_equivariant_return_eq_zero_2
   have hcoords := coordinatePlaneQuarterTurn_fixed_coordinates
     (⟨0, by norm_num⟩ : Fin 2) ⟨1, by norm_num⟩ h01
     (T e0 e1) hfix
+  have hzero : T e0 e1 = 0 := by
+    ext k
+    fin_cases k
+    · exact hcoords.1
+    · exact hcoords.2
+  have hdiag0 : T e0 e0 = 0 := by
+    ext k
+    have hk := congrFun (halt e0 e0) k
+    simp at hk
+    linarith
+  have hdiag1 : T e1 e1 = 0 := by
+    ext k
+    have hk := congrFun (halt e1 e1) k
+    simp at hk
+    linarith
   have hbasis : ∀ i j : Fin 2,
       T (coordinateBasisN i) (coordinateBasisN j) = 0 := by
     intro i j
     fin_cases i <;> fin_cases j
-    · have h := halt e0 e0
-      ext k
-      have hk := congrFun h k
-      simp at hk
-      linarith
-    · simpa [e0, e1] using (by
-        funext k
-        fin_cases k
-        · exact hcoords.1
-        · exact hcoords.2)
-    · have h := halt e1 e1
-      ext k
-      have hk := congrFun h k
-      simp at hk
-      linarith
-    · have h := halt e1 e1
-      have h' : T e1 e0 = -T e0 e1 := halt e1 e0
-      rw [h']
-      ext k
-      simp [e0, e1, hcoords.1, hcoords.2]
+    · simpa [e0] using hdiag0
+    · simpa [e0, e1] using hzero
+    · rw [halt]
+      simp [e0, e1, hzero]
+    · simpa [e1] using hdiag1
   have hdecomp (v : VecN 2) :
       v = ∑ i : Fin 2, v i • coordinateBasisN i := by
     funext k
