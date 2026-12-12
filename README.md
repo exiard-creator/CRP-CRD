@@ -423,3 +423,5 @@ The resolvent result is now stated directly for two candidate solutions: if `x�
 ### Resolvent decay from a coercive stiffness bound
 
 The general symmetric implicit module now proves a spectral-gap estimate without diagonalizing the operator. If `⟨Kz,z⟩ ≥ κ₀‖z‖²` with `κ₀>0`, then every solution of `x = y + τKy`, for `τ≥0`, satisfies `(1+τκ₀)‖y‖ ≤ ‖x‖`. This gives the implicit-step contraction factor `1/(1+τκ₀)` associated with a positive lower stiffness bound. The estimate is conditional on a solution of the resolvent equation; surjectivity and the continuous-time variation-of-constants estimate are still not established. Lean build verification is pending.
+
+The coercive estimate is also iterated over an arbitrary discrete trajectory. If every step satisfies `uₙ = uₙ₊₁ + τKuₙ₊₁`, the module proves `(1+τκ₀)ⁿ‖uₙ‖ ≤ ‖u₀‖`. This yields geometric decay at every discrete time, with the rate derived from the coercivity lower bound rather than assumed as an independent contraction constant. It remains an implicit discrete-time theorem, not the continuous semigroup result.
