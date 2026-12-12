@@ -570,3 +570,8 @@ The three-dimensional classification now also characterizes the
 nonzero case: an equivariant bivector-to-vector map is nonzero exactly
 when its scalar Hodge coefficient is nonzero. This completes the
 nondegeneracy clause of the finite-coordinate SO(3) classification.
+
+
+### Finite-dimensional branch-weight theorem (Theorem 8.14)
+
+The finite-dimensional complex inner-product-space version now discharges the unitary-transitivity premise internally. The one-dimensional local isometry is extended to a global linear isometric equivalence, so invariance under every unitary implies dependence only on norm. Combined with orthogonal additivity, nonnegativity, unit normalization, and an explicit orthogonal unit direction, the squared-radius additive equation yields `w(x) = ‖x‖²`. The orthogonal direction remains an explicit witness; the theorem does not derive the existence of that witness from a dimension hypothesis. The infinite-dimensional unitary-extension case remains open. Lean build verification is pending.
