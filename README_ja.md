@@ -313,3 +313,6 @@ CRPCRD.FiniteDimensionalIsometryExtension では、Mathlib の LinearIsometry.ex
 ### 任意有限次元における外積平方の反対称行列モデル
 
 `CRPCRD/FiniteAlternatingPairFactorizationGeneral.lean` により、定理13.1の次元に依存しない座標モデルを追加した。外積平方の担体を、反対称な実 `n × n` 行列の部分空間として表現する。順序付きペアの係数 `1/2` を用いた基底展開、任意の実加群を値域とする双線形・反対称 readout の標準因子写像、そしてすべての有限 `n` における存在と一意性を形式化した。4次元の6座標表現を補完する結果である。Leanビルド検証は未実施。
+
+
+有限スペクトルモジュールに対角 heat 発展 `finiteModeHeatEvolution` を追加した。半群則、任意の決定可能な座標 cutoff との可換性、時刻 `t` における除外スペクトル尾部エネルギーの明示式を証明した。これは系9.5の有限対角版であり、回転不変な対角生成子が保持モードと除外モードの間で情報を移さないことを表す。連続球面調和半群は未構成。Leanビルド検証は未実施。
