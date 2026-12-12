@@ -1368,3 +1368,7 @@ The diagonal-mode feedback module now proves the one-step Lyapunov inequality as
 ### Coupled finite-dimensional connection contraction
 
 CRPCRD/FiniteVectorConnectionFeedback.lean now includes a finite real matrix update with arbitrary off-diagonal coupling and a sum-of-squares energy. Assuming the one-step matrix update contracts that energy by q², it proves one-step energy monotonicity for q² ≤ 1 and the iterated geometric estimate Eₙ ≤ q^(2n) E₀. The contraction inequality is an explicit premise, not yet a consequence proved from symmetric positive-definite K. The continuous trace-class ODE, global existence, positivity preservation for the infinite-dimensional kernel, and finite-time Lipschitz dependence in Theorem 11.1 remain unformalized. Lean build verification is pending.
+
+### Uniform stability with bounded forcing in a coupled connection system
+
+`CRPCRD/FiniteVectorConnectionFeedback.lean` now defines a finite coupled recurrence with time-dependent forcing. Under an absolute row-sum bound `Σⱼ |Aᵢⱼ| ≤ r < 1` and a uniform forcing bound `|fₙᵢ| ≤ C`, it proves `|aᵢ(n)| ≤ M + |λ|C/(1-r)` from `|aᵢ(0)| ≤ M`. This is a discrete sup-norm stability theorem for non-diagonal coupling and bounded time-dependent forcing. The row-sum condition is not derived from symmetric positive-definite `K`; the continuous semigroup estimate (114), trace-class unitary kernel evolution, global existence, and finite-time Lipschitz dependence in Theorem 11.1 remain unformalized. Lean build verification is pending.
