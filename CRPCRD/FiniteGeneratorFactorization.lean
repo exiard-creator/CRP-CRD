@@ -51,7 +51,7 @@ theorem finiteSpatialGenerator_symmetric
     (hsquare : J * J = -1)
     (hskew : Matrix.transpose K = -K)
     (hcomm : J * K = K * J) :
-    (finiteSpatialGenerator J K)ᵀ =
+    Matrix.transpose (finiteSpatialGenerator J K) =
       finiteSpatialGenerator J K := by
   have hJtranspose :=
     transpose_eq_neg_of_orthogonal_and_square J horth hsquare

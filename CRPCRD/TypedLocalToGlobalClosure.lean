@@ -35,10 +35,10 @@ structure TypedClosedCRD (G X K Y E : Type*)
   embed : Y → E
   /-- Evolve from the declared input type back to the CRD state type. -/
   evolve : E → X
-  extract_covariant : ∀ g x, extract (g • x) = g • extract x
-  promote_covariant : ∀ g k, promote (g • k) = g • promote k
-  embed_covariant : ∀ g y, embed (g • y) = g • embed y
-  evolve_covariant : ∀ g e, evolve (g • e) = g • evolve e
+  extract_covariant : ∀ (g : G) (x : X), extract (g • x) = g • extract x
+  promote_covariant : ∀ (g : G) (k : K), promote (g • k) = g • promote k
+  embed_covariant : ∀ (g : G) (y : Y), embed (g • y) = g • embed y
+  evolve_covariant : ∀ (g : G) (e : E), evolve (g • e) = g • evolve e
 
 namespace TypedClosedCRD
 
