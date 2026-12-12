@@ -192,4 +192,39 @@ theorem symmetricImplicitConnection_resolvent_solutions_lipschitz
       simp [map_sub, sub_add, add_sub]
 
 
+/-- Coercivity of the stiffness operator yields the resolvent decay
+factor associated with a lower spectral bound. The coercivity premise
+is ⟪K z,z⟫ ≥ κ₀ ‖z‖²; for κ₀ > 0 and τ ≥ 0, every solution of
+dx = dy + τ K dy satisfies
+(1 + τ κ₀) ‖dy‖ ≤ ‖dx‖.
+This is the abstract Hilbert-space counterpart of the smallest-
+eigenvalue estimate for a positive-definite stiffness matrix. -/
+theorem symmetricImplicitConnection_resolvent_coercive_bound
+    (K : E →ₗ[ℝ] E)
+    (κ₀ τ : ℝ) (hκ : 0 < κ₀) (hτ : 0 ≤ τ)
+    (hcoercive : ∀ z, κ₀ * ‖z‖ ^ 2 ≤ @inner ℝ E _ (K z) z)
+    (dx dy : E)
+    (hrel : dx = dy + τ • K dy) :
+    (1 + τ * κ₀) * ‖dy‖ ≤ ‖dx‖ := by
+  have hlower :
+      (1 + τ * κ₀) * ‖dy‖ ^ 2 ≤ @inner ℝ E _ dx dy := by
+    rw [hrel, inner_add_left, inner_smul_left]
+    have hself : @inner ℝ E _ dy dy = ‖dy‖ ^ 2 :=
+      real_inner_self_eq_norm_sq dy
+    have hk := hcoercive dy
+    have hτk : 0 ≤ τ * κ₀ := mul_nonneg hτ hκ.le
+    nlinarith
+  have hprod :
+      ((1 + τ * κ₀) * ‖dy‖) * ‖dy‖ ≤ ‖dx‖ * ‖dy‖ := by
+    calc
+      ((1 + τ * κ₀) * ‖dy‖) * ‖dy‖ =
+          (1 + τ * κ₀) * ‖dy‖ ^ 2 := by ring
+      _ ≤ @inner ℝ E _ dx dy := hlower
+      _ ≤ ‖dx‖ * ‖dy‖ := real_inner_le_norm dx dy
+  by_cases hdy : dy = 0
+  · simp [hdy]
+  · have hdypos : 0 < ‖dy‖ := norm_pos_iff.mpr hdy
+    exact le_of_mul_le_mul_right hprod hdypos
+
+
 end CRPCRD.Omnidirectional
