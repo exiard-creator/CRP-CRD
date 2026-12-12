@@ -473,11 +473,15 @@ from the first paper:
   Schrödinger vector field. Under Hermitian pair coupling, the
   associated edge current is antisymmetric, vanishes on self-edges,
   cancels pairwise across opposite orientations, and has zero total
-  divergence. Hermiticity also forces each diagonal coupling entry
-  to be real. FiniteContinuity.lean supplies the abstract discrete
-  conservation identity. The continuum covariant Schrödinger
-  equation, differential current, and local PDE derivation remain
-  unformalized.
+  divergence. For every finite vertex region, the regional
+  density-rate sum equals the negative outward cut flux; replacing
+  the region by its complement reverses that flux, so the two
+  regional density-rate sums cancel exactly. Hermiticity also forces
+  each diagonal coupling entry to be real. FiniteContinuity.lean
+  supplies the abstract discrete conservation identity. These are
+  finite-graph continuity and control-volume results. The continuum
+  covariant Schrödinger equation, differential current, and local
+  PDE derivation remain unformalized.
 - Proposition 22.6: FinitePullbackConnection.lean proves the
   discrete gauge invariance of the phase-gradient form dS−ℏA.
   The continuum differential-form statement and treatment of phase
