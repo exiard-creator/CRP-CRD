@@ -97,7 +97,7 @@ theorem twoTarget_worstError_lower_bound
       _ ≤ ‖x - z‖ + ‖z - y‖ := norm_add_le _ _
       _ = ‖x - z‖ + ‖y - z‖ := by
         congr 1
-        simpa [sub_eq_add_neg, add_comm]
+        rw [show z - y = -(y - z) by abel, norm_neg]
   have hx : ‖x - z‖ ≤ max ‖x - z‖ ‖y - z‖ := le_max_left _ _
   have hy : ‖y - z‖ ≤ max ‖x - z‖ ‖y - z‖ := le_max_right _ _
   linarith
