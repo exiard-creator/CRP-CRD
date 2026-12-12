@@ -243,4 +243,48 @@ theorem discretePullbackCurvature_gauge_invariant
     (discretePullbackConnection q A)
     (discretePullbackScalar q χ) x y z
 
+
+/-- Reverse the vertex list of a path, starting at its endpoint.
+The returned list traverses the original edges in reverse order. -/
+def discretePathReverseVertices
+    {V : Type*} (start : V) : List V → List V
+  | [] => []
+  | next :: rest =>
+      discretePathReverseVertices next rest ++ [start]
+
+/-- Reversing a finite path returns to its original starting vertex. -/
+theorem discretePathEndpoint_reverse
+    {V : Type*} (start : V) (vertices : List V) :
+    discretePathEndpoint
+      (discretePathEndpoint start vertices)
+      (discretePathReverseVertices start vertices) = start := by
+  induction vertices generalizing start with
+  | nil => rfl
+  | cons next rest ih =>
+      rw [discretePathReverseVertices, discretePathEndpoint_append]
+      rw [ih]
+      rfl
+
+/-- For an antisymmetric edge connection, reversing a finite path
+negates its additive transport. This is the discrete inverse law
+for Abelian parallel transport. -/
+theorem discretePathIntegral_reverse
+    {V : Type*} (A : DiscreteConnection V)
+    (hA : ∀ x y, A y x = -A x y)
+    (start : V) (vertices : List V) :
+    discretePathIntegral A
+      (discretePathEndpoint start vertices)
+      (discretePathReverseVertices start vertices) =
+        -discretePathIntegral A start vertices := by
+  induction vertices generalizing start with
+  | nil =>
+      simp [discretePathIntegral, discretePathReverseVertices,
+        discretePathEndpoint]
+  | cons next rest ih =>
+      rw [discretePathReverseVertices, discretePathIntegral_append]
+      rw [ih, discretePathEndpoint_reverse]
+      rw [discretePathIntegral]
+      rw [hA]
+      ring
+
 end CRPCRD.Omnidirectional
