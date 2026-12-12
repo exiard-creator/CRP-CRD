@@ -1011,3 +1011,16 @@ exact-pullback and composition proofs now explicitly close the
 continuous-linear-map application goals after the Fréchet chain rule.
 These changes address the corresponding diagnostics recorded in
 `error/error.md`; a fresh Lean build is still required.
+
+
+### Additional Lean build repairs (2026-12-13)
+
+The discrete path module now avoids using an antisymmetry rewrite as
+a global simplifier rule in the internal-spur proof, preventing
+recursive rewriting. The nonlinear unresolved-memory step now uses
+the two-input type of its nonlinear term consistently
+(`ℕ → ℝ → ℝ → ℝ`). Several Lean-reserved or unsupported identifier
+spellings were also replaced with ordinary identifiers in the
+spectral, density-readout, stereo-disparity, and implicit-connection
+modules. These changes target diagnostics in `error/error.md` and
+still require a fresh build.

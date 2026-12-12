@@ -512,7 +512,9 @@ theorem discretePathIntegral_cancel_internal_spur
       discretePathIntegral A start (pathPrefix ++ suffix) := by
   let pivot := discretePathEndpoint start pathPrefix
   have hspur : discretePathIntegral A pivot [next, pivot] = 0 := by
-    simp [discretePathIntegral, hA]
+    simp only [discretePathIntegral]
+    rw [hA pivot next]
+    ring
   calc
     discretePathIntegral A start
         (pathPrefix ++ ([next, pivot] ++ suffix)) =

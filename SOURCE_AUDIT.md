@@ -2482,3 +2482,16 @@ module. In `GeneralOneFormPullback.lean`, the exact-pullback and
 composition proofs now explicitly reduce the remaining continuous
 linear-map applications after the Fréchet chain rule. These edits
 remain pending a fresh Lean build.
+
+
+## Additional Lean build repairs (2026-12-13)
+
+The internal-spur cancellation proof in
+`FinitePullbackConnection.lean` now applies edge antisymmetry
+locally instead of unfolding it through recursive simplification.
+The nonlinear unresolved-memory estimate now declares its nonlinear
+term with both real-valued inputs, matching the trajectory and
+Lipschitz hypotheses. Reserved/unsupported identifier tokens were
+renamed in the affected spectral, density, stereo, and implicit
+connection modules. These corrections have not yet been validated
+by a new Lean build.
