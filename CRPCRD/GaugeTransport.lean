@@ -121,7 +121,8 @@ theorem pathTransport_gauge
           h (pathTransport g next rest).2 *
             ((pathTransport g next rest).1 * g start next) *
               (h start)⁻¹
-        rw [congrArg Prod.fst (ih next)]
+        have hi := congrArg Prod.fst (ih next)
+        rw [hi]
         group
       · simp [pathTransport]
 
@@ -183,14 +184,14 @@ theorem pathTransport_reverse
   | cons next rest ih =>
       rw [reversePathVertices, pathTransport_append]
       change
-        g (pathTransport g next rest).2 start *
+        g next start *
           (pathTransport g (pathTransport g next rest).2
             (reversePathVertices next rest)).1 =
         (pathTransport g start (next :: rest)).1⁻¹
       rw [ih next]
       simp only [pathTransport]
-      rw [hinv start (pathTransport g next rest).2]
-      simp [mul_inv_rev, mul_assoc]
+      rw [hinv start next]
+      group
 
 /--
 For two finite paths with the same start and endpoint, traversing the
