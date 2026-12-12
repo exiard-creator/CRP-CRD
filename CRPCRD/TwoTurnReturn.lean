@@ -90,6 +90,48 @@ theorem halfAngleLift_add (J : SpinorComplexStructure)
     add_smul, smul_smul, J.square_neg]
   module
 
+/--
+The ordinary complex-exchange action uses the parameter itself,
+rather than the physical-frame half-angle.
+-/
+def ordinaryAngleAction (J : SpinorComplexStructure) (φ : ℝ)
+    (ψ : Spinor2) : Spinor2 :=
+  (Real.cos φ) • ψ + (Real.sin φ) • J.exchange ψ
+
+/-- The ordinary angle action is the half-angle action with the
+physical angle set to twice the phase parameter. -/
+theorem ordinaryAngleAction_eq_halfAngleLift
+    (J : SpinorComplexStructure) (φ : ℝ) (ψ : Spinor2) :
+    ordinaryAngleAction J φ ψ = halfAngleLift J (2 * φ) ψ := by
+  simp [ordinaryAngleAction, halfAngleLift]
+
+/-- Ordinary complex exchange returns after a 2π phase cycle. -/
+theorem ordinaryAngleAction_two_pi
+    (J : SpinorComplexStructure) (ψ : Spinor2) :
+    ordinaryAngleAction J (2 * Real.pi) ψ = ψ := by
+  simp [ordinaryAngleAction]
+
+/-- Ordinary complex exchange changes sign at π, whereas the
+half-angle frame action changes sign at a physical 2π turn. -/
+theorem ordinaryAngleAction_pi_eq_halfAngleLift_two_pi
+    (J : SpinorComplexStructure) (ψ : Spinor2) :
+    ordinaryAngleAction J Real.pi ψ =
+      halfAngleLift J (2 * Real.pi) ψ := by
+  rw [ordinaryAngleAction_eq_halfAngleLift]
+  congr 1
+  ring
+
+/-- The same complex structure therefore has distinct return
+parameters depending on whether its argument is a phase angle or
+half of a physical frame angle. -/
+theorem ordinary_and_frame_two_turn_distinction
+    (J : SpinorComplexStructure) (ψ : Spinor2) :
+    ordinaryAngleAction J (2 * Real.pi) ψ = ψ ∧
+    halfAngleLift J (2 * Real.pi) ψ = -ψ ∧
+    halfAngleLift J (4 * Real.pi) ψ = ψ := by
+  exact ⟨ordinaryAngleAction_two_pi J ψ,
+    halfAngleLift_two_pi J ψ, halfAngleLift_four_pi J ψ⟩
+
 /-- At zero physical angle, the half-angle action is the identity. -/
 theorem halfAngleLift_zero (J : SpinorComplexStructure)
     (ψ : Spinor2) :
