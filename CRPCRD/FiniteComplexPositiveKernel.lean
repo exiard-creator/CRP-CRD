@@ -256,7 +256,7 @@ entries, just like the original kernel. -/
 theorem finiteWeightedSamplePositiveKernel_diagonal_nonneg
     {N : ℕ} (K : FiniteComplexPositiveKernel N)
     (w : FiniteNonnegativeWeights N) (i : Fin N) :
-    0 ≤ (finiteWeightedSamplePositiveKernel K w).kernel i i |>.re ∧
+    0 ≤ ((finiteWeightedSamplePositiveKernel K w).kernel i i).re ∧
       ((finiteWeightedSamplePositiveKernel K w).kernel i i).im = 0 :=
   finiteComplexPositiveKernel_diagonal_nonneg
     (finiteWeightedSamplePositiveKernel K w) i
