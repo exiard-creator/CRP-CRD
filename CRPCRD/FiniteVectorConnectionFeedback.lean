@@ -278,4 +278,39 @@ theorem finiteVectorConnectionTrajectory_diagonal_damping_error_sq_sum_le
       mul_le_mul_of_nonneg_right hpow (sq_nonneg _)
     _ = (a₀ i - λ * c i / (1 - r i)) ^ 2 := by ring
 
+
+/-- The squared equilibrium-error energy is nonincreasing at each
+individual update for diagonal damping factors in [0,1]. -/
+theorem finiteVectorConnectionTrajectory_diagonal_damping_energy_step
+    {m : ℕ} (r : Fin m → ℝ) (λ : ℝ)
+    (a₀ c : Fin m → ℝ)
+    (hr0 : ∀ i, 0 ≤ r i) (hr1 : ∀ i, r i ≤ 1)
+    (hr : ∀ i, r i ≠ 1) (n : ℕ) :
+    (∑ i : Fin m,
+      (finiteVectorConnectionTrajectory r λ a₀
+        (fun _ => c) (n + 1) i - λ * c i / (1 - r i)) ^ 2) ≤
+    ∑ i : Fin m,
+      (finiteVectorConnectionTrajectory r λ a₀
+        (fun _ => c) n i - λ * c i / (1 - r i)) ^ 2 := by
+  rw [finiteVectorConnectionTrajectory_const_equilibrium_error
+    r λ a₀ c hr (n + 1),
+    finiteVectorConnectionTrajectory_const_equilibrium_error
+    r λ a₀ c hr n]
+  apply Finset.sum_le_sum
+  intro i hi
+  rw [pow_succ, mul_pow]
+  have hr2 : (r i) ^ 2 ≤ 1 := by
+    nlinarith [hr0 i, hr1 i]
+  calc
+    (r i ^ n * r i *
+        (a₀ i - λ * c i / (1 - r i))) ^ 2 =
+      (r i) ^ 2 * (r i ^ n *
+        (a₀ i - λ * c i / (1 - r i))) ^ 2 := by ring
+    _ ≤ 1 * (r i ^ n *
+        (a₀ i - λ * c i / (1 - r i))) ^ 2 :=
+      mul_le_mul_of_nonneg_right hr2 (sq_nonneg _)
+    _ = (r i ^ n *
+        (a₀ i - λ * c i / (1 - r i))) ^ 2 := by ring
+
+
 end CRPCRD.Omnidirectional
