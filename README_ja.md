@@ -325,7 +325,7 @@ CRPCRD.FiniteDimensionalIsometryExtension では、Mathlib の LinearIsometry.ex
 
 ### 要因計画による位相コントラストと nuisance 項の相殺
 
-`CRPCRD/FiniteFactorialPhaseContrast.lean` を追加し、命題14.1の4条件 double-odd contrast を形式化した。準備した位相流とループ向きの積に対応する項が正確に `k₀ A` を与え、ループだけに依存する項と準備だけに依存する項が相殺されることを証明した。全体の contrast は `k₀ A` と残差相互作用の contrast の和となり、いずれか一方の符号に対して偶関数である残差も相殺される。位相流反転・ループ反転はいずれも理想信号の符号を反転し、整列勾配条件 `A = 0` は代数的 null となる。物理的な短時間 radial profile と実験検証は証明対象外。Leanビルド検証は未実施。
+`CRPCRD/FiniteFactorialPhaseContrast.lean` を追加し、命題14.1の4条件 double-odd contrast を形式化した。準備した位相流とループ向きの積に対応する項が正確に `k₀ A` を与え、ループだけに依存する項と準備だけに依存する項が相殺されることを証明した。全体の contrast は `k₀ A` と残差相互作用の contrast の和となり、いずれか一方の符号に対して偶関数である残差も相殺される。位相流反転・ループ反転はいずれも理想信号の符号を反転し、整列勾配条件 `A = 0` は代数的 null となる。任意の準備位相流振幅とループ振幅に対しても同じ double-odd 射影を定義し、射影の加法性・実数倍に関する斉次性、各符号反転および両方の同時反転に対する符号則を証明した。4つの parity sector による完全分解も示した。さらに、4隅で評価した残差の絶対値平均による決定論的誤差上界と、各隅の残差が一様に ε 以下なら射影誤差も ε 以下となる評価を追加した。物理的な短時間 radial profile、確率的 noise model、実験検証は証明対象外。Leanビルド検証は未実施。
 
 
 ### 有限次元ベクトル接続の feedback
