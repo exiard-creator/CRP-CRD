@@ -115,7 +115,7 @@ theorem bivectorHalfTurnZ_coordinates (b : Bivector3) :
 /-- Explicit exterior-square coordinate action induced by the
 cyclic generator in the vector representation. -/
 theorem bivectorCycle3_coordinates (b : Bivector3) :
-    bivectorCycle3 b = ![b 2, b 0, -b 1] := by
+    bivectorCycle3 b = ![b 2, -b 0, -b 1] := by
   ext i
   fin_cases i <;> simp [bivectorCycle3, bivectorToVec3,
     hodgeInverse3, cycle3] <;> ring
