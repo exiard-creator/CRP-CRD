@@ -136,7 +136,7 @@ theorem pairBilinear_basis_sum
     (∑ i : Fin n, ∑ j : Fin n,
       (u i * v j) • R (pairCoordinateBasisN i)
         (pairCoordinateBasisN j)) = R u v := by
-  rw [← pairVecN_basis_expansion u, ← pairVecN_basis_expansion v]
+  rw [pairVecN_basis_expansion u, pairVecN_basis_expansion v]
   simp only [map_sum, map_smul, Finset.smul_sum, smul_smul]
   simp [mul_comm, mul_left_comm, mul_assoc]
 
