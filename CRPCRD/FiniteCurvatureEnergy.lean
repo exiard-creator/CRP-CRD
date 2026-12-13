@@ -29,7 +29,7 @@ structure FiniteCurvatureAdjunction
   d : A →ₗ[ℝ] F
   codifferential : F →ₗ[ℝ] A
   adjoint : ∀ a : A, ∀ f : F,
-    inner (d a) f = inner a (codifferential f)
+    ⟪d a, f⟫_ℝ = ⟪a, codifferential f⟫_ℝ
 
 /-- The connection velocity in the finite curvature-feedback model. -/
 def finiteConnectionVelocity
@@ -49,9 +49,9 @@ theorem finiteCurvatureEnergyPairing
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     (D : FiniteCurvatureAdjunction A F)
     (η coupling : ℝ) (curvature : F) (source : A) :
-    inner curvature (D.d (finiteConnectionVelocity D η coupling curvature source)) =
+    ⟪curvature, D.d (finiteConnectionVelocity D η coupling curvature source)⟫_ℝ =
       -η * ‖D.codifferential curvature‖ ^ 2 +
-        coupling * inner (D.codifferential curvature) source := by
+        coupling * ⟪D.codifferential curvature, source⟫_ℝ := by
   rw [real_inner_comm curvature (D.d (finiteConnectionVelocity D η coupling curvature source))]
   rw [D.adjoint]
   simp only [finiteConnectionVelocity, map_add, map_smul]
