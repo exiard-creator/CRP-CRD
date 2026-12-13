@@ -133,7 +133,14 @@ theorem coordinatePlaneQuarterTurn_basis_right
     {n : ℕ} (i j : Fin n) (hij : i ≠ j) :
     coordinatePlaneQuarterTurn i j (coordinateBasisN j) =
       -coordinateBasisN i := by
-  exact coordinatePlaneQuarterTurn_basis_left j i hij.symm
+  funext k
+  by_cases hki : k = i
+  · subst k
+    simp [coordinatePlaneQuarterTurn, coordinateBasisN, hij]
+  · by_cases hkj : k = j
+    · subst k
+      simp [coordinatePlaneQuarterTurn, coordinateBasisN, hij, hki]
+    · simp [coordinatePlaneQuarterTurn, coordinateBasisN, hki, hkj]
 
 /-- The oriented area of the first two coordinate components of
 two vectors. -/
