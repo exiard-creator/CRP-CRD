@@ -85,7 +85,17 @@ theorem alternatingPairFactor4_factors
   simp only [map_add, map_smul]
   simp only [alternatingPairFactor4, wedge4, basis4_0, basis4_1,
     basis4_2, basis4_3]
-  module
+  have h00 := hzero basis4_0
+  have h11 := hzero basis4_1
+  have h22 := hzero basis4_2
+  have h33 := hzero basis4_3
+  have h01 := hskew basis4_0 basis4_1
+  have h02 := hskew basis4_0 basis4_2
+  have h03 := hskew basis4_0 basis4_3
+  have h12 := hskew basis4_1 basis4_2
+  have h13 := hskew basis4_1 basis4_3
+  have h23 := hskew basis4_2 basis4_3
+  module [h00, h11, h22, h33, h01, h02, h03, h12, h13, h23]
 
 /-- Uniqueness of the factor map: decomposable coordinate bivectors
 span the six-dimensional bivector space. -/
