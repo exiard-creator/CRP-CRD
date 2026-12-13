@@ -1,3 +1,70 @@
+# Lean ビルド診断・修正状況
+
+> 状態更新: 2026-12-13（GitHub main のソース修正反映時点）
+>
+> **重要:** 下記の診断ログは修正前に取得されたローカルビルド結果です。今回のソース変更後に Lean 4.19.0 / mathlib v4.19.0 で再ビルドしていないため、修正箇所を「ビルド確認済み」とは扱いません。ログ中のエラー行は修正前の診断記録として保持しています。
+
+## モジュール別の状態
+
+| モジュール | 状態 | 対応 |
+|---|---|---|
+| `FiniteCHSHOperator` | 未修正・ビルド未確認 | 非可換積の展開で `noncomm_ring` の簡約補題適用が失敗。代数的恒等式の証明方針を再検討する必要あり。 |
+| `SingletCorrelation` | ソース修正反映・ビルド未確認 | Pauli作用素二乗の証明で、先行する `simp` 後に `Complex.I_sq` を `rw` しようとして失敗する構成を変更。 |
+| `FiniteComplexPureKernel` | 未修正・ビルド未確認 | 共役・normSq の型不一致、総和の実数/複素数キャスト、重複 tactic/no goals を含む複数エラーが残る。 |
+| `FiniteAlternatingPairFactorization4` | ソース修正反映・ビルド未確認 | 因数分解証明の依存式に対する `rw` を `simp only` に変更。一意性証明の座標係数展開を明示化。 |
+| `GaugeTransport` | ソース修正反映・ビルド未確認 | 可換群における閉路輸送の共役変換後の整理を、可換性を含む `simp` に変更。 |
+| `AbstractBranchWeightEquation` | ソース修正反映・ビルド未確認 | `atTop` の非空フィルター型注釈を `(atTop : Filter ℕ).NeBot` に修正。 |
+| `FiniteAlternatingPairFactorizationGeneral` | 未修正・ビルド未確認 | `pairBilinear_basis_sum` の有限基底展開後、二重総和の線形写像展開が未解決。 |
+| `FiniteDensityReadout` | ソース修正反映・ビルド未確認 | Bloch球から密度行列への往復証明で、簡約後に残る `True ∧ True` を不要な `constructor` で開かない形に変更。 |
+
+### 警告のみ（このログ上ではビルドエラーではない）
+
+以下は警告または情報メッセージであり、上記8件のビルドエラーとは区別する。警告には未使用変数、不要な tactic、到達不能 tactic、非推奨 API などが含まれる。
+
+- `FiniteNodalCreation`
+- `FiniteStereoDisparity`
+- `FiniteTwoPathInterference`
+- `FiniteShearCreationExample`
+- `SingletUniqueness`
+- `FinitePureKernel`
+- `FiniteDecoherence`
+- `FiniteBroadcastRecords`
+- `FiniteFisherInformation`
+- `FiniteRepeatableRecords`
+- `FiniteComplexPositiveKernel`
+- `FiniteBranchWeight`
+- `FinitePullbackConnection`
+- `FiniteBlockMemory`
+- `FiniteReturnEnergyLedger`
+- `FiniteNonlinearMemory`
+- `FiniteFourDimensionalBivectorNoReturn`
+- `FiniteFactorialPhaseContrast`
+- `FiniteGeneralDimensionalBivectorNoReturn`
+- `FiniteObservationFiberClosure`
+- `GeneralSymmetricImplicitConnection`
+- `FiniteNodalDegreeBalance`
+- `FinitePairwiseCocycleCounterexample`
+- `FiniteTransverseShearEvolution`
+- `FiniteTransverseShearCreation`
+- `Finite3DRotationCovariance`
+- `AbstractIndependence`
+- `FiniteReferenceRoutedKernel`
+- `FiniteComplexDirichlet`
+- `FiniteRotationCommutant`
+- `FiniteThreeDimensionalBivectorClassification`
+- `GeneralGroupTransportPullback`
+
+## ビルド確認状況
+
+- 修正ソース反映済み: 5モジュール
+- 未修正のエラー: 3モジュール
+- 今回の修正後にビルド確認済み: 0モジュール
+- プロジェクト全体のビルド: 未確認
+
+---
+
+## 修正前のローカルビルド診断ログ
+
 ⚠ [6654/6767] Replayed CRPCRD.FiniteNodalCreation
 warning: .\.\.\.\CRPCRD\FiniteNodalCreation.lean:192:37: unused variable `z`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
