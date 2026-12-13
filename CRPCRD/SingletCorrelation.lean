@@ -15,6 +15,8 @@ CHSH operator inequality remains separate.
 
 namespace CRPCRD
 
+noncomputable section
+
 open SpatialClosure
 
 /-- A one-qubit spinor in the computational basis. -/
@@ -37,12 +39,7 @@ theorem pauliDirectionAction_square (a : Vec3) (ψ : OneQubitState) :
       (((normSq3 a : ℝ) : ℂ) * ψ.1,
        ((normSq3 a : ℝ) : ℂ) * ψ.2) := by
   rcases ψ with ⟨u, v⟩
-  simp only [pauliDirectionAction, Prod.mk.injEq]
-  all_goals
-    simp only [normSq3, dot3, Complex.ofReal_add, Complex.ofReal_mul]
-    ring_nf
-    simp [Complex.I_sq]
-    ring
+  ext <;> simp [pauliDirectionAction, normSq3, dot3, Complex.I_sq] <;> ring
 
 /-- A unit direction gives an involutive Pauli observable. -/
 theorem pauliDirectionAction_involutive_of_unit
@@ -95,7 +92,7 @@ def twoQubitInner (ψ φ : TwoQubitState) : ℂ :=
 /-- The unnormalized computational singlet has squared norm 2. -/
 theorem computationalSinglet_inner_self :
     twoQubitInner computationalSinglet computationalSinglet = 2 := by
-  simp [twoQubitInner, computationalSinglet]
+  norm_num [twoQubitInner, computationalSinglet]
 
 /-- Normalized expectation of a Pauli observable on the first qubit. -/
 def singletFirstPauliExpectation (a : Vec3) : ℝ :=
@@ -114,7 +111,6 @@ theorem singletFirstPauliExpectation_eq_zero (a : Vec3) :
     pauliDirectionFirst, computationalSinglet,
     Complex.mul_re, Complex.mul_im, Complex.add_re,
     Complex.sub_re, Complex.I_re, Complex.I_im]
-  ring
 
 /-- The second one-qubit Pauli marginal of the singlet is zero. -/
 theorem singletSecondPauliExpectation_eq_zero (b : Vec3) :
