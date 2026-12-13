@@ -62,7 +62,7 @@ theorem finiteShearCreationRate_ne_zero
   have hvalue : lam / (ℏ * Real.exp 1) ≠ 0 :=
     div_ne_zero hlam hden
   simp at hcomponent
-  exact hvalue hcomponent
+  exact hvalue hcomponent.symm
 
 end
 
