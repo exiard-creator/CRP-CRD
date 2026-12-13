@@ -844,7 +844,7 @@ theorem hermitianDensity_bloch_roundtrip
   cases ρ with
   | mk a d re im trace_one positive =>
     simp [blochBallToHermitianDensity, hermitianDensityToBlochBall]
-    <;> first | ring | trivial
+    constructor <;> nlinarith [trace_one]
 
 /-- Matrix conversion followed by Bloch conversion recovers the point. -/
 theorem blochBall_hermitian_roundtrip
@@ -853,7 +853,6 @@ theorem blochBall_hermitian_roundtrip
   cases ρ with
   | mk x y z valid =>
     simp [blochBallToHermitianDensity, hermitianDensityToBlochBall]
-    <;> first | ring | trivial
 
 /--
 Rank-one intensity on Hermitian matrix data. The encoded matrix is
