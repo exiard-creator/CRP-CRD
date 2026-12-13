@@ -130,7 +130,12 @@ theorem chsh_local_average_abs_le_two
         (abs_le.mp hbinary_le).1
       have hmul := mul_le_mul_of_nonneg_left hge (hw i)
       nlinarith
-    have hsum := Finset.sum_le_sum (fun i hi => hterm i)
+    have hsum :
+        (∑ i : Fin n, -(2 * w i)) ≤
+          ∑ i : Fin n, w i * chshScalar (a₀ i) (a₁ i) (b₀ i) (b₁ i) := by
+      apply Finset.sum_le_sum
+      intro i hi
+      exact hterm i
     simpa only [Finset.sum_neg_distrib] using hsum
   have hweight : (∑ i, 2 * w i) = 2 := by
     calc
@@ -241,7 +246,10 @@ theorem singletCHSH3_abs_le_two_sqrt_two
         dsimp [u, v]
         exact add_le_add h₀ h₁
   have hbound := htriangle.trans huv
-  simpa [singletCHSH3, abs_neg] using hbound
+  change |-(dot3 a₀ (b₀ + b₁) + dot3 a₁ (b₀ - b₁))| ≤
+    2 * Real.sqrt 2
+  rw [abs_neg]
+  exact hbound
 
 
 
