@@ -29,7 +29,7 @@ structure FiniteCurvatureAdjunction
   d : A →ₗ[ℝ] F
   codifferential : F →ₗ[ℝ] A
   adjoint : ∀ a : A, ∀ f : F,
-    inner (d a) f = inner a (codifferential f)
+    ⟪d a, f⟫_ℝ = ⟪a, codifferential f⟫_ℝ
 
 /-- The connection velocity in the finite curvature-feedback model. -/
 def finiteConnectionVelocity
