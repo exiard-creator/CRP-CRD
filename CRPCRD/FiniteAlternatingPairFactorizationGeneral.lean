@@ -145,7 +145,13 @@ theorem pairBilinear_basis_sum
         (pairCoordinateBasisN j)) = R u v := by
   conv_rhs =>
     rw [← pairVecN_basis_expansion u, ← pairVecN_basis_expansion v]
-  simp only [map_sum, map_smul]
+  simp only [map_sum, map_smul, smul_smul]
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  congr 1
+  ring
 
 /-- Swapping the two summation indices and using skew-symmetry
 changes the second wedge contribution into the negative of the
