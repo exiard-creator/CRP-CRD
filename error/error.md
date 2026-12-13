@@ -747,3 +747,42 @@ Some required builds logged failures:
 - CRPCRD.FiniteThreeDimensionalBivectorClassification
 - CRPCRD.CoordinateAbelianCurvature
 error: build failed
+
+## 2026-12-13 最新ビルドログへの追加修正記録
+
+今回のビルドログで失敗として報告されたモジュールは18件。前回の21件から3件減少しているが、今回のログでは新たに以下のモジュールも失敗対象として確認された。
+
+- FiniteAlternatingPairFactorization4
+- FiniteThreeDimensionalBivectorClassification
+- CoordinateAbelianCurvature
+
+### 今回ソース修正を反映したモジュール（18件・すべてビルド未確認）
+
+- GaugeTransport：パス帰納法の終点射影と閉路共役の証明を修正。
+- FiniteCurvatureEnergy：内積の記法を明示的な型付き `inner` に変更し、構文エラーを解消する形に修正。
+- FiniteDimensionalIsometryExtension：複素内積の式を型付き `inner` に変更。
+- AbstractBranchWeightEquation：フィルターの非自明性型を `Filter.NeBot` に戻した。
+- FiniteDimensionalOrthogonalUnit：複素内積の式を型付き `inner` に変更。
+- FiniteAlternatingPairFactorizationGeneral：部分空間の座標展開と基底ベクトル評価の証明を組み直した。
+- FiniteDensityReadout：Bloch球への往復変換後の真偽値条件を閉じる証明を修正。
+- FiniteNodalVelocity：接線方向射影の分母整理と法線成分の再構成を修正。
+- FiniteHermitianCurrent：共役関係を用いた電流反対称性の証明を修正。
+- FiniteTwoPathInterference：整数周期条件の実数等式を正規化。
+- FiniteCHSHOperator：非可換展開後のスカラー式を正規化。
+- FiniteComplexGramKernel：複素共役と実数重みの処理を修正。
+- FiniteGeneralDimensionalBivectorNoReturn：有限集合の要素数評価の証明を修正。
+- SingletCorrelation：複素虚数単位の二乗補題名と基底計算を修正。
+- GeneralGroupPathLaws：内部スパー挿入時の経路終点不変性を帰納法で証明する形に変更。
+- FiniteAlternatingPairFactorization4：線形性・因子化・一意性の証明を修正。
+- FiniteThreeDimensionalBivectorClassification：Hodge写像の座標計算、スカラー一意性、単射性の証明を修正。
+- CoordinateAbelianCurvature：非計算可能定義の宣言と曲率の符号・差の証明を修正。
+
+### 状態の区分
+
+- 今回の18件：すべてソース変更を反映済み。ただし、修正後のLeanビルドは未実施。
+- ビルド確認済み：今回の修正分については、まだ該当なし。
+- 未修正：今回の18件のうち、ソース変更を全く反映していないモジュールはなし。ただし、証明が成立するかは次回ビルドで確認が必要。
+- 警告のみのモジュールはエラー件数に含めない。
+- GitHub Actionsは使用していない。
+
+この記録は修正作業の履歴であり、ビルド成功の報告ではない。
