@@ -49,7 +49,7 @@ theorem discreteQuadrilateralCirculation_split_jl
       discreteTriangleCurvature A j k l =
         discreteQuadrilateralCirculation A i j k l := by
   simp only [discreteTriangleCurvature, discreteQuadrilateralCirculation]
-  rw [hA l i]
+  rw [hA l j]
   ring_nf
 
 /-- The total triangular curvature is independent of which diagonal
