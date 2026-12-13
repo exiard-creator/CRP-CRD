@@ -101,8 +101,7 @@ theorem alternatingPairFactor4_factors
   have h21 := hskew basis4_2 basis4_1
   have h31 := hskew basis4_3 basis4_1
   have h32 := hskew basis4_3 basis4_2
-  simp_all
-  abel
+  simp_all <;> abel
 
 /-- Uniqueness of the factor map: decomposable coordinate bivectors
 span the six-dimensional bivector space. -/
