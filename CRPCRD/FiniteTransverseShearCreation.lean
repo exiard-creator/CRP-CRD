@@ -16,28 +16,30 @@ Schrödinger evolution or the derivation of the Madelung equation.
 
 namespace CRPCRD.SpatialClosure
 
+noncomputable section
+
 /-- Density gradient at (1,0,0) for the Gaussian
 exp(-(x²+y²+z²)), with e standing for exp(1). -/
 def gaussianDensityGradientAtPoint (e : ℝ) : Vec3 :=
   ![-2 / e, 0, 0]
 
-/-- Gradient of the potential λxy at (1,0,0). -/
-def transversePotentialGradientAtPoint (λ : ℝ) : Vec3 :=
-  ![0, λ, 0]
+/-- Gradient of the potential lamxy at (1,0,0). -/
+def transversePotentialGradientAtPoint (lam : ℝ) : Vec3 :=
+  ![0, lam, 0]
 
 /-- Initial shear source -⋆(dρ ∧ dV)/(2ℏ), represented by the
 oriented coordinate cross product. -/
 def gaussianTransverseShearSource
-    (e ℏ λ : ℝ) : Vec3 :=
+    (e ℏ lam : ℝ) : Vec3 :=
   -(1 / (2 * ℏ)) •
     cross3 (gaussianDensityGradientAtPoint e)
-      (transversePotentialGradientAtPoint λ)
+      (transversePotentialGradientAtPoint lam)
 
 /-- Exact coordinate evaluation of the source in Proposition 22.11. -/
 theorem gaussianTransverseShearSource_exact
-    (e ℏ λ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
-    gaussianTransverseShearSource e ℏ λ =
-      ![0, 0, λ / (ℏ * e)] := by
+    (e ℏ lam : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    gaussianTransverseShearSource e ℏ lam =
+      ![0, 0, lam / (ℏ * e)] := by
   ext i
   fin_cases i <;>
     simp [gaussianTransverseShearSource,
@@ -48,15 +50,17 @@ theorem gaussianTransverseShearSource_exact
 /-- A nonzero transverse potential coefficient produces a nonzero
 initial shear source at the selected point. -/
 theorem gaussianTransverseShearSource_ne_zero
-    (e ℏ λ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0)
-    (hλ : λ ≠ 0) :
-    gaussianTransverseShearSource e ℏ λ ≠ 0 := by
-  rw [gaussianTransverseShearSource_exact e ℏ λ he hℏ]
+    (e ℏ lam : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0)
+    (hlam : lam ≠ 0) :
+    gaussianTransverseShearSource e ℏ lam ≠ 0 := by
+  rw [gaussianTransverseShearSource_exact e ℏ lam he hℏ]
   intro hzero
   have hlast := congrArg (fun v : Vec3 => v 2) hzero
   simp at hlast
-  apply hλ
+  apply hlam
   field_simp [hℏ, he] at hlast
   exact hlast
+
+end
 
 end CRPCRD.SpatialClosure
