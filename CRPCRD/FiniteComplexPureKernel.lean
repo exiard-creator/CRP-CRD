@@ -193,7 +193,7 @@ theorem finiteComplexPureKernelOperator_comp_self {N : ℕ}
   rw [hpair]
   rw [finiteComplexPureKernelOperator_factorization ψ f]
   ext i
-  simp [Pi.smul_apply, smul_eq_mul]
+  simp [Pi.smul_apply, smul_eq_mul, mul_assoc]
 
 /-- A normalized finite complex pure state gives an idempotent
 rank-one operator. -/
