@@ -44,7 +44,8 @@ def alternatingPairFactor4
     b 4 • R basis4_1 basis4_3 +
     b 5 • R basis4_2 basis4_3
   map_add' b c := by
-    simp [add_smul]
+    simp only [add_apply, add_smul]
+    abel
   map_smul' a b := by
     simp [mul_smul]
 
@@ -59,8 +60,8 @@ theorem alternatingPairFactor4_factors
     alternatingPairFactor4 R (wedge4 u v) = R u v := by
   rw [vec4_basis_expansion u, vec4_basis_expansion v]
   simp only [map_add, map_smul]
-  simp [alternatingPairFactor4, wedge4, basis4_0, basis4_1,
-    basis4_2, basis4_3, hzero, hskew]
+  simp only [alternatingPairFactor4, wedge4, basis4_0, basis4_1,
+    basis4_2, basis4_3]
   module
 
 /-- Uniqueness of the factor map: decomposable coordinate bivectors
@@ -109,6 +110,6 @@ theorem alternatingPairFactor4_existsUnique
   · intro u v
     exact alternatingPairFactor4_factors R hzero hskew u v
   · intro L hL
-    exact (alternatingPairFactor4_unique R L hL).symm
+    exact alternatingPairFactor4_unique R L hL
 
 end CRPCRD.SpatialClosure
