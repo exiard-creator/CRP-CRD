@@ -61,10 +61,8 @@ theorem finiteCurvatureEnergyPairing
           (D.codifferential curvature) := D.adjoint _ _
     _ = -η * ‖D.codifferential curvature‖ ^ 2 +
           coupling * (inner (D.codifferential curvature) source : ℝ) := by
-        simp only [finiteConnectionVelocity, inner_add_left, inner_smul_left,
-          real_inner_self_eq_norm_sq]
-        rw [real_inner_comm source (D.codifferential curvature)]
-        ring_nf
+        simp [finiteConnectionVelocity, inner_add_left, inner_smul_left,
+          real_inner_self_eq_norm_sq, real_inner_comm, mul_comm]
 
 /-- Young's inequality bounds the source contribution in the
 finite curvature-energy estimate. -/
