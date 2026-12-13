@@ -306,7 +306,7 @@ theorem pathTransport_closed_eq_of_comm
     (pathTransport (gaugeTransform h g) start vertices).1 =
       (pathTransport g start vertices).1 := by
   rw [pathTransport_closed_conjugate h g start vertices hclosed]
-  simp [mul_comm, mul_left_comm, mul_assoc]
+  group
 
 
 /--
