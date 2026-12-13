@@ -227,10 +227,13 @@ theorem alternatingPairFactorN_unique
     simp [pairWedgeN]
   have hskew : ∀ u v, R u v = -R v u := by
     intro u v
-    rw [← hL, ← hL]
-    simp [pairWedgeN]
+    calc
+      R u v = L (pairWedgeN u v) := (hL u v).symm
+      _ = L (-pairWedgeN v u) := by rw [pairWedgeN_swap]
+      _ = -L (pairWedgeN v u) := by rw [map_neg]
+      _ = -R v u := by rw [hL]
   rw [pairBivectorN_basis_expansion b]
-  simp only [map_smul, map_sum, alternatingPairFactorN]
+  simp only [map_smul, map_sum]
   congr 1
   apply Finset.sum_congr rfl
   intro i hi
