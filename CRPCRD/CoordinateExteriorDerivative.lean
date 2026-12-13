@@ -249,7 +249,6 @@ theorem coordinateExteriorDerivative_add_exact_eq
     simpa [exactRealOneForm] using hs u v
   rw [hsymm]
   simp [coordinateExteriorDerivative]
-  ring
 
 /-- A constant one-form has zero exterior derivative. -/
 theorem coordinateExteriorDerivative_const
