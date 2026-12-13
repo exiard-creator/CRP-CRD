@@ -337,7 +337,6 @@ theorem finiteNodalTangentialCoefficient_add_tangent
     simpa [normSq3] using hnorm
   rw [show dot3 (cross3 g h) (cross3 g h) = normSq3 (cross3 g h) by rfl]
   field_simp [hnorm]
-  ring
 
 /-- Removing the tangential projection from any velocity satisfying
 the moving-node constraints recovers the unique normal velocity. -/
