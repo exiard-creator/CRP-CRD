@@ -56,17 +56,25 @@ theorem cycle3_cross3_normSq (u v : Vec3) :
 coordinate rotation. -/
 theorem cycle3_cross3_left_orthogonal (u v : Vec3) :
     dot3 (cycle3 u) (cross3 (cycle3 u) (cycle3 v)) = 0 := by
-  rw [← cycle3_cross3_covariant]
-  rw [cycle3_preserves_dot]
-  exact dot3_left_cross_eq_zero u v
+  calc
+    dot3 (cycle3 u) (cross3 (cycle3 u) (cycle3 v)) =
+        dot3 (cycle3 u) (cycle3 (cross3 u v)) := by
+          rw [← cycle3_cross3_covariant]
+    _ = dot3 u (cross3 u v) :=
+      cycle3_preserves_dot u (cross3 u v)
+    _ = 0 := dot3_left_cross_eq_zero u v
 
 /-- The right-input orthogonality identity is preserved by the cyclic
 coordinate rotation. -/
 theorem cycle3_cross3_right_orthogonal (u v : Vec3) :
     dot3 (cycle3 v) (cross3 (cycle3 u) (cycle3 v)) = 0 := by
-  rw [← cycle3_cross3_covariant]
-  rw [cycle3_preserves_dot]
-  exact dot3_right_cross_eq_zero u v
+  calc
+    dot3 (cycle3 v) (cross3 (cycle3 u) (cycle3 v)) =
+        dot3 (cycle3 v) (cycle3 (cross3 u v)) := by
+          rw [← cycle3_cross3_covariant]
+    _ = dot3 v (cross3 u v) :=
+      cycle3_preserves_dot v (cross3 u v)
+    _ = 0 := dot3_right_cross_eq_zero u v
 
 
 /-- The orientation-preserving cyclic rotation preserves scalar
@@ -74,7 +82,8 @@ triple products, hence preserves oriented volume. -/
 theorem cycle3_scalar_triple_preserved (u v w : Vec3) :
     dot3 (cycle3 u) (cross3 (cycle3 v) (cycle3 w)) =
       dot3 u (cross3 v w) := by
-  rw [cycle3_cross3_covariant, cycle3_preserves_dot]
+  rw [← cycle3_cross3_covariant]
+  exact cycle3_preserves_dot u (cross3 v w)
 
 /-- Both orthogonality identities and the oriented volume are
 simultaneously invariant under the cyclic coordinate rotation. -/
