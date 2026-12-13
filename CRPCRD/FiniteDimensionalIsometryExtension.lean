@@ -65,7 +65,7 @@ theorem finiteDimensional_extendIsometryEquiv_inner
     [FiniteDimensional ℂ E]
     (S : Submodule ℂ E) (L : S →ₗᵢ[ℂ] E) (x y : E) :
     inner (finiteDimensional_extendIsometryEquiv S L x)
-      (finiteDimensional_extendIsometryEquiv S L y) = ⟪x, y⟫_ℂ := by
+      (finiteDimensional_extendIsometryEquiv S L y) = inner x y := by
   exact (finiteDimensional_extendIsometryEquiv S L).inner_map_map x y
 
 
