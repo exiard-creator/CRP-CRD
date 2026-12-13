@@ -335,6 +335,7 @@ theorem finiteNodalTangentialCoefficient_add_tangent
     finiteNodalDot3_smul_right]
   have hdot : dot3 (cross3 g h) (cross3 g h) ≠ 0 := by
     simpa [normSq3] using hnorm
+  rw [show dot3 (cross3 g h) (cross3 g h) = normSq3 (cross3 g h) by rfl]
   field_simp [hnorm]
   ring
 
@@ -351,7 +352,7 @@ theorem finiteNodalVelocity_normal_projection
   have hdecomp := finiteNodalVelocity_decomposition
     g h v dbdt dcdt hg hindependent hreal himaginary
   rw [hdecomp]
-  abel
+  simp [sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
 
 
 end
