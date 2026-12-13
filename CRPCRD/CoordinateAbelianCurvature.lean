@@ -20,6 +20,8 @@ Stokes' theorem, and holonomy by integration remain outside this module.
 
 namespace CRPCRD.Omnidirectional
 
+noncomputable section
+
 /-- A real abelian connection potential represented by a one-form. -/
 abbrev CoordinateAbelianConnection (E : Type*)
     [NormedAddCommGroup E] [NormedSpace ℝ E] :=
@@ -209,6 +211,9 @@ theorem coordinateAbelianCurvature_sub
   have hNeg : DifferentiableAt ℝ (fun y => -B y) x := hB.neg
   have hAdd := coordinateAbelianCurvature_add
     A (fun y => -B y) x u v hA hNeg
+  rw [coordinateAbelianCurvature_neg] at hAdd
   simpa [sub_eq_add_neg] using hAdd
+
+end
 
 end CRPCRD.Omnidirectional
