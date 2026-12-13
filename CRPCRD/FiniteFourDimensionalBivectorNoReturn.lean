@@ -308,7 +308,7 @@ theorem equivariant_bivector4_map_vanishes_on_basis
   have hzero01 : T bivector4_01 = 0 := by
     funext i
     fin_cases i <;> simp [quarterTurn4_01, quarterTurn4_23,
-      quarterTurn12, quarterTurn34, h01a.1, h01a.2, h23a.1, h23a.2]
+      coordinatePlaneQuarterTurn, h01a.1, h01a.2, h23a.1, h23a.2]
   have hz02 : quarterTurn4_02 (T bivector4_02) = T bivector4_02 := by
     have hh := h02 basis4_0 basis4_2
     rw [quarterTurn4_02_fixes_bivector02, wedge4_basis02] at hh
@@ -398,7 +398,7 @@ theorem equivariant_bivector4_map_vanishes_on_basis
   have hzero23 : T bivector4_23 = 0 := by
     funext i
     fin_cases i <;> simp [quarterTurn4_23, quarterTurn4_01,
-      quarterTurn34, quarterTurn12, h23b.1, h23b.2, h01b.1, h01b.2]
+      coordinatePlaneQuarterTurn, h23b.1, h23b.2, h01b.1, h01b.2]
   exact ⟨hzero01, hzero02, hzero03, hzero12, hzero13, hzero23⟩
 
 /-- The six coordinate wedge bivectors span Λ²(ℝ⁴), so the
