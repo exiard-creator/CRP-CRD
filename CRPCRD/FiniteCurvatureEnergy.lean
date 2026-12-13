@@ -100,6 +100,7 @@ theorem finiteCurvatureEnergyPairing_le
             (|coupling| * ‖D.codifferential curvature‖ * ‖source‖)) /
               (2 * η) := by
                 field_simp [ne_of_gt hη]
+          ring
       _ ≤ (η ^ 2 * ‖D.codifferential curvature‖ ^ 2 +
             coupling ^ 2 * ‖source‖ ^ 2) / (2 * η) :=
           div_le_div_of_nonneg_right hmul (by positivity)
