@@ -128,8 +128,8 @@ theorem alternatingPairFactor4_unique
   have h23 : L bivector4_23 = R basis4_2 basis4_3 := by
     rw [← wedge4_basis23]
     exact hL basis4_2 basis4_3
-  rw [h01, h02, h03, h12, h13, h23]
-  rfl
+  simp only [h01, h02, h03, h12, h13, h23]
+  simp [alternatingPairFactor4]
 
 
 /-- Coordinate form of the universal property of Λ²(ℝ⁴):
