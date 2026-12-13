@@ -212,7 +212,7 @@ theorem equivariant_bivector3_map_hodge_scalar_unique
   have hvalue := (hd (hodgeInverse3 ![1, 0, 0])).symm.trans
     (hc (hodgeInverse3 ![1, 0, 0]))
   have hcoordinate := congrArg (fun v : Vec3 => v 0) hvalue
-  exact hcoordinate.symm
+  simpa [hodgeInverse3, bivectorToVec3] using hcoordinate.symm
 
 /-- A nonzero intertwiner in the three-dimensional classification
 is an isomorphism of the finite coordinate spaces. The scalar
