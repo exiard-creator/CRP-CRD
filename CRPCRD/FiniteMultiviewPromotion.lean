@@ -146,11 +146,11 @@ theorem finiteMultiview_error_bound_squared
     simp [hnormal, normSq3, dot3]
   · have hnormpos : 0 < normSq3 e := by
       have hcoord : e 0 ≠ 0 ∨ e 1 ≠ 0 ∨ e 2 ≠ 0 := by
-        by_contra h
-        push_neg at h
+        by_contra hcoord'
+        push_neg at hcoord'
         apply he
         funext i
-        fin_cases i <;> simp [h]
+        fin_cases i <;> simp [hcoord']
       simp [normSq3, dot3]
       rcases hcoord with h0 | h1 | h2
       · have hp := sq_pos_of_ne_zero h0
