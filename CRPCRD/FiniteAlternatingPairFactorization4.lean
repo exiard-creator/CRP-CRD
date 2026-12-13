@@ -84,7 +84,7 @@ theorem alternatingPairFactor4_factors
   rw [vec4_basis_expansion u, vec4_basis_expansion v]
   simp only [map_add, map_smul]
   simp only [alternatingPairFactor4, wedge4, basis4_0, basis4_1,
-    basis4_2, basis4_3]
+    basis4_2, basis4_3, map_add, map_smul]
   have h00 := hzero basis4_0
   have h11 := hzero basis4_1
   have h22 := hzero basis4_2
