@@ -21,8 +21,7 @@ noncomputable section
 
 private theorem routedStarMul_eq_normSq (z : ℂ) :
     star z * z = (Complex.normSq z : ℂ) := by
-  simpa [Complex.conj] using
-    (Complex.normSq_eq_conj_mul_self z).symm
+  exact Complex.normSq_eq_conj_mul_self.symm
 
 private theorem routedMulStar_eq_normSq (z : ℂ) :
     z * star z = (Complex.normSq z : ℂ) := by
