@@ -259,9 +259,10 @@ theorem coordinate_stabilizer_equivariant_bilinear_return_vanishes
           (⟨0, by omega⟩ : Fin n) ⟨1, by omega⟩ e1) =
         T e0 e1 := by
     rw [hR0, hR1]
-    simp only [LinearMap.map_neg]
-    rw [halt]
-    simp
+    calc
+      T e1 (-e0) = -(T e1 e0) := by simp
+      _ = -(-(T e0 e1)) := by rw [halt]
+      _ = T e0 e1 := by simp
   have hfix01 :
       coordinatePlaneQuarterTurn
         (⟨0, by omega⟩ : Fin n) ⟨1, by omega⟩ (T e0 e1) =
