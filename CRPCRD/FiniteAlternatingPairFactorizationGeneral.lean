@@ -149,7 +149,7 @@ theorem pairBilinear_basis_sum
   simp only [map_sum, map_smul]
   simp only [Finset.smul_sum, smul_smul]
   rw [Finset.sum_comm]
-  simp [mul_comm]
+  simp only [mul_comm]
 
 /-- Swapping the two summation indices and using skew-symmetry
 changes the second wedge contribution into the negative of the
