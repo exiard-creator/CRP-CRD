@@ -72,11 +72,12 @@ theorem pairBivectorN_basis_expansion {n : ℕ}
   apply Subtype.ext
   funext k l
   change b.1 k l =
-    (2 : ℝ)⁻¹ *
+    ((2 : ℝ)⁻¹ •
       (∑ i : Fin n, ∑ j : Fin n,
-        b.1 i j *
-          ((if k = i then 1 else 0) * (if l = j then 1 else 0) -
-           (if k = j then 1 else 0) * (if l = i then 1 else 0)))
+        b.1 i j • pairWedgeN
+          (pairCoordinateBasisN i) (pairCoordinateBasisN j))).1 k l
+  simp only [Submodule.coe_smul, Submodule.coe_sum, pairWedgeN,
+    pairCoordinateBasisN, Pi.smul_apply, Finset.sum_apply]
   have hfirst :
       (∑ i : Fin n, ∑ j : Fin n,
         b.1 i j * ((if k = i then 1 else 0) * (if l = j then 1 else 0))) =
@@ -127,12 +128,8 @@ theorem pairBilinear_basis_sum
         (pairCoordinateBasisN j)) = R u v := by
   rw [pairVecN_basis_expansion u, pairVecN_basis_expansion v]
   simp only [map_sum, map_smul]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro j hj
-  apply Finset.sum_congr rfl
-  intro i hi
-  simp [smul_smul, mul_comm, mul_left_comm, mul_assoc]
+  simp [pairCoordinateBasisN, Finset.sum_apply, smul_smul,
+    mul_comm, mul_left_comm, mul_assoc]
 
 /-- Swapping the two summation indices and using skew-symmetry
 changes the second wedge contribution into the negative of the
