@@ -60,7 +60,7 @@ theorem finiteComplexPureKernel_commonPhase_invariant
     calc
       star θ * θ = (Complex.normSq θ : ℂ) := by
         simpa [Complex.star_def] using
-          (Complex.normSq_eq_conj_mul_self θ).symm
+          Complex.normSq_eq_conj_mul_self.symm
       _ = 1 := by exact_mod_cast hθ
   calc
     star (θ * ψ i) * (θ * ψ j) =
@@ -84,7 +84,7 @@ theorem finiteComplexPureKernel_commonScalar_scale
           ring
     _ = (Complex.normSq θ : ℂ) * (star (ψ i) * ψ j) := by
           simpa [Complex.star_def] using
-            (Complex.normSq_eq_conj_mul_self θ).symm
+            Complex.normSq_eq_conj_mul_self.symm
 
 
 /-- The finite complex operator associated with the pure kernel. -/
@@ -190,11 +190,11 @@ theorem finiteComplexPureKernelOperator_comp_self {N : ℕ}
             (∑ k, ψ k * f k) := by
               rw [← Finset.sum_mul]
               exact congrArg (fun z : ℂ => z * (∑ k, ψ k * f k))
-                (Complex.ofReal_sum (fun j : Fin N => Complex.normSq (ψ j))).symm
+                (Complex.ofReal_sum Finset.univ (fun j : Fin N => Complex.normSq (ψ j))).symm
   rw [hpair]
   rw [finiteComplexPureKernelOperator_factorization ψ f]
-  simp only [Pi.smul_apply, smul_eq_mul]
   ext i
+  simp [Pi.smul_apply, smul_eq_mul]
   ring
 
 /-- A normalized finite complex pure state gives an idempotent
@@ -263,7 +263,8 @@ theorem finiteComplexPureKernelOperator_conjugate_state_eigen
   have hpair := complexMulStar_sum_eq_normSq_sum ψ
   rw [hpair]
   congr 1
-  exact (Complex.ofReal_sum (fun i : Fin N => Complex.normSq (ψ i))).symm
+  exact (Complex.ofReal_sum Finset.univ
+    (fun i : Fin N => Complex.normSq (ψ i))).symm
 
 /-- A nonzero normalized pure state has a nonzero one-dimensional
 operator range and a unit eigenvalue on its conjugate feature vector. -/
