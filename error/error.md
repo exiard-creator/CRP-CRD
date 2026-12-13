@@ -489,3 +489,14 @@ error: build failed
 **検証状態:** 上記はソース変更の反映記録であり、修正後のビルドは未実施。したがって、いずれも解決済みとは扱わない。特に CHSH の非可換恒等式、複素有限和のキャスト、一般次元の二重和、`atTop` の非自明性インスタンスは、次回ログで証明の成立を確認する必要がある。
 
 **数学的健全性:** `sorry`、`admit`、新たな公理の追加、仮定の弱体化、結論のすり替えは行っていない。heartbeat上限の変更は計算資源上限のみの変更で、定理の仮定・結論・証明義務は変更しない。GitHub Actions は使用していない。
+
+
+### 追加の証明精査（同日）
+
+初回修正案をそのまま確定扱いせず、Lean/mathlibで使われているAPIと証明の構造を照合して、次の箇所をさらに調整した。
+
+- `SingletCorrelation.lean`: `Complex.I_sq` は多項式正規化の後に適用する必要があるため、`norm_num` → `ring_nf` → `simp only [Complex.I_sq]` → `ring` の順に変更。コミット `7488d4d0f884e6a844ade735632eab02781cb12c`。
+- `AbstractBranchWeightEquation.lean`: `atTop` の非自明性を通常の局所変数でなく型クラスインスタンスとして登録する `haveI` に変更。コミット `b4bebc9d6e9cb85d66307cc4792a3845731ab878`。
+- `FiniteAlternatingPairFactorizationGeneral.lean`: 二重和の各添字で合同性を明示し、係数の積の交換を `ring` で証明する形に変更。コミット `814c98b45c962dfd96b5e44c86de16ecfa14385e`。
+
+この精査後もLeanビルドは未実施。コード上の変更がLean 4.19.0で通るかは未確認であり、成功とは記載しない。
