@@ -424,3 +424,31 @@ Some required builds logged failures:
 - CRPCRD.FiniteAlternatingPairFactorizationGeneral
 - CRPCRD.FiniteDensityReadout
 error: build failed
+
+## 2026-12-13 再診断・再修正（最新ログ SHA: 5b90fe4ed123339580cc1e38f68583efc3c39b7b）
+
+### 今回のログで確認した結果
+- 前回修正後も同じ失敗が残存していた。前回の修正はビルド通過を確認できておらず、完了扱いにしてはいけない状態だった。
+- 失敗：FiniteCHSHOperator、FiniteComplexPureKernel、FiniteAlternatingPairFactorization4、GaugeTransport、AbstractBranchWeightEquation、FiniteAlternatingPairFactorizationGeneral、FiniteDensityReadout（計7モジュール）。
+- TwoTurnReturn は今回ログで Built と確認。
+- 以前の9件のうち、BellCHSH は今回の失敗一覧に含まれず、今回のログでは失敗を再現していない。
+
+### 今回反映した再修正（いずれもビルド未確認）
+- FiniteCHSHOperator.lean：非可換展開後に交差可換性を適用する順序へ変更。
+  commit: c33e6b6a99a3e079b9c4a8e08a08f888b7fb6b1a
+- FiniteComplexPureKernel.lean：実数和の複素キャストに push_cast を使用し、ext 後の冗長な simp を除去。
+  commit: 13c9141cb7d3aad279eb010bf4f2058eb0523e7a
+- FiniteAlternatingPairFactorization4.lean：simp が no progress で停止しないよう try を付与。
+  commit: 557cfabefef1f255824d8d917614bd831cd402c4
+- GaugeTransport.lean：可換群の共役消去を ac_rfl による明示的な再結合と逆元消去に変更。
+  commit: 7a96975dd8812391b7ac234097e7c33179dc4f25
+- AbstractBranchWeightEquation.lean：NeBot の型クラス指定を unqualified な NeBot に変更。
+  commit: 60eb042d7cb503f9a185fa3ec599333a839e2bdd
+- FiniteDensityReadout.lean：roundtrip の証明中、証明フィールド True ∧ True を trivial で閉じるよう変更。
+  commit: f7250227ff3e7b510a0439d06dff00e841c8afe5
+
+### 未修正・要継続
+- FiniteAlternatingPairFactorizationGeneral.lean：150行目の二重和交換の書換え対象が存在しない問題を確認。単なる simp/Finset.sum_comm の追加では解決しないため、線形写像の和を引数へ適用する段階から証明を組み直す必要がある。今回は未変更。
+- 上記6ファイルの再修正も、Lean 4.19.0 での再ビルド結果をまだ得ていない。成功したとは扱わない。
+- 仮定・結論の弱体化、新規公理、sorry/admit の追加は行っていない。
+- GitHub Actions は使用していない。
