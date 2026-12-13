@@ -310,6 +310,7 @@ theorem twoPathAnglePhase_eq_one_iff_integer_turns
       _ = 2 * ((n : ℝ) * Real.pi) := by rw [hn]
       _ = 2 * (n : ℝ) * Real.pi := by ring
       _ = 2 * (n : ℝ) * Real.pi := by ring
+      _ = 2 * (n : ℝ) * Real.pi := by ring
   · rintro ⟨n, hn⟩
     refine ⟨n, ?_⟩
     rw [hn]
