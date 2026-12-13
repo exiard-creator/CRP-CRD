@@ -1,3 +1,53 @@
+# 追加修正記録（2026-12-13・最新ビルドログ対応）
+
+## 最新ログで確認した失敗
+
+今回のローカルビルドでは、次の8モジュールにエラーが記録されていた。
+
+- `FiniteCHSHOperator`: 交差可換性の仮定が非可換積の正規化に適用されず、展開後の積が未整理。
+- `GaugeTransport`: `Group` と `CommGroup` の型クラス推論差により、`calc` の中間式が一致しない。
+- `FiniteComplexPureKernel`: 複素数への実数総和の写像、および最後の積の結合順序が未整理。
+- `SingletCorrelation`: `simp` 後には `Complex.I ^ 2` が残っておらず、後続の `rw` が適用不能。
+- `FiniteAlternatingPairFactorization4`: `simp_all` が再帰深度上限に到達。
+- `AbstractBranchWeightEquation`: `atTop` の `NeBot` インスタンスの型指定が一致しない。
+- `FiniteAlternatingPairFactorizationGeneral`: 二重和の展開順が不適切で、和の交換後の簡約も進まない。
+- `FiniteDensityReadout`: Bloch 座標の往復で残る等式は真だが、`trivial` では閉じられず、実数の環計算が必要。
+
+## 今回の追加修正
+
+上記8箇所を再修正した。
+
+| モジュール | 追加対応 |
+|---|---|
+| `FiniteCHSHOperator` | 展開後に交差可換性を逆向きの書き換えとして適用してから、各観測量の involution 条件で非可換環計算を行う形へ変更。 |
+| `GaugeTransport` | `calc` の中間式を介さず、可換群の積交換と逆元消去を `simp [mul_comm]` で直接処理。 |
+| `FiniteComplexPureKernel` | 実数ノルム二乗の複素数総和を `Finset.sum_mul` でまとめ、最終式では積の結合律を簡約に追加。 |
+| `SingletCorrelation` | `Complex.I_sq` を後から書き換える方式をやめ、`ring_nf [Complex.I_sq]` で複素数の多項式恒等式を正規化。 |
+| `FiniteAlternatingPairFactorization4` | 全仮定を走査する `simp_all` を避け、必要な10個の対角ゼロ・交代性の等式だけを `simp only` に渡す。 |
+| `AbstractBranchWeightEquation` | `Filter.atTop_neBot` から局所インスタンスを推論させ、フィルター型の二重指定を避ける。 |
+| `FiniteAlternatingPairFactorizationGeneral` | 二重和を第1入力 `u`、第2入力 `v` の順に基底展開し、`Finset.sum_comm` による不必要な添字交換を除去。 |
+| `FiniteDensityReadout` | Bloch 座標の往復で残る実数等式を `ring` で証明。 |
+
+## 検証状態
+
+- 上記の追加修正は GitHub `main` に反映済み。
+- **この追加修正後の Lean ビルドは未実施・未確認。成功とは判定していない。**
+- 直近ログに含まれる warning は error と区別する。warning の整理はビルドエラー解消後に行う。
+- GitHub Actions は使用していない。今後も実行・変更しない。
+
+## 追加修正コミット
+
+- `FiniteCHSHOperator`: `8822b475c3564ffb6607a618e485121834a9d6fd`
+- `GaugeTransport`: `4088cc9e66022c3fc0acfc8e2fd6f5af575f67df`
+- `FiniteComplexPureKernel`: `1e104a918254d68907b5e7cd0ba86c7974f33228`
+- `SingletCorrelation`: `81edc913cd7817a6e6e9ff44e726f56de57b5655`
+- `FiniteAlternatingPairFactorization4`: `9dd1536f790bb29a8d32ce6f7d1ea99c211b8750`
+- `AbstractBranchWeightEquation`: `c4e636aeef49fc81cdb603f1e6a242779aa37fd5`
+- `FiniteAlternatingPairFactorizationGeneral`: `a7d98aba73e31e6a786ed284773e273b87df9f1d`
+- `FiniteDensityReadout`: `26cae94273449b0ebbe0c2ee5b58a31dfdf42461`
+
+---
+
 ⚠ [6665/6767] Replayed CRPCRD.FiniteTransverseShearEvolution
 warning: .\.\.\.\CRPCRD\FiniteTransverseShearEvolution.lean:57:5: unused variable `hzero`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
