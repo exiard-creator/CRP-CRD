@@ -74,6 +74,7 @@ def alternatingPairFactor4
 
 /-- The factor map reconstructs an alternating bilinear relation
 from its six coordinate pair values. -/
+set_option maxHeartbeats 1000000 in
 theorem alternatingPairFactor4_factors
     {W : Type*} [AddCommGroup W] [Module ℝ W]
     (R : Vec4 →ₗ[ℝ] Vec4 →ₗ[ℝ] W)
