@@ -88,7 +88,7 @@ theorem pairBivectorN_basis_expansion {n : ℕ}
     simp [eq_comm, Finset.sum_ite_eq', Finset.sum_ite_eq]
   simp only [mul_sub, Finset.sum_sub_distrib]
   rw [hfirst, hsecond, b.2 l k]
-  ring
+  ring_nf
 
 /-- Canonical factor map associated with a bilinear pair readout. -/
 def alternatingPairFactorN
@@ -123,11 +123,16 @@ theorem pairBilinear_basis_sum
     (∑ i : Fin n, ∑ j : Fin n,
       (u i * v j) • R (pairCoordinateBasisN i)
         (pairCoordinateBasisN j)) = R u v := by
-  conv_rhs =>
-    rw [pairVecN_basis_expansion u, pairVecN_basis_expansion v]
-  simp only [map_sum, map_smul, smul_smul]
-  simp [pairCoordinateBasisN, Finset.sum_ite_eq',
-    Finset.sum_ite_eq, mul_comm, mul_left_comm, mul_assoc]
+  calc
+    (∑ i : Fin n, ∑ j : Fin n,
+      (u i * v j) • R (pairCoordinateBasisN i)
+        (pairCoordinateBasisN j)) =
+      R (∑ i : Fin n, u i • pairCoordinateBasisN i)
+        (∑ j : Fin n, v j • pairCoordinateBasisN j) := by
+          simp only [map_sum, map_smul, smul_smul]
+          simp [Finset.smul_sum, mul_assoc, mul_comm, mul_left_comm]
+    _ = R u v := by
+          rw [pairVecN_basis_expansion u, pairVecN_basis_expansion v]
 
 /-- Swapping the two summation indices and using skew-symmetry
 changes the second wedge contribution into the negative of the
