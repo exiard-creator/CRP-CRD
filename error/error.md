@@ -698,3 +698,27 @@ Some required builds logged failures:
 - CRPCRD.FiniteReferenceRoutedKernel
 - CRPCRD.FiniteThreeDimensionalBivectorClassification
 error: build failed
+
+## Repairs after the 6767-target build log
+
+The latest log reports 13 failing modules (warnings are excluded). I reviewed the exact diagnostics and applied another source-repair batch to `main`:
+
+- `FiniteCHSHOperator`: restored the reverse commutation rewrite relations needed by the noncommutative expansion.
+- `FiniteAlternatingPairFactorizationGeneral`: revised skew-matrix basis expansion, basis-sum simplification, and uniqueness proof using alternation derived from the factorization hypothesis.
+- `AbstractRadialBranchWeight`: made the nonnegative-real parameter type explicit as `NNReal`.
+- `FiniteHermitianCurrent`: made the imaginary-part antisymmetry equation explicit before deriving current antisymmetry.
+- `SingletCorrelation`: changed the Pauli-square normalization to simplify the complex-unit square directly.
+- `FiniteAlternatingPairFactorization4`: removed a redundant tactic after scalar simplification, replaced the factorization closure step with a linear-combination proof, and made uniqueness coordinatewise.
+- `GaugeTransport`: replaced the unsuccessful group tactic with commutative simplification of the closed-loop conjugation.
+- `FiniteCurvatureEnergy`: normalized the adjunction equality, repaired the malformed Young-inequality calculation, and split the final estimate into explicit inequalities.
+- `AbstractBranchWeightEquation`: corrected the `NeBot` instance to the typeclass form expected by Lean.
+- `FiniteDensityReadout`: normalized the Bloch round-trip coordinate identities by ring.
+- `FiniteComplexPureKernel`: removed nonexistent `Complex.conj` references, used the available norm-square identity, and revised complex sum normalization.
+- `FiniteReferenceRoutedKernel`: corrected the norm-square helper using the available theorem.
+- `FiniteThreeDimensionalBivectorClassification`: changed the scalar-uniqueness coordinate proof to use the Hodge inverse identity.
+
+### Source/log synchronization note
+
+The latest build output for `AbstractRadialBranchWeight` still reports a `sorry` at source lines that do not correspond to the current GitHub file. The current `main` file contains no `sorry` or `admit`; the local build therefore appears to have compiled a different revision of this file. Pull the latest `main` before the next build so the new `NNReal` correction and current proof text are actually tested.
+
+**Verification:** these are committed source edits, not build-verified repairs. No local Lean build was available here, and GitHub Actions were not run. Keep all 13 modules marked unverified until the next build confirms which diagnostics remain.
