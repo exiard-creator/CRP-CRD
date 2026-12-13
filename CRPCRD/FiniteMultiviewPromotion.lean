@@ -53,7 +53,7 @@ theorem multiview_dot3_sub_right (u v w : Vec3) :
 /-- The squared Euclidean norm is nonnegative. -/
 theorem multiview_normSq3_nonneg (x : Vec3) :
     0 ≤ normSq3 x := by
-  simp [normSq3, dot3]
+  unfold normSq3 dot3
   positivity
 
 /-- The finite multiview least-squares objective with information
@@ -138,42 +138,44 @@ theorem finiteMultiview_error_bound_squared
     dsimp [e]
     rw [map_sub, hnormal]
     rfl
-  have hne : e ≠ 0 := by
-    by_cases h : e = 0
-    · simp [e, h, normSq3, dot3]
-    · exact h
-  have hnormpos : 0 < normSq3 e := by
-    have hcoord : e 0 ≠ 0 ∨ e 1 ≠ 0 ∨ e 2 ≠ 0 := by
-      by_contra h
-      push_neg at h
-      apply hne
-      funext i
-      fin_cases i <;> simp [h]
-    simp [normSq3, dot3]
-    rcases hcoord with h0 | h1 | h2
-    · have hp := sq_pos_of_ne_zero h0
-      nlinarith [sq_nonneg (e 1), sq_nonneg (e 2)]
-    · have hp := sq_pos_of_ne_zero h1
-      nlinarith [sq_nonneg (e 0), sq_nonneg (e 2)]
-    · have hp := sq_pos_of_ne_zero h2
-      nlinarith [sq_nonneg (e 0), sq_nonneg (e 1)]
-  have hcoer := hcoercive e
-  have hlow : 0 ≤ m * normSq3 e :=
-    mul_nonneg (le_of_lt hm) (multiview_normSq3_nonneg e)
-  have hdot : 0 ≤ dot3 (H e) e := le_trans hlow hcoer
-  have hsq : (m * normSq3 e) ^ 2 ≤ (dot3 (H e) e) ^ 2 := by
-    nlinarith
-  have hcauchy := multiview_dot3_cauchy (H e) e
-  have hmain :
-      (m ^ 2 * normSq3 e) * normSq3 e ≤
-        normSq3 (H e) * normSq3 e := by
-    nlinarith [hsq, hcauchy]
-  have hdivide :
-      m ^ 2 * normSq3 e ≤ normSq3 (H e) := by
-    exact (mul_le_mul_right hnormpos).mp (by
-      simpa [pow_two, mul_assoc] using hmain)
-  rw [← hres] at hdivide
-  simpa [e, normSq3] using hdivide
+  by_cases he : e = 0
+  · have hx : xhat = xstar := by
+      dsimp [e] at he
+      exact sub_eq_zero.mp he
+    subst xhat
+    simp [hnormal, normSq3, dot3]
+  · have hnormpos : 0 < normSq3 e := by
+      have hcoord : e 0 ≠ 0 ∨ e 1 ≠ 0 ∨ e 2 ≠ 0 := by
+        by_contra h
+        push_neg at h
+        apply he
+        funext i
+        fin_cases i <;> simp [h]
+      simp [normSq3, dot3]
+      rcases hcoord with h0 | h1 | h2
+      · have hp := sq_pos_of_ne_zero h0
+        nlinarith [sq_nonneg (e 1), sq_nonneg (e 2)]
+      · have hp := sq_pos_of_ne_zero h1
+        nlinarith [sq_nonneg (e 0), sq_nonneg (e 2)]
+      · have hp := sq_pos_of_ne_zero h2
+        nlinarith [sq_nonneg (e 0), sq_nonneg (e 1)]
+    have hcoer := hcoercive e
+    have hlow : 0 ≤ m * normSq3 e :=
+      mul_nonneg (le_of_lt hm) (multiview_normSq3_nonneg e)
+    have hdot : 0 ≤ dot3 (H e) e := le_trans hlow hcoer
+    have hsq : (m * normSq3 e) ^ 2 ≤ (dot3 (H e) e) ^ 2 := by
+      nlinarith
+    have hcauchy := multiview_dot3_cauchy (H e) e
+    have hmain :
+        (m ^ 2 * normSq3 e) * normSq3 e ≤
+          normSq3 (H e) * normSq3 e := by
+      nlinarith [hsq, hcauchy]
+    have hdivide :
+        m ^ 2 * normSq3 e ≤ normSq3 (H e) := by
+      exact (mul_le_mul_right hnormpos).mp (by
+        simpa [pow_two, mul_assoc] using hmain)
+    rw [← hres] at hdivide
+    simpa [e, normSq3] using hdivide
 
 
 /-- Positive definiteness makes the finite information operator
