@@ -117,10 +117,6 @@ theorem finiteHermitianEdgeCurrent_antisymmetric
   have him := congrArg Complex.im hterm
   simp only [Complex.star_def, Complex.conj_im] at him
   unfold finiteHermitianEdgeCurrent
-  have hassoc :
-      star (ψ j) * (H j i * ψ i) =
-        star (ψ j) * H j i * ψ i := by ring
-  rw [hassoc] at him
   nlinarith [him]
 
 /-- A Hermitian coupling has real diagonal entries. -/
