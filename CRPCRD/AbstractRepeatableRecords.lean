@@ -64,7 +64,7 @@ theorem abstractOverlap_eq_zero_of_abs_right_lt_one
   · exact hs
   · have hone : a = 1 := (sub_eq_zero.mp haone).symm
     have habs : ‖a‖ = 1 := by simp [hone]
-    exact (not_lt_of_ge (le_of_eq habs.symm)) ha
+    exact False.elim ((not_lt_of_ge (le_of_eq habs.symm)) ha)
 
 /--
 If two unchanged system states write records whose overlap magnitude
