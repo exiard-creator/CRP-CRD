@@ -72,8 +72,6 @@ def alternatingPairFactor4
        b 4 • R basis4_1 basis4_3 + b 5 • R basis4_2 basis4_3)
     simp only [mul_smul, smul_add]
 
-set_option maxHeartbeats 1000000
-
 /-- The factor map reconstructs an alternating bilinear relation
 from its six coordinate pair values. -/
 theorem alternatingPairFactor4_factors
@@ -97,8 +95,8 @@ theorem alternatingPairFactor4_factors
   have h12 := hskew basis4_1 basis4_2
   have h13 := hskew basis4_1 basis4_3
   have h23 := hskew basis4_2 basis4_3
-  try simp only [h00, h11, h22, h33, h01, h02, h03, h12, h13, h23]
-  abel
+  simp only [h00, h11, h22, h33, h01, h02, h03, h12, h13, h23] <;>
+    abel
 
 /-- Uniqueness of the factor map: decomposable coordinate bivectors
 span the six-dimensional bivector space. -/
