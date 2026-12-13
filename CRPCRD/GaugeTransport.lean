@@ -126,7 +126,7 @@ theorem pathTransport_gauge
         group
       · change (pathTransport (gaugeTransform h g) next rest).2 =
             (pathTransport g next rest).2
-        exact congrArg Prod.snd (ih next)
+        simpa only [pathTransport] using congrArg Prod.snd (ih next)
 
 /--
 For a closed finite path, the transformed holonomy is conjugate to
@@ -306,7 +306,6 @@ theorem pathTransport_closed_eq_of_comm
     (pathTransport (gaugeTransform h g) start vertices).1 =
       (pathTransport g start vertices).1 := by
   rw [pathTransport_closed_conjugate h g start vertices hclosed]
-  rw [hclosed]
   group
 
 
