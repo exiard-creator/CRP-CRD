@@ -71,7 +71,9 @@ theorem exists_two_axes_complementary
           simp [hxk]
     have hcard := Finset.card_le_card hsubset
     have hbound : Fintype.card (Fin n) ≤ 3 := by
-      simpa [hij, hki, hkj] using hcard
+      have hthree : ({i, j, k} : Finset (Fin n)).card = 3 := by
+        simp [Finset.card_insert_of_not_mem, hij, hki, hkj]
+      simpa [hthree] using hcard
     simp at hbound
     omega
   exact ⟨k, l, hki, hkj, hli, hlj, hlk⟩
