@@ -114,8 +114,11 @@ theorem finiteHermitianEdgeCurrent_antisymmetric
       star (ψ j) * (H j i * ψ i) =
         star (star (ψ i) * (H i j * ψ j)) := by
     simp [hH i j, mul_assoc, mul_comm, mul_left_comm]
-  have him := congrArg Complex.im hterm
-  simp only [Complex.star_def, Complex.conj_im] at him
+  have him :
+      (star (ψ j) * (H j i * ψ i)).im =
+        -(star (ψ i) * (H i j * ψ j)).im := by
+    simpa [Complex.star_def, Complex.conj_im] using
+      congrArg Complex.im hterm
   unfold finiteHermitianEdgeCurrent
   nlinarith [him]
 
