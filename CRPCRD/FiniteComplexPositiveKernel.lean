@@ -13,12 +13,9 @@ For nonnegative sampling weights w_i, the sampled kernel is
 Its quadratic form is exactly the original kernel quadratic form
 evaluated at the weighted coefficients sqrt(w_i) * c_i.
 
-The source paper's displayed formulas (34) and (36) omit the
-conjugation on the first coefficient/function, while the proof of
-Proposition 4.3 explicitly uses c* G c. This module follows that
-sesquilinear convention indicated by the proof; it does not claim
-that the unconjugated formulas as printed are positive for arbitrary
-complex coefficients.
+The source paper's formulas (34) and (36) use conjugation on the
+first coefficient/function. This module follows that displayed
+Hermitian sesquilinear convention exactly.
 -/
 
 namespace CRPCRD.Omnidirectional
