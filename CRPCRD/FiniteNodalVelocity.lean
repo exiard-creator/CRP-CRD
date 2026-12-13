@@ -348,7 +348,7 @@ theorem finiteNodalVelocity_normal_projection
   have hdecomp := finiteNodalVelocity_decomposition
     g h v dbdt dcdt hg hindependent hreal himaginary
   rw [hdecomp]
-  simp [sub_add_cancel]
+  exact sub_add_cancel _ _
 
 
 end
