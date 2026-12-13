@@ -108,10 +108,10 @@ theorem coordinateExteriorDerivative_pullback_linear
         (pullbackOneForm (fun y : E => q y) A) x u v =
       coordinateExteriorDerivative A (q x) (q u) (q v) := by
   let C : (F →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) :=
-    ContinuousLinearMap.precompL q
+    ContinuousLinearMap.precompL ℝ q
   have hC : DifferentiableAt ℝ C (A (q x)) := C.differentiableAt
   have hCA : DifferentiableAt ℝ (fun z : F => C (A z)) (q x) :=
-    hC.comp hA
+    hC.comp (q x) hA
   have hderiv (w z : E) :
       (fderiv ℝ (fun y : E => C (A (q y))) x w) z =
         fderiv ℝ A (q x) (q w) (q z) := by
@@ -144,11 +144,11 @@ theorem coordinateExteriorDerivative_pullback_affine
     coordinateExteriorDerivative (pullbackOneForm q A) x u v =
       coordinateExteriorDerivative A (q x) (L u) (L v) := by
   let C : (F →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) :=
-    ContinuousLinearMap.precompL L
+    ContinuousLinearMap.precompL ℝ L
   have hqEq : q = fun y => L y + b := funext hq
   have hqdiff : DifferentiableAt ℝ q x := by
     rw [hqEq]
-    fun_prop
+    exact L.differentiableAt.add (differentiableAt_const b)
   have hqderiv (y : E) : fderiv ℝ q y = L := by
     rw [hqEq, fderiv_add L.differentiableAt (differentiableAt_const b)]
     simp
@@ -235,7 +235,7 @@ theorem coordinateExteriorDerivative_add_exact_eq
         (fderiv ℝ (exactRealOneForm χ) x v) u := by
     simpa [exactRealOneForm] using hs u v
   rw [hsymm]
-  ring
+  rfl
 
 /-- A constant one-form has zero exterior derivative. -/
 theorem coordinateExteriorDerivative_const
