@@ -7,12 +7,12 @@ A finite-dimensional, real-scalar specialization of the factorized
 pure relation kernel in Section 4.1, especially Proposition 4.2, of
 "Omnidirectional Relational Dynamics".
 
-The paper writes Gamma_Psi(Ω,Ω') = Psi(Ω) Psi(Ω') and states positivity
-for a complex L2 space, while its proof identifies the quadratic form
-with an absolute square. For a complex-valued kernel, that identity
-normally requires a conjugation in one factor. To avoid silently
-repairing that convention, this file formalizes only the unambiguous
-finite real-valued specialization.
+The source writes Gamma_Psi(Ω,Ω') = Psi(Ω) * conj(Psi(Ω')) and
+uses the Hermitian quadratic form. This file formalizes the finite
+real-valued specialization directly. It also contains a separate
+diagnostic counterexample for the different, hypothetical product
+Psi(Ω) * Psi(Ω') without conjugation; that hypothetical product is
+not the source paper's displayed kernel.
 
 No continuum integration, complex bundle, or trace-class operator
 claim is made here.
@@ -308,16 +308,16 @@ theorem pureKernelOperator_residual_orthogonal_of_unit
             rw [pureKernelOperator_state_pairing_eq]
     _ = 0 := by rw [hunit]; ring
 
-/-- The printed complex product kernel without conjugation. -/
+/-- A hypothetical complex product kernel without conjugation; this is not the source kernel. -/
 def complexPrintedPureKernel (ψ : Fin n → ℂ) (i j : Fin n) : ℂ :=
   ψ i * ψ j
 
-/-- The conjugate-factor complex kernel. -/
+/-- The source-compatible complex kernel with conjugation on the second factor. -/
 def complexConjugatePureKernel (ψ : Fin n → ℂ) (i j : Fin n) : ℂ :=
   ψ i * star (ψ j)
 
 /--
-Under a common complex phase c, the printed unconjugated kernel
+Under a common complex phase c, the hypothetical unconjugated product
 scales by c² rather than remaining invariant.
 -/
 theorem complexPrintedPureKernel_phase_scales
@@ -328,7 +328,7 @@ theorem complexPrintedPureKernel_phase_scales
   ring
 
 /--
-The conjugate-factor kernel is invariant under a common phase c
+The source-compatible kernel is invariant under a common phase c
 satisfying c * conj(c) = 1.
 -/
 theorem complexConjugatePureKernel_phase_invariant
@@ -343,7 +343,7 @@ theorem complexConjugatePureKernel_phase_invariant
     _ = ψ i * star (ψ j) := by rw [hc]; ring
 
 /--
-For the phase i, the printed unconjugated kernel changes sign.
+For the phase i, the hypothetical unconjugated product changes sign.
 Thus it is not invariant under all unit-modulus global phases.
 -/
 theorem complexPrintedPureKernel_i_phase_negates
@@ -353,11 +353,11 @@ theorem complexPrintedPureKernel_i_phase_negates
   rw [complexPrintedPureKernel_phase_scales]
   norm_num [complexPrintedPureKernel, Complex.I_mul_I]
 
-/-- The unconjugated complex scalar square suggested by the printed kernel. -/
+/-- The scalar square associated with the hypothetical unconjugated product. -/
 def complexPrintedQuadratic (ψ f : Fin n → ℂ) : ℂ :=
   (∑ i, ψ i * f i) ^ 2
 
-/-- The absolute-square form using the conjugate-factor pairing. -/
+/-- The source-compatible absolute-square form. -/
 def complexConjugateQuadratic (ψ f : Fin n → ℂ) : ℝ :=
   (Complex.abs (∑ i, star (ψ i) * f i)) ^ 2
 
@@ -368,7 +368,7 @@ theorem complexConjugateQuadratic_nonneg
   exact sq_nonneg _
 
 /--
-The unconjugated complex square can be negative real: for a
+The hypothetical unconjugated complex square can be negative real: for a
 one-point sample with ψ = 1 and f = i, its value is -1.
 -/
 theorem complexPrintedQuadratic_can_be_negative :
