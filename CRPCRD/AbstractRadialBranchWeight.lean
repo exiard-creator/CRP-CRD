@@ -22,7 +22,7 @@ namespace CRPCRD
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- The radial profile of a weight relative to a chosen unit vector. -/
-def radialBranchProfile (w : E → ℝ) (e : E) (r : ℝ≥0) : ℝ :=
+def radialBranchProfile (w : E → ℝ) (e : E) (r : NNReal) : ℝ :=
   w ((r : ℝ) • e)
 
 /-- A nonnegative real scalar multiple of a unit vector has that norm. -/
