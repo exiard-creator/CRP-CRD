@@ -100,7 +100,6 @@ theorem finiteComplexGramQuadratic_eq_factorized {N M : ℕ}
           ring
         rw [hleft, hright, Complex.normSq_eq_conj_mul_self]
         simp only [Complex.star_def]
-        ring
     _ = (↑(∑ k, Complex.normSq (∑ i, c i * φ i k)) : ℂ) := by
         simp
 
