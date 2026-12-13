@@ -19,6 +19,16 @@ namespace CRPCRD.Omnidirectional
 
 noncomputable section
 
+private theorem routedStarMul_eq_normSq (z : ℂ) :
+    star z * z = (Complex.normSq z : ℂ) := by
+  change conj z * z = (Complex.normSq z : ℂ)
+  exact (Complex.normSq_eq_conj_mul_self z).symm
+
+private theorem routedMulStar_eq_normSq (z : ℂ) :
+    z * star z = (Complex.normSq z : ℂ) := by
+  rw [mul_comm]
+  exact routedStarMul_eq_normSq z
+
 /-- Feature values after transporting each endpoint to a common
 reference fiber using its selected path phase. -/
 def finiteReferenceRoutedFeatures {N M : ℕ}
@@ -96,8 +106,10 @@ theorem finiteReferenceRoutedKernel_diagonal_path_invariant
       finiteReferenceRoutedKernel φ τ i i := by
   rw [finiteReferenceRoutedKernel_path_change φ τ ρ i i]
   have hunit : star (ρ i) * ρ i = 1 := by
-    change conj (ρ i) * ρ i = 1
-    rw [← Complex.normSq_eq_conj_mul_self, hρ i]
+    calc
+      star (ρ i) * ρ i = (Complex.normSq (ρ i) : ℂ) :=
+        routedStarMul_eq_normSq (ρ i)
+      _ = 1 := by exact_mod_cast hρ i
   calc
     star (ρ i) *
         finiteReferenceRoutedKernel φ τ i i * ρ i =
@@ -152,11 +164,17 @@ theorem finiteReferenceRoutedKernel_readout_gauge_invariant {N M : ℕ}
   apply Finset.sum_congr rfl
   intro j hj
   rw [finiteReferenceRoutedKernel_path_change φ τ ρ i j]
-  simp only [star_mul, star_conj]
+  simp only [star_mul, star_star]
   have hiunit : ρ i * star (ρ i) = 1 := by
-    simpa [Complex.star_def, mul_comm] using hρ i
+    calc
+      ρ i * star (ρ i) = (Complex.normSq (ρ i) : ℂ) :=
+        routedMulStar_eq_normSq (ρ i)
+      _ = 1 := by exact_mod_cast hρ i
   have hjunit : ρ j * star (ρ j) = 1 := by
-    simpa [Complex.star_def, mul_comm] using hρ j
+    calc
+      ρ j * star (ρ j) = (Complex.normSq (ρ j) : ℂ) :=
+        routedMulStar_eq_normSq (ρ j)
+      _ = 1 := by exact_mod_cast hρ j
   calc
     (ρ i * star (c i)) *
         (star (ρ i) *
@@ -228,11 +246,15 @@ theorem finiteWeightedReferenceRoutedKernel_readout_gauge_invariant
     φ τ ρ w i j]
   simp only [star_mul, star_conj]
   have hiunit : ρ i * star (ρ i) = 1 := by
-    rw [Complex.mul_conj, hρ i]
-    norm_num
+    calc
+      ρ i * star (ρ i) = (Complex.normSq (ρ i) : ℂ) :=
+        routedMulStar_eq_normSq (ρ i)
+      _ = 1 := by exact_mod_cast hρ i
   have hjunit : ρ j * star (ρ j) = 1 := by
-    rw [Complex.mul_conj, hρ j]
-    norm_num
+    calc
+      ρ j * star (ρ j) = (Complex.normSq (ρ j) : ℂ) :=
+        routedMulStar_eq_normSq (ρ j)
+      _ = 1 := by exact_mod_cast hρ j
   calc
     (ρ i * star (c i)) *
         (star (ρ i) *
@@ -287,11 +309,15 @@ theorem finiteTransportedRelationalAmplitude_gauge_invariant
   unfold finiteTransportedRelationalAmplitude
     finiteGaugeTransformField finiteGaugeTransformTransport
   have hi : g i * star (g i) = 1 := by
-    rw [Complex.mul_conj, hunit i]
-    norm_num
+    calc
+      g i * star (g i) = (Complex.normSq (g i) : ℂ) :=
+        routedMulStar_eq_normSq (g i)
+      _ = 1 := by exact_mod_cast hunit i
   have hj : star (g j) * g j = 1 := by
-    rw [← Complex.normSq_eq_conj_mul_self, hunit j]
-    norm_num
+    calc
+      star (g j) * g j = (Complex.normSq (g j) : ℂ) :=
+        routedStarMul_eq_normSq (g j)
+      _ = 1 := by exact_mod_cast hunit j
   calc
     (g i * ψ i) * star (g j * ψ j) *
         (star (g i) * T i j * g j) =
