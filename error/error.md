@@ -523,3 +523,58 @@ Some required builds logged failures:
 - CRPCRD.BellCHSH
 - CRPCRD.TwoTurnReturn
 error: build failed
+
+---
+
+## 2026-12-13 修正作業記録（最新診断への対応）
+
+最新のローカルビルドログ（6767 targets）で、次の10モジュールに失敗が記録されていた。
+
+- `CRPCRD.FiniteCHSHOperator`
+- `CRPCRD.FiniteComplexPureKernel`
+- `CRPCRD.GaugeTransport`
+- `CRPCRD.AbstractBranchWeightEquation`
+- `CRPCRD.FiniteAlternatingPairFactorizationGeneral`
+- `CRPCRD.FiniteDensityReadout`
+- `CRPCRD.FiniteAlternatingPairFactorization4`
+- `CRPCRD.FiniteSingletProbabilities`
+- `CRPCRD.BellCHSH`
+- `CRPCRD.TwoTurnReturn`
+
+この診断を受け、以下のソースを更新した。**この更新後のLeanビルドはまだ実行・確認されていない。したがって、エラー解消済みとは判定していない。**
+
+| モジュール | 対応内容 | 状態 |
+|---|---|---|
+| FiniteCHSHOperator | 交差可換性を逆向きの書換えとして先に正規化し、その後に involution の非可換環計算を行う構成へ変更 | 再ビルド待ち |
+| FiniteComplexPureKernel | 実数有限和から複素数へのキャストを `Complex.ofReal_sum` で明示。最後のスカラー作用の整理も簡素化 | 再ビルド待ち |
+| GaugeTransport | 可換群上の共役式を `ac_rfl` と逆元の簡約に分けて証明 | 再ビルド待ち |
+| AbstractBranchWeightEquation | `atTop` の非自明性インスタンスを `NeBot` として明示 | 再ビルド待ち |
+| FiniteAlternatingPairFactorizationGeneral | 基底展開の書換え方向を修正 | 再ビルド待ち |
+| FiniteDensityReadout | Bloch座標の往復定理で、既に簡約された真命題に対して余分な `constructor/ring` を実行しないよう修正 | 再ビルド待ち |
+| FiniteAlternatingPairFactorization4 | 宣言前のオプション構文を除去し、交代性の簡約後に `abel` を適用する形へ変更。大きな `simp` の計算量は再確認が必要 | 再ビルド待ち |
+| FiniteSingletProbabilities | 実数除算に依存する確率定義を含むセクションを `noncomputable` として明示 | 再ビルド待ち |
+| BellCHSH | 絶対値の等式を不等式へ正しく変換。非計算可能な実数演算を含むセクションを明示し、平方根の評価とCHSH符号整理を修正 | 再ビルド待ち |
+| TwoTurnReturn | 複素スピノル演算の分配・スカラー作用を明示し、半角作用と干渉強度の証明を整理。実数三角関数に依存する定義を非計算可能として明示 | 再ビルド待ち |
+
+### 今回の変更コミット
+
+- `FiniteCHSHOperator.lean`: `ec820489e4c31f9fefd79ee843d043e2d93a125d`
+- `FiniteComplexPureKernel.lean`: `77138af0167895d6d24edc66356c7a5a955e4f2e`
+- `GaugeTransport.lean`: `77c643383044bd8040800be8c6b1fd972c24e387`
+- `AbstractBranchWeightEquation.lean`: `9bb9dab25ee4066b9789058202b70153907fd4d3`
+- `FiniteAlternatingPairFactorizationGeneral.lean`: `027192268df2843cd75acc4b1ddb5256152eab55`
+- `FiniteDensityReadout.lean`: `4fc9d21e42f663bc056d0e67a43798546e5a3163`
+- `FiniteAlternatingPairFactorization4.lean`: `476074bedf2c7f42183ab01487d933f9be7d6a9e`
+- `FiniteSingletProbabilities.lean`: `67e7f668264b3a90fcaea158e2f16016e5e93bac`
+- `BellCHSH.lean`: `2daa9637236498e598beaff9a5fccd37ac4db815`
+- `TwoTurnReturn.lean`: `aac5677bbe3f0df2805da65a3dd95a78d4de6906`
+
+### 数学的健全性について
+
+- 原論文の Theorem 16.7 のCHSH演算子恒等式、Proposition 16.6 の一重項相関、および第2論文のPropositions 3.1・3.4に対応する箇所を確認した。
+- 定理の仮定・結論を弱めていない。
+- `sorry`、`admit`、新規公理の追加は行っていない。
+- 計算資源上限を増やして証明成立を装う変更は今回行っていない。
+- GitHub Actionsは使用していない。
+
+**判定:** ソース修正を反映した段階。Leanによる再ビルド結果が届くまでは、成功・解消のいずれも確定しない。
