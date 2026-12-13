@@ -93,7 +93,6 @@ theorem finiteNodalNormalVelocity_satisfies_real_constraint
       (dbdt • cross3 h T + dcdt • cross3 T g)) = -dbdt
   rw [finiteNodalDot3_smul_right, hsum]
   field_simp [hnorm]
-  ring
 
 /-- The finite normal velocity satisfies the second differentiated
 nodal constraint h · v = −∂ₜc. -/
@@ -128,7 +127,6 @@ theorem finiteNodalNormalVelocity_satisfies_imaginary_constraint
       (dbdt • cross3 h T + dcdt • cross3 T g)) = -dcdt
   rw [finiteNodalDot3_smul_right, hsum]
   field_simp [hnorm]
-  ring
 
 /-- The constructed normal velocity is orthogonal to the nodal
 direction, so it has no tangential component. -/
@@ -261,7 +259,6 @@ theorem finiteNodalVelocity_decomposition
       hg hindependent hreal' himaginary' htangent'
   dsimp [vperp, c, finiteNodalTangentialCoefficient] at hnormal ⊢
   rw [← hnormal]
-  simp only [sub_add_cancel]
 
 
 
