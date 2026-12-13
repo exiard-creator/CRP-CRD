@@ -173,7 +173,7 @@ The returned endpoint is the original starting vertex.
 -/
 theorem pathTransport_reverse
     (g : V → V → G)
-    (hinv : ∀ i j, g j i = g i j ^ (-1))
+    (hinv : ∀ i j, g j i = (g i j)⁻¹)
     (start : V) (vertices : List V) :
     pathTransport g (pathTransport g start vertices).2
       (reversePathVertices start vertices) =
@@ -182,17 +182,17 @@ theorem pathTransport_reverse
   | nil =>
       simp [reversePathVertices, pathTransport]
   | cons next rest ih =>
-      rw [reversePathVertices, pathTransport_append]
-      simp only [pathTransport]
-      change
-        g next start *
-          (pathTransport g (pathTransport g next rest).2
-            (reversePathVertices next rest)).1 =
-        (pathTransport g start (next :: rest)).1⁻¹
+      simp only [reversePathVertices]
+      rw [show pathTransport g start (next :: rest) =
+        ((pathTransport g next rest).1 * g start next,
+          (pathTransport g next rest).2) by rfl]
+      rw [pathTransport_append]
       rw [ih next]
       simp only [pathTransport]
       rw [hinv start next]
-      group
+      apply Prod.ext
+      · group
+      · rfl
 
 /--
 For two finite paths with the same start and endpoint, traversing the
@@ -202,7 +202,7 @@ path-dependence/holonomy relation.
 -/
 theorem pathTransport_relative_loop
     (g : V → V → G)
-    (hinv : ∀ i j, g j i = g i j ^ (-1))
+    (hinv : ∀ i j, g j i = (g i j)⁻¹)
     (start : V) (first second : List V)
     (hend :
       (pathTransport g start first).2 =
@@ -222,7 +222,7 @@ path returns to the initial vertex with identity transport.
 -/
 theorem pathTransport_path_reverse_roundtrip
     (g : V → V → G)
-    (hinv : ∀ i j, g j i = g i j ^ (-1))
+    (hinv : ∀ i j, g j i = (g i j)⁻¹)
     (start : V) (vertices : List V) :
     pathTransport g start
       (vertices ++ reversePathVertices start vertices) =
@@ -238,7 +238,7 @@ backwards gives the inverse transport element.
 -/
 theorem pathTransport_single_reverse
     (g : V → V → G)
-    (hinv : ∀ i j, g j i = g i j ^ (-1))
+    (hinv : ∀ i j, g j i = (g i j)⁻¹)
     (start next : V) :
     (pathTransport g next [start]).1 =
       ((pathTransport g start [next]).1)⁻¹ := by
@@ -250,7 +250,7 @@ The transport along an edge followed by its reverse is the identity.
 -/
 theorem pathTransport_edge_roundtrip
     (g : V → V → G)
-    (hinv : ∀ i j, g j i = g i j ^ (-1))
+    (hinv : ∀ i j, g j i = (g i j)⁻¹)
     (start next : V) :
     (pathTransport g start [next, start]).1 = 1 := by
   simp only [pathTransport]
@@ -313,7 +313,7 @@ edge, the same inverse-edge law is preserved by gauge transformation.
 -/ 
 theorem gaugeTransform_reverse
     (h : V → G) (g : V → V → G)
-    (hinv : ∀ i j, g j i = g i j ^ (-1))
+    (hinv : ∀ i j, g j i = (g i j)⁻¹)
     (i j : V) :
     gaugeTransform h g j i =
       (gaugeTransform h g i j)⁻¹ := by
@@ -336,7 +336,7 @@ continues to hold after any vertex-wise change of frame.
 -/
 theorem gaugeTransform_preserves_inverse_edges
     (h : V → G) (g : V → V → G)
-    (hinv : ∀ i j, g j i = g i j ^ (-1)) :
+    (hinv : ∀ i j, g j i = (g i j)⁻¹) :
     ∀ i j, gaugeTransform h g j i =
       (gaugeTransform h g i j)⁻¹ :=
   gaugeTransform_reverse h g hinv
