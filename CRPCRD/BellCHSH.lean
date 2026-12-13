@@ -227,7 +227,7 @@ theorem singletCHSH3_abs_le_two_sqrt_two
     nlinarith
   have huv : u + v ≤ 2 * Real.sqrt 2 := by
     have htarget : 0 ≤ 2 * Real.sqrt 2 := by positivity
-    nlinarith [hu, hv, huv_sq, hsqrt_two,
+    nlinarith [hu, hv, htarget, huv_sq, hsqrt_two,
       sq_nonneg (u + v - 2 * Real.sqrt 2)]
   have h₀ := abs_dot3_le_sqrt_normSq a₀ (b₀ + b₁) ha₀
   have h₁ := abs_dot3_le_sqrt_normSq a₁ (b₀ - b₁) ha₁
