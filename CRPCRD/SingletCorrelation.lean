@@ -155,4 +155,6 @@ theorem singletPauliExpectation_eq_neg_dot3
     Complex.I_re, Complex.I_im]
   ring
 
+end
+
 end CRPCRD
