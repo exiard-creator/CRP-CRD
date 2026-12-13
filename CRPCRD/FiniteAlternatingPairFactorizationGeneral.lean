@@ -102,7 +102,7 @@ def alternatingPairFactorN
         b.1 i j • R (pairCoordinateBasisN i)
           (pairCoordinateBasisN j)
   map_add' b c := by
-    simp only [Finset.sum_add_distrib, add_smul]
+    simp [Finset.sum_add_distrib, add_smul]
   map_smul' a b := by
     change (2 : ℝ)⁻¹ •
         ∑ i : Fin n, ∑ j : Fin n,
@@ -125,7 +125,7 @@ theorem pairBilinear_basis_sum
     (∑ i : Fin n, ∑ j : Fin n,
       (u i * v j) • R (pairCoordinateBasisN i)
         (pairCoordinateBasisN j)) = R u v := by
-  rw [← pairVecN_basis_expansion u, ← pairVecN_basis_expansion v]
+  rw [pairVecN_basis_expansion u, pairVecN_basis_expansion v]
   simp only [map_sum, map_smul]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
