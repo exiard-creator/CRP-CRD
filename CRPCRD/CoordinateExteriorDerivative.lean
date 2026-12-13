@@ -108,7 +108,7 @@ theorem coordinateExteriorDerivative_pullback_linear
         (pullbackOneForm (fun y : E => q y) A) x u v =
       coordinateExteriorDerivative A (q x) (q u) (q v) := by
   let C : (F →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) :=
-    ContinuousLinearMap.compL ℝ E F ℝ
+    ContinuousLinearMap.flip (ContinuousLinearMap.compL ℝ E F ℝ) q
   have hC : DifferentiableAt ℝ C (A (q x)) := C.differentiableAt
   have hCA : DifferentiableAt ℝ (fun z : F => C (A z)) (q x) :=
     hC.comp (q x) hA
@@ -118,9 +118,11 @@ theorem coordinateExteriorDerivative_pullback_linear
     calc
       (fderiv ℝ (fun y : E => C (A (q y))) x w) z =
           (((fderiv ℝ (fun y : F => C (A y)) (q x)).comp q) w) z := by
-            rw [fderiv_comp x hCA q.differentiableAt]
+            rw [show (fun y : E => C (A (q y))) = (fun z : F => C (A z)) ∘ q by rfl,
+              fderiv_comp x hCA q.differentiableAt]
       _ = fderiv ℝ A (q x) (q w) (q z) := by
-            rw [fderiv_comp (q x) hC hA]
+            rw [show (fun z : F => C (A z)) = C ∘ A by rfl,
+              fderiv_comp (q x) hC hA]
             simp [C, ContinuousLinearMap.compL_apply,
               ContinuousLinearMap.comp_apply]
   change
@@ -144,7 +146,7 @@ theorem coordinateExteriorDerivative_pullback_affine
     coordinateExteriorDerivative (pullbackOneForm q A) x u v =
       coordinateExteriorDerivative A (q x) (L u) (L v) := by
   let C : (F →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) :=
-    ContinuousLinearMap.compL ℝ E F ℝ
+    ContinuousLinearMap.flip (ContinuousLinearMap.compL ℝ E F ℝ) L
   have hqEq : q = fun y => L y + b := funext hq
   have hqdiff : DifferentiableAt ℝ q x := by
     rw [hqEq]
@@ -155,7 +157,7 @@ theorem coordinateExteriorDerivative_pullback_affine
   have hpb : pullbackOneForm q A = fun y => C (A (q y)) := by
     funext y
     simp [pullbackOneForm, C, hqderiv y,
-      ContinuousLinearMap.compL_apply]
+      ContinuousLinearMap.flip_apply, ContinuousLinearMap.compL_apply]
   have hC : DifferentiableAt ℝ C (A (q x)) := C.differentiableAt
   have hCA : DifferentiableAt ℝ (fun z : F => C (A z)) (q x) :=
     hC.comp (q x) hA
@@ -165,7 +167,8 @@ theorem coordinateExteriorDerivative_pullback_affine
     calc
       (fderiv ℝ (fun y : E => C (A (q y))) x w) z =
           (((fderiv ℝ (fun y : F => C (A y)) (q x)).comp L) w) z := by
-            rw [fderiv_comp x hCA hqdiff, hqderiv x]
+            rw [show (fun y : E => C (A (q y))) = (fun z : F => C (A z)) ∘ q by rfl,
+              fderiv_comp x hCA hqdiff, hqderiv x]
       _ = fderiv ℝ A (q x) (L w) (L z) := by
             rw [fderiv_comp (q x) hC hA]
             simp [C, ContinuousLinearMap.compL_apply,
@@ -235,7 +238,8 @@ theorem coordinateExteriorDerivative_add_exact_eq
         (fderiv ℝ (exactRealOneForm χ) x v) u := by
     simpa [exactRealOneForm] using hs u v
   rw [hsymm]
-  rfl
+  simp [coordinateExteriorDerivative]
+  ring
 
 /-- A constant one-form has zero exterior derivative. -/
 theorem coordinateExteriorDerivative_const
