@@ -311,7 +311,8 @@ theorem pathTransport_closed_eq_of_comm
     h start * (pathTransport g start vertices).1 * (h start)⁻¹ =
         (pathTransport g start vertices).1 *
           (h start * (h start)⁻¹) := by
-            rw [hcomm (h start) (pathTransport g start vertices).1]
+            rw [hcomm (h start) (pathTransport g start vertices).1,
+              mul_assoc]
     _ = (pathTransport g start vertices).1 := by simp
 
 
