@@ -143,13 +143,11 @@ theorem pairBilinear_basis_sum
     (∑ i : Fin n, ∑ j : Fin n,
       (u i * v j) • R (pairCoordinateBasisN i)
         (pairCoordinateBasisN j)) = R u v := by
-  rw [pairVecN_basis_expansion v]
-  simp only [map_sum, map_smul]
   rw [pairVecN_basis_expansion u]
   simp only [map_sum, map_smul]
+  rw [pairVecN_basis_expansion v]
+  simp only [map_sum, map_smul]
   simp only [Finset.smul_sum, smul_smul]
-  rw [Finset.sum_comm]
-  simp only [mul_comm]
 
 /-- Swapping the two summation indices and using skew-symmetry
 changes the second wedge contribution into the negative of the
