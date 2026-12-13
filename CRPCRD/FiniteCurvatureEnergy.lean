@@ -52,8 +52,14 @@ theorem finiteCurvatureEnergyPairing
     (inner curvature (D.d (finiteConnectionVelocity D η coupling curvature source)) : ℝ) =
       -η * ‖D.codifferential curvature‖ ^ 2 +
         coupling * (inner (D.codifferential curvature) source : ℝ) := by
-  rw [real_inner_comm curvature (D.d (finiteConnectionVelocity D η coupling curvature source))]
-  rw [D.adjoint (finiteConnectionVelocity D η coupling curvature source) curvature]
+  have hadj := D.adjoint
+    (finiteConnectionVelocity D η coupling curvature source) curvature
+  calc
+    (inner curvature (D.d (finiteConnectionVelocity D η coupling curvature source)) : ℝ) =
+        (inner (D.d (finiteConnectionVelocity D η coupling curvature source)) curvature : ℝ) :=
+      real_inner_comm _ _
+    _ = (inner (finiteConnectionVelocity D η coupling curvature source)
+          (D.codifferential curvature) : ℝ) := hadj
   simp only [finiteConnectionVelocity, map_add, map_smul]
   simp only [inner_add_left, inner_smul_left, real_inner_self_eq_norm_sq]
   rw [real_inner_comm source (D.codifferential curvature)]
