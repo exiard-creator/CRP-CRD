@@ -68,11 +68,16 @@ theorem pairBivectorN_basis_expansion {n : ℕ}
       ∑ i : Fin n, ∑ j : Fin n,
         b.1 i j • pairWedgeN
           (pairCoordinateBasisN i) (pairCoordinateBasisN j) := by
+  classical
   apply Subtype.ext
   funext k l
-  classical
-  simp [pairWedgeN, pairCoordinateBasisN, mul_ite,
-    Finset.sum_ite_eq', Finset.sum_ite_eq, b.2] <;> ring
+  change b.1 k l =
+    (2 : ℝ)⁻¹ * ∑ i : Fin n, ∑ j : Fin n,
+      b.1 i j *
+        ((if k = i then 1 else 0) * (if l = j then 1 else 0) -
+         (if k = j then 1 else 0) * (if l = i then 1 else 0))
+  simp [Finset.sum_ite_eq', Finset.sum_ite_eq, b.2]
+  ring
 
 /-- Canonical factor map associated with a bilinear pair readout. -/
 def alternatingPairFactorN
@@ -99,7 +104,8 @@ theorem pairBilinear_basis_sum
     (∑ i : Fin n, ∑ j : Fin n,
       (u i * v j) • R (pairCoordinateBasisN i)
         (pairCoordinateBasisN j)) = R u v := by
-  rw [pairVecN_basis_expansion u, pairVecN_basis_expansion v]
+  conv_rhs =>
+    rw [pairVecN_basis_expansion u, pairVecN_basis_expansion v]
   simp only [map_sum, map_smul, smul_smul]
   simp [pairCoordinateBasisN, Finset.sum_ite_eq',
     Finset.sum_ite_eq, mul_comm, mul_left_comm, mul_assoc]
