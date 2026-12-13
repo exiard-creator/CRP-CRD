@@ -1,3 +1,42 @@
+# 修正作業記録（2026-12-13 追加）
+
+## 今回の対応
+
+直近のローカル Lean 4.19.0 ビルドログで失敗していた8モジュールについて、ソースを更新した。
+
+| モジュール | 今回の対応 |
+|---|---|
+| `FiniteComplexPureKernel` | 実数総和の複素数への coercion と `Complex.ofReal_sum` の向きを整理。ゴール消滅後に残っていた余分な `ring` を除去。 |
+| `FiniteCHSHOperator` | 展開後の非可換積の整理で、交差可換性の仮定も `noncomm_ring` に明示的に渡す形へ変更。 |
+| `SingletCorrelation` | Pauli 作用素の二乗証明で `Complex.I_sq` を明示的に書き換えてから正規化する形へ変更。 |
+| `FiniteAlternatingPairFactorization4` | 交代性・対角ゼロの仮定をまとめて簡約する箇所を `simp_all` に変更。 |
+| `GaugeTransport` | 可換群での閉路ホロノミー共役式を、積の交換と逆元消去を明示する計算証明へ変更。 |
+| `AbstractBranchWeightEquation` | `NeBot` の型を `(atTop : Filter ℕ).NeBot` と正しく指定。 |
+| `FiniteAlternatingPairFactorizationGeneral` | 二重和の添字順を `Finset.sum_comm` で交換してから係数の可換性を簡約する形へ変更。 |
+| `FiniteDensityReadout` | Bloch 球から Hermitian 表現への往復証明で、簡約後に残る真命題を `trivial` で閉じる形へ変更。 |
+
+原論文の該当箇所も再確認した。CHSH の式は原論文 Theorem 16.7 の式 (180)、純関係カーネルは Proposition 4.2 の定式化に対応する。今回の変更は証明スクリプトの修正であり、定理の仮定や結論を弱めていない。
+
+## 検証状態
+
+- 上記8ファイルは GitHub main に反映済み。
+- **今回の変更後の Lean ビルドは未実施・未確認。**
+- したがって、上記8件を「修正完了・ビルド成功」とは扱わない。次回のローカルビルドログで残存エラーを再判定する。
+- GitHub Actions は使用していない。今後も実行・変更しない。
+
+## 今回のソース変更コミット
+
+- `FiniteComplexPureKernel`: `c3d2d2f9789b583e788302ac663669391f2421d3`
+- `FiniteCHSHOperator`: `bbb84fb96a2f5ceaa0b5904d022ecd2860ffa03f`
+- `SingletCorrelation`: `0d78a2d5a875a7d8005a3a86f0f9975402605d7d`
+- `FiniteAlternatingPairFactorization4`: `ea86d627faa55aafd81d9aa2ffdd85fd98cace52`
+- `GaugeTransport`: `a79c0cd9dd2f6a2f41ad326e57f49277c4b842b9`
+- `AbstractBranchWeightEquation`: `d5dcf21dbb5932c181ad8c12506f409019ed504d`
+- `FiniteAlternatingPairFactorizationGeneral`: `4d8c45f219697a9b4526f677a7e03dc4eb9b189b`
+- `FiniteDensityReadout`: `b20f51eb03820b55342dc9e40d4bd0b002796b3f`
+
+---
+
 ⚠ [6665/6767] Replayed CRPCRD.FiniteTransverseShearEvolution
 warning: .\.\.\.\CRPCRD\FiniteTransverseShearEvolution.lean:57:5: unused variable `hzero`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
