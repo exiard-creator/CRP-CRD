@@ -23,8 +23,7 @@ noncomputable section
 
 private theorem complexStarMul_eq_normSq (z : ℂ) :
     star z * z = (Complex.normSq z : ℂ) := by
-  simpa [Complex.conj] using
-    (Complex.normSq_eq_conj_mul_self z).symm
+  exact Complex.normSq_eq_conj_mul_self.symm
 
 private theorem complexMulStar_eq_normSq (z : ℂ) :
     z * star z = (Complex.normSq z : ℂ) := by
@@ -35,8 +34,13 @@ private theorem complexMulStar_sum_eq_normSq_sum {N : ℕ}
     (ψ : Fin N → ℂ) :
     (∑ i, ψ i * star (ψ i)) =
       (∑ i, Complex.normSq (ψ i) : ℂ) := by
-  simp_rw [complexMulStar_eq_normSq]
-  norm_cast
+  calc
+    (∑ i, ψ i * star (ψ i)) =
+        ∑ i, (Complex.normSq (ψ i) : ℂ) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          exact complexMulStar_eq_normSq (ψ i)
+    _ = (∑ i, Complex.normSq (ψ i) : ℂ) := by simp
 
 /-- The complex pure relation kernel with the Hermitian convention. -/
 def finiteComplexPureKernel {N : ℕ}
@@ -53,8 +57,10 @@ theorem finiteComplexPureKernel_commonPhase_invariant
       finiteComplexPureKernel ψ i j := by
   unfold finiteComplexPureKernel
   have hunit : star θ * θ = 1 := by
-    change Complex.conj θ * θ = 1
-    rw [← Complex.normSq_eq_conj_mul_self, hθ]
+    calc
+      star θ * θ = (Complex.normSq θ : ℂ) :=
+        Complex.normSq_eq_conj_mul_self.symm
+      _ = 1 := by exact_mod_cast hθ
   calc
     star (θ * ψ i) * (θ * ψ j) =
         (star θ * θ) *
@@ -70,9 +76,13 @@ theorem finiteComplexPureKernel_commonScalar_scale
     finiteComplexPureKernel (fun k => θ * ψ k) i j =
       Complex.normSq θ * finiteComplexPureKernel ψ i j := by
   unfold finiteComplexPureKernel
-  simp only [star_mul]
-  rw [Complex.normSq_eq_conj_mul_self]
-  ring
+  calc
+    star (θ * ψ i) * (θ * ψ j) =
+        (star θ * θ) * (star (ψ i) * ψ j) := by
+          simp only [star_mul]
+          ring
+    _ = (Complex.normSq θ : ℂ) * (star (ψ i) * ψ j) := by
+          rw [Complex.normSq_eq_conj_mul_self.symm]
 
 
 /-- The finite complex operator associated with the pure kernel. -/
@@ -177,7 +187,7 @@ theorem finiteComplexPureKernelOperator_comp_self {N : ℕ}
       _ = (∑ j, Complex.normSq (ψ j) : ℂ) *
             (∑ k, ψ k * f k) := by
               rw [← Finset.sum_mul]
-              norm_cast
+              simp [Complex.ofReal_sum]
   rw [hpair]
   rw [finiteComplexPureKernelOperator_factorization ψ f]
   simp only [Pi.smul_apply, smul_eq_mul]
@@ -206,7 +216,9 @@ theorem finiteComplexPureKernelOperator_fixes_conjugate_state
       (fun i => star (ψ i)) := by
   rw [finiteComplexPureKernelOperator_factorization]
   have hpair := complexMulStar_sum_eq_normSq_sum ψ
-  rw [hpair, hnorm]
+  have hnormC : (∑ i, (Complex.normSq (ψ i) : ℂ)) = 1 := by
+    exact_mod_cast hnorm
+  rw [hpair, hnormC]
   ext i
   simp
 
@@ -245,12 +257,7 @@ theorem finiteComplexPureKernelOperator_conjugate_state_eigen
       (∑ i, Complex.normSq (ψ i)) •
         (fun i => star (ψ i)) := by
   rw [finiteComplexPureKernelOperator_factorization]
-  have hpair :
-      (∑ i, ψ i * star (ψ i)) =
-        ∑ i, Complex.normSq (ψ i) := by
-    apply Finset.sum_congr rfl
-    intro i hi
-    exact complexMulStar_eq_normSq (ψ i)
+  have hpair := complexMulStar_sum_eq_normSq_sum ψ
   rw [hpair]
   rfl
 
