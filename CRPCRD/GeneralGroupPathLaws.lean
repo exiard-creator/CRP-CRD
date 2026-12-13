@@ -25,7 +25,7 @@ variable {V G : Type*} [Group G]
 group-valued transport, provided opposite edge transports are inverse. -/
 theorem groupPathTransport_reverse
     (A : GroupEdgeTransport V G)
-    (hA : ∀ x y, A y x = (A x y)⁻¹)
+    (hA : ∀ x y, A y x = A x y ^ (-1))
     (start : V) (vertices : List V) :
     groupPathTransport A
       (discretePathEndpoint start vertices)
@@ -37,6 +37,7 @@ theorem groupPathTransport_reverse
         discretePathReverseVertices]
   | cons next rest ih =>
       rw [discretePathReverseVertices, groupPathTransport_append]
+      simp only [discretePathEndpoint]
       rw [discretePathEndpoint_reverse next rest]
       simp only [groupPathTransport]
       rw [ih next, hA start next]
@@ -46,7 +47,7 @@ theorem groupPathTransport_reverse
 group transport and returns to the initial vertex. -/
 theorem groupPathTransport_roundtrip
     (A : GroupEdgeTransport V G)
-    (hA : ∀ x y, A y x = (A x y)⁻¹)
+    (hA : ∀ x y, A y x = A x y ^ (-1))
     (start : V) (vertices : List V) :
     discretePathEndpoint start
         (vertices ++ discretePathReverseVertices start vertices) = start ∧
@@ -91,7 +92,7 @@ theorem groupTransportedRelationalComparison_append
 /-- Reversing a path inverts its transported relational comparison. -/
 theorem groupTransportedRelationalComparison_reverse
     (A : GroupEdgeTransport V G)
-    (hA : ∀ x y, A y x = (A x y)⁻¹)
+    (hA : ∀ x y, A y x = A x y ^ (-1))
     (ψ : V → G) (start : V) (vertices : List V) :
     groupTransportedRelationalComparison A ψ
       (discretePathEndpoint start vertices)
@@ -106,7 +107,7 @@ theorem groupTransportedRelationalComparison_reverse
 any finite path leaves its ordered transport unchanged. -/
 theorem groupPathTransport_cancel_endpoint_spur
     (A : GroupEdgeTransport V G)
-    (hA : ∀ x y, A y x = (A x y)⁻¹)
+    (hA : ∀ x y, A y x = A x y ^ (-1))
     (start : V) (vertices : List V) (next : V) :
     groupPathTransport A start
       (vertices ++ [next, discretePathEndpoint start vertices]) =
@@ -120,7 +121,7 @@ theorem groupPathTransport_cancel_endpoint_spur
 immediate endpoint backtrack is inserted into the path. -/
 theorem groupTransportedRelationalComparison_cancel_endpoint_spur
     (A : GroupEdgeTransport V G)
-    (hA : ∀ x y, A y x = (A x y)⁻¹)
+    (hA : ∀ x y, A y x = A x y ^ (-1))
     (ψ : V → G) (start : V) (vertices : List V) (next : V) :
     groupTransportedRelationalComparison A ψ start
       (vertices ++ [next, discretePathEndpoint start vertices]) =
@@ -134,7 +135,7 @@ theorem groupTransportedRelationalComparison_cancel_endpoint_spur
 pre and suffix leaves the full ordered path transport unchanged. -/
 theorem groupPathTransport_cancel_internal_spur
     (A : GroupEdgeTransport V G)
-    (hA : ∀ x y, A y x = (A x y)⁻¹)
+    (hA : ∀ x y, A y x = A x y ^ (-1))
     (start : V) (pre suffix : List V) (next : V) :
     groupPathTransport A start
       (pre ++
@@ -142,7 +143,9 @@ theorem groupPathTransport_cancel_internal_spur
       groupPathTransport A start (pre ++ suffix) := by
   let pivot := discretePathEndpoint start pre
   have hspur : groupPathTransport A pivot [next, pivot] = 1 := by
-    simp [groupPathTransport, hA]
+    simp only [groupPathTransport]
+    rw [hA pivot next]
+    group
   calc
     groupPathTransport A start
         (pre ++ ([next, pivot] ++ suffix)) =
@@ -174,7 +177,7 @@ theorem groupPathEndpoint_cancel_internal_spur
 immediate backtrack inserted at any internal path vertex. -/
 theorem groupTransportedRelationalComparison_cancel_internal_spur
     (A : GroupEdgeTransport V G)
-    (hA : ∀ x y, A y x = (A x y)⁻¹)
+    (hA : ∀ x y, A y x = A x y ^ (-1))
     (ψ : V → G) (start : V) (pre suffix : List V) (next : V) :
     groupTransportedRelationalComparison A ψ start
       (pre ++
@@ -190,7 +193,7 @@ theorem groupTransportedRelationalComparison_cancel_internal_spur
 immediate backtrack is inserted into a based loop. -/
 theorem groupClosedPathTransport_cancel_internal_spur
     (A : GroupEdgeTransport V G)
-    (hA : ∀ x y, A y x = (A x y)⁻¹)
+    (hA : ∀ x y, A y x = A x y ^ (-1))
     (start : V) (pre suffix : List V) (next : V)
     (hclosed : discretePathEndpoint start (pre ++ suffix) = start) :
     discretePathEndpoint start
