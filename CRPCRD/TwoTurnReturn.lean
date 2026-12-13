@@ -22,6 +22,8 @@ principal/associated bundle.
 
 namespace CRPCRD.Omnidirectional
 
+noncomputable section
+
 /-- A two-component complex spinor, represented by its components. -/
 abbrev Spinor2 := ℂ × ℂ
 
@@ -36,7 +38,7 @@ theorem pauliDirectionAction_complex_smul
       z • pauliDirectionAction n ψ := by
   ext <;>
     simp [pauliDirectionAction, mul_add, mul_assoc,
-      mul_comm, mul_left_comm]
+      mul_comm, mul_left_comm] <;> ring
 
 /-- A real-linear complex structure on the finite spinor space. -/
 structure SpinorComplexStructure where
@@ -52,18 +54,18 @@ def pauliAxisComplexStructure
     toFun := pauliAxisExchange n
     map_add' := by
       intro ψ φ
-      simp [pauliAxisExchange, pauliDirectionAction, smul_add]
+      simp [pauliAxisExchange, pauliDirectionAction, smul_add] <;> ext <;> ring
     map_smul' := by
       intro r ψ
       ext <;>
         simp [pauliAxisExchange, pauliDirectionAction,
-          Complex.ofReal_mul, mul_assoc, mul_comm, mul_left_comm]
+          Complex.ofReal_mul, mul_assoc, mul_comm, mul_left_comm] <;> ring
   }
   square_neg := by
     intro ψ
     change pauliAxisExchange n (pauliAxisExchange n ψ) = -ψ
     simp [pauliAxisExchange, pauliDirectionAction_complex_smul,
-      pauliDirectionAction_square, hn, smul_smul, Complex.I_sq]
+      pauliDirectionAction_square, hn, smul_smul, Complex.I_sq] <;> ring
 
 /--
 The half-angle action associated with a declared complex structure.
@@ -158,8 +160,6 @@ theorem ordinaryAngleAction_pi_eq_halfAngleLift_two_pi
     ordinaryAngleAction J Real.pi ψ =
       halfAngleLift J (2 * Real.pi) ψ := by
   rw [ordinaryAngleAction_eq_halfAngleLift]
-  congr 1
-  ring
 
 /-- The same complex structure therefore has distinct return
 parameters depending on whether its argument is a phase angle or
@@ -223,7 +223,7 @@ theorem spinorReferenceIntensityAt_two_pi
     spinorReferenceIntensityAt J (2 * Real.pi) r ψ =
       spinorReferenceIntensityOneTurn r ψ := by
   simp [spinorReferenceIntensityAt, spinorReferenceIntensityOneTurn,
-    halfAngleLift_two_pi]
+    halfAngleLift_two_pi, sub_eq_add_neg]
 
 /-- At 4π, the reference readout returns to its initial value. -/
 theorem spinorReferenceIntensityAt_four_pi
@@ -306,9 +306,8 @@ theorem spinorReferenceIntensityAt_two_pi_ne_four_pi_iff_pairing_ne_zero
   constructor
   · intro h hzero
     apply h
-    rw [hzero]
     rw [spinorReferenceIntensityOneTurn_eq,
-      spinorReferenceIntensity_eq]
+      spinorReferenceIntensity_eq, hzero]
     ring
   · exact spinorReferenceIntensityOneTurn_ne_of_pairing_ne_zero r ψ
 
@@ -325,5 +324,7 @@ theorem spinorReferenceIntensityAt_two_turn_return
       spinorReferenceIntensity r ψ :=
   spinorReferenceIntensityAt_four_pi J r ψ
 
+
+end
 
 end CRPCRD.Omnidirectional
