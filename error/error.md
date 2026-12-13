@@ -1,7 +1,7 @@
-⚠ [6661/6767] Replayed CRPCRD.FiniteNodalCreation
+⚠ [6654/6767] Replayed CRPCRD.FiniteNodalCreation
 warning: .\.\.\.\CRPCRD\FiniteNodalCreation.lean:192:37: unused variable `z`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6662/6767] Replayed CRPCRD.FiniteStereoDisparity
+⚠ [6655/6767] Replayed CRPCRD.FiniteStereoDisparity
 warning: .\.\.\.\CRPCRD\FiniteStereoDisparity.lean:45:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: .\.\.\.\CRPCRD\FiniteStereoDisparity.lean:67:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
@@ -10,34 +10,39 @@ warning: .\.\.\.\CRPCRD\FiniteStereoDisparity.lean:127:6: this tactic is never e
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteStereoDisparity.lean:127:6: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6663/6767] Replayed CRPCRD.FiniteTwoPathInterference
+⚠ [6656/6767] Replayed CRPCRD.FiniteTwoPathInterference
 warning: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:238:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6666/6767] Replayed CRPCRD.SingletUniqueness
+⚠ [6657/6767] Replayed CRPCRD.FiniteShearCreationExample
+warning: .\.\.\.\CRPCRD\FiniteShearCreationExample.lean:48:49: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\FiniteShearCreationExample.lean:49:47: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6660/6767] Replayed CRPCRD.SingletUniqueness
 warning: .\.\.\.\CRPCRD\SingletUniqueness.lean:83:67: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\SingletUniqueness.lean:83:67: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6667/6767] Replayed CRPCRD.FinitePureKernel
+⚠ [6661/6767] Replayed CRPCRD.FinitePureKernel
 warning: .\.\.\.\CRPCRD\FinitePureKernel.lean:362:3: `Complex.abs` has been deprecated: use the norm instead
-⚠ [6668/6767] Replayed CRPCRD.FiniteDecoherence
+⚠ [6662/6767] Replayed CRPCRD.FiniteDecoherence
 warning: .\.\.\.\CRPCRD\FiniteDecoherence.lean:73:13: unused variable `hε`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6669/6767] Replayed CRPCRD.FiniteBroadcastRecords
+⚠ [6663/6767] Replayed CRPCRD.FiniteBroadcastRecords
 warning: .\.\.\.\CRPCRD\FiniteBroadcastRecords.lean:94:15: unused variable `r`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6670/6767] Replayed CRPCRD.FiniteFisherInformation
+⚠ [6664/6767] Replayed CRPCRD.FiniteFisherInformation
 warning: .\.\.\.\CRPCRD\FiniteFisherInformation.lean:90:12: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: .\.\.\.\CRPCRD\FiniteFisherInformation.lean:137:58: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteFisherInformation.lean:137:58: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6672/6767] Replayed CRPCRD.FiniteRepeatableRecords
+⚠ [6666/6767] Replayed CRPCRD.FiniteRepeatableRecords
 warning: .\.\.\.\CRPCRD\FiniteRepeatableRecords.lean:60:15: `Complex.abs` has been deprecated: use the norm instead
 warning: .\.\.\.\CRPCRD\FiniteRepeatableRecords.lean:70:16: `Complex.abs` has been deprecated: use the norm instead
 warning: .\.\.\.\CRPCRD\FiniteRepeatableRecords.lean:81:15: `Complex.abs` has been deprecated: use the norm instead
-⚠ [6676/6767] Replayed CRPCRD.FiniteComplexPositiveKernel
+⚠ [6670/6767] Replayed CRPCRD.FiniteComplexPositiveKernel
 warning: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:215:6: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:215:6: 'ring_nf' tactic does nothing
@@ -46,18 +51,21 @@ warning: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:235:6: this tactic is n
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:235:6: 'ring_nf' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6681/6767] Replayed CRPCRD.FinitePullbackConnection
+⚠ [6674/6767] Replayed CRPCRD.FiniteBranchWeight
+warning: .\.\.\.\CRPCRD\FiniteBranchWeight.lean:134:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6676/6767] Replayed CRPCRD.FinitePullbackConnection
 warning: .\.\.\.\CRPCRD\FinitePullbackConnection.lean:253:5: unused variable `hclosed`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6684/6767] Replayed CRPCRD.FiniteBlockMemory
+⚠ [6680/6767] Replayed CRPCRD.FiniteBlockMemory
 warning: .\.\.\.\CRPCRD\FiniteBlockMemory.lean:56:18: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6685/6767] Replayed CRPCRD.FiniteReturnEnergyLedger
+⚠ [6681/6767] Replayed CRPCRD.FiniteReturnEnergyLedger
 warning: .\.\.\.\CRPCRD\FiniteReturnEnergyLedger.lean:79:8: unused variable `y₀`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\FiniteReturnEnergyLedger.lean:80:8: unused variable `y₁`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6687/6767] Replayed CRPCRD.FiniteNonlinearMemory
+⚠ [6683/6767] Replayed CRPCRD.FiniteNonlinearMemory
 warning: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:194:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:208:5: unused variable `hδ`
@@ -66,9 +74,9 @@ warning: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:208:18: unused variable `hD�
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:364:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ℹ [6690/6767] Replayed CRPCRD.FiniteSpectralSectors
+ℹ [6686/6767] Replayed CRPCRD.FiniteSpectralSectors
 info: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:199:6: Try this: ring_nf
-⚠ [6698/6767] Replayed CRPCRD.FiniteFourDimensionalBivectorNoReturn
+⚠ [6694/6767] Replayed CRPCRD.FiniteFourDimensionalBivectorNoReturn
 warning: .\.\.\.\CRPCRD\FiniteFourDimensionalBivectorNoReturn.lean:195:28: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteFourDimensionalBivectorNoReturn.lean:195:28: 'ring' tactic does nothing
@@ -117,7 +125,7 @@ warning: .\.\.\.\CRPCRD\FiniteFourDimensionalBivectorNoReturn.lean:272:28: this 
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteFourDimensionalBivectorNoReturn.lean:272:28: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6699/6767] Replayed CRPCRD.FiniteFactorialPhaseContrast
+⚠ [6695/6767] Replayed CRPCRD.FiniteFactorialPhaseContrast
 warning: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:29:5: unused variable `k₀`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:207:2: Try this: ring_nf
@@ -128,15 +136,15 @@ info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:249:2: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:277:2: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:286:2: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:295:2: Try this: ring_nf
-⚠ [6700/6767] Replayed CRPCRD.FiniteGeneralDimensionalBivectorNoReturn
+⚠ [6696/6767] Replayed CRPCRD.FiniteGeneralDimensionalBivectorNoReturn
 warning: .\.\.\.\CRPCRD\FiniteGeneralDimensionalBivectorNoReturn.lean:92:19: unused variable `hki`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\FiniteGeneralDimensionalBivectorNoReturn.lean:92:33: unused variable `hkj`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6703/6767] Replayed CRPCRD.FiniteObservationFiberClosure
+⚠ [6698/6767] Replayed CRPCRD.FiniteObservationFiberClosure
 warning: .\.\.\.\CRPCRD\FiniteObservationFiberClosure.lean:96:50: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6705/6767] Replayed CRPCRD.GeneralSymmetricImplicitConnection
+⚠ [6701/6767] Replayed CRPCRD.GeneralSymmetricImplicitConnection
 warning: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:424:15: unused variable `hn`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:429:15: unused variable `hn`
@@ -159,7 +167,7 @@ warning: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:968:17: unused v
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:1097:16: unused variable `hκ`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6708/6767] Replayed CRPCRD.FiniteNodalDegreeBalance
+⚠ [6704/6767] Replayed CRPCRD.FiniteNodalDegreeBalance
 warning: .\.\.\.\CRPCRD\FiniteNodalDegreeBalance.lean:35:6: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteNodalDegreeBalance.lean:35:6: 'ring' tactic does nothing
@@ -170,56 +178,24 @@ warning: .\.\.\.\CRPCRD\FiniteNodalDegreeBalance.lean:44:6: 'ring' tactic does n
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\FiniteNodalDegreeBalance.lean:78:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6714/6767] Replayed CRPCRD.FinitePairwiseCocycleCounterexample
+⚠ [6710/6767] Replayed CRPCRD.FinitePairwiseCocycleCounterexample
 warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:64:2: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: 'decide' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6719/6767] Replayed CRPCRD.FiniteTransverseShearEvolution
+⚠ [6721/6767] Replayed CRPCRD.FiniteTransverseShearEvolution
 warning: .\.\.\.\CRPCRD\FiniteTransverseShearEvolution.lean:57:5: unused variable `hzero`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6720/6767] Replayed CRPCRD.FiniteTransverseShearCreation
+⚠ [6722/6767] Replayed CRPCRD.FiniteTransverseShearCreation
 warning: .\.\.\.\CRPCRD\FiniteTransverseShearCreation.lean:47:50: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: .\.\.\.\CRPCRD\FiniteTransverseShearCreation.lean:48:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6723/6767] Replayed CRPCRD.FiniteShearCreationExample
-warning: .\.\.\.\CRPCRD\FiniteShearCreationExample.lean:48:49: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: .\.\.\.\CRPCRD\FiniteShearCreationExample.lean:49:47: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6724/6767] Replayed CRPCRD.FiniteBranchWeight
-warning: .\.\.\.\CRPCRD\FiniteBranchWeight.lean:134:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-✖ [6725/6767] Building CRPCRD.AbstractRadialBranchWeight
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\AbstractRadialBranchWeight.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\AbstractRadialBranchWeight.olean -i .\.\.lake\build\lib\lean\CRPCRD\AbstractRadialBranchWeight.ilean -c .\.\.lake\build\ir\CRPCRD\AbstractRadialBranchWeight.c --json
-error: .\.\.\.\CRPCRD\AbstractRadialBranchWeight.lean:59:2: no goals to be solved
-error: Lean exited with code 1
-✖ [6727/6767] Building CRPCRD.FiniteHermitianCurrent
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteHermitianCurrent.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteHermitianCurrent.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteHermitianCurrent.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteHermitianCurrent.c --json
-error: .\.\.\.\CRPCRD\FiniteHermitianCurrent.lean:120:4: type mismatch, term
-  congrArg Complex.im hterm
-after simplification has type
-  (ψ j).re * ((H j i).re * (ψ i).im + (H j i).im * (ψ i).re) +
-      -((ψ j).im * ((H j i).re * (ψ i).re - (H j i).im * (ψ i).im)) =
-    (ψ i).im * ((H i j).re * (ψ j).re - (H i j).im * (ψ j).im) +
-      (ψ i).re * (-((H i j).re * (ψ j).im) + -((H i j).im * (ψ j).re)) : Prop
-but is expected to have type
-  (ψ j).re * ((H j i).re * (ψ i).im + (H j i).im * (ψ i).re) +
-      -((ψ j).im * ((H j i).re * (ψ i).re - (H j i).im * (ψ i).im)) =
-    (ψ i).im * ((H i j).re * (ψ j).re - (H i j).im * (ψ j).im) +
-      -((ψ i).re * ((H i j).re * (ψ j).im + (H i j).im * (ψ j).re)) : Prop
-error: Lean exited with code 1
-⚠ [6729/6767] Replayed CRPCRD.Finite3DRotationCovariance
-warning: .\.\.\.\CRPCRD\Finite3DRotationCovariance.lean:44:44: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\Finite3DRotationCovariance.lean:44:44: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-✖ [6732/6767] Building CRPCRD.FiniteCHSHOperator
+✖ [6726/6767] Building CRPCRD.FiniteCHSHOperator
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteCHSHOperator.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteCHSHOperator.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteCHSHOperator.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteCHSHOperator.c --json
-error: .\.\.\.\CRPCRD\FiniteCHSHOperator.lean:48:46: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteCHSHOperator.lean:50:2: `noncomm_ring` simp lemmas don't apply; try `abel` instead
 R : Type u_1
 inst✝ : Ring R
 A₀ A₁ B₀ B₁ : R
@@ -231,31 +207,15 @@ hA₀B₀ : A₀ * B₀ = B₀ * A₀
 hA₀B₁ : A₀ * B₁ = B₁ * A₀
 hA₁B₀ : A₁ * B₀ = B₀ * A₁
 hA₁B₁ : A₁ * B₁ = B₁ * A₁
-⊢ B₀ * (A₀ * (B₀ * A₀)) +
-      (B₁ * (A₀ * (B₀ * A₀)) +
-        (B₀ * (A₁ * (B₀ * A₀)) +
-          (-1 • (B₁ * (A₁ * (B₀ * A₀))) +
-            (B₀ * (A₀ * (B₁ * A₀)) +
-              (B₁ * (A₀ * (B₁ * A₀)) +
-                (B₀ * (A₁ * (B₁ * A₀)) +
-                  (-1 • (B₁ * (A₁ * (B₁ * A₀))) +
-                    (B₀ * (A₀ * (B₀ * A₁)) +
-                      (B₁ * (A₀ * (B₀ * A₁)) +
-                        (B₀ * (A₁ * (B₀ * A₁)) +
-                          (-1 • (B₁ * (A₁ * (B₀ * A₁))) +
-                            (-1 • (B₀ * (A₀ * (B₁ * A₁))) +
-                              (-1 • (B₁ * (A₀ * (B₁ * A₁))) +
-                                (-1 • (B₀ * (A₁ * (B₁ * A₁))) + B₁ * (A₁ * (B₁ * A₁)))))))))))))))) =
-    4 • 1 +
-      (-1 • (A₀ * (A₁ * (B₀ * B₁))) + (A₁ * (A₀ * (B₀ * B₁)) + (A₀ * (A₁ * (B₁ * B₀)) + -1 • (A₁ * (A₀ * (B₁ * B₀))))))
+⊢ (A₀ * (B₀ + B₁) + A₁ * (B₀ - B₁)) * (A₀ * (B₀ + B₁) + A₁ * (B₀ - B₁)) =
+    4 * 1 - (A₀ * A₁ - A₁ * A₀) * (B₀ * B₁ - B₁ * B₀)
 error: Lean exited with code 1
-⚠ [6733/6767] Replayed CRPCRD.GeneralGroupTransportPullback
-warning: .\.\.\.\CRPCRD\GeneralGroupTransportPullback.lean:41:0: automatically included section variable(s) unused in theorem 'CRPCRD.Omnidirectional.groupPullbackEdgeTransport_comp':
-  [Group G]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Group G] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6737/6767] Replayed CRPCRD.AbstractIndependence
+⚠ [6728/6767] Replayed CRPCRD.Finite3DRotationCovariance
+warning: .\.\.\.\CRPCRD\Finite3DRotationCovariance.lean:44:44: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\Finite3DRotationCovariance.lean:44:44: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [6733/6767] Replayed CRPCRD.AbstractIndependence
 warning: .\.\.\.\CRPCRD\AbstractIndependence.lean:81:45: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\AbstractIndependence.lean:103:45: this tactic is never executed
@@ -268,32 +228,15 @@ warning: .\.\.\.\CRPCRD\AbstractIndependence.lean:103:45: 'ring' tactic does not
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\AbstractIndependence.lean:125:45: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-✖ [6738/6767] Building CRPCRD.SingletCorrelation
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\SingletCorrelation.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\SingletCorrelation.olean -i .\.\.lake\build\lib\lean\CRPCRD\SingletCorrelation.ilean -c .\.\.lake\build\ir\CRPCRD\SingletCorrelation.c --json
-error: .\.\.\.\CRPCRD\SingletCorrelation.lean:40:39: unsolved goals
-case mk.fst
-a : Vec3
-u v : ℂ
-⊢ ↑(a 2) ^ 2 * u + (u * ↑(a 0) ^ 2 - u * Complex.I ^ 2 * ↑(a 1) ^ 2) = ↑(a 2) ^ 2 * u + u * ↑(a 0) ^ 2 + u * ↑(a 1) ^ 2
-
-case mk.snd
-a : Vec3
-u v : ℂ
-⊢ ↑(a 0) ^ 2 * v - Complex.I ^ 2 * ↑(a 1) ^ 2 * v + ↑(a 2) ^ 2 * v = ↑(a 0) ^ 2 * v + ↑(a 1) ^ 2 * v + ↑(a 2) ^ 2 * v
-warning: .\.\.\.\CRPCRD\SingletCorrelation.lean:157:11: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: .\.\.\.\CRPCRD\SingletCorrelation.lean:157:2: 'norm_num' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-error: Lean exited with code 1
-⚠ [6741/6767] Replayed CRPCRD.FiniteReferenceRoutedKernel
+⚠ [6735/6767] Replayed CRPCRD.FiniteReferenceRoutedKernel
 warning: .\.\.\.\CRPCRD\FiniteReferenceRoutedKernel.lean:221:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6742/6767] Replayed CRPCRD.FiniteComplexDirichlet
+⚠ [6736/6767] Replayed CRPCRD.FiniteComplexDirichlet
 warning: .\.\.\.\CRPCRD\FiniteComplexDirichlet.lean:98:18: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteComplexDirichlet.lean:98:18: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6745/6767] Replayed CRPCRD.FiniteRotationCommutant
+⚠ [6739/6767] Replayed CRPCRD.FiniteRotationCommutant
 warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:165:38: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:168:38: this tactic is never executed
@@ -314,7 +257,7 @@ warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:195:41: this tactic is neve
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:195:41: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6746/6767] Replayed CRPCRD.FiniteThreeDimensionalBivectorClassification
+⚠ [6740/6767] Replayed CRPCRD.FiniteThreeDimensionalBivectorClassification
 warning: .\.\.\.\CRPCRD\FiniteThreeDimensionalBivectorClassification.lean:33:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: .\.\.\.\CRPCRD\FiniteThreeDimensionalBivectorClassification.lean:43:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
@@ -323,40 +266,147 @@ warning: .\.\.\.\CRPCRD\FiniteThreeDimensionalBivectorClassification.lean:121:31
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteThreeDimensionalBivectorClassification.lean:121:31: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-✖ [6750/6767] Building CRPCRD.FiniteComplexPureKernel
+⚠ [6741/6767] Replayed CRPCRD.GeneralGroupTransportPullback
+warning: .\.\.\.\CRPCRD\GeneralGroupTransportPullback.lean:41:0: automatically included section variable(s) unused in theorem 'CRPCRD.Omnidirectional.groupPullbackEdgeTransport_comp':
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+✖ [6747/6767] Building CRPCRD.SingletCorrelation
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\SingletCorrelation.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\SingletCorrelation.olean -i .\.\.lake\build\lib\lean\CRPCRD\SingletCorrelation.ilean -c .\.\.lake\build\ir\CRPCRD\SingletCorrelation.c --json
+error: .\.\.\.\CRPCRD\SingletCorrelation.lean:43:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  Complex.I ^ 2
+case mk.fst
+a : Vec3
+u v : ℂ
+⊢ ↑(a 2) * (↑(a 2) * u + (↑(a 0) - Complex.I * ↑(a 1)) * v) +
+      (↑(a 0) - Complex.I * ↑(a 1)) * ((↑(a 0) + Complex.I * ↑(a 1)) * u - ↑(a 2) * v) =
+    (↑(a 0) * ↑(a 0) + ↑(a 1) * ↑(a 1) + ↑(a 2) * ↑(a 2)) * u
+error: .\.\.\.\CRPCRD\SingletCorrelation.lean:43:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  Complex.I ^ 2
+case mk.snd
+a : Vec3
+u v : ℂ
+⊢ (↑(a 0) + Complex.I * ↑(a 1)) * (↑(a 2) * u + (↑(a 0) - Complex.I * ↑(a 1)) * v) -
+      ↑(a 2) * ((↑(a 0) + Complex.I * ↑(a 1)) * u - ↑(a 2) * v) =
+    (↑(a 0) * ↑(a 0) + ↑(a 1) * ↑(a 1) + ↑(a 2) * ↑(a 2)) * v
+warning: .\.\.\.\CRPCRD\SingletCorrelation.lean:158:11: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\SingletCorrelation.lean:158:2: 'norm_num' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+error: Lean exited with code 1
+✖ [6751/6767] Building CRPCRD.FiniteComplexPureKernel
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteComplexPureKernel.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteComplexPureKernel.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteComplexPureKernel.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteComplexPureKernel.c --json
-error: .\.\.\.\CRPCRD\FiniteComplexPureKernel.lean:63:11: function expected at
-  Complex.normSq_eq_conj_mul_self
-term has type
-  ↑(Complex.normSq ?m.4719) = (starRingEnd ℂ) ?m.4719 * ?m.4719
-error: .\.\.\.\CRPCRD\FiniteComplexPureKernel.lean:87:13: function expected at
-  Complex.normSq_eq_conj_mul_self
-term has type
-  ↑(Complex.normSq ?m.6826) = (starRingEnd ℂ) ?m.6826 * ?m.6826
+error: .\.\.\.\CRPCRD\FiniteComplexPureKernel.lean:86:10: type mismatch, term
+  Eq.symm Complex.normSq_eq_conj_mul_self
+after simplification has type
+  (starRingEnd ℂ) ?m.6660 * ?m.6660 = ↑(Complex.normSq ?m.6660) : Prop
+but is expected to have type
+  (starRingEnd ℂ) θ * θ = ↑(Complex.normSq θ) ∨ ψ i = 0 ∨ ψ j = 0 : Prop
 error: .\.\.\.\CRPCRD\FiniteComplexPureKernel.lean:192:14: no goals to be solved
 error: .\.\.\.\CRPCRD\FiniteComplexPureKernel.lean:175:30: unsolved goals
 case calc.step
 N : ℕ
 ψ f : Fin N → ℂ
 ⊢ (∑ j, ↑(Complex.normSq (ψ j))) * ∑ k, ψ k * f k = ↑(∑ j, Complex.normSq (ψ j)) * ∑ j, ψ j * f j
-error: .\.\.\.\CRPCRD\FiniteComplexPureKernel.lean:196:2: simp made no progress
-error: .\.\.\.\CRPCRD\FiniteComplexPureKernel.lean:266:8: invalid field notation, type is not of the form (C ...) where C is a constant
-  Complex.ofReal_sum ?m.16532
+error: .\.\.\.\CRPCRD\FiniteComplexPureKernel.lean:267:2: type mismatch
+  Eq.symm (Complex.ofReal_sum Finset.univ fun i => Complex.normSq (ψ i))
 has type
-  ∀ (f : ?m.16003 → ℝ), ↑(∑ i ∈ ?m.16532, f i) = ∑ i ∈ ?m.16532, ↑(f i)
-error: .\.\.\.\CRPCRD\FiniteComplexPureKernel.lean:266:28: application type mismatch
-  Complex.ofReal_sum fun i => Complex.normSq (ψ i)
-argument
-  fun i => Complex.normSq (ψ i)
-has type
-  Fin N → ℝ : Type
+  ∑ i, ↑(Complex.normSq (ψ i)) = ↑(∑ i, Complex.normSq (ψ i)) : Prop
 but is expected to have type
-  Finset ?m.16003 : Type ?u.16002
+  ℂ = ℝ : Prop
 error: Lean exited with code 1
-✖ [6753/6767] Building CRPCRD.FiniteAlternatingPairFactorization4
+✖ [6754/6767] Building CRPCRD.FiniteAlternatingPairFactorization4
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteAlternatingPairFactorization4.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteAlternatingPairFactorization4.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteAlternatingPairFactorization4.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteAlternatingPairFactorization4.c --json
-error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorization4.lean:98:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  (R basis4_0) basis4_0
+error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorization4.lean:98:6: tactic 'rewrite' failed, motive is not type correct:
+  fun _a =>
+    {
+          toFun := fun b =>
+            b 0 • (R ![1, 0, 0, 0]) ![0, 1, 0, 0] + b 1 • (R ![1, 0, 0, 0]) ![0, 0, 1, 0] +
+                    b 2 • (R ![1, 0, 0, 0]) ![0, 0, 0, 1] +
+                  b 3 • (R ![0, 1, 0, 0]) ![0, 0, 1, 0] +
+                b 4 • (R ![0, 1, 0, 0]) ![0, 0, 0, 1] +
+              b 5 • (R ![0, 0, 1, 0]) ![0, 0, 0, 1],
+          map_add' := ⋯, map_smul' := ⋯ }
+        ![(u 0 • ![1, 0, 0, 0] + u 1 • ![0, 1, 0, 0] + u 2 • ![0, 0, 1, 0] + u 3 • ![0, 0, 0, 1]) 0 *
+              (v 0 • ![1, 0, 0, 0] + v 1 • ![0, 1, 0, 0] + v 2 • ![0, 0, 1, 0] + v 3 • ![0, 0, 0, 1]) 1 -
+            (u 0 • ![1, 0, 0, 0] + u 1 • ![0, 1, 0, 0] + u 2 • ![0, 0, 1, 0] + u 3 • ![0, 0, 0, 1]) 1 *
+              (v 0 • ![1, 0, 0, 0] + v 1 • ![0, 1, 0, 0] + v 2 • ![0, 0, 1, 0] + v 3 • ![0, 0, 0, 1]) 0,
+          (u 0 • ![1, 0, 0, 0] + u 1 • ![0, 1, 0, 0] + u 2 • ![0, 0, 1, 0] + u 3 • ![0, 0, 0, 1]) 0 *
+              (v 0 • ![1, 0, 0, 0] + v 1 • ![0, 1, 0, 0] + v 2 • ![0, 0, 1, 0] + v 3 • ![0, 0, 0, 1]) 2 -
+            (u 0 • ![1, 0, 0, 0] + u 1 • ![0, 1, 0, 0] + u 2 • ![0, 0, 1, 0] + u 3 • ![0, 0, 0, 1]) 2 *
+              (v 0 • ![1, 0, 0, 0] + v 1 • ![0, 1, 0, 0] + v 2 • ![0, 0, 1, 0] + v 3 • ![0, 0, 0, 1]) 0,
+          (u 0 • ![1, 0, 0, 0] + u 1 • ![0, 1, 0, 0] + u 2 • ![0, 0, 1, 0] + u 3 • ![0, 0, 0, 1]) 0 *
+              (v 0 • ![1, 0, 0, 0] + v 1 • ![0, 1, 0, 0] + v 2 • ![0, 0, 1, 0] + v 3 • ![0, 0, 0, 1]) 3 -
+            (u 0 • ![1, 0, 0, 0] + u 1 • ![0, 1, 0, 0] + u 2 • ![0, 0, 1, 0] + u 3 • ![0, 0, 0, 1]) 3 *
+              (v 0 • ![1, 0, 0, 0] + v 1 • ![0, 1, 0, 0] + v 2 • ![0, 0, 1, 0] + v 3 • ![0, 0, 0, 1]) 0,
+          (u 0 • ![1, 0, 0, 0] + u 1 • ![0, 1, 0, 0] + u 2 • ![0, 0, 1, 0] + u 3 • ![0, 0, 0, 1]) 1 *
+              (v 0 • ![1, 0, 0, 0] + v 1 • ![0, 1, 0, 0] + v 2 • ![0, 0, 1, 0] + v 3 • ![0, 0, 0, 1]) 2 -
+            (u 0 • ![1, 0, 0, 0] + u 1 • ![0, 1, 0, 0] + u 2 • ![0, 0, 1, 0] + u 3 • ![0, 0, 0, 1]) 2 *
+              (v 0 • ![1, 0, 0, 0] + v 1 • ![0, 1, 0, 0] + v 2 • ![0, 0, 1, 0] + v 3 • ![0, 0, 0, 1]) 1,
+          (u 0 • ![1, 0, 0, 0] + u 1 • ![0, 1, 0, 0] + u 2 • ![0, 0, 1, 0] + u 3 • ![0, 0, 0, 1]) 1 *
+              (v 0 • ![1, 0, 0, 0] + v 1 • ![0, 1, 0, 0] + v 2 • ![0, 0, 1, 0] + v 3 • ![0, 0, 0, 1]) 3 -
+            (u 0 • ![1, 0, 0, 0] + u 1 • ![0, 1, 0, 0] + u 2 • ![0, 0, 1, 0] + u 3 • ![0, 0, 0, 1]) 3 *
+              (v 0 • ![1, 0, 0, 0] + v 1 • ![0, 1, 0, 0] + v 2 • ![0, 0, 1, 0] + v 3 • ![0, 0, 0, 1]) 1,
+          (u 0 • ![1, 0, 0, 0] + u 1 • ![0, 1, 0, 0] + u 2 • ![0, 0, 1, 0] + u 3 • ![0, 0, 0, 1]) 2 *
+              (v 0 • ![1, 0, 0, 0] + v 1 • ![0, 1, 0, 0] + v 2 • ![0, 0, 1, 0] + v 3 • ![0, 0, 0, 1]) 3 -
+            (u 0 • ![1, 0, 0, 0] + u 1 • ![0, 1, 0, 0] + u 2 • ![0, 0, 1, 0] + u 3 • ![0, 0, 0, 1]) 3 *
+              (v 0 • ![1, 0, 0, 0] + v 1 • ![0, 1, 0, 0] + v 2 • ![0, 0, 1, 0] + v 3 • ![0, 0, 0, 1]) 2] =
+      v 0 •
+              (u 0 • R ![1, 0, 0, 0] + u 1 • R ![0, 1, 0, 0] + u 2 • R ![0, 0, 1, 0] + u 3 • R ![0, 0, 0, 1])
+                ![1, 0, 0, 0] +
+            v 1 •
+              (u 0 • R ![1, 0, 0, 0] + u 1 • R ![0, 1, 0, 0] + u 2 • R ![0, 0, 1, 0] + u 3 • R ![0, 0, 0, 1])
+                ![0, 1, 0, 0] +
+          v 2 •
+            (u 0 • R ![1, 0, 0, 0] + u 1 • R ![0, 1, 0, 0] + u 2 • R ![0, 0, 1, 0] + u 3 • R ![0, 0, 0, 1])
+              ![0, 0, 1, 0] +
+        v 3 •
+          (u 0 • R ![1, 0, 0, 0] + u 1 • R ![0, 1, 0, 0] + u 2 • R ![0, 0, 1, 0] + u 3 • R ![0, 0, 0, 1]) ![0, 0, 0, 1]
+Error: application type mismatch
+  @Eq.ndrec (Bivector4 → W)
+    (fun b =>
+      b 0 • _a + b 1 • (R basis4_0) basis4_2 + b 2 • (R basis4_0) basis4_3 + b 3 • (R basis4_1) basis4_2 +
+          b 4 • (R basis4_1) basis4_3 +
+        b 5 • (R basis4_2) basis4_3)
+    (fun toFun => ∀ (x y : Bivector4), toFun (x + y) = toFun x + toFun y) (alternatingPairFactor4._proof_3 R)
+argument
+  alternatingPairFactor4._proof_3 R
+has type
+  ∀ (b c : Bivector4),
+    (b + c) 0 • (R basis4_0) basis4_1 + (b + c) 1 • (R basis4_0) basis4_2 + (b + c) 2 • (R basis4_0) basis4_3 +
+            (b + c) 3 • (R basis4_1) basis4_2 +
+          (b + c) 4 • (R basis4_1) basis4_3 +
+        (b + c) 5 • (R basis4_2) basis4_3 =
+      b 0 • (R basis4_0) basis4_1 + b 1 • (R basis4_0) basis4_2 + b 2 • (R basis4_0) basis4_3 +
+              b 3 • (R basis4_1) basis4_2 +
+            b 4 • (R basis4_1) basis4_3 +
+          b 5 • (R basis4_2) basis4_3 +
+        (c 0 • (R basis4_0) basis4_1 + c 1 • (R basis4_0) basis4_2 + c 2 • (R basis4_0) basis4_3 +
+              c 3 • (R basis4_1) basis4_2 +
+            c 4 • (R basis4_1) basis4_3 +
+          c 5 • (R basis4_2) basis4_3) : Prop
+but is expected to have type
+  ∀ (x y : Bivector4),
+    (fun b =>
+          b 0 • _a + b 1 • (R basis4_0) basis4_2 + b 2 • (R basis4_0) basis4_3 + b 3 • (R basis4_1) basis4_2 +
+              b 4 • (R basis4_1) basis4_3 +
+            b 5 • (R basis4_2) basis4_3)
+        (x + y) =
+      (fun b =>
+            b 0 • _a + b 1 • (R basis4_0) basis4_2 + b 2 • (R basis4_0) basis4_3 + b 3 • (R basis4_1) basis4_2 +
+                b 4 • (R basis4_1) basis4_3 +
+              b 5 • (R basis4_2) basis4_3)
+          x +
+        (fun b =>
+            b 0 • _a + b 1 • (R basis4_0) basis4_2 + b 2 • (R basis4_0) basis4_3 + b 3 • (R basis4_1) basis4_2 +
+                b 4 • (R basis4_1) basis4_3 +
+              b 5 • (R basis4_2) basis4_3)
+          y : Prop
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
 W : Type u_1
 inst✝¹ : AddCommGroup W
 inst✝ : Module ℝ W
@@ -417,7 +467,17 @@ h23 : (R basis4_2) basis4_3 = -(R basis4_3) basis4_2
             ![0, 0, 1, 0] +
       v 3 •
         (u 0 • R ![1, 0, 0, 0] + u 1 • R ![0, 1, 0, 0] + u 2 • R ![0, 0, 1, 0] + u 3 • R ![0, 0, 0, 1]) ![0, 0, 0, 1]
-error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorization4.lean:108:36: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorization4.lean:132:2: tactic 'rfl' failed, the left-hand side
+  b 0 • (R basis4_0) basis4_1 + b 1 • (R basis4_0) basis4_2 + b 2 • (R basis4_0) basis4_3 +
+        b 3 • (R basis4_1) basis4_2 +
+      b 4 • (R basis4_1) basis4_3 +
+    b 5 • (R basis4_2) basis4_3
+is not definitionally equal to the right-hand side
+  b 0 • (alternatingPairFactor4 R) bivector4_01 + b 1 • (alternatingPairFactor4 R) bivector4_02 +
+          b 2 • (alternatingPairFactor4 R) bivector4_03 +
+        b 3 • (alternatingPairFactor4 R) bivector4_12 +
+      b 4 • (alternatingPairFactor4 R) bivector4_13 +
+    b 5 • (alternatingPairFactor4 R) bivector4_23
 case h
 W : Type u_1
 inst✝¹ : AddCommGroup W
@@ -432,21 +492,29 @@ h03 : L bivector4_03 = (R basis4_0) basis4_3
 h12 : L bivector4_12 = (R basis4_1) basis4_2
 h13 : L bivector4_13 = (R basis4_1) basis4_3
 h23 : L bivector4_23 = (R basis4_2) basis4_3
-⊢ b 0 • L ![1, 0, 0, 0, 0, 0] + b 1 • L ![0, 1, 0, 0, 0, 0] + b 2 • L ![0, 0, 1, 0, 0, 0] +
-          b 3 • L ![0, 0, 0, 1, 0, 0] +
-        b 4 • L ![0, 0, 0, 0, 1, 0] +
-      b 5 • L ![0, 0, 0, 0, 0, 1] =
-    b 0 • (R basis4_0) basis4_1 + b 1 • (R basis4_0) basis4_2 + b 2 • (R basis4_0) basis4_3 +
+⊢ b 0 • (R basis4_0) basis4_1 + b 1 • (R basis4_0) basis4_2 + b 2 • (R basis4_0) basis4_3 +
           b 3 • (R basis4_1) basis4_2 +
         b 4 • (R basis4_1) basis4_3 +
-      b 5 • (R basis4_2) basis4_3
+      b 5 • (R basis4_2) basis4_3 =
+    b 0 • (alternatingPairFactor4 R) bivector4_01 + b 1 • (alternatingPairFactor4 R) bivector4_02 +
+            b 2 • (alternatingPairFactor4 R) bivector4_03 +
+          b 3 • (alternatingPairFactor4 R) bivector4_12 +
+        b 4 • (alternatingPairFactor4 R) bivector4_13 +
+      b 5 • (alternatingPairFactor4 R) bivector4_23
 error: Lean exited with code 1
-✖ [6754/6767] Building CRPCRD.GaugeTransport
+✖ [6755/6767] Building CRPCRD.GaugeTransport
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\GaugeTransport.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\GaugeTransport.olean -i .\.\.lake\build\lib\lean\CRPCRD\GaugeTransport.ilean -c .\.\.lake\build\ir\CRPCRD\GaugeTransport.c --json
-error: .\.\.\.\CRPCRD\GaugeTransport.lean:310:4: invalid 'calc' step, left-hand side is
-  h start * ((pathTransport g start vertices).1 * (h start)⁻¹) : G
-but is expected to be
-  h start * (pathTransport g start vertices).1 * (h start)⁻¹ : G
+error: .\.\.\.\CRPCRD\GaugeTransport.lean:307:44: unsolved goals
+V : Type u_1
+G : Type u_2
+inst✝¹ : Group G
+inst✝ : CommGroup G
+h : V → G
+g : V → V → G
+start : V
+vertices : List V
+hclosed : (pathTransport g start vertices).2 = start
+⊢ h start * ((pathTransport g start vertices).1 * (h start)⁻¹) = (pathTransport g start vertices).1
 error: Lean exited with code 1
 ✖ [6756/6767] Building CRPCRD.AbstractBranchWeightEquation
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\AbstractBranchWeightEquation.olean -i .\.\.lake\build\lib\lean\CRPCRD\AbstractBranchWeightEquation.ilean -c .\.\.lake\build\ir\CRPCRD\AbstractBranchWeightEquation.c --json
@@ -454,7 +522,7 @@ warning: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:68:13: unused variable
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:147:6: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:310:38: type mismatch
+error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:310:45: type mismatch
   Filter.atTop_neBot
 has type
   Filter.atTop.NeBot : Prop
@@ -463,33 +531,30 @@ but is expected to have type
 error: Lean exited with code 1
 ✖ [6759/6767] Building CRPCRD.FiniteAlternatingPairFactorizationGeneral
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteAlternatingPairFactorizationGeneral.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteAlternatingPairFactorizationGeneral.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteAlternatingPairFactorizationGeneral.c --json
-error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:93:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  ∑ i, ∑ j, ↑b i j * ((if k = j then 1 else 0) * if l = i then 1 else 0)
-case a.h.h
-n : ℕ
-b : ↥(PairBivectorN n)
-k l : Fin n
-hfirst : ∑ i, ∑ j, ↑b i j * ((if k = i then 1 else 0) * if l = j then 1 else 0) = ↑b k l
-hsecond : ∑ i, ∑ j, ↑b i j * ((if k = j then 1 else 0) * if l = i then 1 else 0) = ↑b l k
-⊢ ↑b k l = 2⁻¹ * ↑b k l - 2⁻¹ * ∑ x, ∑ x_1, ↑b x x_1 * ((if l = x then 1 else 0) * if k = x_1 then 1 else 0)
-info: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:129:4: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:145:2: simp made no progress
-warning: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:195:5: unused variable `hzero`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:261:65: unexpected token '/--'; expected ')', ',' or ':'
-error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:235:36: unsolved goals
-case a.h.h
+warning: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:98:4: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+info: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:135:4: Try this: ring_nf
+error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:151:2: tactic 'apply' failed, failed to unify
+  Finset.sum ?m.62352 ?m.62348 = Finset.sum ?m.62352 ?m.62349
+with
+  ∑ x,
+      ((∑ i, u i • pairCoordinateBasisN i) x * (∑ i, v i • pairCoordinateBasisN i) j) •
+        (R (pairCoordinateBasisN x)) (pairCoordinateBasisN j) =
+    v j • (∑ x, u x • R (pairCoordinateBasisN x)) (pairCoordinateBasisN j)
 n : ℕ
 W : Type u_1
 inst✝¹ : AddCommGroup W
 inst✝ : Module ℝ W
 R : PairVecN n →ₗ[ℝ] PairVecN n →ₗ[ℝ] W
-L : ↥(PairBivectorN n) →ₗ[ℝ] W
-hL : ∀ (u v : PairVecN n), L (pairWedgeN u v) = (R u) v
-b : ↥(PairBivectorN n)
-u : PairVecN n
-i j : Fin n
-⊢ u i * u j - u j * u i = 0
+u v : PairVecN n
+j : Fin n
+hj : j ∈ Finset.univ
+⊢ ∑ x,
+      ((∑ i, u i • pairCoordinateBasisN i) x * (∑ i, v i • pairCoordinateBasisN i) j) •
+        (R (pairCoordinateBasisN x)) (pairCoordinateBasisN j) =
+    v j • (∑ x, u x • R (pairCoordinateBasisN x)) (pairCoordinateBasisN j)
+warning: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:200:5: unused variable `hzero`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
 error: Lean exited with code 1
 ✖ [6761/6767] Building CRPCRD.FiniteDensityReadout
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityReadout.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityReadout.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityReadout.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityReadout.c --json
@@ -549,20 +614,14 @@ warning: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:353:52: 'first
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:795:64: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:856:20: tactic 'assumption' failed
-case mk.left
-x y z : ℝ
-valid : x ^ 2 + y ^ 2 + z ^ 2 ≤ 1
-⊢ 2 * (x / 2) = x
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:856:20: tactic 'assumption' failed
+info: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:856:20: Try this: ring_nf
+error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:854:19: unsolved goals
 case mk.right
 x y z : ℝ
 valid : x ^ 2 + y ^ 2 + z ^ 2 ≤ 1
-⊢ 2 * (y / 2) = y ∧ (1 + z) / 2 - (1 - z) / 2 = z
+⊢ True ∧ True
 error: Lean exited with code 1
 Some required builds logged failures:
-- CRPCRD.AbstractRadialBranchWeight
-- CRPCRD.FiniteHermitianCurrent
 - CRPCRD.FiniteCHSHOperator
 - CRPCRD.SingletCorrelation
 - CRPCRD.FiniteComplexPureKernel
@@ -572,20 +631,3 @@ Some required builds logged failures:
 - CRPCRD.FiniteAlternatingPairFactorizationGeneral
 - CRPCRD.FiniteDensityReadout
 error: build failed
-
-## Follow-up repair pass — 2026-12-13 (latest 6767-target build)
-
-The latest local build log identifies 10 failing modules; warning-only modules are not counted as failures. The following source edits were committed after reviewing the exact diagnostics:
-
-- `AbstractRadialBranchWeight.lean`: removed a trailing tactic that ran after the preceding rewrite had already closed the goal.
-- `FiniteHermitianCurrent.lean`: changed the imaginary-part conjugation argument to normalize the real-coordinate identity algebraically.
-- `FiniteCHSHOperator.lean`: supplied reverse cross-commutation equations to the noncommutative ring normalizer.
-- `SingletCorrelation.lean`: made the `Complex.I ^ 2` reduction explicit in the Pauli-square calculation.
-- `FiniteComplexPureKernel.lean`: corrected the use of the norm-square theorem (which is an equality, not a function), supplied the finite-set argument to `Complex.ofReal_sum`, and simplified the rank-one operator composition proof.
-- `FiniteAlternatingPairFactorization4.lean`: removed diagonal rewrites that were already simplified, and made the six-coordinate uniqueness substitution explicit.
-- `GaugeTransport.lean`: replaced the malformed associativity calculation with commutative-group simplification after the closed-loop conjugacy theorem.
-- `AbstractBranchWeightEquation.lean`: restored the correctly qualified `Filter.NeBot` instance type.
-- `FiniteAlternatingPairFactorizationGeneral.lean`: repaired the skew-coordinate sum rearrangement, the diagonal wedge-zero calculation, and the uniqueness proof syntax.
-- `FiniteDensityReadout.lean`: replaced the failed triviality tactic with ring normalization for the Bloch-coordinate round trip.
-
-These are source edits only. The current build log predates these commits, so none of the above is yet marked build-verified. No theorem statement was intentionally weakened, and no `sorry`, `admit`, or new axiom was introduced. GitHub Actions were not used.
