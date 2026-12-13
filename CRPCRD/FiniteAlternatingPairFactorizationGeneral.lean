@@ -88,7 +88,7 @@ theorem pairBivectorN_basis_expansion {n : ℕ}
         b.1 i j * ((if k = j then 1 else 0) * (if l = i then 1 else 0))) =
         b.1 l k := by
     simp [eq_comm, Finset.sum_ite_eq', Finset.sum_ite_eq]
-  simp only [smul_sub, Finset.sum_sub_distrib]
+  simp only [smul_eq_mul, mul_sub, Finset.sum_sub_distrib]
   rw [hfirst, hsecond, b.2 l k]
   ring_nf
 
@@ -236,7 +236,7 @@ theorem alternatingPairFactorN_unique
   intro i hi
   apply Finset.sum_congr rfl
   intro j hj
-  rw [hL]
+  rw [hL, alternatingPairFactorN_factors R hzero hskew]
 
 /-- General finite-dimensional coordinate form of Theorem 13.1:
 every bilinear alternating pair relation factors uniquely through
