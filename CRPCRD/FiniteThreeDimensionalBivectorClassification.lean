@@ -30,7 +30,7 @@ def bivectorToVec3 : Bivector3 →ₗ[ℝ] Vec3 where
   toFun b := ![b 2, -b 1, b 0]
   map_add' b c := by
     ext i
-    fin_cases i <;> simp
+    fin_cases i <;> simp <;> ring
   map_smul' a b := by
     ext i
     fin_cases i <;> simp
@@ -40,7 +40,7 @@ def hodgeInverse3 : Vec3 →ₗ[ℝ] Bivector3 where
   toFun v := ![v 2, -v 1, v 0]
   map_add' v w := by
     ext i
-    fin_cases i <;> simp
+    fin_cases i <;> simp <;> ring
   map_smul' a v := by
     ext i
     fin_cases i <;> simp
@@ -209,8 +209,8 @@ theorem equivariant_bivector3_map_hodge_scalar_unique
     equivariant_bivector3_map_is_scalar_hodge_of_proper_rotations T hR
   refine ⟨c, hc, ?_⟩
   intro d hd
-  have hvalue := (hc (hodgeInverse3 ![1, 0, 0])).trans
-    (hd (hodgeInverse3 ![1, 0, 0])).symm
+  have hvalue := (hc (hodgeInverse3 ![1, 0, 0])).symm.trans
+    (hd (hodgeInverse3 ![1, 0, 0]))
   have hcoordinate := congrArg (fun v : Vec3 => v 0) hvalue
   simpa [bivectorToVec3_hodgeInverse3] using hcoordinate
 
@@ -232,14 +232,16 @@ theorem equivariant_bivector3_map_injective_iff_hodge_scalar_nonzero
     have hcne : c ≠ 0 := by
       intro hczero
       have hzero : T (hodgeInverse3 ![1, 0, 0]) = 0 := by
-        rw [hc, hczero]
+        rw [hc.1, hczero]
         simp
       have hinput : hodgeInverse3 ![1, 0, 0] ≠ 0 := by
         intro hz
         have := congrArg bivectorToVec3 hz
         simp [bivectorToVec3_hodgeInverse3] at this
-      exact hinput (hinj hzero)
-    exact ⟨c, hcne, hc⟩
+      apply hinput
+      apply hinj
+      simpa using hzero
+    exact ⟨c, hcne, hc.1⟩
   · rintro ⟨d, hd, hrepresentation⟩
     intro x y hxy
     have hdx : d • bivectorToVec3 x = d • bivectorToVec3 y := by
