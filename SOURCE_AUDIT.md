@@ -563,28 +563,35 @@ formalization.
 
 Source: Section 4.1, equations (30)–(34) (PDF pp. 9–10).
 
-There is a source-level convention issue that must be resolved before
-formalizing the complex statement as printed:
+The rendered PDF page (not only extracted text) shows the source
+convention explicitly:
 
-- Equation (32) prints Γ_Ψ(Ω,Ω') = Ψ(Ω) Ψ(Ω').
-- The same text says the kernel is unchanged by one common global
-  phase. The printed product acquires a factor e^(2 i θ) under
-  Ψ ↦ e^(iθ) Ψ, so it is not invariant as written.
-- Equation (33) is printed without an explicit conjugation in either
-  factor, while the proof identifies it with
-  |∫ Ψ(Ω) f(Ω) dμ(Ω)|². That identity does not follow from the
-  printed expression for arbitrary complex-valued Ψ and f without
-  a conjugation or a different convention.
+- Equation (32) is Γ_Ψ(Ω,Ω') = Ψ(Ω)conj(Ψ(Ω')).
+- Equation (33) places conjugation on the first test function, giving
+  the Hermitian sesquilinear quadratic form and the stated absolute
+  square.
+- Equation (34) uses conjugation on the first coefficient.
+- Equation (36) uses the same Hermitian convention for the sampled
+  quadratic expression.
 
-The current `FinitePureKernel.lean` retains the finite real-valued
-factorized-kernel development and a direct complex convention check:
-the printed unconjugated kernel scales by c² under a common phase c,
-so phase i negates it; the conjugate-factor kernel is invariant when
-c·conj(c)=1. The finite complex unconjugated quadratic expression
-takes the negative real value -1 for ψ=1 and f=i on a one-point
-sample, while the conjugate-factor absolute-square form is
-nonnegative. This confirms the global-phase and positivity
-discrepancies in the printed convention.
+The earlier audit claim that these equations omitted conjugation was
+incorrect. It arose from relying on text extraction that lost the
+overline glyphs; the page image resolves the ambiguity.
+
+The finite code uses ψ_code = conj(Ψ_source). Thus its Gram expression
+conj(ψ_code(i))ψ_code(j) equals the source expression
+Ψ_source(i)conj(Ψ_source(j)). The operator's range direction
+conj(ψ_code) is the source field Ψ_source. This is a change of
+feature-variable convention, not a change to the source theorem.
+The finite real module's hypothetical unconjugated-product example
+does not describe the source kernel and must not be cited as a
+counterexample to Proposition 4.2.
+
+`FiniteComplexPositiveKernel.lean` follows the displayed Hermitian
+quadratic convention in equations (34) and (36). The finite sampling
+proof does not establish the weak-convergence limit or the continuum
+integral-operator statement.
+
 
 The separate `FiniteComplexPureKernel.lean` formalizes the finite
 complex Hermitian specialization Γ(i,j)=conj(ψᵢ)ψⱼ. Its code feature
