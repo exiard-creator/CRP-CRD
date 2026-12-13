@@ -25,7 +25,7 @@ variable {V G : Type*} [Group G]
 group-valued transport, provided opposite edge transports are inverse. -/
 theorem groupPathTransport_reverse
     (A : GroupEdgeTransport V G)
-    (hA : ∀ x y, A y x = A x y ^ (-1))
+    (hA : ∀ x y, A y x = (A x y)⁻¹)
     (start : V) (vertices : List V) :
     groupPathTransport A
       (discretePathEndpoint start vertices)
@@ -36,8 +36,11 @@ theorem groupPathTransport_reverse
       simp [groupPathTransport, discretePathEndpoint,
         discretePathReverseVertices]
   | cons next rest ih =>
-      rw [discretePathReverseVertices, groupPathTransport_append]
-      simp only [discretePathEndpoint]
+      change groupPathTransport A
+          (discretePathEndpoint next rest)
+          (discretePathReverseVertices next rest ++ [start]) =
+        (groupPathTransport A next rest * A start next)⁻¹
+      rw [groupPathTransport_append]
       rw [discretePathEndpoint_reverse next rest]
       simp only [groupPathTransport]
       rw [ih next, hA start next]
@@ -47,16 +50,14 @@ theorem groupPathTransport_reverse
 group transport and returns to the initial vertex. -/
 theorem groupPathTransport_roundtrip
     (A : GroupEdgeTransport V G)
-    (hA : ∀ x y, A y x = A x y ^ (-1))
+    (hA : ∀ x y, A y x = (A x y)⁻¹)
     (start : V) (vertices : List V) :
     discretePathEndpoint start
         (vertices ++ discretePathReverseVertices start vertices) = start ∧
       groupPathTransport A start
         (vertices ++ discretePathReverseVertices start vertices) = 1 := by
   constructor
-  · change discretePathEndpoint
-      (discretePathEndpoint start vertices)
-      (discretePathReverseVertices start vertices) = start
+  · rw [discretePathEndpoint_append]
     exact discretePathEndpoint_reverse start vertices
   · rw [groupPathTransport_append, groupPathTransport_reverse]
     group
@@ -92,7 +93,7 @@ theorem groupTransportedRelationalComparison_append
 /-- Reversing a path inverts its transported relational comparison. -/
 theorem groupTransportedRelationalComparison_reverse
     (A : GroupEdgeTransport V G)
-    (hA : ∀ x y, A y x = A x y ^ (-1))
+    (hA : ∀ x y, A y x = (A x y)⁻¹)
     (ψ : V → G) (start : V) (vertices : List V) :
     groupTransportedRelationalComparison A ψ
       (discretePathEndpoint start vertices)
@@ -107,7 +108,7 @@ theorem groupTransportedRelationalComparison_reverse
 any finite path leaves its ordered transport unchanged. -/
 theorem groupPathTransport_cancel_endpoint_spur
     (A : GroupEdgeTransport V G)
-    (hA : ∀ x y, A y x = A x y ^ (-1))
+    (hA : ∀ x y, A y x = (A x y)⁻¹)
     (start : V) (vertices : List V) (next : V) :
     groupPathTransport A start
       (vertices ++ [next, discretePathEndpoint start vertices]) =
@@ -121,7 +122,7 @@ theorem groupPathTransport_cancel_endpoint_spur
 immediate endpoint backtrack is inserted into the path. -/
 theorem groupTransportedRelationalComparison_cancel_endpoint_spur
     (A : GroupEdgeTransport V G)
-    (hA : ∀ x y, A y x = A x y ^ (-1))
+    (hA : ∀ x y, A y x = (A x y)⁻¹)
     (ψ : V → G) (start : V) (vertices : List V) (next : V) :
     groupTransportedRelationalComparison A ψ start
       (vertices ++ [next, discretePathEndpoint start vertices]) =
@@ -135,7 +136,7 @@ theorem groupTransportedRelationalComparison_cancel_endpoint_spur
 pre and suffix leaves the full ordered path transport unchanged. -/
 theorem groupPathTransport_cancel_internal_spur
     (A : GroupEdgeTransport V G)
-    (hA : ∀ x y, A y x = A x y ^ (-1))
+    (hA : ∀ x y, A y x = (A x y)⁻¹)
     (start : V) (pre suffix : List V) (next : V) :
     groupPathTransport A start
       (pre ++
@@ -176,7 +177,7 @@ theorem groupPathEndpoint_cancel_internal_spur
 immediate backtrack inserted at any internal path vertex. -/
 theorem groupTransportedRelationalComparison_cancel_internal_spur
     (A : GroupEdgeTransport V G)
-    (hA : ∀ x y, A y x = A x y ^ (-1))
+    (hA : ∀ x y, A y x = (A x y)⁻¹)
     (ψ : V → G) (start : V) (pre suffix : List V) (next : V) :
     groupTransportedRelationalComparison A ψ start
       (pre ++
@@ -192,7 +193,7 @@ theorem groupTransportedRelationalComparison_cancel_internal_spur
 immediate backtrack is inserted into a based loop. -/
 theorem groupClosedPathTransport_cancel_internal_spur
     (A : GroupEdgeTransport V G)
-    (hA : ∀ x y, A y x = A x y ^ (-1))
+    (hA : ∀ x y, A y x = (A x y)⁻¹)
     (start : V) (pre suffix : List V) (next : V)
     (hclosed : discretePathEndpoint start (pre ++ suffix) = start) :
     discretePathEndpoint start
