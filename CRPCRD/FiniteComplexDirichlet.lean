@@ -16,6 +16,8 @@ sufficient for positivity of the energy.
 
 namespace CRPCRD.Omnidirectional
 
+noncomputable section
+
 /-- Rank-one complex relation kernel of a finite amplitude field. -/
 def finiteComplexRelationalKernel {n : ℕ}
     (ψ : Fin n → ℂ) (i j : Fin n) : ℂ :=
@@ -27,7 +29,6 @@ theorem finiteComplexRelationalKernel_hermitian {n : ℕ}
     finiteComplexRelationalKernel ψ j i =
       star (finiteComplexRelationalKernel ψ i j) := by
   simp [finiteComplexRelationalKernel, star_mul]
-  ring
 
 /-- The diagonal of the rank-one relational kernel is the
 directional population (squared amplitude). -/
@@ -94,8 +95,7 @@ theorem finiteComplexRelationalDirichlet_eq_kernelEnergy {n : ℕ}
   apply Finset.sum_congr rfl
   intro j hj
   simp [finiteComplexRelationalKernel, Complex.normSq_sub,
-    star_mul]
-  ring
+    star_mul] <;> ring
 
 /-- Nonnegative edge weights and coupling give nonnegative
 finite complex relational Dirichlet energy. -/
@@ -148,7 +148,11 @@ theorem finiteComplexRelationalDirichlet_eq_zero_iff_constant
     exact sub_eq_zero.mp hdiff
   · intro hconst
     unfold finiteComplexRelationalDirichlet
-    simp [hconst]
+    have hzero : ∀ i j, Complex.normSq (ψ i - ψ j) = 0 := by
+      intro i j
+      rw [hconst i j]
+      simp
+    simp [hzero]
 
 
 /-- A common unit-modulus phase applied to the entire amplitude
@@ -221,5 +225,7 @@ theorem equal_intensity_different_relational_dissipation :
   exact ⟨twoPoint_phaseFields_same_intensity,
     twoPoint_constantAmplitude_zero_energy,
     twoPoint_phaseAlternating_positive_energy⟩
+
+end
 
 end CRPCRD.Omnidirectional
