@@ -252,7 +252,9 @@ theorem finiteNodalVelocity_decomposition
       finiteNodalDot3_smul_right]
     dsimp [T]
     rw [show normSq3 (cross3 g h) = dot3 (cross3 g h) (cross3 g h) by rfl]
-    field_simp [hnorm]
+    have hdot : dot3 (cross3 g h) (cross3 g h) ≠ 0 := by
+      simpa [normSq3] using hnorm
+    field_simp [hdot]
     ring
   have hnormal :
       vperp = finiteNodalNormalVelocity g h dbdt dcdt :=
@@ -260,7 +262,7 @@ theorem finiteNodalVelocity_decomposition
       hg hindependent hreal' himaginary' htangent'
   dsimp [vperp, c, finiteNodalTangentialCoefficient] at hnormal ⊢
   rw [← hnormal]
-  simp [vperp, sub_add_cancel]
+  exact (sub_add_cancel v (c • T)).symm
 
 
 
@@ -332,7 +334,9 @@ theorem finiteNodalTangentialCoefficient_add_tangent
   dsimp [finiteNodalTangentialCoefficient]
   rw [finiteNodalDot3_add_right,
     finiteNodalDot3_smul_right]
-  field_simp [hnorm]
+  have hdot : dot3 (cross3 g h) (cross3 g h) ≠ 0 := by
+    simpa [normSq3] using hnorm
+  field_simp [hdot]
   ring
 
 /-- Removing the tangential projection from any velocity satisfying
@@ -348,7 +352,8 @@ theorem finiteNodalVelocity_normal_projection
   have hdecomp := finiteNodalVelocity_decomposition
     g h v dbdt dcdt hg hindependent hreal himaginary
   rw [hdecomp]
-  exact sub_add_cancel _ _
+  exact (sub_add_cancel v
+    (finiteNodalTangentialCoefficient g h v • cross3 g h)).symm
 
 
 end
