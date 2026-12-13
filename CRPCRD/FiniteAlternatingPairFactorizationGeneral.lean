@@ -88,7 +88,7 @@ theorem pairBivectorN_basis_expansion {n : ℕ}
         b.1 i j * ((if k = j then 1 else 0) * (if l = i then 1 else 0))) =
         b.1 l k := by
     simp [eq_comm, Finset.sum_ite_eq', Finset.sum_ite_eq]
-  try simp only [mul_sub, Finset.sum_sub_distrib]
+  simp only [smul_sub, Finset.sum_sub_distrib]
   rw [hfirst, hsecond, b.2 l k]
   ring_nf
 
@@ -138,7 +138,7 @@ theorem pairBilinear_basis_sum
         (pairCoordinateBasisN j)) = R u v := by
   rw [pairVecN_basis_expansion u, pairVecN_basis_expansion v]
   simp only [map_sum, map_smul, Finset.smul_sum, smul_smul]
-  simp [mul_comm, mul_left_comm, mul_assoc]
+  simp [pairCoordinateBasisN, mul_comm, mul_left_comm, mul_assoc]
 
 /-- Swapping the two summation indices and using skew-symmetry
 changes the second wedge contribution into the negative of the
@@ -188,6 +188,10 @@ theorem alternatingPairFactorN_factors
     (u v : PairVecN n) :
     alternatingPairFactorN R (pairWedgeN u v) = R u v := by
   unfold alternatingPairFactorN pairWedgeN
+  change (2 : ℝ)⁻¹ •
+    (∑ i : Fin n, ∑ j : Fin n,
+      (u i * v j - u j * v i) •
+        R (pairCoordinateBasisN i) (pairCoordinateBasisN j)) = R u v
   have hfirst := pairBilinear_basis_sum R u v
   have hsecond := pairBilinear_swapped_basis_sum R hskew u v
   have htotal :
@@ -217,6 +221,14 @@ theorem alternatingPairFactorN_unique
     L = alternatingPairFactorN R := by
   apply LinearMap.ext
   intro b
+  have hzero : ∀ u, R u u = 0 := by
+    intro u
+    rw [← hL]
+    simp [pairWedgeN]
+  have hskew : ∀ u v, R u v = -R v u := by
+    intro u v
+    rw [← hL, ← hL]
+    simp [pairWedgeN]
   rw [pairBivectorN_basis_expansion b]
   simp only [map_smul, map_sum, alternatingPairFactorN]
   congr 1
