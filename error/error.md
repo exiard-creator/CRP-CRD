@@ -1,3 +1,23 @@
+# Leanビルド診断ログと修正状況
+
+## 現在の作業状態（2026-12-13）
+
+このファイル後半の診断ログは、今回のソース修正を反映する前のローカルビルド結果です。以下の変更を main に反映しましたが、変更後のLean 4.19.0 / mathlib v4.19.0での再ビルドはまだ確認できていません。したがって、以下は「修正反映済み・ビルド未確認」であり、解消済みとは判定していません。
+
+- `FiniteComplexPureKernel`: 複素数ノルム二乗の有限和をまとめる証明の余分な tactic を除去。
+- `SingletCorrelation`: Pauli作用素の二乗で虚数単位の二乗を明示的に簡約。
+- `FiniteAlternatingPairFactorization4`: 交代双線形写像の因数分解・一意性証明の簡約を調整。
+- `FiniteAlternatingPairFactorizationGeneral`: 双線形写像の基底展開を、係数ベクトル自体を書き換えない証明に変更。
+- `GaugeTransport`: 閉路ホロノミーの共役変換における積の結合順序を修正。
+- `AbstractBranchWeightEquation`: 未解決識別子となっていた冗長な `NeBot` 宣言を除去。
+- `FiniteDensityReadout`: Bloch座標とHermitian行列の往復証明を実数恒等式として整理。
+
+`FiniteCHSHOperator` は今回のログで代数的な未解決ゴールが残っており、まだ修正できていません。次回ビルドログで残存状況を再確認し、未解決箇所を継続修正します。
+
+GitHub Actionsは使用していません。
+
+---
+
 ⚠ [6665/6767] Replayed CRPCRD.FiniteTransverseShearEvolution
 warning: .\.\.\.\CRPCRD\FiniteTransverseShearEvolution.lean:57:5: unused variable `hzero`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
