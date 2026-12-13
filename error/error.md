@@ -452,3 +452,54 @@ Some required builds logged failures:
 - CRPCRD.FiniteDensityReadout
 - CRPCRD.TwoTurnReturn
 error: build failed
+
+---
+
+## 2026-12-13 最新ビルド診断への再対応
+
+### 診断結果
+
+今回受領した `error/error.md` のビルドログ（6767 targets）では、次の9モジュールにLeanエラーが残っていた。
+
+1. `FiniteCHSHOperator` — 交差可換性の書換えが進まず、非可換環タクティクに渡せていない。
+2. `FiniteComplexPureKernel` — 実数有限和の複素数キャストの等式と、作用素合成後の関数等式が未解決。
+3. `FiniteAlternatingPairFactorization4` — 対称性補題の向きが展開後の項と一致せず、simpが進まない。
+4. `BellCHSH` — 有限和比較のFinset推論と、CHSH式の全体符号の整理に失敗。
+5. `GaugeTransport` — 可換群の逆元インスタンスと、既存Groupインスタンスが異なるためcalcの型が一致しない。
+6. `AbstractBranchWeightEquation` — `NeBot` の名前空間が不足。
+7. `FiniteAlternatingPairFactorizationGeneral` — 二重和の添字順が左右で逆になっている。
+8. `FiniteDensityReadout` — Bloch座標の3成分の等式が残っている。
+9. `TwoTurnReturn` — 積の加法性の証明でextの適用順序が誤り、複素構造の二乗も未解決。
+
+### 今回反映した修正
+
+- **FiniteCHSHOperator:** 交差可換性を順方向に正規化し、非可換環タクティクにも交差可換性の等式を渡す形へ変更。
+- **FiniteComplexPureKernel:** 有限和の積を展開してからキャストを正規化。最後の関数等式は成分ごとに展開して証明する形へ変更。
+- **FiniteAlternatingPairFactorization4:** 交代性の逆向きの基底ペア等式を明示し、対角項と逆順ペアを整理してから加法群の計算を行う形へ変更。
+- **BellCHSH:** `Finset.sum_le_sum` の対象を明示し、全体符号を `abs_neg` で処理する形へ変更。
+- **GaugeTransport:** インスタンスが異なるcalc中間式を避け、可換群の積交換と逆元簡約で処理する形へ変更。
+- **AbstractBranchWeightEquation:** `Filter.NeBot` を完全修飾して型クラスを明示。
+- **FiniteAlternatingPairFactorizationGeneral:** 線形写像の和展開後にスカラー倍を有限和へ分配し、二重和の順序を交換して係数を整列。
+- **FiniteDensityReadout:** 残った3つの実数成分等式を `ring` で証明。
+- **TwoTurnReturn:** 複素スピノルの加法性・実数スカラー倍を成分ごとに証明し、Pauli作用の二乗と ((-i)^2=-1) を分けて処理。
+
+### ソース更新コミット
+
+- `FiniteCHSHOperator.lean`: `dd9694f13c3262689532991ee71e7d2b6eec10b9`
+- `FiniteComplexPureKernel.lean`: `78a5539a20ca5e273d8ad767b6289fea513e4560`
+- `FiniteAlternatingPairFactorization4.lean`: `459281a31ace06815733a33654a4ff0bf3269337`
+- `BellCHSH.lean`: `18f057f53bf09fa026ae755a70bb574775ea0b56`
+- `GaugeTransport.lean`: `d9a98b32761e49ee386908df9e46fb677c96c957`
+- `AbstractBranchWeightEquation.lean`: `34af44f732767f9885d768a5cd8c846a48f2ca29`
+- `FiniteAlternatingPairFactorizationGeneral.lean`: `a220e386596c7bdb6b3e21dad60c677e4f35d6bc`
+- `FiniteDensityReadout.lean`: `781caabdd601ae9c4b8112abf49a17faedc680e5`
+- `TwoTurnReturn.lean`: `ebc52e3cc3cf3f4ebd52a048e9d39451ff5b0692`
+
+### 検証状態と健全性
+
+今回の修正はソースを読み直し、各エラーの型・式・添字順に対応させて反映したもの。ただし、**この更新後のLeanビルドはまだ実行されていないため、9件すべてが解消したとは判定しない。** とくに非可換環の正規化、有限二重和の順序交換、ゲージ輸送の型クラス、Pauli作用の二乗は次回ログで重点確認する。
+
+- 定理の仮定・結論は変更していない。
+- `sorry`、`admit`、新規公理は追加していない。
+- GitHub Actionsは使用していない。
+- 警告のみのモジュールは今回のビルド停止原因と分けて扱い、未使用変数・不要タクティク等の整理はエラー解消後に行う。
