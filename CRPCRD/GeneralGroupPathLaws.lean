@@ -160,7 +160,6 @@ theorem groupPathTransport_cancel_internal_spur
             simp
     _ = groupPathTransport A start (pre ++ suffix) := by
             rw [groupPathTransport_append]
-            rfl
 
 /-- The endpoint is unchanged by inserting a reversed edge pair
 between any pre and suffix. -/
@@ -171,7 +170,7 @@ theorem groupPathEndpoint_cancel_internal_spur
         ([next, discretePathEndpoint start pre] ++ suffix)) =
       discretePathEndpoint start (pre ++ suffix) := by
   rw [discretePathEndpoint_append, discretePathEndpoint_append]
-  rfl
+  simp [discretePathEndpoint]
 
 /-- The transported relational comparison is unchanged by an
 immediate backtrack inserted at any internal path vertex. -/
