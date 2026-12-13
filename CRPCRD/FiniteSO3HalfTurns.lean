@@ -37,17 +37,14 @@ theorem halfTurnZ_involutive (v : Vec3) : halfTurnZ (halfTurnZ v) = v := by
 theorem halfTurnX_preserves_dot (u v : Vec3) :
     dot3 (halfTurnX u) (halfTurnX v) = dot3 u v := by
   simp [halfTurnX, dot3]
-  ring
 
 theorem halfTurnY_preserves_dot (u v : Vec3) :
     dot3 (halfTurnY u) (halfTurnY v) = dot3 u v := by
   simp [halfTurnY, dot3]
-  ring
 
 theorem halfTurnZ_preserves_dot (u v : Vec3) :
     dot3 (halfTurnZ u) (halfTurnZ v) = dot3 u v := by
   simp [halfTurnZ, dot3]
-  ring
 
 theorem halfTurnX_cross3_covariant (u v : Vec3) :
     halfTurnX (cross3 u v) = cross3 (halfTurnX u) (halfTurnX v) := by
@@ -120,52 +117,88 @@ theorem halfTurnZ_cross3_preserves_normSq (u v : Vec3) :
 each coordinate-axis half-turn. -/
 theorem halfTurnX_cross3_left_orthogonal (u v : Vec3) :
     dot3 (halfTurnX u) (cross3 (halfTurnX u) (halfTurnX v)) = 0 := by
-  rw [← halfTurnX_cross3_covariant, ← halfTurnX_preserves_dot]
-  exact dot3_left_cross_eq_zero u v
+  calc
+    dot3 (halfTurnX u) (cross3 (halfTurnX u) (halfTurnX v)) =
+        dot3 (halfTurnX u) (halfTurnX (cross3 u v)) := by
+          rw [← halfTurnX_cross3_covariant]
+    _ = dot3 u (cross3 u v) := halfTurnX_preserves_dot u (cross3 u v)
+    _ = 0 := dot3_left_cross_eq_zero u v
 
 theorem halfTurnY_cross3_left_orthogonal (u v : Vec3) :
     dot3 (halfTurnY u) (cross3 (halfTurnY u) (halfTurnY v)) = 0 := by
-  rw [← halfTurnY_cross3_covariant, ← halfTurnY_preserves_dot]
-  exact dot3_left_cross_eq_zero u v
+  calc
+    dot3 (halfTurnY u) (cross3 (halfTurnY u) (halfTurnY v)) =
+        dot3 (halfTurnY u) (halfTurnY (cross3 u v)) := by
+          rw [← halfTurnY_cross3_covariant]
+    _ = dot3 u (cross3 u v) := halfTurnY_preserves_dot u (cross3 u v)
+    _ = 0 := dot3_left_cross_eq_zero u v
 
 theorem halfTurnZ_cross3_left_orthogonal (u v : Vec3) :
     dot3 (halfTurnZ u) (cross3 (halfTurnZ u) (halfTurnZ v)) = 0 := by
-  rw [← halfTurnZ_cross3_covariant, ← halfTurnZ_preserves_dot]
-  exact dot3_left_cross_eq_zero u v
+  calc
+    dot3 (halfTurnZ u) (cross3 (halfTurnZ u) (halfTurnZ v)) =
+        dot3 (halfTurnZ u) (halfTurnZ (cross3 u v)) := by
+          rw [← halfTurnZ_cross3_covariant]
+    _ = dot3 u (cross3 u v) := halfTurnZ_preserves_dot u (cross3 u v)
+    _ = 0 := dot3_left_cross_eq_zero u v
 
 /-- The cross product remains orthogonal to the second input after
 each coordinate-axis half-turn. -/
 theorem halfTurnX_cross3_right_orthogonal (u v : Vec3) :
     dot3 (halfTurnX v) (cross3 (halfTurnX u) (halfTurnX v)) = 0 := by
-  rw [← halfTurnX_cross3_covariant, ← halfTurnX_preserves_dot]
-  exact dot3_right_cross_eq_zero u v
+  calc
+    dot3 (halfTurnX v) (cross3 (halfTurnX u) (halfTurnX v)) =
+        dot3 (halfTurnX v) (halfTurnX (cross3 u v)) := by
+          rw [← halfTurnX_cross3_covariant]
+    _ = dot3 v (cross3 u v) := halfTurnX_preserves_dot v (cross3 u v)
+    _ = 0 := dot3_right_cross_eq_zero u v
 
 theorem halfTurnY_cross3_right_orthogonal (u v : Vec3) :
     dot3 (halfTurnY v) (cross3 (halfTurnY u) (halfTurnY v)) = 0 := by
-  rw [← halfTurnY_cross3_covariant, ← halfTurnY_preserves_dot]
-  exact dot3_right_cross_eq_zero u v
+  calc
+    dot3 (halfTurnY v) (cross3 (halfTurnY u) (halfTurnY v)) =
+        dot3 (halfTurnY v) (halfTurnY (cross3 u v)) := by
+          rw [← halfTurnY_cross3_covariant]
+    _ = dot3 v (cross3 u v) := halfTurnY_preserves_dot v (cross3 u v)
+    _ = 0 := dot3_right_cross_eq_zero u v
 
 theorem halfTurnZ_cross3_right_orthogonal (u v : Vec3) :
     dot3 (halfTurnZ v) (cross3 (halfTurnZ u) (halfTurnZ v)) = 0 := by
-  rw [← halfTurnZ_cross3_covariant, ← halfTurnZ_preserves_dot]
-  exact dot3_right_cross_eq_zero u v
+  calc
+    dot3 (halfTurnZ v) (cross3 (halfTurnZ u) (halfTurnZ v)) =
+        dot3 (halfTurnZ v) (halfTurnZ (cross3 u v)) := by
+          rw [← halfTurnZ_cross3_covariant]
+    _ = dot3 v (cross3 u v) := halfTurnZ_preserves_dot v (cross3 u v)
+    _ = 0 := dot3_right_cross_eq_zero u v
 
 /-- Each coordinate half-turn preserves the scalar triple product,
 the oriented volume of three vectors. -/
 theorem halfTurnX_scalar_triple_preserved (u v w : Vec3) :
     dot3 (halfTurnX u) (cross3 (halfTurnX v) (halfTurnX w)) =
       dot3 u (cross3 v w) := by
-  rw [← halfTurnX_cross3_covariant, ← halfTurnX_preserves_dot]
+  calc
+    dot3 (halfTurnX u) (cross3 (halfTurnX v) (halfTurnX w)) =
+        dot3 (halfTurnX u) (halfTurnX (cross3 v w)) := by
+          rw [← halfTurnX_cross3_covariant]
+    _ = dot3 u (cross3 v w) := halfTurnX_preserves_dot u (cross3 v w)
 
 theorem halfTurnY_scalar_triple_preserved (u v w : Vec3) :
     dot3 (halfTurnY u) (cross3 (halfTurnY v) (halfTurnY w)) =
       dot3 u (cross3 v w) := by
-  rw [← halfTurnY_cross3_covariant, ← halfTurnY_preserves_dot]
+  calc
+    dot3 (halfTurnY u) (cross3 (halfTurnY v) (halfTurnY w)) =
+        dot3 (halfTurnY u) (halfTurnY (cross3 v w)) := by
+          rw [← halfTurnY_cross3_covariant]
+    _ = dot3 u (cross3 v w) := halfTurnY_preserves_dot u (cross3 v w)
 
 theorem halfTurnZ_scalar_triple_preserved (u v w : Vec3) :
     dot3 (halfTurnZ u) (cross3 (halfTurnZ v) (halfTurnZ w)) =
       dot3 u (cross3 v w) := by
-  rw [← halfTurnZ_cross3_covariant, ← halfTurnZ_preserves_dot]
+  calc
+    dot3 (halfTurnZ u) (cross3 (halfTurnZ v) (halfTurnZ w)) =
+        dot3 (halfTurnZ u) (halfTurnZ (cross3 v w)) := by
+          rw [← halfTurnZ_cross3_covariant]
+    _ = dot3 u (cross3 v w) := halfTurnZ_preserves_dot u (cross3 v w)
 
 /-- Coordinate half-turns commute pairwise; they generate an
 abelian subgroup of the proper rotation group. -/
