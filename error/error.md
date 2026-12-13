@@ -39,7 +39,7 @@
 
 - `FiniteCHSHOperator`: `8822b475c3564ffb6607a618e485121834a9d6fd`
 - `GaugeTransport`: `4088cc9e66022c3fc0acfc8e2fd6f5af575f67df`
-- `FiniteComplexPureKernel`: `1e104a918254d68907b5e7cd0ba86c7974f33228`
+- `FiniteComplexPureKernel`: `1e104a918254d68907b5e7cd0ba86c7974f33228`（その後、有限和の因数分解 rewrite の向きを修正。追加コミット: `58245a0e7c6176f6f64b5a1f23d6d4d2957a7150`）
 - `SingletCorrelation`: `81edc913cd7817a6e6e9ff44e726f56de57b5655`
 - `FiniteAlternatingPairFactorization4`: `9dd1536f790bb29a8d32ce6f7d1ea99c211b8750`
 - `AbstractBranchWeightEquation`: `c4e636aeef49fc81cdb603f1e6a242779aa37fd5`
