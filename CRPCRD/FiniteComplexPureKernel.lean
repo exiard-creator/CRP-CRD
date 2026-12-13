@@ -190,7 +190,7 @@ theorem finiteComplexPureKernelOperator_comp_self {N : ℕ}
       _ = (∑ j, Complex.normSq (ψ j) : ℂ) *
             (∑ k, ψ k * f k) := by
               rw [← Finset.sum_mul]
-              simp
+              rw [← Complex.ofReal_sum]
   rw [hpair, finiteComplexPureKernelOperator_factorization ψ f]
   ext i
   simp only [Pi.smul_apply, smul_eq_mul, Complex.ofReal_sum]
