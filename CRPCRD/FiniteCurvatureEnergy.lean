@@ -64,7 +64,7 @@ theorem finiteCurvatureEnergyPairing
         simp only [finiteConnectionVelocity, inner_add_left, inner_smul_left,
           real_inner_self_eq_norm_sq]
         rw [real_inner_comm source (D.codifferential curvature)]
-        ring
+        ring_nf
 
 /-- Young's inequality bounds the source contribution in the
 finite curvature-energy estimate. -/
@@ -104,8 +104,8 @@ theorem finiteCurvatureEnergyPairing_le
           (2 * η *
             (|coupling| * ‖D.codifferential curvature‖ * ‖source‖)) /
               (2 * η) := by
-                      field_simp [ne_of_gt hη]
-                ring
+          field_simp [ne_of_gt hη]
+          ring
       _ ≤ (η ^ 2 * ‖D.codifferential curvature‖ ^ 2 +
             coupling ^ 2 * ‖source‖ ^ 2) / (2 * η) :=
           div_le_div_of_nonneg_right hmul (by positivity)
@@ -117,6 +117,14 @@ theorem finiteCurvatureEnergyPairing_le
       coupling * (inner (D.codifferential curvature) source : ℝ) ≤
         |coupling| * (‖D.codifferential curvature‖ * ‖source‖) :=
     le_trans (le_abs_self _) habs
-  nlinarith
+  calc
+    -η * ‖D.codifferential curvature‖ ^ 2 +
+        coupling * (inner (D.codifferential curvature) source : ℝ) ≤
+      -η * ‖D.codifferential curvature‖ ^ 2 +
+        |coupling| * (‖D.codifferential curvature‖ * ‖source‖) :=
+          add_le_add_left hterm _
+    _ ≤ -(η / 2) * ‖D.codifferential curvature‖ ^ 2 +
+        (coupling ^ 2 / (2 * η)) * ‖source‖ ^ 2 := by
+          nlinarith [hyoung]
 
 end CRPCRD
