@@ -19,6 +19,8 @@ existence or transport theorem.
 
 namespace CRPCRD.SpatialClosure
 
+noncomputable section
+
 /-- Scalar product linearity in the second coordinate argument. -/
 private theorem finiteNodalDot3_smul_right
     (r : ℝ) (a b : Vec3) :
@@ -347,5 +349,7 @@ theorem finiteNodalVelocity_normal_projection
   rw [hdecomp]
   simp
 
+
+end
 
 end CRPCRD.SpatialClosure
