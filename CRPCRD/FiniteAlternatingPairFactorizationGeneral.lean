@@ -72,11 +72,11 @@ theorem pairBivectorN_basis_expansion {n : ℕ}
   apply Subtype.ext
   funext k l
   change b.1 k l =
-    (∑ i : Fin n, ∑ j : Fin n,
-      b.1 i j *
-        ((if k = i then 1 else 0) * (if l = j then 1 else 0) -
-         (if k = j then 1 else 0) * (if l = i then 1 else 0))) *
-      (2 : ℝ)⁻¹
+    (2 : ℝ)⁻¹ *
+      (∑ i : Fin n, ∑ j : Fin n,
+        b.1 i j *
+          ((if k = i then 1 else 0) * (if l = j then 1 else 0) -
+           (if k = j then 1 else 0) * (if l = i then 1 else 0)))
   have hfirst :
       (∑ i : Fin n, ∑ j : Fin n,
         b.1 i j * ((if k = i then 1 else 0) * (if l = j then 1 else 0))) =
@@ -102,7 +102,7 @@ def alternatingPairFactorN
         b.1 i j • R (pairCoordinateBasisN i)
           (pairCoordinateBasisN j)
   map_add' b c := by
-    simp [Finset.sum_add_distrib, add_smul, smul_add]
+    simp only [Finset.sum_add_distrib, add_smul]
   map_smul' a b := by
     change (2 : ℝ)⁻¹ •
         ∑ i : Fin n, ∑ j : Fin n,
@@ -112,8 +112,9 @@ def alternatingPairFactorN
         ∑ i : Fin n, ∑ j : Fin n,
           b.1 i j • R (pairCoordinateBasisN i)
             (pairCoordinateBasisN j))
-    simp [Finset.smul_sum, mul_smul, smul_smul,
-      mul_assoc, mul_comm, mul_left_comm]
+    simp only [Finset.smul_sum, smul_smul]
+    congr 1
+    ring
 
 /-- The ordered double sum of basis-pair readouts reconstructs
 the original bilinear readout. -/
@@ -124,16 +125,14 @@ theorem pairBilinear_basis_sum
     (∑ i : Fin n, ∑ j : Fin n,
       (u i * v j) • R (pairCoordinateBasisN i)
         (pairCoordinateBasisN j)) = R u v := by
-  calc
-    (∑ i : Fin n, ∑ j : Fin n,
-      (u i * v j) • R (pairCoordinateBasisN i)
-        (pairCoordinateBasisN j)) =
-      R (∑ i : Fin n, u i • pairCoordinateBasisN i)
-        (∑ j : Fin n, v j • pairCoordinateBasisN j) := by
-          simp only [map_sum, map_smul, smul_smul]
-          simp [Finset.smul_sum, mul_assoc, mul_comm, mul_left_comm]
-    _ = R u v := by
-          rw [pairVecN_basis_expansion u, pairVecN_basis_expansion v]
+  rw [← pairVecN_basis_expansion u, ← pairVecN_basis_expansion v]
+  simp only [map_sum, map_smul]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro j hj
+  apply Finset.sum_congr rfl
+  intro i hi
+  simp [smul_smul, mul_comm, mul_left_comm, mul_assoc]
 
 /-- Swapping the two summation indices and using skew-symmetry
 changes the second wedge contribution into the negative of the
