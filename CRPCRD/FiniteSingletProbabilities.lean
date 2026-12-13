@@ -16,6 +16,8 @@ setting, and recovery of the singlet correlation.
 
 namespace CRPCRD
 
+noncomputable section
+
 open SpatialClosure
 
 /-- The ±1 value associated with a binary outcome. -/
@@ -88,5 +90,7 @@ theorem singletBinaryJointProbability_correlation
   simp [singletBinaryJointProbability_eq_dot_formula,
     singletOutcomeSign, singletPauliExpectation_eq_neg_dot3]
   ring
+
+end
 
 end CRPCRD
