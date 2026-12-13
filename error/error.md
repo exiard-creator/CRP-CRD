@@ -29,7 +29,7 @@
 - `FiniteComplexPureKernel`: `c3d2d2f9789b583e788302ac663669391f2421d3`
 - `FiniteCHSHOperator`: `bbb84fb96a2f5ceaa0b5904d022ecd2860ffa03f`
 - `SingletCorrelation`: `0d78a2d5a875a7d8005a3a86f0f9975402605d7d`
-- `FiniteAlternatingPairFactorization4`: `ea86d627faa55aafd81d9aa2ffdd85fd98cace52`
+- `FiniteAlternatingPairFactorization4`: `ea86d627faa55aafd81d9aa2ffdd85fd98cace52`（その後、`simp_all` がゴールを閉じた場合にも後続 tactic が走るよう `<;> abel` に調整。追加コミット: `1b5f751a494d6ea0fd7d73b2a986454640b2b3f2`）
 - `GaugeTransport`: `a79c0cd9dd2f6a2f41ad326e57f49277c4b842b9`
 - `AbstractBranchWeightEquation`: `d5dcf21dbb5932c181ad8c12506f409019ed504d`
 - `FiniteAlternatingPairFactorizationGeneral`: `4d8c45f219697a9b4526f677a7e03dc4eb9b189b`
