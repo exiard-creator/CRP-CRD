@@ -457,3 +457,35 @@ Some required builds logged failures:
 - CRPCRD.GaugeTransport
 - CRPCRD.FiniteDensityReadout
 error: build failed
+
+---
+
+## 2026-12-13 最新ビルド結果と追加修正
+
+今回のローカルビルド（Lean 4.19.0）は **6767 targets 中、8モジュールで失敗**。前回の8モジュールの一部は通過し、以下の8件が新たに残っている。警告のみのモジュールは今回のビルド失敗一覧には含まれていない。
+
+| モジュール | 今回のエラー内容 | 対応 |
+|---|---|---|
+| `SingletCorrelation.lean` | `Complex.I ^ 2` が `-1` に簡約されず、Pauli作用の2成分が未解決 | 複素数の虚数単位の二乗を明示的に正規化する証明へ変更 |
+| `FiniteComplexPureKernel.lean` | 実数の有限和を複素数へキャストした式と、複素数上の和の式の不一致。有限和と定数積の展開方向も未解決 | `Finset.sum_mul` による積の展開とキャスト正規化を明示 |
+| `AbstractBranchWeightEquation.lean` | `tendsto_nhds_unique` に必要な `NeBot atTop` の型クラスが解決されない | `NeBot (Filter.atTop : Filter ℕ)` の証拠を局所仮定として明示 |
+| `FiniteAlternatingPairFactorizationGeneral.lean` | 基底展開後の式が定義的等値でなく、`rfl` では閉じない | 右辺だけを基底展開し、二重有限和の一致を各添字ごとの合同性と実数の可換性で証明 |
+| `FiniteAlternatingPairFactorization4.lean` | `simp` が200000 heartbeatsを超過 | 使用する仮定は変えず、この定理の証明に限りheartbeat上限を引き上げて再評価 |
+| `FiniteCHSHOperator.lean` | 交差可換性の仮定が多項式正規化で十分に利用されず、CHSH二乗恒等式が未解決 | 交差可換性4条件について両方向の等式を正規化タクティクに明示 |
+| `GaugeTransport.lean` | `Group` と `CommGroup` の異なる逆元インスタンスが混在し、`calc` の型が一致しない | 可換群側の `Group` インスタンスを明示して共役項を簡約 |
+| `FiniteDensityReadout.lean` | Bloch座標の往復で `2 * (x / 2) = x` 等の実数等式が残る | `ring` で代数的に証明 |
+
+### 今回反映した修正コミット
+- `SingletCorrelation.lean`: 6990203eb80199621bbb92b9171698056a2dbf88
+- `FiniteComplexPureKernel.lean`: ad653a07c73f5df027f10230dccd8f5b87cec4f3
+- `AbstractBranchWeightEquation.lean`: 49b499fe600aba8e48a8735e42999ad237245562
+- `FiniteAlternatingPairFactorizationGeneral.lean`: b09e73d0b41abf5b7a9ead9807a4467879900ba0
+- `FiniteAlternatingPairFactorizationGeneral.lean`（二重和の明示証明）: 814c98b45c962dfd96b5e44c86de16ecfa14385e
+- `FiniteAlternatingPairFactorization4.lean`: 5ffe02028e001b0ccbe08ad55829dd46b99f3d6c
+- `FiniteCHSHOperator.lean`: 2148fa88cd2438f0c43599c2aebacde464973a4b
+- `GaugeTransport.lean`: 5a2958a636e82fa881b6a71a32525d0314660074
+- `FiniteDensityReadout.lean`: ab2a640e5a6b9dfc3989013722214eda0be80b48
+
+**検証状態:** 上記はソース変更の反映記録であり、修正後のビルドは未実施。したがって、いずれも解決済みとは扱わない。特に CHSH の非可換恒等式、複素有限和のキャスト、一般次元の二重和、`atTop` の非自明性インスタンスは、次回ログで証明の成立を確認する必要がある。
+
+**数学的健全性:** `sorry`、`admit`、新たな公理の追加、仮定の弱体化、結論のすり替えは行っていない。heartbeat上限の変更は計算資源上限のみの変更で、定理の仮定・結論・証明義務は変更しない。GitHub Actions は使用していない。
