@@ -31,6 +31,13 @@ private theorem complexMulStar_eq_normSq (z : ℂ) :
   rw [mul_comm]
   exact complexStarMul_eq_normSq z
 
+private theorem complexMulStar_sum_eq_normSq_sum {N : ℕ}
+    (ψ : Fin N → ℂ) :
+    (∑ i, ψ i * star (ψ i)) =
+      (∑ i, Complex.normSq (ψ i) : ℂ) := by
+  simp_rw [complexMulStar_eq_normSq]
+  norm_cast
+
 /-- The complex pure relation kernel with the Hermitian convention. -/
 def finiteComplexPureKernel {N : ℕ}
     (ψ : Fin N → ℂ) (i j : Fin N) : ℂ :=
@@ -167,9 +174,10 @@ theorem finiteComplexPureKernelOperator_comp_self {N : ℕ}
                     (ψ j * star (ψ j)) * (∑ k, ψ k * f k) := by ring
                 _ = Complex.normSq (ψ j) * (∑ k, ψ k * f k) := by
                     rw [complexMulStar_eq_normSq]
-      _ = (∑ j, Complex.normSq (ψ j)) *
+      _ = (∑ j, Complex.normSq (ψ j) : ℂ) *
             (∑ k, ψ k * f k) := by
               rw [← Finset.sum_mul]
+              norm_cast
   rw [hpair]
   rw [finiteComplexPureKernelOperator_factorization ψ f]
   simp only [Pi.smul_apply, smul_eq_mul]
@@ -197,12 +205,7 @@ theorem finiteComplexPureKernelOperator_fixes_conjugate_state
       (fun i => star (ψ i)) =
       (fun i => star (ψ i)) := by
   rw [finiteComplexPureKernelOperator_factorization]
-  have hpair :
-      (∑ i, ψ i * star (ψ i)) =
-        ∑ i, Complex.normSq (ψ i) := by
-    apply Finset.sum_congr rfl
-    intro i hi
-    exact complexMulStar_eq_normSq (ψ i)
+  have hpair := complexMulStar_sum_eq_normSq_sum ψ
   rw [hpair, hnorm]
   ext i
   simp
