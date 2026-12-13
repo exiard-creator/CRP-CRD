@@ -263,7 +263,7 @@ theorem finiteComplexPureKernelOperator_conjugate_state_eigen
   have hpair := complexMulStar_sum_eq_normSq_sum ψ
   rw [hpair]
   congr 1
-  exact Complex.ofReal_sum (fun i : Fin N => Complex.normSq (ψ i))
+  exact (Complex.ofReal_sum (fun i : Fin N => Complex.normSq (ψ i))).symm
 
 /-- A nonzero normalized pure state has a nonzero one-dimensional
 operator range and a unit eigenvalue on its conjugate feature vector. -/
