@@ -6,16 +6,18 @@
 
 ## モジュール別の状態
 
-| モジュール | 状態 | 対応 |
+| モジュール | 現在のソース状態 | 対応内容・残る確認 |
 |---|---|---|
-| `FiniteCHSHOperator` | 未修正・ビルド未確認 | 非可換積の展開で `noncomm_ring` の簡約補題適用が失敗。代数的恒等式の証明方針を再検討する必要あり。 |
-| `SingletCorrelation` | ソース修正反映・ビルド未確認 | Pauli作用素二乗の証明で、先行する `simp` 後に `Complex.I_sq` を `rw` しようとして失敗する構成を変更。 |
-| `FiniteComplexPureKernel` | 未修正・ビルド未確認 | 共役・normSq の型不一致、総和の実数/複素数キャスト、重複 tactic/no goals を含む複数エラーが残る。 |
-| `FiniteAlternatingPairFactorization4` | ソース修正反映・ビルド未確認 | 因数分解証明の依存式に対する `rw` を `simp only` に変更。一意性証明の座標係数展開を明示化。 |
-| `GaugeTransport` | ソース修正反映・ビルド未確認 | 可換群における閉路輸送の共役変換後の整理を、可換性を含む `simp` に変更。 |
-| `AbstractBranchWeightEquation` | ソース修正反映・ビルド未確認 | `atTop` の非空フィルター型注釈を `(atTop : Filter ℕ).NeBot` に修正。 |
-| `FiniteAlternatingPairFactorizationGeneral` | 未修正・ビルド未確認 | `pairBilinear_basis_sum` の有限基底展開後、二重総和の線形写像展開が未解決。 |
-| `FiniteDensityReadout` | ソース修正反映・ビルド未確認 | Bloch球から密度行列への往復証明で、簡約後に残る `True ∧ True` を不要な `constructor` で開かない形に変更。 |
+| `FiniteCHSHOperator` | ソース修正反映・ビルド未確認 | 非可換積の分配展開を先に行ってから、観測量間の可換性と involution 条件を簡約に適用する構成へ変更。 |
+| `SingletCorrelation` | ソース修正反映・ビルド未確認 | Pauli作用素二乗の証明で、簡約後に存在しない `Complex.I_sq` の書き換えを行わない構成へ変更。 |
+| `FiniteComplexPureKernel` | ソース修正反映・ビルド未確認 | 共役ノルム二乗の積因子への適用、有限和の重複 tactic、実数総和の複素数への coercion を明示的に修正。 |
+| `FiniteAlternatingPairFactorization4` | ソース修正反映・ビルド未確認 | 交代性の書き換えと一意性の座標係数展開を簡約ベースに変更。 |
+| `GaugeTransport` | ソース修正反映・ビルド未確認 | 可換群での閉路輸送の共役因子を `ac_rfl` と逆元簡約で整理。 |
+| `AbstractBranchWeightEquation` | ソース修正反映・ビルド未確認 | `atTop` の非空性インスタンスを `NeBot (atTop : Filter ℕ)` として指定。 |
+| `FiniteAlternatingPairFactorizationGeneral` | ソース修正反映・ビルド未確認 | 双線形写像の二重有限和展開で、不要な添字交換を除き、展開後の同一式を直接照合する構成へ変更。 |
+| `FiniteDensityReadout` | ソース修正反映・ビルド未確認 | Bloch球から密度行列への往復証明で、`simp` 後に残る `True ∧ True` を誤って分解しない形へ変更。 |
+
+**ビルド結果の扱い:** このファイル後半の診断ログは、今回の一連のソース修正より前に採取されたものです。したがって、ログに記録されたエラーを現在も再現するとは断定しません。一方、Lean 4.19.0 / mathlib v4.19.0 による修正後の再ビルドも実施できていないため、いずれのモジュールも「ビルド確認済み」ではありません。
 
 ### 警告のみ（このログ上ではビルドエラーではない）
 
