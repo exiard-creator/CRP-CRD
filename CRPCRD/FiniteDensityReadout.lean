@@ -844,7 +844,7 @@ theorem hermitianDensity_bloch_roundtrip
   cases ρ with
   | mk a d re im trace_one positive =>
     simp [blochBallToHermitianDensity, hermitianDensityToBlochBall]
-    constructor <;> nlinarith [trace_one]
+    constructor <;> norm_num <;> ring
 
 /-- Matrix conversion followed by Bloch conversion recovers the point. -/
 theorem blochBall_hermitian_roundtrip
