@@ -119,7 +119,6 @@ theorem singletSecondPauliExpectation_eq_zero (b : Vec3) :
     pauliDirectionSecond, computationalSinglet,
     Complex.mul_re, Complex.mul_im, Complex.add_re,
     Complex.sub_re, Complex.I_re, Complex.I_im]
-  ring
 
 /-- Unnormalized complex singlet amplitude for the Pauli product. -/
 def singletPauliAmplitude (a b : Vec3) : ℂ :=
