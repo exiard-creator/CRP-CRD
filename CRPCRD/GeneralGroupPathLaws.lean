@@ -158,7 +158,6 @@ theorem groupPathTransport_cancel_internal_spur
     _ = groupPathTransport A pivot suffix *
           groupPathTransport A start pre := by
             rw [hspur]
-            simp
     _ = groupPathTransport A start (pre ++ suffix) := by
             rw [groupPathTransport_append]
 
