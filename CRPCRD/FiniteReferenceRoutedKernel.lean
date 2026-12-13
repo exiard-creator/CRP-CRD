@@ -21,8 +21,8 @@ noncomputable section
 
 private theorem routedStarMul_eq_normSq (z : ℂ) :
     star z * z = (Complex.normSq z : ℂ) := by
-  change conj z * z = (Complex.normSq z : ℂ)
-  exact (Complex.normSq_eq_conj_mul_self z).symm
+  simpa [Complex.conj] using
+    (Complex.normSq_eq_conj_mul_self z).symm
 
 private theorem routedMulStar_eq_normSq (z : ℂ) :
     z * star z = (Complex.normSq z : ℂ) := by
@@ -176,7 +176,7 @@ theorem finiteReferenceRoutedKernel_readout_gauge_invariant {N M : ℕ}
         routedMulStar_eq_normSq (ρ j)
       _ = 1 := by exact_mod_cast hρ j
   calc
-    (ρ i * star (c i)) *
+    (star (c i) * ρ i) *
         (star (ρ i) *
           finiteReferenceRoutedKernel φ τ i j * ρ j) *
         (star (ρ j) * c j) =
@@ -219,7 +219,7 @@ theorem finiteWeightedReferenceRoutedKernel_path_change
         finiteWeightedSampleKernel
           (finiteReferenceRoutedKernel φ τ) w i j * ρ j := by
   simp [finiteWeightedSampleKernel, finiteReferenceRoutedKernel_path_change,
-    mul_assoc]
+    mul_assoc] <;> ring
 
 /-- The weighted coherent readout is gauge invariant when detector
 coefficients are transformed contragrediently with the endpoint
@@ -244,7 +244,7 @@ theorem finiteWeightedReferenceRoutedKernel_readout_gauge_invariant
   intro j hj
   rw [finiteWeightedReferenceRoutedKernel_path_change
     φ τ ρ w i j]
-  simp only [star_mul, star_conj]
+  simp only [star_mul, star_star]
   have hiunit : ρ i * star (ρ i) = 1 := by
     calc
       ρ i * star (ρ i) = (Complex.normSq (ρ i) : ℂ) :=
@@ -256,7 +256,7 @@ theorem finiteWeightedReferenceRoutedKernel_readout_gauge_invariant
         routedMulStar_eq_normSq (ρ j)
       _ = 1 := by exact_mod_cast hρ j
   calc
-    (ρ i * star (c i)) *
+    (star (c i) * ρ i) *
         (star (ρ i) *
           finiteWeightedSampleKernel
             (finiteReferenceRoutedKernel φ τ) w i j * ρ j) *
