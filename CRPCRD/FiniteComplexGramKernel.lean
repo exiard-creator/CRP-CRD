@@ -219,7 +219,14 @@ theorem finiteComplexGramKernel_unitaryFeatureChange_invariant
       ∑ l, ∑ k, ∑ m,
         (star (φ i k) * φ j m) *
           (star (U k l) * U m l) := by
-            simp only [star_sum, Finset.sum_mul, Finset.mul_sum, star_mul]
+            simp only [star_sum, Finset.sum_mul, Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro l hl
+            apply Finset.sum_congr rfl
+            intro k hk
+            apply Finset.sum_congr rfl
+            intro m hm
+            simp only [star_mul]
             ring
     _ = ∑ k, ∑ m, ∑ l,
         (star (φ i k) * φ j m) *
