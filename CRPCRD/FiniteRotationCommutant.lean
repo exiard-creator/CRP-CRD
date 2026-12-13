@@ -112,7 +112,7 @@ theorem linearMap_diagonal_coefficients_equal
     simp [cycle3] at hcX2
     have hcZ1 := congrFun hcZ 1
     simp [cycle3] at hcZ1
-    exact hcX2.symm.trans hcZ1
+    exact hcX2.symm.trans hcZ1.symm
   · have hc := congrFun hcZ 1
     simp [cycle3] at hc
     exact hc
@@ -162,37 +162,37 @@ def cycle3Linear : Vec3 →ₗ[ℝ] Vec3 where
   toFun := cycle3
   map_add' u v := by
     ext i
-    fin_cases i <;> simp [cycle3]
+    fin_cases i <;> simp [cycle3] <;> ring
   map_smul' a v := by
     ext i
-    fin_cases i <;> simp [cycle3]
+    fin_cases i <;> simp [cycle3] <;> ring
 
 def halfTurnXLinear : Vec3 →ₗ[ℝ] Vec3 where
   toFun := halfTurnX
   map_add' u v := by
     ext i
-    fin_cases i <;> simp [halfTurnX]
+    fin_cases i <;> simp [halfTurnX] <;> ring
   map_smul' a v := by
     ext i
-    fin_cases i <;> simp [halfTurnX]
+    fin_cases i <;> simp [halfTurnX] <;> ring
 
 def halfTurnYLinear : Vec3 →ₗ[ℝ] Vec3 where
   toFun := halfTurnY
   map_add' u v := by
     ext i
-    fin_cases i <;> simp [halfTurnY]
+    fin_cases i <;> simp [halfTurnY] <;> ring
   map_smul' a v := by
     ext i
-    fin_cases i <;> simp [halfTurnY]
+    fin_cases i <;> simp [halfTurnY] <;> ring
 
 def halfTurnZLinear : Vec3 →ₗ[ℝ] Vec3 where
   toFun := halfTurnZ
   map_add' u v := by
     ext i
-    fin_cases i <;> simp [halfTurnZ]
+    fin_cases i <;> simp [halfTurnZ] <;> ring
   map_smul' a v := by
     ext i
-    fin_cases i <;> simp [halfTurnZ]
+    fin_cases i <;> simp [halfTurnZ] <;> ring
 
 /-- In three dimensions, a proper rotation is characterized here as
 a real-linear map preserving the Euclidean inner product and the
