@@ -307,8 +307,11 @@ theorem equivariant_bivector4_map_vanishes_on_basis
     (T bivector4_01) hz23
   have hzero01 : T bivector4_01 = 0 := by
     funext i
-    fin_cases i <;> simp [quarterTurn4_01, quarterTurn4_23,
-      coordinatePlaneQuarterTurn, h01a.1, h01a.2, h23a.1, h23a.2]
+    fin_cases i
+    · exact h01a.1
+    · exact h01a.2
+    · exact h23a.1
+    · exact h23a.2
   have hz02 : quarterTurn4_02 (T bivector4_02) = T bivector4_02 := by
     have hh := h02 basis4_0 basis4_2
     rw [quarterTurn4_02_fixes_bivector02, wedge4_basis02] at hh
