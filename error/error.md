@@ -559,3 +559,21 @@ Some required builds logged failures:
 - CRPCRD.AbstractBranchWeightEquation
 - CRPCRD.FiniteDensityReadout
 error: build failed
+
+## Source repair pass — 2026-12-13
+
+The following source-level changes were committed to the default branch after reviewing the errors above. These are **edited, not yet build-verified**; the build log above predates these commits.
+
+- `AbstractRadialBranchWeight.lean`: made the nonnegative-real parameter type consistently `NNReal`.
+- `FiniteCHSHOperator.lean`: removed duplicate reverse cross-commutation rewrite rules from the noncommutative normalization.
+- `FiniteHermitianCurrent.lean`: normalized commutative real-part expansion when deriving antisymmetry from Hermitian symmetry.
+- `SingletCorrelation.lean`: strengthened the Pauli-square coordinate normalization with `ring_nf`.
+- `FiniteAlternatingPairFactorizationGeneral.lean`: revised the skewness derivation, coordinate-sum rearrangements, and uniqueness step; retained the factorization theorem's mathematical statement.
+- `FiniteComplexPureKernel.lean`: made complex conjugation/norm-square coercions and finite-sum conversions explicit.
+- `FiniteAlternatingPairFactorization4.lean`: replaced a ring-dependent module tactic with additive normalization and made the uniqueness expansion explicit.
+- `GaugeTransport.lean`: expanded the commutative-group conjugation cancellation as an explicit calculation.
+- `FiniteCurvatureEnergy.lean`: normalized real inner-product scalar conjugation and commutation in the energy identity.
+- `AbstractBranchWeightEquation.lean`: corrected the `NeBot` instance type annotation for `atTop`.
+- `FiniteDensityReadout.lean`: closed the trivial proof obligations in the Bloch round-trip theorem directly.
+
+No `sorry`, `admit`, or new axioms were introduced. The theorem statements were not weakened. A fresh local Lean 4.19.0 build is still required to determine which proof obligations remain. GitHub Actions were not used.
