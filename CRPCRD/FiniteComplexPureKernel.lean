@@ -58,8 +58,9 @@ theorem finiteComplexPureKernel_commonPhase_invariant
   unfold finiteComplexPureKernel
   have hunit : star θ * θ = 1 := by
     calc
-      star θ * θ = (Complex.normSq θ : ℂ) :=
-        Complex.normSq_eq_conj_mul_self.symm
+      star θ * θ = (Complex.normSq θ : ℂ) := by
+        simpa [Complex.star_def] using
+          (Complex.normSq_eq_conj_mul_self θ).symm
       _ = 1 := by exact_mod_cast hθ
   calc
     star (θ * ψ i) * (θ * ψ j) =
@@ -188,7 +189,8 @@ theorem finiteComplexPureKernelOperator_comp_self {N : ℕ}
       _ = (∑ j, Complex.normSq (ψ j) : ℂ) *
             (∑ k, ψ k * f k) := by
               rw [← Finset.sum_mul]
-              rw [← Complex.ofReal_sum]
+              exact congrArg (fun z : ℂ => z * (∑ k, ψ k * f k))
+                (Complex.ofReal_sum (fun j : Fin N => Complex.normSq (ψ j))).symm
   rw [hpair]
   rw [finiteComplexPureKernelOperator_factorization ψ f]
   simp only [Pi.smul_apply, smul_eq_mul]
@@ -260,7 +262,8 @@ theorem finiteComplexPureKernelOperator_conjugate_state_eigen
   rw [finiteComplexPureKernelOperator_factorization]
   have hpair := complexMulStar_sum_eq_normSq_sum ψ
   rw [hpair]
-  simp only [Pi.smul_apply, smul_eq_mul, Complex.ofReal_sum]
+  congr 1
+  exact Complex.ofReal_sum (fun i : Fin N => Complex.normSq (ψ i))
 
 /-- A nonzero normalized pure state has a nonzero one-dimensional
 operator range and a unit eigenvalue on its conjugate feature vector. -/
