@@ -572,3 +572,20 @@ Some required builds logged failures:
 - CRPCRD.FiniteAlternatingPairFactorizationGeneral
 - CRPCRD.FiniteDensityReadout
 error: build failed
+
+## Follow-up repair pass — 2026-12-13 (latest 6767-target build)
+
+The latest local build log identifies 10 failing modules; warning-only modules are not counted as failures. The following source edits were committed after reviewing the exact diagnostics:
+
+- `AbstractRadialBranchWeight.lean`: removed a trailing tactic that ran after the preceding rewrite had already closed the goal.
+- `FiniteHermitianCurrent.lean`: changed the imaginary-part conjugation argument to normalize the real-coordinate identity algebraically.
+- `FiniteCHSHOperator.lean`: supplied reverse cross-commutation equations to the noncommutative ring normalizer.
+- `SingletCorrelation.lean`: made the `Complex.I ^ 2` reduction explicit in the Pauli-square calculation.
+- `FiniteComplexPureKernel.lean`: corrected the use of the norm-square theorem (which is an equality, not a function), supplied the finite-set argument to `Complex.ofReal_sum`, and simplified the rank-one operator composition proof.
+- `FiniteAlternatingPairFactorization4.lean`: removed diagonal rewrites that were already simplified, and made the six-coordinate uniqueness substitution explicit.
+- `GaugeTransport.lean`: replaced the malformed associativity calculation with commutative-group simplification after the closed-loop conjugacy theorem.
+- `AbstractBranchWeightEquation.lean`: restored the correctly qualified `Filter.NeBot` instance type.
+- `FiniteAlternatingPairFactorizationGeneral.lean`: repaired the skew-coordinate sum rearrangement, the diagonal wedge-zero calculation, and the uniqueness proof syntax.
+- `FiniteDensityReadout.lean`: replaced the failed triviality tactic with ring normalization for the Bloch-coordinate round trip.
+
+These are source edits only. The current build log predates these commits, so none of the above is yet marked build-verified. No theorem statement was intentionally weakened, and no `sorry`, `admit`, or new axiom was introduced. GitHub Actions were not used.
