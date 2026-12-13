@@ -76,7 +76,7 @@ def densityStateA : FiniteRealDensity2 where
     simp [RealSymmetricMatrix2.quadratic]
     positivity
   trace_one := by
-    norm_num [RealSymmetricMatrix2.HasTraceOne] <;> ring
+    norm_num [RealSymmetricMatrix2.HasTraceOne] <;> first | ring | trivial
 
 /-- A distinct positive state with the same diagonal entries. -/
 def densityStateB : FiniteRealDensity2 where
@@ -86,7 +86,7 @@ def densityStateB : FiniteRealDensity2 where
     simp [RealSymmetricMatrix2.quadratic]
     nlinarith [sq_nonneg (x + y), sq_nonneg x, sq_nonneg y]
   trace_one := by
-    norm_num [RealSymmetricMatrix2.HasTraceOne] <;> ring
+    norm_num [RealSymmetricMatrix2.HasTraceOne] <;> first | ring | trivial
 
 /-- The two density matrices give the same fixed detector result. -/
 theorem densityStateA_B_same_detector :
@@ -123,7 +123,7 @@ def densityStateOffDiagonal (t : ℝ) (ht : |t| ≤ 1 / 2) :
     rcases ht' with ⟨htlo, hthi⟩
     nlinarith [sq_nonneg (x + y), sq_nonneg (x - y)]
   trace_one := by
-    norm_num [RealSymmetricMatrix2.HasTraceOne] <;> ring
+    norm_num [RealSymmetricMatrix2.HasTraceOne] <;> first | ring | trivial
 
 /-- The diagonal detector is independent of the coherence parameter. -/
 theorem offDiagonal_family_same_detector
@@ -171,7 +171,7 @@ def densityStateDiagonalShift (s : ℝ) (hs : |s| ≤ 1 / 2) :
     simpa using add_nonneg (mul_nonneg ha (sq_nonneg x))
       (mul_nonneg hc (sq_nonneg y))
   trace_one := by
-    norm_num [RealSymmetricMatrix2.HasTraceOne] <;> ring
+    norm_num [RealSymmetricMatrix2.HasTraceOne] <;> first | ring | trivial
 
 /-- The second diagonal detector also ignores off-diagonal coherence. -/
 theorem offDiagonal_family_same_second_detector
@@ -253,7 +253,7 @@ def densityStateForVectorPlus (u v : ℝ)
       sq_nonneg ((u - v) * x + (u + v) * y)
     ]
   trace_one := by
-    norm_num [RealSymmetricMatrix2.HasTraceOne] <;> ring <;> ring
+    norm_num [RealSymmetricMatrix2.HasTraceOne] <;> first | ring | trivial <;> first | ring | trivial
 
 /--
 The second pure state has the same rank-one detector value, but the
@@ -270,7 +270,7 @@ def densityStateForVectorMinus (u v : ℝ)
       sq_nonneg ((u + v) * x + (v - u) * y)
     ]
   trace_one := by
-    norm_num [RealSymmetricMatrix2.HasTraceOne] <;> ring <;> ring
+    norm_num [RealSymmetricMatrix2.HasTraceOne] <;> first | ring | trivial <;> first | ring | trivial
 
 /-- Both distinct states give exactly one-half for the same
 normalized real rank-one detector. -/
@@ -350,7 +350,7 @@ def densityStateDisk (s t : ℝ) (h : s ^ 2 + t ^ 2 ≤ 1 / 4) :
     dsimp [X, Y, R] at hLower
     nlinarith
   trace_one := by
-    norm_num [RealSymmetricMatrix2.HasTraceOne] <;> ring <;> ring
+    norm_num [RealSymmetricMatrix2.HasTraceOne] <;> first | ring | trivial <;> first | ring | trivial
 
 /-- Every real linear functional of the three matrix entries. -/
 def realEntryLinearDetector (α β γ : ℝ)
@@ -844,7 +844,7 @@ theorem hermitianDensity_bloch_roundtrip
   cases ρ with
   | mk a d re im trace_one positive =>
     simp [blochBallToHermitianDensity, hermitianDensityToBlochBall]
-    <;> ring
+    <;> first | ring | trivial
 
 /-- Matrix conversion followed by Bloch conversion recovers the point. -/
 theorem blochBall_hermitian_roundtrip
@@ -853,7 +853,7 @@ theorem blochBall_hermitian_roundtrip
   cases ρ with
   | mk x y z valid =>
     simp [blochBallToHermitianDensity, hermitianDensityToBlochBall]
-    <;> ring
+    <;> first | ring | trivial
 
 /--
 Rank-one intensity on Hermitian matrix data. The encoded matrix is
