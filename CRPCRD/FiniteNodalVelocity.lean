@@ -251,8 +251,9 @@ theorem finiteNodalVelocity_decomposition
     rw [finiteNodalDot3_sub_right,
       finiteNodalDot3_smul_right]
     dsimp [T]
+    rw [show normSq3 T = dot3 T T by rfl]
     field_simp [hnorm]
-    ring_nf
+    ring
   have hnormal :
       vperp = finiteNodalNormalVelocity g h dbdt dcdt :=
     finiteNodalNormalVelocity_unique g h vperp dbdt dcdt
@@ -283,9 +284,8 @@ theorem finiteNodalTangentialCoefficient_unique
     rw [hdecomposition, finiteNodalDot3_add_right,
       finiteNodalNormalVelocity_orthogonal,
       finiteNodalDot3_smul_right]
-    change r * dot3 (cross3 g h) (cross3 g h) =
-      r * dot3 (cross3 g h) (cross3 g h)
-    rfl
+    rw [show normSq3 T = dot3 T T by rfl]
+    ring
   dsimp [finiteNodalTangentialCoefficient]
   rw [hprojection]
   field_simp [hnorm]
