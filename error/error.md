@@ -1721,3 +1721,46 @@ Some required builds logged failures:
 - CRPCRD.CoordinateExteriorDerivative
 - CRPCRD.FiniteSO3HalfTurns
 error: build failed
+
+---
+
+## 2026年12月13日 更新ログに対する修正反映状況
+
+対象ビルドログは Lean 4.19.0 / mathlib 4.19.0、6767 build targets の実行結果で、失敗モジュールは24件。前回の「新規7件」という分類は適切でなかったため、今回の診断一覧全体を基準に修正対象を再整理した。
+
+| モジュール | 今回反映したソース修正 |
+|---|---|
+| `FiniteCurvatureEnergy` | 内積記法のパーサー問題を避け、実内積関数を明示 |
+| `AbstractBranchWeightEquation` | `Filter.NeBot` を完全修飾 |
+| `FiniteDimensionalIsometryExtension` | 複素内積の記法を明示的な `inner` に統一 |
+| `FiniteDimensionalOrthogonalUnit` | 直交条件の零元を複素数として型指定 |
+| `FiniteAlternatingPairFactorizationGeneral` | 交代行列の座標展開、線形性、二重和の再構成を再構成し、広すぎる簡約を除去 |
+| `AbstractRepeatableRecords` | ノルム1から得る不等式の向きを修正 |
+| `GaugeTransport` | ゲージ変換下の経路終点を帰納法から導出し、可換群の共役消去を明示 |
+| `FiniteDensityReadout` | Bloch座標の往復等式を実数の環計算で閉じる形に修正 |
+| `FiniteCHSHOperator` | 非可換環タクティクに4つの交差可換条件を追加 |
+| `FiniteTwoPathInterference` | 整数回転角のスカラー積順序を正規化 |
+| `FiniteSimplicialCurvature` | 四角形の対角分割で共有辺 j-l の反対称性を使用 |
+| `GeneralTwoFormPullback` | 定数写像の微分が零であることから引き戻しの消滅を示す |
+| `FiniteFourDimensionalBivectorNoReturn` | 6つの基底二重ベクトル像を4つの固定座標等式から直接証明 |
+| `FiniteGeneralDimensionalBivectorNoReturn` | 補助軸の存在証明、座標回転の向き、対角交代条件、基底対の消滅を修正 |
+| `FiniteComplexGramKernel` | 非計算可能セクション、複素ノルム平方、共役和、位相・ユニタリ変換の有限和展開を修正 |
+| `FiniteTwoDimensionalReturn` | 対角交代条件を各実座標の等式に落として証明 |
+| `FiniteNodalVelocity` | 接線射影のノルム恒等式、係数一意性、法線速度への分解を整理 |
+| `FiniteShearCreationExample` | 非零成分の矛盾で分数等式の向きを修正 |
+| `SingletCorrelation` | Pauli作用素の二乗と一重項ノルムの複素数計算を整理 |
+| `FiniteMultiviewPromotion` | 三座標の平方和として非負性を証明 |
+| `GeneralGroupPathLaws` | 逆経路、端点、内部スパー消去の群演算を明示 |
+| `FiniteHermitianCurrent` | 複素振幅に依存する定義を非計算可能セクションに移し、共役の虚部恒等式を使用 |
+| `CoordinateExteriorDerivative` | 固定線形写像による前合成を `ContinuousLinearMap.flip (ContinuousLinearMap.compL ...)` で構成し、線形・アフィン写像の連鎖律を修正 |
+| `FiniteSO3HalfTurns` | 余分なタクティクを除去し、回転共変性から直交性・三重積保存を段階的に証明 |
+
+### 仕分け
+
+- 今回の24失敗モジュール：すべてに対応するソース修正を反映。
+- 未着手モジュール：0件。
+- 修正後のビルド確認：未実施。実行環境に `lean` / `lake` がないため、コンパイル合格とは判定していない。
+- 上記24ファイルを再走査した範囲で、`sorry` / `admit` / `axiom` の宣言はない（コメント中の一般語としての記載は除く）。
+- GitHub Actions は使用していない。
+
+この一覧の「修正反映」はソース編集の記録であり、Leanによる検証済みを意味しない。次のビルド結果で、残存エラーと新規エラーを再分類する。
