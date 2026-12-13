@@ -48,9 +48,10 @@ theorem exists_two_axes_complementary
     push_neg at h
     have hsubset : (Finset.univ : Finset (Fin n)) ⊆ {i, j} := by
       intro x hx
-      rcases h x with hxi | hxj
+      by_cases hxi : x = i
       · simp [hxi]
-      · simp [hxj]
+      · have hxj := h x hxi
+        simp [hxj]
     have hcard := Finset.card_le_card hsubset
     have hbound : Fintype.card (Fin n) ≤ 2 := by
       simpa [hij] using hcard
@@ -62,10 +63,12 @@ theorem exists_two_axes_complementary
     push_neg at h
     have hsubset : (Finset.univ : Finset (Fin n)) ⊆ {i, j, k} := by
       intro x hx
-      rcases h x with hxi | hxj | hxk
+      by_cases hxi : x = i
       · simp [hxi]
-      · simp [hxj]
-      · simp [hxk]
+      · by_cases hxj : x = j
+        · simp [hxj]
+        · have hxk := h x hxi hxj
+          simp [hxk]
     have hcard := Finset.card_le_card hsubset
     have hbound : Fintype.card (Fin n) ≤ 3 := by
       simpa [hij, hki, hkj] using hcard
@@ -124,7 +127,8 @@ theorem finiteDimensional_alternating_equivariant_return_eq_zero
       have h := halt (coordinateBasisN i) (coordinateBasisN i)
       ext m
       have hm := congrFun h m
-      simp at hm
+      change (T (coordinateBasisN i) (coordinateBasisN i)) m =
+        -(T (coordinateBasisN i) (coordinateBasisN i)) m at hm
       linarith
     · obtain ⟨k, l, hki, hkj, hli, hlj, hlk⟩ :=
         exists_two_axes_complementary hn i j hij
@@ -171,11 +175,7 @@ theorem finiteDimensional_alternating_equivariant_return_eq_zero
   intro v
   rw [hdecomp u, hdecomp v]
   simp only [map_sum, map_smul]
-  apply Finset.sum_eq_zero
-  intro i hi
-  apply Finset.sum_eq_zero
-  intro j hj
-  rw [hbasis i j]
-  simp
+  simp only [map_sum, map_smul]
+  simp [hbasis]
 
 end CRPCRD.SpatialClosure
