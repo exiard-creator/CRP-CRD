@@ -207,7 +207,13 @@ warning: .\.\.\.\CRPCRD\FiniteFourDimensionalBivectorNoReturn.lean:272:28: this 
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteFourDimensionalBivectorNoReturn.lean:272:28: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6726/6767] Replayed CRPCRD.FiniteFactorialPhaseContrast
+⚠ [6725/6767] Replayed CRPCRD.FiniteAlternatingPairFactorizationGeneral
+warning: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:98:4: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+info: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:135:4: Try this: ring_nf
+warning: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:222:5: unused variable `hzero`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6727/6767] Replayed CRPCRD.FiniteFactorialPhaseContrast
 warning: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:29:5: unused variable `k₀`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:207:2: Try this: ring_nf
@@ -218,15 +224,15 @@ info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:249:2: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:277:2: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:286:2: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:295:2: Try this: ring_nf
-⚠ [6727/6767] Replayed CRPCRD.FiniteGeneralDimensionalBivectorNoReturn
+⚠ [6728/6767] Replayed CRPCRD.FiniteGeneralDimensionalBivectorNoReturn
 warning: .\.\.\.\CRPCRD\FiniteGeneralDimensionalBivectorNoReturn.lean:92:19: unused variable `hki`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\FiniteGeneralDimensionalBivectorNoReturn.lean:92:33: unused variable `hkj`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6730/6767] Replayed CRPCRD.FiniteObservationFiberClosure
+⚠ [6731/6767] Replayed CRPCRD.FiniteObservationFiberClosure
 warning: .\.\.\.\CRPCRD\FiniteObservationFiberClosure.lean:96:50: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6733/6767] Replayed CRPCRD.GeneralSymmetricImplicitConnection
+⚠ [6734/6767] Replayed CRPCRD.GeneralSymmetricImplicitConnection
 warning: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:424:15: unused variable `hn`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:429:15: unused variable `hn`
@@ -249,13 +255,13 @@ warning: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:968:17: unused v
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:1097:16: unused variable `hκ`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6736/6767] Replayed CRPCRD.GeneralGroupTransportPullback
+⚠ [6737/6767] Replayed CRPCRD.GeneralGroupTransportPullback
 warning: .\.\.\.\CRPCRD\GeneralGroupTransportPullback.lean:41:0: automatically included section variable(s) unused in theorem 'CRPCRD.Omnidirectional.groupPullbackEdgeTransport_comp':
   [Group G]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Group G] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6739/6767] Replayed CRPCRD.FiniteNodalDegreeBalance
+⚠ [6740/6767] Replayed CRPCRD.FiniteNodalDegreeBalance
 warning: .\.\.\.\CRPCRD\FiniteNodalDegreeBalance.lean:35:6: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteNodalDegreeBalance.lean:35:6: 'ring' tactic does nothing
@@ -266,14 +272,14 @@ warning: .\.\.\.\CRPCRD\FiniteNodalDegreeBalance.lean:44:6: 'ring' tactic does n
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\FiniteNodalDegreeBalance.lean:78:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6748/6767] Replayed CRPCRD.FinitePairwiseCocycleCounterexample
+⚠ [6749/6767] Replayed CRPCRD.FinitePairwiseCocycleCounterexample
 warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:64:2: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: 'decide' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-✖ [6750/6767] Building CRPCRD.FiniteComplexPureKernel
+✖ [6751/6767] Building CRPCRD.FiniteComplexPureKernel
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteComplexPureKernel.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteComplexPureKernel.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteComplexPureKernel.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteComplexPureKernel.c --json
 error: .\.\.\.\CRPCRD\FiniteComplexPureKernel.lean:193:14: no goals to be solved
 error: .\.\.\.\CRPCRD\FiniteComplexPureKernel.lean:176:30: unsolved goals
@@ -287,10 +293,42 @@ N : ℕ
 ψ f : Fin N → ℂ
 hpair : ∑ j, ψ j * finiteComplexPureKernelOperator ψ f j = ↑(∑ j, Complex.normSq (ψ j)) * ∑ j, ψ j * f j
 i : Fin N
-⊢ ((∑ i, ↑(Complex.normSq (ψ i))) * ∑ j, ψ j * f j) * star (ψ i) =
+⊢ (↑(∑ j, Complex.normSq (ψ j)) * ∑ j, ψ j * f j) * star (ψ i) =
     (∑ j, Complex.normSq (ψ j)) • ((∑ j, ψ j * f j) * star (ψ i))
 error: Lean exited with code 1
-✖ [6753/6767] Building CRPCRD.FiniteAlternatingPairFactorization4
+✖ [6754/6767] Building CRPCRD.FiniteCHSHOperator
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteCHSHOperator.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteCHSHOperator.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteCHSHOperator.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteCHSHOperator.c --json
+error: .\.\.\.\CRPCRD\FiniteCHSHOperator.lean:48:46: unsolved goals
+R : Type u_1
+inst✝ : Ring R
+A₀ A₁ B₀ B₁ : R
+hA₀ : A₀ * A₀ = 1
+hA₁ : A₁ * A₁ = 1
+hB₀ : B₀ * B₀ = 1
+hB₁ : B₁ * B₁ = 1
+hA₀B₀ : A₀ * B₀ = B₀ * A₀
+hA₀B₁ : A₀ * B₁ = B₁ * A₀
+hA₁B₀ : A₁ * B₀ = B₀ * A₁
+hA₁B₁ : A₁ * B₁ = B₁ * A₁
+⊢ B₀ * (A₀ * (B₀ * A₀)) +
+      (B₁ * (A₀ * (B₀ * A₀)) +
+        (B₀ * (A₁ * (B₀ * A₀)) +
+          (-1 • (B₁ * (A₁ * (B₀ * A₀))) +
+            (B₀ * (A₀ * (B₁ * A₀)) +
+              (B₁ * (A₀ * (B₁ * A₀)) +
+                (B₀ * (A₁ * (B₁ * A₀)) +
+                  (-1 • (B₁ * (A₁ * (B₁ * A₀))) +
+                    (B₀ * (A₀ * (B₀ * A₁)) +
+                      (B₁ * (A₀ * (B₀ * A₁)) +
+                        (B₀ * (A₁ * (B₀ * A₁)) +
+                          (-1 • (B₁ * (A₁ * (B₀ * A₁))) +
+                            (-1 • (B₀ * (A₀ * (B₁ * A₁))) +
+                              (-1 • (B₁ * (A₀ * (B₁ * A₁))) +
+                                (-1 • (B₀ * (A₁ * (B₁ * A₁))) + B₁ * (A₁ * (B₁ * A₁)))))))))))))))) =
+    4 • 1 +
+      (-1 • (A₀ * (A₁ * (B₀ * B₁))) + (A₁ * (A₀ * (B₀ * B₁)) + (A₀ * (A₁ * (B₁ * B₀)) + -1 • (A₁ * (A₀ * (B₁ * B₀))))))
+error: Lean exited with code 1
+✖ [6755/6767] Building CRPCRD.FiniteAlternatingPairFactorization4
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteAlternatingPairFactorization4.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteAlternatingPairFactorization4.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteAlternatingPairFactorization4.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteAlternatingPairFactorization4.c --json
 error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorization4.lean:104:2: simp made no progress
 error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorization4.lean:114:36: unsolved goals
@@ -367,69 +405,32 @@ h23 : L bivector4_23 = (R basis4_2) basis4_3
             map_add' := ⋯, map_smul' := ⋯ }
           bivector4_23
 error: Lean exited with code 1
-✖ [6754/6767] Building CRPCRD.FiniteCHSHOperator
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteCHSHOperator.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteCHSHOperator.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteCHSHOperator.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteCHSHOperator.c --json
-error: .\.\.\.\CRPCRD\FiniteCHSHOperator.lean:48:46: unsolved goals
-R : Type u_1
-inst✝ : Ring R
-A₀ A₁ B₀ B₁ : R
-hA₀ : A₀ * A₀ = 1
-hA₁ : A₁ * A₁ = 1
-hB₀ : B₀ * B₀ = 1
-hB₁ : B₁ * B₁ = 1
-hA₀B₀ : A₀ * B₀ = B₀ * A₀
-hA₀B₁ : A₀ * B₁ = B₁ * A₀
-hA₁B₀ : A₁ * B₀ = B₀ * A₁
-hA₁B₁ : A₁ * B₁ = B₁ * A₁
-⊢ B₀ * (A₀ * (B₀ * A₀)) +
-      (B₁ * (A₀ * (B₀ * A₀)) +
-        (B₀ * (A₁ * (B₀ * A₀)) +
-          (-1 • (B₁ * (A₁ * (B₀ * A₀))) +
-            (B₀ * (A₀ * (B₁ * A₀)) +
-              (B₁ * (A₀ * (B₁ * A₀)) +
-                (B₀ * (A₁ * (B₁ * A₀)) +
-                  (-1 • (B₁ * (A₁ * (B₁ * A₀))) +
-                    (B₀ * (A₀ * (B₀ * A₁)) +
-                      (B₁ * (A₀ * (B₀ * A₁)) +
-                        (B₀ * (A₁ * (B₀ * A₁)) +
-                          (-1 • (B₁ * (A₁ * (B₀ * A₁))) +
-                            (-1 • (B₀ * (A₀ * (B₁ * A₁))) +
-                              (-1 • (B₁ * (A₀ * (B₁ * A₁))) +
-                                (-1 • (B₀ * (A₁ * (B₁ * A₁))) + B₁ * (A₁ * (B₁ * A₁)))))))))))))))) =
-    4 • 1 +
-      (-1 • (A₀ * (A₁ * (B₀ * B₁))) + (A₁ * (A₀ * (B₀ * B₁)) + (A₀ * (A₁ * (B₁ * B₀)) + -1 • (A₁ * (A₀ * (B₁ * B₀))))))
+✖ [6756/6767] Building CRPCRD.GaugeTransport
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\GaugeTransport.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\GaugeTransport.olean -i .\.\.lake\build\lib\lean\CRPCRD\GaugeTransport.ilean -c .\.\.lake\build\ir\CRPCRD\GaugeTransport.c --json
+error: .\.\.\.\CRPCRD\GaugeTransport.lean:313:37: unsolved goals
+V : Type u_1
+G : Type u_2
+inst✝ : Group G
+hcomm : ∀ (x y : G), x * y = y * x
+h : V → G
+g : V → V → G
+start : V
+vertices : List V
+hclosed : (pathTransport g start vertices).2 = start
+⊢ (pathTransport g start vertices).1 * h start * (h start)⁻¹ =
+    (pathTransport g start vertices).1 * (h start * (h start)⁻¹)
 error: Lean exited with code 1
-✖ [6755/6767] Building CRPCRD.AbstractBranchWeightEquation
+✖ [6757/6767] Building CRPCRD.AbstractBranchWeightEquation
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\AbstractBranchWeightEquation.olean -i .\.\.lake\build\lib\lean\CRPCRD\AbstractBranchWeightEquation.ilean -c .\.\.lake\build\ir\CRPCRD\AbstractBranchWeightEquation.c --json
 warning: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:68:13: unused variable `hx`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:147:6: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:310:9: unknown identifier 'NeBot'
 error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:311:8: failed to synthesize
   atTop.NeBot
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: Lean exited with code 1
-⚠ [6758/6767] Built CRPCRD.FiniteAlternatingPairFactorizationGeneral
-warning: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:98:4: try 'simp' instead of 'simpa'
-note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-info: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:135:4: Try this: ring_nf
-warning: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:222:5: unused variable `hzero`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-✖ [6759/6767] Building CRPCRD.GaugeTransport
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\GaugeTransport.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\GaugeTransport.olean -i .\.\.lake\build\lib\lean\CRPCRD\GaugeTransport.ilean -c .\.\.lake\build\ir\CRPCRD\GaugeTransport.c --json
-error: .\.\.\.\CRPCRD\GaugeTransport.lean:310:4: invalid 'calc' step, left-hand side is
-  h start * (pathTransport g start vertices).1 *
-    @Inv.inv G
-      (@InvOneClass.toInv G
-        (@DivInvOneMonoid.toInvOneClass G (@DivisionMonoid.toDivInvOneMonoid G DivisionCommMonoid.toDivisionMonoid)))
-      (h start) : G
-but is expected to be
-  h start * (pathTransport g start vertices).1 *
-    @Inv.inv G
-      (@InvOneClass.toInv G
-        (@DivInvOneMonoid.toInvOneClass G (@DivisionMonoid.toDivInvOneMonoid G Group.toDivisionMonoid)))
-      (h start) : G
 error: Lean exited with code 1
 ✖ [6761/6767] Building CRPCRD.FiniteDensityReadout
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityReadout.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityReadout.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityReadout.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityReadout.c --json
@@ -489,17 +490,18 @@ warning: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:353:52: 'first
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:795:64: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:856:20: Try this: ring_nf
 error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:854:19: unsolved goals
-case mk
+case mk.right
 x y z : ℝ
 valid : x ^ 2 + y ^ 2 + z ^ 2 ≤ 1
-⊢ 2 * (x / 2) = x ∧ 2 * (y / 2) = y ∧ (1 + z) / 2 - (1 - z) / 2 = z
+⊢ True ∧ True
 error: Lean exited with code 1
 Some required builds logged failures:
 - CRPCRD.FiniteComplexPureKernel
-- CRPCRD.FiniteAlternatingPairFactorization4
 - CRPCRD.FiniteCHSHOperator
-- CRPCRD.AbstractBranchWeightEquation
+- CRPCRD.FiniteAlternatingPairFactorization4
 - CRPCRD.GaugeTransport
+- CRPCRD.AbstractBranchWeightEquation
 - CRPCRD.FiniteDensityReadout
 error: build failed
