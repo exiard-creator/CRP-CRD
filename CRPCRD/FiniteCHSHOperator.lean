@@ -6,14 +6,17 @@ import Mathlib
 The algebraic operator identity in Theorem 16.7 of
 "Complementary Relational Dynamics and Three-Dimensional Closure".
 
-For two pairs of involutions whose cross-party operators commute,
-the square of the CHSH expression is four times the identity minus
-the product of the two commutators. This is stated in an abstract
-unital ring, so it applies to concrete finite operator algebras once
-the tensor-factor commutation hypotheses are supplied.
+The source theorem defines C = A₀ ⊗ (B₀ + B₁) +
+A₁ ⊗ (B₀ - B₁) on a tensor-product representation and proves
+C² = 4I - [A₀,A₁] ⊗ [B₀,B₁]. This file proves the corresponding
+algebraic identity in a single unital ring with the two party
+subalgebras represented by commuting elements. That is an algebraic
+commuting-representation form of the displayed identity; it does not
+construct the tensor-product algebra or its canonical embeddings.
 
-The operator-norm estimate yielding 2√2 for arbitrary observables
-is not proved here.
+The scalar deterministic identity and local-hidden-variable bound
+in (178), and the operator-norm estimate yielding 2√2 in (181), are
+not proved in this module.
 -/
 
 namespace CRPCRD
