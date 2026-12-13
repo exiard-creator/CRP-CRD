@@ -247,7 +247,7 @@ theorem finiteComplexPureKernelOperator_conjugate_state_eigen
         ∑ i, Complex.normSq (ψ i) := by
     apply Finset.sum_congr rfl
     intro i hi
-    rw [mul_comm, ← Complex.normSq_eq_conj_mul_self]
+    exact complexMulStar_eq_normSq (ψ i)
   rw [hpair]
   rfl
 
