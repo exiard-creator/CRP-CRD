@@ -76,7 +76,7 @@ theorem exists_two_axes_complementary
       have hki' : k ∉ insert j ({i} : Finset (Fin n)) := by
         simp [hki, hkj]
       have hthree : ({i, j, k} : Finset (Fin n)).card = 3 := by
-        simp [hji, hki']
+        simp [Finset.card_insert_of_not_mem, hji, hki', hki, hkj]
       exact hcard.trans (by simp [hthree])
     simp at hbound
     omega
