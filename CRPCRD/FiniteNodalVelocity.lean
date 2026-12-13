@@ -364,8 +364,11 @@ theorem finiteNodalVelocity_normal_projection
     rw [finiteNodalDot3_add_right,
       finiteNodalDot3_smul_right,
       finiteNodalNormalVelocity_orthogonal]
-    field_simp [hnorm]
-    ring
+    have hdot : dot3 (cross3 g h) (cross3 g h) ≠ 0 := by
+      simpa [normSq3] using hnorm
+    rw [show normSq3 (cross3 g h) =
+      dot3 (cross3 g h) (cross3 g h) by rfl]
+    field_simp [hdot]
   rw [hdecomp, hcoef]
   simp [sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
 
