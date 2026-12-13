@@ -384,7 +384,8 @@ theorem pullbackDifferentialForm_const
       (fun _ : Fin k => (0 : F)) ⟨0, hk⟩ (0 : ℝ) (0 : F)
     simpa using h
   ext v
-  simp [pullbackDifferentialForm, fderiv_const, hω]
+  change (ω c) (fun _ : Fin k => (0 : F)) = 0
+  exact hω
 
 /-- The identity pullback law for arbitrary-degree forms as an
 equality of complete fields. -/
