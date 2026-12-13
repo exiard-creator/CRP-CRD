@@ -852,7 +852,12 @@ theorem blochBall_hermitian_roundtrip
     hermitianDensityToBlochBall (blochBallToHermitianDensity ρ) = ρ := by
   cases ρ with
   | mk x y z valid =>
-    simp [blochBallToHermitianDensity, hermitianDensityToBlochBall]
+    simp only [blochBallToHermitianDensity, hermitianDensityToBlochBall]
+    constructor
+    · ring
+    constructor
+    · ring
+    · ring
 
 /--
 Rank-one intensity on Hermitian matrix data. The encoded matrix is
