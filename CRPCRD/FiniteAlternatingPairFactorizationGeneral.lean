@@ -148,6 +148,7 @@ theorem pairBilinear_basis_sum
   rw [pairVecN_basis_expansion u]
   simp only [map_sum, map_smul]
   simp only [Finset.smul_sum, smul_smul]
+  rw [Finset.sum_comm]
   simp [mul_comm]
 
 /-- Swapping the two summation indices and using skew-symmetry
