@@ -145,7 +145,7 @@ theorem pairBilinear_basis_sum
         (pairCoordinateBasisN j)) = R u v := by
   conv_rhs =>
     rw [pairVecN_basis_expansion u, pairVecN_basis_expansion v]
-  simp only [map_sum, map_smul, smul_smul]
+  simp only [map_sum, map_smul, smul_smul, Finset.smul_sum]
   conv_rhs =>
     rw [Finset.sum_comm]
   simp only [mul_comm]
