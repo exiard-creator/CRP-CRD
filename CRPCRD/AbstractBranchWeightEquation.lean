@@ -307,7 +307,8 @@ theorem squaredRadiusBranchProfile_eq_at_limit_of_rational_sequence
       Filter.Tendsto (fun n =>
         squaredRadiusBranchProfile f (q n)) atTop (nhds x) := by
     simpa [hsequence] using hq_limit
-  letI : Filter.NeBot (Filter.atTop : Filter ℕ) := Filter.atTop_neBot
+  have hne : NeBot (Filter.atTop : Filter ℕ) := Filter.atTop_neBot
+  letI : NeBot (Filter.atTop : Filter ℕ) := hne
   exact tendsto_nhds_unique hprofile_limit hidentity_limit
 
 
