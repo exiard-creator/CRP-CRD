@@ -1,23 +1,3 @@
-# Leanビルド診断ログと修正状況
-
-## 現在の作業状態（2026-12-13）
-
-以下の診断ログは、今回の追加修正を反映する前のビルド結果です。ログ上の失敗は8モジュールです。今回、ログの型・式・tactic診断に基づき、該当ソースを再修正しました。**修正後のLean 4.19.0 / mathlib v4.19.0での再ビルドは未確認**です。
-
-今回の追加修正：
-- `FiniteComplexPureKernel`: 実数値ノルム二乗の総和を複素数へ写す箇所に `Complex.ofReal_sum` を明示。
-- `SingletCorrelation`: `Complex.I_sq` の簡約を重複させず、初回の `simp` に統合。
-- `FiniteAlternatingPairFactorization4`: 対角ゼロ条件と交代条件を同時に使う形へ整理。前回の過剰な `simp` によるheartbeat超過を避ける。
-- `FiniteCHSHOperator`: 非可換積を左結合形に正規化してから交差可換性・involution条件を適用。
-- `FiniteAlternatingPairFactorizationGeneral`: 入力の第2成分、第1成分の順に線形性で展開。
-- `GaugeTransport`: 可換群の閉路ホロノミー共役式を可換性で直接簡約。
-- `AbstractBranchWeightEquation`: `atTop` の非空フィルター型クラスを `Filter.NeBot` と明示。
-- `FiniteDensityReadout`: trace-one条件を使う座標恒等式を `ring_nf` で整理。
-
-この段階では、上記のいずれも修正後ビルドで解消したとは判定していません。ログ後半は今回の変更前の記録として保持しています。GitHub Actionsは使用していません。
-
----
-
 ⚠ [6665/6767] Replayed CRPCRD.FiniteTransverseShearEvolution
 warning: .\.\.\.\CRPCRD\FiniteTransverseShearEvolution.lean:57:5: unused variable `hzero`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
@@ -206,7 +186,7 @@ warning: .\.\.\.\CRPCRD\GeneralGroupTransportPullback.lean:41:0: automatically i
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Group G] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6726/6767] Replayed CRPCRD.FiniteNodalDegreeBalance
+⚠ [6725/6767] Replayed CRPCRD.FiniteNodalDegreeBalance
 warning: .\.\.\.\CRPCRD\FiniteNodalDegreeBalance.lean:35:6: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteNodalDegreeBalance.lean:35:6: 'ring' tactic does nothing
@@ -217,14 +197,14 @@ warning: .\.\.\.\CRPCRD\FiniteNodalDegreeBalance.lean:44:6: 'ring' tactic does n
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\FiniteNodalDegreeBalance.lean:78:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6733/6767] Replayed CRPCRD.FinitePairwiseCocycleCounterexample
+⚠ [6732/6767] Replayed CRPCRD.FinitePairwiseCocycleCounterexample
 warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:64:2: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: 'decide' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6737/6767] Replayed CRPCRD.AbstractIndependence
+⚠ [6736/6767] Replayed CRPCRD.AbstractIndependence
 warning: .\.\.\.\CRPCRD\AbstractIndependence.lean:81:45: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\AbstractIndependence.lean:103:45: this tactic is never executed
@@ -237,7 +217,54 @@ warning: .\.\.\.\CRPCRD\AbstractIndependence.lean:103:45: 'ring' tactic does not
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\AbstractIndependence.lean:125:45: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-✖ [6738/6767] Building CRPCRD.FiniteCHSHOperator
+✖ [6737/6767] Building CRPCRD.FiniteComplexPureKernel
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteComplexPureKernel.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteComplexPureKernel.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteComplexPureKernel.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteComplexPureKernel.c --json
+error: .\.\.\.\CRPCRD\FiniteComplexPureKernel.lean:193:14: no goals to be solved
+error: .\.\.\.\CRPCRD\FiniteComplexPureKernel.lean:176:30: unsolved goals
+case calc.step
+N : ℕ
+ψ f : Fin N → ℂ
+⊢ (∑ j, ↑(Complex.normSq (ψ j))) * ∑ k, ψ k * f k = ↑(∑ j, Complex.normSq (ψ j)) * ∑ j, ψ j * f j
+error: Lean exited with code 1
+⚠ [6740/6767] Replayed CRPCRD.FiniteReferenceRoutedKernel
+warning: .\.\.\.\CRPCRD\FiniteReferenceRoutedKernel.lean:221:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6741/6767] Replayed CRPCRD.FiniteComplexDirichlet
+warning: .\.\.\.\CRPCRD\FiniteComplexDirichlet.lean:98:18: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\FiniteComplexDirichlet.lean:98:18: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [6743/6767] Replayed CRPCRD.FiniteRotationCommutant
+warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:165:38: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:168:38: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:165:38: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:168:38: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:177:41: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:177:41: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:186:41: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:186:41: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:195:41: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:195:41: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [6744/6767] Replayed CRPCRD.FiniteThreeDimensionalBivectorClassification
+warning: .\.\.\.\CRPCRD\FiniteThreeDimensionalBivectorClassification.lean:33:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\FiniteThreeDimensionalBivectorClassification.lean:43:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\FiniteThreeDimensionalBivectorClassification.lean:121:31: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\FiniteThreeDimensionalBivectorClassification.lean:121:31: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+✖ [6749/6767] Building CRPCRD.FiniteCHSHOperator
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteCHSHOperator.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteCHSHOperator.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteCHSHOperator.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteCHSHOperator.c --json
 error: .\.\.\.\CRPCRD\FiniteCHSHOperator.lean:48:46: unsolved goals
 R : Type u_1
@@ -269,56 +296,18 @@ hA₁B₁ : A₁ * B₁ = B₁ * A₁
     4 • 1 +
       (-1 • (A₀ * (A₁ * (B₀ * B₁))) + (A₁ * (A₀ * (B₀ * B₁)) + (A₀ * (A₁ * (B₁ * B₀)) + -1 • (A₁ * (A₀ * (B₁ * B₀))))))
 error: Lean exited with code 1
-⚠ [6739/6767] Replayed CRPCRD.FiniteReferenceRoutedKernel
-warning: .\.\.\.\CRPCRD\FiniteReferenceRoutedKernel.lean:221:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6740/6767] Replayed CRPCRD.FiniteComplexDirichlet
-warning: .\.\.\.\CRPCRD\FiniteComplexDirichlet.lean:98:18: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\FiniteComplexDirichlet.lean:98:18: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6742/6767] Replayed CRPCRD.FiniteRotationCommutant
-warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:165:38: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:168:38: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:165:38: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:168:38: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:177:41: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:177:41: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:186:41: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:186:41: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:195:41: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:195:41: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6743/6767] Replayed CRPCRD.FiniteThreeDimensionalBivectorClassification
-warning: .\.\.\.\CRPCRD\FiniteThreeDimensionalBivectorClassification.lean:33:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: .\.\.\.\CRPCRD\FiniteThreeDimensionalBivectorClassification.lean:43:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: .\.\.\.\CRPCRD\FiniteThreeDimensionalBivectorClassification.lean:121:31: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\FiniteThreeDimensionalBivectorClassification.lean:121:31: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-✖ [6747/6767] Building CRPCRD.FiniteComplexPureKernel
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteComplexPureKernel.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteComplexPureKernel.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteComplexPureKernel.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteComplexPureKernel.c --json
-error: .\.\.\.\CRPCRD\FiniteComplexPureKernel.lean:176:30: unsolved goals
-case calc.step
-N : ℕ
-ψ f : Fin N → ℂ
-⊢ (∑ j, ↑(Complex.normSq (ψ j))) * ∑ k, ψ k * f k = ↑(∑ j, Complex.normSq (ψ j)) * ∑ j, ψ j * f j
-error: Lean exited with code 1
 ✖ [6750/6767] Building CRPCRD.SingletCorrelation
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\SingletCorrelation.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\SingletCorrelation.olean -i .\.\.lake\build\lib\lean\CRPCRD\SingletCorrelation.ilean -c .\.\.lake\build\ir\CRPCRD\SingletCorrelation.c --json
-error: .\.\.\.\CRPCRD\SingletCorrelation.lean:43:4: simp made no progress
-error: .\.\.\.\CRPCRD\SingletCorrelation.lean:43:4: simp made no progress
+error: .\.\.\.\CRPCRD\SingletCorrelation.lean:40:39: unsolved goals
+case mk.fst
+a : Vec3
+u v : ℂ
+⊢ ↑(a 2) ^ 2 * u + (u * ↑(a 0) ^ 2 - u * Complex.I ^ 2 * ↑(a 1) ^ 2) = ↑(a 2) ^ 2 * u + u * ↑(a 0) ^ 2 + u * ↑(a 1) ^ 2
+
+case mk.snd
+a : Vec3
+u v : ℂ
+⊢ ↑(a 0) ^ 2 * v - Complex.I ^ 2 * ↑(a 1) ^ 2 * v + ↑(a 2) ^ 2 * v = ↑(a 0) ^ 2 * v + ↑(a 1) ^ 2 * v + ↑(a 2) ^ 2 * v
 warning: .\.\.\.\CRPCRD\SingletCorrelation.lean:158:11: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: .\.\.\.\CRPCRD\SingletCorrelation.lean:158:2: 'norm_num' tactic does nothing
@@ -326,26 +315,11 @@ note: this linter can be disabled with `set_option linter.unusedTactic false`
 error: Lean exited with code 1
 ✖ [6754/6767] Building CRPCRD.FiniteAlternatingPairFactorization4
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteAlternatingPairFactorization4.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteAlternatingPairFactorization4.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteAlternatingPairFactorization4.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteAlternatingPairFactorization4.c --json
-error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorization4.lean:99:2: tactic 'simp' failed, nested error:
-(deterministic) timeout at `simp`, maximum number of heartbeats (200000) has been reached
-Use `set_option maxHeartbeats <num>` to set the limit.
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorization4.lean:98:2: simp made no progress
 error: Lean exited with code 1
 ✖ [6755/6767] Building CRPCRD.GaugeTransport
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\GaugeTransport.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\GaugeTransport.olean -i .\.\.lake\build\lib\lean\CRPCRD\GaugeTransport.ilean -c .\.\.lake\build\ir\CRPCRD\GaugeTransport.c --json
-error: .\.\.\.\CRPCRD\GaugeTransport.lean:310:4: invalid 'calc' step, left-hand side is
-  h start * (pathTransport g start vertices).1 *
-    @Inv.inv G
-      (@InvOneClass.toInv G
-        (@DivInvOneMonoid.toInvOneClass G (@DivisionMonoid.toDivInvOneMonoid G DivisionCommMonoid.toDivisionMonoid)))
-      (h start) : G
-but is expected to be
-  h start * (pathTransport g start vertices).1 *
-    @Inv.inv G
-      (@InvOneClass.toInv G
-        (@DivInvOneMonoid.toInvOneClass G (@DivisionMonoid.toDivInvOneMonoid G Group.toDivisionMonoid)))
-      (h start) : G
+error: .\.\.\.\CRPCRD\GaugeTransport.lean:309:2: simp made no progress
 error: Lean exited with code 1
 ✖ [6756/6767] Building CRPCRD.AbstractBranchWeightEquation
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\AbstractBranchWeightEquation.olean -i .\.\.lake\build\lib\lean\CRPCRD\AbstractBranchWeightEquation.ilean -c .\.\.lake\build\ir\CRPCRD\AbstractBranchWeightEquation.c --json
@@ -353,29 +327,20 @@ warning: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:68:13: unused variable
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:147:6: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:310:8: failed to synthesize
-  atTop.NeBot
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:310:44: type mismatch
+  Filter.atTop_neBot
+has type
+  Filter.atTop.NeBot : Prop
+but is expected to have type
+  atTop.NeBot : Prop
 error: Lean exited with code 1
 ✖ [6759/6767] Building CRPCRD.FiniteAlternatingPairFactorizationGeneral
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteAlternatingPairFactorizationGeneral.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteAlternatingPairFactorizationGeneral.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteAlternatingPairFactorizationGeneral.c --json
 warning: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:98:4: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 info: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:135:4: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:145:45: unsolved goals
-n : ℕ
-W : Type u_1
-inst✝¹ : AddCommGroup W
-inst✝ : Module ℝ W
-R : PairVecN n →ₗ[ℝ] PairVecN n →ₗ[ℝ] W
-u v : PairVecN n
-⊢ ∑ x, v x • (∑ x, u x • R (pairCoordinateBasisN x)) (pairCoordinateBasisN x) =
-    ∑ i,
-      ∑ j,
-        ((∑ i, u i • pairCoordinateBasisN i) i * (∑ i, v i • pairCoordinateBasisN i) j) •
-          (R (pairCoordinateBasisN i)) (pairCoordinateBasisN j)
-warning: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:193:5: unused variable `hzero`
+error: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:150:2: simp made no progress
+warning: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:196:5: unused variable `hzero`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 error: Lean exited with code 1
 ✖ [6761/6767] Building CRPCRD.FiniteDensityReadout
@@ -436,29 +401,16 @@ warning: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:353:52: 'first
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:795:64: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-info: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:847:33: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:847:33: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:845:36: unsolved goals
-case mk.left
-a d re im : ℝ
-trace_one : a + d = 1
-positive : re ^ 2 + im ^ 2 ≤ a * d
-⊢ 1 / 2 + a * (1 / 2) + d * (-1 / 2) = a
-
-case mk.right
-a d re im : ℝ
-trace_one : a + d = 1
-positive : re ^ 2 + im ^ 2 ≤ a * d
-⊢ 1 / 2 + a * (-1 / 2) + d * (1 / 2) = d
+info: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:856:20: Try this: ring_nf
 error: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:854:19: unsolved goals
-case mk
+case mk.right
 x y z : ℝ
 valid : x ^ 2 + y ^ 2 + z ^ 2 ≤ 1
-⊢ 2 * (x / 2) = x ∧ 2 * (y / 2) = y ∧ (1 + z) / 2 - (1 - z) / 2 = z
+⊢ True ∧ True
 error: Lean exited with code 1
 Some required builds logged failures:
-- CRPCRD.FiniteCHSHOperator
 - CRPCRD.FiniteComplexPureKernel
+- CRPCRD.FiniteCHSHOperator
 - CRPCRD.SingletCorrelation
 - CRPCRD.FiniteAlternatingPairFactorization4
 - CRPCRD.GaugeTransport
