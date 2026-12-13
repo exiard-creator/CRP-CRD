@@ -350,7 +350,22 @@ theorem finiteNodalVelocity_normal_projection
       finiteNodalNormalVelocity g h dbdt dcdt := by
   have hdecomp := finiteNodalVelocity_decomposition
     g h v dbdt dcdt hg hindependent hreal himaginary
-  rw [hdecomp]
+  have hT : cross3 g h ≠ 0 :=
+    finiteNodalDirection_ne_zero g h hg hindependent
+  have hnorm : normSq3 (cross3 g h) ≠ 0 := by
+    intro hz
+    exact hT ((normSq3_eq_zero_iff (cross3 g h)).mp hz)
+  have hcoef :
+      finiteNodalTangentialCoefficient g h
+        (finiteNodalNormalVelocity g h dbdt dcdt +
+          finiteNodalTangentialCoefficient g h v • cross3 g h) =
+        finiteNodalTangentialCoefficient g h v := by
+    dsimp [finiteNodalTangentialCoefficient]
+    rw [finiteNodalDot3_add_right,
+      finiteNodalDot3_smul_right,
+      finiteNodalNormalVelocity_orthogonal]
+    field_simp [hnorm]
+  rw [hdecomp, hcoef]
   simp [sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
 
 
