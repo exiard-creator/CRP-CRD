@@ -612,17 +612,16 @@ bounds the normalized sampled trace in [0,1]. Separately,
 `FiniteComplexPositiveKernel.lean` proves that the actual sampled
 matrix trace is nonnegative and is no larger than the original trace
 when all sampling weights lie in [0,1]. This is a finite
-sesquilinear specialization consistent with the absolute-square
-proof, not a claim that the source's unconjugated formulas as printed
-are correct. The continuum complex integral operator and its
-measure-theoretic rank-one statement remain unformalized.
+sesquilinear specialization matching the source's displayed
+Hermitian convention after the explicit feature substitution
+ψ_code = conj(Ψ_source). The continuum complex integral operator and
+its measure-theoretic rank-one statement remain unformalized.
 
 The earlier `FinitePureKernel.lean` real-valued algebra separately
 proves the corresponding real rank-one composition, eigenvector,
 nullspace, generated-range, and normalized projection identities.
 Neither finite module constructs the continuum integral operator
-or resolves which corrected complex convention the source author
-intended.
+or its measure-theoretic rank-one proof.
 
 ### Proposition 4.3 — finite complex weighted-kernel sampling
 
