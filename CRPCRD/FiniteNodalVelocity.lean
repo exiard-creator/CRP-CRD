@@ -335,7 +335,7 @@ theorem finiteNodalTangentialCoefficient_add_tangent
     finiteNodalDot3_smul_right]
   have hdot : dot3 (cross3 g h) (cross3 g h) ≠ 0 := by
     simpa [normSq3] using hnorm
-  field_simp [hdot]
+  field_simp [hnorm]
   ring
 
 /-- Removing the tangential projection from any velocity satisfying
@@ -351,7 +351,7 @@ theorem finiteNodalVelocity_normal_projection
   have hdecomp := finiteNodalVelocity_decomposition
     g h v dbdt dcdt hg hindependent hreal himaginary
   rw [hdecomp]
-  exact add_sub_cancel_right _ _
+  abel
 
 
 end
