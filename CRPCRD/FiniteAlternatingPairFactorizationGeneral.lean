@@ -90,7 +90,10 @@ theorem pairBivectorN_basis_expansion {n : ℕ}
     rw [Finset.sum_comm]
     simp [eq_comm, Finset.sum_ite_eq', Finset.sum_ite_eq]
   simp only [smul_eq_mul, mul_sub, Finset.sum_sub_distrib]
-  rw [hfirst, hsecond, b.2 l k]
+  rw [hfirst]
+  rw [Finset.sum_comm]
+  rw [hsecond]
+  rw [b.2 l k]
   ring_nf
 
 /-- Canonical factor map associated with a bilinear pair readout. -/
@@ -236,6 +239,7 @@ theorem alternatingPairFactorN_unique
       apply Subtype.ext
       funext i j
       simp [pairWedgeN]
+      ring
     rw [← hL, hw, map_zero]
   have hskew : ∀ u v, R u v = -R v u := by
     intro u v
@@ -258,7 +262,7 @@ theorem alternatingPairFactorN_unique
           hL _ _
     _ = alternatingPairFactorN R
         (pairWedgeN (pairCoordinateBasisN i) (pairCoordinateBasisN j)) :=
-          (alternatingPairFactorN_factors R hzero hskew _ _).symm
+          (alternatingPairFactorN_factors R hzero hskew _ _).symm)
 
 /-- General finite-dimensional coordinate form of Theorem 13.1:
 every bilinear alternating pair relation factors uniquely through
