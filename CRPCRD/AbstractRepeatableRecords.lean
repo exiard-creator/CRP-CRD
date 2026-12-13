@@ -77,7 +77,7 @@ theorem abstractRepeatableRecord_orthogonal
     (hψ : U.toFun (ψ, A₀) = (ψ, Aψ))
     (hϕ : U.toFun (ϕ, A₀) = (ϕ, Aϕ))
     (hA₀ : U.apparatusOverlap A₀ A₀ = 1)
-    (hrecord : Complex.norm (U.apparatusOverlap Aψ Aϕ) < 1) :
+    (hrecord : ‖U.apparatusOverlap Aψ Aϕ‖ < 1) :
     U.systemOverlap ψ ϕ = 0 := by
   exact abstractOverlap_eq_zero_of_abs_right_lt_one
     (U.systemOverlap ψ ϕ) (U.apparatusOverlap Aψ Aϕ)
