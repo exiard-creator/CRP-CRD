@@ -829,3 +829,38 @@ Some required builds logged failures:
 - CRPCRD.FiniteComplexDirichlet
 - CRPCRD.FiniteThreeDimensionalBivectorClassification
 error: build failed
+
+---
+
+## Latest follow-up repairs (after the 17-module build log above)
+
+The following source files were revised against the diagnostics in that log. These are source-level repairs only; they have **not** been confirmed by a subsequent Lean 4.19.0 build.
+
+- `FiniteTwoPathInterference`: completed the integer-turn angle equality.
+- `FiniteCHSHOperator`: supplied both directions of the cross-party commutation relations to the noncommutative normalization.
+- `FiniteAlternatingPairFactorizationGeneral`: revised basis-expansion rewriting and the uniqueness proof through the skew-matrix basis.
+- `FiniteGeneralDimensionalBivectorNoReturn`: made the three-distinct-coordinate cardinality calculation explicit.
+- `FiniteHermitianCurrent`: derived antisymmetry from the imaginary part of the conjugate identity.
+- `FiniteNodalVelocity`: made the nonzero tangent norm explicit before clearing the projection denominator.
+- `GaugeTransport`: replaced the failed commutative-normalization step with explicit associativity and commutativity rewrites.
+- `FiniteCurvatureEnergy`: made the adjunction rewrite explicit and completed the scalar rearrangement in the Young estimate.
+- `AbstractBranchWeightEquation`: corrected the `Filter.NeBot` instance type.
+- `FiniteDensityReadout`: simplified the Bloch round-trip validity proof.
+- `SingletCorrelation`: expanded the imaginary-unit constant in the Pauli-square calculation.
+- `FiniteReferenceRoutedKernel`: marked definitions depending on noncomputable Gram kernels as noncomputable and rewrote unit-phase identities through `Complex.normSq`.
+- `FiniteComplexPureKernel`: marked noncomputable definitions, centralized the conjugate/norm identity, and repaired rank-one operator identities.
+- `FiniteComplexDirichlet`: marked the real-valued energy definitions noncomputable and made the zero-energy converse explicit.
+- `FiniteAlternatingPairFactorization4`: replaced invalid codomain extensionality in linearity and supplied the alternating basis relations to the factorization proof.
+- `FiniteThreeDimensionalBivectorClassification`: corrected the cyclic-coordinate formula using the actual cyclic action `(x,y,z) ↦ (y,z,x)`, and corrected the scalar uniqueness equality direction.
+
+### Outstanding source/log mismatch
+
+The build log reports type errors and `sorry` declarations in `AbstractRadialBranchWeight`. The current repository copy of `CRPCRD/AbstractRadialBranchWeight.lean` has no `sorry` or `admit` declarations, and its current line 25/54/38/90/117 contents do not match those diagnostics. The local source used for that build therefore differs from the current GitHub file. This module is intentionally not altered based on a mismatched source listing; the exact local file used for the build must be synchronized before its errors can be repaired reliably.
+
+### Verification status
+
+- Source-level follow-up edits: 16 of the 17 modules in the preceding failure list.
+- `AbstractRadialBranchWeight`: pending exact local-source reconciliation.
+- New build after these edits: not yet run; no compilation success is claimed.
+- Warnings are kept separate from build failures.
+- No GitHub Actions were run.
