@@ -53,7 +53,7 @@ theorem finiteCurvatureEnergyPairing
       -η * ‖D.codifferential curvature‖ ^ 2 +
         coupling * (inner (D.codifferential curvature) source : ℝ) := by
   rw [real_inner_comm curvature (D.d (finiteConnectionVelocity D η coupling curvature source))]
-  rw [D.adjoint]
+  rw [D.adjoint (finiteConnectionVelocity D η coupling curvature source) curvature]
   simp only [finiteConnectionVelocity, map_add, map_smul]
   simp only [inner_add_left, inner_smul_left, real_inner_self_eq_norm_sq]
   rw [real_inner_comm source (D.codifferential curvature)]
@@ -79,18 +79,32 @@ theorem finiteCurvatureEnergyPairing_le
           |coupling| * |(inner (D.codifferential curvature) source : ℝ)| := abs_mul _ _
       _ ≤ |coupling| * (‖D.codifferential curvature‖ * ‖source‖) :=
         mul_le_mul_of_nonneg_left hinner (abs_nonneg coupling)
-  have hsqrt : 0 < Real.sqrt η := Real.sqrt_pos.2 hη
-  have hsqrt_sq : (Real.sqrt η) ^ 2 = η :=
-    Real.sq_sqrt (le_of_lt hη)
   have hyoung :
       |coupling| * (‖D.codifferential curvature‖ * ‖source‖) ≤
         (η / 2) * ‖D.codifferential curvature‖ ^ 2 +
           (coupling ^ 2 / (2 * η)) * ‖source‖ ^ 2 := by
     have hsq := sq_nonneg
-      (Real.sqrt η * ‖D.codifferential curvature‖ -
-        (|coupling| / Real.sqrt η * ‖source‖))
-    nlinarith [sq_abs coupling, sq_nonneg (‖D.codifferential curvature‖),
-      sq_nonneg ‖source‖]
+      (|coupling| * ‖source‖ -
+        η * ‖D.codifferential curvature‖)
+    have hmul :
+        2 * η *
+          (|coupling| * ‖D.codifferential curvature‖ * ‖source‖) ≤
+          η ^ 2 * ‖D.codifferential curvature‖ ^ 2 +
+            coupling ^ 2 * ‖source‖ ^ 2 := by
+      nlinarith [hsq, sq_abs coupling]
+    calc
+      |coupling| * (‖D.codifferential curvature‖ * ‖source‖) =
+          (2 * η *
+            (|coupling| * ‖D.codifferential curvature‖ * ‖source‖)) /
+              (2 * η) := by
+                field_simp [ne_of_gt hη]
+      _ ≤ (η ^ 2 * ‖D.codifferential curvature‖ ^ 2 +
+            coupling ^ 2 * ‖source‖ ^ 2) / (2 * η) :=
+          div_le_div_of_nonneg_right hmul (by positivity)
+      _ = (η / 2) * ‖D.codifferential curvature‖ ^ 2 +
+            (coupling ^ 2 / (2 * η)) * ‖source‖ ^ 2 := by
+          field_simp [ne_of_gt hη]
+          ring
   have hterm :
       coupling * (inner (D.codifferential curvature) source : ℝ) ≤
         |coupling| * (‖D.codifferential curvature‖ * ‖source‖) :=
