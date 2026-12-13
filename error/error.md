@@ -1,3 +1,51 @@
+# ビルドエラーの修正状況
+
+> **このログの位置づけ:** 以下の診断はコミット `579a13137537bd194c4d354bb6ffac6ee7adbf68` 時点のビルド結果です。その後、コミット `5913f02a0cbab494b2c7af56248aa7346fb03c6e` でLeanファイル27個に修正を反映しています。そのため、下記の元ログを現在の未修正エラー一覧として扱うことはできません。
+>
+> **判定基準:** 「修正反映済み」はソースコードへの修正コミットを確認した状態であり、Leanによる再ビルド成功を意味しません。再ビルド結果を受け取るまでは「ビルド確認済み」とは判定しません。
+
+| モジュール | 現在の判定 |
+|---|---|
+| `CRPCRD.FiniteSpectralSectors` | 修正反映済み（noncomputable を反映）。再ビルド未確認 |
+| `CRPCRD.AbstractBranchWeightEquation` | 修正反映済み（nhds の参照を修正）。再ビルド未確認 |
+| `CRPCRD.FiniteDimensionalIsometryExtension` | 修正反映済み（内積の記法・適用を修正）。再ビルド未確認 |
+| `CRPCRD.FiniteDimensionalOrthogonalUnit` | 修正反映済み（内積の記法・構文を修正）。再ビルド未確認 |
+| `CRPCRD.FiniteGeneralDimensionalStabilizer` | 修正反映済み（座標場合分け・固定ベクトル証明を修正）。再ビルド未確認 |
+| `CRPCRD.FiniteAlternatingPairFactorizationGeneral` | 修正反映済み（基底展開・双線形写像の証明を再構成）。再ビルド未確認 |
+| `CRPCRD.FiniteCurvatureEnergy` | 修正反映済み（内積の型推論・ペアリングを修正）。再ビルド未確認 |
+| `CRPCRD.GaugeTransport` | 修正反映済み（経路輸送の成分ごとの等式を修正）。再ビルド未確認 |
+| `CRPCRD.AbstractRepeatableRecords` | 修正反映済み（複素数の等式・絶対値の証明を修正）。再ビルド未確認 |
+| `CRPCRD.FinitePointerCommutant` | 修正反映済み（線形写像の等式適用を修正）。再ビルド未確認 |
+| `CRPCRD.FiniteComplexPositiveKernel` | 修正反映済み（複素数の実部・二次形式の証明を修正）。再ビルド未確認 |
+| `CRPCRD.FiniteBroadcastRecords` | 前回以前の修正が存在することを確認。今回の差分対象外のため要再確認 |
+| `CRPCRD.FiniteCHSHOperator` | 修正反映済み（作用素の交換関係を整理）。再ビルド未確認 |
+| `CRPCRD.FiniteVectorCalculus` | 修正反映済み（線形性・スカラー倍の証明を整理）。再ビルド未確認 |
+| `CRPCRD.FiniteTwoPathInterference` | 修正反映済み（冗長タクティク・ゼロ値の証明を修正）。再ビルド未確認 |
+| `CRPCRD.FiniteDensityReadout` | 修正反映済み（絶対値境界・構造体等式の証明を修正）。再ビルド未確認 |
+| `CRPCRD.FiniteContinuity` | 修正反映済み（存在しない Finset 補集合 simp を除去）。再ビルド未確認 |
+| `CRPCRD.ObservationKernel` | 修正反映済み（型クラス前提の重複を整理）。再ビルド未確認 |
+| `CRPCRD.FiniteSimplicialCurvature` | 修正反映済み（交代性の向きを修正）。再ビルド未確認 |
+| `CRPCRD.CrossProduct` | 修正反映済み（非負性の証明を変更）。再ビルド未確認 |
+| `CRPCRD.GeneralTwoFormPullback` | 修正反映済み（正次数の前提と零評価の証明を修正）。再ビルド未確認 |
+| `CRPCRD.FiniteHolonomyFeedback` | 修正反映済み（時刻ゼロの接続等式を明示）。再ビルド未確認 |
+| `CRPCRD.GeneralSymmetricImplicitConnection` | 修正反映済み（実数の共役・不等式の証明を修正）。再ビルド未確認 |
+| `CRPCRD.FiniteBranchWeight` | 修正反映済み（冗長タクティク・ノルム等式を修正）。再ビルド未確認 |
+| `CRPCRD.CoordinateExteriorDerivative` | 修正反映済み（precompL の適用と対称性の証明を修正）。再ビルド未確認 |
+| `CRPCRD.FiniteNodalDegreeBalance` | 修正反映済み（平方根を含む定義を noncomputable 化）。再ビルド未確認 |
+| `CRPCRD.GeneralGroupPathLaws` | 修正反映済み（予約語・逆経路の証明を修正）。再ビルド未確認 |
+| `CRPCRD.GeneralGroupQuadrilateralHolonomy` | 修正反映済み（証明終了後の余分なタクティクを除去）。再ビルド未確認 |
+
+## 次回ビルドでの確認事項
+
+1. 上表の「修正反映済み」モジュールを再ビルドし、旧ログの診断が解消したか確認する。
+2. 新しいエラーが出たモジュールは「未修正」に変更し、該当箇所を修正する。
+3. `FiniteBroadcastRecords` は今回の27ファイル差分に含まれていないため、優先して再確認する。
+4. 警告はビルド失敗の原因となったエラーと分けて管理する。
+
+---
+
+# 元のビルドログ
+
 ✖ [6657/6767] Building CRPCRD.FiniteSpectralSectors
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteSpectralSectors.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteSpectralSectors.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteSpectralSectors.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteSpectralSectors.c --json
 error: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:178:4: failed to compile definition, compiler IR check failed at 'CRPCRD.Omnidirectional.finiteModeHeatEvolution._rarg'. Error: depends on declaration 'Real.exp', which has no executable code; consider marking definition as 'noncomputable'
