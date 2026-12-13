@@ -146,7 +146,6 @@ theorem finiteDimensional_alternating_equivariant_return_eq_zero_2
   intro v
   rw [hdecomp u, hdecomp v]
   simp only [map_sum, map_smul]
-  simp only [map_sum, map_smul]
   simp [hbasis]
 
 end CRPCRD.SpatialClosure
