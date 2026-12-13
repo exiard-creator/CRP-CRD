@@ -34,7 +34,7 @@ theorem coordinatePlaneQuarterTurn_basis_fixed_general
   · by_cases hlj : l = j
     · subst l
       simp [coordinatePlaneQuarterTurn, coordinateBasisN,
-        hij, hij.symm, hki, hkj, hkj.symm]
+        hij, hij.symm, hki, hki.symm, hkj, hkj.symm]
     · simp [coordinatePlaneQuarterTurn, coordinateBasisN, hli, hlj]
 
 /-- In dimension at least four, any two distinct coordinate axes
