@@ -80,25 +80,24 @@ theorem finiteComplexGramQuadratic_eq_factorized {N M : ℕ}
               (∑ j, φ j k * c j) := by
                 apply Finset.sum_congr rfl
                 intro i hi
-                exact Finset.mul_sum _ _ _
+                rw [← Finset.mul_sum]
           _ = (∑ i, star (c i) * star (φ i k)) *
-              (∑ j, φ j k * c j) := Finset.sum_mul
-    _ = ∑ k, Complex.normSq (∑ i, c i * φ i k) := by
+              (∑ j, φ j k * c j) := by rw [← Finset.sum_mul]
+    _ = (∑ k, (Complex.normSq (∑ i, c i * φ i k) : ℂ)) := by
         apply Finset.sum_congr rfl
         intro k hk
         have hleft :
             (∑ i, star (c i) * star (φ i k)) =
               star (∑ i, c i * φ i k) := by
-          rw [map_sum]
-          apply Finset.sum_congr rfl
-          intro i hi
-          simp [star_mul]
+          simp only [star_sum, star_mul]
         have hright :
             (∑ j, φ j k * c j) = ∑ j, c j * φ j k := by
           apply Finset.sum_congr rfl
           intro j hj
           ring
         rw [hleft, hright, ← Complex.normSq_eq_conj_mul_self]
+    _ = (↑(∑ k, Complex.normSq (∑ i, c i * φ i k)) : ℂ) := by
+        simp
 
 /-- A finite complex Gram kernel is Hermitian. -/
 theorem finiteComplexGramKernel_hermitian {N M : ℕ}
@@ -107,11 +106,10 @@ theorem finiteComplexGramKernel_hermitian {N M : ℕ}
       star (finiteComplexGramKernel φ i j) := by
   classical
   unfold finiteComplexGramKernel
-  rw [map_sum]
+  simp only [star_sum]
   apply Finset.sum_congr rfl
   intro k hk
-  simp [star_mul]
-  ring
+  simp [star_mul, mul_comm]
 
 /-- Every finite complex Gram quadratic form is real and nonnegative. -/
 theorem finiteComplexGramKernel_positive {N M : ℕ}
@@ -144,7 +142,9 @@ theorem finiteComplexGramKernel_commonPhase_invariant
       finiteComplexGramKernel φ i j := by
   unfold finiteComplexGramKernel
   have hθ' : star θ * θ = 1 := by
-    simpa [Complex.normSq_eq_conj_mul_self] using hθ
+    have hθc : (Complex.normSq θ : ℂ) = 1 := by exact_mod_cast hθ
+    rw [Complex.normSq_eq_conj_mul_self] at hθc
+    simpa using hθc
     norm_num
   calc
     (∑ k, star (θ * φ i k) * (θ * φ j k)) =
@@ -176,7 +176,9 @@ theorem finiteComplexGramKernel_coordinatePhase_invariant
   unfold finiteComplexGramKernel
   have hθ' : ∀ k, star (θ k) * θ k = 1 := by
     intro k
-    simpa [Complex.normSq_eq_conj_mul_self] using hθ k
+    have hθc : (Complex.normSq (θ k) : ℂ) = 1 := by exact_mod_cast hθ k
+    rw [Complex.normSq_eq_conj_mul_self] at hθc
+    simpa using hθc
     norm_num
   calc
     (∑ k, star (θ k * φ i k) *
@@ -221,7 +223,7 @@ theorem finiteComplexGramKernel_unitaryFeatureChange_invariant
           (star (U k l) * U m l) := by
             apply Finset.sum_congr rfl
             intro l hl
-            rw [map_sum, Finset.sum_mul]
+            simp only [star_sum, Finset.sum_mul, Finset.mul_sum]
             apply Finset.sum_congr rfl
             intro k hk
             rw [Finset.mul_sum]
@@ -307,7 +309,7 @@ theorem finiteComplexGramKernel_isometricFeatureEmbedding_invariant
           (star (U k l) * U m l) := by
             apply Finset.sum_congr rfl
             intro l hl
-            rw [map_sum, Finset.sum_mul]
+            simp only [star_sum, Finset.sum_mul, Finset.mul_sum]
             apply Finset.sum_congr rfl
             intro k hk
             rw [Finset.mul_sum]
