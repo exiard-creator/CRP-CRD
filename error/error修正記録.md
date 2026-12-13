@@ -177,3 +177,33 @@
 - `FiniteDensityReadout` の修正は、構造体等式を `congr 1` で分解し、座標等式を環計算で処理するもの。定理文・構造体の条件は変更していない。
 - これは個別モジュールの成功確認であり、プロジェクト全体の `lake build` 成功を意味しない。
 - 次の確認: プロジェクトルートで `lake build` を実行し、全体ビルド結果を確認する。全体成功までは README / SOURCE_AUDIT の完了表記を変更しない。
+
+
+## 2026-12-14 — 全体ビルド再確認
+
+- 最新 `error/error.md` のGit blob SHA: `fd415d481a7317285f97299eec0e7e277017e67a`
+- 全体ビルド: 6767 targets中で失敗。警告は今回の修正対象外。
+- `FiniteDensityReadout` は失敗一覧から消えた。利用者からも `lake build CRPCRD.FiniteDensityReadout` 成功の報告を受領済み。
+- ただし、全体ビルドでは次の6モジュールが失敗:
+  1. `FiniteCHSHOperator`
+  2. `AbstractBranchWeightEquation`
+  3. `FiniteComplexPureKernel`
+  4. `FiniteDiagonalPOVM`
+  5. `FiniteUnitaryFeedback`
+  6. `FiniteAlternatingPairFactorization4`
+
+### 今回の診断概要
+
+- `FiniteCHSHOperator`: 51行付近で未解決ゴール。残存式は4つの非可換積 `A₀(A₁(B₀B₁))`、`A₁(A₀(B₀B₁))`、および `B₀,B₁` を逆順にした対応項。現在の `try simp_rw` と `noncomm_ring` では交差可換性を必要な形で使えていない。
+- `AbstractBranchWeightEquation`: 311行で `atTop.NeBot` の型クラス合成失敗が継続。前回の `Filter.NeBot` 指定では解決していない。
+- `FiniteComplexPureKernel`: 192行の `congrArg` は、総和の積を積の総和へ変換する段階を飛ばしており、期待型と一致しない。176行の総和因子分解と199行のスカラー作用・キャスト変換も未解決。
+- `FiniteDiagonalPOVM`: `FiniteHermitianDensity2` が構造体ではなく未解決の型変数として現れ、フィールド記法・構造体リテラル・補題参照が連鎖的に失敗。40行の `finiteHermitianDensity_a_nonneg` も未知識別子。さらに76・82行などに `sorry` 警告が出ているため、未完成の証明を残さない方針に従い、単なるビルド修正だけでなく定義・依存関係と証明の完全性を確認する必要がある。
+- `FiniteUnitaryFeedback`: 27行で `Real.cos` を使う定義の実行可能性エラー（noncomputable指定の要否）。74・296行で `FiniteHermitianDensity2` のext定理不在。99行simp no progress、139行 positivity goal不一致、150行 no goals、163行 `mul_le_mul` の不等式仮定型不一致、168行以降に多数の `λ` 構文エラーが連鎖している。構文エラーの先頭を直してから後続診断を再取得する必要がある。
+- `FiniteAlternatingPairFactorization4`: 105行で、目標側の基底ベクトルが `![1,0,0,0]` 等へ展開されている一方、仮定 `h00` 等は `basis4_0` 等のままなので rewrite できない。
+
+### 作業上の扱い
+
+- 今回の全体ビルドは失敗。成功扱いにしない。
+- 5件から6件に増えたのは、全体ビルドで新たに `FiniteDiagonalPOVM` と `FiniteUnitaryFeedback` が失敗したため。これらを既存5件の修正失敗と混同しない。
+- 個別モジュールごとに診断を解消し、各 `lake build CRPCRD.<Module>` の成功を確認してから次へ進む。
+- 現時点では、全体ビルド成功前のREADME / SOURCE_AUDITの完了表記変更は行わない。
