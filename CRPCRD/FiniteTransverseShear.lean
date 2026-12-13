@@ -61,7 +61,7 @@ theorem finiteTransverseShear_orthogonal_velocity
   unfold finiteTransverseShear
   rw [finiteDot3_smul_right]
   rw [dot3_cross3_cyclic, cross3_self]
-  simp
+  simp [dot3]
 
 /-- The logarithmic-density/current expression reproduces the
 density-gradient/velocity shear whenever ρ is nonzero. -/
