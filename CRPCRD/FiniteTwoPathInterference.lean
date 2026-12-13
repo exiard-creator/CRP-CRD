@@ -312,7 +312,7 @@ theorem twoPathAnglePhase_eq_one_iff_integer_turns
   · rintro ⟨n, hn⟩
     refine ⟨n, ?_⟩
     rw [hn]
-    rfl
+    ring
 
 /-- The dark-fringe readout is recovered precisely away from
 integer full-turn phase shifts. -/
