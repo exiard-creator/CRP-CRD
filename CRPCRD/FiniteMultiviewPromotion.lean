@@ -137,7 +137,6 @@ theorem finiteMultiview_error_bound_squared
   have hres : H xhat - b = H e := by
     dsimp [e]
     rw [map_sub, hnormal]
-    rfl
   by_cases he : e = 0
   · have hx : xhat = xstar := by
       dsimp [e] at he
