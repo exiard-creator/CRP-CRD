@@ -83,8 +83,9 @@ theorem finiteComplexPureKernel_commonScalar_scale
           simp only [star_mul]
           ring
     _ = (Complex.normSq θ : ℂ) * (star (ψ i) * ψ j) := by
-          change star θ * θ = (Complex.normSq θ : ℂ)
-          exact Complex.normSq_eq_conj_mul_self.symm
+          exact congrArg
+            (fun z : ℂ => z * (star (ψ i) * ψ j))
+            Complex.normSq_eq_conj_mul_self.symm
 
 
 /-- The finite complex operator associated with the pure kernel. -/
@@ -261,9 +262,11 @@ theorem finiteComplexPureKernelOperator_conjugate_state_eigen
   rw [finiteComplexPureKernelOperator_factorization]
   have hpair := complexMulStar_sum_eq_normSq_sum ψ
   rw [hpair]
-  congr 1
-  exact (Complex.ofReal_sum Finset.univ
-    (fun i : Fin N => Complex.normSq (ψ i))).symm
+  ext i
+  simp only [Pi.smul_apply, smul_eq_mul]
+  exact congrArg (fun z : ℂ => z * star (ψ i))
+    (Complex.ofReal_sum Finset.univ
+      (fun j : Fin N => Complex.normSq (ψ j))).symm
 
 /-- A nonzero normalized pure state has a nonzero one-dimensional
 operator range and a unit eigenvalue on its conjugate feature vector. -/
