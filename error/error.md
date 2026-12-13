@@ -1,3 +1,23 @@
+# Leanビルド診断ログと修正状況
+
+## 現在の作業状態（2026-12-13）
+
+以下の診断ログは、今回の追加修正を反映する前のビルド結果です。ログ上の失敗は8モジュールです。今回、ログの型・式・tactic診断に基づき、該当ソースを再修正しました。**修正後のLean 4.19.0 / mathlib v4.19.0での再ビルドは未確認**です。
+
+今回の追加修正：
+- `FiniteComplexPureKernel`: 実数値ノルム二乗の総和を複素数へ写す箇所に `Complex.ofReal_sum` を明示。
+- `SingletCorrelation`: `Complex.I_sq` の簡約を重複させず、初回の `simp` に統合。
+- `FiniteAlternatingPairFactorization4`: 対角ゼロ条件と交代条件を同時に使う形へ整理。前回の過剰な `simp` によるheartbeat超過を避ける。
+- `FiniteCHSHOperator`: 非可換積を左結合形に正規化してから交差可換性・involution条件を適用。
+- `FiniteAlternatingPairFactorizationGeneral`: 入力の第2成分、第1成分の順に線形性で展開。
+- `GaugeTransport`: 可換群の閉路ホロノミー共役式を可換性で直接簡約。
+- `AbstractBranchWeightEquation`: `atTop` の非空フィルター型クラスを `Filter.NeBot` と明示。
+- `FiniteDensityReadout`: trace-one条件を使う座標恒等式を `ring_nf` で整理。
+
+この段階では、上記のいずれも修正後ビルドで解消したとは判定していません。ログ後半は今回の変更前の記録として保持しています。GitHub Actionsは使用していません。
+
+---
+
 ⚠ [6665/6767] Replayed CRPCRD.FiniteTransverseShearEvolution
 warning: .\.\.\.\CRPCRD\FiniteTransverseShearEvolution.lean:57:5: unused variable `hzero`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
