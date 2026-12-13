@@ -145,7 +145,6 @@ theorem finiteComplexGramKernel_commonPhase_invariant
     have hθc : (Complex.normSq θ : ℂ) = 1 := by exact_mod_cast hθ
     rw [Complex.normSq_eq_conj_mul_self] at hθc
     simpa using hθc
-    norm_num
   calc
     (∑ k, star (θ * φ i k) * (θ * φ j k)) =
       ∑ k, (star θ * θ) *
@@ -179,7 +178,6 @@ theorem finiteComplexGramKernel_coordinatePhase_invariant
     have hθc : (Complex.normSq (θ k) : ℂ) = 1 := by exact_mod_cast hθ k
     rw [Complex.normSq_eq_conj_mul_self] at hθc
     simpa using hθc
-    norm_num
   calc
     (∑ k, star (θ k * φ i k) *
         (θ k * φ j k)) =
@@ -221,15 +219,7 @@ theorem finiteComplexGramKernel_unitaryFeatureChange_invariant
       ∑ l, ∑ k, ∑ m,
         (star (φ i k) * φ j m) *
           (star (U k l) * U m l) := by
-            apply Finset.sum_congr rfl
-            intro l hl
-            simp only [star_sum, Finset.sum_mul, Finset.mul_sum]
-            apply Finset.sum_congr rfl
-            intro k hk
-            rw [Finset.mul_sum]
-            apply Finset.sum_congr rfl
-            intro m hm
-            simp only [star_mul]
+            simp only [star_sum, Finset.sum_mul, Finset.mul_sum, star_mul]
             ring
     _ = ∑ k, ∑ m, ∑ l,
         (star (φ i k) * φ j m) *
@@ -307,15 +297,7 @@ theorem finiteComplexGramKernel_isometricFeatureEmbedding_invariant
       ∑ l, ∑ k, ∑ m,
         (star (φ i k) * φ j m) *
           (star (U k l) * U m l) := by
-            apply Finset.sum_congr rfl
-            intro l hl
-            simp only [star_sum, Finset.sum_mul, Finset.mul_sum]
-            apply Finset.sum_congr rfl
-            intro k hk
-            rw [Finset.mul_sum]
-            apply Finset.sum_congr rfl
-            intro m hm
-            simp only [star_mul]
+            simp only [star_sum, Finset.sum_mul, Finset.mul_sum, star_mul]
             ring
     _ = ∑ k, ∑ m, ∑ l,
         (star (φ i k) * φ j m) *
@@ -402,7 +384,7 @@ theorem finiteWeightedSampleGramKernel_eq_gram
         (fun i k => (Real.sqrt (w.value i) : ℂ) * φ i k) := by
   funext i j
   simp [finiteWeightedSampleKernel, finiteComplexGramKernel,
-    star_mul]
+    star_mul, Finset.mul_sum, Finset.sum_mul, Complex.star_def]
   ring
 
 
