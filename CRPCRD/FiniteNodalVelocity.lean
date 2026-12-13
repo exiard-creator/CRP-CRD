@@ -260,6 +260,7 @@ theorem finiteNodalVelocity_decomposition
       hg hindependent hreal' himaginary' htangent'
   dsimp [vperp, c, finiteNodalTangentialCoefficient] at hnormal ⊢
   rw [← hnormal]
+  simp [sub_add_cancel]
 
 
 
@@ -284,8 +285,10 @@ theorem finiteNodalTangentialCoefficient_unique
     rw [hdecomposition, finiteNodalDot3_add_right,
       finiteNodalNormalVelocity_orthogonal,
       finiteNodalDot3_smul_right]
-    rw [show normSq3 T = dot3 T T by rfl]
+    dsimp [T]
+    rw [show normSq3 (cross3 g h) = dot3 (cross3 g h) (cross3 g h) by rfl]
     ring
+  dsimp [T] at hnorm hprojection
   dsimp [finiteNodalTangentialCoefficient]
   rw [hprojection]
   field_simp [hnorm]
@@ -326,6 +329,7 @@ theorem finiteNodalTangentialCoefficient_add_tangent
   have hnorm : normSq3 T ≠ 0 := by
     intro hz
     exact hT ((normSq3_eq_zero_iff T).mp hz)
+  dsimp [T] at hnorm
   dsimp [finiteNodalTangentialCoefficient]
   rw [finiteNodalDot3_add_right,
     finiteNodalDot3_smul_right]
@@ -345,6 +349,7 @@ theorem finiteNodalVelocity_normal_projection
   have hdecomp := finiteNodalVelocity_decomposition
     g h v dbdt dcdt hg hindependent hreal himaginary
   rw [hdecomp]
+  simp [sub_add_cancel]
 
 
 end
