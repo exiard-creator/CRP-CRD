@@ -39,7 +39,7 @@ theorem pauliDirectionAction_square (a : Vec3) (ψ : OneQubitState) :
       (((normSq3 a : ℝ) : ℂ) * ψ.1,
        ((normSq3 a : ℝ) : ℂ) * ψ.2) := by
   rcases ψ with ⟨u, v⟩
-  ext <;> simp [pauliDirectionAction, normSq3, dot3, Complex.I_sq] <;> ring
+  ext <;> simp [pauliDirectionAction, normSq3, dot3, Complex.I_sq] <;> first | ring | simp
 
 /-- A unit direction gives an involutive Pauli observable. -/
 theorem pauliDirectionAction_involutive_of_unit
@@ -92,7 +92,7 @@ def twoQubitInner (ψ φ : TwoQubitState) : ℂ :=
 /-- The unnormalized computational singlet has squared norm 2. -/
 theorem computationalSinglet_inner_self :
     twoQubitInner computationalSinglet computationalSinglet = 2 := by
-  norm_num [twoQubitInner, computationalSinglet]
+  norm_num [twoQubitInner, computationalSinglet] <;> ring
 
 /-- Normalized expectation of a Pauli observable on the first qubit. -/
 def singletFirstPauliExpectation (a : Vec3) : ℝ :=
