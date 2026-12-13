@@ -656,3 +656,35 @@ Some required builds logged failures:
 - CRPCRD.FiniteAlternatingPairFactorization4
 - CRPCRD.FiniteThreeDimensionalBivectorClassification
 error: build failed
+
+---
+
+## Follow-up source repairs after the build log above
+
+The following source changes were committed after reviewing the diagnostics. They have **not yet been verified by a new Lean build**.
+
+- `FiniteCHSHOperator`: removed the inappropriate commutative-ring cleanup after the noncommutative normalization.
+- `FiniteTwoPathInterference`: completed the final scalar reassociation in the integer-turn calculation.
+- `GaugeTransport`: made the abelian conjugation cancellation explicit.
+- `FiniteCurvatureEnergy`: supplied the adjunction arguments explicitly and rewrote the Young bound using a nonnegative square and positive-denominator comparison.
+- `AbstractBranchWeightEquation`: corrected the `atTop.NeBot` instance type.
+- `FiniteAlternatingPairFactorizationGeneral`: revised the linear-map additivity, bilinear basis expansion, and uniqueness expansion proofs.
+- `FiniteDensityReadout`: strengthened the Bloch/matrix round-trip arithmetic proof.
+- `FiniteGeneralDimensionalBivectorNoReturn`: made the three-element finite-set cardinality simplification explicit.
+- `FiniteHermitianCurrent`: expanded complex conjugation before reducing the imaginary-part identity.
+- `FiniteNodalVelocity`: removed a redundant tactic and supplied the tangential-coefficient cancellation needed by the normal projection.
+- `SingletCorrelation`: normalized powers of the imaginary unit in the Pauli-square calculation.
+- `FiniteComplexGramKernel`: removed a tactic that ran after the goal had already closed.
+- `FiniteAlternatingPairFactorization4`: replaced the unavailable pointwise-addition simp lemma in the linear-map proof.
+- `FiniteThreeDimensionalBivectorClassification`: corrected the cyclic-coordinate target to match the transformations defined in this module and reversed the scalar-uniqueness equality.
+
+### Remaining reconciliation
+
+The build log above reports failures in `AbstractRadialBranchWeight`, including `sorry` warnings. The current GitHub version of that file does not contain those reported placeholders, so this discrepancy needs to be checked against the exact local source used for that build. No placeholder has been added as a workaround.
+
+### Verification status
+
+- Source edits committed: 14 of the 15 modules listed in the preceding build summary.
+- Not yet source-edited in this pass: `AbstractRadialBranchWeight` (source/log discrepancy noted above).
+- No new Lean build has been run from this environment; compilation is not claimed.
+- GitHub Actions were not used.
