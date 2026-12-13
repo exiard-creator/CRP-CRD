@@ -173,7 +173,10 @@ theorem groupPathEndpoint_cancel_internal_spur
       (pre ++
         ([next, discretePathEndpoint start pre] ++ suffix)) =
       discretePathEndpoint start (pre ++ suffix) := by
-  simp [discretePathEndpoint, List.append_assoc]
+  induction pre generalizing start with
+  | nil => simp [discretePathEndpoint]
+  | cons head rest ih =>
+      simpa [discretePathEndpoint] using ih head
 
 /-- The transported relational comparison is unchanged by an
 immediate backtrack inserted at any internal path vertex. -/
