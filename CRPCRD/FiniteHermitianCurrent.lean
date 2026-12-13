@@ -114,7 +114,9 @@ theorem finiteHermitianEdgeCurrent_antisymmetric
       star (ψ j) * (H j i * ψ i) =
         star (star (ψ i) * (H i j * ψ j)) := by
     simp [hH i j, mul_assoc, mul_comm, mul_left_comm]
-  simp [finiteHermitianEdgeCurrent, hterm, Complex.conj_im]
+  rw [finiteHermitianEdgeCurrent, finiteHermitianEdgeCurrent]
+  simp only [hterm, Complex.conj_im]
+  ring
 
 /-- A Hermitian coupling has real diagonal entries. -/
 theorem finiteHermitianCoupling_diagonal_im_zero
