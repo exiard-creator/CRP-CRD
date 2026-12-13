@@ -127,6 +127,7 @@ theorem coordinateExteriorDerivative_pullback_linear
           (((fderiv ℝ (fun y : F => C (A y)) (q x)).comp q) w) z := by
             rw [show (fun y : E => C (A (q y))) = (fun z : F => C (A z)) ∘ q by rfl,
               fderiv_comp x hCA q.differentiableAt]
+            rw [hqderiv x]
       _ = fderiv ℝ A (q x) (q w) (q z) := by
             rw [show (fun z : F => C (A z)) = C ∘ A by rfl,
               fderiv_comp (q x) hC hA]
@@ -138,7 +139,7 @@ theorem coordinateExteriorDerivative_pullback_linear
       (fderiv ℝ (fun y : E => C (A (q y))) x v) u =
         coordinateExteriorDerivative A (q x) (q u) (q v)
   rw [hderiv u v, hderiv v u]
-  simp [Function.comp_def, ContinuousLinearMap.comp_apply]
+  rfl
 
 /-- Naturality of the coordinate exterior derivative under an
 affine pullback. The map has the form q(y) = L(y) + b, so its
