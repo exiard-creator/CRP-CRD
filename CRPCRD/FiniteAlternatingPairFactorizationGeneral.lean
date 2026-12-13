@@ -72,10 +72,11 @@ theorem pairBivectorN_basis_expansion {n : ℕ}
   apply Subtype.ext
   funext k l
   change b.1 k l =
-    (2 : ℝ)⁻¹ * ∑ i : Fin n, ∑ j : Fin n,
+    (∑ i : Fin n, ∑ j : Fin n,
       b.1 i j *
         ((if k = i then 1 else 0) * (if l = j then 1 else 0) -
-         (if k = j then 1 else 0) * (if l = i then 1 else 0))
+         (if k = j then 1 else 0) * (if l = i then 1 else 0))) *
+      (2 : ℝ)⁻¹
   have hfirst :
       (∑ i : Fin n, ∑ j : Fin n,
         b.1 i j * ((if k = i then 1 else 0) * (if l = j then 1 else 0))) =
