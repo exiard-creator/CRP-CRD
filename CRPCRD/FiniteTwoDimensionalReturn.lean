@@ -120,12 +120,12 @@ theorem finiteDimensional_alternating_equivariant_return_eq_zero_2
   have hdiag0 : T e0 e0 = 0 := by
     ext k
     have hk := congrFun (halt e0 e0) k
-    simp at hk
+    change (T e0 e0) k = -(T e0 e0) k at hk
     linarith
   have hdiag1 : T e1 e1 = 0 := by
     ext k
     have hk := congrFun (halt e1 e1) k
-    simp at hk
+    change (T e1 e1) k = -(T e1 e1) k at hk
     linarith
   have hbasis : ∀ i j : Fin 2,
       T (coordinateBasisN i) (coordinateBasisN j) = 0 := by
@@ -146,11 +146,7 @@ theorem finiteDimensional_alternating_equivariant_return_eq_zero_2
   intro v
   rw [hdecomp u, hdecomp v]
   simp only [map_sum, map_smul]
-  apply Finset.sum_eq_zero
-  intro i hi
-  apply Finset.sum_eq_zero
-  intro j hj
-  rw [hbasis i j]
-  simp
+  simp only [map_sum, map_smul]
+  simp [hbasis]
 
 end CRPCRD.SpatialClosure
