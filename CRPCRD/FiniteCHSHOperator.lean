@@ -50,7 +50,7 @@ theorem finiteCHSHOperator_sq
     mul_add, add_mul, mul_sub, sub_mul]
   noncomm_ring [hA₀, hA₁, hB₀, hB₁]
   simp only [hA₀B₀, hA₀B₁, hA₁B₀, hA₁B₁]
-  noncomm_ring [hA₀, hA₁, hB₀, hB₁]
+  noncomm_ring
 
 
 /--
