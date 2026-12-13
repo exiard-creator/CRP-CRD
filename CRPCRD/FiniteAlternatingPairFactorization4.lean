@@ -101,7 +101,7 @@ theorem alternatingPairFactor4_factors
   have h21 := hskew basis4_2 basis4_1
   have h31 := hskew basis4_3 basis4_1
   have h32 := hskew basis4_3 basis4_2
-  simp only [h00, h11, h22, h33, h10, h20, h30, h21, h31, h32]
+  rw [h00, h11, h22, h33, h10, h20, h30, h21, h31, h32]
   abel
 
 /-- Uniqueness of the factor map: decomposable coordinate bivectors
@@ -134,14 +134,19 @@ theorem alternatingPairFactor4_unique
   have h23 : L bivector4_23 = R basis4_2 basis4_3 := by
     rw [← wedge4_basis23]
     exact hL basis4_2 basis4_3
-  simp only [alternatingPairFactor4]
-  change
-    b 0 • L bivector4_01 + b 1 • L bivector4_02 +
-      b 2 • L bivector4_03 + b 3 • L bivector4_12 +
-      b 4 • L bivector4_13 + b 5 • L bivector4_23 =
-    b 0 • R basis4_0 basis4_1 + b 1 • R basis4_0 basis4_2 +
-      b 2 • R basis4_0 basis4_3 + b 3 • R basis4_1 basis4_2 +
-      b 4 • R basis4_1 basis4_3 + b 5 • R basis4_2 basis4_3
+  have hf01 : alternatingPairFactor4 R bivector4_01 =
+      R basis4_0 basis4_1 := rfl
+  have hf02 : alternatingPairFactor4 R bivector4_02 =
+      R basis4_0 basis4_2 := rfl
+  have hf03 : alternatingPairFactor4 R bivector4_03 =
+      R basis4_0 basis4_3 := rfl
+  have hf12 : alternatingPairFactor4 R bivector4_12 =
+      R basis4_1 basis4_2 := rfl
+  have hf13 : alternatingPairFactor4 R bivector4_13 =
+      R basis4_1 basis4_3 := rfl
+  have hf23 : alternatingPairFactor4 R bivector4_23 =
+      R basis4_2 basis4_3 := rfl
+  rw [hf01, hf02, hf03, hf12, hf13, hf23]
   rw [h01, h02, h03, h12, h13, h23]
 
 
