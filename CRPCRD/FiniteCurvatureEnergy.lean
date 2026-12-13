@@ -52,14 +52,19 @@ theorem finiteCurvatureEnergyPairing
     (inner curvature (D.d (finiteConnectionVelocity D η coupling curvature source)) : ℝ) =
       -η * ‖D.codifferential curvature‖ ^ 2 +
         coupling * (inner (D.codifferential curvature) source : ℝ) := by
-  have hadj := D.adjoint
-    (finiteConnectionVelocity D η coupling curvature source) curvature
-  rw [real_inner_comm curvature
-    (D.d (finiteConnectionVelocity D η coupling curvature source)), hadj]
-  simp only [finiteConnectionVelocity, map_add, map_smul]
-  simp only [inner_add_left, inner_smul_left, real_inner_self_eq_norm_sq]
-  rw [real_inner_comm source (D.codifferential curvature)]
-  ring
+  calc
+    (inner curvature
+      (D.d (finiteConnectionVelocity D η coupling curvature source)) : ℝ) =
+        inner (D.d (finiteConnectionVelocity D η coupling curvature source))
+          curvature := real_inner_comm _ _
+    _ = inner (finiteConnectionVelocity D η coupling curvature source)
+          (D.codifferential curvature) := D.adjoint _ _
+    _ = -η * ‖D.codifferential curvature‖ ^ 2 +
+          coupling * (inner (D.codifferential curvature) source : ℝ) := by
+        simp only [finiteConnectionVelocity, inner_add_left, inner_smul_left,
+          real_inner_self_eq_norm_sq]
+        rw [real_inner_comm source (D.codifferential curvature)]
+        ring
 
 /-- Young's inequality bounds the source contribution in the
 finite curvature-energy estimate. -/
