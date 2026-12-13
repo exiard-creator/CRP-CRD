@@ -7,14 +7,14 @@ import CRPCRD.FiniteComplexGramKernel
 A finite sesquilinear specialization of Proposition 4.2 in
 "Omnidirectional Complementary Relational Dynamics".
 
-The kernel is the rank-one Gram kernel
-  Γ(i,j) = conj(ψ(i)) * ψ(j).
-Its quadratic form is an absolute square, and its associated
-finite integral operator has range exactly the one-dimensional
-span of the conjugate feature vector when ψ is nonzero.
-
-The conjugation follows the Hermitian convention used in the proof
-of Proposition 4.3. This module makes no continuum or bundle claim.
+The source paper writes ΓΨ(i,j) = Ψ(i) * conj(Ψ(j)) and uses
+the Hermitian quadratic form with conjugation on the first
+coefficient. In this module the parameter ψ denotes the conjugate
+feature, ψ = conj(Ψ). Thus the implemented Gram formula
+  Γ(i,j) = conj(ψ(i)) * ψ(j)
+is exactly the source kernel, not a different positivity convention.
+The operator range is the span of conj(ψ), which is the source field Ψ.
+This is a finite specialization; no continuum or bundle claim is made.
 -/
 
 namespace CRPCRD.Omnidirectional
