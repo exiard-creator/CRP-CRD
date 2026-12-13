@@ -787,3 +787,49 @@ Some required builds logged failures:
 - CRPCRD.Finite3DRotationCovariance
 - CRPCRD.FiniteMultiviewPromotion
 error: build failed
+
+---
+
+## 2026年12月13日 修正仕分け（最新ソース反映分）
+
+この下の分類は、上記ビルドログが取得された後に行ったソース確認・修正を反映したもの。上記のエラー行は修正前の診断であり、現行ソースのビルド結果を表すものではない。
+
+| 対象モジュール | 分類 | 修正内容 |
+|---|---|---|
+| `FiniteDimensionalIsometryExtension` | ソース修正反映済み・ビルド未確認 | 内積記法内の関数適用を明示的に括弧化 |
+| `AbstractBranchWeightEquation` | ソース修正反映済み・ビルド未確認 | `atTop` フィルターの非自明性を明示 |
+| `FiniteDimensionalOrthogonalUnit` | ソース修正反映済み・ビルド未確認 | 内積式のパーサー曖昧性を回避 |
+| `FiniteGeneralDimensionalStabilizer` | ソース修正反映済み・ビルド未確認 | 座標基底の四分の一回転像と交代双線形性の証明を明示 |
+| `GeneralTwoFormPullback` | 修正済みソースを確認・ビルド未確認 | 定数写像の微分を零の多重線形写像として同定 |
+| `FiniteAlternatingPairFactorizationGeneral` | ソース修正反映済み・ビルド未確認 | 二重和の座標展開、線形性、双線形再構成を整理 |
+| `FiniteCurvatureEnergy` | ソース修正反映済み・ビルド未確認 | 実内積のスカラーを明示し、随伴関係の型推論を安定化 |
+| `FiniteCHSHOperator` | ソース修正反映済み・ビルド未確認 | 進展のない簡約タクティクを除去 |
+| `FiniteBroadcastRecords` | ソース修正反映済み・ビルド未確認 | ポインタ射影の直交性を場合分けで明示 |
+| `AbstractRepeatableRecords` | ソース修正反映済み・ビルド未確認 | ノルム1の不等式向きを修正し、複素ノルム表記を修正 |
+| `FiniteComplexPositiveKernel` | ソース修正反映済み・ビルド未確認 | 複素数の実部計算を平方根恒等式で整理 |
+| `FinitePointerCommutant` | ソース修正反映済み・ビルド未確認 | 線形写像の合同変換を `congrArg` で明示 |
+| `FiniteContinuity` | ソース修正反映済み・ビルド未確認 | Finset の二重補集合を集合外延性から証明 |
+| `FiniteTwoPathInterference` | ソース修正反映済み・ビルド未確認 | 既に閉じたゴールへの余分なタクティクを除去 |
+| `CoordinateExteriorDerivative` | ソース修正反映済み・ビルド未確認 | 一形式の引き戻しを連続線形写像の合成作用素で構成し、合成微分を修正 |
+| `GaugeTransport` | ソース修正反映済み・ビルド未確認 | ゲージ変換と逆向き経路の積・終点成分の証明を再構成 |
+| `FiniteDensityReadout` | ソース修正反映済み・ビルド未確認 | Bloch 表現との往復でトレース条件と証明フィールドを処理 |
+| `FiniteSimplicialCurvature` | ソース修正反映済み・ビルド未確認 | 三角形分割の等式で反対称性を正しい辺に適用 |
+| `FiniteNodalDegreeBalance` | ソース修正反映済み・ビルド未確認 | 非計算可能セクションの終端を整合 |
+| `GeneralGroupPathLaws` | ソース修正反映済み・ビルド未確認 | 逆経路の帰納法、端点、内部スパー消去の証明を再構成 |
+| `FiniteTransverseShear` | ソース修正反映済み・ビルド未確認 | 実数除算を含む定義を非計算可能セクションに移し、直交性を整理 |
+| `FiniteTransverseShearCreation` | ソース修正反映済み・ビルド未確認 | 非計算可能セクションと予約語 `λ` の識別子を修正 |
+| `FiniteShearCreationExample` | ソース修正反映済み・ビルド未確認 | 非計算可能セクションと予約語 `λ` の識別子を修正 |
+| `FiniteNodalVelocity` | ソース修正反映済み・ビルド未確認 | 非計算可能セクション、余分なタクティク、接線射影の恒等式を修正 |
+| `SingletCorrelation` | ソース修正反映済み・ビルド未確認 | 非計算可能セクション、Pauli 二乗・一重項ノルムの算術証明を修正 |
+| `Finite3DRotationCovariance` | ソース修正反映済み・ビルド未確認 | 回転共変性から内積保存・外積直交性への推論を明示 |
+| `FiniteMultiviewPromotion` | ソース修正反映済み・ビルド未確認 | 誤って仮定していた誤差ベクトルの非零性を除去し、零誤差の場合を分岐 |
+
+### 仕分け結果
+
+- 上記27モジュール：すべてソース修正または修正済みソースの確認を反映。
+- 未修正として残した既知項目：なし。
+- **ビルド確認：未実施。** この作業環境に Lean / Lake 実行環境がないため、修正後のコンパイル成功を断言しない。上記分類はソース変更の反映状況であり、コンパイル合格の認定ではない。
+- 対象27ファイルを確認した範囲で、新たな `sorry` / `admit` / `axiom` 宣言は追加していない。
+- GitHub Actions は使用していない。
+
+次回ビルドで新たに出た診断は、この修正後ソースを基準に再分類すること。
