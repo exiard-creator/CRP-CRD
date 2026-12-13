@@ -17,7 +17,7 @@ theorem exists_unit_orthogonal_vector
     [FiniteDimensional ℂ E]
     (e : E) (he : ‖e‖ = 1)
     (hdim : 2 ≤ Module.finrank ℂ E) :
-    ∃ f : E, ‖f‖ = 1 ∧ inner e f = (0 : ℂ) := by
+    ∃ f : E, ‖f‖ = 1 ∧ ⟪e, f⟫_ℂ = (0 : ℂ) := by
   have he0 : e ≠ 0 := by
     intro h
     simp [h] at he
