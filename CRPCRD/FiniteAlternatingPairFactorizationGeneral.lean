@@ -170,9 +170,11 @@ theorem pairBilinear_basis_sum
                     congr 1
                     rw [hv]
                     simp only [map_sum, map_smul]
+                    simp [pairCoordinateBasisN]
     _ = R u v := by
           rw [hu]
           simp only [map_sum, map_smul]
+          simp [pairCoordinateBasisN]
 
 /-- Swapping the two summation indices and using skew-symmetry
 changes the second wedge contribution into the negative of the
