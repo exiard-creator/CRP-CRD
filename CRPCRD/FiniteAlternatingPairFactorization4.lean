@@ -135,17 +135,23 @@ theorem alternatingPairFactor4_unique
     rw [← wedge4_basis23]
     exact hL basis4_2 basis4_3
   have hf01 : alternatingPairFactor4 R bivector4_01 =
-      R basis4_0 basis4_1 := rfl
+      R basis4_0 basis4_1 := by
+    simp [alternatingPairFactor4, bivector4_01, basis4_0, basis4_1]
   have hf02 : alternatingPairFactor4 R bivector4_02 =
-      R basis4_0 basis4_2 := rfl
+      R basis4_0 basis4_2 := by
+    simp [alternatingPairFactor4, bivector4_02, basis4_0, basis4_2]
   have hf03 : alternatingPairFactor4 R bivector4_03 =
-      R basis4_0 basis4_3 := rfl
+      R basis4_0 basis4_3 := by
+    simp [alternatingPairFactor4, bivector4_03, basis4_0, basis4_3]
   have hf12 : alternatingPairFactor4 R bivector4_12 =
-      R basis4_1 basis4_2 := rfl
+      R basis4_1 basis4_2 := by
+    simp [alternatingPairFactor4, bivector4_12, basis4_1, basis4_2]
   have hf13 : alternatingPairFactor4 R bivector4_13 =
-      R basis4_1 basis4_3 := rfl
+      R basis4_1 basis4_3 := by
+    simp [alternatingPairFactor4, bivector4_13, basis4_1, basis4_3]
   have hf23 : alternatingPairFactor4 R bivector4_23 =
-      R basis4_2 basis4_3 := rfl
+      R basis4_2 basis4_3 := by
+    simp [alternatingPairFactor4, bivector4_23, basis4_2, basis4_3]
   rw [hf01, hf02, hf03, hf12, hf13, hf23]
   rw [h01, h02, h03, h12, h13, h23]
 
