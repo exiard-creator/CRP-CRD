@@ -251,9 +251,9 @@ theorem alternatingPairFactorN_unique
   intro i hi
   apply Finset.sum_congr rfl
   intro j hj
-  apply congrArg
-  calc
-    L (pairWedgeN (pairCoordinateBasisN i) (pairCoordinateBasisN j)) =
+  exact congrArg (fun z : W => (b.1 i j) • z) (by
+    calc
+      L (pairWedgeN (pairCoordinateBasisN i) (pairCoordinateBasisN j)) =
         R (pairCoordinateBasisN i) (pairCoordinateBasisN j) :=
           hL _ _
     _ = alternatingPairFactorN R
