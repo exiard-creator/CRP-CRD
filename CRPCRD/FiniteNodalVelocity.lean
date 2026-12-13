@@ -365,6 +365,7 @@ theorem finiteNodalVelocity_normal_projection
       finiteNodalDot3_smul_right,
       finiteNodalNormalVelocity_orthogonal]
     field_simp [hnorm]
+    ring
   rw [hdecomp, hcoef]
   simp [sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
 
