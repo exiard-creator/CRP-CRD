@@ -157,3 +157,14 @@
 ### 状態
 
 今回の4つの修正はソース反映済みだが、ローカルビルド未確認。AbstractBranchWeightEquationは未修正・未解決。次の `error.md` で各変更を個別に再判定する。
+
+## 2026-12-14 更新ビルドの確認
+
+- `error/error.md` の blob SHA: `dc95810963b7cd60ad54e618cca899d1f6fc4039`
+- このビルドでは、以前の5モジュールのうち4モジュールは失敗一覧から消え、`CRPCRD.FiniteDensityReadout` だけが失敗している。
+- 残った診断は `FiniteDensityReadout.lean:855:4` の「`FiniteBlochBallState` に適用可能な extensionality theorem がない」。
+- 原因: 当該構造体に利用可能な ext 定理が定義されていない状態で `ext` を呼んでいた。
+- 対応: `ext` を除き、構造体等式を `congr 1` で分解して座標式を `ring` で処理する形に変更。
+- 修正コミット: `0431b6a871c76e83e342a571e9ef6ad1a3eca079`
+- この修正後のモジュールビルドは未実行。次回の `lake build CRPCRD.FiniteDensityReadout` で確認する。
+- 今回のログでは、警告は対象外。README / SOURCE_AUDIT の build pending 表記は全体ビルド成功まで維持する。
