@@ -209,8 +209,8 @@ theorem equivariant_bivector3_map_hodge_scalar_unique
     equivariant_bivector3_map_is_scalar_hodge_of_proper_rotations T hR
   refine ⟨c, hc, ?_⟩
   intro d hd
-  have hvalue := (hc (hodgeInverse3 ![1, 0, 0])).symm.trans
-    (hd (hodgeInverse3 ![1, 0, 0]))
+  have hvalue := (hd (hodgeInverse3 ![1, 0, 0])).symm.trans
+    (hc (hodgeInverse3 ![1, 0, 0]))
   have hcoordinate := congrArg (fun v : Vec3 => v 0) hvalue
   simpa [bivectorToVec3_hodgeInverse3] using hcoordinate
 
