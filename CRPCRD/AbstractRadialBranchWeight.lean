@@ -56,7 +56,6 @@ theorem radialBranchProfile_independent
   unfold radialBranchProfile
   apply hinv
   rw [norm_smul, norm_smul, he, hf]
-  simp [Real.norm_eq_abs]
 
 
 /--
