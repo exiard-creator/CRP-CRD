@@ -19,6 +19,8 @@ of Proposition 4.3. This module makes no continuum or bundle claim.
 
 namespace CRPCRD.Omnidirectional
 
+noncomputable section
+
 /-- The complex pure relation kernel with the Hermitian convention. -/
 def finiteComplexPureKernel {N : ℕ}
     (ψ : Fin N → ℂ) (i j : Fin N) : ℂ :=
@@ -34,8 +36,8 @@ theorem finiteComplexPureKernel_commonPhase_invariant
       finiteComplexPureKernel ψ i j := by
   unfold finiteComplexPureKernel
   have hunit : star θ * θ = 1 := by
+    change conj θ * θ = 1
     rw [← Complex.normSq_eq_conj_mul_self, hθ]
-    norm_num
   calc
     star (θ * ψ i) * (θ * ψ j) =
         (star θ * θ) *
@@ -150,7 +152,7 @@ theorem finiteComplexPureKernelOperator_comp_self {N : ℕ}
             (∑ k, ψ k * f k) := by
               apply Finset.sum_congr rfl
               intro j hj
-              rw [← Complex.normSq_eq_conj_mul_self]
+              rw [mul_comm, ← Complex.normSq_eq_conj_mul_self]
               ring
       _ = (∑ j, Complex.normSq (ψ j)) *
             (∑ k, ψ k * f k) := by
@@ -187,7 +189,7 @@ theorem finiteComplexPureKernelOperator_fixes_conjugate_state
         ∑ i, Complex.normSq (ψ i) := by
     apply Finset.sum_congr rfl
     intro i hi
-    rw [Complex.mul_conj]
+    rw [mul_comm, ← Complex.normSq_eq_conj_mul_self]
   rw [hpair, hnorm]
   ext i
   simp
@@ -235,7 +237,7 @@ theorem finiteComplexPureKernelOperator_conjugate_state_eigen
         ∑ i, Complex.normSq (ψ i) := by
     apply Finset.sum_congr rfl
     intro i hi
-    rw [Complex.mul_conj]
+    rw [mul_comm, ← Complex.normSq_eq_conj_mul_self]
   rw [hpair]
   rfl
 
@@ -302,7 +304,8 @@ theorem finiteComplexPureKernel_diagonal {N : ℕ}
     (ψ : Fin N → ℂ) (i : Fin N) :
     finiteComplexPureKernel ψ i i =
       (Complex.normSq (ψ i) : ℂ) := by
-  rw [finiteComplexPureKernel, ← Complex.normSq_eq_conj_mul_self]
+  change star (ψ i) * ψ i = (Complex.normSq (ψ i) : ℂ)
+  exact_mod_cast (Complex.normSq_eq_conj_mul_self (ψ i)).symm
 
 /-- A normalized finite pure state has unit total diagonal mass. -/
 theorem finiteComplexPureKernel_trace_eq_one {N : ℕ}
@@ -426,5 +429,7 @@ theorem finiteWeightedSampleComplexPureKernel_trace_le_one
       ∑ i, w.value i * Complex.normSq (ψ i) ≤ 1 :=
   ⟨finiteWeightedSampleComplexPureKernel_trace_nonneg ψ w,
     finiteWeightedSampleComplexPureKernel_trace_le ψ w 1 hnorm hweight⟩
+
+end
 
 end CRPCRD.Omnidirectional
