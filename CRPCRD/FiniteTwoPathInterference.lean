@@ -309,8 +309,6 @@ theorem twoPathAnglePhase_eq_one_iff_integer_turns
       δ = 2 * (δ / 2) := by ring
       _ = 2 * ((n : ℝ) * Real.pi) := by rw [hn]
       _ = 2 * (n : ℝ) * Real.pi := by ring
-      _ = 2 * (n : ℝ) * Real.pi := by ring
-      _ = 2 * (n : ℝ) * Real.pi := by ring
   · rintro ⟨n, hn⟩
     refine ⟨n, ?_⟩
     rw [hn]
@@ -377,6 +375,7 @@ theorem darkFringeState_shifted_readout_angle_ne_zero_iff_not_integer_turns
     calc
       δ = 2 * (δ / 2) := by ring
       _ = 2 * ((n : ℝ) * Real.pi) := by rw [hn]
+      _ = 2 * (n : ℝ) * Real.pi := by ring
 
 
 /-- For positive A, angular phase control recovers a nonzero
