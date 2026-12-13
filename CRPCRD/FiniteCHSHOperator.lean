@@ -49,7 +49,6 @@ theorem finiteCHSHOperator_sq
   simp only [finiteCHSHOperator, finiteOperatorCommutator]
   noncomm_ring [hA₀, hA₁, hB₀, hB₁,
     hA₀B₀, hA₀B₁, hA₁B₀, hA₁B₁]
-  ring
 
 
 /--
