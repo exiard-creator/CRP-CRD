@@ -49,9 +49,9 @@ theorem finiteCurvatureEnergyPairing
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     (D : FiniteCurvatureAdjunction A F)
     (η coupling : ℝ) (curvature : F) (source : A) :
-    inner curvature (D.d (finiteConnectionVelocity D η coupling curvature source)) =
+    ⟪curvature, D.d (finiteConnectionVelocity D η coupling curvature source)⟫_ℝ =
       -η * ‖D.codifferential curvature‖ ^ 2 +
-        coupling * inner (D.codifferential curvature) source := by
+        coupling * ⟪D.codifferential curvature, source⟫_ℝ := by
   rw [real_inner_comm curvature (D.d (finiteConnectionVelocity D η coupling curvature source))]
   rw [D.adjoint]
   simp only [finiteConnectionVelocity, map_add, map_smul]
@@ -67,7 +67,7 @@ theorem finiteCurvatureEnergyPairing_le
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     (D : FiniteCurvatureAdjunction A F)
     (η coupling : ℝ) (hη : 0 < η) (curvature : F) (source : A) :
-    inner curvature (D.d (finiteConnectionVelocity D η coupling curvature source)) ≤
+    ⟪curvature, D.d (finiteConnectionVelocity D η coupling curvature source)⟫_ℝ ≤
       -(η / 2) * ‖D.codifferential curvature‖ ^ 2 +
         (coupling ^ 2 / (2 * η)) * ‖source‖ ^ 2 := by
   rw [finiteCurvatureEnergyPairing]
