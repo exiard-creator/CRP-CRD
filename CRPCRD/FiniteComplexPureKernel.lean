@@ -190,14 +190,14 @@ theorem finiteComplexPureKernelOperator_comp_self {N : ℕ}
       _ = (∑ j, Complex.normSq (ψ j) : ℂ) *
             (∑ k, ψ k * f k) := by
               rw [← Finset.sum_mul]
-              congr 1
-              exact (Complex.ofReal_sum Finset.univ
-                (fun j : Fin N => Complex.normSq (ψ j))).symm
+              exact congrArg
+                (fun z : ℂ => z * (∑ k, ψ k * f k))
+                (Complex.ofReal_sum Finset.univ
+                  (fun j : Fin N => Complex.normSq (ψ j))).symm
   rw [hpair, finiteComplexPureKernelOperator_factorization ψ f]
   ext i
   simp only [Pi.smul_apply, smul_eq_mul]
   rw [Complex.ofReal_sum]
-  ring
 
 /-- A normalized finite complex pure state gives an idempotent
 rank-one operator. -/
