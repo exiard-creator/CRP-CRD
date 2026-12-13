@@ -47,7 +47,6 @@ theorem finiteCHSHOperator_sq
           finiteOperatorCommutator A₀ A₁ *
             finiteOperatorCommutator B₀ B₁ := by
   simp only [finiteCHSHOperator, finiteOperatorCommutator]
-  simp_rw [hA₀B₀.symm, hA₀B₁.symm, hA₁B₀.symm, hA₁B₁.symm]
   noncomm_ring [hA₀, hA₁, hB₀, hB₁]
 
 
