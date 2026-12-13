@@ -198,7 +198,6 @@ theorem finiteComplexPureKernelOperator_comp_self {N : ℕ}
   ext i
   simp only [Pi.smul_apply, smul_eq_mul]
   rw [Complex.ofReal_sum]
-  ring
 
 /-- A normalized finite complex pure state gives an idempotent
 rank-one operator. -/
