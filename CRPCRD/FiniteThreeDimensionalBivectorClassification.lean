@@ -112,10 +112,10 @@ theorem bivectorHalfTurnZ_coordinates (b : Bivector3) :
   fin_cases i <;> simp [bivectorHalfTurnZ, bivectorToVec3,
     hodgeInverse3, halfTurnZ]
 
-/-- Explicit exterior-square coordinate action of the cyclic
-rotation: (b₁₂,b₁₃,b₂₃) ↦ (-b₁₃,-b₂₃,b₁₂). -/
+/-- Explicit exterior-square coordinate action induced by the
+cyclic generator in the vector representation. -/
 theorem bivectorCycle3_coordinates (b : Bivector3) :
-    bivectorCycle3 b = ![-b 1, -b 2, b 0] := by
+    bivectorCycle3 b = ![b 2, b 0, -b 1] := by
   ext i
   fin_cases i <;> simp [bivectorCycle3, bivectorToVec3,
     hodgeInverse3, cycle3] <;> ring
