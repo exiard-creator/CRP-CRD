@@ -48,9 +48,8 @@ theorem finiteCHSHOperator_sq
             finiteOperatorCommutator B₀ B₁ := by
   simp only [finiteCHSHOperator, finiteOperatorCommutator,
     mul_add, add_mul, mul_sub, sub_mul]
-  simp only [← mul_assoc, hA₀B₀.symm, hA₀B₁.symm,
-    hA₁B₀.symm, hA₁B₁.symm]
-  noncomm_ring [hA₀, hA₁, hB₀, hB₁]
+  noncomm_ring [hA₀, hA₁, hB₀, hB₁,
+    hA₀B₀, hA₀B₁, hA₁B₀, hA₁B₁]
 
 
 /--
