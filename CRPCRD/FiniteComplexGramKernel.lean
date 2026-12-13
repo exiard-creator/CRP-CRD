@@ -90,12 +90,15 @@ theorem finiteComplexGramQuadratic_eq_factorized {N M : ℕ}
             (∑ i, star (c i) * star (φ i k)) =
               star (∑ i, c i * φ i k) := by
           simp only [star_sum, star_mul]
+          apply Finset.sum_congr rfl
+          intro i hi
+          ring
         have hright :
             (∑ j, φ j k * c j) = ∑ j, c j * φ j k := by
           apply Finset.sum_congr rfl
           intro j hj
           ring
-        rw [hleft, hright, ← Complex.normSq_eq_conj_mul_self]
+        rw [hleft, hright, Complex.normSq_eq_conj_mul_self]
     _ = (↑(∑ k, Complex.normSq (∑ i, c i * φ i k)) : ℂ) := by
         simp
 
@@ -222,10 +225,11 @@ theorem finiteComplexGramKernel_unitaryFeatureChange_invariant
             simp only [star_sum, Finset.sum_mul, Finset.mul_sum]
             apply Finset.sum_congr rfl
             intro l hl
-            apply Finset.sum_congr rfl
-            intro k hk
+            rw [Finset.sum_comm]
             apply Finset.sum_congr rfl
             intro m hm
+            apply Finset.sum_congr rfl
+            intro k hk
             simp only [star_mul]
             ring
     _ = ∑ k, ∑ m, ∑ l,
@@ -304,7 +308,15 @@ theorem finiteComplexGramKernel_isometricFeatureEmbedding_invariant
       ∑ l, ∑ k, ∑ m,
         (star (φ i k) * φ j m) *
           (star (U k l) * U m l) := by
-            simp only [star_sum, Finset.sum_mul, Finset.mul_sum, star_mul]
+            simp only [star_sum, Finset.sum_mul, Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro l hl
+            rw [Finset.sum_comm]
+            apply Finset.sum_congr rfl
+            intro m hm
+            apply Finset.sum_congr rfl
+            intro k hk
+            simp only [star_mul]
             ring
     _ = ∑ k, ∑ m, ∑ l,
         (star (φ i k) * φ j m) *
@@ -390,8 +402,12 @@ theorem finiteWeightedSampleGramKernel_eq_gram
       finiteComplexGramKernel
         (fun i k => (Real.sqrt (w.value i) : ℂ) * φ i k) := by
   funext i j
-  simp [finiteWeightedSampleKernel, finiteComplexGramKernel,
-    star_mul, Finset.mul_sum, Finset.sum_mul, Complex.star_def]
+  simp only [finiteWeightedSampleKernel, finiteComplexGramKernel,
+    star_mul]
+  rw [Finset.mul_sum, Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro k hk
+  simp only [Complex.star_def]
   ring
 
 
