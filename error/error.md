@@ -386,3 +386,32 @@ Some required builds logged failures:
 - CRPCRD.FiniteAlternatingPairFactorizationGeneral
 - CRPCRD.FiniteDensityReadout
 error: build failed
+
+---
+
+## 2026-12-13 追加修正（最新ローカルビルド結果への対応）
+
+最新ログの失敗箇所を再確認。ビルド失敗は次の8モジュール。以下の修正を main に反映した。**修正後のLeanビルドはまだ実行されていないため、成功・解消済みとは判定していない。**
+
+| モジュール | 最新ログの原因 | 今回の修正 | 状態 |
+|---|---|---|---|
+| `FiniteCHSHOperator.lean` | 交差可換性の `simp` が進展せず停止（51行目） | 展開後の非可換多項式証明に、4つの交差可換性仮定を `noncomm_ring` へ直接渡す形に変更 | 修正反映・再ビルド待ち |
+| `FiniteComplexPureKernel.lean` | 実数の有限和を複素数へキャストした式と、複素数上の有限和の式が一致しない | 有限和のキャスト正規化を `norm_cast` で明示 | 修正反映・再ビルド待ち |
+| `SingletCorrelation.lean` | `ring_nf [Complex.I_sq]` の構文エラー、および複素数成分の式が未解決 | `Complex.I_sq` を simp に含めてから `ring` で整理 | 修正反映・再ビルド待ち |
+| `FiniteAlternatingPairFactorization4.lean` | 対角・交代性の等式を使う `simp only` が「進展なし」で停止 | 該当簡約を `try` で適用し、残った加法群の等式を `abel` で処理 | 修正反映・再ビルド待ち |
+| `GaugeTransport.lean` | 可換群の共役式に対する `simp [mul_comm]` が進展せず停止 | `ac_rfl` で積の並べ替えを示し、逆元の積を `simp` で消去 | 修正反映・再ビルド待ち |
+| `AbstractBranchWeightEquation.lean` | `Nonempty ?m` の型クラス推論が停止 | `Filter.NeBot (Filter.atTop : Filter ℕ)` を明示してインスタンスを導入 | 修正反映・再ビルド待ち |
+| `FiniteAlternatingPairFactorizationGeneral.lean` | 有限和のスカラー展開 simp が進展せず停止 | 直前の線形写像展開後に残る式を反射的に閉じる形へ変更 | 修正反映・再ビルド待ち（再ビルドで要検証） |
+| `FiniteDensityReadout.lean` | 往復定理の証明で `True ∧ True` が残り、`ring` で処理できない | 証明目標が真であることを `trivial` で閉じる | 修正反映・再ビルド待ち |
+
+今回の修正コミット：
+- `FiniteCHSHOperator.lean`: db148e3581332ab2dfd19d34989573109b7aec76
+- `FiniteComplexPureKernel.lean`: da2b2f481d81c36db691b31a47d9e3ef57c29b2c
+- `SingletCorrelation.lean`: 648deb36364b6e4f783a0523d21ebef225893a83
+- `FiniteAlternatingPairFactorization4.lean`: 1b8a8c7b0d6054df9fe0c5eb5790bdc14515d83b
+- `GaugeTransport.lean`: 63d2c6f47984a7c34b2e11c87477a7ca1e7f2949
+- `AbstractBranchWeightEquation.lean`: 24304868b0b7e113da95bee83d3ddb4664c39075
+- `FiniteAlternatingPairFactorizationGeneral.lean`: 56159735dc045c0fb3a4492d2c7bb6983b446bd4
+- `FiniteDensityReadout.lean`: d2dd39858fe89fa66054de26fd1e3d7ffc0fb49e
+
+GitHub Actions は使用していない。今回の判定はソース修正の反映までであり、Lean 4.19.0 による再ビルド確認が必要。
