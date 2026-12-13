@@ -95,7 +95,7 @@ theorem alternatingPairFactor4_factors
   have h12 := hskew basis4_1 basis4_2
   have h13 := hskew basis4_1 basis4_3
   have h23 := hskew basis4_2 basis4_3
-  rw [h00, h11, h22, h33, h01, h02, h03, h12, h13, h23]
+  rw [h01, h02, h03, h12, h13, h23]
   abel
 
 /-- Uniqueness of the factor map: decomposable coordinate bivectors
@@ -128,9 +128,7 @@ theorem alternatingPairFactor4_unique
   have h23 : L bivector4_23 = R basis4_2 basis4_3 := by
     rw [← wedge4_basis23]
     exact hL basis4_2 basis4_3
-  simp [alternatingPairFactor4, bivector4_01, bivector4_02,
-    bivector4_03, bivector4_12, bivector4_13, bivector4_23,
-    h01, h02, h03, h12, h13, h23]
+  rw [h01, h02, h03, h12, h13, h23]
 
 
 /-- Coordinate form of the universal property of Λ²(ℝ⁴):
