@@ -299,7 +299,6 @@ theorem pathTransport_closed_observable_invariant
 For an abelian structure group, closed-path holonomy itself (not only
 its conjugacy class) is invariant under gauge transformations.
 -/
-omit [Group G] in
 theorem pathTransport_closed_eq_of_comm
     [CommGroup G] (h : V → G) (g : V → V → G)
     (start : V) (vertices : List V)
