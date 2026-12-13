@@ -158,7 +158,7 @@ theorem coordinateExteriorDerivative_pullback_affine
       ContinuousLinearMap.precompL_apply]
   have hC : DifferentiableAt ℝ C (A (q x)) := C.differentiableAt
   have hCA : DifferentiableAt ℝ (fun z : F => C (A z)) (q x) :=
-    hC.comp hA
+    hC.comp (q x) hA
   have hderiv (w z : E) :
       (fderiv ℝ (fun y : E => C (A (q y))) x w) z =
         fderiv ℝ A (q x) (L w) (L z) := by
