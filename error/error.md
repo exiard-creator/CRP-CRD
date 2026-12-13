@@ -12,7 +12,7 @@
 - `AbstractBranchWeightEquation`: 未解決識別子となっていた冗長な `NeBot` 宣言を除去。
 - `FiniteDensityReadout`: Bloch座標とHermitian行列の往復証明を実数恒等式として整理。
 
-`FiniteCHSHOperator` は今回のログで代数的な未解決ゴールが残っており、まだ修正できていません。次回ビルドログで残存状況を再確認し、未解決箇所を継続修正します。
+`FiniteCHSHOperator` は、非可換積を結合順序で正規化してから involution 条件で整理するよう証明を再構成しました。この変更もビルド未確認です。次回ビルドログで残存状況を再確認し、未解決箇所を継続修正します。
 
 GitHub Actionsは使用していません。
 
