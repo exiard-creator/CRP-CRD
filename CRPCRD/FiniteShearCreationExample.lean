@@ -18,6 +18,8 @@ evolution equation or the time derivative formula from a PDE.
 
 namespace CRPCRD
 
+noncomputable section
+
 open SpatialClosure
 
 /-- Density gradient of the Gaussian example at (1,0,0). -/
@@ -61,5 +63,7 @@ theorem finiteShearCreationRate_ne_zero
     div_ne_zero hlam hden
   simp at hcomponent
   exact hvalue hcomponent
+
+end
 
 end CRPCRD
