@@ -307,12 +307,13 @@ theorem twoPathAnglePhase_eq_one_iff_integer_turns
     refine ⟨n, ?_⟩
     calc
       δ = 2 * (δ / 2) := by ring
-      _ = 2 * ((n : ℝ) * Real.pi) := by rw [hn]; ring; ring
+      _ = 2 * ((n : ℝ) * Real.pi) := by rw [hn]
+      _ = 2 * (n : ℝ) * Real.pi := by ring
       _ = 2 * (n : ℝ) * Real.pi := by ring
   · rintro ⟨n, hn⟩
     refine ⟨n, ?_⟩
     rw [hn]
-    ring
+    rfl
 
 /-- The dark-fringe readout is recovered precisely away from
 integer full-turn phase shifts. -/
