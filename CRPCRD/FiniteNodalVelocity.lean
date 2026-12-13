@@ -260,7 +260,7 @@ theorem finiteNodalVelocity_decomposition
       hg hindependent hreal' himaginary' htangent'
   dsimp [vperp, c, finiteNodalTangentialCoefficient] at hnormal ⊢
   rw [← hnormal]
-  simp [sub_add_cancel]
+  simp [vperp, sub_add_cancel]
 
 
 
@@ -292,7 +292,6 @@ theorem finiteNodalTangentialCoefficient_unique
   dsimp [finiteNodalTangentialCoefficient]
   rw [hprojection]
   field_simp [hnorm]
-  ring
 
 
 /-- Adding an arbitrary tangential velocity does not change either
