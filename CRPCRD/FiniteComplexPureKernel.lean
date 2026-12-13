@@ -190,7 +190,6 @@ theorem finiteComplexPureKernelOperator_comp_self {N : ℕ}
       _ = (∑ j, Complex.normSq (ψ j) : ℂ) *
             (∑ k, ψ k * f k) := by
               rw [← Finset.sum_mul]
-              congr 1
   rw [hpair]
   rw [finiteComplexPureKernelOperator_factorization ψ f]
   ext i
