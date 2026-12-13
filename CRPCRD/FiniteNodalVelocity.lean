@@ -251,7 +251,7 @@ theorem finiteNodalVelocity_decomposition
     rw [finiteNodalDot3_sub_right,
       finiteNodalDot3_smul_right]
     dsimp [T]
-    rw [show normSq3 T = dot3 T T by rfl]
+    rw [show normSq3 (cross3 g h) = dot3 (cross3 g h) (cross3 g h) by rfl]
     field_simp [hnorm]
     ring
   have hnormal :
