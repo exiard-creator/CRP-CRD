@@ -44,8 +44,8 @@ def alternatingPairFactor4
     b 4 • R basis4_1 basis4_3 +
     b 5 • R basis4_2 basis4_3
   map_add' b c := by
-    simp only [add_apply, add_smul]
-    abel
+    ext i
+    simp [add_smul, alternatingPairFactor4]
   map_smul' a b := by
     simp [mul_smul]
 
