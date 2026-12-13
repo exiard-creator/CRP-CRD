@@ -114,3 +114,46 @@
 
 - `FiniteComplexPureKernel.lean` は未修正。複素数への実数総和の持ち上げと、複素スカラー作用の係数を明示的に一致させる証明を再構成する。
 - 上記の4モジュールの編集は、いずれも今回の基準ビルド後の変更であり、成功を確認したものではない。
+
+
+## 最新ビルド追跡 — 2026-12-14
+
+### 今回受領したビルド
+
+- `error/error.md` のGit blob SHA: `2318f2fac6c38a34c7f275f3e2c4cd8fc9b62827`
+- Lean 4.19.0。6767 targetsのビルドが実行された。
+- 失敗モジュールは引き続き5件:
+  1. `FiniteCHSHOperator`
+  2. `FiniteComplexPureKernel`
+  3. `FiniteAlternatingPairFactorization4`
+  4. `AbstractBranchWeightEquation`
+  5. `FiniteDensityReadout`
+
+### 最新ログで判明したこと
+
+- `FiniteCHSHOperator`: 前回追加した `simp_rw` は、今回の展開後の目標では適用箇所がなく `simp made no progress`。書換えが必ず進む前提にしていたのが誤り。
+- `FiniteComplexPureKernel`: 実数値の `normSq` 総和を複素数へ持ち上げる箇所で、総和のキャスト同士が一致していない。さらに最終的な関数外延性後にも、実数スカラー作用と複素数乗算の一致が未解決。以前の修正では解決していない。
+- `FiniteAlternatingPairFactorization4`: 展開後の右辺には、基底ベクトルの座標関数へ線形写像を適用した形が残り、`h00` 等の `R basis_i basis_i` へ到達していない。単純な `map_add` / `map_smul` だけでは関数としての線形写像の加法・スカラー作用が展開されていなかった。
+- `AbstractBranchWeightEquation`: `Filter.NeBot` のローカルインスタンス宣言を置いても `atTop.NeBot` が合成できていない。名前空間だけが原因という前回の診断は不十分だった。
+- `FiniteDensityReadout`: 以前の `simp` 単独では、3つの座標往復等式が残る。各座標等式を実数の環計算で個別に証明する必要がある。
+
+### 今回のソース変更（このビルドの後）
+
+- `FiniteCHSHOperator.lean`: 交差可換性の `simp_rw` を `try simp_rw` に変更。簡約が適用されないケースでタクティクが停止しないようにした。代数恒等式そのものは維持。
+  - コミット: `8a35d00aeb34b4eafb240775ed0ccc58031940f6`
+- `FiniteDensityReadout.lean`: Bloch座標の3つの往復等式を `ring` で個別に証明する形に変更。構造体の妥当性条件や命題は変更していない。
+  - コミット: `a7e3a63a64c2681da69d634b6b8907a5465311ef`
+- `FiniteComplexPureKernel.lean`: 実数総和の複素数への持ち上げを `Complex.ofReal_sum` の明示的な等式と `congrArg` で示す形に変更。最終段階はスカラー作用を展開してから総和キャストを書き換え、環計算する形に変更。
+  - コミット: `99b0719e08e6c589badd7040a81977b0fe71017c`、`f2bfaa1b80c64e9eafb3a7fcd201d874598deb00`
+- `FiniteAlternatingPairFactorization4.lean`: 入れ子の線形写像の適用を展開するため `LinearMap.add_apply` と `LinearMap.smul_apply` を追加。
+  - コミット: `ab46240d11229c9ffd3f5839406d0337a6d45dee`
+- `AbstractBranchWeightEquation.lean`: 今回は追加編集なし。型クラスの根本原因が未特定のため、別の型クラス名へ機械的に置き換えることは避けた。
+
+### 論文との照合
+
+- 三次元閉包論文 Theorem 13.1（印刷ページ34、式(143)–(144)）は、双線形かつ交代的な二入力関係の第2外積空間を介した一意な線形因子分解を述べる。4次元コードの証明は、この有限座標モデルの再構成・一意性に限定する。
+- 第二論文 Theorem 16.7（印刷ページ40、式(178)–(181)）は、テンソル積上の量子演算子についてCHSH恒等式と上界を述べる。現行Leanモジュールは可換するA/B部分の単一環モデルの二乗恒等式であり、テンソル積の構成やノルム評価を証明したとは扱わない。
+
+### 状態
+
+今回の4つの修正はソース反映済みだが、ローカルビルド未確認。AbstractBranchWeightEquationは未修正・未解決。次の `error.md` で各変更を個別に再判定する。
