@@ -67,16 +67,16 @@ theorem finiteCurvatureEnergyPairing_le
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     (D : FiniteCurvatureAdjunction A F)
     (η coupling : ℝ) (hη : 0 < η) (curvature : F) (source : A) :
-    inner curvature (D.d (finiteConnectionVelocity D η coupling curvature source)) ≤
+    ⟪curvature, D.d (finiteConnectionVelocity D η coupling curvature source)⟫_ℝ ≤
       -(η / 2) * ‖D.codifferential curvature‖ ^ 2 +
         (coupling ^ 2 / (2 * η)) * ‖source‖ ^ 2 := by
   rw [finiteCurvatureEnergyPairing]
   have hinner := abs_real_inner_le_norm (D.codifferential curvature) source
-  have habs : |coupling * inner (D.codifferential curvature) source| ≤
+  have habs : |coupling * ⟪D.codifferential curvature, source⟫_ℝ| ≤
       |coupling| * (‖D.codifferential curvature‖ * ‖source‖) := by
     calc
-      |coupling * inner (D.codifferential curvature) source| =
-          |coupling| * |inner (D.codifferential curvature) source| := abs_mul _ _
+      |coupling * ⟪D.codifferential curvature, source⟫_ℝ| =
+          |coupling| * |⟪D.codifferential curvature, source⟫_ℝ| := abs_mul _ _
       _ ≤ |coupling| * (‖D.codifferential curvature‖ * ‖source‖) :=
         mul_le_mul_of_nonneg_left hinner (abs_nonneg coupling)
   have hsqrt : 0 < Real.sqrt η := Real.sqrt_pos.2 hη
@@ -92,7 +92,7 @@ theorem finiteCurvatureEnergyPairing_le
     nlinarith [sq_abs coupling, sq_nonneg (‖D.codifferential curvature‖),
       sq_nonneg ‖source‖]
   have hterm :
-      coupling * inner (D.codifferential curvature) source ≤
+      coupling * ⟪D.codifferential curvature, source⟫_ℝ ≤
         |coupling| * (‖D.codifferential curvature‖ * ‖source‖) :=
     le_trans (le_abs_self _) habs
   nlinarith
