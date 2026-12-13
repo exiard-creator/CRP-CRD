@@ -17,6 +17,8 @@ are not formalized in this module.
 
 namespace CRPCRD
 
+noncomputable section
+
 /-- The scalar CHSH expression for four predetermined outcomes. -/
 def chshScalar (a₀ a₁ b₀ b₁ : ℝ) : ℝ :=
   a₀ * (b₀ + b₁) + a₁ * (b₀ - b₁)
@@ -106,8 +108,10 @@ theorem chsh_local_average_abs_le_two
     have hbinary := chsh_deterministic_abs_eq_two
       (a₀ i) (a₁ i) (b₀ i) (b₁ i)
       (ha₀ i) (ha₁ i) (hb₀ i) (hb₁ i)
+    have hbinary_le : |chshScalar (a₀ i) (a₁ i) (b₀ i) (b₁ i)| ≤ 2 :=
+      le_of_eq hbinary
     have hle : chshScalar (a₀ i) (a₁ i) (b₀ i) (b₁ i) ≤ 2 :=
-      (abs_le.mp hbinary).2
+      (abs_le.mp hbinary_le).2
     have hmul := mul_le_mul_of_nonneg_left hle (hw i)
     nlinarith
   have hlower :
@@ -120,8 +124,10 @@ theorem chsh_local_average_abs_le_two
       have hbinary := chsh_deterministic_abs_eq_two
         (a₀ i) (a₁ i) (b₀ i) (b₁ i)
         (ha₀ i) (ha₁ i) (hb₀ i) (hb₁ i)
+      have hbinary_le : |chshScalar (a₀ i) (a₁ i) (b₀ i) (b₁ i)| ≤ 2 :=
+        le_of_eq hbinary
       have hge : -2 ≤ chshScalar (a₀ i) (a₁ i) (b₀ i) (b₁ i) :=
-        (abs_le.mp hbinary).1
+        (abs_le.mp hbinary_le).1
       have hmul := mul_le_mul_of_nonneg_left hge (hw i)
       nlinarith
     have hsum := Finset.sum_le_sum (fun i hi => hterm i)
@@ -220,7 +226,9 @@ theorem singletCHSH3_abs_le_two_sqrt_two
     have h := Real.sq_sqrt (show 0 ≤ (2 : ℝ) by norm_num)
     nlinarith
   have huv : u + v ≤ 2 * Real.sqrt 2 := by
-    nlinarith [hu, hv, huv_sq, hsqrt_two]
+    have htarget : 0 ≤ 2 * Real.sqrt 2 := by positivity
+    nlinarith [hu, hv, huv_sq, hsqrt_two,
+      sq_nonneg (u + v - 2 * Real.sqrt 2)]
   have h₀ := abs_dot3_le_sqrt_normSq a₀ (b₀ + b₁) ha₀
   have h₁ := abs_dot3_le_sqrt_normSq a₁ (b₀ - b₁) ha₁
   have htriangle :
@@ -232,7 +240,8 @@ theorem singletCHSH3_abs_le_two_sqrt_two
       _ ≤ u + v := by
         dsimp [u, v]
         exact add_le_add h₀ h₁
-  simpa [singletCHSH3] using htriangle.trans huv
+  have hbound := htriangle.trans huv
+  simpa [singletCHSH3, abs_neg] using hbound
 
 
 
@@ -293,7 +302,13 @@ theorem singletPauliCHSH3_attains_two_sqrt_two :
 theorem singletCHSH3_exceeds_classical_bound :
     2 < |singletCHSH3 chshA₀ chshA₁ chshB₀ chshB₁| := by
   rw [singletCHSH3_attains_two_sqrt_two]
-  have hsqrt : 1 < Real.sqrt 2 := Real.one_lt_sqrt_two
+  have hsqrt_nonneg : 0 ≤ Real.sqrt (2 : ℝ) := Real.sqrt_nonneg _
+  have hsqrt_sq : (Real.sqrt (2 : ℝ)) ^ 2 = 2 :=
+    Real.sq_sqrt (by norm_num)
+  have hsqrt : 1 < Real.sqrt 2 := by
+    by_contra h
+    have hle : Real.sqrt 2 ≤ 1 := le_of_not_gt h
+    nlinarith [hsqrt_nonneg, hsqrt_sq]
   nlinarith
 
 
@@ -306,5 +321,6 @@ theorem singletPauliCHSH3_exceeds_classical_bound :
 
 end SpatialClosure
 
+end
 
 end CRPCRD
