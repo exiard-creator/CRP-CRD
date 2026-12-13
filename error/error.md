@@ -923,3 +923,44 @@ Some required builds logged failures:
 - CRPCRD.CoordinateExteriorDerivative
 - CRPCRD.FiniteRotationCommutant
 error: build failed
+
+## 2026-12-13 追加修正作業の記録（更新ビルドログに対する対応）
+
+今回確認した更新ログでは、失敗モジュールは21件。警告のみのモジュールは失敗件数に含めない。
+
+### ソース修正を反映したモジュール（19件・すべて未ビルド）
+
+以下は今回のログに示されたエラー箇所に対し、ソース上の修正を反映したもの。Lean 4.19.0での再ビルドを実施できていないため、「修正済み・ビルド確認済み」とは扱わない。
+
+- AbstractRepeatableRecords
+- FiniteCHSHOperator
+- FiniteTwoPathInterference
+- GaugeTransport
+- FiniteCurvatureEnergy
+- FiniteDimensionalIsometryExtension
+- AbstractBranchWeightEquation
+- FiniteDimensionalOrthogonalUnit
+- FiniteDensityReadout
+- FiniteFourDimensionalBivectorNoReturn
+- FiniteGeneralDimensionalBivectorNoReturn
+- FiniteNodalVelocity
+- FiniteHermitianCurrent
+- FiniteSimplicialCurvature
+- FiniteShearCreationExample
+- SingletCorrelation
+- GeneralGroupPathLaws
+- CoordinateExteriorDerivative
+- FiniteRotationCommutant
+
+### 未修正（2件）
+
+- FiniteAlternatingPairFactorizationGeneral：有限次元基底展開と二重和の再構成に関する複数の証明ゴールが残っている。既存の証明手順を部分的に置換するだけでは不十分なため、和の添字交換と線形写像の評価を分離して証明を組み直す必要がある。
+- FiniteComplexGramKernel：複素共役を含む有限和の順序交換、ユニタリ変換の添字交換、重み付きGram核の因数分解に複数の証明ゴールが残っている。和の交換を明示した証明へ組み直す必要がある。
+
+### ビルド確認状況
+
+- 今回の更新ログ自体は21モジュールの失敗を報告している。
+- 上記19モジュールにはソース変更を反映したが、その変更後のビルド結果はまだ取得していない。
+- 現在の作業環境には `lean` / `lake` 実行ファイルがなく、ここからLeanビルドを実行できない。
+- GitHub Actionsは使用していない。
+- 次のローカルビルド結果を受け取るまでは、19件を「修正反映済み・未検証」、2件を「未修正」として管理する。
