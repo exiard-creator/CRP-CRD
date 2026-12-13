@@ -54,6 +54,7 @@ theorem multiview_dot3_sub_right (u v w : Vec3) :
 theorem multiview_normSq3_nonneg (x : Vec3) :
     0 ≤ normSq3 x := by
   unfold normSq3 dot3
+  simp only [Fin.sum_univ_succ]
   positivity
 
 /-- The finite multiview least-squares objective with information
