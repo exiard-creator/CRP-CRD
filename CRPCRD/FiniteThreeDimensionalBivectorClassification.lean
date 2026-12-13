@@ -118,7 +118,7 @@ theorem bivectorCycle3_coordinates (b : Bivector3) :
     bivectorCycle3 b = ![-b 1, -b 2, b 0] := by
   ext i
   fin_cases i <;> simp [bivectorCycle3, bivectorToVec3,
-    hodgeInverse3, cycle3]
+    hodgeInverse3, cycle3] <;> ring
 
 /-- Equivariance under the coordinate generators forces a
 bivector-to-vector linear map to be a scalar Hodge identification. -/
