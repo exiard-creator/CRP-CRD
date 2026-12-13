@@ -17,6 +17,8 @@ factors, preserving positivity.
 
 namespace CRPCRD.Omnidirectional
 
+noncomputable section
+
 /-- Feature values after transporting each endpoint to a common
 reference fiber using its selected path phase. -/
 def finiteReferenceRoutedFeatures {N M : ℕ}
@@ -94,8 +96,8 @@ theorem finiteReferenceRoutedKernel_diagonal_path_invariant
       finiteReferenceRoutedKernel φ τ i i := by
   rw [finiteReferenceRoutedKernel_path_change φ τ ρ i i]
   have hunit : star (ρ i) * ρ i = 1 := by
-    rw [← Complex.normSq_eq_conj_mul_self, hρ]
-    norm_num
+    change conj (ρ i) * ρ i = 1
+    rw [← Complex.normSq_eq_conj_mul_self, hρ i]
   calc
     star (ρ i) *
         finiteReferenceRoutedKernel φ τ i i * ρ i =
@@ -152,11 +154,9 @@ theorem finiteReferenceRoutedKernel_readout_gauge_invariant {N M : ℕ}
   rw [finiteReferenceRoutedKernel_path_change φ τ ρ i j]
   simp only [star_mul, star_conj]
   have hiunit : ρ i * star (ρ i) = 1 := by
-    rw [Complex.mul_conj, hρ i]
-    norm_num
+    simpa [Complex.star_def, mul_comm] using hρ i
   have hjunit : ρ j * star (ρ j) = 1 := by
-    rw [Complex.mul_conj, hρ j]
-    norm_num
+    simpa [Complex.star_def, mul_comm] using hρ j
   calc
     (ρ i * star (c i)) *
         (star (ρ i) *
@@ -200,9 +200,8 @@ theorem finiteWeightedReferenceRoutedKernel_path_change
       star (ρ i) *
         finiteWeightedSampleKernel
           (finiteReferenceRoutedKernel φ τ) w i j * ρ j := by
-  rw [finiteReferenceRoutedKernel_path_change φ τ ρ i j]
-  simp only [finiteWeightedSampleKernel]
-  ring
+  simp [finiteWeightedSampleKernel, finiteReferenceRoutedKernel_path_change,
+    mul_assoc]
 
 /-- The weighted coherent readout is gauge invariant when detector
 coefficients are transformed contragrediently with the endpoint
@@ -304,5 +303,7 @@ theorem finiteTransportedRelationalAmplitude_gauge_invariant
     _ = ψ i * star (ψ j) * T i j := by
       rw [hi, hj]
       ring
+
+end
 
 end CRPCRD.Omnidirectional
