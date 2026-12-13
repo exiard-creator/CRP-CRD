@@ -70,7 +70,8 @@ theorem pairBivectorN_basis_expansion {n : ℕ}
           (pairCoordinateBasisN i) (pairCoordinateBasisN j) := by
   apply Subtype.ext
   funext k l
-  simp [pairWedgeN, pairCoordinateBasisN,
+  classical
+  simp [pairWedgeN, pairCoordinateBasisN, mul_ite,
     Finset.sum_ite_eq', Finset.sum_ite_eq, b.2] <;> ring
 
 /-- Canonical factor map associated with a bilinear pair readout. -/
