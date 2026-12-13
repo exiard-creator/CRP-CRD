@@ -300,7 +300,8 @@ For an abelian structure group, closed-path holonomy itself (not only
 its conjugacy class) is invariant under gauge transformations.
 -/
 theorem pathTransport_closed_eq_of_comm
-    [CommGroup G] (h : V → G) (g : V → V → G)
+    (hcomm : ∀ x y : G, x * y = y * x)
+    (h : V → G) (g : V → V → G)
     (start : V) (vertices : List V)
     (hclosed : (pathTransport g start vertices).2 = start) :
     (pathTransport (gaugeTransform h g) start vertices).1 =
@@ -309,7 +310,8 @@ theorem pathTransport_closed_eq_of_comm
   calc
     h start * (pathTransport g start vertices).1 * (h start)⁻¹ =
         (pathTransport g start vertices).1 *
-          (h start * (h start)⁻¹) := by ac_rfl
+          (h start * (h start)⁻¹) := by
+            rw [hcomm (h start) (pathTransport g start vertices).1]
     _ = (pathTransport g start vertices).1 := by simp
 
 
