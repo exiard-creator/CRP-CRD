@@ -129,7 +129,8 @@ theorem finiteDimensional_alternating_equivariant_return_eq_zero
       have hm := congrFun h m
       change (T (coordinateBasisN i) (coordinateBasisN i)) m =
         -(T (coordinateBasisN i) (coordinateBasisN i)) m at hm
-      linarith
+      change (T (coordinateBasisN i) (coordinateBasisN i)) m = (0 : ℝ)
+      nlinarith [hm]
     · obtain ⟨k, l, hki, hkj, hli, hlj, hlk⟩ :=
         exists_two_axes_complementary hn i j hij
       let ei := coordinateBasisN i
@@ -159,7 +160,7 @@ theorem finiteDimensional_alternating_equivariant_return_eq_zero
           k m i (Ne.symm hmk) (Ne.symm hki) (Ne.symm hmi)
         have hej := coordinatePlaneQuarterTurn_basis_fixed_general
           k m j (Ne.symm hmk) (Ne.symm hkj) (Ne.symm hmj)
-        have h := hequiv k m hmk ei ej
+        have h := hequiv k m (Ne.symm hmk) ei ej
         rw [hei, hej] at h
         exact h.symm
       exact coordinate_stabilizer_fixed_vector_eq_zero_general
