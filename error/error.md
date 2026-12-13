@@ -17,7 +17,7 @@
 | `CRPCRD.AbstractRepeatableRecords` | 修正反映済み（複素数の等式・絶対値の証明を修正）。再ビルド未確認 |
 | `CRPCRD.FinitePointerCommutant` | 修正反映済み（線形写像の等式適用を修正）。再ビルド未確認 |
 | `CRPCRD.FiniteComplexPositiveKernel` | 修正反映済み（複素数の実部・二次形式の証明を修正）。再ビルド未確認 |
-| `CRPCRD.FiniteBroadcastRecords` | 前回以前の修正が存在することを確認。今回の差分対象外のため要再確認 |
+| `CRPCRD.FiniteBroadcastRecords` | ソース確認済み（`sorry`・`admit`・`axiom` なし）。今回の修正差分対象外。再ビルド未確認 |
 | `CRPCRD.FiniteCHSHOperator` | 修正反映済み（作用素の交換関係を整理）。再ビルド未確認 |
 | `CRPCRD.FiniteVectorCalculus` | 修正反映済み（線形性・スカラー倍の証明を整理）。再ビルド未確認 |
 | `CRPCRD.FiniteTwoPathInterference` | 修正反映済み（冗長タクティク・ゼロ値の証明を修正）。再ビルド未確認 |
@@ -34,6 +34,14 @@
 | `CRPCRD.FiniteNodalDegreeBalance` | 修正反映済み（平方根を含む定義を noncomputable 化）。再ビルド未確認 |
 | `CRPCRD.GeneralGroupPathLaws` | 修正反映済み（予約語・逆経路の証明を修正）。再ビルド未確認 |
 | `CRPCRD.GeneralGroupQuadrilateralHolonomy` | 修正反映済み（証明終了後の余分なタクティクを除去）。再ビルド未確認 |
+
+## 2026年12月13日の追加確認
+
+- 最新の `main` はコミット `b1ee622406ea31a6ebe6731c0e2f1daee47ac1a5` 時点で、`lean-toolchain` は `leanprover/lean4:v4.19.0`、ビルド設定は `lakefile.toml`（mathlib `v4.19.0`）です。`lakefile.lean` は存在せず、設定ファイルは `lakefile.toml` です。
+- 元ログはコミット `579a131` 時点の診断であり、コミット `5913f02` で27個のLeanファイルに修正が反映された後のビルド結果ではありません。したがって、元ログの各診断を現在の未修正エラーとして再掲しません。
+- `CRPCRD/FiniteBroadcastRecords.lean` をソース確認し、`sorry`・`admit`・`axiom` は見つかりませんでした。コンパイル成功を意味するものではありません。
+- この作業環境には `lean` / `lake` 実行ファイルがなく、Lean 4.19.0 の再ビルドは実行できていません。27ファイルの修正反映状態は維持し、ビルド確認済みとは扱いません。
+- README（日英）で `FiniteTwoPathInterference` と `FiniteStereoDisparity` の説明にあった矛盾・重複を修正しました（コミット `dd6e238`、`affb725`）。
 
 ## 次回ビルドでの確認事項
 
