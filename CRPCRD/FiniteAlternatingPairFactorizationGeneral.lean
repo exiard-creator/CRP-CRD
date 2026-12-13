@@ -103,7 +103,17 @@ def alternatingPairFactorN
         b.1 i j • R (pairCoordinateBasisN i)
           (pairCoordinateBasisN j)
   map_add' b c := by
-    simp [Finset.sum_add_distrib, add_smul]
+    change (2 : ℝ)⁻¹ •
+        ∑ i : Fin n, ∑ j : Fin n,
+          (b.1 i j + c.1 i j) •
+            R (pairCoordinateBasisN i) (pairCoordinateBasisN j) =
+      (2 : ℝ)⁻¹ •
+        ∑ i : Fin n, ∑ j : Fin n,
+          b.1 i j • R (pairCoordinateBasisN i) (pairCoordinateBasisN j) +
+        (2 : ℝ)⁻¹ •
+        ∑ i : Fin n, ∑ j : Fin n,
+          c.1 i j • R (pairCoordinateBasisN i) (pairCoordinateBasisN j)
+    simp only [add_smul, Finset.sum_add_distrib, smul_add]
   map_smul' a b := by
     change (2 : ℝ)⁻¹ •
         ∑ i : Fin n, ∑ j : Fin n,
@@ -126,10 +136,9 @@ theorem pairBilinear_basis_sum
     (∑ i : Fin n, ∑ j : Fin n,
       (u i * v j) • R (pairCoordinateBasisN i)
         (pairCoordinateBasisN j)) = R u v := by
-  rw [pairVecN_basis_expansion u, pairVecN_basis_expansion v]
-  simp only [map_sum, map_smul]
-  simp [pairCoordinateBasisN, Finset.sum_apply, smul_smul,
-    mul_comm, mul_left_comm, mul_assoc]
+  rw [← pairVecN_basis_expansion u, ← pairVecN_basis_expansion v]
+  simp only [map_sum, map_smul, Finset.smul_sum, smul_smul]
+  simp [mul_comm, mul_left_comm, mul_assoc]
 
 /-- Swapping the two summation indices and using skew-symmetry
 changes the second wedge contribution into the negative of the
@@ -209,7 +218,7 @@ theorem alternatingPairFactorN_unique
   apply LinearMap.ext
   intro b
   rw [pairBivectorN_basis_expansion b]
-  simp only [map_smul, map_sum]
+  simp only [map_smul, map_sum, alternatingPairFactorN]
   change
     (2 : ℝ)⁻¹ •
       ∑ i : Fin n, ∑ j : Fin n,
