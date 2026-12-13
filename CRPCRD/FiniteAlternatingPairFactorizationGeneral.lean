@@ -91,9 +91,12 @@ theorem pairBivectorN_basis_expansion {n : ℕ}
     simp [eq_comm, Finset.sum_ite_eq', Finset.sum_ite_eq]
   simp only [smul_eq_mul, mul_sub, Finset.sum_sub_distrib]
   rw [hfirst]
-  rw [Finset.sum_comm]
-  rw [hsecond]
-  rw [b.2 l k]
+  have hsecond' :
+      (∑ i : Fin n, ∑ j : Fin n,
+        b.1 i j * ((if l = i then 1 else 0) * (if k = j then 1 else 0))) =
+        b.1 l k := by
+    simpa [mul_comm] using hsecond
+  rw [hsecond', b.2 l k]
   ring_nf
 
 /-- Canonical factor map associated with a bilinear pair readout. -/
@@ -145,7 +148,6 @@ theorem pairBilinear_basis_sum
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro j hj
-  simp only [Finset.smul_sum]
   apply Finset.sum_congr rfl
   intro i hi
   rw [smul_smul]
