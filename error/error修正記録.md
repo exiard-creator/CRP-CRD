@@ -168,3 +168,12 @@
 - 修正コミット: `0431b6a871c76e83e342a571e9ef6ad1a3eca079`
 - この修正後のモジュールビルドは未実行。次回の `lake build CRPCRD.FiniteDensityReadout` で確認する。
 - 今回のログでは、警告は対象外。README / SOURCE_AUDIT の build pending 表記は全体ビルド成功まで維持する。
+
+
+### 2026-12-14 — FiniteDensityReadout 個別ビルド成功
+
+- 利用者から、修正コミット `0431b6a871c76e83e342a571e9ef6ad1a3eca079` を含む状態で `lake build CRPCRD.FiniteDensityReadout` が成功したとの報告を受領。
+- これにより、直近の5モジュールの失敗対象はすべて個別ビルドで通過したことを確認した。
+- `FiniteDensityReadout` の修正は、構造体等式を `congr 1` で分解し、座標等式を環計算で処理するもの。定理文・構造体の条件は変更していない。
+- これは個別モジュールの成功確認であり、プロジェクト全体の `lake build` 成功を意味しない。
+- 次の確認: プロジェクトルートで `lake build` を実行し、全体ビルド結果を確認する。全体成功までは README / SOURCE_AUDIT の完了表記を変更しない。
