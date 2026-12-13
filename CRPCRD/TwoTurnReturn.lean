@@ -54,7 +54,8 @@ def pauliAxisComplexStructure
     toFun := pauliAxisExchange n
     map_add' := by
       intro ψ φ
-      simp [pauliAxisExchange, pauliDirectionAction, smul_add] <;> ext <;> ring
+      ext <;>
+        simp [pauliAxisExchange, pauliDirectionAction, smul_add] <;> ring
     map_smul' := by
       intro r ψ
       ext <;>
@@ -63,9 +64,10 @@ def pauliAxisComplexStructure
   }
   square_neg := by
     intro ψ
-    change pauliAxisExchange n (pauliAxisExchange n ψ) = -ψ
-    simp [pauliAxisExchange, pauliDirectionAction_complex_smul,
-      pauliDirectionAction_square, hn, smul_smul, Complex.I_sq] <;> ring
+    change (-Complex.I) •
+      pauliDirectionAction n ((-Complex.I) • pauliDirectionAction n ψ) = -ψ
+    rw [pauliDirectionAction_complex_smul, pauliDirectionAction_square, hn]
+    ext <;> simp [smul_smul, Complex.I_sq] <;> ring
 
 /--
 The half-angle action associated with a declared complex structure.
