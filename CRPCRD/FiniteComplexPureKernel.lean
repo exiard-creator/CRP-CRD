@@ -21,6 +21,16 @@ namespace CRPCRD.Omnidirectional
 
 noncomputable section
 
+private theorem complexStarMul_eq_normSq (z : ℂ) :
+    star z * z = (Complex.normSq z : ℂ) := by
+  change conj z * z = (Complex.normSq z : ℂ)
+  exact (Complex.normSq_eq_conj_mul_self z).symm
+
+private theorem complexMulStar_eq_normSq (z : ℂ) :
+    z * star z = (Complex.normSq z : ℂ) := by
+  rw [mul_comm]
+  exact complexStarMul_eq_normSq z
+
 /-- The complex pure relation kernel with the Hermitian convention. -/
 def finiteComplexPureKernel {N : ℕ}
     (ψ : Fin N → ℂ) (i j : Fin N) : ℂ :=
@@ -152,11 +162,14 @@ theorem finiteComplexPureKernelOperator_comp_self {N : ℕ}
             (∑ k, ψ k * f k) := by
               apply Finset.sum_congr rfl
               intro j hj
-              rw [mul_comm, ← Complex.normSq_eq_conj_mul_self]
-              ring
+              calc
+                ψ j * ((∑ k, ψ k * f k) * star (ψ j)) =
+                    (ψ j * star (ψ j)) * (∑ k, ψ k * f k) := by ring
+                _ = Complex.normSq (ψ j) * (∑ k, ψ k * f k) := by
+                    rw [complexMulStar_eq_normSq]
       _ = (∑ j, Complex.normSq (ψ j)) *
             (∑ k, ψ k * f k) := by
-              rw [Finset.sum_mul]
+              rw [← Finset.sum_mul]
   rw [hpair]
   rw [finiteComplexPureKernelOperator_factorization ψ f]
   simp only [Pi.smul_apply, smul_eq_mul]
@@ -189,7 +202,7 @@ theorem finiteComplexPureKernelOperator_fixes_conjugate_state
         ∑ i, Complex.normSq (ψ i) := by
     apply Finset.sum_congr rfl
     intro i hi
-    rw [mul_comm, ← Complex.normSq_eq_conj_mul_self]
+    exact complexMulStar_eq_normSq (ψ i)
   rw [hpair, hnorm]
   ext i
   simp
@@ -214,11 +227,8 @@ theorem finiteComplexPureKernelOperator_eq_zero_iff_pairing_eq_zero
     have hcoord := congrFun hzero i
     rw [finiteComplexPureKernelOperator_factorization] at hcoord
     simp only [Pi.smul_apply, smul_eq_mul] at hcoord
-    apply (mul_eq_zero.mp hcoord).resolve_left
-    intro hconj
-    apply hi
-    have hback := congrArg star hconj
-    simpa using hback
+    have hstar : star (ψ i) ≠ 0 := star_ne_zero.mpr hi
+    exact (mul_eq_zero.mp hcoord).resolve_right hstar
   · intro hpair
     rw [finiteComplexPureKernelOperator_factorization, hpair]
     simp
@@ -263,7 +273,6 @@ theorem finiteComplexPureKernel_hermitian {N : ℕ}
     finiteComplexPureKernel ψ j i =
       star (finiteComplexPureKernel ψ i j) := by
   simp [finiteComplexPureKernel, star_mul]
-  ring
 
 /-- The pure-kernel quadratic form is exactly the squared magnitude
 of the feature pairing. -/
@@ -304,8 +313,7 @@ theorem finiteComplexPureKernel_diagonal {N : ℕ}
     (ψ : Fin N → ℂ) (i : Fin N) :
     finiteComplexPureKernel ψ i i =
       (Complex.normSq (ψ i) : ℂ) := by
-  change star (ψ i) * ψ i = (Complex.normSq (ψ i) : ℂ)
-  exact_mod_cast (Complex.normSq_eq_conj_mul_self (ψ i)).symm
+  exact complexStarMul_eq_normSq (ψ i)
 
 /-- A normalized finite pure state has unit total diagonal mass. -/
 theorem finiteComplexPureKernel_trace_eq_one {N : ℕ}
@@ -367,7 +375,7 @@ theorem finiteWeightedSampleComplexPureKernel_diagonal
   rw [finiteWeightedSampleComplexPureKernel_eq_pureKernel]
   rw [finiteComplexPureKernel_diagonal]
   simp only [Complex.normSq_mul, Complex.normSq_ofReal]
-  rw [Real.sq_sqrt (w.nonneg i)]
+  rw [← pow_two, Real.sq_sqrt (w.nonneg i)]
   simp
   ring
 
