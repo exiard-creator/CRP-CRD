@@ -44,10 +44,33 @@ def alternatingPairFactor4
     b 4 • R basis4_1 basis4_3 +
     b 5 • R basis4_2 basis4_3
   map_add' b c := by
-    ext i
-    simp [add_smul, alternatingPairFactor4]
+    change
+      (b 0 + c 0) • R basis4_0 basis4_1 +
+      (b 1 + c 1) • R basis4_0 basis4_2 +
+      (b 2 + c 2) • R basis4_0 basis4_3 +
+      (b 3 + c 3) • R basis4_1 basis4_2 +
+      (b 4 + c 4) • R basis4_1 basis4_3 +
+      (b 5 + c 5) • R basis4_2 basis4_3 =
+      (b 0 • R basis4_0 basis4_1 + b 1 • R basis4_0 basis4_2 +
+       b 2 • R basis4_0 basis4_3 + b 3 • R basis4_1 basis4_2 +
+       b 4 • R basis4_1 basis4_3 + b 5 • R basis4_2 basis4_3) +
+      (c 0 • R basis4_0 basis4_1 + c 1 • R basis4_0 basis4_2 +
+       c 2 • R basis4_0 basis4_3 + c 3 • R basis4_1 basis4_2 +
+       c 4 • R basis4_1 basis4_3 + c 5 • R basis4_2 basis4_3)
+    simp only [add_smul]
+    abel
   map_smul' a b := by
-    simp [mul_smul]
+    change
+      (a * b 0) • R basis4_0 basis4_1 +
+      (a * b 1) • R basis4_0 basis4_2 +
+      (a * b 2) • R basis4_0 basis4_3 +
+      (a * b 3) • R basis4_1 basis4_2 +
+      (a * b 4) • R basis4_1 basis4_3 +
+      (a * b 5) • R basis4_2 basis4_3 =
+      a • (b 0 • R basis4_0 basis4_1 + b 1 • R basis4_0 basis4_2 +
+       b 2 • R basis4_0 basis4_3 + b 3 • R basis4_1 basis4_2 +
+       b 4 • R basis4_1 basis4_3 + b 5 • R basis4_2 basis4_3)
+    simp only [mul_smul]
 
 /-- The factor map reconstructs an alternating bilinear relation
 from its six coordinate pair values. -/
@@ -94,7 +117,9 @@ theorem alternatingPairFactor4_unique
   have h23 : L bivector4_23 = R basis4_2 basis4_3 := by
     rw [← wedge4_basis23]
     exact hL basis4_2 basis4_3
-  simp [alternatingPairFactor4, h01, h02, h03, h12, h13, h23]
+  simp [alternatingPairFactor4, bivector4_01, bivector4_02,
+    bivector4_03, bivector4_12, bivector4_13, bivector4_23,
+    h01, h02, h03, h12, h13, h23]
 
 /-- Coordinate form of the universal property of Λ²(ℝ⁴):
 every bilinear alternating pair relation factors uniquely through
