@@ -754,3 +754,28 @@ Some required builds logged failures:
 - CRPCRD.FiniteAlternatingPairFactorization4
 - CRPCRD.FiniteThreeDimensionalBivectorClassification
 error: build failed
+
+## Source repairs applied after the recorded build
+
+The following source edits were committed to `main` after the build log above. They are **source-level repairs only**; no Lean build was run in this environment, so none should be marked build-verified until the next local build confirms them.
+
+- `FiniteTwoPathInterference`: normalized the integer-turn algebraic endpoint.
+- `FiniteGeneralDimensionalBivectorNoReturn`: made the complementary-axis distinctness/cardinality proof explicit.
+- `FiniteCHSHOperator`: removed redundant reverse commutation rewrite rules from the noncommutative normalization.
+- `AbstractBranchWeightEquation`: corrected the `NeBot` instance annotation for `atTop`.
+- `FiniteDensityReadout`: replaced the insufficient round-trip tactic with arithmetic normalization.
+- `FiniteThreeDimensionalBivectorClassification`: corrected the scalar-uniqueness coordinate equality.
+- `FiniteAlternatingPairFactorization4`: expanded scalar multiplication over the additive expression and simplified the module proof invocation.
+- `FiniteHermitianCurrent`: removed an unnecessary reassociation rewrite in the antisymmetry argument.
+- `GaugeTransport`: replaced the fragile commutative-group rearrangement with the group normalization tactic.
+- `FiniteCurvatureEnergy`: rewrote the adjunction identity as an explicit calculation and corrected the Young-bound proof indentation.
+- `FiniteReferenceRoutedKernel`: corrected conjugation simplification and normalized endpoint-factor ordering.
+- `FiniteComplexPureKernel`: corrected complex-conjugation references and added a finite-sum norm-square normalization lemma.
+
+### Still requiring focused repair / next-build diagnostics
+
+- `AbstractRadialBranchWeight`: the recorded log reports typeclass errors and a `sorry`; the current `main` version of this file has no `sorry`. The log therefore reflects an earlier source state. Rebuild from the latest `main` before treating those diagnostics as current.
+- `FiniteAlternatingPairFactorizationGeneral`, `FiniteAlternatingPairFactorization4`, `FiniteComplexPureKernel`, `FiniteReferenceRoutedKernel`, and `FiniteCurvatureEnergy` remain high-risk proof repairs and must be checked against a fresh build.
+- Warnings-only modules are not build failures and have not been counted as errors.
+
+**Verification status:** no fresh `lake build` was run; GitHub Actions were not used. The next local build should be run from the latest `main`, and its complete output should replace/append to this log before further edits.
