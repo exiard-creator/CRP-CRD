@@ -108,7 +108,7 @@ theorem coordinateExteriorDerivative_pullback_linear
         (pullbackOneForm (fun y : E => q y) A) x u v =
       coordinateExteriorDerivative A (q x) (q u) (q v) := by
   let C : (F →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) :=
-    ContinuousLinearMap.precompL ℝ q
+    ContinuousLinearMap.compL ℝ E F ℝ
   have hC : DifferentiableAt ℝ C (A (q x)) := C.differentiableAt
   have hCA : DifferentiableAt ℝ (fun z : F => C (A z)) (q x) :=
     hC.comp (q x) hA
@@ -121,7 +121,7 @@ theorem coordinateExteriorDerivative_pullback_linear
             rw [fderiv_comp x hCA q.differentiableAt]
       _ = fderiv ℝ A (q x) (q w) (q z) := by
             rw [fderiv_comp (q x) hC hA]
-            simp [C, ContinuousLinearMap.precompL_apply,
+            simp [C, ContinuousLinearMap.compL_apply,
               ContinuousLinearMap.comp_apply]
   change
     (fderiv ℝ (fun y : E => C (A (q y))) x u) v -
@@ -144,7 +144,7 @@ theorem coordinateExteriorDerivative_pullback_affine
     coordinateExteriorDerivative (pullbackOneForm q A) x u v =
       coordinateExteriorDerivative A (q x) (L u) (L v) := by
   let C : (F →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) :=
-    ContinuousLinearMap.precompL ℝ L
+    ContinuousLinearMap.compL ℝ E F ℝ
   have hqEq : q = fun y => L y + b := funext hq
   have hqdiff : DifferentiableAt ℝ q x := by
     rw [hqEq]
@@ -155,7 +155,7 @@ theorem coordinateExteriorDerivative_pullback_affine
   have hpb : pullbackOneForm q A = fun y => C (A (q y)) := by
     funext y
     simp [pullbackOneForm, C, hqderiv y,
-      ContinuousLinearMap.precompL_apply]
+      ContinuousLinearMap.compL_apply]
   have hC : DifferentiableAt ℝ C (A (q x)) := C.differentiableAt
   have hCA : DifferentiableAt ℝ (fun z : F => C (A z)) (q x) :=
     hC.comp (q x) hA
@@ -168,7 +168,7 @@ theorem coordinateExteriorDerivative_pullback_affine
             rw [fderiv_comp x hCA hqdiff, hqderiv x]
       _ = fderiv ℝ A (q x) (L w) (L z) := by
             rw [fderiv_comp (q x) hC hA]
-            simp [C, ContinuousLinearMap.precompL_apply,
+            simp [C, ContinuousLinearMap.compL_apply,
               ContinuousLinearMap.comp_apply]
   rw [hpb]
   change
