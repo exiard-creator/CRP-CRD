@@ -103,7 +103,7 @@ theorem coordinate_stabilizer_fixed_vector_eq_zero_general
       · subst m
         exact hkl.1
       · have hm := coordinatePlaneQuarterTurn_fixed_coordinates
-          k m hmk v (hklfix m hmi hmj hmk)
+          k m (Ne.symm hmk) v (hklfix m hmi hmj hmk)
         exact hm.2
 
 /-- Every alternating bilinear return map that is equivariant under
