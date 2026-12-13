@@ -101,7 +101,7 @@ theorem alternatingPairFactor4_factors
   have h21 := hskew basis4_2 basis4_1
   have h31 := hskew basis4_3 basis4_1
   have h32 := hskew basis4_3 basis4_2
-  try simp only [h00, h11, h22, h33, h10, h20, h30, h21, h31, h32]
+  rw [h00, h11, h22, h33, h10, h20, h30, h21, h31, h32]
   abel
 
 /-- Uniqueness of the factor map: decomposable coordinate bivectors
