@@ -59,7 +59,8 @@ theorem groupPathTransport_roundtrip
   constructor
   · rw [discretePathEndpoint_append]
     exact discretePathEndpoint_reverse start vertices
-  · rw [groupPathTransport_append, groupPathTransport_reverse]
+  · rw [groupPathTransport_append]
+    rw [groupPathTransport_reverse A hA start vertices]
     group
 
 /-- Closed-path holonomy composes in traversal order: the transport
@@ -100,7 +101,8 @@ theorem groupTransportedRelationalComparison_reverse
       (discretePathReverseVertices start vertices) =
         (groupTransportedRelationalComparison A ψ start vertices)⁻¹ := by
   unfold groupTransportedRelationalComparison
-  rw [discretePathEndpoint_reverse, groupPathTransport_reverse]
+  rw [discretePathEndpoint_reverse]
+  rw [groupPathTransport_reverse A hA start vertices]
   group
 
 
@@ -128,7 +130,8 @@ theorem groupTransportedRelationalComparison_cancel_endpoint_spur
       (vertices ++ [next, discretePathEndpoint start vertices]) =
         groupTransportedRelationalComparison A ψ start vertices := by
   unfold groupTransportedRelationalComparison
-  rw [discretePathEndpoint_append, groupPathTransport_cancel_endpoint_spur]
+  rw [discretePathEndpoint_append]
+  rw [groupPathTransport_cancel_endpoint_spur A hA start vertices next]
   simp [discretePathEndpoint]
 
 
@@ -158,6 +161,7 @@ theorem groupPathTransport_cancel_internal_spur
     _ = groupPathTransport A pivot suffix *
           groupPathTransport A start pre := by
             rw [hspur]
+            group
     _ = groupPathTransport A start (pre ++ suffix) := by
             rw [groupPathTransport_append]
 
@@ -170,7 +174,7 @@ theorem groupPathEndpoint_cancel_internal_spur
         ([next, discretePathEndpoint start pre] ++ suffix)) =
       discretePathEndpoint start (pre ++ suffix) := by
   rw [discretePathEndpoint_append, discretePathEndpoint_append]
-  rfl
+  simp [discretePathEndpoint]
 
 /-- The transported relational comparison is unchanged by an
 immediate backtrack inserted at any internal path vertex. -/
