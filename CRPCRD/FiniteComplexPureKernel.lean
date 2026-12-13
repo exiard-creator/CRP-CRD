@@ -193,7 +193,7 @@ theorem finiteComplexPureKernelOperator_comp_self {N : ℕ}
               exact congrArg
                 (fun z : ℂ => z * (∑ k, ψ k * f k))
                 (Complex.ofReal_sum Finset.univ
-                  (fun j : Fin N => Complex.normSq (ψ j))).symm
+                  (fun j : Fin N => Complex.normSq (ψ j)))
   rw [hpair, finiteComplexPureKernelOperator_factorization ψ f]
   ext i
   simp only [Pi.smul_apply, smul_eq_mul]
