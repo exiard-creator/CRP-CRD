@@ -135,8 +135,7 @@ theorem alternatingPairFactor4_unique
     rw [← wedge4_basis23]
     exact hL basis4_2 basis4_3
   simp only [h01, h02, h03, h12, h13, h23]
-  simp [alternatingPairFactor4, bivector4_01, bivector4_02,
-    bivector4_03, bivector4_12, bivector4_13, bivector4_23]
+  rfl
 
 
 /-- Coordinate form of the universal property of Λ²(ℝ⁴):
