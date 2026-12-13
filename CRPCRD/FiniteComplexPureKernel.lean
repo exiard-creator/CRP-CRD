@@ -83,8 +83,8 @@ theorem finiteComplexPureKernel_commonScalar_scale
           simp only [star_mul]
           ring
     _ = (Complex.normSq θ : ℂ) * (star (ψ i) * ψ j) := by
-          simpa [Complex.star_def] using
-            Complex.normSq_eq_conj_mul_self.symm
+          change star θ * θ = (Complex.normSq θ : ℂ)
+          exact Complex.normSq_eq_conj_mul_self.symm
 
 
 /-- The finite complex operator associated with the pure kernel. -/
@@ -189,9 +189,9 @@ theorem finiteComplexPureKernelOperator_comp_self {N : ℕ}
       _ = (∑ j, Complex.normSq (ψ j) : ℂ) *
             (∑ k, ψ k * f k) := by
               rw [← Finset.sum_mul]
-              congr 1
-              exact (Complex.ofReal_sum Finset.univ
-                (fun j : Fin N => Complex.normSq (ψ j))).symm
+              exact congrArg (fun z : ℂ => z * (∑ k, ψ k * f k))
+                (Complex.ofReal_sum Finset.univ
+                  (fun j : Fin N => Complex.normSq (ψ j))).symm
   rw [hpair]
   rw [finiteComplexPureKernelOperator_factorization ψ f]
   ext i
