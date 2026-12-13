@@ -18,6 +18,8 @@ outside this module.
 
 namespace CRPCRD
 
+noncomputable section
+
 open SpatialClosure
 
 /-- Finite pointwise probability current j = ρv. -/
@@ -130,5 +132,7 @@ theorem finiteTransverseShear_eq_zero_of_parallel
     (m ℏ c : ℝ) (gradρ : Vec3) :
     finiteTransverseShear m ℏ gradρ (c • gradρ) = 0 := by
   simp [finiteTransverseShear, cross3_smul_right, cross3_self]
+
+end
 
 end CRPCRD
