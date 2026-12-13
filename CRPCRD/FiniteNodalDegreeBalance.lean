@@ -94,4 +94,6 @@ theorem quadraticNode_branch_secant_sum_zero
     quadraticNode_negative_branch_secant hs ht hst]
   ring
 
+end
+
 end CRPCRD.SpatialClosure
