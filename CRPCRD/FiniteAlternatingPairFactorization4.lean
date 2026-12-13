@@ -82,9 +82,10 @@ theorem alternatingPairFactor4_factors
     (u v : Vec4) :
     alternatingPairFactor4 R (wedge4 u v) = R u v := by
   rw [vec4_basis_expansion u, vec4_basis_expansion v]
-  simp only [map_add, map_smul]
+  simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply]
   simp only [alternatingPairFactor4, wedge4, basis4_0, basis4_1,
-    basis4_2, basis4_3, map_add, map_smul]
+    basis4_2, basis4_3, map_add, map_smul,
+    LinearMap.add_apply, LinearMap.smul_apply]
   have h00 := hzero basis4_0
   have h11 := hzero basis4_1
   have h22 := hzero basis4_2
