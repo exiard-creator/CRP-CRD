@@ -99,6 +99,7 @@ theorem finiteComplexGramQuadratic_eq_factorized {N M : ℕ}
           intro j hj
           ring
         rw [hleft, hright, Complex.normSq_eq_conj_mul_self]
+        simp only [Complex.star_def]
     _ = (↑(∑ k, Complex.normSq (∑ i, c i * φ i k)) : ℂ) := by
         simp
 
@@ -407,7 +408,7 @@ theorem finiteWeightedSampleGramKernel_eq_gram
   rw [Finset.mul_sum, Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro k hk
-  simp only [Complex.star_def]
+  simp [Complex.star_def]
   ring
 
 
