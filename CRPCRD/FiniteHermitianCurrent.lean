@@ -18,6 +18,8 @@ Schrödinger continuity equation or the covariant differential current.
 
 namespace CRPCRD
 
+noncomputable section
+
 /-- Finite Hamiltonian action on a complex vertex amplitude. -/
 def finiteHamiltonianAction {n : ℕ}
     (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ) (i : Fin n) : ℂ :=
@@ -112,7 +114,7 @@ theorem finiteHermitianEdgeCurrent_antisymmetric
       star (ψ j) * (H j i * ψ i) =
         star (star (ψ i) * (H i j * ψ j)) := by
     simp [hH i j, mul_assoc, mul_comm, mul_left_comm]
-  simp [finiteHermitianEdgeCurrent, hterm, star_im]
+  simp [finiteHermitianEdgeCurrent, hterm, Complex.conj_im]
 
 /-- A Hermitian coupling has real diagonal entries. -/
 theorem finiteHermitianCoupling_diagonal_im_zero
@@ -240,5 +242,7 @@ theorem finiteQuantumDensityRate_region_complement
     finiteQuantumDensityRate_eq_neg_boundaryFlux H ψ hH Sᶜ,
     finiteHermitianCurrent_cutFlux_complement H ψ hH S]
   ring
+
+end
 
 end CRPCRD
