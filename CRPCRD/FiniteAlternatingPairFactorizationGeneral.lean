@@ -219,15 +219,6 @@ theorem alternatingPairFactorN_unique
   intro b
   rw [pairBivectorN_basis_expansion b]
   simp only [map_smul, map_sum, alternatingPairFactorN]
-  change
-    (2 : ℝ)⁻¹ •
-      ∑ i : Fin n, ∑ j : Fin n,
-        b.1 i j • L (pairWedgeN
-          (pairCoordinateBasisN i) (pairCoordinateBasisN j)) =
-    (2 : ℝ)⁻¹ •
-      ∑ i : Fin n, ∑ j : Fin n,
-        b.1 i j • R (pairCoordinateBasisN i)
-          (pairCoordinateBasisN j)
   congr 1
   apply Finset.sum_congr rfl
   intro i hi
