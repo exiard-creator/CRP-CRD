@@ -181,7 +181,9 @@ theorem coordinateAbelianCurvature_neg
     (A : CoordinateAbelianConnection E) (x u v : E) :
     coordinateAbelianCurvature (fun y => -A y) x u v =
       -coordinateAbelianCurvature A x u v := by
-  simp [coordinateAbelianCurvature, coordinateExteriorDerivative]
+  simp [coordinateAbelianCurvature, coordinateExteriorDerivative,
+    fderiv_neg]
+  ring
 
 /-- Scaling an abelian connection potential by a real scalar
 scales its local curvature by the same scalar. Differentiability
@@ -211,7 +213,7 @@ theorem coordinateAbelianCurvature_sub
   have hNeg : DifferentiableAt ℝ (fun y => -B y) x := hB.neg
   have hAdd := coordinateAbelianCurvature_add
     A (fun y => -B y) x u v hA hNeg
-  rw [coordinateAbelianCurvature_neg] at hAdd
+  rw [coordinateAbelianCurvature_neg B x u v] at hAdd
   simpa [sub_eq_add_neg] using hAdd
 
 end
