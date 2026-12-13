@@ -41,7 +41,7 @@ theorem exists_unit_orthogonal_vector
     intro h
     apply hg
     exact Subtype.ext h
-  have hgf : inner e (g : E) = (0 : ℂ) :=
+  have hgf : ⟪e, (g : E)⟫_ℂ = (0 : ℂ) :=
     (Submodule.mem_orthogonal_singleton_iff_inner_right).mp g.property
   have hgnorm : 0 < ‖(g : E)‖ := norm_pos_iff.mpr hg0
   let f : E := (‖(g : E)‖⁻¹ : ℝ) • (g : E)
@@ -50,7 +50,7 @@ theorem exists_unit_orthogonal_vector
     rw [norm_smul, Real.norm_eq_abs,
       abs_of_pos (inv_pos.mpr hgnorm)]
     exact inv_mul_cancel₀ (ne_of_gt hgnorm)
-  have hfortho : inner e f = 0 := by
+  have hfortho : ⟪e, f⟫_ℂ = (0 : ℂ) := by
     simp [f, hgf]
   exact ⟨f, hfnorm, hfortho⟩
 
