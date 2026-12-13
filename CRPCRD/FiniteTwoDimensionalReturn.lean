@@ -121,12 +121,14 @@ theorem finiteDimensional_alternating_equivariant_return_eq_zero_2
     ext k
     have hk := congrFun (halt e0 e0) k
     change (T e0 e0) k = -(T e0 e0) k at hk
-    linarith
+    change (T e0 e0) k = (0 : ℝ)
+    nlinarith [hk]
   have hdiag1 : T e1 e1 = 0 := by
     ext k
     have hk := congrFun (halt e1 e1) k
     change (T e1 e1) k = -(T e1 e1) k at hk
-    linarith
+    change (T e1 e1) k = (0 : ℝ)
+    nlinarith [hk]
   have hbasis : ∀ i j : Fin 2,
       T (coordinateBasisN i) (coordinateBasisN j) = 0 := by
     intro i j
