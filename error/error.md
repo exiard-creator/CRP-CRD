@@ -339,7 +339,73 @@ warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: this tact
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: 'decide' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-✖ [6754/6767] Building CRPCRD.FiniteDiagonalPOVM
+✖ [6754/6767] Building CRPCRD.FiniteCHSHOperator
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteCHSHOperator.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteCHSHOperator.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteCHSHOperator.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteCHSHOperator.c --json
+error: .\.\.\.\CRPCRD\FiniteCHSHOperator.lean:51:46: unsolved goals
+R : Type u_1
+inst✝ : Ring R
+A₀ A₁ B₀ B₁ : R
+hA₀ : A₀ * A₀ = 1
+hA₁ : A₁ * A₁ = 1
+hB₀ : B₀ * B₀ = 1
+hB₁ : B₁ * B₁ = 1
+hA₀B₀ : A₀ * B₀ = B₀ * A₀
+hA₀B₁ : A₀ * B₁ = B₁ * A₀
+hA₁B₀ : A₁ * B₀ = B₀ * A₁
+hA₁B₁ : A₁ * B₁ = B₁ * A₁
+⊢ A₀ * (B₀ * (A₀ * B₀)) +
+      (A₀ * (B₁ * (A₀ * B₀)) +
+        (A₁ * (B₀ * (A₀ * B₀)) +
+          (-1 • (A₁ * (B₁ * (A₀ * B₀))) +
+            (A₀ * (B₀ * (A₀ * B₁)) +
+              (A₀ * (B₁ * (A₀ * B₁)) +
+                (A₁ * (B₀ * (A₀ * B₁)) +
+                  (-1 • (A₁ * (B₁ * (A₀ * B₁))) +
+                    (A₀ * (B₀ * (A₁ * B₀)) +
+                      (A₀ * (B₁ * (A₁ * B₀)) +
+                        (A₁ * (B₀ * (A₁ * B₀)) +
+                          (-1 • (A₁ * (B₁ * (A₁ * B₀))) +
+                            (-1 • (A₀ * (B₀ * (A₁ * B₁))) +
+                              (-1 • (A₀ * (B₁ * (A₁ * B₁))) +
+                                (-1 • (A₁ * (B₀ * (A₁ * B₁))) + A₁ * (B₁ * (A₁ * B₁)))))))))))))))) =
+    4 • 1 +
+      (-1 • (A₀ * (A₁ * (B₀ * B₁))) + (A₁ * (A₀ * (B₀ * B₁)) + (A₀ * (A₁ * (B₁ * B₀)) + -1 • (A₁ * (A₀ * (B₁ * B₀))))))
+error: Lean exited with code 1
+✖ [6755/6767] Building CRPCRD.AbstractBranchWeightEquation
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\AbstractBranchWeightEquation.olean -i .\.\.lake\build\lib\lean\CRPCRD\AbstractBranchWeightEquation.ilean -c .\.\.lake\build\ir\CRPCRD\AbstractBranchWeightEquation.c --json
+warning: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:68:13: unused variable `hx`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:147:6: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:311:8: failed to synthesize
+  atTop.NeBot
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: Lean exited with code 1
+✖ [6758/6767] Building CRPCRD.FiniteComplexPureKernel
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteComplexPureKernel.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteComplexPureKernel.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteComplexPureKernel.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteComplexPureKernel.c --json
+error: .\.\.\.\CRPCRD\FiniteComplexPureKernel.lean:192:14: type mismatch
+  congrArg (fun z => z * ∑ k, ψ k * f k) (Eq.symm (Complex.ofReal_sum Finset.univ fun j => Complex.normSq (ψ j)))
+has type
+  (∑ i, ↑(Complex.normSq (ψ i))) * ∑ k, ψ k * f k = ↑(∑ i, Complex.normSq (ψ i)) * ∑ k, ψ k * f k : Prop
+but is expected to have type
+  ∑ j, ↑(Complex.normSq (ψ j)) * ∑ k, ψ k * f k = (∑ j, ↑(Complex.normSq (ψ j))) * ∑ k, ψ k * f k : Prop
+error: .\.\.\.\CRPCRD\FiniteComplexPureKernel.lean:176:30: unsolved goals
+case calc.step
+N : ℕ
+ψ f : Fin N → ℂ
+⊢ (∑ j, ↑(Complex.normSq (ψ j))) * ∑ k, ψ k * f k = ↑(∑ j, Complex.normSq (ψ j)) * ∑ j, ψ j * f j
+error: .\.\.\.\CRPCRD\FiniteComplexPureKernel.lean:199:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ∑ i ∈ ?s, ↑(?f i)
+case h
+N : ℕ
+ψ f : Fin N → ℂ
+hpair : ∑ j, ψ j * finiteComplexPureKernelOperator ψ f j = ↑(∑ j, Complex.normSq (ψ j)) * ∑ j, ψ j * f j
+i : Fin N
+⊢ (↑(∑ j, Complex.normSq (ψ j)) * ∑ j, ψ j * f j) * star (ψ i) =
+    (∑ j, Complex.normSq (ψ j)) • ((∑ j, ψ j * f j) * star (ψ i))
+error: Lean exited with code 1
+✖ [6761/6767] Building CRPCRD.FiniteDiagonalPOVM
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDiagonalPOVM.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDiagonalPOVM.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDiagonalPOVM.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDiagonalPOVM.c --json
 error: .\.\.\.\CRPCRD\FiniteDiagonalPOVM.lean:34:2: invalid field notation, type is not of the form (C ...) where C is a constant
   ρ
@@ -671,18 +737,7 @@ error: .\.\.\.\CRPCRD\FiniteDiagonalPOVM.lean:410:8: invalid field notation, typ
 has type
   FiniteHermitianDensity2
 error: Lean exited with code 1
-✖ [6755/6767] Building CRPCRD.AbstractBranchWeightEquation
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\AbstractBranchWeightEquation.olean -i .\.\.lake\build\lib\lean\CRPCRD\AbstractBranchWeightEquation.ilean -c .\.\.lake\build\ir\CRPCRD\AbstractBranchWeightEquation.c --json
-warning: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:68:13: unused variable `hx`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-warning: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:147:6: try 'simp' instead of 'simpa'
-note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-error: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:311:8: failed to synthesize
-  atTop.NeBot
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: Lean exited with code 1
-✖ [6758/6767] Building CRPCRD.FiniteUnitaryFeedback
+✖ [6762/6767] Building CRPCRD.FiniteUnitaryFeedback
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteUnitaryFeedback.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteUnitaryFeedback.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteUnitaryFeedback.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteUnitaryFeedback.c --json
 error: .\.\.\.\CRPCRD\FiniteUnitaryFeedback.lean:27:4: failed to compile definition, compiler IR check failed at 'CRPCRD.Omnidirectional.finiteUnitaryPhaseConjugation'. Error: depends on declaration 'Real.cos', which has no executable code; consider marking definition as 'noncomputable'
 error: .\.\.\.\CRPCRD\FiniteUnitaryFeedback.lean:74:2: no applicable extensionality theorem found for
@@ -726,61 +781,6 @@ error: .\.\.\.\CRPCRD\FiniteUnitaryFeedback.lean:533:8: unexpected token 'λ'; e
 error: .\.\.\.\CRPCRD\FiniteUnitaryFeedback.lean:552:12: unexpected token 'λ'; expected ')'
 error: .\.\.\.\CRPCRD\FiniteUnitaryFeedback.lean:561:12: unexpected token 'λ'; expected ')'
 error: .\.\.\.\CRPCRD\FiniteUnitaryFeedback.lean:576:12: unexpected token 'λ'; expected ')'
-error: Lean exited with code 1
-✖ [6761/6767] Building CRPCRD.FiniteCHSHOperator
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteCHSHOperator.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteCHSHOperator.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteCHSHOperator.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteCHSHOperator.c --json
-error: .\.\.\.\CRPCRD\FiniteCHSHOperator.lean:51:46: unsolved goals
-R : Type u_1
-inst✝ : Ring R
-A₀ A₁ B₀ B₁ : R
-hA₀ : A₀ * A₀ = 1
-hA₁ : A₁ * A₁ = 1
-hB₀ : B₀ * B₀ = 1
-hB₁ : B₁ * B₁ = 1
-hA₀B₀ : A₀ * B₀ = B₀ * A₀
-hA₀B₁ : A₀ * B₁ = B₁ * A₀
-hA₁B₀ : A₁ * B₀ = B₀ * A₁
-hA₁B₁ : A₁ * B₁ = B₁ * A₁
-⊢ A₀ * (B₀ * (A₀ * B₀)) +
-      (A₀ * (B₁ * (A₀ * B₀)) +
-        (A₁ * (B₀ * (A₀ * B₀)) +
-          (-1 • (A₁ * (B₁ * (A₀ * B₀))) +
-            (A₀ * (B₀ * (A₀ * B₁)) +
-              (A₀ * (B₁ * (A₀ * B₁)) +
-                (A₁ * (B₀ * (A₀ * B₁)) +
-                  (-1 • (A₁ * (B₁ * (A₀ * B₁))) +
-                    (A₀ * (B₀ * (A₁ * B₀)) +
-                      (A₀ * (B₁ * (A₁ * B₀)) +
-                        (A₁ * (B₀ * (A₁ * B₀)) +
-                          (-1 • (A₁ * (B₁ * (A₁ * B₀))) +
-                            (-1 • (A₀ * (B₀ * (A₁ * B₁))) +
-                              (-1 • (A₀ * (B₁ * (A₁ * B₁))) +
-                                (-1 • (A₁ * (B₀ * (A₁ * B₁))) + A₁ * (B₁ * (A₁ * B₁)))))))))))))))) =
-    4 • 1 +
-      (-1 • (A₀ * (A₁ * (B₀ * B₁))) + (A₁ * (A₀ * (B₀ * B₁)) + (A₀ * (A₁ * (B₁ * B₀)) + -1 • (A₁ * (A₀ * (B₁ * B₀))))))
-error: Lean exited with code 1
-✖ [6762/6767] Building CRPCRD.FiniteComplexPureKernel
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteComplexPureKernel.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteComplexPureKernel.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteComplexPureKernel.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteComplexPureKernel.c --json
-error: .\.\.\.\CRPCRD\FiniteComplexPureKernel.lean:192:14: type mismatch
-  congrArg (fun z => z * ∑ k, ψ k * f k) (Eq.symm (Complex.ofReal_sum Finset.univ fun j => Complex.normSq (ψ j)))
-has type
-  (∑ i, ↑(Complex.normSq (ψ i))) * ∑ k, ψ k * f k = ↑(∑ i, Complex.normSq (ψ i)) * ∑ k, ψ k * f k : Prop
-but is expected to have type
-  ∑ j, ↑(Complex.normSq (ψ j)) * ∑ k, ψ k * f k = (∑ j, ↑(Complex.normSq (ψ j))) * ∑ k, ψ k * f k : Prop
-error: .\.\.\.\CRPCRD\FiniteComplexPureKernel.lean:176:30: unsolved goals
-case calc.step
-N : ℕ
-ψ f : Fin N → ℂ
-⊢ (∑ j, ↑(Complex.normSq (ψ j))) * ∑ k, ψ k * f k = ↑(∑ j, Complex.normSq (ψ j)) * ∑ j, ψ j * f j
-error: .\.\.\.\CRPCRD\FiniteComplexPureKernel.lean:199:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  ∑ i ∈ ?s, ↑(?f i)
-case h
-N : ℕ
-ψ f : Fin N → ℂ
-hpair : ∑ j, ψ j * finiteComplexPureKernelOperator ψ f j = ↑(∑ j, Complex.normSq (ψ j)) * ∑ j, ψ j * f j
-i : Fin N
-⊢ (↑(∑ j, Complex.normSq (ψ j)) * ∑ j, ψ j * f j) * star (ψ i) =
-    (∑ j, Complex.normSq (ψ j)) • ((∑ j, ψ j * f j) * star (ψ i))
 error: Lean exited with code 1
 ✖ [6765/6767] Building CRPCRD.FiniteAlternatingPairFactorization4
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteAlternatingPairFactorization4.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteAlternatingPairFactorization4.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteAlternatingPairFactorization4.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteAlternatingPairFactorization4.c --json
@@ -859,10 +859,10 @@ h32 : (R basis4_3) basis4_2 = -(R basis4_2) basis4_3
           u 3 • (R ![0, 0, 0, 1]) ![0, 0, 0, 1])
 error: Lean exited with code 1
 Some required builds logged failures:
-- CRPCRD.FiniteDiagonalPOVM
-- CRPCRD.AbstractBranchWeightEquation
-- CRPCRD.FiniteUnitaryFeedback
 - CRPCRD.FiniteCHSHOperator
+- CRPCRD.AbstractBranchWeightEquation
 - CRPCRD.FiniteComplexPureKernel
+- CRPCRD.FiniteDiagonalPOVM
+- CRPCRD.FiniteUnitaryFeedback
 - CRPCRD.FiniteAlternatingPairFactorization4
 error: build failed
