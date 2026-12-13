@@ -23,8 +23,8 @@ noncomputable section
 
 private theorem complexStarMul_eq_normSq (z : ℂ) :
     star z * z = (Complex.normSq z : ℂ) := by
-  change conj z * z = (Complex.normSq z : ℂ)
-  exact (Complex.normSq_eq_conj_mul_self z).symm
+  simpa [Complex.conj] using
+    (Complex.normSq_eq_conj_mul_self z).symm
 
 private theorem complexMulStar_eq_normSq (z : ℂ) :
     z * star z = (Complex.normSq z : ℂ) := by
@@ -46,14 +46,14 @@ theorem finiteComplexPureKernel_commonPhase_invariant
       finiteComplexPureKernel ψ i j := by
   unfold finiteComplexPureKernel
   have hunit : star θ * θ = 1 := by
-    change conj θ * θ = 1
+    change Complex.conj θ * θ = 1
     rw [← Complex.normSq_eq_conj_mul_self, hθ]
   calc
     star (θ * ψ i) * (θ * ψ j) =
         (star θ * θ) *
           (star (ψ i) * ψ j) := by
             simp only [star_mul]
-            ring
+            ring_nf
     _ = star (ψ i) * ψ j := by rw [hunit]; ring
 
 /-- Without imposing unit modulus, a common phase multiplies the
@@ -377,7 +377,6 @@ theorem finiteWeightedSampleComplexPureKernel_diagonal
   simp only [Complex.normSq_mul, Complex.normSq_ofReal]
   rw [← pow_two, Real.sq_sqrt (w.nonneg i)]
   simp
-  ring
 
 /-- The trace of the weighted sampled pure kernel is the total
 weighted population. -/
