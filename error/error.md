@@ -452,3 +452,35 @@ Some required builds logged failures:
 - CRPCRD.FiniteAlternatingPairFactorizationGeneral
 - CRPCRD.FiniteDensityReadout
 error: build failed
+
+## 2026-12-13 最新ビルド再診断と第3回修正
+
+### 最新ログの確認
+- error/error.md の今回取得時 blob SHA: 00658799dbe562c8acf383abee45253ca2b53223
+- Lean 4.19.0 / 6767 targets のログで、失敗は7モジュール：FiniteCHSHOperator、FiniteComplexPureKernel、FiniteAlternatingPairFactorization4、GaugeTransport、AbstractBranchWeightEquation、FiniteAlternatingPairFactorizationGeneral、FiniteDensityReadout。
+- 前回の修正後も同じエラーが残っていたことを確認。前回の修正はビルド未確認だったため、今回はログ上の失敗箇所・型・ゴールを使って再修正。
+- FiniteDensityReadout の失敗は前回の trivial 置換が誤りで、座標等式（2*(x/2)=x 等）を証明できていなかった。ring に戻した。
+- AbstractBranchWeightEquation は NeBot の非修飾名が unknown identifier。完全修飾の Filter.NeBot に戻した。
+- GaugeTransport は Group と CommGroup の二重インスタンスによる逆元の型不一致。定理から section の [Group G] を omit し、CommGroup の superclass を使う形に変更。
+- FiniteAlternatingPairFactorization4 は因数分解定理ではなく uniqueness の simp が heartbeat timeout。基底6成分を書き換えた後の不要な展開simpを rfl に置換。
+
+### 今回のソース変更（ビルド未確認）
+- FiniteCHSHOperator.lean：2回目の noncomm_ring に適用不能な involution simp 引数を渡さない形へ変更。
+  commit: b4fef45f7a3e65a22cfbd4daa56c2b1f9f6d7689
+- FiniteComplexPureKernel.lean：実数有限和の複素キャストを Complex.ofReal_sum で明示し、作用素合成の最終成分等式をスカラー計算に分解。
+  commit: f3b075844b1d2a65f2af9bcf35b11d7d6098f8ee
+- FiniteAlternatingPairFactorization4.lean：一意性証明の高コストな simp 展開を削除し、基底成分置換後に rfl。
+  commit: 378570318e5446b9f8982f31706b8cd755329e00
+- GaugeTransport.lean：閉路ホロノミーの可換群定理で section の Group インスタンスを omit。
+  commit: b95048b4b1f76c35952bb66c9837a05698a6ca67
+- AbstractBranchWeightEquation.lean：Filter.NeBot に戻し、atTop_neBot を適用。
+  commit: a457f7d049123b0d661213fad859e194d9499fd4
+- FiniteAlternatingPairFactorizationGeneral.lean：basis expansion 後の二重和を自然な添字順で展開する証明へ変更。ここはゴール形との適合を再ビルドで必ず確認する。
+  commit: c59683f3308f431a70b278785b3ceb1043208643
+- FiniteDensityReadout.lean：Bloch roundtrip の実数座標等式を ring で証明。
+  commit: efc09594f2b82e833cb7937076c4667ef52bddc7
+
+### 検証状態
+- この環境から Lean 4.19.0 のローカルビルドは実行できていない。上記7ファイルはいずれも成功扱いにしない。
+- FiniteAlternatingPairFactorizationGeneral の二重和証明、CHSH の可換性正規化、GaugeTransport の instance 解決、PureKernel のキャスト・最終スカラー等式は特に再ビルド確認が必要。
+- 仮定・結論の弱体化、新規公理、sorry/admit の追加なし。GitHub Actions 不使用。
