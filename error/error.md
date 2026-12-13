@@ -37,7 +37,7 @@
 
 ## 2026年12月13日の追加確認
 
-- 最新の `main` はコミット `b1ee622406ea31a6ebe6731c0e2f1daee47ac1a5` 時点で、`lean-toolchain` は `leanprover/lean4:v4.19.0`、ビルド設定は `lakefile.toml`（mathlib `v4.19.0`）です。`lakefile.lean` は存在せず、設定ファイルは `lakefile.toml` です。
+- Lean設定をコミット `b1ee622` 時点の `main` で確認しました。`lean-toolchain` は `leanprover/lean4:v4.19.0`、ビルド設定は `lakefile.toml`（mathlib `v4.19.0`）です。`lakefile.lean` は存在せず、設定ファイルは `lakefile.toml` です。その後の `dd6e238`、`affb725`、本ログ更新コミットはREADME・作業記録のみの変更です。
 - 元ログはコミット `579a131` 時点の診断であり、コミット `5913f02` で27個のLeanファイルに修正が反映された後のビルド結果ではありません。したがって、元ログの各診断を現在の未修正エラーとして再掲しません。
 - `CRPCRD/FiniteBroadcastRecords.lean` をソース確認し、`sorry`・`admit`・`axiom` は見つかりませんでした。コンパイル成功を意味するものではありません。
 - この作業環境には `lean` / `lake` 実行ファイルがなく、Lean 4.19.0 の再ビルドは実行できていません。27ファイルの修正反映状態は維持し、ビルド確認済みとは扱いません。
