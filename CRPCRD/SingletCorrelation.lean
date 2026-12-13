@@ -40,7 +40,7 @@ theorem pauliDirectionAction_square (a : Vec3) (ψ : OneQubitState) :
        ((normSq3 a : ℝ) : ℂ) * ψ.2) := by
   rcases ψ with ⟨u, v⟩
   ext <;> simp [pauliDirectionAction, normSq3, dot3, Complex.I_sq,
-    Complex.I_pow_two] <;> ring
+    Complex.I_sq] <;> ring
 
 /-- A unit direction gives an involutive Pauli observable. -/
 theorem pauliDirectionAction_involutive_of_unit
@@ -153,7 +153,7 @@ theorem singletPauliExpectation_eq_neg_dot3
     computationalSinglet, dot3,
     Complex.mul_re, Complex.mul_im,
     Complex.add_re, Complex.sub_re,
-    Complex.I_re, Complex.I_im, Complex.I_sq, Complex.I_pow_two]
+    Complex.I_re, Complex.I_im, Complex.I_sq]
   norm_num <;> ring
 
 end
