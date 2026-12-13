@@ -70,7 +70,8 @@ def alternatingPairFactor4
       a • (b 0 • R basis4_0 basis4_1 + b 1 • R basis4_0 basis4_2 +
        b 2 • R basis4_0 basis4_3 + b 3 • R basis4_1 basis4_2 +
        b 4 • R basis4_1 basis4_3 + b 5 • R basis4_2 basis4_3)
-    simp only [mul_smul]
+    simp only [mul_smul, smul_add]
+    abel
 
 /-- The factor map reconstructs an alternating bilinear relation
 from its six coordinate pair values. -/
