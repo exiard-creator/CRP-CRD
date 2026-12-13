@@ -255,7 +255,6 @@ theorem finiteNodalVelocity_decomposition
     have hdot : dot3 (cross3 g h) (cross3 g h) ≠ 0 := by
       simpa [normSq3] using hnorm
     field_simp [hdot]
-    ring
   have hnormal :
       vperp = finiteNodalNormalVelocity g h dbdt dcdt :=
     finiteNodalNormalVelocity_unique g h vperp dbdt dcdt
