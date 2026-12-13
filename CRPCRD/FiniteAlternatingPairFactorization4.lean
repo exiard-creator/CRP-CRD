@@ -129,6 +129,7 @@ theorem alternatingPairFactor4_unique
     rw [← wedge4_basis23]
     exact hL basis4_2 basis4_3
   rw [h01, h02, h03, h12, h13, h23]
+  rfl
 
 
 /-- Coordinate form of the universal property of Λ²(ℝ⁴):
