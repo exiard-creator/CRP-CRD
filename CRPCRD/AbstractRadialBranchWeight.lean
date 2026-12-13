@@ -51,7 +51,7 @@ theorem radialBranchProfile_independent
     (w : E → ℝ) (e f : E)
     (he : ‖e‖ = 1) (hf : ‖f‖ = 1)
     (hinv : ∀ x y : E, ‖x‖ = ‖y‖ → w x = w y)
-    (r : ℝ≥0) :
+    (r : NNReal) :
     radialBranchProfile w e r = radialBranchProfile w f r := by
   unfold radialBranchProfile
   apply hinv
