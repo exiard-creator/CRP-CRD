@@ -117,7 +117,8 @@ theorem finiteHermitianEdgeCurrent_antisymmetric
   have him :
       (star (ψ j) * (H j i * ψ i)).im =
         -(star (ψ i) * (H i j * ψ j)).im := by
-    simpa [Complex.star_def, Complex.conj_im] using
+    simpa [Complex.star_def, Complex.conj_im,
+      add_comm, add_left_comm, add_assoc] using
       congrArg Complex.im hterm
   unfold finiteHermitianEdgeCurrent
   nlinarith [him]
