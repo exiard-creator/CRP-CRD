@@ -72,9 +72,10 @@ def alternatingPairFactor4
        b 4 • R basis4_1 basis4_3 + b 5 • R basis4_2 basis4_3)
     simp only [mul_smul, smul_add]
 
+set_option maxHeartbeats 1000000
+
 /-- The factor map reconstructs an alternating bilinear relation
 from its six coordinate pair values. -/
-set_option maxHeartbeats 1000000 in
 theorem alternatingPairFactor4_factors
     {W : Type*} [AddCommGroup W] [Module ℝ W]
     (R : Vec4 →ₗ[ℝ] Vec4 →ₗ[ℝ] W)
