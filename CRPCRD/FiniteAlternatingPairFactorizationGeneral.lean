@@ -88,7 +88,7 @@ theorem pairBivectorN_basis_expansion {n : ℕ}
         b.1 i j * ((if k = j then 1 else 0) * (if l = i then 1 else 0))) =
         b.1 l k := by
     simp [eq_comm, Finset.sum_ite_eq', Finset.sum_ite_eq]
-  simp only [mul_sub, Finset.sum_sub_distrib]
+  try simp only [mul_sub, Finset.sum_sub_distrib]
   rw [hfirst, hsecond, b.2 l k]
   ring_nf
 
