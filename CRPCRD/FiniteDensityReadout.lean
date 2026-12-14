@@ -705,6 +705,7 @@ and the real and imaginary parts of its off-diagonal entry. The
 positivity field is the determinant criterion
 re² + im² ≤ a*d for this trace-one Hermitian model.
 -/
+@[ext]
 structure FiniteHermitianDensity2 where
   a : ℝ
   d : ℝ
