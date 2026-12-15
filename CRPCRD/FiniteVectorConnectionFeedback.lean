@@ -232,8 +232,6 @@ theorem finiteVectorConnectionTrajectory_common_damping_error_sq_sum_le
       ∑ i : Fin m, (a₀ i - lam * c i / (1 - r)) ^ 2 := by
   rw [finiteVectorConnectionTrajectory_common_damping_error_sq_sum
     r lam a₀ c hr n]
-  apply Finset.sum_le_sum
-  intro i hi
   have hpow : r ^ (2 * n) ≤ 1 := by
     induction 2 * n with
     | zero => norm_num
@@ -243,7 +241,16 @@ theorem finiteVectorConnectionTrajectory_common_damping_error_sq_sum_le
           r ^ k * r ≤ 1 * 1 :=
             mul_le_mul ih hr1 hr0 (by norm_num)
           _ = 1 := by norm_num
-  exact mul_le_mul_of_nonneg_right hpow (sq_nonneg _)
+  have hsum :
+      0 ≤ ∑ i : Fin m, (a₀ i - lam * c i / (1 - r)) ^ 2 := by
+    exact Finset.sum_nonneg fun i hi => sq_nonneg _
+  calc
+    r ^ (2 * n) *
+        (∑ i : Fin m, (a₀ i - lam * c i / (1 - r)) ^ 2) ≤
+      1 * (∑ i : Fin m, (a₀ i - lam * c i / (1 - r)) ^ 2) :=
+        mul_le_mul_of_nonneg_right hpow hsum
+    _ = ∑ i : Fin m, (a₀ i - lam * c i / (1 - r)) ^ 2 := by
+      simp
 
 
 /-- With mode-dependent damping factors in [0,1], the total
@@ -294,43 +301,28 @@ theorem finiteVectorConnectionTrajectory_diagonal_damping_energy_step
     ∑ i : Fin m,
       (finiteVectorConnectionTrajectory r lam a₀
         (fun _ => c) n i - lam * c i / (1 - r i)) ^ 2 := by
-  rw [finiteVectorConnectionTrajectory_const_equilibrium_error
-    r lam a₀ c hr (n + 1),
-    finiteVectorConnectionTrajectory_const_equilibrium_error
-    r lam a₀ c hr n]
   apply Finset.sum_le_sum
   intro i hi
-  rw [pow_succ, mul_pow]
+  rw [finiteVectorConnectionTrajectory_const_equilibrium_error
+    r lam a₀ c hr (n + 1) i,
+    finiteVectorConnectionTrajectory_const_equilibrium_error
+    r lam a₀ c hr n i]
   have hr2 : (r i) ^ 2 ≤ 1 := by
     nlinarith [hr0 i, hr1 i]
   calc
-    (r i ^ n * r i *
+    ((r i) ^ (n + 1) *
         (a₀ i - lam * c i / (1 - r i))) ^ 2 =
-      (r i) ^ 2 * (r i ^ n *
-        (a₀ i - lam * c i / (1 - r i))) ^ 2 := by ring
-    _ ≤ 1 * (r i ^ n *
+      (r i) ^ 2 * ((r i) ^ n *
+        (a₀ i - lam * c i / (1 - r i))) ^ 2 := by
+          rw [pow_succ]
+          ring
+    _ ≤ 1 * ((r i) ^ n *
         (a₀ i - lam * c i / (1 - r i))) ^ 2 :=
       mul_le_mul_of_nonneg_right hr2 (sq_nonneg _)
-    _ = (r i ^ n *
+    _ = ((r i) ^ n *
         (a₀ i - lam * c i / (1 - r i))) ^ 2 := by ring
 
 
-
-/-- If the initial diagonal connection already equals the
-constant-readout equilibrium in every mode, the implicit feedback
-trajectory is stationary at every discrete time. -/
-theorem finiteDiagonalImplicitFeedbackTrajectory_constant_equilibrium
-    {m : ℕ} (τ lam : ℝ) (κ a₀ j₀ : Fin m → ℝ)
-    (hκ : ∀ i, 0 < κ i)
-    (hinitial : ∀ i, a₀ i = lam * j₀ i / κ i) :
-    ∀ n i,
-      finiteDiagonalImplicitFeedbackTrajectory τ lam κ a₀
-        (fun _ => j₀) n i = lam * j₀ i / κ i := by
-  intro n i
-  rw [finiteDiagonalImplicitFeedbackTrajectory_constant_readout
-    τ lam κ a₀ j₀ hκ i n]
-  rw [hinitial i]
-  ring
 
 end CRPCRD.Omnidirectional
 
@@ -685,7 +677,7 @@ theorem finiteCoupledConnectionForcedTrajectory_initial_difference_bound
                   finiteCoupledConnectionForcedTrajectory A lam b f n j) i := by
           simp [finiteCoupledConnectionForcedStep,
             finiteCoupledConnectionLinearStep, Finset.sum_sub_distrib]
-          ring
+          ring_nf
         change
           |finiteCoupledConnectionForcedStep A lam
               (finiteCoupledConnectionForcedTrajectory A lam a f n) (f n) i -
@@ -847,7 +839,6 @@ theorem finiteDiagonalImplicitFeedbackTrajectory_step
       τ * lam * finiteImplicitStiffnessFactor τ (κ i) * j n i := by
   simp [finiteDiagonalImplicitFeedbackTrajectory,
     finiteConnectionTrajectory]
-  ring
 
 /-- Finite-time bound for the implicit-Euler diagonal feedback
 equation with bounded readout. -/
@@ -952,7 +943,8 @@ constant readout. The trajectory is the geometric interpolation
 between its initial value and the forced equilibrium lamj/κ. -/
 theorem finiteDiagonalImplicitFeedbackTrajectory_constant_readout
     {m : ℕ} (τ lam : ℝ) (κ a₀ j₀ : Fin m → ℝ)
-    (hκ : ∀ i, 0 < κ i) (i : Fin m) (n : ℕ) :
+    (hτ : 0 < τ) (hκ : ∀ i, 0 < κ i)
+    (i : Fin m) (n : ℕ) :
     finiteDiagonalImplicitFeedbackTrajectory τ lam κ a₀
       (fun _ => j₀) n i =
       (finiteImplicitStiffnessFactor τ (κ i)) ^ n * a₀ i +
@@ -963,7 +955,10 @@ theorem finiteDiagonalImplicitFeedbackTrajectory_constant_readout
       τ * lam * ρ * j₀ i = (1 - ρ) * (lam * j₀ i / κ i) := by
     dsimp [ρ, finiteImplicitStiffnessFactor]
     have hκne : κ i ≠ 0 := ne_of_gt (hκ i)
-    have hdenne : 1 + τ * κ i ≠ 0 := by positivity
+    have hτκ : 0 < τ * κ i := mul_pos hτ (hκ i)
+    have hdenne : 1 + τ * κ i ≠ 0 := by
+      have hden : 0 < 1 + τ * κ i := by linarith
+      exact ne_of_gt hden
     field_simp [hκne, hdenne]
     <;> ring
   induction n with
@@ -977,5 +972,21 @@ theorem finiteDiagonalImplicitFeedbackTrajectory_constant_readout
       dsimp [ρ]
       rw [pow_succ]
       ring
+
+/-- If the initial diagonal connection already equals the
+constant-readout equilibrium in every mode, the implicit feedback
+trajectory is stationary at every discrete time. -/
+theorem finiteDiagonalImplicitFeedbackTrajectory_constant_equilibrium
+    {m : ℕ} (τ lam : ℝ) (κ a₀ j₀ : Fin m → ℝ)
+    (hτ : 0 < τ) (hκ : ∀ i, 0 < κ i)
+    (hinitial : ∀ i, a₀ i = lam * j₀ i / κ i) :
+    ∀ n i,
+      finiteDiagonalImplicitFeedbackTrajectory τ lam κ a₀
+        (fun _ => j₀) n i = lam * j₀ i / κ i := by
+  intro n i
+  rw [finiteDiagonalImplicitFeedbackTrajectory_constant_readout
+    τ lam κ a₀ j₀ hτ hκ i n]
+  rw [hinitial i]
+  ring
 
 end CRPCRD.Omnidirectional

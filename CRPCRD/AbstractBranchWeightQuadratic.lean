@@ -82,6 +82,11 @@ theorem abstractRadialProfile_orthogonal_add
       abs_of_nonneg (Real.sqrt_nonneg _), hnormsum]
   have hradial := hinv (u + v)
     (Real.sqrt (r ^ 2 + s ^ 2) • e) htargetNorm.symm
+  have hnorms : ‖s • e‖ = s := by
+    simp [norm_smul, he, Real.norm_eq_abs, abs_of_nonneg hs]
+  have hvs : ‖v‖ = ‖s • e‖ := by
+    rw [hnormv, hnorms]
+  have hradialv := hinv v (s • e) hvs
   calc
     abstractNonnegativeRadialProfile w e
         (Real.sqrt (r ^ 2 + s ^ 2)) =
@@ -94,6 +99,8 @@ theorem abstractRadialProfile_orthogonal_add
           abstractNonnegativeRadialProfile w e s := by
           rw [abstractNonnegativeRadialProfile_of_nonneg w e r hr,
             abstractNonnegativeRadialProfile_of_nonneg w e s hs]
+          change w u + w v = w (r • e) + w (s • e)
+          rw [hradialv]
           rfl
 
 /-- Abstract Theorem 8.14: if the unitary group is transitive on norm
