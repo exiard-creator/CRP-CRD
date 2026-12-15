@@ -11,10 +11,13 @@ in Proposition 12.4 of *Complementary Relational Dynamics and
 Three-Dimensional Closure*.
 
 The generator supplied to the current/continuity results is understood
-to include the factor 1/ℏ. Thus the finite Hermitian matrix model covers
-the weighted graph Hamiltonian after that scaling. The results reuse
-FiniteHermitianCurrent and FiniteContinuity; they do not redefine
-their current or divergence operations.
+to include the factor 1/ℏ. The current/continuity theorems are stated for
+a general finite Hermitian matrix; they can be specialized to the
+weighted graph Hamiltonian after identifying its off-diagonal entries
+with −κᵢⱼ/ℏ. The explicit κᵢⱼ parameterization and its nonnegativity
+conditions are not separately bundled as a graph-Hamiltonian structure.
+The results reuse FiniteHermitianCurrent and FiniteContinuity; they do
+not redefine their current or divergence operations.
 
 The graph-distance result is stated for a finite index type equipped
 with a distance satisfying the zero-diagonal and triangle inequalities,
