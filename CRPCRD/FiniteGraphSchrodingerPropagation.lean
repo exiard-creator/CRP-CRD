@@ -171,13 +171,14 @@ theorem finiteWeightedGraphP123Hamiltonian_hermitian
 generator in ψ̇ = −iHψ/ℏ, matching the existing finite Schrödinger
 vector-field convention. -/
 def finiteWeightedGraphP123Generator {n : ℕ}
-    (G : FiniteWeightedGraphP123 n) (hbar : ℝ) (i j : Fin n) : ℂ :=
+    (G : FiniteWeightedGraphP123 n) (hbar : ℝ) (_hhbar : 0 < hbar)
+    (i j : Fin n) : ℂ :=
   (1 / (hbar : ℝ) : ℝ) • finiteWeightedGraphP123Hamiltonian G i j
 
 /-- The action-scaled weighted-graph generator remains Hermitian. -/
 theorem finiteWeightedGraphP123Generator_hermitian
-    {n : ℕ} (G : FiniteWeightedGraphP123 n) (hbar : ℝ) :
-    ∀ i j, finiteWeightedGraphP123Generator G hbar j i =
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (hbar : ℝ) (hhbar : 0 < hbar) :
+    ∀ i j, finiteWeightedGraphP123Generator G hbar hhbar j i =
       star (finiteWeightedGraphP123Generator G hbar i j) := by
   intro i j
   simp [finiteWeightedGraphP123Generator,
@@ -186,10 +187,10 @@ theorem finiteWeightedGraphP123Generator_hermitian
 /-- On an off-diagonal adjacent pair, the current of the scaled
 weighted-graph generator is exactly equation (134). -/
 theorem finiteWeightedGraphP123Generator_edgeCurrent
-    {n : ℕ} (G : FiniteWeightedGraphP123 n) (hbar : ℝ)
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (hbar : ℝ) (hhbar : 0 < hbar)
     (ψ : Fin n → ℂ) (i j : Fin n) (hij : i ≠ j) :
     finiteHermitianEdgeCurrent
-      (finiteWeightedGraphP123Generator G hbar) ψ i j =
+      (finiteWeightedGraphP123Generator G hbar hhbar) ψ i j =
       (2 * G.kappa i j / hbar) *
         (star (ψ i) * ψ j).im := by
   simp [finiteHermitianEdgeCurrent, finiteWeightedGraphP123Generator,
@@ -204,8 +205,8 @@ theorem finiteWeightedGraphP123_totalPairWeightDerivative_zero
     ∑ i, finiteQuantumDensityDerivative
       (finiteWeightedGraphP123Generator G hbar) ψ i = 0 :=
   finiteQuantumTotalDensityDerivative_zero
-    (finiteWeightedGraphP123Generator G hbar) ψ
-    (finiteWeightedGraphP123Generator_hermitian G hbar)
+    (finiteWeightedGraphP123Generator G hbar hhbar) ψ
+    (finiteWeightedGraphP123Generator_hermitian G hbar hhbar)
 
 /-- The graph-distance locality hypothesis for Proposition 12.4
 follows from adjacency being one-step and couplings vanishing away
@@ -215,8 +216,8 @@ theorem finiteWeightedGraphP123Generator_local
     {n : ℕ} (G : FiniteWeightedGraphP123 n)
     (D : FiniteGraphP124Distance n)
     (hadj : ∀ i j, G.adjacent i j → D.dist i j ≤ 1)
-    (hbar : ℝ) :
-    ∀ i j, finiteWeightedGraphP123Generator G hbar i j ≠ 0 →
+    (hbar : ℝ) (hhbar : 0 < hbar) :
+    ∀ i j, finiteWeightedGraphP123Generator G hbar hhbar i j ≠ 0 →
       D.dist i j ≤ 1 := by
   intro i j hnonzero
   by_cases hij : i = j
