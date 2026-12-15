@@ -29,11 +29,23 @@ Mathlib 4.19.0 provides the matrix exponential through
 NormedSpace.exp: MatrixExponential.lean identifies the matrix normed
 algebra instances, NormedSpace.exp_eq_tsum gives the factorial power
 series, and NormedSpace.exp_series_hasSum_exp' supplies its convergence.
-However, this module does not yet prove the entrywise truncation identity
-starting at graph distance r, nor the operator-norm exponential-tail
-bound in equation (139). The required proof still needs the evaluation-
-map/tsum interchange, a matrix-entry bound by the chosen operator norm,
-and the scalar factorial-tail estimate.
+The entrywise truncation identity in equation (138) is now stated
+for the finite matrix exponential. It uses the exact Mathlib bridge
+`Matrix.tsum_apply` to extract coefficients, then
+`Summable.sum_add_tsum_nat_add` to split the factorial series;
+the finite prefix vanishes by the graph-distance matrix-power theorem.
+The matrix norm is explicitly chosen as Mathlib's L-infinity induced
+operator norm (maximum absolute row-sum norm), and
+`Matrix.norm_apply_le_norm` plus `norm_pow` provide
+the coefficient and matrix-power norm estimates.
+
+The full scalar exponential-tail comparison in equation (139) is not
+yet proved. The remaining step is the factorial comparison
+x^(m+r)/(m+r)! ≤ (x^r/r!) * x^m/m!, followed by the shifted scalar
+exponential-series identity and summation comparison. The current
+module therefore formalizes equation (138) and the matrix-power
+operator-norm estimate, but not the final closed exponential bound
+in equation (139).
 The regular-lattice continuum limit in Proposition 12.5 is expressly
 excluded. This module has not been build-verified; verification awaits
 the next full Lean 4.19.0 / Mathlib 4.19.0 build.
@@ -253,5 +265,68 @@ theorem finiteWeightedGraphP123Generator_local
         G.kappa_zero_of_not_adj i j hadj'
       simp [finiteWeightedGraphP123Generator,
         finiteWeightedGraphP123Hamiltonian, hij, hk] at hnonzero
+
+
+/-- The finite matrix exponential used for Proposition 12.4. Its norm
+is Mathlib's L-infinity induced operator norm (the maximum absolute
+row-sum norm). The local normed-algebra choice is explicit because
+Mathlib deliberately does not choose a canonical matrix norm. -/
+noncomputable def finiteGraphP124MatrixExp {n : ℕ}
+    (H : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ := by
+  letI : NormedAlgebra ℝ (Matrix (Fin n) (Fin n) ℂ) :=
+    Matrix.linftyOpNormedAlgebra
+  exact NormedSpace.exp H
+
+/-- Proposition 12.4, equation (138), finite-matrix form. If the
+matrix is supported on the diagonal and one-edge transitions, then
+the (i,j) coefficient of its exponential has no contributions below
+the graph distance. The remaining series is indexed from zero, with
+the factorial and matrix-power indices shifted by the distance. -/
+theorem finiteGraphP124_matrixExp_entry_eq_tail
+    {n : ℕ} (G : FiniteGraphP124Distance n)
+    (H : Matrix (Fin n) (Fin n) ℂ)
+    (hlocal : ∀ i j, H i j ≠ 0 → G.dist i j ≤ 1)
+    (r : ℕ) (i j : Fin n) (hr : r ≤ G.dist i j) :
+    finiteGraphP124MatrixExp H i j =
+      ∑' m : ℕ, ((m + r)!⁻¹ : ℝ) • (H ^ (m + r)) i j := by
+  letI : NormedAlgebra ℝ (Matrix (Fin n) (Fin n) ℂ) :=
+    Matrix.linftyOpNormedAlgebra
+  change (NormedSpace.exp H) i j = _
+  let f : ℕ → Matrix (Fin n) (Fin n) ℂ :=
+    fun m => (m !⁻¹ : ℝ) • H ^ m
+  have hs : HasSum f (NormedSpace.exp H) := by
+    simpa [f] using (NormedSpace.exp_series_hasSum_exp' H)
+  have hshift : Summable (fun m : ℕ => f (m + r)) :=
+    (summable_nat_add_iff r).mpr hs.summable
+  have hsplit := hs.summable.sum_add_tsum_nat_add r
+  have hentry := congrArg (fun X : Matrix (Fin n) (Fin n) ℂ => X i j) hsplit
+  rw [hs.tsum_eq] at hentry
+  rw [Matrix.tsum_apply hshift i j] at hentry
+  simp only [Matrix.add_apply, Matrix.sum_apply, Matrix.smul_apply] at hentry
+  have hlow :
+      (∑ m ∈ Finset.range r, (m !⁻¹ : ℝ) • (H ^ m) i j) = 0 := by
+    apply Finset.sum_eq_zero
+    intro m hm
+    have hm' : m < r := Finset.mem_range.mp hm
+    have hfar : m < G.dist i j := lt_of_lt_of_le hm' hr
+    rw [finiteGraphP124_matrixPower_eq_zero_below_distance
+      G H hlocal m i j hfar]
+    simp
+  rw [hlow, zero_add] at hentry
+  simpa [f, Nat.add_comm] using hentry
+
+/-- Each matrix-power entry is bounded by the corresponding power of
+the L-infinity induced operator norm. This is the norm choice used
+for M in the finite-graph exponential estimate; it is the maximum
+absolute row-sum norm, not the Hilbert-space L2 operator norm. -/
+theorem finiteGraphP124_matrixPower_entry_norm_le
+    {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ)
+    (m : ℕ) (i j : Fin n) :
+    ‖(H ^ m) i j‖ ≤ ‖H‖ ^ m := by
+  letI : NormedAlgebra ℝ (Matrix (Fin n) (Fin n) ℂ) :=
+    Matrix.linftyOpNormedAlgebra
+  calc
+    ‖(H ^ m) i j‖ ≤ ‖H ^ m‖ := Matrix.norm_apply_le_norm _
+    _ = ‖H‖ ^ m := norm_pow H m
 
 end CRPCRD
