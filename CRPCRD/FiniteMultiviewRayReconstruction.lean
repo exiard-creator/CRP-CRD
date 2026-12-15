@@ -1417,8 +1417,9 @@ theorem finiteMultiviewRayObjective_minimizer_iff_normal_equation
         (finiteMultiviewRayRightHandSide D)
     have hne : x ≠ xstar := by
       intro heq
-      apply hnormal
-      simpa [xstar, heq] using hstar
+      exact hnormal (by
+        rw [heq]
+        exact hstar)
     have hstrict :=
       finiteMultiviewRayObjective_strict_minimum
         D xstar hself hpositive hstar x hne
@@ -1460,8 +1461,9 @@ theorem finiteVisibilityRayObjective_minimizer_iff_normal_equation
         (finiteVisibilityRayRightHandSide D)
     have hne : x ≠ xstar := by
       intro heq
-      apply hnormal
-      simpa [xstar, heq] using hstar
+      exact hnormal (by
+        rw [heq]
+        exact hstar)
     have hstrict :=
       finiteVisibilityRayObjective_strict_minimum
         D xstar hself hpositive hstar x hne
