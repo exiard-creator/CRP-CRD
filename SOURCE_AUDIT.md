@@ -2517,6 +2517,10 @@ by a new Lean build.
 
 ## Section 12 finite-graph Schrödinger propagation batch (pending build)
 
+Implementation: `CRPCRD/FiniteGraphSchrodingerPropagation.lean`, imported by the root `CRPCRD.lean`. The module reuses the existing finite Hermitian-current results for total pair-weight derivative conservation, antisymmetric edge flux, regional cut-flux balance, and complementary-region balance. Its additional Proposition 12.4 result proves matrix-power coefficient vanishing below graph distance under a one-edge support hypothesis and a distance triangle inequality.
+
+Not included: the operator-exponential series identity and norm-tail estimate in Proposition 12.4, and the regular-lattice continuum limit in Proposition 12.5. This implementation is unverified pending the next full build.
+
 Scope: first paper, Section 12, Propositions 12.2–12.4. The intended
 formalization is the finite weighted-graph model only: conservation of
 total pair weight, antisymmetric edge flux and regional balance, and
