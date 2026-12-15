@@ -118,3 +118,4 @@ import CRPCRD.TypedLocalToGlobalClosure
 import CRPCRD.FiniteGeneralQuantumMeasurement
 import CRPCRD.FiniteAffineQuantumReadout
 import CRPCRD.FiniteGeneralMixedInstrument
+import CRPCRD.FiniteGeneralNaimarkIsometry
