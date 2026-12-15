@@ -81,6 +81,7 @@ import CRPCRD.FiniteFourDimensionalBivectorNoReturn
 import CRPCRD.FiniteAlternatingPairFactorization4
 import CRPCRD.FiniteAlternatingPairFactorizationGeneral
 import CRPCRD.FiniteMultiviewPromotion
+import CRPCRD.FiniteMultiviewRayReconstruction
 import CRPCRD.FiniteFactorialPhaseContrast
 import CRPCRD.FiniteVectorConnectionFeedback
 import CRPCRD.FiniteVectorKernelConnectionDynamics
