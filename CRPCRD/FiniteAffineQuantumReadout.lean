@@ -113,11 +113,11 @@ star-compatibility of the scalar readout. -/
 theorem finiteAffineReadoutEffect_isHermitian
     (R : FiniteAffineQuantumReadout ι) :
     (finiteAffineReadoutEffect R).IsHermitian := by
-  ext i j
-  change R.functional (Matrix.stdBasisMatrix j i 1) =
-    star (R.functional (Matrix.stdBasisMatrix i j 1))
-  have h := R.star_compatible (Matrix.stdBasisMatrix i j 1)
-  simpa using h
+  apply Matrix.IsHermitian.ext
+  intro i j
+  change star (R.functional (Matrix.stdBasisMatrix i j 1)) =
+    R.functional (Matrix.stdBasisMatrix j i 1)
+  exact (R.star_compatible (Matrix.stdBasisMatrix i j 1)).symm
 
 /-- The trace pairing with a rank-one pure-state matrix is the
 quadratic Born expression. -/
