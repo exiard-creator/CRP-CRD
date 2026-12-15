@@ -14,9 +14,8 @@ trace preservation of the total operation are proved from the
 Kraus completeness relation.
 
 The module is finite-dimensional. It does not claim an
-infinite-dimensional trace-class extension. Complete positivity in
-the fully ancilla-amplified sense and the unitary apparatus dilation
-for an arbitrary multi-Kraus family are not claimed here. This code
+infinite-dimensional trace-class extension. Complete positivity is proved by checking every finite ancilla amplification in Kraus form.
+The unitary apparatus dilation for an arbitrary multi-Kraus family remains an open extension step. This code
 has not been verified by a Lean build.
 -/
 
@@ -202,3 +201,139 @@ def finiteGeneralKrausInstrumentConditionalDensity
 end
 
 end CRPCRD
+
+
+/-! ## Complete positivity and selective trace bounds -/
+
+/-- The effect associated with one outcome is positive semidefinite. -/
+theorem finiteGeneralKrausInstrumentEffect_posSemidef
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (k : κ) :
+    Matrix.PosSemidef (finiteGeneralKrausInstrumentEffect M k) := by
+  unfold finiteGeneralKrausInstrumentEffect
+  have hsum : ∀ s : Finset α,
+      Matrix.PosSemidef
+        (∑ a in s, (M.operators k a)ᴴ * M.operators k a) := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty =>
+        simp
+        exact Matrix.PosSemidef.zero
+    | @insert a s ha ih =>
+        rw [Finset.sum_insert ha]
+        exact (Matrix.posSemidef_conjTranspose_mul_self
+          (M.operators k a)).add ih
+  exact hsum Finset.univ
+
+/-- The complement of one outcome effect is positive: it is the
+sum of the effects of all other outcomes. -/
+theorem finiteGeneralKrausInstrumentEffect_complement_posSemidef
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (k : κ) :
+    Matrix.PosSemidef (1 - finiteGeneralKrausInstrumentEffect M k) := by
+  have hsumPos : ∀ s : Finset κ,
+      Matrix.PosSemidef
+        (∑ j in s, finiteGeneralKrausInstrumentEffect M j) := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty =>
+        simp
+        exact Matrix.PosSemidef.zero
+    | @insert j s hj ih =>
+        rw [Finset.sum_insert hj]
+        exact (finiteGeneralKrausInstrumentEffect_posSemidef M j).add ih
+  have hsum :
+      (∑ j in (Finset.univ.erase k),
+        finiteGeneralKrausInstrumentEffect M j) +
+        finiteGeneralKrausInstrumentEffect M k = 1 := by
+    calc
+      (∑ j in (Finset.univ.erase k),
+          finiteGeneralKrausInstrumentEffect M j) +
+          finiteGeneralKrausInstrumentEffect M k =
+        ∑ j in (Finset.univ : Finset κ),
+          finiteGeneralKrausInstrumentEffect M j :=
+            Finset.sum_erase_add _ _ (Finset.mem_univ k)
+      _ = 1 := finiteGeneralKrausInstrumentEffect_sum M
+  have hEq :
+      (∑ j in (Finset.univ.erase k),
+        finiteGeneralKrausInstrumentEffect M j) =
+        1 - finiteGeneralKrausInstrumentEffect M k :=
+    (eq_sub_iff_add_eq).2 (by simpa [add_comm] using hsum)
+  rw [← hEq]
+  exact hsumPos (Finset.univ.erase k)
+
+/-- The selective operation tensored with an identity channel on an
+arbitrary finite ancilla, written in its amplified Kraus form. -/
+def finiteGeneralKrausInstrumentAmplification
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (k : κ) {β : Type*} [Fintype β] [DecidableEq β]
+    (X : Matrix (ι × β) (ι × β) ℂ) :
+    Matrix (ι × β) (ι × β) ℂ :=
+  ∑ a,
+    ((M.operators k a) ⊗ₖ (1 : Matrix β β ℂ)) * X *
+      ((M.operators k a) ⊗ₖ (1 : Matrix β β ℂ))ᴴ
+
+/-- Complete positivity of each finite Kraus outcome: its
+amplification by the identity on every finite-dimensional ancilla
+preserves positive semidefiniteness. -/
+theorem finiteGeneralKrausInstrumentAmplification_posSemidef
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (k : κ) {β : Type*} [Fintype β] [DecidableEq β]
+    (X : Matrix (ι × β) (ι × β) ℂ)
+    (hX : Matrix.PosSemidef X) :
+    Matrix.PosSemidef
+      (finiteGeneralKrausInstrumentAmplification M k X) := by
+  unfold finiteGeneralKrausInstrumentAmplification
+  have hsum : ∀ s : Finset α,
+      Matrix.PosSemidef
+        (∑ a in s,
+          ((M.operators k a) ⊗ₖ (1 : Matrix β β ℂ)) * X *
+            ((M.operators k a) ⊗ₖ (1 : Matrix β β ℂ))ᴴ) := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty =>
+        simp
+        exact Matrix.PosSemidef.zero
+    | @insert a s ha ih =>
+        rw [Finset.sum_insert ha]
+        exact (hX.mul_mul_conjTranspose_same
+          (M.operators k a ⊗ₖ (1 : Matrix β β ℂ))).add ih
+  exact hsum Finset.univ
+
+/-- The trace of a selective outcome is no greater than the input
+trace. This is the trace-nonincreasing part of Proposition 8.20. -/
+theorem finiteGeneralKrausInstrumentOutcomeProbability_le_one
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (k : κ) (ρ : FiniteGeneralDensityState ι) :
+    finiteGeneralKrausInstrumentOutcomeProbability M k ρ ≤ 1 := by
+  let E := finiteGeneralKrausInstrumentEffect M k
+  let hE := finiteGeneralKrausInstrumentEffect_complement_posSemidef M k
+  let S := hE.sqrt
+  have hSρS : Matrix.PosSemidef (S * ρ.matrix * S) := by
+    have h := ρ.positive.mul_mul_conjTranspose_same S
+    simpa [S, hE.sqrt.isHermitian.eq] using h
+  have htrace :
+      Matrix.trace (ρ.matrix * (1 - E)) =
+        Matrix.trace (S * ρ.matrix * S) := by
+    calc
+      Matrix.trace (ρ.matrix * (1 - E)) =
+          Matrix.trace (ρ.matrix * (S * S)) := by
+            simp [E, S, hE.sqrt_mul_self]
+      _ = Matrix.trace ((ρ.matrix * S) * S) := by
+            simp [Matrix.mul_assoc]
+      _ = Matrix.trace (S * (ρ.matrix * S)) :=
+            Matrix.trace_mul_comm _ _
+      _ = Matrix.trace (S * ρ.matrix * S) := by
+            simp [Matrix.mul_assoc]
+  have hnonneg : 0 ≤ (Matrix.trace (ρ.matrix * (1 - E))).re := by
+    rw [htrace]
+    exact finiteGeneralTrace_re_nonneg _ hSρS
+  have hdiff :
+      (Matrix.trace (ρ.matrix * (1 - E))).re =
+        1 - finiteGeneralKrausInstrumentOutcomeProbability M k ρ := by
+    rw [Matrix.mul_sub, Matrix.mul_one, Matrix.trace_sub,
+      Complex.sub_re, ρ.trace_one]
+    simp [E, finiteGeneralKrausInstrumentOutcomeProbability,
+      finiteGeneralKrausInstrumentSelectiveMatrix_trace]
+  rw [hdiff] at hnonneg
+  linarith

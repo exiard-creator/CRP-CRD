@@ -117,6 +117,7 @@ import CRPCRD.FinitePairwiseCocycleCounterexample
 import CRPCRD.TypedLocalToGlobalClosure
 import CRPCRD.FiniteGeneralQuantumMeasurement
 import CRPCRD.FiniteAffineQuantumReadout
+import CRPCRD.FiniteDensitySpectralDecomposition
 import CRPCRD.FiniteGeneralMixedInstrument
 import CRPCRD.FiniteGeneralNaimarkIsometry
 
