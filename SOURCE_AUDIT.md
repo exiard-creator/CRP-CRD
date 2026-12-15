@@ -2604,3 +2604,6 @@ All these additions are finite-dimensional. No infinite-dimensional Hilbert-spac
 
 
 A third module, `FiniteGeneralNaimarkIsometry.lean`, now bundles the outcome-labelled Kraus amplitudes as a complex-linear map from `EuclideanSpace ℂ ι` to `EuclideanSpace ℂ (κ × ι)`, with a `LinearIsometry` declaration and inner-product preservation. It imports and reuses `finiteDimensional_localIsometry_extends` through a generic extension lemma. **The actual unitary dilation is not yet complete:** the submodule representing the embedded input sector in the enlarged Hilbert space and the identification of the restricted Naimark map with a local isometry on that submodule still need to be constructed. The finite direct-sum isometry itself is now the intended Naimark embedding.
+
+
+Additional mixed-state conclusions in `FiniteAffineQuantumReadout.lean`: the value on any finite density matrix is explicitly `Re Tr(ρE)`; its interval bound [0,1] is derived by applying trace positivity to the positive matrices (E^{1/2}ρE^{1/2}) and ((I-E)^{1/2}ρ(I-E)^{1/2}). The polarization identity is used to prove uniqueness of the reconstructed effect from agreement on every pure rank-one projector. These results remain conditional on the complex-linear extension data described above.
