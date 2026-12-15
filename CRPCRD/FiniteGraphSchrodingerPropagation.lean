@@ -43,13 +43,167 @@ therefore makes one explicit valid choice; another norm convention
 requires a separate norm-comparison proof. `Matrix.norm_apply_le_norm`
 and `norm_pow` provide the entry and matrix-power estimates.
 
-The full scalar exponential-tail comparison in equation (139) is not
-yet proved. The remaining step is the factorial comparison
-x^(m+r)/(m+r)! ≤ (x^r/r!) * x^m/m!, followed by the shifted scalar
-exponential-series identity and summation comparison. The current
-module therefore formalizes equation (138) and the matrix-power
-operator-norm estimate, but not the final closed exponential bound
-in equation (139).
+
+
+/-- The factorial product divides the factorial of the sum, hence is
+no larger than it. This is the natural-number comparison underlying
+the scalar exponential-tail estimate. -/
+theorem finiteGraphP124_factorial_mul_le_factorial_add
+    (r k : ℕ) :
+    r.factorial * k.factorial ≤ (r + k).factorial :=
+  Nat.le_of_dvd (Nat.factorial_pos _)
+    (Nat.factorial_mul_factorial_dvd_factorial_add r k)
+
+/-- Scalar factorial-tail estimate used in equation (139). The proof
+reindexes n = r + k, compares factorials using
+Nat.factorial_mul_factorial_dvd_factorial_add, sums with
+Summable.tsum_le_tsum, factors the constant with
+Summable.tsum_mul_left, and identifies the real exponential series
+using Real.exp_eq_exp_ℝ and NormedSpace.exp_eq_tsum_div. -/
+theorem finiteGraphP124_real_factorial_tail_le_exp
+    (x : ℝ) (hx : 0 ≤ x) (r : ℕ) :
+    (∑' k : ℕ, x ^ (k + r) / (Nat.factorial (k + r) : ℝ)) ≤
+      Real.exp x * (x ^ r / (Nat.factorial r : ℝ)) := by
+  have hfac (k : ℕ) :
+      (Nat.factorial r : ℝ) * (Nat.factorial k : ℝ) ≤
+        (Nat.factorial (r + k) : ℝ) := by
+    exact_mod_cast finiteGraphP124_factorial_mul_le_factorial_add r k
+  have hterm (k : ℕ) :
+      x ^ (k + r) / (Nat.factorial (k + r) : ℝ) ≤
+        (x ^ r / (Nat.factorial r : ℝ)) *
+          (x ^ k / (Nat.factorial k : ℝ)) := by
+    rw [pow_add, Nat.add_comm]
+    calc
+      x ^ r * x ^ k / (Nat.factorial (r + k) : ℝ) ≤
+          x ^ r * x ^ k /
+            ((Nat.factorial r : ℝ) * (Nat.factorial k : ℝ)) := by
+        apply div_le_div_of_nonneg_left
+        · positivity
+        · positivity
+        · exact hfac k
+      _ = (x ^ r / (Nat.factorial r : ℝ)) *
+          (x ^ k / (Nat.factorial k : ℝ)) := by
+        field_simp
+        <;> ring
+  have hbase : Summable (fun k : ℕ =>
+      x ^ k / (Nat.factorial k : ℝ)) :=
+    Real.summable_pow_div_factorial x
+  have htail : Summable (fun k : ℕ =>
+      x ^ (k + r) / (Nat.factorial (k + r) : ℝ)) := by
+    simpa [Nat.add_comm] using
+      (summable_nat_add_iff r).2 hbase
+  have hscaled : Summable (fun k : ℕ =>
+      (x ^ r / (Nat.factorial r : ℝ)) *
+        (x ^ k / (Nat.factorial k : ℝ))) :=
+    hbase.mul_left (x ^ r / (Nat.factorial r : ℝ))
+  calc
+    (∑' k : ℕ, x ^ (k + r) / (Nat.factorial (k + r) : ℝ))
+        ≤ ∑' k : ℕ,
+          (x ^ r / (Nat.factorial r : ℝ)) *
+            (x ^ k / (Nat.factorial k : ℝ)) :=
+      htail.tsum_le_tsum hterm hscaled
+    _ = (x ^ r / (Nat.factorial r : ℝ)) *
+          (∑' k : ℕ, x ^ k / (Nat.factorial k : ℝ)) :=
+      hbase.tsum_mul_left _
+    _ = Real.exp x * (x ^ r / (Nat.factorial r : ℝ)) := by
+      rw [← Real.exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum_div ℝ]
+      ring
+
+/-- Schrödinger propagator for the finite graph Hamiltonian. The
+exponent is exactly A = −i(t/ℏ)H; ℏ positivity is imposed in the
+estimate theorem below, where division by ℏ is used. -/
+noncomputable def finiteGraphP124SchrodingerPropagator
+    {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ) (t hbar : ℝ) :
+    Matrix (Fin n) (Fin n) ℂ :=
+  finiteGraphP124MatrixExp
+    (((Complex.I : ℂ) * (-(t / hbar : ℝ))) • H)
+
+/-- Proposition 12.4, equation (139), for the finite weighted-graph
+Schrödinger propagator. Here M bounds the L-infinity induced matrix
+operator norm (the maximum absolute row-sum norm), and ℏ is strictly
+positive. The exponent is A = −i(t/ℏ)H, so
+‖A‖ ≤ |t|M/ℏ. The distance parameter r is exactly d_G(i,j). -/
+theorem finiteGraphP124_schrodingerPropagator_norm_le
+    {n : ℕ} (G : FiniteGraphP124Distance n)
+    (H : Matrix (Fin n) (Fin n) ℂ)
+    (hlocal : ∀ i j, H i j ≠ 0 → G.dist i j ≤ 1)
+    (t hbar M : ℝ) (hhbar : 0 < hbar) (hM : ‖H‖ ≤ M)
+    (i j : Fin n) :
+    ‖finiteGraphP124SchrodingerPropagator H t hbar i j‖ ≤
+      Real.exp (|t| * M / hbar) *
+        ((|t| * M / hbar) ^ (G.dist i j) /
+          (Nat.factorial (G.dist i j) : ℝ)) := by
+  let A : Matrix (Fin n) (Fin n) ℂ :=
+    (((Complex.I : ℂ) * (-(t / hbar : ℝ))) • H)
+  let x : ℝ := |t| * M / hbar
+  have hM0 : 0 ≤ M := le_trans (norm_nonneg H) hM
+  have hx : 0 ≤ x := by
+    dsimp [x]
+    positivity
+  have hAnorm : ‖A‖ ≤ x := by
+    dsimp [A, x]
+    rw [norm_smul, Complex.norm_mul, Complex.norm_I,
+      one_mul, Complex.norm_real, Real.norm_eq_abs]
+    rw [abs_div, abs_neg, abs_of_pos hhbar]
+    calc
+      (|t| / hbar) * ‖H‖ ≤ (|t| / hbar) * M :=
+        mul_le_mul_of_nonneg_left hM (by positivity)
+      _ = |t| * M / hbar := by ring
+  have hAlocal : ∀ a b, A a b ≠ 0 → G.dist a b ≤ 1 := by
+    intro a b hab
+    apply hlocal a b
+    intro hzero
+    apply hab
+    simp [A, hzero]
+  have htail := finiteGraphP124_matrixExp_entry_eq_tail
+    G A hAlocal (G.dist i j) i j (le_rfl)
+  let f : ℕ → ℂ := fun m =>
+    ((Nat.factorial (m + G.dist i j) : ℝ)⁻¹) •
+      (A ^ (m + G.dist i j)) i j
+  have hscalar : Summable (fun m : ℕ =>
+      x ^ (m + G.dist i j) /
+        (Nat.factorial (m + G.dist i j) : ℝ)) := by
+    simpa [Nat.add_comm] using
+      (summable_nat_add_iff (G.dist i j)).2
+        (Real.summable_pow_div_factorial x)
+  have hterm (m : ℕ) : ‖f m‖ ≤
+      x ^ (m + G.dist i j) /
+        (Nat.factorial (m + G.dist i j) : ℝ) := by
+    dsimp [f]
+    rw [norm_smul, Real.norm_of_nonneg (by positivity)]
+    calc
+      (Nat.factorial (m + G.dist i j) : ℝ)⁻¹ *
+          ‖(A ^ (m + G.dist i j)) i j‖
+          ≤ (Nat.factorial (m + G.dist i j) : ℝ)⁻¹ *
+              ‖A‖ ^ (m + G.dist i j) :=
+        mul_le_mul_of_nonneg_left
+          (finiteGraphP124_matrixPower_entry_norm_le A
+            (m + G.dist i j) i j) (by positivity)
+      _ ≤ (Nat.factorial (m + G.dist i j) : ℝ)⁻¹ *
+            x ^ (m + G.dist i j) :=
+        mul_le_mul_of_nonneg_left
+          (pow_le_pow_left₀ (norm_nonneg A) hAnorm _) (by positivity)
+      _ = x ^ (m + G.dist i j) /
+            (Nat.factorial (m + G.dist i j) : ℝ) := by
+        rw [div_eq_mul_inv]
+        ring
+  have hnorm : Summable (fun m : ℕ => ‖f m‖) :=
+    Summable.of_nonneg_of_le (fun _ => norm_nonneg _) hterm hscalar
+  have htailBound := finiteGraphP124_real_factorial_tail_le_exp
+    x hx (G.dist i j)
+  calc
+    ‖finiteGraphP124SchrodingerPropagator H t hbar i j‖ =
+        ‖∑' m : ℕ, f m‖ := by
+          rw [finiteGraphP124SchrodingerPropagator, htail]
+          simp [f, A]
+    _ ≤ ∑' m : ℕ, ‖f m‖ := norm_tsum_le_tsum_norm hnorm
+    _ ≤ ∑' m : ℕ,
+        x ^ (m + G.dist i j) /
+          (Nat.factorial (m + G.dist i j) : ℝ) :=
+      hnorm.tsum_le_tsum hterm hscalar
+    _ ≤ Real.exp x *
+        (x ^ (G.dist i j) /
+          (Nat.factorial (G.dist i j) : ℝ)) := htailBound
 The regular-lattice continuum limit in Proposition 12.5 is expressly
 excluded. This module has not been build-verified; verification awaits
 the next full Lean 4.19.0 / Mathlib 4.19.0 build.
