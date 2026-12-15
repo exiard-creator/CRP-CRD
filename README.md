@@ -1033,4 +1033,4 @@ modules. These changes target diagnostics in `error/error.md` and
 still require a fresh build.
 
 
-- `CRPCRD/FiniteGraphSchrodingerPropagation.lean` — Section 12, Propositions 12.2–12.4 of the first paper, finite weighted-graph specialization only: total pair-weight conservation, antisymmetric edge flux and exact regional balance, and graph-distance control of the first possible transfer order. The continuum-limit Proposition 12.5 is excluded. This batch is unverified pending the next full Lean build.
+- `CRPCRD/FiniteGraphSchrodingerPropagation.lean` — Section 12, Propositions 12.2–12.4 of the first paper. It reuses the existing finite Hermitian-current development to expose total pair-weight derivative conservation, antisymmetric edge flux, exact regional cut-flux balance, and complementary-region balance. It also proves that matrix-power coefficients vanish below graph distance for a generator supported on the diagonal and one-edge neighborhood. The operator-exponential series and norm-tail estimate in Proposition 12.4, and the continuum-limit Proposition 12.5, are not formalized. This batch is unverified pending the next full Lean build.
