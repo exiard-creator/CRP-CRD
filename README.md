@@ -1042,3 +1042,17 @@ CRPCRD/FiniteMultiviewRayReconstruction.lean is the finite Fin n-camera, ℝ³ s
 The conditional normal-equation uniqueness theorems reuse FiniteMultiviewPromotion and require self-adjointness and positive definiteness of the assembled information operator. The coercive squared-error theorem uses an explicit lower spectral bound m; the equation-(51) forcing vector is defined explicitly. The finite Gaussian covariance operator is defined as the inverse information operator and its inverse identity is proved.
 
 This batch is not complete yet. The proof that the ray-residual objectives expand to the declared normal equations, derivation of positive definiteness from a geometric ray-coverage condition, the identification of m with the smallest eigenvalue, and the Gaussian likelihood/covariance derivation remain open. The error bound is currently formalized in squared-norm/coercivity form. The new module and root import have not been build-verified; no claim is made that the full Theorem 6.4 has been completed.
+
+
+### Second batch — follow-up proof work (pending Lean build)
+
+The finite multiview module now includes exact expansions of the two residual objectives. Equation (44) is expressed as the normal-equation quadratic plus the explicit constant
+`Σ_q w_q ‖P_q c_q‖²`. Equation (47) is expressed as the visibility-weighted normal-equation quadratic plus
+`Σ_q π_q (W_q(P_q c_q+e_q))·(P_q c_q+e_q)`.
+The corresponding square-completion difference identities are stated at a normal-equation solution; strict minimization follows from positive definiteness.
+
+The explicit finite geometric coverage condition is: every nonzero displacement has nonzero transverse projection in at least one strictly positive-weight (or strictly positive-visibility) view. Two positively weighted (respectively positively visible) unit ray directions with nonzero cross product are proved sufficient. This is a sufficient nondegeneracy condition stated explicitly; the source's positive-definiteness requirement is not replaced by the weaker phrase "multiple views".
+
+The Gaussian result is now an algebraic independent-score covariance interface. It represents independent ray-score covariance by finite additivity and assumes each whitened ray score covariance equals its Fisher-information contribution. Under these explicit model fields, the covariance of the inverse-information linear estimator is proved to equal `H⁻¹`; the inverse estimator's self-adjointness is also exposed. No Gaussian density normalization or probability integration is claimed.
+
+The remaining mathematical gap is the direct spectral identification of the coercivity constant with the smallest Hermitian eigenvalue and the corresponding norm-form version of equation (50). Mathlib's finite-dimensional self-adjoint spectral API has been checked, but the transfer from the repository's `Vec3`/`dot3` representation to the `EuclideanSpace` eigenbasis and the Rayleigh lower-bound proof have not yet been completed. All new code remains unverified pending the user's pinned Lean 4.19.0 / Mathlib 4.19.0 build.
