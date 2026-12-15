@@ -40,17 +40,25 @@ theorem finiteComplexPureKernel_pairwise_eq_iff_commonPhase
       exact_mod_cast hnormC
     have hnormpos : 0 < Complex.normSq (ψ k) :=
       (Complex.normSq_pos).2 hψ
+    have hnormposφ : 0 < Complex.normSq (φ k) := by
+      rw [← hnorm]
+      exact hnormpos
     let θ : ℂ := φ k / ψ k
     have hθ : Complex.normSq θ = 1 := by
       dsimp [θ]
       rw [Complex.normSq_div, hnorm]
-      exact div_self (ne_of_gt hnormpos)
+      exact div_self (ne_of_gt hnormposφ)
     have hφk : φ k = θ * ψ k := by
       dsimp [θ]
       field_simp [hψ]
+    have hθC : (Complex.normSq θ : ℂ) = 1 := by
+      exact_mod_cast hθ
     have hθunit : θ * star θ = 1 := by
-      rw [Complex.mul_conj, hθ]
-      norm_num
+      calc
+        θ * star θ = (Complex.normSq θ : ℂ) := by
+          rw [mul_comm]
+          exact Complex.normSq_eq_conj_mul_self.symm
+        _ = 1 := hθC
     have hconjψ : star (ψ k) ≠ 0 := by
       intro hzero
       have hback := congrArg star hzero
@@ -78,13 +86,14 @@ theorem finiteComplexPureKernel_pairwise_eq_iff_commonPhase
       (mul_left_cancel₀ hconjψ) hcancel
     calc
       φ j = 1 * φ j := by simp
-      _ = (θ * star θ) * φ j := by rw [hθunit]; ring
+      _ = (θ * star θ) * φ j := by rw [hθunit]
       _ = θ * (star θ * φ j) := by ring
       _ = θ * ψ j := by rw [← hrelative]
   · rintro ⟨θ, hθ, hφ⟩ i j
+    change star (ψ i) * ψ j = star (φ i) * φ j
     rw [hφ i, hφ j]
-    exact finiteComplexPureKernel_commonPhase_invariant
-      ψ θ hθ i j
+    exact (finiteComplexPureKernel_commonPhase_invariant
+      ψ θ hθ i j).symm
 
 /-- The diagonal of a pure relation kernel is the squared magnitude
 of the corresponding component. -/
@@ -106,7 +115,7 @@ theorem finiteComplexPureKernel_pairwise_eq_diagonal
   have h := hkernel i i
   rw [finiteComplexPureKernel_diagonal_eq_normSq,
     finiteComplexPureKernel_diagonal_eq_normSq] at h
-  exact h
+  exact_mod_cast h
 
 
 /-- Equal pure relation kernels have exactly the same component
