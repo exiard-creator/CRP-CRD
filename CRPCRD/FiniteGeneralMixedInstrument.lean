@@ -109,6 +109,17 @@ theorem finiteGeneralSelectiveMatrix_trace_eq_effect
           rw [(M.effects_positive k).sqrt.isHermitian,
             (M.effects_positive k).sqrt_mul_self]
 
+
+/-- The scalar mixed-state outcome probability is exactly the real
+part of the general Born trace Tr(ρEₖ). -/
+theorem finiteGeneralMixedOutcomeProbability_eq_effectTrace
+    (M : FiniteGeneralPOVM ι κ) (k : κ)
+    (ρ : FiniteGeneralDensityState ι) :
+    finiteGeneralMixedOutcomeProbability M k ρ =
+      (Matrix.trace (ρ.matrix * M.effects k)).re := by
+  unfold finiteGeneralMixedOutcomeProbability
+  rw [← finiteGeneralSelectiveMatrix_trace_eq_effect]
+
 /-- The nonselective mixed-state output, summing all outcomes. -/
 def finiteGeneralNonselectiveMatrix
     (M : FiniteGeneralPOVM ι κ)
