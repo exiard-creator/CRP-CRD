@@ -1387,6 +1387,93 @@ theorem finiteVisibilityRay_error_bound_norm_div
   nlinarith [hbound]
 
 
+
+/-- Exact equivalence for equation (44): under self-adjointness and
+positive definiteness, x globally minimizes the residual objective
+if and only if it solves the normal equation Hx=b. -/
+theorem finiteMultiviewRayObjective_minimizer_iff_normal_equation
+    {n : ℕ} (D : FiniteMultiviewRayData n)
+    (hself : ∀ u v,
+      dot3 (finiteMultiviewRayInformation D u) v =
+        dot3 u (finiteMultiviewRayInformation D v))
+    (hpositive : ∀ e, e ≠ 0 →
+      0 < dot3 (finiteMultiviewRayInformation D e) e)
+    (x : Vec3) :
+    (∀ y, finiteMultiviewRayObjective D x ≤
+      finiteMultiviewRayObjective D y) ↔
+      finiteMultiviewRayInformation D x =
+        finiteMultiviewRayRightHandSide D := by
+  constructor
+  · intro hmin
+    by_contra hnormal
+    let xstar := finiteRayGaussianCovariance
+      (finiteMultiviewRayInformation D) hpositive
+      (finiteMultiviewRayRightHandSide D)
+    have hstar :
+        finiteMultiviewRayInformation D xstar =
+          finiteMultiviewRayRightHandSide D :=
+      finiteRayGaussianCovariance_right_inverse
+        (finiteMultiviewRayInformation D) hpositive
+        (finiteMultiviewRayRightHandSide D)
+    have hne : x ≠ xstar := by
+      intro heq
+      apply hnormal
+      simpa [xstar, heq] using hstar
+    have hstrict :=
+      finiteMultiviewRayObjective_strict_minimum
+        D xstar hself hpositive hstar x hne
+    have hle := hmin xstar
+    linarith
+  · intro hnormal y
+    by_cases hy : y = x
+    · simp [hy]
+    · exact (finiteMultiviewRayObjective_strict_minimum
+        D x hself hpositive hnormal y hy).le
+
+/-- Exact equivalence for equation (47): under self-adjointness and
+positive definiteness of H_occ, global minimizers of the
+visibility-weighted residual objective are exactly the solutions of
+H_occ x=b_occ. -/
+theorem finiteVisibilityRayObjective_minimizer_iff_normal_equation
+    {n : ℕ} (D : FiniteVisibilityWeightedRayData n)
+    (hself : ∀ u v,
+      dot3 (finiteVisibilityRayInformation D u) v =
+        dot3 u (finiteVisibilityRayInformation D v))
+    (hpositive : ∀ e, e ≠ 0 →
+      0 < dot3 (finiteVisibilityRayInformation D e) e)
+    (x : Vec3) :
+    (∀ y, finiteVisibilityRayObjective D x ≤
+      finiteVisibilityRayObjective D y) ↔
+      finiteVisibilityRayInformation D x =
+        finiteVisibilityRayRightHandSide D := by
+  constructor
+  · intro hmin
+    by_contra hnormal
+    let xstar := finiteRayGaussianCovariance
+      (finiteVisibilityRayInformation D) hpositive
+      (finiteVisibilityRayRightHandSide D)
+    have hstar :
+        finiteVisibilityRayInformation D xstar =
+          finiteVisibilityRayRightHandSide D :=
+      finiteRayGaussianCovariance_right_inverse
+        (finiteVisibilityRayInformation D) hpositive
+        (finiteVisibilityRayRightHandSide D)
+    have hne : x ≠ xstar := by
+      intro heq
+      apply hnormal
+      simpa [xstar, heq] using hstar
+    have hstrict :=
+      finiteVisibilityRayObjective_strict_minimum
+        D xstar hself hpositive hstar x hne
+    have hle := hmin xstar
+    linarith
+  · intro hnormal y
+    by_cases hy : y = x
+    · simp [hy]
+    · exact (finiteVisibilityRayObjective_strict_minimum
+        D x hself hpositive hnormal y hy).le
+
+
 end
 
 end CRPCRD.Omnidirectional
