@@ -677,7 +677,7 @@ theorem finiteCoupledConnectionForcedTrajectory_initial_difference_bound
                   finiteCoupledConnectionForcedTrajectory A lam b f n j) i := by
           simp [finiteCoupledConnectionForcedStep,
             finiteCoupledConnectionLinearStep, Finset.sum_sub_distrib]
-          rw [Finset.sum_sub_distrib]
+          simp only [mul_sub, Finset.sum_sub_distrib]
         change
           |finiteCoupledConnectionForcedStep A lam
               (finiteCoupledConnectionForcedTrajectory A lam a f n) (f n) i -
