@@ -81,6 +81,11 @@ theorem finiteDimensional_radialProfile_orthogonal_add
       abs_of_nonneg (Real.sqrt_nonneg _), hnormsum]
   have hradial := hinv (u + v)
     (Real.sqrt (r ^ 2 + s ^ 2) • e) htargetNorm.symm
+  have hnorms : ‖s • e‖ = s := by
+    simp [norm_smul, he, Real.norm_eq_abs, abs_of_nonneg hs]
+  have hvs : ‖v‖ = ‖s • e‖ := by
+    rw [hnormv, hnorms]
+  have hradialv := hinv v (s • e) hvs
   calc
     finiteDimensionalNonnegativeRadialProfile w e
         (Real.sqrt (r ^ 2 + s ^ 2)) =
@@ -94,7 +99,8 @@ theorem finiteDimensional_radialProfile_orthogonal_add
           rw [finiteDimensionalNonnegativeRadialProfile_of_nonneg
             w e r hr, finiteDimensionalNonnegativeRadialProfile_of_nonneg
             w e s hs]
-          rfl
+          change w u + w v = w (r • e) + w (s • e)
+          rw [hradialv]
 
 /-- Finite-dimensional version of Theorem 8.14 with the orthogonal
 unit direction stated as explicit data. A unitary-invariant,
@@ -126,14 +132,16 @@ theorem finiteDimensional_unitaryInvariant_branchWeight_eq_normSq_of_dim_ge_two
     [FiniteDimensional ℂ E]
     (w : E → ℝ) (e : E)
     (he : ‖e‖ = 1)
-    (hdim : 2 ≤ finrank ℂ E)
+    (hdim : 2 ≤ Module.finrank ℂ E)
     (hunitary : ∀ U : E ≃ₗᵢ[ℂ] E, ∀ x : E, w (U x) = w x)
     (horthAdd : ∀ x y : E, ⟪x, y⟫_ℂ = 0 →
       w (x + y) = w x + w y)
     (hnormalized : w e = 1)
     (hnonneg : ∀ x, 0 ≤ w x) :
     ∀ x : E, w x = ‖x‖ ^ 2 := by
-  obtain ⟨f, hf, hef⟩ := exists_unit_orthogonal_vector e he hdim
+  obtain ⟨f, hf, hef⟩ :=
+    exists_unit_orthogonal_vector e he
+      (show 2 ≤ Module.finrank ℂ E from hdim)
   exact finiteDimensional_unitaryInvariant_branchWeight_eq_normSq
     w e f he hf hef hunitary horthAdd hnormalized hnonneg
 
