@@ -1259,7 +1259,7 @@ AbstractRadialBranchWeight.lean now proves the conditional group-action step: if
 
 FiniteDimensionalIsometryExtension.lean formalizes the extension step available in Mathlib v4.19.0: a complex-linear isometry defined on a subspace of a finite-dimensional complex inner-product space extends to a linear isometry of the entire space. The companion mapping lemma states that a vector in the original subspace retains its prescribed image after extension.
 
-This addresses only the extension stage. It does not construct the initial isometry between the one-dimensional spans of two arbitrary equal-norm vectors, so finite-dimensional unitary transitivity is not yet proved. It also does not cover infinite-dimensional Hilbert spaces. The new declarations have not yet been checked by a Lean build.
+This addresses only the extension stage. It does not construct the initial isometry between the one-dimensional spans of two arbitrary equal-norm vectors, so finite-dimensional unitary transitivity is not yet proved. It also does not cover infinite-dimensional Hilbert spaces. The declarations were included in the successful repository-wide build at ed97643; subsequent code changes remain unverified pending the next full build.
 
 The finite-dimensional extension module has been strengthened: the extension is now packaged as a linear isometric equivalence, using injectivity of a linear isometry and the finite-dimensional injective-implies-surjective theorem. Inner-product preservation is exposed as a separate result, and the zero-vector case of equal-norm transitivity is discharged. The remaining finite-dimensional construction is the local isometry between the spans of arbitrary nonzero equal-norm vectors. These declarations have not been checked by a Lean build.
 The equivalence interface additionally exposes reusable norm-preservation, injectivity, and surjectivity results. These support later equal-norm transitivity arguments but do not themselves construct the local map between two nonzero vector spans. No repository Lean build has verified these declarations.
@@ -1332,7 +1332,7 @@ The four-dimensional bivector module also now verifies the coordinate wedge prod
 All six four-dimensional coordinate-plane quarter-turns now also have explicit proofs of inner-product preservation and fourth-power identity. This records their orthogonal and order-four behavior alongside the wedge-fixing and equivariant-map arguments. The current formalization still uses the finite coordinate generator family and does not claim a full SO(4) group classification.
 
 
-Verification status: these recent coordinate-rotation and bivector-classification additions have been written to the repository but have not yet been checked by a Lean build. Their mathematical scope is deliberately stated at the finite coordinate-generator level; they should not be treated as fully verified formal proofs until the local build succeeds.
+Verification status: these coordinate-rotation and bivector-classification additions were included in the successful repository-wide build at ed97643; subsequent code changes remain unverified pending the next full build. Their mathematical scope is deliberately stated at the finite coordinate-generator level; they were covered by the successful repository-wide build at ed97643; subsequent code changes remain unverified pending the next full build.
 
 
 ### Finite-dimensional unitary transitivity and radiality
@@ -1677,7 +1677,7 @@ where `ρ = 1/(1+τκ₀)`. The estimate separates geometric decay of the
 initial discrepancy from the weighted history of input perturbations.
 It is a discrete finite-dimensional input-to-state stability result,
 not the continuous-time trace-class formula in Theorem 11.1. Lean
-build verification is pending.
+The repository-wide build at ed97643 passed; subsequent code changes remain unverified pending the next full build.
 
 
 ### Sharp diagonal implicit-feedback radius
@@ -2367,7 +2367,7 @@ extraction or promotion exists, that overlap data can be globally
 reconstructed, or that the chosen evolution is analytically
 well-posed. The absence of undeclared external converters is
 reflected by the explicit list of maps, but is not a physical
-completeness theorem. The module has not been build-verified with
+completeness theorem. The module was included in the successful repository-wide build at ed97643; subsequent code changes remain unverified pending the next full build. Earlier build-status wording in this entry is historical.
 the pinned Lean 4.19.0 / Mathlib toolchain.
 
 
@@ -2475,7 +2475,7 @@ pointwise and as equalities of complete fields. The constant-map
 theorem uses the vanishing Fréchet derivative. The form values are
 continuous alternating multilinear maps at each base point; this
 representation does not itself assume continuity of the field in its
-base-point argument. The new declarations have not been build-verified
+base-point argument. The new declarations were included in the successful repository-wide build at ed97643; subsequent code changes remain unverified pending the next full build.
 with the pinned Lean 4.19.0 / Mathlib toolchain.
 
 
