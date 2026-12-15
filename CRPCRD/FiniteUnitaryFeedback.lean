@@ -98,8 +98,7 @@ theorem finiteDiagonalObservableReadout_abs_le
     |finiteDiagonalObservableReadout c₁ c₂ ρ| ≤
         |ρ.a * c₁| + |ρ.d * c₂| := abs_add_le _ _
     _ = ρ.a * |c₁| + ρ.d * |c₂| := by
-      simp [finiteDiagonalObservableReadout, abs_of_nonneg ha,
-        abs_of_nonneg hd]
+      rw [abs_mul, abs_of_nonneg ha, abs_mul, abs_of_nonneg hd]
     _ ≤ ρ.a * max |c₁| |c₂| + ρ.d * max |c₁| |c₂| := by
       exact add_le_add
         (mul_le_mul_of_nonneg_left h₁ ha)
@@ -138,7 +137,6 @@ theorem finiteConnectionMemoryFactor_le_inv_one_sub
   induction n with
   | zero =>
       simp [finiteConnectionMemoryFactor]
-      positivity
   | succ n ih =>
       rw [finiteConnectionMemoryFactor]
       calc
@@ -149,7 +147,6 @@ theorem finiteConnectionMemoryFactor_le_inv_one_sub
         _ = 1 / (1 - r) := by
               have hne : 1 - r ≠ 0 := ne_of_gt hden
               field_simp [hne]
-              ring
 
 /-- Powers of a damping factor in [0,1) remain at most one. -/
 theorem finiteConnectionDampingPower_le_one
@@ -162,7 +159,7 @@ theorem finiteConnectionDampingPower_le_one
       rw [pow_succ]
       calc
         r ^ n * r ≤ 1 * 1 := by
-          exact mul_le_mul ih hr1 hr0 (by norm_num)
+          exact mul_le_mul ih hr1.le hr0 (by norm_num)
         _ = 1 := by norm_num
 
 /-- One discrete damped connection update with state readout j. -/
@@ -234,7 +231,8 @@ theorem finiteConnectionTrajectory_uniform_bound
       hfinite
     _ ≤ |a₀| + |lam| * C * (1 / (1 - r)) := by
       apply add_le_add
-      · exact mul_le_mul_of_nonneg_right hpower (abs_nonneg a₀)
+      · simpa only [one_mul] using
+          (mul_le_mul_of_nonneg_right hpower (abs_nonneg a₀))
       · exact mul_le_mul_of_nonneg_left hmemory hcoeff
     _ = |a₀| + |lam| * C / (1 - r) := by ring
 
@@ -264,7 +262,8 @@ theorem finiteKernelConnectionStep_preserves_density
     (θ r lam : ℝ) (readout : FiniteHermitianDensity2 → ℝ)
     (state : FiniteHermitianDensity2 × ℝ) :
     (finiteKernelConnectionStep θ r lam readout state).1.IsPositiveSemidefinite ∧
-      (finiteKernelConnectionStep θ r lam readout state).1.trace_one := by
+      (finiteKernelConnectionStep θ r lam readout state).1.a +
+        (finiteKernelConnectionStep θ r lam readout state).1.d = 1 := by
   constructor
   · exact finiteHermitianDensity_isPositiveSemidefinite _
   · exact (finiteKernelConnectionStep θ r lam readout state).1.trace_one
@@ -275,7 +274,8 @@ theorem finiteEulerKernelConnectionStep_preserves_density
     (h κ k δ lam : ℝ) (readout : FiniteHermitianDensity2 → ℝ)
     (state : FiniteHermitianDensity2 × ℝ) :
     (finiteEulerKernelConnectionStep h κ k δ lam readout state).1.IsPositiveSemidefinite ∧
-      (finiteEulerKernelConnectionStep h κ k δ lam readout state).1.trace_one := by
+      (finiteEulerKernelConnectionStep h κ k δ lam readout state).1.a +
+        (finiteEulerKernelConnectionStep h κ k δ lam readout state).1.d = 1 := by
   exact finiteKernelConnectionStep_preserves_density
     (δ * h) (finiteEulerDampingFactor (κ * k) δ) (δ * lam) readout state
 
@@ -362,7 +362,8 @@ theorem finiteKernelConnectionEvolution_preserves_positivity
 theorem finiteKernelConnectionEvolution_preserves_trace
     (θ r lam : ℝ) (readout : FiniteHermitianDensity2 → ℝ)
     (initial : FiniteHermitianDensity2 × ℝ) (n : ℕ) :
-    (finiteKernelConnectionEvolution θ r lam readout initial n).1.trace_one := by
+    (finiteKernelConnectionEvolution θ r lam readout initial n).1.a +
+      (finiteKernelConnectionEvolution θ r lam readout initial n).1.d = 1 := by
   induction n with
   | zero => exact initial.1.trace_one
   | succ n =>
@@ -379,7 +380,7 @@ theorem finiteKernelConnectionEvolution_connection
       (finiteKernelConnectionEvolution θ r lam readout initial n).2 =
         finiteConnectionTrajectory r lam initial.2
           (fun k => readout
-            (finiteKernelConnectionEvolution θ r lam readout initial k)) n := by
+            (finiteKernelConnectionEvolution θ r lam readout initial k).1) n := by
   intro n
   induction n with
   | zero => rfl
@@ -398,7 +399,7 @@ theorem finiteKernelConnectionEvolution_connection_bound
     (hr : 0 ≤ r)
     (hreadout : ∀ n,
       |readout
-        (finiteKernelConnectionEvolution θ r lam readout initial n)| ≤ C) :
+        (finiteKernelConnectionEvolution θ r lam readout initial n).1| ≤ C) :
     ∀ n,
       |(finiteKernelConnectionEvolution θ r lam readout initial n).2| ≤
         r ^ n * |a₀| +
@@ -408,7 +409,7 @@ theorem finiteKernelConnectionEvolution_connection_bound
   rw [hinit]
   exact finiteConnectionTrajectory_bound r lam a₀ C
     (fun k => readout
-      (finiteKernelConnectionEvolution θ r lam readout initial k))
+      (finiteKernelConnectionEvolution θ r lam readout initial k).1)
     hr hreadout n
 
 /-- The coupled finite evolution inherits the uniform stable-feedback
@@ -421,7 +422,7 @@ theorem finiteKernelConnectionEvolution_connection_uniform_bound
     (hr0 : 0 ≤ r) (hr1 : r < 1) (hC : 0 ≤ C)
     (hreadout : ∀ n,
       |readout
-        (finiteKernelConnectionEvolution θ r lam readout initial n)| ≤ C) :
+        (finiteKernelConnectionEvolution θ r lam readout initial n).1| ≤ C) :
     ∀ n,
       |(finiteKernelConnectionEvolution θ r lam readout initial n).2| ≤
         |a₀| + |lam| * C / (1 - r) := by
@@ -429,7 +430,7 @@ theorem finiteKernelConnectionEvolution_connection_uniform_bound
   rw [finiteKernelConnectionEvolution_connection, hinit]
   exact finiteConnectionTrajectory_uniform_bound r lam a₀ C
     (fun k => readout
-      (finiteKernelConnectionEvolution θ r lam readout initial k))
+      (finiteKernelConnectionEvolution θ r lam readout initial k).1)
     hr0 hr1 hC hreadout n
 
 /-- Equilibrium of the scalar connection recurrence under a
@@ -444,7 +445,8 @@ theorem finiteConnectionEquilibrium_fixed
     r * finiteConnectionEquilibrium r lam J + lam * J =
       finiteConnectionEquilibrium r lam J := by
   unfold finiteConnectionEquilibrium
-  field_simp [hr]
+  have hden : 1 - r ≠ 0 := sub_ne_zero.mpr (Ne.symm hr)
+  field_simp [hden]
   ring
 
 /-- Exact closed form for the finite connection trajectory when its
@@ -524,7 +526,7 @@ theorem finiteConnectionTrajectory_constant_readout_error_nonincreasing
     r lam a₀ J hr hr0 n]
   exact mul_le_mul_of_nonneg_right
     (finiteConnectionDampingPower_le_one r hr0 hr1 n)
-    (abs_nonneg _)
+    (abs_nonneg (a₀ - finiteConnectionEquilibrium r lam J))
 
 
 /-- A concrete uniform stability estimate for feedback driven by a
@@ -563,7 +565,8 @@ theorem finiteEulerKernelConnectionEvolution_preserves_density
     (h κ k δ lam : ℝ) (readout : FiniteHermitianDensity2 → ℝ)
     (initial : FiniteHermitianDensity2 × ℝ) (n : ℕ) :
     (finiteEulerKernelConnectionEvolution h κ k δ lam readout initial n).1.IsPositiveSemidefinite ∧
-      (finiteEulerKernelConnectionEvolution h κ k δ lam readout initial n).1.trace_one := by
+      (finiteEulerKernelConnectionEvolution h κ k δ lam readout initial n).1.a +
+        (finiteEulerKernelConnectionEvolution h κ k δ lam readout initial n).1.d = 1 := by
   exact ⟨
     finiteKernelConnectionEvolution_preserves_positivity
       (δ * h) (finiteEulerDampingFactor (κ * k) δ) (δ * lam)
