@@ -2585,3 +2585,19 @@ Further finite matrix identities have been added: positivity of the complement o
 
 
 The outcome-labelled pointer projections are pairwise orthogonal: `finiteGeneralPointerProjection_orthogonal` proves that selecting two distinct outcome sectors successively yields zero. This supplies the orthogonal pointer-sector algebra for the finite direct-sum dilation. It does not yet package the lift as a bundled linear isometry or prove the full affine representation theorem for mixed states.
+
+
+### Theorem 8.17 / Corollary 8.18 / Theorem 8.19 / Proposition 8.20 — finite general quantum measurement follow-up
+
+Two new finite-dimensional modules were added.
+
+`FiniteAffineQuantumReadout.lean` defines a scalar readout together with a complex-linear extension to all matrices, a star-compatibility law, and probability bounds on all rank-one pure-state matrices. It explicitly reconstructs the coefficient matrix by
+`E[i,j] = L(stdBasisMatrix j i 1)`, proves the trace-pairing identity `L(A)=Tr(AE)`, proves that E and I−E are positive semidefinite, and gives a four-projector polarization identity for each matrix unit. The polarization formula shows how off-diagonal entries are recovered from pure-state restrictions, and the uniqueness theorem uses it to show that agreement on every pure rank-one projector forces equality of the full complex-linear functionals.
+
+**Remaining Theorem 8.17 gap:** this is not yet a theorem for every abstract affine probability function whose domain consists only of trace-one density matrices. The current structure assumes the complex-linear extension and star-compatibility as explicit data. A separate affine-extension theorem from the convex density-state domain to the real vector space of Hermitian matrices, followed by its complexification, is still required to remove that assumption. The code does not claim this last implication.
+
+`FiniteGeneralMixedInstrument.lean` defines the selective mixed-state operation `KₖρKₖ†`, proves it preserves positive semidefiniteness, identifies its trace with `Tr(ρEₖ)`, defines the normalized conditional density matrix when the outcome probability is strictly positive, and proves that the sum over all outcomes is positive and trace one. Trace preservation follows from the previously formalized Kraus completeness identity.
+
+**Remaining Naimark gap:** the existing outcome-labelled lift is still expressed as a function-valued amplitude family and its total squared norm identity is already present. It has not yet been bundled as a `LinearIsometry` between the corresponding finite-dimensional Hilbert spaces, nor has the embedded input subspace been constructed so that `finiteDimensional_localIsometry_extends` can extend it to a unitary on the enlarged space. The direct-sum Hilbert-space identification and that extension remain open.
+
+All these additions are finite-dimensional. No infinite-dimensional Hilbert-space or trace-class extension is claimed. All new declarations are awaiting a full Lean 4.19.0 / Mathlib 4.19.0 build. Existing mathematical declarations in the earlier modules were not changed; the POVM readout definition was only moved before the theorems that refer to it so the Lean declaration order is valid. `error/error.md` remains untouched.
