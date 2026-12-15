@@ -71,11 +71,11 @@ The matrix on the right is the corresponding convex mixture. -/
 theorem finiteAffineQuantumReadout_affine
     (R : FiniteAffineQuantumReadout ι)
     (ρ σ : FiniteGeneralDensityState ι) (t : ℝ) :
-    (R.functional (t • ρ.matrix + (1 - t) • σ.matrix)).re =
+    (R.functional ((t : ℂ) • ρ.matrix +
+      ((1 - t : ℝ) : ℂ) • σ.matrix)).re =
       t * (R.functional ρ.matrix).re +
         (1 - t) * (R.functional σ.matrix).re := by
-  simp only [map_add, map_smul, Complex.add_re, Complex.real_smul,
-    Complex.ofReal_re]
+  simp [map_add, map_smul, smul_eq_mul, Complex.re_ofReal_mul]
   ring
 
 /-- Matrix reconstructed from the linear readout on matrix units.
