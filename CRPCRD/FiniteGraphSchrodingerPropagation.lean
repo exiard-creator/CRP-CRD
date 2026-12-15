@@ -72,7 +72,10 @@ theorem finiteGraphP124_real_factorial_tail_le_exp
       x ^ (k + r) / (Nat.factorial (k + r) : ℝ) ≤
         (x ^ r / (Nat.factorial r : ℝ)) *
           (x ^ k / (Nat.factorial k : ℝ)) := by
-    rw [pow_add, Nat.add_comm]
+    have hpow : x ^ (k + r) = x ^ r * x ^ k := by
+      rw [pow_add]
+      ring
+    rw [hpow, Nat.add_comm]
     calc
       x ^ r * x ^ k / (Nat.factorial (r + k) : ℝ) ≤
           x ^ r * x ^ k /
@@ -210,6 +213,8 @@ the next full Lean 4.19.0 / Mathlib 4.19.0 build.
 -/
 
 namespace CRPCRD
+
+open scoped Matrix.Norms.Operator
 
 /-- Proposition 12.2: for a finite Hermitian generator (with 1/ℏ
 absorbed into the generator), the instantaneous derivative of total
