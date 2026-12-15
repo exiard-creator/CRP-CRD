@@ -30,14 +30,15 @@ expansions (including their X-independent constants), the resulting
 normal equations and square-completion identities, and sufficient
 geometric nondegeneracy conditions. In particular, two positively
 weighted (or positively visible) nonparallel unit ray directions
-suffice for strict positive definiteness. The coercivity estimate is
-proved for an explicit lower bound m, but the identification of m with
-the smallest Mathlib Hermitian eigenvalue is not yet connected to the
-Vec3 inner-product representation. The Gaussian part is an algebraic
-independent-score covariance model: finite additivity of per-ray
-score covariance gives covariance H⁻¹, without a probability-density
-or Gaussian-integration formalization. The code has not been
-build-verified.
+suffice for strict positive definiteness. The coercivity constant is
+identified with the least eigenvalue of the transported real
+self-adjoint operator using Mathlib's finite-dimensional
+`LinearMap.IsSymmetric.eigenvalues` and eigenvector-basis API;
+the resulting square-root norm bound and its divided form are stated.
+The Gaussian part is an algebraic independent-score covariance model:
+finite additivity of per-ray score covariance gives covariance H⁻¹,
+without a probability-density or Gaussian-integration formalization.
+The code has not been build-verified.
 
 Remark 6.5 is respected: posterior-visibility weighting is not
 identified with exact marginalization of a binary-occlusion mixture.
