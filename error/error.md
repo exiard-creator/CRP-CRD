@@ -362,47 +362,13 @@ warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: this tact
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: 'decide' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-✖ [6763/6767] Building CRPCRD.FiniteDimensionalBranchWeightQuadratic
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDimensionalBranchWeightQuadratic.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDimensionalBranchWeightQuadratic.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDimensionalBranchWeightQuadratic.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDimensionalBranchWeightQuadratic.c --json
-error: .\.\.\.\CRPCRD\FiniteDimensionalBranchWeightQuadratic.lean:97:10: tactic 'rfl' failed, the left-hand side
-  w u + w v
-is not definitionally equal to the right-hand side
-  w (r • e) + w (s • e)
-E : Type u_1
-inst✝² : NormedAddCommGroup E
-inst✝¹ : InnerProductSpace ℂ E
-inst✝ : FiniteDimensional ℂ E
-w : E → ℝ
-e f : E
-he : ‖e‖ = 1
-hf : ‖f‖ = 1
-hef : ⟪e, f⟫_ℂ = 0
-hunitary : ∀ (U : E ≃ₗᵢ[ℂ] E) (x : E), w (U x) = w x
-horthAdd : ∀ (x y : E), ⟪x, y⟫_ℂ = 0 → w (x + y) = w x + w y
-r s : ℝ
-hr : 0 ≤ r
-hs : 0 ≤ s
-u : E := r • e
-v : E := s • f
-huv : ⟪u, v⟫_ℂ = 0
-hpyth : ‖u + v‖ * ‖u + v‖ = ‖u‖ * ‖u‖ + ‖v‖ * ‖v‖
-hnormu : ‖u‖ = r
-hnormv : ‖v‖ = s
-hsumSq : ‖u + v‖ ^ 2 = r ^ 2 + s ^ 2
-hnormsum : ‖u + v‖ = √(r ^ 2 + s ^ 2)
-hinv : ∀ (x y : E), ‖x‖ = ‖y‖ → w x = w y
-htargetNorm : ‖√(r ^ 2 + s ^ 2) • e‖ = ‖u + v‖
-hradial : w (u + v) = w (√(r ^ 2 + s ^ 2) • e)
-⊢ w u + w v = w (r • e) + w (s • e)
-error: .\.\.\.\CRPCRD\FiniteDimensionalBranchWeightQuadratic.lean:129:16: function expected at
-  finrank
-term has type
-  ?m.9943
-error: Lean exited with code 1
+⚠ [6763/6767] Built CRPCRD.FiniteDimensionalBranchWeightQuadratic
+warning: .\.\.\.\CRPCRD\FiniteDimensionalBranchWeightQuadratic.lean:102:10: 'change w u + w v = w (r • e) + w (s • e)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
 ✖ [6764/6767] Building CRPCRD.FiniteVectorConnectionFeedback
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteVectorConnectionFeedback.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteVectorConnectionFeedback.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteVectorConnectionFeedback.c --json
 error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:680:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  ∑ x ∈ ?m.43276, (?m.43277 x - ?m.43278 x)
+  ∑ x ∈ ?m.48775, (?m.48776 x - ?m.48777 x)
 m : ℕ
 A : Fin m → Fin m → ℝ
 r lam M : ℝ
@@ -419,8 +385,8 @@ ih :
       r ^ n * M
 i : Fin m
 hB : 0 ≤ r ^ n * M
-⊢ ∑ j, A i j * finiteCoupledConnectionForcedTrajectory A lam a f n j + lam * f n i -
-      (∑ j, A i j * finiteCoupledConnectionForcedTrajectory A lam b f n j + lam * f n i) =
+⊢ ∑ j, A i j * finiteCoupledConnectionForcedTrajectory A lam a f n j -
+      ∑ j, A i j * finiteCoupledConnectionForcedTrajectory A lam b f n j =
     ∑ x,
       A i x *
         (finiteCoupledConnectionForcedTrajectory A lam a f n x - finiteCoupledConnectionForcedTrajectory A lam b f n x)
@@ -436,6 +402,5 @@ warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:963:4: Used `tac1 <;
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 error: Lean exited with code 1
 Some required builds logged failures:
-- CRPCRD.FiniteDimensionalBranchWeightQuadratic
 - CRPCRD.FiniteVectorConnectionFeedback
 error: build failed
