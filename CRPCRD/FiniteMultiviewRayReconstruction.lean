@@ -1193,6 +1193,7 @@ theorem finiteVec3EuclideanEquiv_inner (u v : Vec3) :
       (finiteVec3EuclideanEquiv v) = dot3 u v := by
   simp [finiteVec3EuclideanEquiv, EuclideanSpace.inner_toLp_toLp,
     dotProduct, dot3]
+  <;> ring
 
 /-- Transport a Vec3 endomorphism to the finite-dimensional Euclidean
 space on which Mathlib's real self-adjoint spectral theorem applies. -/
