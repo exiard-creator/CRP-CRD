@@ -109,7 +109,7 @@ theorem finiteGraphP124_real_factorial_tail_le_exp
           (∑' k : ℕ, x ^ k / (Nat.factorial k : ℝ)) :=
       hbase.tsum_mul_left _
     _ = Real.exp x * (x ^ r / (Nat.factorial r : ℝ)) := by
-      rw [← Real.exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum_div ℝ]
+      rw [Real.exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum_div ℝ]
       ring
 
 /-- Schrödinger propagator for the finite graph Hamiltonian. The
@@ -146,7 +146,7 @@ theorem finiteGraphP124_schrodingerPropagator_norm_le
   have hAnorm : ‖A‖ ≤ x := by
     dsimp [A, x]
     rw [norm_smul, Complex.norm_mul, Complex.norm_I,
-      one_mul, Complex.norm_real, Real.norm_eq_abs]
+      one_mul, Complex.norm_real]
     rw [abs_div, abs_neg, abs_of_pos hhbar]
     calc
       (|t| / hbar) * ‖H‖ ≤ (|t| / hbar) * M :=
