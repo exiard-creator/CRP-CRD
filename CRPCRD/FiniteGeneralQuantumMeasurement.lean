@@ -29,7 +29,7 @@ extension is claimed. The code has not been verified by a Lean build.
 
 namespace CRPCRD
 
-open scoped Matrix
+open scoped Matrix ComplexOrder
 
 noncomputable section
 
@@ -75,7 +75,7 @@ theorem finiteHermitianEffectReadout_le_normSq
 The upper-bound property of each effect is inherited from positivity
 of the other outcomes. -/
 structure FiniteGeneralPOVM (ι : Type*) [Fintype ι] [DecidableEq ι]
-    (κ : Type*) [Fintype κ] where
+    (κ : Type*) [Fintype κ] [DecidableEq κ] where
   effects : κ → Matrix ι ι ℂ
   effects_positive : ∀ k, Matrix.PosSemidef (effects k)
   normalized : ∑ k, effects k = 1
@@ -85,7 +85,7 @@ structure FiniteGeneralPOVM (ι : Type*) [Fintype ι] [DecidableEq ι]
 a contraction: its complement is the sum of the other positive
 outcomes. -/
 theorem finiteGeneralPOVM_effect_complement_positive
-    {κ : Type*} [Fintype κ]
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
     (M : FiniteGeneralPOVM ι κ) (k : κ) :
     Matrix.PosSemidef (1 - M.effects k) := by
   have hsumPos : ∀ s : Finset κ,
@@ -116,7 +116,7 @@ theorem finiteGeneralPOVM_effect_complement_positive
 /-- Package one normalized POVM outcome as a Hermitian effect with
 positive complement. -/
 def finiteGeneralPOVM_effect
-    {κ : Type*} [Fintype κ]
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
     (M : FiniteGeneralPOVM ι κ) (k : κ) :
     FiniteHermitianEffect ι where
   toMatrix := M.effects k
@@ -125,7 +125,7 @@ def finiteGeneralPOVM_effect
 
 /-- Every finite POVM outcome has a nonnegative pure-vector readout. -/
 theorem finiteGeneralPOVMReadout_nonneg
-    {κ : Type*} [Fintype κ]
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
     (M : FiniteGeneralPOVM ι κ) (k : κ) (ψ : ι → ℂ) :
     0 ≤ finiteGeneralPOVMReadout M k ψ :=
   (finiteGeneralPOVM_effect M k).positive.re_dotProduct_nonneg ψ
@@ -133,7 +133,7 @@ theorem finiteGeneralPOVMReadout_nonneg
 /-- Every finite POVM outcome readout is bounded by the input
 squared norm. -/
 theorem finiteGeneralPOVMReadout_le_normSq
-    {κ : Type*} [Fintype κ]
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
     (M : FiniteGeneralPOVM ι κ) (k : κ) (ψ : ι → ℂ) :
     finiteGeneralPOVMReadout M k ψ ≤
       Complex.re (dotProduct (star ψ) ψ) :=
@@ -142,14 +142,14 @@ theorem finiteGeneralPOVMReadout_le_normSq
 
 /-- A POVM outcome probability for a finite pure input vector. -/
 def finiteGeneralPOVMReadout
-    {κ : Type*} [Fintype κ]
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
     (M : FiniteGeneralPOVM ι κ) (k : κ) (ψ : ι → ℂ) : ℝ :=
   Complex.re (dotProduct (star ψ) (M.effects k *ᵥ ψ))
 
 /-- The finite POVM readouts sum to the squared norm of the input.
 For a normalized pure state this is probability normalization. -/
 theorem finiteGeneralPOVMReadout_sum
-    {κ : Type*} [Fintype κ]
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
     (M : FiniteGeneralPOVM ι κ) (ψ : ι → ℂ) :
     ∑ k, finiteGeneralPOVMReadout M k ψ =
       Complex.re (dotProduct (star ψ) ψ) := by
@@ -179,7 +179,7 @@ theorem finiteGeneralKraus_square
 
 /-- The square-root Kraus family of a finite POVM. -/
 def finiteGeneralPOVMKraus
-    {κ : Type*} [Fintype κ]
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
     (M : FiniteGeneralPOVM ι κ) (k : κ) :
     Matrix ι ι ℂ :=
   (M.effects_positive k).sqrt
@@ -189,7 +189,7 @@ def finiteGeneralPOVMKraus
 /-- Completeness relation for the square-root Kraus operators:
 the sum of K_k† K_k is the identity. -/
 theorem finiteGeneralPOVMKraus_completeness
-    {κ : Type*} [Fintype κ]
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
     (M : FiniteGeneralPOVM ι κ) :
     ∑ k, (finiteGeneralPOVMKraus M k)ᴴ *
       finiteGeneralPOVMKraus M k = 1 := by
@@ -206,13 +206,13 @@ theorem finiteGeneralPOVMKraus_completeness
 /-- The pointer projection onto outcome sector k in the
 outcome-labelled finite direct sum. -/
 def finiteGeneralPointerProjection
-    {κ : Type*} [Fintype κ]
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
     (k : κ) (Φ : κ → (ι → ℂ)) : κ → (ι → ℂ) :=
   fun j => if j = k then Φ j else 0
 
 /-- Each outcome pointer projection is idempotent. -/
 theorem finiteGeneralPointerProjection_idempotent
-    {κ : Type*} [Fintype κ]
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
     (k : κ) (Φ : κ → (ι → ℂ)) :
     finiteGeneralPointerProjection k
       (finiteGeneralPointerProjection k Φ) =
@@ -223,14 +223,14 @@ theorem finiteGeneralPointerProjection_idempotent
 /-- The finite Naimark lift into the outcome-labelled direct sum.
 The components are the Kraus amplitudes K_k ψ. -/
 def finiteGeneralNaimarkLift
-    {κ : Type*} [Fintype κ]
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
     (M : FiniteGeneralPOVM ι κ) (ψ : ι → ℂ) :
     κ → (ι → ℂ) :=
   fun k => finiteGeneralPOVMKraus M k *ᵥ ψ
 
 /-- The norm-square in one pointer sector is its POVM probability. -/
 theorem finiteGeneralNaimark_sector_normSq
-    {κ : Type*} [Fintype κ]
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
     (M : FiniteGeneralPOVM ι κ) (ψ : ι → ℂ) (k : κ) :
     Complex.re (dotProduct
       (star (finiteGeneralNaimarkLift M ψ k))
@@ -246,7 +246,7 @@ theorem finiteGeneralNaimark_sector_normSq
 /-- The Naimark lift preserves total squared norm, and hence is an
 isometry on the finite direct sum of outcome sectors. -/
 theorem finiteGeneralNaimarkLift_normSq
-    {κ : Type*} [Fintype κ]
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
     (M : FiniteGeneralPOVM ι κ) (ψ : ι → ℂ) :
     ∑ k, Complex.re (dotProduct
       (star (finiteGeneralNaimarkLift M ψ k))
@@ -268,7 +268,7 @@ strictly positive outcome probability. The probability remains a
 separate scalar readout; the state update is the normalized Kraus
 amplitude. -/
 def finiteGeneralConditionalState
-    {κ : Type*} [Fintype κ]
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
     (M : FiniteGeneralPOVM ι κ) (k : κ) (ψ : ι → ℂ)
     (hp : 0 < finiteGeneralPOVMReadout M k ψ) : ι → ℂ :=
   (1 / Real.sqrt (finiteGeneralPOVMReadout M k ψ) : ℂ) •
@@ -277,7 +277,7 @@ def finiteGeneralConditionalState
 /-- The conditional state has unit squared norm whenever its outcome
 probability is positive. -/
 theorem finiteGeneralConditionalState_normSq
-    {κ : Type*} [Fintype κ]
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
     (M : FiniteGeneralPOVM ι κ) (k : κ) (ψ : ι → ℂ)
     (hp : 0 < finiteGeneralPOVMReadout M k ψ) :
     Complex.re (dotProduct
