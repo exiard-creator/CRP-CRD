@@ -41,13 +41,11 @@ def finiteGeneralNaimarkLinearMap
   map_add' ψ φ := by
     apply (WithLp.equiv 2 (fun _ : κ × ι => ℂ)).injective
     funext ki
-    simp [Matrix.mul_apply, Matrix.mulVec, dotProduct,
-      Finset.sum_add_distrib]
+    simp [Matrix.mulVec_add]
   map_smul' c ψ := by
     apply (WithLp.equiv 2 (fun _ : κ × ι => ℂ)).injective
     funext ki
-    simp [Matrix.mul_apply, Matrix.mulVec, dotProduct,
-      Finset.mul_sum, mul_assoc]
+    simp [Matrix.mulVec_smul]
 
 /-- The finite general Naimark lift is a complex-linear isometry
 into the outcome-labelled direct-sum Hilbert space. -/
