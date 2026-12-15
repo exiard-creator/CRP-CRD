@@ -284,7 +284,7 @@ theorem squaredRadiusBranchProfile_eq_at_limit_of_rational_sequence
     (x : ℝ) (q : ℕ → ℝ)
     (hq_rational : ∀ n, ∃ m k : ℕ, 0 < k ∧
       q n = (m : ℝ) / (k : ℝ))
-    (hq_limit : Filter.Tendsto q atTop (nhds x))
+    (hq_limit : Filter.Tendsto q (Filter.atTop : Filter ℕ) (nhds x))
     (hcontinuous :
       ContinuousAt (squaredRadiusBranchProfile f) x) :
     squaredRadiusBranchProfile f x = x := by
