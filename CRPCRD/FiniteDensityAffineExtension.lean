@@ -1,0 +1,220 @@
+import Mathlib
+import CRPCRD.FiniteAffineQuantumReadout
+
+/-!
+# Density-domain affine readouts and finite convex mixtures
+
+This module is deliberately separate from FiniteAffineQuantumReadout.
+Its primitive data are a real-valued function defined only on finite
+density matrices, the binary affine law (53), and probability bounds.
+
+It proves closure of arbitrary finite weighted convex mixtures of
+density matrices. It also proves preservation of recursively formed
+finite binary convex combinations by structural induction. The latter
+does not yet identify every indexed weighted sum with a binary tree;
+the requested induction for an arbitrary weight family, split at its
+last coefficient, remains a separate proof obligation.
+
+The corrected shift expression
+  (1 + n*s) * p(rho_s) - n*s * p(tau)
+is formalized, together with its independence under the exact binary
+mixture relation between two admissible shifted states. The remaining
+operator-level obligations are to construct an admissible shift for
+every Hermitian trace-one matrix and derive that binary mixture
+relation from the shift equations. No such existence theorem is
+claimed here.
+
+Finite-dimensional only. No existing declarations are modified.
+This module is unverified pending a local Lean 4.19.0 / Mathlib 4.19.0
+build. The user-managed error/ directory is not part of this change.
+-/
+
+namespace CRPCRD
+
+open scoped Matrix ComplexOrder
+
+noncomputable section
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- Multiplication of a positive semidefinite complex matrix by a
+nonnegative real scalar preserves positive semidefiniteness. -/
+theorem finiteDensityAffine_posSemidef_real_smul
+    (A : Matrix ι ι ℂ) (hA : Matrix.PosSemidef A)
+    (r : ℝ) (hr : 0 ≤ r) :
+    Matrix.PosSemidef ((r : ℂ) • A) := by
+  refine ⟨?_, ?_⟩
+  · apply Matrix.IsHermitian.ext
+    intro i j
+    simp [Matrix.smul_apply, Complex.conj_ofReal, hA.isHermitian.apply]
+  · intro ψ
+    simp only [Matrix.smul_mulVec_assoc, dotProduct_smul]
+    exact mul_nonneg (Complex.ofReal_nonneg.mpr hr) (hA.2 ψ)
+
+/-- The binary convex mixture of two finite density matrices. -/
+def finiteDensityConvexMix
+    (ρ σ : FiniteGeneralDensityState ι) (t : ℝ)
+    (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    FiniteGeneralDensityState ι where
+  matrix := (t : ℂ) • ρ.matrix + ((1 - t : ℝ) : ℂ) • σ.matrix
+  positive :=
+    (finiteDensityAffine_posSemidef_real_smul ρ.matrix ρ.positive t ht0).add
+      (finiteDensityAffine_posSemidef_real_smul σ.matrix σ.positive
+        (1 - t) (by linarith))
+  trace_one := by
+    simp [Matrix.trace_add, Matrix.trace_smul, ρ.trace_one, σ.trace_one]
+    ring
+
+/-- A scalar readout whose domain is exactly the finite density-state
+space. Unlike FiniteAffineQuantumReadout, no linear extension to
+all matrices is included in this structure. -/
+structure FiniteDensityDomainAffineReadout (ι : Type*)
+    [Fintype ι] [DecidableEq ι] where
+  value : FiniteGeneralDensityState ι → ℝ
+  binary_affine : ∀ (ρ σ : FiniteGeneralDensityState ι) (t : ℝ)
+    (ht0 : 0 ≤ t) (ht1 : t ≤ 1),
+    value (finiteDensityConvexMix ρ σ t ht0 ht1) =
+      t * value ρ + (1 - t) * value σ
+  probability_nonneg : ∀ ρ, 0 ≤ value ρ
+  probability_le_one : ∀ ρ, value ρ ≤ 1
+
+/-- The readout of a binary density mixture obeys equation (53). -/
+theorem finiteDensityDomainAffineReadout_binary
+    (R : FiniteDensityDomainAffineReadout ι)
+    (ρ σ : FiniteGeneralDensityState ι) (t : ℝ)
+    (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    R.value (finiteDensityConvexMix ρ σ t ht0 ht1) =
+      t * R.value ρ + (1 - t) * R.value σ :=
+  R.binary_affine ρ σ t ht0 ht1
+
+/-- A finite weighted sum of density matrices, with nonnegative
+weights summing to one, is positive semidefinite and trace one. -/
+def finiteDensityWeightedMixture
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (w : κ → ℝ) (ρ : κ → FiniteGeneralDensityState ι)
+    (hw : ∀ k, 0 ≤ w k) (hsum : ∑ k, w k = 1) :
+    FiniteGeneralDensityState ι where
+  matrix := ∑ k, (w k : ℂ) • (ρ k).matrix
+  positive := by
+    have hpos : ∀ s : Finset κ,
+        Matrix.PosSemidef (∑ k in s, (w k : ℂ) • (ρ k).matrix) := by
+      intro s
+      induction s using Finset.induction_on with
+      | empty =>
+          simp
+          exact Matrix.PosSemidef.zero
+      | @insert a s ha ih =>
+          rw [Finset.sum_insert ha]
+          exact
+            (finiteDensityAffine_posSemidef_real_smul
+              (ρ a).matrix (ρ a).positive (w a) (hw a)).add ih
+    simpa using hpos Finset.univ
+  trace_one := by
+    calc
+      Matrix.trace (∑ k, (w k : ℂ) • (ρ k).matrix) =
+          ∑ k, (w k : ℂ) * Matrix.trace (ρ k).matrix := by
+            simp [Matrix.trace_sum, Matrix.trace_smul]
+      _ = (∑ k, w k : ℝ) := by
+            simp [FiniteGeneralDensityState.trace_one]
+      _ = 1 := hsum
+
+/-- The finite convex-combination closure theorem, stated for an
+arbitrary finite index type and an arbitrary normalized
+nonnegative weight family. -/
+theorem finiteDensityWeightedMixture_isDensity
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (w : κ → ℝ) (ρ : κ → FiniteGeneralDensityState ι)
+    (hw : ∀ k, 0 ≤ w k) (hsum : ∑ k, w k = 1) :
+    Matrix.PosSemidef (finiteDensityWeightedMixture w ρ hw hsum).matrix ∧
+      Matrix.trace (finiteDensityWeightedMixture w ρ hw hsum).matrix = 1 :=
+  ⟨(finiteDensityWeightedMixture w ρ hw hsum).positive,
+    (finiteDensityWeightedMixture w ρ hw hsum).trace_one⟩
+
+/-- A finite binary convex-combination tree. The constructors are
+atoms (density matrices) and binary mixtures with coefficients in
+[0,1]. This gives a structural induction principle for arbitrary
+finite iterated binary mixtures. -/
+inductive FiniteDensityConvexTree (ι : Type*)
+    [Fintype ι] [DecidableEq ι] where
+  | atom (ρ : FiniteGeneralDensityState ι) :
+      FiniteDensityConvexTree ι
+  | mix (t : ℝ) (left right : FiniteDensityConvexTree ι)
+      (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+      FiniteDensityConvexTree ι
+
+/-- Evaluate a finite binary convex-combination tree as a density
+matrix. -/
+def finiteDensityConvexTreeState :
+    FiniteDensityConvexTree ι → FiniteGeneralDensityState ι
+  | .atom ρ => ρ
+  | .mix t left right ht0 ht1 =>
+      finiteDensityConvexMix
+        (finiteDensityConvexTreeState left)
+        (finiteDensityConvexTreeState right) t ht0 ht1
+
+/-- The recursively defined scalar evaluation of a finite binary
+convex-combination tree. -/
+def finiteDensityConvexTreeReadout
+    (R : FiniteDensityDomainAffineReadout ι) :
+    FiniteDensityConvexTree ι → ℝ
+  | .atom ρ => R.value ρ
+  | .mix t left right _ _ =>
+      t * finiteDensityConvexTreeReadout R left +
+        (1 - t) * finiteDensityConvexTreeReadout R right
+
+/-- Equation (53) preserves every recursively constructed finite
+binary convex combination. The proof is structural induction on the
+finite combination tree. -/
+theorem finiteDensityDomainAffineReadout_finiteConvexTree
+    (R : FiniteDensityDomainAffineReadout ι)
+    (T : FiniteDensityConvexTree ι) :
+    R.value (finiteDensityConvexTreeState T) =
+      finiteDensityConvexTreeReadout R T := by
+  induction T with
+  | atom ρ =>
+      rfl
+  | @mix t left right ht0 ht1 ihLeft ihRight =>
+      change R.value
+        (finiteDensityConvexMix
+          (finiteDensityConvexTreeState left)
+          (finiteDensityConvexTreeState right) t ht0 ht1) = _
+      rw [R.binary_affine]
+      rw [ihLeft, ihRight]
+
+/-- The corrected affine extension value at a nonnegative shift.
+n is the matrix dimension and tau is the maximally mixed state. -/
+def finiteDensityAffineShiftValue
+    (R : FiniteDensityDomainAffineReadout ι)
+    (τ ρs : FiniteGeneralDensityState ι) (n s : ℝ) : ℝ :=
+  (1 + n * s) * R.value ρs - n * s * R.value τ
+
+/-- Independence of the corrected shift formula, assuming the two
+shifted density states satisfy the exact binary-mixture relation.
+For s ≥ t ≥ 0, the coefficient of rho_t is (1+n*t)/(1+n*s). -/
+theorem finiteDensityAffineShiftValue_independent
+    (R : FiniteDensityDomainAffineReadout ι)
+    (τ ρs ρt : FiniteGeneralDensityState ι)
+    (n s t : ℝ) (hn : 0 < n) (ht : 0 ≤ t) (hst : t ≤ s)
+    (hrel :
+      ρs = finiteDensityConvexMix ρt τ
+        ((1 + n * t) / (1 + n * s))
+        (by positivity)
+        (by
+          have hd : 0 < 1 + n * s := by positivity
+          apply (div_le_one hd).2
+          nlinarith)) :
+    finiteDensityAffineShiftValue R τ ρs n s =
+      finiteDensityAffineShiftValue R τ ρt n t := by
+  have hα0 : 0 ≤ (1 + n * t) / (1 + n * s) := by positivity
+  have hα1 : (1 + n * t) / (1 + n * s) ≤ 1 := by
+    apply (div_le_one (by positivity)).2
+    nlinarith
+  rw [finiteDensityAffineShiftValue, finiteDensityAffineShiftValue, hrel]
+  rw [R.binary_affine ρt τ ((1 + n * t) / (1 + n * s)) hα0 hα1]
+  dsimp
+  field_simp
+  <;> ring
+
+end
+
+end CRPCRD
