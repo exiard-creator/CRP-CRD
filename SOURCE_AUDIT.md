@@ -1,3 +1,14 @@
+## Build verification baseline
+
+The repository-wide build was reported successful at commit
+`ed97643` with Lean 4.19.0 and Mathlib 4.19.0:
+`lake build` completed successfully, all 113 modules and the root
+`CRPCRD.lean` import passed, and the reported error count was zero.
+This is a historical verification baseline, not a claim about later
+changes. Any code changes made after `ed97643` remain unverified
+until the next full build. The current finite-graph Proposition 12.2–12.4
+batch is explicitly marked unverified pending that build.
+
 # Source-to-formalization audit
 
 ## Source paper identifiers
@@ -1326,7 +1337,7 @@ Verification status: these recent coordinate-rotation and bivector-classificatio
 
 ### Finite-dimensional unitary transitivity and radiality
 
-`FiniteDimensionalIsometryExtension.lean` now constructs the local complex-linear isometry between the one-dimensional spans of any two nonzero equal-norm vectors: c·x is sent to c·y. The coefficient is extracted uniquely from membership in the singleton span, and equal norms give norm preservation. The existing finite-dimensional extension theorem then produces a global linear isometric equivalence. The zero vector is handled separately. `AbstractRadialBranchWeight.lean` uses this construction to remove the previously explicit transitivity hypothesis and prove that every unitary-invariant weight on a finite-dimensional complex inner-product space depends only on the norm, then factors through a radial profile. This closes the finite-dimensional radiality bridge for Theorem 8.14; the infinite-dimensional case remains open in this formalization. Lean build verification is pending.
+`FiniteDimensionalIsometryExtension.lean` now constructs the local complex-linear isometry between the one-dimensional spans of any two nonzero equal-norm vectors: c·x is sent to c·y. The coefficient is extracted uniquely from membership in the singleton span, and equal norms give norm preservation. The existing finite-dimensional extension theorem then produces a global linear isometric equivalence. The zero vector is handled separately. `AbstractRadialBranchWeight.lean` uses this construction to remove the previously explicit transitivity hypothesis and prove that every unitary-invariant weight on a finite-dimensional complex inner-product space depends only on the norm, then factors through a radial profile. This closes the finite-dimensional radiality bridge for Theorem 8.14; the infinite-dimensional case remains open in this formalization. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 ### Finite-dimensional quadratic branch-weight result
 
@@ -1338,7 +1349,7 @@ The three-dimensional intertwiner result has been strengthened from four explici
 
 ### Finite complex Gram-kernel positivity
 
-`CRPCRD/FiniteComplexGramKernel.lean` adds a complex-valued finite feature-map construction. For feature vectors φ(i,·), the kernel is `K(i,j)=Σₖ conj(φ(i,k)) φ(j,k)`. Its Hermitian property is proved directly, and the sesquilinear quadratic form factors exactly as `Σₖ normSq(Σᵢ c(i)φ(i,k))`, giving nonnegativity and reality. The construction is packaged as `FiniteComplexPositiveKernel`. Every finite positive kernel is also proved to have real nonnegative diagonal entries by testing its quadratic form on coordinate vectors; finite and weighted traces are nonnegative, and a uniform sampling-weight bound yields a multiplicative weighted-trace bound. The trace of the actual square-root-weighted sampled matrix is identified with this weighted diagonal trace. Common and coordinatewise unit-modulus phases preserve the Gram kernel;The construction is packaged as `FiniteComplexPositiveKernel`. Common and coordinatewise unit-modulus phases preserve the Gram kernel; more generally, every finite unitary feature-basis change satisfying the row-orthonormality identity preserves it. The same invariance is proved after nonnegative weighted sampling. The result is extended beyond square unitary matrices to rectangular isometric embeddings into a larger finite feature space; both the unweighted and weighted Gram kernels retain positive semidefiniteness under these embeddings. This is a finite algebraic Gram-kernel result supporting the reference-fiber positivity mechanism; it does not establish the continuous line-bundle or path-transport theorem. Lean build verification is pending.
+`CRPCRD/FiniteComplexGramKernel.lean` adds a complex-valued finite feature-map construction. For feature vectors φ(i,·), the kernel is `K(i,j)=Σₖ conj(φ(i,k)) φ(j,k)`. Its Hermitian property is proved directly, and the sesquilinear quadratic form factors exactly as `Σₖ normSq(Σᵢ c(i)φ(i,k))`, giving nonnegativity and reality. The construction is packaged as `FiniteComplexPositiveKernel`. Every finite positive kernel is also proved to have real nonnegative diagonal entries by testing its quadratic form on coordinate vectors; finite and weighted traces are nonnegative, and a uniform sampling-weight bound yields a multiplicative weighted-trace bound. The trace of the actual square-root-weighted sampled matrix is identified with this weighted diagonal trace. Common and coordinatewise unit-modulus phases preserve the Gram kernel;The construction is packaged as `FiniteComplexPositiveKernel`. Common and coordinatewise unit-modulus phases preserve the Gram kernel; more generally, every finite unitary feature-basis change satisfying the row-orthonormality identity preserves it. The same invariance is proved after nonnegative weighted sampling. The result is extended beyond square unitary matrices to rectangular isometric embeddings into a larger finite feature space; both the unweighted and weighted Gram kernels retain positive semidefiniteness under these embeddings. This is a finite algebraic Gram-kernel result supporting the reference-fiber positivity mechanism; it does not establish the continuous line-bundle or path-transport theorem. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 ### Finite complex pure-kernel rank-one structure
@@ -1347,7 +1358,7 @@ The three-dimensional intertwiner result has been strengthened from four explici
 
 ### Finite reference-routed transport and path changes
 
-`CRPCRD/FiniteReferenceRoutedKernel.lean` specializes Theorem 8.5 to a finite family of complex feature vectors. Each endpoint is multiplied by its own selected transport phase into a common reference fiber; the resulting relation kernel is exactly a complex Gram kernel and is therefore Hermitian and positive semidefinite even when the phases vary with direction. A change of path at endpoint i by a unit phase ρᵢ changes the kernel by `conj(ρᵢ) K(i,j) ρⱼ`; diagonal populations remain invariant. This formalizes the finite algebraic content of coherent reference routing and its endpoint-holonomy covariance, not continuous path integrals or bundle topology. A further edge-level theorem formalizes Proposition 8.3 algebraically: simultaneous unitary transformation of endpoint fields and edge transport leaves the transported two-point relational amplitude unchanged. Lean build verification is pending.
+`CRPCRD/FiniteReferenceRoutedKernel.lean` specializes Theorem 8.5 to a finite family of complex feature vectors. Each endpoint is multiplied by its own selected transport phase into a common reference fiber; the resulting relation kernel is exactly a complex Gram kernel and is therefore Hermitian and positive semidefinite even when the phases vary with direction. A change of path at endpoint i by a unit phase ρᵢ changes the kernel by `conj(ρᵢ) K(i,j) ρⱼ`; diagonal populations remain invariant. This formalizes the finite algebraic content of coherent reference routing and its endpoint-holonomy covariance, not continuous path integrals or bundle topology. A further edge-level theorem formalizes Proposition 8.3 algebraically: simultaneous unitary transformation of endpoint fields and edge transport leaves the transported two-point relational amplitude unchanged. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 The reference-routed finite kernel is now also packaged as a `FiniteComplexPositiveKernel`, and `finiteWeightedReferenceRoutedKernel_positive` combines it with the nonnegative finite quadrature-weight theorem. Thus both coherent endpoint transport and nonnegative finite sampling preserve the sesquilinear positive-kernel condition in the finite model. Continuous-measure limits remain outside the current formalization.
@@ -1360,27 +1371,27 @@ The finite reference-routed kernel now also includes a gauge-invariance theorem 
 
 ### General-dimensional stabilizer: alternating bilinear return maps
 
-`FiniteGeneralDimensionalStabilizer.lean` has been extended beyond the fixed-vector lemma. It now defines the standard coordinate basis and proves that the 01-plane quarter-turn and all complementary 2k-plane quarter-turns preserve the canonical oriented-area coordinate. It then shows that any alternating bilinear map `T : ℝⁿ × ℝⁿ → ℝⁿ` equivariant under this stabilizer family must satisfy `T(e₀,e₁)=0` for every n≥4. This formalizes the stabilizer calculation at the canonical oriented coordinate pair. It does not yet prove transitivity on all oriented two-frames or the full exterior-power classification. Lean build verification is pending.
+`FiniteGeneralDimensionalStabilizer.lean` has been extended beyond the fixed-vector lemma. It now defines the standard coordinate basis and proves that the 01-plane quarter-turn and all complementary 2k-plane quarter-turns preserve the canonical oriented-area coordinate. It then shows that any alternating bilinear map `T : ℝⁿ × ℝⁿ → ℝⁿ` equivariant under this stabilizer family must satisfy `T(e₀,e₁)=0` for every n≥4. This formalizes the stabilizer calculation at the canonical oriented coordinate pair. It does not yet prove transitivity on all oriented two-frames or the full exterior-power classification. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 ### Nonnegative phase variance and Fisher lower bound
 
-`FiniteFisherInformation.lean` now proves that for normalized nonnegative finite density weights, the weighted phase-gradient variance is a sum of weighted squares and hence nonnegative. Combining this with the finite amplitude–phase decomposition yields `finiteMomentumVariance_ge_amplitudeFisher`: the momentum variance is bounded below by the amplitude Fisher-information contribution `(ℏ²/4) Σᵢ (ρᵢ')²/ρᵢ`. This is a finite weighted-sum result; the continuum operator-domain and integration-by-parts assumptions remain unformalized. Lean build verification is pending.
+`FiniteFisherInformation.lean` now proves that for normalized nonnegative finite density weights, the weighted phase-gradient variance is a sum of weighted squares and hence nonnegative. Combining this with the finite amplitude–phase decomposition yields `finiteMomentumVariance_ge_amplitudeFisher`: the momentum variance is bounded below by the amplitude Fisher-information contribution `(ℏ²/4) Σᵢ (ρᵢ')²/ρᵢ`. This is a finite weighted-sum result; the continuum operator-domain and integration-by-parts assumptions remain unformalized. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 ### Finite complex relational Dirichlet identity
 
-`CRPCRD/FiniteComplexDirichlet.lean` extends the finite graph energy model to complex amplitudes and their rank-one relational kernel. It proves the exact identity `|ψᵢ−ψⱼ|² = |ψᵢ|²+|ψⱼ|²−2 Re Γᵢⱼ`, summed with arbitrary finite weights, and proves nonnegative energy for nonnegative coupling and edge weights. With strictly positive pair weights and positive coupling, zero energy is equivalent to a constant complex amplitude field. This is the finite algebraic specialization of Proposition 9.3; it does not establish the continuous S² integral or L² operator theory. The module additionally proves a concrete two-point example in which equal pointwise intensities coexist with different relational dissipation, as well as invariance under a common unit-modulus phase. Lean build verification is pending.
+`CRPCRD/FiniteComplexDirichlet.lean` extends the finite graph energy model to complex amplitudes and their rank-one relational kernel. It proves the exact identity `|ψᵢ−ψⱼ|² = |ψᵢ|²+|ψⱼ|²−2 Re Γᵢⱼ`, summed with arbitrary finite weights, and proves nonnegative energy for nonnegative coupling and edge weights. With strictly positive pair weights and positive coupling, zero energy is equivalent to a constant complex amplitude field. This is the finite algebraic specialization of Proposition 9.3; it does not establish the continuous S² integral or L² operator theory. The module additionally proves a concrete two-point example in which equal pointwise intensities coexist with different relational dissipation, as well as invariance under a common unit-modulus phase. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 ### Exact finite spectral-tail energy identity
 
-`FiniteSpectralSectors.lean` now defines a finite diagonal mode energy, the energy retained by an arbitrary decidable mode selection, and its discarded tail. It proves that total energy splits exactly into retained plus discarded contributions, that the truncation error equals the discarded tail, and that the tail is nonnegative whenever all mode eigenvalues are nonnegative. This is the finite algebraic analogue of the exact omitted-tail identity in Theorem 9.4; it does not construct spherical harmonics or the continuum Funk–Hecke operator. It also proves that retained energy, discarded-tail energy, and total spectral energy are nonincreasing under diagonal heat evolution for nonnegative damping and nonnegative mode eigenvalues. Lean build verification is pending. The module additionally proves an explicit spectral-gap estimate: if every discarded mode has eigenvalue at least μ, then for nonnegative κ and t the discarded tail at time t is at most exp(−2κtμ) times its initial value. The estimate is conditional on the uniform lower bound over the discarded sector and is finite-dimensional/diagonal; it is not a continuum spectral theorem.
+`FiniteSpectralSectors.lean` now defines a finite diagonal mode energy, the energy retained by an arbitrary decidable mode selection, and its discarded tail. It proves that total energy splits exactly into retained plus discarded contributions, that the truncation error equals the discarded tail, and that the tail is nonnegative whenever all mode eigenvalues are nonnegative. This is the finite algebraic analogue of the exact omitted-tail identity in Theorem 9.4; it does not construct spherical harmonics or the continuum Funk–Hecke operator. It also proves that retained energy, discarded-tail energy, and total spectral energy are nonincreasing under diagonal heat evolution for nonnegative damping and nonnegative mode eigenvalues. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build. The module additionally proves an explicit spectral-gap estimate: if every discarded mode has eigenvalue at least μ, then for nonnegative κ and t the discarded tail at time t is at most exp(−2κtμ) times its initial value. The estimate is conditional on the uniform lower bound over the discarded sector and is finite-dimensional/diagonal; it is not a continuum spectral theorem.
 
 
 ### Abstract (dimension-independent) quadratic branch-weight theorem
 
-`CRPCRD/AbstractBranchWeightQuadratic.lean` now formalizes the full functional-analytic conclusion of Theorem 8.14 without a finite-dimensional assumption. Its explicit geometric inputs are (i) transitivity of the complex-linear isometry group on equal-norm spheres and (ii) a unit vector orthogonal to the chosen unit reference vector. From these, unitary invariance, orthogonal additivity, normalization, and nonnegativity imply `w(x)=‖x‖²` for every state. The finite-dimensional modules construct both geometric inputs when the complex dimension is at least two. The abstract theorem itself is conditional on those inputs and does not claim a general infinite-dimensional extension construction. Lean build verification is pending.
+`CRPCRD/AbstractBranchWeightQuadratic.lean` now formalizes the full functional-analytic conclusion of Theorem 8.14 without a finite-dimensional assumption. Its explicit geometric inputs are (i) transitivity of the complex-linear isometry group on equal-norm spheres and (ii) a unit vector orthogonal to the chosen unit reference vector. From these, unitary invariance, orthogonal additivity, normalization, and nonnegativity imply `w(x)=‖x‖²` for every state. The finite-dimensional modules construct both geometric inputs when the complex dimension is at least two. The abstract theorem itself is conditional on those inputs and does not claim a general infinite-dimensional extension construction. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 The finite complex Dirichlet module now also proves that its rank-one relational kernel is itself a positive semidefinite Gram kernel, by representing each amplitude as a single complex feature coordinate. It is packaged directly as `FiniteComplexPositiveKernel`; this links the coherence kernel in Proposition 9.3 to the already formalized finite Gram-positivity machinery.
@@ -1394,45 +1405,45 @@ The finite complex relational Dirichlet energy is also now proved invariant unde
 
 ### General finite-dimensional n ≥ 4 same-type return obstruction
 
-`CRPCRD/FiniteGeneralDimensionalBivectorNoReturn.lean` extends the fixed-stabilizer argument from the four-dimensional coordinate example to every finite coordinate dimension `n ≥ 4`. For each pair of distinct coordinate axes, two further axes exist; quarter-turns in the input plane and in the complementary stabilizer family force the output vector to vanish. Alternation and bilinearity then force the entire pair-to-vector map to be zero. The theorem is stated for an explicit coordinate representation and equivariance under all coordinate-plane quarter-turns; identifying this with the full abstract `SO(V)` exterior-power representation remains a separate step. Lean build verification is pending.
+`CRPCRD/FiniteGeneralDimensionalBivectorNoReturn.lean` extends the fixed-stabilizer argument from the four-dimensional coordinate example to every finite coordinate dimension `n ≥ 4`. For each pair of distinct coordinate axes, two further axes exist; quarter-turns in the input plane and in the complementary stabilizer family force the output vector to vanish. Alternation and bilinearity then force the entire pair-to-vector map to be zero. The theorem is stated for an explicit coordinate representation and equivariance under all coordinate-plane quarter-turns; identifying this with the full abstract `SO(V)` exterior-power representation remains a separate step. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 ### Coordinate universal property of the alternating pair carrier
 
-`CRPCRD/FiniteAlternatingPairFactorization4.lean` formalizes the four-dimensional coordinate form of Theorem 13.1. It defines the unique linear factor map from the six bivector coordinates to any real module-valued readout and proves that its composition with the coordinate wedge reproduces the original bilinear alternating pair relation. A separate uniqueness theorem uses the six coordinate bivectors as a basis. The algebraic hypotheses are stated explicitly as vanishing on equal inputs and skew-symmetry. General arbitrary-dimensional exterior-power packaging remains open. Lean build verification is pending.
+`CRPCRD/FiniteAlternatingPairFactorization4.lean` formalizes the four-dimensional coordinate form of Theorem 13.1. It defines the unique linear factor map from the six bivector coordinates to any real module-valued readout and proves that its composition with the coordinate wedge reproduces the original bilinear alternating pair relation. A separate uniqueness theorem uses the six coordinate bivectors as a basis. The algebraic hypotheses are stated explicitly as vanishing on equal inputs and skew-symmetry. General arbitrary-dimensional exterior-power packaging remains open. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 ### General finite-dimensional universal property of the exterior square
 
-`CRPCRD/FiniteAlternatingPairFactorizationGeneral.lean` extends the coordinate factorization beyond four dimensions. It models the finite exterior square as the submodule of skew-symmetric `n × n` real coordinate matrices. Every bilinear skew-symmetric pair readout into an arbitrary real module factors through this model, with an explicit factor map using the ordered-pair sum and the factor `1/2`; the skew-matrix basis expansion proves uniqueness. This is a finite-dimensional coordinate realization of Theorem 13.1 for every finite `n`. The abstract construction for arbitrary real vector spaces remains separate. Lean build verification is pending.
+`CRPCRD/FiniteAlternatingPairFactorizationGeneral.lean` extends the coordinate factorization beyond four dimensions. It models the finite exterior square as the submodule of skew-symmetric `n × n` real coordinate matrices. Every bilinear skew-symmetric pair readout into an arbitrary real module factors through this model, with an explicit factor map using the ordered-pair sum and the factor `1/2`; the skew-matrix basis expansion proves uniqueness. This is a finite-dimensional coordinate realization of Theorem 13.1 for every finite `n`. The abstract construction for arbitrary real vector spaces remains separate. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 ### Arbitrary finite dimension: skew-matrix model of the exterior square
 
-`CRPCRD/FiniteAlternatingPairFactorizationGeneral.lean` now gives a second, dimension-independent coordinate model of Theorem 13.1. The exterior-square carrier is represented by the submodule of skew-symmetric `n × n` real matrices. It proves a basis expansion with the ordered-pair factor `1/2`, constructs the canonical factor map for a bilinear skew readout into any real module, and proves existence and uniqueness of the factorization for every finite `n`. This complements the four-dimensional six-coordinate presentation. Lean build verification is pending.
+`CRPCRD/FiniteAlternatingPairFactorizationGeneral.lean` now gives a second, dimension-independent coordinate model of Theorem 13.1. The exterior-square carrier is represented by the submodule of skew-symmetric `n × n` real matrices. It proves a basis expansion with the ordered-pair factor `1/2`, constructs the canonical factor map for a bilinear skew readout into any real module, and proves existence and uniqueness of the factorization for every finite `n`. This complements the four-dimensional six-coordinate presentation. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
-The finite spectral module now also includes a diagonal heat evolution `finiteModeHeatEvolution`. It proves the semigroup law, exact commutation with every decidable coordinate cutoff, and an explicit formula for the discarded-tail energy at time `t`. This is the finite diagonal analogue of Corollary 9.5: a rotation-invariant diagonal generator does not transfer information between retained and discarded mode sectors. It further proves monotonicity in time of the retained, discarded-tail, and total spectral energies under nonnegative damping and nonnegative mode eigenvalues. It does not construct the continuum spherical-harmonic semigroup. Lean build verification is pending.
+The finite spectral module now also includes a diagonal heat evolution `finiteModeHeatEvolution`. It proves the semigroup law, exact commutation with every decidable coordinate cutoff, and an explicit formula for the discarded-tail energy at time `t`. This is the finite diagonal analogue of Corollary 9.5: a rotation-invariant diagonal generator does not transfer information between retained and discarded mode sectors. It further proves monotonicity in time of the retained, discarded-tail, and total spectral energies under nonnegative damping and nonnegative mode eigenvalues. It does not construct the continuum spherical-harmonic semigroup. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 ### Finite multiview normal-equation promotion and error bound
 
-`CRPCRD/FiniteMultiviewPromotion.lean` formalizes the finite-dimensional core of Propositions 6.2 and 6.4. For a self-adjoint information operator H and normal-equation solution `H x₀ = b`, positive definiteness makes x₀ the unique minimizer of the quadratic reconstruction objective. A coercivity lower bound `m‖e‖² ≤ ⟨He,e⟩` yields the squared error estimate `m²‖x̂−x*‖² ≤ ‖H x̂−b‖²`. This isolates the linear-algebraic promotion and stability argument; the calibrated-ray projector assembly, visibility likelihood, and Gaussian covariance interpretation are not yet formalized. Lean build verification is pending.
+`CRPCRD/FiniteMultiviewPromotion.lean` formalizes the finite-dimensional core of Propositions 6.2 and 6.4. For a self-adjoint information operator H and normal-equation solution `H x₀ = b`, positive definiteness makes x₀ the unique minimizer of the quadratic reconstruction objective. A coercivity lower bound `m‖e‖² ≤ ⟨He,e⟩` yields the squared error estimate `m²‖x̂−x*‖² ≤ ‖H x̂−b‖²`. This isolates the linear-algebraic promotion and stability argument; the calibrated-ray projector assembly, visibility likelihood, and Gaussian covariance interpretation are not yet formalized. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 ### Factorial phase contrast and nuisance cancellation
 
-`CRPCRD/FiniteFactorialPhaseContrast.lean` formalizes Proposition 14.1's four-cell double-odd contrast. It proves that the bilinear prepared-flow × loop-orientation term contributes exactly `k₀ A`, while loop-only and preparation-only terms cancel. The full contrast equals `k₀ A` plus the residual interaction contrast; residual terms even in either factor cancel as well. Flow reversal and loop reversal each reverse the ideal signal, and the aligned-gradient setting `A = 0` is an algebraic null. The module also treats arbitrary prepared-flow and loop amplitudes, proves additivity and real homogeneity of the double-odd projection, its sign laws under either or both reversals, and the complete four-sector parity reconstruction. A deterministic residual-error bound is obtained from the mean absolute residual at the four sampled corners, including a uniform cornerwise ε bound. These are finite algebraic identities only; the physical short-time radial profile, stochastic noise model, and experimental validation remain outside the proof. Lean build verification is pending.
+`CRPCRD/FiniteFactorialPhaseContrast.lean` formalizes Proposition 14.1's four-cell double-odd contrast. It proves that the bilinear prepared-flow × loop-orientation term contributes exactly `k₀ A`, while loop-only and preparation-only terms cancel. The full contrast equals `k₀ A` plus the residual interaction contrast; residual terms even in either factor cancel as well. Flow reversal and loop reversal each reverse the ideal signal, and the aligned-gradient setting `A = 0` is an algebraic null. The module also treats arbitrary prepared-flow and loop amplitudes, proves additivity and real homogeneity of the double-odd projection, its sign laws under either or both reversals, and the complete four-sector parity reconstruction. A deterministic residual-error bound is obtained from the mean absolute residual at the four sampled corners, including a uniform cornerwise ε bound. These are finite algebraic identities only; the physical short-time radial profile, stochastic noise model, and experimental validation remain outside the proof. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 ### Finite vector-valued connection feedback
 
-`CRPCRD/FiniteVectorConnectionFeedback.lean` extends the scalar discrete feedback estimate to any finite number of diagonal connection modes. Each coordinate has its own damping factor `rᵢ`; with `0 ≤ rᵢ < 1` and a bounded modewise readout, the module proves both a finite-time geometric estimate and a time-uniform coordinate bound `|aᵢ(n)| ≤ |aᵢ(0)| + |λ| Cᵢ/(1-rᵢ)`. A common readout bound can be shared across all modes. This is a finite diagonal-damping analogue of the connection estimate in Theorem 11.1; non-diagonal positive-definite coupling and the continuous trace-class ODE remain open. Lean build verification is pending.
+`CRPCRD/FiniteVectorConnectionFeedback.lean` extends the scalar discrete feedback estimate to any finite number of diagonal connection modes. Each coordinate has its own damping factor `rᵢ`; with `0 ≤ rᵢ < 1` and a bounded modewise readout, the module proves both a finite-time geometric estimate and a time-uniform coordinate bound `|aᵢ(n)| ≤ |aᵢ(0)| + |λ| Cᵢ/(1-rᵢ)`. A common readout bound can be shared across all modes. This is a finite diagonal-damping analogue of the connection estimate in Theorem 11.1; non-diagonal positive-definite coupling and the continuous trace-class ODE remain open. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 ### Coupled finite vector kernel–connection dynamics
 
-`CRPCRD/FiniteVectorKernelConnectionDynamics.lean` connects the finite vector feedback estimate to an evolving positive density state. The current connection vector determines the phase of a unitary density-state update; the updated connection modes receive damped readouts from the current density state. The module proves positive-semidefinite and unit-trace preservation at every step, and a coordinatewise time-uniform bound for each connection mode when its damping factor lies in `[0,1)` and its state readout is bounded. This is a closed finite discrete-time coupled model. It does not establish the continuous trace-class ODE or general non-diagonal coupling matrix in Theorem 11.1. Lean build verification is pending.
+`CRPCRD/FiniteVectorKernelConnectionDynamics.lean` connects the finite vector feedback estimate to an evolving positive density state. The current connection vector determines the phase of a unitary density-state update; the updated connection modes receive damped readouts from the current density state. The module proves positive-semidefinite and unit-trace preservation at every step, and a coordinatewise time-uniform bound for each connection mode when its damping factor lies in `[0,1)` and its state readout is bounded. This is a closed finite discrete-time coupled model. It does not establish the continuous trace-class ODE or general non-diagonal coupling matrix in Theorem 11.1. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 The vector feedback module now also gives an exact constant-readout solution. The accumulated memory factor is rewritten as `(1-rⁿ)/(1-r)` for `r ≠ 1`, and the deviation from the fixed point `λc/(1-r)` is exactly `rⁿ` times its initial deviation. The same formulas are lifted coordinatewise to every finite diagonal connection mode. This distinguishes boundedness from actual relaxation: convergence follows when the damping factor additionally satisfies `|r| < 1`; the present stability bounds assume `0 ≤ r < 1`.
@@ -1440,7 +1451,7 @@ The vector feedback module now also gives an exact constant-readout solution. Th
 
 ### Parity projections and vector relaxation energy
 
-The factorial-contrast module now defines the odd projections under prepared-flow reversal and loop reversal, proves that these projections commute and are idempotent, and identifies the four-cell contrast with the double-odd component. Linearity and invariance under adding terms even in either variable are explicit. The vector feedback module also gives an exact finite-sum identity for total squared deviation from the constant-readout equilibrium, mode by mode; under common damping this is expressed as the squared geometric factor times the initial squared deviation. These are algebraic finite-dimensional statements; they do not supply a physical noise model or a continuous-time limit. Lean build verification remains pending.
+The factorial-contrast module now defines the odd projections under prepared-flow reversal and loop reversal, proves that these projections commute and are idempotent, and identifies the four-cell contrast with the double-odd component. Linearity and invariance under adding terms even in either variable are explicit. The vector feedback module also gives an exact finite-sum identity for total squared deviation from the constant-readout equilibrium, mode by mode; under common damping this is expressed as the squared geometric factor times the initial squared deviation. These are algebraic finite-dimensional statements; they do not supply a physical noise model or a continuous-time limit. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 The factorial contrast is now placed within a full four-sector parity decomposition of an arbitrary two-sign phase table: even-even, even-odd, odd-even, and odd-odd. The four components reconstruct the original table exactly, and the double-odd sector is identified with the composition of the commuting flow-odd and loop-odd projections. This makes explicit which symmetry sector the four-cell experimental contrast selects; it does not by itself establish that a physical phase signal obeys the assumed parity structure.
@@ -1448,39 +1459,39 @@ The factorial contrast is now placed within a full four-sector parity decomposit
 
 ### Common-damping Lyapunov estimate for vector feedback
 
-The vector feedback module now also proves a discrete Lyapunov inequality: under a common damping factor `0 ≤ r ≤ 1` with `r ≠ 1` and constant readout, the total squared deviation from equilibrium cannot increase. Combined with the exact identity, the result is the explicit contraction factor `r^(2n)` multiplying the initial squared deviation. This is a finite-dimensional, constant-readout statement; it does not establish convergence for arbitrary state-dependent readouts. Lean build verification is pending.
+The vector feedback module now also proves a discrete Lyapunov inequality: under a common damping factor `0 ≤ r ≤ 1` with `r ≠ 1` and constant readout, the total squared deviation from equilibrium cannot increase. Combined with the exact identity, the result is the explicit contraction factor `r^(2n)` multiplying the initial squared deviation. This is a finite-dimensional, constant-readout statement; it does not establish convergence for arbitrary state-dependent readouts. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 ### Mode-dependent damping Lyapunov estimate
 
-The same discrete Lyapunov inequality is now proved for heterogeneous diagonal damping: each mode may use its own factor `rᵢ ∈ [0,1]`, provided `rᵢ ≠ 1`, while the readout is constant in time. The total squared deviation from the modewise equilibrium is nonincreasing without requiring a common damping rate. This remains a finite-dimensional diagonal result, not a theorem for coupled non-diagonal operators. Lean build verification is pending.
+The same discrete Lyapunov inequality is now proved for heterogeneous diagonal damping: each mode may use its own factor `rᵢ ∈ [0,1]`, provided `rᵢ ≠ 1`, while the readout is constant in time. The total squared deviation from the modewise equilibrium is nonincreasing without requiring a common damping rate. This remains a finite-dimensional diagonal result, not a theorem for coupled non-diagonal operators. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 ### Stepwise Lyapunov energy monotonicity
 
-The diagonal-mode feedback module now proves the one-step Lyapunov inequality as well: for constant readout and every mode factor `0 ≤ rᵢ ≤ 1` with `rᵢ ≠ 1`, the total squared deviation from the modewise equilibrium at step `n+1` is no greater than at step `n`. This is stronger in form than a bound only against the initial energy, while retaining the same finite-dimensional diagonal and constant-readout scope. Lean build verification is pending.
+The diagonal-mode feedback module now proves the one-step Lyapunov inequality as well: for constant readout and every mode factor `0 ≤ rᵢ ≤ 1` with `rᵢ ≠ 1`, the total squared deviation from the modewise equilibrium at step `n+1` is no greater than at step `n`. This is stronger in form than a bound only against the initial energy, while retaining the same finite-dimensional diagonal and constant-readout scope. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 ### Coupled finite-dimensional connection contraction
 
-CRPCRD/FiniteVectorConnectionFeedback.lean now includes a finite real matrix update with arbitrary off-diagonal coupling and a sum-of-squares energy. Assuming the one-step matrix update contracts that energy by q², it proves one-step energy monotonicity for q² ≤ 1 and the iterated geometric estimate Eₙ ≤ q^(2n) E₀. The contraction inequality is an explicit premise, not yet a consequence proved from symmetric positive-definite K. The continuous trace-class ODE, global existence, positivity preservation for the infinite-dimensional kernel, and finite-time Lipschitz dependence in Theorem 11.1 remain unformalized. Lean build verification is pending.
+CRPCRD/FiniteVectorConnectionFeedback.lean now includes a finite real matrix update with arbitrary off-diagonal coupling and a sum-of-squares energy. Assuming the one-step matrix update contracts that energy by q², it proves one-step energy monotonicity for q² ≤ 1 and the iterated geometric estimate Eₙ ≤ q^(2n) E₀. The contraction inequality is an explicit premise, not yet a consequence proved from symmetric positive-definite K. The continuous trace-class ODE, global existence, positivity preservation for the infinite-dimensional kernel, and finite-time Lipschitz dependence in Theorem 11.1 remain unformalized. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 ### Uniform stability with bounded forcing in a coupled connection system
 
-`CRPCRD/FiniteVectorConnectionFeedback.lean` now defines a finite coupled recurrence with time-dependent forcing. Under an absolute row-sum bound `Σⱼ |Aᵢⱼ| ≤ r < 1` and a uniform forcing bound `|fₙᵢ| ≤ C`, it proves `|aᵢ(n)| ≤ M + |λ|C/(1-r)` from `|aᵢ(0)| ≤ M`. This is a discrete sup-norm stability theorem for non-diagonal coupling and bounded time-dependent forcing. The row-sum condition is not derived from symmetric positive-definite `K`; the continuous semigroup estimate (114), trace-class unitary kernel evolution, global existence, and finite-time Lipschitz dependence in Theorem 11.1 remain unformalized. Lean build verification is pending.
+`CRPCRD/FiniteVectorConnectionFeedback.lean` now defines a finite coupled recurrence with time-dependent forcing. Under an absolute row-sum bound `Σⱼ |Aᵢⱼ| ≤ r < 1` and a uniform forcing bound `|fₙᵢ| ≤ C`, it proves `|aᵢ(n)| ≤ M + |λ|C/(1-r)` from `|aᵢ(0)| ≤ M`. This is a discrete sup-norm stability theorem for non-diagonal coupling and bounded time-dependent forcing. The row-sum condition is not derived from symmetric positive-definite `K`; the continuous semigroup estimate (114), trace-class unitary kernel evolution, global existence, and finite-time Lipschitz dependence in Theorem 11.1 remain unformalized. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
-The same coupled forced recurrence now also has a finite-time estimate `|aᵢ(n)| ≤ rⁿ M + |λ|C Sₙ(r)`, where `Sₙ` is the finite geometric-memory factor already defined for scalar feedback. This separates the damped initial contribution from accumulated forcing; the uniform estimate is the stable `r<1` consequence. Lean build verification is pending.
+The same coupled forced recurrence now also has a finite-time estimate `|aᵢ(n)| ≤ rⁿ M + |λ|C Sₙ(r)`, where `Sₙ` is the finite geometric-memory factor already defined for scalar feedback. This separates the damped initial contribution from accumulated forcing; the uniform estimate is the stable `r<1` consequence. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 ### Non-diagonal kernel–connection feedback with density invariants
 
-`CRPCRD/FiniteVectorKernelConnectionDynamics.lean` now contains a finite discrete coupled update with a general real connection matrix. The current connection determines the phase of the next two-level density-state unitary conjugation; the connection is updated by the matrix recurrence with the current density readout as forcing. The module proves positivity and unit-trace preservation at every step, gives an exact representation by the forced matrix recurrence, and proves a uniform connection bound under bounded readout and an absolute row-sum contraction. The state update is a commuting diagonal-Hamiltonian specialization rather than a general noncommuting H(a). This is not the continuous trace-class ODE of Theorem 11.1, and the row-sum condition is not derived from positive definiteness of K. Lean build verification is pending.
+`CRPCRD/FiniteVectorKernelConnectionDynamics.lean` now contains a finite discrete coupled update with a general real connection matrix. The current connection determines the phase of the next two-level density-state unitary conjugation; the connection is updated by the matrix recurrence with the current density readout as forcing. The module proves positivity and unit-trace preservation at every step, gives an exact representation by the forced matrix recurrence, and proves a uniform connection bound under bounded readout and an absolute row-sum contraction. The state update is a commuting diagonal-Hamiltonian specialization rather than a general noncommuting H(a). This is not the continuous trace-class ODE of Theorem 11.1, and the row-sum condition is not derived from positive definiteness of K. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
-The same non-diagonal coupled model now includes a diagonal-observable specialization. Each connection coordinate is driven by its own two-level diagonal expectation. The componentwise readout bound is derived from positivity and unit trace of the density state, together with a common coefficient envelope; no independent trajectory-wise readout-bound premise is needed in this specialization. The matrix absolute row-sum contraction remains an explicit stability hypothesis. Lean build verification is pending.
+The same non-diagonal coupled model now includes a diagonal-observable specialization. Each connection coordinate is driven by its own two-level diagonal expectation. The componentwise readout bound is derived from positivity and unit trace of the density state, together with a common coefficient envelope; no independent trajectory-wise readout-bound premise is needed in this specialization. The matrix absolute row-sum contraction remains an explicit stability hypothesis. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
-A finite-time initial-data sensitivity result is now included for the coupled forced recurrence. Two trajectories with the same forcing sequence and initial coordinatewise difference bounded by M satisfy a coordinatewise difference bound `rⁿ M`. This is a discrete Lipschitz estimate for initial connection data under the absolute row-sum contraction; perturbations of the density state or forcing law remain outside this result. Lean build verification is pending.
+A finite-time initial-data sensitivity result is now included for the coupled forced recurrence. Two trajectories with the same forcing sequence and initial coordinatewise difference bounded by M satisfy a coordinatewise difference bound `rⁿ M`. This is a discrete Lipschitz estimate for initial connection data under the absolute row-sum contraction; perturbations of the density state or forcing law remain outside this result. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 ### Positive diagonal stiffness and implicit Euler
 
-`CRPCRD/FiniteVectorConnectionFeedback.lean` derives `rᵢ = 1/(1+τκᵢ)` from positive diagonal stiffness coefficients and a positive time step. It proves strict mode damping, the exact `rᵢⁿ` solution, and coordinatewise nonincrease in absolute value. The diagonal stiffness case therefore no longer assumes an unrelated damping factor. A general non-diagonal positive-definite matrix K, its spectral/operator-norm estimate, and the continuous semigroup bound in Theorem 11.1 remain unformalized. Lean build verification is pending.
+`CRPCRD/FiniteVectorConnectionFeedback.lean` derives `rᵢ = 1/(1+τκᵢ)` from positive diagonal stiffness coefficients and a positive time step. It proves strict mode damping, the exact `rᵢⁿ` solution, and coordinatewise nonincrease in absolute value. The diagonal stiffness case therefore no longer assumes an unrelated damping factor. A general non-diagonal positive-definite matrix K, its spectral/operator-norm estimate, and the continuous semigroup bound in Theorem 11.1 remain unformalized. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 The positive diagonal stiffness specialization now includes the forced implicit-Euler discretization of `aᵢ' = -κᵢaᵢ + λjᵢ`, with previous-step readout. Exact recurrence, finite-time bounds, and uniform bounds for bounded readouts are included. This remains a diagonal finite-dimensional discretization; it is not the continuous non-diagonal theorem 11.1.
 
@@ -1509,7 +1520,7 @@ Theorem 11.1. The module does not construct a resolvent solution, derive
 the Euclidean estimate from the smallest eigenvalue (k_*), prove the
 trace-class commutator evolution, or establish local/global existence,
 uniqueness, positivity preservation for the full coupled flow, or
-finite-time Lipschitz dependence. Lean build verification is pending.
+finite-time Lipschitz dependence. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 The same module also proves an ambient inner-product norm identity
@@ -1521,7 +1532,7 @@ Under positive semidefiniteness and (τ≥0), this yields
 nonexpansiveness of the resolvent step in the Hilbert norm, in addition
 to monotonicity of the K-energy. This is still a one-step algebraic
 result and does not establish the continuous semigroup estimate (114).
-Lean build verification is pending.
+The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 The general symmetric implicit module additionally proves monotonicity
@@ -1534,35 +1545,35 @@ verification remains pending.
 
 ### General resolvent nonexpansiveness and data stability
 
-`CRPCRD/GeneralSymmetricImplicitConnection.lean` now proves the norm estimate `‖dy‖ ≤ ‖dx‖` from `dx = dy + τ K dy` under positive semidefiniteness and `τ ≥ 0`. The proof combines resolvent monotonicity with the real inner-product Cauchy–Schwarz inequality. Consequently, any two existing solutions depend Lipschitz-continuously on their right-hand sides with constant one. This is conditional stability of existing solutions, not a surjectivity or existence theorem. The continuous-time trace-class estimate and well-posedness claims in Theorem 11.1 remain outside this module. Lean build verification is pending.
+`CRPCRD/GeneralSymmetricImplicitConnection.lean` now proves the norm estimate `‖dy‖ ≤ ‖dx‖` from `dx = dy + τ K dy` under positive semidefiniteness and `τ ≥ 0`. The proof combines resolvent monotonicity with the real inner-product Cauchy–Schwarz inequality. Consequently, any two existing solutions depend Lipschitz-continuously on their right-hand sides with constant one. This is conditional stability of existing solutions, not a surjectivity or existence theorem. The continuous-time trace-class estimate and well-posedness claims in Theorem 11.1 remain outside this module. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
-The module also packages this as a direct two-solution theorem: for candidate equations `x₁ = y₁ + τKy₁` and `x₂ = y₂ + τKy₂`, it proves `‖y₁−y₂‖ ≤ ‖x₁−x₂‖`. This is a Lipschitz-one estimate for the solution map on its domain of existence. It does not prove that the domain is all of the Hilbert space. Lean build verification is pending.
+The module also packages this as a direct two-solution theorem: for candidate equations `x₁ = y₁ + τKy₁` and `x₂ = y₂ + τKy₂`, it proves `‖y₁−y₂‖ ≤ ‖x₁−x₂‖`. This is a Lipschitz-one estimate for the solution map on its domain of existence. It does not prove that the domain is all of the Hilbert space. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 ### Coercive spectral-gap estimate for the general resolvent
 
-`CRPCRD/GeneralSymmetricImplicitConnection.lean` now derives `(1 + τκ₀)‖y‖ ≤ ‖x‖` from the resolvent equation `x = y + τKy`, assuming `τ ≥ 0` and the coercivity lower bound `⟨Kz,z⟩ ≥ κ₀‖z‖²` with `κ₀ > 0`. This is the implicit-step contraction estimate corresponding to a positive smallest stiffness eigenvalue, proved abstractly on a real inner-product space and without diagonalization. It is conditional on a candidate solution and does not prove resolvent surjectivity or the continuous-time estimate (114)–(116). Lean build verification is pending.
+`CRPCRD/GeneralSymmetricImplicitConnection.lean` now derives `(1 + τκ₀)‖y‖ ≤ ‖x‖` from the resolvent equation `x = y + τKy`, assuming `τ ≥ 0` and the coercivity lower bound `⟨Kz,z⟩ ≥ κ₀‖z‖²` with `κ₀ > 0`. This is the implicit-step contraction estimate corresponding to a positive smallest stiffness eigenvalue, proved abstractly on a real inner-product space and without diagonalization. It is conditional on a candidate solution and does not prove resolvent surjectivity or the continuous-time estimate (114)–(116). The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
-The coercive one-step estimate is now iterated along an arbitrary discrete trajectory. Under the recurrence `uₙ = uₙ₊₁ + τKuₙ₊₁`, the module proves `(1+τκ₀)ⁿ‖uₙ‖ ≤ ‖u₀‖` for every natural-number time index. The geometric decay factor is derived from the coercivity lower bound. This remains a discrete implicit-Euler statement and does not identify the limit with the continuous semigroup solution. Lean build verification is pending.
+The coercive one-step estimate is now iterated along an arbitrary discrete trajectory. Under the recurrence `uₙ = uₙ₊₁ + τKuₙ₊₁`, the module proves `(1+τκ₀)ⁿ‖uₙ‖ ≤ ‖u₀‖` for every natural-number time index. The geometric decay factor is derived from the coercivity lower bound. This remains a discrete implicit-Euler statement and does not identify the limit with the continuous semigroup solution. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 ### Finite-dimensional resolvent existence and uniqueness
 
-`CRPCRD/GeneralSymmetricImplicitConnection.lean` defines `Rτ = I + τK`. Under positive semidefiniteness of `K` and `τ ≥ 0`, the module proves injectivity using the previously established resolvent uniqueness argument. In finite dimension, `LinearMap.injective_iff_surjective` yields surjectivity, and therefore every right-hand side admits exactly one solution of `x = y + τKy`. This is a genuine finite-dimensional existence theorem. It does not establish the corresponding infinite-dimensional surjectivity result, nor a continuous-time generation theorem or trace-class variation-of-constants formula. Lean build verification is pending.
+`CRPCRD/GeneralSymmetricImplicitConnection.lean` defines `Rτ = I + τK`. Under positive semidefiniteness of `K` and `τ ≥ 0`, the module proves injectivity using the previously established resolvent uniqueness argument. In finite dimension, `LinearMap.injective_iff_surjective` yields surjectivity, and therefore every right-hand side admits exactly one solution of `x = y + τKy`. This is a genuine finite-dimensional existence theorem. It does not establish the corresponding infinite-dimensional surjectivity result, nor a continuous-time generation theorem or trace-class variation-of-constants formula. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 ### Linear-equivalence representation and inverse stability
 
-The finite-dimensional resolvent is now packaged as the linear equivalence `symmetricImplicitConnectionResolventEquiv`, obtained from injectivity of `I + τK` and the finite-dimensional injective-implies-surjective theorem. Its inverse is shown to solve the implicit equation and to be nonexpansive in norm. Hence the solution operator is an explicit Lean object with Lipschitz constant one in the positive-semidefinite case. The stronger coercive estimate remains separately available when a positive lower bound is assumed. This does not extend the surjectivity result to infinite-dimensional Hilbert spaces. Lean build verification is pending.
+The finite-dimensional resolvent is now packaged as the linear equivalence `symmetricImplicitConnectionResolventEquiv`, obtained from injectivity of `I + τK` and the finite-dimensional injective-implies-surjective theorem. Its inverse is shown to solve the implicit equation and to be nonexpansive in norm. Hence the solution operator is an explicit Lean object with Lipschitz constant one in the positive-semidefinite case. The stronger coercive estimate remains separately available when a positive lower bound is assumed. This does not extend the surjectivity result to infinite-dimensional Hilbert spaces. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 ### Sharp coercive stability of the inverse resolvent
 
-Under `⟨Kz,z⟩ ≥ κ₀‖z‖²` with `κ₀ > 0`, the finite-dimensional inverse resolvent is now proved Lipschitz with constant `1/(1+τκ₀)`. Positive semidefiniteness is derived from coercivity, and the two-solution coercive estimate is applied to the difference of the two right-hand sides. This is sharper than the general nonexpansive estimate and expresses the finite-step spectral-gap contraction at the operator level. Lean build verification is pending.
+Under `⟨Kz,z⟩ ≥ κ₀‖z‖²` with `κ₀ > 0`, the finite-dimensional inverse resolvent is now proved Lipschitz with constant `1/(1+τκ₀)`. Positive semidefiniteness is derived from coercivity, and the two-solution coercive estimate is applied to the difference of the two right-hand sides. This is sharper than the general nonexpansive estimate and expresses the finite-step spectral-gap contraction at the operator level. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 ### Constant-forcing implicit trajectory
 
-The coercive geometric estimate is extended to a constant-forcing recurrence relative to a supplied equilibrium `q`: if `uₙ = uₙ₊₁ + τK(uₙ₊₁−q)`, then `(1+τκ₀)ⁿ‖uₙ−q‖ ≤ ‖u₀−q‖`. This follows by subtracting `q` and applying the homogeneous iterated resolvent estimate. It covers a constant-readout forced implicit step, not arbitrary time-dependent forcing or the continuous trace-class dynamics. Lean build verification is pending.
+The coercive geometric estimate is extended to a constant-forcing recurrence relative to a supplied equilibrium `q`: if `uₙ = uₙ₊₁ + τK(uₙ₊₁−q)`, then `(1+τκ₀)ⁿ‖uₙ−q‖ ≤ ‖u₀−q‖`. This follows by subtracting `q` and applying the homogeneous iterated resolvent estimate. It covers a constant-readout forced implicit step, not arbitrary time-dependent forcing or the continuous trace-class dynamics. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 ### Time-dependent forcing and discrete variation of constants
 
-For the finite-dimensional implicit scheme `uₙ₊₁ = Rτ⁻¹(uₙ + τfₙ₊₁)`, the module now proves `‖uₙ‖ ≤ ‖u₀‖ + τ∑ₖ₌₁ⁿ‖fₖ‖` for arbitrary time-dependent forcing. This follows from inverse-resolvent nonexpansiveness and the triangle inequality and does not require a constant equilibrium. It is a finite-horizon discrete estimate, not the continuous-time integral formula or trace-class well-posedness theorem. Lean build verification is pending.
+For the finite-dimensional implicit scheme `uₙ₊₁ = Rτ⁻¹(uₙ + τfₙ₊₁)`, the module now proves `‖uₙ‖ ≤ ‖u₀‖ + τ∑ₖ₌₁ⁿ‖fₖ‖` for arbitrary time-dependent forcing. This follows from inverse-resolvent nonexpansiveness and the triangle inequality and does not require a constant equilibrium. It is a finite-horizon discrete estimate, not the continuous-time integral formula or trace-class well-posedness theorem. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 ### Coercive one-step estimate with time-dependent forcing
@@ -1575,7 +1586,7 @@ uₙ + τfₙ₊₁ and zero, then using the triangle inequality. This is
 stronger than the unweighted finite-horizon accumulation bound at the
 single-step level. The iterated weighted discrete-convolution estimate
 and continuous-time trace-class variation-of-constants formula remain
-unformalized. Lean build verification is pending.
+unformalized. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 ### Coercive discrete variation of constants with weighted forcing
@@ -1588,7 +1599,7 @@ This follows by induction from the coercive inverse-resolvent bound;
 earlier forcing terms acquire one additional factor of `ρ` at each
 subsequent step. It is a discrete finite-dimensional convolution
 estimate, not the continuous-time integral formula or trace-class
-well-posedness result in Theorem 11.1. Lean build verification is pending.
+well-posedness result in Theorem 11.1. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 ### Cumulative coercive Lyapunov dissipation
@@ -1653,7 +1664,7 @@ The common forcing cancels in the difference of the two resolvent
 inputs, after which the sharp inverse-resolvent Lipschitz estimate
 applies at every step. This is discrete initial-data stability; it
 does not cover perturbations of the forcing law or the continuous-time
-trace-class dynamics. Lean build verification is pending.
+trace-class dynamics. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 ### Input-to-state stability under forcing perturbations
@@ -1680,7 +1691,7 @@ This eliminates the apparent time-step dependence in the earlier
 geometric-series expression and matches the scale of equation (114)
 in the diagonal case. Scope remains finite-dimensional, diagonal,
 and discrete; it is not a proof of the full matrix-valued trace-class
-ODE theorem. Lean build verification is pending.
+ODE theorem. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 ### Exact constant-readout solution for diagonal implicit feedback
@@ -1691,7 +1702,7 @@ mode, the module now proves the closed form
 `ρᵢ = (1+τκᵢ)⁻¹`. This identifies the exact discrete equilibrium
 and geometric transient for each mode. It is a finite-dimensional
 diagonal recurrence identity, not a solution of the continuous
-trace-class coupled ODE. Lean build verification is pending.
+trace-class coupled ODE. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 The constant-readout result also proves that the modewise equilibrium
@@ -1723,7 +1734,7 @@ exactly one normal-equation solution. Combined with the existing
 strict objective expansion, this closes the algebraic existence and
 uniqueness step after the information operator has been assembled.
 The geometric assembly from visibility-weighted rays remains outside
-the formalization. Lean build verification is pending.
+the formalization. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 A combined theorem now states that this unique normal-equation solution
 is also the unique global minimizer of the quadratic objective,
@@ -1737,7 +1748,7 @@ has been added. Equivariance under the proper coordinate quarter-turn
 forces the image of the canonical oriented pair to be fixed by that
 turn; the fixed-vector space is zero. Alternation and bilinearity then
 extend the vanishing to every pair of inputs. This remains a finite
-coordinate model. Lean build verification is pending.
+coordinate model. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 The three-dimensional SO(3)-equivariant classification now includes
@@ -1747,7 +1758,7 @@ if its scalar Hodge coefficient is nonzero.
 
 ### Finite-dimensional Theorem 8.14 branch-weight closure
 
-Added an end-to-end finite-dimensional complex inner-product-space theorem that no longer assumes unitary transitivity as an external hypothesis. The proof uses the existing extension of a one-dimensional local isometry to a global linear isometric equivalence, then applies the orthogonal-additivity functional equation and its continuity-free monotone/rational-density uniqueness argument to obtain `w(x) = ‖x‖²`. A unit vector orthogonal to the chosen normalized reference vector is still supplied explicitly; deriving that witness solely from `dim H ≥ 2` is not yet included. The infinite-dimensional extension remains open. Lean build verification is pending.
+Added an end-to-end finite-dimensional complex inner-product-space theorem that no longer assumes unitary transitivity as an external hypothesis. The proof uses the existing extension of a one-dimensional local isometry to a global linear isometric equivalence, then applies the orthogonal-additivity functional equation and its continuity-free monotone/rational-density uniqueness argument to obtain `w(x) = ‖x‖²`. A unit vector orthogonal to the chosen normalized reference vector is still supplied explicitly; deriving that witness solely from `dim H ≥ 2` is not yet included. The infinite-dimensional extension remains open. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 ### Proposition 14.1 — deterministic residual envelope
@@ -1768,21 +1779,21 @@ These latest additions have been committed and fetched back from the repository.
 
 ### Theorem 9.7 — finite complete dephasing and irreversible diagonal reduction
 
-Added `CRPCRD/FiniteDiagonalDephasing.lean`. The finite diagonal-reduction map is proved to preserve diagonal entries, erase off-diagonal entries, and be idempotent. A concrete two-component pure-kernel pair has identical diagonal populations and distinct off-diagonal relational entries, so both reduce to the same diagonal kernel. This establishes non-injectivity of diagonal reduction on the exhibited pure kernels and makes the loss of relative-phase information explicit. The witness is an unnormalized equal-magnitude sign pair; normalization is not needed for the non-injectivity argument. This is a finite algebraic counterpart of Theorem 9.7, not a formalization of the full quantum dephasing channel on arbitrary density operators. Lean build verification is pending.
+Added `CRPCRD/FiniteDiagonalDephasing.lean`. The finite diagonal-reduction map is proved to preserve diagonal entries, erase off-diagonal entries, and be idempotent. A concrete two-component pure-kernel pair has identical diagonal populations and distinct off-diagonal relational entries, so both reduce to the same diagonal kernel. This establishes non-injectivity of diagonal reduction on the exhibited pure kernels and makes the loss of relative-phase information explicit. The witness is an unnormalized equal-magnitude sign pair; normalization is not needed for the non-injectivity argument. This is a finite algebraic counterpart of Theorem 9.7, not a formalization of the full quantum dephasing channel on arbitrary density operators. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 ### Proposition 22.9 — exact finite first variation of transverse shear
 
-Added `CRPCRD/FiniteTransverseShearEvolution.lean`. For the coordinate Hodge-dual representation by a cross product, the module proves an exact finite-increment expansion under simultaneous perturbations of both one-form inputs. It isolates the linear first-variation term and the quadratic increment remainder. When the initial shear vanishes, the linear source is the sum of the contribution from variation of the density gradient and the contribution from variation of the gauge-invariant phase one-form. This is a finite algebraic counterpart of equations (231)–(232); it does not formalize smooth time-dependent fields, exterior differentiation, or well-posedness of the coupled PDE. Lean build verification is pending.
+Added `CRPCRD/FiniteTransverseShearEvolution.lean`. For the coordinate Hodge-dual representation by a cross product, the module proves an exact finite-increment expansion under simultaneous perturbations of both one-form inputs. It isolates the linear first-variation term and the quadratic increment remainder. When the initial shear vanishes, the linear source is the sum of the contribution from variation of the density gradient and the contribution from variation of the gauge-invariant phase one-form. This is a finite algebraic counterpart of equations (231)–(232); it does not formalize smooth time-dependent fields, exterior differentiation, or well-posedness of the coupled PDE. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 ### Proposition 22.11 — explicit nonzero source from a zero-shear preparation
 
-Added `CRPCRD/FiniteTransverseShearCreation.lean`. The finite coordinate module evaluates the cross-product source from the Gaussian density gradient at the selected point and the gradient of the transverse potential (V=λxy). It proves the exact vector ((0,0,λ/(ℏe))), and proves nonvanishing when the potential coefficient and denominators are nonzero. This captures the local calculation in equations (234)–(239), not the Schrödinger time evolution, Gaussian Madelung derivation, or PDE existence theory. Lean build verification is pending.
+Added `CRPCRD/FiniteTransverseShearCreation.lean`. The finite coordinate module evaluates the cross-product source from the Gaussian density gradient at the selected point and the gradient of the transverse potential (V=λxy). It proves the exact vector ((0,0,λ/(ℏe))), and proves nonvanishing when the potential coefficient and denominators are nonzero. This captures the local calculation in equations (234)–(239), not the Schrödinger time evolution, Gaussian Madelung derivation, or PDE existence theory. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 ### Proposition 22.10 and Theorem 22.13 — one-coordinate degeneracy and regular nodal direction
 
-Added `FiniteOneCoordinateShear.lean`. The common one-coordinate ansatz is represented by two scalar multiples of the same vector, and the cross-product identity proves that the shear vanishes for arbitrary scalar coefficients, including time-dependent coefficients evaluated at any time. This gives a finite-coordinate invariance statement for the degenerate class. The module also proves the pointwise regular-node algebra: independent real- and imaginary-part gradients have a nonzero cross product orthogonal to both gradients. It does not formalize the smooth regular-level-set theorem, embedded defect-line structure, or manifold tangent-bundle claims. Lean build verification is pending.
+Added `FiniteOneCoordinateShear.lean`. The common one-coordinate ansatz is represented by two scalar multiples of the same vector, and the cross-product identity proves that the shear vanishes for arbitrary scalar coefficients, including time-dependent coefficients evaluated at any time. This gives a finite-coordinate invariance statement for the degenerate class. The module also proves the pointwise regular-node algebra: independent real- and imaginary-part gradients have a nonzero cross product orthogonal to both gradients. It does not formalize the smooth regular-level-set theorem, embedded defect-line structure, or manifold tangent-bundle claims. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 ### Proposition 2.2 — angular indexing and physical Hodge degree
 
 Added `FiniteAngularHodgeDegree.lean`. An angular parameter is represented by a finite index with the three parameter-space dimensions (S¹, S², SO(3)). The physical Hodge output degree depends only on physical dimension and input form degree. The module proves that a two-form family has one-form output for every angular index exactly in physical dimension three (assuming dimension at least two), and that the degree is constant across all three angular domains. This is discrete degree bookkeeping, not a formalization of smooth parameterized differential forms or bundles.
@@ -1795,30 +1806,30 @@ The observation-fiber equivalence is also lifted to an arbitrary indexed family 
 
 ### Finite-horizon sensitivity for nonlinear unresolved memory
 
-`FiniteNonlinearMemory.lean` adds a perturbation estimate allowing nonidentical initial unresolved states. At step n, the bound is the propagated initial discrepancy `(|A|+Ly)^n D₀` plus the accumulated resolved-input discrepancy multiplied by the exact finite geometric sum. This finite-horizon estimate does not require a strict contraction factor; it is distinct from the uniform-in-time contraction result. Lean build verification is pending.
+`FiniteNonlinearMemory.lean` adds a perturbation estimate allowing nonidentical initial unresolved states. At step n, the bound is the propagated initial discrepancy `(|A|+Ly)^n D₀` plus the accumulated resolved-input discrepancy multiplied by the exact finite geometric sum. This finite-horizon estimate does not require a strict contraction factor; it is distinct from the uniform-in-time contraction result. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 A further uniform estimate permits an initial unresolved discrepancy bounded by D₀. Under the same strict contraction condition, all future discrepancies are bounded by D₀ + (|B|+Lx)δ/(1−|A|−Ly), separating the nondecaying initial-error allowance from the persistent input contribution.
 
 
 ### Proposition 11.2 — discrete inverse transport and path reversal
 
-`FinitePullbackConnection.lean` now defines the reverse vertex sequence of a finite path and proves that it returns to the original starting vertex. For an antisymmetric real edge connection, additive transport along the reversed path is exactly the negative of transport along the original path. Together with the existing pullback, gauge endpoint-shift, closed-loop gauge-invariance, and concatenation identities, this completes the basic finite Abelian path laws at the cochain level. It remains a discrete graph result; smooth path integrals, non-Abelian path ordering, and continuum bundle holonomy are not formalized. Lean build verification is pending.
+`FinitePullbackConnection.lean` now defines the reverse vertex sequence of a finite path and proves that it returns to the original starting vertex. For an antisymmetric real edge connection, additive transport along the reversed path is exactly the negative of transport along the original path. Together with the existing pullback, gauge endpoint-shift, closed-loop gauge-invariance, and concatenation identities, this completes the basic finite Abelian path laws at the cochain level. It remains a discrete graph result; smooth path integrals, non-Abelian path ordering, and continuum bundle holonomy are not formalized. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
-The same module now also proves two consequences of the inverse law. A path followed by its reverse is closed and has exactly zero additive transport. For an antisymmetric edge connection, the transport around an oriented three-edge triangle equals the discrete coboundary curvature; the triangular holonomy is therefore invariant under exact gauge changes. These identities give a finite graph-level Stokes relation. They do not establish the smooth Stokes theorem or non-Abelian holonomy. Lean build verification is pending.
+The same module now also proves two consequences of the inverse law. A path followed by its reverse is closed and has exactly zero additive transport. For an antisymmetric edge connection, the transport around an oriented three-edge triangle equals the discrete coboundary curvature; the triangular holonomy is therefore invariant under exact gauge changes. These identities give a finite graph-level Stokes relation. They do not establish the smooth Stokes theorem or non-Abelian holonomy. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
-`FiniteNodalVelocity.lean` now also proves uniqueness of the normal solution. If a velocity satisfies both differentiated nodal constraints and is orthogonal to the nodal tangent, it must equal the explicitly constructed normal velocity. The proof applies the three-dimensional vector triple-product identity to show that the difference is parallel to the nodal tangent, then uses orthogonality and nonzero tangent length to force that difference to vanish. This closes the finite pointwise algebraic uniqueness statement in Proposition 22.14; it does not establish smooth nodal-line existence or transport. Lean build verification is pending.
+`FiniteNodalVelocity.lean` now also proves uniqueness of the normal solution. If a velocity satisfies both differentiated nodal constraints and is orthogonal to the nodal tangent, it must equal the explicitly constructed normal velocity. The proof applies the three-dimensional vector triple-product identity to show that the difference is parallel to the nodal tangent, then uses orthogonality and nonzero tangent length to force that difference to vanish. This closes the finite pointwise algebraic uniqueness statement in Proposition 22.14; it does not establish smooth nodal-line existence or transport. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 ### Proposition 22.16 — singular normal form for nodal-line pair creation
 
-`FiniteNodalCreation.lean` formalizes the displayed family ψₜ(x,y,z)=x²−t+iy. It proves that no transverse node exists for t<0; at t=0 the only transverse node is x=y=0 and the transverse Jacobian vanishes; and for t>0 the only possible branches are x=±√t, both branches are realized, and their transverse Jacobian determinants have opposite signs. This captures the local algebraic normal form and its opposite branch orientations. It does not prove the global topological degree balance, nor does it derive this kinematic family from a physical evolution equation. Lean build verification is pending.
+`FiniteNodalCreation.lean` formalizes the displayed family ψₜ(x,y,z)=x²−t+iy. It proves that no transverse node exists for t<0; at t=0 the only transverse node is x=y=0 and the transverse Jacobian vanishes; and for t>0 the only possible branches are x=±√t, both branches are realized, and their transverse Jacobian determinants have opposite signs. This captures the local algebraic normal form and its opposite branch orientations. It does not prove the global topological degree balance, nor does it derive this kinematic family from a physical evolution equation. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 ### Proposition 22.17 — finite winding and connection circulation
 
-`FiniteWinding.lean` now defines a sampled connection integral and a finite covariant circulation for a lifted phase path. It proves that the circulation splits into the endpoint phase increment scaled by ℏ/m minus the connection transport, and that an integer winding label N gives the contribution (ℏ/m)·2πN minus that transport. This is a finite sampled-path analogue of equation (251). It does not formalize smooth differential forms, the continuum Stokes step to curvature flux in equation (252), or topological degree of a continuous circle-valued field. Lean build verification is pending.
+`FiniteWinding.lean` now defines a sampled connection integral and a finite covariant circulation for a lifted phase path. It proves that the circulation splits into the endpoint phase increment scaled by ℏ/m minus the connection transport, and that an integer winding label N gives the contribution (ℏ/m)·2πN minus that transport. This is a finite sampled-path analogue of equation (251). It does not formalize smooth differential forms, the continuum Stokes step to curvature flux in equation (252), or topological degree of a continuous circle-valued field. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 The nodal normal-form formalization was further completed with an iff criterion: the family has a transverse zero exactly for nonnegative parameter. A classification theorem states that every zero is either the singular critical origin or one of the two positive-parameter square-root branches. The normal-velocity module documentation was also corrected to reflect the newly added uniqueness theorem.
@@ -1841,7 +1852,7 @@ The nodal pair-creation normal form additionally proves exact cancellation of th
 
 ## Proposition 4.4 — finite overlap cocycle and reference-frame trivialization
 
-`CRPCRD/FiniteOverlapGluing.lean` strengthens the scalar triple-overlap calculation in `Cocycle.lean`. For a finite family of patches, the module assumes exact composition of transition factors on every triple and a unitary normalization relative to a distinguished patch. It then reconstructs each transition as the product of the two reference-relative frame factors and proves that the corresponding reference-frame transformation trivializes every transition. It also derives identity diagonal transitions and inverse laws for reversed edges. This is the finite algebraic coboundary statement. It does not construct a topological open cover, continuous transition maps, a line bundle, or a sheaf-theoretic gluing result. Lean build verification is pending.
+`CRPCRD/FiniteOverlapGluing.lean` strengthens the scalar triple-overlap calculation in `Cocycle.lean`. For a finite family of patches, the module assumes exact composition of transition factors on every triple and a unitary normalization relative to a distinguished patch. It then reconstructs each transition as the product of the two reference-relative frame factors and proves that the corresponding reference-frame transformation trivializes every transition. It also derives identity diagonal transitions and inverse laws for reversed edges. This is the finite algebraic coboundary statement. It does not construct a topological open cover, continuous transition maps, a line bundle, or a sheaf-theoretic gluing result. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 ## Arbitrary-index algebraic extension of Proposition 4.4
 
@@ -2010,7 +2021,7 @@ nonzero tangent. This is still pointwise Euclidean vector algebra; it
 does not establish a smooth nodal submanifold, the implicit-function
 theorem, or existence of a time-dependent nodal-line flow. Source
 checked against Proposition 22.14, equations (245)--(247), PDF p. 50.
-Lean build verification remains pending.
+The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 ## Functoriality of group-valued finite-path transport
@@ -2024,7 +2035,7 @@ level. It is an algebraic functoriality property of the finite model;
 it does not add a smooth pullback theorem or differential-form
 construction. The source comparison remains Proposition 11.2,
 equations (117)--(119), whose proof uses smooth pullback and exterior
-differentiation. Lean build verification remains pending.
+differentiation. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 ## Uniqueness of the nodal tangential coefficient
@@ -2037,7 +2048,7 @@ already defined in the module. The proof uses orthogonality of the
 normal component and non-vanishing of the regular nodal direction.
 This is still a pointwise Euclidean algebra result for Proposition
 22.14; it does not establish smooth time-dependent nodal-line
-existence. Lean build verification remains pending.
+existence. The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 ## Tetrahedral boundary identity for discrete curvature
@@ -2085,7 +2096,7 @@ differentiation. The continuum analytic statements remain unformalized.
 
 The source equations were checked directly against the supplied PDFs.
 The module has been committed, but the pinned Lean 4.19.0 / Mathlib
-build has not been run in this environment. No build-success claim is
+build was covered by the successful repository-wide build at `ed97643`; later code changes remain unverified pending the next full build. No build-success claim is
 made.
 
 ## Quadrilateral subdivision and finite closed-path holonomy
@@ -2124,7 +2135,7 @@ is assumed. This is a finite graph identity and does not establish
 smooth surface holonomy, a non-Abelian Stokes theorem, or the
 continuum curvature formula in Proposition 11.2. The new source module
 and root import are committed, but the pinned Lean 4.19.0 / Mathlib
-build has not been run in this environment.
+build was covered by the successful repository-wide build at `ed97643`; later code changes remain unverified pending the next full build.
 
 
 The quadrilateral module also proves the alternative j--l
@@ -2168,7 +2179,7 @@ exact-gauge portion of equation (118), not the entire proposition.
 No exterior derivative for arbitrary one-forms, curvature 2-form,
 loop or surface integral, principal bundle, or Stokes theorem is
 constructed. The curvature pullback identity in (118) is proved in the coordinate exterior-derivative module for affine maps (including continuous linear maps); the general nonlinear-map case and holonomy identity in (119) remain unformalized. A pinned Lean 4.19.0 build
-has not been run in this environment.
+was covered by the successful repository-wide build at `ed97643`; later code changes remain unverified pending the next full build.
 
 
 ## Declaration-order correction in finite group pullback
@@ -2209,7 +2220,7 @@ curvature from a connection. The module does not define the exterior
 derivative dA, prove F = dA, or identify the pulled-back two-form
 with the curvature of a pulled-back connection. Loop integration,
 holonomy, and equation (119) remain outside the formalization.
-A pinned Lean 4.19.0 build has not been run in this environment.
+The repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0; later code changes remain unverified pending the next full build.
 
 
 ### Arbitrary-degree continuous differential-form pullback
@@ -2286,7 +2297,7 @@ stated regularity assumptions. It is not a bundled smooth
 principal-bundle connection theory: general nonlinear curvature
 pullback naturality, Stokes' theorem, line integration, and the
 holonomy equality in equation (119) remain unformalized. The module
-has not been build-verified with the pinned Lean 4.19.0 / Mathlib
+was included in the successful repository-wide build at `ed97643`; later code changes remain unverified pending the next full build
 toolchain.
 
 
@@ -2332,7 +2343,7 @@ separates two independent admissibility conditions named in
 Proposition 12.2: positivity of the relation kernel and consistency
 of overlap transitions. The source's further reconstruction,
 promotion, and evolution-typing requirements remain separate.
-The module has not been build-verified with the pinned Lean toolchain.
+The module was included in the successful repository-wide build at `ed97643`; later code changes remain unverified pending the next full build.
 
 
 ## Definition 12.1 and equation (120) — typed local-to-global update
@@ -2379,7 +2390,7 @@ the same result in the local abelian-curvature interface. This is
 the affine-map case of Proposition 11.2's curvature pullback
 identity; arbitrary nonlinear smooth maps and the holonomy equality
 (119) remain unformalized.
-The affine theorem covers every map of the form q(y) = L(y) + b. The translation term does not contribute to the derivative; continuous linear maps are the special case b = 0. A separate theorem also proves that the pullback of an exact one-form remains closed when the map and potential are globally differentiable and the composed potential is C² at the point. The global differentiability hypotheses ensure the pointwise chain-rule identity holds as an equality of one-form fields, so their Fréchet derivatives can be compared. This exact-form result does not establish naturality for a general non-exact one-form. The Lean 4.19.0 build has not been run in this environment.
+The affine theorem covers every map of the form q(y) = L(y) + b. The translation term does not contribute to the derivative; continuous linear maps are the special case b = 0. A separate theorem also proves that the pullback of an exact one-form remains closed when the map and potential are globally differentiable and the composed potential is C² at the point. The global differentiability hypotheses ensure the pointwise chain-rule identity holds as an equality of one-form fields, so their Fréchet derivatives can be compared. This exact-form result does not establish naturality for a general non-exact one-form. The Lean 4.19.0 build was covered by the successful repository-wide build at `ed97643`; later code changes remain unverified pending the next full build.
 
 
 ### Complementary-region conservation for the finite Hermitian current
@@ -2488,7 +2499,7 @@ generated the downstream application/extensionality errors in that
 module. In `GeneralOneFormPullback.lean`, the exact-pullback and
 composition proofs now explicitly reduce the remaining continuous
 linear-map applications after the Fréchet chain rule. These edits
-remain pending a fresh Lean build.
+were covered by the successful repository-wide build at `ed97643`; later code changes remain unverified pending the next full build.
 
 
 ## Additional Lean build repairs (2026-12-13)
@@ -2502,3 +2513,15 @@ Lipschitz hypotheses. Reserved/unsupported identifier tokens were
 renamed in the affected spectral, density, stereo, and implicit
 connection modules. These corrections have not yet been validated
 by a new Lean build.
+
+
+## Section 12 finite-graph Schrödinger propagation batch (pending build)
+
+Scope: first paper, Section 12, Propositions 12.2–12.4. The intended
+formalization is the finite weighted-graph model only: conservation of
+total pair weight, antisymmetric edge flux and regional balance, and
+the graph-distance lower bound on the first possible transfer order.
+The continuum-limit argument in Proposition 12.5 is not included.
+This batch is unverified and awaits the next full Lean 4.19.0 /
+Mathlib 4.19.0 build. The successful build at `ed97643` predates
+this batch and does not verify it.
