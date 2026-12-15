@@ -123,9 +123,10 @@ theorem finiteGeneralNaimark_sector_normSq
       finiteGeneralPOVMReadout M k ψ := by
   unfold finiteGeneralNaimarkLift finiteGeneralPOVMKraus
     finiteGeneralPOVMReadout
-  rw [Matrix.star_mulVec, Matrix.dotProduct_mulVec]
-  simp only [Matrix.conjTranspose_conjTranspose]
-  rw [Matrix.PosSemidef.sqrt_mul_self]
+  rw [Matrix.star_mulVec, ← Matrix.dotProduct_mulVec,
+    Matrix.mulVec_mulVec]
+  rw [(M.effects_positive k).sqrt.isHermitian,
+    (M.effects_positive k).sqrt_mul_self]
 
 /-- The Naimark lift preserves total squared norm, and hence is an
 isometry on the finite direct sum of outcome sectors. -/
@@ -136,9 +137,16 @@ theorem finiteGeneralNaimarkLift_normSq
       (star (finiteGeneralNaimarkLift M ψ k))
       (finiteGeneralNaimarkLift M ψ k)) =
       Complex.re (dotProduct (star ψ) ψ) := by
-  rw [← Finset.sum_congr rfl
-    (fun k hk => finiteGeneralNaimark_sector_normSq M ψ k)]
-  exact finiteGeneralPOVMReadout_sum M ψ
+  calc
+    (∑ k, Complex.re (dotProduct
+        (star (finiteGeneralNaimarkLift M ψ k))
+        (finiteGeneralNaimarkLift M ψ k))) =
+      ∑ k, finiteGeneralPOVMReadout M k ψ := by
+        apply Finset.sum_congr rfl
+        intro k hk
+        exact finiteGeneralNaimark_sector_normSq M ψ k
+    _ = Complex.re (dotProduct (star ψ) ψ) :=
+      finiteGeneralPOVMReadout_sum M ψ
 
 /-- The normalized selective pure-state update, defined only for a
 strictly positive outcome probability. The probability remains a
