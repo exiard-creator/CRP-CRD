@@ -25,8 +25,15 @@ and a generator whose nonzero matrix entries connect vertices at
 distance at most one. It proves that matrix-power coefficients vanish
 below the graph distance.
 
-Scope is finite and algebraic. The operator-exponential series and its
-norm tail estimate in Proposition 12.4 are not established here.
+Mathlib 4.19.0 provides the matrix exponential through
+NormedSpace.exp: MatrixExponential.lean identifies the matrix normed
+algebra instances, NormedSpace.exp_eq_tsum gives the factorial power
+series, and NormedSpace.exp_series_hasSum_exp' supplies its convergence.
+However, this module does not yet prove the entrywise truncation identity
+starting at graph distance r, nor the operator-norm exponential-tail
+bound in equation (139). The required proof still needs the evaluation-
+map/tsum interchange, a matrix-entry bound by the chosen operator norm,
+and the scalar factorial-tail estimate.
 The regular-lattice continuum limit in Proposition 12.5 is expressly
 excluded. This module has not been build-verified; verification awaits
 the next full Lean 4.19.0 / Mathlib 4.19.0 build.
@@ -153,6 +160,22 @@ def finiteWeightedGraphP123Hamiltonian {n : ℕ}
     (((G.potential i + ∑ k, G.kappa i k) : ℝ) : ℂ)
   else
     ((-G.kappa i j : ℝ) : ℂ)
+
+
+/-- Irreflexivity and support of the coupling imply that there are no
+self-edge weights. -/
+theorem finiteWeightedGraphP123_kappa_self_zero
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (i : Fin n) :
+    G.kappa i i = 0 :=
+  G.kappa_zero_of_not_adj i i (G.adjacent_irrefl i)
+
+/-- A non-adjacent off-diagonal Hamiltonian entry vanishes. -/
+theorem finiteWeightedGraphP123Hamiltonian_zero_of_not_adj
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (i j : Fin n)
+    (hij : i ≠ j) (hnadj : ¬ G.adjacent i j) :
+    finiteWeightedGraphP123Hamiltonian G i j = 0 := by
+  simp [finiteWeightedGraphP123Hamiltonian, hij,
+    G.kappa_zero_of_not_adj i j hnadj]
 
 /-- The weighted-graph Hamiltonian is Hermitian. The real potential
 and the real weighted-Laplacian diagonal are retained on the diagonal. -/
