@@ -299,9 +299,11 @@ theorem finiteMatrixUnit_polarization
               (Pi.single i 1 - Complex.I • Pi.single j 1)
               (star (Pi.single i 1 - Complex.I • Pi.single j 1)))) := by
   ext a b
-  simp [Matrix.vecMulVec, Matrix.stdBasisMatrix,
-    Pi.single_apply, Complex.I_mul, Complex.mul_I]
-  <;> ring
+  by_cases hai : a = i <;> by_cases haj : a = j <;>
+    by_cases hbi : b = i <;> by_cases hbj : b = j <;>
+    simp [Matrix.vecMulVec, Matrix.stdBasisMatrix,
+      Pi.single_apply, hai, haj, hbi, hbj,
+      Complex.I_mul, Complex.mul_I] <;> ring
 
 /-- Two complex-linear readouts agreeing on every pure rank-one
 projector agree on every matrix. This is the finite-dimensional
@@ -331,6 +333,31 @@ theorem finiteAffineReadout_functional_unique_of_pure
       h (Pi.single i 1 - Complex.I • Pi.single j 1)]
   rw [← Matrix.smul_stdBasisMatrix]
   simp [map_smul, hb]
+
+
+/-- The mixed-state scalar readout is the real trace pairing
+Tr(ρE) with the reconstructed effect. -/
+theorem finiteAffineQuantumReadoutValue_eq_trace
+    (R : FiniteAffineQuantumReadout ι)
+    (ρ : FiniteGeneralDensityState ι) :
+    finiteAffineQuantumReadoutValue R ρ =
+      (Matrix.trace
+        (ρ.matrix * finiteAffineReadoutEffect R)).re := by
+  simp [finiteAffineQuantumReadoutValue,
+    finiteAffineReadout_trace_representation]
+
+/-- Uniqueness of the representing Hermitian effect from its
+restriction to all pure rank-one states. The polarization identity
+recovers each off-diagonal matrix unit. -/
+theorem finiteAffineReadoutEffect_unique_of_pure
+    (R S : FiniteAffineQuantumReadout ι)
+    (h : ∀ ψ : ι → ℂ,
+      R.functional (Matrix.vecMulVec ψ (star ψ)) =
+        S.functional (Matrix.vecMulVec ψ (star ψ))) :
+    finiteAffineReadoutEffect R = finiteAffineReadoutEffect S := by
+  have hfun := finiteAffineReadout_functional_unique_of_pure R S h
+  ext i j
+  simp [finiteAffineReadoutEffect, hfun]
 
 end
 
