@@ -653,6 +653,267 @@ theorem finiteMultiviewRay_unique_of_coverage
     (finiteMultiviewRayInformation_positiveDefinite D hcoverage)
 
 
+
+/-- The constant term in the expansion of the visibility-weighted
+objective (47). -/
+def finiteVisibilityRayConstant {n : ℕ}
+    (D : FiniteVisibilityWeightedRayData n) : ℝ :=
+  ∑ q : Fin n,
+    D.visibility q *
+      dot3
+        ((D.precision q).apply
+          (finiteRayTransverseProjection (D.direction q) (D.center q) +
+            D.correction q))
+        (finiteRayTransverseProjection (D.direction q) (D.center q) +
+          D.correction q)
+
+/-- Exact expansion of a residual quadratic for a self-adjoint
+precision operator. -/
+theorem finiteMultiview_precision_residual_expand
+    (W : Vec3 →ₗ[ℝ] Vec3)
+    (hself : ∀ u v, dot3 (W u) v = dot3 u (W v))
+    (a v : Vec3) :
+    dot3 (W (a - v)) (a - v) =
+      dot3 (W a) a - 2 * dot3 (W v) a + dot3 (W v) v := by
+  have hmap : W (a - v) = W a - W v := map_sub W a v
+  have hcross : dot3 (W a) v = dot3 (W v) a := by
+    calc
+      dot3 (W a) v = dot3 a (W v) := hself a v
+      _ = dot3 (W v) a := multiview_dot3_comm _ _
+  rw [hmap]
+  rw [multiview_dot3_sub_left, multiview_dot3_sub_right]
+  rw [hcross]
+  ring
+
+/-- The residual in (47) is exactly P_q X minus the calibrated
+transverse offset P_q c_q + e_q. -/
+theorem finiteVisibilityRayResidual_eq_projected_minus_offset
+    {n : ℕ} (D : FiniteVisibilityWeightedRayData n)
+    (q : Fin n) (x : Vec3) :
+    finiteVisibilityRayResidual D q x =
+      finiteRayTransverseProjection (D.direction q) x -
+        (finiteRayTransverseProjection (D.direction q) (D.center q) +
+          D.correction q) := by
+  simp [finiteVisibilityRayResidual, map_sub]
+  abel
+
+/-- Exact expansion of equation (47): its difference from the
+normal-equation quadratic is the displayed, X-independent constant. -/
+theorem finiteVisibilityRayObjective_eq_normalObjective_add_constant
+    {n : ℕ} (D : FiniteVisibilityWeightedRayData n) (x : Vec3) :
+    finiteVisibilityRayObjective D x =
+      finiteVisibilityRayNormalObjective D x +
+        finiteVisibilityRayConstant D := by
+  have hH :
+      dot3 (finiteVisibilityRayInformation D x) x =
+        ∑ q : Fin n,
+          D.visibility q *
+            dot3
+              ((D.precision q).apply
+                (finiteRayTransverseProjection (D.direction q) x))
+              (finiteRayTransverseProjection (D.direction q) x) :=
+    finiteVisibilityRayInformation_quadratic D x
+  have hb :
+      dot3 (finiteVisibilityRayRightHandSide D) x =
+        ∑ q : Fin n,
+          D.visibility q *
+            dot3
+              ((D.precision q).apply
+                (finiteRayTransverseProjection (D.direction q)
+                  (D.center q) + D.correction q))
+              (finiteRayTransverseProjection (D.direction q) x) := by
+    rw [finiteMultiview_dot3_weighted_sum]
+    apply Finset.sum_congr rfl
+    intro q hq
+    exact finiteRayTransverseProjection_selfAdjoint
+      (D.direction q)
+      ((D.precision q).apply
+        (finiteRayTransverseProjection (D.direction q) (D.center q) +
+          D.correction q)) x
+  have hterm (q : Fin n) :
+      dot3
+        ((D.precision q).apply (finiteVisibilityRayResidual D q x))
+        (finiteVisibilityRayResidual D q x) =
+      dot3
+        ((D.precision q).apply
+          (finiteRayTransverseProjection (D.direction q) x))
+        (finiteRayTransverseProjection (D.direction q) x) -
+      2 * dot3
+        ((D.precision q).apply
+          (finiteRayTransverseProjection (D.direction q) (D.center q) +
+            D.correction q))
+        (finiteRayTransverseProjection (D.direction q) x) +
+      dot3
+        ((D.precision q).apply
+          (finiteRayTransverseProjection (D.direction q) (D.center q) +
+            D.correction q))
+        (finiteRayTransverseProjection (D.direction q) (D.center q) +
+          D.correction q) := by
+    rw [finiteVisibilityRayResidual_eq_projected_minus_offset]
+    exact finiteMultiview_precision_residual_expand
+      (D.precision q).apply (D.precision q).selfAdjoint
+      (finiteRayTransverseProjection (D.direction q) x)
+      (finiteRayTransverseProjection (D.direction q) (D.center q) +
+        D.correction q)
+  unfold finiteVisibilityRayObjective finiteVisibilityRayNormalObjective
+    finiteMultiviewObjective
+  simp_rw [hterm]
+  rw [show
+    (∑ q : Fin n, D.visibility q *
+      (dot3
+        ((D.precision q).apply
+          (finiteRayTransverseProjection (D.direction q) x))
+        (finiteRayTransverseProjection (D.direction q) x) -
+       2 * dot3
+        ((D.precision q).apply
+          (finiteRayTransverseProjection (D.direction q) (D.center q) +
+            D.correction q))
+        (finiteRayTransverseProjection (D.direction q) x) +
+       dot3
+        ((D.precision q).apply
+          (finiteRayTransverseProjection (D.direction q) (D.center q) +
+            D.correction q))
+        (finiteRayTransverseProjection (D.direction q) (D.center q) +
+          D.correction q))) =
+      (∑ q : Fin n, D.visibility q *
+        dot3
+          ((D.precision q).apply
+            (finiteRayTransverseProjection (D.direction q) x))
+          (finiteRayTransverseProjection (D.direction q) x)) -
+      2 * (∑ q : Fin n, D.visibility q *
+        dot3
+          ((D.precision q).apply
+            (finiteRayTransverseProjection (D.direction q) (D.center q) +
+              D.correction q))
+          (finiteRayTransverseProjection (D.direction q) x)) +
+      finiteVisibilityRayConstant D by
+        simp [finiteVisibilityRayConstant, Finset.sum_add_distrib,
+          Finset.sum_sub_distrib, mul_add, mul_sub]
+        ring]
+  rw [← hH, ← hb]
+  ring
+
+/-- A zero transverse component implies parallelism of the ray and
+the displacement. -/
+theorem finiteRayTransverseProjection_zero_cross
+    (r e : Vec3) (hzero : finiteRayTransverseProjection r e = 0) :
+    cross3 r e = 0 := by
+  have heq : e = (dot3 r e) • r := by
+    have := congrArg (fun z : Vec3 => z) hzero
+    exact (sub_eq_zero.mp this)
+  rw [heq, cross3_smul_right, cross3_self]
+  simp
+
+/-- Two positively weighted, nonparallel calibrated rays are a
+sufficient geometric condition for transverse coverage. -/
+theorem finiteMultiviewRayCoverage_of_two_nonparallel
+    {n : ℕ} (D : FiniteMultiviewRayData n)
+    (q₁ q₂ : Fin n)
+    (hw₁ : 0 < D.weight q₁) (hw₂ : 0 < D.weight q₂)
+    (hnonparallel :
+      cross3 (D.direction q₁) (D.direction q₂) ≠ 0) :
+    finiteMultiviewRayCoverage D := by
+  intro e he
+  by_contra hnone
+  have hq₁ :
+      finiteRayTransverseProjection (D.direction q₁) e = 0 := by
+    exact (not_exists.mp hnone) q₁ ⟨hw₁, by assumption⟩
+  have hq₂ :
+      finiteRayTransverseProjection (D.direction q₂) e = 0 := by
+    exact (not_exists.mp hnone) q₂ ⟨hw₂, by assumption⟩
+  have hc₁ := finiteRayTransverseProjection_zero_cross
+    (D.direction q₁) e hq₁
+  have hc₂ := finiteRayTransverseProjection_zero_cross
+    (D.direction q₂) e hq₂
+  have hr₁ : D.direction q₁ ≠ 0 := by
+    intro hz
+    have := D.direction_unit q₁
+    simp [hz, normSq3, dot3] at this
+  have hr₂ : D.direction q₂ ≠ 0 := by
+    intro hz
+    have := D.direction_unit q₂
+    simp [hz, normSq3, dot3] at this
+  obtain ⟨a, he₁⟩ :=
+    (cross3_eq_zero_iff_parallel (D.direction q₁) e).mp hc₁
+      |>.resolve_left hr₁
+  obtain ⟨b, he₂⟩ :=
+    (cross3_eq_zero_iff_parallel (D.direction q₂) e).mp hc₂
+      |>.resolve_left hr₂
+  have ha : a ≠ 0 := by
+    intro hz
+    rw [hz, zero_smul] at he₁
+    exact he he₁.symm
+  have hb : b ≠ 0 := by
+    intro hz
+    rw [hz, zero_smul] at he₂
+    exact he he₂.symm
+  have hdir : D.direction q₂ = (a / b) • D.direction q₁ := by
+    ext i
+    have hi : a * D.direction q₁ i = b * D.direction q₂ i := by
+      have := congrFun (he₁.symm.trans he₂) i
+      simpa [Pi.smul_apply] using this
+    have hb' : b ≠ 0 := hb
+    field_simp
+    nlinarith
+  apply hnonparallel
+  rw [hdir, cross3_smul_right, cross3_self]
+  simp
+
+/-- Two positively visible, nonparallel calibrated rays are a
+sufficient geometric condition for visibility-weighted coverage. -/
+theorem finiteVisibilityRayCoverage_of_two_nonparallel
+    {n : ℕ} (D : FiniteVisibilityWeightedRayData n)
+    (q₁ q₂ : Fin n)
+    (hv₁ : 0 < D.visibility q₁) (hv₂ : 0 < D.visibility q₂)
+    (hnonparallel :
+      cross3 (D.direction q₁) (D.direction q₂) ≠ 0) :
+    finiteVisibilityRayCoverage D := by
+  intro e he
+  by_contra hnone
+  have hq₁ :
+      finiteRayTransverseProjection (D.direction q₁) e = 0 := by
+    exact (not_exists.mp hnone) q₁ ⟨hv₁, by assumption⟩
+  have hq₂ :
+      finiteRayTransverseProjection (D.direction q₂) e = 0 := by
+    exact (not_exists.mp hnone) q₂ ⟨hv₂, by assumption⟩
+  have hc₁ := finiteRayTransverseProjection_zero_cross
+    (D.direction q₁) e hq₁
+  have hc₂ := finiteRayTransverseProjection_zero_cross
+    (D.direction q₂) e hq₂
+  have hr₁ : D.direction q₁ ≠ 0 := by
+    intro hz
+    have := D.direction_unit q₁
+    simp [hz, normSq3, dot3] at this
+  have hr₂ : D.direction q₂ ≠ 0 := by
+    intro hz
+    have := D.direction_unit q₂
+    simp [hz, normSq3, dot3] at this
+  obtain ⟨a, he₁⟩ :=
+    (cross3_eq_zero_iff_parallel (D.direction q₁) e).mp hc₁
+      |>.resolve_left hr₁
+  obtain ⟨b, he₂⟩ :=
+    (cross3_eq_zero_iff_parallel (D.direction q₂) e).mp hc₂
+      |>.resolve_left hr₂
+  have ha : a ≠ 0 := by
+    intro hz
+    rw [hz, zero_smul] at he₁
+    exact he he₁.symm
+  have hb : b ≠ 0 := by
+    intro hz
+    rw [hz, zero_smul] at he₂
+    exact he he₂.symm
+  have hdir : D.direction q₂ = (a / b) • D.direction q₁ := by
+    ext i
+    have hi : a * D.direction q₁ i = b * D.direction q₂ i := by
+      have := congrFun (he₁.symm.trans he₂) i
+      simpa [Pi.smul_apply] using this
+    field_simp
+    nlinarith
+  apply hnonparallel
+  rw [hdir, cross3_smul_right, cross3_self]
+  simp
+
+
 end
 
 end CRPCRD.Omnidirectional
