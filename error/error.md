@@ -147,10 +147,17 @@ warning: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:353:52: 'first
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:796:64: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6702/6767] Replayed CRPCRD.FiniteBranchWeight
+ℹ [6702/6767] Replayed CRPCRD.FiniteDiagonalPOVM
+info: .\.\.\.\CRPCRD\FiniteDiagonalPOVM.lean:218:2: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ k ∈ S, finiteDiagonalPOVMProbability M k ρ
+info: .\.\.\.\CRPCRD\FiniteDiagonalPOVM.lean:228:13: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ k ∈ S, (M.effects k).e0
+info: .\.\.\.\CRPCRD\FiniteDiagonalPOVM.lean:229:15: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ k ∈ S, (M.effects k).e1
+⚠ [6703/6767] Replayed CRPCRD.FiniteBranchWeight
 warning: .\.\.\.\CRPCRD\FiniteBranchWeight.lean:134:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6704/6767] Replayed CRPCRD.TwoTurnReturn
+⚠ [6705/6767] Replayed CRPCRD.TwoTurnReturn
 warning: .\.\.\.\CRPCRD\TwoTurnReturn.lean:41:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: .\.\.\.\CRPCRD\TwoTurnReturn.lean:70:47: this tactic is never executed
@@ -161,18 +168,18 @@ warning: .\.\.\.\CRPCRD\TwoTurnReturn.lean:248:55: Used `tac1 <;> tac2` where `(
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: .\.\.\.\CRPCRD\TwoTurnReturn.lean:260:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6706/6767] Replayed CRPCRD.FinitePullbackConnection
+⚠ [6707/6767] Replayed CRPCRD.FinitePullbackConnection
 warning: .\.\.\.\CRPCRD\FinitePullbackConnection.lean:253:5: unused variable `hclosed`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6710/6767] Replayed CRPCRD.FiniteBlockMemory
+⚠ [6711/6767] Replayed CRPCRD.FiniteBlockMemory
 warning: .\.\.\.\CRPCRD\FiniteBlockMemory.lean:56:18: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6711/6767] Replayed CRPCRD.FiniteReturnEnergyLedger
+⚠ [6712/6767] Replayed CRPCRD.FiniteReturnEnergyLedger
 warning: .\.\.\.\CRPCRD\FiniteReturnEnergyLedger.lean:79:8: unused variable `y₀`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\FiniteReturnEnergyLedger.lean:80:8: unused variable `y₁`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6713/6767] Replayed CRPCRD.FiniteNonlinearMemory
+⚠ [6714/6767] Replayed CRPCRD.FiniteNonlinearMemory
 warning: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:194:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:208:5: unused variable `hδ`
@@ -181,14 +188,24 @@ warning: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:208:18: unused variable `hD�
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:364:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ℹ [6716/6767] Replayed CRPCRD.FiniteSpectralSectors
+⚠ [6716/6767] Replayed CRPCRD.FiniteUnitaryFeedback
+warning: .\.\.\.\CRPCRD\FiniteUnitaryFeedback.lean:465:44: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\FiniteUnitaryFeedback.lean:465:44: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+ℹ [6718/6767] Replayed CRPCRD.FiniteSpectralSectors
 info: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:199:6: Try this: ring_nf
-⚠ [6720/6767] Replayed CRPCRD.Finite3DRotationCovariance
+⚠ [6722/6767] Replayed CRPCRD.Finite3DRotationCovariance
 warning: .\.\.\.\CRPCRD\Finite3DRotationCovariance.lean:44:44: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\Finite3DRotationCovariance.lean:44:44: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6726/6767] Replayed CRPCRD.FiniteRotationCommutant
+⚠ [6725/6767] Replayed CRPCRD.AbstractBranchWeightEquation
+warning: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:68:13: unused variable `hx`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:147:6: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [6729/6767] Replayed CRPCRD.FiniteRotationCommutant
 warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:165:38: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:168:38: this tactic is never executed
@@ -209,7 +226,7 @@ warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:195:41: this tactic is neve
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:195:41: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6727/6767] Replayed CRPCRD.FiniteThreeDimensionalBivectorClassification
+⚠ [6730/6767] Replayed CRPCRD.FiniteThreeDimensionalBivectorClassification
 warning: .\.\.\.\CRPCRD\FiniteThreeDimensionalBivectorClassification.lean:33:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: .\.\.\.\CRPCRD\FiniteThreeDimensionalBivectorClassification.lean:43:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
@@ -218,7 +235,7 @@ warning: .\.\.\.\CRPCRD\FiniteThreeDimensionalBivectorClassification.lean:121:31
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteThreeDimensionalBivectorClassification.lean:121:31: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6730/6767] Replayed CRPCRD.FiniteFourDimensionalBivectorNoReturn
+⚠ [6733/6767] Replayed CRPCRD.FiniteFourDimensionalBivectorNoReturn
 warning: .\.\.\.\CRPCRD\FiniteFourDimensionalBivectorNoReturn.lean:195:28: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteFourDimensionalBivectorNoReturn.lean:195:28: 'ring' tactic does nothing
@@ -267,13 +284,13 @@ warning: .\.\.\.\CRPCRD\FiniteFourDimensionalBivectorNoReturn.lean:272:28: this 
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteFourDimensionalBivectorNoReturn.lean:272:28: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6732/6767] Replayed CRPCRD.FiniteAlternatingPairFactorizationGeneral
+⚠ [6735/6767] Replayed CRPCRD.FiniteAlternatingPairFactorizationGeneral
 warning: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:98:4: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 info: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:135:4: Try this: ring_nf
 warning: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:222:5: unused variable `hzero`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6734/6767] Replayed CRPCRD.FiniteFactorialPhaseContrast
+⚠ [6737/6767] Replayed CRPCRD.FiniteFactorialPhaseContrast
 warning: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:29:5: unused variable `k₀`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:207:2: Try this: ring_nf
@@ -284,15 +301,15 @@ info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:249:2: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:277:2: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:286:2: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:295:2: Try this: ring_nf
-⚠ [6735/6767] Replayed CRPCRD.FiniteGeneralDimensionalBivectorNoReturn
+⚠ [6738/6767] Replayed CRPCRD.FiniteGeneralDimensionalBivectorNoReturn
 warning: .\.\.\.\CRPCRD\FiniteGeneralDimensionalBivectorNoReturn.lean:92:19: unused variable `hki`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\FiniteGeneralDimensionalBivectorNoReturn.lean:92:33: unused variable `hkj`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6738/6767] Replayed CRPCRD.FiniteObservationFiberClosure
+⚠ [6741/6767] Replayed CRPCRD.FiniteObservationFiberClosure
 warning: .\.\.\.\CRPCRD\FiniteObservationFiberClosure.lean:96:50: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6741/6767] Replayed CRPCRD.GeneralSymmetricImplicitConnection
+⚠ [6744/6767] Replayed CRPCRD.GeneralSymmetricImplicitConnection
 warning: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:424:15: unused variable `hn`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:429:15: unused variable `hn`
@@ -315,13 +332,13 @@ warning: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:968:17: unused v
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:1097:16: unused variable `hκ`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6744/6767] Replayed CRPCRD.GeneralGroupTransportPullback
+⚠ [6747/6767] Replayed CRPCRD.GeneralGroupTransportPullback
 warning: .\.\.\.\CRPCRD\GeneralGroupTransportPullback.lean:41:0: automatically included section variable(s) unused in theorem 'CRPCRD.Omnidirectional.groupPullbackEdgeTransport_comp':
   [Group G]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Group G] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6747/6767] Replayed CRPCRD.FiniteNodalDegreeBalance
+⚠ [6750/6767] Replayed CRPCRD.FiniteNodalDegreeBalance
 warning: .\.\.\.\CRPCRD\FiniteNodalDegreeBalance.lean:35:6: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteNodalDegreeBalance.lean:35:6: 'ring' tactic does nothing
@@ -332,112 +349,124 @@ warning: .\.\.\.\CRPCRD\FiniteNodalDegreeBalance.lean:44:6: 'ring' tactic does n
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\FiniteNodalDegreeBalance.lean:78:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6749/6767] Replayed CRPCRD.GeneralPathTransportedKernel
+⚠ [6752/6767] Replayed CRPCRD.GeneralPathTransportedKernel
 warning: .\.\.\.\CRPCRD\GeneralPathTransportedKernel.lean:96:5: unused variable `hclosed`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6757/6767] Replayed CRPCRD.FinitePairwiseCocycleCounterexample
+⚠ [6760/6767] Replayed CRPCRD.FinitePairwiseCocycleCounterexample
 warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:64:2: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: 'decide' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6759/6767] Built CRPCRD.AbstractBranchWeightEquation
-warning: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:68:13: unused variable `hx`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-warning: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:147:6: try 'simp' instead of 'simpa'
-note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-ℹ [6760/6767] Built CRPCRD.FiniteDiagonalPOVM
-info: .\.\.\.\CRPCRD\FiniteDiagonalPOVM.lean:218:2: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
-∑ k ∈ S, finiteDiagonalPOVMProbability M k ρ
-info: .\.\.\.\CRPCRD\FiniteDiagonalPOVM.lean:228:13: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
-∑ k ∈ S, (M.effects k).e0
-info: .\.\.\.\CRPCRD\FiniteDiagonalPOVM.lean:229:15: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
-∑ k ∈ S, (M.effects k).e1
-⚠ [6761/6767] Built CRPCRD.FiniteUnitaryFeedback
-warning: .\.\.\.\CRPCRD\FiniteUnitaryFeedback.lean:465:44: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\FiniteUnitaryFeedback.lean:465:44: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
 ✖ [6762/6767] Building CRPCRD.AbstractBranchWeightQuadratic
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\AbstractBranchWeightQuadratic.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\AbstractBranchWeightQuadratic.olean -i .\.\.lake\build\lib\lean\CRPCRD\AbstractBranchWeightQuadratic.ilean -c .\.\.lake\build\ir\CRPCRD\AbstractBranchWeightQuadratic.c --json
-error: .\.\.\.\CRPCRD\AbstractBranchWeightQuadratic.lean:25:4: failed to compile definition, compiler IR check failed at 'CRPCRD.abstractNonnegativeRadialProfile._rarg'. Error: depends on declaration 'NormedSpace.complexToReal', which has no executable code; consider marking definition as 'noncomputable'
-error: .\.\.\.\CRPCRD\AbstractBranchWeightQuadratic.lean:44:16: expected token
-error: .\.\.\.\CRPCRD\AbstractBranchWeightQuadratic.lean:105:16: expected token
-error: .\.\.\.\CRPCRD\AbstractBranchWeightQuadratic.lean:148:16: expected token
+error: .\.\.\.\CRPCRD\AbstractBranchWeightQuadratic.lean:97:10: tactic 'rfl' failed, the left-hand side
+  w u + w v
+is not definitionally equal to the right-hand side
+  w (r • e) + w (s • e)
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℂ E
+w : E → ℝ
+e f : E
+he : ‖e‖ = 1
+hf : ‖f‖ = 1
+hef : ⟪e, f⟫_ℂ = 0
+htransitive : ∀ (x y : E), ‖x‖ = ‖y‖ → ∃ U, U x = y
+hunitary : ∀ (U : E ≃ₗᵢ[ℂ] E) (x : E), w (U x) = w x
+horthAdd : ∀ (x y : E), ⟪x, y⟫_ℂ = 0 → w (x + y) = w x + w y
+r s : ℝ
+hr : 0 ≤ r
+hs : 0 ≤ s
+u : E := r • e
+v : E := s • f
+huv : ⟪u, v⟫_ℂ = 0
+hpyth : ‖u + v‖ * ‖u + v‖ = ‖u‖ * ‖u‖ + ‖v‖ * ‖v‖
+hnormu : ‖u‖ = r
+hnormv : ‖v‖ = s
+hsumSq : ‖u + v‖ ^ 2 = r ^ 2 + s ^ 2
+hnormsum : ‖u + v‖ = √(r ^ 2 + s ^ 2)
+hinv : ∀ (x y : E), ‖x‖ = ‖y‖ → w x = w y
+htargetNorm : ‖√(r ^ 2 + s ^ 2) • e‖ = ‖u + v‖
+hradial : w (u + v) = w (√(r ^ 2 + s ^ 2) • e)
+⊢ w u + w v = w (r • e) + w (s • e)
 error: Lean exited with code 1
 ✖ [6764/6767] Building CRPCRD.FiniteVectorConnectionFeedback
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteVectorConnectionFeedback.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteVectorConnectionFeedback.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteVectorConnectionFeedback.c --json
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:27:29: unexpected token 'λ'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:36:29: unexpected token 'λ'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:43:29: unexpected token 'λ'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:54:29: unexpected token 'λ'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:70:29: unexpected token 'λ'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:87:29: unexpected token 'λ'; expected '_' or identifier
-info: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:114:6: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:111:14: unsolved goals
-case succ
-r : ℝ
+error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:235:2: tactic 'apply' failed, failed to unify
+  ∑ i ∈ ?s, ?f i ≤ ∑ i ∈ ?s, ?g i
+with
+  r ^ (2 * n) * ∑ i, (a₀ i - lam * c i / (1 - r)) ^ 2 ≤ ∑ i, (a₀ i - lam * c i / (1 - r)) ^ 2
+m : ℕ
+r lam : ℝ
+a₀ c : Fin m → ℝ
+hr0 : 0 ≤ r
+hr1 : r ≤ 1
 hr : r ≠ 1
 n : ℕ
-ih : finiteConnectionMemoryFactor r n = (1 - r ^ n) / (1 - r)
-⊢ 1 - r * r ^ n * (1 - r)⁻¹ + r * (1 - r)⁻¹ = -(r * r ^ n * (1 - r)⁻¹) + (1 - r)⁻¹
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:119:6: unexpected token 'λ'; expected ')'
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:136:6: unexpected token 'λ'; expected ')'
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:150:29: unexpected token 'λ'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:164:29: unexpected token 'λ'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:181:29: unexpected token 'λ'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:196:14: unexpected token 'λ'; expected ')'
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:227:14: unexpected token 'λ'; expected ')'
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:253:29: unexpected token 'λ'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:287:29: unexpected token 'λ'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:323:14: unexpected token 'λ'; expected ')'
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:436:37: unexpected token 'λ'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:443:37: unexpected token 'λ'; expected '_' or identifier
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:483:40: unexpected token 'λ'; expected ')'
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:515:38: unexpected token 'λ'; expected ')'
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:580:38: unexpected token 'λ'; expected ')'
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:653:38: unexpected token 'λ'; expected ')'
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:727:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:749:2: type mismatch
-  hlt
-has type
-  1 < 1 + τ * κ : Prop
-but is expected to have type
-  0 < τ * κ : Prop
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:768:47: application type mismatch
-  mul_le_mul ih (LT.lt.le hle) ?m.6837 (LT.lt.le hpos)
-argument
-  LT.lt.le hpos
-has type
-  0 ≤ finiteImplicitStiffnessFactor τ κ : Prop
-but is expected to have type
-  0 ≤ 1 : Prop
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:768:34: unsolved goals
-τ κ : ℝ
-hτ : 0 < τ
-hκ : 0 < κ
-hpos : 0 < finiteImplicitStiffnessFactor τ κ
-hle : finiteImplicitStiffnessFactor τ κ < 1
+⊢ r ^ (2 * n) * ∑ i, (a₀ i - lam * c i / (1 - r)) ^ 2 ≤ ∑ i, (a₀ i - lam * c i / (1 - r)) ^ 2
+error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:297:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  finiteVectorConnectionTrajectory r lam a₀ (fun x => c) (n + 1) ?i - lam * c ?i / (1 - r ?i)
+m : ℕ
+r : Fin m → ℝ
+lam : ℝ
+a₀ c : Fin m → ℝ
+hr0 : ∀ (i : Fin m), 0 ≤ r i
+hr1 : ∀ (i : Fin m), r i ≤ 1
+hr : ∀ (i : Fin m), r i ≠ 1
 n : ℕ
-ih : finiteImplicitStiffnessFactor τ κ ^ n ≤ 1
-⊢ 0 ≤ finiteImplicitStiffnessFactor τ κ
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:772:4: failed to compile definition, compiler IR check failed at 'CRPCRD.Omnidirectional.finiteImplicitStiffnessMode'. Error: depends on declaration 'CRPCRD.Omnidirectional.finiteImplicitStiffnessFactor', which has no executable code; consider marking definition as 'noncomputable'
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:786:14: unsolved goals
-case succ
-τ κ a₀ : ℝ
+⊢ ∑ i, (finiteVectorConnectionTrajectory r lam a₀ (fun x => c) (n + 1) i - lam * c i / (1 - r i)) ^ 2 ≤
+    ∑ i, (finiteVectorConnectionTrajectory r lam a₀ (fun x => c) n i - lam * c i / (1 - r i)) ^ 2
+error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:327:6: function expected at
+  finiteDiagonalImplicitFeedbackTrajectory
+term has type
+  ?m.31342
+error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:330:6: unknown identifier 'finiteDiagonalImplicitFeedbackTrajectory_constant_readout'
+error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:328:48: unsolved goals
+x✝ : Sort u_1
+finiteDiagonalImplicitFeedbackTrajectory : x✝
+m : ℕ
+τ lam : ℝ
+κ a₀ j₀ : Fin m → ℝ
+hκ : ∀ (i : Fin m), 0 < κ i
+hinitial : ∀ (i : Fin m), a₀ i = lam * j₀ i / κ i
+n : ?m.31953 τ lam κ a₀ j₀ hκ hinitial
+i : Fin m
+⊢ sorry = lam * j₀ i / κ i
+info: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:688:10: Try this: ring_nf
+error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:685:78: unsolved goals
+m : ℕ
+A : Fin m → Fin m → ℝ
+r lam M : ℝ
+hr0 : 0 ≤ r
+hrow : ∀ (i : Fin m), ∑ j, |A i j| ≤ r
+hM : 0 ≤ M
+a b : Fin m → ℝ
+f : ℕ → Fin m → ℝ
+hinit : ∀ (i : Fin m), |a i - b i| ≤ M
 n : ℕ
-ih : finiteImplicitStiffnessMode τ κ a₀ n = finiteImplicitStiffnessFactor τ κ ^ n * a₀
-⊢ finiteImplicitStiffnessFactor τ κ * (finiteImplicitStiffnessFactor τ κ ^ n * a₀) =
-    finiteImplicitStiffnessFactor τ κ ^ n * (finiteImplicitStiffnessFactor τ κ * a₀)
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:809:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'CRPCRD.Omnidirectional.finiteImplicitStiffnessMode', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:831:14: unexpected token 'λ'; expected ')'
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:842:14: unexpected token 'λ'; expected ')'
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:855:14: unexpected token 'λ'; expected ')'
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:877:14: unexpected token 'λ'; expected ')'
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:903:8: unexpected token 'λ'; expected ')'
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:930:14: unexpected token 'λ'; expected ')'
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:954:14: unexpected token 'λ'; expected ')'
+ih :
+  ∀ (i : Fin m),
+    |finiteCoupledConnectionForcedTrajectory A lam a f n i - finiteCoupledConnectionForcedTrajectory A lam b f n i| ≤
+      r ^ n * M
+i : Fin m
+hB : 0 ≤ r ^ n * M
+⊢ ∑ x, A i x * finiteCoupledConnectionForcedTrajectory A lam a f n x -
+      ∑ x, A i x * finiteCoupledConnectionForcedTrajectory A lam b f n x =
+    ∑ x,
+      (A i x * finiteCoupledConnectionForcedTrajectory A lam a f n x -
+        A i x * finiteCoupledConnectionForcedTrajectory A lam b f n x)
+error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:850:2: no goals to be solved
+warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:912:8: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:918:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:924:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:912:8: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:966:40: failed to prove positivity/nonnegativity/nonzeroness
 error: Lean exited with code 1
 Some required builds logged failures:
 - CRPCRD.AbstractBranchWeightQuadratic
