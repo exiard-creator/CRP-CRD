@@ -30,14 +30,18 @@ NormedSpace.exp: MatrixExponential.lean identifies the matrix normed
 algebra instances, NormedSpace.exp_eq_tsum gives the factorial power
 series, and NormedSpace.exp_series_hasSum_exp' supplies its convergence.
 The entrywise truncation identity in equation (138) is now stated
-for the finite matrix exponential. It uses the exact Mathlib bridge
-`Matrix.tsum_apply` to extract coefficients, then
-`Summable.sum_add_tsum_nat_add` to split the factorial series;
+for the finite matrix exponential. The theorem is generic in its
+matrix argument and specializes to the paper's propagator by taking
+A = (−it/ℏ)H. It uses `Matrix.tsum_apply` to extract coefficients
+and `Summable.sum_add_tsum_nat_add` to split the factorial series;
 the finite prefix vanishes by the graph-distance matrix-power theorem.
-The matrix norm is explicitly chosen as Mathlib's L-infinity induced
-operator norm (maximum absolute row-sum norm), and
-`Matrix.norm_apply_le_norm` plus `norm_pow` provide
-the coefficient and matrix-power norm estimates.
+The chosen norm is Mathlib's L-infinity induced operator norm, equal
+to the maximum absolute row-sum norm. The paper states `‖H‖ ≤ M`
+and calls this an operator-norm estimate, but does not further specify
+the underlying operator-space norm in Proposition 12.4. This module
+therefore makes one explicit valid choice; another norm convention
+requires a separate norm-comparison proof. `Matrix.norm_apply_le_norm`
+and `norm_pow` provide the entry and matrix-power estimates.
 
 The full scalar exponential-tail comparison in equation (139) is not
 yet proved. The remaining step is the factorial comparison
