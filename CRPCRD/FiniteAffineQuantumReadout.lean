@@ -1,4 +1,5 @@
 import Mathlib
+import CRPCRD.FiniteGeneralQuantumMeasurement
 
 /-!
 # Finite-dimensional affine quantum readouts and effect representation
