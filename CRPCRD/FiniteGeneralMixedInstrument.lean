@@ -184,7 +184,7 @@ theorem finitePosSemidef_ofReal_smul
     intro i j
     simp [Matrix.smul_apply, Complex.conj_ofReal, hA.isHermitian.apply]
   · intro ψ
-    simp only [Matrix.smul_mulVec, dotProduct_smul]
+    simp only [Matrix.smul_mulVec_assoc, dotProduct_smul]
     exact mul_nonneg (Complex.ofReal_nonneg.mpr hr) (hA.2 ψ)
 
 /-- Normalized conditional mixed state for a strictly positive
