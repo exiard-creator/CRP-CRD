@@ -205,7 +205,10 @@ warning: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:68:13: unused variable
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:147:6: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-⚠ [6729/6767] Replayed CRPCRD.FiniteRotationCommutant
+⚠ [6726/6767] Replayed CRPCRD.AbstractBranchWeightQuadratic
+warning: .\.\.\.\CRPCRD\AbstractBranchWeightQuadratic.lean:102:10: 'change w u + w v = w (r • e) + w (s • e)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [6730/6767] Replayed CRPCRD.FiniteRotationCommutant
 warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:165:38: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:168:38: this tactic is never executed
@@ -226,7 +229,7 @@ warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:195:41: this tactic is neve
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:195:41: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6730/6767] Replayed CRPCRD.FiniteThreeDimensionalBivectorClassification
+⚠ [6731/6767] Replayed CRPCRD.FiniteThreeDimensionalBivectorClassification
 warning: .\.\.\.\CRPCRD\FiniteThreeDimensionalBivectorClassification.lean:33:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: .\.\.\.\CRPCRD\FiniteThreeDimensionalBivectorClassification.lean:43:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
@@ -235,7 +238,7 @@ warning: .\.\.\.\CRPCRD\FiniteThreeDimensionalBivectorClassification.lean:121:31
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteThreeDimensionalBivectorClassification.lean:121:31: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6733/6767] Replayed CRPCRD.FiniteFourDimensionalBivectorNoReturn
+⚠ [6734/6767] Replayed CRPCRD.FiniteFourDimensionalBivectorNoReturn
 warning: .\.\.\.\CRPCRD\FiniteFourDimensionalBivectorNoReturn.lean:195:28: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteFourDimensionalBivectorNoReturn.lean:195:28: 'ring' tactic does nothing
@@ -284,13 +287,13 @@ warning: .\.\.\.\CRPCRD\FiniteFourDimensionalBivectorNoReturn.lean:272:28: this 
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteFourDimensionalBivectorNoReturn.lean:272:28: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6735/6767] Replayed CRPCRD.FiniteAlternatingPairFactorizationGeneral
+⚠ [6736/6767] Replayed CRPCRD.FiniteAlternatingPairFactorizationGeneral
 warning: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:98:4: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 info: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:135:4: Try this: ring_nf
 warning: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:222:5: unused variable `hzero`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6737/6767] Replayed CRPCRD.FiniteFactorialPhaseContrast
+⚠ [6738/6767] Replayed CRPCRD.FiniteFactorialPhaseContrast
 warning: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:29:5: unused variable `k₀`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:207:2: Try this: ring_nf
@@ -301,15 +304,15 @@ info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:249:2: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:277:2: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:286:2: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:295:2: Try this: ring_nf
-⚠ [6738/6767] Replayed CRPCRD.FiniteGeneralDimensionalBivectorNoReturn
+⚠ [6739/6767] Replayed CRPCRD.FiniteGeneralDimensionalBivectorNoReturn
 warning: .\.\.\.\CRPCRD\FiniteGeneralDimensionalBivectorNoReturn.lean:92:19: unused variable `hki`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\FiniteGeneralDimensionalBivectorNoReturn.lean:92:33: unused variable `hkj`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6741/6767] Replayed CRPCRD.FiniteObservationFiberClosure
+⚠ [6742/6767] Replayed CRPCRD.FiniteObservationFiberClosure
 warning: .\.\.\.\CRPCRD\FiniteObservationFiberClosure.lean:96:50: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6744/6767] Replayed CRPCRD.GeneralSymmetricImplicitConnection
+⚠ [6745/6767] Replayed CRPCRD.GeneralSymmetricImplicitConnection
 warning: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:424:15: unused variable `hn`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:429:15: unused variable `hn`
@@ -332,13 +335,13 @@ warning: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:968:17: unused v
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:1097:16: unused variable `hκ`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6747/6767] Replayed CRPCRD.GeneralGroupTransportPullback
+⚠ [6748/6767] Replayed CRPCRD.GeneralGroupTransportPullback
 warning: .\.\.\.\CRPCRD\GeneralGroupTransportPullback.lean:41:0: automatically included section variable(s) unused in theorem 'CRPCRD.Omnidirectional.groupPullbackEdgeTransport_comp':
   [Group G]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Group G] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6750/6767] Replayed CRPCRD.FiniteNodalDegreeBalance
+⚠ [6751/6767] Replayed CRPCRD.FiniteNodalDegreeBalance
 warning: .\.\.\.\CRPCRD\FiniteNodalDegreeBalance.lean:35:6: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteNodalDegreeBalance.lean:35:6: 'ring' tactic does nothing
@@ -349,23 +352,78 @@ warning: .\.\.\.\CRPCRD\FiniteNodalDegreeBalance.lean:44:6: 'ring' tactic does n
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\FiniteNodalDegreeBalance.lean:78:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6752/6767] Replayed CRPCRD.GeneralPathTransportedKernel
+⚠ [6753/6767] Replayed CRPCRD.GeneralPathTransportedKernel
 warning: .\.\.\.\CRPCRD\GeneralPathTransportedKernel.lean:96:5: unused variable `hclosed`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6760/6767] Replayed CRPCRD.FinitePairwiseCocycleCounterexample
+⚠ [6761/6767] Replayed CRPCRD.FinitePairwiseCocycleCounterexample
 warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:64:2: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: 'decide' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6762/6767] Built CRPCRD.AbstractBranchWeightQuadratic
-warning: .\.\.\.\CRPCRD\AbstractBranchWeightQuadratic.lean:102:10: 'change w u + w v = w (r • e) + w (s • e)' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-✖ [6763/6767] Building CRPCRD.FiniteVectorConnectionFeedback
+✖ [6763/6767] Building CRPCRD.FiniteDimensionalBranchWeightQuadratic
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDimensionalBranchWeightQuadratic.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDimensionalBranchWeightQuadratic.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDimensionalBranchWeightQuadratic.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDimensionalBranchWeightQuadratic.c --json
+error: .\.\.\.\CRPCRD\FiniteDimensionalBranchWeightQuadratic.lean:97:10: tactic 'rfl' failed, the left-hand side
+  w u + w v
+is not definitionally equal to the right-hand side
+  w (r • e) + w (s • e)
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : InnerProductSpace ℂ E
+inst✝ : FiniteDimensional ℂ E
+w : E → ℝ
+e f : E
+he : ‖e‖ = 1
+hf : ‖f‖ = 1
+hef : ⟪e, f⟫_ℂ = 0
+hunitary : ∀ (U : E ≃ₗᵢ[ℂ] E) (x : E), w (U x) = w x
+horthAdd : ∀ (x y : E), ⟪x, y⟫_ℂ = 0 → w (x + y) = w x + w y
+r s : ℝ
+hr : 0 ≤ r
+hs : 0 ≤ s
+u : E := r • e
+v : E := s • f
+huv : ⟪u, v⟫_ℂ = 0
+hpyth : ‖u + v‖ * ‖u + v‖ = ‖u‖ * ‖u‖ + ‖v‖ * ‖v‖
+hnormu : ‖u‖ = r
+hnormv : ‖v‖ = s
+hsumSq : ‖u + v‖ ^ 2 = r ^ 2 + s ^ 2
+hnormsum : ‖u + v‖ = √(r ^ 2 + s ^ 2)
+hinv : ∀ (x y : E), ‖x‖ = ‖y‖ → w x = w y
+htargetNorm : ‖√(r ^ 2 + s ^ 2) • e‖ = ‖u + v‖
+hradial : w (u + v) = w (√(r ^ 2 + s ^ 2) • e)
+⊢ w u + w v = w (r • e) + w (s • e)
+error: .\.\.\.\CRPCRD\FiniteDimensionalBranchWeightQuadratic.lean:129:16: function expected at
+  finrank
+term has type
+  ?m.9943
+error: Lean exited with code 1
+✖ [6764/6767] Building CRPCRD.FiniteVectorConnectionFeedback
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteVectorConnectionFeedback.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteVectorConnectionFeedback.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteVectorConnectionFeedback.c --json
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:680:16: typeclass instance problem is stuck, it is often due to metavariables
-  SubtractionCommMonoid ?m.48801
+error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:680:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ∑ x ∈ ?m.43276, (?m.43277 x - ?m.43278 x)
+m : ℕ
+A : Fin m → Fin m → ℝ
+r lam M : ℝ
+hr0 : 0 ≤ r
+hrow : ∀ (i : Fin m), ∑ j, |A i j| ≤ r
+hM : 0 ≤ M
+a b : Fin m → ℝ
+f : ℕ → Fin m → ℝ
+hinit : ∀ (i : Fin m), |a i - b i| ≤ M
+n : ℕ
+ih :
+  ∀ (i : Fin m),
+    |finiteCoupledConnectionForcedTrajectory A lam a f n i - finiteCoupledConnectionForcedTrajectory A lam b f n i| ≤
+      r ^ n * M
+i : Fin m
+hB : 0 ≤ r ^ n * M
+⊢ ∑ j, A i j * finiteCoupledConnectionForcedTrajectory A lam a f n j + lam * f n i -
+      (∑ j, A i j * finiteCoupledConnectionForcedTrajectory A lam b f n j + lam * f n i) =
+    ∑ x,
+      A i x *
+        (finiteCoupledConnectionForcedTrajectory A lam a f n x - finiteCoupledConnectionForcedTrajectory A lam b f n x)
 warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:903:8: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:909:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
@@ -377,3 +435,7 @@ note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:963:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 error: Lean exited with code 1
+Some required builds logged failures:
+- CRPCRD.FiniteDimensionalBranchWeightQuadratic
+- CRPCRD.FiniteVectorConnectionFeedback
+error: build failed
