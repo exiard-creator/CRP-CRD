@@ -137,6 +137,7 @@ theorem finiteConnectionMemoryFactor_le_inv_one_sub
   induction n with
   | zero =>
       simp [finiteConnectionMemoryFactor]
+      exact le_of_lt hr1
   | succ n ih =>
       rw [finiteConnectionMemoryFactor]
       calc
@@ -524,9 +525,10 @@ theorem finiteConnectionTrajectory_constant_readout_error_nonincreasing
   intro n
   rw [finiteConnectionTrajectory_constant_readout_error_nonneg
     r lam a₀ J hr hr0 n]
-  exact mul_le_mul_of_nonneg_right
-    (finiteConnectionDampingPower_le_one r hr0 hr1 n)
-    (abs_nonneg (a₀ - finiteConnectionEquilibrium r lam J))
+  simpa only [one_mul] using
+    (mul_le_mul_of_nonneg_right
+      (finiteConnectionDampingPower_le_one r hr0 hr1 n)
+      (abs_nonneg (a₀ - finiteConnectionEquilibrium r lam J)))
 
 
 /-- A concrete uniform stability estimate for feedback driven by a
