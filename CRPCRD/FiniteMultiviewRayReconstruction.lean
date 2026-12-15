@@ -919,6 +919,146 @@ theorem finiteVisibilityRayCoverage_of_two_nonparallel
   simp
 
 
+
+/-- Strict minimization of the original equation-(44) residual
+objective follows from the exact expansion and positive definiteness. -/
+theorem finiteMultiviewRayObjective_strict_minimum
+    {n : ℕ} (D : FiniteMultiviewRayData n)
+    (xstar : Vec3)
+    (hself : ∀ u v,
+      dot3 (finiteMultiviewRayInformation D u) v =
+        dot3 u (finiteMultiviewRayInformation D v))
+    (hpositive : ∀ e, e ≠ 0 →
+      0 < dot3 (finiteMultiviewRayInformation D e) e)
+    (hnormal :
+      finiteMultiviewRayInformation D xstar =
+        finiteMultiviewRayRightHandSide D) :
+    ∀ x, x ≠ xstar →
+      finiteMultiviewRayObjective D xstar <
+        finiteMultiviewRayObjective D x := by
+  intro x hne
+  have he : x - xstar ≠ 0 := by
+    intro hz
+    apply hne
+    exact sub_eq_zero.mp hz
+  have hpos := hpositive (x - xstar) he
+  have hdiff := finiteMultiviewObjective_difference
+    (finiteMultiviewRayInformation D)
+    (finiteMultiviewRayRightHandSide D) xstar x hself hnormal
+  rw [finiteMultiviewRayObjective_eq_normalObjective_add_constant D x,
+    finiteMultiviewRayObjective_eq_normalObjective_add_constant D xstar]
+  unfold finiteMultiviewRayNormalObjective finiteMultiviewObjective
+  linarith
+
+/-- Strict minimization of the original equation-(47) visibility
+objective follows from the exact expansion and positive definiteness. -/
+theorem finiteVisibilityRayObjective_strict_minimum
+    {n : ℕ} (D : FiniteVisibilityWeightedRayData n)
+    (xstar : Vec3)
+    (hself : ∀ u v,
+      dot3 (finiteVisibilityRayInformation D u) v =
+        dot3 u (finiteVisibilityRayInformation D v))
+    (hpositive : ∀ e, e ≠ 0 →
+      0 < dot3 (finiteVisibilityRayInformation D e) e)
+    (hnormal :
+      finiteVisibilityRayInformation D xstar =
+        finiteVisibilityRayRightHandSide D) :
+    ∀ x, x ≠ xstar →
+      finiteVisibilityRayObjective D xstar <
+        finiteVisibilityRayObjective D x := by
+  intro x hne
+  have he : x - xstar ≠ 0 := by
+    intro hz
+    apply hne
+    exact sub_eq_zero.mp hz
+  have hpos := hpositive (x - xstar) he
+  have hdiff := finiteMultiviewObjective_difference
+    (finiteVisibilityRayInformation D)
+    (finiteVisibilityRayRightHandSide D) xstar x hself hnormal
+  rw [finiteVisibilityRayObjective_eq_normalObjective_add_constant D x,
+    finiteVisibilityRayObjective_eq_normalObjective_add_constant D xstar]
+  unfold finiteVisibilityRayNormalObjective finiteMultiviewObjective
+  linarith
+
+/-- Left-inverse identity for the finite positive-definite information
+operator. -/
+theorem finiteRayGaussianCovariance_left_inverse
+    (H : Vec3 →ₗ[ℝ] Vec3)
+    (hpositive : ∀ e, e ≠ 0 → 0 < dot3 (H e) e)
+    (x : Vec3) :
+    finiteRayGaussianCovariance H hpositive (H x) = x := by
+  simp [finiteRayGaussianCovariance]
+
+/-- The inverse of a self-adjoint positive-definite information
+operator is self-adjoint. -/
+theorem finiteRayGaussianCovariance_selfAdjoint
+    (H : Vec3 →ₗ[ℝ] Vec3)
+    (hpositive : ∀ e, e ≠ 0 → 0 < dot3 (H e) e)
+    (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
+    (u v : Vec3) :
+    dot3 (finiteRayGaussianCovariance H hpositive u) v =
+      dot3 u (finiteRayGaussianCovariance H hpositive v) := by
+  calc
+    dot3 (finiteRayGaussianCovariance H hpositive u) v =
+        dot3 (finiteRayGaussianCovariance H hpositive u)
+          (H (finiteRayGaussianCovariance H hpositive v)) := by
+            rw [finiteRayGaussianCovariance_right_inverse]
+    _ = dot3
+          (H (finiteRayGaussianCovariance H hpositive u))
+          (finiteRayGaussianCovariance H hpositive v) :=
+        (hself _ _).symm
+    _ = dot3 u (finiteRayGaussianCovariance H hpositive v) := by
+          rw [finiteRayGaussianCovariance_right_inverse]
+
+/-- Algebraic interface for a finite independent-Gaussian information
+model. Each whitened ray score contributes the same operator to
+Fisher information and score covariance; independence is represented
+by additivity of the score covariance over the finite ray family.
+This is a finite covariance identity interface, not a probability
+density/integration formalization. -/
+structure FiniteGaussianInformationModel (n : ℕ) where
+  rayInformation : Fin n → Vec3 →ₗ[ℝ] Vec3
+  information : Vec3 →ₗ[ℝ] Vec3
+  scoreCovariance : Vec3 →ₗ[ℝ] Vec3
+  information_eq_sum :
+    information = ∑ q : Fin n, rayInformation q
+  scoreCovariance_eq_sum :
+    scoreCovariance = ∑ q : Fin n, rayInformation q
+
+/-- The independent finite score covariance equals the Fisher
+information operator by finite additivity of independent ray scores. -/
+theorem finiteGaussianInformationModel_scoreCovariance_eq_information
+    {n : ℕ} (M : FiniteGaussianInformationModel n) :
+    M.scoreCovariance = M.information := by
+  rw [M.scoreCovariance_eq_sum, M.information_eq_sum]
+
+/-- Covariance of the linear estimator H⁻¹ times the aggregate score:
+H⁻¹ Cov(score) (H⁻¹)ᵀ. The transpose is represented by the same
+inverse because the information operator is self-adjoint. -/
+def finiteGaussianEstimatorCovariance
+    {n : ℕ} (M : FiniteGaussianInformationModel n)
+    (hpositive : ∀ e, e ≠ 0 →
+      0 < dot3 (M.information e) e) : Vec3 →ₗ[ℝ] Vec3 :=
+  (finiteRayGaussianCovariance M.information hpositive).comp
+    (M.scoreCovariance.comp
+      (finiteRayGaussianCovariance M.information hpositive))
+
+/-- Algebraic covariance identity for the finite independent-Gaussian
+information model: the linear least-squares estimator has covariance
+H⁻¹. This proves the covariance operator identity without claiming
+a Gaussian density or integral theorem. -/
+theorem finiteGaussianEstimatorCovariance_eq_inverse
+    {n : ℕ} (M : FiniteGaussianInformationModel n)
+    (hpositive : ∀ e, e ≠ 0 →
+      0 < dot3 (M.information e) e)
+    (x : Vec3) :
+    finiteGaussianEstimatorCovariance M hpositive x =
+      finiteRayGaussianCovariance M.information hpositive x := by
+  simp [finiteGaussianEstimatorCovariance,
+    finiteGaussianInformationModel_scoreCovariance_eq_information,
+    finiteRayGaussianCovariance_left_inverse]
+
+
 end
 
 end CRPCRD.Omnidirectional
