@@ -1355,6 +1355,33 @@ theorem finiteVisibilityRay_error_bound_norm
   nlinarith [hsq, hsq']
 
 
+
+/-- Divided form of equation (50): the Euclidean reconstruction error
+is at most the forcing norm divided by the least information
+eigenvalue. -/
+theorem finiteVisibilityRay_error_bound_norm_div
+    {n : ℕ} (D : FiniteVisibilityWeightedRayData n)
+    (xstar xhat : Vec3) (epsilon : Fin n → Vec3)
+    (hpositive : ∀ e, e ≠ 0 →
+      0 < dot3 (finiteVisibilityRayInformation D e) e)
+    (herror :
+      finiteVisibilityRayInformation D xhat -
+        finiteVisibilityRayInformation D xstar =
+          -finiteVisibilityRayErrorForcing D epsilon) :
+    Real.sqrt (normSq3 (xhat - xstar)) ≤
+      Real.sqrt (normSq3 (finiteVisibilityRayErrorForcing D epsilon)) /
+        finiteVec3SmallestEigenvalue
+          (finiteVisibilityRayInformation D)
+          (finiteVisibilityRayInformation_selfAdjoint D) := by
+  have hm := finiteVec3SmallestEigenvalue_pos
+    (finiteVisibilityRayInformation D)
+    (finiteVisibilityRayInformation_selfAdjoint D) hpositive
+  have hbound := finiteVisibilityRay_error_bound_norm
+    D xstar xhat epsilon hpositive herror
+  rw [le_div_iff₀ hm]
+  nlinarith [hbound]
+
+
 end
 
 end CRPCRD.Omnidirectional
