@@ -1,0 +1,236 @@
+import Mathlib
+
+/-!
+# Finite-dimensional affine quantum readouts and effect representation
+
+This module addresses the finite-dimensional matrix core of Section 8,
+Theorem 8.17 and Corollary 8.18 of "Complementary Relational Dynamics
+and Three-Dimensional Closure".
+
+A readout is represented together with its complex-linear extension
+from the Hermitian matrix space to all matrices. Its star-compatibility
+and pure-state probability bounds are explicit hypotheses. The module
+constructs the representing matrix from the values on matrix units,
+proves the trace-pairing representation, and records the polarization
+identity showing that pure rank-one restrictions determine all matrix
+coefficients uniquely.
+
+This does not yet prove that every abstract affine function defined
+only on trace-one density matrices admits such a complex-linear
+extension. That affine-extension lemma is a remaining obligation
+before claiming the unrestricted formulation of Theorem 8.17.
+All matrices are finite-dimensional. No infinite-dimensional result
+is included. This module has not been checked by a Lean build.
+-/
+
+namespace CRPCRD
+
+open scoped Matrix ComplexOrder
+
+noncomputable section
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- A finite-dimensional density matrix. -/
+structure FiniteGeneralDensityState (ι : Type*) [Fintype ι]
+    [DecidableEq ι] where
+  matrix : Matrix ι ι ℂ
+  positive : Matrix.PosSemidef matrix
+  trace_one : Matrix.trace matrix = 1
+
+/-- A complex-linear extension of a scalar probability readout.
+The star law makes its restriction to Hermitian matrices real.
+The pure-state bounds encode positivity and normalization. -/
+structure FiniteAffineQuantumReadout (ι : Type*) [Fintype ι]
+    [DecidableEq ι] where
+  functional : Matrix ι ι ℂ →ₗ[ℂ] ℂ
+  star_compatible : ∀ A, functional Aᴴ = star (functional A)
+  pure_nonneg : ∀ ψ : ι → ℂ,
+    0 ≤ functional (Matrix.vecMulVec ψ (star ψ))
+  pure_le_normSq : ∀ ψ : ι → ℂ,
+    functional (Matrix.vecMulVec ψ (star ψ)) ≤
+      dotProduct (star ψ) ψ
+
+/-- The readout value on a density matrix. -/
+def finiteAffineQuantumReadoutValue
+    (R : FiniteAffineQuantumReadout ι)
+    (ρ : FiniteGeneralDensityState ι) : ℝ :=
+  (R.functional ρ.matrix).re
+
+/-- The linear extension is real-valued on Hermitian matrices. -/
+theorem finiteAffineQuantumReadout_real_on_hermitian
+    (R : FiniteAffineQuantumReadout ι)
+    (A : Matrix ι ι ℂ) (hA : A.IsHermitian) :
+    (R.functional A).im = 0 := by
+  have h := R.star_compatible A
+  rw [hA.eq] at h
+  exact Complex.conj_eq_iff_im.mp h.symm
+
+/-- The density-state readout is affine under real convex mixtures.
+The matrix on the right is the corresponding convex mixture. -/
+theorem finiteAffineQuantumReadout_affine
+    (R : FiniteAffineQuantumReadout ι)
+    (ρ σ : FiniteGeneralDensityState ι) (t : ℝ) :
+    (R.functional (t • ρ.matrix + (1 - t) • σ.matrix)).re =
+      t * (R.functional ρ.matrix).re +
+        (1 - t) * (R.functional σ.matrix).re := by
+  simp only [map_add, map_smul, Complex.add_re, Complex.real_smul,
+    Complex.ofReal_re]
+  ring
+
+/-- Matrix reconstructed from the linear readout on matrix units.
+The transposed matrix-unit index is chosen for the trace pairing
+Tr(A E). -/
+def finiteAffineReadoutEffect
+    (R : FiniteAffineQuantumReadout ι) : Matrix ι ι ℂ :=
+  fun i j => R.functional (Matrix.stdBasisMatrix j i 1)
+
+/-- The linear readout is exactly the trace pairing with its
+reconstructed matrix. -/
+theorem finiteAffineReadout_trace_representation
+    (R : FiniteAffineQuantumReadout ι) (A : Matrix ι ι ℂ) :
+    R.functional A =
+      Matrix.trace (A * finiteAffineReadoutEffect R) := by
+  rw [Matrix.matrix_eq_sum_stdBasisMatrix A]
+  simp only [map_sum]
+  calc
+    (∑ i, ∑ j, R.functional
+      (Matrix.stdBasisMatrix i j (A i j))) =
+        ∑ i, ∑ j, A i j *
+          R.functional (Matrix.stdBasisMatrix i j 1) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            apply Finset.sum_congr rfl
+            intro j hj
+            rw [← Matrix.smul_stdBasisMatrix]
+            simp [map_smul, smul_eq_mul]
+    _ = Matrix.trace (A * finiteAffineReadoutEffect R) := by
+      simp [finiteAffineReadoutEffect, Matrix.trace, Matrix.mul_apply,
+        Finset.sum_comm]
+
+/-- The representing matrix is Hermitian, as forced by
+star-compatibility of the scalar readout. -/
+theorem finiteAffineReadoutEffect_isHermitian
+    (R : FiniteAffineQuantumReadout ι) :
+    (finiteAffineReadoutEffect R).IsHermitian := by
+  ext i j
+  change R.functional (Matrix.stdBasisMatrix j i 1) =
+    star (R.functional (Matrix.stdBasisMatrix i j 1))
+  have h := R.star_compatible (Matrix.stdBasisMatrix i j 1)
+  simpa using h
+
+/-- The trace pairing with a rank-one pure-state matrix is the
+quadratic Born expression. -/
+theorem finiteTrace_rankOne_mul
+    (E : Matrix ι ι ℂ) (ψ : ι → ℂ) :
+    Matrix.trace (Matrix.vecMulVec ψ (star ψ) * E) =
+      dotProduct (star ψ) (E *ᵥ ψ) := by
+  simp [Matrix.trace, Matrix.mul_apply, Matrix.vecMulVec,
+    Matrix.mulVec, dotProduct, Finset.sum_comm,
+    Finset.mul_sum, Finset.sum_mul, mul_assoc, mul_comm, mul_left_comm]
+
+/-- Pure-state restrictions of the affine readout are exactly the
+quadratic form of its reconstructed effect. -/
+theorem finiteAffineReadout_pure_trace
+    (R : FiniteAffineQuantumReadout ι) (ψ : ι → ℂ) :
+    R.functional (Matrix.vecMulVec ψ (star ψ)) =
+      dotProduct (star ψ) (finiteAffineReadoutEffect R *ᵥ ψ) := by
+  rw [finiteAffineReadout_trace_representation]
+  exact finiteTrace_rankOne_mul _ _
+
+/-- The reconstructed matrix is positive semidefinite. -/
+theorem finiteAffineReadoutEffect_posSemidef
+    (R : FiniteAffineQuantumReadout ι) :
+    Matrix.PosSemidef (finiteAffineReadoutEffect R) := by
+  refine ⟨finiteAffineReadoutEffect_isHermitian R, ?_⟩
+  intro ψ
+  have h := R.pure_nonneg ψ
+  rw [finiteAffineReadout_pure_trace] at h
+  exact h
+
+/-- The complement of the reconstructed effect is positive
+semidefinite, so the matrix is a Hermitian effect. -/
+theorem finiteAffineReadoutEffect_complement_posSemidef
+    (R : FiniteAffineQuantumReadout ι) :
+    Matrix.PosSemidef (1 - finiteAffineReadoutEffect R) := by
+  refine ⟨(finiteAffineReadoutEffect_isHermitian R).one.sub
+    (finiteAffineReadoutEffect_isHermitian R), ?_⟩
+  intro ψ
+  have h := R.pure_le_normSq ψ
+  rw [finiteAffineReadout_pure_trace] at h
+  have hsub :
+      dotProduct (star ψ)
+        ((1 - finiteAffineReadoutEffect R) *ᵥ ψ) =
+      dotProduct (star ψ) ψ -
+        dotProduct (star ψ) (finiteAffineReadoutEffect R *ᵥ ψ) := by
+    simp [Matrix.mulVec, dotProduct, Finset.sum_sub_distrib]
+  rw [hsub]
+  exact sub_nonneg.mpr h
+
+/-- The reconstructed effect packages as a general finite Hermitian
+effect. -/
+def finiteAffineReadout_asEffect
+    (R : FiniteAffineQuantumReadout ι) :
+    FiniteHermitianEffect ι where
+  toMatrix := finiteAffineReadoutEffect R
+  positive := finiteAffineReadoutEffect_posSemidef R
+  complement_positive :=
+    finiteAffineReadoutEffect_complement_posSemidef R
+
+/-- Polarization identity: every complex matrix unit is a linear
+combination of four rank-one pure-state matrices. This explicitly
+recovers off-diagonal matrix entries from pure-state readouts. -/
+theorem finiteMatrixUnit_polarization
+    (i j : ι) :
+    Matrix.stdBasisMatrix i j 1 =
+      (1 / 4 : ℂ) •
+        ((Matrix.vecMulVec
+            (Pi.single i 1 + Pi.single j 1)
+            (star (Pi.single i 1 + Pi.single j 1)) -
+          Matrix.vecMulVec
+            (Pi.single i 1 - Pi.single j 1)
+            (star (Pi.single i 1 - Pi.single j 1))) +
+          Complex.I •
+            (Matrix.vecMulVec
+              (Pi.single i 1 + Complex.I • Pi.single j 1)
+              (star (Pi.single i 1 + Complex.I • Pi.single j 1)) -
+            Matrix.vecMulVec
+              (Pi.single i 1 - Complex.I • Pi.single j 1)
+              (star (Pi.single i 1 - Complex.I • Pi.single j 1)))) := by
+  ext a b
+  simp [Matrix.vecMulVec, Matrix.stdBasisMatrix,
+    Pi.single_apply, Complex.I_mul, Complex.mul_I]
+  <;> ring
+
+/-- Two complex-linear readouts agreeing on every pure rank-one
+projector agree on every matrix. This is the finite-dimensional
+polarization/linear-span uniqueness step. -/
+theorem finiteAffineReadout_functional_unique_of_pure
+    (R S : FiniteAffineQuantumReadout ι)
+    (h : ∀ ψ : ι → ℂ,
+      R.functional (Matrix.vecMulVec ψ (star ψ)) =
+        S.functional (Matrix.vecMulVec ψ (star ψ))) :
+    R.functional = S.functional := by
+  apply LinearMap.ext
+  intro A
+  rw [Matrix.matrix_eq_sum_stdBasisMatrix A]
+  simp only [map_sum]
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  have hb :
+      R.functional (Matrix.stdBasisMatrix i j 1) =
+        S.functional (Matrix.stdBasisMatrix i j 1) := by
+    rw [← finiteMatrixUnit_polarization]
+    simp only [map_smul, map_add, map_sub]
+    rw [h (Pi.single i 1 + Pi.single j 1),
+      h (Pi.single i 1 - Pi.single j 1),
+      h (Pi.single i 1 + Complex.I • Pi.single j 1),
+      h (Pi.single i 1 - Complex.I • Pi.single j 1)]
+  rw [← Matrix.smul_stdBasisMatrix]
+  simp [map_smul, hb]
+
+end
+
+end CRPCRD
