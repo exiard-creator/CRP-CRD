@@ -122,3 +122,4 @@ import CRPCRD.FiniteGeneralMixedInstrument
 import CRPCRD.FiniteGeneralNaimarkIsometry
 
 import CRPCRD.FiniteGeneralKrausInstrument
+import CRPCRD.FiniteDensitySpectralMixture

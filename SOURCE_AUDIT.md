@@ -2624,3 +2624,15 @@ Scope remains finite-dimensional. The fully ancilla-amplified complete-positivit
 New module `CRPCRD/FiniteDensitySpectralDecomposition.lean` uses Mathlib 4.19.0's `Matrix.IsHermitian.spectral_theorem`, `eigenvectorUnitary`, and `PosSemidef.eigenvalues_nonneg` to expose unitary diagonalization of every finite density matrix, nonnegative eigenvalues, and the identity that the eigenvalues sum to one. This establishes the spectral-data part of the proposed proof route for Theorem 8.17. The remaining step is to package eigenvector columns as rank-one density states, prove their finite convex-mixture identity, and derive the finite-mixture formula from the paper's binary affine law (53); the unrestricted affine-readout theorem is not yet claimed.
 
 The arbitrary finite Kraus instrument module now additionally proves complete positivity by showing positivity after amplification with the identity on every finite-dimensional ancilla, and proves that each selective outcome map is trace-nonincreasing. Together with the already proved nonselective trace preservation, this covers the CP and trace claims in Proposition 8.20 at the finite-dimensional matrix level. The unitary apparatus extension for the general multi-Kraus isometry and the full-space unitary extension of the Naimark isometry remain open. The exact missing construction is an explicit isometric embedding of the input system as a subspace of an enlarged apparatus-system Euclidean space, followed by a bundled local isometry from that subspace to the Naimark/Kraus image, to which `finiteDimensional_localIsometry_extends` can be applied. No existing definitions or claims were modified, and `error/error.md` was not changed. These additions have not been verified by a Lean build.
+
+
+## Section 8 spectral rank-one decomposition — pending build
+
+New module `CRPCRD/FiniteDensitySpectralMixture.lean` adds:
+- the eigenvector-column map from the spectral unitary;
+- unit norm of each eigenvector column;
+- a normalized rank-one density operator for each eigenvector;
+- the exact finite spectral convex decomposition of an arbitrary finite density matrix;
+- the corresponding finite weighted readout identity for the pre-existing `FiniteAffineQuantumReadout` structure.
+
+The last identity uses the already supplied complex-linear functional. It is not a proof that an arbitrary density-domain affine map has such an extension. The finite-induction theorem from equation (53), including the zero-weight branch, and the unrestricted construction and uniqueness of the effect from only the affine density-domain data remain outstanding. The explicit embedded input subspace and local-isometry construction for the Naimark and general Kraus unitary extensions also remain outstanding. This batch is unverified pending a full Lean 4.19.0 / Mathlib 4.19.0 build. No existing declarations were edited. The user-managed `error/error.md` is untouched.
