@@ -200,10 +200,10 @@ theorem finiteWeightedGraphP123Generator_edgeCurrent
 /-- The generator of a finite weighted graph inherits total pair
 weight conservation from the existing general-Hermitian theorem. -/
 theorem finiteWeightedGraphP123_totalPairWeightDerivative_zero
-    {n : ℕ} (G : FiniteWeightedGraphP123 n) (hbar : ℝ)
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (hbar : ℝ) (hhbar : 0 < hbar)
     (ψ : Fin n → ℂ) :
     ∑ i, finiteQuantumDensityDerivative
-      (finiteWeightedGraphP123Generator G hbar) ψ i = 0 :=
+      (finiteWeightedGraphP123Generator G hbar hhbar) ψ i = 0 :=
   finiteQuantumTotalDensityDerivative_zero
     (finiteWeightedGraphP123Generator G hbar hhbar) ψ
     (finiteWeightedGraphP123Generator_hermitian G hbar hhbar)
