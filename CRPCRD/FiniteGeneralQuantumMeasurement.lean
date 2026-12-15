@@ -80,6 +80,66 @@ structure FiniteGeneralPOVM (ι : Type*) [Fintype ι] [DecidableEq ι]
   effects_positive : ∀ k, Matrix.PosSemidef (effects k)
   normalized : ∑ k, effects k = 1
 
+
+/-- Every outcome effect in a finite normalized positive family is
+a contraction: its complement is the sum of the other positive
+outcomes. -/
+theorem finiteGeneralPOVM_effect_complement_positive
+    {κ : Type*} [Fintype κ]
+    (M : FiniteGeneralPOVM ι κ) (k : κ) :
+    Matrix.PosSemidef (1 - M.effects k) := by
+  have hsumPos : ∀ s : Finset κ,
+      Matrix.PosSemidef (∑ j in s, M.effects j) := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty =>
+        simp
+        exact Matrix.PosSemidef.zero
+    | @insert a s ha ih =>
+        rw [Finset.sum_insert ha]
+        exact (M.effects_positive a).add ih
+  have hsum :
+      (∑ j in (Finset.univ.erase k), M.effects j) +
+        M.effects k = 1 := by
+    calc
+      (∑ j in (Finset.univ.erase k), M.effects j) + M.effects k =
+          ∑ j in (Finset.univ : Finset κ), M.effects j :=
+        Finset.sum_erase_add _ _ (Finset.mem_univ k)
+      _ = 1 := M.normalized
+  have hEq :
+      (∑ j in (Finset.univ.erase k), M.effects j) =
+        1 - M.effects k :=
+    (eq_sub_iff_add_eq).2 (by simpa [add_comm] using hsum)
+  rw [← hEq]
+  exact hsumPos (Finset.univ.erase k)
+
+/-- Package one normalized POVM outcome as a Hermitian effect with
+positive complement. -/
+def finiteGeneralPOVM_effect
+    {κ : Type*} [Fintype κ]
+    (M : FiniteGeneralPOVM ι κ) (k : κ) :
+    FiniteHermitianEffect ι where
+  toMatrix := M.effects k
+  positive := M.effects_positive k
+  complement_positive := finiteGeneralPOVM_effect_complement_positive M k
+
+/-- Every finite POVM outcome has a nonnegative pure-vector readout. -/
+theorem finiteGeneralPOVMReadout_nonneg
+    {κ : Type*} [Fintype κ]
+    (M : FiniteGeneralPOVM ι κ) (k : κ) (ψ : ι → ℂ) :
+    0 ≤ finiteGeneralPOVMReadout M k ψ :=
+  (finiteGeneralPOVM_effect M k).positive.re_dotProduct_nonneg ψ
+
+/-- Every finite POVM outcome readout is bounded by the input
+squared norm. -/
+theorem finiteGeneralPOVMReadout_le_normSq
+    {κ : Type*} [Fintype κ]
+    (M : FiniteGeneralPOVM ι κ) (k : κ) (ψ : ι → ℂ) :
+    finiteGeneralPOVMReadout M k ψ ≤
+      Complex.re (dotProduct (star ψ) ψ) :=
+  finiteHermitianEffectReadout_le_normSq
+    (finiteGeneralPOVM_effect M k) ψ
+
 /-- A POVM outcome probability for a finite pure input vector. -/
 def finiteGeneralPOVMReadout
     {κ : Type*} [Fintype κ]
