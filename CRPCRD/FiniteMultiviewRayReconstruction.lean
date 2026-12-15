@@ -17,7 +17,8 @@ positive definite; it does not assume that nominal angular coverage
 alone guarantees nondegeneracy.
 
 Definition 6.3 uses posterior visibility π_q ∈ [0,1], a positive
-precision operator W_q on the transverse plane, and a calibrated
+precision operator W_q represented by a self-adjoint extension to ℝ³
+that is strictly positive on the transverse plane, and a calibrated
 transverse correction e_q. Its objective is
 Σ_q π_q (P_q(X-c_q)-e_q)ᵀ W_q (P_q(X-c_q)-e_q), with
 H_occ = Σ_q π_q P_qᵀ W_q P_q and
@@ -160,8 +161,10 @@ theorem finiteMultiviewRay_normal_equation_unique
     (finiteMultiviewRayRightHandSide D)
     hself hpositive
 
-/-- A precision operator is self-adjoint and strictly positive on
-nonzero vectors in the transverse plane. -/
+/-- A full-space self-adjoint extension of the transverse precision
+operator, required to be strictly positive on nonzero vectors in the
+transverse plane. Its action outside that plane is not used by the
+projected information operator. -/
 structure FiniteTransversePrecision where
   apply : Vec3 →ₗ[ℝ] Vec3
   selfAdjoint : ∀ u v, dot3 (apply u) v = dot3 u (apply v)
