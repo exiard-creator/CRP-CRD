@@ -273,8 +273,10 @@ theorem finiteAffineQuantumReadoutValue_mem_Icc
   constructor
   · rw [hValue]
     exact hLower
-  · rw [← hUpper]
-    exact hUpperTrace
+  · have hprob : 0 ≤ 1 - finiteAffineQuantumReadoutValue R ρ := by
+      rw [← hUpper]
+      exact hUpperTrace
+    linarith
 
 /-- Polarization identity: every complex matrix unit is a linear
 combination of four rank-one pure-state matrices. This explicitly
