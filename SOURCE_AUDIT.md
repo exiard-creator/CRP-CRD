@@ -2529,3 +2529,24 @@ The continuum-limit argument in Proposition 12.5 is not included.
 This batch is unverified and awaits the next full Lean 4.19.0 /
 Mathlib 4.19.0 build. The successful build at `ed97643` predates
 this batch and does not verify it.
+
+## Second paper, Section 6 — finite multiview stereopsis (in progress)
+
+Source: Omnidirectional Complementary Relational Dynamics, Section 6, Definition 6.1 / Proposition 6.2 / Definition 6.3 / Theorem 6.4, equations (42)–(51), PDF pp. 12–13.
+
+CRPCRD/FiniteMultiviewRayReconstruction.lean introduces finite calibrated ray data with unit directions r_q, centers c_q, nonnegative correspondence weights w_q, and the transverse projector P_q = I-r_q r_qᵀ. It defines the exact finite residual objective in (44), information operator and right hand side in (45), and the normal-equation quadratic. The Proposition 6.2 uniqueness theorem is conditional on self-adjointness and strict positive definiteness of the assembled information operator; the paper's degeneracy warning is retained rather than replaced by a full-angular-coverage assumption.
+
+For Definition 6.3, the module separately encodes posterior visibility probabilities π_q ∈ [0,1], transverse precision operators W_q (self-adjoint and positive on nonzero transverse vectors), and calibrated transverse corrections e_q. It defines the exact weighted residual objective (47), information operator and right-hand side (48), and the equation-(51) forcing vector. Certified occlusion is represented by π_q=0.
+
+Theorem 6.4 is only partially formalized at this stage:
+- Conditional uniqueness of the normal-equation quadratic follows from the existing finite positive-definite normal-equation theorem.
+- A squared-norm error estimate is proved from a supplied coercivity lower bound m, and the error equation uses the exact visibility-weighted forcing expression.
+- The Gaussian covariance operator is defined as the inverse of the finite positive-definite information operator, with the inverse identity proved.
+
+Remaining proof obligations (not silently assumed or weakened):
+1. Prove that the explicitly defined ray residual objective (44) differs from its normal-equation quadratic by an x-independent constant, and likewise connect (47) to (48).
+2. Derive self-adjointness and positive definiteness of the assembled operators from the stated ray/precision data plus an explicit nondegenerate geometric coverage condition.
+3. Identify the coercivity constant m with the smallest eigenvalue λ_min(H_occ) and derive the unsquared norm form of (50) directly.
+4. Formalize the independent Gaussian information model and derive its covariance as H_occ⁻¹, rather than only defining the inverse-information operator.
+
+No continuous-camera, continuum-angular, or arbitrary binary-mixture marginalization claim is included. The finite model is not build-verified; the successful historical build at ed97643 predates this module and does not verify it.
