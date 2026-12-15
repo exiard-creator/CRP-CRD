@@ -1080,3 +1080,6 @@ The outcome-labelled pointer projections are also pairwise orthogonal: applying 
 
 
 - `CRPCRD/FiniteGeneralNaimarkIsometry.lean` — Bundles the square-root Kraus amplitude family as a complex-linear map between finite-dimensional Euclidean Hilbert spaces and states the norm-preserving `LinearIsometry` construction, with inner-product preservation. The existing local-isometry extension theorem is reused in a generic extension step. The remaining task is to construct the embedded input-sector submodule and identify its restricted Naimark map with this isometry, so the actual unitary dilation is not yet complete.
+
+
+The finite affine-readout module now also proves the trace-pairing formula for the scalar value on every density matrix and its probability interval [0,1], using positive square roots of the effect and its complement. A pure-state polarization uniqueness theorem identifies the representing matrix uniquely from all rank-one pure-state restrictions.
