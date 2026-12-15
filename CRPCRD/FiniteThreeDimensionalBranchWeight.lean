@@ -69,7 +69,7 @@ theorem dot3_add_left (u v w : Vec3) :
   ring
 
 /-- The inner product is additive in its second coordinate vector. -/
-theorem dot3_add_right (u v w : Vec3) :
+theorem dot3_add_right_branchWeight3 (u v w : Vec3) :
     dot3 u (v + w) = dot3 u v + dot3 u w := by
   simp [dot3]
   ring

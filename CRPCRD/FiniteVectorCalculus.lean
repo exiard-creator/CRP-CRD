@@ -48,16 +48,16 @@ theorem finiteCurl_finiteGradient_eq_zero
     D.commute_xy, D.commute_xz, D.commute_yz]
 
 /-- Discrete divergence of a three-component field. -/
-def finiteDivergence {V : Type*} [AddCommGroup V] [Module ℝ V]
+def finiteVectorDivergence {V : Type*} [AddCommGroup V] [Module ℝ V]
     (D : CommutingLinearDifferences V) (F : V × V × V) : V :=
   D.dx F.1 + D.dy F.2.1 + D.dz F.2.2
 
 /-- For commuting differences, the divergence of a curl is zero. -/
-theorem finiteDivergence_finiteCurl_eq_zero
+theorem finiteVectorDivergence_finiteCurl_eq_zero
     {V : Type*} [AddCommGroup V] [Module ℝ V]
     (D : CommutingLinearDifferences V) (F : V × V × V) :
-    finiteDivergence D (finiteCurl D F) = 0 := by
-  simp [finiteDivergence, finiteCurl]
+    finiteVectorDivergence D (finiteCurl D F) = 0 := by
+  simp [finiteVectorDivergence, finiteCurl]
   rw [D.commute_xy F.2.2, D.commute_xz F.2.1, D.commute_yz F.1]
   abel
 
@@ -79,20 +79,20 @@ theorem finiteCurl_smul
   ext <;> simp [finiteCurl, map_smul, smul_sub, smul_neg, smul_add]
 
 /-- The discrete divergence is additive. -/
-theorem finiteDivergence_add
+theorem finiteVectorDivergence_add
     {V : Type*} [AddCommGroup V] [Module ℝ V]
     (D : CommutingLinearDifferences V)
     (F G : V × V × V) :
-    finiteDivergence D (F + G) =
-      finiteDivergence D F + finiteDivergence D G := by
-  simp [finiteDivergence, map_add, add_assoc, add_left_comm, add_comm]
+    finiteVectorDivergence D (F + G) =
+      finiteVectorDivergence D F + finiteVectorDivergence D G := by
+  simp [finiteVectorDivergence, map_add, add_assoc, add_left_comm, add_comm]
 
 /-- The discrete divergence is homogeneous. -/
-theorem finiteDivergence_smul
+theorem finiteVectorDivergence_smul
     {V : Type*} [AddCommGroup V] [Module ℝ V]
     (D : CommutingLinearDifferences V) (r : ℝ)
     (F : V × V × V) :
-    finiteDivergence D (r • F) = r • finiteDivergence D F := by
-  simp [finiteDivergence, map_smul, smul_add]
+    finiteVectorDivergence D (r • F) = r • finiteVectorDivergence D F := by
+  simp [finiteVectorDivergence, map_smul, smul_add]
 
 end CRPCRD
