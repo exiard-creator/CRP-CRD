@@ -359,34 +359,13 @@ warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: this tact
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: 'decide' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-✖ [6762/6767] Building CRPCRD.AbstractBranchWeightQuadratic
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\AbstractBranchWeightQuadratic.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\AbstractBranchWeightQuadratic.olean -i .\.\.lake\build\lib\lean\CRPCRD\AbstractBranchWeightQuadratic.ilean -c .\.\.lake\build\ir\CRPCRD\AbstractBranchWeightQuadratic.c --json
-error: .\.\.\.\CRPCRD\AbstractBranchWeightQuadratic.lean:104:10: no goals to be solved
-error: Lean exited with code 1
-✖ [6764/6767] Building CRPCRD.FiniteVectorConnectionFeedback
+⚠ [6762/6767] Built CRPCRD.AbstractBranchWeightQuadratic
+warning: .\.\.\.\CRPCRD\AbstractBranchWeightQuadratic.lean:102:10: 'change w u + w v = w (r • e) + w (s • e)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+✖ [6763/6767] Building CRPCRD.FiniteVectorConnectionFeedback
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteVectorConnectionFeedback.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteVectorConnectionFeedback.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteVectorConnectionFeedback.c --json
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:677:78: unsolved goals
-m : ℕ
-A : Fin m → Fin m → ℝ
-r lam M : ℝ
-hr0 : 0 ≤ r
-hrow : ∀ (i : Fin m), ∑ j, |A i j| ≤ r
-hM : 0 ≤ M
-a b : Fin m → ℝ
-f : ℕ → Fin m → ℝ
-hinit : ∀ (i : Fin m), |a i - b i| ≤ M
-n : ℕ
-ih :
-  ∀ (i : Fin m),
-    |finiteCoupledConnectionForcedTrajectory A lam a f n i - finiteCoupledConnectionForcedTrajectory A lam b f n i| ≤
-      r ^ n * M
-i : Fin m
-hB : 0 ≤ r ^ n * M
-⊢ ∑ x, A i x * finiteCoupledConnectionForcedTrajectory A lam a f n x -
-      ∑ x, A i x * finiteCoupledConnectionForcedTrajectory A lam b f n x =
-    ∑ x,
-      (A i x * finiteCoupledConnectionForcedTrajectory A lam a f n x -
-        A i x * finiteCoupledConnectionForcedTrajectory A lam b f n x)
+error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:680:16: typeclass instance problem is stuck, it is often due to metavariables
+  SubtractionCommMonoid ?m.48801
 warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:903:8: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:909:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
@@ -398,8 +377,3 @@ note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:963:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 error: Lean exited with code 1
-Some required builds logged failures:
-- CRPCRD.AbstractBranchWeightQuadratic
-- CRPCRD.FiniteVectorConnectionFeedback
-error: build failed
-PS C:\Users\dien1\OneDri
