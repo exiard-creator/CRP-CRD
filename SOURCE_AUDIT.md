@@ -2607,3 +2607,6 @@ A third module, `FiniteGeneralNaimarkIsometry.lean`, now bundles the outcome-lab
 
 
 Additional mixed-state conclusions in `FiniteAffineQuantumReadout.lean`: the value on any finite density matrix is explicitly `Re Tr(ρE)`; its interval bound [0,1] is derived by applying trace positivity to the positive matrices (E^{1/2}ρE^{1/2}) and ((I-E)^{1/2}ρ(I-E)^{1/2}). The polarization identity is used to prove uniqueness of the reconstructed effect from agreement on every pure rank-one projector. These results remain conditional on the complex-linear extension data described above.
+
+
+The bundled Naimark isometry module also proves the per-outcome compression identity `Kₖ†Kₖ=Eₖ`. Together with the outcome-labelled lift, its isometry identity, the sector probability identity, and the existing idempotent/orthogonal pointer selectors, this gives the finite direct-sum dilation data. The separate unitary extension of an embedded input sector remains the open extension step.
