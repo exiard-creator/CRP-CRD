@@ -1083,3 +1083,6 @@ The outcome-labelled pointer projections are also pairwise orthogonal: applying 
 
 
 The finite affine-readout module now also proves the trace-pairing formula for the scalar value on every density matrix and its probability interval [0,1], using positive square roots of the effect and its complement. A pure-state polarization uniqueness theorem identifies the representing matrix uniquely from all rank-one pure-state restrictions.
+
+
+The finite Naimark isometry module additionally proves the per-outcome compression identity (K_k^dagger K_k=E_k), complementing the already defined orthogonal pointer-sector selectors and sector probability identity.
