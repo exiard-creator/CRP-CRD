@@ -101,7 +101,6 @@ theorem abstractRadialProfile_orthogonal_add
             abstractNonnegativeRadialProfile_of_nonneg w e s hs]
           change w u + w v = w (r • e) + w (s • e)
           rw [hradialv]
-          rfl
 
 /-- Abstract Theorem 8.14: if the unitary group is transitive on norm
 spheres and an orthogonal unit direction is available, then every

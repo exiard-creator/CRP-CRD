@@ -361,11 +361,81 @@ warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: 'decide' 
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 ✖ [6762/6767] Building CRPCRD.AbstractBranchWeightQuadratic
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\AbstractBranchWeightQuadratic.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\AbstractBranchWeightQuadratic.olean -i .\.\.lake\build\lib\lean\CRPCRD\AbstractBranchWeightQuadratic.ilean -c .\.\.lake\build\ir\CRPCRD\AbstractBranchWeightQuadratic.c --json
-error: .\.\.\.\CRPCRD\AbstractBranchWeightQuadratic.lean:104:10: no goals to be solved
+error: .\.\.\.\CRPCRD\AbstractBranchWeightQuadratic.lean:97:10: tactic 'rfl' failed, the left-hand side
+  w u + w v
+is not definitionally equal to the right-hand side
+  w (r • e) + w (s • e)
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℂ E
+w : E → ℝ
+e f : E
+he : ‖e‖ = 1
+hf : ‖f‖ = 1
+hef : ⟪e, f⟫_ℂ = 0
+htransitive : ∀ (x y : E), ‖x‖ = ‖y‖ → ∃ U, U x = y
+hunitary : ∀ (U : E ≃ₗᵢ[ℂ] E) (x : E), w (U x) = w x
+horthAdd : ∀ (x y : E), ⟪x, y⟫_ℂ = 0 → w (x + y) = w x + w y
+r s : ℝ
+hr : 0 ≤ r
+hs : 0 ≤ s
+u : E := r • e
+v : E := s • f
+huv : ⟪u, v⟫_ℂ = 0
+hpyth : ‖u + v‖ * ‖u + v‖ = ‖u‖ * ‖u‖ + ‖v‖ * ‖v‖
+hnormu : ‖u‖ = r
+hnormv : ‖v‖ = s
+hsumSq : ‖u + v‖ ^ 2 = r ^ 2 + s ^ 2
+hnormsum : ‖u + v‖ = √(r ^ 2 + s ^ 2)
+hinv : ∀ (x y : E), ‖x‖ = ‖y‖ → w x = w y
+htargetNorm : ‖√(r ^ 2 + s ^ 2) • e‖ = ‖u + v‖
+hradial : w (u + v) = w (√(r ^ 2 + s ^ 2) • e)
+⊢ w u + w v = w (r • e) + w (s • e)
 error: Lean exited with code 1
 ✖ [6764/6767] Building CRPCRD.FiniteVectorConnectionFeedback
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteVectorConnectionFeedback.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteVectorConnectionFeedback.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteVectorConnectionFeedback.c --json
-error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:677:78: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:235:2: tactic 'apply' failed, failed to unify
+  ∑ i ∈ ?s, ?f i ≤ ∑ i ∈ ?s, ?g i
+with
+  r ^ (2 * n) * ∑ i, (a₀ i - lam * c i / (1 - r)) ^ 2 ≤ ∑ i, (a₀ i - lam * c i / (1 - r)) ^ 2
+m : ℕ
+r lam : ℝ
+a₀ c : Fin m → ℝ
+hr0 : 0 ≤ r
+hr1 : r ≤ 1
+hr : r ≠ 1
+n : ℕ
+⊢ r ^ (2 * n) * ∑ i, (a₀ i - lam * c i / (1 - r)) ^ 2 ≤ ∑ i, (a₀ i - lam * c i / (1 - r)) ^ 2
+error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:297:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  finiteVectorConnectionTrajectory r lam a₀ (fun x => c) (n + 1) ?i - lam * c ?i / (1 - r ?i)
+m : ℕ
+r : Fin m → ℝ
+lam : ℝ
+a₀ c : Fin m → ℝ
+hr0 : ∀ (i : Fin m), 0 ≤ r i
+hr1 : ∀ (i : Fin m), r i ≤ 1
+hr : ∀ (i : Fin m), r i ≠ 1
+n : ℕ
+⊢ ∑ i, (finiteVectorConnectionTrajectory r lam a₀ (fun x => c) (n + 1) i - lam * c i / (1 - r i)) ^ 2 ≤
+    ∑ i, (finiteVectorConnectionTrajectory r lam a₀ (fun x => c) n i - lam * c i / (1 - r i)) ^ 2
+error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:327:6: function expected at
+  finiteDiagonalImplicitFeedbackTrajectory
+term has type
+  ?m.31342
+error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:330:6: unknown identifier 'finiteDiagonalImplicitFeedbackTrajectory_constant_readout'
+error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:328:48: unsolved goals
+x✝ : Sort u_1
+finiteDiagonalImplicitFeedbackTrajectory : x✝
+m : ℕ
+τ lam : ℝ
+κ a₀ j₀ : Fin m → ℝ
+hκ : ∀ (i : Fin m), 0 < κ i
+hinitial : ∀ (i : Fin m), a₀ i = lam * j₀ i / κ i
+n : ?m.31953 τ lam κ a₀ j₀ hκ hinitial
+i : Fin m
+⊢ sorry = lam * j₀ i / κ i
+info: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:688:10: Try this: ring_nf
+error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:685:78: unsolved goals
 m : ℕ
 A : Fin m → Fin m → ℝ
 r lam M : ℝ
@@ -387,19 +457,18 @@ hB : 0 ≤ r ^ n * M
     ∑ x,
       (A i x * finiteCoupledConnectionForcedTrajectory A lam a f n x -
         A i x * finiteCoupledConnectionForcedTrajectory A lam b f n x)
-warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:903:8: this tactic is never executed
+error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:850:2: no goals to be solved
+warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:912:8: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:909:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:918:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:915:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:924:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:903:8: 'ring' tactic does nothing
+warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:912:8: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:963:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+error: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:966:40: failed to prove positivity/nonnegativity/nonzeroness
 error: Lean exited with code 1
 Some required builds logged failures:
 - CRPCRD.AbstractBranchWeightQuadratic
 - CRPCRD.FiniteVectorConnectionFeedback
 error: build failed
-PS C:\Users\dien1\OneDri
