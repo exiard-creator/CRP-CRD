@@ -24,15 +24,22 @@ H_occ = Σ_q π_q P_qᵀ W_q P_q and
 b_occ = Σ_q π_q P_qᵀ W_q(P_q c_q+e_q). In particular π_q = 0
 removes a certified-occluded view.
 
-This module declares the finite ray and information-matrix data and
-formalizes finite-dimensional normal-equation uniqueness, coercive
-error bounds, and the inverse-information covariance operator.
-The geometric derivation that the assembled ray objectives have these
-normal equations, the eigenvalue identification of the coercivity
-constant, and the Gaussian likelihood-to-covariance derivation are
-kept explicit as remaining proof obligations where not established
-below. The code has not been build-verified.
+This module formalizes the exact finite residual-objective
+expansions (including their X-independent constants), the resulting
+normal equations and square-completion identities, and sufficient
+geometric nondegeneracy conditions. In particular, two positively
+weighted (or positively visible) nonparallel unit ray directions
+suffice for strict positive definiteness. The coercivity estimate is
+proved for an explicit lower bound m, but the identification of m with
+the smallest Mathlib Hermitian eigenvalue is not yet connected to the
+Vec3 inner-product representation. The Gaussian part is an algebraic
+independent-score covariance model: finite additivity of per-ray
+score covariance gives covariance H⁻¹, without a probability-density
+or Gaussian-integration formalization. The code has not been
+build-verified.
 
+Remark 6.5 is respected: posterior-visibility weighting is not
+identified with exact marginalization of a binary-occlusion mixture.
 Only finite index sets and ℝ³ are treated. Continuous camera fields,
 continuous angular coverage, arbitrary binary-occlusion mixture
 marginalization, and continuum limits are excluded.
@@ -1067,6 +1074,62 @@ theorem finiteGaussianEstimatorCovariance_eq_inverse
   simp [finiteGaussianEstimatorCovariance,
     finiteGaussianInformationModel_scoreCovariance_eq_information,
     finiteRayGaussianCovariance_left_inverse]
+
+
+
+/-- Square-completion identity for the original equation-(44)
+residual objective at a normal-equation solution. -/
+theorem finiteMultiviewRayObjective_difference
+    {n : ℕ} (D : FiniteMultiviewRayData n)
+    (xstar x : Vec3)
+    (hself : ∀ u v,
+      dot3 (finiteMultiviewRayInformation D u) v =
+        dot3 u (finiteMultiviewRayInformation D v))
+    (hnormal :
+      finiteMultiviewRayInformation D xstar =
+        finiteMultiviewRayRightHandSide D) :
+    finiteMultiviewRayObjective D x -
+      finiteMultiviewRayObjective D xstar =
+        dot3 (finiteMultiviewRayInformation D (x - xstar))
+          (x - xstar) := by
+  rw [finiteMultiviewRayObjective_eq_normalObjective_add_constant D x,
+    finiteMultiviewRayObjective_eq_normalObjective_add_constant D xstar]
+  simp only [finiteMultiviewRayNormalObjective]
+  rw [finiteMultiviewObjective_difference]
+  ring_nf
+
+/-- Square-completion identity for the original equation-(47)
+visibility-weighted objective at a normal-equation solution. -/
+theorem finiteVisibilityRayObjective_difference
+    {n : ℕ} (D : FiniteVisibilityWeightedRayData n)
+    (xstar x : Vec3)
+    (hself : ∀ u v,
+      dot3 (finiteVisibilityRayInformation D u) v =
+        dot3 u (finiteVisibilityRayInformation D v))
+    (hnormal :
+      finiteVisibilityRayInformation D xstar =
+        finiteVisibilityRayRightHandSide D) :
+    finiteVisibilityRayObjective D x -
+      finiteVisibilityRayObjective D xstar =
+        dot3 (finiteVisibilityRayInformation D (x - xstar))
+          (x - xstar) := by
+  rw [finiteVisibilityRayObjective_eq_normalObjective_add_constant D x,
+    finiteVisibilityRayObjective_eq_normalObjective_add_constant D xstar]
+  simp only [finiteVisibilityRayNormalObjective]
+  rw [finiteMultiviewObjective_difference]
+  ring_nf
+
+/-- The inverse estimator map in the algebraic Gaussian model is
+self-adjoint, so its right covariance factor is its adjoint. -/
+theorem finiteGaussianInformationModel_inverse_selfAdjoint
+    {n : ℕ} (M : FiniteGaussianInformationModel n)
+    (hpositive : ∀ e, e ≠ 0 →
+      0 < dot3 (M.information e) e)
+    (u v : Vec3) :
+    dot3 (finiteRayGaussianCovariance M.information hpositive u) v =
+      dot3 u (finiteRayGaussianCovariance M.information hpositive v) :=
+  finiteRayGaussianCovariance_selfAdjoint
+    M.information hpositive M.information_selfAdjoint u v
 
 
 end
