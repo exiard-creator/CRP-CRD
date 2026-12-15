@@ -16,12 +16,14 @@ so the theorem's input data do not include an auxiliary orthogonal
 vector.
 -/
 
+open scoped InnerProductSpace
+
 namespace CRPCRD
 
 /-- Extend the radial profile to all real inputs by clamping negative
 radii to zero. On nonnegative inputs this is the ordinary radial
 profile. -/
-def finiteDimensionalNonnegativeRadialProfile
+noncomputable def finiteDimensionalNonnegativeRadialProfile
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     (w : E → ℝ) (e : E) (r : ℝ) : ℝ :=
   w ((max 0 r : ℝ) • e)

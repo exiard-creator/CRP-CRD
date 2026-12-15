@@ -24,77 +24,77 @@ namespace CRPCRD.Omnidirectional
 /-- Finite vector connection trajectory with diagonal damping.
 Each mode evolves as a scalar damped recurrence. -/
 def finiteVectorConnectionTrajectory
-    {m : ℕ} (r : Fin m → ℝ) (λ : ℝ)
+    {m : ℕ} (r : Fin m → ℝ) (lam : ℝ)
     (a₀ : Fin m → ℝ) (j : ℕ → Fin m → ℝ) :
     ℕ → Fin m → ℝ :=
   fun n i =>
-    finiteConnectionTrajectory (r i) λ (a₀ i)
+    finiteConnectionTrajectory (r i) lam (a₀ i)
       (fun k => j k i) n
 
 /-- The vector trajectory starts at its prescribed connection. -/
 theorem finiteVectorConnectionTrajectory_zero
-    {m : ℕ} (r : Fin m → ℝ) (λ : ℝ)
+    {m : ℕ} (r : Fin m → ℝ) (lam : ℝ)
     (a₀ : Fin m → ℝ) (j : ℕ → Fin m → ℝ) (i : Fin m) :
-    finiteVectorConnectionTrajectory r λ a₀ j 0 i = a₀ i := by
+    finiteVectorConnectionTrajectory r lam a₀ j 0 i = a₀ i := by
   simp [finiteVectorConnectionTrajectory, finiteConnectionTrajectory]
 
 /-- Each coordinate satisfies its own damped feedback recurrence. -/
 theorem finiteVectorConnectionTrajectory_step
-    {m : ℕ} (r : Fin m → ℝ) (λ : ℝ)
+    {m : ℕ} (r : Fin m → ℝ) (lam : ℝ)
     (a₀ : Fin m → ℝ) (j : ℕ → Fin m → ℝ)
     (n : ℕ) (i : Fin m) :
-    finiteVectorConnectionTrajectory r λ a₀ j (n + 1) i =
-      r i * finiteVectorConnectionTrajectory r λ a₀ j n i +
-        λ * j n i := by
+    finiteVectorConnectionTrajectory r lam a₀ j (n + 1) i =
+      r i * finiteVectorConnectionTrajectory r lam a₀ j n i +
+        lam * j n i := by
   simp [finiteVectorConnectionTrajectory, finiteConnectionTrajectory]
 
 /-- Coordinatewise finite-time stability for a vector connection
 with diagonal damping and bounded modewise readout. -/
 theorem finiteVectorConnectionTrajectory_coordinate_bound
-    {m : ℕ} (r : Fin m → ℝ) (λ : ℝ)
+    {m : ℕ} (r : Fin m → ℝ) (lam : ℝ)
     (a₀ C : Fin m → ℝ) (j : ℕ → Fin m → ℝ)
     (hr : ∀ i, 0 ≤ r i)
     (hreadout : ∀ n i, |j n i| ≤ C i) :
     ∀ n i,
-      |finiteVectorConnectionTrajectory r λ a₀ j n i| ≤
+      |finiteVectorConnectionTrajectory r lam a₀ j n i| ≤
         r i ^ n * |a₀ i| +
-          |λ| * C i * finiteConnectionMemoryFactor (r i) n := by
+          |lam| * C i * finiteConnectionMemoryFactor (r i) n := by
   intro n i
   exact finiteConnectionTrajectory_bound
-    (r i) λ (a₀ i) (C i) (fun k => j k i)
+    (r i) lam (a₀ i) (C i) (fun k => j k i)
     (hr i) (fun k => hreadout k i) n
 
 /-- If every diagonal damping factor lies in [0,1), every
 connection coordinate has a time-uniform bound. -/
 theorem finiteVectorConnectionTrajectory_coordinate_uniform_bound
-    {m : ℕ} (r : Fin m → ℝ) (λ : ℝ)
+    {m : ℕ} (r : Fin m → ℝ) (lam : ℝ)
     (a₀ C : Fin m → ℝ) (j : ℕ → Fin m → ℝ)
     (hr0 : ∀ i, 0 ≤ r i)
     (hr1 : ∀ i, r i < 1)
     (hC : ∀ i, 0 ≤ C i)
     (hreadout : ∀ n i, |j n i| ≤ C i) :
     ∀ n i,
-      |finiteVectorConnectionTrajectory r λ a₀ j n i| ≤
-        |a₀ i| + |λ| * C i / (1 - r i) := by
+      |finiteVectorConnectionTrajectory r lam a₀ j n i| ≤
+        |a₀ i| + |lam| * C i / (1 - r i) := by
   intro n i
   exact finiteConnectionTrajectory_uniform_bound
-    (r i) λ (a₀ i) (C i) (fun k => j k i)
+    (r i) lam (a₀ i) (C i) (fun k => j k i)
     (hr0 i) (hr1 i) (hC i) (fun k => hreadout k i) n
 
 /-- A single common source bound applies to all modes when each
 mode has its own stable damping factor. -/
 theorem finiteVectorConnectionTrajectory_common_source_bound
-    {m : ℕ} (r : Fin m → ℝ) (λ C : ℝ)
+    {m : ℕ} (r : Fin m → ℝ) (lam C : ℝ)
     (a₀ : Fin m → ℝ) (j : ℕ → Fin m → ℝ)
     (hr0 : ∀ i, 0 ≤ r i)
     (hr1 : ∀ i, r i < 1)
     (hC : 0 ≤ C)
     (hreadout : ∀ n i, |j n i| ≤ C) :
     ∀ n i,
-      |finiteVectorConnectionTrajectory r λ a₀ j n i| ≤
-        |a₀ i| + |λ| * C / (1 - r i) := by
+      |finiteVectorConnectionTrajectory r lam a₀ j n i| ≤
+        |a₀ i| + |lam| * C / (1 - r i) := by
   apply finiteVectorConnectionTrajectory_coordinate_uniform_bound
-    r λ a₀ (fun _ => C) j hr0 hr1
+    r lam a₀ (fun _ => C) j hr0 hr1
   · intro i
     exact hC
   · exact hreadout
@@ -110,17 +110,17 @@ theorem finiteConnectionMemoryFactor_eq_geom
       simp [finiteConnectionMemoryFactor]
   | succ n ih =>
       rw [finiteConnectionMemoryFactor, ih, pow_succ]
-      field_simp [hr]
+      field_simp [sub_ne_zero.mpr (Ne.symm hr)]
       ring
 
 /-- Exact solution of a scalar damped feedback recurrence with a
 constant state readout. -/
 theorem finiteConnectionTrajectory_const_readout
-    (r λ a₀ c : ℝ) :
+    (r lam a₀ c : ℝ) :
     ∀ n,
-      finiteConnectionTrajectory r λ a₀ (fun _ => c) n =
+      finiteConnectionTrajectory r lam a₀ (fun _ => c) n =
         r ^ n * a₀ +
-          λ * c * finiteConnectionMemoryFactor r n := by
+          lam * c * finiteConnectionMemoryFactor r n := by
   intro n
   induction n with
   | zero =>
@@ -133,11 +133,11 @@ theorem finiteConnectionTrajectory_const_readout
 /-- For a constant readout, the deviation from the equilibrium
 connection value is multiplied by r at every step. -/
 theorem finiteConnectionTrajectory_const_equilibrium_error
-    (r λ a₀ c : ℝ) (hr : r ≠ 1) :
+    (r lam a₀ c : ℝ) (hr : r ≠ 1) :
     ∀ n,
-      finiteConnectionTrajectory r λ a₀ (fun _ => c) n -
-        λ * c / (1 - r) =
-      r ^ n * (a₀ - λ * c / (1 - r)) := by
+      finiteConnectionTrajectory r lam a₀ (fun _ => c) n -
+        lam * c / (1 - r) =
+      r ^ n * (a₀ - lam * c / (1 - r)) := by
   intro n
   rw [finiteConnectionTrajectory_const_readout,
     finiteConnectionMemoryFactor_eq_geom r hr]
@@ -147,30 +147,30 @@ theorem finiteConnectionTrajectory_const_equilibrium_error
 /-- The exact constant-readout solution for each diagonal mode of
 a finite vector connection. -/
 theorem finiteVectorConnectionTrajectory_const_readout
-    {m : ℕ} (r : Fin m → ℝ) (λ : ℝ)
+    {m : ℕ} (r : Fin m → ℝ) (lam : ℝ)
     (a₀ c : Fin m → ℝ) (i : Fin m) :
     ∀ n,
-      finiteVectorConnectionTrajectory r λ a₀
+      finiteVectorConnectionTrajectory r lam a₀
         (fun _ => c) n i =
       r i ^ n * a₀ i +
-        λ * c i * finiteConnectionMemoryFactor (r i) n := by
+        lam * c i * finiteConnectionMemoryFactor (r i) n := by
   intro n
   exact finiteConnectionTrajectory_const_readout
-    (r i) λ (a₀ i) (c i) n
+    (r i) lam (a₀ i) (c i) n
 
 /-- The equilibrium deviation of every constant-readout mode
 decays by the exact factor rᵢⁿ. -/
 theorem finiteVectorConnectionTrajectory_const_equilibrium_error
-    {m : ℕ} (r : Fin m → ℝ) (λ : ℝ)
+    {m : ℕ} (r : Fin m → ℝ) (lam : ℝ)
     (a₀ c : Fin m → ℝ) (hr : ∀ i, r i ≠ 1) :
     ∀ n i,
-      finiteVectorConnectionTrajectory r λ a₀
+      finiteVectorConnectionTrajectory r lam a₀
         (fun _ => c) n i -
-          λ * c i / (1 - r i) =
-        r i ^ n * (a₀ i - λ * c i / (1 - r i)) := by
+          lam * c i / (1 - r i) =
+        r i ^ n * (a₀ i - lam * c i / (1 - r i)) := by
   intro n i
   exact finiteConnectionTrajectory_const_equilibrium_error
-    (r i) λ (a₀ i) (c i) (hr i) n
+    (r i) lam (a₀ i) (c i) (hr i) n
 
 
 
@@ -178,43 +178,43 @@ theorem finiteVectorConnectionTrajectory_const_equilibrium_error
 readout: every equilibrium-deviation coordinate is multiplied by
 its own factor rᵢⁿ. -/
 theorem finiteVectorConnectionTrajectory_const_equilibrium_error_sq_sum
-    {m : ℕ} (r : Fin m → ℝ) (λ : ℝ)
+    {m : ℕ} (r : Fin m → ℝ) (lam : ℝ)
     (a₀ c : Fin m → ℝ) (hr : ∀ i, r i ≠ 1) (n : ℕ) :
     (∑ i : Fin m,
-      (finiteVectorConnectionTrajectory r λ a₀
-        (fun _ => c) n i - λ * c i / (1 - r i)) ^ 2) =
+      (finiteVectorConnectionTrajectory r lam a₀
+        (fun _ => c) n i - lam * c i / (1 - r i)) ^ 2) =
     ∑ i : Fin m,
-      (r i ^ n * (a₀ i - λ * c i / (1 - r i))) ^ 2 := by
+      (r i ^ n * (a₀ i - lam * c i / (1 - r i))) ^ 2 := by
   apply Finset.sum_congr rfl
   intro i hi
   rw [finiteVectorConnectionTrajectory_const_equilibrium_error
-    r λ a₀ c hr n i]
+    r lam a₀ c hr n i]
 
 /-- If all modes share one damping factor, the total squared
 equilibrium error scales by its exact squared geometric factor. -/
 theorem finiteVectorConnectionTrajectory_common_damping_error_sq_sum
-    {m : ℕ} (r λ : ℝ) (a₀ c : Fin m → ℝ)
+    {m : ℕ} (r lam : ℝ) (a₀ c : Fin m → ℝ)
     (hr : r ≠ 1) (n : ℕ) :
     (∑ i : Fin m,
-      (finiteVectorConnectionTrajectory (fun _ : Fin m => r) λ a₀
-        (fun _ => c) n i - λ * c i / (1 - r)) ^ 2) =
+      (finiteVectorConnectionTrajectory (fun _ : Fin m => r) lam a₀
+        (fun _ => c) n i - lam * c i / (1 - r)) ^ 2) =
       r ^ (2 * n) *
-        (∑ i : Fin m, (a₀ i - λ * c i / (1 - r)) ^ 2) := by
+        (∑ i : Fin m, (a₀ i - lam * c i / (1 - r)) ^ 2) := by
   simp_rw [finiteVectorConnectionTrajectory_const_equilibrium_error
-    (fun _ : Fin m => r) λ a₀ c (fun _ => hr) n]
+    (fun _ : Fin m => r) lam a₀ c (fun _ => hr) n]
   calc
     (∑ i : Fin m,
-        (r ^ n * (a₀ i - λ * c i / (1 - r))) ^ 2) =
+        (r ^ n * (a₀ i - lam * c i / (1 - r))) ^ 2) =
       ∑ i : Fin m,
-        (r ^ n) ^ 2 * (a₀ i - λ * c i / (1 - r)) ^ 2 := by
+        (r ^ n) ^ 2 * (a₀ i - lam * c i / (1 - r)) ^ 2 := by
           apply Finset.sum_congr rfl
           intro i hi
           rw [mul_pow]
     _ = ∑ i : Fin m,
-        r ^ (n * 2) * (a₀ i - λ * c i / (1 - r)) ^ 2 := by
+        r ^ (n * 2) * (a₀ i - lam * c i / (1 - r)) ^ 2 := by
           simp_rw [← pow_mul]
     _ = r ^ (2 * n) *
-        (∑ i : Fin m, (a₀ i - λ * c i / (1 - r)) ^ 2) := by
+        (∑ i : Fin m, (a₀ i - lam * c i / (1 - r)) ^ 2) := by
           rw [Nat.mul_comm n 2, ← Finset.mul_sum]
 
 
@@ -224,14 +224,14 @@ equilibrium error under constant readout never exceeds its initial
 value. This is a discrete Lyapunov estimate; it is an inequality
 rather than an assertion of a continuous-time limit. -/
 theorem finiteVectorConnectionTrajectory_common_damping_error_sq_sum_le
-    {m : ℕ} (r λ : ℝ) (a₀ c : Fin m → ℝ)
+    {m : ℕ} (r lam : ℝ) (a₀ c : Fin m → ℝ)
     (hr0 : 0 ≤ r) (hr1 : r ≤ 1) (hr : r ≠ 1) (n : ℕ) :
     (∑ i : Fin m,
-      (finiteVectorConnectionTrajectory (fun _ : Fin m => r) λ a₀
-        (fun _ => c) n i - λ * c i / (1 - r)) ^ 2) ≤
-      ∑ i : Fin m, (a₀ i - λ * c i / (1 - r)) ^ 2 := by
+      (finiteVectorConnectionTrajectory (fun _ : Fin m => r) lam a₀
+        (fun _ => c) n i - lam * c i / (1 - r)) ^ 2) ≤
+      ∑ i : Fin m, (a₀ i - lam * c i / (1 - r)) ^ 2 := by
   rw [finiteVectorConnectionTrajectory_common_damping_error_sq_sum
-    r λ a₀ c hr n]
+    r lam a₀ c hr n]
   apply Finset.sum_le_sum
   intro i hi
   have hpow : r ^ (2 * n) ≤ 1 := by
@@ -250,18 +250,18 @@ theorem finiteVectorConnectionTrajectory_common_damping_error_sq_sum_le
 squared equilibrium error is nonincreasing under constant readout.
 No common damping factor is required. -/
 theorem finiteVectorConnectionTrajectory_diagonal_damping_error_sq_sum_le
-    {m : ℕ} (r : Fin m → ℝ) (λ : ℝ)
+    {m : ℕ} (r : Fin m → ℝ) (lam : ℝ)
     (a₀ c : Fin m → ℝ)
     (hr0 : ∀ i, 0 ≤ r i) (hr1 : ∀ i, r i ≤ 1)
     (hr : ∀ i, r i ≠ 1) (n : ℕ) :
     (∑ i : Fin m,
-      (finiteVectorConnectionTrajectory r λ a₀
-        (fun _ => c) n i - λ * c i / (1 - r i)) ^ 2) ≤
-      ∑ i : Fin m, (a₀ i - λ * c i / (1 - r i)) ^ 2 := by
+      (finiteVectorConnectionTrajectory r lam a₀
+        (fun _ => c) n i - lam * c i / (1 - r i)) ^ 2) ≤
+      ∑ i : Fin m, (a₀ i - lam * c i / (1 - r i)) ^ 2 := by
   apply Finset.sum_le_sum
   intro i hi
   rw [finiteVectorConnectionTrajectory_const_equilibrium_error
-    r λ a₀ c hr n i]
+    r lam a₀ c hr n i]
   have hpow : (r i) ^ (2 * n) ≤ 1 := by
     induction 2 * n with
     | zero => norm_num
@@ -272,32 +272,32 @@ theorem finiteVectorConnectionTrajectory_diagonal_damping_error_sq_sum_le
             mul_le_mul ih (hr1 i) (hr0 i) (by norm_num)
           _ = 1 := by norm_num
   calc
-    (r i ^ n * (a₀ i - λ * c i / (1 - r i))) ^ 2 =
+    (r i ^ n * (a₀ i - lam * c i / (1 - r i))) ^ 2 =
         (r i) ^ (2 * n) *
-          (a₀ i - λ * c i / (1 - r i)) ^ 2 := by
+          (a₀ i - lam * c i / (1 - r i)) ^ 2 := by
             rw [mul_pow, ← pow_mul, Nat.mul_comm n 2]
-    _ ≤ 1 * (a₀ i - λ * c i / (1 - r i)) ^ 2 :=
+    _ ≤ 1 * (a₀ i - lam * c i / (1 - r i)) ^ 2 :=
       mul_le_mul_of_nonneg_right hpow (sq_nonneg _)
-    _ = (a₀ i - λ * c i / (1 - r i)) ^ 2 := by ring
+    _ = (a₀ i - lam * c i / (1 - r i)) ^ 2 := by ring
 
 
 /-- The squared equilibrium-error energy is nonincreasing at each
 individual update for diagonal damping factors in [0,1]. -/
 theorem finiteVectorConnectionTrajectory_diagonal_damping_energy_step
-    {m : ℕ} (r : Fin m → ℝ) (λ : ℝ)
+    {m : ℕ} (r : Fin m → ℝ) (lam : ℝ)
     (a₀ c : Fin m → ℝ)
     (hr0 : ∀ i, 0 ≤ r i) (hr1 : ∀ i, r i ≤ 1)
     (hr : ∀ i, r i ≠ 1) (n : ℕ) :
     (∑ i : Fin m,
-      (finiteVectorConnectionTrajectory r λ a₀
-        (fun _ => c) (n + 1) i - λ * c i / (1 - r i)) ^ 2) ≤
+      (finiteVectorConnectionTrajectory r lam a₀
+        (fun _ => c) (n + 1) i - lam * c i / (1 - r i)) ^ 2) ≤
     ∑ i : Fin m,
-      (finiteVectorConnectionTrajectory r λ a₀
-        (fun _ => c) n i - λ * c i / (1 - r i)) ^ 2 := by
+      (finiteVectorConnectionTrajectory r lam a₀
+        (fun _ => c) n i - lam * c i / (1 - r i)) ^ 2 := by
   rw [finiteVectorConnectionTrajectory_const_equilibrium_error
-    r λ a₀ c hr (n + 1),
+    r lam a₀ c hr (n + 1),
     finiteVectorConnectionTrajectory_const_equilibrium_error
-    r λ a₀ c hr n]
+    r lam a₀ c hr n]
   apply Finset.sum_le_sum
   intro i hi
   rw [pow_succ, mul_pow]
@@ -305,14 +305,14 @@ theorem finiteVectorConnectionTrajectory_diagonal_damping_energy_step
     nlinarith [hr0 i, hr1 i]
   calc
     (r i ^ n * r i *
-        (a₀ i - λ * c i / (1 - r i))) ^ 2 =
+        (a₀ i - lam * c i / (1 - r i))) ^ 2 =
       (r i) ^ 2 * (r i ^ n *
-        (a₀ i - λ * c i / (1 - r i))) ^ 2 := by ring
+        (a₀ i - lam * c i / (1 - r i))) ^ 2 := by ring
     _ ≤ 1 * (r i ^ n *
-        (a₀ i - λ * c i / (1 - r i))) ^ 2 :=
+        (a₀ i - lam * c i / (1 - r i))) ^ 2 :=
       mul_le_mul_of_nonneg_right hr2 (sq_nonneg _)
     _ = (r i ^ n *
-        (a₀ i - λ * c i / (1 - r i))) ^ 2 := by ring
+        (a₀ i - lam * c i / (1 - r i))) ^ 2 := by ring
 
 
 
@@ -320,15 +320,15 @@ theorem finiteVectorConnectionTrajectory_diagonal_damping_energy_step
 constant-readout equilibrium in every mode, the implicit feedback
 trajectory is stationary at every discrete time. -/
 theorem finiteDiagonalImplicitFeedbackTrajectory_constant_equilibrium
-    {m : ℕ} (τ λ : ℝ) (κ a₀ j₀ : Fin m → ℝ)
+    {m : ℕ} (τ lam : ℝ) (κ a₀ j₀ : Fin m → ℝ)
     (hκ : ∀ i, 0 < κ i)
-    (hinitial : ∀ i, a₀ i = λ * j₀ i / κ i) :
+    (hinitial : ∀ i, a₀ i = lam * j₀ i / κ i) :
     ∀ n i,
-      finiteDiagonalImplicitFeedbackTrajectory τ λ κ a₀
-        (fun _ => j₀) n i = λ * j₀ i / κ i := by
+      finiteDiagonalImplicitFeedbackTrajectory τ lam κ a₀
+        (fun _ => j₀) n i = lam * j₀ i / κ i := by
   intro n i
   rw [finiteDiagonalImplicitFeedbackTrajectory_constant_readout
-    τ λ κ a₀ j₀ hκ i n]
+    τ lam κ a₀ j₀ hκ i n]
   rw [hinitial i]
   ring
 
@@ -433,20 +433,20 @@ namespace CRPCRD.Omnidirectional
 
 /-- One forced update for a finite coupled connection matrix. -/
 def finiteCoupledConnectionForcedStep
-    {m : ℕ} (A : Fin m → Fin m → ℝ) (λ : ℝ)
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (lam : ℝ)
     (x f : Fin m → ℝ) : Fin m → ℝ :=
-  fun i => (∑ j : Fin m, A i j * x j) + λ * f i
+  fun i => (∑ j : Fin m, A i j * x j) + lam * f i
 
 /-- Iteration of a finite coupled connection matrix with a
 time-dependent bounded forcing vector. -/
 def finiteCoupledConnectionForcedTrajectory
-    {m : ℕ} (A : Fin m → Fin m → ℝ) (λ : ℝ)
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (lam : ℝ)
     (a₀ : Fin m → ℝ) (f : ℕ → Fin m → ℝ) :
     ℕ → Fin m → ℝ
   | 0 => a₀
   | n + 1 =>
-      finiteCoupledConnectionForcedStep A λ
-        (finiteCoupledConnectionForcedTrajectory A λ a₀ f n) (f n)
+      finiteCoupledConnectionForcedStep A lam
+        (finiteCoupledConnectionForcedTrajectory A lam a₀ f n) (f n)
 
 /-- A row-sum bound on the absolute matrix coefficients gives
 a coordinatewise contraction estimate in the sup norm. -/
@@ -477,42 +477,42 @@ theorem finiteCoupledConnectionLinearStep_coordinate_bound
     _ ≤ B * r := mul_le_mul_of_nonneg_left (hrow i) hB
     _ = r * B := by ring
 
-/-- A bounded forcing term adds at most |λ| C to the
+/-- A bounded forcing term adds at most |lam| C to the
 coordinatewise contraction estimate for one update. -/
 theorem finiteCoupledConnectionForcedStep_coordinate_bound
-    {m : ℕ} (A : Fin m → Fin m → ℝ) (r B λ C : ℝ)
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (r B lam C : ℝ)
     (hrow : ∀ i, (∑ j : Fin m, |A i j|) ≤ r)
     (hB : 0 ≤ B)
     (x f : Fin m → ℝ)
     (hx : ∀ j, |x j| ≤ B)
     (hf : ∀ i, |f i| ≤ C) :
     ∀ i,
-      |finiteCoupledConnectionForcedStep A λ x f i| ≤
-        r * B + |λ| * C := by
+      |finiteCoupledConnectionForcedStep A lam x f i| ≤
+        r * B + |lam| * C := by
   intro i
   unfold finiteCoupledConnectionForcedStep
   calc
-    |(∑ j : Fin m, A i j * x j) + λ * f i| ≤
-        |∑ j : Fin m, A i j * x j| + |λ * f i| :=
+    |(∑ j : Fin m, A i j * x j) + lam * f i| ≤
+        |∑ j : Fin m, A i j * x j| + |lam * f i| :=
       abs_add _ _
-    _ ≤ r * B + |λ| * C :=
+    _ ≤ r * B + |lam| * C :=
       add_le_add
         (finiteCoupledConnectionLinearStep_coordinate_bound
           A r B hrow hB x hx i)
         (by
           rw [abs_mul]
-          exact mul_le_mul_of_nonneg_left (hf i) (abs_nonneg λ))
+          exact mul_le_mul_of_nonneg_left (hf i) (abs_nonneg lam))
 
 /-- Uniform coordinatewise stability for a finite coupled
 forced system. If every absolute row sum is at most r<1 and
 the forcing is bounded by C, then every coordinate remains
-bounded by M + |λ| C/(1-r), independently of time.
+bounded by M + |lam| C/(1-r), independently of time.
 
 This is a discrete sup-norm counterpart of the connection bound
 in Theorem 11.1. It does not identify the row-sum condition with
 the paper's symmetric positive-definite matrix hypothesis. -/
 theorem finiteCoupledConnectionForcedTrajectory_uniform_bound
-    {m : ℕ} (A : Fin m → Fin m → ℝ) (r λ M C : ℝ)
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (r lam M C : ℝ)
     (hr1 : r < 1)
     (hrow : ∀ i, (∑ j : Fin m, |A i j|) ≤ r)
     (hM : 0 ≤ M) (hC : 0 ≤ C)
@@ -520,12 +520,12 @@ theorem finiteCoupledConnectionForcedTrajectory_uniform_bound
     (hinit : ∀ i, |a₀ i| ≤ M)
     (hforce : ∀ n i, |f n i| ≤ C) :
     ∀ n i,
-      |finiteCoupledConnectionForcedTrajectory A λ a₀ f n i| ≤
-        M + |λ| * C / (1 - r) := by
-  let P : ℝ := |λ| * C
+      |finiteCoupledConnectionForcedTrajectory A lam a₀ f n i| ≤
+        M + |lam| * C / (1 - r) := by
+  let P : ℝ := |lam| * C
   have hP : 0 ≤ P := by
     dsimp [P]
-    exact mul_nonneg (abs_nonneg λ) hC
+    exact mul_nonneg (abs_nonneg lam) hC
   have hden : 0 < 1 - r := sub_pos.mpr hr1
   have hB : 0 ≤ M + P / (1 - r) :=
     add_nonneg hM (div_nonneg hP hden.le)
@@ -544,7 +544,7 @@ theorem finiteCoupledConnectionForcedTrajectory_uniform_bound
     le_add_of_nonneg_right (div_nonneg hP hden.le)
   have hbound :
       ∀ n i,
-        |finiteCoupledConnectionForcedTrajectory A λ a₀ f n i| ≤
+        |finiteCoupledConnectionForcedTrajectory A lam a₀ f n i| ≤
           M + P / (1 - r) := by
     intro n
     induction n with
@@ -554,17 +554,17 @@ theorem finiteCoupledConnectionForcedTrajectory_uniform_bound
     | succ n ih =>
         intro i
         change
-          |finiteCoupledConnectionForcedStep A λ
-              (finiteCoupledConnectionForcedTrajectory A λ a₀ f n)
+          |finiteCoupledConnectionForcedStep A lam
+              (finiteCoupledConnectionForcedTrajectory A lam a₀ f n)
               (f n) i| ≤ M + P / (1 - r)
         calc
-          |finiteCoupledConnectionForcedStep A λ
-              (finiteCoupledConnectionForcedTrajectory A λ a₀ f n)
+          |finiteCoupledConnectionForcedStep A lam
+              (finiteCoupledConnectionForcedTrajectory A lam a₀ f n)
               (f n) i| ≤
-              r * (M + P / (1 - r)) + |λ| * C :=
+              r * (M + P / (1 - r)) + |lam| * C :=
             finiteCoupledConnectionForcedStep_coordinate_bound
-              A r (M + P / (1 - r)) λ C hrow hB
-              (finiteCoupledConnectionForcedTrajectory A λ a₀ f n)
+              A r (M + P / (1 - r)) lam C hrow hB
+              (finiteCoupledConnectionForcedTrajectory A lam a₀ f n)
               (f n) (ih) (hforce n) i
           _ = r * (M + P / (1 - r)) + P := by
             simp [P]
@@ -577,16 +577,16 @@ theorem finiteCoupledConnectionForcedTrajectory_uniform_bound
 recurrence. The first term records the damped initial condition;
 the second is the accumulated bounded forcing. -/
 theorem finiteCoupledConnectionForcedTrajectory_finite_time_bound
-    {m : ℕ} (A : Fin m → Fin m → ℝ) (r λ M C : ℝ)
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (r lam M C : ℝ)
     (hr0 : 0 ≤ r) (hrow : ∀ i, (∑ j : Fin m, |A i j|) ≤ r)
     (hM : 0 ≤ M) (hC : 0 ≤ C)
     (a₀ : Fin m → ℝ) (f : ℕ → Fin m → ℝ)
     (hinit : ∀ i, |a₀ i| ≤ M)
     (hforce : ∀ n i, |f n i| ≤ C) :
     ∀ n i,
-      |finiteCoupledConnectionForcedTrajectory A λ a₀ f n i| ≤
+      |finiteCoupledConnectionForcedTrajectory A lam a₀ f n i| ≤
         r ^ n * M +
-          |λ| * C * finiteConnectionMemoryFactor r n := by
+          |lam| * C * finiteConnectionMemoryFactor r n := by
   have hmem_nonneg : ∀ n, 0 ≤ finiteConnectionMemoryFactor r n := by
     intro n
     induction n with
@@ -596,9 +596,9 @@ theorem finiteCoupledConnectionForcedTrajectory_finite_time_bound
         positivity
   have hbound :
       ∀ n i,
-        |finiteCoupledConnectionForcedTrajectory A λ a₀ f n i| ≤
+        |finiteCoupledConnectionForcedTrajectory A lam a₀ f n i| ≤
           r ^ n * M +
-            |λ| * C * finiteConnectionMemoryFactor r n := by
+            |lam| * C * finiteConnectionMemoryFactor r n := by
     intro n
     induction n with
     | zero =>
@@ -609,37 +609,37 @@ theorem finiteCoupledConnectionForcedTrajectory_finite_time_bound
         intro i
         have hB :
             0 ≤ r ^ n * M +
-              |λ| * C * finiteConnectionMemoryFactor r n :=
+              |lam| * C * finiteConnectionMemoryFactor r n :=
           add_nonneg
             (mul_nonneg (pow_nonneg hr0 n) hM)
             (mul_nonneg
-              (mul_nonneg (abs_nonneg λ) hC) (hmem_nonneg n))
+              (mul_nonneg (abs_nonneg lam) hC) (hmem_nonneg n))
         change
-          |finiteCoupledConnectionForcedStep A λ
-              (finiteCoupledConnectionForcedTrajectory A λ a₀ f n)
+          |finiteCoupledConnectionForcedStep A lam
+              (finiteCoupledConnectionForcedTrajectory A lam a₀ f n)
               (f n) i| ≤
             r ^ (n + 1) * M +
-              |λ| * C * finiteConnectionMemoryFactor r (n + 1)
+              |lam| * C * finiteConnectionMemoryFactor r (n + 1)
         calc
-          |finiteCoupledConnectionForcedStep A λ
-              (finiteCoupledConnectionForcedTrajectory A λ a₀ f n)
+          |finiteCoupledConnectionForcedStep A lam
+              (finiteCoupledConnectionForcedTrajectory A lam a₀ f n)
               (f n) i| ≤
               r * (r ^ n * M +
-                |λ| * C * finiteConnectionMemoryFactor r n) +
-                |λ| * C :=
+                |lam| * C * finiteConnectionMemoryFactor r n) +
+                |lam| * C :=
             finiteCoupledConnectionForcedStep_coordinate_bound
               A r (r ^ n * M +
-                |λ| * C * finiteConnectionMemoryFactor r n)
-              λ C hrow hB
-              (finiteCoupledConnectionForcedTrajectory A λ a₀ f n)
+                |lam| * C * finiteConnectionMemoryFactor r n)
+              lam C hrow hB
+              (finiteCoupledConnectionForcedTrajectory A lam a₀ f n)
               (f n) ih (hforce n) i
           _ = r ^ (n + 1) * M +
-                |λ| * C *
+                |lam| * C *
                   (1 + r * finiteConnectionMemoryFactor r n) := by
             rw [pow_succ]
             ring
           _ = r ^ (n + 1) * M +
-                |λ| * C * finiteConnectionMemoryFactor r (n + 1) := by
+                |lam| * C * finiteConnectionMemoryFactor r (n + 1) := by
             simp [finiteConnectionMemoryFactor]
   intro n i
   exact hbound n i
@@ -650,20 +650,20 @@ two coupled trajectories share the same forcing sequence. Under the
 absolute row-sum contraction, an initial coordinatewise discrepancy
 M decays at least as r^n M. -/
 theorem finiteCoupledConnectionForcedTrajectory_initial_difference_bound
-    {m : ℕ} (A : Fin m → Fin m → ℝ) (r λ M : ℝ)
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (r lam M : ℝ)
     (hr0 : 0 ≤ r)
     (hrow : ∀ i, (∑ j : Fin m, |A i j|) ≤ r)
     (hM : 0 ≤ M)
     (a b : Fin m → ℝ) (f : ℕ → Fin m → ℝ)
     (hinit : ∀ i, |a i - b i| ≤ M) :
     ∀ n i,
-      |finiteCoupledConnectionForcedTrajectory A λ a f n i -
-        finiteCoupledConnectionForcedTrajectory A λ b f n i| ≤
+      |finiteCoupledConnectionForcedTrajectory A lam a f n i -
+        finiteCoupledConnectionForcedTrajectory A lam b f n i| ≤
           r ^ n * M := by
   have hbound :
       ∀ n i,
-        |finiteCoupledConnectionForcedTrajectory A λ a f n i -
-          finiteCoupledConnectionForcedTrajectory A λ b f n i| ≤
+        |finiteCoupledConnectionForcedTrajectory A lam a f n i -
+          finiteCoupledConnectionForcedTrajectory A lam b f n i| ≤
             r ^ n * M := by
     intro n
     induction n with
@@ -675,35 +675,35 @@ theorem finiteCoupledConnectionForcedTrajectory_initial_difference_bound
         have hB : 0 ≤ r ^ n * M :=
           mul_nonneg (pow_nonneg hr0 n) hM
         have heq :
-            (finiteCoupledConnectionForcedStep A λ
-                (finiteCoupledConnectionForcedTrajectory A λ a f n) (f n) i) -
-            (finiteCoupledConnectionForcedStep A λ
-                (finiteCoupledConnectionForcedTrajectory A λ b f n) (f n) i) =
+            (finiteCoupledConnectionForcedStep A lam
+                (finiteCoupledConnectionForcedTrajectory A lam a f n) (f n) i) -
+            (finiteCoupledConnectionForcedStep A lam
+                (finiteCoupledConnectionForcedTrajectory A lam b f n) (f n) i) =
               finiteCoupledConnectionLinearStep A
                 (fun j =>
-                  finiteCoupledConnectionForcedTrajectory A λ a f n j -
-                  finiteCoupledConnectionForcedTrajectory A λ b f n j) i := by
+                  finiteCoupledConnectionForcedTrajectory A lam a f n j -
+                  finiteCoupledConnectionForcedTrajectory A lam b f n j) i := by
           simp [finiteCoupledConnectionForcedStep,
             finiteCoupledConnectionLinearStep, Finset.sum_sub_distrib]
           ring
         change
-          |finiteCoupledConnectionForcedStep A λ
-              (finiteCoupledConnectionForcedTrajectory A λ a f n) (f n) i -
-            finiteCoupledConnectionForcedStep A λ
-              (finiteCoupledConnectionForcedTrajectory A λ b f n) (f n) i| ≤
+          |finiteCoupledConnectionForcedStep A lam
+              (finiteCoupledConnectionForcedTrajectory A lam a f n) (f n) i -
+            finiteCoupledConnectionForcedStep A lam
+              (finiteCoupledConnectionForcedTrajectory A lam b f n) (f n) i| ≤
             r ^ (n + 1) * M
         rw [heq]
         calc
           |finiteCoupledConnectionLinearStep A
               (fun j =>
-                finiteCoupledConnectionForcedTrajectory A λ a f n j -
-                finiteCoupledConnectionForcedTrajectory A λ b f n j) i| ≤
+                finiteCoupledConnectionForcedTrajectory A lam a f n j -
+                finiteCoupledConnectionForcedTrajectory A lam b f n j) i| ≤
               r * (r ^ n * M) :=
             finiteCoupledConnectionLinearStep_coordinate_bound
               A r (r ^ n * M) hrow hB
               (fun j =>
-                finiteCoupledConnectionForcedTrajectory A λ a f n j -
-                finiteCoupledConnectionForcedTrajectory A λ b f n j)
+                finiteCoupledConnectionForcedTrajectory A lam a f n j -
+                finiteCoupledConnectionForcedTrajectory A lam b f n j)
               ih i
           _ = r ^ (n + 1) * M := by
             rw [pow_succ]
@@ -724,7 +724,7 @@ does not diagonalize a general positive-definite matrix.
 
 /-- Implicit-Euler damping factor for a positive diagonal stiffness
 coefficient. -/
-def finiteImplicitStiffnessFactor (τ κ : ℝ) : ℝ :=
+noncomputable def finiteImplicitStiffnessFactor (τ κ : ℝ) : ℝ :=
   1 / (1 + τ * κ)
 
 /-- Positive time step and positive stiffness give a positive
@@ -743,10 +743,9 @@ theorem finiteImplicitStiffnessFactor_lt_one
     finiteImplicitStiffnessFactor τ κ < 1 := by
   unfold finiteImplicitStiffnessFactor
   have hden : 0 < 1 + τ * κ := by positivity
-  have hlt : 1 < 1 + τ * κ := by nlinarith
+  have hprod : 0 < τ * κ := mul_pos hτ hκ
   rw [div_lt_iff₀ hden]
-  norm_num
-  exact hlt
+  nlinarith [hprod]
 
 /-- Every power of the positive diagonal implicit-Euler factor
 lies in [0,1]. -/
@@ -765,11 +764,11 @@ theorem finiteImplicitStiffnessFactor_pow_le_one
         calc
           (finiteImplicitStiffnessFactor τ κ) ^ n *
               finiteImplicitStiffnessFactor τ κ ≤ 1 * 1 :=
-            mul_le_mul ih hle.le (by norm_num) hpos.le
+            mul_le_mul ih hle.le hpos.le (by norm_num)
           _ = 1 := by norm_num
 
 /-- One diagonal stiffness mode under implicit Euler. -/
-def finiteImplicitStiffnessMode
+noncomputable def finiteImplicitStiffnessMode
     (τ κ a₀ : ℝ) : ℕ → ℝ
   | 0 => a₀
   | n + 1 =>
@@ -784,7 +783,8 @@ theorem finiteImplicitStiffnessMode_eq
   induction n with
   | zero => simp [finiteImplicitStiffnessMode]
   | succ n ih =>
-      simp [finiteImplicitStiffnessMode, ih, pow_succ, mul_assoc]
+      rw [finiteImplicitStiffnessMode, ih, pow_succ]
+      ring
 
 /-- A positive diagonal stiffness mode never grows in absolute
 value under implicit Euler. -/
@@ -806,7 +806,7 @@ theorem finiteImplicitStiffnessMode_abs_le_initial
 
 /-- Finite diagonal positive stiffness vector, evolved modewise by
 implicit Euler. -/
-def finiteDiagonalImplicitStiffnessTrajectory
+noncomputable def finiteDiagonalImplicitStiffnessTrajectory
     {m : ℕ} (τ : ℝ) (κ a₀ : Fin m → ℝ) :
     ℕ → Fin m → ℝ :=
   fun n i => finiteImplicitStiffnessMode τ (κ i) (a₀ i) n
@@ -825,26 +825,26 @@ theorem finiteDiagonalImplicitStiffnessTrajectory_coordinate_bound
 
 
 /-- Implicit-Euler discretization of the forced diagonal
-stiffness equation a'ᵢ = -κᵢ aᵢ + λ jᵢ, with the readout sampled
+stiffness equation a'ᵢ = -κᵢ aᵢ + lam jᵢ, with the readout sampled
 at the previous time level. -/
-def finiteDiagonalImplicitFeedbackTrajectory
-    {m : ℕ} (τ λ : ℝ) (κ a₀ : Fin m → ℝ)
+noncomputable def finiteDiagonalImplicitFeedbackTrajectory
+    {m : ℕ} (τ lam : ℝ) (κ a₀ : Fin m → ℝ)
     (j : ℕ → Fin m → ℝ) : ℕ → Fin m → ℝ :=
   fun n i =>
     finiteConnectionTrajectory
       (finiteImplicitStiffnessFactor τ (κ i))
-      (τ * λ * finiteImplicitStiffnessFactor τ (κ i))
+      (τ * lam * finiteImplicitStiffnessFactor τ (κ i))
       (a₀ i) (fun k => j k i) n
 
 /-- One-step equation for the implicit-Euler diagonal feedback
 trajectory. -/
 theorem finiteDiagonalImplicitFeedbackTrajectory_step
-    {m : ℕ} (τ λ : ℝ) (κ a₀ : Fin m → ℝ)
+    {m : ℕ} (τ lam : ℝ) (κ a₀ : Fin m → ℝ)
     (j : ℕ → Fin m → ℝ) (n : ℕ) (i : Fin m) :
-    finiteDiagonalImplicitFeedbackTrajectory τ λ κ a₀ j (n + 1) i =
+    finiteDiagonalImplicitFeedbackTrajectory τ lam κ a₀ j (n + 1) i =
       finiteImplicitStiffnessFactor τ (κ i) *
-        finiteDiagonalImplicitFeedbackTrajectory τ λ κ a₀ j n i +
-      τ * λ * finiteImplicitStiffnessFactor τ (κ i) * j n i := by
+        finiteDiagonalImplicitFeedbackTrajectory τ lam κ a₀ j n i +
+      τ * lam * finiteImplicitStiffnessFactor τ (κ i) * j n i := by
   simp [finiteDiagonalImplicitFeedbackTrajectory,
     finiteConnectionTrajectory]
   ring
@@ -852,20 +852,20 @@ theorem finiteDiagonalImplicitFeedbackTrajectory_step
 /-- Finite-time bound for the implicit-Euler diagonal feedback
 equation with bounded readout. -/
 theorem finiteDiagonalImplicitFeedbackTrajectory_coordinate_bound
-    {m : ℕ} (τ λ : ℝ) (κ a₀ C : Fin m → ℝ)
+    {m : ℕ} (τ lam : ℝ) (κ a₀ C : Fin m → ℝ)
     (j : ℕ → Fin m → ℝ)
     (hτ : 0 < τ) (hκ : ∀ i, 0 < κ i)
     (hreadout : ∀ n i, |j n i| ≤ C i) :
     ∀ n i,
-      |finiteDiagonalImplicitFeedbackTrajectory τ λ κ a₀ j n i| ≤
+      |finiteDiagonalImplicitFeedbackTrajectory τ lam κ a₀ j n i| ≤
         (finiteImplicitStiffnessFactor τ (κ i)) ^ n * |a₀ i| +
-          |τ * λ * finiteImplicitStiffnessFactor τ (κ i)| * C i *
+          |τ * lam * finiteImplicitStiffnessFactor τ (κ i)| * C i *
             finiteConnectionMemoryFactor
               (finiteImplicitStiffnessFactor τ (κ i)) n := by
   intro n i
   exact finiteConnectionTrajectory_bound
     (finiteImplicitStiffnessFactor τ (κ i))
-    (τ * λ * finiteImplicitStiffnessFactor τ (κ i))
+    (τ * lam * finiteImplicitStiffnessFactor τ (κ i))
     (a₀ i) (C i) (fun k => j k i)
     (finiteImplicitStiffnessFactor_pos τ (κ i) hτ (hκ i)).le
     (fun k => hreadout k i) n
@@ -874,20 +874,20 @@ theorem finiteDiagonalImplicitFeedbackTrajectory_coordinate_bound
 equation. Positive stiffness makes each mode strictly contractive,
 so bounded detector readouts yield a time-uniform connection bound. -/
 theorem finiteDiagonalImplicitFeedbackTrajectory_coordinate_uniform_bound
-    {m : ℕ} (τ λ : ℝ) (κ a₀ C : Fin m → ℝ)
+    {m : ℕ} (τ lam : ℝ) (κ a₀ C : Fin m → ℝ)
     (j : ℕ → Fin m → ℝ)
     (hτ : 0 < τ) (hκ : ∀ i, 0 < κ i)
     (hC : ∀ i, 0 ≤ C i)
     (hreadout : ∀ n i, |j n i| ≤ C i) :
     ∀ n i,
-      |finiteDiagonalImplicitFeedbackTrajectory τ λ κ a₀ j n i| ≤
+      |finiteDiagonalImplicitFeedbackTrajectory τ lam κ a₀ j n i| ≤
         |a₀ i| +
-          |τ * λ * finiteImplicitStiffnessFactor τ (κ i)| * C i /
+          |τ * lam * finiteImplicitStiffnessFactor τ (κ i)| * C i /
             (1 - finiteImplicitStiffnessFactor τ (κ i)) := by
   intro n i
   exact finiteConnectionTrajectory_uniform_bound
     (finiteImplicitStiffnessFactor τ (κ i))
-    (τ * λ * finiteImplicitStiffnessFactor τ (κ i))
+    (τ * lam * finiteImplicitStiffnessFactor τ (κ i))
     (a₀ i) (C i) (fun k => j k i)
     (finiteImplicitStiffnessFactor_pos τ (κ i) hτ (hκ i)).le
     (finiteImplicitStiffnessFactor_lt_one τ (κ i) hτ (hκ i))
@@ -896,14 +896,14 @@ theorem finiteDiagonalImplicitFeedbackTrajectory_coordinate_uniform_bound
 
 
 /-- The diagonal implicit-Euler forcing radius simplifies exactly
-to |λ| Cᵢ / κᵢ. This is the discrete counterpart of the
-|λ| Cⱼ / (κ κ*) contribution in the continuous estimate (114),
+to |lam| Cᵢ / κᵢ. This is the discrete counterpart of the
+|lam| Cⱼ / (κ κ*) contribution in the continuous estimate (114),
 with the mode stiffness κᵢ playing the role of the decay rate. -/
 theorem finiteImplicitStiffness_forcing_radius
-    (τ κ λ C : ℝ) (hτ : 0 < τ) (hκ : 0 < κ) :
-    |τ * λ * finiteImplicitStiffnessFactor τ κ| * C /
+    (τ κ lam C : ℝ) (hτ : 0 < τ) (hκ : 0 < κ) :
+    |τ * lam * finiteImplicitStiffnessFactor τ κ| * C /
       (1 - finiteImplicitStiffnessFactor τ κ) =
-        |λ| * C / κ := by
+        |lam| * C / κ := by
   have hden : 0 < 1 + τ * κ := by positivity
   have hdenne : 1 + τ * κ ≠ 0 := ne_of_gt hden
   have hgap :
@@ -912,8 +912,8 @@ theorem finiteImplicitStiffness_forcing_radius
     <;> ring
   have hfrac : 0 < 1 / (1 + τ * κ) := div_pos one_pos hden
   have habs :
-      |τ * λ * (1 / (1 + τ * κ))| =
-        τ * |λ| / (1 + τ * κ) := by
+      |τ * lam * (1 / (1 + τ * κ))| =
+        τ * |lam| / (1 + τ * κ) := by
     rw [abs_mul, abs_mul, abs_of_pos hτ, abs_of_pos hfrac]
     <;> ring
   unfold finiteImplicitStiffnessFactor
@@ -925,23 +925,23 @@ theorem finiteImplicitStiffness_forcing_radius
 
 /-- A positive diagonal stiffness mode driven by a uniformly
 bounded readout has the explicit time-uniform radius
-|a₀ᵢ| + |λ| Cᵢ / κᵢ. -/
+|a₀ᵢ| + |lam| Cᵢ / κᵢ. -/
 theorem finiteDiagonalImplicitFeedbackTrajectory_coordinate_uniform_bound_sharp
-    {m : ℕ} (τ λ : ℝ) (κ a₀ C : Fin m → ℝ)
+    {m : ℕ} (τ lam : ℝ) (κ a₀ C : Fin m → ℝ)
     (j : ℕ → Fin m → ℝ)
     (hτ : 0 < τ) (hκ : ∀ i, 0 < κ i)
     (hC : ∀ i, 0 ≤ C i)
     (hreadout : ∀ n i, |j n i| ≤ C i) :
     ∀ n i,
-      |finiteDiagonalImplicitFeedbackTrajectory τ λ κ a₀ j n i| ≤
-        |a₀ i| + |λ| * C i / κ i := by
+      |finiteDiagonalImplicitFeedbackTrajectory τ lam κ a₀ j n i| ≤
+        |a₀ i| + |lam| * C i / κ i := by
   intro n i
   have hbound :=
     finiteDiagonalImplicitFeedbackTrajectory_coordinate_uniform_bound
-      τ λ κ a₀ C j hτ hκ hC hreadout n i
+      τ lam κ a₀ C j hτ hκ hC hreadout n i
   have hradius :=
     finiteImplicitStiffness_forcing_radius
-      τ (κ i) λ (C i) hτ (hκ i)
+      τ (κ i) lam (C i) hτ (hκ i)
   rw [hradius] at hbound
   exact hbound
 
@@ -949,18 +949,18 @@ theorem finiteDiagonalImplicitFeedbackTrajectory_coordinate_uniform_bound_sharp
 
 /-- Exact closed form for a diagonal implicit-Euler mode under a
 constant readout. The trajectory is the geometric interpolation
-between its initial value and the forced equilibrium λj/κ. -/
+between its initial value and the forced equilibrium lamj/κ. -/
 theorem finiteDiagonalImplicitFeedbackTrajectory_constant_readout
-    {m : ℕ} (τ λ : ℝ) (κ a₀ j₀ : Fin m → ℝ)
+    {m : ℕ} (τ lam : ℝ) (κ a₀ j₀ : Fin m → ℝ)
     (hκ : ∀ i, 0 < κ i) (i : Fin m) (n : ℕ) :
-    finiteDiagonalImplicitFeedbackTrajectory τ λ κ a₀
+    finiteDiagonalImplicitFeedbackTrajectory τ lam κ a₀
       (fun _ => j₀) n i =
       (finiteImplicitStiffnessFactor τ (κ i)) ^ n * a₀ i +
-        (λ * j₀ i / κ i) *
+        (lam * j₀ i / κ i) *
           (1 - (finiteImplicitStiffnessFactor τ (κ i)) ^ n) := by
   let ρ := finiteImplicitStiffnessFactor τ (κ i)
   have hforcing :
-      τ * λ * ρ * j₀ i = (1 - ρ) * (λ * j₀ i / κ i) := by
+      τ * lam * ρ * j₀ i = (1 - ρ) * (lam * j₀ i / κ i) := by
     dsimp [ρ, finiteImplicitStiffnessFactor]
     have hκne : κ i ≠ 0 := ne_of_gt (hκ i)
     have hdenne : 1 + τ * κ i ≠ 0 := by positivity

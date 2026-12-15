@@ -18,11 +18,13 @@ The finite-dimensional construction of these geometric inputs is
 provided separately in the finite-dimensional branch-weight modules.
 -/
 
+open scoped InnerProductSpace
+
 namespace CRPCRD
 
 /-- Nonnegative radial profile, extended to all real radii by
 clamping negative inputs to zero. -/
-def abstractNonnegativeRadialProfile
+noncomputable def abstractNonnegativeRadialProfile
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     (w : E → ℝ) (e : E) (r : ℝ) : ℝ :=
   w ((max 0 r : ℝ) • e)
