@@ -1070,3 +1070,10 @@ The finite measurement module now also derives that each outcome effect in a nor
 
 
 The outcome-labelled pointer projections are also pairwise orthogonal: applying two distinct outcome selectors in succession gives the zero sector. This remains an algebraic direct-sum construction; the full affine-readout representation and mixed-state instrument gaps noted above are unchanged.
+
+
+### Section 8 follow-up: finite affine readout and mixed-state instruments (build pending)
+
+- `CRPCRD/FiniteAffineQuantumReadout.lean` reconstructs a matrix from a complex-linear extension of a finite-dimensional readout, proves the trace-pairing representation `L(A)=Tr(AE)`, derives Hermiticity from star-compatibility, derives positivity and the upper effect bound from pure-state inequalities, and gives a coordinate polarization identity recovering every matrix unit from four rank-one pure-state matrices. The remaining gap is proving that every abstract affine functional given only on trace-one density matrices admits the required complex-linear, star-compatible extension.
+- `CRPCRD/FiniteGeneralMixedInstrument.lean` defines the selective mixed-state Kraus map `KₖρKₖ†`, proves positivity, identifies its trace with `Tr(ρEₖ)`, normalizes the conditional mixed state for positive outcome probability, and proves trace preservation and positivity of the nonselective sum.
+- The Naimark amplitude map is still only represented by the outcome-labelled lift and its total norm-square identity in `FiniteGeneralQuantumMeasurement.lean`. A bundled linear isometry into the direct-sum Hilbert space and its extension to a unitary on the enlarged space using `finiteDimensional_localIsometry_extends` remain to be completed. All new code is unverified by the pinned Lean 4.19.0 / Mathlib 4.19.0 build.
