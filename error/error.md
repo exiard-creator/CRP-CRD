@@ -307,15 +307,26 @@ info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:249:2: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:277:2: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:286:2: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:295:2: Try this: ring_nf
-⚠ [6740/6767] Replayed CRPCRD.FiniteGeneralDimensionalBivectorNoReturn
+⚠ [6740/6767] Replayed CRPCRD.FiniteVectorConnectionFeedback
+warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:903:8: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:909:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:915:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:903:8: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:963:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6741/6767] Replayed CRPCRD.FiniteGeneralDimensionalBivectorNoReturn
 warning: .\.\.\.\CRPCRD\FiniteGeneralDimensionalBivectorNoReturn.lean:92:19: unused variable `hki`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\FiniteGeneralDimensionalBivectorNoReturn.lean:92:33: unused variable `hkj`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6743/6767] Replayed CRPCRD.FiniteObservationFiberClosure
+⚠ [6744/6767] Replayed CRPCRD.FiniteObservationFiberClosure
 warning: .\.\.\.\CRPCRD\FiniteObservationFiberClosure.lean:96:50: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6746/6767] Replayed CRPCRD.GeneralSymmetricImplicitConnection
+⚠ [6747/6767] Replayed CRPCRD.GeneralSymmetricImplicitConnection
 warning: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:424:15: unused variable `hn`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:429:15: unused variable `hn`
@@ -338,13 +349,13 @@ warning: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:968:17: unused v
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:1097:16: unused variable `hκ`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6749/6767] Replayed CRPCRD.GeneralGroupTransportPullback
+⚠ [6750/6767] Replayed CRPCRD.GeneralGroupTransportPullback
 warning: .\.\.\.\CRPCRD\GeneralGroupTransportPullback.lean:41:0: automatically included section variable(s) unused in theorem 'CRPCRD.Omnidirectional.groupPullbackEdgeTransport_comp':
   [Group G]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Group G] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6752/6767] Replayed CRPCRD.FiniteNodalDegreeBalance
+⚠ [6753/6767] Replayed CRPCRD.FiniteNodalDegreeBalance
 warning: .\.\.\.\CRPCRD\FiniteNodalDegreeBalance.lean:35:6: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteNodalDegreeBalance.lean:35:6: 'ring' tactic does nothing
@@ -355,81 +366,20 @@ warning: .\.\.\.\CRPCRD\FiniteNodalDegreeBalance.lean:44:6: 'ring' tactic does n
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\FiniteNodalDegreeBalance.lean:78:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6754/6767] Replayed CRPCRD.GeneralPathTransportedKernel
+⚠ [6755/6767] Replayed CRPCRD.GeneralPathTransportedKernel
 warning: .\.\.\.\CRPCRD\GeneralPathTransportedKernel.lean:96:5: unused variable `hclosed`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6762/6767] Replayed CRPCRD.FinitePairwiseCocycleCounterexample
+⚠ [6763/6767] Replayed CRPCRD.FinitePairwiseCocycleCounterexample
 warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:64:2: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: 'decide' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6764/6767] Built CRPCRD.FiniteVectorConnectionFeedback
-warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:903:8: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:909:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:915:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:903:8: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:963:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-✖ [6765/6767] Building CRPCRD.FiniteVectorKernelConnectionDynamics
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteVectorKernelConnectionDynamics.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteVectorKernelConnectionDynamics.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteVectorKernelConnectionDynamics.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteVectorKernelConnectionDynamics.c --json
-error: .\.\.\.\CRPCRD\FiniteVectorKernelConnectionDynamics.lean:29:4: failed to compile definition, compiler IR check failed at 'CRPCRD.Omnidirectional.finiteVectorKernelConnectionStep'. Error: depends on declaration 'CRPCRD.Omnidirectional.finiteUnitaryPhaseConjugation', which has no executable code; consider marking definition as 'noncomputable'
-error: .\.\.\.\CRPCRD\FiniteVectorKernelConnectionDynamics.lean:39:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'CRPCRD.Omnidirectional.finiteVectorKernelConnectionStep', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteVectorKernelConnectionDynamics.lean:56:6: application type mismatch
-  (finiteVectorKernelConnectionStep h r lam readout state).1.IsPositiveSemidefinite ∧ ⋯
-argument
-  (finiteVectorKernelConnectionStep h r lam readout state).1.trace_one
-has type
-  (finiteVectorKernelConnectionStep h r lam readout state).1.a +
-      (finiteVectorKernelConnectionStep h r lam readout state).1.d =
-    1 : Prop
-but is expected to have type
-  Prop : Type
-warning: .\.\.\.\CRPCRD\FiniteVectorKernelConnectionDynamics.lean:63:8: declaration uses 'sorry'
-error: .\.\.\.\CRPCRD\FiniteVectorKernelConnectionDynamics.lean:83:6: type expected, got
-  ((finiteVectorKernelConnectionEvolution h r lam readout initial
-      n).1.trace_one : (finiteVectorKernelConnectionEvolution h r lam readout initial n).1.a +
-    (finiteVectorKernelConnectionEvolution h r lam readout initial n).1.d =
-  1)
-error: .\.\.\.\CRPCRD\FiniteVectorKernelConnectionDynamics.lean:84:8: tactic 'introN' failed, insufficient number of binders
-m : ℕ
-h r : Fin m → ℝ
-lam : ℝ
-readout : FiniteHermitianDensity2 → Fin m → ℝ
-initial : FiniteHermitianDensity2 × (Fin m → ℝ)
-⊢ sorry
-error: .\.\.\.\CRPCRD\FiniteVectorKernelConnectionDynamics.lean:159:4: failed to compile definition, compiler IR check failed at 'CRPCRD.Omnidirectional.finiteCoupledVectorKernelConnectionStep'. Error: depends on declaration 'CRPCRD.Omnidirectional.finiteUnitaryPhaseConjugation', which has no executable code; consider marking definition as 'noncomputable'
-error: .\.\.\.\CRPCRD\FiniteVectorKernelConnectionDynamics.lean:169:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'CRPCRD.Omnidirectional.finiteCoupledVectorKernelConnectionStep', and it does not have executable code
-error: .\.\.\.\CRPCRD\FiniteVectorKernelConnectionDynamics.lean:186:6: application type mismatch
-  (finiteCoupledVectorKernelConnectionStep h A lam readout state).1.IsPositiveSemidefinite ∧ ⋯
-argument
-  (finiteCoupledVectorKernelConnectionStep h A lam readout state).1.trace_one
-has type
-  (finiteCoupledVectorKernelConnectionStep h A lam readout state).1.a +
-      (finiteCoupledVectorKernelConnectionStep h A lam readout state).1.d =
-    1 : Prop
-but is expected to have type
-  Prop : Type
-warning: .\.\.\.\CRPCRD\FiniteVectorKernelConnectionDynamics.lean:193:8: declaration uses 'sorry'
-error: .\.\.\.\CRPCRD\FiniteVectorKernelConnectionDynamics.lean:214:6: type expected, got
-  ((finiteCoupledVectorKernelConnectionEvolution h A lam readout initial
-      n).1.trace_one : (finiteCoupledVectorKernelConnectionEvolution h A lam readout initial n).1.a +
-    (finiteCoupledVectorKernelConnectionEvolution h A lam readout initial n).1.d =
-  1)
-error: .\.\.\.\CRPCRD\FiniteVectorKernelConnectionDynamics.lean:215:8: tactic 'introN' failed, insufficient number of binders
-m : ℕ
-h : Fin m → ℝ
-A : Fin m → Fin m → ℝ
-lam : ℝ
-readout : FiniteHermitianDensity2 → Fin m → ℝ
-initial : FiniteHermitianDensity2 × (Fin m → ℝ)
-⊢ sorry
+✖ [6766/6767] Building CRPCRD
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD.olean -i .\.\.lake\build\lib\lean\CRPCRD.ilean -c .\.\.lake\build\ir\CRPCRD.c --json
+error: .\.\.\.\CRPCRD.lean:1:0: import CRPCRD.FiniteVectorCalculus failed, environment already contains 'CRPCRD.finiteDivergence._cstage1' from CRPCRD.FiniteContinuity
 error: Lean exited with code 1
 Some required builds logged failures:
-- CRPCRD.FiniteVectorKernelConnectionDynamics
+- CRPCRD
 error: build failed
