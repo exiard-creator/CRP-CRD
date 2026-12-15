@@ -289,3 +289,42 @@ theorem finiteRayGaussianCovariance_right_inverse
 end
 
 end CRPCRD.Omnidirectional
+
+
+/-- The explicit forcing term on the right-hand side of equation
+(51): Σ_q π_q P_qᵀ W_q ε_q. The projector is self-adjoint, so P_qᵀ
+is represented by P_q. -/
+def finiteVisibilityRayErrorForcing {n : ℕ}
+    (D : FiniteVisibilityWeightedRayData n)
+    (epsilon : Fin n → Vec3) : Vec3 :=
+  ∑ q : Fin n,
+    D.visibility q •
+      finiteRayTransverseProjection (D.direction q)
+        ((D.precision q).apply (epsilon q))
+
+/-- Equation (51) supplies the residual identity
+H_occ xhat - b_occ = Σ_q π_q P_qᵀ W_q ε_q. Under a certified
+coercivity lower bound m, the resulting finite error estimate is
+the squared form of equation (50). -/
+theorem finiteVisibilityRay_error_bound_from_equation51
+    {n : ℕ} (D : FiniteVisibilityWeightedRayData n)
+    (xstar xhat : Vec3) (m : ℝ) (hm : 0 < m)
+    (hcoercive : ∀ e,
+      m * normSq3 e ≤
+        dot3 (finiteVisibilityRayInformation D e) e)
+    (hnormal :
+      finiteVisibilityRayInformation D xstar =
+        finiteVisibilityRayRightHandSide D)
+    (epsilon : Fin n → Vec3)
+    (herror :
+      finiteVisibilityRayInformation D xhat -
+        finiteVisibilityRayRightHandSide D =
+          finiteVisibilityRayErrorForcing D epsilon) :
+    m ^ 2 * normSq3 (xhat - xstar) ≤
+      normSq3 (finiteVisibilityRayErrorForcing D epsilon) := by
+  have h := finiteMultiview_error_bound_squared
+    (finiteVisibilityRayInformation D)
+    (finiteVisibilityRayRightHandSide D)
+    xstar xhat m hm hcoercive hnormal
+  rw [herror] at h
+  exact h
