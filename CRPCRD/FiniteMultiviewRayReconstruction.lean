@@ -1179,6 +1179,182 @@ theorem finiteVisibilityGaussianEstimatorCovariance_eq_inverse
     (finiteVisibilityGaussianInformationModel D) hpositive x
 
 
+
+/-- The coordinate representation of Vec3 as a Euclidean inner-product
+space. This is the canonical L² identification, not a new metric. -/
+noncomputable def finiteVec3EuclideanEquiv :
+    Vec3 ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 3) :=
+  (WithLp.linearEquiv 2 ℝ Vec3).symm
+
+/-- The canonical Euclidean-space identification preserves dot3. -/
+theorem finiteVec3EuclideanEquiv_inner (u v : Vec3) :
+    inner ℝ (finiteVec3EuclideanEquiv u)
+      (finiteVec3EuclideanEquiv v) = dot3 u v := by
+  simp [finiteVec3EuclideanEquiv, EuclideanSpace.inner_toLp_toLp,
+    dotProduct, dot3]
+
+/-- Transport a Vec3 endomorphism to the finite-dimensional Euclidean
+space on which Mathlib's real self-adjoint spectral theorem applies. -/
+def finiteVec3EuclideanOperator (H : Vec3 →ₗ[ℝ] Vec3) :
+    EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] EuclideanSpace ℝ (Fin 3) :=
+  finiteVec3EuclideanEquiv.toLinearMap.comp
+    (H.comp finiteVec3EuclideanEquiv.symm.toLinearMap)
+
+/-- Self-adjointness of the transported operator is exactly the
+dot3-self-adjointness assumption on the original Vec3 operator. -/
+theorem finiteVec3EuclideanOperator_isSymmetric
+    (H : Vec3 →ₗ[ℝ] Vec3)
+    (hself : ∀ u v, dot3 (H u) v = dot3 u (H v)) :
+    (finiteVec3EuclideanOperator H).IsSymmetric := by
+  intro u v
+  change inner ℝ
+      (finiteVec3EuclideanEquiv (H (finiteVec3EuclideanEquiv.symm u))) v =
+    inner ℝ u
+      (finiteVec3EuclideanEquiv (H (finiteVec3EuclideanEquiv.symm v)))
+  rw [← finiteVec3EuclideanEquiv.apply_symm_apply v,
+    ← finiteVec3EuclideanEquiv.apply_symm_apply u]
+  rw [finiteVec3EuclideanEquiv_inner, finiteVec3EuclideanEquiv_inner]
+  exact hself _ _
+
+/-- Rayleigh lower bound by the least eigenvalue in Mathlib's sorted
+finite-dimensional self-adjoint eigenvalue list. -/
+theorem finiteVec3EuclideanOperator_rayleigh_lower_bound
+    (T : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] EuclideanSpace ℝ (Fin 3))
+    (hT : T.IsSymmetric) (v : EuclideanSpace ℝ (Fin 3)) :
+    hT.eigenvalues (by simp) 2 * inner ℝ v v ≤
+      inner ℝ (T v) v := by
+  have hn : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
+  let B := hT.eigenvectorBasis hn
+  let c := B.repr v
+  have hrepr :
+      B.repr (T v) = fun i => hT.eigenvalues hn i * c i := by
+    funext i
+    exact hT.eigenvectorBasis_apply_self_apply hn v i
+  have hnorm : inner ℝ v v = ∑ i : Fin 3, c i ^ 2 := by
+    rw [← B.repr.inner_map_map v v]
+    simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct]
+  have hquadratic :
+      inner ℝ (T v) v =
+        ∑ i : Fin 3, hT.eigenvalues hn i * c i ^ 2 := by
+    rw [← B.repr.inner_map_map (T v) v, hrepr]
+    simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct,
+      mul_comm, mul_left_comm, mul_assoc]
+  have hmin (i : Fin 3) :
+      hT.eigenvalues hn 2 ≤ hT.eigenvalues hn i :=
+    hT.eigenvalues_antitone hn (Fin.le_last i)
+  calc
+    hT.eigenvalues hn 2 * inner ℝ v v =
+        hT.eigenvalues hn 2 * ∑ i : Fin 3, c i ^ 2 := by rw [hnorm]
+    _ ≤ ∑ i : Fin 3, hT.eigenvalues hn i * c i ^ 2 := by
+      apply Finset.sum_le_sum
+      intro i hi
+      exact mul_le_mul_of_nonneg_right (hmin i) (sq_nonneg (c i))
+    _ = inner ℝ (T v) v := hquadratic.symm
+
+/-- The least eigenvalue of a finite real self-adjoint Vec3
+information operator, indexed by the final entry of Mathlib's
+decreasing eigenvalue list. -/
+noncomputable def finiteVec3SmallestEigenvalue
+    (H : Vec3 →ₗ[ℝ] Vec3)
+    (hself : ∀ u v, dot3 (H u) v = dot3 u (H v)) : ℝ :=
+  (finiteVec3EuclideanOperator_isSymmetric H hself).eigenvalues
+    (by simp) 2
+
+/-- The least eigenvalue is a coercivity constant for the original
+dot3 quadratic form. -/
+theorem finiteVec3SmallestEigenvalue_coercive
+    (H : Vec3 →ₗ[ℝ] Vec3)
+    (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
+    (e : Vec3) :
+    finiteVec3SmallestEigenvalue H hself * normSq3 e ≤
+      dot3 (H e) e := by
+  have hspec := finiteVec3EuclideanOperator_rayleigh_lower_bound
+    (finiteVec3EuclideanOperator H)
+    (finiteVec3EuclideanOperator_isSymmetric H hself)
+    (finiteVec3EuclideanEquiv e)
+  simpa [finiteVec3SmallestEigenvalue, finiteVec3EuclideanOperator,
+    finiteVec3EuclideanEquiv_inner, normSq3] using hspec
+
+/-- Positive definiteness makes every eigenvalue, including the least,
+strictly positive. -/
+theorem finiteVec3SmallestEigenvalue_pos
+    (H : Vec3 →ₗ[ℝ] Vec3)
+    (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
+    (hpositive : ∀ e, e ≠ 0 → 0 < dot3 (H e) e) :
+    0 < finiteVec3SmallestEigenvalue H hself := by
+  have hn : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
+  let E := finiteVec3EuclideanEquiv
+  let T := finiteVec3EuclideanOperator H
+  let hT := finiteVec3EuclideanOperator_isSymmetric H hself
+  let B := hT.eigenvectorBasis hn
+  have hB : B 2 ≠ 0 := B.orthonormal.ne_zero 2
+  have he : E.symm (B 2) ≠ 0 := by
+    intro hz
+    apply hB
+    have hz' := congrArg E hz
+    simpa using hz'
+  have hpos := hpositive (E.symm (B 2)) he
+  have hpos' : 0 < inner ℝ (T (B 2)) (B 2) := by
+    simpa [T, E, finiteVec3EuclideanOperator,
+      finiteVec3EuclideanEquiv_inner] using hpos
+  have heigen :
+      T (B 2) = (hT.eigenvalues hn 2) • B 2 :=
+    hT.apply_eigenvectorBasis hn 2
+  have hinner :
+      inner ℝ (T (B 2)) (B 2) = hT.eigenvalues hn 2 := by
+    rw [heigen, real_inner_smul_left]
+    simp [B.orthonormal.1 2]
+  simpa [finiteVec3SmallestEigenvalue, hT] using
+    (hinner ▸ hpos')
+
+/-- Equation (50), norm form: the least eigenvalue times the
+reconstruction error norm is bounded by the norm of the normal-equation
+residual. The Euclidean norm is represented as sqrt(normSq3). -/
+theorem finiteVisibilityRay_error_bound_norm
+    {n : ℕ} (D : FiniteVisibilityWeightedRayData n)
+    (xstar xhat : Vec3) (epsilon : Fin n → Vec3)
+    (hpositive : ∀ e, e ≠ 0 →
+      0 < dot3 (finiteVisibilityRayInformation D e) e)
+    (herror :
+      finiteVisibilityRayInformation D xhat -
+        finiteVisibilityRayInformation D xstar =
+          -finiteVisibilityRayErrorForcing D epsilon) :
+    finiteVec3SmallestEigenvalue
+        (finiteVisibilityRayInformation D)
+        (finiteVisibilityRayInformation_selfAdjoint D) *
+      Real.sqrt (normSq3 (xhat - xstar)) ≤
+    Real.sqrt (normSq3 (finiteVisibilityRayErrorForcing D epsilon)) := by
+  let m := finiteVec3SmallestEigenvalue
+    (finiteVisibilityRayInformation D)
+    (finiteVisibilityRayInformation_selfAdjoint D)
+  have hm : 0 < m := by
+    exact finiteVec3SmallestEigenvalue_pos
+      (finiteVisibilityRayInformation D)
+      (finiteVisibilityRayInformation_selfAdjoint D) hpositive
+  have hsq :=
+    finiteVisibilityRay_error_bound_from_equation51
+      D xstar xhat m hm
+      (finiteVec3SmallestEigenvalue_coercive
+        (finiteVisibilityRayInformation D)
+        (finiteVisibilityRayInformation_selfAdjoint D))
+      epsilon herror
+  have ha : 0 ≤ normSq3 (xhat - xstar) :=
+    multiview_normSq3_nonneg _
+  have hb : 0 ≤ normSq3 (finiteVisibilityRayErrorForcing D epsilon) :=
+    multiview_normSq3_nonneg _
+  by_contra hnot
+  have hlt :
+      Real.sqrt (normSq3 (finiteVisibilityRayErrorForcing D epsilon)) <
+        m * Real.sqrt (normSq3 (xhat - xstar)) :=
+    lt_of_not_ge hnot
+  have hsq' :
+      (Real.sqrt (normSq3 (finiteVisibilityRayErrorForcing D epsilon))) ^ 2 <
+        (m * Real.sqrt (normSq3 (xhat - xstar))) ^ 2 :=
+    mul_self_lt_mul_self (Real.sqrt_nonneg _) hlt
+  rw [Real.sq_sqrt hb, Real.sq_sqrt ha] at hsq'
+  nlinarith
+
+
 end
 
 end CRPCRD.Omnidirectional
