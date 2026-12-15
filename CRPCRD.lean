@@ -116,3 +116,5 @@ import CRPCRD.FinitePairwiseKernelCounterexample
 import CRPCRD.FinitePairwiseCocycleCounterexample
 import CRPCRD.TypedLocalToGlobalClosure
 import CRPCRD.FiniteGeneralQuantumMeasurement
+import CRPCRD.FiniteAffineQuantumReadout
+import CRPCRD.FiniteGeneralMixedInstrument
