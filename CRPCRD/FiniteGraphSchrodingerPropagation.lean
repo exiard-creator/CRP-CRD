@@ -10,14 +10,14 @@ Propositions 12.2, 12.3, and the graph-distance power-vanishing statement
 in Proposition 12.4 of *Complementary Relational Dynamics and
 Three-Dimensional Closure*.
 
-The generator supplied to the current/continuity results is understood
-to include the factor 1/ℏ. The current/continuity theorems are stated for
-a general finite Hermitian matrix; they can be specialized to the
-weighted graph Hamiltonian after identifying its off-diagonal entries
-with −κᵢⱼ/ℏ. The explicit κᵢⱼ parameterization and its nonnegativity
-conditions are not separately bundled as a graph-Hamiltonian structure.
-The results reuse FiniteHermitianCurrent and FiniteContinuity; they do
-not redefine their current or divergence operations.
+The finite undirected weighted graph is explicitly parameterized
+by symmetric nonnegative couplings κᵢⱼ supported on adjacent vertices
+and a real on-site potential. Its Hamiltonian has diagonal
+Vᵢ + ∑ₖ κᵢₖ and off-diagonal −κᵢⱼ. The generator includes the
+factor 1/ℏ, with ℏ strictly positive in the generator API. The
+current/continuity results reuse FiniteHermitianCurrent and
+FiniteContinuity; they do not redefine their current or divergence
+operations.
 
 The graph-distance result is stated for a finite index type equipped
 with a distance satisfying the zero-diagonal and triangle inequalities,
