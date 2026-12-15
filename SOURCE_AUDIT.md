@@ -2582,3 +2582,6 @@ The basis-sensitive information-loss interpretation is retained: a scalar readou
 
 
 Further finite matrix identities have been added: positivity of the complement of each normalized POVM effect is derived by summing the other positive outcomes; this gives the upper bound on each outcome readout. The square-root Kraus family satisfies the completeness relation `Σₖ Kₖ†Kₖ=I`. Each outcome-labelled pointer projection is idempotent. Compatibility with the prior diagonal two-level effect is explicit: `finiteDiagonalEffect2_asGeneral` embeds its two eigenvalues into a diagonal matrix effect, and the two basis-vector readouts recover those eigenvalues. This is a basis-state compatibility check; a full equivalence theorem for all mixed two-level density matrices is not claimed.
+
+
+The outcome-labelled pointer projections are pairwise orthogonal: `finiteGeneralPointerProjection_orthogonal` proves that selecting two distinct outcome sectors successively yields zero. This supplies the orthogonal pointer-sector algebra for the finite direct-sum dilation. It does not yet package the lift as a bundled linear isometry or prove the full affine representation theorem for mixed states.
