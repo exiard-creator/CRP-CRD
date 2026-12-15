@@ -61,8 +61,8 @@ def finiteGeneralNaimarkLinearIsometry
     have h := finiteGeneralNaimarkLift_normSq M
       (WithLp.equiv 2 (fun _ : ι => ℂ) ψ)
     simpa [finiteGeneralNaimarkLift, finiteGeneralPOVMKraus,
-      Matrix.mulVec, dotProduct, Complex.normSq_eq_norm_sq,
-      Finset.sum_prod_type'] using h
+      Matrix.mulVec, dotProduct, ← Complex.normSq_eq_conj_mul_self,
+      Complex.normSq_eq_norm_sq, Finset.sum_prod_type'] using h
 
 /-- The Naimark map preserves inner products, not only norms. -/
 theorem finiteGeneralNaimarkLinearIsometry_inner
