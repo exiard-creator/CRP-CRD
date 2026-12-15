@@ -129,4 +129,105 @@ theorem finiteGraphP124_firstPossibleTransferOrder
     (H ^ m) i j = 0 :=
   finiteGraphP124_matrixPower_eq_zero_below_distance G H hlocal m i j hm
 
+/-- Finite undirected weighted graph data for the Hamiltonian in
+Section 12, equation (133). The coupling is symmetric, nonnegative,
+and zero away from adjacent pairs. The on-site potential is real.
+Irreflexivity excludes self-edges; the diagonal Laplacian contribution
+is therefore the sum of all incident couplings. -/
+structure FiniteWeightedGraphP123 (n : ℕ) where
+  adjacent : Fin n → Fin n → Prop
+  adjacent_symm : ∀ i j, adjacent i j → adjacent j i
+  adjacent_irrefl : ∀ i, ¬ adjacent i i
+  kappa : Fin n → Fin n → ℝ
+  kappa_symm : ∀ i j, kappa i j = kappa j i
+  kappa_nonneg : ∀ i j, 0 ≤ kappa i j
+  kappa_zero_of_not_adj : ∀ i j, ¬ adjacent i j → kappa i j = 0
+  potential : Fin n → ℝ
+
+/-- The real weighted-graph Hamiltonian from equations (129) and
+(133). Its diagonal is Vᵢ + ∑ₖ κᵢₖ, including the diagonal part of
+the graph Laplacian; its off-diagonal entry is −κᵢⱼ. -/
+def finiteWeightedGraphP123Hamiltonian {n : ℕ}
+    (G : FiniteWeightedGraphP123 n) (i j : Fin n) : ℂ :=
+  if h : i = j then
+    (((G.potential i + ∑ k, G.kappa i k) : ℝ) : ℂ)
+  else
+    ((-G.kappa i j : ℝ) : ℂ)
+
+/-- The weighted-graph Hamiltonian is Hermitian. The real potential
+and the real weighted-Laplacian diagonal are retained on the diagonal. -/
+theorem finiteWeightedGraphP123Hamiltonian_hermitian
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) :
+    ∀ i j, finiteWeightedGraphP123Hamiltonian G j i =
+      star (finiteWeightedGraphP123Hamiltonian G i j) := by
+  intro i j
+  by_cases hij : i = j
+  · subst j
+    simp [finiteWeightedGraphP123Hamiltonian]
+  · simp [finiteWeightedGraphP123Hamiltonian, hij, hij.symm,
+      G.kappa_symm]
+
+/-- Dividing the Hamiltonian by the positive action scale gives the
+generator in ψ̇ = −iHψ/ℏ, matching the existing finite Schrödinger
+vector-field convention. -/
+def finiteWeightedGraphP123Generator {n : ℕ}
+    (G : FiniteWeightedGraphP123 n) (hbar : ℝ) (i j : Fin n) : ℂ :=
+  (1 / (hbar : ℝ) : ℝ) • finiteWeightedGraphP123Hamiltonian G i j
+
+/-- The action-scaled weighted-graph generator remains Hermitian. -/
+theorem finiteWeightedGraphP123Generator_hermitian
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (hbar : ℝ) :
+    ∀ i j, finiteWeightedGraphP123Generator G hbar j i =
+      star (finiteWeightedGraphP123Generator G hbar i j) := by
+  intro i j
+  simp [finiteWeightedGraphP123Generator,
+    finiteWeightedGraphP123Hamiltonian_hermitian G i j]
+
+/-- On an off-diagonal adjacent pair, the current of the scaled
+weighted-graph generator is exactly equation (134). -/
+theorem finiteWeightedGraphP123Generator_edgeCurrent
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (hbar : ℝ)
+    (ψ : Fin n → ℂ) (i j : Fin n) (hij : i ≠ j) :
+    finiteHermitianEdgeCurrent
+      (finiteWeightedGraphP123Generator G hbar) ψ i j =
+      (2 * G.kappa i j / hbar) *
+        (star (ψ i) * ψ j).im := by
+  simp [finiteHermitianEdgeCurrent, finiteWeightedGraphP123Generator,
+    finiteWeightedGraphP123Hamiltonian, hij, Complex.mul_im]
+  ring
+
+/-- The generator of a finite weighted graph inherits total pair
+weight conservation from the existing general-Hermitian theorem. -/
+theorem finiteWeightedGraphP123_totalPairWeightDerivative_zero
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (hbar : ℝ)
+    (ψ : Fin n → ℂ) :
+    ∑ i, finiteQuantumDensityDerivative
+      (finiteWeightedGraphP123Generator G hbar) ψ i = 0 :=
+  finiteQuantumTotalDensityDerivative_zero
+    (finiteWeightedGraphP123Generator G hbar) ψ
+    (finiteWeightedGraphP123Generator_hermitian G hbar)
+
+/-- The graph-distance locality hypothesis for Proposition 12.4
+follows from adjacency being one-step and couplings vanishing away
+from adjacent vertices. The diagonal Hamiltonian term is allowed:
+the graph distance from a vertex to itself is zero. -/
+theorem finiteWeightedGraphP123Generator_local
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (D : FiniteGraphP124Distance n)
+    (hadj : ∀ i j, G.adjacent i j → D.dist i j ≤ 1)
+    (hbar : ℝ) :
+    ∀ i j, finiteWeightedGraphP123Generator G hbar i j ≠ 0 →
+      D.dist i j ≤ 1 := by
+  intro i j hnonzero
+  by_cases hij : i = j
+  · subst j
+    rw [D.dist_self]
+    omega
+  · by_cases hadj' : G.adjacent i j
+    · exact hadj i j hadj'
+    · have hk : G.kappa i j = 0 :=
+        G.kappa_zero_of_not_adj i j hadj'
+      simp [finiteWeightedGraphP123Generator,
+        finiteWeightedGraphP123Hamiltonian, hij, hk] at hnonzero
+
 end CRPCRD
