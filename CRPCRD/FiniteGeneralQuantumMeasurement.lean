@@ -175,6 +175,51 @@ theorem finiteGeneralConditionalState_normSq
   simp [Real.sq_sqrt (le_of_lt hp)]
   field_simp
 
+
+
+/-! ## Compatibility with the existing two-level diagonal effect -/
+
+/-- The existing two-level diagonal effect embedded as a diagonal
+matrix effect on ℂ². This is a specialization, not a modification of
+the original FiniteDiagonalEffect2 API. -/
+def finiteDiagonalEffect2_asGeneral
+    (E : FiniteDiagonalEffect2) :
+    FiniteHermitianEffect (Fin 2) where
+  toMatrix := Matrix.diagonal (fun i =>
+    (if i = 0 then E.e0 else E.e1 : ℝ) )
+  positive := by
+    apply Matrix.PosSemidef.diagonal
+    intro i
+    by_cases hi : i = 0
+    · simpa [hi] using Complex.ofReal_nonneg.mpr E.e0_nonneg
+    · simpa [hi] using Complex.ofReal_nonneg.mpr E.e1_nonneg
+  complement_positive := by
+    apply Matrix.PosSemidef.diagonal
+    intro i
+    by_cases hi : i = 0
+    · apply Complex.ofReal_nonneg.mpr
+      exact sub_nonneg.mpr E.e0_le_one
+    · apply Complex.ofReal_nonneg.mpr
+      exact sub_nonneg.mpr E.e1_le_one
+
+/-- The general matrix effect reproduces the first diagonal-effect
+eigenvalue on the first computational basis vector. -/
+theorem finiteDiagonalEffect2_asGeneral_basis0
+    (E : FiniteDiagonalEffect2) :
+    finiteHermitianEffectReadout (finiteDiagonalEffect2_asGeneral E)
+      (Pi.single 0 1) = E.e0 := by
+  simp [finiteHermitianEffectReadout, finiteDiagonalEffect2_asGeneral,
+    Matrix.diagonal_mulVec, Matrix.dotProduct]
+
+/-- The general matrix effect reproduces the second diagonal-effect
+eigenvalue on the second computational basis vector. -/
+theorem finiteDiagonalEffect2_asGeneral_basis1
+    (E : FiniteDiagonalEffect2) :
+    finiteHermitianEffectReadout (finiteDiagonalEffect2_asGeneral E)
+      (Pi.single 1 1) = E.e1 := by
+  simp [finiteHermitianEffectReadout, finiteDiagonalEffect2_asGeneral,
+    Matrix.diagonal_mulVec, Matrix.dotProduct]
+
 end
 
 end CRPCRD
