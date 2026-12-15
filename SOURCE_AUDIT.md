@@ -2610,3 +2610,10 @@ Additional mixed-state conclusions in `FiniteAffineQuantumReadout.lean`: the val
 
 
 The bundled Naimark isometry module also proves the per-outcome compression identity `Kₖ†Kₖ=Eₖ`. Together with the outcome-labelled lift, its isometry identity, the sector probability identity, and the existing idempotent/orthogonal pointer selectors, this gives the finite direct-sum dilation data. The separate unitary extension of an embedded input sector remains the open extension step.
+
+
+### Section 8 — arbitrary finite Kraus instruments (pending build)
+
+New module: `CRPCRD/FiniteGeneralKrausInstrument.lean`. It generalizes the earlier square-root-POVM instrument from one Kraus operator per outcome to an arbitrary finite family `Mₖα` with independent outcome and Kraus indices. The module defines the outcome effects `Eₖ = Σα Mₖα† Mₖα`, proves their sum is identity from the global Kraus completeness relation, defines selective mixed-state outputs `Σα Mₖα ρ Mₖα†`, proves positivity of selective and nonselective outputs, identifies each selective trace with `Tr(ρEₖ)`, defines the normalized conditional density matrix for positive-probability outcomes, and proves trace preservation of the nonselective sum.
+
+Scope remains finite-dimensional. The fully ancilla-amplified complete-positivity theorem and a unitary apparatus dilation for arbitrary multi-Kraus instruments are not claimed in this module. The existing Naimark POVM lift is separately bundled as a complex-linear `LinearIsometry` in `FiniteGeneralNaimarkIsometry.lean`, with its pointer-sector Kraus compression identity; the generic finite-dimensional local-isometry extension lemma is reused there. No changes were made to existing mathematical definitions or the user-managed `error/error.md`. This new module and its import have not been verified by a Lean build.
