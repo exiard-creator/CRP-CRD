@@ -1067,3 +1067,6 @@ The two minimizer characterizations are now explicit: `finiteMultiviewRayObjecti
 
 
 The finite measurement module now also derives that each outcome effect in a normalized positive POVM has positive complement (hence is a contraction), proves the corresponding upper readout bound, records the Kraus completeness relation `Σ Kₖ†Kₖ = I`, and defines idempotent outcome pointer projections. The existing `FiniteDiagonalEffect2` is embedded as a diagonal matrix effect; its two computational-basis readouts are proved to reproduce the existing eigenvalue readouts. The full affine-functional representation on arbitrary mixed density matrices remains open.
+
+
+The outcome-labelled pointer projections are also pairwise orthogonal: applying two distinct outcome selectors in succession gives the zero sector. This remains an algebraic direct-sum construction; the full affine-readout representation and mixed-state instrument gaps noted above are unchanged.
