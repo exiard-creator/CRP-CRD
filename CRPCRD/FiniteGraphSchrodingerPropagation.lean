@@ -1,0 +1,129 @@
+import Mathlib
+import CRPCRD.FiniteHermitianCurrent
+import CRPCRD.FiniteContinuity
+
+/-!
+# Section 12, Propositions 12.2–12.4: finite-graph Schrödinger propagation
+
+This module formalizes finite-dimensional graph specializations of
+Propositions 12.2, 12.3, and the graph-distance power-vanishing statement
+in Proposition 12.4 of *Complementary Relational Dynamics and
+Three-Dimensional Closure*.
+
+The generator supplied to the current/continuity results is understood
+to include the factor 1/ℏ. Thus the finite Hermitian matrix model covers
+the weighted graph Hamiltonian after that scaling. The results reuse
+FiniteHermitianCurrent and FiniteContinuity; they do not redefine
+their current or divergence operations.
+
+The graph-distance result is stated for a finite index type equipped
+with a distance satisfying the zero-diagonal and triangle inequalities,
+and a generator whose nonzero matrix entries connect vertices at
+distance at most one. It proves that matrix-power coefficients vanish
+below the graph distance.
+
+Scope is finite and algebraic. The operator-exponential series and its
+norm tail estimate in Proposition 12.4 are not established here.
+The regular-lattice continuum limit in Proposition 12.5 is expressly
+excluded. This module has not been build-verified; verification awaits
+the next full Lean 4.19.0 / Mathlib 4.19.0 build.
+-/
+
+namespace CRPCRD
+
+/-- Proposition 12.2: for a finite Hermitian generator (with 1/ℏ
+absorbed into the generator), the instantaneous derivative of total
+pair weight is zero. -/
+theorem finiteGraphP122_totalPairWeightDerivative_zero
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (hH : ∀ i j, H j i = star (H i j)) :
+    ∑ i, finiteQuantumDensityDerivative H ψ i = 0 := by
+  exact finiteQuantumTotalDensityDerivative_zero H ψ hH
+
+/-- Proposition 12.3: the oriented edge flux induced by a Hermitian
+finite generator is antisymmetric. The generator includes the paper's
+factor 1/ℏ; for off-diagonal entries H i j = -κᵢⱼ/ℏ, this is the
+paper's 2κᵢⱼ/ℏ · Im(conj(ψᵢ) ψⱼ) convention. -/
+theorem finiteGraphP123_edgeFlux_antisymmetric
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (hH : ∀ i j, H j i = star (H i j)) (i j : Fin n) :
+    finiteHermitianEdgeCurrent H ψ j i =
+      -finiteHermitianEdgeCurrent H ψ i j := by
+  exact finiteHermitianEdgeCurrent_antisymmetric H ψ hH i j
+
+/-- Proposition 12.3: the density-rate sum in any finite vertex region
+is exactly the negative outward edge flux through its cut. -/
+theorem finiteGraphP123_regionBalance
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (hH : ∀ i j, H j i = star (H i j))
+    (R : Finset (Fin n)) :
+    (∑ i ∈ R, finiteQuantumDensityDerivative H ψ i) =
+      -finiteCutFlux (finiteHermitianEdgeCurrent H ψ) R := by
+  exact finiteQuantumDensityRate_eq_neg_boundaryFlux H ψ hH R
+
+/-- Proposition 12.3: internal edge contributions cancel, so the
+regional balance is exactly a boundary-flux law. -/
+theorem finiteGraphP123_regionComplementBalance
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (hH : ∀ i j, H j i = star (H i j))
+    (R : Finset (Fin n)) :
+    (∑ i ∈ R, finiteQuantumDensityDerivative H ψ i) +
+      (∑ i ∈ Rᶜ, finiteQuantumDensityDerivative H ψ i) = 0 := by
+  exact finiteQuantumDensityRate_region_complement H ψ hH R
+
+/-- A finite graph-distance structure, with distance measured in
+numbers of edges. The triangle inequality is the only metric property
+needed by the matrix-power argument. -/
+structure FiniteGraphP124Distance (n : ℕ) where
+  dist : Fin n → Fin n → ℕ
+  dist_self : ∀ i, dist i i = 0
+  dist_triangle : ∀ i k j, dist i j ≤ dist i k + dist k j
+
+/-- Proposition 12.4, algebraic core: if a matrix generator has no
+nonzero entry beyond one graph edge, then its mth power has no
+nonzero entry between vertices whose graph distance exceeds m. -/
+theorem finiteGraphP124_matrixPower_eq_zero_below_distance
+    {n : ℕ} (G : FiniteGraphP124Distance n)
+    (H : Matrix (Fin n) (Fin n) ℂ)
+    (hlocal : ∀ i j, H i j ≠ 0 → G.dist i j ≤ 1)
+    (m : ℕ) (i j : Fin n) (hfar : m < G.dist i j) :
+    (H ^ m) i j = 0 := by
+  classical
+  induction m generalizing i j with
+  | zero =>
+      have hij : i ≠ j := by
+        intro h
+        subst j
+        have : 0 < G.dist i i := by simpa using hfar
+        rw [G.dist_self] at this
+        omega
+      simp [Matrix.one_apply, hij]
+  | succ m ih =>
+      rw [pow_succ]
+      simp only [Matrix.mul_apply]
+      apply Finset.sum_eq_zero
+      intro k hk
+      by_cases hleft : (H ^ m) i k = 0
+      · simp [hleft]
+      · by_cases hright : H k j = 0
+        · simp [hright]
+        · have hik : G.dist i k ≤ m := by
+            by_contra hnot
+            have hgt : m < G.dist i k := by omega
+            exact hleft (ih i k hgt)
+          have hkj : G.dist k j ≤ 1 := hlocal k j hright
+          have htri := G.dist_triangle i k j
+          omega
+
+/-- Every matrix-power coefficient of order strictly below the graph
+distance is zero: the first-possible-transfer-order assertion of
+Proposition 12.4. -/
+theorem finiteGraphP124_firstPossibleTransferOrder
+    {n : ℕ} (G : FiniteGraphP124Distance n)
+    (H : Matrix (Fin n) (Fin n) ℂ)
+    (hlocal : ∀ i j, H i j ≠ 0 → G.dist i j ≤ 1)
+    (i j : Fin n) (m : ℕ) (hm : m < G.dist i j) :
+    (H ^ m) i j = 0 :=
+  finiteGraphP124_matrixPower_eq_zero_below_distance G H hlocal m i j hm
+
+end CRPCRD
