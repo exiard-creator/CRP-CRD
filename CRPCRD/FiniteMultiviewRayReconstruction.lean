@@ -325,3 +325,21 @@ theorem finiteVisibilityRay_error_bound_from_equation51
     xstar xhat m hm hcoercive rfl
   rw [herror] at h
   simpa [normSq3, dot3] using h
+
+
+/-- A unit-ray transverse projector is positive semidefinite:
+its quadratic form is exactly the squared transverse residual. -/
+theorem finiteRayTransverseProjection_quadratic
+    (r x : Vec3) (hr : normSq3 r = 1) :
+    dot3 (finiteRayTransverseProjection r x) x =
+      normSq3 (finiteRayTransverseProjection r x) := by
+  calc
+    dot3 (finiteRayTransverseProjection r x) x =
+        dot3
+          (finiteRayTransverseProjection r
+            (finiteRayTransverseProjection r x)) x := by
+          rw [finiteRayTransverseProjection_idempotent r x hr]
+    _ = dot3 (finiteRayTransverseProjection r x)
+          (finiteRayTransverseProjection r x) :=
+        finiteRayTransverseProjection_selfAdjoint r
+          (finiteRayTransverseProjection r x) x
