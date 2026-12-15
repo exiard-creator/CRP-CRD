@@ -592,11 +592,11 @@ theorem finiteVisibilityRayInformation_positiveDefinite
   apply Finset.sum_pos'
   · intro j hj
     have hv :
-        finiteRayTransverseProjection (D.direction j) e =
-          finiteRayTransverseProjection (D.direction j)
-            (finiteRayTransverseProjection (D.direction j) e) := by
-      rw [finiteRayTransverseProjection_idempotent
-        (D.direction j) e (D.direction_unit j)]
+        finiteRayTransverseProjection (D.direction j)
+          (finiteRayTransverseProjection (D.direction j) e) =
+            finiteRayTransverseProjection (D.direction j) e :=
+      finiteRayTransverseProjection_idempotent
+        (D.direction j) e (D.direction_unit j)
     by_cases hz :
         finiteRayTransverseProjection (D.direction j) e = 0
     · simp [hz]
@@ -607,11 +607,11 @@ theorem finiteVisibilityRayInformation_positiveDefinite
           (D.direction_unit j) hv hz))
   · refine ⟨q, Finset.mem_univ q, mul_pos hvisibility ?_⟩
     have hv :
-        finiteRayTransverseProjection (D.direction q) e =
-          finiteRayTransverseProjection (D.direction q)
-            (finiteRayTransverseProjection (D.direction q) e) := by
-      rw [finiteRayTransverseProjection_idempotent
-        (D.direction q) e (D.direction_unit q)]
+        finiteRayTransverseProjection (D.direction q)
+          (finiteRayTransverseProjection (D.direction q) e) =
+            finiteRayTransverseProjection (D.direction q) e :=
+      finiteRayTransverseProjection_idempotent
+        (D.direction q) e (D.direction_unit q)
     exact (D.precision q).positiveOnTransverse
       (D.direction q)
       (finiteRayTransverseProjection (D.direction q) e)
