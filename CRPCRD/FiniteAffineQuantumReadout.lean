@@ -177,6 +177,105 @@ def finiteAffineReadout_asEffect
   complement_positive :=
     finiteAffineReadoutEffect_complement_posSemidef R
 
+
+/-- The real part of the trace of a positive-semidefinite complex
+matrix is nonnegative, by testing its quadratic form on basis vectors. -/
+theorem finiteAffineTrace_re_nonneg
+    (A : Matrix ι ι ℂ) (hA : Matrix.PosSemidef A) :
+    0 ≤ (Matrix.trace A).re := by
+  rw [Matrix.trace]
+  apply Finset.sum_nonneg
+  intro i hi
+  have h := hA.re_dotProduct_nonneg (Pi.single i 1)
+  simpa [Matrix.mulVec, dotProduct, Pi.single_apply] using h
+
+/-- Every density-state value of a finite affine readout is a
+probability in [0,1]. The lower and upper bounds follow by applying
+trace positivity to E and I−E, respectively. -/
+theorem finiteAffineQuantumReadoutValue_mem_Icc
+    (R : FiniteAffineQuantumReadout ι)
+    (ρ : FiniteGeneralDensityState ι) :
+    finiteAffineQuantumReadoutValue R ρ ∈ Set.Icc (0 : ℝ) 1 := by
+  let E := finiteAffineReadoutEffect R
+  let S := (finiteAffineReadoutEffect_posSemidef R).sqrt
+  have hSρS : Matrix.PosSemidef (S * ρ.matrix * S) := by
+    have h := ρ.positive.mul_mul_conjTranspose_same S
+    simpa [S, (finiteAffineReadoutEffect_posSemidef R).sqrt.isHermitian.eq]
+      using h
+  have hLower : 0 ≤ (Matrix.trace (ρ.matrix * E)).re := by
+    have htrace :
+        Matrix.trace (ρ.matrix * E) =
+          Matrix.trace (S * ρ.matrix * S) := by
+      calc
+        Matrix.trace (ρ.matrix * E) =
+            Matrix.trace (ρ.matrix * (S * S)) := by
+              simp [E, S, (finiteAffineReadoutEffect_posSemidef R).sqrt_mul_self]
+        _ = Matrix.trace ((ρ.matrix * S) * S) := by
+              simp [Matrix.mul_assoc]
+        _ = Matrix.trace (S * (ρ.matrix * S)) :=
+              Matrix.trace_mul_comm _ _
+        _ = Matrix.trace (S * ρ.matrix * S) := by
+              simp [Matrix.mul_assoc]
+    rw [htrace]
+    exact finiteAffineTrace_re_nonneg _ hSρS
+  have hCompS :
+      Matrix.PosSemidef
+        (((finiteAffineReadoutEffect_complement_posSemidef R).sqrt) *
+          ρ.matrix *
+          ((finiteAffineReadoutEffect_complement_posSemidef R).sqrt)) := by
+    have h := ρ.positive.mul_mul_conjTranspose_same
+      (finiteAffineReadoutEffect_complement_posSemidef R).sqrt
+    simpa [(finiteAffineReadoutEffect_complement_posSemidef R).sqrt.isHermitian.eq]
+      using h
+  have hUpperTrace :
+      0 ≤ (Matrix.trace (ρ.matrix * (1 - E))).re := by
+    have htrace :
+        Matrix.trace (ρ.matrix * (1 - E)) =
+          Matrix.trace
+            (((finiteAffineReadoutEffect_complement_posSemidef R).sqrt) *
+              ρ.matrix *
+              ((finiteAffineReadoutEffect_complement_posSemidef R).sqrt)) := by
+      calc
+        Matrix.trace (ρ.matrix * (1 - E)) =
+            Matrix.trace
+              (ρ.matrix *
+                ((finiteAffineReadoutEffect_complement_posSemidef R).sqrt *
+                  (finiteAffineReadoutEffect_complement_posSemidef R).sqrt)) := by
+                    simp [E, (finiteAffineReadoutEffect_complement_posSemidef R).sqrt_mul_self]
+        _ = Matrix.trace
+              ((ρ.matrix *
+                (finiteAffineReadoutEffect_complement_posSemidef R).sqrt) *
+                (finiteAffineReadoutEffect_complement_posSemidef R).sqrt) := by
+                    simp [Matrix.mul_assoc]
+        _ = Matrix.trace
+              (((finiteAffineReadoutEffect_complement_posSemidef R).sqrt) *
+                (ρ.matrix *
+                  (finiteAffineReadoutEffect_complement_posSemidef R).sqrt)) :=
+                    Matrix.trace_mul_comm _ _
+        _ = Matrix.trace
+              (((finiteAffineReadoutEffect_complement_posSemidef R).sqrt) *
+                ρ.matrix *
+                ((finiteAffineReadoutEffect_complement_posSemidef R).sqrt)) := by
+                    simp [Matrix.mul_assoc]
+    rw [htrace]
+    exact finiteAffineTrace_re_nonneg _ hCompS
+  have hValue :
+      finiteAffineQuantumReadoutValue R ρ =
+        (Matrix.trace (ρ.matrix * E)).re := by
+    simp [finiteAffineQuantumReadoutValue, E,
+      finiteAffineReadout_trace_representation]
+  have hUpper :
+      (Matrix.trace (ρ.matrix * (1 - E))).re =
+        1 - finiteAffineQuantumReadoutValue R ρ := by
+    rw [Matrix.mul_sub, Matrix.mul_one, Matrix.trace_sub,
+      Complex.sub_re, hValue, ρ.trace_one]
+    simp
+  constructor
+  · rw [hValue]
+    exact hLower
+  · rw [← hUpper]
+    exact hUpperTrace
+
 /-- Polarization identity: every complex matrix unit is a linear
 combination of four rank-one pure-state matrices. This explicitly
 recovers off-diagonal matrix entries from pure-state readouts. -/
