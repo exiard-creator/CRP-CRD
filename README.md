@@ -364,7 +364,7 @@ The vector feedback module now also gives an exact constant-readout solution. Th
 
 ### Parity projections and vector relaxation energy
 
-The factorial-contrast module now defines the odd projections under prepared-flow reversal and loop reversal, proves that these projections commute and are idempotent, and identifies the four-cell contrast with the double-odd component. Linearity and invariance under adding terms even in either variable are explicit. The vector feedback module also gives an exact finite-sum identity for total squared deviation from the constant-readout equilibrium, mode by mode; under common damping this is expressed as the squared geometric factor times the initial squared deviation. These are algebraic finite-dimensional statements; they do not supply a physical noise model or a continuous-time limit. Lean build verification remains pending.
+The factorial-contrast module now defines the odd projections under prepared-flow reversal and loop reversal, proves that these projections commute and are idempotent, and identifies the four-cell contrast with the double-odd component. Linearity and invariance under adding terms even in either variable are explicit. The vector feedback module also gives an exact finite-sum identity for total squared deviation from the constant-readout equilibrium, mode by mode; under common damping this is expressed as the squared geometric factor times the initial squared deviation. These are algebraic finite-dimensional statements; they do not supply a physical noise model or a continuous-time limit. The repository-wide build at ed97643 passed with Lean 4.19.0 / Mathlib 4.19.0; subsequent code changes remain unverified pending the next full build.
 
 
 The factorial contrast is now placed within a full four-sector parity decomposition of an arbitrary two-sign phase table: even-even, even-odd, odd-even, and odd-odd. The four components reconstruct the original table exactly, and the double-odd sector is identified with the composition of the commuting flow-odd and loop-odd projections. This makes explicit which symmetry sector the four-cell experimental contrast selects; it does not by itself establish that a physical phase signal obeys the assumed parity structure.
@@ -404,7 +404,7 @@ The coupled forced recurrence also has a finite-time initial-data sensitivity th
 
 ### Positive diagonal stiffness: implicit-Euler contraction
 
-The connection module now derives a strict damping factor from a positive diagonal stiffness coefficient: `rᵢ = 1/(1+τκᵢ)` for `τ>0` and `κᵢ>0`. It proves `0<rᵢ<1`, gives the exact `rᵢⁿ` mode solution, and establishes nonincrease of each mode's absolute value. This removes the free contraction-factor assumption in the diagonal positive-stiffness case. It does not establish the corresponding result for a general non-diagonal positive-definite matrix K; Lean build verification remains pending.
+The connection module now derives a strict damping factor from a positive diagonal stiffness coefficient: `rᵢ = 1/(1+τκᵢ)` for `τ>0` and `κᵢ>0`. It proves `0<rᵢ<1`, gives the exact `rᵢⁿ` mode solution, and establishes nonincrease of each mode's absolute value. This removes the free contraction-factor assumption in the diagonal positive-stiffness case. It does not establish the corresponding result for a general non-diagonal positive-definite matrix K; The repository-wide build at ed97643 passed with Lean 4.19.0 / Mathlib 4.19.0; subsequent code changes remain unverified pending the next full build.
 
 The positive-diagonal result has been extended to the forced equation. The module defines the implicit-Euler step for `aᵢ' = -κᵢaᵢ + λjᵢ`, with the readout sampled at the previous time level. It proves the exact update and finite-time and uniform coordinate bounds for bounded readouts. Thus the discrete forced feedback estimate is now derived from positive diagonal stiffness, rather than from a separately supplied damping factor.
 
@@ -674,7 +674,7 @@ For the created pair, the two signed transverse Jacobians sum exactly to zero an
 
 ### Group-valued transported relational comparison
 
-`CRPCRD/GeneralTransportedRelationalComparison.lean` formalizes an algebraic extension of the gauge-invariant transported two-point comparison in the omnidirectional paper, Section 8.2, Proposition 8.3, equation (60). It allows an arbitrary group-valued edge transport and vertex-dependent gauge action. The path transport transforms by the gauge factors at its endpoints, and the transported comparison is invariant under the simultaneous change of representatives and connection. This is a finite-path group-algebraic theorem; it does not construct a continuous Hermitian line bundle, smooth connection one-form, or the continuum holonomy ratio in equation (61). Lean build verification remains pending.
+`CRPCRD/GeneralTransportedRelationalComparison.lean` formalizes an algebraic extension of the gauge-invariant transported two-point comparison in the omnidirectional paper, Section 8.2, Proposition 8.3, equation (60). It allows an arbitrary group-valued edge transport and vertex-dependent gauge action. The path transport transforms by the gauge factors at its endpoints, and the transported comparison is invariant under the simultaneous change of representatives and connection. This is a finite-path group-algebraic theorem; it does not construct a continuous Hermitian line bundle, smooth connection one-form, or the continuum holonomy ratio in equation (61). The repository-wide build at ed97643 passed with Lean 4.19.0 / Mathlib 4.19.0; subsequent code changes remain unverified pending the next full build.
 
 
 ### Group-valued pullback of finite-path transport
@@ -695,7 +695,7 @@ the transport along the intervening edge or two-edge path. Reversing
 the orientation inverts the holonomy when reverse-edge transports are
 inverses. These are finite non-Abelian graph identities, not the smooth
 curvature 2-form, exterior derivative, surface integral, or a continuum
-non-Abelian Stokes theorem. Lean build verification remains pending.
+non-Abelian Stokes theorem. The repository-wide build at ed97643 passed with Lean 4.19.0 / Mathlib 4.19.0; subsequent code changes remain unverified pending the next full build.
 
 
 The pullback module also proves that a closed finite path remains
@@ -771,7 +771,7 @@ continuity equation and Hermiticity of the coupling matrix. The proof
 sums the local balance law over all vertices; antisymmetry cancels the
 internal edge-current contributions. This is a finite-graph result,
 not a continuum norm-conservation theorem for a differential
-evolution equation. Lean build verification remains pending.
+evolution equation. The repository-wide build at ed97643 passed with Lean 4.19.0 / Mathlib 4.19.0; subsequent code changes remain unverified pending the next full build.
 
 
 ### Finite-region boundary-flux conservation
@@ -813,17 +813,17 @@ The sampled phase-increment sum is additive under pointwise addition of lifted p
 
 ### Secant dynamics of the nodal-pair normal form
 
-`FiniteNodalCreation.lean` now proves exact finite-difference formulas for both regular branches at any two distinct positive parameter values. The positive and negative branches have equal-magnitude, opposite secant slopes, with magnitude given by the reciprocal of the sum of the two square-root scales. It also proves that the product of the absolute transverse Jacobians equals the squared separation of the branches. These identities sharpen the quantitative analysis of the displayed normal form; they do not assert differentiable branch dynamics for general nodal sets. Lean build verification remains pending.
+`FiniteNodalCreation.lean` now proves exact finite-difference formulas for both regular branches at any two distinct positive parameter values. The positive and negative branches have equal-magnitude, opposite secant slopes, with magnitude given by the reciprocal of the sum of the two square-root scales. It also proves that the product of the absolute transverse Jacobians equals the squared separation of the branches. These identities sharpen the quantitative analysis of the displayed normal form; they do not assert differentiable branch dynamics for general nodal sets. The repository-wide build at ed97643 passed with Lean 4.19.0 / Mathlib 4.19.0; subsequent code changes remain unverified pending the next full build.
 
 
 ### Complementary-region flux balance
 
-`FiniteContinuity.lean` now proves that, for an antisymmetric finite edge current, the outward flux of a region is the negative of the outward flux of its complement. The density-rate sums over the two complementary regions therefore cancel exactly. This makes the partition form of finite global conservation explicit; it remains a finite-graph statement rather than a continuum boundary theorem. Lean build verification remains pending.
+`FiniteContinuity.lean` now proves that, for an antisymmetric finite edge current, the outward flux of a region is the negative of the outward flux of its complement. The density-rate sums over the two complementary regions therefore cancel exactly. This makes the partition form of finite global conservation explicit; it remains a finite-graph statement rather than a continuum boundary theorem. The repository-wide build at ed97643 passed with Lean 4.19.0 / Mathlib 4.19.0; subsequent code changes remain unverified pending the next full build.
 
 
 ### Orientation and uniqueness identities
 
-The discrete connection module now records orientation reversal and cyclic invariance of triangle curvature, together with vanishing curvature for a degenerate triangle under edge antisymmetry. The finite winding module proves uniqueness of the integer label and invariance under a constant phase offset. The arbitrary-index cocycle module additionally proves the reverse transition product identity and uniqueness of compatible local representatives once their value at a reference index is fixed. These are algebraic/discrete consequences and do not assert the corresponding smooth bundle or continuous-degree theorems. Lean build verification remains pending.
+The discrete connection module now records orientation reversal and cyclic invariance of triangle curvature, together with vanishing curvature for a degenerate triangle under edge antisymmetry. The finite winding module proves uniqueness of the integer label and invariance under a constant phase offset. The arbitrary-index cocycle module additionally proves the reverse transition product identity and uniqueness of compatible local representatives once their value at a reference index is fixed. These are algebraic/discrete consequences and do not assert the corresponding smooth bundle or continuous-degree theorems. The repository-wide build at ed97643 passed with Lean 4.19.0 / Mathlib 4.19.0; subsequent code changes remain unverified pending the next full build.
 
 
 ## Further group-valued path identities
@@ -840,17 +840,17 @@ The discrete connection module now records orientation reversal and cyclic invar
 
 ## Reference potentials and non-Abelian triangle orientation
 
-The arbitrary-index transition module now makes the reference-potential representation explicit: every transition is the ordered ratio of two values of a reference-index potential. Conversely, transitions constructed from any group-valued potential satisfy the cocycle composition law. The reference potential is independent of the chosen reference index up to a common right factor, and any two potentials representing the same transition system differ by such a factor. The triangle-holonomy module also records how cyclic changes of base vertex act by edge-transport conjugation and how reversing triangle orientation inverts holonomy when reverse edges carry inverse transports. These are algebraic finite-index/group identities, not continuous bundle or differential-form results. Lean build verification remains pending.
+The arbitrary-index transition module now makes the reference-potential representation explicit: every transition is the ordered ratio of two values of a reference-index potential. Conversely, transitions constructed from any group-valued potential satisfy the cocycle composition law. The reference potential is independent of the chosen reference index up to a common right factor, and any two potentials representing the same transition system differ by such a factor. The triangle-holonomy module also records how cyclic changes of base vertex act by edge-transport conjugation and how reversing triangle orientation inverts holonomy when reverse edges carry inverse transports. These are algebraic finite-index/group identities, not continuous bundle or differential-form results. The repository-wide build at ed97643 passed with Lean 4.19.0 / Mathlib 4.19.0; subsequent code changes remain unverified pending the next full build.
 
 
 ## Cancellation of finite path backtracks
 
-The group-valued path module now proves that inserting an immediately reversed edge pair at the endpoint of a finite path leaves its ordered transport unchanged. The corresponding transported relational comparison is also unchanged. The result is conditional on reverse-oriented edges carrying inverse group elements; it is a finite path-reduction identity, not a statement about arbitrary continuous path homotopies. Lean build verification remains pending.
+The group-valued path module now proves that inserting an immediately reversed edge pair at the endpoint of a finite path leaves its ordered transport unchanged. The corresponding transported relational comparison is also unchanged. The result is conditional on reverse-oriented edges carrying inverse group elements; it is a finite path-reduction identity, not a statement about arbitrary continuous path homotopies. The repository-wide build at ed97643 passed with Lean 4.19.0 / Mathlib 4.19.0; subsequent code changes remain unverified pending the next full build.
 
 
 ## Internal backtrack reduction
 
-The additive and non-Abelian finite-path modules now prove cancellation of an immediately reversed edge pair inserted at any internal vertex, not only at the final endpoint. The non-Abelian result also preserves the endpoint and the transported relational comparison. The hypotheses explicitly require antisymmetric additive edge values or inverse-valued reverse group edges. This is a local finite-path reduction rule; it does not identify arbitrary homotopic continuous paths. Lean build verification remains pending.
+The additive and non-Abelian finite-path modules now prove cancellation of an immediately reversed edge pair inserted at any internal vertex, not only at the final endpoint. The non-Abelian result also preserves the endpoint and the transported relational comparison. The hypotheses explicitly require antisymmetric additive edge values or inverse-valued reverse group edges. This is a local finite-path reduction rule; it does not identify arbitrary homotopic continuous paths. The repository-wide build at ed97643 passed with Lean 4.19.0 / Mathlib 4.19.0; subsequent code changes remain unverified pending the next full build.
 
 
 The internal backtrack reduction is also recorded at the level of path endpoints and closed-loop holonomy: inserting the spur preserves the endpoint, and therefore preserves closedness and the based loop transport whenever the original path is closed.
@@ -875,7 +875,7 @@ The internal backtrack reduction is also recorded at the level of path endpoints
 
 ### Non-Abelian quadrilateral holonomy subdivision
 
-- `CRPCRD/GeneralGroupQuadrilateralHolonomy.lean` — Defines based holonomy around an oriented four-edge loop and proves that it factors, in the correct non-commutative order, into the two based triangular holonomies formed by a chosen diagonal. It also proves base-vertex gauge conjugation, compatibility with pullback along a vertex map, and compatibility of the diagonal factorization with pullback. The reverse-edge inverse law is an explicit hypothesis. This is a finite graph identity; it is not a continuum non-Abelian Stokes theorem or a smooth surface-holonomy construction. Lean build verification remains pending.
+- `CRPCRD/GeneralGroupQuadrilateralHolonomy.lean` — Defines based holonomy around an oriented four-edge loop and proves that it factors, in the correct non-commutative order, into the two based triangular holonomies formed by a chosen diagonal. It also proves base-vertex gauge conjugation, compatibility with pullback along a vertex map, and compatibility of the diagonal factorization with pullback. The reverse-edge inverse law is an explicit hypothesis. This is a finite graph identity; it is not a continuum non-Abelian Stokes theorem or a smooth surface-holonomy construction. The repository-wide build at ed97643 passed with Lean 4.19.0 / Mathlib 4.19.0; subsequent code changes remain unverified pending the next full build.
 
 
 The same quadrilateral module also proves the second diagonal factorization. For the diagonal j--l, the triangle based at j must first be transported back to the quadrilateral base vertex i; the resulting conjugation by the edge transport i → j is retained explicitly. This makes the non-Abelian order and basepoint dependence visible rather than incorrectly treating holonomies as commuting scalars.
@@ -996,7 +996,7 @@ field-level versions of each result. The constant-map result follows
 from the zero Fréchet derivative. These are pointwise structural
 pullback laws; the module does not impose base-point continuity on
 the form field and does not prove exterior-derivative naturality.
-The additions have not been build-verified with Lean 4.19.0.
+The additions were included in the successful repository-wide build at ed97643; subsequent code changes remain unverified pending the next full build.
 
 
 ### Degree-two identity and constant-map pullback laws
