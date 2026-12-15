@@ -1351,8 +1351,8 @@ theorem finiteVisibilityRay_error_bound_norm
       (Real.sqrt (normSq3 (finiteVisibilityRayErrorForcing D epsilon))) ^ 2 <
         (m * Real.sqrt (normSq3 (xhat - xstar))) ^ 2 :=
     mul_self_lt_mul_self (Real.sqrt_nonneg _) hlt
-  rw [Real.sq_sqrt hb, Real.sq_sqrt ha] at hsq'
-  nlinarith
+  rw [Real.sq_sqrt hb, mul_pow, Real.sq_sqrt ha] at hsq'
+  nlinarith [hsq, hsq']
 
 
 end
