@@ -36,7 +36,7 @@ def finiteGeneralNaimarkLinearMap
   toFun ψ :=
     (WithLp.equiv 2 (fun _ : κ × ι => ℂ)).symm
       (fun ki =>
-        (finiteGeneralPOVMKraus M ki.1 *
+        (finiteGeneralPOVMKraus M ki.1 *ᵥ
           (WithLp.equiv 2 (fun _ : ι => ℂ) ψ)) ki.2)
   map_add' ψ φ := by
     apply (WithLp.equiv 2 (fun _ : κ × ι => ℂ)).injective
