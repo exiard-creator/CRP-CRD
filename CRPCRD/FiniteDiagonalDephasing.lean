@@ -108,5 +108,7 @@ theorem diagonalLossStates_not_common_scalar :
   have h0 := hθ 0
   have h1 := hθ 1
   norm_num [diagonalLossStateA, diagonalLossStateB] at h0 h1
+  have hcontra : (1 : ℂ) = -1 := h0.trans h1.symm
+  norm_num at hcontra
 
 end CRPCRD.Omnidirectional
