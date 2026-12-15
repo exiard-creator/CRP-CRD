@@ -72,6 +72,7 @@ theorem finiteCHSHOperator_sq
     key A₁ B₁ A₁ B₀ hA₁B₁.symm, key A₁ B₁ A₁ B₁ hA₁B₁.symm]
   simp only [hA₀, hA₁, hB₀, hB₁, one_mul, mul_one]
   noncomm_ring
+  all_goals norm_num <;> ac_rfl
 
 
 /--
