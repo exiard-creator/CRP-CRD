@@ -62,6 +62,16 @@ def finiteGeneralNaimarkLinearIsometry
       Matrix.mulVec, dotProduct, ← Complex.normSq_eq_conj_mul_self,
       Complex.normSq_eq_norm_sq, Finset.sum_prod_type'] using h
 
+
+/-- The compression of the outcome-labelled Naimark isometry to
+pointer sector k is the original POVM effect: Kₖ†Kₖ = Eₖ. -/
+theorem finiteGeneralNaimarkKraus_compression
+    (M : FiniteGeneralPOVM ι κ) (k : κ) :
+    (finiteGeneralPOVMKraus M k)ᴴ *
+      finiteGeneralPOVMKraus M k = M.effects k := by
+  rw [(M.effects_positive k).sqrt.isHermitian,
+    (M.effects_positive k).sqrt_mul_self]
+
 /-- The Naimark map preserves inner products, not only norms. -/
 theorem finiteGeneralNaimarkLinearIsometry_inner
     (M : FiniteGeneralPOVM ι κ)
