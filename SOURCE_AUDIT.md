@@ -2569,3 +2569,13 @@ The Gaussian information interface is specialized by `finiteVisibilityGaussianIn
 
 
 Finally, `finiteMultiviewRayObjective_minimizer_iff_normal_equation` and `finiteVisibilityRayObjective_minimizer_iff_normal_equation` prove both directions: under the declared self-adjointness and positive-definiteness assumptions, a point globally minimizes the original residual objective if and only if it satisfies the corresponding normal equation.
+
+### Section 8 — general finite-dimensional quantum measurement (partial; build pending)
+
+A new module, `CRPCRD/FiniteGeneralQuantumMeasurement.lean`, generalizes the diagonal effect data type to complex matrices over an arbitrary finite index type. `FiniteHermitianEffect` requires both the effect and its complement to be positive semidefinite, so it is a Hermitian contraction. `FiniteGeneralPOVM` records a finite positive family summing to the identity. The module defines the pure-vector quadratic Born readout and states its nonnegativity; finite POVM readouts are intended to sum to the input squared norm.
+
+The general Kraus operators are defined using Mathlib 4.19.0's `Matrix.PosSemidef.sqrt`; their self-adjointness and square-root identity are exposed. The outcome-labelled lift maps an input vector to its Kraus amplitudes. The module states the pointer-sector probability identity, total norm preservation, and normalized selective pure-state update for strictly positive outcome probability.
+
+**Important scope boundary.** This is a finite-dimensional matrix / pure-input formulation. The full Theorem 8.17 representation of every affine positive functional on the full mixed-state density-operator space by a unique Hermitian effect has not yet been completed. In particular, no uniqueness/polarization proof for arbitrary non-diagonal effects on all mixed states is claimed. The full Proposition 8.20 instrument on arbitrary mixed density matrices, including its trace-preserving nonselective channel, is also not yet represented. The existing `FiniteDiagonalPOVM` definitions and theorems are unchanged; the diagonal model is the intended special case through diagonal matrices, but the explicit embedding-and-equivalence theorem remains to be added.
+
+The basis-sensitive information-loss interpretation is retained: a scalar readout is only one outcome probability and does not recover coherences or the full state. No infinite-dimensional Hilbert-space, trace-class, or measure-theoretic extension is included. The new module has not been built with Lean 4.19.0 / Mathlib 4.19.0. The existing files were not modified, and `error/error.md` remains untouched.
