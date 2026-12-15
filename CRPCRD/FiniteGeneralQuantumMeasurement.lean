@@ -53,6 +53,24 @@ theorem finiteHermitianEffectReadout_nonneg
     0 ≤ finiteHermitianEffectReadout E ψ :=
   E.positive.re_dotProduct_nonneg ψ
 
+
+/-- An effect readout is bounded above by the input squared norm.
+Together with nonnegativity, this gives the finite pure-state
+probability interval for normalized input vectors. -/
+theorem finiteHermitianEffectReadout_le_normSq
+    (E : FiniteHermitianEffect ι) (ψ : ι → ℂ) :
+    finiteHermitianEffectReadout E ψ ≤
+      Complex.re (dotProduct (star ψ) ψ) := by
+  have hcomp := E.complement_positive.re_dotProduct_nonneg ψ
+  have hsplit :
+      dotProduct (star ψ) ((1 - E.toMatrix) *ᵥ ψ) =
+        dotProduct (star ψ) ψ -
+          dotProduct (star ψ) (E.toMatrix *ᵥ ψ) := by
+    simp [Matrix.mulVec, dotProduct, Finset.sum_sub_distrib]
+  rw [hsplit] at hcomp
+  unfold finiteHermitianEffectReadout
+  exact sub_nonneg.mp (by simpa using hcomp)
+
 /-- A finite POVM is a finite family of positive effects summing to I.
 The upper-bound property of each effect is inherited from positivity
 of the other outcomes. -/
