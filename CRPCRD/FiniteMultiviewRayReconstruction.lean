@@ -585,6 +585,8 @@ theorem finiteVisibilityRayInformation_selfAdjoint
           rw [(D.precision q).selfAdjoint]
     _ = D.visibility q * dot3 u (P (W (P v))) := by
           rw [finiteRayTransverseProjection_selfAdjoint]
+    _ = D.visibility q * dot3 (P (W (P v))) u := by
+          rw [multiview_dot3_comm]
 
 /-- The visibility-weighted information operator is positive definite
 under transverse coverage by positively visible views. -/
