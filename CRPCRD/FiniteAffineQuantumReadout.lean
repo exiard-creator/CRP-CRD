@@ -153,7 +153,7 @@ semidefinite, so the matrix is a Hermitian effect. -/
 theorem finiteAffineReadoutEffect_complement_posSemidef
     (R : FiniteAffineQuantumReadout ι) :
     Matrix.PosSemidef (1 - finiteAffineReadoutEffect R) := by
-  refine ⟨(finiteAffineReadoutEffect_isHermitian R).one.sub
+  refine ⟨Matrix.isHermitian_one.sub
     (finiteAffineReadoutEffect_isHermitian R), ?_⟩
   intro ψ
   have h := R.pure_le_normSq ψ
