@@ -799,8 +799,9 @@ theorem finiteRayTransverseProjection_zero_cross
     (r e : Vec3) (hzero : finiteRayTransverseProjection r e = 0) :
     cross3 r e = 0 := by
   have heq : e = (dot3 r e) • r := by
-    have := congrArg (fun z : Vec3 => z) hzero
-    exact (sub_eq_zero.mp this)
+    have hsub : e - (dot3 r e) • r = 0 := by
+      simpa [finiteRayTransverseProjection] using hzero
+    exact sub_eq_zero.mp hsub
   rw [heq, cross3_smul_right, cross3_self]
   simp
 
@@ -817,10 +818,12 @@ theorem finiteMultiviewRayCoverage_of_two_nonparallel
   by_contra hnone
   have hq₁ :
       finiteRayTransverseProjection (D.direction q₁) e = 0 := by
-    exact (not_exists.mp hnone) q₁ ⟨hw₁, by assumption⟩
+    by_contra hne
+    exact hnone ⟨q₁, hw₁, hne⟩
   have hq₂ :
       finiteRayTransverseProjection (D.direction q₂) e = 0 := by
-    exact (not_exists.mp hnone) q₂ ⟨hw₂, by assumption⟩
+    by_contra hne
+    exact hnone ⟨q₂, hw₂, hne⟩
   have hc₁ := finiteRayTransverseProjection_zero_cross
     (D.direction q₁) e hq₁
   have hc₂ := finiteRayTransverseProjection_zero_cross
@@ -853,7 +856,7 @@ theorem finiteMultiviewRayCoverage_of_two_nonparallel
       have := congrFun (he₁.symm.trans he₂) i
       simpa [Pi.smul_apply] using this
     have hb' : b ≠ 0 := hb
-    field_simp
+    field_simp [hb]
     nlinarith
   apply hnonparallel
   rw [hdir, cross3_smul_right, cross3_self]
@@ -872,10 +875,12 @@ theorem finiteVisibilityRayCoverage_of_two_nonparallel
   by_contra hnone
   have hq₁ :
       finiteRayTransverseProjection (D.direction q₁) e = 0 := by
-    exact (not_exists.mp hnone) q₁ ⟨hv₁, by assumption⟩
+    by_contra hne
+    exact hnone ⟨q₁, hv₁, hne⟩
   have hq₂ :
       finiteRayTransverseProjection (D.direction q₂) e = 0 := by
-    exact (not_exists.mp hnone) q₂ ⟨hv₂, by assumption⟩
+    by_contra hne
+    exact hnone ⟨q₂, hv₂, hne⟩
   have hc₁ := finiteRayTransverseProjection_zero_cross
     (D.direction q₁) e hq₁
   have hc₂ := finiteRayTransverseProjection_zero_cross
@@ -907,7 +912,7 @@ theorem finiteVisibilityRayCoverage_of_two_nonparallel
     have hi : a * D.direction q₁ i = b * D.direction q₂ i := by
       have := congrFun (he₁.symm.trans he₂) i
       simpa [Pi.smul_apply] using this
-    field_simp
+    field_simp [hb]
     nlinarith
   apply hnonparallel
   rw [hdir, cross3_smul_right, cross3_self]
