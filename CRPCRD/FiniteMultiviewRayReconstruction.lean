@@ -1018,12 +1018,17 @@ This is a finite covariance identity interface, not a probability
 density/integration formalization. -/
 structure FiniteGaussianInformationModel (n : ℕ) where
   rayInformation : Fin n → Vec3 →ₗ[ℝ] Vec3
+  rayScoreCovariance : Fin n → Vec3 →ₗ[ℝ] Vec3
   information : Vec3 →ₗ[ℝ] Vec3
   scoreCovariance : Vec3 →ₗ[ℝ] Vec3
+  information_selfAdjoint : ∀ u v,
+    dot3 (information u) v = dot3 u (information v)
+  rayScoreCovariance_eq_information : ∀ q,
+    rayScoreCovariance q = rayInformation q
   information_eq_sum :
     information = ∑ q : Fin n, rayInformation q
   scoreCovariance_eq_sum :
-    scoreCovariance = ∑ q : Fin n, rayInformation q
+    scoreCovariance = ∑ q : Fin n, rayScoreCovariance q
 
 /-- The independent finite score covariance equals the Fisher
 information operator by finite additivity of independent ray scores. -/
@@ -1031,6 +1036,9 @@ theorem finiteGaussianInformationModel_scoreCovariance_eq_information
     {n : ℕ} (M : FiniteGaussianInformationModel n) :
     M.scoreCovariance = M.information := by
   rw [M.scoreCovariance_eq_sum, M.information_eq_sum]
+  apply Finset.sum_congr rfl
+  intro q hq
+  exact M.rayScoreCovariance_eq_information q
 
 /-- Covariance of the linear estimator H⁻¹ times the aggregate score:
 H⁻¹ Cov(score) (H⁻¹)ᵀ. The transpose is represented by the same
@@ -1045,8 +1053,10 @@ def finiteGaussianEstimatorCovariance
 
 /-- Algebraic covariance identity for the finite independent-Gaussian
 information model: the linear least-squares estimator has covariance
-H⁻¹. This proves the covariance operator identity without claiming
-a Gaussian density or integral theorem. -/
+H⁻¹. The self-adjointness field makes the right-hand inverse factor
+the adjoint of the estimator map. This proves the finite covariance
+operator identity without claiming a Gaussian density or integral
+theorem. -/
 theorem finiteGaussianEstimatorCovariance_eq_inverse
     {n : ℕ} (M : FiniteGaussianInformationModel n)
     (hpositive : ∀ e, e ≠ 0 →
