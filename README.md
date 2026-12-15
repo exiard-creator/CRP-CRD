@@ -1059,3 +1059,6 @@ The least-eigenvalue bridge and norm form of equation (50) have now been added. 
 
 
 The Gaussian algebraic interface is now instantiated directly for the visibility-weighted data by `finiteVisibilityGaussianInformationModel`: its per-ray information and whitened score-covariance contributions are exactly `π_q P_qᵀ W_q P_q`. The precision map is represented as a self-adjoint extension to `ℝ³`, with strict positivity required only on the transverse plane; the projected information operator does not use its action outside that plane.
+
+
+The two minimizer characterizations are now explicit: `finiteMultiviewRayObjective_minimizer_iff_normal_equation` and `finiteVisibilityRayObjective_minimizer_iff_normal_equation` prove that, under the stated self-adjointness and positive-definiteness assumptions, global minimization is equivalent to the respective normal equation.
