@@ -1134,6 +1134,48 @@ theorem finiteGaussianInformationModel_inverse_selfAdjoint
     M.information hpositive M.information_selfAdjoint u v
 
 
+
+/-- The algebraic independent-Gaussian score model specialized to
+Definition 6.3: each ray contributes π_q P_qᵀ W_q P_q to both the
+information and the whitened score covariance. Independence is the
+finite additive covariance rule encoded by the model structure. -/
+def finiteVisibilityGaussianInformationModel
+    {n : ℕ} (D : FiniteVisibilityWeightedRayData n) :
+    FiniteGaussianInformationModel n where
+  rayInformation q :=
+    D.visibility q •
+      ((finiteRayTransverseProjection (D.direction q)).comp
+        ((D.precision q).apply.comp
+          (finiteRayTransverseProjection (D.direction q)))
+  rayScoreCovariance q :=
+    D.visibility q •
+      ((finiteRayTransverseProjection (D.direction q)).comp
+        ((D.precision q).apply.comp
+          (finiteRayTransverseProjection (D.direction q)))
+  information := finiteVisibilityRayInformation D
+  scoreCovariance := finiteVisibilityRayInformation D
+  information_selfAdjoint := finiteVisibilityRayInformation_selfAdjoint D
+  rayScoreCovariance_eq_information := by
+    intro q
+    rfl
+  information_eq_sum := rfl
+  scoreCovariance_eq_sum := rfl
+
+/-- The equation-(48) finite information model has algebraic estimator
+covariance equal to its inverse information operator. -/
+theorem finiteVisibilityGaussianEstimatorCovariance_eq_inverse
+    {n : ℕ} (D : FiniteVisibilityWeightedRayData n)
+    (hpositive : ∀ e, e ≠ 0 →
+      0 < dot3 (finiteVisibilityRayInformation D e) e)
+    (x : Vec3) :
+    finiteGaussianEstimatorCovariance
+      (finiteVisibilityGaussianInformationModel D) hpositive x =
+      finiteRayGaussianCovariance
+        (finiteVisibilityRayInformation D) hpositive x := by
+  exact finiteGaussianEstimatorCovariance_eq_inverse
+    (finiteVisibilityGaussianInformationModel D) hpositive x
+
+
 end
 
 end CRPCRD.Omnidirectional
