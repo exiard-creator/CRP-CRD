@@ -123,6 +123,12 @@ def finiteGeneralPOVM_effect
   positive := M.effects_positive k
   complement_positive := finiteGeneralPOVM_effect_complement_positive M k
 
+/-- A POVM outcome probability for a finite pure input vector. -/
+def finiteGeneralPOVMReadout
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ) (k : κ) (ψ : ι → ℂ) : ℝ :=
+  Complex.re (dotProduct (star ψ) (M.effects k *ᵥ ψ))
+
 /-- Every finite POVM outcome has a nonnegative pure-vector readout. -/
 theorem finiteGeneralPOVMReadout_nonneg
     {κ : Type*} [Fintype κ] [DecidableEq κ]
@@ -139,12 +145,6 @@ theorem finiteGeneralPOVMReadout_le_normSq
       Complex.re (dotProduct (star ψ) ψ) :=
   finiteHermitianEffectReadout_le_normSq
     (finiteGeneralPOVM_effect M k) ψ
-
-/-- A POVM outcome probability for a finite pure input vector. -/
-def finiteGeneralPOVMReadout
-    {κ : Type*} [Fintype κ] [DecidableEq κ]
-    (M : FiniteGeneralPOVM ι κ) (k : κ) (ψ : ι → ℂ) : ℝ :=
-  Complex.re (dotProduct (star ψ) (M.effects k *ᵥ ψ))
 
 /-- The finite POVM readouts sum to the squared norm of the input.
 For a normalized pure state this is probability normalization. -/
