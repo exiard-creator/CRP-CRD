@@ -75,11 +75,17 @@ theorem finiteRayTransverseProjection_idempotent
     finiteRayTransverseProjection r
       (finiteRayTransverseProjection r x) =
         finiteRayTransverseProjection r x := by
+  have hrr : dot3 r r = 1 := by
+    simpa [normSq3] using hr
   have hdot :
       dot3 r (finiteRayTransverseProjection r x) = 0 := by
     rw [finiteRayTransverseProjection, multiview_dot3_sub_right]
-    simp [dot3, normSq3, Pi.smul_apply]
-    rw [hr]
+    have hsmul :
+        dot3 r ((dot3 r x) • r) =
+          (dot3 r x) * dot3 r r := by
+      simp [dot3, Pi.smul_apply]
+      <;> ring
+    rw [hsmul, hrr]
     ring
   ext i
   simp [finiteRayTransverseProjection, hdot]
