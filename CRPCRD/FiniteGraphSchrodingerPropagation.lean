@@ -197,8 +197,9 @@ theorem finiteGraphP124_schrodingerPropagator_norm_le
   calc
     ‖finiteGraphP124SchrodingerPropagator H t hbar i j‖ =
         ‖∑' m : ℕ, f m‖ := by
-          rw [finiteGraphP124SchrodingerPropagator, htail]
-          simp [f, A]
+          change ‖finiteGraphP124MatrixExp A i j‖ = _
+          rw [htail]
+          rfl
     _ ≤ ∑' m : ℕ, ‖f m‖ := norm_tsum_le_tsum_norm hnorm
     _ ≤ ∑' m : ℕ,
         x ^ (m + G.dist i j) /
