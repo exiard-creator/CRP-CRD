@@ -49,10 +49,29 @@ theorem finiteCHSHOperator_sq
         4 * (1 : R) -
           finiteOperatorCommutator A₀ A₁ *
             finiteOperatorCommutator B₀ B₁ := by
-  simp only [finiteCHSHOperator, finiteOperatorCommutator,
-    mul_add, add_mul, mul_sub, sub_mul]
-  try simp_rw [hA₀B₀.symm, hA₀B₁.symm, hA₁B₀.symm, hA₁B₁.symm]
-  noncomm_ring [hA₀, hA₁, hB₀, hB₁]
+  -- (X*Y)*(U*V) = (X*U)*(Y*V) whenever Y and U commute.
+  have key : ∀ X Y U V : R, Y * U = U * Y →
+      (X * Y) * (U * V) = (X * U) * (Y * V) := by
+    intro X Y U V h
+    rw [mul_assoc X Y (U * V), ← mul_assoc Y U V, h,
+      mul_assoc U Y V, ← mul_assoc X U (Y * V)]
+  have hC : finiteCHSHOperator A₀ A₁ B₀ B₁ =
+      A₀ * B₀ + A₀ * B₁ + A₁ * B₀ - A₁ * B₁ := by
+    simp only [finiteCHSHOperator]
+    noncomm_ring
+  rw [hC]
+  simp only [finiteOperatorCommutator,
+    add_mul, sub_mul, mul_add, mul_sub]
+  simp only [key A₀ B₀ A₀ B₀ hA₀B₀.symm, key A₀ B₀ A₀ B₁ hA₀B₀.symm,
+    key A₀ B₀ A₁ B₀ hA₁B₀.symm, key A₀ B₀ A₁ B₁ hA₁B₀.symm,
+    key A₀ B₁ A₀ B₀ hA₀B₁.symm, key A₀ B₁ A₀ B₁ hA₀B₁.symm,
+    key A₀ B₁ A₁ B₀ hA₁B₁.symm, key A₀ B₁ A₁ B₁ hA₁B₁.symm,
+    key A₁ B₀ A₀ B₀ hA₀B₀.symm, key A₁ B₀ A₀ B₁ hA₀B₀.symm,
+    key A₁ B₀ A₁ B₀ hA₁B₀.symm, key A₁ B₀ A₁ B₁ hA₁B₀.symm,
+    key A₁ B₁ A₀ B₀ hA₀B₁.symm, key A₁ B₁ A₀ B₁ hA₀B₁.symm,
+    key A₁ B₁ A₁ B₀ hA₁B₁.symm, key A₁ B₁ A₁ B₁ hA₁B₁.symm]
+  simp only [hA₀, hA₁, hB₀, hB₁, one_mul, mul_one]
+  noncomm_ring
 
 
 /--

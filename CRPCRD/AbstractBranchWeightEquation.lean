@@ -299,16 +299,19 @@ theorem squaredRadiusBranchProfile_eq_at_limit_of_rational_sequence
     funext n
     exact hq_values n
   have hprofile_limit :
-      Filter.Tendsto (fun n =>
-        squaredRadiusBranchProfile f (q n)) atTop
+      Filter.Tendsto (fun n : ℕ =>
+        squaredRadiusBranchProfile f (q n))
+          (Filter.atTop : Filter ℕ)
           (nhds (squaredRadiusBranchProfile f x)) :=
     hcontinuous.tendsto.comp hq_limit
   have hidentity_limit :
-      Filter.Tendsto (fun n =>
-        squaredRadiusBranchProfile f (q n)) atTop (nhds x) := by
+      Filter.Tendsto (fun n : ℕ =>
+        squaredRadiusBranchProfile f (q n))
+          (Filter.atTop : Filter ℕ) (nhds x) := by
     simpa [hsequence] using hq_limit
   haveI : Filter.NeBot (Filter.atTop : Filter ℕ) := Filter.atTop_neBot
-  exact tendsto_nhds_unique hprofile_limit hidentity_limit
+  exact tendsto_nhds_unique (l := (Filter.atTop : Filter ℕ))
+    hprofile_limit hidentity_limit
 
 
 /-- Continuity of the original radial profile transfers to the

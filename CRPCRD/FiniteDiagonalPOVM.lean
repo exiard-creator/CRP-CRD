@@ -19,7 +19,12 @@ arbitrary finite-dimensional POVMs are not covered.
 
 namespace CRPCRD
 
+open CRPCRD.Omnidirectional
+
+noncomputable section
+
 /-- A diagonal two-level effect with eigenvalues in [0,1]. -/
+@[ext]
 structure FiniteDiagonalEffect2 where
   e0 : ℝ
   e1 : ℝ
@@ -411,5 +416,7 @@ theorem finiteDiagonalConditionalPostState_weighted_sum_d
       rw [← Finset.mul_sum, M.sum_e1]
       ring
 
+
+end
 
 end CRPCRD

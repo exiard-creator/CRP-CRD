@@ -81,29 +81,38 @@ theorem alternatingPairFactor4_factors
     (hskew : ∀ u v, R u v = -R v u)
     (u v : Vec4) :
     alternatingPairFactor4 R (wedge4 u v) = R u v := by
-  rw [vec4_basis_expansion u, vec4_basis_expansion v]
-  simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply]
-  simp only [alternatingPairFactor4, wedge4, basis4_0, basis4_1,
-    basis4_2, basis4_3, map_add, map_smul,
-    LinearMap.add_apply, LinearMap.smul_apply]
   have h00 := hzero basis4_0
   have h11 := hzero basis4_1
   have h22 := hzero basis4_2
   have h33 := hzero basis4_3
-  have h01 := hskew basis4_0 basis4_1
-  have h02 := hskew basis4_0 basis4_2
-  have h03 := hskew basis4_0 basis4_3
-  have h12 := hskew basis4_1 basis4_2
-  have h13 := hskew basis4_1 basis4_3
-  have h23 := hskew basis4_2 basis4_3
   have h10 := hskew basis4_1 basis4_0
   have h20 := hskew basis4_2 basis4_0
   have h30 := hskew basis4_3 basis4_0
   have h21 := hskew basis4_2 basis4_1
   have h31 := hskew basis4_3 basis4_1
   have h32 := hskew basis4_3 basis4_2
-  rw [h00, h11, h22, h33, h10, h20, h30, h21, h31, h32]
-  abel
+  have hLHS : alternatingPairFactor4 R (wedge4 u v) =
+      (u 0 * v 1 - u 1 * v 0) • R basis4_0 basis4_1 +
+      (u 0 * v 2 - u 2 * v 0) • R basis4_0 basis4_2 +
+      (u 0 * v 3 - u 3 * v 0) • R basis4_0 basis4_3 +
+      (u 1 * v 2 - u 2 * v 1) • R basis4_1 basis4_2 +
+      (u 1 * v 3 - u 3 * v 1) • R basis4_1 basis4_3 +
+      (u 2 * v 3 - u 3 * v 2) • R basis4_2 basis4_3 := by
+    simp [alternatingPairFactor4, wedge4]
+  have hRHS : R u v =
+      v 0 • (u 0 • R basis4_0 basis4_0 + u 1 • R basis4_1 basis4_0 +
+        u 2 • R basis4_2 basis4_0 + u 3 • R basis4_3 basis4_0) +
+      v 1 • (u 0 • R basis4_0 basis4_1 + u 1 • R basis4_1 basis4_1 +
+        u 2 • R basis4_2 basis4_1 + u 3 • R basis4_3 basis4_1) +
+      v 2 • (u 0 • R basis4_0 basis4_2 + u 1 • R basis4_1 basis4_2 +
+        u 2 • R basis4_2 basis4_2 + u 3 • R basis4_3 basis4_2) +
+      v 3 • (u 0 • R basis4_0 basis4_3 + u 1 • R basis4_1 basis4_3 +
+        u 2 • R basis4_2 basis4_3 + u 3 • R basis4_3 basis4_3) := by
+    conv_lhs => rw [vec4_basis_expansion u, vec4_basis_expansion v]
+    simp only [map_add, map_smul, LinearMap.add_apply,
+      LinearMap.smul_apply]
+  rw [hLHS, hRHS, h00, h11, h22, h33, h10, h20, h30, h21, h31, h32]
+  module
 
 /-- Uniqueness of the factor map: decomposable coordinate bivectors
 span the six-dimensional bivector space. -/

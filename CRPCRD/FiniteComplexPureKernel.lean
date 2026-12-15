@@ -187,7 +187,10 @@ theorem finiteComplexPureKernelOperator_comp_self {N : ℕ}
                     (ψ j * star (ψ j)) * (∑ k, ψ k * f k) := by ring
                 _ = Complex.normSq (ψ j) * (∑ k, ψ k * f k) := by
                     rw [complexMulStar_eq_normSq]
-      _ = (∑ j, Complex.normSq (ψ j) : ℂ) *
+      _ = (∑ j, (Complex.normSq (ψ j) : ℂ)) *
+            (∑ k, ψ k * f k) := by
+              rw [Finset.sum_mul]
+      _ = ((∑ j, Complex.normSq (ψ j) : ℝ) : ℂ) *
             (∑ k, ψ k * f k) := by
               exact congrArg
                 (fun z : ℂ => z * (∑ k, ψ k * f k))
@@ -195,8 +198,7 @@ theorem finiteComplexPureKernelOperator_comp_self {N : ℕ}
                   (fun j : Fin N => Complex.normSq (ψ j))).symm
   rw [hpair, finiteComplexPureKernelOperator_factorization ψ f]
   ext i
-  simp only [Pi.smul_apply, smul_eq_mul]
-  rw [← Complex.ofReal_sum]
+  simp only [Pi.smul_apply, smul_eq_mul, Complex.real_smul]
   ring
 
 /-- A normalized finite complex pure state gives an idempotent
