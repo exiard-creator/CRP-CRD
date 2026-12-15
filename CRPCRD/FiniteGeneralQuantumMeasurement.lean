@@ -124,6 +124,42 @@ def finiteGeneralPOVMKraus
     Matrix ι ι ℂ :=
   (M.effects_positive k).sqrt
 
+
+
+/-- Completeness relation for the square-root Kraus operators:
+the sum of K_k† K_k is the identity. -/
+theorem finiteGeneralPOVMKraus_completeness
+    {κ : Type*} [Fintype κ]
+    (M : FiniteGeneralPOVM ι κ) :
+    ∑ k, (finiteGeneralPOVMKraus M k)ᴴ *
+      finiteGeneralPOVMKraus M k = 1 := by
+  calc
+    (∑ k, (finiteGeneralPOVMKraus M k)ᴴ *
+        finiteGeneralPOVMKraus M k) =
+      ∑ k, M.effects k := by
+        apply Finset.sum_congr rfl
+        intro k hk
+        rw [(M.effects_positive k).sqrt.isHermitian,
+          (M.effects_positive k).sqrt_mul_self]
+    _ = 1 := M.normalized
+
+/-- The pointer projection onto outcome sector k in the
+outcome-labelled finite direct sum. -/
+def finiteGeneralPointerProjection
+    {κ : Type*} [Fintype κ]
+    (k : κ) (Φ : κ → (ι → ℂ)) : κ → (ι → ℂ) :=
+  fun j => if j = k then Φ j else 0
+
+/-- Each outcome pointer projection is idempotent. -/
+theorem finiteGeneralPointerProjection_idempotent
+    {κ : Type*} [Fintype κ]
+    (k : κ) (Φ : κ → (ι → ℂ)) :
+    finiteGeneralPointerProjection k
+      (finiteGeneralPointerProjection k Φ) =
+        finiteGeneralPointerProjection k Φ := by
+  funext j
+  by_cases h : j = k <;> simp [finiteGeneralPointerProjection, h]
+
 /-- The finite Naimark lift into the outcome-labelled direct sum.
 The components are the Kraus amplitudes K_k ψ. -/
 def finiteGeneralNaimarkLift
