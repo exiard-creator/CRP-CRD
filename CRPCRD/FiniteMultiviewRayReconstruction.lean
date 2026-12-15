@@ -1296,8 +1296,11 @@ theorem finiteVec3SmallestEigenvalue_pos
     simpa using hz'
   have hpos := hpositive (E.symm (B 2)) he
   have hpos' : 0 < inner ℝ (T (B 2)) (B 2) := by
-    simpa [T, E, finiteVec3EuclideanOperator,
-      finiteVec3EuclideanEquiv_inner] using hpos
+    change 0 < inner ℝ
+      (E (H (E.symm (B 2)))) (B 2)
+    rw [← E.apply_symm_apply (B 2)]
+    rw [finiteVec3EuclideanEquiv_inner]
+    exact hpos
   have heigen :
       T (B 2) = (hT.eigenvalues hn 2) • B 2 :=
     hT.apply_eigenvectorBasis hn 2
