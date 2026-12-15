@@ -220,6 +220,20 @@ theorem finiteGeneralPointerProjection_idempotent
   funext j
   by_cases h : j = k <;> simp [finiteGeneralPointerProjection, h]
 
+
+/-- Distinct outcome pointer sectors are orthogonal: selecting l
+and then k gives zero whenever k ≠ l. -/
+theorem finiteGeneralPointerProjection_orthogonal
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (k l : κ) (hkl : k ≠ l) (Φ : κ → (ι → ℂ)) :
+    finiteGeneralPointerProjection k
+      (finiteGeneralPointerProjection l Φ) = 0 := by
+  funext j
+  by_cases hjl : j = l
+  · subst j
+    simp [finiteGeneralPointerProjection, hkl.symm]
+  · simp [finiteGeneralPointerProjection, hjl]
+
 /-- The finite Naimark lift into the outcome-labelled direct sum.
 The components are the Kraus amplitudes K_k ψ. -/
 def finiteGeneralNaimarkLift
