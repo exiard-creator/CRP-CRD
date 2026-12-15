@@ -54,7 +54,7 @@ theorem finiteDiagonalEffectProbability_mem_Icc
         exact add_le_add
           (mul_le_mul_of_nonneg_left E.e0_le_one ha)
           (mul_le_mul_of_nonneg_left E.e1_le_one hd)
-      _ = 1 := by rw [ρ.trace_one]; ring
+      _ = 1 := by simpa only [mul_one] using ρ.trace_one
 
 /-- The first computational-basis pure state. -/
 def finiteDiagonalBasisState0 : FiniteHermitianDensity2 where
@@ -126,7 +126,9 @@ theorem finiteDiagonalPOVMProbability_sum
         ρ.a * (∑ k, (M.effects k).e0) +
           ρ.d * (∑ k, (M.effects k).e1) := by
             rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
-    _ = 1 := by rw [M.sum_e0, M.sum_e1, ρ.trace_one]; ring
+    _ = 1 := by
+      rw [M.sum_e0, M.sum_e1]
+      simpa only [mul_one] using ρ.trace_one
 
 /-- Every normalized diagonal POVM outcome is a valid probability. -/
 theorem finiteDiagonalPOVMProbability_mem_Icc
@@ -150,8 +152,9 @@ theorem finiteComplexNormSq_real_sqrt_mul
     (x : ℝ) (hx : 0 ≤ x) (z : ℂ) :
     finiteComplexNormSq ((Real.sqrt x : ℂ) * z) =
       x * finiteComplexNormSq z := by
-  simp [finiteComplexNormSq, Complex.mul_re, Complex.mul_im,
-    Real.sq_sqrt hx]
+  simp only [finiteComplexNormSq, Complex.mul_re, Complex.mul_im,
+    Complex.ofReal_re, Complex.ofReal_im]
+  rw [Real.sq_sqrt hx]
   ring
 
 /--
@@ -260,9 +263,11 @@ theorem finiteDiagonalPOVMEventProbability_compl
     (S : Finset (Fin N)) (ρ : FiniteHermitianDensity2) :
     finiteDiagonalPOVMEventProbability M S ρ +
       finiteDiagonalPOVMEventProbability M Sᶜ ρ = 1 := by
-  have hdisj : Disjoint S Sᶜ := Finset.disjoint_compl_right
-  have hunion : S ∪ Sᶜ = (Finset.univ : Finset (Fin N)) :=
-    Finset.union_compl_self S
+  have hdisj : Disjoint S Sᶜ := by
+    simp [Finset.disjoint_left]
+  have hunion : S ∪ Sᶜ = (Finset.univ : Finset (Fin N)) := by
+    ext x
+    simp
   have htotal :=
     finiteDiagonalPOVMEventProbability_union M S Sᶜ hdisj ρ
   rw [hunion, finiteDiagonalPOVMEventProbability_univ] at htotal
@@ -291,7 +296,6 @@ def finiteDiagonalConditionalPostState
   trace_one := by
     unfold finiteDiagonalPOVMProbability finiteDiagonalEffectProbability at hp ⊢
     field_simp [ne_of_gt hp]
-    ring
   positive := by
     have haρ := finiteHermitianDensity_a_nonneg ρ
     have hdρ := finiteHermitianDensity_d_nonneg ρ
