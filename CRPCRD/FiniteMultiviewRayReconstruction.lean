@@ -292,10 +292,6 @@ theorem finiteRayGaussianCovariance_right_inverse
     H (finiteRayGaussianCovariance H hpositive x) = x := by
   simp [finiteRayGaussianCovariance]
 
-end
-
-end CRPCRD.Omnidirectional
-
 
 /-- The explicit forcing term on the right-hand side of equation
 (51): Σ_q π_q P_qᵀ W_q ε_q. The projector is self-adjoint, so P_qᵀ
@@ -349,3 +345,314 @@ theorem finiteRayTransverseProjection_quadratic
           (finiteRayTransverseProjection r x) :=
         finiteRayTransverseProjection_selfAdjoint r
           (finiteRayTransverseProjection r x) x
+
+
+
+/-- Finite-sum linearity of the coordinate inner product in its first
+argument. -/
+theorem finiteMultiview_dot3_sum_left {α : Type*} [Fintype α]
+    (f : α → Vec3) (v : Vec3) :
+    dot3 (∑ a, f a) v = ∑ a, dot3 (f a) v := by
+  classical
+  simp [dot3, Finset.sum_add_distrib, Finset.sum_mul]
+
+/-- Scalar linearity of the coordinate inner product in its first
+argument. -/
+theorem finiteMultiview_dot3_smul_left
+    (a : ℝ) (u v : Vec3) :
+    dot3 (a • u) v = a * dot3 u v := by
+  simp [dot3, Pi.smul_apply]
+  <;> ring
+
+/-- A finite weighted-sum version of inner-product linearity. -/
+theorem finiteMultiview_dot3_weighted_sum
+    {α : Type*} [Fintype α] (w : α → ℝ) (f : α → Vec3)
+    (v : Vec3) :
+    dot3 (∑ a, w a • f a) v =
+      ∑ a, w a * dot3 (f a) v := by
+  rw [finiteMultiview_dot3_sum_left]
+  apply Finset.sum_congr rfl
+  intro a ha
+  exact finiteMultiview_dot3_smul_left (w a) (f a) v
+
+/-- The transverse residual square expands exactly, using symmetry and
+idempotence of the unit-ray projector. -/
+theorem finiteRayTransverseProjection_residual_expand
+    (r x c : Vec3) (hr : normSq3 r = 1) :
+    normSq3 (finiteRayTransverseProjection r (x - c)) =
+      dot3 (finiteRayTransverseProjection r x) x -
+        2 * dot3 (finiteRayTransverseProjection r c) x +
+        normSq3 (finiteRayTransverseProjection r c) := by
+  let P := finiteRayTransverseProjection r
+  have hlin : P (x - c) = P x - P c := by
+    exact map_sub P x c
+  have hxx : dot3 (P x) (P x) = dot3 (P x) x := by
+    calc
+      dot3 (P x) (P x) = dot3 (P (P x)) x :=
+        (finiteRayTransverseProjection_selfAdjoint r (P x) x).symm
+      _ = dot3 (P x) x := by rw [finiteRayTransverseProjection_idempotent r x hr]
+  have hxc : dot3 (P x) (P c) = dot3 (P c) x := by
+    calc
+      dot3 (P x) (P c) = dot3 (P (P x)) c :=
+        (finiteRayTransverseProjection_selfAdjoint r (P x) c).symm
+      _ = dot3 (P x) c := by rw [finiteRayTransverseProjection_idempotent r x hr]
+      _ = dot3 c (P x) := multiview_dot3_comm _ _
+      _ = dot3 (P c) x :=
+        finiteRayTransverseProjection_selfAdjoint r c x
+  have hcx : dot3 (P c) (P x) = dot3 (P c) x := by
+    calc
+      dot3 (P c) (P x) = dot3 (P x) (P c) :=
+        multiview_dot3_comm _ _
+      _ = dot3 (P c) x := hxc
+  rw [hlin]
+  unfold normSq3
+  rw [multiview_dot3_sub_left, multiview_dot3_sub_right,
+    hxx, hxc, hcx]
+  ring
+
+/-- The constant term in the expansion of equation (44). -/
+def finiteMultiviewRayConstant {n : ℕ}
+    (D : FiniteMultiviewRayData n) : ℝ :=
+  ∑ q : Fin n,
+    D.weight q *
+      normSq3 (finiteRayTransverseProjection (D.direction q) (D.center q))
+
+/-- Exact expansion of equation (44): its difference from the
+normal-equation quadratic is the displayed, X-independent constant. -/
+theorem finiteMultiviewRayObjective_eq_normalObjective_add_constant
+    {n : ℕ} (D : FiniteMultiviewRayData n) (x : Vec3) :
+    finiteMultiviewRayObjective D x =
+      finiteMultiviewRayNormalObjective D x +
+        finiteMultiviewRayConstant D := by
+  have hterm (q : Fin n) :
+      normSq3 (finiteMultiviewRayResidual D q x) =
+        dot3 (finiteRayTransverseProjection (D.direction q) x) x -
+          2 * dot3
+            (finiteRayTransverseProjection (D.direction q) (D.center q)) x +
+          normSq3
+            (finiteRayTransverseProjection (D.direction q) (D.center q)) := by
+    exact finiteRayTransverseProjection_residual_expand
+      (D.direction q) x (D.center q) (D.direction_unit q)
+  have hH :
+      dot3 (finiteMultiviewRayInformation D x) x =
+        ∑ q : Fin n,
+          D.weight q *
+            dot3 (finiteRayTransverseProjection (D.direction q) x) x := by
+    exact finiteMultiview_dot3_weighted_sum D.weight
+      (fun q => finiteRayTransverseProjection (D.direction q)) x
+  have hb :
+      dot3 (finiteMultiviewRayRightHandSide D) x =
+        ∑ q : Fin n,
+          D.weight q *
+            dot3
+              (finiteRayTransverseProjection (D.direction q) (D.center q)) x := by
+    exact finiteMultiview_dot3_weighted_sum D.weight
+      (fun q => finiteRayTransverseProjection (D.direction q)
+        (D.center q)) x
+  unfold finiteMultiviewRayObjective finiteMultiviewRayNormalObjective
+    finiteMultiviewObjective
+  simp_rw [hterm]
+  rw [show
+    (∑ q : Fin n, D.weight q *
+      (dot3 (finiteRayTransverseProjection (D.direction q) x) x -
+        2 * dot3 (finiteRayTransverseProjection (D.direction q) (D.center q)) x +
+        normSq3 (finiteRayTransverseProjection (D.direction q) (D.center q)))) =
+      (∑ q : Fin n, D.weight q *
+        dot3 (finiteRayTransverseProjection (D.direction q) x) x) -
+      2 * (∑ q : Fin n, D.weight q *
+        dot3 (finiteRayTransverseProjection (D.direction q) (D.center q)) x) +
+      finiteMultiviewRayConstant D by
+        simp [finiteMultiviewRayConstant, Finset.sum_add_distrib,
+          Finset.sum_sub_distrib, mul_add, mul_sub]
+        ring]
+  rw [← hH, ← hb]
+  ring
+
+/-- A geometric nondegeneracy condition for a finite ray family:
+every nonzero displacement has a nonzero transverse component in
+at least one positively weighted view. Equivalently, no nonzero
+direction lies along every positively weighted camera ray. -/
+def finiteMultiviewRayCoverage {n : ℕ}
+    (D : FiniteMultiviewRayData n) : Prop :=
+  ∀ e, e ≠ 0 →
+    ∃ q : Fin n,
+      0 < D.weight q ∧
+      finiteRayTransverseProjection (D.direction q) e ≠ 0
+
+/-- The information quadratic is the weighted sum of squared
+transverse components. -/
+theorem finiteMultiviewRayInformation_quadratic
+    {n : ℕ} (D : FiniteMultiviewRayData n) (e : Vec3) :
+    dot3 (finiteMultiviewRayInformation D e) e =
+      ∑ q : Fin n,
+        D.weight q *
+          normSq3 (finiteRayTransverseProjection (D.direction q) e) := by
+  rw [finiteMultiview_dot3_weighted_sum]
+  apply Finset.sum_congr rfl
+  intro q hq
+  rw [finiteRayTransverseProjection_quadratic
+    (D.direction q) e (D.direction_unit q)]
+
+/-- The unweighted information operator is self-adjoint. -/
+theorem finiteMultiviewRayInformation_selfAdjoint
+    {n : ℕ} (D : FiniteMultiviewRayData n) (u v : Vec3) :
+    dot3 (finiteMultiviewRayInformation D u) v =
+      dot3 u (finiteMultiviewRayInformation D v) := by
+  rw [finiteMultiview_dot3_weighted_sum]
+  rw [multiview_dot3_comm u (finiteMultiviewRayInformation D v),
+    finiteMultiview_dot3_weighted_sum]
+  apply Finset.sum_congr rfl
+  intro q hq
+  rw [multiview_dot3_comm
+    (finiteRayTransverseProjection (D.direction q) v) u,
+    finiteRayTransverseProjection_selfAdjoint]
+
+/-- The coverage condition implies strict positive definiteness of
+the finite ray information operator. -/
+theorem finiteMultiviewRayInformation_positiveDefinite
+    {n : ℕ} (D : FiniteMultiviewRayData n)
+    (hcoverage : finiteMultiviewRayCoverage D) :
+    ∀ e, e ≠ 0 →
+      0 < dot3 (finiteMultiviewRayInformation D e) e := by
+  intro e he
+  obtain ⟨q, hweight, htransverse⟩ := hcoverage e he
+  rw [finiteMultiviewRayInformation_quadratic]
+  apply Finset.sum_pos'
+  · intro j hj
+    exact mul_nonneg (D.weight_nonneg j)
+      (multiview_normSq3_nonneg _)
+  · refine ⟨q, Finset.mem_univ q, mul_pos hweight ?_⟩
+    have hnorm : normSq3
+        (finiteRayTransverseProjection (D.direction q) e) ≠ 0 := by
+      intro hz
+      exact htransverse
+        ((normSq3_eq_zero_iff _).mp hz)
+    exact lt_of_le_of_ne (multiview_normSq3_nonneg _) (Ne.symm hnorm)
+
+/-- The visibility-weighted information quadratic is the sum of
+transverse precision energies. -/
+theorem finiteVisibilityRayInformation_quadratic
+    {n : ℕ} (D : FiniteVisibilityWeightedRayData n) (e : Vec3) :
+    dot3 (finiteVisibilityRayInformation D e) e =
+      ∑ q : Fin n,
+        D.visibility q *
+          dot3
+            ((D.precision q).apply
+              (finiteRayTransverseProjection (D.direction q) e))
+            (finiteRayTransverseProjection (D.direction q) e) := by
+  rw [finiteMultiview_dot3_weighted_sum]
+  apply Finset.sum_congr rfl
+  intro q hq
+  exact finiteRayTransverseProjection_selfAdjoint
+    (D.direction q)
+    ((D.precision q).apply
+      (finiteRayTransverseProjection (D.direction q) e)) e
+
+/-- A geometric coverage condition for the visibility-weighted rays:
+every nonzero displacement is transverse to at least one view with
+strictly positive posterior visibility. -/
+def finiteVisibilityRayCoverage {n : ℕ}
+    (D : FiniteVisibilityWeightedRayData n) : Prop :=
+  ∀ e, e ≠ 0 →
+    ∃ q : Fin n,
+      0 < D.visibility q ∧
+      finiteRayTransverseProjection (D.direction q) e ≠ 0
+
+/-- The visibility-weighted information operator is self-adjoint. -/
+theorem finiteVisibilityRayInformation_selfAdjoint
+    {n : ℕ} (D : FiniteVisibilityWeightedRayData n) (u v : Vec3) :
+    dot3 (finiteVisibilityRayInformation D u) v =
+      dot3 u (finiteVisibilityRayInformation D v) := by
+  rw [finiteMultiview_dot3_weighted_sum]
+  rw [multiview_dot3_comm u (finiteVisibilityRayInformation D v),
+    finiteMultiview_dot3_weighted_sum]
+  apply Finset.sum_congr rfl
+  intro q hq
+  let P := finiteRayTransverseProjection (D.direction q)
+  let W := (D.precision q).apply
+  calc
+    D.visibility q * dot3 (P (W (P u))) v =
+        D.visibility q * dot3 (W (P u)) (P v) := by
+          rw [finiteRayTransverseProjection_selfAdjoint]
+    _ = D.visibility q * dot3 (P u) (W (P v)) := by
+          rw [(D.precision q).selfAdjoint]
+    _ = D.visibility q * dot3 u (P (W (P v))) := by
+          rw [finiteRayTransverseProjection_selfAdjoint]
+
+/-- The visibility-weighted information operator is positive definite
+under transverse coverage by positively visible views. -/
+theorem finiteVisibilityRayInformation_positiveDefinite
+    {n : ℕ} (D : FiniteVisibilityWeightedRayData n)
+    (hcoverage : finiteVisibilityRayCoverage D) :
+    ∀ e, e ≠ 0 →
+      0 < dot3 (finiteVisibilityRayInformation D e) e := by
+  intro e he
+  obtain ⟨q, hvisibility, htransverse⟩ := hcoverage e he
+  rw [finiteVisibilityRayInformation_quadratic]
+  apply Finset.sum_pos'
+  · intro j hj
+    have hv :
+        finiteRayTransverseProjection (D.direction j) e =
+          finiteRayTransverseProjection (D.direction j)
+            (finiteRayTransverseProjection (D.direction j) e) := by
+      rw [finiteRayTransverseProjection_idempotent
+        (D.direction j) e (D.direction_unit j)]
+    by_cases hz :
+        finiteRayTransverseProjection (D.direction j) e = 0
+    · simp [hz]
+    · exact mul_nonneg (D.visibility_nonneg j)
+        (le_of_lt ((D.precision j).positiveOnTransverse
+          (D.direction j)
+          (finiteRayTransverseProjection (D.direction j) e)
+          (D.direction_unit j) hv hz))
+  · refine ⟨q, Finset.mem_univ q, mul_pos hvisibility ?_⟩
+    have hv :
+        finiteRayTransverseProjection (D.direction q) e =
+          finiteRayTransverseProjection (D.direction q)
+            (finiteRayTransverseProjection (D.direction q) e) := by
+      rw [finiteRayTransverseProjection_idempotent
+        (D.direction q) e (D.direction_unit q)]
+    exact (D.precision q).positiveOnTransverse
+      (D.direction q)
+      (finiteRayTransverseProjection (D.direction q) e)
+      (D.direction_unit q) hv htransverse
+
+/-- Theorem 6.4's visibility-weighted normal equations have a unique
+minimizer when the explicit finite transverse-coverage condition
+holds. -/
+theorem finiteVisibilityRay_unique_of_coverage
+    {n : ℕ} (D : FiniteVisibilityWeightedRayData n)
+    (hcoverage : finiteVisibilityRayCoverage D) :
+    ∃! xstar : Vec3,
+      finiteVisibilityRayInformation D xstar =
+        finiteVisibilityRayRightHandSide D ∧
+      ∀ x : Vec3,
+        finiteVisibilityRayNormalObjective D xstar ≤
+          finiteVisibilityRayNormalObjective D x := by
+  exact finiteMultiview_normal_equation_is_unique_minimizer
+    (finiteVisibilityRayInformation D)
+    (finiteVisibilityRayRightHandSide D)
+    (finiteVisibilityRayInformation_selfAdjoint D)
+    (finiteVisibilityRayInformation_positiveDefinite D hcoverage)
+
+/-- Proposition 6.2's normal equations have a unique minimizer when
+the finite rays satisfy the explicit transverse-coverage condition. -/
+theorem finiteMultiviewRay_unique_of_coverage
+    {n : ℕ} (D : FiniteMultiviewRayData n)
+    (hcoverage : finiteMultiviewRayCoverage D) :
+    ∃! xstar : Vec3,
+      finiteMultiviewRayInformation D xstar =
+        finiteMultiviewRayRightHandSide D ∧
+      ∀ x : Vec3,
+        finiteMultiviewRayNormalObjective D xstar ≤
+          finiteMultiviewRayNormalObjective D x := by
+  exact finiteMultiview_normal_equation_is_unique_minimizer
+    (finiteMultiviewRayInformation D)
+    (finiteMultiviewRayRightHandSide D)
+    (finiteMultiviewRayInformation_selfAdjoint D)
+    (finiteMultiviewRayInformation_positiveDefinite D hcoverage)
+
+
+end
+
+end CRPCRD.Omnidirectional
