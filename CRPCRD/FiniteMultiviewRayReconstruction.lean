@@ -1305,8 +1305,8 @@ theorem finiteVec3SmallestEigenvalue_pos
       inner ℝ (T (B 2)) (B 2) = hT.eigenvalues hn 2 := by
     rw [heigen, real_inner_smul_left]
     simp [B.orthonormal.1 2]
-  simpa [finiteVec3SmallestEigenvalue, hT] using
-    (hinner ▸ hpos')
+  change 0 < hT.eigenvalues hn 2
+  exact hinner ▸ hpos'
 
 /-- Equation (50), norm form: the least eigenvalue times the
 reconstruction error norm is bounded by the norm of the normal-equation
