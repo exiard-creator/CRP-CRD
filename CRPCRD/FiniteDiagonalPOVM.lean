@@ -153,8 +153,8 @@ theorem finiteComplexNormSq_real_sqrt_mul
     finiteComplexNormSq ((Real.sqrt x : ℂ) * z) =
       x * finiteComplexNormSq z := by
   simp only [finiteComplexNormSq, Complex.mul_re, Complex.mul_im,
-    Complex.ofReal_re, Complex.ofReal_im]
-  rw [Real.sq_sqrt hx]
+    Complex.ofReal_re, Complex.ofReal_im,
+    zero_mul, sub_zero, add_zero, mul_pow, Real.sq_sqrt hx]
   ring
 
 /--
@@ -277,10 +277,13 @@ theorem finiteDiagonalPOVMEventProbability_compl
 /-! ## Conditional post-measurement states (finite diagonal instrument) -/
 
 /--
-The normalized conditional state after outcome k for the diagonal
-Lüders instrument. This is defined only when the outcome probability
-is strictly positive. The outcome probability and the conditional
-state are separate mathematical objects.
+The normalized conditional state after a scalar readout in the
+specified diagonal basis. The vanishing off-diagonal components
+represent information loss induced by this basis-specific readout,
+rather than a general Lüders state-update rule.
+The state is defined only when the outcome probability is strictly
+positive. The outcome probability and the readout-conditioned state
+are separate mathematical objects.
 -/
 def finiteDiagonalConditionalPostState
     {N : ℕ} (M : FiniteDiagonalPOVM2 N)
