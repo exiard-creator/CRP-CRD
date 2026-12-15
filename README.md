@@ -239,7 +239,7 @@ The four-dimensional bivector module also now verifies the coordinate wedge prod
 All six four-dimensional coordinate-plane quarter-turns now also have explicit proofs of inner-product preservation and fourth-power identity. This records their orthogonal and order-four behavior alongside the wedge-fixing and equivariant-map arguments. The current formalization still uses the finite coordinate generator family and does not claim a full SO(4) group classification.
 
 
-Verification status: the repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0, covering all 113 modules and the root import; later code changes remain unverified pending the next full build. Their mathematical scope is deliberately stated at the finite coordinate-generator level; they should not be treated as fully verified formal proofs until the local build succeeds.
+Verification status: the repository-wide build at `ed97643` passed with Lean 4.19.0 / Mathlib 4.19.0, covering all 113 modules and the root import; later code changes remain unverified pending the next full build. Their mathematical scope is deliberately stated at the finite coordinate-generator level; they were covered by the successful repository-wide build at ed97643; subsequent code changes remain unverified pending the next full build.
 
 
 ### Finite-dimensional unitary transitivity and radiality
@@ -945,7 +945,7 @@ field-level interface is useful for subsequent derivative arguments:
 it avoids treating a pointwise identity as though it were already an
 identity between fields. The result remains a pullback-functoriality
 statement and does not assert commutation with exterior differentiation.
-The new declarations have not been build-verified with Lean 4.19.0.
+The new declarations were included in the successful repository-wide build at ed97643; subsequent code changes remain unverified pending the next full build. with Lean 4.19.0.
 
 
 ### Field-level exact-gauge pullback identities
