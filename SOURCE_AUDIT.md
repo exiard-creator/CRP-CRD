@@ -2566,3 +2566,6 @@ All these additions remain unverified pending the next full Lean 4.19.0 / Mathli
 
 
 The Gaussian information interface is specialized by `finiteVisibilityGaussianInformationModel` to the exact per-ray equation-(48) contributions `π_q P_qᵀ W_q P_q`, and `finiteVisibilityGaussianEstimatorCovariance_eq_inverse` states the inverse-information covariance identity for this finite visibility-weighted model. The precision operator is represented as a self-adjoint extension to `ℝ³`; strict positivity is imposed only on the transverse plane, while the projected information operator uses no action outside that plane.
+
+
+Finally, `finiteMultiviewRayObjective_minimizer_iff_normal_equation` and `finiteVisibilityRayObjective_minimizer_iff_normal_equation` prove both directions: under the declared self-adjointness and positive-definiteness assumptions, a point globally minimizes the original residual objective if and only if it satisfies the corresponding normal equation.
