@@ -75,11 +75,12 @@ theorem finiteGeneralPOVMReadout_sum
     (M : FiniteGeneralPOVM ι κ) (ψ : ι → ℂ) :
     ∑ k, finiteGeneralPOVMReadout M k ψ =
       Complex.re (dotProduct (star ψ) ψ) := by
-  unfold finiteGeneralPOVMReadout
-  rw [← Complex.re_sum]
-  simp_rw [← dotProduct_sum]
-  rw [M.normalized]
-  simp
+  change Complex.re
+    (∑ k, dotProduct (star ψ) (M.effects k *ᵥ ψ)) =
+      Complex.re (dotProduct (star ψ) ψ)
+  congr 1
+  simp [dotProduct, Matrix.mulVec, M.normalized,
+    Finset.sum_comm, Finset.sum_mul]
 
 /-- The square-root Kraus operator associated with an effect. -/
 def finiteGeneralKraus
@@ -209,7 +210,7 @@ theorem finiteDiagonalEffect2_asGeneral_basis0
     finiteHermitianEffectReadout (finiteDiagonalEffect2_asGeneral E)
       (Pi.single 0 1) = E.e0 := by
   simp [finiteHermitianEffectReadout, finiteDiagonalEffect2_asGeneral,
-    Matrix.diagonal_mulVec, Matrix.dotProduct]
+    Matrix.mulVec_diagonal, Matrix.dotProduct]
 
 /-- The general matrix effect reproduces the second diagonal-effect
 eigenvalue on the second computational basis vector. -/
@@ -218,7 +219,7 @@ theorem finiteDiagonalEffect2_asGeneral_basis1
     finiteHermitianEffectReadout (finiteDiagonalEffect2_asGeneral E)
       (Pi.single 1 1) = E.e1 := by
   simp [finiteHermitianEffectReadout, finiteDiagonalEffect2_asGeneral,
-    Matrix.diagonal_mulVec, Matrix.dotProduct]
+    Matrix.mulVec_diagonal, Matrix.dotProduct]
 
 end
 
