@@ -1549,9 +1549,11 @@ def finiteQubitLadderEWeightMap (k : Nat) (hk : 0 < k) :
     exact finiteQubitLadderE_maps_weight hk w)
 
 /-- The composition E ∘ F is injective on the (k-1)-st weight
-subspace for every positive k. The proof uses the adjoint identity
-and the previously established injectivity of F below the middle
-weight. -/
+subspace for every positive k. To prove injectivity, apply the
+composition to the difference of two inputs. The adjoint identity
+then gives a zero norm for F of that difference, and the previously
+established injectivity of F below the middle weight gives equality
+of the original inputs. -/
 theorem finiteQubitLadderEF_injective_on_weight
     (k : Nat) (hk : 0 < k) :
     Function.Injective
