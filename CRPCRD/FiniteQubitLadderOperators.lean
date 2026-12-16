@@ -671,4 +671,79 @@ theorem finiteQubitStandardPairingSinglet_factor_at
   · simp
 
 
+/-! ### Invariance of the remaining pair factors under a local update -/
+
+/-- Updating the even coordinate of pair j leaves every factor
+belonging to a different pair unchanged. -/
+theorem finiteQubitStandardPairingSinglet_restFactors_update_left
+    (k : Nat) (x : FiniteQubitBitString (2 * k)) (j : Fin k)
+    (a : Fin 2) :
+    (∏ l ∈ (Finset.univ.erase j),
+      if Function.update x ⟨2 * j.val, by omega⟩ a
+            ⟨2 * l.val, by omega⟩ =
+          Function.update x ⟨2 * j.val, by omega⟩ a
+            ⟨2 * l.val + 1, by omega⟩ then 0
+      else if Function.update x ⟨2 * j.val, by omega⟩ a
+            ⟨2 * l.val, by omega⟩ = 0 then 1 else -1) =
+    (∏ l ∈ (Finset.univ.erase j),
+      if x ⟨2 * l.val, by omega⟩ =
+          x ⟨2 * l.val + 1, by omega⟩ then 0
+      else if x ⟨2 * l.val, by omega⟩ = 0 then 1 else -1) := by
+  classical
+  apply Finset.prod_congr rfl
+  intro l hl
+  have hlj : l ≠ j := (Finset.mem_erase.mp hl).1
+  have hleft :
+      (⟨2 * j.val, by omega⟩ : Fin (2 * k)) ≠
+        ⟨2 * l.val, by omega⟩ := by
+    intro h
+    have hv := congrArg Fin.val h
+    simp at hv
+    omega
+  have hright :
+      (⟨2 * j.val, by omega⟩ : Fin (2 * k)) ≠
+        ⟨2 * l.val + 1, by omega⟩ := by
+    intro h
+    have hv := congrArg Fin.val h
+    simp at hv
+    omega
+  simp [Function.update, hleft, hright]
+
+/-- Updating the odd coordinate of pair j leaves every factor
+belonging to a different pair unchanged. -/
+theorem finiteQubitStandardPairingSinglet_restFactors_update_right
+    (k : Nat) (x : FiniteQubitBitString (2 * k)) (j : Fin k)
+    (a : Fin 2) :
+    (∏ l ∈ (Finset.univ.erase j),
+      if Function.update x ⟨2 * j.val + 1, by omega⟩ a
+            ⟨2 * l.val, by omega⟩ =
+          Function.update x ⟨2 * j.val + 1, by omega⟩ a
+            ⟨2 * l.val + 1, by omega⟩ then 0
+      else if Function.update x ⟨2 * j.val + 1, by omega⟩ a
+            ⟨2 * l.val, by omega⟩ = 0 then 1 else -1) =
+    (∏ l ∈ (Finset.univ.erase j),
+      if x ⟨2 * l.val, by omega⟩ =
+          x ⟨2 * l.val + 1, by omega⟩ then 0
+      else if x ⟨2 * l.val, by omega⟩ = 0 then 1 else -1) := by
+  classical
+  apply Finset.prod_congr rfl
+  intro l hl
+  have hlj : l ≠ j := (Finset.mem_erase.mp hl).1
+  have hleft :
+      (⟨2 * j.val + 1, by omega⟩ : Fin (2 * k)) ≠
+        ⟨2 * l.val, by omega⟩ := by
+    intro h
+    have hv := congrArg Fin.val h
+    simp at hv
+    omega
+  have hright :
+      (⟨2 * j.val + 1, by omega⟩ : Fin (2 * k)) ≠
+        ⟨2 * l.val + 1, by omega⟩ := by
+    intro h
+    have hv := congrArg Fin.val h
+    simp at hv
+    omega
+  simp [Function.update, hleft, hright]
+
+
 end CRPCRD
