@@ -93,16 +93,15 @@ def finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
     finiteHermitianComplexifiedReadout_pure_le_normSq R hn
 
 /-- Theorem 8.17: the affine density-domain probability is represented
-by a unique finite Hermitian effect E with 0 ≤ E ≤ I. The trace
-identity is stated in the real-valued form for Hermitian density
-matrices. -/
+by a finite Hermitian effect E with 0 ≤ E ≤ I. The trace identity
+is stated as an equality in ℂ, not merely equality of real parts. -/
 theorem finiteDensityDomainAffineReadout_theorem_817
     (R : FiniteDensityDomainAffineReadout ι)
     (hn : 0 < (Fintype.card ι : ℝ)) :
     let Q := finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout R hn
     let E := finiteAffineReadoutEffect Q
     (∀ ρ : FiniteGeneralDensityState ι,
-      R.value ρ = (Matrix.trace (ρ.matrix * E)).re) ∧
+      (R.value ρ : ℂ) = Matrix.trace (ρ.matrix * E)) ∧
     Matrix.PosSemidef E ∧
     Matrix.PosSemidef (1 - E) := by
   let Q := finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout R hn
@@ -110,11 +109,13 @@ theorem finiteDensityDomainAffineReadout_theorem_817
   refine ⟨?_, finiteAffineReadoutEffect_posSemidef Q,
     finiteAffineReadoutEffect_complement_posSemidef Q⟩
   intro ρ
-  have h := finiteHermitianComplexifiedReadout_eq_on_density R hn ρ
-  have ht := finiteAffineQuantumReadoutValue_eq_trace Q ρ
-  change R.value ρ = (Matrix.trace (ρ.matrix * E)).re
-  rw [← h]
-  exact ht
+  calc
+    (R.value ρ : ℂ) =
+        finiteHermitianComplexifiedReadout R hn ρ.matrix :=
+      (finiteHermitianComplexifiedReadout_eq_on_density R hn ρ).symm
+    _ = Q.functional ρ.matrix := rfl
+    _ = Matrix.trace (ρ.matrix * E) :=
+      finiteAffineReadout_trace_representation Q ρ.matrix
 
 /-- Uniqueness of the effect matrix from its pure-vector readouts,
 using the existing polarization/uniqueness theorem. -/
