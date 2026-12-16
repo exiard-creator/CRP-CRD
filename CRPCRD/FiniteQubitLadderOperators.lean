@@ -15,10 +15,12 @@ The operators E and F are the sums of the one-site transitions
 The weight index is the subtype of bit-strings with a prescribed
 number of one bits. Its coordinate delta vectors are defined explicitly.
 
-UNVERIFIED: this addition has not been checked by the project's Lean
-4.19.0 / Mathlib 4.19.0 build. The commutator identities, annihilation
-of the standard pairing singlet, and binomial dimension theorem are
-subsequent obligations. No existing declarations are changed.
+UNVERIFIED: this module has not been checked by the project's Lean
+4.19.0 / Mathlib 4.19.0 build. The standard-pairing singlet support-count
+and H-annihilation results in this addition are source-level work only;
+local type checking remains pending. The ladder commutator identities
+and binomial dimension theorem remain subsequent obligations.
+No existing definitions or theorem statements are changed.
 -/
 
 namespace CRPCRD
@@ -190,5 +192,155 @@ theorem finiteQubit_update_comm
     · subst k
       simp [Function.update, hij]
     · simp [Function.update, hki, hkj]
+
+
+/-! ### Support and zero-weight property of the standard pairing singlet -/
+
+/-- A nonzero standard-pairing singlet component has opposite bits
+at the two sites of every adjacent pair. -/
+theorem finiteQubitStandardPairingSinglet_pair_ne
+    (k : Nat) (x : FiniteQubitBitString (2 * k))
+    (hx : finiteQubitStandardPairingSinglet k x ≠ 0)
+    (j : Fin k) :
+    x ⟨2 * j.val, by omega⟩ ≠
+      x ⟨2 * j.val + 1, by omega⟩ := by
+  intro hsame
+  have hfactor :
+      (if x ⟨2 * j.val, by omega⟩ =
+          x ⟨2 * j.val + 1, by omega⟩ then (0 : ℂ)
+       else if x ⟨2 * j.val, by omega⟩ = 0 then 1 else -1) = 0 := by
+    simp [hsame]
+  have hzero : finiteQubitStandardPairingSinglet k x = 0 := by
+    exact Finset.prod_eq_zero (Finset.mem_univ j) hfactor
+  exact hx hzero
+
+/-- Swap the two positions inside each adjacent pair. -/
+def finiteQubitPairingPartnerEquiv (k : Nat) :
+    Fin (2 * k) ≃ Fin (2 * k) :=
+  (finiteQubitPairingIndexEquiv k).symm.trans
+    ((Equiv.prodCongr (Equiv.refl (Fin k))
+        (Equiv.swap (0 : Fin 2) 1)).trans
+      (finiteQubitPairingIndexEquiv k))
+
+@[simp]
+theorem finiteQubitPairingPartnerEquiv_involutive
+    (k : Nat) (i : Fin (2 * k)) :
+    finiteQubitPairingPartnerEquiv k
+        (finiteQubitPairingPartnerEquiv k i) = i := by
+  simp [finiteQubitPairingPartnerEquiv, Equiv.trans_apply]
+
+/-- If every adjacent pair has opposite bits, swapping the two sites
+changes a zero-position into a one-position, and conversely. -/
+theorem finiteQubitPairingPartnerEquiv_ne
+    (k : Nat) (x : FiniteQubitBitString (2 * k))
+    (hpair : ∀ j : Fin k,
+      x ⟨2 * j.val, by omega⟩ ≠
+        x ⟨2 * j.val + 1, by omega⟩)
+    (i : Fin (2 * k)) :
+    x (finiteQubitPairingPartnerEquiv k i) ≠ x i := by
+  rcases (finiteQubitPairingIndexEquiv k).symm i with ⟨j, b⟩
+  fin_cases b
+  · simpa [finiteQubitPairingPartnerEquiv, Equiv.trans_apply,
+      finiteQubitPairingIndexEquiv_apply] using (hpair j).symm
+  · simpa [finiteQubitPairingPartnerEquiv, Equiv.trans_apply,
+      finiteQubitPairingIndexEquiv_apply] using hpair j
+
+/-- Under the opposite-bit condition, zero positions and one positions
+are in bijection by swapping the two sites of each pair. -/
+def finiteQubitZeroPositionsEquivOnePositions
+    (k : Nat) (x : FiniteQubitBitString (2 * k))
+    (hpair : ∀ j : Fin k,
+      x ⟨2 * j.val, by omega⟩ ≠
+        x ⟨2 * j.val + 1, by omega⟩) :
+    {i : Fin (2 * k) // x i = 0} ≃
+      {i : Fin (2 * k) // x i = 1} where
+  toFun i :=
+    ⟨finiteQubitPairingPartnerEquiv k i.1, by
+      have hdiff := finiteQubitPairingPartnerEquiv_ne k x hpair i.1
+      have hnot : x (finiteQubitPairingPartnerEquiv k i.1) ≠ 0 := by
+        intro hz
+        exact hdiff (i.2.trans hz.symm)
+      have hval := x (finiteQubitPairingPartnerEquiv k i.1)
+      fin_cases hval <;> simp_all
+    ⟩
+  invFun i :=
+    ⟨finiteQubitPairingPartnerEquiv k i.1, by
+      have hdiff := finiteQubitPairingPartnerEquiv_ne k x hpair i.1
+      have hnot : x (finiteQubitPairingPartnerEquiv k i.1) ≠ 1 := by
+        intro hz
+        exact hdiff (i.2.trans hz.symm)
+      have hval := x (finiteQubitPairingPartnerEquiv k i.1)
+      fin_cases hval <;> simp_all
+    ⟩
+  left_inv i := by
+    apply Subtype.ext
+    simp
+  right_inv i := by
+    apply Subtype.ext
+    simp
+
+/-- If every adjacent pair has opposite bits, exactly k positions are
+zero and exactly k positions are one. The proof counts all positions,
+and uses the pair-swap bijection to equate the two counts. -/
+theorem finiteQubitPairing_bit_counts
+    (k : Nat) (x : FiniteQubitBitString (2 * k))
+    (hpair : ∀ j : Fin k,
+      x ⟨2 * j.val, by omega⟩ ≠
+        x ⟨2 * j.val + 1, by omega⟩) :
+    finiteQubitZeroCount (2 * k) x = k ∧
+      finiteQubitOneCount (2 * k) x = k := by
+  classical
+  have hcard :
+      finiteQubitZeroCount (2 * k) x =
+        finiteQubitOneCount (2 * k) x := by
+    have h := Fintype.card_congr
+      (finiteQubitZeroPositionsEquivOnePositions k x hpair)
+    simpa [finiteQubitZeroCount, finiteQubitOneCount] using h
+  let zeros : Finset (Fin (2 * k)) :=
+    Finset.univ.filter (fun i => x i = 0)
+  let ones : Finset (Fin (2 * k)) :=
+    Finset.univ.filter (fun i => x i = 1)
+  have hdisj : Disjoint zeros ones := by
+    apply Finset.disjoint_left.mpr
+    intro i hi0 hi1
+    simp only [zeros, Finset.mem_filter, Finset.mem_univ, true_and] at hi0
+    simp only [ones, Finset.mem_filter, Finset.mem_univ, true_and] at hi1
+    exact (show (0 : Fin 2) ≠ 1 by decide) (hi0.symm.trans hi1)
+  have hunion : zeros ∪ ones = Finset.univ := by
+    ext i
+    simp only [Finset.mem_union, zeros, ones, Finset.mem_filter,
+      Finset.mem_univ, true_and, Finset.mem_univ]
+    fin_cases x i <;> simp
+  have htotal :
+      finiteQubitZeroCount (2 * k) x +
+        finiteQubitOneCount (2 * k) x = 2 * k := by
+    have h := congrArg Finset.card hunion
+    rw [Finset.card_union_of_disjoint hdisj] at h
+    simpa [zeros, ones, finiteQubitZeroCount,
+      finiteQubitOneCount] using h
+  constructor <;> omega
+
+/-- Every nonzero component of the standard pairing singlet has
+exactly k zero bits and k one bits. -/
+theorem finiteQubitStandardPairingSinglet_bit_counts
+    (k : Nat) (x : FiniteQubitBitString (2 * k))
+    (hx : finiteQubitStandardPairingSinglet k x ≠ 0) :
+    finiteQubitZeroCount (2 * k) x = k ∧
+      finiteQubitOneCount (2 * k) x = k := by
+  apply finiteQubitPairing_bit_counts k x
+  exact finiteQubitStandardPairingSinglet_pair_ne k x hx
+
+/-- The Cartan operator H annihilates the standard adjacent-pairing
+singlet, since every nonzero component has equal zero and one counts. -/
+theorem finiteQubitLadderH_standardPairingSinglet (k : Nat) :
+    finiteQubitLadderH (2 * k)
+      (finiteQubitStandardPairingSinglet k) = 0 := by
+  funext x
+  by_cases hx : finiteQubitStandardPairingSinglet k x = 0
+  · simp [finiteQubitLadderH, hx]
+  · obtain ⟨hzero, hone⟩ :=
+      finiteQubitStandardPairingSinglet_bit_counts k x hx
+    simp [finiteQubitLadderH, hzero, hone]
+
 
 end CRPCRD
