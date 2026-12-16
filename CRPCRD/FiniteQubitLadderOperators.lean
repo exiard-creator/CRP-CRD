@@ -20,7 +20,7 @@ UNVERIFIED: this module has not been checked by the project's Lean
 H-annihilation, [H,E] = 2E, and [H,F] = -2F are source-level
 work only; local type checking remains pending. The [E,F] = H calculation
 has its double-sum expansions and off-diagonal term cancellation recorded;
-the full [E,F] = H commutator is now recorded as a source-level theorem; local type checking remains pending. The weight-index cardinality and weight-subspace dimension are now stated via the powerset-cardinality equivalence; local type checking remains pending.
+the full [E,F] = H commutator is now recorded as a source-level theorem; local type checking remains pending. The weight-index cardinality and weight-subspace dimension are now stated via the powerset-cardinality equivalence; local type checking remains pending. The general finite-profile componentwise-maximality lemma is now added by maximizing the coordinate sum; local type checking remains pending.
 No existing definitions or theorem statements are changed.
 -/
 
@@ -2406,6 +2406,39 @@ theorem finiteQubitPerfectPairingNoncrossing_DyckWord
     finiteQubitPerfectPairingDyckWord_prefix_balance P⟩
 
 
+
+/-- Every nonempty finite set of natural-number profiles on a finite
+index type has a componentwise-maximal member. The proof maximizes the
+sum of the coordinates; a strict componentwise increase would strictly
+increase that sum. -/
+theorem finiteQubitProfile_exists_componentwise_maximal_finset
+    {n : Nat} (S : Finset (Fin n → Nat)) (hS : S.Nonempty) :
+    ∃ m ∈ S, ∀ x ∈ S,
+      (∀ i : Fin n, m i ≤ x i) →
+        ∀ i : Fin n, x i ≤ m i := by
+  let score : (Fin n → Nat) → Nat := fun p => ∑ i : Fin n, p i
+  let scores := S.image score
+  have hscores : scores.Nonempty := by
+    rcases hS with ⟨p, hp⟩
+    exact ⟨score p, Finset.mem_image.mpr ⟨p, hp, rfl⟩⟩
+  let M := scores.max' hscores
+  have hMmem : M ∈ scores := Finset.max'_mem scores hscores
+  obtain ⟨m, hmS, hmScore⟩ := Finset.mem_image.mp hMmem
+  refine ⟨m, hmS, ?_⟩
+  intro x hx hmx i
+  by_contra hnot
+  have hlt : m i < x i := Nat.lt_of_not_ge hnot
+  have hsum : score m < score x := by
+    dsimp [score]
+    exact Finset.sum_lt_sum
+      (fun j hj => hmx j)
+      ⟨i, Finset.mem_univ _, hlt⟩
+  have hxScore : score x ∈ scores :=
+    Finset.mem_image.mpr ⟨x, hx, rfl⟩
+  have hscoreLe : score x ≤ M :=
+    Finset.le_max' scores (score x) hxScore
+  rw [hmScore] at hsum
+  exact (Nat.not_lt_of_ge hscoreLe) hsum
 
 /-! ### Dyck-prefix dominance and the triangular support condition -/
 
