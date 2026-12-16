@@ -2670,3 +2670,10 @@ The new Proposition 8.23 module is an algebraic finite matrix-entry theorem, not
 ### Status correction for the finite Naimark extension
 
 Earlier historical paragraphs in this document that describe the embedded input sector, local isometry, or global unitary extension as still outstanding are superseded by the later code in `CRPCRD/FiniteGeneralNaimarkIsometry.lean`. The finite POVM case now has an explicit fixed-sector embedding, restricted local isometry, global finite-dimensional unitary equivalence, agreement on the embedded input, and effect compression. The multi-Kraus case has corresponding constructions on the outcome × Kraus-branch × system coordinate space. These are code-level additions only and remain **unverified** by Lean 4.19.0 / Mathlib 4.19.0. The unrestricted affine-density representation gap for Theorem 8.17 remains open.
+
+
+### §8 fourth-batch continuation — arbitrary finite branches
+
+`FiniteMultiBranchDecoherence.lean` now treats arbitrary finite branch and apparatus-coordinate types. Its reduced matrix entry is an explicit finite sum over apparatus coordinates, and the factorization theorem proves the Proposition 8.21 overlap formula for every pair of labels. Orthogonal record vectors give exact vanishing of the corresponding off-diagonal entry. This extends the prior two-branch/two-coordinate specialization but remains a pure-branch finite-dimensional model; no general density-operator partial trace or infinite-dimensional trace-class claim is made.
+
+Still outstanding: (i) Proposition 8.23 rank-one spectral-projector classification and controlled evolution beyond the already committed diagonality criterion; (ii) Theorem 8.28 / Proposition 8.29 for arbitrary mixed density operators with orthogonal-support fragment records; and (iii) Theorem 8.22's continuous-time unitary-group equivalence, kept separate as an analytic result. All code after the `ed97643` verified baseline remains unverified. `error/` is user-managed and untouched.

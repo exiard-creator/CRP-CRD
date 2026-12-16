@@ -1124,3 +1124,10 @@ All additions after `ed97643`, including Batches 3 and 4, are unverified. No exi
 ### Status correction for the finite Naimark extension
 
 Earlier historical paragraphs in this document that describe the embedded input sector, local isometry, or global unitary extension as still outstanding are superseded by the later code in `CRPCRD/FiniteGeneralNaimarkIsometry.lean`. The finite POVM case now has an explicit fixed-sector embedding, restricted local isometry, global finite-dimensional unitary equivalence, agreement on the embedded input, and effect compression. The multi-Kraus case has corresponding constructions on the outcome × Kraus-branch × system coordinate space. These are code-level additions only and remain **unverified** by Lean 4.19.0 / Mathlib 4.19.0. The unrestricted affine-density representation gap for Theorem 8.17 remains open.
+
+
+### §8 Proposition 8.21 — arbitrary finite branches (pending build)
+
+`CRPCRD/FiniteMultiBranchDecoherence.lean` generalizes the two-branch/two-coordinate example to arbitrary finite system-label and apparatus-coordinate types. It defines the correlated amplitudes, the finite apparatus-overlap sum, and the reduced matrix entries as an explicit finite partial trace; it proves the factorization into branch coherence times apparatus overlap and exact disappearance for orthogonal records. This remains a pure-branch finite-coordinate result, not a general mixed-state partial-trace or trace-class theorem. It is unverified pending a full Lean 4.19.0 / Mathlib 4.19.0 build.
+
+The finite algebraic Proposition 8.23 extension, general mixed-state spectrum-broadcast structure for Theorem 8.28 / Proposition 8.29, and the continuous-time unitary-group equivalence in Theorem 8.22 remain outstanding. The latter is an analytic statement and is not inferred from the finite commutant criterion.

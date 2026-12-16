@@ -143,3 +143,4 @@ import CRPCRD.FiniteHermitianReadoutDensityAgreement
 import CRPCRD.FinitePureVectorDensity
 import CRPCRD.FiniteDensityAffineReadoutEffect
 import CRPCRD.FiniteDensityAffineReadoutPOVM
+import CRPCRD.FiniteMultiBranchDecoherence
