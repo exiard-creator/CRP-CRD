@@ -241,7 +241,7 @@ theorem finiteHermitianRealLinearReadout_smul
   have hAffine := finiteDensityAffineExtendedReadout_affine_real
     R hn A
       ⟨τ.matrix, τ.positive.isHermitian, τ.trace_one⟩ r
-  rw [hB] at hAffine
+  rw [← hB] at hAffine
   rw [hτ] at hAffine
   rw [finiteHermitianRealLinearReadout,
     finiteHermitianRealLinearReadout]
