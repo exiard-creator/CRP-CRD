@@ -4214,6 +4214,22 @@ theorem finiteQubitList_flatMap_pair_left_getElem
             omega
           simpa [List.flatMap, Nat.mul_succ] using ih j hj'
 
+/-- Convert a recursive Dyck pairing plan into the labelled perfect
+pairing structure. Pair numbers follow the pair-list order, and the
+second coordinate selects the first (left) or second (right) endpoint.
+The standard pairing-index equivalence sends (j,b) to the flattened
+list slot 2*j+b; the endpoint-list equivalence then sends that slot
+to its actual site.
+
+UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0 build.
+-/
+noncomputable def finiteQubitDyckPairingPlan_toPerfectPairing
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w) :
+    FiniteQubitPerfectPairing w.semilength where
+  indexEquiv :=
+    (finiteQubitPairingIndexEquiv w.semilength).trans
+      (finiteQubitDyckPairingPlan_endpointIndexEquiv p)
+
 /-- The converted pairing's index equivalence sends pair number j
 with left-endpoint orientation to the left endpoint of the j-th pair
 in the recursive pair list. This is the exact index correspondence
@@ -4241,22 +4257,6 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_left
       (by
         rw [finiteQubitDyckPairingPlan_pairs_length]
         exact j.isLt)
-
-/-- Convert a recursive Dyck pairing plan into the labelled perfect
-pairing structure. Pair numbers follow the pair-list order, and the
-second coordinate selects the first (left) or second (right) endpoint.
-The standard pairing-index equivalence sends (j,b) to the flattened
-list slot 2*j+b; the endpoint-list equivalence then sends that slot
-to its actual site.
-
-UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0 build.
--/
-noncomputable def finiteQubitDyckPairingPlan_toPerfectPairing
-    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w) :
-    FiniteQubitPerfectPairing w.semilength where
-  indexEquiv :=
-    (finiteQubitPairingIndexEquiv w.semilength).trans
-      (finiteQubitDyckPairingPlan_endpointIndexEquiv p)
 
 /-! ### Right endpoint index correspondence -/
 
