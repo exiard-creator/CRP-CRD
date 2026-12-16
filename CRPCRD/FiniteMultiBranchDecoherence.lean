@@ -1,0 +1,69 @@
+import Mathlib
+
+/-!
+# Finite arbitrary-branch decoherence by apparatus overlaps
+
+Finite-dimensional, arbitrary-finite-branch formulation of the
+premeasurement calculation in Proposition 8.21. The system and
+apparatus are indexed by finite types. The reduced matrix entries are
+the explicit finite partial-trace sums over apparatus coordinates.
+This is a finite pure-branch model, not an infinite-dimensional
+trace-class theorem.
+-/
+
+namespace CRPCRD
+
+/-- Amplitude of branch k and apparatus coordinate x after
+premeasurement correlation. -/
+def finiteMultiBranchCorrelatedAmplitude
+    {K E : Type*} (c : K → ℂ) (A : K → E → ℂ)
+    (k : K) (x : E) : ℂ :=
+  c k * A k x
+
+/-- Apparatus overlap with the orientation appearing in the
+(k,l) reduced-system matrix entry. -/
+def finiteMultiBranchApparatusOverlap
+    {K E : Type*} [Fintype E]
+    (A : K → E → ℂ) (k l : K) : ℂ :=
+  ∑ x, A k x * star (A l x)
+
+/-- The (k,l) matrix entry after the finite partial trace over the
+apparatus coordinates. -/
+def finiteMultiBranchReducedEntry
+    {K E : Type*} [Fintype E]
+    (c : K → ℂ) (A : K → E → ℂ) (k l : K) : ℂ :=
+  ∑ x, finiteMultiBranchCorrelatedAmplitude c A k x *
+    star (finiteMultiBranchCorrelatedAmplitude c A l x)
+
+/-- The finite partial-trace entry factors into branch coherence and
+the apparatus-record overlap. -/
+theorem finiteMultiBranchReducedEntry_factor
+    {K E : Type*} [Fintype E]
+    (c : K → ℂ) (A : K → E → ℂ) (k l : K) :
+    finiteMultiBranchReducedEntry c A k l =
+      c k * star (c l) *
+        finiteMultiBranchApparatusOverlap A k l := by
+  simp only [finiteMultiBranchReducedEntry,
+    finiteMultiBranchCorrelatedAmplitude,
+    finiteMultiBranchApparatusOverlap]
+  calc
+    (∑ x, (c k * A k x) * star (c l * A l x)) =
+        ∑ x, (c k * star (c l)) * (A k x * star (A l x)) := by
+          apply Finset.sum_congr rfl
+          intro x hx
+          rw [star_mul]
+          ring
+    _ = c k * star (c l) * (∑ x, A k x * star (A l x)) := by
+          rw [← Finset.mul_sum]
+
+/-- Orthogonal apparatus records eliminate the corresponding
+off-diagonal reduced coherence, for any finite number of branches. -/
+theorem finiteMultiBranchReducedEntry_eq_zero_of_orthogonal
+    {K E : Type*} [Fintype E]
+    (c : K → ℂ) (A : K → E → ℂ) (k l : K)
+    (horth : finiteMultiBranchApparatusOverlap A k l = 0) :
+    finiteMultiBranchReducedEntry c A k l = 0 := by
+  rw [finiteMultiBranchReducedEntry_factor, horth]
+  ring
+
+end CRPCRD

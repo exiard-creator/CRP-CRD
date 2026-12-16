@@ -1,0 +1,354 @@
+import Mathlib
+import CRPCRD.FiniteDiagonalPOVM
+import CRPCRD.FiniteDimensionalIsometryExtension
+
+/-!
+# General finite-dimensional quantum effects, POVMs, and instruments
+
+Scope: Section 8, Theorem 8.17 / Corollary 8.18 and Theorem 8.19 /
+Proposition 8.20 of "Complementary Relational Dynamics and
+Three-Dimensional Closure".
+
+This module generalizes the two-level diagonal effect model using
+complex matrices indexed by an arbitrary finite type. Effects are
+Hermitian positive contractions; a finite POVM is a normalized
+family of such effects. Pure-state Born readout, outcome normalization,
+the square-root Kraus operators, their finite Naimark isometry, and
+positive-probability conditional pure-state updates are represented.
+
+The readout remains basis-sensitive: a scalar probability readout
+does not expose the full state vector or its coherences. It is not
+identified with a complete state measurement. The diagonal two-level
+model remains unchanged and is a special case of the matrix effect
+definition via diagonal matrices.
+
+All spaces and outcome sets here are finite-dimensional. No
+infinite-dimensional Hilbert-space, trace-class, or measure-theoretic
+extension is claimed. The code has not been verified by a Lean build.
+-/ 
+
+namespace CRPCRD
+
+open scoped Matrix ComplexOrder
+
+noncomputable section
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- A general finite-dimensional Hermitian effect: both E and I-E
+are positive semidefinite. -/
+structure FiniteHermitianEffect (ι : Type*) [Fintype ι] [DecidableEq ι] where
+  toMatrix : Matrix ι ι ℂ
+  positive : Matrix.PosSemidef toMatrix
+  complement_positive : Matrix.PosSemidef (1 - toMatrix)
+
+/-- The pure-vector quadratic readout of a finite Hermitian effect. -/
+def finiteHermitianEffectReadout
+    (E : FiniteHermitianEffect ι) (ψ : ι → ℂ) : ℝ :=
+  Complex.re (dotProduct (star ψ) (E.toMatrix *ᵥ ψ))
+
+/-- The effect readout is nonnegative. -/
+theorem finiteHermitianEffectReadout_nonneg
+    (E : FiniteHermitianEffect ι) (ψ : ι → ℂ) :
+    0 ≤ finiteHermitianEffectReadout E ψ :=
+  E.positive.re_dotProduct_nonneg ψ
+
+
+/-- An effect readout is bounded above by the input squared norm.
+Together with nonnegativity, this gives the finite pure-state
+probability interval for normalized input vectors. -/
+theorem finiteHermitianEffectReadout_le_normSq
+    (E : FiniteHermitianEffect ι) (ψ : ι → ℂ) :
+    finiteHermitianEffectReadout E ψ ≤
+      Complex.re (dotProduct (star ψ) ψ) := by
+  have hcomp := E.complement_positive.re_dotProduct_nonneg ψ
+  have hsplit :
+      dotProduct (star ψ) ((1 - E.toMatrix) *ᵥ ψ) =
+        dotProduct (star ψ) ψ -
+          dotProduct (star ψ) (E.toMatrix *ᵥ ψ) := by
+    simp [Matrix.mulVec, dotProduct, Finset.sum_sub_distrib]
+  rw [hsplit] at hcomp
+  unfold finiteHermitianEffectReadout
+  exact sub_nonneg.mp (by simpa using hcomp)
+
+/-- A finite POVM is a finite family of positive effects summing to I.
+The upper-bound property of each effect is inherited from positivity
+of the other outcomes. -/
+structure FiniteGeneralPOVM (ι : Type*) [Fintype ι] [DecidableEq ι]
+    (κ : Type*) [Fintype κ] [DecidableEq κ] where
+  effects : κ → Matrix ι ι ℂ
+  effects_positive : ∀ k, Matrix.PosSemidef (effects k)
+  normalized : ∑ k, effects k = 1
+
+
+/-- Every outcome effect in a finite normalized positive family is
+a contraction: its complement is the sum of the other positive
+outcomes. -/
+theorem finiteGeneralPOVM_effect_complement_positive
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ) (k : κ) :
+    Matrix.PosSemidef (1 - M.effects k) := by
+  have hsumPos : ∀ s : Finset κ,
+      Matrix.PosSemidef (∑ j in s, M.effects j) := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty =>
+        simp
+        exact Matrix.PosSemidef.zero
+    | @insert a s ha ih =>
+        rw [Finset.sum_insert ha]
+        exact (M.effects_positive a).add ih
+  have hsum :
+      (∑ j in (Finset.univ.erase k), M.effects j) +
+        M.effects k = 1 := by
+    calc
+      (∑ j in (Finset.univ.erase k), M.effects j) + M.effects k =
+          ∑ j in (Finset.univ : Finset κ), M.effects j :=
+        Finset.sum_erase_add _ _ (Finset.mem_univ k)
+      _ = 1 := M.normalized
+  have hEq :
+      (∑ j in (Finset.univ.erase k), M.effects j) =
+        1 - M.effects k :=
+    (eq_sub_iff_add_eq).2 (by simpa [add_comm] using hsum)
+  rw [← hEq]
+  exact hsumPos (Finset.univ.erase k)
+
+/-- Package one normalized POVM outcome as a Hermitian effect with
+positive complement. -/
+def finiteGeneralPOVM_effect
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ) (k : κ) :
+    FiniteHermitianEffect ι where
+  toMatrix := M.effects k
+  positive := M.effects_positive k
+  complement_positive := finiteGeneralPOVM_effect_complement_positive M k
+
+/-- A POVM outcome probability for a finite pure input vector. -/
+def finiteGeneralPOVMReadout
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ) (k : κ) (ψ : ι → ℂ) : ℝ :=
+  Complex.re (dotProduct (star ψ) (M.effects k *ᵥ ψ))
+
+/-- Every finite POVM outcome has a nonnegative pure-vector readout. -/
+theorem finiteGeneralPOVMReadout_nonneg
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ) (k : κ) (ψ : ι → ℂ) :
+    0 ≤ finiteGeneralPOVMReadout M k ψ :=
+  (finiteGeneralPOVM_effect M k).positive.re_dotProduct_nonneg ψ
+
+/-- Every finite POVM outcome readout is bounded by the input
+squared norm. -/
+theorem finiteGeneralPOVMReadout_le_normSq
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ) (k : κ) (ψ : ι → ℂ) :
+    finiteGeneralPOVMReadout M k ψ ≤
+      Complex.re (dotProduct (star ψ) ψ) :=
+  finiteHermitianEffectReadout_le_normSq
+    (finiteGeneralPOVM_effect M k) ψ
+
+/-- The finite POVM readouts sum to the squared norm of the input.
+For a normalized pure state this is probability normalization. -/
+theorem finiteGeneralPOVMReadout_sum
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ) (ψ : ι → ℂ) :
+    ∑ k, finiteGeneralPOVMReadout M k ψ =
+      Complex.re (dotProduct (star ψ) ψ) := by
+  change Complex.re
+    (∑ k, dotProduct (star ψ) (M.effects k *ᵥ ψ)) =
+      Complex.re (dotProduct (star ψ) ψ)
+  congr 1
+  simp [dotProduct, Matrix.mulVec, M.normalized,
+    Finset.sum_comm, Finset.sum_mul]
+
+/-- The square-root Kraus operator associated with an effect. -/
+def finiteGeneralKraus
+    (E : FiniteHermitianEffect ι) : Matrix ι ι ℂ :=
+  E.positive.sqrt
+
+/-- The square-root Kraus operator is self-adjoint. -/
+theorem finiteGeneralKraus_hermitian
+    (E : FiniteHermitianEffect ι) :
+    (finiteGeneralKraus E).IsHermitian :=
+  E.positive.sqrt.isHermitian
+
+/-- The Kraus square is the original effect. -/
+theorem finiteGeneralKraus_square
+    (E : FiniteHermitianEffect ι) :
+    finiteGeneralKraus E * finiteGeneralKraus E = E.toMatrix :=
+  E.positive.sqrt_mul_self
+
+/-- The square-root Kraus family of a finite POVM. -/
+def finiteGeneralPOVMKraus
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ) (k : κ) :
+    Matrix ι ι ℂ :=
+  (M.effects_positive k).sqrt
+
+
+
+/-- Completeness relation for the square-root Kraus operators:
+the sum of K_k† K_k is the identity. -/
+theorem finiteGeneralPOVMKraus_completeness
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ) :
+    ∑ k, (finiteGeneralPOVMKraus M k)ᴴ *
+      finiteGeneralPOVMKraus M k = 1 := by
+  calc
+    (∑ k, (finiteGeneralPOVMKraus M k)ᴴ *
+        finiteGeneralPOVMKraus M k) =
+      ∑ k, M.effects k := by
+        apply Finset.sum_congr rfl
+        intro k hk
+        rw [(M.effects_positive k).sqrt.isHermitian,
+          (M.effects_positive k).sqrt_mul_self]
+    _ = 1 := M.normalized
+
+/-- The pointer projection onto outcome sector k in the
+outcome-labelled finite direct sum. -/
+def finiteGeneralPointerProjection
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (k : κ) (Φ : κ → (ι → ℂ)) : κ → (ι → ℂ) :=
+  fun j => if j = k then Φ j else 0
+
+/-- Each outcome pointer projection is idempotent. -/
+theorem finiteGeneralPointerProjection_idempotent
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (k : κ) (Φ : κ → (ι → ℂ)) :
+    finiteGeneralPointerProjection k
+      (finiteGeneralPointerProjection k Φ) =
+        finiteGeneralPointerProjection k Φ := by
+  funext j
+  by_cases h : j = k <;> simp [finiteGeneralPointerProjection, h]
+
+
+/-- Distinct outcome pointer sectors are orthogonal: selecting l
+and then k gives zero whenever k ≠ l. -/
+theorem finiteGeneralPointerProjection_orthogonal
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (k l : κ) (hkl : k ≠ l) (Φ : κ → (ι → ℂ)) :
+    finiteGeneralPointerProjection k
+      (finiteGeneralPointerProjection l Φ) = 0 := by
+  funext j
+  by_cases hjl : j = l
+  · subst j
+    simp [finiteGeneralPointerProjection, hkl.symm]
+  · simp [finiteGeneralPointerProjection, hjl]
+
+/-- The finite Naimark lift into the outcome-labelled direct sum.
+The components are the Kraus amplitudes K_k ψ. -/
+def finiteGeneralNaimarkLift
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ) (ψ : ι → ℂ) :
+    κ → (ι → ℂ) :=
+  fun k => finiteGeneralPOVMKraus M k *ᵥ ψ
+
+/-- The norm-square in one pointer sector is its POVM probability. -/
+theorem finiteGeneralNaimark_sector_normSq
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ) (ψ : ι → ℂ) (k : κ) :
+    Complex.re (dotProduct
+      (star (finiteGeneralNaimarkLift M ψ k))
+      (finiteGeneralNaimarkLift M ψ k)) =
+      finiteGeneralPOVMReadout M k ψ := by
+  unfold finiteGeneralNaimarkLift finiteGeneralPOVMKraus
+    finiteGeneralPOVMReadout
+  rw [Matrix.star_mulVec, ← Matrix.dotProduct_mulVec,
+    Matrix.mulVec_mulVec]
+  rw [(M.effects_positive k).sqrt.isHermitian,
+    (M.effects_positive k).sqrt_mul_self]
+
+/-- The Naimark lift preserves total squared norm, and hence is an
+isometry on the finite direct sum of outcome sectors. -/
+theorem finiteGeneralNaimarkLift_normSq
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ) (ψ : ι → ℂ) :
+    ∑ k, Complex.re (dotProduct
+      (star (finiteGeneralNaimarkLift M ψ k))
+      (finiteGeneralNaimarkLift M ψ k)) =
+      Complex.re (dotProduct (star ψ) ψ) := by
+  calc
+    (∑ k, Complex.re (dotProduct
+        (star (finiteGeneralNaimarkLift M ψ k))
+        (finiteGeneralNaimarkLift M ψ k))) =
+      ∑ k, finiteGeneralPOVMReadout M k ψ := by
+        apply Finset.sum_congr rfl
+        intro k hk
+        exact finiteGeneralNaimark_sector_normSq M ψ k
+    _ = Complex.re (dotProduct (star ψ) ψ) :=
+      finiteGeneralPOVMReadout_sum M ψ
+
+/-- The normalized selective pure-state update, defined only for a
+strictly positive outcome probability. The probability remains a
+separate scalar readout; the state update is the normalized Kraus
+amplitude. -/
+def finiteGeneralConditionalState
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ) (k : κ) (ψ : ι → ℂ)
+    (hp : 0 < finiteGeneralPOVMReadout M k ψ) : ι → ℂ :=
+  (1 / Real.sqrt (finiteGeneralPOVMReadout M k ψ) : ℂ) •
+    finiteGeneralNaimarkLift M ψ k
+
+/-- The conditional state has unit squared norm whenever its outcome
+probability is positive. -/
+theorem finiteGeneralConditionalState_normSq
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ) (k : κ) (ψ : ι → ℂ)
+    (hp : 0 < finiteGeneralPOVMReadout M k ψ) :
+    Complex.re (dotProduct
+      (star (finiteGeneralConditionalState M k ψ hp))
+      (finiteGeneralConditionalState M k ψ hp)) = 1 := by
+  unfold finiteGeneralConditionalState
+  rw [star_smul, dotProduct_smul, smul_dotProduct]
+  simp only [Complex.star_def, map_mul, Complex.conj_ofReal]
+  rw [finiteGeneralNaimark_sector_normSq]
+  simp [Real.sq_sqrt (le_of_lt hp)]
+  field_simp
+
+
+
+/-! ## Compatibility with the existing two-level diagonal effect -/
+
+/-- The existing two-level diagonal effect embedded as a diagonal
+matrix effect on ℂ². This is a specialization, not a modification of
+the original FiniteDiagonalEffect2 API. -/
+def finiteDiagonalEffect2_asGeneral
+    (E : FiniteDiagonalEffect2) :
+    FiniteHermitianEffect (Fin 2) where
+  toMatrix := Matrix.diagonal (fun i =>
+    (if i = 0 then E.e0 else E.e1 : ℝ) )
+  positive := by
+    apply Matrix.PosSemidef.diagonal
+    intro i
+    by_cases hi : i = 0
+    · simpa [hi] using Complex.ofReal_nonneg.mpr E.e0_nonneg
+    · simpa [hi] using Complex.ofReal_nonneg.mpr E.e1_nonneg
+  complement_positive := by
+    apply Matrix.PosSemidef.diagonal
+    intro i
+    by_cases hi : i = 0
+    · apply Complex.ofReal_nonneg.mpr
+      exact sub_nonneg.mpr E.e0_le_one
+    · apply Complex.ofReal_nonneg.mpr
+      exact sub_nonneg.mpr E.e1_le_one
+
+/-- The general matrix effect reproduces the first diagonal-effect
+eigenvalue on the first computational basis vector. -/
+theorem finiteDiagonalEffect2_asGeneral_basis0
+    (E : FiniteDiagonalEffect2) :
+    finiteHermitianEffectReadout (finiteDiagonalEffect2_asGeneral E)
+      (Pi.single 0 1) = E.e0 := by
+  simp [finiteHermitianEffectReadout, finiteDiagonalEffect2_asGeneral,
+    Matrix.mulVec_diagonal, Matrix.dotProduct]
+
+/-- The general matrix effect reproduces the second diagonal-effect
+eigenvalue on the second computational basis vector. -/
+theorem finiteDiagonalEffect2_asGeneral_basis1
+    (E : FiniteDiagonalEffect2) :
+    finiteHermitianEffectReadout (finiteDiagonalEffect2_asGeneral E)
+      (Pi.single 1 1) = E.e1 := by
+  simp [finiteHermitianEffectReadout, finiteDiagonalEffect2_asGeneral,
+    Matrix.mulVec_diagonal, Matrix.dotProduct]
+
+end
+
+end CRPCRD

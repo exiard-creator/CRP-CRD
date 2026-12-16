@@ -1,0 +1,121 @@
+import Mathlib
+
+/-!
+# Finite-dimensional single-readout obstruction
+
+This file formalizes a finite real linear-algebra analogue of the
+information-loss point in Proposition 5.1 of
+"Omnidirectional Complementary Relational Dynamics".
+
+A scalar linear readout on a three-coordinate real state space has a
+nontrivial kernel, hence cannot be injective. This is only a
+finite-dimensional linear-functional lemma. It does not formalize
+trace-class operators, density operators, complex Hilbert spaces, or
+the rank-one detector construction in the paper.
+-/
+
+namespace CRPCRD.Omnidirectional
+
+/-- A scalar linear readout specified by three real coefficients. -/
+def singleScalarReadout (m x : Fin 3 → ℝ) : ℝ :=
+  m 0 * x 0 + m 1 * x 1 + m 2 * x 2
+
+/-- An explicit nonzero vector in the kernel of a scalar readout. -/
+noncomputable def singleScalarReadoutKernelWitness (m : Fin 3 → ℝ) : Fin 3 → ℝ :=
+  if m 0 = 0 ∧ m 1 = 0 then
+    fun i => if i = 0 then 1 else 0
+  else
+    fun i => if i = 0 then -m 1 else if i = 1 then m 0 else 0
+
+/-- The constructed kernel witness is nonzero. -/
+theorem singleScalarReadoutKernelWitness_ne_zero (m : Fin 3 → ℝ) :
+    singleScalarReadoutKernelWitness m ≠ 0 := by
+  by_cases h : m 0 = 0 ∧ m 1 = 0
+  · intro hx
+    have h0 := congrFun hx 0
+    simp [singleScalarReadoutKernelWitness, h] at h0
+  · intro hx
+    have h0 := congrFun hx 0
+    have h1 := congrFun hx 1
+    simp [singleScalarReadoutKernelWitness, h] at h0 h1
+    exact h ⟨h1, h0⟩
+
+/-- Every scalar linear readout on this three-coordinate space has a
+nonzero kernel vector. -/
+theorem singleScalarReadoutKernel_nontrivial (m : Fin 3 → ℝ) :
+    ∃ x : Fin 3 → ℝ, x ≠ 0 ∧ singleScalarReadout m x = 0 := by
+  refine ⟨singleScalarReadoutKernelWitness m,
+    singleScalarReadoutKernelWitness_ne_zero m, ?_⟩
+  by_cases h : m 0 = 0 ∧ m 1 = 0
+  · simp [singleScalarReadout, singleScalarReadoutKernelWitness, h]
+  · have hformula :
+        singleScalarReadout m
+          (fun i => if i = 0 then -m 1 else if i = 1 then m 0 else 0) = 0 := by
+      simp [singleScalarReadout]
+      ring
+    simpa [singleScalarReadoutKernelWitness, h] using hformula
+
+/-- Consequently, a single scalar linear readout is not injective. -/
+theorem singleScalarReadout_not_injective (m : Fin 3 → ℝ) :
+    ¬ Function.Injective (singleScalarReadout m) := by
+  intro hinj
+  obtain ⟨x, hx, hzero⟩ := singleScalarReadoutKernel_nontrivial m
+  have hEq : singleScalarReadout m x = singleScalarReadout m 0 := by
+    simpa [singleScalarReadout] using hzero
+  exact hx (hinj hEq)
+
+/--
+General finite-dimensional version of the single-scalar-readout
+obstruction: a linear map from a real vector space of dimension at
+least two into ℝ cannot be injective.
+-/
+theorem realScalarLinearMap_not_injective_of_finrank_gt_one
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    [FiniteDimensional ℝ V]
+    (B : V →ₗ[ℝ] ℝ)
+    (hdim : 1 < Module.finrank ℝ V) :
+    ¬ Function.Injective B := by
+  intro hinj
+  have hrank := LinearMap.finrank_range_add_finrank_ker B
+  have hrange : Module.finrank ℝ (LinearMap.range B) ≤ 1 := by
+    simpa using (LinearMap.range B).finrank_le
+  have hkerpos : 0 < Module.finrank ℝ (LinearMap.ker B) := by
+    omega
+  have hkerdim : 1 ≤ Module.finrank ℝ (LinearMap.ker B) := by
+    omega
+  have hkerne : LinearMap.ker B ≠ ⊥ :=
+    (Submodule.one_le_finrank_iff).mp hkerdim
+  obtain ⟨x, hxmem, hxne⟩ :=
+    Submodule.exists_mem_ne_zero_of_ne_bot hkerne
+  have hzero : B x = 0 := LinearMap.mem_ker.mp hxmem
+  have hEq : B x = B 0 := by simpa using hzero
+  exact hxne (hinj hEq)
+
+/--
+Field-general version: over any division ring, a linear functional
+from a finite-dimensional vector space of dimension at least two
+into the scalar field has a nontrivial kernel.
+-/
+theorem scalarLinearMap_not_injective_of_finrank_gt_one
+    {K V : Type*} [DivisionRing K]
+    [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+    (B : V →ₗ[K] K)
+    (hdim : 1 < Module.finrank K V) :
+    ¬ Function.Injective B := by
+  intro hinj
+  have hrank := LinearMap.finrank_range_add_finrank_ker B
+  have hrange : Module.finrank K (LinearMap.range B) ≤ 1 := by
+    simpa using (LinearMap.range B).finrank_le
+  have hkerpos : 0 < Module.finrank K (LinearMap.ker B) := by
+    omega
+  have hkerdim : 1 ≤ Module.finrank K (LinearMap.ker B) := by
+    omega
+  have hkerne : LinearMap.ker B ≠ ⊥ :=
+    (Submodule.one_le_finrank_iff).mp hkerdim
+  obtain ⟨x, hxmem, hxne⟩ :=
+    Submodule.exists_mem_ne_zero_of_ne_bot hkerne
+  have hzero : B x = 0 := LinearMap.mem_ker.mp hxmem
+  have hEq : B x = B 0 := by simpa using hzero
+  exact hxne (hinj hEq)
+
+end CRPCRD.Omnidirectional

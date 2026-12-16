@@ -1,0 +1,187 @@
+import Mathlib
+
+/-!
+# Finite orthogonal-return energy ledger
+
+A finite-dimensional energy-balance analogue of Proposition 10.4
+in "Omnidirectional Complementary Relational Dynamics".
+
+The resolved and unresolved coordinates are orthogonal components.
+Return work is defined as the residual in the resolved energy balance.
+The full energy balance then identifies it with the unresolved energy
+change minus unresolved dissipation. The zero-initial-unresolved case
+recovers the nonpositive return identity in Proposition 10.4.
+This is an algebraic finite ledger, not a Navier–Stokes or PDE proof.
+-/
+
+namespace CRPCRD.Omnidirectional
+
+noncomputable section
+
+/-- Squared Euclidean energy of a finite real state. -/
+def finiteLedgerNormSq {n : ℕ} (x : Fin n → ℝ) : ℝ :=
+  ∑ i, (x i) ^ 2
+
+/-- Integrated return work recorded in the resolved energy balance. -/
+def finiteResolvedReturnWork {n : ℕ}
+    (x₀ x₁ : Fin n → ℝ) (ν Dₓ : ℝ) : ℝ :=
+  (1 / 2 : ℝ) *
+      (finiteLedgerNormSq x₁ - finiteLedgerNormSq x₀) +
+    ν * Dₓ
+
+/--
+General finite energy ledger with a nonzero initial unresolved
+component. The return work records the decrease in unresolved energy
+minus the unresolved dissipation; unlike the zero-initial case, its
+sign is not fixed unless the unresolved-energy change is controlled.
+-/
+theorem finiteResolvedReturnWork_eq_unresolved_energy_change
+    {n : ℕ} (x₀ x₁ y₀ y₁ : Fin n → ℝ)
+    (ν Dₓ Dᵧ : ℝ)
+    (hfull :
+      (1 / 2 : ℝ) *
+        (finiteLedgerNormSq x₁ + finiteLedgerNormSq y₁ -
+          finiteLedgerNormSq x₀ - finiteLedgerNormSq y₀) =
+        -ν * (Dₓ + Dᵧ)) :
+    finiteResolvedReturnWork x₀ x₁ ν Dₓ =
+      (1 / 2 : ℝ) *
+        (finiteLedgerNormSq y₀ - finiteLedgerNormSq y₁) -
+          ν * Dᵧ := by
+  unfold finiteResolvedReturnWork finiteLedgerNormSq at *
+  nlinarith [hfull]
+
+/-- If unresolved energy does not decrease and dissipation is
+nonnegative, the finite return work is nonpositive even when the
+initial unresolved state is nonzero. -/
+theorem finiteResolvedReturnWork_nonpos_of_unresolved_energy_nondecreasing
+    {n : ℕ} (x₀ x₁ y₀ y₁ : Fin n → ℝ)
+    (ν Dₓ Dᵧ : ℝ)
+    (hfull :
+      (1 / 2 : ℝ) *
+        (finiteLedgerNormSq x₁ + finiteLedgerNormSq y₁ -
+          finiteLedgerNormSq x₀ - finiteLedgerNormSq y₀) =
+        -ν * (Dₓ + Dᵧ))
+    (henergy : finiteLedgerNormSq y₀ ≤ finiteLedgerNormSq y₁)
+    (hν : 0 ≤ ν) (hDᵧ : 0 ≤ Dᵧ) :
+    finiteResolvedReturnWork x₀ x₁ ν Dₓ ≤ 0 := by
+  rw [finiteResolvedReturnWork_eq_unresolved_energy_change
+    x₀ x₁ y₀ y₁ ν Dₓ Dᵧ hfull]
+  nlinarith [henergy, mul_nonneg hν hDᵧ]
+
+/-- A concrete zero-dissipation example: when initially stored
+unresolved energy is transferred into the resolved component, the
+resolved return work is positive. This shows why the zero-initial
+unresolved-state hypothesis matters for the sign in Proposition 10.4.
+-/
+theorem finiteResolvedReturnWork_positive_for_unresolved_release :
+    let x₀ : Fin 1 → ℝ := fun _ => 0
+    let x₁ : Fin 1 → ℝ := fun _ => 1
+    let y₀ : Fin 1 → ℝ := fun _ => 1
+    let y₁ : Fin 1 → ℝ := fun _ => 0
+    finiteResolvedReturnWork x₀ x₁ 0 0 = 1 / 2 := by
+  norm_num [finiteResolvedReturnWork, finiteLedgerNormSq]
+
+/--
+Subtracting the resolved dissipation from the full orthogonal
+energy balance identifies the residual resolved work with the
+negative unresolved energy and unresolved dissipation. The initial
+unresolved state is zero, as in Proposition 10.4.
+-/
+theorem finiteResolvedReturnWork_eq_negative_unresolved_ledger
+    {n : ℕ} (x₀ x₁ y₁ : Fin n → ℝ)
+    (ν Dₓ Dᵧ : ℝ)
+    (hfull :
+      (1 / 2 : ℝ) *
+        (finiteLedgerNormSq x₁ + finiteLedgerNormSq y₁ -
+          finiteLedgerNormSq x₀) =
+        -ν * (Dₓ + Dᵧ)) :
+    finiteResolvedReturnWork x₀ x₁ ν Dₓ =
+      -(1 / 2 : ℝ) * finiteLedgerNormSq y₁ - ν * Dᵧ := by
+  unfold finiteResolvedReturnWork finiteLedgerNormSq at *
+  nlinarith [hfull]
+
+/-- Nonnegative viscosity and unresolved dissipation force the
+integrated return work to be nonpositive. -/
+theorem finiteResolvedReturnWork_nonpos
+    {n : ℕ} (x₀ x₁ y₁ : Fin n → ℝ)
+    (ν Dₓ Dᵧ : ℝ)
+    (hfull :
+      (1 / 2 : ℝ) *
+        (finiteLedgerNormSq x₁ + finiteLedgerNormSq y₁ -
+          finiteLedgerNormSq x₀) =
+        -ν * (Dₓ + Dᵧ))
+    (hν : 0 ≤ ν) (hDᵧ : 0 ≤ Dᵧ) :
+    finiteResolvedReturnWork x₀ x₁ ν Dₓ ≤ 0 := by
+  rw [finiteResolvedReturnWork_eq_negative_unresolved_ledger
+    x₀ x₁ y₁ ν Dₓ Dᵧ hfull]
+  have hnorm : 0 ≤ finiteLedgerNormSq y₁ := by
+    unfold finiteLedgerNormSq
+    exact Finset.sum_nonneg (fun i hi => sq_nonneg (y₁ i))
+  have hsum :
+      0 ≤ (1 / 2 : ℝ) * finiteLedgerNormSq y₁ + ν * Dᵧ :=
+    add_nonneg
+      (mul_nonneg (by norm_num : (0 : ℝ) ≤ (1 / 2 : ℝ)) hnorm)
+      (mul_nonneg hν hDᵧ)
+  calc
+    -(1 / 2 : ℝ) * finiteLedgerNormSq y₁ - ν * Dᵧ =
+        -((1 / 2 : ℝ) * finiteLedgerNormSq y₁ + ν * Dᵧ) := by ring
+    _ ≤ 0 := neg_nonpos.mpr hsum
+
+/-- In the inviscid finite ledger, return work is exactly minus the
+unresolved energy acquired from a zero initial unresolved state. -/
+theorem finiteResolvedReturnWork_inviscid
+    {n : ℕ} (x₀ x₁ y₁ : Fin n → ℝ)
+    (hfull :
+      (1 / 2 : ℝ) *
+        (finiteLedgerNormSq x₁ + finiteLedgerNormSq y₁ -
+          finiteLedgerNormSq x₀) = 0) :
+    finiteResolvedReturnWork x₀ x₁ 0 0 =
+      -(1 / 2 : ℝ) * finiteLedgerNormSq y₁ := by
+  have hfull' :
+      (1 / 2 : ℝ) *
+        (finiteLedgerNormSq x₁ + finiteLedgerNormSq y₁ -
+          finiteLedgerNormSq x₀) = -0 * (0 + 0) := by
+    simpa using hfull
+  have h := finiteResolvedReturnWork_eq_negative_unresolved_ledger
+    x₀ x₁ y₁ 0 0 0 hfull'
+  simpa using h
+
+/-- A two-coordinate skew generator used to exhibit metric-dependent
+energy derivatives. -/
+def finiteLedgerRotation (z : ℝ × ℝ) : ℝ × ℝ :=
+  (-z.2, z.1)
+
+/-- Positive diagonal quadratic energy with independently weighted
+coordinates. -/
+def finiteLedgerWeightedEnergy (w₁ w₂ : ℝ) (z : ℝ × ℝ) : ℝ :=
+  w₁ * z.1 ^ 2 + w₂ * z.2 ^ 2
+
+/-- Directional derivative of the weighted quadratic energy along
+the finite rotation generator. -/
+def finiteLedgerWeightedEnergyRate
+    (w₁ w₂ : ℝ) (z : ℝ × ℝ) : ℝ :=
+  2 * (w₁ * z.1 * (finiteLedgerRotation z).1 +
+    w₂ * z.2 * (finiteLedgerRotation z).2)
+
+/-- The same skew evolution has opposite weighted-energy rates at
+two states, even for one fixed positive-definite diagonal metric.
+Thus a sign conclusion cannot be transferred to an arbitrary
+weighted metric without its own energy ledger. -/
+theorem finiteLedger_weighted_rate_has_both_signs :
+    0 < 2 ∧ 0 < 1 ∧
+    finiteLedgerWeightedEnergyRate 2 1 (1, 1) = -2 ∧
+    finiteLedgerWeightedEnergyRate 2 1 (1, -1) = 2 := by
+  norm_num [finiteLedgerWeightedEnergyRate, finiteLedgerRotation]
+
+/-- The same rotation generator conserves the unweighted Euclidean
+quadratic energy, while the weighted example above has nonzero rates. -/
+theorem finiteLedger_rotation_unweighted_rate_zero (z : ℝ × ℝ) :
+    2 * (z.1 * (finiteLedgerRotation z).1 +
+      z.2 * (finiteLedgerRotation z).2) = 0 := by
+  simp [finiteLedgerRotation]
+  ring
+
+
+end
+
+end CRPCRD.Omnidirectional

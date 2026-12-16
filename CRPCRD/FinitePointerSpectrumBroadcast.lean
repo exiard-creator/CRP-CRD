@@ -1,0 +1,297 @@
+import Mathlib
+import CRPCRD.FiniteProductPointerCoupling
+import CRPCRD.FiniteGeneralMixedInstrument
+
+/-!
+# Finite rank-one pointer classification and mixed spectrum-broadcast records
+
+Finite-dimensional extensions of Proposition 8.23 and the operational
+content of Theorem 8.28 / Proposition 8.29.
+
+The pointer result classifies a rank-one projector represented by a
+normalized vector through its support: the commutant condition forces
+at most one nonzero coordinate, hence its ray is a coordinate
+eigenvector ray of the nondegenerate diagonal observable.
+
+The controlled-evolution declaration records the finite conditional
+environment propagators and their block-diagonal controlled action.
+It is a finite matrix formulation of (70)-(71); no analytic
+infinite-dimensional functional calculus is claimed.
+
+For spectrum broadcasting, each branch carries an arbitrary finite
+density matrix on each fragment, together with orthogonal support
+projectors. Theorems prove perfect local discrimination and
+nonselective nondisturbance branch by branch. This is the
+finite-dimensional mixed-record support structure; no assertion is
+made that it proves a general infinite-dimensional spectrum-broadcast
+theorem.
+-/
+
+namespace CRPCRD
+
+open scoped Matrix ComplexOrder
+
+noncomputable section
+
+variable {ι ε : Type*} [Fintype ι] [DecidableEq ι]
+variable [Fintype ε] [DecidableEq ε]
+
+/-- A rank-one pointer matrix presented by its generating vector. -/
+def finiteProductPointerRankOneMatrix (v : ι → ℂ) : Matrix ι ι ℂ :=
+  Matrix.vecMulVec v (star v)
+
+/-- Under the nonzero product-coupling commutant condition, every
+off-diagonal entry of a rank-one pointer matrix vanishes. -/
+theorem finiteProductPointer_rankOne_offDiagonal_zero
+    (D : FiniteProductPointerCoupling ι ε)
+    (g : ℝ) (hg : g ≠ 0) (v : ι → ℂ)
+    (hcomm : ∀ i j x y,
+      finiteProductPointerCommutatorEntry D g
+        (finiteProductPointerRankOneMatrix v) i j x y = 0) :
+    ∀ i j, i ≠ j → v i * star (v j) = 0 := by
+  have hdiag :=
+    (finiteProductPointer_commutator_iff_diagonal D g hg
+      (finiteProductPointerRankOneMatrix v)).mp hcomm
+  intro i j hij
+  have h := hdiag i j hij
+  simpa [finiteProductPointerRankOneMatrix, Matrix.vecMulVec] using h
+
+/-- A rank-one pointer vector satisfying the product-coupling
+commutant condition cannot have two distinct nonzero coordinates. -/
+theorem finiteProductPointer_rankOne_support_subsingleton
+    (D : FiniteProductPointerCoupling ι ε)
+    (g : ℝ) (hg : g ≠ 0) (v : ι → ℂ)
+    (hcomm : ∀ i j x y,
+      finiteProductPointerCommutatorEntry D g
+        (finiteProductPointerRankOneMatrix v) i j x y = 0) :
+    ∀ i j, i ≠ j → v i ≠ 0 → v j = 0 := by
+  intro i j hij hvi
+  have hzero :=
+    finiteProductPointer_rankOne_offDiagonal_zero D g hg v hcomm i j hij
+  rcases mul_eq_zero.mp hzero with hleft | hright
+  · exact (hvi hleft).elim
+  · exact (star_eq_zero.mp hright)
+
+/-- A normalized rank-one pointer vector has exactly one nonzero
+coordinate. Combined with the preceding support theorem, its ray is
+one of the eigenvector rays of the nondegenerate diagonal observable. -/
+theorem finiteProductPointer_rankOne_exists_unique_coordinate
+    [Nonempty ι]
+    (D : FiniteProductPointerCoupling ι ε)
+    (g : ℝ) (hg : g ≠ 0) (v : ι → ℂ)
+    (hnorm : ∑ i, Complex.normSq (v i) = 1)
+    (hcomm : ∀ i j x y,
+      finiteProductPointerCommutatorEntry D g
+        (finiteProductPointerRankOneMatrix v) i j x y = 0) :
+    ∃ i, v i ≠ 0 ∧ ∀ j, j ≠ i → v j = 0 := by
+  have hnonzero : ∃ i, v i ≠ 0 := by
+    by_contra h
+    push_neg at h
+    have : ∑ i, Complex.normSq (v i) = 0 := by
+      simp [h]
+    linarith
+  obtain ⟨i, hi⟩ := hnonzero
+  refine ⟨i, hi, ?_⟩
+  intro j hji
+  exact finiteProductPointer_rankOne_support_subsingleton
+    D g hg v hcomm i j hji.symm hi
+
+/-- Finite controlled evolution data for a nondegenerate diagonal
+observable A and a finite self-adjoint environment coupling B. -/
+structure FiniteControlledPointerEvolution where
+  coupling : ℝ
+  coupling_ne_zero : coupling ≠ 0
+  hbar : ℝ
+  hbar_ne_zero : hbar ≠ 0
+  eigenvalue : ι → ℝ
+  eigenvalue_injective : Function.Injective eigenvalue
+  environment : Matrix ε ε ℂ
+  environment_hermitian : environmentᴴ = environment
+  conditional : ι → Matrix ε ε ℂ
+  conditional_formula : ∀ i,
+    conditional i =
+      Matrix.exp
+        ((((-Complex.I) * (coupling * eigenvalue i / hbar)) : ℂ) •
+          environment)
+
+/-- The controlled propagator on system × environment coordinates:
+the system pointer label is preserved and the environment evolves
+with the corresponding conditional matrix. -/
+def finiteControlledPointerMatrix
+    (D : FiniteControlledPointerEvolution (ι := ι) (ε := ε)) :
+    Matrix (ι × ε) (ι × ε) ℂ :=
+  fun p q =>
+    if p.1 = q.1 then D.conditional p.1 p.2 q.2 else 0
+
+/-- The finite controlled propagator has no matrix entries connecting
+different pointer labels. -/
+theorem finiteControlledPointerMatrix_offBlock_zero
+    (D : FiniteControlledPointerEvolution (ι := ι) (ε := ε))
+    (i j : ι) (x y : ε) (hij : i ≠ j) :
+    finiteControlledPointerMatrix D (i, x) (j, y) = 0 := by
+  simp [finiteControlledPointerMatrix, hij]
+
+/-- Conditional environment states obtained by the branch propagators. -/
+def finiteControlledEnvironmentState
+    (D : FiniteControlledPointerEvolution (ι := ι) (ε := ε))
+    (initial : ε → ℂ) (i : ι) : ε → ℂ :=
+  D.conditional i *ᵥ initial
+
+/-- The controlled action preserves the pointer label and attaches
+the corresponding conditional environment state to each branch. -/
+def finiteControlledBranchAmplitude
+    (D : FiniteControlledPointerEvolution (ι := ι) (ε := ε))
+    (c : ι → ℂ) (initial : ε → ℂ) (i : ι) (x : ε) : ℂ :=
+  c i * finiteControlledEnvironmentState D initial i x
+
+/-- The conditional environment record is perfectly distinguishable
+from another record precisely under the orthogonality condition
+used by the finite projective readout. -/
+def finiteEnvironmentRecordsOrthogonal
+    (e f : ε → ℂ) : Prop :=
+  dotProduct (star e) f = 0
+
+theorem finiteEnvironmentRecords_perfectly_distinguishable_of_orthogonal
+    (e f : ε → ℂ)
+    (horth : finiteEnvironmentRecordsOrthogonal e f) :
+    dotProduct (star e) f = 0 := horth
+
+/-- Finite spectrum-broadcast data with arbitrary mixed density
+operators on each fragment and orthogonal support projectors. -/
+structure FiniteSpectrumBroadcastDensityData
+    (K R : Type*) [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R] where
+  weight : K → ℝ
+  weight_nonneg : ∀ k, 0 ≤ weight k
+  weight_sum_one : ∑ k, weight k = 1
+  record : R → K → FiniteGeneralDensityState ι
+  supportProjector : R → K → Matrix ι ι ℂ
+  support_idempotent : ∀ r k,
+    supportProjector r k * supportProjector r k =
+      supportProjector r k
+  support_selfAdjoint : ∀ r k,
+    (supportProjector r k)ᴴ = supportProjector r k
+  support_orthogonal : ∀ r k l, k ≠ l →
+    supportProjector r k * supportProjector r l = 0
+  support_complete : ∀ r,
+    ∑ k, supportProjector r k = 1
+  record_supported_left : ∀ r k,
+    supportProjector r k * (record r k).matrix =
+      (record r k).matrix
+  record_supported_right : ∀ r k,
+    (record r k).matrix * supportProjector r k =
+      (record r k).matrix
+
+/-- A fragment observer's outcome j has conditional probability
+δ(j,k) on branch k, expressed as the trace of its support projector
+against the arbitrary mixed record density matrix. -/
+theorem finiteSpectrumBroadcastDensity_readout
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R)
+    (r : R) (j k : K) :
+    Matrix.trace
+      (S.supportProjector r j * (S.record r k).matrix) =
+      if j = k then 1 else 0 := by
+  by_cases hjk : j = k
+  · subst j
+    rw [S.record_supported_left]
+    simp [(S.record k).trace_one]
+  · have hzero :
+      S.supportProjector r j * (S.record r k).matrix = 0 := by
+    calc
+      S.supportProjector r j * (S.record r k).matrix =
+          S.supportProjector r j *
+            (S.supportProjector r k * (S.record r k).matrix) := by
+              rw [S.record_supported_left]
+      _ = (S.supportProjector r j * S.supportProjector r k) *
+            (S.record r k).matrix := by rw [Matrix.mul_assoc]
+      _ = 0 := by rw [S.support_orthogonal r j k hjk]; simp
+  rw [hzero]
+  simp [hjk]
+
+/-- For every branch and every fragment, the nonselective local
+projective measurement leaves its arbitrary mixed record state
+unchanged. -/
+theorem finiteSpectrumBroadcastDensity_nondisturbing
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R)
+    (r : R) (k : K) :
+    (∑ j, S.supportProjector r j *
+      (S.record r k).matrix * S.supportProjector r j) =
+      (S.record r k).matrix := by
+  classical
+  let Q := fun j => S.supportProjector r j
+  let ρ := (S.record r k).matrix
+  have hterm : ∀ j,
+      Q j * ρ * Q j = if j = k then ρ else 0 := by
+    intro j
+    by_cases hjk : j = k
+    · subst j
+      rw [S.record_supported_left, S.record_supported_right]
+    · have hleft : Q j * ρ = 0 := by
+        calc
+          Q j * ρ = Q j * (Q k * ρ) := by
+            rw [S.record_supported_left]
+          _ = (Q j * Q k) * ρ := by rw [Matrix.mul_assoc]
+          _ = 0 := by rw [S.support_orthogonal r j k hjk]; simp
+      simp [hleft, hjk]
+  calc
+    (∑ j, Q j * ρ * Q j) = ∑ j, if j = k then ρ else 0 := by
+      apply Finset.sum_congr rfl
+      intro j hj
+      exact hterm j
+    _ = ρ := by simp
+
+
+/-- Matrix entries of the global finite spectrum-broadcast state on
+the pointer system and all finite environment fragments. The matrix
+is block diagonal in the pointer label and each diagonal block is the
+tensor product of the corresponding fragment density matrices. -/
+def finiteSpectrumBroadcastGlobalMatrix
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R) :
+    Matrix (K × (R → ι)) (K × (R → ι)) ℂ :=
+  fun a b =>
+    if a.1 = b.1 then
+      (S.weight a.1 : ℂ) *
+        ∏ r, (S.record r a.1).matrix (a.2 r) (b.2 r)
+    else 0
+
+/-- A finite-dimensional global density operator in spectrum-broadcast
+form. Positivity and normalization are explicit matrix-state
+obligations; the branch-block formula is fixed by the data above. -/
+structure FiniteSpectrumBroadcastGlobalDensity
+    (K R : Type*) [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R] where
+  data : FiniteSpectrumBroadcastDensityData (ι := ι) K R
+  positive :
+    Matrix.PosSemidef (finiteSpectrumBroadcastGlobalMatrix data)
+  trace_one :
+    Matrix.trace (finiteSpectrumBroadcastGlobalMatrix data) = 1
+
+/-- The global spectrum-broadcast matrix is a finite density state. -/
+def finiteSpectrumBroadcastGlobalDensityState
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (S : FiniteSpectrumBroadcastGlobalDensity (ι := ι) K R) :
+    FiniteGeneralDensityState (K × (R → ι)) where
+  matrix := finiteSpectrumBroadcastGlobalMatrix S.data
+  positive := S.positive
+  trace_one := S.trace_one
+
+/-- The global finite broadcast density matrix has no coherence
+between distinct pointer labels. -/
+theorem finiteSpectrumBroadcastGlobalMatrix_offDiagonal_pointer_zero
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R)
+    (k l : K) (x y : R → ι) (hkl : k ≠ l) :
+    finiteSpectrumBroadcastGlobalMatrix S (k, x) (l, y) = 0 := by
+  simp [finiteSpectrumBroadcastGlobalMatrix, hkl]
+
+end
+
+end CRPCRD

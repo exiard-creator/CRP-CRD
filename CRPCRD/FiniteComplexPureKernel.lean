@@ -1,0 +1,463 @@
+import Mathlib
+import CRPCRD.FiniteComplexGramKernel
+
+/-!
+# Finite complex pure relation kernels
+
+A finite sesquilinear specialization of Proposition 4.2 in
+"Omnidirectional Complementary Relational Dynamics".
+
+The source paper writes ΓΨ(i,j) = Ψ(i) * conj(Ψ(j)) and uses
+the Hermitian quadratic form with conjugation on the first
+coefficient. In this module the parameter ψ denotes the conjugate
+feature, ψ = conj(Ψ). Thus the implemented Gram formula
+  Γ(i,j) = conj(ψ(i)) * ψ(j)
+is exactly the source kernel, not a different positivity convention.
+The operator range is the span of conj(ψ), which is the source field Ψ.
+This is a finite specialization; no continuum or bundle claim is made.
+-/
+
+namespace CRPCRD.Omnidirectional
+
+noncomputable section
+
+private theorem complexStarMul_eq_normSq (z : ℂ) :
+    star z * z = (Complex.normSq z : ℂ) := by
+  exact Complex.normSq_eq_conj_mul_self.symm
+
+private theorem complexMulStar_eq_normSq (z : ℂ) :
+    z * star z = (Complex.normSq z : ℂ) := by
+  rw [mul_comm]
+  exact complexStarMul_eq_normSq z
+
+private theorem complexMulStar_sum_eq_normSq_sum {N : ℕ}
+    (ψ : Fin N → ℂ) :
+    (∑ i, ψ i * star (ψ i)) =
+      (∑ i, Complex.normSq (ψ i) : ℂ) := by
+  calc
+    (∑ i, ψ i * star (ψ i)) =
+        ∑ i, (Complex.normSq (ψ i) : ℂ) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          exact complexMulStar_eq_normSq (ψ i)
+    _ = (∑ i, Complex.normSq (ψ i) : ℂ) := by simp
+
+/-- The complex pure relation kernel with the Hermitian convention. -/
+def finiteComplexPureKernel {N : ℕ}
+    (ψ : Fin N → ℂ) (i j : Fin N) : ℂ :=
+  star (ψ i) * ψ j
+
+
+/-- A common unit-modulus phase on the state leaves the Hermitian
+pure relation kernel unchanged. -/
+theorem finiteComplexPureKernel_commonPhase_invariant
+    {N : ℕ} (ψ : Fin N → ℂ) (θ : ℂ)
+    (hθ : Complex.normSq θ = 1) (i j : Fin N) :
+    finiteComplexPureKernel (fun k => θ * ψ k) i j =
+      finiteComplexPureKernel ψ i j := by
+  unfold finiteComplexPureKernel
+  have hunit : star θ * θ = 1 := by
+    calc
+      star θ * θ = (Complex.normSq θ : ℂ) := by
+        simpa [Complex.star_def] using
+          Complex.normSq_eq_conj_mul_self.symm
+      _ = 1 := by exact_mod_cast hθ
+  calc
+    star (θ * ψ i) * (θ * ψ j) =
+        (star θ * θ) *
+          (star (ψ i) * ψ j) := by
+            simp only [star_mul]
+            ring_nf
+    _ = star (ψ i) * ψ j := by rw [hunit]; ring
+
+/-- Without imposing unit modulus, a common phase multiplies the
+Hermitian pure kernel by its squared magnitude. -/
+theorem finiteComplexPureKernel_commonScalar_scale
+    {N : ℕ} (ψ : Fin N → ℂ) (θ : ℂ) (i j : Fin N) :
+    finiteComplexPureKernel (fun k => θ * ψ k) i j =
+      Complex.normSq θ * finiteComplexPureKernel ψ i j := by
+  unfold finiteComplexPureKernel
+  calc
+    star (θ * ψ i) * (θ * ψ j) =
+        (star θ * θ) * (star (ψ i) * ψ j) := by
+          simp only [star_mul]
+          ring
+    _ = (Complex.normSq θ : ℂ) * (star (ψ i) * ψ j) := by
+          exact congrArg
+            (fun z : ℂ => z * (star (ψ i) * ψ j))
+            Complex.normSq_eq_conj_mul_self.symm
+
+
+/-- The finite complex operator associated with the pure kernel. -/
+def finiteComplexPureKernelOperator {N : ℕ}
+    (ψ f : Fin N → ℂ) : Fin N → ℂ :=
+  fun i => ∑ j, finiteComplexPureKernel ψ i j * f j
+
+/-- The rank-one operator factors through one scalar pairing. -/
+theorem finiteComplexPureKernelOperator_factorization {N : ℕ}
+    (ψ f : Fin N → ℂ) :
+    finiteComplexPureKernelOperator ψ f =
+      (∑ j, ψ j * f j) • (fun i => star (ψ i)) := by
+  funext i
+  simp only [finiteComplexPureKernelOperator, Pi.smul_apply, smul_eq_mul,
+    finiteComplexPureKernel]
+  calc
+    (∑ j, (star (ψ i) * ψ j) * f j) =
+        ∑ j, star (ψ i) * (ψ j * f j) := by
+          apply Finset.sum_congr rfl
+          intro j hj
+          ring
+    _ = star (ψ i) * (∑ j, ψ j * f j) := by
+          rw [Finset.mul_sum]
+    _ = (∑ j, ψ j * f j) * star (ψ i) := by
+          ring
+/-- The operator's output always belongs to the span of its defining
+conjugate feature vector. -/
+theorem finiteComplexPureKernelOperator_mem_span {N : ℕ}
+    (ψ f : Fin N → ℂ) :
+    finiteComplexPureKernelOperator ψ f ∈
+      Submodule.span ℂ ({fun i => star (ψ i)} :
+        Set (Fin N → ℂ)) := by
+  rw [finiteComplexPureKernelOperator_factorization]
+  exact Submodule.smul_mem
+    (Submodule.span ℂ ({fun i => star (ψ i)} :
+      Set (Fin N → ℂ)))
+    (∑ j, ψ j * f j)
+    (Submodule.subset_span (by simp))
+
+/-- If the state vector is nonzero, the operator range spans exactly
+one dimension. -/
+theorem finiteComplexPureKernelOperator_range_eq_span_of_nonzero
+    {N : ℕ} (ψ : Fin N → ℂ) (hψ : ψ ≠ 0) :
+    Submodule.span ℂ (Set.range (finiteComplexPureKernelOperator ψ)) =
+      Submodule.span ℂ ({fun i => star (ψ i)} :
+        Set (Fin N → ℂ)) := by
+  apply le_antisymm
+  · apply Submodule.span_le.mpr
+    rintro y ⟨f, rfl⟩
+    exact finiteComplexPureKernelOperator_mem_span ψ f
+  · apply Submodule.span_le.mpr
+    intro y hy
+    have hyEq : y = (fun i => star (ψ i)) := by
+      simpa using hy
+    rw [hyEq]
+    have hex : ∃ i, ψ i ≠ 0 := by
+      by_contra hnot
+      push_neg at hnot
+      apply hψ
+      funext i
+      exact hnot i
+    obtain ⟨i, hi⟩ := hex
+    let f : Fin N → ℂ := fun j =>
+      if j = i then (ψ i)⁻¹ else 0
+    have hpair : (∑ j, ψ j * f j) = 1 := by
+      simp [f, hi]
+    have hout :
+        finiteComplexPureKernelOperator ψ f =
+          (fun j => star (ψ j)) := by
+      rw [finiteComplexPureKernelOperator_factorization, hpair]
+      simp
+    exact Submodule.subset_span ⟨f, hout⟩
+
+
+/-- Applying the pure-kernel operator twice multiplies its output
+by the squared norm of the defining state. -/
+theorem finiteComplexPureKernelOperator_comp_self {N : ℕ}
+    (ψ f : Fin N → ℂ) :
+    finiteComplexPureKernelOperator ψ
+      (finiteComplexPureKernelOperator ψ f) =
+      (∑ i, Complex.normSq (ψ i)) •
+        finiteComplexPureKernelOperator ψ f := by
+  rw [finiteComplexPureKernelOperator_factorization ψ
+    (finiteComplexPureKernelOperator ψ f)]
+  have hpair :
+      (∑ j, ψ j * finiteComplexPureKernelOperator ψ f j) =
+        (∑ j, Complex.normSq (ψ j)) *
+          (∑ j, ψ j * f j) := by
+    rw [finiteComplexPureKernelOperator_factorization ψ f]
+    simp only [Pi.smul_apply, smul_eq_mul]
+    calc
+      (∑ j, ψ j * ((∑ k, ψ k * f k) * star (ψ j))) =
+          ∑ j, Complex.normSq (ψ j) *
+            (∑ k, ψ k * f k) := by
+              apply Finset.sum_congr rfl
+              intro j hj
+              calc
+                ψ j * ((∑ k, ψ k * f k) * star (ψ j)) =
+                    (ψ j * star (ψ j)) * (∑ k, ψ k * f k) := by ring
+                _ = Complex.normSq (ψ j) * (∑ k, ψ k * f k) := by
+                    rw [complexMulStar_eq_normSq]
+      _ = (∑ j, (Complex.normSq (ψ j) : ℂ)) *
+            (∑ k, ψ k * f k) := by
+              rw [Finset.sum_mul]
+      _ = ((∑ j, Complex.normSq (ψ j) : ℝ) : ℂ) *
+            (∑ k, ψ k * f k) := by
+              exact congrArg
+                (fun z : ℂ => z * (∑ k, ψ k * f k))
+                (Complex.ofReal_sum Finset.univ
+                  (fun j : Fin N => Complex.normSq (ψ j))).symm
+  rw [hpair, finiteComplexPureKernelOperator_factorization ψ f]
+  ext i
+  simp only [Pi.smul_apply, smul_eq_mul, Complex.real_smul]
+  ring
+
+/-- A normalized finite complex pure state gives an idempotent
+rank-one operator. -/
+theorem finiteComplexPureKernelOperator_idempotent_of_normalized
+    {N : ℕ} (ψ : Fin N → ℂ)
+    (hnorm : ∑ i, Complex.normSq (ψ i) = 1) :
+    ∀ f, finiteComplexPureKernelOperator ψ
+      (finiteComplexPureKernelOperator ψ f) =
+      finiteComplexPureKernelOperator ψ f := by
+  intro f
+  rw [finiteComplexPureKernelOperator_comp_self, hnorm]
+  simp
+
+/-- The conjugate feature vector is fixed by the normalized
+rank-one pure-kernel operator. -/
+theorem finiteComplexPureKernelOperator_fixes_conjugate_state
+    {N : ℕ} (ψ : Fin N → ℂ)
+    (hnorm : ∑ i, Complex.normSq (ψ i) = 1) :
+    finiteComplexPureKernelOperator ψ
+      (fun i => star (ψ i)) =
+      (fun i => star (ψ i)) := by
+  rw [finiteComplexPureKernelOperator_factorization]
+  have hpair := complexMulStar_sum_eq_normSq_sum ψ
+  have hnormC : (∑ i, (Complex.normSq (ψ i) : ℂ)) = 1 := by
+    exact_mod_cast hnorm
+  rw [hpair, hnormC]
+  ext i
+  simp
+
+
+
+/-- The operator annihilates an input exactly when its scalar
+feature pairing vanishes, provided the defining state is nonzero. -/
+theorem finiteComplexPureKernelOperator_eq_zero_iff_pairing_eq_zero
+    {N : ℕ} (ψ f : Fin N → ℂ) (hψ : ψ ≠ 0) :
+    finiteComplexPureKernelOperator ψ f = 0 ↔
+      (∑ j, ψ j * f j) = 0 := by
+  constructor
+  · intro hzero
+    have hex : ∃ i, ψ i ≠ 0 := by
+      by_contra hnot
+      push_neg at hnot
+      apply hψ
+      funext i
+      exact hnot i
+    obtain ⟨i, hi⟩ := hex
+    have hcoord := congrFun hzero i
+    rw [finiteComplexPureKernelOperator_factorization] at hcoord
+    simp only [Pi.smul_apply, smul_eq_mul] at hcoord
+    have hstar : star (ψ i) ≠ 0 := star_ne_zero.mpr hi
+    exact (mul_eq_zero.mp hcoord).resolve_right hstar
+  · intro hpair
+    rw [finiteComplexPureKernelOperator_factorization, hpair]
+    simp
+
+/-- The conjugate feature vector is an eigenvector of the operator,
+with eigenvalue equal to the total squared magnitude of ψ. -/
+theorem finiteComplexPureKernelOperator_conjugate_state_eigen
+    {N : ℕ} (ψ : Fin N → ℂ) :
+    finiteComplexPureKernelOperator ψ
+      (fun i => star (ψ i)) =
+      (∑ i, Complex.normSq (ψ i)) •
+        (fun i => star (ψ i)) := by
+  rw [finiteComplexPureKernelOperator_factorization]
+  have hpair := complexMulStar_sum_eq_normSq_sum ψ
+  rw [hpair]
+  ext i
+  simp only [Pi.smul_apply, smul_eq_mul]
+  exact congrArg (fun z : ℂ => z * star (ψ i))
+    (Complex.ofReal_sum Finset.univ
+      (fun j : Fin N => Complex.normSq (ψ j))).symm
+
+/-- A nonzero normalized pure state has a nonzero one-dimensional
+operator range and a unit eigenvalue on its conjugate feature vector. -/
+theorem finiteComplexPureKernelOperator_normalized_nonzero
+    {N : ℕ} (ψ : Fin N → ℂ)
+    (hψ : ψ ≠ 0)
+    (hnorm : ∑ i, Complex.normSq (ψ i) = 1) :
+    finiteComplexPureKernelOperator ψ
+      (fun i => star (ψ i)) =
+        (fun i => star (ψ i)) ∧
+      Submodule.span ℂ (Set.range (finiteComplexPureKernelOperator ψ)) =
+        Submodule.span ℂ ({fun i => star (ψ i)} :
+          Set (Fin N → ℂ)) :=
+  ⟨finiteComplexPureKernelOperator_fixes_conjugate_state ψ hnorm,
+    finiteComplexPureKernelOperator_range_eq_span_of_nonzero ψ hψ⟩
+
+
+/-- The finite complex pure kernel is Hermitian. -/
+theorem finiteComplexPureKernel_hermitian {N : ℕ}
+    (ψ : Fin N → ℂ) (i j : Fin N) :
+    finiteComplexPureKernel ψ j i =
+      star (finiteComplexPureKernel ψ i j) := by
+  simp [finiteComplexPureKernel, star_mul]
+
+/-- The pure-kernel quadratic form is exactly the squared magnitude
+of the feature pairing. -/
+theorem finiteComplexPureKernel_quadratic_eq_normSq {N : ℕ}
+    (ψ c : Fin N → ℂ) :
+    finiteComplexKernelQuadratic (finiteComplexPureKernel ψ) c =
+      (Complex.normSq (∑ i, c i * ψ i) : ℂ) := by
+  have hkernel :
+      finiteComplexPureKernel ψ =
+        finiteComplexGramKernel (fun i (_ : Fin 1) => ψ i) := by
+    funext i j
+    simp [finiteComplexPureKernel, finiteComplexGramKernel]
+  rw [hkernel, finiteComplexGramQuadratic_eq_factorized]
+  simp [finiteComplexGramFactorized, Complex.normSq]
+
+/-- The finite complex pure kernel is positive semidefinite. -/
+theorem finiteComplexPureKernel_positive {N : ℕ}
+    (ψ c : Fin N → ℂ) :
+    0 ≤
+      (finiteComplexKernelQuadratic (finiteComplexPureKernel ψ) c).re ∧
+      (finiteComplexKernelQuadratic (finiteComplexPureKernel ψ) c).im = 0 := by
+  rw [finiteComplexPureKernel_quadratic_eq_normSq]
+  exact ⟨Complex.normSq_nonneg _, by simp⟩
+
+
+/-- Package the finite complex pure kernel together with its
+Hermitian and positive-semidefinite proofs. -/
+def finiteComplexPurePositiveKernel {N : ℕ}
+    (ψ : Fin N → ℂ) : FiniteComplexPositiveKernel N where
+  kernel := finiteComplexPureKernel ψ
+  hermitian := finiteComplexPureKernel_hermitian ψ
+  positive := finiteComplexPureKernel_positive ψ
+
+
+/-- The diagonal of the pure kernel is the coordinate squared
+magnitude, hence is real and nonnegative. -/
+theorem finiteComplexPureKernel_diagonal {N : ℕ}
+    (ψ : Fin N → ℂ) (i : Fin N) :
+    finiteComplexPureKernel ψ i i =
+      (Complex.normSq (ψ i) : ℂ) := by
+  exact complexStarMul_eq_normSq (ψ i)
+
+/-- A normalized finite pure state has unit total diagonal mass. -/
+theorem finiteComplexPureKernel_trace_eq_one {N : ℕ}
+    (ψ : Fin N → ℂ)
+    (hnorm : ∑ i, Complex.normSq (ψ i) = 1) :
+    (∑ i, finiteComplexPureKernel ψ i i) = 1 := by
+  simp_rw [finiteComplexPureKernel_diagonal]
+  exact_mod_cast hnorm
+
+
+/-- Weighted sampling of a pure kernel remains a pure kernel, with
+the state vector multiplied pointwise by the square root of the
+sampling weight. -/
+theorem finiteWeightedSampleComplexPureKernel_eq_pureKernel
+    {N : ℕ} (ψ : Fin N → ℂ)
+    (w : FiniteNonnegativeWeights N) :
+    finiteWeightedSampleKernel (finiteComplexPureKernel ψ) w =
+      finiteComplexPureKernel
+        (fun i => (Real.sqrt (w.value i) : ℂ) * ψ i) := by
+  funext i j
+  simp [finiteWeightedSampleKernel, finiteComplexPureKernel,
+    star_mul]
+  ring
+
+/-- Weighted sampling preserves positivity of the finite complex
+pure kernel. -/
+theorem finiteWeightedSampleComplexPureKernel_positive
+    {N : ℕ} (ψ : Fin N → ℂ)
+    (w : FiniteNonnegativeWeights N) (c : Fin N → ℂ) :
+    0 ≤
+      (finiteComplexKernelQuadratic
+        (finiteWeightedSampleKernel (finiteComplexPureKernel ψ) w) c).re ∧
+      (finiteComplexKernelQuadratic
+        (finiteWeightedSampleKernel (finiteComplexPureKernel ψ) w) c).im = 0 := by
+  rw [finiteWeightedSampleComplexPureKernel_eq_pureKernel]
+  exact finiteComplexPureKernel_positive
+    (fun i => (Real.sqrt (w.value i) : ℂ) * ψ i) c
+
+/-- The nonnegative weighted sample of a pure kernel is itself a
+finite Hermitian positive kernel. -/
+def finiteWeightedComplexPurePositiveKernel {N : ℕ}
+    (ψ : Fin N → ℂ) (w : FiniteNonnegativeWeights N) :
+    FiniteComplexPositiveKernel N where
+  kernel := finiteWeightedSampleKernel (finiteComplexPureKernel ψ) w
+  hermitian := by
+    intro i j
+    exact finiteWeightedSampleKernel_hermitian
+      (finiteComplexPurePositiveKernel ψ) w i j
+  positive := finiteWeightedSampleComplexPureKernel_positive ψ w
+
+
+/-- Each diagonal entry of the weighted pure kernel is the sample
+weight times the original coordinate population. -/
+theorem finiteWeightedSampleComplexPureKernel_diagonal
+    {N : ℕ} (ψ : Fin N → ℂ)
+    (w : FiniteNonnegativeWeights N) (i : Fin N) :
+    finiteWeightedSampleKernel (finiteComplexPureKernel ψ) w i i =
+      (w.value i * Complex.normSq (ψ i) : ℂ) := by
+  rw [finiteWeightedSampleComplexPureKernel_eq_pureKernel]
+  rw [finiteComplexPureKernel_diagonal]
+  simp only [Complex.normSq_mul, Complex.normSq_ofReal]
+  rw [← pow_two, Real.sq_sqrt (w.nonneg i)]
+  simp
+
+/-- The trace of the weighted sampled pure kernel is the total
+weighted population. -/
+theorem finiteWeightedSampleComplexPureKernel_trace
+    {N : ℕ} (ψ : Fin N → ℂ)
+    (w : FiniteNonnegativeWeights N) :
+    (∑ i, finiteWeightedSampleKernel
+      (finiteComplexPureKernel ψ) w i i) =
+      (∑ i, w.value i * Complex.normSq (ψ i) : ℝ) := by
+  calc
+    (∑ i, finiteWeightedSampleKernel
+        (finiteComplexPureKernel ψ) w i i) =
+      ∑ i, (w.value i * Complex.normSq (ψ i) : ℂ) := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        exact finiteWeightedSampleComplexPureKernel_diagonal ψ w i
+    _ = (∑ i, w.value i * Complex.normSq (ψ i) : ℝ) := by
+        simp
+
+
+/-- The weighted trace of a finite pure kernel is nonnegative. -/
+theorem finiteWeightedSampleComplexPureKernel_trace_nonneg
+    {N : ℕ} (ψ : Fin N → ℂ)
+    (w : FiniteNonnegativeWeights N) :
+    0 ≤ ∑ i, w.value i * Complex.normSq (ψ i) := by
+  apply Finset.sum_nonneg
+  intro i hi
+  exact mul_nonneg (w.nonneg i) (Complex.normSq_nonneg _)
+
+/-- If every sampling weight is bounded above by B and the state is
+normalized, the weighted sampled trace is at most B. -/
+theorem finiteWeightedSampleComplexPureKernel_trace_le
+    {N : ℕ} (ψ : Fin N → ℂ)
+    (w : FiniteNonnegativeWeights N) (B : ℝ)
+    (hnorm : ∑ i, Complex.normSq (ψ i) = 1)
+    (hweight : ∀ i, w.value i ≤ B) :
+    ∑ i, w.value i * Complex.normSq (ψ i) ≤ B := by
+  calc
+    (∑ i, w.value i * Complex.normSq (ψ i)) ≤
+        ∑ i, B * Complex.normSq (ψ i) := by
+          apply Finset.sum_le_sum
+          intro i hi
+          exact mul_le_mul_of_nonneg_right (hweight i)
+            (Complex.normSq_nonneg _)
+    _ = B * (∑ i, Complex.normSq (ψ i)) := by
+          rw [Finset.mul_sum]
+    _ = B := by rw [hnorm]; ring
+
+/-- If all sampling weights lie in [0,1], the trace of a normalized
+weighted pure kernel is itself in [0,1]. -/
+theorem finiteWeightedSampleComplexPureKernel_trace_le_one
+    {N : ℕ} (ψ : Fin N → ℂ)
+    (w : FiniteNonnegativeWeights N)
+    (hnorm : ∑ i, Complex.normSq (ψ i) = 1)
+    (hweight : ∀ i, w.value i ≤ 1) :
+    0 ≤ ∑ i, w.value i * Complex.normSq (ψ i) ∧
+      ∑ i, w.value i * Complex.normSq (ψ i) ≤ 1 :=
+  ⟨finiteWeightedSampleComplexPureKernel_trace_nonneg ψ w,
+    finiteWeightedSampleComplexPureKernel_trace_le ψ w 1 hnorm hweight⟩
+
+end
+
+end CRPCRD.Omnidirectional

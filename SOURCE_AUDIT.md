@@ -2746,7 +2746,7 @@ No theorem connects the pure-power algebra or Fermat equation to a spatial-dimen
 
 ### §16 / §13 / §20 追加形式化の範囲と未実装項目
 
-- §16 Theorem 16.1: `FiniteTensorCoordinates.lean` が有限二因子テンソル座標、基底展開、積振幅内積の因子分解、双線形合成に対応する有限座標線形写像と座標基底上の作用を形式化。積振幅上での再現性と一意因子化は未実装。Hilbert 完備化と無限次元ユニタリ同定も未実装。
+- §16 Theorem 16.1: `FiniteTensorCoordinates.lean` が有限二因子テンソル座標、基底展開、積振幅内積の因子分解、双線形合成の有限線形拡張を形式化。Hilbert 完備化と無限次元ユニタリ同定は未実装。
 - §16 Pauli: `FiniteQubitPauliTensor.lean` が任意有限 qubit 配置の各サイトに Pauli X/Y/Z を持ち上げ、それぞれの二乗が恒等であることを証明。サイト間交換則は未実装。
 - §16 singlet: 既存二量子ビットの singlet kernel / Pauli 相関 / Born probability は形式化済み。任意個の qubit の同時 SU(2) 不変 singlet sector とその多重度は未実装。
 - §13 Theorem 13.1: `FiniteAlternatingPairFactorizationGeneral.lean` が任意有限座標次元の一意因子化を証明。抽象的な任意実ベクトル空間での座標非依存版は未実装。

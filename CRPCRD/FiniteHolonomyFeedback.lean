@@ -1,0 +1,229 @@
+import Mathlib
+import CRPCRD.FinitePullbackConnection
+
+/-!
+# Finite discrete holonomy feedback identity
+
+A finite-path, additive analogue of Proposition 22.23 in
+"Complementary Relational Dynamics and Three-Dimensional Closure".
+
+The edgewise connection velocity is decomposed into a curvature-damping
+term, a returned-source term, and an exact temporal-gauge term. Along a
+closed finite path the exact term telescopes to zero, leaving the
+damping and source contributions to the instantaneous loop rate.
+
+The affine-in-time corollary is an exact finite-dimensional model.
+It is not a theorem about smooth continuum solutions, differential
+forms, Taylor remainders for the PDE, or physical interferometric
+holonomy. As in the paper, interpreting the connection integral as an
+observable phase is an additional operational assumption.
+-/
+
+namespace CRPCRD.Omnidirectional
+
+/-- Edgewise velocity of a finite discrete connection, including an
+exact temporal-gauge contribution. -/
+def finiteHolonomyFeedbackVelocity
+    {V : Type*} (η coupling : ℝ)
+    (damping returned : DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V) : DiscreteConnection V :=
+  fun i j =>
+    -η * damping i j + coupling * returned i j +
+      discreteGaugeDifferential Φ i j
+
+/-- The integral of an exact vertex differential along a finite path
+is its endpoint value minus its starting value. -/
+theorem discretePathIntegral_exact
+    {V : Type*} (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V) :
+    discretePathIntegral
+      (fun i j => discreteGaugeDifferential Φ i j) start vertices =
+        Φ (discretePathEndpoint start vertices) - Φ start := by
+  induction vertices generalizing start with
+  | nil =>
+      simp [discretePathIntegral, discretePathEndpoint]
+  | cons next rest ih =>
+      change (Φ next - Φ start) +
+        discretePathIntegral (fun i j => discreteGaugeDifferential Φ i j)
+          next rest =
+        Φ (discretePathEndpoint next rest) - Φ start
+      rw [ih]
+      ring
+
+/-- Additive path transport is linear in the edge cochain. -/
+theorem discretePathIntegral_add
+    {V : Type*} (A B : DiscreteConnection V)
+    (start : V) (vertices : List V) :
+    discretePathIntegral (fun i j => A i j + B i j) start vertices =
+      discretePathIntegral A start vertices +
+        discretePathIntegral B start vertices := by
+  induction vertices generalizing start with
+  | nil => simp [discretePathIntegral]
+  | cons next rest ih =>
+      simp [discretePathIntegral, ih]
+      ring
+
+/-- Additive path transport respects scalar multiplication. -/
+theorem discretePathIntegral_smul
+    {V : Type*} (c : ℝ) (A : DiscreteConnection V)
+    (start : V) (vertices : List V) :
+    discretePathIntegral (fun i j => c * A i j) start vertices =
+      c * discretePathIntegral A start vertices := by
+  induction vertices generalizing start with
+  | nil => simp [discretePathIntegral]
+  | cons next rest ih =>
+      simp [discretePathIntegral, ih]
+      ring
+
+/-- The exact temporal-gauge term makes no contribution to a closed
+finite-loop integral. -/
+theorem discretePathIntegral_exact_closed
+    {V : Type*} (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V)
+    (hclosed : discretePathEndpoint start vertices = start) :
+    discretePathIntegral
+      (fun i j => discreteGaugeDifferential Φ i j) start vertices = 0 := by
+  rw [discretePathIntegral_exact, hclosed]
+  ring
+
+/-- Finite closed-loop feedback identity: the exact temporal-gauge
+term cancels, so the loop rate contains only damping and returned
+source terms. This is the discrete algebraic counterpart of (272). -/
+theorem finiteHolonomyFeedback_closed_rate
+    {V : Type*} (η coupling : ℝ)
+    (damping returned : DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V)
+    (hclosed : discretePathEndpoint start vertices = start) :
+    discretePathIntegral
+      (finiteHolonomyFeedbackVelocity η coupling damping returned Φ)
+      start vertices =
+      -η * discretePathIntegral damping start vertices +
+        coupling * discretePathIntegral returned start vertices := by
+  unfold finiteHolonomyFeedbackVelocity
+  rw [discretePathIntegral_add
+      (fun i j => -η * damping i j + coupling * returned i j)
+      (fun i j => discreteGaugeDifferential Φ i j) start vertices]
+  rw [discretePathIntegral_add
+      (fun i j => -η * damping i j)
+      (fun i j => coupling * returned i j) start vertices]
+  rw [discretePathIntegral_smul (-η) damping start vertices,
+    discretePathIntegral_smul coupling returned start vertices,
+    discretePathIntegral_exact_closed Φ start vertices hclosed]
+  ring
+
+/-- A connection evolving affinely with the finite feedback velocity. -/
+def finiteAffineConnection
+    {V : Type*} (A₀ velocity : DiscreteConnection V)
+    (t : ℝ) : DiscreteConnection V :=
+  fun i j => A₀ i j + t * velocity i j
+
+/-- The change of finite loop phase in the affine model is time times
+the instantaneous loop rate. -/
+theorem finiteAffineHolonomy_increment
+    {V : Type*} (A₀ velocity : DiscreteConnection V)
+    (start : V) (vertices : List V) (τ : ℝ) :
+    discretePathIntegral (finiteAffineConnection A₀ velocity τ)
+        start vertices -
+      discretePathIntegral (finiteAffineConnection A₀ velocity 0)
+        start vertices =
+      τ * discretePathIntegral velocity start vertices := by
+  change
+    discretePathIntegral
+      (fun i j => A₀ i j + τ * velocity i j) start vertices -
+    discretePathIntegral
+      (fun i j => A₀ i j + 0 * velocity i j) start vertices =
+      τ * discretePathIntegral velocity start vertices
+  rw [discretePathIntegral_add
+      A₀ (fun i j => τ * velocity i j) start vertices,
+    discretePathIntegral_add
+      A₀ (fun i j => 0 * velocity i j) start vertices,
+    discretePathIntegral_smul τ velocity start vertices]
+  have hz : discretePathIntegral (fun _ _ => 0) start vertices = 0 := by
+    induction vertices generalizing start with
+    | nil => simp [discretePathIntegral]
+    | cons next rest ih => simp [discretePathIntegral, ih]
+  simp [hz]
+
+
+/-- In the affine finite model, the closed-loop phase increment is
+independent of the damping coefficient when the initial discrete
+curvature is zero only if the chosen damping cochain itself vanishes.
+This explicit premise prevents conflating zero curvature with zero
+codifferential in an arbitrary discrete model. -/
+theorem finiteAffineHolonomy_increment_zero_damping
+    {V : Type*} (A₀ damping returned : DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V) (τ η coupling : ℝ)
+    (hclosed : discretePathEndpoint start vertices = start)
+    (hdamping : discretePathIntegral damping start vertices = 0) :
+    discretePathIntegral
+        (finiteAffineConnection A₀
+          (finiteHolonomyFeedbackVelocity η coupling damping returned Φ) τ)
+        start vertices -
+      discretePathIntegral A₀ start vertices =
+        coupling * τ * discretePathIntegral returned start vertices := by
+  have hinc := finiteAffineHolonomy_increment A₀
+    (finiteHolonomyFeedbackVelocity η coupling damping returned Φ)
+    start vertices τ
+  have hzero : finiteAffineConnection A₀
+      (finiteHolonomyFeedbackVelocity η coupling damping returned Φ) 0 = A₀ := by
+    funext i j
+    simp [finiteAffineConnection]
+  rw [hzero] at hinc
+  have hinc' :
+      discretePathIntegral
+        (finiteAffineConnection A₀
+          (finiteHolonomyFeedbackVelocity η coupling damping returned Φ) τ)
+        start vertices - discretePathIntegral A₀ start vertices =
+      τ * discretePathIntegral
+        (finiteHolonomyFeedbackVelocity η coupling damping returned Φ)
+        start vertices := hinc
+  rw [hinc']
+  rw [finiteHolonomyFeedback_closed_rate η coupling damping returned Φ
+    start vertices hclosed]
+  rw [hdamping]
+  ring
+
+/-- Reversing the returned source reverses its contribution to the
+closed-loop rate while leaving the damping contribution unchanged. -/
+theorem finiteHolonomyFeedback_source_reversal
+    {V : Type*} (η coupling : ℝ)
+    (damping returned : DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V)
+    (hclosed : discretePathEndpoint start vertices = start) :
+    discretePathIntegral
+      (finiteHolonomyFeedbackVelocity η coupling damping
+        (fun i j => -returned i j) Φ) start vertices =
+      -η * discretePathIntegral damping start vertices -
+        coupling * discretePathIntegral returned start vertices := by
+  rw [finiteHolonomyFeedback_closed_rate η coupling damping
+    (fun i j => -returned i j) Φ start vertices hclosed]
+  have hneg :
+      discretePathIntegral (fun i j => -returned i j) start vertices =
+        -discretePathIntegral returned start vertices := by
+    simpa using
+      (discretePathIntegral_smul (-1) returned start vertices)
+  rw [hneg]
+  ring
+
+/-- A closed-loop null control: if the returned source has zero
+integral on the selected loop, its contribution to the loop rate
+vanishes, independently of the coupling coefficient. -/
+theorem finiteHolonomyFeedback_null_control
+    {V : Type*} (η coupling : ℝ)
+    (damping returned : DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V)
+    (hclosed : discretePathEndpoint start vertices = start)
+    (hnull : discretePathIntegral returned start vertices = 0) :
+    discretePathIntegral
+      (finiteHolonomyFeedbackVelocity η coupling damping returned Φ)
+      start vertices =
+      -η * discretePathIntegral damping start vertices := by
+  rw [finiteHolonomyFeedback_closed_rate η coupling damping returned Φ
+    start vertices hclosed, hnull]
+  ring
+
+end CRPCRD.Omnidirectional

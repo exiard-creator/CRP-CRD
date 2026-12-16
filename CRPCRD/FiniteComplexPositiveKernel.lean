@@ -1,0 +1,281 @@
+import Mathlib
+
+/-!
+# Finite complex positive kernels with nonnegative sampling weights
+
+A finite complex-valued specialization of Proposition 4.3 in
+"Omnidirectional Complementary Relational Dynamics".
+
+The quadratic form uses the Hermitian (sesquilinear) convention
+  sum_i sum_j conj(c_i) * K(i,j) * c_j.
+For nonnegative sampling weights w_i, the sampled kernel is
+  sqrt(w_i) * K(i,j) * sqrt(w_j).
+Its quadratic form is exactly the original kernel quadratic form
+evaluated at the weighted coefficients sqrt(w_i) * c_i.
+
+The source paper's formulas (34) and (36) use conjugation on the
+first coefficient/function. This module follows that displayed
+Hermitian sesquilinear convention exactly.
+-/
+
+namespace CRPCRD.Omnidirectional
+
+noncomputable section
+
+/-- The Hermitian quadratic form associated with a finite complex kernel. -/
+def finiteComplexKernelQuadratic {N : ℕ}
+    (K : Fin N → Fin N → ℂ) (c : Fin N → ℂ) : ℂ :=
+  ∑ i, ∑ j, star (c i) * K i j * c j
+
+/-- A finite Hermitian positive kernel, using the sesquilinear convention. -/
+structure FiniteComplexPositiveKernel (N : ℕ) where
+  kernel : Fin N → Fin N → ℂ
+  hermitian : ∀ i j, kernel j i = star (kernel i j)
+  positive : ∀ c,
+    0 ≤ (finiteComplexKernelQuadratic kernel c).re ∧
+      (finiteComplexKernelQuadratic kernel c).im = 0
+
+
+/-- Every diagonal entry of a finite Hermitian positive kernel is
+real and nonnegative. This follows by testing positivity on the
+coordinate vector supported at the selected sample. -/
+theorem finiteComplexPositiveKernel_diagonal_nonneg {N : ℕ}
+    (K : FiniteComplexPositiveKernel N) (i : Fin N) :
+    0 ≤ (K.kernel i i).re ∧ (K.kernel i i).im = 0 := by
+  classical
+  let e : Fin N → ℂ := fun j => if j = i then 1 else 0
+  have hq : finiteComplexKernelQuadratic K.kernel e =
+      K.kernel i i := by
+    simp [finiteComplexKernelQuadratic, e]
+  rw [← hq]
+  exact K.positive e
+
+/-- Hermiticity also forces every diagonal entry to equal its own
+complex conjugate. -/
+theorem finiteComplexPositiveKernel_diagonal_conj {N : ℕ}
+    (K : FiniteComplexPositiveKernel N) (i : Fin N) :
+    K.kernel i i = star (K.kernel i i) :=
+  K.hermitian i i
+
+
+
+/-- Nonnegative sampling weights on a finite set. -/
+structure FiniteNonnegativeWeights (N : ℕ) where
+  value : Fin N → ℝ
+  nonneg : ∀ i, 0 ≤ value i
+
+/-- The real trace of a finite Hermitian positive kernel. -/
+def finiteComplexPositiveKernelTrace {N : ℕ}
+    (K : FiniteComplexPositiveKernel N) : ℝ :=
+  ∑ i, (K.kernel i i).re
+
+/-- The weighted trace associated with nonnegative finite sampling. -/
+def finiteWeightedPositiveKernelTrace {N : ℕ}
+    (K : FiniteComplexPositiveKernel N)
+    (w : FiniteNonnegativeWeights N) : ℝ :=
+  ∑ i, w.value i * (K.kernel i i).re
+
+/-- The trace of a finite positive kernel is nonnegative. -/
+theorem finiteComplexPositiveKernelTrace_nonneg {N : ℕ}
+    (K : FiniteComplexPositiveKernel N) :
+    0 ≤ finiteComplexPositiveKernelTrace K := by
+  unfold finiteComplexPositiveKernelTrace
+  apply Finset.sum_nonneg
+  intro i hi
+  exact (finiteComplexPositiveKernel_diagonal_nonneg K i).1
+
+/-- The weighted trace of a finite positive kernel is nonnegative. -/
+theorem finiteWeightedPositiveKernelTrace_nonneg {N : ℕ}
+    (K : FiniteComplexPositiveKernel N)
+    (w : FiniteNonnegativeWeights N) :
+    0 ≤ finiteWeightedPositiveKernelTrace K w := by
+  unfold finiteWeightedPositiveKernelTrace
+  apply Finset.sum_nonneg
+  intro i hi
+  exact mul_nonneg (w.nonneg i)
+    (finiteComplexPositiveKernel_diagonal_nonneg K i).1
+
+/-- If all sampling weights are bounded by B, the weighted trace
+is bounded by B times the original positive-kernel trace. -/
+theorem finiteWeightedPositiveKernelTrace_le {N : ℕ}
+    (K : FiniteComplexPositiveKernel N)
+    (w : FiniteNonnegativeWeights N) (B : ℝ)
+    (hweight : ∀ i, w.value i ≤ B) :
+    finiteWeightedPositiveKernelTrace K w ≤
+      B * finiteComplexPositiveKernelTrace K := by
+  unfold finiteWeightedPositiveKernelTrace finiteComplexPositiveKernelTrace
+  calc
+    (∑ i, w.value i * (K.kernel i i).re) ≤
+        ∑ i, B * (K.kernel i i).re := by
+          apply Finset.sum_le_sum
+          intro i hi
+          exact mul_le_mul_of_nonneg_right (hweight i)
+            (finiteComplexPositiveKernel_diagonal_nonneg K i).1
+    _ = B * (∑ i, (K.kernel i i).re) := by
+          rw [Finset.mul_sum]
+
+
+
+/-- The weighted finite sample of a complex kernel. -/
+def finiteWeightedSampleKernel {N : ℕ}
+    (K : Fin N → Fin N → ℂ)
+    (w : FiniteNonnegativeWeights N) : Fin N → Fin N → ℂ :=
+  fun i j =>
+    (Real.sqrt (w.value i) : ℂ) * K i j *
+      (Real.sqrt (w.value j) : ℂ)
+
+
+/-- The diagonal real part of the weighted sampled matrix is the
+original diagonal population multiplied by its sampling weight. -/
+theorem finiteWeightedSampleKernel_diagonal_re {N : ℕ}
+    (K : FiniteComplexPositiveKernel N)
+    (w : FiniteNonnegativeWeights N) (i : Fin N) :
+    (finiteWeightedSampleKernel K.kernel w i i).re =
+      w.value i * (K.kernel i i).re := by
+  have hdiag := finiteComplexPositiveKernel_diagonal_nonneg K i
+  have hK : K.kernel i i = (K.kernel i i).re := by
+    apply Complex.ext
+    · rfl
+    · exact hdiag.2
+  have hsqrt :
+      Real.sqrt (w.value i) * Real.sqrt (w.value i) =
+        w.value i := by
+    simpa [pow_two] using Real.sq_sqrt (w.nonneg i)
+  rw [finiteWeightedSampleKernel, hK]
+  change
+    (Complex.ofReal (Real.sqrt (w.value i)) *
+      Complex.ofReal ((K.kernel i i).re) *
+      Complex.ofReal (Real.sqrt (w.value i))).re =
+        w.value i * (K.kernel i i).re
+  simp [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
+    hsqrt, mul_assoc, mul_comm, mul_left_comm]
+
+/-- The trace of the actual weighted sampled matrix equals the
+weighted diagonal trace defined from the original kernel. -/
+def finiteWeightedSampleKernelTrace {N : ℕ}
+    (K : FiniteComplexPositiveKernel N)
+    (w : FiniteNonnegativeWeights N) : ℝ :=
+  ∑ i, (finiteWeightedSampleKernel K.kernel w i i).re
+
+theorem finiteWeightedSampleKernelTrace_eq {N : ℕ}
+    (K : FiniteComplexPositiveKernel N)
+    (w : FiniteNonnegativeWeights N) :
+    finiteWeightedSampleKernelTrace K w =
+      finiteWeightedPositiveKernelTrace K w := by
+  unfold finiteWeightedSampleKernelTrace finiteWeightedPositiveKernelTrace
+  apply Finset.sum_congr rfl
+  intro i hi
+  exact finiteWeightedSampleKernel_diagonal_re K w i
+
+
+
+/-- The trace of the actual weighted sampled positive matrix is
+nonnegative. -/
+theorem finiteWeightedSampleKernelTrace_nonneg {N : ℕ}
+    (K : FiniteComplexPositiveKernel N)
+    (w : FiniteNonnegativeWeights N) :
+    0 ≤ finiteWeightedSampleKernelTrace K w := by
+  rw [finiteWeightedSampleKernelTrace_eq]
+  exact finiteWeightedPositiveKernelTrace_nonneg K w
+
+/-- A uniform upper bound B on the sampling weights bounds the
+trace of the actual sampled matrix by B times the original trace. -/
+theorem finiteWeightedSampleKernelTrace_le {N : ℕ}
+    (K : FiniteComplexPositiveKernel N)
+    (w : FiniteNonnegativeWeights N) (B : ℝ)
+    (hweight : ∀ i, w.value i ≤ B) :
+    finiteWeightedSampleKernelTrace K w ≤
+      B * finiteComplexPositiveKernelTrace K := by
+  rw [finiteWeightedSampleKernelTrace_eq]
+  exact finiteWeightedPositiveKernelTrace_le K w B hweight
+
+/-- If all sampling weights lie in [0,1], sampling cannot increase
+the trace of a finite positive kernel. -/
+theorem finiteWeightedSampleKernelTrace_le_original {N : ℕ}
+    (K : FiniteComplexPositiveKernel N)
+    (w : FiniteNonnegativeWeights N)
+    (hweight : ∀ i, w.value i ≤ 1) :
+    finiteWeightedSampleKernelTrace K w ≤
+      finiteComplexPositiveKernelTrace K := by
+  simpa using finiteWeightedSampleKernelTrace_le K w 1 hweight
+
+
+/-- The weighted sampled kernel remains Hermitian. -/
+theorem finiteWeightedSampleKernel_hermitian {N : ℕ}
+    (K : FiniteComplexPositiveKernel N)
+    (w : FiniteNonnegativeWeights N) (i j : Fin N) :
+    finiteWeightedSampleKernel K.kernel w j i =
+      star (finiteWeightedSampleKernel K.kernel w i j) := by
+  simp only [finiteWeightedSampleKernel, star_mul]
+  rw [K.hermitian i j]
+  simp [Complex.conj_ofReal, mul_comm, mul_left_comm, mul_assoc]
+  <;> ring_nf
+
+/--
+The sampled quadratic form is the original kernel quadratic form
+with each coefficient multiplied by the square root of its weight.
+-/
+theorem finiteWeightedSampleKernel_quadratic_eq {N : ℕ}
+    (K : FiniteComplexPositiveKernel N)
+    (w : FiniteNonnegativeWeights N) (c : Fin N → ℂ) :
+    finiteComplexKernelQuadratic
+        (finiteWeightedSampleKernel K.kernel w) c =
+      finiteComplexKernelQuadratic K.kernel
+        (fun i => (Real.sqrt (w.value i) : ℂ) * c i) := by
+  unfold finiteComplexKernelQuadratic finiteWeightedSampleKernel
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  simp only [star_mul]
+  simp [Complex.conj_ofReal, mul_comm, mul_left_comm, mul_assoc]
+  <;> ring_nf
+
+/-- Nonnegative sampling preserves positivity of a finite complex kernel. -/
+theorem finiteWeightedSampleKernel_positive {N : ℕ}
+    (K : FiniteComplexPositiveKernel N)
+    (w : FiniteNonnegativeWeights N) (c : Fin N → ℂ) :
+    0 ≤
+      (finiteComplexKernelQuadratic
+        (finiteWeightedSampleKernel K.kernel w) c).re ∧
+      (finiteComplexKernelQuadratic
+        (finiteWeightedSampleKernel K.kernel w) c).im = 0 := by
+  rw [finiteWeightedSampleKernel_quadratic_eq]
+  exact K.positive (fun i => (Real.sqrt (w.value i) : ℂ) * c i)
+
+
+/-- Package nonnegative sampling as a new finite Hermitian positive
+kernel, rather than merely a positivity theorem about its quadratic
+form. -/
+def finiteWeightedSamplePositiveKernel {N : ℕ}
+    (K : FiniteComplexPositiveKernel N)
+    (w : FiniteNonnegativeWeights N) :
+    FiniteComplexPositiveKernel N where
+  kernel := finiteWeightedSampleKernel K.kernel w
+  hermitian := finiteWeightedSampleKernel_hermitian K w
+  positive := finiteWeightedSampleKernel_positive K w
+
+/-- The sampled positive kernel has real nonnegative diagonal
+entries, just like the original kernel. -/
+theorem finiteWeightedSamplePositiveKernel_diagonal_nonneg
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (w : FiniteNonnegativeWeights N) (i : Fin N) :
+    0 ≤ ((finiteWeightedSamplePositiveKernel K w).kernel i i).re ∧
+      ((finiteWeightedSamplePositiveKernel K w).kernel i i).im = 0 :=
+  finiteComplexPositiveKernel_diagonal_nonneg
+    (finiteWeightedSamplePositiveKernel K w) i
+
+/-- The packaged weighted sample has the same trace bounds as its
+explicit weighted diagonal trace. -/
+theorem finiteWeightedSamplePositiveKernel_trace_nonneg
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (w : FiniteNonnegativeWeights N) :
+    0 ≤ finiteComplexPositiveKernelTrace
+      (finiteWeightedSamplePositiveKernel K w) := by
+  exact finiteComplexPositiveKernelTrace_nonneg
+    (finiteWeightedSamplePositiveKernel K w)
+
+
+end
+
+end CRPCRD.Omnidirectional

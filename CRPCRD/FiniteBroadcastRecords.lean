@@ -1,0 +1,203 @@
+import Mathlib
+
+/-!
+# Finite redundant-fragment record model
+
+A finite-label, finite-environment-fragment specialization of
+Proposition 8.29 in "Complementary Relational Dynamics and
+Three-Dimensional Closure".
+
+The reduced branch coherence is multiplied by the product of
+record-state overlaps across fragments. If any discarded fragment
+contains orthogonal records for two distinct labels, their reduced
+coherence vanishes. This is the finite overlap mechanism behind
+redundant records and spectrum-broadcast structure; it does not
+formalize general density-operator partial traces.
+-/
+
+namespace CRPCRD
+
+/-- Product of record overlaps across a finite family of fragments.
+The overlap orientation matches ⟨eℓ | ek⟩ in the source formula. -/
+def finiteFragmentOverlapProduct
+    {K R : ℕ} (overlap : Fin R → Fin K → Fin K → ℂ)
+    (k l : Fin K) : ℂ :=
+  ∏ r, overlap r l k
+
+/-- Reduced branch coherence after tracing all environment fragments. -/
+def finiteBroadcastReducedCoherence
+    {K R : ℕ} (c : Fin K → ℂ)
+    (overlap : Fin R → Fin K → Fin K → ℂ)
+    (k l : Fin K) : ℂ :=
+  c k * star (c l) *
+    finiteFragmentOverlapProduct overlap k l
+
+/-- An orthogonal record pair in one fragment makes the product
+overlap vanish. -/
+theorem finiteFragmentOverlapProduct_eq_zero_of_orthogonal
+    {K R : ℕ} (overlap : Fin R → Fin K → Fin K → ℂ)
+    (k l : Fin K) (r : Fin R)
+    (horth : overlap r l k = 0) :
+    finiteFragmentOverlapProduct overlap k l = 0 := by
+  unfold finiteFragmentOverlapProduct
+  exact Finset.prod_eq_zero (Finset.mem_univ r) horth
+
+/-- If any fragment distinguishes two branch labels by orthogonal
+records, the reduced coherence between those labels is exactly zero. -/
+theorem finiteBroadcastReducedCoherence_eq_zero_of_fragment_orthogonal
+    {K R : ℕ} (c : Fin K → ℂ)
+    (overlap : Fin R → Fin K → Fin K → ℂ)
+    (k l : Fin K) (r : Fin R)
+    (horth : overlap r l k = 0) :
+    finiteBroadcastReducedCoherence c overlap k l = 0 := by
+  simp [finiteBroadcastReducedCoherence,
+    finiteFragmentOverlapProduct_eq_zero_of_orthogonal
+      overlap k l r horth]
+
+/-- For distinct labels, pairwise orthogonal records in a designated
+discarded fragment eliminate every off-diagonal reduced coherence. -/
+theorem finiteBroadcastReducedCoherence_diagonal
+    {K R : ℕ} (c : Fin K → ℂ)
+    (overlap : Fin R → Fin K → Fin K → ℂ)
+    (r : Fin R)
+    (horth : ∀ k l, k ≠ l → overlap r l k = 0) :
+    ∀ k l, k ≠ l →
+      finiteBroadcastReducedCoherence c overlap k l = 0 := by
+  intro k l hkl
+  exact finiteBroadcastReducedCoherence_eq_zero_of_fragment_orthogonal
+    c overlap k l r (horth k l hkl)
+
+/-- The diagonal branch populations are unaffected by normalized
+record overlaps on every fragment. -/
+def finiteBroadcastBranchPopulation
+    {K : ℕ} (c : Fin K → ℂ) (k : Fin K) : ℝ :=
+  Complex.normSq (c k)
+
+/-- A normalized branch-amplitude family gives normalized diagonal
+branch populations. -/
+theorem finiteBroadcastBranchPopulation_sum
+    {K : ℕ} (c : Fin K → ℂ)
+    (hnorm : ∑ k, Complex.normSq (c k) = 1) :
+    ∑ k, finiteBroadcastBranchPopulation c k = 1 := by
+  simpa [finiteBroadcastBranchPopulation] using hnorm
+
+
+/-! ## Finite spectrum-broadcast pointer readout -/
+
+/--
+Diagonal pointer projector for observer fragment r and outcome j,
+acting on the shared finite branch-label basis. The fragment index
+records which observer performs the readout; all fragments address
+the same branch label.
+-/
+def finiteBroadcastPointerProjector
+    {K R : ℕ} (r : Fin R) (j k : Fin K) : ℝ :=
+  if k = j then 1 else 0
+
+/-- Each branch-label pointer projector is idempotent. -/
+theorem finiteBroadcastPointerProjector_idempotent
+    {K R : ℕ} (r : Fin R) (j k : Fin K) :
+    finiteBroadcastPointerProjector r j k ^ 2 =
+      finiteBroadcastPointerProjector r j k := by
+  by_cases h : k = j <;> simp [finiteBroadcastPointerProjector, h]
+
+/-- Distinct outcomes of one observer have orthogonal diagonal projectors. -/
+theorem finiteBroadcastPointerProjector_orthogonal
+    {K R : ℕ} (r : Fin R) (j l k : Fin K) (hjl : j ≠ l) :
+    finiteBroadcastPointerProjector r j k *
+      finiteBroadcastPointerProjector r l k = 0 := by
+  by_cases hj : k = j
+  · have hl : k ≠ l := by
+      intro hkl
+      exact hjl (hj.symm.trans hkl)
+    simp only [finiteBroadcastPointerProjector, if_pos hj, if_neg hl, mul_zero]
+  · simp only [finiteBroadcastPointerProjector, if_neg hj, zero_mul]
+
+/-- Pointer projectors belonging to different fragments commute:
+they are diagonal in the same branch-label basis. -/
+theorem finiteBroadcastPointerProjector_commute
+    {K R : ℕ} (r s : Fin R) (j l k : Fin K) :
+    finiteBroadcastPointerProjector r j k *
+      finiteBroadcastPointerProjector s l k =
+    finiteBroadcastPointerProjector s l k *
+      finiteBroadcastPointerProjector r j k := by
+  ring
+
+/-- For each branch label, exactly one pointer outcome is selected. -/
+theorem finiteBroadcastPointerProjector_complete
+    {K R : ℕ} (r : Fin R) (k : Fin K) :
+    ∑ j : Fin K, finiteBroadcastPointerProjector r j k = 1 := by
+  classical
+  simp [finiteBroadcastPointerProjector]
+
+/--
+The nonselective pointer measurement leaves every diagonal branch
+population unchanged: summing over all outcomes multiplies each
+branch population by the identity.
+-/
+theorem finiteBroadcastNonselective_preserves_branch_population
+    {K R : ℕ} (r : Fin R) (p : Fin K → ℝ) (k : Fin K) :
+    (∑ j : Fin K,
+      finiteBroadcastPointerProjector r j k *
+        p k * finiteBroadcastPointerProjector r j k) = p k := by
+  calc
+    (∑ j : Fin K,
+      finiteBroadcastPointerProjector r j k *
+        p k * finiteBroadcastPointerProjector r j k) =
+      ∑ j : Fin K,
+        (finiteBroadcastPointerProjector r j k ^ 2) * p k := by
+          apply Finset.sum_congr rfl
+          intro j hj
+          ring
+    _ = (∑ j : Fin K,
+        finiteBroadcastPointerProjector r j k ^ 2) * p k := by
+          rw [← Finset.sum_mul]
+    _ = (∑ j : Fin K,
+        finiteBroadcastPointerProjector r j k) * p k := by
+          apply congrArg (fun x : ℝ => x * p k)
+          apply Finset.sum_congr rfl
+          intro j hj
+          exact finiteBroadcastPointerProjector_idempotent r j k
+    _ = p k := by
+          rw [finiteBroadcastPointerProjector_complete]
+          ring
+
+/-- Every observer fragment reads the same branch label with unit
+conditional probability in that branch. -/
+theorem finiteBroadcastObservers_agree_on_branch
+    {K R : ℕ} (r s : Fin R) (k : Fin K) :
+    finiteBroadcastPointerProjector r k k = 1 ∧
+      finiteBroadcastPointerProjector s k k = 1 := by
+  simp [finiteBroadcastPointerProjector]
+
+
+
+/--
+A branch's total self-overlap is one when every environment fragment
+contains a normalized record for that branch.
+-/
+theorem finiteFragmentOverlapProduct_self_eq_one
+    {K R : ℕ} (overlap : Fin R → Fin K → Fin K → ℂ)
+    (k : Fin K)
+    (hnorm : ∀ r, overlap r k k = 1) :
+    finiteFragmentOverlapProduct overlap k k = 1 := by
+  unfold finiteFragmentOverlapProduct
+  simp [hnorm]
+
+/--
+The diagonal reduced coherence is the branch amplitude times its
+complex conjugate whenever all fragment records are normalized.
+This identifies the reduced diagonal with the original branch
+population without imposing orthogonality between distinct labels.
+-/
+theorem finiteBroadcastReducedCoherence_diagonal_eq
+    {K R : ℕ} (c : Fin K → ℂ)
+    (overlap : Fin R → Fin K → Fin K → ℂ)
+    (k : Fin K)
+    (hnorm : ∀ r, overlap r k k = 1) :
+    finiteBroadcastReducedCoherence c overlap k k =
+      c k * star (c k) := by
+  simp [finiteBroadcastReducedCoherence,
+    finiteFragmentOverlapProduct_self_eq_one overlap k hnorm]
+
+end CRPCRD
