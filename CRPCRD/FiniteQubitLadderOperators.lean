@@ -346,6 +346,76 @@ theorem finiteQubitOneCount_update_zero
   simp [finiteQubitOneCount, hset, h]
 
 
+/-! ### Standard Hermitian inner product and the E/F adjoint relation -/
+
+/-- The standard Hermitian inner product on the finite-dimensional
+space of complex-valued qubit bit-string functions. The convention is
+conjugate-linear in the first argument and linear in the second. -/
+def finiteQubitInnerProduct (n : Nat)
+    (v w : FiniteQubitBitString n → ℂ) : ℂ :=
+  ∑ x : FiniteQubitBitString n, Complex.conj (v x) * w x
+
+/-- For a fixed site, flipping that bit is a permutation of all
+bit-strings. It exchanges the zero-site and one-site contributions. -/
+theorem finiteQubitInnerProduct_site_flip
+    {n : Nat} (v w : FiniteQubitBitString n → ℂ) (i : Fin n) :
+    (∑ x : FiniteQubitBitString n,
+      Complex.conj
+        (if x i = 0 then v (Function.update x i 1) else 0) * w x) =
+    (∑ y : FiniteQubitBitString n,
+      Complex.conj (v y) *
+        (if y i = 1 then w (Function.update y i 0) else 0)) := by
+  classical
+  let flip : FiniteQubitBitString n ≃ FiniteQubitBitString n where
+    toFun x := Function.update x i (if x i = 0 then 1 else 0)
+    invFun x := Function.update x i (if x i = 0 then 1 else 0)
+    left_inv x := by
+      funext j
+      by_cases h : j = i
+      · subst j
+        fin_cases hx : x i <;> simp [Function.update, hx]
+      · simp [Function.update, h]
+    right_inv x := by
+      funext j
+      by_cases h : j = i
+      · subst j
+        fin_cases hx : x i <;> simp [Function.update, hx]
+      · simp [Function.update, h]
+  refine Fintype.sum_equiv flip _ _ ?_
+  intro x
+  dsimp [flip]
+  fin_cases hx : x i <;>
+    simp [Function.update, hx]
+
+/-- E and F are adjoints for the standard Hermitian inner product:
+the raising operator on the first argument is adjoint to the
+lowering operator on the second argument. -/
+theorem finiteQubitLadderE_adjoint_F
+    (n : Nat) (v w : FiniteQubitBitString n → ℂ) :
+    finiteQubitInnerProduct n (finiteQubitLadderE n v) w =
+      finiteQubitInnerProduct n v (finiteQubitLadderF n w) := by
+  classical
+  unfold finiteQubitInnerProduct finiteQubitLadderE finiteQubitLadderF
+  simp only [map_sum, Finset.sum_mul, Finset.mul_sum]
+  calc
+    (∑ x : FiniteQubitBitString n, ∑ i : Fin n,
+      Complex.conj
+        (if x i = 0 then v (Function.update x i 1) else 0) * w x) =
+      ∑ i : Fin n, ∑ x : FiniteQubitBitString n,
+        Complex.conj
+          (if x i = 0 then v (Function.update x i 1) else 0) * w x := by
+            rw [Fintype.sum_comm]
+    _ = ∑ i : Fin n, ∑ y : FiniteQubitBitString n,
+        Complex.conj (v y) *
+          (if y i = 1 then w (Function.update y i 0) else 0) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            exact finiteQubitInnerProduct_site_flip v w i
+    _ = ∑ x : FiniteQubitBitString n, ∑ i : Fin n,
+        Complex.conj (v x) *
+          (if x i = 1 then w (Function.update x i 0) else 0) := by
+            rw [Fintype.sum_comm]
+
 /-! ### Preservation and shifting of weight layers under E and F -/
 
 /-- E maps the m-th weight subspace into the (m-1)-st weight
