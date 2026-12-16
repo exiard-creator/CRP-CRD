@@ -89,6 +89,41 @@ def finiteQubitWeightBasisVector {n m : Nat}
     FiniteQubitBitString n → ℂ :=
   fun y => if y = x.1 then 1 else 0
 
+/-- Each coordinate delta vector belongs to the corresponding
+weight subspace. -/
+theorem finiteQubitWeightBasisVector_mem_subspace
+    {n m : Nat} (x : finiteQubitWeightIndex n m) :
+    finiteQubitWeightBasisVector x ∈ finiteQubitWeightSubspace n m := by
+  change ∀ y : FiniteQubitBitString n,
+    finiteQubitOneCount n y ≠ m →
+      finiteQubitWeightBasisVector x y = 0
+  exact finiteQubitWeightBasisVector_mem x
+
+/-- The coordinate delta vectors indexed by the m-th weight layer
+are linearly independent as vectors in the weight subspace. -/
+theorem finiteQubitWeightBasisVector_linearIndependent
+    (n m : Nat) :
+    LinearIndependent ℂ
+      (fun x : finiteQubitWeightIndex n m =>
+        (⟨finiteQubitWeightBasisVector x,
+          finiteQubitWeightBasisVector_mem_subspace x⟩ :
+          finiteQubitWeightSubspace n m)) := by
+  classical
+  intro l hl
+  apply Finsupp.ext
+  intro x
+  have hcoord :
+      (Finsupp.linearCombination ℂ
+        (fun x : finiteQubitWeightIndex n m =>
+          (⟨finiteQubitWeightBasisVector x,
+            finiteQubitWeightBasisVector_mem_subspace x⟩ :
+            finiteQubitWeightSubspace n m)) l).1 x.1 = 0 := by
+    have h := congrArg
+      (fun v : finiteQubitWeightSubspace n m => v.1 x.1) hl
+    simpa using h
+  simpa [Finsupp.linearCombination_apply,
+    finiteQubitWeightBasisVector] using hcoord
+
 /-- Every coordinate delta vector indexed by the m-th weight layer
 is supported in that weight layer. -/
 theorem finiteQubitWeightBasisVector_mem
