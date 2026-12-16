@@ -87,6 +87,7 @@ def finiteTwoQubitSU2Singlet : FiniteTwoQubitTensorState :=
 
 /-- Coordinate formula for the diagonal action on the singlet.
 The antisymmetric two-index expression is the 2×2 determinant. -/
+set_option maxHeartbeats 1000000 in
 theorem finiteTwoQubitDiagonalSU2Action_singlet_apply
     (U : FiniteQubitSU2) (i j : Fin 2) :
     finiteTwoQubitDiagonalSU2Action U finiteTwoQubitSU2Singlet (i, j) =
@@ -101,6 +102,7 @@ theorem finiteTwoQubitDiagonalSU2Action_singlet_apply
 
 /-- Every SU(2) element fixes the two-qubit singlet. The proof uses
 det(U)=1, which is the special-unitary condition. -/
+set_option maxHeartbeats 1000000 in
 theorem finiteTwoQubitDiagonalSU2Action_singlet
     (U : FiniteQubitSU2) :
     finiteTwoQubitDiagonalSU2Action U finiteTwoQubitSU2Singlet =
