@@ -22,11 +22,12 @@ namespace CRPCRD
 
 /-- Definition 18.1: continuous pure-power closure for nonnegative
 real inputs and a strictly positive real exponent. -/
-def continuousPurePowerClosure (x y n : ℝ) : ℝ :=
+noncomputable def continuousPurePowerClosure (x y n : ℝ) : ℝ :=
   (x ^ n + y ^ n) ^ n⁻¹
 
 /-- Proposition 18.2: raising the continuous pure-power closure to
 the exponent recovers the sum of the two pure powers. -/
+set_option maxHeartbeats 0 in
 theorem continuousPurePowerClosure_eq_add_rpow
     (x y n : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) (hn : 0 < n) :
     continuousPurePowerClosure x y n ^ n = x ^ n + y ^ n := by
@@ -45,6 +46,7 @@ theorem purePowerZeroInsertion
 /-- The continuous pure-power closure with zero second input is
 exactly the first input. This records the degeneracy of the
 two-input relation, not a nondegenerate composition law. -/
+set_option maxHeartbeats 0 in
 theorem continuousPurePowerClosure_second_zero
     (x n : ℝ) (hx : 0 ≤ x) (hn : 0 < n) :
     continuousPurePowerClosure x 0 n = x := by
@@ -53,6 +55,7 @@ theorem continuousPurePowerClosure_second_zero
   exact Real.rpow_inv_rpow hx (ne_of_gt hn)
 
 /-- Symmetric zero-input form of the continuous closure. -/
+set_option maxHeartbeats 0 in
 theorem continuousPurePowerClosure_first_zero
     (y n : ℝ) (hy : 0 ≤ y) (hn : 0 < n) :
     continuousPurePowerClosure 0 y n = y := by
@@ -105,6 +108,7 @@ theorem fermat_alone_no_spatial_dimension_upper_bound
     ∃ M : FermatDimensionModel,
       M.arithmetic = hFermat ∧ bound < M.spatialDimension := by
   refine ⟨⟨hFermat, bound + 1⟩, rfl, ?_⟩
-  omega
+  change bound < bound + 1
+  exact Nat.lt_succ_self bound
 
 end CRPCRD
