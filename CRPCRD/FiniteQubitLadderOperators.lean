@@ -785,7 +785,7 @@ theorem finiteQubitStandardPairingSinglet_conditional_sign_flip
     -(if y i₁ = 1 then
       (if Function.update y i₁ 0 i₀ =
             Function.update y i₁ 0 i₁ then (0 : ℂ)
-       else if Function.update y i₁ 0 i₁ = 0 then 1 else -1) *
+       else if Function.update y i₁ 0 i₀ = 0 then 1 else -1) *
         (∏ l ∈ Finset.univ.erase j,
           if y ⟨2 * l.val, by omega⟩ =
               y ⟨2 * l.val + 1, by omega⟩ then (0 : ℂ)
