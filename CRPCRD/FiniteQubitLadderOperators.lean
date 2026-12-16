@@ -3179,4 +3179,58 @@ theorem finiteQubitDyckWord_outsidePart_semilength_lt
   exact DyckWord.semilength_outsidePart_lt hw
 
 
+/-! ### Strongly recursive pairing plan for Dyck words
+
+This inductive plan records the recursive matching structure without
+yet choosing concrete finite-index labels. A nonempty word contributes
+its outer pair, and its interior and exterior are recursively planned.
+The next construction step can turn these nested plans into a partner
+involution on finite indices.
+-/
+
+/-- A recursive plan for the noncrossing matching encoded by a Dyck
+word. The `pair` constructor records the outer pair and plans for its
+interior and exterior Dyck words. -/
+inductive FiniteQubitDyckPairingPlan : DyckWord → Type
+  | empty : FiniteQubitDyckPairingPlan 0
+  | pair {w : DyckWord} (hw : w ≠ 0)
+      (inside :
+        FiniteQubitDyckPairingPlan
+          (finiteQubitDyckWordInsidePart w))
+      (outside :
+        FiniteQubitDyckPairingPlan
+          (finiteQubitDyckWordOutsidePart w)) :
+      FiniteQubitDyckPairingPlan w
+
+/-- Every Dyck word admits a recursive first-return pairing plan.
+The proof is by strong induction on semilength, using the strict
+semilength decrease of both pieces. This is a structural plan; it
+does not yet assert a concrete finite-index partner map. -/
+theorem finiteQubitDyckWord_exists_pairingPlan
+    (w : DyckWord) : Nonempty (FiniteQubitDyckPairingPlan w) := by
+  have hmain : ∀ n : Nat, ∀ v : DyckWord,
+      v.semilength = n →
+        Nonempty (FiniteQubitDyckPairingPlan v) := by
+    intro n
+    induction n using Nat.strong_induction_on with
+    | h n ih =>
+        intro v hv
+        by_cases hzero : v = 0
+        · subst v
+          exact ⟨FiniteQubitDyckPairingPlan.empty⟩
+        · have hinsize :
+              (finiteQubitDyckWordInsidePart v).semilength < n := by
+              rw [← hv]
+              exact finiteQubitDyckWord_insidePart_semilength_lt v hzero
+          have houtsize :
+              (finiteQubitDyckWordOutsidePart v).semilength < n := by
+              rw [← hv]
+              exact finiteQubitDyckWord_outsidePart_semilength_lt v hzero
+          obtain ⟨hin⟩ := ih _ hinsize
+            (finiteQubitDyckWordInsidePart v) rfl
+          obtain ⟨hout⟩ := ih _ houtsize
+            (finiteQubitDyckWordOutsidePart v) rfl
+          exact ⟨FiniteQubitDyckPairingPlan.pair hzero hin hout⟩
+  exact hmain w.semilength w rfl
+
 end CRPCRD
