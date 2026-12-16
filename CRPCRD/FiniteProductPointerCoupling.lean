@@ -62,15 +62,13 @@ theorem finiteProductPointer_commutator_iff_diagonal
     have hA' : ((D.observable j - D.observable i : ℝ) : ℂ) ≠ 0 :=
       Complex.ofReal_ne_zero.mpr hA
     have hg' : (g : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hg
-    have hprod :
-        P i j *
-          (((D.observable j - D.observable i : ℝ) : ℂ) *
-            (g : ℂ) * D.environment x y) ≠ 0 := by
-      apply mul_ne_zero
-      · exact by_contra (fun hp => hcomm i j x y (by
-          simp [finiteProductPointerCommutatorEntry, hp]))
-      · exact mul_ne_zero (mul_ne_zero hA' hg') hB
-    exact (hcomm i j x y) hprod
+    have hentry := hcomm i j x y
+    change P i j *
+      (((D.observable j - D.observable i : ℝ) : ℂ) *
+        (g : ℂ) * D.environment x y) = 0 at hentry
+    rcases mul_eq_zero.mp hentry with hP | hfactor
+    · exact hP
+    · exact (mul_ne_zero (mul_ne_zero hA' hg') hB) hfactor
   · intro hdiag i j x y
     by_cases hij : i = j
     · subst j
