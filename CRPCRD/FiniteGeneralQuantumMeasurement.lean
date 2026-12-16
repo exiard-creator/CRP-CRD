@@ -66,7 +66,8 @@ theorem finiteHermitianEffectReadout_le_normSq
       dotProduct (star ψ) ((1 - E.toMatrix) *ᵥ ψ) =
         dotProduct (star ψ) ψ -
           dotProduct (star ψ) (E.toMatrix *ᵥ ψ) := by
-    simp [Matrix.mulVec, dotProduct, Finset.sum_sub_distrib]
+    simp [Matrix.mulVec, dotProduct, Finset.sum_sub_distrib,
+      mul_sub, Finset.sum_mul]
   rw [hsplit] at hcomp
   unfold finiteHermitianEffectReadout
   exact sub_nonneg.mp (by simpa using hcomp)
@@ -153,9 +154,8 @@ theorem finiteGeneralPOVMReadout_sum
     (M : FiniteGeneralPOVM ι κ) (ψ : ι → ℂ) :
     ∑ k, finiteGeneralPOVMReadout M k ψ =
       Complex.re (dotProduct (star ψ) ψ) := by
-  change Complex.re
-    (∑ k, dotProduct (star ψ) (M.effects k *ᵥ ψ)) =
-      Complex.re (dotProduct (star ψ) ψ)
+  unfold finiteGeneralPOVMReadout
+  rw [← map_sum]
   congr 1
   simp [dotProduct, Matrix.mulVec, M.normalized,
     Finset.sum_comm, Finset.sum_mul]
@@ -169,7 +169,7 @@ def finiteGeneralKraus
 theorem finiteGeneralKraus_hermitian
     (E : FiniteHermitianEffect ι) :
     (finiteGeneralKraus E).IsHermitian :=
-  E.positive.sqrt.isHermitian
+  E.positive.posSemidef_sqrt.isHermitian
 
 /-- The Kraus square is the original effect. -/
 theorem finiteGeneralKraus_square
@@ -199,7 +199,7 @@ theorem finiteGeneralPOVMKraus_completeness
       ∑ k, M.effects k := by
         apply Finset.sum_congr rfl
         intro k hk
-        rw [(M.effects_positive k).sqrt.isHermitian,
+        rw [← (M.effects_positive k).posSemidef_sqrt.isHermitian.eq,
           (M.effects_positive k).sqrt_mul_self]
     _ = 1 := M.normalized
 
@@ -254,7 +254,7 @@ theorem finiteGeneralNaimark_sector_normSq
     finiteGeneralPOVMReadout
   rw [Matrix.star_mulVec, ← Matrix.dotProduct_mulVec,
     Matrix.mulVec_mulVec]
-  rw [(M.effects_positive k).sqrt.isHermitian,
+  rw [← (M.effects_positive k).posSemidef_sqrt.isHermitian.eq,
     (M.effects_positive k).sqrt_mul_self]
 
 /-- The Naimark lift preserves total squared norm, and hence is an
@@ -301,7 +301,7 @@ theorem finiteGeneralConditionalState_normSq
   rw [star_smul, dotProduct_smul, smul_dotProduct]
   simp only [Complex.star_def, map_mul, Complex.conj_ofReal]
   rw [finiteGeneralNaimark_sector_normSq]
-  simp [Real.sq_sqrt (le_of_lt hp)]
+  simp [Real.sq_sqrt (le_of_lt hp), mul_assoc]
   field_simp
 
 
@@ -320,16 +320,25 @@ def finiteDiagonalEffect2_asGeneral
     apply Matrix.PosSemidef.diagonal
     intro i
     by_cases hi : i = 0
-    · simpa [hi] using Complex.ofReal_nonneg.mpr E.e0_nonneg
-    · simpa [hi] using Complex.ofReal_nonneg.mpr E.e1_nonneg
+    · simpa [hi] using (show (0 : ℂ) ≤ (E.e0 : ℂ) by exact_mod_cast E.e0_nonneg)
+    · simpa [hi] using (show (0 : ℂ) ≤ (E.e1 : ℂ) by exact_mod_cast E.e1_nonneg)
   complement_positive := by
-    apply Matrix.PosSemidef.diagonal
-    intro i
-    by_cases hi : i = 0
-    · apply Complex.ofReal_nonneg.mpr
-      exact sub_nonneg.mpr E.e0_le_one
-    · apply Complex.ofReal_nonneg.mpr
-      exact sub_nonneg.mpr E.e1_le_one
+    convert (Matrix.PosSemidef.diagonal (fun i =>
+      (if i = 0 then (1 - E.e0 : ℝ) else (1 - E.e1 : ℝ) : ℂ))
+      (by
+        intro i
+        by_cases hi : i = 0
+        · simpa [hi] using
+            (show (0 : ℂ) ≤ ((1 - E.e0 : ℝ) : ℂ) by
+              exact_mod_cast sub_nonneg.mpr E.e0_le_one)
+        · simpa [hi] using
+            (show (0 : ℂ) ≤ ((1 - E.e1 : ℝ) : ℂ) by
+              exact_mod_cast sub_nonneg.mpr E.e1_le_one))) using 1
+    ext i j
+    by_cases hi : i = j
+    · subst j
+      simp [Matrix.diagonal]
+    · simp [Matrix.diagonal, hi]
 
 /-- The general matrix effect reproduces the first diagonal-effect
 eigenvalue on the first computational basis vector. -/
