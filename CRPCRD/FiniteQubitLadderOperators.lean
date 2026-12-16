@@ -89,6 +89,19 @@ def finiteQubitWeightBasisVector {n m : Nat}
     FiniteQubitBitString n → ℂ :=
   fun y => if y = x.1 then 1 else 0
 
+/-- Every coordinate delta vector indexed by the m-th weight layer
+is supported in that weight layer. -/
+theorem finiteQubitWeightBasisVector_mem
+    {n m : Nat} (x : finiteQubitWeightIndex n m) :
+    ∀ y : FiniteQubitBitString n,
+      finiteQubitOneCount n y ≠ m →
+        finiteQubitWeightBasisVector x y = 0 := by
+  intro y hy
+  by_cases h : y = x.1
+  · subst y
+    exact (hy x.2).elim
+  · simp [finiteQubitWeightBasisVector, h]
+
 /-- Each coordinate delta vector belongs to the corresponding
 weight subspace. -/
 theorem finiteQubitWeightBasisVector_mem_subspace
@@ -124,18 +137,66 @@ theorem finiteQubitWeightBasisVector_linearIndependent
   simpa [Finsupp.linearCombination_apply,
     finiteQubitWeightBasisVector] using hcoord
 
-/-- Every coordinate delta vector indexed by the m-th weight layer
-is supported in that weight layer. -/
-theorem finiteQubitWeightBasisVector_mem
-    {n m : Nat} (x : finiteQubitWeightIndex n m) :
-    ∀ y : FiniteQubitBitString n,
-      finiteQubitOneCount n y ≠ m →
-        finiteQubitWeightBasisVector x y = 0 := by
-  intro y hy
-  by_cases h : y = x.1
-  · subst y
-    exact (hy x.2).elim
-  · simp [finiteQubitWeightBasisVector, h]
+/-- Every vector in the weight subspace is the finite sum of its
+coordinates times the corresponding coordinate delta vectors. -/
+theorem finiteQubitWeightSubspace_eq_coordinate_sum
+    {n m : Nat} (v : finiteQubitWeightSubspace n m) :
+    v.1 =
+      ∑ x : finiteQubitWeightIndex n m,
+        v.1 x.1 • finiteQubitWeightBasisVector x := by
+  classical
+  funext y
+  by_cases hy : finiteQubitOneCount n y = m
+  · let x₀ : finiteQubitWeightIndex n m := ⟨y, hy⟩
+    rw [Finset.sum_eq_single x₀]
+    · simp [x₀, finiteQubitWeightBasisVector]
+    · intro x hx hne
+      have hxy : y ≠ x.1 := by
+        intro h
+        apply hne
+        exact Subtype.ext h.symm
+      simp [finiteQubitWeightBasisVector, hxy]
+    · simp [x₀]
+  · have hv := v.2 y hy
+    simp [finiteQubitWeightBasisVector, hv]
+
+/-- The coordinate delta vectors span the entire m-th weight subspace. -/
+theorem finiteQubitWeightBasisVector_span
+    (n m : Nat) :
+    Submodule.span ℂ
+      (Set.range (fun x : finiteQubitWeightIndex n m =>
+        (⟨finiteQubitWeightBasisVector x,
+          finiteQubitWeightBasisVector_mem_subspace x⟩ :
+          finiteQubitWeightSubspace n m))) = ⊤ := by
+  classical
+  apply Submodule.eq_top_iff'.2
+  intro v
+  have hsum :
+      (∑ x : finiteQubitWeightIndex n m,
+        v.1 x.1 •
+          (⟨finiteQubitWeightBasisVector x,
+            finiteQubitWeightBasisVector_mem_subspace x⟩ :
+            finiteQubitWeightSubspace n m)) ∈
+        Submodule.span ℂ
+          (Set.range (fun x : finiteQubitWeightIndex n m =>
+            (⟨finiteQubitWeightBasisVector x,
+              finiteQubitWeightBasisVector_mem_subspace x⟩ :
+              finiteQubitWeightSubspace n m))) := by
+    apply Finset.sum_mem
+    intro x hx
+    apply Submodule.smul_mem
+    exact Submodule.subset_span ⟨x, rfl⟩
+  rw [← finiteQubitWeightSubspace_eq_coordinate_sum v]
+  exact hsum
+
+/-- The coordinate delta vectors form a basis of the m-th weight
+subspace. -/
+noncomputable def finiteQubitWeightBasis (n m : Nat) :
+    Basis (finiteQubitWeightIndex n m) ℂ
+      (finiteQubitWeightSubspace n m) :=
+  Basis.mk
+    (finiteQubitWeightBasisVector_linearIndependent n m)
+    (finiteQubitWeightBasisVector_span n m)
 
 @[simp]
 theorem finiteQubitWeightBasisVector_at
