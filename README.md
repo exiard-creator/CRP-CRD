@@ -1208,3 +1208,10 @@ Theorem 13.4 は Definition 13.3 の非零線形 return `Λ²V* → V*` が全�
 - `FiniteQubitSingletMultiplicity.lean`：偶数 2k qubit の標準 SU(2) 整数スピン既約分解と重み空間の二項係数次元を仮定した有限 character-counting 結果として、singlet 多重度が C(2k,k)−C(2k,k+1) になることを証明する。奇数 qubit では中心元 −I の作用から singlet が存在しないことを示す。
 
 重要な範囲制限：原論文 Proposition 16.5 が直接扱うのは二量子ビットのみであり、任意個の qubit への拡張は標準 SU(2) テンソル表現を追加仮定する数学的拡張である。今回の多重度モジュールは完全可約性・Clebsch–Gordan 分解と重み空間次元をデータとして明示的に受け取る条件付き character-counting であり、bit-string 上の具体的な同時 SU(2) 作用の分解や singlet 部分空間の基底を構成したものではない。この解析・表現論的接続は未実装として区別する。
+
+
+### §16 有限 qubit 上の具体的 SU(2) 作用（追加コード／ビルド未検証）
+
+- `FiniteQubitSU2Action.lean`：`Matrix.specialUnitaryGroup (Fin 2) ℂ` を具体的な SU(2) 行列群として使用し、Mathlib から群演算を継承する。二量子ビット計算基底上の対角作用を Kronecker 積 (U\otimes U) で定義し、単位元が恒等作用になることを証明する。
+- 群準同型性と singlet 不変性はこの段階では主張していない。次の作業で扱う。
+- この追加は Lean 4.19.0 / Mathlib 4.19.0 の全体ビルド前であり、**未検証**である。

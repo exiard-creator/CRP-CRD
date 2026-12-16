@@ -2763,3 +2763,17 @@ No theorem connects the pure-power algebra or Fermat equation to a spatial-dimen
 - Multi-qubit singlet count: `FiniteQubitSingletMultiplicity.lean` derives the even-2k multiplicity C(2k,k)−C(2k,k+1), and odd-n obstruction, from explicit standard SU(2) complete-reducibility/weight-space hypotheses. This is conditional character counting, not a proof of the Clebsch–Gordan decomposition or an explicit basis of the invariant subspace in the concrete tensor-coordinate action.
 
 The paper's Proposition 16.5 proves uniqueness of the invariant normalized state only for two qubits. The arbitrary-n extension uses the additional standard spin-half tensor-product SU(2) representation assumptions stated above; it is not attributed to the paper as a proved claim. All post-`ed97643` code remains unverified pending a local Lean 4.19.0 / Mathlib 4.19.0 build. Existing declarations are unchanged and `error/` remains user-managed and untouched.
+
+
+### §16 — concrete two-qubit SU(2) action (unverified)
+
+`FiniteQubitSU2Action.lean` defines SU(2) as
+`Matrix.specialUnitaryGroup (Fin 2) ℂ`, inheriting its group
+operations from Mathlib. It defines the simultaneous action on the
+two-qubit computational tensor coordinates by the Kronecker matrix
+(U\otimes U), and proves that the identity group element acts as
+the identity operator. The multiplication/representation law and
+singlet invariance are not claimed in this batch. This module is
+**unverified** pending the repository's Lean 4.19.0 / Mathlib 4.19.0
+build. No existing declarations are modified; `error/` remains
+untouched.
