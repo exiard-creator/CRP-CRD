@@ -238,7 +238,12 @@ theorem finiteQubitPairingPartnerEquiv_ne
         x ⟨2 * j.val + 1, by omega⟩)
     (i : Fin (2 * k)) :
     x (finiteQubitPairingPartnerEquiv k i) ≠ x i := by
-  rcases (finiteQubitPairingIndexEquiv k).symm i with ⟨j, b⟩
+  let p := (finiteQubitPairingIndexEquiv k).symm i
+  have hi : finiteQubitPairingIndexEquiv k p = i :=
+    (finiteQubitPairingIndexEquiv k).apply_symm_apply i
+  rcases p with ⟨j, b⟩
+  change finiteQubitPairingIndexEquiv k (j, b) = i at hi
+  rw [← hi]
   fin_cases b
   · simpa [finiteQubitPairingPartnerEquiv, Equiv.trans_apply,
       finiteQubitPairingIndexEquiv_apply] using (hpair j).symm
