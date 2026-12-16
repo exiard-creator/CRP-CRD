@@ -2865,3 +2865,152 @@ Lean 4.19.0 / Mathlib 4.19.0 のビルド前であり未検証。
 Added `finiteQubitStandardPairingSinglet_invariant` in `FiniteQubitTensorSU2Action.lean`. The proof follows the componentwise calculation: expand `Matrix.mulVec`; apply `finiteQubitPairing_actionTerm_factorization` to each summand; apply `finiteQubitPairing_sum_prod` to exchange the sum over all bit strings with the product of pair-local double sums; then apply `finiteQubitPairSinglet_contraction` at every pair. The remaining product is the defining component of `finiteQubitStandardPairingSinglet`.
 
 This formalizes invariance for the concrete finite even-qubit componentwise action and standard adjacent-pairing state. It is an algebraic extension of, and must not be conflated with, the paper's two-qubit Proposition 16.5. The new theorem and all post-`ed97643` additions are **unverified** until a local Lean 4.19.0 / Mathlib 4.19.0 build. No existing declarations were changed; `error/` remains unchanged.
+
+
+---
+
+# 2026-12-16 全体棚卸し — 2論文の未コード化範囲と実装経路
+
+この節は、原論文2本と、この時点の main（`a6bbe5e`）の Lean ファイルを照合した追加監査である。古い節に残る「未実装」という記述は当時の履歴として保持し、この節の現在状況を優先する。コードが存在することと Lean 4.19.0 / Mathlib 4.19.0 でビルド検証済みであることは区別する。検証済みの全体ビルド基準は引き続き `ed97643` のみであり、`ed97643` 後の追加は次のローカル全体ビルドまで未検証である。
+
+## 判定区分
+
+- **(a) 有限・離散・代数で直ちに進められる**：有限次元行列、有限グラフ、有限群・有限添字、有限和、有限次元表現の具体計算で閉じられるもの。無限次元版を含意しない。
+- **(b) Mathlib の解析・幾何 API で進められる**：定義域・正則性・測度・境界条件が明示されれば、既存の位相・微分・積分・ノルム・内積・ODE API を組み合わせて進められるもの。Mathlib 4.19.0 の個別宣言名は実装時に確認する。
+- **(c) 仮定の明確化が先、または現状では負担が大きいもの**：物理モデルの選択が定理の前提として不足しているもの、無限次元作用素・表現論・幾何解析の大きな基盤を要するもの、または主張自体が数学的定理ではなく実験・モデル選択に属するもの。
+
+## I. Three-Dimensional Closure 論文（DOI 10.5281/zenodo.22313447）
+
+### (a) 有限・離散・代数で先に進められる範囲
+
+1. **§16 非交差ペアリング singlet の具体的基底化（最優先）**
+   - 現在の `FiniteQubitTensorSU2Action.lean` は、任意の (k) に対する一つの標準隣接ペアリング状態
+     `finiteQubitStandardPairingSinglet_invariant` の不変性までをコード化した。これは singlet 不変部分空間全体の基底定理ではない。
+   - 各非交差完全ペアリング (P) に対し、各ペア ((i,j)), (i<j) に二量子 singlet (|0_i1_j\rangle-|1_i0_j\rangle) を置き、テンソル積ベクトル (v_P) を定義する。サイト置換は成分表示の対角 (U^{\otimes 2k}) と可換なので、各 (v_P) の SU(2) 不変性は既存の局所縮約から移せる。
+   - **線形独立性の見通し：** 非交差ペアリングの各左端を 0、右端を 1 とした Dyck 語を対応させる。非交差条件の下では Dyck 語からスタック規則でペアリングを復元できる。各 (v_P) の展開でこの語を辞書式先頭項として選び、他の語との三角性または先頭項の一意性を示せば独立性が得られる。符号規約と基底順序を固定し、係数が ±1 であることを明示する。
+   - **張ることの見通し：** 重み (0) 部分空間の次元は \(\binom{2k}{k}\)、重み (2) 部分空間の次元は \(\binom{2k}{k+1}\)。昇降演算子 (E,F,H) を bit-string 上に具体的に定義し、\([E,F]=H\)、随伴関係 (E^*=F) を証明する。重み (2) 上で対応する降下写像が単射であることから、重み (0\to2) の (E) が全射となり、
+     \[
+       \dim\ker(E|_{W_0})=
+       \binom{2k}{k}-\binom{2k}{k+1}
+     \]
+     を得る。重み 0 で (E v=0) なら随伴関係から (Fv=0) でもあり、Lie 代数の不変ベクトルとなる。SU(2) 群不変部分空間との同値は、指数写像で生成されること／SU(2) の連結性を別途示す。
+   - 非交差完全ペアリング数は Catalan 数
+     \(C_k=\frac{1}{k+1}\binom{2k}{k}\)
+     であり、上の次元差と一致する。したがって独立性と次元勘定を合わせて基底性が得られる。
+   - 既存 `FiniteQubitSingletMultiplicity.lean` は、完全可約性と重み多重度を `FiniteEvenQubitSU2WeightData` に仮定した**条件付き文字計算**である。具体 bit-string 表現からその重みデータを導く証明はまだない。今回の作業は、この仮定を具体表現から導き、非交差ペアリング基底と同じ次元差に接続するものとする。
+   - この一般 (2k) 基底定理は Proposition 16.5 の主張そのものではない。原論文 Proposition 16.5 は二量子ビットの一意性であり、任意 (2k) への基底・Catalan 多重度は明示的な追加拡張として記録する。
+
+2. **§16 有限次元テンソル積・射影・CHSH の補完**
+   - Theorem 16.1 の代数テンソル積の普遍性、純テンソル上の内積因子化、線形拡張の一意性は既存有限座標形式化がある。有限次元での座標同値・基底独立性を補強できる。
+   - Proposition 16.3 の有限個の直交射影について、積が零であることと像の直交性、射影和の Pythagoras 恒等式を一般有限行列で補完できる。
+   - Theorem 16.7 の一般量子 CHSH 上界は、まず有限次元複素行列で自己共役 involution、作用素ノルム、交換子ノルムを接続する。現行の一般 C*-代数証明とは区別し、有限行列の具体スペクトル・ノルム証明を独立に行う。
+
+3. **§8 有限一般測定の残り**
+   - Theorem 8.17：有限密度行列のスペクトル凸分解と線形拡張付き読出しはある。残りは「密度行列上のアフィン関数」だけから Hermitian 行列への実線形拡張を構成し、複素線形化・トレース対との一意性につなぐこと。有限凸集合／Hermitian 行列空間の線形代数で進められる。
+   - Corollary 8.18 / Theorem 8.19 / Proposition 8.20：有限 POVM・Kraus・CP・選択／非選択 instrument・有限次元 Naimark の大部分は実装済み。対角特例との完全な同値、全ての仮定のもとでの合成・圧縮等式を最終照合する余地がある。無限次元への拡張はここに含めない。
+   - Propositions 8.21, 8.28–8.29：有限純粋分岐と有限 fragment は実装済み。任意有限混合密度の全体テンソル積状態について、局所直交支持から全体 positivity・trace-one・部分トレース後の spectrum-broadcast 形を導くことは有限行列の仕事として残る。既存の `FinitePointerSpectrumBroadcast` の仮定付き局所定理を、全体状態構成へ接続する。
+   - Proposition 8.23：有限非退化積結合の対角性、rank-one 分類、有限行列指数のブロック表示は追加済み。条件付き環境識別を含む各結論の仮定・同値を一つの有限行列定理パッケージに整理できる。
+
+4. **§12・§13・§20 の有限代数補完**
+   - Propositions 12.2–12.5 の有限グラフ Schrödinger 更新、局所・領域保存、距離依存移送の有限版は `FiniteGraphSchrodingerPropagation` 等の現在コードを原論文の式ごとに再照合し、未接続の式を補う。格子連続極限は (b)。
+   - Theorems 13.1 / 13.4：有限次元の alternating bilinear map、外積の普遍性、SO(n) 作用との intertwiner 条件を具体行列で整理する。既存の座標安定化群・有限回転・bivector 分類を接続し、全次元の有限座標分類を完結させる余地がある。
+   - Proposition 20.2：有限次元の equivariant map の分類結果を Definition 20.1 の「許される primitive tensor がない」という仮定に接続する。ただし G₂ 等の追加構造を禁止する条件は明記し、一般の vector cross product まで排除したと主張しない。
+
+### (b) Mathlib の解析・幾何 API で進められる範囲
+
+1. **§7–§8、§22 の微分形式・ゲージ幾何**
+   - `GeneralOneFormPullback`, `GeneralTwoFormPullback`, `CoordinateExteriorDerivative`, `CoordinateAbelianCurvature` にある有限／座標版から、滑らかな多様体上の微分形式、外微分、pullback、曲率、Stokes 型恒等式へ進める。
+   - 利用候補は `ContDiff`、`HasFDerivAt`、`ContinuousLinearMap`、`ContinuousAlternatingMap`、`Module.AlternatingMap`、`ExteriorAlgebra`、`MeasureTheory.integral` 系。多様体上の微分形式の既存 API が必要な箇所と、座標チャートで自前定義する箇所を先に分ける。Hodge star は計量・向き・有限次元接空間から構成する必要があり、名前だけで利用可能な一般 Hodge API があるとは仮定しない。
+2. **§8.6、§10、§22 の連続時間発展**
+   - 有界生成子の有限／Banach 空間 ODE は `NormedSpace`、`ContinuousLinearMap`、`HasDerivAt` / `HasFDerivAt`、`ODE`／Picard–Lindelöf 系、積分・Gronwall 不等式を使う。非有界自己共役生成子では作用素の定義域、閉性、強連続一パラメータユニタリ群、生成子との対応が必要で、単なる行列指数の延長ではない。
+   - Theorem 10.1–10.3 は `MeasureTheory.integral`、Bochner 積分、`ContinuousMap`／`Lp` の関数空間、Banach 固定点定理を使う。時間依存作用素の可測性・強連続性・一様有界性・Lipschitz 定数・積分可能性を定理仮定として明記する。
+3. **§9 の球面スペクトル**
+   - (S^2) 上の (L^2)、球面調和関数、角運動量作用素、球面 Laplacian の固有値・完全性、Parseval と tail identity は解析・幾何バッチ。候補 API は `MeasureTheory.Measure`、`MeasureTheory.Lp`、`InnerProductSpace`、`ContinuousMap`、`ContDiff`、`HasFDerivAt`、有限次元固有値・対称線形写像 API。球面調和関数の完全正規直交基底やスペクトル定理がそのまま使えるとは見なさず、調和多項式の制限から構成する可能性を前提にする。
+4. **§10.4、§11 の連続系エネルギーと feedback**
+   - Navier–Stokes のエネルギー等式、直交射影と Laplacian の可換性、境界項消失、trace-class 密度作用素の unitary conjugation、無限次元 kernel–connection ODE は解析バッチ。Sobolev 空間・弱微分・Bochner 積分・半群・trace-class ノルムといった基盤が必要。有限次元 `Matrix` の結果だけで代用しない。
+5. **§14 の連続ステレオ・連続干渉**
+   - 有限多視点の正規方程式と誤差評価はコード化が進んでいる。連続カメラ配置・測度付き視点集合・積分情報作用素・確率的可視性・連続干渉核は、測度論・積分作用素の解析として形式化可能。ただしカメラ較正、対応関係、ノイズ分布、独立性は別途仮定する。
+
+### (c) 仮定の明確化が先、または現状では大きな困難がある範囲
+
+1. **CRP から物理モデルを一意に選ぶ主張**
+   - 接続、曲率、Hamiltonian、kernel、観測族、promotion map、再挿入則、境界条件を CRP 単独から選ぶ定理は原論文自身も主張していない。具体的なモデルと選択原理を定義しない限り形式化対象にならない。
+2. **Theorems 13.1 / 13.4、Proposition 20.2 の仮定**
+   - 「自然性」がどの群のどの表現に関する equivariance か、対象が全ての alternating bilinear map か、固定された metric/orientation を保存する map か、追加 invariant tensor を許すかを固定する必要がある。特に 7 次元の cross product は G₂ 型の追加構造を持つため、「SO(n)-自然性」「primitive-free」「追加テンソル禁止」を曖昧にしたまま排除定理を一般化してはならない。
+3. **Theorem 8.6 / §10 / §11 の無限次元作用素**
+   - 非有界 Hamiltonian、作用素定義域の不変性、強連続性、trace-class 性、時間依存性などが不足したままでは、微分方程式・ユニタリ発展・global well-posedness は成立しない。まず各定理の最小仮定を本文の式に沿って確定する。
+4. **Theorem 16.7 の一般 C*-代数版**
+   - 有限行列版は (a) として先に閉じられるが、一般 C*-代数での交換子ノルム・自己共役性・tensor product norm を扱う証明は作用素代数 API とノルム補題が必要。Mathlib 4.19.0 に必要な一連の一般 C*-代数定理が揃っていると仮定せず、有限行列版と一般版を分離する。
+5. **§19 Fermat の最終定理**
+   - 原論文の論理的境界比較は条件付き形式化済み。Fermat の最終定理そのものを CRP-CRD の形式化目標に含めるのは別個の大規模整数論プロジェクトであり、空間次元の結論にも使わない。
+6. **§22 の物理的 feedback・nodal topology**
+   - nodal line の存在・滑らかさ・時間発展、位相 winding の連続ホモトピー不変性、連続曲率フラックス、holonomy を測定可能な予測にする部分は、場の正則性・非退化条件・境界条件・観測手続きが明確でなければ定理にならない。実験プロトコル自体は証明ではなく、データ・誤差モデルを別途指定する。
+
+## II. Omnidirectional Complementary Relational Dynamics 論文（DOI 10.5281/zenodo.23114723）
+
+### (a) 有限・離散・代数で先に進められる範囲
+
+1. **§6 多視点ステレオの残り**
+   - `FiniteMultiviewRayReconstruction.lean` の有限視点モデルは、目的関数展開、正規方程式、幾何学的 transverse coverage、最小固有値による誤差評価、有限独立 score の共分散恒等式まで追加されている。原論文の式 (44)–(51) の仮定と結論を最終照合し、Gaussian score の共分散加法がどこまで独立性を表しているかを明記する。Gaussian 密度の積分論的導出は (b)。
+2. **§8 有限群 transport / cocycle / curvature**
+   - 有限群値 transport の path concatenation、reverse、triangle/quadrilateral holonomy、subdivision、functoriality は既存モジュールにある。有限 simplicial complex の境界二乗ゼロ・離散 curvature cancellation もある。未接続の有限複体のセル分割・貼り合わせ補題を追加する。
+3. **§9 有限スペクトル・有限異方性**
+   - `FiniteSpectralSectors`, `FiniteDirichlet`, `AnisotropicMemoryEstimate`, `FiniteComplexDirichlet` は有限モード、有限グラフ、条件付き memory bound を扱う。有限モード切断の tail identity と coupling block の誤差を一つの仮定付き有限行列定理へ接続できる。
+4. **§10–§11 有限時間離散 feedback**
+   - 有限 block-memory、非線形履歴、有限 stochastic evolution、Lyapunov/resolvent/implicit Euler、有限 kernel–connection feedback の各結果は個別に存在する。離散時間の合成系で positivity・trace・energy・入力安定性を同時に保つ不変量パッケージを作ることは (a)。ただし連続時間定理の代替とはしない。
+5. **§12 local-to-global**
+   - `TypedGlobalUpdate` 等で型付き写像の合成はコード化済み。有限データについて kernel の Hermitian 性・positive semidefinite 性・cocycle consistency・promotion の型整合性を一つの有限 admissibility record に束ね、Proposition 12.2 の反例と十分条件を接続することは (a)。
+
+### (b) Mathlib の解析・幾何 API で進められる範囲
+
+1. **§3.2–3.5 SU(2) double cover と spinor bundle**
+   - `TwoTurnReturn.lean` は半角位相・有限 spinor action・参照位相に対する符号読出しを扱う。残りは (SU(2)\to SO(3)) の群準同型・核 ({\pm1\})・被覆写像、principal (SO(3))-bundle の associated complex spinor bundle、loop lift の幾何である。行列群・Lie 群・連続写像・path/homotopy API を使う。一般 frame bundle の spin lift は第二 Stiefel–Whitney 類等の障害条件を含むため、単に「任意の SO(3) bundle に spinor bundle がある」とは置かない。
+2. **§4–§5 連続正値 kernel と観測**
+   - 有限 Gram positivity は実装済み。連続 Hermitian positive kernel の積分作用素、trace-class kernel、有限 sampling から連続二重積分への弱収束は、`MeasureTheory` の積分・弱収束・compactness と `Lp`／Hilbert 空間 API を使う。一般 trace-class operator の完全な理論は別途必要。
+3. **§7–§8 連続 path interference・gauge transport**
+   - 接続一形式の線積分、path ごとの parallel transport、holonomy の gauge invariance / conjugacy、curvature と path deformation の関係を滑らかな多様体上で定式化する。候補は `ContDiff`、微分形式・pullback、path integral、`Complex.exp`、群作用・連続写像。monopole charge や bundle の非自明性は整数分類・位相条件を伴う。
+4. **§9 球面調和と連続 angular tail**
+   - (S^2) の球面 Laplacian のスペクトル、球面調和関数の完全性、rotation-invariant kernel の対角化、Parseval による discarded-tail identity は解析・幾何の主要バッチ。有限モードの固有値計算からは自動的に連続完全性は出ない。
+5. **§10–§11 連続 memory / feedback**
+   - Theorem 10.1–10.3 の Banach-valued variation of constants、Bochner 積分、Fubini、Banach contraction、causal Volterra functional、Theorem 11.1 の trace-class density と有限次元接続変数の連成 ODE は (b)。仮定として強可測性・強連続性・一様有界性・Lipschitz 条件・初期 trace-class positivity を明示する。
+
+### (c) 仮定の明確化が先、または現状の基盤では重い範囲
+
+1. **§3 spinor lift の存在条件**
+   - 一般の (SO(3)) frame bundle に対する global (SU(2)) lift は自動ではない。基底多様体、principal bundle、spin structure の存在、loop の homotopy class、物理的 frame rotation と内部 phase の区別を仮定として明記する。
+2. **§4–§5 continuum kernel の状態クラス**
+   - pure (L^2) field、positive trace-class kernel、一般 positive-definite function のどれを基本状態とするかで命題が変わる。核の連続性・Hermitian 性・trace class・積分可能性・measure の有限性を決める必要がある。
+3. **§6 visibility probability の統計モデル**
+   - (pi_q) を重みとする式は特定の information-weighted quadratic model として形式化済み。任意の binary occlusion mixture の exact marginalization と同一ではない。Bernoulli visibility、noise likelihood、view independence、correspondence uncertainty を指定しない限り、一般の確率的推定量としては結論できない。
+4. **§10.4 Navier–Stokes 比較**
+   - incompressibility、領域、境界条件、projection と Laplacian の可換性、非線形項の regularity が必要。単なる finite energy ledger は連続 PDE のエネルギー等式を証明しない。
+5. **§11 global well-posedness**
+   - trace-class Banach 空間での commutator vector field の定義域、Hamiltonian の boundedness / self-adjointness、接続方程式の coercivity、positivity・trace preservation を保つ解の構成を明示する。物理的な (H(a), C_k, K, \kappa, \lambda) の選択はモデル仮定である。
+6. **§14 operational tests**
+   - stereoscopic network、coherence network、holonomy、feedback、two-turn、factorial phase contrast は検証プロトコルであり、現状では数学的定理として追加する対象ではない。観測量、ノイズ、帰無仮説、識別可能性、誤差幅を決めた後に統計モデル部分を形式化する。
+
+## III. §16 非交差ペアリングと多重度の結論
+
+現在の状態を三段階に分ける。
+
+- **完了したコード上の段階：** 二量子ビット singlet の SU(2) 不変性、任意 (2k) の成分表示作用、標準隣接ペアリング状態、全ビット列和のペア分解、局所縮約、標準ペアリング状態の一般 (k) 不変性。
+- **既存の条件付き段階：** `FiniteQubitSingletMultiplicity.lean` が
+  \(\binom{2k}{k}-\binom{2k}{k+1}\)
+  を、既に与えられた完全可約性・重み多重度データから導く。具体表現からデータを導いていない。
+- **未実装の具体的段階：** 非交差完全ペアリング全体のベクトル族の構成、各ベクトルの不変性、線形独立性、全不変部分空間を張ること、および具体表現の多重度公式への接続。
+
+推奨証明順序は、(1) 任意のペアリング置換に対する作用の可換性、(2) 非交差ペアリングの Catalan 個の添字型、(3) Dyck word 先頭項による独立性、(4) bit-string 上の (E,F,H) と ([E,F]=H)、随伴関係、(5) 重み 2 から重み 0 への階数・全射性、(6) 不変空間の次元差、(7) Catalan 数との一致による基底性、(8) 既存 `FiniteQubitSingletMultiplicity` の仮定を具体定理で置き換える、である。群不変性と Lie 代数不変性の同値は、SU(2) の連結性または指数写像による生成を明示して別補題にする。
+
+この証明は有限次元の明示行列・組合せ論・線形代数を中心とするため、主分類は **(a)**。ただし SU(2) 群不変性と Lie 代数不変性の同値、最高ウェイト理論を抽象化する部分は **(b)** の Lie 群・表現 API を使う選択肢がある。Mathlib の一般 SU(2) 表現論パッケージが必要な証明を全て提供すると仮定せず、最初は bit-string 上の具体 (E,F,H) を定義して証明する方針を推奨する。
+
+## IV. 推奨する次のバッチ
+
+**第1推奨：§16 非交差ペアリング singlet の独立性・基底性・具体多重度接続。** 今回到達した一般 (k) 不変性を直接利用でき、有限代数・組合せ論で閉じる見通しが最も明確である。まず (k) を一般のまま扱い、Dyck word と先頭項の辞書式順序を固定する。次に (E,F,H) の交換関係と随伴関係から不変空間の次元を計算し、Catalan 個の独立ベクトルがその次元に一致することを示す。最後に既存の条件付き多重度構造体とは別に、具体 bit-string 表現からの多重度定理を追加する。既存構造体・主張は変更しない。
+
+**第2候補：§8 有限密度状態上の一般 affine readout 表現。** 密度行列のスペクトル凸分解と rank-one readout は揃っているため、凸集合上の affine 性から Hermitian 行列との trace pairing を導く有限線形代数バッチとして進められる。
+
+**第3候補：§13.1 / §13.4 の有限次元 equivariant classification の統合。** 既存の座標安定化群・bivector・外積普遍性の証明を同じ群作用の枠組みに整理し、Theorem 13.4 の仮定（SO(n) 自然性、primitive tensor の禁止）を厳密に固定する。
+
+## V. 検証・範囲に関する注意
+
+この棚卸しは原論文の定理・定義・仮定と、main のコード・既存 `SOURCE_AUDIT.md` を照合した**コード範囲の監査**であり、新しい定理の Lean ビルド検証ではない。Lean 4.19.0 / Mathlib 4.19.0 のローカル全体ビルドが必要である。特に `a6bbe5e` の一般 (k) singlet 不変性を含む `ed97643` 後の全追加は未検証。既存モジュールの定義・主張は変更しない。ユーザー管理の `error/` は変更しない。
