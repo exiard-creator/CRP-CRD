@@ -227,13 +227,25 @@ noncomputable section
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 
+/-- Apply the local-isometry extension theorem and upgrade its
+finite-dimensional isometry to a unitary equivalence. -/
+noncomputable def finiteGeneralNaimarkUnitaryExtension
+    (M : FiniteGeneralPOVM ι κ) (k₀ : κ) :
+    {U : EuclideanSpace ℂ (κ × ι) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (κ × ι) //
+      ∀ s : finiteGeneralNaimarkInputSector
+        (ι := ι) (κ := κ) k₀,
+        U s = finiteGeneralNaimarkInputSectorLocalIsometry M k₀ s} := by
+  let S := finiteGeneralNaimarkInputSector (ι := ι) (κ := κ) k₀
+  let L := finiteGeneralNaimarkInputSectorLocalIsometry M k₀
+  rcases finiteDimensional_localIsometry_extends S L with ⟨U, hU⟩
+  exact ⟨LinearIsometryEquiv.ofSurjective U
+    (LinearMap.surjective_of_injective U.injective), hU⟩
+
 /-- The global unitary extension of the POVM Naimark local isometry. -/
 noncomputable def finiteGeneralNaimarkUnitary
     (M : FiniteGeneralPOVM ι κ) (k₀ : κ) :
     EuclideanSpace ℂ (κ × ι) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (κ × ι) :=
-  finiteDimensional_extendIsometryEquiv
-    (finiteGeneralNaimarkInputSector (ι := ι) (κ := κ) k₀)
-    (finiteGeneralNaimarkInputSectorLocalIsometry M k₀)
+  (finiteGeneralNaimarkUnitaryExtension M k₀).1
 
 /-- On the embedded input subspace, the global unitary agrees with
 the outcome-labelled Naimark lift. -/
@@ -244,14 +256,9 @@ theorem finiteGeneralNaimarkUnitary_agrees_on_input
       (finiteGeneralNaimarkFixedSectorEmbedding
         (ι := ι) (κ := κ) k₀ ψ) =
       finiteGeneralNaimarkLinearIsometry M ψ := by
-  change finiteDimensional_extendIsometryEquiv
-      (finiteGeneralNaimarkInputSector (ι := ι) (κ := κ) k₀)
-      (finiteGeneralNaimarkInputSectorLocalIsometry M k₀)
-      ⟨finiteGeneralNaimarkFixedSectorEmbedding
-        (ι := ι) (κ := κ) k₀ ψ, ⟨ψ, rfl⟩⟩ =
-      finiteGeneralNaimarkLinearIsometry M ψ
-  rw [finiteDimensional_extendIsometryEquiv_apply]
-  exact finiteGeneralNaimarkInputSectorLocalIsometry_apply M k₀ ψ
+  exact (finiteGeneralNaimarkUnitaryExtension M k₀).2
+    ⟨finiteGeneralNaimarkFixedSectorEmbedding
+      (ι := ι) (κ := κ) k₀ ψ, ⟨ψ, rfl⟩⟩
 
 /-- Compression of the POVM unitary dilation to pointer sector k
 recovers the original effect matrix. -/
@@ -404,6 +411,24 @@ theorem finiteGeneralKrausInstrumentInputSectorLocalIsometry_apply
     finiteGeneralKrausInstrumentInputSectorEquiv,
     finiteGeneralKrausInstrumentInputSectorMap]
 
+/-- Apply the local-isometry extension theorem and upgrade the
+multi-Kraus apparatus isometry to a unitary equivalence. -/
+noncomputable def finiteGeneralKrausInstrumentNaimarkUnitaryExtension
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (k₀ : κ) (a₀ : α) :
+    {U : EuclideanSpace ℂ ((κ × α) × ι) ≃ₗᵢ[ℂ]
+        EuclideanSpace ℂ ((κ × α) × ι) //
+      ∀ s : finiteGeneralKrausInstrumentInputSector
+        (ι := ι) (κ := κ) (α := α) k₀ a₀,
+        U s = finiteGeneralKrausInstrumentInputSectorLocalIsometry
+          M k₀ a₀ s} := by
+  let S := finiteGeneralKrausInstrumentInputSector
+    (ι := ι) (κ := κ) (α := α) k₀ a₀
+  let L := finiteGeneralKrausInstrumentInputSectorLocalIsometry M k₀ a₀
+  rcases finiteDimensional_localIsometry_extends S L with ⟨U, hU⟩
+  exact ⟨LinearIsometryEquiv.ofSurjective U
+    (LinearMap.surjective_of_injective U.injective), hU⟩
+
 /-- The global unitary extension for a general finite multi-Kraus
 instrument, acting on the full outcome × Kraus × system apparatus. -/
 noncomputable def finiteGeneralKrausInstrumentNaimarkUnitary
@@ -411,10 +436,7 @@ noncomputable def finiteGeneralKrausInstrumentNaimarkUnitary
     (k₀ : κ) (a₀ : α) :
     EuclideanSpace ℂ ((κ × α) × ι) ≃ₗᵢ[ℂ]
       EuclideanSpace ℂ ((κ × α) × ι) :=
-  finiteDimensional_extendIsometryEquiv
-    (finiteGeneralKrausInstrumentInputSector
-      (ι := ι) (κ := κ) (α := α) k₀ a₀)
-    (finiteGeneralKrausInstrumentInputSectorLocalIsometry M k₀ a₀)
+  (finiteGeneralKrausInstrumentNaimarkUnitaryExtension M k₀ a₀).1
 
 /-- The multi-Kraus unitary agrees with the Naimark amplitude map on
 the fixed embedded input sector. -/
@@ -425,16 +447,10 @@ theorem finiteGeneralKrausInstrumentNaimarkUnitary_agrees_on_input
       (finiteGeneralKrausInstrumentFixedSectorEmbedding
         (ι := ι) (κ := κ) (α := α) k₀ a₀ ψ) =
       finiteGeneralKrausInstrumentNaimarkLinearIsometry M ψ := by
-  change finiteDimensional_extendIsometryEquiv
-      (finiteGeneralKrausInstrumentInputSector
-        (ι := ι) (κ := κ) (α := α) k₀ a₀)
-      (finiteGeneralKrausInstrumentInputSectorLocalIsometry M k₀ a₀)
-      ⟨finiteGeneralKrausInstrumentFixedSectorEmbedding
-        (ι := ι) (κ := κ) (α := α) k₀ a₀ ψ, ⟨ψ, rfl⟩⟩ =
-      finiteGeneralKrausInstrumentNaimarkLinearIsometry M ψ
-  rw [finiteDimensional_extendIsometryEquiv_apply]
-  exact finiteGeneralKrausInstrumentInputSectorLocalIsometry_apply
-    M k₀ a₀ ψ
+  exact (finiteGeneralKrausInstrumentNaimarkUnitaryExtension
+    M k₀ a₀).2
+    ⟨finiteGeneralKrausInstrumentFixedSectorEmbedding
+      (ι := ι) (κ := κ) (α := α) k₀ a₀ ψ, ⟨ψ, rfl⟩⟩
 
 /-- The multi-Kraus apparatus amplitudes in every (outcome, branch,
 system) coordinate are exactly the corresponding Kraus outputs. -/
