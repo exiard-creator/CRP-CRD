@@ -2528,6 +2528,24 @@ theorem finiteQubitPerfectPairingDyckWord_eq_of_profile_eq
   intro t
   exact congrFun h t
 
+
+/-- On any indexed family of perfect pairings, injectivity of the
+associated binary-word map implies injectivity of the prefix-profile
+map. This reduces profile injectivity to the left-endpoint/U-position
+identification for the recursive Dyck pairing family.
+UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0 build. -/
+theorem finiteQubitPerfectPairingDyckPrefixProfile_injective_of_DyckWord_injective
+    {k : Nat} {α : Type*}
+    (F : α → FiniteQubitPerfectPairing k)
+    (hword : Function.Injective
+      (fun a => finiteQubitPerfectPairingDyckWord (F a))) :
+    Function.Injective
+      (fun a => finiteQubitPerfectPairingDyckPrefixProfile (F a)) := by
+  intro a b hab
+  apply hword
+  exact finiteQubitPerfectPairingDyckWord_eq_of_profile_eq
+    (F a) (F b) hab
+
 /-- Prefix-dominance order: P is below Q when every prefix contains
 at least as many left endpoints of P as of Q. -/
 def finiteQubitPerfectPairingDyckLE {k : Nat}
