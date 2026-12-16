@@ -1913,4 +1913,230 @@ theorem finiteQubitPerfectPairingSinglet_standard
     finiteQubitPairingIndexEquiv_apply]
 
 
+/-! ### E/H/F invariance for arbitrary perfect-pairing singlets -/
+
+/-- The site permutation which identifies the standard adjacent-pair
+coordinates with the sites of an arbitrary labelled pairing. -/
+def finiteQubitPerfectPairingSiteEquiv {k : Nat}
+    (P : FiniteQubitPerfectPairing k) :
+    Fin (2 * k) ≃ Fin (2 * k) :=
+  (finiteQubitPairingIndexEquiv k).symm.trans P.indexEquiv
+
+/-- Reindex a bit-string by a permutation of its sites. -/
+def finiteQubitSiteRelabel {n : Nat} (e : Fin n ≃ Fin n)
+    (x : FiniteQubitBitString n) : FiniteQubitBitString n :=
+  fun i => x (e i)
+
+/-- Reindex a vector by the corresponding permutation of bit-string
+coordinates. -/
+def finiteQubitVectorRelabel {n : Nat} (e : Fin n ≃ Fin n)
+    (v : FiniteQubitBitString n → ℂ) :
+    FiniteQubitBitString n → ℂ :=
+  fun x => v (finiteQubitSiteRelabel e x)
+
+/-- Site relabelling preserves the number of zero coordinates. -/
+theorem finiteQubitZeroCount_siteRelabel
+    {n : Nat} (e : Fin n ≃ Fin n)
+    (x : FiniteQubitBitString n) :
+    finiteQubitZeroCount n (finiteQubitSiteRelabel e x) =
+      finiteQubitZeroCount n x := by
+  classical
+  let A := {i : Fin n // x (e i) = 0}
+  let B := {i : Fin n // x i = 0}
+  let equiv : A ≃ B where
+    toFun i := ⟨e i.1, i.2⟩
+    invFun i := ⟨e.symm i.1, by simpa using i.2⟩
+    left_inv i := by
+      apply Subtype.ext
+      simp
+    right_inv i := by
+      apply Subtype.ext
+      simp
+  have hcard := Fintype.card_congr equiv
+  simpa [finiteQubitZeroCount, finiteQubitSiteRelabel,
+    Finset.card_filter] using hcard
+
+/-- Site relabelling preserves the number of one coordinates. -/
+theorem finiteQubitOneCount_siteRelabel
+    {n : Nat} (e : Fin n ≃ Fin n)
+    (x : FiniteQubitBitString n) :
+    finiteQubitOneCount n (finiteQubitSiteRelabel e x) =
+      finiteQubitOneCount n x := by
+  classical
+  let A := {i : Fin n // x (e i) = 1}
+  let B := {i : Fin n // x i = 1}
+  let equiv : A ≃ B where
+    toFun i := ⟨e i.1, i.2⟩
+    invFun i := ⟨e.symm i.1, by simpa using i.2⟩
+    left_inv i := by
+      apply Subtype.ext
+      simp
+    right_inv i := by
+      apply Subtype.ext
+      simp
+  have hcard := Fintype.card_congr equiv
+  simpa [finiteQubitOneCount, finiteQubitSiteRelabel,
+    Finset.card_filter] using hcard
+
+/-- Updating a site and then relabelling is the same as relabelling
+first and updating the corresponding site. -/
+theorem finiteQubitSiteRelabel_update
+    {n : Nat} (e : Fin n ≃ Fin n)
+    (x : FiniteQubitBitString n) (i : Fin n) (a : Fin 2) :
+    finiteQubitSiteRelabel e (Function.update x (e i) a) =
+      Function.update (finiteQubitSiteRelabel e x) i a := by
+  funext j
+  by_cases h : j = i
+  · subst j
+    simp [finiteQubitSiteRelabel]
+  · have hne : e j ≠ e i := by
+      intro heq
+      exact h (e.injective heq)
+    simp [finiteQubitSiteRelabel, Function.update, h, hne]
+
+/-- E commutes with every permutation of the sites. -/
+theorem finiteQubitLadderE_siteRelabel
+    {n : Nat} (e : Fin n ≃ Fin n)
+    (v : FiniteQubitBitString n → ℂ) :
+    finiteQubitLadderE n (finiteQubitVectorRelabel e v) =
+      finiteQubitVectorRelabel e (finiteQubitLadderE n v) := by
+  classical
+  funext x
+  change
+    (∑ i : Fin n,
+      if x i = 0 then
+        v (finiteQubitSiteRelabel e (Function.update x i 1)) else 0) =
+    ∑ j : Fin n,
+      if x (e j) = 0 then
+        v (Function.update (finiteQubitSiteRelabel e x) j 1) else 0
+  calc
+    (∑ i : Fin n,
+      if x i = 0 then
+        v (finiteQubitSiteRelabel e (Function.update x i 1)) else 0) =
+      ∑ j : Fin n,
+        if x (e j) = 0 then
+          v (finiteQubitSiteRelabel e (Function.update x (e j) 1)) else 0 := by
+            symm
+            refine Fintype.sum_equiv e.symm _ _ ?_
+            intro i
+            simp
+    _ = ∑ j : Fin n,
+        if x (e j) = 0 then
+          v (Function.update (finiteQubitSiteRelabel e x) j 1) else 0 := by
+            apply Finset.sum_congr rfl
+            intro j hj
+            rw [finiteQubitSiteRelabel_update]
+
+/-- H commutes with every permutation of the sites. -/
+theorem finiteQubitLadderH_siteRelabel
+    {n : Nat} (e : Fin n ≃ Fin n)
+    (v : FiniteQubitBitString n → ℂ) :
+    finiteQubitLadderH n (finiteQubitVectorRelabel e v) =
+      finiteQubitVectorRelabel e (finiteQubitLadderH n v) := by
+  funext x
+  simp [finiteQubitLadderH, finiteQubitVectorRelabel,
+    finiteQubitSiteRelabel, finiteQubitZeroCount_siteRelabel,
+    finiteQubitOneCount_siteRelabel]
+
+/-- The standard adjacent-pair coordinates are sent to the chosen
+pair's two oriented endpoints by the site permutation. -/
+@[simp]
+theorem finiteQubitPerfectPairingSiteEquiv_apply
+    {k : Nat} (P : FiniteQubitPerfectPairing k)
+    (j : Fin k) (b : Fin 2) :
+    finiteQubitPerfectPairingSiteEquiv P
+        (finiteQubitPairingIndexEquiv k (j, b)) =
+      P.indexEquiv (j, b) := by
+  simp [finiteQubitPerfectPairingSiteEquiv, Equiv.trans_apply]
+
+/-- An arbitrary paired singlet is the site-relabelled standard
+adjacent-pairing singlet. -/
+theorem finiteQubitPerfectPairingSinglet_eq_relabelled_standard
+    {k : Nat} (P : FiniteQubitPerfectPairing k)
+    (x : FiniteQubitBitString (2 * k)) :
+    finiteQubitPerfectPairingSinglet P x =
+      finiteQubitVectorRelabel
+        (finiteQubitPerfectPairingSiteEquiv P)
+        (finiteQubitStandardPairingSinglet k) x := by
+  simp [finiteQubitPerfectPairingSinglet,
+    finiteQubitVectorRelabel, finiteQubitSiteRelabel,
+    finiteQubitStandardPairingSinglet,
+    finiteQubitPerfectPairingSiteEquiv_apply]
+
+/-- Every nonzero component of an arbitrary paired singlet has
+exactly k zero bits and k one bits. -/
+theorem finiteQubitPerfectPairingSinglet_bit_counts
+    {k : Nat} (P : FiniteQubitPerfectPairing k)
+    (x : FiniteQubitBitString (2 * k))
+    (hx : finiteQubitPerfectPairingSinglet P x ≠ 0) :
+    finiteQubitZeroCount (2 * k) x = k ∧
+      finiteQubitOneCount (2 * k) x = k := by
+  have hstandard :
+      finiteQubitStandardPairingSinglet k
+        (finiteQubitSiteRelabel
+          (finiteQubitPerfectPairingSiteEquiv P) x) ≠ 0 := by
+    simpa [finiteQubitPerfectPairingSinglet_eq_relabelled_standard] using hx
+  obtain ⟨hz, ho⟩ :=
+    finiteQubitStandardPairingSinglet_bit_counts k
+      (finiteQubitSiteRelabel
+        (finiteQubitPerfectPairingSiteEquiv P) x) hstandard
+  constructor
+  · simpa [finiteQubitZeroCount_siteRelabel] using hz
+  · simpa [finiteQubitOneCount_siteRelabel] using ho
+
+/-- The general perfect-pairing singlet is supported on the middle
+weight layer, since every nonzero component has one 1 in each pair. -/
+theorem finiteQubitPerfectPairingSinglet_mem_middleWeight
+    {k : Nat} (P : FiniteQubitPerfectPairing k) :
+    finiteQubitPerfectPairingSinglet P ∈
+      finiteQubitWeightSubspace (2 * k) k := by
+  intro x hx
+  by_contra hnonzero
+  have hcounts :=
+    finiteQubitPerfectPairingSinglet_bit_counts P x hnonzero
+  exact hx hcounts.2
+
+/-- E annihilates the singlet associated with every labelled,
+oriented perfect pairing. The proof transports the established
+pairwise cancellation for the standard pairing through the site
+permutation induced by the arbitrary pairing. -/
+theorem finiteQubitLadderE_perfectPairingSinglet
+    {k : Nat} (P : FiniteQubitPerfectPairing k) :
+    finiteQubitLadderE (2 * k)
+      (finiteQubitPerfectPairingSinglet P) = 0 := by
+  rw [show finiteQubitPerfectPairingSinglet P =
+      finiteQubitVectorRelabel
+        (finiteQubitPerfectPairingSiteEquiv P)
+        (finiteQubitStandardPairingSinglet k) from by
+          funext x
+          exact finiteQubitPerfectPairingSinglet_eq_relabelled_standard P x]
+  rw [finiteQubitLadderE_siteRelabel]
+  simp [finiteQubitLadderE_standardPairingSinglet]
+
+/-- H annihilates every arbitrary perfect-pairing singlet, since
+its support lies entirely in the middle weight layer. -/
+theorem finiteQubitLadderH_perfectPairingSinglet
+    {k : Nat} (P : FiniteQubitPerfectPairing k) :
+    finiteQubitLadderH (2 * k)
+      (finiteQubitPerfectPairingSinglet P) = 0 := by
+  funext x
+  by_cases hx : finiteQubitPerfectPairingSinglet P x = 0
+  · simp [finiteQubitLadderH, hx]
+  · obtain ⟨hz, ho⟩ :=
+      finiteQubitPerfectPairingSinglet_bit_counts P x hx
+    simp [finiteQubitLadderH, hz, ho]
+
+/-- F annihilates every arbitrary perfect-pairing singlet. This
+follows from E-annihilation on the middle weight layer, using the
+already established implication E v = 0 → F v = 0 there. -/
+theorem finiteQubitLadderF_perfectPairingSinglet
+    {k : Nat} (P : FiniteQubitPerfectPairing k) :
+    finiteQubitLadderF (2 * k)
+      (finiteQubitPerfectPairingSinglet P) = 0 := by
+  exact finiteQubitLadderE_zero_implies_F_zero_on_middle_weight k
+    ⟨finiteQubitPerfectPairingSinglet P,
+      finiteQubitPerfectPairingSinglet_mem_middleWeight P⟩
+    (finiteQubitLadderE_perfectPairingSinglet P)
+
+
 end CRPCRD

@@ -3123,3 +3123,19 @@ Catalan数の一致、線形独立性、および基底定理は次段階であ�
 
 Lean 4.19.0 / Mathlib 4.19.0 の型検査・ビルドは未実行。追加コードは未検証である。
 既存宣言の定義・主張は変更せず、error/ 配下にも変更を加えていない。
+
+
+## 2026-12-16 — 一般完全ペアリング singlet の E・F・H 消滅（未検証）
+
+`CRPCRD/FiniteQubitLadderOperators.lean` にサイト置換による一般化を追加した。
+任意の `FiniteQubitPerfectPairing` が誘導するサイト同値を定義し、
+一般 singlet が標準隣接ペアリング singlet の置換像であることを示す補題を追加した。
+サイト置換と E・H の可換性、および置換後の zero/one count 保存を用いて、
+一般 singlet の中央重み支持と E 消滅・H 消滅を接続した。
+F 消滅は既存の `finiteQubitLadderE_zero_implies_F_zero_on_middle_weight` を使い、
+中央重み層での E 消滅から導いた。
+
+証明は標準ペアリングでの条件付き符号反転・ペアごとの相殺を、
+任意ペアリングの誘導置換へ移す構成である。追加コードは Lean 4.19.0 /
+Mathlib 4.19.0 で未ビルドのため、**未検証**。既存定義・定理文は変更せず、
+`error/` 配下にも変更を加えていない。
