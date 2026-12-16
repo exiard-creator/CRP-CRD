@@ -1210,8 +1210,10 @@ Theorem 13.4 は Definition 13.3 の非零線形 return `Λ²V* → V*` が全�
 重要な範囲制限：原論文 Proposition 16.5 が直接扱うのは二量子ビットのみであり、任意個の qubit への拡張は標準 SU(2) テンソル表現を追加仮定する数学的拡張である。今回の多重度モジュールは完全可約性・Clebsch–Gordan 分解と重み空間次元をデータとして明示的に受け取る条件付き character-counting であり、bit-string 上の具体的な同時 SU(2) 作用の分解や singlet 部分空間の基底を構成したものではない。この解析・表現論的接続は未実装として区別する。
 
 
-### §16 有限 qubit 上の具体的 SU(2) 作用（追加コード／ビルド未検証）
+### §16 有限 qubit 上の具体的 SU(2) 作用と singlet 不変性（追加コード／ビルド未検証）
 
-- `FiniteQubitSU2Action.lean`：`Matrix.specialUnitaryGroup (Fin 2) ℂ` を具体的な SU(2) 行列群として使用し、Mathlib から群演算を継承する。二量子ビット計算基底上の対角作用を Kronecker 積 (U\otimes U) で定義し、単位元が恒等作用になることを証明する。
-- 群準同型性と singlet 不変性はこの段階では主張していない。次の作業で扱う。
+- `FiniteQubitSU2Action.lean`：`Matrix.specialUnitaryGroup (Fin 2) ℂ` を具体的な SU(2) 行列群として使用し、Mathlib から群演算を継承する。二量子ビット計算基底上の対角作用を Kronecker 積 (U\otimes U) で定義する。
+- 混合積性質 `(UV)⊗(UV)=(U⊗U)(V⊗V)` と、それに対応する作用の合成則（`U*V` の作用は `V` の作用の後に `U` の作用を適用したもの）を証明する。
+- 計算基底 singlet `|01⟩−|10⟩` を定義し、任意の SU(2) 元がこれを不変に保つことを `det U=1` と 2×2 行列式の公式から証明する。
+- 任意個の qubit における不変部分空間の基底構成・分類は、この二量子ビット結果には含まれない。
 - この追加は Lean 4.19.0 / Mathlib 4.19.0 の全体ビルド前であり、**未検証**である。

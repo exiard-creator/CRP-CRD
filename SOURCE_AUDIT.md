@@ -2765,15 +2765,20 @@ No theorem connects the pure-power algebra or Fermat equation to a spatial-dimen
 The paper's Proposition 16.5 proves uniqueness of the invariant normalized state only for two qubits. The arbitrary-n extension uses the additional standard spin-half tensor-product SU(2) representation assumptions stated above; it is not attributed to the paper as a proved claim. All post-`ed97643` code remains unverified pending a local Lean 4.19.0 / Mathlib 4.19.0 build. Existing declarations are unchanged and `error/` remains user-managed and untouched.
 
 
-### §16 — concrete two-qubit SU(2) action (unverified)
+### §16 — concrete two-qubit SU(2) action and singlet invariance (unverified)
 
 `FiniteQubitSU2Action.lean` defines SU(2) as
 `Matrix.specialUnitaryGroup (Fin 2) ℂ`, inheriting its group
-operations from Mathlib. It defines the simultaneous action on the
-two-qubit computational tensor coordinates by the Kronecker matrix
-(U\otimes U), and proves that the identity group element acts as
-the identity operator. The multiplication/representation law and
-singlet invariance are not claimed in this batch. This module is
-**unverified** pending the repository's Lean 4.19.0 / Mathlib 4.19.0
-build. No existing declarations are modified; `error/` remains
-untouched.
+operations from Mathlib. The two-qubit diagonal action is the
+Kronecker matrix (U\otimes U). The module proves the Kronecker
+mixed-product identity `(UV)⊗(UV)=(U⊗U)(V⊗V)` and the
+corresponding representation law: the action of `U*V` is `U`
+acting after `V`. It defines the unnormalized computational
+singlet `|01⟩−|10⟩` and proves that every SU(2) element fixes it,
+using `det U=1` and the explicit 2×2 determinant formula.
+
+These are finite two-qubit matrix statements. They do not by
+themselves construct a basis or classify the invariant subspace for
+arbitrary numbers of qubits. The module is **unverified** pending
+the repository's Lean 4.19.0 / Mathlib 4.19.0 build. No existing
+mathematical declarations are modified; `error/` remains untouched.

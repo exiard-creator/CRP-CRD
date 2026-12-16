@@ -7,11 +7,12 @@ This module introduces the concrete special-unitary matrix group on
 the two-dimensional complex computational space and its diagonal
 Kronecker action on the two-qubit tensor coordinates.
 
-The identity element is proved to act as the identity. The group
-homomorphism law and invariance of the singlet are deliberately left
-for the next batch.
+It proves the Kronecker mixed-product identity for this diagonal
+action, the representation law (multiplication acts by composition),
+and invariance of the computational two-qubit singlet. Singlet
+invariance uses the determinant-one component of the SU(2) condition.
 
-UNVERIFIED: this addition has not yet been checked by the project's
+UNVERIFIED: these additions have not yet been checked by the project's
 Lean 4.19.0 / Mathlib 4.19.0 build.
 -/
 
@@ -42,5 +43,71 @@ theorem finiteTwoQubitDiagonalSU2Action_one
   funext x
   simp [finiteTwoQubitDiagonalSU2Action, Matrix.mulVec,
     Matrix.kronecker]
+
+/-- The mixed-product identity for the diagonal Kronecker action:
+(UV) ⊗ (UV) = (U ⊗ U)(V ⊗ V). -/
+theorem finiteTwoQubitDiagonalSU2Action_kronecker_mul
+    (U V : FiniteQubitSU2) :
+    Matrix.kronecker
+        ((U * V : FiniteQubitSU2) : Matrix (Fin 2) (Fin 2) ℂ)
+        ((U * V : FiniteQubitSU2) : Matrix (Fin 2) (Fin 2) ℂ) =
+      Matrix.kronecker (U : Matrix (Fin 2) (Fin 2) ℂ)
+        (U : Matrix (Fin 2) (Fin 2) ℂ) *
+      Matrix.kronecker (V : Matrix (Fin 2) (Fin 2) ℂ)
+        (V : Matrix (Fin 2) (Fin 2) ℂ) := by
+  change Matrix.kronecker
+      ((U : Matrix (Fin 2) (Fin 2) ℂ) *
+        (V : Matrix (Fin 2) (Fin 2) ℂ))
+      ((U : Matrix (Fin 2) (Fin 2) ℂ) *
+        (V : Matrix (Fin 2) (Fin 2) ℂ)) = _
+  exact Matrix.mul_kronecker_mul
+    (U : Matrix (Fin 2) (Fin 2) ℂ)
+    (V : Matrix (Fin 2) (Fin 2) ℂ)
+    (U : Matrix (Fin 2) (Fin 2) ℂ)
+    (V : Matrix (Fin 2) (Fin 2) ℂ)
+
+/-- Multiplication in SU(2) acts by composition:
+the action of U * V is U acting after V. -/
+theorem finiteTwoQubitDiagonalSU2Action_mul
+    (U V : FiniteQubitSU2) (ψ : FiniteTwoQubitTensorState) :
+    finiteTwoQubitDiagonalSU2Action (U * V) ψ =
+      finiteTwoQubitDiagonalSU2Action U
+        (finiteTwoQubitDiagonalSU2Action V ψ) := by
+  simp only [finiteTwoQubitDiagonalSU2Action]
+  rw [← Matrix.mulVec_mulVec,
+    finiteTwoQubitDiagonalSU2Action_kronecker_mul]
+
+/-- The unnormalized computational two-qubit singlet
+|01⟩ − |10⟩ in pair-indexed tensor coordinates. -/
+def finiteTwoQubitSU2Singlet : FiniteTwoQubitTensorState :=
+  fun x => if x = (0, 1) then 1 else if x = (1, 0) then -1 else 0
+
+/-- Coordinate formula for the diagonal action on the singlet.
+The antisymmetric two-index expression is the 2×2 determinant. -/
+theorem finiteTwoQubitDiagonalSU2Action_singlet_apply
+    (U : FiniteQubitSU2) (i j : Fin 2) :
+    finiteTwoQubitDiagonalSU2Action U finiteTwoQubitSU2Singlet (i, j) =
+      (U : Matrix (Fin 2) (Fin 2) ℂ) i 0 *
+          (U : Matrix (Fin 2) (Fin 2) ℂ) j 1 -
+        (U : Matrix (Fin 2) (Fin 2) ℂ) i 1 *
+          (U : Matrix (Fin 2) (Fin 2) ℂ) j 0 := by
+  simp [finiteTwoQubitDiagonalSU2Action, finiteTwoQubitSU2Singlet,
+    Matrix.mulVec, Matrix.kronecker, Fintype.sum_prod_type,
+    Fin.sum_univ_succ] <;> ring
+
+/-- Every SU(2) element fixes the two-qubit singlet. The proof uses
+det(U)=1, which is the special-unitary condition. -/
+theorem finiteTwoQubitDiagonalSU2Action_singlet
+    (U : FiniteQubitSU2) :
+    finiteTwoQubitDiagonalSU2Action U finiteTwoQubitSU2Singlet =
+      finiteTwoQubitSU2Singlet := by
+  have hdet :
+      (U : Matrix (Fin 2) (Fin 2) ℂ).det = 1 :=
+    (Matrix.mem_specialUnitaryGroup_iff.mp U.property).2
+  funext x
+  rcases x with ⟨i, j⟩
+  rw [finiteTwoQubitDiagonalSU2Action_singlet_apply]
+  fin_cases i <;> fin_cases j <;>
+    simp [finiteTwoQubitSU2Singlet, Matrix.det_fin_two, hdet] <;> ring
 
 end CRPCRD
