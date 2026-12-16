@@ -345,6 +345,76 @@ theorem finiteQubitOneCount_update_zero
     · simp [hji, Function.update]
   simp [finiteQubitOneCount, hset, h]
 
+
+/-! ### Preservation and shifting of weight layers under E and F -/
+
+/-- E maps the m-th weight subspace into the (m-1)-st weight
+subspace whenever m is positive. Each nonzero summand comes from
+a string with one additional one-bit. -/
+theorem finiteQubitLadderE_maps_weight
+    {n m : Nat} (hm : 0 < m)
+    (v : finiteQubitWeightSubspace n m) :
+    finiteQubitLadderE n v.1 ∈
+      finiteQubitWeightSubspace n (m - 1) := by
+  change ∀ x : FiniteQubitBitString n,
+    finiteQubitOneCount n x ≠ m - 1 →
+      finiteQubitLadderE n v.1 x = 0
+  intro x hx
+  unfold finiteQubitLadderE
+  apply Finset.sum_eq_zero
+  intro i hi
+  by_cases hxi : x i = 0
+  · have hcount := finiteQubitOneCount_update_one x i hxi
+    have hinput :
+        finiteQubitOneCount n (Function.update x i 1) ≠ m := by
+      intro heq
+      apply hx
+      omega
+    simp [hxi, v.2 (Function.update x i 1) hinput]
+  · simp [hxi]
+
+/-- F maps the m-th weight subspace into the (m+1)-st weight
+subspace. Each nonzero summand comes from a string with one fewer
+one-bit than the output string. -/
+theorem finiteQubitLadderF_maps_weight
+    {n m : Nat} (v : finiteQubitWeightSubspace n m) :
+    finiteQubitLadderF n v.1 ∈
+      finiteQubitWeightSubspace n (m + 1) := by
+  change ∀ x : FiniteQubitBitString n,
+    finiteQubitOneCount n x ≠ m + 1 →
+      finiteQubitLadderF n v.1 x = 0
+  intro x hx
+  unfold finiteQubitLadderF
+  apply Finset.sum_eq_zero
+  intro i hi
+  by_cases hxi : x i = 1
+  · have hcount := finiteQubitOneCount_update_zero x i hxi
+    have hinput :
+        finiteQubitOneCount n (Function.update x i 0) ≠ m := by
+      intro heq
+      apply hx
+      omega
+    simp [hxi, v.2 (Function.update x i 0) hinput]
+  · simp [hxi]
+
+/-- E annihilates the zero-one-bit weight subspace: there is no
+weight layer with one fewer one-bit, and every potential input
+coordinate is outside the zero-bit support. -/
+theorem finiteQubitLadderE_zero_weight
+    {n : Nat} (v : finiteQubitWeightSubspace n 0) :
+    finiteQubitLadderE n v.1 = 0 := by
+  funext x
+  unfold finiteQubitLadderE
+  apply Finset.sum_eq_zero
+  intro i hi
+  by_cases hxi : x i = 0
+  · have hcount := finiteQubitOneCount_update_one x i hxi
+    have hinput :
+        finiteQubitOneCount n (Function.update x i 1) ≠ 0 := by
+      omega
+    simp [hxi, v.2 (Function.update x i 1) hinput]
+  · simp [hxi]
+
 /-! ### Commutation of updates at distinct sites -/
 
 /-- Updating two distinct bit positions is independent of update order. -/
