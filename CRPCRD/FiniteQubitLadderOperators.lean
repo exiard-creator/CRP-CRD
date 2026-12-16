@@ -20,7 +20,7 @@ UNVERIFIED: this module has not been checked by the project's Lean
 H-annihilation, [H,E] = 2E, and [H,F] = -2F are source-level
 work only; local type checking remains pending. The [E,F] = H calculation
 has its double-sum expansions and off-diagonal term cancellation recorded;
-the full [E,F] = H commutator is now recorded as a source-level theorem; local type checking remains pending. The weight-index cardinality and weight-subspace dimension are now stated via the powerset-cardinality equivalence; local type checking remains pending. The general finite-profile componentwise-maximality lemma is now added by maximizing the coordinate sum; local type checking remains pending. The linear independence of noncrossing paired singlets with pairwise distinct Dyck-prefix profiles is now added by the maximal-profile triangular-coordinate argument; local type checking remains pending. The Dyck-word subtype of semilength k and its Catalan cardinality are now connected to Mathlib's DyckWord development; local type checking remains pending.
+the full [E,F] = H commutator is now recorded as a source-level theorem; local type checking remains pending. The weight-index cardinality and weight-subspace dimension are now stated via the powerset-cardinality equivalence; local type checking remains pending. The general finite-profile componentwise-maximality lemma is now added by maximizing the coordinate sum; local type checking remains pending. The linear independence of noncrossing paired singlets with pairwise distinct Dyck-prefix profiles is now added by the maximal-profile triangular-coordinate argument; local type checking remains pending. The Dyck-word subtype of semilength k and its Catalan cardinality are now connected to Mathlib's DyckWord development; the outer first-return endpoint and its balance/minimality properties are also recorded; local type checking remains pending.
 No existing definitions or theorem statements are changed.
 -/
 
@@ -3071,5 +3071,52 @@ theorem finiteQubitDyckWordType_card_eq_choose_sub (k : Nat) :
         _ = k * catalan k + catalan k := by rw [Nat.succ_mul]
     omega
   rw [finiteQubitDyckWordType_card, hsub]
+
+
+/-! ### First-return endpoint of a Dyck word
+
+Mathlib's `DyckWord.firstReturn` gives the first index at which the
+prefix beginning at the initial `U` returns to equal numbers of
+`U` and `D`. This is the outermost matching right endpoint in the
+stack interpretation. The recursive matching of the interior and
+exterior subwords is a subsequent step.
+-/
+
+/-- The right endpoint matched with the initial left endpoint of a
+nonempty Dyck word, given by its first return. -/
+def finiteQubitDyckWordOuterRightEndpoint (w : DyckWord) : Nat :=
+  w.firstReturn
+
+/-- The outer right endpoint is a valid position and is strictly
+to the right of the initial left endpoint. -/
+theorem finiteQubitDyckWordOuterRightEndpoint_bounds
+    (w : DyckWord) (hw : w ≠ 0) :
+    0 < finiteQubitDyckWordOuterRightEndpoint w ∧
+      finiteQubitDyckWordOuterRightEndpoint w < w.toList.length := by
+  exact ⟨DyckWord.firstReturn_pos hw,
+    DyckWord.firstReturn_lt_length hw⟩
+
+/-- The prefix ending at the outer right endpoint is balanced. -/
+theorem finiteQubitDyckWordOuterRightEndpoint_balanced
+    (w : DyckWord) (hw : w ≠ 0) :
+    (w.toList.take (finiteQubitDyckWordOuterRightEndpoint w + 1)).count U =
+      (w.toList.take (finiteQubitDyckWordOuterRightEndpoint w + 1)).count D := by
+  exact DyckWord.count_take_firstReturn_add_one hw
+
+/-- No earlier nonempty prefix has returned to balance; its number
+of U steps is strictly greater than its number of D steps. -/
+theorem finiteQubitDyckWordOuterRightEndpoint_minimal
+    (w : DyckWord) {i : Nat}
+    (hi : i < finiteQubitDyckWordOuterRightEndpoint w) :
+    (w.toList.take (i + 1)).count D <
+      (w.toList.take (i + 1)).count U := by
+  exact DyckWord.count_D_lt_count_U_of_lt_firstReturn hi
+
+/-- The initial position of a nonempty Dyck word is the left endpoint
+(U) of the outermost matched pair. -/
+theorem finiteQubitDyckWord_outer_left_endpoint
+    (w : DyckWord) (hw : w ≠ 0) :
+    w.toList.head (DyckWord.toList_ne_nil.mpr hw) = U := by
+  exact DyckWord.head_eq_U w hw
 
 end CRPCRD
