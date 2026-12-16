@@ -1284,3 +1284,26 @@ Lean 4.19.0 / Mathlib 4.19.0 で未ビルド。
 `finiteQubitStandardPairingSinglet_invariant` connects the previously added pairwise action-term factorization, the finite sum/product decomposition, and the local two-qubit singlet contraction. For each component x, it expands the matrix-vector product as a sum over y, rewrites each summand as a product over adjacent pairs, separates the sum into a product of pairwise double sums, and applies the local contraction at each pair. The resulting product is exactly the standard-pairing singlet component at x.
 
 This is a finite-dimensional algebraic result for the explicitly defined componentwise diagonal action and the adjacent-pairing singlet. It is an extension beyond the paper's two-qubit Proposition 16.5. The theorem has **not** been checked by a Lean 4.19.0 / Mathlib 4.19.0 build; all additions after verified baseline `ed97643` remain unverified. Existing declarations are unchanged and the user-managed `error/` directory remains untouched.
+
+
+### §16 中央重み層の E-kernel と無限小不変部分空間（コード追加・未検証）
+
+FiniteQubitLadderOperators.lean に、2k qubit の重み層 k で
+E v = 0 なら F v = 0 となる補題を追加した。既存のノルム恒等式
+‖Fv‖² − ‖Ev‖² = ⟨Hv,v⟩ と、中央重み層で H v = 0 となる事実を用いる。
+さらに、重み層 k における E の核が E・F・H 全ての共通核
+（無限小不変部分空間）と一致すること、およびその次元が
+C(2k,k) − C(2k,k+1) であることを形式化した。
+
+既存 FiniteQubitSingletMultiplicity.lean の公式は、完全可約性と
+重み多重度データを仮定する条件付き character-counting のままである。
+今回の具体 bit-string 計算は、その仮定のうち重み多重度
+（中央重みと隣接重みの二項係数次元）を具体的に与える。
+一方、完全可約性そのものや、具体的 SU(2) 表現の既約分解は今回証明していない。
+したがって条件付き公式の完全可約性仮定まで除去したとは扱わない。
+
+また、原論文 Proposition 16.5 が直接述べるのは二量子ビットの場合である。
+任意の 2k qubit への一般化はその命題の範囲を超える追加の表現論的拡張であり、
+本モジュールの有限 bit-string / E・F・H 計算と、群全体の SU(2) 表現論上の
+完全可約性の証明を混同しない。追加コードは Lean 4.19.0 / Mathlib 4.19.0
+で未ビルドのため、未検証である。

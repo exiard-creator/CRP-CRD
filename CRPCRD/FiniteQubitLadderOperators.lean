@@ -1686,4 +1686,150 @@ theorem finiteQubitLadderE_kernel_finrank_choose_symmetric
     finiteQubitChoose_middle_adjacent_symm k hk]
 
 
+
+/-! ### The middle-weight E-kernel is the infinitesimal invariant space -/
+
+/-- On the middle weight layer of a 2k-qubit system, E-annihilation
+forces F-annihilation. The norm identity gives
+‖F v‖² - ‖E v‖² = ⟨H v,v⟩; both the E term and the H term vanish
+on the stated hypotheses. -/
+theorem finiteQubitLadderE_zero_implies_F_zero_on_middle_weight
+    (k : Nat) (v : finiteQubitWeightSubspace (2 * k) k)
+    (hE : finiteQubitLadderE (2 * k) v.1 = 0) :
+    finiteQubitLadderF (2 * k) v.1 = 0 := by
+  have hH : finiteQubitLadderH (2 * k) v.1 = 0 := by
+    have h := finiteQubitLadderH_weight_subspace v
+    simpa using h
+  have hid := finiteQubitLadder_norm_identity (2 * k) v.1
+  rw [hE, hH] at hid
+  have hnorm :
+      finiteQubitInnerProduct (2 * k)
+        (finiteQubitLadderF (2 * k) v.1)
+        (finiteQubitLadderF (2 * k) v.1) = 0 := by
+    simpa [finiteQubitInnerProduct] using hid
+  have hsum :
+      (∑ x : FiniteQubitBitString (2 * k),
+        (finiteQubitLadderF (2 * k) v.1 x).re ^ 2 +
+          (finiteQubitLadderF (2 * k) v.1 x).im ^ 2) = 0 := by
+    rw [← finiteQubitInnerProduct_self_re]
+    exact congrArg Complex.re hnorm
+  funext x
+  have hle :
+      (finiteQubitLadderF (2 * k) v.1 x).re ^ 2 +
+        (finiteQubitLadderF (2 * k) v.1 x).im ^ 2 ≤
+        ∑ y : FiniteQubitBitString (2 * k),
+          (finiteQubitLadderF (2 * k) v.1 y).re ^ 2 +
+            (finiteQubitLadderF (2 * k) v.1 y).im ^ 2 :=
+    Finset.single_le_sum
+      (fun y hy => add_nonneg (sq_nonneg _) (sq_nonneg _))
+      (Finset.mem_univ x)
+  rw [hsum] at hle
+  have hre : (finiteQubitLadderF (2 * k) v.1 x).re = 0 := by
+    nlinarith [sq_nonneg (finiteQubitLadderF (2 * k) v.1 x).re,
+      sq_nonneg (finiteQubitLadderF (2 * k) v.1 x).im]
+  have him : (finiteQubitLadderF (2 * k) v.1 x).im = 0 := by
+    nlinarith [sq_nonneg (finiteQubitLadderF (2 * k) v.1 x).re,
+      sq_nonneg (finiteQubitLadderF (2 * k) v.1 x).im]
+  exact Complex.ext hre him
+
+/-- The middle-weight vectors annihilated by all three ladder
+operators E, F, and H. This is the infinitesimal-invariant subspace
+inside the weight-k layer of the 2k-qubit representation. -/
+def finiteQubitMiddleWeightInfinitesimalInvariantSubspace
+    (k : Nat) :
+    Submodule ℂ (finiteQubitWeightSubspace (2 * k) k) where
+  carrier := {v |
+    finiteQubitLadderE (2 * k) v.1 = 0 ∧
+    finiteQubitLadderF (2 * k) v.1 = 0 ∧
+    finiteQubitLadderH (2 * k) v.1 = 0}
+  zero_mem' := by
+    simp
+  add_mem' := by
+    intro v w hv hw
+    constructor
+    · have hEadd :
+        finiteQubitLadderE (2 * k) (v.1 + w.1) =
+          finiteQubitLadderE (2 * k) v.1 +
+            finiteQubitLadderE (2 * k) w.1 := by
+        change finiteQubitLadderELinearMap (2 * k) (v.1 + w.1) =
+          finiteQubitLadderELinearMap (2 * k) v.1 +
+            finiteQubitLadderELinearMap (2 * k) w.1
+        exact map_add _ _ _
+      rw [hEadd, hv.1, hw.1, zero_add]
+    constructor
+    · have hFadd :
+        finiteQubitLadderF (2 * k) (v.1 + w.1) =
+          finiteQubitLadderF (2 * k) v.1 +
+            finiteQubitLadderF (2 * k) w.1 := by
+        change finiteQubitLadderFLinearMap (2 * k) (v.1 + w.1) =
+          finiteQubitLadderFLinearMap (2 * k) v.1 +
+            finiteQubitLadderFLinearMap (2 * k) w.1
+        exact map_add _ _ _
+      rw [hFadd, hv.2.1, hw.2.1, zero_add]
+    · have hadd :
+        finiteQubitLadderH (2 * k) (v.1 + w.1) =
+          finiteQubitLadderH (2 * k) v.1 +
+            finiteQubitLadderH (2 * k) w.1 := by
+        funext x
+        simp [finiteQubitLadderH, add_mul]
+      rw [hadd, hv.2.2, hw.2.2, add_zero]
+  smul_mem' := by
+    intro c v hv
+    constructor
+    · have hEsmul :
+        finiteQubitLadderE (2 * k) (c • v.1) =
+          c • finiteQubitLadderE (2 * k) v.1 := by
+        change finiteQubitLadderELinearMap (2 * k) (c • v.1) =
+          c • finiteQubitLadderELinearMap (2 * k) v.1
+        exact map_smul _ _ _
+      rw [hEsmul, hv.1, smul_zero]
+    constructor
+    · have hFsmul :
+        finiteQubitLadderF (2 * k) (c • v.1) =
+          c • finiteQubitLadderF (2 * k) v.1 := by
+        change finiteQubitLadderFLinearMap (2 * k) (c • v.1) =
+          c • finiteQubitLadderFLinearMap (2 * k) v.1
+        exact map_smul _ _ _
+      rw [hFsmul, hv.2.1, smul_zero]
+    · have hsmul :
+        finiteQubitLadderH (2 * k) (c • v.1) =
+          c • finiteQubitLadderH (2 * k) v.1 := by
+        funext x
+        simp [finiteQubitLadderH, smul_eq_mul]
+        ring
+      rw [hsmul, hv.2.2, smul_zero]
+
+/-- In the middle weight layer, the E-kernel is exactly the common
+kernel of E, F, and H. Thus E-annihilation is equivalent there to
+infinitesimal SU(2)-invariance. -/
+theorem finiteQubitMiddleWeightEKernel_eq_infinitesimalInvariant
+    (k : Nat) (hk : 0 < k) :
+    LinearMap.ker (finiteQubitLadderEWeightMap k hk) =
+      finiteQubitMiddleWeightInfinitesimalInvariantSubspace k := by
+  ext v
+  constructor
+  · intro hv
+    have hE := congrArg Subtype.val hv
+    change finiteQubitLadderE (2 * k) v.1 = 0 at hE
+    have hF :=
+      finiteQubitLadderE_zero_implies_F_zero_on_middle_weight k v hE
+    have hH := finiteQubitLadderH_weight_subspace v
+    have hH' : finiteQubitLadderH (2 * k) v.1 = 0 := by
+      simpa using hH
+    exact ⟨hE, hF, hH'⟩
+  · intro hv
+    apply Subtype.ext
+    exact hv.1
+
+/-- The infinitesimal-invariant subspace in the middle weight layer
+has dimension C(2k,k) - C(2k,k+1), by its equality with the E-kernel. -/
+theorem finiteQubitMiddleWeightInfinitesimalInvariant_finrank
+    (k : Nat) (hk : 0 < k) :
+    Module.finrank ℂ
+        (finiteQubitMiddleWeightInfinitesimalInvariantSubspace k) =
+      Nat.choose (2 * k) k - Nat.choose (2 * k) (k + 1) := by
+  rw [← finiteQubitMiddleWeightEKernel_eq_infinitesimalInvariant k hk]
+  exact finiteQubitLadderE_kernel_finrank_choose_symmetric k hk
+
+
 end CRPCRD

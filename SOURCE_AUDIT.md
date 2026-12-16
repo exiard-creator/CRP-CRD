@@ -3048,3 +3048,45 @@ does not yet prove the three commutator identities, the E/F/H annihilation
 of the standard pairing singlet, or the binomial dimension formula. Those
 are separate next proof obligations. This addition is unverified pending a
 local Lean 4.19.0 / Mathlib 4.19.0 build.
+
+
+## 2026-12-16 — §16 中央重み層の無限小不変部分空間への接続（未検証）
+
+### 追加した具体計算
+
+CRPCRD/FiniteQubitLadderOperators.lean に以下を追加した。
+
+- finiteQubitLadderE_zero_implies_F_zero_on_middle_weight：
+  重み層 k の v について E v = 0 なら F v = 0。既存のノルム恒等式と
+  finiteQubitLadderH_weight_subspace から中央重みで H v = 0 となることを使い、
+  Fv の二乗ノルムがゼロであることを座標ごとの実部・虚部に分解して示す。
+- finiteQubitMiddleWeightInfinitesimalInvariantSubspace：
+  重み層 k の内部で E v = F v = H v = 0 を満たす部分空間を定義した。
+- finiteQubitMiddleWeightEKernel_eq_infinitesimalInvariant：
+  上記部分空間と E の核が一致することを証明した。
+- finiteQubitMiddleWeightInfinitesimalInvariant_finrank：
+  その次元が C(2k,k) - C(2k,k+1) であることを、既存の核次元定理に接続した。
+
+### 既存の条件付き多重度公式との関係
+
+FiniteQubitSingletMultiplicity.lean の finiteEvenQubit_singlet_multiplicity は、
+FiniteEvenQubitSU2WeightData に符号化された完全可約性・重み多重度を仮定する
+条件付き公式であり、今回その既存構造体や定理文は変更していない。
+
+今回の具体計算で置き換えられるのは、重み多重度に関する仮定である。
+bit-string の重み層の次元が C(2k,k)、隣接する重み層の次元が
+C(2k,k+1) であることは既存の座標基底・二項係数次元定理で具体的に計算され、
+中央層の E-kernel（同値に E,F,H の共通核）の次元差も今回接続した。
+ただし、完全可約性・既約分解を今回の具体計算だけから導いたわけではない。
+したがって既存の条件付き character-counting 公式の完全可約性仮定は残る。
+
+原論文 Proposition 16.5 の直接の範囲は二量子ビットである。
+任意の 2k qubit への一般化は Proposition 16.5 自体の主張ではなく、
+追加の表現論的拡張として扱う。具体的な有限 bit-string 上の E・F・H の計算と、
+任意 k の SU(2) 表現の完全可約性・既約分解を示す表現論的議論は別の課題である。
+
+### 検証状態
+
+この追加はコード上の証明・文書接続であり、Lean 4.19.0 / Mathlib 4.19.0 の
+型検査・ビルドは未実行。未検証として扱う。既存モジュールの定義・主張は変更せず、
+error/ 配下も変更していない。
