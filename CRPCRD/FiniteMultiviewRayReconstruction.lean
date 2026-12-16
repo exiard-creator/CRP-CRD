@@ -221,7 +221,7 @@ def finiteVisibilityRayInformation {n : ℕ}
     D.visibility q •
       ((finiteRayTransverseProjection (D.direction q)).comp
         ((D.precision q).apply.comp
-          (finiteRayTransverseProjection (D.direction q)))
+          (finiteRayTransverseProjection (D.direction q))))
 
 /-- b_occ = Σ_q π_q P_qᵀ W_q(P_q c_q+e_q). -/
 def finiteVisibilityRayRightHandSide {n : ℕ}
@@ -840,7 +840,6 @@ theorem finiteVisibilityRayObjective_eq_normalObjective_add_constant
           Finset.sum_sub_distrib, mul_add, mul_sub]
         ring]
   rw [← hH, ← hb]
-  ring
 
 /-- A zero transverse component implies parallelism of the ray and
 the displacement. -/
@@ -1208,7 +1207,7 @@ def finiteVisibilityGaussianInformationModel
     D.visibility q •
       ((finiteRayTransverseProjection (D.direction q)).comp
         ((D.precision q).apply.comp
-          (finiteRayTransverseProjection (D.direction q)))
+          (finiteRayTransverseProjection (D.direction q))))
   rayScoreCovariance q :=
     D.visibility q •
       ((finiteRayTransverseProjection (D.direction q)).comp
@@ -1304,7 +1303,7 @@ theorem finiteVec3EuclideanOperator_rayleigh_lower_bound
       mul_comm, mul_left_comm, mul_assoc]
   have hmin (i : Fin 3) :
       hT.eigenvalues hn 2 ≤ hT.eigenvalues hn i :=
-    hT.eigenvalues_antitone hn (Fin.le_last i)
+    (LinearMap.IsSymmetric.eigenvalues_antitone hT hn) (Fin.le_last i)
   calc
     hT.eigenvalues hn 2 * inner v v =
         hT.eigenvalues hn 2 * ∑ i : Fin 3, c i ^ 2 := by rw [hnorm]
