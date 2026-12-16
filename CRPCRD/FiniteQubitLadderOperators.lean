@@ -3527,7 +3527,8 @@ theorem finiteQubitDyckPairingPlan_endpoints_nodup
             x ∉ (inside.endpoints.map (fun a => a + 1) ++
               outside.endpoints.map (fun a => a + L + 2)) := by
         intro x hxOuter hxRest
-        rcases List.mem_cons.mp hxOuter with hzero | hlast
+        simp only [List.mem_cons, List.mem_singleton] at hxOuter
+        rcases hxOuter with hzero | hlast
         · subst x
           rcases List.mem_append.mp hxRest with hIn | hOut
           · obtain ⟨a, ha, hax⟩ := List.mem_map.mp hIn
