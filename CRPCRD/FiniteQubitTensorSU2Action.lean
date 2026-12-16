@@ -10,7 +10,7 @@ It proves that the identity element of SU(2) gives the identity matrix.
 
 UNVERIFIED: this addition has not yet been checked by the project's
 Lean 4.19.0 / Mathlib 4.19.0 build. It proves the identity and composition
-laws; standard even-qubit singlet invariance is not included in this batch.
+laws and the standard adjacent-pairing singlet invariance theorem. All additions remain unverified.
 -/
 
 namespace CRPCRD
@@ -266,6 +266,66 @@ theorem finiteQubitPairing_actionTerm_factorization
             finiteTwoQubitSU2Singlet]
           fin_cases (y ⟨2 * j.val, by omega⟩) <;>
             fin_cases (y ⟨2 * j.val + 1, by omega⟩) <;> norm_num
+
+
+
+/-- The standard adjacent-pairing singlet on any finite even number
+of qubits is invariant under the componentwise diagonal SU(2) action.
+The proof expands the matrix-vector product, factors each summand
+pairwise, separates the finite sum by adjacent pairs, and applies the
+two-qubit singlet contraction independently at every pair. -/
+theorem finiteQubitStandardPairingSinglet_invariant
+    (k : Nat) (U : FiniteQubitSU2) :
+    finiteQubitDiagonalSU2Matrix (2 * k) U *ᵥ
+        finiteQubitStandardPairingSinglet k =
+      finiteQubitStandardPairingSinglet k := by
+  classical
+  ext x
+  simp only [Matrix.mulVec, finiteQubitDiagonalSU2Matrix]
+  calc
+    (∑ y : FiniteQubitBitString (2 * k),
+        (∏ i : Fin (2 * k),
+          (U : Matrix (Fin 2) (Fin 2) ℂ) (x i) (y i)) *
+          finiteQubitStandardPairingSinglet k y) =
+      ∑ y : FiniteQubitBitString (2 * k),
+        ∏ j : Fin k,
+          ((U : Matrix (Fin 2) (Fin 2) ℂ)
+              (x ⟨2 * j.val, by omega⟩)
+              (y ⟨2 * j.val, by omega⟩) *
+            (U : Matrix (Fin 2) (Fin 2) ℂ)
+              (x ⟨2 * j.val + 1, by omega⟩)
+              (y ⟨2 * j.val + 1, by omega⟩) *
+            finiteTwoQubitSU2Singlet
+              (y ⟨2 * j.val, by omega⟩,
+               y ⟨2 * j.val + 1, by omega⟩)) := by
+        apply Finset.sum_congr rfl
+        intro y hy
+        exact finiteQubitPairing_actionTerm_factorization k U x y
+    _ = ∏ j : Fin k,
+          ∑ a : Fin 2, ∑ b : Fin 2,
+            ((U : Matrix (Fin 2) (Fin 2) ℂ)
+                (x ⟨2 * j.val, by omega⟩) a *
+              (U : Matrix (Fin 2) (Fin 2) ℂ)
+                (x ⟨2 * j.val + 1, by omega⟩) b *
+              finiteTwoQubitSU2Singlet (a, b)) := by
+        exact finiteQubitPairing_sum_prod k (fun j a b =>
+          (U : Matrix (Fin 2) (Fin 2) ℂ)
+              (x ⟨2 * j.val, by omega⟩) a *
+            (U : Matrix (Fin 2) (Fin 2) ℂ)
+              (x ⟨2 * j.val + 1, by omega⟩) b *
+            finiteTwoQubitSU2Singlet (a, b))
+    _ = ∏ j : Fin k,
+          finiteTwoQubitSU2Singlet
+            (x ⟨2 * j.val, by omega⟩,
+             x ⟨2 * j.val + 1, by omega⟩) := by
+        apply Finset.prod_congr rfl
+        intro j hj
+        exact finiteQubitPairSinglet_contraction U
+          (x ⟨2 * j.val, by omega⟩)
+          (x ⟨2 * j.val + 1, by omega⟩)
+    _ = finiteQubitStandardPairingSinglet k x := by
+        simp [finiteQubitStandardPairingSinglet,
+          finiteTwoQubitSU2Singlet]
 
 
 end CRPCRD

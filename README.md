@@ -1277,3 +1277,10 @@ k=1 で既存の二量子ビット singlet 成分と一致することを定理�
 隣接する二座標ごとの局所因子の積に書き換える補題である。
 これは一般 k 不変性証明において和分解補題を適用する前段階に当たる。
 Lean 4.19.0 / Mathlib 4.19.0 で未ビルド。
+
+
+### §16 — arbitrary even-qubit standard-pairing singlet invariance (pending build)
+
+`finiteQubitStandardPairingSinglet_invariant` connects the previously added pairwise action-term factorization, the finite sum/product decomposition, and the local two-qubit singlet contraction. For each component x, it expands the matrix-vector product as a sum over y, rewrites each summand as a product over adjacent pairs, separates the sum into a product of pairwise double sums, and applies the local contraction at each pair. The resulting product is exactly the standard-pairing singlet component at x.
+
+This is a finite-dimensional algebraic result for the explicitly defined componentwise diagonal action and the adjacent-pairing singlet. It is an extension beyond the paper's two-qubit Proposition 16.5. The theorem has **not** been checked by a Lean 4.19.0 / Mathlib 4.19.0 build; all additions after verified baseline `ed97643` remain unverified. Existing declarations are unchanged and the user-managed `error/` directory remains untouched.

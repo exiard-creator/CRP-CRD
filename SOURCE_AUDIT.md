@@ -2858,3 +2858,10 @@ dc53c92 時点の状態である。今回、添字再編成と和分解
 標準ペアリング singlet の積と合わせて、各ペアに局所的な二量子ビット
 singlet 縮約の被和項となる積へ書き換える。一般 k 不変性の証明は未完了。
 Lean 4.19.0 / Mathlib 4.19.0 のビルド前であり未検証。
+
+
+### §16 — general-k standard-pairing singlet invariance (pending build)
+
+Added `finiteQubitStandardPairingSinglet_invariant` in `FiniteQubitTensorSU2Action.lean`. The proof follows the componentwise calculation: expand `Matrix.mulVec`; apply `finiteQubitPairing_actionTerm_factorization` to each summand; apply `finiteQubitPairing_sum_prod` to exchange the sum over all bit strings with the product of pair-local double sums; then apply `finiteQubitPairSinglet_contraction` at every pair. The remaining product is the defining component of `finiteQubitStandardPairingSinglet`.
+
+This formalizes invariance for the concrete finite even-qubit componentwise action and standard adjacent-pairing state. It is an algebraic extension of, and must not be conflated with, the paper's two-qubit Proposition 16.5. The new theorem and all post-`ed97643` additions are **unverified** until a local Lean 4.19.0 / Mathlib 4.19.0 build. No existing declarations were changed; `error/` remains unchanged.
