@@ -496,7 +496,6 @@ theorem finiteQubitLadder_offDiagonal_term_eq
   have hij' : Function.update x j 0 i = 0 := by
     simp [Function.update, hij, hi]
   rw [if_pos hi, if_pos hji, if_pos hj, if_pos hij']
-  congr 1
   exact congrArg v (finiteQubit_update_comm x i j hij 1 0)
 
 
