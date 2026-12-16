@@ -17,9 +17,10 @@ number of one bits. Its coordinate delta vectors are defined explicitly.
 
 UNVERIFIED: this module has not been checked by the project's Lean
 4.19.0 / Mathlib 4.19.0 build. The standard-pairing singlet support-count,
-H-annihilation, and both [H,E] = 2E and [H,F] = -2F commutators
-are source-level work only; local type checking remains pending.
-The binomial dimension theorem remains a subsequent obligation.
+H-annihilation, [H,E] = 2E, and [H,F] = -2F are source-level
+work only; local type checking remains pending. The [E,F] = H calculation
+has its double-sum expansions and off-diagonal term cancellation recorded;
+the full commutator and binomial dimension theorem remain subsequent obligations.
 No existing definitions or theorem statements are changed.
 -/
 
@@ -442,6 +443,61 @@ theorem finiteQubitLadderHF_commutator
     rw [finiteQubitWeight_update_zero x i h]
     ring
   · simp [h]
+
+
+/-! ### Double-sum expansion and off-diagonal cancellation for [E,F] -/
+
+/-- Expand E(F v) at a component into its ordered pair of site indices. -/
+theorem finiteQubitLadderEF_doubleSum
+    (n : Nat) (v : FiniteQubitBitString n → ℂ)
+    (x : FiniteQubitBitString n) :
+    finiteQubitLadderE n (finiteQubitLadderF n v) x =
+      ∑ i : Fin n, ∑ j : Fin n,
+        if x i = 0 then
+          if Function.update x i 1 j = 1 then
+            v (Function.update (Function.update x i 1) j 0)
+          else 0
+        else 0 := by
+  rfl
+
+/-- Expand F(E v) at a component into its ordered pair of site indices. -/
+theorem finiteQubitLadderFE_doubleSum
+    (n : Nat) (v : FiniteQubitBitString n → ℂ)
+    (x : FiniteQubitBitString n) :
+    finiteQubitLadderF n (finiteQubitLadderE n v) x =
+      ∑ j : Fin n, ∑ i : Fin n,
+        if x j = 1 then
+          if Function.update x j 0 i = 0 then
+            v (Function.update (Function.update x j 0) i 1)
+          else 0
+        else 0 := by
+  rfl
+
+/-- For distinct sites, the mixed zero/one transition in E(F v)
+equals the corresponding transition in F(E v). This is the
+off-diagonal cancellation identity, using commutation of distinct
+coordinate updates. -/
+theorem finiteQubitLadder_offDiagonal_term_eq
+    {n : Nat} (v : FiniteQubitBitString n → ℂ)
+    (x : FiniteQubitBitString n) (i j : Fin n)
+    (hij : i ≠ j) (hi : x i = 0) (hj : x j = 1) :
+    (if x i = 0 then
+      if Function.update x i 1 j = 1 then
+        v (Function.update (Function.update x i 1) j 0)
+      else 0
+     else 0) =
+    (if x j = 1 then
+      if Function.update x j 0 i = 0 then
+        v (Function.update (Function.update x j 0) i 1)
+      else 0
+     else 0) := by
+  have hji : Function.update x i 1 j = 1 := by
+    simp [Function.update, hij, hj]
+  have hij' : Function.update x j 0 i = 0 := by
+    simp [Function.update, hij, hi]
+  rw [if_pos hi, if_pos hji, if_pos hj, if_pos hij']
+  congr 1
+  exact congrArg v (finiteQubit_update_comm x i j hij 1 0)
 
 
 end CRPCRD
