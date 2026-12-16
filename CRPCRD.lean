@@ -124,3 +124,4 @@ import CRPCRD.FiniteGeneralNaimarkIsometry
 import CRPCRD.FiniteGeneralKrausInstrument
 import CRPCRD.FiniteDensitySpectralMixture
 import CRPCRD.FiniteDensityAffineExtension
+import CRPCRD.FiniteDensityAffineLastWeight
