@@ -423,7 +423,7 @@ theorem finiteRayTransverseProjection_residual_expand
       _ = dot3 (P c) x := hxc
   rw [hlin]
   unfold normSq3
-  rw [multiview_dot3_sub_left, multiview_dot3_sub_right]
+  simp only [multiview_dot3_sub_left, multiview_dot3_sub_right]
   rw [hxx, hxc, hcx]
   ring
 
@@ -481,6 +481,7 @@ theorem finiteMultiviewRayObjective_eq_normalObjective_add_constant
       finiteMultiviewRayConstant D by
         simp [finiteMultiviewRayConstant, Finset.sum_add_distrib,
           Finset.sum_sub_distrib, mul_add, mul_sub]
+        rw [← Finset.sum_mul]
         ring]
   rw [← hH, ← hb]
   -- The preceding rewrites already normalize the scalar identity.
