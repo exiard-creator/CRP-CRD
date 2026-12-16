@@ -121,6 +121,39 @@ theorem finiteHermitian_trace_eq_realPart
   · simp [finiteHermitian_trace_im_eq_zero A hA]
 
 
+/-- Package the Hermitian component with its certified real trace. -/
+def finiteComplexifiedHermitianPart_realTrace
+    (A : Matrix ι ι ℂ) : FiniteHermitianRealTraceMatrix ι where
+  matrix := finiteComplexifiedHermitianPart A
+  hermitian := finiteComplexifiedHermitianPart_isHermitian A
+  traceReal := (Matrix.trace (finiteComplexifiedHermitianPart A)).re
+  trace_eq := finiteHermitian_trace_eq_realPart
+    (finiteComplexifiedHermitianPart A)
+    (finiteComplexifiedHermitianPart_isHermitian A)
+
+/-- Package the Hermitian matrix associated with the skew-Hermitian
+component with its certified real trace. -/
+def finiteComplexifiedSkewHermitianPart_realTrace
+    (A : Matrix ι ι ℂ) : FiniteHermitianRealTraceMatrix ι where
+  matrix := finiteComplexifiedSkewHermitianPart A
+  hermitian := finiteComplexifiedSkewHermitianPart_isHermitian A
+  traceReal := (Matrix.trace (finiteComplexifiedSkewHermitianPart A)).re
+  trace_eq := finiteHermitian_trace_eq_realPart
+    (finiteComplexifiedSkewHermitianPart A)
+    (finiteComplexifiedSkewHermitianPart_isHermitian A)
+
+/-- Complexification of the real-linear Hermitian readout, defined
+using the canonical Hermitian and skew-Hermitian-derived components. -/
+def finiteHermitianComplexifiedReadout
+    (R : FiniteDensityDomainAffineReadout ι)
+    (hn : 0 < (Fintype.card ι : ℝ))
+    (A : Matrix ι ι ℂ) : ℂ :=
+  (finiteHermitianRealLinearReadout R hn
+    (finiteComplexifiedHermitianPart_realTrace A) : ℂ) +
+  Complex.I * (finiteHermitianRealLinearReadout R hn
+    (finiteComplexifiedSkewHermitianPart_realTrace A) : ℂ)
+
+
 end
 
 end CRPCRD
