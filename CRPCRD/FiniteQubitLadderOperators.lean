@@ -16,10 +16,10 @@ The weight index is the subtype of bit-strings with a prescribed
 number of one bits. Its coordinate delta vectors are defined explicitly.
 
 UNVERIFIED: this module has not been checked by the project's Lean
-4.19.0 / Mathlib 4.19.0 build. The standard-pairing singlet support-count
-and H-annihilation results in this addition are source-level work only;
-local type checking remains pending. The ladder commutator identities
-and binomial dimension theorem remain subsequent obligations.
+4.19.0 / Mathlib 4.19.0 build. The standard-pairing singlet support-count,
+H-annihilation, and [H,E] = 2E results are source-level work only;
+local type checking remains pending. The [H,F] commutator and binomial
+dimension theorem remain subsequent obligations.
 No existing definitions or theorem statements are changed.
 -/
 
