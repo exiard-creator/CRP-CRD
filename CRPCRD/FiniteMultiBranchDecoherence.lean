@@ -22,14 +22,14 @@ def finiteMultiBranchCorrelatedAmplitude
 
 /-- Apparatus overlap with the orientation appearing in the
 (k,l) reduced-system matrix entry. -/
-def finiteMultiBranchApparatusOverlap
+noncomputable def finiteMultiBranchApparatusOverlap
     {K E : Type*} [Fintype E]
     (A : K → E → ℂ) (k l : K) : ℂ :=
   ∑ x, A k x * star (A l x)
 
 /-- The (k,l) matrix entry after the finite partial trace over the
 apparatus coordinates. -/
-def finiteMultiBranchReducedEntry
+noncomputable def finiteMultiBranchReducedEntry
     {K E : Type*} [Fintype E]
     (c : K → ℂ) (A : K → E → ℂ) (k l : K) : ℂ :=
   ∑ x, finiteMultiBranchCorrelatedAmplitude c A k x *
