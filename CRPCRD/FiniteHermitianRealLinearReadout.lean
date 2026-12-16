@@ -72,10 +72,13 @@ def finiteHermitianRealTraceNormalize
       (finiteDensityMaximallyMixedState hn).matrix)
   property := by
     constructor
-    · exact H.hermitian.add
-        (finiteDensityAffine_posSemidef_real_smul
-          (finiteDensityMaximallyMixedState hn).matrix
-          (Matrix.PosSemidef.one) 0 (by norm_num) |>.isHermitian)
+    · have hτ : (((1 - H.traceReal : ℝ) : ℂ) •
+          (finiteDensityMaximallyMixedState hn).matrix).IsHermitian := by
+        apply Matrix.IsHermitian.ext
+        intro i j
+        simp [Matrix.smul_apply, Complex.conj_ofReal,
+          (finiteDensityMaximallyMixedState hn).positive.isHermitian.apply]
+      exact H.hermitian.add hτ
     · rw [Matrix.trace_add, Matrix.trace_smul, H.trace_eq,
         (finiteDensityMaximallyMixedState hn).trace_one]
       push_cast
@@ -189,7 +192,7 @@ theorem finiteHermitianRealLinearReadout_add
         finiteDensityAffineExtendedReadout R hn A +
           finiteDensityAffineExtendedReadout R hn B -
             R.value τ := by
-    rw [hD] at hDA
+    rw [← hD] at hDA
     rw [hτ] at hDA
     norm_num at hDA ⊢
     nlinarith
