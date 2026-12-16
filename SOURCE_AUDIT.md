@@ -3014,3 +3014,37 @@ This formalizes invariance for the concrete finite even-qubit componentwise acti
 ## V. 検証・範囲に関する注意
 
 この棚卸しは原論文の定理・定義・仮定と、main のコード・既存 `SOURCE_AUDIT.md` を照合した**コード範囲の監査**であり、新しい定理の Lean ビルド検証ではない。Lean 4.19.0 / Mathlib 4.19.0 のローカル全体ビルドが必要である。特に `a6bbe5e` の一般 (k) singlet 不変性を含む `ed97643` 後の全追加は未検証。既存モジュールの定義・主張は変更しない。ユーザー管理の `error/` は変更しない。
+
+
+## 2026-12-16 correction and §16 implementation status
+
+The earlier §8 inventory wording understated the finite affine-readout work.
+The finite-dimensional Theorem 8.17 representation chain is implemented
+across FiniteDensityAffineShiftExistence, FiniteDensityCommonShift,
+FiniteDensityShiftWitnessIndependence, FiniteDensityAffineRealExtension,
+FiniteHermitianRealLinearReadout, FiniteHermitianReadoutComplexification,
+FiniteHermitianReadoutDensityAgreement, FiniteDensityAffineReadoutEffect,
+and FiniteDensityAffineReadoutPOVM. The older statements describing the
+affine representation itself as still outstanding are historical and should
+not be read as the current implementation status. This is a code-scope
+correction only; post-ed97643 build verification remains outstanding.
+
+The mixed-density spectrum-broadcast implementation is also further along
+than the earlier summary implied. FinitePointerSpectrumBroadcast encodes
+arbitrary finite mixed density matrices per branch and fragment, orthogonal
+support projectors, local readout and nondisturbance, and the global
+pointer/fragment matrix package. FinitePureBranchingBroadcast additionally
+constructs a finite mixed spectrum-broadcast density state from a finite
+classical mixture of pure branching data. The remaining distinction is that
+the most general global matrix package keeps positivity/trace-one as explicit
+obligations, and the general mixed branching-unitary derivation of
+Proposition 8.29 is not thereby established. These finite mixed-state
+constructions are code-present but remain unverified after ed97643.
+
+For §16, FiniteQubitLadderOperators.lean begins the explicit bit-string
+weight-space route: it defines the zero/one counts, the E/F/H actions, the
+weight-layer index type, and its coordinate delta vectors. At this stage it
+does not yet prove the three commutator identities, the E/F/H annihilation
+of the standard pairing singlet, or the binomial dimension formula. Those
+are separate next proof obligations. This addition is unverified pending a
+local Lean 4.19.0 / Mathlib 4.19.0 build.
