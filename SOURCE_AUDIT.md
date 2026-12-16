@@ -2813,3 +2813,17 @@ mathematical declarations are modified; `error/` remains untouched.
 
 この追加は Lean 4.19.0 / Mathlib 4.19.0 のローカルビルド前であり**未検証**。
 標準ペアリング singlet の構成と不変性はまだ含まない。
+
+
+## §16 標準隣接ペアリング singlet（定義段階・未検証）
+
+`finiteQubitStandardPairingSinglet` を追加した。2k qubit の bit-string 成分を
+各隣接ペア `(2j,2j+1)` の成分の積として定義し、等しいビットでは 0、
+`|01⟩` では +1、`|10⟩` では -1 とする。
+`finiteQubitStandardPairingSinglet_one_apply` により k=1 の成分が
+既存の `finiteTwoQubitSU2Singlet` と一致することを示す。
+
+一般 k の対角 SU(2) 不変性は本追加に含まない。原論文 Proposition 16.5 は
+既存の二量子ビット singlet 不変性の範囲であり、任意偶数 qubit の標準ペアリング
+singlet はその追加拡張である。本追加は Lean 4.19.0 / Mathlib 4.19.0 の
+ローカルビルド前であり**未検証**。

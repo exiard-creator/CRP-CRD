@@ -78,4 +78,25 @@ theorem finiteQubitDiagonalSU2Matrix_mul (n : Nat)
         funext i
         simp [Matrix.mul_apply]
 
+/-- The unnormalized standard adjacent-pairing singlet on 2*k qubits.
+For each pair (2*j, 2*j+1), the component vanishes unless the two
+bits differ; the pair contributes +1 on |01⟩ and -1 on |10⟩.
+The component is the product of these pair contributions. -/
+def finiteQubitStandardPairingSinglet (k : Nat) :
+    FiniteQubitBitString (2 * k) → ℂ :=
+  fun x => ∏ j : Fin k,
+    if x ⟨2 * j.val, by omega⟩ = x ⟨2 * j.val + 1, by omega⟩ then 0
+    else if x ⟨2 * j.val, by omega⟩ = 0 then 1 else -1
+
+/-- For one pair, the standard-pairing component is exactly the
+computational two-qubit singlet component of the corresponding bits. -/
+theorem finiteQubitStandardPairingSinglet_one_apply
+    (x : FiniteQubitBitString 2) :
+    finiteQubitStandardPairingSinglet 1 x =
+      finiteTwoQubitSU2Singlet (x 0, x 1) := by
+  fin_cases (x 0) <;> fin_cases (x 1) <;>
+    simp [finiteQubitStandardPairingSinglet, finiteTwoQubitSU2Singlet,
+      Fin.ext_iff]
+
+
 end CRPCRD
