@@ -59,7 +59,7 @@ exponential of the corresponding sector generator. -/
 def finiteControlledConditionalPropagator
     (D : FiniteControlledInteractionData (ι := ι) (ε := ε))
     (i : ι) : Matrix ε ε ℂ :=
-  Matrix.exp (finiteControlledConditionalGenerator D i)
+  NormedSpace.exp ℂ (finiteControlledConditionalGenerator D i)
 
 /-- The full controlled propagator, written blockwise. -/
 def finiteControlledBlockPropagator
@@ -77,7 +77,7 @@ theorem finiteControlledInteractionGenerator_eq_blockDiagonal
         (finiteControlledConditionalGenerator D) := by
   rw [finiteControlledInteractionGenerator,
     finiteControlledInteractionHamiltonian,
-    Matrix.blockDiagonal_smul]
+    ← Matrix.blockDiagonal_smul]
   rfl
 
 /-- The exponential of the full interaction generator is precisely
@@ -85,7 +85,7 @@ the controlled block propagator. This is the finite-matrix identity
 corresponding to equation (70) of Proposition 8.23. -/
 theorem finiteControlledInteraction_exponential_eq_blockPropagator
     (D : FiniteControlledInteractionData (ι := ι) (ε := ε)) :
-    Matrix.exp (finiteControlledInteractionGenerator D) =
+    NormedSpace.exp ℂ (finiteControlledInteractionGenerator D) =
       finiteControlledBlockPropagator D := by
   rw [finiteControlledInteractionGenerator_eq_blockDiagonal,
     finiteControlledBlockPropagator,
@@ -110,15 +110,17 @@ theorem finiteControlledInteractionGenerator_skewHermitian
   rw [finiteControlledInteractionGenerator,
     Matrix.conjTranspose_smul,
     finiteControlledInteractionHamiltonian_hermitian]
+  ext i j
   simp [Complex.conj_I]
+  <;> ring
 
 /-- A finite matrix exponential of a skew-Hermitian matrix satisfies
 both unitary identities. -/
 theorem finiteControlledExp_skewHermitian_unitary
     (A : Matrix (ε × ι) (ε × ι) ℂ)
     (hA : Aᴴ = -A) :
-    (Matrix.exp A)ᴴ * Matrix.exp A = 1 ∧
-      Matrix.exp A * (Matrix.exp A)ᴴ = 1 := by
+    (NormedSpace.exp ℂ A)ᴴ * NormedSpace.exp ℂ A = 1 ∧
+      NormedSpace.exp ℂ A * (NormedSpace.exp ℂ A)ᴴ = 1 := by
   have hcomm : Commute (-A) A := by
     refine ⟨?_⟩
     simp [mul_neg, neg_mul]
@@ -133,10 +135,10 @@ theorem finiteControlledExp_skewHermitian_unitary
 /-- The full finite controlled evolution matrix is unitary. -/
 theorem finiteControlledInteraction_propagator_unitary
     (D : FiniteControlledInteractionData (ι := ι) (ε := ε)) :
-    (Matrix.exp (finiteControlledInteractionGenerator D))ᴴ *
-        Matrix.exp (finiteControlledInteractionGenerator D) = 1 ∧
-      Matrix.exp (finiteControlledInteractionGenerator D) *
-        (Matrix.exp (finiteControlledInteractionGenerator D))ᴴ = 1 :=
+    (NormedSpace.exp ℂ (finiteControlledInteractionGenerator D))ᴴ *
+        NormedSpace.exp ℂ (finiteControlledInteractionGenerator D) = 1 ∧
+      NormedSpace.exp ℂ (finiteControlledInteractionGenerator D) *
+        (NormedSpace.exp ℂ (finiteControlledInteractionGenerator D))ᴴ = 1 :=
   finiteControlledExp_skewHermitian_unitary
     (finiteControlledInteractionGenerator D)
     (finiteControlledInteractionGenerator_skewHermitian D)
