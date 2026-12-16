@@ -554,7 +554,7 @@ theorem finiteQubitLadder_commutator_inner_sum
   · intro j hj hji
     have hterm :=
       finiteQubitLadder_commutator_term (v := v) (x := x) i j
-    have hne : i ≠ j := hji
+    have hne : i ≠ j := Ne.symm hji
     simp [hne] at hterm
     exact hterm
   · simp
@@ -583,7 +583,7 @@ theorem finiteQubitLadder_diagonal_sum
       exact hterm i
     _ = ((∑ i : Fin n, (if x i = 0 then (1 : ℂ) else 0)) -
           (∑ i : Fin n, (if x i = 1 then (1 : ℂ) else 0))) * v x := by
-      rw [Finset.sum_mul, Finset.sum_sub_distrib]
+      rw [← Finset.sum_mul, ← Finset.sum_sub_distrib]
     _ = ((finiteQubitZeroCount n x : ℂ) -
           (finiteQubitOneCount n x : ℂ)) * v x := by
       simp [finiteQubitZeroCount, finiteQubitOneCount, Finset.sum_boole]
@@ -612,7 +612,7 @@ theorem finiteQubitLadderEF_commutator
       else 0) =
       ((finiteQubitZeroCount n x : ℂ) -
         (finiteQubitOneCount n x : ℂ)) * v x
-  rw [Finset.sum_comm]
+  conv_lhs => arg 2; rw [Finset.sum_comm]
   rw [← Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
   intro i hi
