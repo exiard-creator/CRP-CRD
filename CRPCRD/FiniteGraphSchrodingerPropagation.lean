@@ -215,7 +215,6 @@ the next full Lean 4.19.0 / Mathlib 4.19.0 build.
 
 namespace CRPCRD
 
-open scoped Matrix.Norms.Operator
 
 /-- Proposition 12.2: for a finite Hermitian generator (with 1/ℏ
 absorbed into the generator), the instantaneous derivative of total
@@ -363,13 +362,13 @@ theorem finiteWeightedGraphP123Hamiltonian_hermitian
   by_cases hij : i = j
   · subst j
     simp [finiteWeightedGraphP123Hamiltonian]
-  · simp [finiteWeightedGraphP123Hamiltonian, hij, hij.symm,
+  · simp [finiteWeightedGraphP123Hamiltonian, hij, Ne.symm hij,
       G.kappa_symm]
 
 /-- Dividing the Hamiltonian by the positive action scale gives the
 generator in ψ̇ = −iHψ/ℏ, matching the existing finite Schrödinger
 vector-field convention. -/
-def finiteWeightedGraphP123Generator {n : ℕ}
+noncomputable def finiteWeightedGraphP123Generator {n : ℕ}
     (G : FiniteWeightedGraphP123 n) (hbar : ℝ) (_hhbar : 0 < hbar)
     (i j : Fin n) : ℂ :=
   (1 / (hbar : ℝ) : ℝ) • finiteWeightedGraphP123Hamiltonian G i j
@@ -378,7 +377,7 @@ def finiteWeightedGraphP123Generator {n : ℕ}
 theorem finiteWeightedGraphP123Generator_hermitian
     {n : ℕ} (G : FiniteWeightedGraphP123 n) (hbar : ℝ) (hhbar : 0 < hbar) :
     ∀ i j, finiteWeightedGraphP123Generator G hbar hhbar j i =
-      star (finiteWeightedGraphP123Generator G hbar i j) := by
+      star (finiteWeightedGraphP123Generator G hbar hhbar i j) := by
   intro i j
   simp [finiteWeightedGraphP123Generator,
     finiteWeightedGraphP123Hamiltonian_hermitian G i j]
@@ -435,11 +434,17 @@ theorem finiteWeightedGraphP123Generator_local
 is Mathlib's L-infinity induced operator norm (the maximum absolute
 row-sum norm). The local normed-algebra choice is explicit because
 Mathlib deliberately does not choose a canonical matrix norm. -/
+local instance instFiniteGraphP124MatrixNormedRing {n : ℕ} :
+    NormedRing (Matrix (Fin n) (Fin n) ℂ) :=
+  Matrix.linftyOpNormedRing
+
+local instance instFiniteGraphP124MatrixNormedAlgebra {n : ℕ} :
+    NormedAlgebra ℚ (Matrix (Fin n) (Fin n) ℂ) :=
+  Matrix.linftyOpNormedAlgebra
+
 noncomputable def finiteGraphP124MatrixExp {n : ℕ}
-    (H : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ := by
-  letI : NormedAlgebra ℝ (Matrix (Fin n) (Fin n) ℂ) :=
-    Matrix.linftyOpNormedAlgebra
-  exact NormedSpace.exp H
+    (H : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=
+  NormedSpace.exp H
 
 /-- Proposition 12.4, equation (138), finite-matrix form. If the
 matrix is supported on the diagonal and one-edge transitions, then
@@ -452,12 +457,10 @@ theorem finiteGraphP124_matrixExp_entry_eq_tail
     (hlocal : ∀ i j, H i j ≠ 0 → G.dist i j ≤ 1)
     (r : ℕ) (i j : Fin n) (hr : r ≤ G.dist i j) :
     finiteGraphP124MatrixExp H i j =
-      ∑' m : ℕ, ((m + r)!⁻¹ : ℝ) • (H ^ (m + r)) i j := by
-  letI : NormedAlgebra ℝ (Matrix (Fin n) (Fin n) ℂ) :=
-    Matrix.linftyOpNormedAlgebra
+      ∑' m : ℕ, ((Nat.factorial (m + r) : ℝ)⁻¹) • (H ^ (m + r)) i j := by
   change (NormedSpace.exp H) i j = _
   let f : ℕ → Matrix (Fin n) (Fin n) ℂ :=
-    fun m => (m !⁻¹ : ℝ) • H ^ m
+    fun m => ((Nat.factorial m : ℝ)⁻¹) • H ^ m
   have hs : HasSum f (NormedSpace.exp H) := by
     simpa [f] using (NormedSpace.exp_series_hasSum_exp' H)
   have hshift : Summable (fun m : ℕ => f (m + r)) :=
@@ -468,7 +471,7 @@ theorem finiteGraphP124_matrixExp_entry_eq_tail
   rw [Matrix.tsum_apply hshift i j] at hentry
   simp only [Matrix.add_apply, Matrix.sum_apply, Matrix.smul_apply] at hentry
   have hlow :
-      (∑ m ∈ Finset.range r, (m !⁻¹ : ℝ) • (H ^ m) i j) = 0 := by
+      (∑ m ∈ Finset.range r, ((Nat.factorial m : ℝ)⁻¹) • (H ^ m) i j) = 0 := by
     apply Finset.sum_eq_zero
     intro m hm
     have hm' : m < r := Finset.mem_range.mp hm
@@ -487,10 +490,8 @@ theorem finiteGraphP124_matrixPower_entry_norm_le
     {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ)
     (m : ℕ) (i j : Fin n) :
     ‖(H ^ m) i j‖ ≤ ‖H‖ ^ m := by
-  letI : NormedAlgebra ℝ (Matrix (Fin n) (Fin n) ℂ) :=
-    Matrix.linftyOpNormedAlgebra
   calc
-    ‖(H ^ m) i j‖ ≤ ‖H ^ m‖ := Matrix.norm_apply_le_norm _
+    ‖(H ^ m) i j‖ ≤ ‖H ^ m‖ := Matrix.norm_apply_le_linfty_opNorm (H ^ m) i j
     _ = ‖H‖ ^ m := norm_pow H m
 
 end CRPCRD
