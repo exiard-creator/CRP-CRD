@@ -2449,6 +2449,85 @@ def finiteQubitPerfectPairingDyckPrefixProfile {k : Nat}
   fun t => finiteQubitDyckPrefixZeroCount
     (finiteQubitPerfectPairingDyckWord P) t
 
+
+/-! ### Prefix profiles determine the underlying binary word
+
+A prefix profile records the number of zeroes in every initial segment.
+The difference between consecutive entries is exactly the indicator that
+the newly added site carries a zero. Hence the full profile determines
+the word, without requiring noncrossing.
+UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0 build.
+-/
+
+/-- Extending a prefix by one site increases its zero count by one
+exactly when that site carries zero. -/
+theorem finiteQubitDyckPrefixZeroCount_succ
+    {k : Nat} (w : FiniteQubitBitString (2 * k))
+    (i : Fin (2 * k)) :
+    finiteQubitDyckPrefixZeroCount w
+        (⟨i.val + 1, by omega⟩ : Fin (2 * k + 1)) =
+      finiteQubitDyckPrefixZeroCount w
+        (⟨i.val, by omega⟩ : Fin (2 * k + 1)) +
+      (if w i = 0 then 1 else 0) := by
+  classical
+  let t₀ : Fin (2 * k + 1) := ⟨i.val, by omega⟩
+  let t₁ : Fin (2 * k + 1) := ⟨i.val + 1, by omega⟩
+  have hfilter :
+      Finset.univ.filter
+          (fun j : Fin (2 * k) => j.val < t₁.val ∧ w j = 0) =
+        (if w i = 0 then
+          insert i (Finset.univ.filter
+            (fun j : Fin (2 * k) => j.val < t₀.val ∧ w j = 0))
+        else
+          Finset.univ.filter
+            (fun j : Fin (2 * k) => j.val < t₀.val ∧ w j = 0)) := by
+    ext j
+    by_cases hji : j = i
+    · subst j
+      simp [t₀, t₁]
+    · simp [t₀, t₁, hji]
+      omega
+  change
+    (Finset.univ.filter
+      (fun j : Fin (2 * k) => j.val < t₁.val ∧ w j = 0)).card =
+    (Finset.univ.filter
+      (fun j : Fin (2 * k) => j.val < t₀.val ∧ w j = 0)).card +
+      (if w i = 0 then 1 else 0)
+  rw [hfilter]
+  by_cases hzero : w i = 0
+  · have hnot :
+        i ∉ Finset.univ.filter
+          (fun j : Fin (2 * k) => j.val < t₀.val ∧ w j = 0) := by
+      simp [t₀]
+    simp [hzero, Finset.card_insert_of_not_mem, hnot]
+  · simp [hzero]
+
+/-- Equal zero-prefix profiles determine equal binary words. -/
+theorem finiteQubitBitString_eq_of_prefixZeroCount_eq
+    {k : Nat} {u v : FiniteQubitBitString (2 * k)}
+    (h : ∀ t : Fin (2 * k + 1),
+      finiteQubitDyckPrefixZeroCount u t =
+        finiteQubitDyckPrefixZeroCount v t) :
+    u = v := by
+  funext i
+  have hu := finiteQubitDyckPrefixZeroCount_succ u i
+  have hv := finiteQubitDyckPrefixZeroCount_succ v i
+  rw [h ⟨i.val + 1, by omega⟩, h ⟨i.val, by omega⟩] at hu
+  omega
+
+/-- Equality of perfect-pairing prefix profiles implies equality of
+their associated binary Dyck words. -/
+theorem finiteQubitPerfectPairingDyckWord_eq_of_profile_eq
+    {k : Nat} (P Q : FiniteQubitPerfectPairing k)
+    (h :
+      finiteQubitPerfectPairingDyckPrefixProfile P =
+        finiteQubitPerfectPairingDyckPrefixProfile Q) :
+    finiteQubitPerfectPairingDyckWord P =
+      finiteQubitPerfectPairingDyckWord Q := by
+  apply finiteQubitBitString_eq_of_prefixZeroCount_eq
+  intro t
+  exact congrFun h t
+
 /-- Prefix-dominance order: P is below Q when every prefix contains
 at least as many left endpoints of P as of Q. -/
 def finiteQubitPerfectPairingDyckLE {k : Nat}
