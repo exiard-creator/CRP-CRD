@@ -244,6 +244,54 @@ theorem finiteSpectrumBroadcastDensity_nondisturbing
       exact hterm j
     _ = ρ := by simp
 
+
+/-- Matrix entries of the global finite spectrum-broadcast state on
+the pointer system and all finite environment fragments. The matrix
+is block diagonal in the pointer label and each diagonal block is the
+tensor product of the corresponding fragment density matrices. -/
+def finiteSpectrumBroadcastGlobalMatrix
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R) :
+    Matrix (K × (R → ι)) (K × (R → ι)) ℂ :=
+  fun a b =>
+    if a.1 = b.1 then
+      (S.weight a.1 : ℂ) *
+        ∏ r, (S.record r a.1).matrix (a.2 r) (b.2 r)
+    else 0
+
+/-- A finite-dimensional global density operator in spectrum-broadcast
+form. Positivity and normalization are explicit matrix-state
+obligations; the branch-block formula is fixed by the data above. -/
+structure FiniteSpectrumBroadcastGlobalDensity
+    (K R : Type*) [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R] where
+  data : FiniteSpectrumBroadcastDensityData (ι := ι) K R
+  positive :
+    Matrix.PosSemidef (finiteSpectrumBroadcastGlobalMatrix data)
+  trace_one :
+    Matrix.trace (finiteSpectrumBroadcastGlobalMatrix data) = 1
+
+/-- The global spectrum-broadcast matrix is a finite density state. -/
+def finiteSpectrumBroadcastGlobalDensityState
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (S : FiniteSpectrumBroadcastGlobalDensity (ι := ι) K R) :
+    FiniteGeneralDensityState (K × (R → ι)) where
+  matrix := finiteSpectrumBroadcastGlobalMatrix S.data
+  positive := S.positive
+  trace_one := S.trace_one
+
+/-- The global finite broadcast density matrix has no coherence
+between distinct pointer labels. -/
+theorem finiteSpectrumBroadcastGlobalMatrix_offDiagonal_pointer_zero
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R)
+    (k l : K) (x y : R → ι) (hkl : k ≠ l) :
+    finiteSpectrumBroadcastGlobalMatrix S (k, x) (l, y) = 0 := by
+  simp [finiteSpectrumBroadcastGlobalMatrix, hkl]
+
 end
 
 end CRPCRD
