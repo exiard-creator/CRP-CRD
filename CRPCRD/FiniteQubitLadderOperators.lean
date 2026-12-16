@@ -20,7 +20,7 @@ UNVERIFIED: this module has not been checked by the project's Lean
 H-annihilation, [H,E] = 2E, and [H,F] = -2F are source-level
 work only; local type checking remains pending. The [E,F] = H calculation
 has its double-sum expansions and off-diagonal term cancellation recorded;
-the full [E,F] = H commutator is now recorded as a source-level theorem; local type checking remains pending. The weight-index cardinality and weight-subspace dimension are now stated via the powerset-cardinality equivalence; local type checking remains pending. The general finite-profile componentwise-maximality lemma is now added by maximizing the coordinate sum; local type checking remains pending. The linear independence of noncrossing paired singlets with pairwise distinct Dyck-prefix profiles is now added by the maximal-profile triangular-coordinate argument; local type checking remains pending.
+the full [E,F] = H commutator is now recorded as a source-level theorem; local type checking remains pending. The weight-index cardinality and weight-subspace dimension are now stated via the powerset-cardinality equivalence; local type checking remains pending. The general finite-profile componentwise-maximality lemma is now added by maximizing the coordinate sum; local type checking remains pending. The linear independence of noncrossing paired singlets with pairwise distinct Dyck-prefix profiles is now added by the maximal-profile triangular-coordinate argument; local type checking remains pending. The Dyck-word subtype of semilength k and its Catalan cardinality are now connected to Mathlib's DyckWord development; local type checking remains pending.
 No existing definitions or theorem statements are changed.
 -/
 
@@ -3009,5 +3009,30 @@ theorem finiteQubitPerfectPairingSinglet_linearIndependent_of_profiles_injective
     have hmem : P ∈ l.support := Finsupp.mem_support_iff.mpr hP
     simpa [hempty] using hmem
 
+
+/-! ### Finite Dyck-word type and Catalan cardinality
+
+The two symbols of `DyckWord` encode the requested bits by
+`U = 0` and `D = 1`. Its defining fields impose equal total
+counts and the prefix inequality. The existing
+`finiteQubitDyckWord` predicate above is the corresponding
+`Fin (2*k) → Fin 2` formulation.
+-/
+
+/-- Dyck words of semilength k, encoded as binary words of length 2k
+with k zeros, k ones, and the prefix condition #1 ≤ #0. -/
+def finiteQubitDyckWordType (k : Nat) :=
+  {w : DyckWord // w.semilength = k}
+
+/-- The number of length-2k Dyck words is the kth Catalan number. -/
+theorem finiteQubitDyckWordType_card (k : Nat) :
+    Fintype.card (finiteQubitDyckWordType k) = catalan k := by
+  exact DyckWord.card_dyckWord_semilength_eq_catalan k
+
+/-- The Dyck-word count in the explicit central-binomial form. -/
+theorem finiteQubitDyckWordType_card_eq_centralBinom_div (k : Nat) :
+    Fintype.card (finiteQubitDyckWordType k) =
+      Nat.centralBinom k / (k + 1) := by
+  rw [finiteQubitDyckWordType_card, Nat.catalan_eq_centralBinom_div]
 
 end CRPCRD
