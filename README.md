@@ -1405,3 +1405,15 @@ have not yet been formalized in this change.
 The new Lean declaration is **unverified**; Lean 4.19.0 / Mathlib 4.19.0
 build was not run. No existing declarations or theorem statements were
 changed.
+
+
+### 非交差ペアリングの閉区間における左右端数（追加・未検証）
+
+非交差ペアリング P が i と j（i < j）を結ぶとき、閉区間 [i,j] を相手写像が保つことを追加した。
+端点 i,j は互いに写り、区間内部の点は既存の区間内部閉性補題により内部へ写る。
+この制限された対合が左端（Dyck語の0）と右端（1）を交換するため、
+閉区間内の左右端数が等しいことを有限集合の全単射として形式化した。
+
+i ≤ t < j の各部分区間での厳密不等式（最初の釣り合い点の最小性）は今回の追加に含まれない。
+追加コードは Lean 4.19.0 / Mathlib 4.19.0 で未ビルドのため**未検証**である。
+既存の定義・主張は変更していない。

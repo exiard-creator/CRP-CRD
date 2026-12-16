@@ -3195,3 +3195,16 @@ proved prerequisite rather than claiming the requested uniqueness result.
 
 Build not run; this addition is **unverified**. Existing declarations and
 theorem statements were not modified, and no files under error/ were changed.
+
+
+## 2026-12-16 — 左右端の閉区間内個数の一致（未検証）
+
+非交差ペアリング P が i と j（i < j）を結ぶ場合について、
+相手写像が閉区間 [i,j] を保つ補題を追加した。端点は交換され、
+内部点は先行する非交差区間閉性補題により内部にとどまる。
+この区間制限上で、相手写像がDyck語の0位置と1位置を交換する全単射を構成し、
+区間内の左端数と右端数が等しいことを定理化した。
+
+i ≤ t < j での厳密不等式・最初の釣り合い点の最小性は未実装。
+Lean 4.19.0 / Mathlib 4.19.0 のビルドは実行しておらず、追加は**未検証**。
+既存宣言の定義・主張は変更せず、error/ 配下も変更していない。

@@ -2621,4 +2621,93 @@ theorem finiteQubitPerfectPairingNoncrossing_partner_inside_interval
       by simpa [hp] using hlt⟩
 
 
+/-! ### Endpoint balance on a noncrossing paired interval -/
+
+/-- Number of left endpoints in the closed interval [i,j] of the
+Dyck word associated with P. -/
+def finiteQubitPerfectPairingIntervalZeroCount {k : Nat}
+    (P : FiniteQubitPerfectPairing k) (i j : Fin (2 * k)) : Nat :=
+  Fintype.card {x : Fin (2 * k) //
+    i ≤ x ∧ x ≤ j ∧ finiteQubitPerfectPairingDyckWord P x = 0}
+
+/-- Number of right endpoints in the closed interval [i,j] of the
+Dyck word associated with P. -/
+def finiteQubitPerfectPairingIntervalOneCount {k : Nat}
+    (P : FiniteQubitPerfectPairing k) (i j : Fin (2 * k)) : Nat :=
+  Fintype.card {x : Fin (2 * k) //
+    i ≤ x ∧ x ≤ j ∧ finiteQubitPerfectPairingDyckWord P x = 1}
+
+/-- If P is noncrossing and pairs i with j (i < j), its partner
+involution restricts to the closed interval [i,j]. The endpoints
+are exchanged, and every interior site stays in the interior. -/
+theorem finiteQubitPerfectPairingNoncrossing_partner_preserves_closed_interval
+    {k : Nat} (P : FiniteQubitPerfectPairing k)
+    (hnc : finiteQubitPerfectPairingNoncrossing P)
+    (i j x : Fin (2 * k)) (hij : i < j)
+    (hp : finiteQubitPerfectPairingPartner P i = j)
+    (hix : i ≤ x) (hxj : x ≤ j) :
+    i ≤ finiteQubitPerfectPairingPartner P x ∧
+      finiteQubitPerfectPairingPartner P x ≤ j := by
+  by_cases hxi : x = i
+  · subst x
+    simp [hp]
+  · by_cases hxj' : x = j
+    · subst x
+      rw [finiteQubitPerfectPairingPartner_involutive, hp]
+      exact ⟨le_of_lt hij, le_rfl⟩
+    · have hix' : i < x :=
+        lt_of_le_of_ne hix (Ne.symm hxi)
+      have hxj'' : x < j :=
+        lt_of_le_of_ne hxj hxj'
+      obtain ⟨hleft, hright⟩ :=
+        finiteQubitPerfectPairingNoncrossing_partner_inside_interval
+          P hnc i j x hij hp hix' hxj''
+      exact ⟨le_of_lt hleft, le_of_lt hright⟩
+
+/-- On a noncrossing paired interval [i,j], the partner involution
+is a bijection from its left endpoints to its right endpoints.
+Thus the two endpoint counts on the interval are equal. -/
+theorem finiteQubitPerfectPairingNoncrossing_interval_endpoint_balance
+    {k : Nat} (P : FiniteQubitPerfectPairing k)
+    (hnc : finiteQubitPerfectPairingNoncrossing P)
+    (i j : Fin (2 * k)) (hij : i < j)
+    (hp : finiteQubitPerfectPairingPartner P i = j) :
+    finiteQubitPerfectPairingIntervalZeroCount P i j =
+      finiteQubitPerfectPairingIntervalOneCount P i j := by
+  classical
+  let A := {x : Fin (2 * k) //
+    i ≤ x ∧ x ≤ j ∧ finiteQubitPerfectPairingDyckWord P x = 0}
+  let B := {x : Fin (2 * k) //
+    i ≤ x ∧ x ≤ j ∧ finiteQubitPerfectPairingDyckWord P x = 1}
+  let e : A ≃ B where
+    toFun x := ⟨finiteQubitPerfectPairingPartner P x.1, by
+      obtain ⟨hlo, hhi⟩ :=
+        finiteQubitPerfectPairingNoncrossing_partner_preserves_closed_interval
+          P hnc i j x.1 hij hp x.2.1 x.2.2.1
+      have hflip :=
+        finiteQubitPerfectPairingDyckWord_partner_flip P x.1
+      simp [x.2.2.2] at hflip
+      exact ⟨hlo, hhi, hflip⟩⟩
+    invFun x := ⟨finiteQubitPerfectPairingPartner P x.1, by
+      obtain ⟨hlo, hhi⟩ :=
+        finiteQubitPerfectPairingNoncrossing_partner_preserves_closed_interval
+          P hnc i j x.1 hij hp x.2.1 x.2.2.1
+      have hflip :=
+        finiteQubitPerfectPairingDyckWord_partner_flip P x.1
+      have hzero : finiteQubitPerfectPairingDyckWord P
+          (finiteQubitPerfectPairingPartner P x.1) = 0 := by
+        simp [x.2.2.2] at hflip
+        exact hflip
+      exact ⟨hlo, hhi, hzero⟩⟩
+    left_inv x := by
+      apply Subtype.ext
+      exact finiteQubitPerfectPairingPartner_involutive P x.1
+    right_inv x := by
+      apply Subtype.ext
+      exact finiteQubitPerfectPairingPartner_involutive P x.1
+  have hcard := Fintype.card_congr e
+  simpa [finiteQubitPerfectPairingIntervalZeroCount,
+    finiteQubitPerfectPairingIntervalOneCount, A, B] using hcard
+
+
 end CRPCRD
