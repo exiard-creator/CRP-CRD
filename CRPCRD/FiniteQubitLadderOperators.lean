@@ -3275,4 +3275,69 @@ theorem finiteQubitDyckPairingPlan_outer_pair_mem
       simp [FiniteQubitDyckPairingPlan.pairs,
         finiteQubitDyckPairingShiftPairs]
 
+
+/-! ### Size and endpoint bounds for the recursive pair list
+
+These lemmas certify that the recursive list has exactly one pair
+per semilength unit and that every endpoint lies in the coordinate
+interval occupied by the word. They do not yet prove disjointness of
+the endpoints.
+-/
+
+/-- The recursive pair list contains exactly one pair per matched
+U-D pair of the Dyck word. -/
+theorem finiteQubitDyckPairingPlan_pairs_length
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w) :
+    p.pairs.length = w.semilength := by
+  induction p with
+  | empty =>
+      simp [FiniteQubitDyckPairingPlan.pairs]
+  | @pair w hw inside outside ihInside ihOutside =>
+      have hsemi :=
+        finiteQubitDyckWord_firstReturn_semilength w hw
+      simp [FiniteQubitDyckPairingPlan.pairs,
+        finiteQubitDyckPairingShiftPairs, ihInside, ihOutside]
+      omega
+
+/-- Every endpoint in the pair list is a valid position of the
+underlying Dyck word. -/
+theorem finiteQubitDyckPairingPlan_pairs_endpoint_lt_length
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w) :
+    ∀ q ∈ p.pairs,
+      q.1 < w.toList.length ∧ q.2 < w.toList.length := by
+  induction p with
+  | empty =>
+      simp [FiniteQubitDyckPairingPlan.pairs]
+  | @pair w hw inside outside ihInside ihOutside =>
+      have hlen :=
+        congrArg List.length
+          (finiteQubitDyckWord_firstReturn_list_decomposition w hw)
+      simp only [List.length_append, List.length_cons,
+        List.length_nil] at hlen
+      have hparts :
+          w.toList.length =
+            (finiteQubitDyckWordInsidePart w).toList.length +
+              (finiteQubitDyckWordOutsidePart w).toList.length + 2 := by
+        omega
+      intro q hq
+      simp only [FiniteQubitDyckPairingPlan.pairs,
+        List.mem_append, List.mem_cons, List.not_mem_nil] at hq
+      rcases hq with houter | hinside | houtside
+      · have hq1 := congrArg Prod.fst houter
+        have hq2 := congrArg Prod.snd houter
+        rw [hq1, hq2]
+        constructor <;> simp <;> omega
+      · obtain ⟨r, hr, hqr⟩ := List.mem_map.mp hinside
+        have hrange := ihInside r hr
+        have hq1 := congrArg Prod.fst hqr
+        have hq2 := congrArg Prod.snd hqr
+        rw [hq1, hq2]
+        constructor <;> dsimp <;> omega
+      · obtain ⟨r, hr, hqr⟩ := List.mem_map.mp houtside
+        have hrange := ihOutside r hr
+        have hq1 := congrArg Prod.fst hqr
+        have hq2 := congrArg Prod.snd hqr
+        rw [hq1, hq2]
+        constructor <;> dsimp <;> omega
+
 end CRPCRD
