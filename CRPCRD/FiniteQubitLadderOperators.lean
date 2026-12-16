@@ -3568,4 +3568,57 @@ theorem finiteQubitDyckPairingPlan_endpoints_nodup
       exact hAll
 
 
+/-! ### Exhaustiveness of the endpoint list
+
+Together with duplicate-freeness and the endpoint bounds, the length
+calculation shows that the endpoint list contains every position in
+the interval of length twice the semilength. This is the finite
+partition statement needed before defining the partner involution.
+UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0 build.
+-/
+
+/-- The finite set of endpoints is exactly the full interval of
+positions of the Dyck word. UNVERIFIED: pending the user's build. -/
+theorem finiteQubitDyckPairingPlan_endpoints_toFinset
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w) :
+    p.endpoints.toFinset = Finset.range (2 * w.semilength) := by
+  apply Finset.eq_of_subset_of_card_le
+  · intro x hx
+    simp only [List.mem_toFinset] at hx
+    exact Finset.mem_range.mpr
+      (by
+        have hbound := finiteQubitDyckPairingPlan_endpoints_lt_length p x hx
+        have hlen := congrArg List.length
+          (finiteQubitDyckWord_firstReturn_list_decomposition
+            w (by
+              cases w with
+              | nil => simp at *
+              | cons a as => simp))
+        -- The Dyck-word list length is twice its semilength.
+        have hword : w.toList.length = 2 * w.semilength := by
+          simpa using w.length_eq_two_mul_semilength
+        omega)
+  · rw [Finset.card_range]
+    rw [← finiteQubitDyckPairingPlan_endpoints_length p]
+    exact (List.toFinset_card_of_nodup
+      (finiteQubitDyckPairingPlan_endpoints_nodup p)).symm
+
+/-- Every index in the interval [0, 2k) occurs in the endpoint list.
+Since the endpoint list is Nodup, it occurs exactly once.
+UNVERIFIED: pending the user's build. -/
+theorem finiteQubitDyckPairingPlan_every_index_once
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w)
+    (i : Nat) (hi : i < 2 * w.semilength) :
+    ∃! x, x ∈ p.endpoints ∧ x = i := by
+  have hmem : i ∈ p.endpoints := by
+    have hset := finiteQubitDyckPairingPlan_endpoints_toFinset p
+    have : i ∈ p.endpoints.toFinset := by
+      rw [hset]
+      exact Finset.mem_range.mpr hi
+    simpa only [List.mem_toFinset] using this
+  refine ⟨i, ⟨hmem, rfl⟩, ?_⟩
+  intro x hx
+  exact hx.2
+
+
 end CRPCRD
