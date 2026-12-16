@@ -2665,3 +2665,8 @@ All additions after `ed97643`, including Batches 3 and 4, are unverified. No exi
 | Proposition 8.29 | `FiniteBroadcastRecords.lean` | Finite fragment overlap product and decoherence when any discarded fragment has orthogonal records. General partial trace and spectrum-broadcast density operators with orthogonal supports are not formalized. |
 
 The new Proposition 8.23 module is an algebraic finite matrix-entry theorem, not a continuous-time theorem and not a claim that finite coordinate models establish the general Hilbert-space result. The current fourth batch is therefore a partial finite formalization, not a completion of every statement in §8.
+
+
+### Status correction for the finite Naimark extension
+
+Earlier historical paragraphs in this document that describe the embedded input sector, local isometry, or global unitary extension as still outstanding are superseded by the later code in `CRPCRD/FiniteGeneralNaimarkIsometry.lean`. The finite POVM case now has an explicit fixed-sector embedding, restricted local isometry, global finite-dimensional unitary equivalence, agreement on the embedded input, and effect compression. The multi-Kraus case has corresponding constructions on the outcome × Kraus-branch × system coordinate space. These are code-level additions only and remain **unverified** by Lean 4.19.0 / Mathlib 4.19.0. The unrestricted affine-density representation gap for Theorem 8.17 remains open.
