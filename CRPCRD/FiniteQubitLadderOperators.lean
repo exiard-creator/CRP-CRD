@@ -3966,15 +3966,8 @@ theorem finiteQubitDyckPairingPlan_pairs_noncrossing
           have hrfst := congrArg Prod.fst hqb
           have hrsnd := congrArg Prod.snd hqb
           rw [hfst, hsnd, hrfst, hrsnd]
-          simpa [finiteQubitDyckPairs_cross] using
-            (show
-              ¬ ((a.1 + 1 < b.1 + 1 ∧
-                    b.1 + 1 < a.2 + 1 ∧
-                    a.2 + 1 < b.2 + 1) ∨
-                  (b.1 + 1 < a.1 + 1 ∧
-                    a.1 + 1 < b.2 + 1 ∧
-                    b.2 + 1 < a.2 + 1)) by
-              exact hcross)
+          simp only [finiteQubitDyckPairs_cross] at hcross ⊢
+          omega
         · obtain ⟨b, hb, hqb⟩ := List.mem_map.mp hrOutside
           have hboundB := hOutsideBound b hb
           have hfst := congrArg Prod.fst hqa
@@ -4009,13 +4002,6 @@ theorem finiteQubitDyckPairingPlan_pairs_noncrossing
           have hrfst := congrArg Prod.fst hqb
           have hrsnd := congrArg Prod.snd hqb
           rw [hfst, hsnd, hrfst, hrsnd]
-          simpa [finiteQubitDyckPairs_cross] using
-            (show
-              ¬ ((a.1 + L + 2 < b.1 + L + 2 ∧
-                    b.1 + L + 2 < a.2 + L + 2 ∧
-                    a.2 + L + 2 < b.2 + L + 2) ∨
-                  (b.1 + L + 2 < a.1 + L + 2 ∧
-                    a.1 + L + 2 < b.2 + L + 2 ∧
-                    b.2 + L + 2 < a.2 + L + 2)) by
-              exact hcross)
+          simp only [finiteQubitDyckPairs_cross] at hcross ⊢
+          omega
 
