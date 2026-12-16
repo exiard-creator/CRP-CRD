@@ -2,6 +2,8 @@ import Mathlib
 import CRPCRD.FiniteHermitianCurrent
 import CRPCRD.FiniteContinuity
 
+noncomputable section
+
 /-!
 # Section 12, Propositions 12.2–12.4: finite-graph Schrödinger propagation
 
@@ -444,7 +446,7 @@ local instance instFiniteGraphP124MatrixNormedAlgebra {n : ℕ} :
 
 noncomputable def finiteGraphP124MatrixExp {n : ℕ}
     (H : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=
-  NormedSpace.exp H
+  NormedSpace.exp (Matrix (Fin n) (Fin n) ℂ) H
 
 /-- Proposition 12.4, equation (138), finite-matrix form. If the
 matrix is supported on the diagonal and one-edge transitions, then
@@ -458,7 +460,7 @@ theorem finiteGraphP124_matrixExp_entry_eq_tail
     (r : ℕ) (i j : Fin n) (hr : r ≤ G.dist i j) :
     finiteGraphP124MatrixExp H i j =
       ∑' m : ℕ, ((Nat.factorial (m + r) : ℝ)⁻¹) • (H ^ (m + r)) i j := by
-  change (NormedSpace.exp H) i j = _
+  change (NormedSpace.exp (Matrix (Fin n) (Fin n) ℂ) H) i j = _
   let f : ℕ → Matrix (Fin n) (Fin n) ℂ :=
     fun m => ((Nat.factorial m : ℝ)⁻¹) • H ^ m
   have hs : HasSum f (NormedSpace.exp H) := by
@@ -490,8 +492,19 @@ theorem finiteGraphP124_matrixPower_entry_norm_le
     {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ)
     (m : ℕ) (i j : Fin n) :
     ‖(H ^ m) i j‖ ≤ ‖H‖ ^ m := by
+  have hentry : ‖(H ^ m) i j‖ ≤ ‖H ^ m‖ := by
+    rw [Matrix.linfty_opNorm_def]
+    have hrow :
+        ‖(H ^ m) i j‖₊ ≤
+          ∑ k : Fin n, ‖(H ^ m) i k‖₊ :=
+      Finset.single_le_sum
+        (fun k hk => zero_le _) (Finset.mem_univ j)
+    have hsup := Finset.le_sup (s := (Finset.univ : Finset (Fin n)))
+      (f := fun i : Fin n => ∑ k : Fin n, ‖(H ^ m) i k‖₊)
+      (Finset.mem_univ i)
+    exact_mod_cast le_trans hrow hsup
   calc
-    ‖(H ^ m) i j‖ ≤ ‖H ^ m‖ := Matrix.norm_apply_le_linfty_opNorm (H ^ m) i j
+    ‖(H ^ m) i j‖ ≤ ‖H ^ m‖ := hentry
     _ = ‖H‖ ^ m := norm_pow H m
 
 end CRPCRD
