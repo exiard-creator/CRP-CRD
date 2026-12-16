@@ -795,4 +795,94 @@ theorem finiteQubitStandardPairingSinglet_conditional_sign_flip
     simp [i₀, i₁, Function.update, h0, h1]
 
 
+/-! ### Pairwise cancellation for E on the standard pairing singlet -/
+
+/-- The two E-contributions associated with one adjacent pair cancel.
+This is the zero-bit / update-to-one counterpart of the conditional
+sign reversal for F. -/
+theorem finiteQubitStandardPairingSinglet_E_conditional_sign_flip
+    (k : Nat) (y : FiniteQubitBitString (2 * k)) (j : Fin k) :
+    (if y ⟨2 * j.val, by omega⟩ = 0 then
+      finiteQubitStandardPairingSinglet k
+        (Function.update y ⟨2 * j.val, by omega⟩ 1) else 0) =
+    -(if y ⟨2 * j.val + 1, by omega⟩ = 0 then
+      finiteQubitStandardPairingSinglet k
+        (Function.update y ⟨2 * j.val + 1, by omega⟩ 1) else 0) := by
+  classical
+  let i₀ : Fin (2 * k) := ⟨2 * j.val, by omega⟩
+  let i₁ : Fin (2 * k) := ⟨2 * j.val + 1, by omega⟩
+  have hleft := finiteQubitStandardPairingSinglet_factor_at
+    k (Function.update y i₀ 1) j
+  have hright := finiteQubitStandardPairingSinglet_factor_at
+    k (Function.update y i₁ 1) j
+  rw [hleft, hright]
+  rw [finiteQubitStandardPairingSinglet_restFactors_update_left
+      k y j 1]
+  rw [finiteQubitStandardPairingSinglet_restFactors_update_right
+      k y j 1]
+  change
+    (if y i₀ = 0 then
+      (if Function.update y i₀ 1 i₀ =
+            Function.update y i₀ 1 i₁ then (0 : ℂ)
+       else if Function.update y i₀ 1 i₀ = 0 then 1 else -1) *
+        (∏ l ∈ Finset.univ.erase j,
+          if y ⟨2 * l.val, by omega⟩ =
+              y ⟨2 * l.val + 1, by omega⟩ then (0 : ℂ)
+          else if y ⟨2 * l.val, by omega⟩ = 0 then 1 else -1)
+      else 0) =
+    -(if y i₁ = 0 then
+      (if Function.update y i₁ 1 i₀ =
+            Function.update y i₁ 1 i₁ then (0 : ℂ)
+       else if Function.update y i₁ 1 i₀ = 0 then 1 else -1) *
+        (∏ l ∈ Finset.univ.erase j,
+          if y ⟨2 * l.val, by omega⟩ =
+              y ⟨2 * l.val + 1, by omega⟩ then (0 : ℂ)
+          else if y ⟨2 * l.val, by omega⟩ = 0 then 1 else -1)
+      else 0)
+  fin_cases h0 : y i₀ <;> fin_cases h1 : y i₁ <;>
+    simp [i₀, i₁, Function.update, h0, h1]
+
+/-- The E-operator annihilates the standard adjacent-pairing singlet
+for every number k of pairs. Reindexing the site sum by
+Fin k × Fin 2 groups the two sites of each pair, and the local
+conditional sign-reversal identity cancels each two-term sum. -/
+theorem finiteQubitLadderE_standardPairingSinglet (k : Nat) :
+    finiteQubitLadderE (2 * k)
+      (finiteQubitStandardPairingSinglet k) = 0 := by
+  classical
+  funext y
+  change
+    (∑ i : Fin (2 * k),
+      if y i = 0 then
+        finiteQubitStandardPairingSinglet k
+          (Function.update y i 1) else 0) = 0
+  let g : Fin k × Fin 2 → ℂ := fun p =>
+    if y (finiteQubitPairingIndexEquiv k p) = 0 then
+      finiteQubitStandardPairingSinglet k
+        (Function.update y (finiteQubitPairingIndexEquiv k p) 1)
+    else 0
+  calc
+    (∑ i : Fin (2 * k),
+      if y i = 0 then
+        finiteQubitStandardPairingSinglet k
+          (Function.update y i 1) else 0) =
+      ∑ p : Fin k × Fin 2, g p := by
+        symm
+        refine Fintype.sum_equiv
+          (finiteQubitPairingIndexEquiv k).symm _ _ ?_
+        intro i
+        simp [g]
+    _ = ∑ j : Fin k, ∑ b : Fin 2, g (j, b) := by
+        rw [Fintype.sum_prod_type]
+    _ = 0 := by
+        apply Finset.sum_eq_zero
+        intro j hj
+        have hcancel :
+            g (j, 0) = -g (j, 1) := by
+          simpa [g, finiteQubitPairingIndexEquiv_apply] using
+            (finiteQubitStandardPairingSinglet_E_conditional_sign_flip
+              k y j)
+        simp [Fin.sum_univ_succ, hcancel]
+
+
 end CRPCRD
