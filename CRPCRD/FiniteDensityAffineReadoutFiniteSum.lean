@@ -177,6 +177,9 @@ theorem finiteDensityDomainAffineReadout_finiteWeightedSum
           simp only [finiteDensityWeightedMixture_matrix_castSucc,
             finiteDensityConvexMix, σ, finiteDensityWeightedMixture,
             Matrix.add_apply, Matrix.smul_apply, Matrix.sum_apply]
+          have hlast :
+              1 - (1 - w (Fin.last n)) = w (Fin.last n) := by ring
+          rw [hlast]
           rw [← Finset.mul_sum]
           congr 1
           apply Finset.sum_congr rfl
