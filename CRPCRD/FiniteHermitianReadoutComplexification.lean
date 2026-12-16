@@ -92,6 +92,35 @@ theorem finiteComplexifiedSkewHermitianPart_adjoint
   ring
 
 
+/-- The diagonal entries of a Hermitian matrix have zero imaginary part. -/
+theorem finiteHermitian_diagonal_im_eq_zero
+    (A : Matrix ι ι ℂ) (hA : A.IsHermitian) (i : ι) :
+    (A i i).im = 0 := by
+  have hdiag : star (A i i) = A i i := by
+    simpa using hA.apply i i
+  exact (Complex.conj_eq_iff_im.mp hdiag.symm)
+
+/-- The trace of a Hermitian matrix has zero imaginary part. This is
+proved entrywise from the Hermitian condition and finite-sum additivity. -/
+theorem finiteHermitian_trace_im_eq_zero
+    (A : Matrix ι ι ℂ) (hA : A.IsHermitian) :
+    (Matrix.trace A).im = 0 := by
+  have hdiag : ∀ i : ι, (A i i).im = 0 :=
+    fun i => finiteHermitian_diagonal_im_eq_zero A hA i
+  rw [Matrix.trace]
+  simp only [Complex.im_sum]
+  exact Finset.sum_eq_zero fun i hi => hdiag i
+
+/-- The complex trace of a Hermitian matrix is the real number given
+by its real part. -/
+theorem finiteHermitian_trace_eq_realPart
+    (A : Matrix ι ι ℂ) (hA : A.IsHermitian) :
+    Matrix.trace A = ((Matrix.trace A).re : ℂ) := by
+  apply Complex.ext
+  · simp
+  · simp [finiteHermitian_trace_im_eq_zero A hA]
+
+
 end
 
 end CRPCRD
