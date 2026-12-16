@@ -416,6 +416,240 @@ theorem finiteQubitLadderE_adjoint_F
           (if x i = 1 then w (Function.update x i 0) else 0) := by
             rw [Fintype.sum_comm]
 
+/-! ### Norm identity and injectivity of F on positive-weight layers -/
+
+/-- The standard inner product is Hermitian. -/
+theorem finiteQubitInnerProduct_conj_symm
+    (n : Nat) (v w : FiniteQubitBitString n → ℂ) :
+    Complex.conj (finiteQubitInnerProduct n v w) =
+      finiteQubitInnerProduct n w v := by
+  classical
+  unfold finiteQubitInnerProduct
+  rw [map_sum]
+  apply Finset.sum_congr rfl
+  intro x hx
+  simp only [map_mul, Complex.conj_conj]
+  ring
+
+/-- The inner product is additive in its first vector argument
+with conjugate-linear scalar convention. -/
+theorem finiteQubitInnerProduct_sub_left
+    (n : Nat) (v₁ v₂ w : FiniteQubitBitString n → ℂ) :
+    finiteQubitInnerProduct n (v₁ - v₂) w =
+      finiteQubitInnerProduct n v₁ w -
+        finiteQubitInnerProduct n v₂ w := by
+  classical
+  unfold finiteQubitInnerProduct
+  simp only [Pi.sub_apply, map_sub, sub_mul]
+  rw [Finset.sum_sub_distrib]
+
+/-- Pulling a scalar out of the first argument conjugates it. -/
+theorem finiteQubitInnerProduct_smul_left
+    (n : Nat) (c : ℂ) (v w : FiniteQubitBitString n → ℂ) :
+    finiteQubitInnerProduct n (c • v) w =
+      Complex.conj c * finiteQubitInnerProduct n v w := by
+  classical
+  unfold finiteQubitInnerProduct
+  simp only [Pi.smul_apply, smul_eq_mul, map_mul]
+  rw [← Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro x hx
+  ring
+
+/-- The real part of the squared norm is the sum of the squares
+of all real and imaginary coordinates. -/
+theorem finiteQubitInnerProduct_self_re
+    (n : Nat) (v : FiniteQubitBitString n → ℂ) :
+    (finiteQubitInnerProduct n v v).re =
+      ∑ x : FiniteQubitBitString n,
+        (v x).re ^ 2 + (v x).im ^ 2 := by
+  classical
+  unfold finiteQubitInnerProduct
+  rw [Complex.re_sum]
+  apply Finset.sum_congr rfl
+  intro x hx
+  simp [Complex.mul_re, Complex.conj_re, Complex.conj_im]
+  <;> ring
+
+/-- The norm identity associated with the E/F adjoint pair:
+‖F w‖² − ‖E w‖² = ⟨H w,w⟩. -/
+theorem finiteQubitLadder_norm_identity
+    (n : Nat) (w : FiniteQubitBitString n → ℂ) :
+    finiteQubitInnerProduct n (finiteQubitLadderF n w)
+        (finiteQubitLadderF n w) -
+      finiteQubitInnerProduct n (finiteQubitLadderE n w)
+        (finiteQubitLadderE n w) =
+      finiteQubitInnerProduct n (finiteQubitLadderH n w) w := by
+  have h₁ :=
+    finiteQubitLadderE_adjoint_F n
+      (finiteQubitLadderF n w) w
+  have h₂ :=
+    finiteQubitLadderE_adjoint_F n w
+      (finiteQubitLadderE n w)
+  have h₂' :
+      finiteQubitInnerProduct n
+          (finiteQubitLadderF n (finiteQubitLadderE n w)) w =
+        finiteQubitInnerProduct n
+          (finiteQubitLadderE n w) (finiteQubitLadderE n w) := by
+    calc
+      finiteQubitInnerProduct n
+          (finiteQubitLadderF n (finiteQubitLadderE n w)) w =
+        Complex.conj
+          (finiteQubitInnerProduct n w
+            (finiteQubitLadderF n (finiteQubitLadderE n w))) := by
+              symm
+              exact finiteQubitInnerProduct_conj_symm n w
+                (finiteQubitLadderF n (finiteQubitLadderE n w))
+      _ = Complex.conj
+          (finiteQubitInnerProduct n
+            (finiteQubitLadderE n w) (finiteQubitLadderE n w)) := by
+              rw [← h₂]
+      _ = finiteQubitInnerProduct n
+          (finiteQubitLadderE n w) (finiteQubitLadderE n w) := by
+              exact (finiteQubitInnerProduct_conj_symm n
+                (finiteQubitLadderE n w) (finiteQubitLadderE n w))
+  calc
+    finiteQubitInnerProduct n (finiteQubitLadderF n w)
+        (finiteQubitLadderF n w) -
+      finiteQubitInnerProduct n (finiteQubitLadderE n w)
+        (finiteQubitLadderE n w) =
+      finiteQubitInnerProduct n
+          (finiteQubitLadderE n (finiteQubitLadderF n w)) w -
+        finiteQubitInnerProduct n
+          (finiteQubitLadderF n (finiteQubitLadderE n w)) w := by
+            rw [← h₁, h₂']
+    _ = finiteQubitInnerProduct n
+          (finiteQubitLadderE n (finiteQubitLadderF n w) -
+            finiteQubitLadderF n (finiteQubitLadderE n w)) w := by
+              rw [finiteQubitInnerProduct_sub_left]
+    _ = finiteQubitInnerProduct n (finiteQubitLadderH n w) w := by
+          rw [finiteQubitLadderEF_commutator]
+
+/-- The numbers of zero and one coordinates add up to the
+number of qubit sites. -/
+theorem finiteQubitZeroCount_add_oneCount
+    {n : Nat} (x : FiniteQubitBitString n) :
+    finiteQubitZeroCount n x + finiteQubitOneCount n x = n := by
+  classical
+  let z := Finset.univ.filter (fun i : Fin n => x i = 0)
+  let o := Finset.univ.filter (fun i : Fin n => x i = 1)
+  have hunion : z ∪ o = Finset.univ := by
+    ext i
+    simp only [Finset.mem_union, z, o, Finset.mem_filter,
+      Finset.mem_univ, true_and]
+    fin_cases h : x i <;> simp [h]
+  have hdisj : Disjoint z o := by
+    rw [Finset.disjoint_left]
+    intro i hi ho
+    simp only [z, o, Finset.mem_filter, Finset.mem_univ,
+      true_and] at hi ho
+    omega
+  change z.card + o.card = n
+  rw [← Finset.card_union_of_disjoint hdisj, hunion]
+  simp
+
+/-- H acts by the scalar 2k−2m on the m-th weight layer
+of a 2k-qubit system. -/
+theorem finiteQubitLadderH_weight_subspace
+    {k m : Nat} (w : finiteQubitWeightSubspace (2 * k) m) :
+    finiteQubitLadderH (2 * k) w.1 =
+      ((2 * k - 2 * m : Nat) : ℂ) • w.1 := by
+  funext x
+  by_cases hx : finiteQubitOneCount (2 * k) x = m
+  · have hcount := finiteQubitZeroCount_add_oneCount x
+    have hzero :
+        finiteQubitZeroCount (2 * k) x = 2 * k - m := by
+      rw [hx] at hcount
+      omega
+    have hcoeff :
+        ((finiteQubitZeroCount (2 * k) x : ℂ) -
+          (finiteQubitOneCount (2 * k) x : ℂ)) =
+          ((2 * k - 2 * m : Nat) : ℂ) := by
+      rw [hzero, hx]
+      have hnat : (2 * k - m) - m = 2 * k - 2 * m := by omega
+      exact_mod_cast hnat
+    simp [finiteQubitLadderH, hcoeff, smul_eq_mul]
+  · have hw := w.2 x hx
+    simp [finiteQubitLadderH, hw, smul_eq_mul]
+
+/-- If m<k, then F is injective on the m-th weight subspace
+of a 2k-qubit system. -/
+theorem finiteQubitLadderF_injective_on_weight
+    {k m : Nat} (hm : m < k)
+    (w : finiteQubitWeightSubspace (2 * k) m)
+    (hF : finiteQubitLadderF (2 * k) w.1 = 0) :
+    w.1 = 0 := by
+  classical
+  let c : Nat := 2 * k - 2 * m
+  have hc : 0 < c := by
+    dsimp [c]
+    omega
+  have hH := finiteQubitLadderH_weight_subspace w
+  have hid := finiteQubitLadder_norm_identity (2 * k) w.1
+  have hscalar :
+      (finiteQubitInnerProduct (2 * k)
+        (finiteQubitLadderH (2 * k) w.1) w.1).re =
+        (c : ℝ) *
+          (finiteQubitInnerProduct (2 * k) w.1 w.1).re := by
+    rw [hH, finiteQubitInnerProduct_smul_left]
+    simp [c, Complex.mul_re]
+  have hEq :
+      0 -
+        (finiteQubitInnerProduct (2 * k)
+          (finiteQubitLadderE (2 * k) w.1)
+          (finiteQubitLadderE (2 * k) w.1)).re =
+        (c : ℝ) *
+          (finiteQubitInnerProduct (2 * k) w.1 w.1).re := by
+    have hreal := congrArg Complex.re hid
+    rw [hF] at hreal
+    simpa [hscalar] using hreal
+  have hEnonneg :
+      0 ≤ (finiteQubitInnerProduct (2 * k)
+        (finiteQubitLadderE (2 * k) w.1)
+        (finiteQubitLadderE (2 * k) w.1)).re := by
+    rw [finiteQubitInnerProduct_self_re]
+    exact Finset.sum_nonneg fun x hx =>
+      add_nonneg (sq_nonneg _) (sq_nonneg _)
+  have hWnonneg :
+      0 ≤ (finiteQubitInnerProduct (2 * k) w.1 w.1).re := by
+    rw [finiteQubitInnerProduct_self_re]
+    exact Finset.sum_nonneg fun x hx =>
+      add_nonneg (sq_nonneg _) (sq_nonneg _)
+  have hcpos : 0 < (c : ℝ) := by exact_mod_cast hc
+  have hprod_nonneg :
+      0 ≤ (c : ℝ) *
+        (finiteQubitInnerProduct (2 * k) w.1 w.1).re :=
+    mul_nonneg (le_of_lt hcpos) hWnonneg
+  have hprod_zero :
+      (c : ℝ) *
+        (finiteQubitInnerProduct (2 * k) w.1 w.1).re = 0 := by
+    linarith
+  have hWzero :
+      (finiteQubitInnerProduct (2 * k) w.1 w.1).re = 0 := by
+    exact (mul_eq_zero.mp hprod_zero).resolve_left (ne_of_gt hcpos)
+  have hsum :
+      (∑ x : FiniteQubitBitString (2 * k),
+        (w.1 x).re ^ 2 + (w.1 x).im ^ 2) = 0 := by
+    rw [← finiteQubitInnerProduct_self_re]
+    exact hWzero
+  have hcoord (x : FiniteQubitBitString (2 * k)) :
+      w.1 x = 0 := by
+    have hle :
+        (w.1 x).re ^ 2 + (w.1 x).im ^ 2 ≤
+          ∑ y : FiniteQubitBitString (2 * k),
+            (w.1 y).re ^ 2 + (w.1 y).im ^ 2 :=
+      Finset.single_le_sum
+        (fun y hy => add_nonneg (sq_nonneg _) (sq_nonneg _))
+        (Finset.mem_univ x)
+    rw [hsum] at hle
+    have hre : (w.1 x).re = 0 := by
+      nlinarith [sq_nonneg (w.1 x).re, sq_nonneg (w.1 x).im]
+    have him : (w.1 x).im = 0 := by
+      nlinarith [sq_nonneg (w.1 x).re, sq_nonneg (w.1 x).im]
+    exact Complex.ext hre him
+  funext x
+  exact hcoord x
+
 /-! ### Preservation and shifting of weight layers under E and F -/
 
 /-- E maps the m-th weight subspace into the (m-1)-st weight
