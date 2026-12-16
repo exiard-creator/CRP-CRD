@@ -72,9 +72,10 @@ theorem finiteRayTransverseProjection_selfAdjoint
     (r x y : Vec3) :
     dot3 (finiteRayTransverseProjection r x) y =
       dot3 x (finiteRayTransverseProjection r y) := by
-  rw [finiteRayTransverseProjection, multiview_dot3_sub_left,
-    multiview_dot3_sub_right, multiview_dot3_comm r x,
-    multiview_dot3_comm r y]
+  change dot3 (x - dot3 r x • r) y =
+    dot3 x (y - dot3 r y • r)
+  rw [multiview_dot3_sub_left, multiview_dot3_sub_right,
+    multiview_dot3_comm r x, multiview_dot3_comm r y]
   simp [dot3, Pi.smul_apply]
   <;> ring
 
@@ -88,7 +89,8 @@ theorem finiteRayTransverseProjection_idempotent
     simpa [normSq3] using hr
   have hdot :
       dot3 r (finiteRayTransverseProjection r x) = 0 := by
-    rw [finiteRayTransverseProjection, multiview_dot3_sub_right]
+    change dot3 r (x - dot3 r x • r) = 0
+    rw [multiview_dot3_sub_right]
     have hsmul :
         dot3 r ((dot3 r x) • r) =
           (dot3 r x) * dot3 r r := by
@@ -97,7 +99,11 @@ theorem finiteRayTransverseProjection_idempotent
     rw [hsmul, hrr]
     ring
   ext i
-  simp [finiteRayTransverseProjection, hdot]
+  change (finiteRayTransverseProjection r x) i -
+      dot3 r (finiteRayTransverseProjection r x) * r i =
+    (finiteRayTransverseProjection r x) i
+  rw [hdot]
+  ring
 
 /-- Finite calibrated multiview data for Definition 6.1.
 Each ray is unit length and each correspondence weight is nonnegative. -/
@@ -204,7 +210,7 @@ def finiteVisibilityRayObjective {n : ℕ}
   ∑ q : Fin n,
     D.visibility q *
       dot3
-        (D.precision q).apply (finiteVisibilityRayResidual D q x)
+        ((D.precision q).apply (finiteVisibilityRayResidual D q x))
         (finiteVisibilityRayResidual D q x)
 
 /-- H_occ = Σ_q π_q P_qᵀ W_q P_q. The projection is self-adjoint,
@@ -409,7 +415,7 @@ theorem finiteRayTransverseProjection_residual_expand
       _ = dot3 (P x) c := by rw [finiteRayTransverseProjection_idempotent r x hr]
       _ = dot3 c (P x) := multiview_dot3_comm _ _
       _ = dot3 (P c) x :=
-        finiteRayTransverseProjection_selfAdjoint r c x
+        (finiteRayTransverseProjection_selfAdjoint r c x).symm
   have hcx : dot3 (P c) (P x) = dot3 (P c) x := by
     calc
       dot3 (P c) (P x) = dot3 (P x) (P c) :=
@@ -417,8 +423,8 @@ theorem finiteRayTransverseProjection_residual_expand
       _ = dot3 (P c) x := hxc
   rw [hlin]
   unfold normSq3
-  rw [multiview_dot3_sub_left, multiview_dot3_sub_right,
-    hxx, hxc, hcx]
+  rw [multiview_dot3_sub_left, multiview_dot3_sub_right]
+  rw [hxx, hxc, hcx]
   ring
 
 /-- The constant term in the expansion of equation (44). -/
@@ -450,7 +456,7 @@ theorem finiteMultiviewRayObjective_eq_normalObjective_add_constant
           D.weight q *
             dot3 (finiteRayTransverseProjection (D.direction q) x) x := by
     exact finiteMultiview_dot3_weighted_sum D.weight
-      (fun q => finiteRayTransverseProjection (D.direction q)) x
+      (fun q => finiteRayTransverseProjection (D.direction q) x) x
   have hb :
       dot3 (finiteMultiviewRayRightHandSide D) x =
         ∑ q : Fin n,
@@ -477,7 +483,7 @@ theorem finiteMultiviewRayObjective_eq_normalObjective_add_constant
           Finset.sum_sub_distrib, mul_add, mul_sub]
         ring]
   rw [← hH, ← hb]
-  ring
+  -- The preceding rewrites already normalize the scalar identity.
 
 /-- A geometric nondegeneracy condition for a finite ray family:
 every nonzero displacement has a nonzero transverse component in
@@ -498,6 +504,8 @@ theorem finiteMultiviewRayInformation_quadratic
       ∑ q : Fin n,
         D.weight q *
           normSq3 (finiteRayTransverseProjection (D.direction q) e) := by
+  change dot3 (∑ q : Fin n, D.weight q •
+      finiteRayTransverseProjection (D.direction q) e) e = _
   rw [finiteMultiview_dot3_weighted_sum]
   apply Finset.sum_congr rfl
   intro q hq
@@ -509,8 +517,13 @@ theorem finiteMultiviewRayInformation_selfAdjoint
     {n : ℕ} (D : FiniteMultiviewRayData n) (u v : Vec3) :
     dot3 (finiteMultiviewRayInformation D u) v =
       dot3 u (finiteMultiviewRayInformation D v) := by
+  change dot3 (∑ q : Fin n, D.weight q •
+      finiteRayTransverseProjection (D.direction q) u) v =
+    dot3 u (∑ q : Fin n, D.weight q •
+      finiteRayTransverseProjection (D.direction q) v)
   rw [finiteMultiview_dot3_weighted_sum]
-  rw [multiview_dot3_comm u (finiteMultiviewRayInformation D v),
+  rw [multiview_dot3_comm u
+      (∑ q : Fin n, D.weight q • finiteRayTransverseProjection (D.direction q) v),
     finiteMultiview_dot3_weighted_sum]
   apply Finset.sum_congr rfl
   intro q hq
@@ -551,6 +564,10 @@ theorem finiteVisibilityRayInformation_quadratic
             ((D.precision q).apply
               (finiteRayTransverseProjection (D.direction q) e))
             (finiteRayTransverseProjection (D.direction q) e) := by
+  change dot3 (∑ q : Fin n, D.visibility q •
+      finiteRayTransverseProjection (D.direction q)
+        ((D.precision q).apply
+          (finiteRayTransverseProjection (D.direction q) e))) e = _
   rw [finiteMultiview_dot3_weighted_sum]
   apply Finset.sum_congr rfl
   intro q hq
@@ -574,8 +591,20 @@ theorem finiteVisibilityRayInformation_selfAdjoint
     {n : ℕ} (D : FiniteVisibilityWeightedRayData n) (u v : Vec3) :
     dot3 (finiteVisibilityRayInformation D u) v =
       dot3 u (finiteVisibilityRayInformation D v) := by
+  change dot3 (∑ q : Fin n, D.visibility q •
+      finiteRayTransverseProjection (D.direction q)
+        ((D.precision q).apply
+          (finiteRayTransverseProjection (D.direction q) u))) v =
+    dot3 u (∑ q : Fin n, D.visibility q •
+      finiteRayTransverseProjection (D.direction q)
+        ((D.precision q).apply
+          (finiteRayTransverseProjection (D.direction q) v)))
   rw [finiteMultiview_dot3_weighted_sum]
-  rw [multiview_dot3_comm u (finiteVisibilityRayInformation D v),
+  rw [multiview_dot3_comm u
+      (∑ q : Fin n, D.visibility q •
+        finiteRayTransverseProjection (D.direction q)
+          ((D.precision q).apply
+            (finiteRayTransverseProjection (D.direction q) v))),
     finiteMultiview_dot3_weighted_sum]
   apply Finset.sum_congr rfl
   intro q hq
@@ -612,7 +641,7 @@ theorem finiteVisibilityRayInformation_positiveDefinite
         (D.direction j) e (D.direction_unit j)
     by_cases hz :
         finiteRayTransverseProjection (D.direction j) e = 0
-    · simp [hz]
+    · simp [hz, dot3]
     · exact mul_nonneg (D.visibility_nonneg j)
         (le_of_lt ((D.precision j).positiveOnTransverse
           (D.direction j)
