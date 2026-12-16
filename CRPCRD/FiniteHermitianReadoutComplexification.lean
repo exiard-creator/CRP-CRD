@@ -47,3 +47,50 @@ theorem finiteComplexifiedMatrix_decomposition
 end
 
 end CRPCRD
+
+
+/-- The Hermitian component of a matrix is Hermitian. -/
+theorem finiteComplexifiedHermitianPart_isHermitian
+    (A : Matrix ι ι ℂ) :
+    (finiteComplexifiedHermitianPart A).IsHermitian := by
+  apply Matrix.IsHermitian.ext
+  intro i j
+  simp [finiteComplexifiedHermitianPart, Matrix.conjTranspose_apply,
+    Matrix.add_apply, Matrix.smul_apply, Complex.conj_mul,
+    Complex.conj_ofReal]
+  ring
+
+/-- The Hermitian matrix associated with the skew-Hermitian component
+is Hermitian. -/
+theorem finiteComplexifiedSkewHermitianPart_isHermitian
+    (A : Matrix ι ι ℂ) :
+    (finiteComplexifiedSkewHermitianPart A).IsHermitian := by
+  apply Matrix.IsHermitian.ext
+  intro i j
+  simp [finiteComplexifiedSkewHermitianPart,
+    Matrix.conjTranspose_apply, Matrix.sub_apply,
+    Matrix.smul_apply, Complex.conj_mul, Complex.conj_ofReal]
+  ring
+
+/-- Taking the adjoint fixes the Hermitian component. -/
+theorem finiteComplexifiedHermitianPart_adjoint
+    (A : Matrix ι ι ℂ) :
+    finiteComplexifiedHermitianPart Aᴴ =
+      finiteComplexifiedHermitianPart A := by
+  ext i j
+  simp [finiteComplexifiedHermitianPart,
+    Matrix.conjTranspose_apply, Matrix.add_apply,
+    Matrix.smul_apply, Complex.conj_mul, Complex.conj_ofReal]
+  ring
+
+/-- Taking the adjoint negates the Hermitian matrix associated with
+the skew-Hermitian component. -/
+theorem finiteComplexifiedSkewHermitianPart_adjoint
+    (A : Matrix ι ι ℂ) :
+    finiteComplexifiedSkewHermitianPart Aᴴ =
+      -finiteComplexifiedSkewHermitianPart A := by
+  ext i j
+  simp [finiteComplexifiedSkewHermitianPart,
+    Matrix.conjTranspose_apply, Matrix.sub_apply,
+    Matrix.smul_apply, Complex.conj_mul, Complex.conj_ofReal]
+  ring
