@@ -481,6 +481,15 @@ theorem finiteGeneralKrausInstrumentNaimarkUnitary_coordinate
   rw [finiteGeneralKrausInstrumentNaimarkUnitary_agrees_on_input]
   rfl
 
+/-- Summing the compressed branch effects of the multi-Kraus
+unitary apparatus gives the instrument effect matrix. -/
+theorem finiteGeneralKrausInstrumentNaimarkUnitary_compression
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (k₀ k : κ) (a₀ : α) :
+    ∑ a, (M.operators k a)ᴴ * M.operators k a =
+      finiteGeneralKrausInstrumentEffect M k := by
+  rfl
+
 /-- The total squared amplitude in outcome k after the
 multi-Kraus unitary compression is the quadratic form of the
 instrument effect matrix. -/
@@ -500,14 +509,6 @@ theorem finiteGeneralKrausInstrumentNaimarkUnitary_compression_readout
   simp [Matrix.mulVec, dotProduct, ← Complex.normSq_eq_conj_mul_self,
     Finset.sum_mul, Finset.mul_sum, Finset.sum_comm]
 
-/-- Summing the compressed branch effects of the multi-Kraus
-unitary apparatus gives the instrument effect matrix. -/
-theorem finiteGeneralKrausInstrumentNaimarkUnitary_compression
-    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
-    (k₀ k : κ) (a₀ : α) :
-    ∑ a, (M.operators k a)ᴴ * M.operators k a =
-      finiteGeneralKrausInstrumentEffect M k := by
-  rfl
 
 end
 
