@@ -3176,3 +3176,22 @@ indexing the Catalan family by noncrossing pairings.
 Lean 4.19.0 / Mathlib 4.19.0 build not run for this change; the additions
 are **unverified**. Existing declarations and theorem statements were not
 changed, and no files under error/ were modified.
+
+
+## 2026-12-16 — Noncrossing interval closure (unverified)
+
+Added
+`finiteQubitPerfectPairingNoncrossing_partner_inside_interval`.
+For a noncrossing pairing P with partner(i)=j and i<x<j, the lemma proves
+i<partner(x)<j. If partner(x)<i, the pairs (partner(x),x) and (i,j)
+cross; if j<partner(x), the pairs (i,j) and (x,partner(x)) cross.
+
+Consequently the open interior of a paired interval is closed under the
+partner involution and consists of complete pairs. This is the structural
+step needed to show equal left/right endpoint counts inside the interval.
+The first-return minimality characterization and injectivity from equal
+Dyck words are not yet included; this commit deliberately records the
+proved prerequisite rather than claiming the requested uniqueness result.
+
+Build not run; this addition is **unverified**. Existing declarations and
+theorem statements were not modified, and no files under error/ were changed.

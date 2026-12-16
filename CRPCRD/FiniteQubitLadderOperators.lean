@@ -2566,4 +2566,59 @@ theorem finiteQubitPerfectPairingSinglet_nonzero_implies_DyckLE
     finiteQubitDyckPrefixZeroCount, Finset.card_filter] using hcard
 
 
+
+/-! ### Interval closure for noncrossing pairings -/
+
+/-- In a noncrossing pairing, every site strictly inside a paired
+interval is paired to another site strictly inside that interval.
+Otherwise its pair would cross the pair defining the outer interval. -/
+theorem finiteQubitPerfectPairingNoncrossing_partner_inside_interval
+    {k : Nat} (P : FiniteQubitPerfectPairing k)
+    (hnc : finiteQubitPerfectPairingNoncrossing P)
+    (i j x : Fin (2 * k))
+    (hij : i < j)
+    (hp : finiteQubitPerfectPairingPartner P i = j)
+    (hix : i < x) (hxj : x < j) :
+    i < finiteQubitPerfectPairingPartner P x ∧
+      finiteQubitPerfectPairingPartner P x < j := by
+  have hpx_ne_i :
+      finiteQubitPerfectPairingPartner P x ≠ i := by
+    intro heq
+    have h := congrArg (finiteQubitPerfectPairingPartner P) heq
+    have hx_eq_j : x = j := by
+      simpa [finiteQubitPerfectPairingPartner_involutive, hp] using h
+    exact (ne_of_lt hxj) hx_eq_j
+  have hpx_ne_j :
+      finiteQubitPerfectPairingPartner P x ≠ j := by
+    intro heq
+    have h := congrArg (finiteQubitPerfectPairingPartner P) heq
+    have hx_eq_i : x = i := by
+      simpa [finiteQubitPerfectPairingPartner_involutive, hp] using h
+    exact (ne_of_gt hix) hx_eq_i
+  constructor
+  · by_contra hnot
+    have hle :
+        finiteQubitPerfectPairingPartner P x ≤ i :=
+      le_of_not_gt hnot
+    have hlt :
+        finiteQubitPerfectPairingPartner P x < i :=
+      lt_of_le_of_ne hle (Ne.symm hpx_ne_i)
+    apply hnc
+    exact ⟨finiteQubitPerfectPairingPartner P x, i,
+      hlt,
+      by simpa [finiteQubitPerfectPairingPartner_involutive] using hix,
+      by simpa [hp] using hxj⟩
+  · by_contra hnot
+    have hle :
+        j ≤ finiteQubitPerfectPairingPartner P x :=
+      le_of_not_gt hnot
+    have hlt :
+        j < finiteQubitPerfectPairingPartner P x :=
+      lt_of_le_of_ne hle (Ne.symm hpx_ne_j)
+    apply hnc
+    exact ⟨i, x, hix,
+      by simpa [hp] using hxj,
+      by simpa [hp] using hlt⟩
+
+
 end CRPCRD

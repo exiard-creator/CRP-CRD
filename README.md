@@ -1387,3 +1387,21 @@ does not require noncrossing hypotheses.
 The additions have not been checked by the Lean 4.19.0 / Mathlib 4.19.0
 build and are **unverified**. No existing declarations or theorem
 statements were changed.
+
+
+### Noncrossing interval closure (added, unverified)
+
+Added the interval-closure lemma: if P is noncrossing and P pairs i with
+j, then every site strictly between i and j is paired to another site
+strictly between i and j. A partner outside the interval would create
+one of the forbidden crossing patterns with (i,j).
+
+This is the key closure fact behind the requested first-return
+characterization: the interior of a paired interval is a union of whole
+pairs, so its left/right endpoint counts balance. The minimality of the
+right endpoint and the full uniqueness theorem from equal Dyck words
+have not yet been formalized in this change.
+
+The new Lean declaration is **unverified**; Lean 4.19.0 / Mathlib 4.19.0
+build was not run. No existing declarations or theorem statements were
+changed.
