@@ -3595,7 +3595,7 @@ theorem finiteQubitDyckPairingPlan_endpoints_toFinset
         omega)
   · rw [Finset.card_range]
     rw [← finiteQubitDyckPairingPlan_endpoints_length p]
-    exact (List.toFinset_card_of_nodup
+    exact le_of_eq (List.toFinset_card_of_nodup
       (finiteQubitDyckPairingPlan_endpoints_nodup p)).symm
 
 /-- Every index in the interval [0, 2k) occurs in the endpoint list.
