@@ -621,4 +621,27 @@ theorem finiteQubitLadderEF_commutator
   exact finiteQubitLadder_diagonal_sum (v := v) (x := x)
 
 
+/-! ### Local cancellation on one standard singlet pair -/
+
+/-- On a single adjacent pair, the two contributions to E cancel:
+the |01⟩ and |10⟩ singlet components have opposite signs. -/
+theorem finiteQubitLadderE_standardPairingSinglet_one :
+    finiteQubitLadderE 2
+      (finiteQubitStandardPairingSinglet 1) = 0 := by
+  funext x
+  fin_cases h0 : x 0 <;> fin_cases h1 : x 1 <;>
+    simp [finiteQubitLadderE, finiteQubitStandardPairingSinglet,
+      Function.update, h0, h1]
+
+/-- On a single adjacent pair, the two contributions to F cancel
+for the same opposite-sign reason. -/
+theorem finiteQubitLadderF_standardPairingSinglet_one :
+    finiteQubitLadderF 2
+      (finiteQubitStandardPairingSinglet 1) = 0 := by
+  funext x
+  fin_cases h0 : x 0 <;> fin_cases h1 : x 1 <;>
+    simp [finiteQubitLadderF, finiteQubitStandardPairingSinglet,
+      Function.update, h0, h1]
+
+
 end CRPCRD
