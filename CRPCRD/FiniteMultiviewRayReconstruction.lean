@@ -726,7 +726,7 @@ theorem finiteMultiview_precision_residual_expand
   rw [hmap]
   rw [multiview_dot3_sub_left, multiview_dot3_sub_right]
   rw [hcross]
-  ring
+  ring_nf
 
 /-- The residual in (47) is exactly P_q X minus the calibrated
 transverse offset P_q c_q + e_q. -/
@@ -765,6 +765,12 @@ theorem finiteVisibilityRayObjective_eq_normalObjective_add_constant
                 (finiteRayTransverseProjection (D.direction q)
                   (D.center q) + D.correction q))
               (finiteRayTransverseProjection (D.direction q) x) := by
+    change dot3
+      (∑ q : Fin n, D.visibility q •
+        finiteRayTransverseProjection (D.direction q)
+          ((D.precision q).apply
+            (finiteRayTransverseProjection (D.direction q) (D.center q) +
+              D.correction q))) x = _
     rw [finiteMultiview_dot3_weighted_sum]
     apply Finset.sum_congr rfl
     intro q hq
@@ -888,11 +894,11 @@ theorem finiteMultiviewRayCoverage_of_two_nonparallel
   have ha : a ≠ 0 := by
     intro hz
     rw [hz, zero_smul] at he₁
-    exact he he₁.symm
+    exact he he₁
   have hb : b ≠ 0 := by
     intro hz
     rw [hz, zero_smul] at he₂
-    exact he he₂.symm
+    exact he he₂
   have hdir : D.direction q₂ = (a / b) • D.direction q₁ := by
     ext i
     have hi : a * D.direction q₁ i = b * D.direction q₂ i := by
@@ -991,6 +997,7 @@ theorem finiteMultiviewRayObjective_strict_minimum
   rw [finiteMultiviewRayObjective_eq_normalObjective_add_constant D x,
     finiteMultiviewRayObjective_eq_normalObjective_add_constant D xstar]
   unfold finiteMultiviewRayNormalObjective finiteMultiviewObjective
+  unfold finiteMultiviewObjective at hdiff
   linarith
 
 /-- Strict minimization of the original equation-(47) visibility
