@@ -1199,3 +1199,12 @@ No theorem connects the pure-power algebra or Fermat equation to a spatial-dimen
 Theorem 13.1 の有限座標版は既存の `FiniteAlternatingPairFactorizationGeneral.lean` にあり、任意有限座標次元で交代双線形関係が skew-coordinate bivector carrier を通じて一意に因子化する。Theorem 13.4 については、既存の n≥4 obstruction と3次元 SO(3) 座標 intertwiner 分類に加え、`FiniteTwoDimensionalBivectorNoReturn.lean` で n=2 の quarter-turn stabilizer obstruction を追加した。座標非依存の任意 oriented Euclidean space への抽象パッケージングは未実装。
 
 Theorem 13.4 は Definition 13.3 の非零線形 return `Λ²V* → V*` が全ての orientation-preserving isometry に equivariant であり、同型 one-form に戻るという条件付き定理である。bilinearity・exchange antisymmetry を物理的に導くものではない。Proposition 20.2 も Definition 20.1 の minimal primitive-structure 条件下に限る。独立の multiplication table や stable 3-form を許す一般 vector cross product を排除しない。
+
+
+### §16 有限テンソル合成・局所 Pauli・singlet 多重度（追加コード／ビルド未検証）
+
+- `FiniteTensorCompositionUniversalProperty.lean`：独立振幅の双線形合成を仮定し、有限座標線形拡張が全ての純テンソル上で元の合成を再現すること、およびその性質を満たす線形写像の一意性を証明する。Theorem 16.1 の有限代数部分に限り、無限次元 Hilbert 完備化とユニタリ同定は含まない。
+- `FiniteQubitPauliCommutation.lean`：既存の bit-string qubit テンソル表現において、異なるサイトに作用する任意の Pauli 軸の組（9通り）が可換であることを証明する。
+- `FiniteQubitSingletMultiplicity.lean`：偶数 2k qubit の標準 SU(2) 整数スピン既約分解と重み空間の二項係数次元を仮定した有限 character-counting 結果として、singlet 多重度が C(2k,k)−C(2k,k+1) になることを証明する。奇数 qubit では中心元 −I の作用から singlet が存在しないことを示す。
+
+重要な範囲制限：原論文 Proposition 16.5 が直接扱うのは二量子ビットのみであり、任意個の qubit への拡張は標準 SU(2) テンソル表現を追加仮定する数学的拡張である。今回の多重度モジュールは完全可約性・Clebsch–Gordan 分解と重み空間次元をデータとして明示的に受け取る条件付き character-counting であり、bit-string 上の具体的な同時 SU(2) 作用の分解や singlet 部分空間の基底を構成したものではない。この解析・表現論的接続は未実装として区別する。

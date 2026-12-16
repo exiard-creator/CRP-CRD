@@ -152,3 +152,6 @@ import CRPCRD.PurePowerClosureAndFermatBoundary
 import CRPCRD.FiniteTensorCoordinates
 import CRPCRD.FiniteQubitPauliTensor
 import CRPCRD.FiniteTwoDimensionalBivectorNoReturn
+import CRPCRD.FiniteTensorCompositionUniversalProperty
+import CRPCRD.FiniteQubitPauliCommutation
+import CRPCRD.FiniteQubitSingletMultiplicity

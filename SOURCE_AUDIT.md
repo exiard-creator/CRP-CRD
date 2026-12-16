@@ -2754,3 +2754,12 @@ No theorem connects the pure-power algebra or Fermat equation to a spatial-dimen
 - §20 Proposition 20.2: 既存 `Minimality.lean` の Hodge-degree 結果は Definition 20.1 の最小 primitive 構成条件下でのみ成立。追加の G₂ 型テンソルを許す一般 vector cross product には適用しない。
 
 これらは原論文の明示した仮定に対応する条件付き有限座標形式化であり、CRP 単独から量子テンソル構成や物理的空間次元を導くものではない。今回を含む `ed97643` 後の追加コードは、ローカル Lean 4.19.0 / Mathlib 4.19.0 のビルド成功まで未検証。
+
+
+## §16 finite continuation — universal property, local commutation, singlet multiplicity
+
+- Theorem 16.1 finite algebraic universal property: `FiniteTensorCompositionUniversalProperty.lean` proves pure-tensor reproduction and uniqueness of the linear extension, assuming the stated bilinear composition. Infinite-dimensional Hilbert completion and unitary identification remain analytic and unformalized.
+- Local Pauli commutation: `FiniteQubitPauliCommutation.lean` proves that all nine pairs of Pauli axes commute when their sites are distinct, in the existing finite bit-string model.
+- Multi-qubit singlet count: `FiniteQubitSingletMultiplicity.lean` derives the even-2k multiplicity C(2k,k)−C(2k,k+1), and odd-n obstruction, from explicit standard SU(2) complete-reducibility/weight-space hypotheses. This is conditional character counting, not a proof of the Clebsch–Gordan decomposition or an explicit basis of the invariant subspace in the concrete tensor-coordinate action.
+
+The paper's Proposition 16.5 proves uniqueness of the invariant normalized state only for two qubits. The arbitrary-n extension uses the additional standard spin-half tensor-product SU(2) representation assumptions stated above; it is not attributed to the paper as a proved claim. All post-`ed97643` code remains unverified pending a local Lean 4.19.0 / Mathlib 4.19.0 build. Existing declarations are unchanged and `error/` remains user-managed and untouched.
