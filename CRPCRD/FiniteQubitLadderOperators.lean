@@ -3616,4 +3616,101 @@ theorem finiteQubitDyckPairingPlan_every_index_once
   exact hx.2
 
 
+/-! ### A chosen partner for every finite position
+
+Every position occurs as an endpoint of a unique occurrence in the
+flattened endpoint list. Choosing a pair containing that position
+therefore gives its other endpoint. The definition below uses
+classical choice. The existence and endpoint characterization are
+source-level work; the involution laws remain a subsequent proof
+obligation. UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0
+build.
+-/
+
+/-- A pair contains a position when the position is one of its
+two endpoints. -/
+def finiteQubitDyckPairContains
+    (q : Nat × Nat) (i : Nat) : Prop :=
+  q.1 = i ∨ q.2 = i
+
+/-- Every position in the interval is contained in at least one
+pair of the recursive pairing plan. -/
+theorem finiteQubitDyckPairingPlan_exists_pair_containing
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w)
+    (i : Nat) (hi : i < 2 * w.semilength) :
+    ∃ q, q ∈ p.pairs ∧ finiteQubitDyckPairContains q i := by
+  have hmem : i ∈ p.endpoints := by
+    have hset := finiteQubitDyckPairingPlan_endpoints_toFinset p
+    have hmem' : i ∈ p.endpoints.toFinset := by
+      rw [hset]
+      exact Finset.mem_range.mpr hi
+    simpa only [List.mem_toFinset] using hmem'
+  obtain ⟨q, hq, hqi⟩ := List.mem_flatMap.mp hmem
+  refine ⟨q, hq, ?_⟩
+  simp only [List.mem_cons, List.mem_singleton] at hqi
+  rcases hqi with hleft | hright
+  · exact Or.inl hleft
+  · exact Or.inr hright
+
+/-- A classically selected pair containing the given position. -/
+noncomputable def finiteQubitDyckPairingPlan_chosenPair
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w)
+    (i : Fin (2 * w.semilength)) : Nat × Nat :=
+  Classical.choose
+    (finiteQubitDyckPairingPlan_exists_pair_containing
+      p i.1 i.2)
+
+/-- The selected pair really occurs in the plan and contains i. -/
+theorem finiteQubitDyckPairingPlan_chosenPair_spec
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w)
+    (i : Fin (2 * w.semilength)) :
+    finiteQubitDyckPairingPlan_chosenPair p i ∈ p.pairs ∧
+      finiteQubitDyckPairContains
+        (finiteQubitDyckPairingPlan_chosenPair p i) i.1 :=
+  Classical.choose_spec
+    (finiteQubitDyckPairingPlan_exists_pair_containing
+      p i.1 i.2)
+
+/-- The partner of i is the other endpoint of its selected pair.
+The selected pair is oriented as in the recursive pair list. -/
+noncomputable def finiteQubitDyckPairingPlan_partner
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w)
+    (i : Fin (2 * w.semilength)) : Fin (2 * w.semilength) :=
+  let q := finiteQubitDyckPairingPlan_chosenPair p i
+  ⟨if q.1 = i.1 then q.2 else q.1,
+    by
+      have hq := finiteQubitDyckPairingPlan_chosenPair_spec p i
+      have hbound :=
+        finiteQubitDyckPairingPlan_pairs_endpoint_lt_length p q hq.1
+      have hword :
+          w.toList.length = 2 * w.semilength := by
+        simpa using
+          (DyckWord.two_mul_semilength_eq_length (p := w)).symm
+      have hlt : (if q.1 = i.1 then q.2 else q.1) < 2 * w.semilength := by
+        rcases hq.2 with hleft | hright
+        · simp [hleft]
+          exact hbound.2.trans_eq hword
+        · simp [hright]
+          exact hbound.1.trans_eq hword
+      exact hlt⟩
+
+/-- The selected partner is precisely the opposite endpoint of the
+selected pair. UNVERIFIED: pending the user's build. -/
+theorem finiteQubitDyckPairingPlan_partner_is_other_endpoint
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w)
+    (i : Fin (2 * w.semilength)) :
+    let q := finiteQubitDyckPairingPlan_chosenPair p i
+    (q.1 = i.1 ∧
+      (finiteQubitDyckPairingPlan_partner p i).1 = q.2) ∨
+    (q.2 = i.1 ∧
+      (finiteQubitDyckPairingPlan_partner p i).1 = q.1) := by
+  dsimp [finiteQubitDyckPairingPlan_partner]
+  have hq := finiteQubitDyckPairingPlan_chosenPair_spec p i
+  rcases hq.2 with hleft | hright
+  · left
+    simp [hleft]
+  · right
+    simp [hright]
+
+
 end CRPCRD
