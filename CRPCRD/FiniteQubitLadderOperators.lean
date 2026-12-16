@@ -644,4 +644,31 @@ theorem finiteQubitLadderF_standardPairingSinglet_one :
       Function.update, h0, h1]
 
 
+
+/-! ### Extracting one pair factor from the singlet product -/
+
+/-- The standard-pairing singlet product can be split into the
+factor belonging to a chosen pair and the product over all remaining
+pairs. This isolates the only factor affected by a coordinate update. -/
+theorem finiteQubitStandardPairingSinglet_factor_at
+    (k : Nat) (x : FiniteQubitBitString (2 * k)) (j : Fin k) :
+    finiteQubitStandardPairingSinglet k x =
+      (if x ⟨2 * j.val, by omega⟩ =
+          x ⟨2 * j.val + 1, by omega⟩ then 0
+       else if x ⟨2 * j.val, by omega⟩ = 0 then 1 else -1) *
+      (∏ l ∈ (Finset.univ.erase j),
+        if x ⟨2 * l.val, by omega⟩ =
+            x ⟨2 * l.val + 1, by omega⟩ then 0
+        else if x ⟨2 * l.val, by omega⟩ = 0 then 1 else -1) := by
+  classical
+  unfold finiteQubitStandardPairingSinglet
+  rw [← Finset.prod_erase_mul (s := Finset.univ)
+    (f := fun l : Fin k =>
+      if x ⟨2 * l.val, by omega⟩ =
+          x ⟨2 * l.val + 1, by omega⟩ then 0
+      else if x ⟨2 * l.val, by omega⟩ = 0 then 1 else -1) j]
+  · simp [mul_comm]
+  · simp
+
+
 end CRPCRD
