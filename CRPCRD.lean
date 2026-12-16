@@ -128,3 +128,4 @@ import CRPCRD.FiniteDensityAffineLastWeight
 import CRPCRD.FiniteDensityAffineWeightNormalization
 import CRPCRD.FiniteDensityAffineCastSucc
 import CRPCRD.FiniteDensityAffineReadoutFiniteSum
+import CRPCRD.FiniteDensityAffineShiftExtension
