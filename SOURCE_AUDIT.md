@@ -2782,3 +2782,20 @@ themselves construct a basis or classify the invariant subspace for
 arbitrary numbers of qubits. The module is **unverified** pending
 the repository's Lean 4.19.0 / Mathlib 4.19.0 build. No existing
 mathematical declarations are modified; `error/` remains untouched.
+
+
+## §16 任意有限 qubit の成分表示 SU(2) 作用 — 第1段階（未検証）
+
+新規 `CRPCRD/FiniteQubitTensorSU2Action.lean` は、bit-string
+`x y : Fin n → Fin 2` に対して
+`A(U) x y = ∏ i, U (x i) (y i)` と成分表示で作用行列を定義し、
+`A(1)=1` を証明する。これは任意有限 qubit 数に対する成分表示の導入と
+単位元恒等性だけを対象とする。
+
+関数上の和と積の交換を要する合成則、および標準隣接ペアリング
+`(0,1),(2,3),...` の singlet 成分表示・不変性は本コミットに含めない。
+これらを既存二量子ビット命題（Proposition 16.5 の有限モデル）と混同せず、
+追加の有限テンソル表現論の拡張として別途扱う。
+
+本追加は Lean 4.19.0 / Mathlib 4.19.0 のローカルビルド前であり**未検証**。
+既存宣言は変更していない。ユーザー管理の `error/` 配下は変更していない。

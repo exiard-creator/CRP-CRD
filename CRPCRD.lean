@@ -157,3 +157,5 @@ import CRPCRD.FiniteQubitPauliCommutation
 import CRPCRD.FiniteQubitSingletMultiplicity
 
 import CRPCRD.FiniteQubitSU2Action
+
+import CRPCRD.FiniteQubitTensorSU2Action
