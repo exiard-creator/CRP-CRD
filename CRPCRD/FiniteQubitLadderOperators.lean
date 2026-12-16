@@ -2139,4 +2139,270 @@ theorem finiteQubitLadderF_perfectPairingSinglet
     (finiteQubitLadderE_perfectPairingSinglet P)
 
 
+/-! ### Dyck words associated with noncrossing perfect pairings -/
+
+/-- The bit at a site is 0 exactly when the site is the left endpoint
+of its pair, and 1 exactly when it is the right endpoint. -/
+def finiteQubitPerfectPairingDyckWord {k : Nat}
+    (P : FiniteQubitPerfectPairing k) :
+    FiniteQubitBitString (2 * k) :=
+  fun i =>
+    if i < finiteQubitPerfectPairingPartner P i then 0 else 1
+
+/-- A site is a left endpoint exactly when its Dyck-word bit is 0. -/
+theorem finiteQubitPerfectPairingDyckWord_zero_iff_left
+    {k : Nat} (P : FiniteQubitPerfectPairing k)
+    (i : Fin (2 * k)) :
+    finiteQubitPerfectPairingDyckWord P i = 0 ↔
+      i < finiteQubitPerfectPairingPartner P i := by
+  simp [finiteQubitPerfectPairingDyckWord]
+
+/-- A site is a right endpoint exactly when its Dyck-word bit is 1. -/
+theorem finiteQubitPerfectPairingDyckWord_one_iff_right
+    {k : Nat} (P : FiniteQubitPerfectPairing k)
+    (i : Fin (2 * k)) :
+    finiteQubitPerfectPairingDyckWord P i = 1 ↔
+      finiteQubitPerfectPairingPartner P i < i := by
+  constructor
+  · intro h
+    have hne := finiteQubitPerfectPairingPartner_fixedPointFree P i
+    rcases lt_or_gt_of_ne hne with hleft | hright
+    · simp [finiteQubitPerfectPairingDyckWord, hleft] at h
+    · exact hright
+  · intro h
+    simp [finiteQubitPerfectPairingDyckWord, not_lt_of_gt h]
+
+/-- The partner of a left endpoint is its right endpoint, so the two
+bits of every paired pair are different. -/
+theorem finiteQubitPerfectPairingDyckWord_partner_flip
+    {k : Nat} (P : FiniteQubitPerfectPairing k)
+    (i : Fin (2 * k)) :
+    finiteQubitPerfectPairingDyckWord P
+        (finiteQubitPerfectPairingPartner P i) =
+      if finiteQubitPerfectPairingDyckWord P i = 0 then 1 else 0 := by
+  by_cases h : i < finiteQubitPerfectPairingPartner P i
+  · have hright :
+        finiteQubitPerfectPairingPartner P i <
+          finiteQubitPerfectPairingPartner P
+            (finiteQubitPerfectPairingPartner P i) := by
+      simpa [finiteQubitPerfectPairingPartner_involutive] using h
+    simp [finiteQubitPerfectPairingDyckWord, h, hright]
+  · have hleft :
+        finiteQubitPerfectPairingPartner P i < i := by
+      have hle : finiteQubitPerfectPairingPartner P i ≤ i :=
+        le_of_not_gt h
+      exact lt_of_le_of_ne hle
+        (Ne.symm (finiteQubitPerfectPairingPartner_fixedPointFree P i))
+    have hrev :
+        finiteQubitPerfectPairingPartner P
+            (finiteQubitPerfectPairingPartner P i) = i :=
+      finiteQubitPerfectPairingPartner_involutive P i
+    simp [finiteQubitPerfectPairingDyckWord, h, hleft, hrev]
+
+/-- The left-endpoint set is exactly the zero-position set of the
+associated word. Thus different left-endpoint sets give different
+words, including when the pairings are restricted to be noncrossing. -/
+theorem finiteQubitPerfectPairingDyckWord_eq_of_leftEndpoints_eq
+    {k : Nat} (P Q : FiniteQubitPerfectPairing k)
+    (hleft : ∀ i : Fin (2 * k),
+      i < finiteQubitPerfectPairingPartner P i ↔
+        i < finiteQubitPerfectPairingPartner Q i) :
+    finiteQubitPerfectPairingDyckWord P =
+      finiteQubitPerfectPairingDyckWord Q := by
+  funext i
+  by_cases h : i < finiteQubitPerfectPairingPartner P i
+  · have hq : i < finiteQubitPerfectPairingPartner Q i := (hleft i).mp h
+    simp [finiteQubitPerfectPairingDyckWord, h, hq]
+  · have hq : ¬ i < finiteQubitPerfectPairingPartner Q i :=
+      fun hq => h ((hleft i).mpr hq)
+    simp [finiteQubitPerfectPairingDyckWord, h, hq]
+
+/-- If two pairings have different left-endpoint sets, their words
+are different. -/
+theorem finiteQubitPerfectPairingDyckWord_ne_of_leftEndpoints_ne
+    {k : Nat} (P Q : FiniteQubitPerfectPairing k)
+    (hleft : ¬ ∀ i : Fin (2 * k),
+      i < finiteQubitPerfectPairingPartner P i ↔
+        i < finiteQubitPerfectPairingPartner Q i) :
+    finiteQubitPerfectPairingDyckWord P ≠
+      finiteQubitPerfectPairingDyckWord Q := by
+  intro hwords
+  apply hleft
+  intro i
+  have h := congrFun hwords i
+  simpa [finiteQubitPerfectPairingDyckWord_zero_iff_left] using
+    (show (finiteQubitPerfectPairingDyckWord P i = 0) ↔
+      (finiteQubitPerfectPairingDyckWord Q i = 0) by rw [h])
+
+/-- Every paired endpoint receives opposite bits in the Dyck word. -/
+theorem finiteQubitPerfectPairingDyckWord_pair_bits_ne
+    {k : Nat} (P : FiniteQubitPerfectPairing k)
+    (j : Fin k) :
+    finiteQubitPerfectPairingDyckWord P
+        (P.indexEquiv (j, 0)) ≠
+      finiteQubitPerfectPairingDyckWord P
+        (P.indexEquiv (j, 1)) := by
+  have hp0 :
+      finiteQubitPerfectPairingPartner P (P.indexEquiv (j, 0)) =
+        P.indexEquiv (j, 1) := by
+    simp [finiteQubitPerfectPairingPartner]
+  have hp1 :
+      finiteQubitPerfectPairingPartner P (P.indexEquiv (j, 1)) =
+        P.indexEquiv (j, 0) := by
+    simp [finiteQubitPerfectPairingPartner]
+  have hne := finiteQubitPerfectPairingPartner_fixedPointFree
+    P (P.indexEquiv (j, 0))
+  rw [hp0] at hne
+  by_cases h : P.indexEquiv (j, 0) <
+      P.indexEquiv (j, 1)
+  · rw [finiteQubitPerfectPairingDyckWord, if_pos h]
+    have hrev :
+        ¬ P.indexEquiv (j, 1) <
+          finiteQubitPerfectPairingPartner P
+            (P.indexEquiv (j, 1)) := by
+      rw [hp1]
+      exact not_lt_of_gt h
+    rw [finiteQubitPerfectPairingDyckWord, if_neg hrev]
+    norm_num
+  · have hrev : P.indexEquiv (j, 1) <
+      P.indexEquiv (j, 0) :=
+      lt_of_le_of_ne (le_of_not_gt h) (Ne.symm hne)
+    rw [finiteQubitPerfectPairingDyckWord, if_neg h]
+    rw [finiteQubitPerfectPairingDyckWord, if_pos]
+    · norm_num
+    · simpa [hp1] using hrev
+
+/-- The associated word is nonzero in the general singlet: every
+local pair factor is either +1 or -1. -/
+theorem finiteQubitPerfectPairingSinglet_DyckWord_ne_zero
+    {k : Nat} (P : FiniteQubitPerfectPairing k) :
+    finiteQubitPerfectPairingSinglet P
+      (finiteQubitPerfectPairingDyckWord P) ≠ 0 := by
+  unfold finiteQubitPerfectPairingSinglet
+  apply Finset.prod_ne_zero_iff.mpr
+  intro j hj
+  have hbits :=
+    finiteQubitPerfectPairingDyckWord_pair_bits_ne P j
+  simp only [ne_eq] at hbits
+  by_cases h :
+      finiteQubitPerfectPairingDyckWord P
+        (P.indexEquiv (j, 0)) = 0
+  · simp [h, hbits]
+  · have hone :
+        finiteQubitPerfectPairingDyckWord P
+          (P.indexEquiv (j, 0)) = 1 := by
+      fin_cases
+        finiteQubitPerfectPairingDyckWord P
+          (P.indexEquiv (j, 0)) <;> simp_all
+    have hzero :
+        finiteQubitPerfectPairingDyckWord P
+          (P.indexEquiv (j, 1)) = 0 := by
+      fin_cases
+        finiteQubitPerfectPairingDyckWord P
+          (P.indexEquiv (j, 1)) <;> simp_all
+    simp [hone, hzero]
+
+/-- The prefix counts used in the Dyck condition. -/
+def finiteQubitDyckPrefixZeroCount {k : Nat}
+    (w : FiniteQubitBitString (2 * k)) (t : Fin (2 * k + 1)) : Nat :=
+  (Finset.univ.filter
+    (fun i : Fin (2 * k) => i.val < t.val ∧ w i = 0)).card
+
+def finiteQubitDyckPrefixOneCount {k : Nat}
+    (w : FiniteQubitBitString (2 * k)) (t : Fin (2 * k + 1)) : Nat :=
+  (Finset.univ.filter
+    (fun i : Fin (2 * k) => i.val < t.val ∧ w i = 1)).card
+
+/-- A Dyck word has equal total numbers of zeros and ones and every
+prefix has at least as many zeros as ones. -/
+def finiteQubitDyckWord {k : Nat}
+    (w : FiniteQubitBitString (2 * k)) : Prop :=
+  finiteQubitZeroCount (2 * k) w =
+      finiteQubitOneCount (2 * k) w ∧
+    ∀ t : Fin (2 * k + 1),
+      finiteQubitDyckPrefixOneCount w t ≤
+        finiteQubitDyckPrefixZeroCount w t
+
+/-- The partner involution pairs every zero position of the word
+with a unique one position, so the total counts are equal. -/
+theorem finiteQubitPerfectPairingDyckWord_total_balance
+    {k : Nat} (P : FiniteQubitPerfectPairing k) :
+    finiteQubitZeroCount (2 * k)
+        (finiteQubitPerfectPairingDyckWord P) =
+      finiteQubitOneCount (2 * k)
+        (finiteQubitPerfectPairingDyckWord P) := by
+  classical
+  let w := finiteQubitPerfectPairingDyckWord P
+  let A := {i : Fin (2 * k) // w i = 0}
+  let B := {i : Fin (2 * k) // w i = 1}
+  let e : A ≃ B where
+    toFun i := ⟨finiteQubitPerfectPairingPartner P i.1, by
+      have h := (finiteQubitPerfectPairingDyckWord_partner_flip P i.1)
+      simp [w, i.2] at h
+      exact h⟩
+    invFun i := ⟨finiteQubitPerfectPairingPartner P i.1, by
+      have h := (finiteQubitPerfectPairingDyckWord_partner_flip P i.1)
+      have hne : w i.1 ≠ 0 := by
+        intro hz
+        have := h
+        simp [w, hz] at this
+      have hone : w i.1 = 1 := by
+        fin_cases w i.1 <;> simp_all
+      simpa [w, hone] using h⟩
+    left_inv i := by
+      apply Subtype.ext
+      exact finiteQubitPerfectPairingPartner_involutive P i.1
+    right_inv i := by
+      apply Subtype.ext
+      exact finiteQubitPerfectPairingPartner_involutive P i.1
+  have hcard := Fintype.card_congr e
+  simpa [w, finiteQubitZeroCount, finiteQubitOneCount,
+    Finset.card_filter] using hcard
+
+/-- For every prefix, right endpoints in the prefix inject into left
+endpoints in the same prefix by sending a site to its partner. -/
+theorem finiteQubitPerfectPairingDyckWord_prefix_balance
+    {k : Nat} (P : FiniteQubitPerfectPairing k)
+    (t : Fin (2 * k + 1)) :
+    finiteQubitDyckPrefixOneCount
+        (finiteQubitPerfectPairingDyckWord P) t ≤
+      finiteQubitDyckPrefixZeroCount
+        (finiteQubitPerfectPairingDyckWord P) t := by
+  classical
+  let w := finiteQubitPerfectPairingDyckWord P
+  let A := {i : Fin (2 * k) // i.val < t.val ∧ w i = 1}
+  let B := {i : Fin (2 * k) // i.val < t.val ∧ w i = 0}
+  let f : A → B := fun i =>
+    ⟨finiteQubitPerfectPairingPartner P i.1, by
+      have hright :=
+        (finiteQubitPerfectPairingDyckWord_one_iff_right P i.1).mp i.2.2
+      have hlt : (finiteQubitPerfectPairingPartner P i.1).val <
+          i.1.val := Fin.lt_iff_val_lt_val.mp hright
+      have hprefix := Nat.lt_trans hlt i.2.1
+      have hflip :=
+        finiteQubitPerfectPairingDyckWord_partner_flip P i.1
+      have hzero : w (finiteQubitPerfectPairingPartner P i.1) = 0 := by
+        have hone : w i.1 = 1 := i.2.2
+        simpa [w, hone] using hflip
+      exact ⟨hprefix, hzero⟩⟩
+  have hinj : Function.Injective f := by
+    intro i j h
+    apply Subtype.ext
+    have hval := congrArg Subtype.val h
+    have := congrArg (finiteQubitPerfectPairingPartner P) hval
+    simpa [f, finiteQubitPerfectPairingPartner_involutive] using this
+  have hcard := Fintype.card_le_of_injective f hinj
+  simpa [w, finiteQubitDyckPrefixOneCount,
+    finiteQubitDyckPrefixZeroCount, Finset.card_filter] using hcard
+
+/-- The left-endpoint word of every noncrossing perfect pairing is a
+Dyck word. (The prefix argument in fact holds for every pairing.) -/
+theorem finiteQubitPerfectPairingNoncrossing_DyckWord
+    {k : Nat} (P : FiniteQubitPerfectPairing k)
+    (_hnc : finiteQubitPerfectPairingNoncrossing P) :
+    finiteQubitDyckWord (finiteQubitPerfectPairingDyckWord P) := by
+  exact ⟨finiteQubitPerfectPairingDyckWord_total_balance P,
+    finiteQubitPerfectPairingDyckWord_prefix_balance P⟩
+
+
 end CRPCRD
