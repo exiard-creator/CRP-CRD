@@ -1,0 +1,138 @@
+import Mathlib
+import CRPCRD.FiniteAffineQuantumReadout
+import CRPCRD.FiniteHermitianReadoutComplexification
+import CRPCRD.FiniteHermitianReadoutDensityAgreement
+import CRPCRD.FinitePureVectorDensity
+
+/-!
+# Complex-linear readout and effect representation from an affine density readout
+
+This module connects the density-domain affine readout to the
+existing finite-dimensional effect representation.
+-/
+
+namespace CRPCRD
+
+open scoped Matrix ComplexOrder
+
+noncomputable section
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- The unnormalized rank-one matrix is the squared norm times the
+normalized rank-one density matrix. -/
+theorem finitePureVector_rankOne_eq_normSq_smul_density
+    (ψ : ι → ℂ) (hψ : ψ ≠ 0) :
+    Matrix.vecMulVec ψ (star ψ) =
+      (finitePureVectorNormSq ψ : ℂ) •
+        (finitePureVector_rankOneDensityState ψ hψ).matrix := by
+  let s := finitePureVectorNormSq ψ
+  have hs : 0 < s := finitePureVector_normSq_pos ψ hψ
+  change Matrix.vecMulVec ψ (star ψ) =
+    (s : ℂ) • (((1 / s : ℝ) : ℂ) •
+      Matrix.vecMulVec ψ (star ψ))
+  rw [smul_smul]
+  congr 1
+  push_cast
+  field_simp
+
+/-- Nonnegativity of the complexified readout on every pure
+rank-one vector, including the zero vector. -/
+theorem finiteHermitianComplexifiedReadout_pure_nonneg
+    (R : FiniteDensityDomainAffineReadout ι)
+    (hn : 0 < (Fintype.card ι : ℝ)) (ψ : ι → ℂ) :
+    0 ≤ finiteHermitianComplexifiedReadout R hn
+      (Matrix.vecMulVec ψ (star ψ)) := by
+  by_cases hψ : ψ = 0
+  · subst ψ
+    simp [Matrix.vecMulVec]
+  · let ρ := finitePureVector_rankOneDensityState ψ hψ
+    let s := finitePureVectorNormSq ψ
+    have hs : 0 < s := finitePureVector_normSq_pos ψ hψ
+    have hscale := finitePureVector_rankOne_eq_normSq_smul_density ψ hψ
+    rw [hscale, finiteHermitianComplexifiedReadout_smul,
+      finiteHermitianComplexifiedReadout_eq_on_density]
+    exact Complex.ofReal_nonneg.mpr
+      (mul_nonneg hs.le (R.probability_nonneg ρ))
+
+/-- The complexified readout on every pure vector is bounded above
+by that vector's squared norm. -/
+theorem finiteHermitianComplexifiedReadout_pure_le_normSq
+    (R : FiniteDensityDomainAffineReadout ι)
+    (hn : 0 < (Fintype.card ι : ℝ)) (ψ : ι → ℂ) :
+    finiteHermitianComplexifiedReadout R hn
+      (Matrix.vecMulVec ψ (star ψ)) ≤
+        dotProduct (star ψ) ψ := by
+  by_cases hψ : ψ = 0
+  · subst ψ
+    simp [Matrix.vecMulVec, dotProduct]
+  · let ρ := finitePureVector_rankOneDensityState ψ hψ
+    let s := finitePureVectorNormSq ψ
+    have hs : 0 < s := finitePureVector_normSq_pos ψ hψ
+    have hscale := finitePureVector_rankOne_eq_normSq_smul_density ψ hψ
+    rw [hscale, finiteHermitianComplexifiedReadout_smul,
+      finiteHermitianComplexifiedReadout_eq_on_density,
+      finitePureVector_dotProduct_eq_normSq]
+    exact_mod_cast
+      (mul_le_mul_of_nonneg_left
+        (R.probability_le_one ρ) hs.le)
+
+/-- The affine density-domain readout, extended complex-linearly,
+packages as a FiniteAffineQuantumReadout. -/
+def finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+    (R : FiniteDensityDomainAffineReadout ι)
+    (hn : 0 < (Fintype.card ι : ℝ)) :
+    FiniteAffineQuantumReadout ι where
+  functional :=
+    { toFun := finiteHermitianComplexifiedReadout R hn
+      map_add' := finiteHermitianComplexifiedReadout_add R hn
+      map_smul' := finiteHermitianComplexifiedReadout_smul R hn }
+  star_compatible := finiteHermitianComplexifiedReadout_adjoint R hn
+  pure_nonneg := finiteHermitianComplexifiedReadout_pure_nonneg R hn
+  pure_le_normSq :=
+    finiteHermitianComplexifiedReadout_pure_le_normSq R hn
+
+/-- Theorem 8.17: the affine density-domain probability is represented
+by a unique finite Hermitian effect E with 0 ≤ E ≤ I. The trace
+identity is stated in the real-valued form for Hermitian density
+matrices. -/
+theorem finiteDensityDomainAffineReadout_theorem_817
+    (R : FiniteDensityDomainAffineReadout ι)
+    (hn : 0 < (Fintype.card ι : ℝ)) :
+    let Q := finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout R hn
+    let E := finiteAffineReadoutEffect Q
+    (∀ ρ : FiniteGeneralDensityState ι,
+      R.value ρ = (Matrix.trace (ρ.matrix * E)).re) ∧
+    Matrix.PosSemidef E ∧
+    Matrix.PosSemidef (1 - E) := by
+  let Q := finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout R hn
+  let E := finiteAffineReadoutEffect Q
+  refine ⟨?_, finiteAffineReadoutEffect_posSemidef Q,
+    finiteAffineReadoutEffect_complement_posSemidef Q⟩
+  intro ρ
+  have h := finiteHermitianComplexifiedReadout_eq_on_density R hn ρ
+  have ht := finiteAffineQuantumReadoutValue_eq_trace Q ρ
+  change R.value ρ = (Matrix.trace (ρ.matrix * E)).re
+  rw [← h]
+  exact ht
+
+/-- Uniqueness of the effect matrix from its pure-vector readouts,
+using the existing polarization/uniqueness theorem. -/
+theorem finiteDensityDomainAffineReadout_effect_unique
+    (R : FiniteDensityDomainAffineReadout ι)
+    (hn : 0 < (Fintype.card ι : ℝ))
+    (S : FiniteAffineQuantumReadout ι)
+    (h : ∀ ψ : ι → ℂ,
+      (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout R hn).functional
+          (Matrix.vecMulVec ψ (star ψ)) =
+        S.functional (Matrix.vecMulVec ψ (star ψ))) :
+    finiteAffineReadoutEffect
+        (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout R hn) =
+      finiteAffineReadoutEffect S :=
+  finiteAffineReadoutEffect_unique_of_pure
+    (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout R hn)
+    S h
+
+end
+
+end CRPCRD
