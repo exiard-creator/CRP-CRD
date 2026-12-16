@@ -20,7 +20,7 @@ UNVERIFIED: this module has not been checked by the project's Lean
 H-annihilation, [H,E] = 2E, and [H,F] = -2F are source-level
 work only; local type checking remains pending. The [E,F] = H calculation
 has its double-sum expansions and off-diagonal term cancellation recorded;
-the full [E,F] = H commutator is now recorded as a source-level theorem; local type checking remains pending. The weight-index cardinality and weight-subspace dimension are now stated via the powerset-cardinality equivalence; local type checking remains pending. The general finite-profile componentwise-maximality lemma is now added by maximizing the coordinate sum; local type checking remains pending. The linear independence of noncrossing paired singlets with pairwise distinct Dyck-prefix profiles is now added by the maximal-profile triangular-coordinate argument; local type checking remains pending. The Dyck-word subtype of semilength k and its Catalan cardinality are now connected to Mathlib's DyckWord development; the outer first-return endpoint and its balance/minimality properties are also recorded; local type checking remains pending.
+the full [E,F] = H commutator is now recorded as a source-level theorem; local type checking remains pending. The weight-index cardinality and weight-subspace dimension are now stated via the powerset-cardinality equivalence; local type checking remains pending. The general finite-profile componentwise-maximality lemma is now added by maximizing the coordinate sum; local type checking remains pending. The linear independence of noncrossing paired singlets with pairwise distinct Dyck-prefix profiles is now added by the maximal-profile triangular-coordinate argument; local type checking remains pending. The Dyck-word subtype of semilength k and its Catalan cardinality are now connected to Mathlib's DyckWord development; the outer first-return endpoint and its balance/minimality properties are recorded, together with the recursive inside/outside decomposition and its semilength bounds; local type checking remains pending.
 No existing definitions or theorem statements are changed.
 -/
 
@@ -3118,5 +3118,65 @@ theorem finiteQubitDyckWord_outer_left_endpoint
     (w : DyckWord) (hw : w ≠ 0) :
     w.toList.head (DyckWord.toList_ne_nil.mpr hw) = U := by
   exact DyckWord.head_eq_U w hw
+
+
+/-! ### Recursive first-return decomposition of Dyck words
+
+Mathlib's first-return decomposition splits a nonempty Dyck word as
+`U`, an interior Dyck word, `D`, and an exterior Dyck word.
+The interior and exterior are themselves Dyck words; both have
+strictly smaller semilength. This is the recursive structural basis
+for the eventual noncrossing matching construction.
+-/
+
+/-- The Dyck word strictly inside the initial pair determined by the
+first return. -/
+def finiteQubitDyckWordInsidePart (w : DyckWord) : DyckWord :=
+  w.insidePart
+
+/-- The Dyck word strictly after the initial pair determined by the
+first return. -/
+def finiteQubitDyckWordOutsidePart (w : DyckWord) : DyckWord :=
+  w.outsidePart
+
+/-- The first-return decomposition: a nonempty Dyck word is the
+nesting of its interior part followed by its exterior part. -/
+theorem finiteQubitDyckWord_firstReturn_decomposition
+    (w : DyckWord) (hw : w ≠ 0) :
+    (finiteQubitDyckWordInsidePart w).nest +
+        finiteQubitDyckWordOutsidePart w = w := by
+  exact DyckWord.nest_insidePart_add_outsidePart hw
+
+/-- On the underlying step lists, the decomposition is
+`U ++ interior ++ D ++ exterior`. -/
+theorem finiteQubitDyckWord_firstReturn_list_decomposition
+    (w : DyckWord) (hw : w ≠ 0) :
+    [U] ++ (finiteQubitDyckWordInsidePart w).toList ++ [D] ++
+        (finiteQubitDyckWordOutsidePart w).toList = w.toList := by
+  have h := congrArg DyckWord.toList
+    (finiteQubitDyckWord_firstReturn_decomposition w hw)
+  simpa [DyckWord.nest] using h
+
+/-- The semilengths of the interior and exterior parts add to the
+original semilength minus the outer pair. -/
+theorem finiteQubitDyckWord_firstReturn_semilength
+    (w : DyckWord) (hw : w ≠ 0) :
+    (finiteQubitDyckWordInsidePart w).semilength +
+        (finiteQubitDyckWordOutsidePart w).semilength + 1 =
+      w.semilength := by
+  exact DyckWord.semilength_insidePart_add_semilength_outsidePart_add_one hw
+
+/-- The interior part has strictly smaller semilength. -/
+theorem finiteQubitDyckWord_insidePart_semilength_lt
+    (w : DyckWord) (hw : w ≠ 0) :
+    (finiteQubitDyckWordInsidePart w).semilength < w.semilength := by
+  exact DyckWord.semilength_insidePart_lt hw
+
+/-- The exterior part has strictly smaller semilength. -/
+theorem finiteQubitDyckWord_outsidePart_semilength_lt
+    (w : DyckWord) (hw : w ≠ 0) :
+    (finiteQubitDyckWordOutsidePart w).semilength < w.semilength := by
+  exact DyckWord.semilength_outsidePart_lt hw
+
 
 end CRPCRD
