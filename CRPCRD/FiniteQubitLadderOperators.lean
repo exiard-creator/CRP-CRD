@@ -3938,43 +3938,31 @@ theorem finiteQubitDyckPairingPlan_pairs_noncrossing
           simp [finiteQubitDyckPairs_cross]
         · obtain ⟨a, ha, hqa⟩ := List.mem_map.mp hrInside
           have hb := hInsideBound a ha
-          have hfst := congrArg Prod.fst hqa
-          have hsnd := congrArg Prod.snd hqa
-          rw [hqOuter, hfst, hsnd]
+          rw [hqOuter, ← hqa]
           simp only [finiteQubitDyckPairs_cross]
           dsimp [insideWord, L] at *
           omega
         · obtain ⟨b, hb, hqb⟩ := List.mem_map.mp hrOutside
           have hbound := hOutsideBound b hb
-          have hfst := congrArg Prod.fst hqb
-          have hsnd := congrArg Prod.snd hqb
-          rw [hqOuter, hfst, hsnd]
+          rw [hqOuter, ← hqb]
           simp only [finiteQubitDyckPairs_cross]
           dsimp [insideWord, L] at *
           omega
       · obtain ⟨a, ha, hqa⟩ := List.mem_map.mp hqInside
         have hboundA := hInsideBound a ha
         rcases hr with hrOuter | hrInside | hrOutside
-        · rw [hqa, hrOuter]
+        · rw [← hqa, hrOuter]
           simp only [finiteQubitDyckPairs_cross]
           dsimp [insideWord, L] at *
           omega
         · obtain ⟨b, hb, hqb⟩ := List.mem_map.mp hrInside
           have hcross := ihInside a ha b hb
-          have hfst := congrArg Prod.fst hqa
-          have hsnd := congrArg Prod.snd hqa
-          have hrfst := congrArg Prod.fst hqb
-          have hrsnd := congrArg Prod.snd hqb
-          rw [hfst, hsnd, hrfst, hrsnd]
+          rw [← hqa, ← hqb]
           simp only [finiteQubitDyckPairs_cross] at hcross ⊢
           omega
         · obtain ⟨b, hb, hqb⟩ := List.mem_map.mp hrOutside
           have hboundB := hOutsideBound b hb
-          have hfst := congrArg Prod.fst hqa
-          have hsnd := congrArg Prod.snd hqa
-          have hrfst := congrArg Prod.fst hqb
-          have hrsnd := congrArg Prod.snd hqb
-          rw [hfst, hsnd, hrfst, hrsnd]
+          rw [← hqa, ← hqb]
           simp only [finiteQubitDyckPairs_cross]
           dsimp [insideWord, L] at *
           omega
