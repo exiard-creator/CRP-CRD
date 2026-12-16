@@ -17,9 +17,9 @@ number of one bits. Its coordinate delta vectors are defined explicitly.
 
 UNVERIFIED: this module has not been checked by the project's Lean
 4.19.0 / Mathlib 4.19.0 build. The standard-pairing singlet support-count,
-H-annihilation, and [H,E] = 2E results are source-level work only;
-local type checking remains pending. The [H,F] commutator and binomial
-dimension theorem remain subsequent obligations.
+H-annihilation, and both [H,E] = 2E and [H,F] = -2F commutators
+are source-level work only; local type checking remains pending.
+The binomial dimension theorem remains a subsequent obligation.
 No existing definitions or theorem statements are changed.
 -/
 
@@ -392,6 +392,54 @@ theorem finiteQubitLadderHE_commutator
   by_cases h : x i = 0
   · simp [h]
     rw [finiteQubitWeight_update_one x i h]
+    ring
+  · simp [h]
+
+
+/-! ### The H-F ladder commutator -/
+
+/-- At a site whose bit is one, changing it to zero raises the
+(zero-count minus one-count) weight by exactly two. -/
+theorem finiteQubitWeight_update_zero
+    {n : Nat} (x : FiniteQubitBitString n) (i : Fin n)
+    (h : x i = 1) :
+    ((finiteQubitZeroCount n (Function.update x i 0) : ℂ) -
+      (finiteQubitOneCount n (Function.update x i 0) : ℂ)) =
+    ((finiteQubitZeroCount n x : ℂ) -
+      (finiteQubitOneCount n x : ℂ)) + 2 := by
+  have hzero := finiteQubitZeroCount_update_zero x i h
+  have hone := finiteQubitOneCount_update_zero x i h
+  have hpos : 0 < finiteQubitOneCount n x := by
+    apply Finset.card_pos.mpr
+    exact ⟨i, by simp [finiteQubitOneCount, h]⟩
+  have hone' :
+      finiteQubitOneCount n x =
+        finiteQubitOneCount n (Function.update x i 0) + 1 := by
+    rw [hone]
+    omega
+  rw [hzero, hone']
+  push_cast
+  ring
+
+/-- The commutator [H,F] is -2F on every finite-qubit vector.
+Each nonzero summand of F changes one input 0 to an output 1,
+lowering the diagonal H-weight by two. -/
+theorem finiteQubitLadderHF_commutator
+    (n : Nat) (v : FiniteQubitBitString n → ℂ) :
+    finiteQubitLadderH n (finiteQubitLadderF n v) -
+      finiteQubitLadderF n (finiteQubitLadderH n v) =
+        (-2) • finiteQubitLadderF n v := by
+  funext x
+  simp only [finiteQubitLadderH, finiteQubitLadderF, Pi.sub_apply,
+    Pi.smul_apply, smul_eq_mul]
+  rw [Finset.mul_sum]
+  rw [Finset.mul_sum]
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro i hi
+  by_cases h : x i = 1
+  · simp [h]
+    rw [finiteQubitWeight_update_zero x i h]
     ring
   · simp [h]
 
