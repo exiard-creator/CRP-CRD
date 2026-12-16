@@ -2845,8 +2845,8 @@ theorem finiteQubitPerfectPairingNoncrossing_partner_eq_of_DyckWord_eq
           P hncP i jP jQ hiP rfl (le_of_lt hiQ) hlt
       rw [hzero i jQ, hone i jQ, hbal] at hstrict
       exact (Nat.lt_irrefl _) hstrict
-    exact le_antisymm (le_of_not_gt hnot_lt_QP)
-      (le_of_not_gt hnot_lt_PQ)
+    exact le_antisymm (le_of_not_gt hnot_lt_PQ)
+      (le_of_not_gt hnot_lt_QP)
   intro i
   by_cases hiP : i < finiteQubitPerfectPairingPartner P i
   · exact hleft_partner i hiP
