@@ -93,4 +93,113 @@ theorem finiteGeneralNaimark_local_extension_step
 
 end
 
+
+
+/-!
+## Fixed-sector input embedding and local Naimark isometry
+
+The input is embedded into a chosen pointer sector of the enlarged
+outcome-labelled space. Its range is treated as a submodule, and the
+Naimark isometry is transported back along the resulting isometric
+equivalence. This section is a formal construction only; it has not
+been checked by the pinned Lean build.
+-/
+
+/-- The linear embedding of the input into the fixed pointer sector
+labelled by k₀. -/
+def finiteGeneralNaimarkFixedSectorMap
+    (k₀ : κ) :
+    EuclideanSpace ℂ ι →ₗ[ℂ] EuclideanSpace ℂ (κ × ι) where
+  toFun ψ :=
+    (WithLp.equiv 2 (fun _ : κ × ι => ℂ)).symm
+      (fun ki =>
+        if ki.1 = k₀ then
+          (WithLp.equiv 2 (fun _ : ι => ℂ) ψ) ki.2
+        else 0)
+  map_add' ψ φ := by
+    apply (WithLp.equiv 2 (fun _ : κ × ι => ℂ)).injective
+    funext ki
+    by_cases h : ki.1 = k₀ <;> simp [h, Pi.add_apply]
+  map_smul' c ψ := by
+    apply (WithLp.equiv 2 (fun _ : κ × ι => ℂ)).injective
+    funext ki
+    by_cases h : ki.1 = k₀ <;> simp [h]
+
+/-- The fixed-sector embedding preserves norms. -/
+theorem finiteGeneralNaimarkFixedSectorMap_norm
+    (k₀ : κ) (ψ : EuclideanSpace ℂ ι) :
+    ‖finiteGeneralNaimarkFixedSectorMap (ι := ι) (κ := κ) k₀ ψ‖ = ‖ψ‖ := by
+  rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq]
+  congr 1
+  simp [finiteGeneralNaimarkFixedSectorMap, Finset.sum_prod_type',
+    Finset.sum_ite_irrel]
+
+/-- The fixed-sector input embedding as a bundled linear isometry. -/
+def finiteGeneralNaimarkFixedSectorEmbedding
+    (k₀ : κ) :
+    EuclideanSpace ℂ ι →ₗᵢ[ℂ] EuclideanSpace ℂ (κ × ι) where
+  toLinearMap := finiteGeneralNaimarkFixedSectorMap k₀
+  norm_map' ψ := finiteGeneralNaimarkFixedSectorMap_norm k₀ ψ
+
+/-- The image of the fixed-sector embedding, as a subspace of the
+enlarged apparatus Hilbert space. -/
+def finiteGeneralNaimarkInputSector
+    (k₀ : κ) : Submodule ℂ (EuclideanSpace ℂ (κ × ι)) :=
+  LinearMap.range
+    (finiteGeneralNaimarkFixedSectorEmbedding (ι := ι) (κ := κ) k₀).toLinearMap
+
+/-- The fixed-sector embedding, with codomain restricted to its
+image subspace. -/
+def finiteGeneralNaimarkInputSectorMap
+    (k₀ : κ) :
+    EuclideanSpace ℂ ι →ₗᵢ[ℂ]
+      finiteGeneralNaimarkInputSector (ι := ι) (κ := κ) k₀ where
+  toLinearMap :=
+    (finiteGeneralNaimarkFixedSectorEmbedding
+      (ι := ι) (κ := κ) k₀).toLinearMap.codRestrict
+        (finiteGeneralNaimarkInputSector (ι := ι) (κ := κ) k₀)
+        (by
+          intro ψ
+          exact ⟨ψ, rfl⟩)
+  norm_map' ψ :=
+    finiteGeneralNaimarkFixedSectorEmbedding (ι := ι) (κ := κ) k₀ |>.norm_map ψ
+
+/-- The input space is linearly isometric to the fixed-sector image
+subspace. -/
+noncomputable def finiteGeneralNaimarkInputSectorEquiv
+    (k₀ : κ) :
+    EuclideanSpace ℂ ι ≃ₗᵢ[ℂ]
+      finiteGeneralNaimarkInputSector (ι := ι) (κ := κ) k₀ :=
+  LinearIsometryEquiv.ofSurjective
+    (finiteGeneralNaimarkInputSectorMap (ι := ι) (κ := κ) k₀)
+    (by
+      rintro ⟨x, hx⟩
+      rcases hx with ⟨ψ, rfl⟩
+      exact ⟨ψ, rfl⟩)
+
+/-- The local isometry from the embedded input sector to the full
+Naimark lift. On an embedded vector it agrees exactly with the
+outcome-labelled Naimark map. -/
+def finiteGeneralNaimarkInputSectorLocalIsometry
+    (M : FiniteGeneralPOVM ι κ) (k₀ : κ) :
+    finiteGeneralNaimarkInputSector (ι := ι) (κ := κ) k₀ →ₗᵢ[ℂ]
+      EuclideanSpace ℂ (κ × ι) :=
+  (finiteGeneralNaimarkLinearIsometry M).comp
+    (finiteGeneralNaimarkInputSectorEquiv
+      (ι := ι) (κ := κ) k₀).symm.toLinearIsometry
+
+/-- The local isometry sends the fixed-sector embedding of ψ to
+its Naimark lift. -/
+theorem finiteGeneralNaimarkInputSectorLocalIsometry_apply
+    (M : FiniteGeneralPOVM ι κ) (k₀ : κ)
+    (ψ : EuclideanSpace ℂ ι) :
+    finiteGeneralNaimarkInputSectorLocalIsometry M k₀
+      ⟨finiteGeneralNaimarkFixedSectorEmbedding
+        (ι := ι) (κ := κ) k₀ ψ,
+        ⟨ψ, rfl⟩⟩ =
+      finiteGeneralNaimarkLinearIsometry M ψ := by
+  simp [finiteGeneralNaimarkInputSectorLocalIsometry,
+    finiteGeneralNaimarkInputSectorEquiv,
+    finiteGeneralNaimarkInputSectorMap]
+
 end CRPCRD
