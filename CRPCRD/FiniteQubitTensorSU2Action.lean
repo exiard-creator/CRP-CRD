@@ -201,4 +201,71 @@ theorem finiteQubitPairing_sum_prod (k : Nat)
             rfl)
 
 
+/-- Rewrite the componentwise matrix coefficient multiplied by the
+standard-pairing singlet component as a product of pair-local terms.
+This is the factorization needed before applying the sum decomposition. -/
+theorem finiteQubitPairing_actionTerm_factorization
+    (k : Nat) (U : FiniteQubitSU2)
+    (x y : FiniteQubitBitString (2 * k)) :
+    (∏ i : Fin (2 * k),
+        (U : Matrix (Fin 2) (Fin 2) ℂ) (x i) (y i)) *
+        finiteQubitStandardPairingSinglet k y =
+      ∏ j : Fin k,
+        ((U : Matrix (Fin 2) (Fin 2) ℂ)
+            (x ⟨2 * j.val, by omega⟩)
+            (y ⟨2 * j.val, by omega⟩) *
+          (U : Matrix (Fin 2) (Fin 2) ℂ)
+            (x ⟨2 * j.val + 1, by omega⟩)
+            (y ⟨2 * j.val + 1, by omega⟩) *
+          finiteTwoQubitSU2Singlet
+            (y ⟨2 * j.val, by omega⟩,
+             y ⟨2 * j.val + 1, by omega⟩)) := by
+  classical
+  rw [finiteQubitStandardPairingSinglet]
+  calc
+    (∏ i : Fin (2 * k),
+        (U : Matrix (Fin 2) (Fin 2) ℂ) (x i) (y i)) *
+        ∏ j : Fin k,
+          (if y ⟨2 * j.val, by omega⟩ =
+              y ⟨2 * j.val + 1, by omega⟩ then 0
+           else if y ⟨2 * j.val, by omega⟩ = 0 then 1 else -1) =
+      (∏ j : Fin k,
+        ∏ b : Fin 2,
+          (U : Matrix (Fin 2) (Fin 2) ℂ)
+            (x (finiteQubitPairingIndexEquiv k (j, b)))
+            (y (finiteQubitPairingIndexEquiv k (j, b)))) *
+        ∏ j : Fin k,
+          (if y ⟨2 * j.val, by omega⟩ =
+              y ⟨2 * j.val + 1, by omega⟩ then 0
+           else if y ⟨2 * j.val, by omega⟩ = 0 then 1 else -1) := by
+            congr 1
+            rw [Fintype.prod_equiv
+              (finiteQubitPairingIndexEquiv k)
+              (fun i : Fin (2 * k) =>
+                (U : Matrix (Fin 2) (Fin 2) ℂ) (x i) (y i))
+              (fun p : Fin k × Fin 2 =>
+                (U : Matrix (Fin 2) (Fin 2) ℂ)
+                  (x (finiteQubitPairingIndexEquiv k p))
+                  (y (finiteQubitPairingIndexEquiv k p)))
+              (by intro p; rfl)]
+            simp [Fintype.prod_prod_type]
+    _ = ∏ j : Fin k,
+        ((U : Matrix (Fin 2) (Fin 2) ℂ)
+            (x ⟨2 * j.val, by omega⟩)
+            (y ⟨2 * j.val, by omega⟩) *
+          (U : Matrix (Fin 2) (Fin 2) ℂ)
+            (x ⟨2 * j.val + 1, by omega⟩)
+            (y ⟨2 * j.val + 1, by omega⟩) *
+          finiteTwoQubitSU2Singlet
+            (y ⟨2 * j.val, by omega⟩,
+             y ⟨2 * j.val + 1, by omega⟩)) := by
+          rw [← Finset.prod_mul_distrib]
+          apply Finset.prod_congr rfl
+          intro j hj
+          simp [finiteQubitPairingIndexEquiv_apply,
+            finiteTwoQubitSU2Singlet]
+          fin_cases (y ⟨2 * j.val, by omega⟩) <;>
+            fin_cases (y ⟨2 * j.val + 1, by omega⟩) <;> norm_num
+
+
 end CRPCRD

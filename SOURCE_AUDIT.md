@@ -2849,3 +2849,12 @@ Mathlib 4.19.0 のビルド前であり未検証。Proposition 16.5 の二量子
 直前の局所縮約補題の記録にある「添字再編成および一般 k の不変性は未実装」は
 dc53c92 時点の状態である。今回、添字再編成と和分解
 `finiteQubitPairing_sum_prod` を追加した。一般 k の不変性はまだ未実装。
+
+
+## §16 ペア局所作用項の因数分解（未検証）
+
+`finiteQubitPairing_actionTerm_factorization` を追加。
+全座標の行列係数積を `finiteQubitPairingIndexEquiv` でペア添字に再編成し、
+標準ペアリング singlet の積と合わせて、各ペアに局所的な二量子ビット
+singlet 縮約の被和項となる積へ書き換える。一般 k 不変性の証明は未完了。
+Lean 4.19.0 / Mathlib 4.19.0 のビルド前であり未検証。
