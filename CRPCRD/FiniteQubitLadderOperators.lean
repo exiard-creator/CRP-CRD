@@ -3768,3 +3768,68 @@ theorem finiteQubitDyckPairingPlan_partner_ne_self
 
 
 end CRPCRD
+
+
+/-! ### Uniqueness of the pair containing an endpoint
+
+The endpoint list is duplicate-free.  Its flattened-pair representation
+therefore prevents two distinct pair entries from sharing an endpoint.
+This is the uniqueness fact needed to prove that the partner map is an
+involution.  UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0
+build.
+-/
+
+/-- In a duplicate-free flatMap, an element cannot come from two
+different source entries. -/
+theorem finiteQubitList_mem_flatMap_unique
+    {α β : Type*} (xs : List α) (f : α → List β)
+    (hn : (xs.flatMap f).Nodup)
+    {a b : α} (ha : a ∈ xs) (hb : b ∈ xs)
+    {x : β} (hxa : x ∈ f a) (hxb : x ∈ f b) :
+    a = b := by
+  induction xs with
+  | nil =>
+      simp at ha
+  | cons c cs ih =>
+      simp only [List.mem_cons] at ha hb
+      have happend : (f c ++ cs.flatMap f).Nodup := by
+        simpa [List.flatMap_cons] using hn
+      rcases List.nodup_append.mp happend with
+        ⟨_hhead, htail, hdisjoint⟩
+      rcases ha with hac | hac
+      · subst a
+        rcases hb with hbc | hbc
+        · subst b
+          rfl
+        · have hleft : x ∈ f c := hxa
+          have hright : x ∈ cs.flatMap f :=
+            List.mem_flatMap.mpr ⟨b, hbc, hxb⟩
+          exact False.elim (hdisjoint x hleft hright)
+      · rcases hb with hbc | hbc
+        · subst b
+          have hleft : x ∈ f c := hxb
+          have hright : x ∈ cs.flatMap f :=
+            List.mem_flatMap.mpr ⟨a, hac, hxa⟩
+          exact False.elim (hdisjoint x hleft hright)
+        · exact ih htail hac hbc hxa hxb
+
+/-- Any two pairs in the plan that contain the same endpoint are
+equal. This follows from Nodup of the complete endpoint list.
+UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0 build. -/
+theorem finiteQubitDyckPairingPlan_pair_containing_unique
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w)
+    {q r : Nat × Nat}
+    (hq : q ∈ p.pairs) (hr : r ∈ p.pairs)
+    {i : Nat}
+    (hqi : finiteQubitDyckPairContains q i)
+    (hri : finiteQubitDyckPairContains r i) :
+    q = r := by
+  have hflat :
+      (p.pairs.flatMap (fun s => [s.1, s.2])).Nodup := by
+    simpa [FiniteQubitDyckPairingPlan.endpoints] using
+      finiteQubitDyckPairingPlan_endpoints_nodup p
+  apply finiteQubitList_mem_flatMap_unique
+    (xs := p.pairs) (f := fun s => [s.1, s.2]) hflat hq hr
+  · simpa [finiteQubitDyckPairContains] using hqi
+  · simpa [finiteQubitDyckPairContains] using hri
+
