@@ -1494,4 +1494,119 @@ theorem finiteQubitLadderF_standardPairingSinglet (k : Nat) :
         simp [Fin.sum_univ_succ, hcancel]
 
 
+
+/-! ### Linear-map packaging of the ladder operators on weight layers -/
+
+/-- The raising operator E as a complex-linear map on the full
+finite-dimensional amplitude space. -/
+def finiteQubitLadderELinearMap (n : Nat) :
+    (FiniteQubitBitString n → ℂ) →ₗ[ℂ]
+      (FiniteQubitBitString n → ℂ) where
+  toFun := finiteQubitLadderE n
+  map_add' v w := by
+    funext x
+    simp [finiteQubitLadderE, Finset.sum_add_distrib]
+  map_smul' c v := by
+    funext x
+    simp [finiteQubitLadderE, Finset.mul_sum]
+
+/-- The lowering operator F as a complex-linear map on the full
+finite-dimensional amplitude space. -/
+def finiteQubitLadderFLinearMap (n : Nat) :
+    (FiniteQubitBitString n → ℂ) →ₗ[ℂ]
+      (FiniteQubitBitString n → ℂ) where
+  toFun := finiteQubitLadderF n
+  map_add' v w := by
+    funext x
+    simp [finiteQubitLadderF, Finset.sum_add_distrib]
+  map_smul' c v := by
+    funext x
+    simp [finiteQubitLadderF, Finset.mul_sum]
+
+/-- F restricted to the (k-1)-st weight subspace, with codomain
+restricted to the k-th weight subspace. -/
+def finiteQubitLadderFWeightMap (k : Nat) (hk : 0 < k) :
+    finiteQubitWeightSubspace (2 * k) (k - 1) →ₗ[ℂ]
+      finiteQubitWeightSubspace (2 * k) k := by
+  let f :=
+    (finiteQubitLadderFLinearMap (2 * k)).comp
+      (Submodule.subtype (finiteQubitWeightSubspace (2 * k) (k - 1)))
+  exact f.codRestrict (by
+    intro w
+    simpa [Nat.sub_add_cancel hk] using
+      finiteQubitLadderF_maps_weight w)
+
+/-- E restricted to the k-th weight subspace, with codomain
+restricted to the (k-1)-st weight subspace. -/
+def finiteQubitLadderEWeightMap (k : Nat) (hk : 0 < k) :
+    finiteQubitWeightSubspace (2 * k) k →ₗ[ℂ]
+      finiteQubitWeightSubspace (2 * k) (k - 1) := by
+  let f :=
+    (finiteQubitLadderELinearMap (2 * k)).comp
+      (Submodule.subtype (finiteQubitWeightSubspace (2 * k) k))
+  exact f.codRestrict (by
+    intro w
+    exact finiteQubitLadderE_maps_weight hk w)
+
+/-- The composition E ∘ F is injective on the (k-1)-st weight
+subspace for every positive k. The proof uses the adjoint identity
+and the previously established injectivity of F below the middle
+weight. -/
+theorem finiteQubitLadderEF_injective_on_weight
+    (k : Nat) (hk : 0 < k) :
+    Function.Injective
+      ((finiteQubitLadderEWeightMap k hk).comp
+        (finiteQubitLadderFWeightMap k hk)) := by
+  classical
+  rw [LinearMap.ker_eq_bot]
+  intro w hw
+  have hEF :
+      finiteQubitLadderE (2 * k)
+        (finiteQubitLadderF (2 * k) w.1) = 0 := by
+    have hval := congrArg Subtype.val hw
+    exact hval
+  have hadj :=
+    finiteQubitLadderE_adjoint_F (2 * k)
+      (finiteQubitLadderF (2 * k) w.1) w.1
+  rw [hEF] at hadj
+  have hnorm :
+      finiteQubitInnerProduct (2 * k)
+        (finiteQubitLadderF (2 * k) w.1)
+        (finiteQubitLadderF (2 * k) w.1) = 0 := by
+    simpa using hadj.symm
+  have hsum :
+      (∑ x : FiniteQubitBitString (2 * k),
+        (finiteQubitLadderF (2 * k) w.1 x).re ^ 2 +
+          (finiteQubitLadderF (2 * k) w.1 x).im ^ 2) = 0 := by
+    rw [← finiteQubitInnerProduct_self_re]
+    exact congrArg Complex.re hnorm
+  have hFzero :
+      finiteQubitLadderF (2 * k) w.1 = 0 := by
+    funext x
+    have hle :
+        (finiteQubitLadderF (2 * k) w.1 x).re ^ 2 +
+          (finiteQubitLadderF (2 * k) w.1 x).im ^ 2 ≤
+          ∑ y : FiniteQubitBitString (2 * k),
+            (finiteQubitLadderF (2 * k) w.1 y).re ^ 2 +
+              (finiteQubitLadderF (2 * k) w.1 y).im ^ 2 :=
+      Finset.single_le_sum
+        (fun y hy => add_nonneg (sq_nonneg _) (sq_nonneg _))
+        (Finset.mem_univ x)
+    rw [hsum] at hle
+    have hre : (finiteQubitLadderF (2 * k) w.1 x).re = 0 := by
+      nlinarith [sq_nonneg
+        (finiteQubitLadderF (2 * k) w.1 x).re,
+        sq_nonneg (finiteQubitLadderF (2 * k) w.1 x).im]
+    have him : (finiteQubitLadderF (2 * k) w.1 x).im = 0 := by
+      nlinarith [sq_nonneg
+        (finiteQubitLadderF (2 * k) w.1 x).re,
+        sq_nonneg (finiteQubitLadderF (2 * k) w.1 x).im]
+    exact Complex.ext hre him
+  have hwzero :
+      w.1 = 0 :=
+    finiteQubitLadderF_injective_on_weight (by omega) w hFzero
+  apply Subtype.ext
+  exact hwzero
+
+
 end CRPCRD
