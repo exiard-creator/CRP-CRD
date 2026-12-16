@@ -2799,3 +2799,17 @@ mathematical declarations are modified; `error/` remains untouched.
 
 本追加は Lean 4.19.0 / Mathlib 4.19.0 のローカルビルド前であり**未検証**。
 既存宣言は変更していない。ユーザー管理の `error/` 配下は変更していない。
+
+
+## §16 任意有限 qubit の SU(2) 作用 — 合成則（未検証）
+
+`FiniteQubitTensorSU2Action.lean` に
+`finiteQubitDiagonalSU2Matrix_mul` を追加し、
+`A(U * V) = A(U) * A(V)` を成分表示で示す。
+核となる関数上の和と積の交換には Mathlib 4.19.0 の
+`Finset.prod_univ_sum` を用い、`simp` による
+`Fintype.piFinset_univ` の簡約で全 bit-string の和に対応させる。
+その後、各サイトの和を `Matrix.mul_apply` による行列積へ戻す。
+
+この追加は Lean 4.19.0 / Mathlib 4.19.0 のローカルビルド前であり**未検証**。
+標準ペアリング singlet の構成と不変性はまだ含まない。

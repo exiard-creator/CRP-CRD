@@ -1226,3 +1226,13 @@ Theorem 13.4 は Definition 13.3 の非零線形 return `Λ²V* → V*` が全�
 この段階では単位元 `U = 1` に対して `A(1)=1` を証明する。
 合成則および偶数 qubit の標準ペアリング singlet は次段階で扱い、ここでは未実装である。
 本モジュールは Lean 4.19.0 / Mathlib 4.19.0 のローカルビルド前であり、**未検証**。
+
+
+### §16 任意有限 qubit の SU(2) 作用 — 合成則（未検証）
+
+`FiniteQubitTensorSU2Action.lean` に合成則
+`A(U * V) = A(U) * A(V)` を追加する。成分計算では
+`Fin n → Fin 2` 上の和を `Finset.prod_univ_sum` と
+`Fintype.piFinset_univ` によってサイトごとの積和に交換し、
+各サイトの行列積に戻す。単位元恒等性と合成則を含む追加全体は
+Lean 4.19.0 / Mathlib 4.19.0 のローカルビルド前であり、**未検証**。

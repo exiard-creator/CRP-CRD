@@ -9,8 +9,8 @@ directly by its computational-basis entries:
 It proves that the identity element of SU(2) gives the identity matrix.
 
 UNVERIFIED: this addition has not yet been checked by the project's
-Lean 4.19.0 / Mathlib 4.19.0 build. The composition law and standard
-even-qubit singlet invariance are not included in this batch.
+Lean 4.19.0 / Mathlib 4.19.0 build. It proves the identity and composition
+laws; standard even-qubit singlet invariance is not included in this batch.
 -/
 
 namespace CRPCRD
@@ -46,5 +46,36 @@ theorem finiteQubitDiagonalSU2Matrix_one (n : Nat) :
       simp [hi]
     rw [Finset.prod_eq_zero (Finset.mem_univ i) hzero]
     simp [hxy]
+
+/-- The componentwise diagonal action respects multiplication in SU(2):
+the matrix associated with U * V is the product of the matrices
+associated with U and V. -/
+theorem finiteQubitDiagonalSU2Matrix_mul (n : Nat)
+    (U V : FiniteQubitSU2) :
+    finiteQubitDiagonalSU2Matrix n (U * V) =
+      finiteQubitDiagonalSU2Matrix n U *
+        finiteQubitDiagonalSU2Matrix n V := by
+  classical
+  ext x z
+  simp only [finiteQubitDiagonalSU2Matrix, Matrix.mul_apply]
+  calc
+    (∑ y : FiniteQubitBitString n,
+        (∏ i, (U : Matrix (Fin 2) (Fin 2) ℂ) (x i) (y i)) *
+          (∏ i, (V : Matrix (Fin 2) (Fin 2) ℂ) (y i) (z i))) =
+      ∑ y : FiniteQubitBitString n,
+        ∏ i, ((U : Matrix (Fin 2) (Fin 2) ℂ) (x i) (y i) *
+          (V : Matrix (Fin 2) (Fin 2) ℂ) (y i) (z i)) := by
+        congr 1
+        funext y
+        rw [← Finset.prod_mul_distrib]
+    _ = ∏ i, ∑ b : Fin 2,
+        ((U : Matrix (Fin 2) (Fin 2) ℂ) (x i) b *
+          (V : Matrix (Fin 2) (Fin 2) ℂ) b (z i)) := by
+        rw [← Finset.prod_univ_sum]
+        simp
+    _ = ∏ i, ((U * V : Matrix (Fin 2) (Fin 2) ℂ) (x i) (z i)) := by
+        congr 1
+        funext i
+        simp [Matrix.mul_apply]
 
 end CRPCRD
