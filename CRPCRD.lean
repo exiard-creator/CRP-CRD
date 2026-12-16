@@ -135,3 +135,4 @@ import CRPCRD.FiniteDensityAffineShiftExistence
 
 import CRPCRD.FiniteDensityCommonShift
 import CRPCRD.FiniteDensityShiftWitnessIndependence
+import CRPCRD.FiniteDensityAffineRealExtension
