@@ -125,3 +125,4 @@ import CRPCRD.FiniteGeneralKrausInstrument
 import CRPCRD.FiniteDensitySpectralMixture
 import CRPCRD.FiniteDensityAffineExtension
 import CRPCRD.FiniteDensityAffineLastWeight
+import CRPCRD.FiniteDensityAffineWeightNormalization
