@@ -132,3 +132,5 @@ import CRPCRD.FiniteDensityAffineShiftExtension
 
 import CRPCRD.FiniteDensityQuadraticFormBounds
 import CRPCRD.FiniteDensityAffineShiftExistence
+
+import CRPCRD.FiniteDensityCommonShift
