@@ -2182,10 +2182,11 @@ theorem finiteQubitPerfectPairingDyckWord_partner_flip
       if finiteQubitPerfectPairingDyckWord P i = 0 then 1 else 0 := by
   by_cases h : i < finiteQubitPerfectPairingPartner P i
   · have hright :
-        finiteQubitPerfectPairingPartner P i <
+        ¬ finiteQubitPerfectPairingPartner P i <
           finiteQubitPerfectPairingPartner P
             (finiteQubitPerfectPairingPartner P i) := by
-      simpa [finiteQubitPerfectPairingPartner_involutive] using h
+      rw [finiteQubitPerfectPairingPartner_involutive]
+      exact not_lt_of_gt h
     simp [finiteQubitPerfectPairingDyckWord, h, hright]
   · have hleft :
         finiteQubitPerfectPairingPartner P i < i := by
