@@ -30,7 +30,7 @@ abbrev FiniteTwoQubitTensorState :=
 
 /-- The simultaneous, diagonal action of one SU(2) matrix on both
 qubit factors, represented by the Kronecker product U ⊗ U. -/
-def finiteTwoQubitDiagonalSU2Action (U : FiniteQubitSU2)
+noncomputable def finiteTwoQubitDiagonalSU2Action (U : FiniteQubitSU2)
     (ψ : FiniteTwoQubitTensorState) : FiniteTwoQubitTensorState :=
   (Matrix.kronecker (U : Matrix (Fin 2) (Fin 2) ℂ)
     (U : Matrix (Fin 2) (Fin 2) ℂ)).mulVec ψ
@@ -40,9 +40,12 @@ two-qubit computational tensor space. -/
 theorem finiteTwoQubitDiagonalSU2Action_one
     (ψ : FiniteTwoQubitTensorState) :
     finiteTwoQubitDiagonalSU2Action (1 : FiniteQubitSU2) ψ = ψ := by
+  classical
   funext x
-  simp [finiteTwoQubitDiagonalSU2Action, Matrix.mulVec,
-    Matrix.kronecker]
+  rcases x with ⟨i, j⟩
+  fin_cases i <;> fin_cases j <;>
+    simp [finiteTwoQubitDiagonalSU2Action, Matrix.mulVec,
+      Matrix.kronecker, Fin.sum_univ_succ]
 
 /-- The mixed-product identity for the diagonal Kronecker action:
 (UV) ⊗ (UV) = (U ⊗ U)(V ⊗ V). -/
@@ -74,8 +77,8 @@ theorem finiteTwoQubitDiagonalSU2Action_mul
       finiteTwoQubitDiagonalSU2Action U
         (finiteTwoQubitDiagonalSU2Action V ψ) := by
   simp only [finiteTwoQubitDiagonalSU2Action]
-  rw [← Matrix.mulVec_mulVec,
-    finiteTwoQubitDiagonalSU2Action_kronecker_mul]
+  rw [finiteTwoQubitDiagonalSU2Action_kronecker_mul]
+  exact Matrix.mulVec_mulVec _ _ _
 
 /-- The unnormalized computational two-qubit singlet
 |01⟩ − |10⟩ in pair-indexed tensor coordinates. -/
@@ -91,9 +94,10 @@ theorem finiteTwoQubitDiagonalSU2Action_singlet_apply
           (U : Matrix (Fin 2) (Fin 2) ℂ) j 1 -
         (U : Matrix (Fin 2) (Fin 2) ℂ) i 1 *
           (U : Matrix (Fin 2) (Fin 2) ℂ) j 0 := by
-  simp [finiteTwoQubitDiagonalSU2Action, finiteTwoQubitSU2Singlet,
-    Matrix.mulVec, Matrix.kronecker, Fintype.sum_prod_type,
-    Fin.sum_univ_succ] <;> ring
+  classical
+  fin_cases i <;> fin_cases j <;>
+    simp [finiteTwoQubitDiagonalSU2Action, finiteTwoQubitSU2Singlet,
+      Matrix.mulVec, Matrix.kronecker, Fin.sum_univ_succ] <;> ring
 
 /-- Every SU(2) element fixes the two-qubit singlet. The proof uses
 det(U)=1, which is the special-unitary condition. -/
