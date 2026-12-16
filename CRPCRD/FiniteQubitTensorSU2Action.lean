@@ -1,4 +1,4 @@
-import Mathlib
+import CRPCRD.FiniteQubitSU2Action
 
 /-!
 # Componentwise diagonal SU(2) matrices on finite bit strings
