@@ -4242,15 +4242,118 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_left
         rw [finiteQubitDyckPairingPlan_pairs_length]
         exact j.isLt)
 
+/-! ### Right endpoint index correspondence -/
+
+/-- At an odd slot, the flattened list of ordered pairs contains the
+right endpoint of the pair with half that index. -/
+theorem finiteQubitList_flatMap_pair_right_getElem
+    (xs : List (Nat × Nat)) :
+    ∀ j (hj : j < xs.length),
+      (xs.flatMap (fun q => [q.1, q.2]))[2 * j + 1]'(by
+        have hlen : ∀ ys : List (Nat × Nat),
+            (ys.flatMap (fun q => [q.1, q.2])).length =
+              2 * ys.length := by
+          intro ys
+          induction ys with
+          | nil => simp
+          | cons q qs ih =>
+              simp only [List.flatMap_cons, List.length_append,
+                List.length_cons, List.length_nil]
+              omega
+        rw [hlen]
+        omega) = (xs[j]'hj).2 := by
+  induction xs with
+  | nil =>
+      intro j hj
+      omega
+  | cons q qs ih =>
+      intro j hj
+      cases j with
+      | zero =>
+          simp
+      | succ j =>
+          have hj' : j < qs.length := by
+            simp only [List.length_cons] at hj
+            omega
+          simpa [List.flatMap, Nat.mul_succ, Nat.add_assoc] using
+            ih j hj'
+
+/-- The converted pairing's index equivalence sends pair number j
+with right-endpoint orientation to the right endpoint of the j-th
+pair in the recursive pair list. UNVERIFIED: pending the user's build. -/
+theorem finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_right
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w)
+    (j : Fin w.semilength) :
+    (finiteQubitDyckPairingPlan_toPerfectPairing p).indexEquiv
+        (j, (1 : Fin 2)) |>.val =
+      (p.pairs[j.val]'(by
+        rw [finiteQubitDyckPairingPlan_pairs_length]
+        exact j.isLt)).2 := by
+  change
+    (finiteQubitDyckPairingPlan_endpointAt p
+      (finiteQubitPairingIndexEquiv w.semilength
+        (j, (1 : Fin 2)))).val = _
+  rw [finiteQubitPairingIndexEquiv_apply]
+  simp only [finiteQubitDyckPairingPlan_endpointAt]
+  simpa [finiteQubitDyckPairingPlan.endpoints] using
+    finiteQubitList_flatMap_pair_right_getElem p.pairs j.val
+      (by
+        rw [finiteQubitDyckPairingPlan_pairs_length]
+        exact j.isLt)
+
+/-! ### Left endpoints of the converted pairing -/
+
+/-- The set of left endpoints of the converted perfect pairing is
+exactly the set of U-positions of the original Dyck word. This follows
+from the even/odd endpoint-index correspondence, the ordered-pair
+property, and the plan's left-endpoint/U-position theorem.
+UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0 build. -/
+theorem finiteQubitDyckPairingPlan_toPerfectPairing_leftEndpoints_eq_uPositions
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w) :
+    Set.range
+        (fun j : Fin w.semilength =>
+          (finiteQubitDyckPairingPlan_toPerfectPairing p).indexEquiv
+            (j, (0 : Fin 2))) =
+      {i : Fin (2 * w.semilength) |
+        i.val ∈ finiteQubitDyckWordUPositions w} := by
+  classical
+  ext i
+  constructor
+  · rintro ⟨j, rfl⟩
+    have hleft :=
+      finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_left p j
+    have hmem : (p.pairs.map Prod.fst).contains
+        ((p.pairs[j.val]'(by
+          rw [finiteQubitDyckPairingPlan_pairs_length]
+          exact j.isLt)).1) := by
+      exact List.contains_iff_mem.mpr
+        (List.mem_map.mpr ⟨p.pairs[j.val]'(by
+          rw [finiteQubitDyckPairingPlan_pairs_length]
+          exact j.isLt), List.get_mem _ _, rfl⟩)
+    have hu := finiteQubitDyckPairingPlan_left_endpoints_eq_uPositions p
+    have hmem' : i.val ∈ finiteQubitDyckWordUPositions w := by
+      rw [← hu]
+      simpa [hleft] using hmem
+    exact hmem'
+  · intro hi
+    have hu := finiteQubitDyckPairingPlan_left_endpoints_eq_uPositions p
+    have hpair : i.val ∈ p.pairs.map Prod.fst := by
+      rw [hu]
+      exact hi
+    obtain ⟨n, hn, hget⟩ :=
+      (List.mem_iff_get.mp hpair)
+    let j : Fin w.semilength :=
+      ⟨n.1, by
+        rw [← finiteQubitDyckPairingPlan_pairs_length]
+        exact n.2⟩
+    have hleft :=
+      finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_left p j
+    refine ⟨j, ?_⟩
+    apply Fin.ext
+    simpa [j, hget] using hleft.symm
+
 /-- Convert a recursive Dyck pairing plan into the labelled perfect
 pairing structure. Pair numbers follow the pair-list order, and the
-second coordinate selects the first (left) or second (right) endpoint.
-The standard pairing-index equivalence sends (j,b) to the flattened
-list slot 2*j+b; the endpoint-list equivalence then sends that slot
-to its actual site.
-
-UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0 build.
--/ Pair numbers follow the pair-list order, and the
 second coordinate selects the first (left) or second (right) endpoint.
 The standard pairing-index equivalence sends (j,b) to the flattened
 list slot 2*j+b; the endpoint-list equivalence then sends that slot
