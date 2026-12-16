@@ -11,12 +11,12 @@ Euclidean Hilbert spaces. The codomain is the direct sum indexed by
 (outcome, system coordinate), represented by a EuclideanSpace.
 
 The existing finite-dimensional local-isometry extension theorem is
-imported and its applicability to a local isometry of an enlarged
-space is recorded as the next construction step. The present module
-does not yet construct the embedded input-sector subspace inside the
-enlarged space, so it does not claim a completed unitary extension.
-No infinite-dimensional result is included. This code has not been
-verified by the pinned Lean build.
+imported for the finite-dimensional extension step. The fixed input
+sector is now embedded explicitly, its image is a submodule, and the
+Naimark lift is restricted to a local isometry on that image. The
+global unitary extension and its compression statement remain future
+steps. No infinite-dimensional result is included. This code has not
+been verified by the pinned Lean build.
 -/
 
 namespace CRPCRD
@@ -162,7 +162,8 @@ def finiteGeneralNaimarkInputSectorMap
           intro ψ
           exact ⟨ψ, rfl⟩)
   norm_map' ψ :=
-    finiteGeneralNaimarkFixedSectorEmbedding (ι := ι) (κ := κ) k₀ |>.norm_map ψ
+    (finiteGeneralNaimarkFixedSectorEmbedding
+      (ι := ι) (κ := κ) k₀).norm_map ψ
 
 /-- The input space is linearly isometric to the fixed-sector image
 subspace. -/
