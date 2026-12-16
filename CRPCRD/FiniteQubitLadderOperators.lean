@@ -3885,3 +3885,149 @@ theorem finiteQubitDyckPairingPlan_partner_involutive
     simp [hneq, hleft]
   · simp [hj, hright]
 
+
+
+/-! ### Noncrossing property of the recursively constructed pairing
+
+The recursive first-return construction places all interior pairs strictly
+inside the outer pair, all exterior pairs strictly after it, and separates
+the interior and exterior intervals. The following theorem records the
+resulting noncrossing property. UNVERIFIED: pending the user's Lean build.
+-/
+
+/-- Two ordered endpoint pairs cross when their endpoints strictly
+interleave in either order. -/
+def finiteQubitDyckPairs_cross
+    (q r : Nat × Nat) : Prop :=
+  (q.1 < r.1 ∧ r.1 < q.2 ∧ q.2 < r.2) ∨
+  (r.1 < q.1 ∧ q.1 < r.2 ∧ r.2 < q.2)
+
+/-- The pairs in a recursive Dyck pairing plan are noncrossing.
+UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0 build. -/
+theorem finiteQubitDyckPairingPlan_pairs_noncrossing
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w) :
+    ∀ q ∈ p.pairs, ∀ r ∈ p.pairs,
+      ¬ finiteQubitDyckPairs_cross q r := by
+  induction p with
+  | empty =>
+      simp [FiniteQubitDyckPairingPlan.pairs]
+  | @pair w hw inside outside ihInside ihOutside =>
+      let insideWord := finiteQubitDyckWordInsidePart w
+      let outsideWord := finiteQubitDyckWordOutsidePart w
+      let L := insideWord.toList.length
+      have hInsideBound :
+          ∀ a ∈ inside.pairs,
+            a.1 < insideWord.toList.length ∧
+              a.2 < insideWord.toList.length :=
+        finiteQubitDyckPairingPlan_pairs_endpoint_lt_length inside
+      have hOutsideBound :
+          ∀ b ∈ outside.pairs,
+            b.1 < outsideWord.toList.length ∧
+              b.2 < outsideWord.toList.length :=
+        finiteQubitDyckPairingPlan_pairs_endpoint_lt_length outside
+      intro q hq r hr
+      simp only [FiniteQubitDyckPairingPlan.pairs,
+        List.mem_append, List.mem_cons, List.not_mem_nil] at hq hr
+      rcases hq with hqOuter | hqInside | hqOutside
+      · rcases hr with hrOuter | hrInside | hrOutside
+        · have hq1 := congrArg Prod.fst hqOuter
+          have hq2 := congrArg Prod.snd hqOuter
+          have hr1 := congrArg Prod.fst hrOuter
+          have hr2 := congrArg Prod.snd hrOuter
+          rw [hq1, hq2, hr1, hr2]
+          simp [finiteQubitDyckPairs_cross]
+        · obtain ⟨a, ha, hqa⟩ := List.mem_map.mp hrInside
+          have hb := hInsideBound a ha
+          have hfst := congrArg Prod.fst hqa
+          have hsnd := congrArg Prod.snd hqa
+          rw [hqOuter, hfst, hsnd]
+          simp only [finiteQubitDyckPairs_cross]
+          dsimp [insideWord, L] at *
+          omega
+        · obtain ⟨b, hb, hqb⟩ := List.mem_map.mp hrOutside
+          have hbound := hOutsideBound b hb
+          have hfst := congrArg Prod.fst hqb
+          have hsnd := congrArg Prod.snd hqb
+          rw [hqOuter, hfst, hsnd]
+          simp only [finiteQubitDyckPairs_cross]
+          dsimp [insideWord, L] at *
+          omega
+      · obtain ⟨a, ha, hqa⟩ := List.mem_map.mp hqInside
+        have hboundA := hInsideBound a ha
+        rcases hr with hrOuter | hrInside | hrOutside
+        · obtain ⟨b, hb, hqb⟩ := List.mem_map.mp hqInside
+          have hboundB := hInsideBound b hb
+          have hfst := congrArg Prod.fst hqa
+          have hsnd := congrArg Prod.snd hqa
+          have hrfst := congrArg Prod.fst hrOuter
+          have hrsnd := congrArg Prod.snd hrOuter
+          rw [hfst, hsnd, hrfst, hrsnd]
+          simp only [finiteQubitDyckPairs_cross]
+          dsimp [insideWord, L] at *
+          omega
+        · obtain ⟨b, hb, hqb⟩ := List.mem_map.mp hrInside
+          have hcross := ihInside a ha b hb
+          have hfst := congrArg Prod.fst hqa
+          have hsnd := congrArg Prod.snd hqa
+          have hrfst := congrArg Prod.fst hqb
+          have hrsnd := congrArg Prod.snd hqb
+          rw [hfst, hsnd, hrfst, hrsnd]
+          simpa [finiteQubitDyckPairs_cross] using
+            (show
+              ¬ ((a.1 + 1 < b.1 + 1 ∧
+                    b.1 + 1 < a.2 + 1 ∧
+                    a.2 + 1 < b.2 + 1) ∨
+                  (b.1 + 1 < a.1 + 1 ∧
+                    a.1 + 1 < b.2 + 1 ∧
+                    b.2 + 1 < a.2 + 1)) by
+              exact hcross)
+        · obtain ⟨b, hb, hqb⟩ := List.mem_map.mp hrOutside
+          have hboundB := hOutsideBound b hb
+          have hfst := congrArg Prod.fst hqa
+          have hsnd := congrArg Prod.snd hqa
+          have hrfst := congrArg Prod.fst hqb
+          have hrsnd := congrArg Prod.snd hqb
+          rw [hfst, hsnd, hrfst, hrsnd]
+          simp only [finiteQubitDyckPairs_cross]
+          dsimp [insideWord, L] at *
+          omega
+      · obtain ⟨a, ha, hqa⟩ := List.mem_map.mp hqOutside
+        have hboundA := hOutsideBound a ha
+        rcases hr with hrOuter | hrInside | hrOutside
+        · obtain ⟨b, hb, hqb⟩ := List.mem_map.mp hqOutside
+          have hboundB := hOutsideBound b hb
+          have hfst := congrArg Prod.fst hqa
+          have hsnd := congrArg Prod.snd hqa
+          have hrfst := congrArg Prod.fst hrOuter
+          have hrsnd := congrArg Prod.snd hrOuter
+          rw [hfst, hsnd, hrfst, hrsnd]
+          simp only [finiteQubitDyckPairs_cross]
+          dsimp [insideWord, L] at *
+          omega
+        · obtain ⟨b, hb, hqb⟩ := List.mem_map.mp hrInside
+          have hboundB := hInsideBound b hb
+          have hfst := congrArg Prod.fst hqa
+          have hsnd := congrArg Prod.snd hqa
+          have hrfst := congrArg Prod.fst hqb
+          have hrsnd := congrArg Prod.snd hqb
+          rw [hfst, hsnd, hrfst, hrsnd]
+          simp only [finiteQubitDyckPairs_cross]
+          dsimp [insideWord, L] at *
+          omega
+        · obtain ⟨b, hb, hqb⟩ := List.mem_map.mp hrOutside
+          have hcross := ihOutside a ha b hb
+          have hfst := congrArg Prod.fst hqa
+          have hsnd := congrArg Prod.snd hqa
+          have hrfst := congrArg Prod.fst hqb
+          have hrsnd := congrArg Prod.snd hqb
+          rw [hfst, hsnd, hrfst, hrsnd]
+          simpa [finiteQubitDyckPairs_cross] using
+            (show
+              ¬ ((a.1 + L + 2 < b.1 + L + 2 ∧
+                    b.1 + L + 2 < a.2 + L + 2 ∧
+                    a.2 + L + 2 < b.2 + L + 2) ∨
+                  (b.1 + L + 2 < a.1 + L + 2 ∧
+                    a.1 + L + 2 < b.2 + L + 2 ∧
+                    b.2 + L + 2 < a.2 + L + 2)) by
+              exact hcross)
+
