@@ -50,6 +50,16 @@ theorem finiteEvenQubit_singlet_multiplicity
     (k : ℕ) (D : FiniteEvenQubitSU2WeightData k) :
     D.singletMultiplicity =
       Nat.choose (2 * k) k - Nat.choose (2 * k) (k + 1) := by
+  have hsum :
+      D.singletMultiplicity + Nat.choose (2 * k) (k + 1) =
+        Nat.choose (2 * k) k := by
+    calc
+      D.singletMultiplicity + Nat.choose (2 * k) (k + 1) =
+          D.singletMultiplicity + D.weightOneDimension := by
+            rw [D.weightOne_tensor, D.weightOne_decomposition]
+      _ = D.weightZeroDimension := by
+            rw [D.weightZero_decomposition]
+      _ = Nat.choose (2 * k) k := D.weightZero_tensor
   omega
 
 /-- The two-qubit case has exactly one singlet copy. -/
@@ -69,6 +79,7 @@ theorem finiteOddQubit_singlet_obstruction
     v = 0 := by
   have hpow : (-1 : ℂ) ^ n = -1 := by
     obtain ⟨k, rfl⟩ := hn
+    rw [show 2 * k + 1 = 2 * k + 1 by rfl, pow_add]
     simp
   funext i
   have hi := congrFun hcentral i
