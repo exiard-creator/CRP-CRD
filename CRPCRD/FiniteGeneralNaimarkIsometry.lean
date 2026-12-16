@@ -260,6 +260,20 @@ theorem finiteGeneralNaimarkUnitary_agrees_on_input
     ⟨finiteGeneralNaimarkFixedSectorEmbedding
       (ι := ι) (κ := κ) k₀ ψ, ⟨ψ, rfl⟩⟩
 
+/-- Every coordinate of the POVM unitary output in pointer sector k
+is the corresponding square-root Kraus amplitude. -/
+theorem finiteGeneralNaimarkUnitary_coordinate
+    (M : FiniteGeneralPOVM ι κ) (k₀ k : κ)
+    (ψ : EuclideanSpace ℂ ι) (i : ι) :
+    (WithLp.equiv 2 (fun _ : κ × ι => ℂ)
+      (finiteGeneralNaimarkUnitary M k₀
+        (finiteGeneralNaimarkFixedSectorEmbedding
+          (ι := ι) (κ := κ) k₀ ψ))) (k, i) =
+      (finiteGeneralPOVMKraus M k *
+        (WithLp.equiv 2 (fun _ : ι => ℂ) ψ)) i := by
+  rw [finiteGeneralNaimarkUnitary_agrees_on_input]
+  rfl
+
 /-- Compression of the POVM unitary dilation to pointer sector k
 recovers the original effect matrix. -/
 theorem finiteGeneralNaimarkUnitary_compression
@@ -466,6 +480,25 @@ theorem finiteGeneralKrausInstrumentNaimarkUnitary_coordinate
         (WithLp.equiv 2 (fun _ : ι => ℂ) ψ)) i := by
   rw [finiteGeneralKrausInstrumentNaimarkUnitary_agrees_on_input]
   rfl
+
+/-- The total squared amplitude in outcome k after the
+multi-Kraus unitary compression is the quadratic form of the
+instrument effect matrix. -/
+theorem finiteGeneralKrausInstrumentNaimarkUnitary_compression_readout
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (k₀ k : κ) (a₀ : α) (ψ : EuclideanSpace ℂ ι) :
+    ∑ a, Complex.re (dotProduct
+      (star (M.operators k a *
+        (WithLp.equiv 2 (fun _ : ι => ℂ) ψ)))
+      (M.operators k a *
+        (WithLp.equiv 2 (fun _ : ι => ℂ) ψ))) =
+      Complex.re (dotProduct
+        (star (WithLp.equiv 2 (fun _ : ι => ℂ) ψ))
+        (finiteGeneralKrausInstrumentEffect M k *ᵥ
+          (WithLp.equiv 2 (fun _ : ι => ℂ) ψ))) := by
+  rw [← finiteGeneralKrausInstrumentNaimarkUnitary_compression]
+  simp [Matrix.mulVec, dotProduct, ← Complex.normSq_eq_conj_mul_self,
+    Finset.sum_mul, Finset.mul_sum, Finset.sum_comm]
 
 /-- Summing the compressed branch effects of the multi-Kraus
 unitary apparatus gives the instrument effect matrix. -/
