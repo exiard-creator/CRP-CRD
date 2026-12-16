@@ -4072,3 +4072,37 @@ theorem finiteQubitDyckPairingPlan_left_endpoints_eq_uPositions
       simp [finiteQubitListPositionsOf_shift, insideWord,
         outsideWord, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
 
+
+
+/-! ### Catalan-sized independent singlet families
+
+This packages the established profile-injectivity criterion together
+with the Catalan cardinality of Dyck words. It is an intermediate
+basis step: a later construction must instantiate the finite set of
+perfect pairings from the recursive Dyck pairing plans and prove the
+profile map injective for that set.
+UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0 build.
+-/
+
+/-- A finite family of noncrossing perfect-pairing singlets with
+pairwise distinct Dyck-prefix profiles is linearly independent.
+If its cardinality is Catalan, its size agrees with the number of
+Dyck words of semilength k.
+UNVERIFIED: pending the user's build. -/
+theorem finiteQubitPerfectPairingSinglet_catalan_sized_independent
+    {k : Nat} (S : Finset (FiniteQubitPerfectPairing k))
+    (hnc : ∀ P ∈ S, finiteQubitPerfectPairingNoncrossing P)
+    (hprofiles : Function.Injective
+      (fun P : {P // P ∈ S} =>
+        finiteQubitPerfectPairingDyckPrefixProfile P.1))
+    (hcard : S.card = catalan k) :
+    LinearIndependent ℂ
+        (fun P : {P // P ∈ S} =>
+          finiteQubitPerfectPairingSinglet P.1) ∧
+      S.card = Fintype.card (finiteQubitDyckWordType k) := by
+  constructor
+  · exact
+      finiteQubitPerfectPairingSinglet_linearIndependent_of_profiles_injective
+        S hnc hprofiles
+  · rw [hcard, finiteQubitDyckWordType_card]
+
