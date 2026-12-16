@@ -2782,4 +2782,93 @@ theorem finiteQubitPerfectPairingNoncrossing_interval_strict_prefix_balance
     finiteQubitPerfectPairingIntervalZeroCount, Finset.card_filter] using hcard
 
 
+
+/-! ### Uniqueness of the noncrossing matching from its Dyck word -/
+
+/-- If two noncrossing pairings have the same Dyck word, then their
+partner involutions agree. This is the precise unlabelled-pairing
+uniqueness statement: the structure also stores arbitrary pair labels
+and endpoint orientations, which are not determined by the word. -/
+theorem finiteQubitPerfectPairingNoncrossing_partner_eq_of_DyckWord_eq
+    {k : Nat} (P Q : FiniteQubitPerfectPairing k)
+    (hncP : finiteQubitPerfectPairingNoncrossing P)
+    (hncQ : finiteQubitPerfectPairingNoncrossing Q)
+    (hwords :
+      finiteQubitPerfectPairingDyckWord P =
+        finiteQubitPerfectPairingDyckWord Q) :
+    ∀ i : Fin (2 * k),
+      finiteQubitPerfectPairingPartner P i =
+        finiteQubitPerfectPairingPartner Q i := by
+  classical
+  have hzero (i j : Fin (2 * k)) :
+      finiteQubitPerfectPairingIntervalZeroCount P i j =
+        finiteQubitPerfectPairingIntervalZeroCount Q i j := by
+    simp [finiteQubitPerfectPairingIntervalZeroCount, hwords]
+  have hone (i j : Fin (2 * k)) :
+      finiteQubitPerfectPairingIntervalOneCount P i j =
+        finiteQubitPerfectPairingIntervalOneCount Q i j := by
+    simp [finiteQubitPerfectPairingIntervalOneCount, hwords]
+  have hleft_partner :
+      ∀ i : Fin (2 * k),
+        i < finiteQubitPerfectPairingPartner P i →
+        finiteQubitPerfectPairingPartner P i =
+          finiteQubitPerfectPairingPartner Q i := by
+    intro i hiP
+    have hbitP :
+        finiteQubitPerfectPairingDyckWord P i = 0 :=
+      (finiteQubitPerfectPairingDyckWord_zero_iff_left P i).mpr hiP
+    have hbitQ :
+        finiteQubitPerfectPairingDyckWord Q i = 0 := by
+      rw [← hwords]
+      exact hbitP
+    have hiQ :=
+      (finiteQubitPerfectPairingDyckWord_zero_iff_left Q i).mp hbitQ
+    let jP := finiteQubitPerfectPairingPartner P i
+    let jQ := finiteQubitPerfectPairingPartner Q i
+    have hnot_lt_PQ : ¬ jP < jQ := by
+      intro hlt
+      have hbal :=
+        finiteQubitPerfectPairingNoncrossing_interval_endpoint_balance
+          P hncP i jP hiP rfl
+      have hstrict :=
+        finiteQubitPerfectPairingNoncrossing_interval_strict_prefix_balance
+          Q hncQ i jQ jP hiQ rfl (le_of_lt hiP) hlt
+      rw [← hzero i jP, ← hone i jP, hbal] at hstrict
+      exact (Nat.lt_irrefl _) hstrict
+    have hnot_lt_QP : ¬ jQ < jP := by
+      intro hlt
+      have hbal :=
+        finiteQubitPerfectPairingNoncrossing_interval_endpoint_balance
+          Q hncQ i jQ hiQ rfl
+      have hstrict :=
+        finiteQubitPerfectPairingNoncrossing_interval_strict_prefix_balance
+          P hncP i jP jQ hiP rfl (le_of_lt hiQ) hlt
+      rw [hzero i jQ, hone i jQ, hbal] at hstrict
+      exact (Nat.lt_irrefl _) hstrict
+    exact le_antisymm (le_of_not_gt hnot_lt_QP)
+      (le_of_not_gt hnot_lt_PQ)
+  intro i
+  by_cases hiP : i < finiteQubitPerfectPairingPartner P i
+  · exact hleft_partner i hiP
+  · have hrightP :
+        finiteQubitPerfectPairingPartner P i < i := by
+      have hne := finiteQubitPerfectPairingPartner_fixedPointFree P i
+      exact lt_of_le_of_ne (le_of_not_gt hiP) (Ne.symm hne)
+    let l := finiteQubitPerfectPairingPartner P i
+    have hleftL : l < finiteQubitPerfectPairingPartner P l := by
+      dsimp [l]
+      rw [finiteQubitPerfectPairingPartner_involutive]
+      exact hrightP
+    have hpartnerL := hleft_partner l hleftL
+    have hQL : finiteQubitPerfectPairingPartner Q l = i := by
+      calc
+        finiteQubitPerfectPairingPartner Q l =
+            finiteQubitPerfectPairingPartner P l := hpartnerL.symm
+        _ = i := finiteQubitPerfectPairingPartner_involutive P i
+    have hQinv := finiteQubitPerfectPairingPartner_involutive Q l
+    rw [hQL] at hQinv
+    calc
+      finiteQubitPerfectPairingPartner P i = l := rfl
+      _ = finiteQubitPerfectPairingPartner Q i := hQinv.symm
+
 end CRPCRD
