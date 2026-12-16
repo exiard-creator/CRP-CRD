@@ -3060,7 +3060,7 @@ theorem finiteQubitDyckWordType_card_eq_choose_sub (k : Nat) :
         ring
       _ = (k + 1) * Nat.choose (2 * k) (k + 1) := by
         rw [Nat.mul_comm]
-  have hmul_cancel := Nat.mul_left_cancel hmul
+  have hmul_cancel := Nat.mul_left_cancel (by omega) hmul
   have hsub :
       Nat.choose (2 * k) k - Nat.choose (2 * k) (k + 1) =
         catalan k := by
