@@ -131,3 +131,4 @@ import CRPCRD.FiniteDensityAffineReadoutFiniteSum
 import CRPCRD.FiniteDensityAffineShiftExtension
 
 import CRPCRD.FiniteDensityQuadraticFormBounds
+import CRPCRD.FiniteDensityAffineShiftExistence
