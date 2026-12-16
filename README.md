@@ -1439,3 +1439,33 @@ Dyck語の一致により区間内の各端数が一致するため、相手 j �
 Dyck語はこれらの任意のラベル・向きまでは決めないため、定理は構造体の文字どおりの
 等式ではなく、相手写像（ラベルなしのペア集合）の一致を主張する。
 Lean 4.19.0 / Mathlib 4.19.0 のビルドは未実行であり、追加は未検証である。
+
+## §16 — noncrossing singlet basis construction (unverified)
+
+The finite bit-string development now contains the middle-weight
+infinitesimal-invariant subspace and its dimension
+\(\binom{2k}{k}-\binom{2k}{k+1}\). The Dyck-word subtype is counted by
+the Catalan number, and the new theorem
+`finiteQubitDyckWordType_card_eq_middleInvariant_finrank` connects
+these two quantities for `k > 0`.
+
+The combinatorial side includes a recursive Dyck pairing plan, its
+noncrossing property, the equality between its left endpoints and the
+U-positions of the source Dyck word, and a construction into the
+labelled perfect-pairing type using the endpoint-list equivalence.
+The singlet vectors for arbitrary perfect pairings are already shown
+to lie in the infinitesimal-invariant subspace. A triangular-support
+argument proves linear independence for any finite noncrossing family
+whose Dyck-prefix profiles are injective.
+
+**Not yet completed:** the conversion from the recursive plan to a
+finite family has not yet been connected by proved lemmas to (i) the
+pairing's left-endpoint set, (ii) injectivity of the prefix-profile map,
+and (iii) the Catalan cardinality of that concrete family. Consequently
+the hypotheses of the conditional family theorem are not yet discharged,
+and no unconditional basis theorem for the plan-generated singlets is
+claimed. The new dimension bridge and the conditional family-dimension
+criterion are source-level additions only.
+
+All additions in this §16 batch are **unverified**: no Lean 4.19.0 /
+Mathlib 4.19.0 build was run after them.
