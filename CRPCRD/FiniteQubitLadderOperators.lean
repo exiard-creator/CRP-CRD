@@ -1620,4 +1620,70 @@ theorem finiteQubitLadderEF_injective_on_weight
   exact sub_eq_zero.mp hwsub
 
 
+
+/-! ### Surjectivity and kernel dimension of the raising operator -/
+
+/-- Since the weight-(k-1) subspace is finite-dimensional, the
+injective endomorphism E ∘ F on that subspace is also surjective. -/
+theorem finiteQubitLadderEF_surjective_on_weight
+    (k : Nat) (hk : 0 < k) :
+    Function.Surjective
+      ((finiteQubitLadderEWeightMap k hk).comp
+        (finiteQubitLadderFWeightMap k hk)) := by
+  exact (LinearMap.injective_iff_surjective
+    ((finiteQubitLadderEWeightMap k hk).comp
+      (finiteQubitLadderFWeightMap k hk))).mp
+    (finiteQubitLadderEF_injective_on_weight k hk)
+
+/-- Surjectivity of E follows from surjectivity of E ∘ F. -/
+theorem finiteQubitLadderE_surjective_on_weight
+    (k : Nat) (hk : 0 < k) :
+    Function.Surjective (finiteQubitLadderEWeightMap k hk) := by
+  intro y
+  obtain ⟨x, hx⟩ :=
+    finiteQubitLadderEF_surjective_on_weight k hk y
+  exact ⟨finiteQubitLadderFWeightMap k hk x, hx⟩
+
+/-- The kernel of E on the k-th weight layer has dimension
+C(2k,k) - C(2k,k-1), by rank-nullity and surjectivity of E. -/
+theorem finiteQubitLadderE_kernel_finrank
+    (k : Nat) (hk : 0 < k) :
+    Module.finrank ℂ
+        (LinearMap.ker (finiteQubitLadderEWeightMap k hk)) =
+      Nat.choose (2 * k) k - Nat.choose (2 * k) (k - 1) := by
+  classical
+  let E := finiteQubitLadderEWeightMap k hk
+  have hsurj : Function.Surjective E :=
+    finiteQubitLadderE_surjective_on_weight k hk
+  have hrange :
+      Module.finrank ℂ (LinearMap.range E) =
+        Module.finrank ℂ
+          (finiteQubitWeightSubspace (2 * k) (k - 1)) :=
+    LinearMap.finrank_range_of_surjective E hsurj
+  have hnull := LinearMap.finrank_range_add_finrank_ker E
+  rw [hrange, finiteQubitWeightSubspace_finrank,
+    finiteQubitWeightSubspace_finrank] at hnull
+  omega
+
+/-- Binomial symmetry identifies C(2k,k-1) with C(2k,k+1). -/
+theorem finiteQubitChoose_middle_adjacent_symm
+    (k : Nat) (hk : 0 < k) :
+    Nat.choose (2 * k) (k - 1) =
+      Nat.choose (2 * k) (k + 1) := by
+  rw [Nat.choose_symm (by omega : k - 1 ≤ 2 * k)]
+  congr 1
+  omega
+
+/-- The E-annihilated vectors in the k-th weight layer have
+dimension C(2k,k) - C(2k,k+1), equivalently
+C(2k,k) - C(2k,k-1). -/
+theorem finiteQubitLadderE_kernel_finrank_choose_symmetric
+    (k : Nat) (hk : 0 < k) :
+    Module.finrank ℂ
+        (LinearMap.ker (finiteQubitLadderEWeightMap k hk)) =
+      Nat.choose (2 * k) k - Nat.choose (2 * k) (k + 1) := by
+  rw [finiteQubitLadderE_kernel_finrank k hk,
+    finiteQubitChoose_middle_adjacent_symm k hk]
+
+
 end CRPCRD
