@@ -746,4 +746,53 @@ theorem finiteQubitStandardPairingSinglet_restFactors_update_right
   simp [Function.update, hleft, hright]
 
 
+/-! ### Conditional sign reversal for one standard singlet pair -/
+
+/-- For either site of a chosen adjacent pair, the conditional
+contribution to F changes sign when the partner site is used.
+The factors belonging to all other pairs are common, so the identity
+reduces to the four possible values of the two selected bits. -/
+theorem finiteQubitStandardPairingSinglet_conditional_sign_flip
+    (k : Nat) (y : FiniteQubitBitString (2 * k)) (j : Fin k) :
+    (if y ⟨2 * j.val, by omega⟩ = 1 then
+      finiteQubitStandardPairingSinglet k
+        (Function.update y ⟨2 * j.val, by omega⟩ 0) else 0) =
+    -(if y ⟨2 * j.val + 1, by omega⟩ = 1 then
+      finiteQubitStandardPairingSinglet k
+        (Function.update y ⟨2 * j.val + 1, by omega⟩ 0) else 0) := by
+  classical
+  let i₀ : Fin (2 * k) := ⟨2 * j.val, by omega⟩
+  let i₁ : Fin (2 * k) := ⟨2 * j.val + 1, by omega⟩
+  have hleft := finiteQubitStandardPairingSinglet_factor_at
+    k (Function.update y i₀ 0) j
+  have hright := finiteQubitStandardPairingSinglet_factor_at
+    k (Function.update y i₁ 0) j
+  rw [hleft, hright]
+  rw [finiteQubitStandardPairingSinglet_restFactors_update_left
+      k y j 0]
+  rw [finiteQubitStandardPairingSinglet_restFactors_update_right
+      k y j 0]
+  change
+    (if y i₀ = 1 then
+      (if Function.update y i₀ 0 i₀ =
+            Function.update y i₀ 0 i₁ then (0 : ℂ)
+       else if Function.update y i₀ 0 i₀ = 0 then 1 else -1) *
+        (∏ l ∈ Finset.univ.erase j,
+          if y ⟨2 * l.val, by omega⟩ =
+              y ⟨2 * l.val + 1, by omega⟩ then (0 : ℂ)
+          else if y ⟨2 * l.val, by omega⟩ = 0 then 1 else -1)
+      else 0) =
+    -(if y i₁ = 1 then
+      (if Function.update y i₁ 0 i₀ =
+            Function.update y i₁ 0 i₁ then (0 : ℂ)
+       else if Function.update y i₁ 0 i₁ = 0 then 1 else -1) *
+        (∏ l ∈ Finset.univ.erase j,
+          if y ⟨2 * l.val, by omega⟩ =
+              y ⟨2 * l.val + 1, by omega⟩ then (0 : ℂ)
+          else if y ⟨2 * l.val, by omega⟩ = 0 then 1 else -1)
+      else 0)
+  fin_cases h0 : y i₀ <;> fin_cases h1 : y i₁ <;>
+    simp [i₀, i₁, Function.update, h0, h1]
+
+
 end CRPCRD
