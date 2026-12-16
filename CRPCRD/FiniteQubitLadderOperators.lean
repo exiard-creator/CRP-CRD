@@ -3981,11 +3981,7 @@ theorem finiteQubitDyckPairingPlan_pairs_noncrossing
           omega
         · obtain ⟨b, hb, hqb⟩ := List.mem_map.mp hrOutside
           have hcross := ihOutside a ha b hb
-          have hfst := congrArg Prod.fst hqa
-          have hsnd := congrArg Prod.snd hqa
-          have hrfst := congrArg Prod.fst hqb
-          have hrsnd := congrArg Prod.snd hqb
-          rw [hfst, hsnd, hrfst, hrsnd]
+          rw [← hqa, ← hqb]
           simp only [finiteQubitDyckPairs_cross] at hcross ⊢
           omega
 
