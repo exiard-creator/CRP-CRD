@@ -3955,13 +3955,7 @@ theorem finiteQubitDyckPairingPlan_pairs_noncrossing
       · obtain ⟨a, ha, hqa⟩ := List.mem_map.mp hqInside
         have hboundA := hInsideBound a ha
         rcases hr with hrOuter | hrInside | hrOutside
-        · obtain ⟨b, hb, hqb⟩ := List.mem_map.mp hqInside
-          have hboundB := hInsideBound b hb
-          have hfst := congrArg Prod.fst hqa
-          have hsnd := congrArg Prod.snd hqa
-          have hrfst := congrArg Prod.fst hrOuter
-          have hrsnd := congrArg Prod.snd hrOuter
-          rw [hfst, hsnd, hrfst, hrsnd]
+        · rw [hqa, hrOuter]
           simp only [finiteQubitDyckPairs_cross]
           dsimp [insideWord, L] at *
           omega
@@ -3994,13 +3988,7 @@ theorem finiteQubitDyckPairingPlan_pairs_noncrossing
       · obtain ⟨a, ha, hqa⟩ := List.mem_map.mp hqOutside
         have hboundA := hOutsideBound a ha
         rcases hr with hrOuter | hrInside | hrOutside
-        · obtain ⟨b, hb, hqb⟩ := List.mem_map.mp hqOutside
-          have hboundB := hOutsideBound b hb
-          have hfst := congrArg Prod.fst hqa
-          have hsnd := congrArg Prod.snd hqa
-          have hrfst := congrArg Prod.fst hrOuter
-          have hrsnd := congrArg Prod.snd hrOuter
-          rw [hfst, hsnd, hrfst, hrsnd]
+        · rw [hqa, hrOuter]
           simp only [finiteQubitDyckPairs_cross]
           dsimp [insideWord, L] at *
           omega
