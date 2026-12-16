@@ -3035,4 +3035,41 @@ theorem finiteQubitDyckWordType_card_eq_centralBinom_div (k : Nat) :
       Nat.centralBinom k / (k + 1) := by
   rw [finiteQubitDyckWordType_card, Nat.catalan_eq_centralBinom_div]
 
+/-- The Catalan cardinality is the reflection-principle difference
+C(2k,k) - C(2k,k+1). -/
+theorem finiteQubitDyckWordType_card_eq_choose_sub (k : Nat) :
+    Fintype.card (finiteQubitDyckWordType k) =
+      Nat.choose (2 * k) k - Nat.choose (2 * k) (k + 1) := by
+  have hcat :
+      (k + 1) * catalan k = Nat.choose (2 * k) k := by
+    simpa [Nat.centralBinom] using
+      Nat.succ_mul_catalan_eq_centralBinom k
+  have hchoose :
+      Nat.choose (2 * k) (k + 1) * (k + 1) =
+        Nat.choose (2 * k) k * k := by
+    simpa using Nat.choose_succ_right_eq (2 * k) k
+  have hmul :
+      (k + 1) * (k * catalan k) =
+        (k + 1) * Nat.choose (2 * k) (k + 1) := by
+    calc
+      (k + 1) * (k * catalan k) =
+          k * ((k + 1) * catalan k) := by ring
+      _ = k * Nat.choose (2 * k) k := by rw [hcat]
+      _ = Nat.choose (2 * k) (k + 1) * (k + 1) := by
+        rw [← hchoose]
+        ring
+      _ = (k + 1) * Nat.choose (2 * k) (k + 1) := by
+        rw [Nat.mul_comm]
+  have hmul_cancel := Nat.mul_left_cancel hmul
+  have hsub :
+      Nat.choose (2 * k) k - Nat.choose (2 * k) (k + 1) =
+        catalan k := by
+    have hsum :
+        Nat.choose (2 * k) k = k * catalan k + catalan k := by
+      calc
+        Nat.choose (2 * k) k = (k + 1) * catalan k := hcat.symm
+        _ = k * catalan k + catalan k := by rw [Nat.succ_mul]
+    omega
+  rw [finiteQubitDyckWordType_card, hsub]
+
 end CRPCRD
