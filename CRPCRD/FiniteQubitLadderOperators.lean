@@ -20,7 +20,7 @@ UNVERIFIED: this module has not been checked by the project's Lean
 H-annihilation, [H,E] = 2E, and [H,F] = -2F are source-level
 work only; local type checking remains pending. The [E,F] = H calculation
 has its double-sum expansions and off-diagonal term cancellation recorded;
-the full [E,F] = H commutator is now recorded as a source-level theorem; local type checking remains pending. The weight-index cardinality and weight-subspace dimension are now stated via the powerset-cardinality equivalence; local type checking remains pending. The general finite-profile componentwise-maximality lemma is now added by maximizing the coordinate sum; local type checking remains pending.
+the full [E,F] = H commutator is now recorded as a source-level theorem; local type checking remains pending. The weight-index cardinality and weight-subspace dimension are now stated via the powerset-cardinality equivalence; local type checking remains pending. The general finite-profile componentwise-maximality lemma is now added by maximizing the coordinate sum; local type checking remains pending. The linear independence of noncrossing paired singlets with pairwise distinct Dyck-prefix profiles is now added by the maximal-profile triangular-coordinate argument; local type checking remains pending.
 No existing definitions or theorem statements are changed.
 -/
 
@@ -2903,5 +2903,111 @@ theorem finiteQubitPerfectPairingNoncrossing_partner_eq_of_DyckWord_eq
     calc
       finiteQubitPerfectPairingPartner P i = l := rfl
       _ = finiteQubitPerfectPairingPartner Q i := hQinv.symm
+
+
+/-- Noncrossing paired singlets whose Dyck-prefix profiles are
+pairwise distinct are linearly independent. The proof uses the
+triangular support property: a maximal profile in the support of a
+putative relation has a Dyck-word coordinate receiving a contribution
+from no other supported profile. -/
+theorem finiteQubitPerfectPairingSinglet_linearIndependent_of_profiles_injective
+    {k : Nat} (S : Finset (FiniteQubitPerfectPairing k))
+    (_hnc : ∀ P ∈ S, finiteQubitPerfectPairingNoncrossing P)
+    (hprofiles : Function.Injective
+      (fun P : {P // P ∈ S} =>
+        finiteQubitPerfectPairingDyckPrefixProfile P.1)) :
+    LinearIndependent ℂ
+      (fun P : {P // P ∈ S} =>
+        finiteQubitPerfectPairingSinglet P.1) := by
+  classical
+  intro l hl
+  by_cases hsupp : l.support.Nonempty
+  · let profiles : Finset (Fin (2 * k + 1) → Nat) :=
+      l.support.image
+        (fun P : {P // P ∈ S} =>
+          finiteQubitPerfectPairingDyckPrefixProfile P.1)
+    have hprofiles_nonempty : profiles.Nonempty := by
+      rcases hsupp with ⟨P, hP⟩
+      exact ⟨finiteQubitPerfectPairingDyckPrefixProfile P.1,
+        Finset.mem_image.mpr ⟨P, hP, rfl⟩⟩
+    obtain ⟨q, hqmem, hqmax⟩ :=
+      finiteQubitProfile_exists_componentwise_maximal_finset
+        profiles hprofiles_nonempty
+    obtain ⟨Q, hQsupport, hQprofile⟩ :=
+      Finset.mem_image.mp hqmem
+    have hQcoeff : l Q ≠ 0 :=
+      Finsupp.mem_support_iff.mp hQsupport
+    have hQsinglet :
+        finiteQubitPerfectPairingSinglet Q.1
+          (finiteQubitPerfectPairingDyckWord Q.1) ≠ 0 :=
+      finiteQubitPerfectPairingSinglet_DyckWord_ne_zero Q.1
+    have hterm_zero :
+        ∀ P ∈ l.support, P ≠ Q →
+          l P * finiteQubitPerfectPairingSinglet P.1
+            (finiteQubitPerfectPairingDyckWord Q.1) = 0 := by
+      intro P hP hPQ
+      by_cases hval :
+          finiteQubitPerfectPairingSinglet P.1
+            (finiteQubitPerfectPairingDyckWord Q.1) = 0
+      · simp [hval]
+      · have hdominates :=
+          finiteQubitPerfectPairingSinglet_nonzero_implies_DyckLE
+            P.1 Q.1 hval
+        have hq_le_p : ∀ t : Fin (2 * k + 1),
+            q t ≤ finiteQubitPerfectPairingDyckPrefixProfile P.1 t := by
+          intro t
+          simpa [hQprofile, finiteQubitPerfectPairingDyckLE,
+            finiteQubitPerfectPairingDyckPrefixProfile] using hdominates t
+        have hp_le_q : ∀ t : Fin (2 * k + 1),
+            finiteQubitPerfectPairingDyckPrefixProfile P.1 t ≤ q t :=
+          hqmax
+            (finiteQubitPerfectPairingDyckPrefixProfile P.1)
+            (Finset.mem_image.mpr ⟨P, hP, rfl⟩)
+            hq_le_p
+        have hprofile_eq :
+            finiteQubitPerfectPairingDyckPrefixProfile P.1 =
+              finiteQubitPerfectPairingDyckPrefixProfile Q.1 := by
+          funext t
+          exact Nat.le_antisymm
+            (by simpa [hQprofile] using hp_le_q t)
+            (by simpa [hQprofile] using hq_le_p t)
+        have hsame : P = Q := hprofiles hprofile_eq
+        exact (hPQ hsame).elim
+    have hcoord :
+        (Finsupp.linearCombination ℂ
+          (fun P : {P // P ∈ S} =>
+            finiteQubitPerfectPairingSinglet P.1) l)
+          (finiteQubitPerfectPairingDyckWord Q.1) = 0 := by
+      have h := congrArg
+        (fun v : (FiniteQubitBitString (2 * k) → ℂ) =>
+          v (finiteQubitPerfectPairingDyckWord Q.1)) hl
+      simpa using h
+    have hsum :
+        (∑ P ∈ l.support,
+          l P * finiteQubitPerfectPairingSinglet P.1
+            (finiteQubitPerfectPairingDyckWord Q.1)) = 0 := by
+      simpa [Finsupp.linearCombination_apply, smul_eq_mul] using hcoord
+    have hcollapse :
+        (∑ P ∈ l.support,
+          l P * finiteQubitPerfectPairingSinglet P.1
+            (finiteQubitPerfectPairingDyckWord Q.1)) =
+          l Q * finiteQubitPerfectPairingSinglet Q.1
+            (finiteQubitPerfectPairingDyckWord Q.1) := by
+      rw [Finset.sum_eq_single Q]
+      · simp
+      · intro P hP hPQ
+        exact hterm_zero P hP hPQ
+      · intro hQnot
+        exact (hQnot hQsupport).elim
+    rw [hcollapse] at hsum
+    exact (mul_ne_zero hQcoeff hQsinglet) hsum
+  · have hempty : l.support = ∅ :=
+      Finset.not_nonempty_iff_eq_empty.mp hsupp
+    apply Finsupp.ext
+    intro P
+    by_contra hP
+    have hmem : P ∈ l.support := Finsupp.mem_support_iff.mpr hP
+    simpa [hempty] using hmem
+
 
 end CRPCRD
