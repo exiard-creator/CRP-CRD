@@ -204,6 +204,8 @@ theorem finiteComplexifiedHermitianPart_complex_smul
     finiteComplexifiedHermitianPart (z • A) =
       (z.re : ℂ) • finiteComplexifiedHermitianPart A -
         (z.im : ℂ) • finiteComplexifiedSkewHermitianPart A := by
+  rw [show z = (z.re : ℂ) + Complex.I * (z.im : ℂ) by
+    apply Complex.ext <;> simp]
   ext i j
   simp [finiteComplexifiedHermitianPart,
     finiteComplexifiedSkewHermitianPart, Matrix.add_apply,
@@ -217,6 +219,8 @@ theorem finiteComplexifiedSkewHermitianPart_complex_smul
     finiteComplexifiedSkewHermitianPart (z • A) =
       (z.im : ℂ) • finiteComplexifiedHermitianPart A +
         (z.re : ℂ) • finiteComplexifiedSkewHermitianPart A := by
+  rw [show z = (z.re : ℂ) + Complex.I * (z.im : ℂ) by
+    apply Complex.ext <;> simp]
   ext i j
   simp [finiteComplexifiedHermitianPart,
     finiteComplexifiedSkewHermitianPart, Matrix.add_apply,
