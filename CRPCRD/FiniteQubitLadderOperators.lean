@@ -348,4 +348,51 @@ theorem finiteQubitLadderH_standardPairingSinglet (k : Nat) :
     simp [finiteQubitLadderH, hzero, hone]
 
 
+/-! ### The H-E ladder commutator -/
+
+/-- At a site whose bit is zero, changing it to one lowers the
+(zero-count minus one-count) weight by exactly two. -/
+theorem finiteQubitWeight_update_one
+    {n : Nat} (x : FiniteQubitBitString n) (i : Fin n)
+    (h : x i = 0) :
+    ((finiteQubitZeroCount n (Function.update x i 1) : ℂ) -
+      (finiteQubitOneCount n (Function.update x i 1) : ℂ)) =
+    ((finiteQubitZeroCount n x : ℂ) -
+      (finiteQubitOneCount n x : ℂ)) - 2 := by
+  have hzero := finiteQubitZeroCount_update_one x i h
+  have hone := finiteQubitOneCount_update_one x i h
+  have hpos : 0 < finiteQubitZeroCount n x := by
+    apply Finset.card_pos.mpr
+    exact ⟨i, by simp [finiteQubitZeroCount, h]⟩
+  have hzero' :
+      finiteQubitZeroCount n x =
+        finiteQubitZeroCount n (Function.update x i 1) + 1 := by
+    rw [hzero]
+    omega
+  rw [hzero', hone]
+  push_cast
+  ring
+
+/-- The commutator [H,E] is 2E on every finite-qubit vector.
+Each nonzero summand of E changes one input 1 to an output 0,
+increasing the diagonal H-weight by two. -/
+theorem finiteQubitLadderHE_commutator
+    (n : Nat) (v : FiniteQubitBitString n → ℂ) :
+    finiteQubitLadderH n (finiteQubitLadderE n v) -
+      finiteQubitLadderE n (finiteQubitLadderH n v) =
+        2 • finiteQubitLadderE n v := by
+  funext x
+  simp only [finiteQubitLadderH, finiteQubitLadderE, Pi.sub_apply,
+    Pi.smul_apply, smul_eq_mul]
+  rw [Finset.mul_sum]
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro i hi
+  by_cases h : x i = 0
+  · simp only [h, ↓reduceIte, sub_mul]
+    rw [finiteQubitWeight_update_one x i h]
+    ring
+  · simp [h]
+
+
 end CRPCRD
