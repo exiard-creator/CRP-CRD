@@ -4106,3 +4106,85 @@ theorem finiteQubitPerfectPairingSinglet_catalan_sized_independent
         S hnc hprofiles
   · rw [hcard, finiteQubitDyckWordType_card]
 
+
+
+/-! ### The endpoint-list index equivalence
+
+The flattened endpoint list is duplicate-free and enumerates the whole
+interval of positions. Its list index therefore gives a bijection from
+the ordered slots (pair number, then endpoint orientation) to sites.
+The even/odd decomposition of a slot is exactly the standard equivalence
+`Fin k × Fin 2 ≃ Fin (2*k)`.
+
+UNVERIFIED: source-level construction only; pending the user's Lean
+4.19.0 / Mathlib 4.19.0 build.
+-/
+
+/-- Read the endpoint at a given list index, as a finite site index. -/
+def finiteQubitDyckPairingPlan_endpointAt
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w)
+    (i : Fin (2 * w.semilength)) : Fin (2 * w.semilength) :=
+  ⟨p.endpoints[i.1]'(by
+    rw [finiteQubitDyckPairingPlan_endpoints_length]
+    exact i.2),
+    by
+      have hmem : p.endpoints[i.1]'(by
+          rw [finiteQubitDyckPairingPlan_endpoints_length]
+          exact i.2) ∈ p.endpoints := List.get_mem _ _
+      have hbound :=
+        finiteQubitDyckPairingPlan_endpoints_lt_length p _ hmem
+      have hword :
+          w.toList.length = 2 * w.semilength := by
+        simpa using
+          (DyckWord.two_mul_semilength_eq_length (p := w)).symm
+      omega⟩
+
+/-- The endpoint-at-index map is injective because the endpoint list
+has no repeated entries. -/
+theorem finiteQubitDyckPairingPlan_endpointAt_injective
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w) :
+    Function.Injective (finiteQubitDyckPairingPlan_endpointAt p) := by
+  intro i j hij
+  apply Fin.ext
+  have hget :
+      p.endpoints[i.1]'(by
+        rw [finiteQubitDyckPairingPlan_endpoints_length]
+        exact i.2) =
+      p.endpoints[j.1]'(by
+        rw [finiteQubitDyckPairingPlan_endpoints_length]
+        exact j.2) := congrArg Fin.val hij
+  exact (List.get_inj_iff
+    (finiteQubitDyckPairingPlan_endpoints_nodup p)).mp hget
+
+/-- The endpoint-at-index map is surjective: its domain and codomain
+are finite sets of the same cardinality, so injectivity suffices. -/
+theorem finiteQubitDyckPairingPlan_endpointAt_surjective
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w) :
+    Function.Surjective (finiteQubitDyckPairingPlan_endpointAt p) := by
+  exact (Finite.injective_iff_surjective).mp
+    (finiteQubitDyckPairingPlan_endpointAt_injective p)
+
+/-- The endpoint list induces a permutation of the 2k sites. -/
+noncomputable def finiteQubitDyckPairingPlan_endpointIndexEquiv
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w) :
+    Fin (2 * w.semilength) ≃ Fin (2 * w.semilength) :=
+  Equiv.ofBijective
+    (finiteQubitDyckPairingPlan_endpointAt p)
+    ⟨finiteQubitDyckPairingPlan_endpointAt_injective p,
+      finiteQubitDyckPairingPlan_endpointAt_surjective p⟩
+
+/-- Convert a recursive Dyck pairing plan into the labelled perfect
+pairing structure. Pair numbers follow the pair-list order, and the
+second coordinate selects the first (left) or second (right) endpoint.
+The standard pairing-index equivalence sends (j,b) to the flattened
+list slot 2*j+b; the endpoint-list equivalence then sends that slot
+to its actual site.
+
+UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0 build.
+-/
+noncomputable def finiteQubitDyckPairingPlan_toPerfectPairing
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w) :
+    FiniteQubitPerfectPairing w.semilength where
+  indexEquiv :=
+    (finiteQubitPairingIndexEquiv w.semilength).trans
+      (finiteQubitDyckPairingPlan_endpointIndexEquiv p)
