@@ -149,3 +149,6 @@ import CRPCRD.FiniteControlledInteractionExponential
 import CRPCRD.FinitePureBranchingBroadcast
 import CRPCRD.FiniteFragmentwiseBroadcast
 import CRPCRD.PurePowerClosureAndFermatBoundary
+import CRPCRD.FiniteTensorCoordinates
+import CRPCRD.FiniteQubitPauliTensor
+import CRPCRD.FiniteTwoDimensionalBivectorNoReturn

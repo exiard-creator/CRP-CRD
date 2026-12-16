@@ -2737,3 +2737,8 @@ New module `CRPCRD/PurePowerClosureAndFermatBoundary.lean` defines the continuou
 For Section 19, the module defines the integer Fermat equation, its nonzero-solution predicate, and the statement of Fermat's Last Theorem for integer exponents greater than two. It records the nonzero `3²+4²=5²` example. It does **not** prove Fermat's Last Theorem. Proposition 19.2 is formalized conditionally on the Fermat statement: a model stores that arithmetic statement and a spatial dimension as independent fields, and for every proposed finite dimension bound a model with the same arithmetic statement and a larger dimension is constructed. This formalizes the logical point that the arithmetic statement alone contains no spatial-dimension bound.
 
 No theorem connects the pure-power algebra or Fermat equation to a spatial-dimension conclusion. The existing Hodge-degree results in `SpatialClosure.lean` and `Minimality.lean` remain separate and unchanged. All additions after verified baseline `ed97643` remain unverified pending a local Lean 4.19.0 / Mathlib 4.19.0 build. The user-managed `error/` directory is unchanged.
+
+
+### §16 finite tensor coordinates
+
+`FiniteTensorCoordinates.lean` adds finite two-factor tensor coordinate arrays, pair-basis expansion, factorization of product-amplitude inner products, and a finite linear extension candidate for a bilinear composition. The Hilbert-completion/unitary-extension statement for arbitrary infinite-dimensional Hilbert spaces remains unformalized.
