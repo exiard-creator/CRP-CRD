@@ -20,7 +20,7 @@ UNVERIFIED: this module has not been checked by the project's Lean
 H-annihilation, [H,E] = 2E, and [H,F] = -2F are source-level
 work only; local type checking remains pending. The [E,F] = H calculation
 has its double-sum expansions and off-diagonal term cancellation recorded;
-the full commutator and binomial dimension theorem remain subsequent obligations.
+the full [E,F] = H commutator is now recorded as a source-level theorem; local type checking remains pending. The binomial dimension theorem remains a subsequent obligation.
 No existing definitions or theorem statements are changed.
 -/
 
