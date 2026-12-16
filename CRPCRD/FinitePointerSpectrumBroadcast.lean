@@ -169,6 +169,8 @@ structure FiniteSpectrumBroadcastDensityData
   support_idempotent : ∀ r k,
     supportProjector r k * supportProjector r k =
       supportProjector r k
+  support_selfAdjoint : ∀ r k,
+    (supportProjector r k)ᴴ = supportProjector r k
   support_orthogonal : ∀ r k l, k ≠ l →
     supportProjector r k * supportProjector r l = 0
   support_complete : ∀ r,
@@ -241,7 +243,6 @@ theorem finiteSpectrumBroadcastDensity_nondisturbing
       intro j hj
       exact hterm j
     _ = ρ := by simp
-  · exact S.support_idempotent
 
 end
 
