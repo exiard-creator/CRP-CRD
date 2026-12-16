@@ -3377,4 +3377,54 @@ theorem finiteQubitDyckPairingPlan_endpoints_length
       rw [finiteQubitDyckPairingPlan_pairs_length]
 
 
+/-! ### Disjointness of the recursively shifted endpoint lists
+
+The interior endpoints are shifted by one and lie strictly before
+the outer closing endpoint. The exterior endpoints are shifted past
+the interior word and the closing endpoint. Thus the two recursive
+endpoint lists occupy disjoint intervals. This is source-level work
+and remains UNVERIFIED until the user's Lean 4.19.0 / Mathlib 4.19.0
+build.
+-/
+
+/-- Every endpoint of a recursive plan is below the length of its
+Dyck word. -/
+theorem finiteQubitDyckPairingPlan_endpoints_lt_length
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w) :
+    ∀ x ∈ p.endpoints, x < w.toList.length := by
+  intro x hx
+  rcases List.mem_flatMap.mp hx with ⟨q, hq, hxq⟩
+  have hq' :=
+    finiteQubitDyckPairingPlan_pairs_endpoint_lt_length p q hq
+  simp only [List.mem_cons, List.mem_singleton] at hxq
+  rcases hxq with hleft | hright
+  · simpa [hleft] using hq'.1
+  · simpa [hright] using hq'.2
+
+/-- After their prescribed shifts, the interior and exterior
+endpoint lists are disjoint. The interior endpoints are at most the
+interior word length, while every exterior endpoint is at least two
+more than that length. UNVERIFIED: pending the user's build. -/
+theorem finiteQubitDyckPairingPlan_inside_outside_endpoints_disjoint
+    {w : DyckWord} (hw : w ≠ 0)
+    (inside : FiniteQubitDyckPairingPlan
+      (finiteQubitDyckWordInsidePart w))
+    (outside : FiniteQubitDyckPairingPlan
+      (finiteQubitDyckWordOutsidePart w)) :
+    ∀ x,
+      x ∈ inside.endpoints.map (fun a => a + 1) →
+      x ∉ outside.endpoints.map
+        (fun a => a +
+          (finiteQubitDyckWordInsidePart w).toList.length + 2) := by
+  intro x hxIn hxOut
+  obtain ⟨a, ha, rfl⟩ := List.mem_map.mp hxIn
+  obtain ⟨b, hb, hbx⟩ := List.mem_map.mp hxOut
+  have haBound :=
+    finiteQubitDyckPairingPlan_endpoints_lt_length inside a ha
+  have : a + 1 = b +
+      (finiteQubitDyckWordInsidePart w).toList.length + 2 := by
+    simpa using hbx
+  omega
+
+
 end CRPCRD
