@@ -3208,3 +3208,10 @@ theorem statements were not modified, and no files under error/ were changed.
 i ≤ t < j での厳密不等式・最初の釣り合い点の最小性は未実装。
 Lean 4.19.0 / Mathlib 4.19.0 のビルドは実行しておらず、追加は**未検証**。
 既存宣言の定義・主張は変更せず、error/ 配下も変更していない。
+
+
+## 2026-12-16 — 最初の釣り合い点の最小性（未検証）
+
+finiteQubitPerfectPairingNoncrossing_interval_strict_prefix_balance を追加した。P が i と j（i < j）を結ぶとき、i ≤ t < j の区間 [i,t] の右端から相手への写像は、非交差性による [i,j] の区間閉性と右端の定義から [i,t] 内の左端へ写る。対合性から写像は単射であり、i は左端だが像には含まれない。このため区間内の左端数が右端数より厳密に多いことを有限濃度の比較で示す構成とした。
+
+Lean 4.19.0 / Mathlib 4.19.0 のビルドは実行しておらず、追加は**未検証**。既存定義・主張は変更せず、error/ 配下も変更していない。

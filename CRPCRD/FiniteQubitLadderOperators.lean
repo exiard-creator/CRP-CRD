@@ -2717,4 +2717,69 @@ theorem finiteQubitPerfectPairingNoncrossing_interval_endpoint_balance
     finiteQubitPerfectPairingIntervalOneCount, A, B] using hcard
 
 
+/-! ### Strict endpoint imbalance before the paired right endpoint -/
+
+/-- Before the right endpoint j of the pair starting at i, the
+closed subinterval [i,t] has strictly more left endpoints than
+right endpoints. The right endpoints map injectively to their
+partners in [i,t], while i is a left endpoint not in that image. -/
+theorem finiteQubitPerfectPairingNoncrossing_interval_strict_prefix_balance
+    {k : Nat} (P : FiniteQubitPerfectPairing k)
+    (hnc : finiteQubitPerfectPairingNoncrossing P)
+    (i j t : Fin (2 * k)) (hij : i < j)
+    (hp : finiteQubitPerfectPairingPartner P i = j)
+    (hit : i ≤ t) (htj : t < j) :
+    finiteQubitPerfectPairingIntervalOneCount P i t <
+      finiteQubitPerfectPairingIntervalZeroCount P i t := by
+  classical
+  let A := {x : Fin (2 * k) //
+    i ≤ x ∧ x ≤ t ∧ finiteQubitPerfectPairingDyckWord P x = 0}
+  let B := {x : Fin (2 * k) //
+    i ≤ x ∧ x ≤ t ∧ finiteQubitPerfectPairingDyckWord P x = 1}
+  let f : B → A := fun x =>
+    ⟨finiteQubitPerfectPairingPartner P x.1, by
+      have hclosed :=
+        finiteQubitPerfectPairingNoncrossing_partner_preserves_closed_interval
+          P hnc i j x.1 hij hp x.2.1
+          (le_trans x.2.2.1 (le_of_lt htj))
+      have hright :=
+        (finiteQubitPerfectPairingDyckWord_one_iff_right P x.1).mp
+          x.2.2.2
+      have hzero :
+          finiteQubitPerfectPairingDyckWord P
+            (finiteQubitPerfectPairingPartner P x.1) = 0 := by
+        have hflip :=
+          finiteQubitPerfectPairingDyckWord_partner_flip P x.1
+        simpa [x.2.2.2] using hflip
+      exact ⟨hclosed.1, le_of_lt (lt_of_lt_of_le hright x.2.2.1),
+        hzero⟩⟩
+  have hinj : Function.Injective f := by
+    intro x y h
+    apply Subtype.ext
+    have hval := congrArg Subtype.val h
+    have hval' :=
+      congrArg (finiteQubitPerfectPairingPartner P) hval
+    simpa [f, finiteQubitPerfectPairingPartner_involutive] using hval'
+  have hnot_surj : ¬ Function.Surjective f := by
+    intro hsurj
+    have hi_left :
+        finiteQubitPerfectPairingDyckWord P i = 0 :=
+      (finiteQubitPerfectPairingDyckWord_zero_iff_left P i).2
+        (by simpa [hp] using hij)
+    obtain ⟨x, hx⟩ := hsurj
+      (⟨i, le_rfl, hit, hi_left⟩ : A)
+    have hpartner : finiteQubitPerfectPairingPartner P x.1 = i :=
+      congrArg Subtype.val hx
+    have hxi : x.1 = j := by
+      calc
+        x.1 = finiteQubitPerfectPairingPartner P i := by
+          rw [← hpartner]
+          exact (finiteQubitPerfectPairingPartner_involutive P x.1).symm
+        _ = j := hp
+    exact (not_le_of_gt htj) (hxi ▸ x.2.2.1)
+  have hcard := Fintype.card_lt_of_injective f hinj hnot_surj
+  simpa [A, B, f, finiteQubitPerfectPairingIntervalOneCount,
+    finiteQubitPerfectPairingIntervalZeroCount, Finset.card_filter] using hcard
+
+
 end CRPCRD
