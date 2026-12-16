@@ -499,4 +499,126 @@ theorem finiteQubitLadder_offDiagonal_term_eq
   exact congrArg v (finiteQubit_update_comm x i j hij 1 0)
 
 
+/-- The difference of the two ordered mixed-transition terms is
+supported exactly on the diagonal site pair. -/
+theorem finiteQubitLadder_commutator_term
+    {n : Nat} (v : FiniteQubitBitString n → ℂ)
+    (x : FiniteQubitBitString n) (i j : Fin n) :
+    (if x i = 0 then
+      if Function.update x i 1 j = 1 then
+        v (Function.update (Function.update x i 1) j 0)
+      else 0
+     else 0) -
+    (if x j = 1 then
+      if Function.update x j 0 i = 0 then
+        v (Function.update (Function.update x j 0) i 1)
+      else 0
+     else 0) =
+      if i = j then
+        if x i = 0 then v x else if x i = 1 then -v x else 0
+      else 0 := by
+  by_cases hij : i = j
+  · subst j
+    fin_cases hxi : x i <;> simp [hxi, Function.update]
+  · by_cases hi : x i = 0
+    · by_cases hj : x j = 1
+      · have hterm := finiteQubitLadder_offDiagonal_term_eq
+          v x i j hij hi hj
+        simp [hij, hterm]
+      · fin_cases hxi : x i <;> fin_cases hxj : x j <;>
+          simp_all [Function.update]
+    · fin_cases hxi : x i <;> fin_cases hxj : x j <;>
+        simp_all [Function.update]
+
+/-- Summing the pairwise commutator terms over the inner site index
+leaves only the diagonal term at the outer site. -/
+theorem finiteQubitLadder_commutator_inner_sum
+    {n : Nat} (v : FiniteQubitBitString n → ℂ)
+    (x : FiniteQubitBitString n) (i : Fin n) :
+    (∑ j : Fin n,
+      ((if x i = 0 then
+          if Function.update x i 1 j = 1 then
+            v (Function.update (Function.update x i 1) j 0)
+          else 0
+        else 0) -
+       (if x j = 1 then
+          if Function.update x j 0 i = 0 then
+            v (Function.update (Function.update x j 0) i 1)
+          else 0
+        else 0))) =
+      (if x i = 0 then v x else if x i = 1 then -v x else 0) := by
+  classical
+  rw [Finset.sum_eq_single i]
+  · simpa using
+      (finiteQubitLadder_commutator_term (v := v) (x := x) i i)
+  · intro j hj hji
+    have hterm :=
+      finiteQubitLadder_commutator_term (v := v) (x := x) i j
+    have hne : i ≠ j := hji
+    simp [hne] at hterm
+    exact hterm
+  · simp
+
+/-- The diagonal site contributions sum to the zero-count minus
+one-count weight. -/
+theorem finiteQubitLadder_diagonal_sum
+    {n : Nat} (v : FiniteQubitBitString n → ℂ)
+    (x : FiniteQubitBitString n) :
+    (∑ i : Fin n,
+      (if x i = 0 then v x else if x i = 1 then -v x else 0)) =
+      ((finiteQubitZeroCount n x : ℂ) -
+        (finiteQubitOneCount n x : ℂ)) * v x := by
+  classical
+  have hterm (i : Fin n) :
+      (if x i = 0 then v x else if x i = 1 then -v x else 0) =
+        ((if x i = 0 then (1 : ℂ) else 0) -
+          (if x i = 1 then (1 : ℂ) else 0)) * v x := by
+    fin_cases hxi : x i <;> simp [hxi]
+  calc
+    _ = ∑ i : Fin n,
+        ((if x i = 0 then (1 : ℂ) else 0) -
+          (if x i = 1 then (1 : ℂ) else 0)) * v x := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      exact hterm i
+    _ = ((∑ i : Fin n, (if x i = 0 then (1 : ℂ) else 0)) -
+          (∑ i : Fin n, (if x i = 1 then (1 : ℂ) else 0))) * v x := by
+      rw [Finset.sum_mul, Finset.sum_sub_distrib]
+    _ = ((finiteQubitZeroCount n x : ℂ) -
+          (finiteQubitOneCount n x : ℂ)) * v x := by
+      simp [finiteQubitZeroCount, finiteQubitOneCount, Finset.sum_boole]
+
+/-- The full ladder commutator [E,F] is the diagonal Cartan operator H.
+All distinct-site terms cancel, and the same-site terms count zeros
+with sign +1 and ones with sign -1. -/
+theorem finiteQubitLadderEF_commutator
+    (n : Nat) (v : FiniteQubitBitString n → ℂ) :
+    finiteQubitLadderE n (finiteQubitLadderF n v) -
+      finiteQubitLadderF n (finiteQubitLadderE n v) =
+        finiteQubitLadderH n v := by
+  funext x
+  change
+    (∑ i : Fin n, ∑ j : Fin n,
+      if x i = 0 then
+        if Function.update x i 1 j = 1 then
+          v (Function.update (Function.update x i 1) j 0)
+        else 0
+      else 0) -
+    (∑ j : Fin n, ∑ i : Fin n,
+      if x j = 1 then
+        if Function.update x j 0 i = 0 then
+          v (Function.update (Function.update x j 0) i 1)
+        else 0
+      else 0) =
+      ((finiteQubitZeroCount n x : ℂ) -
+        (finiteQubitOneCount n x : ℂ)) * v x
+  rw [Finset.sum_comm]
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [← Finset.sum_sub_distrib]
+  rw [finiteQubitLadder_commutator_inner_sum (v := v) (x := x) i]
+  exact finiteQubitLadder_diagonal_sum (v := v) (x := x)
+
+
 end CRPCRD
