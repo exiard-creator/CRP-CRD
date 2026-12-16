@@ -2636,3 +2636,32 @@ New module `CRPCRD/FiniteDensitySpectralMixture.lean` adds:
 - the corresponding finite weighted readout identity for the pre-existing `FiniteAffineQuantumReadout` structure.
 
 The last identity uses the already supplied complex-linear functional. It is not a proof that an arbitrary density-domain affine map has such an extension. The finite-induction theorem from equation (53), including the zero-weight branch, and the unrestricted construction and uniqueness of the effect from only the affine density-domain data remain outstanding. The explicit embedded input subspace and local-isometry construction for the Naimark and general Kraus unitary extensions also remain outstanding. This batch is unverified pending a full Lean 4.19.0 / Mathlib 4.19.0 build. No existing declarations were edited. The user-managed `error/error.md` is untouched.
+
+
+## Section 8 — Batches 3 and 4 status (2026-12-16)
+
+The verified historical baseline remains commit `ed97643`: the repository-wide Lean 4.19.0 / Mathlib 4.19.0 build passed there (113 modules plus the root import, zero reported errors). This is not verification of later commits. The third-batch finite-dimensional general quantum-measurement additions, including the affine readout/POVM route, finite Kraus instruments, Naimark isometries, fixed input-sector embeddings, and global unitary extensions, are committed in later revisions and remain **unverified** pending a new full build.
+
+For the fourth batch, the existing finite specializations already cover:
+- Proposition 8.21: `FiniteDecoherence.lean`, two system branches and a two-coordinate apparatus; overlap factorization, suppression bound, orthogonal-record decoherence, and preservation of the correlated branch norm.
+- Theorem 8.22: `FinitePointerCommutant.lean`, the algebraic equivalence between commutation of an idempotent with a finite interaction generator and invariance of its range and kernel. It does not construct the continuous unitary group.
+- Theorem 8.26: `FiniteRepeatableRecords.lean`, the two-component product-overlap identity and orthogonality of unchanged system states when records have overlap magnitude below one.
+- Theorem 8.28 and Proposition 8.29: `FiniteBroadcastRecords.lean`, finite branch labels and finite fragments, product-overlap suppression, diagonal branch populations, commuting local pointer selectors, same-label observer agreement, and nonselective preservation of branch populations.
+
+The missing Proposition 8.23 finite algebraic step is supplemented by `FiniteProductPointerCoupling.lean`: for a finite diagonal system observable with distinct eigenvalues and a nonzero finite environment coupling, the product-coupling commutator equation forces the system pointer matrix to be diagonal. This is deliberately only the commutant/diagonality step. Rank-one spectral-projector classification, controlled exponential evolution, and conditional-environment distinguishability are still not claimed. The broader missing extensions are: arbitrary-branch partial-trace treatment for 8.21; continuous-time unitary-group equivalence for 8.22; and general density-operator spectrum-broadcast states with orthogonal-support fragment projectors for 8.28–8.29. Finite-dimensional statements are not identified with the continuous or general Hilbert-space results.
+
+All additions after `ed97643`, including Batches 3 and 4, are unverified. No existing mathematical declarations were changed. The user-managed `error/` directory was not modified.
+
+
+## §8 fourth-batch source-to-code audit
+
+| Paper statement | Existing finite formalization | Exact scope / outstanding gap |
+|---|---|---|
+| Proposition 8.21 | `FiniteDecoherence.lean` | Two branches and a two-coordinate apparatus. No general density-matrix partial trace or arbitrary branch count. |
+| Theorem 8.22 | `FinitePointerCommutant.lean` | Idempotent commutant iff range and kernel invariance for a finite linear generator. No exponential/unitary-group equivalence. |
+| Proposition 8.23 | `FiniteProductPointerCoupling.lean` (new) | Finite diagonal nondegenerate observable: product-coupling commutator forces a pointer matrix to be diagonal. Full rank-one spectral-projector classification and controlled exponential formula remain open. |
+| Theorem 8.26 | `FiniteRepeatableRecords.lean` | Two-component finite product inner product; repeatability overlap identity and orthogonality for record overlap strictly below one. |
+| Theorem 8.28 | `FiniteBroadcastRecords.lean` | Shared finite branch-label model; commuting diagonal selectors, deterministic agreement, and nonselective preservation of branch populations. Not a general tensor-product density-state proof. |
+| Proposition 8.29 | `FiniteBroadcastRecords.lean` | Finite fragment overlap product and decoherence when any discarded fragment has orthogonal records. General partial trace and spectrum-broadcast density operators with orthogonal supports are not formalized. |
+
+The new Proposition 8.23 module is an algebraic finite matrix-entry theorem, not a continuous-time theorem and not a claim that finite coordinate models establish the general Hilbert-space result. The current fourth batch is therefore a partial finite formalization, not a completion of every statement in §8.

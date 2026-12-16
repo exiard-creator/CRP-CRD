@@ -37,6 +37,7 @@ import CRPCRD.FiniteCCRObstruction
 import CRPCRD.FiniteRepeatableRecords
 import CRPCRD.AbstractRepeatableRecords
 import CRPCRD.FinitePointerCommutant
+import CRPCRD.FiniteProductPointerCoupling
 import CRPCRD.FiniteGramKernel
 import CRPCRD.FiniteComplexPositiveKernel
 import CRPCRD.FiniteComplexGramKernel

@@ -19,10 +19,7 @@ The repository-wide build was reported successful at commit
 `ed97643` with Lean 4.19.0 and Mathlib 4.19.0:
 `lake build` completed successfully, all 113 modules and the root
 `CRPCRD.lean` import passed, and the reported error count was zero.
-This is a historical verification baseline, not a claim about later
-changes. Any code changes made after `ed97643` remain unverified
-until the next full build. The current finite-graph Proposition 12.2–12.4
-batch is explicitly marked unverified pending that build.
+This is a historical verification baseline, not a claim about later changes. Any code changes made after `ed97643` remain unverified until the next full build.
 
 ## Formalization implemented so far
 - `CRPCRD/FiniteOverlapGluing.lean` — finite-index counterpart of Proposition 4.4. A normalized unitary transition cocycle with exact triple-overlap composition is reconstructed from reference-relative frame factors, and the resulting finite transition system is explicitly trivialized; diagonal transitions are identities and reversed transitions are mutual inverses. This is an algebraic finite-patch result, not a construction of a continuous line bundle or a topological gluing theorem.
@@ -1107,3 +1104,18 @@ The arbitrary finite Kraus instrument module now additionally proves complete po
 `CRPCRD/FiniteDensitySpectralMixture.lean` constructs normalized rank-one density matrices from the columns of the Hermitian spectral unitary and states the exact finite spectral convex decomposition. It also derives the finite eigenvalue-weighted readout formula for the existing `FiniteAffineQuantumReadout`, whose complex-linear extension is part of that structure.
 
 This is not yet the unrestricted Theorem 8.17: the binary affine condition (53) for an arbitrary function defined only on density matrices has not yet been extended by finite induction, and the construction of its representing Hermitian effect from those affine data remains open. The Naimark and arbitrary multi-Kraus full-space unitary extensions also remain open. This module and its root import are unverified pending a full Lean 4.19.0 / Mathlib 4.19.0 build. No files under `error/` are changed.
+
+
+## Section 8 — Batches 3 and 4 status (2026-12-16)
+
+The verified historical baseline remains commit `ed97643`: the repository-wide Lean 4.19.0 / Mathlib 4.19.0 build passed there (113 modules plus the root import, zero reported errors). This is not verification of later commits. The third-batch finite-dimensional general quantum-measurement additions, including the affine readout/POVM route, finite Kraus instruments, Naimark isometries, fixed input-sector embeddings, and global unitary extensions, are committed in later revisions and remain **unverified** pending a new full build.
+
+For the fourth batch, the existing finite specializations already cover:
+- Proposition 8.21: `FiniteDecoherence.lean`, two system branches and a two-coordinate apparatus; overlap factorization, suppression bound, orthogonal-record decoherence, and preservation of the correlated branch norm.
+- Theorem 8.22: `FinitePointerCommutant.lean`, the algebraic equivalence between commutation of an idempotent with a finite interaction generator and invariance of its range and kernel. It does not construct the continuous unitary group.
+- Theorem 8.26: `FiniteRepeatableRecords.lean`, the two-component product-overlap identity and orthogonality of unchanged system states when records have overlap magnitude below one.
+- Theorem 8.28 and Proposition 8.29: `FiniteBroadcastRecords.lean`, finite branch labels and finite fragments, product-overlap suppression, diagonal branch populations, commuting local pointer selectors, same-label observer agreement, and nonselective preservation of branch populations.
+
+The missing Proposition 8.23 finite algebraic step is supplemented by `FiniteProductPointerCoupling.lean`: for a finite diagonal system observable with distinct eigenvalues and a nonzero finite environment coupling, the product-coupling commutator equation forces the system pointer matrix to be diagonal. This is deliberately only the commutant/diagonality step. Rank-one spectral-projector classification, controlled exponential evolution, and conditional-environment distinguishability are still not claimed. The broader missing extensions are: arbitrary-branch partial-trace treatment for 8.21; continuous-time unitary-group equivalence for 8.22; and general density-operator spectrum-broadcast states with orthogonal-support fragment projectors for 8.28–8.29. Finite-dimensional statements are not identified with the continuous or general Hilbert-space results.
+
+All additions after `ed97643`, including Batches 3 and 4, are unverified. No existing mathematical declarations were changed. The user-managed `error/` directory was not modified.
