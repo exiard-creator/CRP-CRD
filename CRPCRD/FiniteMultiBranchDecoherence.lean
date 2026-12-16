@@ -43,10 +43,18 @@ theorem finiteMultiBranchReducedEntry_factor
     finiteMultiBranchReducedEntry c A k l =
       c k * star (c l) *
         finiteMultiBranchApparatusOverlap A k l := by
-  simp [finiteMultiBranchReducedEntry,
+  simp only [finiteMultiBranchReducedEntry,
     finiteMultiBranchCorrelatedAmplitude,
-    finiteMultiBranchApparatusOverlap,
-    star_mul, mul_assoc, mul_left_comm, mul_comm]
+    finiteMultiBranchApparatusOverlap]
+  calc
+    (∑ x, (c k * A k x) * star (c l * A l x)) =
+        ∑ x, (c k * star (c l)) * (A k x * star (A l x)) := by
+          apply Finset.sum_congr rfl
+          intro x hx
+          rw [star_mul]
+          ring
+    _ = c k * star (c l) * (∑ x, A k x * star (A l x)) := by
+          rw [← Finset.mul_sum]
 
 /-- Orthogonal apparatus records eliminate the corresponding
 off-diagonal reduced coherence, for any finite number of branches. -/
