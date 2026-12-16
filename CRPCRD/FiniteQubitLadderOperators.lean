@@ -66,6 +66,23 @@ of the m-th weight layer. -/
 def finiteQubitWeightIndex (n m : Nat) :=
   {x : FiniteQubitBitString n // finiteQubitOneCount n x = m}
 
+
+/-- The m-th weight subspace consists of vectors whose coordinates
+vanish on every bit-string that does not have exactly m one-bits. -/
+def finiteQubitWeightSubspace (n m : Nat) :
+    Submodule ℂ (FiniteQubitBitString n → ℂ) where
+  carrier := {v | ∀ x : FiniteQubitBitString n,
+    finiteQubitOneCount n x ≠ m → v x = 0}
+  zero_mem' := by
+    intro x hx
+    simp
+  add_mem' := by
+    intro v w hv hw x hx
+    simp [hv x hx, hw x hx]
+  smul_mem' := by
+    intro c v hv x hx
+    simp [hv x hx]
+
 /-- The coordinate delta vector at a weight-layer label. -/
 def finiteQubitWeightBasisVector {n m : Nat}
     (x : finiteQubitWeightIndex n m) :
