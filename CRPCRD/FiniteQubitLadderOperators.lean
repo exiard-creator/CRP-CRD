@@ -1558,8 +1558,15 @@ theorem finiteQubitLadderEF_injective_on_weight
       ((finiteQubitLadderEWeightMap k hk).comp
         (finiteQubitLadderFWeightMap k hk)) := by
   classical
-  rw [LinearMap.ker_eq_bot]
-  intro w hw
+  intro u v huv
+  let w : finiteQubitWeightSubspace (2 * k) (k - 1) := u - v
+  have hw :
+      ((finiteQubitLadderEWeightMap k hk).comp
+        (finiteQubitLadderFWeightMap k hk)) w = 0 := by
+    change
+      ((finiteQubitLadderEWeightMap k hk).comp
+        (finiteQubitLadderFWeightMap k hk)) (u - v) = 0
+    rw [map_sub, huv, sub_self]
   have hEF :
       finiteQubitLadderE (2 * k)
         (finiteQubitLadderF (2 * k) w.1) = 0 := by
@@ -1605,8 +1612,10 @@ theorem finiteQubitLadderEF_injective_on_weight
   have hwzero :
       w.1 = 0 :=
     finiteQubitLadderF_injective_on_weight (by omega) w hFzero
-  apply Subtype.ext
-  exact hwzero
+  have hwsub : u - v = 0 := by
+    apply Subtype.ext
+    exact hwzero
+  exact sub_eq_zero.mp hwsub
 
 
 end CRPCRD
