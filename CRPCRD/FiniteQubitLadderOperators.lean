@@ -3424,4 +3424,147 @@ theorem finiteQubitDyckPairingPlan_inside_outside_endpoints_disjoint
   omega
 
 
+/-! ### Duplicate-free endpoint list
+
+The proof uses induction on the recursive pairing plan. The induction
+hypotheses give duplicate-free endpoint lists for the interior and
+exterior. Injective shifts preserve that property; the interval bounds
+and the interior/exterior disjointness lemma separate the two lists
+and the outer pair. UNVERIFIED: pending the user's Lean build.
+-/
+
+/-- An injective map preserves duplicate-freeness of a list. -/
+theorem finiteQubitList_nodup_map_of_injective
+    {alpha beta : Type} {f : alpha -> beta} :
+    Function.Injective f -> forall xs : List alpha,
+      xs.Nodup -> (xs.map f).Nodup := by
+  intro hf xs hxs
+  induction xs with
+  | nil =>
+      simp
+  | cons a xs ih =>
+      simp only [List.nodup_cons] at hxs
+      simp only [List.map_cons, List.nodup_cons]
+      rcases hxs with ⟨ha, hxs⟩
+      refine ⟨?_, ih hxs⟩
+      intro hmem
+      obtain ⟨b, hb, hEq⟩ := List.mem_map.mp hmem
+      apply ha
+      exact List.mem_map.mpr ⟨b, hb, hf hEq⟩
+
+/-- Concatenating two duplicate-free lists with disjoint membership
+preserves duplicate-freeness. -/
+theorem finiteQubitList_nodup_append_of_disjoint
+    {alpha : Type} {xs ys : List alpha}
+    (hxs : xs.Nodup) (hys : ys.Nodup)
+    (hdis : forall a, a ∈ xs -> a ∉ ys) :
+    (xs ++ ys).Nodup := by
+  induction xs with
+  | nil =>
+      simpa using hys
+  | cons a xs ih =>
+      simp only [List.nodup_cons] at hxs
+      simp only [List.nodup_cons]
+      rcases hxs with ⟨ha, hxs⟩
+      refine ⟨?_, ih hxs hys ?_⟩
+      · intro hmem
+        rcases List.mem_append.mp hmem with hmem | hmem
+        · exact ha hmem
+        · exact hdis a (by simp) hmem
+      · intro x hx
+        exact hdis x (by simp [hx])
+
+/-- The complete endpoint list of every recursive Dyck pairing plan
+contains each position exactly once. UNVERIFIED: pending the user's
+Lean 4.19.0 / Mathlib 4.19.0 build. -/
+theorem finiteQubitDyckPairingPlan_endpoints_nodup
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w) :
+    p.endpoints.Nodup := by
+  induction p with
+  | empty =>
+      simp [FiniteQubitDyckPairingPlan.endpoints,
+        FiniteQubitDyckPairingPlan.pairs]
+  | @pair w hw inside outside ihInside ihOutside =>
+      let insideWord := finiteQubitDyckWordInsidePart w
+      let outsideWord := finiteQubitDyckWordOutsidePart w
+      let L := insideWord.toList.length
+      have hInsideBound :
+          forall a, a ∈ inside.endpoints ->
+            a < insideWord.toList.length :=
+        finiteQubitDyckPairingPlan_endpoints_lt_length inside
+      have hOutsideBound :
+          forall b, b ∈ outside.endpoints ->
+            b < outsideWord.toList.length :=
+        finiteQubitDyckPairingPlan_endpoints_lt_length outside
+      have hInsideShift :
+          (inside.endpoints.map (fun a => a + 1)).Nodup := by
+        apply finiteQubitList_nodup_map_of_injective
+          (f := fun a : Nat => a + 1)
+        · intro a b hab
+          omega
+        · exact ihInside
+      have hOutsideShift :
+          (outside.endpoints.map (fun a => a + L + 2)).Nodup := by
+        apply finiteQubitList_nodup_map_of_injective
+          (f := fun a : Nat => a + L + 2)
+        · intro a b hab
+          omega
+        · exact ihOutside
+      have hInnerOuterDisjoint :
+          forall x, x ∈ inside.endpoints.map (fun a => a + 1) ->
+            x ∉ outside.endpoints.map (fun a => a + L + 2) := by
+        intro x hxIn hxOut
+        simpa [insideWord, L] using
+          finiteQubitDyckPairingPlan_inside_outside_endpoints_disjoint
+            hw inside outside x hxIn hxOut
+      have hInnerOuter :
+          (inside.endpoints.map (fun a => a + 1) ++
+            outside.endpoints.map (fun a => a + L + 2)).Nodup :=
+        finiteQubitList_nodup_append_of_disjoint
+          hInsideShift hOutsideShift hInnerOuterDisjoint
+      have hOuterDisjoint :
+          forall x, x ∈ [0, L + 1] ->
+            x ∉ (inside.endpoints.map (fun a => a + 1) ++
+              outside.endpoints.map (fun a => a + L + 2)) := by
+        intro x hxOuter hxRest
+        rcases List.mem_cons.mp hxOuter with hzero | hlast
+        · subst x
+          rcases List.mem_append.mp hxRest with hIn | hOut
+          · obtain ⟨a, ha, hax⟩ := List.mem_map.mp hIn
+            have hbound := hInsideBound a ha
+            simp only [Function.comp_apply] at hax
+            omega
+          · obtain ⟨b, hb, hbx⟩ := List.mem_map.mp hOut
+            have hbound := hOutsideBound b hb
+            simp only [Function.comp_apply] at hbx
+            omega
+        · subst x
+          rcases List.mem_append.mp hxRest with hIn | hOut
+          · obtain ⟨a, ha, hax⟩ := List.mem_map.mp hIn
+            have hbound := hInsideBound a ha
+            simp only [Function.comp_apply] at hax
+            omega
+          · obtain ⟨b, hb, hbx⟩ := List.mem_map.mp hOut
+            have hbound := hOutsideBound b hb
+            simp only [Function.comp_apply] at hbx
+            omega
+      have hAll :
+          ([0, L + 1] ++
+            inside.endpoints.map (fun a => a + 1) ++
+            outside.endpoints.map (fun a => a + L + 2)).Nodup :=
+        finiteQubitList_nodup_append_of_disjoint
+          (by simp) hInnerOuter hOuterDisjoint
+      have hdecomp :
+          (FiniteQubitDyckPairingPlan.pair hw inside outside).endpoints =
+            [0, L + 1] ++
+              inside.endpoints.map (fun a => a + 1) ++
+              outside.endpoints.map (fun a => a + L + 2) := by
+        simp [FiniteQubitDyckPairingPlan.endpoints,
+          FiniteQubitDyckPairingPlan.pairs,
+          finiteQubitDyckPairingShiftPairs, insideWord, L,
+          List.flatMap_append]
+      rw [hdecomp]
+      exact hAll
+
+
 end CRPCRD
