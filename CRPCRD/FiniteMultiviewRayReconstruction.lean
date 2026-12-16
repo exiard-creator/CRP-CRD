@@ -906,7 +906,7 @@ theorem finiteMultiviewRayCoverage_of_two_nonparallel
       simpa [Pi.smul_apply] using this
     have hb' : b ≠ 0 := hb
     field_simp [hb]
-    nlinarith
+    nlinarith [hi]
   apply hnonparallel
   rw [hdir, cross3_smul_right, cross3_self]
   simp
@@ -962,7 +962,7 @@ theorem finiteVisibilityRayCoverage_of_two_nonparallel
       have := congrFun (he₁.symm.trans he₂) i
       simpa [Pi.smul_apply] using this
     field_simp [hb]
-    nlinarith
+    nlinarith [hi]
   apply hnonparallel
   rw [hdir, cross3_smul_right, cross3_self]
   simp
@@ -1234,10 +1234,11 @@ theorem finiteVisibilityGaussianEstimatorCovariance_eq_inverse
       (finiteVisibilityGaussianInformationModel D) hpositive x =
       finiteRayGaussianCovariance
         (finiteVisibilityRayInformation D) hpositive x := by
-  apply finiteGaussianEstimatorCovariance_eq_inverse
-    (finiteVisibilityGaussianInformationModel D)
-  · simpa [finiteVisibilityGaussianInformationModel] using hpositive
-  · exact x
+  simpa [finiteVisibilityGaussianInformationModel] using
+    (finiteGaussianEstimatorCovariance_eq_inverse
+      (finiteVisibilityGaussianInformationModel D)
+      (by simpa [finiteVisibilityGaussianInformationModel] using hpositive)
+      x)
 
 
 
