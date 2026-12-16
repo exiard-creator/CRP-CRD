@@ -149,6 +149,7 @@ theorem finiteDensityAffineExtendedReadout_affine_real
         (1 - r) * finiteDensityAffineShiftWitnessValue R τ n WB
   simp only [finiteDensityAffineShiftWitnessValue]
   rw [hWAs, hWBs, hWCs]
+  rw [hread]
   nlinarith
 
 end
