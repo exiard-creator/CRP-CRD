@@ -145,3 +145,4 @@ import CRPCRD.FiniteDensityAffineReadoutEffect
 import CRPCRD.FiniteDensityAffineReadoutPOVM
 import CRPCRD.FiniteMultiBranchDecoherence
 import CRPCRD.FinitePointerSpectrumBroadcast
+import CRPCRD.FiniteControlledInteractionExponential

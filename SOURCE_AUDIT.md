@@ -2688,3 +2688,10 @@ The same module introduces `FiniteSpectrumBroadcastDensityData`: normalized fini
 Theorem 8.22's equivalence between commutation with a bounded self-adjoint generator and invariance under its full continuous-time unitary group is analytic and remains separate; it is not claimed from finite matrix algebra. All code after the `ed97643` successful full-build baseline remains unverified. No existing declarations were modified and `error/` remains untouched.
 
 The global finite spectrum-broadcast matrix is explicitly defined on `K × (R → ι)`, with pointer-diagonal blocks equal to weighted products of arbitrary fragment density-matrix entries. `FiniteSpectrumBroadcastGlobalDensity` packages this matrix as a density operator when positivity and trace-one are supplied. Deriving global positivity and normalization solely from local factors remains open; these obligations are explicit rather than hidden.
+
+
+### §8 Proposition 8.23 — finite controlled interaction exponential (pending build)
+
+New module `CRPCRD/FiniteControlledInteractionExponential.lean` adds a finite-dimensional interaction Hamiltonian on environment × pointer coordinates. The Hamiltonian is block diagonal with blocks g a_i B; its generator is -i H_int / hbar. The module states the full exponential/block-diagonal identity using `Matrix.exp_blockDiagonal`, proves skew-Hermiticity from the Hermiticity of the environment matrix, and derives both unitary identities for the full propagator. Thus the conditional finite matrix exponentials are unitary and assemble into the full controlled propagator.
+
+This is a finite-matrix result only. It does not prove the bounded-operator/infinite-dimensional version of Proposition 8.23. The new module and all post-`ed97643` additions remain unverified pending a local Lean 4.19.0 / Mathlib 4.19.0 build. No existing mathematical declarations were edited; the user-managed `error/` directory was not changed.
