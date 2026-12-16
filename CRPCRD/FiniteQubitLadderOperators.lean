@@ -20,7 +20,7 @@ UNVERIFIED: this module has not been checked by the project's Lean
 H-annihilation, [H,E] = 2E, and [H,F] = -2F are source-level
 work only; local type checking remains pending. The [E,F] = H calculation
 has its double-sum expansions and off-diagonal term cancellation recorded;
-the full [E,F] = H commutator is now recorded as a source-level theorem; local type checking remains pending. The binomial dimension theorem remains a subsequent obligation.
+the full [E,F] = H commutator is now recorded as a source-level theorem; local type checking remains pending. The weight-index cardinality and weight-subspace dimension are now stated via the powerset-cardinality equivalence; local type checking remains pending.
 No existing definitions or theorem statements are changed.
 -/
 
@@ -188,6 +188,61 @@ theorem finiteQubitWeightBasisVector_span
     exact Submodule.subset_span ⟨x, rfl⟩
   rw [← finiteQubitWeightSubspace_eq_coordinate_sum v]
   exact hsum
+
+
+/-- The set of coordinates carrying a one in a bit-string. -/
+def finiteQubitOnePositions {n : Nat}
+    (x : FiniteQubitBitString n) : Finset (Fin n) :=
+  Finset.univ.filter (fun i => x i = 1)
+
+/-- Bit-strings with exactly m one-bits are equivalent to the
+m-element subsets of the coordinate set. -/
+def finiteQubitWeightIndexEquivPowersetCard (n m : Nat) :
+    finiteQubitWeightIndex n m ≃
+      {s : Finset (Fin n) // s ∈ Finset.univ.powersetCard m} where
+  toFun x :=
+    ⟨finiteQubitOnePositions x.1, by
+      simp only [Finset.mem_powersetCard, Finset.mem_univ, true_and]
+      simpa [finiteQubitOnePositions, finiteQubitOneCount] using x.2⟩
+  invFun s :=
+    ⟨(fun i => if i ∈ s.1 then (1 : Fin 2) else 0), by
+      have hcard := (Finset.mem_powersetCard.mp s.2).2
+      have hfilter :
+          Finset.univ.filter
+            (fun i : Fin n =>
+              (if i ∈ s.1 then (1 : Fin 2) else 0) = 1) = s.1 := by
+        ext i
+        simp
+      change
+        (Finset.univ.filter
+          (fun i : Fin n =>
+            (if i ∈ s.1 then (1 : Fin 2) else 0) = 1)).card = m
+      rw [hfilter]
+      exact hcard⟩
+  left_inv x := by
+    apply Subtype.ext
+    funext i
+    simp [finiteQubitOnePositions]
+  right_inv s := by
+    apply Subtype.ext
+    ext i
+    simp [finiteQubitOnePositions]
+
+/-- The number of labels in the m-th weight layer is the binomial
+coefficient C(n,m), by identifying labels with m-element subsets. -/
+theorem finiteQubitWeightIndex_card (n m : Nat) :
+    Fintype.card (finiteQubitWeightIndex n m) = Nat.choose n m := by
+  classical
+  rw [Fintype.card_congr (finiteQubitWeightIndexEquivPowersetCard n m)]
+  simp [Finset.card_powersetCard]
+
+/-- The m-th weight subspace has dimension C(n,m), since its
+coordinate delta vectors form a basis indexed by the weight layer. -/
+theorem finiteQubitWeightSubspace_finrank (n m : Nat) :
+    Module.finrank ℂ (finiteQubitWeightSubspace n m) = Nat.choose n m := by
+  classical
+  rw [Module.finrank_eq_card_basis (finiteQubitWeightBasis n m)]
+  exact finiteQubitWeightIndex_card n m
 
 /-- The coordinate delta vectors form a basis of the m-th weight
 subspace. -/
