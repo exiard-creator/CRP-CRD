@@ -3588,15 +3588,9 @@ theorem finiteQubitDyckPairingPlan_endpoints_toFinset
     exact Finset.mem_range.mpr
       (by
         have hbound := finiteQubitDyckPairingPlan_endpoints_lt_length p x hx
-        have hlen := congrArg List.length
-          (finiteQubitDyckWord_firstReturn_list_decomposition
-            w (by
-              cases w with
-              | nil => simp at *
-              | cons a as => simp))
-        -- The Dyck-word list length is twice its semilength.
+        -- A Dyck word has twice its semilength many steps.
         have hword : w.toList.length = 2 * w.semilength := by
-          simpa using w.length_eq_two_mul_semilength
+          exact DyckWord.length_eq_two_mul_semilength w
         omega)
   · rw [Finset.card_range]
     rw [← finiteQubitDyckPairingPlan_endpoints_length p]
