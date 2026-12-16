@@ -2406,4 +2406,164 @@ theorem finiteQubitPerfectPairingNoncrossing_DyckWord
     finiteQubitPerfectPairingDyckWord_prefix_balance P⟩
 
 
+
+/-! ### Dyck-prefix dominance and the triangular support condition -/
+
+/-- The prefix profile records the number of left endpoints in every
+initial segment of the associated Dyck word. -/
+def finiteQubitPerfectPairingDyckPrefixProfile {k : Nat}
+    (P : FiniteQubitPerfectPairing k) : Fin (2 * k + 1) → Nat :=
+  fun t => finiteQubitDyckPrefixZeroCount
+    (finiteQubitPerfectPairingDyckWord P) t
+
+/-- Prefix-dominance order: P is below Q when every prefix contains
+at least as many left endpoints of P as of Q. -/
+def finiteQubitPerfectPairingDyckLE {k : Nat}
+    (P Q : FiniteQubitPerfectPairing k) : Prop :=
+  ∀ t : Fin (2 * k + 1),
+    finiteQubitPerfectPairingDyckPrefixProfile Q t ≤
+      finiteQubitPerfectPairingDyckPrefixProfile P t
+
+theorem finiteQubitPerfectPairingDyckLE_refl
+    {k : Nat} (P : FiniteQubitPerfectPairing k) :
+    finiteQubitPerfectPairingDyckLE P P := by
+  intro t
+  exact Nat.le_refl _
+
+theorem finiteQubitPerfectPairingDyckLE_trans
+    {k : Nat} (P Q R : FiniteQubitPerfectPairing k)
+    (hPQ : finiteQubitPerfectPairingDyckLE P Q)
+    (hQR : finiteQubitPerfectPairingDyckLE Q R) :
+    finiteQubitPerfectPairingDyckLE P R := by
+  intro t
+  exact Nat.le_trans (hQR t) (hPQ t)
+
+/-- Mutual dominance is equality of prefix profiles: antisymmetry
+holds on the induced Dyck-prefix profiles. -/
+theorem finiteQubitPerfectPairingDyckLE_antisymm_profile
+    {k : Nat} (P Q : FiniteQubitPerfectPairing k)
+    (hPQ : finiteQubitPerfectPairingDyckLE P Q)
+    (hQP : finiteQubitPerfectPairingDyckLE Q P) :
+    finiteQubitPerfectPairingDyckPrefixProfile P =
+      finiteQubitPerfectPairingDyckPrefixProfile Q := by
+  funext t
+  exact Nat.le_antisymm (hQP t) (hPQ t)
+
+/-- A nonzero paired-singlet coefficient forces opposite bits at
+the two endpoints of every P-pair. -/
+theorem finiteQubitPerfectPairingSinglet_partner_bits_ne
+    {k : Nat} (P : FiniteQubitPerfectPairing k)
+    (x : FiniteQubitBitString (2 * k))
+    (hx : finiteQubitPerfectPairingSinglet P x ≠ 0)
+    (i : Fin (2 * k)) :
+    x i ≠ x (finiteQubitPerfectPairingPartner P i) := by
+  have hstandard :
+      finiteQubitStandardPairingSinglet k
+        (finiteQubitSiteRelabel
+          (finiteQubitPerfectPairingSiteEquiv P) x) ≠ 0 := by
+    simpa [finiteQubitPerfectPairingSinglet_eq_relabelled_standard] using hx
+  let q := P.indexEquiv.symm i
+  rcases q with ⟨j, b⟩
+  have hi : P.indexEquiv (j, b) = i :=
+    P.indexEquiv.apply_symm_apply i
+  have hpair :=
+    finiteQubitStandardPairingSinglet_pair_ne k
+      (finiteQubitSiteRelabel
+        (finiteQubitPerfectPairingSiteEquiv P) x) hstandard j
+  have hpair' :
+      x (P.indexEquiv (j, 0)) ≠
+        x (P.indexEquiv (j, 1)) := by
+    simpa [finiteQubitSiteRelabel,
+      finiteQubitPerfectPairingSiteEquiv_apply] using hpair
+  rw [← hi]
+  fin_cases b
+  · simpa [finiteQubitPerfectPairingPartner] using hpair'
+  · simpa [finiteQubitPerfectPairingPartner] using hpair'.symm
+
+theorem finiteQubitPerfectPairingSinglet_nonzero_implies_pair_split
+    {k : Nat} (P Q : FiniteQubitPerfectPairing k) :
+    finiteQubitPerfectPairingSinglet P
+        (finiteQubitPerfectPairingDyckWord Q) ≠ 0 →
+      ∀ i : Fin (2 * k),
+        finiteQubitPerfectPairingDyckWord Q i ≠
+          finiteQubitPerfectPairingDyckWord Q
+            (finiteQubitPerfectPairingPartner P i) := by
+  intro h i
+  exact finiteQubitPerfectPairingSinglet_partner_bits_ne P
+    (finiteQubitPerfectPairingDyckWord Q) h i
+
+/-- If the P-singlet coefficient at Q's Dyck word is nonzero, then
+P dominates Q in prefix order. Each Q-left endpoint in a prefix is
+sent to the earlier endpoint of its P-pair. Pair splitting makes this
+map injective, and its image consists of P-left endpoints in the
+same prefix. -/
+theorem finiteQubitPerfectPairingSinglet_nonzero_implies_DyckLE
+    {k : Nat} (P Q : FiniteQubitPerfectPairing k)
+    (hcoeff :
+      finiteQubitPerfectPairingSinglet P
+        (finiteQubitPerfectPairingDyckWord Q) ≠ 0) :
+    finiteQubitPerfectPairingDyckLE P Q := by
+  classical
+  have hsplit :=
+    finiteQubitPerfectPairingSinglet_nonzero_implies_pair_split P Q hcoeff
+  intro t
+  let wP := finiteQubitPerfectPairingDyckWord P
+  let wQ := finiteQubitPerfectPairingDyckWord Q
+  let A := {i : Fin (2 * k) // i.val < t.val ∧ wQ i = 0}
+  let B := {i : Fin (2 * k) // i.val < t.val ∧ wP i = 0}
+  let f : A → B := fun i =>
+    ⟨if i.1 < finiteQubitPerfectPairingPartner P i.1
+      then i.1 else finiteQubitPerfectPairingPartner P i.1, by
+      by_cases hleft : i.1 < finiteQubitPerfectPairingPartner P i.1
+      · exact ⟨i.2.1,
+          (finiteQubitPerfectPairingDyckWord_zero_iff_left P i.1).2 hleft⟩
+      · have hright :
+            finiteQubitPerfectPairingPartner P i.1 < i.1 := by
+          have hle := le_of_not_gt hleft
+          exact lt_of_le_of_ne hle
+            (Ne.symm (finiteQubitPerfectPairingPartner_fixedPointFree P i.1))
+        refine ⟨Nat.lt_trans
+          (Fin.lt_iff_val_lt_val.mp hright) i.2.1, ?_⟩
+        exact (finiteQubitPerfectPairingDyckWord_zero_iff_left P
+          (finiteQubitPerfectPairingPartner P i.1)).2
+            (by simpa [finiteQubitPerfectPairingPartner_involutive]
+              using hright)⟩
+  have hinj : Function.Injective f := by
+    intro i j h
+    have hv := congrArg Subtype.val h
+    by_cases hi : i.1 < finiteQubitPerfectPairingPartner P i.1
+    · by_cases hj : j.1 < finiteQubitPerfectPairingPartner P j.1
+      · have hEq : i.1 = j.1 := by simpa [f, hi, hj] using hv
+        exact Subtype.ext hEq
+      · have hEq : i.1 = finiteQubitPerfectPairingPartner P j.1 := by
+          simpa [f, hi, hj] using hv
+        apply False.elim
+        apply hsplit j.1
+        calc
+          wQ j.1 = 0 := j.2.2
+          _ = wQ (finiteQubitPerfectPairingPartner P j.1) := by
+            rw [← hEq]
+            exact i.2.2.symm
+    · by_cases hj : j.1 < finiteQubitPerfectPairingPartner P j.1
+      · have hEq : finiteQubitPerfectPairingPartner P i.1 = j.1 := by
+          simpa [f, hi, hj] using hv
+        apply False.elim
+        apply hsplit i.1
+        calc
+          wQ i.1 = 0 := i.2.2
+          _ = wQ (finiteQubitPerfectPairingPartner P i.1) := by
+            rw [hEq]
+            exact j.2.2.symm
+      · have hEq : finiteQubitPerfectPairingPartner P i.1 =
+            finiteQubitPerfectPairingPartner P j.1 := by
+          simpa [f, hi, hj] using hv
+        have hEq' := congrArg (finiteQubitPerfectPairingPartner P) hEq
+        have hEq'' : i.1 = j.1 := by
+          simpa [finiteQubitPerfectPairingPartner_involutive] using hEq'
+        exact Subtype.ext hEq''
+  have hcard := Fintype.card_le_of_injective f hinj
+  simpa [A, B, wP, wQ, finiteQubitPerfectPairingDyckPrefixProfile,
+    finiteQubitDyckPrefixZeroCount, Finset.card_filter] using hcard
+
+
 end CRPCRD

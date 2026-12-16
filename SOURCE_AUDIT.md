@@ -3154,3 +3154,25 @@ Mathlib 4.19.0 で未ビルドのため、**未検証**。既存定義・定理�
 
 Lean 4.19.0 / Mathlib 4.19.0 のビルドは未実行であり、追加コードは未検証である。
 既存の定義・主張を変更せず、`error/` 配下にも変更を加えていない。
+
+
+## 2026-12-16 — Dyck-prefix dominance and triangular support (unverified)
+
+Added a prefix-count profile for each pairing's left-endpoint Dyck word and
+the dominance relation P ≤ Q meaning that every prefix of P has at least
+as many left endpoints as the corresponding prefix of Q. Reflexivity and
+transitivity are formalized. Mutual dominance yields equality of prefix
+profiles, giving antisymmetry on profiles; it does not claim that profiles
+identify arbitrary labelled/oriented pairing structures.
+
+The core support theorem states that a nonzero P-singlet coefficient at
+Q's Dyck word forces every P-pair to split the Q-word's zero and one
+positions. The prefix injection sends each Q-left endpoint to the earlier
+endpoint of its P-pair. This proves P ≤ Q and gives the triangular
+zero-pattern needed for a linear-independence argument. Noncrossing
+hypotheses are not needed for this implication; they are needed for
+indexing the Catalan family by noncrossing pairings.
+
+Lean 4.19.0 / Mathlib 4.19.0 build not run for this change; the additions
+are **unverified**. Existing declarations and theorem statements were not
+changed, and no files under error/ were modified.

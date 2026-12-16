@@ -1365,3 +1365,25 @@ Dyck語の定義として、全体の0と1の個数が等しく、任意の接�
 この接頭辞の証明は非交差性を必要とせず、任意の完全ペアリングに成立する。
 
 Lean 4.19.0 / Mathlib 4.19.0 で未ビルドのため、今回の追加は**未検証**である。
+
+
+### Dyck-prefix dominance and the triangularity lemma (added, unverified)
+
+For pairings P and Q, define P ≤ Q when every prefix has at least as many
+left endpoints of P as left endpoints of Q. This is the dominance order
+on their Dyck paths. The relation is reflexive and transitive; mutual
+dominance gives equality of the complete prefix-count profiles, so the
+induced order on those profiles is antisymmetric.
+
+If the P-singlet coefficient at Q's left-endpoint word is nonzero, every
+P-pair must contain one Q-left endpoint and one Q-right endpoint. Map each
+Q-left endpoint in a prefix to the earlier endpoint of its P-pair. The image
+is a P-left endpoint in the same prefix. The map is injective because a
+P-pair cannot contain two Q-left endpoints under the pair-splitting
+condition. Hence every prefix count for P is at least the corresponding
+count for Q, which is the triangular support condition. This implication
+does not require noncrossing hypotheses.
+
+The additions have not been checked by the Lean 4.19.0 / Mathlib 4.19.0
+build and are **unverified**. No existing declarations or theorem
+statements were changed.
