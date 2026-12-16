@@ -114,4 +114,91 @@ theorem finiteQubitPairSinglet_contraction
     Matrix.kronecker, Fintype.sum_prod_type] using h
 
 
+
+/-- Reindex the two coordinates of an adjacent pair by
+Fin k × Fin 2 ≃ Fin (2*k). The underlying arithmetic is
+b + 2*j, so the two values b=0 and b=1 are exactly
+the standard-pairing coordinates 2*j and 2*j+1. -/
+def finiteQubitPairingIndexEquiv (k : Nat) :
+    Fin k × Fin 2 ≃ Fin (2 * k) :=
+  finProdFinEquiv.trans (finCongr (Nat.mul_comm k 2))
+
+@[simp]
+theorem finiteQubitPairingIndexEquiv_apply (k : Nat)
+    (j : Fin k) (b : Fin 2) :
+    finiteQubitPairingIndexEquiv k (j, b) =
+      ⟨b.val + 2 * j.val, by omega⟩ := by
+  simp [finiteQubitPairingIndexEquiv, finProdFinEquiv]
+
+/-- The corresponding equivalence with the dependent-sum index
+used by Equiv.piCurry. -/
+def finiteQubitPairingSigmaIndexEquiv (k : Nat) :
+    (Σ j : Fin k, Fin 2) ≃ Fin (2 * k) :=
+  (Equiv.sigmaEquivProd (Fin k) (fun _ => Fin 2)).trans
+    (finiteQubitPairingIndexEquiv k)
+
+/-- Reindex bit-strings as a family of two-bit functions, one for
+each adjacent pair. This is built using piCongrLeft and piCurry. -/
+def finiteQubitPairingBitStringEquiv (k : Nat) :
+    FiniteQubitBitString (2 * k) ≃ (Fin k → Fin 2 → Fin 2) :=
+  ((Equiv.piCongrLeft (fun _ : Fin (2 * k) => Fin 2)
+      (finiteQubitPairingSigmaIndexEquiv k)).symm).trans
+    (Equiv.piCurry (fun _ _ => Fin 2))
+
+@[simp]
+theorem finiteQubitPairingBitStringEquiv_apply (k : Nat)
+    (y : FiniteQubitBitString (2 * k)) (j : Fin k) (b : Fin 2) :
+    finiteQubitPairingBitStringEquiv k y j b =
+      y ⟨2 * j.val + b.val, by omega⟩ := by
+  simp [finiteQubitPairingBitStringEquiv,
+    finiteQubitPairingSigmaIndexEquiv,
+    finiteQubitPairingIndexEquiv, finProdFinEquiv] <;>
+    congr 1 <;> apply Fin.ext <;> omega
+
+/-- A two-bit function is equivalently its ordered pair of values. -/
+def finiteQubitPairBitsEquiv : (Fin 2 → Fin 2) ≃ (Fin 2 × Fin 2) where
+  toFun f := (f 0, f 1)
+  invFun p b := if b = 0 then p.1 else p.2
+  left_inv f := by
+    funext b
+    fin_cases b <;> simp
+  right_inv p := by
+    rcases p with ⟨a, b⟩
+    rfl
+
+/-- Reindexing the full bit-string sum by adjacent pairs separates
+a product of pair-local factors into the product of pair-local sums. -/
+theorem finiteQubitPairing_sum_prod (k : Nat)
+    (f : Fin k → Fin 2 → Fin 2 → ℂ) :
+    (∑ y : FiniteQubitBitString (2 * k),
+      ∏ j : Fin k,
+        f j (y ⟨2 * j.val, by omega⟩)
+          (y ⟨2 * j.val + 1, by omega⟩)) =
+      ∏ j : Fin k, ∑ a : Fin 2, ∑ b : Fin 2, f j a b := by
+  classical
+  calc
+    (∑ y : FiniteQubitBitString (2 * k),
+        ∏ j : Fin k,
+          f j (y ⟨2 * j.val, by omega⟩)
+            (y ⟨2 * j.val + 1, by omega⟩)) =
+      ∑ g : Fin k → Fin 2 → Fin 2,
+        ∏ j : Fin k, f j (g j 0) (g j 1) := by
+          refine Fintype.sum_equiv (finiteQubitPairingBitStringEquiv k) _ _ ?_
+          intro y
+          simp [finiteQubitPairingBitStringEquiv_apply]
+    _ = ∏ j : Fin k, ∑ h : Fin 2 → Fin 2, f j (h 0) (h 1) := by
+          change
+            (∑ g : Fin k → Fin 2 → Fin 2,
+              ∏ j : Fin k,
+                (fun h : Fin 2 → Fin 2 => f j (h 0) (h 1)) (g j)) = _
+          rw [← Finset.prod_univ_sum]
+          simp
+    _ = ∏ j : Fin k, ∑ a : Fin 2, ∑ b : Fin 2, f j a b := by
+          apply Finset.prod_congr rfl
+          intro j hj
+          exact Fintype.sum_equiv finiteQubitPairBitsEquiv _ _ (by
+            intro h
+            rfl)
+
+
 end CRPCRD
