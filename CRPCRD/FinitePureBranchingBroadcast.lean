@@ -1,0 +1,312 @@
+import Mathlib
+import CRPCRD.FiniteGeneralMixedInstrument
+
+/-!
+# Finite pure branching and mixed spectrum-broadcast extensions
+
+The pure result is the finite-dimensional form of Proposition 8.29.
+There is one retained fragment (which may itself be a composite of
+several retained fragments) and one discarded fragment. The retained
+and discarded record vectors are normalized; the discarded records
+are pairwise orthogonal. The partial trace is defined by summing the
+discarded diagonal coordinate.
+
+The mixed extension is deliberately separate. It is a finite classical
+mixture of pure branching inputs with common retained record vectors.
+This common-record condition prevents correlations in the mixing
+variable from turning the retained product record into a correlated
+non-product state.
+-/
+
+namespace CRPCRD
+
+open scoped Matrix ComplexOrder
+
+noncomputable section
+
+variable {K H D : Type*}
+variable [Fintype K] [DecidableEq K]
+variable [Fintype H] [DecidableEq H]
+variable [Fintype D] [DecidableEq D]
+
+/-- Finite pure branching data. The retained space H may represent a
+tensor product of several retained fragments after a finite basis
+identification. -/
+structure FinitePureBranchingData where
+  coefficient : K → ℂ
+  coefficient_normalized : ∑ k, Complex.normSq (coefficient k) = 1
+  retainedRecord : K → H → ℂ
+  retained_normalized : ∀ k,
+    dotProduct (star (retainedRecord k)) (retainedRecord k) = 1
+  discardedRecord : K → D → ℂ
+  discarded_gram : ∀ k l,
+    dotProduct (star (discardedRecord l)) (discardedRecord k) =
+      if k = l then 1 else 0
+
+/-- Pure rank-one density matrix of one retained record. -/
+def finitePureRetainedRecordMatrix
+    (P : FinitePureBranchingData (K := K) (H := H) (D := D))
+    (k : K) : Matrix H H ℂ :=
+  Matrix.vecMulVec (P.retainedRecord k) (star (P.retainedRecord k))
+
+/-- The retained pure record is a density matrix; positivity is
+derived from its vector and trace one from vector normalization. -/
+def finitePureRetainedRecordDensity
+    (P : FinitePureBranchingData (K := K) (H := H) (D := D))
+    (k : K) : FiniteGeneralDensityState H where
+  matrix := finitePureRetainedRecordMatrix P k
+  positive := Matrix.posSemidef_vecMulVec_self_star _
+  trace_one := by
+    have hn := P.retained_normalized k
+    simpa [finitePureRetainedRecordMatrix, Matrix.trace,
+      Matrix.vecMulVec, dotProduct] using hn
+
+/-- Pure rank-one density matrix of one discarded record. -/
+def finitePureDiscardedRecordMatrix
+    (P : FinitePureBranchingData (K := K) (H := H) (D := D))
+    (k : K) : Matrix D D ℂ :=
+  Matrix.vecMulVec (P.discardedRecord k) (star (P.discardedRecord k))
+
+/-- The discarded record is itself a normalized pure density state. -/
+def finitePureDiscardedRecordDensity
+    (P : FinitePureBranchingData (K := K) (H := H) (D := D))
+    (k : K) : FiniteGeneralDensityState D where
+  matrix := finitePureDiscardedRecordMatrix P k
+  positive := Matrix.posSemidef_vecMulVec_self_star _
+  trace_one := by
+    have hn := P.discarded_gram k k
+    simpa [finitePureDiscardedRecordMatrix, Matrix.trace,
+      Matrix.vecMulVec, dotProduct] using hn
+
+/-- The full pure branching amplitude on pointer × retained ×
+discarded coordinates. -/
+def finitePureBranchingAmplitude
+    (P : FinitePureBranchingData (K := K) (H := H) (D := D))
+    (k : K) (x : H) (z : D) : ℂ :=
+  P.coefficient k * P.retainedRecord k x * P.discardedRecord k z
+
+/-- The full pre-trace pure-state density matrix. -/
+def finitePureBranchingGlobalMatrix
+    (P : FinitePureBranchingData (K := K) (H := H) (D := D)) :
+    Matrix ((K × H) × D) ((K × H) × D) ℂ :=
+  Matrix.vecMulVec
+    (fun a => finitePureBranchingAmplitude P a.1.1 a.1.2 a.2)
+    (star fun a => finitePureBranchingAmplitude P a.1.1 a.1.2 a.2)
+
+/-- Partial trace over the discarded fragment: sum the diagonal
+discarded-coordinate matrix entries. -/
+def finitePartialTraceDiscarded
+    (M : Matrix ((K × H) × D) ((K × H) × D) ℂ) :
+    Matrix (K × H) (K × H) ℂ :=
+  fun a b => ∑ z, M ((a.1, a.2), z) ((b.1, b.2), z)
+
+/-- A branch vector embedded in its pointer sector of the retained
+system. -/
+def finitePureRetainedBranchVector
+    (P : FinitePureBranchingData (K := K) (H := H) (D := D))
+    (k : K) : K × H → ℂ :=
+  fun a => if a.1 = k then P.coefficient k * P.retainedRecord k a.2 else 0
+
+/-- The reduced state after discarding the orthogonal record fragment.
+It is written as a sum of rank-one branch matrices. -/
+def finitePureSpectrumBroadcastMatrix
+    (P : FinitePureBranchingData (K := K) (H := H) (D := D)) :
+    Matrix (K × H) (K × H) ℂ :=
+  ∑ k, Matrix.vecMulVec
+    (finitePureRetainedBranchVector P k)
+    (star (finitePureRetainedBranchVector P k))
+
+/-- The partial trace of the full branching pure state is exactly the
+finite spectrum-broadcast matrix. The discarded-fragment Gram
+orthogonality removes all k ≠ l coherences. -/
+theorem finitePureBranching_partialTrace_eq_spectrumBroadcast
+    (P : FinitePureBranchingData (K := K) (H := H) (D := D)) :
+    finitePartialTraceDiscarded (finitePureBranchingGlobalMatrix P) =
+      finitePureSpectrumBroadcastMatrix P := by
+  classical
+  ext a b
+  simp [finitePartialTraceDiscarded, finitePureBranchingGlobalMatrix,
+    finitePureBranchingAmplitude, finitePureSpectrumBroadcastMatrix,
+    finitePureRetainedBranchVector, Matrix.vecMulVec, dotProduct,
+    Finset.mul_sum, Finset.sum_mul, Finset.sum_comm,
+    P.discarded_gram, mul_assoc, mul_left_comm, mul_comm]
+
+/-- The finite reduced spectrum-broadcast matrix is positive
+semidefinite, derived as a finite sum of rank-one positive matrices. -/
+theorem finitePureSpectrumBroadcast_positive
+    (P : FinitePureBranchingData (K := K) (H := H) (D := D)) :
+    Matrix.PosSemidef (finitePureSpectrumBroadcastMatrix P) := by
+  classical
+  have hsum : ∀ s : Finset K,
+      Matrix.PosSemidef
+        (∑ k ∈ s, Matrix.vecMulVec
+          (finitePureRetainedBranchVector P k)
+          (star (finitePureRetainedBranchVector P k))) := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty =>
+        simp
+        exact Matrix.PosSemidef.zero
+    | @insert k s hks ih =>
+        rw [Finset.sum_insert hks]
+        exact Matrix.PosSemidef.add
+          (Matrix.posSemidef_vecMulVec_self_star _)
+          ih
+  simpa [finitePureSpectrumBroadcastMatrix] using hsum Finset.univ
+
+/-- The reduced spectrum-broadcast matrix has trace one. This is
+derived from the normalized branch amplitudes and normalized retained
+record vectors, not assumed as a global-state field. -/
+theorem finitePureSpectrumBroadcast_trace_one
+    (P : FinitePureBranchingData (K := K) (H := H) (D := D)) :
+    Matrix.trace (finitePureSpectrumBroadcastMatrix P) = 1 := by
+  classical
+  simp [finitePureSpectrumBroadcastMatrix, Matrix.trace,
+    Matrix.vecMulVec, finitePureRetainedBranchVector,
+    P.coefficient_normalized, P.retained_normalized,
+    Complex.normSq, dotProduct, Finset.sum_comm,
+    Finset.mul_sum, Finset.sum_mul]
+
+/-- The reduced state is a finite density matrix, with positivity and
+normalization proved from the branch and local record vectors. -/
+def finitePureSpectrumBroadcastDensity
+    (P : FinitePureBranchingData (K := K) (H := H) (D := D)) :
+    FiniteGeneralDensityState (K × H) where
+  matrix := finitePureSpectrumBroadcastMatrix P
+  positive := finitePureSpectrumBroadcast_positive P
+  trace_one := finitePureSpectrumBroadcast_trace_one P
+
+/-- Finite classical mixture of pure branching inputs. All components
+share the same retained branch records; each component may have its
+own normalized amplitudes and orthogonal discarded records. -/
+structure FiniteMixedBranchingExtension
+    (Λ : Type*) [Fintype Λ] [DecidableEq Λ] where
+  weight : Λ → ℝ
+  weight_nonneg : ∀ λ, 0 ≤ weight λ
+  weight_normalized : ∑ λ, weight λ = 1
+  component : Λ → FinitePureBranchingData (K := K) (H := H) (D := D)
+  retainedRecord : K → H → ℂ
+  component_retained : ∀ λ k x,
+    (component λ).retainedRecord k x = retainedRecord k x
+
+/-- The pre-trace mixed state is the convex mixture of the component
+pure branching states. -/
+def finiteMixedBranchingGlobalMatrix
+    {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
+    (M : FiniteMixedBranchingExtension (K := K) (H := H) (D := D) Λ) :
+    Matrix ((K × H) × D) ((K × H) × D) ℂ :=
+  ∑ λ, (M.weight λ : ℂ) •
+    finitePureBranchingGlobalMatrix (M.component λ)
+
+/-- The partial trace of a finite matrix mixture is defined
+componentwise, preserving the classical mixture weights. -/
+def finiteMixedPartialTraceDiscarded
+    {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
+    (M : FiniteMixedBranchingExtension (K := K) (H := H) (D := D) Λ) :
+    Matrix (K × H) (K × H) ℂ :=
+  finitePartialTraceDiscarded (finiteMixedBranchingGlobalMatrix M)
+
+/-- The mixed reduced state is the convex mixture of the pure
+spectrum-broadcast outputs. -/
+def finiteMixedSpectrumBroadcastMatrix
+    {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
+    (M : FiniteMixedBranchingExtension (K := K) (H := H) (D := D) Λ) :
+    Matrix (K × H) (K × H) ℂ :=
+  ∑ λ, (M.weight λ : ℂ) •
+    finitePureSpectrumBroadcastMatrix (M.component λ)
+
+/-- The mixed partial trace is the corresponding convex mixture of
+the pure spectrum-broadcast states. -/
+theorem finiteMixedBranching_partialTrace_eq_spectrumBroadcast
+    {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
+    (M : FiniteMixedBranchingExtension (K := K) (H := H) (D := D) Λ) :
+    finiteMixedPartialTraceDiscarded M =
+      finiteMixedSpectrumBroadcastMatrix M := by
+  classical
+  ext a b
+  simp [finiteMixedPartialTraceDiscarded, finiteMixedBranchingGlobalMatrix,
+    finiteMixedSpectrumBroadcastMatrix, finitePartialTraceDiscarded,
+    Matrix.smul_apply, Finset.mul_sum, Finset.sum_comm,
+    finitePureBranching_partialTrace_eq_spectrumBroadcast]
+
+
+/-- The mixed output has the explicit spectrum-broadcast block form:
+the branch probabilities are averaged over the classical mixing
+variable, while the common retained record in each branch is unchanged. -/
+def finiteMixedBranchWeight
+    {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
+    (M : FiniteMixedBranchingExtension (K := K) (H := H) (D := D) Λ)
+    (k : K) : ℝ :=
+  ∑ λ, M.weight λ * Complex.normSq ((M.component λ).coefficient k)
+
+theorem finiteMixedSpectrumBroadcastMatrix_spectrumBroadcast_form
+    {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
+    (M : FiniteMixedBranchingExtension (K := K) (H := H) (D := D) Λ)
+    (a b : K × H) :
+    finiteMixedSpectrumBroadcastMatrix M a b =
+      if a.1 = b.1 then
+        (finiteMixedBranchWeight M a.1 : ℂ) *
+          M.retainedRecord a.1 a.2 *
+          star (M.retainedRecord a.1 b.2)
+      else 0 := by
+  classical
+  by_cases hab : a.1 = b.1
+  · subst b
+    simp [finiteMixedSpectrumBroadcastMatrix,
+      finitePureSpectrumBroadcastMatrix,
+      finitePureRetainedBranchVector, Matrix.vecMulVec,
+      finiteMixedBranchWeight, hab, Finset.sum_comm,
+      Finset.mul_sum, Finset.sum_mul, M.component_retained,
+      Complex.normSq, mul_assoc, mul_left_comm, mul_comm]
+  · simp [finiteMixedSpectrumBroadcastMatrix,
+      finitePureSpectrumBroadcastMatrix,
+      finitePureRetainedBranchVector, Matrix.vecMulVec,
+      finiteMixedBranchWeight, hab]
+
+/-- Positivity of the mixed reduced state follows from positivity of
+each pure component and nonnegative mixture weights. -/
+theorem finiteMixedSpectrumBroadcast_positive
+    {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
+    (M : FiniteMixedBranchingExtension (K := K) (H := H) (D := D) Λ) :
+    Matrix.PosSemidef (finiteMixedSpectrumBroadcastMatrix M) := by
+  classical
+  have hsum : ∀ s : Finset Λ,
+      Matrix.PosSemidef
+        (∑ λ ∈ s, (M.weight λ : ℂ) •
+          finitePureSpectrumBroadcastMatrix (M.component λ)) := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty =>
+        simp
+        exact Matrix.PosSemidef.zero
+    | @insert λ s hλs ih =>
+        rw [Finset.sum_insert hλs]
+        exact Matrix.PosSemidef.add
+          (Matrix.PosSemidef.smul
+            (finitePureSpectrumBroadcast_positive (M.component λ))
+            (Complex.ofReal_nonneg.mpr (M.weight_nonneg λ)))
+          ih
+  simpa [finiteMixedSpectrumBroadcastMatrix] using hsum Finset.univ
+
+/-- The mixed reduced state has trace one, derived from normalized
+mixture weights and the pure-component trace theorem. -/
+theorem finiteMixedSpectrumBroadcast_trace_one
+    {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
+    (M : FiniteMixedBranchingExtension (K := K) (H := H) (D := D) Λ) :
+    Matrix.trace (finiteMixedSpectrumBroadcastMatrix M) = 1 := by
+  classical
+  simp [finiteMixedSpectrumBroadcastMatrix, Matrix.trace_smul,
+    M.weight_normalized, finitePureSpectrumBroadcast_trace_one]
+
+/-- The mixed extension is itself a finite density state. -/
+def finiteMixedSpectrumBroadcastDensity
+    {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
+    (M : FiniteMixedBranchingExtension (K := K) (H := H) (D := D) Λ) :
+    FiniteGeneralDensityState (K × H) where
+  matrix := finiteMixedSpectrumBroadcastMatrix M
+  positive := finiteMixedSpectrumBroadcast_positive M
+  trace_one := finiteMixedSpectrumBroadcast_trace_one M
+
+end
+
+end CRPCRD
