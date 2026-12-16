@@ -44,10 +44,6 @@ theorem finiteComplexifiedMatrix_decomposition
     Matrix.sub_apply, Matrix.smul_apply]
   ring
 
-end
-
-end CRPCRD
-
 
 /-- The Hermitian component of a matrix is Hermitian. -/
 theorem finiteComplexifiedHermitianPart_isHermitian
@@ -94,3 +90,8 @@ theorem finiteComplexifiedSkewHermitianPart_adjoint
     Matrix.conjTranspose_apply, Matrix.sub_apply,
     Matrix.smul_apply, Complex.conj_mul, Complex.conj_ofReal]
   ring
+
+
+end
+
+end CRPCRD
