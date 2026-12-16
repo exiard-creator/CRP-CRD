@@ -3762,9 +3762,9 @@ theorem finiteQubitDyckPairingPlan_partner_ne_self
   dsimp [q] at hother
   rcases hother with ⟨hleft, hpartner⟩ | ⟨hright, hpartner⟩
   · rw [hpartner, hleft]
-    exact Nat.ne_of_lt hord
+    exact Nat.ne_of_gt hord
   · rw [hpartner, hright]
-    exact (Nat.ne_of_gt hord)
+    exact Nat.ne_of_lt hord
 
 
 end CRPCRD
