@@ -3590,7 +3590,8 @@ theorem finiteQubitDyckPairingPlan_endpoints_toFinset
         have hbound := finiteQubitDyckPairingPlan_endpoints_lt_length p x hx
         -- A Dyck word has twice its semilength many steps.
         have hword : w.toList.length = 2 * w.semilength := by
-          exact DyckWord.length_eq_two_mul_semilength w
+          simpa using
+            (DyckWord.two_mul_semilength_eq_length (p := w)).symm
         omega)
   · rw [Finset.card_range]
     rw [← finiteQubitDyckPairingPlan_endpoints_length p]
