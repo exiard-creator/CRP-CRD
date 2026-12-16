@@ -1028,6 +1028,7 @@ theorem finiteVisibilityRayObjective_strict_minimum
   rw [finiteVisibilityRayObjective_eq_normalObjective_add_constant D x,
     finiteVisibilityRayObjective_eq_normalObjective_add_constant D xstar]
   unfold finiteVisibilityRayNormalObjective finiteMultiviewObjective
+  unfold finiteMultiviewObjective at hdiff
   linarith
 
 /-- Left-inverse identity for the finite positive-definite information
