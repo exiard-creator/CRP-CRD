@@ -2742,3 +2742,15 @@ No theorem connects the pure-power algebra or Fermat equation to a spatial-dimen
 ### §16 finite tensor coordinates
 
 `FiniteTensorCoordinates.lean` adds finite two-factor tensor coordinate arrays, pair-basis expansion, factorization of product-amplitude inner products, and a finite linear extension candidate for a bilinear composition. The Hilbert-completion/unitary-extension statement for arbitrary infinite-dimensional Hilbert spaces remains unformalized.
+
+
+### §16 / §13 / §20 追加形式化の範囲と未実装項目
+
+- §16 Theorem 16.1: `FiniteTensorCoordinates.lean` が有限二因子テンソル座標、基底展開、積振幅内積の因子分解、双線形合成の有限線形拡張を形式化。Hilbert 完備化と無限次元ユニタリ同定は未実装。
+- §16 Pauli: `FiniteQubitPauliTensor.lean` が任意有限 qubit 配置の各サイトに Pauli X/Y/Z を持ち上げ、それぞれの二乗が恒等であることを証明。サイト間交換則は未実装。
+- §16 singlet: 既存二量子ビットの singlet kernel / Pauli 相関 / Born probability は形式化済み。任意個の qubit の同時 SU(2) 不変 singlet sector とその多重度は未実装。
+- §13 Theorem 13.1: `FiniteAlternatingPairFactorizationGeneral.lean` が任意有限座標次元の一意因子化を証明。抽象的な任意実ベクトル空間での座標非依存版は未実装。
+- §13 Theorem 13.4: 今回 n=2 の quarter-turn obstruction を追加。既存 n≥4 の座標 stabilizer obstruction と n=3 の SO(3) 座標 intertwiner 分類を合わせ、有限座標モデルの次元ケースを補完。任意 oriented Euclidean space の抽象表現論パッケージングは未実装。
+- §20 Proposition 20.2: 既存 `Minimality.lean` の Hodge-degree 結果は Definition 20.1 の最小 primitive 構成条件下でのみ成立。追加の G₂ 型テンソルを許す一般 vector cross product には適用しない。
+
+これらは原論文の明示した仮定に対応する条件付き有限座標形式化であり、CRP 単独から量子テンソル構成や物理的空間次元を導くものではない。今回を含む `ed97643` 後の追加コードは、ローカル Lean 4.19.0 / Mathlib 4.19.0 のビルド成功まで未検証。

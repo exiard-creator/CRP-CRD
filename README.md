@@ -1188,3 +1188,14 @@ No theorem connects the pure-power algebra or Fermat equation to a spatial-dimen
 ### §16 有限テンソル座標の一般化（追加コード／ビルド未検証）
 
 `CRPCRD/FiniteTensorCoordinates.lean` は有限次元複素振幅の二因子テンソルをペア添字の係数配列として定義し、ペア座標基底による展開、積振幅の内積の因子分解（式 (166) の有限座標版）、および双線形合成から得られる有限座標線形拡張を形式化する。この実装は Theorem 16.1 の有限次元・代数的部分に限り、無限次元 Hilbert 完備化とユニタリ同定の一般定理は含まない。
+
+
+### §16 有限 qubit テンソル上の Pauli 作用
+
+`CRPCRD/FiniteQubitPauliTensor.lean` は有限個の qubit の計算基底を bit-string で表し、任意の選択サイトに作用する Pauli X・Y・Z を定義し、それぞれの二乗が恒等作用になることを証明する。既存の `SingletUniqueness.lean` は二量子ビットの全スピン生成子の共通核、`SingletCorrelation.lean` と `FiniteSingletProbabilities.lean` は二量子ビットの任意方向 Pauli 相関と Born 確率を扱う。任意個の qubit の同時 SU(2) 不変 singlet sector の分類と異なるサイト間の局所演算子の交換則は未形式化である。
+
+### §13 / §20 抽象幾何パッケージングの条件と限界
+
+Theorem 13.1 の有限座標版は既存の `FiniteAlternatingPairFactorizationGeneral.lean` にあり、任意有限座標次元で交代双線形関係が skew-coordinate bivector carrier を通じて一意に因子化する。Theorem 13.4 については、既存の n≥4 obstruction と3次元 SO(3) 座標 intertwiner 分類に加え、`FiniteTwoDimensionalBivectorNoReturn.lean` で n=2 の quarter-turn stabilizer obstruction を追加した。座標非依存の任意 oriented Euclidean space への抽象パッケージングは未実装。
+
+Theorem 13.4 は Definition 13.3 の非零線形 return `Λ²V* → V*` が全ての orientation-preserving isometry に equivariant であり、同型 one-form に戻るという条件付き定理である。bilinearity・exchange antisymmetry を物理的に導くものではない。Proposition 20.2 も Definition 20.1 の minimal primitive-structure 条件下に限る。独立の multiplication table や stable 3-form を許す一般 vector cross product を排除しない。
