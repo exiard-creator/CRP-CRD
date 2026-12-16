@@ -3713,4 +3713,58 @@ theorem finiteQubitDyckPairingPlan_partner_is_other_endpoint
     simp [hright]
 
 
+/-- Every recursively constructed pair is oriented from its smaller
+endpoint to its larger endpoint. UNVERIFIED: pending the user's build. -/
+theorem finiteQubitDyckPairingPlan_pairs_ordered
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w) :
+    ∀ q ∈ p.pairs, q.1 < q.2 := by
+  induction p with
+  | empty =>
+      simp [FiniteQubitDyckPairingPlan.pairs]
+  | @pair w hw inside outside ihInside ihOutside =>
+      let insideWord := finiteQubitDyckWordInsidePart w
+      let L := insideWord.toList.length
+      intro q hq
+      simp only [FiniteQubitDyckPairingPlan.pairs,
+        List.mem_append, List.mem_cons, List.not_mem_nil] at hq
+      rcases hq with houter | hinside | houtside
+      · have hleft := congrArg Prod.fst houter
+        have hright := congrArg Prod.snd houter
+        rw [hleft, hright]
+        omega
+      · obtain ⟨r, hr, hqr⟩ := List.mem_map.mp hinside
+        have hord := ihInside r hr
+        have hleft := congrArg Prod.fst hqr
+        have hright := congrArg Prod.snd hqr
+        rw [hleft, hright]
+        dsimp
+        omega
+      · obtain ⟨r, hr, hqr⟩ := List.mem_map.mp houtside
+        have hord := ihOutside r hr
+        have hleft := congrArg Prod.fst hqr
+        have hright := congrArg Prod.snd hqr
+        rw [hleft, hright]
+        dsimp
+        omega
+
+/-- The chosen partner is never the original position, because every
+pair in the plan has strictly increasing endpoints.
+UNVERIFIED: pending the user's Lean build. -/
+theorem finiteQubitDyckPairingPlan_partner_ne_self
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w)
+    (i : Fin (2 * w.semilength)) :
+    (finiteQubitDyckPairingPlan_partner p i).1 ≠ i.1 := by
+  let q := finiteQubitDyckPairingPlan_chosenPair p i
+  have hqmem := (finiteQubitDyckPairingPlan_chosenPair_spec p i).1
+  have hord := finiteQubitDyckPairingPlan_pairs_ordered p q hqmem
+  have hother :=
+    finiteQubitDyckPairingPlan_partner_is_other_endpoint p i
+  dsimp [q] at hother
+  rcases hother with ⟨hleft, hpartner⟩ | ⟨hright, hpartner⟩
+  · rw [hpartner, hleft]
+    exact Nat.ne_of_lt hord
+  · rw [hpartner, hright]
+    exact (Nat.ne_of_gt hord)
+
+
 end CRPCRD
