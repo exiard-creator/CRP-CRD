@@ -3969,17 +3969,13 @@ theorem finiteQubitDyckPairingPlan_pairs_noncrossing
       · obtain ⟨a, ha, hqa⟩ := List.mem_map.mp hqOutside
         have hboundA := hOutsideBound a ha
         rcases hr with hrOuter | hrInside | hrOutside
-        · rw [hqa, hrOuter]
+        · rw [← hqa, hrOuter]
           simp only [finiteQubitDyckPairs_cross]
           dsimp [insideWord, L] at *
           omega
         · obtain ⟨b, hb, hqb⟩ := List.mem_map.mp hrInside
           have hboundB := hInsideBound b hb
-          have hfst := congrArg Prod.fst hqa
-          have hsnd := congrArg Prod.snd hqa
-          have hrfst := congrArg Prod.fst hqb
-          have hrsnd := congrArg Prod.snd hqb
-          rw [hfst, hsnd, hrfst, hrsnd]
+          rw [← hqa, ← hqb]
           simp only [finiteQubitDyckPairs_cross]
           dsimp [insideWord, L] at *
           omega
