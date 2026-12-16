@@ -3985,3 +3985,90 @@ theorem finiteQubitDyckPairingPlan_pairs_noncrossing
           simp only [finiteQubitDyckPairs_cross] at hcross ⊢
           omega
 
+
+
+/-! ### Left endpoints and the U-positions of a Dyck word
+
+The positions of a chosen step are computed directly from the underlying
+list. The recursive pairing's left endpoints are then identified with
+the positions of U steps by induction on the pairing plan.
+UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0 build.
+-/
+
+/-- Positions of a fixed symbol in a list, with a supplied initial
+offset. -/
+def finiteQubitListPositionsOf {α : Type*} [DecidableEq α]
+    (a : α) (offset : Nat) : List α → List Nat
+  | [] => []
+  | b :: bs =>
+      (if b = a then [offset] else []) ++
+        finiteQubitListPositionsOf a (offset + 1) bs
+
+/-- Shifting the initial offset shifts every recorded position. -/
+theorem finiteQubitListPositionsOf_shift
+    {α : Type*} [DecidableEq α] (a : α) (offset : Nat)
+    (xs : List α) :
+    finiteQubitListPositionsOf a offset xs =
+      (finiteQubitListPositionsOf a 0 xs).map (fun i => i + offset) := by
+  induction xs generalizing offset with
+  | nil => simp [finiteQubitListPositionsOf]
+  | cons b bs ih =>
+      simp only [finiteQubitListPositionsOf]
+      rw [ih]
+      by_cases h : b = a <;> simp [h, Nat.add_assoc]
+
+/-- Positions in an append split into the positions in the first
+list and the shifted positions in the second list. -/
+theorem finiteQubitListPositionsOf_append
+    {α : Type*} [DecidableEq α] (a : α) (offset : Nat)
+    (xs ys : List α) :
+    finiteQubitListPositionsOf a offset (xs ++ ys) =
+      finiteQubitListPositionsOf a offset xs ++
+        finiteQubitListPositionsOf a (offset + xs.length) ys := by
+  induction xs generalizing offset with
+  | nil => simp [finiteQubitListPositionsOf]
+  | cons b bs ih =>
+      simp only [List.cons_append, finiteQubitListPositionsOf,
+        List.length_cons]
+      rw [ih]
+      by_cases h : b = a <;> simp [h, Nat.add_assoc]
+      omega
+
+/-- The positions of U steps in a Dyck word, in increasing list order. -/
+def finiteQubitDyckWordUPositions (w : DyckWord) : List Nat :=
+  finiteQubitListPositionsOf U 0 w.toList
+
+/-- The left endpoints of the recursively constructed pairing are
+exactly the positions occupied by U in the original Dyck word.
+The proof follows the first-return decomposition: the outer left
+endpoint is position 0, the interior positions shift by one, and
+the exterior positions shift past the interior and the closing D.
+UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0 build. -/
+theorem finiteQubitDyckPairingPlan_left_endpoints_eq_uPositions
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w) :
+    p.pairs.map Prod.fst = finiteQubitDyckWordUPositions w := by
+  induction p with
+  | empty =>
+      simp [FiniteQubitDyckPairingPlan.pairs,
+        finiteQubitDyckWordUPositions,
+        finiteQubitListPositionsOf]
+  | @pair w hw inside outside ihInside ihOutside =>
+      let insideWord := finiteQubitDyckWordInsidePart w
+      let outsideWord := finiteQubitDyckWordOutsidePart w
+      have hdecomp :=
+        finiteQubitDyckWord_firstReturn_list_decomposition w hw
+      rw [finiteQubitDyckWordUPositions, ← hdecomp]
+      simp only [FiniteQubitDyckPairingPlan.pairs,
+        finiteQubitDyckPairingShiftPairs, List.map_append,
+        List.map_cons, List.map_nil, Prod.fst]
+      simp only [finiteQubitDyckWordUPositions] at ihInside ihOutside
+      rw [finiteQubitListPositionsOf_append]
+      simp only [finiteQubitListPositionsOf]
+      rw [finiteQubitListPositionsOf_append]
+      simp only [finiteQubitListPositionsOf]
+      rw [finiteQubitListPositionsOf_append]
+      simp only [finiteQubitListPositionsOf]
+      rw [ihInside, ihOutside]
+      simp [finiteQubitListPositionsOf_shift, insideWord,
+        outsideWord, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+
