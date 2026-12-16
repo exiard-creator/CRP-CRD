@@ -385,11 +385,12 @@ theorem finiteQubitLadderHE_commutator
   simp only [finiteQubitLadderH, finiteQubitLadderE, Pi.sub_apply,
     Pi.smul_apply, smul_eq_mul]
   rw [Finset.mul_sum]
+  rw [Finset.mul_sum]
   rw [← Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
   intro i hi
   by_cases h : x i = 0
-  · simp only [h, ↓reduceIte, sub_mul]
+  · simp [h]
     rw [finiteQubitWeight_update_one x i h]
     ring
   · simp [h]
