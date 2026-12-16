@@ -3231,3 +3231,39 @@ Dyck語が一意に決めるのはラベルなしのペア集合（相手写像�
 
 Lean 4.19.0 / Mathlib 4.19.0 のビルドは実行していないため、追加は未検証。
 既存の定義・定理文は変更せず、error/ 配下も変更していない。
+
+## 2026-12-16 — §16 Catalan dimension bridge and conditional family criterion (UNVERIFIED)
+
+`CRPCRD/FiniteQubitLadderOperators.lean` now connects the two already
+formalized counts in a single theorem:
+`finiteQubitDyckWordType_card_eq_middleInvariant_finrank` states, for
+`k > 0`, that the number of Dyck words of semilength `k` equals the
+finrank of `finiteQubitMiddleWeightInfinitesimalInvariantSubspace k`.
+The proof rewrites the Catalan count using
+`finiteQubitDyckWordType_card_eq_choose_sub` and the concrete
+invariant-subspace dimension using
+`finiteQubitMiddleWeightInfinitesimalInvariant_finrank`.
+
+A second theorem,
+`finiteQubitPerfectPairingSinglet_catalan_family_dimension`, packages
+the existing triangular-profile linear-independence result with the
+dimension equality. For a finite set `S` of labelled perfect pairings,
+it assumes noncrossing, injectivity of the Dyck-prefix-profile map, and
+`S.card = catalan k`; it concludes linear independence and equality of
+`S.card` with the invariant-subspace dimension.
+
+This remains a **conditional** criterion, not the requested unconditional
+basis theorem. The recursive Dyck pairing plan already has a noncrossing
+pair-list theorem and a left-endpoint-list = U-position-list theorem;
+`c58d768` also added the endpoint-list equivalence and a conversion into
+`FiniteQubitPerfectPairing`. However, the conversion has not yet been
+proved to preserve the plan's left endpoints / Dyck word, nor has the
+resulting concrete family been shown to have injective prefix profiles
+and Catalan cardinality. Therefore the conditional hypotheses are not
+yet discharged. The family is not yet proved to span the invariant
+subspace, and no basis claim is made.
+
+No Lean build was run for this batch. Both additions and the surrounding
+recent §16 additions remain **UNVERIFIED** pending the user's
+Lean 4.19.0 / Mathlib 4.19.0 build. No existing declarations were
+changed and `error/` was not modified.
