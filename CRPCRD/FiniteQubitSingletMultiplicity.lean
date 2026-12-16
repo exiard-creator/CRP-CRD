@@ -79,8 +79,8 @@ theorem finiteOddQubit_singlet_obstruction
     v = 0 := by
   have hpow : (-1 : ℂ) ^ n = -1 := by
     obtain ⟨k, rfl⟩ := hn
-    rw [show 2 * k + 1 = 2 * k + 1 by rfl, pow_add]
-    simp
+    rw [pow_add]
+    simp [← pow_mul]
   funext i
   have hi := congrFun hcentral i
   rw [hpow] at hi
