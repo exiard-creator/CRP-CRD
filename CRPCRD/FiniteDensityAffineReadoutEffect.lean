@@ -34,7 +34,7 @@ theorem finitePureVector_rankOne_eq_normSq_smul_density
   rw [smul_smul]
   congr 1
   push_cast
-  field_simp
+  field_simp [ne_of_gt hs]
 
 /-- Nonnegativity of the complexified readout on every pure
 rank-one vector, including the zero vector. -/
@@ -133,6 +133,50 @@ theorem finiteDensityDomainAffineReadout_effect_unique
   finiteAffineReadoutEffect_unique_of_pure
     (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout R hn)
     S h
+
+
+/-- Uniqueness in the density-domain formulation: two affine
+readouts with identical probabilities on every density matrix have
+the same reconstructed effect. The reduction to normalized
+rank-one density matrices and complex homogeneity gives equality on
+all pure rank-one matrices; polarization then gives equality of the
+effects. -/
+theorem finiteDensityDomainAffineReadout_effect_unique_of_value_eq
+    (R S : FiniteDensityDomainAffineReadout ι)
+    (hn : 0 < (Fintype.card ι : ℝ))
+    (hRS : ∀ ρ : FiniteGeneralDensityState ι, R.value ρ = S.value ρ) :
+    finiteAffineReadoutEffect
+        (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout R hn) =
+      finiteAffineReadoutEffect
+        (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout S hn) := by
+  let Q := finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout R hn
+  let T := finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout S hn
+  apply finiteAffineReadoutEffect_unique_of_pure Q T
+  intro ψ
+  by_cases hψ : ψ = 0
+  · subst ψ
+    simp [Matrix.vecMulVec]
+  · let ρ := finitePureVector_rankOneDensityState ψ hψ
+    let s := finitePureVectorNormSq ψ
+    have hscale := finitePureVector_rankOne_eq_normSq_smul_density ψ hψ
+    have hR :
+        Q.functional ρ.matrix = (R.value ρ : ℂ) := by
+      change finiteHermitianComplexifiedReadout R hn ρ.matrix = _
+      exact finiteHermitianComplexifiedReadout_eq_on_density R hn ρ
+    have hS :
+        T.functional ρ.matrix = (S.value ρ : ℂ) := by
+      change finiteHermitianComplexifiedReadout S hn ρ.matrix = _
+      exact finiteHermitianComplexifiedReadout_eq_on_density S hn ρ
+    calc
+      Q.functional (Matrix.vecMulVec ψ (star ψ)) =
+          (s : ℂ) * (R.value ρ : ℂ) := by
+            rw [hscale, map_smul, hR]
+      _ = (s : ℂ) * (S.value ρ : ℂ) := by
+            exact congrArg (fun x : ℝ => (s : ℂ) * (x : ℂ))
+              (hRS ρ)
+      _ = T.functional (Matrix.vecMulVec ψ (star ψ)) := by
+            rw [hscale, map_smul, hS]
+            rfl
 
 end
 
