@@ -877,9 +877,20 @@ theorem finiteQubitLadderE_standardPairingSinglet (k : Nat) :
     _ = 0 := by
         apply Finset.sum_eq_zero
         intro j hj
+        have hidx0 :
+            finiteQubitPairingIndexEquiv k (j, (0 : Fin 2)) =
+              ⟨2 * j.val, by omega⟩ := by
+          apply Fin.ext
+          simp [finiteQubitPairingIndexEquiv_apply]
+        have hidx1 :
+            finiteQubitPairingIndexEquiv k (j, (1 : Fin 2)) =
+              ⟨2 * j.val + 1, by omega⟩ := by
+          apply Fin.ext
+          simp [finiteQubitPairingIndexEquiv_apply]
+          omega
         have hcancel :
             g (j, 0) = -g (j, 1) := by
-          simpa [g, finiteQubitPairingIndexEquiv_apply] using
+          simpa [g, hidx0, hidx1] using
             (finiteQubitStandardPairingSinglet_E_conditional_sign_flip
               k y j)
         simp [Fin.sum_univ_succ, hcancel]
