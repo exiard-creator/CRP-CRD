@@ -73,7 +73,7 @@ theorem finiteDensityShiftedMatrix_posSemidef
           (((s : ℂ) • (1 : Matrix ι ι ℂ)) *ᵥ x) =
           dotProduct (star x) ((s : ℂ) • x) := by simp
       _ = (s : ℂ) * dotProduct (star x) x := by
-        simp [dotProduct, Finset.mul_sum]
+        rw [dotProduct_smul]
       _ = (s * S : ℂ) := by rw [hnormSum]; simp
   have hquadratic :
       dotProduct (star x)
@@ -97,8 +97,8 @@ def finiteDensityMaximallyMixedState
       (1 : Matrix ι ι ℂ) Matrix.PosSemidef.one
       (1 / (Fintype.card ι : ℝ)) (by positivity)
   trace_one := by
-    simp [Matrix.trace_smul, Matrix.trace, Matrix.one_apply]
-    field_simp [ne_of_gt hn]
+    simp [Matrix.trace_smul, Matrix.trace, Matrix.one_apply] <;>
+      field_simp [ne_of_gt hn] <;> ring
 
 /-- Every trace-one Hermitian matrix has a witness for the existing
 affine-shift equation. The shift is the entrywise absolute sum and
@@ -126,9 +126,8 @@ theorem finiteDensityAffineShiftWitness_exists
   have hBtrace : Matrix.trace B = (d : ℂ) := by
     dsimp [B, d, n, s]
     simp [Matrix.trace_add, Matrix.trace_smul, Matrix.trace,
-      Matrix.one_apply, htrace]
-    push_cast
-    ring
+      Matrix.one_apply, htrace] <;>
+      push_cast <;> ring
   let ρ : FiniteGeneralDensityState ι :=
     { matrix := ((1 / d : ℝ) : ℂ) • B
       positive :=
@@ -137,18 +136,17 @@ theorem finiteDensityAffineShiftWitness_exists
       trace_one := by
         rw [Matrix.trace_smul, hBtrace]
         push_cast
-        field_simp [ne_of_gt hd] }
+        field_simp [ne_of_gt hd] <;> ring }
   have hscale : ((d : ℝ) : ℂ) • ρ.matrix = B := by
-    simp [ρ, smul_smul]
-    field_simp [ne_of_gt hd]
+    simp [ρ, smul_smul] <;>
+      field_simp [ne_of_gt hd] <;> ring
   have hτscale :
       ((n * s : ℝ) : ℂ) •
           (finiteDensityMaximallyMixedState
             (ι := ι) (by simpa [n] using hn)).matrix =
         ((s : ℝ) : ℂ) • (1 : Matrix ι ι ℂ) := by
-    simp [finiteDensityMaximallyMixedState, n, smul_smul]
-    field_simp [ne_of_gt hn]
-    <;> ring
+    simp [finiteDensityMaximallyMixedState, n, smul_smul] <;>
+      field_simp [ne_of_gt hn] <;> ring
   refine ⟨s, ρ, hs, hd, ?_⟩
   calc
     A = B - ((s : ℝ) : ℂ) • (1 : Matrix ι ι ℂ) := by
