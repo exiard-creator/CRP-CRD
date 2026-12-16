@@ -1832,4 +1832,85 @@ theorem finiteQubitMiddleWeightInfinitesimalInvariant_finrank
   exact finiteQubitLadderE_kernel_finrank_choose_symmetric k hk
 
 
+
+/-! ### General perfect pairings and their singlet vectors -/
+
+/-- A labelled perfect pairing of the 2k sites. The equivalence
+identifies each site with a pair label and one of its two endpoints.
+It therefore encodes an arbitrary fixed-point-free involution,
+together with an orientation and enumeration of its pairs. -/
+structure FiniteQubitPerfectPairing (k : Nat) where
+  indexEquiv : Fin k × Fin 2 ≃ Fin (2 * k)
+
+/-- The partner of a site is the other endpoint with the same pair
+label. -/
+def finiteQubitPerfectPairingPartner {k : Nat}
+    (P : FiniteQubitPerfectPairing k) (i : Fin (2 * k)) :
+    Fin (2 * k) :=
+  let q := P.indexEquiv.symm i
+  P.indexEquiv (q.1, Equiv.swap (0 : Fin 2) 1 q.2)
+
+/-- The partner operation is an involution. -/
+theorem finiteQubitPerfectPairingPartner_involutive
+    {k : Nat} (P : FiniteQubitPerfectPairing k)
+    (i : Fin (2 * k)) :
+    finiteQubitPerfectPairingPartner P
+      (finiteQubitPerfectPairingPartner P i) = i := by
+  simp [finiteQubitPerfectPairingPartner]
+
+/-- No site is paired with itself. -/
+theorem finiteQubitPerfectPairingPartner_fixedPointFree
+    {k : Nat} (P : FiniteQubitPerfectPairing k)
+    (i : Fin (2 * k)) :
+    finiteQubitPerfectPairingPartner P i ≠ i := by
+  intro h
+  have h' := congrArg P.indexEquiv.symm h
+  simp only [finiteQubitPerfectPairingPartner,
+    Equiv.apply_symm_apply] at h'
+  rcases P.indexEquiv.symm i with ⟨j, b⟩
+  simp only [Prod.mk.injEq] at h'
+  have hb : Equiv.swap (0 : Fin 2) 1 b = b := h'.2
+  fin_cases b <;> norm_num [Equiv.swap_apply_def] at hb
+
+/-- The crossing pattern i < j < p(i) < p(j) does not occur.
+This is the noncrossing condition for a perfect pairing on the
+linearly ordered sites. -/
+def finiteQubitPerfectPairingNoncrossing {k : Nat}
+    (P : FiniteQubitPerfectPairing k) : Prop :=
+  ¬ ∃ i j : Fin (2 * k),
+    i < j ∧ j < finiteQubitPerfectPairingPartner P i ∧
+      finiteQubitPerfectPairingPartner P i <
+        finiteQubitPerfectPairingPartner P j
+
+/-- The unnormalized singlet vector associated with an oriented
+perfect pairing. A pair contributes zero when its bits agree, +1
+when its first endpoint is 0 and its second endpoint is 1, and -1
+when the first endpoint is 1 and the second endpoint is 0. The
+component is the product of these pair contributions. -/
+def finiteQubitPerfectPairingSinglet {k : Nat}
+    (P : FiniteQubitPerfectPairing k) :
+    FiniteQubitBitString (2 * k) → ℂ :=
+  fun x => ∏ j : Fin k,
+    if x (P.indexEquiv (j, 0)) = x (P.indexEquiv (j, 1)) then 0
+    else if x (P.indexEquiv (j, 0)) = 0 then 1 else -1
+
+/-- The standard adjacent pairing, represented by the existing
+pairing-index equivalence (j,b) ↦ 2j+b. -/
+def finiteQubitStandardPerfectPairing (k : Nat) :
+    FiniteQubitPerfectPairing k where
+  indexEquiv := finiteQubitPairingIndexEquiv k
+
+/-- For the standard adjacent pairing, the general paired-singlet
+definition is exactly the existing standard-pairing singlet. -/
+theorem finiteQubitPerfectPairingSinglet_standard
+    (k : Nat) (x : FiniteQubitBitString (2 * k)) :
+    finiteQubitPerfectPairingSinglet
+        (finiteQubitStandardPerfectPairing k) x =
+      finiteQubitStandardPairingSinglet k x := by
+  simp [finiteQubitPerfectPairingSinglet,
+    finiteQubitStandardPerfectPairing,
+    finiteQubitStandardPairingSinglet,
+    finiteQubitPairingIndexEquiv_apply]
+
+
 end CRPCRD

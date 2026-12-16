@@ -3090,3 +3090,36 @@ C(2k,k+1) であることは既存の座標基底・二項係数次元定理で�
 この追加はコード上の証明・文書接続であり、Lean 4.19.0 / Mathlib 4.19.0 の
 型検査・ビルドは未実行。未検証として扱う。既存モジュールの定義・主張は変更せず、
 error/ 配下も変更していない。
+
+
+## 2026-12-16 — 一般完全ペアリングとsingletベクトル（定義追加・未検証）
+
+CRPCRD/FiniteQubitLadderOperators.lean に以下を追加した。
+
+- FiniteQubitPerfectPairing：有限サイトを (ペア番号, ペア内位置) に分解する同値として
+  ラベル付き完全ペアリングを定義した。ペア内位置の交換から誘導される
+  finiteQubitPerfectPairingPartner は対合であり、固定点を持たない。
+- finiteQubitPerfectPairingNoncrossing：i < j < p(i) < p(j) となる交差が存在しない条件。
+- finiteQubitPerfectPairingSinglet：各ペアの二ビットが異なるときだけ局所因子を非ゼロとし、
+  第一端点が 0 のとき +1、1 のとき -1 とする局所符号の積。
+- finiteQubitStandardPerfectPairing と finiteQubitPerfectPairingSinglet_standard：
+  既存の隣接標準ペアリングを一般構造に埋め込み、そのsingletが既存の
+  finiteQubitStandardPairingSinglet と一致することを述べた。
+
+### 非交差singletの基底構成に向けた証明見通し
+
+非交差完全ペアリングはDyck語（Catalan個）と対応する。各ペアの左端を 0、
+右端を 1 とした支持ビット列を対応するDyck語として用いる。
+線形独立性は、各singletの支持条件と標準Dyck語に対する係数行列を、
+弧の入れ子・包含に沿った順序で三角化し、対角係数が非零（各ペア因子 ±1 の積）
+であることを示す方針である。ただし、この三角化と線形独立性はまだ証明していない。
+
+既存の不変部分空間次元 C(2k,k)-C(2k,k+1) はCatalan数
+C_k=(1/(k+1))C(2k,k) と一致する。したがってCatalan個の非交差singletの
+線形独立性を確立できれば、次元一致により基底性が従う。
+Catalan数の一致、線形独立性、および基底定理は次段階であり、今回の追加には含まれない。
+
+### 検証状態
+
+Lean 4.19.0 / Mathlib 4.19.0 の型検査・ビルドは未実行。追加コードは未検証である。
+既存宣言の定義・主張は変更せず、error/ 配下にも変更を加えていない。
