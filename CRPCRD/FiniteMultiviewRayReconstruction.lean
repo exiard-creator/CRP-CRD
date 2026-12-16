@@ -1212,7 +1212,7 @@ def finiteVisibilityGaussianInformationModel
     D.visibility q •
       ((finiteRayTransverseProjection (D.direction q)).comp
         ((D.precision q).apply.comp
-          (finiteRayTransverseProjection (D.direction q)))
+          (finiteRayTransverseProjection (D.direction q))))
   information := finiteVisibilityRayInformation D
   scoreCovariance := finiteVisibilityRayInformation D
   information_selfAdjoint := finiteVisibilityRayInformation_selfAdjoint D
