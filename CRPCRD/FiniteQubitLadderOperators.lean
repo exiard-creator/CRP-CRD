@@ -3340,4 +3340,41 @@ theorem finiteQubitDyckPairingPlan_pairs_endpoint_lt_length
         rw [hq1, hq2]
         constructor <;> dsimp <;> omega
 
+
+/-! ### Total number of endpoints in the recursive pair list
+
+Each pair contributes its two endpoints to the flattened endpoint list.
+The following count uses the already established pair-list length.
+This addition is source-level work and remains UNVERIFIED until the
+user's Lean 4.19.0 / Mathlib 4.19.0 build.
+-/
+
+/-- Flatten the ordered pair list into the list of all endpoints,
+retaining multiplicity. -/
+def finiteQubitDyckPairingPlan.endpoints
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w) : List Nat :=
+  p.pairs.flatMap (fun q => [q.1, q.2])
+
+/-- The endpoint list has twice as many entries as the semilength.
+This counts multiplicity; distinctness of endpoints is a separate
+property not asserted here. UNVERIFIED: pending the user's build. -/
+theorem finiteQubitDyckPairingPlan_endpoints_length
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w) :
+    p.endpoints.length = 2 * w.semilength := by
+  have hlen : ∀ ps : List (Nat × Nat),
+      (ps.flatMap (fun q => [q.1, q.2])).length = 2 * ps.length := by
+    intro ps
+    induction ps with
+    | nil => simp
+    | cons q qs ih =>
+        simp only [List.flatMap_cons, List.length_append,
+          List.length_cons, List.length_nil]
+        omega
+  calc
+    p.endpoints.length = 2 * p.pairs.length := by
+      simpa [finiteQubitDyckPairingPlan.endpoints] using hlen p.pairs
+    _ = 2 * w.semilength := by
+      rw [finiteQubitDyckPairingPlan_pairs_length]
+
+
 end CRPCRD
