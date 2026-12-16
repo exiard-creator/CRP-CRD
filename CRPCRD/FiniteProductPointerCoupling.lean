@@ -68,7 +68,7 @@ theorem finiteProductPointer_commutator_iff_diagonal
         (g : ℂ) * D.environment x y) = 0 at hentry
     rcases mul_eq_zero.mp hentry with hP | hfactor
     · exact hP
-    · exact (mul_ne_zero (mul_ne_zero hA' hg') hB) hfactor
+    · exact False.elim ((mul_ne_zero (mul_ne_zero hA' hg') hB) hfactor)
   · intro hdiag i j x y
     by_cases hij : i = j
     · subst j
