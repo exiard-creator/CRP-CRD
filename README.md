@@ -1156,3 +1156,21 @@ New module `CRPCRD/FinitePureBranchingBroadcast.lean` defines the full pure bran
 The mixed extension is a distinct finite classical mixture of the pure branching inputs. It explicitly assumes a common retained record vector for each branch across mixture components, while allowing component-dependent amplitudes and discarded orthogonal records. Under that condition the reduced state is the convex mixture of pure spectrum-broadcast outputs, with positivity and trace one derived from the component theorems and mixture weights. This is not an unrestricted mixed-state branching theorem: correlated mixing that changes retained records requires additional factorization assumptions to preserve the product form of Definition 8.27.
 
 The model uses one retained composite finite space and one discarded finite fragment; a product-basis identification can encode multiple retained fragments, but separate observer-fragment tensor factors are not yet individually exposed by this module. All new code is unverified pending a local Lean 4.19.0 / Mathlib 4.19.0 build. The user-managed `error/` directory is unchanged.
+
+
+## 第4バッチ・有限次元版の範囲完了（コード追加済み／ビルド未検証）
+
+第4バッチの有限座標モデルについて、以下のコード範囲を揃えた。これはコード上の範囲完了であり、Lean 4.19.0 / Mathlib 4.19.0 の再ビルド成功を意味しない。
+
+- Proposition 8.21：任意有限分岐ラベル・有限装置座標での純粋分岐コヒーレンスと装置重なり因子。
+- Theorem 8.22：有限行列生成子に対する射影の可換性と像・核不変性の代数的同値。
+- Proposition 8.23：有限行列のポインタ対角性、制御相互作用指数関数のブロック表示、およびユニタリ性。
+- Theorem 8.26：有限二分岐の反復記録と直交性。
+- Theorem 8.28：有限スペクトル放送記録の局所読出し・非擾乱性。
+- Proposition 8.29：純粋分岐状態の部分トレース、保持・破棄フラグメントを個別座標として保持する有限テンソル積モデル、各保持フラグメントの直交記録、少なくとも一つの破棄フラグメントの直交記録、スペクトル放送形、局所観測者測定の射影性・完全性・可換性・同一分岐ラベルの識別。
+
+Proposition 8.29 の新規 fragmentwise モジュールは、各フラグメントの記録を局所計算基底のベクトルとして表す有限座標正規形である。保持フラグメントごとに分岐ラベルから局所基底ラベルへの単射を仮定し、破棄側では指定した少なくとも一つのフラグメントに同じ単射条件を置く。これにより各保持記録の直交性と、破棄側テンソル積記録の直交性をコード化する。局所観測者の測定は保持テンソル座標上の対角射影として実装し、残余「該当記録なし」結果を加えて完全性を表す。局所次元は共通の有限型であり、任意の直交ベクトルを任意の局所基底から明示的にユニタリ変換する一般基底版や異なる局所次元は、このモジュールの対象外。
+
+**Theorem 8.22 の未実装解析項目：** 有界自己共役生成子に対する可換性と、全ての連続時間ユニタリ群との可換性／不変性の同値は、有限行列の代数的結果とは分離して残す。連続時間群の解析的証明は本バッチの完了範囲に含めない。
+
+全ての追加コードは、検証済みベースライン `ed97643` より後の変更であり、ユーザーによるローカル全体ビルドが通るまで未検証である。既存モジュールの数学的定義・主張は変更していない。ユーザー管理の `error/` 配下は変更していない。

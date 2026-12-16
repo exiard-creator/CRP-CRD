@@ -147,3 +147,4 @@ import CRPCRD.FiniteMultiBranchDecoherence
 import CRPCRD.FinitePointerSpectrumBroadcast
 import CRPCRD.FiniteControlledInteractionExponential
 import CRPCRD.FinitePureBranchingBroadcast
+import CRPCRD.FiniteFragmentwiseBroadcast
