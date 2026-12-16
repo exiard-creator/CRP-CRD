@@ -208,8 +208,7 @@ theorem finiteComplexifiedHermitianPart_complex_smul
   simp [finiteComplexifiedHermitianPart,
     finiteComplexifiedSkewHermitianPart, Matrix.add_apply,
     Matrix.sub_apply, Matrix.smul_apply, Matrix.conjTranspose_apply,
-    Complex.mul_comm, Complex.mul_left_comm, Complex.mul_assoc]
-  ring
+    Complex.mul_comm, Complex.mul_left_comm, Complex.mul_assoc] <;> ring
 
 /-- Multiplication by a complex scalar acts on the two Hermitian
 components by the usual real-imaginary rotation. -/
