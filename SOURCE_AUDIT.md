@@ -455,10 +455,16 @@ from the first paper:
   of alternating pair relations and natural same-type return maps.
   SpatialClosure.lean formalizes Hodge-degree matching, but not the
   representation-theoretic uniqueness and classification.
-- Sections 18–19: the real pure-power closure, zero-insertion
-  degeneracy, and the comparison with nonzero integer solutions of
-  Fermat-type equations. These arithmetic results are not formalized;
-  they do not by themselves imply a spatial-dimension bound.
+- Sections 18–19: `PurePowerClosureAndFermatBoundary.lean` now
+  defines the continuous real pure-power closure for nonnegative inputs
+  and positive real exponents, proves Proposition 18.2 and the
+  zero-insertion identities of Proposition 18.4, and records the
+  integer Fermat equation and its exponent-two (3,4,5) example.
+  Proposition 19.2 is formalized conditionally on the Fermat statement
+  by constructing models with the same arithmetic statement and
+  arbitrarily large independent spatial-dimension fields. The proof
+  of Fermat's Last Theorem itself is not formalized. No dimension
+  conclusion is inferred from the power identities or Fermat equation.
 - Proposition 20.2: the conditional exclusion of the seven-dimensional
   branch under the minimal primitive-structure condition.
   Minimality.lean proves the Hodge-degree obstruction, but not the
@@ -2722,3 +2728,12 @@ Proposition 8.29 の新規 fragmentwise モジュールは、各フラグメン�
 **Theorem 8.22 の未実装解析項目：** 有界自己共役生成子に対する可換性と、全ての連続時間ユニタリ群との可換性／不変性の同値は、有限行列の代数的結果とは分離して残す。連続時間群の解析的証明は本バッチの完了範囲に含めない。
 
 全ての追加コードは、検証済みベースライン `ed97643` より後の変更であり、ユーザーによるローカル全体ビルドが通るまで未検証である。既存モジュールの数学的定義・主張は変更していない。ユーザー管理の `error/` 配下は変更していない。
+
+
+### §18 Definition 18.1 / Propositions 18.2 and 18.4; §19 Proposition 19.2 — continuous pure-power closure and integer boundary (pending build)
+
+New module `CRPCRD/PurePowerClosureAndFermatBoundary.lean` defines the continuous pure-power closure `(x ^ n + y ^ n) ^ n⁻¹` for nonnegative real inputs and a strictly positive real exponent. It proves that raising this closure to the exponent returns the sum of the two powers (Proposition 18.2). It proves zero insertion in the power sum (Proposition 18.4) and the stronger degenerate closure identities `C_n(x,0)=x` and `C_n(0,y)=y`. The proof uses the real-power inverse-exponent identity; it does not restrict the exponent to natural numbers.
+
+For Section 19, the module defines the integer Fermat equation, its nonzero-solution predicate, and the statement of Fermat's Last Theorem for integer exponents greater than two. It records the nonzero `3²+4²=5²` example. It does **not** prove Fermat's Last Theorem. Proposition 19.2 is formalized conditionally on the Fermat statement: a model stores that arithmetic statement and a spatial dimension as independent fields, and for every proposed finite dimension bound a model with the same arithmetic statement and a larger dimension is constructed. This formalizes the logical point that the arithmetic statement alone contains no spatial-dimension bound.
+
+No theorem connects the pure-power algebra or Fermat equation to a spatial-dimension conclusion. The existing Hodge-degree results in `SpatialClosure.lean` and `Minimality.lean` remain separate and unchanged. All additions after verified baseline `ed97643` remain unverified pending a local Lean 4.19.0 / Mathlib 4.19.0 build. The user-managed `error/` directory is unchanged.
