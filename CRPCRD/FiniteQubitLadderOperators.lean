@@ -3833,3 +3833,55 @@ theorem finiteQubitDyckPairingPlan_pair_containing_unique
   · simpa [finiteQubitDyckPairContains] using hqi
   · simpa [finiteQubitDyckPairContains] using hri
 
+
+
+/-- The partner operation is an involution: applying it twice returns
+the original endpoint. The selected pair for the first partner is
+identified with the original selected pair by
+`finiteQubitDyckPairingPlan_pair_containing_unique`.
+UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0 build. -/
+theorem finiteQubitDyckPairingPlan_partner_involutive
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w)
+    (i : Fin (2 * w.semilength)) :
+    finiteQubitDyckPairingPlan_partner p
+      (finiteQubitDyckPairingPlan_partner p i) = i := by
+  let q := finiteQubitDyckPairingPlan_chosenPair p i
+  let j := finiteQubitDyckPairingPlan_partner p i
+  have hqmem :
+      q ∈ p.pairs :=
+    (finiteQubitDyckPairingPlan_chosenPair_spec p i).1
+  have hqi :
+      finiteQubitDyckPairContains q i.1 :=
+    (finiteQubitDyckPairingPlan_chosenPair_spec p i).2
+  have hother :=
+    finiteQubitDyckPairingPlan_partner_is_other_endpoint p i
+  have hqj : finiteQubitDyckPairContains q j.1 := by
+    dsimp [j, q] at hother ⊢
+    rcases hother with ⟨_hleft, hj⟩ | ⟨_hright, hj⟩
+    · exact Or.inr hj.symm
+    · exact Or.inl hj.symm
+  have hchosen :
+      finiteQubitDyckPairingPlan_chosenPair p j = q :=
+    finiteQubitDyckPairingPlan_pair_containing_unique
+      p
+      (finiteQubitDyckPairingPlan_chosenPair_spec p j).1
+      hqmem
+      (finiteQubitDyckPairingPlan_chosenPair_spec p j).2
+      hqj
+  have hne : j.1 ≠ i.1 := by
+    simpa [j] using
+      finiteQubitDyckPairingPlan_partner_ne_self p i
+  apply Fin.ext
+  change
+    (if (finiteQubitDyckPairingPlan_chosenPair p j).1 = j.1
+      then (finiteQubitDyckPairingPlan_chosenPair p j).2
+      else (finiteQubitDyckPairingPlan_chosenPair p j).1) = i.1
+  rw [hchosen]
+  dsimp [j, q] at hother ⊢
+  rcases hother with ⟨hleft, hj⟩ | ⟨hright, hj⟩
+  · have hneq : q.1 ≠ j.1 := by
+      intro heq
+      exact hne (by rw [heq, hleft])
+    simp [hneq, hleft]
+  · simp [hj, hright]
+
