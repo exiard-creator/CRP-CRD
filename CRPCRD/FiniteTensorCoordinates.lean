@@ -40,17 +40,18 @@ theorem finiteTensorBasis_expansion {m n : ℕ}
     (ψ : FiniteTensorAmplitude m n) :
     ψ = ∑ i : Fin m, ∑ j : Fin n,
       ψ (i, j) • finiteTensorBasis i j := by
+  classical
   funext p
   rcases p with ⟨i, j⟩
-  simp [finiteTensorBasis]
+  simp [finiteTensorBasis, Fintype.sum_prod_type, Finset.sum_ite_eq']
 
 /-- The coordinate inner product on a finite tensor product. -/
-def finiteTensorInner {m n : ℕ}
+noncomputable def finiteTensorInner {m n : ℕ}
     (ψ φ : FiniteTensorAmplitude m n) : ℂ :=
   ∑ p : Fin m × Fin n, star (ψ p) * φ p
 
 /-- The usual coordinate inner product on one finite factor. -/
-def finiteAmplitudeInner {m : ℕ}
+noncomputable def finiteAmplitudeInner {m : ℕ}
     (u v : FiniteAmplitude m) : ℂ :=
   ∑ i : Fin m, star (u i) * v i
 
@@ -65,7 +66,7 @@ theorem finitePureTensorInner_factorizes {m n : ℕ}
   classical
   simp [finiteTensorInner, finiteAmplitudeInner,
     finitePureTensorAmplitude, Fintype.sum_prod_type,
-    Finset.sum_mul, Finset.mul_sum, mul_assoc]
+    mul_assoc, mul_left_comm, mul_comm]
 
 /-- A bilinear finite-coordinate composition, with its two arguments
 linear over the complex scalars. -/
@@ -75,7 +76,7 @@ abbrev FiniteBilinearComposition
 
 /-- The finite-coordinate extension candidate associated with a
 bilinear composition, evaluated on pair-indexed coefficients. -/
-def finiteTensorCompositionExtension
+noncomputable def finiteTensorCompositionExtension
     {m n : ℕ} {K : Type*} [AddCommGroup K] [Module ℂ K]
     (f : FiniteBilinearComposition m n K) :
     FiniteTensorAmplitude m n →ₗ[ℂ] K where
@@ -98,6 +99,7 @@ theorem finiteTensorCompositionExtension_basis
       f (fun k => if k = i then 1 else 0)
         (fun k => if k = j then 1 else 0) := by
   classical
-  simp [finiteTensorCompositionExtension, finiteTensorBasis]
+  simp [finiteTensorCompositionExtension, finiteTensorBasis,
+    Finset.sum_ite_eq']
 
 end CRPCRD
