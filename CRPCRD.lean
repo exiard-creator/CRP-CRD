@@ -139,3 +139,4 @@ import CRPCRD.FiniteDensityAffineRealExtension
 import CRPCRD.FiniteHermitianRealLinearReadout
 import CRPCRD.FiniteHermitianReadoutComplexification
 import CRPCRD.FiniteHermitianReadoutDensityAgreement
+import CRPCRD.FinitePureVectorDensity
