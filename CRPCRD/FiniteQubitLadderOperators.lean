@@ -3421,9 +3421,6 @@ theorem finiteQubitDyckPairingPlan_inside_outside_endpoints_disjoint
   obtain ⟨b, hb, hbx⟩ := List.mem_map.mp hxOut
   have haBound :=
     finiteQubitDyckPairingPlan_endpoints_lt_length inside a ha
-  have : a + 1 = b +
-      (finiteQubitDyckWordInsidePart w).toList.length + 2 := by
-    simpa using hbx
   omega
 
 
