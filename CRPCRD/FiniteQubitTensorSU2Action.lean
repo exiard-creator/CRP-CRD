@@ -99,4 +99,19 @@ theorem finiteQubitStandardPairingSinglet_one_apply
       Fin.ext_iff]
 
 
+/-- The local two-qubit contraction appearing in a standard-pairing
+factorization. Its value is the original singlet component; this is
+exactly the already established two-qubit SU(2) invariance. -/
+theorem finiteQubitPairSinglet_contraction
+    (U : FiniteQubitSU2) (i j : Fin 2) :
+    (∑ a : Fin 2, ∑ b : Fin 2,
+      (U : Matrix (Fin 2) (Fin 2) ℂ) i a *
+        (U : Matrix (Fin 2) (Fin 2) ℂ) j b *
+          finiteTwoQubitSU2Singlet (a, b)) =
+      finiteTwoQubitSU2Singlet (i, j) := by
+  have h := congrFun (finiteTwoQubitDiagonalSU2Action_singlet U) (i, j)
+  simpa [finiteTwoQubitDiagonalSU2Action, Matrix.mulVec,
+    Matrix.kronecker, Fintype.sum_prod_type] using h
+
+
 end CRPCRD

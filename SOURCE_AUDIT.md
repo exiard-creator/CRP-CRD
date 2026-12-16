@@ -2827,3 +2827,18 @@ mathematical declarations are modified; `error/` remains untouched.
 既存の二量子ビット singlet 不変性の範囲であり、任意偶数 qubit の標準ペアリング
 singlet はその追加拡張である。本追加は Lean 4.19.0 / Mathlib 4.19.0 の
 ローカルビルド前であり**未検証**。
+
+
+## §16 標準ペアリング singlet 不変性 — 局所縮約補題（未検証）
+
+`finiteQubitPairSinglet_contraction` は、任意の SU(2) 元に対して
+`∑ a, ∑ b, U i a * U j b * singlet (a,b) = singlet (i,j)`
+を示す局所二量子ビット補題である。既存の二量子ビット singlet 不変性を
+行列成分の二重和として取り出したもので、標準ペアリングの各因子に適用する。
+
+未解決点は、全ビット列 `Fin (2*k) → Fin 2` 上の和をペア添字上の
+二重和の反復へ再編成すること。具体的には `Fin (2*k) ≃ Fin k × Fin 2`
+に相当する添字同値と、その同値での関数空間上の和・積の交換が必要である。
+この再編成および一般 k の不変性定理は未実装。追加は Lean 4.19.0 /
+Mathlib 4.19.0 のビルド前であり未検証。Proposition 16.5 の二量子ビット結果とは
+区別して扱う。
