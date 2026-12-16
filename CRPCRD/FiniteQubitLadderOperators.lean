@@ -95,4 +95,100 @@ theorem finiteQubitWeightBasisVector_ne
     finiteQubitWeightBasisVector x y = 0 := by
   simp [finiteQubitWeightBasisVector, h]
 
+
+/-! ### One-site update counting lemmas
+
+The following identities isolate the change in the two bit-counts when a
+single coordinate is flipped. They are prerequisites for the ladder
+commutator calculations below. -/
+
+/-- Changing a zero at site i into a one removes exactly one zero. -/
+theorem finiteQubitZeroCount_update_one
+    {n : Nat} (x : FiniteQubitBitString n) (i : Fin n)
+    (h : x i = 0) :
+    finiteQubitZeroCount n (Function.update x i 1) =
+      finiteQubitZeroCount n x - 1 := by
+  classical
+  have hset :
+      (Finset.univ.filter
+        (fun j : Fin n => Function.update x i 1 j = 0)) =
+        (Finset.univ.filter (fun j : Fin n => x j = 0)).erase i := by
+    ext j
+    by_cases hji : j = i
+    · subst j
+      simp [h]
+    · simp [hji, Function.update]
+  simp [finiteQubitZeroCount, hset, h]
+
+/-- Changing a zero at site i into a one adds exactly one one. -/
+theorem finiteQubitOneCount_update_one
+    {n : Nat} (x : FiniteQubitBitString n) (i : Fin n)
+    (h : x i = 0) :
+    finiteQubitOneCount n (Function.update x i 1) =
+      finiteQubitOneCount n x + 1 := by
+  classical
+  have hset :
+      (Finset.univ.filter
+        (fun j : Fin n => Function.update x i 1 j = 1)) =
+        insert i (Finset.univ.filter (fun j : Fin n => x j = 1)) := by
+    ext j
+    by_cases hji : j = i
+    · subst j
+      simp [h]
+    · simp [hji, Function.update]
+  simp [finiteQubitOneCount, hset, h]
+
+/-- Changing a one at site i into a zero adds exactly one zero. -/
+theorem finiteQubitZeroCount_update_zero
+    {n : Nat} (x : FiniteQubitBitString n) (i : Fin n)
+    (h : x i = 1) :
+    finiteQubitZeroCount n (Function.update x i 0) =
+      finiteQubitZeroCount n x + 1 := by
+  classical
+  have hset :
+      (Finset.univ.filter
+        (fun j : Fin n => Function.update x i 0 j = 0)) =
+        insert i (Finset.univ.filter (fun j : Fin n => x j = 0)) := by
+    ext j
+    by_cases hji : j = i
+    · subst j
+      simp [h]
+    · simp [hji, Function.update]
+  simp [finiteQubitZeroCount, hset, h]
+
+/-- Changing a one at site i into a zero removes exactly one one. -/
+theorem finiteQubitOneCount_update_zero
+    {n : Nat} (x : FiniteQubitBitString n) (i : Fin n)
+    (h : x i = 1) :
+    finiteQubitOneCount n (Function.update x i 0) =
+      finiteQubitOneCount n x - 1 := by
+  classical
+  have hset :
+      (Finset.univ.filter
+        (fun j : Fin n => Function.update x i 0 j = 1)) =
+        (Finset.univ.filter (fun j : Fin n => x j = 1)).erase i := by
+    ext j
+    by_cases hji : j = i
+    · subst j
+      simp [h]
+    · simp [hji, Function.update]
+  simp [finiteQubitOneCount, hset, h]
+
+/-! ### Commutation of updates at distinct sites -/
+
+/-- Updating two distinct bit positions is independent of update order. -/
+theorem finiteQubit_update_comm
+    {n : Nat} (x : FiniteQubitBitString n)
+    (i j : Fin n) (hij : i ≠ j) (a b : Fin 2) :
+    Function.update (Function.update x i a) j b =
+      Function.update (Function.update x j b) i a := by
+  funext k
+  by_cases hki : k = i
+  · subst k
+    simp [Function.update, hij]
+  · by_cases hkj : k = j
+    · subst k
+      simp [Function.update, hij]
+    · simp [Function.update, hki, hkj]
+
 end CRPCRD
