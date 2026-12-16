@@ -4188,3 +4188,62 @@ noncomputable def finiteQubitDyckPairingPlan_toPerfectPairing
   indexEquiv :=
     (finiteQubitPairingIndexEquiv w.semilength).trans
       (finiteQubitDyckPairingPlan_endpointIndexEquiv p)
+
+
+namespace CRPCRD
+
+/-! ### Catalan count versus the concrete invariant-subspace dimension
+
+The dimension calculation for the middle-weight infinitesimal-invariant
+subspace and the Catalan enumeration of Dyck words now meet in one
+explicit equality. This is the dimension half of the desired basis
+argument; it does not by itself construct or identify the Catalan family
+of pairings. UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0
+build.
+-/
+
+/-- The number of Dyck words of semilength k equals the dimension of
+the middle-weight infinitesimal-invariant subspace. -/
+theorem finiteQubitDyckWordType_card_eq_middleInvariant_finrank
+    (k : Nat) (hk : 0 < k) :
+    Fintype.card (finiteQubitDyckWordType k) =
+      Module.finrank ℂ
+        (finiteQubitMiddleWeightInfinitesimalInvariantSubspace k) := by
+  rw [finiteQubitDyckWordType_card_eq_choose_sub,
+    finiteQubitMiddleWeightInfinitesimalInvariant_finrank k hk]
+
+/-- Conditional completion criterion for a concrete finite family:
+once its noncrossing members have distinct prefix profiles and its
+cardinality is Catalan, the existing triangular-independence theorem
+gives linear independence and the family has exactly the dimension of
+the invariant subspace. The Dyck-plan-to-family injectivity and profile
+identification are separate obligations, so this theorem does not
+claim that those hypotheses have already been discharged.
+UNVERIFIED: pending the user's build. -/
+theorem finiteQubitPerfectPairingSinglet_catalan_family_dimension
+    {k : Nat} (hk : 0 < k)
+    (S : Finset (FiniteQubitPerfectPairing k))
+    (hnc : ∀ P ∈ S, finiteQubitPerfectPairingNoncrossing P)
+    (hprofiles : Function.Injective
+      (fun P : {P // P ∈ S} =>
+        finiteQubitPerfectPairingDyckPrefixProfile P.1))
+    (hcard : S.card = catalan k) :
+    LinearIndependent ℂ
+        (fun P : {P // P ∈ S} =>
+          finiteQubitPerfectPairingSinglet P.1) ∧
+      S.card =
+        Module.finrank ℂ
+          (finiteQubitMiddleWeightInfinitesimalInvariantSubspace k) := by
+  constructor
+  · exact
+      finiteQubitPerfectPairingSinglet_linearIndependent_of_profiles_injective
+        S hnc hprofiles
+  · calc
+      S.card = catalan k := hcard
+      _ = Fintype.card (finiteQubitDyckWordType k) := by
+        rw [finiteQubitDyckWordType_card]
+      _ = Module.finrank ℂ
+          (finiteQubitMiddleWeightInfinitesimalInvariantSubspace k) :=
+        finiteQubitDyckWordType_card_eq_middleInvariant_finrank k hk
+
+end CRPCRD
