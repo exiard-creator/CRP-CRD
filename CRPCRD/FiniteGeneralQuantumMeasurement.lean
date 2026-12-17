@@ -154,7 +154,7 @@ theorem finiteGeneralPOVMReadout_sum
     ∑ k, finiteGeneralPOVMReadout M k ψ =
       Complex.re (dotProduct (star ψ) ψ) := by
   unfold finiteGeneralPOVMReadout
-  rw [← Complex.re_sum]
+  rw [← map_sum]
   rw [← dotProduct_sum (star ψ) Finset.univ
     (fun k => M.effects k *ᵥ ψ)]
   rw [← Matrix.sum_mulVec]
