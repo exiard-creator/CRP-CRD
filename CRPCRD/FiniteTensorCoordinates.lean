@@ -43,7 +43,9 @@ theorem finiteTensorBasis_expansion {m n : ℕ}
   classical
   funext p
   rcases p with ⟨i, j⟩
-  simp [finiteTensorBasis, Fintype.sum_prod_type, Finset.sum_ite_eq']
+  simp only [finiteTensorBasis, smul_eq_mul]
+  rw [← Fintype.sum_prod_type]
+  simp [Finset.sum_ite_eq', Fin.ext_iff]
 
 /-- The coordinate inner product on a finite tensor product. -/
 noncomputable def finiteTensorInner {m n : ℕ}
@@ -64,9 +66,24 @@ theorem finitePureTensorInner_factorizes {m n : ℕ}
       (finitePureTensorAmplitude u' v') =
       finiteAmplitudeInner u u' * finiteAmplitudeInner v v' := by
   classical
-  simp [finiteTensorInner, finiteAmplitudeInner,
-    finitePureTensorAmplitude, Fintype.sum_prod_type,
-    mul_assoc, mul_left_comm, mul_comm]
+  simp only [finiteTensorInner, finiteAmplitudeInner,
+    finitePureTensorAmplitude, Fintype.sum_prod_type]
+  calc
+    (∑ i : Fin m, ∑ j : Fin n,
+        star (u i * v j) * (u' i * v' j)) =
+      ∑ i : Fin m,
+        (u' i * star (u i)) *
+          (∑ j : Fin n, v' j * star (v j)) := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro j hj
+      simp only [map_mul]
+      ring
+    _ = (∑ i : Fin m, u' i * star (u i)) *
+        (∑ j : Fin n, v' j * star (v j)) := by
+      rw [← Finset.sum_mul]
 
 /-- A bilinear finite-coordinate composition, with its two arguments
 linear over the complex scalars. -/
@@ -99,7 +116,8 @@ theorem finiteTensorCompositionExtension_basis
       f (fun k => if k = i then 1 else 0)
         (fun k => if k = j then 1 else 0) := by
   classical
-  simp [finiteTensorCompositionExtension, finiteTensorBasis,
-    Finset.sum_ite_eq']
+  simp only [finiteTensorCompositionExtension, finiteTensorBasis]
+  rw [← Fintype.sum_prod_type]
+  simp [Finset.sum_ite_eq', Fin.ext_iff]
 
 end CRPCRD
