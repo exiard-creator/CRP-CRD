@@ -496,7 +496,7 @@ theorem finiteGraphP124_matrixPower_entry_norm_le
   | zero => exact Fin.elim0 i
   | succ n =>
     letI : Nonempty (Fin (n + 1)) := ⟨0⟩
-      have hentry : ‖(H ^ m) i j‖ ≤ ‖H ^ m‖ := by
+    have hentry : ‖(H ^ m) i j‖ ≤ ‖H ^ m‖ := by
       rw [Matrix.linfty_opNorm_def]
       have hrow :
           ‖(H ^ m) i j‖₊ ≤
