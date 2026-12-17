@@ -1233,6 +1233,21 @@ theorem finiteQubitStandardPairingSinglet_factor_at
 
 /-! ### Invariance of the remaining pair factors under a local update -/
 
+/-- Distinct pair labels give distinct physical sites, regardless of
+which of the two coordinates is selected. This uses injectivity of the
+pair-index equivalence rather than repeatedly solving the same
+two-coordinate arithmetic constraints. -/
+theorem finiteQubitPairingIndexEquiv_pair_ne
+    (k : Nat) {j l : Fin k} (hjl : j ≠ l)
+    (b c : Fin 2) :
+    finiteQubitPairingIndexEquiv k (j, b) ≠
+      finiteQubitPairingIndexEquiv k (l, c) := by
+  intro h
+  have hpair :
+      (j, b) = (l, c) :=
+    congrArg (finiteQubitPairingIndexEquiv k).symm h
+  exact hjl (congrArg Prod.fst hpair)
+
 /-- Updating the even coordinate of pair j leaves every factor
 belonging to a different pair unchanged. -/
 theorem finiteQubitStandardPairingSinglet_restFactors_update_left
@@ -1256,17 +1271,15 @@ theorem finiteQubitStandardPairingSinglet_restFactors_update_left
   have hleft :
       (⟨2 * j.val, by omega⟩ : Fin (2 * k)) ≠
         ⟨2 * l.val, by omega⟩ := by
-    intro h
-    have hv := congrArg Fin.val h
-    simp at hv
-    omega
+    simpa [finiteQubitPairingIndexEquiv_apply] using
+      finiteQubitPairingIndexEquiv_pair_ne k hlj
+        (0 : Fin 2) 0
   have hright :
       (⟨2 * j.val, by omega⟩ : Fin (2 * k)) ≠
         ⟨2 * l.val + 1, by omega⟩ := by
-    intro h
-    have hv := congrArg Fin.val h
-    simp at hv
-    omega
+    simpa [finiteQubitPairingIndexEquiv_apply, Nat.add_comm] using
+      finiteQubitPairingIndexEquiv_pair_ne k hlj
+        (0 : Fin 2) 1
   simp [Function.update, hleft, hright]
 
 /-- Updating the odd coordinate of pair j leaves every factor
@@ -1292,17 +1305,15 @@ theorem finiteQubitStandardPairingSinglet_restFactors_update_right
   have hleft :
       (⟨2 * j.val + 1, by omega⟩ : Fin (2 * k)) ≠
         ⟨2 * l.val, by omega⟩ := by
-    intro h
-    have hv := congrArg Fin.val h
-    simp at hv
-    omega
+    simpa [finiteQubitPairingIndexEquiv_apply, Nat.add_comm] using
+      finiteQubitPairingIndexEquiv_pair_ne k hlj
+        (1 : Fin 2) 0
   have hright :
       (⟨2 * j.val + 1, by omega⟩ : Fin (2 * k)) ≠
         ⟨2 * l.val + 1, by omega⟩ := by
-    intro h
-    have hv := congrArg Fin.val h
-    simp at hv
-    omega
+    simpa [finiteQubitPairingIndexEquiv_apply, Nat.add_comm] using
+      finiteQubitPairingIndexEquiv_pair_ne k hlj
+        (1 : Fin 2) 1
   simp [Function.update, hleft, hright]
 
 
