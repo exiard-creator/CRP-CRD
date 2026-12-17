@@ -174,11 +174,10 @@ theorem finiteGeneralPOVMReadout_sum
       Complex.re (dotProduct (star ψ) ψ) := by
   unfold finiteGeneralPOVMReadout
   rw [← Complex.re_sum]
-  rw [← dotProduct_sum (star ψ) Finset.univ
-    (fun k => M.effects k *ᵥ ψ)]
-  rw [← Matrix.sum_mulVec]
-  rw [M.normalized]
-  simp
+  simp only [dotProduct, Matrix.mulVec, Matrix.sum_apply]
+  rw [Finset.sum_comm]
+  simp only [Finset.sum_mul, ← Finset.sum_mul]
+  simp [M.normalized]
 
 /-- The square-root Kraus operator associated with an effect. -/
 def finiteGeneralKraus
@@ -324,15 +323,12 @@ theorem finiteGeneralConditionalState_normSq
   have hsqrt : Real.sqrt p ≠ 0 :=
     ne_of_gt (Real.sqrt_pos.2 hp)
   have hc : star c * c = (((Real.sqrt p)⁻¹ ^ 2 : ℝ) : ℂ) := by
-    simp [c, Complex.star_def, div_eq_mul_inv, ← inv_pow]
+    simp [c, Complex.star_def, div_eq_mul_inv]
+    ring
   have hsector := finiteGeneralNaimark_sector_normSq M ψ k
   unfold finiteGeneralConditionalState
   rw [star_smul, dotProduct_smul, smul_dotProduct]
-  simp only [smul_eq_mul]
-  change Complex.re
-    ((star c * c) *
-      dotProduct (star (finiteGeneralNaimarkLift M ψ k))
-        (finiteGeneralNaimarkLift M ψ k)) = 1
+  simp only [smul_eq_mul, mul_assoc]
   rw [hc, Complex.re_ofReal_mul, hsector]
   have hsquare : Real.sqrt p ^ 2 = p :=
     Real.sq_sqrt (le_of_lt hp)
@@ -372,10 +368,10 @@ def finiteDiagonalEffect2_asGeneral
     apply Matrix.PosSemidef.diagonal
     intro i
     fin_cases i
-    · simpa [Matrix.diagonal] using
-        (show (0 : ℝ) ≤ 1 - E.e0 from sub_nonneg.mpr E.e0_le_one)
-    · simpa [Matrix.diagonal] using
-        (show (0 : ℝ) ≤ 1 - E.e1 from sub_nonneg.mpr E.e1_le_one)
+    · change (0 : ℂ) ≤ ((1 - E.e0 : ℝ) : ℂ)
+      exact_mod_cast (sub_nonneg.mpr E.e0_le_one)
+    · change (0 : ℂ) ≤ ((1 - E.e1 : ℝ) : ℂ)
+      exact_mod_cast (sub_nonneg.mpr E.e1_le_one)
 
 /-- The general matrix effect reproduces the first diagonal-effect
 eigenvalue on the first computational basis vector. -/
