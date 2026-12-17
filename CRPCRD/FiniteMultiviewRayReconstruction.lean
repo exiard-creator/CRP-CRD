@@ -482,7 +482,22 @@ theorem finiteMultiviewRayObjective_eq_normalObjective_add_constant
       finiteMultiviewRayConstant D by
         simp [finiteMultiviewRayConstant, Finset.sum_add_distrib,
           Finset.sum_sub_distrib, mul_add, mul_sub]
-        rw [← Finset.mul_sum]
+        have hfactor :
+            (∑ q : Fin n, D.weight q *
+              (2 * dot3
+                (finiteRayTransverseProjection (D.direction q) (D.center q)) x)) =
+              2 * (∑ q : Fin n, D.weight q *
+                dot3
+                  (finiteRayTransverseProjection (D.direction q) (D.center q)) x) := by
+          calc
+            _ = ∑ q : Fin n, 2 * (D.weight q *
+                dot3
+                  (finiteRayTransverseProjection (D.direction q) (D.center q)) x) := by
+              apply Finset.sum_congr rfl
+              intro q hq
+              ring
+            _ = _ := by rw [Finset.mul_sum]
+        rw [hfactor]
         ring]
   rw [← hH, ← hb]
   -- The preceding rewrites already normalize the scalar identity.
@@ -838,7 +853,31 @@ theorem finiteVisibilityRayObjective_eq_normalObjective_add_constant
       finiteVisibilityRayConstant D by
         simp [finiteVisibilityRayConstant, Finset.sum_add_distrib,
           Finset.sum_sub_distrib, mul_add, mul_sub]
-        rw [← Finset.mul_sum]
+        have hfactor :
+            (∑ q : Fin n, D.visibility q *
+              (2 * dot3
+                ((D.precision q).apply
+                  (finiteRayTransverseProjection (D.direction q)
+                    (D.center q) + D.correction q))
+                (finiteRayTransverseProjection (D.direction q) x))) =
+              2 * (∑ q : Fin n, D.visibility q *
+                dot3
+                  ((D.precision q).apply
+                    (finiteRayTransverseProjection (D.direction q)
+                      (D.center q) + D.correction q))
+                  (finiteRayTransverseProjection (D.direction q) x)) := by
+          calc
+            _ = ∑ q : Fin n, 2 * (D.visibility q *
+                dot3
+                  ((D.precision q).apply
+                    (finiteRayTransverseProjection (D.direction q)
+                      (D.center q) + D.correction q))
+                  (finiteRayTransverseProjection (D.direction q) x)) := by
+              apply Finset.sum_congr rfl
+              intro q hq
+              ring
+            _ = _ := by rw [Finset.mul_sum]
+        rw [hfactor]
         ring]
   rw [← hH, ← hb]
 
