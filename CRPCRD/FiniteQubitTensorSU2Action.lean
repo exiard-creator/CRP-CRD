@@ -104,7 +104,7 @@ theorem finiteQubitStandardPairingSinglet_one_apply
     (x : FiniteQubitBitString 2) :
     finiteQubitStandardPairingSinglet 1 x =
       finiteTwoQubitSU2Singlet (x 0, x 1) := by
-  fin_cases (x 0) <;> fin_cases (x 1) <;>
+  fin_cases h0 : x 0 <;> fin_cases h1 : x 1 <;>
     norm_num [finiteQubitStandardPairingSinglet,
       finiteTwoQubitSU2Singlet]
 
@@ -286,7 +286,7 @@ theorem finiteQubitPairing_actionTerm_factorization
                 ⟨2 * j.val + 1, by omega⟩ := by
             apply Fin.ext
             exact Nat.add_comm 1 (2 * j.val)
-          rw [← hidx]
+          rw [hidx]
           generalize ha : y ⟨2 * j.val, by omega⟩ = a
           generalize hb : y ⟨2 * j.val + 1, by omega⟩ = b
           fin_cases a <;> fin_cases b <;>
@@ -354,7 +354,7 @@ theorem finiteQubitStandardPairingSinglet_invariant
             finiteTwoQubitSU2Singlet (a, b) =
               (if a = b then 0 else if a = 0 then 1 else -1) := by
           fin_cases a <;> fin_cases b <;>
-            norm_num [finiteTwoQubitSU2Singlet]
+            simp [finiteTwoQubitSU2Singlet, Prod.ext_iff, Fin.ext_iff]
         apply Finset.prod_congr rfl
         intro j hj
         exact hpair _ _
