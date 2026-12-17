@@ -579,10 +579,8 @@ theorem finiteVisibilityRayInformation_quadratic
             ((D.precision q).apply
               (finiteRayTransverseProjection (D.direction q) e))
             (finiteRayTransverseProjection (D.direction q) e) := by
-  change dot3 (∑ q : Fin n, D.visibility q •
-      finiteRayTransverseProjection (D.direction q)
-        ((D.precision q).apply
-          (finiteRayTransverseProjection (D.direction q) e))) e = _
+  simp only [finiteVisibilityRayInformation, LinearMap.sum_apply,
+    LinearMap.smul_apply]
   rw [finiteMultiview_dot3_weighted_sum]
   apply Finset.sum_congr rfl
   intro q hq
@@ -606,14 +604,8 @@ theorem finiteVisibilityRayInformation_selfAdjoint
     {n : ℕ} (D : FiniteVisibilityWeightedRayData n) (u v : Vec3) :
     dot3 (finiteVisibilityRayInformation D u) v =
       dot3 u (finiteVisibilityRayInformation D v) := by
-  change dot3 (∑ q : Fin n, D.visibility q •
-      finiteRayTransverseProjection (D.direction q)
-        ((D.precision q).apply
-          (finiteRayTransverseProjection (D.direction q) u))) v =
-    dot3 u (∑ q : Fin n, D.visibility q •
-      finiteRayTransverseProjection (D.direction q)
-        ((D.precision q).apply
-          (finiteRayTransverseProjection (D.direction q) v)))
+  simp only [finiteVisibilityRayInformation, LinearMap.sum_apply,
+    LinearMap.smul_apply]
   rw [finiteMultiview_dot3_weighted_sum]
   rw [multiview_dot3_comm u
       (∑ q : Fin n, D.visibility q •
