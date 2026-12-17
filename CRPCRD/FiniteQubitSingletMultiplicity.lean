@@ -56,7 +56,9 @@ theorem finiteEvenQubit_singlet_multiplicity
     calc
       D.singletMultiplicity + Nat.choose (2 * k) (k + 1) =
           D.singletMultiplicity + D.weightOneDimension := by
-            rw [D.weightOne_tensor, D.weightOne_decomposition]
+            rw [← D.weightOne_tensor]
+      _ = D.singletMultiplicity + D.higherSpinMultiplicity := by
+            rw [D.weightOne_decomposition]
       _ = D.weightZeroDimension := by
             rw [D.weightZero_decomposition]
       _ = Nat.choose (2 * k) k := D.weightZero_tensor
