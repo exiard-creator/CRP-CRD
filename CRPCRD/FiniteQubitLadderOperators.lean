@@ -2,26 +2,44 @@ import Mathlib
 import CRPCRD.FiniteQubitTensorSU2Action
 
 /-!
-# Infinitesimal SU(2) operators on finite qubit bit-strings
+# Finite-qubit ladder operators and pairing combinatorics
 
-This module starts the concrete weight-space construction for the
-finite (2k)-qubit representation. Vectors are functions from bit-strings
-to complex amplitudes.
+Source relation: Proposition 16.5 of Section 16 in
+*Complementary Relational Dynamics and Three-Dimensional Closure*
+uses infinitesimal spin generators to characterize the two-qubit
+singlet. The present file develops a separate finite-(2k)-qubit
+extension of that calculation.
 
-The operators E and F are the sums of the one-site transitions
-1 → 0 and 0 → 1, respectively. H is diagonal, with eigenvalue
-(number of zero bits) − (number of one bits).
+For bit-string amplitudes, E and F are the sums of the one-site
+transitions 1 → 0 and 0 → 1, and H is diagonal with weight
+(number of zero bits) − (number of one bits). The file proves the
+sl₂ commutators [H,E]=2E, [H,F]=−2F, and [E,F]=H, annihilation of
+the standard and arbitrary paired-singlet vectors, and the dimension
+C(2k,k)−C(2k,k+1) of the common E/F/H kernel in the middle-weight
+layer. It also develops noncrossing-pairing and Dyck-word
+combinatorics and a conditional linear-independence/dimension result.
 
-The weight index is the subtype of bit-strings with a prescribed
-number of one bits. Its coordinate delta vectors are defined explicitly.
+Scope boundary: the paper's Proposition 16.5 is the two-qubit
+normalized-singlet statement. The general 2k-qubit ladder algebra,
+pairing family, and Catalan dimension calculation are finite
+representation-theoretic extensions, not propositions stated in the
+paper. The code defines the common infinitesimal kernel, but does not
+prove that it equals the fixed-vector subspace of the group action
+defined in FiniteQubitTensorSU2Action.lean; the Lie-algebra-to-group
+integration step is not formalized. Nor does it yet construct a
+concrete Catalan-sized noncrossing pairing family and prove that it
+spans the entire invariant subspace. The conditional theorem retains
+its profile-injectivity and cardinality hypotheses rather than
+silently assuming them.
+
+The E/F/H convention is the standard complexified spin-ladder
+normalization; the singlet vectors are unnormalized, which does not
+change their annihilation equations. These statements do not imply
+that the CRP alone selects a tensor-product Hilbert space, a spin
+representation, or the physical interpretation of the singlet.
 
 UNVERIFIED: this module has not been checked by the project's Lean
-4.19.0 / Mathlib 4.19.0 build. The standard-pairing singlet support-count,
-H-annihilation, [H,E] = 2E, and [H,F] = -2F are source-level
-work only; local type checking remains pending. The [E,F] = H calculation
-has its double-sum expansions and off-diagonal term cancellation recorded;
-the full [E,F] = H commutator is now recorded as a source-level theorem; local type checking remains pending. The weight-index cardinality and weight-subspace dimension are now stated via the powerset-cardinality equivalence; local type checking remains pending. The general finite-profile componentwise-maximality lemma is now added by maximizing the coordinate sum; local type checking remains pending. The linear independence of noncrossing paired singlets with pairwise distinct Dyck-prefix profiles is now added by the maximal-profile triangular-coordinate argument; local type checking remains pending. The Dyck-word subtype of semilength k and its Catalan cardinality are now connected to Mathlib's DyckWord development; the outer first-return endpoint and its balance/minimality properties are recorded, together with the recursive inside/outside decomposition and its semilength bounds; local type checking remains pending.
-No existing definitions or theorem statements are changed.
+4.19.0 / Mathlib 4.19.0 build.
 -/
 
 namespace CRPCRD
