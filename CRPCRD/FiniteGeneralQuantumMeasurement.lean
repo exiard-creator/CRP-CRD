@@ -342,11 +342,6 @@ def finiteDiagonalEffect2_asGeneral
     fin_cases i
     · exact_mod_cast (sub_nonneg.mpr E.e0_le_one)
     · exact_mod_cast (sub_nonneg.mpr E.e1_le_one)
-    ext i j
-    by_cases hi : i = j
-    · subst j
-      simp [Matrix.diagonal]
-    · simp [Matrix.diagonal, hi]
 
 /-- The general matrix effect reproduces the first diagonal-effect
 eigenvalue on the first computational basis vector. -/
