@@ -1068,9 +1068,9 @@ theorem finiteQubitLadder_commutator_term
           v x i j hij hi hj
         simp [hij, hterm]
       · fin_cases hxi : x i <;> fin_cases hxj : x j <;>
-          simp_all [Function.update]
+          simp [Function.update, hxi, hxj, hi, hj]
     · fin_cases hxi : x i <;> fin_cases hxj : x j <;>
-        simp_all [Function.update]
+        simp [Function.update, hxi, hxj]
 
 /-- Summing the pairwise commutator terms over the inner site index
 leaves only the diagonal term at the outer site. -/
