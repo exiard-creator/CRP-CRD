@@ -1409,7 +1409,7 @@ theorem finiteVec3SmallestEigenvalue_coercive
     finiteVec3EuclideanEquiv.apply_symm_apply] at hspec'
   rw [finiteVec3EuclideanEquiv_inner,
     finiteVec3EuclideanEquiv_inner] at hspec'
-  simpa [finiteVec3SmallestEigenvalue] using hspec'
+  simpa [finiteVec3SmallestEigenvalue, normSq3] using hspec'
 
 /-- Positive definiteness makes every eigenvalue positive, hence their
 finite minimum is strictly positive. -/
