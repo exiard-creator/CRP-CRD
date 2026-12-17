@@ -158,10 +158,10 @@ theorem finiteQubitPairingBitStringEquiv_apply (k : Nat)
     (y : FiniteQubitBitString (2 * k)) (j : Fin k) (b : Fin 2) :
     finiteQubitPairingBitStringEquiv k y j b =
       y ⟨2 * j.val + b.val, by omega⟩ := by
-  simp [finiteQubitPairingBitStringEquiv,
-    finiteQubitPairingSigmaIndexEquiv,
-    finiteQubitPairingIndexEquiv, finProdFinEquiv] <;>
-    congr 1 <;> apply Fin.ext <;> omega
+  change y (finiteQubitPairingSigmaIndexEquiv k ⟨j, b⟩) =
+    y ⟨2 * j.val + b.val, by omega⟩
+  simp [finiteQubitPairingSigmaIndexEquiv,
+    finiteQubitPairingIndexEquiv_apply]
 
 /-- A two-bit function is equivalently its ordered pair of values. -/
 def finiteQubitPairBitsEquiv : (Fin 2 → Fin 2) ≃ (Fin 2 × Fin 2) where
@@ -276,11 +276,16 @@ theorem finiteQubitPairing_actionTerm_factorization
           intro j hj
           simp only [finiteQubitPairingIndexEquiv_apply,
             finiteTwoQubitSU2Singlet]
+          have hidx :
+              (⟨1 + 2 * j.val, by omega⟩ : Fin (2 * k)) =
+                ⟨2 * j.val + 1, by omega⟩ := by
+            apply Fin.ext
+            simp
+          rw [hidx]
           generalize ha : y ⟨2 * j.val, by omega⟩ = a
           generalize hb : y ⟨2 * j.val + 1, by omega⟩ = b
           fin_cases a <;> fin_cases b <;>
-            simp [ha, hb, finiteTwoQubitSU2Singlet, Fin.ext_iff] <;>
-            congr 1 <;> apply Fin.ext <;> omega
+            simp [ha, hb, finiteTwoQubitSU2Singlet]
 
 
 
@@ -339,8 +344,15 @@ theorem finiteQubitStandardPairingSinglet_invariant
           (x ⟨2 * j.val, by omega⟩)
           (x ⟨2 * j.val + 1, by omega⟩)
     _ = finiteQubitStandardPairingSinglet k x := by
-        simp [finiteQubitStandardPairingSinglet,
-          finiteTwoQubitSU2Singlet]
+        rw [finiteQubitStandardPairingSinglet]
+        have hpair (a b : Fin 2) :
+            finiteTwoQubitSU2Singlet (a, b) =
+              (if a = b then 0 else if a = 0 then 1 else -1) := by
+          fin_cases a <;> fin_cases b <;>
+            norm_num [finiteTwoQubitSU2Singlet]
+        apply Finset.prod_congr rfl
+        intro j hj
+        exact hpair _ _
 
 
 end CRPCRD
