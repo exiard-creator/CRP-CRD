@@ -140,18 +140,11 @@ theorem finiteQubitWeightBasisVector_linearIndependent
           finiteQubitWeightBasisVector_mem_subspace x⟩ :
           finiteQubitWeightSubspace n m)) := by
   classical
-  intro l hl
+  intro l hl hlin
   apply Finsupp.ext
   intro x
-  have hcoord :
-      (Finsupp.linearCombination ℂ
-        (fun x : finiteQubitWeightIndex n m =>
-          (⟨finiteQubitWeightBasisVector x,
-            finiteQubitWeightBasisVector_mem_subspace x⟩ :
-            finiteQubitWeightSubspace n m)) l).1 x.1 = 0 := by
-    have h := congrArg
-      (fun v : finiteQubitWeightSubspace n m => v.1 x.1) hl
-    simpa using h
+  have hcoord := congrArg
+    (fun v : finiteQubitWeightSubspace n m => v.1 x.1) hlin
   simpa [Finsupp.linearCombination_apply,
     finiteQubitWeightBasisVector] using hcoord
 
@@ -200,7 +193,7 @@ theorem finiteQubitWeightBasisVector_span
             (⟨finiteQubitWeightBasisVector x,
               finiteQubitWeightBasisVector_mem_subspace x⟩ :
               finiteQubitWeightSubspace n m))) := by
-    apply Finset.sum_mem
+    apply Submodule.sum_mem
     intro x hx
     apply Submodule.smul_mem
     exact Submodule.subset_span ⟨x, rfl⟩
@@ -269,7 +262,9 @@ noncomputable def finiteQubitWeightBasis (n m : Nat) :
       (finiteQubitWeightSubspace n m) :=
   Basis.mk
     (finiteQubitWeightBasisVector_linearIndependent n m)
-    (finiteQubitWeightBasisVector_span n m)
+    (by
+      rw [finiteQubitWeightBasisVector_span]
+      exact le_rfl)
 
 @[simp]
 theorem finiteQubitWeightBasisVector_at
@@ -369,7 +364,7 @@ theorem finiteQubitOneCount_update_zero
 /-- The standard Hermitian inner product on the finite-dimensional
 space of complex-valued qubit bit-string functions. The convention is
 conjugate-linear in the first argument and linear in the second. -/
-def finiteQubitInnerProduct (n : Nat)
+noncomputable def finiteQubitInnerProduct (n : Nat)
     (v w : FiniteQubitBitString n → ℂ) : ℂ :=
   ∑ x : FiniteQubitBitString n, star (v x) * w x
 
