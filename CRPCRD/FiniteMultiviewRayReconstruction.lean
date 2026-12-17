@@ -455,8 +455,9 @@ theorem finiteMultiviewRayObjective_eq_normalObjective_add_constant
         ∑ q : Fin n,
           D.weight q *
             dot3 (finiteRayTransverseProjection (D.direction q) x) x := by
-    exact finiteMultiview_dot3_weighted_sum D.weight
-      (fun q => finiteRayTransverseProjection (D.direction q) x) x
+    simpa [finiteMultiviewRayInformation] using
+      (finiteMultiview_dot3_weighted_sum D.weight
+        (fun q => finiteRayTransverseProjection (D.direction q) x) x)
   have hb :
       dot3 (finiteMultiviewRayRightHandSide D) x =
         ∑ q : Fin n,
@@ -481,7 +482,7 @@ theorem finiteMultiviewRayObjective_eq_normalObjective_add_constant
       finiteMultiviewRayConstant D by
         simp [finiteMultiviewRayConstant, Finset.sum_add_distrib,
           Finset.sum_sub_distrib, mul_add, mul_sub]
-        rw [← Finset.sum_mul]
+        rw [← Finset.mul_sum]
         ring]
   rw [← hH, ← hb]
   -- The preceding rewrites already normalize the scalar identity.
@@ -505,8 +506,8 @@ theorem finiteMultiviewRayInformation_quadratic
       ∑ q : Fin n,
         D.weight q *
           normSq3 (finiteRayTransverseProjection (D.direction q) e) := by
-  change dot3 (∑ q : Fin n, D.weight q •
-      finiteRayTransverseProjection (D.direction q) e) e = _
+  simp only [finiteMultiviewRayInformation, LinearMap.sum_apply,
+    LinearMap.smul_apply]
   rw [finiteMultiview_dot3_weighted_sum]
   apply Finset.sum_congr rfl
   intro q hq
@@ -518,10 +519,8 @@ theorem finiteMultiviewRayInformation_selfAdjoint
     {n : ℕ} (D : FiniteMultiviewRayData n) (u v : Vec3) :
     dot3 (finiteMultiviewRayInformation D u) v =
       dot3 u (finiteMultiviewRayInformation D v) := by
-  change dot3 (∑ q : Fin n, D.weight q •
-      finiteRayTransverseProjection (D.direction q) u) v =
-    dot3 u (∑ q : Fin n, D.weight q •
-      finiteRayTransverseProjection (D.direction q) v)
+  simp only [finiteMultiviewRayInformation, LinearMap.sum_apply,
+    LinearMap.smul_apply]
   rw [finiteMultiview_dot3_weighted_sum]
   rw [multiview_dot3_comm u
       (∑ q : Fin n, D.weight q • finiteRayTransverseProjection (D.direction q) v),
@@ -725,7 +724,7 @@ theorem finiteMultiview_precision_residual_expand
       _ = dot3 (W v) a := multiview_dot3_comm _ _
   rw [hmap]
   rw [multiview_dot3_sub_left, multiview_dot3_sub_right]
-  rw [hcross]
+  rw [hcross, multiview_dot3_sub_right]
   ring_nf
 
 /-- The residual in (47) is exactly P_q X minus the calibrated
@@ -774,11 +773,12 @@ theorem finiteVisibilityRayObjective_eq_normalObjective_add_constant
     rw [finiteMultiview_dot3_weighted_sum]
     apply Finset.sum_congr rfl
     intro q hq
-    exact finiteRayTransverseProjection_selfAdjoint
-      (D.direction q)
-      ((D.precision q).apply
-        (finiteRayTransverseProjection (D.direction q) (D.center q) +
-          D.correction q)) x
+    exact congrArg (fun z : ℝ => D.visibility q * z)
+      (finiteRayTransverseProjection_selfAdjoint
+        (D.direction q)
+        ((D.precision q).apply
+          (finiteRayTransverseProjection (D.direction q) (D.center q) +
+            D.correction q)) x)
   have hterm (q : Fin n) :
       dot3
         ((D.precision q).apply (finiteVisibilityRayResidual D q x))
@@ -838,6 +838,7 @@ theorem finiteVisibilityRayObjective_eq_normalObjective_add_constant
       finiteVisibilityRayConstant D by
         simp [finiteVisibilityRayConstant, Finset.sum_add_distrib,
           Finset.sum_sub_distrib, mul_add, mul_sub]
+        rw [← Finset.mul_sum]
         ring]
   rw [← hH, ← hb]
 
@@ -1149,7 +1150,10 @@ theorem finiteMultiviewRayObjective_difference
           (finiteMultiviewRayRightHandSide D) x -
         finiteMultiviewObjective (finiteMultiviewRayInformation D)
           (finiteMultiviewRayRightHandSide D) xstar := by ring
-  rw [hcancel, finiteMultiviewObjective_difference]
+  rw [hcancel,
+    finiteMultiviewObjective_difference
+      (finiteMultiviewRayInformation D)
+      (finiteMultiviewRayRightHandSide D) xstar x hself hnormal]
 
 /-- Square-completion identity for the original equation-(47)
 visibility-weighted objective at a normal-equation solution. -/
@@ -1180,7 +1184,10 @@ theorem finiteVisibilityRayObjective_difference
           (finiteVisibilityRayRightHandSide D) x -
         finiteMultiviewObjective (finiteVisibilityRayInformation D)
           (finiteVisibilityRayRightHandSide D) xstar := by ring
-  rw [hcancel, finiteMultiviewObjective_difference]
+  rw [hcancel,
+    finiteMultiviewObjective_difference
+      (finiteVisibilityRayInformation D)
+      (finiteVisibilityRayRightHandSide D) xstar x hself hnormal]
 
 /-- The inverse estimator map in the algebraic Gaussian model is
 self-adjoint, so its right covariance factor is its adjoint. -/
