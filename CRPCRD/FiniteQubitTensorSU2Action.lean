@@ -28,6 +28,8 @@ Lean 4.19.0 / Mathlib 4.19.0 build.
 
 namespace CRPCRD
 
+open scoped Matrix
+
 /-- Computational basis labels for n qubits, represented as bit-strings. -/
 abbrev FiniteQubitBitString (n : Nat) := Fin n → Fin 2
 
@@ -102,9 +104,9 @@ theorem finiteQubitStandardPairingSinglet_one_apply
     (x : FiniteQubitBitString 2) :
     finiteQubitStandardPairingSinglet 1 x =
       finiteTwoQubitSU2Singlet (x 0, x 1) := by
-  fin_cases (x 0) <;> fin_cases (x 1) <;>
-    simp [finiteQubitStandardPairingSinglet, finiteTwoQubitSU2Singlet,
-      Fin.ext_iff]
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    norm_num [finiteQubitStandardPairingSinglet, finiteTwoQubitSU2Singlet]
 
 
 /-- The local two-qubit contraction appearing in a standard-pairing
@@ -195,6 +197,9 @@ theorem finiteQubitPairing_sum_prod (k : Nat)
           intro y
           simp only [finiteQubitPairingBitStringEquiv_apply,
             Fin.val_zero, Fin.val_one, Nat.add_zero]
+          congr 1
+          apply Fin.ext
+          omega
     _ = ∏ j : Fin k, ∑ h : Fin 2 → Fin 2, f j (h 0) (h 1) := by
           exact (Fintype.prod_sum
             (fun j : Fin k => fun h : Fin 2 → Fin 2 =>
@@ -280,8 +285,8 @@ theorem finiteQubitPairing_actionTerm_factorization
               (⟨1 + 2 * j.val, by omega⟩ : Fin (2 * k)) =
                 ⟨2 * j.val + 1, by omega⟩ := by
             apply Fin.ext
-            omega
-          rw [hidx]
+            exact Nat.add_comm 1 (2 * j.val)
+          rw [← hidx]
           generalize ha : y ⟨2 * j.val, by omega⟩ = a
           generalize hb : y ⟨2 * j.val + 1, by omega⟩ = b
           fin_cases a <;> fin_cases b <;>
