@@ -474,8 +474,12 @@ theorem finiteGraphP124_matrixExp_entry_eq_tail
     (summable_nat_add_iff r).mpr hs.summable
   have hsplit := hs.summable.sum_add_tsum_nat_add r
   have hentry := congrArg (fun X : Matrix (Fin n) (Fin n) ℂ => X i j) hsplit
+  let ev₁ : Matrix (Fin n) (Fin n) ℂ →L[ℂ] (Fin n → ℂ) :=
+    ContinuousLinearMap.proj i
+  let ev₂ : (Fin n → ℂ) →L[ℂ] ℂ :=
+    ContinuousLinearMap.proj j
   let ev : Matrix (Fin n) (Fin n) ℂ →L[ℂ] ℂ :=
-    (ContinuousLinearMap.proj j).comp (ContinuousLinearMap.proj i)
+    ev₂.comp ev₁
   have hev := ev.map_tsum hshift
   have hev' :
       (∑' m : ℕ, f (m + r)) i j =
