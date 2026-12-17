@@ -3,14 +3,27 @@ import CRPCRD.FiniteQubitSU2Action
 /-!
 # Componentwise diagonal SU(2) matrices on finite bit strings
 
-For a finite number n of qubits, this module defines the matrix A(U)
-directly by its computational-basis entries:
-  A(U) x y = ∏ i, U (x i) (y i).
-It proves that the identity element of SU(2) gives the identity matrix.
+This module is a finite-qubit extension of the two-qubit SU(2)
+calculation in Proposition 16.5 of Section 16 of
+*Complementary Relational Dynamics and Three-Dimensional Closure*.
+For n qubits it defines the matrix A(U) by
+  A(U) x y = ∏ i, U (x i) (y i),
+and proves the identity and composition laws. For 2k qubits it defines
+the unnormalized product of singlets on the fixed adjacent pairing
+(0,1),(2,3),... and proves that this particular vector is invariant
+under the componentwise action.
+
+The arbitrary-k tensor action and adjacent-pair product-singlet
+invariance are finite-dimensional consequences/extensions of the
+two-qubit statement; they are not separately stated as Proposition
+16.5 in the paper. This theorem does not classify all invariant
+vectors for 2k qubits, prove that the pairing singlets span the full
+invariant subspace, or establish a general singlet multiplicity
+formula. The unnormalized convention differs from the paper's
+normalized two-qubit vector only by a nonzero scalar for each pair.
 
 UNVERIFIED: this addition has not yet been checked by the project's
-Lean 4.19.0 / Mathlib 4.19.0 build. It proves the identity and composition
-laws and the standard adjacent-pairing singlet invariance theorem. All additions remain unverified.
+Lean 4.19.0 / Mathlib 4.19.0 build.
 -/
 
 namespace CRPCRD
