@@ -89,12 +89,11 @@ theorem finiteTwoQubitDiagonalSU2Action_mul
         (finiteTwoQubitDiagonalSU2Action V ψ) := by
   simp only [finiteTwoQubitDiagonalSU2Action]
   rw [finiteTwoQubitDiagonalSU2Action_kronecker_mul]
-  exact Matrix.mulVec_mulVec
+  exact (Matrix.mulVec_mulVec ψ
     (Matrix.kronecker (U : Matrix (Fin 2) (Fin 2) ℂ)
       (U : Matrix (Fin 2) (Fin 2) ℂ))
     (Matrix.kronecker (V : Matrix (Fin 2) (Fin 2) ℂ)
-      (V : Matrix (Fin 2) (Fin 2) ℂ))
-    ψ
+      (V : Matrix (Fin 2) (Fin 2) ℂ))).symm
 
 /-- The unnormalized computational two-qubit singlet
 |01⟩ − |10⟩ in pair-indexed tensor coordinates. -/
