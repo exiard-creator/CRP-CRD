@@ -7,43 +7,47 @@ noncomputable section
 /-!
 # Section 12, Propositions 12.2–12.4: finite-graph Schrödinger propagation
 
-This module formalizes finite-dimensional graph specializations of
-Propositions 12.2, 12.3, and the graph-distance power-vanishing statement
-in Proposition 12.4 of *Complementary Relational Dynamics and
+Source correspondence: Section 12, Propositions 12.2–12.4 and
+equations (128)–(139) of *Complementary Relational Dynamics and
 Three-Dimensional Closure*.
 
-The finite undirected weighted graph is explicitly parameterized
-by symmetric nonnegative couplings κᵢⱼ supported on adjacent vertices
-and a real on-site potential. Its Hamiltonian has diagonal
-Vᵢ + ∑ₖ κᵢₖ and off-diagonal −κᵢⱼ. The generator includes the
-factor 1/ℏ, with ℏ strictly positive in the generator API. The
-current/continuity results reuse FiniteHermitianCurrent and
-FiniteContinuity; they do not redefine their current or divergence
-operations.
+The graph-specific model is a finite undirected weighted graph with
+symmetric nonnegative couplings supported on adjacent vertices and a
+real on-site potential. Its Hamiltonian has diagonal
+Vᵢ + ∑ₖ κᵢₖ and off-diagonal −κᵢⱼ, matching the weighted graph
+Laplacian in (133). The factor 1/ℏ is included in the generator.
 
-The graph-distance result is stated for a finite index type equipped
-with a distance satisfying the zero-diagonal and triangle inequalities,
-and a generator whose nonzero matrix entries connect vertices at
-distance at most one. It proves that matrix-power coefficients vanish
-below the graph distance.
+Proposition 12.2 is represented as the algebraic instantaneous
+density-derivative identity for an arbitrary finite Hermitian
+generator. The weighted-graph specialization is supplied separately
+by the Hamiltonian and generator declarations below. This is not a
+theorem about existence, uniqueness, or differentiability of
+solutions of the time-dependent ODE; it proves the derivative formula
+at each state. Proposition 12.3 gives the graph-specific antisymmetric
+edge current and regional balance, reusing the existing current and
+continuity definitions.
 
-Mathlib 4.19.0 provides the matrix exponential through
-NormedSpace.exp: MatrixExponential.lean identifies the matrix normed
-algebra instances, NormedSpace.exp_eq_tsum gives the factorial power
-series, and NormedSpace.exp_series_hasSum_exp' supplies its convergence.
-The entrywise truncation identity in equation (138) is now stated
-for the finite matrix exponential. The theorem is generic in its
-matrix argument and specializes to the paper's propagator by taking
-A = (−it/ℏ)H. It uses `Matrix.tsum_apply` to extract coefficients
-and `Summable.sum_add_tsum_nat_add` to split the factorial series;
-the finite prefix vanishes by the graph-distance matrix-power theorem.
-The chosen norm is Mathlib's L-infinity induced operator norm, equal
-to the maximum absolute row-sum norm. The paper states `‖H‖ ≤ M`
-and calls this an operator-norm estimate, but does not further specify
-the underlying operator-space norm in Proposition 12.4. This module
-therefore makes one explicit valid choice; another norm convention
-requires a separate norm-comparison proof. `Matrix.norm_apply_le_norm`
-and `norm_pow` provide the entry and matrix-power estimates.
+For Proposition 12.4, the matrix-power argument uses a natural-valued
+distance-like function satisfying zero diagonal and the triangle
+inequality, together with one-edge support of nonzero generator
+entries. The structure does not itself enforce symmetry or separation
+of points, so it is not by itself a complete graph-metric structure.
+When instantiated with the ordinary graph distance of the undirected
+graph, it gives the paper's graph-distance statement. The matrix
+exponential estimate is generic in the matrix argument; Hermiticity
+is needed for the physical Schrödinger interpretation, but not for
+the algebraic entrywise tail estimate.
+
+The finite matrix exponential is `NormedSpace.exp` and equation
+(138) is obtained by extracting matrix entries and splitting the
+factorial series. The chosen norm is Mathlib's L-infinity induced
+operator norm (maximum absolute row-sum norm). Proposition 12.4
+states an operator-norm bound but does not specify the norm convention;
+this module makes that choice explicit. Matrix-power estimates use
+the explicit submultiplicativity of this norm and an induction, not
+a generic `norm_pow` theorem. Proposition 12.5's regular-lattice
+continuum limit, finite propagation speed, and relativistic causal
+cone are not formalized. The code has not been build-verified.
 
 
 
