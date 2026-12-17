@@ -470,16 +470,12 @@ theorem finiteGraphP124_matrixExp_entry_eq_tail
     fun m => ((Nat.factorial m : ℂ)⁻¹) • H ^ m
   have hs : HasSum f (NormedSpace.exp ℂ H) := by
     simpa [f] using (NormedSpace.exp_series_hasSum_exp' (𝕂 := ℂ) H)
+  have hshift : Summable (fun m : ℕ => f (m + r)) :=
+    (summable_nat_add_iff r).mpr hs.summable
   have hsplit := hs.summable.sum_add_tsum_nat_add r
   have hentry := congrArg (fun X : Matrix (Fin n) (Fin n) ℂ => X i j) hsplit
-  rw [hs.tsum_eq] at hentry
-  simp only [Matrix.add_apply, Matrix.sum_apply, Matrix.smul_apply] at hentry
-  change
-    (∑ m ∈ Finset.range r,
-      ((Nat.factorial m : ℂ)⁻¹) • (H ^ m) i j) +
-      (∑' m : ℕ,
-        ((Nat.factorial (m + r) : ℂ)⁻¹) • (H ^ (m + r)) i j) =
-      (NormedSpace.exp ℂ H) i j at hentry
+  rw [hs.tsum_eq, Matrix.tsum_apply hshift i j] at hentry
+  simp only [Matrix.add_apply, Matrix.sum_apply, Matrix.smul_apply, f] at hentry
   have hlow :
       (∑ m ∈ Finset.range r,
         ((Nat.factorial m : ℂ)⁻¹) • (H ^ m) i j) = 0 := by
