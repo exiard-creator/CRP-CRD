@@ -1405,7 +1405,10 @@ theorem finiteVec3SmallestEigenvalue_coercive
     (finiteVec3EuclideanOperator_isSymmetric H hself)
     (finiteVec3EuclideanEquiv e)
   have hspec' := hspec
-  rw [finiteVec3EuclideanEquiv_inner] at hspec'
+  simp only [finiteVec3EuclideanOperator,
+    finiteVec3EuclideanEquiv.apply_symm_apply] at hspec'
+  rw [finiteVec3EuclideanEquiv_inner,
+    finiteVec3EuclideanEquiv_inner] at hspec'
   simpa [finiteVec3SmallestEigenvalue] using hspec'
 
 /-- Positive definiteness makes every eigenvalue positive, hence their
