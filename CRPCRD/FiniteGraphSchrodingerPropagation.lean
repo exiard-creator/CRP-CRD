@@ -436,17 +436,17 @@ theorem finiteWeightedGraphP123Generator_local
 is Mathlib's L-infinity induced operator norm (the maximum absolute
 row-sum norm). The local normed-algebra choice is explicit because
 Mathlib deliberately does not choose a canonical matrix norm. -/
-local instance instFiniteGraphP124MatrixNormedRing {n : ℕ} :
+noncomputable local instance instFiniteGraphP124MatrixNormedRing {n : ℕ} :
     NormedRing (Matrix (Fin n) (Fin n) ℂ) :=
   Matrix.linftyOpNormedRing
 
-local instance instFiniteGraphP124MatrixNormedAlgebra {n : ℕ} :
+noncomputable local instance instFiniteGraphP124MatrixNormedAlgebra {n : ℕ} :
     NormedAlgebra ℚ (Matrix (Fin n) (Fin n) ℂ) :=
   Matrix.linftyOpNormedAlgebra
 
 noncomputable def finiteGraphP124MatrixExp {n : ℕ}
     (H : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=
-  NormedSpace.exp (Matrix (Fin n) (Fin n) ℂ) H
+  NormedSpace.exp ℚ H
 
 /-- Proposition 12.4, equation (138), finite-matrix form. If the
 matrix is supported on the diagonal and one-edge transitions, then
@@ -460,11 +460,11 @@ theorem finiteGraphP124_matrixExp_entry_eq_tail
     (r : ℕ) (i j : Fin n) (hr : r ≤ G.dist i j) :
     finiteGraphP124MatrixExp H i j =
       ∑' m : ℕ, ((Nat.factorial (m + r) : ℝ)⁻¹) • (H ^ (m + r)) i j := by
-  change (NormedSpace.exp (Matrix (Fin n) (Fin n) ℂ) H) i j = _
+  change (NormedSpace.exp ℚ H) i j = _
   let f : ℕ → Matrix (Fin n) (Fin n) ℂ :=
     fun m => ((Nat.factorial m : ℝ)⁻¹) • H ^ m
-  have hs : HasSum f (NormedSpace.exp H) := by
-    simpa [f] using (NormedSpace.exp_series_hasSum_exp' H)
+  have hs : HasSum f (NormedSpace.exp ℚ H) := by
+    simpa [f] using (NormedSpace.exp_series_hasSum_exp' (𝕂 := ℚ) H)
   have hshift : Summable (fun m : ℕ => f (m + r)) :=
     (summable_nat_add_iff r).mpr hs.summable
   have hsplit := hs.summable.sum_add_tsum_nat_add r
@@ -492,19 +492,23 @@ theorem finiteGraphP124_matrixPower_entry_norm_le
     {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ)
     (m : ℕ) (i j : Fin n) :
     ‖(H ^ m) i j‖ ≤ ‖H‖ ^ m := by
-  have hentry : ‖(H ^ m) i j‖ ≤ ‖H ^ m‖ := by
-    rw [Matrix.linfty_opNorm_def]
-    have hrow :
-        ‖(H ^ m) i j‖₊ ≤
-          ∑ k : Fin n, ‖(H ^ m) i k‖₊ :=
-      Finset.single_le_sum
-        (fun k hk => zero_le _) (Finset.mem_univ j)
-    have hsup := Finset.le_sup (s := (Finset.univ : Finset (Fin n)))
-      (f := fun i : Fin n => ∑ k : Fin n, ‖(H ^ m) i k‖₊)
-      (Finset.mem_univ i)
-    exact_mod_cast le_trans hrow hsup
-  calc
-    ‖(H ^ m) i j‖ ≤ ‖H ^ m‖ := hentry
-    _ = ‖H‖ ^ m := norm_pow H m
+  cases n with
+  | zero => exact Fin.elim0 i
+  | succ n =>
+    letI : Nonempty (Fin (n + 1)) := ⟨0⟩
+      have hentry : ‖(H ^ m) i j‖ ≤ ‖H ^ m‖ := by
+      rw [Matrix.linfty_opNorm_def]
+      have hrow :
+          ‖(H ^ m) i j‖₊ ≤
+            ∑ k : Fin (n + 1), ‖(H ^ m) i k‖₊ :=
+        Finset.single_le_sum
+          (fun k hk => zero_le _) (Finset.mem_univ j)
+      have hsup := Finset.le_sup (s := (Finset.univ : Finset (Fin (n + 1))))
+        (f := fun i : Fin (n + 1) => ∑ k : Fin (n + 1), ‖(H ^ m) i k‖₊)
+        (Finset.mem_univ i)
+      exact_mod_cast le_trans hrow hsup
+    calc
+      ‖(H ^ m) i j‖ ≤ ‖H ^ m‖ := hentry
+      _ = ‖H‖ ^ m := norm_pow H m
 
 end CRPCRD
