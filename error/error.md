@@ -389,7 +389,32 @@ warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: this tact
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: 'decide' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-✖ [6771/6809] Building CRPCRD.FiniteQubitSU2Action
+✖ [6771/6809] Building CRPCRD.FiniteGraphSchrodingerPropagation
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteGraphSchrodingerPropagation.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteGraphSchrodingerPropagation.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteGraphSchrodingerPropagation.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteGraphSchrodingerPropagation.c --json
+warning: .\.\.\.\CRPCRD\FiniteGraphSchrodingerPropagation.lean:341:5: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+error: .\.\.\.\CRPCRD\FiniteGraphSchrodingerPropagation.lean:488:18: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ∑' (m : ℕ), f (m + r) i j
+n : ℕ
+G : FiniteGraphP124Distance n
+H : Matrix (Fin n) (Fin n) ℂ
+hlocal : ∀ (i j : Fin n), H i j ≠ 0 → G.dist i j ≤ 1
+r : ℕ
+i j : Fin n
+hr : r ≤ G.dist i j
+f : ℕ → Matrix (Fin n) (Fin n) ℂ := fun m => (↑m.factorial)⁻¹ • H ^ m
+hs : HasSum f (NormedSpace.exp ℂ H)
+hshift : Summable fun m => f (m + r)
+hsplit : ∑ i ∈ Finset.range r, f i + ∑' (i : ℕ), f (i + r) = ∑' (i : ℕ), f i
+hentry : (fun X => X i j) (∑ i ∈ Finset.range r, f i + ∑' (i : ℕ), f (i + r)) = (fun X => X i j) (NormedSpace.exp ℂ H)
+ev₁ : Matrix (Fin n) (Fin n) ℂ →L[ℂ] Fin n → ℂ := ContinuousLinearMap.proj i
+ev₂ : (Fin n → ℂ) →L[ℂ] ℂ := ContinuousLinearMap.proj j
+ev : Matrix (Fin n) (Fin n) ℂ →L[ℂ] ℂ := ev₂.comp ev₁
+hev : ev (∑' (z : ℕ), f (z + r)) = ∑' (z : ℕ), ev (f (z + r))
+hev' : (∑' (m : ℕ), f (m + r)) i j = ∑' (m : ℕ), f (m + r) i j
+⊢ NormedSpace.exp ℂ H i j = ∑' (m : ℕ), (↑(m + r).factorial)⁻¹ • (H ^ (m + r)) i j
+error: Lean exited with code 1
+✖ [6772/6809] Building CRPCRD.FiniteQubitSU2Action
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteQubitSU2Action.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteQubitSU2Action.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteQubitSU2Action.c --json
 info: .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean:137:4: Try this: ring_nf
 error: .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean:136:2: unsolved goals
@@ -406,4 +431,4 @@ hdet : (↑U).det = 1
 hdet' : ↑U 0 0 * ↑U 1 1 - ↑U 0 1 * ↑U 1 0 = 1
 ⊢ 0 = if 1 = (0, 1) then 1 else if 1 = (1, 0) then -1 else 0
 error: Lean exited with code 1
-⡿ [6774/6809] Running CRPCRD.FiniteQubitPauliTensor (+ 5 more)
+⣻ [6775/6809] Running CRPCRD.FiniteQubitPauliTensor (+ 4 more)
