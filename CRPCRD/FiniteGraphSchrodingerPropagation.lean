@@ -262,9 +262,10 @@ theorem finiteGraphP123_regionComplementBalance
       (∑ i ∈ Rᶜ, finiteQuantumDensityDerivative H ψ i) = 0 := by
   exact finiteQuantumDensityRate_region_complement H ψ hH R
 
-/-- A finite graph-distance structure, with distance measured in
-numbers of edges. The triangle inequality is the only metric property
-needed by the matrix-power argument. -/
+/-- A finite natural-valued distance-like function. The matrix-power
+argument uses only zero diagonal and the triangle inequality; symmetry
+and separation are not required here. To instantiate the paper's
+undirected graph distance, supply its usual metric properties as well. -/
 structure FiniteGraphP124Distance (n : ℕ) where
   dist : Fin n → Fin n → ℕ
   dist_self : ∀ i, dist i i = 0
