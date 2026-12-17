@@ -396,6 +396,17 @@ note: this linter can be disabled with `set_option linter.unusedTactic false`
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteQubitTensorSU2Action.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteQubitTensorSU2Action.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteQubitTensorSU2Action.c --json
 warning: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:148:7: unused variable `j`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-error: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:286:10: simp made no progress
+error: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:294:12: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  b - 2*c ≤ -1
+  a ≥ 0
+  a - b ≥ 1
+  a - 2*c ≤ -1
+where
+ a := ↑↑⟨2 * ↑j + 1, ⋯⟩
+ b := ↑↑⟨1 + 2 * ↑j, ⋯⟩
+ c := ↑k
 error: Lean exited with code 1
-⣽ [6775/6809] Running CRPCRD.FiniteQubitPauliTensor (+ 4 more)
+⣟ [6775/6809] Running CRPCRD.FiniteQubitPauliTensor (+ 4 more)
