@@ -283,8 +283,9 @@ theorem finiteQubitPairing_actionTerm_factorization
           intro j hj
           simp only [finiteQubitPairingIndexEquiv_apply]
           rw [show (Finset.univ : Finset (Fin 2)) = {0, 1} by decide]
-          simp only [Finset.prod_insert, Finset.mem_singleton,
-            Finset.prod_singleton]
+          rw [Finset.prod_insert
+            (by decide : (0 : Fin 2) ∉ ({1} : Finset (Fin 2)))]
+          rw [Finset.prod_singleton]
           simp only [Fin.val_zero, Fin.val_one, Nat.add_zero]
           have hidx :
               (⟨1 + 2 * j.val, by omega⟩ : Fin (2 * k)) =
