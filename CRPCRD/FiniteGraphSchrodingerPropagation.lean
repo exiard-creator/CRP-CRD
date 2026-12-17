@@ -460,7 +460,7 @@ theorem finiteGraphP124_matrixExp_entry_eq_tail
     (r : ℕ) (i j : Fin n) (hr : r ≤ G.dist i j) :
     finiteGraphP124MatrixExp H i j =
       ∑' m : ℕ, ((Nat.factorial (m + r) : ℝ)⁻¹) • (H ^ (m + r)) i j := by
-  change (NormedSpace.exp ℚ H) i j = _
+  change (NormedSpace.exp ℂ H) i j = _
   let f : ℕ → Matrix (Fin n) (Fin n) ℂ :=
     fun m => ((Nat.factorial m : ℝ)⁻¹) • H ^ m
   have hs : HasSum f (NormedSpace.exp ℂ H) := by
