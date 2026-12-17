@@ -25,20 +25,24 @@ H_occ = Σ_q π_q P_qᵀ W_q P_q and
 b_occ = Σ_q π_q P_qᵀ W_q(P_q c_q+e_q). In particular π_q = 0
 removes a certified-occluded view.
 
-This module formalizes the exact finite residual-objective
-expansions (including their X-independent constants), the resulting
-normal equations and square-completion identities, and sufficient
-geometric nondegeneracy conditions. In particular, two positively
-weighted (or positively visible) nonparallel unit ray directions
-suffice for strict positive definiteness. The coercivity constant is
-identified with the least eigenvalue of the transported real
-self-adjoint operator using Mathlib's finite-dimensional
-`LinearMap.IsSymmetric.eigenvalues` and eigenvector-basis API;
-the resulting square-root norm bound and its divided form are stated.
-The Gaussian part is an algebraic independent-score covariance model:
-finite additivity of per-ray score covariance gives covariance H⁻¹,
-without a probability-density or Gaussian-integration formalization.
-The code has not been build-verified.
+This module formalizes the finite ℝ³ objectives (44) and (47),
+their exact constant-term expansions, the normal equations (45) and
+(48), and the finite square-completion identities. The uniqueness
+statements retain positive definiteness as an explicit hypothesis;
+the two-nonparallel-ray condition is only a sufficient geometric
+criterion for deriving it, not a replacement for the paper's
+nondegeneracy condition. The coercivity constant is the minimum of
+all three eigenvalues of the transported real self-adjoint operator.
+Mathlib 4.19.0 does not order the eigenvector basis: its
+`eigenvectorBasis` and `eigenvalues` documentation explicitly leaves
+the ordering TODO. The definition therefore takes a minimum over all
+three entries, and the Rayleigh, coercivity, and positivity proofs
+use that minimum rather than a fixed index.
+The Gaussian part is an algebraic independent-score covariance
+interface: additivity of per-view score covariance is supplied as a
+model hypothesis. It does not derive statistical independence,
+Gaussian likelihoods, or the covariance identity from a probability
+density. The code has not been build-verified.
 
 Remark 6.5 is respected: posterior-visibility weighting is not
 identified with exact marginalization of a binary-occlusion mixture.
