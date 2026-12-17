@@ -809,7 +809,7 @@ def finiteQubitZeroPositionsEquivOnePositions
         intro hz
         exact hdiff (i.2.trans hz.symm)
       have hval := x (finiteQubitPairingPartnerEquiv k i.1)
-      fin_cases hval <;> simp_all
+      fin_cases hval <;> simp [hnot]
     ⟩
   invFun i :=
     ⟨finiteQubitPairingPartnerEquiv k i.1, by
@@ -2294,13 +2294,13 @@ theorem finiteQubitPerfectPairingSinglet_DyckWord_ne_zero
           (P.indexEquiv (j, 0)) = 1 := by
       fin_cases
         finiteQubitPerfectPairingDyckWord P
-          (P.indexEquiv (j, 0)) <;> simp_all
+          (P.indexEquiv (j, 0)) <;> simp [h, hbits]
     have hzero :
         finiteQubitPerfectPairingDyckWord P
           (P.indexEquiv (j, 1)) = 0 := by
       fin_cases
         finiteQubitPerfectPairingDyckWord P
-          (P.indexEquiv (j, 1)) <;> simp_all
+          (P.indexEquiv (j, 1)) <;> simp [hone, hbits]
     simp [hone, hzero]
 
 /-- The prefix counts used in the Dyck condition. -/
@@ -2348,7 +2348,7 @@ theorem finiteQubitPerfectPairingDyckWord_total_balance
         have := h
         simp [w, hz] at this
       have hone : w i.1 = 1 := by
-        fin_cases w i.1 <;> simp_all
+        fin_cases w i.1 <;> simp [hne]
       simpa [w, hone] using h⟩
     left_inv i := by
       apply Subtype.ext
