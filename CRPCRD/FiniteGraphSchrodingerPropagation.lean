@@ -441,12 +441,12 @@ noncomputable local instance instFiniteGraphP124MatrixNormedRing {n : ℕ} :
   Matrix.linftyOpNormedRing
 
 noncomputable local instance instFiniteGraphP124MatrixNormedAlgebra {n : ℕ} :
-    NormedAlgebra ℚ (Matrix (Fin n) (Fin n) ℂ) :=
+    NormedAlgebra ℂ (Matrix (Fin n) (Fin n) ℂ) :=
   Matrix.linftyOpNormedAlgebra
 
 noncomputable def finiteGraphP124MatrixExp {n : ℕ}
     (H : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=
-  NormedSpace.exp ℚ H
+  NormedSpace.exp ℂ H
 
 /-- Proposition 12.4, equation (138), finite-matrix form. If the
 matrix is supported on the diagonal and one-edge transitions, then
@@ -463,14 +463,16 @@ theorem finiteGraphP124_matrixExp_entry_eq_tail
   change (NormedSpace.exp ℚ H) i j = _
   let f : ℕ → Matrix (Fin n) (Fin n) ℂ :=
     fun m => ((Nat.factorial m : ℝ)⁻¹) • H ^ m
-  have hs : HasSum f (NormedSpace.exp ℚ H) := by
-    simpa [f] using (NormedSpace.exp_series_hasSum_exp' (𝕂 := ℚ) H)
+  have hs : HasSum f (NormedSpace.exp ℂ H) := by
+    simpa [f] using (NormedSpace.exp_series_hasSum_exp' (𝕂 := ℂ) H)
   have hshift : Summable (fun m : ℕ => f (m + r)) :=
     (summable_nat_add_iff r).mpr hs.summable
   have hsplit := hs.summable.sum_add_tsum_nat_add r
   have hentry := congrArg (fun X : Matrix (Fin n) (Fin n) ℂ => X i j) hsplit
   rw [hs.tsum_eq] at hentry
-  rw [Matrix.tsum_apply hshift i j] at hentry
+  have hshift_ij : Summable (fun m : ℕ => f (m + r) i j) :=
+    (Pi.summable.mp hshift.summable) i j
+  rw [Pi.tsum_apply hshift_ij] at hentry
   simp only [Matrix.add_apply, Matrix.sum_apply, Matrix.smul_apply] at hentry
   have hlow :
       (∑ m ∈ Finset.range r, ((Nat.factorial m : ℝ)⁻¹) • (H ^ m) i j) = 0 := by
@@ -502,7 +504,10 @@ theorem finiteGraphP124_matrixPower_entry_norm_le
           ‖(H ^ m) i j‖₊ ≤
             ∑ k : Fin (n + 1), ‖(H ^ m) i k‖₊ :=
         Finset.single_le_sum
-          (fun k hk => zero_le _) (Finset.mem_univ j)
+          (s := Finset.univ)
+          (f := fun k : Fin (n + 1) => ‖(H ^ m) i k‖₊)
+          (fun k hk => zero_le (‖(H ^ m) i k‖₊))
+          (Finset.mem_univ j)
       have hsup := Finset.le_sup (s := (Finset.univ : Finset (Fin (n + 1))))
         (f := fun i : Fin (n + 1) => ∑ k : Fin (n + 1), ‖(H ^ m) i k‖₊)
         (Finset.mem_univ i)
