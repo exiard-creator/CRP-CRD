@@ -195,18 +195,16 @@ theorem finiteQubitPairing_sum_prod (k : Nat)
           intro y
           simp only [finiteQubitPairingBitStringEquiv_apply]
     _ = ∏ j : Fin k, ∑ h : Fin 2 → Fin 2, f j (h 0) (h 1) := by
-          change
-            (∑ g : Fin k → Fin 2 → Fin 2,
-              ∏ j : Fin k,
-                (fun h : Fin 2 → Fin 2 => f j (h 0) (h 1)) (g j)) = _
-          rw [← Finset.prod_univ_sum]
-          simp
+          exact (Fintype.prod_sum
+            (fun j : Fin k => fun h : Fin 2 → Fin 2 =>
+              f j (h 0) (h 1))).symm
     _ = ∏ j : Fin k, ∑ a : Fin 2, ∑ b : Fin 2, f j a b := by
           apply Finset.prod_congr rfl
           intro j hj
-          exact Fintype.sum_equiv finiteQubitPairBitsEquiv _ _ (by
-            intro h
-            rfl)
+          exact Fintype.sum_equiv finiteQubitPairBitsEquiv
+            (fun h : Fin 2 → Fin 2 => f j (h 0) (h 1))
+            (fun p : Fin 2 × Fin 2 => f j p.1 p.2)
+            (by intro h; rfl)
 
 
 /-- Rewrite the componentwise matrix coefficient multiplied by the
@@ -248,14 +246,14 @@ theorem finiteQubitPairing_actionTerm_factorization
            else if y ⟨2 * j.val, by omega⟩ = 0 then 1 else -1) := by
             congr 1
             rw [Fintype.prod_equiv
-              (finiteQubitPairingIndexEquiv k)
+              (finiteQubitPairingIndexEquiv k).symm
               (fun i : Fin (2 * k) =>
                 (U : Matrix (Fin 2) (Fin 2) ℂ) (x i) (y i))
               (fun p : Fin k × Fin 2 =>
                 (U : Matrix (Fin 2) (Fin 2) ℂ)
                   (x (finiteQubitPairingIndexEquiv k p))
                   (y (finiteQubitPairingIndexEquiv k p)))
-              (by intro p; rfl)]
+              (by intro i; simp)]
             simp only [Fintype.prod_prod_type]
     _ = ∏ j : Fin k,
         ((U : Matrix (Fin 2) (Fin 2) ℂ)
@@ -272,8 +270,10 @@ theorem finiteQubitPairing_actionTerm_factorization
           intro j hj
           simp only [finiteQubitPairingIndexEquiv_apply,
             finiteTwoQubitSU2Singlet]
-          fin_cases (y ⟨2 * j.val, by omega⟩) <;>
-            fin_cases (y ⟨2 * j.val + 1, by omega⟩) <;> norm_num
+          generalize ha : y ⟨2 * j.val, by omega⟩ = a
+          generalize hb : y ⟨2 * j.val + 1, by omega⟩ = b
+          fin_cases a <;> fin_cases b <;>
+            simp [ha, hb, finiteTwoQubitSU2Singlet]
 
 
 
@@ -284,8 +284,8 @@ pairwise, separates the finite sum by adjacent pairs, and applies the
 two-qubit singlet contraction independently at every pair. -/
 theorem finiteQubitStandardPairingSinglet_invariant
     (k : Nat) (U : FiniteQubitSU2) :
-    finiteQubitDiagonalSU2Matrix (2 * k) U *ᵥ
-        finiteQubitStandardPairingSinglet k =
+    Matrix.mulVec (finiteQubitDiagonalSU2Matrix (2 * k) U)
+        (finiteQubitStandardPairingSinglet k) =
       finiteQubitStandardPairingSinglet k := by
   classical
   ext x
