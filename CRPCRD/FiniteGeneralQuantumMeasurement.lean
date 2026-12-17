@@ -183,7 +183,7 @@ theorem finiteGeneralPOVMReadout_sum
       (∑ k, M.effects k) *ᵥ ψ = ∑ k, M.effects k *ᵥ ψ := by
     ext i
     simp only [Matrix.mulVec, dotProduct, Finset.sum_apply]
-    simp_rw [Finset.sum_mul]
+    rw [Finset.sum_mul]
     rw [Finset.sum_comm]
   rw [← hdot (star ψ) (fun k => M.effects k *ᵥ ψ)]
   rw [← hsum]
