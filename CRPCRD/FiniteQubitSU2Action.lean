@@ -55,7 +55,7 @@ theorem finiteTwoQubitDiagonalSU2Action_one
   rcases x with ⟨i, j⟩
   fin_cases i <;> fin_cases j <;>
     simp [finiteTwoQubitDiagonalSU2Action, Matrix.mulVec,
-      Matrix.kronecker, Fin.sum_univ_succ]
+      Matrix.kronecker, Matrix.kroneckerMap, Fin.sum_univ_succ]
 
 /-- The mixed-product identity for the diagonal Kronecker action:
 (UV) ⊗ (UV) = (U ⊗ U)(V ⊗ V). -/
@@ -88,16 +88,21 @@ theorem finiteTwoQubitDiagonalSU2Action_mul
         (finiteTwoQubitDiagonalSU2Action V ψ) := by
   simp only [finiteTwoQubitDiagonalSU2Action]
   rw [finiteTwoQubitDiagonalSU2Action_kronecker_mul]
-  exact Matrix.mulVec_mulVec _ _ _
+  exact Matrix.mulVec_mulVec
+    (Matrix.kronecker (U : Matrix (Fin 2) (Fin 2) ℂ)
+      (U : Matrix (Fin 2) (Fin 2) ℂ))
+    (Matrix.kronecker (V : Matrix (Fin 2) (Fin 2) ℂ)
+      (V : Matrix (Fin 2) (Fin 2) ℂ))
+    ψ
 
 /-- The unnormalized computational two-qubit singlet
 |01⟩ − |10⟩ in pair-indexed tensor coordinates. -/
 def finiteTwoQubitSU2Singlet : FiniteTwoQubitTensorState :=
   fun x => if x = (0, 1) then 1 else if x = (1, 0) then -1 else 0
 
+set_option maxHeartbeats 1000000 in
 /-- Coordinate formula for the diagonal action on the singlet.
 The antisymmetric two-index expression is the 2×2 determinant. -/
-set_option maxHeartbeats 1000000 in
 theorem finiteTwoQubitDiagonalSU2Action_singlet_apply
     (U : FiniteQubitSU2) (i j : Fin 2) :
     finiteTwoQubitDiagonalSU2Action U finiteTwoQubitSU2Singlet (i, j) =
@@ -107,13 +112,13 @@ theorem finiteTwoQubitDiagonalSU2Action_singlet_apply
           (U : Matrix (Fin 2) (Fin 2) ℂ) j 0 := by
   classical
   fin_cases i <;> fin_cases j <;>
-    simp only [finiteTwoQubitDiagonalSU2Action, finiteTwoQubitSU2Singlet,
-      Matrix.mulVec, Matrix.kronecker, Fin.sum_univ_succ,
-      Fin.zero_eta, Fin.isValue, ite_true, ite_false] <;> ring
+    simp [finiteTwoQubitDiagonalSU2Action, finiteTwoQubitSU2Singlet,
+      Matrix.mulVec, Matrix.kronecker, Matrix.kroneckerMap,
+      Fin.sum_univ_succ, Fin.zero_eta, Fin.isValue] <;> ring
 
+set_option maxHeartbeats 1000000 in
 /-- Every SU(2) element fixes the two-qubit singlet. The proof uses
 det(U)=1, which is the special-unitary condition. -/
-set_option maxHeartbeats 1000000 in
 theorem finiteTwoQubitDiagonalSU2Action_singlet
     (U : FiniteQubitSU2) :
     finiteTwoQubitDiagonalSU2Action U finiteTwoQubitSU2Singlet =
@@ -125,7 +130,7 @@ theorem finiteTwoQubitDiagonalSU2Action_singlet
   rcases x with ⟨i, j⟩
   rw [finiteTwoQubitDiagonalSU2Action_singlet_apply]
   fin_cases i <;> fin_cases j <;>
-    simp only [finiteTwoQubitSU2Singlet, Matrix.det_fin_two,
-      hdet, Fin.zero_eta, Fin.isValue, ite_true, ite_false] <;> ring
+    simp [finiteTwoQubitSU2Singlet, Matrix.det_fin_two,
+      hdet, Fin.zero_eta, Fin.isValue] <;> ring
 
 end CRPCRD
