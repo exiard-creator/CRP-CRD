@@ -177,7 +177,8 @@ theorem finiteGeneralPOVMReadout_sum
   have hdot (u : ι → ℂ) (v : κ → (ι → ℂ)) :
       dotProduct u (∑ k, v k) = ∑ k, dotProduct u (v k) := by
     simp only [dotProduct, Finset.sum_apply]
-    rw [Finset.mul_sum, Finset.sum_comm]
+    simp_rw [Finset.mul_sum]
+    rw [Finset.sum_comm]
   have hsum :
       (∑ k, M.effects k) *ᵥ ψ = ∑ k, M.effects k *ᵥ ψ := by
     ext i
@@ -187,7 +188,7 @@ theorem finiteGeneralPOVMReadout_sum
   rw [← hdot (star ψ) (fun k => M.effects k *ᵥ ψ)]
   rw [← hsum]
   rw [M.normalized]
-  simp
+  simp [dotProduct]
 
 /-- The square-root Kraus operator associated with an effect. -/
 def finiteGeneralKraus
