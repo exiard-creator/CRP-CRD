@@ -280,7 +280,7 @@ theorem finiteQubitPairing_actionTerm_factorization
               (⟨1 + 2 * j.val, by omega⟩ : Fin (2 * k)) =
                 ⟨2 * j.val + 1, by omega⟩ := by
             apply Fin.ext
-            simp
+            omega
           rw [hidx]
           generalize ha : y ⟨2 * j.val, by omega⟩ = a
           generalize hb : y ⟨2 * j.val + 1, by omega⟩ = b
