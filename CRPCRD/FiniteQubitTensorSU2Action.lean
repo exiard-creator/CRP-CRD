@@ -278,7 +278,8 @@ theorem finiteQubitPairing_actionTerm_factorization
           generalize ha : y ⟨2 * j.val, by omega⟩ = a
           generalize hb : y ⟨2 * j.val + 1, by omega⟩ = b
           fin_cases a <;> fin_cases b <;>
-            simp [ha, hb, finiteTwoQubitSU2Singlet]
+            simp [ha, hb, finiteTwoQubitSU2Singlet, Fin.ext_iff] <;>
+            congr 1 <;> apply Fin.ext <;> omega
 
 
 
