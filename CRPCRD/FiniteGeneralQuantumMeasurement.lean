@@ -321,17 +321,17 @@ theorem finiteGeneralConditionalState_normSq
       (finiteGeneralConditionalState M k ψ hp)) = 1 := by
   let p := finiteGeneralPOVMReadout M k ψ
   let c : ℂ := (1 / Real.sqrt p : ℂ)
-  have hc : star c * c = (((Real.sqrt p)⁻¹ ^ 2 : ℝ) : ℂ) := by
-    simp [c, Complex.star_def]
   have hsqrt : Real.sqrt p ≠ 0 :=
     ne_of_gt (Real.sqrt_pos.2 hp)
+  have hc : star c * c = (((Real.sqrt p)⁻¹ ^ 2 : ℝ) : ℂ) := by
+    simp [c, Complex.star_def, div_eq_mul_inv, ← inv_pow]
   have hsector := finiteGeneralNaimark_sector_normSq M ψ k
   unfold finiteGeneralConditionalState
   rw [star_smul, dotProduct_smul, smul_dotProduct]
   change Complex.re
-    (star c * (c *
+    ((star c * c) *
       dotProduct (star (finiteGeneralNaimarkLift M ψ k))
-        (finiteGeneralNaimarkLift M ψ k))) = 1
+        (finiteGeneralNaimarkLift M ψ k)) = 1
   rw [← mul_assoc, hc, Complex.re_ofReal_mul, hsector]
   have hsquare : Real.sqrt p ^ 2 = p :=
     Real.sq_sqrt (le_of_lt hp)
@@ -371,8 +371,10 @@ def finiteDiagonalEffect2_asGeneral
     apply Matrix.PosSemidef.diagonal
     intro i
     fin_cases i
-    · exact_mod_cast (sub_nonneg.mpr E.e0_le_one)
-    · exact_mod_cast (sub_nonneg.mpr E.e1_le_one)
+    · simpa [Matrix.diagonal] using
+        (show (0 : ℝ) ≤ 1 - E.e0 from sub_nonneg.mpr E.e0_le_one)
+    · simpa [Matrix.diagonal] using
+        (show (0 : ℝ) ≤ 1 - E.e1 from sub_nonneg.mpr E.e1_le_one)
 
 /-- The general matrix effect reproduces the first diagonal-effect
 eigenvalue on the first computational basis vector. -/
