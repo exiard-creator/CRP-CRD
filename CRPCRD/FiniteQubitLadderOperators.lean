@@ -484,7 +484,7 @@ theorem finiteQubitInnerProduct_self_re
   rw [Complex.re_sum]
   apply Finset.sum_congr rfl
   intro x hx
-  simp [Complex.mul_re, star_re, star_im]
+  simp [Complex.mul_re, Complex.conj_re, Complex.conj_im]
   <;> ring
 
 /-- The norm identity associated with the E/F adjoint pair:
