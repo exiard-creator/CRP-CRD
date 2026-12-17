@@ -1317,8 +1317,11 @@ theorem finiteVec3EuclideanOperator_isSymmetric
   rw [finiteVec3EuclideanEquiv_inner, finiteVec3EuclideanEquiv_inner]
   exact hself _ _
 
-/-- Rayleigh lower bound by the least eigenvalue in Mathlib's sorted
-finite-dimensional self-adjoint eigenvalue list. -/
+/-- Intended Rayleigh lower bound using the final entry of Mathlib's
+finite-dimensional self-adjoint eigenvalue list. In Mathlib 4.19.0
+this list is not specified to be sorted, so the least-eigenvalue
+inequality remains unresolved without changing the definition or
+adding an ordering hypothesis. -/
 theorem finiteVec3EuclideanOperator_rayleigh_lower_bound
     (T : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] EuclideanSpace ℝ (Fin 3))
     (hT : T.IsSymmetric) (v : EuclideanSpace ℝ (Fin 3)) :
@@ -1355,17 +1358,18 @@ theorem finiteVec3EuclideanOperator_rayleigh_lower_bound
       exact mul_le_mul_of_nonneg_right (hmin i) (sq_nonneg (c i))
     _ = inner (T v) v := hquadratic.symm
 
-/-- The least eigenvalue of a finite real self-adjoint Vec3
-information operator, indexed by the final entry of Mathlib's
-decreasing eigenvalue list. -/
+/-- The eigenvalue at the final index of Mathlib's finite-dimensional
+self-adjoint eigenvalue list. Mathlib 4.19.0 does not guarantee that
+this final entry is the least eigenvalue. -/
 noncomputable def finiteVec3SmallestEigenvalue
     (H : Vec3 →ₗ[ℝ] Vec3)
     (hself : ∀ u v, dot3 (H u) v = dot3 u (H v)) : ℝ :=
   (finiteVec3EuclideanOperator_isSymmetric H hself).eigenvalues
     (by norm_num : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3) 2
 
-/-- The least eigenvalue is a coercivity constant for the original
-dot3 quadratic form. -/
+/-- Intended least-eigenvalue coercivity bound for the original
+dot3 quadratic form; this requires the final eigenvalue index to be
+a least eigenvalue. -/
 theorem finiteVec3SmallestEigenvalue_coercive
     (H : Vec3 →ₗ[ℝ] Vec3)
     (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
