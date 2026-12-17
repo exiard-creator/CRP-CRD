@@ -389,124 +389,25 @@ warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: this tact
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: 'decide' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-✖ [6771/6809] Building CRPCRD.FiniteGraphSchrodingerPropagation
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteGraphSchrodingerPropagation.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteGraphSchrodingerPropagation.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteGraphSchrodingerPropagation.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteGraphSchrodingerPropagation.c --json
-warning: .\.\.\.\CRPCRD\FiniteGraphSchrodingerPropagation.lean:341:5: unused variable `h`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-error: .\.\.\.\CRPCRD\FiniteGraphSchrodingerPropagation.lean:488:18: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  (∑' (m : ℕ), f (m + r)) i j
-n : ℕ
-G : FiniteGraphP124Distance n
-H : Matrix (Fin n) (Fin n) ℂ
-hlocal : ∀ (i j : Fin n), H i j ≠ 0 → G.dist i j ≤ 1
-r : ℕ
-i j : Fin n
-hr : r ≤ G.dist i j
-f : ℕ → Matrix (Fin n) (Fin n) ℂ := fun m => (↑m.factorial)⁻¹ • H ^ m
-hs : HasSum f (NormedSpace.exp ℂ H)
-hshift : Summable fun m => f (m + r)
-hsplit : ∑ i ∈ Finset.range r, f i + ∑' (i : ℕ), f (i + r) = ∑' (i : ℕ), f i
-hentry : (fun X => X i j) (∑ i ∈ Finset.range r, f i + ∑' (i : ℕ), f (i + r)) = (fun X => X i j) (NormedSpace.exp ℂ H)
-ev₁ : Matrix (Fin n) (Fin n) ℂ →L[ℂ] Fin n → ℂ := ContinuousLinearMap.proj i
-ev₂ : (Fin n → ℂ) →L[ℂ] ℂ := ContinuousLinearMap.proj j
-ev : Matrix (Fin n) (Fin n) ℂ →L[ℂ] ℂ := ev₂.comp ev₁
-hev : ev (∑' (z : ℕ), f (z + r)) = ∑' (z : ℕ), ev (f (z + r))
-hev' : (∑' (m : ℕ), f (m + r)) i j = ∑' (m : ℕ), f (m + r) i j
-⊢ NormedSpace.exp ℂ H i j = ∑' (m : ℕ), (↑(m + r).factorial)⁻¹ • (H ^ (m + r)) i j
-error: Lean exited with code 1
-✖ [6772/6809] Building CRPCRD.FiniteTensorCoordinates
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteTensorCoordinates.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteTensorCoordinates.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteTensorCoordinates.c --json
-error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:42:42: unsolved goals
-case h.mk
-m n : ℕ
-ψ : FiniteTensorAmplitude m n
-i : Fin m
-j : Fin n
-⊢ ψ (i, j) = ∑ x, ∑ x_1, if i = x ∧ j = x_1 then ψ (x, x_1) else 0
-error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:65:63: unsolved goals
-m n : ℕ
-u u' : FiniteAmplitude m
-v v' : FiniteAmplitude n
-⊢ ∑ x, ∑ x_1, u' x * (v' x_1 * ((starRingEnd ℂ) (u x) * (starRingEnd ℂ) (v x_1))) =
-    (∑ x, u' x * (starRingEnd ℂ) (u x)) * ∑ x, v' x * (starRingEnd ℂ) (v x)
-error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:100:45: unsolved goals
-m n : ℕ
-K : Type u_1
-inst✝¹ : AddCommGroup K
-inst✝ : Module ℂ K
-f : FiniteBilinearComposition m n K
-i : Fin m
-j : Fin n
-⊢ (∑ x, ∑ x_1, if x = i ∧ x_1 = j then (f fun k => if k = x then 1 else 0) fun k => if k = x_1 then 1 else 0 else 0) =
-    (f fun k => if k = i then 1 else 0) fun k => if k = j then 1 else 0
-error: Lean exited with code 1
-✖ [6774/6809] Building CRPCRD.FiniteQubitSU2Action
+✖ [6771/6809] Building CRPCRD.FiniteQubitSU2Action
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteQubitSU2Action.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteQubitSU2Action.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteQubitSU2Action.c --json
-info: .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean:137:52: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean:137:52: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean:137:52: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean:126:34: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean:136:2: unsolved goals
 case h.mk.«0».«0»
 U : ↥FiniteQubitSU2
 hdet : (↑U).det = 1
 hdet' : ↑U 0 0 * ↑U 1 1 - ↑U 0 1 * ↑U 1 0 = 1
-⊢ 0 = if 0 = (0, 1) then 1 else if 0 = (1, 0) then -1 else 0
-
-case h.mk.«1».«0»
+⊢ ↑U 0 0 * ↑U 0 1 - ↑U 0 1 * ↑U 0 0 = if 0 = (0, 1) then 1 else if 0 = (1, 0) then -1 else 0
+error: .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean:137:2: unsolved goals
+case h.mk.«0».«1»
 U : ↥FiniteQubitSU2
 hdet : (↑U).det = 1
 hdet' : ↑U 0 0 * ↑U 1 1 - ↑U 0 1 * ↑U 1 0 = 1
-⊢ ↑U 1 0 * ↑U 0 1 - ↑U 1 1 * ↑U 0 0 = -1
-
+⊢ ↑U 0 0 * ↑U 1 1 - ↑U 0 1 * ↑U 1 0 = 1
+error: .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean:140:2: unsolved goals
 case h.mk.«1».«1»
 U : ↥FiniteQubitSU2
 hdet : (↑U).det = 1
 hdet' : ↑U 0 0 * ↑U 1 1 - ↑U 0 1 * ↑U 1 0 = 1
-⊢ 0 = if 1 = (0, 1) then 1 else if 1 = (1, 0) then -1 else 0
+⊢ ↑U 1 0 * ↑U 1 1 - ↑U 1 1 * ↑U 1 0 = if 1 = (0, 1) then 1 else if 1 = (1, 0) then -1 else 0
 error: Lean exited with code 1
-✖ [6777/6809] Building CRPCRD.FiniteGeneralQuantumMeasurement
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteGeneralQuantumMeasurement.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteGeneralQuantumMeasurement.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteGeneralQuantumMeasurement.c --json
-info: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:111:25: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
-∑ j ∈ s, M.effects j
-info: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:121:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
-∑ j ∈ (Finset.univ.erase k), M.effects j
-info: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:124:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
-∑ j ∈ (Finset.univ.erase k), M.effects j
-info: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:125:10: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
-∑ j ∈ (Finset.univ : Finset κ), M.effects j
-info: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:129:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
-∑ j ∈ (Finset.univ.erase k), M.effects j
-error: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:180:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  ?a * ∑ i ∈ ?s, ?f i
-ι : Type u_1
-inst✝³ : Fintype ι
-inst✝² : DecidableEq ι
-κ : Type u_2
-inst✝¹ : Fintype κ
-inst✝ : DecidableEq κ
-M : FiniteGeneralPOVM ι κ
-ψ u : ι → ℂ
-v : κ → ι → ℂ
-⊢ ∑ i, u i * (∑ k, v k) i = ∑ x, ∑ i, u i * v x i
-error: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:183:4: invalid field 'map_sum', the environment does not contain 'AddMonoidHom.map_sum'
-  Matrix.mulVec.addMonoidHomLeft ψ
-has type
-  Matrix ?m.28791 ι ℂ →+ ?m.28791 → ℂ
-warning: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:242:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteGeneralPointerProjection_idempotent':
-  [Fintype ι]
-  [DecidableEq ι]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype ι] [DecidableEq ι] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:254:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteGeneralPointerProjection_orthogonal':
-  [Fintype ι]
-  [DecidableEq ι]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype ι] [DecidableEq ι] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:315:5: unused variable `hp`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-warning: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:391:28: `Matrix.dotProduct` has been deprecated: use `dotProduct` instead
-warning: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:400:28: `Matrix.dotProduct` has been deprecated: use `dotProduct` instead
-error: Lean exited with code 1
-⣯ [6804/6809] Running CRPCRD.FiniteQubitPauliTensor (+ 2 more)
+⣟ [6774/6809] Running CRPCRD.FiniteQubitPauliTensor (+ 5 more)
