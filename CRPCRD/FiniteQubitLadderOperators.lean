@@ -1907,7 +1907,7 @@ theorem finiteQubitPerfectPairingSinglet_standard
     finiteQubitPerfectPairingSinglet
         (finiteQubitStandardPerfectPairing k) x =
       finiteQubitStandardPairingSinglet k x := by
-  simp [finiteQubitPerfectPairingSinglet,
+  simp only [finiteQubitPerfectPairingSinglet,
     finiteQubitStandardPerfectPairing,
     finiteQubitStandardPairingSinglet,
     finiteQubitPairingIndexEquiv_apply]
@@ -2034,7 +2034,7 @@ theorem finiteQubitLadderH_siteRelabel
     finiteQubitLadderH n (finiteQubitVectorRelabel e v) =
       finiteQubitVectorRelabel e (finiteQubitLadderH n v) := by
   funext x
-  simp [finiteQubitLadderH, finiteQubitVectorRelabel,
+  simp only [finiteQubitLadderH, finiteQubitVectorRelabel,
     finiteQubitSiteRelabel, finiteQubitZeroCount_siteRelabel,
     finiteQubitOneCount_siteRelabel]
 
@@ -2058,7 +2058,7 @@ theorem finiteQubitPerfectPairingSinglet_eq_relabelled_standard
       finiteQubitVectorRelabel
         (finiteQubitPerfectPairingSiteEquiv P)
         (finiteQubitStandardPairingSinglet k) x := by
-  simp [finiteQubitPerfectPairingSinglet,
+  simp only [finiteQubitPerfectPairingSinglet,
     finiteQubitVectorRelabel, finiteQubitSiteRelabel,
     finiteQubitStandardPairingSinglet,
     finiteQubitPerfectPairingSiteEquiv_apply]
