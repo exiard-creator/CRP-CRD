@@ -497,8 +497,7 @@ theorem finiteMultiviewRayObjective_eq_normalObjective_add_constant
               intro q hq
               ring
             _ = _ := by rw [Finset.mul_sum]
-        rw [hfactor]
-        ring]
+        rw [hfactor]]
   rw [← hH, ← hb]
   -- The preceding rewrites already normalize the scalar identity.
 
@@ -580,10 +579,11 @@ theorem finiteVisibilityRayInformation_quadratic
               (finiteRayTransverseProjection (D.direction q) e))
             (finiteRayTransverseProjection (D.direction q) e) := by
   simp only [finiteVisibilityRayInformation, LinearMap.sum_apply,
-    LinearMap.smul_apply]
+    LinearMap.smul_apply, LinearMap.comp_apply]
   rw [finiteMultiview_dot3_weighted_sum]
   apply Finset.sum_congr rfl
   intro q hq
+  congr 1
   exact finiteRayTransverseProjection_selfAdjoint
     (D.direction q)
     ((D.precision q).apply
@@ -869,6 +869,7 @@ theorem finiteVisibilityRayObjective_eq_normalObjective_add_constant
               intro q hq
               ring
             _ = _ := by rw [Finset.mul_sum]
+        simp only [← map_add]
         rw [hfactor]
         ring]
   rw [← hH, ← hb]
@@ -1361,7 +1362,7 @@ noncomputable def finiteVec3SmallestEigenvalue
     (H : Vec3 →ₗ[ℝ] Vec3)
     (hself : ∀ u v, dot3 (H u) v = dot3 u (H v)) : ℝ :=
   (finiteVec3EuclideanOperator_isSymmetric H hself).eigenvalues
-    (by simp) 2
+    (by norm_num : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3) 2
 
 /-- The least eigenvalue is a coercivity constant for the original
 dot3 quadratic form. -/
@@ -1398,8 +1399,8 @@ theorem finiteVec3SmallestEigenvalue_pos
     have hz' := congrArg E hz
     simpa using hz'
   have hpos := hpositive (E.symm (B 2)) he
-  have hpos' : 0 < inner ℝ (T (B 2)) (B 2) := by
-    change 0 < inner ℝ
+  have hpos' : 0 < inner (T (B 2)) (B 2) := by
+    change 0 < inner
       (E (H (E.symm (B 2)))) (E (E.symm (B 2)))
     rw [finiteVec3EuclideanEquiv_inner]
     simpa using hpos
@@ -1407,7 +1408,7 @@ theorem finiteVec3SmallestEigenvalue_pos
       T (B 2) = (hT.eigenvalues hn 2) • B 2 :=
     hT.apply_eigenvectorBasis hn 2
   have hinner :
-      inner ℝ (T (B 2)) (B 2) = hT.eigenvalues hn 2 := by
+      inner (T (B 2)) (B 2) = hT.eigenvalues hn 2 := by
     rw [heigen]
     simp [real_inner_smul_left, B.orthonormal.1 2]
   have hleast : 0 < hT.eigenvalues hn 2 := by
