@@ -287,11 +287,12 @@ theorem finiteQubitPairing_actionTerm_factorization
             (by decide : (0 : Fin 2) ∉ ({1} : Finset (Fin 2)))]
           rw [Finset.prod_singleton]
           simp only [Fin.val_zero, Fin.val_one, Nat.add_zero]
+          have hjlt : j.val < k := j.isLt
           have hidx :
               (⟨1 + 2 * j.val, by omega⟩ : Fin (2 * k)) =
                 ⟨2 * j.val + 1, by omega⟩ := by
             apply Fin.ext
-            omega
+            exact Nat.add_comm 1 (2 * j.val)
           rw [hidx]
           generalize ha : y ⟨2 * j.val, by omega⟩ = a
           generalize hb : y ⟨2 * j.val + 1, by omega⟩ = b
