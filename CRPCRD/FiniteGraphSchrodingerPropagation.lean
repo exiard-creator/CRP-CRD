@@ -474,10 +474,7 @@ theorem finiteGraphP124_matrixExp_entry_eq_tail
     (summable_nat_add_iff r).mpr hs.summable
   have hsplit := hs.summable.sum_add_tsum_nat_add r
   have hentry := congrArg (fun X : Matrix (Fin n) (Fin n) ℂ => X i j) hsplit
-  change
-    (∑ m ∈ Finset.range r, f m) i j +
-        (∑' m : ℕ, f (m + r)) i j =
-      (NormedSpace.exp ℂ H) i j at hentry
+  simp only [Matrix.add_apply] at hentry
   let ev₁ : Matrix (Fin n) (Fin n) ℂ →L[ℂ] (Fin n → ℂ) :=
     ContinuousLinearMap.proj i
   let ev₂ : (Fin n → ℂ) →L[ℂ] ℂ :=
