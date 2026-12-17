@@ -1360,9 +1360,11 @@ theorem finiteVec3EuclideanOperator_rayleigh_lower_bound
     exact hT.eigenvectorBasis_apply_self_apply hn v i
   have hreprnorm := B.repr.inner_map_map v v
   have hnorm : inner v v = ∑ i : Fin 3, c i ^ 2 := by
-    rw [← hreprnorm]
-    simp [c, EuclideanSpace.inner_eq_star_dotProduct, dotProduct,
-      pow_two]
+    calc
+      inner v v = inner (B.repr v) (B.repr v) := hreprnorm.symm
+      _ = ∑ i : Fin 3, c i ^ 2 := by
+        simp [c, EuclideanSpace.inner_eq_star_dotProduct, dotProduct,
+          pow_two]
   have hquadratic :
       inner (T v) v =
         ∑ i : Fin 3, hT.eigenvalues hn i * c i ^ 2 := by
@@ -1377,7 +1379,8 @@ theorem finiteVec3EuclideanOperator_rayleigh_lower_bound
         finiteVec3EuclideanEigenvalueMinimum T hT hn *
           ∑ i : Fin 3, c i ^ 2 := by rw [hnorm]
     _ ≤ ∑ i : Fin 3, hT.eigenvalues hn i * c i ^ 2 := by
-      exact Finset.sum_le_sum fun i hi =>
+      rw [Finset.mul_sum]
+      exact Finset.sum_le_sum (s := Finset.univ) fun i hi =>
         mul_le_mul_of_nonneg_right (hmin i) (sq_nonneg (c i))
     _ = inner (T v) v := hquadratic.symm
 
@@ -1404,9 +1407,15 @@ theorem finiteVec3SmallestEigenvalue_coercive
     (finiteVec3EuclideanOperator H)
     (finiteVec3EuclideanOperator_isSymmetric H hself)
     (finiteVec3EuclideanEquiv e)
-  have hspec' := hspec
-  simp only [finiteVec3EuclideanOperator,
-    finiteVec3EuclideanEquiv.apply_symm_apply] at hspec'
+  have hspec' :
+      finiteVec3EuclideanEigenvalueMinimum
+          (finiteVec3EuclideanOperator H)
+          (finiteVec3EuclideanOperator_isSymmetric H hself)
+          (by norm_num : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3) *
+        inner (finiteVec3EuclideanEquiv e) (finiteVec3EuclideanEquiv e) ≤
+      inner (finiteVec3EuclideanEquiv (H e))
+        (finiteVec3EuclideanEquiv e) := by
+    simpa [finiteVec3EuclideanOperator] using hspec
   rw [finiteVec3EuclideanEquiv_inner,
     finiteVec3EuclideanEquiv_inner] at hspec'
   simpa [finiteVec3SmallestEigenvalue, normSq3] using hspec'
@@ -1447,7 +1456,9 @@ theorem finiteVec3SmallestEigenvalue_pos
             hT.eigenvalues hn i * inner (B i) (B i) := by
           rw [heigen, real_inner_smul_left]
         _ = hT.eigenvalues hn i := by
-          rw [B.orthonormal.1 i]
+          have hunit : inner (B i) (B i) = 1 := by
+            simpa using B.orthonormal.1 i
+          rw [hunit]
           ring
     rw [hinner] at hpos'
     exact hpos'
