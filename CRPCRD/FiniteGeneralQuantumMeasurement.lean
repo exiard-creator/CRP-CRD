@@ -310,10 +310,10 @@ theorem finiteGeneralConditionalState_normSq
   unfold finiteGeneralConditionalState
   rw [star_smul, dotProduct_smul, smul_dotProduct]
   change Complex.re
-    (star c * c *
+    (star c * (c *
       dotProduct (star (finiteGeneralNaimarkLift M ψ k))
-        (finiteGeneralNaimarkLift M ψ k)) = 1
-  rw [hc, Complex.re_ofReal_mul, hsector]
+        (finiteGeneralNaimarkLift M ψ k))) = 1
+  rw [← mul_assoc, hc, Complex.re_ofReal_mul, hsector]
   have hsquare : Real.sqrt p ^ 2 = p :=
     Real.sq_sqrt (le_of_lt hp)
   field_simp [hsqrt]
