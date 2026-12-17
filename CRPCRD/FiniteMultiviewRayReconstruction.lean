@@ -1290,7 +1290,7 @@ theorem finiteVec3EuclideanEquiv_inner (u v : Vec3) :
     inner (finiteVec3EuclideanEquiv u)
       (finiteVec3EuclideanEquiv v) = dot3 u v := by
   simp [finiteVec3EuclideanEquiv, EuclideanSpace.inner_eq_star_dotProduct,
-    dotProduct, dot3]
+    dotProduct, dot3, Fin.sum_univ_succ]
   <;> ring
 
 /-- Transport a Vec3 endomorphism to the finite-dimensional Euclidean
