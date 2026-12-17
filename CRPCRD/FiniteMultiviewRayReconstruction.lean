@@ -1385,7 +1385,8 @@ theorem finiteVec3SmallestEigenvalue_pos
     (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
     (hpositive : ∀ e, e ≠ 0 → 0 < dot3 (H e) e) :
     0 < finiteVec3SmallestEigenvalue H hself := by
-  have hn : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
+  have hn : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by
+    norm_num
   let E := finiteVec3EuclideanEquiv
   let T := finiteVec3EuclideanOperator H
   let hT := finiteVec3EuclideanOperator_isSymmetric H hself
@@ -1397,21 +1398,21 @@ theorem finiteVec3SmallestEigenvalue_pos
     have hz' := congrArg E hz
     simpa using hz'
   have hpos := hpositive (E.symm (B 2)) he
-  have hpos' : 0 < inner (T (B 2)) (B 2) := by
-    change 0 < inner
-      (E (H (E.symm (B 2)))) (B 2)
-    rw [← E.apply_symm_apply (B 2)]
+  have hpos' : 0 < inner ℝ (T (B 2)) (B 2) := by
+    change 0 < inner ℝ
+      (E (H (E.symm (B 2)))) (E (E.symm (B 2)))
     rw [finiteVec3EuclideanEquiv_inner]
-    exact hpos
+    simpa using hpos
   have heigen :
       T (B 2) = (hT.eigenvalues hn 2) • B 2 :=
     hT.apply_eigenvectorBasis hn 2
   have hinner :
-      inner (T (B 2)) (B 2) = hT.eigenvalues hn 2 := by
+      inner ℝ (T (B 2)) (B 2) = hT.eigenvalues hn 2 := by
     rw [heigen]
     simp [real_inner_smul_left, B.orthonormal.1 2]
-  change 0 < hT.eigenvalues hn 2
-  exact hinner ▸ hpos'
+  have hleast : 0 < hT.eigenvalues hn 2 := by
+    exact hinner ▸ hpos'
+  simpa [finiteVec3SmallestEigenvalue, hT, hn] using hleast
 
 /-- Equation (50), norm form: the least eigenvalue times the
 reconstruction error norm is bounded by the norm of the normal-equation
