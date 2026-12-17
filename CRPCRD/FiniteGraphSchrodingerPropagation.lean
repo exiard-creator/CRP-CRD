@@ -512,8 +512,15 @@ theorem finiteGraphP124_matrixPower_entry_norm_le
         (f := fun i : Fin (n + 1) => ∑ k : Fin (n + 1), ‖(H ^ m) i k‖₊)
         (Finset.mem_univ i)
       exact_mod_cast le_trans hrow hsup
+    have hpow (m : ℕ) : ‖H ^ m‖ ≤ ‖H‖ ^ m := by
+      induction m with
+      | zero => simp
+      | succ m ih =>
+          rw [pow_succ, pow_succ]
+          exact (Matrix.linfty_opNorm_mul (H ^ m) H).trans
+            (mul_le_mul_of_nonneg_right ih (norm_nonneg _))
     calc
       ‖(H ^ m) i j‖ ≤ ‖H ^ m‖ := hentry
-      _ = ‖H‖ ^ m := norm_pow H m
+      _ ≤ ‖H‖ ^ m := hpow m
 
 end CRPCRD
