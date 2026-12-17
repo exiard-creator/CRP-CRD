@@ -176,15 +176,14 @@ theorem finiteGeneralPOVMReadout_sum
   rw [← Complex.re_sum]
   have hdot (u : ι → ℂ) (v : κ → (ι → ℂ)) :
       dotProduct u (∑ k, v k) = ∑ k, dotProduct u (v k) := by
-    simp only [dotProduct]
-    change (∑ i, u i * (∑ k, v k i)) =
-      ∑ k, ∑ i, u i * v k i
+    simp only [dotProduct, Finset.sum_apply]
     rw [Finset.mul_sum, Finset.sum_comm]
   have hsum :
       (∑ k, M.effects k) *ᵥ ψ = ∑ k, M.effects k *ᵥ ψ := by
     ext i
-    simp only [Matrix.mulVec, dotProduct]
-    rw [Finset.sum_mul, Finset.sum_comm]
+    simp only [Matrix.mulVec, dotProduct, Finset.sum_apply]
+    simp_rw [Finset.sum_mul]
+    rw [Finset.sum_comm]
   rw [← hdot (star ψ) (fun k => M.effects k *ᵥ ψ)]
   rw [← hsum]
   rw [M.normalized]
