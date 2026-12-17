@@ -174,10 +174,13 @@ theorem finiteGeneralPOVMReadout_sum
       Complex.re (dotProduct (star ψ) ψ) := by
   unfold finiteGeneralPOVMReadout
   rw [← Complex.re_sum]
-  simp only [dotProduct, Matrix.mulVec, Matrix.sum_apply]
-  rw [Finset.sum_comm]
-  simp only [Finset.sum_mul, ← Finset.sum_mul]
-  simp [M.normalized]
+  have hdot (u : ι → ℂ) (v : κ → (ι → ℂ)) :
+      dotProduct u (∑ k, v k) = ∑ k, dotProduct u (v k) := by
+    simp [dotProduct, Finset.mul_sum, Finset.sum_comm]
+  rw [← hdot (star ψ) (fun k => M.effects k *ᵥ ψ)]
+  rw [← Matrix.sum_mulVec Finset.univ M.effects ψ]
+  rw [M.normalized]
+  simp
 
 /-- The square-root Kraus operator associated with an effect. -/
 def finiteGeneralKraus
