@@ -467,7 +467,7 @@ theorem finiteGraphP124_matrixExp_entry_eq_tail
       ∑' m : ℕ, ((Nat.factorial (m + r) : ℝ)⁻¹) • (H ^ (m + r)) i j := by
   change (NormedSpace.exp ℂ H) i j = _
   let f : ℕ → Matrix (Fin n) (Fin n) ℂ :=
-    fun m => ((Nat.factorial m : ℝ)⁻¹) • H ^ m
+    fun m => ((Nat.factorial m : ℂ)⁻¹) • H ^ m
   have hs : HasSum f (NormedSpace.exp ℂ H) := by
     simpa [f] using (NormedSpace.exp_series_hasSum_exp' (𝕂 := ℂ) H)
   have hshift : Summable (fun m : ℕ => f (m + r)) :=
@@ -475,12 +475,16 @@ theorem finiteGraphP124_matrixExp_entry_eq_tail
   have hsplit := hs.summable.sum_add_tsum_nat_add r
   have hentry := congrArg (fun X : Matrix (Fin n) (Fin n) ℂ => X i j) hsplit
   rw [hs.tsum_eq] at hentry
-  have hshift_ij : Summable (fun m : ℕ => f (m + r) i j) :=
-    (Pi.summable.mp hshift.summable) i j
-  rw [Pi.tsum_apply hshift_ij] at hentry
   simp only [Matrix.add_apply, Matrix.sum_apply, Matrix.smul_apply] at hentry
+  change
+    (∑ m ∈ Finset.range r,
+      ((Nat.factorial m : ℂ)⁻¹) • (H ^ m) i j) +
+      (∑' m : ℕ,
+        ((Nat.factorial (m + r) : ℂ)⁻¹) • (H ^ (m + r)) i j) =
+      (NormedSpace.exp ℂ H) i j at hentry
   have hlow :
-      (∑ m ∈ Finset.range r, ((Nat.factorial m : ℝ)⁻¹) • (H ^ m) i j) = 0 := by
+      (∑ m ∈ Finset.range r,
+        ((Nat.factorial m : ℂ)⁻¹) • (H ^ m) i j) = 0 := by
     apply Finset.sum_eq_zero
     intro m hm
     have hm' : m < r := Finset.mem_range.mp hm
@@ -489,7 +493,7 @@ theorem finiteGraphP124_matrixExp_entry_eq_tail
       G H hlocal m i j hfar]
     simp
   rw [hlow, zero_add] at hentry
-  simpa [f, Nat.add_comm] using hentry
+  simpa [Nat.add_comm, Complex.real_smul] using hentry
 
 /-- Each matrix-power entry is bounded by the corresponding power of
 the L-infinity induced operator norm. This is the norm choice used
