@@ -185,7 +185,7 @@ theorem finiteQubitPairing_sum_prod (k : Nat)
         ∏ j : Fin k, f j (g j 0) (g j 1) := by
           refine Fintype.sum_equiv (finiteQubitPairingBitStringEquiv k) _ _ ?_
           intro y
-          simp [finiteQubitPairingBitStringEquiv_apply]
+          simp only [finiteQubitPairingBitStringEquiv_apply]
     _ = ∏ j : Fin k, ∑ h : Fin 2 → Fin 2, f j (h 0) (h 1) := by
           change
             (∑ g : Fin k → Fin 2 → Fin 2,
@@ -248,7 +248,7 @@ theorem finiteQubitPairing_actionTerm_factorization
                   (x (finiteQubitPairingIndexEquiv k p))
                   (y (finiteQubitPairingIndexEquiv k p)))
               (by intro p; rfl)]
-            simp [Fintype.prod_prod_type]
+            simp only [Fintype.prod_prod_type]
     _ = ∏ j : Fin k,
         ((U : Matrix (Fin 2) (Fin 2) ℂ)
             (x ⟨2 * j.val, by omega⟩)
@@ -262,7 +262,7 @@ theorem finiteQubitPairing_actionTerm_factorization
           rw [← Finset.prod_mul_distrib]
           apply Finset.prod_congr rfl
           intro j hj
-          simp [finiteQubitPairingIndexEquiv_apply,
+          simp only [finiteQubitPairingIndexEquiv_apply,
             finiteTwoQubitSU2Singlet]
           fin_cases (y ⟨2 * j.val, by omega⟩) <;>
             fin_cases (y ⟨2 * j.val + 1, by omega⟩) <;> norm_num
