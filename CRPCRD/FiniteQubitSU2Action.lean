@@ -133,10 +133,10 @@ theorem finiteTwoQubitDiagonalSU2Action_singlet
   rcases x with ⟨i, j⟩
   rw [finiteTwoQubitDiagonalSU2Action_singlet_apply]
   fin_cases i <;> fin_cases j
-  · norm_num [finiteTwoQubitSU2Singlet]
-  · norm_num [finiteTwoQubitSU2Singlet]
-  · norm_num [finiteTwoQubitSU2Singlet]
+  · simp [finiteTwoQubitSU2Singlet, Fin.ext_iff]
+  · simp [finiteTwoQubitSU2Singlet, Fin.ext_iff]
+  · simp [finiteTwoQubitSU2Singlet, Fin.ext_iff]
     linear_combination -hdet'
-  · norm_num [finiteTwoQubitSU2Singlet]
+  · simp [finiteTwoQubitSU2Singlet, Fin.ext_iff]
 
 end CRPCRD
