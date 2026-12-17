@@ -236,7 +236,8 @@ def finiteQubitWeightIndexEquivPowersetCard (n m : Nat) :
   left_inv x := by
     apply Subtype.ext
     funext i
-    simp [finiteQubitOnePositions]
+    fin_cases h : x.1 i <;>
+      simp [finiteQubitOnePositions, h]
   right_inv s := by
     apply Subtype.ext
     ext i
