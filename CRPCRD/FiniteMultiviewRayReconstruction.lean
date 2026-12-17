@@ -1317,17 +1317,34 @@ theorem finiteVec3EuclideanOperator_isSymmetric
   rw [finiteVec3EuclideanEquiv_inner, finiteVec3EuclideanEquiv_inner]
   exact hself _ _
 
-/-- Intended Rayleigh lower bound using the final entry of Mathlib's
-finite-dimensional self-adjoint eigenvalue list. In Mathlib 4.19.0
-this list is not specified to be sorted, so the least-eigenvalue
-inequality remains unresolved without changing the definition or
-adding an ordering hypothesis. -/
+/-- The minimum of the three eigenvalues returned by Mathlib's
+orthonormal eigenvector basis. Mathlib 4.19.0 explicitly leaves the
+basis ordering unspecified, so the minimum is taken over all three
+indices rather than selecting a fixed index. -/
+noncomputable def finiteVec3EuclideanEigenvalueMinimum
+    (hT : (T : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] EuclideanSpace ℝ (Fin 3)).IsSymmetric)
+    (hn : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3) : ℝ :=
+  min (min (hT.eigenvalues hn 0) (hT.eigenvalues hn 1))
+    (hT.eigenvalues hn 2)
+
+/-- Every eigenvalue in the finite three-element eigenvalue family is
+bounded below by its actual minimum. -/
+theorem finiteVec3EuclideanEigenvalueMinimum_le
+    (T : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] EuclideanSpace ℝ (Fin 3))
+    (hT : T.IsSymmetric)
+    (hn : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3)
+    (i : Fin 3) :
+    finiteVec3EuclideanEigenvalueMinimum hT hn ≤ hT.eigenvalues hn i := by
+  fin_cases i <;>
+    simp [finiteVec3EuclideanEigenvalueMinimum]
+
+/-- Rayleigh's inequality with the minimum of the complete finite
+eigenvalue family; no ordering of Mathlib's chosen eigenbasis is used. -/
 theorem finiteVec3EuclideanOperator_rayleigh_lower_bound
     (T : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] EuclideanSpace ℝ (Fin 3))
     (hT : T.IsSymmetric) (v : EuclideanSpace ℝ (Fin 3)) :
-    hT.eigenvalues
-      (by
-        norm_num : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3) 2 *
+    finiteVec3EuclideanEigenvalueMinimum hT
+      (by norm_num : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3) *
         inner v v ≤ inner (T v) v := by
   have hn : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by
     norm_num
@@ -1347,29 +1364,30 @@ theorem finiteVec3EuclideanOperator_rayleigh_lower_bound
     simp [c, EuclideanSpace.inner_eq_star_dotProduct, dotProduct,
       pow_two, mul_comm, mul_left_comm, mul_assoc]
   have hmin (i : Fin 3) :
-      hT.eigenvalues hn 2 ≤ hT.eigenvalues hn i :=
-    hT.eigenvalues_antitone hn (Fin.le_last i)
+      finiteVec3EuclideanEigenvalueMinimum hT hn ≤ hT.eigenvalues hn i :=
+    finiteVec3EuclideanEigenvalueMinimum_le T hT hn i
   calc
-    hT.eigenvalues hn 2 * inner v v =
-        hT.eigenvalues hn 2 * ∑ i : Fin 3, c i ^ 2 := by rw [hnorm]
+    finiteVec3EuclideanEigenvalueMinimum hT hn * inner v v =
+        finiteVec3EuclideanEigenvalueMinimum hT hn *
+          ∑ i : Fin 3, c i ^ 2 := by rw [hnorm]
     _ ≤ ∑ i : Fin 3, hT.eigenvalues hn i * c i ^ 2 := by
       apply Finset.sum_le_sum
       intro i hi
       exact mul_le_mul_of_nonneg_right (hmin i) (sq_nonneg (c i))
     _ = inner (T v) v := hquadratic.symm
 
-/-- The eigenvalue at the final index of Mathlib's finite-dimensional
-self-adjoint eigenvalue list. Mathlib 4.19.0 does not guarantee that
-this final entry is the least eigenvalue. -/
+/-- The least eigenvalue of the transported Vec3 information operator,
+defined as the minimum of its three eigenvalues, not as a chosen basis
+index. -/
 noncomputable def finiteVec3SmallestEigenvalue
     (H : Vec3 →ₗ[ℝ] Vec3)
     (hself : ∀ u v, dot3 (H u) v = dot3 u (H v)) : ℝ :=
-  (finiteVec3EuclideanOperator_isSymmetric H hself).eigenvalues
-    (by norm_num : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3) 2
+  finiteVec3EuclideanEigenvalueMinimum
+    (finiteVec3EuclideanOperator_isSymmetric H hself)
+    (by norm_num : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3)
 
-/-- Intended least-eigenvalue coercivity bound for the original
-dot3 quadratic form; this requires the final eigenvalue index to be
-a least eigenvalue. -/
+/-- The actual minimum eigenvalue is a coercivity constant for the
+original dot3 quadratic form. -/
 theorem finiteVec3SmallestEigenvalue_coercive
     (H : Vec3 →ₗ[ℝ] Vec3)
     (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
@@ -1380,11 +1398,11 @@ theorem finiteVec3SmallestEigenvalue_coercive
     (finiteVec3EuclideanOperator H)
     (finiteVec3EuclideanOperator_isSymmetric H hself)
     (finiteVec3EuclideanEquiv e)
-  simpa [finiteVec3SmallestEigenvalue, finiteVec3EuclideanOperator,
-    finiteVec3EuclideanEquiv_inner, normSq3] using hspec
+  simpa [finiteVec3SmallestEigenvalue, finiteVec3EuclideanEigenvalueMinimum,
+    finiteVec3EuclideanOperator, finiteVec3EuclideanEquiv_inner, normSq3] using hspec
 
-/-- Positive definiteness makes every eigenvalue, including the least,
-strictly positive. -/
+/-- Positive definiteness makes every eigenvalue positive, hence their
+finite minimum is strictly positive. -/
 theorem finiteVec3SmallestEigenvalue_pos
     (H : Vec3 →ₗ[ℝ] Vec3)
     (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
@@ -1396,28 +1414,33 @@ theorem finiteVec3SmallestEigenvalue_pos
   let T := finiteVec3EuclideanOperator H
   let hT := finiteVec3EuclideanOperator_isSymmetric H hself
   let B := hT.eigenvectorBasis hn
-  have hB : B 2 ≠ 0 := B.orthonormal.ne_zero 2
-  have he : E.symm (B 2) ≠ 0 := by
-    intro hz
-    apply hB
-    have hz' := congrArg E hz
-    simpa using hz'
-  have hpos := hpositive (E.symm (B 2)) he
-  have hpos' : 0 < inner (T (B 2)) (B 2) := by
-    change 0 < inner
-      (E (H (E.symm (B 2)))) (E (E.symm (B 2)))
-    rw [finiteVec3EuclideanEquiv_inner]
-    simpa using hpos
-  have heigen :
-      T (B 2) = (hT.eigenvalues hn 2) • B 2 :=
-    hT.apply_eigenvectorBasis hn 2
-  have hinner :
-      inner (T (B 2)) (B 2) = hT.eigenvalues hn 2 := by
-    rw [heigen]
-    simp [real_inner_smul_left, B.orthonormal.1 2]
-  have hleast : 0 < hT.eigenvalues hn 2 := by
+  have heigenpos (i : Fin 3) : 0 < hT.eigenvalues hn i := by
+    have hB : B i ≠ 0 := B.orthonormal.ne_zero i
+    have he : E.symm (B i) ≠ 0 := by
+      intro hz
+      apply hB
+      have hz' := congrArg E hz
+      simpa using hz'
+    have hpos := hpositive (E.symm (B i)) he
+    have hpos' : 0 < inner (T (B i)) (B i) := by
+      change 0 < inner
+        (E (H (E.symm (B i)))) (E (E.symm (B i)))
+      rw [finiteVec3EuclideanEquiv_inner]
+      simpa using hpos
+    have heigen :
+        T (B i) = (hT.eigenvalues hn i) • B i :=
+      hT.apply_eigenvectorBasis hn i
+    have hinner :
+        inner (T (B i)) (B i) = hT.eigenvalues hn i := by
+      rw [heigen]
+      simp [real_inner_smul_left, B.orthonormal.1 i]
     exact hinner ▸ hpos'
-  simpa [finiteVec3SmallestEigenvalue, hT, hn] using hleast
+  have hleast :
+      0 < min (min (hT.eigenvalues hn 0) (hT.eigenvalues hn 1))
+        (hT.eigenvalues hn 2) :=
+    lt_min (lt_min (heigenpos 0) (heigenpos 1)) (heigenpos 2)
+  simpa [finiteVec3SmallestEigenvalue,
+    finiteVec3EuclideanEigenvalueMinimum, hT, hn] using hleast
 
 /-- Equation (50), norm form: the least eigenvalue times the
 reconstruction error norm is bounded by the norm of the normal-equation
