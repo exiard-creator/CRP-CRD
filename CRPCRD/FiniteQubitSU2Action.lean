@@ -133,7 +133,6 @@ theorem finiteTwoQubitDiagonalSU2Action_singlet
   rcases x with ⟨i, j⟩
   rw [finiteTwoQubitDiagonalSU2Action_singlet_apply]
   fin_cases i <;> fin_cases j
-  · simp [finiteTwoQubitSU2Singlet, Fin.ext_iff]
   · simp [finiteTwoQubitSU2Singlet, Prod.mk.injEq, Fin.ext_iff]
     ring
   · simpa [finiteTwoQubitSU2Singlet, Prod.mk.injEq, Fin.ext_iff] using hdet'
