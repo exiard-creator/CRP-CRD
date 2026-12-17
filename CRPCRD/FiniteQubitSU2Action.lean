@@ -55,7 +55,8 @@ theorem finiteTwoQubitDiagonalSU2Action_one
   rcases x with ⟨i, j⟩
   fin_cases i <;> fin_cases j <;>
     simp [finiteTwoQubitDiagonalSU2Action, Matrix.mulVec,
-      Matrix.kronecker, Matrix.kroneckerMap, Fin.sum_univ_succ]
+      Matrix.kronecker, Matrix.kroneckerMap, Matrix.one_apply,
+      dotProduct, Fintype.sum_prod_type, Fin.sum_univ_succ]
 
 /-- The mixed-product identity for the diagonal Kronecker action:
 (UV) ⊗ (UV) = (U ⊗ U)(V ⊗ V). -/
@@ -113,8 +114,9 @@ theorem finiteTwoQubitDiagonalSU2Action_singlet_apply
   classical
   fin_cases i <;> fin_cases j <;>
     simp [finiteTwoQubitDiagonalSU2Action, finiteTwoQubitSU2Singlet,
-      Matrix.mulVec, Matrix.kronecker, Matrix.kroneckerMap,
-      Fin.sum_univ_succ, Fin.zero_eta, Fin.isValue] <;> ring
+      Matrix.mulVec, Matrix.kronecker, Matrix.kroneckerMap, dotProduct,
+      Fintype.sum_prod_type, Fin.sum_univ_succ, Fin.zero_eta, Fin.isValue] <;>
+      ring
 
 set_option maxHeartbeats 1000000 in
 /-- Every SU(2) element fixes the two-qubit singlet. The proof uses
@@ -126,11 +128,13 @@ theorem finiteTwoQubitDiagonalSU2Action_singlet
   have hdet :
       (U : Matrix (Fin 2) (Fin 2) ℂ).det = 1 :=
     (Matrix.mem_specialUnitaryGroup_iff.mp U.property).2
+  have hdet' := hdet
+  rw [Matrix.det_fin_two] at hdet'
   funext x
   rcases x with ⟨i, j⟩
   rw [finiteTwoQubitDiagonalSU2Action_singlet_apply]
   fin_cases i <;> fin_cases j <;>
-    simp [finiteTwoQubitSU2Singlet, Matrix.det_fin_two,
-      hdet, Fin.zero_eta, Fin.isValue] <;> ring
+    simp [finiteTwoQubitSU2Singlet, hdet',
+      Fin.zero_eta, Fin.isValue, Prod.mk.injEq] <;> ring
 
 end CRPCRD
