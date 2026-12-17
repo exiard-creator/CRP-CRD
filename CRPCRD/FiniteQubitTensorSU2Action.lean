@@ -104,9 +104,9 @@ theorem finiteQubitStandardPairingSinglet_one_apply
     (x : FiniteQubitBitString 2) :
     finiteQubitStandardPairingSinglet 1 x =
       finiteTwoQubitSU2Singlet (x 0, x 1) := by
-  fin_cases h0 : x 0 <;> fin_cases h1 : x 1 <;>
+  fin_cases (x 0) <;> fin_cases (x 1) <;>
     norm_num [finiteQubitStandardPairingSinglet,
-      finiteTwoQubitSU2Singlet, h0, h1]
+      finiteTwoQubitSU2Singlet]
 
 
 /-- The local two-qubit contraction appearing in a standard-pairing
@@ -162,11 +162,11 @@ theorem finiteQubitPairingBitStringEquiv_apply (k : Nat)
       y ⟨2 * j.val + b.val, by omega⟩ := by
   change y (finiteQubitPairingSigmaIndexEquiv k ⟨j, b⟩) =
     y ⟨2 * j.val + b.val, by omega⟩
+  apply congrArg y
+  apply Fin.ext
   simp [finiteQubitPairingSigmaIndexEquiv,
     finiteQubitPairingIndexEquiv_apply]
-  congr 1
-  apply Fin.ext
-  omega
+  exact Nat.add_comm _ _
 
 /-- A two-bit function is equivalently its ordered pair of values. -/
 def finiteQubitPairBitsEquiv : (Fin 2 → Fin 2) ≃ (Fin 2 × Fin 2) where
@@ -200,7 +200,6 @@ theorem finiteQubitPairing_sum_prod (k : Nat)
           intro y
           simp only [finiteQubitPairingBitStringEquiv_apply,
             Fin.val_zero, Fin.val_one, Nat.add_zero]
-          congr 1
     _ = ∏ j : Fin k, ∑ h : Fin 2 → Fin 2, f j (h 0) (h 1) := by
           exact (Fintype.prod_sum
             (fun j : Fin k => fun h : Fin 2 → Fin 2 =>
@@ -287,7 +286,7 @@ theorem finiteQubitPairing_actionTerm_factorization
                 ⟨2 * j.val + 1, by omega⟩ := by
             apply Fin.ext
             exact Nat.add_comm 1 (2 * j.val)
-          rw [hidx]
+          rw [← hidx]
           generalize ha : y ⟨2 * j.val, by omega⟩ = a
           generalize hb : y ⟨2 * j.val + 1, by omega⟩ = b
           fin_cases a <;> fin_cases b <;>
@@ -354,7 +353,8 @@ theorem finiteQubitStandardPairingSinglet_invariant
         have hpair (a b : Fin 2) :
             finiteTwoQubitSU2Singlet (a, b) =
               (if a = b then 0 else if a = 0 then 1 else -1) := by
-          fin_cases a <;> fin_cases b <;> decide
+          fin_cases a <;> fin_cases b <;>
+            norm_num [finiteTwoQubitSU2Singlet]
         apply Finset.prod_congr rfl
         intro j hj
         exact hpair _ _
