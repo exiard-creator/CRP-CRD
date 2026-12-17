@@ -62,7 +62,7 @@ theorem finiteQubitPauliY_square {n : ℕ} (site : Fin n)
     finiteQubitPauliY site (finiteQubitPauliY site ψ) = ψ := by
   funext x
   by_cases h : x site <;>
-    simp [finiteQubitPauliY, h, Function.update_self, Complex.I_sq,
+    simp [finiteQubitPauliY, h, Function.update_same, Complex.I_sq,
       mul_assoc]
 
 end CRPCRD
