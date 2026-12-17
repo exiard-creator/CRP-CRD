@@ -201,10 +201,15 @@ theorem finiteQubitPairing_sum_prod (k : Nat)
     _ = ∏ j : Fin k, ∑ a : Fin 2, ∑ b : Fin 2, f j a b := by
           apply Finset.prod_congr rfl
           intro j hj
-          exact Fintype.sum_equiv finiteQubitPairBitsEquiv
-            (fun h : Fin 2 → Fin 2 => f j (h 0) (h 1))
-            (fun p : Fin 2 × Fin 2 => f j p.1 p.2)
-            (by intro h; rfl)
+          calc
+            (∑ h : Fin 2 → Fin 2, f j (h 0) (h 1)) =
+                ∑ p : Fin 2 × Fin 2, f j p.1 p.2 := by
+              exact Fintype.sum_equiv finiteQubitPairBitsEquiv
+                (fun h : Fin 2 → Fin 2 => f j (h 0) (h 1))
+                (fun p : Fin 2 × Fin 2 => f j p.1 p.2)
+                (by intro h; rfl)
+            _ = ∑ a : Fin 2, ∑ b : Fin 2, f j a b := by
+              rw [Fintype.sum_prod_type]
 
 
 /-- Rewrite the componentwise matrix coefficient multiplied by the
