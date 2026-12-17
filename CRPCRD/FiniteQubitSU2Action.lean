@@ -3,14 +3,24 @@ import Mathlib
 /-!
 # The diagonal SU(2) action on two qubits
 
-This module introduces the concrete special-unitary matrix group on
-the two-dimensional complex computational space and its diagonal
-Kronecker action on the two-qubit tensor coordinates.
+Source correspondence: Proposition 16.5 of Section 16 in
+*Complementary Relational Dynamics and Three-Dimensional Closure*.
 
-It proves the Kronecker mixed-product identity for this diagonal
-action, the representation law (multiplication acts by composition),
-and invariance of the computational two-qubit singlet. Singlet
-invariance uses the determinant-one component of the SU(2) condition.
+This module defines the simultaneous two-qubit action U ⊗ U for
+U ∈ SU(2). It proves the Kronecker mixed-product identity, the
+representation law, and invariance of the computational vector
+|01⟩ − |10⟩ using det(U)=1. The paper writes the normalized vector
+(|01⟩−|10⟩)/√2; the scalar normalization is omitted here because
+it does not affect invariance.
+
+Scope limitation: Proposition 16.5 also states uniqueness, up to
+overall phase, among normalized vectors invariant under every
+U ∈ SU(2). This module proves invariance of the displayed singlet
+only; it does not prove that uniqueness statement, normalization, or
+the derivation from the infinitesimal generators. It does not claim
+that the CRP alone selects the tensor-product Hilbert space or the
+SU(2) representation; the paper explicitly treats these as model
+premises.
 
 UNVERIFIED: these additions have not yet been checked by the project's
 Lean 4.19.0 / Mathlib 4.19.0 build.
