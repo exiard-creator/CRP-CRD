@@ -488,60 +488,6 @@ theorem finiteQubitInnerProduct_self_re
   simp [Complex.mul_re, Complex.conj_re, Complex.conj_im]
   <;> ring
 
-/-- The norm identity associated with the E/F adjoint pair:
-‖F w‖² − ‖E w‖² = ⟨H w,w⟩. -/
-theorem finiteQubitLadder_norm_identity
-    (n : Nat) (w : FiniteQubitBitString n → ℂ) :
-    finiteQubitInnerProduct n (finiteQubitLadderF n w)
-        (finiteQubitLadderF n w) -
-      finiteQubitInnerProduct n (finiteQubitLadderE n w)
-        (finiteQubitLadderE n w) =
-      finiteQubitInnerProduct n (finiteQubitLadderH n w) w := by
-  have h₁ :=
-    finiteQubitLadderE_adjoint_F n
-      (finiteQubitLadderF n w) w
-  have h₂ :=
-    finiteQubitLadderE_adjoint_F n w
-      (finiteQubitLadderE n w)
-  have h₂' :
-      finiteQubitInnerProduct n
-          (finiteQubitLadderF n (finiteQubitLadderE n w)) w =
-        finiteQubitInnerProduct n
-          (finiteQubitLadderE n w) (finiteQubitLadderE n w) := by
-    calc
-      finiteQubitInnerProduct n
-          (finiteQubitLadderF n (finiteQubitLadderE n w)) w =
-        star
-          (finiteQubitInnerProduct n w
-            (finiteQubitLadderF n (finiteQubitLadderE n w))) := by
-              symm
-              exact finiteQubitInnerProduct_conj_symm n w
-                (finiteQubitLadderF n (finiteQubitLadderE n w))
-      _ = star
-          (finiteQubitInnerProduct n
-            (finiteQubitLadderE n w) (finiteQubitLadderE n w)) := by
-              rw [← h₂]
-      _ = finiteQubitInnerProduct n
-          (finiteQubitLadderE n w) (finiteQubitLadderE n w) := by
-              exact (finiteQubitInnerProduct_conj_symm n
-                (finiteQubitLadderE n w) (finiteQubitLadderE n w))
-  calc
-    finiteQubitInnerProduct n (finiteQubitLadderF n w)
-        (finiteQubitLadderF n w) -
-      finiteQubitInnerProduct n (finiteQubitLadderE n w)
-        (finiteQubitLadderE n w) =
-      finiteQubitInnerProduct n
-          (finiteQubitLadderE n (finiteQubitLadderF n w)) w -
-        finiteQubitInnerProduct n
-          (finiteQubitLadderF n (finiteQubitLadderE n w)) w := by
-            rw [← h₁, h₂']
-    _ = finiteQubitInnerProduct n
-          (finiteQubitLadderE n (finiteQubitLadderF n w) -
-            finiteQubitLadderF n (finiteQubitLadderE n w)) w := by
-              rw [finiteQubitInnerProduct_sub_left]
-    _ = finiteQubitInnerProduct n (finiteQubitLadderH n w) w := by
-          rw [finiteQubitLadderEF_commutator]
-
 /-- The numbers of zero and one coordinates add up to the
 number of qubit sites. -/
 theorem finiteQubitZeroCount_add_oneCount
@@ -1179,6 +1125,60 @@ theorem finiteQubitLadderEF_commutator
   rw [finiteQubitLadder_commutator_inner_sum (v := v) (x := x) i]
   exact finiteQubitLadder_diagonal_sum (v := v) (x := x)
 
+
+/-- The norm identity associated with the E/F adjoint pair:
+‖F w‖² − ‖E w‖² = ⟨H w,w⟩. -/
+theorem finiteQubitLadder_norm_identity
+    (n : Nat) (w : FiniteQubitBitString n → ℂ) :
+    finiteQubitInnerProduct n (finiteQubitLadderF n w)
+        (finiteQubitLadderF n w) -
+      finiteQubitInnerProduct n (finiteQubitLadderE n w)
+        (finiteQubitLadderE n w) =
+      finiteQubitInnerProduct n (finiteQubitLadderH n w) w := by
+  have h₁ :=
+    finiteQubitLadderE_adjoint_F n
+      (finiteQubitLadderF n w) w
+  have h₂ :=
+    finiteQubitLadderE_adjoint_F n w
+      (finiteQubitLadderE n w)
+  have h₂' :
+      finiteQubitInnerProduct n
+          (finiteQubitLadderF n (finiteQubitLadderE n w)) w =
+        finiteQubitInnerProduct n
+          (finiteQubitLadderE n w) (finiteQubitLadderE n w) := by
+    calc
+      finiteQubitInnerProduct n
+          (finiteQubitLadderF n (finiteQubitLadderE n w)) w =
+        star
+          (finiteQubitInnerProduct n w
+            (finiteQubitLadderF n (finiteQubitLadderE n w))) := by
+              symm
+              exact finiteQubitInnerProduct_conj_symm n w
+                (finiteQubitLadderF n (finiteQubitLadderE n w))
+      _ = star
+          (finiteQubitInnerProduct n
+            (finiteQubitLadderE n w) (finiteQubitLadderE n w)) := by
+              rw [← h₂]
+      _ = finiteQubitInnerProduct n
+          (finiteQubitLadderE n w) (finiteQubitLadderE n w) := by
+              exact (finiteQubitInnerProduct_conj_symm n
+                (finiteQubitLadderE n w) (finiteQubitLadderE n w))
+  calc
+    finiteQubitInnerProduct n (finiteQubitLadderF n w)
+        (finiteQubitLadderF n w) -
+      finiteQubitInnerProduct n (finiteQubitLadderE n w)
+        (finiteQubitLadderE n w) =
+      finiteQubitInnerProduct n
+          (finiteQubitLadderE n (finiteQubitLadderF n w)) w -
+        finiteQubitInnerProduct n
+          (finiteQubitLadderF n (finiteQubitLadderE n w)) w := by
+            rw [← h₁, h₂']
+    _ = finiteQubitInnerProduct n
+          (finiteQubitLadderE n (finiteQubitLadderF n w) -
+            finiteQubitLadderF n (finiteQubitLadderE n w)) w := by
+              rw [finiteQubitInnerProduct_sub_left]
+    _ = finiteQubitInnerProduct n (finiteQubitLadderH n w) w := by
+          rw [finiteQubitLadderEF_commutator]
 
 /-! ### Local cancellation on one standard singlet pair -/
 
