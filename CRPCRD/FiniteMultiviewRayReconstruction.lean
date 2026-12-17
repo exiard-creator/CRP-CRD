@@ -1322,7 +1322,8 @@ orthonormal eigenvector basis. Mathlib 4.19.0 explicitly leaves the
 basis ordering unspecified, so the minimum is taken over all three
 indices rather than selecting a fixed index. -/
 noncomputable def finiteVec3EuclideanEigenvalueMinimum
-    (hT : (T : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] EuclideanSpace ℝ (Fin 3)).IsSymmetric)
+    (T : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] EuclideanSpace ℝ (Fin 3))
+    (hT : T.IsSymmetric)
     (hn : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3) : ℝ :=
   min (min (hT.eigenvalues hn 0) (hT.eigenvalues hn 1))
     (hT.eigenvalues hn 2)
@@ -1334,7 +1335,7 @@ theorem finiteVec3EuclideanEigenvalueMinimum_le
     (hT : T.IsSymmetric)
     (hn : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3)
     (i : Fin 3) :
-    finiteVec3EuclideanEigenvalueMinimum hT hn ≤ hT.eigenvalues hn i := by
+    finiteVec3EuclideanEigenvalueMinimum T hT hn ≤ hT.eigenvalues hn i := by
   fin_cases i <;>
     simp [finiteVec3EuclideanEigenvalueMinimum]
 
@@ -1343,7 +1344,7 @@ eigenvalue family; no ordering of Mathlib's chosen eigenbasis is used. -/
 theorem finiteVec3EuclideanOperator_rayleigh_lower_bound
     (T : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] EuclideanSpace ℝ (Fin 3))
     (hT : T.IsSymmetric) (v : EuclideanSpace ℝ (Fin 3)) :
-    finiteVec3EuclideanEigenvalueMinimum hT
+    finiteVec3EuclideanEigenvalueMinimum T hT
       (by norm_num : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3) *
         inner v v ≤ inner (T v) v := by
   have hn : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by
@@ -1364,11 +1365,11 @@ theorem finiteVec3EuclideanOperator_rayleigh_lower_bound
     simp [c, EuclideanSpace.inner_eq_star_dotProduct, dotProduct,
       pow_two, mul_comm, mul_left_comm, mul_assoc]
   have hmin (i : Fin 3) :
-      finiteVec3EuclideanEigenvalueMinimum hT hn ≤ hT.eigenvalues hn i :=
+      finiteVec3EuclideanEigenvalueMinimum T hT hn ≤ hT.eigenvalues hn i :=
     finiteVec3EuclideanEigenvalueMinimum_le T hT hn i
   calc
-    finiteVec3EuclideanEigenvalueMinimum hT hn * inner v v =
-        finiteVec3EuclideanEigenvalueMinimum hT hn *
+    finiteVec3EuclideanEigenvalueMinimum T hT hn * inner v v =
+        finiteVec3EuclideanEigenvalueMinimum T hT hn *
           ∑ i : Fin 3, c i ^ 2 := by rw [hnorm]
     _ ≤ ∑ i : Fin 3, hT.eigenvalues hn i * c i ^ 2 := by
       apply Finset.sum_le_sum
@@ -1383,6 +1384,7 @@ noncomputable def finiteVec3SmallestEigenvalue
     (H : Vec3 →ₗ[ℝ] Vec3)
     (hself : ∀ u v, dot3 (H u) v = dot3 u (H v)) : ℝ :=
   finiteVec3EuclideanEigenvalueMinimum
+    (finiteVec3EuclideanOperator H)
     (finiteVec3EuclideanOperator_isSymmetric H hself)
     (by norm_num : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3)
 
