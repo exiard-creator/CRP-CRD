@@ -485,7 +485,7 @@ theorem finiteGraphP124_matrixExp_entry_eq_tail
       (∑' m : ℕ, f (m + r)) i j =
         ∑' m : ℕ, f (m + r) i j := by
     simpa [ev] using hev
-  rw [hs.tsum_eq, hev'] at hentry
+  rw [hs.tsum_eq, ← hev'] at hentry
   simp only [Matrix.add_apply, Matrix.sum_apply, Matrix.smul_apply, f] at hentry
   have hlow :
       (∑ m ∈ Finset.range r,
