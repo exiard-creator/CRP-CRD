@@ -1363,8 +1363,8 @@ theorem finiteVec3EuclideanOperator_rayleigh_lower_bound
     calc
       inner v v = inner (B.repr v) (B.repr v) := hreprnorm.symm
       _ = ∑ i : Fin 3, c i ^ 2 := by
-        simp [c, EuclideanSpace.inner_eq_star_dotProduct, dotProduct,
-          pow_two]
+        rw [EuclideanSpace.inner_eq_star_dotProduct]
+        simp [c, dotProduct, pow_two]
   have hquadratic :
       inner (T v) v =
         ∑ i : Fin 3, hT.eigenvalues hn i * c i ^ 2 := by
@@ -1456,10 +1456,9 @@ theorem finiteVec3SmallestEigenvalue_pos
             hT.eigenvalues hn i * inner (B i) (B i) := by
           rw [heigen, real_inner_smul_left]
         _ = hT.eigenvalues hn i := by
-          have hunit : inner (B i) (B i) = 1 := by
-            simpa using B.orthonormal.1 i
-          rw [hunit]
-          ring
+          have hunitnorm : ‖B i‖ = 1 := B.orthonormal.1 i
+          rw [real_inner_self_eq_norm_sq, hunitnorm]
+          norm_num
     rw [hinner] at hpos'
     exact hpos'
   have hleast :
