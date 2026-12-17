@@ -176,9 +176,13 @@ theorem finiteGeneralPOVMReadout_sum
   rw [← Complex.re_sum]
   have hdot (u : ι → ℂ) (v : κ → (ι → ℂ)) :
       dotProduct u (∑ k, v k) = ∑ k, dotProduct u (v k) := by
-    simp [dotProduct, Finset.mul_sum, Finset.sum_comm]
+    simp only [dotProduct]
+    rw [Finset.mul_sum, Finset.sum_comm]
+  have hsum :
+      (∑ k, M.effects k) *ᵥ ψ = ∑ k, M.effects k *ᵥ ψ :=
+    (Matrix.mulVec.addMonoidHomLeft ψ).map_sum Finset.univ M.effects
   rw [← hdot (star ψ) (fun k => M.effects k *ᵥ ψ)]
-  rw [← Matrix.sum_mulVec Finset.univ M.effects ψ]
+  rw [← hsum]
   rw [M.normalized]
   simp
 
@@ -332,7 +336,8 @@ theorem finiteGeneralConditionalState_normSq
   unfold finiteGeneralConditionalState
   rw [star_smul, dotProduct_smul, smul_dotProduct]
   simp only [smul_eq_mul, mul_assoc]
-  rw [hc, Complex.re_ofReal_mul, hsector]
+  rw [← mul_assoc, mul_comm c (star c), hc,
+    Complex.re_ofReal_mul, hsector]
   have hsquare : Real.sqrt p ^ 2 = p :=
     Real.sq_sqrt (le_of_lt hp)
   field_simp [hsqrt]
