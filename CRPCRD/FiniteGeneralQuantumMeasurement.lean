@@ -66,8 +66,7 @@ theorem finiteHermitianEffectReadout_le_normSq
       dotProduct (star ψ) ((1 - E.toMatrix) *ᵥ ψ) =
         dotProduct (star ψ) ψ -
           dotProduct (star ψ) (E.toMatrix *ᵥ ψ) := by
-    simp [Matrix.mulVec, dotProduct, Finset.sum_sub_distrib,
-      mul_sub, Finset.sum_mul, Matrix.one_apply]
+    simp only [Matrix.sub_mulVec, Matrix.one_mulVec, dotProduct_sub]
   rw [hsplit] at hcomp
   unfold finiteHermitianEffectReadout
   exact sub_nonneg.mp (by simpa using hcomp)
@@ -154,9 +153,13 @@ theorem finiteGeneralPOVMReadout_sum
     (M : FiniteGeneralPOVM ι κ) (ψ : ι → ℂ) :
     ∑ k, finiteGeneralPOVMReadout M k ψ =
       Complex.re (dotProduct (star ψ) ψ) := by
-  simp [finiteGeneralPOVMReadout, dotProduct, Matrix.mulVec,
-    Finset.sum_comm, Finset.sum_mul, M.normalized,
-    Matrix.one_apply]
+  unfold finiteGeneralPOVMReadout
+  rw [← Complex.re_sum]
+  rw [← dotProduct_sum (star ψ) Finset.univ
+    (fun k => M.effects k *ᵥ ψ)]
+  rw [← Matrix.sum_mulVec]
+  rw [M.normalized]
+  simp
 
 /-- The square-root Kraus operator associated with an effect. -/
 def finiteGeneralKraus
@@ -254,9 +257,6 @@ theorem finiteGeneralNaimark_sector_normSq
     finiteGeneralPOVMReadout
   rw [Matrix.star_mulVec, ← Matrix.dotProduct_mulVec,
     Matrix.mulVec_mulVec]
-  change dotProduct (star ψ)
-      ((M.effects_positive k).sqrtᴴ *ᵥ
-        ((M.effects_positive k).sqrt *ᵥ ψ)) = _
   rw [(M.effects_positive k).posSemidef_sqrt.isHermitian.eq,
     (M.effects_positive k).sqrt_mul_self]
 
@@ -327,9 +327,9 @@ def finiteDiagonalEffect2_asGeneral
     · simpa [hi] using (show (0 : ℂ) ≤ (E.e1 : ℂ) by exact_mod_cast E.e1_nonneg)
   complement_positive := by
     have hdiag :
-        1 - Matrix.diagonal (fun i =>
-          (if i = 0 then E.e0 else E.e1 : ℝ)) =
-        Matrix.diagonal (fun i =>
+        1 - Matrix.diagonal (fun i : Fin 2 =>
+          ((if i = 0 then E.e0 else E.e1 : ℝ) : ℂ)) =
+        Matrix.diagonal (fun i : Fin 2 =>
           ((if i = 0 then 1 - E.e0 else 1 - E.e1 : ℝ) : ℂ)) := by
       ext i j
       by_cases hij : i = j
