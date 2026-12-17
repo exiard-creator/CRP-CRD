@@ -414,21 +414,126 @@ hev : ev (∑' (z : ℕ), f (z + r)) = ∑' (z : ℕ), ev (f (z + r))
 hev' : (∑' (m : ℕ), f (m + r)) i j = ∑' (m : ℕ), f (m + r) i j
 ⊢ NormedSpace.exp ℂ H i j = ∑' (m : ℕ), (↑(m + r).factorial)⁻¹ • (H ^ (m + r)) i j
 error: Lean exited with code 1
-✖ [6772/6809] Building CRPCRD.FiniteQubitSU2Action
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteQubitSU2Action.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteQubitSU2Action.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteQubitSU2Action.c --json
-info: .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean:137:4: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean:136:2: unsolved goals
-case h.mk.«0».«0»
-U : ↥FiniteQubitSU2
-hdet : (↑U).det = 1
-hdet' : ↑U 0 0 * ↑U 1 1 - ↑U 0 1 * ↑U 1 0 = 1
-⊢ 0 = if 0 = (0, 1) then 1 else if 0 = (1, 0) then -1 else 0
-info: .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean:142:4: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean:141:2: unsolved goals
-case h.mk.«1».«1»
-U : ↥FiniteQubitSU2
-hdet : (↑U).det = 1
-hdet' : ↑U 0 0 * ↑U 1 1 - ↑U 0 1 * ↑U 1 0 = 1
-⊢ 0 = if 1 = (0, 1) then 1 else if 1 = (1, 0) then -1 else 0
+✖ [6773/6809] Building CRPCRD.FiniteGeneralQuantumMeasurement
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteGeneralQuantumMeasurement.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteGeneralQuantumMeasurement.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteGeneralQuantumMeasurement.c --json
+info: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:111:25: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ j ∈ s, M.effects j
+info: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:121:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ j ∈ (Finset.univ.erase k), M.effects j
+info: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:124:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ j ∈ (Finset.univ.erase k), M.effects j
+info: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:125:10: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ j ∈ (Finset.univ : Finset κ), M.effects j
+info: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:129:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ j ∈ (Finset.univ.erase k), M.effects j
+error: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:180:4: 'change' tactic failed, pattern
+  ∑ i, u i * ∑ k, v k i = ∑ k, ∑ i, u i * v k i
+is not definitionally equal to target
+  ∑ i, u i * (∑ k, v k) i = ∑ x, ∑ i, u i * v x i
+error: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:187:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  (∑ i ∈ ?s, ?f i) * ?a
+case h
+ι : Type u_1
+inst✝³ : Fintype ι
+inst✝² : DecidableEq ι
+κ : Type u_2
+inst✝¹ : Fintype κ
+inst✝ : DecidableEq κ
+M : FiniteGeneralPOVM ι κ
+ψ : ι → ℂ
+hdot : ∀ (u : ι → ℂ) (v : κ → ι → ℂ), u ⬝ᵥ ∑ k, v k = ∑ k, u ⬝ᵥ v k
+i : ι
+⊢ ∑ x, (∑ k, M.effects k) i x * ψ x = (∑ k, M.effects k *ᵥ ψ) i
+warning: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:246:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteGeneralPointerProjection_idempotent':
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:258:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteGeneralPointerProjection_orthogonal':
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:319:5: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:395:28: `Matrix.dotProduct` has been deprecated: use `dotProduct` instead
+warning: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:404:28: `Matrix.dotProduct` has been deprecated: use `dotProduct` instead
 error: Lean exited with code 1
-⣻ [6775/6809] Running CRPCRD.FiniteQubitPauliTensor (+ 4 more)
+✖ [6800/6809] Building CRPCRD.FiniteQubitTensorSU2Action
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteQubitTensorSU2Action.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteQubitTensorSU2Action.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteQubitTensorSU2Action.c --json
+error: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:75:4: invalid 'calc' step, left-hand side is
+  ∑ y, (∏ i, ↑U (x i) (y i)) * ∏ i, ↑V (y i) (z i) : ℂ
+but is expected to be
+  ∏ i, ↑(U * V) (x i) (z i) : ℂ
+error: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:89:4: invalid 'calc' step, right-hand side is
+  ∏ i, (↑U * ↑V) (x i) (z i) : ℂ
+but is expected to be
+  ∑ x_1, (∏ i, ↑U (x i) (x_1 i)) * ∏ i, ↑V (x_1 i) (z i) : ℂ
+error: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:110:2: unexpected syntax
+  fin_cases (x 0)
+error: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:126:2: type mismatch, term
+  h
+after simplification has type
+  (fun j_1 => ↑U i j_1.1 * ↑U j j_1.2) ⬝ᵥ finiteTwoQubitSU2Singlet = finiteTwoQubitSU2Singlet (i, j) : Prop
+but is expected to have type
+  ↑U i 0 * ↑U j 0 * finiteTwoQubitSU2Singlet 0 + ↑U i 0 * ↑U j 1 * finiteTwoQubitSU2Singlet (0, 1) +
+      (↑U i 1 * ↑U j 0 * finiteTwoQubitSU2Singlet (1, 0) + ↑U i 1 * ↑U j 1 * finiteTwoQubitSU2Singlet 1) =
+    finiteTwoQubitSU2Singlet (i, j) : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:150:32: application type mismatch
+  Equiv.sigmaEquivProd (Fin k) fun x => Fin 2
+argument
+  fun x => Fin 2
+has type
+  ?m.11358 → Type : Sort (max 2 ?u.11357)
+but is expected to have type
+  Type ?u.11355 : Type (?u.11355 + 1)
+warning: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:166:2: declaration uses 'sorry'
+warning: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:162:8: declaration uses 'sorry'
+warning: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:168:51: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:169:12: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:169:30: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:169:4: 'congr 1' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+error: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:198:44: unsolved goals
+k : ℕ
+f : Fin k → Fin 2 → Fin 2 → ℂ
+y : FiniteQubitBitString (2 * k)
+⊢ ∏ j, f j (y ⟨2 * ↑j, ⋯⟩) (y ⟨2 * ↑j + 1, ⋯⟩) = ∏ x, f x (y ⟨2 * ↑x + ↑0, ⋯⟩) (y ⟨2 * ↑x + ↑1, ⋯⟩)
+error: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:207:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ∑ x ∈ Fintype.piFinset ?t, ∏ i, ?f i (x i)
+k : ℕ
+f : Fin k → Fin 2 → Fin 2 → ℂ
+⊢ ∑ g, ∏ j, (fun h => f j (h 0) (h 1)) (g j) = ∏ j, ∑ h, f j (h 0) (h 1)
+error: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:212:10: type mismatch
+  Fintype.sum_equiv finiteQubitPairBitsEquiv (fun h => ?m.53934 (finiteQubitPairBitsEquiv h)) ?m.53934 fun h => ?m.56061
+has type
+  ∑ x, ?m.53934 (finiteQubitPairBitsEquiv x) = ∑ x, ?m.53934 x : Prop
+but is expected to have type
+  ∑ h, f j (h 0) (h 1) = ∑ a, ∑ b, f j a b : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:257:14: application type mismatch
+  Fintype.prod_equiv (finiteQubitPairingIndexEquiv k) fun i => ↑U (x i) (y i)
+argument
+  fun i => ↑U (x i) (y i)
+has type
+  Fin (2 * k) → ℂ : Type
+but is expected to have type
+  Fin k × Fin 2 → ℂ : Type
+error: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:253:66: unsolved goals
+case e_a
+k : ℕ
+U : ↥FiniteQubitSU2
+x y : FiniteQubitBitString (2 * k)
+⊢ ∏ i, ↑U (x i) (y i) =
+    ∏ j, ∏ b, ↑U (x ((finiteQubitPairingIndexEquiv k) (j, b))) (y ((finiteQubitPairingIndexEquiv k) (j, b)))
+error: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:280:10: unexpected syntax
+  fin_cases (y ⟨2 * j.val, by omega⟩)
+error: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:292:44: elaboration function for 'Mathlib.Tactic.subscriptTerm' has not been implemented
+  ᵥ
+error: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:297:2: simp made no progress
+error: Lean exited with code 1
+⣻ [6802/6809] Running CRPCRD.FiniteQubitPauliTensor (+ 3 more)
