@@ -1426,7 +1426,7 @@ theorem finiteVec3SmallestEigenvalue_pos
   let B := hT.eigenvectorBasis hn
   have heigenpos (i : Fin 3) : 0 < hT.eigenvalues hn i := by
     have hB : B i ≠ 0 := B.orthonormal.ne_zero i
-    have he : E.symm (B i) ≠ 0 := by
+    have he : E.symm (B i) ≠ (0 : Vec3) := by
       intro hz
       apply hB
       have hz' := congrArg E hz
@@ -1442,8 +1442,13 @@ theorem finiteVec3SmallestEigenvalue_pos
       hT.apply_eigenvectorBasis hn i
     have hinner :
         inner (T (B i)) (B i) = hT.eigenvalues hn i := by
-      rw [heigen, real_inner_smul_left, B.orthonormal.1 i]
-      ring
+      calc
+        inner (T (B i)) (B i) =
+            hT.eigenvalues hn i * inner (B i) (B i) := by
+          rw [heigen, real_inner_smul_left]
+        _ = hT.eigenvalues hn i := by
+          rw [B.orthonormal.1 i]
+          ring
     rw [hinner] at hpos'
     exact hpos'
   have hleast :
