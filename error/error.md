@@ -391,23 +391,19 @@ warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: 'decide' 
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 ✖ [6771/6809] Building CRPCRD.FiniteQubitSU2Action
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteQubitSU2Action.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteQubitSU2Action.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteQubitSU2Action.c --json
+info: .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean:137:4: Try this: ring_nf
 error: .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean:136:2: unsolved goals
 case h.mk.«0».«0»
 U : ↥FiniteQubitSU2
 hdet : (↑U).det = 1
 hdet' : ↑U 0 0 * ↑U 1 1 - ↑U 0 1 * ↑U 1 0 = 1
-⊢ ↑U 0 0 * ↑U 0 1 - ↑U 0 1 * ↑U 0 0 = if 0 = (0, 1) then 1 else if 0 = (1, 0) then -1 else 0
-error: .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean:137:2: unsolved goals
-case h.mk.«0».«1»
-U : ↥FiniteQubitSU2
-hdet : (↑U).det = 1
-hdet' : ↑U 0 0 * ↑U 1 1 - ↑U 0 1 * ↑U 1 0 = 1
-⊢ ↑U 0 0 * ↑U 1 1 - ↑U 0 1 * ↑U 1 0 = 1
-error: .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean:140:2: unsolved goals
+⊢ 0 = if 0 = (0, 1) then 1 else if 0 = (1, 0) then -1 else 0
+info: .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean:142:4: Try this: ring_nf
+error: .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean:141:2: unsolved goals
 case h.mk.«1».«1»
 U : ↥FiniteQubitSU2
 hdet : (↑U).det = 1
 hdet' : ↑U 0 0 * ↑U 1 1 - ↑U 0 1 * ↑U 1 0 = 1
-⊢ ↑U 1 0 * ↑U 1 1 - ↑U 1 1 * ↑U 1 0 = if 1 = (0, 1) then 1 else if 1 = (1, 0) then -1 else 0
+⊢ 0 = if 1 = (0, 1) then 1 else if 1 = (1, 0) then -1 else 0
 error: Lean exited with code 1
-⣟ [6774/6809] Running CRPCRD.FiniteQubitPauliTensor (+ 5 more)
+⡿ [6774/6809] Running CRPCRD.FiniteQubitPauliTensor (+ 5 more)
