@@ -67,7 +67,7 @@ theorem finiteHermitianEffectReadout_le_normSq
         dotProduct (star ψ) ψ -
           dotProduct (star ψ) (E.toMatrix *ᵥ ψ) := by
     simp [Matrix.mulVec, dotProduct, Finset.sum_sub_distrib,
-      mul_sub, Finset.sum_mul, one_mul]
+      mul_sub, Finset.sum_mul, Matrix.one_apply]
   rw [hsplit] at hcomp
   unfold finiteHermitianEffectReadout
   exact sub_nonneg.mp (by simpa using hcomp)
@@ -154,11 +154,9 @@ theorem finiteGeneralPOVMReadout_sum
     (M : FiniteGeneralPOVM ι κ) (ψ : ι → ℂ) :
     ∑ k, finiteGeneralPOVMReadout M k ψ =
       Complex.re (dotProduct (star ψ) ψ) := by
-  unfold finiteGeneralPOVMReadout
-  simp only [map_sum]
-  rw [← M.normalized]
-  simp [dotProduct, Matrix.mulVec, Finset.sum_comm,
-    Finset.sum_mul]
+  simp [finiteGeneralPOVMReadout, dotProduct, Matrix.mulVec,
+    Finset.sum_comm, Finset.sum_mul, M.normalized,
+    Matrix.one_apply]
 
 /-- The square-root Kraus operator associated with an effect. -/
 def finiteGeneralKraus
@@ -257,7 +255,7 @@ theorem finiteGeneralNaimark_sector_normSq
   rw [Matrix.star_mulVec, ← Matrix.dotProduct_mulVec,
     Matrix.mulVec_mulVec]
   change dotProduct (star ψ)
-      ((M.effects_positive k).sqrtᴴ *
+      ((M.effects_positive k).sqrtᴴ *ᵥ
         ((M.effects_positive k).sqrt *ᵥ ψ)) = _
   rw [(M.effects_positive k).posSemidef_sqrt.isHermitian.eq,
     (M.effects_positive k).sqrt_mul_self]
@@ -305,13 +303,6 @@ theorem finiteGeneralConditionalState_normSq
   unfold finiteGeneralConditionalState
   rw [star_smul, dotProduct_smul, smul_dotProduct]
   simp only [Complex.star_def, map_mul, Complex.conj_ofReal]
-  change Complex.re
-      ((star ((1 / Real.sqrt (finiteGeneralPOVMReadout M k ψ) : ℂ) •
-        finiteGeneralNaimarkLift M ψ k)) ⬝ᵥ
-        ((1 / Real.sqrt (finiteGeneralPOVMReadout M k ψ) : ℂ) •
-          finiteGeneralNaimarkLift M ψ k)) = 1
-  rw [star_smul, dotProduct_smul, smul_dotProduct]
-  simp only [Complex.star_def, map_mul, Complex.conj_ofReal]
   rw [finiteGeneralNaimark_sector_normSq]
   simp [Real.sq_sqrt (le_of_lt hp), mul_assoc]
   field_simp
@@ -335,15 +326,22 @@ def finiteDiagonalEffect2_asGeneral
     · simpa [hi] using (show (0 : ℂ) ≤ (E.e0 : ℂ) by exact_mod_cast E.e0_nonneg)
     · simpa [hi] using (show (0 : ℂ) ≤ (E.e1 : ℂ) by exact_mod_cast E.e1_nonneg)
   complement_positive := by
+    have hdiag :
+        1 - Matrix.diagonal (fun i =>
+          (if i = 0 then E.e0 else E.e1 : ℝ)) =
+        Matrix.diagonal (fun i =>
+          ((if i = 0 then 1 - E.e0 else 1 - E.e1 : ℝ) : ℂ)) := by
+      ext i j
+      by_cases hij : i = j
+      · subst j
+        fin_cases i <;> simp [Matrix.diagonal]
+      · simp [Matrix.diagonal, hij]
+    rw [hdiag]
     apply Matrix.PosSemidef.diagonal
     intro i
-    by_cases hi : i = 0
-    · simpa [hi] using
-        (show (0 : ℂ) ≤ ((1 - E.e0 : ℝ) : ℂ) by
-          exact_mod_cast sub_nonneg.mpr E.e0_le_one)
-    · simpa [hi] using
-        (show (0 : ℂ) ≤ ((1 - E.e1 : ℝ) : ℂ) by
-          exact_mod_cast sub_nonneg.mpr E.e1_le_one)
+    fin_cases i
+    · exact_mod_cast (sub_nonneg.mpr E.e0_le_one)
+    · exact_mod_cast (sub_nonneg.mpr E.e1_le_one)
     ext i j
     by_cases hi : i = j
     · subst j
