@@ -2525,7 +2525,7 @@ by a new Lean build.
 
 Implementation: `CRPCRD/FiniteGraphSchrodingerPropagation.lean`, imported by the root `CRPCRD.lean`. The module explicitly defines an undirected finite weighted graph with symmetric nonnegative couplings supported on adjacent pairs and a real on-site potential. Its Hamiltonian diagonal is `Vᵢ + ∑ₖ κᵢₖ`, including the weighted graph-Laplacian degree term, and its off-diagonal entries are `−κᵢⱼ`; irreflexivity forces self-couplings to vanish. The generator is scaled by a strictly positive ℏ. Hermiticity is proved and the existing general-Hermitian current is connected to equation (134). Existing results provide total pair-weight derivative conservation, antisymmetric edge flux, regional cut-flux balance, and complementary-region balance. Proposition 12.4's matrix-power coefficient vanishing below graph distance is also formalized under one-edge support and the distance triangle inequality.
 
-Mathlib 4.19.0 provides `NormedSpace.exp` and its factorial series. Equation (138) is now formalized for the finite matrix exponential. `Matrix.tsum_apply` performs coefficient extraction and `Summable.sum_add_tsum_nat_add` splits the series into its finite prefix and shifted tail; the finite prefix vanishes by `finiteGraphP124_matrixPower_eq_zero_below_distance`. The chosen matrix norm is the L-infinity induced operator norm, equal to the maximum absolute row-sum norm. The paper states `‖H‖ ≤ M` and refers to an operator-norm estimate, but Proposition 12.4 does not further specify the underlying operator-space norm; this is therefore an explicit valid convention, not a claim that the paper uniquely fixes the row-sum norm. `Matrix.norm_apply_le_norm` bounds each entry by this norm, and `norm_pow` bounds matrix powers. Equation (139) is now formalized. `finiteGraphP124_factorial_mul_le_factorial_add` obtains `r! * k! ≤ (r+k)!` from `Nat.factorial_mul_factorial_dvd_factorial_add`; `finiteGraphP124_real_factorial_tail_le_exp` reindexes the tail, applies `Summable.tsum_le_tsum`, factors the constant with `Summable.tsum_mul_left`, and identifies the real exponential series with `Real.exp_eq_exp_ℝ` and `NormedSpace.exp_eq_tsum_div`. `finiteGraphP124_schrodingerPropagator_norm_le` combines equation (138), `Matrix.norm_apply_le_norm`, `norm_pow`, and the scalar tail theorem for `A = −i(t/ℏ)H`, under `ℏ > 0` and `‖H‖ ≤ M`. The matrix norm is explicitly the L-infinity induced operator norm (maximum absolute row-sum norm), selected with `Matrix.Norms.Operator`; Proposition 12.4 itself does not uniquely prescribe a matrix norm convention. Proposition 12.5's regular-lattice continuum limit remains excluded. This code is unverified pending the next full Lean 4.19.0 / Mathlib 4.19.0 build.
+Mathlib 4.19.0 provides `NormedSpace.exp` and its factorial series. Equation (138) is now formalized for the finite matrix exponential. `Matrix.tsum_apply` performs coefficient extraction and `Summable.sum_add_tsum_nat_add` splits the series into its finite prefix and shifted tail; the finite prefix vanishes by `finiteGraphP124_matrixPower_eq_zero_below_distance`. The chosen matrix norm is the L-infinity induced operator norm, equal to the maximum absolute row-sum norm. The paper states `‖H‖ ≤ M` and refers to an operator-norm estimate, but Proposition 12.4 does not further specify the underlying operator-space norm; this is therefore an explicit valid convention, not a claim that the paper uniquely fixes the row-sum norm. The entry bound is obtained from the maximum absolute row-sum definition; the matrix-power bound is proved by induction from this norm's submultiplicativity (not by a generic `norm_pow` theorem). Equation (139) is now formalized. `finiteGraphP124_factorial_mul_le_factorial_add` obtains `r! * k! ≤ (r+k)!` from `Nat.factorial_mul_factorial_dvd_factorial_add`; `finiteGraphP124_real_factorial_tail_le_exp` reindexes the tail, applies `Summable.tsum_le_tsum`, factors the constant with `Summable.tsum_mul_left`, and identifies the real exponential series with `Real.exp_eq_exp_ℝ` and `NormedSpace.exp_eq_tsum_div`. `finiteGraphP124_schrodingerPropagator_norm_le` combines equation (138), `Matrix.norm_apply_le_norm`, `norm_pow`, and the scalar tail theorem for `A = −i(t/ℏ)H`, under `ℏ > 0` and `‖H‖ ≤ M`. The matrix norm is explicitly the L-infinity induced operator norm (maximum absolute row-sum norm), selected with `Matrix.Norms.Operator`; Proposition 12.4 itself does not uniquely prescribe a matrix norm convention. Proposition 12.5's regular-lattice continuum limit remains excluded. This code is unverified pending the next full Lean 4.19.0 / Mathlib 4.19.0 build.
 
 Scope: first paper, Section 12, Propositions 12.2–12.4. The intended
 formalization is the finite weighted-graph model only: conservation of
@@ -2549,11 +2549,9 @@ Theorem 6.4 is only partially formalized at this stage:
 - A squared-norm error estimate is proved from a supplied coercivity lower bound m, and the error equation uses the exact visibility-weighted forcing expression.
 - The Gaussian covariance operator is defined as the inverse of the finite positive-definite information operator, with the inverse identity proved.
 
-Remaining proof obligations (not silently assumed or weakened):
-1. Prove that the explicitly defined ray residual objective (44) differs from its normal-equation quadratic by an x-independent constant, and likewise connect (47) to (48).
-2. Derive self-adjointness and positive definiteness of the assembled operators from the stated ray/precision data plus an explicit nondegenerate geometric coverage condition.
-3. Identify the coercivity constant m with the smallest eigenvalue λ_min(H_occ) and derive the unsquared norm form of (50) directly.
-4. Formalize the independent Gaussian information model and derive its covariance as H_occ⁻¹, rather than only defining the inverse-information operator.
+Remaining source-level gap:
+1. The Gaussian covariance statement is represented by an algebraic independent-score model whose per-view covariance additivity is supplied as model data. A probabilistic derivation from a specified joint Gaussian likelihood and statistical independence assumptions is not formalized.
+2. The two-nonparallel-ray condition is a sufficient condition for positive definiteness, not a necessary characterization of all nondegenerate multiview configurations. The theorem's positive-definite information hypothesis remains the primary condition, as in Proposition 6.2 and Theorem 6.4.
 
 No continuous-camera, continuum-angular, or arbitrary binary-mixture marginalization claim is included. The finite model is not build-verified; the successful historical build at ed97643 predates this module and does not verify it.
 
@@ -2566,7 +2564,7 @@ No continuous-camera, continuum-angular, or arbitrary binary-mixture marginaliza
 
 **Gaussian covariance.** `FiniteGaussianInformationModel` is an algebraic independent-score model. It separately records each ray's information and score-covariance contribution, identifies those contributions, and represents independence by additivity of aggregate score covariance. `finiteGaussianEstimatorCovariance_eq_inverse` proves that the inverse-information linear estimator has covariance operator `H⁻¹`. `finiteGaussianInformationModel_inverse_selfAdjoint` records that the inverse estimator factor is self-adjoint. This is an algebraic covariance identity only; no Gaussian density, normalization integral, or measure-theoretic independence theorem is formalized.
 
-**Spectral coercivity and norm form.** The module now defines `finiteVec3EuclideanEquiv` from `Vec3` to `EuclideanSpace ℝ (Fin 3)` and proves that it preserves `dot3). The information operator is transported by conjugation; `finiteVec3EuclideanOperator_isSymmetric` derives its self-adjointness from the original dot3 identity. `finiteVec3EuclideanOperator_rayleigh_lower_bound` uses Mathlib 4.19.0's `LinearMap.IsSymmetric.eigenvalues`, decreasing eigenvalue order, and orthonormal eigenvector basis to show that the final eigenvalue is a coercivity lower bound. `finiteVec3SmallestEigenvalue_pos` proves strict positivity from positive definiteness. Theorem `finiteVisibilityRay_error_bound_norm` gives the multiplied square-root norm estimate, and `finiteVisibilityRay_error_bound_norm_div` gives the divided form of equation (50). These additions have not yet been build-verified.
+**Spectral coercivity and norm form.** The module now defines `finiteVec3EuclideanEquiv` from `Vec3` to `EuclideanSpace ℝ (Fin 3)` and proves that it preserves `dot3). The information operator is transported by conjugation; `finiteVec3EuclideanOperator_isSymmetric` derives its self-adjointness from the original dot3 identity. Mathlib 4.19.0's `LinearMap.IsSymmetric.eigenvectorBasis` and `eigenvalues` do not sort the chosen basis: the source comments explicitly leave the ordering as a TODO. The earlier fixed-index definition was therefore incorrect. It has been replaced by the minimum of all three eigenvalues in the finite three-dimensional eigenvalue family. `finiteVec3EuclideanOperator_rayleigh_lower_bound` now uses that actual minimum, and `finiteVec3SmallestEigenvalue_coercive` and `finiteVec3SmallestEigenvalue_pos` use the corrected definition. No ordering hypothesis is added. Theorem `finiteVisibilityRay_error_bound_norm` gives the multiplied square-root norm estimate, and `finiteVisibilityRay_error_bound_norm_div` gives the divided form of equation (50). These additions have not yet been build-verified.
 
 All these additions remain unverified pending the next full Lean 4.19.0 / Mathlib 4.19.0 build. `error/error.md` remains user-managed and untouched.
 
@@ -2578,11 +2576,26 @@ Finally, `finiteMultiviewRayObjective_minimizer_iff_normal_equation` and `finite
 
 ### Section 8 — general finite-dimensional quantum measurement (partial; build pending)
 
-A new module, `CRPCRD/FiniteGeneralQuantumMeasurement.lean`, generalizes the diagonal effect data type to complex matrices over an arbitrary finite index type. `FiniteHermitianEffect` requires both the effect and its complement to be positive semidefinite, so it is a Hermitian contraction. `FiniteGeneralPOVM` records a finite positive family summing to the identity. The module defines the pure-vector quadratic Born readout and states its nonnegativity; finite POVM readouts are intended to sum to the input squared norm.
+A new module, `CRPCRD/FiniteGeneralQuantumMeasurement.lean`, takes
+finite Hermitian effect matrices and a finite normalized positive family
+as input. It proves pure-vector quadratic readout bounds and outcome
+normalization, defines the square-root Kraus amplitudes, and proves the
+outcome-sector quadratic identity and total direct-sum norm preservation.
+It defines the normalized selective pure-state update for the
+one-square-root-Kraus (Lüders) choice.
 
-The general Kraus operators are defined using Mathlib 4.19.0's `Matrix.PosSemidef.sqrt`; their self-adjointness and square-root identity are exposed. The outcome-labelled lift maps an input vector to its Kraus amplitudes. The module states the pointer-sector probability identity, total norm preservation, and normalized selective pure-state update for strictly positive outcome probability.
-
-**Important scope boundary.** This is a finite-dimensional matrix / pure-input formulation. The full Theorem 8.17 representation of every affine positive functional on the full mixed-state density-operator space by a unique Hermitian effect has not yet been completed. In particular, no uniqueness/polarization proof for arbitrary non-diagonal effects on all mixed states is claimed. The full Proposition 8.20 instrument on arbitrary mixed density matrices, including its trace-preserving nonselective channel, is also not yet represented. The existing `FiniteDiagonalPOVM` definitions and theorems are unchanged; the diagonal model is the intended special case through diagonal matrices, but the explicit embedding-and-equivalence theorem remains to be added.
+The module does not derive Theorem 8.17 from an arbitrary affine
+probability functional on all density operators: the effect matrix is
+input data. The companion `FiniteAffineQuantumReadout.lean` proves
+reconstruction only after a complex-linear extension and
+star-compatibility are supplied; deriving those from the paper's affine
+density-state premise remains open. The direct-sum amplitude map is not
+in this module packaged as a Hilbert-space linear isometry with the full
+operator identity V†ΠₖV=Eₖ. Proposition 8.20's arbitrary Kraus family
+and mixed-state instrument are not proved here; this module treats pure
+inputs and the square-root Kraus choice only. Separate mixed-instrument
+and Naimark-isometry modules cover parts of that territory with their
+own hypotheses and gaps.
 
 The basis-sensitive information-loss interpretation is retained: a scalar readout is only one outcome probability and does not recover coherences or the full state. No infinite-dimensional Hilbert-space, trace-class, or measure-theoretic extension is included. The new module has not been built with Lean 4.19.0 / Mathlib 4.19.0. The existing files were not modified, and `error/error.md` remains untouched.
 
@@ -3267,3 +3280,128 @@ No Lean build was run for this batch. Both additions and the surrounding
 recent §16 additions remain **UNVERIFIED** pending the user's
 Lean 4.19.0 / Mathlib 4.19.0 build. No existing declarations were
 changed and `error/` was not modified.
+
+
+## 2026-12-17 — source-level cross-check of the current finite modules
+
+The following distinctions are authoritative for the current code state.
+The source papers were read directly from the Library PDFs, not inferred
+from Mathlib or from generic textbook formulations.
+
+### Omnidirectional paper, Section 6, Definitions 6.1 and 6.3, Proposition 6.2 and Theorem 6.4 (PDF pp. 12–13)
+
+`FiniteMultiviewRayReconstruction.lean` represents the finite calibrated
+ray objective (44), the information pair (45), the visibility-weighted
+objective (47), the information pair (48), the normal-equation residual
+(51), and the finite error estimate (50). The assumptions on unit rays,
+nonnegative weights, posterior visibility values, transverse corrections,
+and transverse-positive self-adjoint precision extensions are explicit.
+The uniqueness result is conditional on positive definiteness, as the
+paper requires. Two positively weighted/visible nonparallel rays are
+proved sufficient for positive definiteness; this is not asserted to be
+necessary and does not replace the paper's H ≻ 0 condition.
+
+The spectral correction is substantive: Mathlib 4.19.0 explicitly leaves
+the ordering of `eigenvectorBasis` / `eigenvalues` unspecified. The old
+definition selected index 2 and therefore did not define λ_min. The
+definition now takes the minimum over all three eigenvalues. The Rayleigh
+bound, coercivity theorem, positivity theorem, and norm form of (50) use
+that minimum. No sorted-basis assumption is introduced.
+
+The independent-Gaussian covariance statement remains an algebraic
+information-model interface: additivity of score-covariance contributions
+is an explicit premise. It is not a derivation of a Gaussian likelihood,
+statistical independence, or an arbitrary binary-occlusion mixture.
+This respects Remark 6.5, which explicitly warns that posterior
+visibility weights are not generally exact marginalization of a binary
+occlusion mixture. No continuous camera field or continuum angular
+coverage is claimed.
+
+### First paper, Section 8.4, Theorem 8.17, Corollary 8.18, Theorem 8.19, Proposition 8.20 (PDF pp. 17–18)
+
+`FiniteGeneralQuantumMeasurement.lean` is a finite matrix-effect / pure
+input construction. It assumes effects or a normalized positive effect
+family as data; it does not prove the affine representation theorem
+(Theorem 8.17) from an arbitrary affine function on the full density
+operator space. The companion `FiniteAffineQuantumReadout.lean` proves
+reconstruction only after a complex-linear extension and
+star-compatibility are supplied. Deriving those hypotheses from the
+paper's affine density-state premise remains open.
+
+The finite outcome normalization and square-root Kraus completeness
+identities are represented. The outcome-labelled amplitude map preserves
+the total squared norm and each pointer-sector squared norm gives the
+corresponding POVM readout. The module does not prove the full operator
+compression identity V†ΠₖV=Eₖ as an operator equation, nor does it
+bundle that map as the full Naimark unitary dilation. The pure-state
+conditional update is for the square-root Kraus choice only. The general
+family Mₖα, mixed density-operator instrument, and apparatus unitary
+extension in Proposition 8.20 must not be attributed to this module.
+No infinite-dimensional or trace-class claim is made.
+
+### First paper, Section 12, Propositions 12.2–12.4 (PDF pp. 31–32)
+
+`FiniteGraphSchrodingerPropagation.lean` defines the finite undirected
+weighted-graph Hamiltonian from (133), with symmetric nonnegative
+edge weights, real on-site potential, and the graph-Laplacian diagonal.
+The Hermitian identity, current (134), antisymmetry, and finite-region
+balance (135)–(136) are represented. Proposition 12.2 is encoded as an
+algebraic instantaneous density-derivative identity for finite Hermitian
+generators, with a separate specialization to the declared weighted
+graph generator. It is not a solution-existence or ODE-regularity theorem.
+
+The Proposition 12.4 matrix-power vanishing and exponential-tail
+estimate (137)–(139) are finite-matrix statements. The distance structure
+used by the algebraic core only requires a natural-valued function with
+zero diagonal and the triangle inequality; it does not itself enforce
+symmetry or separation. To read it as the paper's undirected graph
+distance, instantiate it with the usual graph metric and the one-edge
+support condition. The norm convention is explicitly the L-infinity
+induced matrix norm (maximum absolute row sum), because the paper does
+not specify an operator-space norm. The matrix-power estimate is proved
+by this norm's submultiplicativity and induction. Proposition 12.5's
+regular-lattice continuum limit is not included. The estimate does not
+imply finite propagation speed or a relativistic causal cone; the paper
+itself states that continuous-time Schrödinger evolution generally has
+a tail at arbitrary graph distance.
+
+### First paper, Section 16, Proposition 16.5 and its infinitesimal proof (PDF pp. 38–39)
+
+`FiniteQubitSU2Action.lean` proves that the unnormalized two-qubit
+vector |01⟩−|10⟩ is fixed by every U⊗U with U∈SU(2). This matches the
+invariance part of Proposition 16.5 up to normalization. It does not
+prove the proposition's uniqueness-up-to-phase statement for all
+normalized invariant vectors.
+
+`FiniteQubitTensorSU2Action.lean` extends the matrix action to any
+finite number of qubits and proves invariance of one specific product
+of adjacent two-qubit singlets on 2k sites. This is a finite tensor
+extension of Proposition 16.5, not a separate theorem stated in the
+paper. It does not classify the full invariant subspace or prove that
+these pairing vectors span it.
+
+`FiniteQubitLadderOperators.lean` defines the finite bit-string
+operators E, F, H and proves the sl₂ commutators, the common
+infinitesimal kernel dimension C(2k,k)−C(2k,k+1), and annihilation of
+paired-singlet vectors. The paper uses infinitesimal generators only
+inside the two-qubit proof of Proposition 16.5. The arbitrary-2k
+dimension and pairing/Dyck-word work is a separate finite
+representation-theoretic extension. The current code does not prove
+that this E/F/H common kernel equals the fixed-vector subspace of the
+group action in `FiniteQubitTensorSU2Action.lean`; the integration
+from Lie-algebra invariance to group invariance is not formalized. The
+conditional Catalan-family theorem still assumes noncrossing,
+profile-injectivity, and the required cardinality; no unconditional
+Catalan basis or spanning theorem is claimed.
+
+The paper explicitly says in Remarks 16.2 and 16.8 that tensor-product
+composition, the singlet model, and local observables are premises of
+the quantum model, not consequences of the CRP alone. The Lean files
+are finite formalizations inside those declared structures and do not
+upgrade that physical premise into a derivation from CRP.
+
+All code changes described above are **UNVERIFIED** pending the user's
+Lean 4.19.0 / Mathlib 4.19.0 build. No files under `error/` were
+modified. This audit distinguishes source propositions from finite
+extensions and does not claim continuum or general-Hilbert-space
+results where only finite-coordinate results are present.
