@@ -394,23 +394,8 @@ warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: 'decide' 
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 ✖ [6773/6809] Building CRPCRD.FiniteQubitTensorSU2Action
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteQubitTensorSU2Action.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteQubitTensorSU2Action.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteQubitTensorSU2Action.c --json
-error: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:106:45: unsolved goals
-case «0».«0»
-x : FiniteQubitBitString 2
-hx0 : x 0 = (fun i => i) ⟨0, ⋯⟩
-hx1 : x 1 = (fun i => i) ⟨0, ⋯⟩
-⊢ 0 = if 0 = (0, 1) then 1 else if 0 = (1, 0) then -1 else 0
-
-case «1».«1»
-x : FiniteQubitBitString 2
-hx0 : x 0 = (fun i => i) ⟨1, ⋯⟩
-hx1 : x 1 = (fun i => i) ⟨1, ⋯⟩
-⊢ 0 = if 1 = (0, 1) then 1 else if 1 = (1, 0) then -1 else 0
 warning: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:148:7: unused variable `j`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-error: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:286:10: tactic 'simp' failed, nested error:
-maximum recursion depth has been reached
-use `set_option maxRecDepth <num>` to increase limit
-use `set_option diagnostics true` to get diagnostic information
+error: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:286:10: simp made no progress
 error: Lean exited with code 1
-⡿ [6775/6809] Running CRPCRD.FiniteQubitPauliTensor (+ 4 more)
+⣽ [6775/6809] Running CRPCRD.FiniteQubitPauliTensor (+ 4 more)
