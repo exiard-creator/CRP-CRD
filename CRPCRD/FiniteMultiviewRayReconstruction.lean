@@ -1321,9 +1321,12 @@ finite-dimensional self-adjoint eigenvalue list. -/
 theorem finiteVec3EuclideanOperator_rayleigh_lower_bound
     (T : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] EuclideanSpace ℝ (Fin 3))
     (hT : T.IsSymmetric) (v : EuclideanSpace ℝ (Fin 3)) :
-    hT.eigenvalues (by simp) 2 * inner v v ≤
-      inner (T v) v := by
-  have hn : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
+    hT.eigenvalues
+      (by
+        norm_num : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3) 2 *
+        inner v v ≤ inner (T v) v := by
+  have hn : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by
+    norm_num
   let B := hT.eigenvectorBasis hn
   let c := B.repr v
   have hrepr :
@@ -1332,16 +1335,16 @@ theorem finiteVec3EuclideanOperator_rayleigh_lower_bound
     exact hT.eigenvectorBasis_apply_self_apply hn v i
   have hnorm : inner v v = ∑ i : Fin 3, c i ^ 2 := by
     rw [← B.repr.inner_map_map v v]
-    simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct]
+    simp [c, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]
   have hquadratic :
       inner (T v) v =
         ∑ i : Fin 3, hT.eigenvalues hn i * c i ^ 2 := by
     rw [← B.repr.inner_map_map (T v) v, hrepr]
-    simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct,
+    simp [c, EuclideanSpace.inner_eq_star_dotProduct, dotProduct,
       mul_comm, mul_left_comm, mul_assoc]
   have hmin (i : Fin 3) :
       hT.eigenvalues hn 2 ≤ hT.eigenvalues hn i :=
-    (LinearMap.IsSymmetric.eigenvalues_antitone hT hn) (Fin.le_last i)
+    hT.eigenvalues_antitone hn (Fin.le_last i)
   calc
     hT.eigenvalues hn 2 * inner v v =
         hT.eigenvalues hn 2 * ∑ i : Fin 3, c i ^ 2 := by rw [hnorm]
