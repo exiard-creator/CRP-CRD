@@ -300,12 +300,24 @@ theorem finiteGeneralConditionalState_normSq
     Complex.re (dotProduct
       (star (finiteGeneralConditionalState M k ψ hp))
       (finiteGeneralConditionalState M k ψ hp)) = 1 := by
+  let p := finiteGeneralPOVMReadout M k ψ
+  let c : ℂ := (1 / Real.sqrt p : ℂ)
+  have hc : star c * c = (((Real.sqrt p)⁻¹ ^ 2 : ℝ) : ℂ) := by
+    simp [c, Complex.star_def]
+  have hsqrt : Real.sqrt p ≠ 0 :=
+    ne_of_gt (Real.sqrt_pos.2 hp)
+  have hsector := finiteGeneralNaimark_sector_normSq M ψ k
   unfold finiteGeneralConditionalState
   rw [star_smul, dotProduct_smul, smul_dotProduct]
-  simp only [Complex.star_def, map_mul, Complex.conj_ofReal]
-  rw [finiteGeneralNaimark_sector_normSq]
-  simp [Real.sq_sqrt (le_of_lt hp), mul_assoc]
-  field_simp
+  change Complex.re
+    (star c * c *
+      dotProduct (star (finiteGeneralNaimarkLift M ψ k))
+        (finiteGeneralNaimarkLift M ψ k)) = 1
+  rw [hc, Complex.re_ofReal_mul, hsector]
+  have hsquare : Real.sqrt p ^ 2 = p :=
+    Real.sq_sqrt (le_of_lt hp)
+  field_simp [hsqrt]
+  nlinarith [hsquare]
 
 
 
