@@ -72,24 +72,19 @@ theorem finiteQubitDiagonalSU2Matrix_mul (n : Nat)
   ext x z
   simp only [finiteQubitDiagonalSU2Matrix, Matrix.mul_apply]
   calc
-    (∑ y : FiniteQubitBitString n,
-        (∏ i, (U : Matrix (Fin 2) (Fin 2) ℂ) (x i) (y i)) *
-          (∏ i, (V : Matrix (Fin 2) (Fin 2) ℂ) (y i) (z i))) =
+    (∏ i : Fin n, ∑ b : Fin 2,
+        ((U : Matrix (Fin 2) (Fin 2) ℂ) (x i) b *
+          (V : Matrix (Fin 2) (Fin 2) ℂ) b (z i))) =
       ∑ y : FiniteQubitBitString n,
         ∏ i, ((U : Matrix (Fin 2) (Fin 2) ℂ) (x i) (y i) *
           (V : Matrix (Fin 2) (Fin 2) ℂ) (y i) (z i)) := by
-        congr 1
-        funext y
+        rw [Finset.prod_univ_sum]
+    _ = ∑ y : FiniteQubitBitString n,
+        (∏ i, (U : Matrix (Fin 2) (Fin 2) ℂ) (x i) (y i)) *
+          (∏ i, (V : Matrix (Fin 2) (Fin 2) ℂ) (y i) (z i)) := by
+        apply Finset.sum_congr rfl
+        intro y hy
         rw [← Finset.prod_mul_distrib]
-    _ = ∏ i, ∑ b : Fin 2,
-        ((U : Matrix (Fin 2) (Fin 2) ℂ) (x i) b *
-          (V : Matrix (Fin 2) (Fin 2) ℂ) b (z i)) := by
-        rw [← Finset.prod_univ_sum]
-        simp
-    _ = ∏ i, ((U * V : Matrix (Fin 2) (Fin 2) ℂ) (x i) (z i)) := by
-        congr 1
-        funext i
-        simp [Matrix.mul_apply]
 
 /-- The unnormalized standard adjacent-pairing singlet on 2*k qubits.
 For each pair (2*j, 2*j+1), the component vanishes unless the two
@@ -107,7 +102,7 @@ theorem finiteQubitStandardPairingSinglet_one_apply
     (x : FiniteQubitBitString 2) :
     finiteQubitStandardPairingSinglet 1 x =
       finiteTwoQubitSU2Singlet (x 0, x 1) := by
-  fin_cases (x 0) <;> fin_cases (x 1) <;>
+  fin_cases x <;>
     simp [finiteQubitStandardPairingSinglet, finiteTwoQubitSU2Singlet,
       Fin.ext_iff]
 
@@ -124,7 +119,7 @@ theorem finiteQubitPairSinglet_contraction
       finiteTwoQubitSU2Singlet (i, j) := by
   have h := congrFun (finiteTwoQubitDiagonalSU2Action_singlet U) (i, j)
   simpa [finiteTwoQubitDiagonalSU2Action, Matrix.mulVec,
-    Matrix.kronecker, Fintype.sum_prod_type] using h
+    dotProduct, Matrix.kronecker, Fintype.sum_prod_type] using h
 
 
 
@@ -147,7 +142,7 @@ theorem finiteQubitPairingIndexEquiv_apply (k : Nat)
 used by Equiv.piCurry. -/
 def finiteQubitPairingSigmaIndexEquiv (k : Nat) :
     (Σ j : Fin k, Fin 2) ≃ Fin (2 * k) :=
-  (Equiv.sigmaEquivProd (Fin k) (fun _ => Fin 2)).trans
+  (Equiv.sigmaEquivProd (Fin k) (Fin 2)).trans
     (finiteQubitPairingIndexEquiv k)
 
 /-- Reindex bit-strings as a family of two-bit functions, one for
