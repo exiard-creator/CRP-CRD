@@ -605,7 +605,7 @@ theorem finiteVisibilityRayInformation_selfAdjoint
     dot3 (finiteVisibilityRayInformation D u) v =
       dot3 u (finiteVisibilityRayInformation D v) := by
   simp only [finiteVisibilityRayInformation, LinearMap.sum_apply,
-    LinearMap.smul_apply]
+    LinearMap.smul_apply, LinearMap.comp_apply]
   rw [finiteMultiview_dot3_weighted_sum]
   rw [multiview_dot3_comm u
       (∑ q : Fin n, D.visibility q •
@@ -1335,14 +1335,14 @@ theorem finiteVec3EuclideanOperator_rayleigh_lower_bound
     funext i
     exact hT.eigenvectorBasis_apply_self_apply hn v i
   have hnorm : inner v v = ∑ i : Fin 3, c i ^ 2 := by
-    rw [← B.repr.inner_map_map v v]
-    simp [c, EuclideanSpace.inner_eq_star_dotProduct, dotProduct]
+    simpa [c, EuclideanSpace.inner_eq_star_dotProduct, dotProduct,
+      pow_two] using (B.repr.inner_map_map v v).symm
   have hquadratic :
       inner (T v) v =
         ∑ i : Fin 3, hT.eigenvalues hn i * c i ^ 2 := by
     rw [← B.repr.inner_map_map (T v) v, hrepr]
     simp [c, EuclideanSpace.inner_eq_star_dotProduct, dotProduct,
-      mul_comm, mul_left_comm, mul_assoc]
+      pow_two, mul_comm, mul_left_comm, mul_assoc]
   have hmin (i : Fin 3) :
       hT.eigenvalues hn 2 ≤ hT.eigenvalues hn i :=
     hT.eigenvalues_antitone hn (Fin.le_last i)
