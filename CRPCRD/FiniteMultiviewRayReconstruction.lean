@@ -874,8 +874,7 @@ theorem finiteVisibilityRayObjective_eq_normalObjective_add_constant
               ring
             _ = _ := by rw [Finset.mul_sum]
         simp only [← map_add]
-        rw [hfactor]
-        ring]
+        rw [hfactor]]
   rw [← hH, ← hb]
 
 /-- A zero transverse component implies parallelism of the ray and
@@ -1359,9 +1358,11 @@ theorem finiteVec3EuclideanOperator_rayleigh_lower_bound
       B.repr (T v) = fun i => hT.eigenvalues hn i * c i := by
     funext i
     exact hT.eigenvectorBasis_apply_self_apply hn v i
+  have hreprnorm := B.repr.inner_map_map v v
   have hnorm : inner v v = ∑ i : Fin 3, c i ^ 2 := by
-    simpa [c, EuclideanSpace.inner_eq_star_dotProduct, dotProduct,
-      pow_two] using (B.repr.inner_map_map v v).symm
+    rw [← hreprnorm]
+    simp [c, EuclideanSpace.inner_eq_star_dotProduct, dotProduct,
+      pow_two]
   have hquadratic :
       inner (T v) v =
         ∑ i : Fin 3, hT.eigenvalues hn i * c i ^ 2 := by
@@ -1376,9 +1377,8 @@ theorem finiteVec3EuclideanOperator_rayleigh_lower_bound
         finiteVec3EuclideanEigenvalueMinimum T hT hn *
           ∑ i : Fin 3, c i ^ 2 := by rw [hnorm]
     _ ≤ ∑ i : Fin 3, hT.eigenvalues hn i * c i ^ 2 := by
-      apply Finset.sum_le_sum
-      intro i hi
-      exact mul_le_mul_of_nonneg_right (hmin i) (sq_nonneg (c i))
+      exact Finset.sum_le_sum fun i hi =>
+        mul_le_mul_of_nonneg_right (hmin i) (sq_nonneg (c i))
     _ = inner (T v) v := hquadratic.symm
 
 /-- The least eigenvalue of the transported Vec3 information operator,
@@ -1404,8 +1404,9 @@ theorem finiteVec3SmallestEigenvalue_coercive
     (finiteVec3EuclideanOperator H)
     (finiteVec3EuclideanOperator_isSymmetric H hself)
     (finiteVec3EuclideanEquiv e)
-  simpa [finiteVec3SmallestEigenvalue, finiteVec3EuclideanEigenvalueMinimum,
-    finiteVec3EuclideanOperator, finiteVec3EuclideanEquiv_inner, normSq3] using hspec
+  have hspec' := hspec
+  rw [finiteVec3EuclideanEquiv_inner] at hspec'
+  simpa [finiteVec3SmallestEigenvalue] using hspec'
 
 /-- Positive definiteness makes every eigenvalue positive, hence their
 finite minimum is strictly positive. -/
@@ -1428,19 +1429,20 @@ theorem finiteVec3SmallestEigenvalue_pos
       have hz' := congrArg E hz
       simpa using hz'
     have hpos := hpositive (E.symm (B i)) he
-    have hpos' : 0 < inner (T (B i)) (B i) := by
-      change 0 < inner
-        (E (H (E.symm (B i)))) (E (E.symm (B i)))
+    have hpos' : (0 : ℝ) < inner (T (B i)) (B i) := by
+      change (0 : ℝ) <
+        inner (E (H (E.symm (B i)))) (E (E.symm (B i)))
       rw [finiteVec3EuclideanEquiv_inner]
-      simpa using hpos
+      exact hpos
     have heigen :
         T (B i) = (hT.eigenvalues hn i) • B i :=
       hT.apply_eigenvectorBasis hn i
     have hinner :
         inner (T (B i)) (B i) = hT.eigenvalues hn i := by
-      rw [heigen]
-      simp [real_inner_smul_left, B.orthonormal.1 i]
-    exact hinner ▸ hpos'
+      rw [heigen, real_inner_smul_left, B.orthonormal.1 i]
+      ring
+    rw [hinner] at hpos'
+    exact hpos'
   have hleast :
       0 < min (min (hT.eigenvalues hn 0) (hT.eigenvalues hn 1))
         (hT.eigenvalues hn 2) :=
