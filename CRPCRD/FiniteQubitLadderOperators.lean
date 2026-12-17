@@ -84,6 +84,9 @@ of the m-th weight layer. -/
 def finiteQubitWeightIndex (n m : Nat) :=
   {x : FiniteQubitBitString n // finiteQubitOneCount n x = m}
 
+noncomputable instance finiteQubitWeightIndexFintype (n m : Nat) :
+    Fintype (finiteQubitWeightIndex n m) := Fintype.ofFinite _
+
 
 /-- The m-th weight subspace consists of vectors whose coordinates
 vanish on every bit-string that does not have exactly m one-bits. -/
@@ -247,14 +250,6 @@ theorem finiteQubitWeightIndex_card (n m : Nat) :
   rw [Fintype.card_congr (finiteQubitWeightIndexEquivPowersetCard n m)]
   simp [Finset.card_powersetCard]
 
-/-- The m-th weight subspace has dimension C(n,m), since its
-coordinate delta vectors form a basis indexed by the weight layer. -/
-theorem finiteQubitWeightSubspace_finrank (n m : Nat) :
-    Module.finrank ℂ (finiteQubitWeightSubspace n m) = Nat.choose n m := by
-  classical
-  rw [Module.finrank_eq_card_basis (finiteQubitWeightBasis n m)]
-  exact finiteQubitWeightIndex_card n m
-
 /-- The coordinate delta vectors form a basis of the m-th weight
 subspace. -/
 noncomputable def finiteQubitWeightBasis (n m : Nat) :
@@ -265,6 +260,14 @@ noncomputable def finiteQubitWeightBasis (n m : Nat) :
     (by
       rw [finiteQubitWeightBasisVector_span]
       exact le_rfl)
+
+/-- The m-th weight subspace has dimension C(n,m), since its
+coordinate delta vectors form a basis indexed by the weight layer. -/
+theorem finiteQubitWeightSubspace_finrank (n m : Nat) :
+    Module.finrank ℂ (finiteQubitWeightSubspace n m) = Nat.choose n m := by
+  classical
+  rw [Module.finrank_eq_card_basis (finiteQubitWeightBasis n m)]
+  exact finiteQubitWeightIndex_card n m
 
 @[simp]
 theorem finiteQubitWeightBasisVector_at
