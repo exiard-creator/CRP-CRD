@@ -97,8 +97,9 @@ theorem finiteTwoQubitDiagonalSU2Action_singlet_apply
           (U : Matrix (Fin 2) (Fin 2) ℂ) j 0 := by
   classical
   fin_cases i <;> fin_cases j <;>
-    simp [finiteTwoQubitDiagonalSU2Action, finiteTwoQubitSU2Singlet,
-      Matrix.mulVec, Matrix.kronecker, Fin.sum_univ_succ] <;> ring
+    simp only [finiteTwoQubitDiagonalSU2Action, finiteTwoQubitSU2Singlet,
+      Matrix.mulVec, Matrix.kronecker, Fin.sum_univ_succ,
+      Fin.zero_eta, Fin.isValue, ite_true, ite_false] <;> ring
 
 /-- Every SU(2) element fixes the two-qubit singlet. The proof uses
 det(U)=1, which is the special-unitary condition. -/
@@ -114,6 +115,7 @@ theorem finiteTwoQubitDiagonalSU2Action_singlet
   rcases x with ⟨i, j⟩
   rw [finiteTwoQubitDiagonalSU2Action_singlet_apply]
   fin_cases i <;> fin_cases j <;>
-    simp [finiteTwoQubitSU2Singlet, Matrix.det_fin_two, hdet] <;> ring
+    simp only [finiteTwoQubitSU2Singlet, Matrix.det_fin_two,
+      hdet, Fin.zero_eta, Fin.isValue, ite_true, ite_false] <;> ring
 
 end CRPCRD
