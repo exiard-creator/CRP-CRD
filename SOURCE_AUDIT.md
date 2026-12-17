@@ -3394,6 +3394,17 @@ conditional Catalan-family theorem still assumes noncrossing,
 profile-injectivity, and the required cardinality; no unconditional
 Catalan basis or spanning theorem is claimed.
 
+`FiniteQubitSingletMultiplicity.lean` is also conditional: its
+`FiniteEvenQubitSU2WeightData` structure takes the complete-reducibility
+decomposition and the weight-zero/weight-one multiplicity identities as
+fields. The binomial-difference theorem is a valid character-counting
+consequence of those fields, not a proof that the concrete bit-string
+action has that decomposition. The odd-power obstruction assumes the
+central-action equation `(-1)^n v = v`; it does not derive that equation
+from the concrete tensor action in this file. Its header already records
+these limits, and the arbitrary-even-qubit multiplicity is an extension
+beyond the two-qubit scope of Proposition 16.5.
+
 The paper explicitly says in Remarks 16.2 and 16.8 that tensor-product
 composition, the singlet model, and local observables are premises of
 the quantum model, not consequences of the CRP alone. The Lean files
