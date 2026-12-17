@@ -132,8 +132,11 @@ theorem finiteTwoQubitDiagonalSU2Action_singlet
   funext x
   rcases x with ⟨i, j⟩
   rw [finiteTwoQubitDiagonalSU2Action_singlet_apply]
-  fin_cases i <;> fin_cases j <;>
-    simp [finiteTwoQubitSU2Singlet, hdet',
-      Fin.zero_eta, Fin.isValue, Prod.mk.injEq] <;> ring
+  fin_cases i <;> fin_cases j
+  · norm_num [finiteTwoQubitSU2Singlet]
+  · norm_num [finiteTwoQubitSU2Singlet]
+  · norm_num [finiteTwoQubitSU2Singlet]
+    linear_combination -hdet'
+  · norm_num [finiteTwoQubitSU2Singlet]
 
 end CRPCRD
