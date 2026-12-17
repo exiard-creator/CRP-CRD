@@ -108,7 +108,7 @@ theorem finiteQubitStandardPairingSinglet_one_apply
   generalize hx1 : x 1 = b
   fin_cases a <;> fin_cases b <;>
     simp [finiteQubitStandardPairingSinglet,
-      finiteTwoQubitSU2Singlet, hx0, hx1]
+      finiteTwoQubitSU2Singlet, Prod.ext_iff, Fin.ext_iff, hx0, hx1]
 
 
 /-- The local two-qubit contraction appearing in a standard-pairing
@@ -283,7 +283,20 @@ theorem finiteQubitPairing_actionTerm_factorization
           intro j hj
           simp only [finiteQubitPairingIndexEquiv_apply]
           rw [show (Finset.univ : Finset (Fin 2)) = {0, 1} by decide]
-          simp [finiteTwoQubitSU2Singlet, Fin.ext_iff, Nat.add_comm]
+          simp only [Finset.prod_insert, Finset.mem_singleton,
+            Finset.prod_singleton]
+          simp only [Fin.val_zero, Fin.val_one, Nat.add_zero]
+          have hidx :
+              (⟨1 + 2 * j.val, by omega⟩ : Fin (2 * k)) =
+                ⟨2 * j.val + 1, by omega⟩ := by
+            apply Fin.ext
+            omega
+          rw [hidx]
+          generalize ha : y ⟨2 * j.val, by omega⟩ = a
+          generalize hb : y ⟨2 * j.val + 1, by omega⟩ = b
+          fin_cases a <;> fin_cases b <;>
+            simp [finiteTwoQubitSU2Singlet, Prod.ext_iff,
+              Fin.ext_iff, ha, hb]
 
 
 
