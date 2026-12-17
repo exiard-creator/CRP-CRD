@@ -5,26 +5,45 @@ import CRPCRD.FiniteDimensionalIsometryExtension
 /-!
 # General finite-dimensional quantum effects, POVMs, and instruments
 
-Scope: Section 8, Theorem 8.17 / Corollary 8.18 and Theorem 8.19 /
-Proposition 8.20 of "Complementary Relational Dynamics and
-Three-Dimensional Closure".
+Source correspondence: Section 8.4, Theorem 8.17, Corollary 8.18,
+Theorem 8.19, and Proposition 8.20 of "Complementary Relational
+Dynamics and Three-Dimensional Closure".
 
-This module generalizes the two-level diagonal effect model using
-complex matrices indexed by an arbitrary finite type. Effects are
-Hermitian positive contractions; a finite POVM is a normalized
-family of such effects. Pure-state Born readout, outcome normalization,
-the square-root Kraus operators, their finite Naimark isometry, and
-positive-probability conditional pure-state updates are represented.
+This module starts from explicitly supplied finite-dimensional
+Hermitian effects and normalized positive effect families. It proves
+their pure-vector quadratic readout bounds and finite outcome
+normalization, constructs the square-root Kraus amplitudes, and proves
+the total direct-sum norm identity and pointer-sector probability
+identity. It also defines the normalized selective update for the
+single-Kraus square-root (Lüders) choice when the outcome probability
+is positive.
 
-The readout remains basis-sensitive: a scalar probability readout
-does not expose the full state vector or its coherences. It is not
-identified with a complete state measurement. The diagonal two-level
-model remains unchanged and is a special case of the matrix effect
-definition via diagonal matrices.
+Important source boundary:
+- Theorem 8.17 is not proved here from an arbitrary affine function on
+  all density operators. The effect matrix is input data. The separate
+  FiniteAffineQuantumReadout module reconstructs an effect only after
+  a complex-linear extension and star-compatibility have been supplied;
+  it does not yet derive those extensions from the paper's affine
+  density-state hypothesis.
+- Corollary 8.18 is proved here for a finite normalized matrix POVM
+  and pure-vector readouts, not as a consequence of the missing
+  unrestricted affine representation theorem.
+- Theorem 8.19 is represented by a function-valued direct-sum
+  amplitude map, its total norm preservation, and the pointer-sector
+  quadratic identity. A bundled Hilbert-space isometry and the full
+  operator compression identity V†ΠₖV = Eₖ are not proved in this
+  module.
+- Proposition 8.20 allows an arbitrary finite family Mₖα and mixed
+  density operators. This module treats only the one-square-root-
+  Kraus-per-outcome pure-vector update. It does not establish the
+  general mixed-state instrument theorem or its unitary extension.
 
-All spaces and outcome sets here are finite-dimensional. No
-infinite-dimensional Hilbert-space, trace-class, or measure-theoretic
-extension is claimed. The code has not been verified by a Lean build.
+The scalar readout is not interpreted as a complete measurement of
+the state or its coherences. The diagonal two-level model is embedded
+as a special case, with basis-state readouts checked explicitly.
+All spaces and outcome sets are finite-dimensional. No
+infinite-dimensional, trace-class, or measure-theoretic extension is
+claimed. The code has not been verified by a Lean build.
 -/ 
 
 namespace CRPCRD
