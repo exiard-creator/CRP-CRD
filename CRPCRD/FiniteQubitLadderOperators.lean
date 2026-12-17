@@ -818,7 +818,7 @@ def finiteQubitZeroPositionsEquivOnePositions
         intro hz
         exact hdiff (i.2.trans hz.symm)
       have hval := x (finiteQubitPairingPartnerEquiv k i.1)
-      fin_cases hval <;> simp_all
+      fin_cases hval <;> simp [hnot]
     ⟩
   left_inv i := by
     apply Subtype.ext
