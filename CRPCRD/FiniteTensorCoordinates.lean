@@ -82,7 +82,13 @@ theorem finitePureTensorInner_factorizes {m n : ℕ}
     _ = (∑ i : Fin m, u' i * star (u i)) *
         (∑ j : Fin n, v' j * star (v j)) := by
       rw [← Finset.sum_mul]
-      ring
+      congr 1
+      · apply Finset.sum_congr rfl
+        intro i hi
+        rw [mul_comm]
+      · apply Finset.sum_congr rfl
+        intro j hj
+        rw [mul_comm]
 
 /-- A bilinear finite-coordinate composition, with its two arguments
 linear over the complex scalars. -/
