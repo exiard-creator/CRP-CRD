@@ -78,7 +78,7 @@ theorem finiteQubitDiagonalSU2Matrix_mul (n : Nat)
       ∑ y : FiniteQubitBitString n,
         ∏ i, ((U : Matrix (Fin 2) (Fin 2) ℂ) (x i) (y i) *
           (V : Matrix (Fin 2) (Fin 2) ℂ) (y i) (z i)) := by
-        rw [Finset.prod_univ_sum]
+        rw [Finset.prod_univ_sum, Fintype.piFinset_univ]
     _ = ∑ y : FiniteQubitBitString n,
         (∏ i, (U : Matrix (Fin 2) (Fin 2) ℂ) (x i) (y i)) *
           (∏ i, (V : Matrix (Fin 2) (Fin 2) ℂ) (y i) (z i)) := by
@@ -102,7 +102,7 @@ theorem finiteQubitStandardPairingSinglet_one_apply
     (x : FiniteQubitBitString 2) :
     finiteQubitStandardPairingSinglet 1 x =
       finiteTwoQubitSU2Singlet (x 0, x 1) := by
-  fin_cases x <;>
+  fin_cases (x 0) <;> fin_cases (x 1) <;>
     simp [finiteQubitStandardPairingSinglet, finiteTwoQubitSU2Singlet,
       Fin.ext_iff]
 
@@ -193,7 +193,8 @@ theorem finiteQubitPairing_sum_prod (k : Nat)
         ∏ j : Fin k, f j (g j 0) (g j 1) := by
           refine Fintype.sum_equiv (finiteQubitPairingBitStringEquiv k) _ _ ?_
           intro y
-          simp only [finiteQubitPairingBitStringEquiv_apply]
+          simp only [finiteQubitPairingBitStringEquiv_apply,
+            Fin.val_zero, Fin.val_one, Nat.add_zero]
     _ = ∏ j : Fin k, ∑ h : Fin 2 → Fin 2, f j (h 0) (h 1) := by
           exact (Fintype.prod_sum
             (fun j : Fin k => fun h : Fin 2 → Fin 2 =>
@@ -290,8 +291,8 @@ pairwise, separates the finite sum by adjacent pairs, and applies the
 two-qubit singlet contraction independently at every pair. -/
 theorem finiteQubitStandardPairingSinglet_invariant
     (k : Nat) (U : FiniteQubitSU2) :
-    Matrix.mulVec (finiteQubitDiagonalSU2Matrix (2 * k) U)
-        (finiteQubitStandardPairingSinglet k) =
+    finiteQubitDiagonalSU2Matrix (2 * k) U *ᵥ
+        finiteQubitStandardPairingSinglet k =
       finiteQubitStandardPairingSinglet k := by
   classical
   ext x
