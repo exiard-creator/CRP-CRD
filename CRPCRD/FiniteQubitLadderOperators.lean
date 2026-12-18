@@ -87,7 +87,7 @@ def finiteQubitWeightIndex (n m : Nat) :=
 noncomputable instance finiteQubitWeightIndexFintype (n m : Nat) :
     Fintype (finiteQubitWeightIndex n m) := by
   classical
-  exact Fintype.ofFinite _
+  infer_instance
 
 
 /-- The m-th weight subspace consists of vectors whose coordinates
@@ -202,7 +202,16 @@ theorem finiteQubitWeightBasisVector_span
     intro x hx
     apply Submodule.smul_mem
     exact Submodule.subset_span ⟨x, rfl⟩
-  rw [← finiteQubitWeightSubspace_eq_coordinate_sum v]
+  have hrepr :
+      v =
+        ∑ x : finiteQubitWeightIndex n m,
+          v.1 x.1 •
+            (⟨finiteQubitWeightBasisVector x,
+              finiteQubitWeightBasisVector_mem_subspace x⟩ :
+              finiteQubitWeightSubspace n m) := by
+    apply Subtype.ext
+    exact finiteQubitWeightSubspace_eq_coordinate_sum v
+  rw [hrepr]
   exact hsum
 
 
@@ -210,6 +219,17 @@ theorem finiteQubitWeightBasisVector_span
 def finiteQubitOnePositions {n : Nat}
     (x : FiniteQubitBitString n) : Finset (Fin n) :=
   Finset.univ.filter (fun i => x i = 1)
+
+/-- Every element of the two-point bit alphabet is either zero or one. -/
+theorem finiteQubitFinTwo_eq_zero_or_one (b : Fin 2) :
+    b = 0 ∨ b = 1 := by
+  have hb : b.val < 2 := b.isLt
+  have hval : b.val = 0 ∨ b.val = 1 := by omega
+  rcases hval with h | h
+  · left
+    exact Fin.ext h
+  · right
+    exact Fin.ext h
 
 /-- Bit-strings with exactly m one-bits are equivalent to the
 m-element subsets of the coordinate set. -/
@@ -238,8 +258,9 @@ def finiteQubitWeightIndexEquivPowersetCard (n m : Nat) :
   left_inv x := by
     apply Subtype.ext
     funext i
-    fin_cases (x.1 i) <;>
-      simp [finiteQubitOnePositions]
+    rcases finiteQubitFinTwo_eq_zero_or_one (x.1 i) with h | h
+    · simp [finiteQubitOnePositions, h]
+    · simp [finiteQubitOnePositions, h]
   right_inv s := by
     apply Subtype.ext
     ext i
@@ -392,19 +413,24 @@ theorem finiteQubitInnerProduct_site_flip
       funext j
       by_cases h : j = i
       · subst j
-        fin_cases (x i) <;> simp [Function.update]
+        rcases finiteQubitFinTwo_eq_zero_or_one (x i) with h | h
+        · simp [Function.update, h]
+        · simp [Function.update, h]
       · simp [Function.update, h]
     right_inv x := by
       funext j
       by_cases h : j = i
       · subst j
-        fin_cases (x i) <;> simp [Function.update]
+        rcases finiteQubitFinTwo_eq_zero_or_one (x i) with h | h
+    · simp [h]
+    · simp [h] [Function.update]
       · simp [Function.update, h]
   refine Fintype.sum_equiv flip _ _ ?_
   intro x
   dsimp [flip]
-  fin_cases (x i) <;>
-    simp [Function.update]
+  rcases finiteQubitFinTwo_eq_zero_or_one (x i) with h | h
+  · simp [Function.update, h]
+  · simp [Function.update, h]
 
 /-- E and F are adjoints for the standard Hermitian inner product:
 the raising operator on the first argument is adjoint to the
