@@ -4322,8 +4322,10 @@ theorem finiteQubitListPositionsOf_shift
   | nil => simp [finiteQubitListPositionsOf]
   | cons b bs ih =>
       simp only [finiteQubitListPositionsOf]
-      rw [ih]
-      by_cases h : b = a <;> simp [h, Nat.add_assoc]
+      rw [ih (offset + 1), ih 1]
+      by_cases h : b = a <;>
+        simp [h, List.map_map, Function.comp_def,
+          Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
 
 /-- Positions in an append split into the positions in the first
 list and the shifted positions in the second list. -/
@@ -4338,9 +4340,10 @@ theorem finiteQubitListPositionsOf_append
   | cons b bs ih =>
       simp only [List.cons_append, finiteQubitListPositionsOf,
         List.length_cons]
-      rw [ih]
-      by_cases h : b = a <;> simp [h, Nat.add_assoc]
-      omega
+      rw [ih (offset + 1)]
+      by_cases h : b = a <;>
+        simp [h, List.append_assoc, Nat.add_assoc,
+          Nat.add_comm, Nat.add_left_comm]
 
 /-- The positions of U steps in a Dyck word, in increasing list order. -/
 def finiteQubitDyckWordUPositions (w : DyckWord) : List Nat :=
