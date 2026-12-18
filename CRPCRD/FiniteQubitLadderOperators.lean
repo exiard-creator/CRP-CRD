@@ -859,7 +859,8 @@ theorem finiteQubitPairing_bit_counts
         finiteQubitOneCount (2 * k) x := by
     have h := Fintype.card_congr
       (finiteQubitZeroPositionsEquivOnePositions k x hpair)
-    simpa [finiteQubitZeroCount, finiteQubitOneCount] using h
+    simpa [finiteQubitZeroCount, finiteQubitOneCount,
+      Fintype.card_subtype_iff] using h
   let zeros : Finset (Fin (2 * k)) :=
     Finset.univ.filter (fun i => x i = 0)
   let ones : Finset (Fin (2 * k)) :=
