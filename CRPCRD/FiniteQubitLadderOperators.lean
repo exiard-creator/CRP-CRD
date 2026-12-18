@@ -489,7 +489,14 @@ theorem finiteQubitInnerProduct_site_flip
   intro x
   dsimp [flip]
   rcases finiteQubitFinTwo_eq_zero_or_one (x i) with h | h
-  · simp [flipFun, Function.update, Function.update_self, h]
+  · have hupdate :
+        Function.update (Function.update x i 1) i 0 = x := by
+      funext j
+      by_cases hj : j = i
+      · subst j
+        simp [Function.update, h]
+      · simp [Function.update, hj]
+    simp [flipFun, Function.update, Function.update_self, h, hupdate]
   · simp [flipFun, Function.update, Function.update_self, h]
 
 /-- E and F are adjoints for the standard Hermitian inner product:
