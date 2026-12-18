@@ -492,6 +492,11 @@ theorem finiteQubitInnerProduct_conj_symm
       finiteQubitInnerProduct n w v := by
   classical
   unfold finiteQubitInnerProduct
+  change
+    star (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
+      star (v x) * w x) =
+    ∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
+      star (w x) * v x
   rw [map_sum]
   apply Finset.sum_congr rfl
   intro x hx
@@ -508,6 +513,13 @@ theorem finiteQubitInnerProduct_sub_left
   classical
   unfold finiteQubitInnerProduct
   simp only [Pi.sub_apply, map_sub, sub_mul]
+  change
+    (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
+      (star (v₁ x) - star (v₂ x)) * w x) =
+    (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
+      star (v₁ x) * w x) -
+    (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
+      star (v₂ x) * w x)
   rw [Finset.sum_sub_distrib]
 
 /-- Pulling a scalar out of the first argument conjugates it. -/
@@ -518,10 +530,24 @@ theorem finiteQubitInnerProduct_smul_left
   classical
   unfold finiteQubitInnerProduct
   simp only [Pi.smul_apply, smul_eq_mul, map_mul]
-  rw [← Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro x hx
-  ring
+  change
+    (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
+      (star c * star (v x)) * w x) =
+    star c *
+      (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
+        star (v x) * w x)
+  calc
+    (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
+        (star c * star (v x)) * w x) =
+      ∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
+        star c * (star (v x) * w x) := by
+          apply Finset.sum_congr rfl
+          intro x hx
+          ring
+    _ = star c *
+        (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
+          star (v x) * w x) := by
+          rw [Finset.mul_sum]
 
 /-- The real part of the squared norm is the sum of the squares
 of all real and imaginary coordinates. -/
