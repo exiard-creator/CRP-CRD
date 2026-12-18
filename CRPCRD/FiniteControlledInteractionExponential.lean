@@ -88,10 +88,9 @@ theorem finiteControlledInteraction_exponential_eq_blockPropagator
     NormedSpace.exp ℂ (finiteControlledInteractionGenerator D) =
       finiteControlledBlockPropagator D := by
   rw [finiteControlledInteractionGenerator_eq_blockDiagonal,
-    finiteControlledBlockPropagator]
-  simpa [finiteControlledConditionalPropagator] using
-    (Matrix.exp_blockDiagonal ℂ
-      (finiteControlledConditionalGenerator D))
+    finiteControlledBlockPropagator,
+    Matrix.exp_blockDiagonal]
+  simp [finiteControlledConditionalPropagator]
 
 /-- The full interaction Hamiltonian is Hermitian. -/
 theorem finiteControlledInteractionHamiltonian_hermitian
