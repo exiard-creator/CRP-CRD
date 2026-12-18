@@ -4521,7 +4521,7 @@ theorem finiteQubitList_flatMap_pair_left_getElem
   induction xs with
   | nil =>
       intro j hj
-      omega
+      simp at hj
   | cons q qs ih =>
       intro j hj
       cases j with
@@ -4600,7 +4600,7 @@ theorem finiteQubitList_flatMap_pair_right_getElem
   induction xs with
   | nil =>
       intro j hj
-      omega
+      simp at hj
   | cons q qs ih =>
       intro j hj
       cases j with
@@ -4630,7 +4630,7 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_right
         (j, (1 : Fin 2)))).val = _
   rw [finiteQubitPairingIndexEquiv_apply]
   simp only [finiteQubitDyckPairingPlan_endpointAt]
-  simpa [FiniteQubitDyckPairingPlan.endpoints] using
+  simpa [FiniteQubitDyckPairingPlan.endpoints, Nat.add_comm] using
     finiteQubitList_flatMap_pair_right_getElem p.pairs j.val
       (by
         rw [finiteQubitDyckPairingPlan_pairs_length]
@@ -4667,9 +4667,12 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_leftEndpoints_eq_uPositions
           exact j.isLt),
         List.get_mem _ _, rfl⟩
     have hu := finiteQubitDyckPairingPlan_left_endpoints_eq_uPositions p
-    have hmem' : i.val ∈ finiteQubitDyckWordUPositions w := by
+    have hmem' :
+        ((finiteQubitDyckPairingPlan_toPerfectPairing p).indexEquiv
+          (j, (0 : Fin 2))).val ∈ finiteQubitDyckWordUPositions w := by
+      rw [hleft]
       rw [← hu]
-      simpa [hleft] using hmem
+      exact hmem
     exact hmem'
   · intro hi
     have hu := finiteQubitDyckPairingPlan_left_endpoints_eq_uPositions p
