@@ -2066,10 +2066,10 @@ theorem finiteQubitPerfectPairingSinglet_standard
     finiteQubitPerfectPairingSinglet
         (finiteQubitStandardPerfectPairing k) x =
       finiteQubitStandardPairingSinglet k x := by
-  simp only [finiteQubitPerfectPairingSinglet,
+  simp [finiteQubitPerfectPairingSinglet,
     finiteQubitStandardPerfectPairing,
     finiteQubitStandardPairingSinglet,
-    finiteQubitPairingIndexEquiv_apply]
+    finiteQubitPairingIndexEquiv_apply, Nat.add_comm]
 
 
 /-! ### E/H/F invariance for arbitrary perfect-pairing singlets -/
