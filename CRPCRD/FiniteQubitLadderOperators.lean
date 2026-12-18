@@ -85,7 +85,9 @@ def finiteQubitWeightIndex (n m : Nat) :=
   {x : FiniteQubitBitString n // finiteQubitOneCount n x = m}
 
 noncomputable instance finiteQubitWeightIndexFintype (n m : Nat) :
-    Fintype (finiteQubitWeightIndex n m) := Fintype.ofFinite _
+    Fintype (finiteQubitWeightIndex n m) := by
+  classical
+  exact Fintype.ofFinite _
 
 
 /-- The m-th weight subspace consists of vectors whose coordinates
