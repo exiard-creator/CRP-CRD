@@ -88,8 +88,10 @@ theorem finiteControlledInteraction_exponential_eq_blockPropagator
     NormedSpace.exp ℂ (finiteControlledInteractionGenerator D) =
       finiteControlledBlockPropagator D := by
   rw [finiteControlledInteractionGenerator_eq_blockDiagonal,
-    finiteControlledBlockPropagator,
-    Matrix.exp_blockDiagonal]
+    finiteControlledBlockPropagator]
+  simpa [finiteControlledConditionalPropagator] using
+    (Matrix.exp_blockDiagonal ℂ
+      (finiteControlledConditionalGenerator D))
 
 /-- The full interaction Hamiltonian is Hermitian. -/
 theorem finiteControlledInteractionHamiltonian_hermitian
@@ -122,13 +124,13 @@ theorem finiteControlledExp_skewHermitian_unitary
     (NormedSpace.exp ℂ A)ᴴ * NormedSpace.exp ℂ A = 1 ∧
       NormedSpace.exp ℂ A * (NormedSpace.exp ℂ A)ᴴ = 1 := by
   have hcomm : Commute (-A) A := by
-    refine ⟨?_⟩
+    simp only [Commute]
     simp [mul_neg, neg_mul]
   constructor
-  · rw [Matrix.exp_conjTranspose ℂ A, hA]
+  · rw [← Matrix.exp_conjTranspose ℂ A, hA]
     rw [← Matrix.exp_add_of_commute ℂ (-A) A hcomm]
     simp
-  · rw [Matrix.exp_conjTranspose ℂ A, hA]
+  · rw [← Matrix.exp_conjTranspose ℂ A, hA]
     rw [← Matrix.exp_add_of_commute ℂ A (-A) hcomm.symm]
     simp
 
