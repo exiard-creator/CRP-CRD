@@ -3623,7 +3623,8 @@ theorem finiteQubitDyckPairingPlan_pairs_endpoint_lt_length
   | @pair w hw inside outside ihInside ihOutside =>
       have hlen :=
         congrArg List.length
-          (finiteQubitDyckWord_firstReturn_list_decomposition w hw)
+          (finiteQubitDyckWord_firstReturn_list_decomposition
+            (D := DyckStep.D) (U := DyckStep.U) w hw)
       simp only [List.length_append, List.length_cons,
         List.length_nil] at hlen
       have hparts :
@@ -4372,7 +4373,8 @@ theorem finiteQubitDyckPairingPlan_left_endpoints_eq_uPositions
       let insideWord := finiteQubitDyckWordInsidePart w
       let outsideWord := finiteQubitDyckWordOutsidePart w
       have hdecomp :=
-        finiteQubitDyckWord_firstReturn_list_decomposition w hw
+        finiteQubitDyckWord_firstReturn_list_decomposition
+            (D := DyckStep.D) (U := DyckStep.U) w hw
       rw [finiteQubitDyckWordUPositions, ← hdecomp]
       simp only [FiniteQubitDyckPairingPlan.pairs,
         finiteQubitDyckPairingShiftPairs, List.map_append,
