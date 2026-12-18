@@ -1966,7 +1966,7 @@ theorem finiteQubitMiddleWeightEKernel_eq_infinitesimalInvariant
     exact ⟨hE, hF, hH'⟩
   · intro hv
     apply Subtype.ext
-    exact hv.1
+    simpa [finiteQubitLadderEWeightMap, finiteQubitLadderELinearMap] using hv.1
 
 /-- The infinitesimal-invariant subspace in the middle weight layer
 has dimension C(2k,k) - C(2k,k+1), by its equality with the E-kernel. -/
@@ -2788,9 +2788,9 @@ theorem finiteQubitPerfectPairingSinglet_nonzero_implies_DyckLE
   intro t
   let wP := finiteQubitPerfectPairingDyckWord P
   let wQ := finiteQubitPerfectPairingDyckWord Q
-  let A := {i : Fin (2 * k) // i.val < t.val ∧ wQ i = 0}
-  let B := {i : Fin (2 * k) // i.val < t.val ∧ wP i = 0}
-  let f : A → B := fun i =>
+  let A : Type := {i : Fin (2 * k) // i.val < t.val ∧ wQ i = 0}
+  let B : Type := {i : Fin (2 * k) // i.val < t.val ∧ wP i = 0}
+  let f : A → B := fun i : A =>
     ⟨if i.1 < finiteQubitPerfectPairingPartner P i.1
       then i.1 else finiteQubitPerfectPairingPartner P i.1, by
       by_cases hleft : i.1 < finiteQubitPerfectPairingPartner P i.1
@@ -3013,11 +3013,11 @@ theorem finiteQubitPerfectPairingNoncrossing_interval_strict_prefix_balance
     finiteQubitPerfectPairingIntervalOneCount P i t <
       finiteQubitPerfectPairingIntervalZeroCount P i t := by
   classical
-  let A := {x : Fin (2 * k) //
+  let A : Type := {x : Fin (2 * k) //
     i ≤ x ∧ x ≤ t ∧ finiteQubitPerfectPairingDyckWord P x = 0}
-  let B := {x : Fin (2 * k) //
+  let B : Type := {x : Fin (2 * k) //
     i ≤ x ∧ x ≤ t ∧ finiteQubitPerfectPairingDyckWord P x = 1}
-  let f : B → A := fun x =>
+  let f : B → A := fun x : B =>
     ⟨finiteQubitPerfectPairingPartner P x.1, by
       have hclosed :=
         finiteQubitPerfectPairingNoncrossing_partner_preserves_closed_interval
