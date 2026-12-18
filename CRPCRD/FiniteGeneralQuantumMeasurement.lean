@@ -190,7 +190,7 @@ theorem finiteGeneralPOVMReadout_sum
       (∑ k, M.effects k) *ᵥ ψ = ∑ k, M.effects k *ᵥ ψ := by
     ext i
     simp only [Matrix.mulVec, dotProduct]
-    simp only [Matrix.mulVec, dotProduct]
+    simp only [Matrix.mulVec, dotProduct, Finset.sum_apply]
     change
       (∑ x : ι, (∑ k : κ, M.effects k i x) * ψ x) =
         ∑ k : κ, ∑ x : ι, M.effects k i x * ψ x
