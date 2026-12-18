@@ -4466,7 +4466,7 @@ theorem finiteQubitDyckPairingPlan_endpointAt_injective
         exact j.2) := congrArg Fin.val hij
   have hnodup := finiteQubitDyckPairingPlan_endpoints_nodup p
   -- NoDup makes the indexed endpoint values injective.
-  exact (List.Nodup.get_inj hnodup).mp hget
+  exact (hnodup.getElem_inj_iff).mp hget
 
 /-- The endpoint-at-index map is surjective: its domain and codomain
 are finite sets of the same cardinality, so injectivity suffices. -/
