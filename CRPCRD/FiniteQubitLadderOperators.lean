@@ -640,8 +640,7 @@ theorem finiteQubitLadderH_weight_subspace
           ((2 * k - 2 * m : Nat) : ℂ) := by
       rw [hzero, hx]
       have hnat : (2 * k - m) - m = 2 * k - 2 * m := by omega
-      push_cast
-      omega
+      exact_mod_cast hnat
     simp [finiteQubitLadderH, hcoeff, smul_eq_mul]
   · have hw := w.2 x hx
     simp [finiteQubitLadderH, hw, smul_eq_mul]
