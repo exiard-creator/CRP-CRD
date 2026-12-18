@@ -91,7 +91,7 @@ def finiteQubitWeightIndex (n m : Nat) :=
 noncomputable instance finiteQubitWeightIndexFintype (n m : Nat) :
     Fintype (finiteQubitWeightIndex n m) := by
   classical
-  letI : Fintype (FiniteQubitBitString n) := Fintype.ofFinite _
+  letI : Fintype (FiniteQubitBitString n) := inferInstance
   exact Fintype.ofFinite _
 
 
@@ -183,8 +183,7 @@ theorem finiteQubitWeightSubspace_eq_coordinate_sum
             intro h
             apply hne
             exact Subtype.ext h.symm
-          rw [finiteQubitWeightBasisVector_ne x y hxy]
-          simp
+          simp [finiteQubitWeightBasisVector, hxy]
         · simp [x₀]
   · have hv : v.1 y = 0 := v.2 y hy
     calc
@@ -428,29 +427,19 @@ theorem finiteQubitInnerProduct_site_flip
       star (v y) *
         (if y i = 1 then w (Function.update y i 0) else 0)) := by
   classical
-  let flip : FiniteQubitBitString n ≃ FiniteQubitBitString n where
-    toFun := fun x : FiniteQubitBitString n =>
-      Function.update x i (if x i = 0 then 1 else 0)
-    invFun := fun x : FiniteQubitBitString n =>
-      Function.update x i (if x i = 0 then 1 else 0)
-    left_inv := by
-      intro x
-      funext j
-      by_cases hj : j = i
-      · subst j
-        rcases finiteQubitFinTwo_eq_zero_or_one (x i) with h | h
-        · simp [Function.update, h]
-        · simp [Function.update, h]
-      · simp [Function.update, hj]
-    right_inv := by
-      intro x
-      funext j
-      by_cases hj : j = i
-      · subst j
-        rcases finiteQubitFinTwo_eq_zero_or_one (x i) with h | h
-        · simp [Function.update, h]
-        · simp [Function.update, h]
-      · simp [Function.update, hj]
+  let flipFun : FiniteQubitBitString n → FiniteQubitBitString n :=
+    fun x => Function.update x i (if x i = 0 then 1 else 0)
+  have hflip : Function.Involutive flipFun := by
+    intro x
+    funext j
+    by_cases hj : j = i
+    · subst j
+      rcases finiteQubitFinTwo_eq_zero_or_one (x i) with h | h
+      · simp [flipFun, Function.update, h]
+      · simp [flipFun, Function.update, h]
+    · simp [flipFun, Function.update, hj]
+  let flip : FiniteQubitBitString n ≃ FiniteQubitBitString n :=
+    Equiv.ofInvolutive flipFun hflip
   refine Fintype.sum_equiv flip _ _ ?_
   intro x
   dsimp [flip]
