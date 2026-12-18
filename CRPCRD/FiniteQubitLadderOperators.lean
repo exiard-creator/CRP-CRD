@@ -2260,7 +2260,8 @@ theorem finiteQubitLadderE_perfectPairingSinglet
           funext x
           exact finiteQubitPerfectPairingSinglet_eq_relabelled_standard P x]
   rw [finiteQubitLadderE_siteRelabel]
-  simp [finiteQubitLadderE_standardPairingSinglet]
+  simp [finiteQubitLadderE_standardPairingSinglet,
+    finiteQubitVectorRelabel]
 
 /-- H annihilates every arbitrary perfect-pairing singlet, since
 its support lies entirely in the middle weight layer. -/
@@ -2520,9 +2521,9 @@ theorem finiteQubitPerfectPairingDyckWord_prefix_balance
         (finiteQubitPerfectPairingDyckWord P) t := by
   classical
   let w := finiteQubitPerfectPairingDyckWord P
-  let A := {i : Fin (2 * k) // i.val < t.val ∧ w i = 1}
-  let B := {i : Fin (2 * k) // i.val < t.val ∧ w i = 0}
-  let f : A → B := fun i =>
+  let A : Type := {i : Fin (2 * k) // i.val < t.val ∧ w i = 1}
+  let B : Type := {i : Fin (2 * k) // i.val < t.val ∧ w i = 0}
+  let f : A → B := fun i : A =>
     ⟨finiteQubitPerfectPairingPartner P i.1, by
       have hright :=
         (finiteQubitPerfectPairingDyckWord_one_iff_right P i.1).mp i.2.2
@@ -2543,7 +2544,7 @@ theorem finiteQubitPerfectPairingDyckWord_prefix_balance
     simpa [f, finiteQubitPerfectPairingPartner_involutive] using this
   have hcard := Fintype.card_le_of_injective f hinj
   simpa [w, finiteQubitDyckPrefixOneCount,
-    finiteQubitDyckPrefixZeroCount, Finset.card_filter] using hcard
+    finiteQubitDyckPrefixZeroCount, Fintype.card_subtype] using hcard
 
 /-- The left-endpoint word of every noncrossing perfect pairing is a
 Dyck word. (The prefix argument in fact holds for every pairing.) -/
@@ -2842,7 +2843,7 @@ theorem finiteQubitPerfectPairingSinglet_nonzero_implies_DyckLE
         exact Subtype.ext hEq''
   have hcard := Fintype.card_le_of_injective f hinj
   simpa [A, B, wP, wQ, finiteQubitPerfectPairingDyckPrefixProfile,
-    finiteQubitDyckPrefixZeroCount, Finset.card_filter] using hcard
+    finiteQubitDyckPrefixZeroCount, Fintype.card_subtype] using hcard
 
 
 
@@ -3060,7 +3061,7 @@ theorem finiteQubitPerfectPairingNoncrossing_interval_strict_prefix_balance
     exact (not_le_of_gt htj) (hxi ▸ x.2.2.1)
   have hcard := Fintype.card_lt_of_injective_not_surjective f hinj hnot_surj
   simpa [A, B, f, finiteQubitPerfectPairingIntervalOneCount,
-    finiteQubitPerfectPairingIntervalZeroCount, Finset.card_filter] using hcard
+    finiteQubitPerfectPairingIntervalZeroCount] using hcard
 
 
 
@@ -3234,7 +3235,8 @@ theorem finiteQubitPerfectPairingSinglet_linearIndependent_of_profiles_injective
         (∑ P ∈ l.support,
           l P * finiteQubitPerfectPairingSinglet P.1
             (finiteQubitPerfectPairingDyckWord Q.1)) = 0 := by
-      simpa [Finsupp.linearCombination_apply, smul_eq_mul] using hcoord
+      simpa [Finsupp.linearCombination_apply, Finsupp.sum_apply,
+        smul_eq_mul] using hcoord
     have hcollapse :
         (∑ P ∈ l.support,
           l P * finiteQubitPerfectPairingSinglet P.1
