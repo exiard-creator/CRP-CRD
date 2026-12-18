@@ -236,8 +236,8 @@ def finiteQubitWeightIndexEquivPowersetCard (n m : Nat) :
   left_inv x := by
     apply Subtype.ext
     funext i
-    fin_cases h : x.1 i <;>
-      simp [finiteQubitOnePositions, h]
+    fin_cases (x.1 i) <;>
+      simp [finiteQubitOnePositions]
   right_inv s := by
     apply Subtype.ext
     ext i
@@ -390,7 +390,7 @@ theorem finiteQubitInnerProduct_site_flip
       funext j
       by_cases h : j = i
       · subst j
-        fin_cases hx : x i <;> simp [Function.update, hx]
+        fin_cases (x i) <;> simp [Function.update]
       · simp [Function.update, h]
     right_inv x := by
       funext j
@@ -401,8 +401,8 @@ theorem finiteQubitInnerProduct_site_flip
   refine Fintype.sum_equiv flip _ _ ?_
   intro x
   dsimp [flip]
-  fin_cases hx : x i <;>
-    simp [Function.update, hx]
+  fin_cases (x i) <;>
+    simp [Function.update]
 
 /-- E and F are adjoints for the standard Hermitian inner product:
 the raising operator on the first argument is adjoint to the
@@ -500,7 +500,7 @@ theorem finiteQubitZeroCount_add_oneCount
     ext i
     simp only [Finset.mem_union, z, o, Finset.mem_filter,
       Finset.mem_univ, true_and]
-    fin_cases h : x i <;> simp [h]
+    fin_cases (x i) <;> simp
   have hdisj : Disjoint z o := by
     rw [Finset.disjoint_left]
     intro i hi ho
