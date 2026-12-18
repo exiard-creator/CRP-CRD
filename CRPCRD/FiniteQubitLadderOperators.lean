@@ -234,11 +234,6 @@ theorem finiteQubitWeightSubspace_eq_coordinate_sum
       subst y
       exact hy x.2
     simp [finiteQubitWeightBasisVector, hxy]
-    intro x hx
-    by_cases hxy : y = x.1
-    · subst y
-      exact (hy x.2).elim
-    · simp [finiteQubitWeightBasisVector, hxy]
 
 /-- The coordinate delta vectors span the entire m-th weight subspace. -/
 theorem finiteQubitWeightBasisVector_span
