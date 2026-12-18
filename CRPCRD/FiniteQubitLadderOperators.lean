@@ -216,7 +216,7 @@ theorem finiteQubitWeightBasisVector_span
               finiteQubitWeightBasisVector_mem_subspace x⟩ :
               finiteQubitWeightSubspace n m) := by
     apply Subtype.ext
-    exact finiteQubitWeightSubspace_eq_coordinate_sum v
+    simpa using finiteQubitWeightSubspace_eq_coordinate_sum v
   rw [hrepr]
   exact hsum
 
@@ -417,20 +417,20 @@ theorem finiteQubitInnerProduct_site_flip
     invFun x := Function.update x i (if x i = 0 then 1 else 0)
     left_inv x := by
       funext j
-      by_cases h : j = i
+      by_cases hj : j = i
       · subst j
         rcases finiteQubitFinTwo_eq_zero_or_one (x i) with h | h
         · simp [Function.update, h]
         · simp [Function.update, h]
-      · simp [Function.update, h]
+      · simp [Function.update, hj]
     right_inv x := by
       funext j
-      by_cases h : j = i
+      by_cases hj : j = i
       · subst j
         rcases finiteQubitFinTwo_eq_zero_or_one (x i) with h | h
-    · simp [h]
-    · simp [h] [Function.update]
-      · simp [Function.update, h]
+        · simp [Function.update, h]
+        · simp [Function.update, h]
+      · simp [Function.update, hj]
   refine Fintype.sum_equiv flip _ _ ?_
   intro x
   dsimp [flip]
