@@ -2976,7 +2976,7 @@ theorem finiteQubitPerfectPairingNoncrossing_partner_preserves_closed_interval
                 (finiteQubitPerfectPairingPartner P i) := by rw [hp]
           _ = i := finiteQubitPerfectPairingPartner_involutive P i
       rw [hpj]
-      exact ⟨le_of_lt hij, le_rfl⟩
+      exact ⟨le_rfl, le_of_lt hij⟩
     · have hix' : i < x :=
         lt_of_le_of_ne hix (Ne.symm hxi)
       have hxj'' : x < j :=
