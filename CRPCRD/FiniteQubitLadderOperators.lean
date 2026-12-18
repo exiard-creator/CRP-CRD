@@ -3398,8 +3398,8 @@ theorem finiteQubitDyckWordOuterRightEndpoint_bounds
 /-- The prefix ending at the outer right endpoint is balanced. -/
 theorem finiteQubitDyckWordOuterRightEndpoint_balanced
     (w : DyckWord) (hw : w ≠ 0) :
-    (w.toList.take (finiteQubitDyckWordOuterRightEndpoint w + 1)).count U =
-      (w.toList.take (finiteQubitDyckWordOuterRightEndpoint w + 1)).count D := by
+    (w.toList.take (finiteQubitDyckWordOuterRightEndpoint w + 1)).count DyckStep.DyckStep.U =
+      (w.toList.take (finiteQubitDyckWordOuterRightEndpoint w + 1)).count DyckStep.D := by
   exact DyckWord.count_take_firstReturn_add_one (p := w) hw
 
 /-- No earlier nonempty prefix has returned to balance; its number
@@ -3407,16 +3407,16 @@ of U steps is strictly greater than its number of D steps. -/
 theorem finiteQubitDyckWordOuterRightEndpoint_minimal
     (w : DyckWord) {i : Nat}
     (hi : i < finiteQubitDyckWordOuterRightEndpoint w) :
-    (w.toList.take (i + 1)).count D <
-      (w.toList.take (i + 1)).count U := by
+    (w.toList.take (i + 1)).count DyckStep.D <
+      (w.toList.take (i + 1)).count DyckStep.DyckStep.U := by
   exact DyckWord.count_D_lt_count_U_of_lt_firstReturn (p := w) hi
 
 /-- The initial position of a nonempty Dyck word is the left endpoint
 (U) of the outermost matched pair. -/
 theorem finiteQubitDyckWord_outer_left_endpoint
     (w : DyckWord) (hw : w ≠ 0) :
-    w.toList.head (DyckWord.toList_ne_nil.mpr hw) = U := by
-  exact DyckWord.head_eq_U w hw
+    w.toList.head (DyckWord.toList_ne_nil.mpr hw) = DyckStep.U := by
+  exact DyckWord.head_eq_U w (DyckWord.toList_ne_nil.mpr hw)
 
 
 /-! ### Recursive first-return decomposition of Dyck words
