@@ -3968,8 +3968,9 @@ theorem finiteQubitDyckPairingPlan_exists_pair_containing
   refine ⟨q, hq, ?_⟩
   simp only [List.mem_cons, List.mem_singleton] at hqi
   rcases hqi with hleft | hright
-  · exact Or.inl hleft
-  · exact Or.inr hright
+  · exact Or.inl hleft.symm
+  · simp only [List.mem_singleton] at hright
+    exact Or.inr hright.symm
 
 /-- A classically selected pair containing the given position. -/
 noncomputable def finiteQubitDyckPairingPlan_chosenPair
@@ -4007,10 +4008,8 @@ noncomputable def finiteQubitDyckPairingPlan_partner
           (DyckWord.two_mul_semilength_eq_length (p := w)).symm
       have hlt : (if q.1 = i.1 then q.2 else q.1) < 2 * w.semilength := by
         rcases hq.2 with hleft | hright
-        · simp [hleft]
-          exact hbound.2.trans_eq hword
-        · simp [hright]
-          exact hbound.1.trans_eq hword
+        · simpa [hleft] using hbound.2
+        · simpa [hright] using hbound.1
       exact hlt⟩
 
 /-- The selected partner is precisely the opposite endpoint of the
