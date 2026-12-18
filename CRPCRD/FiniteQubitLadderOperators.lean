@@ -168,7 +168,7 @@ theorem finiteQubitWeightBasisVector_linearIndependent
       (∑ i in l₂.support, l₂ i *
         finiteQubitWeightBasisVector i x.1) := by
     simpa [eval, Finsupp.linearCombination_apply, Finsupp.sum_apply,
-      smul_eq_mul] using hcoord
+      Finsupp.sum, smul_eq_mul] using hcoord
   have hleft :
       (∑ i in l₁.support, l₁ i *
         finiteQubitWeightBasisVector i x.1) = l₁ x := by
@@ -228,6 +228,12 @@ theorem finiteQubitWeightSubspace_eq_coordinate_sum
     simp only [Finset.sum_apply, Pi.smul_apply]
     symm
     apply Finset.sum_eq_zero
+    intro x hx
+    have hxy : y ≠ x.1 := by
+      intro h
+      subst y
+      exact hy x.2
+    simp [finiteQubitWeightBasisVector, hxy]
     intro x hx
     by_cases hxy : y = x.1
     · subst y
@@ -3007,34 +3013,34 @@ theorem finiteQubitPerfectPairingNoncrossing_interval_endpoint_balance
       {x : Fin (2 * k) //
         i ≤ x ∧ x ≤ j ∧ finiteQubitPerfectPairingDyckWord P x = 0} ≃
       {x : Fin (2 * k) //
-        i ≤ x ∧ x ≤ j ∧ finiteQubitPerfectPairingDyckWord P x = 1} where
-    toFun x := by
-      refine ⟨finiteQubitPerfectPairingPartner P x.1, ?_⟩
-      obtain ⟨hlo, hhi⟩ :=
-        finiteQubitPerfectPairingNoncrossing_partner_preserves_closed_interval
-          P hnc i j x.1 hij hp x.2.1 x.2.2.1
-      have hflip :=
-        finiteQubitPerfectPairingDyckWord_partner_flip P x.1
-      simp [x.2.2.2] at hflip
-      exact ⟨hlo, hhi, hflip⟩
-    invFun x := by
-      refine ⟨finiteQubitPerfectPairingPartner P x.1, ?_⟩
-      obtain ⟨hlo, hhi⟩ :=
-        finiteQubitPerfectPairingNoncrossing_partner_preserves_closed_interval
-          P hnc i j x.1 hij hp x.2.1 x.2.2.1
-      have hflip :=
-        finiteQubitPerfectPairingDyckWord_partner_flip P x.1
-      have hzero : finiteQubitPerfectPairingDyckWord P
-          (finiteQubitPerfectPairingPartner P x.1) = 0 := by
+        i ≤ x ∧ x ≤ j ∧ finiteQubitPerfectPairingDyckWord P x = 1} :=
+    { toFun := fun x => by
+        refine ⟨finiteQubitPerfectPairingPartner P x.1, ?_⟩
+        obtain ⟨hlo, hhi⟩ :=
+          finiteQubitPerfectPairingNoncrossing_partner_preserves_closed_interval
+            P hnc i j x.1 hij hp x.2.1 x.2.2.1
+        have hflip :=
+          finiteQubitPerfectPairingDyckWord_partner_flip P x.1
         simp [x.2.2.2] at hflip
-        exact hflip
-      exact ⟨hlo, hhi, hzero⟩
-    left_inv x := by
-      apply Subtype.ext
-      exact finiteQubitPerfectPairingPartner_involutive P x.1
-    right_inv x := by
-      apply Subtype.ext
-      exact finiteQubitPerfectPairingPartner_involutive P x.1
+        exact ⟨hlo, hhi, hflip⟩
+      invFun := fun x => by
+        refine ⟨finiteQubitPerfectPairingPartner P x.1, ?_⟩
+        obtain ⟨hlo, hhi⟩ :=
+          finiteQubitPerfectPairingNoncrossing_partner_preserves_closed_interval
+            P hnc i j x.1 hij hp x.2.1 x.2.2.1
+        have hflip :=
+          finiteQubitPerfectPairingDyckWord_partner_flip P x.1
+        have hzero : finiteQubitPerfectPairingDyckWord P
+            (finiteQubitPerfectPairingPartner P x.1) = 0 := by
+          simp [x.2.2.2] at hflip
+          exact hflip
+        exact ⟨hlo, hhi, hzero⟩
+      left_inv := fun x => by
+        apply Subtype.ext
+        exact finiteQubitPerfectPairingPartner_involutive P x.1
+      right_inv := fun x => by
+        apply Subtype.ext
+        exact finiteQubitPerfectPairingPartner_involutive P x.1 }
   have hcard := Fintype.card_congr e
   simpa [finiteQubitPerfectPairingIntervalZeroCount,
     finiteQubitPerfectPairingIntervalOneCount] using hcard
