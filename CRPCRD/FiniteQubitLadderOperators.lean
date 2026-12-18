@@ -1076,8 +1076,16 @@ theorem finiteQubitLadder_commutator_term
   by_cases hij : i = j
   · subst j
     rcases finiteQubitFinTwo_eq_zero_or_one (x i) with h | h
-    · simp [h, Function.update]
-    · simp [h, Function.update]
+    · have hu :
+          Function.update (Function.update x i 1) i 0 = x := by
+        funext t
+        by_cases hti : t = i <;> simp [Function.update, hti, h]
+      simp [h, Function.update, hu]
+    · have hu :
+          Function.update (Function.update x i 0) i 1 = x := by
+        funext t
+        by_cases hti : t = i <;> simp [Function.update, hti, h]
+      simp [h, Function.update, hu]
   · by_cases hi : x i = 0
     · by_cases hj : x j = 1
       · have hterm := finiteQubitLadder_offDiagonal_term_eq
