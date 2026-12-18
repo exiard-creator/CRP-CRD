@@ -189,7 +189,8 @@ theorem finiteQubitWeightBasisVector_linearIndependent
     · intro i hi hix
       have hne : i.1 ≠ x.1 := by
         intro h
-        exact hix (Subtype.ext h)
+        apply hix
+        exact Subtype.ext h
       simp [finiteQubitWeightBasisVector, hne]
     · simp
   have hright :
@@ -201,7 +202,8 @@ theorem finiteQubitWeightBasisVector_linearIndependent
     · intro i hi hix
       have hne : i.1 ≠ x.1 := by
         intro h
-        exact hix (Subtype.ext h)
+        apply hix
+        exact Subtype.ext h
       simp [finiteQubitWeightBasisVector, hne]
     · simp
   exact hleft.symm.trans (hcoord'.trans hright)
@@ -494,8 +496,8 @@ theorem finiteQubitInnerProduct_site_flip
   intro x
   dsimp [flip]
   rcases finiteQubitFinTwo_eq_zero_or_one (x i) with h | h
-  · simp [flipFun, Function.update, Function.update_same, h]
-  · simp [flipFun, Function.update, Function.update_same, h]
+  · simp [flipFun, Function.update, Function.update_self, h]
+  · simp [flipFun, Function.update, Function.update_self, h]
 
 /-- E and F are adjoints for the standard Hermitian inner product:
 the raising operator on the first argument is adjoint to the
@@ -506,24 +508,23 @@ theorem finiteQubitLadderE_adjoint_F
       finiteQubitInnerProduct n v (finiteQubitLadderF n w) := by
   classical
   unfold finiteQubitInnerProduct finiteQubitLadderE finiteQubitLadderF
+  simp only [star_sum, Finset.sum_mul, Finset.mul_sum]
   calc
     (∑ x : FiniteQubitBitString n, ∑ i : Fin n,
-      star
-        (if x i = 0 then v (Function.update x i 1) else 0) * w x) =
+      star (if x i = 0 then v (Function.update x i 1) else 0) * w x) =
       ∑ i : Fin n, ∑ x : FiniteQubitBitString n,
-        star
-          (if x i = 0 then v (Function.update x i 1) else 0) * w x := by
-            rw [Finset.sum_comm]
+        star (if x i = 0 then v (Function.update x i 1) else 0) * w x := by
+          rw [Finset.sum_comm]
     _ = ∑ i : Fin n, ∑ y : FiniteQubitBitString n,
         star (v y) *
           (if y i = 1 then w (Function.update y i 0) else 0) := by
-            apply Finset.sum_congr rfl
-            intro i hi
-            exact finiteQubitInnerProduct_site_flip v w i
+          apply Finset.sum_congr rfl
+          intro i hi
+          exact finiteQubitInnerProduct_site_flip v w i
     _ = ∑ x : FiniteQubitBitString n, ∑ i : Fin n,
         star (v x) *
           (if x i = 1 then w (Function.update x i 0) else 0) := by
-            rw [Finset.sum_comm]
+          rw [Finset.sum_comm]
 
 /-! ### Norm identity and injectivity of F on positive-weight layers -/
 
@@ -534,15 +535,11 @@ theorem finiteQubitInnerProduct_conj_symm
       finiteQubitInnerProduct n w v := by
   classical
   unfold finiteQubitInnerProduct
-  change
-    star (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
-      star (v x) * w x) =
-    ∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
-      star (w x) * v x
-  rw [map_sum]
+  simp only [star_sum]
+  rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro x hx
-  simp only [map_mul, star_star]
+  simp only [star_mul, star_star]
   ring
 
 /-- The inner product is additive in its first vector argument
@@ -555,13 +552,6 @@ theorem finiteQubitInnerProduct_sub_left
   classical
   unfold finiteQubitInnerProduct
   simp only [Pi.sub_apply, star_sub, sub_mul]
-  change
-    (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
-      (star (v₁ x) - star (v₂ x)) * w x) =
-    (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
-      star (v₁ x) * w x) -
-    (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
-      star (v₂ x) * w x)
   rw [Finset.sum_sub_distrib]
 
 /-- Pulling a scalar out of the first argument conjugates it. -/
@@ -572,15 +562,9 @@ theorem finiteQubitInnerProduct_smul_left
   classical
   unfold finiteQubitInnerProduct
   simp only [Pi.smul_apply, smul_eq_mul, star_mul]
-  change
-    (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
-      (star c * star (v x)) * w x) =
-    star c *
-      (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
-        star (v x) * w x)
   calc
     (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
-        (star c * star (v x)) * w x) =
+        (star (v x) * star c) * w x) =
       ∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
         star c * (star (v x) * w x) := by
           apply Finset.sum_congr rfl
@@ -1667,7 +1651,7 @@ theorem finiteQubitLadderF_standardPairingSinglet (k : Nat) :
 
 /-- The raising operator E as a complex-linear map on the full
 finite-dimensional amplitude space. -/
-def finiteQubitLadderELinearMap (n : Nat) :
+noncomputable def finiteQubitLadderELinearMap (n : Nat) :
     (FiniteQubitBitString n → ℂ) →ₗ[ℂ]
       (FiniteQubitBitString n → ℂ) where
   toFun := finiteQubitLadderE n
@@ -1680,7 +1664,7 @@ def finiteQubitLadderELinearMap (n : Nat) :
 
 /-- The lowering operator F as a complex-linear map on the full
 finite-dimensional amplitude space. -/
-def finiteQubitLadderFLinearMap (n : Nat) :
+noncomputable def finiteQubitLadderFLinearMap (n : Nat) :
     (FiniteQubitBitString n → ℂ) →ₗ[ℂ]
       (FiniteQubitBitString n → ℂ) where
   toFun := finiteQubitLadderF n
@@ -1693,7 +1677,7 @@ def finiteQubitLadderFLinearMap (n : Nat) :
 
 /-- F restricted to the (k-1)-st weight subspace, with codomain
 restricted to the k-th weight subspace. -/
-def finiteQubitLadderFWeightMap (k : Nat) (hk : 0 < k) :
+noncomputable def finiteQubitLadderFWeightMap (k : Nat) (hk : 0 < k) :
     finiteQubitWeightSubspace (2 * k) (k - 1) →ₗ[ℂ]
       finiteQubitWeightSubspace (2 * k) k := by
   let f :=
@@ -1706,7 +1690,7 @@ def finiteQubitLadderFWeightMap (k : Nat) (hk : 0 < k) :
 
 /-- E restricted to the k-th weight subspace, with codomain
 restricted to the (k-1)-st weight subspace. -/
-def finiteQubitLadderEWeightMap (k : Nat) (hk : 0 < k) :
+noncomputable def finiteQubitLadderEWeightMap (k : Nat) (hk : 0 < k) :
     finiteQubitWeightSubspace (2 * k) k →ₗ[ℂ]
       finiteQubitWeightSubspace (2 * k) (k - 1) := by
   let f :=
@@ -1798,9 +1782,10 @@ theorem finiteQubitLadderEF_surjective_on_weight
     Function.Surjective
       ((finiteQubitLadderEWeightMap k hk).comp
         (finiteQubitLadderFWeightMap k hk)) := by
-  exact (LinearMap.injective_iff_surjective
-    ((finiteQubitLadderEWeightMap k hk).comp
-      (finiteQubitLadderFWeightMap k hk))).mp
+  let f : finiteQubitWeightSubspace (2 * k) (k - 1) →ₗ[ℂ]
+      finiteQubitWeightSubspace (2 * k) (k - 1) :=
+    (finiteQubitEWeightMap_placeholder k hk)
+  exact (LinearMap.injective_iff_surjective (f := f)).mp
     (finiteQubitLadderEF_injective_on_weight k hk)
 
 /-- Surjectivity of E follows from surjectivity of E ∘ F. -/
@@ -2333,10 +2318,10 @@ theorem finiteQubitPerfectPairingDyckWord_one_iff_right
       finiteQubitPerfectPairingPartner P i < i := by
   constructor
   · intro h
-    have hne := finiteQubitPerfectPairingPartner_fixedPointFree P i
-    rcases lt_or_gt_of_ne hne with hleft | hright
+    by_cases hleft : i < finiteQubitPerfectPairingPartner P i
     · simp [finiteQubitPerfectPairingDyckWord, hleft] at h
-    · exact hright
+    · have hne := finiteQubitPerfectPairingPartner_fixedPointFree P i
+      exact lt_of_le_of_ne (le_of_not_gt hleft) (Ne.symm hne)
   · intro h
     simp [finiteQubitPerfectPairingDyckWord, not_lt_of_gt h]
 
@@ -2435,7 +2420,7 @@ theorem finiteQubitPerfectPairingDyckWord_pair_bits_ne
     norm_num
   · have hrev : P.indexEquiv (j, 1) <
       P.indexEquiv (j, 0) :=
-      lt_of_le_of_ne (le_of_not_gt h) (Ne.symm hne)
+      lt_of_le_of_ne (le_of_not_gt h) hne
     rw [finiteQubitPerfectPairingDyckWord, if_neg h]
     rw [finiteQubitPerfectPairingDyckWord, if_pos]
     · norm_num
@@ -2460,15 +2445,14 @@ theorem finiteQubitPerfectPairingSinglet_DyckWord_ne_zero
   · have hone :
         finiteQubitPerfectPairingDyckWord P
           (P.indexEquiv (j, 0)) = 1 := by
-      fin_cases
-        finiteQubitPerfectPairingDyckWord P
-          (P.indexEquiv (j, 0)) <;> simp [h, hbits]
+      exact (finiteQubitFinTwo_eq_zero_or_one
+        (finiteQubitPerfectPairingDyckWord P (P.indexEquiv (j, 0)))).resolve_left h
     have hzero :
         finiteQubitPerfectPairingDyckWord P
           (P.indexEquiv (j, 1)) = 0 := by
-      fin_cases
-        finiteQubitPerfectPairingDyckWord P
-          (P.indexEquiv (j, 1)) <;> simp [hone, hbits]
+      exact (finiteQubitFinTwo_eq_zero_or_one
+        (finiteQubitPerfectPairingDyckWord P (P.indexEquiv (j, 1)))).resolve_right
+          (by intro hzero; exact hbits (hone.trans hzero.symm))
     simp [hone, hzero]
 
 /-- The prefix counts used in the Dyck condition. -/
@@ -3075,7 +3059,7 @@ theorem finiteQubitPerfectPairingNoncrossing_interval_strict_prefix_balance
           exact (finiteQubitPerfectPairingPartner_involutive P x.1).symm
         _ = j := hp
     exact (not_le_of_gt htj) (hxi ▸ x.2.2.1)
-  have hcard := Fintype.card_lt_of_injective f hinj hnot_surj
+  have hcard := Fintype.card_lt_of_injective_not_surjective f hinj hnot_surj
   simpa [A, B, f, finiteQubitPerfectPairingIntervalOneCount,
     finiteQubitPerfectPairingIntervalZeroCount, Finset.card_filter] using hcard
 
@@ -3298,7 +3282,7 @@ theorem finiteQubitDyckWordType_card (k : Nat) :
 theorem finiteQubitDyckWordType_card_eq_centralBinom_div (k : Nat) :
     Fintype.card (finiteQubitDyckWordType k) =
       Nat.centralBinom k / (k + 1) := by
-  rw [finiteQubitDyckWordType_card, Nat.catalan_eq_centralBinom_div]
+  rw [finiteQubitDyckWordType_card, catalan_eq_centralBinom_div]
 
 /-- The Catalan cardinality is the reflection-principle difference
 C(2k,k) - C(2k,k+1). -/
@@ -3308,7 +3292,7 @@ theorem finiteQubitDyckWordType_card_eq_choose_sub (k : Nat) :
   have hcat :
       (k + 1) * catalan k = Nat.choose (2 * k) k := by
     simpa [Nat.centralBinom] using
-      Nat.succ_mul_catalan_eq_centralBinom k
+      succ_mul_catalan_eq_centralBinom k
   have hchoose :
       Nat.choose (2 * k) (k + 1) * (k + 1) =
         Nat.choose (2 * k) k * k := by
