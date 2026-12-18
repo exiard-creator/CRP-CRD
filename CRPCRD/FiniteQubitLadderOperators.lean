@@ -3865,8 +3865,9 @@ theorem finiteQubitDyckPairingPlan_endpoints_nodup
       have hAll :
           ([0, L + 1] ++
             inside.endpoints.map (fun a => a + 1) ++
-            outside.endpoints.map (fun a => a + L + 2)).Nodup :=
-        finiteQubitList_nodup_append_of_disjoint
+            outside.endpoints.map (fun a => a + L + 2)).Nodup := by
+        rw [List.append_assoc]
+        exact finiteQubitList_nodup_append_of_disjoint
           (by simp) hInnerOuter hOuterDisjoint
       have hdecomp :
           (FiniteQubitDyckPairingPlan.pair hw inside outside).endpoints =
