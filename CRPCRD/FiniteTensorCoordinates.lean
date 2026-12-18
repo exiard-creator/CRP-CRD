@@ -43,7 +43,7 @@ theorem finiteTensorBasis_expansion {m n : ℕ}
   classical
   funext p
   rcases p with ⟨i, j⟩
-  simp [finiteTensorBasis, Finset.sum_ite_eq', Fin.ext_iff]
+  simp [finiteTensorBasis, Finset.sum_ite_eq', Prod.mk.injEq, Fin.ext_iff]
 
 /-- The coordinate inner product on a finite tensor product. -/
 noncomputable def finiteTensorInner {m n : ℕ}
@@ -85,10 +85,10 @@ theorem finitePureTensorInner_factorizes {m n : ℕ}
       congr 1
       · apply Finset.sum_congr rfl
         intro i hi
-        rw [mul_comm]
+        ring
       · apply Finset.sum_congr rfl
         intro j hj
-        rw [mul_comm]
+        ring
 
 /-- A bilinear finite-coordinate composition, with its two arguments
 linear over the complex scalars. -/
@@ -107,9 +107,9 @@ noncomputable def finiteTensorCompositionExtension
       ψ (i, j) • f (fun k => if k = i then 1 else 0)
         (fun k => if k = j then 1 else 0)
   map_add' ψ φ := by
-    simp only [Pi.add_apply, add_smul, Finset.sum_add_distrib]
+    simp [Pi.add_apply, add_smul, Finset.sum_add_distrib]
   map_smul' c ψ := by
-    simp [Finset.smul_sum, smul_smul]
+    simp [Pi.smul_apply, Finset.smul_sum, smul_smul]
 
 /-- The finite tensor extension sends each pair-coordinate basis
 vector to the corresponding bilinear composition of basis inputs. -/
@@ -128,6 +128,6 @@ theorem finiteTensorCompositionExtension_basis
           (fun k => if k = b then 1 else 0)) =
       f (fun k => if k = i then 1 else 0)
         (fun k => if k = j then 1 else 0)
-  simp [Finset.sum_ite_eq', Fin.ext_iff]
+  simp [Finset.sum_ite_eq', Prod.mk.injEq, Fin.ext_iff]
 
 end CRPCRD
