@@ -68,7 +68,7 @@ theorem finiteQubitPauliY_square {n : ℕ} (site : Fin n)
       by_cases hj : j = site
       · subst j
         simp [h]
-      · simp [Function.update_of_ne hj]
+      · simp [Function.update_of_ne (Ne.symm hj)]
     simp [finiteQubitPauliY, h, hnest, Function.update_self,
       Complex.I_sq, mul_assoc]
     ring
@@ -78,7 +78,7 @@ theorem finiteQubitPauliY_square {n : ℕ} (site : Fin n)
       by_cases hj : j = site
       · subst j
         simp [h]
-      · simp [Function.update_of_ne hj]
+      · simp [Function.update_of_ne (Ne.symm hj)]
     simp [finiteQubitPauliY, h, hnest, Function.update_self,
       Complex.I_sq, mul_assoc]
     ring
