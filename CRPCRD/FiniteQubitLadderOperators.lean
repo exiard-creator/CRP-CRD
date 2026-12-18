@@ -3494,6 +3494,8 @@ theorem finiteQubitDyckPairingPlan_outer_pair_mem
     (0, (finiteQubitDyckWordInsidePart w).toList.length + 1)
       ∈ p.pairs := by
   cases p with
+  | empty =>
+      exact (hw rfl).elim
   | pair h inside outside =>
       simp [FiniteQubitDyckPairingPlan.pairs,
         finiteQubitDyckPairingShiftPairs]
