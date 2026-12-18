@@ -167,15 +167,43 @@ theorem finiteQubitWeightBasisVector_linearIndependent
         finiteQubitWeightBasisVector i x.1) =
       (∑ i in l₂.support, l₂ i *
         finiteQubitWeightBasisVector i x.1) := by
-    simpa [eval, Finsupp.linearCombination_apply, smul_eq_mul] using hcoord
+    change
+      (Finsupp.linearCombination ℂ
+        (fun i : finiteQubitWeightIndex n m =>
+          (⟨finiteQubitWeightBasisVector i,
+            finiteQubitWeightBasisVector_mem_subspace i⟩ :
+            finiteQubitWeightSubspace n m)) l₁).1 x.1 =
+      (Finsupp.linearCombination ℂ
+        (fun i : finiteQubitWeightIndex n m =>
+          (⟨finiteQubitWeightBasisVector i,
+            finiteQubitWeightBasisVector_mem_subspace i⟩ :
+            finiteQubitWeightSubspace n m)) l₂).1 x.1 at hcoord
+    simpa [Finsupp.linearCombination_apply, smul_eq_mul,
+      finiteQubitWeightBasisVector] using hcoord
   have hleft :
       (∑ i in l₁.support, l₁ i *
         finiteQubitWeightBasisVector i x.1) = l₁ x := by
-    simp [finiteQubitWeightBasisVector, Finsupp.mem_support_iff]
+    classical
+    rw [Finset.sum_eq_single x]
+    · simp [finiteQubitWeightBasisVector]
+    · intro i hi hix
+      have hne : i.1 ≠ x.1 := by
+        intro h
+        exact hix (Subtype.ext h)
+      simp [finiteQubitWeightBasisVector, hne]
+    · simp
   have hright :
       (∑ i in l₂.support, l₂ i *
         finiteQubitWeightBasisVector i x.1) = l₂ x := by
-    simp [finiteQubitWeightBasisVector, Finsupp.mem_support_iff]
+    classical
+    rw [Finset.sum_eq_single x]
+    · simp [finiteQubitWeightBasisVector]
+    · intro i hi hix
+      have hne : i.1 ≠ x.1 := by
+        intro h
+        exact hix (Subtype.ext h)
+      simp [finiteQubitWeightBasisVector, hne]
+    · simp
   exact hleft.symm.trans (hcoord'.trans hright)
 
 /-- Every vector in the weight subspace is the finite sum of its
@@ -196,7 +224,9 @@ theorem finiteQubitWeightSubspace_eq_coordinate_sum
         intro h
         apply hne
         exact Subtype.ext h.symm
-      simp [finiteQubitWeightBasisVector, hxy]
+      have hzero : finiteQubitWeightBasisVector x y = 0 := by
+        simp [finiteQubitWeightBasisVector, hxy]
+      simp [hzero]
     · simp [x₀]
   · have hv : v.1 y = 0 := v.2 y hy
     rw [hv]
@@ -476,7 +506,6 @@ theorem finiteQubitLadderE_adjoint_F
       finiteQubitInnerProduct n v (finiteQubitLadderF n w) := by
   classical
   unfold finiteQubitInnerProduct finiteQubitLadderE finiteQubitLadderF
-  simp only [map_sum]
   calc
     (∑ x : FiniteQubitBitString n, ∑ i : Fin n,
       star
@@ -510,7 +539,7 @@ theorem finiteQubitInnerProduct_conj_symm
       star (v x) * w x) =
     ∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
       star (w x) * v x
-  simp only [map_sum]
+  rw [map_sum]
   apply Finset.sum_congr rfl
   intro x hx
   simp only [map_mul, star_star]
@@ -525,7 +554,7 @@ theorem finiteQubitInnerProduct_sub_left
         finiteQubitInnerProduct n v₂ w := by
   classical
   unfold finiteQubitInnerProduct
-  simp only [Pi.sub_apply, map_sub, sub_mul]
+  simp only [Pi.sub_apply, star_sub, sub_mul]
   change
     (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
       (star (v₁ x) - star (v₂ x)) * w x) =
@@ -542,7 +571,7 @@ theorem finiteQubitInnerProduct_smul_left
       star c * finiteQubitInnerProduct n v w := by
   classical
   unfold finiteQubitInnerProduct
-  simp only [Pi.smul_apply, smul_eq_mul, map_mul]
+  simp only [Pi.smul_apply, smul_eq_mul, star_mul]
   change
     (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
       (star c * star (v x)) * w x) =
@@ -626,88 +655,13 @@ theorem finiteQubitLadderH_weight_subspace
           ((2 * k - 2 * m : Nat) : ℂ) := by
       rw [hzero, hx]
       have hnat : (2 * k - m) - m = 2 * k - 2 * m := by omega
+      push_cast
       exact_mod_cast hnat
     simp [finiteQubitLadderH, hcoeff, smul_eq_mul]
   · have hw := w.2 x hx
     simp [finiteQubitLadderH, hw, smul_eq_mul]
 
-/-- If m<k, then F is injective on the m-th weight subspace
-of a 2k-qubit system. -/
-theorem finiteQubitLadderF_injective_on_weight
-    {k m : Nat} (hm : m < k)
-    (w : finiteQubitWeightSubspace (2 * k) m)
-    (hF : finiteQubitLadderF (2 * k) w.1 = 0) :
-    w.1 = 0 := by
-  classical
-  let c : Nat := 2 * k - 2 * m
-  have hc : 0 < c := by
-    dsimp [c]
-    omega
-  have hH := finiteQubitLadderH_weight_subspace w
-  have hid := finiteQubitLadder_norm_identity (2 * k) w.1
-  have hscalar :
-      (finiteQubitInnerProduct (2 * k)
-        (finiteQubitLadderH (2 * k) w.1) w.1).re =
-        (c : ℝ) *
-          (finiteQubitInnerProduct (2 * k) w.1 w.1).re := by
-    rw [hH, finiteQubitInnerProduct_smul_left]
-    simp [c, Complex.mul_re]
-  have hEq :
-      0 -
-        (finiteQubitInnerProduct (2 * k)
-          (finiteQubitLadderE (2 * k) w.1)
-          (finiteQubitLadderE (2 * k) w.1)).re =
-        (c : ℝ) *
-          (finiteQubitInnerProduct (2 * k) w.1 w.1).re := by
-    have hreal := congrArg Complex.re hid
-    rw [hF] at hreal
-    simpa [hscalar] using hreal
-  have hEnonneg :
-      0 ≤ (finiteQubitInnerProduct (2 * k)
-        (finiteQubitLadderE (2 * k) w.1)
-        (finiteQubitLadderE (2 * k) w.1)).re := by
-    rw [finiteQubitInnerProduct_self_re]
-    exact Finset.sum_nonneg fun x hx =>
-      add_nonneg (sq_nonneg _) (sq_nonneg _)
-  have hWnonneg :
-      0 ≤ (finiteQubitInnerProduct (2 * k) w.1 w.1).re := by
-    rw [finiteQubitInnerProduct_self_re]
-    exact Finset.sum_nonneg fun x hx =>
-      add_nonneg (sq_nonneg _) (sq_nonneg _)
-  have hcpos : 0 < (c : ℝ) := by exact_mod_cast hc
-  have hprod_nonneg :
-      0 ≤ (c : ℝ) *
-        (finiteQubitInnerProduct (2 * k) w.1 w.1).re :=
-    mul_nonneg (le_of_lt hcpos) hWnonneg
-  have hprod_zero :
-      (c : ℝ) *
-        (finiteQubitInnerProduct (2 * k) w.1 w.1).re = 0 := by
-    linarith
-  have hWzero :
-      (finiteQubitInnerProduct (2 * k) w.1 w.1).re = 0 := by
-    exact (mul_eq_zero.mp hprod_zero).resolve_left (ne_of_gt hcpos)
-  have hsum :
-      (∑ x : FiniteQubitBitString (2 * k),
-        (w.1 x).re ^ 2 + (w.1 x).im ^ 2) = 0 := by
-    rw [← finiteQubitInnerProduct_self_re]
-    exact hWzero
-  have hcoord (x : FiniteQubitBitString (2 * k)) :
-      w.1 x = 0 := by
-    have hle :
-        (w.1 x).re ^ 2 + (w.1 x).im ^ 2 ≤
-          ∑ y : FiniteQubitBitString (2 * k),
-            (w.1 y).re ^ 2 + (w.1 y).im ^ 2 :=
-      Finset.single_le_sum
-        (fun y hy => add_nonneg (sq_nonneg _) (sq_nonneg _))
-        (Finset.mem_univ x)
-    rw [hsum] at hle
-    have hre : (w.1 x).re = 0 := by
-      nlinarith [sq_nonneg (w.1 x).re, sq_nonneg (w.1 x).im]
-    have him : (w.1 x).im = 0 := by
-      nlinarith [sq_nonneg (w.1 x).re, sq_nonneg (w.1 x).im]
-    exact Complex.ext hre him
-  funext x
-  exact hcoord x
+
 
 /-! ### Preservation and shifting of weight layers under E and F -/
 
@@ -987,7 +941,6 @@ theorem finiteQubitLadderHE_commutator
   simp only [finiteQubitLadderH, finiteQubitLadderE, Pi.sub_apply,
     Pi.smul_apply, smul_eq_mul]
   rw [Finset.mul_sum]
-  rw [Finset.mul_sum]
   rw [← Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
   intro i hi
@@ -1035,7 +988,6 @@ theorem finiteQubitLadderHF_commutator
   simp only [finiteQubitLadderH, finiteQubitLadderF, Pi.sub_apply,
     Pi.smul_apply, smul_eq_mul]
   rw [Finset.mul_sum]
-  rw [Finset.mul_sum]
   rw [← Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
   intro i hi
@@ -1059,7 +1011,7 @@ theorem finiteQubitLadderEF_doubleSum
             v (Function.update (Function.update x i 1) j 0)
           else 0
         else 0 := by
-  rfl
+  simp only [finiteQubitLadderE, finiteQubitLadderF]
 
 /-- Expand F(E v) at a component into its ordered pair of site indices. -/
 theorem finiteQubitLadderFE_doubleSum
@@ -1072,7 +1024,7 @@ theorem finiteQubitLadderFE_doubleSum
             v (Function.update (Function.update x j 0) i 1)
           else 0
         else 0 := by
-  rfl
+  simp only [finiteQubitLadderF, finiteQubitLadderE]
 
 /-- For distinct sites, the mixed zero/one transition in E(F v)
 equals the corresponding transition in F(E v). This is the
@@ -1120,16 +1072,20 @@ theorem finiteQubitLadder_commutator_term
       else 0 := by
   by_cases hij : i = j
   · subst j
-    fin_cases (x i) <;> simp [Function.update]
+    rcases finiteQubitFinTwo_eq_zero_or_one (x i) with h | h
+    · simp [h, Function.update]
+    · simp [h, Function.update]
   · by_cases hi : x i = 0
     · by_cases hj : x j = 1
       · have hterm := finiteQubitLadder_offDiagonal_term_eq
           v x i j hij hi hj
         simp [hij, hterm]
-      · fin_cases (x i) <;> fin_cases (x j) <;>
-          simp [Function.update, hi, hj]
-    · fin_cases (x i) <;> fin_cases (x j) <;>
-        simp [Function.update]
+      · rcases finiteQubitFinTwo_eq_zero_or_one (x i) with hi' | hi'
+        <;> rcases finiteQubitFinTwo_eq_zero_or_one (x j) with hj' | hj'
+        <;> simp [Function.update, hi', hj']
+    · rcases finiteQubitFinTwo_eq_zero_or_one (x i) with hi' | hi'
+      <;> rcases finiteQubitFinTwo_eq_zero_or_one (x j) with hj' | hj'
+      <;> simp [Function.update, hi', hj']
 
 /-- Summing the pairwise commutator terms over the inner site index
 leaves only the diagonal term at the outer site. -/
@@ -1157,7 +1113,7 @@ theorem finiteQubitLadder_commutator_inner_sum
       finiteQubitLadder_commutator_term (v := v) (x := x) i j
     have hne : i ≠ j := Ne.symm hji
     simp [hne] at hterm
-    exact hterm
+    simpa [hne] using hterm
   · simp
 
 /-- The diagonal site contributions sum to the zero-count minus
@@ -1174,7 +1130,9 @@ theorem finiteQubitLadder_diagonal_sum
       (if x i = 0 then v x else if x i = 1 then -v x else 0) =
         ((if x i = 0 then (1 : ℂ) else 0) -
           (if x i = 1 then (1 : ℂ) else 0)) * v x := by
-    fin_cases (x i) <;> simp
+    rcases finiteQubitFinTwo_eq_zero_or_one (x i) with h | h
+    · simp [h]
+    · simp [h]
   calc
     _ = ∑ i : Fin n,
         ((if x i = 0 then (1 : ℂ) else 0) -
@@ -1275,6 +1233,84 @@ theorem finiteQubitLadder_norm_identity
               rw [finiteQubitInnerProduct_sub_left]
     _ = finiteQubitInnerProduct n (finiteQubitLadderH n w) w := by
           rw [finiteQubitLadderEF_commutator]
+
+/-- If m<k, then F is injective on the m-th weight subspace
+of a 2k-qubit system. -/
+theorem finiteQubitLadderF_injective_on_weight
+    {k m : Nat} (hm : m < k)
+    (w : finiteQubitWeightSubspace (2 * k) m)
+    (hF : finiteQubitLadderF (2 * k) w.1 = 0) :
+    w.1 = 0 := by
+  classical
+  let c : Nat := 2 * k - 2 * m
+  have hc : 0 < c := by
+    dsimp [c]
+    omega
+  have hH := finiteQubitLadderH_weight_subspace w
+  have hid := finiteQubitLadder_norm_identity (2 * k) w.1
+  have hscalar :
+      (finiteQubitInnerProduct (2 * k)
+        (finiteQubitLadderH (2 * k) w.1) w.1).re =
+        (c : ℝ) *
+          (finiteQubitInnerProduct (2 * k) w.1 w.1).re := by
+    rw [hH, finiteQubitInnerProduct_smul_left]
+    simp [c, Complex.mul_re]
+  have hEq :
+      0 -
+        (finiteQubitInnerProduct (2 * k)
+          (finiteQubitLadderE (2 * k) w.1)
+          (finiteQubitLadderE (2 * k) w.1)).re =
+        (c : ℝ) *
+          (finiteQubitInnerProduct (2 * k) w.1 w.1).re := by
+    have hreal := congrArg Complex.re hid
+    rw [hF] at hreal
+    simpa [hscalar] using hreal
+  have hEnonneg :
+      0 ≤ (finiteQubitInnerProduct (2 * k)
+        (finiteQubitLadderE (2 * k) w.1)
+        (finiteQubitLadderE (2 * k) w.1)).re := by
+    rw [finiteQubitInnerProduct_self_re]
+    exact Finset.sum_nonneg fun x hx =>
+      add_nonneg (sq_nonneg _) (sq_nonneg _)
+  have hWnonneg :
+      0 ≤ (finiteQubitInnerProduct (2 * k) w.1 w.1).re := by
+    rw [finiteQubitInnerProduct_self_re]
+    exact Finset.sum_nonneg fun x hx =>
+      add_nonneg (sq_nonneg _) (sq_nonneg _)
+  have hcpos : 0 < (c : ℝ) := by exact_mod_cast hc
+  have hprod_nonneg :
+      0 ≤ (c : ℝ) *
+        (finiteQubitInnerProduct (2 * k) w.1 w.1).re :=
+    mul_nonneg (le_of_lt hcpos) hWnonneg
+  have hprod_zero :
+      (c : ℝ) *
+        (finiteQubitInnerProduct (2 * k) w.1 w.1).re = 0 := by
+    linarith
+  have hWzero :
+      (finiteQubitInnerProduct (2 * k) w.1 w.1).re = 0 := by
+    exact (mul_eq_zero.mp hprod_zero).resolve_left (ne_of_gt hcpos)
+  have hsum :
+      (∑ x : FiniteQubitBitString (2 * k),
+        (w.1 x).re ^ 2 + (w.1 x).im ^ 2) = 0 := by
+    rw [← finiteQubitInnerProduct_self_re]
+    exact hWzero
+  have hcoord (x : FiniteQubitBitString (2 * k)) :
+      w.1 x = 0 := by
+    have hle :
+        (w.1 x).re ^ 2 + (w.1 x).im ^ 2 ≤
+          ∑ y : FiniteQubitBitString (2 * k),
+            (w.1 y).re ^ 2 + (w.1 y).im ^ 2 :=
+      Finset.single_le_sum
+        (fun y hy => add_nonneg (sq_nonneg _) (sq_nonneg _))
+        (Finset.mem_univ x)
+    rw [hsum] at hle
+    have hre : (w.1 x).re = 0 := by
+      nlinarith [sq_nonneg (w.1 x).re, sq_nonneg (w.1 x).im]
+    have him : (w.1 x).im = 0 := by
+      nlinarith [sq_nonneg (w.1 x).re, sq_nonneg (w.1 x).im]
+    exact Complex.ext hre him
+  funext x
+  exact hcoord x
 
 /-! ### Local cancellation on one standard singlet pair -/
 
