@@ -846,8 +846,7 @@ theorem finiteQubitPairing_bit_counts
         finiteQubitOneCount (2 * k) x := by
     have h := Fintype.card_congr
       (finiteQubitZeroPositionsEquivOnePositions k x hpair)
-    simpa [finiteQubitZeroCount, finiteQubitOneCount,
-      ] using h
+    simpa [finiteQubitZeroCount, finiteQubitOneCount] using h
   let zeros : Finset (Fin (2 * k)) :=
     Finset.univ.filter (fun i => x i = 0)
   let ones : Finset (Fin (2 * k)) :=
@@ -3412,7 +3411,7 @@ theorem finiteQubitDyckWordOuterRightEndpoint_minimal
     (w : DyckWord) {i : Nat}
     (hi : i < finiteQubitDyckWordOuterRightEndpoint w) :
     (w.toList.take (i + 1)).count DyckStep.D <
-      (w.toList.take (i + 1)).count DyckStep.DyckStep.U := by
+      (w.toList.take (i + 1)).count DyckStep.U := by
   exact DyckWord.count_D_lt_count_U_of_lt_firstReturn (p := w) hi
 
 /-- The initial position of a nonempty Dyck word is the left endpoint
