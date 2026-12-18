@@ -61,8 +61,26 @@ theorem finiteQubitPauliY_square {n : ℕ} (site : Fin n)
     (ψ : FiniteQubitTensorState n) :
     finiteQubitPauliY site (finiteQubitPauliY site ψ) = ψ := by
   funext x
-  by_cases h : x site <;>
-    simp [finiteQubitPauliY, h, Function.update_same, Complex.I_sq,
-      mul_assoc]
+  by_cases h : x site
+  · have hnest :
+        Function.update (Function.update x site false) site true = x := by
+      funext j
+      by_cases hj : j = site
+      · subst j
+        simp [h]
+      · simp [Function.update_of_ne hj]
+    simp [finiteQubitPauliY, h, hnest, Function.update_self,
+      Complex.I_sq, mul_assoc]
+    ring
+  · have hnest :
+        Function.update (Function.update x site true) site false = x := by
+      funext j
+      by_cases hj : j = site
+      · subst j
+        simp [h]
+      · simp [Function.update_of_ne hj]
+    simp [finiteQubitPauliY, h, hnest, Function.update_self,
+      Complex.I_sq, mul_assoc]
+    ring
 
 end CRPCRD
