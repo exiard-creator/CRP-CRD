@@ -1717,9 +1717,8 @@ theorem finiteQubitLadderEF_injective_on_weight
       finiteQubitLadderE (2 * k)
         (finiteQubitLadderF (2 * k) w.1) = 0 := by
     have hval := congrArg Subtype.val hw
-    change finiteQubitLadderE (2 * k)
-      (finiteQubitLadderF (2 * k) w.1) = 0 at hval
-    exact hval
+    simpa [finiteQubitLadderEWeightMap, finiteQubitLadderFWeightMap,
+      finiteQubitLadderELinearMap, finiteQubitLadderFLinearMap] using hval
   have hadj :=
     finiteQubitLadderE_adjoint_F (2 * k)
       (finiteQubitLadderF (2 * k) w.1) w.1
@@ -1890,7 +1889,7 @@ noncomputable def finiteQubitMiddleWeightInfinitesimalInvariantSubspace
     finiteQubitLadderF (2 * k) v.1 = 0 ∧
     finiteQubitLadderH (2 * k) v.1 = 0}
   zero_mem' := by
-    simp
+    simp [finiteQubitLadderE, finiteQubitLadderF, finiteQubitLadderH]
   add_mem' := by
     intro v w hv hw
     constructor
