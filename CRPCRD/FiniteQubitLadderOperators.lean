@@ -92,7 +92,7 @@ noncomputable instance finiteQubitWeightIndexFintype (n m : Nat) :
     Fintype (finiteQubitWeightIndex n m) := by
   classical
   letI : Fintype (FiniteQubitBitString n) := inferInstance
-  exact Fintype.ofFinite _
+  exact Fintype.subtype _
 
 
 /-- The m-th weight subspace consists of vectors whose coordinates
@@ -185,7 +185,8 @@ theorem finiteQubitWeightSubspace_eq_coordinate_sum
             exact Subtype.ext h.symm
           simp [finiteQubitWeightBasisVector, hxy]
         · simp [x₀]
-  · have hv : v.1 y = 0 := v.2 y hy
+  ·
+    have hv : v.1 y = 0 := v.2 y hy
     calc
       v.1 y = 0 := hv
       _ = ∑ x : finiteQubitWeightIndex n m,
@@ -439,7 +440,16 @@ theorem finiteQubitInnerProduct_site_flip
       · simp [flipFun, Function.update, h]
     · simp [flipFun, Function.update, hj]
   let flip : FiniteQubitBitString n ≃ FiniteQubitBitString n :=
-    Equiv.ofInvolutive flipFun hflip
+    Equiv.ofBijective flipFun
+      ⟨(by
+          intro x y hxy
+          calc
+            x = flipFun (flipFun x) := (hflip x).symm
+            _ = flipFun (flipFun y) := congrArg flipFun hxy
+            _ = y := hflip y),
+        (by
+          intro y
+          exact ⟨flipFun y, hflip y⟩)⟩
   refine Fintype.sum_equiv flip _ _ ?_
   intro x
   dsimp [flip]
