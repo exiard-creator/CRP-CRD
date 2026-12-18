@@ -1690,10 +1690,11 @@ noncomputable def finiteQubitLadderFWeightMap (k : Nat) (hk : 0 < k) :
   let f :=
     (finiteQubitLadderFLinearMap (2 * k)).comp
       (Submodule.subtype (finiteQubitWeightSubspace (2 * k) (k - 1)))
-  exact f.codRestrict (by
-    intro w
-    simpa [Nat.sub_add_cancel hk] using
-      finiteQubitLadderF_maps_weight w)
+  exact f.codRestrict
+    (finiteQubitWeightSubspace (2 * k) k) (by
+      intro w
+      simpa [Nat.sub_add_cancel hk] using
+        finiteQubitLadderF_maps_weight w)
 
 /-- E restricted to the k-th weight subspace, with codomain
 restricted to the (k-1)-st weight subspace. -/
@@ -1703,9 +1704,10 @@ noncomputable def finiteQubitLadderEWeightMap (k : Nat) (hk : 0 < k) :
   let f :=
     (finiteQubitLadderELinearMap (2 * k)).comp
       (Submodule.subtype (finiteQubitWeightSubspace (2 * k) k))
-  exact f.codRestrict (by
-    intro w
-    exact finiteQubitLadderE_maps_weight hk w)
+  exact f.codRestrict
+    (finiteQubitWeightSubspace (2 * k) (k - 1)) (by
+      intro w
+      exact finiteQubitLadderE_maps_weight hk w)
 
 /-- The composition E ∘ F is injective on the (k-1)-st weight
 subspace for every positive k. To prove injectivity, apply the
