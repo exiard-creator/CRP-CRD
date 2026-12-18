@@ -1,31 +1,7 @@
-⚠ [6660/6809] Replayed CRPCRD.AbstractIndependence
-warning: .\.\.\.\CRPCRD\AbstractIndependence.lean:81:45: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\AbstractIndependence.lean:103:45: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\AbstractIndependence.lean:125:45: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\AbstractIndependence.lean:81:45: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: .\.\.\.\CRPCRD\AbstractIndependence.lean:103:45: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: .\.\.\.\CRPCRD\AbstractIndependence.lean:125:45: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6667/6809] Replayed CRPCRD.FiniteGraphSchrodingerPropagation
-warning: .\.\.\.\CRPCRD\FiniteGraphSchrodingerPropagation.lean:341:5: unused variable `h`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6669/6809] Replayed CRPCRD.FiniteTransverseShearEvolution
-warning: .\.\.\.\CRPCRD\FiniteTransverseShearEvolution.lean:57:5: unused variable `hzero`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6670/6809] Replayed CRPCRD.FiniteTransverseShearCreation
-warning: .\.\.\.\CRPCRD\FiniteTransverseShearCreation.lean:47:50: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: .\.\.\.\CRPCRD\FiniteTransverseShearCreation.lean:48:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6673/6809] Replayed CRPCRD.FiniteNodalCreation
+⚠ [6661/6809] Replayed CRPCRD.FiniteNodalCreation
 warning: .\.\.\.\CRPCRD\FiniteNodalCreation.lean:192:37: unused variable `z`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6674/6809] Replayed CRPCRD.FiniteStereoDisparity
+⚠ [6662/6809] Replayed CRPCRD.FiniteStereoDisparity
 warning: .\.\.\.\CRPCRD\FiniteStereoDisparity.lean:45:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: .\.\.\.\CRPCRD\FiniteStereoDisparity.lean:67:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
@@ -34,49 +10,37 @@ warning: .\.\.\.\CRPCRD\FiniteStereoDisparity.lean:127:6: this tactic is never e
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteStereoDisparity.lean:127:6: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6675/6809] Replayed CRPCRD.FiniteTwoPathInterference
+⚠ [6663/6809] Replayed CRPCRD.FiniteTwoPathInterference
 warning: .\.\.\.\CRPCRD\FiniteTwoPathInterference.lean:238:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6676/6809] Replayed CRPCRD.FiniteShearCreationExample
-warning: .\.\.\.\CRPCRD\FiniteShearCreationExample.lean:48:49: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: .\.\.\.\CRPCRD\FiniteShearCreationExample.lean:49:47: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6679/6809] Replayed CRPCRD.SingletUniqueness
+⚠ [6666/6809] Replayed CRPCRD.SingletUniqueness
 warning: .\.\.\.\CRPCRD\SingletUniqueness.lean:83:67: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\SingletUniqueness.lean:83:67: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6680/6809] Replayed CRPCRD.SingletCorrelation
-warning: .\.\.\.\CRPCRD\SingletCorrelation.lean:44:4: 'norm_num' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: .\.\.\.\CRPCRD\SingletCorrelation.lean:162:11: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: .\.\.\.\CRPCRD\SingletCorrelation.lean:162:2: 'norm_num' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6683/6809] Replayed CRPCRD.FiniteCHSHOperator
+⚠ [6667/6809] Replayed CRPCRD.FiniteCHSHOperator
 warning: .\.\.\.\CRPCRD\FiniteCHSHOperator.lean:75:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6684/6809] Replayed CRPCRD.FinitePureKernel
+⚠ [6668/6809] Replayed CRPCRD.FinitePureKernel
 warning: .\.\.\.\CRPCRD\FinitePureKernel.lean:362:3: `Complex.abs` has been deprecated: use the norm instead
-⚠ [6685/6809] Replayed CRPCRD.FiniteDecoherence
+⚠ [6669/6809] Replayed CRPCRD.FiniteDecoherence
 warning: .\.\.\.\CRPCRD\FiniteDecoherence.lean:73:13: unused variable `hε`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6686/6809] Replayed CRPCRD.FiniteBroadcastRecords
+⚠ [6670/6809] Replayed CRPCRD.FiniteBroadcastRecords
 warning: .\.\.\.\CRPCRD\FiniteBroadcastRecords.lean:94:15: unused variable `r`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6687/6809] Replayed CRPCRD.FiniteFisherInformation
+⚠ [6671/6809] Replayed CRPCRD.FiniteFisherInformation
 warning: .\.\.\.\CRPCRD\FiniteFisherInformation.lean:90:12: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: .\.\.\.\CRPCRD\FiniteFisherInformation.lean:137:58: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteFisherInformation.lean:137:58: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6689/6809] Replayed CRPCRD.FiniteRepeatableRecords
+⚠ [6673/6809] Replayed CRPCRD.FiniteRepeatableRecords
 warning: .\.\.\.\CRPCRD\FiniteRepeatableRecords.lean:60:15: `Complex.abs` has been deprecated: use the norm instead
 warning: .\.\.\.\CRPCRD\FiniteRepeatableRecords.lean:70:16: `Complex.abs` has been deprecated: use the norm instead
 warning: .\.\.\.\CRPCRD\FiniteRepeatableRecords.lean:81:15: `Complex.abs` has been deprecated: use the norm instead
-⚠ [6694/6809] Replayed CRPCRD.FiniteComplexPositiveKernel
+⚠ [6678/6809] Replayed CRPCRD.FiniteComplexPositiveKernel
 warning: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:212:6: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:212:6: 'ring_nf' tactic does nothing
@@ -85,15 +49,7 @@ warning: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:232:6: this tactic is n
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteComplexPositiveKernel.lean:232:6: 'ring_nf' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6699/6809] Replayed CRPCRD.FiniteReferenceRoutedKernel
-warning: .\.\.\.\CRPCRD\FiniteReferenceRoutedKernel.lean:221:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6700/6809] Replayed CRPCRD.FiniteComplexDirichlet
-warning: .\.\.\.\CRPCRD\FiniteComplexDirichlet.lean:98:18: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\FiniteComplexDirichlet.lean:98:18: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6703/6809] Replayed CRPCRD.FiniteDensityReadout
+⚠ [6682/6809] Replayed CRPCRD.FiniteDensityReadout
 warning: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:79:52: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:79:52: 'first
@@ -150,39 +106,25 @@ warning: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:353:52: 'first
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\FiniteDensityReadout.lean:796:64: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ℹ [6704/6809] Replayed CRPCRD.FiniteDiagonalPOVM
+ℹ [6683/6809] Replayed CRPCRD.FiniteDiagonalPOVM
 info: .\.\.\.\CRPCRD\FiniteDiagonalPOVM.lean:218:2: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
 ∑ k ∈ S, finiteDiagonalPOVMProbability M k ρ
 info: .\.\.\.\CRPCRD\FiniteDiagonalPOVM.lean:228:13: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
 ∑ k ∈ S, (M.effects k).e0
 info: .\.\.\.\CRPCRD\FiniteDiagonalPOVM.lean:229:15: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
 ∑ k ∈ S, (M.effects k).e1
-⚠ [6705/6809] Replayed CRPCRD.FiniteBranchWeight
-warning: .\.\.\.\CRPCRD\FiniteBranchWeight.lean:134:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6707/6809] Replayed CRPCRD.TwoTurnReturn
-warning: .\.\.\.\CRPCRD\TwoTurnReturn.lean:41:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: .\.\.\.\CRPCRD\TwoTurnReturn.lean:70:47: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\TwoTurnReturn.lean:70:47: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: .\.\.\.\CRPCRD\TwoTurnReturn.lean:248:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: .\.\.\.\CRPCRD\TwoTurnReturn.lean:260:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6709/6809] Replayed CRPCRD.FinitePullbackConnection
+⚠ [6686/6809] Replayed CRPCRD.FinitePullbackConnection
 warning: .\.\.\.\CRPCRD\FinitePullbackConnection.lean:253:5: unused variable `hclosed`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6713/6809] Replayed CRPCRD.FiniteBlockMemory
+⚠ [6689/6809] Replayed CRPCRD.FiniteBlockMemory
 warning: .\.\.\.\CRPCRD\FiniteBlockMemory.lean:56:18: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6714/6809] Replayed CRPCRD.FiniteReturnEnergyLedger
+⚠ [6690/6809] Replayed CRPCRD.FiniteReturnEnergyLedger
 warning: .\.\.\.\CRPCRD\FiniteReturnEnergyLedger.lean:79:8: unused variable `y₀`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\FiniteReturnEnergyLedger.lean:80:8: unused variable `y₁`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6716/6809] Replayed CRPCRD.FiniteNonlinearMemory
+⚠ [6692/6809] Replayed CRPCRD.FiniteNonlinearMemory
 warning: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:194:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:208:5: unused variable `hδ`
@@ -191,60 +133,19 @@ warning: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:208:18: unused variable `hD�
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\FiniteNonlinearMemory.lean:364:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6718/6809] Replayed CRPCRD.FiniteUnitaryFeedback
+⚠ [6694/6809] Replayed CRPCRD.FiniteUnitaryFeedback
 warning: .\.\.\.\CRPCRD\FiniteUnitaryFeedback.lean:465:44: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteUnitaryFeedback.lean:465:44: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-ℹ [6720/6809] Replayed CRPCRD.FiniteSpectralSectors
+ℹ [6696/6809] Replayed CRPCRD.FiniteSpectralSectors
 info: .\.\.\.\CRPCRD\FiniteSpectralSectors.lean:199:6: Try this: ring_nf
-⚠ [6724/6809] Replayed CRPCRD.Finite3DRotationCovariance
-warning: .\.\.\.\CRPCRD\Finite3DRotationCovariance.lean:44:44: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\Finite3DRotationCovariance.lean:44:44: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6727/6809] Replayed CRPCRD.AbstractBranchWeightEquation
+⚠ [6701/6809] Replayed CRPCRD.AbstractBranchWeightEquation
 warning: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:68:13: unused variable `hx`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\AbstractBranchWeightEquation.lean:147:6: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-⚠ [6728/6809] Replayed CRPCRD.AbstractBranchWeightQuadratic
-warning: .\.\.\.\CRPCRD\AbstractBranchWeightQuadratic.lean:102:10: 'change w u + w v = w (r • e) + w (s • e)' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6730/6809] Replayed CRPCRD.FiniteDimensionalBranchWeightQuadratic
-warning: .\.\.\.\CRPCRD\FiniteDimensionalBranchWeightQuadratic.lean:102:10: 'change w u + w v = w (r • e) + w (s • e)' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6733/6809] Replayed CRPCRD.FiniteRotationCommutant
-warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:165:38: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:168:38: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:165:38: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:168:38: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:177:41: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:177:41: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:186:41: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:186:41: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:195:41: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:195:41: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6734/6809] Replayed CRPCRD.FiniteThreeDimensionalBivectorClassification
-warning: .\.\.\.\CRPCRD\FiniteThreeDimensionalBivectorClassification.lean:33:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: .\.\.\.\CRPCRD\FiniteThreeDimensionalBivectorClassification.lean:43:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: .\.\.\.\CRPCRD\FiniteThreeDimensionalBivectorClassification.lean:121:31: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\FiniteThreeDimensionalBivectorClassification.lean:121:31: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6737/6809] Replayed CRPCRD.FiniteFourDimensionalBivectorNoReturn
+⚠ [6706/6809] Replayed CRPCRD.FiniteFourDimensionalBivectorNoReturn
 warning: .\.\.\.\CRPCRD\FiniteFourDimensionalBivectorNoReturn.lean:195:28: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteFourDimensionalBivectorNoReturn.lean:195:28: 'ring' tactic does nothing
@@ -293,26 +194,13 @@ warning: .\.\.\.\CRPCRD\FiniteFourDimensionalBivectorNoReturn.lean:272:28: this 
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteFourDimensionalBivectorNoReturn.lean:272:28: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6739/6809] Replayed CRPCRD.FiniteAlternatingPairFactorizationGeneral
+⚠ [6707/6809] Replayed CRPCRD.FiniteAlternatingPairFactorizationGeneral
 warning: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:98:4: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 info: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:135:4: Try this: ring_nf
 warning: .\.\.\.\CRPCRD\FiniteAlternatingPairFactorizationGeneral.lean:222:5: unused variable `hzero`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6741/6809] Replayed CRPCRD.FiniteMultiviewRayReconstruction
-warning: .\.\.\.\CRPCRD\FiniteMultiviewRayReconstruction.lean:68:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: .\.\.\.\CRPCRD\FiniteMultiviewRayReconstruction.lean:72:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: .\.\.\.\CRPCRD\FiniteMultiviewRayReconstruction.lean:84:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: .\.\.\.\CRPCRD\FiniteMultiviewRayReconstruction.lean:102:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: .\.\.\.\CRPCRD\FiniteMultiviewRayReconstruction.lean:386:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: .\.\.\.\CRPCRD\FiniteMultiviewRayReconstruction.lean:1298:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6742/6809] Replayed CRPCRD.FiniteFactorialPhaseContrast
+⚠ [6708/6809] Replayed CRPCRD.FiniteFactorialPhaseContrast
 warning: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:29:5: unused variable `k₀`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:207:2: Try this: ring_nf
@@ -323,26 +211,15 @@ info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:249:2: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:277:2: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:286:2: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteFactorialPhaseContrast.lean:295:2: Try this: ring_nf
-⚠ [6743/6809] Replayed CRPCRD.FiniteVectorConnectionFeedback
-warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:903:8: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:909:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:915:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:903:8: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:963:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6745/6809] Replayed CRPCRD.FiniteGeneralDimensionalBivectorNoReturn
+⚠ [6709/6809] Replayed CRPCRD.FiniteGeneralDimensionalBivectorNoReturn
 warning: .\.\.\.\CRPCRD\FiniteGeneralDimensionalBivectorNoReturn.lean:92:19: unused variable `hki`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\FiniteGeneralDimensionalBivectorNoReturn.lean:92:33: unused variable `hkj`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6748/6809] Replayed CRPCRD.FiniteObservationFiberClosure
+⚠ [6712/6809] Replayed CRPCRD.FiniteObservationFiberClosure
 warning: .\.\.\.\CRPCRD\FiniteObservationFiberClosure.lean:96:50: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6751/6809] Replayed CRPCRD.GeneralSymmetricImplicitConnection
+⚠ [6713/6809] Replayed CRPCRD.GeneralSymmetricImplicitConnection
 warning: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:424:15: unused variable `hn`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:429:15: unused variable `hn`
@@ -365,7 +242,94 @@ warning: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:968:17: unused v
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\GeneralSymmetricImplicitConnection.lean:1097:16: unused variable `hκ`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6754/6809] Replayed CRPCRD.GeneralGroupTransportPullback
+⚠ [6716/6809] Replayed CRPCRD.GeneralPathTransportedKernel
+warning: .\.\.\.\CRPCRD\GeneralPathTransportedKernel.lean:96:5: unused variable `hclosed`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6720/6809] Replayed CRPCRD.FinitePairwiseCocycleCounterexample
+warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:64:2: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: 'decide' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [6729/6809] Replayed CRPCRD.FiniteGraphSchrodingerPropagation
+warning: .\.\.\.\CRPCRD\FiniteGraphSchrodingerPropagation.lean:341:5: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6731/6809] Replayed CRPCRD.FiniteTransverseShearEvolution
+warning: .\.\.\.\CRPCRD\FiniteTransverseShearEvolution.lean:57:5: unused variable `hzero`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6732/6809] Replayed CRPCRD.FiniteTransverseShearCreation
+warning: .\.\.\.\CRPCRD\FiniteTransverseShearCreation.lean:47:50: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\FiniteTransverseShearCreation.lean:48:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6735/6809] Replayed CRPCRD.FiniteShearCreationExample
+warning: .\.\.\.\CRPCRD\FiniteShearCreationExample.lean:48:49: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\FiniteShearCreationExample.lean:49:47: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6736/6809] Replayed CRPCRD.SingletCorrelation
+warning: .\.\.\.\CRPCRD\SingletCorrelation.lean:44:4: 'norm_num' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: .\.\.\.\CRPCRD\SingletCorrelation.lean:162:11: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\SingletCorrelation.lean:162:2: 'norm_num' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [6740/6809] Replayed CRPCRD.FiniteReferenceRoutedKernel
+warning: .\.\.\.\CRPCRD\FiniteReferenceRoutedKernel.lean:221:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6741/6809] Replayed CRPCRD.FiniteComplexDirichlet
+warning: .\.\.\.\CRPCRD\FiniteComplexDirichlet.lean:98:18: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\FiniteComplexDirichlet.lean:98:18: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [6742/6809] Replayed CRPCRD.FiniteBranchWeight
+warning: .\.\.\.\CRPCRD\FiniteBranchWeight.lean:134:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6743/6809] Replayed CRPCRD.TwoTurnReturn
+warning: .\.\.\.\CRPCRD\TwoTurnReturn.lean:41:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\TwoTurnReturn.lean:70:47: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\TwoTurnReturn.lean:70:47: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: .\.\.\.\CRPCRD\TwoTurnReturn.lean:248:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\TwoTurnReturn.lean:260:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6746/6809] Replayed CRPCRD.Finite3DRotationCovariance
+warning: .\.\.\.\CRPCRD\Finite3DRotationCovariance.lean:44:44: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\Finite3DRotationCovariance.lean:44:44: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [6747/6809] Replayed CRPCRD.AbstractBranchWeightQuadratic
+warning: .\.\.\.\CRPCRD\AbstractBranchWeightQuadratic.lean:102:10: 'change w u + w v = w (r • e) + w (s • e)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [6750/6809] Replayed CRPCRD.FiniteMultiviewRayReconstruction
+warning: .\.\.\.\CRPCRD\FiniteMultiviewRayReconstruction.lean:68:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\FiniteMultiviewRayReconstruction.lean:72:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\FiniteMultiviewRayReconstruction.lean:84:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\FiniteMultiviewRayReconstruction.lean:102:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\FiniteMultiviewRayReconstruction.lean:386:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\FiniteMultiviewRayReconstruction.lean:1298:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6751/6809] Replayed CRPCRD.FiniteVectorConnectionFeedback
+warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:903:8: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:909:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:915:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:903:8: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: .\.\.\.\CRPCRD\FiniteVectorConnectionFeedback.lean:963:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6755/6809] Replayed CRPCRD.GeneralGroupTransportPullback
 warning: .\.\.\.\CRPCRD\GeneralGroupTransportPullback.lean:41:0: automatically included section variable(s) unused in theorem 'CRPCRD.Omnidirectional.groupPullbackEdgeTransport_comp':
   [Group G]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -382,19 +346,55 @@ warning: .\.\.\.\CRPCRD\FiniteNodalDegreeBalance.lean:44:6: 'ring' tactic does n
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\FiniteNodalDegreeBalance.lean:78:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6759/6809] Replayed CRPCRD.GeneralPathTransportedKernel
-warning: .\.\.\.\CRPCRD\GeneralPathTransportedKernel.lean:96:5: unused variable `hclosed`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6767/6809] Replayed CRPCRD.FinitePairwiseCocycleCounterexample
-warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:64:2: try 'simp' instead of 'simpa'
-note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\FinitePairwiseCocycleCounterexample.lean:65:8: 'decide' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6773/6809] Replayed CRPCRD.FiniteQubitTensorSU2Action
+⚠ [6761/6809] Replayed CRPCRD.FiniteQubitTensorSU2Action
 warning: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:148:7: unused variable `j`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6764/6809] Replayed CRPCRD.AbstractIndependence
+warning: .\.\.\.\CRPCRD\AbstractIndependence.lean:81:45: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\AbstractIndependence.lean:103:45: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\AbstractIndependence.lean:125:45: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\AbstractIndependence.lean:81:45: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: .\.\.\.\CRPCRD\AbstractIndependence.lean:103:45: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: .\.\.\.\CRPCRD\AbstractIndependence.lean:125:45: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [6767/6809] Replayed CRPCRD.FiniteDimensionalBranchWeightQuadratic
+warning: .\.\.\.\CRPCRD\FiniteDimensionalBranchWeightQuadratic.lean:102:10: 'change w u + w v = w (r • e) + w (s • e)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [6769/6809] Replayed CRPCRD.FiniteRotationCommutant
+warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:165:38: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:168:38: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:165:38: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:168:38: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:177:41: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:177:41: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:186:41: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:186:41: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:195:41: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\FiniteRotationCommutant.lean:195:41: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [6770/6809] Replayed CRPCRD.FiniteThreeDimensionalBivectorClassification
+warning: .\.\.\.\CRPCRD\FiniteThreeDimensionalBivectorClassification.lean:33:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\FiniteThreeDimensionalBivectorClassification.lean:43:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\FiniteThreeDimensionalBivectorClassification.lean:121:31: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\FiniteThreeDimensionalBivectorClassification.lean:121:31: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
 ✖ [6774/6809] Building CRPCRD.FiniteGeneralQuantumMeasurement
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteGeneralQuantumMeasurement.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteGeneralQuantumMeasurement.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteGeneralQuantumMeasurement.c --json
 info: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:111:25: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
@@ -1584,171 +1584,170 @@ error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3495:8: invalid field 'pai
   p
 has type
   FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3498:12: unknown constant 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3497:26: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3500:12: unknown constant 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3499:26: unsolved goals
 case pair
 w : DyckWord
 hw h : w ≠ 0
 inside : FiniteQubitDyckPairingPlan (finiteQubitDyckWordInsidePart w)
 outside : FiniteQubitDyckPairingPlan (finiteQubitDyckWordOutsidePart w)
 ⊢ (0, (↑(finiteQubitDyckWordInsidePart w)).length + 1) ∈ sorry ()
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3497:2: alternative 'empty' has not been provided
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3514:4: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3516:4: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
   p
 has type
   FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3517:12: unknown constant 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3516:10: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3519:12: unknown constant 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3518:10: unsolved goals
 case empty
 w : DyckWord
 ⊢ sorry () = 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3521:12: unknown constant 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3529:10: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3523:12: unknown constant 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3531:10: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
   p
 has type
   FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3530:6: invalid field notation, type is not of the form (C ...) where C is a constant
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3532:6: invalid field notation, type is not of the form (C ...) where C is a constant
   q
 has type
-  ?m.187010
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3530:30: invalid field notation, type is not of the form (C ...) where C is a constant
+  ?m.187019
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3532:30: invalid field notation, type is not of the form (C ...) where C is a constant
   q
 has type
-  ?m.187010
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3533:12: unknown constant 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3532:10: unsolved goals
+  ?m.187019
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3535:12: unknown constant 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3534:10: unsolved goals
 case empty
 w : DyckWord
 ⊢ ∀ q ∈ sorry (), sorry () < (↑0).length
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3579:2: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3581:2: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
   p
 has type
   FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3586:4: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3588:4: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
   p
 has type
   FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3597:4: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3599:4: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
   p
 has type
   FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3597:29: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3599:29: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
   p
 has type
   FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3598:62: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3600:62: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
   p
 has type
   FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3599:28: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3601:28: unsolved goals
 w : DyckWord
 p : FiniteQubitDyckPairingPlan w
 hlen : ∀ (ps : List (ℕ × ℕ)), (List.flatMap (fun q => [q.1, q.2]) ps).length = 2 * ps.length
 ⊢ FiniteQubitDyckPairingPlan w
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3598:6: declaration uses 'sorry'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3617:10: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3600:6: declaration uses 'sorry'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3619:10: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
   p
 has type
   FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3638:10: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3640:10: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
   inside
 has type
   FiniteQubitDyckPairingPlan (finiteQubitDyckWordInsidePart w)
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3639:10: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3641:10: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
   outside
 has type
   FiniteQubitDyckPairingPlan (finiteQubitDyckWordOutsidePart w)
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3676:40: application type mismatch
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3678:40: application type mismatch
   hf hEq
 argument
   hEq
 has type
   f b = f a : Prop
 but is expected to have type
-  f (?m.204660 b) = f ?m.204704 : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3690:6: simp made no progress
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3705:4: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
+  f (?m.204669 b) = f ?m.204713 : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3692:6: simp made no progress
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3707:4: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
   p
 has type
   FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3708:12: unknown constant 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3709:8: unknown constant 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3707:10: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3710:12: unknown constant 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3711:8: unknown constant 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3709:10: unsolved goals
 case empty
 w : DyckWord
 ⊢ sorry ()
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3715:24: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3717:24: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
   inside
 has type
   FiniteQubitDyckPairingPlan (finiteQubitDyckWordInsidePart w)
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3719:24: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3721:24: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
   outside
 has type
   FiniteQubitDyckPairingPlan (finiteQubitDyckWordOutsidePart w)
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3723:11: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3725:11: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
   inside
 has type
   FiniteQubitDyckPairingPlan (finiteQubitDyckWordInsidePart w)
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3730:11: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3732:11: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
   outside
 has type
   FiniteQubitDyckPairingPlan (finiteQubitDyckWordOutsidePart w)
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3737:24: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3739:24: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
   inside
 has type
   FiniteQubitDyckPairingPlan (finiteQubitDyckWordInsidePart w)
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3738:16: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3740:16: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
   outside
 has type
   FiniteQubitDyckPairingPlan (finiteQubitDyckWordOutsidePart w)
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3807:4: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3809:4: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
   p
 has type
   FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3810:4: simp made no progress
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3830:14: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3812:4: simp made no progress
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3832:14: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
   p
 has type
   FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3831:18: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3833:18: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
   p
 has type
   FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3830:37: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3832:37: unsolved goals
 w : DyckWord
 p : FiniteQubitDyckPairingPlan w
 i : ℕ
 hi : i < 2 * w.semilength
 ⊢ ∃! x, x ∈ sorry ∧ x = i
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3864:13: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3866:13: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
   p
 has type
   FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3865:18: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3867:18: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
   p
 has type
   FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3864:58: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3866:58: unsolved goals
 w : DyckWord
 p : FiniteQubitDyckPairingPlan w
 i : ℕ
 hi : i < 2 * w.semilength
 ⊢ ∃ q ∈ sorry, finiteQubitDyckPairContains q i
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3883:5: unknown identifier 'finiteQubitDyckPairingPlan_exists_pair_containing'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3890:48: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3885:5: unknown identifier 'finiteQubitDyckPairingPlan_exists_pair_containing'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3892:48: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
   p
 has type
   FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3894:5: unknown identifier 'finiteQubitDyckPairingPlan_exists_pair_containing'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3905:17: unknown identifier 'finiteQubitDyckPairingPlan_chosenPair_spec'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3904:4: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3896:5: unknown identifier 'finiteQubitDyckPairingPlan_exists_pair_containing'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3907:17: unknown identifier 'finiteQubitDyckPairingPlan_chosenPair_spec'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3906:4: unsolved goals
 w : DyckWord
 p : FiniteQubitDyckPairingPlan w
 i : Fin (2 * w.semilength)
 q : ℕ × ℕ := finiteQubitDyckPairingPlan_chosenPair p i
 ⊢ (if q.1 = ↑i then q.2 else q.1) < 2 * w.semilength
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3931:13: unknown identifier 'finiteQubitDyckPairingPlan_chosenPair_spec'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3929:59: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3933:13: unknown identifier 'finiteQubitDyckPairingPlan_chosenPair_spec'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3931:59: unsolved goals
 w : DyckWord
 p : FiniteQubitDyckPairingPlan w
 i : Fin (2 * w.semilength)
@@ -1760,79 +1759,79 @@ i : Fin (2 * w.semilength)
       (if (finiteQubitDyckPairingPlan_chosenPair p i).1 = ↑i then (finiteQubitDyckPairingPlan_chosenPair p i).2
         else (finiteQubitDyckPairingPlan_chosenPair p i).1) =
         (finiteQubitDyckPairingPlan_chosenPair p i).1
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3943:10: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3945:10: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
   p
 has type
   FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3943:19: invalid field notation, type is not of the form (C ...) where C is a constant
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3945:19: invalid field notation, type is not of the form (C ...) where C is a constant
   q
 has type
-  ?m.209047
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3943:25: invalid field notation, type is not of the form (C ...) where C is a constant
+  ?m.209056
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3945:25: invalid field notation, type is not of the form (C ...) where C is a constant
   q
 has type
-  ?m.209047
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3946:12: unknown constant 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3945:10: unsolved goals
+  ?m.209056
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3948:12: unknown constant 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3947:10: unsolved goals
 case empty
 w : DyckWord
-⊢ ∀ q ∈ sorry (), ?m.210363 FiniteQubitDyckPairingPlan.empty q < ?m.210364 FiniteQubitDyckPairingPlan.empty q
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3951:17: unknown constant 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3951:6: simp made no progress
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3981:17: unknown identifier 'finiteQubitDyckPairingPlan_chosenPair_spec'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3979:56: unsolved goals
+⊢ ∀ q ∈ sorry (), ?m.210372 FiniteQubitDyckPairingPlan.empty q < ?m.210373 FiniteQubitDyckPairingPlan.empty q
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3953:17: unknown constant 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3953:6: simp made no progress
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3983:17: unknown identifier 'finiteQubitDyckPairingPlan_chosenPair_spec'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3981:56: unsolved goals
 w : DyckWord
 p : FiniteQubitDyckPairingPlan w
 i : Fin (2 * w.semilength)
 q : ℕ × ℕ := finiteQubitDyckPairingPlan_chosenPair p i
 ⊢ ↑(finiteQubitDyckPairingPlan_partner p i) ≠ ↑i
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4030:38: application type mismatch
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4032:38: application type mismatch
   hdisjoint x
 argument
   x
 has type
   β : Type u_2
 but is expected to have type
-  ?m.221195 ∈ f c : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4036:38: application type mismatch
+  ?m.221204 ∈ f c : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4038:38: application type mismatch
   hdisjoint x
 argument
   x
 has type
   β : Type u_2
 but is expected to have type
-  ?m.222113 ∈ f c : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4037:16: function expected at
+  ?m.222122 ∈ f c : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4039:16: function expected at
   ih htail hac hbc
 term has type
   a = b
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4043:24: function expected at
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4045:24: function expected at
   FiniteQubitDyckPairingPlan
 term has type
-  ?m.220448
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4047:11: function expected at
+  ?m.220457
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4049:11: function expected at
   finiteQubitDyckPairContains
 term has type
-  ?m.221003
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4048:11: function expected at
+  ?m.221012
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4050:11: function expected at
   finiteQubitDyckPairContains
 term has type
-  ?m.221003
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4052:11: invalid field notation, type is not of the form (C ...) where C is a constant
+  ?m.221012
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4054:11: invalid field notation, type is not of the form (C ...) where C is a constant
   FiniteQubitDyckPairingPlan
 has type
   x✝¹
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4053:6: unknown identifier 'finiteQubitDyckPairingPlan_endpoints_nodup'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4067:24: function expected at
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4055:6: unknown identifier 'finiteQubitDyckPairingPlan_endpoints_nodup'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4069:24: function expected at
   FiniteQubitDyckPairingPlan
 term has type
-  ?m.236363
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4069:4: function expected at
+  ?m.236372
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4071:4: function expected at
   finiteQubitDyckPairingPlan_partner
 term has type
-  ?m.236447
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4071:11: unknown identifier 'finiteQubitDyckPairingPlan_chosenPair'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4070:54: unsolved goals
+  ?m.236456
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4073:11: unknown identifier 'finiteQubitDyckPairingPlan_chosenPair'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4072:54: unsolved goals
 x✝¹ : Sort u_1
 FiniteQubitDyckPairingPlan : x✝¹
 x✝ : Sort u_2
@@ -1841,11 +1840,11 @@ w : DyckWord
 p : sorry
 i : Fin (2 * w.semilength)
 ⊢ sorry = i
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4131:24: function expected at
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4133:24: function expected at
   FiniteQubitDyckPairingPlan
 term has type
-  ?m.237421
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4238:17: unsolved goals
+  ?m.237430
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4240:17: unsolved goals
 case pos
 α : Type u_1
 inst✝ : DecidableEq α
@@ -1871,102 +1870,102 @@ offset : ℕ
 h : ¬b = a
 ⊢ List.map (fun i => i + (offset + 1)) (finiteQubitListPositionsOf a 0 bs) =
     List.map (fun i => i + offset) (finiteQubitListPositionsOf a 1 bs)
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4258:6: omega could not prove the goal:
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4260:6: omega could not prove the goal:
 No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4262:29: unknown identifier 'U'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4271:24: function expected at
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4264:29: unknown identifier 'U'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4273:24: function expected at
   FiniteQubitDyckPairingPlan
 term has type
-  ?m.240680
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4316:27: function expected at
+  ?m.240689
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4318:27: function expected at
   FiniteQubitPerfectPairing
 term has type
-  ?m.241107
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4317:20: function expected at
+  ?m.241116
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4319:20: function expected at
   finiteQubitPerfectPairingNoncrossing
 term has type
-  ?m.241230
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4320:8: function expected at
+  ?m.241239
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4322:8: function expected at
   finiteQubitPerfectPairingDyckPrefixProfile
 term has type
-  ?m.241385
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4324:10: function expected at
+  ?m.241394
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4326:10: function expected at
   finiteQubitPerfectPairingSinglet
 term has type
-  ?m.241587
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4325:29: function expected at
+  ?m.241596
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4327:29: function expected at
   finiteQubitDyckWordType
 term has type
-  ?m.243277
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4328:6: unknown identifier 'finiteQubitPerfectPairingSinglet_linearIndependent_of_profiles_injective'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4348:24: function expected at
+  ?m.243286
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4330:6: unknown identifier 'finiteQubitPerfectPairingSinglet_linearIndependent_of_profiles_injective'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4350:24: function expected at
   FiniteQubitDyckPairingPlan
 term has type
-  ?m.254104
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4351:8: unknown identifier 'finiteQubitDyckPairingPlan_endpoints_length'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4350:21: unsolved goals
-x✝ : Sort ?u.254103
+  ?m.254113
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4353:8: unknown identifier 'finiteQubitDyckPairingPlan_endpoints_length'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4352:21: unsolved goals
+x✝ : Sort ?u.254112
 FiniteQubitDyckPairingPlan : x✝
 w : DyckWord
 p : sorry
 i : Fin (2 * w.semilength)
-⊢ ?m.254673 sorry ↑i
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4355:14: unknown identifier 'finiteQubitDyckPairingPlan_endpoints_length'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4354:36: unsolved goals
-x✝ : Sort ?u.254103
+⊢ ?m.254682 sorry ↑i
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4357:14: unknown identifier 'finiteQubitDyckPairingPlan_endpoints_length'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4356:36: unsolved goals
+x✝ : Sort ?u.254112
 FiniteQubitDyckPairingPlan : x✝
 w : DyckWord
 p : sorry
 i : Fin (2 * w.semilength)
-⊢ ?m.254920 sorry ↑i
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4368:24: function expected at
+⊢ ?m.254929 sorry ↑i
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4370:24: function expected at
   FiniteQubitDyckPairingPlan
 term has type
-  ?m.258774
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4374:12: unknown identifier 'finiteQubitDyckPairingPlan_endpoints_length'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4373:24: unsolved goals
+  ?m.258783
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4376:12: unknown identifier 'finiteQubitDyckPairingPlan_endpoints_length'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4375:24: unsolved goals
 x✝ : Sort u_1
 FiniteQubitDyckPairingPlan : x✝
 w : DyckWord
 p : sorry
-i j : Fin (2 * DyckWord.semilength (?m.259233 p))
+i j : Fin (2 * DyckWord.semilength (?m.259242 p))
 hij : finiteQubitDyckPairingPlan_endpointAt p i = finiteQubitDyckPairingPlan_endpointAt p j
-⊢ ?m.259276 sorry ↑i
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4377:12: unknown identifier 'finiteQubitDyckPairingPlan_endpoints_length'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4376:24: unsolved goals
+⊢ ?m.259285 sorry ↑i
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4379:12: unknown identifier 'finiteQubitDyckPairingPlan_endpoints_length'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4378:24: unsolved goals
 x✝ : Sort u_1
 FiniteQubitDyckPairingPlan : x✝
 w : DyckWord
 p : sorry
-i j : Fin (2 * DyckWord.semilength (?m.259233 p))
+i j : Fin (2 * DyckWord.semilength (?m.259242 p))
 hij : finiteQubitDyckPairingPlan_endpointAt p i = finiteQubitDyckPairingPlan_endpointAt p j
-⊢ ?m.259357 sorry ↑j
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4385:24: function expected at
+⊢ ?m.259366 sorry ↑j
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4387:24: function expected at
   FiniteQubitDyckPairingPlan
 term has type
-  ?m.260502
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4388:5: unknown identifier 'finiteQubitDyckPairingPlan_endpointAt_injective'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4387:9: application type mismatch
-  @?m.260961 FiniteQubitDyckPairingPlan
+  ?m.260511
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4390:5: unknown identifier 'finiteQubitDyckPairingPlan_endpointAt_injective'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4389:9: application type mismatch
+  @?m.260970 FiniteQubitDyckPairingPlan
 argument
   FiniteQubitDyckPairingPlan
 has type
   x✝ : Sort u_1
 but is expected to have type
-  ?m.260502 : Sort u_1
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4386:69: unsolved goals
+  ?m.260511 : Sort u_1
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4388:69: unsolved goals
 x✝ : Sort u_1
 FiniteQubitDyckPairingPlan : x✝
 w : DyckWord
 p : sorry
 ⊢ Function.Surjective (finiteQubitDyckPairingPlan_endpointAt p)
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4392:24: function expected at
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4394:24: function expected at
   FiniteQubitDyckPairingPlan
 term has type
-  ?m.261261
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4396:5: unknown identifier 'finiteQubitDyckPairingPlan_endpointAt_injective'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4397:6: unknown identifier 'finiteQubitDyckPairingPlan_endpointAt_surjective'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4428:6: omega could not prove the goal:
+  ?m.261270
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4398:5: unknown identifier 'finiteQubitDyckPairingPlan_endpointAt_injective'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4399:6: unknown identifier 'finiteQubitDyckPairingPlan_endpointAt_surjective'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4430:6: omega could not prove the goal:
 a possible counterexample may satisfy the constraints
   d ≥ 0
   c ≥ 0
@@ -1979,27 +1978,27 @@ where
  b := ↑j
  c := ↑[][j].1
  d := ↑(List.flatMap (fun q => [q.1, q.2]) [])[2 * j]
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4450:24: function expected at
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4452:24: function expected at
   FiniteQubitDyckPairingPlan
-term has type
-  ?m.265039
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4451:4: function expected at
-  FiniteQubitPerfectPairing
 term has type
   ?m.265048
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4462:24: function expected at
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4453:4: function expected at
+  FiniteQubitPerfectPairing
+term has type
+  ?m.265057
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4464:24: function expected at
   FiniteQubitDyckPairingPlan
 term has type
-  ?m.265908
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4467:12: unknown identifier 'finiteQubitDyckPairingPlan_pairs_length'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4466:23: unsolved goals
-FiniteQubitDyckPairingPlan : ?m.265908
+  ?m.265917
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4469:12: unknown identifier 'finiteQubitDyckPairingPlan_pairs_length'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4468:23: unsolved goals
+FiniteQubitDyckPairingPlan : ?m.265917
 w : DyckWord
 p : sorry
 j : Fin w.semilength
-⊢ ?m.266772 sorry ↑j
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4471:7: unknown identifier 'finiteQubitPairingIndexEquiv'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4507:6: omega could not prove the goal:
+⊢ ?m.266781 sorry ↑j
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4473:7: unknown identifier 'finiteQubitPairingIndexEquiv'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4509:6: omega could not prove the goal:
 a possible counterexample may satisfy the constraints
   d ≥ 0
   c ≥ 0
@@ -2012,30 +2011,30 @@ where
  b := ↑j
  c := ↑[][j].2
  d := ↑(List.flatMap (fun q => [q.1, q.2]) [])[2 * j + 1]
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4524:24: function expected at
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4526:24: function expected at
   FiniteQubitDyckPairingPlan
 term has type
-  ?m.270062
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4529:12: unknown identifier 'finiteQubitDyckPairingPlan_pairs_length'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4528:23: unsolved goals
-FiniteQubitDyckPairingPlan : ?m.270062
+  ?m.270071
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4531:12: unknown identifier 'finiteQubitDyckPairingPlan_pairs_length'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4530:23: unsolved goals
+FiniteQubitDyckPairingPlan : ?m.270071
 w : DyckWord
 p : sorry
 j : Fin w.semilength
-⊢ ?m.270926 sorry ↑j
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4533:7: unknown identifier 'finiteQubitPairingIndexEquiv'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4551:24: function expected at
+⊢ ?m.270935 sorry ↑j
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4535:7: unknown identifier 'finiteQubitPairingIndexEquiv'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4553:24: function expected at
   FiniteQubitDyckPairingPlan
 term has type
-  ?m.271223
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4563:6: unknown identifier 'finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_left'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4612:4: failed to synthesize
+  ?m.271232
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4565:6: unknown identifier 'finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_left'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4614:4: failed to synthesize
   Fintype (finiteQubitDyckWordType k)
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4646:10: failed to synthesize
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4648:10: failed to synthesize
   Fintype (finiteQubitDyckWordType k)
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
 error: Lean exited with code 1
-⡿ [6802/6809] Running CRPCRD.FiniteQubitPauliTensor (+ 3 more)
+⣷ [6802/6809] Running CRPCRD.FiniteQubitPauliTensor (+ 3 more)
