@@ -1784,7 +1784,8 @@ theorem finiteQubitLadderEF_surjective_on_weight
         (finiteQubitLadderFWeightMap k hk)) := by
   let f : finiteQubitWeightSubspace (2 * k) (k - 1) →ₗ[ℂ]
       finiteQubitWeightSubspace (2 * k) (k - 1) :=
-    (finiteQubitEWeightMap_placeholder k hk)
+    (finiteQubitLadderEWeightMap k hk).comp
+      (finiteQubitLadderFWeightMap k hk)
   exact (LinearMap.injective_iff_surjective (f := f)).mp
     (finiteQubitLadderEF_injective_on_weight k hk)
 
