@@ -4119,13 +4119,13 @@ theorem finiteQubitList_mem_flatMap_unique
         · have hleft : x ∈ f c := hxa
           have hright : x ∈ cs.flatMap f :=
             List.mem_flatMap.mpr ⟨b, hbc, hxb⟩
-          exact False.elim (hdisjoint x hleft hright)
+          exact False.elim (hdisjoint hleft hright)
       · rcases hb with hbc | hbc
         · subst b
           have hleft : x ∈ f c := hxb
           have hright : x ∈ cs.flatMap f :=
             List.mem_flatMap.mpr ⟨a, hac, hxa⟩
-          exact False.elim (hdisjoint x hleft hright)
+          exact False.elim (hdisjoint hleft hright)
         · exact ih htail hac hbc hxa hxb
 
 /-- Any two pairs in the plan that contain the same endpoint are
@@ -4145,8 +4145,8 @@ theorem finiteQubitDyckPairingPlan_pair_containing_unique
       finiteQubitDyckPairingPlan_endpoints_nodup p
   apply finiteQubitList_mem_flatMap_unique
     (xs := p.pairs) (f := fun s => [s.1, s.2]) hflat hq hr
-  · simpa [finiteQubitDyckPairContains] using hqi
-  · simpa [finiteQubitDyckPairContains] using hri
+  · simpa [finiteQubitDyckPairContains, eq_comm] using hqi
+  · simpa [finiteQubitDyckPairContains, eq_comm] using hri
 
 
 
