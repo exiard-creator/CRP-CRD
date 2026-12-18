@@ -177,14 +177,22 @@ theorem finiteGeneralPOVMReadout_sum
   have hdot (u : ι → ℂ) (v : κ → (ι → ℂ)) :
       dotProduct u (∑ k, v k) = ∑ k, dotProduct u (v k) := by
     simp only [dotProduct, Finset.sum_apply]
-    simp_rw [Finset.mul_sum]
-    rw [Finset.sum_comm]
+    change
+      (∑ i ∈ (Finset.univ : Finset ι),
+        u i * (∑ k ∈ (Finset.univ : Finset κ), v k i)) =
+      ∑ k ∈ (Finset.univ : Finset κ),
+        ∑ i ∈ (Finset.univ : Finset ι), u i * v k i
+    rw [Finset.mul_sum, Finset.sum_comm]
   have hsum :
       (∑ k, M.effects k) *ᵥ ψ = ∑ k, M.effects k *ᵥ ψ := by
     ext i
     simp only [Matrix.mulVec, dotProduct, Finset.sum_apply]
-    rw [Finset.sum_mul]
-    rw [Finset.sum_comm]
+    change
+      (∑ x ∈ (Finset.univ : Finset ι),
+        (∑ k ∈ (Finset.univ : Finset κ), M.effects k i x) * ψ x) =
+      ∑ k ∈ (Finset.univ : Finset κ),
+        ∑ x ∈ (Finset.univ : Finset ι), M.effects k i x * ψ x
+    rw [Finset.sum_mul, Finset.sum_comm]
   rw [← hdot (star ψ) (fun k => M.effects k *ᵥ ψ)]
   rw [← hsum]
   rw [M.normalized]
