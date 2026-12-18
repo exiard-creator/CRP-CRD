@@ -4102,7 +4102,7 @@ theorem finiteQubitList_mem_flatMap_unique
     {a b : α} (ha : a ∈ xs) (hb : b ∈ xs)
     {x : β} (hxa : x ∈ f a) (hxb : x ∈ f b) :
     a = b := by
-  induction xs with
+  induction xs generalizing a b x with
   | nil =>
       simp at ha
   | cons c cs ih =>
