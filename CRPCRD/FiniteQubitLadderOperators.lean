@@ -564,7 +564,7 @@ theorem finiteQubitInnerProduct_smul_left
   simp only [Pi.smul_apply, smul_eq_mul, star_mul]
   calc
     (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
-        (star c * star (v x)) * w x) =
+        (star (v x) * star c) * w x) =
       ∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
         star c * (star (v x) * w x) := by
           apply Finset.sum_congr rfl
@@ -730,10 +730,12 @@ theorem finiteQubit_update_comm
   funext k
   by_cases hki : k = i
   · subst k
-    simp [Function.update, hij]
+    have hji : j ≠ i := fun h => hki h.symm
+    simp [Function.update, hji]
   · by_cases hkj : k = j
     · subst k
       simp [Function.update, hij]
+    
     · simp [Function.update, hki, hkj]
 
 
