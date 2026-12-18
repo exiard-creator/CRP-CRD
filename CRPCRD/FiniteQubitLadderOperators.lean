@@ -2217,8 +2217,8 @@ theorem finiteQubitPerfectPairingSinglet_eq_relabelled_standard
     finiteQubitVectorRelabel, finiteQubitSiteRelabel,
     finiteQubitStandardPairingSinglet,
     finiteQubitPerfectPairingSiteEquiv,
-    finiteQubitPerfectPairingSiteEquiv_apply,
-    finiteQubitPairingIndexEquiv_apply]
+    Equiv.trans_apply, finiteQubitPerfectPairingSiteEquiv_apply,
+    ← finiteQubitPairingIndexEquiv_apply]
 
 /-- Every nonzero component of an arbitrary paired singlet has
 exactly k zero bits and k one bits. -/
@@ -2775,7 +2775,7 @@ theorem finiteQubitPerfectPairingSinglet_partner_bits_ne
         x (P.indexEquiv (j, 1)) := by
     simpa [finiteQubitSiteRelabel,
       finiteQubitPerfectPairingSiteEquiv_apply,
-      finiteQubitPairingIndexEquiv_apply] using hpair
+      ← finiteQubitPairingIndexEquiv_apply] using hpair
   rw [← hi]
   fin_cases b
   · simpa [finiteQubitPerfectPairingPartner] using hpair'
