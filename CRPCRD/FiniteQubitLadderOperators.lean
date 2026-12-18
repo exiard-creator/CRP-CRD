@@ -534,7 +534,9 @@ theorem finiteQubitZeroCount_add_oneCount
     ext i
     simp only [Finset.mem_union, z, o, Finset.mem_filter,
       Finset.mem_univ, true_and]
-    fin_cases (x i) <;> simp
+    rcases finiteQubitFinTwo_eq_zero_or_one (x i) with h | h
+    · simp [h]
+    · simp [h]
   have hdisj : Disjoint z o := by
     rw [Finset.disjoint_left]
     intro i hi ho
