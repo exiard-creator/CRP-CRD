@@ -562,6 +562,11 @@ theorem finiteQubitInnerProduct_self_re
         (v x).re ^ 2 + (v x).im ^ 2 := by
   classical
   unfold finiteQubitInnerProduct
+  change
+    (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
+      star (v x) * v x).re =
+    ∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
+      (v x).re ^ 2 + (v x).im ^ 2
   rw [Complex.re_sum]
   apply Finset.sum_congr rfl
   intro x hx
