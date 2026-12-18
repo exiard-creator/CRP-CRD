@@ -846,7 +846,7 @@ theorem finiteQubitPairing_bit_counts
     have h := Fintype.card_congr
       (finiteQubitZeroPositionsEquivOnePositions k x hpair)
     simpa [finiteQubitZeroCount, finiteQubitOneCount,
-      Fintype.card_subtype_iff] using h
+      ] using h
   let zeros : Finset (Fin (2 * k)) :=
     Finset.univ.filter (fun i => x i = 0)
   let ones : Finset (Fin (2 * k)) :=
@@ -3401,7 +3401,7 @@ theorem finiteQubitDyckWordOuterRightEndpoint_bounds
 /-- The prefix ending at the outer right endpoint is balanced. -/
 theorem finiteQubitDyckWordOuterRightEndpoint_balanced
     (w : DyckWord) (hw : w ≠ 0) :
-    (w.toList.take (finiteQubitDyckWordOuterRightEndpoint w + 1)).count DyckStep.DyckStep.U =
+    (w.toList.take (finiteQubitDyckWordOuterRightEndpoint w + 1)).count DyckStep.U =
       (w.toList.take (finiteQubitDyckWordOuterRightEndpoint w + 1)).count DyckStep.D := by
   exact DyckWord.count_take_firstReturn_add_one (p := w) hw
 
@@ -4347,7 +4347,7 @@ theorem finiteQubitListPositionsOf_append
 
 /-- The positions of U steps in a Dyck word, in increasing list order. -/
 def finiteQubitDyckWordUPositions (w : DyckWord) : List Nat :=
-  finiteQubitListPositionsOf U 0 w.toList
+  finiteQubitListPositionsOf DyckStep.U 0 w.toList
 
 /-- The left endpoints of the recursively constructed pairing are
 exactly the positions occupied by U in the original Dyck word.
@@ -4464,8 +4464,9 @@ theorem finiteQubitDyckPairingPlan_endpointAt_injective
       p.endpoints[j.1]'(by
         rw [finiteQubitDyckPairingPlan_endpoints_length]
         exact j.2) := congrArg Fin.val hij
-  exact (List.get_inj_iff
-    (finiteQubitDyckPairingPlan_endpoints_nodup p)).mp hget
+  have hnodup := finiteQubitDyckPairingPlan_endpoints_nodup p
+  -- NoDup makes the indexed endpoint values injective.
+  exact (List.Nodup.get_inj hnodup).mp hget
 
 /-- The endpoint-at-index map is surjective: its domain and codomain
 are finite sets of the same cardinality, so injectivity suffices. -/
