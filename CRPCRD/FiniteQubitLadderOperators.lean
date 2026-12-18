@@ -773,7 +773,14 @@ theorem finiteQubitPairingPartnerEquiv_involutive
     (k : Nat) (i : Fin (2 * k)) :
     finiteQubitPairingPartnerEquiv k
         (finiteQubitPairingPartnerEquiv k i) = i := by
-  simp [finiteQubitPairingPartnerEquiv, Equiv.trans_apply]
+  let A := finiteQubitPairingIndexEquiv k
+  let B := Equiv.prodCongr (Equiv.refl (Fin k))
+    (Equiv.swap (0 : Fin 2) 1)
+  change A (B (A.symm (A (B (A.symm i))))) = i
+  have hB (p : Fin k × Fin 2) : B (B p) = p := by
+    rcases p with ⟨j, b⟩
+    fin_cases b <;> simp [B]
+  rw [A.symm_apply_apply, hB, A.apply_symm_apply]
 
 /-- If every adjacent pair has opposite bits, swapping the two sites
 changes a zero-position into a one-position, and conversely. -/
