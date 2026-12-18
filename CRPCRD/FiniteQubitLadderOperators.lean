@@ -2213,10 +2213,12 @@ theorem finiteQubitPerfectPairingSinglet_eq_relabelled_standard
       finiteQubitVectorRelabel
         (finiteQubitPerfectPairingSiteEquiv P)
         (finiteQubitStandardPairingSinglet k) x := by
-  simp only [finiteQubitPerfectPairingSinglet,
+  simp [finiteQubitPerfectPairingSinglet,
     finiteQubitVectorRelabel, finiteQubitSiteRelabel,
     finiteQubitStandardPairingSinglet,
-    finiteQubitPerfectPairingSiteEquiv_apply]
+    finiteQubitPerfectPairingSiteEquiv,
+    finiteQubitPerfectPairingSiteEquiv_apply,
+    finiteQubitPairingIndexEquiv_apply]
 
 /-- Every nonzero component of an arbitrary paired singlet has
 exactly k zero bits and k one bits. -/
@@ -2772,7 +2774,8 @@ theorem finiteQubitPerfectPairingSinglet_partner_bits_ne
       x (P.indexEquiv (j, 0)) ≠
         x (P.indexEquiv (j, 1)) := by
     simpa [finiteQubitSiteRelabel,
-      finiteQubitPerfectPairingSiteEquiv_apply] using hpair
+      finiteQubitPerfectPairingSiteEquiv_apply,
+      finiteQubitPairingIndexEquiv_apply] using hpair
   rw [← hi]
   fin_cases b
   · simpa [finiteQubitPerfectPairingPartner] using hpair'
