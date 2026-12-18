@@ -396,7 +396,7 @@ theorem finiteQubitInnerProduct_site_flip
       funext j
       by_cases h : j = i
       · subst j
-        fin_cases hx : x i <;> simp [Function.update, hx]
+        fin_cases (x i) <;> simp [Function.update]
       · simp [Function.update, h]
   refine Fintype.sum_equiv flip _ _ ?_
   intro x
@@ -1024,16 +1024,16 @@ theorem finiteQubitLadder_commutator_term
       else 0 := by
   by_cases hij : i = j
   · subst j
-    fin_cases hxi : x i <;> simp [hxi, Function.update]
+    fin_cases (x i) <;> simp [Function.update]
   · by_cases hi : x i = 0
     · by_cases hj : x j = 1
       · have hterm := finiteQubitLadder_offDiagonal_term_eq
           v x i j hij hi hj
         simp [hij, hterm]
-      · fin_cases hxi : x i <;> fin_cases hxj : x j <;>
-          simp [Function.update, hxi, hxj, hi, hj]
-    · fin_cases hxi : x i <;> fin_cases hxj : x j <;>
-        simp [Function.update, hxi, hxj]
+      · fin_cases (x i) <;> fin_cases (x j) <;>
+          simp [Function.update, hi, hj]
+    · fin_cases (x i) <;> fin_cases (x j) <;>
+        simp [Function.update]
 
 /-- Summing the pairwise commutator terms over the inner site index
 leaves only the diagonal term at the outer site. -/
@@ -1078,7 +1078,7 @@ theorem finiteQubitLadder_diagonal_sum
       (if x i = 0 then v x else if x i = 1 then -v x else 0) =
         ((if x i = 0 then (1 : ℂ) else 0) -
           (if x i = 1 then (1 : ℂ) else 0)) * v x := by
-    fin_cases hxi : x i <;> simp [hxi]
+    fin_cases (x i) <;> simp
   calc
     _ = ∑ i : Fin n,
         ((if x i = 0 then (1 : ℂ) else 0) -
@@ -1188,9 +1188,9 @@ theorem finiteQubitLadderE_standardPairingSinglet_one :
     finiteQubitLadderE 2
       (finiteQubitStandardPairingSinglet 1) = 0 := by
   funext x
-  fin_cases h0 : x 0 <;> fin_cases h1 : x 1 <;>
+  fin_cases (x 0) <;> fin_cases (x 1) <;>
     simp [finiteQubitLadderE, finiteQubitStandardPairingSinglet,
-      Function.update, h0, h1]
+      Function.update]
 
 /-- On a single adjacent pair, the two contributions to F cancel
 for the same opposite-sign reason. -/
@@ -1198,9 +1198,9 @@ theorem finiteQubitLadderF_standardPairingSinglet_one :
     finiteQubitLadderF 2
       (finiteQubitStandardPairingSinglet 1) = 0 := by
   funext x
-  fin_cases h0 : x 0 <;> fin_cases h1 : x 1 <;>
+  fin_cases (x 0) <;> fin_cases (x 1) <;>
     simp [finiteQubitLadderF, finiteQubitStandardPairingSinglet,
-      Function.update, h0, h1]
+      Function.update]
 
 
 
@@ -1361,8 +1361,8 @@ theorem finiteQubitStandardPairingSinglet_conditional_sign_flip
               y ⟨2 * l.val + 1, by omega⟩ then (0 : ℂ)
           else if y ⟨2 * l.val, by omega⟩ = 0 then 1 else -1)
       else 0)
-  fin_cases h0 : y i₀ <;> fin_cases h1 : y i₁ <;>
-    simp [i₀, i₁, Function.update, h0, h1]
+  fin_cases (y i₀) <;> fin_cases (y i₁) <;>
+    simp [i₀, i₁, Function.update]
 
 
 /-! ### Pairwise cancellation for E on the standard pairing singlet -/
