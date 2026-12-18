@@ -933,6 +933,7 @@ theorem finiteQubitLadderHE_commutator
   simp only [finiteQubitLadderH, finiteQubitLadderE, Pi.sub_apply,
     Pi.smul_apply, smul_eq_mul]
   rw [Finset.mul_sum]
+  rw [Finset.mul_sum]
   rw [← Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
   intro i hi
@@ -979,6 +980,7 @@ theorem finiteQubitLadderHF_commutator
   funext x
   simp only [finiteQubitLadderH, finiteQubitLadderF, Pi.sub_apply,
     Pi.smul_apply, smul_eq_mul]
+  rw [Finset.mul_sum]
   rw [Finset.mul_sum]
   rw [← Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
@@ -1074,10 +1076,10 @@ theorem finiteQubitLadder_commutator_term
         simp [hij, hterm]
       · rcases finiteQubitFinTwo_eq_zero_or_one (x i) with hi' | hi'
         <;> rcases finiteQubitFinTwo_eq_zero_or_one (x j) with hj' | hj'
-        <;> simp [Function.update, hi', hj']
+        <;> simp [Function.update, hi', hj', hij, Ne.symm hij]
     · rcases finiteQubitFinTwo_eq_zero_or_one (x i) with hi' | hi'
       <;> rcases finiteQubitFinTwo_eq_zero_or_one (x j) with hj' | hj'
-      <;> simp [Function.update, hi', hj']
+      <;> simp [Function.update, hi', hj', hij, Ne.symm hij]
 
 /-- Summing the pairwise commutator terms over the inner site index
 leaves only the diagonal term at the outer site. -/
