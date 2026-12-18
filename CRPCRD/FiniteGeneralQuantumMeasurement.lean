@@ -185,11 +185,14 @@ theorem finiteGeneralPOVMReadout_sum
             intro i
             rw [Finset.mul_sum]
       _ = ∑ k : κ, ∑ i : ι, u i * v k i := by
-            rw [Fintype.sum_comm]
+            rw [Finset.sum_comm]
   have hsum :
       (∑ k, M.effects k) *ᵥ ψ = ∑ k, M.effects k *ᵥ ψ := by
     ext i
-    simp only [Matrix.mulVec, dotProduct, Finset.sum_apply]
+    simp only [Matrix.mulVec, dotProduct]
+    change
+      (∑ x : ι, (∑ k : κ, M.effects k i x) * ψ x) =
+        ∑ k : κ, ∑ x : ι, M.effects k i x * ψ x
     calc
       (∑ x : ι, (∑ k : κ, M.effects k i x) * ψ x) =
           ∑ x : ι, ∑ k : κ, M.effects k i x * ψ x := by
@@ -197,7 +200,7 @@ theorem finiteGeneralPOVMReadout_sum
             intro x
             rw [Finset.sum_mul]
       _ = ∑ k : κ, ∑ x : ι, M.effects k i x * ψ x := by
-            rw [Fintype.sum_comm]
+            rw [Finset.sum_comm]
   rw [← hdot (star ψ) (fun k => M.effects k *ᵥ ψ)]
   rw [← hsum]
   rw [M.normalized]
