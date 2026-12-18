@@ -167,7 +167,8 @@ theorem finiteQubitWeightBasisVector_linearIndependent
         finiteQubitWeightBasisVector i x.1) =
       (∑ i in l₂.support, l₂ i *
         finiteQubitWeightBasisVector i x.1) := by
-    simpa [eval, Finsupp.linearCombination_apply, smul_eq_mul] using hcoord
+    simpa [eval, Finsupp.linearCombination_apply, Finsupp.sum_apply,
+      smul_eq_mul] using hcoord
   have hleft :
       (∑ i in l₁.support, l₁ i *
         finiteQubitWeightBasisVector i x.1) = l₁ x := by
@@ -528,7 +529,6 @@ theorem finiteQubitInnerProduct_conj_symm
   classical
   unfold finiteQubitInnerProduct
   simp only [star_sum]
-  rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro x hx
   simp only [star_mul, star_star]
@@ -1806,8 +1806,8 @@ theorem finiteQubitLadderE_kernel_finrank
   have hrange :
       Module.finrank ℂ (LinearMap.range E) =
         Module.finrank ℂ
-          (finiteQubitWeightSubspace (2 * k) (k - 1)) :=
-    LinearMap.finrank_range_of_surjective E hsurj
+          (finiteQubitWeightSubspace (2 * k) (k - 1)) := by
+    rw [LinearMap.range_eq_top.mpr hsurj, Module.finrank_top]
   have hnull := LinearMap.finrank_range_add_finrank_ker E
   rw [hrange, finiteQubitWeightSubspace_finrank,
     finiteQubitWeightSubspace_finrank] at hnull
@@ -1818,9 +1818,8 @@ theorem finiteQubitChoose_middle_adjacent_symm
     (k : Nat) (hk : 0 < k) :
     Nat.choose (2 * k) (k - 1) =
       Nat.choose (2 * k) (k + 1) := by
-  rw [Nat.choose_symm (by omega : k - 1 ≤ 2 * k)]
-  congr 1
-  omega
+  have h := Nat.choose_symm (show k + 1 ≤ 2 * k by omega)
+  simpa [show 2 * k - (k + 1) = k - 1 by omega] using h
 
 /-- The E-annihilated vectors in the k-th weight layer have
 dimension C(2k,k) - C(2k,k+1), equivalently
@@ -2103,7 +2102,7 @@ theorem finiteQubitZeroCount_siteRelabel
         exact e.apply_symm_apply i.1 }
   have hcard := Fintype.card_congr equiv
   simpa [finiteQubitZeroCount, finiteQubitSiteRelabel,
-    Fintype.card_subtype, Finset.card_filter] using hcard
+    Fintype.card_subtype] using hcard
 
 /-- Site relabelling preserves the number of one coordinates. -/
 theorem finiteQubitOneCount_siteRelabel
@@ -2126,7 +2125,7 @@ theorem finiteQubitOneCount_siteRelabel
         exact e.apply_symm_apply i.1 }
   have hcard := Fintype.card_congr equiv
   simpa [finiteQubitOneCount, finiteQubitSiteRelabel,
-    Fintype.card_subtype, Finset.card_filter] using hcard
+    Fintype.card_subtype] using hcard
 
 /-- Updating a site and then relabelling is the same as relabelling
 first and updating the corresponding site. -/
@@ -2508,7 +2507,7 @@ theorem finiteQubitPerfectPairingDyckWord_total_balance
         exact finiteQubitPerfectPairingPartner_involutive P i.1 }
   have hcard := Fintype.card_congr e
   simpa [w, finiteQubitZeroCount, finiteQubitOneCount,
-    Fintype.card_subtype, Finset.card_filter] using hcard
+    Fintype.card_subtype] using hcard
 
 /-- For every prefix, right endpoints in the prefix inject into left
 endpoints in the same prefix by sending a site to its partner. -/
@@ -2882,7 +2881,7 @@ theorem finiteQubitPerfectPairingNoncrossing_partner_inside_interval
       le_of_not_gt hnot
     have hlt :
         finiteQubitPerfectPairingPartner P x < i :=
-      lt_of_le_of_ne hle (Ne.symm hpx_ne_i)
+      lt_of_le_of_ne hle hpx_ne_i
     apply hnc
     exact ⟨finiteQubitPerfectPairingPartner P x, i,
       hlt,
@@ -2966,16 +2965,18 @@ theorem finiteQubitPerfectPairingNoncrossing_interval_endpoint_balance
       {x : Fin (2 * k) //
         i ≤ x ∧ x ≤ j ∧ finiteQubitPerfectPairingDyckWord P x = 0} ≃
       {x : Fin (2 * k) //
-        i ≤ x ∧ x ≤ j ∧ finiteQubitPerfectPairingDyckWord P x = 1} :=
-    { toFun := fun x => ⟨finiteQubitPerfectPairingPartner P x.1, by
+        i ≤ x ∧ x ≤ j ∧ finiteQubitPerfectPairingDyckWord P x = 1} where
+    toFun x := by
+      refine ⟨finiteQubitPerfectPairingPartner P x.1, ?_⟩
       obtain ⟨hlo, hhi⟩ :=
         finiteQubitPerfectPairingNoncrossing_partner_preserves_closed_interval
           P hnc i j x.1 hij hp x.2.1 x.2.2.1
       have hflip :=
         finiteQubitPerfectPairingDyckWord_partner_flip P x.1
       simp [x.2.2.2] at hflip
-      exact ⟨hlo, hhi, hflip⟩⟩
-      invFun := fun x => ⟨finiteQubitPerfectPairingPartner P x.1, by
+      exact ⟨hlo, hhi, hflip⟩
+    invFun x := by
+      refine ⟨finiteQubitPerfectPairingPartner P x.1, ?_⟩
       obtain ⟨hlo, hhi⟩ :=
         finiteQubitPerfectPairingNoncrossing_partner_preserves_closed_interval
           P hnc i j x.1 hij hp x.2.1 x.2.2.1
@@ -2985,15 +2986,13 @@ theorem finiteQubitPerfectPairingNoncrossing_interval_endpoint_balance
           (finiteQubitPerfectPairingPartner P x.1) = 0 := by
         simp [x.2.2.2] at hflip
         exact hflip
-      exact ⟨hlo, hhi, hzero⟩⟩
-      left_inv := by
-        intro x
-        apply Subtype.ext
-        exact finiteQubitPerfectPairingPartner_involutive P x.1
-      right_inv := by
-        intro x
-        apply Subtype.ext
-        exact finiteQubitPerfectPairingPartner_involutive P x.1 }
+      exact ⟨hlo, hhi, hzero⟩
+    left_inv x := by
+      apply Subtype.ext
+      exact finiteQubitPerfectPairingPartner_involutive P x.1
+    right_inv x := by
+      apply Subtype.ext
+      exact finiteQubitPerfectPairingPartner_involutive P x.1
   have hcard := Fintype.card_congr e
   simpa [finiteQubitPerfectPairingIntervalZeroCount,
     finiteQubitPerfectPairingIntervalOneCount] using hcard
@@ -3127,15 +3126,15 @@ theorem finiteQubitPerfectPairingNoncrossing_partner_eq_of_DyckWord_eq
           P hncP i jP jQ hiP rfl (le_of_lt hiQ) hlt
       rw [hzero i jQ, hone i jQ, hbal] at hstrict
       exact (Nat.lt_irrefl _) hstrict
-    exact le_antisymm (le_of_not_gt hnot_lt_PQ)
-      (le_of_not_gt hnot_lt_QP)
+    exact le_antisymm (le_of_not_gt hnot_lt_QP)
+      (le_of_not_gt hnot_lt_PQ)
   intro i
   by_cases hiP : i < finiteQubitPerfectPairingPartner P i
   · exact hleft_partner i hiP
   · have hrightP :
         finiteQubitPerfectPairingPartner P i < i := by
       have hne := finiteQubitPerfectPairingPartner_fixedPointFree P i
-      exact lt_of_le_of_ne (le_of_not_gt hiP) (Ne.symm hne)
+      exact lt_of_le_of_ne (le_of_not_gt hiP) hne
     let l := finiteQubitPerfectPairingPartner P i
     have hleftL : l < finiteQubitPerfectPairingPartner P l := by
       dsimp [l]
