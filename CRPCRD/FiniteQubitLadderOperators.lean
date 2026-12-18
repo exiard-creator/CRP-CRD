@@ -2433,9 +2433,9 @@ theorem finiteQubitPerfectPairingDyckWord_pair_bits_ne
       P.indexEquiv (j, 0) :=
       lt_of_le_of_ne (le_of_not_gt h) hne
     rw [finiteQubitPerfectPairingDyckWord, if_neg h]
-    rw [finiteQubitPerfectPairingDyckWord, if_pos]
-    · norm_num
-    · simpa [hp1] using hrev
+    rw [finiteQubitPerfectPairingDyckWord, if_pos
+      (by simpa [hp1] using hrev)]
+    norm_num
 
 /-- The associated word is nonzero in the general singlet: every
 local pair factor is either +1 or -1. -/
