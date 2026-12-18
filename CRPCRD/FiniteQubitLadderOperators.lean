@@ -1956,8 +1956,9 @@ theorem finiteQubitMiddleWeightEKernel_eq_infinitesimalInvariant
   ext v
   constructor
   · intro hv
-    have hE := congrArg Subtype.val hv
-    simpa [finiteQubitLadderEWeightMap, finiteQubitLadderELinearMap] using hE
+    have hE : finiteQubitLadderE (2 * k) v.1 = 0 := by
+      simpa [finiteQubitLadderEWeightMap, finiteQubitLadderELinearMap] using
+        congrArg Subtype.val hv
     have hF :=
       finiteQubitLadderE_zero_implies_F_zero_on_middle_weight k v hE
     have hH := finiteQubitLadderH_weight_subspace v
