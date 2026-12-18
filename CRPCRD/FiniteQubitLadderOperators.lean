@@ -150,7 +150,7 @@ theorem finiteQubitWeightBasisVector_linearIndependent
   intro x
   have hcoord := congrArg
     (fun v : finiteQubitWeightSubspace n m => v.1 x.1) hlin
-  simpa [Finsupp.linearCombination_apply,
+  simpa [Finsupp.linearCombination_apply, Pi.smul_apply,
     finiteQubitWeightBasisVector] using hcoord
 
 /-- Every vector in the weight subspace is the finite sum of its
@@ -165,16 +165,22 @@ theorem finiteQubitWeightSubspace_eq_coordinate_sum
   by_cases hy : finiteQubitOneCount n y = m
   · let x₀ : finiteQubitWeightIndex n m := ⟨y, hy⟩
     rw [Finset.sum_eq_single x₀]
-    · simp [x₀, finiteQubitWeightBasisVector]
+    · simp [x₀, Pi.smul_apply, finiteQubitWeightBasisVector]
     · intro x hx hne
       have hxy : y ≠ x.1 := by
         intro h
         apply hne
         exact Subtype.ext h.symm
-      simp [finiteQubitWeightBasisVector, hxy]
+      simp [Pi.smul_apply, finiteQubitWeightBasisVector, hxy]
     · simp [x₀]
   · have hv := v.2 y hy
-    simp [finiteQubitWeightBasisVector, hv]
+    simp only [Pi.smul_apply, finiteQubitWeightBasisVector]
+    rw [Finset.sum_eq_zero]
+    intro x hx
+    by_cases hxy : y = x.1
+    · subst y
+      exact (hy x.2).elim
+    · simp [hxy]
 
 /-- The coordinate delta vectors span the entire m-th weight subspace. -/
 theorem finiteQubitWeightBasisVector_span
