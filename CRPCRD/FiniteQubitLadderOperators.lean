@@ -2012,12 +2012,17 @@ theorem finiteQubitPerfectPairingPartner_fixedPointFree
     (i : Fin (2 * k)) :
     finiteQubitPerfectPairingPartner P i ≠ i := by
   intro h
-  have h' := congrArg P.indexEquiv.symm h
-  simp only [finiteQubitPerfectPairingPartner,
-    Equiv.apply_symm_apply] at h'
-  rcases P.indexEquiv.symm i with ⟨j, b⟩
-  simp only [Prod.mk.injEq] at h'
-  have hb : Equiv.swap (0 : Fin 2) 1 b = b := h'.2
+  let q : Fin k × Fin 2 := P.indexEquiv.symm i
+  have hpair :
+      P.indexEquiv (q.1, Equiv.swap (0 : Fin 2) 1 q.2) =
+        P.indexEquiv q := by
+    simpa [finiteQubitPerfectPairingPartner, q] using h
+  have h' :
+      (q.1, Equiv.swap (0 : Fin 2) 1 q.2) = q :=
+    P.indexEquiv.injective hpair
+  have hb := congrArg Prod.snd h'
+  rcases q with ⟨j, b⟩
+  simp only [Prod.snd_mk] at hb
   fin_cases b <;> norm_num [Equiv.swap_apply_def] at hb
 
 /-- The crossing pattern i < j < p(i) < p(j) does not occur.
