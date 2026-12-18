@@ -812,7 +812,9 @@ def finiteQubitZeroPositionsEquivOnePositions
         intro hz
         exact hdiff (hz.trans i.2.symm)
       have hval := x (finiteQubitPairingPartnerEquiv k i.1)
-      fin_cases hval <;> simp [hnot]
+      rcases finiteQubitFinTwo_eq_zero_or_one hval with hz | ho
+      · exact (hnot hz).elim
+      · exact ho
     ⟩
   invFun i :=
     ⟨finiteQubitPairingPartnerEquiv k i.1, by
@@ -846,7 +848,7 @@ theorem finiteQubitPairing_bit_counts
         finiteQubitOneCount (2 * k) x := by
     have h := Fintype.card_congr
       (finiteQubitZeroPositionsEquivOnePositions k x hpair)
-    simpa [finiteQubitZeroCount, finiteQubitOneCount] using h
+    simpa [finiteQubitZeroCount, finiteQubitOneCount, Fintype.card_subtype] using h
   let zeros : Finset (Fin (2 * k)) :=
     Finset.univ.filter (fun i => x i = 0)
   let ones : Finset (Fin (2 * k)) :=
@@ -1373,7 +1375,7 @@ theorem finiteQubitPairingIndexEquiv_pair_ne
   intro h
   have hpair :
       (j, b) = (l, c) :=
-    congrArg (finiteQubitPairingIndexEquiv k).symm h
+    (finiteQubitPairingIndexEquiv k).injective h
   exact hjl (congrArg Prod.fst hpair)
 
 /-- Updating the even coordinate of pair j leaves every factor
