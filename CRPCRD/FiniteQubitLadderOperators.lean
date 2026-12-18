@@ -92,7 +92,7 @@ noncomputable instance finiteQubitWeightIndexFintype (n m : Nat) :
     Fintype (finiteQubitWeightIndex n m) := by
   classical
   letI : Fintype (FiniteQubitBitString n) := inferInstance
-  exact Fintype.subtype _
+  exact Fintype.ofFinite _
 
 
 /-- The m-th weight subspace consists of vectors whose coordinates
@@ -158,8 +158,13 @@ theorem finiteQubitWeightBasisVector_linearIndependent
       map_add' := by intro v w; rfl
       map_smul' := by intro c v; rfl }
   have hcoord := congrArg eval hlin
-  simpa [eval, Finsupp.linearCombination_apply,
-    finiteQubitWeightBasisVector] using hcoord
+  have hcoord' :
+      (∑ i in l₁.support, l₁ i •
+        finiteQubitWeightBasisVector i x.1) =
+      (∑ i in l₂.support, l₂ i •
+        finiteQubitWeightBasisVector i x.1) := by
+    simpa [eval, Finsupp.linearCombination_apply] using hcoord
+  simpa [finiteQubitWeightBasisVector] using hcoord'
 
 /-- Every vector in the weight subspace is the finite sum of its
 coordinates times the corresponding coordinate delta vectors. -/
@@ -179,17 +184,20 @@ theorem finiteQubitWeightSubspace_eq_coordinate_sum
         intro h
         apply hne
         exact Subtype.ext h.symm
-      simp [finiteQubitWeightBasisVector, hxy]
+      rw [finiteQubitWeightBasisVector_ne x y hxy]
+      simp
     · simp [x₀]
   · have hv : v.1 y = 0 := v.2 y hy
     rw [hv]
+    simp only [Finset.sum_apply, Pi.smul_apply]
     symm
     apply Finset.sum_eq_zero
     intro x hx
     by_cases hxy : y = x.1
     · subst y
       exact (hy x.2).elim
-    · simp [finiteQubitWeightBasisVector, hxy]
+    · rw [finiteQubitWeightBasisVector_ne x y hxy]
+      simp
 
 /-- The coordinate delta vectors span the entire m-th weight subspace. -/
 theorem finiteQubitWeightBasisVector_span
@@ -446,8 +454,8 @@ theorem finiteQubitInnerProduct_site_flip
   intro x
   dsimp [flip]
   rcases finiteQubitFinTwo_eq_zero_or_one (x i) with h | h
-  · simp [Function.update, h]
-  · simp [Function.update, h]
+  · simp [flipFun, Function.update, h]
+  · simp [flipFun, Function.update, h]
 
 /-- E and F are adjoints for the standard Hermitian inner product:
 the raising operator on the first argument is adjoint to the
@@ -458,7 +466,7 @@ theorem finiteQubitLadderE_adjoint_F
       finiteQubitInnerProduct n v (finiteQubitLadderF n w) := by
   classical
   unfold finiteQubitInnerProduct finiteQubitLadderE finiteQubitLadderF
-  simp only [map_sum, Finset.sum_mul, Finset.mul_sum]
+  simp only [map_sum]
   calc
     (∑ x : FiniteQubitBitString n, ∑ i : Fin n,
       star
@@ -466,7 +474,7 @@ theorem finiteQubitLadderE_adjoint_F
       ∑ i : Fin n, ∑ x : FiniteQubitBitString n,
         star
           (if x i = 0 then v (Function.update x i 1) else 0) * w x := by
-            rw [Fintype.sum_comm]
+            rw [Finset.sum_comm]
     _ = ∑ i : Fin n, ∑ y : FiniteQubitBitString n,
         star (v y) *
           (if y i = 1 then w (Function.update y i 0) else 0) := by
@@ -476,7 +484,7 @@ theorem finiteQubitLadderE_adjoint_F
     _ = ∑ x : FiniteQubitBitString n, ∑ i : Fin n,
         star (v x) *
           (if x i = 1 then w (Function.update x i 0) else 0) := by
-            rw [Fintype.sum_comm]
+            rw [Finset.sum_comm]
 
 /-! ### Norm identity and injectivity of F on positive-weight layers -/
 
@@ -492,7 +500,7 @@ theorem finiteQubitInnerProduct_conj_symm
       star (v x) * w x) =
     ∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
       star (w x) * v x
-  rw [map_sum]
+  simp only [map_sum]
   apply Finset.sum_congr rfl
   intro x hx
   simp only [map_mul, star_star]
