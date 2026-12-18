@@ -176,23 +176,20 @@ theorem finiteGeneralPOVMReadout_sum
   rw [← Complex.re_sum]
   have hdot (u : ι → ℂ) (v : κ → (ι → ℂ)) :
       dotProduct u (∑ k, v k) = ∑ k, dotProduct u (v k) := by
-    simp only [dotProduct, Finset.sum_apply]
+    classical
+    simp only [dotProduct]
     change
-      (∑ i ∈ (Finset.univ : Finset ι),
-        u i * (∑ k ∈ (Finset.univ : Finset κ), v k i)) =
-      ∑ k ∈ (Finset.univ : Finset κ),
-        ∑ i ∈ (Finset.univ : Finset ι), u i * v k i
-    rw [Finset.mul_sum, Finset.sum_comm]
+      (∑ i : ι, u i * (∑ k : κ, v k i)) =
+      ∑ k : κ, ∑ i : ι, u i * v k i
+    simp_rw [Finset.mul_sum]
+    rw [Fintype.sum_comm]
   have hsum :
       (∑ k, M.effects k) *ᵥ ψ = ∑ k, M.effects k *ᵥ ψ := by
     ext i
-    simp only [Matrix.mulVec, dotProduct, Finset.sum_apply]
-    change
-      (∑ x ∈ (Finset.univ : Finset ι),
-        (∑ k ∈ (Finset.univ : Finset κ), M.effects k i x) * ψ x) =
-      ∑ k ∈ (Finset.univ : Finset κ),
-        ∑ x ∈ (Finset.univ : Finset ι), M.effects k i x * ψ x
-    rw [Finset.sum_mul, Finset.sum_comm]
+    simp only [Matrix.mulVec, dotProduct]
+    rw [Matrix.sum_apply]
+    simp_rw [Finset.sum_mul]
+    rw [Fintype.sum_comm]
   rw [← hdot (star ψ) (fun k => M.effects k *ᵥ ψ)]
   rw [← hsum]
   rw [M.normalized]
