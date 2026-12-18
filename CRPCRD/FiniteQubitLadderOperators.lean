@@ -556,7 +556,7 @@ theorem finiteQubitInnerProduct_smul_left
   simp only [Pi.smul_apply, smul_eq_mul, star_mul]
   calc
     (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
-        (star (v x) * star c) * w x) =
+        (star c * star (v x)) * w x) =
       ∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
         star c * (star (v x) * w x) := by
           apply Finset.sum_congr rfl
