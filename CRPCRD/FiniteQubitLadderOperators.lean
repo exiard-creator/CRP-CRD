@@ -1807,7 +1807,7 @@ theorem finiteQubitLadderE_kernel_finrank
       Module.finrank ℂ (LinearMap.range E) =
         Module.finrank ℂ
           (finiteQubitWeightSubspace (2 * k) (k - 1)) := by
-    rw [LinearMap.range_eq_top.mpr hsurj, Module.finrank_top]
+    rw [LinearMap.range_eq_top.mpr hsurj, finrank_top]
   have hnull := LinearMap.finrank_range_add_finrank_ker E
   rw [hrange, finiteQubitWeightSubspace_finrank,
     finiteQubitWeightSubspace_finrank] at hnull
@@ -1957,7 +1957,7 @@ theorem finiteQubitMiddleWeightEKernel_eq_infinitesimalInvariant
   constructor
   · intro hv
     have hE := congrArg Subtype.val hv
-    change finiteQubitLadderE (2 * k) v.1 = 0 at hE
+    simpa [finiteQubitLadderEWeightMap, finiteQubitLadderELinearMap] using hE
     have hF :=
       finiteQubitLadderE_zero_implies_F_zero_on_middle_weight k v hE
     have hH := finiteQubitLadderH_weight_subspace v
@@ -2801,7 +2801,7 @@ theorem finiteQubitPerfectPairingSinglet_nonzero_implies_DyckLE
             finiteQubitPerfectPairingPartner P i.1 < i.1 := by
           have hle := le_of_not_gt hleft
           exact lt_of_le_of_ne hle
-            (Ne.symm (finiteQubitPerfectPairingPartner_fixedPointFree P i.1))
+            (finiteQubitPerfectPairingPartner_fixedPointFree P i.1)
         refine ⟨Nat.lt_trans
           (Fin.lt_iff_val_lt_val.mp hright) i.2.1, ?_⟩
         exact (finiteQubitPerfectPairingDyckWord_zero_iff_left P
@@ -3374,7 +3374,7 @@ theorem finiteQubitDyckWordOuterRightEndpoint_minimal
 theorem finiteQubitDyckWord_outer_left_endpoint
     (w : DyckWord) (hw : w ≠ 0) :
     w.toList.head (DyckWord.toList_ne_nil.mpr hw) = U := by
-  exact DyckWord.head_eq_U (p := w) hw
+  exact DyckWord.head_eq_U w hw
 
 
 /-! ### Recursive first-return decomposition of Dyck words
