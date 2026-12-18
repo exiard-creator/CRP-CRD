@@ -2095,17 +2095,19 @@ theorem finiteQubitZeroCount_siteRelabel
     finiteQubitZeroCount n (finiteQubitSiteRelabel e x) =
       finiteQubitZeroCount n x := by
   classical
-  let A := {i : Fin n // x (e i) = 0}
-  let B := {i : Fin n // x i = 0}
+  let A : Type := {i : Fin n // x (e i) = 0}
+  let B : Type := {i : Fin n // x i = 0}
   let equiv : A ≃ B where
-    toFun i := ⟨e i.1, i.2⟩
-    invFun i := ⟨e.symm i.1, by simpa using i.2⟩
-    left_inv i := by
+    toFun := fun i : A => ⟨e i.1, i.2⟩
+    invFun := fun i : B => ⟨e.symm i.1, by simpa using i.2⟩
+    left_inv := by
+      intro i
       apply Subtype.ext
-      simp
-    right_inv i := by
+      exact e.symm_apply_apply i.1
+    right_inv := by
+      intro i
       apply Subtype.ext
-      simp
+      exact e.apply_symm_apply i.1
   have hcard := Fintype.card_congr equiv
   simpa [finiteQubitZeroCount, finiteQubitSiteRelabel,
     Finset.card_filter] using hcard
@@ -2117,17 +2119,19 @@ theorem finiteQubitOneCount_siteRelabel
     finiteQubitOneCount n (finiteQubitSiteRelabel e x) =
       finiteQubitOneCount n x := by
   classical
-  let A := {i : Fin n // x (e i) = 1}
-  let B := {i : Fin n // x i = 1}
+  let A : Type := {i : Fin n // x (e i) = 1}
+  let B : Type := {i : Fin n // x i = 1}
   let equiv : A ≃ B where
-    toFun i := ⟨e i.1, i.2⟩
-    invFun i := ⟨e.symm i.1, by simpa using i.2⟩
-    left_inv i := by
+    toFun := fun i : A => ⟨e i.1, i.2⟩
+    invFun := fun i : B => ⟨e.symm i.1, by simpa using i.2⟩
+    left_inv := by
+      intro i
       apply Subtype.ext
-      simp
-    right_inv i := by
+      exact e.symm_apply_apply i.1
+    right_inv := by
+      intro i
       apply Subtype.ext
-      simp
+      exact e.apply_symm_apply i.1
   have hcard := Fintype.card_congr equiv
   simpa [finiteQubitOneCount, finiteQubitSiteRelabel,
     Finset.card_filter] using hcard
@@ -2322,7 +2326,7 @@ theorem finiteQubitPerfectPairingDyckWord_one_iff_right
     by_cases hleft : i < finiteQubitPerfectPairingPartner P i
     · simp [finiteQubitPerfectPairingDyckWord, hleft] at h
     · have hne := finiteQubitPerfectPairingPartner_fixedPointFree P i
-      exact lt_of_le_of_ne (le_of_not_gt hleft) (Ne.symm hne)
+      exact lt_of_le_of_ne (le_of_not_gt hleft) hne
   · intro h
     simp [finiteQubitPerfectPairingDyckWord, not_lt_of_gt h]
 
@@ -2448,12 +2452,16 @@ theorem finiteQubitPerfectPairingSinglet_DyckWord_ne_zero
           (P.indexEquiv (j, 0)) = 1 := by
       exact (finiteQubitFinTwo_eq_zero_or_one
         (finiteQubitPerfectPairingDyckWord P (P.indexEquiv (j, 0)))).resolve_left h
+    have hsecond_ne_one :
+        finiteQubitPerfectPairingDyckWord P (P.indexEquiv (j, 1)) ≠ 1 := by
+      intro hsecond
+      exact hbits (hone.trans hsecond.symm)
     have hzero :
         finiteQubitPerfectPairingDyckWord P
-          (P.indexEquiv (j, 1)) = 0 := by
-      exact (finiteQubitFinTwo_eq_zero_or_one
+          (P.indexEquiv (j, 1)) = 0 :=
+      (finiteQubitFinTwo_eq_zero_or_one
         (finiteQubitPerfectPairingDyckWord P (P.indexEquiv (j, 1)))).resolve_right
-          (by intro hzero; exact hbits (hone.trans hzero.symm))
+          hsecond_ne_one
     simp [hone, hzero]
 
 /-- The prefix counts used in the Dyck condition. -/
@@ -2487,26 +2495,24 @@ theorem finiteQubitPerfectPairingDyckWord_total_balance
         (finiteQubitPerfectPairingDyckWord P) := by
   classical
   let w := finiteQubitPerfectPairingDyckWord P
-  let A := {i : Fin (2 * k) // w i = 0}
-  let B := {i : Fin (2 * k) // w i = 1}
+  let A : Type := {i : Fin (2 * k) // w i = 0}
+  let B : Type := {i : Fin (2 * k) // w i = 1}
   let e : A ≃ B where
-    toFun i := ⟨finiteQubitPerfectPairingPartner P i.1, by
-      have h := (finiteQubitPerfectPairingDyckWord_partner_flip P i.1)
-      simp [w, i.2] at h
-      exact h⟩
-    invFun i := ⟨finiteQubitPerfectPairingPartner P i.1, by
-      have h := (finiteQubitPerfectPairingDyckWord_partner_flip P i.1)
-      have hne : w i.1 ≠ 0 := by
-        intro hz
-        have := h
-        simp [w, hz] at this
-      have hone : w i.1 = 1 := by
-        fin_cases w i.1 <;> simp [hne]
-      simpa [w, hone] using h⟩
-    left_inv i := by
+    toFun := fun i : A =>
+      ⟨finiteQubitPerfectPairingPartner P i.1, by
+        have h := finiteQubitPerfectPairingDyckWord_partner_flip P i.1
+        simpa [w, i.2] using h⟩
+    invFun := fun i : B =>
+      ⟨finiteQubitPerfectPairingPartner P i.1, by
+        have h := finiteQubitPerfectPairingDyckWord_partner_flip P i.1
+        have hone : w i.1 = 1 := i.2
+        simpa [w, hone] using h⟩
+    left_inv := by
+      intro i
       apply Subtype.ext
       exact finiteQubitPerfectPairingPartner_involutive P i.1
-    right_inv i := by
+    right_inv := by
+      intro i
       apply Subtype.ext
       exact finiteQubitPerfectPairingPartner_involutive P i.1
   have hcard := Fintype.card_congr e
@@ -2978,7 +2984,7 @@ theorem finiteQubitPerfectPairingNoncrossing_interval_endpoint_balance
         finiteQubitPerfectPairingDyckWord_partner_flip P x.1
       simp [x.2.2.2] at hflip
       exact ⟨hlo, hhi, hflip⟩⟩
-    invFun x := ⟨finiteQubitPerfectPairingPartner P x.1, by
+    invFun := fun x : B => ⟨finiteQubitPerfectPairingPartner P x.1, by
       obtain ⟨hlo, hhi⟩ :=
         finiteQubitPerfectPairingNoncrossing_partner_preserves_closed_interval
           P hnc i j x.1 hij hp x.2.1 x.2.2.1
@@ -2989,10 +2995,12 @@ theorem finiteQubitPerfectPairingNoncrossing_interval_endpoint_balance
         simp [x.2.2.2] at hflip
         exact hflip
       exact ⟨hlo, hhi, hzero⟩⟩
-    left_inv x := by
+    left_inv := by
+      intro x
       apply Subtype.ext
       exact finiteQubitPerfectPairingPartner_involutive P x.1
-    right_inv x := by
+    right_inv := by
+      intro x
       apply Subtype.ext
       exact finiteQubitPerfectPairingPartner_involutive P x.1
   have hcard := Fintype.card_congr e
