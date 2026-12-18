@@ -1159,21 +1159,7 @@ theorem finiteQubitLadderEF_commutator
       finiteQubitLadderF n (finiteQubitLadderE n v) =
         finiteQubitLadderH n v := by
   funext x
-  change
-    (∑ i : Fin n, ∑ j : Fin n,
-      if x i = 0 then
-        if Function.update x i 1 j = 1 then
-          v (Function.update (Function.update x i 1) j 0)
-        else 0
-      else 0) -
-    (∑ j : Fin n, ∑ i : Fin n,
-      if x j = 1 then
-        if Function.update x j 0 i = 0 then
-          v (Function.update (Function.update x j 0) i 1)
-        else 0
-      else 0) =
-      ((finiteQubitZeroCount n x : ℂ) -
-        (finiteQubitOneCount n x : ℂ)) * v x
+  rw [finiteQubitLadderEF_doubleSum, finiteQubitLadderFE_doubleSum]
   conv_lhs => arg 2; rw [Finset.sum_comm]
   rw [← Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
