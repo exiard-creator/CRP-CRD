@@ -6,9 +6,13 @@ import CRPCRD.FiniteQubitTensorSU2Action
 
 Source relation: Proposition 16.5 of Section 16 in
 *Complementary Relational Dynamics and Three-Dimensional Closure*
-uses infinitesimal spin generators to characterize the two-qubit
-singlet. The present file develops a separate finite-(2k)-qubit
-extension of that calculation.
+states uniqueness (up to phase) of the normalized two-qubit vector
+invariant under U ⊗ U for every U ∈ SU(2). Its proof uses invariance
+under third-axis rotations and an infinitesimal first-axis generator,
+then verifies full invariance directly. It is not a general
+multi-qubit ladder-algebra proposition. The present file develops a
+separate finite-(2k)-qubit representation-theoretic extension of
+the proof's infinitesimal-generator calculation.
 
 For bit-string amplitudes, E and F are the sums of the one-site
 transitions 1 → 0 and 0 → 1, and H is diagonal with weight
