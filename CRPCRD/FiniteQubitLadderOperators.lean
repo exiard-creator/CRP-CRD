@@ -87,7 +87,8 @@ def finiteQubitWeightIndex (n m : Nat) :=
 noncomputable instance finiteQubitWeightIndexFintype (n m : Nat) :
     Fintype (finiteQubitWeightIndex n m) := by
   classical
-  infer_instance
+  letI : Fintype (FiniteQubitBitString n) := Fintype.ofFinite _
+  exact Fintype.ofFinite _
 
 
 /-- The m-th weight subspace consists of vectors whose coordinates
@@ -145,12 +146,15 @@ theorem finiteQubitWeightBasisVector_linearIndependent
           finiteQubitWeightBasisVector_mem_subspace x⟩ :
           finiteQubitWeightSubspace n m)) := by
   classical
-  intro l hl hlin
+  intro l₁ l₂ hlin
   apply Finsupp.ext
   intro x
-  have hcoord := congrArg
-    (fun v : finiteQubitWeightSubspace n m => v.1 x.1) hlin
-  simpa [Finsupp.linearCombination_apply, Pi.smul_apply,
+  let eval : finiteQubitWeightSubspace n m →ₗ[ℂ] ℂ :=
+    { toFun := fun v => v.1 x.1
+      map_add' := by intro v w; rfl
+      map_smul' := by intro c v; rfl }
+  have hcoord := congrArg eval hlin
+  simpa [eval, Finsupp.linearCombination_apply,
     finiteQubitWeightBasisVector] using hcoord
 
 /-- Every vector in the weight subspace is the finite sum of its
@@ -164,23 +168,32 @@ theorem finiteQubitWeightSubspace_eq_coordinate_sum
   funext y
   by_cases hy : finiteQubitOneCount n y = m
   · let x₀ : finiteQubitWeightIndex n m := ⟨y, hy⟩
-    rw [Finset.sum_eq_single x₀]
-    · simp [x₀, Pi.smul_apply, finiteQubitWeightBasisVector]
-    · intro x hx hne
-      have hxy : y ≠ x.1 := by
-        intro h
-        apply hne
-        exact Subtype.ext h.symm
-      simp [Pi.smul_apply, finiteQubitWeightBasisVector, hxy]
-    · simp [x₀]
-  · have hv := v.2 y hy
-    simp only [Pi.smul_apply, finiteQubitWeightBasisVector]
-    rw [Finset.sum_eq_zero]
-    intro x hx
-    by_cases hxy : y = x.1
-    · subst y
-      exact (hy x.2).elim
-    · simp [hxy]
+    calc
+      v.1 y =
+          ∑ x : finiteQubitWeightIndex n m,
+            v.1 x.1 • finiteQubitWeightBasisVector x y := by
+        rw [Finset.sum_eq_single x₀]
+        · simp [x₀, finiteQubitWeightBasisVector]
+        · intro x hx hne
+          have hxy : y ≠ x.1 := by
+            intro h
+            apply hne
+            exact Subtype.ext h.symm
+          rw [finiteQubitWeightBasisVector_ne x y hxy]
+          simp
+        · simp [x₀]
+  · have hv : v.1 y = 0 := v.2 y hy
+    calc
+      v.1 y = 0 := hv
+      _ = ∑ x : finiteQubitWeightIndex n m,
+            v.1 x.1 • finiteQubitWeightBasisVector x y := by
+        symm
+        apply Finset.sum_eq_zero
+        intro x hx
+        by_cases hxy : y = x.1
+        · subst y
+          exact (hy x.2).elim
+        · simp [finiteQubitWeightBasisVector, hxy]
 
 /-- The coordinate delta vectors span the entire m-th weight subspace. -/
 theorem finiteQubitWeightBasisVector_span
@@ -288,8 +301,7 @@ noncomputable def finiteQubitWeightBasis (n m : Nat) :
   Basis.mk
     (finiteQubitWeightBasisVector_linearIndependent n m)
     (by
-      rw [finiteQubitWeightBasisVector_span]
-      exact le_rfl)
+      rw [finiteQubitWeightBasisVector_span])
 
 /-- The m-th weight subspace has dimension C(n,m), since its
 coordinate delta vectors form a basis indexed by the weight layer. -/
@@ -413,9 +425,12 @@ theorem finiteQubitInnerProduct_site_flip
         (if y i = 1 then w (Function.update y i 0) else 0)) := by
   classical
   let flip : FiniteQubitBitString n ≃ FiniteQubitBitString n where
-    toFun x := Function.update x i (if x i = 0 then 1 else 0)
-    invFun x := Function.update x i (if x i = 0 then 1 else 0)
-    left_inv x := by
+    toFun := fun x : FiniteQubitBitString n =>
+      Function.update x i (if x i = 0 then 1 else 0)
+    invFun := fun x : FiniteQubitBitString n =>
+      Function.update x i (if x i = 0 then 1 else 0)
+    left_inv := by
+      intro x
       funext j
       by_cases hj : j = i
       · subst j
@@ -423,7 +438,8 @@ theorem finiteQubitInnerProduct_site_flip
         · simp [Function.update, h]
         · simp [Function.update, h]
       · simp [Function.update, hj]
-    right_inv x := by
+    right_inv := by
+      intro x
       funext j
       by_cases hj : j = i
       · subst j
