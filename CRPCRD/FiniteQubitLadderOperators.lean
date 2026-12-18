@@ -551,8 +551,7 @@ theorem finiteQubitInnerProduct_sub_left
         finiteQubitInnerProduct n v₂ w := by
   classical
   unfold finiteQubitInnerProduct
-  simp only [Pi.sub_apply, star_sub, sub_mul]
-  rw [Finset.sum_sub_distrib]
+  simp only [Pi.sub_apply, star_sub, sub_mul, Finset.sum_sub_distrib]
 
 /-- Pulling a scalar out of the first argument conjugates it. -/
 theorem finiteQubitInnerProduct_smul_left
@@ -1351,7 +1350,8 @@ theorem finiteQubitStandardPairingSinglet_factor_at
     (f := fun l : Fin k =>
       if x ⟨2 * l.val, by omega⟩ =
           x ⟨2 * l.val + 1, by omega⟩ then 0
-      else if x ⟨2 * l.val, by omega⟩ = 0 then 1 else -1) j]
+      else if x ⟨2 * l.val, by omega⟩ = 0 then 1 else -1)
+    (Finset.mem_univ j)]
   · simp [mul_comm]
   · simp
 
@@ -2031,7 +2031,7 @@ theorem finiteQubitPerfectPairingPartner_fixedPointFree
     P.indexEquiv.injective hpair
   have hb := congrArg Prod.snd h'
   rcases q with ⟨j, b⟩
-  simp only [Prod.snd_mk] at hb
+  simp only [Prod.snd] at hb
   fin_cases b <;> norm_num [Equiv.swap_apply_def] at hb
 
 /-- The crossing pattern i < j < p(i) < p(j) does not occur.
