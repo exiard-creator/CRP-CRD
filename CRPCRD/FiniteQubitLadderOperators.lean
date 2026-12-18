@@ -221,7 +221,9 @@ theorem finiteQubitWeightSubspace_eq_coordinate_sum
         exact Subtype.ext h.symm
       have hzero : finiteQubitWeightBasisVector x y = 0 := by
         simp [finiteQubitWeightBasisVector, hxy]
-      exact smul_eq_zero.mpr (Or.inr hzero)
+      change v.1 x.1 * finiteQubitWeightBasisVector x y = 0
+      rw [hzero]
+      simp
     · simp [x₀]
   · have hv : v.1 y = 0 := v.2 y hy
     rw [hv]
@@ -540,7 +542,6 @@ theorem finiteQubitInnerProduct_conj_symm
   apply Finset.sum_congr rfl
   intro x hx
   simp only [star_mul, star_star]
-  ring
 
 /-- The inner product is additive in its first vector argument
 with conjugate-linear scalar convention. -/
@@ -729,7 +730,7 @@ theorem finiteQubit_update_comm
   funext k
   by_cases hki : k = i
   · subst k
-    have hji : j ≠ i := fun h => hki h.symm
+    have hji : j ≠ i := fun h => hij h.symm
     simp [Function.update, hji]
   · by_cases hkj : k = j
     · subst k
