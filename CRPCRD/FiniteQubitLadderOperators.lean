@@ -3550,7 +3550,7 @@ def finiteQubitDyckPairingShiftPairs (d : Nat)
 
 /-- The ordered endpoint pairs recursively specified by a pairing
 plan, in the coordinate system of the whole Dyck word. -/
-def finiteQubitDyckPairingPlan.pairs :
+def FiniteQubitDyckPairingPlan.pairs :
     {w : DyckWord} → FiniteQubitDyckPairingPlan w →
       List (Nat × Nat)
   | _, .empty => []
@@ -3654,7 +3654,7 @@ user's Lean 4.19.0 / Mathlib 4.19.0 build.
 
 /-- Flatten the ordered pair list into the list of all endpoints,
 retaining multiplicity. -/
-def finiteQubitDyckPairingPlan.endpoints
+def FiniteQubitDyckPairingPlan.endpoints
     {w : DyckWord} (p : FiniteQubitDyckPairingPlan w) : List Nat :=
   p.pairs.flatMap (fun q => [q.1, q.2])
 
