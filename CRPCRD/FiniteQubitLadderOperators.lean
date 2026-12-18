@@ -167,19 +167,7 @@ theorem finiteQubitWeightBasisVector_linearIndependent
         finiteQubitWeightBasisVector i x.1) =
       (∑ i in l₂.support, l₂ i *
         finiteQubitWeightBasisVector i x.1) := by
-    change
-      (Finsupp.linearCombination ℂ
-        (fun i : finiteQubitWeightIndex n m =>
-          (⟨finiteQubitWeightBasisVector i,
-            finiteQubitWeightBasisVector_mem_subspace i⟩ :
-            finiteQubitWeightSubspace n m)) l₁).1 x.1 =
-      (Finsupp.linearCombination ℂ
-        (fun i : finiteQubitWeightIndex n m =>
-          (⟨finiteQubitWeightBasisVector i,
-            finiteQubitWeightBasisVector_mem_subspace i⟩ :
-            finiteQubitWeightSubspace n m)) l₂).1 x.1 at hcoord
-    simpa [Finsupp.linearCombination_apply, smul_eq_mul,
-      finiteQubitWeightBasisVector] using hcoord
+    simpa [eval, Finsupp.linearCombination_apply, smul_eq_mul] using hcoord
   have hleft :
       (∑ i in l₁.support, l₁ i *
         finiteQubitWeightBasisVector i x.1) = l₁ x := by
@@ -187,12 +175,14 @@ theorem finiteQubitWeightBasisVector_linearIndependent
     rw [Finset.sum_eq_single x]
     · simp [finiteQubitWeightBasisVector]
     · intro i hi hix
-      have hne : i.1 ≠ x.1 := by
+      have hne : x.1 ≠ i.1 := by
         intro h
         apply hix
-        exact Subtype.ext h
+        exact Subtype.ext h.symm
       simp [finiteQubitWeightBasisVector, hne]
-    · simp
+    · intro hx
+      have hxzero : l₁ x = 0 := Finsupp.not_mem_support_iff.mp hx
+      simp [hxzero]
   have hright :
       (∑ i in l₂.support, l₂ i *
         finiteQubitWeightBasisVector i x.1) = l₂ x := by
@@ -200,12 +190,14 @@ theorem finiteQubitWeightBasisVector_linearIndependent
     rw [Finset.sum_eq_single x]
     · simp [finiteQubitWeightBasisVector]
     · intro i hi hix
-      have hne : i.1 ≠ x.1 := by
+      have hne : x.1 ≠ i.1 := by
         intro h
         apply hix
-        exact Subtype.ext h
+        exact Subtype.ext h.symm
       simp [finiteQubitWeightBasisVector, hne]
-    · simp
+    · intro hx
+      have hxzero : l₂ x = 0 := Finsupp.not_mem_support_iff.mp hx
+      simp [hxzero]
   exact hleft.symm.trans (hcoord'.trans hright)
 
 /-- Every vector in the weight subspace is the finite sum of its
@@ -2110,7 +2102,7 @@ theorem finiteQubitZeroCount_siteRelabel
       exact e.apply_symm_apply i.1
   have hcard := Fintype.card_congr equiv
   simpa [finiteQubitZeroCount, finiteQubitSiteRelabel,
-    Finset.card_filter] using hcard
+    Fintype.card_subtype, Finset.card_filter] using hcard
 
 /-- Site relabelling preserves the number of one coordinates. -/
 theorem finiteQubitOneCount_siteRelabel
@@ -2134,7 +2126,7 @@ theorem finiteQubitOneCount_siteRelabel
       exact e.apply_symm_apply i.1
   have hcard := Fintype.card_congr equiv
   simpa [finiteQubitOneCount, finiteQubitSiteRelabel,
-    Finset.card_filter] using hcard
+    Fintype.card_subtype, Finset.card_filter] using hcard
 
 /-- Updating a site and then relabelling is the same as relabelling
 first and updating the corresponding site. -/
@@ -2351,7 +2343,7 @@ theorem finiteQubitPerfectPairingDyckWord_partner_flip
       have hle : finiteQubitPerfectPairingPartner P i ≤ i :=
         le_of_not_gt h
       exact lt_of_le_of_ne hle
-        (Ne.symm (finiteQubitPerfectPairingPartner_fixedPointFree P i))
+        (finiteQubitPerfectPairingPartner_fixedPointFree P i)
     have hrev :
         finiteQubitPerfectPairingPartner P
             (finiteQubitPerfectPairingPartner P i) = i :=
@@ -2517,7 +2509,7 @@ theorem finiteQubitPerfectPairingDyckWord_total_balance
       exact finiteQubitPerfectPairingPartner_involutive P i.1
   have hcard := Fintype.card_congr e
   simpa [w, finiteQubitZeroCount, finiteQubitOneCount,
-    Finset.card_filter] using hcard
+    Fintype.card_subtype, Finset.card_filter] using hcard
 
 /-- For every prefix, right endpoints in the prefix inject into left
 endpoints in the same prefix by sending a site to its partner. -/
@@ -2971,12 +2963,12 @@ theorem finiteQubitPerfectPairingNoncrossing_interval_endpoint_balance
     finiteQubitPerfectPairingIntervalZeroCount P i j =
       finiteQubitPerfectPairingIntervalOneCount P i j := by
   classical
-  let A := {x : Fin (2 * k) //
+  let A : Type := {x : Fin (2 * k) //
     i ≤ x ∧ x ≤ j ∧ finiteQubitPerfectPairingDyckWord P x = 0}
-  let B := {x : Fin (2 * k) //
+  let B : Type := {x : Fin (2 * k) //
     i ≤ x ∧ x ≤ j ∧ finiteQubitPerfectPairingDyckWord P x = 1}
   let e : A ≃ B where
-    toFun x := ⟨finiteQubitPerfectPairingPartner P x.1, by
+    toFun := fun x : A => ⟨finiteQubitPerfectPairingPartner P x.1, by
       obtain ⟨hlo, hhi⟩ :=
         finiteQubitPerfectPairingNoncrossing_partner_preserves_closed_interval
           P hnc i j x.1 hij hp x.2.1 x.2.2.1
@@ -3285,6 +3277,7 @@ def finiteQubitDyckWordType (k : Nat) :=
 /-- The number of length-2k Dyck words is the kth Catalan number. -/
 theorem finiteQubitDyckWordType_card (k : Nat) :
     Fintype.card (finiteQubitDyckWordType k) = catalan k := by
+  change Fintype.card {w : DyckWord // w.semilength = k} = catalan k
   exact DyckWord.card_dyckWord_semilength_eq_catalan k
 
 /-- The Dyck-word count in the explicit central-binomial form. -/
@@ -3305,7 +3298,8 @@ theorem finiteQubitDyckWordType_card_eq_choose_sub (k : Nat) :
   have hchoose :
       Nat.choose (2 * k) (k + 1) * (k + 1) =
         Nat.choose (2 * k) k * k := by
-    simpa using Nat.choose_succ_right_eq (2 * k) k
+    have h := Nat.choose_succ_right_eq (2 * k) k
+    simpa [show 2 * k - k = k by omega] using h
   have hmul :
       (k + 1) * (k * catalan k) =
         (k + 1) * Nat.choose (2 * k) (k + 1) := by
@@ -3368,7 +3362,7 @@ theorem finiteQubitDyckWordOuterRightEndpoint_minimal
     (hi : i < finiteQubitDyckWordOuterRightEndpoint w) :
     (w.toList.take (i + 1)).count D <
       (w.toList.take (i + 1)).count U := by
-  exact DyckWord.count_D_lt_count_U_of_lt_firstReturn hi
+  exact DyckWord.count_D_lt_count_U_of_lt_firstReturn (p := w) hi
 
 /-- The initial position of a nonempty Dyck word is the left endpoint
 (U) of the outermost matched pair. -/
