@@ -494,8 +494,8 @@ theorem finiteQubitInnerProduct_site_flip
   intro x
   dsimp [flip]
   rcases finiteQubitFinTwo_eq_zero_or_one (x i) with h | h
-  · simp [flipFun, Function.update, h]
-  · simp [flipFun, Function.update, h]
+  · simp [flipFun, Function.update, Function.update_same, h]
+  · simp [flipFun, Function.update, Function.update_same, h]
 
 /-- E and F are adjoints for the standard Hermitian inner product:
 the raising operator on the first argument is adjoint to the
@@ -710,6 +710,9 @@ theorem finiteQubitLadderF_maps_weight
         finiteQubitOneCount n (Function.update x i 0) ≠ m := by
       intro heq
       apply hx
+      have hpos : 0 < finiteQubitOneCount n x := by
+        apply Finset.card_pos.mpr
+        exact ⟨i, by simp [finiteQubitOneCount, hxi]⟩
       omega
     simp [hxi, v.2 (Function.update x i 0) hinput]
   · simp [hxi]
@@ -820,7 +823,7 @@ def finiteQubitZeroPositionsEquivOnePositions
       have hdiff := finiteQubitPairingPartnerEquiv_ne k x hpair i.1
       have hnot : x (finiteQubitPairingPartnerEquiv k i.1) ≠ 0 := by
         intro hz
-        exact hdiff (i.2.trans hz.symm)
+        exact hdiff (hz.trans i.2.symm)
       have hval := x (finiteQubitPairingPartnerEquiv k i.1)
       fin_cases hval <;> simp [hnot]
     ⟩
@@ -829,7 +832,7 @@ def finiteQubitZeroPositionsEquivOnePositions
       have hdiff := finiteQubitPairingPartnerEquiv_ne k x hpair i.1
       have hnot : x (finiteQubitPairingPartnerEquiv k i.1) ≠ 1 := by
         intro hz
-        exact hdiff (i.2.trans hz.symm)
+        exact hdiff (hz.trans i.2.symm)
       have hval := x (finiteQubitPairingPartnerEquiv k i.1)
       fin_cases hval <;> simp [hnot]
     ⟩
@@ -871,7 +874,9 @@ theorem finiteQubitPairing_bit_counts
     ext i
     simp only [Finset.mem_union, zeros, ones, Finset.mem_filter,
       Finset.mem_univ, true_and, Finset.mem_univ]
-    fin_cases x i <;> simp
+    rcases finiteQubitFinTwo_eq_zero_or_one (x i) with h | h
+    · simp [h]
+    · simp [h]
   have htotal :
       finiteQubitZeroCount (2 * k) x +
         finiteQubitOneCount (2 * k) x = 2 * k := by
@@ -1320,9 +1325,10 @@ theorem finiteQubitLadderE_standardPairingSinglet_one :
     finiteQubitLadderE 2
       (finiteQubitStandardPairingSinglet 1) = 0 := by
   funext x
-  fin_cases (x 0) <;> fin_cases (x 1) <;>
-    simp [finiteQubitLadderE, finiteQubitStandardPairingSinglet,
-      Function.update]
+  rcases finiteQubitFinTwo_eq_zero_or_one (x 0) with h0 | h0
+  <;> rcases finiteQubitFinTwo_eq_zero_or_one (x 1) with h1 | h1
+  <;> simp [finiteQubitLadderE, finiteQubitStandardPairingSinglet,
+      Function.update, h0, h1]
 
 /-- On a single adjacent pair, the two contributions to F cancel
 for the same opposite-sign reason. -/
@@ -1330,9 +1336,10 @@ theorem finiteQubitLadderF_standardPairingSinglet_one :
     finiteQubitLadderF 2
       (finiteQubitStandardPairingSinglet 1) = 0 := by
   funext x
-  fin_cases (x 0) <;> fin_cases (x 1) <;>
-    simp [finiteQubitLadderF, finiteQubitStandardPairingSinglet,
-      Function.update]
+  rcases finiteQubitFinTwo_eq_zero_or_one (x 0) with h0 | h0
+  <;> rcases finiteQubitFinTwo_eq_zero_or_one (x 1) with h1 | h1
+  <;> simp [finiteQubitLadderF, finiteQubitStandardPairingSinglet,
+      Function.update, h0, h1]
 
 
 
