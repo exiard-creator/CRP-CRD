@@ -1409,8 +1409,8 @@ theorem finiteQubitStandardPairingSinglet_E_conditional_sign_flip
               y ⟨2 * l.val + 1, by omega⟩ then (0 : ℂ)
           else if y ⟨2 * l.val, by omega⟩ = 0 then 1 else -1)
       else 0)
-  fin_cases h0 : y i₀ <;> fin_cases h1 : y i₁ <;>
-    simp [i₀, i₁, Function.update, h0, h1]
+  fin_cases (y i₀) <;> fin_cases (y i₁) <;>
+    simp [i₀, i₁, Function.update]
 
 /-- The E-operator annihilates the standard adjacent-pairing singlet
 for every number k of pairs. Reindexing the site sum by
