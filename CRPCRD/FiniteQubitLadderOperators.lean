@@ -2636,7 +2636,11 @@ theorem finiteQubitDyckPrefixZeroCount_succ
     by_cases hji : j = i
     · subst j
       simp [t₀, t₁]
-    · simp [t₀, t₁, hji]
+    · have hval : j.val ≠ i.val := by
+        intro hval
+        apply hji
+        exact Fin.ext hval
+      simp [t₀, t₁, hji]
       omega
   change
     (Finset.univ.filter
@@ -2663,8 +2667,17 @@ theorem finiteQubitBitString_eq_of_prefixZeroCount_eq
   funext i
   have hu := finiteQubitDyckPrefixZeroCount_succ u i
   have hv := finiteQubitDyckPrefixZeroCount_succ v i
-  rw [h ⟨i.val + 1, by omega⟩, h ⟨i.val, by omega⟩] at hu
-  omega
+  have hcount :
+      (if u i = 0 then 1 else 0) =
+        (if v i = 0 then 1 else 0) := by
+    rw [h ⟨i.val + 1, by omega⟩, h ⟨i.val, by omega⟩] at hu hv
+    omega
+  rcases finiteQubitFinTwo_eq_zero_or_one (u i) with hu0 | hu1
+  rcases finiteQubitFinTwo_eq_zero_or_one (v i) with hv0 | hv1
+  · exact hu0.trans hv0.symm
+  · simp [hu0, hv1] at hcount
+  · simp [hu1, hv0] at hcount
+  · exact hu1.trans hv1.symm
 
 /-- Equality of perfect-pairing prefix profiles implies equality of
 their associated binary Dyck words. -/
@@ -2743,8 +2756,7 @@ theorem finiteQubitPerfectPairingSinglet_partner_bits_ne
         (finiteQubitSiteRelabel
           (finiteQubitPerfectPairingSiteEquiv P) x) ≠ 0 := by
     simpa [finiteQubitPerfectPairingSinglet_eq_relabelled_standard] using hx
-  let q := P.indexEquiv.symm i
-  rcases q with ⟨j, b⟩
+  rcases P.indexEquiv.symm i with ⟨j, b⟩
   have hi : P.indexEquiv (j, b) = i :=
     P.indexEquiv.apply_symm_apply i
   have hpair :=
@@ -2867,14 +2879,28 @@ theorem finiteQubitPerfectPairingNoncrossing_partner_inside_interval
     intro heq
     have h := congrArg (finiteQubitPerfectPairingPartner P) heq
     have hx_eq_j : x = j := by
-      simpa [finiteQubitPerfectPairingPartner_involutive, hp] using h
+      calc
+        x = finiteQubitPerfectPairingPartner P
+            (finiteQubitPerfectPairingPartner P x) :=
+          (finiteQubitPerfectPairingPartner_involutive P x).symm
+        _ = finiteQubitPerfectPairingPartner P i := congrArg
+          (finiteQubitPerfectPairingPartner P) heq
+        _ = j := hp
     exact (ne_of_lt hxj) hx_eq_j
   have hpx_ne_j :
       finiteQubitPerfectPairingPartner P x ≠ j := by
     intro heq
     have h := congrArg (finiteQubitPerfectPairingPartner P) heq
     have hx_eq_i : x = i := by
-      simpa [finiteQubitPerfectPairingPartner_involutive, hp] using h
+      calc
+        x = finiteQubitPerfectPairingPartner P
+            (finiteQubitPerfectPairingPartner P x) :=
+          (finiteQubitPerfectPairingPartner_involutive P x).symm
+        _ = finiteQubitPerfectPairingPartner P j := congrArg
+          (finiteQubitPerfectPairingPartner P) heq
+        _ = i := by
+          rw [← hp]
+          exact finiteQubitPerfectPairingPartner_involutive P i
     exact (ne_of_gt hix) hx_eq_i
   constructor
   · by_contra hnot
