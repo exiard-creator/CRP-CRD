@@ -4073,6 +4073,8 @@ theorem finiteQubitDyckPairingPlan_partner_ne_self
 end CRPCRD
 
 
+namespace CRPCRD
+
 /-! ### Uniqueness of the pair containing an endpoint
 
 The endpoint list is duplicate-free.  Its flattened-pair representation
@@ -4675,8 +4677,6 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_leftEndpoints_eq_uPositions
     apply Fin.ext
     simpa [j, hget] using hleft.symm
 
-
-namespace CRPCRD
 
 /-! ### Catalan count versus the concrete invariant-subspace dimension
 
