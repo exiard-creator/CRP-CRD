@@ -453,13 +453,13 @@ space of complex-valued qubit bit-string functions. The convention is
 conjugate-linear in the first argument and linear in the second. -/
 noncomputable def finiteQubitInnerProduct (n : Nat)
     (v w : FiniteQubitBitString n → ℂ) : ℂ :=
-  ∑ x : FiniteQubitBitString n, star (v x) * w x
+  ∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)), star (v x) * w x
 
 /-- For a fixed site, flipping that bit is a permutation of all
 bit-strings. It exchanges the zero-site and one-site contributions. -/
 theorem finiteQubitInnerProduct_site_flip
     {n : Nat} (v w : FiniteQubitBitString n → ℂ) (i : Fin n) :
-    (∑ x : FiniteQubitBitString n,
+    (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
       star
         (if x i = 0 then v (Function.update x i 1) else 0) * w x) =
     (∑ y : FiniteQubitBitString n,
@@ -513,9 +513,9 @@ theorem finiteQubitLadderE_adjoint_F
   unfold finiteQubitInnerProduct finiteQubitLadderE finiteQubitLadderF
   simp only [star_sum, Finset.sum_mul, Finset.mul_sum]
   calc
-    (∑ x : FiniteQubitBitString n, ∑ i : Fin n,
+    (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)), ∑ i : Fin n,
       star (if x i = 0 then v (Function.update x i 1) else 0) * w x) =
-      ∑ i : Fin n, ∑ x : FiniteQubitBitString n,
+      ∑ i : Fin n, ∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
         star (if x i = 0 then v (Function.update x i 1) else 0) * w x := by
           rw [Finset.sum_comm]
     _ = ∑ i : Fin n, ∑ y : FiniteQubitBitString n,
@@ -524,7 +524,7 @@ theorem finiteQubitLadderE_adjoint_F
           apply Finset.sum_congr rfl
           intro i hi
           exact finiteQubitInnerProduct_site_flip v w i
-    _ = ∑ x : FiniteQubitBitString n, ∑ i : Fin n,
+    _ = ∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)), ∑ i : Fin n,
         star (v x) *
           (if x i = 1 then w (Function.update x i 0) else 0) := by
           rw [Finset.sum_comm]
@@ -539,9 +539,10 @@ theorem finiteQubitInnerProduct_conj_symm
   classical
   unfold finiteQubitInnerProduct
   simp only [star_sum]
-  apply Finset.sum_congr rfl
+  refine Finset.sum_congr rfl ?_
   intro x hx
   simp only [star_mul, star_star]
+  ring
 
 /-- The inner product is additive in its first vector argument
 with conjugate-linear scalar convention. -/
@@ -580,7 +581,7 @@ of all real and imaginary coordinates. -/
 theorem finiteQubitInnerProduct_self_re
     (n : Nat) (v : FiniteQubitBitString n → ℂ) :
     (finiteQubitInnerProduct n v v).re =
-      ∑ x : FiniteQubitBitString n,
+      ∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
         (v x).re ^ 2 + (v x).im ^ 2 := by
   classical
   unfold finiteQubitInnerProduct
@@ -1256,7 +1257,7 @@ theorem finiteQubitLadderF_injective_on_weight
           (finiteQubitInnerProduct (2 * k) w.1 w.1).re := by
     have hreal := congrArg Complex.re hid
     rw [hF] at hreal
-    simpa [hscalar] using hreal
+    simpa [hscalar, finiteQubitInnerProduct] using hreal
   have hEnonneg :
       0 ≤ (finiteQubitInnerProduct (2 * k)
         (finiteQubitLadderE (2 * k) w.1)
@@ -1282,7 +1283,7 @@ theorem finiteQubitLadderF_injective_on_weight
       (finiteQubitInnerProduct (2 * k) w.1 w.1).re = 0 := by
     exact (mul_eq_zero.mp hprod_zero).resolve_left (ne_of_gt hcpos)
   have hsum :
-      (∑ x : FiniteQubitBitString (2 * k),
+      (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString (2 * k))),
         (w.1 x).re ^ 2 + (w.1 x).im ^ 2) = 0 := by
     rw [← finiteQubitInnerProduct_self_re]
     exact hWzero
@@ -1290,7 +1291,7 @@ theorem finiteQubitLadderF_injective_on_weight
       w.1 x = 0 := by
     have hle :
         (w.1 x).re ^ 2 + (w.1 x).im ^ 2 ≤
-          ∑ y : FiniteQubitBitString (2 * k),
+          ∑ y ∈ (Finset.univ : Finset (FiniteQubitBitString (2 * k))),
             (w.1 y).re ^ 2 + (w.1 y).im ^ 2 :=
       Finset.single_le_sum
         (fun y hy => add_nonneg (sq_nonneg _) (sq_nonneg _))
@@ -1740,7 +1741,7 @@ theorem finiteQubitLadderEF_injective_on_weight
         (finiteQubitLadderF (2 * k) w.1) = 0 := by
     simpa using hadj.symm
   have hsum :
-      (∑ x : FiniteQubitBitString (2 * k),
+      (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString (2 * k))),
         (finiteQubitLadderF (2 * k) w.1 x).re ^ 2 +
           (finiteQubitLadderF (2 * k) w.1 x).im ^ 2) = 0 := by
     rw [← finiteQubitInnerProduct_self_re]
@@ -1751,7 +1752,7 @@ theorem finiteQubitLadderEF_injective_on_weight
     have hle :
         (finiteQubitLadderF (2 * k) w.1 x).re ^ 2 +
           (finiteQubitLadderF (2 * k) w.1 x).im ^ 2 ≤
-          ∑ y : FiniteQubitBitString (2 * k),
+          ∑ y ∈ (Finset.univ : Finset (FiniteQubitBitString (2 * k))),
             (finiteQubitLadderF (2 * k) w.1 y).re ^ 2 +
               (finiteQubitLadderF (2 * k) w.1 y).im ^ 2 :=
       Finset.single_le_sum
@@ -1865,7 +1866,7 @@ theorem finiteQubitLadderE_zero_implies_F_zero_on_middle_weight
         (finiteQubitLadderF (2 * k) v.1) = 0 := by
     simpa [finiteQubitInnerProduct] using hid
   have hsum :
-      (∑ x : FiniteQubitBitString (2 * k),
+      (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString (2 * k))),
         (finiteQubitLadderF (2 * k) v.1 x).re ^ 2 +
           (finiteQubitLadderF (2 * k) v.1 x).im ^ 2) = 0 := by
     rw [← finiteQubitInnerProduct_self_re]
@@ -1874,7 +1875,7 @@ theorem finiteQubitLadderE_zero_implies_F_zero_on_middle_weight
   have hle :
       (finiteQubitLadderF (2 * k) v.1 x).re ^ 2 +
         (finiteQubitLadderF (2 * k) v.1 x).im ^ 2 ≤
-        ∑ y : FiniteQubitBitString (2 * k),
+        ∑ y ∈ (Finset.univ : Finset (FiniteQubitBitString (2 * k))),
           (finiteQubitLadderF (2 * k) v.1 y).re ^ 2 +
             (finiteQubitLadderF (2 * k) v.1 y).im ^ 2 :=
     Finset.single_le_sum
