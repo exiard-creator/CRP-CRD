@@ -395,7 +395,40 @@ note: this linter can be disabled with `set_option linter.unusedTactic false`
 ⚠ [6773/6809] Replayed CRPCRD.FiniteQubitTensorSU2Action
 warning: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:148:7: unused variable `j`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-✖ [6774/6809] Building CRPCRD.FiniteQubitLadderOperators
+✖ [6774/6809] Building CRPCRD.FiniteGeneralQuantumMeasurement
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteGeneralQuantumMeasurement.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteGeneralQuantumMeasurement.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteGeneralQuantumMeasurement.c --json
+info: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:111:25: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ j ∈ s, M.effects j
+info: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:121:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ j ∈ (Finset.univ.erase k), M.effects j
+info: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:124:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ j ∈ (Finset.univ.erase k), M.effects j
+info: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:125:10: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ j ∈ (Finset.univ : Finset κ), M.effects j
+info: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:129:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ j ∈ (Finset.univ.erase k), M.effects j
+error: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:193:4: 'change' tactic failed, pattern
+  ∑ x, (∑ k, M.effects k i x) * ψ x = ∑ k, ∑ x, M.effects k i x * ψ x
+is not definitionally equal to target
+  ∑ x, (∑ k, M.effects k) i x * ψ x = (∑ k, M.effects k *ᵥ ψ) i
+warning: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:262:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteGeneralPointerProjection_idempotent':
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:274:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteGeneralPointerProjection_orthogonal':
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:335:5: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:411:28: `Matrix.dotProduct` has been deprecated: use `dotProduct` instead
+warning: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:420:28: `Matrix.dotProduct` has been deprecated: use `dotProduct` instead
+error: Lean exited with code 1
+✖ [6801/6809] Building CRPCRD.FiniteQubitLadderOperators
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteQubitLadderOperators.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteQubitLadderOperators.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteQubitLadderOperators.c --json
 info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:166:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
 ∑ i ∈ l₁.support, l₁ i * finiteQubitWeightBasisVector i x.1
@@ -1270,28 +1303,8 @@ k : ℕ
 hcat : (k + 1) * catalan k = (2 * k).choose k
 hchoose : (2 * k).choose (k + 1) * (k + 1) = (2 * k).choose k * k
 ⊢ k * (2 * k).choose k = (2 * k).choose (k + 1) * (k + 1)
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3403:2: type mismatch
-  DyckWord.count_take_firstReturn_add_one hw
-has type
-  List.count DyckStep.U (List.take (w.firstReturn + 1) ↑w) =
-    List.count DyckStep.D (List.take (w.firstReturn + 1) ↑w) : Prop
-but is expected to have type
-  List.count U (List.take (finiteQubitDyckWordOuterRightEndpoint w + 1) ↑w) =
-    List.count D (List.take (finiteQubitDyckWordOuterRightEndpoint w + 1) ↑w) : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3412:2: type mismatch
-  DyckWord.count_D_lt_count_U_of_lt_firstReturn hi
-has type
-  List.count DyckStep.D (List.take (i + 1) ↑w) < List.count DyckStep.U (List.take (i + 1) ↑w) : Prop
-but is expected to have type
-  List.count D (List.take (i + 1) ↑w) < List.count U (List.take (i + 1) ↑w) : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3419:29: application type mismatch
-  DyckWord.head_eq_U w hw
-argument
-  hw
-has type
-  w ≠ 0 : Prop
-but is expected to have type
-  ↑w ≠ [] : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3401:72: unknown constant 'DyckStep.DyckStep.U'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3411:36: unknown constant 'DyckStep.DyckStep.U'
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3457:2: type mismatch, term
   h
 after simplification has type
@@ -1303,83 +1316,59 @@ but is expected to have type
   U :: (↑(finiteQubitDyckWordInsidePart w) ++ D :: ↑(finiteQubitDyckWordOutsidePart w)) = ↑w : Prop
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3559:10: unused variable `outsideWord`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3573:8: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3578:12: unknown constant 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3577:26: unsolved goals
-case pair
-w : DyckWord
-hw h : w ≠ 0
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3616:8: don't know how to synthesize implicit argument 'a₁'
+  @congrArg (List DyckStep) ℕ
+    ([?m.184724] ++ ↑(finiteQubitDyckWordInsidePart w) ++ [?m.184725] ++ ↑(finiteQubitDyckWordOutsidePart w)) (↑w)
+    List.length (finiteQubitDyckWord_firstReturn_list_decomposition w hw)
+context:
+w✝ w : DyckWord
+hw : w ≠ 0
 inside : FiniteQubitDyckPairingPlan (finiteQubitDyckWordInsidePart w)
 outside : FiniteQubitDyckPairingPlan (finiteQubitDyckWordOutsidePart w)
-⊢ (0, (↑(finiteQubitDyckWordInsidePart w)).length + 1) ∈ sorry ()
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3594:4: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3597:12: unknown constant 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3596:10: unsolved goals
-case empty
-w : DyckWord
-⊢ sorry () = 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3601:12: unknown constant 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3609:10: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3610:6: invalid field notation, type is not of the form (C ...) where C is a constant
-  q
-has type
-  ?m.185087
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3610:30: invalid field notation, type is not of the form (C ...) where C is a constant
-  q
-has type
-  ?m.185087
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3613:12: unknown constant 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3612:10: unsolved goals
-case empty
-w : DyckWord
-⊢ ∀ q ∈ sorry (), sorry () < (↑0).length
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3659:2: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3666:4: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3677:4: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3677:29: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3678:62: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3679:28: unsolved goals
-w : DyckWord
-p : FiniteQubitDyckPairingPlan w
-hlen : ∀ (ps : List (ℕ × ℕ)), (List.flatMap (fun q => [q.1, q.2]) ps).length = 2 * ps.length
-⊢ FiniteQubitDyckPairingPlan w
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3678:6: declaration uses 'sorry'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3697:10: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3718:10: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
-  inside
-has type
-  FiniteQubitDyckPairingPlan (finiteQubitDyckWordInsidePart w)
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3719:10: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
-  outside
-has type
-  FiniteQubitDyckPairingPlan (finiteQubitDyckWordOutsidePart w)
+ihInside :
+  ∀ q ∈ inside.pairs,
+    q.1 < (↑(finiteQubitDyckWordInsidePart w)).length ∧ q.2 < (↑(finiteQubitDyckWordInsidePart w)).length
+ihOutside :
+  ∀ q ∈ outside.pairs,
+    q.1 < (↑(finiteQubitDyckWordOutsidePart w)).length ∧ q.2 < (↑(finiteQubitDyckWordOutsidePart w)).length
+⊢ List DyckStep
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3617:11: don't know how to synthesize implicit argument 'D'
+  @finiteQubitDyckWord_firstReturn_list_decomposition ?m.184724 ?m.184725 w hw
+context:
+w✝ w : DyckWord
+hw : w ≠ 0
+inside : FiniteQubitDyckPairingPlan (finiteQubitDyckWordInsidePart w)
+outside : FiniteQubitDyckPairingPlan (finiteQubitDyckWordOutsidePart w)
+ihInside :
+  ∀ q ∈ inside.pairs,
+    q.1 < (↑(finiteQubitDyckWordInsidePart w)).length ∧ q.2 < (↑(finiteQubitDyckWordInsidePart w)).length
+ihOutside :
+  ∀ q ∈ outside.pairs,
+    q.1 < (↑(finiteQubitDyckWordOutsidePart w)).length ∧ q.2 < (↑(finiteQubitDyckWordOutsidePart w)).length
+⊢ DyckStep
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3617:11: don't know how to synthesize implicit argument 'U'
+  @finiteQubitDyckWord_firstReturn_list_decomposition ?m.184724 ?m.184725 w hw
+context:
+w✝ w : DyckWord
+hw : w ≠ 0
+inside : FiniteQubitDyckPairingPlan (finiteQubitDyckWordInsidePart w)
+outside : FiniteQubitDyckPairingPlan (finiteQubitDyckWordOutsidePart w)
+ihInside :
+  ∀ q ∈ inside.pairs,
+    q.1 < (↑(finiteQubitDyckWordInsidePart w)).length ∧ q.2 < (↑(finiteQubitDyckWordInsidePart w)).length
+ihOutside :
+  ∀ q ∈ outside.pairs,
+    q.1 < (↑(finiteQubitDyckWordOutsidePart w)).length ∧ q.2 < (↑(finiteQubitDyckWordOutsidePart w)).length
+⊢ DyckStep
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3615:11: failed to infer 'have' declaration type
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3705:4: type mismatch, term
+  hq'.right
+after simplification has type
+  q.2 < (↑w).length : Prop
+but is expected to have type
+  x < (↑w).length : Prop
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3712:20: unused variable `hw`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3756:40: application type mismatch
   hf hEq
 argument
@@ -1387,127 +1376,186 @@ argument
 has type
   f b = f a : Prop
 but is expected to have type
-  f (?m.202737 b) = f ?m.202781 : Prop
+  f (?m.184895 b) = f ?m.184939 : Prop
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3770:6: simp made no progress
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3785:4: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
-  p
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3807:10: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  d ≥ 0
+  d - e ≥ 1
+  c ≥ 0
+where
+ c := ↑((fun a => a + 1) b)
+ d := ↑b
+ e := ↑a
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3814:10: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  d ≥ 0
+  d - e ≥ 1
+  c ≥ 0
+where
+ c := ↑((fun a => a + L + 2) b)
+ d := ↑b
+ e := ↑a
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3839:12: simp made no progress
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3843:12: simp made no progress
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3845:10: tactic 'subst' failed, did not find equation for eliminating 'x'
+case inr
+w✝ w : DyckWord
+hw : w ≠ 0
+inside : FiniteQubitDyckPairingPlan (finiteQubitDyckWordInsidePart w)
+outside : FiniteQubitDyckPairingPlan (finiteQubitDyckWordOutsidePart w)
+ihInside : inside.endpoints.Nodup
+ihOutside : outside.endpoints.Nodup
+insideWord : DyckWord := finiteQubitDyckWordInsidePart w
+outsideWord : DyckWord := finiteQubitDyckWordOutsidePart w
+L : ℕ := (↑insideWord).length
+hInsideBound : ∀ a ∈ inside.endpoints, a < (↑insideWord).length
+hOutsideBound : ∀ b ∈ outside.endpoints, b < (↑outsideWord).length
+hInsideShift : (List.map (fun a => a + 1) inside.endpoints).Nodup
+hOutsideShift : (List.map (fun a => a + L + 2) outside.endpoints).Nodup
+hInnerOuterDisjoint :
+  ∀ x ∈ List.map (fun a => a + 1) inside.endpoints, x ∉ List.map (fun a => a + L + 2) outside.endpoints
+hInnerOuter : (List.map (fun a => a + 1) inside.endpoints ++ List.map (fun a => a + L + 2) outside.endpoints).Nodup
+x : ℕ
+hxRest : x ∈ List.map (fun a => a + 1) inside.endpoints ++ List.map (fun a => a + L + 2) outside.endpoints
+hlast : x = L + 1 ∨ x ∈ []
+⊢ False
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3860:20: application type mismatch
+  finiteQubitList_nodup_append_of_disjoint ?m.189529 hInnerOuter
+argument
+  hInnerOuter
 has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3788:12: unknown constant 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3789:8: unknown constant 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3787:10: unsolved goals
-case empty
-w : DyckWord
-⊢ sorry ()
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3795:24: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
-  inside
+  (List.map (fun a => a + 1) inside.endpoints ++ List.map (fun a => a + L + 2) outside.endpoints).Nodup : Prop
+but is expected to have type
+  (List.map (fun a => a + L + 2) outside.endpoints).Nodup : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3860:11: unsolved goals
+w✝ w : DyckWord
+hw : w ≠ 0
+inside : FiniteQubitDyckPairingPlan (finiteQubitDyckWordInsidePart w)
+outside : FiniteQubitDyckPairingPlan (finiteQubitDyckWordOutsidePart w)
+ihInside : inside.endpoints.Nodup
+ihOutside : outside.endpoints.Nodup
+insideWord : DyckWord := finiteQubitDyckWordInsidePart w
+outsideWord : DyckWord := finiteQubitDyckWordOutsidePart w
+L : ℕ := (↑insideWord).length
+hInsideBound : ∀ a ∈ inside.endpoints, a < (↑insideWord).length
+hOutsideBound : ∀ b ∈ outside.endpoints, b < (↑outsideWord).length
+hInsideShift : (List.map (fun a => a + 1) inside.endpoints).Nodup
+hOutsideShift : (List.map (fun a => a + L + 2) outside.endpoints).Nodup
+hInnerOuterDisjoint :
+  ∀ x ∈ List.map (fun a => a + 1) inside.endpoints, x ∉ List.map (fun a => a + L + 2) outside.endpoints
+hInnerOuter : (List.map (fun a => a + 1) inside.endpoints ++ List.map (fun a => a + L + 2) outside.endpoints).Nodup
+hOuterDisjoint :
+  ∀ x ∈ [0, L + 1], x ∉ List.map (fun a => a + 1) inside.endpoints ++ List.map (fun a => a + L + 2) outside.endpoints
+⊢ L ∉ inside.endpoints ∧ (List.map (fun a => a + 1) inside.endpoints).Nodup
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3865:60: unsolved goals
+w✝ w : DyckWord
+hw : w ≠ 0
+inside : FiniteQubitDyckPairingPlan (finiteQubitDyckWordInsidePart w)
+outside : FiniteQubitDyckPairingPlan (finiteQubitDyckWordOutsidePart w)
+ihInside : inside.endpoints.Nodup
+ihOutside : outside.endpoints.Nodup
+insideWord : DyckWord := finiteQubitDyckWordInsidePart w
+outsideWord : DyckWord := finiteQubitDyckWordOutsidePart w
+L : ℕ := (↑insideWord).length
+hInsideBound : ∀ a ∈ inside.endpoints, a < (↑insideWord).length
+hOutsideBound : ∀ b ∈ outside.endpoints, b < (↑outsideWord).length
+hInsideShift : (List.map (fun a => a + 1) inside.endpoints).Nodup
+hOutsideShift : (List.map (fun a => a + L + 2) outside.endpoints).Nodup
+hInnerOuterDisjoint :
+  ∀ x ∈ List.map (fun a => a + 1) inside.endpoints, x ∉ List.map (fun a => a + L + 2) outside.endpoints
+hInnerOuter : (List.map (fun a => a + 1) inside.endpoints ++ List.map (fun a => a + L + 2) outside.endpoints).Nodup
+hOuterDisjoint :
+  ∀ x ∈ [0, L + 1], x ∉ List.map (fun a => a + 1) inside.endpoints ++ List.map (fun a => a + L + 2) outside.endpoints
+hAll :
+  ([0, L + 1] ++ List.map (fun a => a + 1) inside.endpoints ++ List.map (fun a => a + L + 2) outside.endpoints).Nodup
+⊢ List.flatMap (fun q => [q.1, q.2]) (List.map (fun p => (p.1 + 1, p.2 + 1)) inside.pairs) ++
+      List.flatMap (fun q => [q.1, q.2])
+        (List.map
+          (fun p =>
+            (p.1 + ((↑(finiteQubitDyckWordInsidePart w)).length + 2),
+              p.2 + ((↑(finiteQubitDyckWordInsidePart w)).length + 2)))
+          outside.pairs) =
+    List.map (fun a => a + 1) (List.flatMap (fun q => [q.1, q.2]) inside.pairs) ++
+      List.map (fun a => a + (↑(finiteQubitDyckWordInsidePart w)).length + 2)
+        (List.flatMap (fun q => [q.1, q.2]) outside.pairs)
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3896:10: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3955:17: application type mismatch
+  Or.inl hleft
+argument
+  hleft
 has type
-  FiniteQubitDyckPairingPlan (finiteQubitDyckWordInsidePart w)
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3799:24: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
-  outside
+  i = q.1 : Prop
+but is expected to have type
+  q.1 = i : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3956:17: application type mismatch
+  Or.inr hright
+argument
+  hright
 has type
-  FiniteQubitDyckPairingPlan (finiteQubitDyckWordOutsidePart w)
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3803:11: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
-  inside
+  i = q.2 ∨ i ∈ [] : Prop
+but is expected to have type
+  q.2 = i : Prop
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3990:8: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3995:10: type mismatch
+  LT.lt.trans_eq hbound.right hword
 has type
-  FiniteQubitDyckPairingPlan (finiteQubitDyckWordInsidePart w)
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3810:11: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
-  outside
+  q.2 < 2 * w.semilength : Prop
+but is expected to have type
+  (if q.1 = ↑i then q.2 else q.1) < (↑w).length : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3997:10: type mismatch
+  LT.lt.trans_eq hbound.left hword
 has type
-  FiniteQubitDyckPairingPlan (finiteQubitDyckWordOutsidePart w)
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3817:24: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
-  inside
-has type
-  FiniteQubitDyckPairingPlan (finiteQubitDyckWordInsidePart w)
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3818:16: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
-  outside
-has type
-  FiniteQubitDyckPairingPlan (finiteQubitDyckWordOutsidePart w)
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3887:4: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3890:4: simp made no progress
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3910:14: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3911:18: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3910:37: unsolved goals
+  q.1 < 2 * w.semilength : Prop
+but is expected to have type
+  (if q.1 = ↑i then q.2 else q.1) < (↑w).length : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4015:2: unsolved goals
+case inr.h
 w : DyckWord
 p : FiniteQubitDyckPairingPlan w
-i : ℕ
-hi : i < 2 * w.semilength
-⊢ ∃! x, x ∈ sorry ∧ x = i
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3944:13: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3945:18: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3944:58: unsolved goals
-w : DyckWord
-p : FiniteQubitDyckPairingPlan w
-i : ℕ
-hi : i < 2 * w.semilength
-⊢ ∃ q ∈ sorry, finiteQubitDyckPairContains q i
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3963:5: unknown identifier 'finiteQubitDyckPairingPlan_exists_pair_containing'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3970:48: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3974:5: unknown identifier 'finiteQubitDyckPairingPlan_exists_pair_containing'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3985:17: unknown identifier 'finiteQubitDyckPairingPlan_chosenPair_spec'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3984:4: unsolved goals
+i : Fin (2 * w.semilength)
+hq :
+  finiteQubitDyckPairingPlan_chosenPair p i ∈ p.pairs ∧
+    finiteQubitDyckPairContains (finiteQubitDyckPairingPlan_chosenPair p i) ↑i
+hright : (finiteQubitDyckPairingPlan_chosenPair p i).2 = ↑i
+⊢ (finiteQubitDyckPairingPlan_chosenPair p i).1 = ↑i → ↑i = (finiteQubitDyckPairingPlan_chosenPair p i).1
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4033:21: tactic 'cases' failed, nested error:
+dependent elimination failed, failed to solve equation
+  List.map
+      (fun p =>
+        (p.1 + ((↑(finiteQubitDyckWordInsidePart w)).length + 2),
+          p.2 + ((↑(finiteQubitDyckWordInsidePart w)).length + 2)))
+      outside.pairs =
+    q :: hinside
+at case List.Mem.head
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4067:18: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  (finiteQubitDyckPairingPlan_chosenPair p i).1
+case inl.intro
 w : DyckWord
 p : FiniteQubitDyckPairingPlan w
 i : Fin (2 * w.semilength)
 q : ℕ × ℕ := finiteQubitDyckPairingPlan_chosenPair p i
-⊢ (if q.1 = ↑i then q.2 else q.1) < 2 * w.semilength
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4011:13: unknown identifier 'finiteQubitDyckPairingPlan_chosenPair_spec'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4009:59: unsolved goals
-w : DyckWord
-p : FiniteQubitDyckPairingPlan w
-i : Fin (2 * w.semilength)
-⊢ (finiteQubitDyckPairingPlan_chosenPair p i).1 = ↑i ∧
-      (if (finiteQubitDyckPairingPlan_chosenPair p i).1 = ↑i then (finiteQubitDyckPairingPlan_chosenPair p i).2
-        else (finiteQubitDyckPairingPlan_chosenPair p i).1) =
-        (finiteQubitDyckPairingPlan_chosenPair p i).2 ∨
-    (finiteQubitDyckPairingPlan_chosenPair p i).2 = ↑i ∧
-      (if (finiteQubitDyckPairingPlan_chosenPair p i).1 = ↑i then (finiteQubitDyckPairingPlan_chosenPair p i).2
-        else (finiteQubitDyckPairingPlan_chosenPair p i).1) =
-        (finiteQubitDyckPairingPlan_chosenPair p i).1
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4023:10: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4023:19: invalid field notation, type is not of the form (C ...) where C is a constant
-  q
-has type
-  ?m.207124
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4023:25: invalid field notation, type is not of the form (C ...) where C is a constant
-  q
-has type
-  ?m.207124
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4026:12: unknown constant 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4025:10: unsolved goals
-case empty
-w : DyckWord
-⊢ ∀ q ∈ sorry (), ?m.208440 FiniteQubitDyckPairingPlan.empty q < ?m.208441 FiniteQubitDyckPairingPlan.empty q
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4031:17: unknown constant 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4031:6: simp made no progress
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4061:17: unknown identifier 'finiteQubitDyckPairingPlan_chosenPair_spec'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4059:56: unsolved goals
+hqmem : finiteQubitDyckPairingPlan_chosenPair p i ∈ p.pairs
+hord : q.1 < q.2
+hleft : (finiteQubitDyckPairingPlan_chosenPair p i).1 = ↑i
+hpartner : ↑(finiteQubitDyckPairingPlan_partner p i) = (finiteQubitDyckPairingPlan_chosenPair p i).2
+⊢ (finiteQubitDyckPairingPlan_chosenPair p i).2 ≠ ↑i
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4069:18: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  (finiteQubitDyckPairingPlan_chosenPair p i).2
+case inr.intro
 w : DyckWord
 p : FiniteQubitDyckPairingPlan w
 i : Fin (2 * w.semilength)
 q : ℕ × ℕ := finiteQubitDyckPairingPlan_chosenPair p i
-⊢ ↑(finiteQubitDyckPairingPlan_partner p i) ≠ ↑i
+hqmem : finiteQubitDyckPairingPlan_chosenPair p i ∈ p.pairs
+hord : q.1 < q.2
+hright : (finiteQubitDyckPairingPlan_chosenPair p i).2 = ↑i
+hpartner : ↑(finiteQubitDyckPairingPlan_partner p i) = (finiteQubitDyckPairingPlan_chosenPair p i).1
+⊢ (finiteQubitDyckPairingPlan_chosenPair p i).1 ≠ ↑i
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4112:38: application type mismatch
   hdisjoint x
 argument
@@ -1515,7 +1563,7 @@ argument
 has type
   β : Type u_2
 but is expected to have type
-  ?m.219272 ∈ f c : Prop
+  ?m.188896 ∈ f c : Prop
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4118:38: application type mismatch
   hdisjoint x
 argument
@@ -1523,122 +1571,105 @@ argument
 has type
   β : Type u_2
 but is expected to have type
-  ?m.220190 ∈ f c : Prop
+  ?m.189814 ∈ f c : Prop
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4119:16: function expected at
   ih htail hac hbc
 term has type
   a = b
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4127:14: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4127:33: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4133:7: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4134:11: unknown constant 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4137:11: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4156:10: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4157:5: unknown identifier 'finiteQubitDyckPairingPlan_chosenPair_spec'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4152:54: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4138:4: type mismatch, term
+  hqi
+after simplification has type
+  q.1 = i ∨ q.2 = i : Prop
+but is expected to have type
+  ?m.188637 = q.1 ∨ ?m.188637 = q.2 : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4139:4: type mismatch, term
+  hri
+after simplification has type
+  r.1 = i ∨ r.2 = i : Prop
+but is expected to have type
+  ?m.188637 = r.1 ∨ ?m.188637 = r.2 : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4131:13: unsolved goals
+w : DyckWord
+p : FiniteQubitDyckPairingPlan w
+q r : ℕ × ℕ
+hq : q ∈ p.pairs
+hr : r ∈ p.pairs
+i : ℕ
+hqi : finiteQubitDyckPairContains q i
+hri : finiteQubitDyckPairContains r i
+hflat : (List.flatMap (fun s => [s.1, s.2]) p.pairs).Nodup
+⊢ ℕ
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4189:24: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  q.1
 w : DyckWord
 p : FiniteQubitDyckPairingPlan w
 i : Fin (2 * w.semilength)
 q : ℕ × ℕ := finiteQubitDyckPairingPlan_chosenPair p i
 j : Fin (2 * w.semilength) := finiteQubitDyckPairingPlan_partner p i
-⊢ finiteQubitDyckPairingPlan_partner p (finiteQubitDyckPairingPlan_partner p i) = i
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4214:10: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4214:25: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4218:12: unknown constant 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4217:10: unsolved goals
-case empty
+hqmem : q ∈ p.pairs
+hqi : finiteQubitDyckPairContains q ↑i
+hqj : finiteQubitDyckPairContains q ↑j
+hchosen : finiteQubitDyckPairingPlan_chosenPair p j = q
+hne : ↑j ≠ ↑i
+hleft : (finiteQubitDyckPairingPlan_chosenPair p i).1 = ↑i
+hj : ↑(finiteQubitDyckPairingPlan_partner p i) = (finiteQubitDyckPairingPlan_chosenPair p i).2
+heq : q.1 = ↑j
+⊢ ↑j = ↑i
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4187:2: unsolved goals
+case h.inl.intro
 w : DyckWord
-⊢ ∀ (a b : ℕ),
-    (a, b) ∈ sorry () → ∀ (a_2 b_1 : ℕ), (a_2, b_1) ∈ sorry () → ¬finiteQubitDyckPairs_cross (a, b) (a_2, b_1)
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4224:16: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-  inside
-has type
-  FiniteQubitDyckPairingPlan (finiteQubitDyckWordInsidePart w)
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4225:12: invalid field notation, type is not of the form (C ...) where C is a constant
-  a
-has type
-  ?m.253537
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4226:14: invalid field notation, type is not of the form (C ...) where C is a constant
-  a
-has type
-  ?m.253537
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4227:8: unknown identifier 'finiteQubitDyckPairingPlan_pairs_endpoint_lt_length'
+p : FiniteQubitDyckPairingPlan w
+i : Fin (2 * w.semilength)
+q : ℕ × ℕ := finiteQubitDyckPairingPlan_chosenPair p i
+j : Fin (2 * w.semilength) := finiteQubitDyckPairingPlan_partner p i
+hqmem : q ∈ p.pairs
+hqi : finiteQubitDyckPairContains q ↑i
+hqj : finiteQubitDyckPairContains q ↑j
+hchosen : finiteQubitDyckPairingPlan_chosenPair p j = q
+hne : ↑j ≠ ↑i
+hleft : (finiteQubitDyckPairingPlan_chosenPair p i).1 = ↑i
+hj : ↑(finiteQubitDyckPairingPlan_partner p i) = (finiteQubitDyckPairingPlan_chosenPair p i).2
+hneq : q.1 ≠ ↑j
+⊢ ↑i = ↑(finiteQubitDyckPairingPlan_partner p i) → (finiteQubitDyckPairingPlan_chosenPair p i).2 = ↑i
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4236:21: tactic 'cases' failed, nested error:
+dependent elimination failed, failed to solve equation
+  List.map
+      (fun p =>
+        (p.1 + ((↑(finiteQubitDyckWordInsidePart w)).length + 2),
+          p.2 + ((↑(finiteQubitDyckWordInsidePart w)).length + 2)))
+      outside.pairs =
+    q :: hqInside
+at case List.Mem.head
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4347:29: unknown identifier 'U'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4357:4: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4360:12: unknown constant 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4359:10: unsolved goals
-case empty
-w : DyckWord
-⊢ sorry () = []
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4367:8: don't know how to synthesize implicit argument 'D'
+  @finiteQubitDyckWord_firstReturn_list_decomposition ?m.190607 ?m.190608 w hw
+context:
+w✝ w : DyckWord
+hw : w ≠ 0
+inside : FiniteQubitDyckPairingPlan (finiteQubitDyckWordInsidePart w)
+outside : FiniteQubitDyckPairingPlan (finiteQubitDyckWordOutsidePart w)
+ihInside : List.map Prod.fst inside.pairs = finiteQubitDyckWordUPositions (finiteQubitDyckWordInsidePart w)
+ihOutside : List.map Prod.fst outside.pairs = finiteQubitDyckWordUPositions (finiteQubitDyckWordOutsidePart w)
+insideWord : DyckWord := finiteQubitDyckWordInsidePart w
+outsideWord : DyckWord := finiteQubitDyckWordOutsidePart w
+⊢ DyckStep
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4367:8: don't know how to synthesize implicit argument 'U'
+  @finiteQubitDyckWord_firstReturn_list_decomposition ?m.190607 ?m.190608 w hw
+context:
+w✝ w : DyckWord
+hw : w ≠ 0
+inside : FiniteQubitDyckPairingPlan (finiteQubitDyckWordInsidePart w)
+outside : FiniteQubitDyckPairingPlan (finiteQubitDyckWordOutsidePart w)
+ihInside : List.map Prod.fst inside.pairs = finiteQubitDyckWordUPositions (finiteQubitDyckWordInsidePart w)
+ihOutside : List.map Prod.fst outside.pairs = finiteQubitDyckWordUPositions (finiteQubitDyckWordOutsidePart w)
+insideWord : DyckWord := finiteQubitDyckWordInsidePart w
+outsideWord : DyckWord := finiteQubitDyckWordOutsidePart w
+⊢ DyckStep
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4366:11: failed to infer 'have' declaration type
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4360:6: declaration uses 'sorry'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4435:3: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4437:4: type mismatch
-  i.isLt
-has type
-  ↑i < 2 * w.semilength : Prop
-but is expected to have type
-  ?m.256774 (2 * DyckWord.semilength ?m.256896) ↑i : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4441:23: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4439:18: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4441:10: type mismatch
-  i.isLt
-has type
-  ↑i < 2 * w.semilength : Prop
-but is expected to have type
-  ?m.257127 (2 * DyckWord.semilength ?m.257673) ↑i : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4458:6: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4461:6: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4460:8: type mismatch
-  i.isLt
-has type
-  ↑i < 2 * w.semilength : Prop
-but is expected to have type
-  ?m.260529 (2 * DyckWord.semilength ?m.260892) ↑i : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4463:8: type mismatch
-  j.isLt
-has type
-  ↑j < 2 * w.semilength : Prop
-but is expected to have type
-  ?m.260610 (2 * DyckWord.semilength ?m.261022) ↑j : Prop
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4446:8: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4464:9: unknown constant 'List.get_inj_iff'
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4513:6: omega could not prove the goal:
 a possible counterexample may satisfy the constraints
   d ≥ 0
@@ -1652,37 +1683,6 @@ where
  b := ↑j
  c := ↑[][j].1
  d := ↑(List.flatMap (fun q => [q.1, q.2]) [])[2 * j]
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4551:7: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4553:8: type mismatch
-  j.isLt
-has type
-  ↑j < w.semilength : Prop
-but is expected to have type
-  ?m.264280 (DyckWord.semilength ?m.264414) ↑j : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4560:27: invalid field 'endpoints', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.endpoints'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4562:4: omega could not prove the goal:
-a possible counterexample may satisfy the constraints
-  c ≥ 0
-  b ≥ 0
-  a ≥ 0
-  a - b ≥ 0
-  a - c ≤ -1
-where
- a := ↑↑j
- b := ↑(DyckWord.semilength ?m.264916)
- c := ↑w.semilength
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4564:46: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4559:2: declaration uses 'sorry'
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4563:2: declaration uses 'sorry'
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4592:6: omega could not prove the goal:
 a possible counterexample may satisfy the constraints
   d ≥ 0
@@ -1696,39 +1696,17 @@ where
  b := ↑j
  c := ↑[][j].2
  d := ↑(List.flatMap (fun q => [q.1, q.2]) [])[2 * j + 1]
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4613:7: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4615:8: type mismatch
-  j.isLt
-has type
-  ↑j < w.semilength : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4622:2: type mismatch, term
+  finiteQubitList_flatMap_pair_right_getElem p.pairs (↑j)
+    (Eq.mpr (id (congrArg (fun _a => ↑j < _a) (finiteQubitDyckPairingPlan_pairs_length p))) j.isLt)
+after simplification has type
+  (List.flatMap (fun q => [q.1, q.2]) p.pairs)[2 * ↑j + 1] = p.pairs[↑j].2 : Prop
 but is expected to have type
-  ?m.267883 (DyckWord.semilength ?m.268017) ↑j : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4623:47: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4621:2: declaration uses 'sorry'
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4622:2: declaration uses 'sorry'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4652:29: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4650:9: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4652:10: type mismatch
-  j.isLt
-has type
-  ↑j < w.semilength : Prop
-but is expected to have type
-  ?m.269000 (DyckWord.semilength ?m.269559) ↑j : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4665:25: invalid field 'pairs', the environment does not contain 'CRPCRD.FiniteQubitDyckPairingPlan.pairs'
-  p
-has type
-  FiniteQubitDyckPairingPlan w
+  (List.flatMap (fun q => [q.1, q.2]) p.pairs)[1 + 2 * ↑j] = p.pairs[↑j].2 : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4659:17: unknown identifier 'i.val'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4668:11: tactic 'cases' failed, nested error:
+dependent elimination failed, failed to solve equation
+  i.1 = (List.map Prod.fst p.pairs).get n
+at case Eq.refl
 error: Lean exited with code 1
-⣾ [6775/6809] Running CRPCRD.FiniteQubitPauliTensor (+ 4 more)
+⢿ [6802/6809] Running CRPCRD.FiniteQubitPauliTensor (+ 3 more)
