@@ -172,32 +172,24 @@ theorem finiteQubitWeightSubspace_eq_coordinate_sum
   funext y
   by_cases hy : finiteQubitOneCount n y = m
   · let x₀ : finiteQubitWeightIndex n m := ⟨y, hy⟩
-    calc
-      v.1 y =
-          ∑ x : finiteQubitWeightIndex n m,
-            v.1 x.1 • finiteQubitWeightBasisVector x y := by
-        rw [Finset.sum_eq_single x₀]
-        · simp [x₀, finiteQubitWeightBasisVector]
-        · intro x hx hne
-          have hxy : y ≠ x.1 := by
-            intro h
-            apply hne
-            exact Subtype.ext h.symm
-          simp [finiteQubitWeightBasisVector, hxy]
-        · simp [x₀]
-  ·
-    have hv : v.1 y = 0 := v.2 y hy
-    calc
-      v.1 y = 0 := hv
-      _ = ∑ x : finiteQubitWeightIndex n m,
-            v.1 x.1 • finiteQubitWeightBasisVector x y := by
-        symm
-        apply Finset.sum_eq_zero
-        intro x hx
-        by_cases hxy : y = x.1
-        · subst y
-          exact (hy x.2).elim
-        · simp [finiteQubitWeightBasisVector, hxy]
+    rw [Finset.sum_eq_single x₀]
+    · simp [x₀, finiteQubitWeightBasisVector]
+    · intro x hx hne
+      have hxy : y ≠ x.1 := by
+        intro h
+        apply hne
+        exact Subtype.ext h.symm
+      simp [finiteQubitWeightBasisVector, hxy]
+    · simp [x₀]
+  · have hv : v.1 y = 0 := v.2 y hy
+    rw [hv]
+    symm
+    apply Finset.sum_eq_zero
+    intro x hx
+    by_cases hxy : y = x.1
+    · subst y
+      exact (hy x.2).elim
+    · simp [finiteQubitWeightBasisVector, hxy]
 
 /-- The coordinate delta vectors span the entire m-th weight subspace. -/
 theorem finiteQubitWeightBasisVector_span
