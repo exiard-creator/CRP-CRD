@@ -621,12 +621,19 @@ theorem finiteQubitZeroCount_add_oneCount
   rw [← Finset.card_union_of_disjoint hdisj, hunion]
   simp
 
-/-- H acts by the scalar 2k−2m on the m-th weight layer
-of a 2k-qubit system. -/
+/-- The signed ladder weight is the zero-count minus one-count
+value on the m-th layer. It is integer-valued because it is negative
+above the middle layer; using Nat subtraction here would truncate it. -/
+def finiteQubitWeightEigenvalue (k m : Nat) : ℤ :=
+  (2 * (k : ℤ)) - 2 * (m : ℤ)
+
+/-- H acts by the signed scalar 2k−2m on the m-th weight layer
+of a 2k-qubit system. The eigenvalue is represented in ℤ so that
+weights above the middle layer remain negative. -/
 theorem finiteQubitLadderH_weight_subspace
     {k m : Nat} (w : finiteQubitWeightSubspace (2 * k) m) :
     finiteQubitLadderH (2 * k) w.1 =
-      ((2 * k - 2 * m : Nat) : ℂ) • w.1 := by
+      ((finiteQubitWeightEigenvalue k m : ℤ) : ℂ) • w.1 := by
   funext x
   by_cases hx : finiteQubitOneCount (2 * k) x = m
   · have hcount := finiteQubitZeroCount_add_oneCount x
@@ -637,12 +644,11 @@ theorem finiteQubitLadderH_weight_subspace
     have hcoeff :
         ((finiteQubitZeroCount (2 * k) x : ℂ) -
           (finiteQubitOneCount (2 * k) x : ℂ)) =
-          ((2 * k - 2 * m : Nat) : ℂ) := by
+          ((finiteQubitWeightEigenvalue k m : ℤ) : ℂ) := by
       rw [hzero, hx]
-      have hnat : (2 * k - m) - m = 2 * k - 2 * m := by omega
-      have hmle : m ≤ 2 * k - m := by omega
-      rw [Nat.cast_sub hmle]
-      exact_mod_cast hnat
+      simp only [finiteQubitWeightEigenvalue]
+      push_cast
+      ring
     simp [finiteQubitLadderH, hcoeff, smul_eq_mul]
   · have hw := w.2 x hx
     simp [finiteQubitLadderH, hw, smul_eq_mul]
@@ -947,7 +953,7 @@ theorem finiteQubitLadderHE_commutator
   funext x
   simp only [finiteQubitLadderH, finiteQubitLadderE, Pi.sub_apply,
     Pi.smul_apply, smul_eq_mul]
-  rw [← Finset.sum_sub_distrib, smul_eq_mul, ← Finset.mul_sum]
+  rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
   intro i hi
   by_cases h : x i = 0
@@ -993,7 +999,7 @@ theorem finiteQubitLadderHF_commutator
   funext x
   simp only [finiteQubitLadderH, finiteQubitLadderF, Pi.sub_apply,
     Pi.smul_apply, smul_eq_mul]
-  rw [← Finset.sum_sub_distrib, smul_eq_mul, ← Finset.mul_sum]
+  rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
   intro i hi
   by_cases h : x i = 1
@@ -1017,6 +1023,9 @@ theorem finiteQubitLadderEF_doubleSum
           else 0
         else 0 := by
   simp only [finiteQubitLadderE, finiteQubitLadderF]
+  apply Finset.sum_congr rfl
+  intro i hi
+  by_cases hxi : x i = 0 <;> simp [hxi]
 
 /-- Expand F(E v) at a component into its ordered pair of site indices. -/
 theorem finiteQubitLadderFE_doubleSum
@@ -1030,6 +1039,9 @@ theorem finiteQubitLadderFE_doubleSum
           else 0
         else 0 := by
   simp only [finiteQubitLadderE, finiteQubitLadderF]
+  apply Finset.sum_congr rfl
+  intro j hj
+  by_cases hxj : x j = 1 <;> simp [hxj]
 
 /-- For distinct sites, the mixed zero/one transition in E(F v)
 equals the corresponding transition in F(E v). This is the
@@ -1997,7 +2009,7 @@ noncomputable def finiteQubitMiddleWeightInfinitesimalInvariantSubspace
           finiteQubitLadderH (2 * k) v.1 +
             finiteQubitLadderH (2 * k) w.1 := by
         funext x
-        simp [finiteQubitLadderH, add_mul]
+        simp only [finiteQubitLadderH, Pi.add_apply, mul_add]
       change finiteQubitLadderH (2 * k) (v.1 + w.1) = 0
       rw [hadd, hv.2.2, hw.2.2, add_zero]
   smul_mem' := by
