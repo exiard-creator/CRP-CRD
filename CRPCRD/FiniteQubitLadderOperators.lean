@@ -957,7 +957,6 @@ theorem finiteQubitLadderHE_commutator
     Pi.smul_apply, smul_eq_mul]
   simp_rw [Finset.mul_sum]
   rw [← Finset.sum_sub_distrib]
-  rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i hi
   by_cases h : x i = 0
@@ -1005,7 +1004,6 @@ theorem finiteQubitLadderHF_commutator
     Pi.smul_apply, smul_eq_mul]
   simp_rw [Finset.mul_sum]
   rw [← Finset.sum_sub_distrib]
-  rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i hi
   by_cases h : x i = 1
@@ -1296,7 +1294,12 @@ theorem finiteQubitLadderF_injective_on_weight
           (finiteQubitInnerProduct (2 * k) w.1 w.1).re := by
     have hreal := congrArg Complex.re hid
     rw [hF] at hreal
-    rw [hscalar] at hreal
+    have hzero :
+        finiteQubitInnerProduct (2 * k)
+          (0 : FiniteQubitBitString (2 * k) → ℂ)
+          (0 : FiniteQubitBitString (2 * k) → ℂ) = 0 := by
+      simp [finiteQubitInnerProduct]
+    rw [hzero, hscalar] at hreal
     simpa only [Complex.sub_re, Complex.zero_re] using hreal
   have hEnonneg :
       0 ≤ (finiteQubitInnerProduct (2 * k)
@@ -4011,13 +4014,14 @@ theorem finiteQubitList_nodup_append_of_disjoint
       change (a :: (xs ++ ys)).Nodup
       simp only [List.nodup_cons]
       rcases hxs with ⟨ha, hxs⟩
-      refine ⟨?_, ih hxs ?_⟩
-      · intro hmem
-        rcases List.mem_append.mp hmem with hmem | hmem
-        · exact ha hmem
-        · exact hdis a (by simp) hmem
-      · intro x hx
+      have hdis' : ∀ x, x ∈ xs → x ∉ ys := by
+        intro x hx
         exact hdis x (by simp [hx])
+      refine ⟨?_, ih hxs hdis'⟩
+      intro hmem
+      rcases List.mem_append.mp hmem with hmem | hmem
+      · exact ha hmem
+      · exact hdis a (by simp) hmem
 
 /-- The complete endpoint list of every recursive Dyck pairing plan
 contains each position exactly once. UNVERIFIED: pending the user's
