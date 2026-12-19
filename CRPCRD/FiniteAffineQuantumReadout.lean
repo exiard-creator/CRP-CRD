@@ -373,10 +373,18 @@ theorem finiteMatrixUnit_polarization
   let ej : ι → ℂ := Pi.single j 1
   rw [finiteVecMulVec_real_polarization,
     finiteVecMulVec_phase_polarization]
-  ext a b
-  simp [Matrix.vecMulVec, Matrix.stdBasisMatrix, ei, ej,
-    Pi.single_apply, Complex.I_sq]
-  ring
+  by_cases hij : i = j
+  · subst j
+    ext a b
+    by_cases ha : a = i <;> by_cases hb : b = i <;>
+      simp [Matrix.vecMulVec, Matrix.stdBasisMatrix, ei, ej,
+        Pi.single_apply, ha, hb, Complex.I_sq] <;> ring
+  · have hji : j ≠ i := Ne.symm hij
+    ext a b
+    by_cases hai : a = i <;> by_cases haj : a = j <;>
+      by_cases hbi : b = i <;> by_cases hbj : b = j <;>
+      simp_all [Matrix.vecMulVec, Matrix.stdBasisMatrix, ei, ej,
+        Pi.single_apply, Complex.I_sq] <;> ring
 
 /-- Two complex-linear readouts agreeing on every pure rank-one
 projector agree on every matrix. This is the finite-dimensional
