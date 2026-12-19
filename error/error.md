@@ -439,7 +439,7 @@ warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:588:2: 'change
     ∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)), ((v x).re ^ 2 + (v x).im ^ 2)' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:651:6: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:647:57: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:647:57: unsolved goals
 k m : ℕ
 w : ↥(finiteQubitWeightSubspace (2 * k) m)
 x : FiniteQubitBitString (2 * k)
@@ -447,27 +447,27 @@ hx : finiteQubitOneCount (2 * k) x = m
 hcount : finiteQubitZeroCount (2 * k) x + finiteQubitOneCount (2 * k) x = 2 * k
 hzero : finiteQubitZeroCount (2 * k) x = 2 * k - m
 ⊢ ↑(k * 2 - m) - ↑m = -(↑m * 2) + ↑k * 2
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:811:4: type mismatch, term
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:811:4: type mismatch, term
   Ne.symm (hpair j)
 after simplification has type
   ¬x ⟨2 * ↑j + 1, ⋯⟩ = x ⟨2 * ↑j, ⋯⟩ : Prop
 but is expected to have type
   ¬x ⟨1 + 2 * ↑j, ⋯⟩ = x ⟨2 * ↑j, ⋯⟩ : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:813:4: type mismatch, term
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:813:4: type mismatch, term
   hpair j
 after simplification has type
   ¬x ⟨2 * ↑j, ⋯⟩ = x ⟨2 * ↑j + 1, ⋯⟩ : Prop
 but is expected to have type
   ¬x ⟨2 * ↑j, ⋯⟩ = x ⟨1 + 2 * ↑j, ⋯⟩ : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:833:24: invalid argument, variable is not a proposition or let-declaration
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:833:24: type mismatch, term
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:833:24: invalid argument, variable is not a proposition or let-declaration
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:833:24: type mismatch, term
   hz
 after simplification has type
   hval = 0 : Prop
 but is expected to have type
   x ((finiteQubitPairingPartnerEquiv k) ↑i) = 0 : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:834:8: invalid argument, variable is not a proposition or let-declaration
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:834:8: type mismatch, term
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:834:8: invalid argument, variable is not a proposition or let-declaration
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:834:8: type mismatch, term
   ho
 after simplification has type
   hval = 1 : Prop
@@ -982,8 +982,8 @@ x : B
 hx : f x = ⟨i, ⋯⟩
 hpartner : finiteQubitPerfectPairingPartner P ↑x = i
 ⊢ ↑x = finiteQubitPerfectPairingPartner P i
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3309:35: unexpected token '/--'; expected 'lemma'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3323:8: tactic 'introN' failed, insufficient number of binders
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3309:35: unexpected token '/--'; expected 'lemma'
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3323:8: tactic 'introN' failed, insufficient number of binders
 k : ℕ
 S : Finset (FiniteQubitPerfectPairing k)
 _hnc : ∀ P ∈ S, finiteQubitPerfectPairingNoncrossing P
@@ -1283,11 +1283,11 @@ at case Eq.refl
 error: Lean exited with code 1
 ✖ [6776/6809] Building CRPCRD.FiniteAffineQuantumReadout
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteAffineQuantumReadout.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteAffineQuantumReadout.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteAffineQuantumReadout.c --json
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:105:12: 'change' tactic failed, pattern
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:105:12: 'change' tactic failed, pattern
   R.functional (Matrix.stdBasisMatrix i j (A i j • 1)) = ?m.24984
 is not definitionally equal to target
   R.functional (Matrix.stdBasisMatrix i j (A i j)) = A i j * R.functional (Matrix.stdBasisMatrix i j 1)
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:112:8: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:112:8: application type mismatch
   congrArg (fun B => (B * finiteAffineReadoutEffect R).trace) (Matrix.matrix_eq_sum_stdBasisMatrix A)
 argument
   Matrix.matrix_eq_sum_stdBasisMatrix A
@@ -1295,7 +1295,7 @@ has type
   A = ∑ i, ∑ j, Matrix.stdBasisMatrix i j (A i j) : Prop
 but is expected to have type
   A = A : Prop
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:93:56: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:93:56: unsolved goals
 case calc.step
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -1304,7 +1304,7 @@ R : FiniteAffineQuantumReadout ι
 A : Matrix ι ι ℂ
 ⊢ (A * finiteAffineReadoutEffect R).trace =
     ((∑ i, ∑ j, Matrix.stdBasisMatrix i j (A i j)) * finiteAffineReadoutEffect R).trace
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:126:39: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:126:39: unsolved goals
 case a
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -1314,7 +1314,7 @@ i j : ι
 h : R.functional (Matrix.stdBasisMatrix i j 1)ᴴ = star (R.functional (Matrix.stdBasisMatrix i j 1))
 a b : ι
 ⊢ (if i = b ∧ j = a then 1 else 0) = if j = a ∧ i = b then 1 else 0
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:138:2: tactic 'simp' failed, nested error:
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:138:2: tactic 'simp' failed, nested error:
 maximum recursion depth has been reached
 use `set_option maxRecDepth <num>` to increase limit
 use `set_option diagnostics true` to get diagnostic information
@@ -1327,14 +1327,14 @@ R : FiniteAffineQuantumReadout ι
 h : star ψ ⬝ᵥ finiteAffineReadoutEffect R *ᵥ ψ ≤ star ψ ⬝ᵥ ψ
 ⊢ ∑ x, ∑ i, star ψ x * ((if x = i then 1 else 0) * ψ i) - ∑ x, ∑ i, star ψ x * (finiteAffineReadoutEffect R x i * ψ i) =
     ∑ i, star ψ i * ψ i - ∑ x, ∑ i, star ψ x * (finiteAffineReadoutEffect R x i * ψ i)
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:202:2: type mismatch, term
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:202:2: type mismatch, term
   h
 after simplification has type
   0 ≤ RCLike.re (if i ∈ Finset.univ then ∑ x, star (Pi.single i 1) x * A x i else 0) : Prop
 but is expected to have type
   0 ≤ (A.diag i).re : Prop
 info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:319:57: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:316:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:316:2: unsolved goals
 case pos.a
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -1369,7 +1369,7 @@ info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:325:59: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:325:59: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:325:59: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:325:59: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:320:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:320:2: unsolved goals
 case pos
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -1564,7 +1564,7 @@ haj : ¬a = j
 hbi : ¬b = i
 hbj : ¬b = j
 ⊢ i = a → ¬j = b
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:347:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:347:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   (1 / 4) •
     (Matrix.vecMulVec (Pi.single ?i 1 + Pi.single ?j 1) (star (Pi.single ?i 1 + Pi.single ?j 1)) -
         Matrix.vecMulVec (Pi.single ?i 1 - Pi.single ?j 1) (star (Pi.single ?i 1 - Pi.single ?j 1)) +
@@ -1584,7 +1584,7 @@ hi : i ∈ Finset.univ
 j : ι
 hj : j ∈ Finset.univ
 ⊢ R.functional (Matrix.stdBasisMatrix i j 1) = S.functional (Matrix.stdBasisMatrix i j 1)
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:353:2: 'change' tactic failed, pattern
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:353:2: 'change' tactic failed, pattern
   R.functional (Matrix.stdBasisMatrix i j (A i j • 1)) = S.functional (Matrix.stdBasisMatrix i j (A i j • 1))
 is not definitionally equal to target
   R.functional (Matrix.stdBasisMatrix i j (A i j)) = S.functional (Matrix.stdBasisMatrix i j (A i j))
