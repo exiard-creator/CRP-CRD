@@ -117,7 +117,8 @@ theorem finiteAffineReadoutEffect_isHermitian
   intro i j
   change star (R.functional (Matrix.stdBasisMatrix i j 1)) =
     R.functional (Matrix.stdBasisMatrix j i 1)
-  exact (R.star_compatible (Matrix.stdBasisMatrix i j 1)).symm
+  simpa [Matrix.conjTranspose, Matrix.stdBasisMatrix] using
+    (R.star_compatible (Matrix.stdBasisMatrix i j 1)).symm
 
 /-- The trace pairing with a rank-one pure-state matrix is the
 quadratic Born expression. -/
