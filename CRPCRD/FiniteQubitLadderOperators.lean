@@ -1537,12 +1537,11 @@ theorem finiteQubitStandardPairingSinglet_conditional_sign_flip
   have hrestRight :=
     finiteQubitStandardPairingSinglet_restFactors_update_right
       (k := k) (x := y) (j := j) (a := (0 : Fin 2))
-  have hrestLeft' := by
-    simpa [i₀] using hrestLeft
-  have hrestRight' := by
-    simpa [i₁] using hrestRight
-  rw [hrestLeft'] at hleft
-  rw [hrestRight'] at hright
+  -- Rewrite the factor-at-pair identities themselves. Their right-hand
+  -- products have exactly the update expressions in the rest-factor lemmas;
+  -- rewriting the expanded goal after the pair expansion did not.
+  rw [hrestLeft] at hleft
+  rw [hrestRight] at hright
   rw [hleft, hright]
   change
     (if y i₀ = 1 then
@@ -1594,12 +1593,11 @@ theorem finiteQubitStandardPairingSinglet_E_conditional_sign_flip
   have hrestRight :=
     finiteQubitStandardPairingSinglet_restFactors_update_right
       (k := k) (x := y) (j := j) (a := (1 : Fin 2))
-  have hrestLeft' := by
-    simpa [i₀] using hrestLeft
-  have hrestRight' := by
-    simpa [i₁] using hrestRight
-  rw [hrestLeft'] at hleft
-  rw [hrestRight'] at hright
+  -- Rewrite the factor-at-pair identities themselves. Their right-hand
+  -- products have exactly the update expressions in the rest-factor lemmas;
+  -- rewriting the expanded goal after the pair expansion did not.
+  rw [hrestLeft] at hleft
+  rw [hrestRight] at hright
   rw [hleft, hright]
   change
     (if y i₀ = 0 then
