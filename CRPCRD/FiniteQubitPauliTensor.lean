@@ -68,19 +68,19 @@ theorem finiteQubitPauliY_square {n : ℕ} (site : Fin n)
       by_cases hj : j = site
       · subst j
         simp [h]
-      · simp [Function.update_of_ne (Ne.symm hj)]
+      · simp [Function.update_of_ne hj]
     simp [finiteQubitPauliY, h, hnest, Function.update_self,
       Complex.I_sq, mul_assoc]
-    ring
+    norm_num [Complex.I_sq]
   · have hnest :
         Function.update (Function.update x site true) site false = x := by
       funext j
       by_cases hj : j = site
       · subst j
         simp [h]
-      · simp [Function.update_of_ne (Ne.symm hj)]
+      · simp [Function.update_of_ne hj]
     simp [finiteQubitPauliY, h, hnest, Function.update_self,
       Complex.I_sq, mul_assoc]
-    ring
+    norm_num [Complex.I_sq]
 
 end CRPCRD
