@@ -4496,11 +4496,8 @@ theorem finiteQubitDyckPairingPlan_pairs_noncrossing
             exact Or.inr (Or.inr ⟨b, hb, hqb⟩)
       rcases hqCases with hqOuter | hqInside | hqOutside
       · rcases hrCases with hrOuter | hrInside | hrOutside
-        · have hq1 := congrArg Prod.fst hqOuter
-          have hq2 := congrArg Prod.snd hqOuter
-          have hr1 := congrArg Prod.fst hrOuter
-          have hr2 := congrArg Prod.snd hrOuter
-          rw [hq1, hq2, hr1, hr2]
+        · subst q
+          subst r
           simp [finiteQubitDyckPairs_cross]
         · obtain ⟨a, ha, hqa⟩ := hrInside
           have hb := hInsideBound a ha
