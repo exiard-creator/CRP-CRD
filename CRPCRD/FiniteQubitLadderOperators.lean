@@ -4753,7 +4753,7 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_partner_eq
     have hfinal :
         (finiteQubitPerfectPairingPartner P i).val =
           (P.indexEquiv (j, (1 : Fin 2))).val := by
-      simp [finiteQubitPerfectPairingPartner, P, slot]
+      simp [finiteQubitPerfectPairingPartner, P]
     have hright :=
       finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_right p j
     exact hplan.trans (hright.symm.trans hfinal.symm)
@@ -4773,7 +4773,7 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_partner_eq
     have hfinal :
         (finiteQubitPerfectPairingPartner P i).val =
           (P.indexEquiv (j, (0 : Fin 2))).val := by
-      simp [finiteQubitPerfectPairingPartner, P, slot]
+      simp [finiteQubitPerfectPairingPartner, P]
     have hleft :=
       finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_left p j
     exact hplan.trans (hleft.symm.trans hfinal.symm)

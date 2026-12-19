@@ -1703,7 +1703,7 @@ has type
   P.indexEquiv (P.indexEquiv.symm i) = i : Prop
 but is expected to have type
   P.indexEquiv (j, b) = i : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4749:49: unknown identifier 'slot'
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4749:49: unknown identifier 'slot'
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4748:49: unsolved goals
 w : DyckWord
 p : FiniteQubitDyckPairingPlan w
@@ -1724,7 +1724,7 @@ hplan : ↑(finiteQubitDyckPairingPlan_partner p i) = r.2
         (((finiteQubitDyckPairingPlan_toPerfectPairing p).indexEquiv.symm i).1,
           (Equiv.swap 0 1) ((finiteQubitDyckPairingPlan_toPerfectPairing p).indexEquiv.symm i).2)) =
     ↑((finiteQubitDyckPairingPlan_toPerfectPairing p).indexEquiv (j, 1))
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4769:49: unknown identifier 'slot'
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4769:49: unknown identifier 'slot'
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4768:49: unsolved goals
 w : DyckWord
 p : FiniteQubitDyckPairingPlan w
