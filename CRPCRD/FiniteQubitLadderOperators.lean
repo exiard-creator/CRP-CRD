@@ -2526,9 +2526,9 @@ theorem finiteQubitPerfectPairingDyckWord_pair_bits_ne
     P (P.indexEquiv (j, 0))
   rw [hp0] at hne
   by_cases h : P.indexEquiv (j, 0) < P.indexEquiv (j, 1)
-  · have hnot : ¬ P.indexEquiv (j, 1) < P.indexEquiv (j, 0) :=
-      not_lt_of_ge (le_of_lt h)
-    simp [finiteQubitPerfectPairingDyckWord, hp0, hp1, h, hnot]
+  · have hrev : P.indexEquiv (j, 1) < P.indexEquiv (j, 0) :=
+      lt_of_le_of_ne (le_of_not_gt h) hne
+    simp [finiteQubitPerfectPairingDyckWord, hp0, hp1, h, hrev]
   · have hrev : P.indexEquiv (j, 1) < P.indexEquiv (j, 0) :=
       lt_of_le_of_ne (le_of_not_gt h) hne
     simp [finiteQubitPerfectPairingDyckWord, hp0, hp1, h, hrev]
@@ -3046,10 +3046,11 @@ theorem finiteQubitPerfectPairingNoncrossing_partner_inside_interval
         finiteQubitPerfectPairingPartner P x < i :=
       lt_of_le_of_ne hle hpx_ne_i
     apply hnc
+    have hpxx := finiteQubitPerfectPairingPartner_involutive P x
     exact ⟨finiteQubitPerfectPairingPartner P x, i,
       hlt,
-      by simpa [finiteQubitPerfectPairingPartner_involutive] using hix,
-      by simpa [hp] using hxj⟩
+      by rw [hpxx]; exact hix,
+      by rw [hp]; exact hxj⟩
   · by_contra hnot
     have hle :
         j ≤ finiteQubitPerfectPairingPartner P x :=
@@ -3059,8 +3060,8 @@ theorem finiteQubitPerfectPairingNoncrossing_partner_inside_interval
       lt_of_le_of_ne hle (Ne.symm hpx_ne_j)
     apply hnc
     exact ⟨i, x, hix,
-      by simpa [hp] using hxj,
-      by simpa [hp] using hlt⟩
+      by rw [hp]; exact hxj,
+      hlt⟩
 
 
 /-! ### Endpoint balance on a noncrossing paired interval -/
@@ -3217,8 +3218,9 @@ theorem finiteQubitPerfectPairingNoncrossing_interval_strict_prefix_balance
         (by simpa [hp] using hij)
     obtain ⟨x, hx⟩ := hsurj
       (⟨i, le_rfl, hit, hi_left⟩ : A)
-    have hpartner : finiteQubitPerfectPairingPartner P x.1 = i :=
-      congrArg Subtype.val hx
+    have hpartner : finiteQubitPerfectPairingPartner P x.1 = i := by
+      have hval : (f x).1 = i := congrArg (fun z : A => z.1) hx
+      exact hval
     have hxi : x.1 = j := by
       calc
         x.1 = finiteQubitPerfectPairingPartner P i := by
