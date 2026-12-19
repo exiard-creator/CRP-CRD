@@ -861,7 +861,7 @@ warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:587:2: 'change
   (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)), star (v x) * v x).re =
     ∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)), ((v x).re ^ 2 + (v x).im ^ 2)' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:642:38: omega could not prove the goal:
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:642:38: omega could not prove the goal:
 a possible counterexample may satisfy the constraints
   b ≥ 0
   a ≥ 0
@@ -870,7 +870,7 @@ a possible counterexample may satisfy the constraints
 where
  a := ↑k
  b := ↑(2 * k - m)
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:643:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:643:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ↑(2 * k - m - m)
 k m : ℕ
 w : ↥(finiteQubitWeightSubspace (2 * k) m)
@@ -907,7 +907,7 @@ has type
   x ((finiteQubitPairingPartnerEquiv k) ↑i) = 0 : Prop
 but is expected to have type
   x ((finiteQubitPairingPartnerEquiv k) ↑i) = 1 : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:948:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:948:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ∑ x ∈ ?m.44862, ?m.44863 x - ∑ x ∈ ?m.44862, ?m.44864 x
 case h
 n : ℕ
@@ -921,7 +921,7 @@ x : FiniteQubitBitString n
             v (Function.update x x_1 1)
         else 0) =
     2 • ∑ i, if x i = 0 then v (Function.update x i 1) else 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:994:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:994:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ∑ x ∈ ?m.47683, ?m.47684 x - ∑ x ∈ ?m.47683, ?m.47685 x
 case h
 n : ℕ
@@ -935,7 +935,7 @@ x : FiniteQubitBitString n
             v (Function.update x x_1 0)
         else 0) =
     -2 • ∑ i, if x i = 1 then v (Function.update x i 0) else 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1016:18: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1016:18: unsolved goals
 n : ℕ
 v : FiniteQubitBitString n → ℂ
 x : FiniteQubitBitString n
@@ -947,7 +947,7 @@ x : FiniteQubitBitString n
       ∑ j,
         if x i = 0 then if Function.update x i 1 j = 1 then v (Function.update (Function.update x i 1) j 0) else 0
         else 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1029:18: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1029:18: unsolved goals
 n : ℕ
 v : FiniteQubitBitString n → ℂ
 x : FiniteQubitBitString n
@@ -959,7 +959,7 @@ x : FiniteQubitBitString n
       ∑ i,
         if x j = 1 then if Function.update x j 0 i = 0 then v (Function.update (Function.update x j 0) i 1) else 0
         else 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1094:6: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1094:6: unsolved goals
 case neg.inl.inr
 n : ℕ
 v : FiniteQubitBitString n → ℂ
@@ -971,7 +971,7 @@ hj : ¬x j = 1
 hi' : x i = 0
 hj' : x j = 1
 ⊢ v (Function.update (Function.update x i 1) j 0) - v (Function.update (Function.update x j 0) i 1) = 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1097:4: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1097:4: unsolved goals
 case neg.inl.inr
 n : ℕ
 v : FiniteQubitBitString n → ℂ
@@ -982,7 +982,7 @@ hi : ¬x i = 0
 hi' : x i = 0
 hj' : x j = 1
 ⊢ v (Function.update (Function.update x i 1) j 0) - v (Function.update (Function.update x j 0) i 1) = 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1179:4: invalid 'calc' step, left-hand side is
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1179:4: invalid 'calc' step, left-hand side is
   ∑ i,
     ∑ j,
       ((if x i = 0 then if Function.update x i 1 j = 1 then v (Function.update (Function.update x i 1) j 0) else 0
@@ -1208,7 +1208,7 @@ hv : v ∈ {v | finiteQubitLadderE (2 * k) ↑v = 0 ∧ finiteQubitLadderF (2 * 
 hw : w ∈ {v | finiteQubitLadderE (2 * k) ↑v = 0 ∧ finiteQubitLadderF (2 * k) ↑v = 0 ∧ finiteQubitLadderH (2 * k) ↑v = 0}
 hFadd : finiteQubitLadderF (2 * k) (↑v + ↑w) = finiteQubitLadderF (2 * k) ↑v + finiteQubitLadderF (2 * k) ↑w
 ⊢ finiteQubitLadderF (2 * k) ↑(v + w) = 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1983:46: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1983:46: unsolved goals
 case h
 k : ℕ
 v w : ↥(finiteQubitWeightSubspace (2 * k) k)
@@ -1227,7 +1227,7 @@ hv : v ∈ {v | finiteQubitLadderE (2 * k) ↑v = 0 ∧ finiteQubitLadderF (2 * 
 hw : w ∈ {v | finiteQubitLadderE (2 * k) ↑v = 0 ∧ finiteQubitLadderF (2 * k) ↑v = 0 ∧ finiteQubitLadderH (2 * k) ↑v = 0}
 hadd : finiteQubitLadderH (2 * k) (↑v + ↑w) = finiteQubitLadderH (2 * k) ↑v + finiteQubitLadderH (2 * k) ↑w
 ⊢ finiteQubitLadderH (2 * k) ↑(v + w) = 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1956:15: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1956:15: unsolved goals
 k : ℕ
 ⊢ finiteQubitLadderE (2 * k) 0 = 0 ∧ finiteQubitLadderF (2 * k) 0 = 0 ∧ finiteQubitLadderH (2 * k) 0 = 0
 [x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1996:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
@@ -1322,7 +1322,7 @@ after simplification has type
 but is expected to have type
   {i | ↑i < ↑t ∧ finiteQubitPerfectPairingDyckWord P i = 1}.card ≤
     {i | ↑i < ↑t ∧ finiteQubitPerfectPairingDyckWord P i = 0}.card : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2708:4: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2708:4: unsolved goals
 case pos
 k : ℕ
 w : FiniteQubitBitString (2 * k)
@@ -1330,7 +1330,7 @@ i : Fin (2 * k)
 t₀ : Fin (2 * k + 1) := ⟨↑i, ⋯⟩
 t₁ : Fin (2 * k + 1) := ⟨↑i + 1, ⋯⟩
 ⊢ w i = 0 ↔ i ∈ if w i = 0 then insert i {j | j < i ∧ w j = 0} else {j | j < i ∧ w j = 0}
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2715:6: omega could not prove the goal:
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2715:6: omega could not prove the goal:
 a possible counterexample may satisfy the constraints
   c ≥ 0
   b ≥ 0
@@ -1342,7 +1342,7 @@ where
  a := ↑↑i
  b := ↑↑j
  c := ↑k
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2744:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2744:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   finiteQubitDyckPrefixZeroCount u ⟨↑i + 1, ?m.174710⟩
 k : ℕ
 u v : FiniteQubitBitString (2 * k)
@@ -1351,7 +1351,7 @@ i : Fin (2 * k)
 hu : finiteQubitDyckPrefixZeroCount v ⟨↑i + 1, ⋯⟩ = finiteQubitDyckPrefixZeroCount u ⟨↑i, ⋯⟩ + if u i = 0 then 1 else 0
 hv : finiteQubitDyckPrefixZeroCount v ⟨↑i + 1, ⋯⟩ = finiteQubitDyckPrefixZeroCount v ⟨↑i, ⋯⟩ + if v i = 0 then 1 else 0
 ⊢ (if u i = 0 then 1 else 0) = if v i = 0 then 1 else 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2750:15: unknown identifier 'hv0'
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2750:15: unknown identifier 'hv0'
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2750:2: unsolved goals
 case h.inr
 k : ℕ
@@ -1566,7 +1566,7 @@ dependent elimination failed, failed to solve equation
       outside.pairs =
     q :: hinside
 at case List.Mem.head
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3765:8: tactic 'rewrite' failed, equality or iff proof expected
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3765:8: tactic 'rewrite' failed, equality or iff proof expected
   x = q.2 ∨ x ∈ []
 case intro.intro.inr
 w : DyckWord
@@ -1580,7 +1580,7 @@ hright : x = q.2 ∨ x ∈ []
 ⊢ x < (↑w).length
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3773:20: unused variable `hw`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3817:40: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3817:40: application type mismatch
   hf (Eq.symm hEq)
 argument
   Eq.symm hEq
@@ -1589,8 +1589,8 @@ has type
 but is expected to have type
   f (?m.181304 b) = f ?m.181348 : Prop
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3831:6: simp made no progress
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3913:12: simp made no progress
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3917:12: simp made no progress
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3913:12: simp made no progress
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3917:12: simp made no progress
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3930:60: unsolved goals
 w✝ w : DyckWord
 hw : w ≠ 0
@@ -1624,7 +1624,7 @@ hAll :
         (List.flatMap (fun q => [q.1, q.2]) outside.pairs)
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3961:10: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4021:17: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4021:17: application type mismatch
   Or.inr (Or.symm hright)
 argument
   Or.symm hright
