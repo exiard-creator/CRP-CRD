@@ -820,12 +820,12 @@ x : B
 hx : f x = ⟨i, ⋯⟩
 hpartner : finiteQubitPerfectPairingPartner P ↑x = i
 ⊢ ↑x = finiteQubitPerfectPairingPartner P i
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3448:6: 'change' tactic failed, pattern
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3448:6: 'change' tactic failed, pattern
   ∑ P ∈ l.support, l P • finiteQubitPerfectPairingSinglet (↑P) (finiteQubitPerfectPairingDyckWord ↑Q) = 0
 is not definitionally equal to target
   (Finsupp.linearCombination ℂ fun P => finiteQubitPerfectPairingSinglet ↑P) l (finiteQubitPerfectPairingDyckWord ↑Q) =
     0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3459:6: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3459:6: unsolved goals
 case h₀
 k : ℕ
 S : Finset (FiniteQubitPerfectPairing k)
@@ -854,7 +854,7 @@ hsum : ∑ P ∈ l.support, l P * finiteQubitPerfectPairingSinglet (↑P) (finit
 ⊢ ∀ (a : FiniteQubitPerfectPairing k) (b : a ∈ S),
     ¬l ⟨a, b⟩ = 0 →
       ¬⟨a, b⟩ = Q → l ⟨a, b⟩ = 0 ∨ finiteQubitPerfectPairingSinglet a (finiteQubitPerfectPairingDyckWord ↑Q) = 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3460:16: tactic 'introN' failed, insufficient number of binders
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3460:16: tactic 'introN' failed, insufficient number of binders
 case h₁
 k : ℕ
 S : Finset (FiniteQubitPerfectPairing k)
@@ -882,17 +882,17 @@ hcoord :
 hsum : ∑ P ∈ l.support, l P * finiteQubitPerfectPairingSinglet (↑P) (finiteQubitPerfectPairingDyckWord ↑Q) = 0
 P : Q ∉ l.support
 ⊢ l Q * finiteQubitPerfectPairingSinglet (↑Q) (finiteQubitPerfectPairingDyckWord ↑Q) = 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3462:6: no goals to be solved
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3465:4: type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3462:6: no goals to be solved
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3465:4: type mismatch
   mul_ne_zero hQcoeff hQsinglet hsum
 has type
   False : Prop
 but is expected to have type
   l = 0 : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3471:61: unknown identifier 'hP'
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3471:61: unknown identifier 'hP'
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3472:4: try 'simp at hmem' instead of 'simpa using hmem'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3466:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3466:2: unsolved goals
 case neg.h.refine_2
 k : ℕ
 S : Finset (FiniteQubitPerfectPairing k)
