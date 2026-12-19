@@ -2366,11 +2366,6 @@ theorem finiteQubitPerfectPairingSinglet_eq_relabelled_standard
       ⟨2 * j.val + 1, by omega⟩ := by
     apply Fin.ext
     simp [finiteQubitPairingIndexEquiv_apply]
-    omega
-    omega
-    omega
-    omega
-    omega
   simp [h0, h1, finiteQubitPerfectPairingSiteEquiv_apply]
 
 /-- Every nonzero component of an arbitrary paired singlet has
