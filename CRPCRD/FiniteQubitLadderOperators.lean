@@ -3758,25 +3758,41 @@ theorem finiteQubitDyckPairingPlan_pairs_endpoint_lt_length
               (finiteQubitDyckWordOutsidePart w).toList.length + 2 := by
         omega
       intro q hq
-      simp only [FiniteQubitDyckPairingPlan.pairs,
-        List.mem_append, List.mem_cons, List.not_mem_nil] at hq
-      rcases hq with houter | hinside | houtside
-      · have hq1 := congrArg Prod.fst houter
-        have hq2 := congrArg Prod.snd houter
-        rw [hq1, hq2]
+      change q ∈ [(0, (finiteQubitDyckWordInsidePart w).toList.length + 1)] ++
+        (inside.pairs.map (fun r => (r.1 + 1, r.2 + 1))) ++
+        (outside.pairs.map
+          (fun r => (r.1 + (insideWord.toList.length + 2),
+            r.2 + (insideWord.toList.length + 2)))) at hq
+      rcases List.mem_append.mp hq with houter | hrest
+      · have hqeq : q = (0, insideWord.toList.length + 1) :=
+          List.mem_singleton.mp houter
+        subst q
         constructor <;> simp <;> omega
-      · obtain ⟨r, hr, hqr⟩ := List.mem_map.mp hinside
-        have hrange := ihInside r hr
-        have hq1 := congrArg Prod.fst hqr
-        have hq2 := congrArg Prod.snd hqr
-        rw [hq1, hq2]
-        constructor <;> dsimp <;> omega
-      · obtain ⟨r, hr, hqr⟩ := List.mem_map.mp houtside
-        have hrange := ihOutside r hr
-        have hq1 := congrArg Prod.fst hqr
-        have hq2 := congrArg Prod.snd hqr
-        rw [hq1, hq2]
-        constructor <;> dsimp <;> omega
+      · rcases List.mem_append.mp hrest with hinside | houtside
+        · obtain ⟨r, hr, hqr⟩ := List.mem_map.mp hinside
+          have hrange := ihInside r hr
+          have hq1 : q.1 = r.1 + 1 :=
+            (congrArg Prod.fst hqr).symm
+          have hq2 : q.2 = r.2 + 1 :=
+            (congrArg Prod.snd hqr).symm
+          constructor
+          · rw [hq1]
+            omega
+          · rw [hq2]
+            omega
+        · obtain ⟨r, hr, hqr⟩ := List.mem_map.mp houtside
+          have hrange := ihOutside r hr
+          have hq1 : q.1 =
+              r.1 + (insideWord.toList.length + 2) :=
+            (congrArg Prod.fst hqr).symm
+          have hq2 : q.2 =
+              r.2 + (insideWord.toList.length + 2) :=
+            (congrArg Prod.snd hqr).symm
+          constructor
+          · rw [hq1]
+            omega
+          · rw [hq2]
+            omega
 
 
 /-! ### Total number of endpoints in the recursive pair list
@@ -4107,27 +4123,30 @@ theorem finiteQubitDyckPairingPlan_pairs_ordered
       let insideWord := finiteQubitDyckWordInsidePart w
       let L := insideWord.toList.length
       intro q hq
-      simp only [FiniteQubitDyckPairingPlan.pairs,
-        List.mem_append, List.mem_cons, List.not_mem_nil] at hq
-      rcases hq with houter | hinside | houtside
-      · have hleft := congrArg Prod.fst houter
-        have hright := congrArg Prod.snd houter
-        rw [hleft, hright]
-        omega
-      · obtain ⟨r, hr, hqr⟩ := List.mem_map.mp hinside
-        have hord := ihInside r hr
-        have hleft := congrArg Prod.fst hqr
-        have hright := congrArg Prod.snd hqr
-        rw [hleft, hright]
-        dsimp
-        omega
-      · obtain ⟨r, hr, hqr⟩ := List.mem_map.mp houtside
-        have hord := ihOutside r hr
-        have hleft := congrArg Prod.fst hqr
-        have hright := congrArg Prod.snd hqr
-        rw [hleft, hright]
-        dsimp
-        omega
+      change q ∈ [(0, L + 1)] ++
+        (inside.pairs.map (fun r => (r.1 + 1, r.2 + 1))) ++
+        (outside.pairs.map (fun r => (r.1 + (L + 2), r.2 + (L + 2)))) at hq
+      rcases List.mem_append.mp hq with houter | hrest
+      · have hqeq : q = (0, L + 1) := List.mem_singleton.mp houter
+        subst q
+        simp
+      · rcases List.mem_append.mp hrest with hinside | houtside
+        · obtain ⟨r, hr, hqr⟩ := List.mem_map.mp hinside
+          have hord := ihInside r hr
+          have hleft : q.1 = r.1 + 1 :=
+            (congrArg Prod.fst hqr).symm
+          have hright : q.2 = r.2 + 1 :=
+            (congrArg Prod.snd hqr).symm
+          rw [hleft, hright]
+          omega
+        · obtain ⟨r, hr, hqr⟩ := List.mem_map.mp houtside
+          have hord := ihOutside r hr
+          have hleft : q.1 = r.1 + (L + 2) :=
+            (congrArg Prod.fst hqr).symm
+          have hright : q.2 = r.2 + (L + 2) :=
+            (congrArg Prod.snd hqr).symm
+          rw [hleft, hright]
+          omega
 
 
 /-- The selected partner is precisely the opposite endpoint of the
