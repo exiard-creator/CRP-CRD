@@ -766,13 +766,13 @@ hpair' :
   finiteQubitSiteRelabel (finiteQubitPerfectPairingSiteEquiv P) x ((finiteQubitPairingIndexEquiv k) (j, 0)) ≠
     finiteQubitSiteRelabel (finiteQubitPerfectPairingSiteEquiv P) x ((finiteQubitPairingIndexEquiv k) (j, 1))
 ⊢ x (P.indexEquiv (j, 0)) ≠ x (P.indexEquiv (j, 1))
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3097:18: type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3097:18: type mismatch
   hxj
 has type
   x < j : Prop
 but is expected to have type
   finiteQubitPerfectPairingPartner P (finiteQubitPerfectPairingPartner P x) < j : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3101:19: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3101:19: application type mismatch
   le_of_not_gt hnot
 argument
   hnot
@@ -780,7 +780,7 @@ has type
   ?m.207031 → ?m.207031 : Type ?u.207030
 but is expected to have type
   ¬j > finiteQubitPerfectPairingPartner P x : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3140:20: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3140:20: application type mismatch
   le_of_lt hij
 argument
   hij
