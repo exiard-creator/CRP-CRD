@@ -455,11 +455,11 @@ has type
   star (R.functional (Matrix.stdBasisMatrix i j 1)) = R.functional (Matrix.stdBasisMatrix i j 1)ᴴ : Prop
 but is expected to have type
   star (R.functional (Matrix.stdBasisMatrix i j 1)) = R.functional (Matrix.stdBasisMatrix j i 1) : Prop
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:128:2: tactic 'simp' failed, nested error:
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:128:2: tactic 'simp' failed, nested error:
 maximum recursion depth has been reached
 use `set_option maxRecDepth <num>` to increase limit
 use `set_option diagnostics true` to get diagnostic information
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:165:66: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:165:66: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι

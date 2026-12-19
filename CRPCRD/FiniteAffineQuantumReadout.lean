@@ -118,8 +118,14 @@ theorem finiteAffineReadoutEffect_isHermitian
   intro i j
   change star (R.functional (Matrix.stdBasisMatrix i j 1)) =
     R.functional (Matrix.stdBasisMatrix j i 1)
-  simpa [Matrix.conjTranspose, Matrix.stdBasisMatrix] using
-    (R.star_compatible (Matrix.stdBasisMatrix i j 1)).symm
+  have h := R.star_compatible (Matrix.stdBasisMatrix i j 1)
+  have hmat :
+      (Matrix.stdBasisMatrix i j (1 : ℂ))ᴴ =
+        Matrix.stdBasisMatrix j i 1 := by
+    ext a b
+    simp [Matrix.conjTranspose, Matrix.stdBasisMatrix]
+  rw [hmat] at h
+  exact h.symm
 
 /-- The trace pairing with a rank-one pure-state matrix is the
 quadratic Born expression. -/
@@ -165,7 +171,9 @@ theorem finiteAffineReadoutEffect_complement_posSemidef
         ((1 - finiteAffineReadoutEffect R) *ᵥ ψ) =
       dotProduct (star ψ) ψ -
         dotProduct (star ψ) (finiteAffineReadoutEffect R *ᵥ ψ) := by
-    simp [Matrix.mulVec, dotProduct, Finset.sum_sub_distrib]
+    simp only [Matrix.mulVec, dotProduct, Matrix.sub_apply,
+      Matrix.one_apply, Finset.sum_sub_distrib, sub_mul, mul_sub,
+      Finset.sum_mul, Finset.mul_sum, one_mul]
   rw [hsub]
   exact sub_nonneg.mpr h
 
