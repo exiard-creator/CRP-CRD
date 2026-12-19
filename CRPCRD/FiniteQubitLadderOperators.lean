@@ -790,16 +790,20 @@ theorem finiteQubitPairingPartnerEquiv_ne
         x ⟨2 * j.val + 1, by omega⟩)
     (i : Fin (2 * k)) :
     x (finiteQubitPairingPartnerEquiv k i) ≠ x i := by
-  let p := (finiteQubitPairingIndexEquiv k).symm i
-  have hi : finiteQubitPairingIndexEquiv k p = i :=
-    (finiteQubitPairingIndexEquiv k).apply_symm_apply i
+  let A := finiteQubitPairingIndexEquiv k
+  let B := Equiv.prodCongr (Equiv.refl (Fin k))
+    (Equiv.swap (0 : Fin 2) 1)
+  let p := A.symm i
+  have hi : A p = i := A.apply_symm_apply i
   rcases p with ⟨j, b⟩
-  change finiteQubitPairingIndexEquiv k (j, b) = i at hi
+  change A (j, b) = i at hi
+  change x (A (B (A.symm i))) ≠ x i
   rw [← hi]
+  change x (A (B (j, b))) ≠ x (A (j, b))
   fin_cases b
-  · simpa [finiteQubitPairingPartnerEquiv, Equiv.trans_apply,
+  · simpa [A, B, Equiv.prodCongr_apply,
       finiteQubitPairingIndexEquiv_apply] using (hpair j).symm
-  · simpa [finiteQubitPairingPartnerEquiv, Equiv.trans_apply,
+  · simpa [A, B, Equiv.prodCongr_apply,
       finiteQubitPairingIndexEquiv_apply] using hpair j
 
 /-- Under the opposite-bit condition, zero positions and one positions
