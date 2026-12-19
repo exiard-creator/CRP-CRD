@@ -3823,9 +3823,9 @@ theorem finiteQubitDyckPairingPlan_pairs_endpoint_lt_length
       let insideWord := finiteQubitDyckWordInsidePart w
       have hparts :
           w.toList.length =
-            (finiteQubitDyckWordInsidePart w).toList.length +
-              (finiteQubitDyckWordOutsidePart w).toList.length + 2 := by
-        omega
+            insideWord.toList.length + outsideWord.toList.length + 2 := by
+        simpa [insideWord, outsideWord, Nat.add_assoc,
+          Nat.add_comm, Nat.add_left_comm] using hlen
       intro q hq
       change q ∈ [(0, (finiteQubitDyckWordInsidePart w).toList.length + 1)] ++
         ((inside.pairs.map (fun r => (r.1 + 1, r.2 + 1))) ++
@@ -3990,6 +3990,7 @@ theorem finiteQubitList_nodup_append_of_disjoint
       exact hys
   | cons a xs ih =>
       simp only [List.nodup_cons] at hxs
+      change (a :: (xs ++ ys)).Nodup
       simp only [List.nodup_cons]
       rcases hxs with ⟨ha, hxs⟩
       refine ⟨?_, ih hxs hys ?_⟩
@@ -4641,11 +4642,8 @@ theorem finiteQubitDyckPairingPlan_left_endpoints_eq_uPositions
         List.map_cons, List.map_nil, Prod.fst]
       simp only [finiteQubitDyckWordUPositions] at ihInside ihOutside
       rw [finiteQubitListPositionsOf_append]
-      simp only [finiteQubitListPositionsOf]
       rw [finiteQubitListPositionsOf_append]
-      simp only [finiteQubitListPositionsOf]
       rw [finiteQubitListPositionsOf_append]
-      simp only [finiteQubitListPositionsOf]
       rw [ihInside, ihOutside]
       simp [finiteQubitListPositionsOf_shift, insideWord,
         outsideWord, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
@@ -5104,7 +5102,7 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_leftEndpoints_eq_uPositions
       rw [hu]
       exact hi
     obtain ⟨q, hq, hqi⟩ := List.mem_map.mp hpair
-    obtain ⟨n, hn, hqget⟩ := List.mem_iff_get.mp hq
+    obtain ⟨n, hqget⟩ := List.mem_iff_get.mp hq
     let j : Fin w.semilength :=
       ⟨n.1, by
         rw [← finiteQubitDyckPairingPlan_pairs_length]
