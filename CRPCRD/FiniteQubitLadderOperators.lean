@@ -4284,14 +4284,16 @@ theorem finiteQubitDyckPairingPlan_partner_involutive
         then (finiteQubitDyckPairingPlan_chosenPair p j).2
         else (finiteQubitDyckPairingPlan_chosenPair p j).1) = i.1
     rw [hchosen]
-    simp [hneq, hleft]
+    rw [if_neg hneq]
+    exact hleft
   · have hq1j : q.1 = j.1 := hj.symm
     change
       (if (finiteQubitDyckPairingPlan_chosenPair p j).1 = j.1
         then (finiteQubitDyckPairingPlan_chosenPair p j).2
         else (finiteQubitDyckPairingPlan_chosenPair p j).1) = i.1
     rw [hchosen]
-    simp [hq1j, hright]
+    rw [if_pos hq1j]
+    exact hright
 
 
 /-! ### Noncrossing property of the recursively constructed pairing
@@ -4749,9 +4751,9 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_partner_eq
         (finiteQubitDyckPairingPlan_toPerfectPairing p) i := by
   classical
   let P := finiteQubitDyckPairingPlan_toPerfectPairing p
-  rcases P.indexEquiv.symm i with ⟨j, b⟩
-  have hi : P.indexEquiv (j, b) = i :=
-    P.indexEquiv.apply_symm_apply i
+  rcases hslot : P.indexEquiv.symm i with ⟨j, b⟩
+  have hi : P.indexEquiv (j, b) = i := by
+    simpa [hslot] using P.indexEquiv.apply_symm_apply i
   let r := p.pairs[j.val]'(by
     rw [finiteQubitDyckPairingPlan_pairs_length]
     exact j.isLt)
@@ -4784,6 +4786,7 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_partner_eq
     have hfinal :
         (finiteQubitPerfectPairingPartner P i).val =
           (P.indexEquiv (j, (1 : Fin 2))).val := by
+      rw [← hi]
       simp [finiteQubitPerfectPairingPartner, P]
     have hright :=
       finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_right p j
@@ -4804,6 +4807,7 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_partner_eq
     have hfinal :
         (finiteQubitPerfectPairingPartner P i).val =
           (P.indexEquiv (j, (0 : Fin 2))).val := by
+      rw [← hi]
       simp [finiteQubitPerfectPairingPartner, P]
     have hleft :=
       finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_left p j
@@ -4838,37 +4842,41 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_noncrossing
     finiteQubitDyckPairingPlan_toPerfectPairing_partner_eq p j
   have hpartner_i_gt :
       i.val < (finiteQubitDyckPairingPlan_partner p i).val := by
-    have hfinal := congrArg Fin.val hpi
-    rw [hfinal]
-    exact Fin.lt_iff_val_lt_val.mp (lt_trans hij hji)
+    have hFin : i < finiteQubitPerfectPairingPartner
+        (finiteQubitDyckPairingPlan_toPerfectPairing p) i :=
+      lt_trans hij hji
+    exact Fin.lt_iff_val_lt_val.mp (by simpa [hpi] using hFin)
   have hpartner_j_gt :
       j.val < (finiteQubitDyckPairingPlan_partner p j).val := by
-    have hfinal := congrArg Fin.val hpj
-    rw [hfinal]
-    exact Fin.lt_iff_val_lt_val.mp (lt_trans hji hpij)
+    have hFin : j < finiteQubitPerfectPairingPartner
+        (finiteQubitDyckPairingPlan_toPerfectPairing p) j :=
+      lt_trans hji hpij
+    exact Fin.lt_iff_val_lt_val.mp (by simpa [hpj] using hFin)
   have hqleft : q.1 = i.val := by
     rcases hqother with ⟨hl, ho⟩ | ⟨hr, ho⟩
     · exact hl
     · have hbad : q.1 < q.2 := hqord
-      rw [hr, ho] at hbad
+      rw [hr] at hbad
+      rw [ho] at hpartner_i_gt
       omega
   have hrleft : r.1 = j.val := by
     rcases hrother with ⟨hl, ho⟩ | ⟨hr, ho⟩
     · exact hl
     · have hbad : r.1 < r.2 := hrord
-      rw [hr, ho] at hbad
+      rw [hr] at hbad
+      rw [ho] at hpartner_j_gt
       omega
   have hqright :
       q.2 = (finiteQubitDyckPairingPlan_partner p i).val := by
     rcases hqother with ⟨_, ho⟩ | ⟨hr, ho⟩
-    · exact ho
+    · exact ho.symm
     · have hbad : q.1 < q.2 := hqord
       rw [hqleft, hr] at hbad
       omega
   have hrright :
       r.2 = (finiteQubitDyckPairingPlan_partner p j).val := by
     rcases hrother with ⟨_, ho⟩ | ⟨hr, ho⟩
-    · exact ho
+    · exact ho.symm
     · have hbad : r.1 < r.2 := hrord
       rw [hrleft, hr] at hbad
       omega
@@ -4876,9 +4884,9 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_noncrossing
   simp only [finiteQubitDyckPairs_cross]
   left
   refine ⟨?_, ?_, ?_⟩
-  · simpa [hqleft] using hij
-  · simpa [hrleft, hqright, hpi] using hji
-  · simpa [hqright, hrright, hpi, hpj] using hpij
+  · simpa [hqleft, hrleft] using Fin.lt_iff_val_lt_val.mp hij
+  · simpa [hrleft, hqright, hpi] using Fin.lt_iff_val_lt_val.mp hji
+  · simpa [hqright, hrright, hpi, hpj] using Fin.lt_iff_val_lt_val.mp hpij
 
 
 /-! ### Left endpoints of the converted pairing -/
