@@ -2004,10 +2004,14 @@ noncomputable def finiteQubitMiddleWeightInfinitesimalInvariantSubspace
     finiteQubitLadderF (2 * k) v.1 = 0 ∧
     finiteQubitLadderH (2 * k) v.1 = 0}
   zero_mem' := by
-    change finiteQubitLadderE (2 * k) 0 = 0 ∧
-      finiteQubitLadderF (2 * k) 0 = 0 ∧
-      finiteQubitLadderH (2 * k) 0 = 0
-    simp [finiteQubitLadderE, finiteQubitLadderF, finiteQubitLadderH]
+    constructor
+    · funext x
+      simp [finiteQubitLadderE]
+    constructor
+    · funext x
+      simp [finiteQubitLadderF]
+    · funext x
+      simp [finiteQubitLadderH]
   add_mem' := by
     intro v w hv hw
     constructor
