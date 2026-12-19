@@ -181,7 +181,7 @@ theorem finiteAffineReadoutEffect_complement_posSemidef
       dotProduct (star ψ) ψ -
         dotProduct (star ψ) (finiteAffineReadoutEffect R *ᵥ ψ) := by
     rw [hmul]
-    simp [dotProduct, Finset.sum_sub_distrib]
+    simp [dotProduct, Finset.sum_sub_distrib, mul_sub]
   rw [hsub]
   exact sub_nonneg.mpr h
 
