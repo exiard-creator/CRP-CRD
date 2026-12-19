@@ -4718,11 +4718,11 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_partner_eq
     · left
       have hleft :=
         finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_left p j
-      exact (hleft.trans (congrArg Fin.val hi)).symm
+      exact hleft.symm.trans (congrArg Fin.val hi)
     · right
       have hright :=
         finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_right p j
-      exact (hright.trans (congrArg Fin.val hi)).symm
+      exact hright.symm.trans (congrArg Fin.val hi)
   have hqr :
       finiteQubitDyckPairingPlan_chosenPair p i = r :=
     finiteQubitDyckPairingPlan_pair_containing_unique
@@ -4743,7 +4743,7 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_partner_eq
       simp [finiteQubitPerfectPairingPartner, P, slot]
     have hright :=
       finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_right p j
-    exact hplan.trans (hright.symm.trans hfinal.symm).symm
+    exact hplan.trans (hright.symm.trans hfinal.symm)
   · have hright :
         r.2 = i.val := by
       have hidx :=
@@ -4763,7 +4763,7 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_partner_eq
       simp [finiteQubitPerfectPairingPartner, P, slot]
     have hleft :=
       finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_left p j
-    exact hplan.trans (hleft.symm.trans hfinal.symm).symm
+    exact hplan.trans (hleft.symm.trans hfinal.symm)
 
 /-- The final perfect pairing obtained from a recursive Dyck plan is
 noncrossing. The recursive pair-list theorem rules out interleaving
