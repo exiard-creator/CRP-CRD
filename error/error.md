@@ -440,7 +440,7 @@ hj : j ∈ Finset.univ
 maximum recursion depth has been reached
 use `set_option maxRecDepth <num>` to increase limit
 use `set_option diagnostics true` to get diagnostic information
-[x] .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:93:56: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:93:56: unsolved goals
 case calc.step
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -814,7 +814,7 @@ hbj : ¬b = j
             ((Matrix.of fun x y => sorry () x * star (sorry ()) y) -
               Matrix.of fun x y => sorry () x * star (sorry ()) y)))
       a b
-[x] .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:328:10: unknown identifier 'finiteMatrixUnit_polarization'
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:328:10: unknown identifier 'finiteMatrixUnit_polarization'
 [x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:334:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   Matrix.stdBasisMatrix ?i ?j (?r • ?a)
 case h
