@@ -1412,7 +1412,7 @@ hp : finiteQubitPerfectPairingPartner P i = j
 hix : i ≤ i
 hxj : i ≤ j
 ⊢ i ≤ j
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3159:14: tactic 'rewrite' failed, motive is not type correct:
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3159:14: tactic 'rewrite' failed, motive is not type correct:
   fun _a => ↑x = finiteQubitPerfectPairingPartner P _a
 Error: application type mismatch
   ↑x
@@ -1588,7 +1588,7 @@ has type
   f a = f b : Prop
 but is expected to have type
   f (?m.181304 b) = f ?m.181348 : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3831:6: simp made no progress
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3831:6: simp made no progress
 [x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3913:12: simp made no progress
 [x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3917:12: simp made no progress
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3930:60: unsolved goals
@@ -1634,13 +1634,13 @@ but is expected to have type
   q.2 = i : Prop
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4055:8: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4059:10: type mismatch, term
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4059:10: type mismatch, term
   hbound.right
 after simplification has type
   q.2 < (↑w).length : Prop
 but is expected to have type
   (if q.1 = ↑i then q.2 else q.1) < (↑w).length : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4060:10: type mismatch, term
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4060:10: type mismatch, term
   hbound.left
 after simplification has type
   q.1 < (↑w).length : Prop
