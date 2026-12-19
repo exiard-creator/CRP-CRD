@@ -1537,12 +1537,24 @@ theorem finiteQubitStandardPairingSinglet_conditional_sign_flip
   have hrestRight :=
     finiteQubitStandardPairingSinglet_restFactors_update_right
       (k := k) (x := y) (j := j) (a := (0 : Fin 2))
-  -- Rewrite the factor-at-pair identities themselves. Their right-hand
-  -- products have exactly the update expressions in the rest-factor lemmas;
-  -- rewriting the expanded goal after the pair expansion did not.
-  rw [hrestLeft] at hleft
-  rw [hrestRight] at hright
-  rw [hleft, hright]
+  -- Compose the factorization equalities with the unchanged-rest
+  -- equalities by congruence. This avoids asking the rewriter to match
+  -- nested Function.update expressions modulo Fin proof terms.
+  have hleft' := hleft.trans
+    (congrArg
+      (fun z : ℂ =>
+        (if Function.update y i₀ 0 i₀ =
+              Function.update y i₀ 0 i₁ then (0 : ℂ)
+         else if Function.update y i₀ 0 i₀ = 0 then 1 else -1) * z)
+      hrestLeft)
+  have hright' := hright.trans
+    (congrArg
+      (fun z : ℂ =>
+        (if Function.update y i₁ 0 i₀ =
+              Function.update y i₁ 0 i₁ then (0 : ℂ)
+         else if Function.update y i₁ 0 i₀ = 0 then 1 else -1) * z)
+      hrestRight)
+  rw [hleft', hright']
   change
     (if y i₀ = 1 then
       (if Function.update y i₀ 0 i₀ =
@@ -1593,12 +1605,24 @@ theorem finiteQubitStandardPairingSinglet_E_conditional_sign_flip
   have hrestRight :=
     finiteQubitStandardPairingSinglet_restFactors_update_right
       (k := k) (x := y) (j := j) (a := (1 : Fin 2))
-  -- Rewrite the factor-at-pair identities themselves. Their right-hand
-  -- products have exactly the update expressions in the rest-factor lemmas;
-  -- rewriting the expanded goal after the pair expansion did not.
-  rw [hrestLeft] at hleft
-  rw [hrestRight] at hright
-  rw [hleft, hright]
+  -- Compose the factorization equalities with the unchanged-rest
+  -- equalities by congruence. This avoids rewriting a nested update
+  -- expression whose Fin proof terms are only propositionally equal.
+  have hleft' := hleft.trans
+    (congrArg
+      (fun z : ℂ =>
+        (if Function.update y i₀ 1 i₀ =
+              Function.update y i₀ 1 i₁ then (0 : ℂ)
+         else if Function.update y i₀ 1 i₀ = 0 then 1 else -1) * z)
+      hrestLeft)
+  have hright' := hright.trans
+    (congrArg
+      (fun z : ℂ =>
+        (if Function.update y i₁ 1 i₀ =
+              Function.update y i₁ 1 i₁ then (0 : ℂ)
+         else if Function.update y i₁ 1 i₀ = 0 then 1 else -1) * z)
+      hrestRight)
+  rw [hleft', hright']
   change
     (if y i₀ = 0 then
       (if Function.update y i₀ 1 i₀ =
@@ -4745,8 +4769,9 @@ theorem finiteQubitDyckPairingPlan_left_endpoints_eq_uPositions
         DyckStep.U 1 insideWord.toList]
       rw [← finiteQubitListPositionsOf_shift
         DyckStep.U (insideWord.toList.length + 2) outsideWord.toList]
-      simp [finiteQubitListPositionsOf, List.map_map, Function.comp_def,
-        Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+      simp [insideWord, outsideWord, finiteQubitListPositionsOf,
+        List.map_map, Function.comp_def, Nat.add_assoc, Nat.add_comm,
+        Nat.add_left_comm]
 
 
 
