@@ -429,7 +429,7 @@ warning: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:138:0: automatically inc
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq ι] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:192:48: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:192:48: unsolved goals
 case h
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -440,7 +440,7 @@ h : star ψ ⬝ᵥ finiteAffineReadoutEffect R *ᵥ ψ ≤ star ψ ⬝ᵥ ψ
 i : ι
 ⊢ (fun j => (if i = j then 1 else 0) - finiteAffineReadoutEffect R i j) ⬝ᵥ ψ =
     ψ i - (fun j => finiteAffineReadoutEffect R i j) ⬝ᵥ ψ
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:338:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:338:2: unsolved goals
 case pos.a
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -450,7 +450,7 @@ i a b : ι
     ((if a = i then 1 else 0) * if b = i then 1 else 0) +
         (if a = i then 1 else 0) * Complex.I * (starRingEnd ℂ) (if b = i then Complex.I else 0) * (1 / 2) +
       ((if b = i then 1 else 0) * Complex.I * if a = i then Complex.I else 0) * (1 / 2)
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:342:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:342:2: unsolved goals
 case pos
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -514,7 +514,7 @@ haj : ¬a = j
 hbi : ¬b = i
 hbj : ¬b = j
 ⊢ i = a → ¬j = b
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:386:13: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:386:13: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   R.functional (Matrix.stdBasisMatrix i j 1)
 case h
 ι : Type u_1
@@ -550,7 +550,7 @@ warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:588:2: 'change
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:811:2: 'change x (A (B (j, b))) ≠ x (A (j, b))' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:960:2: tactic 'apply' failed, failed to unify
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:960:2: tactic 'apply' failed, failed to unify
   Finset.sum ?m.45477 ?m.45473 = Finset.sum ?m.45477 ?m.45474
 with
   ∑ x_1,
@@ -573,7 +573,7 @@ x : FiniteQubitBitString n
             v (Function.update x x_1 1)
         else 0) =
     2 • ∑ i, if x i = 0 then v (Function.update x i 1) else 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1007:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1007:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ?a * ∑ i ∈ ?s, ?f i
 case h
 n : ℕ
@@ -587,9 +587,9 @@ x : FiniteQubitBitString n
             v (Function.update x x_1 0)
         else 0) =
     -2 • ∑ i, if x i = 1 then v (Function.update x i 0) else 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1534:2: dsimp made no progress
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1584:11: simp made no progress
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2391:6: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1534:2: dsimp made no progress
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1584:11: simp made no progress
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2391:6: application type mismatch
   Eq.trans (congrArg (⇑(finiteQubitPairingIndexEquiv k).symm) (Eq.symm h0))
     (Equiv.symm_apply_apply (finiteQubitPairingIndexEquiv k))
 argument
@@ -598,7 +598,7 @@ has type
   ∀ (x : Fin k × Fin 2), (finiteQubitPairingIndexEquiv k).symm ((finiteQubitPairingIndexEquiv k) x) = x : Prop
 but is expected to have type
   (finiteQubitPairingIndexEquiv k).symm ((finiteQubitPairingIndexEquiv k) (j, 0)) = ?m.190701 : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2396:6: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2396:6: application type mismatch
   Eq.trans (congrArg (⇑(finiteQubitPairingIndexEquiv k).symm) (Eq.symm h1))
     (Equiv.symm_apply_apply (finiteQubitPairingIndexEquiv k))
 argument
@@ -607,12 +607,12 @@ has type
   ∀ (x : Fin k × Fin 2), (finiteQubitPairingIndexEquiv k).symm ((finiteQubitPairingIndexEquiv k) x) = x : Prop
 but is expected to have type
   (finiteQubitPairingIndexEquiv k).symm ((finiteQubitPairingIndexEquiv k) (j, 1)) = ?m.191564 : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2398:2: no goals to be solved
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2829:8: tactic 'simp' failed, nested error:
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2398:2: no goals to be solved
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2829:8: tactic 'simp' failed, nested error:
 maximum recursion depth has been reached
 use `set_option maxRecDepth <num>` to increase limit
 use `set_option diagnostics true` to get diagnostic information
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2829:8: tactic 'simp' failed, nested error:
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2829:8: tactic 'simp' failed, nested error:
 maximum recursion depth has been reached
 use `set_option maxRecDepth <num>` to increase limit
 use `set_option diagnostics true` to get diagnostic information
@@ -632,7 +632,7 @@ warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4182:10: try 'simp' inst
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4315:8: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4721:6: tactic 'simp' failed, nested error:
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4721:6: tactic 'simp' failed, nested error:
 maximum recursion depth has been reached
 use `set_option maxRecDepth <num>` to increase limit
 use `set_option diagnostics true` to get diagnostic information
