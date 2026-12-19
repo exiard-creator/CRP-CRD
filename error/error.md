@@ -969,7 +969,7 @@ warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4116:10: try 'simp' inst
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4249:8: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4505:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4505:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   q.1
 case pair.inl.inl
 w✝ w : DyckWord
@@ -1096,11 +1096,11 @@ i j : ι
 h : R.functional (Matrix.stdBasisMatrix i j 1)ᴴ = star (R.functional (Matrix.stdBasisMatrix i j 1))
 a b : ι
 ⊢ (if i = b ∧ j = a then 1 else 0) = if j = a ∧ i = b then 1 else 0
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:138:2: tactic 'simp' failed, nested error:
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:138:2: tactic 'simp' failed, nested error:
 maximum recursion depth has been reached
 use `set_option maxRecDepth <num>` to increase limit
 use `set_option diagnostics true` to get diagnostic information
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:173:48: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:173:48: unsolved goals
 case h
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -1111,14 +1111,14 @@ h : star ψ ⬝ᵥ finiteAffineReadoutEffect R *ᵥ ψ ≤ star ψ ⬝ᵥ ψ
 i : ι
 ⊢ ∑ x, ((if i = x then 1 else 0) - finiteAffineReadoutEffect R i x) * ψ x =
     ψ i - ∑ x, finiteAffineReadoutEffect R i x * ψ x
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:208:2: type mismatch, term
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:208:2: type mismatch, term
   h
 after simplification has type
   0 ≤ RCLike.re (if i ∈ Finset.univ then ∑ x, star (Pi.single i 1) x * A x i else 0) : Prop
 but is expected to have type
   0 ≤ (A.diag i).re : Prop
 info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:325:57: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:322:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:322:2: unsolved goals
 case pos.a
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -1153,7 +1153,7 @@ info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:331:59: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:331:59: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:331:59: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:331:59: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:326:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:326:2: unsolved goals
 case pos
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -1348,7 +1348,7 @@ haj : ¬a = j
 hbi : ¬b = i
 hbj : ¬b = j
 ⊢ i = a → ¬j = b
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:357:25: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:357:25: failed to synthesize
   HSMul ℂ ((j : ι) → ?m.62595 j) ?m.63863
 (deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
 Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
@@ -1356,7 +1356,7 @@ Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:359:2: 'change' tactic failed, pattern
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:359:2: 'change' tactic failed, pattern
   R.functional (Matrix.stdBasisMatrix i j (A i j • 1)) = S.functional (Matrix.stdBasisMatrix i j (A i j • 1))
 is not definitionally equal to target
   R.functional (Matrix.stdBasisMatrix i j (A i j)) = S.functional (Matrix.stdBasisMatrix i j (A i j))
