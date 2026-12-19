@@ -1195,8 +1195,7 @@ theorem finiteQubitLadderEF_commutator
   apply Finset.sum_congr rfl
   intro i hi
   rw [← Finset.sum_sub_distrib]
-  rw [finiteQubitLadder_commutator_inner_sum]
-  exact finiteQubitLadder_diagonal_sum (v := v) (x := x)
+  exact finiteQubitLadder_commutator_inner_sum (v := v) (x := x) i
 
 
 /-- The norm identity associated with the E/F adjoint pair:
@@ -2344,6 +2343,7 @@ theorem finiteQubitPerfectPairingSinglet_eq_relabelled_standard
     simp [finiteQubitPairingIndexEquiv_apply]
     omega
     omega
+    omega
   simp [h0, h1, finiteQubitPerfectPairingSiteEquiv_apply]
 
 /-- Every nonzero component of an arbitrary paired singlet has
@@ -2818,8 +2818,10 @@ theorem finiteQubitBitString_eq_of_prefixZeroCount_eq
   rcases finiteQubitFinTwo_eq_zero_or_one (u i) with hu0 | hu1
   rcases finiteQubitFinTwo_eq_zero_or_one (v i) with hv0 | hv1
   · exact hu0.trans hv0.symm
-  · simp [hu0, hv1] at hcount
-  · simp [hu1, hv0] at hcount
+  · have hfalse : False := by simpa [hu0, hv1] using hcount
+    exact hfalse.elim
+  · have hfalse : False := by simpa [hu1, hv0] using hcount
+    exact hfalse.elim
   · exact hu1.trans hv1.symm
 
 /-- Equality of perfect-pairing prefix profiles implies equality of
