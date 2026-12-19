@@ -905,7 +905,7 @@ hempty : l.support = ∅
 P : { P // P ∈ S }
 hP : ¬l P = 0 P
 ⊢ False
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3653:2: type mismatch, term
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3653:2: type mismatch, term
   h
 after simplification has type
   DyckStep.U :: (↑(finiteQubitDyckWordInsidePart w) ++ DyckStep.D :: ↑(finiteQubitDyckWordOutsidePart w)) = ↑w : Prop
