@@ -830,10 +830,10 @@ def finiteQubitZeroPositionsEquivOnePositions
       have hnot : x (finiteQubitPairingPartnerEquiv k i.1) ≠ 0 := by
         intro hz
         exact hdiff (hz.trans i.2.symm)
-      have hval := x (finiteQubitPairingPartnerEquiv k i.1)
-      rcases finiteQubitFinTwo_eq_zero_or_one hval with hz | ho
-      · exact (hnot (by simpa [hval] using hz)).elim
-      · simpa [hval] using ho
+      rcases finiteQubitFinTwo_eq_zero_or_one
+          (x (finiteQubitPairingPartnerEquiv k i.1)) with hz | ho
+      · exact (hnot hz).elim
+      · exact ho
     ⟩
   invFun i :=
     ⟨finiteQubitPairingPartnerEquiv k i.1, by
@@ -843,8 +843,8 @@ def finiteQubitZeroPositionsEquivOnePositions
         exact hdiff (hz.trans i.2.symm)
       rcases finiteQubitFinTwo_eq_zero_or_one
           (x (finiteQubitPairingPartnerEquiv k i.1)) with hz | ho
-      · simpa [hval] using hz
-      · exact (hnot (by simpa [hval] using ho)).elim
+      · exact hz
+      · exact (hnot ho).elim
     ⟩
   left_inv i := by
     apply Subtype.ext
