@@ -4572,12 +4572,15 @@ theorem finiteQubitListPositionsOf_append
   induction xs generalizing offset with
   | nil => simp [finiteQubitListPositionsOf]
   | cons b bs ih =>
-      simp only [List.cons_append, finiteQubitListPositionsOf,
-        List.length_cons]
+      change
+        (if b = a then [offset] else []) ++
+          finiteQubitListPositionsOf a (offset + 1) (bs ++ ys) =
+        ((if b = a then [offset] else []) ++
+          finiteQubitListPositionsOf a (offset + 1) bs) ++
+          finiteQubitListPositionsOf a (offset + (bs.length + 1)) ys
       rw [ih (offset + 1)]
-      by_cases h : b = a <;>
-        simp [h, List.append_assoc, Nat.add_assoc,
-          Nat.add_comm, Nat.add_left_comm]
+      simp [List.append_assoc, Nat.add_assoc,
+        Nat.add_comm, Nat.add_left_comm]
 
 /-- The positions of U steps in a Dyck word, in increasing list order. -/
 def finiteQubitDyckWordUPositions (w : DyckWord) : List Nat :=
