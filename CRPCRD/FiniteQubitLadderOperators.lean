@@ -1588,7 +1588,6 @@ theorem finiteQubitStandardPairingSinglet_E_conditional_sign_flip
   have hright := finiteQubitStandardPairingSinglet_factor_at
     k (Function.update y i₁ 1) j
   dsimp [i₀, i₁] at hleft hright
-  rw [hleft, hright]
   have hrestLeft :=
     finiteQubitStandardPairingSinglet_restFactors_update_left
       (k := k) (x := y) (j := j) (a := (1 : Fin 2))
@@ -2850,17 +2849,7 @@ theorem finiteQubitDyckPrefixZeroCount_succ
         · rintro (heq | ⟨hbound, hbit⟩)
           · exact False.elim (hji heq)
           · exact ⟨by dsimp [t₀, t₁] at *; omega, hbit⟩
-      · simp only [hzero, if_neg, Finset.mem_filter, Finset.mem_univ,
-          true_and]
-        constructor
-        · intro hmem
-          rcases Finset.mem_filter.mp hmem with ⟨_, hbit⟩
-          exact Finset.mem_filter.mpr
-            ⟨by dsimp [t₀, t₁] at *; omega, hbit⟩
-        · intro hmem
-          rcases Finset.mem_filter.mp hmem with ⟨_, hbit⟩
-          exact Finset.mem_filter.mpr
-            ⟨by dsimp [t₀, t₁] at *; omega, hbit⟩
+      · simp [hzero, t₀, t₁, hlt]
   change
     (Finset.univ.filter
       (fun j : Fin (2 * k) => j.val < t₁.val ∧ w j = 0)).card =
