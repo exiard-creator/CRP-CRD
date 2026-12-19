@@ -1161,7 +1161,7 @@ hadj :
 hnorm : finiteQubitInnerProduct (2 * k) (finiteQubitLadderF (2 * k) ↑w) (finiteQubitLadderF (2 * k) ↑w) = 0
 ⊢ ∑ x, (finiteQubitLadderF (2 * k) (↑w) x).re ^ 2 + (finiteQubitLadderF (2 * k) ↑w sorry).im ^ 2 = 0
 [x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1810:46: unknown identifier 'y'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1878:2: omega could not prove the goal:
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1878:2: omega could not prove the goal:
 a possible counterexample may satisfy the constraints
   e ≥ 0
   d ≥ 0
@@ -1264,7 +1264,7 @@ P : FiniteQubitPerfectPairing k
 j : Fin k
 b : Fin 2
 ⊢ (finiteQubitPairingIndexEquiv k).symm ⟨↑b + 2 * ↑j, ⋯⟩ = (j, b)
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2279:51: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2279:51: unsolved goals
 k : ℕ
 P : FiniteQubitPerfectPairing k
 x : FiniteQubitBitString (2 * k)
@@ -1315,14 +1315,14 @@ hbits :
   ¬finiteQubitPerfectPairingDyckWord P (P.indexEquiv (j, 0)) = finiteQubitPerfectPairingDyckWord P (P.indexEquiv (j, 1))
 h : finiteQubitPerfectPairingDyckWord P (P.indexEquiv (j, 0)) = 0
 ⊢ ¬0 = finiteQubitPerfectPairingDyckWord P (P.indexEquiv (j, 1))
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2618:2: type mismatch, term
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2618:2: type mismatch, term
   hcard
 after simplification has type
   Fintype.card A ≤ Fintype.card B : Prop
 but is expected to have type
   {i | ↑i < ↑t ∧ finiteQubitPerfectPairingDyckWord P i = 1}.card ≤
     {i | ↑i < ↑t ∧ finiteQubitPerfectPairingDyckWord P i = 0}.card : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2708:4: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2708:4: unsolved goals
 case pos
 k : ℕ
 w : FiniteQubitBitString (2 * k)
@@ -1330,7 +1330,7 @@ i : Fin (2 * k)
 t₀ : Fin (2 * k + 1) := ⟨↑i, ⋯⟩
 t₁ : Fin (2 * k + 1) := ⟨↑i + 1, ⋯⟩
 ⊢ w i = 0 ↔ i ∈ if w i = 0 then insert i {j | j < i ∧ w j = 0} else {j | j < i ∧ w j = 0}
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2715:6: omega could not prove the goal:
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2715:6: omega could not prove the goal:
 a possible counterexample may satisfy the constraints
   c ≥ 0
   b ≥ 0
@@ -1352,7 +1352,7 @@ hu : finiteQubitDyckPrefixZeroCount v ⟨↑i + 1, ⋯⟩ = finiteQubitDyckPrefi
 hv : finiteQubitDyckPrefixZeroCount v ⟨↑i + 1, ⋯⟩ = finiteQubitDyckPrefixZeroCount v ⟨↑i, ⋯⟩ + if v i = 0 then 1 else 0
 ⊢ (if u i = 0 then 1 else 0) = if v i = 0 then 1 else 0
 [x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2750:15: unknown identifier 'hv0'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2750:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2750:2: unsolved goals
 case h.inr
 k : ℕ
 u v : FiniteQubitBitString (2 * k)
@@ -1363,8 +1363,8 @@ hv : finiteQubitDyckPrefixZeroCount v ⟨↑i + 1, ⋯⟩ = finiteQubitDyckPrefi
 hu1 : u i = 1
 hcount : 0 = if v i = 0 then 1 else 0
 ⊢ u i = v i
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2751:2: no goals to be solved
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2842:4: type mismatch, term
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2751:2: no goals to be solved
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2842:4: type mismatch, term
   hpair
 after simplification has type
   ¬x ((finiteQubitPerfectPairingSiteEquiv P) ⟨2 * ↑j, ⋯⟩) =
@@ -1387,7 +1387,7 @@ has type
   finiteQubitPerfectPairingPartner P ↑i < ↑i : Prop
 but is expected to have type
   (if ↑i < finiteQubitPerfectPairingPartner P ↑i then ↑i else finiteQubitPerfectPairingPartner P ↑i) < ↑i : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2991:9: type mismatch, term
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2991:9: type mismatch, term
   hxj
 after simplification has type
   x < j : Prop
@@ -1401,7 +1401,7 @@ has type
   ?m.182492 → ?m.182492 : Type ?u.182491
 but is expected to have type
   ¬j > finiteQubitPerfectPairingPartner P x : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3033:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3033:2: unsolved goals
 case pos
 k : ℕ
 P : FiniteQubitPerfectPairing k
@@ -1444,14 +1444,14 @@ x : B
 hx : f x = ⟨i, ⋯⟩
 hpartner : finiteQubitPerfectPairingPartner P ↑x = i
 ⊢ ↑x = finiteQubitPerfectPairingPartner P i
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3309:10: type mismatch, term
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3309:10: type mismatch, term
   hdominates t
 after simplification has type
   finiteQubitDyckPrefixZeroCount (finiteQubitPerfectPairingDyckWord ↑Q) t ≤
     finiteQubitDyckPrefixZeroCount (finiteQubitPerfectPairingDyckWord ↑P) t : Prop
 but is expected to have type
   q t ≤ finiteQubitDyckPrefixZeroCount (finiteQubitPerfectPairingDyckWord ↑P) t : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3333:53: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3333:53: application type mismatch
   congrArg (fun v => v (finiteQubitPerfectPairingDyckWord ↑Q)) hl
 argument
   hl
@@ -1459,13 +1459,13 @@ has type
   { P // P ∈ S } →₀ ℂ : Type
 but is expected to have type
   ?m.188544 = ?m.188545 : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3339:6: type mismatch, term
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3339:6: type mismatch, term
   hcoord
 after simplification has type
   l.sum (fun i a => a • finiteQubitPerfectPairingSinglet ↑i) (finiteQubitPerfectPairingDyckWord ↑Q) = 0 : Prop
 but is expected to have type
   ∑ P ∈ l.support, l P * finiteQubitPerfectPairingSinglet (↑P) (finiteQubitPerfectPairingDyckWord ↑Q) = 0 : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3348:6: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3348:6: unsolved goals
 case h₀
 k : ℕ
 S : Finset (FiniteQubitPerfectPairing k)
@@ -1493,7 +1493,7 @@ hsum : ∑ P ∈ l.support, l P * finiteQubitPerfectPairingSinglet (↑P) (finit
 ⊢ ∀ (a : FiniteQubitPerfectPairing k) (b : a ∈ S),
     ¬l ⟨a, b⟩ = 0 →
       ¬⟨a, b⟩ = Q → l ⟨a, b⟩ = 0 ∨ finiteQubitPerfectPairingSinglet a (finiteQubitPerfectPairingDyckWord ↑Q) = 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3349:16: tactic 'introN' failed, insufficient number of binders
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3349:16: tactic 'introN' failed, insufficient number of binders
 case h₁
 k : ℕ
 S : Finset (FiniteQubitPerfectPairing k)
@@ -1520,8 +1520,8 @@ hcoord :
 hsum : ∑ P ∈ l.support, l P * finiteQubitPerfectPairingSinglet (↑P) (finiteQubitPerfectPairingDyckWord ↑Q) = 0
 P : Q ∉ l.support
 ⊢ l Q * finiteQubitPerfectPairingSinglet (↑Q) (finiteQubitPerfectPairingDyckWord ↑Q) = 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3351:6: no goals to be solved
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3354:4: type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3351:6: no goals to be solved
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3354:4: type mismatch
   mul_ne_zero hQcoeff hQsinglet hsum
 has type
   False : Prop
@@ -1529,7 +1529,7 @@ but is expected to have type
   (Finsupp.linearCombination ℂ fun P => finiteQubitPerfectPairingSinglet ↑P) l =
       (Finsupp.linearCombination ℂ fun P => finiteQubitPerfectPairingSinglet ↑P) hl →
     l = hl : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3357:4: tactic 'apply' failed, failed to unify
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3357:4: tactic 'apply' failed, failed to unify
   (∀ (a : ?α), ?f a = ?g a) → ?f = ?g
 with
   (Finsupp.linearCombination ℂ fun P => finiteQubitPerfectPairingSinglet ↑P) l =
@@ -1546,7 +1546,7 @@ hempty : l.support = ∅
 ⊢ (Finsupp.linearCombination ℂ fun P => finiteQubitPerfectPairingSinglet ↑P) l =
       (Finsupp.linearCombination ℂ fun P => finiteQubitPerfectPairingSinglet ↑P) hl →
     l = hl
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3515:2: type mismatch, term
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3515:2: type mismatch, term
   h
 after simplification has type
   ↑({ toList := DyckStep.U :: (↑(finiteQubitDyckWordInsidePart w) ++ [DyckStep.D]), count_U_eq_count_D := ⋯,
@@ -1591,7 +1591,7 @@ but is expected to have type
 [x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3831:6: simp made no progress
 [x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3913:12: simp made no progress
 [x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3917:12: simp made no progress
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3930:60: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3930:60: unsolved goals
 w✝ w : DyckWord
 hw : w ≠ 0
 inside : FiniteQubitDyckPairingPlan (finiteQubitDyckWordInsidePart w)
@@ -1694,7 +1694,7 @@ dependent elimination failed, failed to solve equation
       outside.pairs =
     q :: hqInside
 at case List.Mem.head
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4438:6: simp made no progress
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4438:6: simp made no progress
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4510:8: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 [x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4716:4: type mismatch
@@ -1830,7 +1830,7 @@ after simplification has type
   i < j : Prop
 but is expected to have type
   ↑i < r.1 : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4887:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4887:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ↑i
 case h.mp.intro
 w : DyckWord
