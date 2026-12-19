@@ -798,6 +798,7 @@ theorem finiteQubitPairingPartnerEquiv_ne
   change A (j, b) = i at hi
   change x (A (B (A.symm i))) ≠ x i
   rw [← hi]
+  simp only [Equiv.symm_apply_apply]
   change x (A (B (j, b))) ≠ x (A (j, b))
   fin_cases b
   · simpa [A, B, Equiv.prodCongr_apply,
@@ -822,8 +823,8 @@ def finiteQubitZeroPositionsEquivOnePositions
         exact hdiff (hz.trans i.2.symm)
       have hval := x (finiteQubitPairingPartnerEquiv k i.1)
       rcases finiteQubitFinTwo_eq_zero_or_one hval with hz | ho
-      · exact (hnot hz).elim
-      · exact ho
+      · exact (hnot (by simpa [hval] using hz)).elim
+      · simpa [hval] using ho
     ⟩
   invFun i :=
     ⟨finiteQubitPairingPartnerEquiv k i.1, by
@@ -833,7 +834,7 @@ def finiteQubitZeroPositionsEquivOnePositions
         exact hdiff (hz.trans i.2.symm)
       rcases finiteQubitFinTwo_eq_zero_or_one
           (x (finiteQubitPairingPartnerEquiv k i.1)) with hz | ho
-      · exact (hnot hz).elim
+      · exact hz
       · exact (hnot ho).elim
     ⟩
   left_inv i := by
