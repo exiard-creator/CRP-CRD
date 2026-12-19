@@ -422,416 +422,7 @@ warning: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:421:28: `Matrix.dot
 ⚠ [6774/6809] Replayed CRPCRD.FiniteQubitTensorSU2Action
 warning: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:148:7: unused variable `j`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-✖ [6775/6809] Building CRPCRD.FiniteAffineQuantumReadout
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteAffineQuantumReadout.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteAffineQuantumReadout.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteAffineQuantumReadout.c --json
-[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:105:16: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  Matrix.stdBasisMatrix ?i ?j (?r • ?a)
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-R : FiniteAffineQuantumReadout ι
-A : Matrix ι ι ℂ
-i : ι
-hi : i ∈ Finset.univ
-j : ι
-hj : j ∈ Finset.univ
-⊢ R.functional (Matrix.stdBasisMatrix i j (A i j)) = A i j * R.functional (Matrix.stdBasisMatrix i j 1)
-[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:108:6: tactic 'simp' failed, nested error:
-maximum recursion depth has been reached
-use `set_option maxRecDepth <num>` to increase limit
-use `set_option diagnostics true` to get diagnostic information
-[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:93:56: unsolved goals
-case calc.step
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-R : FiniteAffineQuantumReadout ι
-A : Matrix ι ι ℂ
-⊢ (A * finiteAffineReadoutEffect R).trace =
-    ((∑ i, ∑ j, Matrix.stdBasisMatrix i j (A i j)) * finiteAffineReadoutEffect R).trace
-[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:120:2: type mismatch
-  Eq.symm (R.star_compatible (Matrix.stdBasisMatrix i j 1))
-has type
-  star (R.functional (Matrix.stdBasisMatrix i j 1)) = R.functional (Matrix.stdBasisMatrix i j 1)ᴴ : Prop
-but is expected to have type
-  star (R.functional (Matrix.stdBasisMatrix i j 1)) = R.functional (Matrix.stdBasisMatrix j i 1) : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:128:2: tactic 'simp' failed, nested error:
-maximum recursion depth has been reached
-use `set_option maxRecDepth <num>` to increase limit
-use `set_option diagnostics true` to get diagnostic information
-[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:165:66: unsolved goals
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-R : FiniteAffineQuantumReadout ι
-ψ : ι → ℂ
-h : star ψ ⬝ᵥ finiteAffineReadoutEffect R *ᵥ ψ ≤ star ψ ⬝ᵥ ψ
-⊢ ∑ x, (starRingEnd ℂ) (ψ x) * ∑ x_1, (1 x x_1 - finiteAffineReadoutEffect R x x_1) * ψ x_1 =
-    ∑ x, (starRingEnd ℂ) (ψ x) * ψ x - ∑ x, (starRingEnd ℂ) (ψ x) * ∑ x_1, finiteAffineReadoutEffect R x x_1 * ψ x_1
-[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:187:2: tactic 'apply' failed, failed to unify
-  0 ≤ ∑ i ∈ ?s, ?f i
-with
-  0 ≤ (∑ i, A.diag i).re
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-A : Matrix ι ι ℂ
-hA : A.PosSemidef
-⊢ 0 ≤ (∑ i, A.diag i).re
-[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:296:31: failed to synthesize
-  HSMul ℂ ((j : ι) → ?m.37701 j) ?m.43206
-(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
-Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:297:37: failed to synthesize
-  HSMul ℂ ((j : ι) → ?m.45727 j) ?m.52043
-(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
-Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:299:31: failed to synthesize
-  HSMul ℂ ((j : ι) → ?m.54762 j) ?m.62164
-(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
-Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:300:37: failed to synthesize
-  HSMul ℂ ((j : ι) → ?m.64592 j) ?m.72808
-(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
-Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:306:57: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:306:57: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:306:57: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:306:57: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:306:57: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:306:57: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:306:57: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:306:57: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:306:57: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:306:57: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:306:57: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:306:57: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:306:57: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:306:57: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:306:57: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:306:57: Try this: ring_nf
-[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:300:70: unsolved goals
-case pos
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-i j a b : ι
-hai : a = i
-haj : a = j
-hbi : b = i
-hbj : b = j
-⊢ (if j = i then 1 else 0) =
-    ((1 / 4) •
-        (((Matrix.of fun x y => (Pi.single i 1 + Pi.single j 1) x * star (Pi.single i 1 + Pi.single j 1) y) -
-            Matrix.of fun x y => (Pi.single i 1 - Pi.single j 1) x * star (Pi.single i 1 - Pi.single j 1) y) +
-          Complex.I •
-            ((Matrix.of fun x y => sorry () x * star (sorry ()) y) -
-              Matrix.of fun x y => sorry () x * star (sorry ()) y)))
-      i i
-
-case neg
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-i j a b : ι
-hai : a = i
-haj : a = j
-hbi : b = i
-hbj : ¬b = j
-⊢ (if j = i then 1 else 0) =
-    ((1 / 4) •
-        (((Matrix.of fun x y => (Pi.single i 1 + Pi.single j 1) x * star (Pi.single i 1 + Pi.single j 1) y) -
-            Matrix.of fun x y => (Pi.single i 1 - Pi.single j 1) x * star (Pi.single i 1 - Pi.single j 1) y) +
-          Complex.I •
-            ((Matrix.of fun x y => sorry () x * star (sorry ()) y) -
-              Matrix.of fun x y => sorry () x * star (sorry ()) y)))
-      i i
-
-case pos
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-i j a b : ι
-hai : a = i
-haj : a = j
-hbi : ¬b = i
-hbj : b = j
-⊢ 1 =
-    ((1 / 4) •
-        (((Matrix.of fun x y => (Pi.single i 1 + Pi.single j 1) x * star (Pi.single i 1 + Pi.single j 1) y) -
-            Matrix.of fun x y => (Pi.single i 1 - Pi.single j 1) x * star (Pi.single i 1 - Pi.single j 1) y) +
-          Complex.I •
-            ((Matrix.of fun x y => sorry () x * star (sorry ()) y) -
-              Matrix.of fun x y => sorry () x * star (sorry ()) y)))
-      i j
-
-case neg
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-i j a b : ι
-hai : a = i
-haj : a = j
-hbi : ¬b = i
-hbj : ¬b = j
-⊢ (if j = b then 1 else 0) =
-    ((1 / 4) •
-        (((Matrix.of fun x y => (Pi.single i 1 + Pi.single j 1) x * star (Pi.single i 1 + Pi.single j 1) y) -
-            Matrix.of fun x y => (Pi.single i 1 - Pi.single j 1) x * star (Pi.single i 1 - Pi.single j 1) y) +
-          Complex.I •
-            ((Matrix.of fun x y => sorry () x * star (sorry ()) y) -
-              Matrix.of fun x y => sorry () x * star (sorry ()) y)))
-      i b
-
-case pos
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-i j a b : ι
-hai : a = i
-haj : ¬a = j
-hbi : b = i
-hbj : b = j
-⊢ (if j = i then 1 else 0) =
-    ((1 / 4) •
-        (((Matrix.of fun x y => (Pi.single i 1 + Pi.single j 1) x * star (Pi.single i 1 + Pi.single j 1) y) -
-            Matrix.of fun x y => (Pi.single i 1 - Pi.single j 1) x * star (Pi.single i 1 - Pi.single j 1) y) +
-          Complex.I •
-            ((Matrix.of fun x y => sorry () x * star (sorry ()) y) -
-              Matrix.of fun x y => sorry () x * star (sorry ()) y)))
-      i i
-
-case neg
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-i j a b : ι
-hai : a = i
-haj : ¬a = j
-hbi : b = i
-hbj : ¬b = j
-⊢ (if j = i then 1 else 0) =
-    ((1 / 4) •
-        (((Matrix.of fun x y => (Pi.single i 1 + Pi.single j 1) x * star (Pi.single i 1 + Pi.single j 1) y) -
-            Matrix.of fun x y => (Pi.single i 1 - Pi.single j 1) x * star (Pi.single i 1 - Pi.single j 1) y) +
-          Complex.I •
-            ((Matrix.of fun x y => sorry () x * star (sorry ()) y) -
-              Matrix.of fun x y => sorry () x * star (sorry ()) y)))
-      i i
-
-case pos
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-i j a b : ι
-hai : a = i
-haj : ¬a = j
-hbi : ¬b = i
-hbj : b = j
-⊢ 1 =
-    ((1 / 4) •
-        (((Matrix.of fun x y => (Pi.single i 1 + Pi.single j 1) x * star (Pi.single i 1 + Pi.single j 1) y) -
-            Matrix.of fun x y => (Pi.single i 1 - Pi.single j 1) x * star (Pi.single i 1 - Pi.single j 1) y) +
-          Complex.I •
-            ((Matrix.of fun x y => sorry () x * star (sorry ()) y) -
-              Matrix.of fun x y => sorry () x * star (sorry ()) y)))
-      i j
-
-case neg
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-i j a b : ι
-hai : a = i
-haj : ¬a = j
-hbi : ¬b = i
-hbj : ¬b = j
-⊢ (if j = b then 1 else 0) =
-    ((1 / 4) •
-        (((Matrix.of fun x y => (Pi.single i 1 + Pi.single j 1) x * star (Pi.single i 1 + Pi.single j 1) y) -
-            Matrix.of fun x y => (Pi.single i 1 - Pi.single j 1) x * star (Pi.single i 1 - Pi.single j 1) y) +
-          Complex.I •
-            ((Matrix.of fun x y => sorry () x * star (sorry ()) y) -
-              Matrix.of fun x y => sorry () x * star (sorry ()) y)))
-      i b
-
-case pos
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-i j a b : ι
-hai : ¬a = i
-haj : a = j
-hbi : b = i
-hbj : b = j
-⊢ (if i = j ∧ j = i then 1 else 0) =
-    ((1 / 4) •
-        (((Matrix.of fun x y => (Pi.single i 1 + Pi.single j 1) x * star (Pi.single i 1 + Pi.single j 1) y) -
-            Matrix.of fun x y => (Pi.single i 1 - Pi.single j 1) x * star (Pi.single i 1 - Pi.single j 1) y) +
-          Complex.I •
-            ((Matrix.of fun x y => sorry () x * star (sorry ()) y) -
-              Matrix.of fun x y => sorry () x * star (sorry ()) y)))
-      j i
-
-case neg
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-i j a b : ι
-hai : ¬a = i
-haj : a = j
-hbi : b = i
-hbj : ¬b = j
-⊢ (if i = j ∧ j = i then 1 else 0) =
-    ((1 / 4) •
-        (((Matrix.of fun x y => (Pi.single i 1 + Pi.single j 1) x * star (Pi.single i 1 + Pi.single j 1) y) -
-            Matrix.of fun x y => (Pi.single i 1 - Pi.single j 1) x * star (Pi.single i 1 - Pi.single j 1) y) +
-          Complex.I •
-            ((Matrix.of fun x y => sorry () x * star (sorry ()) y) -
-              Matrix.of fun x y => sorry () x * star (sorry ()) y)))
-      j i
-
-case pos
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-i j a b : ι
-hai : ¬a = i
-haj : a = j
-hbi : ¬b = i
-hbj : b = j
-⊢ (if i = j then 1 else 0) =
-    ((1 / 4) •
-        (((Matrix.of fun x y => (Pi.single i 1 + Pi.single j 1) x * star (Pi.single i 1 + Pi.single j 1) y) -
-            Matrix.of fun x y => (Pi.single i 1 - Pi.single j 1) x * star (Pi.single i 1 - Pi.single j 1) y) +
-          Complex.I •
-            ((Matrix.of fun x y => sorry () x * star (sorry ()) y) -
-              Matrix.of fun x y => sorry () x * star (sorry ()) y)))
-      j j
-
-case neg
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-i j a b : ι
-hai : ¬a = i
-haj : a = j
-hbi : ¬b = i
-hbj : ¬b = j
-⊢ (if i = j ∧ j = b then 1 else 0) =
-    ((1 / 4) •
-        (((Matrix.of fun x y => (Pi.single i 1 + Pi.single j 1) x * star (Pi.single i 1 + Pi.single j 1) y) -
-            Matrix.of fun x y => (Pi.single i 1 - Pi.single j 1) x * star (Pi.single i 1 - Pi.single j 1) y) +
-          Complex.I •
-            ((Matrix.of fun x y => sorry () x * star (sorry ()) y) -
-              Matrix.of fun x y => sorry () x * star (sorry ()) y)))
-      j b
-
-case pos
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-i j a b : ι
-hai : ¬a = i
-haj : ¬a = j
-hbi : b = i
-hbj : b = j
-⊢ (if i = a ∧ j = i then 1 else 0) =
-    ((1 / 4) •
-        (((Matrix.of fun x y => (Pi.single i 1 + Pi.single j 1) x * star (Pi.single i 1 + Pi.single j 1) y) -
-            Matrix.of fun x y => (Pi.single i 1 - Pi.single j 1) x * star (Pi.single i 1 - Pi.single j 1) y) +
-          Complex.I •
-            ((Matrix.of fun x y => sorry () x * star (sorry ()) y) -
-              Matrix.of fun x y => sorry () x * star (sorry ()) y)))
-      a i
-
-case neg
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-i j a b : ι
-hai : ¬a = i
-haj : ¬a = j
-hbi : b = i
-hbj : ¬b = j
-⊢ (if i = a ∧ j = i then 1 else 0) =
-    ((1 / 4) •
-        (((Matrix.of fun x y => (Pi.single i 1 + Pi.single j 1) x * star (Pi.single i 1 + Pi.single j 1) y) -
-            Matrix.of fun x y => (Pi.single i 1 - Pi.single j 1) x * star (Pi.single i 1 - Pi.single j 1) y) +
-          Complex.I •
-            ((Matrix.of fun x y => sorry () x * star (sorry ()) y) -
-              Matrix.of fun x y => sorry () x * star (sorry ()) y)))
-      a i
-
-case pos
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-i j a b : ι
-hai : ¬a = i
-haj : ¬a = j
-hbi : ¬b = i
-hbj : b = j
-⊢ (if i = a then 1 else 0) =
-    ((1 / 4) •
-        (((Matrix.of fun x y => (Pi.single i 1 + Pi.single j 1) x * star (Pi.single i 1 + Pi.single j 1) y) -
-            Matrix.of fun x y => (Pi.single i 1 - Pi.single j 1) x * star (Pi.single i 1 - Pi.single j 1) y) +
-          Complex.I •
-            ((Matrix.of fun x y => sorry () x * star (sorry ()) y) -
-              Matrix.of fun x y => sorry () x * star (sorry ()) y)))
-      a j
-
-case neg
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-i j a b : ι
-hai : ¬a = i
-haj : ¬a = j
-hbi : ¬b = i
-hbj : ¬b = j
-⊢ (if i = a ∧ j = b then 1 else 0) =
-    ((1 / 4) •
-        (((Matrix.of fun x y => (Pi.single i 1 + Pi.single j 1) x * star (Pi.single i 1 + Pi.single j 1) y) -
-            Matrix.of fun x y => (Pi.single i 1 - Pi.single j 1) x * star (Pi.single i 1 - Pi.single j 1) y) +
-          Complex.I •
-            ((Matrix.of fun x y => sorry () x * star (sorry ()) y) -
-              Matrix.of fun x y => sorry () x * star (sorry ()) y)))
-      a b
-[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:328:10: unknown identifier 'finiteMatrixUnit_polarization'
-[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:334:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  Matrix.stdBasisMatrix ?i ?j (?r • ?a)
-case h
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-R S : FiniteAffineQuantumReadout ι
-h : ∀ (ψ : ι → ℂ), R.functional (Matrix.vecMulVec ψ (star ψ)) = S.functional (Matrix.vecMulVec ψ (star ψ))
-A : Matrix ι ι ℂ
-i : ι
-hi : i ∈ Finset.univ
-j : ι
-hj : j ∈ Finset.univ
-hb : R.functional (Matrix.stdBasisMatrix i j 1) = S.functional (Matrix.stdBasisMatrix i j 1)
-⊢ R.functional (Matrix.stdBasisMatrix i j (A i j)) = S.functional (Matrix.stdBasisMatrix i j (A i j))
-error: Lean exited with code 1
-✖ [6801/6809] Building CRPCRD.FiniteQubitLadderOperators
+✖ [6775/6809] Building CRPCRD.FiniteQubitLadderOperators
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteQubitLadderOperators.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteQubitLadderOperators.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteQubitLadderOperators.c --json
 info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:166:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
 ∑ i ∈ l₁.support, l₁ i * finiteQubitWeightBasisVector i x.1
@@ -841,125 +432,94 @@ info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:173:7: The '∑ x in s, f x
 ∑ i ∈ l₁.support, l₁ i * finiteQubitWeightBasisVector i x.1
 info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:188:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
 ∑ i ∈ l₂.support, l₂ i * finiteQubitWeightBasisVector i x.1
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:225:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  finiteQubitWeightBasisVector x y
-case pos.h₀
-n m : ℕ
-v : ↥(finiteQubitWeightSubspace n m)
-y : FiniteQubitBitString n
-hy : finiteQubitOneCount n y = m
-x₀ : finiteQubitWeightIndex n m := ⟨y, hy⟩
-x : finiteQubitWeightIndex n m
-hx : x ∈ Finset.univ
-hne : x ≠ x₀
-hxy : y ≠ ↑x
-hzero : finiteQubitWeightBasisVector x y = 0
-⊢ ↑v ↑x • finiteQubitWeightBasisVector x = 0
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:596:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:597:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:587:2: 'change
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:588:2: 'change
   (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)), star (v x) * v x).re =
     ∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)), ((v x).re ^ 2 + (v x).im ^ 2)' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:642:38: omega could not prove the goal:
-a possible counterexample may satisfy the constraints
-  b ≥ 0
-  a ≥ 0
-  a - b ≥ 1
-  2*a - b ≥ 0
-where
- a := ↑k
- b := ↑(2 * k - m)
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:643:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  ↑(2 * k - m - m)
+info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:651:6: Try this: ring_nf
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:647:57: unsolved goals
 k m : ℕ
 w : ↥(finiteQubitWeightSubspace (2 * k) m)
 x : FiniteQubitBitString (2 * k)
 hx : finiteQubitOneCount (2 * k) x = m
 hcount : finiteQubitZeroCount (2 * k) x + finiteQubitOneCount (2 * k) x = 2 * k
 hzero : finiteQubitZeroCount (2 * k) x = 2 * k - m
-hnat : 2 * k - m - m = 2 * k - 2 * m
-hmle : m ≤ 2 * k - m
-⊢ ↑(2 * k - m) - ↑m = ↑(2 * k - 2 * m)
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:801:2: 'change' tactic failed, pattern
-  x (A (B (j, b))) ≠ x (A (j, b))
-is not definitionally equal to target
-  x (A (B (A.symm (A (j, b))))) ≠ x (A (j, b))
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:825:20: application type mismatch
-  hnot hz
-argument
+⊢ ↑(k * 2 - m) - ↑m = -(↑m * 2) + ↑k * 2
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:811:4: type mismatch, term
+  Ne.symm (hpair j)
+after simplification has type
+  ¬x ⟨2 * ↑j + 1, ⋯⟩ = x ⟨2 * ↑j, ⋯⟩ : Prop
+but is expected to have type
+  ¬x ⟨1 + 2 * ↑j, ⋯⟩ = x ⟨2 * ↑j, ⋯⟩ : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:813:4: type mismatch, term
+  hpair j
+after simplification has type
+  ¬x ⟨2 * ↑j, ⋯⟩ = x ⟨2 * ↑j + 1, ⋯⟩ : Prop
+but is expected to have type
+  ¬x ⟨2 * ↑j, ⋯⟩ = x ⟨1 + 2 * ↑j, ⋯⟩ : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:833:24: invalid argument, variable is not a proposition or let-declaration
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:833:24: type mismatch, term
   hz
-has type
+after simplification has type
   hval = 0 : Prop
 but is expected to have type
   x ((finiteQubitPairingPartnerEquiv k) ↑i) = 0 : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:826:8: type mismatch
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:834:8: invalid argument, variable is not a proposition or let-declaration
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:834:8: type mismatch, term
   ho
-has type
+after simplification has type
   hval = 1 : Prop
 but is expected to have type
   x ((finiteQubitPairingPartnerEquiv k) ↑i) = 1 : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:836:20: application type mismatch
-  hnot hz
-argument
-  hz
-has type
-  x ((finiteQubitPairingPartnerEquiv k) ↑i) = 0 : Prop
-but is expected to have type
-  x ((finiteQubitPairingPartnerEquiv k) ↑i) = 1 : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:948:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  ∑ x ∈ ?m.44862, ?m.44863 x - ∑ x ∈ ?m.44862, ?m.44864 x
-case h
-n : ℕ
-v : FiniteQubitBitString n → ℂ
-x : FiniteQubitBitString n
-⊢ (((↑(finiteQubitZeroCount n x) - ↑(finiteQubitOneCount n x)) *
-        ∑ i, if x i = 0 then v (Function.update x i 1) else 0) -
-      ∑ x_1,
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:957:2: tactic 'apply' failed, failed to unify
+  Finset.sum ?m.47026 ?m.47022 = Finset.sum ?m.47026 ?m.47023
+with
+  ∑ x_1,
+      (((↑(finiteQubitZeroCount n x) - ↑(finiteQubitOneCount n x)) *
+          if x x_1 = 0 then v (Function.update x x_1 1) else 0) -
         if x x_1 = 0 then
           (↑(finiteQubitZeroCount n (Function.update x x_1 1)) - ↑(finiteQubitOneCount n (Function.update x x_1 1))) *
             v (Function.update x x_1 1)
         else 0) =
     2 • ∑ i, if x i = 0 then v (Function.update x i 1) else 0
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:994:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  ∑ x ∈ ?m.47683, ?m.47684 x - ∑ x ∈ ?m.47683, ?m.47685 x
 case h
 n : ℕ
 v : FiniteQubitBitString n → ℂ
 x : FiniteQubitBitString n
-⊢ (((↑(finiteQubitZeroCount n x) - ↑(finiteQubitOneCount n x)) *
-        ∑ i, if x i = 1 then v (Function.update x i 0) else 0) -
-      ∑ x_1,
+⊢ ∑ x_1,
+      (((↑(finiteQubitZeroCount n x) - ↑(finiteQubitOneCount n x)) *
+          if x x_1 = 0 then v (Function.update x x_1 1) else 0) -
+        if x x_1 = 0 then
+          (↑(finiteQubitZeroCount n (Function.update x x_1 1)) - ↑(finiteQubitOneCount n (Function.update x x_1 1))) *
+            v (Function.update x x_1 1)
+        else 0) =
+    2 • ∑ i, if x i = 0 then v (Function.update x i 1) else 0
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1003:2: tactic 'apply' failed, failed to unify
+  Finset.sum ?m.49847 ?m.49843 = Finset.sum ?m.49847 ?m.49844
+with
+  ∑ x_1,
+      (((↑(finiteQubitZeroCount n x) - ↑(finiteQubitOneCount n x)) *
+          if x x_1 = 1 then v (Function.update x x_1 0) else 0) -
         if x x_1 = 1 then
           (↑(finiteQubitZeroCount n (Function.update x x_1 0)) - ↑(finiteQubitOneCount n (Function.update x x_1 0))) *
             v (Function.update x x_1 0)
         else 0) =
     -2 • ∑ i, if x i = 1 then v (Function.update x i 0) else 0
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1016:18: unsolved goals
+case h
 n : ℕ
 v : FiniteQubitBitString n → ℂ
 x : FiniteQubitBitString n
-⊢ (∑ x_1,
-      if x x_1 = 0 then
-        ∑ i, if Function.update x x_1 1 i = 1 then v (Function.update (Function.update x x_1 1) i 0) else 0
-      else 0) =
-    ∑ i,
-      ∑ j,
-        if x i = 0 then if Function.update x i 1 j = 1 then v (Function.update (Function.update x i 1) j 0) else 0
-        else 0
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1029:18: unsolved goals
-n : ℕ
-v : FiniteQubitBitString n → ℂ
-x : FiniteQubitBitString n
-⊢ (∑ x_1,
-      if x x_1 = 1 then
-        ∑ i, if Function.update x x_1 0 i = 0 then v (Function.update (Function.update x x_1 0) i 1) else 0
-      else 0) =
-    ∑ j,
-      ∑ i,
-        if x j = 1 then if Function.update x j 0 i = 0 then v (Function.update (Function.update x j 0) i 1) else 0
-        else 0
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1094:6: unsolved goals
+⊢ ∑ x_1,
+      (((↑(finiteQubitZeroCount n x) - ↑(finiteQubitOneCount n x)) *
+          if x x_1 = 1 then v (Function.update x x_1 0) else 0) -
+        if x x_1 = 1 then
+          (↑(finiteQubitZeroCount n (Function.update x x_1 0)) - ↑(finiteQubitOneCount n (Function.update x x_1 0))) *
+            v (Function.update x x_1 0)
+        else 0) =
+    -2 • ∑ i, if x i = 1 then v (Function.update x i 0) else 0
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1108:6: unsolved goals
 case neg.inl.inr
 n : ℕ
 v : FiniteQubitBitString n → ℂ
@@ -971,7 +531,23 @@ hj : ¬x j = 1
 hi' : x i = 0
 hj' : x j = 1
 ⊢ v (Function.update (Function.update x i 1) j 0) - v (Function.update (Function.update x j 0) i 1) = 0
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1097:4: unsolved goals
+
+case neg.inr.inr
+n : ℕ
+v : FiniteQubitBitString n → ℂ
+x : FiniteQubitBitString n
+i j : Fin n
+hij : ¬i = j
+hi : x i = 0
+hj : ¬x j = 1
+hi' : x i = 1
+hj' : x j = 1
+⊢ v (Function.update (Function.update x i 1) j 0) - v (Function.update (Function.update x j 0) i 1) = 0
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1113:37: unknown identifier 'hj'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1113:37: unknown identifier 'hj'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1113:37: unknown identifier 'hj'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1113:37: unknown identifier 'hj'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1111:4: unsolved goals
 case neg.inl.inr
 n : ℕ
 v : FiniteQubitBitString n → ℂ
@@ -982,41 +558,79 @@ hi : ¬x i = 0
 hi' : x i = 0
 hj' : x j = 1
 ⊢ v (Function.update (Function.update x i 1) j 0) - v (Function.update (Function.update x j 0) i 1) = 0
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1179:4: invalid 'calc' step, left-hand side is
-  ∑ i,
-    ∑ j,
-      ((if x i = 0 then if Function.update x i 1 j = 1 then v (Function.update (Function.update x i 1) j 0) else 0
-        else 0) -
-        if x j = 1 then if Function.update x j 0 i = 0 then v (Function.update (Function.update x j 0) i 1) else 0
-        else 0) : ℂ
-but is expected to be
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1192:2: tactic 'apply' failed, failed to unify
+  Finset.sum ?m.57879 ?m.57875 = Finset.sum ?m.57879 ?m.57876
+with
   ∑ x_1,
-    ((∑ j,
-        if x x_1 = 0 then if Function.update x x_1 1 j = 1 then v (Function.update (Function.update x x_1 1) j 0) else 0
-        else 0) -
-      ∑ x_2,
-        if x x_2 = 1 then
-          if Function.update x x_2 0 x_1 = 0 then v (Function.update (Function.update x x_2 0) x_1 1) else 0
-        else 0) : ℂ
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1285:4: type mismatch
-  hreal
-has type
-  (finiteQubitInnerProduct (2 * k) 0 0 -
-        finiteQubitInnerProduct (2 * k) (finiteQubitLadderE (2 * k) ↑w) (finiteQubitLadderE (2 * k) ↑w)).re =
-    ↑c * (finiteQubitInnerProduct (2 * k) ↑w ↑w).re : Prop
-but is expected to have type
-  0 - (finiteQubitInnerProduct (2 * k) (finiteQubitLadderE (2 * k) ↑w) (finiteQubitLadderE (2 * k) ↑w)).re =
-    ↑c * (finiteQubitInnerProduct (2 * k) ↑w ↑w).re : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1312:30: unknown identifier 'x'
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1313:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  ∑ x, (Complex.re (?v x) ^ 2 + Complex.im (?v x) ^ 2)
+      ((∑ j,
+          if x x_1 = 0 then
+            if Function.update x x_1 1 j = 1 then v (Function.update (Function.update x x_1 1) j 0) else 0
+          else 0) -
+        ∑ x_2,
+          if x x_2 = 1 then
+            if Function.update x x_2 0 x_1 = 0 then v (Function.update (Function.update x x_2 0) x_1 1) else 0
+          else 0) =
+    finiteQubitLadderH n v x
+case h
+n : ℕ
+v : FiniteQubitBitString n → ℂ
+x : FiniteQubitBitString n
+⊢ ∑ x_1,
+      ((∑ j,
+          if x x_1 = 0 then
+            if Function.update x x_1 1 j = 1 then v (Function.update (Function.update x x_1 1) j 0) else 0
+          else 0) -
+        ∑ x_2,
+          if x x_2 = 1 then
+            if Function.update x x_2 0 x_1 = 0 then v (Function.update (Function.update x x_2 0) x_1 1) else 0
+          else 0) =
+    finiteQubitLadderH n v x
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1271:58: unsolved goals
 k m : ℕ
 hm : m < k
 w : ↥(finiteQubitWeightSubspace (2 * k) m)
 hF : finiteQubitLadderF (2 * k) ↑w = 0
 c : ℕ := 2 * k - 2 * m
 hc : 0 < c
-hH : finiteQubitLadderH (2 * k) ↑w = ↑(2 * k - 2 * m) • ↑w
+hH : finiteQubitLadderH (2 * k) ↑w = ↑(finiteQubitWeightEigenvalue k m) • ↑w
+hid :
+  finiteQubitInnerProduct (2 * k) (finiteQubitLadderF (2 * k) ↑w) (finiteQubitLadderF (2 * k) ↑w) -
+      finiteQubitInnerProduct (2 * k) (finiteQubitLadderE (2 * k) ↑w) (finiteQubitLadderE (2 * k) ↑w) =
+    finiteQubitInnerProduct (2 * k) (finiteQubitLadderH (2 * k) ↑w) ↑w
+⊢ ↑(finiteQubitWeightEigenvalue k m) = ↑(2 * k - 2 * m) ∨ (finiteQubitInnerProduct (2 * k) ↑w ↑w).re = 0
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1284:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  (finiteQubitInnerProduct (2 * k) (finiteQubitLadderH (2 * k) ↑w) ↑w).re
+k m : ℕ
+hm : m < k
+w : ↥(finiteQubitWeightSubspace (2 * k) m)
+hF : finiteQubitLadderF (2 * k) ↑w = 0
+c : ℕ := 2 * k - 2 * m
+hc : 0 < c
+hH : finiteQubitLadderH (2 * k) ↑w = ↑(finiteQubitWeightEigenvalue k m) • ↑w
+hid :
+  finiteQubitInnerProduct (2 * k) (finiteQubitLadderF (2 * k) ↑w) (finiteQubitLadderF (2 * k) ↑w) -
+      finiteQubitInnerProduct (2 * k) (finiteQubitLadderE (2 * k) ↑w) (finiteQubitLadderE (2 * k) ↑w) =
+    finiteQubitInnerProduct (2 * k) (finiteQubitLadderH (2 * k) ↑w) ↑w
+hscalar :
+  (finiteQubitInnerProduct (2 * k) (finiteQubitLadderH (2 * k) ↑w) ↑w).re =
+    ↑c * (finiteQubitInnerProduct (2 * k) ↑w ↑w).re
+hreal :
+  -∑ x,
+        ((finiteQubitLadderE (2 * k) (↑w) x).re * (finiteQubitLadderE (2 * k) (↑w) x).re +
+          (finiteQubitLadderE (2 * k) (↑w) x).im * (finiteQubitLadderE (2 * k) (↑w) x).im) =
+    ∑ x, ((finiteQubitLadderH (2 * k) (↑w) x).re * (↑w x).re + (finiteQubitLadderH (2 * k) (↑w) x).im * (↑w x).im)
+⊢ 0 - (finiteQubitInnerProduct (2 * k) (finiteQubitLadderE (2 * k) ↑w) (finiteQubitLadderE (2 * k) ↑w)).re =
+    ↑c * (finiteQubitInnerProduct (2 * k) ↑w ↑w).re
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1312:30: unknown identifier 'x'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1313:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ∑ x, ((↑w x).re ^ 2 + (↑w x).im ^ 2)
+k m : ℕ
+hm : m < k
+w : ↥(finiteQubitWeightSubspace (2 * k) m)
+hF : finiteQubitLadderF (2 * k) ↑w = 0
+c : ℕ := 2 * k - 2 * m
+hc : 0 < c
+hH : finiteQubitLadderH (2 * k) ↑w = ↑(finiteQubitWeightEigenvalue k m) • ↑w
 hid :
   finiteQubitInnerProduct (2 * k) (finiteQubitLadderF (2 * k) ↑w) (finiteQubitLadderF (2 * k) ↑w) -
       finiteQubitInnerProduct (2 * k) (finiteQubitLadderE (2 * k) ↑w) (finiteQubitLadderE (2 * k) ↑w) =
@@ -1034,9 +648,17 @@ hprod_nonneg : 0 ≤ ↑c * (finiteQubitInnerProduct (2 * k) ↑w ↑w).re
 hprod_zero : ↑c * (finiteQubitInnerProduct (2 * k) ↑w ↑w).re = 0
 hWzero : (finiteQubitInnerProduct (2 * k) ↑w ↑w).re = 0
 ⊢ ∑ x, (↑w x).re ^ 2 + (↑w sorry).im ^ 2 = 0
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1320:34: unknown identifier 'y'
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1385:2: no goals to be solved
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1420:61: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1320:34: unknown identifier 'y'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1375:63: unsolved goals
+k : ℕ
+x : FiniteQubitBitString (2 * k)
+j : Fin k
+⊢ ((∏ x_1 ∈ Finset.univ.erase j,
+        if x ⟨2 * ↑x_1, ⋯⟩ = x ⟨2 * ↑x_1 + 1, ⋯⟩ then 0 else if x ⟨2 * ↑x_1, ⋯⟩ = 0 then 1 else -1) *
+      if x ⟨2 * ↑j, ⋯⟩ = x ⟨2 * ↑j + 1, ⋯⟩ then 0 else if x ⟨2 * ↑j, ⋯⟩ = 0 then 1 else -1) =
+    (if x ⟨2 * ↑j, ⋯⟩ = x ⟨2 * ↑j + 1, ⋯⟩ then 0 else if x ⟨2 * ↑j, ⋯⟩ = 0 then 1 else -1) *
+      ∏ l ∈ Finset.univ.erase j, if x ⟨2 * ↑l, ⋯⟩ = x ⟨2 * ↑l + 1, ⋯⟩ then 0 else if x ⟨2 * ↑l, ⋯⟩ = 0 then 1 else -1
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1418:61: unsolved goals
 k : ℕ
 x : FiniteQubitBitString (2 * k)
 j : Fin k
@@ -1044,12 +666,15 @@ a : Fin 2
 l : Fin k
 hl : l ∈ Finset.univ.erase j
 hlj : l ≠ j
+hljVal : ↑l ≠ ↑j
+hleftVal : 2 * ↑j ≠ 2 * ↑l
+hrightVal : 2 * ↑j ≠ 2 * ↑l + 1
 hleft : ⟨2 * ↑j, ⋯⟩ ≠ ⟨2 * ↑l, ⋯⟩
 hright : ⟨2 * ↑j, ⋯⟩ ≠ ⟨2 * ↑l + 1, ⋯⟩
-⊢ (if (if ↑l = ↑j then a else x ⟨2 * ↑l, ⋯⟩) = if 2 * ↑l + 1 = 2 * ↑j then a else x ⟨2 * ↑l + 1, ⋯⟩ then 0
-    else if (if ↑l = ↑j then a else x ⟨2 * ↑l, ⋯⟩) = 0 then 1 else -1) =
+⊢ (if x ⟨2 * ↑l, ⋯⟩ = if 2 * ↑l + 1 = 2 * ↑j then a else x ⟨2 * ↑l + 1, ⋯⟩ then 0
+    else if x ⟨2 * ↑l, ⋯⟩ = 0 then 1 else -1) =
     if x ⟨2 * ↑l, ⋯⟩ = x ⟨2 * ↑l + 1, ⋯⟩ then 0 else if x ⟨2 * ↑l, ⋯⟩ = 0 then 1 else -1
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1454:61: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1457:61: unsolved goals
 k : ℕ
 x : FiniteQubitBitString (2 * k)
 j : Fin k
@@ -1057,12 +682,15 @@ a : Fin 2
 l : Fin k
 hl : l ∈ Finset.univ.erase j
 hlj : l ≠ j
+hljVal : ↑l ≠ ↑j
+hleftVal : 2 * ↑j + 1 ≠ 2 * ↑l
+hrightVal : 2 * ↑j + 1 ≠ 2 * ↑l + 1
 hleft : ⟨2 * ↑j + 1, ⋯⟩ ≠ ⟨2 * ↑l, ⋯⟩
 hright : ⟨2 * ↑j + 1, ⋯⟩ ≠ ⟨2 * ↑l + 1, ⋯⟩
 ⊢ (if (if 2 * ↑l = 2 * ↑j + 1 then a else x ⟨2 * ↑l, ⋯⟩) = if ↑l = ↑j then a else x ⟨2 * ↑l + 1, ⋯⟩ then 0
     else if (if 2 * ↑l = 2 * ↑j + 1 then a else x ⟨2 * ↑l, ⋯⟩) = 0 then 1 else -1) =
     if x ⟨2 * ↑l, ⋯⟩ = x ⟨2 * ↑l + 1, ⋯⟩ then 0 else if x ⟨2 * ↑l, ⋯⟩ = 0 then 1 else -1
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1496:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1504:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ∏ l ∈ Finset.univ.erase j,
     if Function.update y ⟨2 * ↑j, ⋯⟩ 0 ⟨2 * ↑l, ⋯⟩ = Function.update y ⟨2 * ↑j, ⋯⟩ 0 ⟨2 * ↑l + 1, ⋯⟩ then 0
     else if Function.update y ⟨2 * ↑j, ⋯⟩ 0 ⟨2 * ↑l, ⋯⟩ = 0 then 1 else -1
@@ -1099,7 +727,7 @@ hright :
             if Function.update y i₁ 0 ⟨2 * ↑l, ⋯⟩ = Function.update y i₁ 0 ⟨2 * ↑l + 1, ⋯⟩ then 0
             else if Function.update y i₁ 0 ⟨2 * ↑l, ⋯⟩ = 0 then 1 else -1
       else 0
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1544:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1552:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ∏ l ∈ Finset.univ.erase j,
     if Function.update y ⟨2 * ↑j, ⋯⟩ 1 ⟨2 * ↑l, ⋯⟩ = Function.update y ⟨2 * ↑j, ⋯⟩ 1 ⟨2 * ↑l + 1, ⋯⟩ then 0
     else if Function.update y ⟨2 * ↑j, ⋯⟩ 1 ⟨2 * ↑l, ⋯⟩ = 0 then 1 else -1
@@ -1136,16 +764,9 @@ hright :
             if Function.update y i₁ 1 ⟨2 * ↑l, ⋯⟩ = Function.update y i₁ 1 ⟨2 * ↑l + 1, ⋯⟩ then 0
             else if Function.update y i₁ 1 ⟨2 * ↑l, ⋯⟩ = 0 then 1 else -1
       else 0
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1795:4: type mismatch, term
-  Eq.symm hadj
-after simplification has type
-  finiteQubitInnerProduct (2 * k) (finiteQubitLadderF (2 * k) ↑w) (finiteQubitLadderF (2 * k) ↑w) =
-    finiteQubitInnerProduct (2 * k) 0 ↑w : Prop
-but is expected to have type
-  finiteQubitInnerProduct (2 * k) (finiteQubitLadderF (2 * k) ↑w) (finiteQubitLadderF (2 * k) ↑w) = 0 : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1799:42: unknown identifier 'x'
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1800:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  ∑ x, (Complex.re (?v x) ^ 2 + Complex.im (?v x) ^ 2)
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1807:42: unknown identifier 'x'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1808:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ∑ x, ((finiteQubitLadderF (2 * k) (↑w) x).re ^ 2 + (finiteQubitLadderF (2 * k) (↑w) x).im ^ 2)
 k : ℕ
 hk : 0 < k
 u v : ↥(finiteQubitWeightSubspace (2 * k) (k - 1))
@@ -1160,25 +781,16 @@ hadj :
     finiteQubitInnerProduct (2 * k) (finiteQubitLadderF (2 * k) ↑w) (finiteQubitLadderF (2 * k) ↑w)
 hnorm : finiteQubitInnerProduct (2 * k) (finiteQubitLadderF (2 * k) ↑w) (finiteQubitLadderF (2 * k) ↑w) = 0
 ⊢ ∑ x, (finiteQubitLadderF (2 * k) (↑w) x).re ^ 2 + (finiteQubitLadderF (2 * k) ↑w sorry).im ^ 2 = 0
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1810:46: unknown identifier 'y'
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1878:2: omega could not prove the goal:
-a possible counterexample may satisfy the constraints
-  e ≥ 0
-  d ≥ 0
-  d - e ≥ 1
-  c ≥ 0
-  c - d ≥ 0
-  b ≥ 0
-  a ≥ 1
-where
- a := ↑k
- b := ↑(Module.finrank ℂ ↥(finiteQubitWeightSubspace (2 * k) (k - 1)))
- c := ↑((2 * k).choose k)
- d := ↑((2 * k).choose k - (2 * k).choose (k - 1))
- e := ↑(Module.finrank ℂ ↥(LinearMap.ker (finiteQubitLadderEWeightMap k hk)))
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1924:42: unknown identifier 'x'
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1925:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  ∑ x, (Complex.re (?v x) ^ 2 + Complex.im (?v x) ^ 2)
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1819:46: unknown identifier 'y'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1931:4: type mismatch, term
+  h
+after simplification has type
+  finiteQubitLadderH (2 * k) ↑v = ↑(finiteQubitWeightEigenvalue k k) • ↑v : Prop
+but is expected to have type
+  finiteQubitLadderH (2 * k) ↑v = 0 : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1942:42: unknown identifier 'x'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1943:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ∑ x, ((finiteQubitLadderF (2 * k) (↑v) x).re ^ 2 + (finiteQubitLadderF (2 * k) (↑v) x).im ^ 2)
 k : ℕ
 v : ↥(finiteQubitWeightSubspace (2 * k) k)
 hE : finiteQubitLadderE (2 * k) ↑v = 0
@@ -1189,99 +801,42 @@ hid :
     finiteQubitInnerProduct (2 * k) 0 ↑v
 hnorm : finiteQubitInnerProduct (2 * k) (finiteQubitLadderF (2 * k) ↑v) (finiteQubitLadderF (2 * k) ↑v) = 0
 ⊢ ∑ x, (finiteQubitLadderF (2 * k) (↑v) x).re ^ 2 + (finiteQubitLadderF (2 * k) ↑v sorry).im ^ 2 = 0
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1933:44: unknown identifier 'y'
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1969:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  finiteQubitLadderE (2 * k) (↑v + ↑w)
-case left
-k : ℕ
-v w : ↥(finiteQubitWeightSubspace (2 * k) k)
-hv : v ∈ {v | finiteQubitLadderE (2 * k) ↑v = 0 ∧ finiteQubitLadderF (2 * k) ↑v = 0 ∧ finiteQubitLadderH (2 * k) ↑v = 0}
-hw : w ∈ {v | finiteQubitLadderE (2 * k) ↑v = 0 ∧ finiteQubitLadderF (2 * k) ↑v = 0 ∧ finiteQubitLadderH (2 * k) ↑v = 0}
-hEadd : finiteQubitLadderE (2 * k) (↑v + ↑w) = finiteQubitLadderE (2 * k) ↑v + finiteQubitLadderE (2 * k) ↑w
-⊢ finiteQubitLadderE (2 * k) ↑(v + w) = 0
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1979:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  finiteQubitLadderF (2 * k) (↑v + ↑w)
-case right.left
-k : ℕ
-v w : ↥(finiteQubitWeightSubspace (2 * k) k)
-hv : v ∈ {v | finiteQubitLadderE (2 * k) ↑v = 0 ∧ finiteQubitLadderF (2 * k) ↑v = 0 ∧ finiteQubitLadderH (2 * k) ↑v = 0}
-hw : w ∈ {v | finiteQubitLadderE (2 * k) ↑v = 0 ∧ finiteQubitLadderF (2 * k) ↑v = 0 ∧ finiteQubitLadderH (2 * k) ↑v = 0}
-hFadd : finiteQubitLadderF (2 * k) (↑v + ↑w) = finiteQubitLadderF (2 * k) ↑v + finiteQubitLadderF (2 * k) ↑w
-⊢ finiteQubitLadderF (2 * k) ↑(v + w) = 0
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1983:46: unsolved goals
-case h
-k : ℕ
-v w : ↥(finiteQubitWeightSubspace (2 * k) k)
-hv : v ∈ {v | finiteQubitLadderE (2 * k) ↑v = 0 ∧ finiteQubitLadderF (2 * k) ↑v = 0 ∧ finiteQubitLadderH (2 * k) ↑v = 0}
-hw : w ∈ {v | finiteQubitLadderE (2 * k) ↑v = 0 ∧ finiteQubitLadderF (2 * k) ↑v = 0 ∧ finiteQubitLadderH (2 * k) ↑v = 0}
-x : FiniteQubitBitString (2 * k)
-⊢ (↑(finiteQubitZeroCount (2 * k) x) - ↑(finiteQubitOneCount (2 * k) x)) * (↑v x + ↑w x) =
-    (↑(finiteQubitZeroCount (2 * k) x) - ↑(finiteQubitOneCount (2 * k) x)) * ↑v x +
-      (↑(finiteQubitZeroCount (2 * k) x) - ↑(finiteQubitOneCount (2 * k) x)) * ↑w x
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1986:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  finiteQubitLadderH (2 * k) (↑v + ↑w)
-case right.right
-k : ℕ
-v w : ↥(finiteQubitWeightSubspace (2 * k) k)
-hv : v ∈ {v | finiteQubitLadderE (2 * k) ↑v = 0 ∧ finiteQubitLadderF (2 * k) ↑v = 0 ∧ finiteQubitLadderH (2 * k) ↑v = 0}
-hw : w ∈ {v | finiteQubitLadderE (2 * k) ↑v = 0 ∧ finiteQubitLadderF (2 * k) ↑v = 0 ∧ finiteQubitLadderH (2 * k) ↑v = 0}
-hadd : finiteQubitLadderH (2 * k) (↑v + ↑w) = finiteQubitLadderH (2 * k) ↑v + finiteQubitLadderH (2 * k) ↑w
-⊢ finiteQubitLadderH (2 * k) ↑(v + w) = 0
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1956:15: unsolved goals
-k : ℕ
-⊢ finiteQubitLadderE (2 * k) 0 = 0 ∧ finiteQubitLadderF (2 * k) 0 = 0 ∧ finiteQubitLadderH (2 * k) 0 = 0
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1996:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  finiteQubitLadderE (2 * k) (c • ↑v)
-case left
-k : ℕ
-c : ℂ
-v : ↥(finiteQubitWeightSubspace (2 * k) k)
-hv : v ∈ {v | finiteQubitLadderE (2 * k) ↑v = 0 ∧ finiteQubitLadderF (2 * k) ↑v = 0 ∧ finiteQubitLadderH (2 * k) ↑v = 0}
-hEsmul : finiteQubitLadderE (2 * k) (c • ↑v) = c • finiteQubitLadderE (2 * k) ↑v
-⊢ finiteQubitLadderE (2 * k) ↑(c • v) = 0
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2004:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  finiteQubitLadderF (2 * k) (c • ↑v)
-case right.left
-k : ℕ
-c : ℂ
-v : ↥(finiteQubitWeightSubspace (2 * k) k)
-hv : v ∈ {v | finiteQubitLadderE (2 * k) ↑v = 0 ∧ finiteQubitLadderF (2 * k) ↑v = 0 ∧ finiteQubitLadderH (2 * k) ↑v = 0}
-hFsmul : finiteQubitLadderF (2 * k) (c • ↑v) = c • finiteQubitLadderF (2 * k) ↑v
-⊢ finiteQubitLadderF (2 * k) ↑(c • v) = 0
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2011:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  finiteQubitLadderH (2 * k) (c • ↑v)
-case right.right
-k : ℕ
-c : ℂ
-v : ↥(finiteQubitWeightSubspace (2 * k) k)
-hv : v ∈ {v | finiteQubitLadderE (2 * k) ↑v = 0 ∧ finiteQubitLadderF (2 * k) ↑v = 0 ∧ finiteQubitLadderH (2 * k) ↑v = 0}
-hsmul : finiteQubitLadderH (2 * k) (c • ↑v) = c • finiteQubitLadderH (2 * k) ↑v
-⊢ finiteQubitLadderH (2 * k) ↑(c • v) = 0
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2241:12: simp made no progress
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2268:29: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1952:44: unknown identifier 'y'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1979:4: simp made no progress
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2058:6: type mismatch, term
+  hH
+after simplification has type
+  finiteQubitLadderH (2 * k) ↑v = ↑(finiteQubitWeightEigenvalue k k) • ↑v : Prop
+but is expected to have type
+  finiteQubitLadderH (2 * k) ↑v = 0 : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2269:12: tactic 'rfl' failed, the left-hand side
+  if x (e i) = 0 then v (finiteQubitSiteRelabel e (Function.update x (e i) 1)) else 0
+is not definitionally equal to the right-hand side
+  if x (e.symm i) = 0 then v (finiteQubitSiteRelabel e (Function.update x (e.symm i) 1)) else 0
+n : ℕ
+e : Fin n ≃ Fin n
+v : FiniteQubitBitString n → ℂ
+x : FiniteQubitBitString n
+i : Fin n
+⊢ (if x (e i) = 0 then v (finiteQubitSiteRelabel e (Function.update x (e i) 1)) else 0) =
+    if x (e.symm i) = 0 then v (finiteQubitSiteRelabel e (Function.update x (e.symm i) 1)) else 0
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2296:29: unsolved goals
 k : ℕ
 P : FiniteQubitPerfectPairing k
 j : Fin k
 b : Fin 2
 ⊢ (finiteQubitPairingIndexEquiv k).symm ⟨↑b + 2 * ↑j, ⋯⟩ = (j, b)
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2279:51: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2322:35: unsolved goals
+case h
 k : ℕ
 P : FiniteQubitPerfectPairing k
 x : FiniteQubitBitString (2 * k)
-⊢ (∏ j,
-      if x (P.indexEquiv (j, 0)) = x (P.indexEquiv (j, 1)) then 0 else if x (P.indexEquiv (j, 0)) = 0 then 1 else -1) =
-    ∏ x_1,
-      if
-          x (P.indexEquiv ((finiteQubitPairingIndexEquiv k).symm ⟨2 * ↑x_1, ⋯⟩)) =
-            x (P.indexEquiv ((finiteQubitPairingIndexEquiv k).symm ⟨2 * ↑x_1 + 1, ⋯⟩)) then
-        0
-      else if x (P.indexEquiv ((finiteQubitPairingIndexEquiv k).symm ⟨2 * ↑x_1, ⋯⟩)) = 0 then 1 else -1
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2327:50: unsolved goals
-k : ℕ
-P : FiniteQubitPerfectPairing k
-⊢ finiteQubitVectorRelabel (finiteQubitPerfectPairingSiteEquiv P) 0 = 0
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2481:43: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  if P.indexEquiv (j, 0) < P.indexEquiv (j, 1) then ?m.169425 else ?m.169426
+j : Fin k
+hj : j ∈ Finset.univ
+h0 : (finiteQubitPairingIndexEquiv k) (j, 0) = ⟨2 * ↑j, ⋯⟩
+⊢ 1 + 2 * ↑j = 2 * ↑j + 1
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2325:2: simp made no progress
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2521:2: unsolved goals
 case pos
 k : ℕ
 P : FiniteQubitPerfectPairing k
@@ -1290,22 +845,8 @@ hp0 : finiteQubitPerfectPairingPartner P (P.indexEquiv (j, 0)) = P.indexEquiv (j
 hp1 : finiteQubitPerfectPairingPartner P (P.indexEquiv (j, 1)) = P.indexEquiv (j, 0)
 hne : P.indexEquiv (j, 1) ≠ P.indexEquiv (j, 0)
 h : P.indexEquiv (j, 0) < P.indexEquiv (j, 1)
-⊢ (if P.indexEquiv (j, 0) < finiteQubitPerfectPairingPartner P (P.indexEquiv (j, 0)) then 0 else 1) ≠
-    finiteQubitPerfectPairingDyckWord P (P.indexEquiv (j, 1))
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2493:43: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  if P.indexEquiv (j, 0) < P.indexEquiv (j, 1) then ?m.169960 else ?m.169961
-case neg
-k : ℕ
-P : FiniteQubitPerfectPairing k
-j : Fin k
-hp0 : finiteQubitPerfectPairingPartner P (P.indexEquiv (j, 0)) = P.indexEquiv (j, 1)
-hp1 : finiteQubitPerfectPairingPartner P (P.indexEquiv (j, 1)) = P.indexEquiv (j, 0)
-hne : P.indexEquiv (j, 1) ≠ P.indexEquiv (j, 0)
-h : ¬P.indexEquiv (j, 0) < P.indexEquiv (j, 1)
-hrev : P.indexEquiv (j, 1) < P.indexEquiv (j, 0)
-⊢ (if P.indexEquiv (j, 0) < finiteQubitPerfectPairingPartner P (P.indexEquiv (j, 0)) then 0 else 1) ≠
-    finiteQubitPerfectPairingDyckWord P (P.indexEquiv (j, 1))
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2513:2: unsolved goals
+⊢ ¬0 = if P.indexEquiv (j, 1) < P.indexEquiv (j, 0) then 0 else 1
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2541:2: unsolved goals
 case pos
 k : ℕ
 P : FiniteQubitPerfectPairing k
@@ -1315,14 +856,7 @@ hbits :
   ¬finiteQubitPerfectPairingDyckWord P (P.indexEquiv (j, 0)) = finiteQubitPerfectPairingDyckWord P (P.indexEquiv (j, 1))
 h : finiteQubitPerfectPairingDyckWord P (P.indexEquiv (j, 0)) = 0
 ⊢ ¬0 = finiteQubitPerfectPairingDyckWord P (P.indexEquiv (j, 1))
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2618:2: type mismatch, term
-  hcard
-after simplification has type
-  Fintype.card A ≤ Fintype.card B : Prop
-but is expected to have type
-  {i | ↑i < ↑t ∧ finiteQubitPerfectPairingDyckWord P i = 1}.card ≤
-    {i | ↑i < ↑t ∧ finiteQubitPerfectPairingDyckWord P i = 0}.card : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2708:4: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2736:4: unsolved goals
 case pos
 k : ℕ
 w : FiniteQubitBitString (2 * k)
@@ -1330,89 +864,93 @@ i : Fin (2 * k)
 t₀ : Fin (2 * k + 1) := ⟨↑i, ⋯⟩
 t₁ : Fin (2 * k + 1) := ⟨↑i + 1, ⋯⟩
 ⊢ w i = 0 ↔ i ∈ if w i = 0 then insert i {j | j < i ∧ w j = 0} else {j | j < i ∧ w j = 0}
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2715:6: omega could not prove the goal:
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2745:6: omega could not prove the goal:
 a possible counterexample may satisfy the constraints
   c ≥ 0
   b ≥ 0
-  b - 2*c ≤ -1
+  b - c ≤ -1
   a ≥ 0
-  a - b ≥ 1
-  a - 2*c ≤ -1
+  2*a - b ≥ 1
+  2*a - c ≥ 1
 where
- a := ↑↑i
+ a := ↑k
  b := ↑↑j
- c := ↑k
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2744:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  finiteQubitDyckPrefixZeroCount u ⟨↑i + 1, ?m.174710⟩
+ c := ↑↑i
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2784:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  finiteQubitDyckPrefixZeroCount u ⟨↑i + 1, ⋯⟩
 k : ℕ
 u v : FiniteQubitBitString (2 * k)
 h : ∀ (t : Fin (2 * k + 1)), finiteQubitDyckPrefixZeroCount u t = finiteQubitDyckPrefixZeroCount v t
 i : Fin (2 * k)
 hu : finiteQubitDyckPrefixZeroCount v ⟨↑i + 1, ⋯⟩ = finiteQubitDyckPrefixZeroCount u ⟨↑i, ⋯⟩ + if u i = 0 then 1 else 0
 hv : finiteQubitDyckPrefixZeroCount v ⟨↑i + 1, ⋯⟩ = finiteQubitDyckPrefixZeroCount v ⟨↑i, ⋯⟩ + if v i = 0 then 1 else 0
+ht0 : finiteQubitDyckPrefixZeroCount u ⟨↑i, ⋯⟩ = finiteQubitDyckPrefixZeroCount v ⟨↑i, ⋯⟩
+ht1 : finiteQubitDyckPrefixZeroCount u ⟨↑i + 1, ⋯⟩ = finiteQubitDyckPrefixZeroCount v ⟨↑i + 1, ⋯⟩
 ⊢ (if u i = 0 then 1 else 0) = if v i = 0 then 1 else 0
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2750:15: unknown identifier 'hv0'
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2750:2: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2767:13: unsolved goals
 case h.inr
 k : ℕ
 u v : FiniteQubitBitString (2 * k)
 h : ∀ (t : Fin (2 * k + 1)), finiteQubitDyckPrefixZeroCount u t = finiteQubitDyckPrefixZeroCount v t
 i : Fin (2 * k)
-hu : finiteQubitDyckPrefixZeroCount u ⟨↑i + 1, ⋯⟩ = finiteQubitDyckPrefixZeroCount u ⟨↑i, ⋯⟩ + if u i = 0 then 1 else 0
-hv : finiteQubitDyckPrefixZeroCount v ⟨↑i + 1, ⋯⟩ = finiteQubitDyckPrefixZeroCount v ⟨↑i, ⋯⟩ + if v i = 0 then 1 else 0
+hu : ¬v i = 0
+hv : finiteQubitDyckPrefixZeroCount v ⟨↑i + 1, ⋯⟩ = finiteQubitDyckPrefixZeroCount v ⟨↑i, ⋯⟩
 hu1 : u i = 1
-hcount : 0 = if v i = 0 then 1 else 0
-⊢ u i = v i
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2751:2: no goals to be solved
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2842:4: type mismatch, term
+⊢ 1 = v i
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2881:35: unsolved goals
+case h
+k : ℕ
+P : FiniteQubitPerfectPairing k
+x : FiniteQubitBitString (2 * k)
+hx : finiteQubitPerfectPairingSinglet P x ≠ 0
+i : Fin (2 * k)
+hstandard : finiteQubitStandardPairingSinglet k (finiteQubitSiteRelabel (finiteQubitPerfectPairingSiteEquiv P) x) ≠ 0
+j : Fin k
+b : Fin 2
+hi : P.indexEquiv (j, b) = i
+hpair :
+  finiteQubitSiteRelabel (finiteQubitPerfectPairingSiteEquiv P) x ⟨2 * ↑j, ⋯⟩ ≠
+    finiteQubitSiteRelabel (finiteQubitPerfectPairingSiteEquiv P) x ⟨2 * ↑j + 1, ⋯⟩
+h0 : (finiteQubitPairingIndexEquiv k) (j, 0) = ⟨2 * ↑j, ⋯⟩
+⊢ 1 + 2 * ↑j = 2 * ↑j + 1
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2887:4: type mismatch, term
   hpair
 after simplification has type
   ¬x ((finiteQubitPerfectPairingSiteEquiv P) ⟨2 * ↑j, ⋯⟩) =
       x ((finiteQubitPerfectPairingSiteEquiv P) ⟨2 * ↑j + 1, ⋯⟩) : Prop
 but is expected to have type
   ¬x (P.indexEquiv (j, 0)) = x (P.indexEquiv (j, 1)) : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2885:15: application type mismatch
-  And.intro i.property.left
-argument
-  i.property.left
-has type
-  ↑↑i < ↑t : Prop
-but is expected to have type
-  ↑(if ↑i < finiteQubitPerfectPairingPartner P ↑i then ↑i else finiteQubitPerfectPairingPartner P ↑i) < ↑t : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2893:36: application type mismatch
-  Fin.lt_iff_val_lt_val.mp hright
-argument
-  hright
-has type
-  finiteQubitPerfectPairingPartner P ↑i < ↑i : Prop
-but is expected to have type
-  (if ↑i < finiteQubitPerfectPairingPartner P ↑i then ↑i else finiteQubitPerfectPairingPartner P ↑i) < ↑i : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2991:9: type mismatch, term
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3033:9: type mismatch, term
   hxj
 after simplification has type
   x < j : Prop
 but is expected to have type
   finiteQubitPerfectPairingPartner P (finiteQubitPerfectPairingPartner P x) < j : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2995:19: application type mismatch
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3037:19: application type mismatch
   le_of_not_gt hnot
 argument
   hnot
 has type
-  ?m.182492 → ?m.182492 : Type ?u.182491
+  ?m.183537 → ?m.183537 : Type ?u.183536
 but is expected to have type
   ¬j > finiteQubitPerfectPairingPartner P x : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3033:2: unsolved goals
-case pos
-k : ℕ
-P : FiniteQubitPerfectPairing k
-hnc : finiteQubitPerfectPairingNoncrossing P
-i j : Fin (2 * k)
-hij : i < j
-hp : finiteQubitPerfectPairingPartner P i = j
-hix : i ≤ i
-hxj : i ≤ j
-⊢ i ≤ j
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3159:14: tactic 'rewrite' failed, motive is not type correct:
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3076:28: application type mismatch
+  le_of_lt hij
+argument
+  hij
+has type
+  i < j : Prop
+but is expected to have type
+  finiteQubitPerfectPairingPartner P i < j : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3076:11: application type mismatch
+  And.intro le_rfl
+argument
+  le_rfl
+has type
+  ?m.176588 ≤ ?m.176588 : Prop
+but is expected to have type
+  i ≤ finiteQubitPerfectPairingPartner P i : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3206:14: tactic 'rewrite' failed, motive is not type correct:
   fun _a => ↑x = finiteQubitPerfectPairingPartner P _a
 Error: application type mismatch
   ↑x
@@ -1444,109 +982,16 @@ x : B
 hx : f x = ⟨i, ⋯⟩
 hpartner : finiteQubitPerfectPairingPartner P ↑x = i
 ⊢ ↑x = finiteQubitPerfectPairingPartner P i
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3309:10: type mismatch, term
-  hdominates t
-after simplification has type
-  finiteQubitDyckPrefixZeroCount (finiteQubitPerfectPairingDyckWord ↑Q) t ≤
-    finiteQubitDyckPrefixZeroCount (finiteQubitPerfectPairingDyckWord ↑P) t : Prop
-but is expected to have type
-  q t ≤ finiteQubitDyckPrefixZeroCount (finiteQubitPerfectPairingDyckWord ↑P) t : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3333:53: application type mismatch
-  congrArg (fun v => v (finiteQubitPerfectPairingDyckWord ↑Q)) hl
-argument
-  hl
-has type
-  { P // P ∈ S } →₀ ℂ : Type
-but is expected to have type
-  ?m.188544 = ?m.188545 : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3339:6: type mismatch, term
-  hcoord
-after simplification has type
-  l.sum (fun i a => a • finiteQubitPerfectPairingSinglet ↑i) (finiteQubitPerfectPairingDyckWord ↑Q) = 0 : Prop
-but is expected to have type
-  ∑ P ∈ l.support, l P * finiteQubitPerfectPairingSinglet (↑P) (finiteQubitPerfectPairingDyckWord ↑Q) = 0 : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3348:6: unsolved goals
-case h₀
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3309:35: unexpected token '/--'; expected 'lemma'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3323:8: tactic 'introN' failed, insufficient number of binders
 k : ℕ
 S : Finset (FiniteQubitPerfectPairing k)
 _hnc : ∀ P ∈ S, finiteQubitPerfectPairingNoncrossing P
 hprofiles : Function.Injective fun P => finiteQubitPerfectPairingDyckPrefixProfile ↑P
-l hl : { P // P ∈ S } →₀ ℂ
-hsupp : l.support.Nonempty
-profiles : Finset (Fin (2 * k + 1) → ℕ) :=
-  Finset.image (fun P => finiteQubitPerfectPairingDyckPrefixProfile ↑P) l.support
-hprofiles_nonempty : profiles.Nonempty
-q : Fin (2 * k + 1) → ℕ
-hqmem : q ∈ profiles
-hqmax : ∀ x ∈ profiles, (∀ (i : Fin (2 * k + 1)), q i ≤ x i) → ∀ (i : Fin (2 * k + 1)), x i ≤ q i
-Q : { P // P ∈ S }
-hQsupport : Q ∈ l.support
-hQprofile : finiteQubitPerfectPairingDyckPrefixProfile ↑Q = q
-hQcoeff : l Q ≠ 0
-hQsinglet : finiteQubitPerfectPairingSinglet (↑Q) (finiteQubitPerfectPairingDyckWord ↑Q) ≠ 0
-hterm_zero :
-  ∀ P ∈ l.support, P ≠ Q → l P * finiteQubitPerfectPairingSinglet (↑P) (finiteQubitPerfectPairingDyckWord ↑Q) = 0
-hcoord :
-  (Finsupp.linearCombination ℂ fun P => finiteQubitPerfectPairingSinglet ↑P) l (finiteQubitPerfectPairingDyckWord ↑Q) =
-    0
-hsum : ∑ P ∈ l.support, l P * finiteQubitPerfectPairingSinglet (↑P) (finiteQubitPerfectPairingDyckWord ↑Q) = 0
-⊢ ∀ (a : FiniteQubitPerfectPairing k) (b : a ∈ S),
-    ¬l ⟨a, b⟩ = 0 →
-      ¬⟨a, b⟩ = Q → l ⟨a, b⟩ = 0 ∨ finiteQubitPerfectPairingSinglet a (finiteQubitPerfectPairingDyckWord ↑Q) = 0
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3349:16: tactic 'introN' failed, insufficient number of binders
-case h₁
-k : ℕ
-S : Finset (FiniteQubitPerfectPairing k)
-_hnc : ∀ P ∈ S, finiteQubitPerfectPairingNoncrossing P
-hprofiles : Function.Injective fun P => finiteQubitPerfectPairingDyckPrefixProfile ↑P
-l hl : { P // P ∈ S } →₀ ℂ
-hsupp : l.support.Nonempty
-profiles : Finset (Fin (2 * k + 1) → ℕ) :=
-  Finset.image (fun P => finiteQubitPerfectPairingDyckPrefixProfile ↑P) l.support
-hprofiles_nonempty : profiles.Nonempty
-q : Fin (2 * k + 1) → ℕ
-hqmem : q ∈ profiles
-hqmax : ∀ x ∈ profiles, (∀ (i : Fin (2 * k + 1)), q i ≤ x i) → ∀ (i : Fin (2 * k + 1)), x i ≤ q i
-Q : { P // P ∈ S }
-hQsupport : Q ∈ l.support
-hQprofile : finiteQubitPerfectPairingDyckPrefixProfile ↑Q = q
-hQcoeff : l Q ≠ 0
-hQsinglet : finiteQubitPerfectPairingSinglet (↑Q) (finiteQubitPerfectPairingDyckWord ↑Q) ≠ 0
-hterm_zero :
-  ∀ P ∈ l.support, P ≠ Q → l P * finiteQubitPerfectPairingSinglet (↑P) (finiteQubitPerfectPairingDyckWord ↑Q) = 0
-hcoord :
-  (Finsupp.linearCombination ℂ fun P => finiteQubitPerfectPairingSinglet ↑P) l (finiteQubitPerfectPairingDyckWord ↑Q) =
-    0
-hsum : ∑ P ∈ l.support, l P * finiteQubitPerfectPairingSinglet (↑P) (finiteQubitPerfectPairingDyckWord ↑Q) = 0
-P : Q ∉ l.support
-⊢ l Q * finiteQubitPerfectPairingSinglet (↑Q) (finiteQubitPerfectPairingDyckWord ↑Q) = 0
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3351:6: no goals to be solved
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3354:4: type mismatch
-  mul_ne_zero hQcoeff hQsinglet hsum
-has type
-  False : Prop
-but is expected to have type
-  (Finsupp.linearCombination ℂ fun P => finiteQubitPerfectPairingSinglet ↑P) l =
-      (Finsupp.linearCombination ℂ fun P => finiteQubitPerfectPairingSinglet ↑P) hl →
-    l = hl : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3357:4: tactic 'apply' failed, failed to unify
-  (∀ (a : ?α), ?f a = ?g a) → ?f = ?g
-with
-  (Finsupp.linearCombination ℂ fun P => finiteQubitPerfectPairingSinglet ↑P) l =
-      (Finsupp.linearCombination ℂ fun P => finiteQubitPerfectPairingSinglet ↑P) hl →
-    l = hl
-case neg
-k : ℕ
-S : Finset (FiniteQubitPerfectPairing k)
-_hnc : ∀ P ∈ S, finiteQubitPerfectPairingNoncrossing P
-hprofiles : Function.Injective fun P => finiteQubitPerfectPairingDyckPrefixProfile ↑P
-l hl : { P // P ∈ S } →₀ ℂ
-hsupp : ¬l.support.Nonempty
-hempty : l.support = ∅
-⊢ (Finsupp.linearCombination ℂ fun P => finiteQubitPerfectPairingSinglet ↑P) l =
-      (Finsupp.linearCombination ℂ fun P => finiteQubitPerfectPairingSinglet ↑P) hl →
-    l = hl
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3515:2: type mismatch, term
+l : { P // P ∈ S } →₀ ℂ
+hl : (Finsupp.linearCombination ℂ fun P => finiteQubitPerfectPairingSinglet ↑P) l = 0
+⊢ l = 0
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3591:2: type mismatch, term
   h
 after simplification has type
   ↑({ toList := DyckStep.U :: (↑(finiteQubitDyckWordInsidePart w) ++ [DyckStep.D]), count_U_eq_count_D := ⋯,
@@ -1555,19 +1000,38 @@ after simplification has type
     ↑w : Prop
 but is expected to have type
   U :: (↑(finiteQubitDyckWordInsidePart w) ++ D :: ↑(finiteQubitDyckWordOutsidePart w)) = ↑w : Prop
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3617:10: unused variable `outsideWord`
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3693:10: unused variable `outsideWord`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3687:21: tactic 'cases' failed, nested error:
-dependent elimination failed, failed to solve equation
-  List.map
-      (fun p =>
-        (p.1 + ((↑(finiteQubitDyckWordInsidePart w)).length + 2),
-          p.2 + ((↑(finiteQubitDyckWordInsidePart w)).length + 2)))
-      outside.pairs =
-    q :: hinside
-at case List.Mem.head
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3765:8: tactic 'rewrite' failed, equality or iff proof expected
-  x = q.2 ∨ x ∈ []
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3769:32: application type mismatch
+  List.mem_singleton.mp houter
+argument
+  houter
+has type
+  q ∈
+    [(0, (↑(finiteQubitDyckWordInsidePart w)).length + 1)] ++ List.map (fun r => (r.1 + 1, r.2 + 1)) inside.pairs : Prop
+but is expected to have type
+  q ∈ [(0, (↑insideWord).length + 1)] : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3771:33: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  b - c ≤ 1
+  a ≥ 0
+  a - b ≤ -2
+where
+ a := ↑(↑(finiteQubitDyckWordOutsidePart w)).length
+ b := ↑(↑w).length
+ c := ↑(↑insideWord).length
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3772:34: application type mismatch
+  List.mem_append.mp hrest
+argument
+  hrest
+has type
+  q ∈ List.map (fun r => (r.1 + ((↑insideWord).length + 2), r.2 + ((↑insideWord).length + 2))) outside.pairs : Prop
+but is expected to have type
+  ?m.189351 ∈ ?m.189352 ++ ?m.189353 : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3858:8: tactic 'rewrite' failed, equality or iff proof expected
+  x = q.2 ∨ False
 case intro.intro.inr
 w : DyckWord
 p : FiniteQubitDyckPairingPlan w
@@ -1576,22 +1040,12 @@ hx : x ∈ p.endpoints
 q : ℕ × ℕ
 hq : q ∈ p.pairs
 hq' : q.1 < (↑w).length ∧ q.2 < (↑w).length
-hright : x = q.2 ∨ x ∈ []
+hright : x = q.2 ∨ False
 ⊢ x < (↑w).length
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3773:20: unused variable `hw`
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3866:20: unused variable `hw`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3817:40: application type mismatch
-  hf (Eq.symm hEq)
-argument
-  Eq.symm hEq
-has type
-  f a = f b : Prop
-but is expected to have type
-  f (?m.181304 b) = f ?m.181348 : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3831:6: simp made no progress
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3913:12: simp made no progress
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3917:12: simp made no progress
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3930:60: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3924:6: simp made no progress
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4021:60: unsolved goals
 w✝ w : DyckWord
 hw : w ≠ 0
 inside : FiniteQubitDyckPairingPlan (finiteQubitDyckWordInsidePart w)
@@ -1612,142 +1066,203 @@ hOuterDisjoint :
   ∀ x ∈ [0, L + 1], x ∉ List.map (fun a => a + 1) inside.endpoints ++ List.map (fun a => a + L + 2) outside.endpoints
 hAll :
   ([0, L + 1] ++ List.map (fun a => a + 1) inside.endpoints ++ List.map (fun a => a + L + 2) outside.endpoints).Nodup
-⊢ List.flatMap (fun q => [q.1, q.2]) (List.map (fun p => (p.1 + 1, p.2 + 1)) inside.pairs) ++
-      List.flatMap (fun q => [q.1, q.2])
-        (List.map
-          (fun p =>
+⊢ (List.map ((fun q => [q.1, q.2]) ∘ fun p => (p.1 + 1, p.2 + 1)) inside.pairs).flatten ++
+      (List.map
+          ((fun q => [q.1, q.2]) ∘ fun p =>
             (p.1 + ((↑(finiteQubitDyckWordInsidePart w)).length + 2),
               p.2 + ((↑(finiteQubitDyckWordInsidePart w)).length + 2)))
-          outside.pairs) =
-    List.map (fun a => a + 1) (List.flatMap (fun q => [q.1, q.2]) inside.pairs) ++
-      List.map (fun a => a + (↑(finiteQubitDyckWordInsidePart w)).length + 2)
-        (List.flatMap (fun q => [q.1, q.2]) outside.pairs)
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3961:10: try 'simp' instead of 'simpa'
+          outside.pairs).flatten =
+    (List.map ((List.map fun a => a + 1) ∘ fun q => [q.1, q.2]) inside.pairs).flatten ++
+      (List.map ((List.map fun a => a + ((↑(finiteQubitDyckWordInsidePart w)).length + 2)) ∘ fun q => [q.1, q.2])
+          outside.pairs).flatten
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4053:10: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4021:17: application type mismatch
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4113:17: application type mismatch
   Or.inr (Or.symm hright)
 argument
   Or.symm hright
 has type
-  i ∈ [] ∨ i = q.2 : Prop
+  False ∨ i = q.2 : Prop
 but is expected to have type
   q.2 = i : Prop
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4055:8: try 'simp' instead of 'simpa'
-note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4059:10: type mismatch, term
-  hbound.right
-after simplification has type
-  q.2 < (↑w).length : Prop
-but is expected to have type
-  (if q.1 = ↑i then q.2 else q.1) < (↑w).length : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4060:10: type mismatch, term
-  hbound.left
-after simplification has type
-  q.1 < (↑w).length : Prop
-but is expected to have type
-  (if q.1 = ↑i then q.2 else q.1) < (↑w).length : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4077:21: tactic 'cases' failed, nested error:
-dependent elimination failed, failed to solve equation
-  List.map
-      (fun p =>
-        (p.1 + ((↑(finiteQubitDyckWordInsidePart w)).length + 2),
-          p.2 + ((↑(finiteQubitDyckWordInsidePart w)).length + 2)))
-      outside.pairs =
-    q :: hinside
-at case List.Mem.head
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4239:2: unsolved goals
-case h.inl.intro
-w : DyckWord
-p : FiniteQubitDyckPairingPlan w
-i : Fin (2 * w.semilength)
-q : ℕ × ℕ := finiteQubitDyckPairingPlan_chosenPair p i
-j : Fin (2 * w.semilength) := finiteQubitDyckPairingPlan_partner p i
-hqmem : q ∈ p.pairs
-hqj : finiteQubitDyckPairContains q ↑j
-hchosen : finiteQubitDyckPairingPlan_chosenPair p j = q
-hord : q.1 < q.2
-hleft : (finiteQubitDyckPairingPlan_chosenPair p i).1 = ↑i
-hj : ↑(finiteQubitDyckPairingPlan_partner p i) = (finiteQubitDyckPairingPlan_chosenPair p i).2
-hneq : q.1 ≠ ↑j
-⊢ q.1 = ↑i
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4249:2: unsolved goals
-case h.inr.intro
-w : DyckWord
-p : FiniteQubitDyckPairingPlan w
-i : Fin (2 * w.semilength)
-q : ℕ × ℕ := finiteQubitDyckPairingPlan_chosenPair p i
-j : Fin (2 * w.semilength) := finiteQubitDyckPairingPlan_partner p i
-hqmem : q ∈ p.pairs
-hqj : finiteQubitDyckPairContains q ↑j
-hchosen : finiteQubitDyckPairingPlan_chosenPair p j = q
-hord : q.1 < q.2
-hright : (finiteQubitDyckPairingPlan_chosenPair p i).2 = ↑i
-hj : ↑(finiteQubitDyckPairingPlan_partner p i) = (finiteQubitDyckPairingPlan_chosenPair p i).1
-hq1j : q.1 = ↑j
-⊢ q.2 = ↑i
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4299:21: tactic 'cases' failed, nested error:
-dependent elimination failed, failed to solve equation
-  List.map
-      (fun p =>
-        (p.1 + ((↑(finiteQubitDyckWordInsidePart w)).length + 2),
-          p.2 + ((↑(finiteQubitDyckWordInsidePart w)).length + 2)))
-      outside.pairs =
-    q :: hqInside
-at case List.Mem.head
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4438:6: simp made no progress
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4510:8: try 'simp' instead of 'simpa'
-note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4716:4: type mismatch
-  Equiv.apply_symm_apply P.indexEquiv i
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4131:60: application type mismatch
+  List.mem_singleton.mp houter
+argument
+  houter
 has type
-  P.indexEquiv (P.indexEquiv.symm i) = i : Prop
+  q ∈ [(0, L + 1)] ++ List.map (fun r => (r.1 + 1, r.2 + 1)) inside.pairs : Prop
 but is expected to have type
-  P.indexEquiv (j, b) = i : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4749:49: unknown identifier 'slot'
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4748:49: unsolved goals
+  q ∈ [(0, L + 1)] : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4134:34: application type mismatch
+  List.mem_append.mp hrest
+argument
+  hrest
+has type
+  q ∈ List.map (fun r => (r.1 + (L + 2), r.2 + (L + 2))) outside.pairs : Prop
+but is expected to have type
+  ?m.191263 ∈ ?m.191264 ++ ?m.191265 : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4158:13: function expected at
+  finiteQubitDyckPairingPlan_chosenPair
+term has type
+  ?m.183995
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4159:5: invalid field notation, type is not of the form (C ...) where C is a constant
+  q
+has type
+  ?m.184125
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4160:7: function expected at
+  finiteQubitDyckPairingPlan_partner
+term has type
+  ?m.184066
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4160:51: invalid field notation, type is not of the form (C ...) where C is a constant
+  q
+has type
+  ?m.184125
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4161:5: invalid field notation, type is not of the form (C ...) where C is a constant
+  q
+has type
+  ?m.184125
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4162:7: function expected at
+  finiteQubitDyckPairingPlan_partner
+term has type
+  ?m.184066
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4162:51: invalid field notation, type is not of the form (C ...) where C is a constant
+  q
+has type
+  ?m.184125
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4163:2: invalid argument, variable is not a proposition or let-declaration
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4164:13: unknown identifier 'finiteQubitDyckPairingPlan_chosenPair_spec'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4162:59: unsolved goals
+x✝¹ : Sort u_1
+finiteQubitDyckPairingPlan_chosenPair : x✝¹
+x✝ : Sort u_2
+finiteQubitDyckPairingPlan_partner : x✝
 w : DyckWord
 p : FiniteQubitDyckPairingPlan w
 i : Fin (2 * w.semilength)
-P : FiniteQubitPerfectPairing w.semilength := finiteQubitDyckPairingPlan_toPerfectPairing p
-j : Fin w.semilength
-r : ℕ × ℕ := p.pairs[↑j]
-hr : r ∈ p.pairs
-hq :
-  finiteQubitDyckPairingPlan_chosenPair p i ∈ p.pairs ∧
-    finiteQubitDyckPairContains (finiteQubitDyckPairingPlan_chosenPair p i) ↑i
-hcontains : finiteQubitDyckPairContains r ↑i
-hqr : finiteQubitDyckPairingPlan_chosenPair p i = r
-hi : P.indexEquiv (j, (fun i => i) ⟨0, ⋯⟩) = i
-hleft : r.1 = ↑i
-hplan : ↑(finiteQubitDyckPairingPlan_partner p i) = r.2
-⊢ ↑((finiteQubitDyckPairingPlan_toPerfectPairing p).indexEquiv
-        (((finiteQubitDyckPairingPlan_toPerfectPairing p).indexEquiv.symm i).1,
-          (Equiv.swap 0 1) ((finiteQubitDyckPairingPlan_toPerfectPairing p).indexEquiv.symm i).2)) =
-    ↑((finiteQubitDyckPairingPlan_toPerfectPairing p).indexEquiv (j, 1))
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4769:49: unknown identifier 'slot'
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4768:49: unsolved goals
+⊢ sorry () = ↑i ∧ ?m.185437 p i (sorry ()) = ?m.185438 p i (sorry ()) ∨
+    sorry () = ↑i ∧ ?m.185441 p i (sorry ()) = ?m.185442 p i (sorry ())
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4186:5: function expected at
+  finiteQubitDyckPairingPlan_partner
+term has type
+  ?m.185593
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4187:11: unknown identifier 'finiteQubitDyckPairingPlan_chosenPair'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4186:56: unsolved goals
+x✝ : Sort u_1
+finiteQubitDyckPairingPlan_partner : x✝
 w : DyckWord
 p : FiniteQubitDyckPairingPlan w
 i : Fin (2 * w.semilength)
-P : FiniteQubitPerfectPairing w.semilength := finiteQubitDyckPairingPlan_toPerfectPairing p
-j : Fin w.semilength
-r : ℕ × ℕ := p.pairs[↑j]
-hr : r ∈ p.pairs
-hq :
-  finiteQubitDyckPairingPlan_chosenPair p i ∈ p.pairs ∧
-    finiteQubitDyckPairContains (finiteQubitDyckPairingPlan_chosenPair p i) ↑i
-hcontains : finiteQubitDyckPairContains r ↑i
-hqr : finiteQubitDyckPairingPlan_chosenPair p i = r
-hi : P.indexEquiv (j, (fun i => i) ⟨1, ⋯⟩) = i
-hright : r.2 = ↑i
-hplan : ↑(finiteQubitDyckPairingPlan_partner p i) = r.1
-⊢ ↑((finiteQubitDyckPairingPlan_toPerfectPairing p).indexEquiv
-        (((finiteQubitDyckPairingPlan_toPerfectPairing p).indexEquiv.symm i).1,
-          (Equiv.swap 0 1) ((finiteQubitDyckPairingPlan_toPerfectPairing p).indexEquiv.symm i).2)) =
-    ↑((finiteQubitDyckPairingPlan_toPerfectPairing p).indexEquiv (j, 0))
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4815:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  ↑(finiteQubitDyckPairingPlan_partner p i)
-case inr.intro
+⊢ sorry ≠ ↑i
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4236:8: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4324:6: unknown identifier 'finiteQubitDyckPairingPlan_partner_is_other_endpoint'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4339:4: unknown identifier 'finiteQubitDyckPairingPlan_partner_is_other_endpoint'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4317:54: unsolved goals
+w : DyckWord
+p : FiniteQubitDyckPairingPlan w
+i : Fin (2 * w.semilength)
+q : ℕ × ℕ := finiteQubitDyckPairingPlan_chosenPair p i
+j : Fin (2 * w.semilength) := finiteQubitDyckPairingPlan_partner p i
+hqmem : q ∈ p.pairs
+hqj : finiteQubitDyckPairContains q ↑j
+hchosen : finiteQubitDyckPairingPlan_chosenPair p j = q
+hord : q.1 < q.2
+⊢ finiteQubitDyckPairingPlan_partner p (finiteQubitDyckPairingPlan_partner p i) = i
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4413:46: application type mismatch
+  List.mem_singleton.mp houter
+argument
+  houter
+has type
+  q ∈ [(0, L + 1)] ++ List.map (fun a => (a.1 + 1, a.2 + 1)) inside.pairs : Prop
+but is expected to have type
+  q ∈ [(0, L + 1)] : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4414:36: application type mismatch
+  List.mem_append.mp hrest
+argument
+  hrest
+has type
+  q ∈ List.map (fun b => (b.1 + (L + 2), b.2 + (L + 2))) outside.pairs : Prop
+but is expected to have type
+  ?m.192492 ∈ ?m.192493 ++ ?m.192494 : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4430:46: application type mismatch
+  List.mem_singleton.mp houter
+argument
+  houter
+has type
+  r ∈ [(0, L + 1)] ++ List.map (fun a => (a.1 + 1, a.2 + 1)) inside.pairs : Prop
+but is expected to have type
+  r ∈ [(0, L + 1)] : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4431:36: application type mismatch
+  List.mem_append.mp hrest
+argument
+  hrest
+has type
+  r ∈ List.map (fun b => (b.1 + (L + 2), b.2 + (L + 2))) outside.pairs : Prop
+but is expected to have type
+  ?m.195225 ∈ ?m.195226 ++ ?m.195227 : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4442:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  q.1
+case pair.inl.inl
+w✝ w : DyckWord
+hw : w ≠ 0
+inside : FiniteQubitDyckPairingPlan (finiteQubitDyckWordInsidePart w)
+outside : FiniteQubitDyckPairingPlan (finiteQubitDyckWordOutsidePart w)
+ihInside : ∀ q ∈ inside.pairs, ∀ r ∈ inside.pairs, ¬finiteQubitDyckPairs_cross q r
+ihOutside : ∀ q ∈ outside.pairs, ∀ r ∈ outside.pairs, ¬finiteQubitDyckPairs_cross q r
+insideWord : DyckWord := finiteQubitDyckWordInsidePart w
+outsideWord : DyckWord := finiteQubitDyckWordOutsidePart w
+L : ℕ := (↑insideWord).length
+hInsideBound : ∀ a ∈ inside.pairs, a.1 < (↑insideWord).length ∧ a.2 < (↑insideWord).length
+hOutsideBound : ∀ b ∈ outside.pairs, b.1 < (↑outsideWord).length ∧ b.2 < (↑outsideWord).length
+q : ℕ × ℕ
+hq : q ∈ (FiniteQubitDyckPairingPlan.pair hw inside outside).pairs
+r : ℕ × ℕ
+hr : r ∈ (FiniteQubitDyckPairingPlan.pair hw inside outside).pairs
+hqOuter : q = (0, L + 1)
+hrOuter : r = (0, L + 1)
+hq1 : q.1 = (0, L + 1).1
+hq2 : q.2 = (0, L + 1).2
+hr1 : r.1 = (0, L + 1).1
+hr2 : r.2 = (0, L + 1).2
+⊢ ¬finiteQubitDyckPairs_cross q r
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4444:49: application type mismatch
+  List.mem_map.mp hrInside
+argument
+  hrInside
+has type
+  ∃ a ∈ inside.pairs, (a.1 + 1, a.2 + 1) = r : Prop
+but is expected to have type
+  ?m.196260 ∈ List.map ?m.196261 ?m.196262 : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4450:49: application type mismatch
+  List.mem_map.mp hrOutside
+argument
+  hrOutside
+has type
+  ∃ b ∈ outside.pairs, (b.1 + (L + 2), b.2 + (L + 2)) = r : Prop
+but is expected to have type
+  ?m.196331 ∈ List.map ?m.196332 ?m.196333 : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4456:47: application type mismatch
+  List.mem_map.mp hqInside
+argument
+  hqInside
+has type
+  ∃ a ∈ inside.pairs, (a.1 + 1, a.2 + 1) = q : Prop
+but is expected to have type
+  ?m.196398 ∈ List.map ?m.196399 ?m.196400 : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4474:47: application type mismatch
+  List.mem_map.mp hqOutside
+argument
+  hqOutside
+has type
+  ∃ b ∈ outside.pairs, (b.1 + (L + 2), b.2 + (L + 2)) = q : Prop
+but is expected to have type
+  ?m.196465 ∈ List.map ?m.196466 ?m.196467 : Prop
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4575:6: simp made no progress
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4647:8: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4930:4: unknown identifier 'finiteQubitDyckPairingPlan_partner_is_other_endpoint'
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4920:57: unsolved goals
+case intro.intro.intro.intro
 w : DyckWord
 p : FiniteQubitDyckPairingPlan w
 i j : Fin (2 * w.semilength)
@@ -1760,93 +1275,318 @@ q : ℕ × ℕ := finiteQubitDyckPairingPlan_chosenPair p i
 r : ℕ × ℕ := finiteQubitDyckPairingPlan_chosenPair p j
 hqmem : finiteQubitDyckPairingPlan_chosenPair p i ∈ p.pairs
 hrmem : finiteQubitDyckPairingPlan_chosenPair p j ∈ p.pairs
-hrother :
-  let q := finiteQubitDyckPairingPlan_chosenPair p j;
-  q.1 = ↑j ∧ ↑(finiteQubitDyckPairingPlan_partner p j) = q.2 ∨
-    q.2 = ↑j ∧ ↑(finiteQubitDyckPairingPlan_partner p j) = q.1
-hqord : q.1 < q.2
-hrord : r.1 < r.2
-hpi :
-  finiteQubitDyckPairingPlan_partner p i =
-    finiteQubitPerfectPairingPartner (finiteQubitDyckPairingPlan_toPerfectPairing p) i
-hpj :
-  finiteQubitDyckPairingPlan_partner p j =
-    finiteQubitPerfectPairingPartner (finiteQubitDyckPairingPlan_toPerfectPairing p) j
-hpartner_i_gt : ↑i < ↑(finiteQubitDyckPairingPlan_partner p i)
-hpartner_j_gt : ↑j < ↑(finiteQubitDyckPairingPlan_partner p j)
-hr : (finiteQubitDyckPairingPlan_chosenPair p i).2 = ↑i
-ho : ↑(finiteQubitDyckPairingPlan_partner p i) = (finiteQubitDyckPairingPlan_chosenPair p i).1
-hbad : q.1 < ↑i
-⊢ q.1 = ↑i
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4821:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  ↑(finiteQubitDyckPairingPlan_partner p j)
-case inr.intro
-w : DyckWord
-p : FiniteQubitDyckPairingPlan w
-i j : Fin (2 * w.semilength)
-hij : i < j
-hji : j < finiteQubitPerfectPairingPartner (finiteQubitDyckPairingPlan_toPerfectPairing p) i
-hpij :
-  finiteQubitPerfectPairingPartner (finiteQubitDyckPairingPlan_toPerfectPairing p) i <
-    finiteQubitPerfectPairingPartner (finiteQubitDyckPairingPlan_toPerfectPairing p) j
-q : ℕ × ℕ := finiteQubitDyckPairingPlan_chosenPair p i
-r : ℕ × ℕ := finiteQubitDyckPairingPlan_chosenPair p j
-hqmem : finiteQubitDyckPairingPlan_chosenPair p i ∈ p.pairs
-hrmem : finiteQubitDyckPairingPlan_chosenPair p j ∈ p.pairs
-hqother :
-  let q := finiteQubitDyckPairingPlan_chosenPair p i;
-  q.1 = ↑i ∧ ↑(finiteQubitDyckPairingPlan_partner p i) = q.2 ∨
-    q.2 = ↑i ∧ ↑(finiteQubitDyckPairingPlan_partner p i) = q.1
-hqord : q.1 < q.2
-hrord : r.1 < r.2
-hpi :
-  finiteQubitDyckPairingPlan_partner p i =
-    finiteQubitPerfectPairingPartner (finiteQubitDyckPairingPlan_toPerfectPairing p) i
-hpj :
-  finiteQubitDyckPairingPlan_partner p j =
-    finiteQubitPerfectPairingPartner (finiteQubitDyckPairingPlan_toPerfectPairing p) j
-hpartner_i_gt : ↑i < ↑(finiteQubitDyckPairingPlan_partner p i)
-hpartner_j_gt : ↑j < ↑(finiteQubitDyckPairingPlan_partner p j)
-hqleft : q.1 = ↑i
-hr : (finiteQubitDyckPairingPlan_chosenPair p j).2 = ↑j
-ho : ↑(finiteQubitDyckPairingPlan_partner p j) = (finiteQubitDyckPairingPlan_chosenPair p j).1
-hbad : r.1 < ↑j
-⊢ r.1 = ↑j
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4826:6: type mismatch
-  ho
-has type
-  ↑(finiteQubitDyckPairingPlan_partner p i) = (finiteQubitDyckPairingPlan_chosenPair p i).2 : Prop
-but is expected to have type
-  q.2 = ↑(finiteQubitDyckPairingPlan_partner p i) : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4833:6: type mismatch
-  ho
-has type
-  ↑(finiteQubitDyckPairingPlan_partner p j) = (finiteQubitDyckPairingPlan_chosenPair p j).2 : Prop
-but is expected to have type
-  r.2 = ↑(finiteQubitDyckPairingPlan_partner p j) : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4841:4: type mismatch, term
-  hij
-after simplification has type
-  i < j : Prop
-but is expected to have type
-  ↑i < r.1 : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4887:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  ↑i
-case h.mp.intro
-w : DyckWord
-p : FiniteQubitDyckPairingPlan w
-i : Fin (2 * w.semilength)
-j : Fin w.semilength
-hji : (fun j => (finiteQubitDyckPairingPlan_toPerfectPairing p).indexEquiv (j, 0)) j = i
-hleft : ↑((finiteQubitDyckPairingPlan_toPerfectPairing p).indexEquiv (j, 0)) = p.pairs[↑j].1
-hmem : p.pairs[↑j].1 ∈ List.map Prod.fst p.pairs
-hu : List.map Prod.fst p.pairs = finiteQubitDyckWordUPositions w
-hmem' : ↑((finiteQubitDyckPairingPlan_toPerfectPairing p).indexEquiv (j, 0)) ∈ finiteQubitDyckWordUPositions w
-hjiVal : ↑((finiteQubitDyckPairingPlan_toPerfectPairing p).indexEquiv (j, 0)) = ↑i
-⊢ i ∈ {i | ↑i ∈ finiteQubitDyckWordUPositions w}
-[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4894:11: tactic 'cases' failed, nested error:
+⊢ False
+error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:5037:11: tactic 'cases' failed, nested error:
 dependent elimination failed, failed to solve equation
   i.1 = (List.map Prod.fst p.pairs).get n
 at case Eq.refl
 error: Lean exited with code 1
-⣾ [6802/6809] Running CRPCRD.FiniteQubitPauliTensor (+ 3 more)
+✖ [6776/6809] Building CRPCRD.FiniteAffineQuantumReadout
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteAffineQuantumReadout.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteAffineQuantumReadout.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteAffineQuantumReadout.c --json
+error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:105:12: 'change' tactic failed, pattern
+  R.functional (Matrix.stdBasisMatrix i j (A i j • 1)) = ?m.24984
+is not definitionally equal to target
+  R.functional (Matrix.stdBasisMatrix i j (A i j)) = A i j * R.functional (Matrix.stdBasisMatrix i j 1)
+error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:112:8: application type mismatch
+  congrArg (fun B => (B * finiteAffineReadoutEffect R).trace) (Matrix.matrix_eq_sum_stdBasisMatrix A)
+argument
+  Matrix.matrix_eq_sum_stdBasisMatrix A
+has type
+  A = ∑ i, ∑ j, Matrix.stdBasisMatrix i j (A i j) : Prop
+but is expected to have type
+  A = A : Prop
+error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:93:56: unsolved goals
+case calc.step
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+R : FiniteAffineQuantumReadout ι
+A : Matrix ι ι ℂ
+⊢ (A * finiteAffineReadoutEffect R).trace =
+    ((∑ i, ∑ j, Matrix.stdBasisMatrix i j (A i j)) * finiteAffineReadoutEffect R).trace
+error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:126:39: unsolved goals
+case a
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+R : FiniteAffineQuantumReadout ι
+i j : ι
+h : R.functional (Matrix.stdBasisMatrix i j 1)ᴴ = star (R.functional (Matrix.stdBasisMatrix i j 1))
+a b : ι
+⊢ (if i = b ∧ j = a then 1 else 0) = if j = a ∧ i = b then 1 else 0
+error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:138:2: tactic 'simp' failed, nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:175:66: unsolved goals
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+R : FiniteAffineQuantumReadout ι
+ψ : ι → ℂ
+h : star ψ ⬝ᵥ finiteAffineReadoutEffect R *ᵥ ψ ≤ star ψ ⬝ᵥ ψ
+⊢ ∑ x, ∑ i, star ψ x * ((if x = i then 1 else 0) * ψ i) - ∑ x, ∑ i, star ψ x * (finiteAffineReadoutEffect R x i * ψ i) =
+    ∑ i, star ψ i * ψ i - ∑ x, ∑ i, star ψ x * (finiteAffineReadoutEffect R x i * ψ i)
+error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:202:2: type mismatch, term
+  h
+after simplification has type
+  0 ≤ RCLike.re (if i ∈ Finset.univ then ∑ x, star (Pi.single i 1) x * A x i else 0) : Prop
+but is expected to have type
+  0 ≤ (A.diag i).re : Prop
+info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:319:57: Try this: ring_nf
+error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:316:2: unsolved goals
+case pos.a
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+i a b : ι
+⊢ (if i = a ∧ i = b then 1 else 0) =
+    ((if a = i then 1 else 0) * if b = i then 1 else 0) +
+      {
+          re :=
+            (if a = i then 1 else 0).re * (if b = i then Complex.I else 0).im * 2 -
+                (if a = i then Complex.I else 0).re * (if b = i then 1 else 0).im * 2 +
+              (-((if a = i then 1 else 0).im * (if b = i then Complex.I else 0).re * 2) -
+                (if a = i then Complex.I else 0).im * (if b = i then 1 else 0).re * 2),
+          im :=
+            (if a = i then 1 else 0).re * (if b = i then Complex.I else 0).re * 2 +
+                ((if a = i then Complex.I else 0).re * (if b = i then 1 else 0).re * 2 -
+                  (if b = i then 1 else 0).im * (if a = i then Complex.I else 0).im * 2) +
+              (if b = i then Complex.I else 0).im * (if a = i then 1 else 0).im * 2 } *
+        (1 / 4)
+info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:325:59: Try this: ring_nf
+info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:325:59: Try this: ring_nf
+info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:325:59: Try this: ring_nf
+info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:325:59: Try this: ring_nf
+info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:325:59: Try this: ring_nf
+info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:325:59: Try this: ring_nf
+info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:325:59: Try this: ring_nf
+info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:325:59: Try this: ring_nf
+info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:325:59: Try this: ring_nf
+info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:325:59: Try this: ring_nf
+info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:325:59: Try this: ring_nf
+info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:325:59: Try this: ring_nf
+info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:325:59: Try this: ring_nf
+info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:325:59: Try this: ring_nf
+info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:325:59: Try this: ring_nf
+error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:320:2: unsolved goals
+case pos
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+i j : ι
+hij : ¬i = j
+a b : ι
+hai : a = i
+haj : a = j
+hbi : b = i
+hbj : b = j
+⊢ ¬j = i
+
+case neg
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+i j : ι
+hij : ¬i = j
+a b : ι
+hai : a = i
+haj : a = j
+hbi : b = i
+hbj : ¬b = j
+⊢ ¬j = i
+
+case pos
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+i j : ι
+hij : ¬i = j
+a b : ι
+hai : a = i
+haj : a = j
+hbi : ¬b = i
+hbj : b = j
+⊢ 1 = 1 / 2 + { re := 2, im := 0 } * (1 / 4)
+
+case neg
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+i j : ι
+hij : ¬i = j
+a b : ι
+hai : a = i
+haj : a = j
+hbi : ¬b = i
+hbj : ¬b = j
+⊢ ¬j = b
+
+case pos
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+i j : ι
+hij : ¬i = j
+a b : ι
+hai : a = i
+haj : ¬a = j
+hbi : b = i
+hbj : b = j
+⊢ ¬j = i
+
+case neg
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+i j : ι
+hij : ¬i = j
+a b : ι
+hai : a = i
+haj : ¬a = j
+hbi : b = i
+hbj : ¬b = j
+⊢ ¬j = i
+
+case pos
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+i j : ι
+hij : ¬i = j
+a b : ι
+hai : a = i
+haj : ¬a = j
+hbi : ¬b = i
+hbj : b = j
+⊢ 1 = 1 / 2 + { re := 2, im := 0 } * (1 / 4)
+
+case neg
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+i j : ι
+hij : ¬i = j
+a b : ι
+hai : a = i
+haj : ¬a = j
+hbi : ¬b = i
+hbj : ¬b = j
+⊢ ¬j = b
+
+case pos
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+i j : ι
+hij : ¬i = j
+a b : ι
+hai : ¬a = i
+haj : a = j
+hbi : b = i
+hbj : b = j
+⊢ 2 + { re := -2, im := 0 } = 0
+
+case neg
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+i j : ι
+hij : ¬i = j
+a b : ι
+hai : ¬a = i
+haj : a = j
+hbi : b = i
+hbj : ¬b = j
+⊢ 2 + { re := -2, im := 0 } = 0
+
+case pos
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+i j : ι
+hij : ¬i = j
+a b : ι
+hai : ¬a = i
+haj : a = j
+hbi : ¬b = i
+hbj : b = j
+⊢ (if j = i then 1 else 0) * 4 + { re := 0, im := 0 } = 0
+
+case pos
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+i j : ι
+hij : ¬i = j
+a b : ι
+hai : ¬a = i
+haj : ¬a = j
+hbi : b = i
+hbj : b = j
+⊢ i = a → ¬j = i
+
+case neg
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+i j : ι
+hij : ¬i = j
+a b : ι
+hai : ¬a = i
+haj : ¬a = j
+hbi : b = i
+hbj : ¬b = j
+⊢ i = a → ¬j = i
+
+case pos
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+i j : ι
+hij : ¬i = j
+a b : ι
+hai : ¬a = i
+haj : ¬a = j
+hbi : ¬b = i
+hbj : b = j
+⊢ ¬i = a
+
+case neg
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+i j : ι
+hij : ¬i = j
+a b : ι
+hai : ¬a = i
+haj : ¬a = j
+hbi : ¬b = i
+hbj : ¬b = j
+⊢ i = a → ¬j = b
+error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:347:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  (1 / 4) •
+    (Matrix.vecMulVec (Pi.single ?i 1 + Pi.single ?j 1) (star (Pi.single ?i 1 + Pi.single ?j 1)) -
+        Matrix.vecMulVec (Pi.single ?i 1 - Pi.single ?j 1) (star (Pi.single ?i 1 - Pi.single ?j 1)) +
+      Complex.I •
+        (Matrix.vecMulVec (Pi.single ?i 1 + Complex.I • Pi.single ?j 1)
+            (star (Pi.single ?i 1 + Complex.I • Pi.single ?j 1)) -
+          Matrix.vecMulVec (Pi.single ?i 1 - Complex.I • Pi.single ?j 1)
+            (star (Pi.single ?i 1 - Complex.I • Pi.single ?j 1))))
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+R S : FiniteAffineQuantumReadout ι
+h : ∀ (ψ : ι → ℂ), R.functional (Matrix.vecMulVec ψ (star ψ)) = S.functional (Matrix.vecMulVec ψ (star ψ))
+A : Matrix ι ι ℂ
+i : ι
+hi : i ∈ Finset.univ
+j : ι
+hj : j ∈ Finset.univ
+⊢ R.functional (Matrix.stdBasisMatrix i j 1) = S.functional (Matrix.stdBasisMatrix i j 1)
+error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:353:2: 'change' tactic failed, pattern
+  R.functional (Matrix.stdBasisMatrix i j (A i j • 1)) = S.functional (Matrix.stdBasisMatrix i j (A i j • 1))
+is not definitionally equal to target
+  R.functional (Matrix.stdBasisMatrix i j (A i j)) = S.functional (Matrix.stdBasisMatrix i j (A i j))
+error: Lean exited with code 1
+⣟ [6802/6809] Running CRPCRD.FiniteQubitPauliTensor (+ 3 more)
