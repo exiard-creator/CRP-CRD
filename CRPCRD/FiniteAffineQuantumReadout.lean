@@ -317,9 +317,41 @@ theorem finiteAffineQuantumReadoutValue_mem_Icc
       exact hUpperTrace
     linarith
 
+/-- The real polarization difference of two rank-one matrices.
+This identity is stated for arbitrary vectors, so the basis-vector
+polarization below does not need a coordinate-by-coordinate split. -/
+theorem finiteVecMulVec_real_polarization
+    (u v : ι → ℂ) :
+    Matrix.vecMulVec (u + v) (star (u + v)) -
+      Matrix.vecMulVec (u - v) (star (u - v)) =
+      (2 : ℂ) •
+        (Matrix.vecMulVec u (star v) +
+          Matrix.vecMulVec v (star u)) := by
+  ext a b
+  simp [Matrix.vecMulVec, Pi.add_apply, Pi.sub_apply,
+    star_add, star_sub]
+  ring
+
+/-- The phase-shifted polarization difference isolates the
+antisymmetric cross term. -/
+theorem finiteVecMulVec_phase_polarization
+    (u v : ι → ℂ) :
+    Matrix.vecMulVec (u + Complex.I • v)
+        (star (u + Complex.I • v)) -
+      Matrix.vecMulVec (u - Complex.I • v)
+        (star (u - Complex.I • v)) =
+      (2 * Complex.I : ℂ) •
+        (Matrix.vecMulVec v (star u) -
+          Matrix.vecMulVec u (star v)) := by
+  ext a b
+  simp [Matrix.vecMulVec, Pi.add_apply, Pi.sub_apply,
+    smul_eq_mul, Complex.conj_I, star_add, star_sub, star_mul]
+  ring
+
 /-- Polarization identity: every complex matrix unit is a linear
-combination of four rank-one pure-state matrices. This explicitly
-recovers off-diagonal matrix entries from pure-state readouts. -/
+combination of four rank-one pure-state matrices. The proof first
+establishes the two vector-level polarization identities and then
+specializes them to coordinate vectors. -/
 theorem finiteMatrixUnit_polarization
     (i j : ι) :
     Matrix.stdBasisMatrix i j 1 =
@@ -337,19 +369,14 @@ theorem finiteMatrixUnit_polarization
             Matrix.vecMulVec
               ((Pi.single i (1 : ℂ) : ι → ℂ) - Complex.I • (Pi.single j (1 : ℂ) : ι → ℂ))
               (star ((Pi.single i (1 : ℂ) : ι → ℂ) - Complex.I • (Pi.single j (1 : ℂ) : ι → ℂ))))) := by
-  by_cases hij : i = j
-  · subst j
-    ext a b
-    simp [Matrix.vecMulVec, Matrix.stdBasisMatrix, Pi.single_apply,
-      Complex.star_def, map_ite, eq_comm, Complex.I_sq] <;>
-      ring_nf <;> norm_num [Complex.I_sq]
-  · have hji : j ≠ i := Ne.symm hij
-    ext a b
-    by_cases hai : a = i <;> by_cases haj : a = j <;>
-      by_cases hbi : b = i <;> by_cases hbj : b = j <;>
-      simp_all [Matrix.vecMulVec, Matrix.stdBasisMatrix,
-        Pi.single_apply, Complex.star_def, map_ite, eq_comm,
-        Complex.I_sq] <;> ring_nf <;> norm_num [Complex.I_sq]
+  let ei : ι → ℂ := Pi.single i 1
+  let ej : ι → ℂ := Pi.single j 1
+  rw [finiteVecMulVec_real_polarization,
+    finiteVecMulVec_phase_polarization]
+  ext a b
+  simp [Matrix.vecMulVec, Matrix.stdBasisMatrix, ei, ej,
+    Pi.single_apply, Complex.I_sq]
+  ring
 
 /-- Two complex-linear readouts agreeing on every pure rank-one
 projector agree on every matrix. This is the finite-dimensional
