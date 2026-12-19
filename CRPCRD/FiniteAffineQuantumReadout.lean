@@ -102,6 +102,8 @@ theorem finiteAffineReadout_trace_representation
             intro i hi
             apply Finset.sum_congr rfl
             intro j hj
+            change R.functional
+              (Matrix.stdBasisMatrix i j ((A i j) • (1 : ℂ))) = _
             rw [← Matrix.smul_stdBasisMatrix]
             simp [map_smul, smul_eq_mul]
     _ = Matrix.trace (A * finiteAffineReadoutEffect R) := by
@@ -332,6 +334,9 @@ theorem finiteAffineReadout_functional_unique_of_pure
       h (Pi.single i 1 - Pi.single j 1),
       h (Pi.single i 1 + Complex.I • Pi.single j 1),
       h (Pi.single i 1 - Complex.I • Pi.single j 1)]
+  change R.functional
+    (Matrix.stdBasisMatrix i j ((A i j) • (1 : ℂ))) =
+      S.functional (Matrix.stdBasisMatrix i j ((A i j) • (1 : ℂ)))
   rw [← Matrix.smul_stdBasisMatrix]
   simp [map_smul, hb]
 
