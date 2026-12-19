@@ -1450,8 +1450,9 @@ theorem finiteQubitStandardPairingSinglet_restFactors_update_left
     simpa [finiteQubitPairingIndexEquiv_apply, Nat.add_comm] using
       (finiteQubitPairingIndexEquiv_pair_ne k (Ne.symm hlj)
         (0 : Fin 2) 1)
-  simp [Function.update, hleft, hright, hljVal, hleftVal, hrightVal,
-    Ne.symm hleftVal, Ne.symm hrightVal, Nat.add_comm]
+  simp [Function.update, hleft, hright, Ne.symm hleft, Ne.symm hright,
+    hljVal, hleftVal, hrightVal, Ne.symm hleftVal,
+    Ne.symm hrightVal, Nat.add_comm]
 
 /-- Updating the odd coordinate of pair j leaves every factor
 belonging to a different pair unchanged. -/
@@ -1490,8 +1491,8 @@ theorem finiteQubitStandardPairingSinglet_restFactors_update_right
     simpa [finiteQubitPairingIndexEquiv_apply, Nat.add_comm] using
       (finiteQubitPairingIndexEquiv_pair_ne k (Ne.symm hlj)
         (1 : Fin 2) 1)
-  simp [Function.update, hleft, hright, hleftVal, hrightVal,
-    Ne.symm hleftVal, Ne.symm hrightVal]
+  simp [Function.update, hleft, hright, Ne.symm hleft, Ne.symm hright,
+    hleftVal, hrightVal, Ne.symm hleftVal, Ne.symm hrightVal]
 
 
 /-! ### Conditional sign reversal for one standard singlet pair -/
@@ -1515,8 +1516,8 @@ theorem finiteQubitStandardPairingSinglet_conditional_sign_flip
     k (Function.update y i₀ 0) j
   have hright := finiteQubitStandardPairingSinglet_factor_at
     k (Function.update y i₁ 0) j
+  dsimp [i₀, i₁] at hleft hright ⊢
   rw [hleft, hright]
-  dsimp [i₀, i₁]
   rw [finiteQubitStandardPairingSinglet_restFactors_update_left
       k y j 0]
   rw [finiteQubitStandardPairingSinglet_restFactors_update_right
@@ -1564,8 +1565,8 @@ theorem finiteQubitStandardPairingSinglet_E_conditional_sign_flip
     k (Function.update y i₀ 1) j
   have hright := finiteQubitStandardPairingSinglet_factor_at
     k (Function.update y i₁ 1) j
+  dsimp [i₀, i₁] at hleft hright ⊢
   rw [hleft, hright]
-  dsimp [i₀, i₁]
   rw [finiteQubitStandardPairingSinglet_restFactors_update_left
       k y j 1]
   rw [finiteQubitStandardPairingSinglet_restFactors_update_right
