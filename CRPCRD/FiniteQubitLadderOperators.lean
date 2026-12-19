@@ -1328,10 +1328,10 @@ theorem finiteQubitLadderF_injective_on_weight
     exact (mul_eq_zero.mp hprod_zero).resolve_left (ne_of_gt hcpos)
   have hsum :
       (∑ x : FiniteQubitBitString (2 * k),
-        (w.1 x).re ^ 2 + (w.1 x).im ^ 2) = 0 := by
+        ((w.1 x).re ^ 2 + (w.1 x).im ^ 2)) = 0 := by
     calc
       (∑ x : FiniteQubitBitString (2 * k),
-          (w.1 x).re ^ 2 + (w.1 x).im ^ 2) =
+          ((w.1 x).re ^ 2 + (w.1 x).im ^ 2)) =
         (finiteQubitInnerProduct (2 * k) w.1 w.1).re :=
           (finiteQubitInnerProduct_self_re (2 * k) w.1).symm
       _ = 0 := hWzero
@@ -1340,7 +1340,7 @@ theorem finiteQubitLadderF_injective_on_weight
     have hle :
         (w.1 x).re ^ 2 + (w.1 x).im ^ 2 ≤
           ∑ y : FiniteQubitBitString (2 * k),
-            (w.1 y).re ^ 2 + (w.1 y).im ^ 2 :=
+            ((w.1 y).re ^ 2 + (w.1 y).im ^ 2) :=
       Finset.single_le_sum
         (fun y hy => add_nonneg (sq_nonneg _) (sq_nonneg _))
         (Finset.mem_univ x)
@@ -1463,7 +1463,7 @@ theorem finiteQubitStandardPairingSinglet_restFactors_update_left
         (0 : Fin 2) 1)
   simp [Function.update, hleft, hright, Ne.symm hleft, Ne.symm hright,
     hljVal, hleftVal, hrightVal, Ne.symm hleftVal,
-    Ne.symm hrightVal, Nat.add_comm, Nat.add_left_comm] <;> omega
+    Ne.symm hrightVal, Nat.add_comm, Nat.add_left_comm]
 
 /-- Updating the odd coordinate of pair j leaves every factor
 belonging to a different pair unchanged. -/
@@ -1834,12 +1834,12 @@ theorem finiteQubitLadderEF_injective_on_weight
     simpa [finiteQubitInnerProduct] using hadj.symm
   have hsum :
       (∑ x : FiniteQubitBitString (2 * k),
-        (finiteQubitLadderF (2 * k) w.1 x).re ^ 2 +
-          (finiteQubitLadderF (2 * k) w.1 x).im ^ 2) = 0 := by
+        ((finiteQubitLadderF (2 * k) w.1 x).re ^ 2 +
+          (finiteQubitLadderF (2 * k) w.1 x).im ^ 2)) = 0 := by
     calc
       (∑ x : FiniteQubitBitString (2 * k),
-          (finiteQubitLadderF (2 * k) w.1 x).re ^ 2 +
-            (finiteQubitLadderF (2 * k) w.1 x).im ^ 2) =
+          ((finiteQubitLadderF (2 * k) w.1 x).re ^ 2 +
+            (finiteQubitLadderF (2 * k) w.1 x).im ^ 2)) =
         (finiteQubitInnerProduct (2 * k)
           (finiteQubitLadderF (2 * k) w.1)
           (finiteQubitLadderF (2 * k) w.1)).re :=
@@ -1853,8 +1853,8 @@ theorem finiteQubitLadderEF_injective_on_weight
         (finiteQubitLadderF (2 * k) w.1 x).re ^ 2 +
           (finiteQubitLadderF (2 * k) w.1 x).im ^ 2 ≤
           ∑ y : FiniteQubitBitString (2 * k),
-            (finiteQubitLadderF (2 * k) w.1 y).re ^ 2 +
-              (finiteQubitLadderF (2 * k) w.1 y).im ^ 2 :=
+            ((finiteQubitLadderF (2 * k) w.1 y).re ^ 2 +
+              (finiteQubitLadderF (2 * k) w.1 y).im ^ 2) :=
       Finset.single_le_sum
         (fun y hy => add_nonneg (sq_nonneg _) (sq_nonneg _))
         (Finset.mem_univ x)
@@ -1978,8 +1978,8 @@ theorem finiteQubitLadderE_zero_implies_F_zero_on_middle_weight
     simpa [finiteQubitInnerProduct] using hid
   have hsum :
       (∑ x : FiniteQubitBitString (2 * k),
-        (finiteQubitLadderF (2 * k) v.1 x).re ^ 2 +
-          (finiteQubitLadderF (2 * k) v.1 x).im ^ 2) = 0 := by
+        ((finiteQubitLadderF (2 * k) v.1 x).re ^ 2 +
+          (finiteQubitLadderF (2 * k) v.1 x).im ^ 2)) = 0 := by
     calc
       (∑ x : FiniteQubitBitString (2 * k),
           (finiteQubitLadderF (2 * k) v.1 x).re ^ 2 +
