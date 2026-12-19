@@ -957,7 +957,7 @@ theorem finiteQubitLadderHE_commutator
     Pi.smul_apply, smul_eq_mul]
   simp_rw [Finset.mul_sum]
   rw [← Finset.sum_sub_distrib]
-  rw [Finset.mul_sum]
+  rw [smul_eq_mul, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i hi
   by_cases h : x i = 0
@@ -1005,7 +1005,7 @@ theorem finiteQubitLadderHF_commutator
     Pi.smul_apply, smul_eq_mul]
   simp_rw [Finset.mul_sum]
   rw [← Finset.sum_sub_distrib]
-  rw [Finset.mul_sum]
+  rw [smul_eq_mul, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i hi
   by_cases h : x i = 1
@@ -1115,7 +1115,7 @@ theorem finiteQubitLadder_commutator_term
           simp [Function.update, hij, hi0]
         rw [if_pos hi0, if_pos hji, if_pos hj1, if_pos hij']
         rw [finiteQubit_update_comm x i j hij 1 0]
-        simp
+        simp [hij]
     · rcases finiteQubitFinTwo_eq_zero_or_one (x j) with hj0 | hj1
       · simp [Function.update, hi1, hj0, hij, Ne.symm hij]
       · simp [Function.update, hi1, hj1, hij, Ne.symm hij]
@@ -1343,7 +1343,8 @@ theorem finiteQubitLadderF_injective_on_weight
           ∑ y : FiniteQubitBitString (2 * k),
             ((w.1 y).re ^ 2 + (w.1 y).im ^ 2) :=
       Finset.single_le_sum
-        (fun y hy => add_nonneg (sq_nonneg _) (sq_nonneg _))
+        (fun y hy => add_nonneg
+          (sq_nonneg ((w.1 y).re)) (sq_nonneg ((w.1 y).im)))
         (Finset.mem_univ x)
     rw [hsum] at hle
     have hre : (w.1 x).re = 0 := by
@@ -1450,6 +1451,7 @@ theorem finiteQubitStandardPairingSinglet_restFactors_update_left
     exact hlj (Fin.ext hval)
   have hleftVal : 2 * j.val ≠ 2 * l.val := by omega
   have hrightVal : 2 * j.val ≠ 2 * l.val + 1 := by omega
+  have hrightVal' : 1 + 2 * l.val ≠ 2 * j.val := by omega
   have hleft :
       (⟨2 * j.val, by omega⟩ : Fin (2 * k)) ≠
         ⟨2 * l.val, by omega⟩ := by
@@ -1463,7 +1465,7 @@ theorem finiteQubitStandardPairingSinglet_restFactors_update_left
       (finiteQubitPairingIndexEquiv_pair_ne k (Ne.symm hlj)
         (0 : Fin 2) 1)
   simp [Function.update, hleft, hright, Ne.symm hleft, Ne.symm hright,
-    hljVal, hleftVal, hrightVal, Ne.symm hleftVal,
+    hljVal, hleftVal, hrightVal, hrightVal', Ne.symm hleftVal,
     Ne.symm hrightVal, Nat.add_comm, Nat.add_left_comm]
 
 /-- Updating the odd coordinate of pair j leaves every factor
@@ -1530,7 +1532,6 @@ theorem finiteQubitStandardPairingSinglet_conditional_sign_flip
     k (Function.update y i₁ 0) j
   dsimp [i₀, i₁] at hleft hright
   rw [hleft, hright]
-  dsimp [i₀, i₁]
   rw [finiteQubitStandardPairingSinglet_restFactors_update_left
       k y j 0]
   rw [finiteQubitStandardPairingSinglet_restFactors_update_right
@@ -1580,7 +1581,6 @@ theorem finiteQubitStandardPairingSinglet_E_conditional_sign_flip
     k (Function.update y i₁ 1) j
   dsimp [i₀, i₁] at hleft hright
   rw [hleft, hright]
-  dsimp [i₀, i₁]
   rw [finiteQubitStandardPairingSinglet_restFactors_update_left
       k y j 1]
   rw [finiteQubitStandardPairingSinglet_restFactors_update_right
@@ -1857,7 +1857,9 @@ theorem finiteQubitLadderEF_injective_on_weight
             ((finiteQubitLadderF (2 * k) w.1 y).re ^ 2 +
               (finiteQubitLadderF (2 * k) w.1 y).im ^ 2) :=
       Finset.single_le_sum
-        (fun y hy => add_nonneg (sq_nonneg _) (sq_nonneg _))
+        (fun y hy => add_nonneg
+          (sq_nonneg ((finiteQubitLadderF (2 * k) w.1 y).re))
+          (sq_nonneg ((finiteQubitLadderF (2 * k) w.1 y).im)))
         (Finset.mem_univ x)
     rw [hsum] at hle
     have hre : (finiteQubitLadderF (2 * k) w.1 x).re = 0 := by
@@ -1978,13 +1980,13 @@ theorem finiteQubitLadderE_zero_implies_F_zero_on_middle_weight
         (finiteQubitLadderF (2 * k) v.1) = 0 := by
     simpa [finiteQubitInnerProduct] using hid
   have hsum :
-      (∑ x : FiniteQubitBitString (2 * k),
-        ((finiteQubitLadderF (2 * k) v.1 x).re ^ 2 +
-          (finiteQubitLadderF (2 * k) v.1 x).im ^ 2)) = 0 := by
+      (∑ z : FiniteQubitBitString (2 * k),
+        ((finiteQubitLadderF (2 * k) v.1 z).re ^ 2 +
+          (finiteQubitLadderF (2 * k) v.1 z).im ^ 2)) = 0 := by
     calc
-      (∑ x : FiniteQubitBitString (2 * k),
-          (finiteQubitLadderF (2 * k) v.1 x).re ^ 2 +
-            (finiteQubitLadderF (2 * k) v.1 x).im ^ 2) =
+      (∑ z : FiniteQubitBitString (2 * k),
+          ((finiteQubitLadderF (2 * k) v.1 z).re ^ 2 +
+            (finiteQubitLadderF (2 * k) v.1 z).im ^ 2)) =
         (finiteQubitInnerProduct (2 * k)
           (finiteQubitLadderF (2 * k) v.1)
           (finiteQubitLadderF (2 * k) v.1)).re :=
@@ -1999,7 +2001,9 @@ theorem finiteQubitLadderE_zero_implies_F_zero_on_middle_weight
           (finiteQubitLadderF (2 * k) v.1 y).re ^ 2 +
             (finiteQubitLadderF (2 * k) v.1 y).im ^ 2 :=
     Finset.single_le_sum
-      (fun y hy => add_nonneg (sq_nonneg _) (sq_nonneg _))
+      (fun y hy => add_nonneg
+        (sq_nonneg ((finiteQubitLadderF (2 * k) v.1 y).re))
+        (sq_nonneg ((finiteQubitLadderF (2 * k) v.1 y).im)))
       (Finset.mem_univ x)
   rw [hsum] at hle
   have hre : (finiteQubitLadderF (2 * k) v.1 x).re = 0 := by
@@ -2380,7 +2384,8 @@ theorem finiteQubitPerfectPairingSinglet_eq_relabelled_standard
     apply Fin.ext
     simp [finiteQubitPairingIndexEquiv_apply]
     omega
-  simp_all [finiteQubitPerfectPairingSiteEquiv_apply,
+  rw [← h0, ← h1]
+  simp [finiteQubitPerfectPairingSiteEquiv_apply,
     finiteQubitPairingIndexEquiv_apply]
 
 /-- Every nonzero component of an arbitrary paired singlet has
@@ -2811,7 +2816,7 @@ theorem finiteQubitDyckPrefixZeroCount_succ
       have hlt : j.val < i.val + 1 ↔ j.val < i.val := by
         omega
       simp only [Finset.mem_filter, Finset.mem_univ, true_and,
-        Fin.lt_iff_val_lt_val] <;> omega
+        Fin.lt_iff_val_lt_val, hlt]
   change
     (Finset.univ.filter
       (fun j : Fin (2 * k) => j.val < t₁.val ∧ w j = 0)).card =
@@ -3130,11 +3135,11 @@ theorem finiteQubitPerfectPairingNoncrossing_partner_inside_interval
   · by_contra hnot
     have hlt :
         j < finiteQubitPerfectPairingPartner P x :=
-      lt_of_le_of_ne (le_of_not_gt hnot) hpx_ne_j
+      lt_of_le_of_ne (le_of_not_gt hnot) hpx_ne_j.symm
     apply hnc
     exact ⟨i, x, hix,
       by simpa [hp] using hxj,
-      hlt⟩
+      by simpa [hp] using hlt⟩
 
 
 /-! ### Endpoint balance on a noncrossing paired interval -/
@@ -3852,7 +3857,7 @@ theorem finiteQubitDyckPairingPlan_pairs_endpoint_lt_length
       have hparts :
           w.toList.length =
             insideWord.toList.length + outsideWord.toList.length + 2 := by
-        omega
+        simpa [insideWord, outsideWord] using hlen
       intro q hq
       change q ∈ [(0, (finiteQubitDyckWordInsidePart w).toList.length + 1)] ++
         ((inside.pairs.map (fun r => (r.1 + 1, r.2 + 1))) ++
@@ -3886,11 +3891,23 @@ theorem finiteQubitDyckPairingPlan_pairs_endpoint_lt_length
           have hq2 : q.2 =
               r.2 + (insideWord.toList.length + 2) :=
             (congrArg Prod.snd hqr).symm
+          have hbound1 :
+              r.1 + (insideWord.toList.length + 2) < w.toList.length := by
+            rw [hparts]
+            have hr1' : r.1 < outsideWord.toList.length := by
+              simpa [outsideWord] using hr1
+            omega
+          have hbound2 :
+              r.2 + (insideWord.toList.length + 2) < w.toList.length := by
+            rw [hparts]
+            have hr2' : r.2 < outsideWord.toList.length := by
+              simpa [outsideWord] using hr2
+            omega
           constructor
           · rw [hq1]
-            omega
+            exact hbound1
           · rw [hq2]
-            omega
+            exact hbound2
 
 
 /-! ### Total number of endpoints in the recursive pair list
@@ -4689,7 +4706,7 @@ theorem finiteQubitDyckPairingPlan_left_endpoints_eq_uPositions
       rw [finiteQubitListPositionsOf_append]
       rw [finiteQubitListPositionsOf_append]
       rw [finiteQubitListPositionsOf_append]
-      simp only [finiteQubitListPositionsOf_shift]
+      rw [finiteQubitListPositionsOf_shift]
 
 
 
