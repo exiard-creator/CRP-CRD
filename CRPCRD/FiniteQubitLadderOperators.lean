@@ -1276,7 +1276,9 @@ theorem finiteQubitLadderF_injective_on_weight
           (finiteQubitInnerProduct (2 * k) w.1 w.1).re := by
     rw [hH, finiteQubitInnerProduct_smul_left]
     have hweight : finiteQubitWeightEigenvalue k m = (c : ℤ) := by
-      simp [finiteQubitWeightEigenvalue, c, Nat.cast_sub (by omega)]
+      have hle : 2 * m ≤ 2 * k :=
+        Nat.mul_le_mul_left 2 (Nat.le_of_lt hm)
+      simp [finiteQubitWeightEigenvalue, c, Nat.cast_sub hle]
     rw [hweight]
     simp [Complex.mul_re]
   have hEq :
@@ -1288,8 +1290,8 @@ theorem finiteQubitLadderF_injective_on_weight
           (finiteQubitInnerProduct (2 * k) w.1 w.1).re := by
     have hreal := congrArg Complex.re hid
     rw [hF] at hreal
-    simp [finiteQubitInnerProduct] at hreal
     rw [hscalar] at hreal
+    simp [finiteQubitInnerProduct] at hreal
     exact hreal
   have hEnonneg :
       0 ≤ (finiteQubitInnerProduct (2 * k)
