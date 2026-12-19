@@ -1572,7 +1572,7 @@ theorem finiteQubitStandardPairingSinglet_E_conditional_sign_flip
     k (Function.update y i₀ 1) j
   have hright := finiteQubitStandardPairingSinglet_factor_at
     k (Function.update y i₁ 1) j
-  dsimp [i₀, i₁] at hleft hright ⊢
+  dsimp [i₀, i₁] at hleft hright
   rw [hleft, hright]
   rw [finiteQubitStandardPairingSinglet_restFactors_update_left
       k y j 1]
@@ -3485,8 +3485,10 @@ theorem finiteQubitPerfectPairingSinglet_relation_zero_of_profiles_injective
       Finset.not_nonempty_iff_eq_empty.mp hsupp
     apply Finsupp.ext
     intro P
-    by_contra hP
-    have hmem : P ∈ l.support := Finsupp.mem_support_iff.mpr hP
+    apply Classical.byContradiction
+    intro hP
+    have hmem : P ∈ l.support :=
+      Finsupp.mem_support_iff.mpr hP
     simpa [hempty] using hmem
 
 /-- Noncrossing paired singlets whose Dyck-prefix profiles are
