@@ -1542,7 +1542,7 @@ theorem finiteQubitStandardPairingSinglet_conditional_sign_flip
     simpa only [Fin.val_mk] using hrestLeft
   have hrestRight' := by
     simpa only [Fin.val_mk] using hrestRight
-  rw [hrestLeft', hrestRight']
+  simp only [hrestLeft', hrestRight']
   change
     (if y i₀ = 1 then
       (if Function.update y i₀ 0 i₀ =
@@ -1598,7 +1598,7 @@ theorem finiteQubitStandardPairingSinglet_E_conditional_sign_flip
     simpa only [Fin.val_mk] using hrestLeft
   have hrestRight' := by
     simpa only [Fin.val_mk] using hrestRight
-  rw [hrestLeft', hrestRight']
+  simp only [hrestLeft', hrestRight']
   change
     (if y i₀ = 0 then
       (if Function.update y i₀ 1 i₀ =
