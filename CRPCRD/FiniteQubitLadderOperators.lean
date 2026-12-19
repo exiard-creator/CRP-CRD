@@ -1384,7 +1384,6 @@ theorem finiteQubitStandardPairingSinglet_factor_at
           x ⟨2 * l.val + 1, by omega⟩ then 0
       else if x ⟨2 * l.val, by omega⟩ = 0 then 1 else -1)
     (Finset.mem_univ j)]
-  · simp [mul_comm]
 
 
 /-! ### Invariance of the remaining pair factors under a local update -/
