@@ -2943,8 +2943,13 @@ theorem finiteQubitPerfectPairingSinglet_partner_bits_ne
       x (P.indexEquiv (j, 0)) ≠
         x (P.indexEquiv (j, 1)) := by
     have hpair' := hpair
-    rw [← h0, ← h1, finiteQubitPerfectPairingSiteEquiv_apply] at hpair'
-    exact hpair'
+    change
+      x (finiteQubitPerfectPairingSiteEquiv P
+        ⟨2 * j.val, by omega⟩) ≠
+      x (finiteQubitPerfectPairingSiteEquiv P
+        ⟨2 * j.val + 1, by omega⟩) at hpair'
+    rw [← h0, ← h1] at hpair'
+    simpa [finiteQubitPerfectPairingSiteEquiv] using hpair'
   rw [← hi]
   fin_cases b
   · simpa [finiteQubitPerfectPairingPartner] using hpair'
