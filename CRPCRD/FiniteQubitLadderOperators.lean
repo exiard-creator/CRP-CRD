@@ -2375,6 +2375,7 @@ theorem finiteQubitPerfectPairingSinglet_eq_relabelled_standard
       ⟨2 * j.val + 1, by omega⟩ := by
     apply Fin.ext
     simp [finiteQubitPairingIndexEquiv_apply]
+    omega
   simp [h0, h1, finiteQubitPerfectPairingSiteEquiv_apply] <;> omega
 
 /-- Every nonzero component of an arbitrary paired singlet has
@@ -3120,7 +3121,7 @@ theorem finiteQubitPerfectPairingNoncrossing_partner_inside_interval
     exact ⟨finiteQubitPerfectPairingPartner P x, i,
       hlt,
       by simpa [hpxx] using hix,
-      by simpa [hp] using hxj⟩
+      by simpa [hpxx, hp] using hxj⟩
   · by_contra hnot
     have hlt :
         j < finiteQubitPerfectPairingPartner P x :=
