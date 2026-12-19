@@ -429,7 +429,7 @@ warning: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:138:0: automatically inc
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq ι] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:192:48: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:192:48: unsolved goals
 case h
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -441,7 +441,7 @@ i : ι
 ⊢ ψ i - ∑ x, finiteAffineReadoutEffect R i x * ψ x =
     ∑ x, ((if i = x then 1 else 0) - finiteAffineReadoutEffect R i x) * ψ x
 info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:342:51: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:339:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:339:2: unsolved goals
 case pos.a
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -453,7 +453,7 @@ i a b : ι
       ((if i = b then 1 else 0) * Complex.I * if i = a then Complex.I else 0) * (1 / 2)
 info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:348:70: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:348:70: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:343:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:343:2: unsolved goals
 case pos
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -476,7 +476,7 @@ hbj : ¬a = b
 error: Lean exited with code 1
 ✖ [6801/6809] Building CRPCRD.FiniteQubitPauliTensor
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteQubitPauliTensor.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteQubitPauliTensor.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteQubitPauliTensor.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteQubitPauliTensor.c --json
-error: .\.\.\.\CRPCRD\FiniteQubitPauliTensor.lean:71:6: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitPauliTensor.lean:71:6: unsolved goals
 case neg
 n : ℕ
 site : Fin n
@@ -487,7 +487,7 @@ j : Fin n
 hj : ¬j = site
 ⊢ Function.update x site true j = x j
 info: .\.\.\.\CRPCRD\FiniteQubitPauliTensor.lean:74:4: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteQubitPauliTensor.lean:65:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitPauliTensor.lean:65:2: unsolved goals
 case pos
 n : ℕ
 site : Fin n
@@ -496,7 +496,7 @@ x : FiniteQubitConfiguration n
 h : x site = true
 hnest : Function.update (Function.update x site false) site true = x
 ⊢ -(Complex.I ^ 2 * ψ x) = ψ x
-error: .\.\.\.\CRPCRD\FiniteQubitPauliTensor.lean:81:6: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitPauliTensor.lean:81:6: unsolved goals
 case neg
 n : ℕ
 site : Fin n
@@ -507,7 +507,7 @@ j : Fin n
 hj : ¬j = site
 ⊢ Function.update x site false j = x j
 info: .\.\.\.\CRPCRD\FiniteQubitPauliTensor.lean:84:4: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteQubitPauliTensor.lean:75:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitPauliTensor.lean:75:2: unsolved goals
 case neg
 n : ℕ
 site : Fin n
@@ -535,11 +535,11 @@ warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:588:2: 'change
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:811:2: 'change x (A (B (j, b))) ≠ x (A (j, b))' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1545:2: simp made no progress
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1601:2: simp made no progress
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2854:16: invalid constructor ⟨...⟩, expected type must be an inductive type with only one constructor
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1545:2: simp made no progress
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1601:2: simp made no progress
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2854:16: invalid constructor ⟨...⟩, expected type must be an inductive type with only one constructor
   List.Mem j (List.filter (fun b => decide ((fun j => ↑j < ↑t₀ ∧ w j = 0) b)) (List.finRange (2 * k)))
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2855:17: tactic 'cases' failed, nested error:
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2855:17: tactic 'cases' failed, nested error:
 dependent elimination failed, failed to solve equation
   List.filter (fun b => decide ((fun j => ↑j < ↑t₀ ∧ w j = 0) b)) (List.finRange (2 * k)) = j :: as✝
 at case List.Mem.head
@@ -559,7 +559,7 @@ warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4208:10: try 'simp' inst
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4341:8: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4750:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4750:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   finiteQubitListPositionsOf U 1 ↑insideWord
 case pair
 w✝ w : DyckWord
