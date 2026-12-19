@@ -2300,7 +2300,7 @@ theorem finiteQubitLadderE_siteRelabel
             symm
             refine Fintype.sum_equiv e _ _ ?_
             intro i
-            rfl
+            simp [finiteQubitSiteRelabel_update]
     _ = ∑ j : Fin n,
         if x (e j) = 0 then
           v (Function.update (finiteQubitSiteRelabel e x) j 1) else 0 := by
@@ -2359,6 +2359,7 @@ theorem finiteQubitPerfectPairingSinglet_eq_relabelled_standard
       ⟨2 * j.val + 1, by omega⟩ := by
     apply Fin.ext
     simp [finiteQubitPairingIndexEquiv_apply]
+    omega
     omega
     omega
     omega
@@ -2558,9 +2559,9 @@ theorem finiteQubitPerfectPairingDyckWord_pair_bits_ne
     P (P.indexEquiv (j, 0))
   rw [hp0] at hne
   by_cases h : P.indexEquiv (j, 0) < P.indexEquiv (j, 1)
-  · have hrev : P.indexEquiv (j, 1) < P.indexEquiv (j, 0) :=
-      lt_of_le_of_ne (le_of_not_gt h) hne
-    simp [finiteQubitPerfectPairingDyckWord, hp0, hp1, h, hrev]
+  · have hnot : ¬ P.indexEquiv (j, 1) < P.indexEquiv (j, 0) :=
+      not_lt_of_ge (le_of_lt h)
+    simp [finiteQubitPerfectPairingDyckWord, hp0, hp1, h, hnot]
   · have hrev : P.indexEquiv (j, 1) < P.indexEquiv (j, 0) :=
       lt_of_le_of_ne (le_of_not_gt h) hne
     simp [finiteQubitPerfectPairingDyckWord, hp0, hp1, h, hrev]
@@ -3974,7 +3975,7 @@ theorem finiteQubitList_nodup_append_of_disjoint
     (xs ++ ys).Nodup := by
   induction xs with
   | nil =>
-      simpa using hys
+      exact hys
   | cons a xs ih =>
       simp only [List.nodup_cons] at hxs
       simp only [List.nodup_cons]
