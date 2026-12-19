@@ -440,22 +440,22 @@ warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:588:2: 'change
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:811:2: 'change x (A (B (j, b))) ≠ x (A (j, b))' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:835:24: invalid argument, variable is not a proposition or let-declaration
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:835:24: type mismatch, term
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:835:24: invalid argument, variable is not a proposition or let-declaration
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:835:24: type mismatch, term
   hz
 after simplification has type
   hval = 0 : Prop
 but is expected to have type
   x ((finiteQubitPairingPartnerEquiv k) ↑i) = 0 : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:836:8: invalid argument, variable is not a proposition or let-declaration
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:836:8: type mismatch, term
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:836:8: invalid argument, variable is not a proposition or let-declaration
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:836:8: type mismatch, term
   ho
 after simplification has type
   hval = 1 : Prop
 but is expected to have type
   x ((finiteQubitPairingPartnerEquiv k) ↑i) = 1 : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:846:15: unknown identifier 'hval'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:847:31: unknown identifier 'hval'
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:846:15: unknown identifier 'hval'
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:847:31: unknown identifier 'hval'
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:960:2: tactic 'apply' failed, failed to unify
   Finset.sum ?m.52708 ?m.52704 = Finset.sum ?m.52708 ?m.52705
 with
@@ -502,7 +502,7 @@ x : FiniteQubitBitString n
             v (Function.update x x_1 0)
         else 0) =
     -2 • ∑ i, if x i = 1 then v (Function.update x i 0) else 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1110:6: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1110:6: unsolved goals
 case neg.inl.inr
 n : ℕ
 v : FiniteQubitBitString n → ℂ
@@ -738,14 +738,14 @@ where
  c := ↑↑i
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2845:30: try 'simp at hcount' instead of 'simpa using hcount'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2847:42: unknown identifier 'hv0'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2847:30: type mismatch, term
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2847:42: unknown identifier 'hv0'
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2847:30: type mismatch, term
   hcount
 after simplification has type
   0 = if v i = 0 then 1 else 0 : Prop
 but is expected to have type
   False : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2849:2: no goals to be solved
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2849:2: no goals to be solved
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2950:20: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   (finiteQubitPerfectPairingSiteEquiv ?P) ((finiteQubitPairingIndexEquiv ?m.205628) (?j, ?b))
 k : ℕ
@@ -1065,11 +1065,11 @@ error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:5112:12: unknown identifie
 error: Lean exited with code 1
 ✖ [6776/6809] Building CRPCRD.FiniteAffineQuantumReadout
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteAffineQuantumReadout.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteAffineQuantumReadout.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteAffineQuantumReadout.c --json
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:105:12: 'change' tactic failed, pattern
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:105:12: 'change' tactic failed, pattern
   R.functional (Matrix.stdBasisMatrix i j (A i j • 1)) = ?m.24984
 is not definitionally equal to target
   R.functional (Matrix.stdBasisMatrix i j (A i j)) = A i j * R.functional (Matrix.stdBasisMatrix i j 1)
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:112:8: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:112:8: application type mismatch
   congrArg (fun B => (B * finiteAffineReadoutEffect R).trace) (Matrix.matrix_eq_sum_stdBasisMatrix A)
 argument
   Matrix.matrix_eq_sum_stdBasisMatrix A
@@ -1077,7 +1077,7 @@ has type
   A = ∑ i, ∑ j, Matrix.stdBasisMatrix i j (A i j) : Prop
 but is expected to have type
   A = A : Prop
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:93:56: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:93:56: unsolved goals
 case calc.step
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -1086,7 +1086,7 @@ R : FiniteAffineQuantumReadout ι
 A : Matrix ι ι ℂ
 ⊢ (A * finiteAffineReadoutEffect R).trace =
     ((∑ i, ∑ j, Matrix.stdBasisMatrix i j (A i j)) * finiteAffineReadoutEffect R).trace
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:126:39: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:126:39: unsolved goals
 case a
 ι : Type u_1
 inst✝¹ : Fintype ι
