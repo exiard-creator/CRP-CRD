@@ -4638,7 +4638,7 @@ theorem finiteQubitDyckPairingPlan_left_endpoints_eq_uPositions
       let outsideWord := finiteQubitDyckWordOutsidePart w
       have hdecomp :=
         finiteQubitDyckWord_firstReturn_list_decomposition
-            (D := DyckStep.D) (U := DyckStep.U) w hw
+            w hw
       rw [finiteQubitDyckWordUPositions, ← hdecomp]
       simp only [FiniteQubitDyckPairingPlan.pairs,
         finiteQubitDyckPairingShiftPairs, List.map_append,
