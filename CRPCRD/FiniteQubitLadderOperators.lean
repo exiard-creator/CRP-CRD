@@ -4249,7 +4249,7 @@ theorem finiteQubitDyckPairingPlan_partner_involutive
       intro heq
       apply hne
       change j.1 = i.1
-      rw [heq, hleft]
+      rw [← heq, hleft]
     simp [hneq, hleft]
   · simp [hright]
 
