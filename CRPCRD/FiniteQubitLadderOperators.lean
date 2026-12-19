@@ -2526,7 +2526,9 @@ theorem finiteQubitPerfectPairingDyckWord_pair_bits_ne
     P (P.indexEquiv (j, 0))
   rw [hp0] at hne
   by_cases h : P.indexEquiv (j, 0) < P.indexEquiv (j, 1)
-  · simp [finiteQubitPerfectPairingDyckWord, hp0, hp1, h]
+  · have hnot : ¬ P.indexEquiv (j, 1) < P.indexEquiv (j, 0) :=
+      not_lt_of_ge (le_of_lt h)
+    simp [finiteQubitPerfectPairingDyckWord, hp0, hp1, h, hnot]
   · have hrev : P.indexEquiv (j, 1) < P.indexEquiv (j, 0) :=
       lt_of_le_of_ne (le_of_not_gt h) hne
     simp [finiteQubitPerfectPairingDyckWord, hp0, hp1, h, hrev]
@@ -2546,7 +2548,13 @@ theorem finiteQubitPerfectPairingSinglet_DyckWord_ne_zero
   by_cases h :
       finiteQubitPerfectPairingDyckWord P
         (P.indexEquiv (j, 0)) = 0
-  · simp [h, hbits]
+  · have hsecond : finiteQubitPerfectPairingDyckWord P
+        (P.indexEquiv (j, 1)) = 1 := by
+      rcases finiteQubitFinTwo_eq_zero_or_one
+          (finiteQubitPerfectPairingDyckWord P (P.indexEquiv (j, 1))) with hzero | hone
+      · exact False.elim (hbits (h.trans hzero.symm))
+      · exact hone
+    simp [h, hsecond]
   · have hone :
         finiteQubitPerfectPairingDyckWord P
           (P.indexEquiv (j, 0)) = 1 := by
@@ -3593,6 +3601,9 @@ theorem finiteQubitDyckWord_firstReturn_list_decomposition
         (finiteQubitDyckWordOutsidePart w).toList = w.toList := by
   have h := congrArg DyckWord.toList
     (finiteQubitDyckWord_firstReturn_decomposition w hw)
+  change
+    (finiteQubitDyckWordInsidePart w).nest.toList ++
+      (finiteQubitDyckWordOutsidePart w).toList = w.toList at h
   simpa [DyckWord.nest, List.append_assoc] using h
 
 /-- The semilengths of the interior and exterior parts add to the
@@ -3856,7 +3867,8 @@ theorem finiteQubitDyckPairingPlan_endpoints_lt_length
   rcases List.mem_flatMap.mp hx with ⟨q, hq, hxq⟩
   have hq' :=
     finiteQubitDyckPairingPlan_pairs_endpoint_lt_length p q hq
-  simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil] at hxq
+  simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil,
+    or_false] at hxq
   rcases hxq with hleft | hright
   · rw [hleft]
     exact hq'.1
@@ -4014,16 +4026,15 @@ theorem finiteQubitDyckPairingPlan_endpoints_nodup
             omega
       have hAll :
           ([0, L + 1] ++
-            inside.endpoints.map (fun a => a + 1) ++
-            outside.endpoints.map (fun a => a + L + 2)).Nodup := by
-        rw [List.append_assoc]
+            (inside.endpoints.map (fun a => a + 1) ++
+              outside.endpoints.map (fun a => a + L + 2))).Nodup := by
         exact finiteQubitList_nodup_append_of_disjoint
           (by simp) hInnerOuter hOuterDisjoint
       have hdecomp :
           (FiniteQubitDyckPairingPlan.pair hw inside outside).endpoints =
             [0, L + 1] ++
-              inside.endpoints.map (fun a => a + 1) ++
-              outside.endpoints.map (fun a => a + L + 2) := by
+              (inside.endpoints.map (fun a => a + 1) ++
+                outside.endpoints.map (fun a => a + L + 2)) := by
         simp [FiniteQubitDyckPairingPlan.endpoints,
           FiniteQubitDyckPairingPlan.pairs,
           finiteQubitDyckPairingShiftPairs, insideWord, L,
@@ -4988,8 +4999,8 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_leftEndpoints_eq_uPositions
     have hpair : i.val ∈ p.pairs.map Prod.fst := by
       rw [hu]
       exact hi
-    obtain ⟨n, hn, hget⟩ :=
-      (List.mem_iff_get.mp hpair)
+    obtain ⟨q, hq, hqi⟩ := List.mem_map.mp hpair
+    obtain ⟨n, hn, hqget⟩ := List.mem_iff_get.mp hq
     let j : Fin w.semilength :=
       ⟨n.1, by
         rw [← finiteQubitDyckPairingPlan_pairs_length]
@@ -4997,7 +5008,8 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_leftEndpoints_eq_uPositions
     have hleft :=
       finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_left p j
     have hget' : (p.pairs.get n).1 = i.val := by
-      simpa using hget
+      rw [← hqget] at hqi
+      exact hqi
     have hleftVal :
         ((finiteQubitDyckPairingPlan_toPerfectPairing p).indexEquiv
           (j, (0 : Fin 2))).val = (p.pairs.get n).1 := by
