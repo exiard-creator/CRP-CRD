@@ -1383,7 +1383,6 @@ theorem finiteQubitStandardPairingSinglet_factor_at
       else if x ⟨2 * l.val, by omega⟩ = 0 then 1 else -1)
     (Finset.mem_univ j)]
   · simp [mul_comm]
-  · simp
 
 
 /-! ### Invariance of the remaining pair factors under a local update -/
@@ -1967,6 +1966,7 @@ noncomputable def finiteQubitMiddleWeightInfinitesimalInvariantSubspace
           finiteQubitLadderELinearMap (2 * k) v.1 +
             finiteQubitLadderELinearMap (2 * k) w.1
         exact map_add _ _ _
+      change finiteQubitLadderE (2 * k) (v.1 + w.1) = 0
       rw [hEadd, hv.1, hw.1, zero_add]
     constructor
     · have hFadd :
@@ -1977,6 +1977,7 @@ noncomputable def finiteQubitMiddleWeightInfinitesimalInvariantSubspace
           finiteQubitLadderFLinearMap (2 * k) v.1 +
             finiteQubitLadderFLinearMap (2 * k) w.1
         exact map_add _ _ _
+      change finiteQubitLadderF (2 * k) (v.1 + w.1) = 0
       rw [hFadd, hv.2.1, hw.2.1, zero_add]
     · have hadd :
         finiteQubitLadderH (2 * k) (v.1 + w.1) =
@@ -1984,6 +1985,7 @@ noncomputable def finiteQubitMiddleWeightInfinitesimalInvariantSubspace
             finiteQubitLadderH (2 * k) w.1 := by
         funext x
         simp [finiteQubitLadderH, add_mul]
+      change finiteQubitLadderH (2 * k) (v.1 + w.1) = 0
       rw [hadd, hv.2.2, hw.2.2, add_zero]
   smul_mem' := by
     intro c v hv
@@ -1994,6 +1996,7 @@ noncomputable def finiteQubitMiddleWeightInfinitesimalInvariantSubspace
         change finiteQubitLadderELinearMap (2 * k) (c • v.1) =
           c • finiteQubitLadderELinearMap (2 * k) v.1
         exact map_smul _ _ _
+      change finiteQubitLadderE (2 * k) (c • v.1) = 0
       rw [hEsmul, hv.1, smul_zero]
     constructor
     · have hFsmul :
@@ -2002,6 +2005,7 @@ noncomputable def finiteQubitMiddleWeightInfinitesimalInvariantSubspace
         change finiteQubitLadderFLinearMap (2 * k) (c • v.1) =
           c • finiteQubitLadderFLinearMap (2 * k) v.1
         exact map_smul _ _ _
+      change finiteQubitLadderF (2 * k) (c • v.1) = 0
       rw [hFsmul, hv.2.1, smul_zero]
     · have hsmul :
         finiteQubitLadderH (2 * k) (c • v.1) =
@@ -2009,6 +2013,7 @@ noncomputable def finiteQubitMiddleWeightInfinitesimalInvariantSubspace
         funext x
         simp [finiteQubitLadderH, smul_eq_mul]
         ring
+      change finiteQubitLadderH (2 * k) (c • v.1) = 0
       rw [hsmul, hv.2.2, smul_zero]
 
 /-- In the middle weight layer, the E-kernel is exactly the common
