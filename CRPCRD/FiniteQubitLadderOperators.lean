@@ -731,12 +731,11 @@ theorem finiteQubit_update_comm
   funext k
   by_cases hki : k = i
   · subst k
-    have hji : j ≠ i := fun h => hij h.symm
-    simp [Function.update, hji]
+    simp [Function.update, hij]
   · by_cases hkj : k = j
     · subst k
-      simp [Function.update, hij]
-    
+      have hji : j ≠ i := Ne.symm hij
+      simp [Function.update, hji]
     · simp [Function.update, hki, hkj]
 
 
