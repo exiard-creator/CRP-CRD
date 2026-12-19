@@ -2903,7 +2903,7 @@ theorem finiteQubitPerfectPairingSinglet_nonzero_implies_DyckLE
       · simpa [hleft] using
           (⟨i.2.1,
             (finiteQubitPerfectPairingDyckWord_zero_iff_left P i.1).2 hleft⟩ :
-            i.1 < t.val ∧ finiteQubitPerfectPairingDyckWord P i.1 = 0)
+            i.1.val < t.val ∧ finiteQubitPerfectPairingDyckWord P i.1 = 0)
       · have hright :
             finiteQubitPerfectPairingPartner P i.1 < i.1 := by
           have hle := le_of_not_gt hleft
