@@ -1322,7 +1322,7 @@ after simplification has type
 but is expected to have type
   {i | ↑i < ↑t ∧ finiteQubitPerfectPairingDyckWord P i = 1}.card ≤
     {i | ↑i < ↑t ∧ finiteQubitPerfectPairingDyckWord P i = 0}.card : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2708:4: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2708:4: unsolved goals
 case pos
 k : ℕ
 w : FiniteQubitBitString (2 * k)
@@ -1330,7 +1330,7 @@ i : Fin (2 * k)
 t₀ : Fin (2 * k + 1) := ⟨↑i, ⋯⟩
 t₁ : Fin (2 * k + 1) := ⟨↑i + 1, ⋯⟩
 ⊢ w i = 0 ↔ i ∈ if w i = 0 then insert i {j | j < i ∧ w j = 0} else {j | j < i ∧ w j = 0}
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2715:6: omega could not prove the goal:
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2715:6: omega could not prove the goal:
 a possible counterexample may satisfy the constraints
   c ≥ 0
   b ≥ 0
