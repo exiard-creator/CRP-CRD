@@ -424,7 +424,7 @@ warning: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:148:7: unused variable `
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 ✖ [6775/6809] Building CRPCRD.FiniteAffineQuantumReadout
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteAffineQuantumReadout.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteAffineQuantumReadout.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteAffineQuantumReadout.c --json
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:105:16: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:105:16: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   Matrix.stdBasisMatrix ?i ?j (?r • ?a)
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -815,7 +815,7 @@ hbj : ¬b = j
               Matrix.of fun x y => sorry () x * star (sorry ()) y)))
       a b
 error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:328:10: unknown identifier 'finiteMatrixUnit_polarization'
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:334:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:334:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   Matrix.stdBasisMatrix ?i ?j (?r • ?a)
 case h
 ι : Type u_1
