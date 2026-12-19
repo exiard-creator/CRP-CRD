@@ -1200,6 +1200,9 @@ theorem finiteQubitLadderEF_commutator
   -- Reindex F(E v) so both sums use the same outer site.
   conv_lhs => arg 2; rw [Finset.sum_comm]
   rw [← Finset.sum_sub_distrib]
+  change _ =
+    ((finiteQubitZeroCount n x : ℂ) -
+      (finiteQubitOneCount n x : ℂ)) * v x
   rw [← finiteQubitLadder_diagonal_sum (v := v) (x := x)]
   apply Finset.sum_congr rfl
   intro i hi
