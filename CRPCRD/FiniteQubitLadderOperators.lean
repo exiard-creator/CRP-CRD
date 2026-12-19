@@ -4399,10 +4399,42 @@ theorem finiteQubitDyckPairingPlan_pairs_noncrossing
               b.2 < outsideWord.toList.length :=
         finiteQubitDyckPairingPlan_pairs_endpoint_lt_length outside
       intro q hq r hr
-      simp only [FiniteQubitDyckPairingPlan.pairs,
-        List.mem_append, List.mem_cons, List.not_mem_nil] at hq hr
-      rcases hq with hqOuter | hqInside | hqOutside
-      · rcases hr with hrOuter | hrInside | hrOutside
+      have hqCases :
+          q = (0, L + 1) ∨
+            (∃ a ∈ inside.pairs,
+              (a.1 + 1, a.2 + 1) = q) ∨
+            (∃ b ∈ outside.pairs,
+              (b.1 + (L + 2), b.2 + (L + 2)) = q) := by
+        change q ∈ [(0, L + 1)] ++
+          (inside.pairs.map (fun a => (a.1 + 1, a.2 + 1))) ++
+          (outside.pairs.map (fun b =>
+            (b.1 + (L + 2), b.2 + (L + 2)))) at hq
+        rcases List.mem_append.mp hq with houter | hrest
+        · exact Or.inl (List.mem_singleton.mp houter)
+        · rcases List.mem_append.mp hrest with hinside | houtside
+          · obtain ⟨a, ha, hqa⟩ := List.mem_map.mp hinside
+            exact Or.inr (Or.inl ⟨a, ha, hqa⟩)
+          · obtain ⟨b, hb, hqb⟩ := List.mem_map.mp houtside
+            exact Or.inr (Or.inr ⟨b, hb, hqb⟩)
+      have hrCases :
+          r = (0, L + 1) ∨
+            (∃ a ∈ inside.pairs,
+              (a.1 + 1, a.2 + 1) = r) ∨
+            (∃ b ∈ outside.pairs,
+              (b.1 + (L + 2), b.2 + (L + 2)) = r) := by
+        change r ∈ [(0, L + 1)] ++
+          (inside.pairs.map (fun a => (a.1 + 1, a.2 + 1))) ++
+          (outside.pairs.map (fun b =>
+            (b.1 + (L + 2), b.2 + (L + 2)))) at hr
+        rcases List.mem_append.mp hr with houter | hrest
+        · exact Or.inl (List.mem_singleton.mp houter)
+        · rcases List.mem_append.mp hrest with hinside | houtside
+          · obtain ⟨a, ha, hqa⟩ := List.mem_map.mp hinside
+            exact Or.inr (Or.inl ⟨a, ha, hqa⟩)
+          · obtain ⟨b, hb, hqb⟩ := List.mem_map.mp houtside
+            exact Or.inr (Or.inr ⟨b, hb, hqb⟩)
+      rcases hqCases with hqOuter | hqInside | hqOutside
+      · rcases hrCases with hrOuter | hrInside | hrOutside
         · have hq1 := congrArg Prod.fst hqOuter
           have hq2 := congrArg Prod.snd hqOuter
           have hr1 := congrArg Prod.fst hrOuter
