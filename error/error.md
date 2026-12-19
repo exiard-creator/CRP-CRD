@@ -456,7 +456,7 @@ but is expected to have type
   x ((finiteQubitPairingPartnerEquiv k) ↑i) = 1 : Prop
 [x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:846:15: unknown identifier 'hval'
 [x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:847:31: unknown identifier 'hval'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:960:2: tactic 'apply' failed, failed to unify
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:960:2: tactic 'apply' failed, failed to unify
   Finset.sum ?m.52708 ?m.52704 = Finset.sum ?m.52708 ?m.52705
 with
   ∑ x_1,
@@ -479,7 +479,7 @@ x : FiniteQubitBitString n
             v (Function.update x x_1 1)
         else 0) =
     2 • ∑ i, if x i = 0 then v (Function.update x i 1) else 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1007:2: tactic 'apply' failed, failed to unify
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1007:2: tactic 'apply' failed, failed to unify
   Finset.sum ?m.55540 ?m.55536 = Finset.sum ?m.55540 ?m.55537
 with
   ∑ x_1,
