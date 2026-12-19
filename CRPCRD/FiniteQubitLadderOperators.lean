@@ -1005,6 +1005,7 @@ theorem finiteQubitLadderHF_commutator
     Pi.smul_apply, smul_eq_mul]
   simp_rw [Finset.mul_sum]
   rw [← Finset.sum_sub_distrib]
+  rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i hi
   by_cases h : x i = 1
