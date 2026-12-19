@@ -440,7 +440,7 @@ warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:588:2: 'change
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:811:2: 'change x (A (B (j, b))) ≠ x (A (j, b))' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1535:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1535:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ∏ l ∈ Finset.univ.erase j,
     if Function.update y ⟨2 * ↑j, ⋯⟩ 0 ⟨2 * ↑l, ⋯⟩ = Function.update y ⟨2 * ↑j, ⋯⟩ 0 ⟨2 * ↑l + 1, ⋯⟩ then 0
     else if Function.update y ⟨2 * ↑j, ⋯⟩ 0 ⟨2 * ↑l, ⋯⟩ = 0 then 1 else -1
@@ -480,7 +480,7 @@ hright :
               0
             else if Function.update y ⟨2 * ↑j + 1, ⋯⟩ 0 ⟨2 * ↑l, ⋯⟩ = 0 then 1 else -1
       else 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1584:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1584:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ∏ l ∈ Finset.univ.erase j,
     if Function.update y ⟨2 * ↑j, ⋯⟩ 1 ⟨2 * ↑l, ⋯⟩ = Function.update y ⟨2 * ↑j, ⋯⟩ 1 ⟨2 * ↑l + 1, ⋯⟩ then 0
     else if Function.update y ⟨2 * ↑j, ⋯⟩ 1 ⟨2 * ↑l, ⋯⟩ = 0 then 1 else -1
@@ -520,10 +520,10 @@ hright :
               0
             else if Function.update y ⟨2 * ↑j + 1, ⋯⟩ 1 ⟨2 * ↑l, ⋯⟩ = 0 then 1 else -1
       else 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2831:16: invalid constructor ⟨...⟩, expected type must be an inductive type with only one constructor
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2831:16: invalid constructor ⟨...⟩, expected type must be an inductive type with only one constructor
   False ∨ ↑j < ↑t₀ ∧ w j = 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2831:27: unknown identifier 'hbit'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2831:20: omega could not prove the goal:
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2831:27: unknown identifier 'hbit'
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2831:20: omega could not prove the goal:
 a possible counterexample may satisfy the constraints
   e ≥ 0
   d ≥ 0
@@ -543,7 +543,7 @@ where
  c := ↑k
  d := ↑↑⟨↑i + 1, ⋯⟩
  e := ↑↑i
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2834:50: tactic 'cases' failed, nested error:
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2834:50: tactic 'cases' failed, nested error:
 dependent elimination failed, failed to solve equation
   List.filter (fun b => decide ((fun j => ↑j < ↑t₀ ∧ w j = 0) b)) (List.finRange (2 * k)) = j :: as✝
 at case List.Mem.head
@@ -563,7 +563,7 @@ warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4187:10: try 'simp' inst
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4320:8: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4697:49: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4697:49: unsolved goals
 case pair
 w✝ w : DyckWord
 hw : w ≠ 0
