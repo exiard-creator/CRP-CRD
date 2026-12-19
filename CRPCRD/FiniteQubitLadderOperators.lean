@@ -4247,9 +4247,11 @@ theorem finiteQubitDyckPairingPlan_partner_involutive
   rcases hother with ⟨hleft, hj⟩ | ⟨hright, hj⟩
   · have hneq : q.1 ≠ j.1 := by
       intro heq
-      exact hne (by rw [heq, hleft])
+      apply hne
+      change j.1 = i.1
+      rw [heq, hleft]
     simp [hneq, hleft]
-  · simp [hj, hright]
+  · simp [hright]
 
 
 
