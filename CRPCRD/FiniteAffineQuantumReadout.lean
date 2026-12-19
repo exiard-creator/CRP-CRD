@@ -168,14 +168,20 @@ theorem finiteAffineReadoutEffect_complement_posSemidef
   intro ψ
   have h := R.pure_le_normSq ψ
   rw [finiteAffineReadout_pure_trace] at h
+  have hmul :
+      (1 - finiteAffineReadoutEffect R) *ᵥ ψ =
+        ψ - finiteAffineReadoutEffect R *ᵥ ψ := by
+    ext i
+    simp [Matrix.mulVec, dotProduct, Matrix.sub_apply,
+      Matrix.one_apply, Finset.sum_sub_distrib,
+      Finset.sum_ite_irrel, Finset.sum_ite_eq']
   have hsub :
       dotProduct (star ψ)
         ((1 - finiteAffineReadoutEffect R) *ᵥ ψ) =
       dotProduct (star ψ) ψ -
         dotProduct (star ψ) (finiteAffineReadoutEffect R *ᵥ ψ) := by
-    simp only [Matrix.mulVec, dotProduct, Matrix.sub_apply,
-      Matrix.one_apply, Finset.sum_sub_distrib, sub_mul, mul_sub,
-      Finset.sum_mul, Finset.mul_sum, one_mul]
+    rw [hmul]
+    simp [dotProduct, Finset.sum_sub_distrib]
   rw [hsub]
   exact sub_nonneg.mpr h
 
