@@ -955,7 +955,8 @@ theorem finiteQubitLadderHE_commutator
   funext x
   simp only [finiteQubitLadderH, finiteQubitLadderE, Pi.sub_apply,
     Pi.smul_apply, smul_eq_mul]
-  rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+  simp_rw [Finset.mul_sum]
+  rw [← Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
   intro i hi
   by_cases h : x i = 0
@@ -1001,7 +1002,8 @@ theorem finiteQubitLadderHF_commutator
   funext x
   simp only [finiteQubitLadderH, finiteQubitLadderF, Pi.sub_apply,
     Pi.smul_apply, smul_eq_mul]
-  rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+  simp_rw [Finset.mul_sum]
+  rw [← Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
   intro i hi
   by_cases h : x i = 1
@@ -3756,10 +3758,10 @@ theorem finiteQubitDyckPairingPlan_pairs_endpoint_lt_length
         omega
       intro q hq
       change q ∈ [(0, (finiteQubitDyckWordInsidePart w).toList.length + 1)] ++
-        (inside.pairs.map (fun r => (r.1 + 1, r.2 + 1))) ++
+        ((inside.pairs.map (fun r => (r.1 + 1, r.2 + 1))) ++
         (outside.pairs.map
           (fun r => (r.1 + (insideWord.toList.length + 2),
-            r.2 + (insideWord.toList.length + 2)))) at hq
+            r.2 + (insideWord.toList.length + 2))))) at hq
       rcases List.mem_append.mp hq with houter | hrest
       · have hqeq : q = (0, insideWord.toList.length + 1) :=
           List.mem_singleton.mp houter
@@ -4400,7 +4402,7 @@ theorem finiteQubitDyckPairingPlan_pairs_noncrossing
           omega
       · obtain ⟨a, ha, hqa⟩ := List.mem_map.mp hqInside
         have hboundA := hInsideBound a ha
-        rcases hr with hrOuter | hrInside | hrOutside
+        rcases hrCases with hrOuter | hrInside | hrOutside
         · rw [← hqa, hrOuter]
           simp only [finiteQubitDyckPairs_cross]
           dsimp [insideWord, L] at *
@@ -4418,7 +4420,7 @@ theorem finiteQubitDyckPairingPlan_pairs_noncrossing
           omega
       · obtain ⟨a, ha, hqa⟩ := List.mem_map.mp hqOutside
         have hboundA := hOutsideBound a ha
-        rcases hr with hrOuter | hrInside | hrOutside
+        rcases hrCases with hrOuter | hrInside | hrOutside
         · rw [← hqa, hrOuter]
           simp only [finiteQubitDyckPairs_cross]
           dsimp [insideWord, L] at *
