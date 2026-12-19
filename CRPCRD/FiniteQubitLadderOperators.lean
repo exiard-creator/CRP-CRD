@@ -4664,13 +4664,16 @@ theorem finiteQubitDyckPairingPlan_left_endpoints_eq_uPositions
         List.map_cons, List.map_nil, Prod.fst]
       simp only [finiteQubitDyckWordUPositions] at ihInside ihOutside
       have hmapInside :
-          List.map (fun r => r.1 + 1) inside.pairs =
+          List.map Prod.fst
+              (List.map (fun r => (r.1 + 1, r.2 + 1)) inside.pairs) =
             List.map (fun n => n + 1)
               (List.map Prod.fst inside.pairs) := by
         simp [List.map_map, Function.comp_def]
       have hmapOutside :
-          List.map (fun r => r.1 + (insideWord.toList.length + 2))
-              outside.pairs =
+          List.map Prod.fst
+              (List.map (fun r =>
+                (r.1 + (insideWord.toList.length + 2),
+                 r.2 + (insideWord.toList.length + 2))) outside.pairs) =
             List.map (fun n => n + (insideWord.toList.length + 2))
               (List.map Prod.fst outside.pairs) := by
         simp [List.map_map, Function.comp_def]
