@@ -517,7 +517,7 @@ hterm :
 ⊢ ((if Function.update x i 1 j = 1 then v (Function.update (Function.update x i 1) j 0) else 0) -
       if Function.update x j 0 i = 0 then v (Function.update (Function.update x j 0) i 1) else 0) =
     if i = j then v x else 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1194:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1194:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   (↑(finiteQubitZeroCount n x) - ↑(finiteQubitOneCount n x)) * v x
 case h
 n : ℕ
