@@ -1385,6 +1385,7 @@ theorem finiteQubitStandardPairingSinglet_factor_at
           x ⟨2 * l.val + 1, by omega⟩ then 0
       else if x ⟨2 * l.val, by omega⟩ = 0 then 1 else -1)
     (Finset.mem_univ j)]
+  exact mul_comm _ _
 
 
 /-! ### Invariance of the remaining pair factors under a local update -/
@@ -1442,7 +1443,7 @@ theorem finiteQubitStandardPairingSinglet_restFactors_update_left
       (finiteQubitPairingIndexEquiv_pair_ne k (Ne.symm hlj)
         (0 : Fin 2) 1)
   simp [Function.update, hleft, hright, hljVal, hleftVal, hrightVal,
-    Ne.symm hleftVal, Ne.symm hrightVal]
+    Ne.symm hleftVal, Ne.symm hrightVal, Nat.add_comm]
 
 /-- Updating the odd coordinate of pair j leaves every factor
 belonging to a different pair unchanged. -/
@@ -3083,7 +3084,7 @@ theorem finiteQubitPerfectPairingNoncrossing_partner_preserves_closed_interval
       finiteQubitPerfectPairingPartner P x ≤ j := by
   by_cases hxi : x = i
   · subst x
-    exact ⟨le_rfl, le_of_lt hij⟩
+    exact ⟨le_of_lt hij, le_rfl⟩
   · by_cases hxj' : x = j
     · subst x
       have hpj :
