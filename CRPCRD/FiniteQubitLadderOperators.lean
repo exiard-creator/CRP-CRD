@@ -1532,9 +1532,9 @@ theorem finiteQubitStandardPairingSinglet_conditional_sign_flip
     k (Function.update y i₁ 0) j
   dsimp [i₀, i₁] at hleft hright
   rw [hleft, hright]
-  simp_rw [finiteQubitStandardPairingSinglet_restFactors_update_left
+  rw [finiteQubitStandardPairingSinglet_restFactors_update_left
       k y j (0 : Fin 2)]
-  simp_rw [finiteQubitStandardPairingSinglet_restFactors_update_right
+  rw [finiteQubitStandardPairingSinglet_restFactors_update_right
       k y j (0 : Fin 2)]
   change
     (if y i₀ = 1 then
@@ -1581,9 +1581,9 @@ theorem finiteQubitStandardPairingSinglet_E_conditional_sign_flip
     k (Function.update y i₁ 1) j
   dsimp [i₀, i₁] at hleft hright
   rw [hleft, hright]
-  simp_rw [finiteQubitStandardPairingSinglet_restFactors_update_left
+  rw [finiteQubitStandardPairingSinglet_restFactors_update_left
       k y j (1 : Fin 2)]
-  simp_rw [finiteQubitStandardPairingSinglet_restFactors_update_right
+  rw [finiteQubitStandardPairingSinglet_restFactors_update_right
       k y j (1 : Fin 2)]
   change
     (if y i₀ = 0 then
@@ -2824,9 +2824,15 @@ theorem finiteQubitDyckPrefixZeroCount_succ
         exact Fin.ext hval
       have hlt : j.val < i.val + 1 ↔ j.val < i.val := by
         omega
-      by_cases hzero : w i = 0 <;>
-        simp [hzero, t₀, t₁, Finset.mem_filter,
-          Finset.mem_univ, Fin.lt_iff_val_lt_val, hlt, hji]
+      by_cases hzero : w i = 0
+      · simp only [hzero, if_pos, Finset.mem_filter, Finset.mem_univ,
+          true_and, Finset.mem_insert, hji]
+        constructor <;> intro h <;> rcases h with ⟨hbound, hbit⟩ <;>
+          exact ⟨by omega, hbit⟩
+      · simp only [hzero, if_neg, Finset.mem_filter, Finset.mem_univ,
+          true_and]
+        constructor <;> intro h <;> rcases h with ⟨hbound, hbit⟩ <;>
+          exact ⟨by omega, hbit⟩
   change
     (Finset.univ.filter
       (fun j : Fin (2 * k) => j.val < t₁.val ∧ w j = 0)).card =
@@ -4719,8 +4725,8 @@ theorem finiteQubitDyckPairingPlan_left_endpoints_eq_uPositions
       rw [finiteQubitListPositionsOf_append]
       rw [finiteQubitListPositionsOf_shift]
       rw [finiteQubitListPositionsOf_shift]
-      simp only [ihInside, ihOutside, List.map_map, Function.comp_def,
-        Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+      simp only [List.map_map, Function.comp_def, Nat.add_assoc,
+        Nat.add_comm, Nat.add_left_comm]
 
 
 
