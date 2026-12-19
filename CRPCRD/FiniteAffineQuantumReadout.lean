@@ -315,7 +315,7 @@ theorem finiteMatrixUnit_polarization
   by_cases hij : i = j
   · subst j
     ext a b
-    simp [Matrix.vecMulVec, Matrix.stdBasisMatrix, Pi.single_apply,
+    simp_all [Matrix.vecMulVec, Matrix.stdBasisMatrix, Pi.single_apply,
       Complex.I_mul, Complex.mul_re, Complex.mul_im] <;> ring
   · ext a b
     by_cases hai : a = i <;> by_cases haj : a = j <;>
@@ -344,7 +344,7 @@ theorem finiteAffineReadout_functional_unique_of_pure
   have hb :
       R.functional (Matrix.stdBasisMatrix i j 1) =
         S.functional (Matrix.stdBasisMatrix i j 1) := by
-    rw [← finiteMatrixUnit_polarization]
+    rw [finiteMatrixUnit_polarization]
     simp only [map_smul, map_add, map_sub]
     rw [h (Pi.single i 1 + Pi.single j 1),
       h (Pi.single i 1 - Pi.single j 1),
