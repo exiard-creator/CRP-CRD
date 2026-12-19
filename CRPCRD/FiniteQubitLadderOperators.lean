@@ -957,6 +957,9 @@ theorem finiteQubitLadderHE_commutator
     Pi.smul_apply, smul_eq_mul]
   simp_rw [Finset.mul_sum]
   rw [← Finset.sum_sub_distrib]
+  change _ = (2 : ℂ) *
+    ∑ i : Fin n, (if x i = 0 then v (Function.update x i 1) else 0)
+  rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i hi
   by_cases h : x i = 0
@@ -1004,6 +1007,9 @@ theorem finiteQubitLadderHF_commutator
     Pi.smul_apply, smul_eq_mul]
   simp_rw [Finset.mul_sum]
   rw [← Finset.sum_sub_distrib]
+  change _ = (-2 : ℂ) *
+    ∑ i : Fin n, (if x i = 1 then v (Function.update x i 0) else 0)
+  rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i hi
   by_cases h : x i = 1
