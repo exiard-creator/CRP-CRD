@@ -647,6 +647,8 @@ theorem finiteQubitLadderH_weight_subspace
           ((finiteQubitWeightEigenvalue k m : ℤ) : ℂ) := by
       rw [hzero, hx]
       simp only [finiteQubitWeightEigenvalue]
+      have hmle : m ≤ 2 * k := by omega
+      rw [Nat.cast_sub hmle]
       push_cast
       ring
     simp [finiteQubitLadderH, hcoeff, smul_eq_mul]
@@ -809,9 +811,9 @@ theorem finiteQubitPairingPartnerEquiv_ne
   change x (A (B (j, b))) ≠ x (A (j, b))
   fin_cases b
   · simpa [A, B, Equiv.prodCongr_apply,
-      finiteQubitPairingIndexEquiv_apply] using (hpair j).symm
+      finiteQubitPairingIndexEquiv_apply, Nat.add_comm] using (hpair j).symm
   · simpa [A, B, Equiv.prodCongr_apply,
-      finiteQubitPairingIndexEquiv_apply] using hpair j
+      finiteQubitPairingIndexEquiv_apply, Nat.add_comm] using hpair j
 
 /-- Under the opposite-bit condition, zero positions and one positions
 are in bijection by swapping the two sites of each pair. -/
@@ -841,8 +843,8 @@ def finiteQubitZeroPositionsEquivOnePositions
         exact hdiff (hz.trans i.2.symm)
       rcases finiteQubitFinTwo_eq_zero_or_one
           (x (finiteQubitPairingPartnerEquiv k i.1)) with hz | ho
-      · exact hz
-      · exact (hnot ho).elim
+      · simpa [hval] using hz
+      · exact (hnot (by simpa [hval] using ho)).elim
     ⟩
   left_inv i := by
     apply Subtype.ext
@@ -3302,11 +3304,6 @@ theorem finiteQubitPerfectPairingNoncrossing_partner_eq_of_DyckWord_eq
       _ = finiteQubitPerfectPairingPartner Q i := hQinv.symm
 
 
-/-- Noncrossing paired singlets whose Dyck-prefix profiles are
-pairwise distinct are linearly independent. The proof uses the
-triangular support property: a maximal profile in the support of a
-putative relation has a Dyck-word coordinate receiving a contribution
-from no other supported profile. -/
 /-- A finite linear relation among paired singlets with distinct
 Dyck-prefix profiles has all coefficients zero. -/
 theorem finiteQubitPerfectPairingSinglet_relation_zero_of_profiles_injective
@@ -3320,7 +3317,6 @@ theorem finiteQubitPerfectPairingSinglet_relation_zero_of_profiles_injective
       (fun P : {P // P ∈ S} => finiteQubitPerfectPairingSinglet P.1) l) = 0) :
     l = 0 := by
   classical
-  intro hl
   by_cases hsupp : l.support.Nonempty
   · let profiles : Finset (Fin (2 * k + 1) → Nat) :=
       l.support.image
