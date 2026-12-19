@@ -4239,7 +4239,7 @@ theorem finiteQubitDyckPairingPlan_partner_involutive
   · have hneq : q.1 ≠ j.1 := by
       intro heq
       rw [hj] at heq
-      exact (Nat.ne_of_lt hord) (hleft.symm.trans heq)
+      exact (Nat.ne_of_lt hord) heq
     change
       (if (finiteQubitDyckPairingPlan_chosenPair p j).1 = j.1
         then (finiteQubitDyckPairingPlan_chosenPair p j).2
