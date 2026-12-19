@@ -3130,7 +3130,7 @@ theorem finiteQubitPerfectPairingNoncrossing_partner_inside_interval
   · by_contra hnot
     have hlt :
         j < finiteQubitPerfectPairingPartner P x :=
-      lt_of_le_of_ne (le_of_not_gt hnot) (Ne.symm hpx_ne_j)
+      lt_of_le_of_ne (le_of_not_gt hnot) hpx_ne_j
     apply hnc
     exact ⟨i, x, hix,
       by simpa [hp] using hxj,
