@@ -1283,6 +1283,7 @@ theorem finiteQubitLadderF_injective_on_weight
           (finiteQubitInnerProduct (2 * k) w.1 w.1).re := by
     have hreal := congrArg Complex.re hid
     rw [hF] at hreal
+    simp [finiteQubitInnerProduct] at hreal
     rw [hscalar] at hreal
     exact hreal
   have hEnonneg :
@@ -1312,7 +1313,7 @@ theorem finiteQubitLadderF_injective_on_weight
   have hsum :
       (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString (2 * k))),
         (w.1 x).re ^ 2 + (w.1 x).im ^ 2) = 0 := by
-    rw [← finiteQubitInnerProduct_self_re]
+    rw [← finiteQubitInnerProduct_self_re (2 * k) w.1]
     exact hWzero
   have hcoord (x : FiniteQubitBitString (2 * k)) :
       w.1 x = 0 := by
@@ -1793,12 +1794,13 @@ theorem finiteQubitLadderEF_injective_on_weight
       finiteQubitInnerProduct (2 * k)
         (finiteQubitLadderF (2 * k) w.1)
         (finiteQubitLadderF (2 * k) w.1) = 0 := by
-    simpa using hadj.symm
+    simpa [finiteQubitInnerProduct] using hadj.symm
   have hsum :
       (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString (2 * k))),
         (finiteQubitLadderF (2 * k) w.1 x).re ^ 2 +
           (finiteQubitLadderF (2 * k) w.1 x).im ^ 2) = 0 := by
-    rw [← finiteQubitInnerProduct_self_re]
+    rw [← finiteQubitInnerProduct_self_re (2 * k)
+      (finiteQubitLadderF (2 * k) w.1)]
     exact congrArg Complex.re hnorm
   have hFzero :
       finiteQubitLadderF (2 * k) w.1 = 0 := by
@@ -1923,7 +1925,8 @@ theorem finiteQubitLadderE_zero_implies_F_zero_on_middle_weight
       (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString (2 * k))),
         (finiteQubitLadderF (2 * k) v.1 x).re ^ 2 +
           (finiteQubitLadderF (2 * k) v.1 x).im ^ 2) = 0 := by
-    rw [← finiteQubitInnerProduct_self_re]
+    rw [← finiteQubitInnerProduct_self_re (2 * k)
+      (finiteQubitLadderF (2 * k) v.1)]
     exact congrArg Complex.re hnorm
   funext x
   have hle :

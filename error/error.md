@@ -998,7 +998,7 @@ but is expected to be
         if x x_2 = 1 then
           if Function.update x x_2 0 x_1 = 0 then v (Function.update (Function.update x x_2 0) x_1 1) else 0
         else 0) : ℂ
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1285:4: type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1285:4: type mismatch
   hreal
 has type
   (finiteQubitInnerProduct (2 * k) 0 0 -
@@ -1007,8 +1007,8 @@ has type
 but is expected to have type
   0 - (finiteQubitInnerProduct (2 * k) (finiteQubitLadderE (2 * k) ↑w) (finiteQubitLadderE (2 * k) ↑w)).re =
     ↑c * (finiteQubitInnerProduct (2 * k) ↑w ↑w).re : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1312:30: unknown identifier 'x'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1313:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1312:30: unknown identifier 'x'
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1313:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ∑ x, (Complex.re (?v x) ^ 2 + Complex.im (?v x) ^ 2)
 k m : ℕ
 hm : m < k
@@ -1034,7 +1034,7 @@ hprod_nonneg : 0 ≤ ↑c * (finiteQubitInnerProduct (2 * k) ↑w ↑w).re
 hprod_zero : ↑c * (finiteQubitInnerProduct (2 * k) ↑w ↑w).re = 0
 hWzero : (finiteQubitInnerProduct (2 * k) ↑w ↑w).re = 0
 ⊢ ∑ x, (↑w x).re ^ 2 + (↑w sorry).im ^ 2 = 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1320:34: unknown identifier 'y'
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1320:34: unknown identifier 'y'
 [x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1385:2: no goals to be solved
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1420:61: unsolved goals
 k : ℕ
@@ -1136,15 +1136,15 @@ hright :
             if Function.update y i₁ 1 ⟨2 * ↑l, ⋯⟩ = Function.update y i₁ 1 ⟨2 * ↑l + 1, ⋯⟩ then 0
             else if Function.update y i₁ 1 ⟨2 * ↑l, ⋯⟩ = 0 then 1 else -1
       else 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1795:4: type mismatch, term
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1795:4: type mismatch, term
   Eq.symm hadj
 after simplification has type
   finiteQubitInnerProduct (2 * k) (finiteQubitLadderF (2 * k) ↑w) (finiteQubitLadderF (2 * k) ↑w) =
     finiteQubitInnerProduct (2 * k) 0 ↑w : Prop
 but is expected to have type
   finiteQubitInnerProduct (2 * k) (finiteQubitLadderF (2 * k) ↑w) (finiteQubitLadderF (2 * k) ↑w) = 0 : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1799:42: unknown identifier 'x'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1800:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1799:42: unknown identifier 'x'
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1800:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ∑ x, (Complex.re (?v x) ^ 2 + Complex.im (?v x) ^ 2)
 k : ℕ
 hk : 0 < k
@@ -1160,7 +1160,7 @@ hadj :
     finiteQubitInnerProduct (2 * k) (finiteQubitLadderF (2 * k) ↑w) (finiteQubitLadderF (2 * k) ↑w)
 hnorm : finiteQubitInnerProduct (2 * k) (finiteQubitLadderF (2 * k) ↑w) (finiteQubitLadderF (2 * k) ↑w) = 0
 ⊢ ∑ x, (finiteQubitLadderF (2 * k) (↑w) x).re ^ 2 + (finiteQubitLadderF (2 * k) ↑w sorry).im ^ 2 = 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1810:46: unknown identifier 'y'
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1810:46: unknown identifier 'y'
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1878:2: omega could not prove the goal:
 a possible counterexample may satisfy the constraints
   e ≥ 0
@@ -1176,8 +1176,8 @@ where
  c := ↑((2 * k).choose k)
  d := ↑((2 * k).choose k - (2 * k).choose (k - 1))
  e := ↑(Module.finrank ℂ ↥(LinearMap.ker (finiteQubitLadderEWeightMap k hk)))
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1924:42: unknown identifier 'x'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1925:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1924:42: unknown identifier 'x'
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1925:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ∑ x, (Complex.re (?v x) ^ 2 + Complex.im (?v x) ^ 2)
 k : ℕ
 v : ↥(finiteQubitWeightSubspace (2 * k) k)
@@ -1189,7 +1189,7 @@ hid :
     finiteQubitInnerProduct (2 * k) 0 ↑v
 hnorm : finiteQubitInnerProduct (2 * k) (finiteQubitLadderF (2 * k) ↑v) (finiteQubitLadderF (2 * k) ↑v) = 0
 ⊢ ∑ x, (finiteQubitLadderF (2 * k) (↑v) x).re ^ 2 + (finiteQubitLadderF (2 * k) ↑v sorry).im ^ 2 = 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1933:44: unknown identifier 'y'
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1933:44: unknown identifier 'y'
 [x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1969:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   finiteQubitLadderE (2 * k) (↑v + ↑w)
 case left
