@@ -107,7 +107,9 @@ theorem finiteAffineReadout_trace_representation
             rw [← Matrix.smul_stdBasisMatrix, map_smul]
             simp only [smul_eq_mul]
     _ = Matrix.trace (A * finiteAffineReadoutEffect R) := by
-      simp only [Matrix.trace, Matrix.mul_apply, finiteAffineReadoutEffect]
+      exact congrArg
+        (fun B : Matrix ι ι ℂ => Matrix.trace (B * finiteAffineReadoutEffect R))
+        (Matrix.matrix_eq_sum_stdBasisMatrix A)
 
 /-- The representing matrix is Hermitian, as forced by
 star-compatibility of the scalar readout. -/
@@ -298,18 +300,18 @@ theorem finiteMatrixUnit_polarization
     Matrix.stdBasisMatrix i j 1 =
       (1 / 4 : ℂ) •
         ((Matrix.vecMulVec
-            (Pi.single i (1 : ℂ) + Pi.single j (1 : ℂ))
-            (star (Pi.single i (1 : ℂ) + Pi.single j (1 : ℂ))) -
+            ((Pi.single i (1 : ℂ) : ι → ℂ) + (Pi.single j (1 : ℂ) : ι → ℂ))
+            (star ((Pi.single i (1 : ℂ) : ι → ℂ) + (Pi.single j (1 : ℂ) : ι → ℂ))) -
           Matrix.vecMulVec
-            (Pi.single i (1 : ℂ) - Pi.single j (1 : ℂ))
-            (star (Pi.single i (1 : ℂ) - Pi.single j (1 : ℂ)))) +
+            ((Pi.single i (1 : ℂ) : ι → ℂ) - (Pi.single j (1 : ℂ) : ι → ℂ))
+            (star ((Pi.single i (1 : ℂ) : ι → ℂ) - (Pi.single j (1 : ℂ) : ι → ℂ)))) +
           Complex.I •
             (Matrix.vecMulVec
-              (Pi.single i (1 : ℂ) + Complex.I • Pi.single j (1 : ℂ))
-              (star (Pi.single i (1 : ℂ) + Complex.I • Pi.single j (1 : ℂ))) -
+              ((Pi.single i (1 : ℂ) : ι → ℂ) + Complex.I • (Pi.single j (1 : ℂ) : ι → ℂ))
+              (star ((Pi.single i (1 : ℂ) : ι → ℂ) + Complex.I • (Pi.single j (1 : ℂ) : ι → ℂ))) -
             Matrix.vecMulVec
-              (Pi.single i (1 : ℂ) - Complex.I • Pi.single j (1 : ℂ))
-              (star (Pi.single i (1 : ℂ) - Complex.I • Pi.single j (1 : ℂ))))) := by
+              ((Pi.single i (1 : ℂ) : ι → ℂ) - Complex.I • (Pi.single j (1 : ℂ) : ι → ℂ))
+              (star ((Pi.single i (1 : ℂ) : ι → ℂ) - Complex.I • (Pi.single j (1 : ℂ) : ι → ℂ))))) := by
   by_cases hij : i = j
   · subst j
     ext a b
