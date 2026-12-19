@@ -1697,7 +1697,7 @@ at case List.Mem.head
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4438:6: simp made no progress
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4510:8: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4716:4: type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4716:4: type mismatch
   Equiv.apply_symm_apply P.indexEquiv i
 has type
   P.indexEquiv (P.indexEquiv.symm i) = i : Prop

@@ -4720,8 +4720,7 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_partner_eq
         (finiteQubitDyckPairingPlan_toPerfectPairing p) i := by
   classical
   let P := finiteQubitDyckPairingPlan_toPerfectPairing p
-  let slot := P.indexEquiv.symm i
-  rcases slot with ⟨j, b⟩
+  rcases P.indexEquiv.symm i with ⟨j, b⟩
   have hi : P.indexEquiv (j, b) = i :=
     P.indexEquiv.apply_symm_apply i
   let r := p.pairs[j.val]'(by
