@@ -1441,7 +1441,8 @@ theorem finiteQubitStandardPairingSinglet_restFactors_update_left
     simpa [finiteQubitPairingIndexEquiv_apply, Nat.add_comm] using
       (finiteQubitPairingIndexEquiv_pair_ne k (Ne.symm hlj)
         (0 : Fin 2) 1)
-  simp [Function.update, hleft, hright, hljVal, hleftVal, hrightVal]
+  simp [Function.update, hleft, hright, hljVal, hleftVal, hrightVal,
+    Ne.symm hleftVal, Ne.symm hrightVal]
 
 /-- Updating the odd coordinate of pair j leaves every factor
 belonging to a different pair unchanged. -/
@@ -1480,7 +1481,8 @@ theorem finiteQubitStandardPairingSinglet_restFactors_update_right
     simpa [finiteQubitPairingIndexEquiv_apply, Nat.add_comm] using
       (finiteQubitPairingIndexEquiv_pair_ne k (Ne.symm hlj)
         (1 : Fin 2) 1)
-  simp [Function.update, hleft, hright]
+  simp [Function.update, hleft, hright, hleftVal, hrightVal,
+    Ne.symm hleftVal, Ne.symm hrightVal]
 
 
 /-! ### Conditional sign reversal for one standard singlet pair -/
@@ -1505,6 +1507,7 @@ theorem finiteQubitStandardPairingSinglet_conditional_sign_flip
   have hright := finiteQubitStandardPairingSinglet_factor_at
     k (Function.update y i₁ 0) j
   rw [hleft, hright]
+  dsimp [i₀, i₁]
   rw [finiteQubitStandardPairingSinglet_restFactors_update_left
       k y j 0]
   rw [finiteQubitStandardPairingSinglet_restFactors_update_right
@@ -2268,7 +2271,7 @@ theorem finiteQubitLadderE_siteRelabel
         if x (e j) = 0 then
           v (finiteQubitSiteRelabel e (Function.update x (e j) 1)) else 0 := by
             symm
-            refine Fintype.sum_equiv e.symm _ _ ?_
+            refine Fintype.sum_equiv e _ _ ?_
             intro i
             rfl
     _ = ∑ j : Fin n,
@@ -2789,7 +2792,10 @@ theorem finiteQubitBitString_eq_of_prefixZeroCount_eq
     omega
   rcases finiteQubitFinTwo_eq_zero_or_one (u i) with hu0 | hu1
   rcases finiteQubitFinTwo_eq_zero_or_one (v i) with hv0 | hv1
-  all_goals simp_all
+  · exact hu0.trans hv0.symm
+  · simp [hu0, hv1] at hcount
+  · simp [hu1, hv0] at hcount
+  · exact hu1.trans hv1.symm
 
 /-- Equality of perfect-pairing prefix profiles implies equality of
 their associated binary Dyck words. -/
