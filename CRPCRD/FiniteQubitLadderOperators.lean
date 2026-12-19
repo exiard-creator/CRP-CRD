@@ -221,7 +221,7 @@ theorem finiteQubitWeightSubspace_eq_coordinate_sum
         exact Subtype.ext h.symm
       have hzero : finiteQubitWeightBasisVector x y = 0 := by
         simp [finiteQubitWeightBasisVector, hxy]
-      change (v.1 x.1) • finiteQubitWeightBasisVector x y = 0
+      change (v.1 x.1) * finiteQubitWeightBasisVector x y = 0
       rw [hzero]
       simp
     · simp [x₀]
@@ -539,9 +539,9 @@ theorem finiteQubitInnerProduct_conj_symm
   classical
   unfold finiteQubitInnerProduct
   simp only [star_sum]
-  refine Finset.sum_congr rfl ?_
+  apply Finset.sum_congr rfl
   intro x hx
-  simp only [star_mul, star_star]
+  simp only [star_mul, star_star, mul_comm]
 
 /-- The inner product is additive in its first vector argument
 with conjugate-linear scalar convention. -/
@@ -829,14 +829,17 @@ def finiteQubitZeroPositionsEquivOnePositions
         intro hz
         exact hdiff (hz.trans i.2.symm)
       have hval := x (finiteQubitPairingPartnerEquiv k i.1)
-      fin_cases hval <;> simp [hnot]
+      rcases finiteQubitFinTwo_eq_zero_or_one
+          (x (finiteQubitPairingPartnerEquiv k i.1)) with hz | ho
+      · exact (hnot hz).elim
+      · exact (hnot ho).elim
     ⟩
   left_inv i := by
     apply Subtype.ext
-    simp
+    exact finiteQubitPairingPartnerEquiv_involutive k i.1
   right_inv i := by
     apply Subtype.ext
-    simp
+    exact finiteQubitPairingPartnerEquiv_involutive k i.1
 
 /-- If every adjacent pair has opposite bits, exactly k positions are
 zero and exactly k positions are one. The proof counts all positions,
