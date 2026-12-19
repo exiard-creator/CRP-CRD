@@ -1107,9 +1107,12 @@ theorem finiteQubitLadder_commutator_term
   · rcases finiteQubitFinTwo_eq_zero_or_one (x i) with hi0 | hi1
     · rcases finiteQubitFinTwo_eq_zero_or_one (x j) with hj0 | hj1
       · simp [Function.update, hi0, hj0, hij, Ne.symm hij]
-      · have hterm := finiteQubitLadder_offDiagonal_term_eq
-          v x i j hij hi0 hj1
-        simp [hi0, hj1, hterm]
+      · have hji : Function.update x i 1 j = 1 := by
+          simp [Function.update, hij, hj1]
+        have hij' : Function.update x j 0 i = 0 := by
+          simp [Function.update, hij, hi0]
+        rw [if_pos hi0, if_pos hji, if_pos hj1, if_pos hij']
+        exact congrArg v (finiteQubit_update_comm x i j hij 1 0)
     · rcases finiteQubitFinTwo_eq_zero_or_one (x j) with hj0 | hj1
       · simp [Function.update, hi1, hj0, hij, Ne.symm hij]
       · simp [Function.update, hi1, hj1, hij, Ne.symm hij]
@@ -2839,8 +2842,8 @@ theorem finiteQubitBitString_eq_of_prefixZeroCount_eq
         (if v i = 0 then 1 else 0) := by
     rw [← ht1, ← ht0] at hv
     omega
-  rcases finiteQubitFinTwo_eq_zero_or_one (u i) with hu0 | hu1
-  rcases finiteQubitFinTwo_eq_zero_or_one (v i) with hv0 | hv1
+  rcases finiteQubitFinTwo_eq_zero_or_one (u i) with hu0 | hu1 <;>
+    rcases finiteQubitFinTwo_eq_zero_or_one (v i) with hv0 | hv1
   · exact hu0.trans hv0.symm
   · have hfalse : False := by simpa [hu0, hv1] using hcount
     exact hfalse.elim
