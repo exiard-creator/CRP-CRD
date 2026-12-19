@@ -4102,7 +4102,7 @@ theorem finiteQubitDyckPairingPlan_partner_is_other_endpoint
     (q.1 = i.1 ∧
       (finiteQubitDyckPairingPlan_partner p i).1 = q.2) ∨
     (q.2 = i.1 ∧
-      (finiteQubitDyckPairingPlan_partner p i).1 = q.1) := b 
+      (finiteQubitDyckPairingPlan_partner p i).1 = q.1) := by
   dsimp [finiteQubitDyckPairingPlan_partner]
   have hq := finiteQubitDyckPairingPlan_chosenPair_spec p i
   have hord :=
@@ -4119,6 +4119,132 @@ theorem finiteQubitDyckPairingPlan_partner_is_other_endpoint
       omega
     exact ⟨hright, by
       simp [finiteQubitDyckPairingPlan_partner, hneq]⟩
+
+
+/-- The chosen partner is never the original position, since every
+pair in the plan has strictly increasing endpoints. -/
+theorem finiteQubitDyckPairingPlan_partner_ne_self
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w)
+    (i : Fin (2 * w.semilength)) :
+    (finiteQubitDyckPairingPlan_partner p i).1 ≠ i.1 := by
+  let q := finiteQubitDyckPairingPlan_chosenPair p i
+  have hqmem := (finiteQubitDyckPairingPlan_chosenPair_spec p i).1
+  have hord := finiteQubitDyckPairingPlan_pairs_ordered p q hqmem
+  have hother :=
+    finiteQubitDyckPairingPlan_partner_is_other_endpoint p i
+  dsimp [q] at hother
+  rcases hother with ⟨hleft, hpartner⟩ | ⟨hright, hpartner⟩
+  · intro h
+    have hq2 : q.2 = i.1 := hpartner.symm.trans h
+    rw [hleft, hq2] at hord
+    omega
+  · intro h
+    have hq1 : q.1 = i.1 := hpartner.symm.trans h
+    rw [hq1, hright] at hord
+    omega
+
+/-! ### Uniqueness of the pair containing an endpoint
+
+The endpoint list is duplicate-free. Its flattened-pair representation
+therefore prevents two distinct pair entries from sharing an endpoint.
+-/
+
+/-- In a duplicate-free flatMap, an element cannot come from two
+different source entries. -/
+theorem finiteQubitList_mem_flatMap_unique
+    {α β : Type*} (xs : List α) (f : α → List β)
+    (hn : (xs.flatMap f).Nodup)
+    {a b : α} (ha : a ∈ xs) (hb : b ∈ xs)
+    {x : β} (hxa : x ∈ f a) (hxb : x ∈ f b) :
+    a = b := by
+  induction xs generalizing a b x with
+  | nil =>
+      simp at ha
+  | cons c cs ih =>
+      simp only [List.mem_cons] at ha hb
+      have happend : (f c ++ cs.flatMap f).Nodup := by
+        simpa [List.flatMap_cons] using hn
+      rcases List.nodup_append.mp happend with
+        ⟨_hhead, htail, hdisjoint⟩
+      rcases ha with hac | hac
+      · subst a
+        rcases hb with hbc | hbc
+        · subst b
+          rfl
+        · have hleft : x ∈ f c := hxa
+          have hright : x ∈ cs.flatMap f :=
+            List.mem_flatMap.mpr ⟨b, hbc, hxb⟩
+          exact False.elim (hdisjoint hleft hright)
+      · rcases hb with hbc | hbc
+        · subst b
+          have hleft : x ∈ f c := hxb
+          have hright : x ∈ cs.flatMap f :=
+            List.mem_flatMap.mpr ⟨a, hac, hxa⟩
+          exact False.elim (hdisjoint hleft hright)
+        · exact ih htail hac hbc hxa hxb
+
+/-- Any two pairs in the plan that contain the same endpoint are
+equal. This follows from Nodup of the complete endpoint list. -/
+theorem finiteQubitDyckPairingPlan_pair_containing_unique
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w)
+    {q r : Nat × Nat}
+    (hq : q ∈ p.pairs) (hr : r ∈ p.pairs)
+    {i : Nat}
+    (hqi : finiteQubitDyckPairContains q i)
+    (hri : finiteQubitDyckPairContains r i) :
+    q = r := by
+  have hflat :
+      (p.pairs.flatMap (fun s => [s.1, s.2])).Nodup := by
+    simpa [FiniteQubitDyckPairingPlan.endpoints] using
+      finiteQubitDyckPairingPlan_endpoints_nodup p
+  apply finiteQubitList_mem_flatMap_unique
+    (xs := p.pairs) (f := fun s => [s.1, s.2]) hflat hq hr
+  · simpa [finiteQubitDyckPairContains, eq_comm] using hqi
+  · simpa [finiteQubitDyckPairContains, eq_comm] using hri
+
+/-- The partner operation is an involution: applying it twice returns
+the original endpoint. Uniqueness of the pair containing an endpoint
+identifies the second selected pair with the first one. -/
+theorem finiteQubitDyckPairingPlan_partner_involutive
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w)
+    (i : Fin (2 * w.semilength)) :
+    finiteQubitDyckPairingPlan_partner p
+      (finiteQubitDyckPairingPlan_partner p i) = i := by
+  let q := finiteQubitDyckPairingPlan_chosenPair p i
+  let j := finiteQubitDyckPairingPlan_partner p i
+  have hqmem : q ∈ p.pairs :=
+    (finiteQubitDyckPairingPlan_chosenPair_spec p i).1
+  have hqj : finiteQubitDyckPairContains q j.1 := by
+    have hother :=
+      finiteQubitDyckPairingPlan_partner_is_other_endpoint p i
+    dsimp [j, q] at hother ⊢
+    rcases hother with ⟨_hleft, hj⟩ | ⟨_hright, hj⟩
+    · exact Or.inr hj.symm
+    · exact Or.inl hj.symm
+  have hchosen :
+      finiteQubitDyckPairingPlan_chosenPair p j = q :=
+    finiteQubitDyckPairingPlan_pair_containing_unique
+      p
+      (finiteQubitDyckPairingPlan_chosenPair_spec p j).1
+      hqmem
+      (finiteQubitDyckPairingPlan_chosenPair_spec p j).2
+      hqj
+  have hord := finiteQubitDyckPairingPlan_pairs_ordered p q hqmem
+  have hother :=
+    finiteQubitDyckPairingPlan_partner_is_other_endpoint p i
+  apply Fin.ext
+  change
+    (if (finiteQubitDyckPairingPlan_chosenPair p j).1 = j.1
+      then (finiteQubitDyckPairingPlan_chosenPair p j).2
+      else (finiteQubitDyckPairingPlan_chosenPair p j).1) = i.1
+  rw [hchosen]
+  dsimp [j, q] at hother ⊢
+  rcases hother with ⟨hleft, hj⟩ | ⟨hright, hj⟩
+  · have hneq : q.1 ≠ j.1 := by
+      rw [hj]
+      exact Nat.ne_of_lt hord
+    simp [hneq, hleft, hj]
+  · simp [hj, hright]
 
 
 /-! ### Noncrossing property of the recursively constructed pairing
