@@ -1107,10 +1107,10 @@ theorem finiteQubitLadder_commutator_term
         simp [hij, hterm]
       · rcases finiteQubitFinTwo_eq_zero_or_one (x i) with hi' | hi'
         <;> rcases finiteQubitFinTwo_eq_zero_or_one (x j) with hj' | hj'
-        <;> simp [Function.update, hi', hj', hij, Ne.symm hij]
+        <;> simp [Function.update, hi, hj, hi', hj', hij, Ne.symm hij]
     · rcases finiteQubitFinTwo_eq_zero_or_one (x i) with hi' | hi'
       <;> rcases finiteQubitFinTwo_eq_zero_or_one (x j) with hj' | hj'
-      <;> simp [Function.update, hi', hj', hij, Ne.symm hij]
+      <;> simp [Function.update, hi, hj, hi', hj', hij, Ne.symm hij]
 
 /-- Summing the pairwise commutator terms over the inner site index
 leaves only the diagonal term at the outer site. -/
@@ -1186,29 +1186,14 @@ theorem finiteQubitLadderEF_commutator
       finiteQubitLadderF n (finiteQubitLadderE n v) x =
         finiteQubitLadderH n v x
   rw [finiteQubitLadderEF_doubleSum, finiteQubitLadderFE_doubleSum]
-  -- Put both compositions in the same outer/inner index order.
+  -- Reindex F(E v) so both sums use the same outer site.
   conv_lhs => arg 2; rw [Finset.sum_comm]
   rw [← Finset.sum_sub_distrib]
-  calc
-    (∑ i : Fin n, ∑ j : Fin n,
-      ((if x i = 0 then
-          if Function.update x i 1 j = 1 then
-            v (Function.update (Function.update x i 1) j 0)
-          else 0
-        else 0) -
-       (if x j = 1 then
-          if Function.update x j 0 i = 0 then
-            v (Function.update (Function.update x j 0) i 1)
-          else 0
-        else 0))) =
-      ∑ i : Fin n,
-        (if x i = 0 then v x else if x i = 1 then -v x else 0) := by
-          apply Finset.sum_congr rfl
-          intro i hi
-          exact finiteQubitLadder_commutator_inner_sum
-            (v := v) (x := x) i
-    _ = finiteQubitLadderH n v x := by
-          exact finiteQubitLadder_diagonal_sum (v := v) (x := x)
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [← Finset.sum_sub_distrib]
+  rw [finiteQubitLadder_commutator_inner_sum]
+  exact finiteQubitLadder_diagonal_sum (v := v) (x := x)
 
 
 /-- The norm identity associated with the E/F adjoint pair:
@@ -1979,6 +1964,9 @@ noncomputable def finiteQubitMiddleWeightInfinitesimalInvariantSubspace
     finiteQubitLadderF (2 * k) v.1 = 0 ∧
     finiteQubitLadderH (2 * k) v.1 = 0}
   zero_mem' := by
+    change finiteQubitLadderE (2 * k) 0 = 0 ∧
+      finiteQubitLadderF (2 * k) 0 = 0 ∧
+      finiteQubitLadderH (2 * k) 0 = 0
     simp [finiteQubitLadderE, finiteQubitLadderF, finiteQubitLadderH]
   add_mem' := by
     intro v w hv hw
@@ -2755,7 +2743,7 @@ theorem finiteQubitDyckPrefixZeroCount_succ
   · have hnot :
         i ∉ Finset.univ.filter
           (fun j : Fin (2 * k) => j.val < t₀.val ∧ w j = 0) := by
-      simp [t₀]
+      simp [t₀, Finset.mem_filter]
     simp [hzero, Finset.card_insert_of_not_mem, hnot]
   · simp [hzero]
 
@@ -2769,6 +2757,16 @@ theorem finiteQubitBitString_eq_of_prefixZeroCount_eq
   funext i
   have hu := finiteQubitDyckPrefixZeroCount_succ u i
   have hv := finiteQubitDyckPrefixZeroCount_succ v i
+  have ht0 :
+      finiteQubitDyckPrefixZeroCount u
+        (⟨i.val, by omega⟩ : Fin (2 * k + 1)) =
+      finiteQubitDyckPrefixZeroCount v
+        (⟨i.val, by omega⟩ : Fin (2 * k + 1)) := h _
+  have ht1 :
+      finiteQubitDyckPrefixZeroCount u
+        (⟨i.val + 1, by omega⟩ : Fin (2 * k + 1)) =
+      finiteQubitDyckPrefixZeroCount v
+        (⟨i.val + 1, by omega⟩ : Fin (2 * k + 1)) := h _
   have hcount :
       (if u i = 0 then 1 else 0) =
         (if v i = 0 then 1 else 0) := by
