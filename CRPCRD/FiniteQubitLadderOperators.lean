@@ -2734,12 +2734,14 @@ theorem finiteQubitDyckPrefixZeroCount_succ
     ext j
     by_cases hji : j = i
     · subst j
-      simp [t₀, t₁]
+      simp [t₀, t₁, Finset.mem_filter]
     · have hval : j.val ≠ i.val := by
         intro hval
         apply hji
         exact Fin.ext hval
-      simp [t₀, t₁, hji]
+      have hjlt := j.isLt
+      have hilt := i.isLt
+      simp [t₀, t₁, hji, Finset.mem_filter]
       omega
   change
     (Finset.univ.filter
