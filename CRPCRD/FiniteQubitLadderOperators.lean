@@ -1426,13 +1426,13 @@ theorem finiteQubitStandardPairingSinglet_restFactors_update_left
       (⟨2 * j.val, by omega⟩ : Fin (2 * k)) ≠
         ⟨2 * l.val, by omega⟩ := by
     simpa [finiteQubitPairingIndexEquiv_apply] using
-      (finiteQubitPairingIndexEquiv_pair_ne k hlj
+      (finiteQubitPairingIndexEquiv_pair_ne k (Ne.symm hlj)
         (0 : Fin 2) 0)
   have hright :
       (⟨2 * j.val, by omega⟩ : Fin (2 * k)) ≠
         ⟨2 * l.val + 1, by omega⟩ := by
     simpa [finiteQubitPairingIndexEquiv_apply, Nat.add_comm] using
-      (finiteQubitPairingIndexEquiv_pair_ne k hlj
+      (finiteQubitPairingIndexEquiv_pair_ne k (Ne.symm hlj)
         (0 : Fin 2) 1)
   simp [Function.update, hleft, hright]
 
@@ -1460,13 +1460,13 @@ theorem finiteQubitStandardPairingSinglet_restFactors_update_right
       (⟨2 * j.val + 1, by omega⟩ : Fin (2 * k)) ≠
         ⟨2 * l.val, by omega⟩ := by
     simpa [finiteQubitPairingIndexEquiv_apply, Nat.add_comm] using
-      (finiteQubitPairingIndexEquiv_pair_ne k hlj
+      (finiteQubitPairingIndexEquiv_pair_ne k (Ne.symm hlj)
         (1 : Fin 2) 0)
   have hright :
       (⟨2 * j.val + 1, by omega⟩ : Fin (2 * k)) ≠
         ⟨2 * l.val + 1, by omega⟩ := by
     simpa [finiteQubitPairingIndexEquiv_apply, Nat.add_comm] using
-      (finiteQubitPairingIndexEquiv_pair_ne k hlj
+      (finiteQubitPairingIndexEquiv_pair_ne k (Ne.symm hlj)
         (1 : Fin 2) 1)
   simp [Function.update, hleft, hright]
 
