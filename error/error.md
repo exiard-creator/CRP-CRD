@@ -533,7 +533,7 @@ x : FiniteQubitBitString n
             if Function.update x x_2 0 x_1 = 0 then v (Function.update (Function.update x x_2 0) x_1 1) else 0
           else 0) =
     finiteQubitLadderH n v x
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1276:61: omega could not prove the goal:
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1276:61: omega could not prove the goal:
 a possible counterexample may satisfy the constraints
   e ≥ 0
   d ≥ 0
@@ -547,7 +547,7 @@ where
  b := ↑m
  d := ↑?m.64462
  e := ↑?m.64463
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1275:64: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1275:64: unsolved goals
 k m : ℕ
 hm : m < k
 w : ↥(finiteQubitWeightSubspace (2 * k) m)
@@ -560,7 +560,7 @@ hid :
       finiteQubitInnerProduct (2 * k) (finiteQubitLadderE (2 * k) ↑w) (finiteQubitLadderE (2 * k) ↑w) =
     finiteQubitInnerProduct (2 * k) (finiteQubitLadderH (2 * k) ↑w) ↑w
 ⊢ 2 * ↑k - 2 * ↑m = ↑(2 * k - 2 * m)
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1289:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1289:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   (finiteQubitInnerProduct (2 * k) (finiteQubitLadderH (2 * k) ↑w) ↑w).re
 k m : ℕ
 hm : m < k
