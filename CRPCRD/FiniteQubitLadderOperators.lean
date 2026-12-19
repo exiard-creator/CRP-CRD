@@ -1193,6 +1193,7 @@ theorem finiteQubitLadderEF_commutator
   -- Reindex F(E v) so both sums use the same outer site.
   conv_lhs => arg 2; rw [Finset.sum_comm]
   rw [← Finset.sum_sub_distrib]
+  rw [← finiteQubitLadder_diagonal_sum (v := v) (x := x)]
   apply Finset.sum_congr rfl
   intro i hi
   rw [← Finset.sum_sub_distrib]
@@ -1274,7 +1275,10 @@ theorem finiteQubitLadderF_injective_on_weight
         (c : ℝ) *
           (finiteQubitInnerProduct (2 * k) w.1 w.1).re := by
     rw [hH, finiteQubitInnerProduct_smul_left]
-    simp [c, Complex.mul_re]
+    have hweight : finiteQubitWeightEigenvalue k m = (c : ℤ) := by
+      simp [finiteQubitWeightEigenvalue, c, Nat.cast_sub (by omega)]
+    rw [hweight]
+    simp [Complex.mul_re]
   have hEq :
       0 -
         (finiteQubitInnerProduct (2 * k)
@@ -1936,7 +1940,10 @@ theorem finiteQubitLadderE_zero_implies_F_zero_on_middle_weight
     finiteQubitLadderF (2 * k) v.1 = 0 := by
   have hH : finiteQubitLadderH (2 * k) v.1 = 0 := by
     have h := finiteQubitLadderH_weight_subspace v
-    simpa using h
+    have hweight : finiteQubitWeightEigenvalue k k = 0 := by
+      simp [finiteQubitWeightEigenvalue]
+    rw [hweight, zero_smul] at h
+    exact h
   have hid := finiteQubitLadder_norm_identity (2 * k) v.1
   rw [hE, hH] at hid
   have hnorm :
@@ -2063,7 +2070,10 @@ theorem finiteQubitMiddleWeightEKernel_eq_infinitesimalInvariant
       finiteQubitLadderE_zero_implies_F_zero_on_middle_weight k v hE
     have hH := finiteQubitLadderH_weight_subspace v
     have hH' : finiteQubitLadderH (2 * k) v.1 = 0 := by
-      simpa using hH
+      have hweight : finiteQubitWeightEigenvalue k k = 0 := by
+        simp [finiteQubitWeightEigenvalue]
+      rw [hweight, zero_smul] at hH
+      exact hH
     exact ⟨hE, hF, hH'⟩
   · intro hv
     apply Subtype.ext
@@ -2302,8 +2312,11 @@ theorem finiteQubitPerfectPairingSiteEquiv_apply
     finiteQubitPerfectPairingSiteEquiv P
         (finiteQubitPairingIndexEquiv k (j, b)) =
       P.indexEquiv (j, b) := by
-  simp [finiteQubitPerfectPairingSiteEquiv, Equiv.trans_apply,
-    Equiv.symm_apply_apply, finiteQubitPairingIndexEquiv_apply]
+  change P.indexEquiv
+      ((finiteQubitPairingIndexEquiv k).symm
+        (finiteQubitPairingIndexEquiv k (j, b))) =
+      P.indexEquiv (j, b)
+  rw [(finiteQubitPairingIndexEquiv k).symm_apply_apply]
 
 /-- An arbitrary paired singlet is the site-relabelled standard
 adjacent-pairing singlet. -/
@@ -2330,6 +2343,7 @@ theorem finiteQubitPerfectPairingSinglet_eq_relabelled_standard
       ⟨2 * j.val + 1, by omega⟩ := by
     apply Fin.ext
     simp [finiteQubitPairingIndexEquiv_apply]
+    omega
   simp [h0, h1, finiteQubitPerfectPairingSiteEquiv_apply]
 
 /-- Every nonzero component of an arbitrary paired singlet has
@@ -4125,7 +4139,8 @@ theorem finiteQubitDyckPairingPlan_exists_pair_containing
     simpa only [List.mem_toFinset] using hmem'
   obtain ⟨q, hq, hqi⟩ := List.mem_flatMap.mp hmem
   refine ⟨q, hq, ?_⟩
-  simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil] at hqi
+  simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil,
+    or_false] at hqi
   rcases hqi with hleft | hright
   · exact Or.inl hleft.symm
   · exact Or.inr hright.symm
@@ -4143,8 +4158,8 @@ theorem finiteQubitDyckPairingPlan_pairs_ordered
       let L := insideWord.toList.length
       intro q hq
       change q ∈ [(0, L + 1)] ++
-        (inside.pairs.map (fun r => (r.1 + 1, r.2 + 1))) ++
-        (outside.pairs.map (fun r => (r.1 + (L + 2), r.2 + (L + 2)))) at hq
+        ((inside.pairs.map (fun r => (r.1 + 1, r.2 + 1))) ++
+        (outside.pairs.map (fun r => (r.1 + (L + 2), r.2 + (L + 2))))) at hq
       rcases List.mem_append.mp hq with houter | hrest
       · have hqeq : q = (0, L + 1) := List.mem_singleton.mp houter
         subst q
@@ -4373,9 +4388,9 @@ theorem finiteQubitDyckPairingPlan_pairs_noncrossing
             (∃ b ∈ outside.pairs,
               (b.1 + (L + 2), b.2 + (L + 2)) = q) := by
         change q ∈ [(0, L + 1)] ++
-          (inside.pairs.map (fun a => (a.1 + 1, a.2 + 1))) ++
+          ((inside.pairs.map (fun a => (a.1 + 1, a.2 + 1))) ++
           (outside.pairs.map (fun b =>
-            (b.1 + (L + 2), b.2 + (L + 2)))) at hq
+            (b.1 + (L + 2), b.2 + (L + 2))))) at hq
         rcases List.mem_append.mp hq with houter | hrest
         · exact Or.inl (List.mem_singleton.mp houter)
         · rcases List.mem_append.mp hrest with hinside | houtside
@@ -4390,9 +4405,9 @@ theorem finiteQubitDyckPairingPlan_pairs_noncrossing
             (∃ b ∈ outside.pairs,
               (b.1 + (L + 2), b.2 + (L + 2)) = r) := by
         change r ∈ [(0, L + 1)] ++
-          (inside.pairs.map (fun a => (a.1 + 1, a.2 + 1))) ++
+          ((inside.pairs.map (fun a => (a.1 + 1, a.2 + 1))) ++
           (outside.pairs.map (fun b =>
-            (b.1 + (L + 2), b.2 + (L + 2)))) at hr
+            (b.1 + (L + 2), b.2 + (L + 2))))) at hr
         rcases List.mem_append.mp hr with houter | hrest
         · exact Or.inl (List.mem_singleton.mp houter)
         · rcases List.mem_append.mp hrest with hinside | houtside
