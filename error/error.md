@@ -724,7 +724,7 @@ hweight : finiteQubitWeightEigenvalue k k = 0
 ⊢ finiteQubitLadderH (2 * k) ↑v = 0
 [x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2367:4: no goals to be solved
 [x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2371:2: simp made no progress
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2801:6: omega could not prove the goal:
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2801:6: omega could not prove the goal:
 a possible counterexample may satisfy the constraints
   c ≥ 0
   b ≥ 0
