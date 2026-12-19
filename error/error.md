@@ -1035,7 +1035,7 @@ hprod_zero : ↑c * (finiteQubitInnerProduct (2 * k) ↑w ↑w).re = 0
 hWzero : (finiteQubitInnerProduct (2 * k) ↑w ↑w).re = 0
 ⊢ ∑ x, (↑w x).re ^ 2 + (↑w sorry).im ^ 2 = 0
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1320:34: unknown identifier 'y'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1385:2: no goals to be solved
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1385:2: no goals to be solved
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1420:61: unsolved goals
 k : ℕ
 x : FiniteQubitBitString (2 * k)
@@ -1190,7 +1190,7 @@ hid :
 hnorm : finiteQubitInnerProduct (2 * k) (finiteQubitLadderF (2 * k) ↑v) (finiteQubitLadderF (2 * k) ↑v) = 0
 ⊢ ∑ x, (finiteQubitLadderF (2 * k) (↑v) x).re ^ 2 + (finiteQubitLadderF (2 * k) ↑v sorry).im ^ 2 = 0
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1933:44: unknown identifier 'y'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1969:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1969:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   finiteQubitLadderE (2 * k) (↑v + ↑w)
 case left
 k : ℕ
@@ -1199,7 +1199,7 @@ hv : v ∈ {v | finiteQubitLadderE (2 * k) ↑v = 0 ∧ finiteQubitLadderF (2 * 
 hw : w ∈ {v | finiteQubitLadderE (2 * k) ↑v = 0 ∧ finiteQubitLadderF (2 * k) ↑v = 0 ∧ finiteQubitLadderH (2 * k) ↑v = 0}
 hEadd : finiteQubitLadderE (2 * k) (↑v + ↑w) = finiteQubitLadderE (2 * k) ↑v + finiteQubitLadderE (2 * k) ↑w
 ⊢ finiteQubitLadderE (2 * k) ↑(v + w) = 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1979:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1979:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   finiteQubitLadderF (2 * k) (↑v + ↑w)
 case right.left
 k : ℕ
@@ -1218,7 +1218,7 @@ x : FiniteQubitBitString (2 * k)
 ⊢ (↑(finiteQubitZeroCount (2 * k) x) - ↑(finiteQubitOneCount (2 * k) x)) * (↑v x + ↑w x) =
     (↑(finiteQubitZeroCount (2 * k) x) - ↑(finiteQubitOneCount (2 * k) x)) * ↑v x +
       (↑(finiteQubitZeroCount (2 * k) x) - ↑(finiteQubitOneCount (2 * k) x)) * ↑w x
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1986:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1986:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   finiteQubitLadderH (2 * k) (↑v + ↑w)
 case right.right
 k : ℕ
@@ -1230,7 +1230,7 @@ hadd : finiteQubitLadderH (2 * k) (↑v + ↑w) = finiteQubitLadderH (2 * k) ↑
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1956:15: unsolved goals
 k : ℕ
 ⊢ finiteQubitLadderE (2 * k) 0 = 0 ∧ finiteQubitLadderF (2 * k) 0 = 0 ∧ finiteQubitLadderH (2 * k) 0 = 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1996:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1996:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   finiteQubitLadderE (2 * k) (c • ↑v)
 case left
 k : ℕ
@@ -1239,7 +1239,7 @@ v : ↥(finiteQubitWeightSubspace (2 * k) k)
 hv : v ∈ {v | finiteQubitLadderE (2 * k) ↑v = 0 ∧ finiteQubitLadderF (2 * k) ↑v = 0 ∧ finiteQubitLadderH (2 * k) ↑v = 0}
 hEsmul : finiteQubitLadderE (2 * k) (c • ↑v) = c • finiteQubitLadderE (2 * k) ↑v
 ⊢ finiteQubitLadderE (2 * k) ↑(c • v) = 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2004:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2004:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   finiteQubitLadderF (2 * k) (c • ↑v)
 case right.left
 k : ℕ
@@ -1248,7 +1248,7 @@ v : ↥(finiteQubitWeightSubspace (2 * k) k)
 hv : v ∈ {v | finiteQubitLadderE (2 * k) ↑v = 0 ∧ finiteQubitLadderF (2 * k) ↑v = 0 ∧ finiteQubitLadderH (2 * k) ↑v = 0}
 hFsmul : finiteQubitLadderF (2 * k) (c • ↑v) = c • finiteQubitLadderF (2 * k) ↑v
 ⊢ finiteQubitLadderF (2 * k) ↑(c • v) = 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2011:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2011:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   finiteQubitLadderH (2 * k) (c • ↑v)
 case right.right
 k : ℕ
