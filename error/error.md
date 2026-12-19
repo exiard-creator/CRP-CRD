@@ -429,7 +429,7 @@ warning: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:138:0: automatically inc
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq ι] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:196:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:196:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ∑ x ∈ ?m.48855, (?m.48856 x - ?m.48857 x)
 case h
 ι : Type u_1
@@ -440,7 +440,7 @@ R : FiniteAffineQuantumReadout ι
 h : star ψ ⬝ᵥ finiteAffineReadoutEffect R *ᵥ ψ ≤ star ψ ⬝ᵥ ψ
 i : ι
 ⊢ ∑ x, ((if i = x then 1 else 0) - finiteAffineReadoutEffect R i x) * ψ x = (ψ - finiteAffineReadoutEffect R *ᵥ ψ) i
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:340:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:340:2: unsolved goals
 case pos.a
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -450,7 +450,7 @@ i a b : ι
     ((if i = a then 1 else 0) * if i = b then 1 else 0) +
         (if i = a then 1 else 0) * Complex.I * (starRingEnd ℂ) (if i = b then Complex.I else 0) * (1 / 2) +
       ((if i = b then 1 else 0) * Complex.I * if i = a then Complex.I else 0) * (1 / 2)
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:344:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:344:2: unsolved goals
 case pos
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -489,7 +489,7 @@ warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:588:2: 'change
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:811:2: 'change x (A (B (j, b))) ≠ x (A (j, b))' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1543:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1543:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ∏ l ∈ Finset.univ.erase j,
     if Function.update y ⟨2 * ↑j, ⋯⟩ 0 ⟨2 * ↑l, ⋯⟩ = Function.update y ⟨2 * ↑j, ⋯⟩ 0 ⟨2 * ↑l + 1, ⋯⟩ then 0
     else if Function.update y ⟨2 * ↑j, ⋯⟩ 0 ⟨2 * ↑l, ⋯⟩ = 0 then 1 else -1
@@ -524,7 +524,7 @@ hrestRight :
     ∏ l ∈ Finset.univ.erase j, if y ⟨2 * ↑l, ⋯⟩ = y ⟨2 * ↑l + 1, ⋯⟩ then 0 else if y ⟨2 * ↑l, ⋯⟩ = 0 then 1 else -1
 ⊢ (if y ⟨2 * ↑j, ⋯⟩ = 1 then finiteQubitStandardPairingSinglet k (Function.update y ⟨2 * ↑j, ⋯⟩ 0) else 0) =
     -if y ⟨2 * ↑j + 1, ⋯⟩ = 1 then finiteQubitStandardPairingSinglet k (Function.update y ⟨2 * ↑j + 1, ⋯⟩ 0) else 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1599:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1599:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ∏ l ∈ Finset.univ.erase j,
     if Function.update y ⟨2 * ↑j, ⋯⟩ 1 ⟨2 * ↑l, ⋯⟩ = Function.update y ⟨2 * ↑j, ⋯⟩ 1 ⟨2 * ↑l + 1, ⋯⟩ then 0
     else if Function.update y ⟨2 * ↑j, ⋯⟩ 1 ⟨2 * ↑l, ⋯⟩ = 0 then 1 else -1
@@ -575,7 +575,7 @@ warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4202:10: try 'simp' inst
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4335:8: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4712:49: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4712:49: unsolved goals
 case pair
 w✝ w : DyckWord
 hw : w ≠ 0
