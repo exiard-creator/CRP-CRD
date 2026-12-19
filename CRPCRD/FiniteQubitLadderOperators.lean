@@ -1954,8 +1954,7 @@ theorem finiteQubitLadderE_zero_implies_F_zero_on_middle_weight
     have h := finiteQubitLadderH_weight_subspace v
     have hweight : finiteQubitWeightEigenvalue k k = 0 := by
       simp [finiteQubitWeightEigenvalue]
-    rw [hweight, zero_smul] at h
-    exact h
+    simpa [hweight] using h
   have hid := finiteQubitLadder_norm_identity (2 * k) v.1
   rw [hE, hH] at hid
   have hnorm :
@@ -2095,8 +2094,7 @@ theorem finiteQubitMiddleWeightEKernel_eq_infinitesimalInvariant
     have hH' : finiteQubitLadderH (2 * k) v.1 = 0 := by
       have hweight : finiteQubitWeightEigenvalue k k = 0 := by
         simp [finiteQubitWeightEigenvalue]
-      rw [hweight, zero_smul] at hH
-      exact hH
+      simpa [hweight] using hH
     exact ⟨hE, hF, hH'⟩
   · intro hv
     apply Subtype.ext
@@ -3265,9 +3263,11 @@ theorem finiteQubitPerfectPairingNoncrossing_interval_strict_prefix_balance
       exact hval
     have hxi : x.1 = j := by
       calc
-        x.1 = finiteQubitPerfectPairingPartner P i := by
-          rw [← hpartner]
-          exact (finiteQubitPerfectPairingPartner_involutive P x.1).symm
+        x.1 = finiteQubitPerfectPairingPartner P
+            (finiteQubitPerfectPairingPartner P x.1) :=
+          (finiteQubitPerfectPairingPartner_involutive P x.1).symm
+        _ = finiteQubitPerfectPairingPartner P i :=
+          congrArg (finiteQubitPerfectPairingPartner P) hpartner
         _ = j := hp
     exact (not_le_of_gt htj) (hxi ▸ x.2.2.1)
   have hcard := Fintype.card_lt_of_injective_not_surjective f hinj hnot_surj
