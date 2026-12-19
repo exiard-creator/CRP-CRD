@@ -1576,10 +1576,14 @@ theorem finiteQubitLadderE_standardPairingSinglet (k : Nat) :
           (Function.update y i 1) else 0) =
       ∑ p : Fin k × Fin 2, g p := by
         symm
-        refine Fintype.sum_equiv
-          (finiteQubitPairingIndexEquiv k).symm _ _ ?_
-        intro i
-        simp [g]
+        exact (Fintype.sum_equiv
+          (finiteQubitPairingIndexEquiv k).symm
+          (fun i : Fin (2 * k) =>
+            if y i = 0 then
+              finiteQubitStandardPairingSinglet k
+                (Function.update y i 1) else 0)
+          g
+          (by intro i; simp [g])).symm
     _ = ∑ j : Fin k, ∑ b : Fin 2, g (j, b) := by
         rw [Fintype.sum_prod_type]
     _ = 0 := by
@@ -1632,10 +1636,14 @@ theorem finiteQubitLadderF_standardPairingSinglet (k : Nat) :
           (Function.update y i 0) else 0) =
       ∑ p : Fin k × Fin 2, g p := by
         symm
-        refine Fintype.sum_equiv
-          (finiteQubitPairingIndexEquiv k).symm _ _ ?_
-        intro i
-        simp [g]
+        exact (Fintype.sum_equiv
+          (finiteQubitPairingIndexEquiv k).symm
+          (fun i : Fin (2 * k) =>
+            if y i = 1 then
+              finiteQubitStandardPairingSinglet k
+                (Function.update y i 0) else 0)
+          g
+          (by intro i; simp [g])).symm
     _ = ∑ j : Fin k, ∑ b : Fin 2, g (j, b) := by
         rw [Fintype.sum_prod_type]
     _ = 0 := by
@@ -1675,6 +1683,7 @@ noncomputable def finiteQubitLadderELinearMap (n : Nat) :
       (∑ i : Fin n, if x i = 0 then (v + w) (Function.update x i 1) else 0) =
         (∑ i : Fin n, if x i = 0 then v (Function.update x i 1) else 0) +
           ∑ i : Fin n, if x i = 0 then w (Function.update x i 1) else 0
+    simp only [Pi.add_apply]
     rw [← Finset.sum_add_distrib]
     apply Finset.sum_congr rfl
     intro i hi
@@ -1695,6 +1704,7 @@ noncomputable def finiteQubitLadderFLinearMap (n : Nat) :
       (∑ i : Fin n, if x i = 1 then (v + w) (Function.update x i 0) else 0) =
         (∑ i : Fin n, if x i = 1 then v (Function.update x i 0) else 0) +
           ∑ i : Fin n, if x i = 1 then w (Function.update x i 0) else 0
+    simp only [Pi.add_apply]
     rw [← Finset.sum_add_distrib]
     apply Finset.sum_congr rfl
     intro i hi
