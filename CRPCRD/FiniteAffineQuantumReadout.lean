@@ -132,9 +132,19 @@ theorem finiteTrace_rankOne_mul
     (E : Matrix ι ι ℂ) (ψ : ι → ℂ) :
     Matrix.trace (Matrix.vecMulVec ψ (star ψ) * E) =
       dotProduct (star ψ) (E *ᵥ ψ) := by
-  simp [Matrix.trace, Matrix.mul_apply, Matrix.vecMulVec,
-    Matrix.mulVec, dotProduct, Finset.sum_comm,
-    Finset.mul_sum, Finset.sum_mul, mul_assoc, mul_comm, mul_left_comm]
+  simp only [Matrix.trace, Matrix.mul_apply, Matrix.vecMulVec,
+    Matrix.mulVec, dotProduct]
+  calc
+    (∑ i, ∑ j, ψ i * star ψ j * E j i) =
+        ∑ i, ∑ j, star ψ i * E i j * ψ j := by
+          rw [Finset.sum_comm]
+          apply Finset.sum_congr rfl
+          intro i hi
+          apply Finset.sum_congr rfl
+          intro j hj
+          ring
+    _ = ∑ i, star ψ i * (∑ j, E i j * ψ j) := by
+          simp [Finset.mul_sum]
 
 /-- Pure-state restrictions of the affine readout are exactly the
 quadratic form of its reconstructed effect. -/
