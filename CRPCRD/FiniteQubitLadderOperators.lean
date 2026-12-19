@@ -2363,6 +2363,7 @@ theorem finiteQubitPerfectPairingSinglet_eq_relabelled_standard
     omega
     omega
     omega
+    omega
   simp [h0, h1, finiteQubitPerfectPairingSiteEquiv_apply]
 
 /-- Every nonzero component of an arbitrary paired singlet has
@@ -2937,6 +2938,7 @@ theorem finiteQubitPerfectPairingSinglet_partner_bits_ne
       ⟨2 * j.val + 1, by omega⟩ := by
     apply Fin.ext
     simp [finiteQubitPairingIndexEquiv_apply]
+    omega
   have hpair' :
       x (P.indexEquiv (j, 0)) ≠
         x (P.indexEquiv (j, 1)) := by
@@ -4079,7 +4081,8 @@ theorem finiteQubitDyckPairingPlan_endpoints_nodup
           FiniteQubitDyckPairingPlan.pairs,
           finiteQubitDyckPairingShiftPairs, insideWord, L,
           List.flatMap_append, List.flatMap_map, List.flatMap,
-          List.map_append, Nat.add_assoc]
+          List.map_append, List.map_map, List.map_cons, List.map_nil,
+          Function.comp_def, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
       rw [hdecomp]
       exact hAll
 
