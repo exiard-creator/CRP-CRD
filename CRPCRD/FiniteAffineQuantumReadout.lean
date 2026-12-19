@@ -192,7 +192,8 @@ theorem finiteAffineReadoutEffect_complement_posSemidef
         ψ - finiteAffineReadoutEffect R *ᵥ ψ := by
     ext i
     simp [Matrix.mulVec, Matrix.sub_apply, Matrix.one_apply,
-      Finset.sum_sub_distrib, Finset.sum_ite_eq']
+      dotProduct, Finset.sum_sub_distrib, Finset.sum_ite_eq',
+      eq_comm, mul_sub]
   have hsub :
       dotProduct (star ψ)
         ((1 - finiteAffineReadoutEffect R) *ᵥ ψ) =
@@ -338,13 +339,13 @@ theorem finiteMatrixUnit_polarization
   · subst j
     ext a b
     simp [Matrix.vecMulVec, Matrix.stdBasisMatrix, Pi.single_apply,
-      Complex.star_def] <;> ring_nf
+      Complex.star_def, eq_comm, Complex.I_sq] <;> ring
   · have hji : j ≠ i := Ne.symm hij
     ext a b
     by_cases hai : a = i <;> by_cases haj : a = j <;>
       by_cases hbi : b = i <;> by_cases hbj : b = j <;>
       simp_all [Matrix.vecMulVec, Matrix.stdBasisMatrix,
-        Pi.single_apply, Complex.star_def] <;> ring_nf
+        Pi.single_apply, Complex.star_def, eq_comm, Complex.I_sq] <;> ring
 
 /-- Two complex-linear readouts agreeing on every pure rank-one
 projector agree on every matrix. This is the finite-dimensional
@@ -383,8 +384,8 @@ theorem finiteAffineReadout_functional_unique_of_pure
         (A i j) • Matrix.stdBasisMatrix i j 1 := by
     ext a b
     simp [Matrix.stdBasisMatrix, Pi.single_apply]
-  rw [hunit, hb]
-  simp only [map_smul, smul_eq_mul]
+  rw [hunit]
+  simp only [map_smul, hb, smul_eq_mul]
 
 
 /-- The mixed-state scalar readout is the real trace pairing
