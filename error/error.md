@@ -436,7 +436,7 @@ hi : i ∈ Finset.univ
 j : ι
 hj : j ∈ Finset.univ
 ⊢ R.functional (Matrix.stdBasisMatrix i j (A i j)) = A i j * R.functional (Matrix.stdBasisMatrix i j 1)
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:108:6: tactic 'simp' failed, nested error:
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:108:6: tactic 'simp' failed, nested error:
 maximum recursion depth has been reached
 use `set_option maxRecDepth <num>` to increase limit
 use `set_option diagnostics true` to get diagnostic information
@@ -526,7 +526,7 @@ info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:306:57: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:306:57: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:306:57: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:306:57: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:300:70: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:300:70: unsolved goals
 case pos
 ι : Type u_1
 inst✝¹ : Fintype ι
