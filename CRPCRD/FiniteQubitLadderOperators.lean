@@ -1459,7 +1459,7 @@ theorem finiteQubitStandardPairingSinglet_restFactors_update_left
         (0 : Fin 2) 1)
   simp [Function.update, hleft, hright, Ne.symm hleft, Ne.symm hright,
     hljVal, hleftVal, hrightVal, Ne.symm hleftVal,
-    Ne.symm hrightVal, Nat.add_comm]
+    Ne.symm hrightVal, Nat.add_comm, Nat.add_left_comm] <;> omega
 
 /-- Updating the odd coordinate of pair j leaves every factor
 belonging to a different pair unchanged. -/
@@ -1523,7 +1523,7 @@ theorem finiteQubitStandardPairingSinglet_conditional_sign_flip
     k (Function.update y i₀ 0) j
   have hright := finiteQubitStandardPairingSinglet_factor_at
     k (Function.update y i₁ 0) j
-  dsimp [i₀, i₁] at hleft hright ⊢
+  dsimp [i₀, i₁] at hleft hright
   rw [hleft, hright]
   rw [finiteQubitStandardPairingSinglet_restFactors_update_left
       k y j 0]
@@ -2802,7 +2802,7 @@ theorem finiteQubitDyckPrefixZeroCount_succ
       have hlt : j.val < i.val + 1 ↔ j.val < i.val := by
         omega
       simp [t₀, t₁, hji, hval, hlt, Finset.mem_filter,
-        Fin.lt_iff_val_lt_val]
+        Fin.lt_iff_val_lt_val] <;> omega
   change
     (Finset.univ.filter
       (fun j : Fin (2 * k) => j.val < t₁.val ∧ w j = 0)).card =
@@ -4657,10 +4657,21 @@ theorem finiteQubitDyckPairingPlan_left_endpoints_eq_uPositions
         finiteQubitDyckPairingShiftPairs, List.map_append,
         List.map_cons, List.map_nil, Prod.fst]
       simp only [finiteQubitDyckWordUPositions] at ihInside ihOutside
+      have hmapInside :
+          List.map (fun r => r.1 + 1) inside.pairs =
+            List.map (fun n => n + 1)
+              (List.map Prod.fst inside.pairs) := by
+        simp [List.map_map, Function.comp_def]
+      have hmapOutside :
+          List.map (fun r => r.1 + (insideWord.toList.length + 2))
+              outside.pairs =
+            List.map (fun n => n + (insideWord.toList.length + 2))
+              (List.map Prod.fst outside.pairs) := by
+        simp [List.map_map, Function.comp_def]
+      rw [hmapInside, hmapOutside, ihInside, ihOutside]
       rw [finiteQubitListPositionsOf_append]
       rw [finiteQubitListPositionsOf_append]
       rw [finiteQubitListPositionsOf_append]
-      rw [ihInside, ihOutside]
       simp [finiteQubitListPositionsOf_shift, insideWord,
         outsideWord, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
 
