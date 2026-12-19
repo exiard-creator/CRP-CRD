@@ -3084,28 +3084,22 @@ theorem finiteQubitPerfectPairingNoncrossing_partner_inside_interval
     exact (ne_of_gt hix) hEq
   constructor
   · by_contra hnot
-    have hle :
-        finiteQubitPerfectPairingPartner P x ≤ i :=
-      le_of_not_gt hnot
     have hlt :
         finiteQubitPerfectPairingPartner P x < i :=
-      lt_of_le_of_ne hle hpx_ne_i
+      lt_of_not_ge hnot
     apply hnc
     have hpxx := finiteQubitPerfectPairingPartner_involutive P x
     exact ⟨finiteQubitPerfectPairingPartner P x, i,
       hlt,
-      by rw [hpxx]; exact hix,
-      by rw [hp]; exact hxj⟩
+      by simpa [hpxx] using hix,
+      by simpa [hp] using hxj⟩
   · by_contra hnot
-    have hle :
-        j ≤ finiteQubitPerfectPairingPartner P x :=
-      le_of_not_gt hnot
     have hlt :
         j < finiteQubitPerfectPairingPartner P x :=
-      lt_of_le_of_ne hle (Ne.symm hpx_ne_j)
+      lt_of_not_ge hnot
     apply hnc
     exact ⟨i, x, hix,
-      by rw [hp]; exact hxj,
+      by simpa [hp] using hxj,
       hlt⟩
 
 
@@ -3138,7 +3132,7 @@ theorem finiteQubitPerfectPairingNoncrossing_partner_preserves_closed_interval
       finiteQubitPerfectPairingPartner P x ≤ j := by
   by_cases hxi : x = i
   · subst x
-    exact ⟨le_of_lt hij, le_rfl⟩
+    exact ⟨by simpa [hp] using le_of_lt hij, le_rfl⟩
   · by_cases hxj' : x = j
     · subst x
       have hpj :
