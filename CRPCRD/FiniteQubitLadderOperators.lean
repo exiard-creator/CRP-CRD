@@ -731,11 +731,10 @@ theorem finiteQubit_update_comm
   funext k
   by_cases hki : k = i
   · subst k
-    simp [Function.update, hij]
+    simp [Function.update, hij, Ne.symm hij]
   · by_cases hkj : k = j
     · subst k
-      have hji : j ≠ i := Ne.symm hij
-      simp [Function.update, hji]
+      simp [Function.update, hij, Ne.symm hij]
     · simp [Function.update, hki, hkj]
 
 
@@ -832,7 +831,6 @@ def finiteQubitZeroPositionsEquivOnePositions
       have hnot : x (finiteQubitPairingPartnerEquiv k i.1) ≠ 1 := by
         intro hz
         exact hdiff (hz.trans i.2.symm)
-      have hval := x (finiteQubitPairingPartnerEquiv k i.1)
       rcases finiteQubitFinTwo_eq_zero_or_one
           (x (finiteQubitPairingPartnerEquiv k i.1)) with hz | ho
       · exact (hnot hz).elim
