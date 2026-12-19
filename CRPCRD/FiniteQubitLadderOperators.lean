@@ -1423,6 +1423,11 @@ theorem finiteQubitStandardPairingSinglet_restFactors_update_left
   apply Finset.prod_congr rfl
   intro l hl
   have hlj : l ≠ j := (Finset.mem_erase.mp hl).1
+  have hljVal : l.val ≠ j.val := by
+    intro hval
+    exact hlj (Fin.ext hval)
+  have hleftVal : 2 * j.val ≠ 2 * l.val := by omega
+  have hrightVal : 2 * j.val ≠ 2 * l.val + 1 := by omega
   have hleft :
       (⟨2 * j.val, by omega⟩ : Fin (2 * k)) ≠
         ⟨2 * l.val, by omega⟩ := by
@@ -1435,7 +1440,7 @@ theorem finiteQubitStandardPairingSinglet_restFactors_update_left
     simpa [finiteQubitPairingIndexEquiv_apply, Nat.add_comm] using
       (finiteQubitPairingIndexEquiv_pair_ne k (Ne.symm hlj)
         (0 : Fin 2) 1)
-  simp [Function.update, hleft, hright]
+  simp [Function.update, hleft, hright, hljVal, hleftVal, hrightVal]
 
 /-- Updating the odd coordinate of pair j leaves every factor
 belonging to a different pair unchanged. -/
@@ -1457,6 +1462,11 @@ theorem finiteQubitStandardPairingSinglet_restFactors_update_right
   apply Finset.prod_congr rfl
   intro l hl
   have hlj : l ≠ j := (Finset.mem_erase.mp hl).1
+  have hljVal : l.val ≠ j.val := by
+    intro hval
+    exact hlj (Fin.ext hval)
+  have hleftVal : 2 * j.val + 1 ≠ 2 * l.val := by omega
+  have hrightVal : 2 * j.val + 1 ≠ 2 * l.val + 1 := by omega
   have hleft :
       (⟨2 * j.val + 1, by omega⟩ : Fin (2 * k)) ≠
         ⟨2 * l.val, by omega⟩ := by
