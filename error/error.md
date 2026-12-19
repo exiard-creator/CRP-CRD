@@ -586,7 +586,7 @@ hreal :
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1317:30: unknown identifier 'x'
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1320:32: unknown identifier 'x'
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1329:34: unknown identifier 'y'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1428:61: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1428:61: unsolved goals
 k : ℕ
 x : FiniteQubitBitString (2 * k)
 j : Fin k
@@ -602,7 +602,7 @@ hright : ⟨2 * ↑j, ⋯⟩ ≠ ⟨2 * ↑l + 1, ⋯⟩
 ⊢ (if x ⟨2 * ↑l, ⋯⟩ = if 1 + 2 * ↑l = 2 * ↑j then a else x ⟨1 + 2 * ↑l, ⋯⟩ then 0
     else if x ⟨2 * ↑l, ⋯⟩ = 0 then 1 else -1) =
     if x ⟨2 * ↑l, ⋯⟩ = x ⟨1 + 2 * ↑l, ⋯⟩ then 0 else if x ⟨2 * ↑l, ⋯⟩ = 0 then 1 else -1
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1468:61: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1468:61: unsolved goals
 k : ℕ
 x : FiniteQubitBitString (2 * k)
 j : Fin k
@@ -617,7 +617,7 @@ hleft : ⟨2 * ↑j + 1, ⋯⟩ ≠ ⟨2 * ↑l, ⋯⟩
 hright : ⟨2 * ↑j + 1, ⋯⟩ ≠ ⟨2 * ↑l + 1, ⋯⟩
 ⊢ (if x ⟨2 * ↑l, ⋯⟩ = if ↑l = ↑j then a else x ⟨2 * ↑l + 1, ⋯⟩ then 0 else if x ⟨2 * ↑l, ⋯⟩ = 0 then 1 else -1) =
     if x ⟨2 * ↑l, ⋯⟩ = x ⟨2 * ↑l + 1, ⋯⟩ then 0 else if x ⟨2 * ↑l, ⋯⟩ = 0 then 1 else -1
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1517:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1517:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ∏ l ∈ Finset.univ.erase j,
     if Function.update y ⟨2 * ↑j, ⋯⟩ 0 ⟨2 * ↑l, ⋯⟩ = Function.update y ⟨2 * ↑j, ⋯⟩ 0 ⟨2 * ↑l + 1, ⋯⟩ then 0
     else if Function.update y ⟨2 * ↑j, ⋯⟩ 0 ⟨2 * ↑l, ⋯⟩ = 0 then 1 else -1
@@ -657,7 +657,7 @@ hright :
               0
             else if Function.update y ⟨2 * ↑j + 1, ⋯⟩ 0 ⟨2 * ↑l, ⋯⟩ = 0 then 1 else -1
       else 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1566:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1566:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ∏ l ∈ Finset.univ.erase j,
     if Function.update y ⟨2 * ↑j, ⋯⟩ 1 ⟨2 * ↑l, ⋯⟩ = Function.update y ⟨2 * ↑j, ⋯⟩ 1 ⟨2 * ↑l + 1, ⋯⟩ then 0
     else if Function.update y ⟨2 * ↑j, ⋯⟩ 1 ⟨2 * ↑l, ⋯⟩ = 0 then 1 else -1
