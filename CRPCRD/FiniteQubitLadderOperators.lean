@@ -957,7 +957,6 @@ theorem finiteQubitLadderHE_commutator
     Pi.smul_apply, smul_eq_mul]
   simp_rw [Finset.mul_sum]
   rw [← Finset.sum_sub_distrib]
-  rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i hi
   by_cases h : x i = 0
@@ -1532,6 +1531,7 @@ theorem finiteQubitStandardPairingSinglet_conditional_sign_flip
     k (Function.update y i₁ 0) j
   dsimp [i₀, i₁] at hleft hright
   rw [hleft, hright]
+  dsimp [i₀, i₁]
   simp_rw [finiteQubitStandardPairingSinglet_restFactors_update_left
       k y j (0 : Fin 2)]
   simp_rw [finiteQubitStandardPairingSinglet_restFactors_update_right
@@ -2387,12 +2387,14 @@ theorem finiteQubitPerfectPairingSinglet_eq_relabelled_standard
   have h0inv :
       (finiteQubitPairingIndexEquiv k).symm
           (⟨2 * j.val, by omega⟩ : Fin (2 * k)) = (j, (0 : Fin 2)) := by
-    simpa using congrArg (finiteQubitPairingIndexEquiv k).symm h0
+    exact (congrArg (finiteQubitPairingIndexEquiv k).symm h0.symm).trans
+      (finiteQubitPairingIndexEquiv k).symm_apply_apply (j, (0 : Fin 2))
   have h1inv :
       (finiteQubitPairingIndexEquiv k).symm
           (⟨2 * j.val + 1, by omega⟩ : Fin (2 * k)) = (j, (1 : Fin 2)) := by
-    simpa using congrArg (finiteQubitPairingIndexEquiv k).symm h1
-  rw [h0inv, h1inv]
+    exact (congrArg (finiteQubitPairingIndexEquiv k).symm h1.symm).trans
+      (finiteQubitPairingIndexEquiv k).symm_apply_apply (j, (1 : Fin 2))
+  simp only [h0inv, h1inv]
   simp [finiteQubitPerfectPairingSiteEquiv_apply,
     finiteQubitPairingIndexEquiv_apply]
 
@@ -2823,8 +2825,9 @@ theorem finiteQubitDyckPrefixZeroCount_succ
         exact Fin.ext hval
       have hlt : j.val < i.val + 1 ↔ j.val < i.val := by
         omega
-      simp [Finset.mem_filter, Finset.mem_univ,
-        Fin.lt_iff_val_lt_val, hlt]
+      by_cases hzero : w i = 0 <;>
+        simp [hzero, t₀, t₁, Finset.mem_filter,
+          Finset.mem_univ, Fin.lt_iff_val_lt_val, hlt, hji]
   change
     (Finset.univ.filter
       (fun j : Fin (2 * k) => j.val < t₁.val ∧ w j = 0)).card =
@@ -4715,9 +4718,9 @@ theorem finiteQubitDyckPairingPlan_left_endpoints_eq_uPositions
       rw [finiteQubitListPositionsOf_append]
       rw [finiteQubitListPositionsOf_append]
       rw [finiteQubitListPositionsOf_append]
-      simp [finiteQubitListPositionsOf, finiteQubitListPositionsOf_shift,
-        ihInside, ihOutside, List.map_map, Function.comp_def,
-        Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+      simp only [finiteQubitListPositionsOf_shift, ihInside, ihOutside,
+        List.map_map, Function.comp_def, Nat.add_assoc, Nat.add_comm,
+        Nat.add_left_comm]
 
 
 
