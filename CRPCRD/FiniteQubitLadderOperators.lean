@@ -5042,9 +5042,15 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_leftEndpoints_eq_uPositions
         exact n.2⟩
     have hleft :=
       finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_left p j
+    have hget' : (p.pairs.get n).1 = i.val := by
+      simpa using hget
+    have hleftVal :
+        ((finiteQubitDyckPairingPlan_toPerfectPairing p).indexEquiv
+          (j, (0 : Fin 2))).val = (p.pairs.get n).1 := by
+      simpa [j] using hleft
     refine ⟨j, ?_⟩
     apply Fin.ext
-    simpa [j, hget] using hleft.symm
+    exact hleftVal.trans hget'
 
 
 /-! ### Catalan count versus the concrete invariant-subspace dimension
