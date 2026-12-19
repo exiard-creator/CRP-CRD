@@ -1559,6 +1559,7 @@ theorem finiteQubitStandardPairingSinglet_E_conditional_sign_flip
   have hright := finiteQubitStandardPairingSinglet_factor_at
     k (Function.update y i₁ 1) j
   rw [hleft, hright]
+  dsimp [i₀, i₁]
   rw [finiteQubitStandardPairingSinglet_restFactors_update_left
       k y j 1]
   rw [finiteQubitStandardPairingSinglet_restFactors_update_right
@@ -2342,6 +2343,7 @@ theorem finiteQubitPerfectPairingSinglet_eq_relabelled_standard
     apply Fin.ext
     simp [finiteQubitPairingIndexEquiv_apply]
     omega
+    omega
   simp [h0, h1, finiteQubitPerfectPairingSiteEquiv_apply]
 
 /-- Every nonzero component of an arbitrary paired singlet has
@@ -2915,8 +2917,9 @@ theorem finiteQubitPerfectPairingSinglet_partner_bits_ne
   have hpair' :
       x (P.indexEquiv (j, 0)) ≠
         x (P.indexEquiv (j, 1)) := by
-    simpa [finiteQubitSiteRelabel, h0, h1,
-      finiteQubitPerfectPairingSiteEquiv_apply] using hpair
+    have hpair' := hpair
+    rw [← h0, ← h1, finiteQubitPerfectPairingSiteEquiv_apply] at hpair'
+    exact hpair'
   rw [← hi]
   fin_cases b
   · simpa [finiteQubitPerfectPairingPartner] using hpair'
