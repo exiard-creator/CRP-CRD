@@ -449,7 +449,7 @@ R : FiniteAffineQuantumReadout ι
 A : Matrix ι ι ℂ
 ⊢ (A * finiteAffineReadoutEffect R).trace =
     ((∑ i, ∑ j, Matrix.stdBasisMatrix i j (A i j)) * finiteAffineReadoutEffect R).trace
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:120:2: type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:120:2: type mismatch
   Eq.symm (R.star_compatible (Matrix.stdBasisMatrix i j 1))
 has type
   star (R.functional (Matrix.stdBasisMatrix i j 1)) = R.functional (Matrix.stdBasisMatrix i j 1)ᴴ : Prop
