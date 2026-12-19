@@ -940,9 +940,7 @@ theorem finiteQubitLadderHE_commutator
   funext x
   simp only [finiteQubitLadderH, finiteQubitLadderE, Pi.sub_apply,
     Pi.smul_apply, smul_eq_mul]
-  rw [Finset.mul_sum]
-  rw [Finset.mul_sum]
-  rw [← Finset.sum_sub_distrib]
+  rw [← Finset.sum_sub_distrib, smul_eq_mul, ← Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i hi
   by_cases h : x i = 0
@@ -988,9 +986,7 @@ theorem finiteQubitLadderHF_commutator
   funext x
   simp only [finiteQubitLadderH, finiteQubitLadderF, Pi.sub_apply,
     Pi.smul_apply, smul_eq_mul]
-  rw [Finset.mul_sum]
-  rw [Finset.mul_sum]
-  rw [← Finset.sum_sub_distrib]
+  rw [← Finset.sum_sub_distrib, smul_eq_mul, ← Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i hi
   by_cases h : x i = 1
@@ -1263,7 +1259,8 @@ theorem finiteQubitLadderF_injective_on_weight
           (finiteQubitInnerProduct (2 * k) w.1 w.1).re := by
     have hreal := congrArg Complex.re hid
     rw [hF] at hreal
-    simpa [hscalar, finiteQubitInnerProduct] using hreal
+    rw [hscalar] at hreal
+    exact hreal
   have hEnonneg :
       0 ≤ (finiteQubitInnerProduct (2 * k)
         (finiteQubitLadderE (2 * k) w.1)
