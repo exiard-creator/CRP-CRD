@@ -3647,6 +3647,9 @@ theorem finiteQubitDyckWord_firstReturn_decomposition
 
 /-- On the underlying step lists, the decomposition is
 `U ++ interior ++ D ++ exterior`. -/
+local notation "U" => DyckStep.U
+local notation "D" => DyckStep.D
+
 theorem finiteQubitDyckWord_firstReturn_list_decomposition
     (w : DyckWord) (hw : w ≠ 0) :
     [U] ++ (finiteQubitDyckWordInsidePart w).toList ++ [D] ++
@@ -3817,7 +3820,7 @@ theorem finiteQubitDyckPairingPlan_pairs_endpoint_lt_length
       have hlen :=
         congrArg List.length
           (finiteQubitDyckWord_firstReturn_list_decomposition
-            (D := DyckStep.D) (U := DyckStep.U) w hw)
+            w hw)
       simp only [List.length_append, List.length_cons,
         List.length_nil] at hlen
       let insideWord := finiteQubitDyckWordInsidePart w
