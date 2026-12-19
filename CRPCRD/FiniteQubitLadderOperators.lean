@@ -3752,6 +3752,7 @@ theorem finiteQubitDyckPairingPlan_pairs_endpoint_lt_length
             (D := DyckStep.D) (U := DyckStep.U) w hw)
       simp only [List.length_append, List.length_cons,
         List.length_nil] at hlen
+      let insideWord := finiteQubitDyckWordInsidePart w
       have hparts :
           w.toList.length =
             (finiteQubitDyckWordInsidePart w).toList.length +
