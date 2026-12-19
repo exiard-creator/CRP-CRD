@@ -1557,7 +1557,7 @@ but is expected to have type
   U :: (↑(finiteQubitDyckWordInsidePart w) ++ D :: ↑(finiteQubitDyckWordOutsidePart w)) = ↑w : Prop
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3617:10: unused variable `outsideWord`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3687:21: tactic 'cases' failed, nested error:
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3687:21: tactic 'cases' failed, nested error:
 dependent elimination failed, failed to solve equation
   List.map
       (fun p =>
@@ -1646,7 +1646,7 @@ after simplification has type
   q.1 < (↑w).length : Prop
 but is expected to have type
   (if q.1 = ↑i then q.2 else q.1) < (↑w).length : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4077:21: tactic 'cases' failed, nested error:
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4077:21: tactic 'cases' failed, nested error:
 dependent elimination failed, failed to solve equation
   List.map
       (fun p =>
@@ -1685,7 +1685,7 @@ hright : (finiteQubitDyckPairingPlan_chosenPair p i).2 = ↑i
 hj : ↑(finiteQubitDyckPairingPlan_partner p i) = (finiteQubitDyckPairingPlan_chosenPair p i).1
 hq1j : q.1 = ↑j
 ⊢ q.2 = ↑i
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4299:21: tactic 'cases' failed, nested error:
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4299:21: tactic 'cases' failed, nested error:
 dependent elimination failed, failed to solve equation
   List.map
       (fun p =>
@@ -1844,7 +1844,7 @@ hu : List.map Prod.fst p.pairs = finiteQubitDyckWordUPositions w
 hmem' : ↑((finiteQubitDyckPairingPlan_toPerfectPairing p).indexEquiv (j, 0)) ∈ finiteQubitDyckWordUPositions w
 hjiVal : ↑((finiteQubitDyckPairingPlan_toPerfectPairing p).indexEquiv (j, 0)) = ↑i
 ⊢ i ∈ {i | ↑i ∈ finiteQubitDyckWordUPositions w}
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4894:11: tactic 'cases' failed, nested error:
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4894:11: tactic 'cases' failed, nested error:
 dependent elimination failed, failed to solve equation
   i.1 = (List.map Prod.fst p.pairs).get n
 at case Eq.refl
