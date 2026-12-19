@@ -212,6 +212,7 @@ theorem finiteQubitWeightSubspace_eq_coordinate_sum
   funext y
   by_cases hy : finiteQubitOneCount n y = m
   · let x₀ : finiteQubitWeightIndex n m := ⟨y, hy⟩
+    simp only [Finset.sum_apply, Pi.smul_apply]
     rw [Finset.sum_eq_single x₀]
     · simp [x₀, finiteQubitWeightBasisVector]
     · intro x hx hne
