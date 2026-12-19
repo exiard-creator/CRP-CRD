@@ -1341,6 +1341,8 @@ theorem finiteQubitLadderF_standardPairingSinglet_one :
 
 /-! ### Extracting one pair factor from the singlet product -/
 
+set_option maxHeartbeats 1000000 in
+
 /-- The standard-pairing singlet product can be split into the
 factor belonging to a chosen pair and the product over all remaining
 pairs. This isolates the only factor affected by a coordinate update. -/
@@ -1407,14 +1409,14 @@ theorem finiteQubitStandardPairingSinglet_restFactors_update_left
       (⟨2 * j.val, by omega⟩ : Fin (2 * k)) ≠
         ⟨2 * l.val, by omega⟩ := by
     simpa [finiteQubitPairingIndexEquiv_apply] using
-      (Ne.symm (finiteQubitPairingIndexEquiv_pair_ne k hlj
-        (0 : Fin 2) 0))
+      (finiteQubitPairingIndexEquiv_pair_ne k hlj
+        (0 : Fin 2) 0)
   have hright :
       (⟨2 * j.val, by omega⟩ : Fin (2 * k)) ≠
         ⟨2 * l.val + 1, by omega⟩ := by
     simpa [finiteQubitPairingIndexEquiv_apply, Nat.add_comm] using
-      (Ne.symm (finiteQubitPairingIndexEquiv_pair_ne k hlj
-        (0 : Fin 2) 1))
+      (finiteQubitPairingIndexEquiv_pair_ne k hlj
+        (0 : Fin 2) 1)
   simp [Function.update, hleft, hright]
 
 /-- Updating the odd coordinate of pair j leaves every factor
@@ -1441,14 +1443,14 @@ theorem finiteQubitStandardPairingSinglet_restFactors_update_right
       (⟨2 * j.val + 1, by omega⟩ : Fin (2 * k)) ≠
         ⟨2 * l.val, by omega⟩ := by
     simpa [finiteQubitPairingIndexEquiv_apply, Nat.add_comm] using
-      (Ne.symm (finiteQubitPairingIndexEquiv_pair_ne k hlj
-        (1 : Fin 2) 0))
+      (finiteQubitPairingIndexEquiv_pair_ne k hlj
+        (1 : Fin 2) 0)
   have hright :
       (⟨2 * j.val + 1, by omega⟩ : Fin (2 * k)) ≠
         ⟨2 * l.val + 1, by omega⟩ := by
     simpa [finiteQubitPairingIndexEquiv_apply, Nat.add_comm] using
-      (Ne.symm (finiteQubitPairingIndexEquiv_pair_ne k hlj
-        (1 : Fin 2) 1))
+      (finiteQubitPairingIndexEquiv_pair_ne k hlj
+        (1 : Fin 2) 1)
   simp [Function.update, hleft, hright]
 
 
