@@ -4684,6 +4684,171 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_right
         rw [finiteQubitDyckPairingPlan_pairs_length]
         exact j.isLt)
 
+
+/-! ### Partner compatibility of the converted pairing
+
+The endpoint-index equivalence does not merely enumerate the sites:
+it preserves the pair structure. This lemma identifies the partner
+chosen by the recursive plan with the partner induced by the final
+labelled perfect pairing.
+UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0 build.
+-/
+
+/-- The partner involution of the converted perfect pairing agrees
+with the recursively selected partner at every site. -/
+theorem finiteQubitDyckPairingPlan_toPerfectPairing_partner_eq
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w)
+    (i : Fin (2 * w.semilength)) :
+    finiteQubitDyckPairingPlan_partner p i =
+      finiteQubitPerfectPairingPartner
+        (finiteQubitDyckPairingPlan_toPerfectPairing p) i := by
+  classical
+  let P := finiteQubitDyckPairingPlan_toPerfectPairing p
+  let slot := P.indexEquiv.symm i
+  rcases slot with ⟨j, b⟩
+  have hi : P.indexEquiv (j, b) = i :=
+    P.indexEquiv.apply_symm_apply i
+  let r := p.pairs[j.val]'(by
+    rw [finiteQubitDyckPairingPlan_pairs_length]
+    exact j.isLt)
+  have hr : r ∈ p.pairs := List.get_mem _ _
+  have hq := finiteQubitDyckPairingPlan_chosenPair_spec p i
+  have hcontains : finiteQubitDyckPairContains r i.val := by
+    fin_cases b
+    · left
+      have hleft :=
+        finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_left p j
+      exact (hleft.trans (congrArg Fin.val hi)).symm
+    · right
+      have hright :=
+        finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_right p j
+      exact (hright.trans (congrArg Fin.val hi)).symm
+  have hqr :
+      finiteQubitDyckPairingPlan_chosenPair p i = r :=
+    finiteQubitDyckPairingPlan_pair_containing_unique
+      p hq.1 hr hq.2 hcontains
+  apply Fin.ext
+  fin_cases b
+  · have hleft :
+        r.1 = i.val := by
+      have hidx :=
+        finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_left p j
+      exact hidx.symm.trans (congrArg Fin.val hi)
+    have hplan :
+        (finiteQubitDyckPairingPlan_partner p i).val = r.2 := by
+      simp [finiteQubitDyckPairingPlan_partner, hqr, hleft]
+    have hfinal :
+        (finiteQubitPerfectPairingPartner P i).val =
+          (P.indexEquiv (j, (1 : Fin 2))).val := by
+      simp [finiteQubitPerfectPairingPartner, P, slot]
+    have hright :=
+      finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_right p j
+    exact hplan.trans (hright.symm.trans hfinal.symm).symm
+  · have hright :
+        r.2 = i.val := by
+      have hidx :=
+        finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_right p j
+      exact hidx.symm.trans (congrArg Fin.val hi)
+    have hplan :
+        (finiteQubitDyckPairingPlan_partner p i).val = r.1 := by
+      have hne : r.1 ≠ i.val := by
+        intro heq
+        have hord := finiteQubitDyckPairingPlan_pairs_ordered p r hr
+        rw [heq, hright] at hord
+        omega
+      simp [finiteQubitDyckPairingPlan_partner, hqr, hne]
+    have hfinal :
+        (finiteQubitPerfectPairingPartner P i).val =
+          (P.indexEquiv (j, (0 : Fin 2))).val := by
+      simp [finiteQubitPerfectPairingPartner, P, slot]
+    have hleft :=
+      finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_left p j
+    exact hplan.trans (hleft.symm.trans hfinal.symm).symm
+
+/-- The final perfect pairing obtained from a recursive Dyck plan is
+noncrossing. The recursive pair-list theorem rules out interleaving
+pairs, and partner compatibility transfers that property to the
+finite-index involution.
+UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0 build. -/
+theorem finiteQubitDyckPairingPlan_toPerfectPairing_noncrossing
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w) :
+    finiteQubitPerfectPairingNoncrossing
+      (finiteQubitDyckPairingPlan_toPerfectPairing p) := by
+  intro hcross
+  rcases hcross with ⟨i, j, hij, hji, hpij⟩
+  let q := finiteQubitDyckPairingPlan_chosenPair p i
+  let r := finiteQubitDyckPairingPlan_chosenPair p j
+  have hqmem :=
+    (finiteQubitDyckPairingPlan_chosenPair_spec p i).1
+  have hrmem :=
+    (finiteQubitDyckPairingPlan_chosenPair_spec p j).1
+  have hqother :=
+    finiteQubitDyckPairingPlan_partner_is_other_endpoint p i
+  have hrother :=
+    finiteQubitDyckPairingPlan_partner_is_other_endpoint p j
+  have hqord := finiteQubitDyckPairingPlan_pairs_ordered p q hqmem
+  have hrord := finiteQubitDyckPairingPlan_pairs_ordered p r hrmem
+  have hpi :=
+    finiteQubitDyckPairingPlan_toPerfectPairing_partner_eq p i
+  have hpj :=
+    finiteQubitDyckPairingPlan_toPerfectPairing_partner_eq p j
+  have hqleft : q.1 = i.val := by
+    rcases hqother with ⟨hl, ho⟩ | ⟨hr, ho⟩
+    · exact hl
+    · have hbad : q.1 < q.2 := hqord
+      rw [hr] at hbad
+      have hpartner_lt : (finiteQubitDyckPairingPlan_partner p i).val < i.val := by
+        rw [ho]
+        exact hbad
+      have hfinal_lt :
+          (finiteQubitPerfectPairingPartner
+            (finiteQubitDyckPairingPlan_toPerfectPairing p) i).val < i.val := by
+        simpa [← hpi] using hpartner_lt
+      exact False.elim (not_lt_of_ge (le_of_lt hij) (by
+        have : i.val < (finiteQubitPerfectPairingPartner
+            (finiteQubitDyckPairingPlan_toPerfectPairing p) i).val := by
+          simpa using hji
+        omega))
+  have hrleft : r.1 = j.val := by
+    rcases hrother with ⟨hl, ho⟩ | ⟨hr, ho⟩
+    · exact hl
+    · have hbad : r.1 < r.2 := hrord
+      rw [hr] at hbad
+      have hpartner_lt : (finiteQubitDyckPairingPlan_partner p j).val < j.val := by
+        rw [ho]
+        exact hbad
+      have hfinal_lt :
+          (finiteQubitPerfectPairingPartner
+            (finiteQubitDyckPairingPlan_toPerfectPairing p) j).val < j.val := by
+        simpa [← hpj] using hpartner_lt
+      exact False.elim (not_lt_of_ge (le_of_lt hij) (by
+        have : j.val < (finiteQubitPerfectPairingPartner
+            (finiteQubitDyckPairingPlan_toPerfectPairing p) j).val := by
+          simpa using hpij
+        omega))
+  have hqright :
+      q.2 = (finiteQubitDyckPairingPlan_partner p i).val := by
+    rcases hqother with ⟨_, ho⟩ | ⟨_, ho⟩
+    · exact ho
+    · have hbad : q.1 < q.2 := hqord
+      rw [hqleft] at hbad
+      omega
+  have hrright :
+      r.2 = (finiteQubitDyckPairingPlan_partner p j).val := by
+    rcases hrother with ⟨_, ho⟩ | ⟨_, ho⟩
+    · exact ho
+    · have hbad : r.1 < r.2 := hrord
+      rw [hrleft] at hbad
+      omega
+  apply finiteQubitDyckPairingPlan_pairs_noncrossing p q hqmem r hrmem
+  simp only [finiteQubitDyckPairs_cross]
+  left
+  refine ⟨?_, ?_, ?_⟩
+  · simpa [hqleft] using hij
+  · simpa [hrleft, hqright, hpi] using hji
+  · simpa [hqright, hrright, hpi, hpj] using hpij
+
+
 /-! ### Left endpoints of the converted pairing -/
 
 /-- The set of left endpoints of the converted perfect pairing is
