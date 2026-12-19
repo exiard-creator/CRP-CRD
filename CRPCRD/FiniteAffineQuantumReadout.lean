@@ -102,14 +102,11 @@ theorem finiteAffineReadout_trace_representation
             intro i hi
             apply Finset.sum_congr rfl
             intro j hj
-            change R.functional
-              (Matrix.stdBasisMatrix i j ((A i j) • (1 : ℂ))) = _
             rw [← Matrix.smul_stdBasisMatrix, map_smul]
             simp only [smul_eq_mul]
     _ = Matrix.trace (A * finiteAffineReadoutEffect R) := by
-      exact congrArg
-        (fun B : Matrix ι ι ℂ => Matrix.trace (B * finiteAffineReadoutEffect R))
-        (Matrix.matrix_eq_sum_stdBasisMatrix A)
+      simp [Matrix.trace, Matrix.mul_apply, finiteAffineReadoutEffect,
+        Finset.sum_comm, mul_assoc]
 
 /-- The representing matrix is Hermitian, as forced by
 star-compatibility of the scalar readout. -/
@@ -125,7 +122,7 @@ theorem finiteAffineReadoutEffect_isHermitian
       (Matrix.stdBasisMatrix i j (1 : ℂ))ᴴ =
         Matrix.stdBasisMatrix j i 1 := by
     ext a b
-    simp [Matrix.conjTranspose, Matrix.stdBasisMatrix]
+    simp [Matrix.conjTranspose, Matrix.stdBasisMatrix, and_comm]
   rw [hmat] at h
   exact h.symm
 
