@@ -4702,7 +4702,7 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_leftEndpoints_eq_uPositions
   classical
   ext i
   constructor
-  · rintro ⟨j, rfl⟩
+  · rintro ⟨j, hji⟩
     have hleft :=
       finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_left p j
     have hmem :
@@ -4721,6 +4721,11 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_leftEndpoints_eq_uPositions
       rw [hleft]
       rw [← hu]
       exact hmem
+    have hjiVal :
+        ((finiteQubitDyckPairingPlan_toPerfectPairing p).indexEquiv
+          (j, (0 : Fin 2))).val = i.val :=
+      congrArg Fin.val hji
+    rw [← hjiVal]
     exact hmem'
   · intro hi
     have hu := finiteQubitDyckPairingPlan_left_endpoints_eq_uPositions p
