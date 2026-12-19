@@ -440,7 +440,7 @@ warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:588:2: 'change
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:811:2: 'change x (A (B (j, b))) ≠ x (A (j, b))' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:960:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:960:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ?a * ∑ i ∈ ?s, ?f i
 case h
 n : ℕ
@@ -454,7 +454,7 @@ x : FiniteQubitBitString n
             v (Function.update x x_1 1)
         else 0) =
     2 • ∑ i, if x i = 0 then v (Function.update x i 1) else 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1008:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1008:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ?a * ∑ i ∈ ?s, ?f i
 case h
 n : ℕ
@@ -468,21 +468,21 @@ x : FiniteQubitBitString n
             v (Function.update x x_1 0)
         else 0) =
     -2 • ∑ i, if x i = 1 then v (Function.update x i 0) else 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1535:11: simp made no progress
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1584:11: simp made no progress
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2390:4: type mismatch, term
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1535:11: simp made no progress
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1584:11: simp made no progress
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2390:4: type mismatch, term
   congrArg (⇑(finiteQubitPairingIndexEquiv k).symm) h0
 after simplification has type
   True : Prop
 but is expected to have type
   (finiteQubitPairingIndexEquiv k).symm ⟨2 * ↑j, ⋯⟩ = (j, 0) : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2394:4: type mismatch, term
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2394:4: type mismatch, term
   congrArg (⇑(finiteQubitPairingIndexEquiv k).symm) h1
 after simplification has type
   1 + 2 * ↑j = 2 * ↑j + 1 : Prop
 but is expected to have type
   (finiteQubitPairingIndexEquiv k).symm ⟨2 * ↑j + 1, ⋯⟩ = (j, 1) : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2395:6: tactic 'rewrite' failed, motive is not type correct:
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2395:6: tactic 'rewrite' failed, motive is not type correct:
   fun _a =>
     (if x (P.indexEquiv (j, 0)) = x (P.indexEquiv (j, 1)) then 0 else if x (P.indexEquiv (j, 0)) = 0 then 1 else -1) =
       if x (P.indexEquiv _a) = x (P.indexEquiv ((finiteQubitPairingIndexEquiv k).symm ⟨2 * ↑j + 1, ⋯⟩)) then 0
@@ -515,7 +515,7 @@ h1inv : (finiteQubitPairingIndexEquiv k).symm ⟨2 * ↑j + 1, ⋯⟩ = (j, 1)
           x (P.indexEquiv ((finiteQubitPairingIndexEquiv k).symm ⟨2 * ↑j + 1, ⋯⟩)) then
       0
     else if x (P.indexEquiv ((finiteQubitPairingIndexEquiv k).symm ⟨2 * ↑j, ⋯⟩)) = 0 then 1 else -1
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2820:4: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2820:4: unsolved goals
 case neg
 k : ℕ
 w : FiniteQubitBitString (2 * k)
@@ -543,7 +543,7 @@ warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4179:10: try 'simp' inst
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4312:8: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4718:6: tactic 'simp' failed, nested error:
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4718:6: tactic 'simp' failed, nested error:
 maximum recursion depth has been reached
 use `set_option maxRecDepth <num>` to increase limit
 use `set_option diagnostics true` to get diagnostic information
