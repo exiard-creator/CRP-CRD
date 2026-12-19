@@ -1435,13 +1435,13 @@ theorem finiteQubitStandardPairingSinglet_restFactors_update_left
       if Function.update x ⟨2 * j.val, by omega⟩ a
             ⟨2 * l.val, by omega⟩ =
           Function.update x ⟨2 * j.val, by omega⟩ a
-            ⟨2 * l.val + 1, by omega⟩ then 0
+            ⟨2 * l.val + 1, by omega⟩ then (0 : ℂ)
       else if Function.update x ⟨2 * j.val, by omega⟩ a
-            ⟨2 * l.val, by omega⟩ = 0 then 1 else -1) =
+            ⟨2 * l.val, by omega⟩ = 0 then (1 : ℂ) else -1) =
     (∏ l ∈ (Finset.univ.erase j),
       if x ⟨2 * l.val, by omega⟩ =
-          x ⟨2 * l.val + 1, by omega⟩ then 0
-      else if x ⟨2 * l.val, by omega⟩ = 0 then 1 else -1) := by
+          x ⟨2 * l.val + 1, by omega⟩ then (0 : ℂ)
+      else if x ⟨2 * l.val, by omega⟩ = 0 then (1 : ℂ) else -1) := by
   classical
   apply Finset.prod_congr rfl
   intro l hl
@@ -1477,13 +1477,13 @@ theorem finiteQubitStandardPairingSinglet_restFactors_update_right
       if Function.update x ⟨2 * j.val + 1, by omega⟩ a
             ⟨2 * l.val, by omega⟩ =
           Function.update x ⟨2 * j.val + 1, by omega⟩ a
-            ⟨2 * l.val + 1, by omega⟩ then 0
+            ⟨2 * l.val + 1, by omega⟩ then (0 : ℂ)
       else if Function.update x ⟨2 * j.val + 1, by omega⟩ a
-            ⟨2 * l.val, by omega⟩ = 0 then 1 else -1) =
+            ⟨2 * l.val, by omega⟩ = 0 then (1 : ℂ) else -1) =
     (∏ l ∈ (Finset.univ.erase j),
       if x ⟨2 * l.val, by omega⟩ =
-          x ⟨2 * l.val + 1, by omega⟩ then 0
-      else if x ⟨2 * l.val, by omega⟩ = 0 then 1 else -1) := by
+          x ⟨2 * l.val + 1, by omega⟩ then (0 : ℂ)
+      else if x ⟨2 * l.val, by omega⟩ = 0 then (1 : ℂ) else -1) := by
   classical
   apply Finset.prod_congr rfl
   intro l hl
