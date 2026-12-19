@@ -1257,8 +1257,8 @@ v : ↥(finiteQubitWeightSubspace (2 * k) k)
 hv : v ∈ {v | finiteQubitLadderE (2 * k) ↑v = 0 ∧ finiteQubitLadderF (2 * k) ↑v = 0 ∧ finiteQubitLadderH (2 * k) ↑v = 0}
 hsmul : finiteQubitLadderH (2 * k) (c • ↑v) = c • finiteQubitLadderH (2 * k) ↑v
 ⊢ finiteQubitLadderH (2 * k) ↑(c • v) = 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2241:12: simp made no progress
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2268:29: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2241:12: simp made no progress
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2268:29: unsolved goals
 k : ℕ
 P : FiniteQubitPerfectPairing k
 j : Fin k
@@ -1276,11 +1276,11 @@ x : FiniteQubitBitString (2 * k)
             x (P.indexEquiv ((finiteQubitPairingIndexEquiv k).symm ⟨2 * ↑x_1 + 1, ⋯⟩)) then
         0
       else if x (P.indexEquiv ((finiteQubitPairingIndexEquiv k).symm ⟨2 * ↑x_1, ⋯⟩)) = 0 then 1 else -1
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2327:50: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2327:50: unsolved goals
 k : ℕ
 P : FiniteQubitPerfectPairing k
 ⊢ finiteQubitVectorRelabel (finiteQubitPerfectPairingSiteEquiv P) 0 = 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2481:43: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2481:43: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   if P.indexEquiv (j, 0) < P.indexEquiv (j, 1) then ?m.169425 else ?m.169426
 case pos
 k : ℕ
@@ -1292,7 +1292,7 @@ hne : P.indexEquiv (j, 1) ≠ P.indexEquiv (j, 0)
 h : P.indexEquiv (j, 0) < P.indexEquiv (j, 1)
 ⊢ (if P.indexEquiv (j, 0) < finiteQubitPerfectPairingPartner P (P.indexEquiv (j, 0)) then 0 else 1) ≠
     finiteQubitPerfectPairingDyckWord P (P.indexEquiv (j, 1))
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2493:43: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2493:43: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   if P.indexEquiv (j, 0) < P.indexEquiv (j, 1) then ?m.169960 else ?m.169961
 case neg
 k : ℕ
@@ -1305,7 +1305,7 @@ h : ¬P.indexEquiv (j, 0) < P.indexEquiv (j, 1)
 hrev : P.indexEquiv (j, 1) < P.indexEquiv (j, 0)
 ⊢ (if P.indexEquiv (j, 0) < finiteQubitPerfectPairingPartner P (P.indexEquiv (j, 0)) then 0 else 1) ≠
     finiteQubitPerfectPairingDyckWord P (P.indexEquiv (j, 1))
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2513:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2513:2: unsolved goals
 case pos
 k : ℕ
 P : FiniteQubitPerfectPairing k
@@ -1371,7 +1371,7 @@ after simplification has type
       x ((finiteQubitPerfectPairingSiteEquiv P) ⟨2 * ↑j + 1, ⋯⟩) : Prop
 but is expected to have type
   ¬x (P.indexEquiv (j, 0)) = x (P.indexEquiv (j, 1)) : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2885:15: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2885:15: application type mismatch
   And.intro i.property.left
 argument
   i.property.left
@@ -1379,7 +1379,7 @@ has type
   ↑↑i < ↑t : Prop
 but is expected to have type
   ↑(if ↑i < finiteQubitPerfectPairingPartner P ↑i then ↑i else finiteQubitPerfectPairingPartner P ↑i) < ↑t : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2893:36: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2893:36: application type mismatch
   Fin.lt_iff_val_lt_val.mp hright
 argument
   hright
@@ -1393,7 +1393,7 @@ after simplification has type
   x < j : Prop
 but is expected to have type
   finiteQubitPerfectPairingPartner P (finiteQubitPerfectPairingPartner P x) < j : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2995:19: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2995:19: application type mismatch
   le_of_not_gt hnot
 argument
   hnot
