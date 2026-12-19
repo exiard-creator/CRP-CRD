@@ -2803,10 +2803,9 @@ theorem finiteQubitDyckPrefixZeroCount_succ
         intro hval
         apply hji
         exact Fin.ext hval
-      have hjlt := j.isLt
-      have hilt := i.isLt
-      simp [t₀, t₁, hji, hval, Finset.mem_filter]
-      omega
+      have hlt : j.val < i.val + 1 ↔ j.val < i.val := by
+        omega
+      simp [t₀, t₁, hji, hval, hlt, Finset.mem_filter]
   change
     (Finset.univ.filter
       (fun j : Fin (2 * k) => j.val < t₁.val ∧ w j = 0)).card =
