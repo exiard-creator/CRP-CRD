@@ -478,7 +478,7 @@ inst✝ : DecidableEq ι
 A : Matrix ι ι ℂ
 hA : A.PosSemidef
 ⊢ 0 ≤ (∑ i, A.diag i).re
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:296:31: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:296:31: failed to synthesize
   HSMul ℂ ((j : ι) → ?m.37701 j) ?m.43206
 (deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
 Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
@@ -486,7 +486,7 @@ Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:297:37: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:297:37: failed to synthesize
   HSMul ℂ ((j : ι) → ?m.45727 j) ?m.52043
 (deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
 Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
@@ -494,7 +494,7 @@ Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:299:31: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:299:31: failed to synthesize
   HSMul ℂ ((j : ι) → ?m.54762 j) ?m.62164
 (deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
 Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
@@ -502,7 +502,7 @@ Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:300:37: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:300:37: failed to synthesize
   HSMul ℂ ((j : ι) → ?m.64592 j) ?m.72808
 (deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
 Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
@@ -881,11 +881,11 @@ hzero : finiteQubitZeroCount (2 * k) x = 2 * k - m
 hnat : 2 * k - m - m = 2 * k - 2 * m
 hmle : m ≤ 2 * k - m
 ⊢ ↑(2 * k - m) - ↑m = ↑(2 * k - 2 * m)
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:801:2: 'change' tactic failed, pattern
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:801:2: 'change' tactic failed, pattern
   x (A (B (j, b))) ≠ x (A (j, b))
 is not definitionally equal to target
   x (A (B (A.symm (A (j, b))))) ≠ x (A (j, b))
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:825:20: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:825:20: application type mismatch
   hnot hz
 argument
   hz
@@ -893,13 +893,13 @@ has type
   hval = 0 : Prop
 but is expected to have type
   x ((finiteQubitPairingPartnerEquiv k) ↑i) = 0 : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:826:8: type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:826:8: type mismatch
   ho
 has type
   hval = 1 : Prop
 but is expected to have type
   x ((finiteQubitPairingPartnerEquiv k) ↑i) = 1 : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:836:20: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:836:20: application type mismatch
   hnot hz
 argument
   hz
