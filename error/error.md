@@ -1655,7 +1655,7 @@ dependent elimination failed, failed to solve equation
       outside.pairs =
     q :: hinside
 at case List.Mem.head
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4239:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4239:2: unsolved goals
 case h.inl.intro
 w : DyckWord
 p : FiniteQubitDyckPairingPlan w
@@ -1670,7 +1670,7 @@ hleft : (finiteQubitDyckPairingPlan_chosenPair p i).1 = ↑i
 hj : ↑(finiteQubitDyckPairingPlan_partner p i) = (finiteQubitDyckPairingPlan_chosenPair p i).2
 hneq : q.1 ≠ ↑j
 ⊢ q.1 = ↑i
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4249:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4249:2: unsolved goals
 case h.inr.intro
 w : DyckWord
 p : FiniteQubitDyckPairingPlan w
@@ -1704,7 +1704,7 @@ has type
 but is expected to have type
   P.indexEquiv (j, b) = i : Prop
 [x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4749:49: unknown identifier 'slot'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4748:49: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4748:49: unsolved goals
 w : DyckWord
 p : FiniteQubitDyckPairingPlan w
 i : Fin (2 * w.semilength)
@@ -1725,7 +1725,7 @@ hplan : ↑(finiteQubitDyckPairingPlan_partner p i) = r.2
           (Equiv.swap 0 1) ((finiteQubitDyckPairingPlan_toPerfectPairing p).indexEquiv.symm i).2)) =
     ↑((finiteQubitDyckPairingPlan_toPerfectPairing p).indexEquiv (j, 1))
 [x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4769:49: unknown identifier 'slot'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4768:49: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4768:49: unsolved goals
 w : DyckWord
 p : FiniteQubitDyckPairingPlan w
 i : Fin (2 * w.semilength)
@@ -1745,7 +1745,7 @@ hplan : ↑(finiteQubitDyckPairingPlan_partner p i) = r.1
         (((finiteQubitDyckPairingPlan_toPerfectPairing p).indexEquiv.symm i).1,
           (Equiv.swap 0 1) ((finiteQubitDyckPairingPlan_toPerfectPairing p).indexEquiv.symm i).2)) =
     ↑((finiteQubitDyckPairingPlan_toPerfectPairing p).indexEquiv (j, 0))
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4815:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4815:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ↑(finiteQubitDyckPairingPlan_partner p i)
 case inr.intro
 w : DyckWord
@@ -1778,7 +1778,7 @@ hr : (finiteQubitDyckPairingPlan_chosenPair p i).2 = ↑i
 ho : ↑(finiteQubitDyckPairingPlan_partner p i) = (finiteQubitDyckPairingPlan_chosenPair p i).1
 hbad : q.1 < ↑i
 ⊢ q.1 = ↑i
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4821:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4821:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ↑(finiteQubitDyckPairingPlan_partner p j)
 case inr.intro
 w : DyckWord
@@ -1812,19 +1812,19 @@ hr : (finiteQubitDyckPairingPlan_chosenPair p j).2 = ↑j
 ho : ↑(finiteQubitDyckPairingPlan_partner p j) = (finiteQubitDyckPairingPlan_chosenPair p j).1
 hbad : r.1 < ↑j
 ⊢ r.1 = ↑j
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4826:6: type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4826:6: type mismatch
   ho
 has type
   ↑(finiteQubitDyckPairingPlan_partner p i) = (finiteQubitDyckPairingPlan_chosenPair p i).2 : Prop
 but is expected to have type
   q.2 = ↑(finiteQubitDyckPairingPlan_partner p i) : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4833:6: type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4833:6: type mismatch
   ho
 has type
   ↑(finiteQubitDyckPairingPlan_partner p j) = (finiteQubitDyckPairingPlan_chosenPair p j).2 : Prop
 but is expected to have type
   r.2 = ↑(finiteQubitDyckPairingPlan_partner p j) : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4841:4: type mismatch, term
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4841:4: type mismatch, term
   hij
 after simplification has type
   i < j : Prop
