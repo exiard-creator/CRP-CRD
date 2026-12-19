@@ -3385,8 +3385,7 @@ theorem finiteQubitDyckWordType_card_eq_choose_sub (k : Nat) :
           k * ((k + 1) * catalan k) := by ring
       _ = k * Nat.choose (2 * k) k := by rw [hcat]
       _ = Nat.choose (2 * k) (k + 1) * (k + 1) := by
-        rw [← hchoose]
-        ring
+        simpa [Nat.mul_comm] using hchoose.symm
       _ = (k + 1) * Nat.choose (2 * k) (k + 1) := by
         rw [Nat.mul_comm]
   have hmul_cancel := Nat.mul_left_cancel (by omega) hmul
@@ -3732,8 +3731,10 @@ theorem finiteQubitDyckPairingPlan_endpoints_lt_length
     finiteQubitDyckPairingPlan_pairs_endpoint_lt_length p q hq
   simp only [List.mem_cons, List.mem_singleton] at hxq
   rcases hxq with hleft | hright
-  · simpa [hleft] using hq'.1
-  · simpa [hright] using hq'.2
+  · rw [hleft]
+    exact hq'.1
+  · rw [hright]
+    exact hq'.2
 
 /-- After their prescribed shifts, the interior and exterior
 endpoint lists are disjoint. The interior endpoints are at most the
@@ -3784,7 +3785,7 @@ theorem finiteQubitList_nodup_map_of_injective
       intro hmem
       obtain ⟨b, hb, hEq⟩ := List.mem_map.mp hmem
       apply ha
-      exact List.mem_map.mpr ⟨b, hb, hf hEq⟩
+      exact List.mem_map.mpr ⟨b, hb, hf hEq.symm⟩
 
 /-- Concatenating two duplicate-free lists with disjoint membership
 preserves duplicate-freeness. -/
