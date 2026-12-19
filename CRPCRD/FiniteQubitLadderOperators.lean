@@ -4146,57 +4146,6 @@ theorem finiteQubitDyckPairingPlan_pairs_ordered
           omega
 
 
-/-- The selected partner is precisely the opposite endpoint of the
-selected pair. UNVERIFIED: pending the user's build. -/
-theorem finiteQubitDyckPairingPlan_partner_is_other_endpoint
-    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w)
-    (i : Fin (2 * w.semilength)) :
-    let q := finiteQubitDyckPairingPlan_chosenPair p i
-    (q.1 = i.1 ∧
-      (finiteQubitDyckPairingPlan_partner p i).1 = q.2) ∨
-    (q.2 = i.1 ∧
-      (finiteQubitDyckPairingPlan_partner p i).1 = q.1) := by
-  dsimp [finiteQubitDyckPairingPlan_partner]
-  have hq := finiteQubitDyckPairingPlan_chosenPair_spec p i
-  have hord :=
-    finiteQubitDyckPairingPlan_pairs_ordered p
-      (finiteQubitDyckPairingPlan_chosenPair p i) hq.1
-  rcases hq.2 with hleft | hright
-  · left
-    exact ⟨hleft, by simp [hleft]⟩
-  · right
-    have hneq :
-        (finiteQubitDyckPairingPlan_chosenPair p i).1 ≠ i.1 := by
-      intro heq
-      rw [heq, hright] at hord
-      omega
-    exact ⟨hright, by
-      simp [finiteQubitDyckPairingPlan_partner, hneq]⟩
-
-
-/-- The chosen partner is never the original position, since every
-pair in the plan has strictly increasing endpoints. -/
-theorem finiteQubitDyckPairingPlan_partner_ne_self
-    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w)
-    (i : Fin (2 * w.semilength)) :
-    (finiteQubitDyckPairingPlan_partner p i).1 ≠ i.1 := by
-  let q := finiteQubitDyckPairingPlan_chosenPair p i
-  have hqmem := (finiteQubitDyckPairingPlan_chosenPair_spec p i).1
-  have hord := finiteQubitDyckPairingPlan_pairs_ordered p q hqmem
-  have hother :=
-    finiteQubitDyckPairingPlan_partner_is_other_endpoint p i
-  dsimp [q] at hother
-  rcases hother with ⟨hleft, hpartner⟩ | ⟨hright, hpartner⟩
-  · intro h
-    have hq2 : q.2 = i.1 := hpartner.symm.trans h
-    rw [hleft, hq2] at hord
-    omega
-  · intro h
-    have hq1 : q.1 = i.1 := hpartner.symm.trans h
-    rw [hq1, hright] at hord
-    omega
-
-
 /-- A classically selected pair containing the given position. -/
 noncomputable def finiteQubitDyckPairingPlan_chosenPair
     {w : DyckWord} (p : FiniteQubitDyckPairingPlan w)
@@ -5104,4 +5053,56 @@ theorem finiteQubitPerfectPairingSinglet_catalan_family_dimension
         finiteQubitDyckWordType_card_eq_middleInvariant_finrank k hk
 
 end CRPCRD
+/-- The selected partner is precisely the opposite endpoint of the
+selected pair. UNVERIFIED: pending the user's build. -/
+theorem finiteQubitDyckPairingPlan_partner_is_other_endpoint
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w)
+    (i : Fin (2 * w.semilength)) :
+    let q := finiteQubitDyckPairingPlan_chosenPair p i
+    (q.1 = i.1 ∧
+      (finiteQubitDyckPairingPlan_partner p i).1 = q.2) ∨
+    (q.2 = i.1 ∧
+      (finiteQubitDyckPairingPlan_partner p i).1 = q.1) := by
+  dsimp [finiteQubitDyckPairingPlan_partner]
+  have hq := finiteQubitDyckPairingPlan_chosenPair_spec p i
+  have hord :=
+    finiteQubitDyckPairingPlan_pairs_ordered p
+      (finiteQubitDyckPairingPlan_chosenPair p i) hq.1
+  rcases hq.2 with hleft | hright
+  · left
+    exact ⟨hleft, by simp [hleft]⟩
+  · right
+    have hneq :
+        (finiteQubitDyckPairingPlan_chosenPair p i).1 ≠ i.1 := by
+      intro heq
+      rw [heq, hright] at hord
+      omega
+    exact ⟨hright, by
+      simp [finiteQubitDyckPairingPlan_partner, hneq]⟩
+
+
+/-- The chosen partner is never the original position, since every
+pair in the plan has strictly increasing endpoints. -/
+theorem finiteQubitDyckPairingPlan_partner_ne_self
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w)
+    (i : Fin (2 * w.semilength)) :
+    (finiteQubitDyckPairingPlan_partner p i).1 ≠ i.1 := by
+  let q := finiteQubitDyckPairingPlan_chosenPair p i
+  have hqmem := (finiteQubitDyckPairingPlan_chosenPair_spec p i).1
+  have hord := finiteQubitDyckPairingPlan_pairs_ordered p q hqmem
+  have hother :=
+    finiteQubitDyckPairingPlan_partner_is_other_endpoint p i
+  dsimp [q] at hother
+  rcases hother with ⟨hleft, hpartner⟩ | ⟨hright, hpartner⟩
+  · intro h
+    have hq2 : q.2 = i.1 := hpartner.symm.trans h
+    rw [hleft, hq2] at hord
+    omega
+  · intro h
+    have hq1 : q.1 = i.1 := hpartner.symm.trans h
+    rw [hq1, hright] at hord
+    omega
+
+
+
 
