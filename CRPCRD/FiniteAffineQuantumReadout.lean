@@ -209,10 +209,7 @@ theorem finiteAffineTrace_re_nonneg
   apply Finset.sum_nonneg
   intro i hi
   have h := hA.re_dotProduct_nonneg (Pi.single i (1 : ℂ))
-  have hdiag : 0 ≤ (A i i).re := by
-    simpa [Matrix.mulVec, dotProduct, Pi.single_apply] using h
-  simpa [Matrix.trace, Complex.re_sum] using
-    (Finset.sum_nonneg fun i hi => hdiag)
+  simpa [Matrix.mulVec, dotProduct, Pi.single_apply] using h
 
 /-- Every density-state value of a finite affine readout is a
 probability in [0,1]. The lower and upper bounds follow by applying
