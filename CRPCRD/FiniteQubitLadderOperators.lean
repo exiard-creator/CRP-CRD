@@ -3442,10 +3442,8 @@ theorem finiteQubitPerfectPairingSinglet_relation_zero_of_profiles_injective
         (∑ P ∈ l.support,
           l P * finiteQubitPerfectPairingSinglet P.1
             (finiteQubitPerfectPairingDyckWord Q.1)) = 0 := by
-      change (∑ P ∈ l.support,
-        l P • finiteQubitPerfectPairingSinglet P.1
-          (finiteQubitPerfectPairingDyckWord Q.1)) = 0 at hcoord
-      simpa [smul_eq_mul] using hcoord
+      simpa [Finsupp.linearCombination_apply, Finsupp.sum,
+        smul_eq_mul] using hcoord
     have hcollapse :
         (∑ P ∈ l.support,
           l P * finiteQubitPerfectPairingSinglet P.1
