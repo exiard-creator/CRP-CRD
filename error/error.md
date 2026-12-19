@@ -841,7 +841,7 @@ info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:173:7: The '∑ x in s, f x
 ∑ i ∈ l₁.support, l₁ i * finiteQubitWeightBasisVector i x.1
 info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:188:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
 ∑ i ∈ l₂.support, l₂ i * finiteQubitWeightBasisVector i x.1
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:225:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:225:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   finiteQubitWeightBasisVector x y
 case pos.h₀
 n m : ℕ
