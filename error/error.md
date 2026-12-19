@@ -583,9 +583,9 @@ hreal :
     ∑ x, ((finiteQubitLadderH (2 * k) (↑w) x).re * (↑w x).re + (finiteQubitLadderH (2 * k) (↑w) x).im * (↑w x).im)
 ⊢ 0 - (finiteQubitInnerProduct (2 * k) (finiteQubitLadderE (2 * k) ↑w) (finiteQubitLadderE (2 * k) ↑w)).re =
     ↑c * (finiteQubitInnerProduct (2 * k) ↑w ↑w).re
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1317:30: unknown identifier 'x'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1320:32: unknown identifier 'x'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1329:34: unknown identifier 'y'
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1317:30: unknown identifier 'x'
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1320:32: unknown identifier 'x'
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1329:34: unknown identifier 'y'
 [x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1428:61: unsolved goals
 k : ℕ
 x : FiniteQubitBitString (2 * k)
@@ -697,9 +697,9 @@ hright :
               0
             else if Function.update y ⟨2 * ↑j + 1, ⋯⟩ 1 ⟨2 * ↑l, ⋯⟩ = 0 then 1 else -1
       else 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1821:42: unknown identifier 'x'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1825:44: unknown identifier 'x'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1840:46: unknown identifier 'y'
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1821:42: unknown identifier 'x'
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1825:44: unknown identifier 'x'
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1840:46: unknown identifier 'y'
 [x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1954:17: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   0 • ?m
 k : ℕ
@@ -708,9 +708,9 @@ hE : finiteQubitLadderE (2 * k) ↑v = 0
 h : finiteQubitLadderH (2 * k) ↑v = ↑0 • ↑v
 hweight : finiteQubitWeightEigenvalue k k = 0
 ⊢ finiteQubitLadderH (2 * k) ↑v = 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1966:42: unknown identifier 'x'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1970:44: unknown identifier 'x'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1983:44: unknown identifier 'y'
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1966:42: unknown identifier 'x'
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1970:44: unknown identifier 'x'
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1983:44: unknown identifier 'y'
 [x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2095:19: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   0 • ?m
 k : ℕ
