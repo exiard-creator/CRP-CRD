@@ -1532,10 +1532,17 @@ theorem finiteQubitStandardPairingSinglet_conditional_sign_flip
     k (Function.update y i₁ 0) j
   dsimp [i₀, i₁] at hleft hright
   rw [hleft, hright]
-  rw [finiteQubitStandardPairingSinglet_restFactors_update_left
-      k y j (0 : Fin 2)]
-  rw [finiteQubitStandardPairingSinglet_restFactors_update_right
-      k y j (0 : Fin 2)]
+  have hrestLeft :=
+    finiteQubitStandardPairingSinglet_restFactors_update_left
+      (k := k) (x := y) (j := j) (a := (0 : Fin 2))
+  have hrestRight :=
+    finiteQubitStandardPairingSinglet_restFactors_update_right
+      (k := k) (x := y) (j := j) (a := (0 : Fin 2))
+  -- Normalize the coordinate constructors in the goal before applying
+  -- the product equalities; the earlier direct rewrite left their Fin
+  -- indices in a different elaborated form.
+  simpa only [Fin.val_mk] using hrestLeft
+  rw [hrestLeft, hrestRight]
   change
     (if y i₀ = 1 then
       (if Function.update y i₀ 0 i₀ =
@@ -1581,10 +1588,16 @@ theorem finiteQubitStandardPairingSinglet_E_conditional_sign_flip
     k (Function.update y i₁ 1) j
   dsimp [i₀, i₁] at hleft hright
   rw [hleft, hright]
-  rw [finiteQubitStandardPairingSinglet_restFactors_update_left
-      k y j (1 : Fin 2)]
-  rw [finiteQubitStandardPairingSinglet_restFactors_update_right
-      k y j (1 : Fin 2)]
+  have hrestLeft :=
+    finiteQubitStandardPairingSinglet_restFactors_update_left
+      (k := k) (x := y) (j := j) (a := (1 : Fin 2))
+  have hrestRight :=
+    finiteQubitStandardPairingSinglet_restFactors_update_right
+      (k := k) (x := y) (j := j) (a := (1 : Fin 2))
+  -- Keep the update value explicit and normalize Fin constructors before
+  -- rewriting the two remaining-factor products.
+  simpa only [Fin.val_mk] using hrestLeft
+  rw [hrestLeft, hrestRight]
   change
     (if y i₀ = 0 then
       (if Function.update y i₀ 1 i₀ =
@@ -2826,13 +2839,20 @@ theorem finiteQubitDyckPrefixZeroCount_succ
         omega
       by_cases hzero : w i = 0
       · simp only [hzero, if_pos, Finset.mem_filter, Finset.mem_univ,
-          true_and, Finset.mem_insert, hji]
-        constructor <;> intro h <;> rcases h with ⟨hbound, hbit⟩ <;>
-          exact ⟨by omega, hbit⟩
+          true_and, Finset.mem_insert]
+        constructor
+        · rintro ⟨hbound, hbit⟩
+          exact Or.inr ⟨by dsimp [t₀, t₁] at *; omega, hbit⟩
+        · rintro (heq | ⟨hbound, hbit⟩)
+          · exact False.elim (hji heq)
+          · exact ⟨by dsimp [t₀, t₁] at *; omega, hbit⟩
       · simp only [hzero, if_neg, Finset.mem_filter, Finset.mem_univ,
           true_and]
-        constructor <;> intro h <;> rcases h with ⟨hbound, hbit⟩ <;>
-          exact ⟨by omega, hbit⟩
+        constructor
+        · rintro ⟨hbound, hbit⟩
+          exact ⟨by dsimp [t₀, t₁] at *; omega, hbit⟩
+        · rintro ⟨hbound, hbit⟩
+          exact ⟨by dsimp [t₀, t₁] at *; omega, hbit⟩
   change
     (Finset.univ.filter
       (fun j : Fin (2 * k) => j.val < t₁.val ∧ w j = 0)).card =
@@ -4723,10 +4743,15 @@ theorem finiteQubitDyckPairingPlan_left_endpoints_eq_uPositions
       rw [finiteQubitListPositionsOf_append]
       rw [finiteQubitListPositionsOf_append]
       rw [finiteQubitListPositionsOf_append]
-      rw [finiteQubitListPositionsOf_shift]
-      rw [finiteQubitListPositionsOf_shift]
-      simp only [List.map_map, Function.comp_def, Nat.add_assoc,
-        Nat.add_comm, Nat.add_left_comm]
+      -- Target the two shifted sublists explicitly.  An unqualified rw
+      -- can select the leading singleton's offset-zero occurrence instead.
+      simp only [Nat.zero_add, Nat.add_assoc]
+      rw [finiteQubitListPositionsOf_shift
+        DyckStep.U 1 insideWord.toList]
+      rw [finiteQubitListPositionsOf_shift
+        DyckStep.U (insideWord.toList.length + 2) outsideWord.toList]
+      simp [finiteQubitListPositionsOf, List.map_map, Function.comp_def,
+        Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
 
 
 
