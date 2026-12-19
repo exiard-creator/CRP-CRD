@@ -366,11 +366,14 @@ theorem finiteAffineReadout_functional_unique_of_pure
       R.functional (Matrix.stdBasisMatrix i j 1) =
         S.functional (Matrix.stdBasisMatrix i j 1) := by
     rw [finiteMatrixUnit_polarization]
+    have h₁ := h (Pi.single i (1 : ℂ) + Pi.single j (1 : ℂ))
+    have h₂ := h (Pi.single i (1 : ℂ) - Pi.single j (1 : ℂ))
+    have h₃ := h (Pi.single i (1 : ℂ) + Complex.I • Pi.single j (1 : ℂ))
+    have h₄ := h (Pi.single i (1 : ℂ) - Complex.I • Pi.single j (1 : ℂ))
     simp only [map_smul, map_add, map_sub]
-    rw [h (Pi.single i (1 : ℂ) + Pi.single j (1 : ℂ)),
-      h (Pi.single i (1 : ℂ) - Pi.single j (1 : ℂ)),
-      h (Pi.single i (1 : ℂ) + Complex.I • Pi.single j (1 : ℂ)),
-      h (Pi.single i (1 : ℂ) - Complex.I • Pi.single j (1 : ℂ))]
+    linear_combination (1 / 4 : ℂ) * h₁ -
+      (1 / 4 : ℂ) * h₂ + (Complex.I / 4) * h₃ -
+      (Complex.I / 4) * h₄
   have hunit :
       Matrix.stdBasisMatrix i j (A i j) =
         (A i j) • Matrix.stdBasisMatrix i j 1 := by
