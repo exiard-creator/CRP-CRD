@@ -3305,17 +3305,20 @@ pairwise distinct are linearly independent. The proof uses the
 triangular support property: a maximal profile in the support of a
 putative relation has a Dyck-word coordinate receiving a contribution
 from no other supported profile. -/
-theorem finiteQubitPerfectPairingSinglet_linearIndependent_of_profiles_injective
+/-- A finite linear relation among paired singlets with distinct
+Dyck-prefix profiles has all coefficients zero. -/
+theorem finiteQubitPerfectPairingSinglet_relation_zero_of_profiles_injective
     {k : Nat} (S : Finset (FiniteQubitPerfectPairing k))
     (_hnc : ∀ P ∈ S, finiteQubitPerfectPairingNoncrossing P)
     (hprofiles : Function.Injective
       (fun P : {P // P ∈ S} =>
-        finiteQubitPerfectPairingDyckPrefixProfile P.1)) :
-    LinearIndependent ℂ
-      (fun P : {P // P ∈ S} =>
-        finiteQubitPerfectPairingSinglet P.1) := by
+        finiteQubitPerfectPairingDyckPrefixProfile P.1))
+    (l : {P // P ∈ S} →₀ ℂ)
+    (hl : (Finsupp.linearCombination ℂ
+      (fun P : {P // P ∈ S} => finiteQubitPerfectPairingSinglet P.1) l) = 0) :
+    l = 0 := by
   classical
-  intro l hl
+  intro hl
   by_cases hsupp : l.support.Nonempty
   · let profiles : Finset (Fin (2 * k + 1) → Nat) :=
       l.support.image
@@ -3351,8 +3354,8 @@ theorem finiteQubitPerfectPairingSinglet_linearIndependent_of_profiles_injective
         have hq_le_p : ∀ t : Fin (2 * k + 1),
             q t ≤ finiteQubitPerfectPairingDyckPrefixProfile P.1 t := by
           intro t
-          simpa [hQprofile, finiteQubitPerfectPairingDyckLE,
-            finiteQubitPerfectPairingDyckPrefixProfile] using hdominates t
+          rw [← hQprofile]
+          exact hdominates t
         have hp_le_q : ∀ t : Fin (2 * k + 1),
             finiteQubitPerfectPairingDyckPrefixProfile P.1 t ≤ q t :=
           hqmax
@@ -3381,8 +3384,10 @@ theorem finiteQubitPerfectPairingSinglet_linearIndependent_of_profiles_injective
         (∑ P ∈ l.support,
           l P * finiteQubitPerfectPairingSinglet P.1
             (finiteQubitPerfectPairingDyckWord Q.1)) = 0 := by
-      simpa [Finsupp.linearCombination_apply, Finsupp.sum_apply,
-        smul_eq_mul] using hcoord
+      change (∑ P ∈ l.support,
+        l P • finiteQubitPerfectPairingSinglet P.1
+          (finiteQubitPerfectPairingDyckWord Q.1)) = 0 at hcoord
+      simpa [smul_eq_mul] using hcoord
     have hcollapse :
         (∑ P ∈ l.support,
           l P * finiteQubitPerfectPairingSinglet P.1
@@ -3404,6 +3409,30 @@ theorem finiteQubitPerfectPairingSinglet_linearIndependent_of_profiles_injective
     by_contra hP
     have hmem : P ∈ l.support := Finsupp.mem_support_iff.mpr hP
     simpa [hempty] using hmem
+
+/-- Noncrossing paired singlets whose Dyck-prefix profiles are
+pairwise distinct are linearly independent. -/
+theorem finiteQubitPerfectPairingSinglet_linearIndependent_of_profiles_injective
+    {k : Nat} (S : Finset (FiniteQubitPerfectPairing k))
+    (_hnc : ∀ P ∈ S, finiteQubitPerfectPairingNoncrossing P)
+    (hprofiles : Function.Injective
+      (fun P : {P // P ∈ S} =>
+        finiteQubitPerfectPairingDyckPrefixProfile P.1)) :
+    LinearIndependent ℂ
+      (fun P : {P // P ∈ S} =>
+        finiteQubitPerfectPairingSinglet P.1) := by
+  classical
+  intro l₁ l₂ h
+  have hdiff :
+      (Finsupp.linearCombination ℂ
+        (fun P : {P // P ∈ S} => finiteQubitPerfectPairingSinglet P.1)
+        (l₁ - l₂)) = 0 := by
+    rw [map_sub, h]
+    simp
+  exact sub_eq_zero.mp
+    (finiteQubitPerfectPairingSinglet_relation_zero_of_profiles_injective
+      S _hnc hprofiles (l₁ - l₂) hdiff)
+
 
 
 /-! ### Finite Dyck-word type and Catalan cardinality
