@@ -1104,17 +1104,15 @@ theorem finiteQubitLadder_commutator_term
         funext t
         by_cases hti : t = i <;> simp [Function.update, hti, h]
       simp [h, Function.update, hu]
-  · by_cases hi : x i = 0
-    · by_cases hj : x j = 1
+  · rcases finiteQubitFinTwo_eq_zero_or_one (x i) with hi0 | hi1
+    · rcases finiteQubitFinTwo_eq_zero_or_one (x j) with hj0 | hj1
+      · simp [Function.update, hi0, hj0, hij, Ne.symm hij]
       · have hterm := finiteQubitLadder_offDiagonal_term_eq
-          v x i j hij hi hj
-        simp [hij, hterm]
-      · rcases finiteQubitFinTwo_eq_zero_or_one (x i) with hi' | hi'
-        <;> rcases finiteQubitFinTwo_eq_zero_or_one (x j) with hj' | hj'
-        <;> simp [Function.update, hi, hj, hi', hj', hij, Ne.symm hij]
-    · rcases finiteQubitFinTwo_eq_zero_or_one (x i) with hi' | hi'
-      <;> rcases finiteQubitFinTwo_eq_zero_or_one (x j) with hj' | hj'
-      <;> simp [Function.update, hi, hj, hi', hj', hij, Ne.symm hij]
+          v x i j hij hi0 hj1
+        simp [hi0, hj1, hterm]
+    · rcases finiteQubitFinTwo_eq_zero_or_one (x j) with hj0 | hj1
+      · simp [Function.update, hi1, hj0, hij, Ne.symm hij]
+      · simp [Function.update, hi1, hj1, hij, Ne.symm hij]
 
 /-- Summing the pairwise commutator terms over the inner site index
 leaves only the diagonal term at the outer site. -/
