@@ -95,7 +95,7 @@ theorem finiteAffineReadout_trace_representation
     R.functional A =
         R.functional
           (∑ i, ∑ j, Matrix.stdBasisMatrix i j (A i j)) := by
-            rw [Matrix.matrix_eq_sum_stdBasisMatrix]
+            exact congrArg R.functional (Matrix.matrix_eq_sum_stdBasisMatrix A)
     _ = ∑ i, ∑ j, R.functional
           (Matrix.stdBasisMatrix i j (A i j)) := by
             simp only [map_sum]
@@ -113,7 +113,7 @@ theorem finiteAffineReadout_trace_representation
             rw [hunit, map_smul]
             simp only [smul_eq_mul]
     _ = Matrix.trace (A * finiteAffineReadoutEffect R) := by
-      simp only [Matrix.trace, Matrix.mul_apply, finiteAffineReadoutEffect]
+      simp [Matrix.trace, Matrix.mul_apply, finiteAffineReadoutEffect, Finset.mul_sum]
 
 /-- The representing matrix is Hermitian, as forced by
 star-compatibility of the scalar readout. -/
@@ -151,9 +151,9 @@ theorem finiteTrace_rankOne_mul
           intro j hj
           ring
     _ = ∑ i, star ψ i * (∑ j, E i j * ψ j) := by
-          rw [Finset.mul_sum]
           apply Finset.sum_congr rfl
           intro i hi
+          rw [Finset.mul_sum]
           apply Finset.sum_congr rfl
           intro j hj
           ring
@@ -195,11 +195,8 @@ theorem finiteAffineReadoutEffect_complement_posSemidef
       sub_mul, Finset.sum_sub_distrib]
     have hsingle :
         (∑ x, (if i = x then (1 : ℂ) else 0) * ψ x) = ψ i := by
-      rw [Finset.sum_eq_single i]
-      · simp
-      · intro x hx hxi
-        simp [hxi]
-      · simp
+      classical
+      simp [Finset.sum_ite_eq']
     rw [hsingle]
   have hsub :
       dotProduct (star ψ)
@@ -345,13 +342,15 @@ theorem finiteMatrixUnit_polarization
   by_cases hij : i = j
   · subst j
     ext a b
-    simp [Matrix.vecMulVec, Matrix.stdBasisMatrix, Pi.single_apply] <;> ring
+    simp [Matrix.vecMulVec, Matrix.stdBasisMatrix, Pi.single_apply,
+      Complex.star_def] <;> ring
   · have hji : j ≠ i := Ne.symm hij
     ext a b
     by_cases hai : a = i <;> by_cases haj : a = j <;>
       by_cases hbi : b = i <;> by_cases hbj : b = j <;>
       simp [Matrix.vecMulVec, Matrix.stdBasisMatrix,
-        Pi.single_apply, hai, haj, hbi, hbj, hij, hji] <;> ring
+        Pi.single_apply, Complex.star_def, hai, haj, hbi, hbj,
+        hij, hji] <;> ring
 
 /-- Two complex-linear readouts agreeing on every pure rank-one
 projector agree on every matrix. This is the finite-dimensional
@@ -364,7 +363,8 @@ theorem finiteAffineReadout_functional_unique_of_pure
     R.functional = S.functional := by
   apply LinearMap.ext
   intro A
-  rw [Matrix.matrix_eq_sum_stdBasisMatrix A]
+  have hA := Matrix.matrix_eq_sum_stdBasisMatrix A
+  rw [hA]
   simp only [map_sum]
   apply Finset.sum_congr rfl
   intro i hi
@@ -376,8 +376,10 @@ theorem finiteAffineReadout_functional_unique_of_pure
     rw [finiteMatrixUnit_polarization]
     have h₁ := h (Pi.single i (1 : ℂ) + Pi.single j (1 : ℂ))
     have h₂ := h (Pi.single i (1 : ℂ) - Pi.single j (1 : ℂ))
-    have h₃ := h (Pi.single i (1 : ℂ) + Complex.I • Pi.single j (1 : ℂ))
-    have h₄ := h (Pi.single i (1 : ℂ) - Complex.I • Pi.single j (1 : ℂ))
+    have h₃ := h ((Pi.single i (1 : ℂ) : ι → ℂ) +
+      Complex.I • (Pi.single j (1 : ℂ) : ι → ℂ))
+    have h₄ := h ((Pi.single i (1 : ℂ) : ι → ℂ) -
+      Complex.I • (Pi.single j (1 : ℂ) : ι → ℂ))
     simp only [map_smul, map_add, map_sub]
     linear_combination (1 / 4 : ℂ) * h₁ -
       (1 / 4 : ℂ) * h₂ + (Complex.I / 4) * h₃ -
