@@ -77,7 +77,6 @@ theorem finiteAffineQuantumReadout_affine
       t * (R.functional ρ.matrix).re +
         (1 - t) * (R.functional σ.matrix).re := by
   simp [map_add, map_smul, smul_eq_mul, Complex.re_ofReal_mul]
-  ring
 
 /-- Matrix reconstructed from the linear readout on matrix units.
 The transposed matrix-unit index is chosen for the trace pairing
@@ -201,7 +200,7 @@ theorem finiteAffineQuantumReadoutValue_mem_Icc
   let S := (finiteAffineReadoutEffect_posSemidef R).sqrt
   have hSρS : Matrix.PosSemidef (S * ρ.matrix * S) := by
     have h := ρ.positive.mul_mul_conjTranspose_same S
-    simpa [S, (finiteAffineReadoutEffect_posSemidef R).sqrt.isHermitian.eq]
+    simpa [S, (finiteAffineReadoutEffect_posSemidef R).posSemidef_sqrt.isHermitian.eq]
       using h
   have hLower : 0 ≤ (Matrix.trace (ρ.matrix * E)).re := by
     have htrace :
@@ -226,7 +225,7 @@ theorem finiteAffineQuantumReadoutValue_mem_Icc
           ((finiteAffineReadoutEffect_complement_posSemidef R).sqrt)) := by
     have h := ρ.positive.mul_mul_conjTranspose_same
       (finiteAffineReadoutEffect_complement_posSemidef R).sqrt
-    simpa [(finiteAffineReadoutEffect_complement_posSemidef R).sqrt.isHermitian.eq]
+    simpa [(finiteAffineReadoutEffect_complement_posSemidef R).posSemidef_sqrt.isHermitian.eq]
       using h
   have hUpperTrace :
       0 ≤ (Matrix.trace (ρ.matrix * (1 - E))).re := by
@@ -304,7 +303,7 @@ theorem finiteMatrixUnit_polarization
     by_cases hbi : b = i <;> by_cases hbj : b = j <;>
     simp [Matrix.vecMulVec, Matrix.stdBasisMatrix,
       Pi.single_apply, hai, haj, hbi, hbj,
-      Complex.I_mul, Complex.mul_I] <;> ring
+      Complex.I_mul, Complex.mul_re, Complex.mul_im] <;> ring
 
 /-- Two complex-linear readouts agreeing on every pure rank-one
 projector agree on every matrix. This is the finite-dimensional
