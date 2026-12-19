@@ -957,8 +957,6 @@ theorem finiteQubitLadderHE_commutator
     Pi.smul_apply, smul_eq_mul]
   simp_rw [Finset.mul_sum]
   rw [← Finset.sum_sub_distrib]
-  change _ = (2 : ℂ) *
-    ∑ i : Fin n, (if x i = 0 then v (Function.update x i 1) else 0)
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i hi
@@ -1007,8 +1005,6 @@ theorem finiteQubitLadderHF_commutator
     Pi.smul_apply, smul_eq_mul]
   simp_rw [Finset.mul_sum]
   rw [← Finset.sum_sub_distrib]
-  change _ = (-2 : ℂ) *
-    ∑ i : Fin n, (if x i = 1 then v (Function.update x i 0) else 0)
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i hi
@@ -1118,7 +1114,8 @@ theorem finiteQubitLadder_commutator_term
         have hij' : Function.update x j 0 i = 0 := by
           simp [Function.update, hij, hi0]
         rw [if_pos hi0, if_pos hji, if_pos hj1, if_pos hij']
-        exact congrArg v (finiteQubit_update_comm x i j hij 1 0)
+        rw [finiteQubit_update_comm x i j hij 1 0]
+        simp
     · rcases finiteQubitFinTwo_eq_zero_or_one (x j) with hj0 | hj1
       · simp [Function.update, hi1, hj0, hij, Ne.symm hij]
       · simp [Function.update, hi1, hj1, hij, Ne.symm hij]
@@ -1300,8 +1297,7 @@ theorem finiteQubitLadderF_injective_on_weight
     have hreal := congrArg Complex.re hid
     rw [hF] at hreal
     rw [hscalar] at hreal
-    simp [finiteQubitInnerProduct] at hreal
-    exact hreal
+    simpa only [Complex.sub_re, Complex.zero_re] using hreal
   have hEnonneg :
       0 ≤ (finiteQubitInnerProduct (2 * k)
         (finiteQubitLadderE (2 * k) w.1)
@@ -1327,10 +1323,10 @@ theorem finiteQubitLadderF_injective_on_weight
       (finiteQubitInnerProduct (2 * k) w.1 w.1).re = 0 := by
     exact (mul_eq_zero.mp hprod_zero).resolve_left (ne_of_gt hcpos)
   have hsum :
-      (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString (2 * k))),
+      (∑ x : FiniteQubitBitString (2 * k),
         (w.1 x).re ^ 2 + (w.1 x).im ^ 2) = 0 := by
     calc
-      (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString (2 * k))),
+      (∑ x : FiniteQubitBitString (2 * k),
           (w.1 x).re ^ 2 + (w.1 x).im ^ 2) =
         (finiteQubitInnerProduct (2 * k) w.1 w.1).re :=
           (finiteQubitInnerProduct_self_re (2 * k) w.1).symm
@@ -1339,7 +1335,7 @@ theorem finiteQubitLadderF_injective_on_weight
       w.1 x = 0 := by
     have hle :
         (w.1 x).re ^ 2 + (w.1 x).im ^ 2 ≤
-          ∑ y ∈ (Finset.univ : Finset (FiniteQubitBitString (2 * k))),
+          ∑ y : FiniteQubitBitString (2 * k),
             (w.1 y).re ^ 2 + (w.1 y).im ^ 2 :=
       Finset.single_le_sum
         (fun y hy => add_nonneg (sq_nonneg _) (sq_nonneg _))
@@ -1831,11 +1827,11 @@ theorem finiteQubitLadderEF_injective_on_weight
         (finiteQubitLadderF (2 * k) w.1) = 0 := by
     simpa [finiteQubitInnerProduct] using hadj.symm
   have hsum :
-      (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString (2 * k))),
+      (∑ x : FiniteQubitBitString (2 * k),
         (finiteQubitLadderF (2 * k) w.1 x).re ^ 2 +
           (finiteQubitLadderF (2 * k) w.1 x).im ^ 2) = 0 := by
     calc
-      (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString (2 * k))),
+      (∑ x : FiniteQubitBitString (2 * k),
           (finiteQubitLadderF (2 * k) w.1 x).re ^ 2 +
             (finiteQubitLadderF (2 * k) w.1 x).im ^ 2) =
         (finiteQubitInnerProduct (2 * k)
@@ -1850,7 +1846,7 @@ theorem finiteQubitLadderEF_injective_on_weight
     have hle :
         (finiteQubitLadderF (2 * k) w.1 x).re ^ 2 +
           (finiteQubitLadderF (2 * k) w.1 x).im ^ 2 ≤
-          ∑ y ∈ (Finset.univ : Finset (FiniteQubitBitString (2 * k))),
+          ∑ y : FiniteQubitBitString (2 * k),
             (finiteQubitLadderF (2 * k) w.1 y).re ^ 2 +
               (finiteQubitLadderF (2 * k) w.1 y).im ^ 2 :=
       Finset.single_le_sum
@@ -1975,11 +1971,11 @@ theorem finiteQubitLadderE_zero_implies_F_zero_on_middle_weight
         (finiteQubitLadderF (2 * k) v.1) = 0 := by
     simpa [finiteQubitInnerProduct] using hid
   have hsum :
-      (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString (2 * k))),
+      (∑ x : FiniteQubitBitString (2 * k),
         (finiteQubitLadderF (2 * k) v.1 x).re ^ 2 +
           (finiteQubitLadderF (2 * k) v.1 x).im ^ 2) = 0 := by
     calc
-      (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString (2 * k))),
+      (∑ x : FiniteQubitBitString (2 * k),
           (finiteQubitLadderF (2 * k) v.1 x).re ^ 2 +
             (finiteQubitLadderF (2 * k) v.1 x).im ^ 2) =
         (finiteQubitInnerProduct (2 * k)
@@ -1992,7 +1988,7 @@ theorem finiteQubitLadderE_zero_implies_F_zero_on_middle_weight
   have hle :
       (finiteQubitLadderF (2 * k) v.1 x).re ^ 2 +
         (finiteQubitLadderF (2 * k) v.1 x).im ^ 2 ≤
-        ∑ y ∈ (Finset.univ : Finset (FiniteQubitBitString (2 * k))),
+        ∑ y : FiniteQubitBitString (2 * k),
           (finiteQubitLadderF (2 * k) v.1 y).re ^ 2 +
             (finiteQubitLadderF (2 * k) v.1 y).im ^ 2 :=
     Finset.single_le_sum
@@ -2376,7 +2372,7 @@ theorem finiteQubitPerfectPairingSinglet_eq_relabelled_standard
       ⟨2 * j.val + 1, by omega⟩ := by
     apply Fin.ext
     simp [finiteQubitPairingIndexEquiv_apply]
-  simp [h0, h1, finiteQubitPerfectPairingSiteEquiv_apply]
+  simp [h0, h1, finiteQubitPerfectPairingSiteEquiv_apply] <;> omega
 
 /-- Every nonzero component of an arbitrary paired singlet has
 exactly k zero bits and k one bits. -/
@@ -2805,7 +2801,8 @@ theorem finiteQubitDyckPrefixZeroCount_succ
         exact Fin.ext hval
       have hlt : j.val < i.val + 1 ↔ j.val < i.val := by
         omega
-      simp [t₀, t₁, hji, hval, hlt, Finset.mem_filter]
+      simp [t₀, t₁, hji, hval, hlt, Finset.mem_filter,
+        Fin.lt_iff_val_lt_val]
   change
     (Finset.univ.filter
       (fun j : Fin (2 * k) => j.val < t₁.val ∧ w j = 0)).card =
@@ -2959,8 +2956,25 @@ theorem finiteQubitPerfectPairingSinglet_partner_bits_ne
         ⟨2 * j.val, by omega⟩) ≠
       x (finiteQubitPerfectPairingSiteEquiv P
         ⟨2 * j.val + 1, by omega⟩) at hpair'
-    rw [← h0, ← h1] at hpair'
-    simpa [finiteQubitPerfectPairingSiteEquiv] using hpair'
+    have hs0 :
+        finiteQubitPerfectPairingSiteEquiv P
+            (⟨2 * j.val, by omega⟩ : Fin (2 * k)) =
+          P.indexEquiv (j, 0) := by
+      change P.indexEquiv
+        ((finiteQubitPairingIndexEquiv k).symm
+          (⟨2 * j.val, by omega⟩ : Fin (2 * k))) =
+          P.indexEquiv (j, 0)
+      rw [← h0, Equiv.symm_apply_apply]
+    have hs1 :
+        finiteQubitPerfectPairingSiteEquiv P
+            (⟨2 * j.val + 1, by omega⟩ : Fin (2 * k)) =
+          P.indexEquiv (j, 1) := by
+      change P.indexEquiv
+        ((finiteQubitPairingIndexEquiv k).symm
+          (⟨2 * j.val + 1, by omega⟩ : Fin (2 * k))) =
+          P.indexEquiv (j, 1)
+      rw [← h1, Equiv.symm_apply_apply]
+    simpa [hs0, hs1] using hpair'
   rw [← hi]
   fin_cases b
   · simpa [finiteQubitPerfectPairingPartner] using hpair'
@@ -3097,7 +3111,7 @@ theorem finiteQubitPerfectPairingNoncrossing_partner_inside_interval
   · by_contra hnot
     have hlt :
         finiteQubitPerfectPairingPartner P x < i :=
-      lt_of_not_ge hnot
+      lt_of_le_of_ne (le_of_not_gt hnot) (Ne.symm hpx_ne_i)
     apply hnc
     have hpxx := finiteQubitPerfectPairingPartner_involutive P x
     exact ⟨finiteQubitPerfectPairingPartner P x, i,
@@ -3107,7 +3121,7 @@ theorem finiteQubitPerfectPairingNoncrossing_partner_inside_interval
   · by_contra hnot
     have hlt :
         j < finiteQubitPerfectPairingPartner P x :=
-      lt_of_not_ge hnot
+      lt_of_le_of_ne (le_of_not_gt hnot) (Ne.symm hpx_ne_j)
     apply hnc
     exact ⟨i, x, hix,
       by simpa [hp] using hxj,
@@ -3143,7 +3157,7 @@ theorem finiteQubitPerfectPairingNoncrossing_partner_preserves_closed_interval
       finiteQubitPerfectPairingPartner P x ≤ j := by
   by_cases hxi : x = i
   · subst x
-    exact ⟨by simpa [hp] using le_of_lt hij, le_rfl⟩
+    exact ⟨le_of_lt hij, by simpa [hp] using le_rfl⟩
   · by_cases hxj' : x = j
     · subst x
       have hpj :
@@ -3461,14 +3475,12 @@ theorem finiteQubitPerfectPairingSinglet_relation_zero_of_profiles_injective
             (finiteQubitPerfectPairingDyckWord Q.1)) =
           l Q * finiteQubitPerfectPairingSinglet Q.1
             (finiteQubitPerfectPairingDyckWord Q.1) := by
-      rw [Finset.sum_eq_single Q]
-      · simp
-      · intro P hP hPQ
-        exact hterm_zero P hP hPQ
-      · intro hQnot
-        exact (hQnot hQsupport).elim
+      exact Finset.sum_eq_single_of_mem Q hQsupport
+        (by
+          intro P hP hPQ
+          exact hterm_zero P hP hPQ)
     rw [hcollapse] at hsum
-    exact (mul_ne_zero hQcoeff hQsinglet) hsum
+    exact False.elim ((mul_ne_zero hQcoeff hQsinglet) hsum)
   · have hempty : l.support = ∅ :=
       Finset.not_nonempty_iff_eq_empty.mp hsupp
     apply Finsupp.ext
@@ -3824,6 +3836,7 @@ theorem finiteQubitDyckPairingPlan_pairs_endpoint_lt_length
       simp only [List.length_append, List.length_cons,
         List.length_nil] at hlen
       let insideWord := finiteQubitDyckWordInsidePart w
+      let outsideWord := finiteQubitDyckWordOutsidePart w
       have hparts :
           w.toList.length =
             insideWord.toList.length + outsideWord.toList.length + 2 := by
@@ -3996,7 +4009,7 @@ theorem finiteQubitList_nodup_append_of_disjoint
       change (a :: (xs ++ ys)).Nodup
       simp only [List.nodup_cons]
       rcases hxs with ⟨ha, hxs⟩
-      refine ⟨?_, ih hxs hys ?_⟩
+      refine ⟨?_, ih hxs ?_⟩
       · intro hmem
         rcases List.mem_append.mp hmem with hmem | hmem
         · exact ha hmem
@@ -5022,17 +5035,23 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_noncrossing
     rcases hqother with ⟨hl, ho⟩ | ⟨hr, ho⟩
     · exact hl
     · have hbad : q.1 < q.2 := hqord
-      have hbad' : q.1 < i.val := by simpa [hr] using hbad
+      have hbad' : q.1 < i.val := by
+        rw [hr] at hbad
+        exact hbad
       have hpartner' : i.val < q.1 := by
-        simpa [ho] using hpartner_i_gt
+        rw [ho] at hpartner_i_gt
+        exact hpartner_i_gt
       omega
   have hrleft : r.1 = j.val := by
     rcases hrother with ⟨hl, ho⟩ | ⟨hr, ho⟩
     · exact hl
     · have hbad : r.1 < r.2 := hrord
-      have hbad' : r.1 < j.val := by simpa [hr] using hbad
+      have hbad' : r.1 < j.val := by
+        rw [hr] at hbad
+        exact hbad
       have hpartner' : j.val < r.1 := by
-        simpa [ho] using hpartner_j_gt
+        rw [ho] at hpartner_j_gt
+        exact hpartner_j_gt
       omega
   have hqright :
       q.2 = (finiteQubitDyckPairingPlan_partner p i).val := by
