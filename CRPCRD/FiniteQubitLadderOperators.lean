@@ -1014,8 +1014,7 @@ theorem finiteQubitLadderEF_doubleSum
             v (Function.update (Function.update x i 1) j 0)
           else 0
         else 0 := by
-  unfold finiteQubitLadderE finiteQubitLadderF
-  rfl
+  simp only [finiteQubitLadderE, finiteQubitLadderF]
 
 /-- Expand F(E v) at a component into its ordered pair of site indices. -/
 theorem finiteQubitLadderFE_doubleSum
@@ -1028,8 +1027,7 @@ theorem finiteQubitLadderFE_doubleSum
             v (Function.update (Function.update x j 0) i 1)
           else 0
         else 0 := by
-  unfold finiteQubitLadderE finiteQubitLadderF
-  rfl
+  simp only [finiteQubitLadderE, finiteQubitLadderF]
 
 /-- For distinct sites, the mixed zero/one transition in E(F v)
 equals the corresponding transition in F(E v). This is the
@@ -1169,15 +1167,34 @@ theorem finiteQubitLadderEF_commutator
       finiteQubitLadderF n (finiteQubitLadderE n v) =
         finiteQubitLadderH n v := by
   funext x
-  simp only [Pi.sub_apply]
+  change
+    finiteQubitLadderE n (finiteQubitLadderF n v) x -
+      finiteQubitLadderF n (finiteQubitLadderE n v) x =
+        finiteQubitLadderH n v x
   rw [finiteQubitLadderEF_doubleSum, finiteQubitLadderFE_doubleSum]
+  -- Put both compositions in the same outer/inner index order.
   conv_lhs => arg 2; rw [Finset.sum_comm]
   rw [← Finset.sum_sub_distrib]
-  apply Finset.sum_congr rfl
-  intro i hi
-  rw [← Finset.sum_sub_distrib]
-  rw [finiteQubitLadder_commutator_inner_sum (v := v) (x := x) i]
-  exact finiteQubitLadder_diagonal_sum (v := v) (x := x)
+  calc
+    (∑ i : Fin n, ∑ j : Fin n,
+      ((if x i = 0 then
+          if Function.update x i 1 j = 1 then
+            v (Function.update (Function.update x i 1) j 0)
+          else 0
+        else 0) -
+       (if x j = 1 then
+          if Function.update x j 0 i = 0 then
+            v (Function.update (Function.update x j 0) i 1)
+          else 0
+        else 0))) =
+      ∑ i : Fin n,
+        (if x i = 0 then v x else if x i = 1 then -v x else 0) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          exact finiteQubitLadder_commutator_inner_sum
+            (v := v) (x := x) i
+    _ = finiteQubitLadderH n v x := by
+          exact finiteQubitLadder_diagonal_sum (v := v) (x := x)
 
 
 /-- The norm identity associated with the E/F adjoint pair:
