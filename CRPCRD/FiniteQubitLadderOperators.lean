@@ -4792,53 +4792,41 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_noncrossing
     finiteQubitDyckPairingPlan_toPerfectPairing_partner_eq p i
   have hpj :=
     finiteQubitDyckPairingPlan_toPerfectPairing_partner_eq p j
+  have hpartner_i_gt :
+      i.val < (finiteQubitDyckPairingPlan_partner p i).val := by
+    have hfinal := congrArg Fin.val hpi
+    rw [hfinal]
+    exact Fin.lt_iff_val_lt_val.mp (lt_trans hij hji)
+  have hpartner_j_gt :
+      j.val < (finiteQubitDyckPairingPlan_partner p j).val := by
+    have hfinal := congrArg Fin.val hpj
+    rw [hfinal]
+    exact Fin.lt_iff_val_lt_val.mp (lt_trans hji hpij)
   have hqleft : q.1 = i.val := by
     rcases hqother with ⟨hl, ho⟩ | ⟨hr, ho⟩
     · exact hl
     · have hbad : q.1 < q.2 := hqord
-      rw [hr] at hbad
-      have hpartner_lt : (finiteQubitDyckPairingPlan_partner p i).val < i.val := by
-        rw [ho]
-        exact hbad
-      have hfinal_lt :
-          (finiteQubitPerfectPairingPartner
-            (finiteQubitDyckPairingPlan_toPerfectPairing p) i).val < i.val := by
-        simpa [← hpi] using hpartner_lt
-      exact False.elim (not_lt_of_ge (le_of_lt hij) (by
-        have : i.val < (finiteQubitPerfectPairingPartner
-            (finiteQubitDyckPairingPlan_toPerfectPairing p) i).val := by
-          simpa using hji
-        omega))
+      rw [hr, ho] at hbad
+      omega
   have hrleft : r.1 = j.val := by
     rcases hrother with ⟨hl, ho⟩ | ⟨hr, ho⟩
     · exact hl
     · have hbad : r.1 < r.2 := hrord
-      rw [hr] at hbad
-      have hpartner_lt : (finiteQubitDyckPairingPlan_partner p j).val < j.val := by
-        rw [ho]
-        exact hbad
-      have hfinal_lt :
-          (finiteQubitPerfectPairingPartner
-            (finiteQubitDyckPairingPlan_toPerfectPairing p) j).val < j.val := by
-        simpa [← hpj] using hpartner_lt
-      exact False.elim (not_lt_of_ge (le_of_lt hij) (by
-        have : j.val < (finiteQubitPerfectPairingPartner
-            (finiteQubitDyckPairingPlan_toPerfectPairing p) j).val := by
-          simpa using hpij
-        omega))
+      rw [hr, ho] at hbad
+      omega
   have hqright :
       q.2 = (finiteQubitDyckPairingPlan_partner p i).val := by
-    rcases hqother with ⟨_, ho⟩ | ⟨_, ho⟩
+    rcases hqother with ⟨_, ho⟩ | ⟨hr, ho⟩
     · exact ho
     · have hbad : q.1 < q.2 := hqord
-      rw [hqleft] at hbad
+      rw [hqleft, hr] at hbad
       omega
   have hrright :
       r.2 = (finiteQubitDyckPairingPlan_partner p j).val := by
-    rcases hrother with ⟨_, ho⟩ | ⟨_, ho⟩
+    rcases hrother with ⟨_, ho⟩ | ⟨hr, ho⟩
     · exact ho
     · have hbad : r.1 < r.2 := hrord
-      rw [hrleft] at hbad
+      rw [hrleft, hr] at hbad
       omega
   apply finiteQubitDyckPairingPlan_pairs_noncrossing p q hqmem r hrmem
   simp only [finiteQubitDyckPairs_cross]
