@@ -2810,9 +2810,11 @@ theorem finiteQubitPerfectPairingSinglet_partner_bits_ne
         (finiteQubitSiteRelabel
           (finiteQubitPerfectPairingSiteEquiv P) x) ≠ 0 := by
     simpa [finiteQubitPerfectPairingSinglet_eq_relabelled_standard] using hx
-  rcases P.indexEquiv.symm i with ⟨j, b⟩
-  have hi : P.indexEquiv (j, b) = i :=
+  let p := P.indexEquiv.symm i
+  have hi : P.indexEquiv p = i :=
     P.indexEquiv.apply_symm_apply i
+  rcases p with ⟨j, b⟩
+  change P.indexEquiv (j, b) = i at hi
   have hpair :=
     finiteQubitStandardPairingSinglet_pair_ne k
       (finiteQubitSiteRelabel
