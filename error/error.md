@@ -746,7 +746,7 @@ after simplification has type
 but is expected to have type
   False : Prop
 [x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2849:2: no goals to be solved
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2950:20: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2950:20: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   (finiteQubitPerfectPairingSiteEquiv ?P) ((finiteQubitPairingIndexEquiv ?m.205628) (?j, ?b))
 k : ℕ
 P : FiniteQubitPerfectPairing k
