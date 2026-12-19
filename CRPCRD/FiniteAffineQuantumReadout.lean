@@ -152,6 +152,11 @@ theorem finiteTrace_rankOne_mul
           ring
     _ = ∑ i, star ψ i * (∑ j, E i j * ψ j) := by
           rw [Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro i hi
+          apply Finset.sum_congr rfl
+          intro j hj
+          ring
 
 /-- Pure-state restrictions of the affine readout are exactly the
 quadratic form of its reconstructed effect. -/
