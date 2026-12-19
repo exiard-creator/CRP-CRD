@@ -193,6 +193,7 @@ theorem finiteAffineReadoutEffect_complement_posSemidef
     ext i
     simp only [Matrix.mulVec, Matrix.sub_apply, Matrix.one_apply,
       dotProduct]
+    simp_rw [sub_mul]
     rw [Finset.sum_sub_distrib]
     simp [Finset.sum_ite_eq', eq_comm]
   have hsub :
@@ -340,13 +341,15 @@ theorem finiteMatrixUnit_polarization
   · subst j
     ext a b
     simp [Matrix.vecMulVec, Matrix.stdBasisMatrix, Pi.single_apply,
-      Complex.star_def, eq_comm, Complex.I_sq] <;> ring_nf
+      Complex.star_def, map_ite, eq_comm, Complex.I_sq] <;>
+      ring_nf <;> norm_num [Complex.I_sq]
   · have hji : j ≠ i := Ne.symm hij
     ext a b
     by_cases hai : a = i <;> by_cases haj : a = j <;>
       by_cases hbi : b = i <;> by_cases hbj : b = j <;>
       simp_all [Matrix.vecMulVec, Matrix.stdBasisMatrix,
-        Pi.single_apply, Complex.star_def, eq_comm, Complex.I_sq] <;> ring_nf
+        Pi.single_apply, Complex.star_def, map_ite, eq_comm,
+        Complex.I_sq] <;> ring_nf <;> norm_num [Complex.I_sq]
 
 /-- Two complex-linear readouts agreeing on every pure rank-one
 projector agree on every matrix. This is the finite-dimensional
