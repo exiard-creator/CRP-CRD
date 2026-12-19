@@ -997,7 +997,7 @@ hr2 : r.2 = (0, L + 1).2
 [x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4641:6: simp made no progress
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4713:8: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:5023:6: omega could not prove the goal:
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:5023:6: omega could not prove the goal:
 a possible counterexample may satisfy the constraints
   k ≥ 0
   h ≥ 0
@@ -1030,7 +1030,7 @@ where
  g := ↑(finiteQubitDyckPairingPlan_chosenPair p i).2
  h := ↑(finiteQubitDyckPairingPlan_chosenPair p j).1
  k := ↑(finiteQubitDyckPairingPlan_chosenPair p j).2
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:5030:6: omega could not prove the goal:
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:5030:6: omega could not prove the goal:
 a possible counterexample may satisfy the constraints
   h ≥ 0
   g ≥ 0
