@@ -2495,24 +2495,11 @@ theorem finiteQubitPerfectPairingDyckWord_pair_bits_ne
   have hne := finiteQubitPerfectPairingPartner_fixedPointFree
     P (P.indexEquiv (j, 0))
   rw [hp0] at hne
-  by_cases h : P.indexEquiv (j, 0) <
-      P.indexEquiv (j, 1)
-  · rw [finiteQubitPerfectPairingDyckWord, if_pos h]
-    have hrev :
-        ¬ P.indexEquiv (j, 1) <
-          finiteQubitPerfectPairingPartner P
-            (P.indexEquiv (j, 1)) := by
-      rw [hp1]
-      exact not_lt_of_gt h
-    rw [finiteQubitPerfectPairingDyckWord, if_neg hrev]
-    norm_num
-  · have hrev : P.indexEquiv (j, 1) <
-      P.indexEquiv (j, 0) :=
+  by_cases h : P.indexEquiv (j, 0) < P.indexEquiv (j, 1)
+  · simp [finiteQubitPerfectPairingDyckWord, hp0, hp1, h]
+  · have hrev : P.indexEquiv (j, 1) < P.indexEquiv (j, 0) :=
       lt_of_le_of_ne (le_of_not_gt h) hne
-    rw [finiteQubitPerfectPairingDyckWord, if_neg h]
-    rw [finiteQubitPerfectPairingDyckWord, if_pos
-      (by simpa [hp1] using hrev)]
-    norm_num
+    simp [finiteQubitPerfectPairingDyckWord, hp0, hp1, h, hrev]
 
 /-- The associated word is nonzero in the general singlet: every
 local pair factor is either +1 or -1. -/
@@ -2770,7 +2757,7 @@ theorem finiteQubitBitString_eq_of_prefixZeroCount_eq
   have hcount :
       (if u i = 0 then 1 else 0) =
         (if v i = 0 then 1 else 0) := by
-    rw [h ⟨i.val + 1, by omega⟩, h ⟨i.val, by omega⟩] at hu hv
+    rw [ht1, ht0] at hu
     omega
   rcases finiteQubitFinTwo_eq_zero_or_one (u i) with hu0 | hu1
   rcases finiteQubitFinTwo_eq_zero_or_one (v i) with hv0 | hv1
@@ -3787,7 +3774,7 @@ theorem finiteQubitDyckPairingPlan_endpoints_lt_length
   rcases List.mem_flatMap.mp hx with ⟨q, hq, hxq⟩
   have hq' :=
     finiteQubitDyckPairingPlan_pairs_endpoint_lt_length p q hq
-  simp only [List.mem_cons, List.mem_singleton] at hxq
+  simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil] at hxq
   rcases hxq with hleft | hright
   · rw [hleft]
     exact hq'.1
@@ -3843,7 +3830,8 @@ theorem finiteQubitList_nodup_map_of_injective
       intro hmem
       obtain ⟨b, hb, hEq⟩ := List.mem_map.mp hmem
       apply ha
-      exact List.mem_map.mpr ⟨b, hb, hf hEq.symm⟩
+      have hab : a = b := hf hEq.symm
+      exact hab ▸ hb
 
 /-- Concatenating two duplicate-free lists with disjoint membership
 preserves duplicate-freeness. -/
@@ -3939,11 +3927,9 @@ theorem finiteQubitDyckPairingPlan_endpoints_nodup
           rcases List.mem_append.mp hxRest with hIn | hOut
           · obtain ⟨a, ha, hax⟩ := List.mem_map.mp hIn
             have hbound := hInsideBound a ha
-            simp only [Function.comp_apply] at hax
             omega
           · obtain ⟨b, hb, hbx⟩ := List.mem_map.mp hOut
             have hbound := hOutsideBound b hb
-            simp only [Function.comp_apply] at hbx
             omega
       have hAll :
           ([0, L + 1] ++
@@ -4044,7 +4030,7 @@ theorem finiteQubitDyckPairingPlan_exists_pair_containing
     simpa only [List.mem_toFinset] using hmem'
   obtain ⟨q, hq, hqi⟩ := List.mem_flatMap.mp hmem
   refine ⟨q, hq, ?_⟩
-  simp only [List.mem_cons, List.mem_singleton] at hqi
+  simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil] at hqi
   rcases hqi with hleft | hright
   · exact Or.inl hleft.symm
   · exact Or.inr hright.symm
