@@ -3895,8 +3895,9 @@ theorem finiteQubitDyckPairingPlan_endpoints_nodup
             x ∉ (inside.endpoints.map (fun a => a + 1) ++
               outside.endpoints.map (fun a => a + L + 2)) := by
         intro x hxOuter hxRest
-        change x = 0 ∨ x = L + 1 at hxOuter
-        rcases hxOuter with hzero | hlast
+        have hxOuter' : x = 0 ∨ x = L + 1 := by
+          simpa using hxOuter
+        rcases hxOuter' with hzero | hlast
         · subst x
           rcases List.mem_append.mp hxRest with hIn | hOut
           · obtain ⟨a, ha, hax⟩ := List.mem_map.mp hIn
@@ -4017,8 +4018,7 @@ theorem finiteQubitDyckPairingPlan_exists_pair_containing
   simp only [List.mem_cons, List.mem_singleton] at hqi
   rcases hqi with hleft | hright
   · exact Or.inl hleft.symm
-  · simp only [List.mem_singleton] at hright
-    exact Or.inr hright.symm
+  · exact Or.inr hright.symm
 
 /-- A classically selected pair containing the given position. -/
 noncomputable def finiteQubitDyckPairingPlan_chosenPair
