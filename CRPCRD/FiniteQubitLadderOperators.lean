@@ -1013,6 +1013,7 @@ theorem finiteQubitLadderEF_doubleSum
             v (Function.update (Function.update x i 1) j 0)
           else 0
         else 0 := by
+  unfold finiteQubitLadderE finiteQubitLadderF
   rfl
 
 /-- Expand F(E v) at a component into its ordered pair of site indices. -/
@@ -1026,6 +1027,7 @@ theorem finiteQubitLadderFE_doubleSum
             v (Function.update (Function.update x j 0) i 1)
           else 0
         else 0 := by
+  unfold finiteQubitLadderE finiteQubitLadderF
   rfl
 
 /-- For distinct sites, the mixed zero/one transition in E(F v)
@@ -1166,6 +1168,7 @@ theorem finiteQubitLadderEF_commutator
       finiteQubitLadderF n (finiteQubitLadderE n v) =
         finiteQubitLadderH n v := by
   funext x
+  simp only [Pi.sub_apply]
   rw [finiteQubitLadderEF_doubleSum, finiteQubitLadderFE_doubleSum]
   conv_lhs => arg 2; rw [Finset.sum_comm]
   rw [← Finset.sum_sub_distrib]
