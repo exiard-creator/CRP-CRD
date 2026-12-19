@@ -913,7 +913,7 @@ but is expected to have type
   U :: (↑(finiteQubitDyckWordInsidePart w) ++ D :: ↑(finiteQubitDyckWordOutsidePart w)) = ↑w : Prop
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3755:10: unused variable `outsideWord`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3833:33: omega could not prove the goal:
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3833:33: omega could not prove the goal:
 a possible counterexample may satisfy the constraints
   c ≥ 0
   b ≥ 0
@@ -924,7 +924,7 @@ where
  a := ↑(↑(finiteQubitDyckWordOutsidePart w)).length
  b := ↑(↑w).length
  c := ↑(↑insideWord).length
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3856:12: omega could not prove the goal:
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3856:12: omega could not prove the goal:
 a possible counterexample may satisfy the constraints
   e ≥ 0
   d ≥ 0
@@ -943,7 +943,7 @@ where
  c := ↑q.1
  d := ↑(↑insideWord).length
  e := ↑q.2
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3858:12: omega could not prove the goal:
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3858:12: omega could not prove the goal:
 a possible counterexample may satisfy the constraints
   e ≥ 0
   d ≥ 0
@@ -964,7 +964,7 @@ where
  e := ↑q.2
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3929:20: unused variable `hw`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3987:6: simp made no progress
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3987:6: simp made no progress
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4116:10: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4249:8: try 'simp' instead of 'simpa'
@@ -994,7 +994,7 @@ hq2 : q.2 = (0, L + 1).2
 hr1 : r.1 = (0, L + 1).1
 hr2 : r.2 = (0, L + 1).2
 ⊢ ¬finiteQubitDyckPairs_cross q r
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4641:6: simp made no progress
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4641:6: simp made no progress
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4713:8: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:5023:6: omega could not prove the goal:
@@ -1061,7 +1061,7 @@ where
  f := ↑(finiteQubitDyckPairingPlan_chosenPair p j).2
  g := ↑(finiteQubitDyckPairingPlan_chosenPair p i).1
  h := ↑(finiteQubitDyckPairingPlan_chosenPair p i).2
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:5112:12: unknown identifier 'hqget'
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:5112:12: unknown identifier 'hqget'
 error: Lean exited with code 1
 ✖ [6776/6809] Building CRPCRD.FiniteAffineQuantumReadout
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteAffineQuantumReadout.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteAffineQuantumReadout.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteAffineQuantumReadout.c --json
