@@ -221,7 +221,7 @@ theorem finiteQubitWeightSubspace_eq_coordinate_sum
         exact Subtype.ext h.symm
       have hzero : finiteQubitWeightBasisVector x y = 0 := by
         simp [finiteQubitWeightBasisVector, hxy]
-      change v.1 x.1 * finiteQubitWeightBasisVector x y = 0
+      change (v.1 x.1) • finiteQubitWeightBasisVector x y = 0
       rw [hzero]
       simp
     · simp [x₀]
@@ -542,7 +542,6 @@ theorem finiteQubitInnerProduct_conj_symm
   refine Finset.sum_congr rfl ?_
   intro x hx
   simp only [star_mul, star_star]
-  ring
 
 /-- The inner product is additive in its first vector argument
 with conjugate-linear scalar convention. -/
@@ -582,14 +581,14 @@ theorem finiteQubitInnerProduct_self_re
     (n : Nat) (v : FiniteQubitBitString n → ℂ) :
     (finiteQubitInnerProduct n v v).re =
       ∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
-        (v x).re ^ 2 + (v x).im ^ 2 := by
+        ((v x).re ^ 2 + (v x).im ^ 2) := by
   classical
   unfold finiteQubitInnerProduct
   change
     (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
       star (v x) * v x).re =
     ∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)),
-      (v x).re ^ 2 + (v x).im ^ 2
+      ((v x).re ^ 2 + (v x).im ^ 2)
   rw [Complex.re_sum]
   refine Finset.sum_congr rfl ?_
   intro (x : FiniteQubitBitString n) hx
@@ -640,6 +639,8 @@ theorem finiteQubitLadderH_weight_subspace
           ((2 * k - 2 * m : Nat) : ℂ) := by
       rw [hzero, hx]
       have hnat : (2 * k - m) - m = 2 * k - 2 * m := by omega
+      have hmle : m ≤ 2 * k - m := by omega
+      rw [Nat.cast_sub hmle]
       exact_mod_cast hnat
     simp [finiteQubitLadderH, hcoeff, smul_eq_mul]
   · have hw := w.2 x hx
