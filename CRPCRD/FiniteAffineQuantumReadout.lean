@@ -191,13 +191,8 @@ theorem finiteAffineReadoutEffect_complement_posSemidef
       (1 - finiteAffineReadoutEffect R) *ᵥ ψ =
         ψ - finiteAffineReadoutEffect R *ᵥ ψ := by
     ext i
-    simp only [Matrix.mulVec, Matrix.sub_apply, Matrix.one_apply,
-      sub_mul, Finset.sum_sub_distrib]
-    have hsingle :
-        (∑ x, (if i = x then (1 : ℂ) else 0) * ψ x) = ψ i := by
-      classical
-      simp [Finset.sum_ite_eq']
-    rw [hsingle]
+    simp [Matrix.mulVec, Matrix.sub_apply, Matrix.one_apply,
+      Finset.sum_sub_distrib, Finset.sum_ite_eq']
   have hsub :
       dotProduct (star ψ)
         ((1 - finiteAffineReadoutEffect R) *ᵥ ψ) =
@@ -343,14 +338,13 @@ theorem finiteMatrixUnit_polarization
   · subst j
     ext a b
     simp [Matrix.vecMulVec, Matrix.stdBasisMatrix, Pi.single_apply,
-      Complex.star_def] <;> ring
+      Complex.star_def] <;> ring_nf
   · have hji : j ≠ i := Ne.symm hij
     ext a b
     by_cases hai : a = i <;> by_cases haj : a = j <;>
       by_cases hbi : b = i <;> by_cases hbj : b = j <;>
-      simp [Matrix.vecMulVec, Matrix.stdBasisMatrix,
-        Pi.single_apply, Complex.star_def, hai, haj, hbi, hbj,
-        hij, hji] <;> ring
+      simp_all [Matrix.vecMulVec, Matrix.stdBasisMatrix,
+        Pi.single_apply, Complex.star_def] <;> ring_nf
 
 /-- Two complex-linear readouts agreeing on every pure rank-one
 projector agree on every matrix. This is the finite-dimensional
@@ -380,7 +374,7 @@ theorem finiteAffineReadout_functional_unique_of_pure
       Complex.I • (Pi.single j (1 : ℂ) : ι → ℂ))
     have h₄ := h ((Pi.single i (1 : ℂ) : ι → ℂ) -
       Complex.I • (Pi.single j (1 : ℂ) : ι → ℂ))
-    simp only [map_smul, map_add, map_sub]
+    simp only [map_smul, map_add, map_sub, smul_eq_mul]
     linear_combination (1 / 4 : ℂ) * h₁ -
       (1 / 4 : ℂ) * h₂ + (Complex.I / 4) * h₃ -
       (Complex.I / 4) * h₄
@@ -389,8 +383,8 @@ theorem finiteAffineReadout_functional_unique_of_pure
         (A i j) • Matrix.stdBasisMatrix i j 1 := by
     ext a b
     simp [Matrix.stdBasisMatrix, Pi.single_apply]
-  rw [hunit, map_smul, hb]
-  simp only [smul_eq_mul]
+  rw [hunit, hb]
+  simp only [map_smul, smul_eq_mul]
 
 
 /-- The mixed-state scalar readout is the real trace pairing
