@@ -957,7 +957,7 @@ theorem finiteQubitLadderHE_commutator
     Pi.smul_apply, smul_eq_mul]
   simp_rw [Finset.mul_sum]
   rw [← Finset.sum_sub_distrib]
-  rw [smul_eq_mul, Finset.mul_sum]
+  rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i hi
   by_cases h : x i = 0
@@ -1005,7 +1005,7 @@ theorem finiteQubitLadderHF_commutator
     Pi.smul_apply, smul_eq_mul]
   simp_rw [Finset.mul_sum]
   rw [← Finset.sum_sub_distrib]
-  rw [smul_eq_mul, Finset.mul_sum]
+  rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i hi
   by_cases h : x i = 1
@@ -1532,10 +1532,10 @@ theorem finiteQubitStandardPairingSinglet_conditional_sign_flip
     k (Function.update y i₁ 0) j
   dsimp [i₀, i₁] at hleft hright
   rw [hleft, hright]
-  rw [finiteQubitStandardPairingSinglet_restFactors_update_left
-      k y j 0]
-  rw [finiteQubitStandardPairingSinglet_restFactors_update_right
-      k y j 0]
+  simp_rw [finiteQubitStandardPairingSinglet_restFactors_update_left
+      k y j (0 : Fin 2)]
+  simp_rw [finiteQubitStandardPairingSinglet_restFactors_update_right
+      k y j (0 : Fin 2)]
   change
     (if y i₀ = 1 then
       (if Function.update y i₀ 0 i₀ =
@@ -1581,10 +1581,10 @@ theorem finiteQubitStandardPairingSinglet_E_conditional_sign_flip
     k (Function.update y i₁ 1) j
   dsimp [i₀, i₁] at hleft hright
   rw [hleft, hright]
-  rw [finiteQubitStandardPairingSinglet_restFactors_update_left
-      k y j 1]
-  rw [finiteQubitStandardPairingSinglet_restFactors_update_right
-      k y j 1]
+  simp_rw [finiteQubitStandardPairingSinglet_restFactors_update_left
+      k y j (1 : Fin 2)]
+  simp_rw [finiteQubitStandardPairingSinglet_restFactors_update_right
+      k y j (1 : Fin 2)]
   change
     (if y i₀ = 0 then
       (if Function.update y i₀ 1 i₀ =
@@ -1998,8 +1998,8 @@ theorem finiteQubitLadderE_zero_implies_F_zero_on_middle_weight
       (finiteQubitLadderF (2 * k) v.1 x).re ^ 2 +
         (finiteQubitLadderF (2 * k) v.1 x).im ^ 2 ≤
         ∑ y : FiniteQubitBitString (2 * k),
-          (finiteQubitLadderF (2 * k) v.1 y).re ^ 2 +
-            (finiteQubitLadderF (2 * k) v.1 y).im ^ 2 :=
+          ((finiteQubitLadderF (2 * k) v.1 y).re ^ 2 +
+            (finiteQubitLadderF (2 * k) v.1 y).im ^ 2) :=
     Finset.single_le_sum
       (fun y hy => add_nonneg
         (sq_nonneg ((finiteQubitLadderF (2 * k) v.1 y).re))
@@ -2384,7 +2384,15 @@ theorem finiteQubitPerfectPairingSinglet_eq_relabelled_standard
     apply Fin.ext
     simp [finiteQubitPairingIndexEquiv_apply]
     omega
-  rw [← h0, ← h1]
+  have h0inv :
+      (finiteQubitPairingIndexEquiv k).symm
+          (⟨2 * j.val, by omega⟩ : Fin (2 * k)) = (j, (0 : Fin 2)) := by
+    simpa using congrArg (finiteQubitPairingIndexEquiv k).symm h0
+  have h1inv :
+      (finiteQubitPairingIndexEquiv k).symm
+          (⟨2 * j.val + 1, by omega⟩ : Fin (2 * k)) = (j, (1 : Fin 2)) := by
+    simpa using congrArg (finiteQubitPairingIndexEquiv k).symm h1
+  rw [h0inv, h1inv]
   simp [finiteQubitPerfectPairingSiteEquiv_apply,
     finiteQubitPairingIndexEquiv_apply]
 
@@ -2815,7 +2823,7 @@ theorem finiteQubitDyckPrefixZeroCount_succ
         exact Fin.ext hval
       have hlt : j.val < i.val + 1 ↔ j.val < i.val := by
         omega
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and,
+      simp [Finset.mem_filter, Finset.mem_univ,
         Fin.lt_iff_val_lt_val, hlt]
   change
     (Finset.univ.filter
@@ -3857,7 +3865,8 @@ theorem finiteQubitDyckPairingPlan_pairs_endpoint_lt_length
       have hparts :
           w.toList.length =
             insideWord.toList.length + outsideWord.toList.length + 2 := by
-        simpa [insideWord, outsideWord] using hlen
+        simp only [insideWord, outsideWord] at hlen ⊢
+        omega
       intro q hq
       change q ∈ [(0, (finiteQubitDyckWordInsidePart w).toList.length + 1)] ++
         ((inside.pairs.map (fun r => (r.1 + 1, r.2 + 1))) ++
@@ -4706,7 +4715,9 @@ theorem finiteQubitDyckPairingPlan_left_endpoints_eq_uPositions
       rw [finiteQubitListPositionsOf_append]
       rw [finiteQubitListPositionsOf_append]
       rw [finiteQubitListPositionsOf_append]
-      rw [finiteQubitListPositionsOf_shift]
+      simp [finiteQubitListPositionsOf, finiteQubitListPositionsOf_shift,
+        ihInside, ihOutside, List.map_map, Function.comp_def,
+        Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
 
 
 
