@@ -700,7 +700,7 @@ hright :
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1821:42: unknown identifier 'x'
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1825:44: unknown identifier 'x'
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1840:46: unknown identifier 'y'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1954:17: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1954:17: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   0 • ?m
 k : ℕ
 v : ↥(finiteQubitWeightSubspace (2 * k) k)
@@ -711,7 +711,7 @@ hweight : finiteQubitWeightEigenvalue k k = 0
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1966:42: unknown identifier 'x'
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1970:44: unknown identifier 'x'
 error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1983:44: unknown identifier 'y'
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2095:19: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2095:19: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   0 • ?m
 k : ℕ
 hk : 0 < k
@@ -788,7 +788,7 @@ has type
   i < j : Prop
 but is expected to have type
   i < finiteQubitPerfectPairingPartner P i : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3271:14: tactic 'rewrite' failed, motive is not type correct:
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3271:14: tactic 'rewrite' failed, motive is not type correct:
   fun _a => ↑x = finiteQubitPerfectPairingPartner P _a
 Error: application type mismatch
   ↑x
