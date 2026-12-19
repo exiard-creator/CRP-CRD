@@ -222,7 +222,7 @@ theorem finiteQubitWeightSubspace_eq_coordinate_sum
         exact Subtype.ext h.symm
       have hzero : finiteQubitWeightBasisVector x y = 0 := by
         simp [finiteQubitWeightBasisVector, hxy]
-      change (v.1 x.1) • finiteQubitWeightBasisVector x = 0
+      change (v.1 x.1) * finiteQubitWeightBasisVector x y = 0
       rw [hzero]
       simp
     · simp [x₀]
