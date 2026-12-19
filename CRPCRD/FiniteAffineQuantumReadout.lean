@@ -286,18 +286,18 @@ theorem finiteMatrixUnit_polarization
     Matrix.stdBasisMatrix i j 1 =
       (1 / 4 : ℂ) •
         ((Matrix.vecMulVec
-            (Pi.single i 1 + Pi.single j 1)
-            (star (Pi.single i 1 + Pi.single j 1)) -
+            (Pi.single i (1 : ℂ) + Pi.single j (1 : ℂ))
+            (star (Pi.single i (1 : ℂ) + Pi.single j (1 : ℂ))) -
           Matrix.vecMulVec
-            (Pi.single i 1 - Pi.single j 1)
-            (star (Pi.single i 1 - Pi.single j 1))) +
+            (Pi.single i (1 : ℂ) - Pi.single j (1 : ℂ))
+            (star (Pi.single i (1 : ℂ) - Pi.single j (1 : ℂ)))) +
           Complex.I •
             (Matrix.vecMulVec
-              (Pi.single i 1 + Complex.I • Pi.single j 1)
-              (star (Pi.single i 1 + Complex.I • Pi.single j 1)) -
+              (Pi.single i (1 : ℂ) + Complex.I • Pi.single j (1 : ℂ))
+              (star (Pi.single i (1 : ℂ) + Complex.I • Pi.single j (1 : ℂ))) -
             Matrix.vecMulVec
-              (Pi.single i 1 - Complex.I • Pi.single j 1)
-              (star (Pi.single i 1 - Complex.I • Pi.single j 1)))) := by
+              (Pi.single i (1 : ℂ) - Complex.I • Pi.single j (1 : ℂ))
+              (star (Pi.single i (1 : ℂ) - Complex.I • Pi.single j (1 : ℂ))))) := by
   ext a b
   by_cases hai : a = i <;> by_cases haj : a = j <;>
     by_cases hbi : b = i <;> by_cases hbj : b = j <;>
