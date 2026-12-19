@@ -2764,14 +2764,16 @@ theorem finiteQubitDyckPrefixZeroCount_succ
     ext j
     by_cases hji : j = i
     · subst j
-      simp [t₀, t₁, Finset.mem_filter]
+      by_cases hzero : w i = 0
+      · simp [hzero, t₀, t₁, Finset.mem_filter]
+      · simp [hzero, t₀, t₁, Finset.mem_filter]
     · have hval : j.val ≠ i.val := by
         intro hval
         apply hji
         exact Fin.ext hval
       have hjlt := j.isLt
       have hilt := i.isLt
-      simp [t₀, t₁, hji, Finset.mem_filter]
+      simp [t₀, t₁, hji, hval, Finset.mem_filter]
       omega
   change
     (Finset.univ.filter
@@ -2811,7 +2813,7 @@ theorem finiteQubitBitString_eq_of_prefixZeroCount_eq
   have hcount :
       (if u i = 0 then 1 else 0) =
         (if v i = 0 then 1 else 0) := by
-    rw [ht1, ht0] at hu hv
+    rw [← ht1, ← ht0] at hv
     omega
   rcases finiteQubitFinTwo_eq_zero_or_one (u i) with hu0 | hu1
   rcases finiteQubitFinTwo_eq_zero_or_one (v i) with hv0 | hv1
