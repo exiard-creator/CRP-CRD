@@ -1664,7 +1664,14 @@ noncomputable def finiteQubitLadderELinearMap (n : Nat) :
   toFun := finiteQubitLadderE n
   map_add' v w := by
     funext x
-    simp [finiteQubitLadderE, Finset.sum_add_distrib]
+    change
+      (∑ i : Fin n, if x i = 0 then (v + w) (Function.update x i 1) else 0) =
+        (∑ i : Fin n, if x i = 0 then v (Function.update x i 1) else 0) +
+          ∑ i : Fin n, if x i = 0 then w (Function.update x i 1) else 0
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro i hi
+    by_cases h : x i = 0 <;> simp [h]
   map_smul' c v := by
     funext x
     simp [finiteQubitLadderE, Finset.mul_sum]
@@ -1677,7 +1684,14 @@ noncomputable def finiteQubitLadderFLinearMap (n : Nat) :
   toFun := finiteQubitLadderF n
   map_add' v w := by
     funext x
-    simp [finiteQubitLadderF, Finset.sum_add_distrib]
+    change
+      (∑ i : Fin n, if x i = 1 then (v + w) (Function.update x i 0) else 0) =
+        (∑ i : Fin n, if x i = 1 then v (Function.update x i 0) else 0) +
+          ∑ i : Fin n, if x i = 1 then w (Function.update x i 0) else 0
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro i hi
+    by_cases h : x i = 1 <;> simp [h]
   map_smul' c v := by
     funext x
     simp [finiteQubitLadderF, Finset.mul_sum]
