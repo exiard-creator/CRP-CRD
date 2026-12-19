@@ -1538,11 +1538,11 @@ theorem finiteQubitStandardPairingSinglet_conditional_sign_flip
   have hrestRight :=
     finiteQubitStandardPairingSinglet_restFactors_update_right
       (k := k) (x := y) (j := j) (a := (0 : Fin 2))
-  -- Normalize the coordinate constructors in the goal before applying
-  -- the product equalities; the earlier direct rewrite left their Fin
-  -- indices in a different elaborated form.
-  simpa only [Fin.val_mk] using hrestLeft
-  rw [hrestLeft, hrestRight]
+  have hrestLeft' := by
+    simpa only [Fin.val_mk] using hrestLeft
+  have hrestRight' := by
+    simpa only [Fin.val_mk] using hrestRight
+  rw [hrestLeft', hrestRight']
   change
     (if y i₀ = 1 then
       (if Function.update y i₀ 0 i₀ =
@@ -1594,10 +1594,11 @@ theorem finiteQubitStandardPairingSinglet_E_conditional_sign_flip
   have hrestRight :=
     finiteQubitStandardPairingSinglet_restFactors_update_right
       (k := k) (x := y) (j := j) (a := (1 : Fin 2))
-  -- Keep the update value explicit and normalize Fin constructors before
-  -- rewriting the two remaining-factor products.
-  simpa only [Fin.val_mk] using hrestLeft
-  rw [hrestLeft, hrestRight]
+  have hrestLeft' := by
+    simpa only [Fin.val_mk] using hrestLeft
+  have hrestRight' := by
+    simpa only [Fin.val_mk] using hrestRight
+  rw [hrestLeft', hrestRight']
   change
     (if y i₀ = 0 then
       (if Function.update y i₀ 1 i₀ =
