@@ -91,12 +91,15 @@ theorem finiteAffineReadout_trace_representation
     (R : FiniteAffineQuantumReadout ι) (A : Matrix ι ι ℂ) :
     R.functional A =
       Matrix.trace (A * finiteAffineReadoutEffect R) := by
-  rw [Matrix.matrix_eq_sum_stdBasisMatrix A]
-  simp only [map_sum]
   calc
-    (∑ i, ∑ j, R.functional
-      (Matrix.stdBasisMatrix i j (A i j))) =
-        ∑ i, ∑ j, A i j *
+    R.functional A =
+        R.functional
+          (∑ i, ∑ j, Matrix.stdBasisMatrix i j (A i j)) := by
+            rw [Matrix.matrix_eq_sum_stdBasisMatrix]
+    _ = ∑ i, ∑ j, R.functional
+          (Matrix.stdBasisMatrix i j (A i j)) := by
+            simp only [map_sum]
+    _ = ∑ i, ∑ j, A i j *
           R.functional (Matrix.stdBasisMatrix i j 1) := by
             apply Finset.sum_congr rfl
             intro i hi
