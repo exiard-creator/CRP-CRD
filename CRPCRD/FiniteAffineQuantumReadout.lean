@@ -102,11 +102,15 @@ theorem finiteAffineReadout_trace_representation
             intro i hi
             apply Finset.sum_congr rfl
             intro j hj
-            rw [← Matrix.smul_stdBasisMatrix, map_smul]
+            have hunit :
+                Matrix.stdBasisMatrix i j (A i j) =
+                  (A i j) • Matrix.stdBasisMatrix i j 1 := by
+              ext a b
+              simp [Matrix.stdBasisMatrix, Pi.single_apply]
+            rw [hunit, map_smul]
             simp only [smul_eq_mul]
     _ = Matrix.trace (A * finiteAffineReadoutEffect R) := by
-      simp [Matrix.trace, Matrix.mul_apply, finiteAffineReadoutEffect,
-        Finset.sum_comm, mul_assoc]
+      simp only [Matrix.trace, Matrix.mul_apply, finiteAffineReadoutEffect]
 
 /-- The representing matrix is Hermitian, as forced by
 star-compatibility of the scalar readout. -/
@@ -144,7 +148,7 @@ theorem finiteTrace_rankOne_mul
           intro j hj
           ring
     _ = ∑ i, star ψ i * (∑ j, E i j * ψ j) := by
-          simp [Finset.mul_sum]
+          rw [Finset.mul_sum]
 
 /-- Pure-state restrictions of the affine readout are exactly the
 quadratic form of its reconstructed effect. -/
@@ -179,8 +183,8 @@ theorem finiteAffineReadoutEffect_complement_posSemidef
       (1 - finiteAffineReadoutEffect R) *ᵥ ψ =
         ψ - finiteAffineReadoutEffect R *ᵥ ψ := by
     ext i
-    simp only [Matrix.mulVec, Matrix.sub_apply, Matrix.one_apply]
-    rw [Finset.sum_sub_distrib]
+    simp only [Matrix.mulVec, Matrix.sub_apply, Matrix.one_apply,
+      sub_mul, Finset.sum_sub_distrib]
     have hsingle :
         (∑ x, (if i = x then (1 : ℂ) else 0) * ψ x) = ψ i := by
       rw [Finset.sum_eq_single i]
@@ -333,15 +337,13 @@ theorem finiteMatrixUnit_polarization
   by_cases hij : i = j
   · subst j
     ext a b
-    simp_all [Matrix.vecMulVec, Matrix.stdBasisMatrix, Pi.single_apply,
-      Complex.I_mul, Complex.mul_re, Complex.mul_im] <;> ring_nf
+    simp [Matrix.vecMulVec, Matrix.stdBasisMatrix, Pi.single_apply] <;> ring
   · have hji : j ≠ i := Ne.symm hij
     ext a b
     by_cases hai : a = i <;> by_cases haj : a = j <;>
       by_cases hbi : b = i <;> by_cases hbj : b = j <;>
       simp [Matrix.vecMulVec, Matrix.stdBasisMatrix,
-        Pi.single_apply, hai, haj, hbi, hbj, hij, hji,
-        Complex.I_mul, Complex.mul_re, Complex.mul_im] <;> ring_nf
+        Pi.single_apply, hai, haj, hbi, hbj, hij, hji] <;> ring
 
 /-- Two complex-linear readouts agreeing on every pure rank-one
 projector agree on every matrix. This is the finite-dimensional
@@ -369,8 +371,13 @@ theorem finiteAffineReadout_functional_unique_of_pure
       h (Pi.single i (1 : ℂ) - Pi.single j (1 : ℂ)),
       h (Pi.single i (1 : ℂ) + Complex.I • Pi.single j (1 : ℂ)),
       h (Pi.single i (1 : ℂ) - Complex.I • Pi.single j (1 : ℂ))]
-  rw [← Matrix.smul_stdBasisMatrix]
-  simp [map_smul, hb]
+  have hunit :
+      Matrix.stdBasisMatrix i j (A i j) =
+        (A i j) • Matrix.stdBasisMatrix i j 1 := by
+    ext a b
+    simp [Matrix.stdBasisMatrix, Pi.single_apply]
+  rw [hunit, map_smul, hb]
+  simp only [smul_eq_mul]
 
 
 /-- The mixed-state scalar readout is the real trace pairing
