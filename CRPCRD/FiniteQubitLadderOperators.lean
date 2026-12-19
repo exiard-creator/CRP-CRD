@@ -3865,14 +3865,18 @@ theorem finiteQubitDyckPairingPlan_endpoints_nodup
         apply finiteQubitList_nodup_map_of_injective
           (f := fun a : Nat => a + 1)
         · intro a b hab
-          omega
+          change a + 1 = b + 1 at hab
+          exact Nat.add_right_cancel hab
         · exact ihInside
       have hOutsideShift :
           (outside.endpoints.map (fun a => a + L + 2)).Nodup := by
         apply finiteQubitList_nodup_map_of_injective
           (f := fun a : Nat => a + L + 2)
         · intro a b hab
-          omega
+          change a + L + 2 = b + L + 2 at hab
+          have hab' : a + (L + 2) = b + (L + 2) := by
+            simpa [Nat.add_assoc] using hab
+          exact Nat.add_right_cancel hab'
         · exact ihOutside
       have hInnerOuterDisjoint :
           forall x, x ∈ inside.endpoints.map (fun a => a + 1) ->
@@ -3891,17 +3895,15 @@ theorem finiteQubitDyckPairingPlan_endpoints_nodup
             x ∉ (inside.endpoints.map (fun a => a + 1) ++
               outside.endpoints.map (fun a => a + L + 2)) := by
         intro x hxOuter hxRest
-        simp only [List.mem_cons, List.mem_singleton] at hxOuter
+        change x = 0 ∨ x = L + 1 at hxOuter
         rcases hxOuter with hzero | hlast
         · subst x
           rcases List.mem_append.mp hxRest with hIn | hOut
           · obtain ⟨a, ha, hax⟩ := List.mem_map.mp hIn
             have hbound := hInsideBound a ha
-            simp only [Function.comp_apply] at hax
             omega
           · obtain ⟨b, hb, hbx⟩ := List.mem_map.mp hOut
             have hbound := hOutsideBound b hb
-            simp only [Function.comp_apply] at hbx
             omega
         · subst x
           rcases List.mem_append.mp hxRest with hIn | hOut
