@@ -1528,6 +1528,7 @@ theorem finiteQubitStandardPairingSinglet_conditional_sign_flip
     k (Function.update y i₁ 0) j
   dsimp [i₀, i₁] at hleft hright
   rw [hleft, hright]
+  dsimp [i₀, i₁]
   rw [finiteQubitStandardPairingSinglet_restFactors_update_left
       k y j 0]
   rw [finiteQubitStandardPairingSinglet_restFactors_update_right
@@ -1577,6 +1578,7 @@ theorem finiteQubitStandardPairingSinglet_E_conditional_sign_flip
     k (Function.update y i₁ 1) j
   dsimp [i₀, i₁] at hleft hright
   rw [hleft, hright]
+  dsimp [i₀, i₁]
   rw [finiteQubitStandardPairingSinglet_restFactors_update_left
       k y j 1]
   rw [finiteQubitStandardPairingSinglet_restFactors_update_right
@@ -3115,7 +3117,7 @@ theorem finiteQubitPerfectPairingNoncrossing_partner_inside_interval
   · by_contra hnot
     have hlt :
         finiteQubitPerfectPairingPartner P x < i :=
-      lt_of_le_of_ne (le_of_not_gt hnot) (Ne.symm hpx_ne_i)
+      lt_of_le_of_ne (le_of_not_gt hnot) hpx_ne_i
     apply hnc
     have hpxx := finiteQubitPerfectPairingPartner_involutive P x
     exact ⟨finiteQubitPerfectPairingPartner P x, i,
@@ -3161,7 +3163,8 @@ theorem finiteQubitPerfectPairingNoncrossing_partner_preserves_closed_interval
       finiteQubitPerfectPairingPartner P x ≤ j := by
   by_cases hxi : x = i
   · subst x
-    exact ⟨le_of_lt hij, by simpa [hp] using le_rfl⟩
+    rw [hp]
+    exact ⟨le_of_lt hij, le_rfl⟩
   · by_cases hxj' : x = j
     · subst x
       have hpj :
@@ -3862,6 +3865,7 @@ theorem finiteQubitDyckPairingPlan_pairs_endpoint_lt_length
       · rcases List.mem_append.mp hrest with hinside | houtside
         · obtain ⟨r, hr, hqr⟩ := List.mem_map.mp hinside
           have hrange := ihInside r hr
+          rcases hrange with ⟨hr1, hr2⟩
           have hq1 : q.1 = r.1 + 1 :=
             (congrArg Prod.fst hqr).symm
           have hq2 : q.2 = r.2 + 1 :=
@@ -3873,6 +3877,7 @@ theorem finiteQubitDyckPairingPlan_pairs_endpoint_lt_length
             omega
         · obtain ⟨r, hr, hqr⟩ := List.mem_map.mp houtside
           have hrange := ihOutside r hr
+          rcases hrange with ⟨hr1, hr2⟩
           have hq1 : q.1 =
               r.1 + (insideWord.toList.length + 2) :=
             (congrArg Prod.fst hqr).symm
