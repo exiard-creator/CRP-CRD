@@ -440,7 +440,7 @@ warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:588:2: 'change
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:811:2: 'change x (A (B (j, b))) ≠ x (A (j, b))' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1549:6: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1549:6: application type mismatch
   congrArg
     (fun z =>
       (if Function.update y i₀ 0 i₀ = Function.update y i₀ 0 i₁ then 0
@@ -460,7 +460,7 @@ but is expected to have type
       if Function.update y ⟨2 * ↑j, ⋯⟩ 0 ⟨2 * ↑l, ⋯⟩ = Function.update y ⟨2 * ↑j, ⋯⟩ 0 ⟨2 * ↑l + 1, ⋯⟩ then (0 : ℂ)
       else if Function.update y ⟨2 * ↑j, ⋯⟩ 0 ⟨2 * ↑l, ⋯⟩ = 0 then 1 else -1) =
     ?m.91048 : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1525:67: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1525:67: unsolved goals
 k : ℕ
 y : FiniteQubitBitString (2 * k)
 j : Fin k
@@ -492,7 +492,7 @@ hrestRight :
     ∏ l ∈ Finset.univ.erase j, if y ⟨2 * ↑l, ⋯⟩ = y ⟨2 * ↑l + 1, ⋯⟩ then 0 else if y ⟨2 * ↑l, ⋯⟩ = 0 then 1 else -1
 ⊢ (if y ⟨2 * ↑j, ⋯⟩ = 1 then finiteQubitStandardPairingSinglet k (Function.update y ⟨2 * ↑j, ⋯⟩ 0) else 0) =
     -if y ⟨2 * ↑j + 1, ⋯⟩ = 1 then finiteQubitStandardPairingSinglet k (Function.update y ⟨2 * ↑j + 1, ⋯⟩ 0) else 0
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1617:6: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1617:6: application type mismatch
   congrArg
     (fun z =>
       (if Function.update y i₀ 1 i₀ = Function.update y i₀ 1 i₁ then 0
@@ -512,7 +512,7 @@ but is expected to have type
       if Function.update y ⟨2 * ↑j, ⋯⟩ 1 ⟨2 * ↑l, ⋯⟩ = Function.update y ⟨2 * ↑j, ⋯⟩ 1 ⟨2 * ↑l + 1, ⋯⟩ then (0 : ℂ)
       else if Function.update y ⟨2 * ↑j, ⋯⟩ 1 ⟨2 * ↑l, ⋯⟩ = 0 then 1 else -1) =
     ?m.94982 : Prop
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1593:67: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1593:67: unsolved goals
 k : ℕ
 y : FiniteQubitBitString (2 * k)
 j : Fin k
