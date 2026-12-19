@@ -184,7 +184,7 @@ matrix is nonnegative, by testing its quadratic form on basis vectors. -/
 theorem finiteAffineTrace_re_nonneg
     (A : Matrix ι ι ℂ) (hA : Matrix.PosSemidef A) :
     0 ≤ (Matrix.trace A).re := by
-  rw [Matrix.trace]
+  rw [Matrix.trace, Complex.re_sum]
   apply Finset.sum_nonneg
   intro i hi
   have h := hA.re_dotProduct_nonneg (Pi.single i 1)
