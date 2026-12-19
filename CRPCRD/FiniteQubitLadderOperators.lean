@@ -5019,15 +5019,17 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_noncrossing
     rcases hqother with ⟨hl, ho⟩ | ⟨hr, ho⟩
     · exact hl
     · have hbad : q.1 < q.2 := hqord
-      rw [hr] at hbad
-      rw [ho] at hpartner_i_gt
+      have hbad' : q.1 < i.val := by simpa [hr] using hbad
+      have hpartner' : i.val < q.1 := by
+        simpa [ho] using hpartner_i_gt
       omega
   have hrleft : r.1 = j.val := by
     rcases hrother with ⟨hl, ho⟩ | ⟨hr, ho⟩
     · exact hl
     · have hbad : r.1 < r.2 := hrord
-      rw [hr] at hbad
-      rw [ho] at hpartner_j_gt
+      have hbad' : r.1 < j.val := by simpa [hr] using hbad
+      have hpartner' : j.val < r.1 := by
+        simpa [ho] using hpartner_j_gt
       omega
   have hqright :
       q.2 = (finiteQubitDyckPairingPlan_partner p i).val := by
