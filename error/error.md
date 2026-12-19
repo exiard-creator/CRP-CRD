@@ -468,7 +468,7 @@ R : FiniteAffineQuantumReadout ι
 h : star ψ ⬝ᵥ finiteAffineReadoutEffect R *ᵥ ψ ≤ star ψ ⬝ᵥ ψ
 ⊢ ∑ x, (starRingEnd ℂ) (ψ x) * ∑ x_1, (1 x x_1 - finiteAffineReadoutEffect R x x_1) * ψ x_1 =
     ∑ x, (starRingEnd ℂ) (ψ x) * ψ x - ∑ x, (starRingEnd ℂ) (ψ x) * ∑ x_1, finiteAffineReadoutEffect R x x_1 * ψ x_1
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:187:2: tactic 'apply' failed, failed to unify
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:187:2: tactic 'apply' failed, failed to unify
   0 ≤ ∑ i ∈ ?s, ?f i
 with
   0 ≤ (∑ i, A.diag i).re
