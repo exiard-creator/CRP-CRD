@@ -2257,7 +2257,7 @@ theorem finiteQubitLadderE_siteRelabel
             symm
             refine Fintype.sum_equiv e.symm _ _ ?_
             intro i
-            simp
+            rfl
     _ = ∑ j : Fin n,
         if x (e j) = 0 then
           v (Function.update (finiteQubitSiteRelabel e x) j 1) else 0 := by
@@ -2285,7 +2285,8 @@ theorem finiteQubitPerfectPairingSiteEquiv_apply
     finiteQubitPerfectPairingSiteEquiv P
         (finiteQubitPairingIndexEquiv k (j, b)) =
       P.indexEquiv (j, b) := by
-  simp [finiteQubitPerfectPairingSiteEquiv, Equiv.trans_apply]
+  simp [finiteQubitPerfectPairingSiteEquiv, Equiv.trans_apply,
+    Equiv.symm_apply_apply, finiteQubitPairingIndexEquiv_apply]
 
 /-- An arbitrary paired singlet is the site-relabelled standard
 adjacent-pairing singlet. -/
@@ -2351,8 +2352,9 @@ theorem finiteQubitLadderE_perfectPairingSinglet
           funext x
           exact finiteQubitPerfectPairingSinglet_eq_relabelled_standard P x]
   rw [finiteQubitLadderE_siteRelabel]
-  simp [finiteQubitLadderE_standardPairingSinglet,
-    finiteQubitVectorRelabel]
+  rw [finiteQubitLadderE_standardPairingSinglet]
+  funext x
+  simp [finiteQubitVectorRelabel]
 
 /-- H annihilates every arbitrary perfect-pairing singlet, since
 its support lies entirely in the middle weight layer. -/
@@ -2898,19 +2900,26 @@ theorem finiteQubitPerfectPairingSinglet_nonzero_implies_DyckLE
     ⟨if i.1 < finiteQubitPerfectPairingPartner P i.1
       then i.1 else finiteQubitPerfectPairingPartner P i.1, by
       by_cases hleft : i.1 < finiteQubitPerfectPairingPartner P i.1
-      · exact ⟨i.2.1,
-          (finiteQubitPerfectPairingDyckWord_zero_iff_left P i.1).2 hleft⟩
+      · simpa [hleft] using
+          (⟨i.2.1,
+            (finiteQubitPerfectPairingDyckWord_zero_iff_left P i.1).2 hleft⟩ :
+            i.1 < t.val ∧ finiteQubitPerfectPairingDyckWord P i.1 = 0)
       · have hright :
             finiteQubitPerfectPairingPartner P i.1 < i.1 := by
           have hle := le_of_not_gt hleft
           exact lt_of_le_of_ne hle
             (finiteQubitPerfectPairingPartner_fixedPointFree P i.1)
-        refine ⟨Nat.lt_trans
-          (Fin.lt_iff_val_lt_val.mp hright) i.2.1, ?_⟩
-        exact (finiteQubitPerfectPairingDyckWord_zero_iff_left P
-          (finiteQubitPerfectPairingPartner P i.1)).2
-            (by simpa [finiteQubitPerfectPairingPartner_involutive]
-              using hright)⟩
+        have hmem :
+            (finiteQubitPerfectPairingPartner P i.1).val < t.val ∧
+              finiteQubitPerfectPairingDyckWord P
+                (finiteQubitPerfectPairingPartner P i.1) = 0 := by
+          refine ⟨Nat.lt_trans
+            (Fin.lt_iff_val_lt_val.mp hright) i.2.1, ?_⟩
+          exact (finiteQubitPerfectPairingDyckWord_zero_iff_left P
+            (finiteQubitPerfectPairingPartner P i.1)).2
+              (by simpa [finiteQubitPerfectPairingPartner_involutive]
+                using hright)
+        simpa [hleft] using hmem⟩
   have hinj : Function.Injective f := by
     intro i j h
     have hv := congrArg Subtype.val h
@@ -2989,8 +2998,11 @@ theorem finiteQubitPerfectPairingNoncrossing_partner_inside_interval
         _ = finiteQubitPerfectPairingPartner P j := congrArg
           (finiteQubitPerfectPairingPartner P) heq
         _ = i := by
-          rw [← hp]
-          exact finiteQubitPerfectPairingPartner_involutive P i
+          calc
+            finiteQubitPerfectPairingPartner P j =
+                finiteQubitPerfectPairingPartner P
+                  (finiteQubitPerfectPairingPartner P i) := by rw [hp]
+            _ = i := finiteQubitPerfectPairingPartner_involutive P i
     exact (ne_of_gt hix) hx_eq_i
   constructor
   · by_contra hnot
