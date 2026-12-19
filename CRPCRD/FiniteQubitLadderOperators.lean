@@ -4478,50 +4478,50 @@ theorem finiteQubitDyckPairingPlan_pairs_noncrossing
           have hr2 := congrArg Prod.snd hrOuter
           rw [hq1, hq2, hr1, hr2]
           simp [finiteQubitDyckPairs_cross]
-        · obtain ⟨a, ha, hqa⟩ := List.mem_map.mp hrInside
+        · obtain ⟨a, ha, hqa⟩ := hrInside
           have hb := hInsideBound a ha
           rw [hqOuter, ← hqa]
           simp only [finiteQubitDyckPairs_cross]
           dsimp [insideWord, L] at *
           omega
-        · obtain ⟨b, hb, hqb⟩ := List.mem_map.mp hrOutside
+        · obtain ⟨b, hb, hqb⟩ := hrOutside
           have hbound := hOutsideBound b hb
           rw [hqOuter, ← hqb]
           simp only [finiteQubitDyckPairs_cross]
           dsimp [insideWord, L] at *
           omega
-      · obtain ⟨a, ha, hqa⟩ := List.mem_map.mp hqInside
+      · obtain ⟨a, ha, hqa⟩ := hqInside
         have hboundA := hInsideBound a ha
         rcases hrCases with hrOuter | hrInside | hrOutside
         · rw [← hqa, hrOuter]
           simp only [finiteQubitDyckPairs_cross]
           dsimp [insideWord, L] at *
           omega
-        · obtain ⟨b, hb, hqb⟩ := List.mem_map.mp hrInside
+        · obtain ⟨b, hb, hqb⟩ := hrInside
           have hcross := ihInside a ha b hb
           rw [← hqa, ← hqb]
           simp only [finiteQubitDyckPairs_cross] at hcross ⊢
           omega
-        · obtain ⟨b, hb, hqb⟩ := List.mem_map.mp hrOutside
+        · obtain ⟨b, hb, hqb⟩ := hrOutside
           have hboundB := hOutsideBound b hb
           rw [← hqa, ← hqb]
           simp only [finiteQubitDyckPairs_cross]
           dsimp [insideWord, L] at *
           omega
-      · obtain ⟨a, ha, hqa⟩ := List.mem_map.mp hqOutside
+      · obtain ⟨a, ha, hqa⟩ := hqOutside
         have hboundA := hOutsideBound a ha
         rcases hrCases with hrOuter | hrInside | hrOutside
         · rw [← hqa, hrOuter]
           simp only [finiteQubitDyckPairs_cross]
           dsimp [insideWord, L] at *
           omega
-        · obtain ⟨b, hb, hqb⟩ := List.mem_map.mp hrInside
+        · obtain ⟨b, hb, hqb⟩ := hrInside
           have hboundB := hInsideBound b hb
           rw [← hqa, ← hqb]
           simp only [finiteQubitDyckPairs_cross]
           dsimp [insideWord, L] at *
           omega
-        · obtain ⟨b, hb, hqb⟩ := List.mem_map.mp hrOutside
+        · obtain ⟨b, hb, hqb⟩ := hrOutside
           have hcross := ihOutside a ha b hb
           rw [← hqa, ← hqb]
           simp only [finiteQubitDyckPairs_cross] at hcross ⊢
