@@ -104,11 +104,10 @@ theorem finiteAffineReadout_trace_representation
             intro j hj
             change R.functional
               (Matrix.stdBasisMatrix i j ((A i j) • (1 : ℂ))) = _
-            rw [← Matrix.smul_stdBasisMatrix]
-            simp [map_smul, smul_eq_mul]
+            rw [← Matrix.smul_stdBasisMatrix, map_smul]
+            simp only [smul_eq_mul]
     _ = Matrix.trace (A * finiteAffineReadoutEffect R) := by
-      simp [finiteAffineReadoutEffect, Matrix.trace, Matrix.mul_apply,
-        Finset.sum_comm]
+      simp only [Matrix.trace, Matrix.mul_apply, finiteAffineReadoutEffect]
 
 /-- The representing matrix is Hermitian, as forced by
 star-compatibility of the scalar readout. -/
@@ -189,8 +188,10 @@ theorem finiteAffineTrace_re_nonneg
   rw [Matrix.trace, Complex.re_sum]
   apply Finset.sum_nonneg
   intro i hi
-  have h := hA.re_dotProduct_nonneg (Pi.single i 1)
-  simpa [Matrix.mulVec, dotProduct, Pi.single_apply] using h
+  have h := hA.re_dotProduct_nonneg (Pi.single i (1 : ℂ))
+  simpa only [Matrix.mulVec, dotProduct, Pi.single_apply,
+    mul_ite, mul_one, mul_zero, Finset.sum_ite_irrel, Finset.sum_const_zero,
+    Finset.sum_ite_eq'] using h
 
 /-- Every density-state value of a finite affine readout is a
 probability in [0,1]. The lower and upper bounds follow by applying
@@ -301,12 +302,17 @@ theorem finiteMatrixUnit_polarization
             Matrix.vecMulVec
               (Pi.single i (1 : ℂ) - Complex.I • Pi.single j (1 : ℂ))
               (star (Pi.single i (1 : ℂ) - Complex.I • Pi.single j (1 : ℂ))))) := by
-  ext a b
-  by_cases hai : a = i <;> by_cases haj : a = j <;>
-    by_cases hbi : b = i <;> by_cases hbj : b = j <;>
-    simp [Matrix.vecMulVec, Matrix.stdBasisMatrix,
-      Pi.single_apply, hai, haj, hbi, hbj,
+  by_cases hij : i = j
+  · subst j
+    ext a b
+    simp [Matrix.vecMulVec, Matrix.stdBasisMatrix, Pi.single_apply,
       Complex.I_mul, Complex.mul_re, Complex.mul_im] <;> ring
+  · ext a b
+    by_cases hai : a = i <;> by_cases haj : a = j <;>
+      by_cases hbi : b = i <;> by_cases hbj : b = j <;>
+      simp [Matrix.vecMulVec, Matrix.stdBasisMatrix,
+        Pi.single_apply, hai, haj, hbi, hbj, hij,
+        Complex.I_mul, Complex.mul_re, Complex.mul_im] <;> ring
 
 /-- Two complex-linear readouts agreeing on every pure rank-one
 projector agree on every matrix. This is the finite-dimensional
