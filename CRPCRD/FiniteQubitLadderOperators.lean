@@ -4235,18 +4235,24 @@ theorem finiteQubitDyckPairingPlan_partner_involutive
   have hother :=
     finiteQubitDyckPairingPlan_partner_is_other_endpoint p i
   apply Fin.ext
-  change
-    (if (finiteQubitDyckPairingPlan_chosenPair p j).1 = j.1
-      then (finiteQubitDyckPairingPlan_chosenPair p j).2
-      else (finiteQubitDyckPairingPlan_chosenPair p j).1) = i.1
-  rw [hchosen]
-  dsimp [j, q] at hother ⊢
   rcases hother with ⟨hleft, hj⟩ | ⟨hright, hj⟩
   · have hneq : q.1 ≠ j.1 := by
-      rw [hj]
-      exact Nat.ne_of_lt hord
-    simp [hneq, hleft, hj]
-  · simp [hj, hright]
+      intro heq
+      rw [hj] at heq
+      exact (Nat.ne_of_lt hord) (hleft.symm.trans heq)
+    change
+      (if (finiteQubitDyckPairingPlan_chosenPair p j).1 = j.1
+        then (finiteQubitDyckPairingPlan_chosenPair p j).2
+        else (finiteQubitDyckPairingPlan_chosenPair p j).1) = i.1
+    rw [hchosen]
+    simp [hneq, hleft]
+  · have hq1j : q.1 = j.1 := hj.symm
+    change
+      (if (finiteQubitDyckPairingPlan_chosenPair p j).1 = j.1
+        then (finiteQubitDyckPairingPlan_chosenPair p j).2
+        else (finiteQubitDyckPairingPlan_chosenPair p j).1) = i.1
+    rw [hchosen]
+    simp [hq1j, hright]
 
 
 /-! ### Noncrossing property of the recursively constructed pairing
