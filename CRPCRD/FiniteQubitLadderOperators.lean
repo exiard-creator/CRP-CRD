@@ -957,6 +957,7 @@ theorem finiteQubitLadderHE_commutator
     Pi.smul_apply, smul_eq_mul]
   simp_rw [Finset.mul_sum]
   rw [← Finset.sum_sub_distrib]
+  rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i hi
   by_cases h : x i = 0
@@ -1108,7 +1109,7 @@ theorem finiteQubitLadder_commutator_term
     · rcases finiteQubitFinTwo_eq_zero_or_one (x j) with hj0 | hj1
       · simp [Function.update, hi0, hj0, hij, Ne.symm hij]
       · have hji : Function.update x i 1 j = 1 := by
-          simp [Function.update, hij, hj1]
+          simp [Function.update, Ne.symm hij, hj1]
         have hij' : Function.update x j 0 i = 0 := by
           simp [Function.update, hij, hi0]
         rw [if_pos hi0, if_pos hji, if_pos hj1, if_pos hij']
@@ -2378,7 +2379,8 @@ theorem finiteQubitPerfectPairingSinglet_eq_relabelled_standard
     apply Fin.ext
     simp [finiteQubitPairingIndexEquiv_apply]
     omega
-  simp [h0, h1, finiteQubitPerfectPairingSiteEquiv_apply] <;> omega
+  simp_all [finiteQubitPerfectPairingSiteEquiv_apply,
+    finiteQubitPairingIndexEquiv_apply]
 
 /-- Every nonzero component of an arbitrary paired singlet has
 exactly k zero bits and k one bits. -/
@@ -2807,7 +2809,7 @@ theorem finiteQubitDyckPrefixZeroCount_succ
         exact Fin.ext hval
       have hlt : j.val < i.val + 1 ↔ j.val < i.val := by
         omega
-      simp [t₀, t₁, hji, hval, hlt, Finset.mem_filter,
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and,
         Fin.lt_iff_val_lt_val] <;> omega
   change
     (Finset.univ.filter
@@ -3849,8 +3851,7 @@ theorem finiteQubitDyckPairingPlan_pairs_endpoint_lt_length
       have hparts :
           w.toList.length =
             insideWord.toList.length + outsideWord.toList.length + 2 := by
-        simpa [insideWord, outsideWord, Nat.add_assoc,
-          Nat.add_comm, Nat.add_left_comm] using hlen
+        omega
       intro q hq
       change q ∈ [(0, (finiteQubitDyckWordInsidePart w).toList.length + 1)] ++
         ((inside.pairs.map (fun r => (r.1 + 1, r.2 + 1))) ++
@@ -4687,8 +4688,7 @@ theorem finiteQubitDyckPairingPlan_left_endpoints_eq_uPositions
       rw [finiteQubitListPositionsOf_append]
       rw [finiteQubitListPositionsOf_append]
       rw [finiteQubitListPositionsOf_append]
-      simp [finiteQubitListPositionsOf_shift, insideWord,
-        outsideWord, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+      simp only [finiteQubitListPositionsOf_shift]
 
 
 
