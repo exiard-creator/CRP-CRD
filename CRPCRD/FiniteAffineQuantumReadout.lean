@@ -201,7 +201,7 @@ theorem finiteAffineReadoutEffect_complement_posSemidef
               simp [Finset.sum_ite_eq', eq_comm]
       _ = ∑ x, (if i = x then (1 : ℂ) else 0) * ψ x -
             ∑ x, finiteAffineReadoutEffect R i x * ψ x := by
-              rw [Finset.sum_sub_distrib]
+              rw [← Finset.sum_sub_distrib]
       _ = ∑ x, ((if i = x then (1 : ℂ) else 0) -
             finiteAffineReadoutEffect R i x) * ψ x := by
               apply Finset.sum_congr rfl
