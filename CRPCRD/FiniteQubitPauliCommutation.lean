@@ -26,11 +26,15 @@ theorem finiteQubitPauliAxis_commute_of_ne
     finiteQubitPauliAxis a i (finiteQubitPauliAxis b j ψ) =
       finiteQubitPauliAxis b j (finiteQubitPauliAxis a i ψ) := by
   funext x
+  have hupdate (u v : Bool) :
+      Function.update (Function.update x i u) j v =
+        Function.update (Function.update x j v) i u :=
+    Function.update_comm hij u v x
   fin_cases a <;> fin_cases b <;>
     simp [finiteQubitPauliAxis, finiteQubitPauliX,
-      finiteQubitPauliY, finiteQubitPauliZ,
+      finiteQubitPauliY, finiteQubitPauliZ, hupdate,
       Function.update_of_ne hij,
-      Function.update_of_ne (Ne.symm hij)] <;> ring
+      Function.update_of_ne (Ne.symm hij)] <;> ring_nf
 
 /-- The X operators at distinct sites commute. -/
 theorem finiteQubitPauliX_commute_of_ne
