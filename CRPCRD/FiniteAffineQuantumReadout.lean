@@ -192,7 +192,7 @@ theorem finiteAffineReadoutEffect_complement_posSemidef
         ψ - finiteAffineReadoutEffect R *ᵥ ψ := by
     ext i
     simp only [Matrix.mulVec, dotProduct, Matrix.sub_apply,
-      Matrix.one_apply]
+      Matrix.one_apply, Pi.sub_apply]
     have hdiag :
         (∑ x, (if i = x then (1 : ℂ) else 0) * ψ x) = ψ i := by
       classical
@@ -381,7 +381,7 @@ theorem finiteMatrixUnit_polarization
         Matrix.vecMulVec ei (star ej) := by
     ext a b
     simp [Matrix.vecMulVec, Matrix.stdBasisMatrix, ei, ej,
-      Pi.single_apply]
+      Pi.single_apply, eq_comm]
   rw [hunit, finiteVecMulVec_real_polarization,
     finiteVecMulVec_phase_polarization]
   have hphase : Complex.I * (2 * Complex.I) = -2 := by
