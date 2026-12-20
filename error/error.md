@@ -429,15 +429,15 @@ warning: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:138:0: automatically inc
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq ι] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:197:6: invalid 'calc' step, left-hand side is
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:197:6: invalid 'calc' step, left-hand side is
   ψ i - ∑ x, finiteAffineReadoutEffect R i x * ψ x : ℂ
 but is expected to be
   ∑ x, ((if i = x then 1 else 0) - finiteAffineReadoutEffect R i x) * ψ x : ℂ
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:205:6: invalid 'calc' step, right-hand side is
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:205:6: invalid 'calc' step, right-hand side is
   ∑ x, ((if i = x then 1 else 0) - finiteAffineReadoutEffect R i x) * ψ x : ℂ
 but is expected to be
   (ψ - finiteAffineReadoutEffect R *ᵥ ψ) i : ℂ
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:207:14: tactic 'apply' failed, failed to unify
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:207:14: tactic 'apply' failed, failed to unify
   Finset.sum ?m.58831 ?m.58827 = Finset.sum ?m.58831 ?m.58828
 with
   ∑ x, (if i = x then 1 else 0) * ψ x - ∑ x, finiteAffineReadoutEffect R i x * ψ x =
@@ -464,7 +464,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [Fintype ι] [DecidableEq ι] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
 info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:424:14: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:421:8: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:421:8: unsolved goals
 case pos
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -476,12 +476,12 @@ hij : ¬i = j
 hji : j ≠ i
 hbi : ¬j = i
 ⊢ 1 = 1 / 2 + Complex.I ^ 2 * (-1 / 2)
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:425:10: tactic 'simp' failed, nested error:
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:425:10: tactic 'simp' failed, nested error:
 (deterministic) timeout at `simp`, maximum number of heartbeats (200000) has been reached
 Use `set_option maxHeartbeats <num>` to set the limit.
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:411:2: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:411:2: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
 Use `set_option maxHeartbeats <num>` to set the limit.
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
