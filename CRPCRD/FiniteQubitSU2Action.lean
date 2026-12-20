@@ -114,7 +114,6 @@ theorem finiteTwoQubitDiagonalSU2Action_singlet_apply
     Matrix.kroneckerMap_apply, Fintype.sum_prod_type]
   simp [finiteTwoQubitSU2Singlet, Fin.sum_univ_succ] <;> ring
 
-set_option maxHeartbeats 1000000 in
 /-- Every SU(2) element fixes the two-qubit singlet. The proof uses
 det(U)=1, which is the special-unitary condition. -/
 theorem finiteTwoQubitDiagonalSU2Action_singlet
