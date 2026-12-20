@@ -384,7 +384,13 @@ theorem finiteMatrixUnit_polarization
       Pi.single_apply]
   rw [hunit, finiteVecMulVec_real_polarization,
     finiteVecMulVec_phase_polarization]
-  simp [smul_smul, Complex.I_sq] <;> module
+  have hphase : Complex.I * (2 * Complex.I) = -2 := by
+    calc
+      Complex.I * (2 * Complex.I) =
+          2 * (Complex.I ^ 2) := by ring
+      _ = 2 * (-1) := by rw [Complex.I_sq]
+      _ = -2 := by ring
+  simp [smul_smul, hphase] <;> module
 
 
 /-- Two complex-linear readouts agreeing on every pure rank-one
