@@ -196,7 +196,7 @@ theorem finiteAffineReadoutEffect_complement_posSemidef
     have hdiag :
         (∑ x, (if i = x then (1 : ℂ) else 0) * ψ x) = ψ i := by
       classical
-      simp [Finset.sum_ite_eq']
+      simp [Finset.sum_ite_eq', eq_comm]
     rw [← hdiag, ← Finset.sum_sub_distrib]
     apply Finset.sum_congr rfl
     intro x hx
