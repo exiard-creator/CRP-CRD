@@ -1574,7 +1574,8 @@ theorem finiteQubitStandardPairingSinglet_conditional_sign_flip
               y ⟨2 * l.val + 1, by omega⟩ then (0 : ℂ)
           else if y ⟨2 * l.val, by omega⟩ = 0 then 1 else -1)
       else 0)
-  fin_cases (y i₀) <;> fin_cases (y i₁)
+  fin_cases (y i₀)
+  all_goals fin_cases (y i₁)
   all_goals simp [i₀, i₁, Function.update]
 
 
@@ -1642,7 +1643,8 @@ theorem finiteQubitStandardPairingSinglet_E_conditional_sign_flip
               y ⟨2 * l.val + 1, by omega⟩ then (0 : ℂ)
           else if y ⟨2 * l.val, by omega⟩ = 0 then 1 else -1)
       else 0)
-  fin_cases (y i₀) <;> fin_cases (y i₁)
+  fin_cases (y i₀)
+  all_goals fin_cases (y i₁)
   all_goals simp [i₀, i₁, Function.update]
 
 /-- The E-operator annihilates the standard adjacent-pairing singlet
