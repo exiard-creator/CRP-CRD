@@ -202,9 +202,6 @@ theorem finiteAffineReadoutEffect_complement_posSemidef
       _ = ∑ x, (if i = x then (1 : ℂ) else 0) * ψ x -
             ∑ x, finiteAffineReadoutEffect R i x * ψ x := by
               rw [Finset.sum_sub_distrib]
-              apply congrArg₂ (fun p q => p - q)
-              · rfl
-              · rfl
       _ = ∑ x, ((if i = x then (1 : ℂ) else 0) -
             finiteAffineReadoutEffect R i x) * ψ x := by
               apply Finset.sum_congr rfl
