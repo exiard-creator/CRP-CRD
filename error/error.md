@@ -479,7 +479,7 @@ warning: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:342:0: automatically inc
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype ι] [DecidableEq ι] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:381:41: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:381:41: unsolved goals
 case a
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -499,7 +499,7 @@ warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:73:0: automa
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype ι] [Fintype ε] [DecidableEq ε] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:89:43: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:89:43: unsolved goals
 case a
 ι : Type u_1
 ε : Type u_2
@@ -522,7 +522,7 @@ warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:103:2: 'cong
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:117:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:128:4: tactic 'rfl' failed, no @[refl] lemma registered for relation
+[x] error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:128:4: tactic 'rfl' failed, no @[refl] lemma registered for relation
   SemiconjBy (-A)
 ι : Type u_1
 ε : Type u_2
@@ -536,14 +536,14 @@ hA : Aᴴ = -A
 error: Lean exited with code 1
 ✖ [6803/6809] Building CRPCRD.FiniteTensorCoordinates
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteTensorCoordinates.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteTensorCoordinates.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteTensorCoordinates.c --json
-error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:42:42: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:42:42: unsolved goals
 case h.mk
 m n : ℕ
 ψ : FiniteTensorAmplitude m n
 i : Fin m
 j : Fin n
 ⊢ ψ (i, j) = ∑ x, ∑ x_1, if i = x ∧ j = x_1 then ψ (x, x_1) else 0
-error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:124:45: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:124:45: unsolved goals
 m n : ℕ
 K : Type u_1
 inst✝¹ : AddCommGroup K
@@ -558,13 +558,13 @@ error: Lean exited with code 1
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\PurePowerClosureAndFermatBoundary.olean -i .\.\.lake\build\lib\lean\CRPCRD\PurePowerClosureAndFermatBoundary.ilean -c .\.\.lake\build\ir\CRPCRD\PurePowerClosureAndFermatBoundary.c --json
 warning: .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean:41:15: unused variable `hx`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-error: .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean:47:59: unexpected token 'set_option'; expected 'lemma'
-error: .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean:54:8: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (1000000) has been reached
+[x] error: .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean:47:59: unexpected token 'set_option'; expected 'lemma'
+[x] error: .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean:54:8: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (1000000) has been reached
 Use `set_option maxHeartbeats <num>` to set the limit.
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean:56:59: unexpected token 'set_option'; expected 'lemma'
-error: .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean:63:8: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (1000000) has been reached
+[x] error: .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean:56:59: unexpected token 'set_option'; expected 'lemma'
+[x] error: .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean:63:8: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (1000000) has been reached
 Use `set_option maxHeartbeats <num>` to set the limit.
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
@@ -578,7 +578,7 @@ info: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:33:47: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:33:47: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:33:47: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:33:47: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:27:63: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:27:63: unsolved goals
 case h.«0».«0»
 n : ℕ
 i j : Fin n
