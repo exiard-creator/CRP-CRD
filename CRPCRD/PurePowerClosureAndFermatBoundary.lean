@@ -45,22 +45,20 @@ theorem purePowerZeroInsertion
 /-- The continuous pure-power closure with zero second input is
 exactly the first input. This records the degeneracy of the
 two-input relation, not a nondegenerate composition law. -/
-set_option maxHeartbeats 1000000 in
 theorem continuousPurePowerClosure_second_zero
     (x n : ℝ) (hx : 0 ≤ x) (hn : 0 < n) :
     continuousPurePowerClosure x 0 n = x := by
   unfold continuousPurePowerClosure
   rw [Real.zero_rpow (ne_of_gt hn), add_zero]
-  exact Real.rpow_inv_rpow hx (ne_of_gt hn)
+  exact Real.rpow_rpow_inv hx (ne_of_gt hn)
 
 /-- Symmetric zero-input form of the continuous closure. -/
-set_option maxHeartbeats 1000000 in
 theorem continuousPurePowerClosure_first_zero
     (y n : ℝ) (hy : 0 ≤ y) (hn : 0 < n) :
     continuousPurePowerClosure 0 y n = y := by
   unfold continuousPurePowerClosure
   rw [Real.zero_rpow (ne_of_gt hn), zero_add]
-  exact Real.rpow_inv_rpow hy (ne_of_gt hn)
+  exact Real.rpow_rpow_inv hy (ne_of_gt hn)
 
 /-- The integer pure-power equation compared in Section 19. -/
 def fermatIntegerEquation (n : ℕ) (x y z : ℤ) : Prop :=
