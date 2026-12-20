@@ -191,10 +191,9 @@ theorem finiteAffineReadoutEffect_complement_posSemidef
       (1 - finiteAffineReadoutEffect R) *ᵥ ψ =
         ψ - finiteAffineReadoutEffect R *ᵥ ψ := by
     ext i
-    simp only [Matrix.mulVec, dotProduct, Matrix.sub_apply,
-      Matrix.one_apply]
-    rw [Finset.sum_sub_distrib]
-    simp [Finset.sum_ite_eq', eq_comm]
+    simp [Matrix.mulVec, dotProduct, Matrix.sub_apply,
+      Matrix.one_apply, Finset.sum_sub_distrib,
+      Finset.sum_ite_eq', eq_comm]
   have hsub :
       dotProduct (star ψ)
         ((1 - finiteAffineReadoutEffect R) *ᵥ ψ) =
@@ -377,7 +376,7 @@ theorem finiteMatrixUnit_polarization
     ext a b
     by_cases ha : a = i <;> by_cases hb : b = i <;>
       simp [Matrix.vecMulVec, Matrix.stdBasisMatrix, ei, ej,
-      Pi.single_apply, ha, hb, Complex.I_sq] <;> ring
+      Pi.single_apply, ha, hb, Ne.symm hb, Complex.I_sq] <;> ring
   · have hji : j ≠ i := Ne.symm hij
     ext a b
     by_cases hai : a = i <;> by_cases haj : a = j <;>
