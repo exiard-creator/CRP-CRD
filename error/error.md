@@ -429,7 +429,7 @@ warning: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:138:0: automatically inc
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq ι] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:192:48: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:192:48: unsolved goals
 case h
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -454,7 +454,7 @@ note: this linter can be disabled with `set_option linter.unusedSectionVars fals
 info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:381:51: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:381:51: Try this: ring_nf
 info: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:381:51: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:377:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:377:2: unsolved goals
 case neg
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -490,12 +490,12 @@ a b : ι
 ha : ¬a = i
 hb : ¬b = i
 ⊢ i = a → ¬i = b
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:386:6: tactic 'simp' failed, nested error:
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:386:6: tactic 'simp' failed, nested error:
 (deterministic) timeout at `simp`, maximum number of heartbeats (200000) has been reached
 Use `set_option maxHeartbeats <num>` to set the limit.
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:384:4: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:384:4: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
 Use `set_option maxHeartbeats <num>` to set the limit.
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
@@ -518,9 +518,9 @@ warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:588:2: 'change
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:811:2: 'change x (A (B (j, b))) ≠ x (A (j, b))' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1577:2: unexpected syntax
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1577:2: unexpected syntax
   fin_cases (y i₀)
-error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1645:2: unexpected syntax
+[x] error: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:1645:2: unexpected syntax
   fin_cases (y i₀)
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2918:30: try 'simp at hcount' instead of 'simpa using hcount'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
