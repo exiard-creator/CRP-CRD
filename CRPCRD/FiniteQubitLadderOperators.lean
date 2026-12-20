@@ -1574,9 +1574,10 @@ theorem finiteQubitStandardPairingSinglet_conditional_sign_flip
               y ⟨2 * l.val + 1, by omega⟩ then (0 : ℂ)
           else if y ⟨2 * l.val, by omega⟩ = 0 then 1 else -1)
       else 0)
-  fin_cases (y i₀)
-  all_goals fin_cases (y i₁)
-  all_goals simp [i₀, i₁, Function.update]
+  generalize hx₀ : y i₀ = b₀
+  generalize hx₁ : y i₁ = b₁
+  fin_cases b₀ <;> fin_cases b₁ <;>
+    simp [i₀, i₁, Function.update, hx₀, hx₁]
 
 
 /-! ### Pairwise cancellation for E on the standard pairing singlet -/
@@ -1643,9 +1644,10 @@ theorem finiteQubitStandardPairingSinglet_E_conditional_sign_flip
               y ⟨2 * l.val + 1, by omega⟩ then (0 : ℂ)
           else if y ⟨2 * l.val, by omega⟩ = 0 then 1 else -1)
       else 0)
-  fin_cases (y i₀)
-  all_goals fin_cases (y i₁)
-  all_goals simp [i₀, i₁, Function.update]
+  generalize hx₀ : y i₀ = b₀
+  generalize hx₁ : y i₁ = b₁
+  fin_cases b₀ <;> fin_cases b₁ <;>
+    simp [i₀, i₁, Function.update, hx₀, hx₁]
 
 /-- The E-operator annihilates the standard adjacent-pairing singlet
 for every number k of pairs. Reindexing the site sum by
