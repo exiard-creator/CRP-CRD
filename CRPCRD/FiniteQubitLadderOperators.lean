@@ -1383,8 +1383,6 @@ theorem finiteQubitLadderF_standardPairingSinglet_one :
 
 /-! ### Extracting one pair factor from the singlet product -/
 
-set_option maxHeartbeats 1000000 in
-
 /-- The standard-pairing singlet product can be split into the
 factor belonging to a chosen pair and the product over all remaining
 pairs. This isolates the only factor affected by a coordinate update. -/
@@ -1399,11 +1397,22 @@ theorem finiteQubitStandardPairingSinglet_factor_at
             x ⟨2 * l.val + 1, by omega⟩ then 0
         else if x ⟨2 * l.val, by omega⟩ = 0 then 1 else -1) := by
   classical
-  unfold finiteQubitStandardPairingSinglet
+  change
+    (∏ l : Fin k,
+      if x ⟨2 * l.val, by omega⟩ =
+          x ⟨2 * l.val + 1, by omega⟩ then (0 : ℂ)
+      else if x ⟨2 * l.val, by omega⟩ = 0 then 1 else -1) =
+      (if x ⟨2 * j.val, by omega⟩ =
+          x ⟨2 * j.val + 1, by omega⟩ then 0
+       else if x ⟨2 * j.val, by omega⟩ = 0 then 1 else -1) *
+      (∏ l ∈ Finset.univ.erase j,
+        if x ⟨2 * l.val, by omega⟩ =
+            x ⟨2 * l.val + 1, by omega⟩ then (0 : ℂ)
+        else if x ⟨2 * l.val, by omega⟩ = 0 then 1 else -1)
   rw [← Finset.prod_erase_mul (s := Finset.univ)
     (f := fun l : Fin k =>
       if x ⟨2 * l.val, by omega⟩ =
-          x ⟨2 * l.val + 1, by omega⟩ then 0
+          x ⟨2 * l.val + 1, by omega⟩ then (0 : ℂ)
       else if x ⟨2 * l.val, by omega⟩ = 0 then 1 else -1)
     (Finset.mem_univ j)]
   exact mul_comm _ _
@@ -1446,12 +1455,6 @@ theorem finiteQubitStandardPairingSinglet_restFactors_update_left
   apply Finset.prod_congr rfl
   intro l hl
   have hlj : l ≠ j := (Finset.mem_erase.mp hl).1
-  have hljVal : l.val ≠ j.val := by
-    intro hval
-    exact hlj (Fin.ext hval)
-  have hleftVal : 2 * j.val ≠ 2 * l.val := by omega
-  have hrightVal : 2 * j.val ≠ 2 * l.val + 1 := by omega
-  have hrightVal' : 1 + 2 * l.val ≠ 2 * j.val := by omega
   have hleft :
       (⟨2 * j.val, by omega⟩ : Fin (2 * k)) ≠
         ⟨2 * l.val, by omega⟩ := by
@@ -1464,9 +1467,16 @@ theorem finiteQubitStandardPairingSinglet_restFactors_update_left
     simpa [finiteQubitPairingIndexEquiv_apply, Nat.add_comm] using
       (finiteQubitPairingIndexEquiv_pair_ne k (Ne.symm hlj)
         (0 : Fin 2) 1)
-  simp [Function.update, hleft, hright, Ne.symm hleft, Ne.symm hright,
-    hljVal, hleftVal, hrightVal, hrightVal', Ne.symm hleftVal,
-    Ne.symm hrightVal, Nat.add_comm, Nat.add_left_comm]
+  have hleftUpdate :
+      Function.update x ⟨2 * j.val, by omega⟩ a
+        ⟨2 * l.val, by omega⟩ = x ⟨2 * l.val, by omega⟩ :=
+    Function.update_of_ne (Ne.symm hleft) a x
+  have hrightUpdate :
+      Function.update x ⟨2 * j.val, by omega⟩ a
+        ⟨2 * l.val + 1, by omega⟩ =
+          x ⟨2 * l.val + 1, by omega⟩ :=
+    Function.update_of_ne (Ne.symm hright) a x
+  rw [hleftUpdate, hrightUpdate]
 
 /-- Updating the odd coordinate of pair j leaves every factor
 belonging to a different pair unchanged. -/
@@ -1488,11 +1498,6 @@ theorem finiteQubitStandardPairingSinglet_restFactors_update_right
   apply Finset.prod_congr rfl
   intro l hl
   have hlj : l ≠ j := (Finset.mem_erase.mp hl).1
-  have hljVal : l.val ≠ j.val := by
-    intro hval
-    exact hlj (Fin.ext hval)
-  have hleftVal : 2 * j.val + 1 ≠ 2 * l.val := by omega
-  have hrightVal : 2 * j.val + 1 ≠ 2 * l.val + 1 := by omega
   have hleft :
       (⟨2 * j.val + 1, by omega⟩ : Fin (2 * k)) ≠
         ⟨2 * l.val, by omega⟩ := by
@@ -1505,8 +1510,16 @@ theorem finiteQubitStandardPairingSinglet_restFactors_update_right
     simpa [finiteQubitPairingIndexEquiv_apply, Nat.add_comm] using
       (finiteQubitPairingIndexEquiv_pair_ne k (Ne.symm hlj)
         (1 : Fin 2) 1)
-  simp [Function.update, hleft, hright, Ne.symm hleft, Ne.symm hright,
-    hleftVal, hrightVal, Ne.symm hleftVal, Ne.symm hrightVal]
+  have hleftUpdate :
+      Function.update x ⟨2 * j.val + 1, by omega⟩ a
+        ⟨2 * l.val, by omega⟩ = x ⟨2 * l.val, by omega⟩ :=
+    Function.update_of_ne (Ne.symm hleft) a x
+  have hrightUpdate :
+      Function.update x ⟨2 * j.val + 1, by omega⟩ a
+        ⟨2 * l.val + 1, by omega⟩ =
+          x ⟨2 * l.val + 1, by omega⟩ :=
+    Function.update_of_ne (Ne.symm hright) a x
+  rw [hleftUpdate, hrightUpdate]
 
 
 /-! ### Conditional sign reversal for one standard singlet pair -/
