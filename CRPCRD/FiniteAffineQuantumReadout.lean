@@ -199,12 +199,17 @@ theorem finiteAffineReadoutEffect_complement_posSemidef
             ∑ x, finiteAffineReadoutEffect R i x * ψ x := by
               congr 1
               simp [Finset.sum_ite_eq', eq_comm]
+      _ = ∑ x, (if i = x then (1 : ℂ) else 0) * ψ x -
+            ∑ x, finiteAffineReadoutEffect R i x * ψ x := by
+              rw [Finset.sum_sub_distrib]
+              apply congrArg₂ (fun p q => p - q)
+              · rfl
+              · rfl
       _ = ∑ x, ((if i = x then (1 : ℂ) else 0) -
             finiteAffineReadoutEffect R i x) * ψ x := by
-              rw [← Finset.sum_sub_distrib]
               apply Finset.sum_congr rfl
               intro x hx
-              ring
+              rw [sub_mul]
   have hsub :
       dotProduct (star ψ)
         ((1 - finiteAffineReadoutEffect R) *ᵥ ψ) =
@@ -385,23 +390,27 @@ theorem finiteMatrixUnit_polarization
   by_cases hij : i = j
   · subst j
     ext a b
-    by_cases ha : a = i <;> by_cases hb : b = i
+    by_cases ha : a = i
     · subst a
-      subst b
-      simp [Matrix.vecMulVec, Matrix.stdBasisMatrix, ei, ej,
-        Pi.single_apply, Complex.I_sq]
-      <;> ring
-    · subst a
-      simp [Matrix.vecMulVec, Matrix.stdBasisMatrix, ei, ej,
-        Pi.single_apply, ha, hb, Ne.symm ha, Complex.I_sq]
-      <;> ring
-    · subst b
-      simp [Matrix.vecMulVec, Matrix.stdBasisMatrix, ei, ej,
-        Pi.single_apply, ha, hb, Ne.symm ha, Complex.I_sq]
-      <;> ring
-    · simp [Matrix.vecMulVec, Matrix.stdBasisMatrix, ei, ej,
-        Pi.single_apply, ha, hb, Complex.I_sq]
-      <;> ring
+      by_cases hb : b = i
+      · subst b
+        simp [Matrix.vecMulVec, Matrix.stdBasisMatrix, ei, ej,
+          Pi.single_apply, Complex.I_sq]
+        <;> ring
+      · have hbi : i ≠ b := Ne.symm hb
+        simp [Matrix.vecMulVec, Matrix.stdBasisMatrix, ei, ej,
+          Pi.single_apply, hb, hbi, Complex.I_sq]
+        <;> ring
+    · have hai : i ≠ a := Ne.symm ha
+      by_cases hb : b = i
+      · subst b
+        simp [Matrix.vecMulVec, Matrix.stdBasisMatrix, ei, ej,
+          Pi.single_apply, ha, hai, Complex.I_sq]
+        <;> ring
+      · have hbi : i ≠ b := Ne.symm hb
+        simp [Matrix.vecMulVec, Matrix.stdBasisMatrix, ei, ej,
+          Pi.single_apply, ha, hai, hb, hbi, Complex.I_sq]
+        <;> ring
   · have hji : j ≠ i := Ne.symm hij
     ext a b
     by_cases hai : a = i
