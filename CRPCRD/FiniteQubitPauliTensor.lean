@@ -69,9 +69,11 @@ theorem finiteQubitPauliY_square {n : ℕ} (site : Fin n)
       · subst j
         simp [h]
       · simp [Function.update_of_ne hj]
-    simp [finiteQubitPauliY, h, hnest, Function.update_self,
-      Complex.I_sq, mul_assoc]
-    norm_num [Complex.I_sq]
+    simp [finiteQubitPauliY, h, hnest, Function.update_self]
+    calc
+      -(Complex.I * (Complex.I * ψ x)) =
+          -(Complex.I ^ 2 * ψ x) := by ring
+      _ = ψ x := by rw [Complex.I_sq]; simp
   · have hnest :
         Function.update (Function.update x site true) site false = x := by
       funext j
@@ -79,8 +81,10 @@ theorem finiteQubitPauliY_square {n : ℕ} (site : Fin n)
       · subst j
         simp [h]
       · simp [Function.update_of_ne hj]
-    simp [finiteQubitPauliY, h, hnest, Function.update_self,
-      Complex.I_sq, mul_assoc]
-    norm_num [Complex.I_sq]
+    simp [finiteQubitPauliY, h, hnest, Function.update_self]
+    calc
+      -(Complex.I * (Complex.I * ψ x)) =
+          -(Complex.I ^ 2 * ψ x) := by ring
+      _ = ψ x := by rw [Complex.I_sq]; simp
 
 end CRPCRD
