@@ -384,7 +384,7 @@ theorem finiteMatrixUnit_polarization
       Pi.single_apply]
   rw [hunit, finiteVecMulVec_real_polarization,
     finiteVecMulVec_phase_polarization]
-  module
+  simp [smul_smul, Complex.I_sq] <;> module
 
 
 /-- Two complex-linear readouts agreeing on every pure rank-one
