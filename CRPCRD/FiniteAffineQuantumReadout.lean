@@ -377,7 +377,7 @@ theorem finiteMatrixUnit_polarization
               (star ((Pi.single i (1 : ℂ) : ι → ℂ) + Complex.I • (Pi.single j (1 : ℂ) : ι → ℂ))) -
             Matrix.vecMulVec
               ((Pi.single i (1 : ℂ) : ι → ℂ) - Complex.I • (Pi.single j (1 : ℂ) : ι → ℂ))
-              (star ((Pi.single i (1 : ℂ) : ι → ℂ) - Complex.I • (Pi.single j (1 : ℂ) : ι → ℂ))))) := b := by
+              (star ((Pi.single i (1 : ℂ) : ι → ℂ) - Complex.I • (Pi.single j (1 : ℂ) : ι → ℂ))))) := by
   let ei : ι → ℂ := Pi.single i 1
   let ej : ι → ℂ := Pi.single j 1
   rw [finiteVecMulVec_real_polarization,
