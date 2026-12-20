@@ -100,7 +100,6 @@ theorem finiteTwoQubitDiagonalSU2Action_mul
 def finiteTwoQubitSU2Singlet : FiniteTwoQubitTensorState :=
   fun x => if x = (0, 1) then 1 else if x = (1, 0) then -1 else 0
 
-set_option maxHeartbeats 1000000 in
 /-- Coordinate formula for the diagonal action on the singlet.
 The antisymmetric two-index expression is the 2×2 determinant. -/
 theorem finiteTwoQubitDiagonalSU2Action_singlet_apply
@@ -111,11 +110,9 @@ theorem finiteTwoQubitDiagonalSU2Action_singlet_apply
         (U : Matrix (Fin 2) (Fin 2) ℂ) i 1 *
           (U : Matrix (Fin 2) (Fin 2) ℂ) j 0 := by
   classical
-  fin_cases i <;> fin_cases j <;>
-    simp [finiteTwoQubitDiagonalSU2Action, finiteTwoQubitSU2Singlet,
-      Matrix.mulVec, Matrix.kronecker, Matrix.kroneckerMap, dotProduct,
-      Fintype.sum_prod_type, Fin.sum_univ_succ, Fin.zero_eta, Fin.isValue] <;>
-      ring
+  simp only [finiteTwoQubitDiagonalSU2Action, Matrix.mulVec, dotProduct,
+    Matrix.kroneckerMap_apply, Fintype.sum_prod_type]
+  simp [finiteTwoQubitSU2Singlet, Fin.sum_univ_succ] <;> ring
 
 set_option maxHeartbeats 1000000 in
 /-- Every SU(2) element fixes the two-qubit singlet. The proof uses
