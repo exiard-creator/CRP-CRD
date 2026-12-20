@@ -421,7 +421,7 @@ warning: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:412:28: `Matrix.dot
 warning: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:421:28: `Matrix.dotProduct` has been deprecated: use `dotProduct` instead
 ✖ [6773/6809] Building CRPCRD.FiniteQubitPauliTensor
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteQubitPauliTensor.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteQubitPauliTensor.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteQubitPauliTensor.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteQubitPauliTensor.c --json
-error: .\.\.\.\CRPCRD\FiniteQubitPauliTensor.lean:65:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitPauliTensor.lean:65:2: unsolved goals
 case pos
 n : ℕ
 site : Fin n
@@ -430,7 +430,7 @@ x : FiniteQubitConfiguration n
 h : x site = true
 hnest : Function.update (Function.update x site false) site true = x
 ⊢ -(Complex.I * (Complex.I * ψ x)) = ψ x
-error: .\.\.\.\CRPCRD\FiniteQubitPauliTensor.lean:75:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitPauliTensor.lean:75:2: unsolved goals
 case neg
 n : ℕ
 site : Fin n
@@ -450,7 +450,7 @@ warning: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:138:0: automatically inc
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq ι] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:200:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:200:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ψ i
 case h
 ι : Type u_1
@@ -474,7 +474,7 @@ warning: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:342:0: automatically inc
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype ι] [DecidableEq ι] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:381:41: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:381:41: unsolved goals
 case a
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -494,7 +494,7 @@ warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:73:0: automa
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype ι] [Fintype ε] [DecidableEq ε] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:89:43: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:89:43: unsolved goals
 ι : Type u_1
 ε : Type u_2
 inst✝³ : Fintype ι
@@ -515,7 +515,7 @@ warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:102:2: 'cong
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:116:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:125:33: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:125:33: unsolved goals
 ι : Type u_1
 ε : Type u_2
 inst✝³ : Fintype ι
@@ -528,22 +528,22 @@ hA : Aᴴ = -A
 error: Lean exited with code 1
 ✖ [6803/6809] Building CRPCRD.FiniteTensorCoordinates
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteTensorCoordinates.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteTensorCoordinates.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteTensorCoordinates.c --json
-error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:42:42: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:42:42: unsolved goals
 case h.mk
 m n : ℕ
 ψ : FiniteTensorAmplitude m n
 i : Fin m
 j : Fin n
 ⊢ ψ (i, j) = ∑ x, ∑ x_1, if ↑i = ↑x ∧ ↑j = ↑x_1 then ψ (x, x_1) else 0
-error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:80:6: simp made no progress
-error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:85:6: no goals to be solved
-error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:65:63: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:80:6: simp made no progress
+[x] error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:85:6: no goals to be solved
+[x] error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:65:63: unsolved goals
 case calc.step
 m n : ℕ
 u u' : FiniteAmplitude m
 v v' : FiniteAmplitude n
 ⊢ (∑ i, u' i * star (u i)) * ∑ j, v' j * star (v j) = (∑ i, star (u i) * u' i) * ∑ i, star (v i) * v' i
-error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:122:45: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:122:45: unsolved goals
 m n : ℕ
 K : Type u_1
 inst✝¹ : AddCommGroup K
@@ -560,11 +560,11 @@ error: Lean exited with code 1
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\PurePowerClosureAndFermatBoundary.olean -i .\.\.lake\build\lib\lean\CRPCRD\PurePowerClosureAndFermatBoundary.ilean -c .\.\.lake\build\ir\CRPCRD\PurePowerClosureAndFermatBoundary.c --json
 warning: .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean:41:15: unused variable `hx`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-error: .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean:53:8: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+[x] error: .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean:53:8: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
 Use `set_option maxHeartbeats <num>` to set the limit.
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean:61:8: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+[x] error: .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean:61:8: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
 Use `set_option maxHeartbeats <num>` to set the limit.
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
