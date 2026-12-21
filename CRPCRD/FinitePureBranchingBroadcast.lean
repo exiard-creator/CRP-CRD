@@ -44,8 +44,9 @@ private theorem finiteBranchingOuterProduct_posSemidef
     have hconj : (∑ i, star (x i) * v i) = star z := by
       simp [z, map_sum, star_mul, mul_comm]
     simp only [Matrix.vecMulVec, Matrix.mulVec, dotProduct]
-    rw [← Finset.sum_mul]
-    rw [hconj]
+    simp_rw [← Finset.mul_sum]
+    simp_rw [mul_assoc]
+    rw [← Finset.sum_mul, hconj]
     exact star_mul_self_nonneg z
 
 /-- Finite pure branching data. The retained space H may represent a
