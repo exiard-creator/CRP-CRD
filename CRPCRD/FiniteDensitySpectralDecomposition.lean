@@ -58,17 +58,17 @@ theorem finiteDensitySpectralEigenvalue_sum
   let D : Matrix ι ι ℂ :=
     Matrix.diagonal (fun i => (hA.eigenvalues i : ℂ))
   have hU : star U * U = 1 := by
-    exact (Matrix.mem_unitaryGroup_iff).mp hA.eigenvectorUnitary.2
+    exact hA.eigenvectorUnitary.2
   have htrace :
       Matrix.trace ρ.matrix = ∑ i, (hA.eigenvalues i : ℂ) := by
     calc
       Matrix.trace ρ.matrix = Matrix.trace (U * D * star U) := by
         rw [hA.spectral_theorem]
         rfl
-      _ = Matrix.trace (star U * (U * D)) := by
-        rw [Matrix.trace_mul_comm]
+      _ = Matrix.trace (star U * U * D) := by
+        rw [Matrix.trace_mul_cycle]
       _ = Matrix.trace D := by
-        rw [← Matrix.mul_assoc, hU, one_mul]
+        rw [hU, one_mul]
       _ = ∑ i, (hA.eigenvalues i : ℂ) := by
         simp [D, Matrix.trace, Matrix.diagonal]
   have hreal := congrArg Complex.re htrace
