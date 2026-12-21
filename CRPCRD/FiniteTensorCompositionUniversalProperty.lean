@@ -49,29 +49,32 @@ theorem finiteTensorCompositionExtension_pure
   classical
   have hu := finiteAmplitudeBasis_expansion u
   have hv := finiteAmplitudeBasis_expansion v
+  have hfirst :
+      f u = ∑ i : Fin m, u i • f (finiteAmplitudeBasis i) := by
+    rw [hu]
+    simp
+  have hsecond (i : Fin m) :
+      f (finiteAmplitudeBasis i) v =
+        ∑ j : Fin n, v j •
+          f (finiteAmplitudeBasis i) (finiteAmplitudeBasis j) := by
+    rw [hv]
+    simp
   have hcomp :
       f u v =
         ∑ i : Fin m, ∑ j : Fin n,
           (u i * v j) •
             f (finiteAmplitudeBasis i) (finiteAmplitudeBasis j) := by
     calc
-      f u v =
-          f (∑ i : Fin m, u i • finiteAmplitudeBasis i)
-            (∑ j : Fin n, v j • finiteAmplitudeBasis j) := by
-              rw [hu, hv]
-      _ = ∑ i : Fin m, ∑ j : Fin n,
-            f (u i • finiteAmplitudeBasis i)
-              (v j • finiteAmplitudeBasis j) := by
-              simp only [map_sum, map_smul]
-              rw [Finset.sum_comm]
+      f u v = (∑ i : Fin m, u i • f (finiteAmplitudeBasis i)) v := by
+        exact congrArg (fun F : FiniteAmplitude n →ₗ[ℂ] K => F v) hfirst
+      _ = ∑ i : Fin m, u i • f (finiteAmplitudeBasis i) v := by simp
       _ = ∑ i : Fin m, ∑ j : Fin n,
             (u i * v j) •
               f (finiteAmplitudeBasis i) (finiteAmplitudeBasis j) := by
-              apply Finset.sum_congr rfl
-              intro i hi
-              apply Finset.sum_congr rfl
-              intro j hj
-              simp only [map_smul, smul_smul]
+        apply Finset.sum_congr rfl
+        intro i hi
+        rw [hsecond i]
+        simp [smul_smul, mul_comm]
   simpa [finiteTensorCompositionExtension,
     finitePureTensorAmplitude] using hcomp.symm
 
@@ -101,6 +104,9 @@ theorem finiteTensorCompositionExtension_unique
           intro i hi
           apply Finset.sum_congr rfl
           intro j hj
-          rw [finiteTensorBasis_eq_pure, hg]
+          rw [show g (finiteTensorBasis i j) =
+            f (finiteAmplitudeBasis i) (finiteAmplitudeBasis j) by
+              rw [finiteTensorBasis_eq_pure]
+              exact hg _ _]
 
 end CRPCRD
