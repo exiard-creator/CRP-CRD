@@ -49,7 +49,7 @@ theorem finiteDensityAffine_posSemidef_real_smul
     simp [Matrix.smul_apply, Complex.conj_ofReal, hA.isHermitian.apply]
   · intro ψ
     simp only [Matrix.smul_mulVec_assoc, dotProduct_smul]
-    exact mul_nonneg (Complex.ofReal_nonneg.mpr hr) (hA.2 ψ)
+    exact mul_nonneg (by exact_mod_cast hr) (hA.2 ψ)
 
 /-- The binary convex mixture of two finite density matrices. -/
 def finiteDensityConvexMix
@@ -63,7 +63,6 @@ def finiteDensityConvexMix
         (1 - t) (by linarith))
   trace_one := by
     simp [Matrix.trace_add, Matrix.trace_smul, ρ.trace_one, σ.trace_one]
-    ring
 
 /-- A scalar readout whose domain is exactly the finite density-state
 space. Unlike FiniteAffineQuantumReadout, no linear extension to
@@ -116,7 +115,7 @@ def finiteDensityWeightedMixture
             simp [Matrix.trace_sum, Matrix.trace_smul]
       _ = (∑ k, w k : ℝ) := by
             simp [FiniteGeneralDensityState.trace_one]
-      _ = 1 := hsum
+      _ = 1 := by exact_mod_cast hsum
 
 /-- The finite convex-combination closure theorem, stated for an
 arbitrary finite index type and an arbitrary normalized
@@ -178,8 +177,8 @@ theorem finiteDensityDomainAffineReadout_finiteConvexTree
         (finiteDensityConvexMix
           (finiteDensityConvexTreeState left)
           (finiteDensityConvexTreeState right) t ht0 ht1) = _
-      rw [R.binary_affine]
-      rw [ihLeft, ihRight]
+      rw [R.binary_affine, ihLeft, ihRight]
+      rfl
 
 /-- The corrected affine extension value at a nonnegative shift.
 n is the matrix dimension and tau is the maximally mixed state. -/
@@ -198,20 +197,24 @@ theorem finiteDensityAffineShiftValue_independent
     (hrel :
       ρs = finiteDensityConvexMix ρt τ
         ((1 + n * t) / (1 + n * s))
-        (by positivity)
         (by
+          have hs : 0 ≤ s := le_trans ht hst
+          positivity)
+        (by
+          have hs : 0 ≤ s := le_trans ht hst
           have hd : 0 < 1 + n * s := by positivity
           apply (div_le_one hd).2
           nlinarith)) :
     finiteDensityAffineShiftValue R τ ρs n s =
       finiteDensityAffineShiftValue R τ ρt n t := by
+  have hs : 0 ≤ s := le_trans ht hst
+  have hd : 0 < 1 + n * s := by positivity
   have hα0 : 0 ≤ (1 + n * t) / (1 + n * s) := by positivity
   have hα1 : (1 + n * t) / (1 + n * s) ≤ 1 := by
-    apply (div_le_one (by positivity)).2
+    apply (div_le_one hd).2
     nlinarith
   rw [finiteDensityAffineShiftValue, finiteDensityAffineShiftValue, hrel]
   rw [R.binary_affine ρt τ ((1 + n * t) / (1 + n * s)) hα0 hα1]
-  dsimp
   field_simp
   <;> ring
 
