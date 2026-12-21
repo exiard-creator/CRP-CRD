@@ -49,31 +49,6 @@ private theorem finiteBranchingOuterProduct_posSemidef
     rw [hquad]
     exact star_mul_self_nonneg z
 
-/-- The trace of a rank-one outer product is its vector norm
-squared, expressed as a dot product. -/
-private theorem finiteBranching_trace_vecMulVec
-    {E : Type*} [Fintype E] (v : E → ℂ) :
-    Matrix.trace (Matrix.vecMulVec v (star v)) =
-      dotProduct (star v) v := by
-  simp [Matrix.trace, Matrix.vecMulVec, dotProduct]
-  apply Finset.sum_congr rfl
-  intro i hi
-  ring
-
-/-- The pointer-retained branch vector has squared norm equal to
-the branch weight, because the retained record is normalized. -/
-private theorem finitePureRetainedBranchVector_norm
-    (P : FinitePureBranchingData (K := K) (H := H) (D := D))
-    (k : K) :
-    dotProduct (star (finitePureRetainedBranchVector P k))
-      (finitePureRetainedBranchVector P k) =
-        Complex.normSq (P.coefficient k) := by
-  classical
-  simp [finitePureRetainedBranchVector, dotProduct,
-    Finset.sum_prod_type, Complex.normSq,
-    P.retained_normalized, Finset.mul_sum, Finset.sum_mul,
-    mul_assoc, mul_left_comm, mul_comm]
-
 /-- Finite pure branching data. The retained space H may represent a
 tensor product of several retained fragments after a finite basis
 identification. -/
@@ -161,6 +136,31 @@ def finitePureRetainedBranchVector
     (P : FinitePureBranchingData (K := K) (H := H) (D := D))
     (k : K) : K × H → ℂ :=
   fun a => if a.1 = k then P.coefficient k * P.retainedRecord k a.2 else 0
+
+/-- The trace of a rank-one outer product is its vector norm
+squared, expressed as a dot product. -/
+private theorem finiteBranching_trace_vecMulVec
+    {E : Type*} [Fintype E] (v : E → ℂ) :
+    Matrix.trace (Matrix.vecMulVec v (star v)) =
+      dotProduct (star v) v := by
+  simp [Matrix.trace, Matrix.vecMulVec, dotProduct]
+  apply Finset.sum_congr rfl
+  intro i hi
+  ring
+
+/-- The pointer-retained branch vector has squared norm equal to
+the branch weight, because the retained record is normalized. -/
+private theorem finitePureRetainedBranchVector_norm
+    (P : FinitePureBranchingData (K := K) (H := H) (D := D))
+    (k : K) :
+    dotProduct (star (finitePureRetainedBranchVector P k))
+      (finitePureRetainedBranchVector P k) =
+        Complex.normSq (P.coefficient k) := by
+  classical
+  simp [finitePureRetainedBranchVector, dotProduct,
+    Finset.sum_prod_type, Complex.normSq,
+    P.retained_normalized, Finset.mul_sum, Finset.sum_mul,
+    mul_assoc, mul_left_comm, mul_comm]
 
 /-- The reduced state after discarding the orthogonal record fragment.
 It is written as a sum of rank-one branch matrices. -/
