@@ -100,7 +100,7 @@ theorem finiteDensityState_spectral_convex_decomposition
     Finset.mul_sum, mul_assoc]
   apply Finset.sum_congr rfl
   intro i hi
-  ring
+  ring_nf
 
 /-- A readout that already has a complex-linear extension obeys the
 spectral finite-mixture formula. This theorem is deliberately
