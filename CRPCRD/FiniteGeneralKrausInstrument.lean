@@ -21,7 +21,7 @@ has not been verified by a Lean build.
 
 namespace CRPCRD
 
-open scoped Matrix ComplexOrder
+open scoped Matrix ComplexOrder Kronecker
 
 noncomputable section
 
@@ -109,8 +109,11 @@ theorem finiteGeneralKrausInstrumentSelectiveMatrix_trace
         ((M.operators k a)ᴴ * (M.operators k a * ρ.matrix)) := by
           rw [Matrix.trace_mul_comm]
     _ = Matrix.trace
-        (ρ.matrix * ((M.operators k a)ᴴ * M.operators k a)) := by
-          rw [← Matrix.mul_assoc, Matrix.trace_mul_comm]
+        (((M.operators k a)ᴴ * M.operators k a) * ρ.matrix) := by
+          rw [← Matrix.mul_assoc]
+    _ = Matrix.trace
+        (ρ.matrix * ((M.operators k a)ᴴ * M.operators k a)) :=
+          Matrix.trace_mul_comm _ _
 
 /-- The nonselective output sums all outcomes and all Kraus
 branches. -/
@@ -308,7 +311,8 @@ theorem finiteGeneralKrausInstrumentOutcomeProbability_le_one
   let S := hE.sqrt
   have hSρS : Matrix.PosSemidef (S * ρ.matrix * S) := by
     have h := ρ.positive.mul_mul_conjTranspose_same S
-    simpa [S, hE.sqrt.isHermitian.eq] using h
+    have hS : Sᴴ = S := hE.posSemidef_sqrt.isHermitian
+    simpa [S, hS] using h
   have htrace :
       Matrix.trace (ρ.matrix * (1 - E)) =
         Matrix.trace (S * ρ.matrix * S) := by
