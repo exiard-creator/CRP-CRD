@@ -527,7 +527,7 @@ warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:73:0: automa
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype ι] [Fintype ε] [DecidableEq ε] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:97:19: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:97:19: application type mismatch
   @Pi.coe_exp (finiteControlledConditionalGenerator D)
 argument
   finiteControlledConditionalGenerator D
@@ -605,8 +605,8 @@ warning: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:154:0: automatically
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq ε] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:202:4: expected '{' or indented tactic sequence
-error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:201:60: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:202:4: expected '{' or indented tactic sequence
+[x] error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:201:60: unsolved goals
 ι : Type u_1
 inst✝⁵ : Fintype ι
 inst✝⁴ : DecidableEq ι
@@ -621,7 +621,7 @@ r : R
 j k : K
 hjk : ¬j = k
 ⊢ S.supportProjector r j * (S.record r k).matrix = 0
-error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:200:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:200:2: unsolved goals
 case neg
 ι : Type u_1
 inst✝⁵ : Fintype ι
@@ -641,14 +641,14 @@ hzero : S.supportProjector r j * (S.record r k).matrix = 0
 error: Lean exited with code 1
 ✖ [6791/6809] Building CRPCRD.FinitePureBranchingBroadcast
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FinitePureBranchingBroadcast.olean -i .\.\.lake\build\lib\lean\CRPCRD\FinitePureBranchingBroadcast.ilean -c .\.\.lake\build\ir\CRPCRD\FinitePureBranchingBroadcast.c --json
-error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:45:63: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:45:63: unsolved goals
 E : Type u_4
 inst✝ : Fintype E
 v x : E → ℂ
 z : ℂ := ∑ i, star (v i) * x i
 ⊢ ∑ x_1, ∑ x_2, v x_1 * (x x_2 * ((starRingEnd ℂ) (v x_2) * (starRingEnd ℂ) (x x_1))) =
     ∑ x_1, ∑ x_2, v x_2 * (x x_1 * ((starRingEnd ℂ) (v x_1) * (starRingEnd ℂ) (x x_2)))
-error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:158:44: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:158:44: unsolved goals
 K : Type u_1
 H : Type u_2
 D : Type u_3
@@ -664,7 +664,7 @@ k : K
       P.coefficient k *
         (P.retainedRecord k x * ((starRingEnd ℂ) (P.coefficient k) * (starRingEnd ℂ) (P.retainedRecord k x))) =
     ↑(P.coefficient k).re * ↑(P.coefficient k).re + ↑(P.coefficient k).im * ↑(P.coefficient k).im
-error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:180:45: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:180:45: unsolved goals
 case a
 K : Type u_1
 H : Type u_2
@@ -697,7 +697,7 @@ warning: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:191:0: automatically i
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq H] [DecidableEq D] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:222:2: tactic 'assumption' failed
+[x] error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:222:2: tactic 'assumption' failed
 K : Type u_1
 H : Type u_2
 D : Type u_3
@@ -709,7 +709,7 @@ inst✝¹ : Fintype D
 inst✝ : DecidableEq D
 P : FinitePureBranchingData
 ⊢ ∑ x, ↑(Complex.normSq (P.coefficient x)) = 1
-error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:278:46: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:278:46: unsolved goals
 case a
 K : Type u_1
 H : Type u_2
@@ -727,7 +727,7 @@ M : FiniteMixedBranchingExtension Λ
 a b : K × H
 ⊢ ∑ x, (∑ x, M.weight x • finitePureBranchingGlobalMatrix (M.component x)) (a, x) (b, x) =
     (∑ x, M.weight x • finitePureSpectrumBroadcastMatrix (M.component x)) a b
-error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:308:4: tactic 'subst' failed, did not find equation for eliminating 'b'
+[x] error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:308:4: tactic 'subst' failed, did not find equation for eliminating 'b'
 case pos
 K : Type u_1
 H : Type u_2
@@ -747,7 +747,7 @@ hab : a.1 = b.1
 ⊢ finiteMixedSpectrumBroadcastMatrix M a b =
     if a.1 = b.1 then ↑(finiteMixedBranchWeight M a.1) * M.retainedRecord a.1 a.2 * star (M.retainedRecord a.1 b.2)
     else 0
-error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:315:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:315:2: unsolved goals
 case neg
 K : Type u_1
 H : Type u_2
@@ -775,7 +775,7 @@ hab : ¬a.1 = b.1
               else 0)
       a b =
     0
-error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:350:63: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:350:63: unsolved goals
 K : Type u_1
 H : Type u_2
 D : Type u_3
@@ -793,7 +793,7 @@ M : FiniteMixedBranchingExtension Λ
 error: Lean exited with code 1
 ✖ [6793/6809] Building CRPCRD.FiniteDensityAffineReadoutFiniteSum
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineReadoutFiniteSum.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineReadoutFiniteSum.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineReadoutFiniteSum.c --json
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:187:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:187:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ∑ i ∈ ?s, ?a * ?f i
 case h.a
 ι : Type u_1
@@ -834,8 +834,8 @@ hlast : 1 - (1 - w (Fin.last n)) = w (Fin.last n)
 error: Lean exited with code 1
 ✖ [6794/6809] Building CRPCRD.FiniteDensitySpectralMixture
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensitySpectralMixture.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensitySpectralMixture.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensitySpectralMixture.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensitySpectralMixture.c --json
-error: .\.\.\.\CRPCRD\FiniteDensitySpectralMixture.lean:56:4: unknown constant 'Matrix.posSemidef_vecMulVec_self_star'
-error: .\.\.\.\CRPCRD\FiniteDensitySpectralMixture.lean:57:15: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensitySpectralMixture.lean:56:4: unknown constant 'Matrix.posSemidef_vecMulVec_self_star'
+[x] error: .\.\.\.\CRPCRD\FiniteDensitySpectralMixture.lean:57:15: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -843,7 +843,7 @@ inst✝ : DecidableEq ι
 i : ι
 hn : star (finiteDensitySpectralVector ρ i) ⬝ᵥ finiteDensitySpectralVector ρ i = 1
 ⊢ ∑ x, finiteDensitySpectralVector ρ i x * (starRingEnd ℂ) (finiteDensitySpectralVector ρ i x) = 1
-error: .\.\.\.\CRPCRD\FiniteDensitySpectralMixture.lean:70:55: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensitySpectralMixture.lean:70:55: unsolved goals
 case a
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -855,7 +855,7 @@ a b : ι
 error: Lean exited with code 1
 ✖ [6797/6809] Building CRPCRD.FiniteTensorCompositionUniversalProperty
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteTensorCompositionUniversalProperty.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteTensorCompositionUniversalProperty.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteTensorCompositionUniversalProperty.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteTensorCompositionUniversalProperty.c --json
-error: .\.\.\.\CRPCRD\FiniteTensorCompositionUniversalProperty.lean:34:61: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteTensorCompositionUniversalProperty.lean:34:61: unsolved goals
 case h.mk
 m n : ℕ
 i : Fin m
@@ -863,7 +863,7 @@ j : Fin n
 a : Fin m
 b : Fin n
 ⊢ (if a = i ∧ b = j then 1 else 0) = if b = j then if a = i then 1 else 0 else 0
-error: .\.\.\.\CRPCRD\FiniteTensorCompositionUniversalProperty.lean:55:67: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteTensorCompositionUniversalProperty.lean:55:67: unsolved goals
 m n : ℕ
 K : Type u_1
 inst✝¹ : AddCommGroup K
@@ -878,7 +878,7 @@ hv : v = ∑ i, v i • finiteAmplitudeBasis i
       ∑ x_1,
         ((∑ x_2, u x_2 * finiteAmplitudeBasis x_2 x) * ∑ x, v x * finiteAmplitudeBasis x x_1) •
           (f (finiteAmplitudeBasis x)) (finiteAmplitudeBasis x_1)
-error: .\.\.\.\CRPCRD\FiniteTensorCompositionUniversalProperty.lean:78:14: tactic 'rewrite' failed, pattern is a metavariable
+[x] error: .\.\.\.\CRPCRD\FiniteTensorCompositionUniversalProperty.lean:78:14: tactic 'rewrite' failed, pattern is a metavariable
   ?ψ
 from equation
   ?ψ = ∑ i, ∑ j, ?ψ (i, j) • finiteTensorBasis i j
@@ -891,11 +891,11 @@ g : FiniteTensorAmplitude m n →ₗ[ℂ] K
 hg : ∀ (u : FiniteAmplitude m) (v : FiniteAmplitude n), g (finitePureTensorAmplitude u v) = (f u) v
 ψ : FiniteTensorAmplitude m n
 ⊢ g ψ = g (∑ i, ∑ j, ψ (i, j) • finiteTensorBasis i j)
-error: .\.\.\.\CRPCRD\FiniteTensorCompositionUniversalProperty.lean:89:10: simp made no progress
+[x] error: .\.\.\.\CRPCRD\FiniteTensorCompositionUniversalProperty.lean:89:10: simp made no progress
 error: Lean exited with code 1
 ✖ [6798/6809] Building CRPCRD.FiniteDensityAffineShiftExistence
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineShiftExistence.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineShiftExistence.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineShiftExistence.c --json
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:40:52: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:40:52: unsolved goals
 case a
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -906,20 +906,20 @@ s : ℝ := ∑ i, ∑ j, ‖A i j‖
 hs : 0 ≤ s
 i j : ι
 ⊢ (starRingEnd ℂ) (if j = i then ↑s else 0) = if i = j then ↑s else 0
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:47:8: invalid field notation, type is not of the form (C ...) where C is a constant
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:47:8: invalid field notation, type is not of the form (C ...) where C is a constant
   Matrix.PosSemidef
 has type
   Matrix ?m.9130 ?m.9130 ?m.9131 → Prop
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:48:2: no goals to be solved
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:48:2: no goals to be solved
 info: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:101:35: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:99:15: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:99:15: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
 hn : 0 < ↑(Fintype.card ι)
 ⊢ ↑(Fintype.card ι) * (↑(Fintype.card ι))⁻¹ = 1
 info: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:130:20: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:126:45: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:126:45: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -936,7 +936,7 @@ hd : 0 < d
 hB : B.PosSemidef
 ⊢ ∑ x, (A x x + ∑ x, ∑ i, ↑‖A x i‖) = 1 + (∑ x, ∑ i, ↑‖A x i‖) * ↑(Fintype.card ι)
 info: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:149:35: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:147:46: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:147:46: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -955,8 +955,8 @@ hBtrace : B.trace = ↑d
 ρ : FiniteGeneralDensityState ι := { matrix := ↑(1 / d) • B, positive := ⋯, trace_one := ⋯ }
 hscale : ↑d • ρ.matrix = B
 ⊢ (↑(Fintype.card ι) * ↑s * (↑(Fintype.card ι))⁻¹) • 1 = s • 1
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:154:12: unknown constant 'Matrix.add_sub_cancel_right'
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:103:0: type of theorem 'CRPCRD.finiteDensityAffineShiftWitness_exists' is not a proposition
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:154:12: unknown constant 'Matrix.add_sub_cancel_right'
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:103:0: type of theorem 'CRPCRD.finiteDensityAffineShiftWitness_exists' is not a proposition
   {ι : Type u_1} →
     [inst : Fintype ι] →
       [inst_1 : DecidableEq ι] →
@@ -965,8 +965,8 @@ error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:103:0: type of theo
             A.trace = 1 →
               (hn : 0 < ↑(Fintype.card ι)) →
                 FiniteDensityAffineShiftWitness A (finiteDensityMaximallyMixedState hn) ↑(Fintype.card ι)
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:168:18: (kernel) unknown constant 'CRPCRD.finiteDensityAffineShiftWitness_exists'
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:213:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:168:18: (kernel) unknown constant 'CRPCRD.finiteDensityAffineShiftWitness_exists'
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:213:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   W.state
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -989,7 +989,7 @@ hα1 : (1 + ↑(Fintype.card ι) * W0.shift) / (1 + ↑(Fintype.card ι) * W.shi
 error: Lean exited with code 1
 ✖ [6807/6809] Building CRPCRD.FiniteGeneralNaimarkIsometry
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteGeneralNaimarkIsometry.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteGeneralNaimarkIsometry.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteGeneralNaimarkIsometry.c --json
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:38:20: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:38:20: application type mismatch
   WithLp.equiv 2 fun x => ℂ
 argument
   fun x => ℂ
@@ -997,7 +997,7 @@ has type
   κ × ι → Type : Type (max (max 1 u_1) u_2)
 but is expected to have type
   Type ?u.1893 : Type (?u.1893 + 1)
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:41:26: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:41:26: application type mismatch
   WithLp.equiv 2 fun x => ℂ
 argument
   fun x => ℂ
@@ -1005,15 +1005,15 @@ has type
   ι → Type : Type (max 1 u_1)
 but is expected to have type
   Type ?u.4726 : Type (?u.4726 + 1)
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:40:34: invalid field notation, type is not of the form (C ...) where C is a constant
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:40:34: invalid field notation, type is not of the form (C ...) where C is a constant
   ki
 has type
   ?m.3586
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:41:47: invalid field notation, type is not of the form (C ...) where C is a constant
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:41:47: invalid field notation, type is not of the form (C ...) where C is a constant
   ki
 has type
   ?m.3586
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:43:26: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:43:26: application type mismatch
   WithLp.equiv 2 fun x => ℂ
 argument
   fun x => ℂ
@@ -1021,7 +1021,7 @@ has type
   κ × ι → Type : Type (max (max 1 u_1) u_2)
 but is expected to have type
   Type ?u.15909 : Type (?u.15909 + 1)
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:47:26: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:47:26: application type mismatch
   WithLp.equiv 2 fun x => ℂ
 argument
   fun x => ℂ
@@ -1029,7 +1029,7 @@ has type
   κ × ι → Type : Type (max (max 1 u_1) u_2)
 but is expected to have type
   Type ?u.17358 : Type (?u.17358 + 1)
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:61:22: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:61:22: application type mismatch
   WithLp.equiv 2 fun x => ℂ
 argument
   fun x => ℂ
@@ -1037,16 +1037,16 @@ has type
   ι → Type : Type (max 1 u_1)
 but is expected to have type
   Type ?u.23172 : Type (?u.23172 + 1)
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:64:33: unknown constant 'Finset.sum_prod_type''
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:73:6: invalid field 'isHermitian', the environment does not contain 'Matrix.isHermitian'
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:64:33: unknown constant 'Finset.sum_prod_type''
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:73:6: invalid field 'isHermitian', the environment does not contain 'Matrix.isHermitian'
   (⋯ : (M.effects k).PosSemidef).sqrt
 has type
   Matrix ι ι ℂ
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:73:6: invalid field notation, type is not of the form (C ...) where C is a constant
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:73:6: invalid field notation, type is not of the form (C ...) where C is a constant
   (⋯ : (M.effects k).PosSemidef).sqrt
 has type
   ι → ι → ℂ
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:72:50: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:72:50: unsolved goals
 ι : Type u_1
 inst✝³ : Fintype ι
 inst✝² : DecidableEq ι
@@ -1056,9 +1056,9 @@ inst✝ : DecidableEq κ
 M : FiniteGeneralPOVM ι κ
 k : κ
 ⊢ (finiteGeneralPOVMKraus M k)ᴴ * finiteGeneralPOVMKraus M k = M.effects k
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:81:49: typeclass instance problem is stuck, it is often due to metavariables
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:81:49: typeclass instance problem is stuck, it is often due to metavariables
   Inner ?m.80860 (EuclideanSpace ℂ ι)
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:115:20: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:115:20: application type mismatch
   WithLp.equiv 2 fun x => ℂ
 argument
   fun x => ℂ
@@ -1066,7 +1066,7 @@ has type
   κ × ι → Type : Type (max (max 1 ?u.84288) ?u.84293)
 but is expected to have type
   Type ?u.95440 : Type (?u.95440 + 1)
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:118:26: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:118:26: application type mismatch
   WithLp.equiv 2 fun x => ℂ
 argument
   fun x => ℂ
@@ -1074,15 +1074,15 @@ has type
   ι → Type : Type (max 1 ?u.84288)
 but is expected to have type
   Type ?u.97173 : Type (?u.97173 + 1)
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:117:8: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:117:8: failed to synthesize
   Decidable (?m.97167 = k₀)
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:117:11: invalid field notation, type is not of the form (C ...) where C is a constant
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:117:11: invalid field notation, type is not of the form (C ...) where C is a constant
   ki
 has type
   ?m.97162
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:121:26: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:121:26: application type mismatch
   WithLp.equiv 2 fun x => ℂ
 argument
   fun x => ℂ
@@ -1090,7 +1090,7 @@ has type
   κ × ι → Type : Type (max (max 1 ?u.84288) ?u.84293)
 but is expected to have type
   Type ?u.109314 : Type (?u.109314 + 1)
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:125:26: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:125:26: application type mismatch
   WithLp.equiv 2 fun x => ℂ
 argument
   fun x => ℂ
@@ -1098,53 +1098,53 @@ has type
   κ × ι → Type : Type (max (max 1 ?u.84288) ?u.84293)
 but is expected to have type
   Type ?u.110799 : Type (?u.110799 + 1)
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:132:4: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:132:4: failed to synthesize
   Norm (EuclideanSpace ℂ (κ × ι))
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:132:66: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:132:66: failed to synthesize
   Norm (EuclideanSpace ℂ ι)
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:133:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:133:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ‖?x‖
 κ : Type u_1
 ι : Type u_2
 k₀ : κ
 ψ : EuclideanSpace ℂ ι
 ⊢ sorry = sorry
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:141:4: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:141:4: failed to synthesize
   SeminormedAddCommGroup (EuclideanSpace ℂ ι)
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:149:2: typeclass instance problem is stuck, it is often due to metavariables
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:149:2: typeclass instance problem is stuck, it is often due to metavariables
   RingHomSurjective ?m.122405
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:156:4: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:156:4: failed to synthesize
   SeminormedAddCommGroup (EuclideanSpace ℂ ι)
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:173:4: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:173:4: failed to synthesize
   SeminormedAddCommGroup (EuclideanSpace ℂ ι)
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:178:13: rcases tactic failed: b✝ : ?m.158795 is not an inductive datatype
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:186:9: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:178:13: rcases tactic failed: b✝ : ?m.158795 is not an inductive datatype
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:186:9: failed to synthesize
   Fintype ι
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:187:4: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:187:4: failed to synthesize
   SeminormedAddCommGroup ↥(finiteGeneralNaimarkInputSector k₀)
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:196:9: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:196:9: failed to synthesize
   Fintype ι
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:202:6: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:202:6: failed to synthesize
   Fintype ι
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:237:70: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:237:70: unsolved goals
 ι : Type u_1
 inst✝³ : Fintype ι
 inst✝² : DecidableEq ι
@@ -1157,7 +1157,7 @@ S : Submodule ℂ (EuclideanSpace ℂ (κ × ι)) := finiteGeneralNaimarkInputSe
 ⊢ { U // ∀ (s : ↥(finiteGeneralNaimarkInputSector k₀)), U ↑s = sorry }
 warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:245:18: declaration uses 'sorry'
 warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:252:8: declaration uses 'sorry'
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:268:20: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:268:20: application type mismatch
   WithLp.equiv 2 fun x => ℂ
 argument
   fun x => ℂ
@@ -1165,7 +1165,7 @@ has type
   κ × ι → Type : Type (max (max 1 u_1) u_2)
 but is expected to have type
   Type ?u.243880 : Type (?u.243880 + 1)
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:273:24: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:273:24: application type mismatch
   WithLp.equiv 2 fun x => ℂ
 argument
   fun x => ℂ
@@ -1175,7 +1175,7 @@ but is expected to have type
   Type ?u.275872 : Type (?u.275872 + 1)
 warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:280:33: unused variable `k₀`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:294:20: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:294:20: application type mismatch
   WithLp.equiv 2 fun x => ℂ
 argument
   fun x => ℂ
@@ -1183,7 +1183,7 @@ has type
   (κ × α) × ι → Type : Type (max (max 1 u_1) u_3 u_2)
 but is expected to have type
   Type ?u.288432 : Type (?u.288432 + 1)
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:297:26: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:297:26: application type mismatch
   WithLp.equiv 2 fun x => ℂ
 argument
   fun x => ℂ
@@ -1191,19 +1191,19 @@ has type
   ι → Type : Type (max 1 u_1)
 but is expected to have type
   Type ?u.290168 : Type (?u.290168 + 1)
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:296:21: invalid field notation, type is not of the form (C ...) where C is a constant
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:296:21: invalid field notation, type is not of the form (C ...) where C is a constant
   kai
 has type
   ?m.290121
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:296:29: invalid field notation, type is not of the form (C ...) where C is a constant
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:296:29: invalid field notation, type is not of the form (C ...) where C is a constant
   kai
 has type
   ?m.290121
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:297:47: invalid field notation, type is not of the form (C ...) where C is a constant
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:297:47: invalid field notation, type is not of the form (C ...) where C is a constant
   kai
 has type
   ?m.290121
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:299:26: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:299:26: application type mismatch
   WithLp.equiv 2 fun x => ℂ
 argument
   fun x => ℂ
@@ -1211,7 +1211,7 @@ has type
   (κ × α) × ι → Type : Type (max (max 1 u_1) u_3 u_2)
 but is expected to have type
   Type ?u.301310 : Type (?u.301310 + 1)
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:303:26: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:303:26: application type mismatch
   WithLp.equiv 2 fun x => ℂ
 argument
   fun x => ℂ
@@ -1219,15 +1219,15 @@ has type
   (κ × α) × ι → Type : Type (max (max 1 u_1) u_3 u_2)
 but is expected to have type
   Type ?u.302764 : Type (?u.302764 + 1)
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:320:33: unknown constant 'Finset.sum_prod_type''
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:321:28: unknown constant 'Finset.sum_left_comm'
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:321:50: unknown constant 'Finset.sum_assoc'
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:321:4: tactic 'simp' failed, nested error:
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:320:33: unknown constant 'Finset.sum_prod_type''
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:321:28: unknown constant 'Finset.sum_left_comm'
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:321:50: unknown constant 'Finset.sum_assoc'
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:321:4: tactic 'simp' failed, nested error:
 maximum recursion depth has been reached
 use `set_option maxRecDepth <num>` to increase limit
 use `set_option diagnostics true` to get diagnostic information
 warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:318:4: declaration uses 'sorry'
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:330:20: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:330:20: application type mismatch
   WithLp.equiv 2 fun x => ℂ
 argument
   fun x => ℂ
@@ -1235,7 +1235,7 @@ has type
   (κ × α) × ι → Type : Type (max (max 1 u_1) u_3 u_2)
 but is expected to have type
   Type ?u.694767 : Type (?u.694767 + 1)
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:333:26: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:333:26: application type mismatch
   WithLp.equiv 2 fun x => ℂ
 argument
   fun x => ℂ
@@ -1243,15 +1243,15 @@ has type
   ι → Type : Type (max 1 u_1)
 but is expected to have type
   Type ?u.696472 : Type (?u.696472 + 1)
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:332:11: invalid field notation, type is not of the form (C ...) where C is a constant
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:332:11: invalid field notation, type is not of the form (C ...) where C is a constant
   kai
 has type
   ?m.696456
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:332:26: invalid field notation, type is not of the form (C ...) where C is a constant
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:332:26: invalid field notation, type is not of the form (C ...) where C is a constant
   kai
 has type
   ?m.696456
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:336:26: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:336:26: application type mismatch
   WithLp.equiv 2 fun x => ℂ
 argument
   fun x => ℂ
@@ -1259,7 +1259,7 @@ has type
   (κ × α) × ι → Type : Type (max (max 1 u_1) u_3 u_2)
 but is expected to have type
   Type ?u.706776 : Type (?u.706776 + 1)
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:340:26: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:340:26: application type mismatch
   WithLp.equiv 2 fun x => ℂ
 argument
   fun x => ℂ
@@ -1267,8 +1267,8 @@ has type
   (κ × α) × ι → Type : Type (max (max 1 u_1) u_3 u_2)
 but is expected to have type
   Type ?u.708230 : Type (?u.708230 + 1)
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:352:4: unknown constant 'Finset.sum_prod_type''
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:348:51: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:352:4: unknown constant 'Finset.sum_prod_type''
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:348:51: unsolved goals
 case e_x
 ι : Type u_1
 inst✝⁵ : Fintype ι
@@ -1284,7 +1284,7 @@ a₀ : α
 ψ : EuclideanSpace ℂ ι
 ⊢ ∑ x, ‖sorry () x‖ ^ 2 = ∑ x, ‖ψ x‖ ^ 2
 warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:351:2: declaration uses 'sorry'
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:423:63: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:423:63: unsolved goals
 ι : Type u_1
 inst✝⁵ : Fintype ι
 inst✝⁴ : DecidableEq ι
@@ -1307,7 +1307,7 @@ a₀ : α
           ⋯).symm
       ⟨(finiteGeneralKrausInstrumentFixedSectorEmbedding k₀ a₀) ψ, ⋯⟩ =
     ψ
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:442:58: tactic 'cases' failed, nested error:
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:442:58: tactic 'cases' failed, nested error:
 tactic 'induction' failed, recursor 'Exists.casesOn' can only eliminate into Prop
 ι : Type u_1
 inst✝⁵ : Fintype ι
@@ -1328,7 +1328,7 @@ x✝ : ∃ U, ∀ (s : ↥S), U ↑s = L s
 ⊢ { U //
     ∀ (s : ↥(finiteGeneralKrausInstrumentInputSector k₀ a₀)),
       U ↑s = (finiteGeneralKrausInstrumentInputSectorLocalIsometry M k₀ a₀) s }
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:475:20: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:475:20: application type mismatch
   WithLp.equiv 2 fun x => ℂ
 argument
   fun x => ℂ
@@ -1336,7 +1336,7 @@ has type
   (κ × α) × ι → Type : Type (max (max 1 u_1) u_3 u_2)
 but is expected to have type
   Type ?u.740503 : Type (?u.740503 + 1)
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:480:24: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:480:24: application type mismatch
   WithLp.equiv 2 fun x => ℂ
 argument
   fun x => ℂ
@@ -1344,7 +1344,7 @@ has type
   ι → Type : Type (max 1 u_1)
 but is expected to have type
   Type ?u.772673 : Type (?u.772673 + 1)
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:481:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:481:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   (finiteGeneralKrausInstrumentNaimarkUnitary ?M ?k₀ ?a₀)
     ((finiteGeneralKrausInstrumentFixedSectorEmbedding ?k₀ ?a₀) ?ψ)
 ι : Type u_1
@@ -1374,7 +1374,7 @@ warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:488:5: unused variable
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:488:16: unused variable `a₀`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:501:24: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:501:24: application type mismatch
   WithLp.equiv 2 fun x => ℂ
 argument
   fun x => ℂ
@@ -1382,7 +1382,7 @@ has type
   ι → Type : Type (max 1 u_1)
 but is expected to have type
   Type ?u.785481 : Type (?u.785481 + 1)
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:503:24: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:503:24: application type mismatch
   WithLp.equiv 2 fun x => ℂ
 argument
   fun x => ℂ
@@ -1390,7 +1390,7 @@ has type
   ι → Type : Type (max 1 u_1)
 but is expected to have type
   Type ?u.791939 : Type (?u.791939 + 1)
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:505:30: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:505:30: application type mismatch
   WithLp.equiv 2 fun x => ℂ
 argument
   fun x => ℂ
@@ -1398,7 +1398,7 @@ has type
   ι → Type : Type (max 1 u_1)
 but is expected to have type
   Type ?u.799815 : Type (?u.799815 + 1)
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:507:26: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:507:26: application type mismatch
   WithLp.equiv 2 fun x => ℂ
 argument
   fun x => ℂ
