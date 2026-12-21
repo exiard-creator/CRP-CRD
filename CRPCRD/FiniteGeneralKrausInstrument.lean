@@ -21,7 +21,8 @@ has not been verified by a Lean build.
 
 namespace CRPCRD
 
-open scoped Matrix ComplexOrder Kronecker
+open scoped Matrix ComplexOrder
+open Kronecker
 
 noncomputable section
 
