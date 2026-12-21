@@ -25,6 +25,20 @@ noncomputable section
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
+/-- Equality of density states is determined by their matrix entries;
+proof fields are irrelevant by proof irrelevance. -/
+private theorem finiteGeneralDensityState_ext
+    {ρ σ : FiniteGeneralDensityState ι}
+    (h : ρ.matrix = σ.matrix) : ρ = σ := by
+  cases ρ with
+  | mk ρ hρ htρ =>
+    cases σ with
+    | mk σ hσ htσ =>
+      dsimp at h
+      cases h
+      rfl
+
+
 /-- An affine readout preserves every normalized nonnegative finite
 weighted mixture of density states indexed by Fin n. -/
 theorem finiteDensityDomainAffineReadout_finiteWeightedSum
@@ -48,7 +62,9 @@ theorem finiteDensityDomainAffineReadout_finiteWeightedSum
           (∑ i : Fin n, w (Fin.castSucc i)) = 1 - q := by
         have hsplit :=
           Fin.sum_univ_castSucc (fun i : Fin (n + 1) => w i)
-        dsimp [q] at hsplit
+        have hsplit' :
+            (∑ i : Fin n, w (Fin.castSucc i)) + q = 1 := by
+          simpa [q] using hsplit.trans hsum
         linarith
       have hq0 : 0 ≤ q := hw (Fin.last n)
       have hq1 : q ≤ 1 := by
@@ -77,7 +93,7 @@ theorem finiteDensityDomainAffineReadout_finiteWeightedSum
         have hstate :
             finiteDensityWeightedMixture w ρ hw hsum =
               ρ (Fin.last n) := by
-          apply FiniteGeneralDensityState.ext
+          apply finiteGeneralDensityState_ext
           ext i j
           rw [finiteDensityWeightedMixture_matrix_castSucc]
           simp [hmatrix_tail, q, hq]
@@ -172,7 +188,7 @@ theorem finiteDensityDomainAffineReadout_finiteWeightedSum
             finiteDensityWeightedMixture w ρ hw hsum =
               finiteDensityConvexMix σ (ρ (Fin.last n))
                 (1 - w (Fin.last n)) hα0 hα1 := by
-          apply FiniteGeneralDensityState.ext
+          apply finiteGeneralDensityState_ext
           ext i j
           simp only [finiteDensityWeightedMixture_matrix_castSucc,
             finiteDensityConvexMix, σ, finiteDensityWeightedMixture,
