@@ -419,13 +419,13 @@ warning: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:336:5: unused varia
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:412:28: `Matrix.dotProduct` has been deprecated: use `dotProduct` instead
 warning: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:421:28: `Matrix.dotProduct` has been deprecated: use `dotProduct` instead
-⚠ [6773/6809] Replayed CRPCRD.FiniteQubitSU2Action
+⚠ [6774/6809] Replayed CRPCRD.FiniteQubitSU2Action
 warning: .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean:115:53: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6774/6809] Replayed CRPCRD.FiniteQubitTensorSU2Action
+⚠ [6775/6809] Replayed CRPCRD.FiniteQubitTensorSU2Action
 warning: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:148:7: unused variable `j`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6775/6809] Replayed CRPCRD.FiniteQubitLadderOperators
+⚠ [6776/6809] Replayed CRPCRD.FiniteQubitLadderOperators
 info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:166:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
 ∑ i ∈ l₁.support, l₁ i * finiteQubitWeightBasisVector i x.1
 info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:168:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
@@ -460,7 +460,124 @@ warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4376:8: try 'simp' inste
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4856:8: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-✖ [6776/6809] Building CRPCRD.FiniteAffineQuantumReadout
+✖ [6777/6809] Building CRPCRD.FiniteControlledInteractionExponential
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteControlledInteractionExponential.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteControlledInteractionExponential.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteControlledInteractionExponential.c --json
+warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:73:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteControlledInteractionGenerator_eq_blockDiagonal':
+  [Fintype ι]
+  [Fintype ε]
+  [DecidableEq ε]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype ε] [DecidableEq ε] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:93:2: 'change' tactic failed, pattern
+  (Matrix.blockDiagonal fun i => NormedSpace.exp ℂ (finiteControlledConditionalGenerator D i)) =
+    Matrix.blockDiagonal fun i => finiteControlledConditionalPropagator D i
+is not definitionally equal to target
+  Matrix.blockDiagonal (NormedSpace.exp ℂ (finiteControlledConditionalGenerator D)) =
+    Matrix.blockDiagonal fun i => finiteControlledConditionalPropagator D i
+warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:100:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteControlledInteractionHamiltonian_hermitian':
+  [Fintype ι]
+  [Fintype ε]
+  [DecidableEq ε]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype ε] [DecidableEq ε] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:106:2: 'congr 1' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:120:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:129:33: unsolved goals
+ι : Type u_1
+ε : Type u_2
+inst✝³ : Fintype ι
+inst✝² : DecidableEq ι
+inst✝¹ : Fintype ε
+inst✝ : DecidableEq ε
+A : Matrix (ε × ι) (ε × ι) ℂ
+hA : Aᴴ = -A
+⊢ SemiconjBy A A A
+error: Lean exited with code 1
+⚠ [6778/6809] Built CRPCRD.PurePowerClosureAndFermatBoundary
+warning: .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean:41:15: unused variable `hx`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+✖ [6779/6809] Building CRPCRD.FiniteTensorCoordinates
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteTensorCoordinates.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteTensorCoordinates.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteTensorCoordinates.c --json
+error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:46:2: simp made no progress
+error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:135:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ∑ x, ∑ y, ?f (x, y)
+m n : ℕ
+K : Type u_1
+inst✝¹ : AddCommGroup K
+inst✝ : Module ℂ K
+f : FiniteBilinearComposition m n K
+i : Fin m
+j : Fin n
+⊢ (∑ a, ∑ b, (if (a, b) = (i, j) then 1 else 0) • (f fun k => if k = a then 1 else 0) fun k => if k = b then 1 else 0) =
+    (f fun k => if k = i then 1 else 0) fun k => if k = j then 1 else 0
+error: Lean exited with code 1
+✖ [6781/6809] Building CRPCRD.FiniteQubitPauliCommutation
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteQubitPauliCommutation.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteQubitPauliCommutation.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteQubitPauliCommutation.c --json
+error: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:27:63: unsolved goals
+case h.«1».«1»
+n : ℕ
+i j : Fin n
+hij : i ≠ j
+ψ : FiniteQubitTensorState n
+x : FiniteQubitConfiguration n
+hupdate : ∀ (u v : Bool), Function.update (Function.update x i u) j v = Function.update (Function.update x j v) i u
+⊢ (if x i = true then
+      if x j = true then Complex.I ^ 2 * ψ (Function.update (Function.update x j false) i false)
+      else -(Complex.I ^ 2 * ψ (Function.update (Function.update x j true) i false))
+    else
+      if x j = true then -(Complex.I ^ 2 * ψ (Function.update (Function.update x j false) i true))
+      else Complex.I ^ 2 * ψ (Function.update (Function.update x j true) i true)) =
+    if x j = true then
+      if x i = true then Complex.I ^ 2 * ψ (Function.update (Function.update x j false) i false)
+      else -(Complex.I ^ 2 * ψ (Function.update (Function.update x j false) i true))
+    else
+      if x i = true then -(Complex.I ^ 2 * ψ (Function.update (Function.update x j true) i false))
+      else Complex.I ^ 2 * ψ (Function.update (Function.update x j true) i true)
+
+case h.«1».«2»
+n : ℕ
+i j : Fin n
+hij : i ≠ j
+ψ : FiniteQubitTensorState n
+x : FiniteQubitConfiguration n
+hupdate : ∀ (u v : Bool), Function.update (Function.update x i u) j v = Function.update (Function.update x j v) i u
+⊢ (if x i = true then
+      if x j = true then -(Complex.I * ψ (Function.update x i false)) else Complex.I * ψ (Function.update x i false)
+    else if x j = true then Complex.I * ψ (Function.update x i true) else -(Complex.I * ψ (Function.update x i true))) =
+    if x j = true then
+      -if x i = true then Complex.I * ψ (Function.update x i false) else -(Complex.I * ψ (Function.update x i true))
+    else if x i = true then Complex.I * ψ (Function.update x i false) else -(Complex.I * ψ (Function.update x i true))
+
+case h.«2».«1»
+n : ℕ
+i j : Fin n
+hij : i ≠ j
+ψ : FiniteQubitTensorState n
+x : FiniteQubitConfiguration n
+hupdate : ∀ (u v : Bool), Function.update (Function.update x i u) j v = Function.update (Function.update x j v) i u
+⊢ (if x i = true then
+      -if x j = true then Complex.I * ψ (Function.update x j false) else -(Complex.I * ψ (Function.update x j true))
+    else
+      if x j = true then Complex.I * ψ (Function.update x j false) else -(Complex.I * ψ (Function.update x j true))) =
+    if x j = true then
+      if x i = true then -(Complex.I * ψ (Function.update x j false)) else Complex.I * ψ (Function.update x j false)
+    else if x i = true then Complex.I * ψ (Function.update x j true) else -(Complex.I * ψ (Function.update x j true))
+
+case h.«2».«2»
+n : ℕ
+i j : Fin n
+hij : i ≠ j
+ψ : FiniteQubitTensorState n
+x : FiniteQubitConfiguration n
+hupdate : ∀ (u v : Bool), Function.update (Function.update x i u) j v = Function.update (Function.update x j v) i u
+⊢ (if x i = true then -if x j = true then -ψ x else ψ x else if x j = true then -ψ x else ψ x) =
+    if x j = true then -if x i = true then -ψ x else ψ x else if x i = true then -ψ x else ψ x
+error: Lean exited with code 1
+✖ [6782/6809] Building CRPCRD.FiniteAffineQuantumReadout
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteAffineQuantumReadout.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteAffineQuantumReadout.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteAffineQuantumReadout.c --json
 warning: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:138:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteTrace_rankOne_mul':
   [DecidableEq ι]
@@ -479,8 +596,8 @@ warning: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:342:0: automatically inc
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype ι] [DecidableEq ι] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:381:41: unsolved goals
-case a
+error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:381:41: unsolved goals
+case pos
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -488,186 +605,13 @@ i j : ι
 ei : ι → ℂ := Pi.single i 1
 ej : ι → ℂ := Pi.single j 1
 a b : ι
-⊢ (if j = b then if i = a then 1 else 0 else 0) = if i = a ∧ j = b then 1 else 0
-error: Lean exited with code 1
-✖ [6802/6809] Building CRPCRD.FiniteControlledInteractionExponential
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteControlledInteractionExponential.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteControlledInteractionExponential.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteControlledInteractionExponential.c --json
-warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:73:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteControlledInteractionGenerator_eq_blockDiagonal':
-  [Fintype ι]
-  [Fintype ε]
-  [DecidableEq ε]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype ι] [Fintype ε] [DecidableEq ε] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-[x] error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:89:43: unsolved goals
-case a
-ι : Type u_1
-ε : Type u_2
-inst✝³ : Fintype ι
-inst✝² : DecidableEq ι
-inst✝¹ : Fintype ε
-inst✝ : DecidableEq ε
-D : FiniteControlledInteractionData
-i j✝ : ε × ι
-⊢ Matrix.blockDiagonal (NormedSpace.exp ℂ (finiteControlledConditionalGenerator D)) i j✝ =
-    Matrix.blockDiagonal (fun i => NormedSpace.exp ℂ (finiteControlledConditionalGenerator D i)) i j✝
-warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:97:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteControlledInteractionHamiltonian_hermitian':
-  [Fintype ι]
-  [Fintype ε]
-  [DecidableEq ε]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype ι] [Fintype ε] [DecidableEq ε] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:103:2: 'congr 1' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:117:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-[x] error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:128:4: tactic 'rfl' failed, no @[refl] lemma registered for relation
-  SemiconjBy (-A)
-ι : Type u_1
-ε : Type u_2
-inst✝³ : Fintype ι
-inst✝² : DecidableEq ι
-inst✝¹ : Fintype ε
-inst✝ : DecidableEq ε
-A : Matrix (ε × ι) (ε × ι) ℂ
-hA : Aᴴ = -A
-⊢ SemiconjBy (-A) A A
-error: Lean exited with code 1
-✖ [6803/6809] Building CRPCRD.FiniteTensorCoordinates
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteTensorCoordinates.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteTensorCoordinates.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteTensorCoordinates.c --json
-[x] error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:42:42: unsolved goals
-case h.mk
-m n : ℕ
-ψ : FiniteTensorAmplitude m n
-i : Fin m
-j : Fin n
-⊢ ψ (i, j) = ∑ x, ∑ x_1, if i = x ∧ j = x_1 then ψ (x, x_1) else 0
-[x] error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:124:45: unsolved goals
-m n : ℕ
-K : Type u_1
-inst✝¹ : AddCommGroup K
-inst✝ : Module ℂ K
-f : FiniteBilinearComposition m n K
-i : Fin m
-j : Fin n
-⊢ ((f fun k => if i = k then 1 else 0) fun k => if j = k then 1 else 0) =
-    ∑ x, ∑ x_1, if i = x ∧ j = x_1 then (f fun k => if x = k then 1 else 0) fun k => if x_1 = k then 1 else 0 else 0
-error: Lean exited with code 1
-✖ [6806/6809] Building CRPCRD.PurePowerClosureAndFermatBoundary
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\PurePowerClosureAndFermatBoundary.olean -i .\.\.lake\build\lib\lean\CRPCRD\PurePowerClosureAndFermatBoundary.ilean -c .\.\.lake\build\ir\CRPCRD\PurePowerClosureAndFermatBoundary.c --json
-warning: .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean:41:15: unused variable `hx`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-[x] error: .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean:47:59: unexpected token 'set_option'; expected 'lemma'
-[x] error: .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean:54:8: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (1000000) has been reached
-Use `set_option maxHeartbeats <num>` to set the limit.
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-[x] error: .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean:56:59: unexpected token 'set_option'; expected 'lemma'
-[x] error: .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean:63:8: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (1000000) has been reached
-Use `set_option maxHeartbeats <num>` to set the limit.
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: Lean exited with code 1
-✖ [6807/6809] Building CRPCRD.FiniteQubitPauliCommutation
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteQubitPauliCommutation.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteQubitPauliCommutation.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteQubitPauliCommutation.c --json
-info: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:33:47: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:33:47: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:33:47: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:33:47: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:33:47: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:33:47: Try this: ring_nf
-info: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:33:47: Try this: ring_nf
-[x] error: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:27:63: unsolved goals
-case h.«0».«0»
-n : ℕ
-i j : Fin n
-hij : i ≠ j
-ψ : FiniteQubitTensorState n
-x : FiniteQubitConfiguration n
-⊢ ψ (Function.update (Function.update x i !x i) j !x j) = ψ (Function.update (Function.update x j !x j) i !x i)
-
-case h.«0».«1»
-n : ℕ
-i j : Fin n
-hij : i ≠ j
-ψ : FiniteQubitTensorState n
-x : FiniteQubitConfiguration n
-⊢ (if x j = true then Complex.I * ψ (Function.update (Function.update x i !x i) j false)
-    else -(Complex.I * ψ (Function.update (Function.update x i !x i) j true))) =
-    if x j = true then Complex.I * ψ (Function.update (Function.update x j false) i !x i)
-    else -(Complex.I * ψ (Function.update (Function.update x j true) i !x i))
-
-case h.«1».«0»
-n : ℕ
-i j : Fin n
-hij : i ≠ j
-ψ : FiniteQubitTensorState n
-x : FiniteQubitConfiguration n
-⊢ (if x i = true then Complex.I * ψ (Function.update (Function.update x i false) j !x j)
-    else -(Complex.I * ψ (Function.update (Function.update x i true) j !x j))) =
-    if x i = true then Complex.I * ψ (Function.update (Function.update x j !x j) i false)
-    else -(Complex.I * ψ (Function.update (Function.update x j !x j) i true))
-
-case h.«1».«1»
-n : ℕ
-i j : Fin n
-hij : i ≠ j
-ψ : FiniteQubitTensorState n
-x : FiniteQubitConfiguration n
-⊢ (if x i = true then
-      if x j = true then Complex.I ^ 2 * ψ (Function.update (Function.update x i false) j false)
-      else -(Complex.I ^ 2 * ψ (Function.update (Function.update x i false) j true))
-    else
-      if x j = true then -(Complex.I ^ 2 * ψ (Function.update (Function.update x i true) j false))
-      else Complex.I ^ 2 * ψ (Function.update (Function.update x i true) j true)) =
-    if x j = true then
-      if x i = true then Complex.I ^ 2 * ψ (Function.update (Function.update x j false) i false)
-      else -(Complex.I ^ 2 * ψ (Function.update (Function.update x j false) i true))
-    else
-      if x i = true then -(Complex.I ^ 2 * ψ (Function.update (Function.update x j true) i false))
-      else Complex.I ^ 2 * ψ (Function.update (Function.update x j true) i true)
-
-case h.«1».«2»
-n : ℕ
-i j : Fin n
-hij : i ≠ j
-ψ : FiniteQubitTensorState n
-x : FiniteQubitConfiguration n
-⊢ (if x i = true then
-      if x j = true then -(Complex.I * ψ (Function.update x i false)) else Complex.I * ψ (Function.update x i false)
-    else if x j = true then Complex.I * ψ (Function.update x i true) else -(Complex.I * ψ (Function.update x i true))) =
-    if x j = true then
-      -if x i = true then Complex.I * ψ (Function.update x i false) else -(Complex.I * ψ (Function.update x i true))
-    else if x i = true then Complex.I * ψ (Function.update x i false) else -(Complex.I * ψ (Function.update x i true))
-
-case h.«2».«1»
-n : ℕ
-i j : Fin n
-hij : i ≠ j
-ψ : FiniteQubitTensorState n
-x : FiniteQubitConfiguration n
-⊢ (if x i = true then
-      -if x j = true then Complex.I * ψ (Function.update x j false) else -(Complex.I * ψ (Function.update x j true))
-    else
-      if x j = true then Complex.I * ψ (Function.update x j false) else -(Complex.I * ψ (Function.update x j true))) =
-    if x j = true then
-      if x i = true then -(Complex.I * ψ (Function.update x j false)) else Complex.I * ψ (Function.update x j false)
-    else if x i = true then Complex.I * ψ (Function.update x j true) else -(Complex.I * ψ (Function.update x j true))
-
-case h.«2».«2»
-n : ℕ
-i j : Fin n
-hij : i ≠ j
-ψ : FiniteQubitTensorState n
-x : FiniteQubitConfiguration n
-⊢ (if x i = true then -if x j = true then -ψ x else ψ x else if x j = true then -ψ x else ψ x) =
-    if x j = true then -if x i = true then -ψ x else ψ x else if x i = true then -ψ x else ψ x
+hi : ¬i = a
+hj : j = b
+⊢ 0 = if a = i then 1 else 0
 error: Lean exited with code 1
 Some required builds logged failures:
-- CRPCRD.FiniteAffineQuantumReadout
 - CRPCRD.FiniteControlledInteractionExponential
 - CRPCRD.FiniteTensorCoordinates
-- CRPCRD.PurePowerClosureAndFermatBoundary
 - CRPCRD.FiniteQubitPauliCommutation
+- CRPCRD.FiniteAffineQuantumReadout
 error: build failed
