@@ -110,7 +110,7 @@ theorem finiteGeneralKrausInstrumentSelectiveMatrix_trace
           rw [Matrix.trace_mul_comm]
     _ = Matrix.trace
         (ρ.matrix * ((M.operators k a)ᴴ * M.operators k a)) := by
-          rw [Matrix.mul_assoc, Matrix.trace_mul_comm]
+          rw [← Matrix.mul_assoc, Matrix.trace_mul_comm]
 
 /-- The nonselective output sums all outcomes and all Kraus
 branches. -/
@@ -196,11 +196,8 @@ def finiteGeneralKrausInstrumentConditionalDensity
       · exact finiteGeneralTrace_im_eq_zero _
           (finiteGeneralKrausInstrumentSelectiveMatrix_posSemidef M k ρ)
     rw [Matrix.trace_smul, htrace]
-    simp [finiteGeneralKrausInstrumentOutcomeProbability, hp.ne']
-
-end
-
-end CRPCRD
+    push_cast
+    field_simp [ne_of_gt hp]
 
 
 /-! ## Complete positivity and selective trace bounds -/
