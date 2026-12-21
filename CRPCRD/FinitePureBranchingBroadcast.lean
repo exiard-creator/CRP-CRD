@@ -335,7 +335,18 @@ theorem finiteMixedBranching_partialTrace_eq_spectrumBroadcast
     (fun X : Matrix (K × H) (K × H) ℂ => X a b)
     (finitePureBranching_partialTrace_eq_spectrumBroadcast
       (M.component ℓ))
-  simpa [finitePartialTraceDiscarded] using hentry
+  calc
+    (∑ z, (M.weight ℓ : ℂ) *
+      finitePureBranchingGlobalMatrix (M.component ℓ)
+        ((a.1, a.2), z) ((b.1, b.2), z)) =
+      (M.weight ℓ : ℂ) *
+        finitePartialTraceDiscarded
+          (finitePureBranchingGlobalMatrix (M.component ℓ)) a b := by
+            rw [← Finset.mul_sum]
+            rfl
+    _ = (M.weight ℓ : ℂ) *
+        finitePureSpectrumBroadcastMatrix (M.component ℓ) a b := by
+          rw [hentry]
 
 
 /-- The mixed output has the explicit spectrum-broadcast block form:
