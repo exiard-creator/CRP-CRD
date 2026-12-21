@@ -472,7 +472,7 @@ warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:73:0: automa
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype ι] [Fintype ε] [DecidableEq ε] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:95:2: tactic 'rfl' failed, the left-hand side
+[x] error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:95:2: tactic 'rfl' failed, the left-hand side
   NormedSpace.exp ℂ (finiteControlledConditionalGenerator D) i
 is not definitionally equal to the right-hand side
   finiteControlledConditionalPropagator D i
@@ -505,14 +505,14 @@ warning: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:38:47: 'ring_nf' tactic
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 ✖ [6780/6809] Building CRPCRD.FiniteTensorCoordinates
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteTensorCoordinates.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteTensorCoordinates.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteTensorCoordinates.c --json
-error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:42:42: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:42:42: unsolved goals
 case h.mk
 m n : ℕ
 ψ : FiniteTensorAmplitude m n
 i : Fin m
 j : Fin n
 ⊢ ψ (i, j) = ∑ x, ∑ x_1, if i = x ∧ j = x_1 then ψ (x, x_1) else 0
-error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:125:45: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:125:45: unsolved goals
 m n : ℕ
 K : Type u_1
 inst✝¹ : AddCommGroup K
@@ -542,7 +542,7 @@ warning: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:342:0: automatically inc
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype ι] [DecidableEq ι] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:381:41: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:381:41: unsolved goals
 case a
 ι : Type u_1
 inst✝¹ : Fintype ι
