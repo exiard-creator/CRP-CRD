@@ -45,7 +45,7 @@ theorem finiteDensityShiftedMatrix_posSemidef
     apply Matrix.IsHermitian.ext
     intro i j
     by_cases hij : i = j <;>
-      simp [Matrix.smul_apply, Matrix.one_apply, hij]
+      simp [Matrix.smul_apply, Matrix.one_apply, hij, Complex.conj_ofReal]
   have hBherm :
       (A + (s : ℂ) • (1 : Matrix ι ι ℂ)).IsHermitian :=
     hA.add hshiftHerm
@@ -57,8 +57,7 @@ theorem finiteDensityShiftedMatrix_posSemidef
     dsimp [S]
     exact Finset.sum_nonneg fun k hk => sq_nonneg (‖x k‖)
   have hnormSum : dotProduct (star x) x = (S : ℂ) := by
-    simp [dotProduct, S, ← Complex.normSq_eq_conj_mul_self,
-      Complex.normSq_eq_norm_sq]
+    simp [dotProduct, S, Complex.conj_mul']
   have hbound : ‖q‖ ≤ s * S := by
     dsimp [q, s, S]
     rw [finiteDensityQuadraticForm_component_sum]
@@ -103,7 +102,7 @@ theorem finiteDensityShiftedMatrix_posSemidef
             ext i
             simp [Matrix.mulVec, Matrix.smul_apply, Matrix.one_apply]
       _ = (s : ℂ) * dotProduct (star x) x := by
-        simp [dotProduct, Finset.mul_sum, mul_assoc, mul_comm, mul_left_comm]
+        simp [dotProduct, Finset.mul_sum, mul_assoc]
       _ = (s * S : ℂ) := by rw [hnormSum]; simp
   have hquadratic :
       dotProduct (star x)
@@ -193,7 +192,7 @@ noncomputable def finiteDensityAffineShiftWitness_exists
     by_cases hij : i = j
     · subst j
       simp [finiteDensityMaximallyMixedState, n, Matrix.smul_apply,
-        Matrix.one_apply] 
+        Matrix.one_apply]
       push_cast
       field_simp [ne_of_gt hn]
       ring
