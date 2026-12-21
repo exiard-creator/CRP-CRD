@@ -58,7 +58,7 @@ theorem finiteDensitySpectralEigenvalue_sum
     Matrix.diagonal (fun i =>
       (finiteDensitySpectralEigenvalue ρ i : ℂ))
   have hU : star U * U = 1 := by
-    exact (Matrix.mem_unitaryGroup_iff).mp
+    exact (Matrix.mem_unitaryGroup_iff').mp
       ρ.positive.isHermitian.eigenvectorUnitary.2
   have htrace : Matrix.trace ρ.matrix = Matrix.trace D := by
     rw [finiteDensityState_spectral_diagonalization]
