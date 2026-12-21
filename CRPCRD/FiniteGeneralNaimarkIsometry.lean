@@ -349,11 +349,41 @@ def finiteGeneralKrausInstrumentNaimarkLinearIsometry
   norm_map' ψ := by
     rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq]
     congr 1
-    have h := M.completeness
-    simp [finiteGeneralKrausInstrumentNaimarkLinearMap,
-      Matrix.mulVec, dotProduct, ← Complex.normSq_eq_conj_mul_self,
-      Complex.normSq_eq_norm_sq, Fintype.sum_prod_type'] at h ⊢
-    simpa [Finset.sum_comm] using h
+    have hbranch (k : κ) (a : α) :
+        ∑ i, ‖(M.operators k a *ᵥ
+          (WithLp.equiv 2 (ι → ℂ) ψ)) i‖ ^ 2 =
+        Complex.re (dotProduct
+          (star (WithLp.equiv 2 (ι → ℂ) ψ))
+          (((M.operators k a)ᴴ * M.operators k a) *ᵥ
+            (WithLp.equiv 2 (ι → ℂ) ψ))) := by
+      calc
+        _ = Complex.re (dotProduct
+            (star (M.operators k a *ᵥ
+              (WithLp.equiv 2 (ι → ℂ) ψ)))
+            (M.operators k a *ᵥ
+              (WithLp.equiv 2 (ι → ℂ) ψ))) := by
+                simp [dotProduct, Complex.conj_mul']
+        _ = _ := by
+              rw [Matrix.star_mulVec, ← Matrix.dotProduct_mulVec,
+                Matrix.mulVec_mulVec]
+    have htotal :
+        (∑ k, ∑ a, ∑ i, ‖(M.operators k a *ᵥ
+          (WithLp.equiv 2 (ι → ℂ) ψ)) i‖ ^ 2) =
+        ∑ i, ‖(WithLp.equiv 2 (ι → ℂ) ψ) i‖ ^ 2 := by
+      calc
+        _ = Complex.re (dotProduct
+            (star (WithLp.equiv 2 (ι → ℂ) ψ))
+            ((∑ k, ∑ a,
+              (M.operators k a)ᴴ * M.operators k a) *ᵥ
+                (WithLp.equiv 2 (ι → ℂ) ψ))) := by
+              simp_rw [hbranch]
+              simp [Matrix.sum_mulVec, dotProduct, Finset.sum_mul,
+                Finset.sum_comm]
+        _ = _ := by
+              rw [M.completeness]
+              simp [Matrix.one_mulVec, dotProduct, Complex.conj_mul']
+    simpa [finiteGeneralKrausInstrumentNaimarkLinearMap,
+      Fintype.sum_prod_type] using htotal
 
 /-- Fixed-label embedding of the input into one outcome and one
 Kraus pointer sector of the multi-Kraus apparatus space. -/
@@ -562,9 +592,29 @@ theorem finiteGeneralKrausInstrumentNaimarkUnitary_compression_readout
         (star (WithLp.equiv 2 (ι → ℂ) ψ))
         (finiteGeneralKrausInstrumentEffect M k *ᵥ
           (WithLp.equiv 2 (ι → ℂ) ψ))) := by
-  rw [← finiteGeneralKrausInstrumentNaimarkUnitary_compression]
-  simp [Matrix.mulVec, dotProduct, ← Complex.normSq_eq_conj_mul_self,
-    Finset.sum_mul, Finset.mul_sum, Finset.sum_comm]
+  have hbranch (a : α) :
+      dotProduct
+        (star (M.operators k a *ᵥ (WithLp.equiv 2 (ι → ℂ) ψ)))
+        (M.operators k a *ᵥ (WithLp.equiv 2 (ι → ℂ) ψ)) =
+      dotProduct (star (WithLp.equiv 2 (ι → ℂ) ψ))
+        (((M.operators k a)ᴴ * M.operators k a) *ᵥ
+          (WithLp.equiv 2 (ι → ℂ) ψ)) := by
+    rw [Matrix.star_mulVec, ← Matrix.dotProduct_mulVec,
+      Matrix.mulVec_mulVec]
+  calc
+    ∑ a, Complex.re (dotProduct
+        (star (M.operators k a *ᵥ (WithLp.equiv 2 (ι → ℂ) ψ)))
+        (M.operators k a *ᵥ (WithLp.equiv 2 (ι → ℂ) ψ))) =
+      Complex.re (dotProduct (star (WithLp.equiv 2 (ι → ℂ) ψ))
+        ((∑ a, (M.operators k a)ᴴ * M.operators k a) *ᵥ
+          (WithLp.equiv 2 (ι → ℂ) ψ))) := by
+            simp_rw [hbranch]
+            simp [Matrix.sum_mulVec, dotProduct, Finset.sum_mul]
+    _ = Complex.re (dotProduct
+        (star (WithLp.equiv 2 (ι → ℂ) ψ))
+        (finiteGeneralKrausInstrumentEffect M k *ᵥ
+          (WithLp.equiv 2 (ι → ℂ) ψ))) := by
+            rw [finiteGeneralKrausInstrumentNaimarkUnitary_compression]
 
 
 end
