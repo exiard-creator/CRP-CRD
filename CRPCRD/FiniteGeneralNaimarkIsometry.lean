@@ -133,7 +133,7 @@ theorem finiteGeneralNaimarkFixedSectorMap_norm
     ‖finiteGeneralNaimarkFixedSectorMap (ι := ι) (κ := κ) k₀ ψ‖ = ‖ψ‖ := by
   rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq]
   congr 1
-  simp [finiteGeneralNaimarkFixedSectorMap, Fintype.sum_prod_type',
+  simp [finiteGeneralNaimarkFixedSectorMap, Fintype.sum_prod_type,
     Finset.sum_ite_irrel]
 
 /-- The fixed-sector input embedding as a bundled linear isometry. -/
@@ -360,7 +360,7 @@ theorem finiteGeneralKrausInstrumentFixedSectorMap_norm
   rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq]
   congr 1
   simp [finiteGeneralKrausInstrumentFixedSectorMap,
-    Fintype.sum_prod_type', Finset.sum_ite_irrel]
+    Fintype.sum_prod_type, Finset.sum_ite_irrel]
 
 /-- The fixed outcome/Kraus-sector embedding as a linear isometry. -/
 def finiteGeneralKrausInstrumentFixedSectorEmbedding
