@@ -40,11 +40,11 @@ theorem finiteDensityShiftedMatrix_posSemidef
       ((s : ℂ) • (1 : Matrix ι ι ℂ)).IsHermitian := by
     apply Matrix.IsHermitian.ext
     intro i j
-    simp [Matrix.smul_apply, Matrix.one_apply]
+    simp [Matrix.smul_apply, Matrix.one_apply, eq_comm]
   have hBherm :
       (A + (s : ℂ) • (1 : Matrix ι ι ℂ)).IsHermitian :=
     hA.add hshiftHerm
-  apply Matrix.PosSemidef.of_dotProduct_mulVec_nonneg hBherm
+  refine ⟨hBherm, ?_⟩
   intro x
   let S : ℝ := ∑ k, ‖x k‖ ^ 2
   let q : ℂ := dotProduct (star x) (A *ᵥ x)
@@ -62,8 +62,14 @@ theorem finiteDensityShiftedMatrix_posSemidef
     have habs : |q.re| ≤ s * S :=
       le_trans (Complex.abs_re_le_norm q) hbound
     exact (abs_le.mp habs).1
+  have hqim : q.im = 0 := by
+    dsimp [q]
+    exact hA.im_star_dotProduct_mulVec_self x
   have hcomplexLower : (-(s * S) : ℂ) ≤ q := by
-    exact_mod_cast hrealLower
+    rw [Complex.le_def]
+    constructor
+    · exact hrealLower
+    · simp [hqim]
   have hshiftQuadratic :
       dotProduct (star x)
         (((s : ℂ) • (1 : Matrix ι ι ℂ)) *ᵥ x) =
@@ -98,12 +104,12 @@ def finiteDensityMaximallyMixedState
       (1 / (Fintype.card ι : ℝ)) (by positivity)
   trace_one := by
     simp [Matrix.trace_smul, Matrix.trace, Matrix.one_apply] <;>
-      field_simp [ne_of_gt hn] <;> ring
+      push_cast <;> field_simp [ne_of_gt hn] <;> ring
 
 /-- Every trace-one Hermitian matrix has a witness for the existing
 affine-shift equation. The shift is the entrywise absolute sum and
 the reference state is maximally mixed. -/
-theorem finiteDensityAffineShiftWitness_exists
+noncomputable def finiteDensityAffineShiftWitness_exists
     (A : Matrix ι ι ℂ) (hA : A.IsHermitian)
     (htrace : Matrix.trace A = 1)
     (hn : 0 < (Fintype.card ι : ℝ)) :
@@ -126,7 +132,7 @@ theorem finiteDensityAffineShiftWitness_exists
   have hBtrace : Matrix.trace B = (d : ℂ) := by
     dsimp [B, d, n, s]
     simp [Matrix.trace_add, Matrix.trace_smul, Matrix.trace,
-      Matrix.one_apply, htrace] <;>
+      Matrix.one_apply, htrace, Finset.sum_add_distrib] <;>
       push_cast <;> ring
   let ρ : FiniteGeneralDensityState ι :=
     { matrix := ((1 / d : ℝ) : ℂ) • B
@@ -151,7 +157,7 @@ theorem finiteDensityAffineShiftWitness_exists
   calc
     A = B - ((s : ℝ) : ℂ) • (1 : Matrix ι ι ℂ) := by
       dsimp [B]
-      simp [Matrix.add_sub_cancel_right]
+      simp [add_sub_cancel_right]
     _ = ((d : ℝ) : ℂ) • ρ.matrix -
           ((n * s : ℝ) : ℂ) •
             (finiteDensityMaximallyMixedState
@@ -210,6 +216,7 @@ theorem finiteDensityAffineExtendedReadout_eq_on_density
     nlinarith [W0.shift_nonneg, hts]
   change finiteDensityAffineShiftWitnessValue
     R τ (Fintype.card ι : ℝ) W = R.value ρ
+  unfold finiteDensityAffineShiftWitnessValue
   rw [hrel]
   rw [R.binary_affine ρ τ
     ((1 + (Fintype.card ι : ℝ) * W0.shift) /
