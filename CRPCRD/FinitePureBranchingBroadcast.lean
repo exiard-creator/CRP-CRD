@@ -176,7 +176,7 @@ private theorem finitePureRetainedBranchVector_norm
           ring
     _ = (P.coefficient k * star (P.coefficient k)) *
         ∑ x, P.retainedRecord k x * star (P.retainedRecord k x) := by
-          rw [Finset.mul_sum]
+          rw [← Finset.mul_sum]
     _ = Complex.normSq (P.coefficient k) := by
           rw [hret]
           simp [Complex.normSq_eq_conj_mul_self, mul_comm]
