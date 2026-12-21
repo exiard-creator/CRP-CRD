@@ -130,10 +130,17 @@ noncomputable def finiteDensityAffineShiftWitness_exists
   have hB : Matrix.PosSemidef B := by
     simpa [B, s] using finiteDensityShiftedMatrix_posSemidef A hA
   have hBtrace : Matrix.trace B = (d : ℂ) := by
-    dsimp [B, d, n, s]
-    simp [Matrix.trace_add, Matrix.trace_smul, Matrix.trace,
-      Matrix.one_apply, htrace, Finset.sum_add_distrib] <;>
-      push_cast <;> ring
+    calc
+      Matrix.trace B =
+          Matrix.trace A +
+            (s : ℂ) * (Fintype.card ι : ℂ) := by
+              simp [B, Matrix.trace_add, Matrix.trace_smul,
+                Matrix.trace, Matrix.one_apply]
+      _ = (d : ℂ) := by
+            rw [htrace]
+            simp [d, n]
+            push_cast
+            ring
   let ρ : FiniteGeneralDensityState ι :=
     { matrix := ((1 / d : ℝ) : ℂ) • B
       positive :=
@@ -151,8 +158,11 @@ noncomputable def finiteDensityAffineShiftWitness_exists
           (finiteDensityMaximallyMixedState
             (ι := ι) (by simpa [n] using hn)).matrix =
         ((s : ℝ) : ℂ) • (1 : Matrix ι ι ℂ) := by
-    simp [finiteDensityMaximallyMixedState, n, smul_smul] <;>
-      field_simp [ne_of_gt hn] <;> ring
+    simp only [finiteDensityMaximallyMixedState, n, smul_smul]
+    congr 1
+    push_cast
+    field_simp [ne_of_gt hn]
+    ring
   refine ⟨s, ρ, hs, hd, ?_⟩
   calc
     A = B - ((s : ℝ) : ℂ) • (1 : Matrix ι ι ℂ) := by
