@@ -158,7 +158,7 @@ private theorem finitePureRetainedBranchVector_norm
         Complex.normSq (P.coefficient k) := by
   classical
   simp [finitePureRetainedBranchVector, dotProduct,
-    Finset.sum_prod_type, Complex.normSq,
+    Fintype.sum_prod_type, Complex.normSq,
     P.retained_normalized, Finset.mul_sum, Finset.sum_mul,
     mul_assoc, mul_left_comm, mul_comm]
 
