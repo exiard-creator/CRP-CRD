@@ -94,8 +94,16 @@ theorem finiteControlledInteraction_exponential_eq_blockPropagator
   funext i
   change (NormedSpace.exp ℂ (finiteControlledConditionalGenerator D)) i =
     NormedSpace.exp ℂ (finiteControlledConditionalGenerator D i)
-  simp only [NormedSpace.exp_eq_tsum, Pi.tsum_apply,
-    Pi.smul_apply, Pi.pow_apply]
+  have hsum : Summable (fun n : ℕ =>
+      (n !⁻¹ : ℂ) • (finiteControlledConditionalGenerator D) ^ n) := by
+    apply Pi.summable.mpr
+    intro i
+    simpa only [Pi.smul_apply, Pi.pow_apply] using
+      (NormedSpace.expSeries_summable' ℂ
+        (finiteControlledConditionalGenerator D i))
+  simp_rw [NormedSpace.exp_eq_tsum]
+  rw [Pi.tsum_apply hsum]
+  simp only [Pi.smul_apply, Pi.pow_apply]
 
 /-- The full interaction Hamiltonian is Hermitian. -/
 theorem finiteControlledInteractionHamiltonian_hermitian
