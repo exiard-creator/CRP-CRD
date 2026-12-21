@@ -39,6 +39,19 @@ structure FiniteGeneralDensityState (ι : Type*) [Fintype ι]
   positive : Matrix.PosSemidef matrix
   trace_one : Matrix.trace matrix = 1
 
+/-- Two finite density states are equal whenever their underlying
+matrices are equal; positivity and trace normalization are proof fields. -/
+@[ext] theorem FiniteGeneralDensityState.ext
+    {ρ σ : FiniteGeneralDensityState ι}
+    (h : ρ.matrix = σ.matrix) : ρ = σ := by
+  cases ρ with
+  | mk matrix₁ positive₁ trace₁ =>
+    cases σ with
+    | mk matrix₂ positive₂ trace₂ =>
+      change matrix₁ = matrix₂ at h
+      cases h
+      rfl
+
 /-- A complex-linear extension of a scalar probability readout.
 The star law makes its restriction to Hermitian matrices real.
 The pure-state bounds encode positivity and normalization. -/
