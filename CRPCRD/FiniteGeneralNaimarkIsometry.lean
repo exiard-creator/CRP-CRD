@@ -200,9 +200,15 @@ theorem finiteGeneralNaimarkInputSectorLocalIsometry_apply
         (ι := ι) (κ := κ) k₀ ψ,
         ⟨ψ, rfl⟩⟩ =
       finiteGeneralNaimarkLinearIsometry M ψ := by
-  simp [finiteGeneralNaimarkInputSectorLocalIsometry,
-    finiteGeneralNaimarkInputSectorEquiv,
-    finiteGeneralNaimarkInputSectorMap]
+  change finiteGeneralNaimarkLinearIsometry M
+    ((finiteGeneralNaimarkInputSectorEquiv
+      (ι := ι) (κ := κ) k₀).symm
+      (finiteGeneralNaimarkInputSectorMap
+        (ι := ι) (κ := κ) k₀ ψ)) =
+    finiteGeneralNaimarkLinearIsometry M ψ
+  congr 1
+  exact (finiteGeneralNaimarkInputSectorEquiv
+    (ι := ι) (κ := κ) k₀).symm_apply_apply ψ
 
 end CRPCRD
 
@@ -241,7 +247,9 @@ noncomputable def finiteGeneralNaimarkUnitaryExtension
   let U := Classical.choose hExt
   exact ⟨LinearIsometryEquiv.ofSurjective U
     (LinearMap.surjective_of_injective U.injective),
-    Classical.choose_spec hExt⟩
+    fun s => by
+      change U s = L s
+      exact Classical.choose_spec hExt s⟩
 
 /-- The global unitary extension of the POVM Naimark local isometry. -/
 noncomputable def finiteGeneralNaimarkUnitary
@@ -423,9 +431,15 @@ theorem finiteGeneralKrausInstrumentInputSectorLocalIsometry_apply
         (ι := ι) (κ := κ) (α := α) k₀ a₀ ψ,
         ⟨ψ, rfl⟩⟩ =
       finiteGeneralKrausInstrumentNaimarkLinearIsometry M ψ := by
-  simp [finiteGeneralKrausInstrumentInputSectorLocalIsometry,
-    finiteGeneralKrausInstrumentInputSectorEquiv,
-    finiteGeneralKrausInstrumentInputSectorMap]
+  change finiteGeneralKrausInstrumentNaimarkLinearIsometry M
+    ((finiteGeneralKrausInstrumentInputSectorEquiv
+      (ι := ι) (κ := κ) (α := α) k₀ a₀).symm
+      (finiteGeneralKrausInstrumentInputSectorMap
+        (ι := ι) (κ := κ) (α := α) k₀ a₀ ψ)) =
+    finiteGeneralKrausInstrumentNaimarkLinearIsometry M ψ
+  congr 1
+  exact (finiteGeneralKrausInstrumentInputSectorEquiv
+    (ι := ι) (κ := κ) (α := α) k₀ a₀).symm_apply_apply ψ
 
 /-- Apply the local-isometry extension theorem and upgrade the
 multi-Kraus apparatus isometry to a unitary equivalence. -/
@@ -445,7 +459,9 @@ noncomputable def finiteGeneralKrausInstrumentNaimarkUnitaryExtension
   let U := Classical.choose hExt
   exact ⟨LinearIsometryEquiv.ofSurjective U
     (LinearMap.surjective_of_injective U.injective),
-    Classical.choose_spec hExt⟩
+    fun s => by
+      change U s = L s
+      exact Classical.choose_spec hExt s⟩
 
 /-- The global unitary extension for a general finite multi-Kraus
 instrument, acting on the full outcome × Kraus × system apparatus. -/
