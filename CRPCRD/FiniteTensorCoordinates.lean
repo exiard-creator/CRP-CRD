@@ -43,7 +43,6 @@ theorem finiteTensorBasis_expansion {m n : ℕ}
   classical
   funext p
   rcases p with ⟨i, j⟩
-  rw [← Fintype.sum_prod_type]
   simp [finiteTensorBasis, smul_eq_mul,
     Finset.sum_ite_eq', Prod.mk.injEq, eq_comm]
 
