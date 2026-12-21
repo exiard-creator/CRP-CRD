@@ -38,7 +38,7 @@ theorem finiteDensitySpectralVector_normSq
       (finiteDensitySpectralVector ρ i) = 1 := by
   let U : Matrix ι ι ℂ := ρ.positive.isHermitian.eigenvectorUnitary
   have hU : star U * U = 1 := by
-    exact (Matrix.mem_unitaryGroup_iff).mp
+    exact (Matrix.mem_unitaryGroup_iff').mp
       ρ.positive.isHermitian.eigenvectorUnitary.2
   have hentry := congrArg (fun A : Matrix ι ι ℂ => A i i) hU
   simpa [U, finiteDensitySpectralVector, Matrix.mul_apply,
