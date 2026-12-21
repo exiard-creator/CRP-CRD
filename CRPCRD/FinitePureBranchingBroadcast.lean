@@ -313,11 +313,17 @@ theorem finiteMixedBranching_partialTrace_eq_spectrumBroadcast
       finiteMixedSpectrumBroadcastMatrix M := by
   classical
   ext a b
-  simp [finiteMixedPartialTraceDiscarded, finiteMixedBranchingGlobalMatrix,
-    finiteMixedSpectrumBroadcastMatrix, finitePartialTraceDiscarded,
-    Matrix.smul_apply, Matrix.sum_apply, Matrix.vecMulVec_apply, Matrix.of_apply,
-    Finset.mul_sum, Finset.sum_comm,
-    finitePureBranching_partialTrace_eq_spectrumBroadcast]
+  change
+    (∑ z, (∑ ℓ, (M.weight ℓ : ℂ) *
+      finitePureBranchingGlobalMatrix (M.component ℓ)
+        ((a.1, a.2), z) ((b.1, b.2), z))) =
+    ∑ ℓ, (M.weight ℓ : ℂ) *
+      finitePureSpectrumBroadcastMatrix (M.component ℓ) a b
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro ℓ hℓ
+  rw [← finitePureBranching_partialTrace_eq_spectrumBroadcast]
+  rfl
 
 
 /-- The mixed output has the explicit spectrum-broadcast block form:
@@ -347,7 +353,7 @@ theorem finiteMixedSpectrumBroadcastMatrix_spectrumBroadcast_form
     simp [finiteMixedSpectrumBroadcastMatrix,
       finitePureSpectrumBroadcastMatrix,
       finitePureRetainedBranchVector, Matrix.vecMulVec,
-      Matrix.vecMulVec_apply, finiteMixedBranchWeight, hab, Finset.sum_comm,
+      Matrix.vecMulVec_apply, finiteMixedBranchWeight, Finset.sum_comm,
       Finset.mul_sum, Finset.sum_mul, M.component_retained,
       Complex.normSq, mul_assoc, mul_left_comm, mul_comm]
   · simp [finiteMixedSpectrumBroadcastMatrix,
@@ -389,6 +395,7 @@ theorem finiteMixedSpectrumBroadcast_trace_one
   classical
   rw [finiteMixedSpectrumBroadcastMatrix, Matrix.trace_sum]
   simp_rw [Matrix.trace_smul, finitePureSpectrumBroadcast_trace_one]
+  simp only [smul_eq_mul, mul_one]
   exact_mod_cast M.weight_normalized
 
 /-- The mixed extension is itself a finite density state. -/
