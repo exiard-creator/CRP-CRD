@@ -419,21 +419,41 @@ warning: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:336:5: unused varia
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:412:28: `Matrix.dotProduct` has been deprecated: use `dotProduct` instead
 warning: .\.\.\.\CRPCRD\FiniteGeneralQuantumMeasurement.lean:421:28: `Matrix.dotProduct` has been deprecated: use `dotProduct` instead
-⚠ [6771/6809] Replayed CRPCRD.PurePowerClosureAndFermatBoundary
+⚠ [6770/6809] Replayed CRPCRD.FiniteAffineQuantumReadout
+warning: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:138:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteTrace_rankOne_mul':
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:328:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteVecMulVec_real_polarization':
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:342:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteVecMulVec_phase_polarization':
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:404:27: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6772/6809] Replayed CRPCRD.PurePowerClosureAndFermatBoundary
 warning: .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean:41:15: unused variable `hx`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6774/6809] Replayed CRPCRD.FiniteQubitPauliCommutation
+⚠ [6775/6809] Replayed CRPCRD.FiniteQubitPauliCommutation
 warning: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:38:47: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:38:47: 'ring_nf' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6776/6809] Replayed CRPCRD.FiniteQubitSU2Action
+⚠ [6777/6809] Replayed CRPCRD.FiniteQubitSU2Action
 warning: .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean:115:53: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6777/6809] Replayed CRPCRD.FiniteQubitTensorSU2Action
+⚠ [6778/6809] Replayed CRPCRD.FiniteQubitTensorSU2Action
 warning: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:148:7: unused variable `j`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6778/6809] Replayed CRPCRD.FiniteQubitLadderOperators
+⚠ [6779/6809] Replayed CRPCRD.FiniteQubitLadderOperators
 info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:166:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
 ∑ i ∈ l₁.support, l₁ i * finiteQubitWeightBasisVector i x.1
 info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:168:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
@@ -468,7 +488,7 @@ warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4376:8: try 'simp' inste
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4856:8: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-✖ [6779/6809] Building CRPCRD.FiniteControlledInteractionExponential
+✖ [6780/6809] Building CRPCRD.FiniteControlledInteractionExponential
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteControlledInteractionExponential.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteControlledInteractionExponential.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteControlledInteractionExponential.c --json
 warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:73:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteControlledInteractionGenerator_eq_blockDiagonal':
   [Fintype ι]
@@ -477,40 +497,29 @@ warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:73:0: automa
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype ι] [Fintype ε] [DecidableEq ε] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-[x] error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:102:7: failed to synthesize
-  NormedRing (Matrix ε ε ℂ)
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-[x] error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:105:6: unknown identifier 'Pi.tsum_apply'
-[x] error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:89:43: unsolved goals
-case h
-ι : Type u_1
-ε : Type u_2
-inst✝³ : Fintype ι
-inst✝² : DecidableEq ι
-inst✝¹ : Fintype ε
-inst✝ : DecidableEq ε
-D : FiniteControlledInteractionData
-i : ι
-hsum : Summable fun n => (↑n.factorial)⁻¹ • finiteControlledConditionalGenerator D ^ n
-⊢ (∑' (n : ℕ), (↑n.factorial)⁻¹ • finiteControlledConditionalGenerator D ^ n) i =
-    ∑' (n : ℕ), (↑n.factorial)⁻¹ • finiteControlledConditionalGenerator D i ^ n
-warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:109:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteControlledInteractionHamiltonian_hermitian':
+error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:97:36: simp made no progress
+warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:102:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteControlledInteractionHamiltonian_hermitian':
   [Fintype ι]
   [Fintype ε]
   [DecidableEq ε]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype ι] [Fintype ε] [DecidableEq ε] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:115:2: 'congr 1' tactic does nothing
+warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:108:2: 'congr 1' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:129:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:122:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 error: Lean exited with code 1
-✖ [6780/6809] Building CRPCRD.FiniteTensorCoordinates
+✖ [6781/6809] Building CRPCRD.FiniteTensorCoordinates
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteTensorCoordinates.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteTensorCoordinates.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteTensorCoordinates.c --json
-[x] error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:46:2: simp made no progress
-[x] error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:126:45: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:42:42: unsolved goals
+case h.mk
+m n : ℕ
+ψ : FiniteTensorAmplitude m n
+i : Fin m
+j : Fin n
+⊢ ψ (i, j) = ∑ x, ∑ x_1, if i = x ∧ j = x_1 then ψ (x, x_1) else 0
+error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:125:45: unsolved goals
 m n : ℕ
 K : Type u_1
 inst✝¹ : AddCommGroup K
@@ -521,155 +530,77 @@ j : Fin n
 ⊢ (∑ x, ∑ x_1, if x = i ∧ x_1 = j then (f fun k => if k = x then 1 else 0) fun k => if k = x_1 then 1 else 0 else 0) =
     (f fun k => if k = i then 1 else 0) fun k => if k = j then 1 else 0
 error: Lean exited with code 1
-⚠ [6782/6809] Built CRPCRD.FiniteAffineQuantumReadout
-warning: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:138:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteTrace_rankOne_mul':
-  [DecidableEq ι]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [DecidableEq ι] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:328:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteVecMulVec_real_polarization':
-  [Fintype ι]
-  [DecidableEq ι]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype ι] [DecidableEq ι] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:342:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteVecMulVec_phase_polarization':
-  [Fintype ι]
-  [DecidableEq ι]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype ι] [DecidableEq ι] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:404:27: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-✖ [6783/6809] Building CRPCRD.FiniteGeneralMixedInstrument
+✖ [6783/6809] Building CRPCRD.FiniteDensitySpectralDecomposition
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensitySpectralDecomposition.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensitySpectralDecomposition.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensitySpectralDecomposition.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensitySpectralDecomposition.c --json
+error: .\.\.\.\CRPCRD\FiniteDensitySpectralDecomposition.lean:57:4: invalid field 'trace_eq_sum_eigenvalues', the environment does not contain 'Matrix.IsHermitian.trace_eq_sum_eigenvalues'
+  Matrix.PosSemidef.isHermitian ρ.positive
+has type
+  ρ.matrix.IsHermitian
+error: .\.\.\.\CRPCRD\FiniteDensitySpectralDecomposition.lean:57:4: invalid field 'trace_eq_sum_eigenvalues', the environment does not contain 'Eq.trace_eq_sum_eigenvalues'
+  Matrix.PosSemidef.isHermitian ρ.positive
+has type
+  ρ.matrixᴴ = ρ.matrix
+error: .\.\.\.\CRPCRD\FiniteDensitySpectralDecomposition.lean:55:52: unsolved goals
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+ρ : FiniteGeneralDensityState ι
+⊢ ∑ i, finiteDensitySpectralEigenvalue ρ i = 1
+error: Lean exited with code 1
+✖ [6784/6809] Building CRPCRD.FiniteGeneralMixedInstrument
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteGeneralMixedInstrument.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteGeneralMixedInstrument.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteGeneralMixedInstrument.c --json
 warning: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:46:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteGeneralTrace_im_eq_zero':
   [DecidableEq ι]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq ι] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-[x] error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:58:2: tactic 'apply' failed, failed to unify
-  0 ≤ ∑ i ∈ ?s, ?f i
-with
-  0 ≤ (∑ i, A.diag i).re
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-A : Matrix ι ι ℂ
-hA : A.PosSemidef
-⊢ 0 ≤ (∑ i, A.diag i).re
-[x] error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:85:10: typeclass instance problem is stuck, it is often due to metavariables
+error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:85:10: typeclass instance problem is stuck, it is often due to metavariables
   DecidableEq ?m.10240
-[x] error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:107:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  ?L * ?M * ?N
-ι : Type u_1
-inst✝³ : Fintype ι
-inst✝² : DecidableEq ι
-κ : Type u_2
-inst✝¹ : Fintype κ
-inst✝ : DecidableEq κ
-M : FiniteGeneralPOVM ι κ
-k : κ
-ρ : FiniteGeneralDensityState ι
-⊢ ((finiteGeneralPOVMKraus M k)ᴴ * (finiteGeneralPOVMKraus M k * ρ.matrix)).trace =
-    (ρ.matrix * ((finiteGeneralPOVMKraus M k)ᴴ * finiteGeneralPOVMKraus M k)).trace
-[x] error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:109:14: invalid field 'isHermitian', the environment does not contain 'Matrix.isHermitian'
-  (⋯ : (M.effects k).PosSemidef).sqrt
-has type
-  Matrix ι ι ℂ
-[x] error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:109:14: invalid field notation, type is not of the form (C ...) where C is a constant
-  (⋯ : (M.effects k).PosSemidef).sqrt
-has type
-  ι → ι → ℂ
-[x] error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:108:49: unsolved goals
-ι : Type u_1
-inst✝³ : Fintype ι
-inst✝² : DecidableEq ι
-κ : Type u_2
-inst✝¹ : Fintype κ
-inst✝ : DecidableEq κ
-M : FiniteGeneralPOVM ι κ
-k : κ
-ρ : FiniteGeneralDensityState ι
-⊢ (ρ.matrix * ((finiteGeneralPOVMKraus M k)ᴴ * finiteGeneralPOVMKraus M k)).trace = (ρ.matrix * M.effects k).trace
-info: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:136:25: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+info: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:134:25: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
 ∑ k ∈ s, finiteGeneralSelectiveMatrix M k ρ
-[x] error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:166:41: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  ?L * ?M * ?N
-ι : Type u_1
-inst✝³ : Fintype ι
-inst✝² : DecidableEq ι
-κ : Type u_2
-inst✝¹ : Fintype κ
-inst✝ : DecidableEq κ
-M : FiniteGeneralPOVM ι κ
-ρ : FiniteGeneralDensityState ι
-k : κ
-hk : k ∈ Finset.univ
-⊢ ((finiteGeneralPOVMKraus M k)ᴴ * (finiteGeneralPOVMKraus M k * ρ.matrix)).trace =
-    (ρ.matrix * ((finiteGeneralPOVMKraus M k)ᴴ * finiteGeneralPOVMKraus M k)).trace
-[x] error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:199:22: unknown constant 'Complex.ofReal_nonneg.mpr'
-[x] error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:213:15: unsolved goals
-ι : Type u_1
-inst✝³ : Fintype ι
-inst✝² : DecidableEq ι
-κ : Type u_2
-inst✝¹ : Fintype κ
-inst✝ : DecidableEq κ
-M : FiniteGeneralPOVM ι κ
-k : κ
-ρ : FiniteGeneralDensityState ι
-hp : 0 < finiteGeneralMixedOutcomeProbability M k ρ
-⊢ (↑(finiteGeneralSelectiveMatrix M k ρ).trace.re)⁻¹ * ↑(finiteGeneralSelectiveMatrix M k ρ).trace.re = 1
+warning: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:186:0: automatically included section variable(s) unused in theorem 'CRPCRD.finitePosSemidef_ofReal_smul':
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
 error: Lean exited with code 1
-✖ [6786/6809] Building CRPCRD.FiniteDensityAffineExtension
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineExtension.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineExtension.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineExtension.c --json
-[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:52:22: unknown constant 'Complex.ofReal_nonneg.mpr'
-[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:66:4: no goals to be solved
-info: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:100:27: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+⚠ [6791/6809] Built CRPCRD.FiniteDensityAffineExtension
+warning: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:42:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteDensityAffine_posSemidef_real_smul':
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+info: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:99:27: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
 ∑ k ∈ s, (w k : ℂ) • (ρ k).matrix
-[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:119:15: type mismatch
-  hsum
-has type
-  ∑ k, w k = 1 : Prop
-but is expected to have type
-  ↑(∑ k, w k) = 1 : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:176:45: unsolved goals
-case mix
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-R : FiniteDensityDomainAffineReadout ι
-t : ℝ
-left right : FiniteDensityConvexTree ι
-ht0 : 0 ≤ t
-ht1 : t ≤ 1
-ihLeft : R.value (finiteDensityConvexTreeState left) = finiteDensityConvexTreeReadout R left
-ihRight : R.value (finiteDensityConvexTreeState right) = finiteDensityConvexTreeReadout R right
-⊢ t * finiteDensityConvexTreeReadout R left + (1 - t) * finiteDensityConvexTreeReadout R right =
-    finiteDensityConvexTreeReadout R (FiniteDensityConvexTree.mix t left right ht0 ht1)
-[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:201:12: failed to prove positivity/nonnegativity/nonzeroness
-[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:203:40: failed to prove positivity/nonnegativity/nonzeroness
-[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:208:49: failed to prove positivity/nonnegativity/nonzeroness
-[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:210:26: failed to prove positivity/nonnegativity/nonzeroness
-[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:214:2: dsimp made no progress
+warning: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:219:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6793/6809] Built CRPCRD.FiniteDensityAffineLastWeight
+warning: .\.\.\.\CRPCRD\FiniteDensityAffineLastWeight.lean:45:5: unused variable `htail_weight`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: .\.\.\.\CRPCRD\FiniteDensityAffineLastWeight.lean:65:6: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\FiniteDensityAffineLastWeight.lean:65:6: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+✖ [6794/6809] Building CRPCRD.FiniteDensityAffineShiftExtension
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineShiftExtension.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineShiftExtension.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineShiftExtension.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineShiftExtension.c --json
+error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExtension.lean:67:12: failed to prove positivity/nonnegativity/nonzeroness
+error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExtension.lean:77:8: unknown constant 'CRPCRD.FiniteGeneralDensityState.ext'
+error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExtension.lean:78:2: no goals to be solved
+warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExtension.lean:93:8: declaration uses 'sorry'
 error: Lean exited with code 1
-✖ [6803/6809] Building CRPCRD.FiniteDensitySpectralDecomposition
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensitySpectralDecomposition.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensitySpectralDecomposition.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensitySpectralDecomposition.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensitySpectralDecomposition.c --json
-[x] error: .\.\.\.\CRPCRD\FiniteDensitySpectralDecomposition.lean:61:10: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
-Use `set_option maxHeartbeats <num>` to set the limit.
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-[x] error: .\.\.\.\CRPCRD\FiniteDensitySpectralDecomposition.lean:52:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
-Use `set_option maxHeartbeats <num>` to set the limit.
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
+✖ [6807/6809] Building CRPCRD.FiniteDensityAffineReadoutFiniteSum
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineReadoutFiniteSum.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineReadoutFiniteSum.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineReadoutFiniteSum.c --json
+error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:51:8: dsimp made no progress
+error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:80:16: unknown constant 'CRPCRD.FiniteGeneralDensityState.ext'
+error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:81:10: no goals to be solved
+error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:175:16: unknown constant 'CRPCRD.FiniteGeneralDensityState.ext'
+error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:176:10: no goals to be solved
 error: Lean exited with code 1
 Some required builds logged failures:
 - CRPCRD.FiniteControlledInteractionExponential
 - CRPCRD.FiniteTensorCoordinates
-- CRPCRD.FiniteGeneralMixedInstrument
-- CRPCRD.FiniteDensityAffineExtension
 - CRPCRD.FiniteDensitySpectralDecomposition
+- CRPCRD.FiniteGeneralMixedInstrument
+- CRPCRD.FiniteDensityAffineShiftExtension
+- CRPCRD.FiniteDensityAffineReadoutFiniteSum
 error: build failed
-PS C:\Users\dien1\OneDrive\Desktop\labo\CRP-CRD>
