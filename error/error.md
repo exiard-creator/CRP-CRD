@@ -497,7 +497,7 @@ warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:73:0: automa
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype ι] [Fintype ε] [DecidableEq ε] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:97:36: simp made no progress
+[x] error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:97:36: simp made no progress
 warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:102:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteControlledInteractionHamiltonian_hermitian':
   [Fintype ι]
   [Fintype ε]
@@ -512,14 +512,14 @@ note: this linter can be disabled with `set_option linter.unnecessarySeqFocus fa
 error: Lean exited with code 1
 ✖ [6781/6809] Building CRPCRD.FiniteTensorCoordinates
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteTensorCoordinates.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteTensorCoordinates.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteTensorCoordinates.c --json
-error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:42:42: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:42:42: unsolved goals
 case h.mk
 m n : ℕ
 ψ : FiniteTensorAmplitude m n
 i : Fin m
 j : Fin n
 ⊢ ψ (i, j) = ∑ x, ∑ x_1, if i = x ∧ j = x_1 then ψ (x, x_1) else 0
-error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:125:45: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:125:45: unsolved goals
 m n : ℕ
 K : Type u_1
 inst✝¹ : AddCommGroup K
@@ -532,15 +532,15 @@ j : Fin n
 error: Lean exited with code 1
 ✖ [6783/6809] Building CRPCRD.FiniteDensitySpectralDecomposition
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensitySpectralDecomposition.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensitySpectralDecomposition.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensitySpectralDecomposition.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensitySpectralDecomposition.c --json
-error: .\.\.\.\CRPCRD\FiniteDensitySpectralDecomposition.lean:57:4: invalid field 'trace_eq_sum_eigenvalues', the environment does not contain 'Matrix.IsHermitian.trace_eq_sum_eigenvalues'
+[x] error: .\.\.\.\CRPCRD\FiniteDensitySpectralDecomposition.lean:57:4: invalid field 'trace_eq_sum_eigenvalues', the environment does not contain 'Matrix.IsHermitian.trace_eq_sum_eigenvalues'
   Matrix.PosSemidef.isHermitian ρ.positive
 has type
   ρ.matrix.IsHermitian
-error: .\.\.\.\CRPCRD\FiniteDensitySpectralDecomposition.lean:57:4: invalid field 'trace_eq_sum_eigenvalues', the environment does not contain 'Eq.trace_eq_sum_eigenvalues'
+[x] error: .\.\.\.\CRPCRD\FiniteDensitySpectralDecomposition.lean:57:4: invalid field 'trace_eq_sum_eigenvalues', the environment does not contain 'Eq.trace_eq_sum_eigenvalues'
   Matrix.PosSemidef.isHermitian ρ.positive
 has type
   ρ.matrixᴴ = ρ.matrix
-error: .\.\.\.\CRPCRD\FiniteDensitySpectralDecomposition.lean:55:52: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensitySpectralDecomposition.lean:55:52: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -554,7 +554,7 @@ warning: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:46:0: automatically in
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq ι] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:85:10: typeclass instance problem is stuck, it is often due to metavariables
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:85:10: typeclass instance problem is stuck, it is often due to metavariables
   DecidableEq ?m.10240
 info: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:134:25: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
 ∑ k ∈ s, finiteGeneralSelectiveMatrix M k ρ
@@ -583,18 +583,18 @@ warning: .\.\.\.\CRPCRD\FiniteDensityAffineLastWeight.lean:65:6: 'ring' tactic d
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 ✖ [6794/6809] Building CRPCRD.FiniteDensityAffineShiftExtension
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineShiftExtension.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineShiftExtension.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineShiftExtension.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineShiftExtension.c --json
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExtension.lean:67:12: failed to prove positivity/nonnegativity/nonzeroness
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExtension.lean:77:8: unknown constant 'CRPCRD.FiniteGeneralDensityState.ext'
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExtension.lean:78:2: no goals to be solved
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExtension.lean:67:12: failed to prove positivity/nonnegativity/nonzeroness
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExtension.lean:77:8: unknown constant 'CRPCRD.FiniteGeneralDensityState.ext'
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExtension.lean:78:2: no goals to be solved
 warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExtension.lean:93:8: declaration uses 'sorry'
 error: Lean exited with code 1
 ✖ [6807/6809] Building CRPCRD.FiniteDensityAffineReadoutFiniteSum
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineReadoutFiniteSum.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineReadoutFiniteSum.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineReadoutFiniteSum.c --json
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:51:8: dsimp made no progress
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:80:16: unknown constant 'CRPCRD.FiniteGeneralDensityState.ext'
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:81:10: no goals to be solved
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:175:16: unknown constant 'CRPCRD.FiniteGeneralDensityState.ext'
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:176:10: no goals to be solved
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:51:8: dsimp made no progress
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:80:16: unknown constant 'CRPCRD.FiniteGeneralDensityState.ext'
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:81:10: no goals to be solved
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:175:16: unknown constant 'CRPCRD.FiniteGeneralDensityState.ext'
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:176:10: no goals to be solved
 error: Lean exited with code 1
 Some required builds logged failures:
 - CRPCRD.FiniteControlledInteractionExponential
