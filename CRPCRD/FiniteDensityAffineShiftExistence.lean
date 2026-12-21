@@ -101,7 +101,8 @@ theorem finiteDensityShiftedMatrix_posSemidef
             ext i
             simp [Matrix.mulVec, Matrix.smul_apply, Matrix.one_apply]
       _ = (s : ℂ) * dotProduct (star x) x := by
-        simp [dotProduct, Finset.mul_sum, mul_assoc]
+        rw [dotProduct_smul]
+        simp [smul_eq_mul]
       _ = (s * S : ℂ) := by rw [hnormSum]; simp
   have hquadratic :
       dotProduct (star x)
