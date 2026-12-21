@@ -159,9 +159,27 @@ private theorem finitePureRetainedBranchVector_norm
         Complex.normSq (P.coefficient k) := by
   classical
   simp [finitePureRetainedBranchVector, dotProduct,
-    Fintype.sum_prod_type', Complex.normSq,
-    P.retained_normalized, Finset.mul_sum, Finset.sum_mul, Finset.sum_ite_eq',
+    Fintype.sum_prod_type', Finset.sum_ite_eq',
     mul_assoc, mul_left_comm, mul_comm]
+  have hret :
+      (∑ x, P.retainedRecord k x *
+        star (P.retainedRecord k x)) = 1 := by
+    simpa [dotProduct, mul_comm] using P.retained_normalized k
+  calc
+    (∑ x, P.coefficient k *
+      (P.retainedRecord k x *
+        (star (P.coefficient k) * star (P.retainedRecord k x)))) =
+      ∑ x, (P.coefficient k * star (P.coefficient k)) *
+        (P.retainedRecord k x * star (P.retainedRecord k x)) := by
+          apply Finset.sum_congr rfl
+          intro x hx
+          ring
+    _ = (P.coefficient k * star (P.coefficient k)) *
+        ∑ x, P.retainedRecord k x * star (P.retainedRecord k x) := by
+          rw [Finset.mul_sum]
+    _ = Complex.normSq (P.coefficient k) := by
+          rw [hret]
+          simp [Complex.normSq_eq_conj_mul_self, mul_comm]
 
 /-- The reduced state after discarding the orthogonal record fragment.
 It is written as a sum of rank-one branch matrices. -/
@@ -229,7 +247,7 @@ theorem finitePureSpectrumBroadcast_trace_one
   rw [finitePureSpectrumBroadcastMatrix, Matrix.trace_sum]
   simp_rw [finiteBranching_trace_vecMulVec,
     finitePureRetainedBranchVector_norm]
-  exact P.coefficient_normalized
+  exact_mod_cast P.coefficient_normalized
 
 /-- The reduced state is a finite density matrix, with positivity and
 normalization proved from the branch and local record vectors. -/
@@ -290,7 +308,7 @@ theorem finiteMixedBranching_partialTrace_eq_spectrumBroadcast
   ext a b
   simp [finiteMixedPartialTraceDiscarded, finiteMixedBranchingGlobalMatrix,
     finiteMixedSpectrumBroadcastMatrix, finitePartialTraceDiscarded,
-    Matrix.smul_apply, Matrix.sum_apply, Matrix.of_apply,
+    Matrix.smul_apply, Matrix.sum_apply, Matrix.vecMulVec_apply, Matrix.of_apply,
     Finset.mul_sum, Finset.sum_comm,
     finitePureBranching_partialTrace_eq_spectrumBroadcast]
 
@@ -322,7 +340,7 @@ theorem finiteMixedSpectrumBroadcastMatrix_spectrumBroadcast_form
     simp [finiteMixedSpectrumBroadcastMatrix,
       finitePureSpectrumBroadcastMatrix,
       finitePureRetainedBranchVector, Matrix.vecMulVec,
-      finiteMixedBranchWeight, hab, Finset.sum_comm,
+      Matrix.vecMulVec_apply, finiteMixedBranchWeight, hab, Finset.sum_comm,
       Finset.mul_sum, Finset.sum_mul, M.component_retained,
       Complex.normSq, mul_assoc, mul_left_comm, mul_comm]
   · simp [finiteMixedSpectrumBroadcastMatrix,
