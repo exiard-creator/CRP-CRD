@@ -28,6 +28,20 @@ noncomputable section
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
+/-- Equality of density states follows from equality of their
+underlying matrices; the remaining structure fields are proofs. -/
+private theorem finiteGeneralDensityState_ext
+    {ρ σ : FiniteGeneralDensityState ι}
+    (h : ρ.matrix = σ.matrix) : ρ = σ := by
+  cases ρ with
+  | mk ρ hρ htρ =>
+    cases σ with
+    | mk σ hσ htσ =>
+      dsimp at h
+      cases h
+      rfl
+
+
 /-- A density-state witness for a nonnegative affine shift of a
 trace-one Hermitian matrix A, relative to a fixed density state τ
 and positive dimension parameter n. -/
@@ -64,17 +78,20 @@ theorem finiteDensityAffineShiftWitness_mixture
     Ws.state =
       finiteDensityConvexMix Wt.state τ
         ((1 + n * Wt.shift) / (1 + n * Ws.shift))
-        (by positivity)
+        (by
+          apply div_nonneg
+          · positivity
+          · exact le_of_lt Ws.denominator_pos)
         (by
           apply (div_le_one Ws.denominator_pos).2
-          nlinarith [Wt.shift_nonneg, hts]) := by
+          nlinarith [hn, Wt.shift_nonneg, Ws.shift_nonneg, hts]) := by
   have hshift :
       ((1 + n * Ws.shift : ℝ) : ℂ) • Ws.state.matrix -
           ((n * Ws.shift : ℝ) : ℂ) • τ.matrix =
         ((1 + n * Wt.shift : ℝ) : ℂ) • Wt.state.matrix -
           ((n * Wt.shift : ℝ) : ℂ) • τ.matrix :=
     Ws.shift_equation.symm.trans Wt.shift_equation
-  apply FiniteGeneralDensityState.ext
+  apply finiteGeneralDensityState_ext
   ext i j
   have hij := congrArg (fun M : Matrix ι ι ℂ => M i j) hshift
   simp only [Matrix.sub_apply, Matrix.smul_apply] at hij
