@@ -82,7 +82,9 @@ theorem finiteDensityDomainAffineReadout_finiteWeightedSum
           apply FiniteGeneralDensityState.ext
           ext i j
           rw [finiteDensityWeightedMixture_matrix_castSucc]
-          simp [hmatrix_tail, q, hq]
+          have hentry := congrArg (fun M : Matrix ι ι ℂ => M i j) hmatrix_tail
+          simp [q, hq] at hentry ⊢
+          exact hentry
         rw [hstate, finiteDensityWeightedReadoutSum_castSucc]
         simp [hq, q, hzero]
       · have hq_lt : q < 1 := lt_of_le_of_ne hq1 hq
@@ -182,7 +184,7 @@ theorem finiteDensityDomainAffineReadout_finiteWeightedSum
           have hlast :
               1 - (1 - w (Fin.last n)) = w (Fin.last n) := by ring
           rw [hlast]
-          rw [← Finset.mul_sum]
+          rw [← Finset.smul_sum]
           congr 1
           apply Finset.sum_congr rfl
           intro k hk
