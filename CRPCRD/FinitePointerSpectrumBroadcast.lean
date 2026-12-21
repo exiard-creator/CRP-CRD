@@ -199,14 +199,14 @@ theorem finiteSpectrumBroadcastDensity_readout
     simp [(S.record r k).trace_one]
   · have hzero :
       S.supportProjector r j * (S.record r k).matrix = 0 := by
-    calc
-      S.supportProjector r j * (S.record r k).matrix =
-          S.supportProjector r j *
-            (S.supportProjector r k * (S.record r k).matrix) := by
-              rw [S.record_supported_left]
-      _ = (S.supportProjector r j * S.supportProjector r k) *
-            (S.record r k).matrix := by rw [Matrix.mul_assoc]
-      _ = 0 := by rw [S.support_orthogonal r j k hjk]; simp
+      calc
+        S.supportProjector r j * (S.record r k).matrix =
+            S.supportProjector r j *
+              (S.supportProjector r k * (S.record r k).matrix) := by
+                rw [S.record_supported_left]
+        _ = (S.supportProjector r j * S.supportProjector r k) *
+              (S.record r k).matrix := by rw [Matrix.mul_assoc]
+        _ = 0 := by rw [S.support_orthogonal r j k hjk]; simp
     rw [hzero]
     simp [hjk]
 
