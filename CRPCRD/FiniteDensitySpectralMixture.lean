@@ -52,12 +52,42 @@ def finiteDensitySpectralPureState
   matrix :=
     Matrix.vecMulVec (finiteDensitySpectralVector ρ i)
       (star (finiteDensitySpectralVector ρ i))
-  positive :=
-    Matrix.posSemidef_vecMulVec_self_star _
+  positive := by
+    refine ⟨?_, ?_⟩
+    · apply Matrix.IsHermitian.ext
+      intro a b
+      simp [Matrix.vecMulVec, Matrix.conjTranspose_apply, star_mul,
+        mul_comm]
+    · intro x
+      let z : ℂ := dotProduct
+        (star (finiteDensitySpectralVector ρ i)) x
+      have hquad :
+          dotProduct (star x)
+            ((Matrix.vecMulVec (finiteDensitySpectralVector ρ i)
+              (star (finiteDensitySpectralVector ρ i))) *ᵥ x) =
+            star z * z := by
+        simp [z, Matrix.vecMulVec, Matrix.mulVec, dotProduct,
+          Finset.mul_sum, Finset.sum_mul, map_sum, star_mul,
+          mul_assoc, mul_left_comm, mul_comm]
+        rw [Finset.sum_comm]
+        apply Finset.sum_congr rfl
+        intro a ha
+        apply Finset.sum_congr rfl
+        intro b hb
+        ring
+      rw [hquad]
+      exact star_mul_self_nonneg z
   trace_one := by
     have hn := finiteDensitySpectralVector_normSq ρ i
-    simp [Matrix.trace, Matrix.vecMulVec, dotProduct,
-      mul_comm, hn]
+    have hcomm :
+        (∑ x, finiteDensitySpectralVector ρ i x *
+          star (finiteDensitySpectralVector ρ i x)) =
+        (∑ x, star (finiteDensitySpectralVector ρ i x) *
+          finiteDensitySpectralVector ρ i x) := by
+      apply Finset.sum_congr rfl
+      intro x hx
+      ring
+    simpa [Matrix.trace, Matrix.vecMulVec, dotProduct] using hcomm.trans hn
 
 /-- Every finite density operator is the exact finite convex sum of
 the rank-one density operators associated with its spectral
@@ -72,7 +102,10 @@ theorem finiteDensityState_spectral_convex_decomposition
   ext a b
   simp [Matrix.mul_apply, Matrix.diagonal, Matrix.vecMulVec,
     finiteDensitySpectralVector, Matrix.star_apply,
-    Finset.mul_sum, mul_assoc]
+    Finset.mul_sum, mul_assoc, mul_comm, mul_left_comm]
+  apply Finset.sum_congr rfl
+  intro i hi
+  ring
 
 /-- A readout that already has a complex-linear extension obeys the
 spectral finite-mixture formula. This theorem is deliberately
