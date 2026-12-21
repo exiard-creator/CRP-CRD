@@ -99,7 +99,7 @@ theorem finiteControlledInteraction_exponential_eq_blockPropagator
     apply Pi.summable.mpr
     intro i
     simpa only [Pi.smul_apply, Pi.pow_apply] using
-      (NormedSpace.expSeries_summable' ℂ
+      (NormedSpace.expSeries_summable' (𝕂 := ℂ)
         (finiteControlledConditionalGenerator D i))
   simp_rw [NormedSpace.exp_eq_tsum]
   rw [Pi.tsum_apply hsum]
