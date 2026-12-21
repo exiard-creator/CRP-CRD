@@ -83,6 +83,7 @@ theorem finiteGeneralSelectiveMatrix_trace
   apply Complex.ext
   · rfl
   · exact finiteGeneralTrace_im_eq_zero _
+      (finiteGeneralSelectiveMatrix_posSemidef M k ρ)
 
 /-- The selective trace equals Tr(ρ Eₖ), the general mixed-state
 Born rule for the corresponding POVM effect. -/
