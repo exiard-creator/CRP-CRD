@@ -95,7 +95,10 @@ theorem finiteGeneralNaimark_local_extension_step
 
 end
 
+noncomputable section
 
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 
 /-!
 ## Fixed-sector input embedding and local Naimark isometry
@@ -211,6 +214,8 @@ theorem finiteGeneralNaimarkInputSectorLocalIsometry_apply
   exact (finiteGeneralNaimarkInputSectorEquiv
     (ι := ι) (κ := κ) k₀).symm_apply_apply ψ
 
+end
+
 end CRPCRD
 
 
@@ -280,7 +285,7 @@ theorem finiteGeneralNaimarkUnitary_coordinate
       (finiteGeneralNaimarkUnitary M k₀
         (finiteGeneralNaimarkFixedSectorEmbedding
           (ι := ι) (κ := κ) k₀ ψ))) (k, i) =
-      (finiteGeneralPOVMKraus M k *
+      (finiteGeneralPOVMKraus M k *ᵥ
         (WithLp.equiv 2 (ι → ℂ) ψ)) i := by
   rw [finiteGeneralNaimarkUnitary_agrees_on_input]
   rfl
@@ -497,7 +502,7 @@ theorem finiteGeneralKrausInstrumentNaimarkUnitary_coordinate
       (finiteGeneralKrausInstrumentNaimarkUnitary M k₀ a₀
         (finiteGeneralKrausInstrumentFixedSectorEmbedding
           (ι := ι) (κ := κ) (α := α) k₀ a₀ ψ))) ((k, a), i) =
-      (M.operators k a *
+      (M.operators k a *ᵥ
         (WithLp.equiv 2 (ι → ℂ) ψ)) i := by
   rw [finiteGeneralKrausInstrumentNaimarkUnitary_agrees_on_input]
   rfl
@@ -518,7 +523,7 @@ theorem finiteGeneralKrausInstrumentNaimarkUnitary_compression_readout
     (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
     (k₀ k : κ) (a₀ : α) (ψ : EuclideanSpace ℂ ι) :
     ∑ a, Complex.re (dotProduct
-      (star (M.operators k a *
+      (star (M.operators k a *ᵥ
         (WithLp.equiv 2 (ι → ℂ) ψ)))
       (M.operators k a *
         (WithLp.equiv 2 (ι → ℂ) ψ))) =
