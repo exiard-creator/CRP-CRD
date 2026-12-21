@@ -54,7 +54,7 @@ theorem finiteGeneralTrace_im_eq_zero
 theorem finiteGeneralTrace_re_nonneg
     (A : Matrix ι ι ℂ) (hA : Matrix.PosSemidef A) :
     0 ≤ (Matrix.trace A).re := by
-  rw [Matrix.trace]
+  rw [Matrix.trace, Complex.re_sum]
   apply Finset.sum_nonneg
   intro i hi
   have h := hA.re_dotProduct_nonneg (Pi.single i 1)
@@ -97,16 +97,13 @@ theorem finiteGeneralSelectiveMatrix_trace_eq_effect
         (finiteGeneralPOVMKraus M k * ρ.matrix *
           (finiteGeneralPOVMKraus M k)ᴴ) =
       Matrix.trace
-        ((finiteGeneralPOVMKraus M k)ᴴ *
-          (finiteGeneralPOVMKraus M k * ρ.matrix)) := by
-            rw [Matrix.trace_mul_comm]
-    _ = Matrix.trace
         (ρ.matrix *
           ((finiteGeneralPOVMKraus M k)ᴴ *
             finiteGeneralPOVMKraus M k)) := by
-          rw [Matrix.mul_assoc, Matrix.trace_mul_comm]
+          rw [Matrix.trace_mul_cycle, Matrix.trace_mul_comm]
     _ = Matrix.trace (ρ.matrix * M.effects k) := by
-          rw [(M.effects_positive k).sqrt.isHermitian,
+          simp only [finiteGeneralPOVMKraus]
+          rw [(M.effects_positive k).posSemidef_sqrt.isHermitian.eq,
             (M.effects_positive k).sqrt_mul_self]
 
 
@@ -163,8 +160,7 @@ theorem finiteGeneralNonselectiveMatrix_trace
             finiteGeneralPOVMKraus M k)) := by
               apply Finset.sum_congr rfl
               intro k hk
-              rw [Matrix.trace_mul_comm, Matrix.mul_assoc,
-                Matrix.trace_mul_comm]
+              rw [Matrix.trace_mul_cycle, Matrix.trace_mul_comm]
     _ = Matrix.trace
         (ρ.matrix *
           (∑ k, (finiteGeneralPOVMKraus M k)ᴴ *
@@ -196,7 +192,7 @@ theorem finitePosSemidef_ofReal_smul
     simp [Matrix.smul_apply, Complex.conj_ofReal, hA.isHermitian.apply]
   · intro ψ
     simp only [Matrix.smul_mulVec_assoc, dotProduct_smul]
-    exact mul_nonneg (Complex.ofReal_nonneg.mpr hr) (hA.2 ψ)
+    exact mul_nonneg (by exact_mod_cast hr) (hA.2 ψ)
 
 /-- Normalized conditional mixed state for a strictly positive
 outcome probability. -/
@@ -212,7 +208,7 @@ def finiteGeneralConditionalDensity
     (finiteGeneralSelectiveMatrix_posSemidef M k ρ) _ (by positivity)
   trace_one := by
     rw [Matrix.trace_smul, finiteGeneralSelectiveMatrix_trace]
-    simp [finiteGeneralMixedOutcomeProbability, hp.ne']
+    field_simp [hp.ne']
 
 /-- The conditional mixed state has trace one, while its outcome
 probability remains a separate scalar readout. -/
