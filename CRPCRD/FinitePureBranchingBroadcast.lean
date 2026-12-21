@@ -331,8 +331,11 @@ theorem finiteMixedBranching_partialTrace_eq_spectrumBroadcast
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro ℓ hℓ
-  rw [← finitePureBranching_partialTrace_eq_spectrumBroadcast]
-  rfl
+  have hentry := congrArg
+    (fun X : Matrix (K × H) (K × H) ℂ => X a b)
+    (finitePureBranching_partialTrace_eq_spectrumBroadcast
+      (M.component ℓ))
+  simpa [finitePartialTraceDiscarded] using hentry
 
 
 /-- The mixed output has the explicit spectrum-broadcast block form:
