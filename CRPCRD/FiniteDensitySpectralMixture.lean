@@ -101,7 +101,8 @@ theorem finiteDensityState_spectral_convex_decomposition
   rw [finiteDensityState_spectral_diagonalization]
   ext a b
   simp [Matrix.mul_apply, Matrix.diagonal, Matrix.vecMulVec,
-    finiteDensitySpectralVector, Matrix.star_apply,
+    finiteDensitySpectralVector, Matrix.star_apply, Matrix.smul_apply,
+    Matrix.sum_apply, Matrix.of_apply,
     Finset.mul_sum, mul_assoc, mul_comm, mul_left_comm]
   apply Finset.sum_congr rfl
   intro i hi
