@@ -477,12 +477,12 @@ warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:73:0: automa
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype ι] [Fintype ε] [DecidableEq ε] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:102:7: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:102:7: failed to synthesize
   NormedRing (Matrix ε ε ℂ)
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:105:6: unknown identifier 'Pi.tsum_apply'
-error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:89:43: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:105:6: unknown identifier 'Pi.tsum_apply'
+[x] error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:89:43: unsolved goals
 case h
 ι : Type u_1
 ε : Type u_2
@@ -509,8 +509,8 @@ note: this linter can be disabled with `set_option linter.unnecessarySeqFocus fa
 error: Lean exited with code 1
 ✖ [6780/6809] Building CRPCRD.FiniteTensorCoordinates
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteTensorCoordinates.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteTensorCoordinates.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteTensorCoordinates.c --json
-error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:46:2: simp made no progress
-error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:126:45: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:46:2: simp made no progress
+[x] error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:126:45: unsolved goals
 m n : ℕ
 K : Type u_1
 inst✝¹ : AddCommGroup K
@@ -548,7 +548,7 @@ warning: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:46:0: automatically in
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq ι] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:58:2: tactic 'apply' failed, failed to unify
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:58:2: tactic 'apply' failed, failed to unify
   0 ≤ ∑ i ∈ ?s, ?f i
 with
   0 ≤ (∑ i, A.diag i).re
@@ -558,9 +558,9 @@ inst✝ : DecidableEq ι
 A : Matrix ι ι ℂ
 hA : A.PosSemidef
 ⊢ 0 ≤ (∑ i, A.diag i).re
-error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:85:10: typeclass instance problem is stuck, it is often due to metavariables
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:85:10: typeclass instance problem is stuck, it is often due to metavariables
   DecidableEq ?m.10240
-error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:107:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:107:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ?L * ?M * ?N
 ι : Type u_1
 inst✝³ : Fintype ι
@@ -573,15 +573,15 @@ k : κ
 ρ : FiniteGeneralDensityState ι
 ⊢ ((finiteGeneralPOVMKraus M k)ᴴ * (finiteGeneralPOVMKraus M k * ρ.matrix)).trace =
     (ρ.matrix * ((finiteGeneralPOVMKraus M k)ᴴ * finiteGeneralPOVMKraus M k)).trace
-error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:109:14: invalid field 'isHermitian', the environment does not contain 'Matrix.isHermitian'
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:109:14: invalid field 'isHermitian', the environment does not contain 'Matrix.isHermitian'
   (⋯ : (M.effects k).PosSemidef).sqrt
 has type
   Matrix ι ι ℂ
-error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:109:14: invalid field notation, type is not of the form (C ...) where C is a constant
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:109:14: invalid field notation, type is not of the form (C ...) where C is a constant
   (⋯ : (M.effects k).PosSemidef).sqrt
 has type
   ι → ι → ℂ
-error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:108:49: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:108:49: unsolved goals
 ι : Type u_1
 inst✝³ : Fintype ι
 inst✝² : DecidableEq ι
@@ -594,7 +594,7 @@ k : κ
 ⊢ (ρ.matrix * ((finiteGeneralPOVMKraus M k)ᴴ * finiteGeneralPOVMKraus M k)).trace = (ρ.matrix * M.effects k).trace
 info: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:136:25: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
 ∑ k ∈ s, finiteGeneralSelectiveMatrix M k ρ
-error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:166:41: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:166:41: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ?L * ?M * ?N
 ι : Type u_1
 inst✝³ : Fintype ι
@@ -608,8 +608,8 @@ k : κ
 hk : k ∈ Finset.univ
 ⊢ ((finiteGeneralPOVMKraus M k)ᴴ * (finiteGeneralPOVMKraus M k * ρ.matrix)).trace =
     (ρ.matrix * ((finiteGeneralPOVMKraus M k)ᴴ * finiteGeneralPOVMKraus M k)).trace
-error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:199:22: unknown constant 'Complex.ofReal_nonneg.mpr'
-error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:213:15: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:199:22: unknown constant 'Complex.ofReal_nonneg.mpr'
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:213:15: unsolved goals
 ι : Type u_1
 inst✝³ : Fintype ι
 inst✝² : DecidableEq ι
@@ -624,17 +624,17 @@ hp : 0 < finiteGeneralMixedOutcomeProbability M k ρ
 error: Lean exited with code 1
 ✖ [6786/6809] Building CRPCRD.FiniteDensityAffineExtension
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineExtension.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineExtension.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineExtension.c --json
-error: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:52:22: unknown constant 'Complex.ofReal_nonneg.mpr'
-error: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:66:4: no goals to be solved
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:52:22: unknown constant 'Complex.ofReal_nonneg.mpr'
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:66:4: no goals to be solved
 info: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:100:27: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
 ∑ k ∈ s, (w k : ℂ) • (ρ k).matrix
-error: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:119:15: type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:119:15: type mismatch
   hsum
 has type
   ∑ k, w k = 1 : Prop
 but is expected to have type
   ↑(∑ k, w k) = 1 : Prop
-error: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:176:45: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:176:45: unsolved goals
 case mix
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -648,19 +648,19 @@ ihLeft : R.value (finiteDensityConvexTreeState left) = finiteDensityConvexTreeRe
 ihRight : R.value (finiteDensityConvexTreeState right) = finiteDensityConvexTreeReadout R right
 ⊢ t * finiteDensityConvexTreeReadout R left + (1 - t) * finiteDensityConvexTreeReadout R right =
     finiteDensityConvexTreeReadout R (FiniteDensityConvexTree.mix t left right ht0 ht1)
-error: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:201:12: failed to prove positivity/nonnegativity/nonzeroness
-error: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:203:40: failed to prove positivity/nonnegativity/nonzeroness
-error: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:208:49: failed to prove positivity/nonnegativity/nonzeroness
-error: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:210:26: failed to prove positivity/nonnegativity/nonzeroness
-error: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:214:2: dsimp made no progress
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:201:12: failed to prove positivity/nonnegativity/nonzeroness
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:203:40: failed to prove positivity/nonnegativity/nonzeroness
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:208:49: failed to prove positivity/nonnegativity/nonzeroness
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:210:26: failed to prove positivity/nonnegativity/nonzeroness
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:214:2: dsimp made no progress
 error: Lean exited with code 1
 ✖ [6803/6809] Building CRPCRD.FiniteDensitySpectralDecomposition
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensitySpectralDecomposition.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensitySpectralDecomposition.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensitySpectralDecomposition.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensitySpectralDecomposition.c --json
-error: .\.\.\.\CRPCRD\FiniteDensitySpectralDecomposition.lean:61:10: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+[x] error: .\.\.\.\CRPCRD\FiniteDensitySpectralDecomposition.lean:61:10: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
 Use `set_option maxHeartbeats <num>` to set the limit.
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteDensitySpectralDecomposition.lean:52:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+[x] error: .\.\.\.\CRPCRD\FiniteDensitySpectralDecomposition.lean:52:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
 Use `set_option maxHeartbeats <num>` to set the limit.
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
