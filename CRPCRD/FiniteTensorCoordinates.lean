@@ -44,7 +44,7 @@ theorem finiteTensorBasis_expansion {m n : ℕ}
   funext p
   rcases p with ⟨i, j⟩
   rw [← Fintype.sum_prod_type']
-  simp [mul_ite, Finset.sum_ite_eq']
+  simp [finiteTensorBasis, mul_ite, Finset.sum_ite_eq']
 
 /-- The coordinate inner product on a finite tensor product. -/
 noncomputable def finiteTensorInner {m n : ℕ}
