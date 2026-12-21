@@ -469,7 +469,7 @@ warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:73:0: automa
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype ι] [Fintype ε] [DecidableEq ε] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:93:2: 'change' tactic failed, pattern
+[x] error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:93:2: 'change' tactic failed, pattern
   (Matrix.blockDiagonal fun i => NormedSpace.exp ℂ (finiteControlledConditionalGenerator D i)) =
     Matrix.blockDiagonal fun i => finiteControlledConditionalPropagator D i
 is not definitionally equal to target
@@ -486,7 +486,7 @@ warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:106:2: 'cong
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:120:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:129:33: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:129:33: unsolved goals
 ι : Type u_1
 ε : Type u_2
 inst✝³ : Fintype ι
@@ -502,8 +502,8 @@ warning: .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean:41:15: unused var
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 ✖ [6779/6809] Building CRPCRD.FiniteTensorCoordinates
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteTensorCoordinates.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteTensorCoordinates.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteTensorCoordinates.c --json
-error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:46:2: simp made no progress
-error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:135:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:46:2: simp made no progress
+[x] error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:135:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ∑ x, ∑ y, ?f (x, y)
 m n : ℕ
 K : Type u_1
@@ -517,7 +517,7 @@ j : Fin n
 error: Lean exited with code 1
 ✖ [6781/6809] Building CRPCRD.FiniteQubitPauliCommutation
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteQubitPauliCommutation.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteQubitPauliCommutation.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteQubitPauliCommutation.c --json
-error: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:27:63: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:27:63: unsolved goals
 case h.«1».«1»
 n : ℕ
 i j : Fin n
@@ -596,7 +596,7 @@ warning: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:342:0: automatically inc
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype ι] [DecidableEq ι] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:381:41: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:381:41: unsolved goals
 case pos
 ι : Type u_1
 inst✝¹ : Fintype ι
