@@ -34,8 +34,9 @@ theorem finiteTensorBasis_eq_pure
         (finiteAmplitudeBasis i) (finiteAmplitudeBasis j) := by
   funext p
   rcases p with ⟨a, b⟩
-  simp [finiteTensorBasis, finitePureTensorAmplitude,
-    finiteAmplitudeBasis]
+  by_cases ha : a = i <;> by_cases hb : b = j <;>
+    simp [finiteTensorBasis, finitePureTensorAmplitude,
+      finiteAmplitudeBasis, ha, hb]
 
 /-- The finite linear extension reproduces the original bilinear
 composition on every pure tensor. -/
@@ -53,9 +54,24 @@ theorem finiteTensorCompositionExtension_pure
         ∑ i : Fin m, ∑ j : Fin n,
           (u i * v j) •
             f (finiteAmplitudeBasis i) (finiteAmplitudeBasis j) := by
-    rw [hu, hv]
-    simp only [map_sum, map_smul]
-    simp [smul_smul, mul_comm]
+    calc
+      f u v =
+          f (∑ i : Fin m, u i • finiteAmplitudeBasis i)
+            (∑ j : Fin n, v j • finiteAmplitudeBasis j) := by
+              rw [hu, hv]
+      _ = ∑ i : Fin m, ∑ j : Fin n,
+            f (u i • finiteAmplitudeBasis i)
+              (v j • finiteAmplitudeBasis j) := by
+              simp only [map_sum, map_smul]
+              rw [Finset.sum_comm]
+      _ = ∑ i : Fin m, ∑ j : Fin n,
+            (u i * v j) •
+              f (finiteAmplitudeBasis i) (finiteAmplitudeBasis j) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              apply Finset.sum_congr rfl
+              intro j hj
+              simp only [map_smul, smul_smul]
   simpa [finiteTensorCompositionExtension,
     finitePureTensorAmplitude] using hcomp.symm
 
@@ -75,7 +91,7 @@ theorem finiteTensorCompositionExtension_unique
   calc
     g ψ = g (∑ i : Fin m, ∑ j : Fin n,
         ψ (i, j) • finiteTensorBasis i j) := by
-          rw [finiteTensorBasis_expansion]
+          rw [finiteTensorBasis_expansion ψ]
     _ = ∑ i : Fin m, ∑ j : Fin n,
         ψ (i, j) • g (finiteTensorBasis i j) := by
           simp only [map_sum, map_smul]
@@ -86,6 +102,5 @@ theorem finiteTensorCompositionExtension_unique
           apply Finset.sum_congr rfl
           intro j hj
           rw [finiteTensorBasis_eq_pure, hg]
-          simp [finiteAmplitudeBasis, finitePureTensorAmplitude]
 
 end CRPCRD
