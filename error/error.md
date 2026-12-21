@@ -566,7 +566,7 @@ warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4856:8: try 'simp' inste
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 ✖ [6790/6809] Building CRPCRD.FiniteDensityAffineReadoutFiniteSum
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineReadoutFiniteSum.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineReadoutFiniteSum.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineReadoutFiniteSum.c --json
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:187:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:187:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ?a * ∑ i ∈ ?s, ?f i
 case h.a
 ι : Type u_1
@@ -607,7 +607,7 @@ hlast : 1 - (1 - w (Fin.last n)) = w (Fin.last n)
 error: Lean exited with code 1
 ✖ [6791/6809] Building CRPCRD.FiniteDensityAffineShiftExistence
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineShiftExistence.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineShiftExistence.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineShiftExistence.c --json
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:44:52: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:44:52: unsolved goals
 case a
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -618,7 +618,7 @@ s : ℝ := ∑ i, ∑ j, ‖A i j‖
 hs : 0 ≤ s
 i j : ι
 ⊢ (if i = j then ↑s else 0) = (starRingEnd ℂ) (if i = j then ↑s else 0)
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:58:53: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:58:53: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -633,7 +633,7 @@ S : ℝ := ∑ k, ‖x k‖ ^ 2
 q : ℂ := star x ⬝ᵥ A *ᵥ x
 hS : 0 ≤ S
 ⊢ ∑ x_1, (starRingEnd ℂ) (x x_1) * x x_1 = ∑ x_1, ↑‖x x_1‖ ^ 2
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:63:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:63:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ∑ i, ∑ j, star (?x i) * ?A i j * ?x j
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -650,15 +650,15 @@ q : ℂ := star x ⬝ᵥ A *ᵥ x
 hS : 0 ≤ S
 hnormSum : star x ⬝ᵥ x = ↑S
 ⊢ ‖star x ⬝ᵥ A *ᵥ x‖ ≤ (∑ i, ∑ j, ‖A i j‖) * ∑ k, ‖x k‖ ^ 2
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:71:10: invalid field 'im_star_dotProduct_mulVec_self', the environment does not contain 'Matrix.IsHermitian.im_star_dotProduct_mulVec_self'
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:71:10: invalid field 'im_star_dotProduct_mulVec_self', the environment does not contain 'Matrix.IsHermitian.im_star_dotProduct_mulVec_self'
   hA
 has type
   A.IsHermitian
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:71:10: invalid field 'im_star_dotProduct_mulVec_self', the environment does not contain 'Eq.im_star_dotProduct_mulVec_self'
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:71:10: invalid field 'im_star_dotProduct_mulVec_self', the environment does not contain 'Eq.im_star_dotProduct_mulVec_self'
   hA
 has type
   Aᴴ = A
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:86:47: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:86:47: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -678,7 +678,7 @@ hrealLower : -(s * S) ≤ q.re
 hqim : q.im = 0
 hqplus : 0 ≤ q + ↑s * ↑S
 ⊢ star x ⬝ᵥ (s • 1) *ᵥ x = ↑s * star x ⬝ᵥ x
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:87:45: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:87:45: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -698,9 +698,9 @@ hrealLower : -(s * S) ≤ q.re
 hqim : q.im = 0
 hqplus : 0 ≤ q + ↑s * ↑S
 ⊢ ↑s • (star x ⬝ᵥ x) = ↑s * star x ⬝ᵥ x
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:89:43: no goals to be solved
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:95:4: no goals to be solved
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:96:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:89:43: no goals to be solved
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:95:4: no goals to be solved
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:96:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   star x ⬝ᵥ (A + ↑s • 1) *ᵥ x
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -724,13 +724,13 @@ hshiftQuadratic : star x ⬝ᵥ (↑s • 1) *ᵥ x = ↑s * ↑S
 hquadratic : star x ⬝ᵥ (A + ↑s • 1) *ᵥ x = q + ↑s * ↑S
 ⊢ 0 ≤ star x ⬝ᵥ (A + (∑ i, ∑ j, ‖A i j‖) • 1) *ᵥ x
 info: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:113:49: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:111:15: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:111:15: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
 hn : 0 < ↑(Fintype.card ι)
 ⊢ ↑(Fintype.card ι) * (↑(Fintype.card ι))⁻¹ = 1
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:142:46: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:142:46: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -747,7 +747,7 @@ hd : 0 < d
 hB : B.PosSemidef
 ⊢ ∑ x, (A x x + ↑s) = ∑ x, A x x + ↑s * ↑(Fintype.card ι)
 info: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:170:49: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:166:46: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:166:46: unsolved goals
 case a
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -775,7 +775,7 @@ note: this linter can be disabled with `set_option linter.unusedTactic false`
 error: Lean exited with code 1
 ✖ [6798/6809] Building CRPCRD.FiniteTensorCompositionUniversalProperty
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteTensorCompositionUniversalProperty.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteTensorCompositionUniversalProperty.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteTensorCompositionUniversalProperty.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteTensorCompositionUniversalProperty.c --json
-error: .\.\.\.\CRPCRD\FiniteTensorCompositionUniversalProperty.lean:60:59: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteTensorCompositionUniversalProperty.lean:60:59: unsolved goals
 m n : ℕ
 K : Type u_1
 inst✝¹ : AddCommGroup K
@@ -788,7 +788,7 @@ hv : v = ∑ i, v i • finiteAmplitudeBasis i
 ⊢ (f (∑ i, u i • finiteAmplitudeBasis i)) (∑ i, v i • finiteAmplitudeBasis i) =
     (f (∑ i, (∑ i, u i • finiteAmplitudeBasis i) i • finiteAmplitudeBasis i))
       (∑ j, (∑ i, v i • finiteAmplitudeBasis i) j • finiteAmplitudeBasis j)
-error: .\.\.\.\CRPCRD\FiniteTensorCompositionUniversalProperty.lean:64:48: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteTensorCompositionUniversalProperty.lean:64:48: unsolved goals
 m n : ℕ
 K : Type u_1
 inst✝¹ : AddCommGroup K
@@ -800,7 +800,7 @@ hu : u = ∑ i, u i • finiteAmplitudeBasis i
 hv : v = ∑ i, v i • finiteAmplitudeBasis i
 ⊢ ∑ x, v x • (∑ x, u x • f (finiteAmplitudeBasis x)) (finiteAmplitudeBasis x) =
     ∑ y, ∑ x, v y • (u x • f (finiteAmplitudeBasis x)) (finiteAmplitudeBasis y)
-error: .\.\.\.\CRPCRD\FiniteTensorCompositionUniversalProperty.lean:69:69: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteTensorCompositionUniversalProperty.lean:69:69: unsolved goals
 m n : ℕ
 K : Type u_1
 inst✝¹ : AddCommGroup K
@@ -816,7 +816,7 @@ j : Fin n
 hj : j ∈ Finset.univ
 ⊢ v j • (u i • f (finiteAmplitudeBasis i)) (finiteAmplitudeBasis j) =
     (u i * v j) • (f (finiteAmplitudeBasis i)) (finiteAmplitudeBasis j)
-error: .\.\.\.\CRPCRD\FiniteTensorCompositionUniversalProperty.lean:93:45: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteTensorCompositionUniversalProperty.lean:93:45: unsolved goals
 m n : ℕ
 K : Type u_1
 inst✝¹ : AddCommGroup K
@@ -827,7 +827,7 @@ hg : ∀ (u : FiniteAmplitude m) (v : FiniteAmplitude n), g (finitePureTensorAmp
 ψ : FiniteTensorAmplitude m n
 ⊢ g (∑ i, ∑ j, ψ (i, j) • finiteTensorBasis i j) =
     g (∑ i, ∑ j, (∑ i, ∑ j, ψ (i, j) • finiteTensorBasis i j) (i, j) • finiteTensorBasis i j)
-error: .\.\.\.\CRPCRD\FiniteTensorCompositionUniversalProperty.lean:98:48: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteTensorCompositionUniversalProperty.lean:98:48: unsolved goals
 m n : ℕ
 K : Type u_1
 inst✝¹ : AddCommGroup K
@@ -845,9 +845,9 @@ hj : j ∈ Finset.univ
 error: Lean exited with code 1
 ✖ [6799/6809] Building CRPCRD.FiniteDensitySpectralMixture
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensitySpectralMixture.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensitySpectralMixture.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensitySpectralMixture.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensitySpectralMixture.c --json
-error: .\.\.\.\CRPCRD\FiniteDensitySpectralMixture.lean:72:12: no goals to be solved
+[x] error: .\.\.\.\CRPCRD\FiniteDensitySpectralMixture.lean:72:12: no goals to be solved
 info: .\.\.\.\CRPCRD\FiniteDensitySpectralMixture.lean:104:2: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteDensitySpectralMixture.lean:95:55: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensitySpectralMixture.lean:95:55: unsolved goals
 case a
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -878,7 +878,7 @@ warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:73:0: automa
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype ι] [Fintype ε] [DecidableEq ε] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:97:28: application type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:97:28: application type mismatch
   @Pi.coe_exp (finiteControlledConditionalGenerator D)
 argument
   finiteControlledConditionalGenerator D
@@ -906,7 +906,7 @@ warning: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:154:8: automatically i
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq H] [DecidableEq D] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:208:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:208:2: unsolved goals
 case pos.mk
 K : Type u_1
 H : Type u_2
@@ -935,7 +935,7 @@ hgram : ∑ z, P.discardedRecord a.1 z * star (P.discardedRecord (a.1, bh).1 z) 
                 (starRingEnd ℂ) (if y.1 = x then P.coefficient x * P.retainedRecord x y.2 else 0))
           else 0)
       a (a.1, bh)
-error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:217:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:217:2: unsolved goals
 case neg
 K : Type u_1
 H : Type u_2
@@ -970,12 +970,12 @@ warning: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:226:0: automatically i
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq H] [DecidableEq D] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:316:2: tactic 'simp' failed, nested error:
+[x] error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:316:2: tactic 'simp' failed, nested error:
 maximum recursion depth has been reached
 use `set_option maxRecDepth <num>` to increase limit
 use `set_option diagnostics true` to get diagnostic information
-error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:350:55: unknown identifier 'hab'
-error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:344:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:350:55: unknown identifier 'hab'
+[x] error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:344:2: unsolved goals
 case pos.mk
 K : Type u_1
 H : Type u_2
@@ -1009,7 +1009,7 @@ b₂ : H
           ((↑((M.component x).coefficient a.1).re * ↑((M.component x).coefficient a.1).re +
               ↑((M.component x).coefficient a.1).im * ↑((M.component x).coefficient a.1).im) *
             (starRingEnd ℂ) (M.retainedRecord a.1 b₂)))
-error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:353:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:353:2: unsolved goals
 case neg
 K : Type u_1
 H : Type u_2
@@ -1037,14 +1037,14 @@ hab : ¬a.1 = b.1
               else 0)
       a b =
     0
-error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:392:2: mod_cast has type
+[x] error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:392:2: mod_cast has type
   ∑ ℓ, M.weight ℓ = 1 : Prop
 but is expected to have type
   ∑ x, M.weight x • 1 = 1 : Prop
 error: Lean exited with code 1
 ✖ [6807/6809] Building CRPCRD.FiniteGeneralNaimarkIsometry
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteGeneralNaimarkIsometry.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteGeneralNaimarkIsometry.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteGeneralNaimarkIsometry.c --json
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:63:4: type mismatch, term
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:63:4: type mismatch, term
   h
 after simplification has type
   ∑ x,
@@ -1064,11 +1064,11 @@ after simplification has type
     ∑ i, (↑‖ψ i‖ ^ 2).re : Prop
 but is expected to have type
   ∑ x, ‖(finiteGeneralNaimarkLinearMap M) ψ x‖ ^ 2 = ∑ x, ‖ψ x‖ ^ 2 : Prop
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:74:6: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:74:6: failed to synthesize
   PartialOrder ℂ
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:73:50: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:73:50: unsolved goals
 ι : Type u_1
 inst✝³ : Fintype ι
 inst✝² : DecidableEq ι
@@ -1078,13 +1078,13 @@ inst✝ : DecidableEq κ
 M : FiniteGeneralPOVM ι κ
 k : κ
 ⊢ (finiteGeneralPOVMKraus M k)ᴴ * finiteGeneralPOVMKraus M k = M.effects k
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:82:49: typeclass instance problem is stuck, it is often due to metavariables
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:82:49: typeclass instance problem is stuck, it is often due to metavariables
   Inner ?m.81494 (EuclideanSpace ℂ ι)
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:118:8: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:118:8: failed to synthesize
   Decidable (ki.1 = k₀)
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:121:18: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:121:18: unsolved goals
 case pos
 κ : Type ?u.84927
 ι : Type ?u.96495
@@ -1102,7 +1102,7 @@ k₀ : κ
 ki : κ × ι
 h : ¬ki.1 = k₀
 ⊢ sorry () = 0
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:125:19: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:125:19: unsolved goals
 case pos
 κ : Type ?u.84927
 ι : Type ?u.96495
@@ -1122,53 +1122,53 @@ c : ℂ
 ki : κ × ι
 h : ¬ki.1 = k₀
 ⊢ sorry () = c * sorry ()
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:133:4: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:133:4: failed to synthesize
   Norm (EuclideanSpace ℂ (κ × ι))
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:133:66: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:133:66: failed to synthesize
   Norm (EuclideanSpace ℂ ι)
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:134:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:134:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ‖?x‖
 κ : Type u_1
 ι : Type u_2
 k₀ : κ
 ψ : EuclideanSpace ℂ ι
 ⊢ sorry = sorry
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:142:4: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:142:4: failed to synthesize
   SeminormedAddCommGroup (EuclideanSpace ℂ ι)
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:150:2: typeclass instance problem is stuck, it is often due to metavariables
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:150:2: typeclass instance problem is stuck, it is often due to metavariables
   RingHomSurjective ?m.111311
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:157:4: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:157:4: failed to synthesize
   SeminormedAddCommGroup (EuclideanSpace ℂ ι)
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:174:4: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:174:4: failed to synthesize
   SeminormedAddCommGroup (EuclideanSpace ℂ ι)
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:179:13: rcases tactic failed: b✝ : ?m.147701 is not an inductive datatype
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:187:9: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:179:13: rcases tactic failed: b✝ : ?m.147701 is not an inductive datatype
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:187:9: failed to synthesize
   Fintype ι
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:188:4: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:188:4: failed to synthesize
   SeminormedAddCommGroup ↥(finiteGeneralNaimarkInputSector k₀)
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:197:9: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:197:9: failed to synthesize
   Fintype ι
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:203:6: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:203:6: failed to synthesize
   Fintype ι
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:244:70: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:244:70: unsolved goals
 ι : Type u_1
 inst✝³ : Fintype ι
 inst✝² : DecidableEq ι
@@ -1181,17 +1181,17 @@ S : Submodule ℂ (EuclideanSpace ℂ (κ × ι)) := finiteGeneralNaimarkInputSe
 ⊢ { U // ∀ (s : ↥(finiteGeneralNaimarkInputSector k₀)), U ↑s = sorry }
 warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:256:18: declaration uses 'sorry'
 warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:263:8: declaration uses 'sorry'
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:283:7: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:283:7: failed to synthesize
   HMul (Matrix ι ι ℂ) (ι → ℂ) ?m.244505
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
 warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:291:33: unused variable `k₀`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:332:4: tactic 'simp' failed, nested error:
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:332:4: tactic 'simp' failed, nested error:
 maximum recursion depth has been reached
 use `set_option maxRecDepth <num>` to increase limit
 use `set_option diagnostics true` to get diagnostic information
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:359:51: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:359:51: unsolved goals
 case e_x
 ι : Type u_1
 inst✝⁵ : Fintype ι
@@ -1206,7 +1206,7 @@ k₀ : κ
 a₀ : α
 ψ : EuclideanSpace ℂ ι
 ⊢ ∑ x, ∑ x_1, ∑ x_2, ‖if x = k₀ ∧ x_1 = a₀ then ψ x_2 else 0‖ ^ 2 = ∑ x, ‖ψ x‖ ^ 2
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:485:2: type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:485:2: type mismatch
   (finiteGeneralKrausInstrumentNaimarkUnitaryExtension M k₀ a₀).property
     ⟨(finiteGeneralKrausInstrumentFixedSectorEmbedding k₀ a₀) ψ, Exists.intro ψ rfl⟩
 has type
@@ -1217,7 +1217,7 @@ has type
 but is expected to have type
   (finiteGeneralKrausInstrumentNaimarkUnitary M k₀ a₀) ((finiteGeneralKrausInstrumentFixedSectorEmbedding k₀ a₀) ψ) =
     (finiteGeneralKrausInstrumentNaimarkLinearIsometry M) ψ : Prop
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:500:7: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:500:7: failed to synthesize
   HMul (Matrix ι ι ℂ) (ι → ℂ) ?m.725201
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
@@ -1231,15 +1231,15 @@ warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:509:5: unused variable
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:509:16: unused variable `a₀`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:521:13: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:521:13: failed to synthesize
   HMul (Matrix ι ι ℂ) (ι → ℂ) ?m.730995
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:523:7: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:523:7: failed to synthesize
   HMul (Matrix ι ι ℂ) (ι → ℂ) ?m.733238
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:528:42: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:528:42: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
 Use `set_option maxHeartbeats <num>` to set the limit.
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
