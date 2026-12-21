@@ -92,9 +92,10 @@ theorem finiteControlledInteraction_exponential_eq_blockPropagator
     Matrix.exp_blockDiagonal]
   apply congrArg Matrix.blockDiagonal
   funext i
-  change NormedSpace.exp ℂ (finiteControlledConditionalGenerator D i) =
+  change (NormedSpace.exp ℂ (finiteControlledConditionalGenerator D)) i =
     NormedSpace.exp ℂ (finiteControlledConditionalGenerator D i)
-  rfl
+  simp only [NormedSpace.exp_eq_tsum, Pi.tsum_apply,
+    Pi.smul_apply, Pi.pow_apply]
 
 /-- The full interaction Hamiltonian is Hermitian. -/
 theorem finiteControlledInteractionHamiltonian_hermitian
