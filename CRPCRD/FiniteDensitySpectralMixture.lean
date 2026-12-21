@@ -98,7 +98,7 @@ theorem finiteDensityState_spectral_convex_decomposition
   simp [Matrix.mul_apply, Matrix.diagonal, Matrix.vecMulVec, Matrix.vecMulVec_apply,
     finiteDensitySpectralVector, Matrix.star_apply, Matrix.smul_apply,
     Matrix.sum_apply, Matrix.of_apply,
-    Finset.mul_sum, mul_assoc, mul_comm, mul_left_comm]
+    Finset.mul_sum, mul_assoc]
   apply Finset.sum_congr rfl
   intro i hi
   ring
