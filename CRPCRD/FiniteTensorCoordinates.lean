@@ -131,7 +131,6 @@ theorem finiteTensorCompositionExtension_basis
           (fun k => if k = b then 1 else 0)) =
       f (fun k => if k = i then 1 else 0)
         (fun k => if k = j then 1 else 0)
-  simp_rw [eq_comm]
-  simp [Finset.sum_ite_eq']
+  simp [Finset.sum_ite_eq', Prod.mk.injEq]
 
 end CRPCRD
