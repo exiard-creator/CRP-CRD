@@ -11,10 +11,13 @@ shift equation. The resulting corrected readout is defined on the
 trace-one Hermitian hyperplane and agrees with the original density
 readout on density matrices.
 
-All constructions are finite-dimensional. No existing mathematical
-definitions or claims are modified. Only error/error.md is updated as
-the diagnostic checklist; all other files under error/ are untouched.
-A local Lean 4.19.0 / Mathlib 4.19.0 build is still required.
+All constructions are finite-dimensional. Existing theorem and
+definition types are retained. The data-valued witness declaration is
+a noncomputable def rather than a theorem, because its result is a
+structure in Type rather than a proposition; its result type is
+unchanged. Only error/error.md is updated as the diagnostic checklist;
+all other files under error/ are untouched. A local Lean 4.19.0 /
+Mathlib 4.19.0 build is still required.
 -/
 
 namespace CRPCRD
