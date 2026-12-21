@@ -80,15 +80,16 @@ theorem finiteDensityAffineShiftWitness_mixture
   apply FiniteGeneralDensityState.ext
   ext i j
   have hij := congrArg (fun M : Matrix ι ι ℂ => M i j) hshift
-  simp only [Matrix.sub_apply, Matrix.smul_apply] at hij
+  simp only [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul] at hij
   simp only [finiteDensityConvexMix, Matrix.add_apply,
-    Matrix.smul_apply]
+    Matrix.smul_apply, smul_eq_mul]
   have hden : (1 + n * Ws.shift : ℝ) ≠ 0 :=
     ne_of_gt Ws.denominator_pos
   have hdenC : (1 + (n : ℂ) * (Ws.shift : ℂ)) ≠ 0 := by
     exact_mod_cast hden
-  push_cast
-  field_simp [hdenC]
+  push_cast at hij ⊢
+  field_simp [hdenC] at hij ⊢
+  ring_nf at hij ⊢
   linear_combination hij
 
 /-- Any two admissible nonnegative shifts of the same operator give
