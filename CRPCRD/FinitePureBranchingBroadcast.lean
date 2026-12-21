@@ -55,11 +55,17 @@ def finitePureRetainedRecordDensity
     (P : FinitePureBranchingData (K := K) (H := H) (D := D))
     (k : K) : FiniteGeneralDensityState H where
   matrix := finitePureRetainedRecordMatrix P k
-  positive := Matrix.posSemidef_vecMulVec_self_star _
+  positive := by
+    exact Matrix.posSemidef_vecMulVec_self_star _
   trace_one := by
     have hn := P.retained_normalized k
+    have hcomm : ∑ x, P.retainedRecord k x * star (P.retainedRecord k x) =
+        ∑ x, star (P.retainedRecord k x) * P.retainedRecord k x := by
+      apply Finset.sum_congr rfl
+      intro x hx
+      ring
     simpa [finitePureRetainedRecordMatrix, Matrix.trace,
-      Matrix.vecMulVec, dotProduct] using hn
+      Matrix.vecMulVec, dotProduct] using hcomm.trans hn
 
 /-- Pure rank-one density matrix of one discarded record. -/
 def finitePureDiscardedRecordMatrix
@@ -75,8 +81,13 @@ def finitePureDiscardedRecordDensity
   positive := Matrix.posSemidef_vecMulVec_self_star _
   trace_one := by
     have hn := P.discarded_gram k k
+    have hcomm : ∑ x, P.discardedRecord k x * star (P.discardedRecord k x) =
+        ∑ x, star (P.discardedRecord k x) * P.discardedRecord k x := by
+      apply Finset.sum_congr rfl
+      intro x hx
+      ring
     simpa [finitePureDiscardedRecordMatrix, Matrix.trace,
-      Matrix.vecMulVec, dotProduct] using hn
+      Matrix.vecMulVec, dotProduct] using hcomm.trans hn
 
 /-- The full pure branching amplitude on pointer × retained ×
 discarded coordinates. -/
@@ -279,8 +290,8 @@ theorem finiteMixedSpectrumBroadcast_positive
     | empty =>
         simp
         exact Matrix.PosSemidef.zero
-    | @insert λ s hλs ih =>
-        rw [Finset.sum_insert hλs]
+    | @insert λ s hξs ih =>
+        rw [Finset.sum_insert hξs]
         exact Matrix.PosSemidef.add
           (Matrix.PosSemidef.smul
             (finitePureSpectrumBroadcast_positive (M.component λ))
