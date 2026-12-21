@@ -35,16 +35,16 @@ def finiteGeneralNaimarkLinearMap
     (M : FiniteGeneralPOVM ι κ) :
     EuclideanSpace ℂ ι →ₗ[ℂ] EuclideanSpace ℂ (κ × ι) where
   toFun ψ :=
-    (WithLp.equiv 2 (fun _ : κ × ι => ℂ)).symm
+    (WithLp.equiv 2 (κ × ι → ℂ)).symm
       (fun ki =>
         (finiteGeneralPOVMKraus M ki.1 *ᵥ
-          (WithLp.equiv 2 (fun _ : ι => ℂ) ψ)) ki.2)
+          (WithLp.equiv 2 (ι → ℂ) ψ)) ki.2)
   map_add' ψ φ := by
-    apply (WithLp.equiv 2 (fun _ : κ × ι => ℂ)).injective
+    apply (WithLp.equiv 2 (κ × ι → ℂ)).injective
     funext ki
     simp [Matrix.mulVec_add]
   map_smul' c ψ := by
-    apply (WithLp.equiv 2 (fun _ : κ × ι => ℂ)).injective
+    apply (WithLp.equiv 2 (κ × ι → ℂ)).injective
     funext ki
     simp [Matrix.mulVec_smul]
 
@@ -58,10 +58,10 @@ def finiteGeneralNaimarkLinearIsometry
     rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq]
     congr 1
     have h := finiteGeneralNaimarkLift_normSq M
-      (WithLp.equiv 2 (fun _ : ι => ℂ) ψ)
+      (WithLp.equiv 2 (ι → ℂ) ψ)
     simpa [finiteGeneralNaimarkLift, finiteGeneralPOVMKraus,
       Matrix.mulVec, dotProduct, ← Complex.normSq_eq_conj_mul_self,
-      Complex.normSq_eq_norm_sq, Finset.sum_prod_type'] using h
+      Complex.normSq_eq_norm_sq, Fintype.sum_prod_type'] using h
 
 
 /-- The compression of the outcome-labelled Naimark isometry to
@@ -70,7 +70,7 @@ theorem finiteGeneralNaimarkKraus_compression
     (M : FiniteGeneralPOVM ι κ) (k : κ) :
     (finiteGeneralPOVMKraus M k)ᴴ *
       finiteGeneralPOVMKraus M k = M.effects k := by
-  rw [(M.effects_positive k).sqrt.isHermitian,
+  rw [(M.effects_positive k).posSemidef_sqrt.isHermitian.eq,
     (M.effects_positive k).sqrt_mul_self]
 
 /-- The Naimark map preserves inner products, not only norms. -/
@@ -112,17 +112,17 @@ def finiteGeneralNaimarkFixedSectorMap
     (k₀ : κ) :
     EuclideanSpace ℂ ι →ₗ[ℂ] EuclideanSpace ℂ (κ × ι) where
   toFun ψ :=
-    (WithLp.equiv 2 (fun _ : κ × ι => ℂ)).symm
+    (WithLp.equiv 2 (κ × ι → ℂ)).symm
       (fun ki =>
         if ki.1 = k₀ then
-          (WithLp.equiv 2 (fun _ : ι => ℂ) ψ) ki.2
+          (WithLp.equiv 2 (ι → ℂ) ψ) ki.2
         else 0)
   map_add' ψ φ := by
-    apply (WithLp.equiv 2 (fun _ : κ × ι => ℂ)).injective
+    apply (WithLp.equiv 2 (κ × ι → ℂ)).injective
     funext ki
     by_cases h : ki.1 = k₀ <;> simp [h, Pi.add_apply]
   map_smul' c ψ := by
-    apply (WithLp.equiv 2 (fun _ : κ × ι => ℂ)).injective
+    apply (WithLp.equiv 2 (κ × ι → ℂ)).injective
     funext ki
     by_cases h : ki.1 = k₀ <;> simp [h]
 
@@ -132,7 +132,7 @@ theorem finiteGeneralNaimarkFixedSectorMap_norm
     ‖finiteGeneralNaimarkFixedSectorMap (ι := ι) (κ := κ) k₀ ψ‖ = ‖ψ‖ := by
   rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq]
   congr 1
-  simp [finiteGeneralNaimarkFixedSectorMap, Finset.sum_prod_type',
+  simp [finiteGeneralNaimarkFixedSectorMap, Fintype.sum_prod_type',
     Finset.sum_ite_irrel]
 
 /-- The fixed-sector input embedding as a bundled linear isometry. -/
@@ -237,9 +237,11 @@ noncomputable def finiteGeneralNaimarkUnitaryExtension
         U s = finiteGeneralNaimarkInputSectorLocalIsometry M k₀ s} := by
   let S := finiteGeneralNaimarkInputSector (ι := ι) (κ := κ) k₀
   let L := finiteGeneralNaimarkInputSectorLocalIsometry M k₀
-  rcases finiteDimensional_localIsometry_extends S L with ⟨U, hU⟩
+  let hExt := finiteDimensional_localIsometry_extends S L
+  let U := Classical.choose hExt
   exact ⟨LinearIsometryEquiv.ofSurjective U
-    (LinearMap.surjective_of_injective U.injective), hU⟩
+    (LinearMap.surjective_of_injective U.injective),
+    Classical.choose_spec hExt⟩
 
 /-- The global unitary extension of the POVM Naimark local isometry. -/
 noncomputable def finiteGeneralNaimarkUnitary
@@ -265,12 +267,12 @@ is the corresponding square-root Kraus amplitude. -/
 theorem finiteGeneralNaimarkUnitary_coordinate
     (M : FiniteGeneralPOVM ι κ) (k₀ k : κ)
     (ψ : EuclideanSpace ℂ ι) (i : ι) :
-    (WithLp.equiv 2 (fun _ : κ × ι => ℂ)
+    (WithLp.equiv 2 (κ × ι → ℂ)
       (finiteGeneralNaimarkUnitary M k₀
         (finiteGeneralNaimarkFixedSectorEmbedding
           (ι := ι) (κ := κ) k₀ ψ))) (k, i) =
       (finiteGeneralPOVMKraus M k *
-        (WithLp.equiv 2 (fun _ : ι => ℂ) ψ)) i := by
+        (WithLp.equiv 2 (ι → ℂ) ψ)) i := by
   rw [finiteGeneralNaimarkUnitary_agrees_on_input]
   rfl
 
@@ -291,16 +293,16 @@ def finiteGeneralKrausInstrumentNaimarkLinearMap
     EuclideanSpace ℂ ι →ₗ[ℂ]
       EuclideanSpace ℂ ((κ × α) × ι) where
   toFun ψ :=
-    (WithLp.equiv 2 (fun _ : (κ × α) × ι => ℂ)).symm
+    (WithLp.equiv 2 ((κ × α) × ι → ℂ)).symm
       (fun kai =>
         (M.operators kai.1.1 kai.1.2 *ᵥ
-          (WithLp.equiv 2 (fun _ : ι => ℂ) ψ)) kai.2)
+          (WithLp.equiv 2 (ι → ℂ) ψ)) kai.2)
   map_add' ψ φ := by
-    apply (WithLp.equiv 2 (fun _ : (κ × α) × ι => ℂ)).injective
+    apply (WithLp.equiv 2 ((κ × α) × ι → ℂ)).injective
     funext kai
     simp [Matrix.mulVec_add]
   map_smul' c ψ := by
-    apply (WithLp.equiv 2 (fun _ : (κ × α) × ι => ℂ)).injective
+    apply (WithLp.equiv 2 ((κ × α) × ι → ℂ)).injective
     funext kai
     simp [Matrix.mulVec_smul]
 
@@ -317,8 +319,8 @@ def finiteGeneralKrausInstrumentNaimarkLinearIsometry
     have h := M.completeness
     simp [finiteGeneralKrausInstrumentNaimarkLinearMap,
       Matrix.mulVec, dotProduct, ← Complex.normSq_eq_conj_mul_self,
-      Complex.normSq_eq_norm_sq, Finset.sum_prod_type'] at h ⊢
-    simpa [Finset.sum_comm, Finset.sum_left_comm, Finset.sum_assoc] using h
+      Complex.normSq_eq_norm_sq, Fintype.sum_prod_type'] at h ⊢
+    simpa [Finset.sum_comm] using h
 
 /-- Fixed-label embedding of the input into one outcome and one
 Kraus pointer sector of the multi-Kraus apparatus space. -/
@@ -327,17 +329,17 @@ def finiteGeneralKrausInstrumentFixedSectorMap
     EuclideanSpace ℂ ι →ₗ[ℂ]
       EuclideanSpace ℂ ((κ × α) × ι) where
   toFun ψ :=
-    (WithLp.equiv 2 (fun _ : (κ × α) × ι => ℂ)).symm
+    (WithLp.equiv 2 ((κ × α) × ι → ℂ)).symm
       (fun kai =>
         if kai.1.1 = k₀ ∧ kai.1.2 = a₀ then
-          (WithLp.equiv 2 (fun _ : ι => ℂ) ψ) kai.2
+          (WithLp.equiv 2 (ι → ℂ) ψ) kai.2
         else 0)
   map_add' ψ φ := by
-    apply (WithLp.equiv 2 (fun _ : (κ × α) × ι => ℂ)).injective
+    apply (WithLp.equiv 2 ((κ × α) × ι → ℂ)).injective
     funext kai
     by_cases h : kai.1.1 = k₀ ∧ kai.1.2 = a₀ <;> simp [h]
   map_smul' c ψ := by
-    apply (WithLp.equiv 2 (fun _ : (κ × α) × ι => ℂ)).injective
+    apply (WithLp.equiv 2 ((κ × α) × ι → ℂ)).injective
     funext kai
     by_cases h : kai.1.1 = k₀ ∧ kai.1.2 = a₀ <;> simp [h]
 
@@ -349,7 +351,7 @@ theorem finiteGeneralKrausInstrumentFixedSectorMap_norm
   rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq]
   congr 1
   simp [finiteGeneralKrausInstrumentFixedSectorMap,
-    Finset.sum_prod_type', Finset.sum_ite_irrel]
+    Fintype.sum_prod_type', Finset.sum_ite_irrel]
 
 /-- The fixed outcome/Kraus-sector embedding as a linear isometry. -/
 def finiteGeneralKrausInstrumentFixedSectorEmbedding
@@ -439,9 +441,11 @@ noncomputable def finiteGeneralKrausInstrumentNaimarkUnitaryExtension
   let S := finiteGeneralKrausInstrumentInputSector
     (ι := ι) (κ := κ) (α := α) k₀ a₀
   let L := finiteGeneralKrausInstrumentInputSectorLocalIsometry M k₀ a₀
-  rcases finiteDimensional_localIsometry_extends S L with ⟨U, hU⟩
+  let hExt := finiteDimensional_localIsometry_extends S L
+  let U := Classical.choose hExt
   exact ⟨LinearIsometryEquiv.ofSurjective U
-    (LinearMap.surjective_of_injective U.injective), hU⟩
+    (LinearMap.surjective_of_injective U.injective),
+    Classical.choose_spec hExt⟩
 
 /-- The global unitary extension for a general finite multi-Kraus
 instrument, acting on the full outcome × Kraus × system apparatus. -/
@@ -472,12 +476,12 @@ theorem finiteGeneralKrausInstrumentNaimarkUnitary_coordinate
     (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
     (k₀ : κ) (a₀ : α) (ψ : EuclideanSpace ℂ ι)
     (k : κ) (a : α) (i : ι) :
-    (WithLp.equiv 2 (fun _ : (κ × α) × ι => ℂ)
+    (WithLp.equiv 2 ((κ × α) × ι → ℂ)
       (finiteGeneralKrausInstrumentNaimarkUnitary M k₀ a₀
         (finiteGeneralKrausInstrumentFixedSectorEmbedding
           (ι := ι) (κ := κ) (α := α) k₀ a₀ ψ))) ((k, a), i) =
       (M.operators k a *
-        (WithLp.equiv 2 (fun _ : ι => ℂ) ψ)) i := by
+        (WithLp.equiv 2 (ι → ℂ) ψ)) i := by
   rw [finiteGeneralKrausInstrumentNaimarkUnitary_agrees_on_input]
   rfl
 
@@ -498,13 +502,13 @@ theorem finiteGeneralKrausInstrumentNaimarkUnitary_compression_readout
     (k₀ k : κ) (a₀ : α) (ψ : EuclideanSpace ℂ ι) :
     ∑ a, Complex.re (dotProduct
       (star (M.operators k a *
-        (WithLp.equiv 2 (fun _ : ι => ℂ) ψ)))
+        (WithLp.equiv 2 (ι → ℂ) ψ)))
       (M.operators k a *
-        (WithLp.equiv 2 (fun _ : ι => ℂ) ψ))) =
+        (WithLp.equiv 2 (ι → ℂ) ψ))) =
       Complex.re (dotProduct
-        (star (WithLp.equiv 2 (fun _ : ι => ℂ) ψ))
+        (star (WithLp.equiv 2 (ι → ℂ) ψ))
         (finiteGeneralKrausInstrumentEffect M k *ᵥ
-          (WithLp.equiv 2 (fun _ : ι => ℂ) ψ))) := by
+          (WithLp.equiv 2 (ι → ℂ) ψ))) := by
   rw [← finiteGeneralKrausInstrumentNaimarkUnitary_compression]
   simp [Matrix.mulVec, dotProduct, ← Complex.normSq_eq_conj_mul_self,
     Finset.sum_mul, Finset.mul_sum, Finset.sum_comm]
