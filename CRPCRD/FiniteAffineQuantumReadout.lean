@@ -382,8 +382,17 @@ theorem finiteMatrixUnit_polarization
     ext a b
     simp only [Matrix.vecMulVec, Matrix.stdBasisMatrix, ei, ej,
       Pi.single_apply]
-    by_cases hia : a = i <;> by_cases hjb : b = j <;>
-      simp [hia, hjb, eq_comm]
+    by_cases hia : a = i
+    · by_cases hjb : b = j
+      · simp [hia, hjb]
+      · have hjb' : j ≠ b := fun h => hjb h.symm
+        simp [hia, hjb, hjb']
+    · by_cases hjb : b = j
+      · have hia' : i ≠ a := fun h => hia h.symm
+        simp [hia, hjb, hia']
+      · have hia' : i ≠ a := fun h => hia h.symm
+        have hjb' : j ≠ b := fun h => hjb h.symm
+        simp [hia, hjb, hia', hjb']
   rw [hunit, finiteVecMulVec_real_polarization,
     finiteVecMulVec_phase_polarization]
   have hphase : Complex.I * (2 * Complex.I) = -2 := by
