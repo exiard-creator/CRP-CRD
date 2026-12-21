@@ -70,11 +70,6 @@ def finiteDensitySpectralPureState
           Finset.mul_sum, Finset.sum_mul, map_sum, star_mul,
           mul_assoc, mul_left_comm, mul_comm]
         rw [Finset.sum_comm]
-        apply Finset.sum_congr rfl
-        intro a ha
-        apply Finset.sum_congr rfl
-        intro b hb
-        ring
       rw [hquad]
       exact star_mul_self_nonneg z
   trace_one := by
