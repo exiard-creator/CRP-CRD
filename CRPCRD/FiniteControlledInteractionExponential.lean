@@ -95,7 +95,7 @@ theorem finiteControlledInteraction_exponential_eq_blockPropagator
   change (NormedSpace.exp ℂ (finiteControlledConditionalGenerator D)) i =
     NormedSpace.exp ℂ (finiteControlledConditionalGenerator D i)
   have hsum : Summable (fun n : ℕ =>
-      ((n ! : ℂ)⁻¹) • (finiteControlledConditionalGenerator D) ^ n) := by
+      ((Nat.factorial n : ℂ)⁻¹) • (finiteControlledConditionalGenerator D) ^ n) := by
     apply Pi.summable.mpr
     intro i
     simpa only [Pi.smul_apply, Pi.pow_apply] using
