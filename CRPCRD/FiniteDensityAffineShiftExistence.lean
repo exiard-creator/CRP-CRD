@@ -66,9 +66,18 @@ theorem finiteDensityShiftedMatrix_posSemidef
     have habs : |q.re| ≤ s * S :=
       le_trans (Complex.abs_re_le_norm q) hbound
     exact (abs_le.mp habs).1
+  have hAij (i j : ι) : star (A j i) = A i j :=
+    hA.apply i j
   have hqstar : star q = q := by
     dsimp [q]
-    exact hA.star_dotProduct_mulVec_comm x x
+    rw [finiteDensityQuadraticForm_component_sum]
+    simp only [map_sum, star_mul, star_star]
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro i hi
+    apply Finset.sum_congr rfl
+    intro j hj
+    rw [hAij i j]
   have hqim : q.im = 0 := by
     have h := congrArg Complex.im hqstar
     have hneg : -q.im = q.im := by simpa using h
