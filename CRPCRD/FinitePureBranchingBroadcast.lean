@@ -49,6 +49,31 @@ private theorem finiteBranchingOuterProduct_posSemidef
     rw [hquad]
     exact star_mul_self_nonneg z
 
+/-- The trace of a rank-one outer product is its vector norm
+squared, expressed as a dot product. -/
+private theorem finiteBranching_trace_vecMulVec
+    {E : Type*} [Fintype E] (v : E → ℂ) :
+    Matrix.trace (Matrix.vecMulVec v (star v)) =
+      dotProduct (star v) v := by
+  simp [Matrix.trace, Matrix.vecMulVec, dotProduct]
+  apply Finset.sum_congr rfl
+  intro i hi
+  ring
+
+/-- The pointer-retained branch vector has squared norm equal to
+the branch weight, because the retained record is normalized. -/
+private theorem finitePureRetainedBranchVector_norm
+    (P : FinitePureBranchingData (K := K) (H := H) (D := D))
+    (k : K) :
+    dotProduct (star (finitePureRetainedBranchVector P k))
+      (finitePureRetainedBranchVector P k) =
+        Complex.normSq (P.coefficient k) := by
+  classical
+  simp [finitePureRetainedBranchVector, dotProduct,
+    Finset.sum_prod_type, Complex.normSq,
+    P.retained_normalized, Finset.mul_sum, Finset.sum_mul,
+    mul_assoc, mul_left_comm, mul_comm]
+
 /-- Finite pure branching data. The retained space H may represent a
 tensor product of several retained fragments after a finite basis
 identification. -/
@@ -191,12 +216,10 @@ theorem finitePureSpectrumBroadcast_trace_one
     (P : FinitePureBranchingData (K := K) (H := H) (D := D)) :
     Matrix.trace (finitePureSpectrumBroadcastMatrix P) = 1 := by
   classical
-  simp [finitePureSpectrumBroadcastMatrix, Matrix.trace,
-    Matrix.vecMulVec, finitePureRetainedBranchVector,
-    P.coefficient_normalized, P.retained_normalized,
-    Complex.normSq, dotProduct, Finset.sum_comm,
-    ← Finset.mul_sum, ← Finset.sum_mul, Finset.sum_comm,
-    mul_assoc, mul_left_comm, mul_comm]
+  rw [finitePureSpectrumBroadcastMatrix, Matrix.trace_sum]
+  simp_rw [finiteBranching_trace_vecMulVec,
+    finitePureRetainedBranchVector_norm]
+  simpa [P.coefficient_normalized]
 
 /-- The reduced state is a finite density matrix, with positivity and
 normalization proved from the branch and local record vectors. -/
