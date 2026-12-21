@@ -53,28 +53,32 @@ theorem finiteDensityState_spectral_diagonalization
 theorem finiteDensitySpectralEigenvalue_sum
     (ρ : FiniteGeneralDensityState ι) :
     ∑ i, finiteDensitySpectralEigenvalue ρ i = 1 := by
-  let hA := ρ.positive.isHermitian
-  let U : Matrix ι ι ℂ := hA.eigenvectorUnitary
+  let U : Matrix ι ι ℂ := ρ.positive.isHermitian.eigenvectorUnitary
   let D : Matrix ι ι ℂ :=
-    Matrix.diagonal (fun i => (hA.eigenvalues i : ℂ))
+    Matrix.diagonal (fun i =>
+      (ρ.positive.isHermitian.eigenvalues i : ℂ))
   have hU : star U * U = 1 := by
-    exact hA.eigenvectorUnitary.2
+    simpa [U] using
+      (Matrix.mem_unitaryGroup_iff).mp
+        ρ.positive.isHermitian.eigenvectorUnitary.2
   have htrace :
-      Matrix.trace ρ.matrix = ∑ i, (hA.eigenvalues i : ℂ) := by
+      Matrix.trace ρ.matrix =
+        ∑ i, (ρ.positive.isHermitian.eigenvalues i : ℂ) := by
     calc
       Matrix.trace ρ.matrix = Matrix.trace (U * D * star U) := by
-        rw [hA.spectral_theorem]
+        rw [ρ.positive.isHermitian.spectral_theorem]
         rfl
       _ = Matrix.trace (star U * U * D) := by
         rw [Matrix.trace_mul_cycle]
       _ = Matrix.trace D := by
         rw [hU, one_mul]
-      _ = ∑ i, (hA.eigenvalues i : ℂ) := by
+      _ = ∑ i, (ρ.positive.isHermitian.eigenvalues i : ℂ) := by
         simp [D, Matrix.trace, Matrix.diagonal]
   have hreal := congrArg Complex.re htrace
-  have hsum : (∑ i, hA.eigenvalues i) = 1 := by
+  have hsum :
+      (∑ i, ρ.positive.isHermitian.eigenvalues i) = 1 := by
     simpa [ρ.trace_one, Complex.re_sum] using hreal.symm
-  simpa [finiteDensitySpectralEigenvalue, hA] using hsum
+  simpa [finiteDensitySpectralEigenvalue] using hsum
 
 end
 
