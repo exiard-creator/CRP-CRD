@@ -133,6 +133,6 @@ theorem finiteTensorCompositionExtension_basis
       f (fun k => if k = i then 1 else 0)
         (fun k => if k = j then 1 else 0)
   rw [← Fintype.sum_prod_type]
-  simp [Finset.sum_ite_eq', eq_comm, Prod.mk.injEq]
+  simp [Finset.sum_ite_eq', Prod.mk.injEq]
 
 end CRPCRD
