@@ -128,6 +128,7 @@ theorem finiteGeneralNonselectiveMatrix_posSemidef
     (M : FiniteGeneralPOVM ι κ)
     (ρ : FiniteGeneralDensityState ι) :
     Matrix.PosSemidef (finiteGeneralNonselectiveMatrix M ρ) := by
+  classical
   unfold finiteGeneralNonselectiveMatrix
   have hsum : ∀ s : Finset κ,
       Matrix.PosSemidef (∑ k in s, finiteGeneralSelectiveMatrix M k ρ) := by
