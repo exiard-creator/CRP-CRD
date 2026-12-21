@@ -207,8 +207,8 @@ theorem finiteSpectrumBroadcastDensity_readout
       _ = (S.supportProjector r j * S.supportProjector r k) *
             (S.record r k).matrix := by rw [Matrix.mul_assoc]
       _ = 0 := by rw [S.support_orthogonal r j k hjk]; simp
-  rw [hzero]
-  simp [hjk]
+    rw [hzero]
+    simp [hjk]
 
 /-- For every branch and every fragment, the nonselective local
 projective measurement leaves its arbitrary mixed record state
@@ -230,7 +230,7 @@ theorem finiteSpectrumBroadcastDensity_nondisturbing
     by_cases hjk : j = k
     · subst j
       rw [S.record_supported_left, S.record_supported_right]
-      simp
+      simp [ρ]
     · have hleft : Q j * ρ = 0 := by
         calc
           Q j * ρ = Q j * (Q k * ρ) := by
@@ -243,7 +243,7 @@ theorem finiteSpectrumBroadcastDensity_nondisturbing
       apply Finset.sum_congr rfl
       intro j hj
       exact hterm j
-    _ = ρ := by simp
+    _ = ρ := by simp [ρ]
 
 
 /-- Matrix entries of the global finite spectrum-broadcast state on
