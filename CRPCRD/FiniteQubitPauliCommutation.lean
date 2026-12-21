@@ -31,8 +31,9 @@ theorem finiteQubitPauliAxis_commute_of_ne
         Function.update (Function.update x j v) i u :=
     Function.update_comm hij u v x
   fin_cases a <;> fin_cases b <;>
+    by_cases hi : x i <;> by_cases hj : x j <;>
     simp [finiteQubitPauliAxis, finiteQubitPauliX,
-      finiteQubitPauliY, finiteQubitPauliZ, hupdate,
+      finiteQubitPauliY, finiteQubitPauliZ, hi, hj, hupdate,
       Function.update_of_ne hij,
       Function.update_of_ne (Ne.symm hij)] <;> ring_nf
 
