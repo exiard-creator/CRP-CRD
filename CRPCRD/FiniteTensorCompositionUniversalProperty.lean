@@ -51,14 +51,21 @@ theorem finiteTensorCompositionExtension_pure
   have hv := finiteAmplitudeBasis_expansion v
   have hfirst :
       f u = ∑ i : Fin m, u i • f (finiteAmplitudeBasis i) := by
-    rw [hu]
-    simp
+    calc
+      f u = f (∑ i : Fin m, u i • finiteAmplitudeBasis i) :=
+        congrArg f hu
+      _ = ∑ i : Fin m, u i • f (finiteAmplitudeBasis i) := by simp
   have hsecond (i : Fin m) :
       f (finiteAmplitudeBasis i) v =
         ∑ j : Fin n, v j •
           f (finiteAmplitudeBasis i) (finiteAmplitudeBasis j) := by
-    rw [hv]
-    simp
+    calc
+      f (finiteAmplitudeBasis i) v =
+          f (finiteAmplitudeBasis i)
+            (∑ j : Fin n, v j • finiteAmplitudeBasis j) :=
+        congrArg (f (finiteAmplitudeBasis i)) hv
+      _ = ∑ j : Fin n, v j •
+          f (finiteAmplitudeBasis i) (finiteAmplitudeBasis j) := by simp
   have hcomp :
       f u v =
         ∑ i : Fin m, ∑ j : Fin n,
