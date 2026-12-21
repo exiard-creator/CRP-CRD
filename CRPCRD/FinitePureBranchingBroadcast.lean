@@ -29,6 +29,25 @@ variable [Fintype K] [DecidableEq K]
 variable [Fintype H] [DecidableEq H]
 variable [Fintype D] [DecidableEq D]
 
+/-- A rank-one outer product is positive semidefinite. -/
+private theorem finiteBranchingOuterProduct_posSemidef
+    (v : H → ℂ) :
+    Matrix.PosSemidef (Matrix.vecMulVec v (star v)) := by
+  rw [Matrix.posSemidef_iff_dotProduct_mulVec]
+  constructor
+  · apply Matrix.IsHermitian.ext
+    intro i j
+    simp [Matrix.vecMulVec, Matrix.conjTranspose_apply, star_mul,
+      mul_comm]
+  · intro x
+    let z : ℂ := ∑ i, star (v i) * x i
+    have hconj : (∑ i, star (x i) * v i) = star z := by
+      simp [z, map_sum, star_mul, mul_comm]
+    simp only [Matrix.vecMulVec, Matrix.mulVec, dotProduct]
+    rw [← Finset.sum_mul]
+    rw [hconj]
+    exact star_mul_self_nonneg z
+
 /-- Finite pure branching data. The retained space H may represent a
 tensor product of several retained fragments after a finite basis
 identification. -/
@@ -55,8 +74,7 @@ def finitePureRetainedRecordDensity
     (P : FinitePureBranchingData (K := K) (H := H) (D := D))
     (k : K) : FiniteGeneralDensityState H where
   matrix := finitePureRetainedRecordMatrix P k
-  positive := by
-    exact Matrix.posSemidef_vecMulVec_self_star _
+  positive := finiteBranchingOuterProduct_posSemidef _
   trace_one := by
     have hn := P.retained_normalized k
     have hcomm : ∑ x, P.retainedRecord k x * star (P.retainedRecord k x) =
@@ -161,7 +179,7 @@ theorem finitePureSpectrumBroadcast_positive
     | @insert k s hks ih =>
         rw [Finset.sum_insert hks]
         exact Matrix.PosSemidef.add
-          (Matrix.posSemidef_vecMulVec_self_star _)
+          (finiteBranchingOuterProduct_posSemidef _)
           ih
   simpa [finitePureSpectrumBroadcastMatrix] using hsum Finset.univ
 
