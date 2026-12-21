@@ -69,7 +69,6 @@ def finiteDensitySpectralPureState
         simp [z, Matrix.vecMulVec, Matrix.vecMulVec_apply, Matrix.mulVec, dotProduct,
           Finset.mul_sum, Finset.sum_mul, map_sum, star_mul,
           mul_assoc, mul_left_comm, mul_comm]
-        rw [Finset.sum_comm]
       rw [hquad]
       exact star_mul_self_nonneg z
   trace_one := by
@@ -96,8 +95,8 @@ theorem finiteDensityState_spectral_convex_decomposition
   rw [finiteDensityState_spectral_diagonalization]
   ext a b
   simp [Matrix.mul_apply, Matrix.diagonal, Matrix.vecMulVec, Matrix.vecMulVec_apply,
-    finiteDensitySpectralVector, Matrix.star_apply, Matrix.smul_apply,
-    Matrix.sum_apply, Matrix.of_apply,
+    finiteDensitySpectralVector, finiteDensitySpectralPureState,
+    Matrix.star_apply, Matrix.smul_apply, Matrix.sum_apply, Matrix.of_apply,
     Finset.mul_sum, mul_assoc]
   apply Finset.sum_congr rfl
   intro i hi
