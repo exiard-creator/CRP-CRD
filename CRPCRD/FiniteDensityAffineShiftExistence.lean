@@ -11,8 +11,9 @@ shift equation. The resulting corrected readout is defined on the
 trace-one Hermitian hyperplane and agrees with the original density
 readout on density matrices.
 
-All constructions are finite-dimensional. No existing definitions
-or claims are modified. The user-managed error/ directory is untouched.
+All constructions are finite-dimensional. No existing mathematical
+definitions or claims are modified. Only error/error.md is updated as
+the diagnostic checklist; all other files under error/ are untouched.
 A local Lean 4.19.0 / Mathlib 4.19.0 build is still required.
 -/
 
