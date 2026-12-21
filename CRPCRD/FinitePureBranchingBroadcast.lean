@@ -204,22 +204,31 @@ theorem finitePureBranching_partialTrace_eq_spectrumBroadcast
         star (P.discardedRecord b.1 z)) =
         if a.1 = b.1 then 1 else 0 := by
     simpa [dotProduct, mul_comm] using P.discarded_gram a.1 b.1
+  have hleft :
+      (∑ z, finitePureBranchingAmplitude P a.1 a.2 z *
+        star (finitePureBranchingAmplitude P b.1 b.2 z)) =
+      (P.coefficient a.1 * P.retainedRecord a.1 a.2 *
+        star (P.coefficient b.1 * P.retainedRecord b.1 b.2)) *
+        (∑ z, P.discardedRecord a.1 z *
+          star (P.discardedRecord b.1 z)) := by
+    rw [← Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro z hz
+    simp [finitePureBranchingAmplitude]
+    ring
+  have hright :
+      finitePureSpectrumBroadcastMatrix P a b =
+        if a.1 = b.1 then
+          P.coefficient a.1 * P.retainedRecord a.1 a.2 *
+            star (P.coefficient b.1 * P.retainedRecord b.1 b.2)
+        else 0 := by
+    simp [finitePureSpectrumBroadcastMatrix, Matrix.vecMulVec_apply,
+      finitePureRetainedBranchVector]
   by_cases hab : a.1 = b.1
-  · rcases b with ⟨bk, bh⟩
-    dsimp at hab
-    subst bk
-    simp [finitePartialTraceDiscarded, finitePureBranchingGlobalMatrix,
-      finitePureBranchingAmplitude, finitePureSpectrumBroadcastMatrix,
-      finitePureRetainedBranchVector, Matrix.vecMulVec,
-      Matrix.vecMulVec_apply, Matrix.of_apply, hgram,
-      Finset.mul_sum, Finset.sum_mul, Finset.sum_comm,
-      mul_assoc, mul_left_comm, mul_comm]
-  · simp [finitePartialTraceDiscarded, finitePureBranchingGlobalMatrix,
-      finitePureBranchingAmplitude, finitePureSpectrumBroadcastMatrix,
-      finitePureRetainedBranchVector, Matrix.vecMulVec,
-      Matrix.vecMulVec_apply, Matrix.of_apply, hgram, hab,
-      Finset.mul_sum, Finset.sum_mul, Finset.sum_comm,
-      mul_assoc, mul_left_comm, mul_comm]
+  · rw [hleft, hgram, if_pos hab, hright]
+    simp [hab]
+  · rw [hleft, hgram, if_neg hab, hright]
+    simp [hab]
 
 /-- The finite reduced spectrum-broadcast matrix is positive
 semidefinite, derived as a finite sum of rank-one positive matrices. -/
