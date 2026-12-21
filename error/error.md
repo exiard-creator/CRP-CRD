@@ -487,7 +487,7 @@ warning: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:342:0: automatically inc
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype ι] [DecidableEq ι] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:381:41: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteAffineQuantumReadout.lean:381:41: unsolved goals
 case neg
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -521,12 +521,12 @@ warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:73:0: automa
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype ι] [Fintype ε] [DecidableEq ε] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:98:11: unexpected token ':'; expected no space before or term
-error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:98:8: function expected at
+[x] error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:98:11: unexpected token ':'; expected no space before or term
+[x] error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:98:8: function expected at
   n
 term has type
   ℕ
-error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:89:43: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:89:43: unsolved goals
 case hsum
 ι : Type u_1
 ε : Type u_2
@@ -564,8 +564,8 @@ note: this linter can be disabled with `set_option linter.unnecessarySeqFocus fa
 error: Lean exited with code 1
 ✖ [6806/6809] Building CRPCRD.FiniteTensorCoordinates
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteTensorCoordinates.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteTensorCoordinates.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteTensorCoordinates.c --json
-error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:46:2: simp made no progress
-error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:135:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:46:2: simp made no progress
+[x] error: .\.\.\.\CRPCRD\FiniteTensorCoordinates.lean:135:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ∑ x, ∑ y, ?f (x, y)
 m n : ℕ
 K : Type u_1
