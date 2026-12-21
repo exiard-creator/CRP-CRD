@@ -23,7 +23,7 @@ has not been verified by the pinned Lean build.
 
 namespace CRPCRD
 
-open scoped Matrix
+open scoped Matrix ComplexOrder
 
 noncomputable section
 
@@ -41,10 +41,12 @@ def finiteGeneralNaimarkLinearMap
         (finiteGeneralPOVMKraus M ki.1 *ᵥ
           (WithLp.equiv 2 (ι → ℂ) ψ)) ki.2)
   map_add' ψ φ := by
+    classical
     apply (WithLp.equiv 2 (κ × ι → ℂ)).injective
     funext ki
     simp [Matrix.mulVec_add]
   map_smul' c ψ := by
+    classical
     apply (WithLp.equiv 2 (κ × ι → ℂ)).injective
     funext ki
     simp [Matrix.mulVec_smul]
@@ -61,8 +63,8 @@ def finiteGeneralNaimarkLinearIsometry
     have h := finiteGeneralNaimarkLift_normSq M
       (WithLp.equiv 2 (ι → ℂ) ψ)
     simpa [finiteGeneralNaimarkLift, finiteGeneralPOVMKraus,
-      Matrix.mulVec, dotProduct, ← Complex.normSq_eq_conj_mul_self,
-      Complex.normSq_eq_norm_sq, Fintype.sum_prod_type'] using h
+      Matrix.mulVec, dotProduct, Complex.normSq_eq_norm_sq,
+      Fintype.sum_prod_type'] using h
 
 
 /-- The compression of the outcome-labelled Naimark isometry to
@@ -71,8 +73,14 @@ theorem finiteGeneralNaimarkKraus_compression
     (M : FiniteGeneralPOVM ι κ) (k : κ) :
     (finiteGeneralPOVMKraus M k)ᴴ *
       finiteGeneralPOVMKraus M k = M.effects k := by
-  rw [(M.effects_positive k).posSemidef_sqrt.isHermitian.eq,
-    (M.effects_positive k).sqrt_mul_self]
+  have hS := (M.effects_positive k).posSemidef_sqrt
+  calc
+    (finiteGeneralPOVMKraus M k)ᴴ *
+        finiteGeneralPOVMKraus M k =
+        finiteGeneralPOVMKraus M k *
+          finiteGeneralPOVMKraus M k := by
+            rw [hS.isHermitian.eq]
+    _ = M.effects k := (M.effects_positive k).sqrt_mul_self
 
 /-- The Naimark map preserves inner products, not only norms. -/
 theorem finiteGeneralNaimarkLinearIsometry_inner
@@ -312,10 +320,12 @@ def finiteGeneralKrausInstrumentNaimarkLinearMap
         (M.operators kai.1.1 kai.1.2 *ᵥ
           (WithLp.equiv 2 (ι → ℂ) ψ)) kai.2)
   map_add' ψ φ := by
+    classical
     apply (WithLp.equiv 2 ((κ × α) × ι → ℂ)).injective
     funext kai
     simp [Matrix.mulVec_add]
   map_smul' c ψ := by
+    classical
     apply (WithLp.equiv 2 ((κ × α) × ι → ℂ)).injective
     funext kai
     simp [Matrix.mulVec_smul]
