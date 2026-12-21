@@ -199,20 +199,27 @@ theorem finitePureBranching_partialTrace_eq_spectrumBroadcast
       finitePureSpectrumBroadcastMatrix P := by
   classical
   ext a b
+  have hgram :
+      (∑ z, P.discardedRecord a.1 z *
+        star (P.discardedRecord b.1 z)) =
+        if a.1 = b.1 then 1 else 0 := by
+    simpa [dotProduct, mul_comm] using P.discarded_gram a.1 b.1
   by_cases hab : a.1 = b.1
   · rcases b with ⟨bk, bh⟩
     dsimp at hab
     subst bk
     simp [finitePartialTraceDiscarded, finitePureBranchingGlobalMatrix,
       finitePureBranchingAmplitude, finitePureSpectrumBroadcastMatrix,
-      finitePureRetainedBranchVector, Matrix.vecMulVec, Matrix.of_apply,
-      dotProduct, P.discarded_gram, Finset.mul_sum, Finset.sum_mul,
-      Finset.sum_comm, mul_assoc, mul_left_comm, mul_comm]
+      finitePureRetainedBranchVector, Matrix.vecMulVec,
+      Matrix.vecMulVec_apply, Matrix.of_apply, hgram,
+      Finset.mul_sum, Finset.sum_mul, Finset.sum_comm,
+      mul_assoc, mul_left_comm, mul_comm]
   · simp [finitePartialTraceDiscarded, finitePureBranchingGlobalMatrix,
       finitePureBranchingAmplitude, finitePureSpectrumBroadcastMatrix,
-      finitePureRetainedBranchVector, Matrix.vecMulVec, Matrix.of_apply,
-      dotProduct, P.discarded_gram, hab, Finset.mul_sum, Finset.sum_mul,
-      Finset.sum_comm, mul_assoc, mul_left_comm, mul_comm]
+      finitePureRetainedBranchVector, Matrix.vecMulVec,
+      Matrix.vecMulVec_apply, Matrix.of_apply, hgram, hab,
+      Finset.mul_sum, Finset.sum_mul, Finset.sum_comm,
+      mul_assoc, mul_left_comm, mul_comm]
 
 /-- The finite reduced spectrum-broadcast matrix is positive
 semidefinite, derived as a finite sum of rank-one positive matrices. -/
@@ -346,7 +353,7 @@ theorem finiteMixedSpectrumBroadcastMatrix_spectrumBroadcast_form
   · simp [finiteMixedSpectrumBroadcastMatrix,
       finitePureSpectrumBroadcastMatrix,
       finitePureRetainedBranchVector, Matrix.vecMulVec,
-      finiteMixedBranchWeight, hab, Matrix.of_apply]
+      Matrix.vecMulVec_apply, finiteMixedBranchWeight, hab, Matrix.of_apply]
 
 /-- Positivity of the mixed reduced state follows from positivity of
 each pure component and nonnegative mixture weights. -/
