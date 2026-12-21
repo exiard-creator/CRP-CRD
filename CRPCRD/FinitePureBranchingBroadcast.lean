@@ -157,7 +157,7 @@ theorem finitePureBranching_partialTrace_eq_spectrumBroadcast
   simp [finitePartialTraceDiscarded, finitePureBranchingGlobalMatrix,
     finitePureBranchingAmplitude, finitePureSpectrumBroadcastMatrix,
     finitePureRetainedBranchVector, Matrix.vecMulVec, dotProduct,
-    Finset.mul_sum, Finset.sum_mul, Finset.sum_comm,
+    ← Finset.mul_sum, ← Finset.sum_mul, Finset.sum_comm,
     P.discarded_gram, mul_assoc, mul_left_comm, mul_comm]
 
 /-- The finite reduced spectrum-broadcast matrix is positive
@@ -194,7 +194,8 @@ theorem finitePureSpectrumBroadcast_trace_one
     Matrix.vecMulVec, finitePureRetainedBranchVector,
     P.coefficient_normalized, P.retained_normalized,
     Complex.normSq, dotProduct, Finset.sum_comm,
-    Finset.mul_sum, Finset.sum_mul]
+    ← Finset.mul_sum, ← Finset.sum_mul, Finset.sum_comm,
+    mul_assoc, mul_left_comm, mul_comm]
 
 /-- The reduced state is a finite density matrix, with positivity and
 normalization proved from the branch and local record vectors. -/
