@@ -380,9 +380,8 @@ theorem finiteMatrixUnit_polarization
       Matrix.stdBasisMatrix i j (1 : ℂ) =
         Matrix.vecMulVec ei (star ej) := by
     ext a b
-    simp only [Matrix.vecMulVec, Matrix.stdBasisMatrix, ei, ej,
-      Pi.single_apply]
-    by_cases hi : i = a <;> by_cases hj : j = b <;> simp [hi, hj]
+    simp [Matrix.vecMulVec, Matrix.stdBasisMatrix, ei, ej,
+      Pi.single_apply, eq_comm]
   rw [hunit, finiteVecMulVec_real_polarization,
     finiteVecMulVec_phase_polarization]
   have hphase : Complex.I * (2 * Complex.I) = -2 := by
