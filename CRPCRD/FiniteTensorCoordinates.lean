@@ -44,7 +44,7 @@ theorem finiteTensorBasis_expansion {m n : ℕ}
   funext p
   rcases p with ⟨i, j⟩
   simp only [finiteTensorBasis, smul_eq_mul]
-  rw [← Fintype.sum_prod_type]
+  rw [← Fintype.sum_prod_type']
   simp [mul_ite, Finset.sum_ite_eq']
 
 /-- The coordinate inner product on a finite tensor product. -/
@@ -132,7 +132,7 @@ theorem finiteTensorCompositionExtension_basis
           (fun k => if k = b then 1 else 0)) =
       f (fun k => if k = i then 1 else 0)
         (fun k => if k = j then 1 else 0)
-  rw [← Fintype.sum_prod_type]
+  rw [← Fintype.sum_prod_type']
   simp [smul_ite, Finset.sum_ite_eq']
 
 end CRPCRD
