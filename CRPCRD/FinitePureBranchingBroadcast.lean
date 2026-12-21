@@ -211,7 +211,7 @@ theorem finitePureBranching_partialTrace_eq_spectrumBroadcast
         star (P.coefficient b.1 * P.retainedRecord b.1 b.2)) *
         (∑ z, P.discardedRecord a.1 z *
           star (P.discardedRecord b.1 z)) := by
-    rw [← Finset.mul_sum]
+    rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro z hz
     simp [finitePureBranchingAmplitude]
