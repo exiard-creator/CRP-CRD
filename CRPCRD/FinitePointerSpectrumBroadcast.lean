@@ -110,7 +110,7 @@ structure FiniteControlledPointerEvolution where
   conditional : ι → Matrix ε ε ℂ
   conditional_formula : ∀ i,
     conditional i =
-      Matrix.exp
+      NormedSpace.exp ℂ
         ((((-Complex.I) * (coupling * eigenvalue i / hbar)) : ℂ) •
           environment)
 
@@ -196,7 +196,7 @@ theorem finiteSpectrumBroadcastDensity_readout
   by_cases hjk : j = k
   · subst j
     rw [S.record_supported_left]
-    simp [(S.record k).trace_one]
+    simp [(S.record r k).trace_one]
   · have hzero :
       S.supportProjector r j * (S.record r k).matrix = 0 := by
     calc
@@ -230,6 +230,7 @@ theorem finiteSpectrumBroadcastDensity_nondisturbing
     by_cases hjk : j = k
     · subst j
       rw [S.record_supported_left, S.record_supported_right]
+      simp
     · have hleft : Q j * ρ = 0 := by
         calc
           Q j * ρ = Q j * (Q k * ρ) := by
