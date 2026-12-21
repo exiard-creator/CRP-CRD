@@ -66,7 +66,7 @@ theorem finiteDensityAffineShiftWitness_mixture
         ((1 + n * Wt.shift) / (1 + n * Ws.shift))
         (by
           apply div_nonneg
-          · positivity
+          · nlinarith [hn, Wt.shift_nonneg]
           · exact le_of_lt Ws.denominator_pos)
         (by
           apply (div_le_one Ws.denominator_pos).2
@@ -85,8 +85,10 @@ theorem finiteDensityAffineShiftWitness_mixture
     Matrix.smul_apply]
   have hden : (1 + n * Ws.shift : ℝ) ≠ 0 :=
     ne_of_gt Ws.denominator_pos
+  have hdenC : (1 + (n : ℂ) * (Ws.shift : ℂ)) ≠ 0 := by
+    exact_mod_cast hden
   push_cast
-  field_simp [hden]
+  field_simp [hdenC]
   linear_combination hij
 
 /-- Any two admissible nonnegative shifts of the same operator give
