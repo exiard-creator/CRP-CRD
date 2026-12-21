@@ -159,7 +159,7 @@ private theorem finitePureRetainedBranchVector_norm
         Complex.normSq (P.coefficient k) := by
   classical
   simp [finitePureRetainedBranchVector, dotProduct,
-    Fintype.sum_prod_type', Finset.sum_ite_eq',
+    Fintype.sum_prod_type, Finset.sum_ite_eq',
     mul_assoc, mul_left_comm, mul_comm]
   have hret :
       (∑ x, P.retainedRecord k x *
