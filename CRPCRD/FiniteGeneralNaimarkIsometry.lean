@@ -280,9 +280,18 @@ theorem finiteGeneralNaimarkUnitary_agrees_on_input
       (finiteGeneralNaimarkFixedSectorEmbedding
         (ι := ι) (κ := κ) k₀ ψ) =
       finiteGeneralNaimarkLinearIsometry M ψ := by
-  exact (finiteGeneralNaimarkUnitaryExtension M k₀).2
-    ⟨finiteGeneralNaimarkFixedSectorEmbedding
-      (ι := ι) (κ := κ) k₀ ψ, ⟨ψ, rfl⟩⟩
+  calc
+    finiteGeneralNaimarkUnitary M k₀
+        (finiteGeneralNaimarkFixedSectorEmbedding
+          (ι := ι) (κ := κ) k₀ ψ) =
+        finiteGeneralNaimarkInputSectorLocalIsometry M k₀
+          ⟨finiteGeneralNaimarkFixedSectorEmbedding
+            (ι := ι) (κ := κ) k₀ ψ, ⟨ψ, rfl⟩⟩ :=
+      (finiteGeneralNaimarkUnitaryExtension M k₀).2
+        ⟨finiteGeneralNaimarkFixedSectorEmbedding
+          (ι := ι) (κ := κ) k₀ ψ, ⟨ψ, rfl⟩⟩
+    _ = finiteGeneralNaimarkLinearIsometry M ψ :=
+      finiteGeneralNaimarkInputSectorLocalIsometry_apply M k₀ ψ
 
 /-- Every coordinate of the POVM unitary output in pointer sector k
 is the corresponding square-root Kraus amplitude. -/
@@ -359,10 +368,12 @@ def finiteGeneralKrausInstrumentFixedSectorMap
           (WithLp.equiv 2 (ι → ℂ) ψ) kai.2
         else 0)
   map_add' ψ φ := by
+    classical
     apply (WithLp.equiv 2 ((κ × α) × ι → ℂ)).injective
     funext kai
     by_cases h : kai.1.1 = k₀ ∧ kai.1.2 = a₀ <;> simp [h]
   map_smul' c ψ := by
+    classical
     apply (WithLp.equiv 2 ((κ × α) × ι → ℂ)).injective
     funext kai
     by_cases h : kai.1.1 = k₀ ∧ kai.1.2 = a₀ <;> simp [h]
@@ -375,7 +386,7 @@ theorem finiteGeneralKrausInstrumentFixedSectorMap_norm
   rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq]
   congr 1
   simp [finiteGeneralKrausInstrumentFixedSectorMap,
-    Fintype.sum_prod_type, Finset.sum_ite_irrel]
+    Fintype.sum_prod_type, Finset.sum_ite_eq', Finset.sum_ite_irrel]
 
 /-- The fixed outcome/Kraus-sector embedding as a linear isometry. -/
 def finiteGeneralKrausInstrumentFixedSectorEmbedding
@@ -497,10 +508,20 @@ theorem finiteGeneralKrausInstrumentNaimarkUnitary_agrees_on_input
       (finiteGeneralKrausInstrumentFixedSectorEmbedding
         (ι := ι) (κ := κ) (α := α) k₀ a₀ ψ) =
       finiteGeneralKrausInstrumentNaimarkLinearIsometry M ψ := by
-  exact (finiteGeneralKrausInstrumentNaimarkUnitaryExtension
-    M k₀ a₀).2
-    ⟨finiteGeneralKrausInstrumentFixedSectorEmbedding
-      (ι := ι) (κ := κ) (α := α) k₀ a₀ ψ, ⟨ψ, rfl⟩⟩
+  calc
+    finiteGeneralKrausInstrumentNaimarkUnitary M k₀ a₀
+        (finiteGeneralKrausInstrumentFixedSectorEmbedding
+          (ι := ι) (κ := κ) (α := α) k₀ a₀ ψ) =
+        finiteGeneralKrausInstrumentInputSectorLocalIsometry M k₀ a₀
+          ⟨finiteGeneralKrausInstrumentFixedSectorEmbedding
+            (ι := ι) (κ := κ) (α := α) k₀ a₀ ψ, ⟨ψ, rfl⟩⟩ :=
+      (finiteGeneralKrausInstrumentNaimarkUnitaryExtension
+        M k₀ a₀).2
+        ⟨finiteGeneralKrausInstrumentFixedSectorEmbedding
+          (ι := ι) (κ := κ) (α := α) k₀ a₀ ψ, ⟨ψ, rfl⟩⟩
+    _ = finiteGeneralKrausInstrumentNaimarkLinearIsometry M ψ :=
+      finiteGeneralKrausInstrumentInputSectorLocalIsometry_apply
+        M k₀ a₀ ψ
 
 /-- The multi-Kraus apparatus amplitudes in every (outcome, branch,
 system) coordinate are exactly the corresponding Kraus outputs. -/
@@ -535,7 +556,7 @@ theorem finiteGeneralKrausInstrumentNaimarkUnitary_compression_readout
     ∑ a, Complex.re (dotProduct
       (star (M.operators k a *ᵥ
         (WithLp.equiv 2 (ι → ℂ) ψ)))
-      (M.operators k a *
+      (M.operators k a *ᵥ
         (WithLp.equiv 2 (ι → ℂ) ψ))) =
       Complex.re (dotProduct
         (star (WithLp.equiv 2 (ι → ℂ) ψ))
