@@ -62,9 +62,9 @@ def finiteGeneralNaimarkLinearIsometry
     congr 1
     have h := finiteGeneralNaimarkLift_normSq M
       (WithLp.equiv 2 (ι → ℂ) ψ)
-    simpa [finiteGeneralNaimarkLift, finiteGeneralPOVMKraus,
-      Matrix.mulVec, dotProduct, Fintype.sum_prod_type,
-      Complex.conj_mul'] using h
+    simpa [finiteGeneralNaimarkLinearMap, finiteGeneralNaimarkLift,
+      finiteGeneralPOVMKraus, Matrix.mulVec, dotProduct,
+      Fintype.sum_prod_type, Complex.conj_mul'] using h
 
 
 /-- The compression of the outcome-labelled Naimark isometry to
