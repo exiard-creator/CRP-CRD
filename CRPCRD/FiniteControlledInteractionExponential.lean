@@ -94,7 +94,7 @@ theorem finiteControlledInteraction_exponential_eq_blockPropagator
   funext i
   change (NormedSpace.exp ℂ (finiteControlledConditionalGenerator D)) i =
     NormedSpace.exp ℂ (finiteControlledConditionalGenerator D i)
-  exact Pi.coe_exp (finiteControlledConditionalGenerator D) i
+  exact Pi.coe_exp ℂ (finiteControlledConditionalGenerator D) i
 
 /-- The full interaction Hamiltonian is Hermitian. -/
 theorem finiteControlledInteractionHamiltonian_hermitian
