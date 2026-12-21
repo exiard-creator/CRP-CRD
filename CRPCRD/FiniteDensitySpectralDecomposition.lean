@@ -67,7 +67,7 @@ theorem finiteDensitySpectralEigenvalue_sum
           Matrix.trace ((D * star U) * U) := by
             rw [Matrix.mul_assoc, Matrix.trace_mul_comm]
       _ = Matrix.trace D := by
-            rw [← Matrix.mul_assoc, hU, one_mul]
+            rw [Matrix.mul_assoc, hU, one_mul]
   have hdiag : Matrix.trace D =
       ∑ i, (finiteDensitySpectralEigenvalue ρ i : ℂ) := by
     simp [D, Matrix.trace, Matrix.diagonal]
