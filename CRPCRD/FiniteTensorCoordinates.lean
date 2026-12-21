@@ -45,7 +45,7 @@ theorem finiteTensorBasis_expansion {m n : ℕ}
   rcases p with ⟨i, j⟩
   simp only [finiteTensorBasis, smul_eq_mul]
   rw [← Fintype.sum_prod_type]
-  simp [Finset.sum_ite_eq', eq_comm, Prod.mk.injEq]
+  simp [Finset.sum_ite_eq', Prod.mk.injEq]
 
 /-- The coordinate inner product on a finite tensor product. -/
 noncomputable def finiteTensorInner {m n : ℕ}
