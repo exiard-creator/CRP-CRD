@@ -47,11 +47,6 @@ private theorem finiteBranchingOuterProduct_posSemidef
         Finset.mul_sum, Finset.sum_mul, map_sum, star_mul,
         mul_assoc, mul_left_comm, mul_comm]
       rw [Finset.sum_comm]
-      apply Finset.sum_congr rfl
-      intro i hi
-      apply Finset.sum_congr rfl
-      intro j hj
-      ring
     rw [hquad]
     exact star_mul_self_nonneg z
 
