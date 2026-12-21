@@ -33,20 +33,20 @@ variable [Fintype D] [DecidableEq D]
 private theorem finiteBranchingOuterProduct_posSemidef
     {E : Type*} [Fintype E] (v : E → ℂ) :
     Matrix.PosSemidef (Matrix.vecMulVec v (star v)) := by
-  rw [Matrix.posSemidef_iff_dotProduct_mulVec]
-  constructor
+  refine ⟨?_, ?_⟩
   · apply Matrix.IsHermitian.ext
     intro i j
     simp [Matrix.vecMulVec, Matrix.conjTranspose_apply, star_mul,
       mul_comm]
   · intro x
     let z : ℂ := ∑ i, star (v i) * x i
-    have hconj : (∑ i, star (x i) * v i) = star z := by
-      simp [z, map_sum, star_mul, mul_comm]
-    simp only [Matrix.vecMulVec, Matrix.mulVec, dotProduct]
-    simp_rw [← Finset.mul_sum]
-    simp_rw [mul_assoc]
-    rw [← Finset.sum_mul, hconj]
+    have hquad :
+        dotProduct (star x)
+          ((Matrix.vecMulVec v (star v)) *ᵥ x) = star z * z := by
+      simp [z, Matrix.vecMulVec, Matrix.mulVec, dotProduct,
+        Finset.mul_sum, Finset.sum_mul, map_sum, star_mul,
+        mul_assoc, mul_left_comm, mul_comm]
+    rw [hquad]
     exact star_mul_self_nonneg z
 
 /-- Finite pure branching data. The retained space H may represent a
@@ -97,7 +97,7 @@ def finitePureDiscardedRecordDensity
     (P : FinitePureBranchingData (K := K) (H := H) (D := D))
     (k : K) : FiniteGeneralDensityState D where
   matrix := finitePureDiscardedRecordMatrix P k
-  positive := Matrix.posSemidef_vecMulVec_self_star _
+  positive := finiteBranchingOuterProduct_posSemidef _
   trace_one := by
     have hn := P.discarded_gram k k
     have hcomm : ∑ x, P.discardedRecord k x * star (P.discardedRecord k x) =
@@ -157,7 +157,7 @@ theorem finitePureBranching_partialTrace_eq_spectrumBroadcast
   ext a b
   simp [finitePartialTraceDiscarded, finitePureBranchingGlobalMatrix,
     finitePureBranchingAmplitude, finitePureSpectrumBroadcastMatrix,
-    finitePureRetainedBranchVector, Matrix.vecMulVec, dotProduct,
+    finitePureRetainedBranchVector, Matrix.vecMulVec, Matrix.of_apply, dotProduct,
     ← Finset.mul_sum, ← Finset.sum_mul, Finset.sum_comm,
     P.discarded_gram, mul_assoc, mul_left_comm, mul_comm]
 
@@ -213,12 +213,12 @@ own normalized amplitudes and orthogonal discarded records. -/
 structure FiniteMixedBranchingExtension
     (Λ : Type*) [Fintype Λ] [DecidableEq Λ] where
   weight : Λ → ℝ
-  weight_nonneg : ∀ λ, 0 ≤ weight λ
-  weight_normalized : ∑ λ, weight λ = 1
+  weight_nonneg : ∀ ℓ, 0 ≤ weight ℓ
+  weight_normalized : ∑ ℓ, weight ℓ = 1
   component : Λ → FinitePureBranchingData (K := K) (H := H) (D := D)
   retainedRecord : K → H → ℂ
-  component_retained : ∀ λ k x,
-    (component λ).retainedRecord k x = retainedRecord k x
+  component_retained : ∀ ℓ k x,
+    (component ℓ).retainedRecord k x = retainedRecord k x
 
 /-- The pre-trace mixed state is the convex mixture of the component
 pure branching states. -/
@@ -226,8 +226,8 @@ def finiteMixedBranchingGlobalMatrix
     {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
     (M : FiniteMixedBranchingExtension (K := K) (H := H) (D := D) Λ) :
     Matrix ((K × H) × D) ((K × H) × D) ℂ :=
-  ∑ λ, (M.weight λ : ℂ) •
-    finitePureBranchingGlobalMatrix (M.component λ)
+  ∑ ℓ, (M.weight ℓ : ℂ) •
+    finitePureBranchingGlobalMatrix (M.component ℓ)
 
 /-- The partial trace of a finite matrix mixture is defined
 componentwise, preserving the classical mixture weights. -/
@@ -243,8 +243,8 @@ def finiteMixedSpectrumBroadcastMatrix
     {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
     (M : FiniteMixedBranchingExtension (K := K) (H := H) (D := D) Λ) :
     Matrix (K × H) (K × H) ℂ :=
-  ∑ λ, (M.weight λ : ℂ) •
-    finitePureSpectrumBroadcastMatrix (M.component λ)
+  ∑ ℓ, (M.weight ℓ : ℂ) •
+    finitePureSpectrumBroadcastMatrix (M.component ℓ)
 
 /-- The mixed partial trace is the corresponding convex mixture of
 the pure spectrum-broadcast states. -/
@@ -268,7 +268,7 @@ def finiteMixedBranchWeight
     {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
     (M : FiniteMixedBranchingExtension (K := K) (H := H) (D := D) Λ)
     (k : K) : ℝ :=
-  ∑ λ, M.weight λ * Complex.normSq ((M.component λ).coefficient k)
+  ∑ ℓ, M.weight ℓ * Complex.normSq ((M.component ℓ).coefficient k)
 
 theorem finiteMixedSpectrumBroadcastMatrix_spectrumBroadcast_form
     {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
@@ -303,19 +303,19 @@ theorem finiteMixedSpectrumBroadcast_positive
   classical
   have hsum : ∀ s : Finset Λ,
       Matrix.PosSemidef
-        (∑ λ ∈ s, (M.weight λ : ℂ) •
-          finitePureSpectrumBroadcastMatrix (M.component λ)) := by
+        (∑ ℓ ∈ s, (M.weight ℓ : ℂ) •
+          finitePureSpectrumBroadcastMatrix (M.component ℓ)) := by
     intro s
     induction s using Finset.induction_on with
     | empty =>
         simp
         exact Matrix.PosSemidef.zero
-    | @insert λ s hξs ih =>
+    | @insert ℓ s hξs ih =>
         rw [Finset.sum_insert hξs]
         exact Matrix.PosSemidef.add
-          (Matrix.PosSemidef.smul
-            (finitePureSpectrumBroadcast_positive (M.component λ))
-            (Complex.ofReal_nonneg.mpr (M.weight_nonneg λ)))
+          (finitePosSemidef_ofReal_smul _
+            (finitePureSpectrumBroadcast_positive (M.component ℓ))
+            (M.weight ℓ) (M.weight_nonneg ℓ))
           ih
   simpa [finiteMixedSpectrumBroadcastMatrix] using hsum Finset.univ
 
