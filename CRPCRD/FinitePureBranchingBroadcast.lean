@@ -31,7 +31,7 @@ variable [Fintype D] [DecidableEq D]
 
 /-- A rank-one outer product is positive semidefinite. -/
 private theorem finiteBranchingOuterProduct_posSemidef
-    (v : H → ℂ) :
+    {E : Type*} [Fintype E] (v : E → ℂ) :
     Matrix.PosSemidef (Matrix.vecMulVec v (star v)) := by
   rw [Matrix.posSemidef_iff_dotProduct_mulVec]
   constructor
