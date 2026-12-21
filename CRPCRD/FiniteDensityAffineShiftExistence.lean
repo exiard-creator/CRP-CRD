@@ -66,10 +66,12 @@ theorem finiteDensityShiftedMatrix_posSemidef
   have hqim : q.im = 0 := by
     dsimp [q]
     exact hA.im_star_dotProduct_mulVec_self x
-  have hcomplexLower : (-(s * S) : ℂ) ≤ q := by
-    rw [Complex.le_def]
+  have hqplus : 0 ≤ q + (s * S : ℂ) := by
+    rw [Complex.nonneg_iff]
     constructor
-    · exact hrealLower
+    · have hr : 0 ≤ q.re + s * S := by
+        linarith
+      simpa using hr
     · simp [hqim]
   have hshiftQuadratic :
       dotProduct (star x)
@@ -89,7 +91,7 @@ theorem finiteDensityShiftedMatrix_posSemidef
     rw [Matrix.add_mulVec, dotProduct_add, hshiftQuadratic]
     rfl
   rw [hquadratic]
-  exact add_nonneg (by linarith) (by exact_mod_cast mul_nonneg hs hS)
+  exact hqplus
 
 /-- The maximally mixed density state I/n, where n is the finite
 matrix dimension. -/
