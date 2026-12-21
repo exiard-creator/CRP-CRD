@@ -161,11 +161,10 @@ noncomputable def finiteDensityAffineShiftWitness_exists
           (finiteDensityMaximallyMixedState
             (ι := ι) (by simpa [n] using hn)).matrix =
         ((s : ℝ) : ℂ) • (1 : Matrix ι ι ℂ) := by
-    simp only [finiteDensityMaximallyMixedState, n, smul_smul]
-    congr 1
-    push_cast
-    field_simp [ne_of_gt hn]
-    ring
+    ext i j
+    simp [finiteDensityMaximallyMixedState, n, Matrix.smul_apply,
+      Matrix.one_apply] <;>
+      push_cast <;> field_simp [ne_of_gt hn] <;> ring
   refine ⟨s, ρ, hs, hd, ?_⟩
   calc
     A = B - ((s : ℝ) : ℂ) • (1 : Matrix ι ι ℂ) := by
