@@ -54,7 +54,8 @@ theorem finiteTensorCompositionExtension_pure
     calc
       f u = f (∑ i : Fin m, u i • finiteAmplitudeBasis i) :=
         congrArg f hu
-      _ = ∑ i : Fin m, u i • f (finiteAmplitudeBasis i) := by simp
+      _ = ∑ i : Fin m, u i • f (finiteAmplitudeBasis i) := by
+        rw [map_sum]
   have hsecond (i : Fin m) :
       f (finiteAmplitudeBasis i) v =
         ∑ j : Fin n, v j •
@@ -65,7 +66,8 @@ theorem finiteTensorCompositionExtension_pure
             (∑ j : Fin n, v j • finiteAmplitudeBasis j) :=
         congrArg (f (finiteAmplitudeBasis i)) hv
       _ = ∑ j : Fin n, v j •
-          f (finiteAmplitudeBasis i) (finiteAmplitudeBasis j) := by simp
+          f (finiteAmplitudeBasis i) (finiteAmplitudeBasis j) := by
+        rw [map_sum]
   have hcomp :
       f u v =
         ∑ i : Fin m, ∑ j : Fin n,
@@ -74,7 +76,8 @@ theorem finiteTensorCompositionExtension_pure
     calc
       f u v = (∑ i : Fin m, u i • f (finiteAmplitudeBasis i)) v := by
         exact congrArg (fun F : FiniteAmplitude n →ₗ[ℂ] K => F v) hfirst
-      _ = ∑ i : Fin m, u i • f (finiteAmplitudeBasis i) v := by simp
+      _ = ∑ i : Fin m, u i • f (finiteAmplitudeBasis i) v := by
+        simp only [LinearMap.sum_apply, LinearMap.smul_apply, smul_eq_mul]
       _ = ∑ i : Fin m, ∑ j : Fin n,
             (u i * v j) •
               f (finiteAmplitudeBasis i) (finiteAmplitudeBasis j) := by
@@ -98,10 +101,11 @@ theorem finiteTensorCompositionExtension_unique
   classical
   apply LinearMap.ext
   intro ψ
+  have hexp := finiteTensorBasis_expansion ψ
   calc
     g ψ = g (∑ i : Fin m, ∑ j : Fin n,
         ψ (i, j) • finiteTensorBasis i j) := by
-          rw [finiteTensorBasis_expansion ψ]
+          exact congrArg g hexp
     _ = ∑ i : Fin m, ∑ j : Fin n,
         ψ (i, j) • g (finiteTensorBasis i j) := by
           simp only [map_sum, map_smul]
