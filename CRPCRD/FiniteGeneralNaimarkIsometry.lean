@@ -39,8 +39,13 @@ private theorem finiteGeneralNaimarkVector_normSq
       apply Finset.sum_congr rfl
       intro i hi
       rw [pow_two, Complex.norm_mul_self_eq_normSq]
+    _ = ∑ i, Complex.re (star (v i) * v i) := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      rw [← Complex.normSq_eq_conj_mul_self]
+      simp
     _ = Complex.re (dotProduct (star v) v) := by
-      simp [dotProduct, Complex.normSq_eq_conj_mul_self]
+      rw [dotProduct, Complex.re_sum]
 
 /-- The linear map whose (k,i)-coordinate is the i-coordinate of
 the square-root Kraus amplitude Kₖψ. -/
@@ -110,9 +115,9 @@ theorem finiteGeneralNaimarkLinearIsometry_inner
     (ψ φ : EuclideanSpace ℂ ι) :
     inner (finiteGeneralNaimarkLinearIsometry M ψ)
       (finiteGeneralNaimarkLinearIsometry M φ) = inner ψ φ := by
-  change (inner (finiteGeneralNaimarkLinearIsometry M ψ)
-      (finiteGeneralNaimarkLinearIsometry M φ) : ℂ) =
-    (inner ψ φ : ℂ)
+  change (⟪finiteGeneralNaimarkLinearIsometry M ψ,
+      finiteGeneralNaimarkLinearIsometry M φ⟫_ℂ : ℂ) =
+    ⟪ψ, φ⟫_ℂ
   exact (finiteGeneralNaimarkLinearIsometry M).inner_map_map ψ φ
 
 /-- Once the input sector has been embedded as a submodule of the
@@ -401,10 +406,10 @@ def finiteGeneralKrausInstrumentNaimarkLinearIsometry
           (((M.operators k a)ᴴ * M.operators k a) *ᵥ v))) =
           Complex.re (dotProduct (star v)
             ((∑ k, ∑ a, (M.operators k a)ᴴ * M.operators k a) *ᵥ v)) := by
-      simp only [← Complex.re_sum]
+      rw [← Complex.re_sum, ← Complex.re_sum]
       congr 1
-      simp [dotProduct, Matrix.mulVec, Finset.mul_sum,
-        Finset.sum_mul, Finset.sum_comm, mul_assoc]
+      rw [Matrix.sum_mulVec, Matrix.sum_mulVec,
+        dotProduct_sum, dotProduct_sum]
     have htotal :
         (∑ k, ∑ a, ∑ i, ‖(M.operators k a *ᵥ v) i‖ ^ 2) =
           ∑ i, ‖v i‖ ^ 2 := by
@@ -423,8 +428,11 @@ def finiteGeneralKrausInstrumentNaimarkLinearIsometry
         _ = ∑ i, ‖v i‖ ^ 2 := by
           rw [M.completeness, Matrix.one_mulVec]
           exact (finiteGeneralNaimarkVector_normSq v).symm
-    simpa [v, finiteGeneralKrausInstrumentNaimarkLinearMap,
-      Fintype.sum_prod_type] using htotal
+    simp only [Fintype.sum_prod_type]
+    change (∑ k : κ, ∑ a : α, ∑ i : ι,
+        ‖(M.operators k a *ᵥ v) i‖ ^ 2) =
+      ∑ i : ι, ‖v i‖ ^ 2
+    exact htotal
 
 /-- Fixed-label embedding of the input into one outcome and one
 Kraus pointer sector of the multi-Kraus apparatus space. -/
@@ -456,19 +464,20 @@ theorem finiteGeneralKrausInstrumentFixedSectorMap_norm
       (ι := ι) (κ := κ) (α := α) k₀ a₀ ψ‖ = ‖ψ‖ := by
   rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq]
   congr 1
-  simp only [Fintype.sum_prod_type]
-  change (∑ p : κ × α, ∑ i : ι,
-      ‖if p.1 = k₀ ∧ p.2 = a₀ then
+  simp only [Fintype.sum_prod_type,
+    finiteGeneralKrausInstrumentFixedSectorMap]
+  change (∑ k : κ, ∑ a : α, ∑ i : ι,
+      ‖if k = k₀ ∧ a = a₀ then
         (WithLp.equiv 2 (ι → ℂ) ψ) i else 0‖ ^ 2) =
     ∑ i : ι, ‖(WithLp.equiv 2 (ι → ℂ) ψ) i‖ ^ 2
-  have hcond (p : κ × α) :
-      (p.1 = k₀ ∧ p.2 = a₀) ↔ p = (k₀, a₀) := by
-    rcases p with ⟨k, a⟩
-    simp
-  rw [Finset.sum_eq_single (k₀, a₀)]
-  · simp
-  · intro p hp hne
-    simp [hcond, hne]
+  rw [Finset.sum_eq_single k₀]
+  · rw [Finset.sum_eq_single a₀]
+    · simp
+    · intro a ha hne
+      simp [hne]
+    · simp
+  · intro k hk hne
+    simp [hne]
   · simp
 
 /-- The fixed outcome/Kraus-sector embedding as a linear isometry. -/
@@ -658,10 +667,9 @@ theorem finiteGeneralKrausInstrumentNaimarkUnitary_compression_readout
         (((M.operators k a)ᴴ * M.operators k a) *ᵥ v))) =
         Complex.re (dotProduct (star v)
           ((∑ a, (M.operators k a)ᴴ * M.operators k a) *ᵥ v)) := by
-    simp only [← Complex.re_sum]
+    rw [← Complex.re_sum]
     congr 1
-    simp [dotProduct, Matrix.mulVec, Finset.mul_sum,
-      Finset.sum_mul, Finset.sum_comm, mul_assoc]
+    rw [Matrix.sum_mulVec, dotProduct_sum]
   calc
     ∑ a, Complex.re (dotProduct
         (star (M.operators k a *ᵥ v))
@@ -676,7 +684,8 @@ theorem finiteGeneralKrausInstrumentNaimarkUnitary_compression_readout
           hquadSum
     _ = Complex.re (dotProduct (star v)
         (finiteGeneralKrausInstrumentEffect M k *ᵥ v)) := by
-          rw [finiteGeneralKrausInstrumentNaimarkUnitary_compression]
+          rw [finiteGeneralKrausInstrumentNaimarkUnitary_compression
+            M k₀ k a₀]
 
 
 end
