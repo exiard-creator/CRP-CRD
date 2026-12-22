@@ -85,17 +85,13 @@ def finitePureVector_rankOneDensityState
       have hdot := finitePureVector_dotProduct_eq_normSq ψ
       have htrace :
           Matrix.trace (Matrix.vecMulVec ψ (star ψ)) = (s : ℂ) := by
-        simp only [Matrix.trace, Matrix.vecMulVec, Matrix.vecMulVec_apply,
-          finitePureVectorNormSq]
-        rw [Finset.sum_congr rfl]
-        intro i hi
         calc
-          ψ i * star (ψ i) = star (ψ i) * ψ i := by ring
-          _ = (Complex.normSq (ψ i) : ℂ) :=
-            Complex.normSq_eq_conj_mul_self.symm
-          _ = (‖ψ i‖ ^ 2 : ℂ) := by
-            rw [← Complex.norm_mul_self_eq_normSq]
-            simp [pow_two]
+          Matrix.trace (Matrix.vecMulVec ψ (star ψ)) =
+              dotProduct (star ψ) ψ := by
+                simp [Matrix.trace, Matrix.vecMulVec, Matrix.vecMulVec_apply,
+                  dotProduct, mul_comm]
+          _ = (s : ℂ) := by
+                simpa [s] using finitePureVector_dotProduct_eq_normSq ψ
       rw [Matrix.trace_smul, htrace]
       push_cast
       field_simp [ne_of_gt hs] }
