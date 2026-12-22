@@ -88,7 +88,8 @@ def finitePureVector_rankOneDensityState
               ((Matrix.vecMulVec ψ (star ψ)) *ᵥ x) = star z * z := by
           simp [z, Matrix.vecMulVec, Matrix.vecMulVec_apply,
             Matrix.mulVec, dotProduct, Finset.mul_sum,
-            Finset.sum_mul, map_sum, star_mul]
+            Finset.sum_mul, map_sum, star_mul,
+            starRingEnd_apply]
           rw [Finset.sum_comm]
           apply Finset.sum_congr rfl
           intro i hi
