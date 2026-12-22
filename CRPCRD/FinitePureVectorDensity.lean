@@ -91,8 +91,9 @@ def finitePureVector_rankOneDensityState
         intro i hi
         calc
           ψ i * star (ψ i) = star (ψ i) * ψ i := by ring
+          _ = (Complex.normSq (ψ i) : ℂ) :=
+            Complex.normSq_eq_conj_mul_self.symm
           _ = (‖ψ i‖ ^ 2 : ℂ) := by
-            rw [← Complex.normSq_eq_conj_mul_self]
             rw [← Complex.norm_mul_self_eq_normSq]
             simp [pow_two]
       rw [Matrix.trace_smul, htrace]
