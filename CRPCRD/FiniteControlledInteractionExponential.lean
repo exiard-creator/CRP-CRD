@@ -92,7 +92,6 @@ theorem finiteControlledInteraction_exponential_eq_blockPropagator
     Matrix.exp_blockDiagonal]
   apply congrArg Matrix.blockDiagonal
   funext i
-  funext i
   simpa only [NormedSpace.exp] using
     (Pi.coe_exp (𝕂 := ℂ) (finiteControlledConditionalGenerator D) i)
 
