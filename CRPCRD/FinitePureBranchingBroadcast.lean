@@ -348,7 +348,8 @@ theorem finiteMixedBranching_partialTrace_eq_spectrumBroadcast
   classical
   ext a b
   simp only [finiteMixedPartialTraceDiscarded, finitePartialTraceDiscarded,
-    finiteMixedBranchingGlobalMatrix, Matrix.sum_apply, Matrix.smul_apply]
+    finiteMixedBranchingGlobalMatrix, finiteMixedSpectrumBroadcastMatrix,
+    Matrix.sum_apply, Matrix.smul_apply]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro ℓ hℓ
@@ -383,25 +384,40 @@ theorem finiteMixedSpectrumBroadcastMatrix_spectrumBroadcast_form
   classical
   by_cases hab : a.1 = b.1
   · subst b
-    simp only [finiteMixedSpectrumBroadcastMatrix, finiteMixedBranchWeight,
-      Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro ℓ hℓ
-    rw [finitePureSpectrumBroadcastMatrix_entry]
-    simp only [if_pos rfl]
-    rw [M.component_retained]
-    have hnorm :
-        (M.component ℓ).coefficient a.1 *
-            star ((M.component ℓ).coefficient a.1) =
-          (Complex.normSq ((M.component ℓ).coefficient a.1) : ℂ) := by
-      exact Complex.normSq_eq_conj_mul_self.symm
-    rw [show star ((M.component ℓ).coefficient a.1 *
-        M.retainedRecord a.1 a.2) =
-        star (M.component ℓ).coefficient a.1 *
-          star (M.retainedRecord a.1 a.2) by simp [star_mul]]
-    rw [← hnorm]
-    ring
-  · simp only [finiteMixedSpectrumBroadcastMatrix, Finset.sum_apply,
+    have hcomponent (ℓ : Λ) :
+        finitePureSpectrumBroadcastMatrix (M.component ℓ) a a =
+          (Complex.normSq ((M.component ℓ).coefficient a.1) : ℂ) *
+            M.retainedRecord a.1 a.2 *
+              star (M.retainedRecord a.1 a.2) := by
+      rw [finitePureSpectrumBroadcastMatrix_entry]
+      simp only [if_pos rfl]
+      rw [M.component_retained]
+      simp only [star_mul]
+      rw [Complex.normSq_eq_conj_mul_self.symm]
+      ring
+    simp only [finiteMixedSpectrumBroadcastMatrix, Matrix.sum_apply,
+      Matrix.smul_apply, finiteMixedBranchWeight]
+    calc
+      (∑ ℓ, (M.weight ℓ : ℂ) *
+          finitePureSpectrumBroadcastMatrix (M.component ℓ) a a) =
+        ∑ ℓ, (M.weight ℓ : ℂ) *
+          ((Complex.normSq ((M.component ℓ).coefficient a.1) : ℂ) *
+            M.retainedRecord a.1 a.2 *
+              star (M.retainedRecord a.1 a.2)) := by
+                apply Finset.sum_congr rfl
+                intro ℓ hℓ
+                rw [hcomponent ℓ]
+      _ = (∑ ℓ, M.weight ℓ *
+            Complex.normSq ((M.component ℓ).coefficient a.1)) *
+          M.retainedRecord a.1 a.2 *
+            star (M.retainedRecord a.1 a.2) := by
+              rw [← Finset.sum_mul]
+              congr 1
+              apply Finset.sum_congr rfl
+              intro ℓ hℓ
+              push_cast
+              ring
+  · simp only [finiteMixedSpectrumBroadcastMatrix, Matrix.sum_apply,
       Matrix.smul_apply]
     apply Finset.sum_eq_zero
     intro ℓ hℓ
