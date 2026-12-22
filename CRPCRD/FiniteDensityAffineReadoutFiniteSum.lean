@@ -185,6 +185,7 @@ theorem finiteDensityDomainAffineReadout_finiteWeightedSum
           have hlast :
               1 - (1 - w (Fin.last n)) = w (Fin.last n) := by ring
           rw [hlast]
+          simp only [smul_eq_mul]
           rw [← Finset.mul_sum]
           apply Finset.sum_congr rfl
           intro k hk
