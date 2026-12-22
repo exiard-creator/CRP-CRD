@@ -99,7 +99,7 @@ theorem finiteDensityShiftedMatrix_posSemidef
       ((s : ℂ) • (1 : Matrix ι ι ℂ)) *ᵥ x = (s : ℂ) • x := by
     ext i
     simp [Matrix.mulVec, dotProduct, Matrix.smul_apply,
-      Matrix.one_apply]
+      Matrix.one_apply, Finset.sum_ite_eq']
   have hshiftQuadratic :
       dotProduct (star x)
         (((s : ℂ) • (1 : Matrix ι ι ℂ)) *ᵥ x) =
@@ -145,7 +145,9 @@ def finiteDensityMaximallyMixedState
   trace_one := by
     simp [Matrix.trace_smul, Matrix.trace, Matrix.one_apply]
     push_cast
-    rw [div_self (ne_of_gt hn)]
+    have hcard : (Fintype.card ι : ℂ) ≠ 0 := by
+      exact_mod_cast (ne_of_gt hn)
+    rw [div_self hcard]
 
 /-- Every trace-one Hermitian matrix has a witness for the existing
 affine-shift equation. The shift is the entrywise absolute sum and
