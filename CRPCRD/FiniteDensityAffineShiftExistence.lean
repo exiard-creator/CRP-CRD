@@ -105,7 +105,8 @@ theorem finiteDensityShiftedMatrix_posSemidef
           dotProduct (star x) ((s : ℂ) • x) := by
             congr 1
             ext i
-            simp [Matrix.mulVec, Matrix.smul_apply, Matrix.one_apply]
+            simp [Matrix.mulVec, Matrix.smul_apply, Matrix.one_apply,
+              dotProduct, Finset.sum_ite_eq']
       _ = (s : ℂ) * dotProduct (star x) x := by
         rw [dotProduct_smul]
         simp [smul_eq_mul]
