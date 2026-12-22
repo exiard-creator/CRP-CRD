@@ -70,18 +70,17 @@ theorem finiteDensityShiftedMatrix_posSemidef
     have habs : |q.re| ≤ s * S :=
       le_trans (Complex.abs_re_le_norm q) hbound
     exact (abs_le.mp habs).1
-  have hAij (i j : ι) : star (A j i) = A i j :=
-    hA.apply i j
+  have hAij (i j : ι) : (starRingEnd ℂ) (A j i) = A i j := by
+    simpa using hA.apply i j
   have hqstar : star q = q := by
     dsimp [q]
     rw [finiteDensityQuadraticForm_component_sum]
-    simp only [map_sum, star_mul, star_star]
+    simp only [map_sum, map_mul, star_mul, star_star]
     rw [Finset.sum_comm]
     apply Finset.sum_congr rfl
     intro i hi
     apply Finset.sum_congr rfl
     intro j hj
-    simp only [map_mul, star_mul, star_star]
     rw [hAij i j]
     ring
   have hqim : q.im = 0 := by
@@ -95,6 +94,11 @@ theorem finiteDensityShiftedMatrix_posSemidef
         linarith
       simpa using hr
     · simp [hqim]
+  have hmul :
+      ((s : ℂ) • (1 : Matrix ι ι ℂ)) *ᵥ x = (s : ℂ) • x := by
+    ext i
+    simp [Matrix.mulVec, dotProduct, Matrix.smul_apply,
+      Matrix.one_apply]
   have hshiftQuadratic :
       dotProduct (star x)
         (((s : ℂ) • (1 : Matrix ι ι ℂ)) *ᵥ x) =
@@ -102,11 +106,7 @@ theorem finiteDensityShiftedMatrix_posSemidef
     calc
       dotProduct (star x)
           (((s : ℂ) • (1 : Matrix ι ι ℂ)) *ᵥ x) =
-          dotProduct (star x) ((s : ℂ) • x) := by
-            congr 1
-            ext i
-            simp [Matrix.mulVec, Matrix.smul_apply, Matrix.one_apply,
-              dotProduct, Finset.sum_ite_eq']
+          dotProduct (star x) ((s : ℂ) • x) := by rw [hmul]
       _ = (s : ℂ) * dotProduct (star x) x := by
         rw [dotProduct_smul]
         simp [smul_eq_mul]
@@ -122,7 +122,8 @@ theorem finiteDensityShiftedMatrix_posSemidef
             (A *ᵥ x + ((s : ℂ) • (1 : Matrix ι ι ℂ)) *ᵥ x) := by
               rw [Matrix.add_mulVec]
       _ = q + (s * S : ℂ) := by
-            simp [q, dotProduct_add, hshiftQuadratic]
+            rw [dotProduct_add, hshiftQuadratic]
+            rfl
   change 0 ≤ dotProduct (star x) ((A + (s : ℂ) •
     (1 : Matrix ι ι ℂ)) *ᵥ x)
   rw [hquadratic]
@@ -143,8 +144,7 @@ def finiteDensityMaximallyMixedState
   trace_one := by
     simp [Matrix.trace_smul, Matrix.trace, Matrix.one_apply]
     push_cast
-    field_simp [ne_of_gt hn]
-    norm_num
+    rw [div_self (ne_of_gt hn)]
 
 /-- Every trace-one Hermitian matrix has a witness for the existing
 affine-shift equation. The shift is the entrywise absolute sum and
@@ -180,7 +180,7 @@ noncomputable def finiteDensityAffineShiftWitness_exists
             rw [htrace]
             simp [d, n]
             push_cast
-            ring
+            exact mul_comm _ _
   let ρ : FiniteGeneralDensityState ι :=
     { matrix := ((1 / d : ℝ) : ℂ) • B
       positive :=
@@ -204,8 +204,10 @@ noncomputable def finiteDensityAffineShiftWitness_exists
       simp [finiteDensityMaximallyMixedState, n, Matrix.smul_apply,
         Matrix.one_apply]
       push_cast
-      field_simp [ne_of_gt hn]
-      ring_nf
+      have hnC : (Fintype.card ι : ℂ) ≠ 0 := by
+        exact_mod_cast (ne_of_gt hn)
+      field_simp [hnC]
+      ring
     · simp [finiteDensityMaximallyMixedState, n, Matrix.smul_apply,
         Matrix.one_apply, hij]
   refine ⟨s, ρ, hs, hd, ?_⟩
