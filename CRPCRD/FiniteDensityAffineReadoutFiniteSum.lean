@@ -178,20 +178,20 @@ theorem finiteDensityDomainAffineReadout_finiteWeightedSum
                 (1 - w (Fin.last n)) hα0 hα1 := by
           apply FiniteGeneralDensityState.ext
           ext i j
-          simp only [finiteDensityWeightedMixture_matrix_castSucc,
-            finiteDensityConvexMix, σ, finiteDensityWeightedMixture,
-            Matrix.add_apply, Matrix.smul_apply, Matrix.sum_apply]
+          rw [finiteDensityWeightedMixture_matrix_castSucc]
+          simp only [finiteDensityConvexMix, Matrix.add_apply,
+            Matrix.smul_apply, Matrix.sum_apply, σ,
+            finiteDensityWeightedMixture]
           have hlast :
               1 - (1 - w (Fin.last n)) = w (Fin.last n) := by ring
           rw [hlast]
           rw [← Finset.mul_sum]
-          congr 1
           apply Finset.sum_congr rfl
           intro k hk
           dsimp [v]
           push_cast
           field_simp [ne_of_gt hden]
-          <;> ring
+          ring
         have hstep :=
           finiteDensityDomainAffineReadout_lastWeight_step
             R w ρ hw hsum (Fin.last n) σ htail_weight
