@@ -75,7 +75,8 @@ theorem finiteDensityShiftedMatrix_posSemidef
   have hqstar : star q = q := by
     dsimp [q]
     rw [finiteDensityQuadraticForm_component_sum]
-    simp only [map_sum, map_mul, star_mul, star_star]
+    simp only [map_sum, map_mul, star_mul, star_star,
+      starRingEnd_apply]
     rw [Finset.sum_comm]
     apply Finset.sum_congr rfl
     intro i hi
