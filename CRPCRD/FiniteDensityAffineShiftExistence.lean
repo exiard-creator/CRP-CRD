@@ -44,8 +44,12 @@ theorem finiteDensityShiftedMatrix_posSemidef
       ((s : ℂ) • (1 : Matrix ι ι ℂ)).IsHermitian := by
     apply Matrix.IsHermitian.ext
     intro i j
-    by_cases hij : i = j <;>
-      simp [Matrix.smul_apply, Matrix.one_apply, hij, Complex.conj_ofReal]
+    by_cases hij : i = j
+    · subst j
+      simp [Matrix.smul_apply, Matrix.one_apply, Complex.conj_ofReal]
+    · have hji : j ≠ i := fun h => hij h.symm
+      simp [Matrix.smul_apply, Matrix.one_apply, hij, hji,
+        Complex.conj_ofReal]
   have hBherm :
       (A + (s : ℂ) • (1 : Matrix ι ι ℂ)).IsHermitian :=
     hA.add hshiftHerm
@@ -77,7 +81,9 @@ theorem finiteDensityShiftedMatrix_posSemidef
     intro i hi
     apply Finset.sum_congr rfl
     intro j hj
+    simp only [map_mul, star_mul, star_star]
     rw [hAij i j]
+    ring
   have hqim : q.im = 0 := by
     have h := congrArg Complex.im hqstar
     have hneg : -q.im = q.im := by simpa using h
@@ -116,6 +122,8 @@ theorem finiteDensityShiftedMatrix_posSemidef
               rw [Matrix.add_mulVec]
       _ = q + (s * S : ℂ) := by
             simp [q, dotProduct_add, hshiftQuadratic]
+  change 0 ≤ dotProduct (star x) ((A + (s : ℂ) •
+    (1 : Matrix ι ι ℂ)) *ᵥ x)
   rw [hquadratic]
   exact hqplus
 
@@ -135,6 +143,7 @@ def finiteDensityMaximallyMixedState
     simp [Matrix.trace_smul, Matrix.trace, Matrix.one_apply]
     push_cast
     field_simp [ne_of_gt hn]
+    norm_num
 
 /-- Every trace-one Hermitian matrix has a witness for the existing
 affine-shift equation. The shift is the entrywise absolute sum and
@@ -195,7 +204,7 @@ noncomputable def finiteDensityAffineShiftWitness_exists
         Matrix.one_apply]
       push_cast
       field_simp [ne_of_gt hn]
-      ring
+      ring_nf
     · simp [finiteDensityMaximallyMixedState, n, Matrix.smul_apply,
         Matrix.one_apply, hij]
   refine ⟨s, ρ, hs, hd, ?_⟩
