@@ -109,8 +109,11 @@ theorem finiteGeneralNaimarkLinearIsometry_inner
     (M : FiniteGeneralPOVM ι κ)
     (ψ φ : EuclideanSpace ℂ ι) :
     inner (finiteGeneralNaimarkLinearIsometry M ψ)
-      (finiteGeneralNaimarkLinearIsometry M φ) = inner ψ φ :=
-  (finiteGeneralNaimarkLinearIsometry M).inner_map_map ψ φ
+      (finiteGeneralNaimarkLinearIsometry M φ) = inner ψ φ := by
+  change (inner (finiteGeneralNaimarkLinearIsometry M ψ)
+      (finiteGeneralNaimarkLinearIsometry M φ) : ℂ) =
+    (inner ψ φ : ℂ)
+  exact (finiteGeneralNaimarkLinearIsometry M).inner_map_map ψ φ
 
 /-- Once the input sector has been embedded as a submodule of the
 enlarged Hilbert space and its restricted Naimark map is packaged as
@@ -166,8 +169,15 @@ theorem finiteGeneralNaimarkFixedSectorMap_norm
     ‖finiteGeneralNaimarkFixedSectorMap (ι := ι) (κ := κ) k₀ ψ‖ = ‖ψ‖ := by
   rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq]
   congr 1
-  simp [finiteGeneralNaimarkFixedSectorMap, Fintype.sum_prod_type,
-    Finset.sum_ite_irrel]
+  simp only [Fintype.sum_prod_type]
+  change (∑ k : κ, ∑ i : ι,
+      ‖if k = k₀ then (WithLp.equiv 2 (ι → ℂ) ψ) i else 0‖ ^ 2) =
+    ∑ i : ι, ‖(WithLp.equiv 2 (ι → ℂ) ψ) i‖ ^ 2
+  rw [Finset.sum_eq_single k₀]
+  · simp
+  · intro k hk hne
+    simp [hne]
+  · simp
 
 /-- The fixed-sector input embedding as a bundled linear isometry. -/
 def finiteGeneralNaimarkFixedSectorEmbedding
@@ -446,8 +456,20 @@ theorem finiteGeneralKrausInstrumentFixedSectorMap_norm
       (ι := ι) (κ := κ) (α := α) k₀ a₀ ψ‖ = ‖ψ‖ := by
   rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq]
   congr 1
-  simp [finiteGeneralKrausInstrumentFixedSectorMap,
-    Fintype.sum_prod_type, Finset.sum_ite_eq', Finset.sum_ite_irrel]
+  simp only [Fintype.sum_prod_type]
+  change (∑ p : κ × α, ∑ i : ι,
+      ‖if p.1 = k₀ ∧ p.2 = a₀ then
+        (WithLp.equiv 2 (ι → ℂ) ψ) i else 0‖ ^ 2) =
+    ∑ i : ι, ‖(WithLp.equiv 2 (ι → ℂ) ψ) i‖ ^ 2
+  have hcond (p : κ × α) :
+      (p.1 = k₀ ∧ p.2 = a₀) ↔ p = (k₀, a₀) := by
+    rcases p with ⟨k, a⟩
+    simp
+  rw [Finset.sum_eq_single (k₀, a₀)]
+  · simp
+  · intro p hp hne
+    simp [hcond, hne]
+  · simp
 
 /-- The fixed outcome/Kraus-sector embedding as a linear isometry. -/
 def finiteGeneralKrausInstrumentFixedSectorEmbedding
