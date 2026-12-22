@@ -62,17 +62,39 @@ def finitePureVector_rankOneDensityState
   let hs := finitePureVector_normSq_pos ψ hψ
   { matrix := ((1 / s : ℝ) : ℂ) •
       Matrix.vecMulVec ψ (star ψ)
-    positive := finiteDensityAffine_posSemidef_real_smul
-      (Matrix.vecMulVec ψ (star ψ))
-      (Matrix.posSemidef_vecMulVec_self_star ψ)
-      (1 / s) (by positivity)
+    positive := by
+      apply finiteDensityAffine_posSemidef_real_smul
+        (Matrix.vecMulVec ψ (star ψ)) ?_ (1 / s) (by positivity)
+      refine ⟨?_, ?_⟩
+      · apply Matrix.IsHermitian.ext
+        intro i j
+        simp [Matrix.vecMulVec, Matrix.vecMulVec_apply,
+          Matrix.conjTranspose_apply, star_mul, mul_comm]
+      · intro x
+        let z : ℂ := dotProduct (star ψ) x
+        have hquad :
+            dotProduct (star x)
+              ((Matrix.vecMulVec ψ (star ψ)) *ᵥ x) = star z * z := by
+          simp [z, Matrix.vecMulVec, Matrix.vecMulVec_apply,
+            Matrix.mulVec, dotProduct, Finset.mul_sum,
+            Finset.sum_mul, map_sum, star_mul,
+            mul_assoc, mul_left_comm, mul_comm]
+        rw [hquad]
+        exact star_mul_self_nonneg z
     trace_one := by
       have hdot := finitePureVector_dotProduct_eq_normSq ψ
       have htrace :
           Matrix.trace (Matrix.vecMulVec ψ (star ψ)) = (s : ℂ) := by
-        simp [Matrix.trace, Matrix.vecMulVec, dotProduct,
-          finitePureVectorNormSq, Complex.norm_mul_self_eq_normSq,
-          Complex.normSq_eq_conj_mul_self, mul_comm]
+        simp only [Matrix.trace, Matrix.vecMulVec, Matrix.vecMulVec_apply,
+          finitePureVectorNormSq]
+        rw [Finset.sum_congr rfl]
+        intro i hi
+        calc
+          ψ i * star (ψ i) = star (ψ i) * ψ i := by ring
+          _ = (‖ψ i‖ ^ 2 : ℂ) := by
+            rw [← Complex.normSq_eq_conj_mul_self]
+            rw [← Complex.norm_mul_self_eq_normSq]
+            simp [pow_two]
       rw [Matrix.trace_smul, htrace]
       push_cast
       field_simp [ne_of_gt hs] }
