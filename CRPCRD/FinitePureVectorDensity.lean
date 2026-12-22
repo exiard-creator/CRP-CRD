@@ -28,9 +28,20 @@ theorem finitePureVector_dotProduct_eq_normSq
     (ψ : ι → ℂ) :
     dotProduct (star ψ) ψ =
       (finitePureVectorNormSq ψ : ℂ) := by
-  simp [finitePureVectorNormSq, dotProduct,
-    Complex.norm_mul_self_eq_normSq,
-    Complex.normSq_eq_conj_mul_self]
+  calc
+    dotProduct (star ψ) ψ =
+        ∑ i, star (ψ i) * ψ i := by simp [dotProduct]
+    _ = ∑ i, (‖ψ i‖ ^ 2 : ℂ) := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      calc
+        star (ψ i) * ψ i = (Complex.normSq (ψ i) : ℂ) :=
+          Complex.normSq_eq_conj_mul_self.symm
+        _ = (‖ψ i‖ ^ 2 : ℂ) := by
+          rw [← Complex.norm_mul_self_eq_normSq]
+          simp [pow_two]
+    _ = (finitePureVectorNormSq ψ : ℂ) := by
+      simp [finitePureVectorNormSq]
 
 /-- A nonzero finite vector has strictly positive squared norm. -/
 theorem finitePureVector_normSq_pos
