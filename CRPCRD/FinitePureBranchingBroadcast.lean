@@ -411,7 +411,7 @@ theorem finiteMixedSpectrumBroadcastMatrix_spectrumBroadcast_form
               star (M.retainedRecord a.1 b.2) := by
       rw [finitePureSpectrumBroadcastMatrix_entry]
       simp only [if_pos hab]
-      rw [M.component_retained]
+      simp_rw [M.component_retained]
       simp only [star_mul]
       calc
         ((M.component ℓ).coefficient a.1 *
