@@ -393,8 +393,19 @@ theorem finiteMixedSpectrumBroadcastMatrix_spectrumBroadcast_form
       simp only [if_pos rfl]
       rw [M.component_retained]
       simp only [star_mul]
-      rw [Complex.normSq_eq_conj_mul_self.symm]
-      ring
+      calc
+        (M.component ℓ).coefficient a.1 *
+            M.retainedRecord a.1 a.2 *
+            (star ((M.component ℓ).coefficient a.1) *
+              star (M.retainedRecord a.1 a.2)) =
+          (star ((M.component ℓ).coefficient a.1) *
+            (M.component ℓ).coefficient a.1) *
+            M.retainedRecord a.1 a.2 *
+              star (M.retainedRecord a.1 a.2) := by ring
+        _ = (Complex.normSq ((M.component ℓ).coefficient a.1) : ℂ) *
+            M.retainedRecord a.1 a.2 *
+              star (M.retainedRecord a.1 a.2) := by
+                rw [← Complex.normSq_eq_conj_mul_self]
     simp only [finiteMixedSpectrumBroadcastMatrix, Matrix.sum_apply,
       Matrix.smul_apply, finiteMixedBranchWeight]
     calc
@@ -407,14 +418,24 @@ theorem finiteMixedSpectrumBroadcastMatrix_spectrumBroadcast_form
                 apply Finset.sum_congr rfl
                 intro ℓ hℓ
                 rw [hcomponent ℓ]
+      _ = ∑ ℓ,
+          (↑(M.weight ℓ *
+            Complex.normSq ((M.component ℓ).coefficient a.1)) : ℂ) *
+            (M.retainedRecord a.1 a.2 *
+              star (M.retainedRecord a.1 a.2)) := by
+              apply Finset.sum_congr rfl
+              intro ℓ hℓ
+              push_cast
+              ring
+      _ = (∑ ℓ, (↑(M.weight ℓ *
+            Complex.normSq ((M.component ℓ).coefficient a.1)) : ℂ)) *
+            (M.retainedRecord a.1 a.2 *
+              star (M.retainedRecord a.1 a.2)) := by
+                rw [Finset.sum_mul]
       _ = (∑ ℓ, M.weight ℓ *
             Complex.normSq ((M.component ℓ).coefficient a.1)) *
           M.retainedRecord a.1 a.2 *
             star (M.retainedRecord a.1 a.2) := by
-              rw [← Finset.sum_mul]
-              congr 1
-              apply Finset.sum_congr rfl
-              intro ℓ hℓ
               push_cast
               ring
   · simp only [finiteMixedSpectrumBroadcastMatrix, Matrix.sum_apply,
