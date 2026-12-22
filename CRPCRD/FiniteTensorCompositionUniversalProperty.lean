@@ -87,8 +87,6 @@ theorem finiteTensorCompositionExtension_pure
         apply Finset.sum_congr rfl
         intro j hj
         rw [smul_smul]
-        congr 1
-        ring
   change (∑ i : Fin m, ∑ j : Fin n,
       (u i * v j) •
         f (finiteAmplitudeBasis i) (finiteAmplitudeBasis j)) = f u v
