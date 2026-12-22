@@ -190,6 +190,32 @@ def finitePureSpectrumBroadcastMatrix
     (finitePureRetainedBranchVector P k)
     (star (finitePureRetainedBranchVector P k))
 
+private theorem finitePureSpectrumBroadcastMatrix_entry
+    (P : FinitePureBranchingData (K := K) (H := H) (D := D))
+    (a b : K × H) :
+    finitePureSpectrumBroadcastMatrix P a b =
+      if a.1 = b.1 then
+        P.coefficient a.1 * P.retainedRecord a.1 a.2 *
+          star (P.coefficient b.1 * P.retainedRecord b.1 b.2)
+      else 0 := by
+  classical
+  unfold finitePureSpectrumBroadcastMatrix
+  simp only [Matrix.sum_apply, Matrix.vecMulVec_apply,
+    finitePureRetainedBranchVector]
+  by_cases hab : a.1 = b.1
+  · subst b
+    rw [Finset.sum_eq_single a.1]
+    · simp
+    · intro k hk hne
+      simp [hne]
+    · simp
+  · apply Finset.sum_eq_zero
+    intro k hk
+    by_cases hak : a.1 = k
+    · subst k
+      simp [hab]
+    · simp [hak]
+
 /-- The partial trace of the full branching pure state is exactly the
 finite spectrum-broadcast matrix. The discarded-fragment Gram
 orthogonality removes all k ≠ l coherences. -/
@@ -211,19 +237,18 @@ theorem finitePureBranching_partialTrace_eq_spectrumBroadcast
         star (P.coefficient b.1 * P.retainedRecord b.1 b.2)) *
         (∑ z, P.discardedRecord a.1 z *
           star (P.discardedRecord b.1 z)) := by
-    rw [Finset.mul_sum]
+    rw [← Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro z hz
-    simp [finitePureBranchingAmplitude]
+    simp only [finitePureBranchingAmplitude, star_mul]
     ring
   have hright :
       finitePureSpectrumBroadcastMatrix P a b =
         if a.1 = b.1 then
           P.coefficient a.1 * P.retainedRecord a.1 a.2 *
             star (P.coefficient b.1 * P.retainedRecord b.1 b.2)
-        else 0 := by
-    simp [finitePureSpectrumBroadcastMatrix, Matrix.vecMulVec_apply,
-      finitePureRetainedBranchVector]
+        else 0 :=
+    finitePureSpectrumBroadcastMatrix_entry P a b
   by_cases hab : a.1 = b.1
   · rw [hleft, hgram, if_pos hab, hright]
     simp [hab]
@@ -322,31 +347,18 @@ theorem finiteMixedBranching_partialTrace_eq_spectrumBroadcast
       finiteMixedSpectrumBroadcastMatrix M := by
   classical
   ext a b
-  change
-    (∑ z, (∑ ℓ, (M.weight ℓ : ℂ) *
-      finitePureBranchingGlobalMatrix (M.component ℓ)
-        ((a.1, a.2), z) ((b.1, b.2), z))) =
-    ∑ ℓ, (M.weight ℓ : ℂ) *
-      finitePureSpectrumBroadcastMatrix (M.component ℓ) a b
+  simp only [finiteMixedPartialTraceDiscarded, finitePartialTraceDiscarded,
+    finiteMixedBranchingGlobalMatrix, Matrix.sum_apply, Matrix.smul_apply]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro ℓ hℓ
+  rw [← Finset.mul_sum]
   have hentry := congrArg
     (fun X : Matrix (K × H) (K × H) ℂ => X a b)
     (finitePureBranching_partialTrace_eq_spectrumBroadcast
       (M.component ℓ))
-  calc
-    (∑ z, (M.weight ℓ : ℂ) *
-      finitePureBranchingGlobalMatrix (M.component ℓ)
-        ((a.1, a.2), z) ((b.1, b.2), z)) =
-      (M.weight ℓ : ℂ) *
-        finitePartialTraceDiscarded
-          (finitePureBranchingGlobalMatrix (M.component ℓ)) a b := by
-            rw [← Finset.mul_sum]
-            rfl
-    _ = (M.weight ℓ : ℂ) *
-        finitePureSpectrumBroadcastMatrix (M.component ℓ) a b := by
-          rw [hentry]
+  simpa [finitePartialTraceDiscarded] using
+    congrArg (fun z : ℂ => (M.weight ℓ : ℂ) * z) hentry
 
 
 /-- The mixed output has the explicit spectrum-broadcast block form:
@@ -370,19 +382,31 @@ theorem finiteMixedSpectrumBroadcastMatrix_spectrumBroadcast_form
       else 0 := by
   classical
   by_cases hab : a.1 = b.1
-  · rcases b with ⟨b₁, b₂⟩
-    dsimp at hab
-    subst b₁
-    simp [finiteMixedSpectrumBroadcastMatrix,
-      finitePureSpectrumBroadcastMatrix,
-      finitePureRetainedBranchVector, Matrix.vecMulVec,
-      Matrix.vecMulVec_apply, finiteMixedBranchWeight, Finset.sum_comm,
-      Finset.mul_sum, Finset.sum_mul, M.component_retained,
-      Complex.normSq, mul_assoc, mul_left_comm, mul_comm]
-  · simp [finiteMixedSpectrumBroadcastMatrix,
-      finitePureSpectrumBroadcastMatrix,
-      finitePureRetainedBranchVector, Matrix.vecMulVec,
-      Matrix.vecMulVec_apply, finiteMixedBranchWeight, hab, Matrix.of_apply]
+  · subst b
+    simp only [finiteMixedSpectrumBroadcastMatrix, finiteMixedBranchWeight,
+      Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro ℓ hℓ
+    rw [finitePureSpectrumBroadcastMatrix_entry]
+    simp only [if_pos rfl]
+    rw [M.component_retained]
+    have hnorm :
+        (M.component ℓ).coefficient a.1 *
+            star ((M.component ℓ).coefficient a.1) =
+          (Complex.normSq ((M.component ℓ).coefficient a.1) : ℂ) := by
+      exact Complex.normSq_eq_conj_mul_self.symm
+    rw [show star ((M.component ℓ).coefficient a.1 *
+        M.retainedRecord a.1 a.2) =
+        star (M.component ℓ).coefficient a.1 *
+          star (M.retainedRecord a.1 a.2) by simp [star_mul]]
+    rw [← hnorm]
+    ring
+  · simp only [finiteMixedSpectrumBroadcastMatrix, Finset.sum_apply,
+      Matrix.smul_apply]
+    apply Finset.sum_eq_zero
+    intro ℓ hℓ
+    rw [finitePureSpectrumBroadcastMatrix_entry]
+    simp [hab]
 
 /-- Positivity of the mixed reduced state follows from positivity of
 each pure component and nonnegative mixture weights. -/
