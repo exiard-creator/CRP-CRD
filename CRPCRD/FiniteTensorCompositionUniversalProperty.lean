@@ -55,7 +55,7 @@ theorem finiteTensorCompositionExtension_pure
       f u = f (∑ i : Fin m, u i • finiteAmplitudeBasis i) :=
         congrArg f hu
       _ = ∑ i : Fin m, u i • f (finiteAmplitudeBasis i) := by
-        rw [map_sum]
+        rw [map_sum, map_smul]
   have hsecond (i : Fin m) :
       f (finiteAmplitudeBasis i) v =
         ∑ j : Fin n, v j •
@@ -67,7 +67,7 @@ theorem finiteTensorCompositionExtension_pure
         congrArg (f (finiteAmplitudeBasis i)) hv
       _ = ∑ j : Fin n, v j •
           f (finiteAmplitudeBasis i) (finiteAmplitudeBasis j) := by
-        rw [map_sum]
+        rw [map_sum, map_smul]
   have hcomp :
       f u v =
         ∑ i : Fin m, ∑ j : Fin n,
@@ -83,10 +83,16 @@ theorem finiteTensorCompositionExtension_pure
               f (finiteAmplitudeBasis i) (finiteAmplitudeBasis j) := by
         apply Finset.sum_congr rfl
         intro i hi
-        rw [hsecond i]
-        simp [smul_smul, mul_comm]
-  simpa [finiteTensorCompositionExtension,
-    finitePureTensorAmplitude] using hcomp.symm
+        rw [hsecond i, Finset.smul_sum]
+        apply Finset.sum_congr rfl
+        intro j hj
+        rw [smul_smul]
+        congr 1
+        ring
+  change (∑ i : Fin m, ∑ j : Fin n,
+      (u i * v j) •
+        f (finiteAmplitudeBasis i) (finiteAmplitudeBasis j)) = f u v
+  exact hcomp.symm
 
 /-- Uniqueness in the finite tensor universal property: a linear map
 that agrees with the bilinear composition on every pure tensor is
@@ -115,9 +121,11 @@ theorem finiteTensorCompositionExtension_unique
           intro i hi
           apply Finset.sum_congr rfl
           intro j hj
-          rw [show g (finiteTensorBasis i j) =
-            f (finiteAmplitudeBasis i) (finiteAmplitudeBasis j) by
-              rw [finiteTensorBasis_eq_pure]
-              exact hg _ _]
+          have hbasis :
+              g (finiteTensorBasis i j) =
+                f (finiteAmplitudeBasis i) (finiteAmplitudeBasis j) := by
+            rw [finiteTensorBasis_eq_pure]
+            exact hg _ _
+          rw [hbasis]
 
 end CRPCRD
