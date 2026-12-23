@@ -146,6 +146,7 @@ private theorem finiteFragmentwise_discarded_indicator_sum
   classical
   by_cases huv : u = v
   · subst v
+    simp only [if_pos rfl]
     calc
       (∑ z, (if z = u then (1 : ℂ) else 0) *
           star (if z = u then (1 : ℂ) else 0)) =
@@ -156,8 +157,9 @@ private theorem finiteFragmentwise_discarded_indicator_sum
               simp [hzu]
             · simp
       _ = 1 := by
-            rw [if_pos (show u = u from rfl)]
-  · calc
+            simp only [if_pos rfl, star_one, mul_one]
+  · simp only [if_neg huv]
+    calc
       (∑ z, (if z = u then (1 : ℂ) else 0) *
           star (if z = v then (1 : ℂ) else 0)) =
         (if u = u then (1 : ℂ) else 0) *
@@ -167,7 +169,7 @@ private theorem finiteFragmentwise_discarded_indicator_sum
               simp [hzu]
             · simp
       _ = 0 := by
-            rw [if_neg huv]
+            simp only [if_pos rfl, if_neg huv, star_zero, mul_zero]
 
 /-- Tracing all discarded fragment coordinates removes every
 off-diagonal branch term and yields the product-record spectrum-broadcast
