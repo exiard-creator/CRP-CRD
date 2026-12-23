@@ -57,7 +57,7 @@ def finiteDensityAffineShiftWitness_raise
     Matrix.smul_apply, Matrix.add_apply, smul_eq_mul]
   have hdenC : (1 + (n : ℂ) * (s : ℂ)) ≠ 0 := by
     exact_mod_cast (ne_of_gt hden)
-  push_cast
+  push_cast at hWij ⊢
   field_simp [hdenC] at hWij ⊢
   ring_nf at hWij ⊢
   linear_combination hWij
