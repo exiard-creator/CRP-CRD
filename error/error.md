@@ -637,56 +637,7 @@ warning: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:269:0: automatically i
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq H] [DecidableEq D] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6789/6809] Replayed CRPCRD.PurePowerClosureAndFermatBoundary
-warning: .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean:41:15: unused variable `hx`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6794/6809] Replayed CRPCRD.FiniteQubitPauliCommutation
-warning: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:38:47: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:38:47: 'ring_nf' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6796/6809] Replayed CRPCRD.FiniteQubitSU2Action
-warning: .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean:115:53: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6797/6809] Replayed CRPCRD.FiniteQubitTensorSU2Action
-warning: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:148:7: unused variable `j`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6798/6809] Replayed CRPCRD.FiniteQubitLadderOperators
-info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:166:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
-∑ i ∈ l₁.support, l₁ i * finiteQubitWeightBasisVector i x.1
-info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:168:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
-∑ i ∈ l₂.support, l₂ i * finiteQubitWeightBasisVector i x.1
-info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:173:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
-∑ i ∈ l₁.support, l₁ i * finiteQubitWeightBasisVector i x.1
-info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:188:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
-∑ i ∈ l₂.support, l₂ i * finiteQubitWeightBasisVector i x.1
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:597:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:588:2: 'change
-  (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)), star (v x) * v x).re =
-    ∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)), ((v x).re ^ 2 + (v x).im ^ 2)' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:811:2: 'change x (A (B (j, b))) ≠ x (A (j, b))' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2935:30: try 'simp at hcount' instead of 'simpa using hcount'
-note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2937:30: try 'simp at hcount' instead of 'simpa using hcount'
-note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3172:5: unused variable `hij`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3579:4: try 'simp at hmem' instead of 'simpa using hmem'
-note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3865:10: unused variable `outsideWord`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4054:20: unused variable `hw`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4243:10: try 'simp' instead of 'simpa'
-note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4376:8: try 'simp' instead of 'simpa'
-note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4856:8: try 'simp' instead of 'simpa'
-note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-⚠ [6799/6809] Built CRPCRD.FiniteFragmentwiseBroadcast
+⚠ [6789/6809] Replayed CRPCRD.FiniteFragmentwiseBroadcast
 warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:65:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwise_discarded_tensor_records_orthogonal':
   [DecidableEq K]
   [Fintype R]
@@ -834,118 +785,97 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [DecidableEq
   K] [Fintype R] [DecidableEq R] [Fintype D] [DecidableEq D] [Fintype I] [DecidableEq I] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6790/6809] Replayed CRPCRD.PurePowerClosureAndFermatBoundary
+warning: .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean:41:15: unused variable `hx`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6795/6809] Replayed CRPCRD.FiniteQubitPauliCommutation
+warning: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:38:47: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:38:47: 'ring_nf' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [6797/6809] Replayed CRPCRD.FiniteQubitSU2Action
+warning: .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean:115:53: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6798/6809] Replayed CRPCRD.FiniteQubitTensorSU2Action
+warning: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:148:7: unused variable `j`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6799/6809] Replayed CRPCRD.FiniteQubitLadderOperators
+info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:166:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ i ∈ l₁.support, l₁ i * finiteQubitWeightBasisVector i x.1
+info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:168:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ i ∈ l₂.support, l₂ i * finiteQubitWeightBasisVector i x.1
+info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:173:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ i ∈ l₁.support, l₁ i * finiteQubitWeightBasisVector i x.1
+info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:188:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ i ∈ l₂.support, l₂ i * finiteQubitWeightBasisVector i x.1
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:597:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:588:2: 'change
+  (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)), star (v x) * v x).re =
+    ∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)), ((v x).re ^ 2 + (v x).im ^ 2)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:811:2: 'change x (A (B (j, b))) ≠ x (A (j, b))' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2935:30: try 'simp at hcount' instead of 'simpa using hcount'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2937:30: try 'simp at hcount' instead of 'simpa using hcount'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3172:5: unused variable `hij`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3579:4: try 'simp at hmem' instead of 'simpa using hmem'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3865:10: unused variable `outsideWord`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4054:20: unused variable `hw`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4243:10: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4376:8: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4856:8: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 ✖ [6800/6809] Building CRPCRD.FiniteDensityCommonShift
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityCommonShift.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityCommonShift.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityCommonShift.c --json
-[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:130:4: type mismatch, term
-  WCs.shift_equation
+error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:138:4: type mismatch, term
+  h
 after simplification has type
-  r • A + ((1 : ℂ) - ↑r) • B =
-    (1 + ↑(Fintype.card ι) * ↑s) • WCs.state.matrix -
-      (↑(Fintype.card ι) * ↑s) • (finiteDensityMaximallyMixedState hn).matrix : Prop
+  ↑r * A i j + (1 - ↑r) * B i j =
+    ((1 + ↑(Fintype.card ι) * ↑↑s) * WCs.state.matrix) i j -
+      (↑(Fintype.card ι) * ↑↑s * (finiteDensityMaximallyMixedState hn).matrix) i j : Prop
 but is expected to have type
-  r • A + ((1 : ℝ) - r) • B =
-    (1 + ↑(Fintype.card ι) * ↑s) • WCs.state.matrix -
-      (↑(Fintype.card ι) * ↑s) • (finiteDensityMaximallyMixedState hn).matrix : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:150:6: ring failed, ring expressions not equal
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-A B : Matrix ι ι ℂ
-hA : A.IsHermitian
-hB : B.IsHermitian
-htraceA : A.trace = 1
-htraceB : B.trace = 1
-r : ℝ
-hn : 0 < ↑(Fintype.card ι)
-τ : FiniteGeneralDensityState ι := finiteDensityMaximallyMixedState hn
-n : ℝ := ↑(Fintype.card ι)
-C : Matrix ι ι ℂ := ↑r • A + ↑(1 - r) • B
-hC : C.IsHermitian
-htraceC : C.trace = 1
-WA : FiniteDensityAffineShiftWitness A (finiteDensityMaximallyMixedState hn) ↑(Fintype.card ι) :=
-  finiteDensityAffineShiftWitness_exists A hA htraceA hn
-WB : FiniteDensityAffineShiftWitness B (finiteDensityMaximallyMixedState hn) ↑(Fintype.card ι) :=
-  finiteDensityAffineShiftWitness_exists B hB htraceB hn
-WC : FiniteDensityAffineShiftWitness C (finiteDensityMaximallyMixedState hn) ↑(Fintype.card ι) :=
-  finiteDensityAffineShiftWitness_exists C hC htraceC hn
-s : ℝ := WA.shift + WB.shift + WC.shift
-hsA : WA.shift ≤ s
-hsB : WB.shift ≤ s
-hsC : WC.shift ≤ s
-hs : 0 ≤ s
-WAs : FiniteDensityAffineShiftWitness A τ n := finiteDensityAffineShiftWitness_raise τ n s ⋯ WA hsA
-WBs : FiniteDensityAffineShiftWitness B τ n := finiteDensityAffineShiftWitness_raise τ n s ⋯ WB hsB
-WCs : FiniteDensityAffineShiftWitness C τ n := finiteDensityAffineShiftWitness_raise τ n s ⋯ WC hsC
-hWAsShift : WAs.shift = s
-hWBsShift : WBs.shift = s
-hWCsShift : WCs.shift = s
-hn0 : 0 < n
-hns : 0 ≤ n * s
-hdenPos : 0 < 1 + n * s
-hden : 1 + n * s ≠ 0
-i j : ι
-hc : ↑r * A i j + (1 - ↑r) * B i j = (1 + ↑n * ↑s) * WCs.state.matrix i j - ↑n * ↑s * τ.matrix i j
-ha : A i j = (1 + ↑n * ↑s) * WAs.state.matrix i j - ↑n * ↑s * τ.matrix i j
-hb : B i j = (1 + ↑n * ↑s) * WBs.state.matrix i j - ↑n * ↑s * τ.matrix i j
-⊢ ↑n * ↑s * WCs.state.matrix i j * 2 - ↑n * ↑s * ↑r * WAs.state.matrix i j * 2 + ↑n * ↑s * ↑r * WBs.state.matrix i j +
-                    (↑n * ↑s * ↑r * τ.matrix i j - ↑n * ↑s * WBs.state.matrix i j) +
-                  (-(↑n * ↑s * WBs.state.matrix i j * ↑(1 - r)) - ↑n * ↑s * τ.matrix i j) +
-                ↑n * ↑s * τ.matrix i j * ↑(1 - r) +
-              (WCs.state.matrix i j * 2 - ↑r * WAs.state.matrix i j * 2) +
-            ↑r * WBs.state.matrix i j +
-          ↑r * B i j +
-        (-WBs.state.matrix i j - WBs.state.matrix i j * ↑(1 - r)) +
-      (↑(1 - r) * B i j - B i j) =
-    0
-[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:157:4: ring failed, ring expressions not equal
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-A B : Matrix ι ι ℂ
-hA : A.IsHermitian
-hB : B.IsHermitian
-htraceA : A.trace = 1
-htraceB : B.trace = 1
-r : ℝ
-hn : 0 < ↑(Fintype.card ι)
-τ : FiniteGeneralDensityState ι := finiteDensityMaximallyMixedState hn
-n : ℝ := ↑(Fintype.card ι)
-C : Matrix ι ι ℂ := ↑r • A + ↑(1 - r) • B
-hC : C.IsHermitian
-htraceC : C.trace = 1
-WA : FiniteDensityAffineShiftWitness A (finiteDensityMaximallyMixedState hn) ↑(Fintype.card ι) :=
-  finiteDensityAffineShiftWitness_exists A hA htraceA hn
-WB : FiniteDensityAffineShiftWitness B (finiteDensityMaximallyMixedState hn) ↑(Fintype.card ι) :=
-  finiteDensityAffineShiftWitness_exists B hB htraceB hn
-WC : FiniteDensityAffineShiftWitness C (finiteDensityMaximallyMixedState hn) ↑(Fintype.card ι) :=
-  finiteDensityAffineShiftWitness_exists C hC htraceC hn
-s : ℝ := WA.shift + WB.shift + WC.shift
-hsA : WA.shift ≤ s
-hsB : WB.shift ≤ s
-hsC : WC.shift ≤ s
-hs : 0 ≤ s
-WAs : FiniteDensityAffineShiftWitness A τ n := finiteDensityAffineShiftWitness_raise τ n s ⋯ WA hsA
-WBs : FiniteDensityAffineShiftWitness B τ n := finiteDensityAffineShiftWitness_raise τ n s ⋯ WB hsB
-WCs : FiniteDensityAffineShiftWitness C τ n := finiteDensityAffineShiftWitness_raise τ n s ⋯ WC hsC
-hWAsShift : WAs.shift = s
-hWBsShift : WBs.shift = s
-hWCsShift : WCs.shift = s
-hn0 : 0 < n
-hns : 0 ≤ n * s
-hdenPos : 0 < 1 + n * s
-hden : 1 + n * s ≠ 0
-i j : ι
-ha : A i j = ↑(1 + n * s) * WAs.state.matrix i j - ↑(n * s) * τ.matrix i j
-hb : B i j = ↑(1 + n * s) * WBs.state.matrix i j - ↑(n * s) * τ.matrix i j
-hc : ↑r * A i j + (1 - ↑r) * B i j = (1 + ↑n * ↑s) * WCs.state.matrix i j - ↑n * ↑s * τ.matrix i j
-hmul : ↑(1 + n * s) * (WCs.state.matrix i j - ↑r * WAs.state.matrix i j - ↑(1 - r) * WBs.state.matrix i j) = 0
-hdiff : WCs.state.matrix i j - ↑r * WAs.state.matrix i j - ↑(1 - r) * WBs.state.matrix i j = 0
-⊢ -(↑r • WAs.state.matrix + ↑(1 - r) • WBs.state.matrix) i j + ↑r * WAs.state.matrix i j +
-      ↑(1 - r) * WBs.state.matrix i j =
-    0
+  ((algebraMap ℝ (Matrix ι ι ℂ)) r * A) i j + ((1 - ↑r) * B) i j =
+    ((1 + ↑(Fintype.card ι) * ↑↑s) * WCs.state.matrix) i j -
+      (↑(Fintype.card ι) * ↑↑s * (finiteDensityMaximallyMixedState hn).matrix) i j : Prop
+error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:178:6: type mismatch
+  Or.resolve_left (mul_eq_zero.mp hmul)
+    (cast
+      (Eq.trans
+        (Eq.trans (congr (congrArg (fun x => Ne (x + n * s)) (Eq.symm Nat.cast_one)) (Eq.symm Nat.cast_zero))
+          (congrArg Not (congr (congrArg (fun x => Eq (x + n * s)) Nat.cast_one) Nat.cast_zero)))
+        (Eq.symm
+          (Eq.trans
+            (Eq.trans
+              (congrArg Not
+                (congr (congrArg (fun x => Eq (x + ↑n * ↑s)) (Eq.symm Nat.cast_one)) (Eq.symm Nat.cast_zero)))
+              (congrArg Not
+                (Eq.trans
+                  (Eq.trans
+                    (congrArg (fun x => x = ↑0)
+                      (Eq.trans
+                        (Eq.trans (congrArg (HAdd.hAdd ↑1) (_proof_8✝ n s))
+                          (congrArg (fun x => x + ↑(n * s))
+                            (Eq.trans Nat.cast_one (Eq.symm (congrArg Complex.ofReal Nat.cast_one)))))
+                        (_proof_6✝ (↑1) (n * s))))
+                    (congrArg (Eq ↑(↑1 + n * s))
+                      (Eq.trans Nat.cast_zero (Eq.symm (congrArg Complex.ofReal Nat.cast_zero)))))
+                  _proof_3✝)))
+            (congrArg Not (congr (congrArg (fun x => Eq (x + n * s)) Nat.cast_one) Nat.cast_zero)))))
+      hden)
+has type
+  WCs.state.matrix i j - ↑r * WAs.state.matrix i j - (1 - ↑r) * WBs.state.matrix i j = 0 : Prop
+but is expected to have type
+  WCs.state.matrix i j - ↑r * WAs.state.matrix i j - ↑(1 - r) * WBs.state.matrix i j = 0 : Prop
 error: Lean exited with code 1
 Some required builds logged failures:
 - CRPCRD.FiniteDensityCommonShift
 error: build failed
-
-Repair status — 2026-12-23: all 3 source-error entries marked [x] have corresponding proof-structure edits committed. The downstream complex-witness coefficient conversion was updated in the same repair batch. Lean 4.19.0 / Mathlib 4.19.0 build verification was not run. [UNVERIFIED]
