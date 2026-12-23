@@ -334,10 +334,9 @@ theorem finiteFragmentwiseSpectrumBroadcast_trace_one
       (star (finiteFragmentwiseRetainedBranchVector P k))) = 1
   rw [htraceSum]
   calc
-    (∑ k, Matrix.trace
-      (Matrix.vecMulVec (finiteFragmentwiseRetainedBranchVector P k)
-        (star (finiteFragmentwiseRetainedBranchVector P k)))) =
-        ∑ k, Complex.normSq (P.coefficient k) := by
+    (∑ k, (Matrix.vecMulVec (finiteFragmentwiseRetainedBranchVector P k)
+        (star (finiteFragmentwiseRetainedBranchVector P k))).trace) =
+        ∑ k, (Complex.normSq (P.coefficient k) : ℂ) := by
           apply Finset.sum_congr rfl
           intro k hk
           rw [houter, hbranch]
@@ -471,7 +470,11 @@ theorem finiteFragmentwiseObserverEffect_orthogonal
     · have hrec : P.retainedRecord r k = P.retainedRecord r l :=
         hk.symm.trans hl
       exact (hkl (P.retained_injective r k l hrec)).elim
-    · simp [finiteFragmentwiseObserverEffect, hk, hl]
+    · have hrec : P.retainedRecord r k ≠ P.retainedRecord r l := by
+        intro h
+        apply hl
+        exact hk.trans h
+      simp [finiteFragmentwiseObserverEffect, hk, hrec]
   · simp only [finiteFragmentwiseObserverEffect, if_neg hk]
 
 /-- Effects belonging to distinct observers commute pointwise on the
