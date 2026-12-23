@@ -577,7 +577,7 @@ warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:284:6: this tacti
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:284:6: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6786/6809] Replayed CRPCRD.FinitePureVectorDensity
+⚠ [6787/6809] Replayed CRPCRD.FinitePureVectorDensity
 warning: .\.\.\.\CRPCRD\FinitePureVectorDensity.lean:27:0: automatically included section variable(s) unused in theorem 'CRPCRD.finitePureVector_dotProduct_eq_normSq':
   [DecidableEq ι]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -588,7 +588,7 @@ warning: .\.\.\.\CRPCRD\FinitePureVectorDensity.lean:47:0: automatically include
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq ι] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6788/6809] Replayed CRPCRD.FinitePointerSpectrumBroadcast
+⚠ [6789/6809] Replayed CRPCRD.FinitePointerSpectrumBroadcast
 warning: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:128:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteControlledPointerMatrix_offBlock_zero':
   [Fintype ι]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -599,7 +599,7 @@ warning: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:154:0: automatically
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq ε] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6789/6809] Replayed CRPCRD.FiniteControlledInteractionExponential
+⚠ [6790/6809] Replayed CRPCRD.FiniteControlledInteractionExponential
 warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:73:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteControlledInteractionGenerator_eq_blockDiagonal':
   [Fintype ι]
   [Fintype ε]
@@ -618,7 +618,7 @@ warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:109:2: 'cong
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:123:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6790/6809] Replayed CRPCRD.FinitePureBranchingBroadcast
+⚠ [6791/6809] Replayed CRPCRD.FinitePureBranchingBroadcast
 warning: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:154:8: automatically included section variable(s) unused in theorem '_private.CRPCRD.FinitePureBranchingBroadcast.0.CRPCRD.finitePureRetainedBranchVector_norm':
   [DecidableEq H]
   [DecidableEq D]
@@ -637,7 +637,7 @@ warning: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:269:0: automatically i
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq H] [DecidableEq D] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6791/6809] Replayed CRPCRD.FiniteFragmentwiseBroadcast
+⚠ [6792/6809] Replayed CRPCRD.FiniteFragmentwiseBroadcast
 warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:65:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwise_discarded_tensor_records_orthogonal':
   [DecidableEq K]
   [Fintype R]
@@ -785,21 +785,21 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [DecidableEq
   K] [Fintype R] [DecidableEq R] [Fintype D] [DecidableEq D] [Fintype I] [DecidableEq I] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6792/6809] Replayed CRPCRD.PurePowerClosureAndFermatBoundary
+⚠ [6793/6809] Replayed CRPCRD.PurePowerClosureAndFermatBoundary
 warning: .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean:41:15: unused variable `hx`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6797/6809] Replayed CRPCRD.FiniteQubitPauliCommutation
+⚠ [6798/6809] Replayed CRPCRD.FiniteQubitPauliCommutation
 warning: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:38:47: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:38:47: 'ring_nf' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6799/6809] Replayed CRPCRD.FiniteQubitSU2Action
+⚠ [6800/6809] Replayed CRPCRD.FiniteQubitSU2Action
 warning: .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean:115:53: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6800/6809] Replayed CRPCRD.FiniteQubitTensorSU2Action
+⚠ [6801/6809] Replayed CRPCRD.FiniteQubitTensorSU2Action
 warning: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:148:7: unused variable `j`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6801/6809] Replayed CRPCRD.FiniteQubitLadderOperators
+⚠ [6802/6809] Replayed CRPCRD.FiniteQubitLadderOperators
 info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:166:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
 ∑ i ∈ l₁.support, l₁ i * finiteQubitWeightBasisVector i x.1
 info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:168:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
@@ -836,44 +836,73 @@ warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4856:8: try 'simp' inste
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 ✖ [6803/6809] Building CRPCRD.FiniteHermitianRealLinearReadout
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteHermitianRealLinearReadout.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteHermitianRealLinearReadout.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteHermitianRealLinearReadout.c --json
-info: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:61:4: Try this: ring_nf
-[x] error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:58:14: unsolved goals
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-r : ℝ
-H : FiniteHermitianRealTraceMatrix ι
-⊢ ↑r • ↑H.traceReal = ↑r * ↑H.traceReal
-info: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:85:6: Try this: ring_nf
-[x] error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:82:4: unsolved goals
-case right
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-hn : 0 < ↑(Fintype.card ι)
-H : FiniteHermitianRealTraceMatrix ι
-⊢ ↑H.traceReal + (1 - ↑H.traceReal) • 1 = 1
-warning: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:101:5: unused variable `R`
+warning: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:102:5: unused variable `R`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-[x] error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:120:19: unsolved goals
+info: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:162:8: Try this: ring_nf
+error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:156:7: unsolved goals
+case a
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
 R : FiniteDensityDomainAffineReadout ι
 hn : 0 < ↑(Fintype.card ι)
-ρ : FiniteGeneralDensityState ι
-⊢ finiteDensityAffineExtendedReadout R hn
-      (finiteHermitianRealTraceNormalize hn { matrix := ρ.matrix, hermitian := ⋯, traceReal := 1, trace_eq := ⋯ }) =
-    R.value ρ
-[x] error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:166:10: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
-Use `set_option maxHeartbeats <num>` to set the limit.
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-[x] error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:138:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
-Use `set_option maxHeartbeats <num>` to set the limit.
-
-Additional diagnostic information may be available using the `set_option diagnostics true` command.
-[x] error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:220:9: unsolved goals
+H K : FiniteHermitianRealTraceMatrix ι
+τ : FiniteGeneralDensityState ι := finiteDensityMaximallyMixedState hn
+A : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn H
+B : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn K
+D : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn (finiteHermitianRealTraceAdd H K)
+i j : ι
+⊢ star ((1 / 2) • ↑A j i) + star ((1 / 2) • ↑B j i) = (1 / 2) • ↑A i j + (1 / 2) • ↑B i j
+info: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:184:10: Try this: ring_nf
+error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:177:9: unsolved goals
+case a
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+R : FiniteDensityDomainAffineReadout ι
+hn : 0 < ↑(Fintype.card ι)
+H K : FiniteHermitianRealTraceMatrix ι
+τ : FiniteGeneralDensityState ι := finiteDensityMaximallyMixedState hn
+A : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn H
+B : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn K
+D : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn (finiteHermitianRealTraceAdd H K)
+M : FiniteTraceOneHermitianMatrix ι := ⟨(1 / 2) • ↑A + (1 / 2) • ↑B, ⋯⟩
+hM :
+  finiteDensityAffineExtendedReadout R hn ⟨↑(1 / 2) • ↑A + ↑(1 - 1 / 2) • ↑B, ⋯⟩ =
+    1 / 2 * finiteDensityAffineExtendedReadout R hn A + (1 - 1 / 2) * finiteDensityAffineExtendedReadout R hn B
+hM' :
+  finiteDensityAffineExtendedReadout R hn M =
+    1 / 2 * finiteDensityAffineExtendedReadout R hn A + 1 / 2 * finiteDensityAffineExtendedReadout R hn B
+i j : ι
+⊢ star (2 • ↑M j i) - τ.matrix i j = -τ.matrix i j + 2 • ↑M i j
+info: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:195:4: Try this: ring_nf
+error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:189:24: unsolved goals
+case a.a
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+R : FiniteDensityDomainAffineReadout ι
+hn : 0 < ↑(Fintype.card ι)
+H K : FiniteHermitianRealTraceMatrix ι
+τ : FiniteGeneralDensityState ι := finiteDensityMaximallyMixedState hn
+A : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn H
+B : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn K
+D : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn (finiteHermitianRealTraceAdd H K)
+M : FiniteTraceOneHermitianMatrix ι := ⟨(1 / 2) • ↑A + (1 / 2) • ↑B, ⋯⟩
+hM :
+  finiteDensityAffineExtendedReadout R hn ⟨↑(1 / 2) • ↑A + ↑(1 - 1 / 2) • ↑B, ⋯⟩ =
+    1 / 2 * finiteDensityAffineExtendedReadout R hn A + (1 - 1 / 2) * finiteDensityAffineExtendedReadout R hn B
+hM' :
+  finiteDensityAffineExtendedReadout R hn M =
+    1 / 2 * finiteDensityAffineExtendedReadout R hn A + 1 / 2 * finiteDensityAffineExtendedReadout R hn B
+i j : ι
+⊢ H.matrix i j + K.matrix i j + ↑(1 + (-H.traceReal - K.traceReal)) • (finiteDensityMaximallyMixedState hn).matrix i j =
+    2 •
+        ((1 / 2) • (H.matrix i j + ↑(1 - H.traceReal) • (finiteDensityMaximallyMixedState hn).matrix i j) +
+          (1 / 2) • (K.matrix i j + ↑(1 - K.traceReal) • (finiteDensityMaximallyMixedState hn).matrix i j)) -
+      (finiteDensityMaximallyMixedState hn).matrix i j
+info: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:239:10: Try this: ring_nf
+error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:232:9: unsolved goals
 case a
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -886,12 +915,10 @@ H : FiniteHermitianRealTraceMatrix ι
 A : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn H
 B : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn (finiteHermitianRealTraceSMul r H)
 i j : ι
-⊢ ((starRingEnd ℂ) ((finiteDensityMaximallyMixedState hn).matrix j i) =
-        (finiteDensityMaximallyMixedState hn).matrix i j ∨
-      1 - ↑H.traceReal = 0) ∨
-    r = 0
-info: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:232:10: Try this: ring_nf
-[x] error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:227:9: unsolved goals
+⊢ star (↑r • ↑A j i) + star (↑(1 - r) • τ.matrix j i) = ↑r • ↑A i j + ↑(1 - r) • τ.matrix i j
+info: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:250:4: Try this: ring_nf
+error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:244:20: unsolved goals
+case a.a
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -902,37 +929,11 @@ H : FiniteHermitianRealTraceMatrix ι
 τ : FiniteGeneralDensityState ι := finiteDensityMaximallyMixedState hn
 A : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn H
 B : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn (finiteHermitianRealTraceSMul r H)
-⊢ 1 - ↑r + (↑r * ↑H.traceReal - ↑r * ↑H.traceReal * (finiteDensityMaximallyMixedState hn).matrix.trace) +
-      ↑r * (finiteDensityMaximallyMixedState hn).matrix.trace =
-    1
-[x] error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:250:2: linarith failed to find a contradiction
-case h1.h
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-R : FiniteDensityDomainAffineReadout ι
-hn : 0 < ↑(Fintype.card ι)
-r : ℝ
-H : FiniteHermitianRealTraceMatrix ι
-τ : FiniteGeneralDensityState ι := finiteDensityMaximallyMixedState hn
-A : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn H
-B : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn (finiteHermitianRealTraceSMul r H)
-hB : B = ⟨↑r • ↑A + ↑(1 - r) • τ.matrix, ⋯⟩
-hτ : finiteDensityAffineExtendedReadout R hn ⟨τ.matrix, ⋯⟩ = R.value τ
-hAffine :
-  finiteDensityAffineExtendedReadout R hn B = r * finiteDensityAffineExtendedReadout R hn A + (1 - r) * R.value τ
-a✝ :
-  finiteDensityAffineExtendedReadout R hn
-        ⟨r • H.matrix + (1 - ↑r * ↑H.traceReal) • (finiteDensityMaximallyMixedState hn).matrix, ⋯⟩ -
-      (1 - r * H.traceReal) * R.value (finiteDensityMaximallyMixedState hn) <
-    r *
-      (finiteDensityAffineExtendedReadout R hn
-          ⟨H.matrix + (1 - ↑H.traceReal) • (finiteDensityMaximallyMixedState hn).matrix, ⋯⟩ -
-        (1 - H.traceReal) * R.value (finiteDensityMaximallyMixedState hn))
-⊢ False failed
+i j : ι
+⊢ ↑r • H.matrix i j + ↑(1 - r * H.traceReal) • (finiteDensityMaximallyMixedState hn).matrix i j =
+    ↑r • (H.matrix i j + ↑(1 - H.traceReal) • (finiteDensityMaximallyMixedState hn).matrix i j) +
+      ↑(1 - r) • (finiteDensityMaximallyMixedState hn).matrix i j
 error: Lean exited with code 1
 Some required builds logged failures:
 - CRPCRD.FiniteHermitianRealLinearReadout
 error: build failed
-
-Repair status — 2026-12-24: all eight reported failures in FiniteHermitianRealLinearReadout were addressed by proof restructuring. The two trace-field goals were normalized from complex scalar actions to multiplication; density agreement now rewrites the normalized density representative directly; the midpoint affine identity is inferred without expected-type unification; the additivity proof uses targeted matrix-entry and trace reductions instead of broad unfolding; and the scalar-homogeneity proof rewrites with the affine identity before ring normalization. The two Hermitian-entry goals now use the Hermitian properties of the already packaged trace-one matrices, avoiding simplifier case splits from expanding the maximally mixed state. Downstream complexification, density-agreement, effect, and POVM uses were reviewed; no declaration statements or definitions were changed. Original paper Section 8.4, Theorem 8.17 (PDF p. 17) was cross-checked: this module is the real-linear Hermitian-space extension stage, not by itself the full effect-representation conclusion. No direct Claude consultation was available. Lean 4.19.0 / Mathlib 4.19.0 build was not run; this repair is UNVERIFIED.
