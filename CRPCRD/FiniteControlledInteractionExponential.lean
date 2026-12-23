@@ -80,14 +80,6 @@ theorem finiteControlledInteractionGenerator_eq_blockDiagonal
     ← Matrix.blockDiagonal_smul]
   rfl
 
-set_option maxHeartbeats 5000000 in
-private theorem finiteControlled_product_exp_eval
-    (A : ι → Matrix ε ε ℂ) (i : ι) :
-    (NormedSpace.exp ℂ A) i = NormedSpace.exp ℂ (A i) := by
-  exact NormedSpace.map_exp ℂ
-    (Pi.evalRingHom (fun _ : ι => Matrix ε ε ℂ) i)
-    (continuous_apply i) A
-
 /-- The exponential of the full interaction generator is precisely
 the controlled block propagator. This is the finite-matrix identity
 corresponding to equation (70) of Proposition 8.23. -/
@@ -98,10 +90,7 @@ theorem finiteControlledInteraction_exponential_eq_blockPropagator
   rw [finiteControlledInteractionGenerator_eq_blockDiagonal,
     finiteControlledBlockPropagator,
     Matrix.exp_blockDiagonal]
-  apply congrArg Matrix.blockDiagonal
-  funext i
-  exact finiteControlled_product_exp_eval
-    (finiteControlledConditionalGenerator D) i
+  rfl
 
 /-- The full interaction Hamiltonian is Hermitian. -/
 theorem finiteControlledInteractionHamiltonian_hermitian
