@@ -657,7 +657,7 @@ warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:73:0: automa
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype ι] [Fintype ε] [DecidableEq ε] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:93:2: tactic 'rfl' failed, the left-hand side
+[x] error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:93:2: tactic 'rfl' failed, the left-hand side
   Matrix.blockDiagonal (NormedSpace.exp ℂ (finiteControlledConditionalGenerator D))
 is not definitionally equal to the right-hand side
   Matrix.blockDiagonal fun i => finiteControlledConditionalPropagator D i
@@ -696,7 +696,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [DecidableEq
   K] [Fintype R] [DecidableEq R] [Fintype D] [DecidableEq D] [Fintype I] [DecidableEq I] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:158:15: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:158:15: unsolved goals
 D : Type u_3
 I : Type u_4
 inst✝³ : Fintype D
@@ -705,7 +705,7 @@ inst✝¹ : Fintype I
 inst✝ : DecidableEq I
 u : D → I
 ⊢ 1 * star 1 = 1
-error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:148:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:148:2: unsolved goals
 case pos.calc.step
 D : Type u_3
 I : Type u_4
@@ -715,7 +715,7 @@ inst✝¹ : Fintype I
 inst✝ : DecidableEq I
 u : D → I
 ⊢ 1 = if u = u then 1 else 0
-error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:169:15: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:169:15: unsolved goals
 D : Type u_3
 I : Type u_4
 inst✝³ : Fintype D
@@ -725,7 +725,7 @@ inst✝ : DecidableEq I
 u v : D → I
 huv : ¬u = v
 ⊢ (if u = u then 1 else 0) * star 0 = 0
-error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:160:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:160:2: unsolved goals
 case neg.calc.step
 D : Type u_3
 I : Type u_4
@@ -736,7 +736,7 @@ inst✝ : DecidableEq I
 u v : D → I
 huv : ¬u = v
 ⊢ 0 = if u = v then 1 else 0
-error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:224:13: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:224:13: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ∑ k, finiteFragmentwiseRetainedBranchVector P k a * star (finiteFragmentwiseRetainedBranchVector P k b)
 case a
 K : Type u_1
@@ -906,7 +906,7 @@ error: Lean exited with code 1
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineShiftExistence.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineShiftExistence.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineShiftExistence.c --json
 warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:146:4: 'push_cast' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:178:46: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:178:46: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
