@@ -452,7 +452,133 @@ warning: .\.\.\.\CRPCRD\FiniteGeneralMixedInstrument.lean:187:0: automatically i
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq ι] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6773/6809] Replayed CRPCRD.FiniteGeneralKrausInstrument
+⚠ [6774/6809] Replayed CRPCRD.FiniteDensityAffineExtension
+warning: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:42:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteDensityAffine_posSemidef_real_smul':
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+info: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:99:27: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ k ∈ s, (w k : ℂ) • (ρ k).matrix
+warning: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:219:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6775/6809] Replayed CRPCRD.FiniteDensityAffineLastWeight
+warning: .\.\.\.\CRPCRD\FiniteDensityAffineLastWeight.lean:45:5: unused variable `htail_weight`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: .\.\.\.\CRPCRD\FiniteDensityAffineLastWeight.lean:65:6: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\FiniteDensityAffineLastWeight.lean:65:6: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [6778/6809] Replayed CRPCRD.FinitePureVectorDensity
+warning: .\.\.\.\CRPCRD\FinitePureVectorDensity.lean:27:0: automatically included section variable(s) unused in theorem 'CRPCRD.finitePureVector_dotProduct_eq_normSq':
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\CRPCRD\FinitePureVectorDensity.lean:47:0: automatically included section variable(s) unused in theorem 'CRPCRD.finitePureVector_normSq_pos':
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6780/6809] Replayed CRPCRD.FinitePointerSpectrumBroadcast
+warning: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:128:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteControlledPointerMatrix_offBlock_zero':
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:154:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteEnvironmentRecords_perfectly_distinguishable_of_orthogonal':
+  [DecidableEq ε]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ε] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6781/6809] Replayed CRPCRD.FiniteControlledInteractionExponential
+warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:73:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteControlledInteractionGenerator_eq_blockDiagonal':
+  [Fintype ι]
+  [Fintype ε]
+  [DecidableEq ε]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype ε] [DecidableEq ε] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:103:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteControlledInteractionHamiltonian_hermitian':
+  [Fintype ι]
+  [Fintype ε]
+  [DecidableEq ε]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype ε] [DecidableEq ε] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:109:2: 'congr 1' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:123:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6782/6809] Replayed CRPCRD.FinitePureBranchingBroadcast
+warning: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:154:8: automatically included section variable(s) unused in theorem '_private.CRPCRD.FinitePureBranchingBroadcast.0.CRPCRD.finitePureRetainedBranchVector_norm':
+  [DecidableEq H]
+  [DecidableEq D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq H] [DecidableEq D] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:193:8: automatically included section variable(s) unused in theorem '_private.CRPCRD.FinitePureBranchingBroadcast.0.CRPCRD.finitePureSpectrumBroadcastMatrix_entry':
+  [DecidableEq H]
+  [DecidableEq D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq H] [DecidableEq D] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:269:0: automatically included section variable(s) unused in theorem 'CRPCRD.finitePureSpectrumBroadcast_positive':
+  [DecidableEq H]
+  [DecidableEq D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq H] [DecidableEq D] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6783/6809] Replayed CRPCRD.PurePowerClosureAndFermatBoundary
+warning: .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean:41:15: unused variable `hx`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6788/6809] Replayed CRPCRD.FiniteQubitPauliCommutation
+warning: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:38:47: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:38:47: 'ring_nf' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [6790/6809] Replayed CRPCRD.FiniteQubitSU2Action
+warning: .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean:115:53: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6791/6809] Replayed CRPCRD.FiniteQubitTensorSU2Action
+warning: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:148:7: unused variable `j`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6792/6809] Replayed CRPCRD.FiniteQubitLadderOperators
+info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:166:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ i ∈ l₁.support, l₁ i * finiteQubitWeightBasisVector i x.1
+info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:168:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ i ∈ l₂.support, l₂ i * finiteQubitWeightBasisVector i x.1
+info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:173:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ i ∈ l₁.support, l₁ i * finiteQubitWeightBasisVector i x.1
+info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:188:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ i ∈ l₂.support, l₂ i * finiteQubitWeightBasisVector i x.1
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:597:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:588:2: 'change
+  (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)), star (v x) * v x).re =
+    ∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)), ((v x).re ^ 2 + (v x).im ^ 2)' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:811:2: 'change x (A (B (j, b))) ≠ x (A (j, b))' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2935:30: try 'simp at hcount' instead of 'simpa using hcount'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2937:30: try 'simp at hcount' instead of 'simpa using hcount'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3172:5: unused variable `hij`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3579:4: try 'simp at hmem' instead of 'simpa using hmem'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3865:10: unused variable `outsideWord`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4054:20: unused variable `hw`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4243:10: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4376:8: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4856:8: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [6793/6809] Replayed CRPCRD.FiniteGeneralKrausInstrument
 warning: .\.\.\.\CRPCRD\FiniteGeneralKrausInstrument.lean:47:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteGeneralKrausInstrumentEffect_sum':
   [DecidableEq κ]
   [DecidableEq α]
@@ -498,7 +624,7 @@ warning: .\.\.\.\CRPCRD\FiniteGeneralKrausInstrument.lean:280:0: automatically i
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq κ] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6774/6809] Replayed CRPCRD.FiniteGeneralNaimarkIsometry
+⚠ [6794/6809] Replayed CRPCRD.FiniteGeneralNaimarkIsometry
 warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:33:8: automatically included section variable(s) unused in theorem '_private.CRPCRD.FiniteGeneralNaimarkIsometry.0.CRPCRD.finiteGeneralNaimarkVector_normSq':
   [DecidableEq ι]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -536,29 +662,12 @@ warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:701:5: unused variable
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:701:16: unused variable `a₀`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6776/6809] Replayed CRPCRD.FiniteDensityAffineExtension
-warning: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:42:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteDensityAffine_posSemidef_real_smul':
-  [DecidableEq ι]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [DecidableEq ι] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-info: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:99:27: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
-∑ k ∈ s, (w k : ℂ) • (ρ k).matrix
-warning: .\.\.\.\CRPCRD\FiniteDensityAffineExtension.lean:219:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6777/6809] Replayed CRPCRD.FiniteDensityAffineLastWeight
-warning: .\.\.\.\CRPCRD\FiniteDensityAffineLastWeight.lean:45:5: unused variable `htail_weight`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-warning: .\.\.\.\CRPCRD\FiniteDensityAffineLastWeight.lean:65:6: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\FiniteDensityAffineLastWeight.lean:65:6: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6780/6809] Replayed CRPCRD.FiniteDensityAffineReadoutFiniteSum
+⚠ [6797/6809] Replayed CRPCRD.FiniteDensityAffineReadoutFiniteSum
 warning: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:212:49: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:212:49: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6783/6809] Replayed CRPCRD.FiniteDensityAffineShiftExistence
+⚠ [6798/6809] Replayed CRPCRD.FiniteDensityAffineShiftExistence
 warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:146:4: 'push_cast' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:194:37: this tactic is never executed
@@ -577,67 +686,7 @@ warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:284:6: this tacti
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:284:6: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6784/6809] Replayed CRPCRD.FinitePureVectorDensity
-warning: .\.\.\.\CRPCRD\FinitePureVectorDensity.lean:27:0: automatically included section variable(s) unused in theorem 'CRPCRD.finitePureVector_dotProduct_eq_normSq':
-  [DecidableEq ι]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [DecidableEq ι] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: .\.\.\.\CRPCRD\FinitePureVectorDensity.lean:47:0: automatically included section variable(s) unused in theorem 'CRPCRD.finitePureVector_normSq_pos':
-  [DecidableEq ι]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [DecidableEq ι] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6786/6809] Replayed CRPCRD.FinitePointerSpectrumBroadcast
-warning: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:128:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteControlledPointerMatrix_offBlock_zero':
-  [Fintype ι]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype ι] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:154:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteEnvironmentRecords_perfectly_distinguishable_of_orthogonal':
-  [DecidableEq ε]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [DecidableEq ε] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6787/6809] Replayed CRPCRD.FiniteControlledInteractionExponential
-warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:73:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteControlledInteractionGenerator_eq_blockDiagonal':
-  [Fintype ι]
-  [Fintype ε]
-  [DecidableEq ε]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype ι] [Fintype ε] [DecidableEq ε] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:103:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteControlledInteractionHamiltonian_hermitian':
-  [Fintype ι]
-  [Fintype ε]
-  [DecidableEq ε]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype ι] [Fintype ε] [DecidableEq ε] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:109:2: 'congr 1' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:123:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6788/6809] Replayed CRPCRD.FinitePureBranchingBroadcast
-warning: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:154:8: automatically included section variable(s) unused in theorem '_private.CRPCRD.FinitePureBranchingBroadcast.0.CRPCRD.finitePureRetainedBranchVector_norm':
-  [DecidableEq H]
-  [DecidableEq D]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [DecidableEq H] [DecidableEq D] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:193:8: automatically included section variable(s) unused in theorem '_private.CRPCRD.FinitePureBranchingBroadcast.0.CRPCRD.finitePureSpectrumBroadcastMatrix_entry':
-  [DecidableEq H]
-  [DecidableEq D]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [DecidableEq H] [DecidableEq D] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:269:0: automatically included section variable(s) unused in theorem 'CRPCRD.finitePureSpectrumBroadcast_positive':
-  [DecidableEq H]
-  [DecidableEq D]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [DecidableEq H] [DecidableEq D] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6789/6809] Replayed CRPCRD.FiniteFragmentwiseBroadcast
+⚠ [6799/6809] Replayed CRPCRD.FiniteFragmentwiseBroadcast
 warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:65:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwise_discarded_tensor_records_orthogonal':
   [DecidableEq K]
   [Fintype R]
@@ -785,104 +834,46 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [DecidableEq
   K] [Fintype R] [DecidableEq R] [Fintype D] [DecidableEq D] [Fintype I] [DecidableEq I] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6790/6809] Replayed CRPCRD.PurePowerClosureAndFermatBoundary
-warning: .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean:41:15: unused variable `hx`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6795/6809] Replayed CRPCRD.FiniteQubitPauliCommutation
-warning: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:38:47: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:38:47: 'ring_nf' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6797/6809] Replayed CRPCRD.FiniteQubitSU2Action
-warning: .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean:115:53: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6798/6809] Replayed CRPCRD.FiniteQubitTensorSU2Action
-warning: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:148:7: unused variable `j`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6799/6809] Replayed CRPCRD.FiniteQubitLadderOperators
-info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:166:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
-∑ i ∈ l₁.support, l₁ i * finiteQubitWeightBasisVector i x.1
-info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:168:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
-∑ i ∈ l₂.support, l₂ i * finiteQubitWeightBasisVector i x.1
-info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:173:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
-∑ i ∈ l₁.support, l₁ i * finiteQubitWeightBasisVector i x.1
-info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:188:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
-∑ i ∈ l₂.support, l₂ i * finiteQubitWeightBasisVector i x.1
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:597:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:588:2: 'change
-  (∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)), star (v x) * v x).re =
-    ∑ x ∈ (Finset.univ : Finset (FiniteQubitBitString n)), ((v x).re ^ 2 + (v x).im ^ 2)' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:811:2: 'change x (A (B (j, b))) ≠ x (A (j, b))' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2935:30: try 'simp at hcount' instead of 'simpa using hcount'
-note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:2937:30: try 'simp at hcount' instead of 'simpa using hcount'
-note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3172:5: unused variable `hij`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3579:4: try 'simp at hmem' instead of 'simpa using hmem'
-note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:3865:10: unused variable `outsideWord`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4054:20: unused variable `hw`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4243:10: try 'simp' instead of 'simpa'
-note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4376:8: try 'simp' instead of 'simpa'
-note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4856:8: try 'simp' instead of 'simpa'
-note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-✖ [6800/6809] Building CRPCRD.FiniteDensityCommonShift
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityCommonShift.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityCommonShift.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityCommonShift.c --json
-[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:181:4: ring failed, ring expressions not equal
+✖ [6802/6809] Building CRPCRD.FiniteDensityAffineRealExtension
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineRealExtension.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineRealExtension.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineRealExtension.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineRealExtension.c --json
+error: .\.\.\.\CRPCRD\FiniteDensityAffineRealExtension.lean:55:8: ring failed, ring expressions not equal
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
-A B : Matrix ι ι ℂ
-hA : A.IsHermitian
-hB : B.IsHermitian
-htraceA : A.trace = 1
-htraceB : B.trace = 1
+R : FiniteDensityDomainAffineReadout ι
+ρA ρB ρC : FiniteGeneralDensityState ι
 r : ℝ
-hn : 0 < ↑(Fintype.card ι)
-τ : FiniteGeneralDensityState ι := finiteDensityMaximallyMixedState hn
-n : ℝ := ↑(Fintype.card ι)
-C : Matrix ι ι ℂ := ↑r • A + ↑(1 - r) • B
-hC : C.IsHermitian
-htraceC : C.trace = 1
-WA : FiniteDensityAffineShiftWitness A (finiteDensityMaximallyMixedState hn) ↑(Fintype.card ι) :=
-  finiteDensityAffineShiftWitness_exists A hA htraceA hn
-WB : FiniteDensityAffineShiftWitness B (finiteDensityMaximallyMixedState hn) ↑(Fintype.card ι) :=
-  finiteDensityAffineShiftWitness_exists B hB htraceB hn
-WC : FiniteDensityAffineShiftWitness C (finiteDensityMaximallyMixedState hn) ↑(Fintype.card ι) :=
-  finiteDensityAffineShiftWitness_exists C hC htraceC hn
-s : ℝ := WA.shift + WB.shift + WC.shift
-hsA : WA.shift ≤ s
-hsB : WB.shift ≤ s
-hsC : WC.shift ≤ s
-hs : 0 ≤ s
-WAs : FiniteDensityAffineShiftWitness A τ n := finiteDensityAffineShiftWitness_raise τ n s ⋯ WA hsA
-WBs : FiniteDensityAffineShiftWitness B τ n := finiteDensityAffineShiftWitness_raise τ n s ⋯ WB hsB
-WCs : FiniteDensityAffineShiftWitness C τ n := finiteDensityAffineShiftWitness_raise τ n s ⋯ WC hsC
-hWAsShift : WAs.shift = s
-hWBsShift : WBs.shift = s
-hWCsShift : WCs.shift = s
-hn0 : 0 < n
-hns : 0 ≤ n * s
-hdenPos : 0 < 1 + n * s
-hden : 1 + n * s ≠ 0
+hrel : ρC.matrix = ↑r • ρA.matrix + ↑(1 - r) • ρB.matrix
+hr0 : 0 ≤ r
+hr1 : ¬r ≤ 1
+hr : 1 < r
+ht0 : 0 ≤ 1 / r
+ht1 : 1 / r ≤ 1
 i j : ι
-hc : ↑r * A i j + (1 - ↑r) * B i j = (1 + ↑n * ↑s) * WCs.state.matrix i j - ↑n * ↑s * τ.matrix i j
-ha : A i j = (1 + ↑n * ↑s) * WAs.state.matrix i j - ↑n * ↑s * τ.matrix i j
-hb : B i j = (1 + ↑n * ↑s) * WBs.state.matrix i j - ↑n * ↑s * τ.matrix i j
-hmul : (1 + ↑n * ↑s) * (WCs.state.matrix i j - ↑r * WAs.state.matrix i j - (1 - ↑r) * WBs.state.matrix i j) = 0
-hdiff : WCs.state.matrix i j - ↑r * WAs.state.matrix i j - (1 - ↑r) * WBs.state.matrix i j = 0
-⊢ -(↑1 * WBs.state.matrix i j) + WBs.state.matrix i j = 0
+⊢ ρA.matrix i j * ↑r - ↑r * ρB.matrix i j + (↑r)⁻¹ * (↑r • ρA.matrix + ↑(1 - r) • ρB.matrix) i j +
+        (-((↑r)⁻¹ * ρC.matrix i j) - ρC.matrix i j) +
+      ρB.matrix i j =
+    0
+error: .\.\.\.\CRPCRD\FiniteDensityAffineRealExtension.lean:75:6: ring failed, ring expressions not equal
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+R : FiniteDensityDomainAffineReadout ι
+ρA ρB ρC : FiniteGeneralDensityState ι
+r : ℝ
+hrel : ρC.matrix = ↑r • ρA.matrix + ↑(1 - r) • ρB.matrix
+hr0 : ¬0 ≤ r
+hr : r < 0
+hden : 0 < 1 - r
+ht0 : 0 ≤ 1 / (1 - r)
+ht1 : 1 / (1 - r) ≤ 1
+i j : ι
+⊢ ρB.matrix i j + ((1 - ↑r)⁻¹ * (↑r • ρA.matrix + ↑(1 - r) • ρB.matrix) i j - (1 - ↑r)⁻¹ * ρC.matrix i j * 2) +
+      ((1 - ↑r)⁻¹ * ρA.matrix i j - ρA.matrix i j) =
+    0
+error: .\.\.\.\CRPCRD\FiniteDensityAffineRealExtension.lean:98:12: no goals to be solved
+error: .\.\.\.\CRPCRD\FiniteDensityAffineRealExtension.lean:111:4: no goals to be solved
 error: Lean exited with code 1
 Some required builds logged failures:
-- CRPCRD.FiniteDensityCommonShift
+- CRPCRD.FiniteDensityAffineRealExtension
 error: build failed
-
-Repair status — 2026-12-24: the single current FiniteDensityCommonShift source-error entry at line 181 was marked [x]. The residual goal was caused by an unreduced real-to-complex cast of the scalar one; the proof now normalizes scalar numerals before deriving the affine matrix identity from hdiff. The witness-raising proof and downstream common-shift witness/readout consumers were inspected; theorem statements and definitions were not changed. Lean 4.19.0 / Mathlib 4.19.0 build verification was not run. [UNVERIFIED]
