@@ -1009,3 +1009,5 @@ Some required builds logged failures:
 - CRPCRD.FiniteFragmentwiseBroadcast
 - CRPCRD.FiniteDensityCommonShift
 error: build failed
+
+Repair status — 2026-12-23: the 13 source-error entries marked [x] have corresponding code edits committed. Lean 4.19.0 / Mathlib 4.19.0 build verification was not run. [UNVERIFIED]
