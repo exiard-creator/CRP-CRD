@@ -178,6 +178,7 @@ noncomputable def finiteDensityAffineShiftWitness_exists
             (s : ℂ) * (Fintype.card ι : ℂ) := by
               simp [B, Matrix.trace, Matrix.add_apply, Matrix.smul_apply,
                 Matrix.one_apply, Finset.sum_add_distrib, nsmul_eq_mul]
+              ring
       _ = (d : ℂ) := by
             rw [htrace]
             simp [d, n]
