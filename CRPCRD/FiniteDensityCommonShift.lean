@@ -30,9 +30,10 @@ def finiteDensityAffineShiftWitness_raise
   have hs0 : 0 ≤ s := le_trans W.shift_nonneg hs
   have hns : 0 ≤ n * s := mul_nonneg hn.le hs0
   have hden : 0 < 1 + n * s := by linarith
-  have hnW : 0 ≤ n * W.shift :=
-    mul_nonneg hn.le W.shift_nonneg
-  have hnum : 0 < 1 + n * W.shift := by linarith
+  have hnum : 0 < 1 + n * W.shift := by
+    have hnW : 0 ≤ n * W.shift :=
+      mul_nonneg hn.le W.shift_nonneg
+    linarith
   have hα0 :
       0 ≤ (1 + n * W.shift) / (1 + n * s) :=
     div_nonneg (le_of_lt hnum) (le_of_lt hden)
