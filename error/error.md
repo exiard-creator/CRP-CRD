@@ -838,8 +838,7 @@ note: this linter can be disabled with `set_option linter.unnecessarySimpa false
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteHermitianRealLinearReadout.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteHermitianRealLinearReadout.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteHermitianRealLinearReadout.c --json
 warning: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:102:5: unused variable `R`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-info: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:162:8: Try this: ring_nf
-[x] error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:156:7: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:156:7: unsolved goals
 case a
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -852,9 +851,8 @@ A : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn H
 B : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn K
 D : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn (finiteHermitianRealTraceAdd H K)
 i j : ι
-⊢ star ((1 / 2) • ↑A j i) + star ((1 / 2) • ↑B j i) = (1 / 2) • ↑A i j + (1 / 2) • ↑B i j
-info: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:184:10: Try this: ring_nf
-[x] error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:177:9: unsolved goals
+⊢ star ↑(1 / 2) • ↑A i j + star ↑(1 / 2) • ↑B i j = ↑(1 / 2) • ↑A i j + ↑(1 / 2) • ↑B i j
+error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:176:9: unsolved goals
 case a
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -866,7 +864,7 @@ H K : FiniteHermitianRealTraceMatrix ι
 A : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn H
 B : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn K
 D : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn (finiteHermitianRealTraceAdd H K)
-M : FiniteTraceOneHermitianMatrix ι := ⟨(1 / 2) • ↑A + (1 / 2) • ↑B, ⋯⟩
+M : FiniteTraceOneHermitianMatrix ι := ⟨↑(1 / 2) • ↑A + ↑(1 / 2) • ↑B, ⋯⟩
 hM :
   finiteDensityAffineExtendedReadout R hn ⟨↑(1 / 2) • ↑A + ↑(1 - 1 / 2) • ↑B, ⋯⟩ =
     1 / 2 * finiteDensityAffineExtendedReadout R hn A + (1 - 1 / 2) * finiteDensityAffineExtendedReadout R hn B
@@ -874,35 +872,8 @@ hM' :
   finiteDensityAffineExtendedReadout R hn M =
     1 / 2 * finiteDensityAffineExtendedReadout R hn A + 1 / 2 * finiteDensityAffineExtendedReadout R hn B
 i j : ι
-⊢ star (2 • ↑M j i) - τ.matrix i j = -τ.matrix i j + 2 • ↑M i j
-info: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:195:4: Try this: ring_nf
-[x] error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:189:24: unsolved goals
-case a.a
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-R : FiniteDensityDomainAffineReadout ι
-hn : 0 < ↑(Fintype.card ι)
-H K : FiniteHermitianRealTraceMatrix ι
-τ : FiniteGeneralDensityState ι := finiteDensityMaximallyMixedState hn
-A : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn H
-B : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn K
-D : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn (finiteHermitianRealTraceAdd H K)
-M : FiniteTraceOneHermitianMatrix ι := ⟨(1 / 2) • ↑A + (1 / 2) • ↑B, ⋯⟩
-hM :
-  finiteDensityAffineExtendedReadout R hn ⟨↑(1 / 2) • ↑A + ↑(1 - 1 / 2) • ↑B, ⋯⟩ =
-    1 / 2 * finiteDensityAffineExtendedReadout R hn A + (1 - 1 / 2) * finiteDensityAffineExtendedReadout R hn B
-hM' :
-  finiteDensityAffineExtendedReadout R hn M =
-    1 / 2 * finiteDensityAffineExtendedReadout R hn A + 1 / 2 * finiteDensityAffineExtendedReadout R hn B
-i j : ι
-⊢ H.matrix i j + K.matrix i j + ↑(1 + (-H.traceReal - K.traceReal)) • (finiteDensityMaximallyMixedState hn).matrix i j =
-    2 •
-        ((1 / 2) • (H.matrix i j + ↑(1 - H.traceReal) • (finiteDensityMaximallyMixedState hn).matrix i j) +
-          (1 / 2) • (K.matrix i j + ↑(1 - K.traceReal) • (finiteDensityMaximallyMixedState hn).matrix i j)) -
-      (finiteDensityMaximallyMixedState hn).matrix i j
-info: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:239:10: Try this: ring_nf
-[x] error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:232:9: unsolved goals
+⊢ star ↑2 • ↑M i j - τ.matrix i j = ↑2 • ↑M i j - τ.matrix i j
+error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:231:9: unsolved goals
 case a
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -915,27 +886,8 @@ H : FiniteHermitianRealTraceMatrix ι
 A : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn H
 B : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn (finiteHermitianRealTraceSMul r H)
 i j : ι
-⊢ star (↑r • ↑A j i) + star (↑(1 - r) • τ.matrix j i) = ↑r • ↑A i j + ↑(1 - r) • τ.matrix i j
-info: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:250:4: Try this: ring_nf
-[x] error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:244:20: unsolved goals
-case a.a
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-R : FiniteDensityDomainAffineReadout ι
-hn : 0 < ↑(Fintype.card ι)
-r : ℝ
-H : FiniteHermitianRealTraceMatrix ι
-τ : FiniteGeneralDensityState ι := finiteDensityMaximallyMixedState hn
-A : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn H
-B : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn (finiteHermitianRealTraceSMul r H)
-i j : ι
-⊢ ↑r • H.matrix i j + ↑(1 - r * H.traceReal) • (finiteDensityMaximallyMixedState hn).matrix i j =
-    ↑r • (H.matrix i j + ↑(1 - H.traceReal) • (finiteDensityMaximallyMixedState hn).matrix i j) +
-      ↑(1 - r) • (finiteDensityMaximallyMixedState hn).matrix i j
+⊢ star ↑r • ↑A i j + star ↑(1 - r) • τ.matrix i j = ↑r • ↑A i j + ↑(1 - r) • τ.matrix i j
 error: Lean exited with code 1
 Some required builds logged failures:
 - CRPCRD.FiniteHermitianRealLinearReadout
 error: build failed
-
-Repair status — 2026-12-24 (follow-up): the five repeated unsolved goals in FiniteHermitianRealLinearReadout were caused by leaving scalar actions opaque to star and ring normalization. The Hermitian-entry proofs now use Mathlib's StarModule.star_smul together with Complex.conj_ofReal and the existing Hermitian-entry facts. The midpoint and doubled-midpoint scalars are written as complexifications of real scalars so conjugation is definitionally the real scalar case. The two matrix-entry identities now reduce scalar actions with smul_eq_mul and normalize casts before ring. Downstream complexification and density-agreement call sites were inspected; theorem statements and definitions are unchanged. The original paper's Section 8.4 / Theorem 8.17 (PDF p. 17) was checked; this module supplies the real-linear Hermitian-space stage in that representation argument. No direct Claude consultation was available. Lean 4.19.0 / Mathlib 4.19.0 build was not run; this repair is UNVERIFIED.
