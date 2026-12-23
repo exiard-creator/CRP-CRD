@@ -89,7 +89,7 @@ theorem finiteDensityCommonShift_witnesses
       ((r : ℂ) • A + ((1 - r : ℝ) : ℂ) • B) =
         ((1 + (Fintype.card ι : ℝ) * s : ℝ) : ℂ) • ρC.matrix -
           (((Fintype.card ι : ℝ) * s : ℝ) : ℂ) • τ.matrix := by
-    rw [← hrealComplex r A, ← hrealComplex (1 - r) B] at hCeq
+    rw [hrealComplex r A, hrealComplex (1 - r) B] at hCeq
     ext i j
     have hij := congrArg (fun M : Matrix ι ι ℂ => M i j) hCeq
     simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply,
