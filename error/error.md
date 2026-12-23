@@ -2,7 +2,7 @@
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteHermitianRealLinearReadout.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteHermitianRealLinearReadout.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteHermitianRealLinearReadout.c --json
 warning: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:102:5: unused variable `R`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:170:6: tactic 'rewrite' failed, motive is not type correct:
+[x] error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:170:6: tactic 'rewrite' failed, motive is not type correct:
   fun _a =>
     finiteDensityAffineExtendedReadout R hn ⟨↑(1 / 2) • ↑A + ↑_a • ↑B, ⋯⟩ =
       1 / 2 * finiteDensityAffineExtendedReadout R hn A + _a * finiteDensityAffineExtendedReadout R hn B
