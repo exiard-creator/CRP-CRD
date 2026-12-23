@@ -836,7 +836,7 @@ consider restructuring your `variable` declarations so that the variables are no
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
 ✖ [6800/6809] Building CRPCRD.FiniteDensityCommonShift
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityCommonShift.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityCommonShift.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityCommonShift.c --json
-error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:130:4: type mismatch, term
+[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:130:4: type mismatch, term
   WCs.shift_equation
 after simplification has type
   r • A + ((1 : ℂ) - ↑r) • B =
@@ -846,7 +846,7 @@ but is expected to have type
   r • A + ((1 : ℝ) - r) • B =
     (1 + ↑(Fintype.card ι) * ↑s) • WCs.state.matrix -
       (↑(Fintype.card ι) * ↑s) • (finiteDensityMaximallyMixedState hn).matrix : Prop
-error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:150:6: ring failed, ring expressions not equal
+[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:150:6: ring failed, ring expressions not equal
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -897,7 +897,7 @@ hb : B i j = (1 + ↑n * ↑s) * WBs.state.matrix i j - ↑n * ↑s * τ.matrix 
         (-WBs.state.matrix i j - WBs.state.matrix i j * ↑(1 - r)) +
       (↑(1 - r) * B i j - B i j) =
     0
-error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:157:4: ring failed, ring expressions not equal
+[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:157:4: ring failed, ring expressions not equal
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -947,3 +947,5 @@ error: Lean exited with code 1
 Some required builds logged failures:
 - CRPCRD.FiniteDensityCommonShift
 error: build failed
+
+Repair status — 2026-12-23: the 3 source-error entries marked [x] have corresponding proof-structure edits committed. Lean 4.19.0 / Mathlib 4.19.0 build verification was not run. [UNVERIFIED]
