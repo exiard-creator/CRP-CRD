@@ -58,7 +58,7 @@ def finiteHermitianRealTraceSMul
   trace_eq := by
     rw [Matrix.trace_smul, H.trace_eq]
     push_cast
-    ring
+    simp only [smul_eq_mul]
 
 /-- Normalize a Hermitian matrix to trace one by adding the required
 multiple of the fixed maximally mixed state. The subtype guarantees
@@ -82,6 +82,7 @@ def finiteHermitianRealTraceNormalize
     · rw [Matrix.trace_add, Matrix.trace_smul, H.trace_eq,
         (finiteDensityMaximallyMixedState hn).trace_one]
       push_cast
+      simp only [smul_eq_mul]
       ring
 
 /-- The real-linear extension on Hermitian matrices, defined by
@@ -118,9 +119,10 @@ theorem finiteHermitianRealLinearReadout_eq_on_density
       ⟨ρ.matrix, ρ.positive.isHermitian, 1, by
         simpa using ρ.trace_one⟩ =
       R.value ρ := by
-  simp [finiteHermitianRealLinearReadout,
-    finiteHermitianRealTraceNormalize_density,
-    finiteDensityAffineExtendedReadout_eq_on_density]
+  unfold finiteHermitianRealLinearReadout
+  rw [finiteHermitianRealTraceNormalize_density R hn ρ]
+  rw [finiteDensityAffineExtendedReadout_eq_on_density R hn ρ]
+  simp
 
 /-- The value of the functional on the maximally mixed reference state. -/
 theorem finiteHermitianRealLinearReadout_maximallyMixed
@@ -157,14 +159,17 @@ theorem finiteHermitianRealLinearReadout_add
         simp [Matrix.add_apply, Matrix.smul_apply,
           A.2.1.apply, B.2.1.apply]),
       (by
-        simp [Matrix.trace_add, Matrix.trace_smul,
+        rw [Matrix.trace_add, Matrix.trace_smul, Matrix.trace_smul,
           A.2.2, B.2.2]
-        norm_num)⟩
-  have hM : finiteDensityAffineExtendedReadout R hn M =
-      (1 / 2 : ℝ) * finiteDensityAffineExtendedReadout R hn A +
-      (1 / 2 : ℝ) * finiteDensityAffineExtendedReadout R hn B := by
-    exact finiteDensityAffineExtendedReadout_affine_real
-      R hn A B (1 / 2)
+        push_cast
+        ring)⟩
+  have hM := finiteDensityAffineExtendedReadout_affine_real
+    R hn A B (1 / 2)
+  have hM' :
+      finiteDensityAffineExtendedReadout R hn M =
+        (1 / 2 : ℝ) * finiteDensityAffineExtendedReadout R hn A +
+          (1 / 2 : ℝ) * finiteDensityAffineExtendedReadout R hn B := by
+    simpa only [M] using hM
   have hD : D =
       ⟨(2 : ℂ) • M.1 - τ.matrix,
         (by
@@ -173,14 +178,14 @@ theorem finiteHermitianRealLinearReadout_add
           simp [Matrix.sub_apply, Matrix.smul_apply,
             M.2.1.apply, τ.positive.isHermitian.apply]),
         (by
-          simp [Matrix.trace_sub, Matrix.trace_smul,
+          rw [Matrix.trace_sub, Matrix.trace_smul,
             M.2.2, τ.trace_one]
           norm_num)⟩ := by
     apply Subtype.ext
     ext i j
-    simp [D, M, finiteHermitianRealTraceNormalize,
+    simp only [D, M, A, B, τ, finiteHermitianRealTraceNormalize,
       finiteHermitianRealTraceAdd, Matrix.add_apply,
-      Matrix.sub_apply, Matrix.smul_apply, τ]
+      Matrix.sub_apply, Matrix.smul_apply]
     ring
   have hDA := finiteDensityAffineExtendedReadout_affine_real
     R hn M
@@ -194,12 +199,13 @@ theorem finiteHermitianRealLinearReadout_add
             R.value τ := by
     rw [← hD] at hDA
     rw [hτ] at hDA
+    rw [hM'] at hDA
     norm_num at hDA ⊢
-    nlinarith
+    exact hDA
   rw [finiteHermitianRealLinearReadout, hDvalue]
   rw [finiteHermitianRealLinearReadout,
     finiteHermitianRealLinearReadout]
-  simp [finiteHermitianRealTraceAdd]
+  simp only [finiteHermitianRealTraceAdd]
   ring
 
 /-- The real-linear extension preserves multiplication by every
@@ -220,19 +226,19 @@ theorem finiteHermitianRealLinearReadout_smul
         (by
           apply Matrix.IsHermitian.ext
           intro i j
-          simp [B, A, finiteHermitianRealTraceNormalize,
-            finiteHermitianRealTraceSMul, Matrix.add_apply,
-            Matrix.smul_apply, H.hermitian.apply,
-            τ.positive.isHermitian.apply, Complex.conj_ofReal]),
+          simp only [Matrix.add_apply, Matrix.smul_apply,
+            starRingEnd_apply, star_add, star_mul,
+            Complex.conj_ofReal, A.2.1.apply,
+            τ.positive.isHermitian.apply]
+          ring),
         (by
-          simp [B, A, finiteHermitianRealTraceNormalize,
-            finiteHermitianRealTraceSMul, Matrix.trace_add,
-            Matrix.trace_smul, H.trace_eq, τ.trace_one]
+          simp only [Matrix.trace_add, Matrix.trace_smul,
+            A.2.2, τ.trace_one]
           push_cast
           ring)⟩ := by
     apply Subtype.ext
     ext i j
-    simp [B, A, finiteHermitianRealTraceNormalize,
+    simp only [B, A, τ, finiteHermitianRealTraceNormalize,
       finiteHermitianRealTraceSMul, Matrix.add_apply,
       Matrix.smul_apply]
     ring
@@ -245,9 +251,13 @@ theorem finiteHermitianRealLinearReadout_smul
   rw [hτ] at hAffine
   rw [finiteHermitianRealLinearReadout,
     finiteHermitianRealLinearReadout]
-  simp [finiteHermitianRealTraceSMul,
-    finiteHermitianRealTraceNormalize, hτ]
-  nlinarith [hAffine]
+  change
+    finiteDensityAffineExtendedReadout R hn B -
+        (1 - r * H.traceReal) * R.value τ =
+      r * (finiteDensityAffineExtendedReadout R hn A -
+        (1 - H.traceReal) * R.value τ)
+  rw [hAffine]
+  ring
 
 end
 
