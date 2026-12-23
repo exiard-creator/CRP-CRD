@@ -288,13 +288,25 @@ theorem finiteFragmentwiseObserverResidualEffect_selfAdjoint
       finiteFragmentwiseObserverResidualEffect P r x := by
   simp [finiteFragmentwiseObserverResidualEffect]
 
-/-- The action of one observer's local diagonal measurement effect on
-the system × retained tensor-coordinate wavefunction. It reads only
-the selected retained fragment coordinate. -/
+/-- A state-space view exposing the retained fragment coordinates. -/
+class FiniteFragmentwiseCoordinateView (X R I : Type*) where
+  coordinates : X → R → I
+
+instance : FiniteFragmentwiseCoordinateView (R → I) R I where
+  coordinates := fun x r => x r
+
+instance : FiniteFragmentwiseCoordinateView (K × (R → I)) R I where
+  coordinates := fun a r => a.2 r
+
+/-- The local observer effect acts through the retained-coordinate view.
+On the system × retained space it leaves the system label unchanged
+and reads only the selected fragment coordinate. -/
 def finiteFragmentwiseObserverAction
+    {X : Type*} [FiniteFragmentwiseCoordinateView X R I]
     (P : FiniteFragmentwiseBranchingData (K := K) (R := R) (D := D) (I := I))
-    (r : R) (k : K) (ψ : K × (R → I) → ℂ) : K × (R → I) → ℂ :=
-  fun a => finiteFragmentwiseObserverEffect P r k a.2 * ψ a
+    (r : R) (k : K) (ψ : X → ℂ) : X → ℂ :=
+  fun x => finiteFragmentwiseObserverEffect P r k
+    (FiniteFragmentwiseCoordinateView.coordinates x r) * ψ x
 
 /-- Each local observer effect is idempotent (a projection). -/
 theorem finiteFragmentwiseObserverEffect_idempotent
@@ -335,7 +347,7 @@ theorem finiteFragmentwiseObserverEffect_comm
 /-- The lifted measurement actions of any two observers commute. -/
 theorem finiteFragmentwiseObserverAction_comm
     (P : FiniteFragmentwiseBranchingData (K := K) (R := R) (D := D) (I := I))
-    (r s : R) (k l : K) (ψ : K × (R → I) → ℂ) :
+    (r s : R) (k l : K) (ψ : (R → I) → ℂ) :
     finiteFragmentwiseObserverAction P r k
       (fun x => finiteFragmentwiseObserverAction P s l ψ x) =
     finiteFragmentwiseObserverAction P s l
