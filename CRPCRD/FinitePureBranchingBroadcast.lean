@@ -206,7 +206,8 @@ private theorem finitePureSpectrumBroadcastMatrix_entry
   · rw [Finset.sum_eq_single a.1]
     · simp [finitePureRetainedBranchVector, hab]
     · intro k hk hne
-      simp [finitePureRetainedBranchVector, hne]
+      have hne' : a.1 ≠ k := fun h => hne h.symm
+      simp [finitePureRetainedBranchVector, hne']
     · simp
   · apply Finset.sum_eq_zero
     intro k hk
