@@ -93,7 +93,7 @@ theorem finiteControlledInteraction_exponential_eq_blockPropagator
   apply congrArg Matrix.blockDiagonal
   funext i
   simpa only [NormedSpace.exp] using
-    (Pi.coe_exp
+    (Pi.coe_exp ℂ
       (fun j : ι => finiteControlledConditionalGenerator D j) i)
 
 /-- The full interaction Hamiltonian is Hermitian. -/

@@ -55,7 +55,10 @@ theorem finiteTensorCompositionExtension_pure
       f u = f (∑ i : Fin m, u i • finiteAmplitudeBasis i) :=
         congrArg f hu
       _ = ∑ i : Fin m, u i • f (finiteAmplitudeBasis i) := by
-        rw [map_sum, map_smul]
+        rw [map_sum]
+        apply Finset.sum_congr rfl
+        intro i hi
+        exact map_smul f (u i) (finiteAmplitudeBasis i)
   have hsecond (i : Fin m) :
       f (finiteAmplitudeBasis i) v =
         ∑ j : Fin n, v j •
@@ -67,7 +70,11 @@ theorem finiteTensorCompositionExtension_pure
         congrArg (f (finiteAmplitudeBasis i)) hv
       _ = ∑ j : Fin n, v j •
           f (finiteAmplitudeBasis i) (finiteAmplitudeBasis j) := by
-        rw [map_sum, map_smul]
+        rw [map_sum]
+        apply Finset.sum_congr rfl
+        intro j hj
+        exact map_smul (f (finiteAmplitudeBasis i))
+          (v j) (finiteAmplitudeBasis j)
   have hcomp :
       f u v =
         ∑ i : Fin m, ∑ j : Fin n,
@@ -124,6 +131,11 @@ theorem finiteTensorCompositionExtension_unique
                 f (finiteAmplitudeBasis i) (finiteAmplitudeBasis j) := by
             rw [finiteTensorBasis_eq_pure]
             exact hg _ _
-          rw [hbasis]
+          have hbasis' :
+              g (finiteTensorBasis i j) =
+                f (fun k => if k = i then 1 else 0)
+                  (fun k => if k = j then 1 else 0) := by
+            simpa [finiteAmplitudeBasis] using hbasis
+          rw [hbasis']
 
 end CRPCRD

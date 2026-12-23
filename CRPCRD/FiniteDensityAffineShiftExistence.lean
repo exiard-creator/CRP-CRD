@@ -82,7 +82,7 @@ theorem finiteDensityShiftedMatrix_posSemidef
     intro i hi
     apply Finset.sum_congr rfl
     intro j hj
-    rw [hAij i j]
+    rw [← hAij i j]
     ring
   have hqim : q.im = 0 := by
     have h := congrArg Complex.im hqstar
@@ -111,7 +111,7 @@ theorem finiteDensityShiftedMatrix_posSemidef
       _ = (s : ℂ) * dotProduct (star x) x := by
         rw [dotProduct_smul]
         simp [smul_eq_mul]
-      _ = (s * S : ℂ) := by rw [hnormSum]; simp
+      _ = (s * S : ℂ) := by rw [hnormSum]
   have hquadratic :
       dotProduct (star x)
         ((A + (s : ℂ) • (1 : Matrix ι ι ℂ)) *ᵥ x) =
@@ -124,7 +124,6 @@ theorem finiteDensityShiftedMatrix_posSemidef
               rw [Matrix.add_mulVec]
       _ = q + (s * S : ℂ) := by
             rw [dotProduct_add, hshiftQuadratic]
-            rfl
   change 0 ≤ dotProduct (star x) ((A + (s : ℂ) •
     (1 : Matrix ι ι ℂ)) *ᵥ x)
   rw [hquadratic]
@@ -147,7 +146,7 @@ def finiteDensityMaximallyMixedState
     push_cast
     have hcard : (Fintype.card ι : ℂ) ≠ 0 := by
       exact_mod_cast (ne_of_gt hn)
-    rw [div_self hcard]
+    field_simp [hcard]
 
 /-- Every trace-one Hermitian matrix has a witness for the existing
 affine-shift equation. The shift is the entrywise absolute sum and
@@ -183,7 +182,7 @@ noncomputable def finiteDensityAffineShiftWitness_exists
             rw [htrace]
             simp [d, n]
             push_cast
-            exact mul_comm _ _
+            ring
   let ρ : FiniteGeneralDensityState ι :=
     { matrix := ((1 / d : ℝ) : ℂ) • B
       positive :=
@@ -210,7 +209,6 @@ noncomputable def finiteDensityAffineShiftWitness_exists
       have hnC : (Fintype.card ι : ℂ) ≠ 0 := by
         exact_mod_cast (ne_of_gt hn)
       field_simp [hnC]
-      ring
     · simp [finiteDensityMaximallyMixedState, n, Matrix.smul_apply,
         Matrix.one_apply, hij]
   refine ⟨s, ρ, hs, hd, ?_⟩

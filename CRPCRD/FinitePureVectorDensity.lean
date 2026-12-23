@@ -83,19 +83,30 @@ def finitePureVector_rankOneDensityState
           Matrix.conjTranspose_apply, star_mul, mul_comm]
       · intro x
         let z : ℂ := dotProduct (star ψ) x
+        have hmul :
+            (Matrix.vecMulVec ψ (star ψ)) *ᵥ x =
+              fun i => ψ i * z := by
+          funext i
+          simp [Matrix.mulVec, Matrix.vecMulVec, dotProduct, z,
+            Finset.mul_sum]
+        have hstar : star z =
+            ∑ i, star (x i) * ψ i := by
+          dsimp [z]
+          simp only [dotProduct, map_sum, star_mul, star_star]
         have hquad :
             dotProduct (star x)
               ((Matrix.vecMulVec ψ (star ψ)) *ᵥ x) = star z * z := by
-          simp [z, Matrix.vecMulVec, Matrix.vecMulVec_apply,
-            Matrix.mulVec, dotProduct, Finset.mul_sum,
-            Finset.sum_mul, map_sum, star_mul,
-            starRingEnd_apply]
-          rw [Finset.sum_comm]
-          apply Finset.sum_congr rfl
-          intro i hi
-          apply Finset.sum_congr rfl
-          intro j hj
-          ring
+          calc
+            dotProduct (star x)
+                ((Matrix.vecMulVec ψ (star ψ)) *ᵥ x) =
+                ∑ i, star (x i) * (ψ i * z) := by
+                  simp [dotProduct, hmul]
+            _ = (∑ i, star (x i) * ψ i) * z := by
+                  rw [← Finset.sum_mul]
+                  apply Finset.sum_congr rfl
+                  intro i hi
+                  ring
+            _ = star z * z := by rw [hstar]
         rw [hquad]
         exact star_mul_self_nonneg z
     trace_one := by

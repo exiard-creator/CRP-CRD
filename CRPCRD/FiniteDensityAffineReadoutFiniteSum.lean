@@ -186,13 +186,31 @@ theorem finiteDensityDomainAffineReadout_finiteWeightedSum
               1 - (1 - w (Fin.last n)) = w (Fin.last n) := by ring
           rw [hlast]
           simp only [smul_eq_mul]
-          rw [← Finset.mul_sum]
-          apply Finset.sum_congr rfl
-          intro k hk
-          dsimp [v]
-          push_cast
-          field_simp [ne_of_gt hden]
-          ring
+          have htail_matrix :
+              (∑ k : Fin n,
+                (w (Fin.castSucc k) : ℂ) *
+                  (ρ (Fin.castSucc k)).matrix i j) =
+                (1 - q : ℂ) *
+                  ∑ k : Fin n,
+                    (v k : ℂ) * (ρ (Fin.castSucc k)).matrix i j := by
+            calc
+              (∑ k : Fin n,
+                  (w (Fin.castSucc k) : ℂ) *
+                    (ρ (Fin.castSucc k)).matrix i j) =
+                  ∑ k : Fin n,
+                    (1 - q : ℂ) *
+                      ((v k : ℂ) * (ρ (Fin.castSucc k)).matrix i j) := by
+                        apply Finset.sum_congr rfl
+                        intro k hk
+                        dsimp [v]
+                        push_cast
+                        field_simp [ne_of_gt hden]
+                        ring
+              _ = (1 - q : ℂ) *
+                    ∑ k : Fin n,
+                      (v k : ℂ) * (ρ (Fin.castSucc k)).matrix i j := by
+                        rw [Finset.mul_sum]
+          rw [← htail_matrix]
         have hstep :=
           finiteDensityDomainAffineReadout_lastWeight_step
             R w ρ hw hsum (Fin.last n) σ htail_weight
