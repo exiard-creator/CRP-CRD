@@ -157,7 +157,7 @@ theorem finiteHermitianRealLinearReadout_add
         apply Matrix.IsHermitian.ext
         intro i j
         simp only [Matrix.add_apply, Matrix.smul_apply,
-          starRingEnd_apply, star_add, star_mul, star_smul,
+          Complex.star_def, starRingEnd_apply, star_add, star_mul, star_smul,
           Complex.conj_ofReal, A.2.1.apply, B.2.1.apply]),
       (by
         simp only [Matrix.trace_add, Matrix.trace_smul, A.2.2, B.2.2,
@@ -177,7 +177,7 @@ theorem finiteHermitianRealLinearReadout_add
           apply Matrix.IsHermitian.ext
           intro i j
           simp only [Matrix.sub_apply, Matrix.smul_apply,
-            starRingEnd_apply, star_sub, star_mul, star_smul,
+            Complex.star_def, starRingEnd_apply, star_sub, star_mul, star_smul,
             Complex.conj_ofReal, M.2.1.apply,
             τ.positive.isHermitian.apply]),
         (by
@@ -232,7 +232,7 @@ theorem finiteHermitianRealLinearReadout_smul
           apply Matrix.IsHermitian.ext
           intro i j
           simp only [Matrix.add_apply, Matrix.smul_apply,
-            starRingEnd_apply, star_add, star_mul, star_smul,
+            Complex.star_def, starRingEnd_apply, star_add, star_mul, star_smul,
             Complex.conj_ofReal, A.2.1.apply,
             τ.positive.isHermitian.apply]),
         (by
