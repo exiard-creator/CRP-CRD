@@ -131,7 +131,7 @@ theorem finiteDensityCommonShift_affine
     have h := congrArg (fun M : Matrix ι ι ℂ => M i j)
       WCs.shift_equation
     simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply,
-      Algebra.smul_def, smul_eq_mul] at h ⊢
+      smul_eq_mul] at h ⊢
     rw [hWCsShift] at h
     simp only [C, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul] at h
     push_cast at h ⊢
