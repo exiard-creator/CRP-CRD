@@ -648,8 +648,7 @@ warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4376:8: try 'simp' inste
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4856:8: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-✖ [6797/6809] Building CRPCRD.FiniteControlledInteractionExponential
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteControlledInteractionExponential.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteControlledInteractionExponential.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteControlledInteractionExponential.c --json
+⚠ [6797/6809] Built CRPCRD.FiniteControlledInteractionExponential
 warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:73:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteControlledInteractionGenerator_eq_blockDiagonal':
   [Fintype ι]
   [Fintype ε]
@@ -657,31 +656,17 @@ warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:73:0: automa
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype ι] [Fintype ε] [DecidableEq ε] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-[x] error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:93:2: tactic 'rfl' failed, the left-hand side
-  Matrix.blockDiagonal (NormedSpace.exp ℂ (finiteControlledConditionalGenerator D))
-is not definitionally equal to the right-hand side
-  Matrix.blockDiagonal fun i => finiteControlledConditionalPropagator D i
-ι : Type u_1
-ε : Type u_2
-inst✝³ : Fintype ι
-inst✝² : DecidableEq ι
-inst✝¹ : Fintype ε
-inst✝ : DecidableEq ε
-D : FiniteControlledInteractionData
-⊢ Matrix.blockDiagonal (NormedSpace.exp ℂ (finiteControlledConditionalGenerator D)) =
-    Matrix.blockDiagonal fun i => finiteControlledConditionalPropagator D i
-warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:96:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteControlledInteractionHamiltonian_hermitian':
+warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:103:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteControlledInteractionHamiltonian_hermitian':
   [Fintype ι]
   [Fintype ε]
   [DecidableEq ε]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype ι] [Fintype ε] [DecidableEq ε] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:102:2: 'congr 1' tactic does nothing
+warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:109:2: 'congr 1' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:116:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:123:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-error: Lean exited with code 1
 ✖ [6798/6809] Building CRPCRD.FiniteFragmentwiseBroadcast
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteFragmentwiseBroadcast.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteFragmentwiseBroadcast.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteFragmentwiseBroadcast.c --json
 warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:65:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwise_discarded_tensor_records_orthogonal':
@@ -696,7 +681,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [DecidableEq
   K] [Fintype R] [DecidableEq R] [Fintype D] [DecidableEq D] [Fintype I] [DecidableEq I] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:158:15: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:158:15: unsolved goals
 D : Type u_3
 I : Type u_4
 inst✝³ : Fintype D
@@ -705,7 +690,7 @@ inst✝¹ : Fintype I
 inst✝ : DecidableEq I
 u : D → I
 ⊢ 1 * star 1 = 1
-[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:148:2: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:148:2: unsolved goals
 case pos.calc.step
 D : Type u_3
 I : Type u_4
@@ -715,7 +700,7 @@ inst✝¹ : Fintype I
 inst✝ : DecidableEq I
 u : D → I
 ⊢ 1 = if u = u then 1 else 0
-[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:169:15: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:169:15: unsolved goals
 D : Type u_3
 I : Type u_4
 inst✝³ : Fintype D
@@ -725,7 +710,7 @@ inst✝ : DecidableEq I
 u v : D → I
 huv : ¬u = v
 ⊢ (if u = u then 1 else 0) * star 0 = 0
-[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:160:2: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:160:2: unsolved goals
 case neg.calc.step
 D : Type u_3
 I : Type u_4
@@ -736,36 +721,6 @@ inst✝ : DecidableEq I
 u v : D → I
 huv : ¬u = v
 ⊢ 0 = if u = v then 1 else 0
-[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:224:13: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  ∑ k, finiteFragmentwiseRetainedBranchVector P k a * star (finiteFragmentwiseRetainedBranchVector P k b)
-case a
-K : Type u_1
-R : Type u_2
-D : Type u_3
-I : Type u_4
-inst✝⁷ : Fintype K
-inst✝⁶ : DecidableEq K
-inst✝⁵ : Fintype R
-inst✝⁴ : DecidableEq R
-inst✝³ : Fintype D
-inst✝² : DecidableEq D
-inst✝¹ : Fintype I
-inst✝ : DecidableEq I
-P : FiniteFragmentwiseBranchingData
-a b : K × (R → I)
-ca : ℂ := P.coefficient a.1 * if finiteFragmentwiseRetainedMatch P a.1 a.2 then 1 else 0
-cb : ℂ := P.coefficient b.1 * if finiteFragmentwiseRetainedMatch P b.1 b.2 then 1 else 0
-hleft :
-  ∑ z, finiteFragmentwiseBranchingAmplitude P a.1 a.2 z * star (finiteFragmentwiseBranchingAmplitude P b.1 b.2 z) =
-    ca * star cb * if finiteFragmentwiseDiscardedRecord P a.1 = finiteFragmentwiseDiscardedRecord P b.1 then 1 else 0
-hright :
-  ∑ k, finiteFragmentwiseRetainedBranchVector P k a * star (finiteFragmentwiseRetainedBranchVector P k b) =
-    if a.1 = b.1 then ca * star cb else 0
-⊢ (ca * star cb * if finiteFragmentwiseDiscardedRecord P a.1 = finiteFragmentwiseDiscardedRecord P b.1 then 1 else 0) =
-    (∑ k,
-        Matrix.vecMulVec (finiteFragmentwiseRetainedBranchVector P k)
-          (star (finiteFragmentwiseRetainedBranchVector P k)))
-      a b
 warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:251:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwiseSpectrumBroadcast_positive':
   [Fintype D]
   [DecidableEq D]
@@ -906,7 +861,7 @@ error: Lean exited with code 1
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineShiftExistence.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineShiftExistence.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineShiftExistence.c --json
 warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:146:4: 'push_cast' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:178:46: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:178:46: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -928,7 +883,6 @@ warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:283:6: 'ring' tac
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 error: Lean exited with code 1
 Some required builds logged failures:
-- CRPCRD.FiniteControlledInteractionExponential
 - CRPCRD.FiniteFragmentwiseBroadcast
 - CRPCRD.FiniteDensityAffineShiftExistence
 error: build failed
