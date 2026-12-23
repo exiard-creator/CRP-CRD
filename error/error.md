@@ -836,7 +836,7 @@ consider restructuring your `variable` declarations so that the variables are no
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
 ✖ [6802/6809] Building CRPCRD.FiniteDensityAffineRealExtension
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineRealExtension.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineRealExtension.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineRealExtension.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineRealExtension.c --json
-error: .\.\.\.\CRPCRD\FiniteDensityAffineRealExtension.lean:55:8: ring failed, ring expressions not equal
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineRealExtension.lean:55:8: ring failed, ring expressions not equal
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -854,7 +854,7 @@ i j : ι
         (-((↑r)⁻¹ * ρC.matrix i j) - ρC.matrix i j) +
       ρB.matrix i j =
     0
-error: .\.\.\.\CRPCRD\FiniteDensityAffineRealExtension.lean:75:6: ring failed, ring expressions not equal
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineRealExtension.lean:75:6: ring failed, ring expressions not equal
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -871,9 +871,11 @@ i j : ι
 ⊢ ρB.matrix i j + ((1 - ↑r)⁻¹ * (↑r • ρA.matrix + ↑(1 - r) • ρB.matrix) i j - (1 - ↑r)⁻¹ * ρC.matrix i j * 2) +
       ((1 - ↑r)⁻¹ * ρA.matrix i j - ρA.matrix i j) =
     0
-error: .\.\.\.\CRPCRD\FiniteDensityAffineRealExtension.lean:98:12: no goals to be solved
-error: .\.\.\.\CRPCRD\FiniteDensityAffineRealExtension.lean:111:4: no goals to be solved
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineRealExtension.lean:98:12: no goals to be solved
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineRealExtension.lean:111:4: no goals to be solved
 error: Lean exited with code 1
 Some required builds logged failures:
 - CRPCRD.FiniteDensityAffineRealExtension
 error: build failed
+
+Repair status — 2026-12-24: all four current FiniteDensityAffineRealExtension entries were marked [x]. The two ring failures were caused by applying scalar algebra before expanding matrix scalar multiplication to entrywise complex multiplication; the proofs now extract the (i,j) component of hrel, simplify Matrix.add_apply / Matrix.smul_apply / smul_eq_mul on that hypothesis and the target, clear the nonzero scalar denominator, and combine the resulting scalar identity. The two no-goals errors were redundant ring tactics after simp had already closed the trace goals; those tactics were removed. The dependent real-linear readout module was inspected; declaration types were unchanged. Lean 4.19.0 / Mathlib 4.19.0 build verification was not run. [UNVERIFIED]
