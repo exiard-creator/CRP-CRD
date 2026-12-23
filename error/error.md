@@ -838,22 +838,16 @@ note: this linter can be disabled with `set_option linter.unnecessarySimpa false
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteHermitianRealLinearReadout.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteHermitianRealLinearReadout.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteHermitianRealLinearReadout.c --json
 warning: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:102:5: unused variable `R`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-[x] error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:156:7: unsolved goals
-case a
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-R : FiniteDensityDomainAffineReadout ι
-hn : 0 < ↑(Fintype.card ι)
-H K : FiniteHermitianRealTraceMatrix ι
-τ : FiniteGeneralDensityState ι := finiteDensityMaximallyMixedState hn
-A : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn H
-B : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn K
-D : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn (finiteHermitianRealTraceAdd H K)
-i j : ι
-⊢ star ↑(1 / 2) • ↑A i j + star ↑(1 / 2) • ↑B i j = ↑(1 / 2) • ↑A i j + ↑(1 / 2) • ↑B i j
-[x] error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:176:9: unsolved goals
-case a
+error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:174:4: type mismatch, term
+  hM
+after simplification has type
+  finiteDensityAffineExtendedReadout R hn ⟨↑(1 / 2) • ↑A + ↑(1 - 1 / 2) • ↑B, ⋯⟩ =
+    1 / 2 * finiteDensityAffineExtendedReadout R hn A + (1 - 1 / 2) * finiteDensityAffineExtendedReadout R hn B : Prop
+but is expected to have type
+  finiteDensityAffineExtendedReadout R hn ⟨↑(1 / 2) • ↑A + ↑(1 / 2) • ↑B, ⋯⟩ =
+    1 / 2 * finiteDensityAffineExtendedReadout R hn A + 1 / 2 * finiteDensityAffineExtendedReadout R hn B : Prop
+error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:207:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ⟨↑2 • ↑M - τ.matrix, ⋯⟩
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -871,22 +865,13 @@ hM :
 hM' :
   finiteDensityAffineExtendedReadout R hn M =
     1 / 2 * finiteDensityAffineExtendedReadout R hn A + 1 / 2 * finiteDensityAffineExtendedReadout R hn B
-i j : ι
-⊢ star ↑2 • ↑M i j - τ.matrix i j = ↑2 • ↑M i j - τ.matrix i j
-[x] error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:231:9: unsolved goals
-case a
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-R : FiniteDensityDomainAffineReadout ι
-hn : 0 < ↑(Fintype.card ι)
-r : ℝ
-H : FiniteHermitianRealTraceMatrix ι
-τ : FiniteGeneralDensityState ι := finiteDensityMaximallyMixedState hn
-A : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn H
-B : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn (finiteHermitianRealTraceSMul r H)
-i j : ι
-⊢ star ↑r • ↑A i j + star ↑(1 - r) • τ.matrix i j = ↑r • ↑A i j + ↑(1 - r) • τ.matrix i j
+hD : D = ⟨↑2 • ↑M - τ.matrix, ⋯⟩
+hDA :
+  finiteDensityAffineExtendedReadout R hn ⟨↑2 • ↑M + ↑(1 - 2) • ↑⟨τ.matrix, ⋯⟩, ⋯⟩ =
+    2 * finiteDensityAffineExtendedReadout R hn M + (1 - 2) * finiteDensityAffineExtendedReadout R hn ⟨τ.matrix, ⋯⟩
+hτ : finiteDensityAffineExtendedReadout R hn ⟨τ.matrix, ⋯⟩ = R.value τ
+⊢ finiteDensityAffineExtendedReadout R hn D =
+    finiteDensityAffineExtendedReadout R hn A + finiteDensityAffineExtendedReadout R hn B - R.value τ
 error: Lean exited with code 1
 Some required builds logged failures:
 - CRPCRD.FiniteHermitianRealLinearReadout
