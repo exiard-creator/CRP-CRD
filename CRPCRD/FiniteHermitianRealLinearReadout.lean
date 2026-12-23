@@ -167,7 +167,7 @@ theorem finiteHermitianRealLinearReadout_add
         ring)⟩
   have hM := finiteDensityAffineExtendedReadout_affine_real
     R hn A B (1 / 2)
-  norm_num at hM
+  rw [show (1 - (1 / 2 : ℝ)) = (1 / 2 : ℝ) by norm_num] at hM
   have hM' :
       finiteDensityAffineExtendedReadout R hn M =
         (1 / 2 : ℝ) * finiteDensityAffineExtendedReadout R hn A +
@@ -209,7 +209,7 @@ theorem finiteHermitianRealLinearReadout_add
     rw [← hD] at hDA
     rw [hτ] at hDA
     rw [hM'] at hDA
-    norm_num at hDA ⊢
+    ring_nf at hDA ⊢
     exact hDA
   rw [finiteHermitianRealLinearReadout, hDvalue]
   rw [finiteHermitianRealLinearReadout,
