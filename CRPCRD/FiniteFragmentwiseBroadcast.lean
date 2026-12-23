@@ -464,8 +464,7 @@ theorem finiteFragmentwiseObserverEffect_orthogonal
     · have hrec : P.retainedRecord r k = P.retainedRecord r l :=
         hk.symm.trans hl
       exact (hkl (P.retained_injective r k l hrec)).elim
-    · intro hrec
-      exact hl (hk.trans hrec)
+    · simp [finiteFragmentwiseObserverEffect, hk, hl]
   · simp [finiteFragmentwiseObserverEffect, hk]
 
 /-- Effects belonging to distinct observers commute pointwise on the
