@@ -127,7 +127,12 @@ theorem finiteDensityCommonShift_affine
   refine ⟨s, hs, WAs.state, WBs.state, WCs.state, ?_, ?_, ?_, ?_⟩
   · simpa [τ, n, hWAsShift] using WAs.shift_equation
   · simpa [τ, n, hWBsShift] using WBs.shift_equation
-  · simpa [τ, n, C, hWCsShift] using WCs.shift_equation
+  · change
+      ((r : ℂ) • A + ((1 - r : ℝ) : ℂ) • B) =
+        ((1 + (Fintype.card ι : ℝ) * s : ℝ) : ℂ) •
+            WCs.state.matrix -
+          (((Fintype.card ι : ℝ) * s : ℝ) : ℂ) • τ.matrix
+    simpa [τ, n, C, hWCsShift] using WCs.shift_equation
   · have hn0 : 0 < n := by simpa [n] using hn
     have hns : 0 ≤ n * s := mul_nonneg hn0.le hs
     have hdenPos : 0 < 1 + n * s := by linarith
@@ -141,19 +146,34 @@ theorem finiteDensityCommonShift_affine
     rw [hWBsShift] at hb
     rw [hWCsShift] at hc
     simp [C, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul] at hc
+    push_cast at ha hb hc
     have hmul :
-        ((1 + n * s : ℝ) : ℂ) *
+        (1 + (n : ℂ) * (s : ℂ)) *
           (WCs.state.matrix i j -
             (r : ℂ) * WAs.state.matrix i j -
-            ((1 - r : ℝ) : ℂ) * WBs.state.matrix i j) = 0 := by
-      push_cast at ha hb hc ⊢
-      linear_combination hc - (r : ℂ) * ha -
-        ((1 - r : ℝ) : ℂ) * hb
+            (1 - (r : ℂ)) * WBs.state.matrix i j) = 0 := by
+      calc
+        (1 + (n : ℂ) * (s : ℂ)) *
+            (WCs.state.matrix i j -
+              (r : ℂ) * WAs.state.matrix i j -
+              (1 - (r : ℂ)) * WBs.state.matrix i j) =
+            ((1 + (n : ℂ) * (s : ℂ)) * WCs.state.matrix i j -
+                (n : ℂ) * (s : ℂ) * τ.matrix i j) -
+              (r : ℂ) *
+                ((1 + (n : ℂ) * (s : ℂ)) * WAs.state.matrix i j -
+                  (n : ℂ) * (s : ℂ) * τ.matrix i j) -
+              (1 - (r : ℂ)) *
+                ((1 + (n : ℂ) * (s : ℂ)) * WBs.state.matrix i j -
+                  (n : ℂ) * (s : ℂ) * τ.matrix i j) := by ring
+        _ = 0 := by
+          rw [← hc, ← ha, ← hb]
+          ring
     have hdiff :
         WCs.state.matrix i j -
           (r : ℂ) * WAs.state.matrix i j -
           ((1 - r : ℝ) : ℂ) * WBs.state.matrix i j = 0 := by
       exact (mul_eq_zero.mp hmul).resolve_left (by exact_mod_cast hden)
+    simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
     linear_combination hdiff
 
 end
