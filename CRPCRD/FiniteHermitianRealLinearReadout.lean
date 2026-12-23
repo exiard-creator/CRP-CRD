@@ -159,8 +159,7 @@ theorem finiteHermitianRealLinearReadout_add
         simp [Matrix.add_apply, Matrix.smul_apply,
           A.2.1.apply, B.2.1.apply]),
       (by
-        rw [Matrix.trace_add, Matrix.trace_smul, Matrix.trace_smul,
-          A.2.2, B.2.2]
+        simp only [Matrix.trace_add, Matrix.trace_smul, A.2.2, B.2.2]
         push_cast
         ring)⟩
   have hM := finiteDensityAffineExtendedReadout_affine_real
