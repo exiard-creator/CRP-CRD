@@ -57,7 +57,7 @@ theorem finiteDensityDomainAffineReadout_affine_real
         have hrneC : (r : ℂ) ≠ 0 := by exact_mod_cast hrne
         field_simp [hrneC] at hrelij ⊢
         rw [hrelij]
-        ring
+      ring
       have hp := R.binary_affine ρC ρB (1 / r) ht0 ht1
       rw [← hstate] at hp
       have hrne : r ≠ 0 := ne_of_gt (lt_trans (by norm_num) hr)
