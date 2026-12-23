@@ -558,7 +558,26 @@ warning: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:212:49: this ta
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:212:49: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6783/6809] Replayed CRPCRD.FinitePureVectorDensity
+⚠ [6783/6809] Replayed CRPCRD.FiniteDensityAffineShiftExistence
+warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:146:4: 'push_cast' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:194:37: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:197:35: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:196:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:194:37: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:197:35: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:208:6: 'push_cast' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:284:6: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:284:6: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [6784/6809] Replayed CRPCRD.FinitePureVectorDensity
 warning: .\.\.\.\CRPCRD\FinitePureVectorDensity.lean:27:0: automatically included section variable(s) unused in theorem 'CRPCRD.finitePureVector_dotProduct_eq_normSq':
   [DecidableEq ι]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -569,7 +588,7 @@ warning: .\.\.\.\CRPCRD\FinitePureVectorDensity.lean:47:0: automatically include
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq ι] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6785/6809] Replayed CRPCRD.FinitePointerSpectrumBroadcast
+⚠ [6786/6809] Replayed CRPCRD.FinitePointerSpectrumBroadcast
 warning: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:128:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteControlledPointerMatrix_offBlock_zero':
   [Fintype ι]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -580,7 +599,7 @@ warning: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:154:0: automatically
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq ε] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6786/6809] Replayed CRPCRD.FiniteControlledInteractionExponential
+⚠ [6787/6809] Replayed CRPCRD.FiniteControlledInteractionExponential
 warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:73:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteControlledInteractionGenerator_eq_blockDiagonal':
   [Fintype ι]
   [Fintype ε]
@@ -599,7 +618,7 @@ warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:109:2: 'cong
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:123:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6787/6809] Replayed CRPCRD.FinitePureBranchingBroadcast
+⚠ [6788/6809] Replayed CRPCRD.FinitePureBranchingBroadcast
 warning: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:154:8: automatically included section variable(s) unused in theorem '_private.CRPCRD.FinitePureBranchingBroadcast.0.CRPCRD.finitePureRetainedBranchVector_norm':
   [DecidableEq H]
   [DecidableEq D]
@@ -618,21 +637,21 @@ warning: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:269:0: automatically i
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq H] [DecidableEq D] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6788/6809] Replayed CRPCRD.PurePowerClosureAndFermatBoundary
+⚠ [6789/6809] Replayed CRPCRD.PurePowerClosureAndFermatBoundary
 warning: .\.\.\.\CRPCRD\PurePowerClosureAndFermatBoundary.lean:41:15: unused variable `hx`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6793/6809] Replayed CRPCRD.FiniteQubitPauliCommutation
+⚠ [6794/6809] Replayed CRPCRD.FiniteQubitPauliCommutation
 warning: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:38:47: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteQubitPauliCommutation.lean:38:47: 'ring_nf' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6795/6809] Replayed CRPCRD.FiniteQubitSU2Action
+⚠ [6796/6809] Replayed CRPCRD.FiniteQubitSU2Action
 warning: .\.\.\.\CRPCRD\FiniteQubitSU2Action.lean:115:53: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6796/6809] Replayed CRPCRD.FiniteQubitTensorSU2Action
+⚠ [6797/6809] Replayed CRPCRD.FiniteQubitTensorSU2Action
 warning: .\.\.\.\CRPCRD\FiniteQubitTensorSU2Action.lean:148:7: unused variable `j`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6797/6809] Replayed CRPCRD.FiniteQubitLadderOperators
+⚠ [6798/6809] Replayed CRPCRD.FiniteQubitLadderOperators
 info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:166:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
 ∑ i ∈ l₁.support, l₁ i * finiteQubitWeightBasisVector i x.1
 info: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:168:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
@@ -667,8 +686,7 @@ warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4376:8: try 'simp' inste
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4856:8: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-✖ [6798/6809] Building CRPCRD.FiniteFragmentwiseBroadcast
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteFragmentwiseBroadcast.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteFragmentwiseBroadcast.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteFragmentwiseBroadcast.c --json
+⚠ [6799/6809] Built CRPCRD.FiniteFragmentwiseBroadcast
 warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:65:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwise_discarded_tensor_records_orthogonal':
   [DecidableEq K]
   [Fintype R]
@@ -681,15 +699,6 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [DecidableEq
   K] [Fintype R] [DecidableEq R] [Fintype D] [DecidableEq D] [Fintype I] [DecidableEq I] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:159:15: unsolved goals
-D : Type u_3
-I : Type u_4
-inst✝³ : Fintype D
-inst✝² : DecidableEq D
-inst✝¹ : Fintype I
-inst✝ : DecidableEq I
-u : D → I
-⊢ (if True then 1 else 0) * star (if True then 1 else 0) = 1
 warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:253:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwiseSpectrumBroadcast_positive':
   [Fintype D]
   [DecidableEq D]
@@ -825,101 +834,19 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [DecidableEq
   K] [Fintype R] [DecidableEq R] [Fintype D] [DecidableEq D] [Fintype I] [DecidableEq I] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: Lean exited with code 1
-⚠ [6799/6809] Built CRPCRD.FiniteDensityAffineShiftExistence
-warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:146:4: 'push_cast' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:194:37: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:197:35: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:196:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:194:37: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:197:35: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:208:6: 'push_cast' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:284:6: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:284:6: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
 ✖ [6800/6809] Building CRPCRD.FiniteDensityCommonShift
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityCommonShift.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityCommonShift.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityCommonShift.c --json
-[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:34:10: failed to prove positivity/nonnegativity/nonzeroness
-[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:36:30: failed to prove positivity/nonnegativity/nonzeroness
-[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:39:24: failed to prove positivity/nonnegativity/nonzeroness
-[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:45:50: failed to prove positivity/nonnegativity/nonzeroness
-[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:44:29: unsolved goals
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-A : Matrix ι ι ℂ
-τ : FiniteGeneralDensityState ι
-n s : ℝ
-hn : 0 < n
-W : FiniteDensityAffineShiftWitness A τ n
-hs : W.shift ≤ s
-⊢ (1 + n * s) * (1 + n * W.shift) / (1 + n * s) = 1 + n * W.shift
-[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:50:50: failed to prove positivity/nonnegativity/nonzeroness
-info: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:51:10: Try this: ring_nf
-[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:49:34: unsolved goals
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-A : Matrix ι ι ℂ
-τ : FiniteGeneralDensityState ι
-n s : ℝ
-hn : 0 < n
-W : FiniteDensityAffineShiftWitness A τ n
-hs : W.shift ≤ s
-hα : (1 + n * s) * ((1 + n * W.shift) / (1 + n * s)) = 1 + n * W.shift
-⊢ 1 + (-(n * s * (1 + n * s)⁻¹) - n * W.shift * (1 + n * s)⁻¹) +
-      (-(n ^ 2 * s * W.shift * (1 + n * s)⁻¹) - (1 + n * s)⁻¹) =
-    -(n * W.shift)
-[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:58:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  (1 + n * s) * ((1 + n * W.shift) / (1 + n * s))
-case a
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-A : Matrix ι ι ℂ
-τ : FiniteGeneralDensityState ι
-n s : ℝ
-hn : 0 < n
-W : FiniteDensityAffineShiftWitness A τ n
-hs : W.shift ≤ s
-hα : (1 + n * s) * ((1 + n * W.shift) / (1 + n * s)) = 1 + n * W.shift
-hβ : (1 + n * s) * (1 - (1 + n * W.shift) / (1 + n * s)) - n * s = -n * W.shift
-i j : ι
-hW : A i j = ↑(1 + n * W.shift) • W.state.matrix i j - ↑(n * W.shift) • τ.matrix i j
-⊢ A i j =
-    (1 + ↑n * ↑s) * ((1 + ↑n * ↑W.shift) / (1 + ↑n * ↑s) * W.state.matrix i j) +
-        (1 + ↑n * ↑s) * ((1 - (1 + ↑n * ↑W.shift) / (1 + ↑n * ↑s)) * τ.matrix i j) -
-      ↑n * ↑s * τ.matrix i j
-[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:98:4: no goals to be solved
-[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:124:4: type mismatch, term
+error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:130:4: type mismatch, term
   WCs.shift_equation
 after simplification has type
   r • A + ((1 : ℂ) - ↑r) • B =
-    (1 +
-          ↑(Fintype.card ι) *
-            ↑(finiteDensityAffineShiftWitness_raise (finiteDensityMaximallyMixedState hn) (↑(Fintype.card ι)) s ⋯
-                  (finiteDensityAffineShiftWitness_exists (r • A + (1 - r) • B) hC htraceC hn) ⋯).shift) •
-        (finiteDensityAffineShiftWitness_raise (finiteDensityMaximallyMixedState hn) (↑(Fintype.card ι)) s ⋯
-              (finiteDensityAffineShiftWitness_exists (r • A + (1 - r) • B) hC htraceC hn) ⋯).state.matrix -
-      (↑(Fintype.card ι) *
-          ↑(finiteDensityAffineShiftWitness_raise (finiteDensityMaximallyMixedState hn) (↑(Fintype.card ι)) s ⋯
-                (finiteDensityAffineShiftWitness_exists (r • A + (1 - r) • B) hC htraceC hn) ⋯).shift) •
-        (finiteDensityMaximallyMixedState hn).matrix : Prop
+    (1 + ↑(Fintype.card ι) * ↑s) • WCs.state.matrix -
+      (↑(Fintype.card ι) * ↑s) • (finiteDensityMaximallyMixedState hn).matrix : Prop
 but is expected to have type
   r • A + ((1 : ℝ) - r) • B =
-    (1 + ↑(Fintype.card ι) * ↑s) •
-        (finiteDensityAffineShiftWitness_raise (finiteDensityMaximallyMixedState hn) (↑(Fintype.card ι)) s ⋯
-              (finiteDensityAffineShiftWitness_exists (r • A + (1 - r) • B) hC htraceC hn) ⋯).state.matrix -
+    (1 + ↑(Fintype.card ι) * ↑s) • WCs.state.matrix -
       (↑(Fintype.card ι) * ↑s) • (finiteDensityMaximallyMixedState hn).matrix : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:139:6: ring failed, ring expressions not equal
+error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:150:6: ring failed, ring expressions not equal
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -949,22 +876,28 @@ hs : 0 ≤ s
 WAs : FiniteDensityAffineShiftWitness A τ n := finiteDensityAffineShiftWitness_raise τ n s ⋯ WA hsA
 WBs : FiniteDensityAffineShiftWitness B τ n := finiteDensityAffineShiftWitness_raise τ n s ⋯ WB hsB
 WCs : FiniteDensityAffineShiftWitness C τ n := finiteDensityAffineShiftWitness_raise τ n s ⋯ WC hsC
+hWAsShift : WAs.shift = s
+hWBsShift : WBs.shift = s
+hWCsShift : WCs.shift = s
+hn0 : 0 < n
+hns : 0 ≤ n * s
+hdenPos : 0 < 1 + n * s
 hden : 1 + n * s ≠ 0
 i j : ι
-hc : ↑r * A i j + (1 - ↑r) * B i j = (1 + ↑n * ↑WCs.shift) * WCs.state.matrix i j - ↑n * ↑WCs.shift * τ.matrix i j
-ha : A i j = (1 + ↑n * ↑WAs.shift) • WAs.state.matrix i j - (↑n * ↑WAs.shift) • τ.matrix i j
-hb : B i j = (1 + ↑n * ↑WBs.shift) • WBs.state.matrix i j - (↑n * ↑WBs.shift) • τ.matrix i j
-⊢ ↑n * ↑s * WCs.state.matrix i j - ↑n * ↑s * ↑r * WAs.state.matrix i j +
-                    (↑n * ↑s * ↑r * WBs.state.matrix i j - ↑n * ↑s * WBs.state.matrix i j) +
-                  (↑n * WCs.state.matrix i j * ↑WCs.shift - ↑n * ↑WCs.shift * τ.matrix i j) +
-                (WCs.state.matrix i j * 2 - ↑r * WAs.state.matrix i j) +
-              ↑r * WBs.state.matrix i j +
-            (↑r * B i j - ↑r * (1 + ↑n * ↑WAs.shift) • WAs.state.matrix i j) +
-          (↑r * (↑n * ↑WAs.shift) • τ.matrix i j - WBs.state.matrix i j) +
-        (↑(1 - r) * B i j - ↑(1 - r) * (1 + ↑n * ↑WBs.shift) • WBs.state.matrix i j) +
-      (↑(1 - r) * (↑n * ↑WBs.shift) • τ.matrix i j - B i j) =
+hc : ↑r * A i j + (1 - ↑r) * B i j = (1 + ↑n * ↑s) * WCs.state.matrix i j - ↑n * ↑s * τ.matrix i j
+ha : A i j = (1 + ↑n * ↑s) * WAs.state.matrix i j - ↑n * ↑s * τ.matrix i j
+hb : B i j = (1 + ↑n * ↑s) * WBs.state.matrix i j - ↑n * ↑s * τ.matrix i j
+⊢ ↑n * ↑s * WCs.state.matrix i j * 2 - ↑n * ↑s * ↑r * WAs.state.matrix i j * 2 + ↑n * ↑s * ↑r * WBs.state.matrix i j +
+                    (↑n * ↑s * ↑r * τ.matrix i j - ↑n * ↑s * WBs.state.matrix i j) +
+                  (-(↑n * ↑s * WBs.state.matrix i j * ↑(1 - r)) - ↑n * ↑s * τ.matrix i j) +
+                ↑n * ↑s * τ.matrix i j * ↑(1 - r) +
+              (WCs.state.matrix i j * 2 - ↑r * WAs.state.matrix i j * 2) +
+            ↑r * WBs.state.matrix i j +
+          ↑r * B i j +
+        (-WBs.state.matrix i j - WBs.state.matrix i j * ↑(1 - r)) +
+      (↑(1 - r) * B i j - B i j) =
     0
-[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:143:4: ring failed, ring expressions not equal
+error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:157:4: ring failed, ring expressions not equal
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -994,20 +927,23 @@ hs : 0 ≤ s
 WAs : FiniteDensityAffineShiftWitness A τ n := finiteDensityAffineShiftWitness_raise τ n s ⋯ WA hsA
 WBs : FiniteDensityAffineShiftWitness B τ n := finiteDensityAffineShiftWitness_raise τ n s ⋯ WB hsB
 WCs : FiniteDensityAffineShiftWitness C τ n := finiteDensityAffineShiftWitness_raise τ n s ⋯ WC hsC
+hWAsShift : WAs.shift = s
+hWBsShift : WBs.shift = s
+hWCsShift : WCs.shift = s
+hn0 : 0 < n
+hns : 0 ≤ n * s
+hdenPos : 0 < 1 + n * s
 hden : 1 + n * s ≠ 0
 i j : ι
-ha : A i j = ↑(1 + n * WAs.shift) • WAs.state.matrix i j - ↑(n * WAs.shift) • τ.matrix i j
-hb : B i j = ↑(1 + n * WBs.shift) • WBs.state.matrix i j - ↑(n * WBs.shift) • τ.matrix i j
-hc : C i j = ↑(1 + n * WCs.shift) • WCs.state.matrix i j - ↑(n * WCs.shift) • τ.matrix i j
+ha : A i j = ↑(1 + n * s) * WAs.state.matrix i j - ↑(n * s) * τ.matrix i j
+hb : B i j = ↑(1 + n * s) * WBs.state.matrix i j - ↑(n * s) * τ.matrix i j
+hc : ↑r * A i j + (1 - ↑r) * B i j = (1 + ↑n * ↑s) * WCs.state.matrix i j - ↑n * ↑s * τ.matrix i j
 hmul : ↑(1 + n * s) * (WCs.state.matrix i j - ↑r * WAs.state.matrix i j - ↑(1 - r) * WBs.state.matrix i j) = 0
 hdiff : WCs.state.matrix i j - ↑r * WAs.state.matrix i j - ↑(1 - r) * WBs.state.matrix i j = 0
-⊢ -(↑r • WAs.state.matrix i j) - ↑(1 - r) • WBs.state.matrix i j + ↑r * WAs.state.matrix i j +
+⊢ -(↑r • WAs.state.matrix + ↑(1 - r) • WBs.state.matrix) i j + ↑r * WAs.state.matrix i j +
       ↑(1 - r) * WBs.state.matrix i j =
     0
 error: Lean exited with code 1
 Some required builds logged failures:
-- CRPCRD.FiniteFragmentwiseBroadcast
 - CRPCRD.FiniteDensityCommonShift
 error: build failed
-
-Repair status — 2026-12-23: the 13 source-error entries marked [x] have corresponding code edits committed. Lean 4.19.0 / Mathlib 4.19.0 build verification was not run. [UNVERIFIED]
