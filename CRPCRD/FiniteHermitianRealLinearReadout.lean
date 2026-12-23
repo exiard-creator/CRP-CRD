@@ -152,14 +152,13 @@ theorem finiteHermitianRealLinearReadout_add
   let D := finiteHermitianRealTraceNormalize hn
     (finiteHermitianRealTraceAdd H K)
   let M : FiniteTraceOneHermitianMatrix ι :=
-    ⟨(1 / 2 : ℂ) • A.1 + (1 / 2 : ℂ) • B.1,
+    ⟨((1 / 2 : ℝ) : ℂ) • A.1 + ((1 / 2 : ℝ) : ℂ) • B.1,
       (by
         apply Matrix.IsHermitian.ext
         intro i j
         simp only [Matrix.add_apply, Matrix.smul_apply,
-          starRingEnd_apply, star_add, star_mul,
-          Complex.conj_ofReal, A.2.1.apply, B.2.1.apply]
-        ring),
+          starRingEnd_apply, star_add, star_mul, star_smul,
+          Complex.conj_ofReal, A.2.1.apply, B.2.1.apply]),
       (by
         simp only [Matrix.trace_add, Matrix.trace_smul, A.2.2, B.2.2,
           smul_eq_mul]
@@ -173,15 +172,14 @@ theorem finiteHermitianRealLinearReadout_add
           (1 / 2 : ℝ) * finiteDensityAffineExtendedReadout R hn B := by
     simpa only [M] using hM
   have hD : D =
-      ⟨(2 : ℂ) • M.1 - τ.matrix,
+      ⟨((2 : ℝ) : ℂ) • M.1 - τ.matrix,
         (by
           apply Matrix.IsHermitian.ext
           intro i j
           simp only [Matrix.sub_apply, Matrix.smul_apply,
-            starRingEnd_apply, star_sub, star_mul,
+            starRingEnd_apply, star_sub, star_mul, star_smul,
             Complex.conj_ofReal, M.2.1.apply,
-            τ.positive.isHermitian.apply]
-          ring),
+            τ.positive.isHermitian.apply]),
         (by
           rw [Matrix.trace_sub, Matrix.trace_smul,
             M.2.2, τ.trace_one]
@@ -191,7 +189,8 @@ theorem finiteHermitianRealLinearReadout_add
     ext i j
     simp only [D, M, A, B, τ, finiteHermitianRealTraceNormalize,
       finiteHermitianRealTraceAdd, Matrix.add_apply,
-      Matrix.sub_apply, Matrix.smul_apply]
+      Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul]
+    push_cast
     ring
   have hDA := finiteDensityAffineExtendedReadout_affine_real
     R hn M
@@ -233,10 +232,9 @@ theorem finiteHermitianRealLinearReadout_smul
           apply Matrix.IsHermitian.ext
           intro i j
           simp only [Matrix.add_apply, Matrix.smul_apply,
-            starRingEnd_apply, star_add, star_mul,
+            starRingEnd_apply, star_add, star_mul, star_smul,
             Complex.conj_ofReal, A.2.1.apply,
-            τ.positive.isHermitian.apply]
-          ring),
+            τ.positive.isHermitian.apply]),
         (by
           simp only [Matrix.trace_add, Matrix.trace_smul,
             A.2.2, τ.trace_one, smul_eq_mul]
@@ -246,7 +244,8 @@ theorem finiteHermitianRealLinearReadout_smul
     ext i j
     simp only [B, A, τ, finiteHermitianRealTraceNormalize,
       finiteHermitianRealTraceSMul, Matrix.add_apply,
-      Matrix.smul_apply]
+      Matrix.smul_apply, smul_eq_mul]
+    push_cast
     ring
   have hτ := finiteDensityAffineExtendedReadout_eq_on_density
     R hn τ
