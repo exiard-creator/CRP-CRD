@@ -156,7 +156,7 @@ private theorem finiteFragmentwise_discarded_indicator_sum
               simp [hzu]
             · simp
       _ = 1 := by
-            rw [if_pos rfl]
+            simp only [if_pos rfl]
             norm_num
   · calc
       (∑ z, (if z = u then (1 : ℂ) else 0) *
@@ -168,7 +168,7 @@ private theorem finiteFragmentwise_discarded_indicator_sum
               simp [hzu]
             · simp
       _ = 0 := by
-            rw [if_neg huv]
+            simp only [if_pos rfl, if_neg huv]
             norm_num
 
 /-- Tracing all discarded fragment coordinates removes every
@@ -205,7 +205,11 @@ theorem finiteFragmentwise_partialTrace_eq_spectrumBroadcast
       · simp [ca, cb, finiteFragmentwiseRetainedBranchVector,
           finiteFragmentwiseRetainedMatch, hab]
       · intro x hx hxa
-        simp [finiteFragmentwiseRetainedBranchVector, hxa]
+        have hnot : ¬ (a.1 = x ∧ finiteFragmentwiseRetainedMatch P x a.2) := by
+          intro h
+          exact hxa h.1.symm
+        simp only [finiteFragmentwiseRetainedBranchVector, if_neg hnot,
+          zero_mul, star_zero]
       · simp
     · simp only [if_neg hab]
       apply Finset.sum_eq_zero
@@ -218,7 +222,7 @@ theorem finiteFragmentwise_partialTrace_eq_spectrumBroadcast
       · simp [finiteFragmentwiseRetainedBranchVector, hka]
   simp only [finiteFragmentwisePartialTraceDiscarded,
     finiteFragmentwiseGlobalMatrix, finiteFragmentwiseSpectrumBroadcastMatrix,
-    Matrix.vecMulVec]
+    Matrix.vecMulVec_apply]
   rw [hleft, hright, finiteFragmentwise_discarded_tensor_overlap]
   by_cases hab : a.1 = b.1 <;> simp [hab, ca, cb, mul_assoc]
 
@@ -305,22 +309,24 @@ theorem finiteFragmentwiseSpectrumBroadcast_trace_one
               exact (hnot (Finset.mem_univ a₀)).elim
       _ = Complex.normSq (P.coefficient k) := by rw [hvalue]
   have houter (v : K × (R → I) → ℂ) :
-      Matrix.trace (Matrix.vecMulVec v (star v)) =
-        ∑ a, Complex.normSq (v a) := by
-    change (∑ a, v a * star (v a)) = ∑ a, Complex.normSq (v a)
-    apply Finset.sum_congr rfl
-    intro a ha
-    rw [Complex.normSq_eq_conj_mul_self]
-    simp [mul_comm]
+      (Matrix.vecMulVec v (star v)).trace =
+        (∑ a, Complex.normSq (v a) : ℂ) := by
+    simp only [Matrix.trace, Matrix.vecMulVec_apply, Matrix.diag]
+    calc
+      (∑ a, v a * star (v a)) =
+          ∑ a, (Complex.normSq (v a) : ℂ) := by
+        apply Finset.sum_congr rfl
+        intro a ha
+        rw [Complex.normSq_eq_conj_mul_self]
+        simp [mul_comm]
+      _ = (∑ a, Complex.normSq (v a) : ℂ) := by simp
   have htraceSum :
-      Matrix.trace
-        (∑ k, Matrix.vecMulVec
+      (∑ k, Matrix.vecMulVec
           (finiteFragmentwiseRetainedBranchVector P k)
-          (star (finiteFragmentwiseRetainedBranchVector P k))) =
-      ∑ k, Matrix.trace
-        (Matrix.vecMulVec (finiteFragmentwiseRetainedBranchVector P k)
-          (star (finiteFragmentwiseRetainedBranchVector P k))) := by
-    simp only [Matrix.trace, Matrix.sum_apply]
+          (star (finiteFragmentwiseRetainedBranchVector P k))).trace =
+      ∑ k, (Matrix.vecMulVec (finiteFragmentwiseRetainedBranchVector P k)
+          (star (finiteFragmentwiseRetainedBranchVector P k))).trace := by
+    simp only [Matrix.trace, Matrix.sum_apply, Matrix.diag]
     rw [Finset.sum_comm]
   change Matrix.trace
     (∑ k, Matrix.vecMulVec
@@ -466,7 +472,7 @@ theorem finiteFragmentwiseObserverEffect_orthogonal
         hk.symm.trans hl
       exact (hkl (P.retained_injective r k l hrec)).elim
     · simp [finiteFragmentwiseObserverEffect, hk, hl]
-  · simp [finiteFragmentwiseObserverEffect, hk]
+  · simp only [finiteFragmentwiseObserverEffect, if_neg hk]
 
 /-- Effects belonging to distinct observers commute pointwise on the
 full retained tensor space. -/
