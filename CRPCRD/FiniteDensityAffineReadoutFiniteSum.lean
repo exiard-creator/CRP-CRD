@@ -202,16 +202,32 @@ theorem finiteDensityDomainAffineReadout_finiteWeightedSum
                       ((v k : ℂ) * (ρ (Fin.castSucc k)).matrix i j) := by
                         apply Finset.sum_congr rfl
                         intro k hk
-                        dsimp [v]
-                        push_cast
-                        field_simp [ne_of_gt hden]
-                        ring
+                        have hdenC : (1 - (q : ℂ)) ≠ 0 := by
+                          exact_mod_cast (ne_of_gt hden)
+                        have hvk :
+                            (1 - (q : ℂ)) * (v k : ℂ) =
+                              (w (Fin.castSucc k) : ℂ) := by
+                          dsimp [v]
+                          push_cast
+                          field_simp [hdenC] <;> ring
+                        calc
+                          ((w (Fin.castSucc k) : ℂ) *
+                              (ρ (Fin.castSucc k)).matrix i j) =
+                              ((1 - (q : ℂ)) * (v k : ℂ)) *
+                                (ρ (Fin.castSucc k)).matrix i j := by
+                                  rw [hvk]
+                          _ = (1 - (q : ℂ)) *
+                                ((v k : ℂ) *
+                                  (ρ (Fin.castSucc k)).matrix i j) := by ring
               _ = (1 - q : ℂ) *
                     ∑ k : Fin n,
                       (v k : ℂ) * (ρ (Fin.castSucc k)).matrix i j := by
                         symm
                         rw [Finset.mul_sum]
-          rw [← htail_matrix]
+          have hcoeff :
+              (1 - w (Fin.last n) : ℂ) = (1 - q : ℂ) := by
+            simp [q]
+          rw [hcoeff, ← htail_matrix]
         have hstep :=
           finiteDensityDomainAffineReadout_lastWeight_step
             R w ρ hw hsum (Fin.last n) σ htail_weight

@@ -578,7 +578,7 @@ note: this linter can be disabled with `set_option linter.unnecessarySimpa false
 ✖ [6793/6809] Building CRPCRD.FiniteDensityAffineReadoutFiniteSum
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineReadoutFiniteSum.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineReadoutFiniteSum.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineReadoutFiniteSum.c --json
 info: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:208:24: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:202:71: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:202:71: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -617,7 +617,7 @@ hk : k ∈ Finset.univ
 ⊢ ↑(w k.castSucc) * (ρ k.castSucc).matrix i j =
     -(↑(w k.castSucc) * (ρ k.castSucc).matrix i j * ↑q * (1 - ↑q)⁻¹) +
       ↑(w k.castSucc) * (ρ k.castSucc).matrix i j * (1 - ↑q)⁻¹
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:214:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:214:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   (1 - ↑q) * ∑ k, ↑(v k) * (ρ k.castSucc).matrix i j
 case h.a
 ι : Type u_1
@@ -661,7 +661,7 @@ error: Lean exited with code 1
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineShiftExistence.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineShiftExistence.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineShiftExistence.c --json
 warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:146:4: 'push_cast' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:178:46: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:178:46: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -694,7 +694,7 @@ warning: .\.\.\.\CRPCRD\FinitePureVectorDensity.lean:47:0: automatically include
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq ι] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FinitePureVectorDensity.lean:108:10: no goals to be solved
+[x] error: .\.\.\.\CRPCRD\FinitePureVectorDensity.lean:108:10: no goals to be solved
 error: Lean exited with code 1
 ✖ [6804/6809] Building CRPCRD.FiniteControlledInteractionExponential
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteControlledInteractionExponential.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteControlledInteractionExponential.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteControlledInteractionExponential.c --json
@@ -705,7 +705,7 @@ warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:73:0: automa
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype ι] [Fintype ε] [DecidableEq ε] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:93:2: tactic 'rfl' failed, the left-hand side
+[x] error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:93:2: tactic 'rfl' failed, the left-hand side
   Matrix.blockDiagonal (NormedSpace.exp ℂ (finiteControlledConditionalGenerator D))
 is not definitionally equal to the right-hand side
   Matrix.blockDiagonal fun i => finiteControlledConditionalPropagator D i
@@ -738,7 +738,7 @@ warning: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:154:8: automatically i
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq H] [DecidableEq D] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:212:4: tactic 'apply' failed, failed to unify
+[x] error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:212:4: tactic 'apply' failed, failed to unify
   ∑ x ∈ ?s, ?f x = 0
 with
   ∑ x, (if a.1 = x then P.coefficient x * P.retainedRecord x a.2 else 0) * star (finitePureRetainedBranchVector P x) b =
@@ -774,11 +774,11 @@ warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:33:8: automatically in
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq ι] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:55:2: tactic 'simp' failed, nested error:
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:55:2: tactic 'simp' failed, nested error:
 maximum recursion depth has been reached
 use `set_option maxRecDepth <num>` to increase limit
 use `set_option diagnostics true` to get diagnostic information
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:124:44: expected token
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:124:44: expected token
 warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:177:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteGeneralNaimarkFixedSectorMap_norm':
   [DecidableEq ι]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -786,7 +786,7 @@ consider restructuring your `variable` declarations so that the variables are no
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
 warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:355:33: unused variable `k₀`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:411:69: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:411:69: unsolved goals
 case h.calc.step
 ι : Type u_1
 inst✝⁵ : Fintype ι
@@ -805,7 +805,7 @@ hbranch :
 i : ι
 ⊢ ∑ k, ∑ a, ∑ j, ((M.operators k a)ᴴ * M.operators k a) i j * v j =
     (∑ k, ∑ a, ((M.operators k a)ᴴ * M.operators k a) *ᵥ v) i
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:455:16: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:455:16: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ?u ⬝ᵥ ∑ a, ?f a
 case e_self
 ι : Type u_1
@@ -840,7 +840,7 @@ warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:680:5: unused variable
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:680:16: unused variable `a₀`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:710:62: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:710:62: unsolved goals
 case h.calc.step
 ι : Type u_1
 inst✝⁵ : Fintype ι

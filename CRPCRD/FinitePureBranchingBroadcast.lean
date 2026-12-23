@@ -209,12 +209,13 @@ private theorem finitePureSpectrumBroadcastMatrix_entry
       have hne' : a.1 ≠ k := fun h => hne h.symm
       simp [finitePureRetainedBranchVector, hne']
     · simp
-  · apply Finset.sum_eq_zero
+  · simp only [if_neg hab]
+    apply Finset.sum_eq_zero
     intro k hk
     by_cases hak : a.1 = k
     · subst k
       have hba : b.1 ≠ a.1 := fun h => hab h.symm
-      simp [finitePureRetainedBranchVector, hab, hba]
+      simp [finitePureRetainedBranchVector, hba]
     · simp [finitePureRetainedBranchVector, hak]
 
 /-- The partial trace of the full branching pure state is exactly the

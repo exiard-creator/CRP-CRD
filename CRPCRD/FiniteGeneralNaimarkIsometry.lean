@@ -51,8 +51,34 @@ private theorem finiteGeneralNaimarkVector_normSq
 private theorem finiteGeneralNaimark_dotProduct_sum
     {α : Type*} [Fintype α] [DecidableEq α]
     (u : ι → ℂ) (f : α → ι → ℂ) :
-    dotProduct u (∑ a, f a) = ∑ a, dotProduct u (f a) := by
-  simp [dotProduct, Finset.mul_sum, Finset.sum_comm]
+    u ⬝ᵥ (∑ a, f a) = ∑ a, u ⬝ᵥ f a := by
+  classical
+  simp only [dotProduct]
+  calc
+    (∑ i, u i * (∑ a, f a i)) =
+        ∑ i, ∑ a, u i * f a i := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          rw [Finset.mul_sum]
+    _ = ∑ a, ∑ i, u i * f a i := by
+          rw [Finset.sum_comm]
+    _ = ∑ a, u ⬝ᵥ f a := by rfl
+
+private theorem finiteGeneralNaimark_sum_mulVec
+    {α : Type*} [Fintype α] [DecidableEq α]
+    (A : α → Matrix ι ι ℂ) (v : ι → ℂ) :
+    (∑ a, A a) *ᵥ v = ∑ a, A a *ᵥ v := by
+  classical
+  ext i
+  simp only [Matrix.mulVec, dotProduct, Matrix.sum_apply]
+  calc
+    (∑ j, (∑ a, A a i j) * v j) =
+        ∑ j, ∑ a, A a i j * v j := by
+          apply Finset.sum_congr rfl
+          intro j hj
+          rw [Finset.sum_mul]
+    _ = ∑ a, ∑ j, A a i j * v j := by
+          rw [Finset.sum_comm]
 
 /-- The linear map whose (k,i)-coordinate is the i-coordinate of
 the square-root Kraus amplitude Kₖψ. -/
@@ -120,9 +146,9 @@ theorem finiteGeneralNaimarkKraus_compression
 theorem finiteGeneralNaimarkLinearIsometry_inner
     (M : FiniteGeneralPOVM ι κ)
     (ψ φ : EuclideanSpace ℂ ι) :
-    ⟪finiteGeneralNaimarkLinearIsometry M ψ,
-      finiteGeneralNaimarkLinearIsometry M φ⟫_ℂ =
-      ⟪ψ, φ⟫_ℂ := by
+    inner (finiteGeneralNaimarkLinearIsometry M ψ)
+      (finiteGeneralNaimarkLinearIsometry M φ) =
+      inner ψ φ := by
   exact (finiteGeneralNaimarkLinearIsometry M).inner_map_map ψ φ
 
 /-- Once the input sector has been embedded as a submodule of the
@@ -409,29 +435,16 @@ def finiteGeneralKrausInstrumentNaimarkLinearIsometry
     have hsumVec :
         (∑ k, ∑ a, (M.operators k a)ᴴ * M.operators k a) *ᵥ v =
           ∑ k, ∑ a, (((M.operators k a)ᴴ * M.operators k a) *ᵥ v) := by
-      ext i
-      simp only [Matrix.mulVec, dotProduct, Matrix.sum_apply]
       calc
-        (∑ j, (∑ k, ∑ a,
-            ((M.operators k a)ᴴ * M.operators k a) i j) * v j) =
-          ∑ j, ∑ k, ∑ a,
-            ((M.operators k a)ᴴ * M.operators k a) i j * v j := by
-              apply Finset.sum_congr rfl
-              intro j hj
-              calc
-                (∑ k, ∑ a, ((M.operators k a)ᴴ * M.operators k a) i j) * v j =
-                    ∑ k, (∑ a, ((M.operators k a)ᴴ * M.operators k a) i j) * v j := by
-                      rw [Finset.sum_mul]
-                _ = ∑ k, ∑ a, ((M.operators k a)ᴴ * M.operators k a) i j * v j := by
-                      apply Finset.sum_congr rfl
-                      intro k hk
-                      rw [Finset.sum_mul]
-        _ = ∑ k, ∑ j, ∑ a, ((M.operators k a)ᴴ * M.operators k a) i j * v j := by
-              rw [Finset.sum_comm]
-        _ = ∑ k, ∑ a, ∑ j, ((M.operators k a)ᴴ * M.operators k a) i j * v j := by
+        (∑ k, ∑ a, (M.operators k a)ᴴ * M.operators k a) *ᵥ v =
+            ∑ k, (∑ a, (M.operators k a)ᴴ * M.operators k a) *ᵥ v := by
+              exact finiteGeneralNaimark_sum_mulVec
+                (fun k => ∑ a, (M.operators k a)ᴴ * M.operators k a) v
+        _ = ∑ k, ∑ a, ((M.operators k a)ᴴ * M.operators k a) *ᵥ v := by
               apply Finset.sum_congr rfl
               intro k hk
-              rw [Finset.sum_comm]
+              exact finiteGeneralNaimark_sum_mulVec
+                (fun a => (M.operators k a)ᴴ * M.operators k a) v
     have hquadSum :
         (∑ k, ∑ a, Complex.re (dotProduct (star v)
           (((M.operators k a)ᴴ * M.operators k a) *ᵥ v))) =
@@ -708,16 +721,8 @@ theorem finiteGeneralKrausInstrumentNaimarkUnitary_compression_readout
   have hsumVec :
       (∑ a, (M.operators k a)ᴴ * M.operators k a) *ᵥ v =
         ∑ a, (((M.operators k a)ᴴ * M.operators k a) *ᵥ v) := by
-    ext i
-    simp only [Matrix.mulVec, dotProduct, Matrix.sum_apply]
-    calc
-      (∑ j, (∑ a, ((M.operators k a)ᴴ * M.operators k a) i j) * v j) =
-          ∑ j, ∑ a, ((M.operators k a)ᴴ * M.operators k a) i j * v j := by
-            apply Finset.sum_congr rfl
-            intro j hj
-            rw [Finset.sum_mul]
-      _ = ∑ a, ∑ j, ((M.operators k a)ᴴ * M.operators k a) i j * v j := by
-            rw [Finset.sum_comm]
+    exact finiteGeneralNaimark_sum_mulVec
+      (fun a => (M.operators k a)ᴴ * M.operators k a) v
   have hquadSum :
       (∑ a, Complex.re (dotProduct (star v)
         (((M.operators k a)ᴴ * M.operators k a) *ᵥ v))) =
