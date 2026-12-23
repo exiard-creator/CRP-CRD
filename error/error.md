@@ -662,7 +662,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [DecidableEq
   K] [Fintype R] [DecidableEq R] [Fintype D] [DecidableEq D] [Fintype I] [DecidableEq I] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:148:2: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:148:2: unsolved goals
 case pos.calc.step
 D : Type u_3
 I : Type u_4
@@ -672,7 +672,7 @@ inst✝¹ : Fintype I
 inst✝ : DecidableEq I
 u : D → I
 ⊢ 1 = if u = u then 1 else 0
-[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:161:2: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:161:2: unsolved goals
 case neg.calc.step
 D : Type u_3
 I : Type u_4
@@ -683,35 +683,7 @@ inst✝ : DecidableEq I
 u v : D → I
 huv : ¬u = v
 ⊢ 0 = if u = v then 1 else 0
-[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:207:6: unsolved goals
-case pos.h₀
-K : Type u_1
-R : Type u_2
-D : Type u_3
-I : Type u_4
-inst✝⁷ : Fintype K
-inst✝⁶ : DecidableEq K
-inst✝⁵ : Fintype R
-inst✝⁴ : DecidableEq R
-inst✝³ : Fintype D
-inst✝² : DecidableEq D
-inst✝¹ : Fintype I
-inst✝ : DecidableEq I
-P : FiniteFragmentwiseBranchingData
-a b : K × (R → I)
-ca : ℂ := P.coefficient a.1 * if finiteFragmentwiseRetainedMatch P a.1 a.2 then 1 else 0
-cb : ℂ := P.coefficient b.1 * if finiteFragmentwiseRetainedMatch P b.1 b.2 then 1 else 0
-hleft :
-  ∑ z, finiteFragmentwiseBranchingAmplitude P a.1 a.2 z * star (finiteFragmentwiseBranchingAmplitude P b.1 b.2 z) =
-    ca * star cb * if finiteFragmentwiseDiscardedRecord P a.1 = finiteFragmentwiseDiscardedRecord P b.1 then 1 else 0
-hab : a.1 = b.1
-x : K
-hx : x ∈ Finset.univ
-hxa : x ≠ a.1
-⊢ a.1 = x →
-    finiteFragmentwiseRetainedMatch P x a.2 →
-      P.coefficient x = 0 ∨ (b.1 = x → finiteFragmentwiseRetainedMatch P x b.2 → P.coefficient x = 0)
-[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:222:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:226:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ∑ z, finiteFragmentwiseBranchingAmplitude P a.1 a.2 z * star (finiteFragmentwiseBranchingAmplitude P b.1 b.2 z)
 case a
 K : Type u_1
@@ -737,26 +709,21 @@ hright :
   ∑ k, finiteFragmentwiseRetainedBranchVector P k a * star (finiteFragmentwiseRetainedBranchVector P k b) =
     if a.1 = b.1 then ca * star cb else 0
 ⊢ ∑ x,
-      Matrix.of
-        (fun x y =>
-          finiteFragmentwiseBranchingAmplitude P x.1.1 x.1.2 x.2 *
-            star (fun a => finiteFragmentwiseBranchingAmplitude P a.1.1 a.1.2 a.2) y)
-        ((a.1, a.2), x) ((b.1, b.2), x) =
-    (∑ x,
-        Matrix.of fun x_1 y =>
-          finiteFragmentwiseRetainedBranchVector P x x_1 * star (finiteFragmentwiseRetainedBranchVector P x) y)
+      finiteFragmentwiseBranchingAmplitude P a.1 a.2 x *
+        star (fun a => finiteFragmentwiseBranchingAmplitude P a.1.1 a.1.2 a.2) ((b.1, b.2), x) =
+    (∑ k,
+        Matrix.vecMulVec (finiteFragmentwiseRetainedBranchVector P k)
+          (star (finiteFragmentwiseRetainedBranchVector P k)))
       a b
-warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:249:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwiseSpectrumBroadcast_positive':
+warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:253:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwiseSpectrumBroadcast_positive':
   [Fintype D]
   [DecidableEq D]
   [DecidableEq I]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype D] [DecidableEq D] [DecidableEq I] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:311:4: tactic 'apply' failed, failed to unify
-  Finset.sum ?m.27781 ?m.27777 = Finset.sum ?m.27781 ?m.27778
-with
-  ∑ a, v a * star (v a) = ↑(∑ a, Complex.normSq (v a))
+error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:342:22: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ∑ a, Complex.normSq (finiteFragmentwiseRetainedBranchVector P ?k a)
 K : Type u_1
 R : Type u_2
 D : Type u_3
@@ -772,58 +739,7 @@ inst✝ : DecidableEq I
 P : FiniteFragmentwiseBranchingData
 hbranch :
   ∀ (k : K), ∑ a, Complex.normSq (finiteFragmentwiseRetainedBranchVector P k a) = Complex.normSq (P.coefficient k)
-v : K × (R → I) → ℂ
-⊢ ∑ a, v a * star (v a) = ↑(∑ a, Complex.normSq (v a))
-[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:322:66: unsolved goals
-K : Type u_1
-R : Type u_2
-D : Type u_3
-I : Type u_4
-inst✝⁷ : Fintype K
-inst✝⁶ : DecidableEq K
-inst✝⁵ : Fintype R
-inst✝⁴ : DecidableEq R
-inst✝³ : Fintype D
-inst✝² : DecidableEq D
-inst✝¹ : Fintype I
-inst✝ : DecidableEq I
-P : FiniteFragmentwiseBranchingData
-hbranch :
-  ∀ (k : K), ∑ a, Complex.normSq (finiteFragmentwiseRetainedBranchVector P k a) = Complex.normSq (P.coefficient k)
-houter : ∀ (v : K × (R → I) → ℂ), (Matrix.vecMulVec v (star v)).trace = ↑(∑ a, Complex.normSq (v a))
-⊢ ∑ i,
-      (∑ k,
-            Matrix.vecMulVec (finiteFragmentwiseRetainedBranchVector P k)
-              (star (finiteFragmentwiseRetainedBranchVector P k))).diag
-        i =
-    ∑ y,
-      ∑ x,
-        (Matrix.vecMulVec (finiteFragmentwiseRetainedBranchVector P x)
-              (star (finiteFragmentwiseRetainedBranchVector P x))).diag
-          y
-[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:335:10: tactic 'apply' failed, failed to unify
-  Finset.sum ?m.41633 ?m.41629 = Finset.sum ?m.41633 ?m.41630
-with
-  ∑ k,
-      (Matrix.vecMulVec (finiteFragmentwiseRetainedBranchVector P k)
-          (star (finiteFragmentwiseRetainedBranchVector P k))).trace =
-    ↑(∑ k, Complex.normSq (P.coefficient k))
-K : Type u_1
-R : Type u_2
-D : Type u_3
-I : Type u_4
-inst✝⁷ : Fintype K
-inst✝⁶ : DecidableEq K
-inst✝⁵ : Fintype R
-inst✝⁴ : DecidableEq R
-inst✝³ : Fintype D
-inst✝² : DecidableEq D
-inst✝¹ : Fintype I
-inst✝ : DecidableEq I
-P : FiniteFragmentwiseBranchingData
-hbranch :
-  ∀ (k : K), ∑ a, Complex.normSq (finiteFragmentwiseRetainedBranchVector P k a) = Complex.normSq (P.coefficient k)
-houter : ∀ (v : K × (R → I) → ℂ), (Matrix.vecMulVec v (star v)).trace = ↑(∑ a, Complex.normSq (v a))
+houter : ∀ (v : K × (R → I) → ℂ), (Matrix.vecMulVec v (star v)).trace = ∑ a, ↑(Complex.normSq (v a))
 htraceSum :
   (∑ k,
         Matrix.vecMulVec (finiteFragmentwiseRetainedBranchVector P k)
@@ -831,11 +747,10 @@ htraceSum :
     ∑ k,
       (Matrix.vecMulVec (finiteFragmentwiseRetainedBranchVector P k)
           (star (finiteFragmentwiseRetainedBranchVector P k))).trace
-⊢ ∑ k,
-      (Matrix.vecMulVec (finiteFragmentwiseRetainedBranchVector P k)
-          (star (finiteFragmentwiseRetainedBranchVector P k))).trace =
-    ↑(∑ k, Complex.normSq (P.coefficient k))
-warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:368:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwiseObserverMeasurement_complete':
+k : K
+hk : k ∈ Finset.univ
+⊢ ∑ a, ↑(Complex.normSq (finiteFragmentwiseRetainedBranchVector P k a)) = ↑(Complex.normSq (P.coefficient k))
+warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:373:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwiseObserverMeasurement_complete':
   [Fintype R]
   [DecidableEq R]
   [Fintype D]
@@ -844,7 +759,7 @@ warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:368:0: automatically in
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype R] [DecidableEq R] [Fintype D] [DecidableEq D] [Fintype I] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:397:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwiseObserverEffect_selfAdjoint':
+warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:402:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwiseObserverEffect_selfAdjoint':
   [DecidableEq K]
   [Fintype R]
   [DecidableEq R]
@@ -854,7 +769,7 @@ warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:397:0: automatically in
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq K] [Fintype R] [DecidableEq R] [Fintype D] [DecidableEq D] [Fintype I] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:405:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwiseObserverResidualEffect_idempotent':
+warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:410:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwiseObserverResidualEffect_idempotent':
   [DecidableEq K]
   [Fintype R]
   [DecidableEq R]
@@ -864,7 +779,7 @@ warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:405:0: automatically in
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq K] [Fintype R] [DecidableEq R] [Fintype D] [DecidableEq D] [Fintype I] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:417:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwiseObserverResidualEffect_selfAdjoint':
+warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:422:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwiseObserverResidualEffect_selfAdjoint':
   [DecidableEq K]
   [Fintype R]
   [DecidableEq R]
@@ -874,25 +789,17 @@ warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:417:0: automatically in
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq K] [Fintype R] [DecidableEq R] [Fintype D] [DecidableEq D] [Fintype I] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:452:50: unsolved goals
-K : Type u_1
-R : Type u_2
-D : Type u_3
-I : Type u_4
-inst✝⁷ : Fintype K
-inst✝⁶ : DecidableEq K
-inst✝⁵ : Fintype R
-inst✝⁴ : DecidableEq R
-inst✝³ : Fintype D
-inst✝² : DecidableEq D
-inst✝¹ : Fintype I
-inst✝ : DecidableEq I
-P : FiniteFragmentwiseBranchingData
-r : R
-k : K
-x : R → I
-⊢ ¬x r = P.retainedRecord r k → 0 = if x r = P.retainedRecord r k then 1 else 0
-[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:468:4: unsolved goals
+warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:452:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwiseObserverEffect_idempotent':
+  [DecidableEq K]
+  [Fintype R]
+  [DecidableEq R]
+  [Fintype D]
+  [DecidableEq D]
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] [Fintype R] [DecidableEq R] [Fintype D] [DecidableEq D] [Fintype I] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:480:2: unsolved goals
 case neg
 K : Type u_1
 R : Type u_2
@@ -911,10 +818,9 @@ r : R
 k l : K
 hkl : k ≠ l
 x : R → I
-hk : x r = P.retainedRecord r k
-hl : ¬x r = P.retainedRecord r l
-⊢ ¬P.retainedRecord r k = P.retainedRecord r l
-warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:473:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwiseObserverEffect_comm':
+hk : ¬x r = P.retainedRecord r k
+⊢ (0 * if x r = P.retainedRecord r l then 1 else 0) = 0
+warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:484:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwiseObserverEffect_comm':
   [DecidableEq K]
   [Fintype R]
   [DecidableEq R]
@@ -924,7 +830,7 @@ warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:473:0: automatically in
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq K] [Fintype R] [DecidableEq R] [Fintype D] [DecidableEq D] [Fintype I] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:483:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwiseObserverAction_comm':
+warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:494:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwiseObserverAction_comm':
   [DecidableEq K]
   [Fintype R]
   [DecidableEq R]
@@ -934,7 +840,7 @@ warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:483:0: automatically in
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq K] [Fintype R] [DecidableEq R] [Fintype D] [DecidableEq D] [Fintype I] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:495:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwiseObserverAction_correct':
+warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:506:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwiseObserverAction_correct':
   [Fintype R]
   [DecidableEq R]
   [Fintype D]
@@ -943,7 +849,7 @@ warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:495:0: automatically in
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype R] [DecidableEq R] [Fintype D] [DecidableEq D] [Fintype I] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:514:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwiseObserverAction_rejects_other_branch':
+warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:525:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwiseObserverAction_rejects_other_branch':
   [Fintype R]
   [DecidableEq R]
   [Fintype D]
@@ -952,7 +858,7 @@ warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:514:0: automatically in
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype R] [DecidableEq R] [Fintype D] [DecidableEq D] [Fintype I] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:536:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwise_retained_records_pairwise_orthogonal':
+warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:547:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwise_retained_records_pairwise_orthogonal':
   [DecidableEq K]
   [Fintype R]
   [DecidableEq R]
@@ -964,7 +870,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [DecidableEq
   K] [Fintype R] [DecidableEq R] [Fintype D] [DecidableEq D] [Fintype I] [DecidableEq I] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:545:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwise_discarded_records_pairwise_orthogonal':
+warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:556:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteFragmentwise_discarded_records_pairwise_orthogonal':
   [DecidableEq K]
   [Fintype R]
   [DecidableEq R]
@@ -981,7 +887,7 @@ error: Lean exited with code 1
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineShiftExistence.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineShiftExistence.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineShiftExistence.c --json
 warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:146:4: 'push_cast' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:178:46: unsolved goals
+error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:178:46: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -997,8 +903,53 @@ hs : 0 ≤ s
 hd : 0 < d
 hB : B.PosSemidef
 ⊢ ↑(Fintype.card ι) * ↑s = ↑s * ↑(Fintype.card ι)
+error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:184:12: type mismatch
+  mul_comm ↑(Fintype.card ι) ↑s
+has type
+  ↑(Fintype.card ι) * ↑s = ↑s * ↑(Fintype.card ι) : Prop
+but is expected to have type
+  ↑s * ↑(Fintype.card ι) = ↑(Fintype.card ι) * ↑s : Prop
 warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:283:6: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:283:6: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 error: Lean exited with code 1
+✖ [6807/6809] Building CRPCRD.FiniteControlledInteractionExponential
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteControlledInteractionExponential.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteControlledInteractionExponential.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteControlledInteractionExponential.c --json
+warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:73:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteControlledInteractionGenerator_eq_blockDiagonal':
+  [Fintype ι]
+  [Fintype ε]
+  [DecidableEq ε]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype ε] [DecidableEq ε] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:87:8: failed to synthesize
+  NormedRing (ι → Matrix ε ε ℂ)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:89:4: application type mismatch
+  NormedSpace.map_exp ℂ (Pi.evalRingHom (fun x => Matrix ε ε ℂ) i) (continuous_apply i)
+argument
+  continuous_apply i
+has type
+  @Continuous ((i : ι) → ?m.13835 i) (?m.13835 i) Pi.topologicalSpace (?m.13836 i) fun p => p i : Prop
+but is expected to have type
+  @Continuous (ι → Matrix ε ε ℂ) (Matrix ε ε ℂ) UniformSpace.toTopologicalSpace UniformSpace.toTopologicalSpace
+    ⇑(Pi.evalRingHom (fun x => Matrix ε ε ℂ) i) : Prop
+warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:107:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteControlledInteractionHamiltonian_hermitian':
+  [Fintype ι]
+  [Fintype ε]
+  [DecidableEq ε]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype ε] [DecidableEq ε] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:113:2: 'congr 1' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:127:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+error: Lean exited with code 1
+Some required builds logged failures:
+- CRPCRD.FiniteFragmentwiseBroadcast
+- CRPCRD.FiniteDensityAffineShiftExistence
+- CRPCRD.FiniteControlledInteractionExponential
+error: build failed
