@@ -46,7 +46,6 @@ def finiteDensityAffineShiftWitness_raise
       shift_nonneg := hs0
       denominator_pos := hden
       shift_equation := ?_ }
-  have hW := congrArg (fun M : Matrix ι ι ℂ => M i j) W.shift_equation
   ext i j
   have hWij := congrArg (fun M : Matrix ι ι ℂ => M i j) W.shift_equation
   simp only [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul] at hWij
@@ -119,15 +118,15 @@ theorem finiteDensityCommonShift_affine
     (by simpa [n] using hn) WB hsB
   let WCs := finiteDensityAffineShiftWitness_raise τ n s
     (by simpa [n] using hn) WC hsC
+  have hWAsShift : WAs.shift = s := rfl
+  have hWBsShift : WBs.shift = s := rfl
+  have hWCsShift : WCs.shift = s := rfl
   refine ⟨s, hs, WAs.state, WBs.state, WCs.state, ?_, ?_, ?_, ?_⟩
-  · simpa [WAs, WA, τ, n] using WAs.shift_equation
-  · simpa [WBs, WB, τ, n] using WBs.shift_equation
-  · simpa [WCs, WC, C, τ, n] using WCs.shift_equation
-  · have hden : (1 + n * s : ℝ) ≠ 0 := by
-      exact ne_of_gt (by nlinarith [hs, (finiteDensityAffineShiftWitness_exists A hA htraceA hn).shift_nonneg])
-    have hWAsShift : WAs.shift = s := rfl
-    have hWBsShift : WBs.shift = s := rfl
-    have hWCsShift : WCs.shift = s := rfl
+  · simpa [WAs, WA, τ, n, hWAsShift] using WAs.shift_equation
+  · simpa [WBs, WB, τ, n, hWBsShift] using WBs.shift_equation
+  · simpa [WCs, WC, C, τ, n, hWCsShift] using WCs.shift_equation
+  · have hdenPos : 0 < 1 + n * s := by nlinarith [hn, hs]
+    have hden : (1 + n * s : ℝ) ≠ 0 := ne_of_gt hdenPos
     ext i j
     have ha := congrArg (fun M : Matrix ι ι ℂ => M i j) WAs.shift_equation
     have hb := congrArg (fun M : Matrix ι ι ℂ => M i j) WBs.shift_equation
