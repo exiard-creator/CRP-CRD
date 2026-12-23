@@ -122,9 +122,9 @@ theorem finiteDensityCommonShift_affine
   have hWBsShift : WBs.shift = s := rfl
   have hWCsShift : WCs.shift = s := rfl
   refine ⟨s, hs, WAs.state, WBs.state, WCs.state, ?_, ?_, ?_, ?_⟩
-  · simpa [WAs, WA, τ, n, hWAsShift] using WAs.shift_equation
-  · simpa [WBs, WB, τ, n, hWBsShift] using WBs.shift_equation
-  · simpa [WCs, WC, C, τ, n, hWCsShift] using WCs.shift_equation
+  · simpa [τ, n, hWAsShift] using WAs.shift_equation
+  · simpa [τ, n, hWBsShift] using WBs.shift_equation
+  · simpa [τ, n, C, hWCsShift] using WCs.shift_equation
   · have hdenPos : 0 < 1 + n * s := by nlinarith [hn, hs]
     have hden : (1 + n * s : ℝ) ≠ 0 := ne_of_gt hdenPos
     ext i j
