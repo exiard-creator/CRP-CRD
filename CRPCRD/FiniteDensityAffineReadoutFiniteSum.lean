@@ -225,7 +225,7 @@ theorem finiteDensityDomainAffineReadout_finiteWeightedSum
                         symm
                         rw [Finset.mul_sum]
           have hcoeff :
-              (1 - w (Fin.last n) : ℂ) = (1 - q : ℂ) := by
+              ((1 - w (Fin.last n) : ℝ) : ℂ) = (1 - q : ℂ) := by
             simp [q]
           rw [hcoeff, ← htail_matrix]
         have hstep :=
