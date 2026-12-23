@@ -301,7 +301,8 @@ theorem finiteFragmentwiseSpectrumBroadcast_trace_one
             · intro a ha hne
               rw [hzero a hne]
               simp
-            · simp
+            · intro hnot
+              exact (hnot (Finset.mem_univ a₀)).elim
       _ = Complex.normSq (P.coefficient k) := by rw [hvalue]
   have houter (v : K × (R → I) → ℂ) :
       Matrix.trace (Matrix.vecMulVec v (star v)) =
