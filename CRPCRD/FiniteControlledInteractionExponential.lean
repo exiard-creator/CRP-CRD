@@ -54,14 +54,12 @@ def finiteControlledConditionalGenerator
   (-Complex.I / (D.hbar : ℂ)) •
     ((D.coupling * D.eigenvalue i : ℂ) • D.environment)
 
-/-- The conditional environment propagator is the pointer-coordinate
-of the exponential in the finite product algebra of sector matrices.
-The product algebra has pointwise operations, so this is the
-componentwise conditional propagator. -/
+/-- The conditional environment propagator is the finite matrix
+exponential of the corresponding sector generator. -/
 def finiteControlledConditionalPropagator
     (D : FiniteControlledInteractionData (ι := ι) (ε := ε))
     (i : ι) : Matrix ε ε ℂ :=
-  (NormedSpace.exp ℂ (finiteControlledConditionalGenerator D)) i
+  NormedSpace.exp ℂ (finiteControlledConditionalGenerator D i)
 
 /-- The full controlled propagator, written blockwise. -/
 def finiteControlledBlockPropagator
@@ -85,6 +83,7 @@ theorem finiteControlledInteractionGenerator_eq_blockDiagonal
 /-- The exponential of the full interaction generator is precisely
 the controlled block propagator. This is the finite-matrix identity
 corresponding to equation (70) of Proposition 8.23. -/
+set_option maxHeartbeats 500000 in
 theorem finiteControlledInteraction_exponential_eq_blockPropagator
     (D : FiniteControlledInteractionData (ι := ι) (ε := ε)) :
     NormedSpace.exp ℂ (finiteControlledInteractionGenerator D) =
@@ -92,7 +91,12 @@ theorem finiteControlledInteraction_exponential_eq_blockPropagator
   rw [finiteControlledInteractionGenerator_eq_blockDiagonal,
     finiteControlledBlockPropagator,
     Matrix.exp_blockDiagonal]
-  rfl
+  apply congrArg Matrix.blockDiagonal
+  funext i
+  exact NormedSpace.map_exp ℂ
+    (Pi.evalRingHom (fun _ : ι => Matrix ε ε ℂ) i)
+    (continuous_apply i)
+    (finiteControlledConditionalGenerator D)
 
 /-- The full interaction Hamiltonian is Hermitian. -/
 theorem finiteControlledInteractionHamiltonian_hermitian
