@@ -157,7 +157,7 @@ private theorem finiteFragmentwise_discarded_indicator_sum
               simp [hzu]
             · simp
       _ = 1 := by
-            simp only [if_pos rfl, star_one, mul_one]
+            simp
   · simp only [if_neg huv]
     calc
       (∑ z, (if z = u then (1 : ℂ) else 0) *
