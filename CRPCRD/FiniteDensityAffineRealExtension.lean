@@ -48,11 +48,15 @@ theorem finiteDensityDomainAffineReadout_affine_real
           ρA = finiteDensityConvexMix ρC ρB (1 / r) ht0 ht1 := by
         apply FiniteGeneralDensityState.ext
         ext i j
+        have hrelij := congrArg (fun M : Matrix ι ι ℂ => M i j) hrel
+        simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul] at hrelij
         simp only [finiteDensityConvexMix, Matrix.add_apply,
-          Matrix.smul_apply]
-        push_cast
-        field_simp
-        linear_combination (1 / r) * congrArg (fun M : Matrix ι ι ℂ => M i j) hrel
+          Matrix.smul_apply, smul_eq_mul]
+        push_cast at hrelij ⊢
+        have hrne : r ≠ 0 := ne_of_gt (by linarith)
+        have hrneC : (r : ℂ) ≠ 0 := by exact_mod_cast hrne
+        field_simp [hrneC] at hrelij ⊢
+        linear_combination hrelij
       have hp := R.binary_affine ρC ρB (1 / r) ht0 ht1
       rw [← hstate] at hp
       have hrne : r ≠ 0 := ne_of_gt (lt_trans (by norm_num) hr)
@@ -68,12 +72,15 @@ theorem finiteDensityDomainAffineReadout_affine_real
         ρB = finiteDensityConvexMix ρC ρA (1 / (1 - r)) ht0 ht1 := by
       apply FiniteGeneralDensityState.ext
       ext i j
+      have hrelij := congrArg (fun M : Matrix ι ι ℂ => M i j) hrel
+      simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul] at hrelij
       simp only [finiteDensityConvexMix, Matrix.add_apply,
-        Matrix.smul_apply]
-      push_cast
-      field_simp
-      linear_combination (1 / (1 - r)) *
-        congrArg (fun M : Matrix ι ι ℂ => M i j) hrel
+        Matrix.smul_apply, smul_eq_mul]
+      push_cast at hrelij ⊢
+      have hdenC : (1 - (r : ℂ)) ≠ 0 := by
+        exact_mod_cast (ne_of_gt hden)
+      field_simp [hdenC] at hrelij ⊢
+      linear_combination hrelij
     have hp := R.binary_affine ρC ρA (1 / (1 - r)) ht0 ht1
     rw [← hstate] at hp
     field_simp at hp
@@ -94,8 +101,7 @@ theorem finiteDensityAffineExtendedReadout_affine_real
               A.2.1.apply, B.2.1.apply, Complex.conj_ofReal]),
           (by
             simp [Matrix.trace_add, Matrix.trace_smul,
-              A.2.2, B.2.2, Complex.ofReal_mul]
-            ring)⟩ =
+              A.2.2, B.2.2, Complex.ofReal_mul])⟩ =
       r * finiteDensityAffineExtendedReadout R hn A +
         (1 - r) * finiteDensityAffineExtendedReadout R hn B := by
   let C : Matrix ι ι ℂ :=
@@ -108,7 +114,6 @@ theorem finiteDensityAffineExtendedReadout_affine_real
   have htraceC : Matrix.trace C = 1 := by
     simp [C, Matrix.trace_add, Matrix.trace_smul,
       A.2.2, B.2.2, Complex.ofReal_mul]
-    ring
   have hcommon := finiteDensityCommonShift_witnesses
     A.1 B.1 A.2.1 B.2.1 A.2.2 B.2.2 r hn
   rcases hcommon with
