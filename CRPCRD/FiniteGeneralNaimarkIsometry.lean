@@ -45,6 +45,7 @@ private theorem finiteGeneralNaimarkVector_normSq
       simpa using congrArg Complex.re
         (Complex.normSq_eq_conj_mul_self (z := v i))
     _ = Complex.re (dotProduct (star v) v) := by
+      rw [dotProduct, Complex.re_sum]
       rfl
 
 /-- The linear map whose (k,i)-coordinate is the i-coordinate of
