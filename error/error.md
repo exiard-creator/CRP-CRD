@@ -836,48 +836,64 @@ warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4856:8: try 'simp' inste
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 ✖ [6800/6809] Building CRPCRD.FiniteDensityCommonShift
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityCommonShift.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityCommonShift.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityCommonShift.c --json
-[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:138:4: type mismatch, term
+error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:143:4: type mismatch, term
   h
 after simplification has type
   ↑r * A i j + (1 - ↑r) * B i j =
     ((1 + ↑(Fintype.card ι) * ↑↑s) * WCs.state.matrix) i j -
       (↑(Fintype.card ι) * ↑↑s * (finiteDensityMaximallyMixedState hn).matrix) i j : Prop
 but is expected to have type
-  ((algebraMap ℝ (Matrix ι ι ℂ)) r * A) i j + ((1 - ↑r) * B) i j =
+  ((algebraMap ℂ (Matrix ι ι ℂ)) ↑r * A) i j + ((1 - ↑↑r) * B) i j =
     ((1 + ↑(Fintype.card ι) * ↑↑s) * WCs.state.matrix) i j -
       (↑(Fintype.card ι) * ↑↑s * (finiteDensityMaximallyMixedState hn).matrix) i j : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:178:6: type mismatch
-  Or.resolve_left (mul_eq_zero.mp hmul)
-    (cast
-      (Eq.trans
-        (Eq.trans (congr (congrArg (fun x => Ne (x + n * s)) (Eq.symm Nat.cast_one)) (Eq.symm Nat.cast_zero))
-          (congrArg Not (congr (congrArg (fun x => Eq (x + n * s)) Nat.cast_one) Nat.cast_zero)))
-        (Eq.symm
-          (Eq.trans
-            (Eq.trans
-              (congrArg Not
-                (congr (congrArg (fun x => Eq (x + ↑n * ↑s)) (Eq.symm Nat.cast_one)) (Eq.symm Nat.cast_zero)))
-              (congrArg Not
-                (Eq.trans
-                  (Eq.trans
-                    (congrArg (fun x => x = ↑0)
-                      (Eq.trans
-                        (Eq.trans (congrArg (HAdd.hAdd ↑1) (_proof_8✝ n s))
-                          (congrArg (fun x => x + ↑(n * s))
-                            (Eq.trans Nat.cast_one (Eq.symm (congrArg Complex.ofReal Nat.cast_one)))))
-                        (_proof_6✝ (↑1) (n * s))))
-                    (congrArg (Eq ↑(↑1 + n * s))
-                      (Eq.trans Nat.cast_zero (Eq.symm (congrArg Complex.ofReal Nat.cast_zero)))))
-                  _proof_3✝)))
-            (congrArg Not (congr (congrArg (fun x => Eq (x + n * s)) Nat.cast_one) Nat.cast_zero)))))
-      hden)
-has type
-  WCs.state.matrix i j - ↑r * WAs.state.matrix i j - (1 - ↑r) * WBs.state.matrix i j = 0 : Prop
-but is expected to have type
-  WCs.state.matrix i j - ↑r * WAs.state.matrix i j - ↑(1 - r) * WBs.state.matrix i j = 0 : Prop
+error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:185:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ↑?r - ↑?s
+case refine_4.a
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+A B : Matrix ι ι ℂ
+hA : A.IsHermitian
+hB : B.IsHermitian
+htraceA : A.trace = 1
+htraceB : B.trace = 1
+r : ℝ
+hn : 0 < ↑(Fintype.card ι)
+τ : FiniteGeneralDensityState ι := finiteDensityMaximallyMixedState hn
+n : ℝ := ↑(Fintype.card ι)
+C : Matrix ι ι ℂ := ↑r • A + ↑(1 - r) • B
+hC : C.IsHermitian
+htraceC : C.trace = 1
+WA : FiniteDensityAffineShiftWitness A (finiteDensityMaximallyMixedState hn) ↑(Fintype.card ι) :=
+  finiteDensityAffineShiftWitness_exists A hA htraceA hn
+WB : FiniteDensityAffineShiftWitness B (finiteDensityMaximallyMixedState hn) ↑(Fintype.card ι) :=
+  finiteDensityAffineShiftWitness_exists B hB htraceB hn
+WC : FiniteDensityAffineShiftWitness C (finiteDensityMaximallyMixedState hn) ↑(Fintype.card ι) :=
+  finiteDensityAffineShiftWitness_exists C hC htraceC hn
+s : ℝ := WA.shift + WB.shift + WC.shift
+hsA : WA.shift ≤ s
+hsB : WB.shift ≤ s
+hsC : WC.shift ≤ s
+hs : 0 ≤ s
+WAs : FiniteDensityAffineShiftWitness A τ n := finiteDensityAffineShiftWitness_raise τ n s ⋯ WA hsA
+WBs : FiniteDensityAffineShiftWitness B τ n := finiteDensityAffineShiftWitness_raise τ n s ⋯ WB hsB
+WCs : FiniteDensityAffineShiftWitness C τ n := finiteDensityAffineShiftWitness_raise τ n s ⋯ WC hsC
+hrealComplex : ∀ (x : ℝ) (M : Matrix ι ι ℂ), x • M = ↑x • M
+hWAsShift : WAs.shift = s
+hWBsShift : WBs.shift = s
+hWCsShift : WCs.shift = s
+hn0 : 0 < n
+hns : 0 ≤ n * s
+hdenPos : 0 < 1 + n * s
+hden : 1 + n * s ≠ 0
+i j : ι
+hc : ↑r * A i j + (1 - ↑r) * B i j = (1 + ↑n * ↑s) * WCs.state.matrix i j - ↑n * ↑s * τ.matrix i j
+ha : A i j = (1 + ↑n * ↑s) * WAs.state.matrix i j - ↑n * ↑s * τ.matrix i j
+hb : B i j = (1 + ↑n * ↑s) * WBs.state.matrix i j - ↑n * ↑s * τ.matrix i j
+hmul : (1 + ↑n * ↑s) * (WCs.state.matrix i j - ↑r * WAs.state.matrix i j - (1 - ↑r) * WBs.state.matrix i j) = 0
+hdiff : WCs.state.matrix i j - ↑r * WAs.state.matrix i j - (1 - ↑r) * WBs.state.matrix i j = 0
+⊢ WCs.state.matrix i j = ↑r * WAs.state.matrix i j + ↑(1 - r) * WBs.state.matrix i j
 error: Lean exited with code 1
 Some required builds logged failures:
 - CRPCRD.FiniteDensityCommonShift
 error: build failed
-
-Repair status — 2026-12-23: the 2 source-error entries from the current rebuild marked [x] have corresponding proof-structure edits committed. Real-to-complex scalar conversion was normalized in the common-shift theorem and its downstream witness construction. Lean 4.19.0 / Mathlib 4.19.0 build verification was not run. [UNVERIFIED]
