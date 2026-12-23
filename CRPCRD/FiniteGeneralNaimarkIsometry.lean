@@ -424,8 +424,12 @@ def finiteGeneralKrausInstrumentNaimarkLinearIsometry
                       exact Finset.sum_mul
                         (s := Finset.univ) (b := v j)
                         (f := fun a : α => ((M.operators k a)ᴴ * M.operators k a) i j)
+        _ = ∑ k, ∑ j, ∑ a, ((M.operators k a)ᴴ * M.operators k a) i j * v j := by
+              rw [Finset.sum_comm]
         _ = ∑ k, ∑ a, ∑ j, ((M.operators k a)ᴴ * M.operators k a) i j * v j := by
-              rw [Finset.sum_comm, Finset.sum_comm]
+              apply Finset.sum_congr rfl
+              intro k hk
+              rw [Finset.sum_comm]
     have hquadSum :
         (∑ k, ∑ a, Complex.re (dotProduct (star v)
           (((M.operators k a)ᴴ * M.operators k a) *ᵥ v))) =
