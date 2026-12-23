@@ -471,9 +471,9 @@ def finiteGeneralKrausInstrumentNaimarkLinearIsometry
               rw [hsumVec, finiteGeneralNaimark_dotProduct_sum]
               apply Finset.sum_congr rfl
               intro k hk
-              exact finiteGeneralNaimark_dotProduct_sum
+              exact (finiteGeneralNaimark_dotProduct_sum
                 (star v) (fun a => ((M.operators k a)ᴴ *
-                  M.operators k a) *ᵥ v)
+                  M.operators k a) *ᵥ v)).symm
     have htotal :
         (∑ k, ∑ a, ∑ i, ‖(M.operators k a *ᵥ v) i‖ ^ 2) =
           ∑ i, ‖v i‖ ^ 2 := by
