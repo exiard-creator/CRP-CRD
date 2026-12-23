@@ -152,7 +152,7 @@ theorem finiteHermitianRealLinearReadout_add
   let D := finiteHermitianRealTraceNormalize hn
     (finiteHermitianRealTraceAdd H K)
   let M : FiniteTraceOneHermitianMatrix ι :=
-    ⟨((1 / 2 : ℝ) : ℂ) • A.1 + ((1 / 2 : ℝ) : ℂ) • B.1,
+    ⟨((1 / 2 : ℝ) : ℂ) • A.1 + (((1 - 1 / 2 : ℝ)) : ℂ) • B.1,
       (by
         apply Matrix.IsHermitian.ext
         intro i j
@@ -167,11 +167,10 @@ theorem finiteHermitianRealLinearReadout_add
         ring)⟩
   have hM := finiteDensityAffineExtendedReadout_affine_real
     R hn A B (1 / 2)
-  rw [show (1 - (1 / 2 : ℝ)) = (1 / 2 : ℝ) by norm_num] at hM
   have hM' :
       finiteDensityAffineExtendedReadout R hn M =
         (1 / 2 : ℝ) * finiteDensityAffineExtendedReadout R hn A +
-          (1 / 2 : ℝ) * finiteDensityAffineExtendedReadout R hn B := by
+          (1 - 1 / 2 : ℝ) * finiteDensityAffineExtendedReadout R hn B := by
     simpa only [M] using hM
   have hD : D =
       ⟨((2 : ℝ) : ℂ) • M.1 +
