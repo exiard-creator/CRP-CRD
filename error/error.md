@@ -837,7 +837,7 @@ note: this linter can be disabled with `set_option linter.unnecessarySimpa false
 ✖ [6803/6809] Building CRPCRD.FiniteHermitianRealLinearReadout
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteHermitianRealLinearReadout.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteHermitianRealLinearReadout.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteHermitianRealLinearReadout.c --json
 info: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:61:4: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:58:14: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:58:14: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -845,7 +845,7 @@ r : ℝ
 H : FiniteHermitianRealTraceMatrix ι
 ⊢ ↑r • ↑H.traceReal = ↑r * ↑H.traceReal
 info: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:85:6: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:82:4: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:82:4: unsolved goals
 case right
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -855,7 +855,7 @@ H : FiniteHermitianRealTraceMatrix ι
 ⊢ ↑H.traceReal + (1 - ↑H.traceReal) • 1 = 1
 warning: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:101:5: unused variable `R`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:120:19: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:120:19: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -865,15 +865,15 @@ hn : 0 < ↑(Fintype.card ι)
 ⊢ finiteDensityAffineExtendedReadout R hn
       (finiteHermitianRealTraceNormalize hn { matrix := ρ.matrix, hermitian := ⋯, traceReal := 1, trace_eq := ⋯ }) =
     R.value ρ
-error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:166:10: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+[x] error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:166:10: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
 Use `set_option maxHeartbeats <num>` to set the limit.
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:138:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+[x] error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:138:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
 Use `set_option maxHeartbeats <num>` to set the limit.
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:220:9: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:220:9: unsolved goals
 case a
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -891,7 +891,7 @@ i j : ι
       1 - ↑H.traceReal = 0) ∨
     r = 0
 info: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:232:10: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:227:9: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:227:9: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -905,7 +905,7 @@ B : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn (fi
 ⊢ 1 - ↑r + (↑r * ↑H.traceReal - ↑r * ↑H.traceReal * (finiteDensityMaximallyMixedState hn).matrix.trace) +
       ↑r * (finiteDensityMaximallyMixedState hn).matrix.trace =
     1
-error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:250:2: linarith failed to find a contradiction
+[x] error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:250:2: linarith failed to find a contradiction
 case h1.h
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -934,3 +934,5 @@ error: Lean exited with code 1
 Some required builds logged failures:
 - CRPCRD.FiniteHermitianRealLinearReadout
 error: build failed
+
+Repair status — 2026-12-24: all eight reported failures in FiniteHermitianRealLinearReadout were addressed by proof restructuring. The two trace-field goals were normalized from complex scalar actions to multiplication; density agreement now rewrites the normalized density representative directly; the midpoint affine identity is inferred without expected-type unification; the additivity proof uses targeted matrix-entry and trace reductions instead of broad unfolding; and the scalar-homogeneity proof rewrites with the affine identity before ring normalization. The two Hermitian-entry goals now use the Hermitian properties of the already packaged trace-one matrices, avoiding simplifier case splits from expanding the maximally mixed state. Downstream complexification, density-agreement, effect, and POVM uses were reviewed; no declaration statements or definitions were changed. Original paper Section 8.4, Theorem 8.17 (PDF p. 17) was cross-checked: this module is the real-linear Hermitian-space extension stage, not by itself the full effect-representation conclusion. No direct Claude consultation was available. Lean 4.19.0 / Mathlib 4.19.0 build was not run; this repair is UNVERIFIED.
