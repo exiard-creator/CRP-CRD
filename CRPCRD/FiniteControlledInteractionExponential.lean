@@ -87,9 +87,16 @@ theorem finiteControlledInteraction_exponential_eq_blockPropagator
     (D : FiniteControlledInteractionData (ι := ι) (ε := ε)) :
     NormedSpace.exp ℂ (finiteControlledInteractionGenerator D) =
       finiteControlledBlockPropagator D := by
+  letI : SeminormedRing (Matrix ε ε ℂ) :=
+    Matrix.linftyOpSemiNormedRing
+  letI : NormedRing (Matrix ε ε ℂ) :=
+    Matrix.linftyOpNormedRing
+  letI : NormedAlgebra ℂ (Matrix ε ε ℂ) :=
+    Matrix.linftyOpNormedAlgebra
   rw [finiteControlledInteractionGenerator_eq_blockDiagonal,
     finiteControlledBlockPropagator,
-    Matrix.exp_blockDiagonal]
+    Matrix.exp_blockDiagonal,
+    Pi.exp_def]
   rfl
 
 /-- The full interaction Hamiltonian is Hermitian. -/
