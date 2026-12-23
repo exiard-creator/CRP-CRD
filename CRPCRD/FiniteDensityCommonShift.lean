@@ -95,7 +95,6 @@ theorem finiteDensityCommonShift_affine
   have htraceC : Matrix.trace C = 1 := by
     simp [C, Matrix.trace_add, Matrix.trace_smul,
       htraceA, htraceB, Complex.ofReal_mul]
-    ring
   let WA := finiteDensityAffineShiftWitness_exists A hA htraceA hn
   let WB := finiteDensityAffineShiftWitness_exists B hB htraceB hn
   let WC := finiteDensityAffineShiftWitness_exists C hC htraceC hn
