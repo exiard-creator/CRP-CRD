@@ -662,7 +662,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [DecidableEq
   K] [Fintype R] [DecidableEq R] [Fintype D] [DecidableEq D] [Fintype I] [DecidableEq I] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:148:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:148:2: unsolved goals
 case pos.calc.step
 D : Type u_3
 I : Type u_4
@@ -672,7 +672,7 @@ inst✝¹ : Fintype I
 inst✝ : DecidableEq I
 u : D → I
 ⊢ 1 = if u = u then 1 else 0
-error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:161:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:161:2: unsolved goals
 case neg.calc.step
 D : Type u_3
 I : Type u_4
@@ -683,7 +683,7 @@ inst✝ : DecidableEq I
 u v : D → I
 huv : ¬u = v
 ⊢ 0 = if u = v then 1 else 0
-error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:207:6: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:207:6: unsolved goals
 case pos.h₀
 K : Type u_1
 R : Type u_2
@@ -711,7 +711,7 @@ hxa : x ≠ a.1
 ⊢ a.1 = x →
     finiteFragmentwiseRetainedMatch P x a.2 →
       P.coefficient x = 0 ∨ (b.1 = x → finiteFragmentwiseRetainedMatch P x b.2 → P.coefficient x = 0)
-error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:222:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:222:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ∑ z, finiteFragmentwiseBranchingAmplitude P a.1 a.2 z * star (finiteFragmentwiseBranchingAmplitude P b.1 b.2 z)
 case a
 K : Type u_1
@@ -753,7 +753,7 @@ warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:249:0: automatically in
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype D] [DecidableEq D] [DecidableEq I] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:311:4: tactic 'apply' failed, failed to unify
+[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:311:4: tactic 'apply' failed, failed to unify
   Finset.sum ?m.27781 ?m.27777 = Finset.sum ?m.27781 ?m.27778
 with
   ∑ a, v a * star (v a) = ↑(∑ a, Complex.normSq (v a))
@@ -774,7 +774,7 @@ hbranch :
   ∀ (k : K), ∑ a, Complex.normSq (finiteFragmentwiseRetainedBranchVector P k a) = Complex.normSq (P.coefficient k)
 v : K × (R → I) → ℂ
 ⊢ ∑ a, v a * star (v a) = ↑(∑ a, Complex.normSq (v a))
-error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:322:66: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:322:66: unsolved goals
 K : Type u_1
 R : Type u_2
 D : Type u_3
@@ -801,7 +801,7 @@ houter : ∀ (v : K × (R → I) → ℂ), (Matrix.vecMulVec v (star v)).trace =
         (Matrix.vecMulVec (finiteFragmentwiseRetainedBranchVector P x)
               (star (finiteFragmentwiseRetainedBranchVector P x))).diag
           y
-error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:335:10: tactic 'apply' failed, failed to unify
+[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:335:10: tactic 'apply' failed, failed to unify
   Finset.sum ?m.41633 ?m.41629 = Finset.sum ?m.41633 ?m.41630
 with
   ∑ k,
@@ -874,7 +874,7 @@ warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:417:0: automatically in
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq K] [Fintype R] [DecidableEq R] [Fintype D] [DecidableEq D] [Fintype I] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:452:50: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:452:50: unsolved goals
 K : Type u_1
 R : Type u_2
 D : Type u_3
@@ -892,7 +892,7 @@ r : R
 k : K
 x : R → I
 ⊢ ¬x r = P.retainedRecord r k → 0 = if x r = P.retainedRecord r k then 1 else 0
-error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:468:4: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:468:4: unsolved goals
 case neg
 K : Type u_1
 R : Type u_2
@@ -981,7 +981,7 @@ error: Lean exited with code 1
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineShiftExistence.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineShiftExistence.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineShiftExistence.c --json
 warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:146:4: 'push_cast' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:178:46: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:178:46: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
