@@ -614,7 +614,7 @@ note: this linter can be disabled with `set_option linter.unnecessarySimpa false
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineShiftExistence.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineShiftExistence.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineShiftExistence.c --json
 warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:146:4: 'push_cast' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:178:46: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:178:46: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -630,7 +630,7 @@ hs : 0 ≤ s
 hd : 0 < d
 hB : B.PosSemidef
 ⊢ ↑(Fintype.card ι) * ↑s = ↑s * ↑(Fintype.card ι)
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:184:12: type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:184:12: type mismatch
   mul_comm ↑(Fintype.card ι) ↑s
 has type
   ↑(Fintype.card ι) * ↑s = ↑s * ↑(Fintype.card ι) : Prop
@@ -693,7 +693,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [DecidableEq
   K] [Fintype R] [DecidableEq R] [Fintype D] [DecidableEq D] [Fintype I] [DecidableEq I] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:148:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:148:2: unsolved goals
 case pos.calc.step
 D : Type u_3
 I : Type u_4
@@ -703,7 +703,7 @@ inst✝¹ : Fintype I
 inst✝ : DecidableEq I
 u : D → I
 ⊢ 1 = if u = u then 1 else 0
-error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:159:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:159:2: unsolved goals
 case neg.calc.step
 D : Type u_3
 I : Type u_4
@@ -714,7 +714,7 @@ inst✝ : DecidableEq I
 u v : D → I
 huv : ¬u = v
 ⊢ 0 = if u = v then 1 else 0
-error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:189:72: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:189:72: unsolved goals
 K : Type u_1
 R : Type u_2
 D : Type u_3
@@ -743,7 +743,7 @@ cb : ℂ := P.coefficient b.1 * if finiteFragmentwiseRetainedMatch P b.1 b.2 the
         P.coefficient a.1 * (starRingEnd ℂ) (if finiteFragmentwiseRetainedMatch P b.1 b.2 then P.coefficient b.1 else 0)
       else 0
     else 0
-error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:199:4: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:199:4: unsolved goals
 case pos
 K : Type u_1
 R : Type u_2
@@ -772,7 +772,7 @@ hab : a.1 = b.1
     if a.2 = fun r => P.retainedRecord r b.1 then
       P.coefficient b.1 * (starRingEnd ℂ) (if b.2 = fun r => P.retainedRecord r b.1 then P.coefficient b.1 else 0)
     else 0
-error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:201:4: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:201:4: unsolved goals
 case neg
 K : Type u_1
 R : Type u_2
@@ -799,7 +799,7 @@ hab : ¬a.1 = b.1
         P.coefficient x * (starRingEnd ℂ) (if b.1 = x ∧ b.2 = fun r => P.retainedRecord r x then P.coefficient x else 0)
       else 0) =
     0
-error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:203:2: 'change' tactic failed, pattern
+[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:203:2: 'change' tactic failed, pattern
   ∑ z, finiteFragmentwiseBranchingAmplitude P a.1 a.2 z * star (finiteFragmentwiseBranchingAmplitude P b.1 b.2 z) =
     ∑ k, finiteFragmentwiseRetainedBranchVector P k a * star (finiteFragmentwiseRetainedBranchVector P k b)
 is not definitionally equal to target
@@ -812,17 +812,17 @@ warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:235:0: automatically in
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype D] [DecidableEq D] [DecidableEq I] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:305:4: tactic 'simp' failed, nested error:
+[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:305:4: tactic 'simp' failed, nested error:
 maximum recursion depth has been reached
 use `set_option maxRecDepth <num>` to increase limit
 use `set_option diagnostics true` to get diagnostic information
-error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:319:13: type mismatch
+[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:319:13: type mismatch
   P.coefficient_normalized
 has type
   ∑ k, Complex.normSq (P.coefficient k) = 1 : Prop
 but is expected to have type
   ↑(∑ k, Complex.normSq (P.coefficient k)) = 1 : Prop
-error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:316:10: tactic 'apply' failed, failed to unify
+[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:316:10: tactic 'apply' failed, failed to unify
   Finset.sum ?m.409058 ?m.409054 = Finset.sum ?m.409058 ?m.409055
 with
   ∑ k,
@@ -895,7 +895,7 @@ warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:397:0: automatically in
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq K] [Fintype R] [DecidableEq R] [Fintype D] [DecidableEq D] [Fintype I] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:432:50: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:432:50: unsolved goals
 K : Type u_1
 R : Type u_2
 D : Type u_3
@@ -913,7 +913,7 @@ r : R
 k : K
 x : R → I
 ⊢ ¬x r = P.retainedRecord r k → 0 = if x r = P.retainedRecord r k then 1 else 0
-error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:448:12: tactic 'introN' failed, insufficient number of binders
+[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:448:12: tactic 'introN' failed, insufficient number of binders
 case neg
 K : Type u_1
 R : Type u_2
@@ -955,7 +955,7 @@ warning: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:464:0: automatically in
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq K] [Fintype R] [DecidableEq R] [Fintype D] [DecidableEq D] [Fintype I] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:484:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:484:2: unsolved goals
 case pos
 K : Type u_1
 R : Type u_2
@@ -979,7 +979,7 @@ hr : a.2 r = P.retainedRecord r k
       if FiniteFragmentwiseCoordinateView.coordinates a r = P.retainedRecord r k then P.coefficient k else 0
     else 0) =
     if a.1 = k then P.coefficient k else 0
-error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:507:4: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:507:4: unsolved goals
 case neg
 K : Type u_1
 R : Type u_2
@@ -1035,7 +1035,7 @@ warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:73:0: automa
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype ι] [Fintype ε] [DecidableEq ε] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:87:8: (deterministic) timeout at `whnf`, maximum number of heartbeats (1000000) has been reached
+[x] error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:87:8: (deterministic) timeout at `whnf`, maximum number of heartbeats (1000000) has been reached
 Use `set_option maxHeartbeats <num>` to set the limit.
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
