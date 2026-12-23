@@ -178,7 +178,8 @@ theorem finiteDensityCommonShift_affine
       exact (mul_eq_zero.mp hmul).resolve_left (by exact_mod_cast hden)
     simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
     rw [Complex.ofReal_sub]
-    linear_combination hdiff <;> simp
+    norm_num
+    linear_combination hdiff
 
 end
 
