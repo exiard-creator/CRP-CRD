@@ -80,7 +80,7 @@ theorem finiteControlledInteractionGenerator_eq_blockDiagonal
     ← Matrix.blockDiagonal_smul]
   rfl
 
-set_option maxHeartbeats 1000000 in
+set_option maxHeartbeats 5000000 in
 private theorem finiteControlled_product_exp_eval
     (A : ι → Matrix ε ε ℂ) (i : ι) :
     (NormedSpace.exp ℂ A) i = NormedSpace.exp ℂ (A i) := by
