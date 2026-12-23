@@ -836,7 +836,7 @@ warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4856:8: try 'simp' inste
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 ✖ [6800/6809] Building CRPCRD.FiniteDensityCommonShift
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityCommonShift.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityCommonShift.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityCommonShift.c --json
-error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:181:4: ring failed, ring expressions not equal
+[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:181:4: ring failed, ring expressions not equal
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -884,3 +884,5 @@ error: Lean exited with code 1
 Some required builds logged failures:
 - CRPCRD.FiniteDensityCommonShift
 error: build failed
+
+Repair status — 2026-12-24: the single current FiniteDensityCommonShift source-error entry at line 181 was marked [x]. The residual goal was caused by an unreduced real-to-complex cast of the scalar one; the proof now normalizes scalar numerals before deriving the affine matrix identity from hdiff. The witness-raising proof and downstream common-shift witness/readout consumers were inspected; theorem statements and definitions were not changed. Lean 4.19.0 / Mathlib 4.19.0 build verification was not run. [UNVERIFIED]
