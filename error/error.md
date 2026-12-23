@@ -681,7 +681,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [DecidableEq
   K] [Fintype R] [DecidableEq R] [Fintype D] [DecidableEq D] [Fintype I] [DecidableEq I] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:159:15: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteFragmentwiseBroadcast.lean:159:15: unsolved goals
 D : Type u_3
 I : Type u_4
 inst✝³ : Fintype D
@@ -847,11 +847,11 @@ warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:284:6: 'ring' tac
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 ✖ [6800/6809] Building CRPCRD.FiniteDensityCommonShift
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityCommonShift.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityCommonShift.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityCommonShift.c --json
-error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:34:10: failed to prove positivity/nonnegativity/nonzeroness
-error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:36:30: failed to prove positivity/nonnegativity/nonzeroness
-error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:39:24: failed to prove positivity/nonnegativity/nonzeroness
-error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:45:50: failed to prove positivity/nonnegativity/nonzeroness
-error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:44:29: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:34:10: failed to prove positivity/nonnegativity/nonzeroness
+[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:36:30: failed to prove positivity/nonnegativity/nonzeroness
+[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:39:24: failed to prove positivity/nonnegativity/nonzeroness
+[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:45:50: failed to prove positivity/nonnegativity/nonzeroness
+[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:44:29: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -862,9 +862,9 @@ hn : 0 < n
 W : FiniteDensityAffineShiftWitness A τ n
 hs : W.shift ≤ s
 ⊢ (1 + n * s) * (1 + n * W.shift) / (1 + n * s) = 1 + n * W.shift
-error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:50:50: failed to prove positivity/nonnegativity/nonzeroness
+[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:50:50: failed to prove positivity/nonnegativity/nonzeroness
 info: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:51:10: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:49:34: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:49:34: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -878,7 +878,7 @@ hα : (1 + n * s) * ((1 + n * W.shift) / (1 + n * s)) = 1 + n * W.shift
 ⊢ 1 + (-(n * s * (1 + n * s)⁻¹) - n * W.shift * (1 + n * s)⁻¹) +
       (-(n ^ 2 * s * W.shift * (1 + n * s)⁻¹) - (1 + n * s)⁻¹) =
     -(n * W.shift)
-error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:58:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:58:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   (1 + n * s) * ((1 + n * W.shift) / (1 + n * s))
 case a
 ι : Type u_1
@@ -898,8 +898,8 @@ hW : A i j = ↑(1 + n * W.shift) • W.state.matrix i j - ↑(n * W.shift) • 
     (1 + ↑n * ↑s) * ((1 + ↑n * ↑W.shift) / (1 + ↑n * ↑s) * W.state.matrix i j) +
         (1 + ↑n * ↑s) * ((1 - (1 + ↑n * ↑W.shift) / (1 + ↑n * ↑s)) * τ.matrix i j) -
       ↑n * ↑s * τ.matrix i j
-error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:98:4: no goals to be solved
-error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:124:4: type mismatch, term
+[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:98:4: no goals to be solved
+[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:124:4: type mismatch, term
   WCs.shift_equation
 after simplification has type
   r • A + ((1 : ℂ) - ↑r) • B =
@@ -919,7 +919,7 @@ but is expected to have type
         (finiteDensityAffineShiftWitness_raise (finiteDensityMaximallyMixedState hn) (↑(Fintype.card ι)) s ⋯
               (finiteDensityAffineShiftWitness_exists (r • A + (1 - r) • B) hC htraceC hn) ⋯).state.matrix -
       (↑(Fintype.card ι) * ↑s) • (finiteDensityMaximallyMixedState hn).matrix : Prop
-error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:139:6: ring failed, ring expressions not equal
+[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:139:6: ring failed, ring expressions not equal
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -964,7 +964,7 @@ hb : B i j = (1 + ↑n * ↑WBs.shift) • WBs.state.matrix i j - (↑n * ↑WBs
         (↑(1 - r) * B i j - ↑(1 - r) * (1 + ↑n * ↑WBs.shift) • WBs.state.matrix i j) +
       (↑(1 - r) * (↑n * ↑WBs.shift) • τ.matrix i j - B i j) =
     0
-error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:143:4: ring failed, ring expressions not equal
+[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:143:4: ring failed, ring expressions not equal
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
