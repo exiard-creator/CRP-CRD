@@ -127,12 +127,15 @@ theorem finiteDensityCommonShift_affine
   refine ⟨s, hs, WAs.state, WBs.state, WCs.state, ?_, ?_, ?_, ?_⟩
   · simpa [τ, n, hWAsShift] using WAs.shift_equation
   · simpa [τ, n, hWBsShift] using WBs.shift_equation
-  · change
-      ((r : ℂ) • A + ((1 - r : ℝ) : ℂ) • B) =
-        ((1 + (Fintype.card ι : ℝ) * s : ℝ) : ℂ) •
-            WCs.state.matrix -
-          (((Fintype.card ι : ℝ) * s : ℝ) : ℂ) • τ.matrix
-    simpa [τ, n, C, hWCsShift] using WCs.shift_equation
+  · ext i j
+    have h := congrArg (fun M : Matrix ι ι ℂ => M i j)
+      WCs.shift_equation
+    simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply,
+      smul_eq_mul] at h ⊢
+    rw [hWCsShift] at h
+    simp only [C, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul] at h
+    push_cast at h ⊢
+    simpa [τ, n] using h
   · have hn0 : 0 < n := by simpa [n] using hn
     have hns : 0 ≤ n * s := mul_nonneg hn0.le hs
     have hdenPos : 0 < 1 + n * s := by linarith
