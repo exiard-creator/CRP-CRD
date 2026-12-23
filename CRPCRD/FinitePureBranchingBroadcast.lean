@@ -206,14 +206,15 @@ private theorem finitePureSpectrumBroadcastMatrix_entry
   · rw [Finset.sum_eq_single a.1]
     · simp [finitePureRetainedBranchVector, hab]
     · intro k hk hne
-      intro hbk
-      exact hne (hbk.symm.trans hab.symm)
+      simp [finitePureRetainedBranchVector, hne]
     · simp
-  · rw [Finset.sum_eq_single a.1]
-    · simp [finitePureRetainedBranchVector, hab.symm]
-    · intro k hk hne
-      simp [finitePureRetainedBranchVector, hne.symm]
-    · simp
+  · apply Finset.sum_eq_zero
+    intro k hk
+    by_cases hak : a.1 = k
+    · subst k
+      have hba : b.1 ≠ a.1 := fun h => hab h.symm
+      simp [finitePureRetainedBranchVector, hab, hba]
+    · simp [finitePureRetainedBranchVector, hak]
 
 /-- The partial trace of the full branching pure state is exactly the
 finite spectrum-broadcast matrix. The discarded-fragment Gram
@@ -423,7 +424,11 @@ theorem finiteMixedSpectrumBroadcastMatrix_spectrumBroadcast_form
         _ = (Complex.normSq ((M.component ℓ).coefficient a.1) : ℂ) *
             M.retainedRecord a.1 a.2 *
               star (M.retainedRecord a.1 b.2) := by
-                rw [← Complex.normSq_eq_conj_mul_self]
+                exact congrArg
+                  (fun z : ℂ =>
+                    z * M.retainedRecord a.1 a.2 *
+                      star (M.retainedRecord a.1 b.2))
+                  (Complex.normSq_eq_conj_mul_self.symm)
     simp only [finiteMixedSpectrumBroadcastMatrix, Matrix.sum_apply,
       Matrix.smul_apply, smul_eq_mul, finiteMixedBranchWeight]
     simp only [if_pos hab]

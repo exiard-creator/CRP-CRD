@@ -182,7 +182,7 @@ noncomputable def finiteDensityAffineShiftWitness_exists
             rw [htrace]
             simp [d, n]
             push_cast
-            exact mul_comm _ _
+            ring
   let ρ : FiniteGeneralDensityState ι :=
     { matrix := ((1 / d : ℝ) : ℂ) • B
       positive :=

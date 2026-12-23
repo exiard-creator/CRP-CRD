@@ -101,10 +101,10 @@ def finitePureVector_rankOneDensityState
         have hstar : star z =
             ∑ i, star (x i) * ψ i := by
           change star (∑ i, star (ψ i) * x i) = _
-          rw [map_sum]
+          rw [star_sum]
           apply Finset.sum_congr rfl
           intro i hi
-          simp only [map_mul, star_mul, star_star]
+          simp only [star_mul, star_star]
           ring
         have hquad :
             dotProduct (star x)

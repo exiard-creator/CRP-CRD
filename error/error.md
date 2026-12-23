@@ -587,7 +587,7 @@ warning: .\.\.\.\CRPCRD\FinitePureVectorDensity.lean:47:0: automatically include
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq ι] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FinitePureVectorDensity.lean:104:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FinitePureVectorDensity.lean:104:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ?g (∑ x ∈ ?s, ?f x)
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -609,7 +609,7 @@ warning: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:154:8: automatically i
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq H] [DecidableEq D] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:209:12: tactic 'introN' failed, insufficient number of binders
+[x] error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:209:12: tactic 'introN' failed, insufficient number of binders
 case pos.h₀
 K : Type u_1
 H : Type u_2
@@ -627,15 +627,15 @@ k : K
 hk : k ∈ Finset.univ
 hne : k ≠ a.1
 ⊢ (if a.1 = k then P.coefficient k * P.retainedRecord k a.2 else 0) * star (finitePureRetainedBranchVector P k) b = 0
-error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:213:44: invalid field 'symm', the environment does not contain 'Not.symm'
+[x] error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:213:44: invalid field 'symm', the environment does not contain 'Not.symm'
   hab
 has type
   ¬a.1 = b.1
-error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:213:44: invalid field notation, type is not of the form (C ...) where C is a constant
+[x] error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:213:44: invalid field notation, type is not of the form (C ...) where C is a constant
   hab
 has type
   a.1 = b.1 → False
-error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:213:4: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:213:4: unsolved goals
 case neg
 K : Type u_1
 H : Type u_2
@@ -661,7 +661,7 @@ warning: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:266:0: automatically i
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq H] [DecidableEq D] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:426:20: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:426:20: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   (starRingEnd ℂ) ?m.63510 * ?m.63510
 K : Type u_1
 H : Type u_2
@@ -685,7 +685,7 @@ hab : a.1 = b.1
 error: Lean exited with code 1
 ✖ [6796/6809] Building CRPCRD.FiniteDensityAffineReadoutFiniteSum
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineReadoutFiniteSum.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineReadoutFiniteSum.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineReadoutFiniteSum.c --json
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:202:71: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:202:71: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -724,8 +724,8 @@ hk : k ∈ Finset.univ
 ⊢ ↑(w k.castSucc) * (ρ k.castSucc).matrix i j =
     -(↑(w k.castSucc) * (ρ k.castSucc).matrix i j * ↑q * (1 - ↑q)⁻¹) +
       ↑(w k.castSucc) * (ρ k.castSucc).matrix i j * (1 - ↑q)⁻¹
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:214:26: invalid argument name 'b' for function 'Finset.mul_sum'
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:217:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:214:26: invalid argument name 'b' for function 'Finset.mul_sum'
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:217:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   (1 - ↑q) * ∑ k, ↑(v k) * (ρ k.castSucc).matrix i j
 case h.a
 ι : Type u_1
@@ -769,7 +769,7 @@ error: Lean exited with code 1
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineShiftExistence.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineShiftExistence.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineShiftExistence.c --json
 warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:146:4: 'push_cast' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:178:46: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:178:46: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -797,7 +797,7 @@ warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:33:8: automatically in
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq ι] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:118:44: expected token
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:118:44: expected token
 warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:171:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteGeneralNaimarkFixedSectorMap_norm':
   [DecidableEq ι]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -805,9 +805,9 @@ consider restructuring your `variable` declarations so that the variables are no
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
 warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:349:33: unused variable `k₀`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:419:43: invalid argument name 'b' for function 'Finset.sum_mul'
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:425:43: invalid argument name 'b' for function 'Finset.sum_mul'
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:405:69: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:419:43: invalid argument name 'b' for function 'Finset.sum_mul'
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:425:43: invalid argument name 'b' for function 'Finset.sum_mul'
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:405:69: unsolved goals
 case h.calc.step
 ι : Type u_1
 inst✝⁵ : Fintype ι
@@ -826,8 +826,8 @@ hbranch :
 i : ι
 ⊢ ∑ k, ∑ a, ∑ j, ((M.operators k a)ᴴ * M.operators k a) i j * v j =
     (∑ k, ∑ a, ((M.operators k a)ᴴ * M.operators k a) *ᵥ v) i
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:452:27: unknown identifier 'dotProduct_sum'
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:450:72: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:452:27: unknown identifier 'dotProduct_sum'
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:450:72: unsolved goals
 case e_self
 ι : Type u_1
 inst✝⁵ : Fintype ι
@@ -861,8 +861,8 @@ warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:677:5: unused variable
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:677:16: unused variable `a₀`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:716:33: invalid argument name 'b' for function 'Finset.sum_mul'
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:707:62: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:716:33: invalid argument name 'b' for function 'Finset.sum_mul'
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:707:62: unsolved goals
 case h.calc.step
 ι : Type u_1
 inst✝⁵ : Fintype ι
@@ -882,8 +882,8 @@ hbranch :
   ∀ (a : α), star (M.operators k a *ᵥ v) ⬝ᵥ M.operators k a *ᵥ v = star v ⬝ᵥ ((M.operators k a)ᴴ * M.operators k a) *ᵥ v
 i : ι
 ⊢ ∑ a, ∑ j, ((M.operators k a)ᴴ * M.operators k a) i j * v j = (∑ a, ((M.operators k a)ᴴ * M.operators k a) *ᵥ v) i
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:734:25: unknown identifier 'dotProduct_sum'
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:732:65: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:734:25: unknown identifier 'dotProduct_sum'
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:732:65: unsolved goals
 case e_self
 ι : Type u_1
 inst✝⁵ : Fintype ι
@@ -914,7 +914,7 @@ warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:73:0: automa
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype ι] [Fintype ε] [DecidableEq ε] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:95:8: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+[x] error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:95:8: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
 Use `set_option maxHeartbeats <num>` to set the limit.
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
