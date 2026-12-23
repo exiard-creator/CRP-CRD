@@ -174,7 +174,7 @@ theorem finiteDensityCommonShift_affine
           ((1 - r : ℝ) : ℂ) * WBs.state.matrix i j = 0 := by
       exact (mul_eq_zero.mp hmul).resolve_left (by exact_mod_cast hden)
     simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
-    linear_combination hdiff
+    linear_combination hdiff <;> ring
 
 end
 
