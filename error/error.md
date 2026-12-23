@@ -836,7 +836,7 @@ warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4856:8: try 'simp' inste
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 ✖ [6802/6809] Building CRPCRD.FiniteDensityAffineRealExtension
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineRealExtension.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineRealExtension.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineRealExtension.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineRealExtension.c --json
-[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineRealExtension.lean:59:8: ring failed, ring expressions not equal
+error: .\.\.\.\CRPCRD\FiniteDensityAffineRealExtension.lean:59:8: ring failed, ring expressions not equal
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -853,8 +853,8 @@ i j : ι
 hrelij : ρC.matrix i j = ↑r * ρA.matrix i j + (1 - ↑r) * ρB.matrix i j
 hrne : r ≠ 0
 hrneC : ↑r ≠ 0
-⊢ ρA.matrix i j * ↑r * 2 - ↑r * ρB.matrix i j * 2 + (ρB.matrix i j * 2 - ρC.matrix i j * 2) = 0
-[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineRealExtension.lean:83:6: ring failed, ring expressions not equal
+⊢ -(ρA.matrix i j * ↑r) + (↑r * ρB.matrix i j - ρB.matrix i j) + ρC.matrix i j = 0
+error: .\.\.\.\CRPCRD\FiniteDensityAffineRealExtension.lean:83:6: ring failed, ring expressions not equal
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -870,10 +870,8 @@ ht1 : 1 / (1 - r) ≤ 1
 i j : ι
 hrelij : ρC.matrix i j = ↑r * ρA.matrix i j + (1 - ↑r) * ρB.matrix i j
 hdenC : 1 - ↑r ≠ 0
-⊢ ρB.matrix i j * 2 - ρB.matrix i j * ↑r * 2 + (↑r * ρA.matrix i j * 2 - ρC.matrix i j * 2) = 0
+⊢ -ρB.matrix i j + (ρB.matrix i j * ↑r - ↑r * ρA.matrix i j) + ρC.matrix i j = 0
 error: Lean exited with code 1
 Some required builds logged failures:
 - CRPCRD.FiniteDensityAffineRealExtension
 error: build failed
-
-Repair status — 2026-12-24: both remaining FiniteDensityAffineRealExtension errors (lines 59 and 83) were caused by using the entrywise affine relation with the wrong implicit coefficient. After field_simp, each goal is exactly -2 times the difference represented by hrelij; the proofs now use linear_combination (-2 : ℂ) * hrelij. The earlier matrix-entry expansion is retained. The two no-goals errors from the previous round remain resolved and were not reintroduced. Dependent readout call sites and the Section 8.4 / Theorem 8.17 source correspondence were reviewed; theorem and definition types are unchanged. Lean 4.19.0 / Mathlib 4.19.0 build verification was not run. [UNVERIFIED]
