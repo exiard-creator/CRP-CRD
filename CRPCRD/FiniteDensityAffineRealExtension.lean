@@ -56,7 +56,8 @@ theorem finiteDensityDomainAffineReadout_affine_real
         have hrne : r ≠ 0 := ne_of_gt (by linarith)
         have hrneC : (r : ℂ) ≠ 0 := by exact_mod_cast hrne
         field_simp [hrneC] at hrelij ⊢
-        linear_combination (-2 : ℂ) * hrelij
+        rw [hrelij]
+        ring
       have hp := R.binary_affine ρC ρB (1 / r) ht0 ht1
       rw [← hstate] at hp
       have hrne : r ≠ 0 := ne_of_gt (lt_trans (by norm_num) hr)
@@ -80,7 +81,8 @@ theorem finiteDensityDomainAffineReadout_affine_real
       have hdenC : (1 - (r : ℂ)) ≠ 0 := by
         exact_mod_cast (ne_of_gt hden)
       field_simp [hdenC] at hrelij ⊢
-      linear_combination (-2 : ℂ) * hrelij
+      rw [hrelij]
+        ring
     have hp := R.binary_affine ρC ρA (1 / (1 - r)) ht0 ht1
     rw [← hstate] at hp
     field_simp at hp
