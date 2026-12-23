@@ -834,46 +834,103 @@ warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4376:8: try 'simp' inste
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4856:8: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-✖ [6802/6809] Building CRPCRD.FiniteDensityAffineRealExtension
-trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineRealExtension.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineRealExtension.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineRealExtension.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineRealExtension.c --json
-[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineRealExtension.lean:59:8: ring failed, ring expressions not equal
+✖ [6803/6809] Building CRPCRD.FiniteHermitianRealLinearReadout
+trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteHermitianRealLinearReadout.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteHermitianRealLinearReadout.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteHermitianRealLinearReadout.c --json
+info: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:61:4: Try this: ring_nf
+error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:58:14: unsolved goals
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+r : ℝ
+H : FiniteHermitianRealTraceMatrix ι
+⊢ ↑r • ↑H.traceReal = ↑r * ↑H.traceReal
+info: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:85:6: Try this: ring_nf
+error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:82:4: unsolved goals
+case right
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+hn : 0 < ↑(Fintype.card ι)
+H : FiniteHermitianRealTraceMatrix ι
+⊢ ↑H.traceReal + (1 - ↑H.traceReal) • 1 = 1
+warning: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:101:5: unused variable `R`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:120:19: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
 R : FiniteDensityDomainAffineReadout ι
-ρA ρB ρC : FiniteGeneralDensityState ι
-r : ℝ
-hrel : ρC.matrix = ↑r • ρA.matrix + ↑(1 - r) • ρB.matrix
-hr0 : 0 ≤ r
-hr1 : ¬r ≤ 1
-hr : 1 < r
-ht0 : 0 ≤ 1 / r
-ht1 : 1 / r ≤ 1
-i j : ι
-hrelij : ρC.matrix i j = ↑r * ρA.matrix i j + (1 - ↑r) * ρB.matrix i j
-hrne : r ≠ 0
-hrneC : ↑r ≠ 0
-⊢ -(ρA.matrix i j * ↑r) + (↑r * ρB.matrix i j - ρB.matrix i j) + ρC.matrix i j = 0
-[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineRealExtension.lean:83:6: ring failed, ring expressions not equal
+hn : 0 < ↑(Fintype.card ι)
+ρ : FiniteGeneralDensityState ι
+⊢ finiteDensityAffineExtendedReadout R hn
+      (finiteHermitianRealTraceNormalize hn { matrix := ρ.matrix, hermitian := ⋯, traceReal := 1, trace_eq := ⋯ }) =
+    R.value ρ
+error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:166:10: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+Use `set_option maxHeartbeats <num>` to set the limit.
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:138:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+Use `set_option maxHeartbeats <num>` to set the limit.
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:220:9: unsolved goals
+case a
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
 R : FiniteDensityDomainAffineReadout ι
-ρA ρB ρC : FiniteGeneralDensityState ι
+hn : 0 < ↑(Fintype.card ι)
 r : ℝ
-hrel : ρC.matrix = ↑r • ρA.matrix + ↑(1 - r) • ρB.matrix
-hr0 : ¬0 ≤ r
-hr : r < 0
-hden : 0 < 1 - r
-ht0 : 0 ≤ 1 / (1 - r)
-ht1 : 1 / (1 - r) ≤ 1
+H : FiniteHermitianRealTraceMatrix ι
+τ : FiniteGeneralDensityState ι := finiteDensityMaximallyMixedState hn
+A : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn H
+B : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn (finiteHermitianRealTraceSMul r H)
 i j : ι
-hrelij : ρC.matrix i j = ↑r * ρA.matrix i j + (1 - ↑r) * ρB.matrix i j
-hdenC : 1 - ↑r ≠ 0
-⊢ -ρB.matrix i j + (ρB.matrix i j * ↑r - ↑r * ρA.matrix i j) + ρC.matrix i j = 0
+⊢ ((starRingEnd ℂ) ((finiteDensityMaximallyMixedState hn).matrix j i) =
+        (finiteDensityMaximallyMixedState hn).matrix i j ∨
+      1 - ↑H.traceReal = 0) ∨
+    r = 0
+info: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:232:10: Try this: ring_nf
+error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:227:9: unsolved goals
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+R : FiniteDensityDomainAffineReadout ι
+hn : 0 < ↑(Fintype.card ι)
+r : ℝ
+H : FiniteHermitianRealTraceMatrix ι
+τ : FiniteGeneralDensityState ι := finiteDensityMaximallyMixedState hn
+A : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn H
+B : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn (finiteHermitianRealTraceSMul r H)
+⊢ 1 - ↑r + (↑r * ↑H.traceReal - ↑r * ↑H.traceReal * (finiteDensityMaximallyMixedState hn).matrix.trace) +
+      ↑r * (finiteDensityMaximallyMixedState hn).matrix.trace =
+    1
+error: .\.\.\.\CRPCRD\FiniteHermitianRealLinearReadout.lean:250:2: linarith failed to find a contradiction
+case h1.h
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+R : FiniteDensityDomainAffineReadout ι
+hn : 0 < ↑(Fintype.card ι)
+r : ℝ
+H : FiniteHermitianRealTraceMatrix ι
+τ : FiniteGeneralDensityState ι := finiteDensityMaximallyMixedState hn
+A : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn H
+B : FiniteTraceOneHermitianMatrix ι := finiteHermitianRealTraceNormalize hn (finiteHermitianRealTraceSMul r H)
+hB : B = ⟨↑r • ↑A + ↑(1 - r) • τ.matrix, ⋯⟩
+hτ : finiteDensityAffineExtendedReadout R hn ⟨τ.matrix, ⋯⟩ = R.value τ
+hAffine :
+  finiteDensityAffineExtendedReadout R hn B = r * finiteDensityAffineExtendedReadout R hn A + (1 - r) * R.value τ
+a✝ :
+  finiteDensityAffineExtendedReadout R hn
+        ⟨r • H.matrix + (1 - ↑r * ↑H.traceReal) • (finiteDensityMaximallyMixedState hn).matrix, ⋯⟩ -
+      (1 - r * H.traceReal) * R.value (finiteDensityMaximallyMixedState hn) <
+    r *
+      (finiteDensityAffineExtendedReadout R hn
+          ⟨H.matrix + (1 - ↑H.traceReal) • (finiteDensityMaximallyMixedState hn).matrix, ⋯⟩ -
+        (1 - H.traceReal) * R.value (finiteDensityMaximallyMixedState hn))
+⊢ False failed
 error: Lean exited with code 1
 Some required builds logged failures:
-- CRPCRD.FiniteDensityAffineRealExtension
+- CRPCRD.FiniteHermitianRealLinearReadout
 error: build failed
-
-Repair status — 2026-12-24: the two repeated ring failures at FiniteDensityAffineRealExtension.lean lines 59 and 83 were caused by applying linear_combination with coefficient -2 to goals that are exactly the affine-relation residual with coefficient 1. The actual logged goals are Cᵢⱼ - r Aᵢⱼ - (1-r) Bᵢⱼ = 0 in both branches. The proofs now rewrite the goal using hrelij directly and then close the resulting scalar identity with ring. The prior no-goals errors at lines 98 and 111 are absent from the current error log and were not changed. Dependent readout uses and the Section 8.4 / Theorem 8.17 audit were reviewed; declarations are unchanged. Lean 4.19.0 / Mathlib 4.19.0 build was not run. [UNVERIFIED]
