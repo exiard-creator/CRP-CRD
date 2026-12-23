@@ -53,7 +53,7 @@ private theorem finiteGeneralNaimark_dotProduct_sum
     (u : ι → ℂ) (f : α → ι → ℂ) :
     u ⬝ᵥ (∑ a, f a) = ∑ a, u ⬝ᵥ f a := by
   classical
-  simp only [dotProduct]
+  simp only [dotProduct, Finset.sum_apply]
   calc
     (∑ i, u i * (∑ a, f a i)) =
         ∑ i, ∑ a, u i * f a i := by
@@ -70,7 +70,7 @@ private theorem finiteGeneralNaimark_sum_mulVec
     (∑ a, A a) *ᵥ v = ∑ a, A a *ᵥ v := by
   classical
   ext i
-  simp only [Matrix.mulVec, dotProduct, Matrix.sum_apply]
+  simp only [Matrix.mulVec, dotProduct, Matrix.sum_apply, Finset.sum_apply]
   calc
     (∑ j, (∑ a, A a i j) * v j) =
         ∑ j, ∑ a, A a i j * v j := by
@@ -146,9 +146,13 @@ theorem finiteGeneralNaimarkKraus_compression
 theorem finiteGeneralNaimarkLinearIsometry_inner
     (M : FiniteGeneralPOVM ι κ)
     (ψ φ : EuclideanSpace ℂ ι) :
-    inner (finiteGeneralNaimarkLinearIsometry M ψ)
-      (finiteGeneralNaimarkLinearIsometry M φ) =
-      inner ψ φ := by
+    inner (𝕜 := ℂ)
+      (finiteGeneralNaimarkLinearIsometry M ψ :
+        EuclideanSpace ℂ (κ × ι))
+      (finiteGeneralNaimarkLinearIsometry M φ :
+        EuclideanSpace ℂ (κ × ι)) =
+      inner (𝕜 := ℂ) (ψ : EuclideanSpace ℂ ι)
+        (φ : EuclideanSpace ℂ ι) := by
   exact (finiteGeneralNaimarkLinearIsometry M).inner_map_map ψ φ
 
 /-- Once the input sector has been embedded as a submodule of the
@@ -464,8 +468,12 @@ def finiteGeneralKrausInstrumentNaimarkLinearIsometry
         _ = Complex.re (dotProduct (star v)
             ((∑ k, ∑ a, (M.operators k a)ᴴ * M.operators k a) *ᵥ v)) := by
               congr 1
-              rw [hsumVec, finiteGeneralNaimark_dotProduct_sum,
-                finiteGeneralNaimark_dotProduct_sum]
+              rw [hsumVec, finiteGeneralNaimark_dotProduct_sum]
+              apply Finset.sum_congr rfl
+              intro k hk
+              exact finiteGeneralNaimark_dotProduct_sum
+                (star v) (fun a => ((M.operators k a)ᴴ *
+                  M.operators k a) *ᵥ v)
     have htotal :
         (∑ k, ∑ a, ∑ i, ‖(M.operators k a *ᵥ v) i‖ ^ 2) =
           ∑ i, ‖v i‖ ^ 2 := by
