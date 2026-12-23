@@ -81,10 +81,15 @@ theorem finiteDensityCommonShift_witnesses
       shift_nonneg := hs
       denominator_pos := by positivity
       shift_equation := by simpa [τ, n] using hBeq }
+  have hrealComplex (x : ℝ) (M : Matrix ι ι ℂ) :
+      x • M = (x : ℂ) • M := by
+    ext i j
+    simp [Matrix.smul_apply, Algebra.smul_def]
   have hCeqComplex :
       ((r : ℂ) • A + ((1 - r : ℝ) : ℂ) • B) =
         ((1 + (Fintype.card ι : ℝ) * s : ℝ) : ℂ) • ρC.matrix -
           (((Fintype.card ι : ℝ) * s : ℝ) : ℂ) • τ.matrix := by
+    rw [← hrealComplex r A, ← hrealComplex (1 - r) B] at hCeq
     ext i j
     have hij := congrArg (fun M : Matrix ι ι ℂ => M i j) hCeq
     simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply,
