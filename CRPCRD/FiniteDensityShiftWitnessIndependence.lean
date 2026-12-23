@@ -81,13 +81,23 @@ theorem finiteDensityCommonShift_witnesses
       shift_nonneg := hs
       denominator_pos := by positivity
       shift_equation := by simpa [τ, n] using hBeq }
+  have hCeqComplex :
+      ((r : ℂ) • A + ((1 - r : ℝ) : ℂ) • B) =
+        ((1 + (Fintype.card ι : ℝ) * s : ℝ) : ℂ) • ρC.matrix -
+          (((Fintype.card ι : ℝ) * s : ℝ) : ℂ) • τ.matrix := by
+    ext i j
+    have hij := congrArg (fun M : Matrix ι ι ℂ => M i j) hCeq
+    simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply,
+      smul_eq_mul] at hij ⊢
+    push_cast at hij ⊢
+    exact hij
   let WC : FiniteDensityAffineShiftWitness
       ((r : ℂ) • A + ((1 - r : ℝ) : ℂ) • B) τ n :=
     { shift := s
       state := ρC
       shift_nonneg := hs
       denominator_pos := by positivity
-      shift_equation := by simpa [τ, n] using hCeq }
+      shift_equation := by simpa [τ, n] using hCeqComplex }
   refine ⟨s, hs, WA, WB, WC, rfl, rfl, rfl, ?_⟩
   simpa [WA, WB, WC] using hρrel
 
