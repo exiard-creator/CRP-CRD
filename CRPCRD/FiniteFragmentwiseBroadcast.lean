@@ -220,7 +220,7 @@ theorem finiteFragmentwise_partialTrace_eq_spectrumBroadcast
       · simp [finiteFragmentwiseRetainedBranchVector, hka]
   simp only [finiteFragmentwisePartialTraceDiscarded,
     finiteFragmentwiseGlobalMatrix, finiteFragmentwiseSpectrumBroadcastMatrix,
-    Matrix.vecMulVec_apply, Pi.star_apply]
+    Matrix.sum_apply, Matrix.vecMulVec_apply, Pi.star_apply]
   rw [hleft, hright, finiteFragmentwise_discarded_tensor_overlap]
   by_cases hab : a.1 = b.1 <;> simp [hab, ca, cb, mul_assoc]
 
