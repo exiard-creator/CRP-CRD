@@ -948,4 +948,4 @@ Some required builds logged failures:
 - CRPCRD.FiniteDensityCommonShift
 error: build failed
 
-Repair status — 2026-12-23: the 3 source-error entries marked [x] have corresponding proof-structure edits committed. Lean 4.19.0 / Mathlib 4.19.0 build verification was not run. [UNVERIFIED]
+Repair status — 2026-12-23: all 3 source-error entries marked [x] have corresponding proof-structure edits committed. The downstream complex-witness coefficient conversion was updated in the same repair batch. Lean 4.19.0 / Mathlib 4.19.0 build verification was not run. [UNVERIFIED]
