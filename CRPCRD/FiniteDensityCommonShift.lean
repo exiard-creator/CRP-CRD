@@ -28,17 +28,20 @@ def finiteDensityAffineShiftWitness_raise
     (hs : W.shift ≤ s) :
     FiniteDensityAffineShiftWitness A τ n := by
   have hs0 : 0 ≤ s := le_trans W.shift_nonneg hs
-  have hden : 0 < 1 + n * s := by
-    nlinarith
-  have hnum : 0 < 1 + n * W.shift := by
-    nlinarith [W.shift_nonneg]
+  have hns : 0 ≤ n * s := mul_nonneg hn.le hs0
+  have hden : 0 < 1 + n * s := by linarith
+  have hnW : 0 ≤ n * W.shift :=
+    mul_nonneg hn.le W.shift_nonneg
+  have hnum : 0 < 1 + n * W.shift := by linarith
   have hα0 :
       0 ≤ (1 + n * W.shift) / (1 + n * s) :=
     div_nonneg (le_of_lt hnum) (le_of_lt hden)
   have hα1 :
       (1 + n * W.shift) / (1 + n * s) ≤ 1 := by
     apply (div_le_one hden).2
-    nlinarith [W.shift_nonneg, hs]
+    have hmul : n * W.shift ≤ n * s :=
+      mul_le_mul_of_nonneg_left hs hn.le
+    linarith
   refine
     { shift := s
       state := finiteDensityConvexMix W.state τ
@@ -124,7 +127,9 @@ theorem finiteDensityCommonShift_affine
   · simpa [τ, n, hWAsShift] using WAs.shift_equation
   · simpa [τ, n, hWBsShift] using WBs.shift_equation
   · simpa [τ, n, C, hWCsShift] using WCs.shift_equation
-  · have hdenPos : 0 < 1 + n * s := by nlinarith [hn, hs]
+  · have hn0 : 0 < n := by simpa [n] using hn
+    have hns : 0 ≤ n * s := mul_nonneg hn0.le hs
+    have hdenPos : 0 < 1 + n * s := by linarith
     have hden : (1 + n * s : ℝ) ≠ 0 := ne_of_gt hdenPos
     ext i j
     have ha := congrArg (fun M : Matrix ι ι ℂ => M i j) WAs.shift_equation
