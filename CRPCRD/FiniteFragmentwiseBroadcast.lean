@@ -207,7 +207,8 @@ theorem finiteFragmentwise_partialTrace_eq_spectrumBroadcast
       · intro x hx hxa
         simp [finiteFragmentwiseRetainedBranchVector, hxa]
       · simp
-    · apply Finset.sum_eq_zero
+    · simp only [if_neg hab]
+      apply Finset.sum_eq_zero
       intro k hk
       by_cases hka : a.1 = k
       · have hkb : b.1 ≠ k := by
@@ -215,7 +216,6 @@ theorem finiteFragmentwise_partialTrace_eq_spectrumBroadcast
           exact hab (hka.trans hbk.symm)
         simp [finiteFragmentwiseRetainedBranchVector, hka, hkb]
       · simp [finiteFragmentwiseRetainedBranchVector, hka]
-      simp [hab]
   simp only [finiteFragmentwisePartialTraceDiscarded,
     finiteFragmentwiseGlobalMatrix, finiteFragmentwiseSpectrumBroadcastMatrix,
     Matrix.vecMulVec]
