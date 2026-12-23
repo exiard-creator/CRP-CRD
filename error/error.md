@@ -836,19 +836,7 @@ warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4856:8: try 'simp' inste
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 ✖ [6800/6809] Building CRPCRD.FiniteDensityCommonShift
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityCommonShift.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityCommonShift.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityCommonShift.c --json
-[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:143:4: type mismatch, term
-  h
-after simplification has type
-  ↑r * A i j + (1 - ↑r) * B i j =
-    ((1 + ↑(Fintype.card ι) * ↑↑s) * WCs.state.matrix) i j -
-      (↑(Fintype.card ι) * ↑↑s * (finiteDensityMaximallyMixedState hn).matrix) i j : Prop
-but is expected to have type
-  ((algebraMap ℂ (Matrix ι ι ℂ)) ↑r * A) i j + ((1 - ↑↑r) * B) i j =
-    ((1 + ↑(Fintype.card ι) * ↑↑s) * WCs.state.matrix) i j -
-      (↑(Fintype.card ι) * ↑↑s * (finiteDensityMaximallyMixedState hn).matrix) i j : Prop
-[x] error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:185:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  ↑?r - ↑?s
-case refine_4.a
+error: .\.\.\.\CRPCRD\FiniteDensityCommonShift.lean:181:4: ring failed, ring expressions not equal
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -878,7 +866,6 @@ hs : 0 ≤ s
 WAs : FiniteDensityAffineShiftWitness A τ n := finiteDensityAffineShiftWitness_raise τ n s ⋯ WA hsA
 WBs : FiniteDensityAffineShiftWitness B τ n := finiteDensityAffineShiftWitness_raise τ n s ⋯ WB hsB
 WCs : FiniteDensityAffineShiftWitness C τ n := finiteDensityAffineShiftWitness_raise τ n s ⋯ WC hsC
-hrealComplex : ∀ (x : ℝ) (M : Matrix ι ι ℂ), x • M = ↑x • M
 hWAsShift : WAs.shift = s
 hWBsShift : WBs.shift = s
 hWCsShift : WCs.shift = s
@@ -892,10 +879,8 @@ ha : A i j = (1 + ↑n * ↑s) * WAs.state.matrix i j - ↑n * ↑s * τ.matrix 
 hb : B i j = (1 + ↑n * ↑s) * WBs.state.matrix i j - ↑n * ↑s * τ.matrix i j
 hmul : (1 + ↑n * ↑s) * (WCs.state.matrix i j - ↑r * WAs.state.matrix i j - (1 - ↑r) * WBs.state.matrix i j) = 0
 hdiff : WCs.state.matrix i j - ↑r * WAs.state.matrix i j - (1 - ↑r) * WBs.state.matrix i j = 0
-⊢ WCs.state.matrix i j = ↑r * WAs.state.matrix i j + ↑(1 - r) * WBs.state.matrix i j
+⊢ -(↑1 * WBs.state.matrix i j) + WBs.state.matrix i j = 0
 error: Lean exited with code 1
 Some required builds logged failures:
 - CRPCRD.FiniteDensityCommonShift
 error: build failed
-
-Repair status — 2026-12-23: the 2 current FiniteDensityCommonShift source-error entries have corresponding proof-structure changes committed. The third affine matrix equality now uses the original real scalar action without the unnecessary matrix-algebra rewrite; the final coefficient is normalized from the real subtraction cast to complex subtraction in the direction required by the target. Downstream witness/readout consumers were reviewed. Lean 4.19.0 / Mathlib 4.19.0 build verification was not run. [UNVERIFIED]
