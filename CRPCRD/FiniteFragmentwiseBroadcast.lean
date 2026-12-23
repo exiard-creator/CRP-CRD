@@ -156,8 +156,7 @@ private theorem finiteFragmentwise_discarded_indicator_sum
               simp [hzu]
             · simp
       _ = 1 := by
-            simp only [if_pos rfl]
-            norm_num
+            rw [if_pos (show u = u from rfl)]
   · calc
       (∑ z, (if z = u then (1 : ℂ) else 0) *
           star (if z = v then (1 : ℂ) else 0)) =
@@ -168,8 +167,7 @@ private theorem finiteFragmentwise_discarded_indicator_sum
               simp [hzu]
             · simp
       _ = 0 := by
-            simp only [if_pos rfl, if_neg huv]
-            norm_num
+            rw [if_neg huv]
 
 /-- Tracing all discarded fragment coordinates removes every
 off-diagonal branch term and yields the product-record spectrum-broadcast
@@ -222,7 +220,7 @@ theorem finiteFragmentwise_partialTrace_eq_spectrumBroadcast
       · simp [finiteFragmentwiseRetainedBranchVector, hka]
   simp only [finiteFragmentwisePartialTraceDiscarded,
     finiteFragmentwiseGlobalMatrix, finiteFragmentwiseSpectrumBroadcastMatrix,
-    Matrix.vecMulVec_apply]
+    Matrix.vecMulVec_apply, Pi.star_apply]
   rw [hleft, hright, finiteFragmentwise_discarded_tensor_overlap]
   by_cases hab : a.1 = b.1 <;> simp [hab, ca, cb, mul_assoc]
 
@@ -339,7 +337,8 @@ theorem finiteFragmentwiseSpectrumBroadcast_trace_one
         ∑ k, (Complex.normSq (P.coefficient k) : ℂ) := by
           apply Finset.sum_congr rfl
           intro k hk
-          rw [houter, hbranch]
+          rw [houter]
+          exact_mod_cast hbranch k
     _ = 1 := by
           exact_mod_cast P.coefficient_normalized
 
@@ -477,7 +476,7 @@ theorem finiteFragmentwiseObserverEffect_orthogonal
         apply hl
         exact hk.trans h
       simp [finiteFragmentwiseObserverEffect, hk, hrec]
-  · simp only [finiteFragmentwiseObserverEffect, if_neg hk]
+  · simp only [finiteFragmentwiseObserverEffect, if_neg hk, zero_mul]
 
 /-- Effects belonging to distinct observers commute pointwise on the
 full retained tensor space. -/
