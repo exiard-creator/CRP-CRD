@@ -836,7 +836,7 @@ warning: .\.\.\.\CRPCRD\FiniteQubitLadderOperators.lean:4856:8: try 'simp' inste
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 ✖ [6802/6809] Building CRPCRD.FiniteDensityAffineRealExtension
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineRealExtension.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineRealExtension.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineRealExtension.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineRealExtension.c --json
-error: .\.\.\.\CRPCRD\FiniteDensityAffineRealExtension.lean:59:8: ring failed, ring expressions not equal
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineRealExtension.lean:59:8: ring failed, ring expressions not equal
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -854,7 +854,7 @@ hrelij : ρC.matrix i j = ↑r * ρA.matrix i j + (1 - ↑r) * ρB.matrix i j
 hrne : r ≠ 0
 hrneC : ↑r ≠ 0
 ⊢ -(ρA.matrix i j * ↑r) + (↑r * ρB.matrix i j - ρB.matrix i j) + ρC.matrix i j = 0
-error: .\.\.\.\CRPCRD\FiniteDensityAffineRealExtension.lean:83:6: ring failed, ring expressions not equal
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineRealExtension.lean:83:6: ring failed, ring expressions not equal
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -875,3 +875,5 @@ error: Lean exited with code 1
 Some required builds logged failures:
 - CRPCRD.FiniteDensityAffineRealExtension
 error: build failed
+
+Repair status — 2026-12-24: the two repeated ring failures at FiniteDensityAffineRealExtension.lean lines 59 and 83 were caused by applying linear_combination with coefficient -2 to goals that are exactly the affine-relation residual with coefficient 1. The actual logged goals are Cᵢⱼ - r Aᵢⱼ - (1-r) Bᵢⱼ = 0 in both branches. The proofs now rewrite the goal using hrelij directly and then close the resulting scalar identity with ring. The prior no-goals errors at lines 98 and 111 are absent from the current error log and were not changed. Dependent readout uses and the Section 8.4 / Theorem 8.17 audit were reviewed; declarations are unchanged. Lean 4.19.0 / Mathlib 4.19.0 build was not run. [UNVERIFIED]
