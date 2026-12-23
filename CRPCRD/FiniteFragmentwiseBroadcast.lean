@@ -136,6 +136,37 @@ theorem finiteFragmentwise_discarded_tensor_overlap
   · have hne := finiteFragmentwise_discarded_tensor_records_orthogonal P h
     simp [hne, h]
 
+/-- Summing two computational-basis indicators over the discarded
+tensor coordinates gives their Kronecker overlap. -/
+private theorem finiteFragmentwise_discarded_indicator_sum
+    (u v : D → I) :
+    (∑ z, (if z = u then (1 : ℂ) else 0) *
+      star (if z = v then (1 : ℂ) else 0)) =
+      if u = v then 1 else 0 := by
+  classical
+  by_cases huv : u = v
+  · subst v
+    calc
+      (∑ z, (if z = u then (1 : ℂ) else 0) *
+          star (if z = u then (1 : ℂ) else 0)) =
+        (if u = u then (1 : ℂ) else 0) *
+          star (if u = u then (1 : ℂ) else 0) := by
+            apply Finset.sum_eq_single u
+            · intro z hz hzu
+              simp [hzu]
+            · simp
+      _ = 1 := by simp
+  · calc
+      (∑ z, (if z = u then (1 : ℂ) else 0) *
+          star (if z = v then (1 : ℂ) else 0)) =
+        (if u = u then (1 : ℂ) else 0) *
+          star (if u = v then (1 : ℂ) else 0) := by
+            apply Finset.sum_eq_single u
+            · intro z hz hzu
+              simp [hzu]
+            · simp
+      _ = 0 := by simp [huv]
+
 /-- Tracing all discarded fragment coordinates removes every
 off-diagonal branch term and yields the product-record spectrum-broadcast
 matrix on the individually retained fragments. -/
@@ -146,13 +177,36 @@ theorem finiteFragmentwise_partialTrace_eq_spectrumBroadcast
       finiteFragmentwiseSpectrumBroadcastMatrix P := by
   classical
   ext a b
-  simp [finiteFragmentwisePartialTraceDiscarded,
-    finiteFragmentwiseGlobalMatrix, finiteFragmentwiseBranchingAmplitude,
-    finiteFragmentwiseSpectrumBroadcastMatrix,
-    finiteFragmentwiseRetainedBranchVector, Matrix.vecMulVec,
-    finiteFragmentwise_discarded_tensor_overlap,
-    Fintype.sum_prod_type, Fintype.sum_ite_eq',
-    mul_assoc, mul_left_comm, mul_comm]
+  let ca := P.coefficient a.1 *
+    (if finiteFragmentwiseRetainedMatch P a.1 a.2 then 1 else 0)
+  let cb := P.coefficient b.1 *
+    (if finiteFragmentwiseRetainedMatch P b.1 b.2 then 1 else 0)
+  have hleft :
+      (∑ z, finiteFragmentwiseBranchingAmplitude P a.1 a.2 z *
+        star (finiteFragmentwiseBranchingAmplitude P b.1 b.2 z)) =
+        ca * star cb *
+          (if finiteFragmentwiseDiscardedRecord P a.1 =
+              finiteFragmentwiseDiscardedRecord P b.1 then 1 else 0) := by
+    simp [ca, cb, finiteFragmentwiseBranchingAmplitude,
+      finiteFragmentwise_discarded_indicator_sum,
+      Finset.mul_sum, Finset.sum_mul, star_mul,
+      mul_assoc, mul_left_comm, mul_comm]
+  have hright :
+      (∑ k, finiteFragmentwiseRetainedBranchVector P k a *
+        star (finiteFragmentwiseRetainedBranchVector P k b)) =
+        if a.1 = b.1 then ca * star cb else 0 := by
+    by_cases hab : a.1 = b.1
+    · simp [ca, cb, finiteFragmentwiseRetainedBranchVector,
+        finiteFragmentwiseRetainedMatch, hab, Fintype.sum_ite_eq']
+    · simp [ca, cb, finiteFragmentwiseRetainedBranchVector,
+        finiteFragmentwiseRetainedMatch, hab, Fintype.sum_ite_eq']
+  change
+    (∑ z, finiteFragmentwiseBranchingAmplitude P a.1 a.2 z *
+      star (finiteFragmentwiseBranchingAmplitude P b.1 b.2 z)) =
+    ∑ k, finiteFragmentwiseRetainedBranchVector P k a *
+      star (finiteFragmentwiseRetainedBranchVector P k b)
+  rw [hleft, hright, finiteFragmentwise_discarded_tensor_overlap]
+  by_cases hab : a.1 = b.1 <;> simp [hab, mul_assoc]
 
 
 /-- A rank-one outer product is positive semidefinite. -/
@@ -206,12 +260,63 @@ theorem finiteFragmentwiseSpectrumBroadcast_trace_one
     (P : FiniteFragmentwiseBranchingData (K := K) (R := R) (D := D) (I := I)) :
     Matrix.trace (finiteFragmentwiseSpectrumBroadcastMatrix P) = 1 := by
   classical
-  simp [finiteFragmentwiseSpectrumBroadcastMatrix, Matrix.trace,
-    Matrix.vecMulVec, finiteFragmentwiseRetainedBranchVector,
-    finiteFragmentwiseRetainedMatch, P.coefficient_normalized,
-    Fintype.sum_prod_type, Fintype.sum_ite_eq',
-    Complex.normSq, Finset.sum_comm,
-    Finset.mul_sum, Finset.sum_mul]
+  have hbranch (k : K) :
+      (∑ a, Complex.normSq (finiteFragmentwiseRetainedBranchVector P k a)) =
+        Complex.normSq (P.coefficient k) := by
+    let a₀ : K × (R → I) :=
+      (k, fun r => P.retainedRecord r k)
+    have hzero : ∀ a, a ≠ a₀ →
+        finiteFragmentwiseRetainedBranchVector P k a = 0 := by
+      intro a ha
+      by_cases h₁ : a.1 = k
+      · by_cases h₂ : finiteFragmentwiseRetainedMatch P k a.2
+        · have hpair : a = a₀ :=
+            Prod.ext h₁ (by simpa [finiteFragmentwiseRetainedMatch] using h₂)
+          exact (ha hpair).elim
+        · simp [finiteFragmentwiseRetainedBranchVector, h₁, h₂]
+      · simp [finiteFragmentwiseRetainedBranchVector, h₁]
+    have hvalue :
+        finiteFragmentwiseRetainedBranchVector P k a₀ =
+          P.coefficient k := by
+      simp [a₀, finiteFragmentwiseRetainedBranchVector,
+        finiteFragmentwiseRetainedMatch]
+    calc
+      (∑ a, Complex.normSq (finiteFragmentwiseRetainedBranchVector P k a)) =
+          Complex.normSq (finiteFragmentwiseRetainedBranchVector P k a₀) := by
+            apply Finset.sum_eq_single a₀
+            · intro a ha hne
+              rw [hzero a hne]
+              simp
+            · simp
+      _ = Complex.normSq (P.coefficient k) := by rw [hvalue]
+  have houter (v : K × (R → I) → ℂ) :
+      Matrix.trace (Matrix.vecMulVec v (star v)) =
+        ∑ a, Complex.normSq (v a) := by
+    simp [Matrix.trace, Matrix.vecMulVec,
+      Complex.normSq_eq_conj_mul_self, mul_comm]
+  have htraceSum :
+      Matrix.trace
+        (∑ k, Matrix.vecMulVec
+          (finiteFragmentwiseRetainedBranchVector P k)
+          (star (finiteFragmentwiseRetainedBranchVector P k))) =
+      ∑ k, Matrix.trace
+        (Matrix.vecMulVec (finiteFragmentwiseRetainedBranchVector P k)
+          (star (finiteFragmentwiseRetainedBranchVector P k))) := by
+    simp [Matrix.trace, Matrix.sum_apply, Finset.sum_comm]
+  change Matrix.trace
+    (∑ k, Matrix.vecMulVec
+      (finiteFragmentwiseRetainedBranchVector P k)
+      (star (finiteFragmentwiseRetainedBranchVector P k))) = 1
+  rw [htraceSum]
+  calc
+    (∑ k, Matrix.trace
+      (Matrix.vecMulVec (finiteFragmentwiseRetainedBranchVector P k)
+        (star (finiteFragmentwiseRetainedBranchVector P k)))) =
+        ∑ k, Complex.normSq (P.coefficient k) := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          rw [houter, hbranch]
+    _ = 1 := P.coefficient_normalized
 
 /-- The fragmentwise partial-trace output is a finite density state. -/
 def finiteFragmentwiseSpectrumBroadcastDensity
@@ -256,11 +361,17 @@ theorem finiteFragmentwiseObserverMeasurement_complete
         exact hl.symm.trans hk
       · rintro rfl
         exact hk
+    have hex' : ∃ l, x r = P.retainedRecord r l := ⟨k, hk⟩
+    have hres :
+        finiteFragmentwiseObserverResidualEffect P r x = 0 := by
+      simp [finiteFragmentwiseObserverResidualEffect, hex']
+    rw [hres]
+    simp [finiteFragmentwiseObserverEffect, hunique, Fintype.sum_ite_eq']
+  · have hnone : ∀ k, x r ≠ P.retainedRecord r k := by
+      intro k hk
+      exact hex ⟨k, hk⟩
     simp [finiteFragmentwiseObserverEffect,
-      finiteFragmentwiseObserverResidualEffect, hex, hunique,
-      Fintype.sum_ite_eq']
-  · simp [finiteFragmentwiseObserverEffect,
-      finiteFragmentwiseObserverResidualEffect, hex]
+      finiteFragmentwiseObserverResidualEffect, hnone]
 
 /-- Each observer's local projectors are self-adjoint. -/
 theorem finiteFragmentwiseObserverEffect_selfAdjoint
@@ -277,7 +388,9 @@ theorem finiteFragmentwiseObserverResidualEffect_idempotent
     finiteFragmentwiseObserverResidualEffect P r x *
       finiteFragmentwiseObserverResidualEffect P r x =
       finiteFragmentwiseObserverResidualEffect P r x := by
-  simp [finiteFragmentwiseObserverResidualEffect]
+  classical
+  by_cases hex : ∃ k, x r = P.retainedRecord r k <;>
+    simp [finiteFragmentwiseObserverResidualEffect, hex]
 
 
 /-- The residual local outcome is self-adjoint. -/
@@ -286,7 +399,9 @@ theorem finiteFragmentwiseObserverResidualEffect_selfAdjoint
     (r : R) (x : R → I) :
     star (finiteFragmentwiseObserverResidualEffect P r x) =
       finiteFragmentwiseObserverResidualEffect P r x := by
-  simp [finiteFragmentwiseObserverResidualEffect]
+  classical
+  by_cases hex : ∃ k, x r = P.retainedRecord r k <;>
+    simp [finiteFragmentwiseObserverResidualEffect, hex]
 
 /-- A state-space view exposing the retained fragment coordinates. -/
 class FiniteFragmentwiseCoordinateView (X R I : Type*) where
@@ -306,7 +421,7 @@ def finiteFragmentwiseObserverAction
     (P : FiniteFragmentwiseBranchingData (K := K) (R := R) (D := D) (I := I))
     (r : R) (k : K) (ψ : X → ℂ) : X → ℂ :=
   fun x => finiteFragmentwiseObserverEffect P r k
-    (FiniteFragmentwiseCoordinateView.coordinates x r) * ψ x
+    (FiniteFragmentwiseCoordinateView.coordinates x) * ψ x
 
 /-- Each local observer effect is idempotent (a projection). -/
 theorem finiteFragmentwiseObserverEffect_idempotent
@@ -330,7 +445,8 @@ theorem finiteFragmentwiseObserverEffect_orthogonal
     · have hrec : P.retainedRecord r k = P.retainedRecord r l :=
         hk.symm.trans hl
       exact (hkl (P.retained_injective r k l hrec)).elim
-    · simp [finiteFragmentwiseObserverEffect, hk, hl]
+    · intro hrec
+      exact hl (hk.trans hrec)
   · simp [finiteFragmentwiseObserverEffect, hk]
 
 /-- Effects belonging to distinct observers commute pointwise on the
