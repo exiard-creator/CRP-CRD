@@ -88,7 +88,7 @@ theorem finiteDensityCommonShift_witnesses
     ext i j
     have hij := congrArg (fun M : Matrix ι ι ℂ => M i j) hCeq
     simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply,
-      smul_eq_mul] at hij ⊢
+      Algebra.smul_def, smul_eq_mul] at hij ⊢
     push_cast at hij ⊢
     exact hij
   let WC : FiniteDensityAffineShiftWitness
