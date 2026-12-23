@@ -455,7 +455,9 @@ theorem finiteFragmentwiseObserverEffect_idempotent
     finiteFragmentwiseObserverEffect P r k x *
       finiteFragmentwiseObserverEffect P r k x =
       finiteFragmentwiseObserverEffect P r k x := by
-  simp [finiteFragmentwiseObserverEffect]
+  by_cases h : x r = P.retainedRecord r k
+  · simp [finiteFragmentwiseObserverEffect, h]
+  · simp only [finiteFragmentwiseObserverEffect, if_neg h, zero_mul]
 
 /-- Different outcomes of one observer are mutually orthogonal
 projections. -/
