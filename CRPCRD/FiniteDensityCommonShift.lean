@@ -121,13 +121,18 @@ theorem finiteDensityCommonShift_affine
     (by simpa [n] using hn) WB hsB
   let WCs := finiteDensityAffineShiftWitness_raise τ n s
     (by simpa [n] using hn) WC hsC
+  have hrealComplex (x : ℝ) (M : Matrix ι ι ℂ) :
+      x • M = (x : ℂ) • M := by
+    ext i j
+    simp [Matrix.smul_apply, Algebra.smul_def]
   have hWAsShift : WAs.shift = s := rfl
   have hWBsShift : WBs.shift = s := rfl
   have hWCsShift : WCs.shift = s := rfl
   refine ⟨s, hs, WAs.state, WBs.state, WCs.state, ?_, ?_, ?_, ?_⟩
   · simpa [τ, n, hWAsShift] using WAs.shift_equation
   · simpa [τ, n, hWBsShift] using WBs.shift_equation
-  · ext i j
+  · rw [hrealComplex r A, hrealComplex (1 - r) B]
+    ext i j
     have h := congrArg (fun M : Matrix ι ι ℂ => M i j)
       WCs.shift_equation
     simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply,
@@ -174,9 +179,10 @@ theorem finiteDensityCommonShift_affine
     have hdiff :
         WCs.state.matrix i j -
           (r : ℂ) * WAs.state.matrix i j -
-          ((1 - r : ℝ) : ℂ) * WBs.state.matrix i j = 0 := by
+          (1 - (r : ℂ)) * WBs.state.matrix i j = 0 := by
       exact (mul_eq_zero.mp hmul).resolve_left (by exact_mod_cast hden)
     simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+    rw [← Complex.ofReal_sub]
     linear_combination hdiff <;> ring
 
 end
