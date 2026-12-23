@@ -156,8 +156,10 @@ theorem finiteHermitianRealLinearReadout_add
       (by
         apply Matrix.IsHermitian.ext
         intro i j
-        simp [Matrix.add_apply, Matrix.smul_apply,
-          A.2.1.apply, B.2.1.apply]),
+        simp only [Matrix.add_apply, Matrix.smul_apply,
+          starRingEnd_apply, star_add, star_mul,
+          Complex.conj_ofReal, A.2.1.apply, B.2.1.apply]
+        ring),
       (by
         simp only [Matrix.trace_add, Matrix.trace_smul, A.2.2, B.2.2]
         push_cast
@@ -174,8 +176,11 @@ theorem finiteHermitianRealLinearReadout_add
         (by
           apply Matrix.IsHermitian.ext
           intro i j
-          simp [Matrix.sub_apply, Matrix.smul_apply,
-            M.2.1.apply, τ.positive.isHermitian.apply]),
+          simp only [Matrix.sub_apply, Matrix.smul_apply,
+            starRingEnd_apply, star_sub, star_mul,
+            Complex.conj_ofReal, M.2.1.apply,
+            τ.positive.isHermitian.apply]
+          ring),
         (by
           rw [Matrix.trace_sub, Matrix.trace_smul,
             M.2.2, τ.trace_one]
