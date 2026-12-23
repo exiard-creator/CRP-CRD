@@ -584,7 +584,7 @@ warning: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:73:0: automa
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype ι] [Fintype ε] [DecidableEq ε] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:96:5: failed to synthesize
+[x] error: .\.\.\.\CRPCRD\FiniteControlledInteractionExponential.lean:96:5: failed to synthesize
   ι → NormedRing (Matrix ε ε ℂ)
 
 Additional diagnostic information may be available using the `set_option diagnostics true` command.
@@ -612,7 +612,7 @@ warning: .\.\.\.\CRPCRD\FinitePureVectorDensity.lean:47:0: automatically include
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq ι] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FinitePureVectorDensity.lean:88:34: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FinitePureVectorDensity.lean:88:34: unsolved goals
 case h
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -625,7 +625,7 @@ x : ι → ℂ
 z : ℂ := star ψ ⬝ᵥ x
 i : ι
 ⊢ ∑ x_1, ψ i * (starRingEnd ℂ) (ψ x_1) * x x_1 = ∑ i_1, ψ i * ((starRingEnd ℂ) (ψ i_1) * x i_1)
-error: .\.\.\.\CRPCRD\FinitePureVectorDensity.lean:93:37: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FinitePureVectorDensity.lean:93:37: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -637,7 +637,7 @@ x : ι → ℂ
 z : ℂ := star ψ ⬝ᵥ x
 hmul : Matrix.vecMulVec ψ (star ψ) *ᵥ x = fun i => ψ i * z
 ⊢ ∑ x_1, (starRingEnd ℂ) (star ψ x_1 * x x_1) = ∑ i, (starRingEnd ℂ) (x i) * ψ i
-error: .\.\.\.\CRPCRD\FinitePureVectorDensity.lean:105:22: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FinitePureVectorDensity.lean:105:22: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ∑ i ∈ ?s, ?f i * ?a
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -655,7 +655,7 @@ error: Lean exited with code 1
 ✖ [6795/6809] Building CRPCRD.FiniteDensityAffineReadoutFiniteSum
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineReadoutFiniteSum.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineReadoutFiniteSum.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineReadoutFiniteSum.c --json
 info: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:208:24: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:202:71: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:202:71: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -694,7 +694,7 @@ hk : k ∈ Finset.univ
 ⊢ ↑(w k.castSucc) * (ρ k.castSucc).matrix i j =
     -(↑(w k.castSucc) * (ρ k.castSucc).matrix i j * ↑q * (1 - ↑q)⁻¹) +
       ↑(w k.castSucc) * (ρ k.castSucc).matrix i j * (1 - ↑q)⁻¹
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:213:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutFiniteSum.lean:213:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   (1 - ↑q) * ∑ k, ↑(v k) * (ρ k.castSucc).matrix i j
 case h.a
 ι : Type u_1
@@ -737,7 +737,7 @@ error: Lean exited with code 1
 ✖ [6796/6809] Building CRPCRD.FiniteDensityAffineShiftExistence
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineShiftExistence.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineShiftExistence.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineShiftExistence.c --json
 info: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:86:4: Try this: ring_nf
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:75:30: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:75:30: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -762,7 +762,7 @@ hj : j ∈ Finset.univ
 ⊢ x j * star (A j i) * star (x i) = x j * star (x i) * (starRingEnd ℂ) (A j i)
 warning: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:146:4: 'push_cast' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:178:46: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineShiftExistence.lean:178:46: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -791,7 +791,7 @@ warning: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:154:8: automatically i
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq H] [DecidableEq D] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:208:4: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:208:4: unsolved goals
 case pos.h₀
 K : Type u_1
 H : Type u_2
@@ -810,7 +810,7 @@ hk : k ∈ Finset.univ
 hne : k ≠ a.1
 ⊢ b.1 = k →
     (P.coefficient k = 0 ∨ P.retainedRecord k a.2 = 0) ∨ (b.1 = k → P.coefficient k = 0 ∨ P.retainedRecord k b.2 = 0)
-error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:211:4: tactic 'apply' failed, failed to unify
+[x] error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:211:4: tactic 'apply' failed, failed to unify
   ∑ x ∈ ?s, ?f x = 0
 with
   ∑ x, (if a.1 = x then P.coefficient x * P.retainedRecord x a.2 else 0) * star (finitePureRetainedBranchVector P x) b =
@@ -838,13 +838,13 @@ warning: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:266:0: automatically i
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq H] [DecidableEq D] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:415:8: invalid 'calc' step, left-hand side is
+[x] error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:415:8: invalid 'calc' step, left-hand side is
   (M.component ℓ).coefficient a.1 * M.retainedRecord a.1 a.2 *
     (star ((M.component ℓ).coefficient a.1) * star (M.retainedRecord a.1 b.2)) : ℂ
 but is expected to be
   (M.component ℓ).coefficient a.1 * M.retainedRecord a.1 a.2 *
     (star (M.retainedRecord a.1 b.2) * star ((M.component ℓ).coefficient a.1)) : ℂ
-error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:427:16: type mismatch
+[x] error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:427:16: type mismatch
   Eq.symm Complex.normSq_eq_conj_mul_self
 has type
   (starRingEnd ℂ) ((M.component ℓ).coefficient a.1) * (M.component ℓ).coefficient a.1 =
@@ -852,7 +852,7 @@ has type
 but is expected to have type
   star ((M.component ℓ).coefficient a.1) * (M.component ℓ).coefficient a.1 * M.retainedRecord a.1 a.2 =
     ↑(Complex.normSq ((M.component ℓ).coefficient a.1)) * M.retainedRecord a.1 a.2 : Prop
-error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:427:16: type mismatch
+[x] error: .\.\.\.\CRPCRD\FinitePureBranchingBroadcast.lean:427:16: type mismatch
   Eq.symm Complex.normSq_eq_conj_mul_self
 has type
   (starRingEnd ℂ) ((M.component ℓ).coefficient a.1) * (M.component ℓ).coefficient a.1 =
@@ -868,7 +868,7 @@ warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:33:8: automatically in
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq ι] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:118:49: typeclass instance problem is stuck, it is often due to metavariables
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:118:49: typeclass instance problem is stuck, it is often due to metavariables
   Inner ?m.73912 (EuclideanSpace ℂ ι)
 warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:170:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteGeneralNaimarkFixedSectorMap_norm':
   [DecidableEq ι]
@@ -877,7 +877,7 @@ consider restructuring your `variable` declarations so that the variables are no
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
 warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:348:33: unused variable `k₀`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:414:34: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:414:34: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   (∑ i ∈ ?s, ?f i) * ?a
 ι : Type u_1
 inst✝⁵ : Fintype ι
@@ -897,7 +897,7 @@ i j : ι
 hj : j ∈ Finset.univ
 ⊢ ∑ i_1, (∑ a, ((M.operators i_1 a)ᴴ * M.operators i_1 a) i j) * v j =
     ∑ k, ∑ a, ((M.operators k a)ᴴ * M.operators k a) i j * v j
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:416:64: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:416:64: unsolved goals
 ι : Type u_1
 inst✝⁵ : Fintype ι
 inst✝⁴ : DecidableEq ι
@@ -915,7 +915,7 @@ hbranch :
 i : ι
 ⊢ ∑ y, ∑ x, ∑ a, ((M.operators x a)ᴴ * M.operators x a) i y * v y =
     ∑ k, ∑ a, ∑ j, ((M.operators k a)ᴴ * M.operators k a) i j * v j
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:404:69: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:404:69: unsolved goals
 case h.calc.step
 ι : Type u_1
 inst✝⁵ : Fintype ι
@@ -934,7 +934,7 @@ hbranch :
 i : ι
 ⊢ ∑ k, ∑ a, ∑ j, ((M.operators k a)ᴴ * M.operators k a) i j * v j =
     (∑ k, ∑ a, ((M.operators k a)ᴴ * M.operators k a) *ᵥ v) i
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:423:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:423:10: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ∑ i ∈ ?s, Complex.re (?f i)
 ι : Type u_1
 inst✝⁵ : Fintype ι
@@ -968,7 +968,7 @@ warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:650:5: unused variable
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 warning: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:650:16: unused variable `a₀`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:680:62: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:680:62: unsolved goals
 case h.calc.step
 ι : Type u_1
 inst✝⁵ : Fintype ι
@@ -988,7 +988,7 @@ hbranch :
   ∀ (a : α), star (M.operators k a *ᵥ v) ⬝ᵥ M.operators k a *ᵥ v = star v ⬝ᵥ ((M.operators k a)ᴴ * M.operators k a) *ᵥ v
 i : ι
 ⊢ ∑ a, ∑ j, ((M.operators k a)ᴴ * M.operators k a) i j * v j = (∑ a, ((M.operators k a)ᴴ * M.operators k a) *ᵥ v) i
-error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:698:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteGeneralNaimarkIsometry.lean:698:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ∑ a, ((M.operators k a)ᴴ * M.operators k a) *ᵥ v
 case e_self
 ι : Type u_1

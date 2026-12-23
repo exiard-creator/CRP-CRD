@@ -70,7 +70,7 @@ theorem finiteDensityShiftedMatrix_posSemidef
     have habs : |q.re| ≤ s * S :=
       le_trans (Complex.abs_re_le_norm q) hbound
     exact (abs_le.mp habs).1
-  have hAij (i j : ι) : (starRingEnd ℂ) (A j i) = A i j := by
+  have hAij (i j : ι) : star (A j i) = A i j := by
     simpa using hA.apply i j
   have hqstar : star q = q := by
     dsimp [q]
@@ -82,7 +82,7 @@ theorem finiteDensityShiftedMatrix_posSemidef
     intro i hi
     apply Finset.sum_congr rfl
     intro j hj
-    rw [← hAij i j]
+    simp only [starRingEnd_apply, hAij]
     ring
   have hqim : q.im = 0 := by
     have h := congrArg Complex.im hqstar
@@ -182,7 +182,7 @@ noncomputable def finiteDensityAffineShiftWitness_exists
             rw [htrace]
             simp [d, n]
             push_cast
-            ring
+            exact mul_comm _ _
   let ρ : FiniteGeneralDensityState ι :=
     { matrix := ((1 / d : ℝ) : ℂ) • B
       positive :=

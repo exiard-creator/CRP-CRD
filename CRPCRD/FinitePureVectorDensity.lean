@@ -87,12 +87,25 @@ def finitePureVector_rankOneDensityState
             (Matrix.vecMulVec ψ (star ψ)) *ᵥ x =
               fun i => ψ i * z := by
           funext i
-          simp [Matrix.mulVec, Matrix.vecMulVec, dotProduct, z,
-            Finset.mul_sum]
+          change (∑ j, (ψ i * star (ψ j)) * x j) = ψ i * z
+          calc
+            (∑ j, (ψ i * star (ψ j)) * x j) =
+                ∑ j, ψ i * (star (ψ j) * x j) := by
+                  apply Finset.sum_congr rfl
+                  intro j hj
+                  ring
+            _ = ψ i * (∑ j, star (ψ j) * x j) := by
+                  symm
+                  rw [Finset.mul_sum]
+            _ = ψ i * z := rfl
         have hstar : star z =
             ∑ i, star (x i) * ψ i := by
-          dsimp [z]
-          simp only [dotProduct, map_sum, star_mul, star_star]
+          change star (∑ i, star (ψ i) * x i) = _
+          rw [map_sum]
+          apply Finset.sum_congr rfl
+          intro i hi
+          simp only [map_mul, star_mul, star_star]
+          ring
         have hquad :
             dotProduct (star x)
               ((Matrix.vecMulVec ψ (star ψ)) *ᵥ x) = star z * z := by
@@ -101,11 +114,13 @@ def finitePureVector_rankOneDensityState
                 ((Matrix.vecMulVec ψ (star ψ)) *ᵥ x) =
                 ∑ i, star (x i) * (ψ i * z) := by
                   simp [dotProduct, hmul]
-            _ = (∑ i, star (x i) * ψ i) * z := by
-                  rw [← Finset.sum_mul]
+            _ = ∑ i, (star (x i) * ψ i) * z := by
                   apply Finset.sum_congr rfl
                   intro i hi
                   ring
+            _ = (∑ i, star (x i) * ψ i) * z := by
+                  symm
+                  rw [Finset.sum_mul]
             _ = star z * z := by rw [hstar]
         rw [hquad]
         exact star_mul_self_nonneg z

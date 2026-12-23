@@ -205,11 +205,15 @@ theorem finiteDensityDomainAffineReadout_finiteWeightedSum
                         dsimp [v]
                         push_cast
                         field_simp [ne_of_gt hden]
-                        ring
+                        ring_nf
               _ = (1 - q : ℂ) *
                     ∑ k : Fin n,
                       (v k : ℂ) * (ρ (Fin.castSucc k)).matrix i j := by
-                        rw [Finset.mul_sum]
+                        exact (Finset.mul_sum
+                          (s := Finset.univ)
+                          (b := (1 - q : ℂ))
+                          (f := fun k : Fin n =>
+                            (v k : ℂ) * (ρ (Fin.castSucc k)).matrix i j)).symm
           rw [← htail_matrix]
         have hstep :=
           finiteDensityDomainAffineReadout_lastWeight_step
