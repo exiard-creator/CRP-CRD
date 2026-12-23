@@ -26,37 +26,38 @@ def finiteDensityAffineShiftWitness_raise
     (hn : 0 < n)
     (W : FiniteDensityAffineShiftWitness A τ n)
     (hs : W.shift ≤ s) :
-    FiniteDensityAffineShiftWitness A τ n where
-  shift := s
-  state :=
-    finiteDensityConvexMix W.state τ
-      ((1 + n * W.shift) / (1 + n * s))
-      (by positivity)
-      (by
-        apply (div_le_one (by positivity)).2
-        nlinarith [W.shift_nonneg, hs])
-  shift_nonneg := le_trans W.shift_nonneg hs
-  denominator_pos := by positivity
-  shift_equation := by
-    have hα :
-        (1 + n * s) *
-          ((1 + n * W.shift) / (1 + n * s)) =
-          1 + n * W.shift := by
-      field_simp [ne_of_gt (show 0 < 1 + n * s by positivity)]
-    have hβ :
-        (1 + n * s) *
-          (1 - (1 + n * W.shift) / (1 + n * s)) -
-          n * s = -n * W.shift := by
-      field_simp [ne_of_gt (show 0 < 1 + n * s by positivity)]
-      <;> ring
-    ext i j
-    have hW := congrArg (fun M : Matrix ι ι ℂ => M i j) W.shift_equation
-    simp only [Matrix.sub_apply, Matrix.smul_apply] at hW
-    simp [finiteDensityConvexMix, Matrix.sub_apply,
-      Matrix.smul_apply, Matrix.add_apply]
-    push_cast
-    rw [hα, hβ]
-    simpa using hW
+    FiniteDensityAffineShiftWitness A τ n := by
+  have hs0 : 0 ≤ s := le_trans W.shift_nonneg hs
+  have hden : 0 < 1 + n * s := by
+    nlinarith
+  have hnum : 0 < 1 + n * W.shift := by
+    nlinarith [W.shift_nonneg]
+  have hα0 :
+      0 ≤ (1 + n * W.shift) / (1 + n * s) :=
+    div_nonneg (le_of_lt hnum) (le_of_lt hden)
+  have hα1 :
+      (1 + n * W.shift) / (1 + n * s) ≤ 1 := by
+    apply (div_le_one hden).2
+    nlinarith [W.shift_nonneg, hs]
+  refine
+    { shift := s
+      state := finiteDensityConvexMix W.state τ
+        ((1 + n * W.shift) / (1 + n * s)) hα0 hα1
+      shift_nonneg := hs0
+      denominator_pos := hden
+      shift_equation := ?_ }
+  have hW := congrArg (fun M : Matrix ι ι ℂ => M i j) W.shift_equation
+  ext i j
+  have hWij := congrArg (fun M : Matrix ι ι ℂ => M i j) W.shift_equation
+  simp only [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul] at hWij
+  simp only [finiteDensityConvexMix, Matrix.sub_apply,
+    Matrix.smul_apply, Matrix.add_apply, smul_eq_mul]
+  have hdenC : (1 + (n : ℂ) * (s : ℂ)) ≠ 0 := by
+    exact_mod_cast (ne_of_gt hden)
+  push_cast
+  field_simp [hdenC] at hWij ⊢
+  ring_nf at hWij ⊢
+  linear_combination hWij
 
 /-- Three trace-one Hermitian matrices A, B, and
 C = r A + (1-r) B admit a common nonnegative shift s. The normalized
@@ -122,24 +123,33 @@ theorem finiteDensityCommonShift_affine
   · simpa [WAs, WA, τ, n] using WAs.shift_equation
   · simpa [WBs, WB, τ, n] using WBs.shift_equation
   · simpa [WCs, WC, C, τ, n] using WCs.shift_equation
-  · have hden : (1 + n * s : ℝ) ≠ 0 := by positivity
+  · have hden : (1 + n * s : ℝ) ≠ 0 := by
+      exact ne_of_gt (by nlinarith [hs, (finiteDensityAffineShiftWitness_exists A hA htraceA hn).shift_nonneg])
+    have hWAsShift : WAs.shift = s := rfl
+    have hWBsShift : WBs.shift = s := rfl
+    have hWCsShift : WCs.shift = s := rfl
     ext i j
     have ha := congrArg (fun M : Matrix ι ι ℂ => M i j) WAs.shift_equation
     have hb := congrArg (fun M : Matrix ι ι ℂ => M i j) WBs.shift_equation
     have hc := congrArg (fun M : Matrix ι ι ℂ => M i j) WCs.shift_equation
-    simp only [Matrix.sub_apply, Matrix.smul_apply] at ha hb hc
-    simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.add_apply]
+    simp only [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul] at ha hb hc
+    rw [hWAsShift] at ha
+    rw [hWBsShift] at hb
+    rw [hWCsShift] at hc
+    simp [C, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul] at hc
     have hmul :
         ((1 + n * s : ℝ) : ℂ) *
           (WCs.state.matrix i j -
             (r : ℂ) * WAs.state.matrix i j -
             ((1 - r : ℝ) : ℂ) * WBs.state.matrix i j) = 0 := by
-      simp [C] at hc
       push_cast at ha hb hc ⊢
       linear_combination hc - (r : ℂ) * ha -
         ((1 - r : ℝ) : ℂ) * hb
-    have hdiff :=
-      (mul_eq_zero.mp hmul).resolve_left (by exact_mod_cast hden)
+    have hdiff :
+        WCs.state.matrix i j -
+          (r : ℂ) * WAs.state.matrix i j -
+          ((1 - r : ℝ) : ℂ) * WBs.state.matrix i j = 0 := by
+      exact (mul_eq_zero.mp hmul).resolve_left (by exact_mod_cast hden)
     linear_combination hdiff
 
 end
