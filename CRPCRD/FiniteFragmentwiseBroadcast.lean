@@ -195,6 +195,7 @@ theorem finiteFragmentwise_partialTrace_eq_spectrumBroadcast
       finiteFragmentwise_discarded_indicator_sum,
       Finset.mul_sum, Finset.sum_mul, star_mul,
       mul_assoc, mul_left_comm, mul_comm]
+    split_ifs <;> simp_all
   have hright :
       (∑ k, finiteFragmentwiseRetainedBranchVector P k a *
         star (finiteFragmentwiseRetainedBranchVector P k b)) =
@@ -215,11 +216,9 @@ theorem finiteFragmentwise_partialTrace_eq_spectrumBroadcast
         simp [finiteFragmentwiseRetainedBranchVector, hka, hkb]
       · simp [finiteFragmentwiseRetainedBranchVector, hka]
       simp [hab]
-  change
-    (∑ z, finiteFragmentwiseBranchingAmplitude P a.1 a.2 z *
-      star (finiteFragmentwiseBranchingAmplitude P b.1 b.2 z)) =
-    ∑ k, finiteFragmentwiseRetainedBranchVector P k a *
-      star (finiteFragmentwiseRetainedBranchVector P k b)
+  simp only [finiteFragmentwisePartialTraceDiscarded,
+    finiteFragmentwiseGlobalMatrix, finiteFragmentwiseSpectrumBroadcastMatrix,
+    Matrix.vecMulVec]
   rw [hleft, hright, finiteFragmentwise_discarded_tensor_overlap]
   by_cases hab : a.1 = b.1 <;> simp [hab, ca, cb, mul_assoc]
 
