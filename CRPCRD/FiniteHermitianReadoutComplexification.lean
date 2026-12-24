@@ -227,8 +227,9 @@ theorem finiteComplexifiedSkewHermitianPart_complex_smul
   ext i j
   simp [finiteComplexifiedHermitianPart,
     finiteComplexifiedSkewHermitianPart, Matrix.add_apply,
-    Matrix.sub_apply, Matrix.smul_apply, Matrix.conjTranspose_apply,
-    Complex.I_sq] <;> ring_nf
+    Matrix.sub_apply, Matrix.smul_apply, Matrix.conjTranspose_apply]
+  simp only [Complex.I_sq]
+  ring
 
 /-- The packaged Hermitian component of a sum is the sum of the
 packaged components. -/
