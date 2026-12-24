@@ -9,8 +9,10 @@ matrix into its Hermitian and skew-Hermitian-derived Hermitian parts.
 The reconstruction identity is the algebraic starting point for the
 complex-linear extension of the real-linear readout.
 
-The readout-to-structure bridge and the three pure-state/star conditions
-are not yet established in this module.
+This module constructs the complex-linear extension from the
+real-linear Hermitian readout and proves its additivity, scalar
+homogeneity, and adjoint compatibility. Pure-state positivity and
+the representing effect are established in the downstream modules.
 -/
 
 namespace CRPCRD
@@ -42,7 +44,10 @@ theorem finiteComplexifiedMatrix_decomposition
   simp only [finiteComplexifiedHermitianPart,
     finiteComplexifiedSkewHermitianPart, Matrix.add_apply,
     Matrix.sub_apply, Matrix.smul_apply, Matrix.conjTranspose_apply,
-    Complex.I_sq] <;> ring_nf
+    smul_eq_mul]
+  ring_nf
+  simp only [Complex.I_sq]
+  ring
 
 
 /-- The Hermitian component of a matrix is Hermitian. -/
@@ -226,7 +231,11 @@ theorem finiteComplexifiedSkewHermitianPart_complex_smul
   simp only [finiteComplexifiedHermitianPart,
     finiteComplexifiedSkewHermitianPart, Matrix.add_apply,
     Matrix.sub_apply, Matrix.smul_apply, Matrix.conjTranspose_apply,
-    Complex.I_sq] <;> ring_nf
+    smul_eq_mul, star_mul, star_add, star_sub,
+    Complex.star_def, Complex.conj_I, Complex.conj_ofReal]
+  ring_nf
+  simp only [Complex.I_sq]
+  ring
 
 /-- The packaged Hermitian component of a sum is the sum of the
 packaged components. -/
@@ -365,8 +374,10 @@ theorem finiteHermitianComplexifiedReadout_smul
     Complex.add_re, Complex.add_im,
     Complex.I_re, Complex.I_im,
     Complex.ofReal_re, Complex.ofReal_im,
-    zero_mul, one_mul, sub_zero, zero_add, add_zero,
-    Complex.I_sq] <;> ring_nf
+    zero_mul, one_mul, sub_zero, zero_add, add_zero]
+  ring_nf
+  simp only [Complex.I_sq]
+  ring
 
 /-- The complexified readout is compatible with conjugate transpose. -/
 theorem finiteHermitianComplexifiedReadout_adjoint
