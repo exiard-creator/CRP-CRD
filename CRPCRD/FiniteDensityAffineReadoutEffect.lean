@@ -51,14 +51,20 @@ theorem finiteHermitianComplexifiedReadout_pure_nonneg
       (Matrix.vecMulVec ψ (star ψ)) := by
   by_cases hψ : ψ = 0
   · subst ψ
-    simp [Matrix.vecMulVec]
+    have hzero :
+        Matrix.vecMulVec (0 : ι → ℂ) (star (0 : ι → ℂ)) =
+          (0 : Matrix ι ι ℂ) := by
+      ext i j
+      simp [Matrix.vecMulVec]
+    rw [hzero, finiteHermitianComplexifiedReadout_zero]
+    exact le_rfl
   · let ρ := finitePureVector_rankOneDensityState ψ hψ
     let s := finitePureVectorNormSq ψ
     have hs : 0 < s := finitePureVector_normSq_pos ψ hψ
     have hscale := finitePureVector_rankOne_eq_normSq_smul_density ψ hψ
     rw [hscale, finiteHermitianComplexifiedReadout_smul,
       finiteHermitianComplexifiedReadout_eq_on_density]
-    exact Complex.ofReal_nonneg.mpr
+    exact_mod_cast
       (mul_nonneg hs.le (R.probability_nonneg ρ))
 
 /-- The complexified readout on every pure vector is bounded above
@@ -71,7 +77,13 @@ theorem finiteHermitianComplexifiedReadout_pure_le_normSq
         dotProduct (star ψ) ψ := by
   by_cases hψ : ψ = 0
   · subst ψ
-    simp [Matrix.vecMulVec, dotProduct]
+    have hzero :
+        Matrix.vecMulVec (0 : ι → ℂ) (star (0 : ι → ℂ)) =
+          (0 : Matrix ι ι ℂ) := by
+      ext i j
+      simp [Matrix.vecMulVec]
+    rw [hzero, finiteHermitianComplexifiedReadout_zero]
+    simp [dotProduct]
   · let ρ := finitePureVector_rankOneDensityState ψ hψ
     let s := finitePureVectorNormSq ψ
     have hs : 0 < s := finitePureVector_normSq_pos ψ hψ
@@ -79,9 +91,16 @@ theorem finiteHermitianComplexifiedReadout_pure_le_normSq
     rw [hscale, finiteHermitianComplexifiedReadout_smul,
       finiteHermitianComplexifiedReadout_eq_on_density,
       finitePureVector_dotProduct_eq_normSq]
-    exact_mod_cast
-      (mul_le_mul_of_nonneg_left
-        (R.probability_le_one ρ) hs.le)
+    have hbound :
+        finitePureVectorNormSq ψ *
+          R.value (finitePureVector_rankOneDensityState ψ hψ) ≤
+          finitePureVectorNormSq ψ := by
+      simpa using
+        (mul_le_mul_of_nonneg_left
+          (R.probability_le_one
+            (finitePureVector_rankOneDensityState ψ hψ))
+          (finitePureVector_normSq_pos ψ hψ).le)
+    exact_mod_cast hbound
 
 /-- The affine density-domain readout, extended complex-linearly,
 packages as a FiniteAffineQuantumReadout. -/
@@ -161,7 +180,13 @@ theorem finiteDensityDomainAffineReadout_effect_unique_of_value_eq
   intro ψ
   by_cases hψ : ψ = 0
   · subst ψ
-    simp [Matrix.vecMulVec]
+    have hzero :
+        Matrix.vecMulVec (0 : ι → ℂ) (star (0 : ι → ℂ)) =
+          (0 : Matrix ι ι ℂ) := by
+      ext i j
+      simp [Matrix.vecMulVec]
+    rw [hzero]
+    simp
   · let ρ := finitePureVector_rankOneDensityState ψ hψ
     let s := finitePureVectorNormSq ψ
     have hscale := finitePureVector_rankOne_eq_normSq_smul_density ψ hψ
@@ -177,12 +202,13 @@ theorem finiteDensityDomainAffineReadout_effect_unique_of_value_eq
       Q.functional (Matrix.vecMulVec ψ (star ψ)) =
           (s : ℂ) * (R.value ρ : ℂ) := by
             rw [hscale, map_smul, hR]
+            simp only [smul_eq_mul]
       _ = (s : ℂ) * (S.value ρ : ℂ) := by
             exact congrArg (fun x : ℝ => (s : ℂ) * (x : ℂ))
               (hRS ρ)
       _ = T.functional (Matrix.vecMulVec ψ (star ψ)) := by
             rw [hscale, map_smul, hS]
-            rfl
+            simp only [smul_eq_mul]
 
 end
 

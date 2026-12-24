@@ -104,7 +104,7 @@ def finiteIdentityTraceAffineQuantumReadout :
           finiteTrace_rankOne_mul 1 ψ
         _ = dotProduct (star ψ) ψ := by simp
     rw [htrace, finitePureVector_dotProduct_eq_normSq]
-    exact Complex.ofReal_nonneg.mpr
+    exact_mod_cast
       (Finset.sum_nonneg fun i hi => sq_nonneg (‖ψ i‖))
   pure_le_normSq := by
     intro ψ

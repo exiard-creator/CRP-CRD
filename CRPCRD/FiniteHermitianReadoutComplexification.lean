@@ -338,6 +338,20 @@ theorem finiteHermitianComplexifiedReadout_add
   push_cast
   ring
 
+/-- The complexified readout sends the zero matrix to zero.
+This follows from additivity, without unfolding the affine shift
+construction or its maximally mixed reference state. -/
+theorem finiteHermitianComplexifiedReadout_zero
+    (R : FiniteDensityDomainAffineReadout ι)
+    (hn : 0 < (Fintype.card ι : ℝ)) :
+    finiteHermitianComplexifiedReadout R hn (0 : Matrix ι ι ℂ) = 0 := by
+  have h := finiteHermitianComplexifiedReadout_add R hn
+    (0 : Matrix ι ι ℂ) 0
+  have h' := congrArg
+    (fun z : ℂ => z - finiteHermitianComplexifiedReadout R hn 0) h
+  simpa using h'.symm
+
+
 /-- The complexified readout is homogeneous for real scalars. -/
 theorem finiteHermitianComplexifiedReadout_real_smul
     (R : FiniteDensityDomainAffineReadout ι)
