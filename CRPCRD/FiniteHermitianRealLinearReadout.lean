@@ -33,6 +33,19 @@ structure FiniteHermitianRealTraceMatrix (ι : Type*)
   traceReal : ℝ
   trace_eq : Matrix.trace matrix = (traceReal : ℂ)
 
+/-- The certified real trace is determined by the matrix field.
+This lets structure extensionality proofs avoid repeating trace calculations. -/
+theorem FiniteHermitianRealTraceMatrix.traceReal_eq_of_matrix_eq
+    (H K : FiniteHermitianRealTraceMatrix ι)
+    (h : H.matrix = K.matrix) :
+    H.traceReal = K.traceReal := by
+  have htrace : (H.traceReal : ℂ) = (K.traceReal : ℂ) := by
+    calc
+      (H.traceReal : ℂ) = Matrix.trace H.matrix := H.trace_eq.symm
+      _ = Matrix.trace K.matrix := congrArg Matrix.trace h
+      _ = (K.traceReal : ℂ) := K.trace_eq
+  exact_mod_cast htrace
+
 /-- Addition in the type of Hermitian matrices with certified real trace. -/
 def finiteHermitianRealTraceAdd
     (H K : FiniteHermitianRealTraceMatrix ι) :
