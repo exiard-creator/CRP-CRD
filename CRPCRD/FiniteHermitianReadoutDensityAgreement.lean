@@ -56,7 +56,7 @@ theorem finiteHermitianComplexifiedReadout_eq_on_density
   have hKMatrix :
       finiteComplexifiedSkewHermitianPart ρ.matrix =
         (0 : ℂ) • Hρ.matrix := by
-    simpa [finiteHermitianRealTraceSMul] using hparts.2
+    simpa [Hρ, finiteHermitianRealTraceSMul] using hparts.2
   have hK :
       finiteComplexifiedSkewHermitianPart_realTrace ρ.matrix =
         finiteHermitianRealTraceSMul 0 Hρ := by
