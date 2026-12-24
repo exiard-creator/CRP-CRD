@@ -7,8 +7,14 @@ import CRPCRD.FinitePureVectorDensity
 /-!
 # Complex-linear readout and effect representation from an affine density readout
 
-This module connects the density-domain affine readout to the
-existing finite-dimensional effect representation.
+A readout is initially supplied only on the finite-dimensional
+density-state space, with the binary convex-affine law and the
+probability bounds. This module constructs its real-linear extension
+on Hermitian matrices and its complex-linear extension to all matrices,
+proves star compatibility and the pure-state probability bounds, and
+then constructs the representing Hermitian effect. The result is
+finite-dimensional; no infinite-dimensional or continuity claim is
+made.
 -/
 
 namespace CRPCRD
