@@ -25,6 +25,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- A Hermitian matrix together with its real trace. The field
 trace_eq certifies the coercion from the real trace to Matrix.trace. -/
+@[ext]
 structure FiniteHermitianRealTraceMatrix (ι : Type*)
     [Fintype ι] [DecidableEq ι] where
   matrix : Matrix ι ι ℂ
