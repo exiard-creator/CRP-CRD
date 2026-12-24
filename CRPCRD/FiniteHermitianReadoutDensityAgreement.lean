@@ -52,17 +52,17 @@ theorem finiteHermitianComplexifiedReadout_eq_on_density
       finiteComplexifiedHermitianPart_realTrace ρ.matrix = Hρ := by
     apply FiniteHermitianRealTraceMatrix.ext
     · exact hparts.1
-    · simp [Hρ, finiteComplexifiedHermitianPart_realTrace,
-        hparts.1, finiteHermitian_trace_eq_realPart,
-        ρ.positive.isHermitian, ρ.trace_one]
+    · exact FiniteHermitianRealTraceMatrix.traceReal_eq_of_matrix_eq _ _ hparts.1
+  have hKMatrix :
+      finiteComplexifiedSkewHermitianPart ρ.matrix =
+        (0 : ℂ) • Hρ.matrix := by
+    simpa [finiteHermitianRealTraceSMul] using hparts.2
   have hK :
       finiteComplexifiedSkewHermitianPart_realTrace ρ.matrix =
         finiteHermitianRealTraceSMul 0 Hρ := by
     apply FiniteHermitianRealTraceMatrix.ext
-    · ext i j
-      simp [hparts.2, finiteHermitianRealTraceSMul]
-    · simp [finiteComplexifiedSkewHermitianPart_realTrace,
-        hparts.2, finiteHermitianRealTraceSMul]
+    · exact hKMatrix
+    · exact FiniteHermitianRealTraceMatrix.traceReal_eq_of_matrix_eq _ _ hKMatrix
   unfold finiteHermitianComplexifiedReadout
   rw [hH, hK, finiteHermitianRealLinearReadout_smul]
   simp [Hρ, finiteHermitianRealLinearReadout_eq_on_density]
