@@ -42,6 +42,7 @@ theorem finiteComplexifiedMatrix_decomposition
   simp [finiteComplexifiedHermitianPart,
     finiteComplexifiedSkewHermitianPart, Matrix.add_apply,
     Matrix.sub_apply, Matrix.smul_apply]
+  simp only [Complex.I_sq]
   ring
 
 
@@ -211,6 +212,7 @@ theorem finiteComplexifiedHermitianPart_complex_smul
   simp [finiteComplexifiedHermitianPart,
     finiteComplexifiedSkewHermitianPart, Matrix.add_apply,
     Matrix.sub_apply, Matrix.smul_apply, Matrix.conjTranspose_apply]
+  simp only [Complex.I_sq]
   ring
 
 /-- Multiplication by a complex scalar acts on the two Hermitian
@@ -361,7 +363,7 @@ theorem finiteHermitianComplexifiedReadout_smul
   push_cast
   rw [show z = (z.re : ℂ) + Complex.I * (z.im : ℂ) by
     apply Complex.ext <;> simp]
-  simp only [Complex.I_mul_I]
+  simp only [Complex.I_sq]
   ring
 
 /-- The complexified readout is compatible with conjugate transpose. -/
