@@ -42,7 +42,6 @@ theorem finiteComplexifiedMatrix_decomposition
   simp [finiteComplexifiedHermitianPart,
     finiteComplexifiedSkewHermitianPart, Matrix.add_apply,
     Matrix.sub_apply, Matrix.smul_apply]
-  simp only [Complex.I_sq]
   ring
 
 
@@ -212,7 +211,6 @@ theorem finiteComplexifiedHermitianPart_complex_smul
   simp [finiteComplexifiedHermitianPart,
     finiteComplexifiedSkewHermitianPart, Matrix.add_apply,
     Matrix.sub_apply, Matrix.smul_apply, Matrix.conjTranspose_apply]
-  simp only [Complex.I_sq]
   ring
 
 /-- Multiplication by a complex scalar acts on the two Hermitian
@@ -228,7 +226,6 @@ theorem finiteComplexifiedSkewHermitianPart_complex_smul
   simp [finiteComplexifiedHermitianPart,
     finiteComplexifiedSkewHermitianPart, Matrix.add_apply,
     Matrix.sub_apply, Matrix.smul_apply, Matrix.conjTranspose_apply]
-  simp only [Complex.I_sq]
   ring
 
 /-- The packaged Hermitian component of a sum is the sum of the
@@ -292,10 +289,10 @@ theorem finiteComplexifiedHermitianPart_realTrace_complex_smul
   have hmatrix := finiteComplexifiedHermitianPart_complex_smul z A
   apply FiniteHermitianRealTraceMatrix.ext
   · simpa [finiteHermitianRealTraceAdd, finiteHermitianRealTraceSMul,
-      Matrix.sub_smul] using hmatrix
+      Complex.ofReal_neg, neg_smul] using hmatrix
   · apply FiniteHermitianRealTraceMatrix.traceReal_eq_of_matrix_eq
     simpa [finiteHermitianRealTraceAdd, finiteHermitianRealTraceSMul,
-      Matrix.sub_smul] using hmatrix
+      Complex.ofReal_neg, neg_smul] using hmatrix
   
 /-- The packaged skew component of a complex scalar multiple is the
 corresponding real-linear combination of the two packages. -/
@@ -364,7 +361,7 @@ theorem finiteHermitianComplexifiedReadout_smul
   push_cast
   rw [show z = (z.re : ℂ) + Complex.I * (z.im : ℂ) by
     apply Complex.ext <;> simp]
-  simp only [Complex.I_sq]
+  simp only [Complex.I_mul_I]
   ring
 
 /-- The complexified readout is compatible with conjugate transpose. -/
