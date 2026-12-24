@@ -41,8 +41,9 @@ theorem finiteComplexifiedMatrix_decomposition
   ext i j
   simp [finiteComplexifiedHermitianPart,
     finiteComplexifiedSkewHermitianPart, Matrix.add_apply,
-    Matrix.sub_apply, Matrix.smul_apply, Complex.I_sq]
-  ring_nf
+    Matrix.sub_apply, Matrix.smul_apply]
+  simp only [Complex.I_sq]
+  ring
 
 
 /-- The Hermitian component of a matrix is Hermitian. -/
@@ -210,8 +211,9 @@ theorem finiteComplexifiedHermitianPart_complex_smul
   ext i j
   simp [finiteComplexifiedHermitianPart,
     finiteComplexifiedSkewHermitianPart, Matrix.add_apply,
-    Matrix.sub_apply, Matrix.smul_apply, Matrix.conjTranspose_apply,
-    Complex.I_sq] <;> ring_nf
+    Matrix.sub_apply, Matrix.smul_apply, Matrix.conjTranspose_apply]
+  simp only [Complex.I_sq]
+  ring
 
 /-- Multiplication by a complex scalar acts on the two Hermitian
 components by the usual real-imaginary rotation. -/
@@ -236,10 +238,10 @@ theorem finiteComplexifiedHermitianPart_realTrace_add
       finiteHermitianRealTraceAdd
         (finiteComplexifiedHermitianPart_realTrace A)
         (finiteComplexifiedHermitianPart_realTrace B) := by
+  have hmatrix := finiteComplexifiedHermitianPart_add A B
   apply FiniteHermitianRealTraceMatrix.ext
-  · exact finiteComplexifiedHermitianPart_add A B
-  · simp [finiteComplexifiedHermitianPart_realTrace,
-      Matrix.trace_add, Complex.add_re]
+  · exact hmatrix
+  · exact FiniteHermitianRealTraceMatrix.traceReal_eq_of_matrix_eq _ _ hmatrix
 
 /-- The packaged skew component of a sum is the sum of the
 packaged components. -/
@@ -249,10 +251,10 @@ theorem finiteComplexifiedSkewHermitianPart_realTrace_add
       finiteHermitianRealTraceAdd
         (finiteComplexifiedSkewHermitianPart_realTrace A)
         (finiteComplexifiedSkewHermitianPart_realTrace B) := by
+  have hmatrix := finiteComplexifiedSkewHermitianPart_add A B
   apply FiniteHermitianRealTraceMatrix.ext
-  · exact finiteComplexifiedSkewHermitianPart_add A B
-  · simp [finiteComplexifiedSkewHermitianPart_realTrace,
-      Matrix.trace_add, Complex.add_re]
+  · exact hmatrix
+  · exact FiniteHermitianRealTraceMatrix.traceReal_eq_of_matrix_eq _ _ hmatrix
 
 /-- The packaged Hermitian component respects real scalar multiplication. -/
 theorem finiteComplexifiedHermitianPart_realTrace_smul
@@ -260,10 +262,10 @@ theorem finiteComplexifiedHermitianPart_realTrace_smul
     finiteComplexifiedHermitianPart_realTrace ((r : ℂ) • A) =
       finiteHermitianRealTraceSMul r
         (finiteComplexifiedHermitianPart_realTrace A) := by
+  have hmatrix := finiteComplexifiedHermitianPart_real_smul r A
   apply FiniteHermitianRealTraceMatrix.ext
-  · exact finiteComplexifiedHermitianPart_real_smul r A
-  · simp [finiteComplexifiedHermitianPart_realTrace,
-      Matrix.trace_smul, Complex.mul_re]
+  · exact hmatrix
+  · exact FiniteHermitianRealTraceMatrix.traceReal_eq_of_matrix_eq _ _ hmatrix
 
 /-- The packaged skew component respects real scalar multiplication. -/
 theorem finiteComplexifiedSkewHermitianPart_realTrace_smul
@@ -271,10 +273,10 @@ theorem finiteComplexifiedSkewHermitianPart_realTrace_smul
     finiteComplexifiedSkewHermitianPart_realTrace ((r : ℂ) • A) =
       finiteHermitianRealTraceSMul r
         (finiteComplexifiedSkewHermitianPart_realTrace A) := by
+  have hmatrix := finiteComplexifiedSkewHermitianPart_real_smul r A
   apply FiniteHermitianRealTraceMatrix.ext
-  · exact finiteComplexifiedSkewHermitianPart_real_smul r A
-  · simp [finiteComplexifiedSkewHermitianPart_realTrace,
-      Matrix.trace_smul, Complex.mul_re]
+  · exact hmatrix
+  · exact FiniteHermitianRealTraceMatrix.traceReal_eq_of_matrix_eq _ _ hmatrix
 
 /-- The packaged Hermitian component of a complex scalar multiple
 is the corresponding real-linear combination of the two packages. -/
@@ -286,15 +288,13 @@ theorem finiteComplexifiedHermitianPart_realTrace_complex_smul
           (finiteComplexifiedHermitianPart_realTrace A))
         (finiteHermitianRealTraceSMul (-z.im)
           (finiteComplexifiedSkewHermitianPart_realTrace A)) := by
+  have hmatrix := finiteComplexifiedHermitianPart_complex_smul z A
   apply FiniteHermitianRealTraceMatrix.ext
-  · rw [finiteComplexifiedHermitianPart_complex_smul]
-    simp [finiteHermitianRealTraceAdd, finiteHermitianRealTraceSMul,
-      Matrix.sub_smul]
-  · simp [finiteComplexifiedHermitianPart_realTrace,
-      finiteComplexifiedSkewHermitianPart_realTrace,
-      finiteHermitianRealTraceAdd, finiteHermitianRealTraceSMul,
-      Matrix.trace_add, Matrix.trace_smul, Complex.add_re,
-      Complex.mul_re]
+  · simpa [finiteHermitianRealTraceAdd, finiteHermitianRealTraceSMul,
+      Matrix.sub_smul] using hmatrix
+  · apply FiniteHermitianRealTraceMatrix.traceReal_eq_of_matrix_eq
+    simpa [finiteHermitianRealTraceAdd, finiteHermitianRealTraceSMul,
+      Matrix.sub_smul] using hmatrix
   
 /-- The packaged skew component of a complex scalar multiple is the
 corresponding real-linear combination of the two packages. -/
@@ -306,14 +306,11 @@ theorem finiteComplexifiedSkewHermitianPart_realTrace_complex_smul
           (finiteComplexifiedHermitianPart_realTrace A))
         (finiteHermitianRealTraceSMul z.re
           (finiteComplexifiedSkewHermitianPart_realTrace A)) := by
+  have hmatrix := finiteComplexifiedSkewHermitianPart_complex_smul z A
   apply FiniteHermitianRealTraceMatrix.ext
-  · rw [finiteComplexifiedSkewHermitianPart_complex_smul]
-    simp [finiteHermitianRealTraceAdd, finiteHermitianRealTraceSMul]
-  · simp [finiteComplexifiedHermitianPart_realTrace,
-      finiteComplexifiedSkewHermitianPart_realTrace,
-      finiteHermitianRealTraceAdd, finiteHermitianRealTraceSMul,
-      Matrix.trace_add, Matrix.trace_smul, Complex.add_re,
-      Complex.mul_re]
+  · simpa [finiteHermitianRealTraceAdd, finiteHermitianRealTraceSMul] using hmatrix
+  · apply FiniteHermitianRealTraceMatrix.traceReal_eq_of_matrix_eq
+    simpa [finiteHermitianRealTraceAdd, finiteHermitianRealTraceSMul] using hmatrix
 
 /-- The complexified readout is additive. -/
 theorem finiteHermitianComplexifiedReadout_add
@@ -364,6 +361,8 @@ theorem finiteHermitianComplexifiedReadout_smul
     finiteHermitianRealLinearReadout_smul,
     finiteHermitianRealLinearReadout_smul]
   push_cast
+  rw [show z = (z.re : ℂ) + Complex.I * (z.im : ℂ) by
+    apply Complex.ext <;> simp]
   ring_nf
 
 /-- The complexified readout is compatible with conjugate transpose. -/
@@ -384,23 +383,22 @@ theorem finiteHermitianComplexifiedReadout_adjoint
           (finiteComplexifiedSkewHermitianPart_realTrace A) := by
     rw [finiteHermitianRealLinearReadout_smul]
     norm_num
+  have hmatrixHermitian := finiteComplexifiedHermitianPart_adjoint A
   have hpackHermitian :
       finiteComplexifiedHermitianPart_realTrace Aᴴ =
         finiteComplexifiedHermitianPart_realTrace A := by
     apply FiniteHermitianRealTraceMatrix.ext
-    · exact finiteComplexifiedHermitianPart_adjoint A
-    · simp [finiteComplexifiedHermitianPart_realTrace,
-        finiteComplexifiedHermitianPart_adjoint]
+    · exact hmatrixHermitian
+    · exact FiniteHermitianRealTraceMatrix.traceReal_eq_of_matrix_eq _ _ hmatrixHermitian
+  have hmatrixSkew := finiteComplexifiedSkewHermitianPart_adjoint A
   have hpack :
       finiteComplexifiedSkewHermitianPart_realTrace Aᴴ =
         finiteHermitianRealTraceSMul (-1)
           (finiteComplexifiedSkewHermitianPart_realTrace A) := by
     apply FiniteHermitianRealTraceMatrix.ext
-    · simp [finiteComplexifiedSkewHermitianPart_adjoint,
-        finiteHermitianRealTraceSMul]
-    · simp [finiteComplexifiedSkewHermitianPart_realTrace,
-        finiteHermitianRealTraceSMul, Matrix.trace_smul,
-        Complex.mul_re]
+    · simpa [finiteHermitianRealTraceSMul] using hmatrixSkew
+    · apply FiniteHermitianRealTraceMatrix.traceReal_eq_of_matrix_eq
+      simpa [finiteHermitianRealTraceSMul] using hmatrixSkew
   rw [hpackHermitian, hpack, hneg]
   simp [Complex.conj_ofReal]
 
