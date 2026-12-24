@@ -76,7 +76,7 @@ theorem finiteComplexifiedHermitianPart_adjoint
   ext i j
   simp [finiteComplexifiedHermitianPart,
     Matrix.conjTranspose_apply, Matrix.add_apply,
-    Matrix.smul_apply, Complex.conj_mul, Complex.conj_ofReal]
+    Matrix.smul_apply, Complex.conj_ofReal]
   ring
 
 /-- Taking the adjoint negates the Hermitian matrix associated with
@@ -88,7 +88,7 @@ theorem finiteComplexifiedSkewHermitianPart_adjoint
   ext i j
   simp [finiteComplexifiedSkewHermitianPart,
     Matrix.conjTranspose_apply, Matrix.sub_apply,
-    Matrix.smul_apply, Complex.conj_mul, Complex.conj_ofReal]
+    Matrix.smul_apply, Complex.conj_ofReal]
   ring
 
 
@@ -226,7 +226,7 @@ theorem finiteComplexifiedSkewHermitianPart_complex_smul
   simp [finiteComplexifiedHermitianPart,
     finiteComplexifiedSkewHermitianPart, Matrix.add_apply,
     Matrix.sub_apply, Matrix.smul_apply, Matrix.conjTranspose_apply,
-    Complex.mul_comm, Complex.mul_left_comm, Complex.mul_assoc] <;> ring
+    Complex.I_sq] <;> ring_nf
 
 /-- The packaged Hermitian component of a sum is the sum of the
 packaged components. -/
