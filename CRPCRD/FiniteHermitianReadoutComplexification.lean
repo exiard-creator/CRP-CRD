@@ -364,7 +364,8 @@ theorem finiteHermitianComplexifiedReadout_smul
   push_cast
   rw [show z = (z.re : ℂ) + Complex.I * (z.im : ℂ) by
     apply Complex.ext <;> simp]
-  ring_nf
+  simp only [Complex.I_sq]
+  ring
 
 /-- The complexified readout is compatible with conjugate transpose. -/
 theorem finiteHermitianComplexifiedReadout_adjoint
