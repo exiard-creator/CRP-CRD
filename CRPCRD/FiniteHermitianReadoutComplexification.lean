@@ -41,8 +41,8 @@ theorem finiteComplexifiedMatrix_decomposition
   ext i j
   simp only [finiteComplexifiedHermitianPart,
     finiteComplexifiedSkewHermitianPart, Matrix.add_apply,
-    Matrix.sub_apply, Matrix.smul_apply, Complex.I_sq]
-  ring_nf
+    Matrix.sub_apply, Matrix.smul_apply, Matrix.conjTranspose_apply,
+    Complex.I_sq] <;> ring_nf
 
 
 /-- The Hermitian component of a matrix is Hermitian. -/
@@ -226,8 +226,7 @@ theorem finiteComplexifiedSkewHermitianPart_complex_smul
   simp only [finiteComplexifiedHermitianPart,
     finiteComplexifiedSkewHermitianPart, Matrix.add_apply,
     Matrix.sub_apply, Matrix.smul_apply, Matrix.conjTranspose_apply,
-    Complex.I_sq]
-  ring_nf
+    Complex.I_sq] <;> ring_nf
 
 /-- The packaged Hermitian component of a sum is the sum of the
 packaged components. -/
@@ -367,8 +366,7 @@ theorem finiteHermitianComplexifiedReadout_smul
     Complex.I_re, Complex.I_im,
     Complex.ofReal_re, Complex.ofReal_im,
     zero_mul, one_mul, sub_zero, zero_add, add_zero,
-    Complex.I_sq]
-  ring_nf
+    Complex.I_sq] <;> ring_nf
 
 /-- The complexified readout is compatible with conjugate transpose. -/
 theorem finiteHermitianComplexifiedReadout_adjoint
