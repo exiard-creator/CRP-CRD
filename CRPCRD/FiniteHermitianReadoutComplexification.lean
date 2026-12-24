@@ -232,7 +232,10 @@ theorem finiteComplexifiedSkewHermitianPart_complex_smul
     finiteComplexifiedSkewHermitianPart, Matrix.add_apply,
     Matrix.sub_apply, Matrix.smul_apply, Matrix.conjTranspose_apply,
     smul_eq_mul, star_mul, star_add, star_sub,
-    Complex.star_def, Complex.conj_I, Complex.conj_ofReal]
+    Complex.star_def, Complex.conj_I, Complex.conj_ofReal,
+    Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im,
+    Complex.I_re, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im,
+    zero_mul, one_mul, sub_zero, zero_add, add_zero]
   ring_nf
   simp only [Complex.I_sq]
   ring
