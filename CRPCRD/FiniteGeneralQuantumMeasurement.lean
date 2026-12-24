@@ -19,15 +19,18 @@ single-Kraus square-root (Lüders) choice when the outcome probability
 is positive.
 
 Important source boundary:
-- Theorem 8.17 is not proved here from an arbitrary affine function on
-  all density operators. The effect matrix is input data. The separate
-  FiniteAffineQuantumReadout module reconstructs an effect only after
-  a complex-linear extension and star-compatibility have been supplied;
-  it does not yet derive those extensions from the paper's affine
-  density-state hypothesis.
-- Corollary 8.18 is proved here for a finite normalized matrix POVM
-  and pure-vector readouts, not as a consequence of the missing
-  unrestricted affine representation theorem.
+- This module itself takes Hermitian effects as input; its effect
+  matrix is not reconstructed here. The finite-dimensional derivation
+  from an affine density-domain readout is provided separately in
+  FiniteDensityAffineReadoutEffect.lean. Its input structure consists
+  of the binary affine law (53) on finite density-state mixtures and
+  the probability bounds [0, 1]; the complex-linear extension and
+  star-compatible readout are constructed, not assumed. This is a
+  finite-dimensional result only, with no continuity or
+  infinite-dimensional claim.
+- Corollary 8.18 is treated here for a finite normalized matrix POVM
+  and pure-vector readouts; this module does not derive the POVM
+  representation from a family of affine density-domain readouts.
 - Theorem 8.19 is represented by a function-valued direct-sum
   amplitude map, its total norm preservation, and the pointer-sector
   quadratic identity. A bundled Hilbert-space isometry and the full
