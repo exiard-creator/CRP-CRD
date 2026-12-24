@@ -41,8 +41,8 @@ theorem finiteComplexifiedMatrix_decomposition
   ext i j
   simp [finiteComplexifiedHermitianPart,
     finiteComplexifiedSkewHermitianPart, Matrix.add_apply,
-    Matrix.sub_apply, Matrix.smul_apply]
-  ring
+    Matrix.sub_apply, Matrix.smul_apply, Complex.I_sq]
+  ring_nf
 
 
 /-- The Hermitian component of a matrix is Hermitian. -/
@@ -52,7 +52,7 @@ theorem finiteComplexifiedHermitianPart_isHermitian
   apply Matrix.IsHermitian.ext
   intro i j
   simp [finiteComplexifiedHermitianPart, Matrix.conjTranspose_apply,
-    Matrix.add_apply, Matrix.smul_apply, Complex.conj_mul,
+    Matrix.add_apply, Matrix.smul_apply,
     Complex.conj_ofReal]
   ring
 
@@ -65,7 +65,7 @@ theorem finiteComplexifiedSkewHermitianPart_isHermitian
   intro i j
   simp [finiteComplexifiedSkewHermitianPart,
     Matrix.conjTranspose_apply, Matrix.sub_apply,
-    Matrix.smul_apply, Complex.conj_mul, Complex.conj_ofReal]
+    Matrix.smul_apply, Complex.conj_ofReal]
   ring
 
 /-- Taking the adjoint fixes the Hermitian component. -/
@@ -98,7 +98,8 @@ theorem finiteHermitian_diagonal_im_eq_zero
     (A i i).im = 0 := by
   have hdiag : star (A i i) = A i i := by
     simpa using hA.apply i i
-  exact (Complex.conj_eq_iff_im.mp hdiag.symm)
+  exact (Complex.conj_eq_iff_im.mp
+    (by simpa only [Complex.star_def] using hdiag))
 
 /-- The trace of a Hermitian matrix has zero imaginary part. This is
 proved entrywise from the Hermitian condition and finite-sum additivity. -/
@@ -210,7 +211,7 @@ theorem finiteComplexifiedHermitianPart_complex_smul
   simp [finiteComplexifiedHermitianPart,
     finiteComplexifiedSkewHermitianPart, Matrix.add_apply,
     Matrix.sub_apply, Matrix.smul_apply, Matrix.conjTranspose_apply,
-    Complex.mul_comm, Complex.mul_left_comm, Complex.mul_assoc] <;> ring
+    Complex.I_sq] <;> ring_nf
 
 /-- Multiplication by a complex scalar acts on the two Hermitian
 components by the usual real-imaginary rotation. -/
@@ -363,7 +364,7 @@ theorem finiteHermitianComplexifiedReadout_smul
     finiteHermitianRealLinearReadout_smul,
     finiteHermitianRealLinearReadout_smul]
   push_cast
-  ring
+  ring_nf
 
 /-- The complexified readout is compatible with conjugate transpose. -/
 theorem finiteHermitianComplexifiedReadout_adjoint
@@ -383,6 +384,13 @@ theorem finiteHermitianComplexifiedReadout_adjoint
           (finiteComplexifiedSkewHermitianPart_realTrace A) := by
     rw [finiteHermitianRealLinearReadout_smul]
     norm_num
+  have hpackHermitian :
+      finiteComplexifiedHermitianPart_realTrace Aᴴ =
+        finiteComplexifiedHermitianPart_realTrace A := by
+    apply FiniteHermitianRealTraceMatrix.ext
+    · exact finiteComplexifiedHermitianPart_adjoint A
+    · simp [finiteComplexifiedHermitianPart_realTrace,
+        finiteComplexifiedHermitianPart_adjoint]
   have hpack :
       finiteComplexifiedSkewHermitianPart_realTrace Aᴴ =
         finiteHermitianRealTraceSMul (-1)
@@ -393,7 +401,7 @@ theorem finiteHermitianComplexifiedReadout_adjoint
     · simp [finiteComplexifiedSkewHermitianPart_realTrace,
         finiteHermitianRealTraceSMul, Matrix.trace_smul,
         Complex.mul_re]
-  rw [hpack, hneg]
+  rw [hpackHermitian, hpack, hneg]
   simp [Complex.conj_ofReal]
 
 
