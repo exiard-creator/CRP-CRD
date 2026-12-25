@@ -447,9 +447,20 @@ from Sections 8, 10, and 16 of the first paper:
   commutation with the interaction generator is equivalent to
   invariance of its range and kernel. The continuous unitary-group
   equivalence remains unformalized.
-- Proposition 8.23: the spectral classification and controlled
-  evolution for a nondegenerate product coupling remain
-  unformalized.
+- Proposition 8.23: the finite algebraic commutant step is partly
+  formalized in `FiniteProductPointerCoupling.lean`: for an injective
+  diagonal system spectrum and a nonzero environment coupling, the
+  product-coupling commutator condition is equivalent to diagonality
+  of the system pointer matrix. `FiniteNondegeneratePointerEigenvector.lean`
+  now proves that every nonzero eigenvector of an injective finite
+  diagonal observable is supported on exactly one coordinate.
+  `FiniteControlledInteractionExponential.lean` proves the finite
+  block-diagonal exponential identity and unitarity. These are
+  finite-coordinate algebraic results. The identification of all
+  rank-one exact pointer projectors with the spectral projectors, the
+  full state-vector record-generation formula, and conditional-ray
+  distinguishability remain unformalized; no general bounded-operator
+  spectral theorem or continuous-time Hilbert-space result is claimed.
 - Theorem 8.26: FiniteRepeatableRecords.lean formalizes the
   finite two-component product-state argument. AbstractRepeatableRecords.lean
   generalizes its algebraic core to arbitrary system and apparatus
