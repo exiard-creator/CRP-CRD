@@ -13,13 +13,65 @@ the hypotheses and mathematical structures actually encoded in Lean.
 2. **Yoshida, “Omnidirectional Complementary Relational Dynamics: Sphere-Indexed Kernels, Gauge Transport, Memory, and Two-Turn Return” (September 21, 2026).**  
    DOI: [10.5281/zenodo.23114723](https://doi.org/10.5281/zenodo.23114723)
 
-## Build verification baseline
+## Current build status (2026-12-25)
 
-The repository-wide build was reported successful at commit
-`ed97643` with Lean 4.19.0 and Mathlib 4.19.0:
-`lake build` completed successfully, all 113 modules and the root
-`CRPCRD.lean` import passed, and the reported error count was zero.
-This is a historical verification baseline, not a claim about later changes. Any code changes made after `ed97643` remain unverified until the next full build.
+The user reported a successful full local build on the pre-audit state
+at `4eb5bc947ee3212b454c347466612c148272a966` (Lean 4.19.0 / Mathlib
+4.19.0). Subsequent audit and proof commits are unverified pending the
+next user-run full build. The final line of `error/error.md` is
+`Build completed successfully.` This is a user-reported verification;
+the assistant did not run the build or GitHub Actions. Older dated
+entries below are historical snapshots and are superseded where they
+conflict with this current status.
+
+### Current Section 8.4 formalization status
+
+- **Theorem 8.17 (finite, nonzero-dimensional case):** `FiniteDensityDomainAffineReadout` supplies only a real-valued function on finite density states, the binary affine law (53), and the probability bounds. The chain through `FiniteHermitianRealLinearReadout`, `FiniteHermitianReadoutComplexification`, `FiniteHermitianReadoutDensityAgreement`, and `FiniteDensityAffineReadoutEffect` constructs the real-linear Hermitian extension and complex-linear extension, proves star compatibility and pure-vector bounds, and reconstructs an effect (E) with (0\le E\le I), the trace representation on every density state, and uniqueness. This closes the finite-dimensional affine-density-to-effect route; it is not an infinite-dimensional or continuity theorem.
+- **Corollary 8.18:** `FiniteDensityAffineReadoutPOVM.lean` derives the finite POVM effect family from a finite family of density-domain affine readouts normalized on every density state. The effects sum to the identity. This is the finite-outcome, finite-matrix version.
+- **Theorem 8.19:** `FiniteGeneralNaimarkIsometry.lean` bundles the square-root Kraus amplitude as a complex-linear isometry, constructs a fixed input-sector embedding and its restricted local isometry, extends it to a unitary equivalence on the finite enlarged coordinate space, and proves agreement on the embedded input and the per-outcome effect compression (K_k^\dagger K_k=E_k). The outcome-sector probability identity is also present. The implementation is a finite coordinate/direct-sum realization; it does not claim an infinite-dimensional dilation.
+- **Proposition 8.20:** `FiniteGeneralKrausInstrument.lean` treats arbitrary finite outcome and Kraus indices. It proves the effects sum to identity, selective and nonselective positivity, trace/probability identification, conditional density normalization for positive probability, trace preservation of the nonselective operation, and trace-nonincreasing outcome maps. Positivity is checked after every finite-dimensional ancilla amplification. `FiniteGeneralNaimarkIsometry.lean` also constructs the corresponding outcome × Kraus × system isometry, fixed-sector embedding, finite unitary extension, coordinate agreement, and the summed branch-effect/readout compression. The finite-dimensional algebraic content is represented; no infinite-dimensional trace-class claim is made.
+
+**Explicit dimension restriction:** the affine-effect theorem and its POVM-family continuation take
+`hn : 0 < (Fintype.card ι : ℝ)`. It is passed explicitly to the extension and effect-reconstruction lemmas; it is not hidden inside `FiniteDensityDomainAffineReadout`. It is used to construct the maximally mixed reference state (I/\dim H). The paper's Theorem 8.17 says only “finite dimensional” and does not separately write a positive-dimension hypothesis. Thus the current Lean statement is explicitly restricted to nonzero finite dimension; this is a genuine scope restriction relative to the literal wording, not a proved consequence of the paper's written assumptions. It has not been silently removed or folded into the readout definition.
+
+### Current finite spectrum-broadcast construction status
+
+In `FinitePointerSpectrumBroadcast.lean`, the trace-one identity for
+`finiteSpectrumBroadcastGlobalMatrix` is now proved directly from
+the local trace-one fields and normalized branch weights. The proof
+uses the finite product-of-sums identity to factor the sum over all
+fragment-coordinate assignments. The redundant `trace_one` field
+has been removed from `FiniteSpectrumBroadcastGlobalDensity`; the
+density-state constructor obtains trace-one from the theorem rather
+than accepting it as an input.
+
+Global positivity is still an explicit field of that structure. It
+has **not** yet been derived from the local mixed density matrices.
+Therefore the data-only construction of a global density state is
+still incomplete. The next unit is to prove positivity of the
+weighted product blocks, using the finite spectral decompositions of
+the local density matrices and a finite sum of rank-one positive
+matrices. Only after that theorem is proved can the remaining
+positivity field be removed and the state constructor depend solely
+on the local data.
+
+The unused `support_complete` requirement was also removed from
+`FiniteSpectrumBroadcastDensityData`. Definition 8.27 requires
+orthogonal supports for distinct records, not that the support
+projectors exhaust the entire fragment space. The unused complement
+may be treated as a residual measurement outcome. The supplied
+projectors remain witnesses for orthogonality and for support of the
+local density records; they are not claimed to be constructed
+automatically from the density matrices.
+
+This is a finite-matrix version associated with Definition 8.27 and
+Theorem 8.28, with Proposition 8.29 providing the separate pure
+branching derivation. It is not an infinite-dimensional or general
+continuous spectrum-broadcast theorem. The code changes are
+unverified pending the user's next Lean 4.19.0 / Mathlib 4.19.0 build.
+
+The older Section 8 batch notes below are retained as development
+history; this section is the authoritative current status.
 
 ## Formalization implemented so far
 - `CRPCRD/FiniteOverlapGluing.lean` — finite-index counterpart of Proposition 4.4. A normalized unitary transition cocycle with exact triple-overlap composition is reconstructed from reference-relative frame factors, and the resulting finite transition system is explicitly trivialized; diagonal transitions are identities and reversed transitions are mutual inverses. This is an algebraic finite-patch result, not a construction of a continuous line bundle or a topological gluing theorem.
@@ -1137,9 +1189,9 @@ The finite algebraic Proposition 8.23 extension, general mixed-state spectrum-br
 
 `CRPCRD/FinitePointerSpectrumBroadcast.lean` extends the finite product-coupling calculation. For a rank-one pointer represented by a vector, the commutant condition forces pairwise products of distinct coordinates to vanish; a normalized vector therefore has exactly one nonzero coordinate, identifying its ray with a coordinate spectral ray of the nondegenerate diagonal observable. The module also records the finite controlled propagator as a pointer-block-diagonal matrix with conditional environment propagators given by the finite matrix exponential formula. Conditional records are perfectly distinguishable in the projective-readout sense when orthogonal.
 
-For Theorem 8.28, the same module defines finite spectrum-broadcast density data: arbitrary finite density matrices for every branch and fragment, normalized branch weights, and mutually orthogonal support projectors resolving identity on each fragment. It proves unit conditional readout probability and invariance of each mixed record under the nonselective local projective measurement. This is a fragmentwise finite mixed-state support formulation; it does not claim an infinite-dimensional result or construct a general tensor-product global state from the data. Proposition 8.29's full branching-unitary-to-spectrum-broadcast derivation for arbitrary mixed states remains open. Theorem 8.22's continuous-time unitary-group equivalence remains a separate analytic item. All additions remain unverified after baseline `ed97643`.
+For Theorem 8.28, the same module defines finite spectrum-broadcast density data: arbitrary finite density matrices for every branch and fragment, normalized branch weights, and mutually orthogonal support projectors for each fragment; the support projectors are not required to exhaust the fragment space. It proves unit conditional readout probability and invariance of each mixed record under the nonselective local projective measurement. This is a fragmentwise finite mixed-state support formulation; it does not claim an infinite-dimensional result or construct a general tensor-product global state from the data. Proposition 8.29's full branching-unitary-to-spectrum-broadcast derivation for arbitrary mixed states remains open. Theorem 8.22's continuous-time unitary-group equivalence remains a separate analytic item. All additions remain unverified after baseline `ed97643`.
 
-The mixed-record extension also provides an explicit global matrix on the pointer label and all fragment coordinates. Its diagonal pointer blocks are the tensor products of the fragment density matrices, weighted by the branch probabilities; off-diagonal pointer blocks vanish. `FiniteSpectrumBroadcastGlobalDensity` packages positivity and trace-one as explicit obligations, so global positivity is not falsely claimed to follow automatically from the local record data.
+The mixed-record extension also provides an explicit global matrix on the pointer label and all fragment coordinates. Its diagonal pointer blocks are the tensor products of the fragment density matrices, weighted by the branch probabilities; off-diagonal pointer blocks vanish. `FiniteSpectrumBroadcastGlobalDensity` now requires only global positivity: trace-one is derived from the local density matrices and normalized branch weights. Global positivity is still not claimed to follow automatically from the local record data.
 
 
 ### §8 Proposition 8.23 — finite controlled interaction exponential (pending build)
