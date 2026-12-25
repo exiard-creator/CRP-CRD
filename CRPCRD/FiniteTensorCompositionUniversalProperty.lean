@@ -8,8 +8,11 @@ Under the explicit premise that independent amplitudes compose
 bilinearly, the pair-coordinate linear extension agrees with the
 original composition on every pure tensor and is the unique linear
 map with that property. This is the finite-dimensional algebraic
-universal property. No Hilbert completion or unitary extension is
-claimed here.
+universal property. The finite-dimensional algebraic part of Theorem 16.1 is formalized here.
+The additional range theorem below replaces the paper's dense-span premise
+by its exact finite-dimensional algebraic counterpart: the span of product
+amplitudes is the whole codomain. No infinite-dimensional completion or
+unitary extension is claimed.
 -/
 
 namespace CRPCRD
@@ -137,5 +140,41 @@ theorem finiteTensorCompositionExtension_unique
                   (fun k => if k = j then 1 else 0) := by
             simpa [finiteAmplitudeBasis] using hbasis
           rw [hbasis']
+
+
+/-- In the finite-dimensional setting, the paper's dense-span premise
+is replaced by the algebraic statement that the bilinear product
+amplitudes span the codomain. Since the linear extension agrees with
+the composition on every pure tensor, its range contains that span
+and is therefore surjective. This is the finite-dimensional
+surjectivity half of the unitary-extension argument in Theorem 16.1;
+it does not assert inner-product preservation. -/
+theorem finiteTensorCompositionExtension_surjective_of_pure_span
+    {m n : ℕ} {K : Type*} [AddCommGroup K] [Module ℂ K]
+    (f : FiniteBilinearComposition m n K)
+    (hspan :
+      Submodule.span ℂ
+        (Set.range (fun p : FiniteAmplitude m × FiniteAmplitude n =>
+          f p.1 p.2)) = ⊤) :
+    Function.Surjective (finiteTensorCompositionExtension f) := by
+  have hrange :
+      Submodule.span ℂ
+          (Set.range (fun p : FiniteAmplitude m × FiniteAmplitude n =>
+            f p.1 p.2)) ≤
+        LinearMap.range (finiteTensorCompositionExtension f) := by
+    refine Submodule.span_le.2 ?_
+    rintro y ⟨⟨u, v⟩, rfl⟩
+    exact ⟨finitePureTensorAmplitude u v,
+      finiteTensorCompositionExtension_pure f u v⟩
+  have htop :
+      (⊤ : Submodule ℂ K) ≤
+        LinearMap.range (finiteTensorCompositionExtension f) := by
+    simpa [hspan] using hrange
+  intro y
+  have hy : y ∈ LinearMap.range (finiteTensorCompositionExtension f) :=
+    htop (by simp)
+  rcases hy with ⟨ψ, hψ⟩
+  exact ⟨ψ, hψ⟩
+
 
 end CRPCRD
