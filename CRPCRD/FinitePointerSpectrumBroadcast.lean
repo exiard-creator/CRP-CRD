@@ -487,8 +487,7 @@ theorem finiteSpectrumBroadcastGlobalMatrix_posSemidef
           (fun a b => ∏ r, finiteSpectrumBroadcastFragmentLiftSum S r a b) := by
     ext a b
     by_cases hab : a.1 = b.1
-    · subst b
-      simp [Matrix.hadamard, Matrix.hadamard_apply,
+    · simp [Matrix.hadamard, Matrix.hadamard_apply, hab,
         finiteSpectrumBroadcastGlobalMatrix,
         finiteSpectrumBroadcastFragmentLiftSum,
         finiteSpectrumBroadcastBranchLift_apply]
