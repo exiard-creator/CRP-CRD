@@ -5,7 +5,7 @@ warning: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:48:0: automatically 
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq κ] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:160:8: tactic 'split_ifs' failed, no if-then-else conditions to split
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:160:8: tactic 'split_ifs' failed, no if-then-else conditions to split
 case h
 ι : Type u_1
 inst✝¹ : Fintype ι
