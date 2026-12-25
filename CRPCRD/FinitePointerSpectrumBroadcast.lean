@@ -440,7 +440,7 @@ theorem finiteSpectrumBroadcastFragmentProduct_posSemidef
   classical
   let L := finiteSpectrumBroadcastFragmentLiftSum S
   have hsum : ∀ s : Finset R,
-      Matrix.PosSemidef (fun a b => ∏ r in s, L r a b) := by
+      Matrix.PosSemidef (fun a b => ∏ x ∈ s, L x a b) := by
     intro s
     induction s using Finset.induction_on with
     | empty =>
@@ -453,8 +453,7 @@ theorem finiteSpectrumBroadcastFragmentProduct_posSemidef
         rw [hone]
         exact Matrix.posSemidef_conjTranspose_mul_self B
     | @insert r s hrs ih =>
-        change Matrix.PosSemidef
-          (fun a b => L r a b * ∏ x ∈ s, L x a b)
+        rw [Finset.prod_insert hrs]
         have hr := finiteSpectrumBroadcastFragmentLiftSum_posSemidef S r
         simpa [Matrix.hadamard, Matrix.hadamard_apply, mul_comm] using
           (finiteSpectrumBroadcast_hadamard_posSemidef _ _ hr ih)
