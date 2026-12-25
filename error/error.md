@@ -10,7 +10,7 @@ warning: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:155:0: automatically
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq ε] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:517:4: 'change' tactic failed, pattern
+[x] error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:517:4: 'change' tactic failed, pattern
   ∑ k, finiteSpectrumBroadcastBranchLift (S.record r k).matrix r k a b = (S.record r a.1).matrix (a.2 r) (b.2 r)
 is not definitionally equal to target
   (∑ k, finiteSpectrumBroadcastBranchLift (S.record r k).matrix r k) a b = (S.record r a.1).matrix (a.2 r) (b.2 r)
