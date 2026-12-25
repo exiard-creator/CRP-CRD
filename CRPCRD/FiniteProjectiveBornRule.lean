@@ -95,7 +95,7 @@ theorem finiteProjectiveMeasurement_probability_sum_eq_one
       have h := congrArg
         (fun L : (κ → ℂ) →ₗ[ℂ] (κ → ℂ) => L ψ) (horthP i j hij)
       simpa using h
-    simp [hzero]
+    simp [hzero, finiteComplexCoordinateInner]
   exact finiteProjectiveBranchWeight_sum_eq_one
     (fun i => (P i).map ψ) ψ horth hsum hnorm
 
