@@ -39,7 +39,8 @@ def finiteDensityDomainAffineReadoutFamily_sumFunctional
     map_smul' := by
       intro c A
       simp only [map_smul, smul_eq_mul]
-      rw [← Finset.mul_sum] }
+      rw [← Finset.mul_sum]
+      simp [RingHom.id_apply] }
 
 /-- On every rank-one matrix, the sum functional is exactly the
 squared norm, provided the outcome probabilities sum to one on
@@ -55,11 +56,15 @@ theorem finiteDensityDomainAffineReadoutFamily_sumFunctional_pure
         dotProduct (star ψ) ψ := by
   by_cases hψ : ψ = 0
   · subst ψ
+    have hzero :
+        Matrix.vecMulVec (0 : ι → ℂ) (star (0 : ι → ℂ)) =
+          (0 : Matrix ι ι ℂ) := by
+      ext i j
+      simp [Matrix.vecMulVec]
+    rw [hzero]
     change (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
-      (R k) hn).functional
-        (Matrix.vecMulVec (0 : ι → ℂ) (star (0 : ι → ℂ)))) =
-      dotProduct (star (0 : ι → ℂ)) (0 : ι → ℂ)
-    simp [Matrix.vecMulVec, dotProduct]
+      (R k) hn).functional (0 : Matrix ι ι ℂ)) = 0
+    simp
   · let ρ := finitePureVector_rankOneDensityState ψ hψ
     have hscale := finitePureVector_rankOne_eq_normSq_smul_density ψ hψ
     have hsumDensity :
@@ -80,8 +85,10 @@ theorem finiteDensityDomainAffineReadoutFamily_sumFunctional_pure
     have hpure :
         finiteDensityDomainAffineReadoutFamily_sumFunctional R hn
           (Matrix.vecMulVec ψ (star ψ)) = (finitePureVectorNormSq ψ : ℂ) := by
-      rw [finiteDensityDomainAffineReadoutFamily_sumFunctional,
-        hscale]
+      change (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+        (R k) hn).functional (Matrix.vecMulVec ψ (star ψ))) =
+          (finitePureVectorNormSq ψ : ℂ)
+      rw [hscale]
       simp only [map_smul, smul_eq_mul]
       rw [← Finset.mul_sum, hsumDensity]
       simp
@@ -138,10 +145,17 @@ theorem finiteAffineReadoutEffect_identityTrace :
     finiteAffineReadoutEffect finiteIdentityTraceAffineQuantumReadout =
       (1 : Matrix ι ι ℂ) := by
   ext i j
-  by_cases hij : i = j <;>
+  by_cases hij : i = j
+  · subst j
     simp [finiteAffineReadoutEffect,
       finiteIdentityTraceAffineQuantumReadout, Matrix.trace,
-      Matrix.stdBasisMatrix, hij, eq_comm]
+      Matrix.stdBasisMatrix]
+  · have hset : {x : ι | j = x ∧ i = x} = ∅ := by
+      ext x
+      simp [hij, eq_comm]
+    simp [finiteAffineReadoutEffect,
+      finiteIdentityTraceAffineQuantumReadout, Matrix.trace,
+      Matrix.stdBasisMatrix, hij, hset]
 
 /-- Package the sum of a normalized family of density-domain
 readouts as a finite affine quantum readout. -/
@@ -155,7 +169,11 @@ def finiteDensityDomainAffineReadoutFamily_sumReadout
     finiteDensityDomainAffineReadoutFamily_sumFunctional R hn
   star_compatible := by
     intro A
-    simp only [finiteDensityDomainAffineReadoutFamily_sumFunctional]
+    change
+      (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+        (R k) hn).functional Aᴴ) =
+        star (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+          (R k) hn).functional A)
     calc
       (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
           (R k) hn).functional Aᴴ) =
@@ -169,8 +187,9 @@ def finiteDensityDomainAffineReadoutFamily_sumReadout
             (R k) hn).functional A) := by simp
   pure_nonneg := by
     intro ψ
-    change 0 ≤ ∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
-      (R k) hn).functional (Matrix.vecMulVec ψ (star ψ))
+    change 0 ≤ finiteDensityDomainAffineReadoutFamily_sumFunctional
+      R hn (Matrix.vecMulVec ψ (star ψ))
+    simp only [finiteDensityDomainAffineReadoutFamily_sumFunctional]
     apply Finset.sum_nonneg
     intro k hk
     exact (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
@@ -193,13 +212,10 @@ theorem finiteDensityDomainAffineReadoutFamily_effect_sum_eq_sumReadoutEffect
       finiteAffineReadoutEffect
         (finiteDensityDomainAffineReadoutFamily_sumReadout R hn hprob) := by
   ext i j
-  change
-    (∑ k, finiteAffineReadoutEffect
-      (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
-        (R k) hn) i j) =
-      ∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
-        (R k) hn).functional (Matrix.stdBasisMatrix j i 1)
-  simp [finiteAffineReadoutEffect]
+  simp [finiteAffineReadoutEffect,
+    finiteDensityDomainAffineReadoutFamily_sumReadout,
+    finiteDensityDomainAffineReadoutFamily_sumFunctional,
+    Finset.sum_apply]
 
 /-- Completeness of the reconstructed effects. The equality on
 rank-one matrices is extended to all matrix units by
