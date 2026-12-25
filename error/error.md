@@ -5,34 +5,16 @@ warning: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:48:0: automatically 
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq κ] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:159:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  {x | j = x ∧ i = x}
+error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:151:2: unsolved goals
 case neg
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
 i j : ι
 hij : ¬i = j
-hset : {x | j = x ∧ i = x} = ∅
-⊢ finiteAffineReadoutEffect finiteIdentityTraceAffineQuantumReadout i j = 1 i j
-warning: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:194:4: 'change 0 ≤ finiteDensityDomainAffineReadoutFamily_sumFunctional R hn (Matrix.vecMulVec ψ (star ψ))' tactic does nothing
+⊢ {x | j = x ∧ i = x} = ∅
+warning: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:185:4: 'change 0 ≤ finiteDensityDomainAffineReadoutFamily_sumFunctional R hn (Matrix.vecMulVec ψ (star ψ))' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:217:74: unsolved goals
-case a
-ι : Type u_1
-inst✝³ : Fintype ι
-inst✝² : DecidableEq ι
-κ : Type u_2
-inst✝¹ : Fintype κ
-inst✝ : DecidableEq κ
-R : κ → FiniteDensityDomainAffineReadout ι
-hn : 0 < ↑(Fintype.card ι)
-hprob : ∀ (ρ : FiniteGeneralDensityState ι), ∑ k, (R k).value ρ = 1
-i j : ι
-⊢ (∑ k, finiteAffineReadoutEffect (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout (R k) hn)) i j =
-    { toFun := fun A => ∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout (R k) hn).functional A,
-        map_add' := ⋯, map_smul' := ⋯ }
-      (Matrix.stdBasisMatrix j i 1)
 error: Lean exited with code 1
 Some required builds logged failures:
 - CRPCRD.FiniteDensityAffineReadoutPOVM
