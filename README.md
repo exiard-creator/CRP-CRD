@@ -13,6 +13,15 @@ the hypotheses and mathematical structures actually encoded in Lean.
 2. **Yoshida, “Omnidirectional Complementary Relational Dynamics: Sphere-Indexed Kernels, Gauge Transport, Memory, and Two-Turn Return” (September 21, 2026).**  
    DOI: [10.5281/zenodo.23114723](https://doi.org/10.5281/zenodo.23114723)
 
+## Archived LaTeX source files
+
+The repository contains readable UTF-8 LaTeX sources under `paper/`:
+
+- `paper/crp_crd_three_dimensional_closure.tex` — 189,717 bytes, 4,871 lines. The title, author, cover date (September 4, 2026), and DOI (10.5281/zenodo.22313447) match the Library PDF `crp_crd_three_dimensional_closure(1).pdf` (64 pages). Its two-part, 26-section contents structure agrees with the PDF contents pages. The theorem-family structure and inspected theorem/equation passages are consistent with the PDF.
+- `paper/crp_crd_omnidirectional_relational_dynamics.tex` — 84,462 bytes, 2,251 lines. The title, author, and DOI (10.5281/zenodo.23114723) match the Library PDF `crp_crd_omnidirectional_relational_dynamics.pdf` (31 pages), and the 16-section contents structure agrees. **Date discrepancy:** this TeX source declares October 3, 2026, while the Library PDF cover says September 21, 2026. Exact edition identity is unresolved; the paper text has not been changed to conceal or resolve this difference.
+
+Neither PDF cover nor TeX source declares a numbered version; the DOI and cover dates are the available identifiers. Both sources are readable as text from GitHub. Both conditionally input `phase_papers/common_phase_preamble.tex`, which is absent from this repository tree. Thus text readability is confirmed, but standalone XeLaTeX compilation from this repository alone is not. This check does not certify byte-for-byte source/PDF identity or independently validate every mathematical claim.
+
 ## Current build status (2026-12-25)
 
 The user has confirmed that the full local Lean 4.19.0 / Mathlib 4.19.0
