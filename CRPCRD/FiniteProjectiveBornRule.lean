@@ -32,7 +32,7 @@ theorem finiteProjectiveBranchWeight_nonneg
   apply Finset.sum_nonneg
   intro k hk
   simp [Complex.mul_re, Complex.conj_re, Complex.conj_im]
-  positivity
+  exact add_nonneg (mul_self_nonneg _) (mul_self_nonneg _)
 
 /-- For a finite pairwise-orthogonal decomposition of a normalized
 complex coordinate state, the squared-amplitude branch weights sum
