@@ -22,6 +22,21 @@ The repository contains readable UTF-8 LaTeX sources under `paper/`:
 
 Neither PDF cover nor TeX source declares a numbered version; the DOI and cover dates are the available identifiers. Both sources are readable as text from GitHub. Both conditionally input `phase_papers/common_phase_preamble.tex`, which is absent from this repository tree. Thus text readability is confirmed, but standalone XeLaTeX compilation from this repository alone is not. This check does not certify byte-for-byte source/PDF identity or independently validate every mathematical claim.
 
+## Latest Muse build follow-up (2026-12-26)
+
+Muse reported five known Lean errors at base commit `914c00f`, with no
+new or regressed errors. This update restructures the finite complex
+orthogonality and Pauli-product proofs without changing definitions,
+theorem statements, or assumptions. The repaired changes are **UNVERIFIED**
+until Muse performs the next build. No local build or GitHub Actions run
+was performed.
+
+The Pythagoras result remains a finite-coordinate theorem under explicit
+pairwise orthogonality; it does not formalize the projector-range
+equivalence in Proposition 16.3. The Pauli calculation remains a
+finite two-component spinor identity used in the algebra behind
+Proposition 16.4, not the paper's full general classification theorem.
+
 ## Current build status (2026-12-25)
 
 The user has confirmed that the full local Lean 4.19.0 / Mathlib 4.19.0
