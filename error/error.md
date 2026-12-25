@@ -12,9 +12,9 @@ consider restructuring your `variable` declarations so that the variables are no
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
 info: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:390:9: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
 ∑ k ∈ s, finiteSpectrumBroadcastBranchLift (ι := ι) (S.record r k).matrix k
-error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:389:6: typeclass instance problem is stuck, it is often due to metavariables
+[x] error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:389:6: typeclass instance problem is stuck, it is often due to metavariables
   StarRing (?m.38038 s)
-error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:418:45: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:418:45: unsolved goals
 case a
 X : Type u_3
 inst✝¹ : Fintype X
@@ -33,7 +33,7 @@ i j : X
     ∑ x, ∑ x_1, C x j * (D x_1 j * ((starRingEnd ℂ) (C x i) * (starRingEnd ℂ) (D x_1 i)))
 info: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:438:36: The '∏ x in s, f x' notation is deprecated: please use '∏ x ∈ s, f x' instead:
 ∏ r ∈ s, L r a b
-error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:447:12: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:447:12: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   fun x x => 1
 case empty
 ι : Type u_1
@@ -50,7 +50,7 @@ L : R → Matrix (K × (R → ι)) (K × (R → ι)) ℂ := finiteSpectrumBroadc
 B : Matrix Unit (K × (R → ι)) ℂ := fun x x => 1
 hone : (fun x x => 1) = Bᴴ * B
 ⊢ Matrix.PosSemidef fun a b => ∏ r ∈ ∅, L r a b
-error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:450:12: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:450:12: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ∏ x ∈ insert r s, ?m.45482 x
 case insert
 ι : Type u_1
@@ -69,11 +69,11 @@ s : Finset R
 hrs : r ∉ s
 ih : Matrix.PosSemidef fun a b => ∏ r ∈ s, L r a b
 ⊢ Matrix.PosSemidef fun a b => ∏ r ∈ insert r s, L r a b
-error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:466:4: mod_cast has type
+[x] error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:466:4: mod_cast has type
   0 ≤ S.weight k : Prop
 but is expected to have type
   0 k ≤ (fun k => ↑(S.weight k)) k : Prop
-error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:491:4: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:491:4: unsolved goals
 case pos
 ι : Type u_1
 inst✝⁵ : Fintype ι
