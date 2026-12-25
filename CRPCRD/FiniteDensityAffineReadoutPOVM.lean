@@ -49,8 +49,6 @@ theorem finiteDensityDomainAffineReadoutFamily_sumFunctional_pure
     simp [finiteDensityDomainAffineReadoutFamily_sumFunctional,
       Matrix.vecMulVec]
   · let ρ := finitePureVector_rankOneDensityState ψ hψ
-    let s := finitePureVectorNormSq ψ
-    have hs : 0 < s := finitePureVector_normSq_pos ψ hψ
     have hscale := finitePureVector_rankOne_eq_normSq_smul_density ψ hψ
     have hsumDensity :
         (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
@@ -69,7 +67,7 @@ theorem finiteDensityDomainAffineReadoutFamily_sumFunctional_pure
           exact_mod_cast hprob ρ
     have hpure :
         finiteDensityDomainAffineReadoutFamily_sumFunctional R hn
-          (Matrix.vecMulVec ψ (star ψ)) = (s : ℂ) := by
+          (Matrix.vecMulVec ψ (star ψ)) = (finitePureVectorNormSq ψ : ℂ) := by
       rw [finiteDensityDomainAffineReadoutFamily_sumFunctional,
         hscale]
       simp only [map_smul, smul_eq_mul]
@@ -77,7 +75,7 @@ theorem finiteDensityDomainAffineReadoutFamily_sumFunctional_pure
       simp
     calc
       finiteDensityDomainAffineReadoutFamily_sumFunctional R hn
-          (Matrix.vecMulVec ψ (star ψ)) = (s : ℂ) := hpure
+          (Matrix.vecMulVec ψ (star ψ)) = (finitePureVectorNormSq ψ : ℂ) := hpure
       _ = dotProduct (star ψ) ψ :=
         (finitePureVector_dotProduct_eq_normSq ψ).symm
 

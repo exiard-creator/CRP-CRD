@@ -2,8 +2,8 @@
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineReadoutEffect.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineReadoutEffect.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineReadoutEffect.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineReadoutEffect.c --json
 warning: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutEffect.lean:41:2: 'congr 1' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutEffect.lean:60:4: no goals to be solved
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutEffect.lean:203:39: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutEffect.lean:60:4: no goals to be solved
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutEffect.lean:203:39: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
@@ -20,7 +20,7 @@ hscale : Matrix.vecMulVec ψ (star ψ) = ↑(finitePureVectorNormSq ψ) • (fin
 hR : Q.functional ρ.matrix = ↑(R.value ρ)
 hS : T.functional ρ.matrix = ↑(S.value ρ)
 ⊢ ↑(finitePureVectorNormSq ψ) * ↑(R.value ρ) = ↑s * ↑(R.value ρ)
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutEffect.lean:209:56: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutEffect.lean:209:56: unsolved goals
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι

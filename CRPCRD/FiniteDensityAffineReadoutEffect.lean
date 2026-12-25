@@ -57,7 +57,6 @@ theorem finiteHermitianComplexifiedReadout_pure_nonneg
       ext i j
       simp [Matrix.vecMulVec]
     rw [hzero, finiteHermitianComplexifiedReadout_zero]
-    exact le_rfl
   · let ρ := finitePureVector_rankOneDensityState ψ hψ
     let s := finitePureVectorNormSq ψ
     have hs : 0 < s := finitePureVector_normSq_pos ψ hψ
@@ -188,7 +187,6 @@ theorem finiteDensityDomainAffineReadout_effect_unique_of_value_eq
     rw [hzero]
     simp
   · let ρ := finitePureVector_rankOneDensityState ψ hψ
-    let s := finitePureVectorNormSq ψ
     have hscale := finitePureVector_rankOne_eq_normSq_smul_density ψ hψ
     have hR :
         Q.functional ρ.matrix = (R.value ρ : ℂ) := by
@@ -200,11 +198,11 @@ theorem finiteDensityDomainAffineReadout_effect_unique_of_value_eq
       exact finiteHermitianComplexifiedReadout_eq_on_density S hn ρ
     calc
       Q.functional (Matrix.vecMulVec ψ (star ψ)) =
-          (s : ℂ) * (R.value ρ : ℂ) := by
+          (finitePureVectorNormSq ψ : ℂ) * (R.value ρ : ℂ) := by
             rw [hscale, map_smul, hR]
             simp only [smul_eq_mul]
-      _ = (s : ℂ) * (S.value ρ : ℂ) := by
-            exact congrArg (fun x : ℝ => (s : ℂ) * (x : ℂ))
+      _ = (finitePureVectorNormSq ψ : ℂ) * (S.value ρ : ℂ) := by
+            exact congrArg (fun x : ℝ => (finitePureVectorNormSq ψ : ℂ) * (x : ℂ))
               (hRS ρ)
       _ = T.functional (Matrix.vecMulVec ψ (star ψ)) := by
             rw [hscale, map_smul, hS]
