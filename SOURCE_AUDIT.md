@@ -1,15 +1,13 @@
 ## Current build status (2026-12-25)
 
-The user reported a successful full local build on the pre-audit state
-at `4eb5bc947ee3212b454c347466612c148272a966` (Lean 4.19.0 / Mathlib
-4.19.0). A later build report identified one error in
-`FinitePointerSpectrumBroadcast.lean`; the corresponding proof has
-been restructured and its log line marked `[x]`, but the repair is
-unverified pending the next user-run full build. Do not treat the older
-successful build as verification of the current source. The assistant
-did not run the build or GitHub Actions. Older dated entries below are
-historical snapshots and are superseded where they conflict with this
-current status.
+The user confirmed that the full local build passed after the
+product-sum repair at `790b283e348bb064444ba350746ff2fd6f9bd6eb`
+(Lean 4.19.0 / Mathlib 4.19.0). The subsequent global-positivity
+changes in `FinitePointerSpectrumBroadcast.lean` and this documentation
+update have not been built; the current source is **unverified** pending
+the user's next full build. The assistant did not run the build or
+GitHub Actions. Older dated entries below are historical snapshots
+and are superseded where they conflict with this current status.
 
 ### Current Section 8.4 formalization status
 
