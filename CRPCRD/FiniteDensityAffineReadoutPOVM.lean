@@ -251,7 +251,7 @@ theorem finiteDensityDomainAffineReadoutFamily_effects_sum_eq_one_positiveDim
             change finiteDensityDomainAffineReadoutFamily_sumFunctional_positiveDim R hn
               (Matrix.vecMulVec ψ (star ψ)) =
               Matrix.trace (Matrix.vecMulVec ψ (star ψ))
-            rw [finiteDensityDomainAffineReadoutFamily_sumFunctional_positiveDim_pure_positiveDim
+            rw [finiteDensityDomainAffineReadoutFamily_sumFunctional_pure_positiveDim
               R hn hprob ψ]
             symm
             calc
