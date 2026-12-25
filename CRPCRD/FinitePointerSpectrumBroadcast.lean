@@ -437,9 +437,10 @@ theorem finiteSpectrumBroadcastPointerWeightMatrix_posSemidef
     Matrix.PosSemidef
       ((Matrix.diagonal (fun k : K => (S.weight k : ℂ))).submatrix
         (fun a : K × (R → ι) => a.1) (fun a => a.1)) := by
-  apply (Matrix.PosSemidef.diagonal (R := ℂ)
-    (fun k => show 0 ≤ (S.weight k : ℂ) from
-      (Complex.ofReal_nonneg.mpr (S.weight_nonneg k)))).submatrix
+  have hd : 0 ≤ fun k : K => (S.weight k : ℂ) := by
+    intro k
+    exact_mod_cast S.weight_nonneg k
+  exact (Matrix.PosSemidef.diagonal hd).submatrix
     (fun a : K × (R → ι) => a.1)
 
 /-- The global block-product matrix is positive semidefinite, derived
