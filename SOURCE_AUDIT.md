@@ -1,19 +1,19 @@
 ## Current build status (2026-12-25)
 
-The user-reported rebuild at `398767a84772c77246f02fc226c2ef56452cfbe5`
-reports three errors in `FinitePointerSpectrumBroadcast.lean`.
-The Gram-factor proof had swapped the two finite-sum indices after
-expanding the product, while the pair-index expansion uses the opposite
-order. The fragment-product induction retained a product-binder
-presentation that did not match the rewrite target. The fragment-lift
-entry proof applied a Finset-sum lemma to a matrix equality before
-reducing it to an entrywise Fintype sum. These three proof structures
-have been reworked; the corresponding three error lines in
-`error/error.md` are marked `[x]`. This repair is **unverified**
-pending the next user-run full build. The assistant did not run the
-build or GitHub Actions. Older dated entries below are historical
-snapshots and are superseded where they conflict with this current
-status.
+The user-reported rebuild recorded at commit
+`89ebbdf5213523ca51201d7d1e9fab1a76fb28b1` reports one remaining
+error in `FinitePointerSpectrumBroadcast.lean`, at the selected branch
+of the fragment-lift entry identity. The residual goal
+`¬kb = ka → 0 = (S.record r ka).matrix (xa r) (xb r)`
+shows that the projected equality `(ka, xa).1 = (kb, xb).1`
+was not reduced to `ka = kb`; the selected branch therefore could
+not establish its required right-coordinate condition `kb = ka`.
+The proof now changes the projected equality to the coordinate equality,
+constructs the selected block condition explicitly, and derives both
+left- and right-coordinate exclusions for every nonselected summand.
+Exactly one error line is marked `[x]`. This proof-only repair is
+**unverified** pending the user's next Lean 4.19.0 / Mathlib 4.19.0
+build. No build or GitHub Actions were run.
 
 ### Current Section 8.4 formalization status
 
@@ -3639,3 +3639,58 @@ lemma, then separates selected and nonselected pointer branches. No theorem
 or definition statement is changed. No analogous uses of this entry lemma
 exist elsewhere in the repository. The two current diagnostics are the
 only checked lines; build remains **unverified**.
+
+
+### Selected-branch equality-direction correction (2026-12-25)
+
+The latest user-reported rebuild contains one residual goal in
+`hfragmentEntry` after pair destructuring:
+`¬kb = ka → 0 = (S.record r ka).matrix (xa r) (xb r)`.
+This is the selected-branch conditional's false branch, not a failure
+of the nonselected summand. The local hypothesis still had the
+projected form `(ka, xa).1 = (kb, xb).1`; the simplifier did not use
+that expression to discharge the branch condition `kb = ka`.
+The proof now explicitly changes it to `hab : ka = kb), proves the
+selected condition `ka = ka ∧ kb = ka` using `hab.symm`, and
+separately proves for a nonselected summation label `k` that both
+`ka ≠ k` and `kb ≠ k`. This makes both coordinates of the
+branch-lift entry condition explicit rather than relying on simp to
+infer the direction.
+
+A related correct pattern was checked in
+`FiniteFragmentwiseBroadcast.lean`: its retained-branch sum already
+derives the opposite-coordinate exclusion `hkb` from the same-block
+hypothesis and the selected-coordinate exclusion. The present proof
+now follows that explicit derivation pattern. The simpler one-coordinate
+sum in `FinitePureBranchingBroadcast.lean` has only one pointer
+coordinate and does not have this two-coordinate obligation.
+`FiniteControlledInteractionExponential.lean` has no matching
+branch-lift sum pattern. The umbrella `CRPCRD.lean` imports the target
+module, but the checked pure/fragmentwise/controlled modules do not
+import or consume its branch-lift definitions; no downstream statement
+or definition needs alteration. No preventive source edit was needed.
+
+The mathematical statements and all data definitions are unchanged.
+The repair adds no hypotheses and does not move any paper assumption
+into a definition or helper lemma. The one current error line is marked
+`[x]`; no other file under `error/` is changed. Build status remains
+**unverified** pending the user's build.
+
+Source check: *Complementary Relational Dynamics and Three-Dimensional
+Closure*, §8.4.1, Definition 8.27, equations (76)–(77), PDF p.20;
+Theorem 8.28, equation (78), PDF pp.20–21; Proposition 8.29,
+equations (79)–(81), PDF p.21. Definition 8.27 requires pairwise
+orthogonal supports, not completeness of the support projectors.
+Theorem 8.28 supplies the local readout/consensus/nondisturbance
+interpretation. Proposition 8.29 has its own pure-branching and
+discarded-fragment orthogonality assumptions and is not used as an
+assumption for the arbitrary mixed-record construction. The Lean result
+remains a finite-matrix construction, not the paper's unrestricted
+continuous or general-Hilbert-space statement.
+
+The related Library paper *Omnidirectional Complementary Relational
+Dynamics*, §13 (PDF p.26), explicitly distinguishes its local-to-global
+kernel/connection task from the preceding three-dimensional closure
+paper. It does not add assumptions to, or alter, the spectrum-broadcast
+claims in §8.4.1 of the primary paper. Muse was not directly consulted;
+there is no direct Muse conversation channel available here.
