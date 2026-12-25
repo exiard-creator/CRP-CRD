@@ -1,10 +1,10 @@
 ✖ [6807/6809] Building CRPCRD.FiniteDensityAffineReadoutPOVM
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineReadoutPOVM.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineReadoutPOVM.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineReadoutPOVM.c --json
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:65:4: 'change' tactic failed, pattern
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:65:4: 'change' tactic failed, pattern
   ∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout (R k) hn).functional 0 = 0
 is not definitionally equal to target
   (finiteDensityDomainAffineReadoutFamily_sumFunctional R hn) 0 = star 0 ⬝ᵥ 0
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:153:47: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:153:47: unsolved goals
 case h
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -13,7 +13,7 @@ i j : ι
 hij : ¬i = j
 x : ι
 ⊢ j = x → ¬i = x
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:153:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:153:2: unsolved goals
 case neg
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -24,7 +24,7 @@ hset : {x | j = x ∧ i = x} = ∅
 ⊢ {x | j = x ∧ i = x} = ∅
 warning: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:190:4: 'change 0 ≤ finiteDensityDomainAffineReadoutFamily_sumFunctional R hn (Matrix.vecMulVec ψ (star ψ))' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:213:74: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:213:74: unsolved goals
 case a
 ι : Type u_1
 inst✝³ : Fintype ι
