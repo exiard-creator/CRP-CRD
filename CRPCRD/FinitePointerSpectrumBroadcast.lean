@@ -458,9 +458,6 @@ theorem finiteSpectrumBroadcastFragmentProduct_posSemidef
         have hr := finiteSpectrumBroadcastFragmentLiftSum_posSemidef S r
         simpa [Matrix.hadamard, Matrix.hadamard_apply, mul_comm] using
           (finiteSpectrumBroadcast_hadamard_posSemidef _ _ hr ih)
-        have hr := finiteSpectrumBroadcastFragmentLiftSum_posSemidef S r
-        simpa [Matrix.hadamard, Matrix.hadamard_apply, mul_comm] using
-          (finiteSpectrumBroadcast_hadamard_posSemidef _ _ ih hr)
   simpa [L] using hsum Finset.univ
 
 /-- The pointer weight matrix is positive semidefinite. -/
