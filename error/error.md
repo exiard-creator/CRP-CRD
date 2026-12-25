@@ -5,7 +5,7 @@ warning: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:48:0: automatically 
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq κ] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:159:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:159:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   {x | j = x ∧ i = x}
 case neg
 ι : Type u_1
@@ -17,7 +17,7 @@ hset : {x | j = x ∧ i = x} = ∅
 ⊢ finiteAffineReadoutEffect finiteIdentityTraceAffineQuantumReadout i j = 1 i j
 warning: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:194:4: 'change 0 ≤ finiteDensityDomainAffineReadoutFamily_sumFunctional R hn (Matrix.vecMulVec ψ (star ψ))' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:217:74: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:217:74: unsolved goals
 case a
 ι : Type u_1
 inst✝³ : Fintype ι
