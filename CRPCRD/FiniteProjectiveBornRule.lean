@@ -54,4 +54,49 @@ theorem finiteProjectiveBranchWeight_sum_eq_one
   simpa [finiteProjectiveBranchWeight, Complex.re_sum, hnorm] using
     hreal.symm
 
+
+/-- A finite-coordinate orthogonal projector: a self-adjoint idempotent
+complex-linear map. -/
+structure FiniteCoordinateProjector (κ : Type*) [Fintype κ] where
+  map : (κ → ℂ) →ₗ[ℂ] (κ → ℂ)
+  idempotent : map.comp map = map
+  selfAdjoint : ∀ x y,
+    finiteComplexCoordinateInner (map x) y =
+      finiteComplexCoordinateInner x (map y)
+
+/-- For a finite complete family of pairwise orthogonal
+self-adjoint projectors, the branch vectors obtained by applying the
+projectors to a normalized state have total Born weight one.
+
+The hypotheses are the finite-coordinate projective-measurement
+conditions themselves: each map is self-adjoint and idempotent,
+distinct projectors have zero product, and the projectors sum to the
+identity. This is a finite-dimensional result, not the arbitrary
+Hilbert-space statement. -/
+theorem finiteProjectiveMeasurement_probability_sum_eq_one
+    {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (P : ι → FiniteCoordinateProjector κ)
+    (ψ : κ → ℂ)
+    (horthP : ∀ i j, i ≠ j →
+      (P i).map.comp (P j).map = 0)
+    (hcomplete : (∑ i, (P i).map) = LinearMap.id)
+    (hnorm : finiteComplexCoordinateNormSq ψ = 1) :
+    (∑ i, finiteProjectiveBranchWeight ((P i).map ψ)) = 1 := by
+  classical
+  have hsum : (∑ i, (P i).map ψ) = ψ := by
+    have h := congrArg
+      (fun L : (κ → ℂ) →ₗ[ℂ] (κ → ℂ) => L ψ) hcomplete
+    simpa using h
+  have horth : ∀ i j, i ≠ j →
+      finiteComplexCoordinateInner ((P i).map ψ) ((P j).map ψ) = 0 := by
+    intro i j hij
+    rw [(P i).selfAdjoint ψ ((P j).map ψ)]
+    have hzero : (P i).map ((P j).map ψ) = 0 := by
+      have h := congrArg
+        (fun L : (κ → ℂ) →ₗ[ℂ] (κ → ℂ) => L ψ) (horthP i j hij)
+      simpa using h
+    simp [hzero]
+  exact finiteProjectiveBranchWeight_sum_eq_one
+    (fun i => (P i).map ψ) ψ horth hsum hnorm
+
 end CRPCRD
