@@ -19,7 +19,7 @@ i : ι
 hi : i ∈ Finset.univ
 ⊢ x i * star (x i + y i) + y i * star (x i + y i) =
     x i * star (x i) + x i * star (y i) + y i * star (x i) + y i * star (y i)
-error: .\.\.\.\CRPCRD\FiniteOrthogonalVectorPythagoras.lean:99:19: simp made no progress
+error: .\.\.\.\CRPCRD\FiniteOrthogonalVectorPythagoras.lean:99:14: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
 error: Lean exited with code 1
 ✖ [6805/6810] Building CRPCRD.SingletCorrelation
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\SingletCorrelation.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\SingletCorrelation.olean -i .\.\.lake\build\lib\lean\CRPCRD\SingletCorrelation.ilean -c .\.\.lake\build\ir\CRPCRD\SingletCorrelation.c --json
