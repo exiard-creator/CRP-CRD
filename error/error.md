@@ -66,3 +66,5 @@ Some required builds logged failures:
 - CRPCRD.FiniteOrthogonalVectorPythagoras
 - CRPCRD.SingletCorrelation
 error: build failed
+
+Latest Muse rebuild of `4e86ed0` (2026-12-26): `SingletCorrelation` still passes; `FiniteOrthogonalVectorPythagoras` has one remaining error at 100:14. The reported goal is `∑ x, star (v a x) * ∑ c ∈ s, v c x = 0`. The prior `rw [Finset.mul_sum]` did not rewrite beneath the outer coordinate-sum binder. The proof now uses `simp_rw [Finset.mul_sum]` after `Finset.sum_apply`, so distribution is performed inside that binder. The Pythagoras error lines remain unmarked until the entire module passes; the two SingletCorrelation lines remain marked from Muse's confirmed success. This new proof is **UNVERIFIED** pending the next Muse rebuild.
