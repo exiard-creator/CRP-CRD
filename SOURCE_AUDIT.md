@@ -3612,3 +3612,16 @@ entry lemma now explicitly rewrites the former with `Matrix.sum_apply`
 statement-level assumptions unchanged. The single current error line is
 marked `[x]`; no other file under `error/` was modified. Build status:
 **unverified** pending the user's local build.
+
+
+### Two-error branch-lift follow-up (2026-12-25)
+
+The current build reported an unsolved selected-branch entry and a
+`simp made no progress` diagnostic for a nonselected branch. Both arose
+because simplification was asked to discover the conditional matrix-entry
+formula inside the congruence-defined branch lift. The proof now invokes
+`finiteSpectrumBroadcastBranchLift_apply` explicitly in both cases, then
+uses `hab` for the selected pointer block and `hka` for the zero block.
+This is a proof-only change; the global state definition, hypotheses, and
+theorem statements are unchanged. Exactly two error lines are checked.
+No other `error/` file is changed. Build remains **unverified**.
