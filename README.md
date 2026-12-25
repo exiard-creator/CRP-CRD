@@ -30,6 +30,13 @@ Exactly one error line is marked `[x]`. This proof-only repair is
 **unverified** pending the user's next Lean 4.19.0 / Mathlib 4.19.0
 build. No build or GitHub Actions were run.
 
+Scope clarification for the paper comparison: the current Lean file proves
+the local fragment readout identity and branchwise nondisturbance for
+each fragment, as well as the finite global matrix's positivity and
+trace-one. It does not yet formalize the commutation of measurement
+operators on distinct fragments or the joint all-observer consensus
+claim in the full operational wording of Theorem 8.28.
+
 ### Current Section 8.4 formalization status
 
 - **Theorem 8.17 (finite, nonzero-dimensional case):** `FiniteDensityDomainAffineReadout` supplies only a real-valued function on finite density states, the binary affine law (53), and the probability bounds. The chain through `FiniteHermitianRealLinearReadout`, `FiniteHermitianReadoutComplexification`, `FiniteHermitianReadoutDensityAgreement`, and `FiniteDensityAffineReadoutEffect` constructs the real-linear Hermitian extension and complex-linear extension, proves star compatibility and pure-vector bounds, and reconstructs an effect (E) with (0\le E\le I), the trace representation on every density state, and uniqueness. This closes the finite-dimensional affine-density-to-effect route; it is not an infinite-dimensional or continuity theorem.
