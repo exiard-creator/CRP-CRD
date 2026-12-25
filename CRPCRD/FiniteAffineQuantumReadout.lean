@@ -16,12 +16,14 @@ proves the trace-pairing representation, and records the polarization
 identity showing that pure rank-one restrictions determine all matrix
 coefficients uniquely.
 
-This does not yet prove that every abstract affine function defined
-only on trace-one density matrices admits such a complex-linear
-extension. That affine-extension lemma is a remaining obligation
-before claiming the unrestricted formulation of Theorem 8.17.
-All matrices are finite-dimensional. No infinite-dimensional result
-is included. This module has not been checked by a Lean build.
+This module provides the explicit complex-linear readout and
+matrix-unit effect construction. The density-domain affine extension
+is constructed in the downstream
+`FiniteDensityAffineReadoutEffect.lean` module, including the
+zero-dimensional case where the density-state domain is empty.
+All matrices are finite-dimensional; no infinite-dimensional or
+continuity result is included. The latest dimension-zero completion
+is unverified pending the user's next full build.
 -/
 
 namespace CRPCRD
