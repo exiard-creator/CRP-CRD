@@ -156,6 +156,7 @@ import CRPCRD.FiniteTensorCompositionUniversalProperty
 import CRPCRD.FiniteQubitPauliCommutation
 import CRPCRD.FiniteOrthogonalVectorPythagoras
 import CRPCRD.FiniteProjectiveBornRule
+import CRPCRD.FiniteNondegeneratePointerEigenvector
 import CRPCRD.FiniteQubitSingletMultiplicity
 
 import CRPCRD.FiniteQubitSU2Action
