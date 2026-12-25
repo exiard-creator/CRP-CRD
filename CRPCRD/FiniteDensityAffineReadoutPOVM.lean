@@ -150,15 +150,17 @@ theorem finiteAffineReadoutEffect_identityTrace :
       Matrix.stdBasisMatrix]
   · change Matrix.trace (Matrix.stdBasisMatrix j i 1) =
       (1 : Matrix ι ι ℂ) i j
-    have hset : {x : ι | j = x ∧ i = x} = ∅ := by
-      ext x
-      change (j = x ∧ i = x) ↔ False
-      constructor
-      · rintro ⟨hjx, hix⟩
-        exact hij (hix.trans hjx.symm)
-      · intro hx
-        exact False.elim hx
-    simp [Matrix.trace, Matrix.stdBasisMatrix, hset]
+    change (∑ x : ι, (Matrix.stdBasisMatrix j i (1 : ℂ)) x x) =
+      (1 : Matrix ι ι ℂ) i j
+    calc
+      (∑ x : ι, (Matrix.stdBasisMatrix j i (1 : ℂ)) x x) = 0 := by
+        apply Finset.sum_eq_zero
+        intro x hx
+        simp only [Matrix.stdBasisMatrix]
+        split_ifs with h
+        · exact False.elim (hij (h.2.trans h.1.symm))
+        · rfl
+      _ = (1 : Matrix ι ι ℂ) i j := by simp [hij]
 
 /-- Package the sum of a normalized family of density-domain
 readouts as a finite affine quantum readout. -/
