@@ -3737,3 +3737,11 @@ formalization, not the paper's infinite-dimensional or continuity claim.
 FiniteTensorCompositionUniversalProperty.lean now proves finiteTensorCompositionExtension_surjective_of_pure_span. For a complex-bilinear finite-coordinate composition, if the set of product outputs spans the codomain as a complex submodule, then the unique coordinate-linear extension is surjective. The proof uses the existing pure-tensor agreement theorem to place every product output in the range, then the span hypothesis to conclude that the range is top.
 
 This is the finite-dimensional algebraic counterpart of the dense product-amplitude span premise in Theorem 16.1. In finite dimension, the relevant density statement is represented by equality of the algebraic span with the whole codomain. The theorem does not prove inner-product preservation and is not itself a unitary-extension theorem. The premise remains explicit; it is not derived from bilinearity or from CRP. No infinite-dimensional Hilbert completion is claimed. This code and documentation update is UNVERIFIED pending the user's next local Lean 4.19.0 / Mathlib 4.19.0 build.
+
+
+### §16 Proposition 16.4 — same-site Pauli anticommutation (2026-12-25)
+
+`FiniteQubitPauliCommutation.lean` now proves the three distinct-axis same-site identities
+`X Y = - Y X`, `X Z = - Z X`, and `Y Z = - Z Y` as equalities of operators on arbitrary finite bit-string state spaces. The proofs are pointwise and preserve all spectator coordinates. Together with the already present involution identities X²=Y²=Z²=I and distinct-site commutation, these provide the local Pauli algebra needed for the Pauli product calculation in Proposition 16.4.
+
+This is a finite-coordinate operator identity. It does not itself prove the full proposition's unique real-vector representation of every traceless Hermitian 2×2 matrix, nor the arbitrary-n singlet basis. It does not add assumptions to the paper's proposition or claim a continuum result. The new proofs and this documentation are **UNVERIFIED** pending the user's next Lean 4.19.0 / Mathlib 4.19.0 build. The previous user-reported build passed before this change.
