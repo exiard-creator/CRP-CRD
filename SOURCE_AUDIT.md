@@ -3681,10 +3681,14 @@ Closure*, §8.4.1, Definition 8.27, equations (76)–(77), PDF p.20;
 Theorem 8.28, equation (78), PDF pp.20–21; Proposition 8.29,
 equations (79)–(81), PDF p.21. Definition 8.27 requires pairwise
 orthogonal supports, not completeness of the support projectors.
-Theorem 8.28 supplies the local readout/consensus/nondisturbance
-interpretation. Proposition 8.29 has its own pure-branching and
-discarded-fragment orthogonality assumptions and is not used as an
-assumption for the arbitrary mixed-record construction. The Lean result
+Theorem 8.28 is the operational source statement. The current Lean
+file directly proves the local fragment trace-readout identity and
+branchwise nondisturbance for each fragment; it does not yet formalize
+commutation of measurement operators on distinct fragments or the
+joint all-observer consensus claim in the theorem's full wording.
+Proposition 8.29 has its own pure-branching and discarded-fragment
+orthogonality assumptions and is not used as an assumption for the
+arbitrary mixed-record construction. The Lean result
 remains a finite-matrix construction, not the paper's unrestricted
 continuous or general-Hilbert-space statement.
 
