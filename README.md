@@ -1693,3 +1693,8 @@ formalization, not the paper's infinite-dimensional or continuity claim.
 ### §16 Theorem 16.1 finite tensor-composition update (2026-12-25)
 
 FiniteTensorCompositionUniversalProperty.lean adds a finite-dimensional surjectivity theorem: if the outputs of the bilinear product-amplitude composition span the codomain, then the unique linear extension to pair-indexed tensor coordinates is surjective. The proof uses its already formalized agreement on pure tensors. This is the algebraic finite-dimensional counterpart of the dense-span premise in Theorem 16.1, not an infinite-dimensional completion or a unitary-extension theorem. Inner-product preservation remains a separate step. The premise is explicit and is not inferred from CRP. The update is UNVERIFIED until the user's next local Lean 4.19.0 / Mathlib 4.19.0 build. No build or GitHub Actions were run.
+
+
+### §16 Pauli algebra continuation (2026-12-25)
+
+`FiniteQubitPauliCommutation.lean` adds same-site anticommutation for the three distinct Pauli-axis pairs: XY = -YX, XZ = -ZX, and YZ = -ZY. Together with the existing X²=Y²=Z²=I and distinct-site commutation results, this advances the finite-coordinate Pauli algebra relevant to Proposition 16.4. It is not by itself the full unique Pauli-direction classification and does not claim a continuum or arbitrary-Hilbert-space theorem. The new code is **UNVERIFIED** until the user's next local Lean 4.19.0 / Mathlib 4.19.0 build. The preceding user-reported build passed before this addition; no build or GitHub Actions were run.
