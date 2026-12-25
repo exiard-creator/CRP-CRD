@@ -161,6 +161,23 @@ theorem singletPauliExpectation_eq_neg_dot3
     Complex.I_re, Complex.I_im, Complex.I_sq]
   norm_num <;> ring
 
+
+/-- The full Pauli product identity in the concrete one-qubit spinor
+model: σ(a)σ(b) = (a · b) I + i σ(a × b). -/
+theorem pauliDirectionAction_product_formula
+    (a b : Vec3) (ψ : OneQubitState) :
+    pauliDirectionAction a (pauliDirectionAction b ψ) =
+      (((dot3 a b : ℝ) : ℂ) * ψ.1 +
+          Complex.I * (pauliDirectionAction (cross3 a b) ψ).1,
+       ((dot3 a b : ℝ) : ℂ) * ψ.2 +
+          Complex.I * (pauliDirectionAction (cross3 a b) ψ).2) := by
+  rcases ψ with ⟨u, v⟩
+  apply Prod.ext
+  · simp [pauliDirectionAction, dot3, cross3, Complex.I_sq]
+    ring
+  · simp [pauliDirectionAction, dot3, cross3, Complex.I_sq]
+    ring
+
 end
 
 end CRPCRD

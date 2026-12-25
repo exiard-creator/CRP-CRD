@@ -1,10 +1,9 @@
 ## Current build status (2026-12-25)
 
-The latest user-reported full local Lean 4.19.0 / Mathlib 4.19.0
-build (2026-12-25) reports one compiler error in
-`FiniteDensityAffineReadoutEffect.lean`. The current proof repair and
-documentation are **UNVERIFIED** pending the user's next full build.
-No build or GitHub Actions were run for this update.
+The user has confirmed that the full local Lean 4.19.0 / Mathlib 4.19.0
+build passed at the base revision before this update. The additions in
+this update are **UNVERIFIED** pending the next user-run full build.
+No build or GitHub Actions were run.
 
 ### Positive-dimension premise removal (2026-12-25)
 
@@ -3745,3 +3744,32 @@ This is the finite-dimensional algebraic counterpart of the dense product-amplit
 `X Y = - Y X`, `X Z = - Z X`, and `Y Z = - Z Y` as equalities of operators on arbitrary finite bit-string state spaces. The proofs are pointwise and preserve all spectator coordinates. Together with the already present involution identities X²=Y²=Z²=I and distinct-site commutation, these provide the local Pauli algebra needed for the Pauli product calculation in Proposition 16.4.
 
 This is a finite-coordinate operator identity. It does not itself prove the full proposition's unique real-vector representation of every traceless Hermitian 2×2 matrix, nor the arbitrary-n singlet basis. It does not add assumptions to the paper's proposition or claim a continuum result. The new proofs and this documentation are **UNVERIFIED** pending the user's next Lean 4.19.0 / Mathlib 4.19.0 build. The previous user-reported build passed before this change.
+
+
+### §16 Proposition 16.3 — finite-coordinate Pythagoras (2026-12-25)
+
+`FiniteOrthogonalVectorPythagoras.lean` adds the squared-norm identity
+for a finite family of pairwise orthogonal complex coordinate vectors.
+This formalizes the finite-coordinate Pythagorean content of equation
+(169), with pairwise vector orthogonality as an explicit theorem
+hypothesis. It does not claim the separate projector equivalence
+\(P_iP_j=0 \Leftrightarrow \operatorname{Ran}P_i\perp
+\operatorname{Ran}P_j\); that operator-range characterization remains
+open. No projector orthogonality is hidden in a structure or definition.
+
+### §16 Proposition 16.4 — Pauli product identity (2026-12-25)
+
+`SingletCorrelation.lean` adds the explicit one-qubit product formula
+\(\sigma(a)\sigma(b)=(a\cdot b)I+i\sigma(a\times b)\)
+for every pair of real coordinate directions and every complex
+spinor. This uses the existing concrete Pauli action and the existing
+coordinate dot/cross products. It strengthens the previous same-site
+anticommutation results and supplies the algebraic product identity
+used in the paper's proof of \((a\cdot\sigma)^2=|a|^2I\).
+
+This still does not prove the full converse/classification clause of
+Proposition 16.4: existence and uniqueness of a unit vector
+representation for every traceless Hermitian 2×2 matrix. The finite
+spinor identity is not described as that matrix-classification theorem.
+Both additions are **UNVERIFIED** pending the user's next local Lean
+4.19.0 / Mathlib 4.19.0 build. No build or GitHub Actions were run.

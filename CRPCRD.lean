@@ -154,6 +154,7 @@ import CRPCRD.FiniteQubitPauliTensor
 import CRPCRD.FiniteTwoDimensionalBivectorNoReturn
 import CRPCRD.FiniteTensorCompositionUniversalProperty
 import CRPCRD.FiniteQubitPauliCommutation
+import CRPCRD.FiniteOrthogonalVectorPythagoras
 import CRPCRD.FiniteQubitSingletMultiplicity
 
 import CRPCRD.FiniteQubitSU2Action

@@ -15,11 +15,10 @@ the hypotheses and mathematical structures actually encoded in Lean.
 
 ## Current build status (2026-12-25)
 
-The latest user-reported full local Lean 4.19.0 / Mathlib 4.19.0
-build (2026-12-25) reports one compiler error in
-`FiniteDensityAffineReadoutEffect.lean`. The current proof repair and
-documentation are **UNVERIFIED** pending the user's next full build.
-No build or GitHub Actions were run for this update.
+The user has confirmed that the full local Lean 4.19.0 / Mathlib 4.19.0
+build passed at the base revision before this update. The additions in
+this update are **UNVERIFIED** pending the next user-run full build.
+No build or GitHub Actions were run.
 
 ### Positive-dimension premise removal (2026-12-25)
 
@@ -1698,3 +1697,22 @@ FiniteTensorCompositionUniversalProperty.lean adds a finite-dimensional surjecti
 ### §16 Pauli algebra continuation (2026-12-25)
 
 `FiniteQubitPauliCommutation.lean` adds same-site anticommutation for the three distinct Pauli-axis pairs: XY = -YX, XZ = -ZX, and YZ = -ZY. Together with the existing X²=Y²=Z²=I and distinct-site commutation results, this advances the finite-coordinate Pauli algebra relevant to Proposition 16.4. It is not by itself the full unique Pauli-direction classification and does not claim a continuum or arbitrary-Hilbert-space theorem. The new code is **UNVERIFIED** until the user's next local Lean 4.19.0 / Mathlib 4.19.0 build. The preceding user-reported build passed before this addition; no build or GitHub Actions were run.
+
+
+## §16 finite additions — unverified
+
+- `FiniteOrthogonalVectorPythagoras.lean` proves the finite-family
+  Pythagorean squared-norm identity for pairwise orthogonal complex
+  coordinate vectors, corresponding to the vector-norm clause of
+  Proposition 16.3, equation (169), PDF p.38. The equivalence between
+  zero products of self-adjoint projectors and orthogonality of their
+  ranges is still open.
+- `SingletCorrelation.lean` proves the one-qubit Pauli product formula
+  \(\sigma(a)\sigma(b)=(a\cdot b)I+i\sigma(a\times b)\), the
+  algebraic identity used in Proposition 16.4, PDF p.39. The converse
+  unique representation of every traceless Hermitian 2×2 matrix
+  remains open.
+
+The user-reported build passed at the base revision before these
+additions. These changes are **UNVERIFIED** pending the next local
+Lean 4.19.0 / Mathlib 4.19.0 build. No build or GitHub Actions were run.
