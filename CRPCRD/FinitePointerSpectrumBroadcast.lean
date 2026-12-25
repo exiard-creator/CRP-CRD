@@ -517,17 +517,29 @@ theorem finiteSpectrumBroadcastGlobalMatrix_posSemidef
     -- on explicit pairs, and cannot rewrite abstract variables a and b.
     rcases a with ⟨ka, xa⟩
     rcases b with ⟨kb, xb⟩
+    -- Reduce the projected pair equality to the coordinate equality
+    -- needed by the selected branch's right-hand pointer condition.
+    change ka = kb at hab
     unfold finiteSpectrumBroadcastFragmentLiftSum
     -- Convert the entry of the matrix-valued sum to a scalar sum.
     rw [Matrix.sum_apply]
     rw [Fintype.sum_eq_single ka]
-    · -- The selected branch is the local matrix entry.
+    · -- The selected summand has both pointer coordinates in block ka.
       rw [finiteSpectrumBroadcastBranchLift_apply]
-      simp [hab]
+      have hblock : ka = ka ∧ kb = ka := ⟨rfl, hab.symm⟩
+      rw [if_pos hblock]
     · intro k hka
-      -- A nonselected pointer label gives the zero branch entry.
+      -- Exclude k from both coordinates, using equality of the
+      -- external pointer labels; hence this entire branch entry is zero.
+      have hleft : ka ≠ k := Ne.symm hka
+      have hright : kb ≠ k := by
+        intro hbk
+        apply hka
+        calc
+          k = kb := hbk.symm
+          _ = ka := hab.symm
       rw [finiteSpectrumBroadcastBranchLift_apply]
-      simp [Ne.symm hka]
+      simp [hleft, hright]
   have heq :
       finiteSpectrumBroadcastGlobalMatrix S =
         Matrix.hadamard
