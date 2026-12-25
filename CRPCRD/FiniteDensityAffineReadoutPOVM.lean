@@ -25,12 +25,12 @@ variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 
 /-- The complex-linear functional obtained by summing the
 complexifications of a finite family of density-domain readouts. -/
-def finiteDensityDomainAffineReadoutFamily_sumFunctional
+def finiteDensityDomainAffineReadoutFamily_sumFunctional_positiveDim
     (R : κ → FiniteDensityDomainAffineReadout ι)
     (hn : 0 < (Fintype.card ι : ℝ)) :
     Matrix ι ι ℂ →ₗ[ℂ] ℂ :=
   { toFun := fun A => ∑ k,
-      (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+      (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout_positiveDim
         (R k) hn).functional A
     map_add' := by
       intro A B
@@ -45,13 +45,13 @@ def finiteDensityDomainAffineReadoutFamily_sumFunctional
 /-- On every rank-one matrix, the sum functional is exactly the
 squared norm, provided the outcome probabilities sum to one on
 density matrices. -/
-theorem finiteDensityDomainAffineReadoutFamily_sumFunctional_pure
+theorem finiteDensityDomainAffineReadoutFamily_sumFunctional_pure_positiveDim
     (R : κ → FiniteDensityDomainAffineReadout ι)
     (hn : 0 < (Fintype.card ι : ℝ))
     (hprob : ∀ ρ : FiniteGeneralDensityState ι,
       (∑ k, (R k).value ρ) = 1)
     (ψ : ι → ℂ) :
-    finiteDensityDomainAffineReadoutFamily_sumFunctional R hn
+    finiteDensityDomainAffineReadoutFamily_sumFunctional_positiveDim R hn
       (Matrix.vecMulVec ψ (star ψ)) =
         dotProduct (star ψ) ψ := by
   by_cases hψ : ψ = 0
@@ -164,7 +164,7 @@ theorem finiteAffineReadoutEffect_identityTrace :
 
 /-- Package the sum of a normalized family of density-domain
 readouts as a finite affine quantum readout. -/
-def finiteDensityDomainAffineReadoutFamily_sumReadout
+def finiteDensityDomainAffineReadoutFamily_sumReadout_positiveDim
     (R : κ → FiniteDensityDomainAffineReadout ι)
     (hn : 0 < (Fintype.card ι : ℝ))
     (hprob : ∀ ρ : FiniteGeneralDensityState ι,
@@ -201,12 +201,12 @@ def finiteDensityDomainAffineReadoutFamily_sumReadout
       (R k) hn).pure_nonneg ψ
   pure_le_normSq := by
     intro ψ
-    rw [finiteDensityDomainAffineReadoutFamily_sumFunctional_pure
+    rw [finiteDensityDomainAffineReadoutFamily_sumFunctional_pure_positiveDim
       R hn hprob ψ]
 
 /-- The effects reconstructed from the individual outcomes sum to
 the effect reconstructed from the summed functional. -/
-theorem finiteDensityDomainAffineReadoutFamily_effect_sum_eq_sumReadoutEffect
+theorem finiteDensityDomainAffineReadoutFamily_effect_sum_eq_sumReadoutEffect_positiveDim
     (R : κ → FiniteDensityDomainAffineReadout ι)
     (hn : 0 < (Fintype.card ι : ℝ))
     (hprob : ∀ ρ : FiniteGeneralDensityState ι,
@@ -215,7 +215,7 @@ theorem finiteDensityDomainAffineReadoutFamily_effect_sum_eq_sumReadoutEffect
       (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
         (R k) hn)) =
       finiteAffineReadoutEffect
-        (finiteDensityDomainAffineReadoutFamily_sumReadout R hn hprob) := by
+        (finiteDensityDomainAffineReadoutFamily_sumReadout_positiveDim R hn hprob) := by
   ext i j
   simp only [Matrix.sum_apply, finiteAffineReadoutEffect]
   change
@@ -229,7 +229,7 @@ theorem finiteDensityDomainAffineReadoutFamily_effect_sum_eq_sumReadoutEffect
 rank-one matrices is extended to all matrix units by
 finiteMatrixUnit_polarization, through the existing pure-readout
 uniqueness theorem. -/
-theorem finiteDensityDomainAffineReadoutFamily_effects_sum_eq_one
+theorem finiteDensityDomainAffineReadoutFamily_effects_sum_eq_one_positiveDim
     (R : κ → FiniteDensityDomainAffineReadout ι)
     (hn : 0 < (Fintype.card ι : ℝ))
     (hprob : ∀ ρ : FiniteGeneralDensityState ι,
@@ -237,7 +237,7 @@ theorem finiteDensityDomainAffineReadoutFamily_effects_sum_eq_one
     (∑ k, finiteAffineReadoutEffect
       (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
         (R k) hn)) = (1 : Matrix ι ι ℂ) := by
-  rw [finiteDensityDomainAffineReadoutFamily_effect_sum_eq_sumReadoutEffect
+  rw [finiteDensityDomainAffineReadoutFamily_effect_sum_eq_sumReadoutEffect_positiveDim
     R hn hprob]
   calc
     finiteAffineReadoutEffect
@@ -265,7 +265,7 @@ theorem finiteDensityDomainAffineReadoutFamily_effects_sum_eq_one
 /-- A normalized finite family of affine density-domain probability
 readouts determines a finite general POVM. Each effect is positive
 by Theorem 8.17, and completeness is proved by polarization. -/
-def finiteDensityDomainAffineReadouts_toFiniteGeneralPOVM
+def finiteDensityDomainAffineReadouts_toFiniteGeneralPOVM_positiveDim
     (R : κ → FiniteDensityDomainAffineReadout ι)
     (hn : 0 < (Fintype.card ι : ℝ))
     (hprob : ∀ ρ : FiniteGeneralDensityState ι,
@@ -281,8 +281,38 @@ def finiteDensityDomainAffineReadouts_toFiniteGeneralPOVM
       (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
         (R k) hn)
   normalized :=
-    finiteDensityDomainAffineReadoutFamily_effects_sum_eq_one
+    finiteDensityDomainAffineReadoutFamily_effects_sum_eq_one_positiveDim
       R hn hprob
+
+/-- A normalized family of affine density-domain readouts determines
+a finite POVM in every finite dimension. In dimension zero the matrix
+space is a singleton and its identity is the zero matrix, so the
+unique zero effects form the (vacuously normalized) POVM. -/
+def finiteDensityDomainAffineReadouts_toFiniteGeneralPOVM
+    (R : κ → FiniteDensityDomainAffineReadout ι)
+    (hprob : ∀ ρ : FiniteGeneralDensityState ι,
+      (∑ k, (R k).value ρ) = 1) :
+    FiniteGeneralPOVM ι κ := by
+  classical
+  by_cases hn : 0 < (Fintype.card ι : ℝ)
+  · exact finiteDensityDomainAffineReadouts_toFiniteGeneralPOVM_positiveDim
+      R hn hprob
+  · have hcardReal : (Fintype.card ι : ℝ) = 0 :=
+      le_antisymm (le_of_not_gt hn) (Nat.cast_nonneg _)
+    have hcard : Fintype.card ι = 0 := by
+      exact_mod_cast hcardReal
+    letI : IsEmpty ι := Fintype.card_eq_zero_iff.mp hcard
+    refine
+      { effects := fun k =>
+          finiteAffineReadoutEffect
+            (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+              (R k))
+        effects_positive := ?_
+        normalized := ?_ }
+    · intro k
+      exact finiteAffineReadoutEffect_posSemidef _
+    · ext i j
+      exact isEmptyElim i
 
 end
 
