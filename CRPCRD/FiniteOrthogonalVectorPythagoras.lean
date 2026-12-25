@@ -16,14 +16,16 @@ orthogonality premise is explicit in the theorem.
 
 namespace CRPCRD
 
+noncomputable section
+
 /-- The standard complex inner product on a finite coordinate space,
 conjugate-linear in the first argument. -/
-def finiteComplexCoordinateInner {ι : Type*} [Fintype ι]
+noncomputable def finiteComplexCoordinateInner {ι : Type*} [Fintype ι]
     (x y : ι → ℂ) : ℂ :=
   ∑ i, star (x i) * y i
 
 /-- Squared norm in finite complex coordinates. -/
-def finiteComplexCoordinateNormSq {ι : Type*} [Fintype ι]
+noncomputable def finiteComplexCoordinateNormSq {ι : Type*} [Fintype ι]
     (x : ι → ℂ) : ℂ :=
   finiteComplexCoordinateInner x x
 
@@ -45,7 +47,7 @@ theorem finiteComplexCoordinateNormSq_add_of_inner_eq_zero
             intro i hi
             simp [star_mul, mul_comm]
       _ = star (∑ i, star (x i) * y i) := by
-            rw [map_sum]
+            rw [← map_sum]
       _ = 0 := by rw [hxy']; simp
   unfold finiteComplexCoordinateNormSq finiteComplexCoordinateInner
   calc
@@ -57,7 +59,7 @@ theorem finiteComplexCoordinateNormSq_add_of_inner_eq_zero
             apply Finset.sum_congr rfl
             intro i hi
             simp only [Pi.add_apply, map_add]
-            ring
+            ring_nf
     _ = (∑ i, star (x i) * x i) +
         (∑ i, star (x i) * y i) +
         (∑ i, star (y i) * x i) +
@@ -93,8 +95,7 @@ theorem finiteComplexCoordinateNormSq_sum_of_pairwise_orthogonal
         intro hpair
         have hcross :
             finiteComplexCoordinateInner (v a) (∑ i ∈ s, v i) = 0 := by
-          change (∑ k : κ, star (v a k) *
-            (∑ i ∈ s, v i k)) = 0
+          unfold finiteComplexCoordinateInner
           simp_rw [Finset.mul_sum]
           rw [Finset.sum_comm]
           apply Finset.sum_eq_zero
@@ -103,7 +104,8 @@ theorem finiteComplexCoordinateNormSq_sum_of_pairwise_orthogonal
             intro h
             subst i
             exact ha hi
-          exact hpair a (by simp) i (by simp [hi]) hne
+          have hzero := hpair a (by simp) i (by simp [hi]) hne
+          simpa [finiteComplexCoordinateInner] using hzero
         have hpair_s :
             ∀ i ∈ s, ∀ j ∈ s, i ≠ j →
               finiteComplexCoordinateInner (v i) (v j) = 0 := by
@@ -128,5 +130,7 @@ theorem finiteComplexCoordinateNormSq_sum_of_pairwise_orthogonal
     (by
       intro i hi j hj hij
       exact horth i j hij)
+
+end
 
 end CRPCRD

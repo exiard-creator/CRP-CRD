@@ -1716,3 +1716,8 @@ FiniteTensorCompositionUniversalProperty.lean adds a finite-dimensional surjecti
 The user-reported build passed at the base revision before these
 additions. These changes are **UNVERIFIED** pending the next local
 Lean 4.19.0 / Mathlib 4.19.0 build. No build or GitHub Actions were run.
+
+
+### Seven-error repair — finite Pythagoras and Pauli product (2026-12-25)
+
+The user's rebuild reported five errors in `FiniteOrthogonalVectorPythagoras.lean` and two in `SingletCorrelation.lean`. The finite-coordinate inner product and squared-norm definitions are now explicitly noncomputable because they depend on the complex normed structure. The conjugate-symmetry proof now rewrites the finite sum map in the reverse direction; the two-vector expansion is normalized with `ring_nf`; and the family-induction cross term unfolds the inner product before distributing and exchanging the finite sums. The Pauli-product component goals are normalized with `ring_nf` after the explicit coordinate expansion. All seven reported compiler-error lines are checked in `error/error.md`. This is a proof-only repair: definitions and theorem statements are unchanged. The repair is **UNVERIFIED** pending the user's next full Lean 4.19.0 / Mathlib 4.19.0 build. No build or GitHub Actions were run.

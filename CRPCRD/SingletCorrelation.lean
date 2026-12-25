@@ -174,9 +174,9 @@ theorem pauliDirectionAction_product_formula
   rcases ψ with ⟨u, v⟩
   apply Prod.ext
   · simp [pauliDirectionAction, dot3, cross3, Complex.I_sq]
-    ring
+    ring_nf
   · simp [pauliDirectionAction, dot3, cross3, Complex.I_sq]
-    ring
+    ring_nf
 
 end
 
