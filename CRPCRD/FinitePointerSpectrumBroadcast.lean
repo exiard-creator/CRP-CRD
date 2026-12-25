@@ -278,8 +278,15 @@ theorem finiteSpectrumBroadcastGlobalMatrix_trace_one
           (S.record r k).matrix (x r) (x r)) =
           ∏ r, ∑ i, (S.record r k).matrix i i := by
             rw [← Fintype.prod_sum]
-      _ = 1 := by
-        simp [Matrix.trace, (S.record · k).trace_one]
+      _ = ∏ r, Matrix.trace (S.record r k).matrix := by
+        apply Fintype.prod_congr
+        intro r
+        rfl
+      _ = ∏ r, (1 : ℂ) := by
+        apply Fintype.prod_congr
+        intro r
+        exact_mod_cast (S.record r k).trace_one
+      _ = 1 := by simp
   calc
     Matrix.trace (finiteSpectrumBroadcastGlobalMatrix S) =
         ∑ k, ∑ x : R → ι,
