@@ -1,3 +1,16 @@
+## Original paper source provenance and PDF cross-check (2026-12-26)
+
+The repository tracks two readable UTF-8 LaTeX sources under `paper/`:
+
+| Repository source | Size / lines | Library PDF comparison |
+|---|---:|---|
+| `paper/crp_crd_three_dimensional_closure.tex` | 189,717 bytes / 4,871 lines | Title, author, September 4, 2026 cover date, DOI `10.5281/zenodo.22313447`, two-part/26-section contents, and inspected theorem/equation material agree with `crp_crd_three_dimensional_closure(1).pdf` (64 pages). |
+| `paper/crp_crd_omnidirectional_relational_dynamics.tex` | 84,462 bytes / 2,251 lines | Title, author, DOI `10.5281/zenodo.23114723`, and 16-section contents agree with `crp_crd_omnidirectional_relational_dynamics.pdf` (31 pages), but the TeX cover metadata says October 3, 2026 whereas the PDF cover says September 21, 2026. Exact edition identity is unresolved. |
+
+Neither PDF cover nor TeX source declares a numbered version. The DOI and cover dates are recorded rather than inventing a version number. Both source files were fetched and read as UTF-8 text. Both conditionally input `phase_papers/common_phase_preamble.tex`; that dependency is absent from the repository tree, so repository-alone XeLaTeX compilation is not established.
+
+The comparison checks bibliographic metadata, contents/section structure, and selected theorem/equation passages against the Library PDFs. It is not a byte-for-byte source-to-PDF reproduction check, nor a proof that every paper claim is mathematically correct. The October 3 / September 21 discrepancy is documented rather than silently editing the paper. No paper source, PDF, Lean file, or `error/` file is modified by this documentation update.
+
 ## Current build status (2026-12-25)
 
 The user has confirmed that the full local Lean 4.19.0 / Mathlib 4.19.0
