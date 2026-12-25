@@ -15,20 +15,20 @@ the hypotheses and mathematical structures actually encoded in Lean.
 
 ## Current build status (2026-12-25)
 
-The user-reported rebuild at `398767a84772c77246f02fc226c2ef56452cfbe5`
-reports three errors in `FinitePointerSpectrumBroadcast.lean`.
-The Gram-factor proof had swapped the two finite-sum indices after
-expanding the product, while the pair-index expansion uses the opposite
-order. The fragment-product induction retained a product-binder
-presentation that did not match the rewrite target. The fragment-lift
-entry proof applied a Finset-sum lemma to a matrix equality before
-reducing it to an entrywise Fintype sum. These three proof structures
-have been reworked; the corresponding three error lines in
-`error/error.md` are marked `[x]`. This repair is **unverified**
-pending the next user-run full build. The assistant did not run the
-build or GitHub Actions. Older dated entries below are historical
-snapshots and are superseded where they conflict with this current
-status.
+The user-reported rebuild recorded at commit
+`89ebbdf5213523ca51201d7d1e9fab1a76fb28b1` reports one remaining
+error in `FinitePointerSpectrumBroadcast.lean`, at the selected branch
+of the fragment-lift entry identity. The residual goal
+`¬kb = ka → 0 = (S.record r ka).matrix (xa r) (xb r)`
+shows that the projected equality `(ka, xa).1 = (kb, xb).1`
+was not reduced to `ka = kb`; the selected branch therefore could
+not establish its required right-coordinate condition `kb = ka`.
+The proof now changes the projected equality to the coordinate equality,
+constructs the selected block condition explicitly, and derives both
+left- and right-coordinate exclusions for every nonselected summand.
+Exactly one error line is marked `[x]`. This proof-only repair is
+**unverified** pending the user's next Lean 4.19.0 / Mathlib 4.19.0
+build. No build or GitHub Actions were run.
 
 ### Current Section 8.4 formalization status
 
