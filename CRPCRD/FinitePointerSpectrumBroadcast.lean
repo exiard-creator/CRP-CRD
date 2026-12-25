@@ -309,15 +309,173 @@ theorem finiteSpectrumBroadcastGlobalMatrix_trace_one
     _ = 1 := by
       exact_mod_cast S.weight_sum_one
 
+/-- Embed one fragment-coordinate space into a fixed pointer block
+of the full pointer × fragment-coordinate space. -/
+def finiteSpectrumBroadcastBranchEmbedding
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (k : K) : Matrix (R → ι) (K × (R → ι)) ℂ :=
+  fun x a => if a = (k, x) then 1 else 0
+
+/-- The zero-extended copy of a local matrix in one pointer block,
+defined as a congruence. -/
+def finiteSpectrumBroadcastBranchLift
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (A : Matrix (R → ι) (R → ι) ℂ) (k : K) :
+    Matrix (K × (R → ι)) (K × (R → ι)) ℂ :=
+  (finiteSpectrumBroadcastBranchEmbedding (ι := ι) (R := R) k)ᴴ *
+    A * finiteSpectrumBroadcastBranchEmbedding (ι := ι) (R := R) k
+
+/-- Congruence preserves positivity, so a local positive matrix can
+be embedded as a positive matrix supported in one pointer block. -/
+theorem finiteSpectrumBroadcastBranchLift_posSemidef
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (A : Matrix (R → ι) (R → ι) ℂ)
+    (hA : Matrix.PosSemidef A) (k : K) :
+    Matrix.PosSemidef
+      (finiteSpectrumBroadcastBranchLift (ι := ι) A k) := by
+  exact hA.conjTranspose_mul_mul_same
+    (finiteSpectrumBroadcastBranchEmbedding (ι := ι) (R := R) k)
+
+/-- Entries of a branch lift are the original matrix inside its
+selected pointer block and zero outside that block. -/
+theorem finiteSpectrumBroadcastBranchLift_apply
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (A : Matrix (R → ι) (R → ι) ℂ) (k l m : K)
+    (x y : R → ι) :
+    finiteSpectrumBroadcastBranchLift (ι := ι) A k (l, x) (m, y) =
+      if l = k ∧ m = k then A x y else 0 := by
+  classical
+  by_cases hl : l = k <;> by_cases hm : m = k
+  · subst l
+    subst m
+    simp [finiteSpectrumBroadcastBranchLift,
+      finiteSpectrumBroadcastBranchEmbedding, Matrix.mul_apply,
+      Matrix.conjTranspose_apply]
+  · subst l
+    simp [finiteSpectrumBroadcastBranchLift,
+      finiteSpectrumBroadcastBranchEmbedding, Matrix.mul_apply,
+      Matrix.conjTranspose_apply, hm]
+  · subst m
+    simp [finiteSpectrumBroadcastBranchLift,
+      finiteSpectrumBroadcastBranchEmbedding, Matrix.mul_apply,
+      Matrix.conjTranspose_apply, hl]
+  · simp [finiteSpectrumBroadcastBranchLift,
+      finiteSpectrumBroadcastBranchEmbedding, Matrix.mul_apply,
+      Matrix.conjTranspose_apply, hl, hm]
+
+/-- The sum of all branch-local lifts of one fragment's density
+operators is positive semidefinite. -/
+def finiteSpectrumBroadcastFragmentLiftSum
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R)
+    (r : R) : Matrix (K × (R → ι)) (K × (R → ι)) ℂ :=
+  ∑ k, finiteSpectrumBroadcastBranchLift (ι := ι)
+    (S.record r k).matrix k
+
+theorem finiteSpectrumBroadcastFragmentLiftSum_posSemidef
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R)
+    (r : R) :
+    Matrix.PosSemidef (finiteSpectrumBroadcastFragmentLiftSum S r) := by
+  classical
+  unfold finiteSpectrumBroadcastFragmentLiftSum
+  have hsum : ∀ s : Finset K,
+      Matrix.PosSemidef
+        (∑ k in s, finiteSpectrumBroadcastBranchLift (ι := ι)
+          (S.record r k).matrix k) := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty =>
+        simp
+        exact Matrix.PosSemidef.zero
+    | @insert a s ha ih =>
+        rw [Finset.sum_insert ha]
+        exact (finiteSpectrumBroadcastBranchLift_posSemidef
+          (ι := ι) (S.record r a).matrix
+          (S.record r a).positive a).add ih
+  exact hsum Finset.univ
+
+/-- The entrywise product of the lifted fragment matrices is positive.
+This is the finite Schur-product step. -/
+theorem finiteSpectrumBroadcastFragmentProduct_posSemidef
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R) :
+    Matrix.PosSemidef
+      (fun a b => ∏ r, finiteSpectrumBroadcastFragmentLiftSum S r a b) := by
+  classical
+  let L := finiteSpectrumBroadcastFragmentLiftSum S
+  have hsum : ∀ s : Finset R,
+      Matrix.PosSemidef (fun a b => ∏ r in s, L r a b) := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty =>
+        have hone : (fun _ _ : K × (R → ι) => (1 : ℂ)) =
+            Matrix.vecMulVec (fun _ : K × (R → ι) => 1)
+              (star (fun _ : K × (R → ι) => 1)) := by
+          funext a b
+          simp [Matrix.vecMulVec]
+        rw [hone]
+        exact Matrix.posSemidef_vecMulVec_self_star _
+    | @insert r s hrs ih =>
+        rw [Finset.prod_insert hrs]
+        have hr := finiteSpectrumBroadcastFragmentLiftSum_posSemidef S r
+        simpa [Matrix.hadamard, Matrix.hadamard_apply] using
+          (Matrix.PosSemidef.hadamard ih hr)
+  simpa [L] using hsum Finset.univ
+
+/-- The pointer weight matrix is positive semidefinite. -/
+theorem finiteSpectrumBroadcastPointerWeightMatrix_posSemidef
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R) :
+    Matrix.PosSemidef
+      (Matrix.diagonal (fun a : K × (R → ι) =>
+        (S.weight a.1 : ℂ))) := by
+  apply Matrix.PosSemidef.diagonal
+  intro a
+  exact_mod_cast S.weight_nonneg a.1
+
+/-- The global block-product matrix is positive semidefinite, derived
+from the local density matrices and the nonnegative branch weights. -/
+theorem finiteSpectrumBroadcastGlobalMatrix_posSemidef
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R) :
+    Matrix.PosSemidef (finiteSpectrumBroadcastGlobalMatrix S) := by
+  classical
+  have hpointer :=
+    finiteSpectrumBroadcastPointerWeightMatrix_posSemidef S
+  have hfragments :=
+    finiteSpectrumBroadcastFragmentProduct_posSemidef S
+  have h := Matrix.PosSemidef.hadamard hpointer hfragments
+  apply h.congr
+  ext a b
+  by_cases hab : a.1 = b.1
+  · subst b
+    simp [Matrix.hadamard, Matrix.hadamard_apply,
+      finiteSpectrumBroadcastGlobalMatrix,
+      finiteSpectrumBroadcastPointerWeightMatrix_posSemidef,
+      finiteSpectrumBroadcastFragmentProduct_posSemidef,
+      finiteSpectrumBroadcastFragmentLiftSum,
+      finiteSpectrumBroadcastBranchLift_apply]
+  · simp [Matrix.hadamard, Matrix.hadamard_apply,
+      finiteSpectrumBroadcastGlobalMatrix, hab,
+      finiteSpectrumBroadcastBranchLift_apply]
+
 /-- A finite-dimensional global density operator in spectrum-broadcast
-form. Positivity remains an explicit obligation; normalization is
-derived from the local density records and normalized branch weights. -/
+form. Positivity is derived from the local density matrices and normalized
+branch weights; it is not an input obligation. -/
 structure FiniteSpectrumBroadcastGlobalDensity
     (K R : Type*) [Fintype K] [DecidableEq K]
     [Fintype R] [DecidableEq R] where
   data : FiniteSpectrumBroadcastDensityData (ι := ι) K R
-  positive :
-    Matrix.PosSemidef (finiteSpectrumBroadcastGlobalMatrix data)
 
 /-- The global spectrum-broadcast matrix is a finite density state. -/
 def finiteSpectrumBroadcastGlobalDensityState
@@ -326,7 +484,7 @@ def finiteSpectrumBroadcastGlobalDensityState
     (S : FiniteSpectrumBroadcastGlobalDensity (ι := ι) K R) :
     FiniteGeneralDensityState (K × (R → ι)) where
   matrix := finiteSpectrumBroadcastGlobalMatrix S.data
-  positive := S.positive
+  positive := finiteSpectrumBroadcastGlobalMatrix_posSemidef S.data
   trace_one := finiteSpectrumBroadcastGlobalMatrix_trace_one S.data
 
 /-- The global finite broadcast density matrix has no coherence
