@@ -1,0 +1,4871 @@
+% !TEX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\IfFileExists{phase_papers/common_phase_preamble.tex}{%
+  \input{phase_papers/common_phase_preamble.tex}%
+}{%
+  \input{../phase_papers/common_phase_preamble.tex}%
+}
+\usepackage{amsthm,mathtools,enumitem,tabularx,array,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{postulate}[theorem]{Postulate}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Id}{\mathsf{I}}
+\newcommand{\Jc}{\mathsf{J}}
+\newcommand{\Obs}{\mathcal{B}}
+\newcommand{\Rel}{\mathcal{R}}
+\newcommand{\Pair}{\mathcal{P}}
+
+\title{Complementary Relational Dynamics and Three-Dimensional Closure\\
+From the CRP to Pair Exchange, Phase Flux, and Same-Type Hodge Return}
+\author{Yoshida}
+\date{September 4, 2026\\[0.4em]
+\small DOI: \url{https://doi.org/10.5281/zenodo.22313447}}
+
+\hypersetup{
+  pdftitle={Complementary Relational Dynamics and Three-Dimensional Closure: From the CRP to Pair Exchange, Phase Flux, and Same-Type Hodge Return},
+  pdfauthor={Yoshida},
+  pdfsubject={A conditional framework for complementary pair dynamics, relational compression, and three-dimensional same-type Hodge closure},
+  pdfkeywords={Complementary Relational Principle, Complementary Relational Dynamics, phase amplitude, Hodge star, three-dimensional closure, quantum foundations}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper formulates the Complementary Relational Principle (CRP) and its
+mathematical realization as Complementary Relational Dynamics (CRD).  Its
+foundational claim is that a standalone physical zero is not primitive:
+the unit-normalized prototype of a minimal relation is the nonzero complementary
+pair $(1,-1)$, while a displayed zero is a cancellation, balance, or
+projection readout.  Accordingly, a zero value of a non-injective observation
+map does not identify the zero state.  Replacing a hidden nonzero state by the
+zero vector changes later predictions whenever the dynamics returns the
+hidden component to an observed channel.
+
+In balance--contrast coordinates, continuous oriented exchange preserving a
+positive quadratic norm supplies a complex structure $\Jc^2=-\Id$.  After the
+pair is promoted to a field, a compatible skew-adjoint generator factors,
+under explicit domain and commutation hypotheses, as complex exchange followed
+by a self-adjoint spatial generator.  Further symmetry assumptions select the
+free Schr\"odinger kinetic term: translation, rotation, and parity invariance,
+second-order locality, and lower boundedness give $-\alpha\Delta+E_0$, while
+Galilei covariance fixes
+$\alpha=\hbar^2/(2m)$.  These are conditional extensions rather than
+consequences of the signed pair alone.
+
+The same separation is maintained for quantum measurement.  Unitary-invariant
+weights additive over orthogonal branches are squared Hilbert norms, explaining
+the form of the projective Born rule once Hilbert alternatives and operational
+probabilities are assumed.  Bilinear composition of independent systems,
+projective and generalized measurements, decoherence, pointer stability,
+redundant records, singlet correlations, and the CHSH bound are derived inside their stated
+Hilbert-space models, without claiming that the CRP alone selects those models.
+For normalized pure states, the complete matrix of pairwise coherences is
+equivalent to the state ray, making the usual single-vector description an
+exact relation-preserving compression rather than evidence of a primitive
+isolated monad.
+Translation covariance motivates the canonical commutator
+$[Q,P]=\hbar\Jc$; the resulting uncertainty bound expresses a nonzero
+antisymmetric component that prevents simultaneous sharpness.  In polar
+variables, momentum variance separates into phase-gradient variance and an
+amplitude Fisher-information term.
+
+The spatial branch begins with the universal fact that a bilinear alternating
+relation of two one-forms factors through their wedge.  Requiring a nonzero
+return to the same one-form type, natural under all orientation-preserving
+isometries and without an additional primitive tensor, selects dimension three;
+the return is then a scalar multiple of the Hodge star.  A connection one-form
+and covariant derivative give an explicit local bridge from the complex pair
+field to this construction.  Its Hodge output is gauge invariant and can be
+reinserted into a type-compatible three-dimensional feedback equation.  The
+existence, uniqueness, physical selection, and experimental validation of that
+coupled dynamics remain open.  If connection holonomy is read
+interferometrically, the nontrivial feedback branch predicts a self-generated
+loop phase whose initial rate is proportional to the circulation of the Hodge
+output; the sign reverses with the prepared phase flow and vanishes for aligned
+density and phase gradients.
+
+Stereopsis and two-path interference illustrate the shared
+input--relation--readout architecture without being identified as the same
+phenomenon.  Fermat arithmetic is retained only as a boundary comparison:
+continuous real pure-power closure exists at every positive exponent, whereas
+nonzero integer pure-power closure is excluded for integer exponents greater
+than two.  It is not used to derive spatial dimension.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\part{Foundations, Pair Dynamics, and Quantum-Compatible Extensions}
+
+\section{Introduction}
+
+Physics repeatedly distinguishes a complete state from the number displayed
+by a particular instrument.  A balanced circuit can display zero while
+carrying nonzero branch currents, and two optical amplitudes can cancel at a
+dark fringe.  These examples motivate the question:
+\begin{quote}
+Can a physical zero be treated as a cancellation readout of a nonzero
+complementary state, rather than as a primitive state of absence?
+\end{quote}
+
+The present paper adopts that idea as a foundational postulate and then
+separates it from the mathematical consequences that follow only after
+additional assumptions are imposed.
+The normalized notation $(1,-1)$ does not mean that nature possesses an
+absolute smallest numerical magnitude equal to one.  It records the ratio and
+orientation of two nonzero complementary components.  The general pair is
+\begin{align}
+\Pair_a=(a,-a),\qquad a\ne0.
+\label{eq:general_pair}
+\end{align}
+The symbol $0$ remains indispensable in the mathematics, but it appears as an
+observation value, a balance condition, a boundary, or a degeneracy---not as
+the primitive physical state posited by the framework.
+
+Two examples organize the physical discussion.  In binocular stereopsis, two
+different retinal or camera images produce a disparity field from which depth
+is reconstructed.  In two-path interference, two complex amplitudes produce a
+cross term controlled by relative phase.  Both have the abstract form
+\begin{align}
+(X_1,X_2)\longmapsto \Rel(X_1,X_2)\longmapsto O,
+\label{eq:relational_architecture}
+\end{align}
+but their state spaces, relation maps, and mechanisms differ.
+
+The paper then asks a sharper mathematical question.  Suppose that two
+first-order states generate an antisymmetric second-order relation and that
+this relation must return as the same first-order type.  On an oriented
+$n$-dimensional inner-product space, the Hodge star sends two-forms to
+$(n-2)$-forms.  Requiring a one-form output gives $n-2=1$, hence $n=3$.
+This is a conditional type-closure theorem, not an unconditional derivation of
+the dimension of the universe.
+
+The final comparison concerns the special role of the exponent two.
+Inner-product geometry produces quadratic norms and the Pythagorean relation.
+Fermat's Last Theorem gives a different arithmetic statement: the nonzero
+integer equation $x^n+y^n=z^n$ has no solutions for $n>2$
+\cite{Wiles1995}.  Exponent and spatial dimension are not identified.
+
+The paper is organized in two parts.  Part~I develops the CRP/CRD foundation,
+pair exchange, complex evolution, and the conditional interface to standard
+quantum kinematics and measurement.  Part~II develops the spatial
+wedge--Hodge closure, its physical examples and dimensional boundaries, the
+covariant pair-to-space bridge, and the main conditional theorem.  Broader
+phase-amplitude projections to domain-specific microscopic and macroscopic
+equations are assigned to the companion Phase-Model papers rather than
+repeated here.
+
+\section{Claim Hierarchy and Non-Claims}
+
+\begin{enumerate}[label=\textbf{L\arabic*.},leftmargin=3em]
+  \item \textbf{CRP foundational postulate.}
+  A standalone physical zero and an isolated unit without any admissible
+  relation are not primitive; the minimal normalized physical relation is
+  represented by the nonzero pair $(1,-1)$.
+  \item \textbf{CRD specification.}
+  A physical realization must specify its state type, complementary pairs,
+  exchange, relation maps, dynamics, observations, and recursive closure rule.
+  \item \textbf{Conditional mathematical theorems.}
+  These concern observation kernels, complex exchange, local phase covariance,
+  conserved current, recursive coherence, additive Born weights, singlet and
+  CHSH correlations, generalized measurements, conditional state updates,
+  decoherence, pointer selection, redundant objective records, canonical uncertainty,
+  amplitude--phase momentum variance, the pair-to-space bridge, Hodge degree
+  matching, nondegenerate direction generation, and primitive-economy
+  exclusion of the seven-dimensional branch.
+  \item \textbf{Structural correspondences.}
+  Stereopsis and interference instantiate an input--relation--readout
+  architecture without becoming the same physical phenomenon.
+  \item \textbf{Physical selection conjectures.}
+  The claim that nature selects the minimal CRD closure, and that the returned
+  one-form must be reinserted into subsequent dynamics, remains conjectural.
+  Quadratic arithmetic is a separate boundary comparison.
+\end{enumerate}
+
+This paper does not remove the zero element from mathematics, identify
+stereopsis with quantum interference, derive three-dimensionality without
+assumptions, interpret self-adjoint measurement as discarding the imaginary
+part of a state, derive the numerical value of $\hbar$ from $(1,-1)$, derive
+the Hilbert tensor-product and measurement postulates from the CRP alone, or
+use Fermat's Last Theorem to forbid a fourth spatial dimension.
+
+\subsection*{Claim-dependency matrix}
+
+The following matrix separates foundational commitments from added premises,
+their mathematical consequences, and the claims that remain outside the
+corresponding result.
+
+\begin{center}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}
+>{\raggedright\arraybackslash}p{0.15\textwidth}
+>{\raggedright\arraybackslash}p{0.27\textwidth}
+X@{}}
+\toprule
+Layer & Required input & Consequence and boundary \\
+\midrule
+CRP foundation & Relational individuation; non-primitive standalone zero and
+isolated unit; nonzero complementary pair & Defines the proposed primitive
+physical ontology.  It is a postulate, not a theorem of linear algebra or an empirical
+proof that every zero is cancellation. \\
+
+Pair dynamics & Positive quadratic norm, orientation, continuous nontrivial
+norm-preserving exchange & Gives $\Jc^2=-\Id$ and harmonic phase exchange,
+unique in a real pair plane up to signed angular rate.  It does not determine
+$\hbar$, mass, or a spatial Hamiltonian. \\
+
+Quantum-compatible interface & Complex Hilbert alternatives plus the stated
+additivity, composition, covariance, or measurement assumptions & Gives the
+conditional Born-weight, tensor-product, POVM, decoherence, pointer, singlet,
+CHSH, and uncertainty results.  These assumptions are not derived from the
+CRP alone. \\
+
+Relational compression & A relation map, declared gauge equivalence, and a
+typed promotion map into the next state space & Distinguishes exact compression
+from coarse graining and makes recursive composition well defined.
+Stereoscopic depth is a promotion only when reused as state; ordinary
+interference intensity is normally a lossy readout. \\
+
+Spatial closure & Bilinear alternating pair relation, $SO(n)$-naturality,
+same-type return, and no additional primitive tensor & Forces the
+primitive-free Hodge return $\Lambda^2\to\Lambda^1$ to occur in $n=3$.
+This is conditional type selection, not an assumption-free proof of the
+dimension of the universe. \\
+
+Feedback branch & Three-dimensional covariant-gradient bridge and the chosen
+promotion law $\mathfrak Q_{\mathrm{fb}}$; sufficient smoothness of solutions &
+Gives conditional gauge covariance, norm and curvature identities, and a
+self-generated holonomy-rate prediction.  Well-posedness and selection by
+nature remain open. \\
+
+Arithmetic comparison & Integer pure-power equation and the hypotheses of
+Fermat's Last Theorem & Separates quadratic integer closure from continuous
+real closure.  It supplies no spatial-dimension theorem. \\
+\bottomrule
+\end{tabularx}
+\normalsize
+\end{center}
+
+Accordingly, the logical backbone is
+\begin{align}
+\text{CRP}
+&\xrightarrow{\ \mathcal A_{\mathrm{dyn}}\ }
+\text{complex pair exchange},
+\label{eq:claim_dependency_backbone}\\
+\text{complex pair exchange}
+&\xrightarrow{\ \mathfrak R,\mathfrak Q\ }
+\text{recursive CRD},\\
+\text{recursive CRD}
+&\xrightarrow{\ \mathcal A_{\mathrm{space}}\ }
+n=3,\\
+\text{specified feedback law}
+&\Longrightarrow\text{conditional experimental signature}.
+\nonumber
+\end{align}
+Here $\mathcal A_{\mathrm{dyn}}$ collects the metric, orientation, continuity,
+and nontrivial-exchange assumptions, while $\mathcal A_{\mathrm{space}}$
+collects alternating relation, same-type return, naturality, and primitive
+economy.  The symbols above the arrows therefore record added premises rather
+than consequences of the CRP alone.
+
+\section{Notation and Standing Conventions}
+
+The paper moves between real pair spaces, complex Hilbert spaces, and
+differential forms.  The following table records the symbols that persist
+across sections; symbols introduced inside a theorem or example have only the
+local scope stated there.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}X@{}}
+\toprule
+Symbol & Meaning and scope \\
+\midrule
+$V,W,\mathcal H$ & Real state or readout spaces, and a complex Hilbert space,
+respectively. \\
+$\Pair_a=(a,-a)$ & A nonzero complementary pair, with $a\ne0$. \\
+$\Obs$ & An observation or readout map; it need not be injective. \\
+$\Jc$ & The oriented exchange operator, represented as an orthogonal complex
+structure when $\Jc^2=-\Id$. \\
+$U_t$ & A one-parameter evolution acting on the relevant state space. \\
+$K,\Omega,H$ & The skew-adjoint field generator, its self-adjoint real
+factor, and the corresponding complex Hamiltonian. \\
+$\mathcal K$ & The closure rule belonging to a CRD model; it is distinct from
+the field generator $K$. \\
+$\psi=b+ic=\sqrt\rho\,e^{iS/\hbar}$ & A complex pair field and its polar
+representation where defined. \\
+$\mathfrak B$ & A pair-to-space bridge map; $\mathfrak B_{\mathrm{grad}}$ is
+the gradient candidate. \\
+$A,\Phi,D_A,F$ & A spatial connection one-form, temporal connection, spatial
+covariant derivative, and curvature, respectively. \\
+$j_A,\mathcal C_A$ & The covariant current and the same-type Hodge-return
+one-form in three dimensions. \\
+$\wedge,\star$ & The exterior product and Hodge star determined by the stated
+orientation and metric. \\
+\bottomrule
+\end{tabularx}
+\normalsize
+\end{center}
+
+Letters such as $A$, $B$, $P$, and $Q$ are also used locally for observables
+or projectors in the quantum sections.  Such local definitions do not identify
+those operators with the connection variables used in the pair-to-space
+construction.
+
+\section{The Complementary Relational Principle (CRP)}
+
+\begin{postulate}[Non-primitive physical zero]
+\label{post:zero}
+A complete primitive physical state is never the standalone zero state.
+Whenever a physical readout is written as zero, the underlying complete state
+is to be sought in a nonzero balance, cancellation, projection fiber, or
+limiting configuration.
+\end{postulate}
+
+\begin{postulate}[Minimal complementary relation]
+\label{post:pair}
+The minimal normalized physical relation is represented by
+\begin{align}
+\Pair_1=(1,-1).
+\end{align}
+More generally, its scale-dependent representative is $\Pair_a=(a,-a)$ with
+$a\ne0$.  The signs label complementary orientation and may be exchanged
+without changing the existence of the pair.
+\end{postulate}
+
+\begin{remark}
+These postulates are not consequences of linear algebra.  Linear algebra
+permits the zero vector and one-dimensional state spaces.  The postulates
+specify which objects are assigned primitive physical status here.
+\end{remark}
+
+\begin{definition}[Relational individuation criterion]
+\label{def:relational_individuation}
+A candidate primitive physical state is \emph{relationally individuated} only
+if the allowed dynamics and observations contain a nontrivial contrast,
+exchange, or response by which that state can differ from absence.  The zero
+state has no nonzero internal component on which such a distinction can act.
+An isolated scalar unit, considered without another state, relation, or
+response channel, supplies a normalization but no physical contrast.  In this
+operational sense both fail as primitive physical content, whereas a nonzero
+pair is the least carrier of a distinguishable relation.
+\end{definition}
+
+\begin{remark}[Physical non-primitivity is not mathematical nonexistence]
+The criterion does not say that the numbers $0$ and $1$, the zero vector, or
+identity maps fail to exist mathematically.  It says that their bare
+standalone occurrence does not individuate a physical state.  The number one
+may normalize a component, and zero may be a readout, balance, boundary, or
+degeneracy value, without either being the primitive relational state.
+\end{remark}
+
+\begin{definition}[Complementary Relational Principle]
+\label{def:CRP}
+The \emph{Complementary Relational Principle} (CRP) is the conjunction of
+Postulates~\ref{post:zero} and \ref{post:pair}: primitive physical content is
+assigned to a nonzero complementary relation rather than to a standalone zero
+or an isolated unit state.  Mathematical zeros and scalar identities remain
+available as outputs, identities, coordinates, and degeneracy markers.
+\end{definition}
+
+\begin{definition}[Complete state and zero readout]
+Let $V$ be a real state space and let $\Obs:V\to W$ be an observation map.
+A \emph{zero readout} is a state $\sigma\in V$ satisfying
+$\Obs(\sigma)=0_W$.  A \emph{state zero} is $0_V$.  In this framework,
+physical zero refers to a zero readout or balance condition and not to a
+primitive physical assignment to $0_V$.
+\end{definition}
+
+\begin{proposition}[The complementary pair produces a zero readout]
+\label{prop:pair_zero}
+Let $V=\R^2$ and define
+\begin{align}
+\Obs(x_+,x_-)=x_++x_-.
+\label{eq:balance_observation}
+\end{align}
+Then every $\Pair_a=(a,-a)$, $a\ne0$, satisfies
+\begin{align}
+\Obs(\Pair_a)=0,
+\qquad
+\Pair_a\ne0_V.
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Direct substitution gives $\Obs(a,-a)=a-a=0$.  Since $a\ne0$, the state is
+nonzero.
+\end{proof}
+
+\begin{corollary}[A scalar zero cannot reconstruct the pair]
+The observation in \eqref{eq:balance_observation} is not injective.
+Consequently, the scalar value zero does not determine the scale, component
+magnitudes, or orientation of the underlying pair.
+\end{corollary}
+
+\section{Complementary Relational Dynamics (CRD)}
+
+\begin{definition}[CRD model]
+\label{def:CRD}
+A \emph{Complementary Relational Dynamics} model is a tuple
+\begin{align}
+\mathfrak D
+=\left(
+\mathcal S,\mathcal P,\Jc,\{\Rel_a\}_{a\in\mathcal A},
+\{U_t\},\{\Obs_\ell\}_{\ell\in\mathcal L},\mathcal K
+\right),
+\label{eq:CRD_tuple}
+\end{align}
+where:
+\begin{enumerate}[label=(\roman*)]
+  \item $\mathcal S$ is the state space and
+  $\mathcal P\subseteq\mathcal S$ is the class of admissible nondegenerate
+  pair states, each equipped with a specified two-component complementary
+  representation;
+  \item $\Jc$ is an oriented exchange operator on each real pair fiber;
+  \item $\Rel_a$ are relation-generating maps, which may produce contrasts,
+  phases, fluxes, forms, or other derived states;
+  \item $U_t$ is the allowed evolution, assembled locally or infinitesimally
+  from the relational state;
+  \item $\Obs_\ell$ are observation maps and need not be injective;
+  \item $\mathcal K$ is a closure rule specifying which relational outputs
+  are admissible as inputs to the next update.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[CRP does not determine a unique CRD]
+The CRP supplies the primitive relational commitment.  A CRD model supplies
+the mathematical state type, exchange law, relation maps, dynamics,
+observations, and closure rule.  Different physical systems may realize
+different CRD models; the postulate alone does not select a Hamiltonian,
+metric, connection, or observation apparatus.
+\end{remark}
+
+\begin{postulate}[Endogenous relational closure]
+\label{post:endogenous_relational_closure}
+If a relation generated by a CRD model affects later physical evolution, it
+must return through state types and maps already contained in that model.
+Introducing an independent primitive converter at every update does not count
+as closure, because the converter rather than the relation would carry the
+unexplained dynamical content.  In the spatial branch studied below, the
+stronger minimality condition is that the generated relation return as the
+same one-form state type.
+\end{postulate}
+
+\begin{remark}
+Definition~\ref{def:relational_individuation} explains why a terminal isolated
+output cannot sustain relational recursion, while
+Postulate~\ref{post:endogenous_relational_closure} states the additional
+dynamical requirement.  Together they motivate endogenous reinsertion.  The
+same-type one-form requirement is a further assumption of the spatial branch,
+and these premises do not yet choose a unique local pair-to-space map.
+\end{remark}
+
+The central program of this paper is the conditional chain
+\begin{align}
+\boxed{
+\mathrm{CRP}
+\longrightarrow
+\mathrm{CRD}
+\longrightarrow
+\Jc^2=-\Id
+\longrightarrow
+(D_A\psi,j_A,\mathcal C_A)
+\longrightarrow
+\star:\Lambda^2\to\Lambda^1
+\Longrightarrow n=3
+}.
+\label{eq:CRP_CRD_chain}
+\end{align}
+Each arrow is proved only after its stated structural assumptions are added.
+
+\section{Observation Fibers and Zero-State Replacement}
+
+\begin{definition}[Observation fiber]
+For $w\in W$, define
+\begin{align}
+\Obs^{-1}(w)=\{\sigma\in V:\Obs(\sigma)=w\}.
+\end{align}
+For linear $\Obs$, the zero-readout fiber is $\ker\Obs$.
+\end{definition}
+
+\begin{theorem}[Future-readout test]
+\label{thm:future_readout}
+Let $U(t):V\to V$ be an allowed linear evolution and let $\Obs:V\to W$ be
+linear.  Suppose that there are
+$\sigma\in\ker\Obs\setminus\{0_V\}$ and $t_*>0$ such that
+\begin{align}
+\Obs U(t_*)\sigma\ne0_W.
+\label{eq:future_visible}
+\end{align}
+Then replacing $\sigma$ by $0_V$ changes the future prediction in the same
+observation channel.
+\end{theorem}
+
+\begin{proof}
+Linearity gives $U(t_*)0_V=0_V$, hence
+$\Obs U(t_*)0_V=0_W$.  This differs from
+\eqref{eq:future_visible}.
+\end{proof}
+
+\begin{proposition}[Invariant-kernel boundary]
+\label{prop:invariant_kernel}
+If $U(t)\ker\Obs\subseteq\ker\Obs$ for every $t$, then the same observation
+channel cannot reveal a state initially contained in $\ker\Obs$.
+\end{proposition}
+
+\begin{proof}
+For $\sigma\in\ker\Obs$, invariance gives
+$U(t)\sigma\in\ker\Obs$, hence $\Obs U(t)\sigma=0_W$.
+\end{proof}
+
+\begin{remark}
+A nonzero observation fiber is not automatically evidence for hidden physical
+content.  The difference must affect another allowed observable or later
+re-enter the same observable through the dynamics.
+\end{remark}
+
+\section{From the Signed Pair to Complex Exchange}
+
+Define balance and contrast coordinates by
+\begin{align}
+b&=\frac{x_++x_-}{\sqrt2},
+&
+c&=\frac{x_+-x_-}{\sqrt2}.
+\label{eq:balance_contrast}
+\end{align}
+For the complementary pair,
+\begin{align}
+(x_+,x_-)=(a,-a)
+\quad\Longrightarrow\quad
+(b,c)=(0,\sqrt2a).
+\label{eq:pair_in_bc}
+\end{align}
+The balance readout vanishes while the contrast remains nonzero.
+
+\begin{definition}[Oriented pair exchange]
+Define
+\begin{align}
+\Jc
+\begin{pmatrix}b\\c\end{pmatrix}
+=
+\begin{pmatrix}-c\\b\end{pmatrix},
+\qquad
+\Jc=
+\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\label{eq:J_definition}
+\end{align}
+\end{definition}
+
+\begin{proposition}[Complex structure of the exchange]
+\label{prop:complex_structure}
+The exchange operator is orthogonal, orientation-preserving, and satisfies
+\begin{align}
+\Jc^2=-\Id.
+\end{align}
+It therefore defines a complex structure on the real pair plane.
+\end{proposition}
+
+\begin{proof}
+Matrix multiplication gives $\Jc^{\mathsf T}\Jc=\Id$,
+$\det\Jc=1$, and $\Jc^2=-\Id$.
+\end{proof}
+
+\begin{theorem}[Uniqueness of continuous norm-preserving pair exchange]
+\label{thm:unique_pair_generator}
+Let $T(t)=e^{tG}$ be a differentiable one-parameter group on an oriented
+two-dimensional real inner-product space.  If $T(t)$ preserves the norm, then
+there is an oriented orthonormal basis and a unique $\omega\in\R$ such that
+\begin{align}
+G=\omega\Jc.
+\label{eq:unique_pair_generator}
+\end{align}
+Thus every nontrivial continuous norm-preserving pair motion is a rotation;
+its only undetermined kinematic parameter is its signed angular rate.
+\end{theorem}
+
+\begin{proof}
+Differentiating $T(t)^{\mathsf T}T(t)=\Id$ at $t=0$ gives
+$G^{\mathsf T}+G=0$.  Every skew-symmetric $2\times2$ real matrix has the
+form
+\begin{align}
+G=\begin{pmatrix}0&-\omega\\ \omega&0\end{pmatrix}
+=\omega\Jc.
+\end{align}
+The chosen orientation fixes the sign convention for $\Jc$, and comparison
+of either off-diagonal entry fixes $\omega$ uniquely.
+\end{proof}
+
+\begin{theorem}[Norm-preserving exchange yields phase motion]
+\label{thm:harmonic_exchange}
+Let $\Psi(t)=(b(t),c(t))^{\mathsf T}$ satisfy
+\begin{align}
+\dot\Psi=\omega\Jc\Psi
+\label{eq:pair_evolution}
+\end{align}
+with constant $\omega\in\R$.  Then
+\begin{align}
+\ddot\Psi+\omega^2\Psi=0,
+\qquad
+\dv{}{t}(b^2+c^2)=0.
+\end{align}
+Writing $\psi=b+ic$ gives $\dot\psi=i\omega\psi$.
+\end{theorem}
+
+\begin{proof}
+Differentiate \eqref{eq:pair_evolution} and use $\Jc^2=-\Id$.
+Antisymmetry gives
+$\dv*{\|\Psi\|^2}{t}=2\omega\Psi^{\mathsf T}\Jc\Psi=0$.
+The complex equation follows from
+$\dot b=-\omega c$ and $\dot c=\omega b$.
+\end{proof}
+
+\begin{remark}[Signs are not the imaginary unit]
+The static pair $(1,-1)$ supplies a signed balance but does not by itself
+imply $\Jc^2=-\Id$.  Complex structure appears only after adding orientation,
+a positive norm, and continuous reversible exchange.  The imaginary unit
+represents a quarter-turn, not another notation for the negative sign.
+\end{remark}
+
+\section{From Pair Exchange to Wave and Quantum Evolution}
+
+Theorem~\ref{thm:harmonic_exchange} concerns one pair with one frequency.
+To obtain a wave, the pair must become a field and its exchange rate must
+depend on spatial mode.  Let
+\begin{align}
+\Psi(x,t)=
+\begin{pmatrix}
+b(x,t)\\
+c(x,t)
+\end{pmatrix},
+\qquad
+\psi(x,t)=b(x,t)+ic(x,t).
+\label{eq:pair_field}
+\end{align}
+
+\begin{definition}[Spatial frequency operator]
+Let $\Omega$ be a real linear spatial operator acting identically on the two
+components and commuting with $\Jc$.  Adopt the orientation convention
+\begin{align}
+\partial_t\Psi=-\Jc\Omega\Psi.
+\label{eq:spatial_pair_evolution}
+\end{align}
+\end{definition}
+
+\begin{theorem}[Unique factorization of a compatible field generator]
+\label{thm:compatible_field_generator}
+Let $K$ be the skew-adjoint generator of a norm-preserving real-linear field
+evolution on a real Hilbert space, and let $\Jc$ be a bounded orthogonal
+complex structure.  Assume
+\begin{align}
+K^*=-K,
+\qquad
+\Jc\operatorname{Dom}(K)=\operatorname{Dom}(K),
+\qquad
+K\Jc\psi=\Jc K\psi
+\quad(\psi\in\operatorname{Dom}(K)).
+\end{align}
+Then
+\begin{align}
+\Omega=\Jc K,
+\qquad
+\operatorname{Dom}(\Omega)=\operatorname{Dom}(K),
+\end{align}
+is self-adjoint and the generator has the unique factorization
+\begin{align}
+K=-\Jc\Omega.
+\label{eq:field_generator_factorization}
+\end{align}
+Under the identification $\Jc\leftrightarrow i$, the evolution
+$\partial_t\Psi=K\Psi$ is therefore
+\begin{align}
+i\partial_t\psi=\Omega\psi.
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Because $\Jc$ is bounded,
+\begin{align}
+(\Jc K)^*=K^*\Jc^*=(-K)(-\Jc)=K\Jc.
+\end{align}
+The domain invariance gives
+$\operatorname{Dom}(K\Jc)=\operatorname{Dom}(K)$, and commutation on that
+domain gives $K\Jc=\Jc K$.  Hence $\Omega=\Jc K$ is self-adjoint.  Since
+$\Jc^2=-\Id$,
+$-\Jc\Omega=-\Jc^2K=K$.  Multiplying any factorization
+$K=-\Jc\widetilde\Omega$ by $\Jc$ shows
+$\widetilde\Omega=\Jc K=\Omega$, proving uniqueness.
+\end{proof}
+
+\begin{proposition}[Complex first-order field equation]
+\label{prop:complex_field_equation}
+Equation~\eqref{eq:spatial_pair_evolution} is equivalent to
+\begin{align}
+i\partial_t\psi=\Omega\psi.
+\label{eq:abstract_frequency_equation}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Equation~\eqref{eq:spatial_pair_evolution} gives
+$\partial_t b=\Omega c$ and $\partial_t c=-\Omega b$.  Hence
+\begin{align}
+\partial_t\psi
+=\Omega c-i\Omega b
+=-i\Omega(b+ic),
+\end{align}
+which is equivalent to \eqref{eq:abstract_frequency_equation}.
+\end{proof}
+
+\begin{remark}[First additional assumption]
+The complex structure follows from the oriented pair exchange, but the
+spatial operator $\Omega$ does not.  It must be supplied by locality,
+symmetry, constitutive physics, or an experimentally determined dispersion
+relation.  Thus pair exchange produces the form of a complex first-order
+evolution, not a unique wave equation.
+\end{remark}
+
+Assume now that $\Omega$ is translation invariant and admits the
+Fourier-multiplier representation
+\begin{align}
+\widehat{\Omega\psi}(k)=\omega(k)\widehat{\psi}(k).
+\end{align}
+
+\begin{proposition}[Plane-wave phase from pair exchange]
+\label{prop:plane_wave}
+For a mode with wave vector $k$ and eigenvalue $\omega(k)$, equation
+\eqref{eq:abstract_frequency_equation} admits
+\begin{align}
+\psi_k(x,t)=A_k e^{i(k\cdot x-\omega(k)t)}.
+\label{eq:plane_wave}
+\end{align}
+Here the plane wave is understood as a generalized mode on $\R^d$, or as an
+ordinary mode after imposing periodic boundary conditions.
+\end{proposition}
+
+\begin{proof}
+Substitution gives
+$i\partial_t\psi_k=\omega(k)\psi_k$ and
+$\Omega\psi_k=\omega(k)\psi_k$.
+\end{proof}
+
+\begin{theorem}[Wave equation under linear dispersion]
+\label{thm:wave_equation}
+Suppose $\Omega$ is self-adjoint, nonnegative, and satisfies
+\begin{align}
+\Omega^2=-c_0^2\Delta
+\label{eq:linear_dispersion_operator}
+\end{align}
+on $\operatorname{Dom}(\Omega^2)$.  Then every twice differentiable solution
+of \eqref{eq:abstract_frequency_equation} that remains in
+$\operatorname{Dom}(\Omega^2)$ satisfies
+\begin{align}
+\partial_t^2\psi-c_0^2\Delta\psi=0.
+\label{eq:wave_equation}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Differentiate \eqref{eq:abstract_frequency_equation}:
+\begin{align}
+\partial_t^2\psi
+=-\Omega^2\psi
+=c_0^2\Delta\psi.
+\end{align}
+\end{proof}
+
+\begin{remark}
+Condition~\eqref{eq:linear_dispersion_operator} is equivalent, mode by mode,
+to $\omega(k)^2=c_0^2|k|^2$.  The wave equation therefore requires a linear
+dispersion law in addition to the two-state exchange.
+\end{remark}
+
+The abstract quantum step can be stated without choosing a particular
+differential Hamiltonian.
+
+\begin{theorem}[Strongly continuous unitary evolution gives an abstract
+Schr\"odinger equation]
+\label{thm:stone_schrodinger}
+Let $\mathcal H_{\R}$ be a real Hilbert space carrying an orthogonal complex
+structure $\Jc$, and regard it as a complex Hilbert space
+$\mathcal H_{\Jc}$.  Fix a constant $\hbar>0$.  If $U(t)$ is a strongly
+continuous one-parameter unitary group on $\mathcal H_{\Jc}$, then there is a
+unique self-adjoint operator
+$H$ such that
+\begin{align}
+U(t)=e^{-itH/\hbar}.
+\end{align}
+For every $\psi_0\in\operatorname{Dom}(H)$, the orbit
+$\psi(t)=U(t)\psi_0$ is strongly differentiable and satisfies
+\begin{align}
+i\hbar\partial_t\psi=H\psi.
+\label{eq:abstract_schrodinger}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Stone's theorem supplies a unique self-adjoint generator for the strongly
+continuous unitary group \cite{Stone1932}.  Because $\hbar>0$ has been fixed,
+writing that generator as $H/\hbar$ uniquely defines $H$.  Differentiation on
+$\operatorname{Dom}(H)$ gives \eqref{eq:abstract_schrodinger}.
+\end{proof}
+
+\begin{remark}[What has and has not been derived]
+The chain
+\begin{align}
+\text{complementary pair}
+&\longrightarrow \Jc^2=-\Id
+\longrightarrow \text{complex representation},\notag\\
+\text{complex representation}
+&\longrightarrow \text{unitary generator}
+\longrightarrow i\hbar\partial_t\psi=H\psi
+\label{eq:pair_to_schrodinger_chain}
+\end{align}
+is rigorous under the stated assumptions.  The pair postulate alone does not
+select unitarity, the Hilbert norm, Planck's constant, or the physical
+Hamiltonian.  Their role is to connect the abstract pair dynamics to a
+specified physical system and its operational measurements.
+\end{remark}
+
+For a nonrelativistic spinless particle, the standard additional choice is
+\begin{align}
+H=-\frac{\hbar^2}{2m}\Delta+V(x,t),
+\label{eq:standard_hamiltonian}
+\end{align}
+which turns \eqref{eq:abstract_schrodinger} into
+\begin{align}
+i\hbar\partial_t\psi
+=-\frac{\hbar^2}{2m}\Delta\psi+V\psi.
+\label{eq:standard_schrodinger}
+\end{align}
+This is the wave-mechanical evolution introduced in Schr\"odinger's 1926
+program \cite{Schrodinger1926}.  Equation~\eqref{eq:standard_hamiltonian}
+encodes nonrelativistic kinetic energy and potential coupling; it is not fixed
+by $\Jc^2=-\Id$.
+
+\subsection{Symmetry selection of the free spatial generator}
+
+The freedom left in $\Omega$ can be reduced once the physical symmetries and
+the permitted locality class are stated.  The following result concerns only
+a free, scalar, nonrelativistic field and is not a classification of all
+Hamiltonians.
+
+\begin{theorem}[Euclidean selection within the second-order local class]
+\label{thm:euclidean_free_generator}
+Let $H$ be a scalar self-adjoint differential operator on
+$L^2(\R^d)$ of order at most two.  Assume that it is invariant under spatial
+translations, rotations, and parity, and is bounded below.  Then
+\begin{align}
+H=-\alpha\Delta+E_0,
+\qquad
+\alpha\ge0,\quad E_0\in\R.
+\label{eq:euclidean_selected_hamiltonian}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Translation invariance makes the coefficients constant.  In Fourier space,
+$H$ is multiplication by a real polynomial $h(k)$ of degree at most two.
+Rotation and parity invariance remove the linear term and force the quadratic
+form to be a scalar multiple of $|k|^2$, so
+$h(k)=\alpha|k|^2+E_0$.  A negative $\alpha$ would make $h$ unbounded below.
+Returning to position space gives
+$H=-\alpha\Delta+E_0$.
+\end{proof}
+
+\begin{theorem}[Galilei covariance fixes the kinetic coefficient]
+\label{thm:galilei_kinetic_coefficient}
+Consider
+\begin{align}
+i\hbar\partial_t\psi=(-\alpha\Delta+E_0)\psi
+\label{eq:general_free_schrodinger}
+\end{align}
+and require covariance under boosts of mass $m>0$,
+\begin{align}
+\psi_v(x,t)=
+\exp\!\left[\frac{i}{\hbar}
+\left(mv\cdot x-\frac12m|v|^2t\right)\right]
+\psi(x-vt,t).
+\label{eq:galilei_boost}
+\end{align}
+Then
+\begin{align}
+\alpha=\frac{\hbar^2}{2m}.
+\label{eq:kinetic_coefficient}
+\end{align}
+The constant $E_0$ contributes only a common time-dependent phase and may be
+removed by a choice of energy origin.
+\end{theorem}
+
+\begin{proof}
+Insert \eqref{eq:galilei_boost} into
+\eqref{eq:general_free_schrodinger}.  Equality of the coefficients multiplying
+$v\cdot\nabla\psi$ gives
+$1=2\alpha m/\hbar^2$, hence
+\eqref{eq:kinetic_coefficient}; the $|v|^2$ terms then agree as well.  This is
+the standard projective Galilei-covariance structure of nonrelativistic wave
+mechanics \cite{LevyLeblond1967}.
+\end{proof}
+
+\begin{remark}[Scope of the selection]
+Theorems~\ref{thm:euclidean_free_generator} and
+\ref{thm:galilei_kinetic_coefficient} explain why the free scalar branch takes
+the form $-\hbar^2\Delta/(2m)$ once second-order locality, Euclidean symmetry,
+lower boundedness, Galilei covariance, and the physical mass are supplied.
+They do not derive the value of $m$, select an interaction potential, include
+spin, or apply unchanged to relativistic dynamics.  Thus CRP/CRD organizes
+the kinematics, while the representation and symmetry class select a physical
+generator.
+\end{remark}
+
+\subsection{Phase--amplitude form and quantum flux}
+
+On an open region where the field is nonzero, write
+\begin{align}
+\psi=\sqrt{\rho}\,e^{iS/\hbar},
+\qquad \rho>0.
+\label{eq:madelung_form}
+\end{align}
+Substitution into \eqref{eq:standard_schrodinger} and separation into real and
+imaginary parts gives the Madelung system \cite{Madelung1927}:
+\begin{align}
+\partial_t\rho
++\nabla\cdot\left(\rho\frac{\nabla S}{m}\right)
+&=0,
+\label{eq:madelung_continuity}\\
+\partial_t S
++\frac{|\nabla S|^2}{2m}
++V
+-\frac{\hbar^2}{2m}
+\frac{\Delta\sqrt{\rho}}{\sqrt{\rho}}
+&=0.
+\label{eq:madelung_hj}
+\end{align}
+The probability current is
+\begin{align}
+j
+=\frac{\hbar}{m}\operatorname{Im}(\psi^*\nabla\psi)
+=\rho\frac{\nabla S}{m}.
+\label{eq:quantum_current}
+\end{align}
+
+\subsection{Why squared amplitude connects to probability}
+
+The role of the Born rule in this framework is not to manufacture
+randomness from the pair postulate.  It is the interface between a complex
+state amplitude and the probabilities of mutually exclusive measurement
+outcomes, whose repeated-trial frequencies provide an empirical test.  The
+first part of that interface already has a simple pair-geometric explanation.
+
+\begin{proposition}[Unique rotation-invariant quadratic pair weight]
+\label{prop:quadratic_pair_weight}
+Let $q(b,c)$ be a nonnegative quadratic form on the pair plane, invariant
+under every oriented pair rotation $e^{\theta\Jc}$, and normalized by
+$q(1,0)=1$.  Then
+\begin{align}
+q(b,c)=b^2+c^2=|b+ic|^2.
+\label{eq:quadratic_pair_weight}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Write $q(v)=v^{\mathsf T}Mv$ with $M$ symmetric.  Rotation invariance implies
+$R^{\mathsf T}MR=M$ for every $R=e^{\theta\Jc}$.  The only symmetric matrices
+commuting with all planar rotations are scalar multiples of the identity, so
+$M=\lambda\Id$.  Nonnegativity gives $\lambda\ge0$, and the normalization
+gives $\lambda=1$.
+\end{proof}
+
+Thus the complementary real components naturally provide the positive,
+phase-invariant weight $|\psi|^2$.  A second, operational step is still
+required: measurement outcomes must be assigned normalized, additive
+probabilities.  Born's interpretation made this connection for quantum
+scattering amplitudes \cite{Born1926}.  More generally, Gleason-type results
+show that, under assumptions on probability assignments to mutually exclusive
+quantum alternatives, the Hilbert-space probability rule is strongly
+constrained \cite{Gleason1957,Busch2003}.
+
+\begin{theorem}[Why an additive branch weight is squared norm]
+\label{thm:additive_branch_born_weight}
+Let $\mathcal H$ be a complex Hilbert space of dimension at least two and let
+$w:\mathcal H\to[0,\infty)$ be a continuous branch-weight function satisfying:
+\begin{enumerate}[label=(\roman*)]
+  \item $w(Uv)=w(v)$ for every unitary $U$;
+  \item $w(u+v)=w(u)+w(v)$ whenever $u\perp v$;
+  \item $w(v)=1$ whenever $\|v\|=1$.
+\end{enumerate}
+Then
+\begin{align}
+w(v)=\|v\|^2.
+\label{eq:additive_branch_born_weight}
+\end{align}
+Consequently, if these normalized branch weights are adopted as outcome
+probabilities, then for a normalized state $\psi$ and a finite orthogonal
+projective measurement $\{P_k\}$ with $\sum_kP_k=\Id$ one obtains
+\begin{align}
+p_k=w(P_k\psi)=\|P_k\psi\|^2
+=\langle\psi,P_k\psi\rangle,
+\qquad
+\sum_kp_k=1.
+\label{eq:projective_born_rule}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Unitary invariance gives $w(v)=f(\|v\|)$ for a continuous
+$f:[0,\infty)\to[0,\infty)$.  Given $r,s\ge0$, choose orthogonal unit vectors
+$e_1,e_2$.  Orthogonal additivity gives
+\begin{align}
+f\!\left(\sqrt{r^2+s^2}\right)=f(r)+f(s).
+\end{align}
+Thus $g(x)=f(\sqrt{x})$ is continuous and additive on $[0,\infty)$, so
+$g(x)=cx$.  Unit normalization gives $c=1$, proving
+\eqref{eq:additive_branch_born_weight}.  Since the vectors $P_k\psi$ are
+mutually orthogonal and sum to $\psi$, additivity and normalization give
+\eqref{eq:projective_born_rule}.
+\end{proof}
+
+\begin{remark}[Structural explanation and remaining premise]
+Theorem~\ref{thm:additive_branch_born_weight} explains why the exponent is
+two without assuming a quadratic formula in advance: Hilbert length combines
+by the Pythagorean rule across exclusive orthogonal branches, while their
+probability weights combine by ordinary addition.  Compatibility of those two
+composition laws forces squared norm.  The theorem does not derive why
+physical alternatives form Hilbert-orthogonal subspaces, why probability is
+noncontextual, or why a particular apparatus realizes the projectors
+$P_k$.  Those are the operational premises addressed more generally by
+Gleason-type representation theorems.
+\end{remark}
+
+\begin{remark}[Connection rather than creation]
+The proposition explains why a quadratic weight is selected once positivity,
+phase invariance, and quadratic composition are required.  The operational
+probability interpretation explains what that weight predicts in repeated
+measurements.  Neither statement proves that probability is an ontologically
+fundamental substance; together they explain the mathematical and empirical
+connection
+\begin{align}
+\text{pair amplitude}
+\longrightarrow |\psi|^2
+\longrightarrow \text{normalized outcome probability}.
+\label{eq:born_connection}
+\end{align}
+\end{remark}
+
+\subsection{Why general measurements become POVMs and instruments}
+
+A projective measurement is appropriate for ideal sharp alternatives, but a
+real apparatus may be noisy, unsharp, coarse grained, or coupled to an
+unobserved ancilla.  The minimal probability representation of such an
+apparatus is obtained from mixture linearity and positivity.
+
+\begin{theorem}[Affine positive readouts are effects]
+\label{thm:affine_readout_effect}
+Let $\mathcal H$ be finite dimensional and let
+$p$ assign a number in $[0,1]$ to every density operator.  If $p$ is affine,
+\begin{align}
+p(\lambda\rho+(1-\lambda)\sigma)
+=\lambda p(\rho)+(1-\lambda)p(\sigma),
+\qquad 0\le\lambda\le1,
+\end{align}
+then there is a unique Hermitian operator $E$ such that
+\begin{align}
+p(\rho)=\operatorname{tr}(\rho E).
+\label{eq:effect_probability}
+\end{align}
+The probability bounds for all density operators are equivalent to
+\begin{align}
+0\le E\le\Id.
+\label{eq:effect_bounds}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+In finite dimension, an affine functional on the convex set of density
+operators extends to the trace-one affine hyperplane and is represented by
+the Hilbert--Schmidt pairing with a Hermitian operator $E$.  Density operators
+span the Hermitian operator space, which gives uniqueness.  Evaluating
+\eqref{eq:effect_probability} on every pure state gives
+$0\le\langle\psi,E\psi\rangle\le1$, equivalent to
+\eqref{eq:effect_bounds}.
+\end{proof}
+
+\begin{corollary}[Why normalized outcome readouts form a POVM]
+\label{cor:affine_readouts_povm}
+If a finite family of affine readouts $p_k$ is normalized by
+$\sum_kp_k(\rho)=1$ for every density operator, then unique effects $E_k$
+satisfy
+\begin{align}
+E_k\ge0,
+\qquad
+\sum_kE_k=\Id,
+\qquad
+p_k(\rho)=\operatorname{tr}(\rho E_k).
+\label{eq:povm_probability}
+\end{align}
+Thus $\{E_k\}$ is a positive-operator-valued measure.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:affine_readout_effect} to every outcome.  Normalization
+gives
+$\operatorname{tr}[\rho(\sum_kE_k-\Id)]=0$ for every density operator, hence
+$\sum_kE_k=\Id$.
+\end{proof}
+
+\begin{theorem}[Finite Naimark realization]
+\label{thm:finite_naimark}
+For every finite POVM $\{E_k\}_{k=1}^N$ on $\mathcal H$, define
+\begin{align}
+V\psi
+=\sum_{k=1}^N\sqrt{E_k}\psi\otimes\ket{k}
+\quad\text{in}\quad
+\mathcal H\otimes\mathbb C^N.
+\label{eq:naimark_isometry}
+\end{align}
+Then $V$ is an isometry and, for the pointer projectors
+$\Pi_k=\Id\otimes\ket{k}\bra{k}$,
+\begin{align}
+E_k=V^*\Pi_kV.
+\label{eq:naimark_compression}
+\end{align}
+Hence every finite generalized measurement is the compression of a sharp
+projective measurement on a larger state space \cite{Naimark1943}.
+\end{theorem}
+
+\begin{proof}
+The POVM normalization gives
+\begin{align}
+V^*V=\sum_kE_k=\Id.
+\end{align}
+Projection onto the $k$th pointer sector in
+\eqref{eq:naimark_isometry} gives
+$V^*\Pi_kV=E_k$.
+\end{proof}
+
+The POVM determines outcome probabilities but not the post-measurement state.
+That additional information is carried by a quantum instrument.
+
+\begin{proposition}[Kraus instrument and unitary dilation]
+\label{prop:kraus_instrument_dilation}
+Let $\mathcal H$ be finite dimensional and let $\{M_{k\alpha}\}$ be a finite
+family of operators satisfying
+\begin{align}
+\sum_{k,\alpha}M_{k\alpha}^*M_{k\alpha}=\Id.
+\end{align}
+Define
+\begin{align}
+\mathcal I_k(\rho)
+&=\sum_\alpha M_{k\alpha}\rho M_{k\alpha}^*,
+&
+p_k&=\operatorname{tr}\mathcal I_k(\rho),
+\label{eq:kraus_instrument}\\
+\rho_k&=\frac{\mathcal I_k(\rho)}{p_k}
+\quad(p_k>0).
+\label{eq:conditional_post_measurement_state}
+\end{align}
+Then $\mathcal I_k$ is completely positive and trace nonincreasing, the sum
+$\sum_k\mathcal I_k$ is trace preserving, and the associated POVM effect is
+\begin{align}
+E_k=\sum_\alpha M_{k\alpha}^*M_{k\alpha}.
+\end{align}
+Moreover the isometry
+\begin{align}
+W\psi=\sum_{k,\alpha}M_{k\alpha}\psi\otimes\ket{k,\alpha}
+\label{eq:kraus_isometry}
+\end{align}
+extends, after adjoining a sufficiently large apparatus, to a unitary
+system--apparatus interaction followed by a pointer readout
+\cite{Stinespring1955,Kraus1971}.
+\end{proposition}
+
+\begin{proof}
+The Kraus form is completely positive because tensoring it with an identity
+map preserves the form
+$\sum_\alpha(M_{k\alpha}\otimes\Id)X
+(M_{k\alpha}^*\otimes\Id)$ and therefore positivity.  The normalization gives
+$W^*W=\Id$ and trace preservation after summing over $k$.  The probability
+identity follows by cyclicity of trace.  A finite-dimensional isometry can be
+extended to a unitary after completing orthonormal bases in a sufficiently
+large codomain.
+\end{proof}
+
+\begin{proposition}[Where local phase information goes under decoherence]
+\label{prop:decoherence_overlap_suppression}
+Suppose a unitary premeasurement correlates orthonormal system alternatives
+$\{\ket{s_k}\}$ with normalized apparatus or environment states,
+\begin{align}
+\left(\sum_kc_k\ket{s_k}\right)\ket{A_0}
+\longmapsto
+\sum_kc_k\ket{s_k}\ket{A_k}.
+\label{eq:unitary_premeasurement}
+\end{align}
+The reduced system state is
+\begin{align}
+\rho_S
+=\sum_{k,\ell}
+c_kc_\ell^*\langle A_\ell|A_k\rangle
+\ket{s_k}\bra{s_\ell}.
+\label{eq:decoherence_reduced_state}
+\end{align}
+Thus off-diagonal coherence is suppressed when distinct records become nearly
+orthogonal, and it vanishes in the ideal limit
+$\langle A_\ell|A_k\rangle=\delta_{k\ell}$.
+\end{proposition}
+
+\begin{proof}
+Form the projector onto the final vector in
+\eqref{eq:unitary_premeasurement} and take the partial trace over the
+apparatus.  Each cross term acquires the overlap
+$\langle A_\ell|A_k\rangle$.
+\end{proof}
+
+\begin{theorem}[Interaction commutant selects exact pointer projectors]
+\label{thm:interaction_commutant_pointer}
+Let $H_{\mathrm{int}}$ be a bounded self-adjoint system--environment
+interaction and
+let $P$ be a system projector.  The subspace
+\begin{align}
+(P\mathcal H_S)\otimes\mathcal H_E
+\end{align}
+is preserved by $e^{-itH_{\mathrm{int}}/\hbar}$ for all $t$ and so is its
+orthogonal complement if and only if
+\begin{align}
+[P\otimes\Id,H_{\mathrm{int}}]=0.
+\label{eq:pointer_commutant_condition}
+\end{align}
+Such a projector defines an exact nondemolition pointer sector for the
+interaction.
+\end{theorem}
+
+\begin{proof}
+The two subspaces are simultaneously invariant exactly when
+$P\otimes\Id$ commutes with the unitary group generated by
+$H_{\mathrm{int}}$.  Differentiation at $t=0$ gives
+\eqref{eq:pointer_commutant_condition}; conversely the commutator condition
+implies commutation with every function of $H_{\mathrm{int}}$, including its
+unitary group.
+\end{proof}
+
+\begin{proposition}[Controlled evolution in the eigenbasis of a product coupling]
+\label{prop:product_coupling_pointer_basis}
+Let
+\begin{align}
+H_{\mathrm{int}}=gA\otimes B,
+\qquad
+A=\sum_k a_kP_k,
+\label{eq:product_measurement_coupling}
+\end{align}
+where $A$ is a finite-dimensional nondegenerate self-adjoint operator,
+$B\ne0$ is bounded and self-adjoint, and $g\in\R\setminus\{0\}$.  Then the
+rank-one exact
+pointer projectors are precisely the spectral projectors $P_k$ of $A$.
+Moreover
+\begin{align}
+e^{-itH_{\mathrm{int}}/\hbar}
+=\sum_kP_k\otimes
+e^{-igt a_kB/\hbar},
+\label{eq:controlled_pointer_unitary}
+\end{align}
+so an initial state evolves as
+\begin{align}
+\left(\sum_kc_k\ket{a_k}\right)\ket{E_0}
+\longmapsto
+\sum_kc_k\ket{a_k}\ket{E_k(t)},
+\qquad
+\ket{E_k(t)}=e^{-igt a_kB/\hbar}\ket{E_0}.
+\label{eq:pointer_record_generation}
+\end{align}
+Each eigenstate remains in the same system ray while a superposition becomes
+correlated with the conditional environment states $\ket{E_k(t)}$.  These
+states constitute distinguishable records only when their rays differ; they
+are perfectly distinguishable only when the relevant states are orthogonal.
+\end{proposition}
+
+\begin{proof}
+For a rank-one projector $P$,
+\begin{align}
+[P\otimes\Id,H_{\mathrm{int}}]
+=g[P,A]\otimes B.
+\end{align}
+Since $g\ne0$ and $B\ne0$, this vanishes exactly when $[P,A]=0$.
+Nondegeneracy of $A$
+then makes $P$ one of its spectral projectors.  Functional calculus applied
+to the spectral resolution of $A$ gives
+\eqref{eq:controlled_pointer_unitary} and hence
+\eqref{eq:pointer_record_generation}.
+\end{proof}
+
+\begin{corollary}[The same interaction selects decoherence coordinates]
+\label{cor:pointer_decoherence_coordinates}
+Under Proposition~\ref{prop:product_coupling_pointer_basis}, the reduced
+system state has matrix elements in the $A$ eigenbasis
+\begin{align}
+\langle a_k|\rho_S(t)|a_\ell\rangle
+=c_kc_\ell^*D_{k\ell}(t),
+\qquad
+D_{k\ell}(t)=\langle E_\ell(t)|E_k(t)\rangle.
+\label{eq:pointer_decoherence_factor}
+\end{align}
+Thus the basis that is left nondemolished by the interaction is also the basis
+in which distinguishable environmental records suppress off-diagonal
+coherence.
+\end{corollary}
+
+\begin{proof}
+Apply Proposition~\ref{prop:decoherence_overlap_suppression} to
+\eqref{eq:pointer_record_generation}.
+\end{proof}
+
+\begin{remark}[Why the basis is dynamical rather than absolute]
+The pointer basis is selected by the interaction observable $A$, not by an
+abstract preference for one representation.  If the full Hamiltonian includes
+$H_S\otimes\Id$ with $[H_S,A]\ne0$, the self-dynamics rotates the states that
+the environment attempts to monitor.  Exact stationary pointer projectors
+then need not exist; robust approximate states are selected by the competition
+between self-evolution and decoherence.  This is the setting of
+environment-induced superselection and predictability-based pointer-state
+selection \cite{Zurek1982,PazZurek2000,Zurek2003}.
+\end{remark}
+
+\subsubsection{Redundant records and operational objectivity}
+
+Stability of a pointer basis is not yet classical objectivity.  Several
+observers must be able to recover the same record independently and without
+repeatedly perturbing the system.  The first restriction comes directly from
+unitarity.
+
+\begin{theorem}[Repeatable distinguishable records require orthogonal states]
+\label{thm:repeatable_records_orthogonal}
+Suppose a unitary interaction writes records while leaving two pure system
+states unchanged,
+\begin{align}
+U\ket{\psi}\ket{A_0}
+&=\ket{\psi}\ket{A_\psi},
+&
+U\ket{\phi}\ket{A_0}
+&=\ket{\phi}\ket{A_\phi}.
+\label{eq:repeatable_record_map}
+\end{align}
+Then
+\begin{align}
+\langle\psi|\phi\rangle
+=\langle\psi|\phi\rangle
+\langle A_\psi|A_\phi\rangle.
+\label{eq:record_inner_product_constraint}
+\end{align}
+Consequently, if the apparatus record states carry any distinguishing
+information, so that $|\langle A_\psi|A_\phi\rangle|<1$, the system states
+must be orthogonal.  In particular, perfectly distinguishable repeatable
+records cannot be made for arbitrary nonorthogonal states
+\cite{WoottersZurek1982}.
+\end{theorem}
+
+\begin{proof}
+Unitarity preserves the inner product between the two initial states.  Taking
+the inner product of their two images in
+\eqref{eq:repeatable_record_map} gives
+\eqref{eq:record_inner_product_constraint}.  If the record overlap has
+modulus less than one, the equation forces
+$\langle\psi|\phi\rangle=0$.
+\end{proof}
+
+\begin{definition}[Spectrum-broadcast record]
+\label{def:spectrum_broadcast_record}
+Let $\{\ket{k}\}$ be a pointer basis and let the environment be divided into
+fragments $F_1,\ldots,F_R$.  A state has
+\emph{spectrum-broadcast form} if
+\begin{align}
+\rho_{SF_1\cdots F_R}
+=\sum_kp_k\ket{k}\bra{k}
+\otimes\rho_k^{(1)}\otimes\cdots\otimes\rho_k^{(R)},
+\label{eq:spectrum_broadcast_form}
+\end{align}
+where, for every fragment $r$, distinct records have orthogonal supports,
+\begin{align}
+\rho_k^{(r)}\rho_\ell^{(r)}=0
+\qquad(k\ne\ell).
+\label{eq:broadcast_orthogonal_support}
+\end{align}
+\end{definition}
+
+\begin{theorem}[Why redundant broadcast records are operationally objective]
+\label{thm:broadcast_objectivity}
+For a state of the form \eqref{eq:spectrum_broadcast_form}, each observer with
+access to one fragment $F_r$ has a measurement that identifies $k$ with unit
+conditional probability in the $k$th sector.  Measurements on distinct
+fragments commute, their outcomes agree with probability one, and their
+nonselective action leaves the joint state unchanged.
+\end{theorem}
+
+\begin{proof}
+Orthogonal support gives projectors $Q_k^{(r)}$ satisfying
+\begin{align}
+\operatorname{tr}\!\left(Q_j^{(r)}\rho_k^{(r)}\right)=\delta_{jk}.
+\end{align}
+Projectors belonging to different fragments commute.  In every term of
+\eqref{eq:spectrum_broadcast_form}, all fragment measurements return the same
+label $k$.  Since every $\rho_k^{(r)}$ is already supported in the
+corresponding projector, summing over the outcomes of the local projective
+measurement leaves the state invariant.  This is the nondisturbing consensus
+criterion used in spectrum-broadcast accounts of objectivity
+\cite{KorbiczHorodecki2013}.
+\end{proof}
+
+\begin{proposition}[Branching unitary produces redundant local records]
+\label{prop:branching_redundant_records}
+Consider the pure branching state
+\begin{align}
+\ket{\Psi}
+=\sum_kc_k\ket{k}
+\bigotimes_{r=1}^R\ket{e_k^{(r)}}.
+\label{eq:pure_branching_records}
+\end{align}
+The reduced system coherence is
+\begin{align}
+\langle k|\rho_S|\ell\rangle
+=c_kc_\ell^*
+\prod_{r=1}^R
+\langle e_\ell^{(r)}|e_k^{(r)}\rangle.
+\label{eq:redundant_decoherence_product}
+\end{align}
+If, within every retained fragment, the record states associated with
+different labels are pairwise orthogonal, and at least one discarded fragment
+also has pairwise orthogonal records, then the reduced state of the system and
+retained fragments has spectrum-broadcast form with $p_k=|c_k|^2$ and pure
+fragment records.
+\end{proposition}
+
+\begin{proof}
+Tracing the environment in
+\eqref{eq:pure_branching_records} multiplies each system cross term by the
+product of environmental overlaps, giving
+\eqref{eq:redundant_decoherence_product}.  When tracing the discarded
+fragment, its zero overlap removes every $k\ne\ell$ cross term.  The surviving
+diagonal terms are
+\begin{align}
+\sum_k|c_k|^2\ket{k}\bra{k}
+\otimes
+\bigotimes_{r\in F_{\mathrm{ret}}}
+\ket{e_k^{(r)}}\bra{e_k^{(r)}},
+\end{align}
+which satisfies Definitions~\ref{def:spectrum_broadcast_record} by the assumed
+orthogonality in each retained fragment.
+\end{proof}
+
+\begin{remark}[What redundancy explains]
+Environment fragments act as multiple communication channels carrying the
+same einselected label.  This permits many observers to infer a pointer value
+without direct access to the system, which is the central operational idea of
+quantum Darwinism \cite{Zurek2009,BlumeKohoutZurek2008}.  Redundancy explains
+the accessibility, robustness, and inter-observer agreement of a record.  It
+does not select one term of the global pure state as the uniquely actual term;
+the consensus statement is conditional on the record label present in the
+locally accessible broadcast state.
+\end{remark}
+
+\begin{remark}[CRD interpretation]
+In CRD language, objectivity is not assigned to an isolated scalar.  It is the
+stable recurrence of one relational label across many independently readable
+fragments.  The system value, environmental imprints, and observer readouts
+form a distributed same-label closure.  This supplies a precise candidate for
+``global compensation by many small connections,'' but it does not establish
+the stronger claim that every degree of freedom in the universe participates
+or that the coupling has a universal distance law.
+\end{remark}
+
+\begin{remark}[Decoherence is redistribution, not deletion]
+Equation~\eqref{eq:decoherence_reduced_state} shows that phase coherence is
+not destroyed in the total pure state; it becomes encoded in system--apparatus
+correlations and is unavailable to a local system-only readout.  Decoherence
+therefore explains effective diagonalization and stable pointer records
+\cite{Zurek1981}.  It does not by itself derive the Born rule, select one
+actual outcome, or settle the interpretation of the conditional state.
+\end{remark}
+
+\begin{corollary}[Continuous total evolution and conditional apparent jump]
+\label{cor:conditional_apparent_jump}
+If the dilation unitary $U(t)$ is strongly continuous, the total
+system--apparatus state evolves continuously.  The outcome-conditioned map
+\begin{align}
+\rho\longmapsto
+\frac{\mathcal I_k(\rho)}{\operatorname{tr}\mathcal I_k(\rho)}
+\end{align}
+is instead a normalized update after the record $k$ is specified.  Therefore
+an abrupt change of the conditional description does not, by itself, imply a
+discontinuous jump of the unconditioned total state.
+\end{corollary}
+
+\begin{remark}[CRD interpretation boundary]
+This separation is compatible with the CRD one-step principle: continuous
+pair evolution can create correlations with an apparatus, while conditioning
+on a classical record specifies one branch for subsequent prediction.  It
+remains open whether branch selection is merely informational, emergent, or
+an additional ontic dynamics.  The unitary dilation formalism alone does not
+decide among those possibilities.
+\end{remark}
+
+\begin{remark}[Superposition formalism versus monadic interpretation]
+\label{rem:superposition_monadic_boundary}
+The experimentally supported content of superposition is the linear
+combination rule together with phase-sensitive interference and coherence.
+It does not by itself establish that one isolated object, understood as a
+primitive monad, literally possesses several mutually exclusive classical
+properties at once.  Treating a state vector as the complete state of one
+system is a successful formal convention; assigning that convention a
+monadic ontology is an additional interpretive step.
+
+The CRP does not reject Hilbert-space superposition.  It instead proposes that
+the complex state may be a compressed coordinate for an internally
+complementary relation and, at higher levels, for relations among phase
+amplitudes.  On this reading, a coherent sum represents a phase-sensitive
+relation among alternatives, whereas an incoherent mixture represents the
+loss of the corresponding off-diagonal relations.  Standard interference
+experiments distinguish these two mathematical cases but do not decide
+whether the underlying primitive is monadic or relational.  The two
+ontologies become experimentally distinguishable only when the relational
+model adds a dynamical term, such as the feedback source tested by
+Proposition~\ref{prop:feedback_holonomy_rate}.  Proposition~
+\ref{prop:coherence_reconstructs_ray} makes the compression statement exact:
+the family of pairwise amplitude relations determines the usual pure-state
+ray up to its declared physically redundant common phase.
+\end{remark}
+
+\subsubsection{Conditional macroscopic connection and division of labor}
+
+The macroscopic connection established here is operational rather than a
+complete derivation of classical mechanics.  Within the stated Hilbert-space
+model, the chain is
+\begin{align}
+\text{microscopic phase amplitudes}
+&\longrightarrow \text{system--environment correlation}
+\longrightarrow \text{local decoherence},
+\notag\\
+\text{local decoherence}
+&\longrightarrow \text{stable pointer sectors}
+\longrightarrow \text{redundant records},
+\notag\\
+\text{redundant records}
+&\longrightarrow \text{shared macroscopic readout}.
+\label{eq:conditional_macro_chain}
+\end{align}
+It explains how a stable and multiply accessible record structure can arise
+from an underlying complex correlation state without deleting the global
+relative-phase information.  It does not by itself derive classical
+trajectories, thermodynamic irreversibility, or the occurrence of one uniquely
+actual outcome.
+
+Broader projections from an assumed phase-amplitude field to conservative,
+hydrodynamic, dissipative, and pattern-forming equation classes are developed
+in the companion bridge manuscripts \cite{YoshidaPhase00,YoshidaPhase00B}.
+Measurement-selection and decoherence closures are explored separately as
+phenomenological, rejectable proposals
+\cite{YoshidaPhase06,YoshidaPhase07}.  Those manuscripts begin from a complex
+phase-amplitude field and therefore do not prove the CRP.  The logical division
+of labor is instead
+\begin{align}
+\text{CRP/CRD pair foundation}
+&\longrightarrow \text{phase-amplitude bridge},
+\notag\\
+\text{phase-amplitude bridge}
+&\longrightarrow \text{domain-specific micro/macro closure}.
+\label{eq:project_division_of_labor}
+\end{align}
+Accordingly, the present paper retains only the structural interface needed
+for this chain and does not reproduce every macroscopic closure developed in
+the companion series.
+
+\section{Relation-Preserving Compression Hierarchy}
+
+The note \emph{Phase Amplitude} proposes a recursive architecture in which a
+complementary pair becomes one complex amplitude and several such amplitudes
+then generate a higher-level relation.  The part of this proposal that is
+canonical can be expressed by the coherence matrix.
+
+\begin{definition}[Relational state as an equivalence class]
+\label{def:relational_state_equivalence}
+Let $\mathcal X$ be a representative state space and let
+$\mathfrak R:\mathcal X\to\mathcal Y$ record the relations retained at a
+given descriptive level.  Define
+\begin{align}
+x\sim_{\mathfrak R}y
+\quad\Longleftrightarrow\quad
+\mathfrak R(x)=\mathfrak R(y).
+\label{eq:relational_state_equivalence}
+\end{align}
+The relational state is the equivalence class
+$[x]_{\mathfrak R}$ rather than a preferred representative.  Information
+removed by the equivalence is gauge only when all allowed observations and
+dynamics factor through $\mathfrak R$; otherwise the map is a physical coarse
+graining.
+\end{definition}
+
+\begin{definition}[Phase-amplitude relation matrix]
+For amplitudes
+\begin{align}
+\psi_i=r_i e^{i\theta_i},
+\qquad i=1,\ldots,N,
+\end{align}
+define
+\begin{align}
+\Gamma_{ij}=\psi_i^*\psi_j
+=r_ir_j e^{i(\theta_j-\theta_i)}.
+\label{eq:coherence_relation_matrix}
+\end{align}
+\end{definition}
+
+\begin{proposition}[Invariant relational content of an amplitude family]
+\label{prop:coherence_relation_matrix}
+The matrix $\Gamma$ is Hermitian, positive semidefinite, and has rank at most
+one.  It is invariant under the common pair-frame rotation
+\begin{align}
+\psi_i\longmapsto e^{i\chi}\psi_i.
+\end{align}
+Its diagonal entries are the individual quadratic weights $r_i^2$, while its
+off-diagonal entries contain relative phase and pairwise coherence.  For every
+Hermitian relation kernel $M$, the quadratic readout
+\begin{align}
+O_M=\psi^*M\psi
+\label{eq:quadratic_relation_readout}
+\end{align}
+depends only on these pairwise products.
+\end{proposition}
+
+\begin{proof}
+Writing $\Gamma=\overline\psi\,\psi^{\mathsf T}$ gives
+$z^*\Gamma z=|\sum_j\psi_jz_j|^2\ge0$, and shows that the image has dimension
+at most one.  Hermiticity and common-phase invariance follow directly from
+\eqref{eq:coherence_relation_matrix}.  Expanding
+\eqref{eq:quadratic_relation_readout} gives a linear combination of
+$\psi_i^*\psi_j$.
+\end{proof}
+
+\begin{proposition}[Pairwise relations reconstruct the pure-state ray]
+\label{prop:coherence_reconstructs_ray}
+Let $\psi,\varphi\in\mathbb C^N$ be unit vectors.  If
+\begin{align}
+\psi_i^*\psi_j=\varphi_i^*\varphi_j
+\qquad\text{for all }i,j,
+\label{eq:equal_coherence_relations}
+\end{align}
+then there is a common phase $\chi\in\R$ such that
+\begin{align}
+\varphi=e^{i\chi}\psi.
+\label{eq:ray_reconstruction}
+\end{align}
+Consequently, the projective pure state $[\psi]$ and its full coherence matrix
+$\Gamma$ contain exactly the same information relative to the chosen basis.
+\end{proposition}
+
+\begin{proof}
+Choose $k$ with $\psi_k\ne0$.  Equality of the diagonal entries gives
+$|\varphi_k|=|\psi_k|$, so
+$\varphi_k=e^{i\chi}\psi_k$ for some $\chi$.  For every $j$,
+\eqref{eq:equal_coherence_relations} with indices $(k,j)$ gives
+\begin{align}
+\psi_k^*\psi_j
+=\varphi_k^*\varphi_j
+=e^{-i\chi}\psi_k^*\varphi_j.
+\end{align}
+Division by $\psi_k^*$ yields
+$\varphi_j=e^{i\chi}\psi_j$.
+\end{proof}
+
+\begin{remark}[Superposition as relation-preserving compression]
+\label{rem:superposition_relational_compression}
+For a chosen alternative basis, the two descriptions
+\begin{align}
+\psi=\sum_i\psi_i e_i
+\qquad\text{and}\qquad
+\Gamma_{ij}=\psi_i^*\psi_j
+\end{align}
+are therefore equivalent up to global phase.  The state vector is
+algebraically one object, but it losslessly packages the relative magnitudes
+and phases of many components.  In this precise sense, Hilbert-space
+superposition can be read as a relation-preserving compression rather than as
+evidence for a primitive isolated monad.
+
+This structure mirrors
+\begin{align}
+(b,c)\longmapsto b+ic
+\end{align}
+in the minimal CRD pair: two relational coordinates are represented by one
+complex symbol without erasing their internal exchange.  The constructions
+are not yet identical derivations.  A general Hilbert state requires a chosen
+space of alternatives, its inner product, and linear composition rules, none
+of which follows from the signed pair alone.  What is established here is the
+shared compression architecture, not the historical claim that unconscious
+monism uniquely caused quantum linearity.
+\end{remark}
+
+\begin{definition}[Exact and lossy relational compression]
+\label{def:relational_compression}
+For the unit sphere $S(\mathbb C^N)$, define the exact relational compression
+\begin{align}
+\mathfrak C_N:
+S(\mathbb C^N)/U(1)
+&\longrightarrow
+\{\Gamma\succeq0:
+\operatorname{rank}\Gamma=1,\ \operatorname{tr}\Gamma=1\},
+\notag\\
+\mathfrak C_N([\psi])_{ij}
+&=\psi_i^*\psi_j.
+\label{eq:exact_relational_compression}
+\end{align}
+A subsequent map is called \emph{relation preserving} on a class of states if
+it is injective there modulo the declared gauge equivalence.  It is called
+\emph{lossy} if distinct gauge-inequivalent relational states have the same
+output.
+\end{definition}
+
+\begin{theorem}[Reversible global-phase compression and irreversible complete dephasing]
+\label{thm:exact_and_lossy_compression}
+The map $\mathfrak C_N$ in
+\eqref{eq:exact_relational_compression} is a bijection.  By contrast, for
+$N\ge2$ the diagonal reduction
+\begin{align}
+\operatorname{Diag}(\Gamma)
+=\operatorname{diag}(\Gamma_{11},\ldots,\Gamma_{NN})
+\label{eq:diagonal_relational_reduction}
+\end{align}
+is lossy: it preserves the component weights but removes the off-diagonal
+relative-phase relations.
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{prop:coherence_reconstructs_ray} proves injectivity of
+$\mathfrak C_N$.  Every positive semidefinite rank-one matrix of trace one can
+be written as $uu^*$ for a unit vector $u$; setting $\psi=\overline u$ gives
+$uu^*=\overline\psi\,\psi^{\mathsf T}$, proving surjectivity.  For lossiness,
+take
+\begin{align}
+\psi=\frac{1}{\sqrt2}(1,1),
+\qquad
+\varphi=\frac{1}{\sqrt2}(1,i).
+\end{align}
+They are not related by a common phase and have different coherence matrices,
+but both diagonal reductions equal
+$\operatorname{diag}(1/2,1/2)$.
+\end{proof}
+
+In a fixed alternative basis, $\operatorname{Diag}$ is the matrix form of the
+ideal complete-dephasing channel
+\begin{align}
+\mathcal E_{\mathrm{deph}}(X)
+=\sum_i P_iXP_i.
+\label{eq:complete_dephasing_channel}
+\end{align}
+The reduced description is irreversible because the removed off-diagonal
+entries cannot be reconstructed from its output.  This does not contradict
+unitarity of a larger system--environment state: as shown earlier, ordinary
+decoherence can transfer those relations into inaccessible correlations
+rather than destroy them globally.
+
+\begin{definition}[Relational compression hierarchy]
+\label{def:relational_compression_hierarchy}
+A \emph{relational compression hierarchy} consists of level states
+$P_\ell$, relation maps $\mathfrak R_\ell$, and promotion maps
+$\mathfrak Q_\ell$ arranged as
+\begin{align}
+P_\ell
+\xmapsto{\ \mathfrak R_\ell\ }
+R_\ell
+\xmapsto{\ \mathfrak Q_\ell\ }
+P_{\ell+1}.
+\label{eq:relational_compression_ladder}
+\end{align}
+The level is exact when the composite is relation preserving modulo its
+declared gauge, and coarse grained when it is lossy.  It is endogenously
+closed when $P_{\ell+1}$ belongs to an already admissible CRD state type and
+$\mathfrak Q_\ell$ is part of the stated model rather than an externally added
+converter.
+\end{definition}
+
+\begin{proposition}[A closure map is required for recursive promotion]
+\label{prop:closure_map_required}
+Let $\mathfrak R_\ell:\mathcal X_\ell\to\mathcal Y_\ell$ be a relation map,
+and suppose the next dynamics is defined on a state space
+$\mathcal X_{\ell+1}$.  Unless
+$\mathcal Y_\ell$ is already an admissible subset of
+$\mathcal X_{\ell+1}$ with a declared interpretation, the recursive
+composition is undefined until a promotion map
+\begin{align}
+\mathfrak Q_\ell:
+\mathcal Y_\ell\longrightarrow\mathcal X_{\ell+1}
+\label{eq:closure_promotion_map}
+\end{align}
+is specified.  If $\mathfrak Q_\ell$ is non-injective on the image of
+$\mathfrak R_\ell$ modulo the declared gauge, the promotion is irreversible
+at that descriptive level.
+\end{proposition}
+
+\begin{proof}
+The output of $\mathfrak R_\ell$ lies in $\mathcal Y_\ell$, whereas the next
+evolution accepts inputs in $\mathcal X_{\ell+1}$.  Without an inclusion or a
+map between these types, their composition is not defined.  Non-injectivity
+identifies two inequivalent relation states and therefore prevents
+reconstruction of the relation state from the promoted output.  If the
+preceding relation map was itself exact, reconstruction of the preceding
+state modulo gauge is then also impossible.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=11mm and 12mm,
+  state/.style={
+    draw,
+    rounded corners,
+    align=center,
+    minimum height=11mm,
+    text width=25mm,
+    font=\small
+  },
+  relation/.style={
+    draw,
+    rounded corners,
+    align=center,
+    minimum height=11mm,
+    text width=29mm,
+    fill=black!4,
+    font=\small
+  },
+  arrow/.style={-{Latex[length=2.2mm]},thick},
+  biarrow/.style={{Latex[length=2.2mm]}-{Latex[length=2.2mm]},thick}
+]
+\node[state] (pair) {$P_0=(b,c)$\\complementary pair};
+\node[state,right=of pair] (amplitude) {$P_1=\psi=b+ic$\\complex coordinate};
+\node[relation,right=of amplitude] (coherence)
+  {$R_1=\Gamma$\\$\Gamma_{ij}=\psi_i^*\psi_j$};
+\node[state,right=of coherence] (next)
+  {$P_2=\mathfrak Q_1(\Gamma)$\\next-level state};
+\node[relation,below=of coherence] (diagonal)
+  {$\operatorname{Diag}(\Gamma)$\\weights only};
+
+\draw[biarrow] (pair) -- node[above,font=\scriptsize,fill=white,inner sep=1pt]
+  {coordinates} (amplitude);
+\draw[biarrow] (amplitude) -- node[above,font=\scriptsize,fill=white,inner sep=1pt]
+  {exact (mod $U(1)$)} (coherence);
+\draw[arrow] (coherence) -- node[above,font=\scriptsize,fill=white,inner sep=1pt]
+  {$\mathfrak Q_1$} (next);
+\draw[arrow,dashed] (coherence) -- node[right,font=\scriptsize,align=left]
+  {$\operatorname{Diag}$\\lossy} (diagonal);
+\end{tikzpicture}
+\caption{Relation-preserving compression hierarchy.  The first two horizontal
+arrows preserve the internal relation, up to the declared common-phase gauge.
+The promotion map must be specified by the CRD model and may be exact or
+lossy.  The dashed branch displays irreversible diagonal coarse graining.}
+\label{fig:relation_preserving_compression_hierarchy}
+\end{figure}
+
+For the construction in this paper, the first levels may be displayed as
+\begin{align}
+P_0=(b,c)
+&\longmapsto
+P_1=b+ic,
+\notag\\
+\{\psi_i\}_{i=1}^N
+&\xmapsto{\ \mathfrak C_N\ }
+R_1=\Gamma,
+\notag\\
+\Gamma
+&\xmapsto{\ \mathfrak Q_1\ }
+P_2.
+\label{eq:CRD_compression_levels}
+\end{align}
+The first arrow is a change from two real coordinates to one complex
+coordinate and loses no information.  The second loses only the common
+$U(1)$ phase, which is the declared gauge equivalence.  The promotion
+$\mathfrak Q_1$ is additional closure data: neither the coherence matrix nor
+the CRP uniquely selects how amplitudes are grouped, weighted, or converted
+into the next effective state.  Complete dephasing is instead represented by
+$\operatorname{Diag}$ and is genuinely lossy because it removes the off-diagonal
+relations.
+
+Thus the hierarchy
+\begin{align}
+(b,c)
+\longmapsto\psi,
+\qquad
+\boldsymbol\psi=(\psi_1,\ldots,\psi_N)^{\mathsf T}
+\longmapsto\Gamma=(\psi_i^*\psi_j)_{i,j}
+\longmapsto O
+\label{eq:phase_amplitude_hierarchy}
+\end{align}
+is mathematically well defined.  Iterating it to a new effective complex
+amplitude requires an explicit promotion map at every level.  Such a map may
+be relation preserving or lossy; it is not automatically a coarse graining.
+The minimal pair structure permits recursion but does not uniquely determine
+the grouping, weights, retained information, or physical scale of the next
+level.
+
+\section{Why Canonical Uncertainty Holds: Exact Connection and Boundary}
+
+The purpose of this section is not to derive a new uncertainty principle
+from the CRP.  It is to explain, in the phase-amplitude language of the paper,
+why the standard canonical uncertainty relation holds once the usual quantum
+state space and observables have been specified.  The decisive structure is
+not the mere existence of two components, but the impossibility of assigning
+simultaneously sharp values to a noncommuting pair of observables.
+
+\begin{theorem}[Robertson--Schr\"odinger inequality]
+\label{thm:robertson_schrodinger}
+Let $A$ and $B$ be self-adjoint observables and let $\psi$ be a normalized
+state in $\operatorname{Dom}(AB)\cap\operatorname{Dom}(BA)$.  With
+$\widetilde A=A-\langle A\rangle$ and
+$\widetilde B=B-\langle B\rangle$,
+\begin{align}
+(\Delta A)^2(\Delta B)^2
+\ge
+\frac14\left|\left\langle[A,B]\right\rangle\right|^2
++\frac14
+\left|\left\langle
+\{\widetilde A,\widetilde B\}
+\right\rangle\right|^2.
+\label{eq:robertson_schrodinger}
+\end{align}
+The Robertson bound is obtained by dropping the nonnegative covariance term
+\cite{Robertson1929,Schrodinger1930}.
+\end{theorem}
+
+\begin{proof}
+Apply Cauchy--Schwarz to the two Hilbert-space vectors
+$\widetilde A\psi$ and $\widetilde B\psi$.  The real and imaginary parts of
+$\langle\widetilde A\psi,\widetilde B\psi\rangle$ are, respectively,
+$\frac12\langle\{\widetilde A,\widetilde B\}\rangle$ and
+$\frac{1}{2i}\langle[A,B]\rangle$.
+\end{proof}
+
+\begin{corollary}[CRD complex exchange is compatible with canonical uncertainty]
+\label{cor:CRD_canonical_uncertainty}
+On the real Hilbert representation of a CRD pair, let $\Jc$ be the orthogonal
+complex structure.  If two self-adjoint, complex-linear observables $Q$ and
+$P$ have a common invariant dense domain
+$\mathcal D\subseteq\operatorname{Dom}(QP)\cap\operatorname{Dom}(PQ)$ and
+additionally satisfy, on $\mathcal D$,
+\begin{align}
+[Q,P]=\hbar\Jc,
+\label{eq:real_canonical_commutator}
+\end{align}
+then, after identifying $\Jc$ with multiplication by $i$,
+\begin{align}
+\Delta Q\,\Delta P\ge\frac{\hbar}{2}.
+\label{eq:canonical_uncertainty}
+\end{align}
+for every normalized $\psi\in\mathcal D$.
+\end{corollary}
+
+\begin{proof}
+Equation \eqref{eq:real_canonical_commutator} becomes
+$[Q,P]=i\hbar\Id$ in the complex representation.  Apply
+Theorem~\ref{thm:robertson_schrodinger} and omit its covariance term.
+\end{proof}
+
+The canonical commutator need not be inserted without motivation.  It is
+forced once position is required to transform covariantly under continuous
+spatial translations and momentum is defined as their generator.
+
+\begin{theorem}[Translation covariance forces the canonical commutator]
+\label{thm:translation_forces_commutator}
+Let $Q$ be a self-adjoint position observable on the CRD complex Hilbert
+space, and let $U(a)$ be a strongly continuous unitary representation of
+one-dimensional translations satisfying
+\begin{align}
+U(a)^*QU(a)=Q+a\Id.
+\label{eq:position_translation_covariance}
+\end{align}
+Write its self-adjoint generator $P$ in the real pair representation as
+\begin{align}
+U(a)=\exp\left(-\frac{a}{\hbar}\Jc P\right),
+\label{eq:real_translation_generator}
+\end{align}
+where $P$ commutes with $\Jc$.  Then, on a common invariant core,
+\begin{align}
+[Q,P]=\hbar\Jc.
+\label{eq:translation_derived_commutator}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Differentiate \eqref{eq:position_translation_covariance} at $a=0$.  Using
+\eqref{eq:real_translation_generator} gives
+\begin{align}
+\Id
+=\frac{1}{\hbar}\Jc(PQ-QP)
+=-\frac{1}{\hbar}\Jc[Q,P].
+\end{align}
+Multiplication by $\Jc$ and $\Jc^2=-\Id$ yields
+\eqref{eq:translation_derived_commutator}.
+\end{proof}
+
+\begin{proposition}[Why simultaneous sharpness is impossible]
+\label{prop:no_simultaneous_sharpness}
+Under the hypotheses of Corollary~\ref{cor:CRD_canonical_uncertainty}, no
+normalized state in the common operator domain can satisfy both
+\begin{align}
+\Delta Q=0,
+\qquad
+\Delta P=0.
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Zero variance would imply
+$Q\psi=\langle Q\rangle\psi$ and
+$P\psi=\langle P\rangle\psi$.  The expectation of their commutator would then
+be zero.  The canonical relation instead gives
+\begin{align}
+\langle[Q,P]\rangle=i\hbar,
+\end{align}
+a contradiction.
+\end{proof}
+
+The corollary separates two logically different inputs.  Pair exchange
+supplies the operation playing the role of $i$; canonical quantization
+supplies the observables, their commutator, and the scale $\hbar$.  Therefore
+$\Jc^2=-\Id$ alone is not the reason uncertainty holds.  Once the canonical
+commutator is present, the reason is geometric: the two centered state
+directions $(Q-\langle Q\rangle)\psi$ and
+$(P-\langle P\rangle)\psi$ have a fixed nonzero antisymmetric component and
+therefore cannot both have zero Hilbert norm.
+
+\begin{remark}[Conditional root explanation if the CRP is ontic]
+\label{rem:ontic_uncertainty_explanation}
+Assume, beyond the formal postulate, that the CRP is a true statement about
+primitive physical states; that its oriented norm-preserving exchange gives
+the physical complex structure $\Jc$; and that physical position is covariant
+under continuous translations generated by $P$.  Then the uncertainty formula
+has the following relational explanation.
+
+For a normalized state, set
+\begin{align}
+u=(Q-\langle Q\rangle)\psi,
+\qquad
+v=(P-\langle P\rangle)\psi.
+\end{align}
+Their lengths are $\|u\|=\Delta Q$ and $\|v\|=\Delta P$, while translation
+covariance fixes their oriented antisymmetric component to
+\begin{align}
+\left|\operatorname{Im}\langle u,v\rangle\right|
+=\frac12\left|
+\frac{1}{i}\langle[Q,P]\rangle
+\right|
+=\frac{\hbar}{2}.
+\label{eq:primitive_relational_area}
+\end{align}
+Cauchy--Schwarz says that the area component cannot exceed the product of the
+two lengths.  Hence
+\begin{align}
+\Delta Q\,\Delta P
+=\|u\|\|v\|
+\ge\frac{\hbar}{2}.
+\end{align}
+On this conditional reading, uncertainty holds because the canonical pair
+carries a nonzero oriented symplectic component.  Making both dispersions zero
+would collapse both centered directions and erase that component,
+contradicting the translation-exchange relation.  This is a geometric and
+algebraic statement; it is not, without additional global data, a topological
+quantization theorem.  The factor $1/2$ comes from decomposing
+the two-direction inner product into symmetric and antisymmetric parts, while
+$\hbar$ fixes the physical conversion scale between translation and pair
+rotation.  The numerical values $(1,-1)$ do not themselves determine
+$\hbar$.
+\end{remark}
+
+\begin{remark}[The form of the commutator does not fix its scale]
+\label{rem:commutator_scale}
+More generally, for any positive action scale $\kappa$, the convention
+\begin{align}
+U(a)=\exp\left(-\frac{a}{\kappa}\Jc P\right)
+\end{align}
+together with position covariance gives
+\begin{align}
+[Q,P]=\kappa\Jc,
+\qquad
+\Delta Q\,\Delta P\ge\frac{\kappa}{2}.
+\end{align}
+Symmetry fixes the central form of the relation but does not determine the
+numerical value of $\kappa$.  Identifying $P$ with physically calibrated
+momentum and matching translation phase to experiment selects
+$\kappa=\hbar$.  Its numerical value changes with the unit of action, while
+dimensionless phases and ratios of physical actions to $\hbar$ do not.  This
+scale is not produced by taking a real part or by introducing dissipation.
+\end{remark}
+
+There is, however, a direct and useful amplitude--phase decomposition of the
+position--momentum bound.  It shows exactly how localization of amplitude and
+variation of phase flow contribute.
+
+\begin{theorem}[Momentum variance in amplitude--phase variables]
+\label{thm:amplitude_phase_uncertainty}
+Let $\psi\in L^2(\R)$ be normalized, sufficiently smooth and decaying, and
+write
+\begin{align}
+\psi(x)=\sqrt{\rho(x)}e^{iS(x)/\hbar},
+\qquad \rho>0.
+\end{align}
+For $X=x$ and $P=-i\hbar\partial_x$,
+\begin{align}
+(\Delta P)^2
+=\operatorname{Var}_{\rho}(S')
++\frac{\hbar^2}{4}I_F(\rho),
+\qquad
+I_F(\rho)=\int_{\R}\frac{(\rho')^2}{\rho}\,dx.
+\label{eq:momentum_variance_phase_fisher}
+\end{align}
+Moreover,
+\begin{align}
+(\Delta X)^2I_F(\rho)\ge1,
+\label{eq:fisher_cramer_rao}
+\end{align}
+and consequently
+\begin{align}
+\Delta X\,\Delta P\ge\frac{\hbar}{2}.
+\label{eq:amplitude_phase_kennard}
+\end{align}
+Equality holds for a Gaussian amplitude with constant phase gradient.  This
+is the position--momentum inequality first obtained in wave mechanics by
+Kennard \cite{Kennard1927}.
+\end{theorem}
+
+\begin{proof}
+Direct differentiation gives
+\begin{align}
+P\psi=e^{iS/\hbar}
+\left(\sqrt\rho\,S'-i\hbar\partial_x\sqrt\rho\right).
+\end{align}
+The two terms are pointwise orthogonal in their real--imaginary quadratures,
+so
+\begin{align}
+\langle P\rangle&=\int\rho S'\,dx,\\
+\langle P^2\rangle
+&=\int\rho(S')^2\,dx
++\frac{\hbar^2}{4}\int\frac{(\rho')^2}{\rho}\,dx,
+\end{align}
+which proves \eqref{eq:momentum_variance_phase_fisher}.  If
+$\mu=\int x\rho\,dx$, integration by parts gives
+\begin{align}
+1=-\int(x-\mu)\rho'\,dx.
+\end{align}
+Cauchy--Schwarz yields \eqref{eq:fisher_cramer_rao}.  Dropping the nonnegative
+phase-gradient variance in \eqref{eq:momentum_variance_phase_fisher} then
+gives \eqref{eq:amplitude_phase_kennard}.
+\end{proof}
+
+The formula supplies the complementary wave-space explanation of the same
+fact.  A state with narrow spatial amplitude necessarily has a large amplitude
+gradient and therefore a large Fisher contribution to momentum variance, even
+when its phase gradient is constant.  A nonuniform phase flow adds the
+independent term $\operatorname{Var}_{\rho}(S')$.  Equivalently, spatial
+localization requires a broad superposition of wave numbers rather than one
+sharp plane-wave momentum.  Thus uncertainty is not caused by a discontinuous
+jump, observation disturbance alone, or Born probability.  It expresses the
+geometry of one state represented in two incompatible canonical readout
+structures.  There is also no universal formula
+$\Delta\rho\,\Delta\theta\ge\text{constant}$: phase is periodic and a global
+self-adjoint phase operator is not available in every quantum system.
+
+\section{Self-Adjoint Readouts Retain Relative Phase}
+
+Self-adjointness should not be described as a projection onto one ``real
+half'' of a complex state.  It ensures that an observable has real spectral
+values and real expectation values on its domain.  Those real values are
+computed from the full complex state and may depend essentially on relative
+phase.
+
+\begin{proposition}[Real observable values can encode both phase quadratures]
+\label{prop:self_adjoint_phase_readout}
+Let
+\begin{align}
+|\psi_\phi\rangle
+=\frac{1}{\sqrt2}
+\left(|0\rangle+e^{i\phi}|1\rangle\right),
+\end{align}
+and let
+\begin{align}
+X=|0\rangle\langle1|+|1\rangle\langle0|,
+\qquad
+Y=-i|0\rangle\langle1|+i|1\rangle\langle0|.
+\end{align}
+Both $X$ and $Y$ are self-adjoint with real outcomes $\pm1$, but
+\begin{align}
+\langle X\rangle_{\psi_\phi}=\cos\phi,
+\qquad
+\langle Y\rangle_{\psi_\phi}=\sin\phi.
+\label{eq:self_adjoint_phase_quadratures}
+\end{align}
+Thus two real-valued readout settings recover the two quadratures of the
+relative phase.
+\end{proposition}
+
+\begin{proof}
+Direct substitution gives
+$X|\psi_\phi\rangle=(e^{i\phi}|0\rangle+|1\rangle)/\sqrt2$ and the analogous
+expression for $Y|\psi_\phi\rangle$.  Taking the inner products yields
+\eqref{eq:self_adjoint_phase_quadratures}.
+\end{proof}
+
+Only a common global phase is absent from all such expectation values.  A
+relative phase is not hidden by self-adjointness; it is redistributed among
+the probabilities of different measurement bases.  Likewise, the variance
+$\langle A^2\rangle-\langle A\rangle^2$ is real because $A$ is self-adjoint,
+but it still depends on the full state.  Measurement-induced dissipation may
+occur in a particular apparatus or open-system model, but it is not the
+mathematical origin of self-adjoint observables or of the canonical
+uncertainty bound.
+
+\section{One-Step Propagation and Probabilistic Compression}
+
+The phrase ``a phenomenon advances only one step'' is used here as a locality
+principle, not as the assertion that a system chooses exactly one classical
+neighbor at each instant.
+
+\begin{definition}[One-step relational evolution]
+Let the admissible states be vertices of a graph with neighbor relation
+$j\sim k$.  A continuous-time pair amplitude obeys a one-step evolution if
+its infinitesimal update at vertex $j$ depends only on $j$ and its directly
+connected neighbors.  Define the graph Laplacian by
+\begin{align}
+(L\psi)_j=\sum_{k\sim j}(\psi_j-\psi_k).
+\label{eq:graph_laplacian}
+\end{align}
+A standard reversible nearest-neighbor evolution is
+\begin{align}
+i\hbar\dot\psi_j
+=V_j\psi_j+\kappa(L\psi)_j,
+\qquad \kappa>0.
+\label{eq:one_step_lattice}
+\end{align}
+\end{definition}
+
+Equation~\eqref{eq:one_step_lattice} permits amplitude to flow through every
+allowed adjacent channel, but contains no direct update from a disconnected
+state.  Its short-time expansion is
+\begin{align}
+\psi_j(t+\delta t)
+=\psi_j(t)
+-\frac{i\delta t}{\hbar}
+\left(
+V_j\psi_j(t)
++\kappa\sum_{k\sim j}
+[\psi_j(t)-\psi_k(t)]
+\right)
++O(\delta t^2).
+\label{eq:one_step_expansion}
+\end{align}
+Thus the Taylor expansion of a finite change is assembled from successive
+applications of the local generator rather than from a direct generator
+matrix element across absent intermediate connections.
+
+\begin{proposition}[Conservation of total pair weight]
+\label{prop:lattice_norm_conservation}
+On a finite undirected graph, assume $V_j\in\R$.  Every solution of
+\eqref{eq:one_step_lattice} satisfies
+\begin{align}
+\dv{}{t}\sum_j|\psi_j(t)|^2=0.
+\label{eq:lattice_norm_conservation}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+The graph Laplacian is self-adjoint because the neighbor relation is
+symmetric, and multiplication by the real function $V_j$ is self-adjoint.
+Thus $H=V+\kappa L$ is self-adjoint.  Using
+$\dot\psi=-iH\psi/\hbar$ gives
+\begin{align}
+\dv{}{t}\langle\psi,\psi\rangle
+=\frac{i}{\hbar}\langle H\psi,\psi\rangle
+-\frac{i}{\hbar}\langle\psi,H\psi\rangle
+=0.
+\end{align}
+\end{proof}
+
+\begin{proposition}[Antisymmetric edge flux and exact local balance]
+\label{prop:weighted_graph_flux}
+Let the one-step equation be generalized to an undirected weighted graph:
+\begin{align}
+i\hbar\dot\psi_j
+=V_j\psi_j+
+\sum_{k\sim j}\kappa_{jk}(\psi_j-\psi_k),
+\qquad
+\kappa_{jk}=\kappa_{kj}\ge0,
+\quad V_j\in\R.
+\label{eq:weighted_one_step}
+\end{align}
+For the vertex weight $\rho_j=|\psi_j|^2$, define the oriented edge flux
+\begin{align}
+J_{j\to k}
+=\frac{2\kappa_{jk}}{\hbar}
+\operatorname{Im}(\psi_j^*\psi_k).
+\label{eq:edge_flux}
+\end{align}
+Then
+\begin{align}
+J_{j\to k}=-J_{k\to j},
+\qquad
+\dot\rho_j+\sum_{k\sim j}J_{j\to k}=0.
+\label{eq:vertex_continuity}
+\end{align}
+For every set of vertices $R$,
+\begin{align}
+\dv{}{t}\sum_{j\in R}\rho_j
+=-\sum_{\substack{j\in R,\ k\notin R\\j\sim k}}J_{j\to k}.
+\label{eq:regional_balance}
+\end{align}
+Thus every local loss is exactly balanced by flux through the region boundary,
+and all internal edge contributions cancel pairwise.
+\end{proposition}
+
+\begin{proof}
+Differentiate $\rho_j=\psi_j^*\psi_j$ and substitute
+\eqref{eq:weighted_one_step}.  The real on-site term and the diagonal part of
+the weighted Laplacian cancel from the real derivative, leaving
+\eqref{eq:vertex_continuity}.  Symmetry of $\kappa_{jk}$ gives flux
+antisymmetry.  Summing over $R$ cancels every edge with both endpoints in
+$R$, proving \eqref{eq:regional_balance}.
+\end{proof}
+
+The proposition formalizes balance without assigning a permanent positive or
+negative role to either endpoint.  The sign is the instantaneous orientation
+of transfer.  Couplings may decrease with an external distance, but if every
+pair has nonzero coupling then the interaction graph is complete: exact
+global balance still holds, while graph-theoretic one-step locality no longer
+implies short-range spatial locality.
+
+\begin{proposition}[Graph distance controls the first possible transfer order]
+\label{prop:path_order_bound}
+On a finite weighted graph let $H$ be the self-adjoint generator in
+\eqref{eq:weighted_one_step}, let
+$U(t)=e^{-itH/\hbar}$, and let $r=d_G(j,k)$ be the graph distance between two
+distinct vertices.  Then
+\begin{align}
+(H^n)_{jk}=0\qquad (n<r),
+\label{eq:path_power_zero}
+\end{align}
+and hence
+\begin{align}
+U(t)_{jk}
+=\sum_{n=r}^{\infty}
+\frac{(-it/\hbar)^n}{n!}(H^n)_{jk}.
+\label{eq:path_expansion}
+\end{align}
+If $\|H\|\le M$, then
+\begin{align}
+|U(t)_{jk}|
+\le
+\sum_{n=r}^{\infty}\frac{(|t|M/\hbar)^n}{n!}
+\le e^{|t|M/\hbar}\frac{(|t|M/\hbar)^r}{r!}.
+\label{eq:path_tail_bound}
+\end{align}
+In particular, all time derivatives of order below $r$ vanish at $t=0$ for
+transfer from $k$ to $j$.
+\end{proposition}
+
+\begin{proof}
+Every off-diagonal factor of $H$ traverses at most one graph edge, while a
+diagonal factor remains at the same vertex.  A product of fewer than $r$
+factors therefore cannot connect $k$ to $j$, proving
+\eqref{eq:path_power_zero}.  Expanding the matrix exponential gives
+\eqref{eq:path_expansion}.  The operator-norm estimate
+$|(H^n)_{jk}|\le M^n$ gives the first bound in
+\eqref{eq:path_tail_bound}; the second is the standard exponential-tail
+estimate.
+\end{proof}
+
+The path expansion gives a precise meaning to successive one-step assembly:
+distance-$r$ transfer first appears at order $t^r$.  It also exposes the
+limit of the statement.  Continuous-time Schr\"odinger evolution generally
+has a nonzero tail at arbitrary graph distance for every $t>0$; a strict
+finite-speed causal cone requires additional hyperbolic or relativistic
+structure and does not follow from nearest-neighbor generation alone.
+
+\begin{proposition}[Regular-lattice continuum connection]
+\label{prop:lattice_continuum}
+Let the graph be the cubic lattice $a\Z^d$ with nearest-neighbor edges and
+let $\psi$ be the sampling of a $C^4$ field with the required derivatives
+locally bounded uniformly in $a$.  Then
+\begin{align}
+\frac{1}{a^2}(L\psi)_j
+=-\Delta\psi(x_j)+O(a^2).
+\label{eq:graph_to_laplacian}
+\end{align}
+Consequently, choosing
+$\kappa=\hbar^2/(2ma^2)$ in \eqref{eq:one_step_lattice} gives, as $a\to0$,
+\begin{align}
+i\hbar\partial_t\psi
+=-\frac{\hbar^2}{2m}\Delta\psi+V\psi,
+\end{align}
+provided the sampled solutions converge sufficiently smoothly.
+\end{proposition}
+
+\begin{proof}
+For each coordinate direction, Taylor expansion gives
+\begin{align}
+2\psi(x)-\psi(x+ae_r)-\psi(x-ae_r)
+=-a^2\partial_r^2\psi(x)+O(a^4).
+\end{align}
+Summing over $r=1,\ldots,d$ proves
+\eqref{eq:graph_to_laplacian}; substitution of the stated scaling gives the
+continuum equation.
+\end{proof}
+
+This result is a connection theorem rather than an assertion that physical
+space is literally a lattice.  It shows that a symmetric nearest-neighbor
+update, quadratic weight conservation, and the appropriate continuum scaling
+lead to the kinetic Schr\"odinger form.  The potential, coefficient, graph
+geometry, and validity of the continuum limit remain system-specific data.
+
+\begin{remark}[Continuity is not yet probability]
+Schr\"odinger evolution is continuous and deterministic at the level of the
+complex state.  A probability description becomes operationally useful when
+the observer resolves a final readout but not the complete phase-sensitive
+history of all local channels that contributed to it.  In the present
+framework, the probability state may therefore be interpreted as a compressed
+description of unresolved phase histories, while the Born connection maps
+their resultant complex amplitude to normalized outcome weights.  This is an
+interpretive possibility, not a derivation of quantum probabilities as
+classical ignorance over definite paths.
+\end{remark}
+
+\begin{remark}[Scope of the no-jump claim]
+Locality of the infinitesimal generator must be distinguished from finite
+propagation speed and from discontinuous measurement readouts.  The
+nonrelativistic Schr\"odinger equation is first order in time and has a local
+differential Hamiltonian, but the one-step principle alone does not determine
+that Hamiltonian or establish relativistic causal propagation.  Apparently
+discrete detector outcomes may still be coarse-grained readouts of an
+underlying continuous phase evolution; that interpretation remains a
+testable bridge rather than a theorem of the pair algebra.
+\end{remark}
+
+\begin{proposition}[Phase is undefined at complete amplitude zero]
+\label{prop:phase_zero}
+At a point where $\rho=|\psi|^2=0$, the phase $S/\hbar$ in
+\eqref{eq:madelung_form} is not uniquely defined.
+\end{proposition}
+
+\begin{proof}
+For every phase $\theta$, $0e^{i\theta}=0$.  Therefore the zero complex value
+does not determine a unique angular coordinate.
+\end{proof}
+
+\begin{remark}
+Equation~\eqref{eq:quantum_current} gives an exact phase-flux expression inside
+standard quantum mechanics.  Interpreting this current as a universal
+ontological flow, or interpreting its complementary quadrature as all
+external physics, would require an additional closure theorem and is not
+assumed here.
+\end{remark}
+
+\part{Three-Dimensional Closure, Physical Realizations, and Boundaries}
+
+\section{Three-Dimensional Relational Type Closure}
+
+The choice of a wedge relation can be separated from the later choice of a
+return map.  The first choice follows from a universal property once the
+two-input relation is required to be bilinear and alternating.
+
+\begin{theorem}[Universal carrier of an alternating pair relation]
+\label{thm:wedge_universal_relation}
+Let $V$ and $W$ be real vector spaces and let
+$R:V^*\times V^*\to W$ be bilinear and alternating.  Then there is a unique
+linear map
+\begin{align}
+L_R:\Lambda^2V^*\to W
+\end{align}
+such that
+\begin{align}
+R(\alpha,\beta)=L_R(\alpha\wedge\beta)
+\label{eq:alternating_relation_factorization}
+\end{align}
+for all $\alpha,\beta\in V^*$.
+\end{theorem}
+
+\begin{proof}
+This is the universal property of the second exterior power.  Define $L_R$
+on decomposable elements by
+$L_R(\alpha\wedge\beta)=R(\alpha,\beta)$.  Bilinearity and alternation make
+this assignment compatible with the defining relations of
+$\Lambda^2V^*$, so it extends linearly.  Since decomposable two-forms span
+$\Lambda^2V^*$, the extension is unique.
+\end{proof}
+
+\begin{remark}[What universality does not say]
+Theorem~\ref{thm:wedge_universal_relation} does not prove that every physical
+relation is alternating.  It says that once bilinearity and sign reversal
+under exchange are imposed, the wedge is the universal information carrier;
+every particular readout is a subsequent linear map $L_R$.
+\end{remark}
+
+\begin{definition}[Primitive-free same-type return]
+\label{def:primitive_free_return}
+Let the recursively admissible spatial state type be $V^*=\Lambda^1V^*$.
+A pair relation has a \emph{primitive-free same-type return} if there is a
+nonzero linear map
+\begin{align}
+T:\Lambda^2V^*\to V^*
+\end{align}
+that is equivariant under every orientation-preserving isometry of $V$.
+Equivariance means
+\begin{align}
+T(g^*\eta)=g^*T(\eta),
+\qquad g\in SO(V).
+\label{eq:natural_return_equivariance}
+\end{align}
+This expresses two requirements: the output can be reinserted as the next
+one-form input after applying $T$, without a further independent type
+converter, and no preferred direction or additional dimension-specific tensor
+is supplied beforehand.
+\end{definition}
+
+\begin{theorem}[Natural same-type return selects three dimensions]
+\label{thm:natural_same_type_return}
+Let $V$ be an oriented Euclidean space of dimension $n\ge2$.  A
+primitive-free same-type return in the sense of
+Definition~\ref{def:primitive_free_return} exists if and only if $n=3$.
+For $n=3$, every such return is a scalar multiple of the Hodge star
+\begin{align}
+\star:\Lambda^2V^*\to V^*.
+\label{eq:natural_return_hodge}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Choose an oriented orthonormal basis and put
+$\eta=e^1\wedge e^2$.  The rotations of the $(e^1,e^2)$-plane fix $\eta$.
+Equivariance therefore forces $T(\eta)$ to have no component in that plane.
+Rotations of its orthogonal complement also fix $\eta$.  If $n-2\ge2$, they
+force the complementary component of $T(\eta)$ to vanish as well.  Thus
+$T(\eta)=0$ for $n\ge4$; transitivity on oriented orthonormal two-frames then
+gives $T=0$.  For $n=2$, invariance under planar rotations likewise leaves no
+nonzero vector in $V^*$.  For $n=3$, the orthogonal complement is the single
+oriented line spanned by $e^3$, and
+$T(e^1\wedge e^2)=\lambda e^3$.  Equivariance over all oriented orthonormal
+frames yields $T=\lambda\star$, which is nonzero when $\lambda\ne0$.
+\end{proof}
+
+\begin{remark}[Why same type is requested]
+Same-type return is not a theorem of exterior algebra.  It is the recursive
+specialization adopted for the spatial branch and motivated by
+Postulate~\ref{post:endogenous_relational_closure}.  That postulate requires a
+generated relation to return through types and maps already contained in the
+model; the spatial minimality condition further requires the returned output
+to have the same one-form type without an additional primitive converter.
+This expresses the relational-individuation idea dynamically: an output that
+cannot act, relate, or return is operationally terminal and supplies no
+further physical distinction.  If heterogeneous state types and independent
+conversion maps are allowed, the dimension conclusion no longer follows.
+\end{remark}
+
+\begin{definition}[Hodge relational output]
+Let $V$ be an oriented $n$-dimensional real inner-product space.  For
+$\alpha,\beta\in\Lambda^1V^*$ define
+\begin{align}
+\Rel_n(\alpha,\beta)=\star(\alpha\wedge\beta)
+\in\Lambda^{n-2}V^*.
+\label{eq:hodge_relation}
+\end{align}
+This is the standard metric Hodge operation on differential forms
+\cite{Hodge1941}.
+\end{definition}
+
+\begin{theorem}[Three-dimensional same-type Hodge closure]
+\label{thm:hodge_dimension}
+The output in \eqref{eq:hodge_relation} has the same differential-form degree
+as each input for every pair of one-forms if and only if $n=3$.
+\end{theorem}
+
+\begin{proof}
+The inputs have degree one and the output has degree $n-2$.  Equality requires
+$n-2=1$, equivalently $n=3$.
+\end{proof}
+
+\begin{remark}
+This theorem assumes an oriented inner-product space and asks which dimension
+makes the Hodge dual of a two-input relation return as a one-form object.  It
+does not derive the metric, orientation, or existence of space from the pair
+postulate alone.
+\end{remark}
+
+In three dimensions, let $A^\flat$ and $B^\flat$ be the metric-dual
+one-forms of vectors $A$ and $B$.  Define
+\begin{align}
+C^\flat=\star(A^\flat\wedge B^\flat).
+\label{eq:cross_product_hodge_identification}
+\end{align}
+Under metric identification this is equivalent to $C=A\times B$.
+
+\begin{proposition}[Nondegenerate third-direction generation]
+\label{prop:third_direction}
+If $A,B\in\R^3$ are linearly independent and $C=A\times B$, then
+\begin{align}
+C\ne0,\qquad C\perp A,\qquad C\perp B,
+\end{align}
+and $\dim\operatorname{span}\{A,B,C\}=3$.
+\end{proposition}
+
+\begin{proof}
+These are the standard cross-product identities.  A nonzero vector orthogonal
+to $\operatorname{span}\{A,B\}$ cannot belong to that two-dimensional span.
+\end{proof}
+
+\begin{proposition}[Zero or dependence destroys generation]
+\label{prop:zero_degeneracy}
+If $A=0$, $B=0$, or $A$ and $B$ are linearly dependent, then
+\begin{align}
+A^\flat\wedge B^\flat=0,
+\qquad
+\Rel_3(A^\flat,B^\flat)=0,
+\end{align}
+and no third independent direction is generated.
+\end{proposition}
+
+\begin{proof}
+The wedge product of linearly dependent vectors vanishes, and Hodge duality
+maps zero to zero.
+\end{proof}
+
+\begin{theorem}[Closure under repeated three-dimensional relations]
+\label{thm:cross_closure}
+Let $C=A\times B$ in $\R^3$.  Then
+\begin{align}
+A\times C,\;B\times C\in\operatorname{span}\{A,B\}.
+\end{align}
+Thus repeated cross products generate no fourth independent direction.
+\end{theorem}
+
+\begin{proof}
+The vector triple-product identities give
+\begin{align}
+A\times(A\times B)&=A(A\cdot B)-B|A|^2,\\
+B\times(A\times B)&=A|B|^2-B(A\cdot B).
+\end{align}
+\end{proof}
+
+\section{Stereopsis: Two Images and a Depth Readout}
+
+Wheatstone's stereoscope showed that different two-dimensional images
+presented separately to the eyes can generate a depth percept
+\cite{Wheatstone1838}.  Marr and Poggio later treated stereo matching as a
+cooperative disparity problem \cite{MarrPoggio1976}.
+
+For a rectified pinhole stereo pair with focal length $f$, baseline
+$B_{\mathrm{eye}}>0$, and scene depth $Z>0$,
+\begin{align}
+x_L&=\frac{fX}{Z},
+&
+x_R&=\frac{f(X-B_{\mathrm{eye}})}{Z}.
+\end{align}
+Therefore
+\begin{align}
+d=x_L-x_R=\frac{fB_{\mathrm{eye}}}{Z},
+\qquad
+Z=\frac{fB_{\mathrm{eye}}}{d}.
+\label{eq:stereo_depth}
+\end{align}
+The structural map is
+\begin{align}
+(I_L,I_R)\longmapsto d(I_L,I_R)\longmapsto Z.
+\end{align}
+
+\begin{proposition}[Exchange of viewpoints reverses disparity]
+Under the convention $d=x_L-x_R$, exchanging the image coordinates sends
+$d$ to $-d$.
+\end{proposition}
+
+\begin{proof}
+After exchange, $d'=x_R-x_L=-d$.
+\end{proof}
+
+\begin{remark}
+A zero disparity can represent a reference surface or the infinite-depth
+limit, depending on convention.  It is a reference or degeneracy of the
+reconstruction, not evidence that the viewed scene is absent.  Moreover,
+binocular disparity is not the only depth cue.  Stereopsis is used only as an
+operational example of relation-generated information.
+\end{remark}
+
+\section{Two-Path Interference and Cancellation Zero}
+
+Let
+\begin{align}
+\psi_1=A_1e^{i\phi_1},
+\qquad
+\psi_2=A_2e^{i\phi_2}.
+\end{align}
+Then
+\begin{align}
+I&=|\psi_1+\psi_2|^2\\
+&=A_1^2+A_2^2+2A_1A_2\cos(\phi_2-\phi_1).
+\label{eq:interference_intensity}
+\end{align}
+The Born interpretation connects squared amplitude to probability
+\cite{Born1926}.  The cross term depends on both paths and their relative
+phase.
+
+\begin{proposition}[A dark fringe can have nonzero components]
+\label{prop:dark_fringe}
+If $A_1=A_2=A>0$ and
+$\phi_2-\phi_1=(2k+1)\pi$, $k\in\Z$, then $I=0$ although
+$\psi_1\ne0$ and $\psi_2\ne0$.
+\end{proposition}
+
+\begin{proof}
+The phase condition gives $\psi_2=-\psi_1$, so their sum and its intensity
+vanish, while each component has modulus $A>0$.
+\end{proof}
+
+\begin{remark}
+This is a precise example of a zero readout produced by nonzero contributions.
+It does not establish that every physical zero has this origin.
+\end{remark}
+
+\begin{proposition}[Dark-fringe recovery clears the observation-fiber test]
+\label{prop:dark_fringe_recovery}
+Let the complete two-path amplitude state be
+\begin{align}
+\sigma=(A,-A),\qquad A>0,
+\end{align}
+and let the readout amplitude be
+$\Obs(\psi_1,\psi_2)=\psi_1+\psi_2$.  Apply a controllable phase shift to the
+second path,
+\begin{align}
+U_\delta(\psi_1,\psi_2)
+=(\psi_1,e^{i\delta}\psi_2).
+\end{align}
+Then
+\begin{align}
+\Obs(\sigma)=0,
+\qquad
+|\Obs U_\delta\sigma|^2
+=4A^2\sin^2\left(\frac{\delta}{2}\right).
+\label{eq:dark_fringe_recovery}
+\end{align}
+For $\delta\notin2\pi\Z$, the shifted readout is nonzero, whereas the zero
+state remains zero under the same operation.
+\end{proposition}
+
+\begin{proof}
+The shifted amplitude is
+$A-Ae^{i\delta}=A(1-e^{i\delta})$.  Its squared modulus is
+$A^2(2-2\cos\delta)=4A^2\sin^2(\delta/2)$.  Linearity gives
+$U_\delta(0,0)=(0,0)$.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:dark_fringe_recovery} gives the concrete operational
+witness required by the future-readout test: the cancellation state and the
+state zero have the same initial readout but different later readouts after an
+allowed phase operation.  It validates that test for this two-path
+realization, not for every possible zero reading in nature.
+\end{remark}
+
+\section{Composite Quantum Relations and Why Bell Correlations Take Their
+Quantum Form}
+
+Calling an entangled system a pair does not by itself reproduce Bell
+correlations.  Their form follows only after specifying a composite Hilbert
+space, an entangled state, local observables, and the Born probability rule.
+The spin-singlet example makes the dependency explicit.
+
+\begin{theorem}[Why bilinear independent composition gives a tensor product]
+\label{thm:bilinear_composition_tensor_product}
+Let $\mathcal H_A$ and $\mathcal H_B$ be complex Hilbert spaces, and let
+\begin{align}
+m:\mathcal H_A\times\mathcal H_B\to\mathcal K
+\end{align}
+be a bilinear composition of pure amplitudes.  There is a unique linear map
+\begin{align}
+\widetilde m:
+\mathcal H_A\otimes_{\mathrm{alg}}\mathcal H_B\to\mathcal K,
+\qquad
+\widetilde m(a\otimes b)=m(a,b).
+\label{eq:bilinear_tensor_factorization}
+\end{align}
+If $\mathcal K$ is a Hilbert space, the product amplitudes have dense linear
+span, and independent inner products multiply,
+\begin{align}
+\langle m(a,b),m(a',b')\rangle_{\mathcal K}
+=\langle a,a'\rangle_A\langle b,b'\rangle_B,
+\label{eq:independent_inner_product_factorization}
+\end{align}
+then $\widetilde m$ extends uniquely to a unitary identification
+\begin{align}
+\mathcal H_A\widehat\otimes\mathcal H_B\simeq\mathcal K.
+\end{align}
+\end{theorem}
+
+\begin{proof}
+The first statement is the universal property of the algebraic tensor
+product.  Equation~\eqref{eq:independent_inner_product_factorization} makes
+$\widetilde m$ preserve the canonical inner product first on pure tensors and
+then, by sesquilinearity, on their finite sums.  It therefore extends to an
+isometry of the Hilbert completion.  Its range is closed and contains the
+dense span of the product amplitudes, so it is surjective and hence unitary.
+\end{proof}
+
+\begin{remark}[Composition premise]
+Theorem~\ref{thm:bilinear_composition_tensor_product} explains why the tensor
+product is the natural linear carrier once independent amplitudes compose
+bilinearly and their overlap amplitudes multiply.  It does not prove that
+nature must use complex Hilbert amplitudes or that every physical composite
+satisfies these independence conditions.  Reconstructions of quantum theory
+likewise require explicit composition and continuity assumptions rather than
+obtaining the tensor product from the word ``pair'' alone
+\cite{Hardy2001,MasanesMueller2011}.
+\end{remark}
+
+\begin{proposition}[Orthogonal projectors encode exclusive sharp branches]
+\label{prop:orthogonal_exclusive_branches}
+For self-adjoint projections $P_i$ and $P_j$,
+\begin{align}
+P_iP_j=0
+\quad\Longleftrightarrow\quad
+\operatorname{Ran}P_i\perp\operatorname{Ran}P_j.
+\end{align}
+For a finite mutually orthogonal family and $P=\sum_iP_i$,
+\begin{align}
+\|P\psi\|^2=\sum_i\|P_i\psi\|^2.
+\label{eq:exclusive_projector_pythagoras}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+If $x=P_i u$ and $y=P_jv$, then
+$\langle x,y\rangle=\langle u,P_iP_jv\rangle$, proving one direction; the
+converse follows because $P_iP_jv$ lies in $\operatorname{Ran}P_i$ and is
+orthogonal to every vector in that range.  The norm identity is Pythagoras for
+the mutually orthogonal vectors $P_i\psi$.
+\end{proof}
+
+\begin{proposition}[Unbiased binary qubit observables are Pauli directions]
+\label{prop:binary_qubit_pauli_direction}
+Let $A$ be a Hermitian operator on $\mathbb C^2$ with
+$\operatorname{tr}A=0$ and $A^2=\Id$.  Then there is a unique unit vector
+$a\in\R^3$ such that
+\begin{align}
+A=a\cdot\sigma.
+\label{eq:binary_pauli_classification}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+The Pauli matrices form a real basis of the traceless Hermitian
+$2\times2$ matrices, so $A=a\cdot\sigma$ for a unique $a\in\R^3$.  The Pauli
+product identity gives $(a\cdot\sigma)^2=|a|^2\Id$, hence $|a|=1$.
+\end{proof}
+
+\begin{proposition}[Why simultaneous rotational invariance selects the singlet]
+\label{prop:rotation_selects_singlet}
+Up to an overall phase, the only normalized vector
+$\psi\in\mathbb C^2\otimes\mathbb C^2$ satisfying
+\begin{align}
+(U\otimes U)\psi=\psi
+\qquad\text{for every }U\in SU(2)
+\label{eq:simultaneous_rotation_invariance}
+\end{align}
+is
+\begin{align}
+\ket{\Psi^-}=\frac{1}{\sqrt2}
+(\ket{0}\ket{1}-\ket{1}\ket{0}).
+\label{eq:unique_singlet_state}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Invariance under all rotations about the third axis removes the
+$\ket{0}\ket{0}$ and $\ket{1}\ket{1}$ components, so
+$\psi=a\ket{0}\ket{1}+b\ket{1}\ket{0}$.  Infinitesimal invariance under
+rotations about the first axis gives
+\begin{align}
+(\sigma_x\otimes\Id+\Id\otimes\sigma_x)\psi
+=(a+b)(\ket{0}\ket{0}+\ket{1}\ket{1})=0,
+\end{align}
+so $b=-a$.  Normalization fixes $|a|=1/\sqrt2$, leaving only an overall
+phase.  Direct substitution verifies invariance under all simultaneous
+$SU(2)$ rotations.
+\end{proof}
+
+\begin{proposition}[Rotationally invariant singlet correlation]
+\label{prop:singlet_correlation}
+Let
+\begin{align}
+\ket{\Psi^-}=\frac{1}{\sqrt2}
+(\ket{0}\ket{1}-\ket{1}\ket{0})
+\end{align}
+and let
+$A_a=a\cdot\sigma$ and $B_b=b\cdot\sigma$ be binary spin observables for
+unit vectors $a,b\in\R^3$.  Then
+\begin{align}
+E(a,b)
+=\bra{\Psi^-}A_a\otimes B_b\ket{\Psi^-}
+=-a\cdot b.
+\label{eq:singlet_correlation}
+\end{align}
+For outcomes $r,s\in\{-1,1\}$, the Born joint distribution is
+\begin{align}
+p(r,s\mid a,b)
+=\frac14\left(1-rs\,a\cdot b\right).
+\label{eq:singlet_joint_probability}
+\end{align}
+Its local marginals are
+$p(r\mid a,b)=p(s\mid a,b)=1/2$, independent of the distant setting.
+\end{proposition}
+
+\begin{proof}
+Direct evaluation in the singlet gives
+\begin{align}
+\bra{\Psi^-}\sigma_i\otimes\sigma_j\ket{\Psi^-}
+=-\delta_{ij},
+\qquad
+\bra{\Psi^-}\sigma_i\otimes\Id\ket{\Psi^-}=0,
+\end{align}
+and likewise on the second subsystem.  Expansion in components yields
+\eqref{eq:singlet_correlation}.  The outcome projectors are
+$(\Id+rA_a)/2$ and $(\Id+sB_b)/2$.  Applying
+\eqref{eq:projective_born_rule} and expanding their tensor product gives
+\eqref{eq:singlet_joint_probability}; summing over the remote outcome gives
+the stated marginals.
+\end{proof}
+
+\begin{theorem}[Classical CHSH boundary and quantum operator boundary]
+\label{thm:chsh_tsirelson_structure}
+For four predetermined binary values
+$a_0,a_1,b_0,b_1\in\{-1,1\}$,
+\begin{align}
+\left|a_0(b_0+b_1)+a_1(b_0-b_1)\right|=2.
+\label{eq:deterministic_chsh_bound}
+\end{align}
+Consequently every probabilistic local hidden-variable average satisfies the
+CHSH bound $|S|\le2$ \cite{Bell1964,CHSH1969}.  By contrast, for quantum
+binary observables $A_i^2=B_j^2=\Id$, define
+\begin{align}
+\mathsf C
+=A_0\otimes(B_0+B_1)+A_1\otimes(B_0-B_1).
+\end{align}
+Then
+\begin{align}
+\mathsf C^2
+=4\Id-[A_0,A_1]\otimes[B_0,B_1],
+\end{align}
+and hence
+\begin{align}
+|\langle\mathsf C\rangle|\le2\sqrt2.
+\label{eq:tsirelson_bound}
+\end{align}
+The upper value is attained by the singlet with suitable coplanar measurement
+directions \cite{Cirelson1980}.
+\end{theorem}
+
+\begin{proof}
+For fixed binary values, exactly one of $b_0+b_1$ and $b_0-b_1$ vanishes and
+the other equals $\pm2$, proving
+\eqref{eq:deterministic_chsh_bound}; averaging cannot increase the absolute
+value.  Expanding $\mathsf C^2$ gives the displayed operator identity.  Since
+$\|[A_0,A_1]\|\le2$ and $\|[B_0,B_1]\|\le2$, one has
+$\|\mathsf C^2\|\le8$ and therefore
+$\|\mathsf C\|\le2\sqrt2$.  For example, use orthogonal directions
+$a_0,a_1$ and
+$b_0=(a_0+a_1)/\sqrt2$,
+$b_1=(a_0-a_1)/\sqrt2$ in
+\eqref{eq:singlet_correlation}; the CHSH magnitude is $2\sqrt2$.
+\end{proof}
+
+Time-varying-analyzer experiments provide an early direct experimental test
+of the Bell--CHSH distinction used in this comparison \cite{Aspect1982}.
+
+\begin{remark}[The structural reason and the CRP boundary]
+The classical value two follows from assuming that all four setting-dependent
+outcomes can be represented simultaneously by ordinary scalar values on one
+local hidden state.  The quantum expression cannot be reduced in that way
+when the alternative local observables do not commute.  Entanglement then
+allows the relative orientation of two local measurement frames to appear in
+the joint amplitudes, producing $E(a,b)=-a\cdot b$, while the maximally mixed local
+reductions keep the marginals independent of the remote setting.
+
+This explains why the standard singlet model has Bell correlations and why
+their strength is bounded by $2\sqrt2$ rather than by two or by the algebraic
+maximum four.  It does not show that the CRP alone implies tensor
+products, the singlet state, Pauli observables, measurement independence, or
+spacelike no-signalling.  A complete CRD account must motivate those
+structures or predict a measurable departure from them.
+\end{remark}
+
+\section{Shared Architecture and Physical Non-Equivalence}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}
+>{\raggedright\arraybackslash}X
+>{\raggedright\arraybackslash}X@{}}
+\toprule
+Layer & Stereopsis & Two-path interference\\
+\midrule
+Inputs & Left and right images $I_L,I_R$ &
+Complex amplitudes $\psi_1,\psi_2$\\
+Relation & Correspondence and disparity $d$ &
+Relative product $\psi_1^*\psi_2$\\
+Readout & Reconstructed depth $Z$ &
+Intensity or probability density $I$\\
+Zero condition & Reference or degenerate disparity &
+Destructive cancellation at a dark fringe\\
+Physical theory & Classical projective geometry and vision &
+Quantum amplitude composition\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The common content is a compositional pattern:
+\begin{align}
+\boxed{
+\text{two non-isolated inputs}
+\longrightarrow
+\text{relative quantity}
+\longrightarrow
+\text{new readout structure}
+}.
+\end{align}
+
+\begin{definition}[Terminal readout and recursive promotion]
+\label{def:readout_promotion}
+Let $\mathfrak R:\mathcal X\to\mathcal Y$ extract a relation and let
+$M:\mathcal Y\to\mathcal W$ produce an output.  The map $M$ is a
+\emph{terminal readout} when $\mathcal W$ is used only as an observation
+space.  It is a \emph{recursive promotion} (or closure map) when
+$\mathcal W$ is declared to be an admissible next-level state space, or is
+embedded into one, and a subsequent evolution is defined on that promoted
+state.
+\end{definition}
+
+\begin{proposition}[The physical role of an output map is not fixed by its
+formula]
+\label{prop:readout_or_closure}
+The same mathematical map $M:\mathcal Y\to\mathcal W$ may serve as either a
+readout or a closure map.  It serves as closure only after the model specifies
+a next evolution
+\begin{align}
+U^+_t:\mathcal X^+\longrightarrow\mathcal X^+,
+\qquad
+\mathcal W\subseteq\mathcal X^+,
+\label{eq:promotion_continuation}
+\end{align}
+or an explicit embedding $\iota:\mathcal W\to\mathcal X^+$.  Without this
+continuation, relation extraction followed by an output does not by itself
+establish recursive closure.
+\end{proposition}
+
+\begin{proof}
+A formula determines values and a codomain, but not which objects a physical
+model admits as subsequent states.  If no later evolution accepts the output,
+the composition terminates there.  If the output is admitted, directly or by
+$\iota$, the composite $U^+_t\circ\iota\circ M\circ\mathfrak R$ is defined
+and the output has been promoted.  This is the type-matching requirement of
+Proposition~\ref{prop:closure_map_required} in operational form.
+\end{proof}
+
+The two examples therefore bear directly on the closure question, but occupy
+different positions in the hierarchy.  On a calibrated nonzero-disparity
+domain, stereopsis gives
+\begin{align}
+(I_L,I_R)
+\xmapsto{\ \mathfrak R_{\mathrm{st}}\ }
+d
+\xmapsto{\ \mathfrak Q_{\mathrm{st}}\ }
+Z=\frac{fB_{\mathrm{eye}}}{d}.
+\label{eq:stereo_promotion_ladder}
+\end{align}
+The first arrow extracts a relational disparity and generally compresses the
+image pair.  The second arrow reconstructs an effective spatial variable.  It
+is a genuine promotion when the reconstructed depth is used by a later
+geometric, predictive, or sensorimotor dynamics; when $Z$ is merely displayed,
+the identical formula is only a depth readout.
+
+For two-path interference, write
+$\boldsymbol\psi=(\psi_1,\psi_2)^{\mathsf T}$ and
+$\Gamma=\overline{\boldsymbol\psi}\boldsymbol\psi^{\mathsf T}$, consistently
+with \eqref{eq:coherence_relation_matrix}.  The measured intensity at the
+recombined port is
+\begin{align}
+I
+=\begin{pmatrix}1&1\end{pmatrix}
+\Gamma
+\begin{pmatrix}1\\1\end{pmatrix}
+=\Gamma_{11}+\Gamma_{22}+2\operatorname{Re}\Gamma_{12}.
+\label{eq:interference_coherence_readout}
+\end{align}
+Thus
+\begin{align}
+(\psi_1,\psi_2)
+\xmapsto{\ \mathfrak R_{\mathrm{int}}\ }
+\Gamma
+\xmapsto{\ \Obs_I\ }
+I
+\label{eq:interference_readout_ladder}
+\end{align}
+normally ends in a lossy scalar readout: $I$ does not retain the imaginary
+part of $\Gamma_{12}$ or reconstruct the full coherence matrix.  The
+dark-fringe recovery in Proposition~\ref{prop:dark_fringe_recovery} is exactly
+why $I=0$ must not replace the nonzero relational state.  A recursive
+interference model would require a separately specified
+$\mathfrak Q_{\mathrm{int}}(\Gamma)$ that retains whichever relational data
+the next dynamics needs.  A family of measurements with controlled relative
+phase shifts can recover more of $\Gamma$; the lossiness claim here concerns
+one fixed scalar intensity readout.
+
+In summary, stereopsis supplies a concrete candidate for relation-to-state
+promotion, whereas ordinary interference detection supplies a clear example
+of relation-to-readout coarse graining.  Both motivate the abstract closure
+map, but neither makes every relation map automatically recursive.  This
+supports a relational research program while preventing a false identification
+of the two phenomena.
+
+\section{Quadratic Structure and Continuous Closure}
+
+Let $V$ be a real inner-product space and set
+\begin{align}
+Q(v)=\langle v,v\rangle.
+\end{align}
+For orthogonal $x,y\in V$,
+\begin{align}
+Q(x+y)=Q(x)+Q(y).
+\label{eq:pythagorean}
+\end{align}
+The parallelogram identity
+\begin{align}
+\|x+y\|^2+\|x-y\|^2
+=2\|x\|^2+2\|y\|^2
+\label{eq:parallelogram}
+\end{align}
+characterizes norms induced by inner products
+\cite{JordanVonNeumann1935}.  The exponent two is therefore tied to bilinear
+pairing and positive quadratic magnitude.
+
+\begin{definition}[Continuous pure-power closure]
+For $x,y\ge0$ and $n>0$, define
+\begin{align}
+C_n(x,y)=(x^n+y^n)^{1/n}.
+\label{eq:continuous_closure}
+\end{align}
+\end{definition}
+
+\begin{proposition}[Continuous closure at every positive exponent]
+For every $x,y\ge0$ and $n>0$,
+\begin{align}
+x^n+y^n=C_n(x,y)^n.
+\end{align}
+\end{proposition}
+
+\begin{proof}
+This is immediate from definition~\eqref{eq:continuous_closure}.
+\end{proof}
+
+\begin{remark}
+Cubic and higher-power composition therefore exists over the real numbers.
+What is special about $n=2$ here is its derivation from an inner product, not
+the mere existence of a real root.
+\end{remark}
+
+\begin{proposition}[Zero insertion trivializes pure-power closure]
+\label{prop:zero_trivial}
+For every $x\ge0$ and $n>0$,
+\begin{align}
+x^n+0^n=x^n.
+\end{align}
+Thus a zero input produces a trivial closure containing no nondegenerate
+two-input relation.
+\end{proposition}
+
+\section{Fermat Arithmetic as a Boundary Comparison}
+
+The Diophantine equation
+\begin{align}
+x^n+y^n=z^n
+\label{eq:fermat}
+\end{align}
+asks whether continuous closure lands exactly on the integer lattice.
+For $n=2$, infinitely many nonzero integer triples exist, including
+$3^2+4^2=5^2$.  For every integer $n>2$, Fermat's Last Theorem states that
+\eqref{eq:fermat} has no solution in nonzero integers
+\cite{Wiles1995,TaylorWiles1995}.
+
+\begin{align}
+\begin{array}{lll}
+\text{continuous closure:}
+&z=(x^n+y^n)^{1/n},
+&\text{available over }\R_{\ge0},\\[1mm]
+\text{integer closure at }n=2:
+&x^2+y^2=z^2,
+&\text{nonzero solutions exist},\\[1mm]
+\text{integer closure at }n>2:
+&x^n+y^n=z^n,
+&\text{no nonzero solutions}.
+\end{array}
+\label{eq:closure_levels}
+\end{align}
+
+\begin{remark}[Why zero is excluded]
+If $xyz=0$ is allowed, \eqref{eq:fermat} has trivial solutions such as
+$(x,0,x)$ for every exponent.  Excluding zero is what makes the Fermat
+boundary nontrivial.  This agrees structurally with the emphasis on
+nondegenerate pairs but does not prove the physical zero postulate.
+\end{remark}
+
+\begin{proposition}[No dimension conclusion follows from Fermat alone]
+Fermat's Last Theorem does not imply an upper bound on spatial dimension.
+\end{proposition}
+
+\begin{proof}
+The exponent in \eqref{eq:fermat} is a power in an integer equation, not the
+dimension of a vector space or manifold.  No dimension map occurs in the
+theorem.
+\end{proof}
+
+\section{The Seven-Dimensional Boundary}
+
+A bilinear vector cross product satisfying the usual orthogonality and norm
+conditions is not unique to dimension three.  Such structures also occur in
+dimension seven, as classified by Brown and Gray \cite{BrownGray1967}.
+Therefore, the condition that two vectors produce an orthogonal vector of the
+same type does not by itself select three dimensions.
+
+The Hodge criterion used in Theorem~\ref{thm:hodge_dimension} is narrower.
+In dimension seven,
+\begin{align}
+\star:\Lambda^2V^*\to\Lambda^5V^*,
+\end{align}
+so Hodge duality alone does not return the relation as a one-form.  The
+seven-dimensional vector cross product requires additional exceptional
+algebraic structure.  The present paper therefore establishes only the
+Hodge-type conditional characterization.
+
+\begin{definition}[Minimal primitive-structure condition]
+\label{def:minimal_primitive_structure}
+A relational return map is called \emph{minimal} if it satisfies the
+primitive-free naturality condition of
+Definition~\ref{def:primitive_free_return} and is constructed from the two
+input one-forms using only linearity, antisymmetrization by the wedge product,
+the metric, orientation, and the associated Hodge star.  No independently
+chosen multiplication table, stable three-form, or other dimension-specific
+tensor is admitted as an additional primitive.
+\end{definition}
+
+\begin{proposition}[Conditional exclusion of the seven-dimensional branch]
+\label{prop:seven_dimensional_exclusion}
+Under Definition~\ref{def:minimal_primitive_structure}, a two-one-form
+relation can return through Hodge duality as the same one-form type if and
+only if the spatial dimension is three.  In particular, the
+seven-dimensional vector cross product is not a counterexample within the
+minimal CRD class.
+\end{proposition}
+
+\begin{proof}
+Theorems~\ref{thm:wedge_universal_relation} and
+\ref{thm:natural_same_type_return} show that the universal alternating carrier
+is $\Lambda^2V^*$ and that a nonzero orientation-preserving-isometry-natural
+return to $V^*$ exists only for $n=3$, where it is a Hodge-star multiple.  In
+dimension seven the Hodge return itself is a five-form.
+A seven-dimensional vector cross product instead determines an additional
+alternating three-form
+\begin{align}
+\varphi(u,v,w)=\langle u\times v,w\rangle,
+\end{align}
+or equivalently requires exceptional multiplication data.  That datum is not
+generated by the two input one-forms, metric, orientation, and Hodge star
+alone, so it lies outside Definition~\ref{def:minimal_primitive_structure}.
+\end{proof}
+
+\begin{remark}[Why zero and one do not by themselves exclude seven dimensions]
+Both the three- and seven-dimensional constructions are formulated over a
+scalar field with an additive zero and multiplicative identity.  The CRP
+claim that zero or an isolated unit is not a primitive \emph{physical state}
+does not remove those mathematical identities and therefore cannot by itself
+invalidate only the seven-dimensional construction.  The relevant distinction
+is primitive economy: three-dimensional Hodge return needs no extra tensor
+beyond metric and orientation, whereas the seven-dimensional cross product
+requires additional exceptional structure.
+\end{remark}
+
+\begin{corollary}[Status of the seven-dimensional exclusion]
+The seven-dimensional branch is excluded conditionally once the minimal
+primitive-structure condition is adopted.  What remains is to justify
+physically why CRD should impose this minimality condition rather than permit
+independent exceptional tensors.
+\end{corollary}
+
+\section{A Cautious Global-Connection Hypothesis}
+
+The pair postulate suggests, but does not prove, that a local event belongs to
+a larger balance network.  A candidate local conservation law is
+\begin{align}
+\partial_t q+\nabla\cdot J=0.
+\label{eq:continuity}
+\end{align}
+When boundary flux vanishes,
+\begin{align}
+\dv{}{t}\int_\Omega q(x,t)\,dx=0.
+\end{align}
+
+No universal distance kernel is fixed here.  Compensation associated with a
+local change may be local or distributed, direct or mediated, instantaneous
+in an effective model or retarded in a causal model.  These alternatives must
+be derived from the physical interaction under study.  Global connection and
+circulation therefore remain auxiliary working hypotheses and are not inputs
+to the three-dimensional type-closure theorem.
+
+\section{Dependency Map and the Central Open Bridge}
+
+The results above form two mathematically distinct branches.  The first is an
+internal-state and time-evolution branch:
+\begin{align}
+\Pair_a
+\longrightarrow (b,c)
+\longrightarrow \Jc^2=-\Id
+&\longrightarrow \text{complex phase evolution},\notag\\
+\text{complex phase evolution}
+&\longrightarrow \text{wave or Schr\"odinger connection}.
+\label{eq:temporal_branch}
+\end{align}
+The second is a spatial type-closure branch:
+\begin{align}
+(\alpha,\beta)
+\longrightarrow \alpha\wedge\beta
+\longrightarrow \star(\alpha\wedge\beta)
+\longrightarrow n=3\text{ under same-type closure}.
+\label{eq:spatial_branch}
+\end{align}
+
+The foundational pair postulates alone do not connect the complementary pair
+in \eqref{eq:temporal_branch} to the two spatial one-forms in
+\eqref{eq:spatial_branch}.  Relational individuation excludes a terminal zero
+or isolated monad as the complete primitive content, and endogenous closure
+requires a dynamically relevant relation to re-enter through an already
+admissible state type.  These principles motivate a nonzero same-type bridge,
+but they do not by themselves specify spatial differentiation, a metric, or
+the particular map below.
+
+\begin{definition}[Required pair-to-space bridge data]
+\label{def:pair_space_bridge}
+Let $\mathcal P_{\mathrm{phys}}$ denote the declared class of physical pair
+states in the realization under consideration.  A pair-to-space bridge
+consists of a map
+\begin{align}
+\mathfrak B:\mathcal P_{\mathrm{phys}}
+\longrightarrow
+\Lambda^1V^*\times\Lambda^1V^*,
+\qquad
+\mathfrak B(\sigma)=(\alpha_\sigma,\beta_\sigma),
+\label{eq:pair_space_bridge}
+\end{align}
+together with conditions specifying:
+\begin{enumerate}[label=(\roman*)]
+  \item how complementary exchange by $\Jc$ acts on the image pair;
+  \item why the spatial relation is antisymmetric and represented by a wedge
+  product;
+  \item why Hodge duality is the physically relevant return map;
+  \item why the returned relation must have the same one-form type;
+  \item how the bridge interacts with locality, dynamics, and observation.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[Natural pair-gradient bridge candidate]
+\label{prop:pair_gradient_bridge}
+Let $M$ be an oriented Riemannian $n$-manifold and let
+$\psi=b+ic$ be a smooth pair field.  Define
+\begin{align}
+\mathfrak B_{\mathrm{grad}}(\psi)=(db,dc).
+\label{eq:gradient_bridge}
+\end{align}
+For a constant pair rotation
+\begin{align}
+\begin{pmatrix}b'\\c'\end{pmatrix}
+=e^{\theta\Jc}
+\begin{pmatrix}b\\c\end{pmatrix},
+\end{align}
+the differential pair rotates by the same matrix and
+\begin{align}
+db'\wedge dc'=db\wedge dc.
+\label{eq:wedge_rotation_invariance}
+\end{align}
+Consequently, $\star(db\wedge dc)$ is invariant under constant internal pair
+rotations and has the same one-form degree as $db$ and $dc$ exactly when
+$n=3$.
+\end{proposition}
+
+\begin{proof}
+Because the rotation is constant, exterior differentiation commutes with its
+matrix action.  The wedge product transforms by the determinant of
+$e^{\theta\Jc}$, which is one, proving
+\eqref{eq:wedge_rotation_invariance}.  The final statement follows from the
+degree calculation $\star:\Lambda^2T^*M\to\Lambda^{n-2}T^*M$.
+\end{proof}
+
+\begin{definition}[Local phase connection]
+Let $A\in\Omega^1(M;\R)$ be a real connection one-form and define the
+covariant exterior derivative of the pair field by
+\begin{align}
+D_A\psi=(d-iA)\psi.
+\label{eq:covariant_pair_derivative}
+\end{align}
+For a smooth real function $\theta$ define the local pair-frame change
+\begin{align}
+\psi'=e^{i\theta}\psi,
+\qquad
+A'=A+d\theta.
+\label{eq:local_pair_rotation}
+\end{align}
+\end{definition}
+
+\begin{proposition}[Minimal first-order bridge is unique up to scale and pair rotation]
+\label{prop:minimal_bridge_uniqueness}
+Write
+\begin{align}
+D_A\psi=\alpha+i\beta.
+\end{align}
+Suppose a local bridge uses only this first covariant derivative, introduces
+no spatial tensor acting on the one-form index, is real-linear in the internal
+pair $(\alpha,\beta)$ through a fixed fiberwise map independent of position
+and field values, and commutes with every internal rotation
+$e^{\theta\Jc}$.  Then its output has the form
+\begin{align}
+\begin{pmatrix}\widetilde\alpha\\ \widetilde\beta\end{pmatrix}
+=
+(a\Id+b\Jc)
+\begin{pmatrix}\alpha\\ \beta\end{pmatrix}
+\label{eq:minimal_bridge_commutant}
+\end{align}
+for real constants $a,b$.  If the bridge is nondegenerate, then
+$a^2+b^2>0$ and
+\begin{align}
+\widetilde\alpha\wedge\widetilde\beta
+=(a^2+b^2)\alpha\wedge\beta.
+\label{eq:minimal_bridge_wedge_scale}
+\end{align}
+Thus within this explicitly restricted minimal class, the covariant-gradient
+bridge is unique up to an overall scale and an internal pair-frame rotation.
+\end{proposition}
+
+\begin{proof}
+A real $2\times2$ matrix commuting with every planar rotation lies in the
+commutant of the standard $SO(2)$ representation, which is
+$\{a\Id+b\Jc:a,b\in\R\}$.  Its determinant is $a^2+b^2$, and the wedge of the
+two output one-forms is multiplied by that determinant.
+\end{proof}
+
+\begin{theorem}[Locally covariant pair-to-space bridge]
+\label{thm:covariant_pair_bridge}
+Under \eqref{eq:local_pair_rotation},
+\begin{align}
+D_{A'}\psi'=e^{i\theta}D_A\psi.
+\label{eq:covariant_derivative_transform}
+\end{align}
+Writing
+\begin{align}
+\alpha_A[\psi]=\operatorname{Re}(D_A\psi),
+\qquad
+\beta_A[\psi]=\operatorname{Im}(D_A\psi),
+\label{eq:covariant_real_pair}
+\end{align}
+the real one-form pair $(\alpha_A[\psi],\beta_A[\psi])$ rotates pointwise by
+$e^{\theta\Jc}$ and its antisymmetric relation is invariant:
+\begin{align}
+\alpha_{A'}[\psi']\wedge\beta_{A'}[\psi']
+=\alpha_A[\psi]\wedge\beta_A[\psi].
+\label{eq:covariant_wedge_invariance}
+\end{align}
+Consequently,
+\begin{align}
+\mathcal C_A(\psi)
+=\star(\alpha_A[\psi]\wedge\beta_A[\psi])
+\label{eq:covariant_hodge_output}
+\end{align}
+is independent of the local pair-frame choice and has the same one-form type
+as each input exactly when $n=3$.
+\end{theorem}
+
+\begin{proof}
+Direct calculation gives
+\begin{align}
+(d-iA-id\theta)(e^{i\theta}\psi)
+=e^{i\theta}(d-iA)\psi,
+\end{align}
+which proves \eqref{eq:covariant_derivative_transform}.  Multiplication by
+$e^{i\theta}$ rotates the real and imaginary components by an element of
+$SO(2)$, so their wedge is multiplied by determinant one.  Hodge duality
+sends a two-form to an $(n-2)$-form; equality with input degree one requires
+$n-2=1$.
+\end{proof}
+
+\begin{proposition}[Gauge-invariant phase-gradient form]
+\label{prop:gauge_invariant_phase_gradient}
+On the nonzero region write
+\begin{align}
+\psi=\sqrt\rho\,e^{iS/\hbar}.
+\end{align}
+Then
+\begin{align}
+\alpha_A[\psi]\wedge\beta_A[\psi]
+=\frac12 d\rho\wedge
+\left(\frac{dS}{\hbar}-A\right),
+\label{eq:polar_covariant_wedge}
+\end{align}
+and the current one-form
+\begin{align}
+j_A
+=\frac{\hbar}{m}\operatorname{Im}(\psi^*D_A\psi)
+=\frac{\rho}{m}(dS-\hbar A)
+\label{eq:gauge_invariant_current}
+\end{align}
+is invariant under \eqref{eq:local_pair_rotation}, with
+$S'=S+\hbar\theta$.  The curvature
+\begin{align}
+F=dA
+\end{align}
+is also invariant and satisfies $D_A^2\psi=-iF\psi$.
+\end{proposition}
+
+\begin{proof}
+Expanding the covariant derivative gives
+\begin{align}
+D_A\psi
+=e^{iS/\hbar}
+\left[
+d\sqrt\rho
++i\sqrt\rho\left(\frac{dS}{\hbar}-A\right)
+\right].
+\end{align}
+The external phase rotates the two real one-forms without changing their
+wedge, yielding \eqref{eq:polar_covariant_wedge}.  The current formula follows
+by taking the imaginary part.  Finally,
+$dA'=dA+d^2\theta=dA$, and expansion of $D_A^2$ gives $-i(dA)\psi$.
+\end{proof}
+
+\subsection{Flux, vorticity, circulation, and the generated direction}
+
+The generated one-form $\mathcal C_A$ can now be compared with standard
+kinematic quantities rather than named by analogy.  Work on the nonzero
+region of an oriented Riemannian three-manifold and define the gauge-invariant
+phase-velocity one-form
+\begin{align}
+v_A^\flat
+=\frac{1}{m}(dS-\hbar A),
+\qquad
+j_A=\rho v_A^\flat,
+\qquad
+\omega_A=\star d v_A^\flat.
+\label{eq:velocity_current_vorticity}
+\end{align}
+
+\begin{theorem}[Transverse shear identity]
+\label{thm:transverse_shear_identity}
+The covariant Hodge output satisfies
+\begin{align}
+\mathcal C_A
+&=\frac12\star\left[
+d\rho\wedge\left(\frac{dS}{\hbar}-A\right)
+\right]
+\label{eq:C_polar}\\
+&=\frac{m}{2\hbar}
+\star(d\log\rho\wedge j_A).
+\label{eq:C_current}
+\end{align}
+It is orthogonal to both $d\rho$ and $v_A^\flat$.  Moreover, away from phase
+defects,
+\begin{align}
+\omega_A
+&=-\frac{\hbar}{m}\star F,
+\label{eq:velocity_vorticity_curvature}\\
+\star d j_A
+&=\frac{2\hbar}{m}\mathcal C_A+\rho\omega_A.
+\label{eq:current_curl_decomposition}
+\end{align}
+Therefore $\mathcal C_A$ is neither the probability current nor the complete
+vorticity.  It is the transverse density--phase shear contribution to the
+curl of the current.
+\end{theorem}
+
+\begin{proof}
+Equations~\eqref{eq:C_polar} and \eqref{eq:C_current} follow from
+\eqref{eq:polar_covariant_wedge} and
+$j_A=\rho(dS-\hbar A)/m$.  In three dimensions the Hodge dual of the wedge of
+two one-forms is orthogonal to each factor.  Away from phase defects,
+$d^2S=0$, so
+\begin{align}
+d v_A^\flat=-\frac{\hbar}{m}F,
+\end{align}
+which proves \eqref{eq:velocity_vorticity_curvature}.  Finally,
+\begin{align}
+d j_A=d\rho\wedge v_A^\flat+\rho\,d v_A^\flat.
+\end{align}
+Taking the Hodge dual and using
+$\star(d\rho\wedge v_A^\flat)=2\hbar\mathcal C_A/m$ gives
+\eqref{eq:current_curl_decomposition}.
+\end{proof}
+
+Under metric identification, the theorem reads
+\begin{align}
+\mathcal C_A^\sharp
+=\frac12\nabla\rho\times
+\left(\frac{\nabla S}{\hbar}-A^\sharp\right)
+=\frac{m}{2\hbar}\nabla\log\rho\times j_A^\sharp.
+\label{eq:C_vector_form}
+\end{align}
+Thus the third direction is present only where amplitude structure and phase
+flow have a nonparallel spatial relation.
+
+\begin{proposition}[Degeneracy classification]
+\label{prop:C_degeneracy}
+At a point with $\rho>0$,
+\begin{align}
+\mathcal C_A=0
+\quad\Longleftrightarrow\quad
+d\rho\wedge\left(\frac{dS}{\hbar}-A\right)=0.
+\label{eq:C_degeneracy}
+\end{align}
+Hence degeneration occurs when the amplitude is locally constant, when the
+gauge-invariant phase velocity vanishes, or when the two one-forms are
+linearly dependent.  At a point where $\rho=0$, the polar variables are not
+defined; nevertheless the original expression
+$\star(db\wedge dc)$ may be nonzero if $db$ and $dc$ are independent.
+\end{proposition}
+
+\begin{proof}
+On a three-dimensional Riemannian manifold the Hodge star is an isomorphism,
+so $\mathcal C_A=0$ exactly when the underlying two-form vanishes.  A wedge of
+two one-forms vanishes exactly when they are linearly dependent.  If
+$\psi=0$, then $D_A\psi=d\psi$, so the original real--imaginary gradient
+wedge need not vanish.
+\end{proof}
+
+\subsection{Dynamic preservation and creation of transverse shear}
+
+The preceding proposition is pointwise and static.  To decide whether a
+degenerate configuration persists, define on a region where $\rho>0$
+\begin{align}
+\xi_A&=\frac{dS}{\hbar}-A,\\
+\mathcal B_A&=\frac12d\rho\wedge\xi_A,
+\qquad
+\mathcal C_A=\star\mathcal B_A.
+\label{eq:B_C_dynamic_definition}
+\end{align}
+
+\begin{proposition}[Exact evolution and tangency criterion]
+\label{prop:C_dynamic_criterion}
+Let the spatial metric be fixed in time, and allow $\rho$, $S$, and $A$ to
+depend smoothly on time.  Then
+\begin{align}
+\partial_t\mathcal B_A
+=\frac12\left[
+d(\partial_t\rho)\wedge\xi_A
++d\rho\wedge
+\left(\frac{d(\partial_tS)}{\hbar}-\partial_tA\right)
+\right],
+\label{eq:B_dynamic_evolution}\\
+\partial_t\mathcal C_A
+=\star\partial_t\mathcal B_A.
+\label{eq:C_dynamic_evolution}
+\end{align}
+Consequently, at a time $t_0$ for which $\mathcal C_A(t_0)=0$, the degenerate
+set is tangent to the evolution precisely when the right-hand side of
+\eqref{eq:B_dynamic_evolution} vanishes at $t_0$.  A solution remains
+degenerate on an interval precisely when this condition holds throughout the
+interval.  If the right-hand side is nonzero at $t_0$, transverse shear is
+generated instantaneously from a zero value.
+\end{proposition}
+
+\begin{proof}
+Differentiate \eqref{eq:B_C_dynamic_definition}, commute the exterior and
+time derivatives, and use the time independence of the Hodge star.  Since the
+Hodge star is an isomorphism, the statements for $\mathcal B_A$ and
+$\mathcal C_A$ are equivalent.
+\end{proof}
+
+\begin{proposition}[A dynamically stable one-coordinate class]
+\label{prop:C_one_coordinate_stability}
+Suppose on a spacetime region there is a scalar coordinate $q$ such that
+\begin{align}
+\rho=R(q,t),\qquad S=\Sigma(q,t),\qquad A=a(q,t)\,dq.
+\label{eq:one_coordinate_ansatz}
+\end{align}
+Then $\mathcal C_A=0$ throughout that region.  In particular, any evolution
+that preserves the ansatz \eqref{eq:one_coordinate_ansatz} preserves the
+degeneracy.  Radially symmetric data with a radial connection form give a
+standard example with $q$ equal to the radial coordinate.
+\end{proposition}
+
+\begin{proof}
+Both $d\rho=R_q\,dq$ and
+$\xi_A=(\Sigma_q/\hbar-a)\,dq$ are proportional to the same one-form.
+Their wedge product therefore vanishes at every time.
+\end{proof}
+
+The next example shows that $\mathcal C_A=0$ is not generically preserved.
+The mechanism is a potential gradient transverse to the initial density
+gradient.
+
+\begin{proposition}[Explicit creation from a zero-shear state]
+\label{prop:C_explicit_creation}
+Consider the Schr\"odinger equation on Euclidean $\R^3$ with $A=0$, mass $m$,
+and potential
+\begin{align}
+V(x,y,z)=\lambda xy,\qquad \lambda\ne0.
+\end{align}
+Take the initially real positive Gaussian
+\begin{align}
+\rho_0=e^{-(x^2+y^2+z^2)},
+\qquad S_0=0.
+\end{align}
+Then $\mathcal C_0(0)=0$, but at the point $(1,0,0)$,
+\begin{align}
+\left.\partial_t\mathcal C_0\right|_{t=0,(1,0,0)}
+=\frac{\lambda}{\hbar e}\,dz\ne0,
+\label{eq:C_creation_gaussian}
+\end{align}
+where the standard orientation satisfies
+$\star(dx\wedge dy)=dz$.
+\end{proposition}
+
+\begin{proof}
+On the nonzero-amplitude region, the phase equation in Madelung form is
+\begin{align}
+\partial_tS+\frac{|dS|^2}{2m}+V+Q=0,
+\qquad
+Q=-\frac{\hbar^2}{2m}
+\frac{\Delta\sqrt\rho}{\sqrt\rho}.
+\label{eq:Madelung_phase_dynamic}
+\end{align}
+Initially $\xi_0=dS_0/\hbar=0$, so $\mathcal C_0(0)=0$.  For the Gaussian,
+\begin{align}
+Q_0=\frac{\hbar^2}{2m}(3-x^2-y^2-z^2),
+\end{align}
+and hence $d\rho_0\wedge dQ_0=0$.  Equations
+\eqref{eq:B_dynamic_evolution} and \eqref{eq:Madelung_phase_dynamic} give
+\begin{align}
+\left.\partial_t\mathcal C_0\right|_{t=0}
+=-\frac{1}{2\hbar}\star(d\rho_0\wedge dV).
+\end{align}
+At $(1,0,0)$ one has
+$d\rho_0=-2e^{-1}dx$ and $dV=\lambda dy$, which proves
+\eqref{eq:C_creation_gaussian}.
+\end{proof}
+
+Thus a zero value of the generated direction is not itself a dynamically
+closed physical state.  Persistence requires a symmetry or alignment
+condition preserved by the evolution; a transverse force can rotate the
+phase gradient out of alignment and create nonzero relational shear.
+
+\subsection{Nodal zeros, defect lines, and winding conservation}
+
+At a node the polar variables cease to exist, but the original pair field
+$\psi=b+ic$ and its derivatives remain meaningful.  This supplies a precise
+way to distinguish a zero field value from a locally empty relational state.
+
+\begin{definition}[Regular node and first-order relational state]
+\label{def:regular_node}
+At a fixed time, let
+\begin{align}
+Z=\{x:b(x)=0,\ c(x)=0\}.
+\end{align}
+A point $x_0\in Z$ is a \emph{regular node} when
+\begin{align}
+db_{x_0}\wedge dc_{x_0}\ne0.
+\label{eq:regular_node_condition}
+\end{align}
+The first-order local state is the jet
+\begin{align}
+j^1\psi(x_0)=(b(x_0),c(x_0),db_{x_0},dc_{x_0}).
+\end{align}
+Thus evaluation gives the zero readout $\psi(x_0)=0$, while a regular node has
+$j^1\psi(x_0)\ne0$.
+\end{definition}
+
+\begin{theorem}[A regular zero generates its defect-line direction]
+\label{thm:regular_nodal_line}
+Let $M$ be an oriented Riemannian three-manifold.  Near every regular node,
+$Z$ is a smooth embedded one-dimensional submanifold.  Its tangent space is
+\begin{align}
+T_xZ=\ker(db_x)\cap\ker(dc_x),
+\label{eq:nodal_tangent_kernel}
+\end{align}
+and the nonzero vector
+\begin{align}
+\mathcal T^\sharp
+=\left[\star(db\wedge dc)\right]^\sharp
+\label{eq:nodal_tangent_generated}
+\end{align}
+is tangent to $Z$ and fixes its local orientation.  At the node this is also
+$\mathcal C_A^\sharp$, independently of the connection $A$.
+\end{theorem}
+
+\begin{proof}
+The map $(b,c):M\to\R^2$ has rank two at a regular node.  The regular level-set
+theorem therefore makes $(b,c)^{-1}(0,0)$ a submanifold of dimension
+$3-2=1$, with tangent space \eqref{eq:nodal_tangent_kernel}.  The Hodge dual
+of $db\wedge dc$ is orthogonal to both metric-dual gradients and is nonzero,
+so its metric dual spans that one-dimensional tangent space.  Finally,
+$D_A\psi=d\psi$ at $\psi=0$, because the connection term is proportional to
+$\psi$.
+\end{proof}
+
+This result reverses the smooth-region degeneracy statement.  Where
+$\rho>0$, vanishing $\mathcal C_A$ records aligned density and phase
+gradients.  At a regular node, the same original Hodge relation is nonzero and
+records the direction of the nodal defect itself.
+
+\begin{proposition}[Transport of a regular nodal line]
+\label{prop:nodal_transport}
+In Euclidean three-space let $b=b(x,t)$ and $c=c(x,t)$ be smooth, and set
+\begin{align}
+g=\nabla b,\qquad h=\nabla c,\qquad T=g\times h.
+\end{align}
+At a regular node $T\ne0$.  The normal component of the nodal-line velocity is
+uniquely determined by
+\begin{align}
+v_\perp
+=-\frac{
+(\partial_tb)(h\times T)+(\partial_tc)(T\times g)
+}{|T|^2}.
+\label{eq:nodal_normal_velocity}
+\end{align}
+The tangential velocity is a choice of parametrization and does not change
+the nodal set.
+\end{proposition}
+
+\begin{proof}
+Along a moving node $x(t)$, differentiation of
+$b(x(t),t)=c(x(t),t)=0$ gives
+\begin{align}
+g\cdot\dot x=-\partial_tb,
+\qquad
+h\cdot\dot x=-\partial_tc.
+\end{align}
+The vector in \eqref{eq:nodal_normal_velocity} satisfies these two equations
+and is orthogonal to $T$.  Adding an arbitrary multiple of $T$ only changes
+the labeling of points along the same line.
+\end{proof}
+
+\begin{proposition}[Winding is conserved away from zeros]
+\label{prop:winding_homotopy}
+Let $\gamma$ be a fixed closed loop and let $\psi_t$ vary continuously with
+time while remaining nonzero on $\gamma$.  Then
+\begin{align}
+N_\gamma(t)
+=\frac{1}{2\pi}\oint_\gamma
+\operatorname{Im}\left(\frac{d\psi_t}{\psi_t}\right)
+\in\Z
+\label{eq:winding_integral}
+\end{align}
+is constant.  Hence winding can change only if a node crosses the loop or the
+assumed continuity fails.
+\end{proposition}
+
+\begin{proof}
+The normalized field $\psi_t/|\psi_t|$ defines a homotopy of maps
+$\gamma\simeq S^1\to S^1$.  Equation \eqref{eq:winding_integral} is its
+integer degree, which is invariant under homotopy.
+\end{proof}
+
+Regular nodal lines are locally persistent under smooth evolution.  Their
+local creation or annihilation therefore requires loss of the transversality
+condition \eqref{eq:regular_node_condition}, passage through the boundary, or
+a loss of regularity.  The following normal form displays the first
+possibility without claiming that every physical dynamics realizes it.
+
+\begin{proposition}[Kinematic creation occurs through a singular node]
+\label{prop:nodal_pair_creation}
+For the smooth family on $\R^3$
+\begin{align}
+\psi_t(x,y,z)=x^2-t+iy,
+\label{eq:nodal_creation_model}
+\end{align}
+there are no nodes for $t<0$, one nonregular nodal line
+$\{x=y=0\}$ at $t=0$, and two regular nodal lines
+\begin{align}
+\{x=\sqrt t,y=0\},
+\qquad
+\{x=-\sqrt t,y=0\}
+\end{align}
+for $t>0$.  The two regular lines have opposite local winding numbers.
+\end{proposition}
+
+\begin{proof}
+The node equations are $x^2=t$ and $y=0$.  At $t=0$,
+$db=2x\,dx$ vanishes on the nodal line, so $db\wedge dc=0$.  For $t>0$, the
+Jacobian of $(b,c)$ in the transverse $(x,y)$ plane has determinant $2x$.
+Its signs at $x=\pm\sqrt t$ are opposite, giving local degrees $+1$ and $-1$.
+\end{proof}
+
+The example makes the balance statement topological rather than rhetorical:
+defects may be created as an oppositely oriented pair, while total winding on
+an enclosing loop remains unchanged.  It does not assert that every physical
+defect process is a pair-creation event; boundary flux and singular dynamics
+must be considered separately.
+
+\begin{proposition}[Circulation and curvature]
+\label{prop:circulation_curvature}
+Let $\gamma$ be a closed loop on which $\psi\ne0$.  If the phase has winding
+number $N_\gamma\in\Z$, then
+\begin{align}
+\oint_\gamma v_A^\flat
+=\frac{\hbar}{m}
+\left(
+2\pi N_\gamma-\oint_\gamma A
+\right).
+\label{eq:circulation_connection}
+\end{align}
+If $\gamma=\partial\Sigma$ and the connection is regular on $\Sigma$, then
+\begin{align}
+\oint_\gamma v_A^\flat
+=\frac{\hbar}{m}
+\left(
+2\pi N_\gamma-\int_\Sigma F
+\right).
+\label{eq:circulation_curvature}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+The phase map on $\gamma$ satisfies
+$\oint_\gamma dS/\hbar=2\pi N_\gamma$.  Substitution into
+\eqref{eq:velocity_current_vorticity} proves
+\eqref{eq:circulation_connection}; Stokes' theorem gives
+$\oint_\gamma A=\int_\Sigma dA$.
+\end{proof}
+
+\begin{proposition}[Local conservation of the covariant current]
+\label{prop:covariant_continuity}
+Suppose the pair field satisfies
+\begin{align}
+i\hbar\partial_t\psi
+=\frac{\hbar^2}{2m}D_A^*D_A\psi+V\psi,
+\qquad V\in\R.
+\label{eq:covariant_schrodinger}
+\end{align}
+Then $\rho=|\psi|^2$ and the current in
+\eqref{eq:gauge_invariant_current} satisfy
+\begin{align}
+\partial_t\rho+\operatorname{div}(j_A^\sharp)=0.
+\label{eq:covariant_continuity}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Multiply \eqref{eq:covariant_schrodinger} by $\psi^*$, subtract its complex
+conjugate, and use the covariant product rule.  The real potential cancels,
+and the kinetic difference is the divergence of
+$(\hbar/m)\operatorname{Im}(\psi^*D_A\psi)^\sharp$.
+\end{proof}
+
+\subsection{A candidate same-type feedback promotion}
+
+The same-type result becomes dynamical only after the returned one-form is
+inserted into a subsequent update.  The following system is a simple
+candidate demonstrating that such reinsertion can be made locally and without
+breaking pair-frame covariance.  In the language of
+Definition~\ref{def:relational_compression_hierarchy}, the current state
+contains $(\psi,A)$, the relation map produces $\mathcal C_A(\psi)$, and the
+promotion map supplies the connection velocity used at the next update.  It is
+not asserted to be unique.
+
+\begin{definition}[Feedback promotion candidate]
+\label{def:feedback_promotion_candidate}
+On an oriented Riemannian three-manifold, define
+\begin{align}
+\mathfrak Q_{\mathrm{fb}}(F,\mathcal C_A)
+:=-\eta\,\delta F+\lambda\mathcal C_A,
+\qquad
+\eta>0,\quad\lambda\in\R.
+\label{eq:feedback_promotion_map}
+\end{align}
+The coefficients $\eta$ and $\lambda$ carry the physical dimensions required
+by the chosen normalization of $A$, time, and $\rho$; they are not assumed
+dimensionless.
+The infinitesimal promoted state is
+\begin{align}
+A(t+dt)
+=A(t)+dt\left[d\Phi+
+\mathfrak Q_{\mathrm{fb}}(F,\mathcal C_A)\right]+o(dt).
+\label{eq:feedback_promoted_update}
+\end{align}
+For $\lambda\ne0$, the relation generated from the pair field is therefore
+reinserted into the next connection state.
+\end{definition}
+
+\begin{remark}[Mathematical status of the feedback equations]
+\label{rem:feedback_mathematical_status}
+The feedback system below is a specified candidate CRD promotion law, not a
+consequence of relational compression alone and not a proved fundamental law.
+The covariance, norm balance, curvature-energy identity, and holonomy-rate
+statements are conditional theorems for every sufficiently smooth solution.
+This paper does not prove local or global existence, uniqueness, regularity,
+or stability for the coupled initial-value problem.  Accordingly, the system
+is classified here as a \emph{formally closed, gauge-covariant candidate PDE
+system with conditional a priori identities}.
+\end{remark}
+
+Introduce a real temporal connection $\Phi$, and define
+\begin{align}
+D_0&=\partial_t-i\Phi,\\
+F&=dA,\\
+E_A&=\partial_tA-d\Phi.
+\label{eq:temporal_covariant_data}
+\end{align}
+For constants $\eta>0$ and $\lambda\in\R$, consider
+\begin{align}
+i\hbar D_0\psi
+&=\frac{\hbar^2}{2m}D_A^*D_A\psi+V\psi,
+\qquad V\in\R,
+\label{eq:closed_pair_equation}\\
+E_A
+&=-\eta\,\delta F+\lambda\mathcal C_A(\psi),
+\label{eq:closed_connection_equation}
+\end{align}
+where $\delta$ is the codifferential.  The feedback loop is
+\begin{align}
+\psi
+\longmapsto D_A\psi
+\longmapsto\mathcal C_A(\psi)
+\longmapsto\partial_tA
+\longmapsto D_{A(t+dt)}\psi.
+\label{eq:CRD_feedback_loop}
+\end{align}
+
+\begin{theorem}[Gauge-covariant dynamical reinsertion]
+\label{thm:gauge_feedback_closure}
+Let $M$ be an oriented Riemannian three-manifold.
+The system \eqref{eq:closed_pair_equation}--
+\eqref{eq:closed_connection_equation} is closed modulo gauge on the state
+types
+\begin{align}
+(\psi,A,\Phi)
+\in
+\Omega^0(M;\mathbb C)
+\times\Omega^1(M;\R)
+\times\Omega^0(M;\R),
+\end{align}
+and is covariant under
+\begin{align}
+\psi'&=e^{i\chi}\psi,\\
+A'&=A+d\chi,\\
+\Phi'&=\Phi+\partial_t\chi.
+\label{eq:spacetime_gauge_transform}
+\end{align}
+In particular, $\mathcal C_A$ has exactly the one-form type needed to update
+$A$, and the updated $A$ changes the next covariant pair gradient.  The scalar
+$\Phi$ specifies the temporal gauge rather than an additional gauge-invariant
+observable.  Moreover, square-integrable solutions with suitable boundary
+behavior satisfy
+\begin{align}
+\dv{}{t}\int_M|\psi|^2\,d\operatorname{vol}=0.
+\label{eq:closed_pair_norm}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Under \eqref{eq:spacetime_gauge_transform},
+$D_{A'}\psi'=e^{i\chi}D_A\psi$ and
+$D_0'\psi'=e^{i\chi}D_0\psi$.  Both $F'=F$ and $E_{A'}=E_A$, while
+$\mathcal C_{A'}(\psi')=\mathcal C_A(\psi)$.  Hence both equations transform
+covariantly and contain only the displayed state variables and their local
+derivatives.  The first equation has a self-adjoint spatial generator and
+real scalar terms, so the usual covariant continuity calculation gives
+\eqref{eq:closed_pair_norm}.
+\end{proof}
+
+\begin{proposition}[Curvature-energy balance]
+\label{prop:feedback_curvature_energy}
+Assume that $M$ is compact without boundary, or that all fields decay so that
+boundary terms vanish.  Every smooth solution of
+\eqref{eq:closed_connection_equation} satisfies
+\begin{align}
+\frac12\dv{}{t}\|F\|_{L^2}^2
+&=-\eta\|\delta F\|_{L^2}^2
++\lambda\langle\delta F,\mathcal C_A\rangle_{L^2}
+\label{eq:curvature_energy_identity}\\
+&\le
+-\frac{\eta}{2}\|\delta F\|_{L^2}^2
++\frac{\lambda^2}{2\eta}\|\mathcal C_A\|_{L^2}^2.
+\label{eq:curvature_energy_bound}
+\end{align}
+Thus the returned Hodge one-form acts as a controlled source for connection
+curvature, while the $-\eta\delta F$ term damps curvature gradients.
+\end{proposition}
+
+\begin{proof}
+Since $F=dA$, equation \eqref{eq:closed_connection_equation} gives
+\begin{align}
+\partial_tF=dE_A=-\eta d\delta F+\lambda d\mathcal C_A.
+\end{align}
+Taking the $L^2$ pairing with $F$ and using that $\delta$ is the adjoint of
+$d$ proves \eqref{eq:curvature_energy_identity}.  Young's inequality gives
+\eqref{eq:curvature_energy_bound}.
+\end{proof}
+
+\subsection{A falsifiable feedback signature: self-generated holonomy}
+
+The preceding identities become observationally distinctive only after an
+operational meaning is assigned to the connection.  We therefore state the
+minimal additional bridge assumption explicitly: parallel transport by $A$
+is assumed to contribute the dimensionless interferometric loop phase
+\begin{align}
+\Theta_\gamma[A]
+:=\oint_\gamma A
+\pmod{2\pi}
+\label{eq:feedback_holonomy_observable}
+\end{align}
+for a fixed oriented closed path $\gamma$.  This assumption is not a
+consequence of the CRP or of Hodge degree matching.
+
+\begin{proposition}[Closed-loop rate generated by the Hodge return]
+\label{prop:feedback_holonomy_rate}
+Let $(\psi,A,\Phi)$ be a smooth solution of the feedback candidate on a time
+interval, and let $\gamma$ be a fixed smooth closed loop.  Choose a continuous
+real lift of the circle-valued phase $\Theta_\gamma[A]$ on that interval.
+Then
+\begin{align}
+\dv{}{t}\Theta_\gamma[A]
+=-\eta\oint_\gamma\delta F
++\lambda\oint_\gamma\mathcal C_A(\psi).
+\label{eq:feedback_holonomy_rate}
+\end{align}
+If $F(t_0)=0$, then for small $\tau$
+\begin{align}
+\Theta_\gamma[A](t_0+\tau)-\Theta_\gamma[A](t_0)
+=\lambda\tau\oint_\gamma\mathcal C_{A(t_0)}(\psi(t_0))
++O(\tau^2).
+\label{eq:feedback_holonomy_short_time}
+\end{align}
+Thus the initial signal is independent of the curvature-damping parameter
+$\eta$.
+\end{proposition}
+
+\begin{proof}
+Integrating \eqref{eq:closed_connection_equation} around $\gamma$ gives
+\begin{align}
+\oint_\gamma(\partial_tA-d\Phi)
+=-\eta\oint_\gamma\delta F
++\lambda\oint_\gamma\mathcal C_A.
+\end{align}
+The exact term has zero closed-loop integral, and differentiation commutes
+with integration along the fixed loop.  This proves
+\eqref{eq:feedback_holonomy_rate}; evaluation at $t_0$ and Taylor expansion
+give \eqref{eq:feedback_holonomy_short_time}.
+\end{proof}
+
+An explicit preparation shows that the coefficient need not vanish.  In
+Euclidean coordinates, take initially
+\begin{align}
+\rho_0
+&=\rho_*\exp\left[-\frac{x^2+y^2+z^2}{\sigma^2}\right],
+&
+S_0&=\hbar k y,
+&
+A_0&=0,
+\label{eq:holonomy_test_state}
+\end{align}
+and let $\gamma_R$ be the circle $y=0$, $x=R\cos\vartheta$,
+$z=R\sin\vartheta$.  Directly from \eqref{eq:C_polar},
+\begin{align}
+\mathcal C_0
+=\frac{k\rho_0}{\sigma^2}(z\,dx-x\,dz),
+\qquad
+\oint_{\gamma_R}\mathcal C_0
+=-2\pi k\rho_*\frac{R^2}{\sigma^2}
+e^{-R^2/\sigma^2}.
+\label{eq:holonomy_test_circulation}
+\end{align}
+For the nontrivial branch $\lambda\ne0$, the predicted short-time phase is
+therefore odd in $k$, linear in $\tau$ to leading order, and has a fixed
+$R^2e^{-R^2/\sigma^2}$ radial profile.  Reversing the prepared phase flow
+$k\mapsto-k$ reverses the signal.  Preparations satisfying the one-coordinate
+alignment condition of Proposition~\ref{prop:C_one_coordinate_stability}
+give a null control because $\mathcal C_A=0$.
+
+This prediction differs from the standard linear Schr\"odinger baseline with
+a prescribed vanishing connection: in that baseline $A$ is not a dynamical
+state variable and no state-dependent loop holonomy is generated.  It does
+not distinguish the present proposal from every possible nonlinear or
+dynamical gauge-field theory; the distinctive object to test is the specific
+source
+\begin{align}
+\mathcal C_A
+=\frac12\star\left[
+d\rho\wedge\left(\frac{dS}{\hbar}-A\right)
+\right]
+\label{eq:feedback_test_source}
+\end{align}
+and its common coupling $\lambda$.
+
+An experimental test should preregister a family of transverse-gradient
+preparations, their aligned controls, loop orientations, and a common nonzero
+$\lambda$.  A calibration subset may determine $\lambda$, after which
+\eqref{eq:feedback_holonomy_short_time} and
+\eqref{eq:holonomy_test_circulation} predict the sign and relative magnitude
+on held-out preparations.  The nontrivial feedback branch is rejected if the
+phase fails the flow-reversal test, fails the predicted transverse-gradient
+and radial scaling beyond stated uncertainty, or if a common fitted
+$\lambda$ is statistically compatible only with zero.  Such a result would
+reject this feedback realization, not the algebraic Hodge theorem or the CRP
+postulate by themselves.
+
+Equations \eqref{eq:closed_pair_equation}--
+\eqref{eq:closed_connection_equation} therefore provide an explicit
+type-compatible formulation of reinsertion: the Hodge output can be returned
+to a local field of the same type and can influence the next pair update.
+This is not an existence or uniqueness theorem for solutions of the coupled
+system.  The equations also do not establish
+that this particular dissipative connection law is realized by nature.
+Different CRD realizations may replace it with a hyperbolic, constrained, or
+Hamiltonian connection dynamics.
+
+The conservation law identifies $j_A$ as the density flux.  Theorem
+\ref{thm:transverse_shear_identity} then fixes the narrower interpretation of
+$\mathcal C_A$: it measures the part of current curl generated by transverse
+variation of density relative to phase flow.  Curvature contributes the
+remaining vorticity term, while circulation records both phase winding and
+connection flux.
+
+\begin{remark}[Why this is only a candidate]
+Proposition~\ref{prop:pair_gradient_bridge} and
+Proposition~\ref{prop:minimal_bridge_uniqueness} show that the covariant
+gradient is the unique bridge up to scale and internal pair rotation within
+the stated local, first-order, linear, primitive-free class.
+Theorem~\ref{thm:covariant_pair_bridge} supplies the local covariance, while
+Theorem~\ref{thm:gauge_feedback_closure} supplies one explicit dynamical
+reinsertion.  Relational individuation and endogenous closure explain why a
+a dynamically relevant relation must remain capable of further action; they
+do not prove that nature restricts itself to this minimal bridge class or
+selects this feedback law.  Points where
+$\alpha_A[\psi]\wedge\beta_A[\psi]=0$ are also degenerate and must be interpreted rather
+than discarded.
+\end{remark}
+
+\begin{remark}[Present logical status]
+The relational-individuation criterion and endogenous-closure postulate supply
+the ontological reason for rejecting a terminal zero or isolated monad and for
+requiring dynamical reinsertion.  The covariant-gradient construction then
+satisfies the local algebraic and dynamical-formulation parts of the required
+bridge data and is unique inside the stated minimal first-order class.
+Whether nature obeys those restrictions and realizes the proposed connection
+dynamics remains an empirical selection question.  Until that question is
+settled, the temporal and spatial branches are compatible conditional
+constructions rather than a completed physical derivation.  In
+particular, complex pair evolution alone does not select three spatial
+dimensions, and Hodge degree matching alone does not produce quantum phase
+evolution.  Testing \eqref{eq:covariant_hodge_output}, its degeneracies, and
+alternatives to it is the central next problem.
+\end{remark}
+
+\section{Falsifiability and Proof Obligations}
+
+\begin{enumerate}[label=\textbf{O\arabic*.},leftmargin=3em]
+  \item \textbf{Observation-fiber test.}
+  Cleared for the two-path realization by
+  Proposition~\ref{prop:dark_fringe_recovery}: a path phase shift distinguishes
+  a nonzero cancellation state from the state zero.  Other proposed zero
+  realizations require their own witness operation.
+
+  \item \textbf{Pair-dynamics test.}
+  The kinematic classification is conditionally cleared:
+  Theorem~\ref{thm:unique_pair_generator} proves that every continuous
+  norm-preserving motion of an oriented real pair plane has generator
+  $\omega\Jc$.  Theorem~\ref{thm:translation_forces_commutator} shows that
+  continuous position covariance under translations generated by $P$ forces
+  $[Q,P]=\hbar\Jc$, which explains the obstruction to simultaneous sharpness
+  and produces the standard uncertainty lower bound.  It remains necessary
+  to justify why a physical realization has this position observable,
+  translation action, norm, orientation, and conversion scale $\hbar$.
+  Merely writing $b+ic$ does not establish those structures.
+
+  \item \textbf{Wave-generator test.}
+  Cleared for the free scalar, second-order local, nonrelativistic branch.
+  Theorem~\ref{thm:compatible_field_generator} uniquely factors every
+  compatible norm-preserving field generator as $K=-\Jc\Omega$ with
+  self-adjoint $\Omega$.  Theorems~\ref{thm:euclidean_free_generator} and
+  \ref{thm:galilei_kinetic_coefficient} then select
+  $H=-\hbar^2\Delta/(2m)+E_0$ from Euclidean and Galilei covariance.  Other
+  locality orders, dispersion laws, interactions, spin, and relativistic
+  representations remain model-specific.
+
+  \item \textbf{One-step connection test.}
+  Cleared for finite weighted graphs and the regular-lattice continuum model.
+  Proposition~\ref{prop:weighted_graph_flux} gives antisymmetric edge flux and
+  exact regional balance; Proposition~\ref{prop:path_order_bound} shows that
+  graph-distance-$r$ transfer first enters at order $t^r$; and
+  Proposition~\ref{prop:lattice_continuum} yields the Schr\"odinger kinetic
+  term under the stated scaling and smooth convergence.  Strict finite signal
+  speed and convergence on irregular graph families require additional
+  model-specific hypotheses.
+
+  \item \textbf{Spatial-type test.}
+  Cleared at the mathematical classification level under explicit structural
+  assumptions.  Theorem~\ref{thm:wedge_universal_relation} shows that every
+  bilinear alternating pair relation factors uniquely through
+  $\alpha\wedge\beta$.  Theorem~\ref{thm:natural_same_type_return} shows that
+  a nonzero $SO(V)$-equivariant return $\Lambda^2V^*\to V^*$ exists only in
+  dimension three and is then a scalar multiple of the Hodge star.  What
+  remains physical is to justify bilinearity, exchange antisymmetry, and the
+  recursive requirement that the returned relation re-enter with the same
+  one-form state type.
+
+  \item \textbf{Pair-to-space bridge test.}
+  The mathematical construction part is cleared by the covariant-gradient map
+  and Theorem~\ref{thm:gauge_feedback_closure}: the Hodge output is invariant,
+  has the one-form type of $A$, is reinserted into the connection update, and
+  changes the next covariant pair gradient while preserving total pair norm.
+  Proposition~\ref{prop:feedback_curvature_energy} controls the induced
+  curvature source, and Proposition~\ref{prop:feedback_holonomy_rate} gives a
+  direct conditional holonomy signature.  Relational individuation and
+  endogenous closure motivate reinsertion, while physical selection of the
+  minimal bridge class and of this particular feedback law remains open.  The
+  norm statement assumes the square-integrability and boundary conditions
+  stated in Theorem~\ref{thm:gauge_feedback_closure}.
+
+  \item \textbf{Defect and degeneracy test.}
+  Cleared mathematically, subject to the stated smoothness and boundary
+  assumptions.  The nonzero-amplitude part follows from
+  Propositions~\ref{prop:C_dynamic_criterion}--
+  \ref{prop:C_explicit_creation}: the exact tangency condition is known, a
+  preserved one-coordinate class remains degenerate, and a transverse
+  potential gives explicit instantaneous creation from $\mathcal C_A=0$.
+  At $\rho=0$, Theorem~\ref{thm:regular_nodal_line} and
+  Propositions~\ref{prop:nodal_transport}--
+  \ref{prop:nodal_pair_creation} identify regular defect lines, their normal
+  motion, winding conservation, and the transversality loss required for
+  local creation or annihilation.  Experimental identification of these
+  quantities remains realization dependent.
+
+  \item \textbf{Seven-dimensional exclusion test.}
+  Cleared conditionally by
+  Proposition~\ref{prop:seven_dimensional_exclusion}: minimal construction
+  from metric, orientation, wedge, and Hodge duality admits the
+  three-dimensional return but not the exceptional seven-dimensional branch.
+  Physical justification of the primitive-economy condition remains open.
+
+  \item \textbf{Quantum test.}
+  The standard Hilbert-space mathematical connection is now explicit.  Theorem~
+  \ref{thm:bilinear_composition_tensor_product} selects Hilbert tensor
+  composition from bilinear amplitude composition and factorized independent
+  overlaps.  Proposition~\ref{prop:orthogonal_exclusive_branches} identifies
+  projector orthogonality with exclusive sharp branches;
+  Propositions~\ref{prop:binary_qubit_pauli_direction} and
+  \ref{prop:rotation_selects_singlet} classify unbiased binary qubit
+  observables and the simultaneously rotation-invariant two-qubit state.
+  Theorem~
+  \ref{thm:additive_branch_born_weight} shows why continuous unitary-invariant
+  weights that add over orthogonal branches must equal squared norm.
+  Theorem~\ref{thm:affine_readout_effect} and
+  Corollary~\ref{cor:affine_readouts_povm} show why affine positive normalized
+  outcome readouts form a POVM.  Theorem~\ref{thm:finite_naimark} and
+  Proposition~\ref{prop:kraus_instrument_dilation} realize generalized
+  measurements by enlarged-system sharp readouts and distinguish probabilities
+  from conditional post-measurement states.  Proposition~
+  \ref{prop:decoherence_overlap_suppression} locates the loss of local
+  interference in apparatus-state overlaps while preserving the total
+  correlation state.  Theorem~\ref{thm:interaction_commutant_pointer} and
+  Proposition~\ref{prop:product_coupling_pointer_basis} show why exact pointer
+  sectors are selected by the commutant of the interaction Hamiltonian and,
+  for a nonzero nondegenerate product coupling, coincide with the monitored
+  observable's eigenprojectors; distinguishable records require additional
+  separation of the conditional environment states.  Theorem~
+  \ref{thm:repeatable_records_orthogonal} explains why repeatable
+  distinguishable records are restricted to orthogonal alternatives.
+  Theorem~\ref{thm:broadcast_objectivity} and
+  Proposition~\ref{prop:branching_redundant_records} show how redundant
+  records in separate environment fragments make the correlated pointer
+  label independently accessible to multiple observers, with mutually
+  agreeing outcomes, without disturbing the broadcast state.
+  Proposition~\ref{prop:singlet_correlation} derives the singlet joint
+  probabilities and no-signalling marginals, while
+  Theorem~\ref{thm:chsh_tsirelson_structure} separates the classical CHSH
+  bound from the noncommutative quantum bound.  Theorem~
+  \ref{thm:amplitude_phase_uncertainty} decomposes momentum variance into
+  phase-gradient variance and amplitude Fisher information, while
+  Corollary~\ref{cor:CRD_canonical_uncertainty} identifies the required
+  canonical commutator.  What remains is the CRD selection problem: justify
+  why physical composition is bilinear with factorized independent overlaps,
+  why sharp alternatives are represented by self-adjoint projectors, why a
+  particular preparation realizes simultaneous rotational invariance, which
+  physical interaction and scale produce robust macroscopic records when
+  self-dynamics competes with monitoring, why sufficiently redundant broadcast
+  structure is dynamically generated in general environments, whether a
+  single outcome requires additional ontology, and why measurement
+  independence and spacelike no-signalling hold as physical principles.  Pair
+  exchange, uncertainty, interference, and decoherence alone do not complete
+  that task.
+
+  \item \textbf{Closure-level test.}
+  Cleared at the structural level in this paper: continuous real closure,
+  integer-lattice closure, geometric type closure, and dynamical state-space
+  closure are defined and used separately.  The same separation remains a
+  standing audit requirement for later applications.
+\end{enumerate}
+
+\section{Main Conditional Theorem Package}
+
+\begin{theorem}[Conditional CRD three-dimensional closure theorem]
+\label{thm:main}
+Let $\mathfrak D$ be a CRD model satisfying:
+\begin{enumerate}[label=(\roman*)]
+  \item the CRP is represented by the nonzero complementary pair
+  $\Pair_a=(a,-a)$ with $a\ne0$;
+  \item its balance readout is $\Obs(x_+,x_-)=x_++x_-$;
+  \item the balance and contrast directions undergo continuous oriented
+  norm-preserving exchange;
+  \item the pair is promoted to a smooth field $\psi=b+ic$ on an oriented
+  Riemannian $n$-manifold, with real connection one-form $A$ and covariant
+  derivative $D_A=d-iA$;
+  \item the pair-to-space relation is
+  \begin{align}
+  \mathcal C_A(\psi)
+  =\star\left[
+  \operatorname{Re}(D_A\psi)
+  \wedge
+  \operatorname{Im}(D_A\psi)
+  \right];
+  \end{align}
+  \item the closure rule $\mathcal K$ requires this relation to return as the
+  same one-form state type for reinsertion into the next local update;
+  \item only the minimal primitive structures of
+  Definition~\ref{def:minimal_primitive_structure} are admitted;
+  \item for conclusion (d), the field additionally obeys the covariant
+  evolution \eqref{eq:covariant_schrodinger} with real potential and the
+  stated regularity and boundary conditions.
+\end{enumerate}
+Then:
+\begin{enumerate}[label=(\alph*)]
+  \item $\Obs(\Pair_a)=0$ although $\Pair_a\ne0$;
+  \item the pair exchange carries a complex structure $\Jc^2=-\Id$;
+  \item $D_A\psi$ transforms covariantly under local pair-frame rotations and
+  $\mathcal C_A(\psi)$ is frame invariant;
+  \item under assumption (viii), the current
+  $j_A=(\hbar/m)\operatorname{Im}(\psi^*D_A\psi)$ obeys the local continuity
+  equation;
+  \item primitive-free natural same-type recursive closure forces $n=3$;
+  \item in three dimensions $\mathcal C_A$ is the transverse density--phase
+  shear contribution to current curl;
+  \item the seven-dimensional cross product lies outside the minimal CRD
+  class because it requires additional exceptional structure;
+  \item zero or linearly dependent relational inputs destroy nondegenerate
+  third-direction generation, while repeated three-dimensional cross products
+  remain in the generated three-direction system.
+  \item a regular nodal zero has a nonzero first-order relational state and
+  $\mathcal C_A^\sharp$ gives its defect-line direction; under a continuous
+  time evolution, its loop winding is conserved while the field remains
+  nonzero on the observation loop.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Conclusion (a) is Proposition~\ref{prop:pair_zero}.  Conclusion (b) follows
+from Proposition~\ref{prop:complex_structure} and
+Theorem~\ref{thm:harmonic_exchange}.  Conclusion (c) is
+Theorem~\ref{thm:covariant_pair_bridge}.  Conclusion (d) is
+Proposition~\ref{prop:covariant_continuity}.  Conclusion (e) follows from
+Theorem~\ref{thm:natural_same_type_return}, the minimal-structure condition,
+and the reinsertion requirement.  The explicit Hodge formula is consistent
+with the degree calculation in Theorem~\ref{thm:hodge_dimension}.  Conclusion
+(f) is Theorem~\ref{thm:transverse_shear_identity}.  Conclusion (g) is
+Proposition~\ref{prop:seven_dimensional_exclusion}.  Conclusion (h) combines
+Propositions~\ref{prop:zero_degeneracy} and \ref{prop:C_degeneracy} with
+Theorem~\ref{thm:cross_closure}.  Conclusion (i) follows from
+Theorem~\ref{thm:regular_nodal_line} and
+Proposition~\ref{prop:winding_homotopy}.
+\end{proof}
+
+\begin{remark}[Logical status of the chain]
+The theorem is conditional because assumptions (iv)--(vii) specify how a CRP
+pair is realized as a local physical field and how its relational output is
+closed, while assumption (viii) supplies the dynamics needed for the
+continuity conclusion.  The covariance, conservation, and degree-matching
+conclusions are theorems once their corresponding assumptions are adopted.
+The claim that nature selects this particular CRD realization remains the
+physical hypothesis to be tested.
+\end{remark}
+
+\begin{corollary}[Conditional wave and quantum extension]
+\label{cor:wave_quantum_extension}
+Under conclusion (b) of Theorem~\ref{thm:main}, let the pair be promoted to a
+field satisfying \eqref{eq:spatial_pair_evolution}.  Then its complex
+representation obeys \eqref{eq:abstract_frequency_equation}.  If in addition
+$\Omega^2=-c_0^2\Delta$ and the domain and differentiability hypotheses of
+Theorem~\ref{thm:wave_equation} hold, the field obeys the wave equation
+\eqref{eq:wave_equation}.  If instead its evolution is a strongly continuous
+unitary group on the complex Hilbert completion, it obeys the abstract
+Schr\"odinger equation \eqref{eq:abstract_schrodinger} on the generator
+domain for a self-adjoint generator $H$.
+\end{corollary}
+
+\begin{corollary}[Boundary of the result]
+Theorem~\ref{thm:main} proves a conditional mathematical architecture from the
+listed assumptions.  It does not prove Postulates~\ref{post:zero} and
+\ref{post:pair} as universal facts of nature, nor does it prove that physical
+space must satisfy the Hodge-generation assumption.
+\end{corollary}
+
+\section{Discussion}
+
+The framework gives a precise form to the statement that zero is not absence.
+Its mathematical content is the distinction among state, observation, and
+future observability.  A nonzero state in an observation kernel is physically
+relevant when dynamics or another observation can recover its effect.
+Destructive interference supplies a direct example: measured intensity can
+vanish while both path amplitudes remain nonzero.
+
+The normalized pair $(1,-1)$ is the starting point rather than the conclusion.
+Passing to balance--contrast coordinates shows how a zero readout and a
+retained transverse component can coexist.  Adding oriented norm-preserving
+exchange produces complex structure.  Thus
+\begin{align}
+\text{opposite signs}
+\;\not\equiv\;
+\text{a transverse quadrature}
+\;\not\equiv\;
+\text{multiplication by }i.
+\end{align}
+
+The field extension makes the proposed chain precise.  Pair exchange supplies
+the complex structure, spatial mode dependence supplies wave phase, linear
+dispersion supplies the second-order wave equation, and unitary evolution
+supplies an abstract Schr\"odinger generator.  This is a chain of conditional
+implications rather than a derivation of quantum mechanics from $(1,-1)$
+alone.  In particular, the Hamiltonian requires a system-specific dynamical
+connection.  The Born rule is treated as the operational connection between
+the pair's positive phase-invariant quadratic weight and normalized outcome
+statistics, not as a second dynamical equation generated by the pair.
+
+The one-step principle supplies a complementary explanation of why a
+differential evolution law is appropriate.  Each infinitesimal change depends
+on the present state and its allowed local relations; a macroscopic transition
+is the composition of such updates.  A probability state may then serve as a
+compressed readout description when the contributing phase history is not
+operationally resolved.  This interpretive bridge does not reduce quantum
+probability to classical ignorance.  It connects locality, continuous
+evolution, and probabilistic compression without making them logically
+equivalent.
+
+The covariant-gradient bridge strengthens the relation between the temporal
+and spatial branches.  Local changes of pair frame require a connection
+one-form, and the covariant real--imaginary gradient pair has an invariant
+antisymmetric relation.  Its Hodge output is a one-form only in three
+dimensions.  What remains open is not this covariance calculation but the
+empirical question of whether nature enforces relational individuation,
+minimal first-order bridging, and this particular feedback law.  The first two
+are stated selection premises with an accompanying rationale; they are not
+experimental evidence for the third.
+
+The flux comparison further narrows its meaning.  The conserved density flux
+is $j_A$, connection curvature controls the velocity vorticity, and
+$\mathcal C_A$ is the transverse density--phase contribution to the curl of
+$j_A$.  Circulation combines phase winding with connection flux.  Thus the
+generated third direction is best described as a transverse relational shear,
+not as the entire physical current or the entire vorticity.
+
+The three-dimensional result does not say that two objects automatically make
+three dimensions.  It says that the antisymmetric relation of two one-form
+states is a two-form and that Hodge duality returns it to the one-form state
+type only in three dimensions.
+
+Stereopsis provides an operational model for relation-generated information.
+Two images do not create the external third dimension, but their disparity
+allows depth reconstruction.  Two-path interference gives a sharper
+zero-readout example because a dark fringe can result from cancellation of
+nonzero amplitudes.
+
+The Fermat comparison remains arithmetic.  Real pure-power closure exists at
+every positive exponent.  Fermat's Last Theorem states that the same relation
+does not close on nonzero integer triples for exponents greater than two.
+Whether this boundary has a deeper physical relation to three-dimensional
+closure lies outside the results established here.
+
+\section{Conclusion}
+
+This paper separates a foundational proposal from its mathematical
+realizations.  The CRP assigns primitive physical status to a nonzero
+complementary relation rather than to a standalone zero, while CRD specifies
+the state space, exchange, dynamics, observations, relation maps, and recursive
+closure rule of a particular realization.  The normalized pair $(1,-1)$ can
+therefore give a zero readout without being the zero state, and replacing such
+a hidden state by zero can change later observable predictions.
+
+Continuous oriented norm-preserving exchange on the real pair plane produces
+a complex structure and harmonic phase motion.  Promoting the pair to a field
+then gives a complex first-order evolution under the stated generator-domain
+conditions.  The spatial generator remains additional physics: Euclidean
+symmetry, second-order locality, lower boundedness, Galilei covariance, and a
+specified mass select the free Schr\"odinger kinetic term, whereas interactions,
+spin, and relativistic structure require further input.  The graph model gives
+a complementary one-step realization in which finite evolution is assembled
+from local-generator updates and exact antisymmetric flux balances, although
+nearest-neighbor generation alone does not imply a strict finite-speed cone.
+
+The quantum results have the same conditional status.  Orthogonal additivity
+and unitary invariance explain why branch weights are squared norms once
+Hilbert alternatives are assumed.  Tensor composition, POVMs, instruments,
+decoherence, pointer sectors, redundant records, singlet correlations, and the
+CHSH bounds then follow inside their explicitly stated models.  This chain
+connects microscopic phase amplitudes to stable shared macroscopic readouts,
+but does not derive classical mechanics, thermodynamic irreversibility, or one
+uniquely actual outcome.  Continuous translation covariance fixes the
+canonical commutator up to its action scale; the uncertainty bound expresses
+the resulting nonzero antisymmetric component, while the amplitude--phase
+decomposition locates momentum variance in phase-flow variation and amplitude
+Fisher information.  The coherence matrix is an exact relational compression
+of a normalized pure-state ray relative to a chosen basis and the declared
+common-phase gauge, whereas diagonal reduction is lossy; promotion to a
+further effective state requires an explicit CRD closure map.  The
+broader projection from phase-amplitude fields to
+domain-specific microscopic and macroscopic equations is left to the companion
+phase-model papers.
+
+The central spatial result is independent of these quantum extensions.  Every
+bilinear alternating relation of two one-forms factors through the exterior
+square.  If its nonzero output must return naturally as the same one-form type,
+without an additional primitive tensor, the spatial dimension is three and the
+return is a scalar multiple of the Hodge star.  For the covariant pair field,
+the real and imaginary parts of $D_A\psi$ rotate with the local pair frame,
+whereas their wedge and Hodge output $\mathcal C_A$ are invariant.  In three
+dimensions this output is the transverse density--phase contribution to
+the curl of the current, gives the tangent direction of a regular nodal line, and has the
+correct type to enter a subsequent connection update.  The displayed feedback
+system demonstrates type-compatible reinsertion and, for sufficiently regular
+solutions with suitable boundary behavior, norm conservation.  It does not
+establish existence or uniqueness of solutions or selection by nature.  Under
+the additional operational identification of connection holonomy with an
+interferometric phase, its nontrivial branch predicts a self-generated
+closed-loop phase with a sign-reversing transverse-gradient signature; this
+provides a direct test of the feedback realization rather than of the CRP
+alone.
+
+Stereopsis and interference remain distinct examples of the common
+input--relation--readout architecture.  The Fermat comparison remains a
+separate arithmetic boundary and is not used to determine spatial dimension.
+The resulting conclusion is therefore deliberately narrow: a two-dimensional
+internal relation plane is the minimal nondegenerate carrier of oriented pair
+exchange, and three spatial dimensions are selected only within the stated
+primitive-free same-type closure.  Mathematical spaces of other dimensions
+remain admissible, time is not identified with a fourth spatial direction, and
+the physical truth of the CRP together with nature's selection of this CRD
+realization remains an open, testable hypothesis.
+
+\begin{thebibliography}{99}
+
+\bibitem{Wheatstone1838}
+C. Wheatstone,
+\textit{Contributions to the Physiology of Vision---Part the First: On Some
+Remarkable, and Hitherto Unobserved, Phenomena of Binocular Vision},
+Philosophical Transactions of the Royal Society of London,
+128 (1838), 371--394.
+
+\bibitem{MarrPoggio1976}
+D. Marr and T. Poggio,
+\textit{Cooperative Computation of Stereo Disparity},
+Science, 194 (1976), 283--287.
+
+\bibitem{Born1926}
+M. Born,
+\textit{Zur Quantenmechanik der Sto{\ss}vorg\"ange},
+Zeitschrift f\"ur Physik, 37 (1926), 863--867.
+
+\bibitem{Schrodinger1926}
+E. Schr\"odinger,
+\textit{Quantisierung als Eigenwertproblem, Vierte Mitteilung},
+Annalen der Physik, 81 (1926), 109--139.
+
+\bibitem{Madelung1927}
+E. Madelung,
+\textit{Quantentheorie in hydrodynamischer Form},
+Zeitschrift f\"ur Physik, 40 (1927), 322--326.
+
+\bibitem{YoshidaPhase00}
+Yoshida,
+\textit{Phase-Model Paper 00: A First-Principles Bridge from Phase Field to
+Domain Closures},
+Zenodo, version v2.0.0 (2026),
+\url{https://doi.org/10.5281/zenodo.19470398}.
+
+\bibitem{YoshidaPhase00B}
+Yoshida,
+\textit{Phase-Model Paper 00B: Derivation Framework from a Phase-Amplitude
+Field to Canonical Equation Classes},
+Zenodo, version v1.0 (2026),
+\url{https://doi.org/10.5281/zenodo.19451614}.
+
+\bibitem{YoshidaPhase06}
+Yoshida,
+\textit{Phase-Model Paper 06: A Phase-Selection Closure Model for the Quantum
+Measurement Problem},
+Zenodo, version v2.0.0 (2026),
+\url{https://doi.org/10.5281/zenodo.19439234}.
+
+\bibitem{YoshidaPhase07}
+Yoshida,
+\textit{Phase-Model Paper 07: A Phase-Randomization Closure Model for
+Decoherence},
+Zenodo, version v2.0.0 (2026),
+\url{https://doi.org/10.5281/zenodo.19439222}.
+
+\bibitem{Stone1932}
+M. H. Stone,
+\textit{On One-Parameter Unitary Groups in Hilbert Space},
+Annals of Mathematics, 33 (1932), 643--648.
+
+\bibitem{LevyLeblond1967}
+J.-M. L\'evy-Leblond,
+\textit{Nonrelativistic Particles and Wave Equations},
+Communications in Mathematical Physics, 6 (1967), 286--311.
+
+\bibitem{Kennard1927}
+E. H. Kennard,
+\textit{Zur Quantenmechanik einfacher Bewegungstypen},
+Zeitschrift f\"ur Physik, 44 (1927), 326--352.
+
+\bibitem{Robertson1929}
+H. P. Robertson,
+\textit{The Uncertainty Principle},
+Physical Review, 34 (1929), 163--164.
+
+\bibitem{Schrodinger1930}
+E. Schr\"odinger,
+\textit{Zum Heisenbergschen Unsch\"arfeprinzip},
+Sitzungsberichte der Preussischen Akademie der Wissenschaften,
+Physikalisch-mathematische Klasse (1930), 296--303.
+
+\bibitem{Gleason1957}
+A. M. Gleason,
+\textit{Measures on the Closed Subspaces of a Hilbert Space},
+Journal of Mathematics and Mechanics, 6 (1957), 885--893.
+
+\bibitem{Busch2003}
+P. Busch,
+\textit{Quantum States and Generalized Observables: A Simple Proof of
+Gleason's Theorem},
+Physical Review Letters, 91 (2003), 120403.
+
+\bibitem{Hardy2001}
+L. Hardy,
+\textit{Quantum Theory From Five Reasonable Axioms},
+arXiv:quant-ph/0101012 (2001).
+
+\bibitem{MasanesMueller2011}
+L. Masanes and M. P. M\"uller,
+\textit{A Derivation of Quantum Theory from Physical Requirements},
+New Journal of Physics, 13 (2011), 063001.
+
+\bibitem{Naimark1943}
+M. A. Naimark,
+\textit{On a Representation of Additive Operator Set Functions},
+C. R. (Doklady) Acad. Sci. URSS (N.S.), 41 (1943), 359--361.
+
+\bibitem{Stinespring1955}
+W. F. Stinespring,
+\textit{Positive Functions on $C^*$-Algebras},
+Proceedings of the American Mathematical Society, 6 (1955), 211--216.
+
+\bibitem{Kraus1971}
+K. Kraus,
+\textit{General State Changes in Quantum Theory},
+Annals of Physics, 64 (1971), 311--335.
+
+\bibitem{Zurek1981}
+W. H. Zurek,
+\textit{Pointer Basis of Quantum Apparatus: Into What Mixture Does the Wave
+Packet Collapse?},
+Physical Review D, 24 (1981), 1516--1525.
+
+\bibitem{Zurek1982}
+W. H. Zurek,
+\textit{Environment-Induced Superselection Rules},
+Physical Review D, 26 (1982), 1862--1880.
+
+\bibitem{PazZurek2000}
+J. P. Paz and W. H. Zurek,
+\textit{Environment-Induced Decoherence and the Transition from Quantum to
+Classical},
+arXiv:quant-ph/0010011 (2000).
+
+\bibitem{Zurek2003}
+W. H. Zurek,
+\textit{Decoherence, Einselection, and the Quantum Origins of the Classical},
+Reviews of Modern Physics, 75 (2003), 715--775.
+
+\bibitem{WoottersZurek1982}
+W. K. Wootters and W. H. Zurek,
+\textit{A Single Quantum Cannot Be Cloned},
+Nature, 299 (1982), 802--803.
+
+\bibitem{Zurek2009}
+W. H. Zurek,
+\textit{Quantum Darwinism},
+Nature Physics, 5 (2009), 181--188.
+
+\bibitem{BlumeKohoutZurek2008}
+R. Blume-Kohout and W. H. Zurek,
+\textit{Quantum Darwinism in Quantum Brownian Motion},
+Physical Review Letters, 101 (2008), 240405.
+
+\bibitem{KorbiczHorodecki2013}
+J. K. Korbicz, P. Horodecki, and R. Horodecki,
+\textit{Objectivity Through State Broadcasting: The Origins of Quantum
+Darwinism},
+arXiv:1305.3247 (2013).
+
+\bibitem{Bell1964}
+J. S. Bell,
+\textit{On the Einstein Podolsky Rosen Paradox},
+Physics Physique Fizika, 1 (1964), 195--200.
+
+\bibitem{CHSH1969}
+J. F. Clauser, M. A. Horne, A. Shimony, and R. A. Holt,
+\textit{Proposed Experiment to Test Local Hidden-Variable Theories},
+Physical Review Letters, 23 (1969), 880--884.
+
+\bibitem{Cirelson1980}
+B. S. Cirel'son,
+\textit{Quantum Generalizations of Bell's Inequality},
+Letters in Mathematical Physics, 4 (1980), 93--100.
+
+\bibitem{Aspect1982}
+A. Aspect, J. Dalibard, and G. Roger,
+\textit{Experimental Test of Bell's Inequalities Using Time-Varying
+Analyzers},
+Physical Review Letters, 49 (1982), 1804--1807.
+
+\bibitem{JordanVonNeumann1935}
+P. Jordan and J. von Neumann,
+\textit{On Inner Products in Linear, Metric Spaces},
+Annals of Mathematics, 36 (1935), 719--723.
+
+\bibitem{Hodge1941}
+W. V. D. Hodge,
+\textit{The Theory and Applications of Harmonic Integrals},
+Cambridge University Press, Cambridge, 1941.
+
+\bibitem{BrownGray1967}
+R. B. Brown and A. Gray,
+\textit{Vector Cross Products},
+Commentarii Mathematici Helvetici, 42 (1967), 222--236.
+
+\bibitem{Wiles1995}
+A. Wiles,
+\textit{Modular Elliptic Curves and Fermat's Last Theorem},
+Annals of Mathematics, 141 (1995), 443--551.
+
+\bibitem{TaylorWiles1995}
+R. Taylor and A. Wiles,
+\textit{Ring-Theoretic Properties of Certain Hecke Algebras},
+Annals of Mathematics, 141 (1995), 553--572.
+
+\end{thebibliography}
+
+\end{document}
