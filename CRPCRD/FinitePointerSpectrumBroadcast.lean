@@ -431,14 +431,13 @@ theorem finiteSpectrumBroadcast_hadamard_posSemidef
             apply Finset.sum_congr rfl
             intro x hx
             rw [Finset.mul_sum]
-      _ = ∑ y, ∑ x,
+      _ = ∑ x, ∑ y,
           star (D (x, y).2 i) * star (C (x, y).1 i) *
             (C (x, y).1 j * D (x, y).2 j) := by
-              rw [Finset.sum_comm]
-              apply Finset.sum_congr rfl
-              intro y hy
               apply Finset.sum_congr rfl
               intro x hx
+              apply Finset.sum_congr rfl
+              intro y hy
               ring
   rw [heq]
   exact hE
@@ -469,12 +468,16 @@ theorem finiteSpectrumBroadcastFragmentProduct_posSemidef
         rw [hone]
         exact Matrix.posSemidef_conjTranspose_mul_self B
     | @insert r s hrs ih =>
-        change Matrix.PosSemidef
-          (fun a b => (insert r s).prod (fun x => L x a b))
-        rw [Finset.prod_insert hrs]
+        have hprod :
+            (fun a b => ∏ x ∈ insert r s, L x a b) =
+              Matrix.hadamard (L r) (fun a b => ∏ x ∈ s, L x a b) := by
+          funext a
+          funext b
+          simp only [Matrix.hadamard_apply]
+          exact Finset.prod_insert hrs
+        rw [hprod]
         have hr := finiteSpectrumBroadcastFragmentLiftSum_posSemidef S r
-        simpa [Matrix.hadamard, Matrix.hadamard_apply] using
-          (finiteSpectrumBroadcast_hadamard_posSemidef _ _ hr ih)
+        exact finiteSpectrumBroadcast_hadamard_posSemidef _ _ hr ih
   simpa [L] using hsum Finset.univ
 
 /-- The pointer weight matrix is positive semidefinite. -/
@@ -511,12 +514,13 @@ theorem finiteSpectrumBroadcastGlobalMatrix_posSemidef
         (S.record r a.1).matrix (a.2 r) (b.2 r) := by
     classical
     unfold finiteSpectrumBroadcastFragmentLiftSum
-    apply Finset.sum_eq_single a.1
+    change (∑ k : K,
+      finiteSpectrumBroadcastBranchLift (S.record r k).matrix r k a b) =
+        (S.record r a.1).matrix (a.2 r) (b.2 r)
+    rw [Fintype.sum_eq_single a.1]
     · simp [finiteSpectrumBroadcastBranchLift_apply, hab]
-    · intro k hk hka
+    · intro k hka
       simp [finiteSpectrumBroadcastBranchLift_apply, Ne.symm hka]
-    · intro hnot
-      exact (hnot (Finset.mem_univ _)).elim
   have heq :
       finiteSpectrumBroadcastGlobalMatrix S =
         Matrix.hadamard
