@@ -2,12 +2,14 @@
 
 The user reported a successful full local build on the pre-audit state
 at `4eb5bc947ee3212b454c347466612c148272a966` (Lean 4.19.0 / Mathlib
-4.19.0). Subsequent audit and proof commits are unverified pending the
-next user-run full build. The final line of `error/error.md` is
-`Build completed successfully.` This is a user-reported verification;
-the assistant did not run the build or GitHub Actions. Older dated
-entries below are historical snapshots and are superseded where they
-conflict with this current status.
+4.19.0). A later build report identified one error in
+`FinitePointerSpectrumBroadcast.lean`; the corresponding proof has
+been restructured and its log line marked `[x]`, but the repair is
+unverified pending the next user-run full build. Do not treat the older
+successful build as verification of the current source. The assistant
+did not run the build or GitHub Actions. Older dated entries below are
+historical snapshots and are superseded where they conflict with this
+current status.
 
 ### Current Section 8.4 formalization status
 
