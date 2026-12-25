@@ -61,4 +61,64 @@ theorem finiteQubitPauliZ_commute_of_ne
       finiteQubitPauliZ j (finiteQubitPauliZ i ψ) :=
   finiteQubitPauliAxis_commute_of_ne i j hij 2 2 ψ
 
+
+/-! ### Same-site Pauli anticommutation
+
+The distinct-site commutation laws above express tensor independence.
+At one site, distinct Pauli axes instead anticommute. These identities
+are the finite-coordinate algebra behind the Pauli product identity
+used in Proposition 16.4; they are stated for arbitrary spectator
+qubits and do not assume a state or a particular tensor size.
+-/
+
+/-- At one site, X and Y anticommute. -/
+theorem finiteQubitPauliX_anticommute_Y
+    {n : ℕ} (site : Fin n) (ψ : FiniteQubitTensorState n) :
+    finiteQubitPauliX site (finiteQubitPauliY site ψ) =
+      -finiteQubitPauliY site (finiteQubitPauliX site ψ) := by
+  funext x
+  by_cases h : x site
+  · have hback :
+        Function.update (Function.update x site false) site true = x := by
+      funext j
+      by_cases hj : j = site
+      · subst j
+        simp [h]
+      · simp [Function.update_of_ne hj]
+    simp [finiteQubitPauliX, finiteQubitPauliY, h, hback,
+      Function.update_self]
+  · have hback :
+        Function.update (Function.update x site true) site false = x := by
+      funext j
+      by_cases hj : j = site
+      · subst j
+        simp [h]
+      · simp [Function.update_of_ne hj]
+    simp [finiteQubitPauliX, finiteQubitPauliY, h, hback,
+      Function.update_self]
+
+/-- At one site, X and Z anticommute. -/
+theorem finiteQubitPauliX_anticommute_Z
+    {n : ℕ} (site : Fin n) (ψ : FiniteQubitTensorState n) :
+    finiteQubitPauliX site (finiteQubitPauliZ site ψ) =
+      -finiteQubitPauliZ site (finiteQubitPauliX site ψ) := by
+  funext x
+  by_cases h : x site <;>
+    simp [finiteQubitPauliX, finiteQubitPauliZ, h,
+      Function.update_self]
+
+/-- At one site, Y and Z anticommute. -/
+theorem finiteQubitPauliY_anticommute_Z
+    {n : ℕ} (site : Fin n) (ψ : FiniteQubitTensorState n) :
+    finiteQubitPauliY site (finiteQubitPauliZ site ψ) =
+      -finiteQubitPauliZ site (finiteQubitPauliY site ψ) := by
+  funext x
+  by_cases h : x site
+  · have hback :
+        Function.update x site false = Function.update x site false := rfl
+    simp [finiteQubitPauliY, finiteQubitPauliZ, h, hback,
+      Function.update_self]
+  · simp [finiteQubitPauliY, finiteQubitPauliZ, h,
+      Function.update_self]
+
 end CRPCRD
