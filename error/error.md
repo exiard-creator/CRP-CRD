@@ -10,7 +10,8 @@ warning: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:155:0: automatically
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq ε] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-[x] error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:521:4: unsolved goals
+error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:524:4: unsolved goals
+case mk.mk
 ι : Type u_1
 inst✝⁵ : Fintype ι
 inst✝⁴ : DecidableEq ι
@@ -27,10 +28,12 @@ h :
   (((Matrix.diagonal fun k => ↑(S.weight k)).submatrix (fun a => a.1) fun a => a.1) ⊙ fun a b =>
       ∏ r, finiteSpectrumBroadcastFragmentLiftSum S r a b).PosSemidef
 r : R
-a b : K × (R → ι)
-hab : a.1 = b.1
-⊢ finiteSpectrumBroadcastBranchLift (S.record r b.1).matrix r b.1 a b = (S.record r b.1).matrix (a.2 r) (b.2 r)
-[x] error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:523:6: simp made no progress
+ka : K
+xa : R → ι
+kb : K
+xb : R → ι
+hab : (ka, xa).1 = (kb, xb).1
+⊢ ¬kb = ka → 0 = (S.record r ka).matrix (xa r) (xb r)
 error: Lean exited with code 1
 Some required builds logged failures:
 - CRPCRD.FinitePointerSpectrumBroadcast
