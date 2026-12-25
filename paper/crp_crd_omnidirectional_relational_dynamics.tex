@@ -1,0 +1,2251 @@
+% !TEX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\IfFileExists{phase_papers/common_phase_preamble.tex}{%
+  \input{phase_papers/common_phase_preamble.tex}%
+}{%
+  \input{../phase_papers/common_phase_preamble.tex}%
+}
+\usepackage{amsthm,mathtools,enumitem,tabularx,array,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{postulate}[theorem]{Postulate}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Id}{\mathsf{I}}
+\newcommand{\Obs}{\mathcal{B}}
+\newcommand{\Rel}{\mathcal{R}}
+\newcommand{\Sphere}{\mathbb{S}^{2}}
+\newcommand{\Circle}{\mathbb{S}^{1}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SU}{\mathrm{SU}}
+
+\title{Omnidirectional Complementary Relational Dynamics\\
+Sphere-Indexed Kernels, Gauge Transport, Memory,\\
+and Two-Turn Return}
+\author{Yoshida}
+\date{October 3, 2026\\[0.4em]
+\small DOI: \url{https://doi.org/10.5281/zenodo.23114723}}
+
+\hypersetup{
+  pdftitle={Omnidirectional Complementary Relational Dynamics: Sphere-Indexed Kernels, Gauge Transport, Memory, and Two-Turn Return},
+  pdfauthor={Yoshida},
+  pdfsubject={A constructive local-to-global extension of Complementary Relational Dynamics using angular kernels, gauge transport, predictive memory, promoted dynamics, and spinorial frame return},
+  pdfkeywords={Complementary Relational Principle, Complementary Relational Dynamics, omnidirectional relational dynamics, positive kernels, gauge transport, holonomy, spherical harmonics, coarse graining, predictive closure, memory kernels, multiview reconstruction, coherent interference, spinor bundles, SU(2), 720-degree return}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper gives a constructive local-to-global extension of the
+Complementary Relational Principle (CRP) and Complementary Relational
+Dynamics (CRD).  Directional states are indexed by $\Circle$, $\Sphere$, or
+$\SO(3)$, which are parameter spaces rather than additional physical spatial
+dimensions.  An omnidirectional state is represented by a section together
+with a two-direction positive relation kernel.  Continuous positive kernels
+produce positive finite directional networks, while local representatives
+require cocycle consistency and connection-based comparison.
+
+Parallel transport gives a gauge-invariant two-point relation whose path
+dependence is exactly controlled by holonomy.  A coherently reference-routed
+path family preserves kernel positivity even in the presence of curvature.
+For rotation-invariant angular couplings, spherical harmonics diagonalize the
+directional operator and give an exact discarded-tail identity.  Weak
+anisotropy produces a quantitatively bounded memory correction.  Exact block
+elimination yields a joint direction--time kernel, and a contraction argument
+constructs a unique causal memory functional for semilinear coupling.
+
+The framework is applied to two physically distinct readouts.  In multiview
+stereopsis, visibility probabilities and transverse precision operators give
+an occlusion-aware three-dimensional promotion with explicit error and
+covariance bounds.  In coherent interference, directional intensities are
+quadratic projections of the full relation kernel and are generally
+non-injective.  An observation-fiber theorem characterizes exactly when a
+reduced readout has autonomous predictive dynamics, and a two-state bound
+quantifies unavoidable prediction error when discarded distinctions return.
+
+Under the stated hypotheses, an explicit kernel--connection feedback system
+is globally well posed and preserves positivity and unit trace.  Angular
+and spatial connections are related by pullback.  Complete frame rotation
+is incorporated by an
+associated $\SU(2)$ spinor bundle: a $2\pi$ frame loop changes the lifted
+state sign and a $4\pi$ loop returns it, with the relative sign observable
+against a coherent reference; this two-turn return is not inferred from the
+imaginary unit alone.  A closed kernel--connection core is combined with
+typed observation, promotion, and reinsertion modules to define a driven
+constructive update.  The construction
+does not identify stereopsis, interference, gauge theory, or fluid dynamics
+as the same physical law, and it leaves the conditional three-dimensional
+Hodge result of the preceding paper unchanged.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\section{Introduction}
+
+The local CRD architecture may be summarized as
+\begin{align}
+(X_1,X_2)
+\longmapsto
+\Rel(X_1,X_2)
+\longmapsto
+\Obs[\Rel]
+\quad\text{or}\quad
+\mathfrak Q[\Rel],
+\label{eq:om_local_architecture}
+\end{align}
+where $\Obs$ is an observation and $\mathfrak Q$ is a typed promotion into a
+later state.  Binocular stereopsis and two-path interference instantiate this
+pattern with different state spaces and different physical laws~
+\cite{YoshidaCRD2026}.
+
+The purpose of the present paper is to answer a distinct question:
+\begin{quote}
+What additional mathematical structure is required when the local two-input
+relation is available over a continuum of viewing, propagation, or analyzer
+directions?
+\end{quote}
+The answer is not obtained by replacing the number two by infinity.  One must
+specify an angular parameter space, local state fibers, comparison maps
+between fibers, pairwise relations, compatible observations, and a rule that
+assembles local data into a global state or readout.
+
+The central conditional chain is
+\begin{align}
+\boxed{
+\begin{aligned}
+\text{local CRD pairs}
+&\longrightarrow
+\text{direction-indexed field}
+\longrightarrow
+\text{relation kernel}
+\\
+&\longrightarrow
+\text{overlap consistency/connection}
+\longrightarrow
+\text{global readout or promoted state.}
+\end{aligned}
+}
+\label{eq:om_global_chain}
+\end{align}
+Closed-loop transport may then define holonomy, but nontrivial holonomy
+requires additional geometric or dynamical content.
+
+\subsection{Claim hierarchy and model requirements}
+
+The following hierarchy prevents the local-to-global extension from being
+overstated.
+\begin{enumerate}[label=\textbf{G\arabic*.},leftmargin=3em]
+  \item \textbf{Definition.}  An omnidirectional state is a section or field
+  indexed by an angular domain such as $\Circle$, $\Sphere$, or $\SO(3)$.
+  \item \textbf{Construction.}  A global network can be assembled from local
+  pair relations only after compatibility and comparison data are supplied.
+  \item \textbf{Conditional theorem.}  A connection supplies consistent
+  infinitesimal comparison; its closed-loop transport is gauge invariant up
+  to conjugacy, and is an observable phase in the Abelian case once an
+  operational interferometric bridge is assumed.  A $720$-degree return is a
+  further conditional construction requiring a half-angle lift from
+  $\SO(3)$ to $\SU(2)$.
+  \item \textbf{Structural correspondence.}  Gauge theory, multiview vision,
+  and coherence theory also assemble global information from locally indexed
+  data.  This is a shared mathematical architecture, not a proof that the
+  physical theories are identical.
+  \item \textbf{Model-selection requirement.}  The CRP alone does not select a
+  connection, curvature, Hamiltonian, scene model, coherence kernel, or
+  nonzero holonomy.
+\end{enumerate}
+
+Consequently, the move from a local pair to a global network is natural but
+not logically inevitable.  Likewise, a Berry phase, a monopole-like flux, or
+a self-generated holonomy may be modeled only after its defining hypotheses
+have been stated.
+
+The exposition first separates angular parameter spaces from physical
+dimension and resolves the distinction between one-turn phase return and
+two-turn frame return.  It then constructs the sphere-indexed kernel,
+observation and promotion maps, gauge transport, predictive reduction,
+memory, and kernel--connection dynamics.  The final sections assemble these
+objects as a modular architecture and state discriminating operational tests.
+
+\section{Angular Domains Are Not Additional Spatial Dimensions}
+
+The phrase ``$360$ degrees'' has three mathematically different meanings.
+
+\begin{definition}[Angular domains]
+Let
+\begin{align}
+\Circle
+&=\{(\cos\varphi,\sin\varphi):0\leq\varphi<2\pi\},
+\\
+\Sphere
+&=\{\Omega\in\R^3:|\Omega|=1\},
+\\
+\SO(3)
+&=\{R\in\R^{3\times3}:R^{\mathsf T}R=\Id,\ \det R=1\}.
+\end{align}
+Here $\Circle$ parametrizes one angular sweep, $\Sphere$ parametrizes all
+oriented spatial directions, and $\SO(3)$ parametrizes complete oriented
+frames.
+\end{definition}
+
+The manifolds have dimensions one, two, and three, respectively, but these
+are dimensions of parameter spaces.  They do not state that physical space
+has one, two, three, or six extra dimensions.
+
+\begin{proposition}[Omnidirectional indexing does not alter Hodge degree]
+Let $M$ be an oriented $n$-dimensional physical manifold and let
+$Q\in\{\Circle,\Sphere,\SO(3)\}$ be an angular parameter space.  A family
+$\alpha(\cdot,q),\beta(\cdot,q)\in\Omega^1(M)$ indexed by $q\in Q$ satisfies
+\begin{align}
+\star_M(\alpha\wedge\beta)(\cdot,q)
+\in\Omega^{n-2}(M)
+\end{align}
+for every $q$.  Requiring same-type return to a physical one-form still gives
+$n-2=1$, hence $n=3$, independently of $\dim Q$.
+\end{proposition}
+
+\begin{proof}
+The Hodge star in the displayed expression acts on the physical manifold
+$M$, not on the external index $q$.  Its degree map is therefore
+$\Omega^2(M)\to\Omega^{n-2}(M)$ for every parameter value.  Equality of input
+and output form degree requires $n-2=1$.
+\end{proof}
+
+\begin{remark}
+One may instead study forms on the product $M\times Q$.  That is a different
+model with mixed physical--parameter components and requires an explicit
+product metric and interpretation.  It must not be inferred merely from the
+availability of all viewing directions.
+\end{remark}
+
+\section{One-Turn and Two-Turn Return}
+
+The words ``one full turn'' refer to different objects in a phase circle, a
+direction sphere, and a frame-rotation group.  The distinction is essential
+for deciding whether a state returns after $360$ degrees or only after $720$
+degrees.
+
+\subsection{Ordinary complex exchange returns after one turn}
+
+Let $J$ be the oriented exchange operator of a real pair plane, with
+\begin{align}
+J^2=-I.
+\label{eq:om_pair_complex_structure}
+\end{align}
+Its one-parameter rotation is
+\begin{align}
+U_J(\varphi)
+=e^{\varphi J}
+=\cos\varphi\,I+\sin\varphi\,J.
+\label{eq:om_pair_rotation}
+\end{align}
+Consequently,
+\begin{align}
+U_J(\pi)=-I,
+\qquad
+U_J(2\pi)=I.
+\label{eq:om_pair_one_turn}
+\end{align}
+Under the identification $J\leftrightarrow i$, this is the ordinary complex
+phase law $e^{i\varphi}$.  It is the complex-exchange structure developed in
+the preceding CRD paper, and it has one-turn rather than two-turn
+periodicity~\cite{YoshidaCRD2026}.
+
+\begin{proposition}[Complex structure does not select a half-angle law]
+\label{prop:om_J_not_spinor}
+The same operator $J$ defines both
+\begin{align}
+\varphi\longmapsto e^{\varphi J}
+\qquad\text{and}\qquad
+\theta\longmapsto e^{\theta J/2}.
+\end{align}
+The first returns at $\varphi=2\pi$, whereas the second changes sign at
+$\theta=2\pi$ and returns at $\theta=4\pi$.  Therefore the algebraic identity
+$J^2=-I$ alone does not determine which parameter is the physical rotation
+angle.
+\end{proposition}
+
+\begin{proof}
+Equation \eqref{eq:om_pair_rotation} gives the first periodicity.  Replacing
+$\varphi$ by $\theta/2$ gives
+\begin{align}
+e^{\pi J}=-I,
+\qquad
+e^{2\pi J}=I,
+\end{align}
+at physical angles $\theta=2\pi$ and $\theta=4\pi$, respectively.
+\end{proof}
+
+The extra content in a two-turn model is therefore the representation rule
+that maps a physical frame angle $\theta$ to the internal half-angle
+$\theta/2$.  It is not a consequence of the imaginary unit by itself.
+
+\subsection{The SU(2) lift of three-dimensional frame rotations}
+
+Let the Pauli matrices be
+\begin{align}
+\sigma_1&=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+&
+\sigma_2&=\begin{pmatrix}0&-i\\i&0\end{pmatrix},
+&
+\sigma_3&=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\end{align}
+For a unit vector $n\in\Sphere$, set
+\begin{align}
+J_n=-i\,n\cdot\sigma,
+\qquad
+J_n^2=-I_2.
+\label{eq:om_spin_complex_structure}
+\end{align}
+The half-angle lift of a rotation by $\theta$ about $n$ is
+\begin{align}
+S_n(\theta)
+&=\exp\left(\frac{\theta}{2}J_n\right)
+\notag\\
+&=\cos\frac{\theta}{2}\,I_2
+-i\sin\frac{\theta}{2}\,n\cdot\sigma
+\in\SU(2).
+\label{eq:om_spin_half_angle}
+\end{align}
+
+\begin{theorem}[Two-turn return of the lifted state]
+\label{thm:om_two_turn_return}
+The matrices $S_n(\theta)$ act on vectors $x\in\R^3$ through
+\begin{align}
+S_n(\theta)(x\cdot\sigma)S_n(\theta)^{*}
+=\bigl(R_n(\theta)x\bigr)\cdot\sigma,
+\label{eq:om_su2_so3_action}
+\end{align}
+where $R_n(\theta)\in\SO(3)$ is the ordinary spatial rotation.  The map
+$\SU(2)\to\SO(3)$ defined by this action has kernel
+$\{I_2,-I_2\}$, and
+\begin{align}
+S_n(0)&=I_2,
+&
+S_n(2\pi)&=-I_2,
+&
+S_n(4\pi)&=I_2.
+\label{eq:om_spin_4pi_return}
+\end{align}
+Thus a $2\pi$ frame rotation is closed in $\SO(3)$ but its lift connects the
+two sheets of the cover; the lifted state returns after $4\pi$.
+\end{theorem}
+
+\begin{proof}
+The Pauli identity
+\begin{align}
+(a\cdot\sigma)(b\cdot\sigma)
+=(a\cdot b)I_2+i(a\times b)\cdot\sigma
+\end{align}
+gives \eqref{eq:om_su2_so3_action} by direct multiplication.  Conjugation is
+unchanged when $S$ is replaced by $-S$, so $I_2$ and $-I_2$ determine the
+same spatial rotation.  Every element of $\SO(3)$ has an axis--angle
+representation, so \eqref{eq:om_spin_half_angle} maps onto $\SO(3)$.
+Conversely, an element commuting by conjugation with
+all $x\cdot\sigma$ is scalar, and determinant one restricts the scalar to
+$\pm I_2$.  Finally, substituting $2\pi$ and $4\pi$ into
+\eqref{eq:om_spin_half_angle} proves \eqref{eq:om_spin_4pi_return}.
+\end{proof}
+
+Topologically, $\SU(2)$ is a three-sphere and is the double cover of
+$\SO(3)$.  A one-turn loop representing the nontrivial class of
+$\pi_1(\SO(3))\cong\Z_2$ lifts from $I_2$ to $-I_2$; traversing it twice
+produces a closed lift.  This two-turn structure belongs to full frame
+orientation.  A direction alone lies in $\Sphere$, which does not by itself
+carry the same $\Z_2$ loop classification.
+
+\subsection{Spinorial CRD state fiber from the frame bundle}
+
+The half-angle state space can be constructed globally once the CRD state is
+declared to transform with oriented physical frames.  Let
+$F_{\SO}(M)\to M$ be the oriented orthonormal frame bundle of a
+three-dimensional physical manifold.  A spin structure consists of a
+principal $\SU(2)$ bundle $P_{\mathrm{spin}}\to M$ and a two-to-one bundle
+map
+\begin{align}
+\vartheta:P_{\mathrm{spin}}\longrightarrow F_{\SO}(M)
+\label{eq:om_spin_structure_map}
+\end{align}
+that intertwines the covering homomorphism
+$\SU(2)\to\SO(3)$.  Using the defining representation
+$\rho:SU(2)\to U(2)$, define the associated CRD state bundle
+\begin{align}
+\mathcal S_{mathrm{CRD}}
+:=P_{\mathrm{spin}}\times_{\rho}\C^2.
+\label{eq:om_crd_spinor_bundle}
+\end{align}
+
+\begin{theorem}[Bundle-derived two-turn return]
+\label{thm:om_bundle_derived_two_turn}
+Let a CRD state be a section of $\mathcal S_{\mathrm{CRD}}$, and let a closed
+physical frame path represent the nontrivial element of
+$\pi_1(\SO(3))$.  Its lift to $P_{\mathrm{spin}}$ changes the fiber
+representative by $-I_2$, while the double traversal changes it by $I_2$.
+Hence the one-turn sign and two-turn return follow from the associated-bundle
+transition law:
+\begin{align}
+\psi(2\pi)=-\psi(0),
+\qquad
+\psi(4\pi)=\psi(0).
+\label{eq:om_bundle_two_turn_return}
+\end{align}
+If a spin connection is placed on $P_{\mathrm{spin}}$, its parallel
+transport projects to the physical frame transport and supplies the
+comparison rule required by the CRD relation kernel.
+\end{theorem}
+
+\begin{proof}
+A representative of the associated bundle satisfies
+$[pU,\psi]=[p,\rho(U)\psi]$.  The lift of the nontrivial frame loop begins at
+$p$ and ends at $p(-I_2)$.  Since
+$\rho(-I_2)=-I_2$, the endpoint represents $[p,-\psi]$.  Traversing the loop
+twice ends at $p(-I_2)^{2}=p$, proving
+\eqref{eq:om_bundle_two_turn_return}.  A principal connection on
+$P_{\mathrm{spin}}$ induces both associated spinor transport and, through
+$\vartheta$, the corresponding frame transport.
+\end{proof}
+
+This construction supplies the previously missing state fiber and comparison
+law.  Its model choice is now explicit: the CRD state is taken to be a
+section of an associated spinor bundle rather than a scalar field.  Whether a
+particular physical CRD realization selects this bundle remains an
+experimental question, but the half-angle action no longer enters as an
+untyped sign rule.
+
+\subsection{Relation to phase, amplitude, and relational observation}
+
+For a scalar complex amplitude $\psi=Ae^{i\phi}$, multiplication by $-1$
+preserves $A$ and shifts the phase by $\pi$:
+\begin{align}
+-\psi=Ae^{i(\phi+\pi)}.
+\end{align}
+A spinor generally has two complex components rather than one, but its norm
+is likewise unchanged by $S_n(2\pi)=-I_2$.  Therefore a single quadratic
+readout cannot distinguish one and two turns:
+\begin{align}
+\|S_n(2\pi)\psi\|^2
+=\|\psi\|^2
+=\|S_n(4\pi)\psi\|^2.
+\label{eq:om_spin_intensity_blind}
+\end{align}
+
+The sign becomes relationally visible when a coherent reference $r$ is
+retained.  Define
+\begin{align}
+I_r(\theta)
+:=\|r+S_n(\theta)\psi\|^2.
+\label{eq:om_spin_reference_intensity}
+\end{align}
+
+\begin{proposition}[Interferometric distinction between one and two turns]
+\label{prop:om_spin_interference}
+For every reference $r$ and spinor $\psi$,
+\begin{align}
+I_r(0)
+&=\|r\|^2+\|\psi\|^2
++2\operatorname{Re}\langle r,\psi\rangle,
+\\
+I_r(2\pi)
+&=\|r\|^2+\|\psi\|^2
+-2\operatorname{Re}\langle r,\psi\rangle,
+\\
+I_r(4\pi)&=I_r(0).
+\label{eq:om_spin_interference_return}
+\end{align}
+Hence one and two turns are operationally distinguishable whenever the
+reference cross term is nonzero.
+\end{proposition}
+
+\begin{proof}
+Expand \eqref{eq:om_spin_reference_intensity} and substitute
+$S_n(2\pi)=-I_2$ and $S_n(4\pi)=I_2$.
+\end{proof}
+
+This is a CRD-compatible observation pattern:
+\begin{align}
+\boxed{
+\text{rotated branch + reference branch}
+\longrightarrow
+\text{relative sign/phase}
+\longrightarrow
+\text{intensity readout}.
+}
+\label{eq:om_spin_relational_readout}
+\end{align}
+The state sign is not inferred from one isolated intensity.  It is recovered
+from a relation between branches, exactly as relative phase rather than
+absolute phase controls interference.
+
+\subsection{Holonomy formulation and required state data}
+
+A two-turn return may also be described by a special holonomy condition.  If
+a physical $2\pi$ frame loop $\gamma$ lifts with
+\begin{align}
+\operatorname{Hol}_{\gamma}=-I_2,
+\label{eq:om_spin_minus_holonomy}
+\end{align}
+then its double traversal satisfies
+\begin{align}
+\operatorname{Hol}_{\gamma\circ\gamma}
+=\operatorname{Hol}_{\gamma}^2=I_2.
+\label{eq:om_spin_double_holonomy}
+\end{align}
+In an Abelian readout channel this appears as the antiperiodic condition
+$h_\gamma=-1$ followed by $h_\gamma^2=1$.
+
+An arbitrary $U(1)$ loop phase need not equal $-1$, and an arbitrary
+nontrivial holonomy need not have order two.  Consequently, the present CRD
+complex structure and the existence of angular holonomy do not derive
+spin-$\tfrac12$ kinematics by themselves.  A model must additionally specify:
+\begin{enumerate}[label=(\roman*)]
+  \item that the transported object is a spinor or another double-valued lift;
+  \item that the loop parameter is a physical frame rotation in $\SO(3)$;
+  \item that the physical rotation acts through the half-angle map
+  \eqref{eq:om_spin_half_angle};
+  \item an interference or other relational measurement that retains the
+  sign relative to a reference.
+\end{enumerate}
+The $720$-degree return is also unrelated to the $720$-degree interior-angle
+sum of a Euclidean hexagon.  Equality of the numbers does not identify the
+underlying rotation, state, or topology.
+
+\section{Sphere-Indexed CRD}
+
+\subsection{State fields and relation kernels}
+
+Let $Q$ be a compact angular domain with measure $d\mu$.  The simplest scalar
+state space is
+\begin{align}
+\mathcal H_Q=L^2(Q,d\mu;\C).
+\end{align}
+More generally, the states at different directions may belong to fibers of a
+vector or line bundle $E\to Q$.
+
+\begin{definition}[Omnidirectional CRD]
+An omnidirectional CRD is a tuple
+\begin{align}
+\mathfrak D_Q
+=
+(Q,E,\Psi,\Rel,\mathsf T,\{\Obs_\lambda\},\mathcal K),
+\label{eq:om_crd_tuple}
+\end{align}
+where:
+\begin{enumerate}[label=(\roman*)]
+  \item $Q$ is the angular or frame domain;
+  \item $E\to Q$ is the state bundle and $\Psi$ is a section;
+  \item $\Rel(\Omega,\Omega')$ is a two-point relational object;
+  \item $\mathsf T_{\Omega\leftarrow\Omega'}$ compares fibers at distinct
+  directions, when such comparison is required;
+  \item $\Obs_\lambda$ are observation maps indexed by detector settings;
+  \item $\mathcal K$ determines whether relational outputs terminate as
+  readouts or are promoted into subsequent states.
+\end{enumerate}
+\end{definition}
+
+If $E$ is trivial and the state is scalar, a basic relative product is
+\begin{align}
+\Gamma_\Psi(\Omega,\Omega')
+=\Psi(\Omega)\overline{\Psi(\Omega')}.
+\label{eq:om_coherence_kernel}
+\end{align}
+It is unchanged by one common global phase.  With local frame freedom,
+however, the two factors lie in separately framed fibers, so a comparison or
+parallel-transport rule must be included.
+
+\begin{proposition}[Positivity of the pure relation kernel]
+For every $f\in L^2(Q)$,
+\begin{align}
+\int_Q\!\int_Q
+\overline{f(\Omega)}
+\Gamma_\Psi(\Omega,\Omega')
+f(\Omega')\,d\mu(\Omega)d\mu(\Omega')
+\geq0.
+\label{eq:om_kernel_positive}
+\end{align}
+The integral operator defined by $\Gamma_\Psi$ has rank at most one.
+\end{proposition}
+
+\begin{proof}
+The left side equals
+$|\int_Q\overline{\Psi(\Omega)}f(\Omega)d\mu(\Omega)|^2$.
+The operator maps $f$ to a scalar multiple of $\Psi$.
+\end{proof}
+
+A Hermitian kernel $\Gamma$ will be called positive definite when, for every
+finite set $\{\Omega_i\}_{i=1}^N$ and every $c\in\C^N$,
+\begin{align}
+\sum_{i,j=1}^N
+\overline{c_i}\Gamma(\Omega_i,\Omega_j)c_j\geq0.
+\label{eq:om_positive_kernel_definition}
+\end{align}
+
+\begin{proposition}[Finite sampling preserves positivity]
+\label{prop:om_finite_sampling_positive}
+Let $Q$ be compact and let
+$\Gamma:Q\times Q\to\C$ be a continuous Hermitian positive kernel.  For
+sample directions $\Omega_1,\ldots,\Omega_N$ and weights $w_i\geq0$, the
+matrix
+\begin{align}
+G^{(N)}_{ij}
+=\sqrt{w_i}\,\Gamma(\Omega_i,\Omega_j)\sqrt{w_j}
+\label{eq:om_weighted_gram_matrix}
+\end{align}
+is positive semidefinite.  If the discrete measures
+$\mu_N=\sum_iw_i\delta_{\Omega_i}$ converge weakly to a finite measure
+$\mu$, then for every continuous $f$,
+\begin{align}
+\sum_{i,j=1}^{N}
+w_iw_j\overline{f(\Omega_i)}
+\Gamma(\Omega_i,\Omega_j)f(\Omega_j)
+\longrightarrow
+\int_Q\!\int_Q
+\overline{f(\Omega)}\Gamma(\Omega,\Omega')f(\Omega')
+\,d\mu(\Omega)d\mu(\Omega').
+\label{eq:om_finite_network_convergence}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+For $c\in\C^N$, positivity of the sampled kernel gives
+$c^*G^{(N)}c\geq0$ after replacing $c_i$ by $\sqrt{w_i}c_i$.
+For the convergence statement, the integrand in
+\eqref{eq:om_finite_network_convergence} is continuous on the compact space
+$Q\times Q$.  Weak convergence of $\mu_N$ implies weak convergence of
+$\mu_N\otimes\mu_N$ to $\mu\otimes\mu$, which gives the limit.
+\end{proof}
+
+Thus a declared positive continuum kernel has positivity-preserving finite
+direction approximations.  The converse problem for arbitrary measured
+pair networks remains stricter: their entries must satisfy Hermiticity,
+positive semidefiniteness, and compatibility as the sampling set is refined.
+
+A mixed or partially coherent relational state is represented more generally
+by a positive trace-class kernel $\Gamma$, not necessarily factorizable as
+\eqref{eq:om_coherence_kernel}.  This distinction is essential: an arbitrary
+network of pair values need not arise from one globally defined pure field.
+
+\subsection{Local data and compatibility}
+
+Cover $Q$ by patches $\{U_a\}$.  Suppose a local complex field $\Psi_a$ is
+given on each patch.  On overlaps let
+\begin{align}
+\Psi_a=g_{ab}\Psi_b,
+\qquad
+g_{ab}:U_a\cap U_b\to U(1).
+\label{eq:om_transition}
+\end{align}
+
+\begin{proposition}[Cocycle condition for global assembly]
+The local fields define a section of a complex line bundle only if, on every
+triple overlap,
+\begin{align}
+g_{ab}g_{bc}g_{ca}=1.
+\label{eq:om_cocycle}
+\end{align}
+If all transition maps can be written as
+$g_{ab}=h_a h_b^{-1}$, the bundle is trivializable and the local fields can
+be represented by one global scalar field after a change of frame.
+\end{proposition}
+
+\begin{proof}
+Applying the three overlap transformations successively must return the same
+fiber representative, which gives \eqref{eq:om_cocycle}.  In the coboundary
+case, $h_a^{-1}\Psi_a=h_b^{-1}\Psi_b$ on every overlap and the local
+representatives glue to a global function.
+\end{proof}
+
+This proposition states the missing step between ``relations exist in every
+direction'' and ``there is one consistent global relational state.''
+
+\section{Observation as Directional Projection}
+
+An observation rarely returns the entire kernel.  Let
+$K_\lambda(\xi,\Omega)$ be the response of detector channel $\xi$ at setting
+$\lambda$.  Define
+\begin{align}
+A_\lambda(\xi)
+&=\int_Q K_\lambda(\xi,\Omega)\Psi(\Omega)d\mu(\Omega),
+\label{eq:om_amplitude_readout}\\
+I_\lambda(\xi)
+&=|A_\lambda(\xi)|^2.
+\label{eq:om_intensity_readout}
+\end{align}
+For a general coherence kernel,
+\begin{align}
+I_\lambda(\xi)
+=\int_Q\!\int_Q
+K_\lambda(\xi,\Omega)
+\Gamma(\Omega,\Omega')
+\overline{K_\lambda(\xi,\Omega')}
+d\mu(\Omega)d\mu(\Omega').
+\label{eq:om_kernel_readout}
+\end{align}
+
+\begin{proposition}[A single omnidirectional intensity is generally lossy]
+For fixed $K_\lambda$ and $\xi$, the map
+$\Gamma\mapsto I_\lambda(\xi)$ is a linear functional on trace-class
+operators.  It is not injective on density operators whenever the admitted
+state Hilbert space has dimension at least two.  Therefore a zero or nonzero
+intensity does not determine the complete omnidirectional relational state.
+\end{proposition}
+
+\begin{proof}
+Equation \eqref{eq:om_kernel_readout} is the Hilbert--Schmidt pairing of
+$\Gamma$ with the rank-one detector operator
+$M=|K_{\lambda,\xi}\rangle\langle K_{\lambda,\xi}|$.  On any admitted
+two-dimensional subspace, choose a full-rank density operator $\rho_0$ and a
+nonzero Hermitian traceless operator $\Delta$ satisfying
+$\operatorname{Tr}(M\Delta)=0$.  For sufficiently small $\varepsilon>0$,
+$\rho_\pm=\rho_0\pm\varepsilon\Delta$ are distinct density operators and
+$\operatorname{Tr}(M\rho_+)=\operatorname{Tr}(M\rho_-)$.  Hence the single
+readout is not injective.
+\end{proof}
+
+Thus ``observation cuts one direction from the whole'' is mathematically
+better stated as: a chosen detector applies one functional or a restricted
+family of functionals to the global relation kernel.  Informationally
+complete recovery requires a sufficiently rich family of settings and is an
+additional experimental-design condition.
+
+\section{Omnidirectional Stereopsis and Multiview Promotion}
+
+\subsection{From disparity to calibrated ray relations}
+
+In rectified binocular stereo, scalar disparity gives
+$Z=fB_{\mathrm{eye}}/d$ on a calibrated nondegenerate domain.  A full-view
+system cannot in general use this formula independently at every angle.
+Camera centers, orientations, calibration, correspondence, and occlusion
+must be included~\cite{Wheatstone1838,MarrPoggio1976}.
+
+Let a calibrated observation indexed by $q\in Q$ have center $c_q\in\R^3$
+and measured unit ray $r_q(u)\in\Sphere$ through image coordinate $u$.  A
+scene point $X\in\R^3$ compatible with the measurement satisfies
+\begin{align}
+X=c_q+s_qr_q(u_q),
+\qquad s_q>0.
+\label{eq:om_camera_ray}
+\end{align}
+For a corresponding pair $(q,q')$, define the ray relation residual
+\begin{align}
+\Rel_{qq'}(X)
+=
+\left|
+(\Id-r_qr_q^{\mathsf T})(X-c_q)
+\right|^2
++
+\left|
+(\Id-r_{q'}r_{q'}^{\mathsf T})(X-c_{q'})
+\right|^2.
+\label{eq:om_pair_ray_residual}
+\end{align}
+It vanishes for two exactly intersecting calibrated rays.
+
+\begin{definition}[Multiview CRD promotion]
+For weights $w_q\geq0$, define the promoted scene-point estimate
+\begin{align}
+\widehat X
+=\arg\min_{X\in\R^3}
+\sum_{q\in Q_{\mathrm{vis}}}
+w_q
+\left|(\Id-r_qr_q^{\mathsf T})(X-c_q)\right|^2,
+\label{eq:om_multiview_promotion}
+\end{align}
+provided the minimizer is unique.  Here $Q_{\mathrm{vis}}$ contains only
+views in which the same scene point has a valid correspondence.
+\end{definition}
+
+Set
+\begin{align}
+H&=\sum_qw_q(\Id-r_qr_q^{\mathsf T}),
+&
+b&=\sum_qw_q(\Id-r_qr_q^{\mathsf T})c_q.
+\end{align}
+
+\begin{proposition}[Nondegenerate multiview reconstruction]
+If $H$ is positive definite, then the promotion
+\eqref{eq:om_multiview_promotion} is unique and
+\begin{align}
+\widehat X=H^{-1}b.
+\label{eq:om_triangulation_solution}
+\end{align}
+Parallel or otherwise geometrically degenerate rays make $H$ singular or
+ill-conditioned, even if the angular coverage is nominally $360$ degrees.
+\end{proposition}
+
+\begin{proof}
+Expanding the objective gives the quadratic form
+$X^{\mathsf T}HX-2b^{\mathsf T}X+\mathrm{constant}$.  Positive definiteness
+gives strict convexity and the normal equation $H\widehat X=b$.
+\end{proof}
+
+\begin{definition}[Visibility-weighted uncertain promotion]
+Let
+$P_q=\Id-r_qr_q^{\mathsf T}$, let $\pi_q\in[0,1]$ be the posterior
+probability that view $q$ sees the declared scene point, and let
+$W_q\succeq0$ be a precision operator on the transverse ray plane.  Define
+\begin{align}
+\widehat X_{\mathrm{occ}}
+=\arg\min_{X\in\R^3}
+\sum_q
+\pi_q
+\bigl(P_q(X-c_q)-e_q\bigr)^{\mathsf T}
+W_q
+\bigl(P_q(X-c_q)-e_q\bigr),
+\label{eq:om_occlusion_promotion}
+\end{align}
+where $e_q$ is a calibrated transverse correction, equal to zero in the
+basic ray model.  A view certified as occluded has $\pi_q=0$; uncertain
+visibility contributes fractional information rather than being silently
+treated as a valid correspondence.
+\end{definition}
+
+Set
+\begin{align}
+H_{\mathrm{occ}}
+&=\sum_q\pi_qP_q^{\mathsf T}W_qP_q,
+&
+b_{\mathrm{occ}}
+&=\sum_q\pi_qP_q^{\mathsf T}W_q(P_qc_q+e_q).
+\label{eq:om_occlusion_information}
+\end{align}
+
+\begin{theorem}[Occlusion-aware promotion and uncertainty bound]
+\label{thm:om_occlusion_promotion}
+If $H_{\mathrm{occ}}\succ0$, then
+\begin{align}
+\widehat X_{\mathrm{occ}}
+=H_{\mathrm{occ}}^{-1}b_{\mathrm{occ}}
+\label{eq:om_occlusion_solution}
+\end{align}
+is the unique promoted point.  If a true point $X_*$ generates transverse
+errors
+$\varepsilon_q=P_q(X_*-c_q)-e_q$, then
+\begin{align}
+\|\widehat X_{\mathrm{occ}}-X_*\|
+\leq
+\frac{1}{\lambda_{\min}(H_{\mathrm{occ}})}
+\left\|
+\sum_q\pi_qP_q^{\mathsf T}W_q\varepsilon_q
+\right\|.
+\label{eq:om_occlusion_error_bound}
+\end{align}
+Under an independent Gaussian information model whose view contributions are
+$\pi_qP_q^{\mathsf T}W_qP_q$, the estimator covariance is
+$H_{\mathrm{occ}}^{-1}$.  Thus visibility loss and near-parallel geometry
+appear in the same information matrix but remain operationally distinguishable
+through the declared $\pi_q$ and $P_q$.
+\end{theorem}
+
+\begin{proof}
+The objective in \eqref{eq:om_occlusion_promotion} has Hessian
+$2H_{\mathrm{occ}}$ and normal equation
+$H_{\mathrm{occ}}\widehat X_{\mathrm{occ}}=b_{\mathrm{occ}}$.
+Strict positivity gives existence and uniqueness.  Substitution of $X_*$
+into the normal equation yields
+\begin{align}
+H_{\mathrm{occ}}
+(\widehat X_{\mathrm{occ}}-X_*)
+=-\sum_q\pi_qP_q^{\mathsf T}W_q\varepsilon_q.
+\end{align}
+The operator norm bound
+$\|H_{\mathrm{occ}}^{-1}\|=1/\lambda_{\min}(H_{\mathrm{occ}})$ proves
+\eqref{eq:om_occlusion_error_bound}.  The Gaussian covariance statement is
+the inverse-information identity for this linear model.
+\end{proof}
+
+\begin{remark}
+The fractional factors $\pi_q$ define an information-weighted quadratic
+model.  They coincide with exact Gaussian information contributions when the
+declared likelihood has that form.  They are not, by themselves, an exact
+marginalization of an arbitrary binary-occlusion mixture; a different
+visibility likelihood may require a nonquadratic promotion rule.
+\end{remark}
+
+This identifies the relevant CRD chain as
+\begin{align}
+\{(c_q,r_q,I_q)\}_{q\in Q}
+\longmapsto
+\{\text{correspondences and ray relations}\}
+\longmapsto
+\widehat{\mathcal S},
+\label{eq:om_stereo_chain}
+\end{align}
+where $\widehat{\mathcal S}$ is a point cloud, surface, or probabilistic scene
+state.  It is a recursive promotion only if later prediction, navigation, or
+sensorimotor dynamics accepts $\widehat{\mathcal S}$ as state.
+
+\subsection{Conditions beyond full angular coverage}
+
+Full nominal coverage does not eliminate:
+\begin{enumerate}[label=(\roman*)]
+  \item the correspondence problem for repeated or textureless regions;
+  \item occlusion and view-dependent appearance;
+  \item calibration and synchronization error;
+  \item zero-baseline or nearly parallel-ray degeneracy;
+  \item the distinction between outward-looking panoramas from one center and
+  genuine parallax from multiple centers.
+\end{enumerate}
+In particular, a single-center spherical panorama supplies directions but no
+stereo baseline by itself.  ``Seeing every direction'' and ``recovering depth
+from relational parallax'' are not equivalent operations.
+
+\section{Continuous-Path Interference}
+
+Two-path interference is recovered when $Q$ contains two points.  For a
+continuous directional family, the measured intensity includes all
+off-diagonal relations selected by the detector kernel~
+\cite{Pancharatnam1956}:
+\begin{align}
+I_\lambda(\xi)
+=
+\int_Q |K_\lambda(\xi,\Omega)|^2
+\Gamma(\Omega,\Omega)d\mu(\Omega)
++
+\int_{\Omega\neq\Omega'}
+K_\lambda(\xi,\Omega)
+\Gamma(\Omega,\Omega')
+\overline{K_\lambda(\xi,\Omega')}
+d\mu d\mu'.
+\label{eq:om_diagonal_offdiagonal}
+\end{align}
+The first term contains directional populations and the second contains
+coherence between distinct directions.
+
+\begin{proposition}[Two-path CRD is a finite restriction]
+Let $Q_2=\{\Omega_1,\Omega_2\}\subset Q$ and restrict $\Gamma$ and $K$ to
+$Q_2$.  Then \eqref{eq:om_kernel_readout} becomes
+\begin{align}
+I
+=|K_1|^2\Gamma_{11}+|K_2|^2\Gamma_{22}
++2\operatorname{Re}(K_1\Gamma_{12}\overline{K_2}),
+\end{align}
+which is the usual two-path population-plus-cross-term structure.
+\end{proposition}
+
+\begin{proof}
+Expand the double sum over the two-point set and use
+$\Gamma_{21}=\overline{\Gamma_{12}}$.
+\end{proof}
+
+Consequently, the omnidirectional extension does not discard the
+complementary pair.  It treats each pair as a matrix element of a larger
+positive relational kernel.  Positivity couples the pairwise values and
+prevents them from being assigned independently.
+
+\begin{remark}[Decoherence boundary]
+If $\Gamma(\Omega,\Omega')$ becomes negligible away from the diagonal, the
+cross-direction interference is suppressed.  The remaining directional
+intensity distribution is not evidence that the relational kernel never
+existed; conversely, CRP alone does not prevent such a diagonal or
+approximately diagonal state.
+\end{remark}
+
+\section{Connections and Closed-Loop Transport}
+
+\subsection{Why comparison requires a connection}
+
+Let $L\to Q$ be a Hermitian line bundle.  A local pair-frame change is
+\begin{align}
+\Psi'=e^{i\chi}\Psi.
+\end{align}
+Introduce a real connection one-form $\mathcal A$ on an angular patch and set
+\begin{align}
+D_{\mathcal A}\Psi=(d_Q-i\mathcal A)\Psi,
+\qquad
+\mathcal A'=\mathcal A+d_Q\chi.
+\label{eq:om_angular_connection}
+\end{align}
+The curvature is
+\begin{align}
+\mathcal F=d_Q\mathcal A.
+\label{eq:om_angular_curvature}
+\end{align}
+Here $d_Q$ differentiates over the angular or frame parameter space.  This
+connection is conceptually distinct from a spatial connection one-form on
+the physical manifold, although a later theory may relate them through a
+specified pullback or dynamical law.
+
+\begin{definition}[Angular holonomy]
+For a closed oriented loop $\gamma\subset Q$, define
+\begin{align}
+\operatorname{Hol}_\gamma(\mathcal A)
+=\exp\left(i\oint_\gamma\mathcal A\right)\in U(1).
+\label{eq:om_holonomy}
+\end{align}
+\end{definition}
+
+\subsection{Gauge-covariant two-point relations}
+
+The scalar product
+$\Psi(\Omega)\overline{\Psi(\Omega')}$ is invariant under one common global
+phase, but under independent local representatives it acquires the phase
+$e^{i[\chi(\Omega)-\chi(\Omega')]}$.  Values in two distinct fibers can be
+compared only after a transport path has been declared.
+
+\begin{definition}[Transported relational kernel]
+Let $c$ be an oriented path in one angular patch from $\Omega'$ to $\Omega$.
+Define
+\begin{align}
+\Gamma_{\mathcal A,c}(\Omega,\Omega')
+:=
+\Psi(\Omega)\overline{\Psi(\Omega')}
+\exp\left(-i\int_c\mathcal A\right).
+\label{eq:om_transported_kernel}
+\end{align}
+\end{definition}
+
+\begin{proposition}[Gauge invariance and holonomy-controlled path dependence]
+\label{prop:om_transported_kernel}
+Under
+$\Psi'=e^{i\chi}\Psi$ and
+$\mathcal A'=\mathcal A+d_Q\chi$,
+\begin{align}
+\Gamma_{\mathcal A',c}'(\Omega,\Omega')
+=\Gamma_{\mathcal A,c}(\Omega,\Omega').
+\label{eq:om_transported_kernel_invariance}
+\end{align}
+If $c_1$ and $c_2$ have the same endpoints and
+$\gamma=c_1\circ c_2^{-1}$, then, wherever the denominator is nonzero,
+\begin{align}
+\frac{\Gamma_{\mathcal A,c_1}(\Omega,\Omega')}
+{\Gamma_{\mathcal A,c_2}(\Omega,\Omega')}
+=\operatorname{Hol}_{\gamma}(\mathcal A)^{-1}.
+\label{eq:om_kernel_path_holonomy}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+The field product contributes
+$e^{i[\chi(\Omega)-\chi(\Omega')]}$, while the transport factor contributes
+its inverse because
+$\int_c d_Q\chi=\chi(\Omega)-\chi(\Omega')$.  This proves gauge invariance.
+Taking the ratio for two paths leaves
+$\exp[-i(\int_{c_1}\mathcal A-\int_{c_2}\mathcal A)]$, which is the inverse
+holonomy of $c_1\circ c_2^{-1}$.
+\end{proof}
+
+\begin{corollary}[Flat-patch recovery of a positive rank-one kernel]
+\label{cor:om_flat_positive_kernel}
+On a simply connected patch with $\mathcal F=0$, the connection is locally
+$\mathcal A=d_Q\vartheta$.  The transported kernel is path independent and,
+after the frame change
+$\widetilde\Psi=e^{-i\vartheta}\Psi$, becomes
+\begin{align}
+\Gamma_{\mathcal A}(\Omega,\Omega')
+=\widetilde\Psi(\Omega)
+\overline{\widetilde\Psi(\Omega')}.
+\label{eq:om_flat_transported_kernel}
+\end{align}
+It is therefore positive and has rank at most one.  Nontrivial holonomy is an
+obstruction to making this comparison simultaneously path independent on all
+loops.
+\end{corollary}
+
+\begin{theorem}[Reference-routed transport preserves positivity]
+\label{thm:om_reference_routed_positive}
+Let $E\to Q$ be a Hermitian line bundle with unitary connection.  Fix a
+reference direction $\Omega_0$ and, for every $\Omega$ in a connected domain,
+choose one path $p_\Omega$ from $\Omega_0$ to $\Omega$.  Let
+$\mathsf T_{\Omega_0\leftarrow\Omega}^{p_\Omega}:E_\Omega\to E_{\Omega_0}$
+denote parallel transport back to the reference fiber and set
+the Hermitian inner product to be conjugate-linear in its first argument.
+\begin{align}
+\widetilde\Psi_p(\Omega)
+:=\mathsf T_{\Omega_0\leftarrow\Omega}^{p_\Omega}\Psi(\Omega)
+\in E_{\Omega_0},
+\label{eq:om_reference_fiber_field}\\
+\Gamma_{\nabla}^{(\Omega_0,p)}(\Omega,\Omega')
+:=\left\langle
+\widetilde\Psi_p(\Omega'),
+\widetilde\Psi_p(\Omega)
+\right\rangle_{E_{\Omega_0}}.
+\label{eq:om_rooted_transport_kernel}
+\end{align}
+Then $\Gamma_{\nabla}^{(\Omega_0,p)}$ is Hermitian, positive definite, and of
+rank at most one, even when the connection curvature is nonzero.  In a local
+unitary trivialization it becomes
+\begin{align}
+\Psi(\Omega)\overline{\Psi(\Omega')}
+\exp\left[-i\left(
+\int_{p_\Omega}\mathcal A-
+\int_{p_{\Omega'}}\mathcal A
+\right)\right].
+\label{eq:om_rooted_transport_local}
+\end{align}
+Changing the reference paths changes the kernel by the holonomies of the
+loops formed by the old and new paths.
+\end{theorem}
+
+\begin{proof}
+All transported values lie in the single one-dimensional Hermitian space
+$E_{\Omega_0}$.  After choosing one unit vector in that fiber, write
+$\widetilde\Psi_p(\Omega)=\phi_p(\Omega)e_0$.  The kernel then factorizes as
+$\phi_p(\Omega)\overline{\phi_p(\Omega')}$, proving Hermiticity, positivity,
+and the rank statement.  The local expression follows from the usual
+connection one-form for unitary parallel transport.  Replacing $p_\Omega$
+by $\widehat p_\Omega$ multiplies the transported vector by the holonomy of
+the loop formed by the two paths, giving the final statement.
+\end{proof}
+
+This provides the direct link between the relation-kernel and holonomy parts
+of the model.  Nonzero curvature does not prevent positivity when all
+endpoint comparisons are routed coherently through one declared reference
+system.  It prevents that convention from being path independent.  An
+arbitrary collection of independently chosen endpoint paths need not
+factorize and need not define a positive integral kernel; positivity must be
+checked for the complete transport convention rather than inferred from the
+untransported local formula.
+
+\begin{proposition}[Gauge invariance and curvature control]
+For a single-valued gauge transformation on $\gamma$,
+$\operatorname{Hol}_\gamma(\mathcal A)$ is gauge invariant.  If
+$\gamma=\partial\Sigma$ and one regular gauge is defined on $\Sigma$, then
+\begin{align}
+\operatorname{Hol}_\gamma(\mathcal A)
+=\exp\left(i\int_\Sigma\mathcal F\right).
+\label{eq:om_stokes_holonomy}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+The gauge change adds $\oint_\gamma d_Q\chi=0$ modulo $2\pi$.  Stokes'
+theorem gives $\oint_\gamma\mathcal A=\int_\Sigma d_Q\mathcal A$ in a
+regular gauge on the spanning surface.
+\end{proof}
+
+\begin{corollary}[A $360$-degree circuit need not produce residual phase]
+If $\gamma$ bounds a regular surface on which $\mathcal F=0$, and there are
+no singularities or nontrivial transition data obstructing that gauge, then
+\begin{align}
+\operatorname{Hol}_\gamma(\mathcal A)=1.
+\end{align}
+Therefore angular closure alone does not imply a nonzero residual phase.
+\end{corollary}
+
+This is the precise correction to the informal equation
+$\Psi(2\pi)=e^{i\gamma}\Psi(0)$.  A local representative may acquire a phase,
+but the meaningful statement concerns parallel transport in a specified
+bundle and connection.  The residual phase is geometric data, not a generic
+consequence of writing an angular coordinate from $0$ to $2\pi$.
+
+\subsection{Topology, curvature, and monopole language}
+
+On $\Sphere$, a globally smooth one-form $\mathcal A$ satisfies
+\begin{align}
+\int_{\Sphere}d\mathcal A=0.
+\end{align}
+A nonzero integral
+\begin{align}
+c_1(L)=\frac{1}{2\pi}\int_{\Sphere}\mathcal F\in\Z
+\label{eq:om_chern_number}
+\end{align}
+therefore requires a nontrivial line bundle described by multiple patches and
+transition maps.  Calling such data ``monopole-like'' is a mathematical
+analogy to bundle curvature.  It is not evidence for a physical magnetic
+monopole unless the connection is independently identified with an
+electromagnetic gauge field~\cite{Dirac1931}.
+
+Likewise, a Berry phase requires a family of physical states over a parameter
+space together with the corresponding geometric connection, and commonly an
+adiabatic transport hypothesis in its dynamical interpretation~
+\cite{Berry1984,Simon1983}.  It is not implied by CRP alone.
+
+\section{Predictive Sufficiency and Angular Reduction}
+
+The relation kernel may contain more information than a chosen observation
+retains.  This does not make every reduction invalid: a non-injective
+reduction can still be exact for a specified prediction task.  The relevant
+question is whether the distinctions removed by the reduction can later
+return to the admitted observation channels.
+
+\subsection{Exact predictive closure of a readout}
+
+Let $S$ be a state set, let $B:S\to Y$ be a readout, and let
+$U_t:S\to S$ be an admitted evolution for every $t$ in a time set $T$.
+
+\begin{theorem}[Observation-fiber criterion for predictive closure]
+\label{thm:om_predictive_closure}
+There is a family of deterministic reduced evolutions
+\begin{align}
+\widetilde U_t:B(S)\longrightarrow B(S)
+\end{align}
+satisfying
+\begin{align}
+B\circ U_t=\widetilde U_t\circ B
+\qquad(t\in T)
+\label{eq:om_reduced_intertwining}
+\end{align}
+if and only if
+\begin{align}
+B(s_1)=B(s_2)
+\quad\Longrightarrow\quad
+B(U_t s_1)=B(U_t s_2)
+\qquad(t\in T).
+\label{eq:om_fiber_invariance}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+If \eqref{eq:om_reduced_intertwining} holds, equal present readouts give
+equal reduced states and hence equal future readouts.  Conversely, if
+\eqref{eq:om_fiber_invariance} holds, define
+$\widetilde U_t(B(s)):=B(U_t s)$.  The fiber condition makes this definition
+independent of the representative $s$.
+\end{proof}
+
+For the omnidirectional model, $B$ may retain only total intensity, a finite
+set of angular moments, or a finite detector family.  The theorem says that
+such a reduction is exact only when every pair of kernels producing the same
+retained data also produces the same retained future under the declared
+dynamics.  Positivity of $\Gamma$ alone does not guarantee this condition.
+
+\begin{proposition}[Two-state prediction-error lower bound]
+\label{prop:om_two_state_error}
+Let $T_*:S\to Z$ be a prediction target in a normed space.  If
+$B(s_1)=B(s_2)=y$, then every deterministic predictor
+$\Phi:B(S)\to Z$ satisfies
+\begin{align}
+\max\left\{
+\|T_*(s_1)-\Phi(y)\|,
+\|T_*(s_2)-\Phi(y)\|
+\right\}
+\geq
+\frac12\|T_*(s_1)-T_*(s_2)\|.
+\label{eq:om_two_state_error}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+The triangle inequality bounds the distance between the two targets by the
+sum of the two prediction errors.
+\end{proof}
+
+Thus a pair of omnidirectional states with the same measured angular
+intensities but different later connection response, dissipation, or held-out
+detector output gives a quantitative obstruction to that reduced predictor.
+The proposition does not rule out a richer state containing additional
+moments, phase-sensitive measurements, or memory.
+
+\subsection{A full-angle relational Dirichlet form}
+
+The directional calculations motivating this section can be written directly
+in terms of the two-point relation.  Normalize the sphere measure by
+$d\mu=d\Omega/(4\pi)$ and let
+$W(\Omega,\Omega')=W(\Omega',\Omega)\geq0$.  Define
+\begin{align}
+(L_Ww)(\Omega)
+=\int_{\Sphere}W(\Omega,\Omega')
+[w(\Omega)-w(\Omega')]\,d\mu(\Omega').
+\label{eq:om_angular_laplacian}
+\end{align}
+
+\begin{proposition}[Directional dissipation retains off-diagonal relations]
+\label{prop:om_directional_dissipation}
+For $w\in L^2(\Sphere)$ and $\gamma\geq0$, let
+$\Gamma_w(\Omega,\Omega')=w(\Omega)^*w(\Omega')$.  Then
+\begin{align}
+D_W[w]
+&:=\gamma\langle w,L_Ww\rangle
+\label{eq:om_directional_dissipation_a}\\
+&=\frac{\gamma}{2}
+\int_{\Sphere}\!\int_{\Sphere}
+W(\Omega,\Omega')
+|w(\Omega)-w(\Omega')|^2
+d\mu(\Omega)d\mu(\Omega')
+\geq0
+\label{eq:om_directional_dissipation_b}\\
+&=\frac{\gamma}{2}
+\int_{\Sphere}\!\int_{\Sphere}
+W(\Omega,\Omega')
+\left[
+\Gamma_w(\Omega,\Omega)+\Gamma_w(\Omega',\Omega')
+-2\operatorname{Re}\Gamma_w(\Omega,\Omega')
+\right]
+d\mu(\Omega)d\mu(\Omega').
+\label{eq:om_directional_dissipation_kernel}
+\end{align}
+Consequently, equal directional intensities do not determine $D_W$ unless the
+weighted off-diagonal real part is also fixed by the retained data.
+\end{proposition}
+
+\begin{proof}
+Exchange $\Omega$ and $\Omega'$ in one copy of
+$\langle w,L_Ww\rangle$, average the two expressions, and use the symmetry of
+$W$.  Expanding the squared difference gives the kernel representation.
+\end{proof}
+
+For a rotation-invariant comparison kernel
+\begin{align}
+W(\Omega,\Omega')
+=1+a(\Omega\cdot\Omega')+bP_2(\Omega\cdot\Omega'),
+\label{eq:om_legendre_kernel}
+\end{align}
+the fields
+$w_k(\Omega)=s\exp(ik\Omega\cdot e)$ with
+$k=\pi$ and $k=2\pi$ have the same zero angular mean, the same pointwise
+intensity $s^2$, and the same quadratic angular moment.  Nevertheless, for
+the coefficients $a=0.6$ and $b=0.4$, direct spherical-harmonic evaluation
+gives
+\begin{align}
+\frac{D_W[w_k]}{\gamma s^2}
+=1-j_0(k)^2-0.6j_1(k)^2-0.4j_2(k)^2,
+\label{eq:om_full_angle_example}
+\end{align}
+so the two dissipations differ.  Here $j_\ell$ are spherical Bessel
+functions.  The numerical coefficients define one comparison model; they
+are not derived constants of the CRP\@.  The example proves that even a
+directionwise intensity field plus selected low angular moments can fail the
+criterion in Theorem~\ref{thm:om_predictive_closure} when the prediction
+target depends on a more detailed relation kernel, as shown directly by
+\eqref{eq:om_full_angle_example}.
+
+\subsection{Spherical-harmonic closure and exact angular tails}
+
+The preceding example extends to every rotation-invariant integrable kernel.
+Let $W(\Omega,\Omega')=w(\Omega\cdot\Omega')$ and define its Funk--Hecke
+coefficients by
+\begin{align}
+\widehat w_\ell
+:=\frac12\int_{-1}^{1}w(u)P_\ell(u)\,du,
+\qquad
+\lambda_\ell:=\widehat w_0-\widehat w_\ell.
+\label{eq:om_funk_hecke_coefficients}
+\end{align}
+Choose spherical harmonics $Y_{\ell m}$ orthonormal in
+$L^2(\Sphere,d\mu)$ and write
+\begin{align}
+f=\sum_{\ell=0}^{\infty}\sum_{m=-\ell}^{\ell}
+f_{\ell m}Y_{\ell m}.
+\end{align}
+
+\begin{theorem}[Spectral closure of a rotation-invariant angular relation]
+\label{thm:om_spherical_spectral_closure}
+The operator in \eqref{eq:om_angular_laplacian} satisfies
+\begin{align}
+L_WY_{\ell m}=\lambda_\ell Y_{\ell m}.
+\label{eq:om_angular_eigenvalues}
+\end{align}
+If $w(u)\geq0$, then $\lambda_\ell\geq0$ and
+\begin{align}
+D_W[f]
+=\gamma\sum_{\ell=0}^{\infty}
+\lambda_\ell
+\sum_{m=-\ell}^{\ell}|f_{\ell m}|^2.
+\label{eq:om_angular_spectral_dissipation}
+\end{align}
+For the cutoff
+$P_Lf=\sum_{\ell\leq L,m}f_{\ell m}Y_{\ell m}$, the omitted directional
+dissipation is exactly
+\begin{align}
+D_W[f]-D_W[P_Lf]
+=\gamma\sum_{\ell>L}\lambda_\ell
+\sum_{m=-\ell}^{\ell}|f_{\ell m}|^2.
+\label{eq:om_angular_tail_identity}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+The Funk--Hecke formula gives
+$\int_{\Sphere}w(\Omega\cdot\Omega')Y_{\ell m}(\Omega')d\mu(\Omega')
+=\widehat w_\ell Y_{\ell m}(\Omega)$, while integration of the kernel alone
+gives $\widehat w_0$.  This proves \eqref{eq:om_angular_eigenvalues}.
+Orthogonality gives \eqref{eq:om_angular_spectral_dissipation}.
+Nonnegativity follows either from Proposition~\ref{prop:om_directional_dissipation}
+applied to one harmonic or directly from the quadratic form.  Splitting the
+orthogonal sum at $L$ proves the tail identity.
+\end{proof}
+
+\begin{corollary}[When an angular cutoff is Markovian]
+\label{cor:om_angular_markovian_boundary}
+For the linear rotation-invariant evolution
+\begin{align}
+\partial_t f=-\kappa L_Wf,
+\qquad \kappa\geq0,
+\label{eq:om_pure_angular_evolution}
+\end{align}
+every harmonic sector evolves independently, and $P_Lf$ has an exact
+autonomous evolution.  If an additional operator couples the sectors
+$P_L\mathcal H$ and $(\Id-P_L)\mathcal H$, exact elimination of the latter
+instead produces the memory term of
+Theorem~\ref{thm:om_exact_memory}.
+\end{corollary}
+
+\begin{proposition}[Memory bound under weak anisotropic coupling]
+\label{prop:om_weak_anisotropy_memory}
+Let $P=P_L$ and $Q=\Id-P$.  Consider
+\begin{align}
+\partial_t f=-(\kappa L_W+\varepsilon V(t))f,
+\label{eq:om_weak_anisotropic_evolution}
+\end{align}
+where $L_W$ is rotation invariant, $V(t)$ is bounded, and
+$\|V(t)\|\leq C_V$.  Suppose the unresolved propagator satisfies
+\begin{align}
+\|V_Q(t,s)\|\leq M e^{-\alpha(t-s)}
+\qquad(t\geq s)
+\label{eq:om_unresolved_decay}
+\end{align}
+for some $M\geq1$ and $\alpha\geq0$.  Then the exact memory kernel in the
+$P$ equation obeys
+\begin{align}
+\|K_P(t,s)\|
+\leq
+|\varepsilon|^2 M C_V^2e^{-\alpha(t-s)}.
+\label{eq:om_weak_anisotropy_memory_bound}
+\end{align}
+The unresolved-initial-state forcing is bounded by
+\begin{align}
+|\varepsilon|MC_Ve^{-\alpha t}\|Qf(0)\|.
+\label{eq:om_weak_anisotropy_initial_bound}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Rotation invariance gives $PL_WQ=QL_WP=0$.  Hence both off-diagonal blocks
+of the generator come only from $\varepsilon V$ and have norm at most
+$|\varepsilon|C_V$.  Substitution into
+\eqref{eq:om_memory_kernel} and use of
+\eqref{eq:om_unresolved_decay} prove the memory bound.  The same estimate on
+the initial unresolved term in \eqref{eq:om_exact_memory} proves
+\eqref{eq:om_weak_anisotropy_initial_bound}.
+\end{proof}
+
+The theorem supplies a sharp bridge between the full-angle calculations and
+the mode-reduction results: an angular truncation is exact for a diagonal
+rotation-invariant generator, has a computable static tail for its quadratic
+form, and becomes temporally nonlocal when later dynamics transfers
+information out of and back into the retained harmonic sectors.  Proposition~
+\ref{prop:om_weak_anisotropy_memory} further shows that, under an explicit
+unresolved-sector stability estimate, the returning memory is second order
+in the anisotropic coupling.
+
+\section{Temporal Memory and Nonlinear Reduction}
+
+\subsection{Exact elimination produces memory}
+
+Directional coarse graining and spatial-mode elimination share an operator
+structure.  Let a Hilbert state split orthogonally as
+$z=x\oplus y\in\mathcal H_P\oplus\mathcal H_Q$, and suppose on an interval
+that
+\begin{align}
+\dot x&=L_{PP}(t)x+L_{PQ}(t)y,
+\label{eq:om_block_x}\\
+\dot y&=L_{QP}(t)x+L_{QQ}(t)y.
+\label{eq:om_block_y}
+\end{align}
+Let $V_Q(t,s)$ be the evolution generated by $L_{QQ}(t)$.
+
+\begin{theorem}[Exact resolved equation with memory]
+\label{thm:om_exact_memory}
+Every sufficiently regular solution of
+\eqref{eq:om_block_x}--\eqref{eq:om_block_y} satisfies
+\begin{align}
+\dot x(t)
+&=L_{PP}(t)x(t)
++L_{PQ}(t)V_Q(t,0)y(0)
+\notag\\
+&\quad+
+\int_0^t
+K(t,s)x(s)\,ds,
+\label{eq:om_exact_memory}\\
+K(t,s)
+&=L_{PQ}(t)V_Q(t,s)L_{QP}(s).
+\label{eq:om_memory_kernel}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Variation of constants in the unresolved equation gives
+\begin{align}
+y(t)=V_Q(t,0)y(0)
++\int_0^tV_Q(t,s)L_{QP}(s)x(s)\,ds.
+\end{align}
+Substitution into \eqref{eq:om_block_x} proves the result.
+\end{proof}
+
+\begin{proposition}[Joint direction--time memory kernel]
+\label{prop:om_joint_direction_time_kernel}
+Assume $\mathcal H_P$ and $\mathcal H_Q$ are directional $L^2$ spaces and
+the three operators in \eqref{eq:om_memory_kernel} admit integral kernels.
+Then the exact memory operator has the joint kernel
+\begin{align}
+\mathcal K(t,s;\Omega,\Omega')
+=\int_Q\!\int_Q
+L_{PQ}(t;\Omega,\eta)
+V_Q(t,s;\eta,\zeta)
+L_{QP}(s;\zeta,\Omega')
+\,d\mu(\eta)d\mu(\zeta).
+\label{eq:om_joint_direction_time_kernel}
+\end{align}
+Consequently the resolved memory term is
+\begin{align}
+\int_0^t\!\int_Q
+\mathcal K(t,s;\Omega,\Omega')x(s,\Omega')
+\,d\mu(\Omega')ds.
+\label{eq:om_joint_direction_time_action}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Write the three operator actions in
+$L_{PQ}(t)V_Q(t,s)L_{QP}(s)$ as iterated integrals and apply Fubini's theorem
+under the assumed kernel integrability.  Substitution into
+\eqref{eq:om_exact_memory} gives the second formula.
+\end{proof}
+
+The construction also extends beyond linear elimination.  Let
+\begin{align}
+\dot x&=L_{PP}(t)x+L_{PQ}(t)y+N_P(t,x,y),
+\notag\\
+\dot y&=L_{QP}(t)x+L_{QQ}(t)y+N_Q(t,x,y),
+\label{eq:om_semilinear_blocks}
+\end{align}
+where $N_P,N_Q$ are jointly Lipschitz with constant $L_N$ on the declared
+state domain.
+
+\begin{theorem}[Exact causal nonlinear memory functional]
+\label{thm:om_nonlinear_memory_functional}
+Assume
+$\|V_Q(t,s)\|\leq M$ and
+$\|L_{QP}(t)\|\leq C_{QP}$ on $0\leq s\leq t\leq T$.  If
+\begin{align}
+ML_NT<1,
+\label{eq:om_nonlinear_memory_contraction}
+\end{align}
+then for every continuous resolved history $x|_{[0,T]}$ and initial value
+$y_0$, there is a unique unresolved history $y_x$ satisfying
+\begin{align}
+y_x(t)
+&=V_Q(t,0)y_0
++\int_0^tV_Q(t,s)
+\left[L_{QP}(s)x(s)+N_Q(s,x(s),y_x(s))\right]ds.
+\label{eq:om_nonlinear_unresolved_history}
+\end{align}
+Substitution into the $x$ equation defines an exact causal memory functional
+depending only on $x|_{[0,t]}$ and $y_0$.  Moreover, for two resolved
+histories $x$ and $\widetilde x$ with the same $y_0$,
+\begin{align}
+\|y_x-y_{\widetilde x}\|_{C([0,T])}
+\leq
+\frac{MT(C_{QP}+L_N)}{1-ML_NT}
+\|x-\widetilde x\|_{C([0,T])}.
+\label{eq:om_nonlinear_memory_lipschitz}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+For fixed $x$, the right side of
+\eqref{eq:om_nonlinear_unresolved_history} defines a map on
+$C([0,T];\mathcal H_Q)$ with contraction constant at most $ML_NT$.
+Banach's fixed-point theorem gives the unique $y_x$.  Causality follows
+because the integral at time $t$ uses only values up to $t$.  Subtracting the
+two fixed-point equations gives
+\begin{align}
+\|y_x-y_{\widetilde x}\|_\infty
+\leq MT(C_{QP}+L_N)\|x-\widetilde x\|_\infty
++ML_NT\|y_x-y_{\widetilde x}\|_\infty,
+\end{align}
+which proves \eqref{eq:om_nonlinear_memory_lipschitz}.
+\end{proof}
+
+This block-elimination identity is the deterministic operator core behind a
+class of projection and optimal-prediction formalisms with memory~
+\cite{ChorinHaldKupferman2002}.  Its use here requires no claim that every
+unresolved sector is stochastic or thermal.
+
+The three terms beyond the instantaneous resolved generator have distinct
+meanings.  The first remembers the unresolved initial state; the integral
+remembers excursions from the retained sector into the eliminated sector and
+back.  Setting $y(0)=0$ does not remove the memory kernel.  Setting
+$y(t)=0$ for all later times is a different reduced model and generally
+changes the resolved evolution.
+
+For an angular reduction, $P$ may retain finitely many detector modes or
+spherical harmonics while $Q$ contains the remaining angular structure.  For
+a Fourier reduction, a nonzero wavevector decomposes as
+\begin{align}
+k=r\Omega,
+\qquad
+r>0,
+\quad
+\Omega\in\Sphere,
+\label{eq:om_radial_angular_wavevector}
+\end{align}
+so the natural mode domain is
+$\R^3\setminus\{0\}\simeq\R_+\times\Sphere$, not the direction sphere alone.
+Eliminating the radial dependence while keeping only $\Omega$ requires a
+separate approximation and error estimate.
+
+\subsection{Metric-dependent signs and thermal interpretation}
+
+A positive Dirichlet form such as \eqref{eq:om_directional_dissipation_b}
+becomes heat only after an energy balance and a receiving thermal state have
+been specified.  Conversely, the sign of a return term may depend on the
+chosen norm.
+
+\begin{proposition}[$L^2$ return ledger for an orthogonal Navier--Stokes split]
+\label{prop:om_ns_l2_return}
+Let $u$ be a smooth incompressible Navier--Stokes solution on a periodic
+domain or under boundary conditions eliminating energy flux.  Let $P$ be an
+orthogonal divergence-free mode projection commuting with $\Delta$, set
+$x=Pu$, $y=(\Id-P)u$, and suppose $y(0)=0$.  Define the resolved return term
+$\mathcal R$ by
+\begin{align}
+\partial_t x+P[(x\cdot\nabla)x]
+=\nu\Delta x+\mathcal R.
+\label{eq:om_ns_resolved_return_definition}
+\end{align}
+Then
+\begin{align}
+\int_0^t\langle x(s),\mathcal R(s)\rangle_{L^2}ds
+=-\frac12\|y(t)\|_{L^2}^2
+-\nu\int_0^t\|\nabla y(s)\|_{L^2}^2ds
+\leq0.
+\label{eq:om_l2_return_work}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+The incompressible cancellation gives
+$\langle x,(x\cdot\nabla)x\rangle_{L^2}=0$, so
+\begin{align}
+\frac12\frac{d}{dt}\|x\|_{L^2}^2
+=-\nu\|\nabla x\|_{L^2}^2
++\langle x,\mathcal R\rangle_{L^2}.
+\end{align}
+Subtract this identity from the full energy equality
+$\frac12\frac{d}{dt}\|u\|_{L^2}^2
+=-\nu\|\nabla u\|_{L^2}^2$ and use orthogonality of both the state and
+gradient decompositions.  Integration from $0$ to $t$, together with
+$y(0)=0$, proves \eqref{eq:om_l2_return_work}.
+\end{proof}
+
+Polynomially weighted Sobolev inner products introduce additional nonlinear
+flux terms, and the same return interaction need not have the same sign.
+Therefore
+\begin{align}
+\text{loss of a resolved norm}
+\not\equiv
+\text{universal dissipation}
+\not\equiv
+\text{thermalization}.
+\label{eq:om_dissipation_boundary}
+\end{align}
+The metric, full energy ledger, boundary work, and receiving degrees of
+freedom must be declared before a relational or memory term is interpreted as
+heat.
+
+\subsection{Nonlinear closure and comparison with Navier--Stokes}
+
+Nonlinear evolution and averaging generally do not commute.  Both a Reynolds
+average of Navier--Stokes flow and an ensemble average of the candidate CRD
+pair--connection equations generate unresolved covariances and higher
+moments.  This is a common closure architecture, but the instantaneous
+equations are not thereby identical.  In particular, the candidate CRD
+vorticity source obtained on a smooth positive-density region contains a
+density-gradient relation, whereas the standard incompressible
+Navier--Stokes vorticity equation contains advection and stretching.  They
+share special diffusive helical solutions, but not a general equation-level
+equivalence.  The candidate CRD equations and their scope are stated in the
+preceding three-dimensional-closure paper~\cite{YoshidaCRD2026}.
+
+The strongest reusable conclusion is consequently structural:
+\begin{align}
+\boxed{
+\begin{aligned}
+\text{full relational state}
+&\xrightarrow{\text{readout or projection}}
+\text{reduced state},
+\\
+\text{discarded distinctions}
+&\xrightarrow{\text{later coupling}}
+\text{memory, covariance, or prediction error}.
+\end{aligned}}
+\label{eq:om_reduction_return_chain}
+\end{align}
+Which of these terms is present, and whether it is negligible, is a property
+of the specified dynamics and observation family rather than of coarse
+graining in the abstract.
+
+\section{Constructive Kernel--Connection Dynamics}
+
+The promotion step can be made dynamical without sacrificing positivity of
+the relational state.  The following finite-connection model is one explicit
+realization.  It is not asserted to be unique.
+
+Let $\mathcal H=L^2(Q,d\mu)$, let $\Gamma$ be a positive trace-class operator
+on $\mathcal H$, and choose real connection coordinates
+$a=(a_1,\ldots,a_m)\in\R^m$ in a fixed gauge-resolved finite basis of angular
+one-forms $\{\alpha_k\}_{k=1}^m$.  Thus
+\begin{align}
+\mathcal A_Q(a)=\sum_{k=1}^m a_k\alpha_k.
+\label{eq:om_connection_coordinate_field}
+\end{align}
+Let
+\begin{align}
+H(a)&=H_0+\sum_{k=1}^m a_kH_k,
+&
+j_k(\Gamma)&=\operatorname{Tr}(\Gamma C_k),
+\label{eq:om_kernel_connection_data}
+\end{align}
+where $H_0,H_k,C_k$ are bounded self-adjoint operators.  For a symmetric
+positive-definite matrix $K$, define
+\begin{align}
+\dot\Gamma
+&=-i[H(a),\Gamma],
+\label{eq:om_kernel_dynamics}\\
+\dot a
+&=-\kappa Ka+\lambda j(\Gamma),
+\qquad
+j=(j_1,\ldots,j_m),
+\label{eq:om_connection_feedback_dynamics}
+\end{align}
+with $\kappa>0$ and $\lambda\in\R$.  The kernel influences the connection
+through $j$, and the updated connection changes the next kernel evolution
+through $H(a)$.
+
+\begin{theorem}[Global well-posedness and positivity of the promoted state]
+\label{thm:om_kernel_connection_wellposed}
+For every positive trace-class $\Gamma_0$ with
+$\operatorname{Tr}\Gamma_0=1$ and every $a_0\in\R^m$, equations
+\eqref{eq:om_kernel_dynamics}--\eqref{eq:om_connection_feedback_dynamics}
+have a unique global solution.  For all $t$,
+\begin{align}
+\Gamma(t)&\succeq0,
+&
+\operatorname{Tr}\Gamma(t)&=1,
+&
+\|\Gamma(t)\|_1&=1.
+\label{eq:om_kernel_state_invariants}
+\end{align}
+If $k_*>0$ is the smallest eigenvalue of $K$ and
+\begin{align}
+C_j:=\left(\sum_{k=1}^m\|C_k\|^2\right)^{1/2},
+\end{align}
+then
+\begin{align}
+\|a(t)\|
+\leq
+e^{-\kappa k_*t}\|a_0\|
++\frac{|\lambda|C_j}{\kappa k_*}
+\left(1-e^{-\kappa k_*t}\right).
+\label{eq:om_connection_global_bound}
+\end{align}
+The solution depends continuously, and locally Lipschitz-continuously on
+finite time intervals, on $(\Gamma_0,a_0)$.
+\end{theorem}
+
+\begin{proof}
+The vector field is locally Lipschitz on the Banach space of trace-class
+operators times $\R^m$, because $H(a)$ is affine and all displayed operators
+are bounded.  Hence a unique local solution exists.  For a given continuous
+$a(t)$, let $U(t)$ solve
+$\dot U=-iH(a(t))U$ with $U(0)=I$.  Self-adjointness makes $U(t)$ unitary and
+\begin{align}
+\Gamma(t)=U(t)\Gamma_0U(t)^*,
+\end{align}
+which proves \eqref{eq:om_kernel_state_invariants}.  In particular,
+$|j(\Gamma(t))|\leq C_j$.  Variation of constants in
+\eqref{eq:om_connection_feedback_dynamics} gives
+\begin{align}
+a(t)=e^{-\kappa Kt}a_0
++\lambda\int_0^t e^{-\kappa K(t-s)}j(\Gamma(s))\,ds.
+\end{align}
+Using $\|e^{-\kappa Kt}\|\leq e^{-\kappa k_*t}$ proves
+\eqref{eq:om_connection_global_bound}.  Neither component can blow up in
+finite time, so the solution extends globally.  Standard Gronwall estimates
+for the difference of two solutions give the stated finite-time Lipschitz
+dependence.
+\end{proof}
+
+The unitary kernel equation may be supplemented by a declared completely
+positive dissipative channel, but such a channel is additional dynamics and
+must preserve trace and positivity by construction.  Equations
+\eqref{eq:om_kernel_dynamics}--\eqref{eq:om_connection_feedback_dynamics}
+already provide a closed, globally well-posed feedback model in which a
+promoted relational operator remains an admissible coherence state.
+
+\subsection{Spatial realization by pullback rather than duplication}
+
+Let $M$ be a physical manifold and let $q:M\to Q$ assign an angular or frame
+parameter to each spatial point.  At time $t$, use the angular connection
+$\mathcal A_Q(a(t))$ from \eqref{eq:om_connection_coordinate_field}; it then
+induces a spatial one-form
+\begin{align}
+A_M(t)=q^*\mathcal A_Q(a(t)).
+\label{eq:om_connection_pullback}
+\end{align}
+
+\begin{proposition}[Covariant angular--spatial bridge]
+\label{prop:om_connection_pullback}
+Under
+$\mathcal A_Q\mapsto\mathcal A_Q+d_Q\chi$, the pulled-back connection and
+curvature satisfy
+\begin{align}
+A_M&\mapsto A_M+d_M(\chi\circ q),
+&
+F_M:=d_MA_M&=q^*(d_Q\mathcal A_Q).
+\label{eq:om_pullback_covariance}
+\end{align}
+For every closed spatial loop $\eta$,
+\begin{align}
+\operatorname{Hol}_{\eta}(A_M)
+=\operatorname{Hol}_{q\circ\eta}(\mathcal A_Q).
+\label{eq:om_pullback_holonomy}
+\end{align}
+Thus the spatial connection is not an additional independent degree of
+freedom when it is defined by \eqref{eq:om_connection_pullback}; it is the
+spatial realization of the same angular connection along $q$.
+\end{proposition}
+
+\begin{proof}
+Pullback commutes with exterior differentiation, which proves
+\eqref{eq:om_pullback_covariance}.  Integration of a pulled-back one-form
+along $\eta$ equals integration of the original one-form along
+$q\circ\eta$, proving \eqref{eq:om_pullback_holonomy}.
+\end{proof}
+
+\section{Local-to-Global Closure}
+
+The global relation kernel may end at observation or be promoted into a
+later state.  Let $\mathfrak R_Q$ extract the kernel and let
+$\mathfrak Q_Q$ be a promotion:
+\begin{align}
+\Psi_t
+\xmapsto{\ \mathfrak R_Q\ }
+\Gamma_t
+\xmapsto{\ \mathfrak Q_Q\ }
+Y_t
+\xmapsto{\ U^+_{\Delta t}\ }
+\Psi_{t+\Delta t}.
+\label{eq:om_recursive_global_closure}
+\end{align}
+
+\begin{definition}[Globally closed omnidirectional CRD]
+The omnidirectional model is globally closed relative to its declared state
+types if:
+\begin{enumerate}[label=(\roman*)]
+  \item local representatives satisfy their overlap conditions;
+  \item the promoted object $Y_t$ belongs to, or is explicitly embedded in,
+  the domain of the next evolution;
+  \item the comparison and evolution laws transform covariantly under all
+  allowed local frame changes;
+  \item no unlisted external converter supplies the missing global data at
+  each update.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[Pairwise availability is insufficient for global closure]
+Knowing $\Rel(\Omega,\Omega')$ for many or all pairs does not by itself define
+a closed global CRD\@.  Closure additionally requires admissibility conditions
+on the kernel, a reconstruction or promotion map, and a subsequent evolution
+whose input type matches the promoted output.
+\end{proposition}
+
+\begin{proof}
+An arbitrary two-point function may fail Hermiticity, positivity, cocycle
+consistency, or the geometric constraints of a scene.  Even a valid kernel
+can terminate as a readout if no later state space accepts it.  Therefore
+pairwise availability supplies relational data but not the missing type and
+dynamical declarations.
+\end{proof}
+
+This establishes the proper logical relation:
+\begin{align}
+\text{CRP}
+&\not\Rightarrow
+\text{unique global field theory},
+\\
+\text{CRP}+\text{bundle/kernel/dynamics assumptions}
+&\Rightarrow
+\text{a specified global CRD}.
+\end{align}
+
+\section{Relationship to the Three-Dimensional Closure Paper}
+
+The preceding paper and the present extension have different tasks.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}
+>{\raggedright\arraybackslash}p{0.22\textwidth}
+>{\raggedright\arraybackslash}X
+>{\raggedright\arraybackslash}X@{}}
+\toprule
+Question & Three-dimensional closure paper & Present paper \\
+\midrule
+Primitive unit & Nonzero complementary pair and relational individuation &
+Direction-indexed family of local relational units \\
+Core map & Alternating pair relation and same-type Hodge return &
+Two-point kernel, comparison transport, and global assembly \\
+Dimension issue & Conditional selection $\star_M:\Lambda^2\to\Lambda^1$
+gives $\dim M=3$ & Angular domains $\Circle$, $\Sphere$, and $\SO(3)$ do not
+alter that degree count \\
+Stereopsis & Two images $\to$ disparity $\to$ depth &
+Visibility-weighted calibrated rays $\to$ scene estimate with uncertainty \\
+Interference & Two amplitudes $\to$ scalar intensity &
+Coherence kernel $\to$ a family of quadratic detector readouts \\
+Coarse graining & Future-readout test for hidden nonzero components &
+Fiber criterion, joint direction--time kernel, and nonlinear causal memory \\
+Rotation return & Ordinary pair phase returns after $2\pi$ &
+Associated spinor bundle changes sign after $2\pi$ and returns after $4\pi$ \\
+Holonomy & Candidate spatial connection feedback and loop phase &
+Globally well-posed kernel--connection feedback and pullback realization \\
+Status & Conditional local/spatial framework &
+Constructive modular local-to-global framework with declared model data \\
+\bottomrule
+\end{tabularx}
+\normalsize
+\end{center}
+
+The two connection forms must not be silently identified.  Proposition~
+\ref{prop:om_connection_pullback} supplies one explicit bridge when a physical
+model declares a map $q:M\to Q$.  Without such a map and its covariance and
+dimensional interpretation, the spatial and angular connections remain
+distinct model data.
+
+\section{Operational Tests and Discriminating Predictions}
+
+The framework separates mathematical consistency tests from physical tests.
+
+\subsection{Stereoscopic network tests}
+
+For calibrated multiview data, preregister:
+\begin{enumerate}[label=(\roman*)]
+  \item held-out reprojection or ray residuals;
+  \item conditioning of $H_{\mathrm{occ}}$ in
+  \eqref{eq:om_occlusion_information};
+  \item loop consistency of correspondences across three or more views;
+  \item degradation under removed baselines and controlled occlusion;
+  \item calibration of the visibility probabilities $\pi_q$ and coverage of
+  the covariance $H_{\mathrm{occ}}^{-1}$.
+\end{enumerate}
+A model claiming unique global reconstruction is rejected on a dataset when
+the declared uncertainty cannot account for incompatible loop constraints or
+rank deficiency.
+
+\subsection{Coherence-network tests}
+
+A proposed $\Gamma$ must be Hermitian and positive semidefinite.  After a
+calibration subset determines the kernel or its parameters, held-out detector
+settings must satisfy \eqref{eq:om_kernel_readout}.  Failure of one common
+positive kernel to predict the held-out intensities rejects that realization,
+not the abstract CRP postulate.
+
+\subsection{Holonomy tests}
+
+A nontrivial-holonomy claim must specify:
+\begin{enumerate}[label=(\roman*)]
+  \item the transported state and its parameter space;
+  \item the connection or operational parallel-transport rule;
+  \item the closed loop and loop orientation;
+  \item null loops enclosing zero predicted curvature;
+  \item reversal and concatenation laws;
+  \item whether the phase is prescribed, geometric, or dynamically generated.
+\end{enumerate}
+For an Abelian connection,
+\begin{align}
+\operatorname{Hol}_{\gamma^{-1}}
+=\operatorname{Hol}_{\gamma}^{-1},
+\qquad
+\operatorname{Hol}_{\gamma_1\circ\gamma_2}
+=\operatorname{Hol}_{\gamma_1}
+\operatorname{Hol}_{\gamma_2}.
+\end{align}
+Violation of these laws beyond the declared experimental model rejects the
+specified connection interpretation.
+
+\subsection{Kernel--connection dynamics tests}
+
+For the constructive dynamics
+\eqref{eq:om_kernel_dynamics}--\eqref{eq:om_connection_feedback_dynamics},
+the primary internal checks are positivity and unit trace of $\Gamma$, the
+connection bound \eqref{eq:om_connection_global_bound}, and prediction of
+held-out observables using one common set of operators $H_k,C_k,K$.  A fit
+that requires a different feedback source for each detector setting does not
+test one closed promoted dynamics.
+
+\subsection{Two-turn return tests}
+
+A claim of spinorial two-turn return must compare a full frame rotation, not
+only a path of one direction on $\Sphere$.  A minimal test should retain a
+coherent reference branch and verify
+\begin{align}
+I_r(2\pi)-\bigl(\|r\|^2+\|\psi\|^2\bigr)
+&=-2\operatorname{Re}\langle r,\psi\rangle,
+\\
+I_r(4\pi)&=I_r(0),
+\end{align}
+with controls that remove the reference coherence.  Observing only
+$\|S_n(\theta)\psi\|^2$ cannot test the sign change because that quantity is
+constant.  Failure of the half-angle and two-turn laws rejects the specified
+$\SU(2)$ realization, not the ordinary CRD identity $J^2=-I$.
+
+\subsection{Factorial discrimination of dynamical and geometric phases}
+
+Let $k\in\{+k_0,-k_0\}$ denote reversal of a prepared phase flow, let
+$s\in\{+1,-1\}$ denote loop orientation, and let
+$\Delta\Theta(k,s;R,\tau)$ be the measured short-time loop phase after
+subtracting its value at $\tau=0$.  Define the double-odd contrast
+\begin{align}
+\mathcal C_{\mathrm{dyn}}(R,\tau)
+:=\frac14\left[
+\Delta\Theta(+k_0,+1)
+-\Delta\Theta(-k_0,+1)
+-\Delta\Theta(+k_0,-1)
++\Delta\Theta(-k_0,-1)
+\right].
+\label{eq:om_dynamical_phase_contrast}
+\end{align}
+
+\begin{proposition}[Cancellation of preparation-only and loop-only phases]
+\label{prop:om_factorial_discrimination}
+Suppose the measured phase decomposes as
+\begin{align}
+\Delta\Theta(k,s;R,\tau)
+=s\,k\,A(R,\tau)+G(s,R,\tau)+P(k,R,\tau)+E(k,s,R,\tau),
+\label{eq:om_phase_nuisance_decomposition}
+\end{align}
+where $G$ is independent of the prepared-flow sign, $P$ is independent of
+loop orientation, and $E$ is the remaining interaction or error.  Let
+$\mathcal C_E$ denote the same four-cell contrast
+\eqref{eq:om_dynamical_phase_contrast} applied to $E$.  Then
+\begin{align}
+\mathcal C_{\mathrm{dyn}}(R,\tau)
+=k_0A(R,\tau)+\mathcal C_E(R,\tau).
+\label{eq:om_phase_contrast_result}
+\end{align}
+For the self-generated feedback preparation of the preceding CRD paper,
+\begin{align}
+A(R,\tau)
+\propto
+\lambda\tau R^2e^{-R^2/\sigma^2}
++O(\tau^2),
+\label{eq:om_feedback_radial_contrast}
+\end{align}
+while aligned-gradient preparations provide the null control.
+\end{proposition}
+
+\begin{proof}
+Insert the four sign choices from
+\eqref{eq:om_phase_nuisance_decomposition} into
+\eqref{eq:om_dynamical_phase_contrast}.  Terms even in $k$ or even in $s$
+cancel, while the $skA$ term contributes $k_0A$.  The radial and short-time
+form follows from the explicit loop source and preparation in the preceding
+three-dimensional-closure model.
+\end{proof}
+
+A preregistered discrimination experiment should combine:
+\begin{enumerate}[label=(\roman*)]
+  \item the four $(k,s)$ cells entering
+  \eqref{eq:om_dynamical_phase_contrast};
+  \item at least three held-out radii to test the common
+  $R^2e^{-R^2/\sigma^2}$ profile;
+  \item aligned-gradient null preparations;
+  \item coherent-reference on/off controls for the $2\pi$ sign change;
+  \item a $4\pi$ return check performed with the same fitted parameters.
+\end{enumerate}
+The dynamical-holonomy and two-turn claims are supported only if one common
+model predicts these contrasts on held-out cells.  This design separates
+state-odd, orientation-odd feedback from preparation-only, loop-only, and
+reference-incoherent alternatives.
+
+\section{Integrated Constructive Architecture}
+
+The constructions above have different logical roles and should not be
+merged by merely placing their variables in one Cartesian product.  The
+kernel--connection equations provide a closed dynamical core; stereopsis and
+interference are observation modules; block elimination describes a reduced
+representation of an admitted evolution; and the spinor bundle specifies a
+possible state type for frame transport.
+
+Let
+\begin{align}
+\mathfrak X_{\mathrm{core}}
+:=\mathcal P_1(\mathcal H)\times\R^m,
+\label{eq:om_core_state_space}
+\end{align}
+where $\mathcal P_1(\mathcal H)$ is the set of positive trace-class
+operators of unit trace.
+
+\begin{corollary}[Closed kernel--connection core]
+\label{cor:om_closed_kernel_connection_core}
+Under the hypotheses of Theorem~
+\ref{thm:om_kernel_connection_wellposed}, equations
+\eqref{eq:om_kernel_dynamics}--\eqref{eq:om_connection_feedback_dynamics}
+define a global single-valued flow
+\begin{align}
+\Phi_t:\mathfrak X_{\mathrm{core}}\longrightarrow
+\mathfrak X_{\mathrm{core}}.
+\label{eq:om_core_flow}
+\end{align}
+If the angular connection is realized spatially by
+\eqref{eq:om_connection_pullback}, Proposition~
+\ref{prop:om_connection_pullback} gives the corresponding spatial curvature
+and holonomy without introducing a second independent connection state.
+\end{corollary}
+
+If $\mathcal H$ is chosen as an $L^2$ space of sections of
+$\mathcal S_{\mathrm{CRD}}$, the same core evolution acts on spinorial
+coherence operators, while Theorem~\ref{thm:om_bundle_derived_two_turn}
+fixes their frame-transport law.  If a projection $P$ is applied to an
+admitted core or field evolution, Proposition~
+\ref{prop:om_joint_direction_time_kernel} and Theorem~
+\ref{thm:om_nonlinear_memory_functional} determine the corresponding linear
+kernel or nonlinear causal memory representation.  These are derived
+descriptions of the evolution, not additional independent state sectors.
+
+Observation and promotion remain typed modules.  A detector family maps a
+coherence state to the readouts in \eqref{eq:om_kernel_readout}; calibrated
+multiview data map to $\widehat X_{\mathrm{occ}}$ through
+Theorem~\ref{thm:om_occlusion_promotion}.  A promoted output becomes part of
+a later dynamical state only when a reinsertion map with a declared codomain
+is supplied.  In abstract form, if
+\begin{align}
+\mathfrak B&:\mathfrak X_{\mathrm{core}}\times\mathcal E\to\mathcal D,
+&
+\mathfrak P&:\mathcal D\to\mathcal Y,
+&
+\mathfrak R&:\mathfrak X_{\mathrm{core}}\times\mathcal Y
+\to\mathfrak X_{\mathrm{core}},
+\label{eq:om_typed_modules}
+\end{align}
+where $\mathcal E$ contains declared scene, sensor, or control inputs, then
+\begin{align}
+\mathfrak U_{\Delta t}(Z;e)
+:=\Phi_{\Delta t}\!\left(
+\mathfrak R\bigl(Z,\mathfrak P(\mathfrak B(Z,e))\bigr)
+\right)
+\label{eq:om_typed_module_update}
+\end{align}
+is a well-defined driven discrete CRD update for each declared input $e$.
+It becomes autonomous if $\mathcal E$ is included in a larger state with its
+own evolution.  The multiview, interference, and factorial-phase
+constructions provide concrete candidates for $\mathfrak B$ and
+$\mathfrak P$; a physical realization must state which of their outputs is
+reinserted and how $\mathfrak R$ acts.
+
+This modular formulation gives a closed constructive core without asserting
+that stereopsis, interference, fluid-mode reduction, and spinorial transport
+are components of one physical state.  Their common content is the typed
+relation--observation--promotion architecture, and their differences remain
+encoded in their state spaces, dynamics, and reinsertion maps.
+
+\section{Conclusion}
+
+The mathematically controlled meaning of a $360$-degree CRD is not a single
+object viewed from nowhere.  It is a field of locally represented states,
+indexed by directions or frames, together with relational data that compare
+those states and rules that determine what is observed or promoted.
+Binocular disparity becomes calibrated multiview compatibility; two-path
+coherence becomes a positive two-direction kernel; and a single scalar
+readout becomes one member of a detector family.
+
+Global closure requires more than the existence of every local pair.  It
+requires overlap consistency, comparison transport, admissible kernels, and
+typed reinsertion.  Once a connection is supplied, a closed loop has a
+well-defined holonomy.  The holonomy may be nontrivial, but a traversal of
+$360$ degrees alone does not cause it.  Curvature, topology, singularities, or
+a specified dynamical feedback law must carry the residual phase.
+
+The resulting framework is stable under several controlled approximations.
+Positive continuous kernels yield positive finite directional networks;
+coherent reference routing preserves positivity of transported pure kernels;
+rotation-invariant angular cutoffs have exact spectral tails; and weak
+off-diagonal coupling produces a quantitatively bounded memory correction.
+Visibility-weighted multiview promotion supplies a unique estimate and error
+bound whenever its information matrix is positive definite.  The explicit
+kernel--connection feedback preserves an admissible coherence state for all
+time, while semilinear elimination produces a unique causal memory functional
+on each contraction interval.  The closed core flow
+\eqref{eq:om_core_flow} can be composed with declared observation, promotion,
+and reinsertion maps through \eqref{eq:om_typed_module_update}, without
+identifying physically different application modules.
+
+Ordinary CRD complex exchange returns after one full $360$-degree phase cycle.
+A $720$-degree return belongs to a different but compatible layer: physical
+frame rotations must act through the half-angle lift
+$\SU(2)\to\SO(3)$.  The lifted state then changes sign after one turn and
+returns after two, while a coherent reference converts that relative sign
+into an observable interference change.  The associated spinor bundle gives
+the required state type and transport law, and the factorial phase contrast
+separates state-odd, orientation-odd feedback from loop-only and
+preparation-only phases.
+
+Accordingly, the omnidirectional extension preserves the central CRD pattern
+\begin{align}
+\boxed{
+\text{non-isolated inputs}
+\longrightarrow
+\text{relation}
+\longrightarrow
+\text{readout or promoted state}
+}
+\end{align}
+while replacing one isolated pair by a compatible network of pairs.  This is
+a local-to-global companion to the conditional three-dimensional Hodge
+closure, not a replacement for it and not an increase in physical spatial
+dimension.
+
+\begin{thebibliography}{99}
+
+\bibitem{YoshidaCRD2026}
+Yoshida,
+\textit{Complementary Relational Dynamics and Three-Dimensional Closure:
+From the CRP to Pair Exchange, Phase Flux, and Same-Type Hodge Return},
+Zenodo (2026),
+\url{https://doi.org/10.5281/zenodo.22313447}.
+
+\bibitem{Wheatstone1838}
+C. Wheatstone,
+\textit{Contributions to the Physiology of Vision---Part the First: On Some
+Remarkable, and Hitherto Unobserved, Phenomena of Binocular Vision},
+Philosophical Transactions of the Royal Society of London,
+128 (1838), 371--394.
+
+\bibitem{MarrPoggio1976}
+D. Marr and T. Poggio,
+\textit{Cooperative Computation of Stereo Disparity},
+Science, 194 (1976), 283--287.
+
+\bibitem{Pancharatnam1956}
+S. Pancharatnam,
+\textit{Generalized Theory of Interference, and Its Applications},
+Proceedings of the Indian Academy of Sciences, Section A,
+44 (1956), 247--262.
+
+\bibitem{Berry1984}
+M. V. Berry,
+\textit{Quantal Phase Factors Accompanying Adiabatic Changes},
+Proceedings of the Royal Society of London A,
+392 (1984), 45--57.
+
+\bibitem{Simon1983}
+B. Simon,
+\textit{Holonomy, the Quantum Adiabatic Theorem, and Berry's Phase},
+Physical Review Letters, 51 (1983), 2167--2170.
+
+\bibitem{Dirac1931}
+P. A. M. Dirac,
+\textit{Quantised Singularities in the Electromagnetic Field},
+Proceedings of the Royal Society of London A,
+133 (1931), 60--72.
+
+\bibitem{ChorinHaldKupferman2002}
+A. J. Chorin, O. H. Hald, and R. Kupferman,
+\textit{Optimal Prediction with Memory},
+Physica D, 166 (2002), 239--257.
+
+\end{thebibliography}
+
+\end{document}
