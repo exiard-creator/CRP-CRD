@@ -55,11 +55,20 @@ matrices. Only after that theorem is proved can the remaining
 positivity field be removed and the state constructor depend solely
 on the local data.
 
+The unused `support_complete` requirement was also removed from
+`FiniteSpectrumBroadcastDensityData`. Definition 8.27 requires
+orthogonal supports for distinct records, not that the support
+projectors exhaust the entire fragment space. The unused complement
+may be treated as a residual measurement outcome. The supplied
+projectors remain witnesses for orthogonality and for support of the
+local density records; they are not claimed to be constructed
+automatically from the density matrices.
+
 This is a finite-matrix version associated with Definition 8.27 and
-Theorem 8.28, with Proposition 8.29 providing the pure branching
-derivation. It is not an infinite-dimensional or general continuous
-spectrum-broadcast theorem. The code change is unverified pending the
-user's next Lean 4.19.0 / Mathlib 4.19.0 build.
+Theorem 8.28, with Proposition 8.29 providing the separate pure
+branching derivation. It is not an infinite-dimensional or general
+continuous spectrum-broadcast theorem. The code changes are
+unverified pending the user's next Lean 4.19.0 / Mathlib 4.19.0 build.
 
 The older Section 8 batch notes below are retained as development
 history; this section is the authoritative current status.
