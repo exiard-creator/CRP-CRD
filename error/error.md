@@ -1,19 +1,11 @@
 ✖ [6807/6809] Building CRPCRD.FiniteDensityAffineReadoutPOVM
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineReadoutPOVM.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineReadoutPOVM.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineReadoutPOVM.c --json
-[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:65:4: 'change' tactic failed, pattern
-  ∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout (R k) hn).functional 0 = 0
-is not definitionally equal to target
-  (finiteDensityDomainAffineReadoutFamily_sumFunctional R hn) 0 = star 0 ⬝ᵥ 0
-[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:153:47: unsolved goals
-case h
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-i j : ι
-hij : ¬i = j
-x : ι
-⊢ j = x → ¬i = x
-[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:153:2: unsolved goals
+warning: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:48:0: automatically included section variable(s) unused in theorem 'CRPCRD.finiteDensityDomainAffineReadoutFamily_sumFunctional_pure':
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:151:2: unsolved goals
 case neg
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -22,23 +14,16 @@ i j : ι
 hij : ¬i = j
 hset : {x | j = x ∧ i = x} = ∅
 ⊢ {x | j = x ∧ i = x} = ∅
-warning: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:190:4: 'change 0 ≤ finiteDensityDomainAffineReadoutFamily_sumFunctional R hn (Matrix.vecMulVec ψ (star ψ))' tactic does nothing
+warning: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:193:4: 'change 0 ≤ finiteDensityDomainAffineReadoutFamily_sumFunctional R hn (Matrix.vecMulVec ψ (star ψ))' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:213:74: unsolved goals
-case a
-ι : Type u_1
-inst✝³ : Fintype ι
-inst✝² : DecidableEq ι
-κ : Type u_2
-inst✝¹ : Fintype κ
-inst✝ : DecidableEq κ
-R : κ → FiniteDensityDomainAffineReadout ι
-hn : 0 < ↑(Fintype.card ι)
-hprob : ∀ (ρ : FiniteGeneralDensityState ι), ∑ k, (R k).value ρ = 1
-i j : ι
-⊢ (∑ k, finiteAffineReadoutEffect (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout (R k) hn)) i j =
-    ∑ k,
-      (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout (R k) hn).functional (Matrix.stdBasisMatrix j i 1)
+error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:218:2: 'change' tactic failed, pattern
+  ∑ k,
+      (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout (R k) hn).functional
+        (Matrix.stdBasisMatrix j i 1) =
+    (finiteDensityDomainAffineReadoutFamily_sumFunctional R hn) (Matrix.stdBasisMatrix j i 1)
+is not definitionally equal to target
+  (∑ k, finiteAffineReadoutEffect (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout (R k) hn)) i j =
+    finiteAffineReadoutEffect (finiteDensityDomainAffineReadoutFamily_sumReadout R hn hprob) i j
 error: Lean exited with code 1
 Some required builds logged failures:
 - CRPCRD.FiniteDensityAffineReadoutPOVM
