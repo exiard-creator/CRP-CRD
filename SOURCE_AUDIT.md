@@ -1,3 +1,26 @@
+## Muse-reported proof failures and structural repair (2026-12-26)
+
+Muse built the two target modules at base commit `914c00f` and reported exactly five known errors, with no new or regressed errors:
+
+- `FiniteOrthogonalVectorPythagoras.lean:50:16`
+- `FiniteOrthogonalVectorPythagoras.lean:58:31`
+- `FiniteOrthogonalVectorPythagoras.lean:99:19`
+- `SingletCorrelation.lean:176:2`
+- `SingletCorrelation.lean:178:2`
+
+The failures shared proof-normalization problems rather than a mathematical gap or a need for stronger hypotheses:
+
+1. **Conjugate of a finite sum:** the attempted `map_sum` rewrite did not match the target. The correct finite-star identity is `star_sum`; it now rewrites the conjugated finite sum directly.
+2. **Conjugate of coordinate addition:** `map_add` did not expose the star of the coordinate sum. The proof now uses `star_add` before polynomial normalization, so the four Pythagorean terms are actually present for the ring tactic.
+3. **Inductive cross term:** after unfolding the inner product and exchanging the two finite sums, the remaining inner sum is definitionally the pairwise-orthogonality hypothesis. The redundant `simpa [finiteComplexCoordinateInner]` step (which made no progress) is removed; the hypothesis is applied directly.
+4. **Pauli-product components:** `ring_nf` normalized products of `Complex.I` into powers such as `Complex.I ^ 2`. The proof now performs polynomial normalization first, reduces `Complex.I_sq` second, and closes the resulting commutative-ring identity last. This ordering addresses the residual imaginary-unit terms rather than merely repeating the same normalization.
+
+No definitions, theorem statements, theorem assumptions, or paper claims were changed. No assumptions were moved into definitions or helper lemmas. The family Pythagoras theorem still assumes pairwise orthogonality of the finite coordinate vectors. It is only the vector-norm clause of Proposition 16.3, equation (169); it does not prove the separate projector equivalence (168). The Pauli product theorem is a concrete finite-spinor algebraic identity used in the proof of Proposition 16.4, equation (170); it does not assert the full classification result by itself. The singlet expectation theorem remains a finite two-qubit coordinate model, not a replacement for the paper's general SU(2) invariance statement.
+
+Dependency review: GitHub code search found no consumers of either finite-Pythagoras theorem or of `pauliDirectionAction_product_formula` outside its defining module. The finite singlet expectation theorem is used by `FiniteSingletProbabilities.lean` and `BellCHSH.lean`; its statement and definition are unchanged. Existing `pauliDirectionAction` remains used in `TwoTurnReturn.lean`; its definition and earlier square/involution proofs are unchanged. No other downstream edits were required.
+
+The five corresponding compiler-error lines are marked `[x]` in `error/error.md`. This repair is **UNVERIFIED** pending the next Muse build. No build or GitHub Actions were run.
+
 ## Original paper source provenance and PDF cross-check (2026-12-26)
 
 The repository tracks two readable UTF-8 LaTeX sources under `paper/`:
