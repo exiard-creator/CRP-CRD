@@ -21,10 +21,11 @@ infinite-dimensional functional calculus is claimed.
 For spectrum broadcasting, each branch carries an arbitrary finite
 density matrix on each fragment, together with orthogonal support
 projectors. Theorems prove perfect local discrimination and
-nonselective nondisturbance branch by branch. This is the
-finite-dimensional mixed-record support structure; no assertion is
-made that it proves a general infinite-dimensional spectrum-broadcast
-theorem.
+nonselective nondisturbance branch by branch. The global finite
+pointer × fragment matrix is also proved positive from the local
+density matrices and nonnegative branch weights, and trace-one is
+derived separately. This is a finite-dimensional matrix construction,
+not a general infinite-dimensional spectrum-broadcast theorem.
 -/
 
 namespace CRPCRD
