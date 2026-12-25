@@ -10,7 +10,7 @@ warning: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:155:0: automatically
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq ε] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:424:4: tactic 'apply' failed, failed to unify
+[x] error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:424:4: tactic 'apply' failed, failed to unify
   ∑ a, ?f a = ∑ a, ?g a
 with
   (∑ x, star (C x i) * C x j) * ∑ x, star (D x i) * D x j =
@@ -31,7 +31,7 @@ hE : (Eᴴ * E).PosSemidef
 i j : X
 ⊢ (∑ x, star (C x i) * C x j) * ∑ x, star (D x i) * D x j =
     ∑ y, ∑ x, star (D (x, y).2 i) * star (C (x, y).1 i) * (C (x, y).1 j * D (x, y).2 j)
-error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:456:12: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+[x] error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:456:12: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
   ∏ x ∈ insert r s, ?m.46075 x
 case insert
 ι : Type u_1
@@ -50,7 +50,7 @@ s : Finset R
 hrs : r ∉ s
 ih : Matrix.PosSemidef fun a b => ∏ x ∈ s, L x a b
 ⊢ Matrix.PosSemidef fun a b => ∏ x ∈ insert r s, L x a b
-error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:493:51: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:493:51: unsolved goals
 ι : Type u_1
 inst✝⁵ : Fintype ι
 inst✝⁴ : DecidableEq ι
