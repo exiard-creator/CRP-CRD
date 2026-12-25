@@ -10,11 +10,11 @@ warning: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:155:0: automatically
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq ε] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-info: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:390:9: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
-∑ k ∈ s, finiteSpectrumBroadcastBranchLift (ι := ι) (S.record r k).matrix k
-[x] error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:389:6: typeclass instance problem is stuck, it is often due to metavariables
-  StarRing (?m.38038 s)
-[x] error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:418:45: unsolved goals
+error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:424:4: tactic 'apply' failed, failed to unify
+  ∑ a, ?f a = ∑ a, ?g a
+with
+  (∑ x, star (C x i) * C x j) * ∑ x, star (D x i) * D x j =
+    ∑ y, ∑ x, star (D (x, y).2 i) * star (C (x, y).1 i) * (C (x, y).1 j * D (x, y).2 j)
 case a
 X : Type u_3
 inst✝¹ : Fintype X
@@ -29,29 +29,10 @@ hD : B = Dᴴ * D
 E : Matrix (X × X) X ℂ := fun p i => C p.1 i * D p.2 i
 hE : (Eᴴ * E).PosSemidef
 i j : X
-⊢ ∑ x, ∑ x_1, C x_1 j * (D x j * ((starRingEnd ℂ) (C x_1 i) * (starRingEnd ℂ) (D x i))) =
-    ∑ x, ∑ x_1, C x j * (D x_1 j * ((starRingEnd ℂ) (C x i) * (starRingEnd ℂ) (D x_1 i)))
-info: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:438:36: The '∏ x in s, f x' notation is deprecated: please use '∏ x ∈ s, f x' instead:
-∏ r ∈ s, L r a b
-[x] error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:447:12: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  fun x x => 1
-case empty
-ι : Type u_1
-inst✝⁵ : Fintype ι
-inst✝⁴ : DecidableEq ι
-K : Type u_3
-R : Type u_4
-inst✝³ : Fintype K
-inst✝² : DecidableEq K
-inst✝¹ : Fintype R
-inst✝ : DecidableEq R
-S : FiniteSpectrumBroadcastDensityData K R
-L : R → Matrix (K × (R → ι)) (K × (R → ι)) ℂ := finiteSpectrumBroadcastFragmentLiftSum S
-B : Matrix Unit (K × (R → ι)) ℂ := fun x x => 1
-hone : (fun x x => 1) = Bᴴ * B
-⊢ Matrix.PosSemidef fun a b => ∏ r ∈ ∅, L r a b
-[x] error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:450:12: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  ∏ x ∈ insert r s, ?m.45482 x
+⊢ (∑ x, star (C x i) * C x j) * ∑ x, star (D x i) * D x j =
+    ∑ y, ∑ x, star (D (x, y).2 i) * star (C (x, y).1 i) * (C (x, y).1 j * D (x, y).2 j)
+error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:456:12: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ∏ x ∈ insert r s, ?m.46075 x
 case insert
 ι : Type u_1
 inst✝⁵ : Fintype ι
@@ -67,14 +48,9 @@ L : R → Matrix (K × (R → ι)) (K × (R → ι)) ℂ := finiteSpectrumBroadc
 r : R
 s : Finset R
 hrs : r ∉ s
-ih : Matrix.PosSemidef fun a b => ∏ r ∈ s, L r a b
-⊢ Matrix.PosSemidef fun a b => ∏ r ∈ insert r s, L r a b
-[x] error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:466:4: mod_cast has type
-  0 ≤ S.weight k : Prop
-but is expected to have type
-  0 k ≤ (fun k => ↑(S.weight k)) k : Prop
-[x] error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:491:4: unsolved goals
-case pos
+ih : Matrix.PosSemidef fun a b => ∏ x ∈ s, L x a b
+⊢ Matrix.PosSemidef fun a b => ∏ x ∈ insert r s, L x a b
+error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:493:51: unsolved goals
 ι : Type u_1
 inst✝⁵ : Fintype ι
 inst✝⁴ : DecidableEq ι
@@ -90,11 +66,10 @@ hfragments : Matrix.PosSemidef fun a b => ∏ r, finiteSpectrumBroadcastFragment
 h :
   (((Matrix.diagonal fun k => ↑(S.weight k)).submatrix (fun a => a.1) fun a => a.1) ⊙ fun a b =>
       ∏ r, finiteSpectrumBroadcastFragmentLiftSum S r a b).PosSemidef
+r : R
 a b : K × (R → ι)
 hab : a.1 = b.1
-⊢ ∏ x, (S.record x b.1).matrix (a.2 x) (b.2 x) =
-      ∏ x, (∑ k, finiteSpectrumBroadcastBranchLift (S.record x k).matrix x k) a b ∨
-    S.weight b.1 = 0
+⊢ (S.record r b.1).matrix (a.2 r) (b.2 r) = (∑ k, finiteSpectrumBroadcastBranchLift (S.record r k).matrix r k) a b
 error: Lean exited with code 1
 Some required builds logged failures:
 - CRPCRD.FinitePointerSpectrumBroadcast
