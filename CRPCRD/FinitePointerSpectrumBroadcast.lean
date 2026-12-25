@@ -400,6 +400,29 @@ theorem finiteSpectrumBroadcastFragmentLiftSum_posSemidef
           (S.record r a).positive r a).add ih
   exact hsum Finset.univ
 
+/-- Finite Schur product theorem for complex positive
+semidefinite matrices. The proof factors both matrices as Gram
+matrices and uses the tensor product of their Gram feature indices. -/
+theorem finiteSpectrumBroadcast_hadamard_posSemidef
+    {X : Type*} [Fintype X] [DecidableEq X]
+    (A B : Matrix X X ℂ)
+    (hA : Matrix.PosSemidef A) (hB : Matrix.PosSemidef B) :
+    Matrix.PosSemidef (Matrix.hadamard A B) := by
+  classical
+  obtain ⟨C, hC⟩ := Matrix.posSemidef_iff_eq_transpose_mul_self.mp hA
+  obtain ⟨D, hD⟩ := Matrix.posSemidef_iff_eq_transpose_mul_self.mp hB
+  let E : Matrix (X × X) X ℂ := fun p i => C p.1 i * D p.2 i
+  have hE : Matrix.PosSemidef (Eᴴ * E) :=
+    Matrix.posSemidef_conjTranspose_mul_self E
+  have heq : Matrix.hadamard A B = Eᴴ * E := by
+    ext i j
+    simp [Matrix.hadamard, Matrix.hadamard_apply, E, hC, hD,
+      Matrix.mul_apply, Matrix.conjTranspose_apply,
+      Finset.sum_mul, Finset.mul_sum, Fintype.sum_prod_type,
+      star_mul, mul_assoc, mul_left_comm, mul_comm]
+  rw [heq]
+  exact hE
+
 /-- The entrywise product of the lifted fragment matrices is positive.
 This is the finite Schur-product step. -/
 theorem finiteSpectrumBroadcastFragmentProduct_posSemidef
@@ -415,18 +438,18 @@ theorem finiteSpectrumBroadcastFragmentProduct_posSemidef
     intro s
     induction s using Finset.induction_on with
     | empty =>
-        have hone : (fun _ _ : K × (R → ι) => (1 : ℂ)) =
-            Matrix.vecMulVec (fun _ : K × (R → ι) => 1)
-              (star (fun _ : K × (R → ι) => 1)) := by
-          funext a b
-          simp [Matrix.vecMulVec]
+        let B : Matrix Unit (K × (R → ι)) ℂ := fun _ _ => 1
+        have hone :
+            (fun _ _ : K × (R → ι) => (1 : ℂ)) = Bᴴ * B := by
+          ext a b
+          simp [B, Matrix.mul_apply, Matrix.conjTranspose_apply]
         rw [hone]
-        exact Matrix.posSemidef_vecMulVec_self_star _
+        exact Matrix.posSemidef_conjTranspose_mul_self B
     | @insert r s hrs ih =>
         rw [Finset.prod_insert hrs]
         have hr := finiteSpectrumBroadcastFragmentLiftSum_posSemidef S r
         simpa [Matrix.hadamard, Matrix.hadamard_apply] using
-          (Matrix.PosSemidef.hadamard ih hr)
+          (finiteSpectrumBroadcast_hadamard_posSemidef _ _ ih hr)
   simpa [L] using hsum Finset.univ
 
 /-- The pointer weight matrix is positive semidefinite. -/
@@ -455,7 +478,7 @@ theorem finiteSpectrumBroadcastGlobalMatrix_posSemidef
     finiteSpectrumBroadcastPointerWeightMatrix_posSemidef S
   have hfragments :=
     finiteSpectrumBroadcastFragmentProduct_posSemidef S
-  have h := Matrix.PosSemidef.hadamard hpointer hfragments
+  have h := finiteSpectrumBroadcast_hadamard_posSemidef _ _ hpointer hfragments
   have heq :
       finiteSpectrumBroadcastGlobalMatrix S =
         Matrix.hadamard
