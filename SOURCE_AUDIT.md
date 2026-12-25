@@ -32,15 +32,20 @@ has been removed from `FiniteSpectrumBroadcastGlobalDensity`; the
 density-state constructor obtains trace-one from the theorem rather
 than accepting it as an input.
 
-Global positivity is still an explicit field of that structure. It
-has **not** yet been derived from the local mixed density matrices.
-Therefore the data-only construction of a global density state is
-still incomplete. The next unit is to prove positivity of the
-weighted product blocks, using the finite spectral decompositions of
-the local density matrices and a finite sum of rank-one positive
-matrices. Only after that theorem is proved can the remaining
-positivity field be removed and the state constructor depend solely
-on the local data.
+Global positivity is now derived rather than supplied as a
+structure field. For each fragment and branch, the local density
+matrix is embedded into the corresponding pointer block by a
+congruence; summing these block-supported lifts preserves positivity.
+The finite entrywise (Hadamard) product of these positive matrices is
+proved positive by an explicit Gram-factor argument, using only
+Mathlib declarations available in Lean 4.19.0. The pointer-weight
+matrix is the pullback of a nonnegative diagonal matrix and is
+positive as well. Their Hadamard product is exactly
+`finiteSpectrumBroadcastGlobalMatrix`. Consequently
+`FiniteSpectrumBroadcastGlobalDensity` now stores only the local
+data, and `finiteSpectrumBroadcastGlobalDensityState` derives both
+global positivity and trace-one. This is a finite matrix construction;
+the proof does not assume global positivity or hide it in the data.
 
 The unused `support_complete` requirement was also removed from
 `FiniteSpectrumBroadcastDensityData`. Definition 8.27 requires
@@ -3524,3 +3529,22 @@ symmetrically. This keeps the mathematical statement and all definitions
 unchanged. The corresponding error line in `error/error.md` is marked
 `[x]`. This repair is **unverified** until the user's next build; the
 remaining linter warnings in the supplied log were not build errors.
+
+
+### Global spectrum-broadcast positivity update (2026-12-25)
+
+The user confirmed that the preceding product-sum repair builds. The
+current unverified change derives positivity of the global finite
+pointer × fragment matrix from the local density matrices and
+nonnegative branch weights. The proof decomposes the global matrix as
+a Hadamard product: each fragment factor is a sum of congruence lifts
+supported on individual pointer blocks, and the pointer factor is a
+submatrix of a nonnegative diagonal matrix. Since the pinned Lean
+4.19.0 Mathlib does not provide the later
+`Matrix.PosSemidef.hadamard` theorem, a local finite Schur-product
+lemma is proved by factoring both PSD matrices as Gram matrices via
+`Matrix.posSemidef_iff_eq_transpose_mul_self` and using
+`Matrix.posSemidef_conjTranspose_mul_self`. The global-density
+structure no longer asks the caller for a positivity field; its state
+constructor derives positivity and trace-one. No build was run for
+this change; it is **unverified** pending the user's next build.
