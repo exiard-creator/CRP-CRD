@@ -1,19 +1,11 @@
 ## Current build status (2026-12-25)
 
-The user-reported rebuild recorded at commit
-`89ebbdf5213523ca51201d7d1e9fab1a76fb28b1` reports one remaining
-error in `FinitePointerSpectrumBroadcast.lean`, at the selected branch
-of the fragment-lift entry identity. The residual goal
-`¬kb = ka → 0 = (S.record r ka).matrix (xa r) (xb r)`
-shows that the projected equality `(ka, xa).1 = (kb, xb).1`
-was not reduced to `ka = kb`; the selected branch therefore could
-not establish its required right-coordinate condition `kb = ka`.
-The proof now changes the projected equality to the coordinate equality,
-constructs the selected block condition explicitly, and derives both
-left- and right-coordinate exclusions for every nonselected summand.
-Exactly one error line is marked `[x]`. This proof-only repair is
-**unverified** pending the user's next Lean 4.19.0 / Mathlib 4.19.0
-build. No build or GitHub Actions were run.
+The user reports that the full local Lean 4.19.0 / Mathlib 4.19.0
+build completed successfully before this dimension-zero update;
+`error/error.md` records `Build completed successfully.`
+The current dimension-zero completion and documentation changes are
+**UNVERIFIED** pending the user's next full build. No build or GitHub
+Actions were run for this update.
 
 ### Positive-dimension premise removal (2026-12-25)
 
