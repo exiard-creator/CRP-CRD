@@ -387,12 +387,12 @@ theorem finiteSpectrumBroadcastFragmentLiftSum_posSemidef
   unfold finiteSpectrumBroadcastFragmentLiftSum
   have hsum : ∀ s : Finset K,
       Matrix.PosSemidef
-        (∑ k in s, finiteSpectrumBroadcastBranchLift (ι := ι)
-          (S.record r k).matrix k) := by
+        (∑ k ∈ s, finiteSpectrumBroadcastBranchLift (ι := ι)
+          (S.record r k).matrix r k) := by
     intro s
     induction s using Finset.induction_on with
     | empty =>
-        simp
+        simp only [Finset.sum_empty]
         exact Matrix.PosSemidef.zero
     | @insert a s ha ih =>
         rw [Finset.sum_insert ha]
@@ -417,10 +417,15 @@ theorem finiteSpectrumBroadcast_hadamard_posSemidef
     Matrix.posSemidef_conjTranspose_mul_self E
   have heq : Matrix.hadamard A B = Eᴴ * E := by
     ext i j
-    simp [Matrix.hadamard, Matrix.hadamard_apply, E, hC, hD,
-      Matrix.mul_apply, Matrix.conjTranspose_apply,
-      Finset.sum_mul, Finset.mul_sum, Fintype.sum_prod_type,
-      star_mul, mul_assoc, mul_left_comm, mul_comm]
+    simp only [Matrix.hadamard_apply, Matrix.mul_apply,
+      Matrix.conjTranspose_apply, E, hC, hD, star_mul]
+    rw [Fintype.sum_prod_type]
+    rw [Fintype.sum_comm]
+    apply Fintype.sum_congr
+    intro x
+    apply Fintype.sum_congr
+    intro y
+    ring
   rw [heq]
   exact hE
 
@@ -439,6 +444,7 @@ theorem finiteSpectrumBroadcastFragmentProduct_posSemidef
     intro s
     induction s using Finset.induction_on with
     | empty =>
+        simp only [Finset.prod_empty]
         let B : Matrix Unit (K × (R → ι)) ℂ := fun _ _ => 1
         have hone :
             (fun _ _ : K × (R → ι) => (1 : ℂ)) = Bᴴ * B := by
@@ -447,7 +453,11 @@ theorem finiteSpectrumBroadcastFragmentProduct_posSemidef
         rw [hone]
         exact Matrix.posSemidef_conjTranspose_mul_self B
     | @insert r s hrs ih =>
-        rw [Finset.prod_insert hrs]
+        change Matrix.PosSemidef
+          (fun a b => L r a b * ∏ x ∈ s, L x a b)
+        have hr := finiteSpectrumBroadcastFragmentLiftSum_posSemidef S r
+        simpa [Matrix.hadamard, Matrix.hadamard_apply, mul_comm] using
+          (finiteSpectrumBroadcast_hadamard_posSemidef _ _ hr ih)
         have hr := finiteSpectrumBroadcastFragmentLiftSum_posSemidef S r
         simpa [Matrix.hadamard, Matrix.hadamard_apply, mul_comm] using
           (finiteSpectrumBroadcast_hadamard_posSemidef _ _ ih hr)
@@ -461,8 +471,9 @@ theorem finiteSpectrumBroadcastPointerWeightMatrix_posSemidef
     Matrix.PosSemidef
       ((Matrix.diagonal (fun k : K => (S.weight k : ℂ))).submatrix
         (fun a : K × (R → ι) => a.1) (fun a => a.1)) := by
-  have hd : 0 ≤ fun k : K => (S.weight k : ℂ) := by
+  have hd : ∀ k : K, 0 ≤ (S.weight k : ℂ) := by
     intro k
+    change (0 : ℂ) ≤ (S.weight k : ℂ)
     exact_mod_cast S.weight_nonneg k
   exact (Matrix.PosSemidef.diagonal hd).submatrix
     (fun a : K × (R → ι) => a.1)
@@ -480,6 +491,13 @@ theorem finiteSpectrumBroadcastGlobalMatrix_posSemidef
   have hfragments :=
     finiteSpectrumBroadcastFragmentProduct_posSemidef S
   have h := finiteSpectrumBroadcast_hadamard_posSemidef _ _ hpointer hfragments
+  have hfragmentEntry (r : R) (a b : K × (R → ι))
+      (hab : a.1 = b.1) :
+      finiteSpectrumBroadcastFragmentLiftSum S r a b =
+        (S.record r a.1).matrix (a.2 r) (b.2 r) := by
+    classical
+    unfold finiteSpectrumBroadcastFragmentLiftSum
+    simp [finiteSpectrumBroadcastBranchLift_apply, hab]
   have heq :
       finiteSpectrumBroadcastGlobalMatrix S =
         Matrix.hadamard
@@ -488,14 +506,16 @@ theorem finiteSpectrumBroadcastGlobalMatrix_posSemidef
           (fun a b => ∏ r, finiteSpectrumBroadcastFragmentLiftSum S r a b) := by
     ext a b
     by_cases hab : a.1 = b.1
+    · have hprod :
+        (∏ r, finiteSpectrumBroadcastFragmentLiftSum S r a b) =
+          ∏ r, (S.record r a.1).matrix (a.2 r) (b.2 r) := by
+        apply Fintype.prod_congr
+        intro r
+        exact hfragmentEntry r a b hab
+      simp [Matrix.hadamard, Matrix.hadamard_apply, Matrix.diagonal,
+        Matrix.submatrix, finiteSpectrumBroadcastGlobalMatrix, hab, hprod]
     · simp [Matrix.hadamard, Matrix.hadamard_apply, Matrix.diagonal,
-        Matrix.submatrix, hab, finiteSpectrumBroadcastGlobalMatrix,
-        finiteSpectrumBroadcastFragmentLiftSum,
-        finiteSpectrumBroadcastBranchLift_apply]
-    · simp [Matrix.hadamard, Matrix.hadamard_apply, Matrix.diagonal,
-        Matrix.submatrix, finiteSpectrumBroadcastGlobalMatrix, hab,
-        finiteSpectrumBroadcastFragmentLiftSum,
-        finiteSpectrumBroadcastBranchLift_apply]
+        Matrix.submatrix, finiteSpectrumBroadcastGlobalMatrix, hab]
   rw [heq]
   exact h
 
