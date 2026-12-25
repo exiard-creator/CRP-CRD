@@ -52,6 +52,20 @@ matrices are equal; positivity and trace normalization are proof fields. -/
       cases h
       rfl
 
+/-- An actual finite density state forces the underlying index type
+to be nonempty. In dimension zero the trace is an empty sum, hence
+cannot equal one. -/
+theorem FiniteGeneralDensityState.card_pos
+    (ρ : FiniteGeneralDensityState ι) :
+    0 < Fintype.card ι := by
+  by_contra hcard
+  have hzero : Fintype.card ι = 0 := by omega
+  letI : IsEmpty ι := Fintype.card_eq_zero_iff.mp hzero
+  have htrace : Matrix.trace ρ.matrix = 0 := by
+    simp [Matrix.trace]
+  rw [htrace] at ρ.trace_one
+  norm_num at ρ.trace_one
+
 /-- A complex-linear extension of a scalar probability readout.
 The star law makes its restriction to Hermitian matrices real.
 The pure-state bounds encode positivity and normalization. -/
