@@ -46,8 +46,9 @@ theorem finiteDensityDomainAffineReadoutFamily_sumFunctional_pure
         dotProduct (star ψ) ψ := by
   by_cases hψ : ψ = 0
   · subst ψ
-    simp [finiteDensityDomainAffineReadoutFamily_sumFunctional,
-      Matrix.vecMulVec]
+    change (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+      (R k) hn).functional (0 : Matrix ι ι ℂ)) = 0
+    simp
   · let ρ := finitePureVector_rankOneDensityState ψ hψ
     have hscale := finitePureVector_rankOne_eq_normSq_smul_density ψ hψ
     have hsumDensity :
@@ -71,6 +72,7 @@ theorem finiteDensityDomainAffineReadoutFamily_sumFunctional_pure
       rw [finiteDensityDomainAffineReadoutFamily_sumFunctional,
         hscale]
       simp only [map_smul, smul_eq_mul]
+      simp only [Finset.sum_apply]
       rw [Finset.mul_sum, hsumDensity]
       simp
     calc
@@ -101,6 +103,7 @@ def finiteIdentityTraceAffineQuantumReadout :
         _ = dotProduct (star ψ) (1 *ᵥ ψ) :=
           finiteTrace_rankOne_mul 1 ψ
         _ = dotProduct (star ψ) ψ := by simp
+    change 0 ≤ Matrix.trace (Matrix.vecMulVec ψ (star ψ))
     rw [htrace, finitePureVector_dotProduct_eq_normSq]
     exact_mod_cast
       (Finset.sum_nonneg fun i hi => sq_nonneg (‖ψ i‖))
@@ -115,7 +118,10 @@ def finiteIdentityTraceAffineQuantumReadout :
         _ = dotProduct (star ψ) (1 *ᵥ ψ) :=
           finiteTrace_rankOne_mul 1 ψ
         _ = dotProduct (star ψ) ψ := by simp
+    change Matrix.trace (Matrix.vecMulVec ψ (star ψ)) ≤
+      dotProduct (star ψ) ψ
     rw [htrace]
+    exact le_rfl
 
 /-- The effect represented by the identity trace functional is the
 identity matrix. -/
@@ -124,7 +130,8 @@ theorem finiteAffineReadoutEffect_identityTrace :
       (1 : Matrix ι ι ℂ) := by
   ext i j
   simp [finiteAffineReadoutEffect,
-    finiteIdentityTraceAffineQuantumReadout, Matrix.trace]
+    finiteIdentityTraceAffineQuantumReadout, Matrix.trace,
+    Matrix.stdBasisMatrix]
 
 /-- Package the sum of a normalized family of density-domain
 readouts as a finite affine quantum readout. -/
@@ -139,7 +146,7 @@ def finiteDensityDomainAffineReadoutFamily_sumReadout
   star_compatible := by
     intro A
     simp only [finiteDensityDomainAffineReadoutFamily_sumFunctional,
-      map_sum]
+      map_sum, Finset.sum_apply]
     calc
       (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
           (R k) hn).functional Aᴴ) =
@@ -153,6 +160,8 @@ def finiteDensityDomainAffineReadoutFamily_sumReadout
             (R k) hn).functional A) := by simp
   pure_nonneg := by
     intro ψ
+    change 0 ≤ ∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+      (R k) hn).functional (Matrix.vecMulVec ψ (star ψ))
     apply Finset.sum_nonneg
     intro k hk
     exact (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
@@ -175,9 +184,10 @@ theorem finiteDensityDomainAffineReadoutFamily_effect_sum_eq_sumReadoutEffect
       finiteAffineReadoutEffect
         (finiteDensityDomainAffineReadoutFamily_sumReadout R hn hprob) := by
   ext i j
-  simp [finiteAffineReadoutEffect,
+  simp only [finiteAffineReadoutEffect,
     finiteDensityDomainAffineReadoutFamily_sumReadout,
-    finiteDensityDomainAffineReadoutFamily_sumFunctional]
+    finiteDensityDomainAffineReadoutFamily_sumFunctional,
+    Finset.sum_apply]
 
 /-- Completeness of the reconstructed effects. The equality on
 rank-one matrices is extended to all matrix units by
@@ -202,10 +212,14 @@ theorem finiteDensityDomainAffineReadoutFamily_effects_sum_eq_one
           finiteIdentityTraceAffineQuantumReadout
           (by
             intro ψ
+            change finiteDensityDomainAffineReadoutFamily_sumFunctional R hn
+              (Matrix.vecMulVec ψ (star ψ)) =
+              Matrix.trace (Matrix.vecMulVec ψ (star ψ))
             rw [finiteDensityDomainAffineReadoutFamily_sumFunctional_pure
               R hn hprob ψ]
-            change Matrix.trace (Matrix.vecMulVec ψ (star ψ)) =
-              dotProduct (star ψ) ψ
+            change dotProduct (star ψ) ψ =
+              Matrix.trace (Matrix.vecMulVec ψ (star ψ))
+            symm
             calc
               Matrix.trace (Matrix.vecMulVec ψ (star ψ)) =
                   Matrix.trace (Matrix.vecMulVec ψ (star ψ) * 1) := by simp
