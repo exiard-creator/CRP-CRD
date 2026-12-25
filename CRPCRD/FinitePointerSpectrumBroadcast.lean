@@ -420,12 +420,26 @@ theorem finiteSpectrumBroadcast_hadamard_posSemidef
     simp only [Matrix.hadamard_apply, Matrix.mul_apply,
       Matrix.conjTranspose_apply, E, hC, hD, star_mul]
     rw [Fintype.sum_prod_type]
-    rw [Finset.sum_comm]
-    apply Fintype.sum_congr
-    intro x
-    apply Fintype.sum_congr
-    intro y
-    ring
+    calc
+      (∑ x, star (C x i) * C x j) *
+          (∑ y, star (D y i) * D y j) =
+        ∑ x, (star (C x i) * C x j) *
+          (∑ y, star (D y i) * D y j) := by
+            rw [Finset.sum_mul]
+      _ = ∑ x, ∑ y,
+          (star (C x i) * C x j) * (star (D y i) * D y j) := by
+            apply Finset.sum_congr rfl
+            intro x hx
+            rw [Finset.mul_sum]
+      _ = ∑ y, ∑ x,
+          star (D (x, y).2 i) * star (C (x, y).1 i) *
+            (C (x, y).1 j * D (x, y).2 j) := by
+              rw [Finset.sum_comm]
+              apply Finset.sum_congr rfl
+              intro y hy
+              apply Finset.sum_congr rfl
+              intro x hx
+              ring
   rw [heq]
   exact hE
 
@@ -444,6 +458,8 @@ theorem finiteSpectrumBroadcastFragmentProduct_posSemidef
     intro s
     induction s using Finset.induction_on with
     | empty =>
+        change Matrix.PosSemidef
+          (fun a b => (∅ : Finset R).prod (fun x => L x a b))
         simp only [Finset.prod_empty]
         let B : Matrix Unit (K × (R → ι)) ℂ := fun _ _ => 1
         have hone :
@@ -453,9 +469,11 @@ theorem finiteSpectrumBroadcastFragmentProduct_posSemidef
         rw [hone]
         exact Matrix.posSemidef_conjTranspose_mul_self B
     | @insert r s hrs ih =>
+        change Matrix.PosSemidef
+          (fun a b => (insert r s).prod (fun x => L x a b))
         rw [Finset.prod_insert hrs]
         have hr := finiteSpectrumBroadcastFragmentLiftSum_posSemidef S r
-        simpa [Matrix.hadamard, Matrix.hadamard_apply, mul_comm] using
+        simpa [Matrix.hadamard, Matrix.hadamard_apply] using
           (finiteSpectrumBroadcast_hadamard_posSemidef _ _ hr ih)
   simpa [L] using hsum Finset.univ
 
@@ -493,7 +511,13 @@ theorem finiteSpectrumBroadcastGlobalMatrix_posSemidef
         (S.record r a.1).matrix (a.2 r) (b.2 r) := by
     classical
     unfold finiteSpectrumBroadcastFragmentLiftSum
-    simp [finiteSpectrumBroadcastBranchLift_apply, hab, eq_comm]
+    symm
+    apply Finset.sum_eq_single a.1
+    · simp [finiteSpectrumBroadcastBranchLift_apply, hab]
+    · intro k hk hka
+      simp [finiteSpectrumBroadcastBranchLift_apply, hka, eq_comm]
+    · intro hnot
+      exact (hnot (Finset.mem_univ _)).elim
   have heq :
       finiteSpectrumBroadcastGlobalMatrix S =
         Matrix.hadamard
