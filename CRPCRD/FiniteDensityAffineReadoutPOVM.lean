@@ -148,18 +148,9 @@ theorem finiteAffineReadoutEffect_identityTrace :
     simp [finiteAffineReadoutEffect,
       finiteIdentityTraceAffineQuantumReadout, Matrix.trace,
       Matrix.stdBasisMatrix]
-  · have hset : {x : ι | j = x ∧ i = x} = ∅ := by
-      ext x
-      change (j = x ∧ i = x) ↔ False
-      constructor
-      · rintro ⟨hjx, hix⟩
-        exact hij (hix.trans hjx.symm)
-      · intro hx
-        exact False.elim hx
-    rw [hset]
-    simp [finiteAffineReadoutEffect,
-      finiteIdentityTraceAffineQuantumReadout, Matrix.trace,
-      Matrix.stdBasisMatrix, hij]
+  · change Matrix.trace (Matrix.stdBasisMatrix j i 1) =
+      (1 : Matrix ι ι ℂ) i j
+    simp [Matrix.trace, Matrix.stdBasisMatrix, hij]
 
 /-- Package the sum of a normalized family of density-domain
 readouts as a finite affine quantum readout. -/
@@ -216,9 +207,13 @@ theorem finiteDensityDomainAffineReadoutFamily_effect_sum_eq_sumReadoutEffect
       finiteAffineReadoutEffect
         (finiteDensityDomainAffineReadoutFamily_sumReadout R hn hprob) := by
   ext i j
-  simp only [finiteAffineReadoutEffect, Finset.sum_apply,
-    finiteDensityDomainAffineReadoutFamily_sumReadout,
-    finiteDensityDomainAffineReadoutFamily_sumFunctional]
+  simp only [Matrix.sum_apply, finiteAffineReadoutEffect]
+  change
+    (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+      (R k) hn).functional (Matrix.stdBasisMatrix j i 1)) =
+      ∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+        (R k) hn).functional (Matrix.stdBasisMatrix j i 1)
+  rfl
 
 /-- Completeness of the reconstructed effects. The equality on
 rank-one matrices is extended to all matrix units by
