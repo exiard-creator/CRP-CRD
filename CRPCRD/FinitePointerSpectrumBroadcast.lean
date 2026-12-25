@@ -513,17 +513,19 @@ theorem finiteSpectrumBroadcastGlobalMatrix_posSemidef
       finiteSpectrumBroadcastFragmentLiftSum S r a b =
         (S.record r a.1).matrix (a.2 r) (b.2 r) := by
     classical
+    -- Expose the product coordinates: the branch-entry lemma is stated
+    -- on explicit pairs, and cannot rewrite abstract variables a and b.
+    rcases a with ⟨ka, xa⟩
+    rcases b with ⟨kb, xb⟩
     unfold finiteSpectrumBroadcastFragmentLiftSum
-    -- The target is an entry of a matrix-valued sum. Convert it to the
-    -- corresponding scalar sum before selecting the matching pointer block.
+    -- Convert the entry of the matrix-valued sum to a scalar sum.
     rw [Matrix.sum_apply]
-    rw [Fintype.sum_eq_single a.1]
-    · -- Evaluate the selected branch lift first; the pointer equality
-      -- then reduces its conditional entry to the local density entry.
+    rw [Fintype.sum_eq_single ka]
+    · -- The selected branch is the local matrix entry.
       rw [finiteSpectrumBroadcastBranchLift_apply]
       simp [hab]
     · intro k hka
-      -- Every nonselected pointer block is zero by the explicit entry formula.
+      -- A nonselected pointer label gives the zero branch entry.
       rw [finiteSpectrumBroadcastBranchLift_apply]
       simp [Ne.symm hka]
   have heq :
