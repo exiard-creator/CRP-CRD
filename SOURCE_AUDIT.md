@@ -3571,9 +3571,12 @@ factorization now expands the product of sums explicitly with
 indices before normalizing the scalar factors. The fragment-product
 induction now states its products with explicit `Finset.prod` terms
 before applying the insert decomposition, avoiding reliance on the
-binder presentation. The fragment-lift entry identity now selects the
-unique matching pointer label with `Finset.sum_eq_single`; all other
-branch terms vanish by the pointer-block condition. The three current
-error lines are marked `[x]`. These changes preserve all existing
+binder presentation. The fragment-lift entry identity now selects the unique
+matching pointer label with `Finset.sum_eq_single`; all other branch
+terms vanish by the pointer-block condition. The earlier use of
+`eq_comm` in a broad simp set had also reversed the outer equality,
+leaving the residual goal in the wrong direction. The revised proof
+avoids that global rewrite and uses `Ne.symm` only for the off-branch
+condition. The three current error lines are marked `[x]`. These changes preserve all existing
 definitions and theorem statements and add no hypotheses. The Lean
 build remains **unverified** until the user's next full build.
