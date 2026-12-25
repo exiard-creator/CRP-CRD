@@ -114,9 +114,7 @@ theorem finiteQubitPauliY_anticommute_Z
       -finiteQubitPauliZ site (finiteQubitPauliY site ψ) := by
   funext x
   by_cases h : x site
-  · have hback :
-        Function.update x site false = Function.update x site false := rfl
-    simp [finiteQubitPauliY, finiteQubitPauliZ, h, hback,
+  · simp [finiteQubitPauliY, finiteQubitPauliZ, h,
       Function.update_self]
   · simp [finiteQubitPauliY, finiteQubitPauliZ, h,
       Function.update_self]
