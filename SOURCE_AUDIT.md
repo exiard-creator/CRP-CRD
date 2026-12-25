@@ -2,12 +2,15 @@
 
 The user confirmed that the full local build passed after the
 product-sum repair at `790b283e348bb064444ba350746ff2fd6f9bd6eb`
-(Lean 4.19.0 / Mathlib 4.19.0). The subsequent global-positivity
-changes in `FinitePointerSpectrumBroadcast.lean` and this documentation
-update have not been built; the current source is **unverified** pending
-the user's next full build. The assistant did not run the build or
-GitHub Actions. Older dated entries below are historical snapshots
-and are superseded where they conflict with this current status.
+(Lean 4.19.0 / Mathlib 4.19.0). The next user build reported six errors
+in the global-positivity proof in `FinitePointerSpectrumBroadcast.lean`.
+The six source locations have been restructured and the six corresponding
+`error/error.md` lines marked `[x]`; this repair is **unverified**
+pending the next user-run full build. Do not treat the preceding
+successful build as verification of the current source. The assistant
+did not run the build or GitHub Actions. Older dated entries below are
+historical snapshots and are superseded where they conflict with this
+current status.
 
 ### Current Section 8.4 formalization status
 
@@ -3499,18 +3502,16 @@ conflict with this current status.
 
 ### Next selected finite formalization unit
 
-The next target is the global mixed spectrum-broadcast state in
-`FinitePointerSpectrumBroadcast.lean`. The current
-`FiniteSpectrumBroadcastGlobalDensity` structure takes positivity
-and trace-one as fields, so it assumes rather than derives the global
-density-state obligations from the local mixed records, orthogonal
-support projectors, and normalized branch weights. The next small
-unit is to derive the trace-one identity from those data, then tackle
-global positivity by an explicit finite tensor-product/Gram
-factorization. Until those proofs exist, the global mixed state is not
-claimed as derived from local data. This is the finite part of
-Theorem 8.28 / Proposition 8.29, not their unrestricted
-infinite-dimensional versions.
+The global mixed spectrum-broadcast state in
+`FinitePointerSpectrumBroadcast.lean` now derives both trace-one and
+positive semidefiniteness from the local mixed density matrices and
+normalized nonnegative branch weights. The caller supplies neither
+global conclusion as a field. The positive-semidefinite proof uses
+pointer-block congruence lifts, finite sums, a Gram-factor proof of the
+finite Schur product theorem, and a diagonal weight matrix. This remains
+a finite matrix result corresponding to the finite scope of Definition
+8.27 / Theorem 8.28; it is not the unrestricted infinite-dimensional
+claim or Proposition 8.29's pure-branching derivation.
 
 The older Section 8 batch notes below are retained as development
 history; this section is the authoritative current status.
@@ -3546,3 +3547,17 @@ lemma is proved by factoring both PSD matrices as Gram matrices via
 structure no longer asks the caller for a positivity field; its state
 constructor derives positivity and trace-one. No build was run for
 this change; it is **unverified** pending the user's next build.
+
+
+### Six-error global positivity repair (2026-12-25)
+
+The latest user-reported build identified six errors in the global
+positivity proof. The repair addresses each actual goal: the missing
+fragment argument to branch lifts; the reversed dummy-index order in
+the Gram double sum; the empty finite product; the insertion step for
+the fragment product (with a non-shadowing binder); the pointwise
+complex nonnegativity of branch weights; and the global entrywise
+identity for the diagonal pointer blocks. The six corresponding error
+lines in `error/error.md` are marked `[x]`. The current code has not
+been built and remains **unverified**. No other `error/` files were
+changed.
