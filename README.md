@@ -1616,3 +1616,16 @@ the matrix equality into an entrywise Fintype sum, then uses
 current error lines are marked `[x]`. No definitions, theorem
 statements, or assumptions were changed. The build remains
 **unverified** pending the user's next full build.
+
+
+### One-error follow-up (2026-12-25)
+
+The latest rebuild left one error in the fragment-lift entry proof. The
+actual target was an entry of a matrix-valued finite sum, while the failed
+`change` attempted to treat it as a finite sum of scalar entries. The proof
+now applies the Mathlib 4.19.0 theorem `Matrix.sum_apply` to perform that
+conversion explicitly, then isolates the unique matching pointer branch
+with `Fintype.sum_eq_single`. Exactly the one current diagnostic line in
+`error/error.md` is marked `[x]`. No definitions, theorem statements, or
+assumptions were changed. This repair is **unverified** until the user's
+next local build; no GitHub Actions run was started.
