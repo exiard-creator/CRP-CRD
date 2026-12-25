@@ -96,7 +96,7 @@ theorem finiteComplexCoordinateNormSq_sum_of_pairwise_orthogonal
         have hcross :
             finiteComplexCoordinateInner (v a) (∑ i ∈ s, v i) = 0 := by
           unfold finiteComplexCoordinateInner
-          simp_rw [Finset.mul_sum]
+          rw [Finset.mul_sum]
           rw [Finset.sum_comm]
           apply Finset.sum_eq_zero
           intro i hi
