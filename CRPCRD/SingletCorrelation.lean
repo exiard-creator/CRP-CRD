@@ -173,10 +173,14 @@ theorem pauliDirectionAction_product_formula
           Complex.I * (pauliDirectionAction (cross3 a b) ψ).2) := by
   rcases ψ with ⟨u, v⟩
   apply Prod.ext
-  · simp [pauliDirectionAction, dot3, cross3, Complex.I_sq]
+  · simp [pauliDirectionAction, dot3, cross3]
     ring_nf
-  · simp [pauliDirectionAction, dot3, cross3, Complex.I_sq]
+    simp only [Complex.I_sq]
+    ring
+  · simp [pauliDirectionAction, dot3, cross3]
     ring_nf
+    simp only [Complex.I_sq]
+    ring
 
 end
 
