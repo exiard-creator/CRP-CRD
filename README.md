@@ -15,10 +15,10 @@ the hypotheses and mathematical structures actually encoded in Lean.
 
 ## Current build status (2026-12-25)
 
-The user reports that the full local build completed successfully on
-the current `main` state, whose head at the time of the report was
-`4eb5bc947ee3212b454c347466612c148272a966` (Lean 4.19.0 / Mathlib
-4.19.0). The final line of `error/error.md` is
+The user reported a successful full local build on the pre-audit state
+at `4eb5bc947ee3212b454c347466612c148272a966` (Lean 4.19.0 / Mathlib
+4.19.0). Subsequent audit and proof commits are unverified pending the
+next user-run full build. The final line of `error/error.md` is
 `Build completed successfully.` This is a user-reported verification;
 the assistant did not run the build or GitHub Actions. Older dated
 entries below are historical snapshots and are superseded where they
@@ -34,20 +34,32 @@ conflict with this current status.
 **Explicit dimension restriction:** the affine-effect theorem and its POVM-family continuation take
 `hn : 0 < (Fintype.card ι : ℝ)`. It is passed explicitly to the extension and effect-reconstruction lemmas; it is not hidden inside `FiniteDensityDomainAffineReadout`. It is used to construct the maximally mixed reference state (I/\dim H). The paper's Theorem 8.17 says only “finite dimensional” and does not separately write a positive-dimension hypothesis. Thus the current Lean statement is explicitly restricted to nonzero finite dimension; this is a genuine scope restriction relative to the literal wording, not a proved consequence of the paper's written assumptions. It has not been silently removed or folded into the readout definition.
 
-### Next selected finite formalization unit
+### Current finite spectrum-broadcast construction status
 
-The next target is the global mixed spectrum-broadcast state in
-`FinitePointerSpectrumBroadcast.lean`. The current
-`FiniteSpectrumBroadcastGlobalDensity` structure takes positivity
-and trace-one as fields, so it assumes rather than derives the global
-density-state obligations from the local mixed records, orthogonal
-support projectors, and normalized branch weights. The next small
-unit is to derive the trace-one identity from those data, then tackle
-global positivity by an explicit finite tensor-product/Gram
-factorization. Until those proofs exist, the global mixed state is not
-claimed as derived from local data. This is the finite part of
-Theorem 8.28 / Proposition 8.29, not their unrestricted
-infinite-dimensional versions.
+In `FinitePointerSpectrumBroadcast.lean`, the trace-one identity for
+`finiteSpectrumBroadcastGlobalMatrix` is now proved directly from
+the local trace-one fields and normalized branch weights. The proof
+uses the finite product-of-sums identity to factor the sum over all
+fragment-coordinate assignments. The redundant `trace_one` field
+has been removed from `FiniteSpectrumBroadcastGlobalDensity`; the
+density-state constructor obtains trace-one from the theorem rather
+than accepting it as an input.
+
+Global positivity is still an explicit field of that structure. It
+has **not** yet been derived from the local mixed density matrices.
+Therefore the data-only construction of a global density state is
+still incomplete. The next unit is to prove positivity of the
+weighted product blocks, using the finite spectral decompositions of
+the local density matrices and a finite sum of rank-one positive
+matrices. Only after that theorem is proved can the remaining
+positivity field be removed and the state constructor depend solely
+on the local data.
+
+This is a finite-matrix version associated with Definition 8.27 and
+Theorem 8.28, with Proposition 8.29 providing the pure branching
+derivation. It is not an infinite-dimensional or general continuous
+spectrum-broadcast theorem. The code change is unverified pending the
+user's next Lean 4.19.0 / Mathlib 4.19.0 build.
 
 The older Section 8 batch notes below are retained as development
 history; this section is the authoritative current status.
@@ -1170,7 +1182,7 @@ The finite algebraic Proposition 8.23 extension, general mixed-state spectrum-br
 
 For Theorem 8.28, the same module defines finite spectrum-broadcast density data: arbitrary finite density matrices for every branch and fragment, normalized branch weights, and mutually orthogonal support projectors resolving identity on each fragment. It proves unit conditional readout probability and invariance of each mixed record under the nonselective local projective measurement. This is a fragmentwise finite mixed-state support formulation; it does not claim an infinite-dimensional result or construct a general tensor-product global state from the data. Proposition 8.29's full branching-unitary-to-spectrum-broadcast derivation for arbitrary mixed states remains open. Theorem 8.22's continuous-time unitary-group equivalence remains a separate analytic item. All additions remain unverified after baseline `ed97643`.
 
-The mixed-record extension also provides an explicit global matrix on the pointer label and all fragment coordinates. Its diagonal pointer blocks are the tensor products of the fragment density matrices, weighted by the branch probabilities; off-diagonal pointer blocks vanish. `FiniteSpectrumBroadcastGlobalDensity` packages positivity and trace-one as explicit obligations, so global positivity is not falsely claimed to follow automatically from the local record data.
+The mixed-record extension also provides an explicit global matrix on the pointer label and all fragment coordinates. Its diagonal pointer blocks are the tensor products of the fragment density matrices, weighted by the branch probabilities; off-diagonal pointer blocks vanish. `FiniteSpectrumBroadcastGlobalDensity` now requires only global positivity: trace-one is derived from the local density matrices and normalized branch weights. Global positivity is still not claimed to follow automatically from the local record data.
 
 
 ### §8 Proposition 8.23 — finite controlled interaction exponential (pending build)
