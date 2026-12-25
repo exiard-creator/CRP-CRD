@@ -71,3 +71,8 @@ Latest Muse rebuild of `4e86ed0` (2026-12-26): `SingletCorrelation` still passes
 
 
 Muse rebuild confirmation (2026-12-26, commit 7455bab): Muse reports both `FiniteOrthogonalVectorPythagoras` and `SingletCorrelation` build successfully (exit 0). The three Pythagoras diagnostics above are now marked `[x]`; the two SingletCorrelation diagnostics remain marked `[x]`. No recurrence was reported. The full 158-file `lake build` is still running on Muse's side, so repository-wide build status remains pending. Existing warnings in `SingletCorrelation` are linter warnings only.
+
+
+Final verification — full repository build (Muse, 2026-12-26)
+
+Muse reports that `lake build` completed successfully at Lean-code commit `7455bab`: all 158 project files built (`6809/6810 Built CRPCRD`), exit code 0, with zero errors. The two target modules had already passed individually, and the three Pythagoras diagnostics and two SingletCorrelation diagnostics are marked `[x]`. Warnings remain, but they did not prevent completion. The documentation-only commits through `8886bde` do not alter Lean source. This is the confirmed repository-wide build status as of 2026-12-26. No local build or GitHub Actions were run by ChatGPT.
