@@ -25,12 +25,12 @@ variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 
 /-- The complex-linear functional obtained by summing the
 complexifications of a finite family of density-domain readouts. -/
-def finiteDensityDomainAffineReadoutFamily_sumFunctional_positiveDim
+def finiteDensityDomainAffineReadoutFamily_sumFunctional_positiveDim_positiveDim
     (R : κ → FiniteDensityDomainAffineReadout ι)
     (hn : 0 < (Fintype.card ι : ℝ)) :
     Matrix ι ι ℂ →ₗ[ℂ] ℂ :=
   { toFun := fun A => ∑ k,
-      (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout_positiveDim
+      (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout_positiveDim_positiveDim
         (R k) hn).functional A
     map_add' := by
       intro A B
@@ -45,13 +45,13 @@ def finiteDensityDomainAffineReadoutFamily_sumFunctional_positiveDim
 /-- On every rank-one matrix, the sum functional is exactly the
 squared norm, provided the outcome probabilities sum to one on
 density matrices. -/
-theorem finiteDensityDomainAffineReadoutFamily_sumFunctional_pure_positiveDim
+theorem finiteDensityDomainAffineReadoutFamily_sumFunctional_positiveDim_pure_positiveDim_positiveDim
     (R : κ → FiniteDensityDomainAffineReadout ι)
     (hn : 0 < (Fintype.card ι : ℝ))
     (hprob : ∀ ρ : FiniteGeneralDensityState ι,
       (∑ k, (R k).value ρ) = 1)
     (ψ : ι → ℂ) :
-    finiteDensityDomainAffineReadoutFamily_sumFunctional_positiveDim R hn
+    finiteDensityDomainAffineReadoutFamily_sumFunctional_positiveDim_positiveDim R hn
       (Matrix.vecMulVec ψ (star ψ)) =
         dotProduct (star ψ) ψ := by
   by_cases hψ : ψ = 0
@@ -62,14 +62,14 @@ theorem finiteDensityDomainAffineReadoutFamily_sumFunctional_pure_positiveDim
       ext i j
       simp [Matrix.vecMulVec]
     rw [hzero]
-    simp [finiteDensityDomainAffineReadoutFamily_sumFunctional, dotProduct]
+    simp [finiteDensityDomainAffineReadoutFamily_sumFunctional_positiveDim, dotProduct]
   · let ρ := finitePureVector_rankOneDensityState ψ hψ
     have hscale := finitePureVector_rankOne_eq_normSq_smul_density ψ hψ
     have hsumDensity :
-        (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+        (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout_positiveDim
           (R k) hn).functional ρ.matrix) = (1 : ℂ) := by
       calc
-        (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+        (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout_positiveDim
             (R k) hn).functional ρ.matrix) =
             ∑ k, ((R k).value ρ : ℂ) := by
               apply Finset.sum_congr rfl
@@ -81,9 +81,9 @@ theorem finiteDensityDomainAffineReadoutFamily_sumFunctional_pure_positiveDim
         _ = 1 := by
           exact_mod_cast hprob ρ
     have hpure :
-        finiteDensityDomainAffineReadoutFamily_sumFunctional R hn
+        finiteDensityDomainAffineReadoutFamily_sumFunctional_positiveDim R hn
           (Matrix.vecMulVec ψ (star ψ)) = (finitePureVectorNormSq ψ : ℂ) := by
-      change (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+      change (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout_positiveDim
         (R k) hn).functional (Matrix.vecMulVec ψ (star ψ))) =
           (finitePureVectorNormSq ψ : ℂ)
       rw [hscale]
@@ -91,7 +91,7 @@ theorem finiteDensityDomainAffineReadoutFamily_sumFunctional_pure_positiveDim
       rw [← Finset.mul_sum, hsumDensity]
       simp
     calc
-      finiteDensityDomainAffineReadoutFamily_sumFunctional R hn
+      finiteDensityDomainAffineReadoutFamily_sumFunctional_positiveDim R hn
           (Matrix.vecMulVec ψ (star ψ)) = (finitePureVectorNormSq ψ : ℂ) := hpure
       _ = dotProduct (star ψ) ψ :=
         (finitePureVector_dotProduct_eq_normSq ψ).symm
@@ -164,64 +164,64 @@ theorem finiteAffineReadoutEffect_identityTrace :
 
 /-- Package the sum of a normalized family of density-domain
 readouts as a finite affine quantum readout. -/
-def finiteDensityDomainAffineReadoutFamily_sumReadout_positiveDim
+def finiteDensityDomainAffineReadoutFamily_sumReadout_positiveDim_positiveDim
     (R : κ → FiniteDensityDomainAffineReadout ι)
     (hn : 0 < (Fintype.card ι : ℝ))
     (hprob : ∀ ρ : FiniteGeneralDensityState ι,
       (∑ k, (R k).value ρ) = 1) :
     FiniteAffineQuantumReadout ι where
   functional :=
-    finiteDensityDomainAffineReadoutFamily_sumFunctional R hn
+    finiteDensityDomainAffineReadoutFamily_sumFunctional_positiveDim R hn
   star_compatible := by
     intro A
     change
-      (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+      (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout_positiveDim
         (R k) hn).functional Aᴴ) =
-        star (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+        star (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout_positiveDim
           (R k) hn).functional A)
     calc
-      (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+      (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout_positiveDim
           (R k) hn).functional Aᴴ) =
-          ∑ k, star ((finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+          ∑ k, star ((finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout_positiveDim
             (R k) hn).functional A) := by
               apply Finset.sum_congr rfl
               intro k hk
-              exact (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+              exact (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout_positiveDim
                 (R k) hn).star_compatible A
-      _ = star (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+      _ = star (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout_positiveDim
             (R k) hn).functional A) := by simp
   pure_nonneg := by
     intro ψ
-    change 0 ≤ finiteDensityDomainAffineReadoutFamily_sumFunctional
+    change 0 ≤ finiteDensityDomainAffineReadoutFamily_sumFunctional_positiveDim
       R hn (Matrix.vecMulVec ψ (star ψ))
-    simp only [finiteDensityDomainAffineReadoutFamily_sumFunctional]
+    simp only [finiteDensityDomainAffineReadoutFamily_sumFunctional_positiveDim]
     apply Finset.sum_nonneg
     intro k hk
-    exact (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+    exact (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout_positiveDim
       (R k) hn).pure_nonneg ψ
   pure_le_normSq := by
     intro ψ
-    rw [finiteDensityDomainAffineReadoutFamily_sumFunctional_pure_positiveDim
+    rw [finiteDensityDomainAffineReadoutFamily_sumFunctional_positiveDim_pure_positiveDim_positiveDim
       R hn hprob ψ]
 
 /-- The effects reconstructed from the individual outcomes sum to
 the effect reconstructed from the summed functional. -/
-theorem finiteDensityDomainAffineReadoutFamily_effect_sum_eq_sumReadoutEffect_positiveDim
+theorem finiteDensityDomainAffineReadoutFamily_effect_sum_eq_sumReadoutEffect_positiveDim_positiveDim
     (R : κ → FiniteDensityDomainAffineReadout ι)
     (hn : 0 < (Fintype.card ι : ℝ))
     (hprob : ∀ ρ : FiniteGeneralDensityState ι,
       (∑ k, (R k).value ρ) = 1) :
     (∑ k, finiteAffineReadoutEffect
-      (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+      (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout_positiveDim
         (R k) hn)) =
       finiteAffineReadoutEffect
-        (finiteDensityDomainAffineReadoutFamily_sumReadout_positiveDim R hn hprob) := by
+        (finiteDensityDomainAffineReadoutFamily_sumReadout_positiveDim_positiveDim R hn hprob) := by
   ext i j
   simp only [Matrix.sum_apply, finiteAffineReadoutEffect]
   change
-    (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+    (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout_positiveDim
       (R k) hn).functional (Matrix.stdBasisMatrix j i 1)) =
-      ∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+      ∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout_positiveDim
         (R k) hn).functional (Matrix.stdBasisMatrix j i 1)
   rfl
 
@@ -229,29 +229,29 @@ theorem finiteDensityDomainAffineReadoutFamily_effect_sum_eq_sumReadoutEffect_po
 rank-one matrices is extended to all matrix units by
 finiteMatrixUnit_polarization, through the existing pure-readout
 uniqueness theorem. -/
-theorem finiteDensityDomainAffineReadoutFamily_effects_sum_eq_one_positiveDim
+theorem finiteDensityDomainAffineReadoutFamily_effects_sum_eq_one_positiveDim_positiveDim
     (R : κ → FiniteDensityDomainAffineReadout ι)
     (hn : 0 < (Fintype.card ι : ℝ))
     (hprob : ∀ ρ : FiniteGeneralDensityState ι,
       (∑ k, (R k).value ρ) = 1) :
     (∑ k, finiteAffineReadoutEffect
-      (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+      (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout_positiveDim
         (R k) hn)) = (1 : Matrix ι ι ℂ) := by
-  rw [finiteDensityDomainAffineReadoutFamily_effect_sum_eq_sumReadoutEffect_positiveDim
+  rw [finiteDensityDomainAffineReadoutFamily_effect_sum_eq_sumReadoutEffect_positiveDim_positiveDim
     R hn hprob]
   calc
     finiteAffineReadoutEffect
-        (finiteDensityDomainAffineReadoutFamily_sumReadout R hn hprob) =
+        (finiteDensityDomainAffineReadoutFamily_sumReadout_positiveDim R hn hprob) =
       finiteAffineReadoutEffect finiteIdentityTraceAffineQuantumReadout :=
         finiteAffineReadoutEffect_unique_of_pure
-          (finiteDensityDomainAffineReadoutFamily_sumReadout R hn hprob)
+          (finiteDensityDomainAffineReadoutFamily_sumReadout_positiveDim R hn hprob)
           finiteIdentityTraceAffineQuantumReadout
           (by
             intro ψ
-            change finiteDensityDomainAffineReadoutFamily_sumFunctional R hn
+            change finiteDensityDomainAffineReadoutFamily_sumFunctional_positiveDim R hn
               (Matrix.vecMulVec ψ (star ψ)) =
               Matrix.trace (Matrix.vecMulVec ψ (star ψ))
-            rw [finiteDensityDomainAffineReadoutFamily_sumFunctional_pure
+            rw [finiteDensityDomainAffineReadoutFamily_sumFunctional_positiveDim_pure_positiveDim
               R hn hprob ψ]
             symm
             calc
@@ -273,15 +273,15 @@ def finiteDensityDomainAffineReadouts_toFiniteGeneralPOVM_positiveDim
     FiniteGeneralPOVM ι κ where
   effects := fun k =>
     finiteAffineReadoutEffect
-      (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+      (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout_positiveDim
         (R k) hn)
   effects_positive := by
     intro k
     exact finiteAffineReadoutEffect_posSemidef
-      (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+      (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout_positiveDim
         (R k) hn)
   normalized :=
-    finiteDensityDomainAffineReadoutFamily_effects_sum_eq_one_positiveDim
+    finiteDensityDomainAffineReadoutFamily_effects_sum_eq_one_positiveDim_positiveDim
       R hn hprob
 
 /-- A normalized family of affine density-domain readouts determines
