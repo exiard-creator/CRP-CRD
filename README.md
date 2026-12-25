@@ -15,17 +15,20 @@ the hypotheses and mathematical structures actually encoded in Lean.
 
 ## Current build status (2026-12-25)
 
-The user-reported build at `fcb07b2d396f80479009f740018bc8fa85178ceb`
-(Lean 4.19.0 / Mathlib 4.19.0) reports three remaining errors in
-`FinitePointerSpectrumBroadcast.lean` (Gram-sum expansion, finite-product
-insertion, and the selected branch term in the fragment-lift sum).
-The current repair restructures those three proofs and marks exactly
-those three error lines in `error/error.md`. This repair is
-**unverified** pending the next user-run full build. Do not treat the
-preceding successful build or earlier attempted repairs as verification
-of the current source. The assistant did not run the build or GitHub
-Actions. Older dated entries below are historical snapshots and are
-superseded where they conflict with this current status.
+The user-reported rebuild at `398767a84772c77246f02fc226c2ef56452cfbe5`
+reports three errors in `FinitePointerSpectrumBroadcast.lean`.
+The Gram-factor proof had swapped the two finite-sum indices after
+expanding the product, while the pair-index expansion uses the opposite
+order. The fragment-product induction retained a product-binder
+presentation that did not match the rewrite target. The fragment-lift
+entry proof applied a Finset-sum lemma to a matrix equality before
+reducing it to an entrywise Fintype sum. These three proof structures
+have been reworked; the corresponding three error lines in
+`error/error.md` are marked `[x]`. This repair is **unverified**
+pending the next user-run full build. The assistant did not run the
+build or GitHub Actions. Older dated entries below are historical
+snapshots and are superseded where they conflict with this current
+status.
 
 ### Current Section 8.4 formalization status
 
@@ -1596,3 +1599,20 @@ avoids that global rewrite and uses `Ne.symm` only for the off-branch
 condition. The three current error lines are marked `[x]`. These changes preserve all existing
 definitions and theorem statements and add no hypotheses. The Lean
 build remains **unverified** until the user's next full build.
+
+
+### Three-error follow-up (2026-12-25, second rebuild)
+
+The second rebuild showed that the previous proof rewrites had not
+matched the elaborated goals. In the Gram factorization, the product of
+sums is expanded and kept in the same outer/inner index order as
+`Fintype.sum_prod_type`; the previous `Finset.sum_comm` caused the
+residual reversed-order equality. The fragment product now establishes
+an explicit matrix identity with the Hadamard product, proving its
+entries directly by `Finset.prod_insert` instead of rewriting under
+the matrix-valued lambda. The fragment-lift entry proof first changes
+the matrix equality into an entrywise Fintype sum, then uses
+`Fintype.sum_eq_single` to isolate the unique pointer branch. The three
+current error lines are marked `[x]`. No definitions, theorem
+statements, or assumptions were changed. The build remains
+**unverified** pending the user's next full build.
