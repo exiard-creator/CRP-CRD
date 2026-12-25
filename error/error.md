@@ -1,33 +1,33 @@
 ✖ [6807/6809] Building CRPCRD.FiniteDensityAffineReadoutPOVM
 trace: .> LEAN_PATH=.\.\.lake/packages\Cli\.lake\build\lib\lean;.\.\.lake/packages\batteries\.lake\build\lib\lean;.\.\.lake/packages\Qq\.lake\build\lib\lean;.\.\.lake/packages\aesop\.lake\build\lib\lean;.\.\.lake/packages\proofwidgets\.lake\build\lib\lean;.\.\.lake/packages\importGraph\.lake\build\lib\lean;.\.\.lake/packages\LeanSearchClient\.lake\build\lib\lean;.\.\.lake/packages\plausible\.lake\build\lib\lean;.\.\.lake/packages\mathlib\.lake\build\lib\lean;.\.\.lake\build\lib\lean c:\Users\dien1\.elan\toolchains\leanprover--lean4---v4.19.0\bin\lean.exe .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean -R .\.\.\. -o .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineReadoutPOVM.olean -i .\.\.lake\build\lib\lean\CRPCRD\FiniteDensityAffineReadoutPOVM.ilean -c .\.\.lake\build\ir\CRPCRD\FiniteDensityAffineReadoutPOVM.c --json
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:49:4: 'change' tactic failed, pattern
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:49:4: 'change' tactic failed, pattern
   ∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout (R k) hn).functional 0 = 0
 is not definitionally equal to target
   (finiteDensityDomainAffineReadoutFamily_sumFunctional R hn) (Matrix.vecMulVec 0 (star 0)) = star 0 ⬝ᵥ 0
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:75:6: simp made no progress
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:124:4: no goals to be solved
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:130:28: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:75:6: simp made no progress
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:124:4: no goals to be solved
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:130:28: unsolved goals
 case a
 ι : Type u_1
 inst✝¹ : Fintype ι
 inst✝ : DecidableEq ι
 i j : ι
 ⊢ ↑{x | j = x ∧ i = x}.card = 1 i j
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:151:6: invalid 'calc' step, left-hand side is
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:151:6: invalid 'calc' step, left-hand side is
   ∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout (R k) hn).functional Aᴴ : ℂ
 but is expected to be
   (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout (R k) hn).functional) Aᴴ : ℂ
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:159:6: invalid 'calc' step, right-hand side is
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:159:6: invalid 'calc' step, right-hand side is
   star (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout (R k) hn).functional A) : ℂ
 but is expected to be
   star ((∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout (R k) hn).functional) A) : ℂ
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:163:4: 'change' tactic failed, pattern
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:163:4: 'change' tactic failed, pattern
   0 ≤
     ∑ k,
       (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout (R k) hn).functional (Matrix.vecMulVec ψ (star ψ))
 is not definitionally equal to target
   0 ≤ (finiteDensityDomainAffineReadoutFamily_sumFunctional R hn) (Matrix.vecMulVec ψ (star ψ))
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:185:74: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:185:74: unsolved goals
 case a
 ι : Type u_1
 inst✝³ : Fintype ι

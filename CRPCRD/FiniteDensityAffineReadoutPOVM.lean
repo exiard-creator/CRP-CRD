@@ -29,8 +29,17 @@ def finiteDensityDomainAffineReadoutFamily_sumFunctional
     (R : κ → FiniteDensityDomainAffineReadout ι)
     (hn : 0 < (Fintype.card ι : ℝ)) :
     Matrix ι ι ℂ →ₗ[ℂ] ℂ :=
-  ∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
-    (R k) hn).functional
+  { toFun := fun A => ∑ k,
+      (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+        (R k) hn).functional A
+    map_add' := by
+      intro A B
+      simp only [map_add]
+      exact Finset.sum_add_distrib
+    map_smul' := by
+      intro c A
+      simp only [map_smul, smul_eq_mul]
+      rw [← Finset.mul_sum] }
 
 /-- On every rank-one matrix, the sum functional is exactly the
 squared norm, provided the outcome probabilities sum to one on
@@ -47,8 +56,10 @@ theorem finiteDensityDomainAffineReadoutFamily_sumFunctional_pure
   by_cases hψ : ψ = 0
   · subst ψ
     change (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
-      (R k) hn).functional (0 : Matrix ι ι ℂ)) = 0
-    simp
+      (R k) hn).functional
+        (Matrix.vecMulVec (0 : ι → ℂ) (star (0 : ι → ℂ)))) =
+      dotProduct (star (0 : ι → ℂ)) (0 : ι → ℂ)
+    simp [Matrix.vecMulVec, dotProduct]
   · let ρ := finitePureVector_rankOneDensityState ψ hψ
     have hscale := finitePureVector_rankOne_eq_normSq_smul_density ψ hψ
     have hsumDensity :
@@ -72,8 +83,7 @@ theorem finiteDensityDomainAffineReadoutFamily_sumFunctional_pure
       rw [finiteDensityDomainAffineReadoutFamily_sumFunctional,
         hscale]
       simp only [map_smul, smul_eq_mul]
-      simp only [Finset.sum_apply]
-      rw [Finset.mul_sum, hsumDensity]
+      rw [← Finset.mul_sum, hsumDensity]
       simp
     calc
       finiteDensityDomainAffineReadoutFamily_sumFunctional R hn
@@ -121,7 +131,6 @@ def finiteIdentityTraceAffineQuantumReadout :
     change Matrix.trace (Matrix.vecMulVec ψ (star ψ)) ≤
       dotProduct (star ψ) ψ
     rw [htrace]
-    exact le_rfl
 
 /-- The effect represented by the identity trace functional is the
 identity matrix. -/
@@ -129,9 +138,10 @@ theorem finiteAffineReadoutEffect_identityTrace :
     finiteAffineReadoutEffect finiteIdentityTraceAffineQuantumReadout =
       (1 : Matrix ι ι ℂ) := by
   ext i j
-  simp [finiteAffineReadoutEffect,
-    finiteIdentityTraceAffineQuantumReadout, Matrix.trace,
-    Matrix.stdBasisMatrix]
+  by_cases hij : i = j <;>
+    simp [finiteAffineReadoutEffect,
+      finiteIdentityTraceAffineQuantumReadout, Matrix.trace,
+      Matrix.stdBasisMatrix, hij, eq_comm]
 
 /-- Package the sum of a normalized family of density-domain
 readouts as a finite affine quantum readout. -/
@@ -145,8 +155,7 @@ def finiteDensityDomainAffineReadoutFamily_sumReadout
     finiteDensityDomainAffineReadoutFamily_sumFunctional R hn
   star_compatible := by
     intro A
-    simp only [finiteDensityDomainAffineReadoutFamily_sumFunctional,
-      map_sum, Finset.sum_apply]
+    simp only [finiteDensityDomainAffineReadoutFamily_sumFunctional]
     calc
       (∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
           (R k) hn).functional Aᴴ) =
@@ -184,10 +193,13 @@ theorem finiteDensityDomainAffineReadoutFamily_effect_sum_eq_sumReadoutEffect
       finiteAffineReadoutEffect
         (finiteDensityDomainAffineReadoutFamily_sumReadout R hn hprob) := by
   ext i j
-  simp only [finiteAffineReadoutEffect,
-    finiteDensityDomainAffineReadoutFamily_sumReadout,
-    finiteDensityDomainAffineReadoutFamily_sumFunctional,
-    Finset.sum_apply]
+  change
+    (∑ k, finiteAffineReadoutEffect
+      (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+        (R k) hn) i j) =
+      ∑ k, (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout
+        (R k) hn).functional (Matrix.stdBasisMatrix j i 1)
+  simp [finiteAffineReadoutEffect]
 
 /-- Completeness of the reconstructed effects. The equality on
 rank-one matrices is extended to all matrix units by
@@ -217,8 +229,6 @@ theorem finiteDensityDomainAffineReadoutFamily_effects_sum_eq_one
               Matrix.trace (Matrix.vecMulVec ψ (star ψ))
             rw [finiteDensityDomainAffineReadoutFamily_sumFunctional_pure
               R hn hprob ψ]
-            change dotProduct (star ψ) ψ =
-              Matrix.trace (Matrix.vecMulVec ψ (star ψ))
             symm
             calc
               Matrix.trace (Matrix.vecMulVec ψ (star ψ)) =
