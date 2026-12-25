@@ -15,12 +15,11 @@ the hypotheses and mathematical structures actually encoded in Lean.
 
 ## Current build status (2026-12-25)
 
-The user reports that the full local Lean 4.19.0 / Mathlib 4.19.0
-build completed successfully before this dimension-zero update;
-`error/error.md` records `Build completed successfully.`
-The current dimension-zero completion and documentation changes are
-**UNVERIFIED** pending the user's next full build. No build or GitHub
-Actions were run for this update.
+The latest user-reported full local Lean 4.19.0 / Mathlib 4.19.0
+build (2026-12-25) reports one compiler error in
+`FiniteDensityAffineReadoutEffect.lean`. The current proof repair and
+documentation are **UNVERIFIED** pending the user's next full build.
+No build or GitHub Actions were run for this update.
 
 ### Positive-dimension premise removal (2026-12-25)
 
@@ -1673,3 +1672,19 @@ matcher expose those coordinates automatically. The proof now destructures
 both pairs before applying the branch-entry formula. The two existing error
 lines remain the only checked diagnostics. This is still a proof-only
 change; build remains **unverified**.
+
+
+### One-error density-affine effect repair (2026-12-25)
+
+The reported failure was a rewrite-target mismatch: the local equation
+`hQ : Q = ...` referred to a let-bound readout, but the elaborated goal
+had unfolded that alias inside `finiteAffineReadoutEffect`. The proof now
+states the equality directly for the public readout constructor, lifts
+it through `finiteAffineReadoutEffect` with `congrArg`, and rewrites the
+actual effect subexpression. The theorem statement, definitions,
+assumptions, and paper-facing conclusion are unchanged. The one compiler
+error line is marked `[x]`; no other `error/` file was changed. Build
+status is **UNVERIFIED** pending the user's full local build. No GitHub
+Actions were run. The source correspondence was checked against §8.4,
+Theorem 8.17 and Corollary 8.18, PDF p.17; this remains a finite-dimensional
+formalization, not the paper's infinite-dimensional or continuity claim.
