@@ -261,17 +261,55 @@ def finiteSpectrumBroadcastGlobalMatrix
         ∏ r, (S.record r a.1).matrix (a.2 r) (b.2 r)
     else 0
 
+/-- The trace of the global block-product matrix is one. This is
+derived from the normalized branch weights and the trace-one condition
+of each local mixed record; it is not a field supplied by the caller. -/
+theorem finiteSpectrumBroadcastGlobalMatrix_trace_one
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R) :
+    Matrix.trace (finiteSpectrumBroadcastGlobalMatrix S) = 1 := by
+  classical
+  have hfragment (k : K) :
+      (∑ x : R → ι, ∏ r,
+        (S.record r k).matrix (x r) (x r)) = 1 := by
+    calc
+      (∑ x : R → ι, ∏ r,
+          (S.record r k).matrix (x r) (x r)) =
+          ∏ r, ∑ i, (S.record r k).matrix i i := by
+            rw [← Fintype.prod_sum]
+      _ = 1 := by
+        simp [Matrix.trace, (S.record · k).trace_one]
+  calc
+    Matrix.trace (finiteSpectrumBroadcastGlobalMatrix S) =
+        ∑ k, ∑ x : R → ι,
+          (S.weight k : ℂ) *
+            ∏ r, (S.record r k).matrix (x r) (x r) := by
+      simp [Matrix.trace, finiteSpectrumBroadcastGlobalMatrix,
+        Fintype.sum_prod_type]
+    _ = ∑ k, (S.weight k : ℂ) *
+          (∑ x : R → ι,
+            ∏ r, (S.record r k).matrix (x r) (x r)) := by
+      apply Finset.sum_congr rfl
+      intro k hk
+      rw [← Finset.mul_sum]
+    _ = ∑ k, (S.weight k : ℂ) := by
+      apply Finset.sum_congr rfl
+      intro k hk
+      rw [hfragment k]
+      simp
+    _ = 1 := by
+      exact_mod_cast S.weight_sum_one
+
 /-- A finite-dimensional global density operator in spectrum-broadcast
-form. Positivity and normalization are explicit matrix-state
-obligations; the branch-block formula is fixed by the data above. -/
+form. Positivity remains an explicit obligation; normalization is
+derived from the local density records and normalized branch weights. -/
 structure FiniteSpectrumBroadcastGlobalDensity
     (K R : Type*) [Fintype K] [DecidableEq K]
     [Fintype R] [DecidableEq R] where
   data : FiniteSpectrumBroadcastDensityData (ι := ι) K R
   positive :
     Matrix.PosSemidef (finiteSpectrumBroadcastGlobalMatrix data)
-  trace_one :
-    Matrix.trace (finiteSpectrumBroadcastGlobalMatrix data) = 1
 
 /-- The global spectrum-broadcast matrix is a finite density state. -/
 def finiteSpectrumBroadcastGlobalDensityState
@@ -281,7 +319,7 @@ def finiteSpectrumBroadcastGlobalDensityState
     FiniteGeneralDensityState (K × (R → ι)) where
   matrix := finiteSpectrumBroadcastGlobalMatrix S.data
   positive := S.positive
-  trace_one := S.trace_one
+  trace_one := finiteSpectrumBroadcastGlobalMatrix_trace_one S.data
 
 /-- The global finite broadcast density matrix has no coherence
 between distinct pointer labels. -/
