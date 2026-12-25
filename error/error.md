@@ -58,6 +58,10 @@ u v : ℂ
         ↑(a 1) * ↑(b 1) * v +
       ↑(b 2) * v * ↑(a 2)
 error: Lean exited with code 1
+
+
+Latest Muse rebuild on `77cc06e` (2026-12-26): `SingletCorrelation` passed with linter warnings only. The three earlier `FiniteOrthogonalVectorPythagoras` diagnostics at 50:16, 58:31, and 99:19 are resolved, but the module is not yet complete: a new error at 98:10 reports that `change` cannot unfold `finiteComplexCoordinateInner` definitionally in the induction cross-term goal. Those three historical Pythagoras lines are deliberately not marked `[x]` until the whole module passes. The two SingletCorrelation diagnostics remain `[x]` because Muse confirmed that module passes. Current repair replaces the failed definitional `change` with explicit `unfold finiteComplexCoordinateInner`; this repair is pending Muse verification.
+
 Some required builds logged failures:
 - CRPCRD.FiniteOrthogonalVectorPythagoras
 - CRPCRD.SingletCorrelation
