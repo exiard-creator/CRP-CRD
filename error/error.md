@@ -5,7 +5,7 @@ warning: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:48:0: automatically 
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq κ] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:151:2: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:151:2: unsolved goals
 case neg
 ι : Type u_1
 inst✝¹ : Fintype ι
@@ -16,7 +16,7 @@ hset : {x | j = x ∧ i = x} = ∅
 ⊢ {x | j = x ∧ i = x} = ∅
 warning: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:193:4: 'change 0 ≤ finiteDensityDomainAffineReadoutFamily_sumFunctional R hn (Matrix.vecMulVec ψ (star ψ))' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:218:2: 'change' tactic failed, pattern
+[x] error: .\.\.\.\CRPCRD\FiniteDensityAffineReadoutPOVM.lean:218:2: 'change' tactic failed, pattern
   ∑ k,
       (finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout (R k) hn).functional
         (Matrix.stdBasisMatrix j i 1) =
