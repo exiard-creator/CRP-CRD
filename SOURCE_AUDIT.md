@@ -3509,3 +3509,16 @@ infinite-dimensional versions.
 
 The older Section 8 batch notes below are retained as development
 history; this section is the authoritative current status.
+
+### Latest spectrum-broadcast repair (2026-12-25)
+
+The latest user-reported Lean 4.19.0 build had one error in
+`FinitePointerSpectrumBroadcast.lean`, at the factorization of the
+finite sum over fragment-coordinate assignments. The original reverse
+rewrite did not match the target. The proof now instantiates
+`Fintype.prod_sum` with the explicit function
+`fun r i => (S.record r k).matrix i i` and applies the resulting equality
+symmetrically. This keeps the mathematical statement and all definitions
+unchanged. The corresponding error line in `error/error.md` is marked
+`[x]`. This repair is **unverified** until the user's next build; the
+remaining linter warnings in the supplied log were not build errors.
