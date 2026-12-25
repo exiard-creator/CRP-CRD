@@ -17,12 +17,15 @@ the hypotheses and mathematical structures actually encoded in Lean.
 
 The user confirmed that the full local build passed after the
 product-sum repair at `790b283e348bb064444ba350746ff2fd6f9bd6eb`
-(Lean 4.19.0 / Mathlib 4.19.0). The subsequent global-positivity
-changes in `FinitePointerSpectrumBroadcast.lean` and this documentation
-update have not been built; the current source is **unverified** pending
-the user's next full build. The assistant did not run the build or
-GitHub Actions. Older dated entries below are historical snapshots
-and are superseded where they conflict with this current status.
+(Lean 4.19.0 / Mathlib 4.19.0). The next user build reported six errors
+in the global-positivity proof in `FinitePointerSpectrumBroadcast.lean`.
+The six source locations have been restructured and the six corresponding
+`error/error.md` lines marked `[x]`; this repair is **unverified**
+pending the next user-run full build. Do not treat the preceding
+successful build as verification of the current source. The assistant
+did not run the build or GitHub Actions. Older dated entries below are
+historical snapshots and are superseded where they conflict with this
+current status.
 
 ### Current Section 8.4 formalization status
 
@@ -1196,7 +1199,7 @@ The finite algebraic Proposition 8.23 extension, general mixed-state spectrum-br
 
 For Theorem 8.28, the same module defines finite spectrum-broadcast density data: arbitrary finite density matrices for every branch and fragment, normalized branch weights, and mutually orthogonal support projectors for each fragment; the support projectors are not required to exhaust the fragment space. It proves unit conditional readout probability and invariance of each mixed record under the nonselective local projective measurement. This is a fragmentwise finite mixed-state support formulation; it does not claim an infinite-dimensional result or construct a general tensor-product global state from the data. Proposition 8.29's full branching-unitary-to-spectrum-broadcast derivation for arbitrary mixed states remains open. Theorem 8.22's continuous-time unitary-group equivalence remains a separate analytic item. All additions remain unverified after baseline `ed97643`.
 
-The mixed-record extension also provides an explicit global matrix on the pointer label and all fragment coordinates. Its diagonal pointer blocks are the tensor products of the fragment density matrices, weighted by the branch probabilities; off-diagonal pointer blocks vanish. `FiniteSpectrumBroadcastGlobalDensity` now requires only global positivity: trace-one is derived from the local density matrices and normalized branch weights. Global positivity is still not claimed to follow automatically from the local record data.
+The mixed-record extension also provides an explicit global matrix on the pointer label and all fragment coordinates. Its diagonal pointer blocks are the tensor products of the fragment density matrices, weighted by the branch probabilities; off-diagonal pointer blocks vanish. `FiniteSpectrumBroadcastGlobalDensity` now stores only the local data: both global positivity and trace-one are derived from the local density matrices and normalized branch weights. The positivity proof uses finite pointer-block congruence lifts, sums of positive matrices, a Gram-factor proof of the finite Schur product theorem, and the nonnegative diagonal branch-weight matrix. This is a finite-dimensional construction only.
 
 
 ### §8 Proposition 8.23 — finite controlled interaction exponential (pending build)
@@ -1559,3 +1562,18 @@ lemma is proved by factoring both PSD matrices as Gram matrices via
 structure no longer asks the caller for a positivity field; its state
 constructor derives positivity and trace-one. No build was run for
 this change; it is **unverified** pending the user's next build.
+
+
+### Six-error global positivity repair (2026-12-25)
+
+The latest user-reported build found six errors in
+`FinitePointerSpectrumBroadcast.lean`. The source has been restructured
+at all six sites: supply the missing fragment index to each branch lift;
+commute the two finite Gram sums explicitly; reduce the empty product
+before its Gram representation; use a distinct product binder and the
+finite product insertion identity; state pointer-weight nonnegativity
+pointwise over `ℂ`; and prove the diagonal-block entry identity through
+an explicit fragment-lift entry lemma. Exactly six matching error lines
+in `error/error.md` are marked `[x]`. These source changes are
+**unverified** until the next local Lean 4.19.0 / Mathlib 4.19.0 build.
+No other file under `error/` was changed.
