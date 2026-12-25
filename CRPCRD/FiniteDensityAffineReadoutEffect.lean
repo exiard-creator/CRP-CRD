@@ -200,11 +200,12 @@ theorem finiteDensityDomainAffineReadout_theorem_817
   have hn : 0 < (Fintype.card ι : ℝ) := by
     exact_mod_cast hnNat
   have hQ :
-      Q = finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout_positiveDim
-        R hn := by
-    dsimp [Q, finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout]
-    simp [hn]
-  rw [hQ]
+      finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout R =
+        finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout_positiveDim
+          R hn := by
+    simp [finiteDensityDomainAffineReadout_toFiniteAffineQuantumReadout, hn]
+  have hEffect := congrArg finiteAffineReadoutEffect hQ
+  rw [hEffect]
   exact (finiteDensityDomainAffineReadout_theorem_817_positiveDim R hn).1 ρ
 
 /-- Uniqueness of the effect matrix from its pure-vector readouts,
