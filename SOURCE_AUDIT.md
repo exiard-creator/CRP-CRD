@@ -3600,3 +3600,15 @@ the matrix equality into an entrywise Fintype sum, then uses
 current error lines are marked `[x]`. No definitions, theorem
 statements, or assumptions were changed. The build remains
 **unverified** pending the user's next full build.
+
+
+### One-error fragment-lift follow-up (2026-12-25)
+
+The remaining diagnostic was caused by a mismatch between a matrix-valued
+sum followed by entry evaluation and a scalar-valued sum of entries. The
+entry lemma now explicitly rewrites the former with `Matrix.sum_apply`
+(Mathlib 4.19.0, `Mathlib/Data/Matrix/Basic.lean`) before applying
+`Fintype.sum_eq_single`. This keeps the matrix-level definition and all
+statement-level assumptions unchanged. The single current error line is
+marked `[x]`; no other file under `error/` was modified. Build status:
+**unverified** pending the user's local build.
