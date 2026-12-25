@@ -420,7 +420,7 @@ theorem finiteSpectrumBroadcast_hadamard_posSemidef
     simp only [Matrix.hadamard_apply, Matrix.mul_apply,
       Matrix.conjTranspose_apply, E, hC, hD, star_mul]
     rw [Fintype.sum_prod_type]
-    rw [Fintype.sum_comm]
+    rw [Finset.sum_comm]
     apply Fintype.sum_congr
     intro x
     apply Fintype.sum_congr
@@ -494,7 +494,7 @@ theorem finiteSpectrumBroadcastGlobalMatrix_posSemidef
         (S.record r a.1).matrix (a.2 r) (b.2 r) := by
     classical
     unfold finiteSpectrumBroadcastFragmentLiftSum
-    simp [finiteSpectrumBroadcastBranchLift_apply, hab]
+    simp [finiteSpectrumBroadcastBranchLift_apply, hab, eq_comm]
   have heq :
       finiteSpectrumBroadcastGlobalMatrix S =
         Matrix.hadamard
