@@ -518,9 +518,14 @@ theorem finiteSpectrumBroadcastGlobalMatrix_posSemidef
     -- corresponding scalar sum before selecting the matching pointer block.
     rw [Matrix.sum_apply]
     rw [Fintype.sum_eq_single a.1]
-    · simp [finiteSpectrumBroadcastBranchLift_apply, hab]
+    · -- Evaluate the selected branch lift first; the pointer equality
+      -- then reduces its conditional entry to the local density entry.
+      rw [finiteSpectrumBroadcastBranchLift_apply]
+      simp [hab]
     · intro k hka
-      simp [finiteSpectrumBroadcastBranchLift_apply, Ne.symm hka]
+      -- Every nonselected pointer block is zero by the explicit entry formula.
+      rw [finiteSpectrumBroadcastBranchLift_apply]
+      simp [Ne.symm hka]
   have heq :
       finiteSpectrumBroadcastGlobalMatrix S =
         Matrix.hadamard
