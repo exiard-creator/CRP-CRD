@@ -1642,3 +1642,16 @@ uses the corresponding pointer equality or inequality. Exactly the two
 current diagnostics are marked `[x]` in `error/error.md`. No definitions,
 theorem statements, or assumptions changed. Build status remains
 **unverified** pending the user's local build; no Actions were run.
+
+
+### Pair-coordinate correction (2026-12-25)
+
+A deeper inspection of the two branch-entry goals identified why merely
+listing `finiteSpectrumBroadcastBranchLift_apply` for simplification was
+insufficient: that lemma is stated for explicit pair arguments `(l, x)`
+and `(m, y)`, whereas the proof goal used abstract pair variables `a`
+and `b`. Product eta is not a syntactic rewrite that lets the theorem
+matcher expose those coordinates automatically. The proof now destructures
+both pairs before applying the branch-entry formula. The two existing error
+lines remain the only checked diagnostics. This is still a proof-only
+change; build remains **unverified**.
