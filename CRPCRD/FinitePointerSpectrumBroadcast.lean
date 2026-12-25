@@ -173,8 +173,8 @@ structure FiniteSpectrumBroadcastDensityData
     (supportProjector r k)ᴴ = supportProjector r k
   support_orthogonal : ∀ r k l, k ≠ l →
     supportProjector r k * supportProjector r l = 0
-  support_complete : ∀ r,
-    ∑ k, supportProjector r k = 1
+  -- The projectors need not exhaust the fragment space; the orthogonal
+  -- complement can be represented as a residual measurement outcome.
   record_supported_left : ∀ r k,
     supportProjector r k * (record r k).matrix =
       (record r k).matrix
