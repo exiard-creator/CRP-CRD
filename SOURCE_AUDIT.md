@@ -1,16 +1,16 @@
 ## Current build status (2026-12-25)
 
-The user confirmed that the full local build passed after the
-product-sum repair at `790b283e348bb064444ba350746ff2fd6f9bd6eb`
-(Lean 4.19.0 / Mathlib 4.19.0). The next user build reported six errors
-in the global-positivity proof in `FinitePointerSpectrumBroadcast.lean`.
-The six source locations have been restructured and the six corresponding
-`error/error.md` lines marked `[x]`; this repair is **unverified**
-pending the next user-run full build. Do not treat the preceding
-successful build as verification of the current source. The assistant
-did not run the build or GitHub Actions. Older dated entries below are
-historical snapshots and are superseded where they conflict with this
-current status.
+The user-reported build at `fcb07b2d396f80479009f740018bc8fa85178ceb`
+(Lean 4.19.0 / Mathlib 4.19.0) reports three remaining errors in
+`FinitePointerSpectrumBroadcast.lean` (Gram-sum expansion, finite-product
+insertion, and the selected branch term in the fragment-lift sum).
+The current repair restructures those three proofs and marks exactly
+those three error lines in `error/error.md`. This repair is
+**unverified** pending the next user-run full build. Do not treat the
+preceding successful build or earlier attempted repairs as verification
+of the current source. The assistant did not run the build or GitHub
+Actions. Older dated entries below are historical snapshots and are
+superseded where they conflict with this current status.
 
 ### Current Section 8.4 formalization status
 
@@ -3561,3 +3561,19 @@ identity for the diagonal pointer blocks. The six corresponding error
 lines in `error/error.md` are marked `[x]`. The current code has not
 been built and remains **unverified**. No other `error/` files were
 changed.
+
+
+### Three-error follow-up (2026-12-25)
+
+The user-reported rebuild isolated three remaining goals. The Gram
+factorization now expands the product of sums explicitly with
+`Finset.sum_mul` and `Finset.mul_sum`, then swaps the two finite-sum
+indices before normalizing the scalar factors. The fragment-product
+induction now states its products with explicit `Finset.prod` terms
+before applying the insert decomposition, avoiding reliance on the
+binder presentation. The fragment-lift entry identity now selects the
+unique matching pointer label with `Finset.sum_eq_single`; all other
+branch terms vanish by the pointer-block condition. The three current
+error lines are marked `[x]`. These changes preserve all existing
+definitions and theorem statements and add no hypotheses. The Lean
+build remains **unverified** until the user's next full build.
