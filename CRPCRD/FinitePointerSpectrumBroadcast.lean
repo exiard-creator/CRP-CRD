@@ -448,7 +448,7 @@ theorem finiteSpectrumBroadcastFragmentProduct_posSemidef
     | @insert r s hrs ih =>
         rw [Finset.prod_insert hrs]
         have hr := finiteSpectrumBroadcastFragmentLiftSum_posSemidef S r
-        simpa [Matrix.hadamard, Matrix.hadamard_apply] using
+        simpa [Matrix.hadamard, Matrix.hadamard_apply, mul_comm] using
           (finiteSpectrumBroadcast_hadamard_posSemidef _ _ ih hr)
   simpa [L] using hsum Finset.univ
 
