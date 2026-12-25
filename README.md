@@ -1629,3 +1629,16 @@ with `Fintype.sum_eq_single`. Exactly the one current diagnostic line in
 `error/error.md` is marked `[x]`. No definitions, theorem statements, or
 assumptions were changed. This repair is **unverified** until the user's
 next local build; no GitHub Actions run was started.
+
+
+### Two-error follow-up (2026-12-25)
+
+The two remaining diagnostics were both in the fragment-lift entry proof.
+The selected branch was not reduced from its congruence-defined lift to the
+local matrix entry, and the nonselected branch was not reduced to zero.
+The proof now applies `finiteSpectrumBroadcastBranchLift_apply` explicitly
+in each branch after `Matrix.sum_apply` and `Fintype.sum_eq_single`, then
+uses the corresponding pointer equality or inequality. Exactly the two
+current diagnostics are marked `[x]` in `error/error.md`. No definitions,
+theorem statements, or assumptions changed. Build status remains
+**unverified** pending the user's local build; no Actions were run.
