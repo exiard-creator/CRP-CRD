@@ -63,8 +63,9 @@ theorem FiniteGeneralDensityState.card_pos
   letI : IsEmpty ι := Fintype.card_eq_zero_iff.mp hzero
   have htrace : Matrix.trace ρ.matrix = 0 := by
     simp [Matrix.trace]
-  rw [htrace] at ρ.trace_one
-  norm_num at ρ.trace_one
+  have htraceOne := ρ.trace_one
+  rw [htrace] at htraceOne
+  norm_num at htraceOne
 
 /-- A complex-linear extension of a scalar probability readout.
 The star law makes its restriction to Hermitian matrices real.
