@@ -95,7 +95,7 @@ theorem finiteComplexCoordinateNormSq_sum_of_pairwise_orthogonal
         intro hpair
         have hcross :
             finiteComplexCoordinateInner (v a) (∑ i ∈ s, v i) = 0 := by
-          change (∑ k, star (v a k) * (∑ i ∈ s, v i k)) = 0
+          unfold finiteComplexCoordinateInner
           simp_rw [Finset.mul_sum]
           rw [Finset.sum_comm]
           apply Finset.sum_eq_zero
