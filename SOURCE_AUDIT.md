@@ -3625,3 +3625,17 @@ uses `hab` for the selected pointer block and `hka` for the zero block.
 This is a proof-only change; the global state definition, hypotheses, and
 theorem statements are unchanged. Exactly two error lines are checked.
 No other `error/` file is changed. Build remains **unverified**.
+
+
+### Pair-coordinate root-cause correction (2026-12-25)
+
+The branch-entry simplification failure had a more specific cause than a
+missing simplification rule. `finiteSpectrumBroadcastBranchLift_apply`
+is formulated on explicit pair constructors, but the failed goal supplied
+abstract variables `a` and `b`. The simplifier could not match the theorem
+through the projections `a.1`, `a.2`, `b.1`, and `b.2`. The proof now
+cases both pair variables into their coordinates before invoking the entry
+lemma, then separates selected and nonselected pointer branches. No theorem
+or definition statement is changed. No analogous uses of this entry lemma
+exist elsewhere in the repository. The two current diagnostics are the
+only checked lines; build remains **unverified**.
