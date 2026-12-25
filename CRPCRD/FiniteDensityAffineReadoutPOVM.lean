@@ -156,10 +156,10 @@ theorem finiteAffineReadoutEffect_identityTrace :
       (∑ x : ι, (Matrix.stdBasisMatrix j i (1 : ℂ)) x x) = 0 := by
         apply Finset.sum_eq_zero
         intro x hx
-        simp only [Matrix.stdBasisMatrix]
-        split_ifs with h
+        change (if j = x ∧ i = x then (1 : ℂ) else 0) = 0
+        by_cases h : j = x ∧ i = x
         · exact False.elim (hij (h.2.trans h.1.symm))
-        · rfl
+        · simp [h]
       _ = (1 : Matrix ι ι ℂ) i j := by simp [hij]
 
 /-- Package the sum of a normalized family of density-domain
