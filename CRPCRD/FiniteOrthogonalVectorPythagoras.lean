@@ -97,7 +97,9 @@ theorem finiteComplexCoordinateNormSq_sum_of_pairwise_orthogonal
             finiteComplexCoordinateInner (v a) (∑ i ∈ s, v i) = 0 := by
           unfold finiteComplexCoordinateInner
           simp only [Finset.sum_apply]
-          rw [Finset.mul_sum]
+          -- The scalar product is inside the outer coordinate sum.  Rewrite
+          -- beneath that binder before exchanging the two summations.
+          simp_rw [Finset.mul_sum]
           rw [Finset.sum_comm]
           apply Finset.sum_eq_zero
           intro i hi
