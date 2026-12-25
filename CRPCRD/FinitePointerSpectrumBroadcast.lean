@@ -511,11 +511,10 @@ theorem finiteSpectrumBroadcastGlobalMatrix_posSemidef
         (S.record r a.1).matrix (a.2 r) (b.2 r) := by
     classical
     unfold finiteSpectrumBroadcastFragmentLiftSum
-    symm
     apply Finset.sum_eq_single a.1
     · simp [finiteSpectrumBroadcastBranchLift_apply, hab]
     · intro k hk hka
-      simp [finiteSpectrumBroadcastBranchLift_apply, hka, eq_comm]
+      simp [finiteSpectrumBroadcastBranchLift_apply, Ne.symm hka]
     · intro hnot
       exact (hnot (Finset.mem_univ _)).elim
   have heq :
