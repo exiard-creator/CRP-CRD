@@ -15,6 +15,33 @@ Exactly one error line is marked `[x]`. This proof-only repair is
 **unverified** pending the user's next Lean 4.19.0 / Mathlib 4.19.0
 build. No build or GitHub Actions were run.
 
+### Positive-dimension premise removal (2026-12-25)
+
+The user confirmed the preceding repository build passed. This change
+removes the independent positive-dimension premise from the public
+finite affine-effect theorem (Theorem 8.17) and the finite
+density-domain POVM constructor (Corollary 8.18). The supporting lemma
+`FiniteGeneralDensityState.card_pos` proves that any actual
+trace-one density state forces the finite index type to be nonempty:
+if its cardinality were zero, the trace would be the empty sum zero,
+contradicting trace one. When the index type is empty, the density-state
+domain is empty, the matrix and vector spaces are singletons, the
+complexified readout is the zero functional, and the effect/POVM
+statements are discharged in that zero-dimensional branch.
+
+The internal positive-dimensional affine-extension helpers retain an
+explicit `hn` because their construction uses the maximally mixed
+reference state `I / dim H`. The public theorems do not require this
+as an independent hypothesis: any density state in a goal supplies it
+via `FiniteGeneralDensityState.card_pos`, while zero dimension is
+handled separately. No premise is added to `FiniteDensityDomainAffineReadout`,
+and no theorem conclusion is weakened. This is a finite-dimensional
+completion only, not an infinite-dimensional or continuity theorem.
+The original paper's §8.4, Theorem 8.17 and Corollary 8.18 (PDF p.17)
+are the source correspondence. This change is **UNVERIFIED** pending
+the user's next local Lean 4.19.0 / Mathlib 4.19.0 build. No build or
+GitHub Actions were run.
+
 ### Current Section 8.4 formalization status
 
 - **Theorem 8.17 (finite, nonzero-dimensional case):** `FiniteDensityDomainAffineReadout` supplies only a real-valued function on finite density states, the binary affine law (53), and the probability bounds. The chain through `FiniteHermitianRealLinearReadout`, `FiniteHermitianReadoutComplexification`, `FiniteHermitianReadoutDensityAgreement`, and `FiniteDensityAffineReadoutEffect` constructs the real-linear Hermitian extension and complex-linear extension, proves star compatibility and pure-vector bounds, and reconstructs an effect (E) with (0\le E\le I), the trace representation on every density state, and uniqueness. This closes the finite-dimensional affine-density-to-effect route; it is not an infinite-dimensional or continuity theorem.
@@ -22,8 +49,7 @@ build. No build or GitHub Actions were run.
 - **Theorem 8.19:** `FiniteGeneralNaimarkIsometry.lean` bundles the square-root Kraus amplitude as a complex-linear isometry, constructs a fixed input-sector embedding and its restricted local isometry, extends it to a unitary equivalence on the finite enlarged coordinate space, and proves agreement on the embedded input and the per-outcome effect compression (K_k^\dagger K_k=E_k). The outcome-sector probability identity is also present. The implementation is a finite coordinate/direct-sum realization; it does not claim an infinite-dimensional dilation.
 - **Proposition 8.20:** `FiniteGeneralKrausInstrument.lean` treats arbitrary finite outcome and Kraus indices. It proves the effects sum to identity, selective and nonselective positivity, trace/probability identification, conditional density normalization for positive probability, trace preservation of the nonselective operation, and trace-nonincreasing outcome maps. Positivity is checked after every finite-dimensional ancilla amplification. `FiniteGeneralNaimarkIsometry.lean` also constructs the corresponding outcome × Kraus × system isometry, fixed-sector embedding, finite unitary extension, coordinate agreement, and the summed branch-effect/readout compression. The finite-dimensional algebraic content is represented; no infinite-dimensional trace-class claim is made.
 
-**Explicit dimension restriction:** the affine-effect theorem and its POVM-family continuation take
-`hn : 0 < (Fintype.card ι : ℝ)`. It is passed explicitly to the extension and effect-reconstruction lemmas; it is not hidden inside `FiniteDensityDomainAffineReadout`. It is used to construct the maximally mixed reference state (I/\dim H). The paper's Theorem 8.17 says only “finite dimensional” and does not separately write a positive-dimension hypothesis. Thus the current Lean statement is explicitly restricted to nonzero finite dimension; this is a genuine scope restriction relative to the literal wording, not a proved consequence of the paper's written assumptions. It has not been silently removed or folded into the readout definition.
+**Dimension-zero completion (Theorem 8.17 / Corollary 8.18):** the public affine-effect theorem and density-domain POVM constructor no longer take an independent positive-dimension premise. `FiniteGeneralDensityState.card_pos` proves that an actual trace-one density state forces `0 < Fintype.card ι`; in dimension zero, `Fintype.card_eq_zero_iff` gives `IsEmpty ι`, so the density-state domain is empty and every matrix/vector space indexed by ι is a singleton. The complexified readout is then the unique zero functional, the effect is the unique zero-dimensional matrix, and the POVM normalization is the equality of the empty-index identity with zero. The positive-dimensional affine-extension helpers still take `hn` internally because they use the maximally mixed reference state I/dim H; public theorems derive `hn` from an actual density state or dispatch the zero-dimensional case. Thus `hn` is no longer an independent assumption of the paper-facing claims, and it is not inserted into the readout definition.
 
 ### Current finite spectrum-broadcast construction status
 
