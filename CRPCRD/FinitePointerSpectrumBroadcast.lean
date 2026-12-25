@@ -514,9 +514,9 @@ theorem finiteSpectrumBroadcastGlobalMatrix_posSemidef
         (S.record r a.1).matrix (a.2 r) (b.2 r) := by
     classical
     unfold finiteSpectrumBroadcastFragmentLiftSum
-    change (∑ k : K,
-      finiteSpectrumBroadcastBranchLift (S.record r k).matrix r k a b) =
-        (S.record r a.1).matrix (a.2 r) (b.2 r)
+    -- The target is an entry of a matrix-valued sum. Convert it to the
+    -- corresponding scalar sum before selecting the matching pointer block.
+    rw [Matrix.sum_apply]
     rw [Fintype.sum_eq_single a.1]
     · simp [finiteSpectrumBroadcastBranchLift_apply, hab]
     · intro k hka
