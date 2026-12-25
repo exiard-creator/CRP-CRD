@@ -10,6 +10,15 @@ Complementary Relational Principle（CRP）および Complementary Relational Dy
 2. **Yoshida, “Omnidirectional Complementary Relational Dynamics: Sphere-Indexed Kernels, Gauge Transport, Memory, and Two-Turn Return” (2026年9月21日)**  
    DOI: [10.5281/zenodo.23114723](https://doi.org/10.5281/zenodo.23114723)
 
+## 論文LaTeXソース
+
+リポジトリの `paper/` に、UTF-8テキストとして読み取れるLaTeXソースを収録しています。
+
+- `paper/crp_crd_three_dimensional_closure.tex` — 189,717 bytes、4,871行。論文名、著者、表紙日付（2026年9月4日）、DOI（10.5281/zenodo.22313447）は、Library内の `crp_crd_three_dimensional_closure(1).pdf`（64ページ）と一致します。2部・26節の目次構成もPDFと一致し、定理等の構成と確認した範囲の主張・式は対応しています。
+- `paper/crp_crd_omnidirectional_relational_dynamics.tex` — 84,462 bytes、2,251行。論文名、著者、DOI（10.5281/zenodo.23114723）は、Library内の `crp_crd_omnidirectional_relational_dynamics.pdf`（31ページ）と一致し、16節の目次構成も対応しています。ただし**日付に不一致**があります。TeXソースは2026年10月3日、Library内PDFの表紙は2026年9月21日です。このため、当該TeXがそのPDFを生成した完全同一版であるとは確認できません。論文本文は変更していません。
+
+PDF表紙にもTeXソースにも版番号はありません。上記DOIと日付を識別情報として記録します。両TeXファイルはGitHub上で読み取れますが、どちらも条件付きで `phase_papers/common_phase_preamble.tex` を読み込む構成であり、このファイルは現在のリポジトリ内にありません。そのため、ソース本文の読取可能性と、リポジトリ単独でのXeLaTeXコンパイル可能性は別です。この照合はバイト単位のソース・PDF同一性や、全ての数学的主張の独立検証を保証するものではありません。
+
 ## 現在までに実装した形式化
 - `CRPCRD/FiniteOverlapGluing.lean` — 命題4.4に対応する有限添字の代数的形式化です。三重重なり上の遷移因子の合成則と基準パッチへのユニタリ条件から、すべての遷移因子を基準相対の局所フレーム因子で再構成し、有限遷移系が coboundary になること、対角遷移が恒等因子になること、逆向き遷移が互いに逆元になることを証明します。連続な開被覆、線束、位相的な貼り合わせ定理を構成したものではありません。
 - `CRPCRD/FiniteTwoDimensionalReturn.lean` — 定理13.4の2次元部分の座標モデルです。平面の向き付き面積座標が四分の一回転で不変であること、四分の一回転で固定される平面ベクトルがゼロに限られることから、面積座標から平面ベクトルへの同変写像がゼロ写像になることを証明します。定理13.4の高次元の非存在証明や3次元のHodge星による分類までは形式化していません。
