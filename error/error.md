@@ -10,7 +10,7 @@ warning: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:155:0: automatically
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq ε] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:524:4: unsolved goals
+[x] error: .\.\.\.\CRPCRD\FinitePointerSpectrumBroadcast.lean:524:4: unsolved goals
 case mk.mk
 ι : Type u_1
 inst✝⁵ : Fintype ι
