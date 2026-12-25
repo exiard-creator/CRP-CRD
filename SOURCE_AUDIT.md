@@ -3856,3 +3856,22 @@ The theorem and definitions are unchanged, and the explicit pairwise-orthogonali
 ### Full repository build — Muse verification (2026-12-26)
 
 Muse reports a successful full `lake build` for the Lean source at commit `7455bab`: all 158 files completed (`6809/6810 Built CRPCRD`), exit code 0, zero errors. Existing warnings remain and are non-fatal. The target modules `FiniteOrthogonalVectorPythagoras` and `SingletCorrelation` had each passed individually before the full build. The later `8886bde` commit contains only README, SOURCE_AUDIT, and `error/error.md` updates; no Lean source changed between the tested code and the current documentation state. The Pythagoras result remains a finite-coordinate vector-norm identity corresponding to §16, Proposition 16.3, equation (169), not the separate projector-range equivalence (168) or a continuous/general Hilbert-space theorem. The SingletCorrelation result remains the finite spinor algebraic identity associated with Proposition 16.4, not its full matrix-classification claim. This is verification reported by Muse; ChatGPT did not run a local build or GitHub Actions.
+
+
+### Theorem 8.14 — finite orthogonal-branch probability normalization
+
+`CRPCRD/FiniteProjectiveBornRule.lean` now proves that, for a finite
+family of pairwise orthogonal complex coordinate branch vectors whose
+sum is a normalized state, the real squared-amplitude weights are
+nonnegative and sum to one. The proof reuses the independently proved
+finite-coordinate Pythagoras identity and takes real parts; it adds no
+hypotheses beyond the explicit orthogonal decomposition and
+normalization used by this finite statement.
+
+This formalizes the orthogonal-branch normalization step in
+Theorem 8.14, equation (50). The branch vectors are supplied directly:
+the construction of branches as (P_k\psi) from a finite family of
+mutually orthogonal, complete projectors is not added here. Therefore
+this is not described as the full projective-measurement theorem, and
+it does not establish the arbitrary-Hilbert-space result. The new
+module is unverified pending Muse's Lean 4.19.0 build.
