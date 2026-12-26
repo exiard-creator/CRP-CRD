@@ -2019,6 +2019,107 @@ theorem finiteWeightedGraphP123SchrodingerPropagator_entry_bound
 
 
 
+/-- L² resolvent estimate for a finite weighted-graph Schrödinger
+operator with a pointwise lower bound on the total diagonal term.
+If c + Vᵢ ≥ μ > 0 at every vertex and
+(c I + V + L)x = f, then μ² ‖x‖₂² ≤ ‖f‖₂².
+
+**Assumptions:** finite vertex type Fin n; the existing symmetric,
+nonnegative weighted-graph structure; real c and μ with μ > 0;
+the explicit pointwise coercivity bound μ ≤ c + G.potential i;
+real fields x and f; and the coordinatewise equation
+c xᵢ + Vᵢ xᵢ + (Lx)ᵢ = fᵢ. No connectedness or positive lower
+edge-weight bound is required. The statement is conditional on x
+satisfying the equation and does not assert existence. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_l2_bound
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c μ : ℝ) (hμ : 0 < μ)
+    (hcoercive : ∀ i : Fin n, μ ≤ c + G.potential i)
+    (x f : Fin n → ℝ)
+    (hsolve : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i) :
+    μ ^ 2 * (∑ i, (x i) ^ 2) ≤ ∑ i, (f i) ^ 2 := by
+  classical
+  let S : ℝ := ∑ i, (x i) ^ 2
+  let P : ℝ := ∑ i, x i * f i
+  let F : ℝ := ∑ i, (f i) ^ 2
+  have hS : 0 ≤ S := by
+    dsimp [S]
+    exact Finset.sum_nonneg fun i hi => sq_nonneg (x i)
+  have hF : 0 ≤ F := by
+    dsimp [F]
+    exact Finset.sum_nonneg fun i hi => sq_nonneg (f i)
+  have hV : ∀ i : Fin n, μ - c ≤ G.potential i := by
+    intro i
+    linarith [hcoercive i]
+  have hquadratic :=
+    finiteWeightedGraphP123Schrodinger_quadratic_lower_bound
+      G (μ - c) hV x
+  have hinner (i : Fin n) :
+      G.potential i * x i +
+        finiteWeightedGraphP123LaplacianAction G x i =
+          f i - c * x i := by
+    linarith [hsolve i]
+  have hpair : μ * S ≤ P := by
+    have hrewrite :
+        (∑ i, x i *
+          (G.potential i * x i +
+            finiteWeightedGraphP123LaplacianAction G x i)) =
+          P - c * S := by
+      calc
+        (∑ i, x i *
+          (G.potential i * x i +
+            finiteWeightedGraphP123LaplacianAction G x i)) =
+            ∑ i, x i * (f i - c * x i) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              rw [hinner i]
+        _ = (∑ i, x i * f i) - (∑ i, c * (x i) ^ 2) := by
+              calc
+                (∑ i, x i * (f i - c * x i)) =
+                    ∑ i, (x i * f i - c * (x i) ^ 2) := by
+                      apply Finset.sum_congr rfl
+                      intro i hi
+                      ring
+                _ = (∑ i, x i * f i) -
+                    (∑ i, c * (x i) ^ 2) := by
+                      rw [Finset.sum_sub_distrib]
+        _ = P - c * S := by
+              dsimp [P, S]
+              congr 1
+              rw [Finset.mul_sum]
+              apply Finset.sum_congr rfl
+              intro i hi
+              ring
+    dsimp [S, P] at hquadratic ⊢
+    rw [hrewrite] at hquadratic
+    linarith
+  have hcs := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ x f
+  have hsquare : (μ * S) ^ 2 ≤ P ^ 2 := by
+    nlinarith [sq_nonneg (P - μ * S), sq_nonneg (P + μ * S),
+      mul_nonneg (le_of_lt hμ) hS, hpair]
+  have hquad : (μ * S) ^ 2 ≤ S * F := by
+    dsimp [S, P, F] at hsquare ⊢
+    nlinarith [hcs]
+  by_cases hSz : S = 0
+  · have hSzero : S = 0 := hSz
+    dsimp [S] at hSzero
+    have hleft : μ ^ 2 * (∑ i, (x i) ^ 2) = 0 := by
+      rw [hSzero]
+      ring
+    dsimp [F] at hF ⊢
+    linarith
+  · have hSpos : 0 < S := lt_of_le_of_ne hS (Ne.symm hSz)
+    by_contra hnot
+    have hbad : 0 < μ ^ 2 * S - F := by
+      dsimp [S, F] at hnot ⊢
+      linarith
+    have hprod := mul_pos hSpos hbad
+    nlinarith [hquad]
+
+
 /-- L² stability of the shifted finite weighted-graph resolvent.
 For c > 0, the Euclidean squared norm of a solution is bounded by
 the squared norm of its source divided by c². The proof combines the
