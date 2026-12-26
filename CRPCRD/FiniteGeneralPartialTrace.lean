@@ -1,4 +1,5 @@
 import Mathlib
+import CRPCRD.FiniteAffineQuantumReadout
 
 /-!
 # General finite partial trace over a discarded tensor factor
@@ -15,6 +16,8 @@ output as a finite density state. This is a finite matrix result only.
 -/
 
 namespace CRPCRD
+
+open scoped Matrix ComplexOrder
 
 noncomputable section
 
@@ -54,6 +57,46 @@ theorem finiteGeneralPartialTraceRight_trace
       Matrix.trace M := by
   simp only [Matrix.trace, Matrix.diag, finiteGeneralPartialTraceRight,
     Fintype.sum_prod_type]
+
+
+/-- Partial trace over a finite factor preserves positive
+semidefiniteness. The quadratic form is the finite sum of the
+quadratic forms of the vectors supported on each discarded
+coordinate. -/
+theorem finiteGeneralPartialTraceRight_posSemidef
+    (M : Matrix (A × D) (A × D) ℂ)
+    (hM : Matrix.PosSemidef M) :
+    Matrix.PosSemidef (finiteGeneralPartialTraceRight M) := by
+  refine ⟨?_, ?_⟩
+  · apply Matrix.IsHermitian.ext
+    intro a b
+    simp [finiteGeneralPartialTraceRight, hM.isHermitian.apply]
+  · intro x
+    let embed (z : D) : A × D → ℂ :=
+      fun p => if p.2 = z then x p.1 else 0
+    have hterm (z : D) :
+        0 ≤ dotProduct (star (embed z)) (M *ᵥ embed z) :=
+      hM.2 (embed z)
+    have hsum :
+        dotProduct (star x)
+            (finiteGeneralPartialTraceRight M *ᵥ x) =
+          ∑ z : D, dotProduct (star (embed z)) (M *ᵥ embed z) := by
+      simp [Matrix.mulVec, dotProduct, finiteGeneralPartialTraceRight,
+        embed, Finset.sum_mul, Finset.mul_sum, Finset.sum_comm,
+        Finset.sum_ite_eq', eq_comm]
+    rw [hsum]
+    exact Finset.sum_nonneg (fun z hz => hterm z)
+
+/-- Taking the partial trace of a finite density matrix produces
+another finite density matrix. This is a finite-dimensional result. -/
+def finiteGeneralPartialTraceRightDensity
+    (ρ : FiniteGeneralDensityState (A × D)) :
+    FiniteGeneralDensityState A where
+  matrix := finiteGeneralPartialTraceRight ρ.matrix
+  positive := finiteGeneralPartialTraceRight_posSemidef ρ.matrix ρ.positive
+  trace_one := by
+    rw [finiteGeneralPartialTraceRight_trace]
+    exact ρ.trace_one
 
 end
 
