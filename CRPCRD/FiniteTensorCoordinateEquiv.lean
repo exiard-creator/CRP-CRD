@@ -162,6 +162,7 @@ theorem finiteTensorInner_smul_left
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i hi
+  simp only [smul_eq_mul, star_mul]
   ring
 
 /-- The self-inner-product is a nonnegative real number. -/
@@ -218,8 +219,7 @@ theorem finiteTensorInner_self_eq_zero_iff
     change finitePairFunctionInner ι κ
       (finiteTensorCoordinateEquiv ι κ (0 : (ι → ℂ) ⊗[ℂ] (κ → ℂ)))
       (finiteTensorCoordinateEquiv ι κ (0 : (ι → ℂ) ⊗[ℂ] (κ → ℂ))) = 0
-    rw [(finiteTensorCoordinateEquiv ι κ).map_zero,
-      (finiteTensorCoordinateEquiv ι κ).map_zero]
+    rw [(finiteTensorCoordinateEquiv ι κ).map_zero]
     simp [finitePairFunctionInner]
 
 end CRPCRD
