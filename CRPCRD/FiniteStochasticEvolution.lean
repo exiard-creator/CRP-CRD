@@ -1004,8 +1004,8 @@ theorem finiteStochasticKernelDetailedBalance_dirichletForm_identity
           (∑ j, ∑ i, π j * K.weight i j * f i ^ 2) +
           (∑ j, ∑ i, π j * K.weight i j * f j ^ 2) -
             2 * (∑ j, ∑ i, π j * K.weight i j * (f i * f j)) := by
-              simp_rw [Finset.sum_sub_distrib, Finset.sum_add_distrib]
-              ring
+              simp_rw [Finset.sum_sub_distrib, Finset.sum_add_distrib,
+                Finset.mul_sum]
   have hLeft :
       2 * (∑ j, π j * f j *
           (f j - (∑ i, K.weight i j * f i))) =
