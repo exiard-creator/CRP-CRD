@@ -1097,5 +1097,40 @@ theorem finiteModeCoupling_implicitMidpoint_resolvent_forcing_energy_eq
   rw [hleft] at henergy
   exact henergy
 
+/-- Equality in finite heat-energy decay is characterized exactly by
+the absence of an initially active mode with positive spectral value.
+Zero-eigenvalue modes and zero-amplitude modes are precisely the
+modes that can carry no Dirichlet energy at any time. -/
+theorem finiteModeDirichletEnergy_heat_eq_iff_no_active_positive_mode
+    {n : ℕ} (κ t₁ t₂ : ℝ) (eigenvalue f : Fin n → ℝ)
+    (hκ : 0 < κ) (ht : t₁ < t₂)
+    (heigenvalue : ∀ i, 0 ≤ eigenvalue i) :
+    finiteModeDirichletEnergy eigenvalue
+        (finiteModeHeatEvolution κ t₂ eigenvalue f) =
+      finiteModeDirichletEnergy eigenvalue
+        (finiteModeHeatEvolution κ t₁ eigenvalue f) ↔
+      ∀ i, eigenvalue i = 0 ∨ f i = 0 := by
+  constructor
+  · intro heq
+    by_contra hnot
+    push_neg at hnot
+    obtain ⟨i, hneig, hnf⟩ := hnot
+    have heig : 0 < eigenvalue i :=
+      lt_of_le_of_ne (heigenvalue i) (Ne.symm hneig)
+    have hactive : ∃ j, 0 < eigenvalue j ∧ f j ≠ 0 :=
+      ⟨i, heig, hnf⟩
+    have hstrict :=
+      finiteModeDirichletEnergy_heat_strict
+        κ t₁ t₂ eigenvalue f hκ ht heigenvalue hactive
+    rw [heq] at hstrict
+    exact (lt_irrefl _ hstrict)
+  · intro hzero
+    unfold finiteModeDirichletEnergy
+    apply Finset.sum_congr rfl
+    intro i hi
+    rcases hzero i with hλ | hf
+    · simp [finiteModeHeatEvolution, hλ]
+    · simp [finiteModeHeatEvolution, hf]
+
 
 end CRPCRD.Omnidirectional
