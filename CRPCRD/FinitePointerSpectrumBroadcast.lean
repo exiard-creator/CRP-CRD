@@ -156,20 +156,20 @@ theorem finiteProductPointer_rankOne_eq_spectralProjector
         finiteProductPointerSpectralProjector, Matrix.vecMulVec_apply,
         Matrix.stdBasisMatrix]
       simp only [Matrix.of_apply]
-      simp only [if_pos (by simp)]
+      simp only [and_self, if_true]
       exact hdiag
     · have hvj : v j = 0 := hzero j hjk
       simp only [finiteProductPointerRankOneMatrix,
         finiteProductPointerSpectralProjector, Matrix.vecMulVec_apply,
         Matrix.stdBasisMatrix]
       simp only [Matrix.of_apply]
-      simp [hjk, hvj]
+      simp [Ne.symm hjk, hvj]
   · have hvi : v i = 0 := hzero i hik
     simp only [finiteProductPointerRankOneMatrix,
       finiteProductPointerSpectralProjector, Matrix.vecMulVec_apply,
       Matrix.stdBasisMatrix]
     simp only [Matrix.of_apply]
-    simp [hik, hvi]
+    simp [Ne.symm hik, hvi]
 
 /-- Finite controlled evolution data for a nondegenerate diagonal
 observable A and a finite self-adjoint environment coupling B. -/
