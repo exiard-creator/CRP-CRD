@@ -4932,3 +4932,21 @@ difference/boundary structure; none has been silently added.
 **UNVERIFIED:** the new Lean declaration and documentation have been
 pushed to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
 No GitHub Actions were run.
+
+
+## Theorem 8.6: finite compatible field-generator identity (2026-12-26)
+
+Added `CRPCRD.FiniteCompatibleFieldGenerator` and imported it from the
+root module. The theorem `finiteCompatibleFieldGenerator_second_order_identity`
+proves the finite-coordinate algebraic identity
+`J(Ω(J(Ω x))) = -Ω(Ω x)` from the stated complex-structure relation
+`J²=-1` and commutation `JΩ=ΩJ`. This is the finite operator identity
+behind the second-order wave-generator relation. It does not derive a
+continuum Laplacian, impose or infer a linear dispersion law, or establish
+Stone's theorem / a strongly continuous unitary group. The additional
+operator assumptions are exactly the finite counterparts of the stated
+compatibility hypotheses, not consequences of complementary-pair balance
+alone.
+
+**UNVERIFIED:** new finite field-generator module and root import; no
+GitHub Actions run.
