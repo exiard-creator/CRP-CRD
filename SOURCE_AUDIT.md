@@ -4427,3 +4427,28 @@ Clebsch--Gordan claim is made.
 The source change and this audit entry are **UNVERIFIED** pending
 Muse's Lean 4.19.0 / Mathlib 4.19.0 build. No local build or GitHub
 Actions were run.
+
+## §16 noncrossing singlet profile recovery: left-endpoint stage (2026-12-26)
+
+Following the successful build of the profile-injective triangular
+independence result, added
+`finiteQubitPerfectPairing_leftEndpoints_eq_of_profile_eq` in
+`FiniteQubitLadderOperators.lean`. It proves that equality of two
+perfect pairings' Dyck-prefix profiles forces equality of their
+left-endpoint sets. The proof factors through the already established
+profile-to-binary-word theorem and the equivalence between a zero bit
+and being a left endpoint.
+
+This is a concrete recovery step, but it is not yet injectivity of the
+noncrossing-pairing family: equal left-endpoint sets do not determine
+an arbitrary perfect matching. The remaining task is to prove that
+noncrossing forces the unique stack/LIFO partner assignment (or an
+equivalent first-return recursive reconstruction), then use it to
+show equality of partner maps and of the pairing structures. Until
+that step is formalized, the profile-injectivity hypothesis in the
+Catalan-family criterion remains unresolved.
+
+The new theorem and this audit entry are **UNVERIFIED** pending
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build. No continuous or
+infinite-dimensional statement is involved. No local build or
+GitHub Actions were run.
