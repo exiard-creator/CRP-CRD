@@ -1,3 +1,27 @@
+## Proposition 16.3: closure of two-outcome coarse-graining (2026-12-26)
+
+Added `finiteCoordinateProjector_merge` to
+`CRPCRD/FiniteProjectorRangeOrthogonality.lean`. The sum of two
+finite-coordinate projectors with mutually zero ordered products is
+again a self-adjoint idempotent projector. This formalizes closure of
+finite projective outcomes under merging two orthogonal outcomes.
+
+**Assumptions:** a finite complex coordinate space; two existing
+complex-linear projectors, each self-adjoint and idempotent; and both
+ordered products `P Q = 0` and `Q P = 0`. No state normalization,
+rank restriction, or completeness of a larger measurement is assumed.
+The two product assumptions are stated explicitly rather than hidden.
+
+**Scope:** a finite-dimensional algebraic closure result for two
+outcomes. It does not assert arbitrary-Hilbert-space, continuous
+spectrum, or infinite-outcome coarse-graining.
+
+**UNVERIFIED:** code pushed to `main` in commit `9754134`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## Proposition 16.3: finite projector-outcome coarse-graining (2026-12-26)
 
 Added `finiteCoordinateProjector_coarse_graining_weight` to
