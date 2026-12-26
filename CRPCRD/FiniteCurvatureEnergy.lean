@@ -304,8 +304,10 @@ theorem finiteCurvatureEnergy_explicitEuler_quantitative_dissipation
   have hgapSq :
       μ ^ 2 * ‖curvature‖ ^ 2 ≤
         ‖D.codifferential curvature‖ ^ 2 := by
-    nlinarith [norm_nonneg curvature,
-      norm_nonneg (D.codifferential curvature)]
+    have h1 : 0 ≤ μ * ‖curvature‖ :=
+      mul_nonneg (le_of_lt hμ) (norm_nonneg curvature)
+    have h2 := mul_le_mul hgap hgap h1 (norm_nonneg _)
+    nlinarith [h2]
   have hgapScaled := mul_le_mul_of_nonneg_left hgapSq
     (show 0 ≤ τ * η by positivity)
   nlinarith [henergy', hgapScaled, hstep]
