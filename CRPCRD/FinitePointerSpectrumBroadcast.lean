@@ -419,12 +419,13 @@ theorem finiteSpectrumBroadcastDensity_coarseGrained_readout
           exact hterm j
     _ = if k ∈ A then 1 else 0 := by
           by_cases hk : k ∈ A
-          · rw [Finset.sum_eq_single k]
+          · rw [if_pos hk, Finset.sum_eq_single k]
             · simp
             · intro j hj hjk
               simp [hjk]
             · simp [hk]
-          · apply Finset.sum_eq_zero
+          · rw [if_neg hk]
+            apply Finset.sum_eq_zero
             intro j hj
             have hjk : j ≠ k := by
               intro h
