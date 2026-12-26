@@ -1135,7 +1135,7 @@ theorem finiteWeightedGraphP123Laplacian_degree_upper_bound
             intro i hi
             exact mul_le_mul_of_nonneg_left (hdegree i) (sq_nonneg (x i))
       _ = D * (∑ i, (x i) ^ 2) := by
-            rw [Finset.sum_mul]
+            rw [← Finset.sum_mul]
             ring
   have hfirst :
       (∑ i, ∑ j, G.kappa i j * (x i) ^ 2) ≤
@@ -1200,9 +1200,16 @@ theorem finiteWeightedGraphP123Laplacian_degree_upper_bound
                 exact hpoint i j
       _ = 2 * (∑ i, ∑ j, G.kappa i j * (x i) ^ 2) +
           2 * (∑ i, ∑ j, G.kappa i j * (x j) ^ 2) := by
-            rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
-            rw [← Finset.mul_sum, ← Finset.mul_sum]
+            rw [Finset.sum_congr rfl
+              (g := fun i => (∑ j, 2 * G.kappa i j * (x i) ^ 2) +
+                ∑ j, 2 * G.kappa i j * (x j) ^ 2)
+              (fun i _ => Finset.sum_add_distrib)]
+            rw [Finset.sum_add_distrib]
             congr 1 <;> rw [← Finset.mul_sum]
+            · apply Finset.sum_congr rfl; intro i _
+              rw [← Finset.mul_sum]
+            · apply Finset.sum_congr rfl; intro i _
+              rw [← Finset.mul_sum]
   rw [finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy]
   have htotal :
       (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) ≤
