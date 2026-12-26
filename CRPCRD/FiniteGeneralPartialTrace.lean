@@ -10,9 +10,9 @@ linearity in the input matrix and preservation of the total matrix
 trace. Unlike the specialized branching modules, no pure-state,
 branch-orthogonality, or common-retained-record hypothesis is used.
 
-Positive-semidefinite preservation is deliberately not claimed in
-this unit; it remains the next positivity lemma needed to package the
-output as a finite density state. This is a finite matrix result only.
+The module also proves preservation of positive semidefiniteness and
+therefore packages the partial trace of a finite density matrix as a
+finite density matrix. This is a finite matrix result only.
 -/
 
 namespace CRPCRD
