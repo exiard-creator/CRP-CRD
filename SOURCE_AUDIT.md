@@ -4973,3 +4973,26 @@ identities are the exponent-two inner-product content only; no higher-power
 analogue is claimed.
 
 **UNVERIFIED:** new module and root import; no GitHub Actions run.
+
+
+## §22 Proposition 22.22: finite explicit-Euler energy monotonicity (2026-12-26)
+
+Added `finiteCurvatureEnergy_explicitEuler_nonincreasing` to
+`CRPCRD/FiniteCurvatureEnergy.lean`. In the existing finite real
+inner-product-space curvature model, with positive damping parameter
+and nonnegative explicit-Euler step, the theorem proves that the
+updated curvature norm-squared does not exceed its initial value if
+the stated one-step condition holds: the damping margin
+`τ * (η * ‖codifferential curvature‖^2 -
+(coupling^2 / η) * ‖source‖^2)` dominates the exact quadratic
+correction `τ^2 * ‖d(velocity)‖^2`.
+
+The step condition is explicit and state-dependent; it is a sufficient
+discrete dissipation condition, not an unconditional stability claim.
+The model still assumes the finite adjunction relation between
+`d` and `codifferential`. No differential forms on a manifold,
+boundary integration, continuum solution, or PDE energy inequality
+is proved by this addition.
+
+**UNVERIFIED:** Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
+No GitHub Actions were run.
