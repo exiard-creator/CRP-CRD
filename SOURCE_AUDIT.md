@@ -1,3 +1,40 @@
+## Theorem 24.1 finite degree and winding packages (2026-12-26)
+
+Added three finite-model declarations to
+`CRPCRD/FiniteTheorem24_1DiscretePackage.lean`:
+
+- Conclusion (e): `finiteTheorem24_1_same_type_degree_package` packages
+  the degree calculation that the Hodge complement of a two-form has
+  one-form degree exactly when (n=3), for (n\ge2). This is only
+  degree bookkeeping; the full SO(n)-natural primitive-free return-map
+  classification and the physical minimality premise remain outside
+  this finite package.
+- Conclusion (g): `finiteTheorem24_1_seven_dimensional_hodge_exclusion_package`
+  records that in dimension seven the Hodge complement degree is five,
+  not one. It does not formalize the exceptional G2 multiplication
+  structure or a classification of all seven-dimensional cross products.
+- Conclusion (i): `finiteTheorem24_1_finite_winding_package` reuses the
+  finite lifted-phase result that an endpoint-preserving perturbation
+  preserves its integer winding label. The endpoint condition is
+  explicit; this is not continuous homotopy invariance for a
+  circle-valued field or a nodal-line theorem.
+
+**UNVERIFIED:** these new declarations and their imports have not yet
+been checked by the Lean 4.19.0 / Mathlib 4.19.0 build. No local build
+or GitHub Actions were run.
+
+The substantive remaining Theorem 24.1 conclusion is (f): the
+transverse density--phase shear contribution to the curl of the
+covariant current. A faithful finite discrete version still needs a
+discrete product rule and compatible discrete exterior derivative/Hodge
+or cross-product identities; the existing commuting-difference
+`FiniteVectorCalculus` lemmas alone do not establish that current
+decomposition. The full continuous nodal/loop result in (i), and the
+full naturality/minimality classification in (e)/(g), also remain
+unformalized.
+
+---
+
 ## Theorem 24.1 finite cross-product closure clause (2026-12-26)
 
 Added `finiteTheorem24_1_cross_product_closure_package` to
