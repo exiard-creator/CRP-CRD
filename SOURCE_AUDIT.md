@@ -9806,3 +9806,32 @@ were run.
 
 ---
 
+
+## 強連結な有限確率核の不変状態の狭義正値性 (2026-12-27)
+
+Added `finiteStochasticKernel_invariantProbability_positive_of_stronglyConnected`
+to `CRPCRD/FiniteStochasticEvolution.lean`. It proves that every
+coordinate of an invariant probability state is strictly positive
+when the directed graph of positive transition weights is strongly
+connected. The proof first obtains one positive coordinate from
+normalization, then propagates positivity along each positive
+transition path using the invariance equation.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+`Fin n`; an invariant probability state; and directed reachability
+between every ordered pair, with an edge from a to b defined by
+`K.weight b a > 0`. No detailed balance, reversibility, self-loop,
+or a priori strict positivity of the invariant state is assumed.
+This is a finite discrete-time result.
+
+**Duplicate check:** checked the exact proposed declaration name and
+searched semantic variants for strict positivity of invariant
+probability coordinates under strong connectivity / irreducibility.
+The existing invariant-state uniqueness and detailed-balance
+existence/uniqueness theorems do not establish this general
+nonreversible positivity conclusion. No equivalent declaration was
+found.
+
+**UNVERIFIED:** code commit `1961cdc` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
+pending. No local build or GitHub Actions were run.
