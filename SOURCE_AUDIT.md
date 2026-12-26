@@ -856,9 +856,24 @@ commutation, represented in an abstract unital ring. It additionally
 proves that the correction vanishes when either party's two observables
 commute. This is the algebraic identity (180), with the tensor-product
 notation represented by multiplication of commuting cross-party
-operators. The norm estimates ‖[A₀,A₁]‖ ≤ 2 and ‖[B₀,B₁]‖ ≤ 2,
-the C*-algebra/self-adjoint operator-norm argument, and the resulting
-general 2√2 bound are not formalized.
+operators. The new theorem
+`finiteCHSHOperator_norm_le_two_sqrt_two` proves the general operator
+norm bound in a unital complex C⋆-algebra. It assumes only that each
+of the four binary observables is self-adjoint and squares to the
+identity, and that every A observable commutes with every B observable.
+The norm-one estimates are derived from self-adjointness and
+involutivity; the two commutator bounds are then derived from
+submultiplicativity and the triangle inequality, and the C⋆ identity
+converts the CHSH square identity into the 2√2 operator-norm bound.
+This applies to arbitrary finite-dimensional Hilbert-space
+representations of the tensor-product observables, without fixing
+dimension, basis, or a Pauli form. The theorem is stated in the
+commuting-representation algebraic form and does not construct the
+tensor-product algebra itself.
+
+The new theorem and this audit update are **UNVERIFIED** pending
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build. No local build or GitHub
+Actions were run.
 
 
 ### Remaining general/analytic quantum readout and measurement results
