@@ -1205,11 +1205,17 @@ theorem finiteWeightedGraphP123Laplacian_degree_upper_bound
                 ∑ j, 2 * G.kappa i j * (x j) ^ 2)
               (fun i _ => Finset.sum_add_distrib)]
             rw [Finset.sum_add_distrib]
-            congr 1 <;> rw [← Finset.mul_sum]
-            · apply Finset.sum_congr rfl; intro i _
+            congr 1
+            · rw [← Finset.mul_sum]
+              apply Finset.sum_congr rfl; intro i _
               rw [← Finset.mul_sum]
-            · apply Finset.sum_congr rfl; intro i _
+              apply Finset.sum_congr rfl; intro j _
+              ring
+            · rw [← Finset.mul_sum]
+              apply Finset.sum_congr rfl; intro i _
               rw [← Finset.mul_sum]
+              apply Finset.sum_congr rfl; intro j _
+              ring
   rw [finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy]
   have htotal :
       (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) ≤
