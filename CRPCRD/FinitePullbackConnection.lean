@@ -398,6 +398,31 @@ theorem discretePathIntegral_reverse
       ring
 
 
+
+
+/-- The U(1) holonomy of the reversed finite path is the
+multiplicative inverse of the forward holonomy, expressed without
+assuming that the holonomy is nonzero separately. -/
+theorem discretePathHolonomy_reverse_mul
+    {V : Type*} (A : DiscreteConnection V)
+    (hA : ∀ x y, A y x = -A x y)
+    (start : V) (vertices : List V) :
+    discretePathHolonomy A
+        (discretePathEndpoint start vertices)
+        (discretePathReverseVertices start vertices) *
+      discretePathHolonomy A start vertices = 1 := by
+  unfold discretePathHolonomy
+  rw [discretePathIntegral_reverse A hA]
+  rw [← Complex.exp_add]
+  have hsum :
+      Complex.I *
+          ((-discretePathIntegral A start vertices : ℝ) : ℂ) +
+        Complex.I * (discretePathIntegral A start vertices : ℂ) = 0 := by
+    push_cast
+    ring
+  rw [hsum]
+  simp
+
 /-- A path followed by its reverse is a closed path with zero
 additive transport for an antisymmetric edge connection. -/
 theorem discretePathIntegral_roundtrip
