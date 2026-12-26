@@ -1,3 +1,28 @@
+## §12: 有限重み付きグラフ resolvent の解の一意性 (2026-12-27)
+
+Added `finiteWeightedGraphP123Laplacian_resolvent_unique` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For a fixed source
+and a strictly positive shift, any two real fields satisfying the
+same finite weighted-graph resolvent equation are equal. The proof
+applies the discrete positivity-preservation result to the difference
+in both orders.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative graph weights; `c > 0`; and two candidate fields
+satisfying the same coordinatewise equation. No connectedness or
+uniform positive lower edge-weight bound is needed. This is
+conditional uniqueness only; no existence claim is made.
+
+**Scope:** injectivity of the shifted finite weighted-graph
+resolvent on real fields. No infinite-dimensional or continuum
+operator result is claimed.
+
+**UNVERIFIED:** code and this audit entry pushed to `main`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## §12: 有限連結重み付きグラフ resolvent の厳密正値性 (2026-12-26)
 
 Added `finiteWeightedGraphP123Laplacian_resolvent_pos_of_connected`
