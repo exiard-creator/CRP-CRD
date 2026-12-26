@@ -235,11 +235,7 @@ theorem finiteDensityDomainAffineReadout_finiteWeightedSum
         rw [finiteDensityWeightedReadoutSum_castSucc]
         rw [← hEraseReadout]
         simpa [q] using hstep
-
 end
-
-end CRPCRD
-
 
 /-- An affine readout preserves every normalized nonnegative finite
 weighted mixture indexed by an arbitrary finite type. This removes
@@ -250,6 +246,7 @@ along a finite equivalence.
 whose finite sum is one; and a density state at each index. The
 readout satisfies the existing binary affine law. -/
 theorem finiteDensityDomainAffineReadout_finiteWeightedMixture
+    {ι : Type*} [Fintype ι] [DecidableEq ι]
     {κ : Type*} [Fintype κ] [DecidableEq κ]
     (R : FiniteDensityDomainAffineReadout ι)
     (w : κ → ℝ) (ρ : κ → FiniteGeneralDensityState ι)
@@ -286,3 +283,5 @@ theorem finiteDensityDomainAffineReadout_finiteWeightedMixture
       simpa [w', ρ'] using
         (Equiv.sum_comp e.symm
           (fun k => w k * R.value (ρ k)))
+
+end CRPCRD
