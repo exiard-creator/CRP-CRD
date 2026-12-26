@@ -5433,6 +5433,8 @@ theorem finiteQubitPerfectPairingSinglet_mem_middleWeightInfinitesimalInvariant
     finiteQubitLadderH_perfectPairingSinglet P⟩
 
 
+attribute [irreducible] finiteQubitMiddleWeightInfinitesimalInvariantSubspace
+
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 400000 in
 
