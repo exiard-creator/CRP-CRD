@@ -205,6 +205,34 @@ theorem finiteGeneralPartialTraceRight_bimodule
   rw [Finset.sum_comm]
 
 
+/-- The reduced state reproduces every expectation value of an
+observable acting only on the retained factor. Equivalently, measuring
+L on the retained subsystem before discarding D gives the same
+unnormalized trace statistic as measuring L on the partial trace.
+This identity holds for every finite complex matrix M and observable
+L, without positivity, Hermiticity, or trace-one assumptions. -/
+theorem finiteGeneralPartialTraceRight_local_expectation
+    (L : Matrix A A ℂ) (M : Matrix (A × D) (A × D) ℂ) :
+    Matrix.trace (L * finiteGeneralPartialTraceRight M) =
+      Matrix.trace (finiteGeneralPartialTraceRight_lift L * M) := by
+  have h := finiteGeneralPartialTraceRight_bimodule
+    (A := A) (D := D) L (1 : Matrix A A ℂ) M
+  have hId :
+      finiteGeneralPartialTraceRight_lift (1 : Matrix A A ℂ) =
+        (1 : Matrix (A × D) (A × D) ℂ) := by
+    ext p q
+    simp [finiteGeneralPartialTraceRight_lift]
+  rw [hId, Matrix.mul_one] at h
+  calc
+    Matrix.trace (L * finiteGeneralPartialTraceRight M) =
+        Matrix.trace
+          (finiteGeneralPartialTraceRight
+            (finiteGeneralPartialTraceRight_lift L * M)) := by
+              rw [← h]
+    _ = Matrix.trace (finiteGeneralPartialTraceRight_lift L * M) := by
+          rw [finiteGeneralPartialTraceRight_trace]
+
+
 end
 
 end CRPCRD
