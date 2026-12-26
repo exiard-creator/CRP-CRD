@@ -1,5 +1,6 @@
 import Mathlib
 import CRPCRD.FiniteHermitianCurrent
+import CRPCRD.PairExchange
 
 /-!
 # Finite discrete component of Theorem 24.1
@@ -41,5 +42,24 @@ theorem finiteTheorem24_1_continuity_package
   · exact finiteHermitianCurrent_total_divergence_zero H ψ hH
   · intro S
     exact finiteQuantumDensityRate_eq_neg_boundaryFlux H ψ hH S
+
+/-- Finite-coordinate package for conclusion (b) of Theorem 24.1.
+
+The oriented quarter-turn on the real pair plane squares to minus the
+identity, preserves the positive pair norm, has determinant one, and
+agrees with multiplication by the imaginary unit under the pair-to-complex
+identification. This is the exact two-dimensional coordinate model; it
+does not derive the orientation or exchange postulates from a static pair.
+-/
+theorem finiteTheorem24_1_complex_structure_package
+    (x : RealPair) :
+    pairExchange (pairExchange x) = -x ∧
+    pairNormSq (pairExchange x) = pairNormSq x ∧
+    pairJMatrix 0 0 * pairJMatrix 1 1 -
+      pairJMatrix 0 1 * pairJMatrix 1 0 = 1 ∧
+    pairToComplex (pairExchange x) =
+      Complex.I * pairToComplex x := by
+  exact ⟨pairExchange_square x, pairExchange_normSq x,
+    pairJMatrix_det, pairExchange_complexCorrespondence x⟩
 
 end CRPCRD
