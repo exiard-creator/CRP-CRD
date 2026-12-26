@@ -450,4 +450,33 @@ theorem equivariant_bivector4_map_eq_zero
   rw [hb]
   simp [h01b, h02b, h03b, h12b, h13b, h23b]
 
+
+/-! UNVERIFIED: this finite-coordinate corollary is pending Muse validation. -/
+
+/-- The bilinear alternating return map obtained from a linear map on
+the six-coordinate bivector model vanishes if it is equivariant under
+the six coordinate-plane quarter-turns. The equivariance assumptions
+are only for the six explicitly listed coordinate-plane rotations;
+this theorem makes no claim about arbitrary rotations. -/
+theorem coordinate_equivariant_alternating_bilinear_return_eq_zero
+    (T : Bivector4 →ₗ[ℝ] Vec4)
+    (h01 : ∀ u v, T (wedge4 (quarterTurn4_01 u) (quarterTurn4_01 v)) =
+      quarterTurn4_01 (T (wedge4 u v)))
+    (h02 : ∀ u v, T (wedge4 (quarterTurn4_02 u) (quarterTurn4_02 v)) =
+      quarterTurn4_02 (T (wedge4 u v)))
+    (h03 : ∀ u v, T (wedge4 (quarterTurn4_03 u) (quarterTurn4_03 v)) =
+      quarterTurn4_03 (T (wedge4 u v)))
+    (h12 : ∀ u v, T (wedge4 (quarterTurn4_12 u) (quarterTurn4_12 v)) =
+      quarterTurn4_12 (T (wedge4 u v)))
+    (h13 : ∀ u v, T (wedge4 (quarterTurn4_13 u) (quarterTurn4_13 v)) =
+      quarterTurn4_13 (T (wedge4 u v)))
+    (h23 : ∀ u v, T (wedge4 (quarterTurn4_23 u) (quarterTurn4_23 v)) =
+      quarterTurn4_23 (T (wedge4 u v))) :
+    (fun u v => T (wedge4 u v)) = 0 := by
+  have hT : T = 0 :=
+    equivariant_bivector4_map_eq_zero T h01 h02 h03 h12 h13 h23
+  funext u
+  funext v
+  simp [hT]
+
 end CRPCRD.SpatialClosure
