@@ -155,17 +155,20 @@ theorem finiteProductPointer_rankOne_eq_spectralProjector
       simp only [finiteProductPointerRankOneMatrix,
         finiteProductPointerSpectralProjector, Matrix.vecMulVec_apply,
         Matrix.stdBasisMatrix]
-      show v k * star (v k) = 1
+      simp only [Matrix.of_apply]
+      simp
       exact hdiag
     · have hvj : v j = 0 := hzero j hjk
       simp only [finiteProductPointerRankOneMatrix,
         finiteProductPointerSpectralProjector, Matrix.vecMulVec_apply,
         Matrix.stdBasisMatrix]
+      simp only [Matrix.of_apply]
       simp [hjk, hvj]
   · have hvi : v i = 0 := hzero i hik
     simp only [finiteProductPointerRankOneMatrix,
       finiteProductPointerSpectralProjector, Matrix.vecMulVec_apply,
       Matrix.stdBasisMatrix]
+    simp only [Matrix.of_apply]
     simp [hik, hvi]
 
 /-- Finite controlled evolution data for a nondegenerate diagonal
