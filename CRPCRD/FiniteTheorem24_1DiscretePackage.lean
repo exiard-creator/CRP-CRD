@@ -1,6 +1,7 @@
 import Mathlib
 import CRPCRD.FiniteHermitianCurrent
 import CRPCRD.PairExchange
+import CRPCRD.FiniteGaugeCovariantDerivative
 
 /-!
 # Finite discrete component of Theorem 24.1
@@ -61,5 +62,43 @@ theorem finiteTheorem24_1_complex_structure_package
       Complex.I * pairToComplex x := by
   exact ⟨pairExchange_square x, pairExchange_normSq x,
     pairJMatrix_det, pairExchange_complexCorrespondence x⟩
+
+
+/-- Finite discrete package for conclusion (c) of Theorem 24.1.
+
+On a finite vertex set, a vertex-dependent phase transforms the
+link-covariant difference by the phase at its target. The oriented
+real/imaginary wedge of two such differences is invariant. No additional
+hypothesis is imposed: the unit-modulus identity follows from the
+definition of the exponential phase. -/
+theorem finiteTheorem24_1_gauge_covariance_package
+    {V : Type*} [Fintype V]
+    (A : V → V → ℝ) (ψ φ : V → ℂ) (θ : V → ℝ) :
+    (∀ x y,
+      finiteCovariantDifference (finiteLinkGaugeTransform A θ)
+        (finiteComplexGaugeTransform ψ θ) x y =
+      finiteUnitPhase (θ y) * finiteCovariantDifference A ψ x y) ∧
+    (∀ x y,
+      finiteComplexPairWedge
+        (finiteCovariantDifference (finiteLinkGaugeTransform A θ)
+          (finiteComplexGaugeTransform ψ θ) x y)
+        (finiteCovariantDifference (finiteLinkGaugeTransform A θ)
+          (finiteComplexGaugeTransform φ θ) x y) =
+      finiteComplexPairWedge
+        (finiteCovariantDifference A ψ x y)
+        (finiteCovariantDifference A φ x y)) := by
+  constructor
+  · intro x y
+    exact finiteCovariantDifference_gauge_covariant A ψ θ x y
+  · intro x y
+    rw [finiteCovariantDifference_gauge_covariant,
+      finiteCovariantDifference_gauge_covariant]
+    apply finiteComplexPairWedge_mul_unit
+    have hnorm : ‖finiteUnitPhase (θ y)‖ = 1 := by
+      simp [finiteUnitPhase, Complex.norm_exp]
+    have hnormSq : Complex.normSq (finiteUnitPhase (θ y)) = 1 := by
+      rw [Complex.normSq_eq_norm_sq, hnorm]
+      norm_num
+    simpa [Complex.normSq] using hnormSq
 
 end CRPCRD
