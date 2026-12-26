@@ -9921,3 +9921,12 @@ finite-horizon Cesàro estimate.
 **UNVERIFIED:** code commit `554935d` and this audit entry are
 pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
 pending. No local build or GitHub Actions were run.
+
+
+### Cesàro drift proof-shape refinement (2026-12-27)
+
+Made the finite-sum equality explicit using `Finset.sum_congr`
+and `Finset.mul_sum`, avoiding a rewrite invocation on the
+congruence theorem. The theorem statement and assumptions are
+unchanged. Code refinement commit: `220dfac`. **UNVERIFIED**
+pending Muse's build.
