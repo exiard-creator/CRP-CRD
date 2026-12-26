@@ -3957,3 +3957,67 @@ The following corrections take precedence over older historical paragraphs above
 ### New self-contained item — normalized finite two-qubit singlet
 
 `FiniteQubitSU2Action.lean` adds `finiteTwoQubitNormalizedSU2Singlet`, its unit squared-coordinate-norm theorem, and its invariance under the diagonal finite-dimensional SU(2) action. This matches the normalized vector in Proposition 16.5. It does not prove the proposition's uniqueness clause or derive invariance from the infinitesimal generators. The code addition is **UNVERIFIED** pending the user's Lean 4.19.0 / Mathlib 4.19.0 build. No local build or GitHub Actions were run.
+
+
+## Current code-to-audit reconciliation and finite commutant addition (2026-12-26)
+
+This section supersedes earlier status sentences that are inconsistent with
+the current source tree; older development notes remain as history.
+
+- **Theorem 8.14:** the finite projective branch construction and
+  probability normalization are implemented in
+  `FiniteProjectiveBornRule.lean`. The arbitrary-Hilbert-space extension
+  remains open.
+- **Theorem 8.17 / Corollary 8.18:** the finite affine-density-to-effect
+  and finite POVM routes, including the zero-dimensional public cases,
+  are implemented in their dedicated modules. The finite spectral-mixture
+  lemma is also present. No infinite-dimensional or continuity claim is
+  made.
+- **Theorem 8.19 / Proposition 8.20:** the finite Naimark isometry and
+  finite multi-Kraus instrument constructions are present, including
+  finite complete positivity, trace properties, and the finite unitary
+  extension. These do not establish infinite-dimensional dilation.
+- **Theorem 8.21:** `FiniteMultiBranchDecoherence.lean` proves the
+  finite pure-branch overlap factorization and vanishing from orthogonal
+  apparatus records. A general mixed-state partial-trace theorem remains
+  open.
+- **Theorem 8.22:** the continuous-time equivalence between commutation
+  with a bounded self-adjoint generator and invariance under its full
+  unitary group remains an analytic open item; finite matrix commutant
+  algebra is not treated as its proof.
+- **Proposition 8.23:** `FiniteProductPointerCoupling.lean` proves the
+  finite product-coupling diagonality criterion. The new
+  `finiteDiagonalCommutator_iff_diagonal` isolates the finite
+  nondegenerate-diagonal commutant calculation. Rank-one spectral-projector
+  classification and the controlled-exponential evolution formula remain
+  unimplemented.
+- **Theorem 8.28 / Proposition 8.29:** the finite mixed-record data,
+  local readout/nondisturbance, and global positive trace-one broadcast
+  matrix are implemented in `FinitePointerSpectrumBroadcast.lean`.
+  Derivation from a general branching unitary and the unrestricted
+  observer-consensus statement remain open.
+- **§16:** the finite tensor-coordinate and Pauli algebra results, finite
+  ladder/weight-space calculations, and the normalized two-qubit
+  singlet invariance are implemented. The unconditional Catalan
+  noncrossing-singlet basis theorem, full concrete invariant-subspace
+  classification for arbitrary even qubit count, and Clebsch–Gordan
+  decomposition remain open. The normalized two-qubit singlet theorem
+  does not prove uniqueness among all invariant normalized vectors.
+- **§13:** the current finite-coordinate factorization and dimension-case
+  obstruction/intertwiner results remain finite-coordinate results;
+  abstract coordinate-independent representation-theoretic packaging
+  in arbitrary oriented Euclidean spaces remains open.
+
+### New finite self-contained result — diagonal commutant
+
+`FiniteProductPointerCoupling.lean` now proves that if a finite real
+diagonal observable has pairwise distinct diagonal entries, then every
+complex matrix whose entrywise commutator with it vanishes is diagonal.
+This is a finite algebraic commutant lemma only. It supplements the
+product-coupling criterion; it does not claim rank-one spectral
+classification, controlled time evolution, continuous-time invariance,
+or any infinite-dimensional result.
+
+The new Lean declaration is **UNVERIFIED** pending the user's Lean 4.19.0 /
+Mathlib 4.19.0 build. The audit reconciliation is a source inspection,
+not a build verification. No GitHub Actions were run.
