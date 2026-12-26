@@ -1,3 +1,41 @@
+## 有限混合 spectrum-broadcast 状態の全 fragment 同時 readout consensus (2026-12-27)
+
+Added `finiteSpectrumBroadcastDensity_allFragmentConsensus` to
+`CRPCRD/FinitePointerSpectrumBroadcast.lean`. For every nonempty
+finite family of fragments, the product of all fragments' conditional
+readout probabilities is one on the matching branch and zero on every
+other branch. Averaging this joint readout over the normalized mixed
+branch ensemble recovers exactly the pointer weight for the selected
+outcome. This supplies a finite mixed-state, all-fragment consensus
+law, beyond the earlier branchwise local readout identity.
+
+**Assumptions:** finite branch and fragment types, with at least one
+fragment; nonnegative normalized branch weights; arbitrary finite
+trace-one mixed record density matrices; pairwise orthogonal
+self-adjoint idempotent support projectors; and left/right support
+of each record by its own projector. Purity, rank-one support, and
+completeness of the support projectors are not assumed.
+
+**Duplicate check:** searched the exact name
+`finiteSpectrumBroadcastDensity_allFragmentConsensus` and semantic
+variants for a product of conditional mixed-record readout probabilities
+across all fragments. No equivalent mixed-state declaration was found.
+The existing `finiteSpectrumBroadcastDensity_readout` is conditional
+on one branch and one fragment; `finiteSpectrumBroadcastDensity_nondisturbing`
+proves local nonselective invariance. The older pure shared-label result
+in `FiniteBroadcastRecords.lean` does not prove this product law for
+arbitrary mixed density records with support projectors.
+
+**Scope:** finite tensor-coordinate mixed spectrum-broadcast model only.
+This is not a derivation from a branching unitary and does not claim an
+infinite-dimensional partial-trace or continuous-time result.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## 有限 Schrödinger resolvent のソース順序保存 (2026-12-27)
 
 Added `finiteWeightedGraphP123Schrodinger_resolvent_order_monotone`
