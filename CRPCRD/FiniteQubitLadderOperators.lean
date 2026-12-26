@@ -5452,7 +5452,8 @@ noncomputable def finiteQubitPerfectPairingSinglet_basis_of_catalan
     Basis {P // P ∈ S} ℂ
       (finiteQubitMiddleWeightInfinitesimalInvariantSubspace k) := by
   classical
-  let v : {P // P ∈ S} → V := fun P =>
+  let v : {P // P ∈ S} →
+      finiteQubitMiddleWeightInfinitesimalInvariantSubspace k := fun P =>
     ⟨⟨finiteQubitPerfectPairingSinglet P.1,
         finiteQubitPerfectPairingSinglet_mem_middleWeight P.1⟩,
       finiteQubitPerfectPairingSinglet_mem_middleWeightInfinitesimalInvariant
@@ -5473,7 +5474,7 @@ noncomputable def finiteQubitPerfectPairingSinglet_basis_of_catalan
       S hprofiles
   have hli : LinearIndependent ℂ v := by
     apply (LinearMap.linearIndependent_iff incl hincl).2
-    simpa [v, incl, V, Function.comp_def,
+    simpa [v, incl, Function.comp_def,
       Submodule.subtype_apply] using hli0
   have hspan : Submodule.span ℂ (Set.range v) = ⊤ := by
     apply Submodule.eq_top_of_finrank_eq
