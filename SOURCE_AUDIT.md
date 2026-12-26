@@ -1,3 +1,29 @@
+## §24.1: 有限重み付きグラフ Laplacian の離散 Leibniz 則 (2026-12-27)
+
+Added `finiteWeightedGraphP123Laplacian_product_rule` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. The pointwise
+Laplacian of a product is exactly the sum of the two factor-weighted
+Laplacians minus the edge correction
+`∑ j, κ(i,j) (f(i)-f(j)) (g(i)-g(j))`. This is the finite-graph
+product rule needed as an algebraic ingredient for a discrete
+density–phase current calculation.
+
+**Assumptions:** finite vertex type `Fin n`; the existing real
+edge-weight function; arbitrary real fields `f` and `g`. The
+identity is pointwise and does not require connectedness, positivity,
+or symmetry of the weights.
+
+**Scope:** exact finite weighted-graph algebra only. This does not
+establish the full transverse density–phase shear decomposition,
+a discrete Hodge/cross-product identity, or the paper's continuum
+current-curl theorem.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## §12: 有限重み付きグラフ resolvent の解の一意性 (2026-12-27)
 
 Added `finiteWeightedGraphP123Laplacian_resolvent_unique` to
