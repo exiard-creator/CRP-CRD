@@ -198,7 +198,8 @@ noncomputable def finiteCoordinateProjector_complement
       have h := congrArg
         (fun L : (κ → ℂ) →ₗ[ℂ] (κ → ℂ) => L x) P.idempotent
       simpa using h
-    simp only [LinearMap.sub_apply, LinearMap.id_apply, map_sub]
+    simp only [LinearMap.comp_apply, LinearMap.sub_apply,
+      LinearMap.id_apply, map_sub]
     rw [hP]
     abel
   selfAdjoint := by
