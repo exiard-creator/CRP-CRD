@@ -1,3 +1,34 @@
+
+---
+
+## 連結な有限可逆確率核の不変確率状態の一意性 (2026-12-27)
+
+Added `finiteStochasticKernelDetailedBalance_invariantProbability_unique_of_connected`
+to `CRPCRD/FiniteStochasticEvolution.lean`. It proves uniqueness of
+the invariant probability law from detailed balance and connected
+positive-transition support, without requiring a uniform positive
+lower bound on every matrix entry or a positive self-loop. The proof
+uses the reversible Dirichlet-energy identity on the density ratio
+between two invariant laws.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+`Fin n`; a strictly positive normalized reference probability `π`
+satisfying detailed balance; connectedness of the undirected
+positive-transition support; and an arbitrary invariant probability
+state. No aperiodicity or uniform minorization is assumed. This is a
+finite discrete-time result.
+
+**Duplicate check:** searched the exact proposed declaration name
+and semantic variants for uniqueness of invariant probability states
+under reversible connected support. The existing
+`finiteStochasticKernel_invariant_probability_unique` requires a
+uniform positive lower bound on every transition entry; the new
+statement replaces that stronger condition with reversibility and
+connected support. No equivalent declaration was found.
+
+**UNVERIFIED:** code commit `898569c` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
+pending. No local build or GitHub Actions were run.
 ## 有限可逆確率核の L² 等号条件と定数関数性 (2026-12-27)
 
 Added `finiteStochasticKernelDetailedBalance_backward_l2_equality_iff_constant_of_connected_selfLoop` to
@@ -25,9 +56,11 @@ characterizes equality by local constancy on each incoming support
 column, but does not propagate that condition globally or identify
 the constant-observable equality class.
 
-**UNVERIFIED:** code commit `7725a18` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
-pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed commit `b38aa5c`:
+`CRPCRD.FiniteStochasticEvolution` passed with exit 0 and zero
+errors, and the full repository build succeeded. The initial code
+commit `7725a18` was corrected for transition-index orientation in
+`b38aa5c`; the theorem statement and assumptions are unchanged.
 
 ---
 
