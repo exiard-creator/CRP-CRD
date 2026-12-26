@@ -187,4 +187,40 @@ theorem finiteCovariantFieldDerivativeWedge_gauge_invariant
   simpa [pow_two] using hnormSq
 
 
+
+/-- Oriented finite curvature around a directed triangular loop.
+It is the signed sum of the three real link variables. -/
+def finiteTriangleCurvature
+    {V : Type*} (A : V → V → ℝ) (x y z : V) : ℝ :=
+  A x y + A y z + A z x
+
+/-- The oriented triangular curvature is invariant under a vertex
+gauge transformation: the endpoint gauge increments telescope
+around the closed loop. -/
+theorem finiteTriangleCurvature_gauge_invariant
+    {V : Type*} (A : V → V → ℝ) (θ : V → ℝ)
+    (x y z : V) :
+    finiteTriangleCurvature (finiteLinkGaugeTransform A θ) x y z =
+      finiteTriangleCurvature A x y z := by
+  unfold finiteTriangleCurvature finiteLinkGaugeTransform
+  ring
+
+/-- U(1) holonomy around the directed triangular loop, obtained by
+exponentiating its finite link curvature. -/
+def finiteTriangleHolonomy
+    {V : Type*} (A : V → V → ℝ) (x y z : V) : ℂ :=
+  finiteUnitPhase (finiteTriangleCurvature A x y z)
+
+/-- The finite triangular Wilson-loop holonomy is gauge invariant.
+No field equation, edge-weight condition, or nondegeneracy condition
+on the triangle is required. -/
+theorem finiteTriangleHolonomy_gauge_invariant
+    {V : Type*} (A : V → V → ℝ) (θ : V → ℝ)
+    (x y z : V) :
+    finiteTriangleHolonomy (finiteLinkGaugeTransform A θ) x y z =
+      finiteTriangleHolonomy A x y z := by
+  unfold finiteTriangleHolonomy
+  rw [finiteTriangleCurvature_gauge_invariant]
+
+
 end CRPCRD
