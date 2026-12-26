@@ -1,3 +1,35 @@
+## 有限 visibility-weighted ray 目的関数の強凸ギャップ評価 (2026-12-27)
+
+Added `finiteVisibilityRayObjective_strong_convexity_gap` to
+`CRPCRD/FiniteMultiviewRayReconstruction.lean`. At a solution of the
+normal equation, the objective excess over that solution is bounded
+below by the smallest eigenvalue of the finite information operator
+times the squared reconstruction error. The theorem also proves that
+this smallest eigenvalue is strictly positive under positive
+definiteness, giving a quantitative quadratic-growth certificate.
+
+**Assumptions:** finite ray family; the existing unit ray directions,
+nonnegative visibility weights, and self-adjoint transverse precision
+maps; strict positive definiteness of the visibility-weighted
+information operator on every nonzero displacement; and a candidate
+solution of the normal equation. No Gaussian likelihood, probability
+tail estimate, or continuum-camera assumption is added.
+
+**Duplicate check:** searched the exact proposed name and semantic
+variants for strong convexity / quadratic growth of the visibility-
+weighted ray objective using its smallest information eigenvalue.
+No equivalent declaration was found. Existing
+`finiteVisibilityRayObjective_difference` gives the exact quadratic
+gap but not its strictly positive eigenvalue lower bound; existing
+`finiteVisibilityRay_error_bound_norm` bounds reconstruction error
+from equation residuals, not objective excess from the minimizer.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## 有限 Schrödinger resolvent の Green 相反性 (2026-12-27)
 
 Added `finiteWeightedGraphP123Schrodinger_resolvent_reciprocity` to
@@ -25,9 +57,9 @@ of the graph Laplacian, while the existing resolvent energy identity
 is the one-solution specialization; neither states this two-source
 cross-pairing law.
 
-**UNVERIFIED:** code and this audit entry are pushed to `main`.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
-or GitHub Actions were run.
+**VERIFIED:** Muse confirmed commit `36287f2`; the target module
+and full repository build succeeded (Lean 4.19.0 / Mathlib 4.19.0,
+exit 0, zero errors).
 
 ---
 
