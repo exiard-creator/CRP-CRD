@@ -5464,21 +5464,13 @@ noncomputable def finiteQubitPerfectPairingSinglet_basis_of_catalan
   let incl :
       finiteQubitMiddleWeightInfinitesimalInvariantSubspace k →ₗ[ℂ] (FiniteQubitBitString (2 * k) → ℂ) :=
     (finiteQubitWeightSubspace (2 * k) k).subtype.comp (finiteQubitMiddleWeightInfinitesimalInvariantSubspace k).subtype
-  have hincl_inj : Function.Injective incl := by
-    intro x y h
-    apply Subtype.ext
-    apply Subtype.ext
-    exact congrArg (fun f : FiniteQubitBitString (2 * k) → ℂ => f)
-      h
-  have hincl : LinearMap.ker incl = ⊥ :=
-    LinearMap.ker_eq_bot_of_injective hincl_inj
   have hli0 :=
     finiteQubitPerfectPairingSinglet_linearIndependent_of_profiles_injective
       S hprofiles
-  have hli : LinearIndependent ℂ v := by
-    apply (LinearMap.linearIndependent_iff incl hincl).mp
-    simpa [v, incl, Function.comp_def,
-      Submodule.subtype_apply] using hli0
+  have hli : LinearIndependent ℂ v :=
+    LinearIndependent.of_comp incl (by
+      simpa [v, incl, Function.comp_def,
+        Submodule.subtype_apply] using hli0)
   have hspan : Submodule.span ℂ (Set.range v) = ⊤ := by
     apply Submodule.eq_top_of_finrank_eq
     calc
