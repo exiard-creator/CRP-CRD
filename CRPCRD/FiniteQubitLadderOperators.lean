@@ -6186,6 +6186,7 @@ theorem finiteQubitMiddleWeightInfinitesimalInvariantSubspace_diagonalSU2_fixed
       x ∈ Submodule.span ℂ (Set.range v) →
         Matrix.mulVec (finiteQubitDiagonalSU2Matrix (2 * k) W) (incl x) =
           incl x := by
+    intro x hx
     refine Submodule.span_induction (p := fun x _ =>
       Matrix.mulVec (finiteQubitDiagonalSU2Matrix (2 * k) W) (incl x) =
         incl x) ?_ ?_ ?_ ?_ hx
