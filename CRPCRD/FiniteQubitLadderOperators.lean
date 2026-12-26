@@ -6064,4 +6064,84 @@ theorem finiteQubitDyckPlanPairingSet_singlet_basis
     (finiteQubitDyckPlanPairingSet_profile_injective k) hcard
 
 
+
+/-- Site relabelling commutes with the componentwise diagonal SU(2)
+action. The finite sum is reindexed by the induced permutation of
+computational-basis bit strings, while the product of local matrix
+coefficients is invariant under the corresponding permutation of sites. -/
+theorem finiteQubitDiagonalSU2Matrix_mulVec_siteRelabel
+    {n : Nat} (e : Fin n ≃ Fin n) (U : FiniteQubitSU2)
+    (v : FiniteQubitBitString n → ℂ) :
+    finiteQubitDiagonalSU2Matrix n U *ᵥ
+        finiteQubitVectorRelabel e v =
+      finiteQubitVectorRelabel e
+        (finiteQubitDiagonalSU2Matrix n U *ᵥ v) := by
+  classical
+  let rEquiv : FiniteQubitBitString n ≃ FiniteQubitBitString n :=
+    { toFun := finiteQubitSiteRelabel e
+      invFun := finiteQubitSiteRelabel e.symm
+      left_inv := by
+        intro x
+        funext i
+        simp [finiteQubitSiteRelabel]
+      right_inv := by
+        intro x
+        funext i
+        simp [finiteQubitSiteRelabel] }
+  ext x
+  simp only [Matrix.mulVec, finiteQubitDiagonalSU2Matrix,
+    finiteQubitVectorRelabel, finiteQubitSiteRelabel]
+  calc
+    (∑ y : FiniteQubitBitString n,
+        (∏ i : Fin n,
+          (U : Matrix (Fin 2) (Fin 2) ℂ) (x i) (y i)) *
+          v (finiteQubitSiteRelabel e y)) =
+      ∑ z : FiniteQubitBitString n,
+        (∏ i : Fin n,
+          (U : Matrix (Fin 2) (Fin 2) ℂ) (x (e i)) (z i)) *
+          v z := by
+        apply Fintype.sum_equiv rEquiv
+        intro y
+        have hprod :
+            (∏ i : Fin n,
+              (U : Matrix (Fin 2) (Fin 2) ℂ) (x i) (y i)) =
+            ∏ i : Fin n,
+              (U : Matrix (Fin 2) (Fin 2) ℂ) (x (e i)) (y (e i)) := by
+          exact Fintype.prod_equiv e.symm
+            (fun i : Fin n =>
+              (U : Matrix (Fin 2) (Fin 2) ℂ) (x i) (y i))
+            (fun i : Fin n =>
+              (U : Matrix (Fin 2) (Fin 2) ℂ) (x (e i)) (y (e i)))
+            (by intro i; simp)
+        change
+          (∏ i : Fin n,
+            (U : Matrix (Fin 2) (Fin 2) ℂ) (x i) (y i)) *
+            v (finiteQubitSiteRelabel e y) =
+          (∏ i : Fin n,
+            (U : Matrix (Fin 2) (Fin 2) ℂ) (x (e i))
+              (finiteQubitSiteRelabel e y i)) *
+            v (finiteQubitSiteRelabel e y)
+        rw [hprod]
+
+/-- Every oriented finite perfect-pairing singlet is invariant under
+the componentwise diagonal SU(2) action. This follows by transporting
+the standard adjacent-pairing invariance through the explicit finite
+site permutation; it does not assert that the full group-fixed
+subspace equals the E/F/H common kernel. -/
+theorem finiteQubitPerfectPairingSinglet_invariant
+    {k : Nat} (P : FiniteQubitPerfectPairing k)
+    (U : FiniteQubitSU2) :
+    finiteQubitDiagonalSU2Matrix (2 * k) U *ᵥ
+        finiteQubitPerfectPairingSinglet P =
+      finiteQubitPerfectPairingSinglet P := by
+  have hrepr :
+      finiteQubitPerfectPairingSinglet P =
+        finiteQubitVectorRelabel
+          (finiteQubitPerfectPairingSiteEquiv P)
+          (finiteQubitStandardPairingSinglet k) := by
+    funext x
+    exact finiteQubitPerfectPairingSinglet_eq_relabelled_standard P x
+  rw [hrepr, finiteQubitDiagonalSU2Matrix_mulVec_siteRelabel,
+    finiteQubitStandardPairingSinglet_invariant]
+
 end CRPCRD
