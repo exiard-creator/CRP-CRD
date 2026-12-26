@@ -364,4 +364,103 @@ theorem finiteNonlinearUnresolved_uniform_sensitivity_of_initial_bound
   convert hfinal using 1 <;> ring
 
 
+/-- Finite-horizon nonlinear-memory sensitivity for a time-varying
+input error envelope. Unlike the uniform-input estimate, each resolved
+step may have its own bound δ k. The unresolved feedback is controlled
+by r = |A| + Ly, and the exact causal weights are the powers
+r^(n-1-k). -/
+theorem finiteNonlinearUnresolved_finite_horizon_sensitivity_varying_input
+    (A B Lx Ly D₀ : ℝ) (N : ℕ → ℝ → ℝ → ℝ)
+    (x x' y y' : ℕ → ℝ) (δ : ℕ → ℝ)
+    (hinit : |y 0 - y' 0| ≤ D₀)
+    (hy : IsFiniteNonlinearUnresolvedTrajectory A B N x y)
+    (hy' : IsFiniteNonlinearUnresolvedTrajectory A B N x' y')
+    (hLx : 0 ≤ Lx) (hLy : 0 ≤ Ly) (hD₀ : 0 ≤ D₀)
+    (hδ : ∀ k, 0 ≤ δ k)
+    (hinput : ∀ k, |x k - x' k| ≤ δ k)
+    (hNL : ∀ n u u' v v',
+      |N n u v - N n u' v'| ≤
+        Lx * |u - u'| + Ly * |v - v'|) :
+    ∀ n,
+      |y n - y' n| ≤
+        (|A| + Ly) ^ n * D₀ +
+          (|B| + Lx) *
+            (∑ k ∈ Finset.range n,
+              (|A| + Ly) ^ (n - 1 - k) * δ k) := by
+  let r : ℝ := |A| + Ly
+  let c : ℝ := |B| + Lx
+  have hr0 : 0 ≤ r := by dsimp [r]; positivity
+  have hc0 : 0 ≤ c := by dsimp [c]; positivity
+  have hbound : ∀ n,
+      |y n - y' n| ≤
+        r ^ n * D₀ +
+          c * (∑ k ∈ Finset.range n, r ^ (n - 1 - k) * δ k) := by
+    intro n
+    induction n with
+    | zero =>
+        simpa using hinit
+    | succ n ih =>
+        have hstep :=
+          finiteNonlinearUnresolved_step_difference
+            A B Lx Ly N x x' y y' n hy hy' hNL
+        have hnext :
+            |y (n + 1) - y' (n + 1)| ≤
+              r * |y n - y' n| + c * δ n := by
+          calc
+            |y (n + 1) - y' (n + 1)| ≤
+                r * |y n - y' n| + c * |x n - x' n| := by
+                  simpa [r, c] using hstep
+            _ ≤ r * |y n - y' n| + c * δ n :=
+              add_le_add_left
+                (mul_le_mul_of_nonneg_left (hinput n) hc0) _
+        have hsum :
+            r * (∑ k ∈ Finset.range n,
+                r ^ (n - 1 - k) * δ k) + δ n =
+              ∑ k ∈ Finset.range (n + 1),
+                r ^ (n - k) * δ k := by
+          rw [Finset.mul_sum]
+          have hterms : ∀ k ∈ Finset.range n,
+              r * (r ^ (n - 1 - k) * δ k) =
+                r ^ (n - k) * δ k := by
+            intro k hk
+            have hklt : k < n := Finset.mem_range.mp hk
+            have heq : n - 1 - k + 1 = n - k := by omega
+            calc
+              r * (r ^ (n - 1 - k) * δ k) =
+                  (r * r ^ (n - 1 - k)) * δ k := by ring
+              _ = r ^ (n - 1 - k + 1) * δ k := by
+                    rw [← pow_succ]
+              _ = r ^ (n - k) * δ k := by rw [heq]
+          calc
+            (∑ k ∈ Finset.range n,
+                r * (r ^ (n - 1 - k) * δ k)) + δ n =
+              (∑ k ∈ Finset.range n,
+                r ^ (n - k) * δ k) + δ n := by
+                  congr 1
+                  apply Finset.sum_congr rfl
+                  intro k hk
+                  exact hterms k hk
+            _ = ∑ k ∈ Finset.range (n + 1),
+                  r ^ (n - k) * δ k := by
+                    rw [Finset.sum_range_succ]
+                    simp
+        calc
+          |y (n + 1) - y' (n + 1)| ≤
+              r * |y n - y' n| + c * δ n := hnext
+          _ ≤ r * (r ^ n * D₀ +
+                c * (∑ k ∈ Finset.range n,
+                  r ^ (n - 1 - k) * δ k)) + c * δ n := by
+                exact add_le_add
+                  (mul_le_mul_of_nonneg_left ih hr0) le_rfl
+          _ = r ^ (n + 1) * D₀ +
+                c * (∑ k ∈ Finset.range (n + 1),
+                  r ^ (n - (n)) * δ n) := by
+                rw [pow_succ, ← hsum]
+                ring
+  intro n
+  have hfinal := hbound n
+  dsimp [r, c] at hfinal
+  exact hfinal
+
+
 end CRPCRD.Omnidirectional
