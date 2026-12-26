@@ -2149,4 +2149,68 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_dirichlet_energy_bound
     _ = ∑ i, (f i) ^ 2 := by rfl
 
 
+
+
+/-- L¹ resolvent domination by a candidate solution with absolute source.
+If z solves the shifted graph resolvent with source |f|, then every
+candidate solution x with source f satisfies
+c * Σᵢ |xᵢ| ≤ Σᵢ |fᵢ|. The proof compares x and -x with z using
+the discrete resolvent comparison principle, then uses the exact
+total-mass balance for z.
+
+**Assumptions:** finite vertex type Fin n; the existing symmetric,
+nonnegative weighted-graph structure; c > 0; real fields x, z, f;
+the coordinatewise equations (c I + L)x = f and
+(c I + L)z = |f|. The theorem is conditional on both candidate
+solutions and does not assert existence or invertibility separately.
+No connectedness or positive lower bound on edge weights is needed. -/
+theorem finiteWeightedGraphP123Laplacian_resolvent_l1_absolute_source_bound
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : ℝ) (hc : 0 < c) (x z f : Fin n → ℝ)
+    (hx : ∀ i,
+      c * x i + finiteWeightedGraphP123LaplacianAction G x i = f i)
+    (hz : ∀ i,
+      c * z i + finiteWeightedGraphP123LaplacianAction G z i = |f i|) :
+    c * (∑ i, |x i|) ≤ ∑ i, |f i| := by
+  have hzn := finiteWeightedGraphP123Laplacian_resolvent_nonneg
+    G c hc z (fun i => |f i|) (by intro i; exact abs_nonneg _) hz
+  have hupper := finiteWeightedGraphP123Laplacian_resolvent_monotone
+    G c hc x z f (fun i => |f i|)
+    (by intro i; exact le_abs_self (f i)) hx hz
+  have hnegSolve : ∀ i,
+      c * (-x i) +
+        finiteWeightedGraphP123LaplacianAction G (fun j => -x j) i =
+          -f i := by
+    intro i
+    change c * (-x i) +
+      (∑ j, G.kappa i j * ((-x i) - (-x j))) = -f i
+    have hsum :
+        (∑ j, G.kappa i j * ((-x i) - (-x j))) =
+          -(∑ j, G.kappa i j * (x i - x j)) := by
+      rw [show (fun j => G.kappa i j * ((-x i) - (-x j))) =
+          (fun j => -(G.kappa i j * (x i - x j))) from by
+            funext j
+            ring]
+      rw [Finset.sum_neg_distrib]
+    rw [hsum]
+    linarith [hx i]
+  have hlower := finiteWeightedGraphP123Laplacian_resolvent_monotone
+    G c hc (fun i => -x i) z (fun i => -f i) (fun i => |f i|)
+    (by intro i; exact neg_le_abs (f i)) hnegSolve hz
+  have habs : ∀ i, |x i| ≤ z i := by
+    intro i
+    have hleft : -z i ≤ x i := by linarith [hlower i]
+    exact abs_le.mpr ⟨hleft, hupper i⟩
+  have hsum : (∑ i, |x i|) ≤ ∑ i, z i := by
+    apply Finset.sum_le_sum
+    intro i hi
+    exact habs i
+  have hmass :=
+    finiteWeightedGraphP123Laplacian_resolvent_total_mass
+      G c z (fun i => |f i|) hz
+  calc
+    c * (∑ i, |x i|) ≤ c * (∑ i, z i) :=
+      mul_le_mul_of_nonneg_left hsum (le_of_lt hc)
+    _ = ∑ i, |f i| := hmass
+
 end CRPCRD
