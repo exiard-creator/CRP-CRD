@@ -257,4 +257,56 @@ theorem finiteCurvatureEnergy_explicitEuler_nonincreasing_of_velocity_bound
   have hscaled := mul_le_mul_of_nonneg_left hsq hτ
   nlinarith [hCFL]
 
+
+/-- Quantitative one-step curvature-energy dissipation under a
+finite spectral-gap bound for the codifferential. The source is zero.
+The gap constant μ controls the curvature norm through the
+codifferential, while the explicit step condition controls the exact
+quadratic Euler correction. The conclusion retains a positive
+dissipation term rather than merely asserting nonincrease.
+
+**Assumptions:** finite or abstract real inner-product spaces as
+encoded by the existing adjunction structure; positive damping η,
+nonnegative step τ, positive gap μ and dissipation margin ν;
+the pointwise gap μ * ‖curvature‖ ≤ ‖codifferential curvature‖;
+and the explicit step bound
+τ² * ‖d(velocity)‖² ≤ τ * (η μ² - ν) * ‖curvature‖².
+No continuum evolution or PDE solution is assumed. -/
+theorem finiteCurvatureEnergy_explicitEuler_quantitative_dissipation
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (τ η coupling μ ν : ℝ)
+    (hτ : 0 ≤ τ) (hη : 0 < η)
+    (hμ : 0 < μ) (hν : 0 < ν)
+    (curvature : F)
+    (hgap :
+      μ * ‖curvature‖ ≤ ‖D.codifferential curvature‖)
+    (hstep :
+      τ ^ 2 *
+          ‖D.d (finiteConnectionVelocity D η coupling curvature 0)‖ ^ 2 ≤
+        τ * (η * μ ^ 2 - ν) * ‖curvature‖ ^ 2) :
+    ‖curvature + τ •
+        D.d (finiteConnectionVelocity D η coupling curvature 0)‖ ^ 2 +
+      τ * ν * ‖curvature‖ ^ 2 ≤
+        ‖curvature‖ ^ 2 := by
+  have henergy := finiteCurvatureEnergy_explicitEuler_le
+    D τ η coupling hτ hη curvature (0 : A)
+  have henergy' :
+      ‖curvature + τ •
+          D.d (finiteConnectionVelocity D η coupling curvature 0)‖ ^ 2 ≤
+        ‖curvature‖ ^ 2 +
+          τ * (-η * ‖D.codifferential curvature‖ ^ 2) +
+          τ ^ 2 *
+            ‖D.d (finiteConnectionVelocity D η coupling curvature 0)‖ ^ 2 := by
+    simpa [real_inner_self_eq_norm_sq] using henergy
+  have hgapSq :
+      μ ^ 2 * ‖curvature‖ ^ 2 ≤
+        ‖D.codifferential curvature‖ ^ 2 := by
+    nlinarith [norm_nonneg curvature,
+      norm_nonneg (D.codifferential curvature)]
+  nlinarith [henergy', hgapSq, hstep]
+
+
 end CRPCRD
