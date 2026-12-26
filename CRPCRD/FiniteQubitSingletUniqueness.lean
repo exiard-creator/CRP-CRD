@@ -142,15 +142,15 @@ theorem finiteTwoQubitSU2_invariant_normalized_unique
   funext x
   rcases x with ⟨i, j⟩
   fin_cases i <;> fin_cases j
-  · simp [finiteTwoQubitNormalizedSU2Singlet,
-      finiteTwoQubitSU2Singlet, h00]
+  · simpa [finiteTwoQubitNormalizedSU2Singlet,
+      finiteTwoQubitSU2Singlet] using h00
   · simp [phase, finiteTwoQubitNormalizedSU2Singlet,
       finiteTwoQubitSU2Singlet, hsqrt]
     field_simp
   · simp [phase, finiteTwoQubitNormalizedSU2Singlet,
       finiteTwoQubitSU2Singlet, h10, hsqrt]
     field_simp
-  · simp [finiteTwoQubitNormalizedSU2Singlet,
-      finiteTwoQubitSU2Singlet, h11]
+  · simpa [finiteTwoQubitNormalizedSU2Singlet,
+      finiteTwoQubitSU2Singlet] using h11
 
 end CRPCRD
