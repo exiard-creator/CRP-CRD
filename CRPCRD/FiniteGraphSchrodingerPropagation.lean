@@ -386,7 +386,7 @@ theorem finiteWeightedGraphP123Hamiltonian_quadraticForm_im_zero
   have hq : star q = q := by
     dsimp [q]
     unfold finiteHamiltonianAction
-    simp only [map_sum, map_mul]
+    simp only [map_sum, map_mul, Finset.mul_sum, star_star]
     rw [Finset.sum_comm]
     apply Finset.sum_congr rfl
     intro i hi
