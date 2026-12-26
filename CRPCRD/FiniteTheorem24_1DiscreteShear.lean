@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Finite periodic-grid product rule and current-curl shear identity
+# Finite Boolean-cube product rule and current-curl shear identity
 
 A finite 2x2x2 periodic Boolean grid is used as a discrete model.
 Each coordinate difference is the oriented edge difference and each
@@ -82,7 +82,7 @@ theorem finiteShearDz_mul
   simp [finiteShearDz, finiteShearAvgZ]
   ring
 
-/-- A three-component real field on the finite periodic grid. -/
+/-- A three-component real field on the finite three-dimensional Boolean cube. -/
 abbrev FiniteShearVector :=
   (FiniteShearGrid → ℝ) ×
     (FiniteShearGrid → ℝ) ×
