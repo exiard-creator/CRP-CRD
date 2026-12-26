@@ -221,8 +221,19 @@ theorem finiteGeneralPartialTraceRight_local_expectation
       finiteGeneralPartialTraceRight_lift (1 : Matrix A A ℂ) =
         (1 : Matrix (A × D) (A × D) ℂ) := by
     ext p q
-    simp [finiteGeneralPartialTraceRight_lift]
-  rw [hId, Matrix.mul_one] at h
+    by_cases hp : p = q
+    · subst hp
+      simp [finiteGeneralPartialTraceRight_lift]
+    · have hne : p.1 ≠ q.1 ∨ p.2 ≠ q.2 := by
+        by_contra hcon
+        push_neg at hcon
+        exact hp (Prod.ext hcon.1 hcon.2)
+      rcases hne with h1 | h2
+      · simp [finiteGeneralPartialTraceRight_lift, h1, hp,
+          Matrix.one_apply_ne hp]
+      · simp [finiteGeneralPartialTraceRight_lift, h2,
+          Matrix.one_apply_ne hp]
+  rw [hId, Matrix.mul_one, Matrix.mul_one] at h
   calc
     Matrix.trace (L * finiteGeneralPartialTraceRight M) =
         Matrix.trace
