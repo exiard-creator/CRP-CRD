@@ -1160,21 +1160,14 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_unique
   have hzero (i : Fin n) :
       c * (x i - y i) +
         finiteWeightedGraphP123LaplacianAction G (fun j => x j - y j) i = 0 := by
-    rw [hlin i, ← hx i, ← hy i]
-    ring
-  have hpos := finiteWeightedGraphP123Laplacian_resolvent_nonneg
-    G c hc (fun i => x i - y i) (fun _ => 0)
-    (by intro i; norm_num) hzero
-  have hneg := finiteWeightedGraphP123Laplacian_resolvent_nonneg
-    G c hc (fun i => y i - x i) (fun _ => 0)
-    (by intro i; norm_num) (by
-      intro i
-      have := hzero i
-      linarith)
+    rw [hlin i]
+    linarith [hx i, hy i]
+  have hxy := finiteWeightedGraphP123Laplacian_resolvent_monotone
+    G c hc x y f f (by intro i; rfl) hx hy
+  have hyx := finiteWeightedGraphP123Laplacian_resolvent_monotone
+    G c hc y x f f (by intro i; rfl) hy hx
   funext i
-  have := hpos i
-  have := hneg i
-  linarith
+  linarith [hxy i, hyx i]
 
 /-- Strict positivity for a connected finite weighted-graph resolvent.
 If the source is nonnegative and is strictly positive at at least one
