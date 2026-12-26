@@ -6070,7 +6070,7 @@ action. The finite sum is reindexed by the induced permutation of
 computational-basis bit strings, while the product of local matrix
 coefficients is invariant under the corresponding permutation of sites. -/
 theorem finiteQubitDiagonalSU2Matrix_mulVec_siteRelabel
-    {n : Nat} (e : Fin n ≃ Fin n) (U : FiniteQubitSU2)
+    {n : ℕ} (e : Fin n ≃ Fin n) (U : FiniteQubitSU2)
     (v : FiniteQubitBitString n → ℂ) :
     finiteQubitDiagonalSU2Matrix n U *ᵥ
         finiteQubitVectorRelabel e v =
@@ -6129,7 +6129,7 @@ the standard adjacent-pairing invariance through the explicit finite
 site permutation; it does not assert that the full group-fixed
 subspace equals the E/F/H common kernel. -/
 theorem finiteQubitPerfectPairingSinglet_invariant
-    {k : Nat} (P : FiniteQubitPerfectPairing k)
+    {k : ℕ} (P : FiniteQubitPerfectPairing k)
     (U : FiniteQubitSU2) :
     finiteQubitDiagonalSU2Matrix (2 * k) U *ᵥ
         finiteQubitPerfectPairingSinglet P =
