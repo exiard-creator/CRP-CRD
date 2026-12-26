@@ -747,10 +747,12 @@ theorem finiteGeneralKrausInstrumentSequentialOutcomeProbability_marginal
           (finiteGeneralKrausInstrumentCompose M N) (k, j) ρ =
         (Matrix.trace
           (finiteGeneralKrausInstrumentSelectiveApply N j X)).re := by
-    unfold finiteGeneralKrausInstrumentOutcomeProbability
-      finiteGeneralKrausInstrumentSelectiveMatrix
+    show (Matrix.trace
+      (finiteGeneralKrausInstrumentSelectiveApply
+        (finiteGeneralKrausInstrumentCompose M N) (k, j)
+        ρ.matrix)).re = _
     rw [finiteGeneralKrausInstrumentSelectiveApply_compose]
-    rfl
+
   calc
     (∑ j : β,
       finiteGeneralKrausInstrumentOutcomeProbability
