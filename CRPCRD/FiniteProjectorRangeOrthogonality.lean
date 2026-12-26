@@ -313,9 +313,15 @@ noncomputable def finiteCoordinateProjector_finite_coarse_graining
         ((∑ i ∈ s, (P i).map) y)
     simp only [finiteComplexCoordinateInner, LinearMap.sum_apply,
       Finset.sum_apply, star_sum, Finset.sum_mul, Finset.mul_sum]
-    rw [Finset.sum_comm]
-    apply Finset.sum_congr rfl
-    intro i hi
-    exact (P i).selfAdjoint x y
+    calc
+      (∑ a, ∑ i ∈ s, star (((P i).map x) a) * y a) =
+          ∑ i ∈ s, ∑ a, star (((P i).map x) a) * y a := by
+            rw [Finset.sum_comm]
+      _ = ∑ i ∈ s, ∑ a, star (x a) * ((P i).map y a) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            exact (P i).selfAdjoint x y
+      _ = ∑ a, ∑ i ∈ s, star (x a) * ((P i).map y a) := by
+            rw [Finset.sum_comm]
 
 end CRPCRD
