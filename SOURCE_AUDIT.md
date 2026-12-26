@@ -1,3 +1,31 @@
+## Proposition 16.5: 有限二量子ビット SU(2) 不変 singlet の位相を除く一意性 (2026-12-27)
+
+有限二量子ビット空間で、正規化条件
+`∑ x, Complex.normSq (ψ x) = 1` と、すべての
+`U : FiniteQubitSU2` に対する対角作用不変性を仮定すると、
+`ψ` は正規化 singlet の位相倍であることを示す
+`finiteTwoQubitSU2_invariant_normalized_unique` が
+`CRPCRD/FiniteQubitSingletUniqueness.lean` に存在する。
+位相の絶対値（二乗ノルム）は 1。証明は、二つの具体的な
+SU(2) 元で |00⟩・|11⟩ 成分を消し、|01⟩・|10⟩ 成分の
+反対称性を導き、最後に正規化で係数の大きさを固定する。
+
+**Assumptions:** 有限二量子ビット座標空間、全座標の二乗ノルム和が
+1、すべての有限 SU(2) 対角作用に対する不変性。無限次元や
+一般のテンソル積 Hilbert 空間への主張は含まない。
+
+**Duplicate check:** exact name
+`finiteTwoQubitSU2_invariant_normalized_unique` と同内容を grep/search
+し、同一定理が既に `FiniteQubitSingletUniqueness.lean` にあることを確認。
+重複宣言は追加せず、SOURCE_AUDIT の旧来の「一意性は未形式化」
+という記述をこの有限二量子ビット結果について更新する。
+
+**UNVERIFIED:** 既存コードとこの監査追記は Lean 4.19.0 /
+Mathlib 4.19.0 で未検証。Muse のビルド確認待ち。ローカルビルドと
+GitHub Actions は実行していない。
+
+---
+
 ## 任意有限添字型に対する密度状態 affine readout の有限重み保存 (2026-12-27)
 
 Added `finiteDensityDomainAffineReadout_finiteWeightedMixture` to
