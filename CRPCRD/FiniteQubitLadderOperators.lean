@@ -5179,7 +5179,8 @@ theorem finiteQubitDyckPairingPlan_zero_partner_eq_firstReturn
   rw [hpair] at hother
   rcases hother with ⟨_, hpartner⟩ | ⟨hright, hpartner⟩
   · simpa [i, q] using hpartner
-  · have hpos : 0 < q.2 := by
+  · have hi0 : i.val = 0 := rfl
+    have hpos : 0 < q.2 := by
       simp [q]
     omega
 
