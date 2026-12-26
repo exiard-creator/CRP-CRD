@@ -923,11 +923,10 @@ theorem finiteStochasticKernelDetailedBalance_invariantProbability
 /-- For a finite reversible column-stochastic kernel, the weighted
 quadratic form of I minus the backward action is the usual
 sum-of-squared-differences Dirichlet energy. The reference weights
-need only be nonnegative; detailed balance and column stochasticity
-supply stationarity. -/
+may be arbitrary real numbers; detailed balance and column
+stochasticity supply the stationarity identity algebraically. -/
 theorem finiteStochasticKernelDetailedBalance_dirichletForm_identity
     {n : ℕ} (K : FiniteStochasticKernel n) (π f : Fin n → ℝ)
-    (hπ_nonneg : ∀ i, 0 ≤ π i)
     (hbal : finiteStochasticKernelDetailedBalance K π) :
     2 * finiteWeightedInnerProduct π f
         (fun j => f j - finiteStochasticKernelBackwardAction K f j) =
