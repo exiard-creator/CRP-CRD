@@ -268,6 +268,24 @@ theorem finiteCoordinateProjector_complement_weight_add
     LinearMap.sub_apply, LinearMap.id_apply, hsum] using hreal.symm
 
 
+/-- A finite-coordinate orthogonal projector cannot increase the
+squared-amplitude weight of any input vector. Equivalently, its
+Euclidean norm is contractive after taking square roots.
+
+**Assumptions:** a finite complex coordinate type and one
+self-adjoint idempotent complex-linear projector. No normalization
+of the input vector or completeness of a measurement is required. -/
+theorem finiteCoordinateProjector_branch_weight_le_input
+    {κ : Type*} [Fintype κ]
+    (P : FiniteCoordinateProjector κ) (ψ : κ → ℂ) :
+    finiteProjectiveBranchWeight (P.map ψ) ≤
+      finiteProjectiveBranchWeight ψ := by
+  have hsplit := finiteCoordinateProjector_complement_weight_add P ψ
+  have hnonneg := finiteProjectiveBranchWeight_nonneg
+    ((finiteCoordinateProjector_complement P).map ψ)
+  linarith
+
+
 /-- Coarse-graining any finite subfamily of pairwise orthogonal
 finite-coordinate projectors yields another self-adjoint idempotent
 projector. The selected outcomes need not exhaust the full space.
