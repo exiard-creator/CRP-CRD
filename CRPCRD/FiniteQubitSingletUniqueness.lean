@@ -161,3 +161,23 @@ theorem finiteTwoQubitSU2_invariant_normalized_unique
       finiteTwoQubitSU2Singlet] using h11
 
 end CRPCRD
+
+
+/-- The phase-independent coordinate consequence of Proposition 16.5:
+for every normalized vector fixed by the diagonal SU(2) action, its
+|01⟩ coefficient has the singlet magnitude and is the common phase
+times 1/√2. This is a finite two-qubit statement. -/
+theorem finiteTwoQubitSU2_invariant_normalized_01_coefficient
+    (ψ : FiniteTwoQubitTensorState)
+    (hNorm : ∑ x : Fin 2 × Fin 2, Complex.normSq (ψ x) = 1)
+    (hInv : ∀ U : FiniteQubitSU2,
+      finiteTwoQubitDiagonalSU2Action U ψ = ψ) :
+    ∃ phase : ℂ,
+      Complex.normSq phase = 1 ∧
+      ψ (0, 1) = phase * ((1 / Real.sqrt 2 : ℝ) : ℂ) := by
+  obtain ⟨phase, hphase, hψ⟩ :=
+    finiteTwoQubitSU2_invariant_normalized_unique ψ hNorm hInv
+  refine ⟨phase, hphase, ?_⟩
+  have hcoord := congrFun hψ (0, 1)
+  simpa [finiteTwoQubitNormalizedSU2Singlet,
+    finiteTwoQubitSU2Singlet, smul_eq_mul] using hcoord
