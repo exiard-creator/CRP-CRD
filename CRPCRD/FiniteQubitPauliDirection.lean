@@ -77,23 +77,23 @@ theorem finiteQubitPauliDirection_existsUnique
     simp [Matrix.mul_apply, Fin.sum_univ_succ, h00_eq, h10_eq,
       Matrix.one_apply] at h
     simpa [z] using h
+  have hReal : p * p + z.re * z.re + z.im * z.im = 1 := by
+    have hr := congrArg Complex.re hSquare
+    simpa [p, Complex.mul_re, Complex.mul_im] using hr
   have hUnit : normSq3 a = 1 := by
-    have h := congrArg Complex.re hSquare
-    simp [a, normSq3, dot3, Complex.mul_re, Complex.mul_im,
-      Complex.conj_re, Complex.conj_im] at h
-    dsimp [p] at h
-    nlinarith [sq_nonneg z.re, sq_nonneg z.im]
+    simp [normSq3, dot3, a]
+    nlinarith [hReal]
 
   have hMatrix : A = finitePauliDirectionMatrix a := by
     ext i j
     fin_cases i <;> fin_cases j
-    · simp [finitePauliDirectionMatrix, a, h00_eq, p]
+    · simp [finitePauliDirectionMatrix, a, h00_eq]
     · apply Complex.ext <;>
         simp [finitePauliDirectionMatrix, a, z, Complex.mul_re, Complex.mul_im]
     · apply Complex.ext <;>
         simp [finitePauliDirectionMatrix, a, z, h10_eq,
           Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im]
-    · simp [finitePauliDirectionMatrix, a, h11_eq, p]
+    · simp [finitePauliDirectionMatrix, a, h11_eq]
 
   refine ⟨a, ⟨hUnit, hMatrix⟩, ?_⟩
   intro b hb
@@ -110,8 +110,8 @@ theorem finiteQubitPauliDirection_existsUnique
     simpa [finitePauliDirectionMatrix] using h01im
   ext i
   fin_cases i
-  · exact h0
-  · exact h1
-  · exact h2
+  · exact h0.symm
+  · exact h1.symm
+  · exact h2.symm
 
 end CRPCRD
