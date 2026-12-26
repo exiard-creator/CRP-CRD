@@ -6396,3 +6396,28 @@ instrument-composition theorem or a unitary dilation.
 **UNVERIFIED:** code and this audit entry pushed to `main`; Muse's
 Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build or
 GitHub Actions were run.
+
+
+## §8: 有限 Kraus instrument の結果別 Schrödinger–Heisenberg 双対性 (2026-12-26)
+
+Added `finiteGeneralKrausInstrumentSelectiveHeisenbergApply` and
+`finiteGeneralKrausInstrumentSelectiveApply_trace_pairing` to
+`CRPCRD/FiniteGeneralKrausInstrument.lean`. For each fixed outcome
+k, the trace pairing of its selective Schrödinger operation with an
+arbitrary observable equals the pairing of the input matrix with the
+outcome's Heisenberg adjoint. Unlike the existing nonselective
+duality, this identity retains the selected outcome branch.
+
+**Assumptions:** finite state, outcome, and Kraus-index types with
+decidable equality, as encoded by the existing instrument structure.
+The theorem accepts arbitrary complex input and observable matrices.
+No positivity, Hermiticity, trace-one normalization, or
+nonzero-outcome-probability assumption is imposed.
+
+**Scope:** finite-dimensional outcome-resolved matrix maps only.
+No infinite-dimensional trace-class or continuum instrument theorem
+is claimed.
+
+**UNVERIFIED:** code and this audit entry pushed to `main`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
