@@ -3187,6 +3187,10 @@ def finiteWeightedGraphP123SchrodingerOperatorLinearMap
       apply Finset.sum_congr rfl
       intro j _
       ring]
+    rw [Finset.mul_sum]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro j _
     ring
 
 /-- Every finite real source has exactly one solution of the
@@ -3231,7 +3235,7 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_existsUnique
           (G.potential i * y i +
             finiteWeightedGraphP123LaplacianAction G y i) = T x i
       have h := congrFun hxy i
-      rw [← h]
+      rw [h]
       rfl
     exact finiteWeightedGraphP123Schrodinger_resolvent_unique
       G c hdiag (T x) x y hx hy
