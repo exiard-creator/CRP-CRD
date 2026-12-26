@@ -597,7 +597,6 @@ entries. Thus the rank-one ray is supported in the corresponding
 single coordinate sector. This is a finite-coordinate consequence
 of the eigenvector support theorem, not a general spectral theorem. -/
 theorem finiteNondegenerateDiagonal_rankOne_offDiagonal_zero
-    {ι : Type*} [Fintype ι] [DecidableEq ι]
     (a : ι → ℝ) (v : ι → ℂ) (μ : ℂ)
     (ha : Function.Injective a)
     (heigen :
