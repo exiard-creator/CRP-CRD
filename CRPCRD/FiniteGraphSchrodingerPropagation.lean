@@ -357,6 +357,17 @@ theorem finiteWeightedGraphP123Hamiltonian_offDiagonal_eq_neg_kappa
   simp [finiteWeightedGraphP123Hamiltonian, hij]
 
 
+/-- On the diagonal, the finite weighted-graph Hamiltonian is the
+real on-site potential plus the total incident coupling. This is the
+diagonal weighted-Laplacian coefficient, stated as an explicit
+finite algebraic identity. -/
+theorem finiteWeightedGraphP123Hamiltonian_diagonal_eq_potential_add_couplings
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (i : Fin n) :
+    finiteWeightedGraphP123Hamiltonian G i i =
+      (((G.potential i + ∑ k, G.kappa i k) : ℝ) : ℂ) := by
+  simp [finiteWeightedGraphP123Hamiltonian]
+
+
 /-- Irreflexivity and support of the coupling imply that there are no
 self-edge weights. -/
 theorem finiteWeightedGraphP123_kappa_self_zero
