@@ -104,4 +104,113 @@ theorem finiteTensorCoordinateSquaredNorm_factorizes
       finiteFunctionInner ι x x * finiteFunctionInner κ y y := by
   exact finiteTensorCoordinateInner_factorizes ι κ x x y y
 
+
+/-- Inner product on the algebraic tensor product, pulled back from
+the pair-indexed coordinate space.  This definition does not install
+an `InnerProductSpace` instance. -/
+noncomputable def finiteTensorInner
+    {ι κ : Type*} [Fintype ι] [Fintype κ]
+    [DecidableEq ι] [DecidableEq κ]
+    (t s : (ι → ℂ) ⊗[ℂ] (κ → ℂ)) : ℂ :=
+  finitePairFunctionInner ι κ
+    (finiteTensorCoordinateEquiv ι κ t)
+    (finiteTensorCoordinateEquiv ι κ s)
+
+/-- On pure tensors, the pulled-back inner product is the product
+of the inner products of the two factors. -/
+theorem finiteTensorInner_tmul
+    {ι κ : Type*} [Fintype ι] [Fintype κ]
+    [DecidableEq ι] [DecidableEq κ]
+    (x x' : ι → ℂ) (y y' : κ → ℂ) :
+    finiteTensorInner (x ⊗ₜ[ℂ] y) (x' ⊗ₜ[ℂ] y') =
+      finiteFunctionInner ι x x' * finiteFunctionInner κ y y' := by
+  rw [finiteTensorInner, finiteTensorCoordinateEquiv_tmul,
+    finiteTensorCoordinateEquiv_tmul]
+  exact finiteTensorCoordinateInner_factorizes ι κ x x' y y'
+
+/-- Conjugate symmetry of the pulled-back tensor inner product. -/
+theorem finiteTensorInner_conj_symm
+    {ι κ : Type*} [Fintype ι] [Fintype κ]
+    [DecidableEq ι] [DecidableEq κ]
+    (t s : (ι → ℂ) ⊗[ℂ] (κ → ℂ)) :
+    finiteTensorInner s t = star (finiteTensorInner t s) := by
+  classical
+  rw [finiteTensorInner, finiteTensorInner]
+  unfold finitePairFunctionInner
+  simp only [map_sum, star_mul]
+  apply Finset.sum_congr rfl
+  intro p hp
+  ring
+
+/-- Additivity in the first (conjugate-linear) argument. -/
+theorem finiteTensorInner_add_left
+    {ι κ : Type*} [Fintype ι] [Fintype κ]
+    [DecidableEq ι] [DecidableEq κ]
+    (t₁ t₂ s : (ι → ℂ) ⊗[ℂ] (κ → ℂ)) :
+    finiteTensorInner (t₁ + t₂) s =
+      finiteTensorInner t₁ s + finiteTensorInner t₂ s := by
+  simp [finiteTensorInner, finitePairFunctionInner, map_add,
+    Finset.sum_add_distrib, add_mul]
+
+/-- Conjugate scalar-linearity in the first argument. -/
+theorem finiteTensorInner_smul_left
+    {ι κ : Type*} [Fintype ι] [Fintype κ]
+    [DecidableEq ι] [DecidableEq κ]
+    (a : ℂ) (t s : (ι → ℂ) ⊗[ℂ] (κ → ℂ)) :
+    finiteTensorInner (a • t) s =
+      star a * finiteTensorInner t s := by
+  simp [finiteTensorInner, finitePairFunctionInner, map_smul,
+    map_sum, star_mul, Finset.mul_sum, mul_assoc]
+
+/-- The self-inner-product is a nonnegative real number. -/
+theorem finiteTensorInner_self_nonneg
+    {ι κ : Type*} [Fintype ι] [Fintype κ]
+    [DecidableEq ι] [DecidableEq κ]
+    (t : (ι → ℂ) ⊗[ℂ] (κ → ℂ)) :
+    (finiteTensorInner t t).im = 0 ∧
+      0 ≤ (finiteTensorInner t t).re := by
+  classical
+  let f := finiteTensorCoordinateEquiv ι κ t
+  have hself :
+      finiteTensorInner t t =
+        (∑ p : ι × κ, Complex.normSq (f p) : ℝ) := by
+    simp [finiteTensorInner, finitePairFunctionInner, f,
+      Complex.normSq_eq_conj_mul_self]
+  rw [hself]
+  constructor
+  · simp
+  · exact Finset.sum_nonneg fun p hp => Complex.normSq_nonneg (f p)
+
+/-- Definiteness: the self-inner-product vanishes exactly at the
+zero tensor. -/
+theorem finiteTensorInner_self_eq_zero_iff
+    {ι κ : Type*} [Fintype ι] [Fintype κ]
+    [DecidableEq ι] [DecidableEq κ]
+    (t : (ι → ℂ) ⊗[ℂ] (κ → ℂ)) :
+    finiteTensorInner t t = 0 ↔ t = 0 := by
+  classical
+  let f := finiteTensorCoordinateEquiv ι κ t
+  have hself :
+      finiteTensorInner t t =
+        (∑ p : ι × κ, Complex.normSq (f p) : ℝ) := by
+    simp [finiteTensorInner, finitePairFunctionInner, f,
+      Complex.normSq_eq_conj_mul_self]
+  constructor
+  · intro h
+    have hsum : (∑ p : ι × κ, Complex.normSq (f p)) = 0 := by
+      have := congrArg Complex.re h
+      simpa [hself] using this
+    have hzero : ∀ p : ι × κ, Complex.normSq (f p) = 0 := by
+      have hz := (Finset.sum_eq_zero_iff_of_nonneg
+        (fun p hp => Complex.normSq_nonneg (f p))).mp hsum
+      intro p
+      exact hz p (Finset.mem_univ p)
+    have hf : f = 0 := by
+      funext p
+      exact Complex.normSq_eq_zero.mp (hzero p)
+    apply (finiteTensorCoordinateEquiv ι κ).injective
+    simpa [f] using hf
+  · rintro rfl
+    simp [finiteTensorInner, finitePairFunctionInner]
+
 end CRPCRD
