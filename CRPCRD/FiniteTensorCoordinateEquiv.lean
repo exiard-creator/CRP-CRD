@@ -27,8 +27,7 @@ noncomputable def finiteTensorCoordinateEquiv
     (ι κ : Type*) [Fintype ι] [Fintype κ]
     [DecidableEq ι] [DecidableEq κ] :
     (ι → ℂ) ⊗[ℂ] (κ → ℂ) ≃ₗ[ℂ] (ι × κ → ℂ) :=
-  (Basis.tensorProduct (finiteFunctionBasis ι) (finiteFunctionBasis κ)).equivFun.trans
-    (finiteFunctionBasis (ι × κ)).equivFun.symm
+  (Basis.tensorProduct (finiteFunctionBasis ι) (finiteFunctionBasis κ)).equivFun
 
 /-- A pure tensor is sent to the pointwise product of its factor
 coordinates. -/
@@ -40,9 +39,10 @@ theorem finiteTensorCoordinateEquiv_tmul
       fun p => x p.1 * y p.2 := by
   classical
   funext p
-  simp [finiteTensorCoordinateEquiv, Basis.equivFun, Basis.tensorProduct,
-    finiteFunctionBasis, Pi.basisFun_repr,
-    Basis.tensorProduct_repr_tmul_apply]
+  change (Basis.tensorProduct (finiteFunctionBasis ι) (finiteFunctionBasis κ)).repr
+    (x ⊗ₜ[ℂ] y) p = x p.1 * y p.2
+  rw [Basis.tensorProduct_repr_tmul_apply]
+  simp [finiteFunctionBasis, Pi.basisFun_repr]
 
 /-- Coordinate inner product on a finite function space. -/
 noncomputable def finiteFunctionInner
