@@ -287,7 +287,7 @@ noncomputable def finiteCoordinateProjector_finite_coarse_graining
     classical
     apply LinearMap.ext
     intro x
-    simp only [LinearMap.sum_apply, map_sum]
+    simp only [LinearMap.comp_apply, LinearMap.sum_apply, map_sum]
     apply Finset.sum_congr rfl
     intro i hi
     rw [Finset.sum_eq_single i]
@@ -296,10 +296,10 @@ noncomputable def finiteCoordinateProjector_finite_coarse_graining
         (P i).idempotent
       simpa using hid
     · intro j hj hji
-      have hzero : (P i).map ((P j).map x) = 0 := by
+      have hzero : (P j).map ((P i).map x) = 0 := by
         have h := congrArg
           (fun L : (κ → ℂ) →ₗ[ℂ] (κ → ℂ) => L x)
-          (horthP i j (Ne.symm hji))
+          (horthP j i hji)
         simpa using h
       exact hzero
     · intro hnot
