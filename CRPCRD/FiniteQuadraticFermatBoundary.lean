@@ -57,10 +57,8 @@ theorem finiteParallelogram_identity
 solution. The theorem records the zero-input boundary only; it is not
 a nonzero Fermat solution. -/
 theorem integerPurePower_zero_insertion
-    (n : ℕ) (x : ℤ) :
+    (n : ℕ) (hn : n ≠ 0) (x : ℤ) :
     x ^ n + 0 ^ n = x ^ n := by
-  by_cases hn : n = 0
-  · simp [hn]
-  · simp [hn]
+  simp [hn]
 
 end CRPCRD
