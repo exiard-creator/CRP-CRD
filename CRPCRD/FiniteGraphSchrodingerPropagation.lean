@@ -699,7 +699,7 @@ theorem finiteWeightedGraphP123Laplacian_eq_zero_iff_constant
       have hq :
           (∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i) = 0 := by
         simp [hL]
-      rw [← finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy] at hq
+      rw [finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy] at hq
       nlinarith
     have hinner_nonneg (i : Fin n) :
         0 ≤ ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
