@@ -612,8 +612,6 @@ theorem finiteModeCoupling_implicitMidpoint_linear_invariant
             apply Finset.sum_congr rfl
             intro j hj
             rw [← Finset.sum_mul]
-            apply Finset.sum_congr rfl
-            intro i hi
       _ = 0 := by simp [hleft]
   have hdiff :
       (∑ i : Fin n, c i * xNext i) -
