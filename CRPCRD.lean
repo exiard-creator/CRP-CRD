@@ -162,6 +162,7 @@ import CRPCRD.FiniteQubitSingletMultiplicity
 
 import CRPCRD.FiniteQubitPauliDirection
 import CRPCRD.FiniteQubitSU2Action
+import CRPCRD.FiniteQubitSingletUniqueness
 
 import CRPCRD.FiniteQubitTensorSU2Action
 import CRPCRD.FiniteQubitLadderOperators
