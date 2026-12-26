@@ -1501,4 +1501,36 @@ theorem finiteWeightedGraphP123Schrodinger_quadratic_upper_bound
       add_le_add hpotential hlaplacian
     _ = (v₁ + 2 * D) * (∑ i, (x i) ^ 2) := by ring
 
+
+/-- Quantitative propagation bound for the Schrödinger propagator of
+a finite weighted graph. The graph's adjacency support supplies the
+one-step locality hypothesis, while an explicit operator-norm bound
+controls the prefactor. Thus an amplitude between vertices at graph
+distance d is bounded by the factorially suppressed dth-order tail.
+The result is finite and discrete; no continuum limit is asserted. -/
+theorem finiteWeightedGraphP123SchrodingerPropagator_entry_bound
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (D : FiniteGraphP124Distance n)
+    (hadj : ∀ i j, G.adjacent i j → D.dist i j ≤ 1)
+    (t hbar M : ℝ) (hhbar : 0 < hbar)
+    (hM : ‖(fun i j =>
+      finiteWeightedGraphP123Generator G hbar hhbar i j :
+        Matrix (Fin n) (Fin n) ℂ)‖ ≤ M)
+    (i j : Fin n) :
+    ‖finiteGraphP124SchrodingerPropagator
+      (fun a b => finiteWeightedGraphP123Generator G hbar hhbar a b)
+      t hbar i j‖ ≤
+      Real.exp (|t| * M / hbar) *
+        ((|t| * M / hbar) ^ (D.dist i j) /
+          (Nat.factorial (D.dist i j) : ℝ)) := by
+  let H : Matrix (Fin n) (Fin n) ℂ :=
+    fun a b => finiteWeightedGraphP123Generator G hbar hhbar a b
+  have hlocal : ∀ a b, H a b ≠ 0 → D.dist a b ≤ 1 := by
+    intro a b hab
+    exact finiteWeightedGraphP123Generator_local
+      G D hadj hbar hhbar a b (by simpa [H] using hab)
+  have hbound := finiteGraphP124_schrodingerPropagator_norm_le
+    D H hlocal t hbar M hhbar (by simpa [H] using hM) i j
+  simpa [H] using hbound
+
 end CRPCRD
