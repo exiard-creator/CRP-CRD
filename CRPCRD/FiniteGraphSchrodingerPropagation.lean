@@ -1565,10 +1565,14 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_unique
       G c hdiag (fun i => -d i) (fun _ => 0)
       (by intro i; norm_num) hnegSolve
   funext i
-  have hle : d i ≤ 0 := by linarith [hneg i]
+  have hle : d i ≤ 0 := by
+    have h := hneg i
+    simp only [] at h
+    linarith
   have hge : 0 ≤ d i := hpos i
+  show x i = y i
   dsimp [d] at hle hge
-  linarith [hle, hge]
+  linarith
 
 /-- Exact energy balance for a solution of the shifted finite
 weighted-graph resolvent equation. Pairing the equation
