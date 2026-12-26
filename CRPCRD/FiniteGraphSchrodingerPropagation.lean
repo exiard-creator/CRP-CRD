@@ -1386,7 +1386,7 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_abs_bound
       c * (M / c) +
         finiteWeightedGraphP123LaplacianAction G (fun _ => M / c) i = M := by
     rw [hconst]
-    exact hratio
+    simpa using hratio
   have hlowerSolve (i : Fin n) :
       c * (-(M / c)) +
         finiteWeightedGraphP123LaplacianAction G (fun _ => -(M / c)) i = -M := by
