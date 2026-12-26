@@ -1,3 +1,25 @@
+## §12: 有限重み付きグラフの最大重み付き次数によるエネルギー上界 (2026-12-26)
+
+Added `finiteWeightedGraphP123Laplacian_degree_upper_bound` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. The theorem bounds
+the graph Dirichlet energy by twice a uniform upper bound on weighted
+vertex degree times the squared Euclidean norm. It improves the
+uniform-edge estimate by allowing sparse graphs and nonuniform edge
+weights.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative coupling weights; an explicit `D ≥ 0`; and the pointwise
+weighted-degree bound `∑ j, κ(i,j) ≤ D` for every vertex. No
+connectedness, completeness, positive lower edge bound, or
+mean-zero condition is assumed. The estimate is finite-dimensional;
+no infinite-graph or continuum claim is made.
+
+**UNVERIFIED:** code and this audit entry pushed to `main`; Muse's
+Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build or
+GitHub Actions were run.
+
+---
+
 ## §8: 有限 Kraus instrument の結果選択的な逐次合成則 (2026-12-26)
 
 Added `finiteGeneralKrausInstrumentSelectiveApply` and
