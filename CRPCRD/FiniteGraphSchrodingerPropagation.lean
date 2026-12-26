@@ -1364,6 +1364,49 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_energy_identity
     _ = ∑ i, x i * f i := by
           rw [← hsplit, hsource]
 
+/-- Maximum-norm bound for the shifted finite weighted-graph
+resolvent. If the source is bounded in absolute value by M and
+(c I + L)x = f with c > 0, then every coordinate of x is bounded
+in absolute value by M / c. This is a finite discrete L-infinity
+resolvent estimate and requires no connectedness or strict edge
+lower bound. -/
+theorem finiteWeightedGraphP123Laplacian_resolvent_abs_bound
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c M : ℝ) (hc : 0 < c) (x f : Fin n → ℝ)
+    (hf : ∀ i, |f i| ≤ M)
+    (hsolve : ∀ i,
+      c * x i + finiteWeightedGraphP123LaplacianAction G x i = f i) :
+    ∀ i, |x i| ≤ M / c := by
+  have hratio : c * (M / c) = M := by
+    field_simp [ne_of_gt hc]
+  have hconst (b : ℝ) (i : Fin n) :
+      finiteWeightedGraphP123LaplacianAction G (fun _ => b) i = 0 := by
+    simp [finiteWeightedGraphP123LaplacianAction]
+  have hupperSolve (i : Fin n) :
+      c * (M / c) +
+        finiteWeightedGraphP123LaplacianAction G (fun _ => M / c) i = M := by
+    rw [hconst]
+    exact hratio
+  have hlowerSolve (i : Fin n) :
+      c * (-(M / c)) +
+        finiteWeightedGraphP123LaplacianAction G (fun _ => -(M / c)) i = -M := by
+    rw [hconst]
+    linarith [hratio]
+  have hupper := finiteWeightedGraphP123Laplacian_resolvent_monotone
+    G c hc x (fun _ => M / c) f (fun _ => M)
+    (by
+      intro i
+      exact (abs_le.mp (hf i)).2)
+    hsolve hupperSolve
+  have hlower := finiteWeightedGraphP123Laplacian_resolvent_monotone
+    G c hc (fun _ => -(M / c)) x (fun _ => -M) f
+    (by
+      intro i
+      exact (abs_le.mp (hf i)).1)
+    hlowerSolve hsolve
+  intro i
+  exact abs_le.mpr ⟨hlower i, hupper i⟩
+
 /-- A quantitative pinned Poincare estimate for a complete finite
 weighted graph. If every off-diagonal coupling is bounded below by
 a common positive constant, then the Dirichlet energy controls the
