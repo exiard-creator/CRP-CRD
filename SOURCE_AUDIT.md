@@ -1,3 +1,37 @@
+## 有限 Schrödinger resolvent の狭義ソース比較原理 (2026-12-27)
+
+Added `finiteWeightedGraphP123Schrodinger_resolvent_strict_monotone_of_connected`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. If two sources
+are pointwise ordered and differ strictly at one vertex, then their
+corresponding solutions for the same finite Schrödinger operator are
+strictly ordered at every vertex. This strengthens non-strict
+order preservation to a global strict comparison principle.
+
+**Assumptions:** finite vertex type `Fin n`; symmetric nonnegative
+edge weights and a fixed real on-site potential; strictly positive
+total diagonal coefficient `0 < c + G.potential i` at every vertex;
+pointwise source order `f i ≤ g i` with strict inequality somewhere;
+positive-edge connectivity between every pair; and two candidate
+solutions satisfying the displayed coordinatewise equations. No
+uniform positive lower bound on positive edge weights is required.
+The statement is conditional on the candidate solutions.
+
+**Duplicate check:** searched the exact proposed declaration name and
+semantic variants for strict source comparison / strict monotonicity
+of the finite graph Schrödinger resolvent. No equivalent declaration
+was found. The existing
+`finiteWeightedGraphP123Schrodinger_resolvent_order_monotone`
+gives only non-strict order; the existing
+`finiteWeightedGraphP123Schrodinger_resolvent_pos_of_connected`
+proves strict positivity for one nonnegative source, not strict
+comparison of two solutions.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## 有限混合 spectrum-broadcast 状態の全 fragment 同時 readout consensus (2026-12-27)
 
 Added `finiteSpectrumBroadcastDensity_allFragmentConsensus` to
