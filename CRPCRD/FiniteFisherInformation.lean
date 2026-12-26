@@ -90,7 +90,7 @@ theorem finiteAmplitudeFisherInformation_eq_zero_iff
       Finset.single_le_sum
         (fun j hj => hnonneg j) (Finset.mem_univ i)
     have hterm : (ρ' i) ^ 2 / ρ i = 0 :=
-      le_antisymm (by simpa [finiteAmplitudeFisherInformation, hzero] using hle)
+      le_antisymm (by simpa [finiteAmplitudeFisherInformation] using hzero ▸ hle)
         (hnonneg i)
     have hnum : (ρ' i) ^ 2 = 0 := by
       rcases (div_eq_zero_iff).mp hterm with h | h
