@@ -110,21 +110,28 @@ theorem finiteTwoQubitSU2_invariant_normalized_unique
     have hcoord : (1 : Fin 2 × Fin 2) = (1, 1) := rfl
     rw [hcoord] at h
     have h' : (4 : ℂ) * ψ (1, 1) = 0 := by
-      linear_combination -3 * h
+      linear_combination -2 * h
     exact (mul_eq_zero.mp h').resolve_left (by norm_num)
   have h10 : ψ (1, 0) = -ψ (0, 1) := by
     have h := congrFun hx (0, 1)
     rw [finiteTwoQubitDiagonalSU2Action_apply] at h
     simp [singletXHalfTurn, singletXHalfTurnMatrix,
       Fin.sum_univ_succ] at h
-    linear_combination h
+    linear_combination -h
   have hzero : (0 : Fin 2 × Fin 2) = (0, 0) := rfl
   have hone : (1 : Fin 2 × Fin 2) = (1, 1) := rfl
+  have hNormExpanded :
+      Complex.normSq (ψ (0, 0)) +
+        Complex.normSq (ψ (0, 1)) +
+        Complex.normSq (ψ (1, 0)) +
+        Complex.normSq (ψ (1, 1)) = 1 := by
+    simpa only [Fintype.sum_prod_type, Fin.sum_univ_succ] using hNorm
+  rw [h00, h11] at hNormExpanded
+  simp at hNormExpanded
   have hNorm' :
       Complex.normSq (ψ (0, 1)) +
         Complex.normSq (ψ (1, 0)) = 1 := by
-    simpa [Fintype.sum_prod_type, Fin.sum_univ_succ, h00, h11]
-      using hNorm
+    nlinarith [hNormExpanded]
   have hCoeff :
       2 * Complex.normSq (ψ (0, 1)) = 1 := by
     rw [h10, Complex.normSq_neg] at hNorm'
