@@ -5196,3 +5196,21 @@ prove unconditional stability, or establish the continuum PDE result.
 
 **UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 build is pending.
 No local build or GitHub Actions were run.
+
+
+## Theorem 10.3: finite-horizon sensitivity with time-varying input errors
+
+Added `finiteNonlinearUnresolved_finite_horizon_sensitivity_varying_input`
+to `CRPCRD/FiniteNonlinearMemory.lean`. Assume the nonlinear unresolved
+recurrence, separate Lipschitz bounds `Lx,Ly ≥ 0), initial discrepancy
+at most `D₀ ≥ 0), and a per-step resolved-history error envelope
+`|x k-x' k| ≤ δ k` with every `δ k ≥ 0`. The theorem derives the
+finite causal estimate with the exact geometric weights:
+`r^n D₀ + (|B|+Lx) Σ_{k<n} r^(n-1-k) δ k`, where
+`r=|A|+Ly`. No strict contraction assumption is needed for this
+finite-horizon bound. This strengthens the constant-envelope estimate
+by retaining the time profile of the input perturbation; it is not a
+continuous Volterra sensitivity theorem.
+
+**UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 build is pending.
+No local build or GitHub Actions were run.
