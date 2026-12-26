@@ -1,26 +1,24 @@
-## 有限完全重み付きグラフの平均ゼロ部分空間における coercivity (2026-12-27)
+## 既存の有限完全重み付きグラフの平均ゼロ coercivity 定理の監査整理 (2026-12-27)
 
-Added `finiteWeightedGraphP123Laplacian_meanZero_coercivity` to
-`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. On mean-zero real
-fields, the weighted graph Laplacian quadratic form controls the
-Euclidean squared norm. The proof reduces the mean-zero norm to the
-deviation from an arbitrary anchor and applies the existing pinned
-coercivity estimate.
+今回追加した重複宣言は削除した。対象は既存の
+`finiteWeightedGraphP123Laplacian_meanZero_coercivity`
+(`CRPCRD/FiniteGraphSchrodingerPropagation.lean`) であり、新規定理ではない。
+既存定理は平均ゼロ条件を満たす有限実数値場について、完全グラフの
+各異頂点結合に一様な正の下限を仮定し、ラプラシアン二次形式が
+ユークリッド二乗ノルムを下から評価する。
 
-**Assumptions:** finite vertex set `Fin n`; the existing symmetric,
-nonnegative weighted-graph structure; a uniform lower bound
-`κ₀ > 0` on every off-diagonal coupling; and the explicit
-mean-zero condition `∑ i, x i = 0`. The bound uses the conservative
-constant `κ₀ / 2`; it is not claimed to be sharp.
+**既存定理の仮定:** 有限頂点集合 `Fin n`、既存の対称・非負重み付き
+グラフ構造、`κ₀ > 0`、全ての異なる頂点対について
+`κ₀ ≤ G.kappa i j`、および `∑ i, x i = 0`。
+定理文には任意のアンカー頂点 `a` も引数として現れるが、
+結論の評価はアンカーに依存しない。定数 `κ₀ / 2` は鋭い定数とは主張しない。
 
-**Scope:** a finite-dimensional Poincare-type estimate for complete
-uniformly coercive weighted graphs only. It does not establish a
-spectral-gap bound for arbitrary sparse connected graphs or a
-continuum Poincare inequality.
+**範囲:** 有限次元の完全・一様 coercive グラフに対する Poincaré 型評価。
+一般の疎な連結グラフや連続系の Poincaré 不等式は含まない。
 
-**UNVERIFIED:** code and this audit entry are pushed to `main`;
-Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
-or GitHub Actions were run.
+**状態:** 既存定理を参照する監査記録のみ更新。今回の重複コードは削除済み。
+この修正後のモジュールビルドは **UNVERIFIED**（Muse確認待ち）。
+GitHub Actions は未使用。
 
 ---
 
