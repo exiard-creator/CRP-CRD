@@ -113,4 +113,43 @@ theorem groupClosedPathTransport_gauge_conjugate
       u start * groupPathTransport A start vertices * (u start)⁻¹ := by
   rw [groupPathTransport_gauge_covariant, hclosed]
 
+
+/-- In a group-valued finite path, inserting an edge immediately
+followed by its inverse at an internal vertex leaves the ordered
+transport unchanged. -/
+theorem groupPathTransport_cancel_internal_spur
+    (A : GroupEdgeTransport V G)
+    (hA : ∀ x y, A y x = (A x y)⁻¹)
+    (start : V) (pathPrefix suffix : List V) (next : V) :
+    groupPathTransport A start
+      (pathPrefix ++
+        ([next, discretePathEndpoint start pathPrefix] ++ suffix)) =
+      groupPathTransport A start (pathPrefix ++ suffix) := by
+  let pivot := discretePathEndpoint start pathPrefix
+  have hspur : groupPathTransport A pivot [next, pivot] = 1 := by
+    simp only [groupPathTransport]
+    rw [hA pivot next]
+    simp
+  have hend : discretePathEndpoint pivot [next, pivot] = pivot := by
+    simp [discretePathEndpoint]
+  calc
+    groupPathTransport A start
+        (pathPrefix ++ ([next, pivot] ++ suffix)) =
+        groupPathTransport A
+          (discretePathEndpoint start (pathPrefix ++ [next, pivot]))
+          suffix *
+          groupPathTransport A start (pathPrefix ++ [next, pivot]) := by
+            rw [groupPathTransport_append]
+    _ = groupPathTransport A pivot suffix *
+          (groupPathTransport A pivot [next, pivot] *
+            groupPathTransport A start pathPrefix) := by
+          rw [discretePathEndpoint_append, hend,
+            groupPathTransport_append]
+    _ = groupPathTransport A pivot suffix *
+          groupPathTransport A start pathPrefix := by
+          rw [hspur]
+          simp
+    _ = groupPathTransport A start (pathPrefix ++ suffix) := by
+          rw [groupPathTransport_append]
+
 end CRPCRD.Omnidirectional
