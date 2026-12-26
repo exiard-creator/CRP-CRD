@@ -3234,6 +3234,88 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_potential_monotone
   intro i
   exact sub_nonneg.mp (hnonneg i)
 
+
+/-- Joint comparison for the finite weighted-graph Schrödinger
+resolvent. If both the on-site potential and the source are increased
+pointwise, with the larger-potential source nonnegative, then the
+corresponding solution cannot increase. The graph Laplacian and shift
+are held fixed.
+
+**Assumptions:** finite vertex type Fin n; two graph structures with
+pointwise identical symmetric nonnegative edge weights; fixed real
+shift c; pointwise ordered potentials; strict positivity of
+c + G.potential i; pointwise ordered sources with the source for W
+nonnegative; and candidate solutions of both coordinatewise equations.
+No connectedness or uniform positive lower edge-weight bound is
+required. The result is conditional on both candidate solutions. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_joint_monotone
+    {n : ℕ} (G W : FiniteWeightedGraphP123 n)
+    (c : ℝ)
+    (hweights : ∀ i j : Fin n, G.kappa i j = W.kappa i j)
+    (hpotential : ∀ i : Fin n, G.potential i ≤ W.potential i)
+    (hdiag : ∀ i : Fin n, 0 < c + G.potential i)
+    (x y f g : Fin n → ℝ)
+    (hsourceOrder : ∀ i, g i ≤ f i)
+    (hg : ∀ i, 0 ≤ g i)
+    (hx : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i)
+    (hy : ∀ i,
+      c * y i +
+        (W.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction W y i) = g i) :
+    ∀ i, y i ≤ x i := by
+  have hWdiag : ∀ i : Fin n, 0 < c + W.potential i := by
+    intro i
+    linarith [hdiag i, hpotential i]
+  have hy_nonneg :=
+    finiteWeightedGraphP123Schrodinger_resolvent_nonneg
+      W c hWdiag y g hg hy
+  have haction (i : Fin n) :
+      finiteWeightedGraphP123LaplacianAction G
+          (fun j => x j - y j) i =
+        finiteWeightedGraphP123LaplacianAction G x i -
+          finiteWeightedGraphP123LaplacianAction G y i := by
+    simp only [finiteWeightedGraphP123LaplacianAction]
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  have hlap (i : Fin n) :
+      finiteWeightedGraphP123LaplacianAction G y i =
+        finiteWeightedGraphP123LaplacianAction W y i := by
+    simp only [finiteWeightedGraphP123LaplacianAction]
+    apply Finset.sum_congr rfl
+    intro j hj
+    rw [hweights i j]
+  have hoperator (i : Fin n) :
+      c * (x i - y i) +
+        (G.potential i * (x i - y i) +
+          finiteWeightedGraphP123LaplacianAction G
+            (fun j => x j - y j) i) =
+        (f i - g i) + (W.potential i - G.potential i) * y i := by
+    rw [haction i]
+    rw [hlap i]
+    linarith [hx i, hy i]
+  have hsource : ∀ i,
+      0 ≤ (f i - g i) +
+        (W.potential i - G.potential i) * y i := by
+    intro i
+    apply add_nonneg
+    · exact sub_nonneg.mpr (hsourceOrder i)
+    · exact mul_nonneg
+        (sub_nonneg.mpr (hpotential i)) (hy_nonneg i)
+  have hnonneg :=
+    finiteWeightedGraphP123Schrodinger_resolvent_nonneg
+      G c hdiag (fun i => x i - y i)
+      (fun i =>
+        (f i - g i) +
+          (W.potential i - G.potential i) * y i)
+      hsource hoperator
+  intro i
+  exact sub_nonneg.mp (hnonneg i)
+
 /-- The finite real Schrödinger operator with on-site potential,
 represented as a linear endomorphism of the vertex fields. -/
 def finiteWeightedGraphP123SchrodingerOperatorLinearMap
