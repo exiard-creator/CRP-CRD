@@ -1085,7 +1085,7 @@ theorem finiteStochasticKernelDetailedBalance_backward_l2_contraction
         _ = (∑ i, K.weight i j * f i ^ 2) - m ^ 2 := by
               simp [m, hcolumn]
               <;> ring
-    dsimp [m] at hvariance_nonneg ⊢
+    dsimp [m] at hvariance_nonneg hvariance ⊢
     nlinarith
   calc
     (∑ j, π j *
@@ -1094,14 +1094,19 @@ theorem finiteStochasticKernelDetailedBalance_backward_l2_contraction
           apply Finset.sum_le_sum
           intro j hj
           exact mul_le_mul_of_nonneg_left (hlocal j) (hπ_nonneg j)
+    _ = ∑ j, ∑ i, (π j * K.weight i j) * f i ^ 2 := by
+          apply Finset.sum_congr rfl
+          intro j hj
+          rw [Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro i hi
+          ring
+    _ = ∑ i, ∑ j, (π j * K.weight i j) * f i ^ 2 := by
+          rw [Finset.sum_comm]
     _ = ∑ i, (∑ j, π j * K.weight i j) * f i ^ 2 := by
-          rw [finiteStochasticKernelBackwardAction, Finset.sum_comm]
           apply Finset.sum_congr rfl
           intro i hi
           rw [← Finset.sum_mul]
-          apply Finset.sum_congr rfl
-          intro j hj
-          ring
     _ = ∑ i, π i * f i ^ 2 := by
           apply Finset.sum_congr rfl
           intro i hi
