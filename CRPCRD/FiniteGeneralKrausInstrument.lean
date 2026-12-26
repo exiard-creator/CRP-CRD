@@ -745,22 +745,21 @@ theorem finiteGeneralKrausInstrumentSequentialOutcomeProbability_chain
           (finiteGeneralKrausInstrumentCompose M N) (k, j) ρ =
         (Matrix.trace Y).re := by
     show (Matrix.trace
-      (finiteGeneralKrausInstrumentSelectiveMatrix
-        (finiteGeneralKrausInstrumentCompose M N) (k, j) ρ)).re = _
-    rw [finiteGeneralKrausInstrumentSelectiveMatrix,
-      finiteGeneralKrausInstrumentSelectiveApply_compose]
-    rfl
+      (finiteGeneralKrausInstrumentSelectiveApply
+        (finiteGeneralKrausInstrumentCompose M N) (k, j) ρ.matrix)).re = _
+    rw [finiteGeneralKrausInstrumentSelectiveApply_compose]
   have hconditional :
       finiteGeneralKrausInstrumentOutcomeProbability N j
           (finiteGeneralKrausInstrumentConditionalDensity M k ρ hp) =
         ((1 / p : ℝ) * (Matrix.trace Y).re) := by
-    unfold finiteGeneralKrausInstrumentOutcomeProbability
-      finiteGeneralKrausInstrumentSelectiveMatrix
-      finiteGeneralKrausInstrumentConditionalDensity
-      finiteGeneralKrausInstrumentSelectiveApply
-    simp only [Matrix.mul_smul, Matrix.smul_mul, Finset.sum_smul,
+    show (Matrix.trace
+      (finiteGeneralKrausInstrumentSelectiveApply N j
+        ((1 / p : ℝ) • X))).re = _
+    simp only [finiteGeneralKrausInstrumentSelectiveApply,
+      Matrix.mul_smul, Matrix.smul_mul, Finset.sum_smul,
       Matrix.trace_smul, Complex.mul_re]
-    simp [p, X, Y, Complex.ofReal_re, Complex.ofReal_im]
+    simp [Y, finiteGeneralKrausInstrumentSelectiveApply,
+      Finset.mul_sum, Matrix.trace_sum]
   rw [hbranch, hconditional]
   dsimp [p]
   field_simp [ne_of_gt hp]
