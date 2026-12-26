@@ -332,7 +332,7 @@ theorem finiteGraphP124_schrodingerPropagator_norm_le
       x ^ (m + G.dist i j) /
         (Nat.factorial (m + G.dist i j) : ℝ) := by
     dsimp [f]
-    rw [Complex.norm_mul, ← Complex.ofReal_inv, Complex.norm_real, abs_of_nonneg (by positivity)]
+    rw [Complex.norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (by positivity)]
     calc
       (Nat.factorial (m + G.dist i j) : ℝ)⁻¹ *
           ‖(A ^ (m + G.dist i j)) i j‖
@@ -1514,9 +1514,10 @@ theorem finiteWeightedGraphP123SchrodingerPropagator_entry_bound
     (D : _root_.FiniteGraphP124Distance n)
     (hadj : ∀ i j, G.adjacent i j → D.dist i j ≤ 1)
     (t hbar M : ℝ) (hhbar : 0 < hbar)
-    (hM : ‖(fun i j =>
-      finiteWeightedGraphP123Generator G hbar hhbar i j :
-        Matrix (Fin n) (Fin n) ℂ)‖ ≤ M)
+    (hM : @Norm.norm (Matrix (Fin n) (Fin n) ℂ)
+      (@NormedRing.toNorm (Matrix (Fin n) (Fin n) ℂ)
+        _root_.instFiniteGraphP124MatrixNormedRing)
+      (fun i j => finiteWeightedGraphP123Generator G hbar hhbar i j) ≤ M)
     (i j : Fin n) :
     ‖_root_.finiteGraphP124SchrodingerPropagator
       (fun a b => finiteWeightedGraphP123Generator G hbar hhbar a b)
