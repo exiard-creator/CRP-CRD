@@ -1,3 +1,21 @@
+## §16 finite Pauli algebra follow-up (2026-12-26)
+
+A code-to-audit reconciliation confirmed that the older §16 status
+entries saying site commutation was missing are stale: all nine
+distinct-site Pauli-axis commutators and same-site anticommutators
+already exist in `FiniteQubitPauliCommutation.lean`. The same module
+now additionally proves the three cyclic same-site products
+`XY=iZ`, `YZ=iX`, and `ZX=iY` for arbitrary finite qubit count
+and arbitrary spectator-state coordinates. The reverse products follow
+from the existing same-site anticommutation laws.
+
+This is the selected new finite, self-contained item. It records the
+local Pauli multiplication table in the existing bit-string model;
+it does not assert an infinite tensor-product result or any new
+physical classification. The new proofs and audit update are
+**UNVERIFIED** pending the user's Lean 4.19.0 / Mathlib 4.19.0 build.
+No GitHub Actions were run.
+
 ## Section 8.4 audit reconciliation and finite Lüders addition (2026-12-26)
 
 The stale entries for Theorem 8.19 and Proposition 8.20 have been
@@ -414,10 +432,12 @@ the C*-algebra/self-adjoint operator-norm argument, and the resulting
 general 2√2 bound are not formalized.
 
 
-### Remaining quantum readout and measurement results
+### Remaining general/analytic quantum readout and measurement results
 
-The repository does not yet formalize the following additional results
-from Sections 8, 10, and 16 of the first paper:
+The entries below distinguish finite-coordinate results already implemented
+from the remaining general or analytic extensions in Sections 8, 10, and 16.
+A finite implementation listed here is not evidence for the corresponding
+infinite-dimensional or continuous theorem.
 
 - Proposition 8.13: FiniteBranchWeight.lean proves the real pair-plane
   quadratic-form classification using invariance under normalized
@@ -2904,8 +2924,8 @@ No theorem connects the pure-power algebra or Fermat equation to a spatial-dimen
 ### §16 / §13 / §20 追加形式化の範囲と未実装項目
 
 - §16 Theorem 16.1: `FiniteTensorCoordinates.lean` が有限二因子テンソル座標、基底展開、積振幅内積の因子分解、双線形合成の有限線形拡張を形式化。Hilbert 完備化と無限次元ユニタリ同定は未実装。
-- §16 Pauli: `FiniteQubitPauliTensor.lean` が任意有限 qubit 配置の各サイトに Pauli X/Y/Z を持ち上げ、それぞれの二乗が恒等であることを証明。サイト間交換則は未実装。
-- §16 singlet: 既存二量子ビットの singlet kernel / Pauli 相関 / Born probability は形式化済み。任意個の qubit の同時 SU(2) 不変 singlet sector とその多重度は未実装。
+- §16 Pauli: `FiniteQubitPauliTensor.lean` が任意有限 qubit 配置の各サイトに Pauli X/Y/Z を持ち上げ、それぞれの二乗が恒等であることを証明。`FiniteQubitPauliCommutation.lean` は異なるサイトの全9軸組の可換性、同一サイトの異なる軸の反交換、および今回追加した循環積 `XY=iZ`, `YZ=iX`, `ZX=iY` を形式化済み。これらは有限 bit-string 座標モデルの演算則であり、無限テンソル積の主張ではない。
+- §16 singlet: 二量子ビットの singlet kernel / Pauli 相関 / Born probability は形式化済み。`FiniteQubitTensorSU2Action.lean` は任意の偶数個の qubit に対する標準隣接ペアリング singlet の不変性を有限成分表示で証明する。`FiniteQubitSingletMultiplicity.lean` は標準的な完全可約性・重み空間データを仮定した条件付き多重度公式を証明する。一方、具体的 bit-string 作用について不変部分空間全体の基底・次元を無条件に分類する定理、および Clebsch–Gordan 分解そのものは未実装。
 - §13 Theorem 13.1: `FiniteAlternatingPairFactorizationGeneral.lean` が任意有限座標次元の一意因子化を証明。抽象的な任意実ベクトル空間での座標非依存版は未実装。
 - §13 Theorem 13.4: 今回 n=2 の quarter-turn obstruction を追加。既存 n≥4 の座標 stabilizer obstruction と n=3 の SO(3) 座標 intertwiner 分類を合わせ、有限座標モデルの次元ケースを補完。任意 oriented Euclidean space の抽象表現論パッケージングは未実装。
 - §20 Proposition 20.2: 既存 `Minimality.lean` の Hodge-degree 結果は Definition 20.1 の最小 primitive 構成条件下でのみ成立。追加の G₂ 型テンソルを許す一般 vector cross product には適用しない。
@@ -3003,18 +3023,17 @@ Mathlib 4.19.0 のビルド前であり未検証。Proposition 16.5 の二量子
 
 ### 状態更新
 
-直前の局所縮約補題の記録にある「添字再編成および一般 k の不変性は未実装」は
-dc53c92 時点の状態である。今回、添字再編成と和分解
-`finiteQubitPairing_sum_prod` を追加した。一般 k の不変性はまだ未実装。
+直前の局所縮約補題の記録は dc53c92 時点の履歴である。その後、添字再編成と和分解
+`finiteQubitPairing_sum_prod` に加え、一般 k の標準隣接ペアリング singlet 不変性
+`finiteQubitStandardPairingSinglet_invariant` も実装済み（詳細は後続節）。
 
 
 ## §16 ペア局所作用項の因数分解（未検証）
 
-`finiteQubitPairing_actionTerm_factorization` を追加。
-全座標の行列係数積を `finiteQubitPairingIndexEquiv` でペア添字に再編成し、
-標準ペアリング singlet の積と合わせて、各ペアに局所的な二量子ビット
-singlet 縮約の被和項となる積へ書き換える。一般 k 不変性の証明は未完了。
-Lean 4.19.0 / Mathlib 4.19.0 のビルド前であり未検証。
+`finiteQubitPairing_actionTerm_factorization` は全座標の行列係数積を
+`finiteQubitPairingIndexEquiv` でペア添字に再編成し、標準ペアリング singlet の積と合わせて、
+各ペアの局所二量子ビット singlet 縮約へ因数分解する。一般 k 不変性は後続節で実装済み。
+当時の記録として残し、現状の未検証ステータスは後続節を参照。
 
 
 ### §16 — general-k standard-pairing singlet invariance (pending build)
