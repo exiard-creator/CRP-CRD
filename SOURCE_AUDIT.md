@@ -14,9 +14,10 @@ positivity premise, or step-size restriction is imposed. This is a
 finite-dimensional identity and does not assert a continuum operator
 estimate.
 
-**UNVERIFIED:** code pushed to `main` in commit
-`a118a2a3b69ece3ae71344b708ba9f14cfea1fb1`. Lean 4.19.0 / Mathlib 4.19.0 verification
-is pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed the repaired theorem in
+`CRPCRD.FiniteSpectralSectors` at commit `8ba99a8`
+(exit 0, zero errors). The proof corrections were pushed in that
+commit. No GitHub Actions were run.
 
 ---
 
@@ -5712,3 +5713,26 @@ is finite-dimensional and does not claim a continuum operator estimate.
 `4f84b1781ce764003606a92722270f03d2440c57`. Muse's Lean 4.19.0 /
 Mathlib 4.19.0 rebuild is pending. No local build or GitHub Actions
 were run.
+
+
+## Section 12: pinned coercivity estimate for a complete finite weighted graph (2026-12-26)
+
+Added `finiteWeightedGraphP123Laplacian_pinned_coercivity` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. If every
+off-diagonal coupling is bounded below by a common constant
+`κ₀ > 0`, then the finite graph Dirichlet energy is at least
+`(κ₀/2) * Σᵢ (xᵢ - xₐ)²` for every real state `x` and every
+chosen anchor vertex `a`. Thus energy controls deviation from a
+pinned value, not merely the kernel.
+
+**Assumptions:** finite vertex set `Fin n`, symmetric
+nonnegative graph weights from the existing graph structure, and a
+uniform strictly positive lower bound on every off-diagonal weight.
+This is a quantitative finite complete-graph estimate; it does not
+claim a Poincare constant for arbitrary sparse connected graphs,
+nor a continuum limit.
+
+**UNVERIFIED:** code pushed to `main` in commit
+`8159577f5a842204b071f57ceffdc85255d3e820`. Lean 4.19.0 /
+Mathlib 4.19.0 verification is pending. No local build or GitHub
+Actions were run.
