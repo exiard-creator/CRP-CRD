@@ -1,3 +1,36 @@
+## 非定数ポテンシャルを持つ有限 Schrödinger resolvent の Dirichlet エネルギー評価 (2026-12-27)
+
+Added `finiteWeightedGraphP123Schrodinger_resolvent_dirichlet_energy_bound`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. If
+`c + G.potential i ≥ μ > 0` at every vertex and
+`(c I + V + L)x = f`, then
+`μ * (1/2) Σᵢⱼ κ(i,j)(xᵢ-xⱼ)² ≤ Σᵢ fᵢ²`.
+This controls the graph-gradient energy of the solution in the
+presence of a possibly nonconstant on-site potential.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted-graph structure and fixed real on-site
+potential; `μ > 0` and the pointwise coercivity condition
+`μ ≤ c + G.potential i`; real fields `x,f`; and the explicit
+coordinatewise Schrödinger equation. No connectedness or positive
+lower bound on edge weights is required. The result is conditional
+on a candidate solution and asserts no existence or invertibility.
+
+**Duplicate check:** searched the exact proposed declaration name
+and semantic variants for a finite Schrödinger resolvent Dirichlet
+energy estimate with a pointwise lower bound on the total diagonal
+coefficient. Existing results include the quadratic-form identity,
+the quadratic-form lower bound, the L² resolvent estimate, and the
+zero-potential Laplacian Dirichlet-energy bound; none states this
+potential-dependent source-to-edge-energy estimate.
+
+**UNVERIFIED:** code commits `0cddec4` and `77324a8`, and this
+audit entry, are pushed to `main`. Muse's Lean 4.19.0 /
+Mathlib 4.19.0 build is pending. No local build or GitHub Actions
+were run.
+
+---
+
 ## 非定数ポテンシャルを持つ有限 Schrödinger resolvent の重み付き総量収支 (2026-12-27)
 
 Added `finiteWeightedGraphP123Schrodinger_resolvent_total_mass`
@@ -24,9 +57,9 @@ only gives the unweighted identity for `c I + L`; the existing
 Schrödinger quadratic-form identity is an energy identity, not this
 summed coordinate balance. No equivalent declaration was found.
 
-**UNVERIFIED:** code commit `68afcf0` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
-pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed commit `05f200c`; module
+`CRPCRD.FiniteGraphSchrodingerPropagation` succeeded (exit 0,
+zero errors).
 
 ---
 
