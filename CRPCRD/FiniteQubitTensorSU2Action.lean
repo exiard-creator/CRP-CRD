@@ -494,4 +494,38 @@ theorem finiteQubitStandardPairingSinglet_sum_normSq
           simp
 
 
+/-- The computational support of the standard adjacent-pairing
+singlet has exactly 2^k basis strings. The proof combines the exact
+coefficient support criterion with the zero-or-one coefficient norm:
+the total squared norm is therefore precisely the number of supported
+basis strings. -/
+theorem finiteQubitStandardPairingSinglet_support_card
+    (k : Nat) :
+    (Finset.univ.filter
+      (fun x : FiniteQubitBitString (2 * k) =>
+        finiteQubitStandardPairingSinglet k x ≠ 0)).card = 2 ^ k := by
+  classical
+  have hsum :
+      (∑ x : FiniteQubitBitString (2 * k),
+        Complex.normSq (finiteQubitStandardPairingSinglet k x)) =
+      ∑ x ∈ Finset.univ.filter
+        (fun x : FiniteQubitBitString (2 * k) =>
+          finiteQubitStandardPairingSinglet k x ≠ 0), (1 : ℝ) := by
+    rw [Finset.sum_filter]
+    apply Finset.sum_congr rfl
+    intro x hx
+    rcases finiteQubitStandardPairingSinglet_component_normSq_zero_or_one
+        k x with hzero | hone
+    · have hxzero :
+          finiteQubitStandardPairingSinglet k x = 0 :=
+        Complex.normSq_eq_zero.mp hzero
+      simp [hxzero]
+    · have hxne : finiteQubitStandardPairingSinglet k x ≠ 0 := by
+        intro h
+        simp [h] at hone
+      simp [hxne, hone]
+  rw [← finiteQubitStandardPairingSinglet_sum_normSq] at hsum
+  simpa using hsum
+
+
 end CRPCRD
