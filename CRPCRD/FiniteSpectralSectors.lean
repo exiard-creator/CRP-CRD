@@ -506,30 +506,29 @@ theorem finiteModeCoupling_implicitMidpoint_spectralEnergy_eq
     unfold finiteModeDirichletEnergy
     rw [← Finset.sum_sub_distrib]
     calc
-      (∑ i, eigenvalue i * (xNext i) ^ 2 -
-          eigenvalue i * (x i) ^ 2) =
+      (∑ i, (eigenvalue i * (xNext i) ^ 2 -
+          eigenvalue i * (x i) ^ 2)) =
         ∑ i, 2 * τ *
           (eigenvalue i * mid i * finiteModeCoupling V mid i) := by
             apply Finset.sum_congr rfl
             intro i hi
             have hs := hstep i
-            dsimp [mid] at hs
-            rw [hs]
+            have hfactor : eigenvalue i * (xNext i) ^ 2 -
+                eigenvalue i * (x i) ^ 2 =
+                2 * eigenvalue i * mid i * (xNext i - x i) := by
+              dsimp [mid]
+              ring
+            rw [hfactor, hs]
             dsimp [mid]
-            unfold finiteModeCoupling
             ring
       _ = 2 * τ *
           (∑ i, eigenvalue i * mid i *
             (∑ j, V i j * mid j)) := by
-            rw [← Finset.mul_sum]
-            congr 1
+            rw [Finset.mul_sum]
             apply Finset.sum_congr rfl
             intro i hi
             simp [finiteModeCoupling, mul_assoc]
-    simpa [finiteModeCoupling] using
-      (show 2 * τ *
-          (∑ i, eigenvalue i * mid i *
-            (∑ j, V i j * mid j)) = 0 by rw [hzero]; ring)
+      _ = 0 := by rw [hzero]; ring
   exact sub_eq_zero.mp hdiff
 
 
