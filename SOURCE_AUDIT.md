@@ -5281,3 +5281,24 @@ spectral-gap or continuum result.
 pushed to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
 No local build or GitHub Actions were run.
 
+
+## Section 12: kernel characterization on arbitrary finite weighted graphs (2026-12-26)
+
+Added `finiteWeightedGraphP123Laplacian_eq_zero_iff_edgewise_constant`.
+For any finite undirected weighted graph with symmetric nonnegative
+couplings, the Laplacian kernel consists exactly of functions equal
+across every pair whose coupling is strictly positive. The proof uses
+the Dirichlet-energy identity and nonnegativity to show each
+edge-energy term vanishes; conversely, each positive-weight edge has
+zero difference, while zero-weight pairs contribute nothing.
+
+Unlike the complete-positive-weight special case, this theorem makes
+no connectedness or completeness assumption. It characterizes
+constancy separately on positive-coupling components; it does not
+identify those components with graph-theoretic paths, prove a
+spectral-gap estimate, or establish a continuum limit.
+
+**UNVERIFIED:** the Lean declaration and this audit update have been
+pushed to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
+No local build or GitHub Actions were run.
+
