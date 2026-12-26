@@ -1983,6 +1983,7 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_l2_bound
     (hsolve : ∀ i,
       c * x i + finiteWeightedGraphP123LaplacianAction G x i = f i) :
     c ^ 2 * (∑ i, (x i) ^ 2) ≤ ∑ i, (f i) ^ 2 := by
+  classical
   let S : ℝ := ∑ i, (x i) ^ 2
   let P : ℝ := ∑ i, x i * f i
   let F : ℝ := ∑ i, (f i) ^ 2
@@ -2009,14 +2010,14 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_l2_bound
     linarith [henergy, hDir]
   have hcs := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ x f
   have hsquare : (c * S) ^ 2 ≤ P ^ 2 := by
-    nlinarith [sq_nonneg (P - c * S), sq_nonneg (P + c * S)]
+    nlinarith [sq_nonneg (P - c * S), sq_nonneg (P + c * S),
+      mul_nonneg (le_of_lt hc) hS, hpair]
   have hquad : (c * S) ^ 2 ≤ S * F := by
     dsimp [S, P, F] at hsquare ⊢
     nlinarith [hcs]
   by_cases hSz : S = 0
-  · simp only [hSz, zero_mul]
-    dsimp [F]
-    exact Finset.sum_nonneg fun i hi => sq_nonneg (f i)
+  · show (0 : ℝ) ≤ F
+    exact hF
   · have hSpos : 0 < S := lt_of_le_of_ne hS (Ne.symm hSz)
     by_contra hnot
     have hbad : 0 < c ^ 2 * S - F := lt_of_not_ge hnot
