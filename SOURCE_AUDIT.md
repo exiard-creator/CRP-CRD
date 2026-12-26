@@ -5067,3 +5067,24 @@ uniform bounds under time-varying forcing.
 
 **UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0
 module-only build is pending. No local build or GitHub Actions were run.
+
+
+## Theorem 10.1: explicit finite convolution kernel for block memory (2026-12-26)
+
+Added `finiteResolvedMemory_eq_finite_convolution` to
+`CRPCRD/FiniteBlockMemory.lean`. For the scalar discrete recurrence
+(m_{n+1}=A m_n+B y_n), (m_0=0), it identifies the accumulated
+causal memory exactly with the finite convolution
+\(m_n=\sum_{k<n} A^{n-1-k}B y_k\). Thus each past unresolved input
+is weighted by its remaining number of resolved-sector propagation
+steps. No positivity, stability, or bounded-input assumption is
+needed for this algebraic identity; the scalar constant-coefficient
+recurrence and zero initial memory are part of the definition.
+
+This strengthens the existing finite block-memory result by exposing
+the discrete memory kernel explicitly. It does not prove the
+continuous-time operator-valued Volterra kernel, semigroup estimates,
+or Banach-space regularity in Theorem 10.1.
+
+**UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0
+module-only build is pending. No local build or GitHub Actions were run.
