@@ -905,6 +905,7 @@ theorem finiteModeCoupling_implicitMidpoint_resolvent_forcing_energy_eq
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro j hj
+    simp only [Pi.sub_apply]
     ring
   have hleft :
       (∑ i : Fin n,
@@ -917,8 +918,9 @@ theorem finiteModeCoupling_implicitMidpoint_resolvent_forcing_energy_eq
     rw [hhalf i, ← hsolve i]
     congr 1
     ring
+  simp only [Pi.sub_apply] at henergy
   rw [hleft] at henergy
-  exact henergy.symm
+  exact henergy
 
 
 end CRPCRD.Omnidirectional
