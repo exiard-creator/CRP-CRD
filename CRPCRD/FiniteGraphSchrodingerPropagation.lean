@@ -2450,7 +2450,7 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_abs_bound
           (by
             intro i
             show -f i ≤ (c + G.potential i) * (M / μ)
-            exact le_trans (abs_le.mp (hf i)).1 (hbarrierLower i))
+            exact le_trans (neg_le.mpr (abs_le.mp (hf i)).2) (by linarith [hbarrierLower i]))
       intro i
       have h := hlower i
       simp only [] at h
