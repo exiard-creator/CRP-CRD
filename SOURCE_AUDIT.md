@@ -22,9 +22,9 @@ unitarity, and `finiteHermitianHamiltonian_schrodinger_propagator_unitary`
 proves unitarity for a Hermitian Hamiltonian; neither states
 conservation of a commuting observable.
 
-**UNVERIFIED:** code commit `c303ffc` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
-pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse reported that code commit `6b5aab0`
+passed the target module and the full repository build with exit 0
+and zero errors. No local build or GitHub Actions were run.
 
 ---
 
@@ -8964,3 +8964,38 @@ maximum estimate.
 **UNVERIFIED:** code and this audit entry are pushed to `main`.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
 or GitHub Actions were run.
+
+
+## 有限制御相互作用における部門別観測量の保存 (2026-12-27)
+
+Added `finiteControlledInteraction_conservedBlockObservable` to
+`CRPCRD/FiniteControlledInteractionExponential.lean`. It proves
+that a block-diagonal observable is conserved by the full controlled
+interaction propagator when, in every pointer sector, its block is
+Hermitian and commutes with the environment Hamiltonian. The
+observable may be different in each sector; the result assembles
+these sectorwise conditions into one full-space Heisenberg
+conservation identity.
+
+**Assumptions:** finite environment and pointer coordinate types as
+in `FiniteControlledInteractionData`; nonzero real `D.hbar`;
+the existing real coupling and pointer eigenvalues; a family of
+finite complex observable matrices `O i`; sectorwise Hermiticity
+`(O i)ᴴ = O i`; and sectorwise commutation
+`D.environment * O i = O i * D.environment`. The evolution time
+is any real `t`, with the physical time scaling `t / D.hbar`.
+No spectral nondegeneracy, initial-state restriction, or
+infinite-dimensional claim is included.
+
+**Duplicate check:** before implementation, searched the exact name
+`finiteControlledInteraction_conservedBlockObservable` and
+semantic variants for conservation of sector-dependent block
+observables under a finite controlled interaction exponential. No
+equivalent declaration was found. The generic
+`finiteHermitianHamiltonian_conservedObservable` handles a single
+full-space commuting pair but does not assemble the sectorwise
+conditions for this controlled block structure.
+
+**UNVERIFIED:** code commit `e7689b4` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
+pending. No local build or GitHub Actions were run.
