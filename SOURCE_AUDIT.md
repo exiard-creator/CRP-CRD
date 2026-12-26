@@ -1,3 +1,23 @@
+
+## Section 12: finite star-pinned coercivity on a sparse weighted graph (2026-12-26)
+
+Added `finiteWeightedGraphP123Laplacian_star_pinned_coercivity`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. The theorem proves
+that the Dirichlet energy controls the squared deviation from a chosen
+anchor when each other vertex has a direct anchor edge whose weight is
+at least `κ₀ > 0`.
+
+**Assumptions:** finite vertex set; the existing graph's symmetric
+nonnegative weights; a chosen anchor; and a uniform positive lower
+bound only on the anchor-star edges. No lower bound is required on
+edges between non-anchor vertices, and completeness is not assumed.
+The conclusion is a finite discrete coercivity estimate, not the
+regular-lattice continuum limit of Proposition 12.5.
+
+**UNVERIFIED:** code and audit entry pushed to `main`; Muse's Lean
+4.19.0 / Mathlib 4.19.0 build is pending. No local build or GitHub
+Actions were run.
+
 ## §9.4: 有限 implicit-midpoint resolvent の forcing 差に対する厳密恒等式 (2026-12-26)
 
 Added `finiteModeCoupling_implicitMidpoint_resolvent_forcing_energy_eq`
