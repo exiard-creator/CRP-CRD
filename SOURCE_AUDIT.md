@@ -35,9 +35,9 @@ satisfying the stated left-kernel condition; and a candidate
 existence claim, positivity, spectral block decomposition, or
 step-size restriction is assumed.
 
-**UNVERIFIED:** code pushed to `main` in commit `c492b60`;
-Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
-or GitHub Actions were run.
+**VERIFIED:** Muse confirmed
+`CRPCRD.FiniteSpectralSectors` at commit `016cb55`
+(exit 0, zero errors).
 
 ---
 
