@@ -969,9 +969,16 @@ infinite-dimensional or continuous theorem.
 - Theorem 10.7: FiniteFisherInformation.lean proves the finite
   weighted-sum amplitude–phase decomposition of momentum variance
   into phase-gradient variance and the nonnegative Fisher term
-  (ℏ²/4)Σ(ρ′)²/ρ for positive normalized weights. The continuum
-  differential operator, integration-by-parts identity, uncertainty
-  inequality, and Gaussian equality case remain unformalized.
+  (ℏ²/4)Σ(ρ′)²/ρ for positive normalized weights. It also proves a
+  finite covariance–Fisher Cauchy–Schwarz bound for positive weights,
+  and an equality identity under the explicitly linear finite score
+  profile. These are finite weighted-sum statements. The continuum
+  differential operator, integration-by-parts identity, position–
+  momentum uncertainty inequality with its continuum boundary
+  hypotheses, and genuine Gaussian equality case remain unformalized.
+  The new covariance–Fisher theorem is **UNVERIFIED** pending Muse's
+  Lean 4.19.0 / Mathlib 4.19.0 build; no local build or GitHub Actions
+  were run.
 - Theorem 16.7: FiniteCHSHOperator.lean proves the general
   noncommutative square identity C² = 4I − [A₀,A₁][B₀,B₁] for
   involutive observables with cross-party commutation, and proves
@@ -4908,6 +4915,22 @@ the position--momentum uncertainty theorem remain unformalized.
 and this audit update await Muse's Lean 4.19.0 / Mathlib 4.19.0 build.
 No GitHub Actions were run.
 
+
+## Theorem 10.7: finite covariance–Fisher inequality (2026-12-26)
+
+Added `finitePositionScoreCovariance_sq_le_variance_mul_fisher`
+to `CRPCRD/FiniteFisherInformation.lean`. For arbitrary finite
+strictly positive weights, finite positions, and finite density
+derivatives, it proves
+`Cov_ρ(x, ρ'/ρ)^2 ≤ Var_ρ(x) · Σ(ρ')²/ρ`
+by finite weighted Cauchy–Schwarz. No normalization or linear-score
+assumption is added. This is not the continuum integration-by-parts
+identity `Cov(x,ρ'/ρ) = -1`, and therefore does not establish the
+Cramér–Rao bound with right-hand side one or the continuum Gaussian
+equality case.
+
+**UNVERIFIED:** pushed to `main`; Muse's module-only build is pending.
+No local build or GitHub Actions were run.
 
 ## Theorem 10.7: finite Gaussian-score equality (2026-12-26)
 
