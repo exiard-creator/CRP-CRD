@@ -1,3 +1,30 @@
+## 実質項目の再照合と一般有限部分トレース（2026-12-26）
+
+優先候補のうち、§13 Theorem 13.1 の有限版は既に
+`CRPCRD/FiniteAlternatingPairFactorizationGeneral.lean` に実装済みであることを
+実コードで確認した。`alternatingPairFactorN_existsUnique` は、有限実座標空間上の
+交代双線形写像が、反対称行列で表した有限次元の第2外冪モデル
+`PairBivectorN n` を経由して一意に因子分解することを示す。
+したがって今回これを重複実装せず、監査上も既存実装として扱う。
+これは有限座標版であり、無限次元の完備化・外冪の主張ではない。
+
+§8.21 / §8.29 については、既存の
+`FinitePureBranchingBroadcast.lean` が純粋分岐および共通保持記録を持つ
+有限混合族の部分トレースを扱う一方、任意の有限行列に作用する一般部分トレース
+演算は独立には定義されていなかった。そこで
+`CRPCRD/FiniteGeneralPartialTrace.lean` を追加し、任意の有限座標空間
+A, D と行列 M : Matrix (A × D) (A × D) ℂ に対し、D 因子を縮約する
+`finiteGeneralPartialTraceRight` を定義した。加法性、複素スカラーとの
+可換性、および入力行列の正値性・自己共役性を仮定しない全トレース保存を証明した。
+
+**未検証：** 新規モジュールは Lean 4.19.0 / Mathlib 4.19.0 で未ビルド。
+今回の単位では部分トレース後の正半定値性をまだ証明しておらず、
+出力を一般の有限密度状態として構成したとは主張しない。
+正値性保存を次の実質的な残項目として残す。連続・無限次元・trace-class
+の主張は含まない。GitHub Actions およびローカルビルドは実行していない。
+
+---
+
 ## Finite weighted-graph Hamiltonian coefficient audit (2026-12-26)
 
 A fresh source comparison confirms that the finite weighted-graph
