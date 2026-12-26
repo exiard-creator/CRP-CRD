@@ -315,6 +315,79 @@ theorem finiteModeDirichletEnergy_heat_antitone
   simpa [finiteModeHeatEvolution, mul_pow, mul_assoc,
     mul_left_comm, mul_comm] using hfield
 
+/-- If at least one mode with positive spectral value is active,
+then positive damping makes the total finite spectral energy strictly
+decrease between any two strictly ordered times. The finite-dimensional
+claim requires no uniform spectral gap: one active positive mode is
+enough. -/
+theorem finiteModeDirichletEnergy_heat_strict
+    {n : ℕ} (κ t₁ t₂ : ℝ) (eigenvalue f : Fin n → ℝ)
+    (hκ : 0 < κ) (ht : t₁ < t₂)
+    (heigenvalue : ∀ i, 0 ≤ eigenvalue i)
+    (hactive : ∃ i, 0 < eigenvalue i ∧ f i ≠ 0) :
+    finiteModeDirichletEnergy eigenvalue
+      (finiteModeHeatEvolution κ t₂ eigenvalue f) <
+    finiteModeDirichletEnergy eigenvalue
+      (finiteModeHeatEvolution κ t₁ eigenvalue f) := by
+  classical
+  unfold finiteModeDirichletEnergy
+  apply Finset.sum_lt_sum
+  · intro i hi
+    have hprod : κ * eigenvalue i * t₁ ≤
+        κ * eigenvalue i * t₂ :=
+      mul_le_mul_of_nonneg_left (le_of_lt ht)
+        (mul_nonneg (le_of_lt hκ) (heigenvalue i))
+    have hexp :
+        Real.exp (-κ * t₂ * eigenvalue i) ≤
+          Real.exp (-κ * t₁ * eigenvalue i) := by
+      apply Real.exp_le_exp.mpr
+      nlinarith [hprod]
+    have hnonneg₁ :
+        0 ≤ Real.exp (-κ * t₁ * eigenvalue i) := by positivity
+    have hnonneg₂ :
+        0 ≤ Real.exp (-κ * t₂ * eigenvalue i) := by positivity
+    have hdiff :
+        0 ≤ Real.exp (-κ * t₁ * eigenvalue i) -
+          Real.exp (-κ * t₂ * eigenvalue i) :=
+      sub_nonneg.mpr hexp
+    have hsum :
+        0 ≤ Real.exp (-κ * t₁ * eigenvalue i) +
+          Real.exp (-κ * t₂ * eigenvalue i) :=
+      add_nonneg hnonneg₁ hnonneg₂
+    have hsquare :
+        (Real.exp (-κ * t₂ * eigenvalue i)) ^ 2 ≤
+          (Real.exp (-κ * t₁ * eigenvalue i)) ^ 2 := by
+      nlinarith [mul_nonneg hdiff hsum]
+    have hweighted := mul_le_mul_of_nonneg_left hsquare
+      (heigenvalue i)
+    have hfield := mul_le_mul_of_nonneg_right hweighted
+      (sq_nonneg (f i))
+    simpa [finiteModeHeatEvolution, mul_pow, mul_assoc,
+      mul_left_comm, mul_comm] using hfield
+  · obtain ⟨i, hλ, hf⟩ := hactive
+    refine ⟨i, Finset.mem_univ i, ?_⟩
+    have hprod : κ * eigenvalue i * t₁ <
+        κ * eigenvalue i * t₂ :=
+      mul_lt_mul_of_pos_left ht (mul_pos hκ hλ)
+    have harg : -κ * t₂ * eigenvalue i <
+        -κ * t₁ * eigenvalue i := by
+      nlinarith [hprod]
+    have hexp :
+        Real.exp (-κ * t₂ * eigenvalue i) <
+          Real.exp (-κ * t₁ * eigenvalue i) :=
+      Real.exp_lt_exp.mpr harg
+    have hsq :
+        (Real.exp (-κ * t₂ * eigenvalue i)) ^ 2 <
+          (Real.exp (-κ * t₁ * eigenvalue i)) ^ 2 := by
+      have hpos := Real.exp_pos (-κ * t₂ * eigenvalue i)
+      nlinarith
+    have hweighted := mul_lt_mul_of_pos_left hsq hλ
+    have hfield := mul_lt_mul_of_pos_right hweighted
+      (sq_pos_of_ne_zero hf)
+    simpa [finiteModeHeatEvolution, mul_pow, mul_assoc,
+      mul_left_comm, mul_comm] using hfield
+
+
 /-- The retained finite spectral energy is also nonincreasing:
 the cutoff commutes with the diagonal evolution and each retained
 mode decays independently. -/
