@@ -1,3 +1,23 @@
+## §12: 有限重み付きグラフ Schrödinger 二次形式の厳密なエネルギー分解 (2026-12-26)
+
+Added `finiteWeightedGraphP123Schrodinger_quadratic_eq_potential_add_edge_energy`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. The full
+quadratic form is identified exactly with the on-site potential
+contribution plus one half of the weighted edge-difference energy.
+This is an identity, not merely an upper or lower estimate.
+
+**Assumptions:** finite vertex set `Fin n`; the existing graph
+structure, which supplies symmetric nonnegative real edge weights
+and a real-valued on-site potential; and an arbitrary real field.
+No connectedness, completeness, strictly positive edge weights,
+potential sign condition, or continuum limit is assumed.
+
+**UNVERIFIED:** code pushed to `main` in commit
+`edf7f46`; Muse's Lean 4.19.0 / Mathlib 4.19.0 module build is
+pending. No local build or GitHub Actions were run.
+
+---
+
 ## §9.4: 有限 implicit-midpoint forcing 安定性の等号条件 (2026-12-26)
 
 Added `finiteModeCoupling_implicitMidpoint_resolvent_forcing_stability_eq_iff`
