@@ -2936,7 +2936,7 @@ No theorem connects the pure-power algebra or Fermat equation to a spatial-dimen
 ## §16 finite continuation — universal property, local commutation, singlet multiplicity
 
 - Theorem 16.1 finite algebraic universal property: `FiniteTensorCompositionUniversalProperty.lean` proves pure-tensor reproduction and uniqueness of the linear extension, assuming the stated bilinear composition. Infinite-dimensional Hilbert completion and unitary identification remain analytic and unformalized.
-- Local Pauli commutation: `FiniteQubitPauliCommutation.lean` proves that all nine pairs of Pauli axes commute when their sites are distinct, in the existing finite bit-string model.
+- Local Pauli algebra: `FiniteQubitPauliCommutation.lean` proves all nine cross-site commutation laws, same-site anticommutation, and the cyclic same-site products `XY=iZ`, `YZ=iX`, and `ZX=iY` in the finite bit-string model.
 - Multi-qubit singlet count: `FiniteQubitSingletMultiplicity.lean` derives the even-2k multiplicity C(2k,k)−C(2k,k+1), and odd-n obstruction, from explicit standard SU(2) complete-reducibility/weight-space hypotheses. This is conditional character counting, not a proof of the Clebsch–Gordan decomposition or an explicit basis of the invariant subspace in the concrete tensor-coordinate action.
 
 The paper's Proposition 16.5 proves uniqueness of the invariant normalized state only for two qubits. The arbitrary-n extension uses the additional standard spin-half tensor-product SU(2) representation assumptions stated above; it is not attributed to the paper as a proved claim. All post-`ed97643` code remains unverified pending a local Lean 4.19.0 / Mathlib 4.19.0 build. Existing declarations are unchanged and `error/` remains user-managed and untouched.
