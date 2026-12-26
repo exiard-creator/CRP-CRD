@@ -4,23 +4,25 @@ Added `finiteTetrahedronBoundaryCurvature` and
 `finiteTetrahedronBoundaryCurvature_eq_zero` to
 `CRPCRD/FiniteGaugeCovariantDerivative.lean`. The oriented sum of
 the four triangular link curvatures on the boundary of a tetrahedron
-vanishes exactly: each directed edge contribution cancels with its
-reverse. This is the finite abelian cochain identity corresponding to
-the boundary-of-a-boundary cancellation.
+vanishes exactly when the real directed-link assignment is
+antisymmetric, so each edge contribution cancels with its reverse.
+This is the finite abelian cochain identity corresponding to
+boundary-of-the-boundary cancellation.
 
-**Assumptions:** an arbitrary vertex type and an arbitrary real
-directed-link assignment (A : V \to V \to \mathbb{R}), with four
-vertices supplied as arguments. No finiteness, distinctness,
+**Assumptions:** an arbitrary vertex type, four vertices supplied as
+arguments, and an antisymmetric real directed-link assignment
+`hA : ∀ x y, A y x = -A x y`. No finiteness, distinctness,
 nondegeneracy, field equation, gauge fixing, or positivity assumption
-is required.
+is required. Antisymmetry is essential; without it, the stated
+cancellation is not valid in general.
 
 **Scope:** this is an exact finite simplicial identity for the
-specified tetrahedral boundary. It is not a continuum differential
-Bianchi theorem, a non-abelian curvature identity, or a statement
-about dynamics.
+specified tetrahedral boundary under antisymmetric links. It is not
+a continuum differential Bianchi theorem, a non-abelian curvature
+identity, or a statement about dynamics.
 
-**UNVERIFIED:** code pushed to `main` in commit
-`9fae06d`; Lean 4.19.0 / Mathlib 4.19.0 verification is pending.
+**UNVERIFIED:** corrected code pushed to `main` in commit
+`9d02ad0`; Lean 4.19.0 / Mathlib 4.19.0 verification is pending.
 No local build or GitHub Actions were run.
 
 ---
