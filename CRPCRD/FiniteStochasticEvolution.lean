@@ -1113,4 +1113,68 @@ theorem finiteStochasticKernelDetailedBalance_backward_l2_contraction
           rw [hstationary i]
 
 
+/-- Exact weighted variance dissipation for a finite reversible kernel.
+The loss of weighted L² mass under the backward observable action is
+the stationary average of the one-step conditional variances.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+`Fin n`, a pointwise nonnegative real reference weight `π`, and
+detailed balance. No normalization or strict positivity of `π`,
+irreducibility, or aperiodicity is required. This is a finite
+discrete-time identity only. -/
+theorem finiteStochasticKernelDetailedBalance_backward_variance_identity
+    {n : ℕ} (K : FiniteStochasticKernel n) (π f : Fin n → ℝ)
+    (hπ_nonneg : ∀ j, 0 ≤ π j)
+    (hbal : finiteStochasticKernelDetailedBalance K π) :
+    (∑ i, π i * f i ^ 2) -
+        (∑ j, π j *
+          (finiteStochasticKernelBackwardAction K f j) ^ 2) =
+      ∑ j, π j *
+        ((∑ i, K.weight i j * f i ^ 2) -
+          (finiteStochasticKernelBackwardAction K f j) ^ 2) := by
+  have hstationary (i : Fin n) :
+      ∑ j, π j * K.weight i j = π i := by
+    calc
+      (∑ j, π j * K.weight i j) =
+          ∑ j, π i * K.weight j i := by
+            apply Finset.sum_congr rfl
+            intro j hj
+            exact hbal i j
+      _ = π i := by
+            rw [← Finset.mul_sum]
+            simp [K.column_sum_one i]
+  have hsecond :
+      (∑ j, ∑ i, π j * K.weight i j * f i ^ 2) =
+        ∑ i, π i * f i ^ 2 := by
+    calc
+      (∑ j, ∑ i, π j * K.weight i j * f i ^ 2) =
+          ∑ i, ∑ j, π j * K.weight i j * f i ^ 2 := by
+            rw [Finset.sum_comm]
+      _ = ∑ i, (∑ j, π j * K.weight i j) * f i ^ 2 := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [← Finset.sum_mul]
+      _ = ∑ i, π i * f i ^ 2 := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [hstationary i]
+  unfold finiteStochasticKernelBackwardAction
+  calc
+    (∑ i, π i * f i ^ 2) -
+        (∑ j, π j * (∑ i, K.weight i j * f i) ^ 2) =
+      (∑ j, ∑ i, π j * K.weight i j * f i ^ 2) -
+        (∑ j, π j * (∑ i, K.weight i j * f i) ^ 2) := by
+          rw [hsecond]
+    _ = ∑ j,
+        ((∑ i, π j * K.weight i j * f i ^ 2) -
+          π j * (∑ i, K.weight i j * f i) ^ 2) := by
+          rw [← Finset.sum_sub_distrib]
+    _ = ∑ j, π j *
+        ((∑ i, K.weight i j * f i ^ 2) -
+          (∑ i, K.weight i j * f i) ^ 2) := by
+          apply Finset.sum_congr rfl
+          intro j hj
+          ring
+
+
 end CRPCRD.Omnidirectional
