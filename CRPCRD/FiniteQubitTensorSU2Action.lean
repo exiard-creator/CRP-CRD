@@ -483,7 +483,7 @@ theorem finiteQubitStandardPairingSinglet_sum_normSq
           ∑ a : Fin 2, ∑ b : Fin 2,
             Complex.normSq
               (if a = b then (0 : ℂ) else if a = 0 then 1 else -1) := by
-          exact finiteQubitPairing_sum_prod k (fun _ a b =>
+          exact_mod_cast finiteQubitPairing_sum_prod k (fun _ a b =>
             Complex.normSq
               (if a = b then (0 : ℂ) else if a = 0 then 1 else -1))
     _ = ∏ j : Fin k, (2 : ℝ) := by
