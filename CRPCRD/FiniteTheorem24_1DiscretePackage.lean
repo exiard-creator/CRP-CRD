@@ -215,4 +215,23 @@ theorem finiteTheorem24_1_curl_shear_package
   exact CRPCRD.finiteTheorem24_1_discrete_current_curl_shear
     rho v m hbar hm hhbar
 
+
+/-- The same finite shear identity with the phase-flow input written
+explicitly as the discrete covariant phase gradient dS/hbar - A. -/
+theorem finiteTheorem24_1_curl_shear_from_phase_connection_package
+    (rho S : CRPCRD.FiniteShearGrid → ℝ)
+    (A : CRPCRD.FiniteShearVector)
+    (m hbar : ℝ) (hm : m ≠ 0) (hhbar : hbar ≠ 0) :
+    CRPCRD.finiteShearCurl
+        (CRPCRD.finiteTheorem24_1DiscreteCurrent rho
+          (CRPCRD.finiteTheorem24_1DiscretePhaseFlow S A hbar) m) =
+      CRPCRD.finiteShearScale (2 * hbar / m)
+        (CRPCRD.finiteTheorem24_1DiscreteShear rho
+          (CRPCRD.finiteTheorem24_1DiscretePhaseFlow S A hbar) hbar) +
+      CRPCRD.finiteTheorem24_1DiscreteWeightedVorticity rho
+        (CRPCRD.finiteTheorem24_1DiscretePhaseFlow S A hbar) m := by
+  exact CRPCRD.finiteTheorem24_1_discrete_current_curl_shear
+    rho (CRPCRD.finiteTheorem24_1DiscretePhaseFlow S A hbar)
+    m hbar hm hhbar
+
 end CRPCRD
