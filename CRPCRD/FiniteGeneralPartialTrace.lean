@@ -89,8 +89,17 @@ theorem finiteGeneralPartialTraceRight_posSemidef
         Finset.mem_univ, ↓reduceIte]
       simp only [apply_ite star, star_zero]
       simp only [ite_mul, zero_mul]
-      rw [Finset.sum_comm (s := Finset.univ) (t := Finset.univ)]
-      simp only [Finset.sum_eq_single]
+      rw [Finset.sum_comm (s := Finset.univ) (t := Finset.univ)
+        (f := fun z a => ∑ w, ∑ b, if w = z then star (x a) * (M (a, w) (b, z) * x b) else 0)]
+      apply Finset.sum_congr rfl
+      intro a _
+      rw [Finset.sum_comm (s := Finset.univ) (t := Finset.univ)
+        (f := fun b z => star (x a) * (M (a, z) (b, z) * x b))]
+      apply Finset.sum_congr rfl
+      intro z _
+      rw [Finset.sum_comm (s := Finset.univ) (t := Finset.univ)
+        (f := fun w b => if w = z then star (x a) * (M (a, w) (b, z) * x b) else 0)]
+      simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
     rw [hsum]
     exact Finset.sum_nonneg (fun z hz => hterm z)
 
