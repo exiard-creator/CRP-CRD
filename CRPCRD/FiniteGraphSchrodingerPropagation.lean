@@ -2033,4 +2033,68 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_l2_bound
     nlinarith [hquad]
 
 
+/-- Resolvent Dirichlet-energy estimate for a finite symmetric
+nonnegative weighted graph. For a positive shift, the weighted edge
+energy of a solution is controlled by the squared source norm:
+c times the Dirichlet energy is at most ‖f‖₂². This gives a
+quantitative regularity bound in addition to the L² stability bound.
+
+**Assumptions:** finite vertex type Fin n; the existing symmetric,
+nonnegative weighted-graph structure; c > 0; real fields x and f;
+and the coordinatewise equation (c I + L)x = f. No connectedness
+or uniform positive lower bound on edge weights is required. -/
+theorem finiteWeightedGraphP123Laplacian_resolvent_dirichlet_energy_bound
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : ℝ) (hc : 0 < c) (x f : Fin n → ℝ)
+    (hsolve : ∀ i,
+      c * x i + finiteWeightedGraphP123LaplacianAction G x i = f i) :
+    c * ((1 / 2 : ℝ) * ∑ i, ∑ j,
+      G.kappa i j * (x i - x j) ^ 2) ≤ ∑ i, (f i) ^ 2 := by
+  classical
+  let S : ℝ := ∑ i, (x i) ^ 2
+  let P : ℝ := ∑ i, x i * f i
+  let F : ℝ := ∑ i, (f i) ^ 2
+  have hF : 0 ≤ F := by
+    dsimp [F]
+    exact Finset.sum_nonneg fun i hi => sq_nonneg (f i)
+  have hL2 : c ^ 2 * S ≤ F := by
+    simpa [S, F] using
+      finiteWeightedGraphP123Laplacian_resolvent_l2_bound
+        G c hc x f hsolve
+  have hcs : P ^ 2 ≤ S * F := by
+    simpa [S, P, F] using
+      (Finset.sum_mul_sq_le_sq_mul_sq Finset.univ x f)
+  have hcp : c * P ≤ F := by
+    by_contra hnot
+    have hbad : F < c * P := lt_of_not_ge hnot
+    have hscaled : c ^ 2 * P ^ 2 ≤ c ^ 2 * (S * F) :=
+      mul_le_mul_of_nonneg_left hcs (sq_nonneg c)
+    have hprod : c ^ 2 * (S * F) ≤ F ^ 2 := by
+      have hmul := mul_le_mul_of_nonneg_right hL2 hF
+      nlinarith [hmul]
+    have hsum : 0 < c * P + F := by linarith
+    have hdiff : 0 < c * P - F := by linarith
+    have hbadSq := mul_pos hsum hdiff
+    nlinarith [hscaled, hprod]
+  have hS : 0 ≤ S := by
+    dsimp [S]
+    exact Finset.sum_nonneg fun i hi => sq_nonneg (x i)
+  have henergy :=
+    finiteWeightedGraphP123Laplacian_resolvent_energy_identity
+      G c x f hsolve
+  have hdir : (1 / 2 : ℝ) * ∑ i, ∑ j,
+      G.kappa i j * (x i - x j) ^ 2 ≤ P := by
+    dsimp [S, P] at henergy ⊢
+    have hmass : 0 ≤ c * (∑ i, (x i) ^ 2) :=
+      mul_nonneg (le_of_lt hc)
+        (Finset.sum_nonneg fun i hi => sq_nonneg (x i))
+    linarith
+  calc
+    c * ((1 / 2 : ℝ) * ∑ i, ∑ j,
+        G.kappa i j * (x i - x j) ^ 2) ≤ c * P :=
+      mul_le_mul_of_nonneg_left hdir (le_of_lt hc)
+    _ ≤ F := hcp
+    _ = ∑ i, (f i) ^ 2 := by rfl
+
+
 end CRPCRD
