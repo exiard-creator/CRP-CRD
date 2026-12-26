@@ -118,6 +118,17 @@ theorem finiteGeneralKrausInstrumentSelectiveMatrix_trace
 
 /-- The nonselective output sums all outcomes and all Kraus
 branches. -/
+/-- The probability of a Kraus-instrument outcome is the
+Born trace pairing of the input state with that outcome's effect. -/
+theorem finiteGeneralKrausInstrumentOutcomeProbability_eq_effectTrace
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (k : κ) (ρ : FiniteGeneralDensityState ι) :
+    finiteGeneralKrausInstrumentOutcomeProbability M k ρ =
+      (Matrix.trace
+        (ρ.matrix * finiteGeneralKrausInstrumentEffect M k)).re := by
+  unfold finiteGeneralKrausInstrumentOutcomeProbability
+  rw [finiteGeneralKrausInstrumentSelectiveMatrix_trace]
+
 def finiteGeneralKrausInstrumentNonselectiveMatrix
     (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
     (ρ : FiniteGeneralDensityState ι) : Matrix ι ι ℂ :=
