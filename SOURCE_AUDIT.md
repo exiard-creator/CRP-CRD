@@ -442,11 +442,11 @@ from Sections 8, 10, and 16 of the first paper:
   cancellation, and preserves the total correlated branch norm for
   normalized apparatus states. General partial-trace formalization
   remains unproved.
-- Theorem 8.22: FinitePointerCommutant.lean proves the
-  algebraic commutant criterion for an idempotent pointer projector:
-  commutation with the interaction generator is equivalent to
-  invariance of its range and kernel. The continuous unitary-group
-  equivalence remains unformalized.
+- Theorem 8.22: FinitePointerCommutant.lean proves the finite
+  algebraic commutant criterion for an idempotent pointer projector.
+  The equivalence with invariance under the full continuous-time
+  unitary group is held open: the existing finite-dimensional
+  commutant theorem alone does not prove that analytic equivalence.
 - Proposition 8.23: the finite algebraic commutant step is partly
   formalized in `FiniteProductPointerCoupling.lean`: for an injective
   diagonal system spectrum and a nonzero environment coupling, the
@@ -2768,16 +2768,26 @@ New module `CRPCRD/FiniteDensitySpectralDecomposition.lean` uses Mathlib 4.19.0'
 The arbitrary finite Kraus instrument module now additionally proves complete positivity by showing positivity after amplification with the identity on every finite-dimensional ancilla, and proves that each selective outcome map is trace-nonincreasing. Together with the already proved nonselective trace preservation, this covers the CP and trace claims in Proposition 8.20 at the finite-dimensional matrix level. The unitary apparatus extension for the general multi-Kraus isometry and the full-space unitary extension of the Naimark isometry remain open. The exact missing construction is an explicit isometric embedding of the input system as a subspace of an enlarged apparatus-system Euclidean space, followed by a bundled local isometry from that subspace to the Naimark/Kraus image, to which `finiteDimensional_localIsometry_extends` can be applied. No existing definitions or claims were modified, and `error/error.md` was not changed. These additions have not been verified by a Lean build.
 
 
-## Section 8 spectral rank-one decomposition — pending build
+## Section 8 spectral rank-one decomposition — finite step completed in code
 
-New module `CRPCRD/FiniteDensitySpectralMixture.lean` adds:
-- the eigenvector-column map from the spectral unitary;
-- unit norm of each eigenvector column;
-- a normalized rank-one density operator for each eigenvector;
-- the exact finite spectral convex decomposition of an arbitrary finite density matrix;
-- the corresponding finite weighted readout identity for the pre-existing `FiniteAffineQuantumReadout` structure.
+The already imported module `CRPCRD/FiniteDensitySpectralMixture.lean`
+packages every eigenvector column of the finite Hermitian spectral
+unitary as a normalized rank-one density state. It proves the exact
+finite convex-mixture identity: the original density matrix is the sum
+of those rank-one density matrices weighted by the corresponding
+nonnegative eigenvalues; the eigenvalues sum to one by
+`FiniteDensitySpectralDecomposition.lean`. The module also gives the
+weighted readout identity when a complex-linear readout extension is
+already supplied.
 
-The last identity uses the already supplied complex-linear functional. It is not a proof that an arbitrary density-domain affine map has such an extension. The finite-induction theorem from equation (53), including the zero-weight branch, and the unrestricted construction and uniqueness of the effect from only the affine density-domain data remain outstanding. The explicit embedded input subspace and local-isometry construction for the Naimark and general Kraus unitary extensions also remain outstanding. This batch is unverified pending a full Lean 4.19.0 / Mathlib 4.19.0 build. No existing declarations were edited. The user-managed `error/error.md` is untouched.
+This completes the specifically requested finite spectral-mixture
+step in the proof route for Theorem 8.17. It does **not** derive a
+complex-linear extension from an arbitrary affine function defined
+only on density states, and it does not assert the unrestricted
+affine-readout theorem. No infinite-dimensional or general
+Hilbert-space claim is made. The declarations are already imported by
+`CRPCRD.lean`; their Lean build status remains unverified pending the
+user's local Lean 4.19.0 / Mathlib 4.19.0 build.
 
 
 ## Section 8 — Batches 3 and 4 status (2026-12-16)
@@ -3889,3 +3899,19 @@ mutually orthogonal, complete projectors is not added here. Therefore
 this is not described as the full projective-measurement theorem, and
 it does not establish the arbitrary-Hilbert-space result. The new
 module is unverified pending Muse's Lean 4.19.0 build.
+
+
+### Current correction — Theorem 8.17 spectral-mixture step and Theorem 8.22 hold
+
+The finite spectral-mixture step requested for Theorem 8.17 is present
+in `FiniteDensitySpectralMixture.lean` and imported by the root
+`CRPCRD.lean`: eigenvector columns are normalized rank-one density
+states, and the finite eigenvalue-weighted sum is proved equal to the
+original density matrix. This is only the finite spectral
+decomposition step. It does not establish the unrestricted
+density-domain affine-readout representation theorem.
+
+Theorem 8.22 remains on hold because the existing finite-dimensional
+algebraic commutant theorem alone does not establish equivalence with
+invariance under the full continuous-time unitary group. That analytic
+equivalence is not claimed or weakened by adding hypotheses here.
