@@ -138,6 +138,8 @@ theorem finiteTwoQubitDiagonalSU2Action_singlet
 end CRPCRD
 
 
+namespace CRPCRD
+
 /-! ## Normalized singlet state (Proposition 16.5)
 
 The preceding invariance theorem was stated for the unnormalized
@@ -184,3 +186,5 @@ theorem finiteTwoQubitDiagonalSU2Action_normalizedSinglet
       ((1 / Real.sqrt 2 : ℝ) : ℂ) • finiteTwoQubitSU2Singlet
   rw [Matrix.mulVec_smul]
   rw [finiteTwoQubitDiagonalSU2Action_singlet]
+
+end CRPCRD
