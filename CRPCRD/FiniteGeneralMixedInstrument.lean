@@ -248,6 +248,7 @@ theorem finiteGeneralLudersOutcomeProbability_nonneg
     (E : Matrix ι ι ℂ) (hE : Matrix.PosSemidef E)
     (ρ : FiniteGeneralDensityState ι) :
     0 ≤ finiteGeneralLudersOutcomeProbability E hE ρ := by
+  unfold finiteGeneralLudersOutcomeProbability
   rw [← finiteGeneralLudersSelectiveMatrix_trace]
   exact finiteGeneralTrace_re_nonneg _
     (finiteGeneralLudersSelectiveMatrix_posSemidef E hE ρ)
@@ -269,7 +270,8 @@ def finiteGeneralLudersConditionalDensity
         Matrix.trace (finiteGeneralLudersSelectiveMatrix E hE ρ) =
           (finiteGeneralLudersOutcomeProbability E hE ρ : ℂ) := by
       apply Complex.ext
-      · rfl
+      · simp [finiteGeneralLudersOutcomeProbability,
+          finiteGeneralLudersSelectiveMatrix_trace]
       · exact finiteGeneralTrace_im_eq_zero _
           (finiteGeneralLudersSelectiveMatrix_posSemidef E hE ρ)
     rw [Matrix.trace_smul, htrace]
