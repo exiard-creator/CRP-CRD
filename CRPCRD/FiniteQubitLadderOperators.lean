@@ -5332,7 +5332,8 @@ as one subspace-membership theorem. It does not assert a Catalan basis
 classification or an infinite-dimensional representation result. -/
 theorem finiteQubitPerfectPairingSinglet_mem_middleWeightInfinitesimalInvariant
     {k : Nat} (P : FiniteQubitPerfectPairing k) :
-    finiteQubitPerfectPairingSinglet P ∈
+    ⟨finiteQubitPerfectPairingSinglet P,
+      finiteQubitPerfectPairingSinglet_mem_middleWeight P⟩ ∈
       finiteQubitMiddleWeightInfinitesimalInvariantSubspace k := by
   change finiteQubitLadderE (2 * k)
       (finiteQubitPerfectPairingSinglet P) = 0 ∧
