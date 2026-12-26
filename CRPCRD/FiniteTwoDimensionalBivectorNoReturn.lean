@@ -113,10 +113,9 @@ theorem twoDimensional_alternating_bilinear_equivariant_return_eq_zero
     intro u v
     have h := halt (u + v)
     have hsum : T u v + T v u = 0 := by
+      rw [add_comm]
       simpa [map_add, LinearMap.add_apply, halt u, halt v] using h
-    have hsum' : T u v + T v u = 0 := by
-      simpa only [add_comm] using hsum
-    exact eq_neg_of_add_eq_zero_left hsum'
+    exact eq_neg_of_add_eq_zero_left hsum
   exact twoDimensional_alternating_equivariant_return_eq_zero
     T halt hskew hequiv
 
