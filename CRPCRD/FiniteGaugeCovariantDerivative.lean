@@ -233,15 +233,17 @@ def finiteTetrahedronBoundaryCurvature
     finiteTriangleCurvature A a d b +
     finiteTriangleCurvature A b d c
 
-/-- Discrete abelian Bianchi identity on a tetrahedron: the oriented
-curvatures of its four faces sum to zero. Every directed edge occurs
-twice with opposite orientations, so no field equation, gauge choice,
+/-- Discrete abelian Bianchi identity on a tetrahedron: if the real
+directed-link assignment is antisymmetric, the oriented curvatures of
+its four faces sum to zero. No field equation, gauge choice,
 distinctness assumption, or finiteness premise is needed. -/
 theorem finiteTetrahedronBoundaryCurvature_eq_zero
-    {V : Type*} (A : V → V → ℝ) (a b c d : V) :
+    {V : Type*} (A : V → V → ℝ) (a b c d : V)
+    (hA : ∀ x y : V, A y x = - A x y) :
     finiteTetrahedronBoundaryCurvature A a b c d = 0 := by
   unfold finiteTetrahedronBoundaryCurvature finiteTriangleCurvature
-  ring
+  linarith [hA a b, hA b c, hA c a, hA a c, hA c d, hA d a,
+    hA a d, hA d b, hA b d, hA d c]
 
 
 end CRPCRD
