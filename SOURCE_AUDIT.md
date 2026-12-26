@@ -1,3 +1,29 @@
+## 有限非可換 path transport の内部 spur 消去 (2026-12-27)
+
+Added `groupPathTransport_cancel_internal_spur` to
+`CRPCRD/GeneralTransportedRelationalComparison.lean`. For an
+arbitrary group-valued edge transport, inserting an edge followed
+immediately by its inverse at an internal path vertex leaves the
+ordered finite-path transport unchanged. The proof preserves the
+noncommutative multiplication order.
+
+**Assumptions:** a group `G`, an arbitrary vertex type, a
+group-valued edge transport `A`, and the explicit reverse-edge
+condition `A y x = (A x y)⁻¹`; the prefix, suffix, and inserted
+vertex are arbitrary. No commutativity, closed-path condition,
+graph finiteness beyond the finite lists, or gauge choice is assumed.
+
+**Scope:** elementary spur cancellation for finite non-Abelian
+transport. It does not establish invariance under arbitrary path
+homotopy, smooth deformation, or a continuum non-Abelian Stokes
+theorem.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## 有限 path holonomy の内部 spur 挿入不変性 (2026-12-27)
 
 Added `discretePathHolonomy_cancel_internal_spur` to
