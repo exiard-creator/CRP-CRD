@@ -20,9 +20,10 @@ perfect-pairing support criteria; no matching declaration was found.
 The existing `finiteQubitStandardPairingSinglet_ne_zero_iff` covers
 only the standard adjacent pairing.
 
-**UNVERIFIED:** code commit `efe14ac` is
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module build
-is pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed code commit `169a39f`; module
+`CRPCRD.FiniteQubitLadderOperators` succeeded (exit 0, zero errors),
+and the full repository build succeeded. The proof corrections are
+included in `169a39f`.
 
 ---
 
@@ -2780,14 +2781,25 @@ infinite-dimensional or continuous theorem.
   The new covariance–Fisher theorem is **UNVERIFIED** pending Muse's
   Lean 4.19.0 / Mathlib 4.19.0 build; no local build or GitHub Actions
   were run.
-- Theorem 16.7: FiniteCHSHOperator.lean proves the general
-  noncommutative square identity C² = 4I − [A₀,A₁][B₀,B₁] for
-  involutive observables with cross-party commutation, and proves
-  that the correction term vanishes if either party's pair commutes.
-  BellCHSH.lean proves the classical local bound and the sharp 2√2
-  bound for the explicit singlet Pauli model. The C*-algebra and
-  operator-norm argument establishing 2√2 for arbitrary quantum
-  observables remains unformalized.
+- Theorem 16.7: the arbitrary-observable Tsirelson bound is
+  already formalized in `FiniteCHSHOperator.lean` as
+  `finiteCHSHOperator_norm_le_two_sqrt_two`. In a unital complex
+  C*-algebra, for four self-adjoint involutions A₀,A₁,B₀,B₁ with
+  every A observable commuting with every B observable, it proves
+  the operator-norm estimate ‖C‖ ≤ 2√2. The proof derives the
+  norm-one bounds from self-adjointness and involutivity, uses the
+  noncommutative CHSH square identity, and applies the C*-norm
+  identity. This covers finite-dimensional matrix representations
+  without restricting to Pauli observables; it does not construct
+  the tensor-product algebra or its canonical commuting embeddings.
+  The exact declaration and semantically equivalent C*-norm bound
+  were grep-checked before this audit update; no duplicate theorem
+  was added.
+
+  **UNVERIFIED:** although the declaration is present on `main`,
+  Muse's Lean 4.19.0 / Mathlib 4.19.0 build of
+  `CRPCRD.FiniteCHSHOperator` has not been confirmed in this round.
+  No local build or GitHub Actions were run.
 
 FiniteDensityReadout.lean and FiniteSingletProbabilities.lean cover
 restricted finite-dimensional readout and singlet-probability models;
