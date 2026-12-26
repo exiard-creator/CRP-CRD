@@ -2016,9 +2016,15 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_l2_bound
     dsimp [S, P, F] at hsquare ⊢
     nlinarith [hcs]
   by_cases hSz : S = 0
-  · show (0 : ℝ) ≤ F
-    exact hF
+  · have hSzero : S = 0 := hSz
+    dsimp [S] at hSzero
+    have hleft : c ^ 2 * (∑ i, (x i) ^ 2) = 0 := by
+      rw [hSzero]
+      ring
+    dsimp [F] at hF ⊢
+    linarith
   · have hSpos : 0 < S := lt_of_le_of_ne hS (Ne.symm hSz)
+    classical
     by_contra hnot
     have hbad : 0 < c ^ 2 * S - F := lt_of_not_ge hnot
     have hprod := mul_pos hSpos hbad
