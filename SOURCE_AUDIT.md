@@ -22,9 +22,12 @@ gives an inequality, while
 gives the exact dissipation amount; neither characterizes when it
 vanishes.
 
-**UNVERIFIED:** code commit `36cb9e0` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
-pending. No local build or GitHub Actions were run.
+**UNVERIFIED:** code commit `6822239` and this audit entry are
+pushed to `main`. A proof-only correction after the initial code
+commit `36cb9e0` made the contradiction branch explicit with
+`False.elim`; the theorem statement and assumptions are unchanged.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
 
 ---
 
