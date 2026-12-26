@@ -3037,6 +3037,7 @@ the two candidate solutions. -/
 theorem finiteWeightedGraphP123Schrodinger_resolvent_potential_monotone
     {n : ℕ} (G W : FiniteWeightedGraphP123 n)
     (c : ℝ)
+    (hweights : ∀ i j : Fin n, G.kappa i j = W.kappa i j)
     (hpotential : ∀ i : Fin n, G.potential i ≤ W.potential i)
     (hdiag : ∀ i : Fin n, 0 < c + G.potential i)
     (x y f : Fin n → ℝ)
@@ -3076,8 +3077,10 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_potential_monotone
     have hlap :
         finiteWeightedGraphP123LaplacianAction G y i =
           finiteWeightedGraphP123LaplacianAction W y i := by
-      rfl
-    rw [hlap]
+      simp only [finiteWeightedGraphP123LaplacianAction]
+      apply Finset.sum_congr rfl
+      intro j hj
+      rw [hweights i j]
     linarith [hx i, hy i]
   have hsource : ∀ i, 0 ≤ (W.potential i - G.potential i) * y i := by
     intro i
