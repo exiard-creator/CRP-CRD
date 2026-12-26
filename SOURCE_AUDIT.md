@@ -1,3 +1,28 @@
+## Theorem 24.1 finite cross-product closure clause (2026-12-26)
+
+Added `finiteTheorem24_1_cross_product_closure_package` to
+`CRPCRD/FiniteTheorem24_1DiscretePackage.lean` for conclusion (h).
+It reuses the established coordinate cross-product results in
+`CRPCRD/CrossProduct.lean`: the generated direction is zero exactly
+when the first input is zero or the second is parallel to it; for a
+nonzero first input and a nonparallel second input, the generated
+direction is nonzero; and the two repeated cross products remain in
+the span of the original inputs. The finite model is explicitly
+`Fin 3 → ℝ`; the nonzero/independence conditions are stated in the
+conditional part of the package. No additional physical or dynamical
+premise is introduced.
+
+This is the three-dimensional coordinate-algebra analogue of the
+degeneracy and repeated-cross-product statements. It does not prove
+the corresponding manifold-valued Hodge statement or a physical
+evolution law.
+
+**UNVERIFIED:** the new package theorem and its import have not yet
+been checked by the Lean 4.19.0 / Mathlib 4.19.0 build. No local build
+or GitHub Actions were run.
+
+---
+
 ## Theorem 24.1 finite balance-readout clause (2026-12-26)
 
 Added `finiteTheorem24_1_balance_readout_package` to
