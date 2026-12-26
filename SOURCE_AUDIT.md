@@ -1,3 +1,33 @@
+## 任意有限添字型に対する密度状態 affine readout の有限重み保存 (2026-12-27)
+
+Added `finiteDensityDomainAffineReadout_finiteWeightedMixture` to
+`CRPCRD/FiniteDensityAffineReadoutFiniteSum.lean`. It extends the
+existing induction theorem for `Fin n`-indexed mixtures to every
+finite index type by transporting the weights and density states
+along a finite equivalence with `Fin (Fintype.card κ)`.
+
+**Assumptions:** a finite index type `κ`; a density state at each
+index; nonnegative real weights with total sum one; and the existing
+binary affine readout law. The result is finite-dimensional and makes
+no claim about infinite mixtures, continuity, or an affine extension
+outside the density-state domain.
+
+**Duplicate check:** searched the exact proposed name
+`finiteDensityDomainAffineReadout_finiteWeightedMixture` and
+semantic variants for arbitrary finite-index weighted-mixture
+preservation. The existing
+`finiteDensityDomainAffineReadout_finiteWeightedSum` handles
+`Fin n` indices only; no theorem for an arbitrary finite index type
+was found. The new proof reuses that cardinality-induction theorem
+through a finite equivalence rather than duplicating its induction.
+
+**UNVERIFIED:** code commit `03aa7a8` and
+this audit entry are pushed to `main`. Muse's Lean 4.19.0 /
+Mathlib 4.19.0 build is pending. No local build or GitHub Actions
+were run.
+
+---
+
 ## 有限直交射影の branch weight 収縮性 (2026-12-27)
 
 Added `finiteCoordinateProjector_branch_weight_le_input` to
