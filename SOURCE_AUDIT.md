@@ -1,3 +1,35 @@
+## 有限直交射影の branch weight 収縮性 (2026-12-27)
+
+Added `finiteCoordinateProjector_branch_weight_le_input` to
+`CRPCRD/FiniteProjectorRangeOrthogonality.lean`. The squared-amplitude
+weight of the projected branch is no greater than that of the input:
+`weight(P ψ) ≤ weight(ψ)`. The proof uses the exact two-branch
+complement decomposition and nonnegativity of the complementary
+branch weight.
+
+**Assumptions:** a finite complex coordinate type and one existing
+complex-linear self-adjoint idempotent projector. The input vector is
+arbitrary; no normalization, complete measurement family, or
+positivity premise on the input is required. This is a finite
+coordinate result and makes no infinite-dimensional claim.
+
+**Duplicate check:** searched the exact name
+`finiteCoordinateProjector_branch_weight_le_input`, variants
+`finiteCoordinateProjector_branch_weight_le` and
+`finiteProjectiveBranchWeight_le`, and semantic queries for
+finite-projector branch-weight / squared-norm contraction. No
+equivalent declaration was found. Existing
+`finiteCoordinateProjector_complement_weight_add` gives equality
+of the two complementary branch weights with the input weight;
+`finiteProjectiveBranchWeight_nonneg` gives nonnegativity, but
+neither states this one-branch upper bound.
+
+**UNVERIFIED:** code commit `5d24332` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
+pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限直交射影族の有限部分族 coarse-graining 閉性 (2026-12-27)
 
 Added `finiteCoordinateProjector_finite_coarse_graining` to
@@ -26,9 +58,9 @@ complete family and proves probability normalization, not closure of
 an arbitrary selected subfamily under summation. No equivalent
 finite-family projector construction was found.
 
-**UNVERIFIED:** code commit `99d0670` (explicit finite-sum rearrangement in the self-adjointness proof) and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
-pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed code commit `9bd3cd0`; module
+`CRPCRD.FiniteProjectorRangeOrthogonality` and the full repository
+build succeeded (Lean 4.19.0 / Mathlib 4.19.0, exit 0, zero errors).
 
 ---
 
