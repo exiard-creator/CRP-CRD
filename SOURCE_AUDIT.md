@@ -1,3 +1,26 @@
+## §12: 有限重み付きグラフ resolvent の正値性保存 (2026-12-26)
+
+Added `finiteWeightedGraphP123Laplacian_resolvent_nonneg`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For the
+coordinatewise equation `(c I + L)x = f`, strict positivity of
+the shift `c` and nonnegativity of the source `f` imply
+coordinatewise nonnegativity of the solution `x`. The proof is a
+discrete minimum-principle argument, not a corollary of the existing
+quadratic-form estimates.
+
+**Assumptions:** finite vertex set `Fin n`; the existing graph
+structure with symmetric nonnegative edge weights; a real shift
+`c > 0`; an arbitrary real solution field; and a coordinatewise
+nonnegative real source satisfying the displayed resolvent equation.
+No connectedness, strict positivity of individual edge weights,
+uniform edge-weight lower bound, or potential assumption is needed.
+
+**UNVERIFIED:** code pushed to `main` in commit
+`74f5e29`; Muse's Lean 4.19.0 / Mathlib 4.19.0 module build is
+pending. No local build or GitHub Actions were run.
+
+---
+
 ## §12: 有限重み付きグラフ Schrödinger 二次形式の厳密なエネルギー分解 (2026-12-26)
 
 Added `finiteWeightedGraphP123Schrodinger_quadratic_eq_potential_add_edge_energy`
