@@ -43,6 +43,43 @@ theorem finiteGeneralSelectiveMatrix_posSemidef
   ρ.positive.mul_mul_conjTranspose_same
     (finiteGeneralPOVMKraus M k)
 
+/-- A self-adjoint idempotent Kraus operator gives an idempotent
+selective update: once the projected branch has been selected, applying
+the same projective selective operation again leaves its unnormalized
+output unchanged. This is the finite matrix repeatability identity. -/
+theorem finiteGeneralSelectiveMatrix_projector_repeatability
+    (M : FiniteGeneralPOVM ι κ) (k : κ)
+    (ρ : FiniteGeneralDensityState ι)
+    (hK : finiteGeneralPOVMKraus M k *
+        finiteGeneralPOVMKraus M k =
+          finiteGeneralPOVMKraus M k)
+    (hKstar :
+      (finiteGeneralPOVMKraus M k)ᴴ = finiteGeneralPOVMKraus M k) :
+    finiteGeneralPOVMKraus M k *
+        finiteGeneralSelectiveMatrix M k ρ *
+          (finiteGeneralPOVMKraus M k)ᴴ =
+      finiteGeneralSelectiveMatrix M k ρ := by
+  change
+    finiteGeneralPOVMKraus M k *
+        (finiteGeneralPOVMKraus M k * ρ.matrix *
+          (finiteGeneralPOVMKraus M k)ᴴ) *
+        (finiteGeneralPOVMKraus M k)ᴴ =
+      finiteGeneralPOVMKraus M k * ρ.matrix *
+        (finiteGeneralPOVMKraus M k)ᴴ
+  rw [hKstar]
+  calc
+    finiteGeneralPOVMKraus M k *
+        (finiteGeneralPOVMKraus M k * ρ.matrix *
+          finiteGeneralPOVMKraus M k) *
+        finiteGeneralPOVMKraus M k =
+      (finiteGeneralPOVMKraus M k *
+          finiteGeneralPOVMKraus M k) * ρ.matrix *
+        (finiteGeneralPOVMKraus M k *
+          finiteGeneralPOVMKraus M k) := by
+            simp only [Matrix.mul_assoc]
+    _ = finiteGeneralPOVMKraus M k * ρ.matrix *
+        finiteGeneralPOVMKraus M k := by rw [hK]
+
 /-- Trace of a positive-semidefinite matrix is real. -/
 theorem finiteGeneralTrace_im_eq_zero
     (A : Matrix ι ι ℂ) (hA : Matrix.PosSemidef A) :
