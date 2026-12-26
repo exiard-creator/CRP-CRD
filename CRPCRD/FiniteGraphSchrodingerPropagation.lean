@@ -267,7 +267,7 @@ theorem finiteGraphP124_real_factorial_tail_le_exp
           (∑' k : ℕ, x ^ k / (Nat.factorial k : ℝ)) :=
       hbase.tsum_mul_left _
     _ = Real.exp x * (x ^ r / (Nat.factorial r : ℝ)) := by
-      have hexp := congrFun (NormedSpace.exp_eq_tsum_div ℝ) x
+      have hexp := congrFun (NormedSpace.exp_eq_tsum_div (𝕂 := ℝ)) x
       rw [Real.exp_eq_exp_ℝ, hexp]
       ring
 
@@ -279,6 +279,9 @@ noncomputable def finiteGraphP124SchrodingerPropagator
     Matrix (Fin n) (Fin n) ℂ :=
   finiteGraphP124MatrixExp
     (((Complex.I : ℂ) * (-(t / hbar : ℝ))) • H)
+
+attribute [local instance] instFiniteGraphP124MatrixNormedRing
+  instFiniteGraphP124MatrixNormedAlgebra
 
 /-- Proposition 12.4, equation (139), for the finite weighted-graph
 Schrödinger propagator. Here M bounds the L-infinity induced matrix
@@ -305,7 +308,7 @@ theorem finiteGraphP124_schrodingerPropagator_norm_le
   have hAnorm : ‖A‖ ≤ x := by
     dsimp [A, x]
     rw [norm_smul, Complex.norm_mul, Complex.norm_I,
-      one_mul, Complex.norm_real]
+      one_mul, norm_neg, Complex.norm_real]
     rw [abs_div, abs_neg, abs_of_pos hhbar]
     calc
       (|t| / hbar) * ‖H‖ ≤ (|t| / hbar) * M :=
@@ -332,7 +335,7 @@ theorem finiteGraphP124_schrodingerPropagator_norm_le
       x ^ (m + G.dist i j) /
         (Nat.factorial (m + G.dist i j) : ℝ) := by
     dsimp [f]
-    rw [norm_smul, Real.norm_of_nonneg (by positivity)]
+    rw [Complex.norm_mul, Complex.norm_inv, Complex.norm_natCast]
     calc
       (Nat.factorial (m + G.dist i j) : ℝ)⁻¹ *
           ‖(A ^ (m + G.dist i j)) i j‖
@@ -358,7 +361,6 @@ theorem finiteGraphP124_schrodingerPropagator_norm_le
         ‖∑' m : ℕ, f m‖ := by
           change ‖finiteGraphP124MatrixExp A i j‖ = _
           rw [htail]
-          rfl
     _ ≤ ∑' m : ℕ, ‖f m‖ := norm_tsum_le_tsum_norm hnorm
     _ ≤ ∑' m : ℕ,
         x ^ (m + G.dist i j) /
