@@ -652,6 +652,95 @@ theorem finiteModeCoupling_implicitMidpoint_normSq_eq
 
 
 /--
+Two implicit-midpoint updates driven by the same skew-symmetric
+finite mode-coupling matrix preserve the Euclidean inner product
+between their states. Consequently, the update preserves angles and
+orthogonality as well as individual norms.
+-/
+theorem finiteModeCoupling_implicitMidpoint_inner_eq
+    {n : ℕ} (x xNext y yNext : Fin n → ℝ)
+    (V : Fin n → Fin n → ℝ) (τ : ℝ)
+    (hskew : ∀ i j, V i j = - V j i)
+    (hx : ∀ i,
+      xNext i - x i =
+        τ * finiteModeCoupling V (fun j => (xNext j + x j) / 2) i)
+    (hy : ∀ i,
+      yNext i - y i =
+        τ * finiteModeCoupling V (fun j => (yNext j + y j) / 2) i) :
+    (∑ i : Fin n, xNext i * yNext i) =
+      ∑ i : Fin n, x i * y i := by
+  classical
+  let midX : Fin n → ℝ := fun i => (xNext i + x i) / 2
+  let midY : Fin n → ℝ := fun i => (yNext i + y i) / 2
+  have hcouple_add (u v : Fin n → ℝ) :
+      ∀ i, finiteModeCoupling V (fun j => u j + v j) i =
+        finiteModeCoupling V u i + finiteModeCoupling V v i := by
+    intro i
+    simp [finiteModeCoupling, Finset.sum_add_distrib, mul_add]
+  have hsumstep (i : Fin n) :
+      (xNext i + yNext i) - (x i + y i) =
+        τ * finiteModeCoupling V
+          (fun j => (xNext j + yNext j + (x j + y j)) / 2) i := by
+    calc
+      (xNext i + yNext i) - (x i + y i) =
+          (xNext i - x i) + (yNext i - y i) := by ring
+      _ = τ * (finiteModeCoupling V midX i +
+          finiteModeCoupling V midY i) := by
+            rw [hx i, hy i]
+      _ = τ * finiteModeCoupling V
+          (fun j => midX j + midY j) i := by
+            rw [hcouple_add]
+      _ = τ * finiteModeCoupling V
+          (fun j => (xNext j + yNext j + (x j + y j)) / 2) i := by
+            congr 1
+            congr 1
+            funext j
+            dsimp [midX, midY]
+            ring
+  have hnormX :=
+    finiteModeCoupling_implicitMidpoint_normSq_eq
+      x xNext V τ hskew hx
+  have hnormY :=
+    finiteModeCoupling_implicitMidpoint_normSq_eq
+      y yNext V τ hskew hy
+  have hnormSum :=
+    finiteModeCoupling_implicitMidpoint_normSq_eq
+      (fun i => x i + y i) (fun i => xNext i + yNext i)
+      V τ hskew hsumstep
+  have hexpandNext :
+      (∑ i : Fin n, (xNext i + yNext i) ^ 2) =
+        (∑ i, xNext i ^ 2) +
+          2 * (∑ i, xNext i * yNext i) +
+          (∑ i, yNext i ^ 2) := by
+    calc
+      (∑ i : Fin n, (xNext i + yNext i) ^ 2) =
+          ∑ i, (xNext i ^ 2 + 2 * (xNext i * yNext i) +
+            yNext i ^ 2) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              ring
+      _ = _ := by
+            rw [Finset.sum_add_distrib, Finset.sum_add_distrib,
+              Finset.mul_sum]
+  have hexpand :
+      (∑ i : Fin n, (x i + y i) ^ 2) =
+        (∑ i, x i ^ 2) + 2 * (∑ i, x i * y i) +
+          (∑ i, y i ^ 2) := by
+    calc
+      (∑ i : Fin n, (x i + y i) ^ 2) =
+          ∑ i, (x i ^ 2 + 2 * (x i * y i) + y i ^ 2) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              ring
+      _ = _ := by
+            rw [Finset.sum_add_distrib, Finset.sum_add_distrib,
+              Finset.mul_sum]
+  rw [hexpandNext, hexpand] at hnormSum
+  rw [hnormX, hnormY] at hnormSum
+  linarith
+
+
+/--
 An implicit-midpoint update preserves every linear charge whose
 coefficient vector lies in the left kernel of the coupling matrix.
 No skew-symmetry assumption is needed: the explicit left-kernel
