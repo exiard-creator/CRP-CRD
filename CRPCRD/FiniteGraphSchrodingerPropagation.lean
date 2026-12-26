@@ -1112,4 +1112,116 @@ theorem finiteWeightedGraphP123Laplacian_energy_upper_bound
       ring
 
 
+
+/-- A weighted-degree upper bound for the Dirichlet energy on an
+arbitrary finite symmetric nonnegative weighted graph. Unlike a
+uniform edge-weight bound, this estimate depends only on the maximum
+weighted degree and therefore does not require a complete graph or a
+uniform bound on every individual coupling. -/
+theorem finiteWeightedGraphP123Laplacian_degree_upper_bound
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (D : ℝ) (hD : 0 ≤ D)
+    (hdegree : ∀ i : Fin n, (∑ j, G.kappa i j) ≤ D)
+    (x : Fin n → ℝ) :
+    (∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i) ≤
+      2 * D * (∑ i, (x i) ^ 2) := by
+  have hrow :
+      (∑ i, (x i) ^ 2 * (∑ j, G.kappa i j)) ≤
+        D * (∑ i, (x i) ^ 2) := by
+    calc
+      (∑ i, (x i) ^ 2 * (∑ j, G.kappa i j)) ≤
+          ∑ i, (x i) ^ 2 * D := by
+            apply Finset.sum_le_sum
+            intro i hi
+            exact mul_le_mul_of_nonneg_left (hdegree i) (sq_nonneg (x i))
+      _ = D * (∑ i, (x i) ^ 2) := by
+            rw [Finset.sum_mul]
+            ring
+  have hfirst :
+      (∑ i, ∑ j, G.kappa i j * (x i) ^ 2) ≤
+        D * (∑ i, (x i) ^ 2) := by
+    calc
+      (∑ i, ∑ j, G.kappa i j * (x i) ^ 2) =
+          ∑ i, (x i) ^ 2 * (∑ j, G.kappa i j) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro j hj
+            ring
+      _ ≤ D * (∑ i, (x i) ^ 2) := hrow
+  have hsecond_eq :
+      (∑ i, ∑ j, G.kappa i j * (x j) ^ 2) =
+        ∑ j, (x j) ^ 2 * (∑ i, G.kappa j i) := by
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro j hj
+    calc
+      (∑ i, G.kappa i j * (x j) ^ 2) =
+          ∑ i, G.kappa j i * (x j) ^ 2 := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [G.kappa_symm]
+      _ = (x j) ^ 2 * (∑ i, G.kappa j i) := by
+            rw [← Finset.sum_mul]
+            ring
+  have hsecond :
+      (∑ i, ∑ j, G.kappa i j * (x j) ^ 2) ≤
+        D * (∑ i, (x i) ^ 2) := by
+    rw [hsecond_eq]
+    exact hrow
+  have hpoint (i j : Fin n) :
+      G.kappa i j * (x i - x j) ^ 2 ≤
+        2 * G.kappa i j * (x i) ^ 2 +
+          2 * G.kappa i j * (x j) ^ 2 := by
+    have hsq := sq_nonneg (x i + x j)
+    have hdiff : (x i - x j) ^ 2 ≤
+        2 * (x i) ^ 2 + 2 * (x j) ^ 2 := by nlinarith
+    calc
+      G.kappa i j * (x i - x j) ^ 2 ≤
+          G.kappa i j *
+            (2 * (x i) ^ 2 + 2 * (x j) ^ 2) :=
+        mul_le_mul_of_nonneg_left hdiff (G.kappa_nonneg i j)
+      _ = 2 * G.kappa i j * (x i) ^ 2 +
+          2 * G.kappa i j * (x j) ^ 2 := by ring
+  have hedge :
+      (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) ≤
+        2 * (∑ i, ∑ j, G.kappa i j * (x i) ^ 2) +
+          2 * (∑ i, ∑ j, G.kappa i j * (x j) ^ 2) := by
+    calc
+      (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) ≤
+          ∑ i, ∑ j,
+            (2 * G.kappa i j * (x i) ^ 2 +
+              2 * G.kappa i j * (x j) ^ 2) := by
+                apply Finset.sum_le_sum
+                intro i hi
+                apply Finset.sum_le_sum
+                intro j hj
+                exact hpoint i j
+      _ = 2 * (∑ i, ∑ j, G.kappa i j * (x i) ^ 2) +
+          2 * (∑ i, ∑ j, G.kappa i j * (x j) ^ 2) := by
+            rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
+            rw [← Finset.mul_sum, ← Finset.mul_sum]
+            congr 1 <;> rw [← Finset.mul_sum]
+  rw [finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy]
+  have htotal :
+      (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) ≤
+        4 * D * (∑ i, (x i) ^ 2) := by
+    calc
+      (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) ≤
+          2 * (∑ i, ∑ j, G.kappa i j * (x i) ^ 2) +
+            2 * (∑ i, ∑ j, G.kappa i j * (x j) ^ 2) := hedge
+      _ ≤ 2 * (D * (∑ i, (x i) ^ 2)) +
+            2 * (D * (∑ i, (x i) ^ 2)) :=
+        add_le_add
+          (mul_le_mul_of_nonneg_left hfirst (by norm_num))
+          (mul_le_mul_of_nonneg_left hsecond (by norm_num))
+      _ = 4 * D * (∑ i, (x i) ^ 2) := by ring
+  calc
+    (1 / 2 : ℝ) *
+        (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) ≤
+        (1 / 2 : ℝ) * (4 * D * (∑ i, (x i) ^ 2)) :=
+      mul_le_mul_of_nonneg_left htotal (by norm_num)
+    _ = 2 * D * (∑ i, (x i) ^ 2) := by ring
+
 end CRPCRD
