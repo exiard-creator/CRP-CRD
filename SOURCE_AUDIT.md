@@ -5420,3 +5420,23 @@ elliptic maximum principle.
 **UNVERIFIED:** corrected code and audit entry pushed to `main`;
 Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No GitHub
 Actions were run.
+
+
+## §8: finite partial trace on elementary tensor-product operators (2026-12-26)
+
+Added `finiteGeneralPartialTraceRight_kronecker` to
+`CRPCRD/FiniteGeneralPartialTrace.lean`. For arbitrary finite index
+types A and D and arbitrary complex matrices M on A and N on D, the
+partial trace over D of their Kronecker product is exactly
+`(Matrix.trace N) • M`. This gives the expected action of the partial
+trace on elementary tensor-product operators.
+
+**Assumptions:** only finite coordinate index types and the existing
+Kronecker-product/partial-trace definitions. M and N need not be
+positive, self-adjoint, or normalized. This is a finite matrix identity;
+it does not assert an infinite-dimensional trace-class result or a
+continuum quantum-channel theorem.
+
+**UNVERIFIED:** code pushed to `main` at commit `148987e`; Muse's
+Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build or
+GitHub Actions were run.
