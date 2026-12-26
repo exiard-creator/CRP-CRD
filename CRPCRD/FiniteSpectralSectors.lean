@@ -1213,4 +1213,63 @@ theorem finiteModeDirichletEnergy_heat_spectral_band_bound
       using hupperBound
 
 
+/-- The forcing-stability estimate for the finite skew-coupling
+implicit-midpoint resolvent is an equality exactly when the step is
+zero or the coupling annihilates the difference of the two solution
+states. This identifies precisely when the nonexpansive estimate is
+sharp. -/
+theorem finiteModeCoupling_implicitMidpoint_resolvent_forcing_stability_eq_iff
+    {n : ℕ} (z₁ z₂ b₁ b₂ : Fin n → ℝ)
+    (V : Fin n → Fin n → ℝ) (τ : ℝ)
+    (hskew : ∀ i j, V i j = -V j i)
+    (hsolve₁ : ∀ i, z₁ i - (τ / 2) * finiteModeCoupling V z₁ i = b₁ i)
+    (hsolve₂ : ∀ i, z₂ i - (τ / 2) * finiteModeCoupling V z₂ i = b₂ i) :
+    (∑ i : Fin n, (z₁ i - z₂ i) ^ 2) =
+      ∑ i : Fin n, (b₁ i - b₂ i) ^ 2 ↔
+      τ = 0 ∨ ∀ i, finiteModeCoupling V (z₁ - z₂) i = 0 := by
+  have henergy :=
+    finiteModeCoupling_implicitMidpoint_resolvent_forcing_energy_eq
+      z₁ z₂ b₁ b₂ V τ hskew hsolve₁ hsolve₂
+  constructor
+  · intro heq
+    by_cases hτ : τ = 0
+    · exact Or.inl hτ
+    · right
+      have hdefect :
+          (τ ^ 2 / 4) *
+            (∑ i : Fin n,
+              (finiteModeCoupling V (z₁ - z₂) i) ^ 2) = 0 := by
+        rw [← henergy]
+        linarith
+      have hτpos : 0 < τ ^ 2 / 4 := by
+        positivity
+      have hsum :
+          (∑ i : Fin n,
+            (finiteModeCoupling V (z₁ - z₂) i) ^ 2) = 0 :=
+        (mul_eq_zero.mp hdefect).resolve_left (ne_of_gt hτpos)
+      intro i
+      have hle := Finset.single_le_sum
+        (s := Finset.univ)
+        (f := fun j : Fin n =>
+          (finiteModeCoupling V (z₁ - z₂) j) ^ 2)
+        (fun j hj => sq_nonneg _)
+        (Finset.mem_univ i)
+      have hsq :
+          (finiteModeCoupling V (z₁ - z₂) i) ^ 2 = 0 := by
+        nlinarith [hsum, hle]
+      nlinarith [hsq]
+  · intro hsharp
+    rw [henergy]
+    rcases hsharp with hτ | hV
+    · simp [hτ]
+    · have hsum :
+          (∑ i : Fin n,
+            (finiteModeCoupling V (z₁ - z₂) i) ^ 2) = 0 := by
+        apply Finset.sum_eq_zero
+        intro i hi
+        simp [hV i]
+      rw [hsum]
+      ring
+
+
 end CRPCRD.Omnidirectional
