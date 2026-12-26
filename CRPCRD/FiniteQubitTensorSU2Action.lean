@@ -480,12 +480,12 @@ theorem finiteQubitStandardPairingSinglet_sum_normSq
           exact finiteQubitPairing_sum_prod k (fun _ a b =>
             Complex.normSq
               (if a = b then (0 : ℂ) else if a = 0 then 1 else -1))
+    _ = ∏ j : Fin k, (2 : ℝ) := by
+          apply Finset.prod_congr rfl
+          intro j hj
+          norm_num [Complex.normSq_ofReal]
     _ = (2 : ℝ) ^ k := by
-          congr 1
-          · apply Finset.prod_congr rfl
-            intro j hj
-            norm_num [Complex.normSq_ofReal]
-          · simp
+          simp
 
 
 end CRPCRD
