@@ -1239,8 +1239,7 @@ theorem finiteModeCoupling_implicitMidpoint_resolvent_forcing_stability_eq_iff
           (τ ^ 2 / 4) *
             (∑ i : Fin n,
               (finiteModeCoupling V (z₁ - z₂) i) ^ 2) = 0 := by
-        rw [← henergy]
-        linarith
+        linarith [henergy, heq]
       have hτpos : 0 < τ ^ 2 / 4 := by
         positivity
       have hsum :
@@ -1256,8 +1255,8 @@ theorem finiteModeCoupling_implicitMidpoint_resolvent_forcing_stability_eq_iff
         (Finset.mem_univ i)
       have hsq :
           (finiteModeCoupling V (z₁ - z₂) i) ^ 2 = 0 := by
-        nlinarith [hsum, hle]
-      nlinarith [hsq]
+        exact le_antisymm (by simpa [hsum] using hle) (sq_nonneg _)
+      exact pow_eq_zero_iff (by norm_num : (2:ℕ) ≠ 0) |>.mp hsq
   · intro hsharp
     rw [henergy]
     rcases hsharp with hτ | hV
