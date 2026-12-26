@@ -196,6 +196,9 @@ theorem finitePosSemidef_ofReal_smul
     simp only [Matrix.smul_mulVec_assoc, dotProduct_smul]
     exact mul_nonneg (by exact_mod_cast hr) (hA.2 ψ)
 
+/-! UNVERIFIED: the standalone single-effect Lüders theorem below
+is pending Muse's Lean 4.19.0 build validation. -/
+
 /-- The unnormalized Lüders selective output for one arbitrary
 positive-semidefinite effect. No POVM complement or other outcome is
 assumed; positive semidefiniteness already supplies self-adjointness
