@@ -304,6 +304,31 @@ theorem alternatingPairFactorN_existsUnique
   · intro L hL
     exact alternatingPairFactorN_unique R L hL
 
+
+/-- A diagonal-zero bilinear relation is automatically skew-symmetric
+over the real scalars, by polarization. Thus the diagonal alternation
+condition alone suffices for the finite exterior-square factorization. -/
+theorem alternatingPairFactorN_existsUnique_of_diagonal_zero
+    {n : ℕ} {W : Type*} [AddCommGroup W] [Module ℝ W]
+    (R : PairVecN n →ₗ[ℝ] PairVecN n →ₗ[ℝ] W)
+    (hzero : ∀ u, R u u = 0) :
+    ∃! L : PairBivectorN n →ₗ[ℝ] W,
+      ∀ u v, L (pairWedgeN u v) = R u v := by
+  have hskew : ∀ u v, R u v = -R v u := by
+    intro u v
+    have h := hzero (u + v)
+    simp only [map_add] at h
+    rw [hzero u, hzero v] at h
+    have hsum : R u v + R v u = 0 := by
+      simpa [add_assoc, add_comm, add_left_comm] using h.symm
+    calc
+      R u v = R u v + 0 := by simp
+      _ = R u v + (R v u + -R v u) := by simp
+      _ = (R u v + R v u) + -R v u := by abel
+      _ = 0 + -R v u := by rw [hsum]
+      _ = -R v u := by simp
+  exact alternatingPairFactorN_existsUnique R hzero hskew
+
 end
 
 end CRPCRD.SpatialClosure
