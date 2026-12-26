@@ -9466,3 +9466,28 @@ Replaced the scalar-factor extraction step in
 with the finite-sum negation and scalar-sum identities. The theorem
 statement and assumptions are unchanged. **UNVERIFIED** pending Muse's
 rebuild; no local build or GitHub Actions were run.
+
+
+## 有限確率核の detailed balance と重み付き自己共役性の同値 (2026-12-27)
+
+Added `finiteStochasticKernelDetailedBalance_iff_backward_selfAdjoint`
+to `CRPCRD/FiniteStochasticEvolution.lean`. It characterizes
+reversibility by self-adjointness of the backward observable operator
+in the reference-measure-weighted inner product.
+
+**Assumptions:** a finite column-stochastic kernel on `Fin n`; a
+strictly positive real reference weight `π`; arbitrary real-valued
+observables. The equivalence itself does not assume that `π` is
+normalized or stationary. It is a finite-dimensional algebraic
+criterion and makes no infinite-state or continuous-time claim.
+
+**Duplicate check:** grep/search checked the exact declaration name
+and semantic variants (finite detailed balance iff weighted
+self-adjointness of the backward Markov operator). No matching
+declaration was found in the repository. Existing stochastic results
+cover mass preservation, composition, L¹ contraction, and mixing, but
+not this reversibility characterization.
+
+**UNVERIFIED:** code commit `25eb3aa` and this
+audit entry are pending Muse's Lean 4.19.0 / Mathlib 4.19.0 build.
+No local build or GitHub Actions were run.
