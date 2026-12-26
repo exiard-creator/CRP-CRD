@@ -579,6 +579,65 @@ theorem finiteModeCoupling_implicitMidpoint_normSq_eq
 
 
 /--
+An implicit-midpoint update preserves every linear charge whose
+coefficient vector lies in the left kernel of the coupling matrix.
+No skew-symmetry assumption is needed: the explicit left-kernel
+condition is sufficient for this conserved quantity.
+-/
+theorem finiteModeCoupling_implicitMidpoint_linear_invariant
+    {n : ℕ} (x xNext c : Fin n → ℝ)
+    (V : Fin n → Fin n → ℝ) (τ : ℝ)
+    (hleft : ∀ j, ∑ i : Fin n, c i * V i j = 0)
+    (hstep : ∀ i,
+      xNext i - x i =
+        τ * finiteModeCoupling V (fun j => (xNext j + x j) / 2) i) :
+    (∑ i : Fin n, c i * xNext i) =
+      ∑ i : Fin n, c i * x i := by
+  classical
+  let mid : Fin n → ℝ := fun i => (xNext i + x i) / 2
+  have hzero :
+      ∑ i : Fin n, c i * finiteModeCoupling V mid i = 0 := by
+    unfold finiteModeCoupling
+    calc
+      (∑ i : Fin n, c i * (∑ j : Fin n, V i j * mid j)) =
+          ∑ i : Fin n, ∑ j : Fin n, (c i * V i j) * mid j := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro j hj
+            ring
+      _ = ∑ j : Fin n, (∑ i : Fin n, c i * V i j) * mid j := by
+            rw [Finset.sum_comm]
+            apply Finset.sum_congr rfl
+            intro j hj
+            rw [← Finset.sum_mul]
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+      _ = 0 := by simp [hleft]
+  have hdiff :
+      (∑ i : Fin n, c i * xNext i) -
+        ∑ i : Fin n, c i * x i = 0 := by
+    calc
+      (∑ i : Fin n, c i * xNext i) -
+          ∑ i : Fin n, c i * x i =
+        ∑ i : Fin n, c i * (xNext i - x i) := by
+          rw [← Finset.sum_sub_distrib]
+          apply Finset.sum_congr rfl
+          intro i hi
+          ring
+      _ = τ * ∑ i : Fin n, c i * finiteModeCoupling V mid i := by
+          rw [Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro i hi
+          rw [hstep i]
+          ring
+      _ = 0 := by rw [hzero]; ring
+  exact sub_eq_zero.mp hdiff
+
+
+/--
 For a fixed initial state, an implicit-midpoint update driven by a
 skew-symmetric finite mode-coupling matrix has at most one solution.
 No spectral block assumption is needed for uniqueness. This is an
