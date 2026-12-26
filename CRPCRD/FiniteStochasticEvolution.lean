@@ -1416,4 +1416,126 @@ theorem finiteStochasticKernelDetailedBalance_backward_l2_equality_iff_constant_
     rw [hfirst, hsecond]
     exact sub_self _
 
+
+/-- A reversible finite stochastic kernel has at most one invariant
+probability state when its positive-transition support is connected.
+Unlike the uniform-minorization uniqueness theorem above, this does
+not require every transition entry to be positive, nor any
+self-loop/aperiodicity assumption.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+Fin n; a strictly positive normalized reference probability π
+satisfying detailed balance; connectedness of the undirected
+positive-transition support; and an arbitrary invariant probability
+state ρ. The conclusion is uniqueness relative to π. This is a
+finite discrete-time statement. -/
+theorem finiteStochasticKernelDetailedBalance_invariantProbability_unique_of_connected
+    {n : ℕ} (K : FiniteStochasticKernel n) (π : Fin n → ℝ)
+    (hπ_pos : ∀ i, 0 < π i)
+    (hπ_total : ∑ i, π i = 1)
+    (hbal : finiteStochasticKernelDetailedBalance K π)
+    (hconnected : ∀ i j,
+      Relation.ReflTransGen
+        (fun a b : Fin n => 0 < K.weight b a) i j)
+    (ρ : FiniteProbabilityState n)
+    (hρ : finiteStochasticEvolution K ρ = ρ) :
+    ρ = ⟨π, fun i => le_of_lt (hπ_pos i), hπ_total⟩ := by
+  classical
+  let f : Fin n → ℝ := fun i => ρ.population i / π i
+  have hρfixed (i : Fin n) :
+      (∑ j, K.weight i j * ρ.population j) = ρ.population i := by
+    have h := congrArg
+      (fun s : FiniteProbabilityState n => s.population i) hρ
+    simpa only [finiteStochasticEvolution] using h
+  have hbackfixed (i : Fin n) :
+      finiteStochasticKernelBackwardAction K f i = f i := by
+    have hbalance :
+        π i * (∑ j, K.weight j i * f j) = ρ.population i := by
+      calc
+        π i * (∑ j, K.weight j i * f j) =
+            ∑ j, K.weight i j * ρ.population j := by
+              rw [Finset.mul_sum]
+              apply Finset.sum_congr rfl
+              intro j hj
+              dsimp [f]
+              have hb := hbal j i
+              field_simp
+              nlinarith [hb]
+        _ = ρ.population i := hρfixed i
+    dsimp [finiteStochasticKernelBackwardAction, f]
+    exact (eq_div_iff (ne_of_gt (hπ_pos i))).2 hbalance.symm
+  have henergy :
+      (∑ j, ∑ i, π j * K.weight i j * (f i - f j) ^ 2) = 0 := by
+    have hid := finiteStochasticKernelDetailedBalance_dirichletForm_identity
+      K π f hbal
+    have hinner :
+        finiteWeightedInnerProduct π f
+          (fun j => f j -
+            finiteStochasticKernelBackwardAction K f j) = 0 := by
+      unfold finiteWeightedInnerProduct
+      simp [hbackfixed]
+    rw [hinner] at hid
+    linarith
+  have hedge {i j : Fin n} (hweight : 0 < K.weight i j) :
+      f i = f j := by
+    have hnonneg (a b : Fin n) :
+        0 ≤ π a * K.weight b a * (f b - f a) ^ 2 :=
+      mul_nonneg
+        (mul_nonneg (le_of_lt (hπ_pos a)) (K.weight_nonneg b a))
+        (sq_nonneg _)
+    have hle :
+        π j * K.weight i j * (f i - f j) ^ 2 ≤ 0 := by
+      calc
+        _ ≤ ∑ b, ∑ a, π a * K.weight b a * (f b - f a) ^ 2 := by
+          exact Finset.single_le_sum
+            (fun b hb => Finset.sum_nonneg fun a ha => hnonneg a b)
+            (Finset.mem_univ i) |>.trans (by
+              apply Finset.single_le_sum
+              · intro a ha
+                exact hnonneg a i
+              · exact Finset.mem_univ j)
+        _ = 0 := henergy
+    have hprod :
+        π j * K.weight i j * (f i - f j) ^ 2 = 0 :=
+      le_antisymm hle (hnonneg j i)
+    have hsq : (f i - f j) ^ 2 = 0 := by
+      rcases mul_eq_zero.mp hprod with hleft | hsquare
+      · rcases mul_eq_zero.mp hleft with hπzero | hweightzero
+        · exact False.elim ((ne_of_gt (hπ_pos j)) hπzero)
+        · exact False.elim ((ne_of_gt hweight) hweightzero)
+      · exact hsquare
+    nlinarith [hsq]
+  have hpath {i j : Fin n}
+      (hij : Relation.ReflTransGen
+        (fun a b : Fin n => 0 < K.weight b a) i j) :
+      f i = f j := by
+    induction hij with
+    | refl => rfl
+    | tail hpath hstep ih =>
+        exact ih.trans (hedge hstep)
+  have hconstant : ∃ c : ℝ, ∀ i, f i = c := by
+    refine ⟨f ⟨0, by omega⟩, ?_⟩
+    intro i
+    exact (hpath (hconnected ⟨0, by omega⟩ i)).symm
+  obtain ⟨c, hc⟩ := hconstant
+  have hρeq (i : Fin n) : ρ.population i = c * π i := by
+    have hi := hc i
+    dsimp [f] at hi
+    have := (eq_div_iff (ne_of_gt (hπ_pos i))).1 hi
+    nlinarith
+  have hc_one : c = 1 := by
+    have hsum : (∑ i, ρ.population i) = c * (∑ i, π i) := by
+      calc
+        (∑ i, ρ.population i) = ∑ i, c * π i := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          exact hρeq i
+        _ = c * (∑ i, π i) := by rw [Finset.mul_sum]
+    rw [ρ.total_one, hπ_total] at hsum
+    linarith
+  apply finiteProbabilityState_ext
+  intro i
+  rw [hρeq i, hc_one]
+  ring
+
 end CRPCRD.Omnidirectional
