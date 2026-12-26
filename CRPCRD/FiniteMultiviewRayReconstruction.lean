@@ -670,6 +670,49 @@ theorem finiteVisibilityRayInformation_positiveDefinite
       (finiteRayTransverseProjection (D.direction q) e)
       (D.direction_unit q) hv htransverse
 
+/-- Exact geometric criterion for nondegeneracy of the finite
+visibility-weighted information operator. Its quadratic form is
+strictly positive on every nonzero displacement if and only if every
+such displacement has a nonzero transverse component in at least one
+view with strictly positive visibility.
+
+**Assumptions:** a finite family of unit ray directions; nonnegative
+visibility weights; and, for each view, a self-adjoint precision map
+strictly positive on its transverse plane. No lower bound uniform in
+the view index is assumed. The result concerns the finite information
+operator in Definition 6.3, not a continuous camera field. -/
+theorem finiteVisibilityRayInformation_positiveDefinite_iff_coverage
+    {n : ℕ} (D : FiniteVisibilityWeightedRayData n) :
+    (∀ e, e ≠ 0 →
+      0 < dot3 (finiteVisibilityRayInformation D e) e) ↔
+      finiteVisibilityRayCoverage D := by
+  constructor
+  · intro hpositive e he
+    by_contra hnone
+    have hsum :
+        (∑ q : Fin n,
+          D.visibility q *
+            dot3
+              ((D.precision q).apply
+                (finiteRayTransverseProjection (D.direction q) e))
+              (finiteRayTransverseProjection (D.direction q) e)) = 0 := by
+      apply Finset.sum_eq_zero
+      intro q hq
+      by_cases hv : 0 < D.visibility q
+      · have htransverse :
+            finiteRayTransverseProjection (D.direction q) e = 0 := by
+          by_contra hne
+          exact hnone ⟨q, hv, hne⟩
+        simp [htransverse]
+      · have hvisibility : D.visibility q = 0 :=
+          le_antisymm (le_of_not_gt hv) (D.visibility_nonneg q)
+        simp [hvisibility]
+    have hquadratic := finiteVisibilityRayInformation_quadratic D e
+    rw [hsum] at hquadratic
+    linarith [hpositive e he]
+  · intro hcoverage
+    exact finiteVisibilityRayInformation_positiveDefinite D hcoverage
+
 /-- Theorem 6.4's visibility-weighted normal equations have a unique
 minimizer when the explicit finite transverse-coverage condition
 holds. -/
