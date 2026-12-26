@@ -1,3 +1,41 @@
+## 非定数ポテンシャルを持つ有限 Schrödinger resolvent の存在・一意性 (2026-12-27)
+
+Added `finiteWeightedGraphP123Schrodinger_resolvent_existsUnique`
+and the linear operator representation
+`finiteWeightedGraphP123SchrodingerOperatorLinearMap` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For every real
+source on a finite weighted graph, there is exactly one real field
+solving the coordinatewise equation
+`(c I + V + L)x = f`, provided the total diagonal coefficient
+`c + Vᵢ` is strictly positive at every vertex. The proof turns the
+coordinate operator into a linear endomorphism, obtains injectivity
+from the existing positivity-based uniqueness theorem, and uses
+finite-dimensional injective-implies-surjective to establish
+existence.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted-graph structure and its fixed real on-site
+potential; a real shift `c` with `0 < c + G.potential i` at every
+vertex; and an arbitrary real source `f`. No connectedness or
+uniform positive lower bound on edge weights is required. This is
+finite-dimensional existence and uniqueness only; no continuum or
+infinite-dimensional claim is made.
+
+**Duplicate check:** searched the exact proposed declaration name
+and semantic variants for surjectivity, bijectivity, or existence of
+solutions to the finite Schrödinger resolvent with nonconstant
+potential. The existing
+`finiteWeightedGraphP123Schrodinger_resolvent_unique` proves only
+uniqueness conditional on candidate solutions; it does not establish
+existence for arbitrary sources. No equivalent existence theorem or
+operator-bijectivity result was found.
+
+**UNVERIFIED:** code commit `bb1af3e` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
+pending. No local build or GitHub Actions were run.
+
+---
+
 ## 非定数ポテンシャルを持つ有限 Schrödinger resolvent の Dirichlet エネルギー評価 (2026-12-27)
 
 Added `finiteWeightedGraphP123Schrodinger_resolvent_dirichlet_energy_bound`
