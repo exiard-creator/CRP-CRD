@@ -5433,6 +5433,9 @@ theorem finiteQubitPerfectPairingSinglet_mem_middleWeightInfinitesimalInvariant
     finiteQubitLadderH_perfectPairingSinglet P⟩
 
 
+set_option maxHeartbeats 1600000 in
+set_option synthInstance.maxHeartbeats 400000 in
+
 /-- The noncrossing singlet family indexed by a finite set S is a
 basis of the middle-weight infinitesimal-invariant subspace whenever
 its prefix profiles are injective and its cardinality is Catalan.
@@ -5441,8 +5444,6 @@ for the concrete recursive Dyck-plan image: profile injectivity and
 Catalan cardinality of that image. The statement concerns the finite
 common kernel of E, F, and H, not the group-fixed subspace.
 UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0 build. -/
-set_option maxHeartbeats 1600000 in
-set_option synthInstance.maxHeartbeats 400000 in
 noncomputable def finiteQubitPerfectPairingSinglet_basis_of_catalan
     {k : Nat} (hk : 0 < k)
     (S : Finset (FiniteQubitPerfectPairing k))
