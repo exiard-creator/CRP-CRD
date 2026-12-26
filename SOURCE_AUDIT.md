@@ -9507,7 +9507,7 @@ uniqueness.
 
 **Assumptions:** finite state space `Fin n`; the existing finite
 column-stochastic kernel; a pointwise nonnegative reference weight
-`π) with `Σᵢ πᵢ = 1`; and the detailed-balance equations
+`π` with `Σᵢ πᵢ = 1`; and the detailed-balance equations
 `πⱼ Kᵢⱼ = πᵢ Kⱼᵢ`. No strict positivity of `π`, transition
 entries, or irreducibility is assumed. The result is finite and
 discrete only.
