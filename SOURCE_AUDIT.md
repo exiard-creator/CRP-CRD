@@ -1,3 +1,36 @@
+## 有限 qubit E/F/H 共通核の対角 SU(2) 不変性 (2026-12-27)
+
+Added `finiteQubitMiddleWeightInfinitesimalInvariantSubspace_diagonalSU2_fixed`
+to `CRPCRD/FiniteQubitLadderOperators.lean`. The concrete Dyck-plan
+singlet family is already proved to span the finite middle-weight
+E/F/H common kernel, and each perfect-pairing singlet is invariant
+under every componentwise diagonal finite SU(2) matrix. The new theorem
+combines these results to show that every vector in that common kernel
+is group-fixed. This closes the finite-coordinate implication from
+the three infinitesimal ladder constraints to the explicit finite
+group action.
+
+**Assumptions:** (k>0); the existing finite (2k)-qubit bit-string
+representation; the established concrete Catalan/Dyck-plan singlet
+basis theorem; and an arbitrary element of the existing
+`FiniteQubitSU2` model. No infinite tensor product, Hilbert-space
+completion, or continuum representation is asserted. The converse
+(group-fixed implies E/F/H-kernel) is not claimed.
+
+**Duplicate check:** searched the exact proposed declaration name and
+semantic variants for invariance of the full E/F/H common kernel under
+the diagonal finite SU(2) action. Existing declarations prove
+invariance of each perfect-pairing singlet and that the Dyck-plan
+singlets span the common kernel, but no theorem combining them into
+the whole-subspace invariance statement was found.
+
+**UNVERIFIED:** code commit `5dca41e` and
+this audit entry are pushed to `main`. Muse's Lean 4.19.0 /
+Mathlib 4.19.0 build is pending. No local build or GitHub Actions
+were run.
+
+---
+
 ## 有限結合 implicit-Euler 更新の強圧性による定量的エネルギー減衰 (2026-12-27)
 
 Added `finiteCoupledImplicitEuler_energy_quantitative_contraction_of_coercive`
