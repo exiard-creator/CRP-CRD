@@ -5466,5 +5466,8 @@ finite-index assumptions. After the first move at `416dd55`, a stray
 `end` was removed at `3ea7ccd`, leaving the section-closing `end`
 and `end CRPCRD` at the file end. Muse then reported a no-progress
 `simp_rw` at line 157; that command was removed at `8b03286`.
-The revised proof is awaiting Muse's Lean 4.19.0 / Mathlib 4.19.0
-rebuild. No local build or GitHub Actions were run.
+Muse then reported that the final `simp` block at lines 157-158
+also made no progress because the preceding `simp` had closed the goal;
+that redundant block was removed at `2c23069`. The revised proof is
+awaiting Muse's Lean 4.19.0 / Mathlib 4.19.0 rebuild. No local build or
+GitHub Actions were run.
