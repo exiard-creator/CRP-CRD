@@ -1,3 +1,37 @@
+## 有限 Schrödinger resolvent の厳密エネルギー収支 (2026-12-27)
+
+Added `finiteWeightedGraphP123Schrodinger_resolvent_energy_identity`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For a candidate
+solution of the finite weighted-graph Schrödinger equation, the source
+pairing `∑ i, f i * x i` equals the full on-site-plus-shift quadratic
+energy plus one half of the weighted edge-difference energy. This
+specializes the already established quadratic-form decomposition to
+the actual resolvent equation and records the exact source-to-energy
+balance.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric
+weighted-graph structure; real shift `c); real fields `x,f`; and
+the explicit coordinatewise equation
+`c*x i + (G.potential i*x i + Lx i) = f i`. No sign condition on
+the potential, shift, source, or solution, no connectedness, and no
+positive lower bound on edge weights is required. The statement is
+conditional on a candidate solution and makes no existence claim.
+
+**Duplicate check:** searched the exact proposed declaration name
+and semantic variants for finite Schrödinger resolvent energy balance
+and source-solution pairing identities. The existing
+`finiteWeightedGraphP123Schrodinger_quadratic_eq_potential_add_edge_energy`
+is an operator quadratic-form identity for arbitrary fields; it does
+not substitute the resolvent equation or express the result as a
+source pairing. No equivalent resolvent energy-balance declaration
+was found.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## 有限 Schrödinger resolvent の入力・ポテンシャル同時比較原理 (2026-12-27)
 
 Added `finiteWeightedGraphP123Schrodinger_resolvent_joint_monotone`
@@ -28,9 +62,8 @@ potentials and forcing. Existing Laplacian source monotonicity and
 Schrödinger potential monotonicity each vary only one input; no
 equivalent joint comparison theorem was found.
 
-**UNVERIFIED:** code commit `b553821` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
-pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed the target module and the full repository build
+at commit `c592ed1` (Lean 4.19.0 / Mathlib 4.19.0), exit 0 with no errors.
 
 ---
 
