@@ -5045,3 +5045,25 @@ the discrete step relation are explicit.
 
 **UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0
 module-only build is pending. No local build or GitHub Actions were run.
+
+
+## Theorem 11.1: finite coupled affine implicit-Euler stability (2026-12-26)
+
+Added `finiteCoupledImplicitEuler_affine_energy_nonincreasing_of_posDef`
+to `CRPCRD/FiniteVectorConnectionFeedback.lean`. For a finite real
+symmetric positive-definite stiffness matrix, a nonnegative step size,
+and an explicit equilibrium condition (b=Ae), the theorem considers
+the forced implicit-Euler relation
+(x=y+\tau(Ay-b)). It proves that the squared Euclidean energy of
+the deviation from equilibrium cannot increase in one step:
+\(\|y-e\|_2^2\le\|x-e\|_2^2\).
+
+The equilibrium balance is an explicit hypothesis; the theorem does
+not assert existence or uniqueness of an equilibrium or of an implicit
+step. It is a finite-dimensional affine, non-diagonal discrete
+stability result. It does not establish the continuous-time
+trace-class feedback equation, matrix-valued ODE well-posedness, or
+uniform bounds under time-varying forcing.
+
+**UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0
+module-only build is pending. No local build or GitHub Actions were run.
