@@ -1149,6 +1149,7 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_pos_of_connected
     (hsolve : ∀ i,
       c * x i + finiteWeightedGraphP123LaplacianAction G x i = f i) :
     ∀ i, 0 < x i := by
+  classical
   have hxnonneg :=
     finiteWeightedGraphP123Laplacian_resolvent_nonneg
       G c hc x f hf hsolve
@@ -1162,11 +1163,11 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_pos_of_connected
         (∑ j : Fin n, G.kappa v j * x j) = 0 := by
       have heq := hsolve v
       simp [finiteWeightedGraphP123LaplacianAction, hv] at heq
-      linarith
+      linarith [hf v]
     have hfv : f v = 0 := by
       have heq := hsolve v
       simp [finiteWeightedGraphP123LaplacianAction, hv] at heq
-      linarith
+      linarith [hf v]
     refine ⟨hfv, ?_⟩
     intro j hedge
     have hterm :
@@ -1180,7 +1181,7 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_pos_of_connected
       have hnonneg := mul_nonneg (G.kappa_nonneg v j) (hxnonneg j)
       linarith
     rcases mul_eq_zero.mp htermzero with hκzero | hxzero
-    · exact (ne_of_gt hedge) hκzero
+    · exact absurd hκzero (ne_of_gt hedge)
     · exact hxzero
   have hprop : ∀ a b : Fin n,
       FiniteWeightedGraphP123PositiveConnected G a b →
