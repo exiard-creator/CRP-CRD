@@ -181,4 +181,34 @@ noncomputable def finiteCoordinateProjector_merge
     unfold finiteComplexCoordinateInner at hP hQ
     rw [hP, hQ]
 
+
+/-- The complement of a finite-coordinate orthogonal projector is
+again a finite-coordinate orthogonal projector.  This is the finite
+two-outcome complement construction; no state or measurement
+normalization assumption is needed. -/
+noncomputable def finiteCoordinateProjector_complement
+    {κ : Type*} [Fintype κ]
+    (P : FiniteCoordinateProjector κ) :
+    FiniteCoordinateProjector κ where
+  map := LinearMap.id - P.map
+  idempotent := by
+    apply LinearMap.ext
+    intro x
+    have hP : P.map (P.map x) = P.map x := by
+      have h := congrArg
+        (fun L : (κ → ℂ) →ₗ[ℂ] (κ → ℂ) => L x) P.idempotent
+      simpa using h
+    simp only [LinearMap.sub_apply, LinearMap.id_apply, map_sub]
+    rw [hP]
+    abel
+  selfAdjoint := by
+    intro x y
+    simp only [LinearMap.sub_apply, LinearMap.id_apply]
+    unfold finiteComplexCoordinateInner
+    simp only [Pi.sub_apply, star_sub, sub_mul, mul_sub,
+      Finset.sum_sub_distrib]
+    have hP := P.selfAdjoint x y
+    unfold finiteComplexCoordinateInner at hP
+    rw [hP]
+
 end CRPCRD
