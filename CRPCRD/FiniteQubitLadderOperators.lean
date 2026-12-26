@@ -2967,6 +2967,7 @@ theorem finiteQubitPerfectPairing_leftEndpoints_eq_of_profile_eq
   have hword :=
     finiteQubitPerfectPairingDyckWord_eq_of_profile_eq P Q h
   ext i
+  simp only [Set.mem_setOf_eq]
   rw [← finiteQubitPerfectPairingDyckWord_zero_iff_left P i,
     ← finiteQubitPerfectPairingDyckWord_zero_iff_left Q i]
   rw [hword]
