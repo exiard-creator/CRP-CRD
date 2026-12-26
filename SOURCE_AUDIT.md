@@ -17,9 +17,9 @@ a candidate solution.
 **Scope:** an exact finite discrete total-mass balance. It is not an
 infinite-dimensional trace or continuum conservation theorem.
 
-**UNVERIFIED:** code commit `d3bb3c0` and this audit entry are pushed
-to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full builds
-are pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed audit commit `45a2913`; module
+`CRPCRD.FiniteGraphSchrodingerPropagation` succeeded (exit 0, zero
+errors).
 
 ---
 
@@ -7403,3 +7403,29 @@ not claim a sharp operator norm or an infinite-dimensional estimate.
 **UNVERIFIED:** code and this audit entry pushed to `main`; Muse's
 Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build or
 GitHub Actions were run.
+
+
+## 有限重み付きグラフ resolvent の L² 安定性評価 (2026-12-27)
+
+Added `finiteWeightedGraphP123Laplacian_resolvent_l2_bound` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For a solution of
+`(c I + L)x = f` with `c > 0`, the theorem proves
+`c² Σᵢ xᵢ² ≤ Σᵢ fᵢ²`. The argument combines the exact resolvent
+energy identity, nonnegativity of the weighted Dirichlet energy, and
+finite Cauchy–Schwarz. This is an L² stability estimate, not merely
+a coordinatewise maximum-norm bound.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted-graph structure; `c > 0`; real fields `x,f`;
+and the explicit coordinatewise resolvent equation. No connectedness,
+uniform positive lower edge-weight bound, or separate existence
+premise is required. The statement is conditional on a candidate
+solution.
+
+**Scope:** finite-dimensional Euclidean L² stability for the shifted
+graph resolvent. It does not claim an infinite-dimensional operator
+bound or a continuum resolvent theorem.
+
+**UNVERIFIED:** code commit `6546fd2` and this audit entry are pushed
+to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0 module build is
+pending. No local build or GitHub Actions were run.
