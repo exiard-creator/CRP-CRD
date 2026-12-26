@@ -686,11 +686,21 @@ theorem finiteGeneralKrausInstrumentSelectiveApply_compose
           (M.operators k a)ᴴ) * (N.operators j b)ᴴ := by
             apply Finset.sum_congr rfl
             intro b _
-            rw [Matrix.mul_sum, Matrix.sum_mul]
-            apply Finset.sum_congr rfl
-            intro a _
-            rw [Matrix.conjTranspose_mul]
-            simp only [Matrix.mul_assoc]
+            calc
+              (∑ a,
+                  (N.operators j b * M.operators k a) * X *
+                    (N.operators j b * M.operators k a)ᴴ) =
+                ∑ a, N.operators j b *
+                  (M.operators k a * X *
+                    (M.operators k a)ᴴ) * (N.operators j b)ᴴ := by
+                      apply Finset.sum_congr rfl
+                      intro a _
+                      rw [Matrix.conjTranspose_mul]
+                      simp only [Matrix.mul_assoc]
+              _ = N.operators j b *
+                  (∑ a, M.operators k a * X *
+                    (M.operators k a)ᴴ) * (N.operators j b)ᴴ := by
+                      rw [Matrix.mul_sum, Matrix.sum_mul]
     _ = finiteGeneralKrausInstrumentSelectiveApply N j
         (∑ a, M.operators k a * X *
           (M.operators k a)ᴴ) := rfl
