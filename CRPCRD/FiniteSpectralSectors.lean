@@ -1128,8 +1128,8 @@ theorem finiteModeDirichletEnergy_heat_eq_iff_no_active_positive_mode
     unfold finiteModeDirichletEnergy
     apply Finset.sum_congr rfl
     intro i hi
-    rcases hzero i with hλ | hf
-    · simp [finiteModeHeatEvolution, hλ]
+    rcases hzero i with heig0 | hf
+    · simp [finiteModeHeatEvolution, heig0]
     · simp [finiteModeHeatEvolution, hf]
 
 
