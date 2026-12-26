@@ -7608,3 +7608,31 @@ bound has no strict factor and does not use a zero-mass hypothesis.
 (proof factorization correction), plus this audit entry, are pushed
 to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
 No local build or GitHub Actions were run.
+
+
+## 一様正値な有限確率核の不変確率状態の一意性 (2026-12-27)
+
+Added `finiteStochasticKernel_invariant_probability_unique` to
+`CRPCRD/FiniteStochasticEvolution.lean`. If two finite probability
+states are both fixed by the same column-stochastic kernel, and every
+kernel entry has a common strictly positive lower bound, then the two
+states are equal. The proof applies the strict ℓ¹ contraction on the
+zero-mass subspace to their difference.
+
+**Assumptions:** finite state space `Fin n`; the existing
+nonnegative column-stochastic kernel; `ε > 0`; every entry is at
+least `ε`; `n * ε ≤ 1` and explicitly `0 < n * ε`; and two
+existing probability states satisfying their respective invariance
+equations. The last positivity condition makes the contraction factor
+strictly less than one. The theorem proves uniqueness only, not
+existence of an invariant state or convergence of iterates.
+
+**Duplicate check:** searched the exact proposed declaration and
+semantic variants for uniqueness of invariant/stationary probability
+states under strictly positive finite stochastic kernels. No matching
+theorem was found. The existing L¹ contraction results do not state
+invariant-state uniqueness.
+
+**UNVERIFIED:** code commit `2e7b3b0` and this audit entry are pushed
+to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0 module build is
+pending. No local build or GitHub Actions were run.
