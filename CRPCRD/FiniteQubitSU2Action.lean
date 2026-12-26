@@ -190,4 +190,21 @@ theorem finiteTwoQubitDiagonalSU2Action_normalizedSinglet
       ((1 / Real.sqrt 2 : ℝ) : ℂ) • ψ)
     (finiteTwoQubitDiagonalSU2Action_singlet U)
 
+
+/-- The antisymmetric two-qubit singlet is orthogonal, in the
+finite coordinate inner product, to every swap-symmetric vector.
+This is a finite algebraic component of the uniqueness analysis;
+it does not by itself prove uniqueness of the SU(2)-invariant ray. -/
+theorem finiteTwoQubitSU2Singlet_orthogonal_of_swap_symmetric
+    (ψ : FiniteTwoQubitTensorState)
+    (hsymm : ∀ i j : Fin 2, ψ (i, j) = ψ (j, i)) :
+    (∑ x : Fin 2 × Fin 2,
+      star (finiteTwoQubitSU2Singlet x) * ψ x) = 0 := by
+  rw [Fintype.sum_prod_type]
+  simp only [Fin.sum_univ_succ]
+  simp [finiteTwoQubitSU2Singlet, Prod.mk.injEq,
+    Fin.zero_eta, Fin.mk_one, Fin.mk_zero]
+  have h := hsymm 0 1
+  simpa using h
+
 end CRPCRD
