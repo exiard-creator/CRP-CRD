@@ -99,6 +99,6 @@ theorem finiteTheorem24_1_gauge_covariance_package
     have hnormSq : Complex.normSq (finiteUnitPhase (θ y)) = 1 := by
       rw [Complex.normSq_eq_norm_sq, hnorm]
       norm_num
-    simpa [Complex.normSq] using hnormSq
+    simpa [pow_two] using hnormSq
 
 end CRPCRD
