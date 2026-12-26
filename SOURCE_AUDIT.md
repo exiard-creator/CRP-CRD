@@ -1,3 +1,52 @@
+## 有限可逆確率核の後退 L² 縮小における等号条件 (2026-12-27)
+
+Added `finiteStochasticKernelDetailedBalance_backward_l2_equality_iff`
+to `CRPCRD/FiniteStochasticEvolution.lean`. It characterizes the
+zero-dissipation case exactly: for each target state, the observable
+must be constant on the support of the incoming transition column.
+This identifies when the backward Markov step loses no weighted
+L² mass, rather than merely restating the contraction inequality.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+`Fin n`; a strictly positive reference weight `π`; and detailed
+balance. No normalization of `π`, irreducibility, or aperiodicity
+is assumed. The result is finite and discrete-time only.
+
+**Duplicate check:** searched the exact proposed declaration name
+and semantic variants for the equality case of reversible finite
+Markov-kernel backward L² contraction / vanishing conditional
+variance. No equivalent declaration was found. The existing
+`finiteStochasticKernelDetailedBalance_backward_l2_contraction`
+gives an inequality, while
+`finiteStochasticKernelDetailedBalance_backward_variance_identity`
+gives the exact dissipation amount; neither characterizes when it
+vanishes.
+
+**UNVERIFIED:** code commit `36cb9e0` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
+pending. No local build or GitHub Actions were run.
+
+---
+
+## 有限直交射影族による非選択 Lüders チャネルの冪等性 — Muse確認 (2026-12-27)
+
+Muse confirmed commit `0bf2d08`: `CRPCRD.FiniteGeneralMixedInstrument`
+passed with exit 0 and zero errors, and the full repository build
+succeeded. The proof correction and the theorem
+`finiteProjectiveLudersChannel_idempotent` are therefore **VERIFIED**.
+
+---
+
+## 有限可逆確率核の後退作用素に対する厳密な分散散逸恒等式 — Muse確認 (2026-12-27)
+
+Muse confirmed commit `0da1a5f`: `CRPCRD.FiniteStochasticEvolution`
+passed with exit 0 and zero errors, and the full repository build
+succeeded. This verifies
+`finiteStochasticKernelDetailedBalance_backward_variance_identity`;
+the earlier `ed4a0bf` UNVERIFIED note is superseded.
+
+---
+
 ## 有限直交射影族による非選択 Lüders チャネルの冪等性 (2026-12-27)
 
 Added `finiteProjectiveLudersChannel` and
