@@ -449,8 +449,6 @@ theorem finiteGeneralConditionalDensity_trace_one
     Matrix.trace (finiteGeneralConditionalDensity M k ρ hp).matrix = 1 :=
   (finiteGeneralConditionalDensity M k ρ hp).trace_one
 
-end
-
 
 /-- The finite nonselective Lüders channel associated with a family
 of projectors. The adjoint is retained explicitly so the definition
@@ -478,8 +476,8 @@ theorem finiteProjectiveLudersChannel_idempotent
         (finiteProjectiveLudersChannel P A) =
       finiteProjectiveLudersChannel P A := by
   classical
-  simp_rw [hself]
   unfold finiteProjectiveLudersChannel
+  simp_rw [hself]
   calc
     (∑ k, P k * (∑ l, P l * A * P l) * P k) =
         ∑ k, ∑ l, (P k * P l) * A * (P l * P k) := by
@@ -495,8 +493,10 @@ theorem finiteProjectiveLudersChannel_idempotent
           rw [Finset.sum_eq_single k]
           · simp only [hidempotent k, Matrix.mul_assoc]
           · intro l hl hne
-            rw [horthogonal k l hne]
+            rw [horthogonal k l (Ne.symm hne)]
             simp
           · simp
+
+end
 
 end CRPCRD
