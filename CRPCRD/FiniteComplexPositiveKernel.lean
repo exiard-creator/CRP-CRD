@@ -312,7 +312,7 @@ theorem finiteWeightedSampleKernel_strictlyPositive_iff {N : ℕ}
         (fun i => (Real.sqrt (w.value i) : ℂ) * d i) = c := by
       funext i
       dsimp [d]
-      field_simp
+      field_simp [hroot i]
     have hd : d ≠ 0 := by
       intro hzero
       apply hc
