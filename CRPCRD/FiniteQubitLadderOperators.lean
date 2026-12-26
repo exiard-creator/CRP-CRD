@@ -5411,6 +5411,62 @@ theorem finiteQubitPerfectPairingSinglet_catalan_family_dimension
           (finiteQubitMiddleWeightInfinitesimalInvariantSubspace k) :=
         finiteQubitDyckWordType_card_eq_middleInvariant_finrank k hk
 
+/-- The noncrossing singlet family indexed by a finite set S is a
+basis of the middle-weight infinitesimal-invariant subspace whenever
+its prefix profiles are injective and its cardinality is Catalan.
+The hypotheses explicitly retain the two obligations not yet discharged
+for the concrete recursive Dyck-plan image: profile injectivity and
+Catalan cardinality of that image. The statement concerns the finite
+common kernel of E, F, and H, not the group-fixed subspace.
+UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0 build. -/
+noncomputable def finiteQubitPerfectPairingSinglet_basis_of_catalan
+    {k : Nat} (hk : 0 < k)
+    (S : Finset (FiniteQubitPerfectPairing k))
+    (hnc : ∀ P ∈ S, finiteQubitPerfectPairingNoncrossing P)
+    (hprofiles : Function.Injective
+      (fun P : {P // P ∈ S} =>
+        finiteQubitPerfectPairingDyckPrefixProfile P.1))
+    (hcard : S.card = catalan k) :
+    Basis {P // P ∈ S} ℂ
+      (finiteQubitMiddleWeightInfinitesimalInvariantSubspace k) := by
+  classical
+  let V := finiteQubitMiddleWeightInfinitesimalInvariantSubspace k
+  let v : {P // P ∈ S} → V := fun P =>
+    ⟨⟨finiteQubitPerfectPairingSinglet P.1,
+        finiteQubitPerfectPairingSinglet_mem_middleWeight P.1⟩,
+      finiteQubitPerfectPairingSinglet_mem_middleWeightInfinitesimalInvariant
+        P.1⟩
+  let incl :
+      V →ₗ[ℂ] (FiniteQubitBitString (2 * k) → ℂ) :=
+    (finiteQubitWeightSubspace (2 * k) k).subtype.comp V.subtype
+  have hincl_inj : Function.Injective incl := by
+    intro x y h
+    apply Subtype.ext
+    apply Subtype.ext
+    exact congrArg (fun f : FiniteQubitBitString (2 * k) → ℂ => f)
+      h
+  have hincl : LinearMap.ker incl = ⊥ :=
+    LinearMap.ker_eq_bot.mpr hincl_inj
+  have hli0 :=
+    finiteQubitPerfectPairingSinglet_linearIndependent_of_profiles_injective
+      S hprofiles
+  have hli : LinearIndependent ℂ v := by
+    apply (LinearMap.linearIndependent_iff incl hincl).2
+    simpa [v, incl, V, Function.comp_def,
+      Submodule.subtype_apply] using hli0
+  have hspan : Submodule.span ℂ (Set.range v) = ⊤ := by
+    apply Submodule.eq_top_of_finrank_eq
+    calc
+      Module.finrank ℂ (Submodule.span ℂ (Set.range v)) =
+          Fintype.card {P // P ∈ S} := finrank_span_eq_card hli
+      _ = S.card := by simp
+      _ = catalan k := hcard
+      _ = Fintype.card (finiteQubitDyckWordType k) := by
+        rw [finiteQubitDyckWordType_card]
+      _ = Module.finrank ℂ V :=
+        finiteQubitDyckWordType_card_eq_middleInvariant_finrank k hk
+  exact Basis.mk hli hspan
+
 /-- Every finite perfect-pairing singlet lies in the middle-weight
 infinitesimal-invariant subspace: it is annihilated by E, F, and H.
 This packages the three separately proved finite ladder identities
