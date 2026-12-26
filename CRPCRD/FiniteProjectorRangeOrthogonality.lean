@@ -152,13 +152,21 @@ def finiteCoordinateProjector_merge
       (fun L : (κ → ℂ) →ₗ[ℂ] (κ → ℂ) => L x) hPQ
     have hqp := congrArg
       (fun L : (κ → ℂ) →ₗ[ℂ] (κ → ℂ) => L x) hQP
+    have hpp : P.map (P.map x) = P.map x := by
+      have h := congrArg
+        (fun L : (κ → ℂ) →ₗ[ℂ] (κ → ℂ) => L x) P.idempotent
+      simpa using h
+    have hqq : Q.map (Q.map x) = Q.map x := by
+      have h := congrArg
+        (fun L : (κ → ℂ) →ₗ[ℂ] (κ → ℂ) => L x) Q.idempotent
+      simpa using h
     change P.map (P.map x + Q.map x) +
         Q.map (P.map x + Q.map x) =
       P.map x + Q.map x
-    rw [map_add, map_add, P.idempotent, Q.idempotent]
+    rw [map_add, map_add]
     have hpq' : P.map (Q.map x) = 0 := by simpa using hpq
     have hqp' : Q.map (P.map x) = 0 := by simpa using hqp
-    rw [hpq', hqp']
+    rw [hpp, hqq, hpq', hqp']
     simp
   selfAdjoint := by
     intro x y
