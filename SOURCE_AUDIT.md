@@ -5668,3 +5668,25 @@ infinite-dimensional operator-norm or continuum evolution bound.
 `083714fa9ed314473d18ece5dc78b208abfdaae4`. Muse's Lean 4.19.0 /
 Mathlib 4.19.0 rebuild is pending. No local build or GitHub Actions
 were run.
+
+
+## §9.4: 有限 implicit-midpoint resolvent の forcing に関する非拡大的安定性 (2026-12-26)
+
+Added `finiteModeCoupling_implicitMidpoint_resolvent_forcing_stability`
+to `CRPCRD/FiniteSpectralSectors.lean`. For two finite solutions
+`z₁,z₂` corresponding to forcing vectors `b₁,b₂`, it proves
+`Σᵢ (z₁ᵢ-z₂ᵢ)² ≤ Σᵢ (b₁ᵢ-b₂ᵢ)²`. Thus perturbations in the
+forcing cannot be amplified in Euclidean norm by the implicit-midpoint
+resolvent. This is an input-stability estimate, not merely existence
+or uniqueness of the linear solve.
+
+**Assumptions:** finite real coordinate space, skew-symmetric real
+coupling matrix, arbitrary real step size, and the two stated
+implicit-midpoint solution equations. No spectral block condition,
+positivity condition, or step-size restriction is imposed. The result
+is finite-dimensional and does not claim a continuum operator estimate.
+
+**UNVERIFIED:** code pushed to `main` in commit
+`4f84b1781ce764003606a92722270f03d2440c57`. Muse's Lean 4.19.0 /
+Mathlib 4.19.0 rebuild is pending. No local build or GitHub Actions
+were run.
