@@ -135,8 +135,6 @@ theorem finiteGeneralPartialTraceRight_kronecker
   rw [Finset.sum_mul]
   ring
 
-end
-
 /-- Lift an operator on the retained factor to the tensor product by
 acting trivially on the discarded factor. -/
 def finiteGeneralPartialTraceRight_lift
