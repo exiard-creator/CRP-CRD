@@ -161,10 +161,6 @@ theorem pathTransport_append
       simp [pathTransport, ih, mul_assoc]
 
 /--
-The reverse list of intermediate vertices for traversing a finite
-vertex path backwards, starting at its endpoint.
--/
-/--
 Changing the base vertex of a closed finite path by cyclically
 moving an initial segment to the end conjugates its holonomy by the
 transport along that initial segment. Thus the conjugacy class is
@@ -184,13 +180,27 @@ theorem pathTransport_closed_cyclic_conjugate
   have hq : q.2 = start := by
     have h := congrArg Prod.snd
       (pathTransport_append g start first second)
-    simpa [p, q] using hclosed
-  rw [pathTransport_append]
-  change (pathTransport g q.2 first).1 * q.1 =
-    p.1 * (q.1 * p.1) * p.1⁻¹
-  rw [hq]
+    rw [hclosed] at h
+    simpa [p, q] using h.symm
+  have happ := pathTransport_append g (pathTransport g start first).2
+    second first
+  have happ2 := pathTransport_append g start first second
+  rw [happ]
+  dsimp only
+  rw [show (pathTransport g (pathTransport g start first).2 second).2 =
+      start from hq]
+  have hpq : (pathTransport g start (first ++ second)).1 =
+      q.1 * p.1 := by
+    have h := congrArg Prod.fst happ2
+    simpa [p, q] using h
+  rw [hpq]
+  show p.1 * q.1 = p.1 * (q.1 * p.1) * p.1⁻¹
   group
 
+/--
+The reverse list of intermediate vertices for traversing a finite
+vertex path backwards, starting at its endpoint.
+-/
 def reversePathVertices : V → List V → List V
   | _, [] => []
   | start, next :: rest => reversePathVertices next rest ++ [start]
