@@ -1298,8 +1298,9 @@ theorem finiteStochasticKernelDetailedBalance_backward_l2_equality_iff
       apply Finset.sum_eq_zero
       intro i hi
       rcases eq_or_lt_of_le (K.weight_nonneg i j) with hzero | hpositive
-      · simp [hzero]
-      · rw [hconstant j i hpositive]
+      · simp [← hzero]
+      · have hmj : m j = finiteStochasticKernelBackwardAction K f j := rfl
+        rw [hconstant j i hpositive, ← hmj]
         simp
     have hsumzero :
         (∑ j, π j *
