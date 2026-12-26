@@ -1,3 +1,22 @@
+## §8: adjoint preservation by the general finite partial trace (2026-12-26)
+
+Muse confirmed `finiteGeneralPartialTraceRight_prod` in
+`CRPCRD.FiniteGeneralPartialTrace` at commit `45b5000`
+(exit 0, zero errors).
+
+Added `finiteGeneralPartialTraceRight_conjTranspose` to
+`CRPCRD/FiniteGeneralPartialTrace.lean`. For every complex matrix on
+the finite product space A × D, taking the partial trace commutes with
+conjugate transpose. Consequently, Hermitian inputs have Hermitian
+partial traces; the theorem itself is stated for arbitrary matrices
+and does not assume positivity, Hermiticity, or normalization.
+
+**UNVERIFIED:** the new declaration was pushed in code commit
+`c293444`; Lean 4.19.0 / Mathlib 4.19.0 verification is pending.
+No local build or GitHub Actions were run.
+
+---
+
 ## Section 12: finite weighted-graph Dirichlet energy identity (2026-12-26)
 
 Added `finiteWeightedGraphP123LaplacianAction`,
