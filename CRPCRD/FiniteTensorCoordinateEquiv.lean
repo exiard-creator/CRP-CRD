@@ -108,7 +108,7 @@ theorem finiteTensorCoordinateSquaredNorm_factorizes
 /-- Inner product on the algebraic tensor product, pulled back from
 the pair-indexed coordinate space.  This definition does not install
 an `InnerProductSpace` instance. -/
-noncomputable def finiteTensorInner
+noncomputable def finiteTensorCoordinateInner
     {ι κ : Type*} [Fintype ι] [Fintype κ]
     [DecidableEq ι] [DecidableEq κ]
     (t s : (ι → ℂ) ⊗[ℂ] (κ → ℂ)) : ℂ :=
@@ -118,46 +118,46 @@ noncomputable def finiteTensorInner
 
 /-- On pure tensors, the pulled-back inner product is the product
 of the inner products of the two factors. -/
-theorem finiteTensorInner_tmul
+theorem finiteTensorCoordinateInner_tmul
     {ι κ : Type*} [Fintype ι] [Fintype κ]
     [DecidableEq ι] [DecidableEq κ]
     (x x' : ι → ℂ) (y y' : κ → ℂ) :
-    finiteTensorInner (x ⊗ₜ[ℂ] y) (x' ⊗ₜ[ℂ] y') =
+    finiteTensorCoordinateInner (x ⊗ₜ[ℂ] y) (x' ⊗ₜ[ℂ] y') =
       finiteFunctionInner ι x x' * finiteFunctionInner κ y y' := by
-  rw [finiteTensorInner, finiteTensorCoordinateEquiv_tmul,
+  rw [finiteTensorCoordinateInner, finiteTensorCoordinateEquiv_tmul,
     finiteTensorCoordinateEquiv_tmul]
   exact finiteTensorCoordinateInner_factorizes ι κ x x' y y'
 
 /-- Conjugate symmetry of the pulled-back tensor inner product. -/
-theorem finiteTensorInner_conj_symm
+theorem finiteTensorCoordinateInner_conj_symm
     {ι κ : Type*} [Fintype ι] [Fintype κ]
     [DecidableEq ι] [DecidableEq κ]
     (t s : (ι → ℂ) ⊗[ℂ] (κ → ℂ)) :
-    finiteTensorInner s t = star (finiteTensorInner t s) := by
+    finiteTensorCoordinateInner s t = star (finiteTensorCoordinateInner t s) := by
   classical
-  rw [finiteTensorInner, finiteTensorInner]
+  rw [finiteTensorCoordinateInner, finiteTensorCoordinateInner]
   unfold finitePairFunctionInner
   rw [star_sum]
   simp only [star_mul, star_star]
 
 /-- Additivity in the first (conjugate-linear) argument. -/
-theorem finiteTensorInner_add_left
+theorem finiteTensorCoordinateInner_add_left
     {ι κ : Type*} [Fintype ι] [Fintype κ]
     [DecidableEq ι] [DecidableEq κ]
     (t₁ t₂ s : (ι → ℂ) ⊗[ℂ] (κ → ℂ)) :
-    finiteTensorInner (t₁ + t₂) s =
-      finiteTensorInner t₁ s + finiteTensorInner t₂ s := by
-  simp [finiteTensorInner, finitePairFunctionInner, map_add,
+    finiteTensorCoordinateInner (t₁ + t₂) s =
+      finiteTensorCoordinateInner t₁ s + finiteTensorCoordinateInner t₂ s := by
+  simp [finiteTensorCoordinateInner, finitePairFunctionInner, map_add,
     Finset.sum_add_distrib, add_mul]
 
 /-- Conjugate scalar-linearity in the first argument. -/
-theorem finiteTensorInner_smul_left
+theorem finiteTensorCoordinateInner_smul_left
     {ι κ : Type*} [Fintype ι] [Fintype κ]
     [DecidableEq ι] [DecidableEq κ]
     (a : ℂ) (t s : (ι → ℂ) ⊗[ℂ] (κ → ℂ)) :
-    finiteTensorInner (a • t) s =
-      star a * finiteTensorInner t s := by
-  simp only [finiteTensorInner, finitePairFunctionInner, map_smul,
+    finiteTensorCoordinateInner (a • t) s =
+      star a * finiteTensorCoordinateInner t s := by
+  simp only [finiteTensorCoordinateInner, finitePairFunctionInner, map_smul,
     Pi.smul_apply, star_mul]
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
@@ -166,18 +166,18 @@ theorem finiteTensorInner_smul_left
   ring
 
 /-- The self-inner-product is a nonnegative real number. -/
-theorem finiteTensorInner_self_nonneg
+theorem finiteTensorCoordinateInner_self_nonneg
     {ι κ : Type*} [Fintype ι] [Fintype κ]
     [DecidableEq ι] [DecidableEq κ]
     (t : (ι → ℂ) ⊗[ℂ] (κ → ℂ)) :
-    (finiteTensorInner t t).im = 0 ∧
-      0 ≤ (finiteTensorInner t t).re := by
+    (finiteTensorCoordinateInner t t).im = 0 ∧
+      0 ≤ (finiteTensorCoordinateInner t t).re := by
   classical
   let f := finiteTensorCoordinateEquiv ι κ t
   have hself :
-      finiteTensorInner t t =
+      finiteTensorCoordinateInner t t =
         (∑ p : ι × κ, Complex.normSq (f p) : ℝ) := by
-    simp [finiteTensorInner, finitePairFunctionInner, f,
+    simp [finiteTensorCoordinateInner, finitePairFunctionInner, f,
       Complex.normSq_eq_conj_mul_self]
   rw [hself]
   constructor
@@ -186,17 +186,17 @@ theorem finiteTensorInner_self_nonneg
 
 /-- Definiteness: the self-inner-product vanishes exactly at the
 zero tensor. -/
-theorem finiteTensorInner_self_eq_zero_iff
+theorem finiteTensorCoordinateInner_self_eq_zero_iff
     {ι κ : Type*} [Fintype ι] [Fintype κ]
     [DecidableEq ι] [DecidableEq κ]
     (t : (ι → ℂ) ⊗[ℂ] (κ → ℂ)) :
-    finiteTensorInner t t = 0 ↔ t = 0 := by
+    finiteTensorCoordinateInner t t = 0 ↔ t = 0 := by
   classical
   let f := finiteTensorCoordinateEquiv ι κ t
   have hself :
-      finiteTensorInner t t =
+      finiteTensorCoordinateInner t t =
         (∑ p : ι × κ, Complex.normSq (f p) : ℝ) := by
-    simp [finiteTensorInner, finitePairFunctionInner, f,
+    simp [finiteTensorCoordinateInner, finitePairFunctionInner, f,
       Complex.normSq_eq_conj_mul_self]
   constructor
   · intro h
@@ -215,7 +215,7 @@ theorem finiteTensorInner_self_eq_zero_iff
     change finiteTensorCoordinateEquiv ι κ t = 0
     exact hf
   · intro ht
-    rw [ht, finiteTensorInner]
+    rw [ht, finiteTensorCoordinateInner]
     change finitePairFunctionInner ι κ
       (finiteTensorCoordinateEquiv ι κ (0 : (ι → ℂ) ⊗[ℂ] (κ → ℂ)))
       (finiteTensorCoordinateEquiv ι κ (0 : (ι → ℂ) ⊗[ℂ] (κ → ℂ))) = 0
