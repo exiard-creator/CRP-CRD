@@ -5137,6 +5137,48 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_partner_eq
       finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_left p j
     exact hplan.trans (hleft.symm.trans hfinal.symm)
 
+/-- The first site in a nonempty recursive Dyck pairing plan is
+paired with the closing site of the first-return decomposition. Thus
+the outer partner is the first-return endpoint (in the local word
+coordinates). This is the first concrete stack-recovery step.
+UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0 build. -/
+theorem finiteQubitDyckPairingPlan_zero_partner_eq_firstReturn
+    {w : DyckWord} (p : FiniteQubitDyckPairingPlan w)
+    (hw : w ≠ 0) :
+    (finiteQubitDyckPairingPlan_partner p
+      (⟨0, by
+        have hlen := DyckWord.two_mul_semilength_eq_length (p := w)
+        have hpos := DyckWord.firstReturn_pos hw
+        omega⟩ : Fin (2 * w.semilength))).val =
+      (finiteQubitDyckWordInsidePart w).toList.length + 1 := by
+  let i : Fin (2 * w.semilength) := ⟨0, by
+    have hlen := DyckWord.two_mul_semilength_eq_length (p := w)
+    have hpos := DyckWord.firstReturn_pos hw
+    omega⟩
+  let q : Nat × Nat :=
+    (0, (finiteQubitDyckWordInsidePart w).toList.length + 1)
+  have hqmem : q ∈ p.pairs := by
+    simpa [q] using finiteQubitDyckPairingPlan_outer_pair_mem hw p
+  have hqcontains : finiteQubitDyckPairContains q 0 := by
+    simp [q, finiteQubitDyckPairContains]
+  have hchosen := finiteQubitDyckPairingPlan_chosenPair_spec p i
+  have hchosenContains :
+      finiteQubitDyckPairContains
+        (finiteQubitDyckPairingPlan_chosenPair p i) 0 := by
+    simpa [i, finiteQubitDyckPairContains] using hchosen.2
+  have hpair :
+      finiteQubitDyckPairingPlan_chosenPair p i = q :=
+    finiteQubitDyckPairingPlan_pair_containing_unique
+      p hchosen.1 hqmem hchosenContains hqcontains
+  have hother :=
+    finiteQubitDyckPairingPlan_partner_is_other_endpoint p i
+  rw [hpair] at hother
+  rcases hother with ⟨_, hpartner⟩ | ⟨hright, hpartner⟩
+  · simpa [i, q] using hpartner
+  · have hpos : 0 < q.2 := by
+      simp [q]
+    omega
+
 /-- The final perfect pairing obtained from a recursive Dyck plan is
 noncrossing. The recursive pair-list theorem rules out interleaving
 pairs, and partner compatibility transfers that property to the
