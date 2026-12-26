@@ -1,3 +1,28 @@
+## §9.4: 有限 implicit-midpoint 更新の重み付き内積保存 (2026-12-26)
+
+Added `finiteModeCoupling_implicitMidpoint_spectralInner_eq` to
+`CRPCRD/FiniteSpectralSectors.lean`. Two states advanced by the same
+implicit-midpoint update preserve their weighted spectral inner
+product. This strengthens the existing weighted-energy conservation
+identity to pairings of distinct states.
+
+**Assumptions:** finite real coordinate space `Fin n`; a real
+skew-symmetric coupling matrix; the explicit spectral block condition
+that couplings between unequal spectral weights vanish; a common
+arbitrary real step size; and both coordinatewise update equations.
+No solvability premise, positivity of spectral weights, or step-size
+restriction is assumed.
+
+**Scope:** finite discrete-mode weighted inner-product conservation
+only. No continuum evolution or infinite-dimensional result is
+claimed.
+
+**UNVERIFIED:** code pushed to `main` in commit `bd97647`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module build is pending. No
+local build or GitHub Actions were run.
+
+---
+
 ## §9.4: 有限 implicit-midpoint 更新の内積保存 (2026-12-26)
 
 Added `finiteModeCoupling_implicitMidpoint_inner_eq` to
