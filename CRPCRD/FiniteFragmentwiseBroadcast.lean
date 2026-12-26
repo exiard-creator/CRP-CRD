@@ -429,6 +429,23 @@ theorem finiteFragmentwiseObserverResidualEffect_selfAdjoint
   by_cases hex : ∃ k, x r = P.retainedRecord r k <;>
     simp [finiteFragmentwiseObserverResidualEffect, hex]
 
+/-- The residual "no recorded label" outcome is orthogonal to
+every recorded-label outcome of the same observer. Together with
+measurement completeness, this makes the residual outcome the
+orthogonal complement of the finite family of branch-label effects. -/
+theorem finiteFragmentwiseObserverResidualEffect_orthogonal
+    (P : FiniteFragmentwiseBranchingData (K := K) (R := R) (D := D) (I := I))
+    (r : R) (k : K) (x : R → I) :
+    finiteFragmentwiseObserverResidualEffect P r x *
+      finiteFragmentwiseObserverEffect P r k x = 0 := by
+  classical
+  by_cases h : x r = P.retainedRecord r k
+  · have hex : ∃ l, x r = P.retainedRecord r l := ⟨k, h⟩
+    simp [finiteFragmentwiseObserverResidualEffect,
+      finiteFragmentwiseObserverEffect, hex, h]
+  · simp [finiteFragmentwiseObserverResidualEffect,
+      finiteFragmentwiseObserverEffect, h]
+
 /-- A state-space view exposing the retained fragment coordinates. -/
 class FiniteFragmentwiseCoordinateView (X R I : Type*) where
   coordinates : X → R → I
