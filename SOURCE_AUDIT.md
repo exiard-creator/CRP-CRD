@@ -5259,3 +5259,25 @@ not a continuous-time Volterra result.
 
 **UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 build is pending.
 No local build or GitHub Actions were run.
+
+## Section 12: kernel characterization for a positively weighted finite graph (2026-12-26)
+
+Added `finiteWeightedGraphP123Laplacian_eq_zero_iff_constant` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For a finite graph,
+assuming every off-diagonal coupling is strictly positive, the theorem
+proves that a vector is annihilated by the weighted graph Laplacian
+exactly when it is constant across all vertices. The forward direction
+uses the Dirichlet-energy identity and nonnegativity of every edge term;
+strict positivity of off-diagonal weights then forces every pairwise
+difference to vanish. The reverse direction is direct substitution.
+
+The strict positivity premise is deliberately explicit and is stronger
+than connectedness of a general sparse graph: this theorem covers the
+complete positive-weight case only. It does not claim the kernel
+characterization for arbitrary connected weighted graphs, nor a
+spectral-gap or continuum result.
+
+**UNVERIFIED:** the Lean declaration and this audit update have been
+pushed to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
+No local build or GitHub Actions were run.
+
