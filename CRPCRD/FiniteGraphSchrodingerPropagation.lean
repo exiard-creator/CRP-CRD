@@ -1283,6 +1283,89 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_nonneg
       _ = f i := hsolve i
   linarith [hf i]
 
+/-- Strict positivity for a connected finite weighted-graph
+Schrödinger resolvent. If the total diagonal coefficient c + Vᵢ is
+strictly positive at every vertex, the source is nonnegative and
+strictly positive somewhere, and the graph is connected by
+positive-weight edges, then every solution of
+(c I + V + L)x = f is strictly positive.
+
+**Assumptions:** finite vertex type Fin n; the existing symmetric,
+nonnegative edge weights and real on-site potential; pointwise
+0 < c + G.potential i; a pointwise nonnegative source with at least
+one strictly positive coordinate; positive-edge connectivity between
+every pair of vertices; and the displayed coordinatewise solution
+equation. No uniform positive lower bound on edge weights is required.
+-/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_pos_of_connected
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : ℝ) (hdiag : ∀ i : Fin n, 0 < c + G.potential i)
+    (x f : Fin n → ℝ)
+    (hf : ∀ i, 0 ≤ f i)
+    (hsource : ∃ j, 0 < f j)
+    (hconnected : ∀ i j,
+      FiniteWeightedGraphP123PositiveConnected G i j)
+    (hsolve : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i) :
+    ∀ i, 0 < x i := by
+  classical
+  have hxnonneg :=
+    finiteWeightedGraphP123Schrodinger_resolvent_nonneg
+      G c hdiag x f hf hsolve
+  have hzero_vertex (v : Fin n) (hv : x v = 0) :
+      f v = 0 ∧ ∀ j, 0 < G.kappa v j → x j = 0 := by
+    have hsum_nonneg :
+        0 ≤ ∑ j : Fin n, G.kappa v j * x j :=
+      Finset.sum_nonneg fun j hj =>
+        mul_nonneg (G.kappa_nonneg v j) (hxnonneg j)
+    have heq := hsolve v
+    have hsum_zero :
+        (∑ j : Fin n, G.kappa v j * x j) = 0 := by
+      simp [finiteWeightedGraphP123LaplacianAction, hv] at heq
+      linarith [hf v]
+    have hfv : f v = 0 := by
+      simp [finiteWeightedGraphP123LaplacianAction, hv] at heq
+      linarith [hsum_zero]
+    refine ⟨hfv, ?_⟩
+    intro j hedge
+    have hterm :
+        G.kappa v j * x j ≤
+          ∑ l : Fin n, G.kappa v l * x l :=
+      Finset.single_le_sum
+        (fun l hl => mul_nonneg (G.kappa_nonneg v l) (hxnonneg l))
+        (Finset.mem_univ j)
+    have htermzero : G.kappa v j * x j = 0 := by
+      rw [hsum_zero] at hterm
+      have hnonneg := mul_nonneg (G.kappa_nonneg v j) (hxnonneg j)
+      linarith
+    rcases mul_eq_zero.mp htermzero with hκzero | hxzero
+    · exact absurd hκzero (ne_of_gt hedge)
+    · exact hxzero
+  have hprop : ∀ a b : Fin n,
+      FiniteWeightedGraphP123PositiveConnected G a b →
+      x a = 0 → x b = 0 := by
+    intro a b hab
+    induction hab with
+    | refl => intro ha; exact ha
+    | @edge a b hedge =>
+        intro ha
+        exact (hzero_vertex a ha).2 b hedge
+    | @trans a b d hab hbd ihab ihbd =>
+        intro ha
+        exact ihbd (ihab ha)
+  intro i
+  by_contra hnot
+  have hxi : x i = 0 := by
+    have hnonneg := hxnonneg i
+    exact le_antisymm (le_of_not_gt hnot) hnonneg
+  obtain ⟨j, hj⟩ := hsource
+  have hzeroj : x j = 0 :=
+    hprop i j (hconnected i j) hxi
+  have hfj := (hzero_vertex j hzeroj).1
+  linarith
+
 /-- Order preservation of the shifted finite weighted-graph resolvent.
 If two sources are ordered coordinatewise, then any corresponding
 solutions of (c I + L)x = f are ordered in the same way. This follows
