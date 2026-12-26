@@ -111,4 +111,133 @@ theorem finiteCHSHOperator_sq_of_B_commute
     hA₀ hA₁ hB₀ hB₁ hA₀B₀ hA₀B₁ hA₁B₀ hA₁B₁]
   simp [finiteOperatorCommutator, hBcomm]
 
+
+/-!
+## Tsirelson operator-norm bound
+
+The following theorem is stated in a unital complex C⋆-algebra.  It
+therefore applies to every finite-dimensional Hilbert-space
+representation of the two-party tensor-product observables.  The
+cross-party commutation hypotheses are exactly the algebraic
+consequence of acting on separate tensor factors; no restriction on
+the dimensions or on the choice of binary observables is imposed.
+-/
+
+/-- The CHSH operator for arbitrary binary self-adjoint observables
+has norm at most 2√2.  The four observables are self-adjoint
+involutions, and each A observable commutes with each B observable.
+The proof derives the norm-one bounds from self-adjointness and
+involutivity, then applies the CHSH square identity and the C⋆-norm
+identity. -/
+theorem finiteCHSHOperator_norm_le_two_sqrt_two
+    {R : Type*} [CStarAlgebra R]
+    (A₀ A₁ B₀ B₁ : R)
+    (hA₀ : A₀ * A₀ = 1) (hA₁ : A₁ * A₁ = 1)
+    (hB₀ : B₀ * B₀ = 1) (hB₁ : B₁ * B₁ = 1)
+    (hA₀self : IsSelfAdjoint A₀) (hA₁self : IsSelfAdjoint A₁)
+    (hB₀self : IsSelfAdjoint B₀) (hB₁self : IsSelfAdjoint B₁)
+    (hA₀B₀ : A₀ * B₀ = B₀ * A₀)
+    (hA₀B₁ : A₀ * B₁ = B₁ * A₀)
+    (hA₁B₀ : A₁ * B₀ = B₀ * A₁)
+    (hA₁B₁ : A₁ * B₁ = B₁ * A₁) :
+    ‖finiteCHSHOperator A₀ A₁ B₀ B₁‖ ≤ 2 * Real.sqrt 2 := by
+  let C := finiteCHSHOperator A₀ A₁ B₀ B₁
+  have hnormA₀ : ‖A₀‖ = 1 := by
+    have hsquare : ‖A₀‖ ^ 2 = 1 := by
+      calc
+        ‖A₀‖ ^ 2 = ‖A₀ * A₀‖ :=
+          (IsSelfAdjoint.norm_mul_self hA₀self).symm
+        _ = 1 := by rw [hA₀]; simp
+    nlinarith [norm_nonneg A₀]
+  have hnormA₁ : ‖A₁‖ = 1 := by
+    have hsquare : ‖A₁‖ ^ 2 = 1 := by
+      calc
+        ‖A₁‖ ^ 2 = ‖A₁ * A₁‖ :=
+          (IsSelfAdjoint.norm_mul_self hA₁self).symm
+        _ = 1 := by rw [hA₁]; simp
+    nlinarith [norm_nonneg A₁]
+  have hnormB₀ : ‖B₀‖ = 1 := by
+    have hsquare : ‖B₀‖ ^ 2 = 1 := by
+      calc
+        ‖B₀‖ ^ 2 = ‖B₀ * B₀‖ :=
+          (IsSelfAdjoint.norm_mul_self hB₀self).symm
+        _ = 1 := by rw [hB₀]; simp
+    nlinarith [norm_nonneg B₀]
+  have hnormB₁ : ‖B₁‖ = 1 := by
+    have hsquare : ‖B₁‖ ^ 2 = 1 := by
+      calc
+        ‖B₁‖ ^ 2 = ‖B₁ * B₁‖ :=
+          (IsSelfAdjoint.norm_mul_self hB₁self).symm
+        _ = 1 := by rw [hB₁]; simp
+    nlinarith [norm_nonneg B₁]
+  have hCself : IsSelfAdjoint C := by
+    rw [isSelfAdjoint_iff]
+    dsimp [C, finiteCHSHOperator]
+    simp only [star_add, star_sub, star_mul,
+      hA₀self.star_eq, hA₁self.star_eq,
+      hB₀self.star_eq, hB₁self.star_eq]
+    calc
+      (B₀ + B₁) * A₀ + (B₀ - B₁) * A₁ =
+          B₀ * A₀ + B₁ * A₀ + (B₀ * A₁ - B₁ * A₁) := by noncomm_ring
+      _ = A₀ * B₀ + A₀ * B₁ + (A₁ * B₀ - A₁ * B₁) := by
+        rw [hA₀B₀.symm, hA₀B₁.symm, hA₁B₀.symm, hA₁B₁.symm]
+      _ = A₀ * (B₀ + B₁) + A₁ * (B₀ - B₁) := by noncomm_ring
+  have hcommA :
+      ‖finiteOperatorCommutator A₀ A₁‖ ≤ 2 := by
+    unfold finiteOperatorCommutator
+    calc
+      ‖A₀ * A₁ - A₁ * A₀‖ ≤
+          ‖A₀ * A₁‖ + ‖A₁ * A₀‖ := norm_sub_le _ _
+      _ ≤ ‖A₀‖ * ‖A₁‖ + ‖A₁‖ * ‖A₀‖ :=
+        add_le_add (norm_mul_le _ _) (norm_mul_le _ _)
+      _ = 2 := by rw [hnormA₀, hnormA₁]; norm_num
+  have hcommB :
+      ‖finiteOperatorCommutator B₀ B₁‖ ≤ 2 := by
+    unfold finiteOperatorCommutator
+    calc
+      ‖B₀ * B₁ - B₁ * B₀‖ ≤
+          ‖B₀ * B₁‖ + ‖B₁ * B₀‖ := norm_sub_le _ _
+      _ ≤ ‖B₀‖ * ‖B₁‖ + ‖B₁‖ * ‖B₀‖ :=
+        add_le_add (norm_mul_le _ _) (norm_mul_le _ _)
+      _ = 2 := by rw [hnormB₀, hnormB₁]; norm_num
+  have hcommProduct :
+      ‖finiteOperatorCommutator A₀ A₁ *
+        finiteOperatorCommutator B₀ B₁‖ ≤ 4 := by
+    calc
+      ‖finiteOperatorCommutator A₀ A₁ *
+          finiteOperatorCommutator B₀ B₁‖ ≤
+          ‖finiteOperatorCommutator A₀ A₁‖ *
+            ‖finiteOperatorCommutator B₀ B₁‖ := norm_mul_le _ _
+      _ ≤ 2 * 2 :=
+        mul_le_mul hcommA hcommB (norm_nonneg _) (by norm_num)
+      _ = 4 := by norm_num
+  have hCsquare :
+      C * C = 4 * (1 : R) -
+        finiteOperatorCommutator A₀ A₁ *
+          finiteOperatorCommutator B₀ B₁ := by
+    dsimp [C]
+    exact finiteCHSHOperator_sq A₀ A₁ B₀ B₁
+      hA₀ hA₁ hB₀ hB₁ hA₀B₀ hA₀B₁ hA₁B₀ hA₁B₁
+  have hCnormSq : ‖C‖ ^ 2 ≤ 8 := by
+    calc
+      ‖C‖ ^ 2 = ‖C * C‖ :=
+        (IsSelfAdjoint.norm_mul_self hCself).symm
+      _ = ‖4 * (1 : R) -
+          finiteOperatorCommutator A₀ A₁ *
+            finiteOperatorCommutator B₀ B₁‖ := by rw [hCsquare]
+      _ ≤ ‖4 * (1 : R)‖ +
+          ‖finiteOperatorCommutator A₀ A₁ *
+            finiteOperatorCommutator B₀ B₁‖ := norm_sub_le _ _
+      _ ≤ 4 + 4 := by
+        have hfour : ‖(4 : R) * (1 : R)‖ = 4 := by norm_num
+        rw [hfour]
+        exact add_le_add_left hcommProduct 4
+      _ = 8 := by norm_num
+  have hsqrt : (2 * Real.sqrt 2) ^ 2 = 8 := by
+    have h := Real.sq_sqrt (show 0 ≤ (2 : ℝ) by norm_num)
+    nlinarith
+  have htarget : 0 ≤ 2 * Real.sqrt 2 := by positivity
+  nlinarith [norm_nonneg C, sq_nonneg (‖C‖ - 2 * Real.sqrt 2)]
+
+
 end CRPCRD
