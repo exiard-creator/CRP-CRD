@@ -1,3 +1,26 @@
+## §12: 有限重み付きグラフ Laplacian の双線形 Dirichlet 形式 (2026-12-26)
+
+Added `finiteWeightedGraphP123Laplacian_bilinear_eq_half_edge_energy`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For arbitrary
+real fields x and y, the pairing of x with the weighted graph
+Laplacian applied to y equals one half of the symmetric sum of edge
+differences. This is the bilinear Dirichlet-form identity and yields
+the finite self-adjointness relation by swapping x and y.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric
+real coupling weights. Nonnegativity, strict positivity, connectedness,
+and any degree bound are not needed for this identity. Both fields are
+arbitrary real-valued functions.
+
+**Scope:** finite weighted graphs and the discrete Laplacian only.
+No infinite-dimensional operator or continuum statement is claimed.
+
+**UNVERIFIED:** code pushed to `main` in commit `e9ed595`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## §12: 有限重み付きグラフの劣調和関数に対する強最大値原理 (2026-12-26)
 
 Added `finiteWeightedGraphP123Laplacian_superharmonic_strong_maximum_principle`
@@ -18,9 +41,9 @@ connectedness, or uniform positive lower edge bound is assumed.
 **Scope:** finite sparse weighted graphs and the discrete Laplacian
 only. No infinite-graph or continuum maximum principle is claimed.
 
-**UNVERIFIED:** code pushed to `main` in commit `3b00e27`.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
-or GitHub Actions were run.
+**VERIFIED:** Muse confirmed commit `bc90fa7` for
+`CRPCRD.FiniteGraphSchrodingerPropagation` (exit 0, zero errors).
+No local build or GitHub Actions were run.
 
 ---
 
