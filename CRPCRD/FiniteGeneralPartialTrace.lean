@@ -313,9 +313,9 @@ theorem finiteGeneralPartialTraceRight_surjective
     ∃ X : Matrix (A × D) (A × D) ℂ,
       finiteGeneralPartialTraceRight X = M := by
   obtain ⟨d⟩ := hD
-  refine ⟨Matrix.kroneckerMap (· * ·) M (Matrix.single d d (1 : ℂ)), ?_⟩
+  refine ⟨Matrix.kroneckerMap (· * ·) M (Matrix.stdBasisMatrix d d (1 : ℂ)), ?_⟩
   rw [finiteGeneralPartialTraceRight_kronecker]
-  have htrace : Matrix.trace (Matrix.single d d (1 : ℂ)) = 1 := by
+  have htrace : Matrix.trace (Matrix.stdBasisMatrix d d (1 : ℂ)) = 1 := by
     simp [Matrix.trace]
   rw [htrace, one_smul]
 
