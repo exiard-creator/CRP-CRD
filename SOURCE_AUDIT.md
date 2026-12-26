@@ -1,3 +1,30 @@
+## §8: 有限 Kraus instrument の結果選択的な逐次合成則 (2026-12-26)
+
+Added `finiteGeneralKrausInstrumentSelectiveApply` and
+`finiteGeneralKrausInstrumentSelectiveApply_compose` to
+`CRPCRD/FiniteGeneralKrausInstrument.lean`. The theorem identifies
+the joint selected outcome `(k,j)) of the sequentially composed
+instrument with applying outcome `k` of M and then outcome `j` of N.
+Unlike a nonselective composition identity, it preserves the
+outcome-resolved branch and its unnormalized output matrix.
+
+**Assumptions:** finite state, outcome, and Kraus-index types with
+decidable equality; both component instruments satisfy their existing
+Kraus-completeness identities; and an arbitrary complex input matrix.
+No positivity, Hermiticity, trace-one normalization, or nonzero
+outcome-probability assumption is imposed.
+
+**Scope:** finite-dimensional outcome-selective matrix maps and
+sequential composition only. The result does not assert a
+continuum/infinite-dimensional instrument theorem or a unitary
+apparatus dilation.
+
+**UNVERIFIED:** code and this audit entry pushed to `main`; Muse's
+Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build or
+GitHub Actions were run.
+
+---
+
 ## §8: 有限 Kraus instrument の逐次合成と写像の合成則 (2026-12-26)
 
 Added `finiteGeneralKrausInstrumentApply_compose` to
