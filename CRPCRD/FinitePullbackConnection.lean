@@ -641,4 +641,19 @@ theorem discretePathEndpoint_cancel_internal_spur
   simp only [discretePathEndpoint_append]
   rfl
 
+
+/-- U(1) holonomy is unchanged when an immediately reversed edge
+pair is inserted at an internal vertex of a finite path. -/
+theorem discretePathHolonomy_cancel_internal_spur
+    {V : Type*} (A : DiscreteConnection V)
+    (hA : ∀ x y, A y x = -A x y)
+    (start : V) (pathPrefix suffix : List V) (next : V) :
+    discretePathHolonomy A start
+      (pathPrefix ++
+        ([next, discretePathEndpoint start pathPrefix] ++ suffix)) =
+      discretePathHolonomy A start (pathPrefix ++ suffix) := by
+  unfold discretePathHolonomy
+  rw [discretePathIntegral_cancel_internal_spur A hA
+    start pathPrefix suffix next]
+
 end CRPCRD.Omnidirectional
