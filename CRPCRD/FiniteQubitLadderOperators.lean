@@ -4777,6 +4777,56 @@ theorem finiteQubitListPositionsOf_append
 def finiteQubitDyckWordUPositions (w : DyckWord) : List Nat :=
   finiteQubitListPositionsOf DyckStep.U 0 w.toList
 
+/-- A position is recorded among the U-positions exactly when the
+corresponding list entry is U. -/
+theorem finiteQubitDyckWord_mem_UPositions_iff
+    (w : DyckWord) (i : Nat) (hi : i < w.toList.length) :
+    i ∈ finiteQubitDyckWordUPositions w ↔
+      w.toList[i] = DyckStep.U := by
+  induction hlist : w.toList generalizing i with
+  | nil =>
+      simp at hi
+  | cons a xs ih =>
+      cases i with
+      | zero =>
+          simp [finiteQubitDyckWordUPositions,
+            finiteQubitListPositionsOf, hlist]
+      | succ i =>
+          have hi' : i < xs.length := by
+            simp [hlist] at hi
+            omega
+          have htail := ih hi'
+          simp [finiteQubitDyckWordUPositions,
+            finiteQubitListPositionsOf, hlist, htail]
+
+/-- A Dyck word is determined by its set of U-positions when its
+semilength is fixed. -/
+theorem finiteQubitDyckWord_eq_of_UPositions_eq
+    (w v : DyckWord) (hsemi : w.semilength = v.semilength)
+    (hU : finiteQubitDyckWordUPositions w =
+      finiteQubitDyckWordUPositions v) :
+    w = v := by
+  apply Subtype.ext
+  apply List.ext_get
+  · have hw := DyckWord.two_mul_semilength_eq_length (p := w)
+    have hv := DyckWord.two_mul_semilength_eq_length (p := v)
+    omega
+  · intro i hiw hiv
+    have hmem :
+        i.val ∈ finiteQubitDyckWordUPositions w ↔
+          i.val ∈ finiteQubitDyckWordUPositions v := by
+      rw [hU]
+    have hwU := finiteQubitDyckWord_mem_UPositions_iff w i.val hiw
+    have hvU := finiteQubitDyckWord_mem_UPositions_iff v i.val hiv
+    have hstep :
+        w.toList[i.val] = DyckStep.U ↔
+          v.toList[i.val] = DyckStep.U :=
+      hwU.symm.trans (hmem.trans hvU)
+    cases hleft : w.toList[i.val] <;>
+      cases hright : v.toList[i.val] <;>
+      simp_all
+
+
 /-- The left endpoints of the recursively constructed pairing are
 exactly the positions occupied by U in the original Dyck word.
 The proof follows the first-return decomposition: the outer left
