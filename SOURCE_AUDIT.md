@@ -6495,3 +6495,25 @@ dimensional operator result is claimed.
 4.19.0 / Mathlib 4.19.0 build is pending. No local build or GitHub
 Actions were run.
 
+
+## Section 12: finite weighted-graph Dirichlet-energy upper bound (2026-12-26)
+
+Added `finiteWeightedGraphP123Laplacian_energy_upper_bound` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For every real
+field on a finite weighted graph whose couplings are uniformly bounded
+above by K, the Laplacian quadratic form is at most
+`2 * K * n * Σᵢ xᵢ²`. This supplies an explicit finite-dimensional
+upper bound complementary to the existing coercive lower estimates.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative graph couplings; an explicit `0 ≤ K` and pointwise
+uniform upper bound `κ(i,j) ≤ K); and an arbitrary real field.
+No connectedness, positive lower bound, mean-zero condition, or
+continuum limit is assumed.
+
+**Scope:** a finite-dimensional quadratic-form bound only. It does
+not claim a sharp operator norm or an infinite-dimensional estimate.
+
+**UNVERIFIED:** code and this audit entry pushed to `main`; Muse's
+Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build or
+GitHub Actions were run.
