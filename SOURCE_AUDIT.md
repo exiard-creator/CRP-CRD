@@ -7550,3 +7550,32 @@ not this distance-contraction estimate.
 **UNVERIFIED:** code commit `245b36b` and this audit entry are
 pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
 pending. No local build or GitHub Actions were run.
+
+
+## 有限 column-stochastic kernel の符号付きベクトルに対する L¹ 非拡大性 (2026-12-27)
+
+Added `finiteStochasticKernel_l1_operator_bound` to
+`CRPCRD/FiniteStochasticEvolution.lean`. A finite column-stochastic
+kernel contracts the ℓ¹ norm of every real vector, including signed
+vectors with arbitrary total mass:
+`Σᵢ |Σⱼ Kᵢⱼ xⱼ| ≤ Σⱼ |xⱼ|`.
+This is the operator-norm form of the data-processing bound and
+does not require the input to be a probability state or have zero
+total mass.
+
+**Assumptions:** finite coordinate type `Fin n`; the existing
+`FiniteStochasticKernel`, whose entries are nonnegative and whose
+columns sum to one; and an arbitrary real vector. No normalization,
+positivity of the input vector, irreducibility, or reversibility is
+assumed.
+
+**Duplicate check:** searched the exact proposed declaration name
+and semantic variants for ℓ¹ contraction of arbitrary signed vectors
+under finite column-stochastic kernels. No matching theorem was
+found. The existing `finiteStochasticEvolution_l1_contraction`
+applies only to differences of probability states; this result gives
+the full operator bound for arbitrary real vectors.
+
+**UNVERIFIED:** code commit `232cd1c` and this audit entry are pushed
+to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
+No local build or GitHub Actions were run.
