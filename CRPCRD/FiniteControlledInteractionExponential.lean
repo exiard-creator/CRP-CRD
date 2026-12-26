@@ -225,11 +225,10 @@ theorem finiteControlledInteraction_conservedBlockObservable
   have hH : Hᴴ = H := by
     simpa [H] using finiteControlledInteractionHamiltonian_hermitian D
   have hB : Bᴴ = B := by
-    dsimp [B]
+    show (Matrix.blockDiagonal O)ᴴ = Matrix.blockDiagonal O
     rw [Matrix.blockDiagonal_conjTranspose]
-    congr 1
-    funext i
-    exact hO i
+    have : (fun i => (O i)ᴴ) = O := funext hO
+    rw [this]
   have hHB : H * B = B * H := by
     change Matrix.blockDiagonal Hblocks * Matrix.blockDiagonal O =
       Matrix.blockDiagonal O * Matrix.blockDiagonal Hblocks
@@ -238,13 +237,16 @@ theorem finiteControlledInteraction_conservedBlockObservable
           Matrix.blockDiagonal (fun i => Hblocks i * O i) := by
             rw [← Matrix.blockDiagonal_mul]
       _ = Matrix.blockDiagonal (fun i => O i * Hblocks i) := by
-            congr 1
-            funext i
-            dsimp [Hblocks]
-            rw [Matrix.smul_mul, Matrix.mul_smul]
-            exact congrArg
-              (fun X : Matrix ε ε ℂ =>
-                (D.coupling * D.eigenvalue i : ℂ) • X) (hcomm i)
+            have hfun : (fun i => Hblocks i * O i) =
+                (fun i => O i * Hblocks i) := by
+              funext i
+              show ((D.coupling * D.eigenvalue i : ℂ) • D.environment) * O i =
+                O i * ((D.coupling * D.eigenvalue i : ℂ) • D.environment)
+              rw [Matrix.smul_mul, Matrix.mul_smul]
+              exact congrArg
+                (fun X : Matrix ε ε ℂ =>
+                  (D.coupling * D.eigenvalue i : ℂ) • X) (hcomm i)
+            rw [hfun]
       _ = Matrix.blockDiagonal O * Matrix.blockDiagonal Hblocks := by
             rw [Matrix.blockDiagonal_mul]
   simpa [H, B] using
