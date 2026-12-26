@@ -1,3 +1,28 @@
+## §8: 有限 multi-Kraus 測定における効果演算子形式の Born 則 (2026-12-26)
+
+Added `finiteGeneralKrausInstrumentOutcomeProbability_eq_effectTrace`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. It identifies the
+probability of outcome (k) with the real part of the input-state
+trace pairing against the outcome effect:
+`Re Tr(ρ Eₖ)`, where
+`Eₖ = ∑ₐ Kₖₐᴴ Kₖₐ`. This connects the selective-state Kraus
+description directly to the POVM-effect form of the Born rule.
+
+**Assumptions:** finite state, outcome, and Kraus index types; the
+existing Kraus instrument and its global completeness identity; and
+an input positive-semidefinite density matrix with trace one. No
+single-Kraus, rank-one, or orthogonality assumption is imposed.
+
+**Scope:** finite-dimensional mixed-state instruments only. The
+identity does not establish an infinite-dimensional trace-class
+extension or a measure-theoretic instrument theorem.
+
+**UNVERIFIED:** code pushed to `main` in commit `5bab208`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## §8: 独立した有限 Kraus 分岐を持つ測定の結果確率正規化 (2026-12-26)
 
 Added `finiteGeneralKrausInstrumentOutcomeProbability_sum_eq_one`
