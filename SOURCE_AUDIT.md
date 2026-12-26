@@ -1,3 +1,27 @@
+## Theorem 9.4: exact finite implicit-midpoint conservation (2026-12-26)
+
+Added
+`finiteModeCoupling_implicitMidpoint_spectralEnergy_eq` to
+`CRPCRD/FiniteSpectralSectors.lean`. For a finite real mode space,
+assume the coupling matrix is skew-symmetric and has no entries between
+modes with distinct declared spectral values. Assume also that one
+implicit-midpoint step satisfies
+`xNext - x = τ V((xNext + x)/2)`. The theorem proves exact equality
+of the weighted spectral energies before and after the step.
+
+The midpoint update relation is an explicit hypothesis; this result
+does not establish existence or uniqueness of its solution. No sign
+condition on the spectral values or on `τ` is required. This is a
+finite discrete-time conservation result built from the verified
+infinitesimal skew/block cancellation; it does not assert a continuum
+evolution theorem or a continuum spherical-harmonic result.
+
+**UNVERIFIED:** the new Lean declaration has been pushed to `main`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build or
+GitHub Actions were run.
+
+---
+
 ## Theorem 9.4: skew block-coupling conserves finite spectral energy (2026-12-26)
 
 Added `finiteModeCoupling_skew_spectralEnergy_derivative_eq_zero`
