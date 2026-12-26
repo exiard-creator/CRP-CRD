@@ -1,3 +1,27 @@
+## §8: 有限 Kraus instrument の逐次合成と写像の合成則 (2026-12-26)
+
+Added `finiteGeneralKrausInstrumentApply_compose` to
+`CRPCRD/FiniteGeneralKrausInstrument.lean`. The nonselective map
+associated with the composite instrument (first M, then N) is exactly
+the composition of the two nonselective matrix maps. This verifies the
+operational action of the composite Kraus family, beyond merely
+showing that its Kraus operators satisfy completeness.
+
+**Assumptions:** finite state, outcome, and Kraus-index types with
+decidable equality; both component instruments satisfy their existing
+Kraus-completeness identities; and an arbitrary complex input matrix.
+The input need not be positive, Hermitian, or trace-normalized.
+
+**Scope:** finite-dimensional matrix maps and sequential composition
+only. No infinite-dimensional channel-composition or continuum result
+is claimed.
+
+**UNVERIFIED:** code and this audit entry pushed to `main`; Muse's
+Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build or
+GitHub Actions were run.
+
+---
+
 
 ## §8: 有限 Kraus 写像の Schrödinger–Heisenberg 双対性 (2026-12-26)
 
