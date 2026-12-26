@@ -2266,8 +2266,7 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_energy_identity
           ∑ i, x i *
             (G.potential i * x i +
               finiteWeightedGraphP123LaplacianAction G x i) := by
-      congr 1
-      rw [← Finset.mul_sum, ← Finset.sum_add_distrib]
+      rw [← Finset.sum_add_distrib]
       apply Finset.sum_congr rfl
       intro i hi
       ring
@@ -2282,7 +2281,8 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_energy_identity
         (∑ i, (c + G.potential i) * (x i) ^ 2) +
           (1 / 2 : ℝ) *
             ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
-      rw [← Finset.sum_add_distrib]
+      congr 1
+      rw [← Finset.mul_sum, ← Finset.sum_add_distrib]
       apply Finset.sum_congr rfl
       intro i hi
       ring
