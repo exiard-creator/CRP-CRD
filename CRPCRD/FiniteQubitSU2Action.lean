@@ -167,8 +167,8 @@ theorem finiteTwoQubitNormalizedSU2Singlet_normSq :
     smul_eq_mul, finiteTwoQubitSU2Singlet]
   rw [Fintype.sum_prod_type]
   simp only [Fin.sum_univ_succ]
-  simp [finiteTwoQubitSU2Singlet, Complex.normSq_mul,
-    Complex.normSq_ofReal]
+  simp [finiteTwoQubitSU2Singlet, Prod.ext_iff, Fin.ext_iff,
+    Complex.normSq_mul, Complex.normSq_ofReal]
   field_simp [hsqrt]
   nlinarith [hsquare]
 
