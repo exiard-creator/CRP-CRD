@@ -144,32 +144,40 @@ theorem finiteCHSHOperator_norm_le_two_sqrt_two
     ‖finiteCHSHOperator A₀ A₁ B₀ B₁‖ ≤ 2 * Real.sqrt 2 := by
   let C := finiteCHSHOperator A₀ A₁ B₀ B₁
   have hnormA₀ : ‖A₀‖ = 1 := by
-    have hsquare : ‖A₀‖ ^ 2 = 1 := by
-      calc
-        ‖A₀‖ ^ 2 = ‖A₀ * A₀‖ :=
-          (IsSelfAdjoint.norm_mul_self hA₀self).symm
-        _ = 1 := by rw [hA₀]; simp
+    have hsquare : ‖A₀‖ ^ 2 = ‖A₀ * A₀‖ := by
+      rw [pow_two, ← CStarRing.norm_self_mul_star,
+        IsSelfAdjoint.star_eq hA₀self]
+    have hsquare' : ‖A₀‖ ^ 2 = 1 := by
+      rw [hA₀] at hsquare
+      norm_num at hsquare
+      exact hsquare
     nlinarith [norm_nonneg A₀]
   have hnormA₁ : ‖A₁‖ = 1 := by
-    have hsquare : ‖A₁‖ ^ 2 = 1 := by
-      calc
-        ‖A₁‖ ^ 2 = ‖A₁ * A₁‖ :=
-          (IsSelfAdjoint.norm_mul_self hA₁self).symm
-        _ = 1 := by rw [hA₁]; simp
+    have hsquare : ‖A₁‖ ^ 2 = ‖A₁ * A₁‖ := by
+      rw [pow_two, ← CStarRing.norm_self_mul_star,
+        IsSelfAdjoint.star_eq hA₁self]
+    have hsquare' : ‖A₁‖ ^ 2 = 1 := by
+      rw [hA₁] at hsquare
+      norm_num at hsquare
+      exact hsquare
     nlinarith [norm_nonneg A₁]
   have hnormB₀ : ‖B₀‖ = 1 := by
-    have hsquare : ‖B₀‖ ^ 2 = 1 := by
-      calc
-        ‖B₀‖ ^ 2 = ‖B₀ * B₀‖ :=
-          (IsSelfAdjoint.norm_mul_self hB₀self).symm
-        _ = 1 := by rw [hB₀]; simp
+    have hsquare : ‖B₀‖ ^ 2 = ‖B₀ * B₀‖ := by
+      rw [pow_two, ← CStarRing.norm_self_mul_star,
+        IsSelfAdjoint.star_eq hB₀self]
+    have hsquare' : ‖B₀‖ ^ 2 = 1 := by
+      rw [hB₀] at hsquare
+      norm_num at hsquare
+      exact hsquare
     nlinarith [norm_nonneg B₀]
   have hnormB₁ : ‖B₁‖ = 1 := by
-    have hsquare : ‖B₁‖ ^ 2 = 1 := by
-      calc
-        ‖B₁‖ ^ 2 = ‖B₁ * B₁‖ :=
-          (IsSelfAdjoint.norm_mul_self hB₁self).symm
-        _ = 1 := by rw [hB₁]; simp
+    have hsquare : ‖B₁‖ ^ 2 = ‖B₁ * B₁‖ := by
+      rw [pow_two, ← CStarRing.norm_self_mul_star,
+        IsSelfAdjoint.star_eq hB₁self]
+    have hsquare' : ‖B₁‖ ^ 2 = 1 := by
+      rw [hB₁] at hsquare
+      norm_num at hsquare
+      exact hsquare
     nlinarith [norm_nonneg B₁]
   have hCself : IsSelfAdjoint C := by
     rw [isSelfAdjoint_iff]
@@ -223,8 +231,9 @@ theorem finiteCHSHOperator_norm_le_two_sqrt_two
       hA₀ hA₁ hB₀ hB₁ hA₀B₀ hA₀B₁ hA₁B₀ hA₁B₁
   have hCnormSq : ‖C‖ ^ 2 ≤ 8 := by
     calc
-      ‖C‖ ^ 2 = ‖C * C‖ :=
-        (IsSelfAdjoint.norm_mul_self hCself).symm
+      ‖C‖ ^ 2 = ‖C * C‖ := by
+        rw [pow_two, ← CStarRing.norm_self_mul_star,
+          IsSelfAdjoint.star_eq hCself]
       _ = ‖4 * (1 : R) -
           finiteOperatorCommutator A₀ A₁ *
             finiteOperatorCommutator B₀ B₁‖ := by rw [hCsquare]
