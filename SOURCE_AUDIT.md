@@ -1,3 +1,29 @@
+## §12: 有限重み付きグラフ Schrödinger 作用素の二次形式下界 (2026-12-26)
+
+Added `finiteWeightedGraphP123Schrodinger_quadratic_lower_bound`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. The theorem
+shows that a pointwise lower bound (V_i \ge v₀) on the on-site
+potential gives the same lower bound (v₀ \|x\|²) for the full
+finite Schrödinger quadratic form, because the graph Laplacian
+contributes a nonnegative Dirichlet energy.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative graph couplings; an explicit real lower bound
+`v₀ ≤ G.potential i` at every vertex; and an arbitrary real field.
+No connectedness, completeness, positive lower edge-weight bound,
+or spectral-gap assumption is needed.
+
+**Scope:** finite-dimensional real quadratic-form lower bound for
+the discrete weighted-graph Schrödinger operator. It does not assert
+an infinite-dimensional spectral theorem or a continuum lower-bound
+result.
+
+**UNVERIFIED:** code pushed to `main` in commit `c4c2dc6`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## §12: 有限重み付きグラフ Laplacian の双線形 Dirichlet 形式 (2026-12-26)
 
 Added `finiteWeightedGraphP123Laplacian_bilinear_eq_half_edge_energy`
@@ -15,9 +41,9 @@ arbitrary real-valued functions.
 **Scope:** finite weighted graphs and the discrete Laplacian only.
 No infinite-dimensional operator or continuum statement is claimed.
 
-**UNVERIFIED:** code pushed to `main` in commit `e9ed595`.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
-or GitHub Actions were run.
+**VERIFIED:** Muse confirmed commit `0d66799` for
+`CRPCRD.FiniteGraphSchrodingerPropagation` (exit 0, zero errors).
+No local build or GitHub Actions were run.
 
 ---
 
