@@ -26,7 +26,7 @@ complete family and proves probability normalization, not closure of
 an arbitrary selected subfamily under summation. No equivalent
 finite-family projector construction was found.
 
-**UNVERIFIED:** code commit `a94cb1b` and this audit entry are
+**UNVERIFIED:** code commit `99d0670` (explicit finite-sum rearrangement in the self-adjointness proof) and this audit entry are
 pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
 pending. No local build or GitHub Actions were run.
 
