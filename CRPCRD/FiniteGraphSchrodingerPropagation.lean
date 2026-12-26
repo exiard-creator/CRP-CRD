@@ -2193,12 +2193,14 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_l1_absolute_source_bound
             ring]
       rw [Finset.sum_neg_distrib]
     rw [hsum]
+    simp only [finiteWeightedGraphP123LaplacianAction] at hx
     linarith [hx i]
   have hlower := finiteWeightedGraphP123Laplacian_resolvent_monotone
     G c hc (fun i => -x i) z (fun i => -f i) (fun i => |f i|)
     (by intro i; exact neg_le_abs (f i)) hnegSolve hz
   have habs : ∀ i, |x i| ≤ z i := by
     intro i
+    simp only [] at hlower
     have hleft : -z i ≤ x i := by linarith [hlower i]
     exact abs_le.mpr ⟨hleft, hupper i⟩
   have hsum : (∑ i, |x i|) ≤ ∑ i, z i := by
