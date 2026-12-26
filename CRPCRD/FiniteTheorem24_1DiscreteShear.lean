@@ -139,9 +139,12 @@ This follows solely from the three edge product rules above. -/
 theorem finiteShearCurl_densityProduct
     (rho : FiniteShearGrid → ℝ) (v : FiniteShearVector) :
     finiteShearCurl (finiteShearDensityProduct rho v) =
-      (finiteShearWeightedVorticity rho v).1,
-        (finiteShearDensityPhaseShear rho v).2.1,
-        (finiteShearDensityPhaseShear rho v).2.2 := by
+      (fun p => finiteShearWeightedVorticity rho v |>.1 p +
+        finiteShearDensityPhaseShear rho v |>.1 p,
+       fun p => finiteShearWeightedVorticity rho v |>.2.1 p +
+        finiteShearDensityPhaseShear rho v |>.2.1 p,
+       fun p => finiteShearWeightedVorticity rho v |>.2.2 p +
+        finiteShearDensityPhaseShear rho v |>.2.2 p) := by
   apply Prod.ext
   · funext p
     simp [finiteShearCurl, finiteShearDensityProduct,
