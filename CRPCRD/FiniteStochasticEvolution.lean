@@ -314,6 +314,6 @@ theorem finiteStochasticKernel_l1_zeroMass_strict_contraction
                   rw [Finset.sum_mul]
     _ = (1 - (n : ℝ) * ε) * ∑ j, |x j| := by
           simp_rw [hcolumn]
-          rw [Finset.mul_sum]
+          rw [← Finset.mul_sum]
 
 end CRPCRD.Omnidirectional
