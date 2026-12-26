@@ -1,3 +1,41 @@
+## Theorem 24.1 finite continuity clause package (2026-12-26)
+
+The original theorem in Section 24 has eight assumptions and nine
+conclusions. In particular, conclusion (d) is the local continuity
+equation for the covariant current under assumption (viii), whose
+evolution is the covariant Schrödinger equation with real potential
+and the stated regularity and boundary conditions. The paper's other
+conclusions include pair balance, complex structure, gauge covariance,
+three-dimensional closure, transverse-current curl, degeneracy and
+nodal winding; this update does not claim to formalize those conclusions
+as part of one theorem.
+
+Added `CRPCRD/FiniteTheorem24_1DiscretePackage.lean`. Its single
+conditional theorem packages the existing finite Schrödinger-current
+results under the finite model's Hermitian-coupling premise: local
+discrete continuity, antisymmetry of the edge current, zero total
+current divergence, and the exact finite-region boundary-flux balance.
+The premise is stated explicitly and is the finite self-adjoint-generator
+counterpart used by the existing finite current model. No continuum
+regularity, boundary, gauge-field, or nodal hypotheses are silently
+asserted or replaced.
+
+The existing `FiniteVectorCalculus.lean` (commuting discrete
+differences) and `FiniteWinding.lean` (endpoint-preserving perturbation
+of a real lifted phase path) remain separate finite algebraic analogues.
+They are not inserted into this theorem: doing so would require adding
+independent commutation and endpoint-periodicity premises that are not
+among the eight assumptions of the paper's Theorem 24.1. This preserves
+the distinction between the paper's conditional package and unrelated
+extra hypotheses needed by those chosen discrete models.
+
+**UNVERIFIED:** the new package module has not yet been checked by the
+Lean 4.19.0 / Mathlib 4.19.0 build. No local build or GitHub Actions
+were run. This is only a finite formalization of clause (d)'s current
+conservation component, not a proof of Theorem 24.1 as a whole.
+
+---
+
 ## 実質項目の再照合と一般有限部分トレース（2026-12-26）
 
 優先候補のうち、§13 Theorem 13.1 の有限版は既に
