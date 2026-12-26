@@ -137,7 +137,8 @@ theorem finiteTensorInner_conj_symm
   classical
   rw [finiteTensorInner, finiteTensorInner]
   unfold finitePairFunctionInner
-  simp only [map_sum, star_mul]
+  rw [star_sum]
+  simp only [star_mul]
   apply Finset.sum_congr rfl
   intro p hp
   ring
@@ -159,8 +160,12 @@ theorem finiteTensorInner_smul_left
     (a : ℂ) (t s : (ι → ℂ) ⊗[ℂ] (κ → ℂ)) :
     finiteTensorInner (a • t) s =
       star a * finiteTensorInner t s := by
-  simp [finiteTensorInner, finitePairFunctionInner, map_smul,
-    map_sum, star_mul, Finset.mul_sum, mul_assoc]
+  simp only [finiteTensorInner, finitePairFunctionInner, map_smul,
+    star_mul]
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i hi
+  ring
 
 /-- The self-inner-product is a nonnegative real number. -/
 theorem finiteTensorInner_self_nonneg
@@ -209,8 +214,14 @@ theorem finiteTensorInner_self_eq_zero_iff
       funext p
       exact Complex.normSq_eq_zero.mp (hzero p)
     apply (finiteTensorCoordinateEquiv ι κ).injective
-    simpa [f] using hf
-  · rintro rfl
-    simp [finiteTensorInner, finitePairFunctionInner]
+    change finiteTensorCoordinateEquiv ι κ t = 0
+    exact hf
+  · intro ht
+    rw [ht, finiteTensorInner]
+    change finitePairFunctionInner ι κ
+      (finiteTensorCoordinateEquiv ι κ (0 : (ι → ℂ) ⊗[ℂ] (κ → ℂ)))
+      (finiteTensorCoordinateEquiv ι κ (0 : (ι → ℂ) ⊗[ℂ] (κ → ℂ))) = 0
+    rw [map_zero, map_zero]
+    simp [finitePairFunctionInner]
 
 end CRPCRD
