@@ -1,3 +1,28 @@
+## 有限 path holonomy の concatenation composition law (2026-12-27)
+
+Added `discretePathHolonomy_append` to
+`CRPCRD/FinitePullbackConnection.lean`. The U(1)-valued holonomy
+of a concatenated finite path is the product of the holonomies of
+its two segments, with the second segment based at the endpoint of
+the first. This is the multiplicative composition law for finite
+Abelian parallel transport.
+
+**Assumptions:** an arbitrary vertex type, a real-valued discrete
+edge connection, and two finite vertex lists. No edge antisymmetry,
+closed-path condition, gauge choice, graph finiteness, or field
+equation is required.
+
+**Scope:** exact composition for exponentiated additive transport
+along finite combinatorial paths. It does not establish
+non-Abelian path ordering, continuum parallel transport, or a
+continuum limit.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## Theorem 22.21: 有限閉路 Wilson holonomy の gauge invariance (2026-12-27)
 
 Added `discretePathHolonomy`, `discretePathHolonomy_gauge_covariant`,
