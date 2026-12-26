@@ -2740,7 +2740,9 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_l1_absolute_source_bound
     hnegSolve hz (by intro i; exact neg_le_abs (f i))
   have habs : ∀ i, |x i| ≤ z i := by
     intro i
-    have hleft : -z i ≤ x i := by linarith [hlower i]
+    have h := hlower i
+    simp only [] at h
+    have hleft : -z i ≤ x i := by linarith
     exact abs_le.mpr ⟨hleft, hupper i⟩
   have hsumabs : (∑ i, |x i|) ≤ ∑ i, z i := by
     apply Finset.sum_le_sum
@@ -2774,7 +2776,7 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_l1_absolute_source_bound
           hsumSource.symm
         _ = ∑ i, (c * z i + G.potential i * z i) := by
           rw [Finset.sum_add_distrib, Finset.sum_add_distrib, hL]
-          simp
+          ring_nf
     calc
       ∑ i, |f i| = ∑ i, (c * z i + G.potential i * z i) := hsum
       _ = ∑ i, (c + G.potential i) * z i := by
