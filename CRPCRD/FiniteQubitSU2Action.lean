@@ -9,15 +9,13 @@ Source correspondence: Proposition 16.5 of Section 16 in
 This module defines the simultaneous two-qubit action U ⊗ U for
 U ∈ SU(2). It proves the Kronecker mixed-product identity, the
 representation law, and invariance of the computational vector
-|01⟩ − |10⟩ using det(U)=1. The paper writes the normalized vector
-(|01⟩−|10⟩)/√2; the scalar normalization is omitted here because
-it does not affect invariance.
+|01⟩ − |10⟩ using det(U)=1. It also defines the normalized singlet,
+proves its unit squared-coordinate norm, and proves its invariance.
 
 Scope limitation: Proposition 16.5 also states uniqueness, up to
 overall phase, among normalized vectors invariant under every
-U ∈ SU(2). This module proves invariance of the displayed singlet
-only; it does not prove that uniqueness statement, normalization, or
-the derivation from the infinitesimal generators. It does not claim
+U ∈ SU(2). That uniqueness statement and the derivation from the
+infinitesimal generators remain open. The module does not claim
 that the CRP alone selects the tensor-product Hilbert space or the
 SU(2) representation; the paper explicitly treats these as model
 premises.
