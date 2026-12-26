@@ -613,8 +613,39 @@ theorem finiteGeneralKrausInstrumentApply_compose
       finiteGeneralKrausInstrumentApply N
         (finiteGeneralKrausInstrumentApply M X) := by
   classical
-  ext i l
-  simp [finiteGeneralKrausInstrumentApply,
-    finiteGeneralKrausInstrumentCompose, Matrix.mul_apply,
-    Finset.sum_comm, Finset.sum_mul, Finset.mul_sum,
-    mul_assoc]
+  unfold finiteGeneralKrausInstrumentApply
+    finiteGeneralKrausInstrumentCompose
+  simp only [Fintype.sum_prod_type]
+  symm
+  rw [Finset.sum_congr rfl
+    (g := fun j => ∑ b, ∑ k, ∑ a,
+      N.operators j b * (M.operators k a * X *
+        (M.operators k a)ᴴ) * (N.operators j b)ᴴ)
+    (fun j _ => by
+      apply Finset.sum_congr rfl; intro b _
+      rw [Matrix.mul_sum, Matrix.sum_mul]
+      apply Finset.sum_congr rfl; intro k _
+      rw [Matrix.mul_sum, Matrix.sum_mul])]
+  calc
+    (∑ j, ∑ b, ∑ k, ∑ a,
+        N.operators j b * (M.operators k a * X *
+          (M.operators k a)ᴴ) * (N.operators j b)ᴴ) =
+      ∑ j, ∑ k, ∑ a, ∑ b,
+        N.operators j b * (M.operators k a * X *
+          (M.operators k a)ᴴ) * (N.operators j b)ᴴ := by
+            apply Finset.sum_congr rfl; intro j _
+            rw [Finset.sum_comm]
+            apply Finset.sum_congr rfl; intro k _
+            rw [Finset.sum_comm]
+    _ = ∑ k, ∑ j, ∑ a, ∑ b,
+        N.operators j b * (M.operators k a * X *
+          (M.operators k a)ᴴ) * (N.operators j b)ᴴ := by
+            rw [Finset.sum_comm]
+    _ = ∑ k, ∑ j, ∑ a, ∑ b,
+        N.operators j b * M.operators k a * X *
+          (N.operators j b * M.operators k a)ᴴ := by
+            apply Finset.sum_congr rfl; intro k _
+            apply Finset.sum_congr rfl; intro j _
+            apply Finset.sum_congr rfl; intro a _
+            apply Finset.sum_congr rfl; intro b _
+            simp only [Matrix.conjTranspose_mul, Matrix.mul_assoc]
