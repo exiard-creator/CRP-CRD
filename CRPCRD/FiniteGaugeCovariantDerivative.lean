@@ -159,4 +159,32 @@ theorem finiteCovariantEdgeEnergy_gauge_invariant
 
 end
 
+
+/-- The oriented field/derivative pair area is invariant under a
+simultaneous local gauge transformation. Both the field at the target
+vertex and its covariant difference rotate by the same unit phase, so
+their real/imaginary wedge is unchanged. This is a finite local
+coefficient analogue of the gauge-invariant pair-frame output in
+Theorem 22.21. -/
+theorem finiteCovariantFieldDerivativeWedge_gauge_invariant
+    {V : Type*} (A : V → V → ℝ) (ψ : V → ℂ)
+    (θ : V → ℝ) (x y : V) :
+    finiteComplexPairWedge
+      (finiteComplexGaugeTransform ψ θ y)
+      (finiteCovariantDifference (finiteLinkGaugeTransform A θ)
+        (finiteComplexGaugeTransform ψ θ) x y) =
+    finiteComplexPairWedge (ψ y)
+      (finiteCovariantDifference A ψ x y) := by
+  rw [finiteCovariantDifference_gauge_covariant]
+  unfold finiteComplexGaugeTransform
+  apply finiteComplexPairWedge_mul_unit
+  have hnorm : ‖finiteUnitPhase (θ y)‖ = 1 := by
+    simp [finiteUnitPhase, Complex.norm_exp]
+  have hnormSq :
+      Complex.normSq (finiteUnitPhase (θ y)) = 1 := by
+    rw [Complex.normSq_eq_norm_sq, hnorm]
+    norm_num
+  simpa [pow_two] using hnormSq
+
+
 end CRPCRD
