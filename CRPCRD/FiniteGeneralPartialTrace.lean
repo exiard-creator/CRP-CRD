@@ -146,7 +146,7 @@ theorem finiteGeneralPartialTraceRight_prod
       finiteGeneralPartialTraceRight (A := A) (D := D)
         (finiteGeneralPartialTraceRight (A := A × D) (D := E)
           (fun p q : (A × D) × E =>
-            M (p.1, (p.2, q.2)) (q.1, (q.2, p.2))) := by
+            M (p.1.1, (p.1.2, p.2)) (q.1.1, (q.1.2, q.2))) := by
   ext a b
   simp [finiteGeneralPartialTraceRight, Fintype.sum_prod_type]
 
