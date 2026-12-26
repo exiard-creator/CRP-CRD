@@ -119,4 +119,51 @@ theorem finiteQubitPauliY_anticommute_Z
   · simp [finiteQubitPauliY, finiteQubitPauliZ, h,
       Function.update_self]
 
+
+
+/-! ### Same-site Pauli multiplication table
+
+The anticommutation laws and involution identities determine the
+same-site Pauli products. The following three cyclic identities give
+the orientation/sign convention explicitly in the finite bit-string
+representation. They are finite coordinate identities, not a claim
+about an infinite tensor product.
+-/
+
+/-- The ordered product X Y at one site is i Z. -/
+theorem finiteQubitPauliX_mul_Y
+    {n : ℕ} (site : Fin n) (ψ : FiniteQubitTensorState n) :
+    finiteQubitPauliX site (finiteQubitPauliY site ψ) =
+      fun x => Complex.I * finiteQubitPauliZ site ψ x := by
+  funext x
+  by_cases h : x site
+  · simp [finiteQubitPauliX, finiteQubitPauliY,
+      finiteQubitPauliZ, h, Function.update_self]
+  · simp [finiteQubitPauliX, finiteQubitPauliY,
+      finiteQubitPauliZ, h, Function.update_self]
+
+/-- The ordered product Y Z at one site is i X. -/
+theorem finiteQubitPauliY_mul_Z
+    {n : ℕ} (site : Fin n) (ψ : FiniteQubitTensorState n) :
+    finiteQubitPauliY site (finiteQubitPauliZ site ψ) =
+      fun x => Complex.I * finiteQubitPauliX site ψ x := by
+  funext x
+  by_cases h : x site
+  · simp [finiteQubitPauliX, finiteQubitPauliY,
+      finiteQubitPauliZ, h, Function.update_self]
+  · simp [finiteQubitPauliX, finiteQubitPauliY,
+      finiteQubitPauliZ, h, Function.update_self]
+
+/-- The ordered product Z X at one site is i Y. -/
+theorem finiteQubitPauliZ_mul_X
+    {n : ℕ} (site : Fin n) (ψ : FiniteQubitTensorState n) :
+    finiteQubitPauliZ site (finiteQubitPauliX site ψ) =
+      fun x => Complex.I * finiteQubitPauliY site ψ x := by
+  funext x
+  by_cases h : x site
+  · simp [finiteQubitPauliX, finiteQubitPauliY,
+      finiteQubitPauliZ, h, Function.update_self]
+  · simp [finiteQubitPauliX, finiteQubitPauliY,
+      finiteQubitPauliZ, h, Function.update_self]
+
 end CRPCRD
