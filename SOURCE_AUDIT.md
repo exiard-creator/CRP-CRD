@@ -1,3 +1,25 @@
+## Proposition 16.3: finite complementary-outcome Born-weight normalization (2026-12-26)
+
+Added `finiteCoordinateProjector_complement_weight_add` to
+`CRPCRD/FiniteProjectorRangeOrthogonality.lean`. The weights of the
+two branches `P ψ` and `(I-P) ψ` sum exactly to the input squared-
+amplitude weight.
+
+**Assumptions:** a finite complex coordinate space, one existing
+self-adjoint idempotent projector, and an arbitrary input vector.
+The input need not be normalized; no additional measurement-family
+completeness or rank assumption is required.
+
+**Scope:** exact two-outcome normalization for a finite projective
+measurement and its complement. This does not assert an
+infinite-dimensional or measure-theoretic result.
+
+**UNVERIFIED:** code pushed to `main` in commit `1b69175`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## Proposition 16.3: finite complementary projective outcome (2026-12-26)
 
 Added `finiteCoordinateProjector_complement` to
