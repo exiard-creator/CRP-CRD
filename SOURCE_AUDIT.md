@@ -1,3 +1,28 @@
+## Finite weighted-graph Hamiltonian locality (2026-12-26)
+
+A declaration-level audit of `FiniteGraphSchrodingerPropagation.lean`
+confirms that the finite weighted-graph Hamiltonian already has a
+real diagonal weighted-Laplacian form, is Hermitian, and vanishes on
+non-adjacent off-diagonal pairs. Its graph-distance matrix-power
+argument and finite exponential tail estimate are present, as are
+the finite density-rate and regional-flux identities reused from
+`FiniteHermitianCurrent.lean` and `FiniteContinuity.lean`.
+Accordingly, the earlier remaining-gap entry for Propositions
+12.2–12.4 has been narrowed: the regular-lattice continuum scaling
+of Proposition 12.5 remains open.
+
+The selected new finite, self-contained result is
+`finiteWeightedGraphP123Hamiltonian_nonzero_implies_adjacent`.
+It packages the off-diagonal support condition in the forward
+direction: for distinct vertices, a nonzero Hamiltonian entry
+forces graph adjacency. This makes the one-edge locality condition
+available directly from the graph Hamiltonian rather than requiring
+users to manually reverse the existing zero-on-nonadjacent theorem.
+It is restricted to the finite weighted graph model and makes no
+continuum or infinite-dimensional claim. The new declaration is
+**UNVERIFIED** pending Muse's Lean 4.19.0 / Mathlib 4.19.0 build.
+No local build or GitHub Actions were run.
+
 ## Fragmentwise observer measurement completion (2026-12-26)
 
 A source inspection of `FiniteFragmentwiseBroadcast.lean` confirms
@@ -18,8 +43,10 @@ completeness theorem, this closes the finite pointwise orthogonal
 measurement-family calculation, including the residual outcome.
 It is limited to the finite coordinate model and does not imply
 continuous or infinite-dimensional observer consensus.
-The new declaration is **UNVERIFIED** pending Muse's Lean 4.19.0 /
-Mathlib 4.19.0 build. No local build or GitHub Actions were run.
+Muse confirmed commit `9d9a851`, module
+`CRPCRD.FiniteFragmentwiseBroadcast`, exit 0 with zero errors.
+The residual-outcome orthogonality declaration is therefore
+Muse-verified for that module build.
 
 ## Finite reduced branch-kernel positivity (2026-12-26)
 
@@ -697,15 +724,18 @@ from the first paper:
   branch under the minimal primitive-structure condition.
   Minimality.lean proves the Hodge-degree obstruction, but not the
   full naturality and exceptional-structure classification.
-- Propositions 12.2–12.5: the paper's specific finite graph
-  Schrödinger update, conservation of total pair weight, exact
-  regional balance, graph-distance transfer order and its
-  exponential-tail estimate, and regular-lattice continuum scaling.
-  FiniteHermitianCurrent.lean proves a finite Hermitian-Hamiltonian
-  local continuity identity and total-divergence cancellation;
-  FiniteContinuity.lean proves the abstract antisymmetric-current
-  identity. Neither formalizes the paper's graph update, regional
-  flux construction, or continuum scaling estimate.
+- Proposition 12.5: the regular-lattice continuum scaling limit,
+  including its limiting hypotheses and convergence estimate, remains
+  unformalized. The finite graph Schrödinger vector-field density
+  identity, Hermitian edge-current conservation, regional cut-flux
+  balance, graph-distance transfer-order vanishing, and finite
+  matrix-exponential factorial-tail estimate for Propositions
+  12.2–12.4 are implemented in
+  `FiniteGraphSchrodingerPropagation.lean`,
+  `FiniteHermitianCurrent.lean`, and `FiniteContinuity.lean`.
+  These are finite algebraic and discrete estimates; they do not
+  establish the regular-lattice continuum limit or finite propagation
+  speed in the continuum.
 - Theorem 22.5: FiniteGaugeCovariantDerivative.lean proves
   the discrete link-covariant difference transforms by the target
   vertex phase under simultaneous field and connection gauge
