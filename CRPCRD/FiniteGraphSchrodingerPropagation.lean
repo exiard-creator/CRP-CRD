@@ -1087,14 +1087,15 @@ theorem finiteWeightedGraphP123Laplacian_energy_upper_bound
           ∑ i, (2 * K) * (∑ j, ((x i) ^ 2 + (x j) ^ 2)) := by
             apply Finset.sum_congr rfl
             intro i hi
-            rw [← Finset.sum_mul]
+            rw [← Finset.mul_sum]
       _ = 2 * K * (∑ i, ∑ j, ((x i) ^ 2 + (x j) ^ 2)) := by
-            rw [← Finset.sum_mul]
+            rw [← Finset.mul_sum]
   have hpair :
       (∑ i : Fin n, ∑ j : Fin n, ((x i) ^ 2 + (x j) ^ 2)) =
         2 * (n : ℝ) * (∑ i, (x i) ^ 2) := by
     simp [Finset.sum_add_distrib, Finset.sum_const, Finset.sum_comm,
       Fintype.card_fin]
+    rw [← Finset.mul_sum]
     ring
   rw [finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy]
   calc
