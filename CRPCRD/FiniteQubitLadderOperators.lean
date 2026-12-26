@@ -5544,7 +5544,7 @@ theorem finiteQubitDyckWordType_toPerfectPairing_injective
     Function.Injective (finiteQubitDyckWordType_toPerfectPairing k) := by
   intro w v hp
   apply finiteQubitDyckWord_eq_of_UPositions_eq w.1 v.1
-    (by exact congrArg Subtype.val (congrArg (fun P : FiniteQubitPerfectPairing k => P) hp) ▸ rfl)
+    (w.2.trans v.2.symm)
   have hleft :
       Set.range
           (fun j : Fin k =>
