@@ -5370,3 +5370,25 @@ not a classification of the full SU(2)-invariant subspace.
 **UNVERIFIED:** the new theorem is pushed to `main`; Muse's
 Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build or
 GitHub Actions were run.
+
+
+## §16: exact cardinality of the finite paired-singlet computational support (2026-12-26)
+
+Added `finiteQubitStandardPairingSinglet_support_card` to
+`CRPCRD/FiniteQubitTensorSU2Action.lean`. For the unnormalized
+standard adjacent-pairing singlet on (2k) qubits, exactly (2^k)
+computational-basis strings have nonzero coefficients. The proof
+combines the previously established zero-or-one squared coefficient
+norm with the exact total squared norm (2^k), identifying the norm
+sum with the cardinality of the support.
+
+**Assumptions:** the existing finite adjacent-pairing definition and
+the finite computational basis only. No normalization, additional
+physical premise, or continuum assumption is introduced. This counts
+the support of this particular product-singlet vector; it does not
+classify the full SU(2)-invariant subspace or count all noncrossing
+pairings.
+
+**UNVERIFIED:** code and this audit entry have been pushed to `main`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No GitHub
+Actions were run.
