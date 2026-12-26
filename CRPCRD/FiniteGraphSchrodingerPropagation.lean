@@ -2477,10 +2477,12 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_dirichlet_energy_bound
     dsimp [S, F] at h ⊢
     nlinarith
   have hmuP : μ * P ≤ F := by
-    have hP : 0 ≤ P := le_trans (by positivity) (le_trans (by
-      dsimp [P, S, E] at hpairEnergy ⊢
-      linarith) (by positivity))
-    nlinarith [hcsScaled, hL2Scaled, hP, hF, hμ]
+    have hP : 0 ≤ P := by
+      have hmass : 0 ≤ μ * S := mul_nonneg (le_of_lt hμ) hS
+      linarith [hpairEnergy, hE, hmass]
+    have hmuPnonneg : 0 ≤ μ * P :=
+      mul_nonneg (le_of_lt hμ) hP
+    nlinarith [hcsScaled, hL2Scaled, hmuPnonneg, hF]
   have hE_le_P : E ≤ P := by
     have hmass : 0 ≤ μ * S := mul_nonneg (le_of_lt hμ) hS
     linarith [hpairEnergy]
