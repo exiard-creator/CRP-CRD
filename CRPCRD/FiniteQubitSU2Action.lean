@@ -201,10 +201,6 @@ theorem finiteTwoQubitSU2Singlet_orthogonal_of_swap_symmetric
     (∑ x : Fin 2 × Fin 2,
       star (finiteTwoQubitSU2Singlet x) * ψ x) = 0 := by
   rw [Fintype.sum_prod_type]
-  simp only [Fin.sum_univ_succ]
-  simp [finiteTwoQubitSU2Singlet, Prod.mk.injEq,
-    Fin.zero_eta, Fin.mk_one, Fin.mk_zero]
-  have h := hsymm 0 1
-  simpa using h
+  simp [finiteTwoQubitSU2Singlet, Fin.sum_univ_succ, hsymm]
 
 end CRPCRD
