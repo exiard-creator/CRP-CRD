@@ -9863,9 +9863,9 @@ positive lower bound; the existing connected-support uniqueness
 theorem requires detailed balance. No nonreversible strongly
 connected uniqueness theorem was found.
 
-**UNVERIFIED:** code commit `298e188` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
-pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed descendant commit `4ada0bc`
+passed `CRPCRD.FiniteStochasticEvolution` with exit 0 and zero
+errors, and the full repository build succeeded.
 
 
 ### Maximum-principle proof refinement (2026-12-27)
@@ -9889,3 +9889,35 @@ argument. The theorem statement and assumptions are unchanged.
 **UNVERIFIED:** correction code commit `b6fb8c8` is pushed to
 `main`; awaiting Muse's Lean 4.19.0 rebuild. No local build or
 GitHub Actions were run.
+
+
+## 有限確率発展の Cesàro 平均に対する L¹ ドリフト評価 (2026-12-27)
+
+Added `finiteStochasticEvolutionIterate_cesaro_l1_drift` to
+`CRPCRD/FiniteStochasticEvolution.lean`. For any finite
+column-stochastic kernel and any initial probability state, the
+Cesàro average of the first m iterates has one-step L¹ drift at most
+2/m. The proof telescopes the consecutive iterate differences and
+uses only that both endpoint iterates are probability states. This
+provides an explicit finite-horizon approximate-stationarity bound
+without requiring irreducibility, reversibility, or a preselected
+stationary state.
+
+**Assumptions:** finite state space `Fin n`; the existing
+nonnegative column-stochastic kernel; an arbitrary finite
+probability state; and a positive integer horizon `m > 0`. The
+statement is finite and discrete-time only. It does not assert
+convergence of the Cesàro averages or existence of an exact
+invariant state.
+
+**Duplicate check:** grep searched the exact proposed declaration
+`finiteStochasticEvolutionIterate_cesaro_l1_drift` and semantic
+variants for a finite Cesàro approximate-invariance / L¹ one-step
+drift estimate. No matching declaration was found. Existing
+geometric contraction theorems require a uniform positive lower
+bound on all kernel entries and do not provide this general
+finite-horizon Cesàro estimate.
+
+**UNVERIFIED:** code commit `554935d` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
+pending. No local build or GitHub Actions were run.
