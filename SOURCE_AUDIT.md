@@ -1,3 +1,24 @@
+## Proposition 9.6: finite accumulated anisotropic memory bound (2026-12-26)
+
+Added `anisotropicMemoryKernel_finite_accumulation_bound` to
+`CRPCRD/AnisotropicMemoryEstimate.lean`. For a finite horizon, assume
+each stepwise kernel satisfies
+`‖K k‖ ≤ |ε|² M C² q^k`, with `M,C ≥ 0` and `0 ≤ q < 1`.
+The theorem proves that the sum of the stepwise kernel norms is at most
+`|ε|² M C² / (1-q)`, uniformly in the horizon length.
+
+The geometric decay estimate is an explicit hypothesis on the
+stepwise kernel sequence; this theorem does not derive it from the
+unresolved propagator, nor does it prove a continuous-time integral
+bound or propagator decay. It adds the finite accumulation step to the
+existing conditional second-order kernel estimate without hiding the
+contraction/decay premise.
+
+**UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0
+module-only build is pending. No local build or GitHub Actions were run.
+
+---
+
 ## Theorem 9.4: exact finite implicit-midpoint conservation (2026-12-26)
 
 Added
