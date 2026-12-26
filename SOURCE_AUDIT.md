@@ -1,3 +1,34 @@
+## 有限結合 implicit-Euler 更新の強圧性による定量的エネルギー減衰 (2026-12-27)
+
+Added `finiteCoupledImplicitEuler_energy_quantitative_contraction_of_coercive`
+to `CRPCRD/FiniteVectorConnectionFeedback.lean`. If the stiffness
+quadratic form is bounded below by `μ * ‖y‖²`, then one implicit-Euler
+step `x = y + τ A y` satisfies
+`(1 + 2τμ) * ‖y‖² ≤ ‖x‖²`. This gives an explicit quantitative
+one-step decay factor, strengthening the existing nonincrease result.
+
+**Assumptions:** finite real coordinate space `Fin m`; `τ ≥ 0`;
+`μ > 0`; the uniform coercivity inequality
+`μ * Σᵢ yᵢ² ≤ Σᵢ yᵢ (Ay)ᵢ` for every vector y; and the displayed
+implicit-step relation. Matrix symmetry is not separately assumed:
+coercivity of the quadratic form is the precise property used.
+This is a finite discrete one-step estimate, not a continuous-time
+semigroup theorem.
+
+**Duplicate check:** searched the exact proposed declaration name,
+the existing `finiteCoupledImplicitEuler_energy_nonincreasing_of_posDef`,
+and semantic variants for a coercive quantitative energy ratio for
+finite coupled implicit-Euler updates. No equivalent quantitative
+bound was found. The existing theorem proves only nonincrease under
+strict positive definiteness and does not provide a uniform coercivity
+constant or explicit decay factor.
+
+**UNVERIFIED:** code commit `75b66f5` and this audit entry are pushed
+to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
+No local build or GitHub Actions were run.
+
+---
+
 ## 有限 Schrödinger resolvent の経路別定量的正値伝播下界 (2026-12-27)
 
 Added `finiteWeightedGraphP123Schrodinger_resolvent_path_lower_bound`
