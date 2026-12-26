@@ -90,6 +90,30 @@ theorem finiteMultiBranchApparatusOverlap_posSemidef
   rw [hEq]
   exact hC
 
+/-- The finite reduced branch kernel is positive semidefinite.
+It is the Gram matrix of the correlated branch-amplitude coordinate
+vectors, so positivity follows directly from the finite partial-trace
+construction. -/
+theorem finiteMultiBranchReducedKernel_posSemidef
+    {K E : Type*} [Fintype K] [DecidableEq K] [Fintype E]
+    (c : K → ℂ) (A : K → E → ℂ) :
+    Matrix.PosSemidef
+      (fun k l => finiteMultiBranchReducedEntry c A k l) := by
+  classical
+  let C : Matrix E K ℂ :=
+    fun x k => star (finiteMultiBranchCorrelatedAmplitude c A k x)
+  have hC : Matrix.PosSemidef (C.conjTranspose * C) :=
+    Matrix.posSemidef_conjTranspose_mul_self C
+  have hEq :
+      (fun k l => finiteMultiBranchReducedEntry c A k l) =
+        C.conjTranspose * C := by
+    ext k l
+    simp [finiteMultiBranchReducedEntry,
+      finiteMultiBranchCorrelatedAmplitude, C, Matrix.mul_apply,
+      Matrix.conjTranspose_apply]
+  rw [hEq]
+  exact hC
+
 /-- The finite apparatus-overlap kernel is Hermitian: exchanging the
 two branch labels conjugates the overlap. -/
 theorem finiteMultiBranchApparatusOverlap_conj_symm
