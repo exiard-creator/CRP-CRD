@@ -8999,3 +8999,34 @@ conditions for this controlled block structure.
 **UNVERIFIED:** code commit `e7689b4` and this audit entry are
 pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
 pending. No local build or GitHub Actions were run.
+
+
+## 有限直交射影族の不完全 coarse-graining に対する Born 重み上界 (2026-12-27)
+
+Added `finiteCoordinateProjector_finite_coarse_graining_weight_le_input`
+to `CRPCRD/FiniteProjectorRangeOrthogonality.lean`. The sum of the
+Born weights of any selected finite family of pairwise orthogonal
+projective outcomes is at most the input weight, even when the selected
+family is incomplete. For a normalized input this gives an upper bound
+of one for every coarse-grained event, without assuming that the
+selected outcomes exhaust the space.
+
+**Assumptions:** finite outcome and coordinate types; each outcome is
+a self-adjoint idempotent complex-linear projector; distinct outcomes
+have zero ordered product; an arbitrary finite selected subset; and
+an arbitrary input vector. Completeness and input normalization are
+not required for the homogeneous inequality. This is a finite
+coordinate projective-measurement result only.
+
+**Duplicate check:** searched the exact proposed declaration name and
+semantic variants for an upper bound on the total Born weight of an
+incomplete finite orthogonal projector family. The existing
+`finiteCoordinateProjector_coarse_graining_weight` gives the exact
+sum identity for the merged branch, and
+`finiteCoordinateProjector_branch_weight_le_input` bounds one
+projector branch; neither states the aggregate bound for an arbitrary
+selected family. No equivalent declaration was found.
+
+**UNVERIFIED:** code commit `83f61d4` and this audit entry are pushed
+to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
+No local build or GitHub Actions were run.
