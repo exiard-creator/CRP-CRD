@@ -135,6 +135,21 @@ theorem finiteGeneralPartialTraceRight_kronecker
   rw [Finset.sum_mul]
   ring
 
+/-- Partial trace over two discarded finite factors is associative:
+tracing out E and then D agrees with tracing out the combined factor
+D × E. The matrix on A × (D × E) is re-associated explicitly for
+the first trace. -/
+theorem finiteGeneralPartialTraceRight_prod
+    {E : Type*} [Fintype E] [DecidableEq E]
+    (M : Matrix (A × (D × E)) (A × (D × E)) ℂ) :
+    finiteGeneralPartialTraceRight (A := A) (D := D × E) M =
+      finiteGeneralPartialTraceRight (A := A) (D := D)
+        (finiteGeneralPartialTraceRight (A := A × D) (D := E)
+          (fun p q : (A × D) × E =>
+            M (p.1, (p.2, q.2)) (q.1, (q.2, p.2))) := by
+  ext a b
+  simp [finiteGeneralPartialTraceRight, Fintype.sum_prod_type]
+
 /-- Lift an operator on the retained factor to the tensor product by
 acting trivially on the discarded factor. -/
 def finiteGeneralPartialTraceRight_lift
