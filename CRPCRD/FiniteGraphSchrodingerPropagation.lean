@@ -608,6 +608,28 @@ def finiteWeightedGraphP123LaplacianAction {n : ℕ}
     Fin n → ℝ :=
   fun i => ∑ j, G.kappa i j * (x i - x j)
 
+/-- Exact discrete Leibniz rule for the finite weighted-graph
+Laplacian. The product rule contains an edge correction formed from
+the product of the two endpoint differences:
+L(fg)_i = f_i L(g)_i + g_i L(f)_i
+          - ∑ⱼ κᵢⱼ (f_i - f_j)(g_i - g_j).
+This is a pointwise finite-graph identity; it requires no
+connectedness, positivity, or symmetry assumption on the weights. -/
+theorem finiteWeightedGraphP123Laplacian_product_rule
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (f g : Fin n → ℝ) (i : Fin n) :
+    finiteWeightedGraphP123LaplacianAction G (fun j => f j * g j) i =
+      f i * finiteWeightedGraphP123LaplacianAction G g i +
+        g i * finiteWeightedGraphP123LaplacianAction G f i -
+          ∑ j, G.kappa i j * (f i - f j) * (g i - g j) := by
+  classical
+  simp only [finiteWeightedGraphP123LaplacianAction]
+  rw [← Finset.mul_sum, ← Finset.mul_sum]
+  rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro j hj
+  ring
+
 /-- Exact finite Dirichlet-energy identity for the weighted graph
 Laplacian. Symmetry of the couplings is essential for pairing the
 (i,j) and (j,i) contributions. -/
