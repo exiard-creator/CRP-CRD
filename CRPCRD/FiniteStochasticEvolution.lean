@@ -1658,18 +1658,20 @@ theorem finiteStochasticKernel_invariantProbability_unique_of_stronglyConnected
     have hρratio (j : Fin n) :
         ρ.population j = σ.population j * f j := by
       dsimp [f]
-      field_simp
+      field_simp [ne_of_gt (hσpos j)]
     have hsumzero :
         (∑ j, K.weight b j * σ.population j * (M - f j)) = 0 := by
       calc
         (∑ j, K.weight b j * σ.population j * (M - f j)) =
-            M * (∑ j, K.weight b j * σ.population j) -
-              (∑ j, K.weight b j * ρ.population j) := by
-                rw [Finset.sum_sub_distrib]
+            ∑ j, (M * (K.weight b j * σ.population j) -
+              K.weight b j * ρ.population j) := by
                 apply Finset.sum_congr rfl
                 intro j hj
-                rw [hρratio]
+                rw [hρratio j]
                 ring
+        _ = M * (∑ j, K.weight b j * σ.population j) -
+              (∑ j, K.weight b j * ρ.population j) := by
+                rw [Finset.sum_sub_distrib, ← Finset.mul_sum]
         _ = M * σ.population b - ρ.population b := by
               rw [hσfixed b, hρfixed b]
         _ = 0 := by
@@ -1696,20 +1698,24 @@ theorem finiteStochasticKernel_invariantProbability_unique_of_stronglyConnected
       mul_pos hab (hσpos a)
     have hzero : M - f a = 0 := by
       by_contra hne
-      have hpos : 0 < M - f a := lt_of_le_of_ne (sub_nonneg.mpr (hmax a)) (Ne.symm hne)
-      nlinarith [hfactor]
-    linarith
-  have hreach : ∀ {i : Fin n},
+      have hle : M - f a ≤ 0 := le_of_not_gt hne
+      have hnonneg : 0 ≤ M - f a := sub_nonneg.mpr (hmax a)
+      exact hne (le_antisymm hle hnonneg)
+    nlinarith [hfactor]
+  have hreach : ∀ {i j : Fin n},
       Relation.ReflTransGen
-        (fun a b : Fin n => 0 < K.weight b a) i root →
-      f i = M := by
-    intro i hpath
+        (fun a b : Fin n => 0 < K.weight b a) i j →
+      f j = M → f i = M := by
+    intro i j hpath
     induction hpath with
-    | refl => rfl
+    | refl =>
+        intro hj
+        exact hj
     | tail hpath hstep ih =>
-        exact hlocal hstep ih
+        intro hj
+        exact ih (hlocal hstep hj)
   have hconstant (i : Fin n) : f i = M :=
-    hreach (hconnected i root)
+    hreach (hconnected i root) rfl
   have hρeq (i : Fin n) :
       ρ.population i = M * σ.population i := by
     have hi := hconstant i
