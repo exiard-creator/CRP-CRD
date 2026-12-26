@@ -364,7 +364,9 @@ theorem finiteCoordinateProjector_finite_coarse_graining_weight_le_input
     (∑ i ∈ s, finiteProjectiveBranchWeight ((P i).map ψ)) ≤
       finiteProjectiveBranchWeight ψ := by
   rw [← finiteCoordinateProjector_coarse_graining_weight P horthP ψ s]
-  exact finiteCoordinateProjector_branch_weight_le_input
+  have h := finiteCoordinateProjector_branch_weight_le_input
     (finiteCoordinateProjector_finite_coarse_graining P s horthP) ψ
+  simpa [finiteCoordinateProjector_finite_coarse_graining,
+    LinearMap.sum_apply] using h
 
 end CRPCRD
