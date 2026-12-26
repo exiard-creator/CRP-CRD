@@ -111,4 +111,45 @@ theorem finiteDiagonalCommutator_iff_diagonal
       simp [finiteDiagonalCommutatorEntry]
     · simp [finiteDiagonalCommutatorEntry, hdiag i j hij]
 
+
+/-- An idempotent finite pointer matrix commuting with a nondegenerate
+product-coupled observable is a coordinate projection: it is diagonal,
+and every diagonal entry is either zero or one.
+
+This extends the rank-one spectral-projector classification to
+arbitrary-rank idempotent pointer sectors. No self-adjointness of the
+idempotent is needed; the conclusion is an algebraic coordinate
+projection, not an orthogonal projector unless self-adjointness is
+also assumed. -/
+theorem finiteProductPointer_idempotent_commutant_coordinate_classification
+    {ι ε : Type*} [Fintype ι] [DecidableEq ι]
+    [Fintype ε] [DecidableEq ε]
+    (D : FiniteProductPointerCoupling ι ε)
+    (g : ℝ) (hg : g ≠ 0) (P : Matrix ι ι ℂ)
+    (hcomm : ∀ i j x y,
+      finiteProductPointerCommutatorEntry D g P i j x y = 0)
+    (hidempotent : P * P = P) :
+    (∀ i j, i ≠ j → P i j = 0) ∧
+      (∀ i, P i i = 0 ∨ P i i = 1) := by
+  have hdiag :=
+    (finiteProductPointer_commutator_iff_diagonal D g hg P).mp hcomm
+  refine ⟨hdiag, ?_⟩
+  intro i
+  have hleft : ∀ k, k ≠ i → P i k = 0 := by
+    intro k hki
+    exact hdiag i k hki
+  have hright : ∀ k, k ≠ i → P k i = 0 := by
+    intro k hki
+    exact hdiag k i (Ne.symm hki)
+  have hentry := congrArg (fun M : Matrix ι ι ℂ => M i i) hidempotent
+  have hsq : P i i * P i i = P i i := by
+    simpa [Matrix.mul_apply, hleft, hright] using hentry
+  have hfactor : P i i * (P i i - 1) = 0 := by
+    calc
+      P i i * (P i i - 1) = P i i * P i i - P i i := by ring
+      _ = 0 := by rw [hsq]; ring
+  rcases mul_eq_zero.mp hfactor with hzero | hzero
+  · exact Or.inl hzero
+  · exact Or.inr (sub_eq_zero.mp hzero)
+
 end CRPCRD
