@@ -136,7 +136,7 @@ theorem finiteTheorem24_1_cross_product_closure_package
     (CRPCRD.SpatialClosure.cross3 a b = 0 ↔
       a = 0 ∨ ∃ r : ℝ, b = r • a) ∧
     (a ≠ 0 →
-      (¬ ∃ r : ℝ, b = r • a →
+      ((¬ ∃ r : ℝ, b = r • a) →
         CRPCRD.SpatialClosure.cross3 a b ≠ 0 ∧
         CRPCRD.SpatialClosure.cross3 a
           (CRPCRD.SpatialClosure.cross3 a b) ∈
