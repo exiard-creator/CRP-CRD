@@ -579,4 +579,101 @@ theorem finiteStochasticEvolutionIterate_l1_pairwise_geometric_contraction
           rw [pow_succ]
           ring
 
+
+/-- The state obtained after a finite number of steps with a
+time-dependent sequence of finite stochastic kernels. At step m, the
+kernel K m is applied to the state produced by the first m steps. -/
+def finiteStochasticEvolutionNonautonomousIterate {n : ℕ}
+    (K : ℕ → FiniteStochasticKernel n) :
+    ℕ → FiniteProbabilityState n → FiniteProbabilityState n
+  | 0, ρ => ρ
+  | m + 1, ρ =>
+      finiteStochasticEvolution (K m)
+        (finiteStochasticEvolutionNonautonomousIterate K m ρ)
+
+/-- Uniform positivity at every time step gives geometric contraction
+between any two initial states, even when the stochastic kernel changes
+at every step.
+
+**Assumptions:** a sequence of finite nonnegative column-stochastic
+kernels on the same finite state space; one common lower bound
+0 < ε ≤ K m i j for every time m and every pair of states; n * ε ≤ 1
+and 0 < n * ε; and two arbitrary finite probability states.
+No time-homogeneity, invariant state, reversibility, or stationarity
+assumption is made. -/
+theorem finiteStochasticEvolutionNonautonomousIterate_l1_pairwise_geometric_contraction
+    {n : ℕ} (K : ℕ → FiniteStochasticKernel n) (ε : ℝ)
+    (hε : 0 < ε)
+    (hlower : ∀ m i j, ε ≤ (K m).weight i j)
+    (hεmass : (n : ℝ) * ε ≤ 1)
+    (hεtotal : 0 < (n : ℝ) * ε)
+    (ρ σ : FiniteProbabilityState n) (m : ℕ) :
+    (∑ i, |(finiteStochasticEvolutionNonautonomousIterate K m ρ).population i -
+        (finiteStochasticEvolutionNonautonomousIterate K m σ).population i|) ≤
+      (1 - (n : ℝ) * ε) ^ m *
+        (∑ j, |ρ.population j - σ.population j|) := by
+  have hq : 0 ≤ 1 - (n : ℝ) * ε := by
+    exact sub_nonneg.mpr hεmass
+  induction m with
+  | zero =>
+      simp [finiteStochasticEvolutionNonautonomousIterate]
+  | succ m ih =>
+      let τ := finiteStochasticEvolutionNonautonomousIterate K m ρ
+      let υ := finiteStochasticEvolutionNonautonomousIterate K m σ
+      have hzero : ∑ j, (τ.population j - υ.population j) = 0 := by
+        rw [Finset.sum_sub_distrib, τ.total_one, υ.total_one]
+        ring
+      have hτi (i : Fin n) :
+          (∑ j, (K m).weight i j * τ.population j) =
+            (finiteStochasticEvolution (K m) τ).population i := rfl
+      have hυi (i : Fin n) :
+          (∑ j, (K m).weight i j * υ.population j) =
+            (finiteStochasticEvolution (K m) υ).population i := rfl
+      have hcontract :=
+        finiteStochasticKernel_l1_zeroMass_strict_contraction
+          (K m) ε hε (hlower m) hεmass
+          (fun j => τ.population j - υ.population j) hzero
+      have heq :
+          (∑ i, |∑ j, (K m).weight i j *
+              (τ.population j - υ.population j)|) =
+            ∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+              (finiteStochasticEvolution (K m) υ).population i| := by
+        calc
+          (∑ i, |∑ j, (K m).weight i j *
+              (τ.population j - υ.population j)|) =
+              ∑ i, |(∑ j, (K m).weight i j * τ.population j) -
+                (∑ j, (K m).weight i j * υ.population j)| := by
+                  apply Finset.sum_congr rfl
+                  intro i _
+                  congr 1
+                  rw [← Finset.sum_sub_distrib]
+                  apply Finset.sum_congr rfl
+                  intro j _
+                  ring
+          _ = ∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+                (finiteStochasticEvolution (K m) υ).population i| := by
+                apply Finset.sum_congr rfl
+                intro i _
+                rw [hτi i, hυi i]
+      rw [heq] at hcontract
+      change
+        (∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+          (finiteStochasticEvolution (K m) υ).population i|) ≤
+        (1 - (n : ℝ) * ε) ^ (m + 1) *
+          (∑ j, |ρ.population j - σ.population j|)
+      calc
+        (∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+            (finiteStochasticEvolution (K m) υ).population i|) ≤
+            (1 - (n : ℝ) * ε) *
+              (∑ j, |τ.population j - υ.population j|) :=
+          hcontract
+        _ ≤ (1 - (n : ℝ) * ε) *
+              ((1 - (n : ℝ) * ε) ^ m *
+                (∑ j, |ρ.population j - σ.population j|)) :=
+          mul_le_mul_of_nonneg_left ih hq
+        _ = (1 - (n : ℝ) * ε) ^ (m + 1) *
+              (∑ j, |ρ.population j - σ.population j|) := by
+          rw [pow_succ]
+          ring
+
 end CRPCRD.Omnidirectional
