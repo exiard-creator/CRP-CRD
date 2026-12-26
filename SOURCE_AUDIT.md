@@ -1,3 +1,27 @@
+## §9.4: 有限 skew-coupling implicit-midpoint resolvent の存在・一意性 (2026-12-26)
+
+Added `finiteModeCoupling_implicitMidpoint_resolvent_bijective` and
+`finiteModeCoupling_implicitMidpoint_resolvent_existsUnique` to
+`CRPCRD/FiniteSpectralSectors.lean`. For any finite real mode space,
+real step size, skew-symmetric coupling matrix, and forcing vector
+`b`, the theorem states that
+`z - (τ/2)Vz = b` has exactly one solution. The proof derives
+injectivity from the finite resolvent energy identity and obtains
+surjectivity from finite-dimensionality.
+
+**Assumptions:** only finite coordinates, real entries, and
+skew-symmetry of `V`; no spectral block condition, positivity
+condition, or step-size restriction is added. This proves solvability
+of the finite linear system, not a continuum evolution or a
+time-uniform analytic estimate.
+
+**UNVERIFIED:** code pushed to `main` in commit
+`41ccd82b085e49e4b049cd85fe3a2ac83f036b89`. Lean 4.19.0 /
+Mathlib 4.19.0 verification is pending. No local build or GitHub
+Actions were run.
+
+---
+
 ## §9.4: 有限 skew-coupling implicit-midpoint resolvent のノルム恒等式 (2026-12-26)
 
 Added `finiteModeCoupling_implicitMidpoint_resolvent_energy_eq`
