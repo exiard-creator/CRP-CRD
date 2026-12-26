@@ -15,7 +15,8 @@ of the nonselective sum.
 
 The module is finite-dimensional and uses matrix trace only. It does
 not assert an infinite-dimensional trace-class or measure-theoretic
-extension. The code has not been verified by the pinned Lean build.
+extension. The declarations present before the latest probability-upper-bound
+addition were verified by Muse at commit `1328280`.
 -/ 
 
 namespace CRPCRD
@@ -216,8 +217,8 @@ theorem finitePosSemidef_ofReal_smul
     simp only [Matrix.smul_mulVec_assoc, dotProduct_smul]
     exact mul_nonneg (by exact_mod_cast hr) (hA.2 ψ)
 
-/-! UNVERIFIED: the standalone single-effect Lüders theorem below
-is pending Muse's Lean 4.19.0 build validation. -/
+/-! The standalone single-effect Lüders declarations below were included
+in the successful Muse build at commit `1328280`. -/
 
 /-- The unnormalized Lüders selective output for one arbitrary
 positive-semidefinite effect. No POVM complement or other outcome is
@@ -272,6 +273,9 @@ theorem finiteGeneralLudersOutcomeProbability_nonneg
   rw [← finiteGeneralLudersSelectiveMatrix_trace]
   exact finiteGeneralTrace_re_nonneg _
     (finiteGeneralLudersSelectiveMatrix_posSemidef E hE ρ)
+
+/-! UNVERIFIED: the following probability upper-bound theorem was added
+after the successful build at commit `1328280`; Muse validation is pending. -/
 
 /-- A single finite Lüders effect bounded above by the identity
 has outcome probability at most one. The two order bounds are stated
