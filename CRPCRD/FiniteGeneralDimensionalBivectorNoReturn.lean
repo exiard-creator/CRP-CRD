@@ -186,4 +186,21 @@ theorem finiteDimensional_alternating_equivariant_return_eq_zero
   simp only [map_sum, map_smul]
   simp [hbasis]
 
+/-- For every finite dimension n ≥ 5, an alternating bilinear return
+map that is equivariant under each coordinate-plane quarter-turn is
+zero. The hypothesis names only this finite family of coordinate
+rotations; it does not assert equivariance under arbitrary rotations. -/
+theorem finiteDimensional_alternating_equivariant_return_eq_zero_of_five_le
+    {n : ℕ} (hn : 5 ≤ n)
+    (T : VecN n →ₗ[ℝ] VecN n →ₗ[ℝ] VecN n)
+    (halt : ∀ u v, T u v = -T v u)
+    (hequiv : ∀ i j : Fin n, i ≠ j → ∀ u v,
+      T (coordinatePlaneQuarterTurn i j u)
+        (coordinatePlaneQuarterTurn i j v) =
+          coordinatePlaneQuarterTurn i j (T u v)) :
+    T = 0 := by
+  exact finiteDimensional_alternating_equivariant_return_eq_zero
+    (n := n) (by omega) T halt hequiv
+
+
 end CRPCRD.SpatialClosure
