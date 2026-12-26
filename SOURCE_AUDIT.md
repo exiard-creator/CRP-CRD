@@ -5344,3 +5344,29 @@ vectors span the full invariant subspace.
 **UNVERIFIED:** code and audit pushed to `main`; Muse's Lean 4.19.0 /
 Mathlib 4.19.0 build is pending. No local build or GitHub Actions were run.
 
+
+
+## §16: exact finite norm of the standard paired singlet (2026-12-26)
+
+Muse confirmed the preceding support theorem
+`finiteQubitStandardPairingSinglet_ne_zero_iff` at commit
+`2405619` (target module succeeded, exit 0, zero errors).
+
+Added `finiteQubitStandardPairingSinglet_sum_normSq` to
+`CRPCRD/FiniteQubitTensorSU2Action.lean`. For the unnormalized
+standard adjacent-pairing singlet on (2k) qubits, it proves that the
+sum of squared magnitudes of all computational-basis coefficients is
+exactly (2^k). The proof reindexes the full bit-string sum into
+independent adjacent-pair sums; each pair has precisely two nonzero
+coefficients, each of squared magnitude one. Thus the exact norm
+squared is derived rather than assumed, and the normalized vector has
+normalization factor (2^{-k/2}).
+
+**Assumptions:** only the existing finite adjacent-pairing definition
+and finite bit-string basis; no additional physical premise or
+normalization hypothesis is introduced. This is a finite norm identity,
+not a classification of the full SU(2)-invariant subspace.
+
+**UNVERIFIED:** the new theorem is pushed to `main`; Muse's
+Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build or
+GitHub Actions were run.
