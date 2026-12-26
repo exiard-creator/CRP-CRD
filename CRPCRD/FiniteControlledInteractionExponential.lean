@@ -163,6 +163,45 @@ theorem finiteHermitianHamiltonian_schrodinger_propagator_unitary
   simp [Complex.conj_I]
   <;> ring
 
+/-- A Hermitian observable commuting with a finite Hermitian
+Hamiltonian is exactly conserved by its Schrödinger propagator:
+U(t)ᴴ O U(t) = O for every real time t. This is a finite-coordinate
+symmetry-conservation statement; no infinite-dimensional dynamics
+are asserted. -/
+theorem finiteHermitianHamiltonian_conservedObservable
+    (H O : Matrix (ε × ι) (ε × ι) ℂ)
+    (hH : Hᴴ = H) (hO : Oᴴ = O)
+    (hHO : H * O = O * H) (t : ℝ) :
+    let U := NormedSpace.exp ℂ ((-Complex.I * (t : ℂ)) • H)
+    Uᴴ * O * U = O := by
+  let U := NormedSpace.exp ℂ ((-Complex.I * (t : ℂ)) • H)
+  let A := (-Complex.I * (t : ℂ)) • H
+  letI : SeminormedRing (Matrix ε ε ℂ) :=
+    Matrix.linftyOpSemiNormedRing
+  letI : NormedRing (Matrix ε ε ℂ) :=
+    Matrix.linftyOpNormedRing
+  letI : NormedAlgebra ℂ (Matrix ε ε ℂ) :=
+    Matrix.linftyOpNormedAlgebra
+  have hAskew : Aᴴ = -A := by
+    dsimp [A]
+    rw [Matrix.conjTranspose_smul, hH]
+    ext i j
+    simp [Complex.conj_I]
+    <;> ring
+  have hunitary := finiteControlledExp_skewHermitian_unitary A hAskew
+  have hgenComm : Commute A O := by
+    dsimp [A]
+    simp [Commute, SemiconjBy, hHO]
+  have hUComm : U * O = O * U := by
+    have h := hgenComm.exp_left
+    change U * O = O * U at h
+    exact h
+  calc
+    Uᴴ * O * U = Uᴴ * (O * U) := by rw [Matrix.mul_assoc]
+    _ = Uᴴ * (U * O) := by rw [← hUComm]
+    _ = (Uᴴ * U) * O := by rw [← Matrix.mul_assoc]
+    _ = O := by rw [hunitary.1]; simp
+
 /-- The full finite controlled evolution matrix is unitary. -/
 theorem finiteControlledInteraction_propagator_unitary
     (D : FiniteControlledInteractionData (ι := ι) (ε := ε)) :
