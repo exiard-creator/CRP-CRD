@@ -5433,6 +5433,8 @@ theorem finiteQubitPerfectPairingSinglet_mem_middleWeightInfinitesimalInvariant
     finiteQubitLadderH_perfectPairingSinglet P⟩
 
 
+set_option synthInstance.maxHeartbeats 400000 in
+
 /-- The two conditions for the noncrossing singlet family indexed by
 a finite set S to be a basis of the middle-weight infinitesimal-invariant
 subspace: linear independence and spanning. The hypotheses explicitly
