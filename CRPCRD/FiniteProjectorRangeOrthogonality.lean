@@ -134,4 +134,38 @@ theorem finiteCoordinateProjector_coarse_graining_weight
                   simp [Finset.sum_insert, ha]
   exact hmain s
 
+
+/-- Merging two orthogonal finite-coordinate projective outcomes
+produces another finite-coordinate projector.  The two ordered zero
+product assumptions express orthogonality of the two ranges. -/
+def finiteCoordinateProjector_merge
+    {κ : Type*} [Fintype κ]
+    (P Q : FiniteCoordinateProjector κ)
+    (hPQ : P.map.comp Q.map = 0)
+    (hQP : Q.map.comp P.map = 0) :
+    FiniteCoordinateProjector κ where
+  map := P.map + Q.map
+  idempotent := by
+    apply LinearMap.ext
+    intro x
+    have hpq := congrArg
+      (fun L : (κ → ℂ) →ₗ[ℂ] (κ → ℂ) => L x) hPQ
+    have hqp := congrArg
+      (fun L : (κ → ℂ) →ₗ[ℂ] (κ → ℂ) => L x) hQP
+    change P.map (P.map x + Q.map x) +
+        Q.map (P.map x + Q.map x) =
+      P.map x + Q.map x
+    rw [map_add, map_add, P.idempotent, Q.idempotent]
+    have hpq' : P.map (Q.map x) = 0 := by simpa using hpq
+    have hqp' : Q.map (P.map x) = 0 := by simpa using hqp
+    rw [hpq', hqp']
+    simp
+  selfAdjoint := by
+    intro x y
+    simp only [map_add]
+    unfold finiteComplexCoordinateInner
+    simp only [Pi.add_apply, star_add, Finset.sum_add_distrib]
+    rw [P.selfAdjoint x y, Q.selfAdjoint x y]
+    rfl
+
 end CRPCRD
