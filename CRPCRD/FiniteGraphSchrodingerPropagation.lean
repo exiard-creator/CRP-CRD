@@ -1,4 +1,6 @@
 import Mathlib
+
+/-! UNVERIFIED: pending Muse build of the latest finite-graph conservation additions. -/
 import CRPCRD.FiniteHermitianCurrent
 import CRPCRD.FiniteContinuity
 
