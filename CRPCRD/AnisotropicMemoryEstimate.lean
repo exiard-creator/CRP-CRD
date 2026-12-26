@@ -129,7 +129,8 @@ theorem anisotropicMemoryKernel_finite_accumulation_bound
     _ = (|ε| ^ 2 * M * C ^ 2) *
         (∑ k ∈ Finset.range n, q ^ k) := by rw [Finset.mul_sum]
     _ ≤ |ε| ^ 2 * M * C ^ 2 / (1 - q) := by
-      rw [div_eq_mul_inv, one_div] at hgeom_bound ⊢
+      rw [div_eq_mul_inv]
+      rw [one_div, one_mul] at hgeom_bound
       exact mul_le_mul_of_nonneg_left hgeom_bound hcoef
 
 end CRPCRD.Omnidirectional
