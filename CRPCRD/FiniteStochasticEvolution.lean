@@ -1458,9 +1458,12 @@ theorem finiteStochasticKernelDetailedBalance_invariantProbability_unique_of_con
               apply Finset.sum_congr rfl
               intro j hj
               dsimp [f]
-              have hb := hbal j i
+              have hb : π i * K.weight j i = π j * K.weight i j := hbal j i
+              have hπj : π j ≠ 0 := ne_of_gt (hπ_pos j)
               field_simp
-              nlinarith [hb]
+              have hmul := congrArg (fun x => x * ρ.population j) hb
+              simp only [] at hmul
+              nlinarith [hmul]
         _ = ρ.population i := hρfixed i
     dsimp [finiteStochasticKernelBackwardAction, f]
     apply (eq_div_iff (ne_of_gt (hπ_pos i))).2
@@ -1497,7 +1500,7 @@ theorem finiteStochasticKernelDetailedBalance_invariantProbability_unique_of_con
         _ = 0 := henergy
     have hprod :
         π j * K.weight i j * (f i - f j) ^ 2 = 0 :=
-      le_antisymm hle (hnonneg j i)
+      le_antisymm hle (hnonneg i j)
     have hsq : (f i - f j) ^ 2 = 0 := by
       rcases mul_eq_zero.mp hprod with hleft | hsquare
       · rcases mul_eq_zero.mp hleft with hπzero | hweightzero
@@ -1512,11 +1515,16 @@ theorem finiteStochasticKernelDetailedBalance_invariantProbability_unique_of_con
     induction hij with
     | refl => rfl
     | tail hpath hstep ih =>
-        exact ih.trans (hedge hstep)
+        exact ih.trans (hedge hstep).symm
+  have hn : 0 < n := by
+    rcases Nat.eq_zero_or_pos n with hzero | hpos
+    · subst hzero
+      simp at hπ_total
+    · exact hpos
   have hconstant : ∃ c : ℝ, ∀ i, f i = c := by
-    refine ⟨f ⟨0, by omega⟩, ?_⟩
+    refine ⟨f ⟨0, hn⟩, ?_⟩
     intro i
-    exact (hpath (hconnected ⟨0, by omega⟩ i)).symm
+    exact (hpath (hconnected ⟨0, hn⟩ i)).symm
   obtain ⟨c, hc⟩ := hconstant
   have hρeq (i : Fin n) : ρ.population i = c * π i := by
     have hi := hc i
