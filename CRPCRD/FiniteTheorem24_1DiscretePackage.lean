@@ -2,6 +2,7 @@ import Mathlib
 import CRPCRD.FiniteHermitianCurrent
 import CRPCRD.PairExchange
 import CRPCRD.FiniteGaugeCovariantDerivative
+import CRPCRD.CrossProduct
 
 /-!
 # Finite discrete component of Theorem 24.1
@@ -118,5 +119,37 @@ theorem finiteTheorem24_1_balance_readout_package
       exact congrArg Prod.fst h
     exact ha hfirst
   · ring
+
+
+/-- Finite-coordinate package for conclusion (h) of Theorem 24.1.
+
+For vectors in the paper's three-dimensional coordinate model, the
+generated cross-product direction vanishes exactly when the first
+input is zero or the second is parallel to it. Under the explicitly
+stated nonzero/independence conditions it is nonzero, and the two
+iterated cross products remain in the span of the original inputs.
+These are algebraic hypotheses on the chosen finite vectors, not
+additional dynamical or physical postulates.
+-/
+theorem finiteTheorem24_1_cross_product_closure_package
+    (a b : CRPCRD.SpatialClosure.Vec3) :
+    (CRPCRD.SpatialClosure.cross3 a b = 0 ↔
+      a = 0 ∨ ∃ r : ℝ, b = r • a) ∧
+    (a ≠ 0 →
+      (¬ ∃ r : ℝ, b = r • a →
+        CRPCRD.SpatialClosure.cross3 a b ≠ 0 ∧
+        CRPCRD.SpatialClosure.cross3 a
+          (CRPCRD.SpatialClosure.cross3 a b) ∈
+            Submodule.span ℝ ({a, b} : Set CRPCRD.SpatialClosure.Vec3) ∧
+        CRPCRD.SpatialClosure.cross3 b
+          (CRPCRD.SpatialClosure.cross3 a b) ∈
+            Submodule.span ℝ ({a, b} : Set CRPCRD.SpatialClosure.Vec3))) := by
+  constructor
+  · exact CRPCRD.SpatialClosure.cross3_eq_zero_iff_parallel a b
+  · intro ha hnot
+    exact ⟨
+      CRPCRD.SpatialClosure.cross3_ne_zero_of_independent_pair a b ha hnot,
+      CRPCRD.SpatialClosure.cross3_left_mem_span a b,
+      CRPCRD.SpatialClosure.cross3_right_mem_span a b⟩
 
 end CRPCRD
