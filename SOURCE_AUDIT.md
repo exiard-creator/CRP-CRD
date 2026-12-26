@@ -1,3 +1,31 @@
+## 有限重み付きグラフ resolvent の厳密エネルギー収支 (2026-12-27)
+
+Added `finiteWeightedGraphP123Laplacian_resolvent_energy_identity`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. Pairing a
+solution of the coordinatewise equation
+`(c I + L)x = f` with `x` gives the exact identity
+`c Σᵢ xᵢ² + 1/2 Σᵢⱼ κ(i,j)(xᵢ-xⱼ)² = Σᵢ xᵢ fᵢ`.
+This exposes the resolvent's mass-plus-Dirichlet-energy balance,
+rather than only its order or uniqueness properties.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric
+weighted-graph structure (including nonnegative couplings); arbitrary
+real `c`, fields `x,f`; and the explicit coordinatewise resolvent
+equation. No positivity of `c` or `f`, connectedness, invertibility,
+or existence premise is added. The theorem is conditional on a
+candidate solution.
+
+**Scope:** an exact finite-dimensional algebraic energy identity.
+For `c > 0` and `f ≥ 0`, the existing positivity results can be
+combined with it, but this theorem alone does not claim a continuum
+resolvent estimate or an operator-norm bound.
+
+**UNVERIFIED:** code commit `334bb35` and this audit entry are pushed
+to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0 module build is
+pending. No local build or GitHub Actions were run.
+
+---
+
 ## 既存の有限完全重み付きグラフの平均ゼロ coercivity 定理の監査整理 (2026-12-27)
 
 今回追加した重複宣言は削除した。対象は既存の
@@ -17,7 +45,7 @@
 一般の疎な連結グラフや連続系の Poincaré 不等式は含まない。
 
 **状態:** 既存定理を参照する監査記録のみ更新。今回の重複コードは削除済み。
-この修正後のモジュールビルドは **UNVERIFIED**（Muse確認待ち）。
+Muse は commit `c3aa196` で対象モジュールと全体ビルドの成功（exit 0、エラー0）を確認済み。
 GitHub Actions は未使用。
 
 ---
