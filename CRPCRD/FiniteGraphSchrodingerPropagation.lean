@@ -1272,6 +1272,58 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_monotone
   exact sub_nonneg.mp (hnonneg i)
 
 
+/-- Monotonicity of the finite weighted-graph resolvent with respect
+to its positive shift. For a nonnegative source, increasing the
+coefficient of the identity from c to d (with 0 < c ≤ d) decreases
+the corresponding solution coordinatewise.
+
+**Assumptions:** finite vertex type Fin n; the existing symmetric,
+nonnegative weighted-graph structure; 0 < c ≤ d; a pointwise
+nonnegative source f; and candidate solutions x and y of
+(c I + L)x = f and (d I + L)y = f, respectively. No connectedness
+or uniform positive lower bound on edge weights is required. The
+theorem is conditional on both solutions and makes no existence claim. -/
+theorem finiteWeightedGraphP123Laplacian_resolvent_shift_monotone
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c d : ℝ) (hc : 0 < c) (hcd : c ≤ d)
+    (x y f : Fin n → ℝ)
+    (hf : ∀ i, 0 ≤ f i)
+    (hx : ∀ i,
+      c * x i + finiteWeightedGraphP123LaplacianAction G x i = f i)
+    (hy : ∀ i,
+      d * y i + finiteWeightedGraphP123LaplacianAction G y i = f i) :
+    ∀ i, y i ≤ x i := by
+  have hd : 0 < d := lt_of_lt_of_le hc hcd
+  have hy_nonneg :=
+    finiteWeightedGraphP123Laplacian_resolvent_nonneg
+      G d hd y f hf hy
+  have hshift : 0 ≤ d - c := sub_nonneg.mpr hcd
+  have haction (i : Fin n) :
+      finiteWeightedGraphP123LaplacianAction G (fun j => x j - y j) i =
+        finiteWeightedGraphP123LaplacianAction G x i -
+          finiteWeightedGraphP123LaplacianAction G y i := by
+    simp only [finiteWeightedGraphP123LaplacianAction]
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  have hsolve (i : Fin n) :
+      c * (x i - y i) +
+        finiteWeightedGraphP123LaplacianAction G (fun j => x j - y j) i =
+          (d - c) * y i := by
+    rw [haction i]
+    linarith [hx i, hy i]
+  have hsource : ∀ i, 0 ≤ (d - c) * y i := by
+    intro i
+    exact mul_nonneg hshift (hy_nonneg i)
+  have hnonneg :=
+    finiteWeightedGraphP123Laplacian_resolvent_nonneg
+      G c hc (fun i => x i - y i) (fun i => (d - c) * y i)
+      hsource hsolve
+  intro i
+  exact sub_nonneg.mp (hnonneg i)
+
+
 /-- Uniqueness of solutions to the shifted finite weighted-graph
 resolvent equation. For a fixed source and a strictly positive shift,
 there is at most one real field solving (c I + L)x = f.
