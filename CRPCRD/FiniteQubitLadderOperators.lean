@@ -5303,7 +5303,7 @@ of semilength k. -/
 noncomputable def finiteQubitDyckWordType_toPerfectPairing
     (k : Nat) (w : finiteQubitDyckWordType k) :
     FiniteQubitPerfectPairing k :=
-  cast w.2
+  cast (congrArg FiniteQubitPerfectPairing w.2)
     (finiteQubitDyckPairingPlan_toPerfectPairing
       (Classical.choice (finiteQubitDyckWord_exists_pairingPlan w.1)))
 
