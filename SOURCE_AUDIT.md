@@ -5499,3 +5499,11 @@ Proof-structure follow-up: the uniqueness proof was refined in code
 commit `657909` to expose the finite-sum linearity and the skew
 quadratic cancellation explicitly. It remains **UNVERIFIED** pending
 Muse's rebuild.
+
+
+Muse reported four Lean errors for the finite implicit-midpoint
+uniqueness theorem at audit commit `0157a73`. The proof was revised
+according to Muse's verified corrections in code commit `1b4caad`
+(hstep subtraction, sum-factor rewrites, removal of an unnecessary
+congruence step, and the final coordinate-square argument).
+The theorem remains **UNVERIFIED** until Muse rebuilds this revision.
