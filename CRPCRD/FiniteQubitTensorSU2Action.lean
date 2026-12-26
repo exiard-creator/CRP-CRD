@@ -524,8 +524,8 @@ theorem finiteQubitStandardPairingSinglet_support_card
         intro h
         simp [h] at hone
       simp [hxne, hone]
-  rw [← finiteQubitStandardPairingSinglet_sum_normSq] at hsum
-  simpa using hsum
+  rw [finiteQubitStandardPairingSinglet_sum_normSq] at hsum
+  simpa using hsum.symm
 
 
 end CRPCRD
