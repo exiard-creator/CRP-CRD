@@ -1,3 +1,37 @@
+## 有限直交射影族の有限部分族 coarse-graining 閉性 (2026-12-27)
+
+Added `finiteCoordinateProjector_finite_coarse_graining` to
+`CRPCRD/FiniteProjectorRangeOrthogonality.lean`. For any finite
+selected subset of a pairwise orthogonal family of finite-coordinate
+projectors, the sum of the selected maps is again a self-adjoint
+idempotent projector. This extends the existing two-projector merge
+construction to arbitrary finite subfamilies; it also makes explicit
+that the selected outcomes need not form a complete measurement.
+
+**Assumptions:** finite outcome type and finite complex coordinate
+type; each family member is a complex-linear self-adjoint idempotent;
+and for distinct indices the ordered product
+`(P i).map.comp (P j).map = 0`. No completeness or normalized input
+state is assumed. The result is limited to finite complex coordinate
+spaces and does not claim an infinite-dimensional or continuous-
+spectrum extension.
+
+**Duplicate check:** searched the exact declaration name and variants
+for a finite-family / Finset sum of orthogonal projectors. The source
+already had `finiteCoordinateProjector_merge` for two projectors and
+`finiteCoordinateProjector_coarse_graining_weight` for additivity of
+branch weights, but neither constructs the sum as a projector.
+`finiteProjectiveMeasurement_probability_sum_eq_one` assumes a
+complete family and proves probability normalization, not closure of
+an arbitrary selected subfamily under summation. No equivalent
+finite-family projector construction was found.
+
+**UNVERIFIED:** code commit `a94cb1b` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
+pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限 Schrödinger Green 列の狭義正値性 (2026-12-27)
 
 Added `finiteWeightedGraphP123Schrodinger_green_column_pos` to
