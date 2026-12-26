@@ -4478,3 +4478,16 @@ profiles. The new Lean theorem is **UNVERIFIED** pending Muse's
 Lean 4.19.0 / Mathlib 4.19.0 build. No continuous or
 infinite-dimensional statement is involved. No local build or
 GitHub Actions were run.
+
+## §16 recursive Dyck-plan image family (2026-12-26)
+
+`FiniteQubitLadderOperators.lean` now defines
+`finiteQubitDyckWordType_toPerfectPairing` by choosing a recursive
+first-return pairing plan for each Dyck word, and defines
+`finiteQubitDyckPlanPairingSet` as the finite image of all such
+words. A conditional cardinality theorem reduces the Catalan count to
+injectivity of this chosen map. The definition and theorem are
+**UNVERIFIED** pending Muse's Lean 4.19.0 / Mathlib 4.19.0 build.
+The injectivity proof, noncrossing-family transfer, and application of
+the conditional singlet-basis theorem remain open. No GitHub Actions
+were run.
