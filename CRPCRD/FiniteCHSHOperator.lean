@@ -143,29 +143,30 @@ theorem finiteCHSHOperator_norm_le_two_sqrt_two
     (hA₁B₁ : A₁ * B₁ = B₁ * A₁) :
     ‖finiteCHSHOperator A₀ A₁ B₀ B₁‖ ≤ 2 * Real.sqrt 2 := by
   let C := finiteCHSHOperator A₀ A₁ B₀ B₁
-  have hnormA₀ : ‖A₀‖ = 1 := by
+  have hnorm_one : ‖(1 : R)‖ ≤ 1 := norm_one_le
+  have hnormA₀ : ‖A₀‖ ≤ 1 := by
     have hsquare : ‖A₀‖ ^ 2 = ‖A₀ * A₀‖ := by
       rw [pow_two, ← CStarRing.norm_self_mul_star,
         IsSelfAdjoint.star_eq hA₀self]
-    rw [hA₀, norm_one] at hsquare
+    rw [hA₀] at hsquare
     nlinarith [norm_nonneg A₀]
-  have hnormA₁ : ‖A₁‖ = 1 := by
+  have hnormA₁ : ‖A₁‖ ≤ 1 := by
     have hsquare : ‖A₁‖ ^ 2 = ‖A₁ * A₁‖ := by
       rw [pow_two, ← CStarRing.norm_self_mul_star,
         IsSelfAdjoint.star_eq hA₁self]
-    rw [hA₁, norm_one] at hsquare
+    rw [hA₁] at hsquare
     nlinarith [norm_nonneg A₁]
-  have hnormB₀ : ‖B₀‖ = 1 := by
+  have hnormB₀ : ‖B₀‖ ≤ 1 := by
     have hsquare : ‖B₀‖ ^ 2 = ‖B₀ * B₀‖ := by
       rw [pow_two, ← CStarRing.norm_self_mul_star,
         IsSelfAdjoint.star_eq hB₀self]
-    rw [hB₀, norm_one] at hsquare
+    rw [hB₀] at hsquare
     nlinarith [norm_nonneg B₀]
-  have hnormB₁ : ‖B₁‖ = 1 := by
+  have hnormB₁ : ‖B₁‖ ≤ 1 := by
     have hsquare : ‖B₁‖ ^ 2 = ‖B₁ * B₁‖ := by
       rw [pow_two, ← CStarRing.norm_self_mul_star,
         IsSelfAdjoint.star_eq hB₁self]
-    rw [hB₁, norm_one] at hsquare
+    rw [hB₁] at hsquare
     nlinarith [norm_nonneg B₁]
   have hCself : IsSelfAdjoint C := by
     rw [isSelfAdjoint_iff]
@@ -187,7 +188,17 @@ theorem finiteCHSHOperator_norm_le_two_sqrt_two
           ‖A₀ * A₁‖ + ‖A₁ * A₀‖ := norm_sub_le _ _
       _ ≤ ‖A₀‖ * ‖A₁‖ + ‖A₁‖ * ‖A₀‖ :=
         add_le_add (norm_mul_le _ _) (norm_mul_le _ _)
-      _ = 2 := by rw [hnormA₀, hnormA₁]; norm_num
+      _ ≤ 1 + 1 := by
+        apply add_le_add
+        · calc
+            ‖A₀‖ * ‖A₁‖ ≤ 1 * ‖A₁‖ :=
+              mul_le_mul_of_nonneg_right hnormA₀ (norm_nonneg _)
+            _ ≤ 1 := by nlinarith [norm_nonneg A₁, hnormA₁]
+        · calc
+            ‖A₁‖ * ‖A₀‖ ≤ 1 * ‖A₀‖ :=
+              mul_le_mul_of_nonneg_right hnormA₁ (norm_nonneg _)
+            _ ≤ 1 := by nlinarith [norm_nonneg A₀, hnormA₀]
+      _ = 2 := by norm_num
   have hcommB :
       ‖finiteOperatorCommutator B₀ B₁‖ ≤ 2 := by
     unfold finiteOperatorCommutator
@@ -196,7 +207,17 @@ theorem finiteCHSHOperator_norm_le_two_sqrt_two
           ‖B₀ * B₁‖ + ‖B₁ * B₀‖ := norm_sub_le _ _
       _ ≤ ‖B₀‖ * ‖B₁‖ + ‖B₁‖ * ‖B₀‖ :=
         add_le_add (norm_mul_le _ _) (norm_mul_le _ _)
-      _ = 2 := by rw [hnormB₀, hnormB₁]; norm_num
+      _ ≤ 1 + 1 := by
+        apply add_le_add
+        · calc
+            ‖B₀‖ * ‖B₁‖ ≤ 1 * ‖B₁‖ :=
+              mul_le_mul_of_nonneg_right hnormB₀ (norm_nonneg _)
+            _ ≤ 1 := by nlinarith [norm_nonneg B₁, hnormB₁]
+        · calc
+            ‖B₁‖ * ‖B₀‖ ≤ 1 * ‖B₀‖ :=
+              mul_le_mul_of_nonneg_right hnormB₁ (norm_nonneg _)
+            _ ≤ 1 := by nlinarith [norm_nonneg B₀, hnormB₀]
+      _ = 2 := by norm_num
   have hcommProduct :
       ‖finiteOperatorCommutator A₀ A₁ *
         finiteOperatorCommutator B₀ B₁‖ ≤ 4 := by
