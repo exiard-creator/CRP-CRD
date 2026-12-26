@@ -7426,6 +7426,6 @@ solution.
 graph resolvent. It does not claim an infinite-dimensional operator
 bound or a continuum resolvent theorem.
 
-**UNVERIFIED:** code commit `4897f58` and this audit entry are pushed
+**UNVERIFIED:** code commit `7847003` and this audit entry are pushed
 to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0 module build is
 pending. No local build or GitHub Actions were run.
