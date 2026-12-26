@@ -133,4 +133,42 @@ theorem anisotropicMemoryKernel_finite_accumulation_bound
       rw [one_div] at hgeom_bound
       exact mul_le_mul_of_nonneg_left hgeom_bound hcoef
 
+
+/--
+Finite causal response bound for a bounded unresolved input history.
+The response at horizon n is the convolution of the kernel with the
+past inputs. A geometric pointwise kernel bound and a uniform bound
+on all input samples imply a horizon-independent bound on the response.
+-/
+theorem anisotropicMemoryResponse_finite_bound
+    (K f : ℕ → A) (ε M C q B : ℝ) (n : ℕ)
+    (hM : 0 ≤ M) (hC : 0 ≤ C)
+    (hq0 : 0 ≤ q) (hq1 : q < 1)
+    (hB : 0 ≤ B)
+    (hK : ∀ k, ‖K k‖ ≤ |ε| ^ 2 * M * C ^ 2 * q ^ k)
+    (hf : ∀ j, j < n → ‖f j‖ ≤ B) :
+    ‖∑ k ∈ Finset.range n, K k * f (n - 1 - k)‖ ≤
+      B * (|ε| ^ 2 * M * C ^ 2 / (1 - q)) := by
+  have hkernel :=
+    anisotropicMemoryKernel_finite_accumulation_bound
+      K ε M C q n hM hC hq0 hq1 hK
+  calc
+    ‖∑ k ∈ Finset.range n, K k * f (n - 1 - k)‖ ≤
+        ∑ k ∈ Finset.range n, ‖K k * f (n - 1 - k)‖ := by
+          exact norm_sum_le _ _
+    _ ≤ ∑ k ∈ Finset.range n, B * ‖K k‖ := by
+          apply Finset.sum_le_sum
+          intro k hk
+          have hindex : n - 1 - k < n := by omega
+          calc
+            ‖K k * f (n - 1 - k)‖ ≤
+                ‖K k‖ * ‖f (n - 1 - k)‖ := norm_mul_le _ _
+            _ ≤ ‖K k‖ * B :=
+              mul_le_mul_of_nonneg_left (hf _ hindex) (norm_nonneg _)
+            _ = B * ‖K k‖ := by ring
+    _ = B * (∑ k ∈ Finset.range n, ‖K k‖) := by
+          rw [Finset.mul_sum]
+    _ ≤ B * (|ε| ^ 2 * M * C ^ 2 / (1 - q)) :=
+          mul_le_mul_of_nonneg_left hkernel hB
+
 end CRPCRD.Omnidirectional
