@@ -4768,8 +4768,7 @@ theorem finiteQubitListPositionsOf_lt_offset_add_length
           simpa [finiteQubitListPositionsOf, h,
             List.mem_append, List.mem_singleton] using hn
         rcases hsplit with hhead | htail
-        · rw [hhead]
-          omega
+        · exact hhead.ge
         · have hbound := ih (offset + 1) n htail
           simp only [List.length_cons]
           omega
@@ -5677,12 +5676,12 @@ theorem finiteQubitDyckWordType_toPerfectPairing_partner_left_iff
       have hmem : P.indexEquiv (j, (1 : Fin 2)) ∈
           {x : Fin (2 * word.semilength) |
             x.val ∈ finiteQubitDyckWordUPositions word} := by
-        exact ⟨hu, rfl⟩
+        exact hu
       exact hset.symm ▸ hmem
     obtain ⟨l, hl⟩ := hmem
     have heq :
         P.indexEquiv (j, (1 : Fin 2)) =
-          P.indexEquiv (l, (0 : Fin 2)) := hl
+          P.indexEquiv (l, (0 : Fin 2)) := hl.symm
     have hcoord := P.indexEquiv.injective heq
     have hbits : (1 : Fin 2) = 0 := congrArg Prod.snd hcoord
     norm_num at hbits
@@ -5707,6 +5706,14 @@ theorem finiteQubitDyckWordType_toPerfectPairing_partner_left_iff
   fin_cases b
   · have hi0 : i = P.indexEquiv (j, (0 : Fin 2)) := hi.symm
     subst i
+    change
+      finiteQubitPerfectPairingPartner
+          (finiteQubitDyckWordType_toPerfectPairing word.semilength
+            ⟨word, rfl⟩)
+          (P.indexEquiv (j, (0 : Fin 2))) <
+        P.indexEquiv (j, (0 : Fin 2)) ↔
+      (P.indexEquiv (j, (0 : Fin 2))).val ∈
+        finiteQubitDyckWordUPositions word
     rw [hpartner0]
     constructor
     · intro _
@@ -5715,6 +5722,14 @@ theorem finiteQubitDyckWordType_toPerfectPairing_partner_left_iff
       exact Fin.lt_iff_val_lt_val.mpr hlt
   · have hi1 : i = P.indexEquiv (j, (1 : Fin 2)) := hi.symm
     subst i
+    change
+      finiteQubitPerfectPairingPartner
+          (finiteQubitDyckWordType_toPerfectPairing word.semilength
+            ⟨word, rfl⟩)
+          (P.indexEquiv (j, (1 : Fin 2))) <
+        P.indexEquiv (j, (1 : Fin 2)) ↔
+      (P.indexEquiv (j, (1 : Fin 2))).val ∈
+        finiteQubitDyckWordUPositions word
     rw [hpartner1]
     constructor
     · intro h
