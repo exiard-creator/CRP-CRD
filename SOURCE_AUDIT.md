@@ -10,9 +10,8 @@ applies the minimum principle to the difference equation with source
 `(W.potential - G.potential) * y`.
 
 **Assumptions:** finite vertex type `Fin n`; two existing graph
-structures with the same symmetric nonnegative edge weights (the
-Laplacian component is therefore identical) and respective real
-potentials; fixed real shift `c`; pointwise
+structures with pointwise identical symmetric nonnegative edge
+weights and respective real potentials; fixed real shift `c`; pointwise
 `G.potential i ≤ W.potential i`; `0 < c + G.potential i` at
 every vertex (which implies strict positivity for `W)); a common
 pointwise nonnegative source; and candidate solutions of both
