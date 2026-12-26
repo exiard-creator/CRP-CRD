@@ -5437,7 +5437,7 @@ positive, self-adjoint, or normalized. This is a finite matrix identity;
 it does not assert an infinite-dimensional trace-class result or a
 continuum quantum-channel theorem.
 
-**UNVERIFIED:** proof corrected and pushed to `main` at commit
-`25ee937` following Muse's report of the remaining finite-sum goal.
+**UNVERIFIED:** proof's scalar-sum rewrite corrected and pushed to
+`main` at commit `f9a2db0` following Muse's reported goal orientation.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 rebuild is pending. No local build
 or GitHub Actions were run.
