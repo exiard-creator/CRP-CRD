@@ -1,3 +1,27 @@
+## §16 Proposition 16.3: projector product and range orthogonality (2026-12-26)
+
+Added `finiteCoordinateProjector_comp_eq_zero_iff_ranges_orthogonal`
+to `CRPCRD/FiniteProjectorRangeOrthogonality.lean`. This upgrades
+the equivalent condition stated using vectors of the form `P x` and
+`Q y` to the intrinsic statement that the actual ranges of the two
+linear maps are orthogonal if and only if their product is zero.
+
+**Assumptions:** a finite coordinate type `κ`; two existing
+`FiniteCoordinateProjector κ` structures, each containing a
+complex-linear idempotent map satisfying the stated self-adjointness
+law. No completeness of a projector family, state normalization,
+positivity of a state, or infinite-dimensional Hilbert-space
+assumption is added.
+
+**Scope:** finite complex coordinate spaces and the projector
+criterion in Proposition 16.3 only.
+
+**UNVERIFIED:** code and this audit entry pushed to `main`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module build is pending. No
+local build or GitHub Actions were run.
+
+---
+
 ## §16 Proposition 16.4: unique Pauli-direction coordinates for traceless Hermitian 2×2 matrices (2026-12-26)
 
 Added `tracelessHermitian_twoByTwo_eq_unique_pauliDirection` and
