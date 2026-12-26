@@ -150,6 +150,7 @@ import CRPCRD.FinitePureBranchingBroadcast
 import CRPCRD.FiniteFragmentwiseBroadcast
 import CRPCRD.PurePowerClosureAndFermatBoundary
 import CRPCRD.FiniteTensorCoordinates
+import CRPCRD.FiniteTensorCoordinateEquiv
 import CRPCRD.FiniteQubitPauliTensor
 import CRPCRD.FiniteTwoDimensionalBivectorNoReturn
 import CRPCRD.FiniteTensorCompositionUniversalProperty
