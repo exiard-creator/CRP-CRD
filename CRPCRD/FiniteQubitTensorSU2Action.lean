@@ -367,4 +367,59 @@ theorem finiteQubitStandardPairingSinglet_invariant
         exact hpair _ _
 
 
+
+/-- The unnormalized standard adjacent-pairing singlet has squared
+coordinate norm 2^k: each independent two-qubit pair contributes
+squared norm 2. This is a finite-coordinate normalization identity,
+not a claim about an infinite tensor product. -/
+theorem finiteQubitStandardPairingSinglet_normSq (k : Nat) :
+    (∑ x : FiniteQubitBitString (2 * k),
+      Complex.normSq (finiteQubitStandardPairingSinglet k x)) =
+      2 ^ k := by
+  classical
+  let local : Fin k → Fin 2 → Fin 2 → ℂ :=
+    fun j a b => finiteTwoQubitSU2Singlet (a, b)
+  have hprod (s : Finset (Fin k)) :
+      Complex.normSq (∏ j ∈ s, local j
+        (fun x : FiniteQubitBitString (2 * k) =>
+          x ⟨2 * j.val, by omega⟩)
+        (fun x : FiniteQubitBitString (2 * k) =>
+          x ⟨2 * j.val + 1, by omega⟩)) =
+      ∏ j ∈ s, Complex.normSq (local j
+        (fun x : FiniteQubitBitString (2 * k) =>
+          x ⟨2 * j.val, by omega⟩)
+        (fun x : FiniteQubitBitString (2 * k) =>
+          x ⟨2 * j.val + 1, by omega⟩)) := by
+    induction s using Finset.induction_on with
+    | empty => simp
+    | @insert j s hj ih =>
+        simp only [Finset.prod_insert hj, Complex.normSq_mul, ih]
+  have hcomponent (x : FiniteQubitBitString (2 * k)) :
+      Complex.normSq (finiteQubitStandardPairingSinglet k x) =
+        ∏ j : Fin k, Complex.normSq
+          (finiteTwoQubitSU2Singlet
+            (x ⟨2 * j.val, by omega⟩,
+             x ⟨2 * j.val + 1, by omega⟩)) := by
+    rw [finiteQubitStandardPairingSinglet]
+    simpa [local, finiteTwoQubitSU2Singlet, Prod.ext_iff] using
+      hprod Finset.univ
+  calc
+    (∑ x : FiniteQubitBitString (2 * k),
+        Complex.normSq (finiteQubitStandardPairingSinglet k x)) =
+      ∑ x : FiniteQubitBitString (2 * k),
+        ∏ j : Fin k, Complex.normSq
+          (finiteTwoQubitSU2Singlet
+            (x ⟨2 * j.val, by omega⟩,
+             x ⟨2 * j.val + 1, by omega⟩)) := by
+          apply Finset.sum_congr rfl
+          intro x hx
+          exact hcomponent x
+    _ = ∏ j : Fin k, ∑ a : Fin 2, ∑ b : Fin 2,
+          Complex.normSq (finiteTwoQubitSU2Singlet (a, b)) :=
+        finiteQubitPairing_sum_prod k
+          (fun j a b => Complex.normSq
+            (finiteTwoQubitSU2Singlet (a, b)))
+    _ = 2 ^ k := by
+          simp [finiteTwoQubitSU2Singlet, Fin.sum_univ_succ]
+
 end CRPCRD
