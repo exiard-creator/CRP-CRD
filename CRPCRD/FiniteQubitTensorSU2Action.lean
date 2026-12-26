@@ -377,23 +377,23 @@ theorem finiteQubitStandardPairingSinglet_normSq (k : Nat) :
       Complex.normSq (finiteQubitStandardPairingSinglet k x)) =
       2 ^ k := by
   classical
-  let local : Fin k → Fin 2 → Fin 2 → ℂ :=
-    fun j a b => finiteTwoQubitSU2Singlet (a, b)
-  have hprod (s : Finset (Fin k)) :
-      Complex.normSq (∏ j ∈ s, local j
-        (fun x : FiniteQubitBitString (2 * k) =>
-          x ⟨2 * j.val, by omega⟩)
-        (fun x : FiniteQubitBitString (2 * k) =>
-          x ⟨2 * j.val + 1, by omega⟩)) =
-      ∏ j ∈ s, Complex.normSq (local j
-        (fun x : FiniteQubitBitString (2 * k) =>
-          x ⟨2 * j.val, by omega⟩)
-        (fun x : FiniteQubitBitString (2 * k) =>
-          x ⟨2 * j.val + 1, by omega⟩)) := by
+  have hprod (g : Fin k → ℂ) (s : Finset (Fin k)) :
+      Complex.normSq (∏ j ∈ s, g j) =
+        ∏ j ∈ s, Complex.normSq (g j) := by
     induction s using Finset.induction_on with
     | empty => simp
     | @insert j s hj ih =>
         simp only [Finset.prod_insert hj, Complex.normSq_mul, ih]
+  have hlocal (x : FiniteQubitBitString (2 * k)) (j : Fin k) :
+      (if x ⟨2 * j.val, by omega⟩ =
+          x ⟨2 * j.val + 1, by omega⟩ then 0
+       else if x ⟨2 * j.val, by omega⟩ = 0 then 1 else -1) =
+        finiteTwoQubitSU2Singlet
+          (x ⟨2 * j.val, by omega⟩,
+           x ⟨2 * j.val + 1, by omega⟩) := by
+    fin_cases x ⟨2 * j.val, by omega⟩ <;>
+      fin_cases x ⟨2 * j.val + 1, by omega⟩ <;>
+      simp [finiteTwoQubitSU2Singlet]
   have hcomponent (x : FiniteQubitBitString (2 * k)) :
       Complex.normSq (finiteQubitStandardPairingSinglet k x) =
         ∏ j : Fin k, Complex.normSq
@@ -401,8 +401,13 @@ theorem finiteQubitStandardPairingSinglet_normSq (k : Nat) :
             (x ⟨2 * j.val, by omega⟩,
              x ⟨2 * j.val + 1, by omega⟩)) := by
     rw [finiteQubitStandardPairingSinglet]
-    simpa [local, finiteTwoQubitSU2Singlet, Prod.ext_iff] using
-      hprod Finset.univ
+    have h := hprod
+      (fun j : Fin k =>
+        (if x ⟨2 * j.val, by omega⟩ =
+            x ⟨2 * j.val + 1, by omega⟩ then 0
+         else if x ⟨2 * j.val, by omega⟩ = 0 then 1 else -1))
+      Finset.univ
+    simpa [hlocal] using h
   calc
     (∑ x : FiniteQubitBitString (2 * k),
         Complex.normSq (finiteQubitStandardPairingSinglet k x)) =
