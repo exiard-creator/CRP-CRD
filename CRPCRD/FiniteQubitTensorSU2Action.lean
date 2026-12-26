@@ -425,6 +425,12 @@ theorem finiteQubitStandardPairingSinglet_ne_zero_iff
           x ⟨2 * j.val + 1, by omega⟩ := by
   classical
   simp [finiteQubitStandardPairingSinglet, Finset.prod_ne_zero_iff]
+  constructor
+  · intro h j
+    exact (h j).1
+  · intro h j
+    refine ⟨h j, ?_⟩
+    split <;> norm_num
 
 
 end CRPCRD
