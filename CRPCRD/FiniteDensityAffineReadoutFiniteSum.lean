@@ -239,3 +239,50 @@ theorem finiteDensityDomainAffineReadout_finiteWeightedSum
 end
 
 end CRPCRD
+
+
+/-- An affine readout preserves every normalized nonnegative finite
+weighted mixture indexed by an arbitrary finite type. This removes
+the special `Fin n` indexing restriction by transporting the family
+along a finite equivalence.
+
+**Assumptions:** a finite index type `κ`; nonnegative real weights
+whose finite sum is one; and a density state at each index. The
+readout satisfies the existing binary affine law. -/
+theorem finiteDensityDomainAffineReadout_finiteWeightedMixture
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (R : FiniteDensityDomainAffineReadout ι)
+    (w : κ → ℝ) (ρ : κ → FiniteGeneralDensityState ι)
+    (hw : ∀ k, 0 ≤ w k) (hsum : ∑ k, w k = 1) :
+    R.value (finiteDensityWeightedMixture w ρ hw hsum) =
+      ∑ k, w k * R.value (ρ k) := by
+  classical
+  let e : κ ≃ Fin (Fintype.card κ) := Fintype.equivFin κ
+  let w' : Fin (Fintype.card κ) → ℝ := fun i => w (e.symm i)
+  let ρ' : Fin (Fintype.card κ) → FiniteGeneralDensityState ι :=
+    fun i => ρ (e.symm i)
+  have hw' : ∀ i, 0 ≤ w' i := by
+    intro i
+    exact hw (e.symm i)
+  have hsum' : ∑ i, w' i = 1 := by
+    simpa [w'] using
+      (Equiv.sum_comp e.symm (fun k => w k)).trans hsum
+  have hstate :
+      finiteDensityWeightedMixture w' ρ' hw' hsum' =
+        finiteDensityWeightedMixture w ρ hw hsum := by
+    apply FiniteGeneralDensityState.ext
+    simp only [finiteDensityWeightedMixture, w', ρ']
+    exact Equiv.sum_comp e.symm
+      (fun k => (w k : ℂ) • (ρ k).matrix)
+  have hreadout :=
+    finiteDensityDomainAffineReadout_finiteWeightedSum
+      R (Fintype.card κ) w' ρ' hw' hsum'
+  rw [hstate]
+  calc
+    R.value (finiteDensityWeightedMixture w ρ hw hsum) =
+        ∑ i : Fin (Fintype.card κ), w' i * R.value (ρ' i) :=
+      hreadout
+    _ = ∑ k, w k * R.value (ρ k) := by
+      simpa [w', ρ'] using
+        (Equiv.sum_comp e.symm
+          (fun k => w k * R.value (ρ k)))
