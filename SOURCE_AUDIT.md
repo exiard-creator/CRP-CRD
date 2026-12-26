@@ -1,3 +1,30 @@
+## §12: 有限重み付きグラフ resolvent の順序保存 (2026-12-26)
+
+Added `finiteWeightedGraphP123Laplacian_resolvent_monotone`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. If two
+coordinatewise ordered source fields are used in the same shifted
+finite graph resolvent equation, any corresponding solutions are
+ordered coordinatewise as well. The proof applies the already
+formalized positivity-preservation result to the difference of the
+two solutions.
+
+**Assumptions:** finite vertex set `Fin n`; the existing symmetric,
+nonnegative graph weights; a real shift `c > 0`; two arbitrary real
+solution fields satisfying their respective coordinatewise resolvent
+equations; and the explicit pointwise source order `f i ≤ g i`.
+No connectedness, strict edge-weight lower bound, existence theorem,
+or uniqueness premise is assumed.
+
+**Scope:** order preservation for the finite shifted graph Laplacian
+resolvent only. No infinite-dimensional or continuum comparison
+principle is claimed.
+
+**UNVERIFIED:** code pushed to `main` in commit `5f51df7`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module build is pending. No
+local build or GitHub Actions were run.
+
+---
+
 ## §16 Proposition 16.3: projector product and range orthogonality (2026-12-26)
 
 Added `finiteCoordinateProjector_comp_eq_zero_iff_ranges_orthogonal`
