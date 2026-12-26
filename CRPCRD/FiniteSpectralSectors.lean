@@ -561,6 +561,10 @@ theorem finiteModeCoupling_implicitMidpoint_unique
     rw [hsub]
     unfold finiteModeCoupling
     rw [← Finset.sum_sub_distrib]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
   have hzero :
       ∑ i : Fin n, d i * (∑ j : Fin n, V i j * d j) = 0 := by
     have h := finiteModeCoupling_skew_spectralEnergy_derivative_eq_zero
