@@ -5579,11 +5579,50 @@ theorem finiteQubitDyckWordType_toPerfectPairing_injective
               (j, (0 : Fin 2))) := by
     rw [hp]
   have hU :
-      finiteQubitDyckWordUPositions w.1 =
-        finiteQubitDyckWordUPositions v.1 := by
-    rw [← finiteQubitDyckWordType_toPerfectPairing_leftEndpoints_eq_uPositions k w,
-      ← finiteQubitDyckWordType_toPerfectPairing_leftEndpoints_eq_uPositions k v]
-    exact hleft
+      ∀ n, n ∈ finiteQubitDyckWordUPositions w.1 ↔
+        n ∈ finiteQubitDyckWordUPositions v.1 := by
+    intro n
+    constructor
+    · intro hn
+      have hnBound :
+          n < w.1.toList.length :=
+        finiteQubitListPositionsOf_lt_offset_add_length
+          DyckStep.U 0 w.1.toList n
+          (by simpa [finiteQubitDyckWordUPositions] using hn)
+      have hlen := DyckWord.two_mul_semilength_eq_length (p := w.1)
+      have hnFin : n < 2 * k := by
+        rw [← w.2] at hlen
+        omega
+      have hmem :
+          (⟨n, hnFin⟩ : Fin (2 * k)) ∈
+            {i : Fin (2 * k) |
+              i.val ∈ finiteQubitDyckWordUPositions w.1} := hn
+      rw [← finiteQubitDyckWordType_toPerfectPairing_leftEndpoints_eq_uPositions
+        k w] at hmem
+      rw [hleft] at hmem
+      rw [finiteQubitDyckWordType_toPerfectPairing_leftEndpoints_eq_uPositions
+        k v] at hmem
+      exact hmem
+    · intro hn
+      have hnBound :
+          n < v.1.toList.length :=
+        finiteQubitListPositionsOf_lt_offset_add_length
+          DyckStep.U 0 v.1.toList n
+          (by simpa [finiteQubitDyckWordUPositions] using hn)
+      have hlen := DyckWord.two_mul_semilength_eq_length (p := v.1)
+      have hnFin : n < 2 * k := by
+        rw [← v.2] at hlen
+        omega
+      have hmem :
+          (⟨n, hnFin⟩ : Fin (2 * k)) ∈
+            {i : Fin (2 * k) |
+              i.val ∈ finiteQubitDyckWordUPositions v.1} := hn
+      rw [← finiteQubitDyckWordType_toPerfectPairing_leftEndpoints_eq_uPositions
+        k v] at hmem
+      rw [← hleft] at hmem
+      rw [finiteQubitDyckWordType_toPerfectPairing_leftEndpoints_eq_uPositions
+        k w] at hmem
+      exact hmem
   exact Subtype.ext
     (finiteQubitDyckWord_eq_of_UPositions_eq w.1 v.1
       (w.2.trans v.2.symm) hU)
