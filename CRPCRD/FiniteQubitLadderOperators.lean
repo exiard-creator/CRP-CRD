@@ -2467,7 +2467,7 @@ theorem finiteQubitPerfectPairingSinglet_component_normSq_zero_or_one
       (finiteQubitSiteRelabel (finiteQubitPerfectPairingSiteEquiv P) x)
 
 
-/-- E/-- Exact support criterion for an arbitrary oriented perfect-pairing
+/-- Exact support criterion for an arbitrary oriented perfect-pairing
 singlet: a computational-basis coefficient is nonzero exactly when
 the two bits at the paired endpoints differ, for every pair. -/
 theorem finiteQubitPerfectPairingSinglet_ne_zero_iff
