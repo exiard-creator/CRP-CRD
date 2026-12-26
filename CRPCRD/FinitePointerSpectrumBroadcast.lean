@@ -156,7 +156,7 @@ theorem finiteProductPointer_rankOne_eq_spectralProjector
         finiteProductPointerSpectralProjector, Matrix.vecMulVec_apply,
         Matrix.stdBasisMatrix]
       simp only [Matrix.of_apply]
-      simp
+      simp only [if_pos (by simp)]
       exact hdiag
     · have hvj : v j = 0 := hzero j hjk
       simp only [finiteProductPointerRankOneMatrix,
