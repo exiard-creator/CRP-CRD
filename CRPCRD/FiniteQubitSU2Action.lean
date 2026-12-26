@@ -138,3 +138,51 @@ theorem finiteTwoQubitDiagonalSU2Action_singlet
     ring
 
 end CRPCRD
+
+
+/-! ## Normalized singlet state (Proposition 16.5)
+
+The preceding invariance theorem was stated for the unnormalized
+computational vector. The following finite-coordinate definition
+packages the normalized vector appearing in the paper and records
+both its unit norm and its diagonal SU(2) invariance. The uniqueness
+of the invariant ray is a separate statement and is not claimed here.
+-/
+
+/-- The normalized two-qubit computational singlet. -/
+noncomputable def finiteTwoQubitNormalizedSU2Singlet :
+    FiniteTwoQubitTensorState :=
+  (1 / Real.sqrt 2 : ℝ) • finiteTwoQubitSU2Singlet
+
+/-- The normalized singlet has total squared coordinate norm one. -/
+theorem finiteTwoQubitNormalizedSU2Singlet_normSq :
+    (∑ x : Fin 2 × Fin 2,
+      Complex.normSq (finiteTwoQubitNormalizedSU2Singlet x)) = 1 := by
+  classical
+  have hsqrt : Real.sqrt 2 ≠ 0 :=
+    ne_of_gt (Real.sqrt_pos.2 (by norm_num))
+  have hsquare : Real.sqrt 2 ^ 2 = 2 :=
+    Real.sq_sqrt (by norm_num)
+  simp only [finiteTwoQubitNormalizedSU2Singlet,
+    smul_eq_mul, finiteTwoQubitSU2Singlet]
+  rw [Fintype.sum_prod_type]
+  simp only [Fin.sum_univ_succ]
+  simp [Complex.normSq_mul, Complex.normSq_ofReal]
+  field_simp [hsqrt]
+  nlinarith [hsquare]
+
+/-- The normalized singlet is invariant under the diagonal SU(2)
+action on the two finite qubit factors. -/
+theorem finiteTwoQubitDiagonalSU2Action_normalizedSinglet
+    (U : FiniteQubitSU2) :
+    finiteTwoQubitDiagonalSU2Action U
+        finiteTwoQubitNormalizedSU2Singlet =
+      finiteTwoQubitNormalizedSU2Singlet := by
+  change
+    (Matrix.kronecker
+      (U : Matrix (Fin 2) (Fin 2) ℂ)
+      (U : Matrix (Fin 2) (Fin 2) ℂ)).mulVec
+        ((1 / Real.sqrt 2 : ℝ) • finiteTwoQubitSU2Singlet) =
+      (1 / Real.sqrt 2 : ℝ) • finiteTwoQubitSU2Singlet
+  rw [Matrix.mulVec_smul]
+  rw [finiteTwoQubitDiagonalSU2Action_singlet]
