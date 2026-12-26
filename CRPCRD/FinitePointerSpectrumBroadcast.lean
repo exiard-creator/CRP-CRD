@@ -152,17 +152,21 @@ theorem finiteProductPointer_rankOne_eq_spectralProjector
   · subst i
     by_cases hjk : j = k
     · subst j
-      simp [finiteProductPointerRankOneMatrix,
-        finiteProductPointerSpectralProjector, Matrix.vecMulVec,
-        Matrix.stdBasisMatrix, hdiag]
+      simp only [finiteProductPointerRankOneMatrix,
+        finiteProductPointerSpectralProjector, Matrix.vecMulVec_apply,
+        Matrix.stdBasisMatrix]
+      show v k * star (v k) = 1
+      exact hdiag
     · have hvj : v j = 0 := hzero j hjk
-      simp [finiteProductPointerRankOneMatrix,
-        finiteProductPointerSpectralProjector, Matrix.vecMulVec,
-        Matrix.stdBasisMatrix, hjk, hvj]
+      simp only [finiteProductPointerRankOneMatrix,
+        finiteProductPointerSpectralProjector, Matrix.vecMulVec_apply,
+        Matrix.stdBasisMatrix]
+      simp [hjk, hvj]
   · have hvi : v i = 0 := hzero i hik
-    simp [finiteProductPointerRankOneMatrix,
-      finiteProductPointerSpectralProjector, Matrix.vecMulVec,
-      Matrix.stdBasisMatrix, hik, hvi]
+    simp only [finiteProductPointerRankOneMatrix,
+      finiteProductPointerSpectralProjector, Matrix.vecMulVec_apply,
+      Matrix.stdBasisMatrix]
+    simp [hik, hvi]
 
 /-- Finite controlled evolution data for a nondegenerate diagonal
 observable A and a finite self-adjoint environment coupling B. -/
