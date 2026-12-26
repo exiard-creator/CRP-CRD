@@ -78,3 +78,37 @@ theorem finiteBlock_resolved_no_memory
   ring
 
 end CRPCRD.Omnidirectional
+
+
+/-- Closed finite convolution formula for the causal memory
+accumulator. Each unresolved input at time k is propagated through
+the resolved dynamics for the remaining n-1-k steps. -/
+theorem finiteResolvedMemory_eq_finite_convolution
+    (A B : ℝ) (y : ℕ → ℝ) (n : ℕ) :
+    finiteResolvedMemory A B y n =
+      ∑ k ∈ Finset.range n, A ^ (n - 1 - k) * B * y k := by
+  induction n with
+  | zero =>
+      simp [finiteResolvedMemory]
+  | succ n ih =>
+      rw [finiteResolvedMemory, ih, Finset.sum_range_succ]
+      have hprop :
+          A * (∑ k ∈ Finset.range n,
+              A ^ (n - 1 - k) * B * y k) =
+            ∑ k ∈ Finset.range n,
+              A ^ (n - k) * B * y k := by
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro k hk
+        have hklt : k < n := Finset.mem_range.mp hk
+        have hexp : 1 + (n - 1 - k) = n - k := by omega
+        rw [← pow_succ]
+        rw [hexp]
+      rw [hprop]
+      congr 1
+      apply Finset.sum_congr rfl
+      intro k hk
+      have hklt : k < n := Finset.mem_range.mp hk
+      have hexp : n + 1 - 1 - k = n - k := by omega
+      rw [hexp]
+      ring
