@@ -649,3 +649,48 @@ theorem finiteGeneralKrausInstrumentApply_compose
             apply Finset.sum_congr rfl; intro a _
             apply Finset.sum_congr rfl; intro b _
             simp only [Matrix.conjTranspose_mul, Matrix.mul_assoc]
+
+
+/-- The outcome-selective Kraus map on an arbitrary complex matrix.
+Unlike the density-state wrapper above, this linear map accepts
+unnormalized and non-Hermitian inputs. -/
+def finiteGeneralKrausInstrumentSelectiveApply
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (k : κ) (X : Matrix ι ι ℂ) : Matrix ι ι ℂ :=
+  ∑ a, M.operators k a * X * (M.operators k a)ᴴ
+
+/-- Outcome-resolved sequential composition: selecting outcome k
+of M and then outcome j of N is represented by the paired outcome
+(k,j) of the composite instrument. The identity holds for arbitrary
+complex input matrices, with no positivity or normalization premise. -/
+theorem finiteGeneralKrausInstrumentSelectiveApply_compose
+    {β : Type*} [Fintype β] [DecidableEq β]
+    {γ : Type*} [Fintype γ] [DecidableEq γ]
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (N : FiniteGeneralKrausInstrument (ι := ι) (κ := β) (α := γ))
+    (k : κ) (j : β) (X : Matrix ι ι ℂ) :
+    finiteGeneralKrausInstrumentSelectiveApply
+        (finiteGeneralKrausInstrumentCompose M N) (k, j) X =
+      finiteGeneralKrausInstrumentSelectiveApply N j
+        (finiteGeneralKrausInstrumentSelectiveApply M k X) := by
+  classical
+  unfold finiteGeneralKrausInstrumentSelectiveApply
+    finiteGeneralKrausInstrumentCompose
+  simp only [Fintype.sum_prod_type]
+  calc
+    (∑ b, ∑ a,
+        (N.operators j b * M.operators k a) * X *
+          (N.operators j b * M.operators k a)ᴴ) =
+      ∑ b, N.operators j b *
+        (∑ a, M.operators k a * X *
+          (M.operators k a)ᴴ) * (N.operators j b)ᴴ := by
+            apply Finset.sum_congr rfl
+            intro b _
+            rw [Matrix.mul_sum, Matrix.sum_mul]
+            apply Finset.sum_congr rfl
+            intro a _
+            rw [Matrix.conjTranspose_mul]
+            simp only [Matrix.mul_assoc]
+    _ = finiteGeneralKrausInstrumentSelectiveApply N j
+        (∑ a, M.operators k a * X *
+          (M.operators k a)ᴴ) := rfl
