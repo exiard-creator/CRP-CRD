@@ -3799,10 +3799,13 @@ This is a finite-coordinate operator identity. It does not itself prove the full
 for a finite family of pairwise orthogonal complex coordinate vectors.
 This formalizes the finite-coordinate Pythagorean content of equation
 (169), with pairwise vector orthogonality as an explicit theorem
-hypothesis. It does not claim the separate projector equivalence
-\(P_iP_j=0 \Leftrightarrow \operatorname{Ran}P_i\perp
-\operatorname{Ran}P_j\); that operator-range characterization remains
-open. No projector orthogonality is hidden in a structure or definition.
+hypothesis. `FiniteProjectorRangeOrthogonality.lean` now proves the
+finite-coordinate equivalence in equation (168): for the existing
+self-adjoint coordinate projectors, the product is zero exactly when
+all vectors in their ranges are mutually orthogonal. The converse is
+proved by testing against each coordinate basis vector, so no
+nondegeneracy premise is hidden. These are finite-coordinate results;
+the corresponding arbitrary-Hilbert-space statement is not claimed.
 
 ### §16 Proposition 16.4 — Pauli product identity (2026-12-25)
 
