@@ -223,4 +223,25 @@ theorem finiteTriangleHolonomy_gauge_invariant
   rw [finiteTriangleCurvature_gauge_invariant]
 
 
+/-- Oriented boundary curvature of a tetrahedron, defined as the
+sum of the four triangular face curvatures with compatible boundary
+orientations. -/
+def finiteTetrahedronBoundaryCurvature
+    {V : Type*} (A : V → V → ℝ) (a b c d : V) : ℝ :=
+  finiteTriangleCurvature A a b c +
+    finiteTriangleCurvature A a c d +
+    finiteTriangleCurvature A a d b +
+    finiteTriangleCurvature A b d c
+
+/-- Discrete abelian Bianchi identity on a tetrahedron: the oriented
+curvatures of its four faces sum to zero. Every directed edge occurs
+twice with opposite orientations, so no field equation, gauge choice,
+distinctness assumption, or finiteness premise is needed. -/
+theorem finiteTetrahedronBoundaryCurvature_eq_zero
+    {V : Type*} (A : V → V → ℝ) (a b c d : V) :
+    finiteTetrahedronBoundaryCurvature A a b c d = 0 := by
+  unfold finiteTetrahedronBoundaryCurvature finiteTriangleCurvature
+  ring
+
+
 end CRPCRD
