@@ -5544,9 +5544,6 @@ theorem finiteQubitDyckWordType_toPerfectPairing_injective
     (k : Nat) :
     Function.Injective (finiteQubitDyckWordType_toPerfectPairing k) := by
   intro w v hp
-  exact Subtype.ext
-    (finiteQubitDyckWord_eq_of_UPositions_eq w.1 v.1
-      (w.2.trans v.2.symm) hU)
   have hleft :
       Set.range
           (fun j : Fin k =>
@@ -5563,6 +5560,91 @@ theorem finiteQubitDyckWordType_toPerfectPairing_injective
     rw [← finiteQubitDyckWordType_toPerfectPairing_leftEndpoints_eq_uPositions k w,
       ← finiteQubitDyckWordType_toPerfectPairing_leftEndpoints_eq_uPositions k v]
     exact hleft
+  exact Subtype.ext
+    (finiteQubitDyckWord_eq_of_UPositions_eq w.1 v.1
+      (w.2.trans v.2.symm) hU)
+
+/-- In the recursively selected pairing, the partner-defined
+left endpoints are exactly the U-positions of the source Dyck word. -/
+theorem finiteQubitDyckWordType_toPerfectPairing_partner_left_iff
+    (k : Nat) (w : finiteQubitDyckWordType k)
+    (i : Fin (2 * k)) :
+    i < finiteQubitPerfectPairingPartner
+        (finiteQubitDyckWordType_toPerfectPairing k w) i ↔
+      i.val ∈ finiteQubitDyckWordUPositions w.1 := by
+  obtain ⟨word, hword⟩ := w
+  subst hword
+  classical
+  let p : FiniteQubitDyckPairingPlan word :=
+    Classical.choice (finiteQubitDyckWord_exists_pairingPlan word)
+  let P := finiteQubitDyckWordType_toPerfectPairing k ⟨word, rfl⟩
+  let q := P.indexEquiv.symm i
+  have hi : P.indexEquiv q = i := P.indexEquiv.apply_symm_apply i
+  rcases q with ⟨j, b⟩
+  have hleft := finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_left p j
+  have hright := finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_right p j
+  have hordered := finiteQubitDyckPairingPlan_pairs_ordered p
+  have hpair := hordered
+    ((p.pairs[j.val]'(by
+      rw [finiteQubitDyckPairingPlan_pairs_length]
+      exact j.isLt))
+      (List.get_mem _ _))
+  have hlt :
+      (P.indexEquiv (j, (0 : Fin 2))).val <
+        (P.indexEquiv (j, (1 : Fin 2))).val := by
+    rw [hleft, hright]
+    exact hpair
+  have hset :
+      Set.range (fun l : Fin k => P.indexEquiv (l, (0 : Fin 2))) =
+        {x : Fin (2 * k) |
+          x.val ∈ finiteQubitDyckWordUPositions word} := by
+    simpa [P, finiteQubitDyckWordType_toPerfectPairing] using
+      finiteQubitDyckWordType_toPerfectPairing_leftEndpoints_eq_uPositions
+        k ⟨word, rfl⟩
+  have hright_notU :
+      (P.indexEquiv (j, (1 : Fin 2))).val ∉
+        finiteQubitDyckWordUPositions word := by
+    intro hu
+    have hmem : P.indexEquiv (j, (1 : Fin 2)) ∈
+        Set.range (fun l : Fin k => P.indexEquiv (l, (0 : Fin 2))) := by
+      rw [hset]
+      exact hu
+    obtain ⟨l, hl⟩ := hmem
+    have heq :
+        P.indexEquiv (j, (1 : Fin 2)) =
+          P.indexEquiv (l, (0 : Fin 2)) := hl
+    have hcoord := P.indexEquiv.injective heq
+    have hbits : (1 : Fin 2) = 0 := congrArg Prod.snd hcoord
+    norm_num at hbits
+  have hpartner0 :
+      finiteQubitPerfectPairingPartner P
+          (P.indexEquiv (j, (0 : Fin 2))) =
+        P.indexEquiv (j, (1 : Fin 2)) := by
+    simp [finiteQubitPerfectPairingPartner]
+  have hpartner1 :
+      finiteQubitPerfectPairingPartner P
+          (P.indexEquiv (j, (1 : Fin 2))) =
+        P.indexEquiv (j, (0 : Fin 2)) := by
+    simp [finiteQubitPerfectPairingPartner]
+  have hUleft :
+      (P.indexEquiv (j, (0 : Fin 2))).val ∈
+        finiteQubitDyckWordUPositions word := by
+    rw [hset]
+    exact ⟨j, rfl⟩
+  fin_cases b
+  · rw [← hi, hpartner0]
+    constructor
+    · intro _
+      exact hUleft
+    · intro _
+      exact Fin.lt_iff_val_lt_val.mpr hlt
+  · rw [← hi, hpartner1]
+    constructor
+    · intro h
+      exact False.elim (not_lt_of_ge (le_of_lt hlt)
+        (Fin.lt_iff_val_lt_val.mp h))
+    · intro hu
+      exact False.elim (hright_notU hu)
 
 /-- The prefix-profile map is injective on the concrete image family.
 For each member of the image, choose a Dyck-word representative;
@@ -5582,13 +5664,32 @@ theorem finiteQubitDyckPlanPairingSet_profile_injective
   obtain ⟨v, hv, hQv⟩ := Finset.mem_image.mp hQ
   have hleft :=
     finiteQubitPerfectPairing_leftEndpoints_eq_of_profile_eq P Q hprofile
+  have hleft' : ∀ i : Fin (2 * k),
+      i < finiteQubitPerfectPairingPartner P i ↔
+        i < finiteQubitPerfectPairingPartner Q i := by
+    intro i
+    exact Set.ext_iff.mp hleft i
   have hU :
       finiteQubitDyckWordUPositions w.1 =
         finiteQubitDyckWordUPositions v.1 := by
-    rw [← finiteQubitDyckWordType_toPerfectPairing_leftEndpoints_eq_uPositions k w,
-      ← finiteQubitDyckWordType_toPerfectPairing_leftEndpoints_eq_uPositions k v]
-    rw [hPw, hQv] at hleft
-    exact hleft
+    ext n
+    constructor
+    · intro hn
+      have hn' := (finiteQubitDyckWordType_toPerfectPairing_partner_left_iff
+        k w ⟨n, by
+          have := w.2
+          omega⟩).mpr hn
+      have hq := (hleft' (⟨n, by omega⟩ : Fin (2 * k))).mp hn'
+      exact (finiteQubitDyckWordType_toPerfectPairing_partner_left_iff
+        k v ⟨n, by omega⟩).mp hq
+    · intro hn
+      have hn' := (finiteQubitDyckWordType_toPerfectPairing_partner_left_iff
+        k v ⟨n, by
+          have := v.2
+          omega⟩).mpr hn
+      have hq := (hleft' (⟨n, by omega⟩ : Fin (2 * k))).mpr hn'
+      exact (finiteQubitDyckWordType_toPerfectPairing_partner_left_iff
+        k w ⟨n, by omega⟩).mp hq
   have hwv : w = v :=
     Subtype.ext (finiteQubitDyckWord_eq_of_UPositions_eq
       w.1 v.1 (w.2.trans v.2.symm) hU)
