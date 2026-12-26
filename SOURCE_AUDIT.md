@@ -1,3 +1,28 @@
+## §13 classification: finite coordinate-rotation obstruction for n ≥ 5 (2026-12-26)
+
+Added
+`finiteDimensional_alternating_equivariant_return_eq_zero_of_five_le`
+to `CRPCRD/FiniteGeneralDimensionalBivectorNoReturn.lean`. For every
+finite (n\ge5), it proves that an alternating bilinear map
+`T : (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ)`
+is zero when it is equivariant under each explicitly defined
+coordinate-plane quarter-turn. The proof reuses the established
+finite stabilizer argument for (n\ge4); the extra two complementary
+axes needed by that argument are available in all these dimensions.
+
+**Scope:** the equivariance premise is only for the finite family of
+coordinate-plane quarter-turns indexed by distinct coordinate axes.
+The theorem does not state equivariance under arbitrary rotations,
+does not formalize the full abstract (SO(n))-representation
+classification, and does not add any physical premise absent from
+the paper. It is a finite coordinate-algebraic obstruction matching
+the vanishing direction of the §13 classification.
+
+**UNVERIFIED:** Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
+No GitHub Actions were run.
+
+---
+
 ## Proposition 20.2: finite seven-dimensional algebraic exclusion (2026-12-26)
 
 Added `CRPCRD/FiniteProposition20_2SevenDimensional.lean` and imported
