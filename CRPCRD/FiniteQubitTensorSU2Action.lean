@@ -386,7 +386,7 @@ theorem finiteQubitStandardPairingSinglet_component_normSq_zero_or_one
     | empty => simp
     | @insert j s hj ih =>
         have h := hg j
-        have hs := ih hg
+        have hs := ih
         simp only [Finset.prod_insert hj, Complex.normSq_mul]
         rcases h with h | h <;> rcases hs with hs | hs <;>
           simp [h, hs]
