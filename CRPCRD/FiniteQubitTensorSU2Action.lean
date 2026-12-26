@@ -403,13 +403,7 @@ theorem finiteQubitStandardPairingSinglet_component_normSq_zero_or_one
     generalize hb : x ⟨2 * j.val + 1, by omega⟩ = b
     fin_cases a <;> fin_cases b <;>
       simp [ha, hb, Complex.normSq_ofReal]
-  show (∑ x : FiniteQubitBitString (2 * k),
-      Complex.normSq
-        (∏ j : Fin k,
-          (if x ⟨2 * j.val, by omega⟩ =
-              x ⟨2 * j.val + 1, by omega⟩ then (0 : ℂ)
-           else if x ⟨2 * j.val, by omega⟩ = 0 then 1 else -1))) =
-    (2 : ℝ) ^ k
+  rw [finiteQubitStandardPairingSinglet]
   exact hprod
     (fun j =>
       if x ⟨2 * j.val, by omega⟩ =
@@ -457,7 +451,13 @@ theorem finiteQubitStandardPairingSinglet_sum_normSq
     | empty => simp
     | @insert j s hj ih =>
         simp only [Finset.prod_insert hj, Complex.normSq_mul, ih]
-  rw [finiteQubitStandardPairingSinglet]
+  show (∑ x : FiniteQubitBitString (2 * k),
+      Complex.normSq
+        (∏ j : Fin k,
+          (if x ⟨2 * j.val, by omega⟩ =
+              x ⟨2 * j.val + 1, by omega⟩ then (0 : ℂ)
+           else if x ⟨2 * j.val, by omega⟩ = 0 then 1 else -1))) =
+    (2 : ℝ) ^ k
   calc
     (∑ x : FiniteQubitBitString (2 * k),
         Complex.normSq
