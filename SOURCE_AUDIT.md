@@ -1,3 +1,33 @@
+## §8.21: 有限部分トレースによる保持系の局所期待値保存 (2026-12-26)
+
+Added `finiteGeneralPartialTraceRight_local_expectation` to
+`CRPCRD/FiniteGeneralPartialTrace.lean`. For any finite complex
+matrix (M) on a retained/discarded product and any observable
+matrix (L) acting only on the retained factor, the theorem proves
+[
+operatorname{Tr}(L,operatorname{Tr}_D M)
+=
+operatorname{Tr}((Lotimes I_D)M).
+]
+Thus the reduced matrix reproduces every retained-subsystem
+expectation trace, not merely the total trace.
+
+**Assumptions:** finite coordinate types for both factors and
+arbitrary complex matrices (L,M). No positivity, Hermiticity,
+normalization, or product-state assumption is required. The proof
+uses the established finite partial-trace bimodule identity and
+trace preservation.
+
+**Scope:** finite matrix partial trace only; no infinite-dimensional
+trace-class or operator-algebra extension is claimed.
+
+**UNVERIFIED:** code pushed to `main` in commit
+`e11a836` (module documentation follow-up `6386101`).
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## §8: 上から抑えられた有限 Lüders 効果の確率上界 (2026-12-26)
 
 Added `finiteGeneralLudersOutcomeProbability_le_one` to
