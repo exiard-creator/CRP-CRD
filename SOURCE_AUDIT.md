@@ -8066,3 +8066,32 @@ converse or the equivalence.
 **UNVERIFIED:** code commit `d5e7527` and this audit entry are pushed
 to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
 No local build or GitHub Actions were run.
+
+
+## 有限 Gaussian 情報作用素の逆共分散正定値性 (2026-12-27)
+
+Added `finiteRayGaussianCovariance_positiveDefinite` to
+`CRPCRD/FiniteMultiviewRayReconstruction.lean`. The inverse of a
+strictly positive finite information operator has a strictly positive
+quadratic form on every nonzero displacement. This establishes the
+positive-definiteness property of the algebraic covariance operator,
+in addition to its already formalized inverse and self-adjointness
+identities.
+
+**Assumptions:** the finite real vector space `Vec3`; a linear map
+`H : Vec3 →ₗ[ℝ] Vec3`; and strict positivity
+`0 < dot3 (H e) e` for every nonzero `e`. No separate
+self-adjointness premise is needed for this quadratic-form conclusion.
+The result concerns the inverse-information operator only; it does
+not derive a Gaussian likelihood, a probability density, or
+statistical independence.
+
+**Duplicate check:** searched the exact declaration name and semantic
+variants for positive definiteness of the inverse information /
+finite Gaussian covariance operator. Existing declarations prove
+the inverse identities and self-adjointness, but no equivalent
+strictly-positive covariance quadratic-form theorem was found.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
