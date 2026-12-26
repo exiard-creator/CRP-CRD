@@ -5479,15 +5479,19 @@ theorem finiteQubitPerfectPairingSinglet_basis_of_catalan
       simpa [v, incl, Function.comp_def,
         Submodule.subtype_apply] using hli0)
   have hspan : Submodule.span ℂ (Set.range v) = ⊤ :=
-    Submodule.eq_top_of_finrank_eq (calc
-      Module.finrank ℂ (Submodule.span ℂ (Set.range v)) =
-          Fintype.card {P // P ∈ S} := finrank_span_eq_card hli
-      _ = S.card := by simp
-      _ = catalan k := hcard
-      _ = Fintype.card (finiteQubitDyckWordType k) := by
-        rw [finiteQubitDyckWordType_card]
-      _ = Module.finrank ℂ (finiteQubitMiddleWeightInfinitesimalInvariantSubspace k) :=
-        finiteQubitDyckWordType_card_eq_middleInvariant_finrank k hk)
+    Submodule.eq_top_of_finrank_eq
+      (K := ℂ)
+      (V := finiteQubitMiddleWeightInfinitesimalInvariantSubspace k)
+      (S := Submodule.span ℂ (Set.range v))
+      (calc
+        Module.finrank ℂ (Submodule.span ℂ (Set.range v)) =
+            Fintype.card {P // P ∈ S} := finrank_span_eq_card hli
+        _ = S.card := by simp
+        _ = catalan k := hcard
+        _ = Fintype.card (finiteQubitDyckWordType k) := by
+          rw [finiteQubitDyckWordType_card]
+        _ = Module.finrank ℂ (finiteQubitMiddleWeightInfinitesimalInvariantSubspace k) :=
+          finiteQubitDyckWordType_card_eq_middleInvariant_finrank k hk)
   exact ⟨hli, hspan⟩
 
 
