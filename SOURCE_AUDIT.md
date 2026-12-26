@@ -9523,6 +9523,35 @@ detailed balance. The newly verified
 characterizes reversibility but does not state stationarity.
 No equivalent declaration was found.
 
-**UNVERIFIED:** code commit `5067bf7` and this audit entry are
+**VERIFIED:** Muse confirmed commit `67403bb` passed
+`CRPCRD.FiniteStochasticEvolution` with exit 0 and zero errors,
+and the full repository build succeeded.
+
+
+## 有限可逆確率核の Dirichlet エネルギー恒等式 (2026-12-27)
+
+Added `finiteStochasticKernelDetailedBalance_dirichletForm_identity`
+to `CRPCRD/FiniteStochasticEvolution.lean`. It identifies twice
+the weighted quadratic form of identity minus the backward Markov
+operator with the finite sum of squared pairwise observable
+differences weighted by the reversible transition flow. This is the
+finite Dirichlet-form identity underlying spectral-gap and
+dissipation estimates.
+
+**Assumptions:** finite state space `Fin n`; the existing
+column-stochastic kernel; arbitrary real reference weights `π`;
+and detailed balance `πⱼ Kᵢⱼ = πᵢ Kⱼᵢ`. No normalization,
+nonnegativity, strict positivity, irreducibility, or aperiodicity
+assumption is required for the algebraic identity. The theorem is
+finite and discrete only.
+
+**Duplicate check:** searched the exact proposed declaration name,
+`finiteWeightedDirichletEnergy`, and semantic variants for the
+reversible finite Markov-chain Dirichlet identity. No equivalent
+declaration was found. The existing graph Schrödinger energy
+identities concern weighted graph Laplacians, not the detailed-
+balance observable form of a column-stochastic kernel.
+
+**UNVERIFIED:** code commit `4163b98` and this audit entry are
 pushed to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
 pending. No local build or GitHub Actions were run.
