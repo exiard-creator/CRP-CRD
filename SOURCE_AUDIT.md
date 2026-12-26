@@ -4505,3 +4505,37 @@ comparison. It does **not** yet prove equality of the pairing's
 prefix profile, nor injectivity of the chosen map. The declaration is
 **UNVERIFIED** pending Muse's Lean 4.19.0 / Mathlib 4.19.0 build.
 No GitHub Actions were run.
+
+
+## §16 concrete Catalan noncrossing-singlet basis (2026-12-26)
+
+The concrete family
+`finiteQubitDyckPlanPairingSet k` is now connected to the
+conditional singlet-basis criterion. The chosen Dyck-word-to-pairing
+map is injective (Muse verified the supporting injectivity/profile
+proofs at commit `0ffce40`), so the image family has exactly
+`catalan k` members. The recursive pairing-plan theorem
+`finiteQubitDyckPairingPlan_toPerfectPairing_noncrossing` supplies
+noncrossing for each chosen pairing; the new transfer theorem
+`finiteQubitDyckPlanPairingSet_noncrossing` establishes it for every
+member of the image set. The existing concrete profile-injectivity
+theorem supplies the remaining triangular-independence hypothesis.
+
+The new theorem
+`finiteQubitDyckPlanPairingSet_singlet_basis` applies
+`finiteQubitPerfectPairingSinglet_basis_of_catalan` with all three
+conditions discharged. Its conclusion is the two basis conditions:
+the singlet family is linearly independent, and its span is the whole
+finite middle-weight infinitesimal-invariant subspace
+(the common kernel of E, F, and H). The source module's scope note has
+been updated accordingly.
+
+**UNVERIFIED:** the new chosen-map noncrossing transfer, concrete
+family noncrossing theorem, concrete basis theorem, and source-audit
+update have been pushed but have not yet been built by Muse. No local
+build or GitHub Actions were run. This does not identify the E/F/H
+common kernel with the fixed-vector subspace of the full SU(2) group
+action; the Lie-algebra-to-group integration step and any broader
+Clebsch–Gordan classification remain open. This is a finite
+representation-theoretic extension, not a claim that the paper states
+a general (2k)-qubit Catalan basis theorem.
