@@ -4783,10 +4783,13 @@ theorem finiteQubitDyckWord_mem_UPositions_iff
     (w : DyckWord) (i : Nat) (hi : i < w.toList.length) :
     i ∈ finiteQubitDyckWordUPositions w ↔
       w.toList[i] = DyckStep.U := by
+  revert hi
   induction hlist : w.toList generalizing i with
   | nil =>
+      intro hi
       simp at hi
   | cons a xs ih =>
+      intro hi
       cases i with
       | zero =>
           simp [finiteQubitDyckWordUPositions,
@@ -4806,7 +4809,7 @@ theorem finiteQubitDyckWord_eq_of_UPositions_eq
     (hU : finiteQubitDyckWordUPositions w =
       finiteQubitDyckWordUPositions v) :
     w = v := by
-  apply Subtype.ext
+  ext1
   apply List.ext_get
   · have hw := DyckWord.two_mul_semilength_eq_length (p := w)
     have hv := DyckWord.two_mul_semilength_eq_length (p := v)
