@@ -142,19 +142,19 @@ theorem finiteQubitPauliX_mul_Y
       by_cases hj : j = site
       · subst j
         simp [Function.update_apply, h]
-      · simp [Function.update_apply, hj, hj.symm]
+      · simp [Function.update_apply, hj, Ne.symm hj]
     simp [finiteQubitPauliX, finiteQubitPauliY,
       finiteQubitPauliZ, h, hupdate, Function.update_self,
-      Complex.I_mul_I]
+      Complex.I_mul_I] <;> ring
   · have hupdate : Function.update x site false = x := by
       funext j
       by_cases hj : j = site
       · subst j
         simp [Function.update_apply, h]
-      · simp [Function.update_apply, hj, hj.symm]
+      · simp [Function.update_apply, hj, Ne.symm hj]
     simp [finiteQubitPauliX, finiteQubitPauliY,
       finiteQubitPauliZ, h, hupdate, Function.update_self,
-      Complex.I_mul_I]
+      Complex.I_mul_I] <;> ring
 
 /-- The ordered product Y Z at one site is i X. -/
 theorem finiteQubitPauliY_mul_Z
@@ -168,19 +168,19 @@ theorem finiteQubitPauliY_mul_Z
       by_cases hj : j = site
       · subst j
         simp [Function.update_apply, h]
-      · simp [Function.update_apply, hj, hj.symm]
+      · simp [Function.update_apply, hj, Ne.symm hj]
     simp [finiteQubitPauliX, finiteQubitPauliY,
       finiteQubitPauliZ, h, hupdate, Function.update_self,
-      Complex.I_mul_I]
+      Complex.I_mul_I] <;> ring
   · have hupdate : Function.update x site false = x := by
       funext j
       by_cases hj : j = site
       · subst j
         simp [Function.update_apply, h]
-      · simp [Function.update_apply, hj, hj.symm]
+      · simp [Function.update_apply, hj, Ne.symm hj]
     simp [finiteQubitPauliX, finiteQubitPauliY,
       finiteQubitPauliZ, h, hupdate, Function.update_self,
-      Complex.I_mul_I]
+      Complex.I_mul_I] <;> ring
 
 /-- The ordered product Z X at one site is i Y. -/
 theorem finiteQubitPauliZ_mul_X
@@ -194,18 +194,18 @@ theorem finiteQubitPauliZ_mul_X
       by_cases hj : j = site
       · subst j
         simp [Function.update_apply, h]
-      · simp [Function.update_apply, hj, hj.symm]
+      · simp [Function.update_apply, hj, Ne.symm hj]
     simp [finiteQubitPauliX, finiteQubitPauliY,
       finiteQubitPauliZ, h, hupdate, Function.update_self,
-      Complex.I_mul_I]
+      Complex.I_mul_I] <;> ring
   · have hupdate : Function.update x site false = x := by
       funext j
       by_cases hj : j = site
       · subst j
         simp [Function.update_apply, h]
-      · simp [Function.update_apply, hj, hj.symm]
+      · simp [Function.update_apply, hj, Ne.symm hj]
     simp [finiteQubitPauliX, finiteQubitPauliY,
       finiteQubitPauliZ, h, hupdate, Function.update_self,
-      Complex.I_mul_I]
+      Complex.I_mul_I] <;> ring
 
 end CRPCRD
