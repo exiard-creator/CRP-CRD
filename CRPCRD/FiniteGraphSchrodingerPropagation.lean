@@ -1198,9 +1198,6 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_pos_of_connected
   by_contra hnot
   have hxi : x i = 0 := by
     have hnonneg := hxnonneg i
-    have hnotle : ¬ x i ≤ 0 := by
-      intro hle
-      exact hnot (not_lt.mpr hle)
     exact le_antisymm (le_of_not_gt hnot) hnonneg
   obtain ⟨j, hj⟩ := hsource
   have hzeroj : x j = 0 :=
