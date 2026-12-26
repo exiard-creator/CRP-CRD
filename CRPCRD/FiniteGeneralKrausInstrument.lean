@@ -562,20 +562,32 @@ def finiteGeneralKrausInstrumentCompose
   operators := fun q r => N.operators q.2 r.2 * M.operators q.1 r.1
   completeness := by
     classical
-    simp only [Finset.sum_product]
-    simp_rw [Matrix.conjTranspose_mul, Matrix.mul_assoc]
+    simp only [Fintype.sum_prod_type]
     calc
       (∑ k, ∑ j, ∑ a, ∑ b,
+          (N.operators j b * M.operators k a)ᴴ *
+            (N.operators j b * M.operators k a)) =
+        ∑ k, ∑ j, ∑ a, ∑ b,
           (M.operators k a)ᴴ *
             ((N.operators j b)ᴴ * N.operators j b) *
-            M.operators k a) =
+            M.operators k a := by
+              apply Finset.sum_congr rfl; intro k _
+              apply Finset.sum_congr rfl; intro j _
+              apply Finset.sum_congr rfl; intro a _
+              apply Finset.sum_congr rfl; intro b _
+              rw [Matrix.conjTranspose_mul]
+              simp only [Matrix.mul_assoc]
+      _ =
         ∑ k, ∑ a,
           (M.operators k a)ᴴ *
             (∑ j, ∑ b,
               (N.operators j b)ᴴ * N.operators j b) *
             M.operators k a := by
               simp_rw [← Matrix.sum_mul, ← Matrix.mul_sum]
-              simp [Matrix.mul_assoc]
+              apply Finset.sum_congr rfl; intro k _
+              rw [Finset.sum_comm]
+              apply Finset.sum_congr rfl; intro a _
+              rw [← Matrix.sum_mul, ← Matrix.mul_sum]
       _ = ∑ k, ∑ a,
           (M.operators k a)ᴴ * (1 : Matrix ι ι ℂ) *
             M.operators k a := by rw [N.completeness]
