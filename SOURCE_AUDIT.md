@@ -4056,3 +4056,60 @@ infinite-dimensional trace-class result.
 
 The new declarations are **UNVERIFIED** pending the user's Lean 4.19.0 /
 Mathlib 4.19.0 build. No GitHub Actions were run.
+
+
+## Current finite-code reconciliation and pairing-singlet invariant subspace (2026-12-26)
+
+This entry supersedes stale remaining-gap labels in older audit
+paragraphs where the current code already contains a finite derivation.
+
+- **Proposition 8.23, rank-one pointer classification:** the finite
+  classification is implemented in
+  `FinitePointerSpectrumBroadcast.lean` by
+  `finiteProductPointer_rankOne_offDiagonal_zero`,
+  `finiteProductPointer_rankOne_support_subsingleton`, and
+  `finiteProductPointer_rankOne_exists_unique_coordinate`. The
+  arbitrary bounded-operator spectral theorem is not claimed.
+- **Proposition 8.23, controlled exponential:** the finite matrix
+  exponential/block-propagator identity is derived in
+  `FiniteControlledInteractionExponential.lean` by
+  `finiteControlledInteractionGenerator_eq_blockDiagonal` and
+  `finiteControlledInteraction_exponential_eq_blockPropagator`.
+  The same module derives Hermiticity of the interaction Hamiltonian,
+  skew-Hermiticity of the generator, and unitarity of the finite
+  propagator. Therefore the finite controlled-exponential identity is
+  implemented, not an outstanding gap. Separately,
+  `FinitePointerSpectrumBroadcast.lean` retains a data structure whose
+  `conditional_formula` field is an input premise; that field alone is
+  not a derivation. No continuous functional calculus or
+  infinite-dimensional propagator result is claimed.
+- **Theorem 8.21 / Proposition 8.29 finite branching:**
+  `FiniteMultiBranchDecoherence.lean` proves finite pure-branch overlap
+  factorization and orthogonal-record decoherence, while
+  `FinitePureBranchingBroadcast.lean` derives the pure and common-retained-
+  record classical-mixture partial-trace formulas, positivity, and
+  trace-one. The unrestricted mixed-state partial trace and the fully
+  general observer-consensus formulation remain outside these finite
+  constructions.
+- **§16 pairing singlets:**
+  `FiniteQubitLadderOperators.lean` already proves that every labelled
+  perfect-pairing singlet is in the middle-weight layer and is
+  separately annihilated by E, F, and H. The new theorem
+  `finiteQubitPerfectPairingSinglet_mem_middleWeightInfinitesimalInvariant`
+  packages these three results as membership in the finite
+  infinitesimal-invariant subspace. This is a finite algebraic
+  membership result. It does not complete the unconditional Catalan
+  noncrossing-singlet family/basis theorem: injectivity of the concrete
+  Dyck-plan-to-family map, unconditional profile separation, and the
+  resulting basis identification remain open. The general
+  Clebsch--Gordan decomposition also remains open.
+- **§16 mixed-state and tensor scope:** the finite tensor-coordinate
+  equivalence, algebraic universal property, finite mixed-instrument
+  results, and finite spectrum-broadcast constructions remain finite
+  results only. Hilbert completion, infinite-dimensional dilation,
+  trace-class partial trace, and continuous spectrum-broadcast claims
+  are not inferred from them.
+
+The new pairing-singlet membership theorem is **UNVERIFIED** pending
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build. No local build or GitHub
+Actions were run.
