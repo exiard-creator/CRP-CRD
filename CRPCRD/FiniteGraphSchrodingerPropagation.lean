@@ -886,4 +886,58 @@ theorem finiteWeightedGraphP123Laplacian_maximum_principle
   exact hedge j hpos
 
 
+/-- A quantitative pinned Poincare estimate for a complete finite
+weighted graph. If every off-diagonal coupling is bounded below by
+a common positive constant, then the Dirichlet energy controls the
+squared deviation from the value at any chosen anchor vertex.
+The estimate is finite and discrete; it assumes a uniform complete-
+graph lower bound and does not assert a spectral-gap estimate for
+arbitrary sparse graphs. -/
+theorem finiteWeightedGraphP123Laplacian_pinned_coercivity
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (κ₀ : ℝ) (hκ₀ : 0 < κ₀)
+    (hmin : ∀ i j : Fin n, i ≠ j → κ₀ ≤ G.kappa i j)
+    (x : Fin n → ℝ) (a : Fin n) :
+    (κ₀ / 2) * (∑ i, (x i - x a) ^ 2) ≤
+      ∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i := by
+  rw [finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy]
+  have hpoint (i j : Fin n) :
+      κ₀ * (x i - x j) ^ 2 ≤
+        G.kappa i j * (x i - x j) ^ 2 := by
+    by_cases hij : i = j
+    · subst j
+      simp
+    · exact mul_le_mul_of_nonneg_right
+        (hmin i j hij) (sq_nonneg (x i - x j))
+  have hanchor :
+      (∑ i, κ₀ * (x i - x a) ^ 2) ≤
+        ∑ i, ∑ j, κ₀ * (x i - x j) ^ 2 := by
+    apply Finset.sum_le_sum
+    intro i hi
+    calc
+      κ₀ * (x i - x a) ^ 2 =
+          (fun j : Fin n => κ₀ * (x i - x j) ^ 2) a := rfl
+      _ ≤ ∑ j, κ₀ * (x i - x j) ^ 2 :=
+        Finset.single_le_sum
+          (fun j hj => mul_nonneg (le_of_lt hκ₀) (sq_nonneg (x i - x j)))
+          (Finset.mem_univ a)
+  have hweights :
+      (∑ i, ∑ j, κ₀ * (x i - x j) ^ 2) ≤
+        ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+    apply Finset.sum_le_sum
+    intro i hi
+    apply Finset.sum_le_sum
+    intro j hj
+    exact hpoint i j
+  have hbound := le_trans hanchor hweights
+  calc
+    (κ₀ / 2) * (∑ i, (x i - x a) ^ 2) =
+        (1 / 2 : ℝ) * (∑ i, κ₀ * (x i - x a) ^ 2) := by
+          rw [Finset.mul_sum]
+          ring
+    _ ≤ (1 / 2 : ℝ) *
+        (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) :=
+      mul_le_mul_of_nonneg_left hbound (by norm_num)
+
+
 end CRPCRD
