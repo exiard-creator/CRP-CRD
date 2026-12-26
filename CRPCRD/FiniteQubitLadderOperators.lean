@@ -5538,7 +5538,8 @@ theorem finiteQubitDyckWordType_toPerfectPairing_leftEndpoints_eq_uPositions
 
 /-- The chosen Dyck-word-to-pairing map is injective: equality of
 pairings gives equality of their left-endpoint sets, hence equality of
-the source words' U-position sets. -/
+the source words' U-position sets.
+UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0 build. -/
 theorem finiteQubitDyckWordType_toPerfectPairing_injective
     (k : Nat) :
     Function.Injective (finiteQubitDyckWordType_toPerfectPairing k) := by
