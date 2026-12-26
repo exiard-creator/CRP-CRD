@@ -1,3 +1,32 @@
+## §8 / Proposition 8.21: general finite product-branch coherence under partial trace (2026-12-26)
+
+Muse confirmed the finite partial-trace adjoint theorem at commit
+`5fca36d` (module `CRPCRD.FiniteGeneralPartialTrace`, exit 0,
+zero errors).
+
+Added `finiteGeneralPartialTraceRight_product_outer` to
+`CRPCRD/FiniteGeneralPartialTrace.lean`. For arbitrary finite
+coordinate types A and D and arbitrary retained vectors x,y and
+discarded record vectors e,f, the partial trace of the factorized
+off-diagonal rank-one operator equals the retained rank-one operator
+multiplied by the finite record overlap
+`∑ z, e z * star (f z)`. Thus orthogonal discarded records force
+the reduced off-diagonal operator to vanish.
+
+**Assumptions:** only finite index types and complex coordinate
+vectors; no normalization or orthogonality is needed for the identity
+itself. Orthogonality is needed only to infer zero coherence. This
+extends the finite product-branch decoherence calculation to arbitrary
+finite retained and discarded coordinate sets; it is not a theorem
+for arbitrary entangled pure states or infinite-dimensional
+trace-class operators.
+
+**UNVERIFIED:** the new declaration was pushed in code commit
+`0f0dd7e`; Lean 4.19.0 / Mathlib 4.19.0 verification is pending.
+No local build or GitHub Actions were run.
+
+---
+
 ## §8: adjoint preservation by the general finite partial trace (2026-12-26)
 
 Muse confirmed `finiteGeneralPartialTraceRight_prod` in
@@ -1025,12 +1054,13 @@ infinite-dimensional or continuous theorem.
   The finite matrix proofs do not imply an infinite-dimensional
   trace-class theorem.
 - Proposition 8.21: FiniteDecoherence.lean formalizes the
-  two-branch finite model. It proves that reduced off-diagonal
-  coherence factors by the apparatus-record overlap, gives a
-  quantitative suppression bound and exact orthogonal-record
-  cancellation, and preserves the total correlated branch norm for
-  normalized apparatus states. General partial-trace formalization
-  remains unproved.
+  two-branch finite model, and FiniteMultiBranchDecoherence.lean
+  treats arbitrary finite branch and apparatus-coordinate types.
+  The general finite matrix partial trace is formalized in
+  FiniteGeneralPartialTrace.lean, including positivity, trace
+  preservation, adjoint preservation, tensor-factor composition,
+  and the product-outer-operator overlap formula. Infinite-dimensional
+  trace-class and continuous extensions remain unformalized.
 - Theorem 8.22: FinitePointerCommutant.lean proves the finite
   algebraic commutant criterion for an idempotent pointer projector.
   The equivalence with invariance under the full continuous-time
