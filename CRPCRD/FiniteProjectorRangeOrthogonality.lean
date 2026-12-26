@@ -48,16 +48,15 @@ theorem finiteCoordinateProjector_comp_eq_zero_iff_range_orthogonal
       simpa using h'
     simp [hzero, finiteComplexCoordinateInner]
   · intro h
-    ext y
+    apply LinearMap.ext
+    intro y
     funext i
     have hcoord :
         finiteComplexCoordinateInner
-          (finiteCoordinateBasisVector i)
-          (P.map (Q.map (finiteCoordinateBasisVector y))) = 0 := by
+          (finiteCoordinateBasisVector i) (P.map (Q.map y)) = 0 := by
       rw [← P.selfAdjoint]
-      exact h (finiteCoordinateBasisVector i)
-        (Q.map (finiteCoordinateBasisVector y))
+      exact h (finiteCoordinateBasisVector i) (Q.map y)
     rw [finiteComplexCoordinateInner_basis_left] at hcoord
-    simpa [finiteCoordinateBasisVector] using hcoord
+    exact hcoord
 
 end CRPCRD
