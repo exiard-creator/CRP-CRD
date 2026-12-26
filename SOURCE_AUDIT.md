@@ -1,3 +1,36 @@
+## 有限 Schrödinger resolvent の Green 相反性 (2026-12-27)
+
+Added `finiteWeightedGraphP123Schrodinger_resolvent_reciprocity` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. If two real fields
+solve the same finite weighted-graph Schrödinger operator equation
+with respective sources f and g, then the cross pairings agree:
+`Σᵢ yᵢ fᵢ = Σᵢ xᵢ gᵢ`. The proof combines the existing symmetric
+bilinear Dirichlet-form identity with commutativity of the on-site
+potential terms. This is a source/solution reciprocity law, not
+merely the quadratic energy identity for one solution.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric
+weighted-graph structure and its fixed real on-site potential; a
+common real shift c; real fields x,y and sources f,g; and the two
+explicit coordinatewise Schrödinger equations. No positivity of the
+total diagonal coefficient, nonnegativity of the sources, graph
+connectedness, or invertibility premise is needed. The statement is
+conditional on the two candidate solutions.
+
+**Duplicate check:** searched the exact declaration name and semantic
+variants for finite Schrödinger resolvent Green reciprocity and
+source-solution pairing symmetry. No equivalent declaration was
+found. The existing bilinear Dirichlet identity proves self-adjointness
+of the graph Laplacian, while the existing resolvent energy identity
+is the one-solution specialization; neither states this two-source
+cross-pairing law.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## 有限 Fisher 情報の消失条件 (2026-12-27)
 
 Added `finiteAmplitudeFisherInformation_eq_zero_iff` to
@@ -19,9 +52,9 @@ positive weights. The module previously contained only nonnegativity,
 the variance decomposition, and covariance bounds; no equivalent
 zero-characterization theorem was found.
 
-**UNVERIFIED:** code commit `9c24375` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
-pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed code commit `5223851`; the target
+module and full repository build succeeded (Lean 4.19.0 / Mathlib 4.19.0,
+exit 0, zero errors).
 
 ---
 
