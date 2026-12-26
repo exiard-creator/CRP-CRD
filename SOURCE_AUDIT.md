@@ -1,3 +1,11 @@
+## Finite paired-singlet norm and current reconciliation (2026-12-26)
+
+The previous audit entries describing two-qubit invariant-ray uniqueness as open are superseded: `FiniteQubitSingletUniqueness.lean` proves uniqueness up to phase for normalized vectors fixed by every diagonal SU(2) action, and the coefficient corollary is now inside `namespace CRPCRD`. This remains a two-qubit theorem. It does not classify invariant subspaces for arbitrary even tensor powers.
+
+The current finite paired-action module already proves that the standard adjacent-pairing singlet is invariant under the componentwise diagonal SU(2) action for every finite `2*k`-qubit coordinate space. The new theorem `finiteQubitStandardPairingSinglet_normSq` additionally computes its unnormalized squared coordinate norm as `2^k`, by reindexing bit strings into independent adjacent pairs and factoring the finite sum. This is a finite coordinate identity only; it does not define or assert an infinite tensor product. The new theorem is **UNVERIFIED** pending Muse's Lean 4.19.0 / Mathlib 4.19.0 build. No local build or GitHub Actions were run.
+
+The existing remaining gaps are unchanged: the concrete Catalan noncrossing-singlet family is not yet proved to be an unconditional basis; the E/F/H common kernel has not been identified with the full group-fixed subspace for arbitrary even qubit count; and the mixed branching-unitary derivation / full cross-fragment consensus clauses remain incomplete. General spectral-theorem, continuous-time, and infinite-dimensional claims remain outside the finite modules.
+ 
 ## §16 finite Pauli algebra follow-up (2026-12-26)
 
 A code-to-audit reconciliation confirmed that the older §16 status
