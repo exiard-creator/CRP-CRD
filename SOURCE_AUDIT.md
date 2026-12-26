@@ -1,3 +1,40 @@
+## Theorem 24.1(f): finite discrete current-curl shear decomposition (2026-12-26)
+
+Added `CRPCRD/FiniteTheorem24_1DiscreteShear.lean` and imported it from
+`FiniteTheorem24_1DiscretePackage.lean`. The package declarations are:
+
+- `finiteTheorem24_1_curl_shear_package`
+- `finiteTheorem24_1_curl_shear_from_phase_connection_package`
+
+The model is the finite three-dimensional Boolean cube (eight vertices),
+with coordinate-flip edge differences and arithmetic endpoint averages.
+For every scalar pair (f,g), each oriented edge difference satisfies
+the exact identity
+`D(fg) = avg(f) D(g) + avg(g) D(f)`.
+The discrete curl of the density-weighted phase-flow field therefore
+splits exactly into a density-weighted curl term and a density-gradient /
+phase-flow shear term. The phase-flow field is explicitly represented as
+the three finite differences of (S/\hbar) minus a real link-potential
+field (A). The current is normalized by nonzero (m), and the shear
+term by nonzero \(\hbar\).
+
+**Model assumptions and boundary:** the finite Boolean-cube graph,
+coordinate-flip difference, endpoint-average product rule, and the
+nonzero normalization constants are definitions/conditions of this
+discrete algebraic model. No continuum smoothness, field equation,
+commuting-difference premise, or extra physical selection postulate is
+assumed. The density-weighted vorticity uses the edge-average of density
+on each edge; for nonconstant density it is not silently identified
+with pointwise \(\rho\) times an unstaggered curl. The result is a
+finite product-rule analogue of the shear decomposition, not a proof
+of the paper's differential-form/Hodge identity on a manifold.
+
+**UNVERIFIED:** the new module, its proofs, and the package imports have
+not been checked by Lean 4.19.0 / Mathlib 4.19.0. No local build or
+GitHub Actions were run. Muse build confirmation is pending.
+
+---
+
 ## Theorem 24.1 finite degree and winding packages (2026-12-26)
 
 Added three finite-model declarations to
