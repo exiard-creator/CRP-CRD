@@ -59,4 +59,78 @@ theorem finiteCoordinateProjector_comp_eq_zero_iff_range_orthogonal
     rw [finiteComplexCoordinateInner_basis_left] at hcoord
     exact hcoord
 
+
+/-- Coarse-graining any finite set of pairwise orthogonal projective
+outcomes preserves the sum of their Born weights.
+
+The selected branches are combined by vector addition.  Their total
+squared-amplitude weight is exactly the sum of the individual weights.
+Only self-adjointness of each projector and pairwise zero products are
+needed; neither normalization of the input vector nor completeness of
+the full projector family is assumed. -/
+theorem finiteCoordinateProjector_coarse_graining_weight
+    {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι]
+    (P : ι → FiniteCoordinateProjector κ)
+    (horthP : ∀ i j, i ≠ j →
+      (P i).map.comp (P j).map = 0)
+    (ψ : κ → ℂ) (s : Finset ι) :
+    finiteProjectiveBranchWeight (∑ i ∈ s, (P i).map ψ) =
+      ∑ i ∈ s, finiteProjectiveBranchWeight ((P i).map ψ) := by
+  classical
+  have hmain : ∀ s : Finset ι,
+      finiteProjectiveBranchWeight (∑ i ∈ s, (P i).map ψ) =
+        ∑ i ∈ s, finiteProjectiveBranchWeight ((P i).map ψ) := by
+    intro t
+    induction t using Finset.induction_on with
+    | empty =>
+        simp [finiteProjectiveBranchWeight,
+          finiteComplexCoordinateNormSq, finiteComplexCoordinateInner]
+    | @insert a t ha ih =>
+        have hcross :
+            finiteComplexCoordinateInner ((P a).map ψ)
+              (∑ i ∈ t, (P i).map ψ) = 0 := by
+          rw [(P a).selfAdjoint]
+          unfold finiteComplexCoordinateInner
+          simp only [Finset.sum_apply]
+          simp_rw [Finset.mul_sum]
+          rw [Finset.sum_comm]
+          apply Finset.sum_eq_zero
+          intro i hi
+          have hne : a ≠ i := by
+            intro h
+            subst i
+            exact ha hi
+          have hzero : (P a).map ((P i).map ψ) = 0 := by
+            have h := congrArg
+              (fun L : (κ → ℂ) →ₗ[ℂ] (κ → ℂ) => L ψ)
+              (horthP a i hne)
+            simpa using h
+          simp [hzero, finiteComplexCoordinateInner]
+        have hnorm :=
+          finiteComplexCoordinateNormSq_add_of_inner_eq_zero
+            ((P a).map ψ) (∑ i ∈ t, (P i).map ψ) hcross
+        have hstep :
+            finiteProjectiveBranchWeight
+                ((P a).map ψ + ∑ i ∈ t, (P i).map ψ) =
+              finiteProjectiveBranchWeight ((P a).map ψ) +
+                finiteProjectiveBranchWeight (∑ i ∈ t, (P i).map ψ) := by
+          unfold finiteProjectiveBranchWeight
+          exact congrArg Complex.re hnorm
+        calc
+          finiteProjectiveBranchWeight (∑ i ∈ insert a t, (P i).map ψ) =
+              finiteProjectiveBranchWeight
+                ((P a).map ψ + ∑ i ∈ t, (P i).map ψ) := by
+                  congr 1
+                  simp [Finset.sum_insert, ha]
+          _ = finiteProjectiveBranchWeight ((P a).map ψ) +
+                finiteProjectiveBranchWeight (∑ i ∈ t, (P i).map ψ) :=
+                  hstep
+          _ = finiteProjectiveBranchWeight ((P a).map ψ) +
+                ∑ i ∈ t, finiteProjectiveBranchWeight ((P i).map ψ) := by
+                  rw [ih]
+          _ = ∑ i ∈ insert a t,
+                finiteProjectiveBranchWeight ((P i).map ψ) := by
+                  simp [Finset.sum_insert, ha]
+  exact hmain s
+
 end CRPCRD
