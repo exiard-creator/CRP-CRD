@@ -467,7 +467,7 @@ theorem finiteSpectrumBroadcastDensity_coarseGrained_allFragmentConsensus
     · simp only [if_pos hk]
       apply Finset.prod_eq_one
       intro r hr
-      simpa using
+      simpa [hk] using
         (finiteSpectrumBroadcastDensity_coarseGrained_readout S r A k)
     · obtain ⟨r₀⟩ := ‹Nonempty R›
       have hzero :
