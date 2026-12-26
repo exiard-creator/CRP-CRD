@@ -70,10 +70,10 @@ GitHub Actions were run.
 
 ### Current Section 8.4 formalization status
 
-- **Theorem 8.17 (finite-dimensional, including dimension zero):** `FiniteDensityDomainAffineReadout` supplies only a real-valued function on finite density states, the binary affine law (53), and the probability bounds. The chain through `FiniteHermitianRealLinearReadout`, `FiniteHermitianReadoutComplexification`, `FiniteHermitianReadoutDensityAgreement`, and `FiniteDensityAffineReadoutEffect` constructs the real-linear Hermitian extension and complex-linear extension, proves star compatibility and pure-vector bounds, and reconstructs an effect (E) with (0\le E\le I), the trace representation on every density state, and uniqueness. This closes the finite-dimensional affine-density-to-effect route; it is not an infinite-dimensional or continuity theorem.
+- **Theorem 8.17 (finite-dimensional, including dimension zero):** `FiniteDensityDomainAffineReadout` supplies only a real-valued function on finite density states, the binary affine law (53), and the probability bounds. The chain through `FiniteHermitianRealLinearReadout`, `FiniteHermitianReadoutComplexification`, `FiniteHermitianReadoutDensityAgreement`, and `FiniteDensityAffineReadoutEffect` constructs the real-linear Hermitian extension and complex-linear extension, proves star compatibility and pure-vector bounds, and reconstructs an effect (E) with (0≤E≤I), the trace representation on every density state, and uniqueness. This closes the finite-dimensional affine-density-to-effect route; it is not an infinite-dimensional or continuity theorem.
 - **Corollary 8.18:** `FiniteDensityAffineReadoutPOVM.lean` derives the finite POVM effect family from a finite family of density-domain affine readouts normalized on every density state. The effects sum to the identity. This is the finite-outcome, finite-matrix version.
-- **Theorem 8.19:** `FiniteGeneralNaimarkIsometry.lean` bundles the square-root Kraus amplitude as a complex-linear isometry, constructs a fixed input-sector embedding and its restricted local isometry, extends it to a unitary equivalence on the finite enlarged coordinate space, and proves agreement on the embedded input and the per-outcome effect compression (K_k^\dagger K_k=E_k). The outcome-sector probability identity is also present. The implementation is a finite coordinate/direct-sum realization; it does not claim an infinite-dimensional dilation.
-- **Proposition 8.20:** `FiniteGeneralKrausInstrument.lean` treats arbitrary finite outcome and Kraus indices. It proves the effects sum to identity, selective and nonselective positivity, trace/probability identification, conditional density normalization for positive probability, trace preservation of the nonselective operation, and trace-nonincreasing outcome maps. Positivity is checked after every finite-dimensional ancilla amplification. `FiniteGeneralNaimarkIsometry.lean` also constructs the corresponding outcome × Kraus × system isometry, fixed-sector embedding, finite unitary extension, coordinate agreement, and the summed branch-effect/readout compression. The finite-dimensional algebraic content is represented; no infinite-dimensional trace-class claim is made.
+- **Theorem 8.19:** `FiniteGeneralNaimarkIsometry.lean` bundles the square-root Kraus amplitude as a complex-linear isometry, constructs a fixed input-sector embedding and its restricted local isometry, extends it to a unitary equivalence on the finite enlarged coordinate space, and proves agreement on the embedded input and the per-outcome effect compression (K_k^†K_k=E_k). The outcome-sector probability identity is also present. The implementation is a finite coordinate/direct-sum realization; it does not claim an infinite-dimensional dilation.
+- **Proposition 8.20:** `FiniteGeneralKrausInstrument.lean` treats arbitrary finite outcome and Kraus indices. It proves the effects sum to identity, selective and nonselective positivity, trace/probability identification, conditional density normalization for positive probability, trace preservation of the nonselective operation, and trace-nonincreasing outcome maps. Positivity is checked after every finite-dimensional ancilla amplification. `FiniteGeneralNaimarkIsometry.lean` also constructs the corresponding outcome × Kraus × system isometry, fixed-sector embedding, finite unitary extension, coordinate agreement, and the summed branch-effect/readout compression. `FiniteGeneralMixedInstrument.lean` now additionally proves the standalone single-effect Lüders conditional-state result for any finite positive-semidefinite E, assuming only p=Re Tr(Eρ)>0 for normalization. These are finite-dimensional algebraic results; no infinite-dimensional trace-class claim is made.
 
 **Dimension-zero completion (Theorem 8.17 / Corollary 8.18):** the public affine-effect theorem and density-domain POVM constructor no longer take an independent positive-dimension premise. `FiniteGeneralDensityState.card_pos` proves that an actual trace-one density state forces `0 < Fintype.card ι`; in dimension zero, `Fintype.card_eq_zero_iff` gives `IsEmpty ι`, so the density-state domain is empty and every matrix/vector space indexed by ι is a singleton. The complexified readout is then the unique zero functional, the effect is the unique zero-dimensional matrix, and the POVM normalization is the equality of the empty-index identity with zero. The positive-dimensional affine-extension helpers still take `hn` internally because they use the maximally mixed reference state I/dim H; public theorems derive `hn` from an actual density state or dispatch the zero-dimensional case. Thus `hn` is no longer an independent assumption of the paper-facing claims, and it is not inserted into the readout definition.
 
@@ -409,32 +409,24 @@ from Sections 8, 10, and 16 of the first paper:
   product, and squared Cauchy–Schwarz. The arbitrary-Hilbert-space form of Theorem 8.14 remains open. The finite-dimensional complex Hilbert-space case of dimension at least two is now formalized in FiniteDimensionalBranchWeightQuadratic.lean, including construction of the orthogonal unit direction. The dimension-independent abstract theorem is conditional on unitary transitivity and an orthogonal unit witness. `FiniteProjectiveBornRule.lean` now also derives the finite projective-measurement probability normalization directly from a complete family of pairwise-orthogonal self-adjoint idempotent coordinate projectors: the branch vectors are constructed as `Pᵢψ`, their orthogonality follows from self-adjointness and zero pairwise products, and completeness gives their sum as `ψ`. Together with the finite-coordinate Pythagoras identity, this proves that the branch weights sum to one for a normalized input. The projector conditions are explicit theorem hypotheses, not hidden in a definition. This is a finite-coordinate projective-measurement result only; the arbitrary-Hilbert-space theorem remains open. The real pair inner product is
   additionally proved additive and real-linear in each argument; this
   remains a coordinate-plane result.
-- Theorem 8.17 and Corollary 8.18: FiniteDiagonalPOVM.lean
-  formalizes the two-level diagonal-effect specialization, including
-  probability bounds, uniqueness within the diagonal class, and
-  normalization of finite diagonal POVM outcomes. It additionally
-  proves coarse-grained event linearity and additivity for disjoint
-  outcome classes, and complement-event normalization. For the finite
-  diagonal Lüders instrument, it also proves that, when every outcome
-  has strictly positive probability, the probability-weighted
-  conditional first and second populations sum back to the input
-  populations. This is a nonselective reconstruction identity under
-  that positivity condition, not a general instrument theorem. The
-  general representation of arbitrary affine positive readouts by
-  non-diagonal Hermitian effects remains unformalized.
-- Theorem 8.19: FiniteDiagonalPOVM.lean constructs the
-  square-root Naimark lift for a finite two-level diagonal POVM,
-  proves norm preservation, and identifies each pointer-sector
-  weight with the corresponding effect probability. General
-  non-diagonal Naimark dilation remains unformalized.
-- Proposition 8.20: FiniteDiagonalPOVM.lean now defines the
-  normalized conditional post-measurement state for a positive-
-  probability outcome of a finite diagonal Lüders instrument. It
-  proves positivity and trace-one normalization, and shows that
-  multiplying the conditional populations by the outcome probability
-  recovers the unnormalized selective populations. General non-diagonal instruments,
-  state-update maps, and the full measurement-instrument formalism
-  remain unformalized.
+- Theorem 8.17 and Corollary 8.18: completed in the finite-
+  dimensional non-diagonal setting by
+  FiniteDensityAffineReadoutEffect.lean and
+  FiniteDensityAffineReadoutPOVM.lean, including the dimension-zero
+  case. The earlier FiniteDiagonalPOVM.lean is only a two-level
+  specialization. Infinite-dimensional and continuity extensions
+  remain open.
+- Theorem 8.19: completed for finite non-diagonal POVMs in
+  FiniteGeneralNaimarkIsometry.lean, including the bundled isometry,
+  finite unitary extension, outcome-sector probability, and effect
+  compression. Infinite-dimensional dilation remains open.
+- Proposition 8.20: completed for arbitrary finite Kraus instruments
+  in FiniteGeneralKrausInstrument.lean and for the square-root POVM
+  instrument in FiniteGeneralMixedInstrument.lean. The latter now
+  also proves the standalone single-effect Lüders conditional state
+  for arbitrary finite E with E positive semidefinite and p=Re Tr(Eρ)>0.
+  The finite matrix proofs do not imply an infinite-dimensional
+  trace-class theorem.
 - Proposition 8.21: FiniteDecoherence.lean formalizes the
   two-branch finite model. It proves that reduced off-diagonal
   coherence factors by the apparatus-record overlap, gives a
