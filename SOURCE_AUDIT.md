@@ -1,3 +1,25 @@
+## §9.4: 有限 implicit-midpoint resolvent の forcing 差に対する厳密恒等式 (2026-12-26)
+
+Added `finiteModeCoupling_implicitMidpoint_resolvent_forcing_energy_eq`
+to `CRPCRD/FiniteSpectralSectors.lean`. For two solutions driven by
+different forcing vectors, the squared forcing difference is exactly
+the squared solution difference plus
+`(τ²/4) * Σᵢ (V(z₁-z₂)ᵢ)²`. This identifies the precise nonnegative
+stability defect, rather than only bounding the solution difference.
+
+**Assumptions:** finite real coordinate space, a real skew-symmetric
+coupling matrix, arbitrary real step size, and the two displayed
+implicit-midpoint solution equations. No spectral block condition,
+positivity premise, or step-size restriction is imposed. This is a
+finite-dimensional identity and does not assert a continuum operator
+estimate.
+
+**UNVERIFIED:** code pushed to `main` in commit
+`a118a2a3b69ece3ae71344b708ba9f14cfea1fb1`. Lean 4.19.0 / Mathlib 4.19.0 verification
+is pending. No local build or GitHub Actions were run.
+
+---
+
 ## §9.4: 有限 skew-coupling implicit-midpoint resolvent の存在・一意性 (2026-12-26)
 
 Added `finiteModeCoupling_implicitMidpoint_resolvent_bijective` and
