@@ -478,24 +478,18 @@ theorem finiteUnrestrictedMixedBranchingReducedMatrix_entry
     simp only [if_pos hab]
     rw [← hab]
     simp only [star_mul]
-    calc
-      ((M.weight ℓ : ℂ) *
-          ((M.component ℓ).coefficient a.1 *
-            (M.component ℓ).retainedRecord a.1 a.2) *
-            (star ((M.component ℓ).coefficient a.1) *
-              star ((M.component ℓ).retainedRecord a.1 b.2))) =
-        (M.weight ℓ : ℂ) *
-          Complex.normSq ((M.component ℓ).coefficient a.1) *
-            (M.component ℓ).retainedRecord a.1 a.2 *
-              star ((M.component ℓ).retainedRecord b.1 b.2) := by
-                rw [Complex.normSq_eq_conj_mul_self]
-                ring
+    rw [Complex.normSq_eq_conj_mul_self]
+    simp only [RCLike.star_def]
+    ring
   · simp only [finiteUnrestrictedMixedBranchingReducedMatrix,
       Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, if_neg hab]
     apply Finset.sum_eq_zero
     intro ℓ hℓ
-    rw [finitePureSpectrumBroadcastMatrix_entry]
-    simp [hab]
+    have h := finitePureSpectrumBroadcastMatrix_entry
+      (M.component ℓ) a b
+    rw [if_neg hab] at h
+    rw [h]
+    simp
 
 /-- The reduced unrestricted mixture is a normalized finite density
 matrix; no common retained-record hypothesis is needed. -/
