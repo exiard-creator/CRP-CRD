@@ -860,7 +860,7 @@ theorem finiteStochasticKernelDetailedBalance_iff_backward_selfAdjoint
           ∑ j, ∑ i, (π j * K.weight i j) * (f i * g j) := by
             apply Finset.sum_congr rfl
             intro j hj
-            rw [Finset.sum_mul]
+            rw [mul_assoc, Finset.sum_mul, Finset.mul_sum]
             apply Finset.sum_congr rfl
             intro i hi
             ring
