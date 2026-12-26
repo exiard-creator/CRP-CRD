@@ -18,7 +18,7 @@ module. This is the pointer marginal identity for that construction,
 not an infinite-dimensional partial-trace theorem or a proof of the
 full general spectrum-broadcast theorem.
 
-**UNVERIFIED:** code pushed to `main` in commit `69171a8`.
+**UNVERIFIED:** code pushed to `main` in commit `085cb08`.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 module build is pending. No local
 build or GitHub Actions were run.
 
