@@ -137,13 +137,19 @@ theorem finiteProductPointer_idempotent_commutant_coordinate_classification
   intro i
   have hleft : ∀ k, k ≠ i → P i k = 0 := by
     intro k hki
-    exact hdiag i k hki
+    exact hdiag i k (Ne.symm hki)
   have hright : ∀ k, k ≠ i → P k i = 0 := by
     intro k hki
-    exact hdiag k i (Ne.symm hki)
+    exact hdiag k i hki
   have hentry := congrArg (fun M : Matrix ι ι ℂ => M i i) hidempotent
   have hsq : P i i * P i i = P i i := by
-    simpa [Matrix.mul_apply, hleft, hright] using hentry
+    simp only [Matrix.mul_apply] at hentry
+    rw [Finset.sum_eq_single i] at hentry
+    · exact hentry
+    · intro k _ hki
+      rw [hleft k hki]
+      simp
+    · simp
   have hfactor : P i i * (P i i - 1) = 0 := by
     calc
       P i i * (P i i - 1) = P i i * P i i - P i i := by ring
