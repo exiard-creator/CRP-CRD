@@ -1,3 +1,24 @@
+## §9.2: 有限熱発展のスペクトル帯域によるエネルギー両側評価 (2026-12-26)
+
+Added `finiteModeDirichletEnergy_heat_spectral_band_bound` to
+`CRPCRD/FiniteSpectralSectors.lean`. The theorem bounds the evolved
+finite Dirichlet energy from below using a uniform upper spectral
+bound, and from above using a uniform lower spectral bound:
+`exp(-2κtΛ) E(0) ≤ E(t) ≤ exp(-2κtμ) E(0)`.
+
+**Assumptions:** finite coordinate space `Fin n`; nonnegative
+damping `0 ≤ κ`; nonnegative time `0 ≤ t`; nonnegative spectral
+values; and explicit pointwise spectral bounds
+`μ ≤ eigenvalue i ≤ Λ` for every coordinate. No spectral
+decomposition beyond the given diagonal model, uniform gap inferred
+from graph structure, or continuum limit is claimed.
+
+**UNVERIFIED:** code and this audit entry pushed to `main`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## §9.1: 有限熱エネルギー減衰の等号条件 (2026-12-26)
 
 Added `finiteModeDirichletEnergy_heat_eq_iff_no_active_positive_mode`
