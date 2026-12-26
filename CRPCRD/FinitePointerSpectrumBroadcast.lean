@@ -589,6 +589,31 @@ theorem finiteSpectrumBroadcastGlobalMatrix_offDiagonal_pointer_zero
     finiteSpectrumBroadcastGlobalMatrix S (k, x) (l, y) = 0 := by
   simp [finiteSpectrumBroadcastGlobalMatrix, hkl]
 
+
+/-- A nonzero eigenvector of a nondegenerate finite diagonal
+observable determines a rank-one matrix with no off-diagonal
+entries. Thus the rank-one ray is supported in the corresponding
+single coordinate sector. This is a finite-coordinate consequence
+of the eigenvector support theorem, not a general spectral theorem. -/
+theorem finiteNondegenerateDiagonal_rankOne_offDiagonal_zero
+    {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (a : ι → ℝ) (v : ι → ℂ) (μ : ℂ)
+    (ha : Function.Injective a)
+    (heigen :
+      finiteNondegenerateDiagonalAction a v = fun i => μ * v i)
+    (hne : ∃ i, v i ≠ 0) :
+    ∀ i j, i ≠ j →
+      finiteProductPointerRankOneMatrix v i j = 0 := by
+  obtain ⟨k, hk, hzero⟩ :=
+    finiteNondegenerateDiagonal_eigenvector_support a v μ ha heigen hne
+  intro i j hij
+  by_cases hi : i = k
+  · subst i
+    simp [finiteProductPointerRankOneMatrix, Matrix.vecMulVec,
+      hzero j (Ne.symm hij)]
+  · simp [finiteProductPointerRankOneMatrix, Matrix.vecMulVec,
+      hzero i hi]
+
 end
 
 end CRPCRD
