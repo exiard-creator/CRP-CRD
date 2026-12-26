@@ -280,9 +280,6 @@ noncomputable def finiteGraphP124SchrodingerPropagator
   finiteGraphP124MatrixExp
     (((Complex.I : ℂ) * (-(t / hbar : ℝ))) • H)
 
-attribute [local instance] instFiniteGraphP124MatrixNormedRing
-  instFiniteGraphP124MatrixNormedAlgebra
-
 /-- Proposition 12.4, equation (139), for the finite weighted-graph
 Schrödinger propagator. Here M bounds the L-infinity induced matrix
 operator norm (the maximum absolute row-sum norm), and ℏ is strictly
@@ -1509,6 +1506,9 @@ one-step locality hypothesis, while an explicit operator-norm bound
 controls the prefactor. Thus an amplitude between vertices at graph
 distance d is bounded by the factorially suppressed dth-order tail.
 The result is finite and discrete; no continuum limit is asserted. -/
+attribute [local instance] instFiniteGraphP124MatrixNormedRing
+  instFiniteGraphP124MatrixNormedAlgebra
+
 theorem finiteWeightedGraphP123SchrodingerPropagator_entry_bound
     {n : ℕ} (G : FiniteWeightedGraphP123 n)
     (D : _root_.FiniteGraphP124Distance n)
