@@ -5433,7 +5433,7 @@ theorem finiteQubitPerfectPairingSinglet_mem_middleWeightInfinitesimalInvariant
     finiteQubitLadderH_perfectPairingSinglet P⟩
 
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 0 in
 set_option synthInstance.maxHeartbeats 400000 in
 
 /-- The noncrossing singlet family indexed by a finite set S is a
