@@ -66,4 +66,27 @@ theorem finiteMultiBranchReducedEntry_eq_zero_of_orthogonal
   rw [finiteMultiBranchReducedEntry_factor, horth]
   ring
 
+
+/-- The finite apparatus-overlap kernel is Hermitian: exchanging the
+two branch labels conjugates the overlap. -/
+theorem finiteMultiBranchApparatusOverlap_conj_symm
+    {K E : Type*} [Fintype E]
+    (A : K → E → ℂ) (k l : K) :
+    finiteMultiBranchApparatusOverlap A l k =
+      star (finiteMultiBranchApparatusOverlap A k l) := by
+  simp [finiteMultiBranchApparatusOverlap, star_sum, star_mul,
+    mul_comm]
+
+/-- The finite reduced branch matrix is Hermitian. This follows
+directly from conjugate symmetry of the apparatus overlap and the
+branch-amplitude factors. -/
+theorem finiteMultiBranchReducedEntry_conj_symm
+    {K E : Type*} [Fintype E]
+    (c : K → ℂ) (A : K → E → ℂ) (k l : K) :
+    finiteMultiBranchReducedEntry c A l k =
+      star (finiteMultiBranchReducedEntry c A k l) := by
+  simp [finiteMultiBranchReducedEntry,
+    finiteMultiBranchCorrelatedAmplitude, star_sum, star_mul,
+    mul_comm]
+
 end CRPCRD
