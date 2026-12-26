@@ -1,3 +1,26 @@
+## Fragmentwise observer measurement completion (2026-12-26)
+
+A source inspection of `FiniteFragmentwiseBroadcast.lean` confirms
+that the finite local observer effects already have the following
+properties: label outcomes are pairwise orthogonal projections,
+self-adjoint and idempotent; their sum together with the residual
+"no recorded label" outcome is the identity at each retained
+coordinate; and distinct observer actions commute. The branchwise
+correct-label and wrong-label action theorems are also present.
+These declarations provide finite local measurement completeness,
+not the unrestricted cross-fragment observer-consensus theorem.
+
+The selected new finite, self-contained result is
+`finiteFragmentwiseObserverResidualEffect_orthogonal`. It proves that
+the residual outcome projector is orthogonal to each recorded-label
+projector of the same observer. Together with the existing
+completeness theorem, this closes the finite pointwise orthogonal
+measurement-family calculation, including the residual outcome.
+It is limited to the finite coordinate model and does not imply
+continuous or infinite-dimensional observer consensus.
+The new declaration is **UNVERIFIED** pending Muse's Lean 4.19.0 /
+Mathlib 4.19.0 build. No local build or GitHub Actions were run.
+
 ## Finite reduced branch-kernel positivity (2026-12-26)
 
 A declaration-level comparison confirms that the pure-branch reduced
@@ -7,16 +30,14 @@ apparatus-overlap positivity result is recorded above; its earlier
 UNVERIFIED label is superseded by Muse's successful build at
 `eceb087`.
 
-The selected additional finite, self-contained result is
+Muse confirmed
 `finiteMultiBranchReducedKernel_posSemidef` in
-`FiniteMultiBranchDecoherence.lean`. It identifies the reduced branch
-kernel itself with the Gram matrix of the correlated branch-amplitude
-coordinate vectors and proves positive semidefiniteness. The result
-concerns only the explicitly defined finite pure-branch partial-trace
-model. It does not establish the corresponding general mixed-state
-trace-class theorem or any continuous/infinite-dimensional claim.
-The new Lean declaration is **UNVERIFIED** pending Muse's Lean 4.19.0 /
-Mathlib 4.19.0 build. No local build or GitHub Actions were run.
+`FiniteMultiBranchDecoherence.lean` at commit `cb3511b` (exit 0,
+zero errors). It identifies the reduced branch kernel with the Gram
+matrix of correlated branch-amplitude coordinate vectors. This is
+only the finite pure-branch partial-trace result; it does not establish
+a general mixed-state trace-class or continuous/infinite-dimensional
+theorem.
 
 ## Finite apparatus-overlap positivity and audit reconciliation (2026-12-26)
 
