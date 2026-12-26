@@ -1,0 +1,237 @@
+import Mathlib
+
+/-!
+# Finite periodic-grid product rule and current-curl shear identity
+
+A finite 2x2x2 periodic Boolean grid is used as a discrete model.
+Each coordinate difference is the oriented edge difference and each
+edge average is the arithmetic mean of its two endpoint values.
+The product rule is exact with these staggered averages.
+
+The resulting curl decomposition is an algebraic finite-grid analogue
+of Theorem 24.1(f). The density-weighted vorticity term uses the
+directional edge averages of the density; it is not silently
+identified with pointwise density times an unstaggered curl.
+-/
+
+namespace CRPCRD
+
+/-- Vertices of the finite periodic three-dimensional grid. -/
+abbrev FiniteShearGrid := Bool × Bool × Bool
+
+/-- Flip the first periodic coordinate. -/
+def finiteShearFlipX (p : FiniteShearGrid) : FiniteShearGrid :=
+  (!p.1, p.2.1, p.2.2)
+
+/-- Flip the second periodic coordinate. -/
+def finiteShearFlipY (p : FiniteShearGrid) : FiniteShearGrid :=
+  (p.1, !p.2.1, p.2.2)
+
+/-- Flip the third periodic coordinate. -/
+def finiteShearFlipZ (p : FiniteShearGrid) : FiniteShearGrid :=
+  (p.1, p.2.1, !p.2.2)
+
+/-- Oriented finite difference along the first coordinate. -/
+def finiteShearDx (f : FiniteShearGrid → ℝ) (p : FiniteShearGrid) : ℝ :=
+  f (finiteShearFlipX p) - f p
+
+/-- Oriented finite difference along the second coordinate. -/
+def finiteShearDy (f : FiniteShearGrid → ℝ) (p : FiniteShearGrid) : ℝ :=
+  f (finiteShearFlipY p) - f p
+
+/-- Oriented finite difference along the third coordinate. -/
+def finiteShearDz (f : FiniteShearGrid → ℝ) (p : FiniteShearGrid) : ℝ :=
+  f (finiteShearFlipZ p) - f p
+
+/-- First-coordinate edge average. -/
+def finiteShearAvgX (f : FiniteShearGrid → ℝ) (p : FiniteShearGrid) : ℝ :=
+  (f (finiteShearFlipX p) + f p) / 2
+
+/-- Second-coordinate edge average. -/
+def finiteShearAvgY (f : FiniteShearGrid → ℝ) (p : FiniteShearGrid) : ℝ :=
+  (f (finiteShearFlipY p) + f p) / 2
+
+/-- Third-coordinate edge average. -/
+def finiteShearAvgZ (f : FiniteShearGrid → ℝ) (p : FiniteShearGrid) : ℝ :=
+  (f (finiteShearFlipZ p) + f p) / 2
+
+/-- Exact product rule for an edge difference and its endpoint averages. -/
+theorem finiteShearDx_mul
+    (f g : FiniteShearGrid → ℝ) (p : FiniteShearGrid) :
+    finiteShearDx (fun q => f q * g q) p =
+      finiteShearAvgX f p * finiteShearDx g p +
+        finiteShearAvgX g p * finiteShearDx f p := by
+  simp [finiteShearDx, finiteShearAvgX]
+  ring
+
+/-- Exact product rule in the second coordinate. -/
+theorem finiteShearDy_mul
+    (f g : FiniteShearGrid → ℝ) (p : FiniteShearGrid) :
+    finiteShearDy (fun q => f q * g q) p =
+      finiteShearAvgY f p * finiteShearDy g p +
+        finiteShearAvgY g p * finiteShearDy f p := by
+  simp [finiteShearDy, finiteShearAvgY]
+  ring
+
+/-- Exact product rule in the third coordinate. -/
+theorem finiteShearDz_mul
+    (f g : FiniteShearGrid → ℝ) (p : FiniteShearGrid) :
+    finiteShearDz (fun q => f q * g q) p =
+      finiteShearAvgZ f p * finiteShearDz g p +
+        finiteShearAvgZ g p * finiteShearDz f p := by
+  simp [finiteShearDz, finiteShearAvgZ]
+  ring
+
+/-- A three-component real field on the finite periodic grid. -/
+abbrev FiniteShearVector :=
+  (FiniteShearGrid → ℝ) ×
+    (FiniteShearGrid → ℝ) ×
+    (FiniteShearGrid → ℝ)
+
+/-- Discrete curl using the three oriented edge differences. -/
+def finiteShearCurl (F : FiniteShearVector) : FiniteShearVector :=
+  (fun p => finiteShearDy F.2.2 p - finiteShearDz F.2.1 p,
+    fun p => finiteShearDz F.1 p - finiteShearDx F.2.2 p,
+    fun p => finiteShearDx F.2.1 p - finiteShearDy F.1 p)
+
+/-- Pointwise product of a scalar density and a three-component field. -/
+def finiteShearDensityProduct
+    (rho : FiniteShearGrid → ℝ) (v : FiniteShearVector) :
+    FiniteShearVector :=
+  (fun p => rho p * v.1 p,
+    fun p => rho p * v.2.1 p,
+    fun p => rho p * v.2.2 p)
+
+/-- The density-weighted vorticity contribution, with density averaged
+on the particular oriented edges used by each curl component. -/
+def finiteShearWeightedVorticity
+    (rho : FiniteShearGrid → ℝ) (v : FiniteShearVector) :
+    FiniteShearVector :=
+  (fun p =>
+    finiteShearAvgY rho p * finiteShearDy v.2.2 p -
+      finiteShearAvgZ rho p * finiteShearDz v.2.1 p,
+    fun p =>
+    finiteShearAvgZ rho p * finiteShearDz v.1 p -
+      finiteShearAvgX rho p * finiteShearDx v.2.2 p,
+    fun p =>
+    finiteShearAvgX rho p * finiteShearDx v.2.1 p -
+      finiteShearAvgY rho p * finiteShearDy v.1 p)
+
+/-- The density-gradient/phase-flow shear contribution. Its component
+formula uses the endpoint average of the phase-flow component on the
+same edge as the corresponding density difference. -/
+def finiteShearDensityPhaseShear
+    (rho : FiniteShearGrid → ℝ) (v : FiniteShearVector) :
+    FiniteShearVector :=
+  (fun p =>
+    finiteShearAvgY v.2.2 p * finiteShearDy rho p -
+      finiteShearAvgZ v.2.1 p * finiteShearDz rho p,
+    fun p =>
+    finiteShearAvgZ v.1 p * finiteShearDz rho p -
+      finiteShearAvgX v.2.2 p * finiteShearDx rho p,
+    fun p =>
+    finiteShearAvgX v.2.1 p * finiteShearDx rho p -
+      finiteShearAvgY v.1 p * finiteShearDy rho p)
+
+/-- Exact finite-grid product decomposition:
+curl(rho v) = density-weighted curl(v) + density/phase shear.
+This follows solely from the three edge product rules above. -/
+theorem finiteShearCurl_densityProduct
+    (rho : FiniteShearGrid → ℝ) (v : FiniteShearVector) :
+    finiteShearCurl (finiteShearDensityProduct rho v) =
+      (finiteShearWeightedVorticity rho v).1,
+        (finiteShearDensityPhaseShear rho v).2.1,
+        (finiteShearDensityPhaseShear rho v).2.2 := by
+  apply Prod.ext
+  · funext p
+    simp [finiteShearCurl, finiteShearDensityProduct,
+      finiteShearWeightedVorticity, finiteShearDensityPhaseShear,
+      finiteShearDy_mul, finiteShearDz_mul]
+    ring
+  · apply Prod.ext
+    · funext p
+      simp [finiteShearCurl, finiteShearDensityProduct,
+        finiteShearWeightedVorticity, finiteShearDensityPhaseShear,
+        finiteShearDz_mul, finiteShearDx_mul]
+      ring
+    · funext p
+      simp [finiteShearCurl, finiteShearDensityProduct,
+        finiteShearWeightedVorticity, finiteShearDensityPhaseShear,
+        finiteShearDx_mul, finiteShearDy_mul]
+      ring
+
+/-- Scalar multiplication of a three-component finite field. -/
+def finiteShearScale (c : ℝ) (F : FiniteShearVector) : FiniteShearVector :=
+  (fun p => c * F.1 p, fun p => c * F.2.1 p, fun p => c * F.2.2 p)
+
+/-- Finite covariant current j = rho v / m. Here v is the
+discrete gauge-invariant phase-flow input; no continuum derivative
+or field equation is assumed. -/
+def finiteTheorem24_1DiscreteCurrent
+    (rho : FiniteShearGrid → ℝ) (v : FiniteShearVector) (m : ℝ) :
+    FiniteShearVector :=
+  finiteShearScale (m⁻¹) (finiteShearDensityProduct rho v)
+
+/-- Finite density/phase shear C, normalized by 2 hbar as in the
+continuous identity. -/
+def finiteTheorem24_1DiscreteShear
+    (rho : FiniteShearGrid → ℝ) (v : FiniteShearVector) (hbar : ℝ) :
+    FiniteShearVector :=
+  finiteShearScale ((2 * hbar)⁻¹)
+    (finiteShearDensityPhaseShear rho v)
+
+/-- Finite density-weighted vorticity term, normalized by m. -/
+def finiteTheorem24_1DiscreteWeightedVorticity
+    (rho : FiniteShearGrid → ℝ) (v : FiniteShearVector) (m : ℝ) :
+    FiniteShearVector :=
+  finiteShearScale (m⁻¹) (finiteShearWeightedVorticity rho v)
+
+/-- Finite-grid counterpart of the current-curl shear decomposition
+in Theorem 24.1(f). For nonzero m and hbar, the curl of the finite
+covariant current is the sum of the normalized density/phase shear
+and the density-weighted vorticity contribution.
+
+The latter uses edge-averaged density, as required by the exact
+finite-difference product rule. No additional paper-level physical
+hypothesis is introduced; m and hbar are merely nonzero normalization
+constants of this finite algebraic model. -/
+theorem finiteTheorem24_1_discrete_current_curl_shear
+    (rho : FiniteShearGrid → ℝ) (v : FiniteShearVector)
+    (m hbar : ℝ) (hm : m ≠ 0) (hhbar : hbar ≠ 0) :
+    finiteShearCurl (finiteTheorem24_1DiscreteCurrent rho v m) =
+      finiteShearScale (2 * hbar / m)
+        (finiteTheorem24_1DiscreteShear rho v hbar) +
+      finiteTheorem24_1DiscreteWeightedVorticity rho v m := by
+  have hbase := finiteShearCurl_densityProduct rho v
+  have hm0 : m⁻¹ * m = 1 := inv_mul_cancel₀ hm
+  have hh0 : (2 * hbar)⁻¹ * (2 * hbar) = 1 := by
+    apply inv_mul_cancel₀
+    positivity
+  apply Prod.ext
+  · funext p
+    have h := congrArg (fun F : FiniteShearVector => F.1 p) hbase
+    simp [finiteTheorem24_1DiscreteCurrent, finiteShearScale,
+      finiteTheorem24_1DiscreteShear,
+      finiteTheorem24_1DiscreteWeightedVorticity,
+      finiteShearScale, hm0, hh0] at h ⊢
+    field_simp
+    nlinarith [h]
+  · apply Prod.ext
+    · funext p
+      have h := congrArg (fun F : FiniteShearVector => F.2.1 p) hbase
+      simp [finiteTheorem24_1DiscreteCurrent, finiteShearScale,
+        finiteTheorem24_1DiscreteShear,
+        finiteTheorem24_1DiscreteWeightedVorticity,
+        hm0, hh0] at h ⊢
+      field_simp
+      nlinarith [h]
+    · funext p
+      have h := congrArg (fun F : FiniteShearVector => F.2.2 p) hbase
+      simp [finiteTheorem24_1DiscreteCurrent, finiteShearScale,
+        finiteTheorem24_1DiscreteShear,
+        finiteTheorem24_1DiscreteWeightedVorticity,
+        hm0, hh0] at h ⊢
+      field_simp
+      nlinarith [h]
+
+end CRPCRD
