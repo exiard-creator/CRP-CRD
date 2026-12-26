@@ -2488,6 +2488,7 @@ theorem finiteQubitPerfectPairingSinglet_ne_zero_iff
         ⟨2 * j.val + 1, by omega⟩ := by
     apply Fin.ext
     simp [finiteQubitPairingIndexEquiv_apply]
+    omega
   have he0 (j : Fin k) :
       e ⟨2 * j.val, by omega⟩ = P.indexEquiv (j, (0 : Fin 2)) := by
     rw [← h0 j, finiteQubitPerfectPairingSiteEquiv_apply]
@@ -2507,9 +2508,9 @@ theorem finiteQubitPerfectPairingSinglet_ne_zero_iff
   · intro hx
     apply hstandard.mpr
     intro j
-    have hj := hx j
-    rw [← he0 j, ← he1 j]
-    exact hj
+    show x (e ⟨2 * j.val, by omega⟩) ≠
+      x (e ⟨2 * j.val + 1, by omega⟩)
+    exact he0 j ▸ he1 j ▸ hx j
 
 
 /-- Every nonzero component of an arbitrary paired singlet has
