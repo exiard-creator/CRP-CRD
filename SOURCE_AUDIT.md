@@ -5493,3 +5493,9 @@ not prove a continuum evolution theorem.
 
 **UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0
 build is pending. No local build or GitHub Actions were run.
+
+
+Proof-structure follow-up: the uniqueness proof was refined in code
+commit `657909` to expose the finite-sum linearity and the skew
+quadratic cancellation explicitly. It remains **UNVERIFIED** pending
+Muse's rebuild.
