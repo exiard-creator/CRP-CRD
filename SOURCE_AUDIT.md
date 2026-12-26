@@ -1,3 +1,34 @@
+## 有限重み付きグラフ resolvent の Dirichlet エネルギー評価 (2026-12-27)
+
+Added `finiteWeightedGraphP123Laplacian_resolvent_dirichlet_energy_bound`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For a solution
+of `(c I + L)x = f` with `c > 0`, it proves
+`c * (1/2) Σᵢⱼ κ(i,j)(xᵢ-xⱼ)² ≤ Σᵢ fᵢ²`.
+This controls the graph-gradient energy of the resolvent solution
+directly by the source's squared Euclidean norm.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted-graph structure; `c > 0`; real fields `x,f`;
+and the explicit coordinatewise resolvent equation. No connectedness,
+uniform positive lower edge-weight bound, or separate existence
+premise is required. The statement is conditional on a candidate
+solution.
+
+**Scope:** a finite-dimensional discrete resolvent energy estimate.
+It does not claim an infinite-dimensional regularity theorem or a
+continuum limit.
+
+**Duplicate check:** searched the repository for the exact proposed
+name and for resolvent Dirichlet-energy / gradient-bound variants;
+no matching theorem was found. The proof uses the existing L²
+resolvent estimate and exact energy identity.
+
+**UNVERIFIED:** code commit `e9358dd` and this audit entry are pushed
+to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0 module build is
+pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限重み付きグラフ resolvent の総量収支恒等式 (2026-12-27)
 
 Added `finiteWeightedGraphP123Laplacian_resolvent_total_mass` to
