@@ -98,6 +98,72 @@ theorem finiteProductPointer_rankOne_exists_unique_coordinate
   exact finiteProductPointer_rankOne_support_subsingleton
     D g hg v hcomm i j hji.symm hi
 
+/-- In the eigenbasis of the finite nondegenerate diagonal observable,
+the spectral projector for coordinate k is the corresponding diagonal
+matrix unit. -/
+def finiteProductPointerSpectralProjector
+    (D : FiniteProductPointerCoupling ι ε) (k : ι) :
+    Matrix ι ι ℂ :=
+  Matrix.single k k (1 : ℂ)
+
+/-- A normalized rank-one pointer satisfying the product-coupling
+commutant condition is exactly one of the coordinate spectral
+projectors of the nondegenerate diagonal observable.
+
+The hypotheses are the finite-coordinate form of the assumptions used
+here: distinct real eigenvalues, a nonzero environment matrix entry,
+nonzero coupling, and a normalized rank-one vector. -/
+theorem finiteProductPointer_rankOne_eq_spectralProjector
+    [Nonempty ι]
+    (D : FiniteProductPointerCoupling ι ε)
+    (g : ℝ) (hg : g ≠ 0) (v : ι → ℂ)
+    (hnorm : ∑ i, Complex.normSq (v i) = 1)
+    (hcomm : ∀ i j x y,
+      finiteProductPointerCommutatorEntry D g
+        (finiteProductPointerRankOneMatrix v) i j x y = 0) :
+    ∃ k, finiteProductPointerRankOneMatrix v =
+      finiteProductPointerSpectralProjector D k := by
+  obtain ⟨k, hk, hzero⟩ :=
+    finiteProductPointer_rankOne_exists_unique_coordinate
+      D g hg v hnorm hcomm
+  have hsum :
+      (∑ i, Complex.normSq (v i)) = Complex.normSq (v k) := by
+    calc
+      (∑ i, Complex.normSq (v i)) =
+          ∑ i, if i = k then Complex.normSq (v k) else 0 := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            by_cases hik : i = k
+            · simp [hik]
+            · simp [hik, hzero i hik]
+      _ = Complex.normSq (v k) := by simp
+  have hnormK : Complex.normSq (v k) = 1 := by
+    rw [← hsum]
+    exact hnorm
+  have hdiag : v k * star (v k) = 1 := by
+    calc
+      v k * star (v k) = star (v k) * v k := mul_comm _ _
+      _ = (Complex.normSq (v k) : ℂ) :=
+        Complex.normSq_eq_conj_mul_self.symm
+      _ = 1 := by exact_mod_cast hnormK
+  refine ⟨k, ?_⟩
+  ext i j
+  by_cases hik : i = k
+  · subst i
+    by_cases hjk : j = k
+    · subst j
+      simp [finiteProductPointerRankOneMatrix,
+        finiteProductPointerSpectralProjector, Matrix.vecMulVec,
+        Matrix.single_apply, hdiag]
+    · have hvj : v j = 0 := hzero j hjk
+      simp [finiteProductPointerRankOneMatrix,
+        finiteProductPointerSpectralProjector, Matrix.vecMulVec,
+        Matrix.single_apply, hjk, hvj]
+  · have hvi : v i = 0 := hzero i hik
+    simp [finiteProductPointerRankOneMatrix,
+      finiteProductPointerSpectralProjector, Matrix.vecMulVec,
+      Matrix.single_apply, hik, hvi]
+
 /-- Finite controlled evolution data for a nondegenerate diagonal
 observable A and a finite self-adjoint environment coupling B. -/
 structure FiniteControlledPointerEvolution where
