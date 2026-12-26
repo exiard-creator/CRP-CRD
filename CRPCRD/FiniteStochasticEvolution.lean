@@ -920,4 +920,112 @@ theorem finiteStochasticKernelDetailedBalance_invariantProbability
           simp [K.column_sum_one i]
 
 
+/-- For a finite reversible column-stochastic kernel, the weighted
+quadratic form of I minus the backward action is the usual
+sum-of-squared-differences Dirichlet energy. The reference weights
+need only be nonnegative; detailed balance and column stochasticity
+supply stationarity. -/
+theorem finiteStochasticKernelDetailedBalance_dirichletForm_identity
+    {n : ℕ} (K : FiniteStochasticKernel n) (π f : Fin n → ℝ)
+    (hπ_nonneg : ∀ i, 0 ≤ π i)
+    (hbal : finiteStochasticKernelDetailedBalance K π) :
+    2 * finiteWeightedInnerProduct π f
+        (fun j => f j - finiteStochasticKernelBackwardAction K f j) =
+      ∑ j, ∑ i, π j * K.weight i j * (f i - f j) ^ 2 := by
+  have hstationary (i : Fin n) :
+      ∑ j, π j * K.weight i j = π i := by
+    calc
+      (∑ j, π j * K.weight i j) =
+          ∑ j, π i * K.weight j i := by
+            apply Finset.sum_congr rfl
+            intro j hj
+            exact hbal i j
+      _ = π i := by
+            rw [← Finset.mul_sum]
+            simp [K.column_sum_one i]
+  have hA :
+      (∑ j, ∑ i, π j * K.weight i j * f i ^ 2) =
+        ∑ i, π i * f i ^ 2 := by
+    calc
+      (∑ j, ∑ i, π j * K.weight i j * f i ^ 2) =
+          ∑ i, ∑ j, π j * K.weight i j * f i ^ 2 := by
+            rw [Finset.sum_comm]
+      _ = ∑ i, (∑ j, π j * K.weight i j) * f i ^ 2 := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [← Finset.sum_mul]
+      _ = ∑ i, π i * f i ^ 2 := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [hstationary i]
+  have hB :
+      (∑ j, ∑ i, π j * K.weight i j * f j ^ 2) =
+        ∑ j, π j * f j ^ 2 := by
+    apply Finset.sum_congr rfl
+    intro j hj
+    calc
+      (∑ i, π j * K.weight i j * f j ^ 2) =
+          ∑ i, K.weight i j * (π j * f j ^ 2) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+      _ = (∑ i, K.weight i j) * (π j * f j ^ 2) := by
+            rw [← Finset.sum_mul]
+      _ = π j * f j ^ 2 := by simp [K.column_sum_one j]
+  have hC :
+      (∑ j, ∑ i, π j * K.weight i j * (f i * f j)) =
+        ∑ j, π j * f j * (∑ i, K.weight i j * f i) := by
+    apply Finset.sum_congr rfl
+    intro j hj
+    calc
+      (∑ i, π j * K.weight i j * (f i * f j)) =
+          ∑ i, (π j * f j) * (K.weight i j * f i) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+      _ = π j * f j * (∑ i, K.weight i j * f i) := by
+            rw [Finset.mul_sum]
+  have hExpand :
+      (∑ j, ∑ i, π j * K.weight i j * (f i - f j) ^ 2) =
+        (∑ j, ∑ i, π j * K.weight i j * f i ^ 2) +
+        (∑ j, ∑ i, π j * K.weight i j * f j ^ 2) -
+          2 * (∑ j, ∑ i, π j * K.weight i j * (f i * f j)) := by
+    calc
+      (∑ j, ∑ i, π j * K.weight i j * (f i - f j) ^ 2) =
+          ∑ j, ∑ i,
+            (π j * K.weight i j * f i ^ 2 +
+              π j * K.weight i j * f j ^ 2 -
+              2 * (π j * K.weight i j * (f i * f j))) := by
+                apply Finset.sum_congr rfl
+                intro j hj
+                apply Finset.sum_congr rfl
+                intro i hi
+                ring
+      _ =
+          (∑ j, ∑ i, π j * K.weight i j * f i ^ 2) +
+          (∑ j, ∑ i, π j * K.weight i j * f j ^ 2) -
+            2 * (∑ j, ∑ i, π j * K.weight i j * (f i * f j)) := by
+              simp_rw [Finset.sum_sub_distrib, Finset.sum_add_distrib]
+              ring
+  have hLeft :
+      2 * (∑ j, π j * f j *
+          (f j - (∑ i, K.weight i j * f i))) =
+        2 * ((∑ j, π j * f j ^ 2) -
+          (∑ j, π j * f j * (∑ i, K.weight i j * f i))) := by
+    congr 1
+    calc
+      (∑ j, π j * f j * (f j - (∑ i, K.weight i j * f i))) =
+          ∑ j, (π j * f j ^ 2 -
+            π j * f j * (∑ i, K.weight i j * f i)) := by
+              apply Finset.sum_congr rfl
+              intro j hj
+              ring
+      _ = (∑ j, π j * f j ^ 2) -
+          (∑ j, π j * f j * (∑ i, K.weight i j * f i)) := by
+            rw [Finset.sum_sub_distrib]
+  unfold finiteWeightedInnerProduct finiteStochasticKernelBackwardAction
+  rw [hExpand, hA, hB, hC, hLeft]
+  ring
+
+
 end CRPCRD.Omnidirectional
