@@ -396,8 +396,8 @@ theorem finiteWeightedGraphP123Hamiltonian_quadraticForm_im_zero
     rw [finiteWeightedGraphP123Hamiltonian_hermitian G i j, star_star]
     ring
   have him := congrArg Complex.im hq
-  have him' : -q.im = q.im := by
-    simpa only [Complex.star_def, Complex.conj_im] using him
+  have hstar : (star q).im = -q.im := Complex.conj_im q
+  have him' : -q.im = q.im := hstar.symm.trans him
   change q.im = 0
   linarith
 /-- Dividing the Hamiltonian by the positive action scale gives the
