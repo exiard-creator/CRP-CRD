@@ -2951,6 +2951,27 @@ theorem finiteQubitPerfectPairingDyckWord_eq_of_profile_eq
   intro t
   exact congrFun h t
 
+/-- Equal Dyck-prefix profiles determine the same set of left
+endpoints. This is the first recovery step from a profile toward the
+full pairing: the profile fixes which sites open pairs, while the
+noncrossing condition is still needed to recover their partners. -/
+theorem finiteQubitPerfectPairing_leftEndpoints_eq_of_profile_eq
+    {k : Nat} (P Q : FiniteQubitPerfectPairing k)
+    (h :
+      finiteQubitPerfectPairingDyckPrefixProfile P =
+        finiteQubitPerfectPairingDyckPrefixProfile Q) :
+    {i : Fin (2 * k) |
+      i < finiteQubitPerfectPairingPartner P i} =
+    {i : Fin (2 * k) |
+      i < finiteQubitPerfectPairingPartner Q i} := by
+  have hword :=
+    finiteQubitPerfectPairingDyckWord_eq_of_profile_eq P Q h
+  ext i
+  rw [← finiteQubitPerfectPairingDyckWord_zero_iff_left P i,
+    ← finiteQubitPerfectPairingDyckWord_zero_iff_left Q i]
+  rw [hword]
+
+
 
 /-- On any indexed family of perfect pairings, injectivity of the
 associated binary-word map implies injectivity of the prefix-profile
