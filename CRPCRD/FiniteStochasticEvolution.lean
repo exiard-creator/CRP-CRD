@@ -1268,7 +1268,7 @@ theorem finiteStochasticKernelDetailedBalance_backward_l2_equality_iff
           π j * ((∑ a, K.weight a j * f a ^ 2) - (m j) ^ 2) = 0 :=
         le_antisymm hterm_le (hterm_nonneg j)
       rcases mul_eq_zero.mp hmul with hπzero | hvarzero
-      · exact (ne_of_gt (hπ_pos j)) hπzero
+      · exact False.elim ((ne_of_gt (hπ_pos j)) hπzero)
       · exact hvarzero
     have hdeviation_sum :
         (∑ a, K.weight a j * (f a - m j) ^ 2) = 0 := by
