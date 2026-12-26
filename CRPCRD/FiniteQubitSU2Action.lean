@@ -167,7 +167,8 @@ theorem finiteTwoQubitNormalizedSU2Singlet_normSq :
     smul_eq_mul, finiteTwoQubitSU2Singlet]
   rw [Fintype.sum_prod_type]
   simp only [Fin.sum_univ_succ]
-  simp [Complex.normSq_mul, Complex.normSq_ofReal]
+  simp [finiteTwoQubitSU2Singlet, Complex.normSq_mul,
+    Complex.normSq_ofReal]
   field_simp [hsqrt]
   nlinarith [hsquare]
 
@@ -185,6 +186,9 @@ theorem finiteTwoQubitDiagonalSU2Action_normalizedSinglet
         (((1 / Real.sqrt 2 : ℝ) : ℂ) • finiteTwoQubitSU2Singlet) =
       ((1 / Real.sqrt 2 : ℝ) : ℂ) • finiteTwoQubitSU2Singlet
   rw [Matrix.mulVec_smul]
-  rw [finiteTwoQubitDiagonalSU2Action_singlet]
+  exact congrArg
+    (fun ψ : FiniteTwoQubitTensorState =>
+      ((1 / Real.sqrt 2 : ℝ) : ℂ) • ψ)
+    (finiteTwoQubitDiagonalSU2Action_singlet U)
 
 end CRPCRD
