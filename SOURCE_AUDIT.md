@@ -4950,3 +4950,25 @@ alone.
 
 **UNVERIFIED:** new finite field-generator module and root import; no
 GitHub Actions run.
+
+
+### §18–19: finite quadratic and pure-power boundary identities (2026-12-26)
+
+Added `CRPCRD.FiniteQuadraticFermatBoundary` and imported it from the
+root module. The finite-coordinate results are:
+- `finitePythagorean_identity`: orthogonal finite real coordinate vectors
+  satisfy the quadratic Pythagorean identity, with orthogonality stated as
+  vanishing of the coordinate inner product.
+- `finiteParallelogram_identity`: the finite-coordinate parallelogram
+  identity, with no orthogonality assumption.
+- `integerPurePower_zero_insertion`: the trivial integer zero-input
+  identity, explicitly not a nonzero Fermat solution.
+
+These supplement the existing continuous real pure-power closure and
+conditional arithmetic-boundary formalization. They do not prove Fermat's
+Last Theorem, do not establish nonzero integer closure for exponents above
+two, and do not infer any spatial-dimension result. The finite quadratic
+identities are the exponent-two inner-product content only; no higher-power
+analogue is claimed.
+
+**UNVERIFIED:** new module and root import; no GitHub Actions run.
