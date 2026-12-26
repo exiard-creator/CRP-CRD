@@ -1,3 +1,29 @@
+## 有限完全重み付きグラフの平均ゼロ部分空間における coercivity (2026-12-27)
+
+Added `finiteWeightedGraphP123Laplacian_meanZero_coercivity` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. On mean-zero real
+fields, the weighted graph Laplacian quadratic form controls the
+Euclidean squared norm. The proof reduces the mean-zero norm to the
+deviation from an arbitrary anchor and applies the existing pinned
+coercivity estimate.
+
+**Assumptions:** finite vertex set `Fin n`; the existing symmetric,
+nonnegative weighted-graph structure; a uniform lower bound
+`κ₀ > 0` on every off-diagonal coupling; and the explicit
+mean-zero condition `∑ i, x i = 0`. The bound uses the conservative
+constant `κ₀ / 2`; it is not claimed to be sharp.
+
+**Scope:** a finite-dimensional Poincare-type estimate for complete
+uniformly coercive weighted graphs only. It does not establish a
+spectral-gap bound for arbitrary sparse connected graphs or a
+continuum Poincare inequality.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## 有限非可換 path spur 同値による輸送不変性 (2026-12-27)
 
 Added `FiniteGroupPathSpurEquiv`,
