@@ -394,4 +394,102 @@ theorem finiteStochasticKernel_invariant_probability_unique
     exact le_antisymm hle (abs_nonneg _)
   exact sub_eq_zero.mp (abs_eq_zero.mp hcoord)
 
+
+/-- The state obtained after a finite number of repeated applications
+of one fixed stochastic kernel. -/
+def finiteStochasticEvolutionIterate {n : ℕ}
+    (K : FiniteStochasticKernel n) :
+    ℕ → FiniteProbabilityState n → FiniteProbabilityState n
+  | 0, ρ => ρ
+  | m + 1, ρ =>
+      finiteStochasticEvolution K
+        (finiteStochasticEvolutionIterate K m ρ)
+
+/-- Quantitative geometric convergence toward a given invariant state
+for a uniformly positive finite stochastic kernel.
+
+The assumptions are explicit: every entry is at least ε > 0,
+n * ε ≤ 1, and 0 < n * ε (so the contraction factor is strictly
+below one), and σ is an invariant probability state. The conclusion
+bounds the ℓ¹ distance after m steps by (1 - nε)^m times the
+initial distance. This is conditional convergence to the supplied
+invariant state; existence is not asserted here. -/
+theorem finiteStochasticEvolutionIterate_l1_geometric_bound
+    {n : ℕ} (K : FiniteStochasticKernel n) (ε : ℝ)
+    (hε : 0 < ε)
+    (hlower : ∀ i j, ε ≤ K.weight i j)
+    (hεmass : (n : ℝ) * ε ≤ 1)
+    (hεtotal : 0 < (n : ℝ) * ε)
+    (ρ σ : FiniteProbabilityState n)
+    (hσ : finiteStochasticEvolution K σ = σ)
+    (m : ℕ) :
+    (∑ i, |(finiteStochasticEvolutionIterate K m ρ).population i -
+        σ.population i|) ≤
+      (1 - (n : ℝ) * ε) ^ m *
+        (∑ j, |ρ.population j - σ.population j|) := by
+  have hq : 0 ≤ 1 - (n : ℝ) * ε := by
+    exact sub_nonneg.mpr hεmass
+  induction m with
+  | zero =>
+      simp [finiteStochasticEvolutionIterate]
+  | succ m ih =>
+      let τ := finiteStochasticEvolutionIterate K m ρ
+      have hzero : ∑ j, (τ.population j - σ.population j) = 0 := by
+        rw [Finset.sum_sub_distrib, τ.total_one, σ.total_one]
+        ring
+      have hτi (i : Fin n) :
+          (∑ j, K.weight i j * τ.population j) =
+            (finiteStochasticEvolution K τ).population i := rfl
+      have hσi (i : Fin n) :
+          (∑ j, K.weight i j * σ.population j) = σ.population i := by
+        have h := congrArg
+          (fun s : FiniteProbabilityState n => s.population i) hσ
+        simpa only [finiteStochasticEvolution] using h
+      have hcontract :=
+        finiteStochasticKernel_l1_zeroMass_strict_contraction
+          K ε hε hlower hεmass
+          (fun j => τ.population j - σ.population j) hzero
+      have heq :
+          (∑ i, |∑ j, K.weight i j *
+              (τ.population j - σ.population j)|) =
+            ∑ i, |(finiteStochasticEvolution K τ).population i -
+              σ.population i| := by
+        calc
+          (∑ i, |∑ j, K.weight i j *
+              (τ.population j - σ.population j)|) =
+              ∑ i, |(∑ j, K.weight i j * τ.population j) -
+                (∑ j, K.weight i j * σ.population j)| := by
+                  apply Finset.sum_congr rfl
+                  intro i _
+                  congr 1
+                  rw [← Finset.sum_sub_distrib]
+                  apply Finset.sum_congr rfl
+                  intro j _
+                  ring
+          _ = ∑ i, |(finiteStochasticEvolution K τ).population i -
+                σ.population i| := by
+                apply Finset.sum_congr rfl
+                intro i _
+                rw [hτi i, hσi i]
+      rw [heq] at hcontract
+      change
+        (∑ i, |(finiteStochasticEvolution K τ).population i -
+          σ.population i|) ≤
+        (1 - (n : ℝ) * ε) ^ (m + 1) *
+          (∑ j, |ρ.population j - σ.population j|)
+      calc
+        (∑ i, |(finiteStochasticEvolution K τ).population i -
+            σ.population i|) ≤
+            (1 - (n : ℝ) * ε) *
+              (∑ j, |τ.population j - σ.population j|) :=
+          hcontract
+        _ ≤ (1 - (n : ℝ) * ε) *
+              ((1 - (n : ℝ) * ε) ^ m *
+                (∑ j, |ρ.population j - σ.population j|)) :=
+          mul_le_mul_of_nonneg_left ih hq
+        _ = (1 - (n : ℝ) * ε) ^ (m + 1) *
+              (∑ j, |ρ.population j - σ.population j|) := by
+          rw [pow_succ]
+          ring
+
 end CRPCRD.Omnidirectional
