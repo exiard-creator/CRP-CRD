@@ -1,3 +1,31 @@
+## §8: 上から抑えられた有限 Lüders 効果の確率上界 (2026-12-26)
+
+Added `finiteGeneralLudersOutcomeProbability_le_one` to
+`CRPCRD/FiniteGeneralMixedInstrument.lean`. For a finite density
+matrix and a positive effect (E) whose complement (I-E) is also
+positive semidefinite, the single-outcome Lüders probability is at
+most one. The proof applies positivity to the complementary effect
+and uses trace-one normalization to show that the two complementary
+outcome weights sum to one.
+
+**Assumptions:** finite coordinate type; (E succeq 0);
+(I-E succeq 0); and an input positive-semidefinite density matrix
+with trace one. Thus the operator interval (0 preceq E preceq I)
+is explicit. No POVM family, orthogonality, or rank-one assumption
+is required. Together with the existing nonnegativity theorem, this
+gives (0 le p(E,ho) le 1) for a single bounded effect.
+
+**Scope:** finite-dimensional matrix Lüders measurement only; no
+infinite-dimensional trace-class or measure-theoretic extension is
+claimed.
+
+**UNVERIFIED:** code pushed to `main` in commit
+`05f98b5` (documentation status clarified in `3171d65`).
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## §8: finite mixed-state Born probabilities normalize across all outcomes (2026-12-26)
 
 Added `finiteGeneralMixedOutcomeProbability_sum_eq_one` to
