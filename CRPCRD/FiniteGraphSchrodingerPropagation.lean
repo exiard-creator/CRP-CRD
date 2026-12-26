@@ -2014,7 +2014,9 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_l2_bound
     dsimp [S, P, F] at hsquare ⊢
     nlinarith [hcs]
   by_cases hSz : S = 0
-  · simp [hSz, F]
+  · simp only [hSz, zero_mul]
+    dsimp [F]
+    exact Finset.sum_nonneg fun i hi => sq_nonneg (f i)
   · have hSpos : 0 < S := lt_of_le_of_ne hS (Ne.symm hSz)
     by_contra hnot
     have hbad : 0 < c ^ 2 * S - F := lt_of_not_ge hnot
