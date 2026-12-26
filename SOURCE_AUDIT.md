@@ -1,3 +1,35 @@
+## 有限交代双線形関係の対角条件からの外積因子化 (2026-12-27)
+
+Added `alternatingPairFactorN_existsUnique_of_diagonal_zero` to
+`CRPCRD/FiniteAlternatingPairFactorizationGeneral.lean`. It derives
+skew-symmetry from the diagonal-zero condition by polarization, then
+proves existence and uniqueness of the factor map through the finite
+skew-matrix model of the second exterior power. This removes the
+separate skew-symmetry premise required by the existing
+`alternatingPairFactorN_existsUnique`.
+
+**Assumptions:** finite coordinate dimension `Fin n`; an arbitrary
+real vector-space codomain `W`; a bilinear map represented by the
+existing nested linear-map type; and only
+`R u u = 0` for every input vector. The scalar field is `ℝ`, so
+the polarization step uses characteristic different from two.
+No topology, inner product, or additional skew-symmetry premise is
+assumed.
+
+**Duplicate check:** searched the exact proposed name and semantic
+variants for deriving skew-symmetry from diagonal alternation and
+for a finite exterior-square universal property under the diagonal
+condition alone. The existing
+`alternatingPairFactorN_existsUnique` requires both diagonal
+vanishing and skew-symmetry; no declaration with only the diagonal
+hypothesis was found.
+
+**UNVERIFIED:** code commit `b78eb63` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
+pending. No local build or GitHub Actions were run.
+
+---
+
 ## 任意有限閉路の非可換 holonomy に対する基点変更則 (2026-12-27)
 
 Added `pathTransport_closed_cyclic_conjugate` to
@@ -23,9 +55,9 @@ triangle; `pathTransport_closed_conjugate` concerns gauge changes,
 not cyclic relocation of the basepoint. No equivalent arbitrary
 finite-path declaration was found.
 
-**UNVERIFIED:** code commit `23598c6` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
-pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed code commit `e96131e` passed
+`CRPCRD.GaugeTransport` with exit 0 and zero errors, and the full
+repository build also succeeded.
 
 ---
 
