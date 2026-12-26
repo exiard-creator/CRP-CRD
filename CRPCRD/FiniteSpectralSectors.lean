@@ -624,4 +624,59 @@ theorem finiteModeCoupling_implicitMidpoint_unique
   linarith [hdi']
 
 
+/--
+The implicit-midpoint resolvent of a skew-symmetric finite coupling
+does not decrease the Euclidean squared norm. More precisely, for
+every real step size and every input z, the squared norm after applying
+I - (τ/2)V is the input squared norm plus (τ²/4) times the squared
+norm of Vz. This is a finite-dimensional algebraic stability identity;
+it does not require spectral block diagonality.
+-/
+theorem finiteModeCoupling_implicitMidpoint_resolvent_energy_eq
+    {n : ℕ} (z : Fin n → ℝ)
+    (V : Fin n → Fin n → ℝ) (τ : ℝ)
+    (hskew : ∀ i j, V i j = - V j i) :
+    (∑ i : Fin n,
+      (z i - τ * finiteModeCoupling V (fun j => z j / 2) i) ^ 2) =
+      (∑ i : Fin n, z i ^ 2) +
+        (τ ^ 2 / 4) *
+          (∑ i : Fin n, (finiteModeCoupling V z i) ^ 2) := by
+  have hzero :
+      ∑ i : Fin n, z i * finiteModeCoupling V z i = 0 := by
+    have h := finiteModeCoupling_skew_spectralEnergy_derivative_eq_zero
+      (eigenvalue := fun _ : Fin n => (1 : ℝ))
+      (x := z) (V := V) hskew
+      (by intro i j h; exact (h rfl).elim)
+    simpa [finiteModeCoupling] using h
+  have hhalf (i : Fin n) :
+      finiteModeCoupling V (fun j => z j / 2) i =
+        (1 / 2 : ℝ) * finiteModeCoupling V z i := by
+    unfold finiteModeCoupling
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  calc
+    (∑ i : Fin n,
+        (z i - τ * finiteModeCoupling V (fun j => z j / 2) i) ^ 2) =
+      ∑ i : Fin n,
+        (z i ^ 2 - τ * (z i * finiteModeCoupling V z i) +
+          (τ ^ 2 / 4) * (finiteModeCoupling V z i) ^ 2) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [hhalf i]
+            ring
+    _ = (∑ i : Fin n, z i ^ 2) -
+          τ * (∑ i : Fin n, z i * finiteModeCoupling V z i) +
+          (τ ^ 2 / 4) *
+            (∑ i : Fin n, (finiteModeCoupling V z i) ^ 2) := by
+          simp_rw [Finset.sum_sub_distrib, Finset.mul_sum]
+          ring
+    _ = (∑ i : Fin n, z i ^ 2) +
+          (τ ^ 2 / 4) *
+            (∑ i : Fin n, (finiteModeCoupling V z i) ^ 2) := by
+          rw [hzero]
+          ring
+
+
 end CRPCRD.Omnidirectional
