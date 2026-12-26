@@ -1208,7 +1208,7 @@ theorem finiteModeDirichletEnergy_heat_spectral_band_bound
       finiteModeDiscardedTailEnergy_heat_gap_bound
         κ t μ eigenvalue f (P := fun _ => False)
         hκ ht heigenvalue
-        (by intro i hi; exact (hi trivial).elim)
+        (by intro i hi; exact hi.elim)
     simpa [finiteModeDiscardedTailEnergy, finiteModeDirichletEnergy]
       using hupperBound
 
