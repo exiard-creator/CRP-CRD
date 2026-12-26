@@ -68,6 +68,33 @@ squared-amplitude weight is exactly the sum of the individual weights.
 Only self-adjointness of each projector and pairwise zero products are
 needed; neither normalization of the input vector nor completeness of
 the full projector family is assumed. -/
+
+
+/-- The product of two finite-coordinate self-adjoint projectors
+vanishes exactly when their ranges are orthogonal.  Range membership
+is stated using the actual linear-map ranges, rather than only pairs
+of vectors already written as projector outputs. -/
+theorem finiteCoordinateProjector_comp_eq_zero_iff_ranges_orthogonal
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (P Q : FiniteCoordinateProjector κ) :
+    P.map.comp Q.map = 0 ↔
+      ∀ x ∈ LinearMap.range P.map,
+        ∀ y ∈ LinearMap.range Q.map,
+          finiteComplexCoordinateInner x y = 0 := by
+  constructor
+  · intro h x hx y hy
+    rcases LinearMap.mem_range.mp hx with ⟨x', rfl⟩
+    rcases LinearMap.mem_range.mp hy with ⟨y', rfl⟩
+    exact
+      (finiteCoordinateProjector_comp_eq_zero_iff_range_orthogonal P Q).mp
+        h x' y'
+  · intro h
+    apply
+      (finiteCoordinateProjector_comp_eq_zero_iff_range_orthogonal P Q).mpr
+    intro x y
+    exact h (P.map x) (LinearMap.mem_range.mpr ⟨x, rfl⟩)
+      (Q.map y) (LinearMap.mem_range.mpr ⟨y, rfl⟩)
+
 theorem finiteCoordinateProjector_coarse_graining_weight
     {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι]
     (P : ι → FiniteCoordinateProjector κ)
