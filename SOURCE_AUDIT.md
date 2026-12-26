@@ -1,3 +1,25 @@
+## §9.4: 有限 implicit-midpoint 更新の線形保存量 (2026-12-26)
+
+Added `finiteModeCoupling_implicitMidpoint_linear_invariant`
+to `CRPCRD/FiniteSpectralSectors.lean`. The update preserves
+`∑ i, c i * x i` whenever the coefficient vector satisfies the
+explicit left-kernel condition `∀ j, ∑ i, c i * V i j = 0`.
+This is a conserved linear charge for the discrete update, and does
+not require skew-symmetry of the coupling matrix.
+
+**Assumptions:** finite coordinate space `Fin n`; real coupling
+matrix and arbitrary real step size; a coefficient vector `c`
+satisfying the stated left-kernel condition; and a candidate
+`xNext` satisfying the implicit-midpoint update equation. No
+existence claim, positivity, spectral block decomposition, or
+step-size restriction is assumed.
+
+**UNVERIFIED:** code pushed to `main` in commit `c492b60`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## §12: 有限疎重み付きグラフの平均ゼロ star-Poincaré 評価 (2026-12-26)
 
 Added `finiteWeightedGraphP123Laplacian_star_meanZero_coercivity`
