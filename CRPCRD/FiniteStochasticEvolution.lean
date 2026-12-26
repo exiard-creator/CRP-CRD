@@ -446,7 +446,14 @@ theorem finiteStochasticEvolutionIterate_cesaro_l1_drift
           ρ.population i) := by
             apply Finset.sum_le_sum
             intro i hi
-            exact abs_sub_le _ _
+            have hleft :
+                0 ≤ (finiteStochasticEvolutionIterate K m ρ).population i :=
+              (finiteStochasticEvolutionIterate K m ρ).nonneg i
+            have hright : 0 ≤ ρ.population i := ρ.nonneg i
+            simpa [abs_of_nonneg hleft, abs_of_nonneg hright] using
+              (abs_sub_le
+                ((finiteStochasticEvolutionIterate K m ρ).population i)
+                (ρ.population i))
       _ = (∑ i, (finiteStochasticEvolutionIterate K m ρ).population i) +
           ∑ i, ρ.population i := by
             rw [Finset.sum_add_distrib]
