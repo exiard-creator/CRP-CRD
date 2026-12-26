@@ -112,8 +112,8 @@ theorem finiteResolvedMemory_eq_finite_convolution
             _ = A ^ ((n - 1 - k) + 1) * B * y k := by
               rw [← pow_succ]
             _ = A ^ (n - k) * B * y k := by
-              congr 1
-              omega
+              have hexp : (n - 1 - k) + 1 = n - k := by omega
+              rw [hexp]
         exact hterm
       rw [hprop]
       have hsum :
