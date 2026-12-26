@@ -104,7 +104,7 @@ matrix unit. -/
 def finiteProductPointerSpectralProjector
     (D : FiniteProductPointerCoupling ι ε) (k : ι) :
     Matrix ι ι ℂ :=
-  Matrix.single k k (1 : ℂ)
+  Matrix.stdBasisMatrix k k (1 : ℂ)
 
 /-- A normalized rank-one pointer satisfying the product-coupling
 commutant condition is exactly one of the coordinate spectral
@@ -154,15 +154,15 @@ theorem finiteProductPointer_rankOne_eq_spectralProjector
     · subst j
       simp [finiteProductPointerRankOneMatrix,
         finiteProductPointerSpectralProjector, Matrix.vecMulVec,
-        Matrix.single_apply, hdiag]
+        Matrix.stdBasisMatrix, hdiag]
     · have hvj : v j = 0 := hzero j hjk
       simp [finiteProductPointerRankOneMatrix,
         finiteProductPointerSpectralProjector, Matrix.vecMulVec,
-        Matrix.single_apply, hjk, hvj]
+        Matrix.stdBasisMatrix, hjk, hvj]
   · have hvi : v i = 0 := hzero i hik
     simp [finiteProductPointerRankOneMatrix,
       finiteProductPointerSpectralProjector, Matrix.vecMulVec,
-      Matrix.single_apply, hik, hvi]
+      Matrix.stdBasisMatrix, hik, hvi]
 
 /-- Finite controlled evolution data for a nondegenerate diagonal
 observable A and a finite self-adjoint environment coupling B. -/
