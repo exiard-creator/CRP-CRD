@@ -4825,6 +4825,7 @@ theorem mem_positionsOf_iff
                     bs offset htail
                 omega
           · intro hba
+            simp at hba
             subst b
             simp [finiteQubitListPositionsOf]
       | succ i =>
