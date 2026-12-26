@@ -8,9 +8,10 @@ This module formalizes the finite orthogonal-branch normalization step
 in the proof of Theorem 8.14, equation (50), of
 "Complementary Relational Dynamics and Three-Dimensional Closure".
 
-It treats the branch vectors themselves as explicit data. It does not
-construct them from projectors, and therefore does not claim to
-formalize the full projective-measurement representation.
+It first proves normalization for explicit orthogonal branches, then
+constructs those branches as Pᵢψ from a finite complete family of
+pairwise orthogonal self-adjoint idempotent projectors. It remains a
+finite-coordinate result, not the arbitrary-Hilbert-space theorem.
 -/
 
 namespace CRPCRD
