@@ -342,4 +342,29 @@ noncomputable def finiteCoordinateProjector_finite_coarse_graining
       _ = ∑ a, ∑ i ∈ s, star (x a) * ((P i).map y a) := by
             rw [Finset.sum_comm]
 
+
+/-- The total Born weight of any selected finite family of pairwise
+orthogonal projective outcomes is bounded by the input weight, even
+when the selected family is not complete. This is the finite
+coarse-grained event-probability bound: omitted outcomes may carry the
+remaining weight, but cannot make the selected event exceed one for a
+normalized input.
+
+**Assumptions:** finite outcome and coordinate types; self-adjoint
+idempotent complex-linear projectors; zero ordered products for every
+pair of distinct outcomes; an arbitrary selected finite subset; and
+an arbitrary input vector. No completeness or normalization premise
+is needed for the homogeneous weight inequality. -/
+theorem finiteCoordinateProjector_finite_coarse_graining_weight_le_input
+    {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι]
+    (P : ι → FiniteCoordinateProjector κ)
+    (horthP : ∀ i j, i ≠ j →
+      (P i).map.comp (P j).map = 0)
+    (ψ : κ → ℂ) (s : Finset ι) :
+    (∑ i ∈ s, finiteProjectiveBranchWeight ((P i).map ψ)) ≤
+      finiteProjectiveBranchWeight ψ := by
+  rw [← finiteCoordinateProjector_coarse_graining_weight P horthP ψ s]
+  exact finiteCoordinateProjector_branch_weight_le_input
+    (finiteCoordinateProjector_finite_coarse_graining P s horthP) ψ
+
 end CRPCRD
