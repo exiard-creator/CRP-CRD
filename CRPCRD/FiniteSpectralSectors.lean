@@ -741,6 +741,107 @@ theorem finiteModeCoupling_implicitMidpoint_inner_eq
   linarith
 
 
+
+/--
+Two implicit-midpoint updates driven by the same skew-symmetric
+spectrally block-diagonal coupling preserve the weighted spectral
+inner product. This extends weighted energy conservation to pairings
+of distinct states; the update equations are explicit hypotheses and
+no solvability claim is made.
+-/
+theorem finiteModeCoupling_implicitMidpoint_spectralInner_eq
+    {n : ℕ} (eigenvalue x xNext y yNext : Fin n → ℝ)
+    (V : Fin n → Fin n → ℝ) (τ : ℝ)
+    (hskew : ∀ i j, V i j = - V j i)
+    (hblock : ∀ i j, eigenvalue i ≠ eigenvalue j → V i j = 0)
+    (hx : ∀ i,
+      xNext i - x i =
+        τ * finiteModeCoupling V (fun j => (xNext j + x j) / 2) i)
+    (hy : ∀ i,
+      yNext i - y i =
+        τ * finiteModeCoupling V (fun j => (yNext j + y j) / 2) i) :
+    (∑ i : Fin n, eigenvalue i * xNext i * yNext i) =
+      ∑ i : Fin n, eigenvalue i * x i * y i := by
+  classical
+  let midX : Fin n → ℝ := fun i => (xNext i + x i) / 2
+  let midY : Fin n → ℝ := fun i => (yNext i + y i) / 2
+  have hcouple_add (u v : Fin n → ℝ) :
+      ∀ i, finiteModeCoupling V (fun j => u j + v j) i =
+        finiteModeCoupling V u i + finiteModeCoupling V v i := by
+    intro i
+    simp [finiteModeCoupling, Finset.sum_add_distrib, mul_add]
+  have hsumstep (i : Fin n) :
+      (xNext i + yNext i) - (x i + y i) =
+        τ * finiteModeCoupling V
+          (fun j => (xNext j + yNext j + (x j + y j)) / 2) i := by
+    calc
+      (xNext i + yNext i) - (x i + y i) =
+          (xNext i - x i) + (yNext i - y i) := by ring
+      _ = τ * (finiteModeCoupling V midX i +
+          finiteModeCoupling V midY i) := by
+            rw [hx i, hy i]
+            ring
+      _ = τ * finiteModeCoupling V
+          (fun j => midX j + midY j) i := by
+            rw [hcouple_add]
+      _ = τ * finiteModeCoupling V
+          (fun j => (xNext j + yNext j + (x j + y j)) / 2) i := by
+            congr 1
+            congr 1
+            funext j
+            dsimp [midX, midY]
+            ring
+  have henergyX :=
+    finiteModeCoupling_implicitMidpoint_spectralEnergy_eq
+      eigenvalue x xNext V τ hskew hblock hx
+  have henergyY :=
+    finiteModeCoupling_implicitMidpoint_spectralEnergy_eq
+      eigenvalue y yNext V τ hskew hblock hy
+  have henergySum :=
+    finiteModeCoupling_implicitMidpoint_spectralEnergy_eq
+      eigenvalue (fun i => x i + y i)
+      (fun i => xNext i + yNext i) V τ hskew hblock hsumstep
+  have hexpandNext :
+      finiteModeDirichletEnergy eigenvalue
+          (fun i => xNext i + yNext i) =
+        finiteModeDirichletEnergy eigenvalue xNext +
+          2 * (∑ i, eigenvalue i * xNext i * yNext i) +
+          finiteModeDirichletEnergy eigenvalue yNext := by
+    unfold finiteModeDirichletEnergy
+    calc
+      (∑ i : Fin n, eigenvalue i * (xNext i + yNext i) ^ 2) =
+          ∑ i, (eigenvalue i * xNext i ^ 2 +
+            2 * (eigenvalue i * xNext i * yNext i) +
+            eigenvalue i * yNext i ^ 2) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              ring
+      _ = _ := by
+            rw [Finset.sum_add_distrib, Finset.sum_add_distrib,
+              Finset.mul_sum]
+  have hexpand :
+      finiteModeDirichletEnergy eigenvalue
+          (fun i => x i + y i) =
+        finiteModeDirichletEnergy eigenvalue x +
+          2 * (∑ i, eigenvalue i * x i * y i) +
+          finiteModeDirichletEnergy eigenvalue y := by
+    unfold finiteModeDirichletEnergy
+    calc
+      (∑ i : Fin n, eigenvalue i * (x i + y i) ^ 2) =
+          ∑ i, (eigenvalue i * x i ^ 2 +
+            2 * (eigenvalue i * x i * y i) +
+            eigenvalue i * y i ^ 2) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              ring
+      _ = _ := by
+            rw [Finset.sum_add_distrib, Finset.sum_add_distrib,
+              Finset.mul_sum]
+  rw [hexpandNext, hexpand] at henergySum
+  rw [henergyX, henergyY] at henergySum
+  linarith
+
+
 /--
 An implicit-midpoint update preserves every linear charge whose
 coefficient vector lies in the left kernel of the coupling matrix.
