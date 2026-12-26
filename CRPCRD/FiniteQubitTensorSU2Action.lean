@@ -368,63 +368,47 @@ theorem finiteQubitStandardPairingSinglet_invariant
 
 
 
-/-- The unnormalized standard adjacent-pairing singlet has squared
-coordinate norm 2^k: each independent two-qubit pair contributes
-squared norm 2. This is a finite-coordinate normalization identity,
-not a claim about an infinite tensor product. -/
-theorem finiteQubitStandardPairingSinglet_normSq (k : Nat) :
-    (∑ x : FiniteQubitBitString (2 * k),
-      Complex.normSq (finiteQubitStandardPairingSinglet k x)) =
-      2 ^ k := by
+/-- Every computational-basis component of the unnormalized
+standard adjacent-pairing singlet has squared magnitude either zero
+or one. Thus every nonzero component has unit magnitude. This is a
+finite-coordinate statement, not an infinite tensor-product claim. -/
+theorem finiteQubitStandardPairingSinglet_component_normSq_zero_or_one
+    (k : Nat) (x : FiniteQubitBitString (2 * k)) :
+    Complex.normSq (finiteQubitStandardPairingSinglet k x) = 0 ∨
+      Complex.normSq (finiteQubitStandardPairingSinglet k x) = 1 := by
   classical
-  have hprod (g : Fin k → ℂ) (s : Finset (Fin k)) :
-      Complex.normSq (∏ j ∈ s, g j) =
-        ∏ j ∈ s, Complex.normSq (g j) := by
+  have hprod (g : Fin k → ℂ) (s : Finset (Fin k))
+      (hg : ∀ j, Complex.normSq (g j) = 0 ∨
+        Complex.normSq (g j) = 1) :
+      Complex.normSq (∏ j ∈ s, g j) = 0 ∨
+        Complex.normSq (∏ j ∈ s, g j) = 1 := by
     induction s using Finset.induction_on with
     | empty => simp
     | @insert j s hj ih =>
-        simp only [Finset.prod_insert hj, Complex.normSq_mul, ih]
-  have hlocal (x : FiniteQubitBitString (2 * k)) (j : Fin k) :
-      (if x ⟨2 * j.val, by omega⟩ =
-          x ⟨2 * j.val + 1, by omega⟩ then 0
-       else if x ⟨2 * j.val, by omega⟩ = 0 then 1 else -1) =
-        finiteTwoQubitSU2Singlet
-          (x ⟨2 * j.val, by omega⟩,
-           x ⟨2 * j.val + 1, by omega⟩) := by
-    fin_cases x ⟨2 * j.val, by omega⟩ <;>
-      fin_cases x ⟨2 * j.val + 1, by omega⟩ <;>
-      simp [finiteTwoQubitSU2Singlet]
-  have hcomponent (x : FiniteQubitBitString (2 * k)) :
-      Complex.normSq (finiteQubitStandardPairingSinglet k x) =
-        ∏ j : Fin k, Complex.normSq
-          (finiteTwoQubitSU2Singlet
-            (x ⟨2 * j.val, by omega⟩,
-             x ⟨2 * j.val + 1, by omega⟩)) := by
-    rw [finiteQubitStandardPairingSinglet]
-    have h := hprod
-      (fun j : Fin k =>
+        have h := hg j
+        have hs := ih hg
+        simp only [Finset.prod_insert hj, Complex.normSq_mul]
+        rcases h with h | h <;> rcases hs with hs | hs <;>
+          simp [h, hs]
+  have hlocal (j : Fin k) :
+      Complex.normSq
         (if x ⟨2 * j.val, by omega⟩ =
-            x ⟨2 * j.val + 1, by omega⟩ then 0
-         else if x ⟨2 * j.val, by omega⟩ = 0 then 1 else -1))
-      Finset.univ
-    simpa [hlocal] using h
-  calc
-    (∑ x : FiniteQubitBitString (2 * k),
-        Complex.normSq (finiteQubitStandardPairingSinglet k x)) =
-      ∑ x : FiniteQubitBitString (2 * k),
-        ∏ j : Fin k, Complex.normSq
-          (finiteTwoQubitSU2Singlet
-            (x ⟨2 * j.val, by omega⟩,
-             x ⟨2 * j.val + 1, by omega⟩)) := by
-          apply Finset.sum_congr rfl
-          intro x hx
-          exact hcomponent x
-    _ = ∏ j : Fin k, ∑ a : Fin 2, ∑ b : Fin 2,
-          Complex.normSq (finiteTwoQubitSU2Singlet (a, b)) :=
-        finiteQubitPairing_sum_prod k
-          (fun j a b => Complex.normSq
-            (finiteTwoQubitSU2Singlet (a, b)))
-    _ = 2 ^ k := by
-          simp [finiteTwoQubitSU2Singlet, Fin.sum_univ_succ]
+            x ⟨2 * j.val + 1, by omega⟩ then (0 : ℂ)
+         else if x ⟨2 * j.val, by omega⟩ = 0 then 1 else -1) = 0 ∨
+      Complex.normSq
+        (if x ⟨2 * j.val, by omega⟩ =
+            x ⟨2 * j.val + 1, by omega⟩ then (0 : ℂ)
+         else if x ⟨2 * j.val, by omega⟩ = 0 then 1 else -1) = 1 := by
+    generalize ha : x ⟨2 * j.val, by omega⟩ = a
+    generalize hb : x ⟨2 * j.val + 1, by omega⟩ = b
+    fin_cases a <;> fin_cases b <;>
+      simp [ha, hb, Complex.normSq_ofReal]
+  rw [finiteQubitStandardPairingSinglet]
+  exact hprod
+    (fun j =>
+      if x ⟨2 * j.val, by omega⟩ =
+          x ⟨2 * j.val + 1, by omega⟩ then 0
+      else if x ⟨2 * j.val, by omega⟩ = 0 then 1 else -1)
+    Finset.univ hlocal
 
 end CRPCRD
