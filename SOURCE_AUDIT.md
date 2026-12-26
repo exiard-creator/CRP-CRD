@@ -23,7 +23,7 @@ name and for resolvent Dirichlet-energy / gradient-bound variants;
 no matching theorem was found. The proof uses the existing L²
 resolvent estimate and exact energy identity.
 
-**UNVERIFIED:** code commit `e9358dd` and this audit entry are pushed
+**UNVERIFIED:** code commit `75ff7a8` and this audit entry are pushed
 to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0 module build is
 pending. No local build or GitHub Actions were run.
 
