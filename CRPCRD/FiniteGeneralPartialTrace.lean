@@ -151,9 +151,11 @@ theorem finiteGeneralPartialTraceRight_bimodule
           finiteGeneralPartialTraceRight_lift R) =
       L * finiteGeneralPartialTraceRight M * R := by
   ext a b
-  simp [finiteGeneralPartialTraceRight,
+  simp only [finiteGeneralPartialTraceRight,
     finiteGeneralPartialTraceRight_lift, Matrix.mul_apply,
-    Finset.mul_sum, Finset.sum_mul, mul_assoc]
+    Finset.mul_sum, Finset.sum_mul, mul_assoc,
+    Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ,
+    ↓reduceIte]
 
 
 end
