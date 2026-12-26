@@ -131,7 +131,8 @@ theorem finiteGeneralPartialTraceRight_kronecker
       (Matrix.trace N) • M := by
   ext a b
   simp [finiteGeneralPartialTraceRight, Matrix.kroneckerMap_apply,
-    Matrix.trace, Matrix.diag, Finset.mul_sum]
+    Matrix.trace, Matrix.diag]
+  rw [Finset.mul_sum]
   ring
 
 end
