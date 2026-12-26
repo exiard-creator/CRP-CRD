@@ -2776,6 +2776,7 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_l1_absolute_source_bound
           hsumSource.symm
         _ = ∑ i, (c * z i + G.potential i * z i) := by
           rw [Finset.sum_add_distrib, Finset.sum_add_distrib, hL]
+          simp only [add_zero]
           rw [← Finset.sum_add_distrib]
           apply Finset.sum_congr rfl
           intro i _
