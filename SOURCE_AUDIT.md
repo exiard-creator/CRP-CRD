@@ -1,3 +1,30 @@
+## §8: 逐次有限 Kraus 測定の条件付き確率連鎖則 (2026-12-26)
+
+Added `finiteGeneralKrausInstrumentSequentialOutcomeProbability_chain`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. The joint probability
+of selecting outcome k in the first instrument and j in the second
+equals the first outcome probability multiplied by the second
+instrument's outcome probability on the normalized conditional state
+after the first outcome.
+
+**Assumptions:** two finite Kraus instruments with their existing
+completeness identities; finite outcome and Kraus-index types with
+decidable equality; a finite density input; and strictly positive
+probability for the selected first-stage outcome. The strict
+positivity assumption is needed to define the normalized conditional
+state. No additional assumption is made on the second-stage outcome.
+
+**Scope:** two sequential finite-dimensional discrete instruments.
+Zero-probability first-stage branches are excluded from the conditional
+formula; no continuous-outcome or infinite-dimensional result is
+claimed.
+
+**UNVERIFIED:** code pushed to `main` in commit `71697c6`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module build is pending. No
+local build or GitHub Actions were run.
+
+---
+
 ## §9.4: 有限 implicit-midpoint 更新の重み付き内積保存 (2026-12-26)
 
 Added `finiteModeCoupling_implicitMidpoint_spectralInner_eq` to
