@@ -16,12 +16,15 @@
 A, D と行列 M : Matrix (A × D) (A × D) ℂ に対し、D 因子を縮約する
 `finiteGeneralPartialTraceRight` を定義した。加法性、複素スカラーとの
 可換性、および入力行列の正値性・自己共役性を仮定しない全トレース保存を証明した。
+さらに、捨てる座標ごとに埋め込んだベクトルの二次形式へ分解することで
+正半定値性保存 `finiteGeneralPartialTraceRight_posSemidef` を追加し、
+`FiniteGeneralDensityState` の部分トレースが再び有限密度状態となる
+`finiteGeneralPartialTraceRightDensity` を定義した。
 
-**未検証：** 新規モジュールは Lean 4.19.0 / Mathlib 4.19.0 で未ビルド。
-今回の単位では部分トレース後の正半定値性をまだ証明しておらず、
-出力を一般の有限密度状態として構成したとは主張しない。
-正値性保存を次の実質的な残項目として残す。連続・無限次元・trace-class
-の主張は含まない。GitHub Actions およびローカルビルドは実行していない。
+**未検証：** 今回追加した正半定値性保存と密度状態の系を含む新規コードは
+Lean 4.19.0 / Mathlib 4.19.0 で未ビルド。Museの再ビルド確認待ち。
+連続・無限次元・trace-class の主張は含まない。
+GitHub Actions およびローカルビルドは実行していない。
 
 ---
 
