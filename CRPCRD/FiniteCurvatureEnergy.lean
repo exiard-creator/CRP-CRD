@@ -306,7 +306,9 @@ theorem finiteCurvatureEnergy_explicitEuler_quantitative_dissipation
         ‖D.codifferential curvature‖ ^ 2 := by
     nlinarith [norm_nonneg curvature,
       norm_nonneg (D.codifferential curvature)]
-  nlinarith [henergy', hgapSq, hstep]
+  have hgapScaled := mul_le_mul_of_nonneg_left hgapSq
+    (show 0 ≤ τ * η by positivity)
+  nlinarith [henergy', hgapScaled, hstep]
 
 
 end CRPCRD
