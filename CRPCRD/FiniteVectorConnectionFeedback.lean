@@ -1048,6 +1048,76 @@ theorem finiteCoupledImplicitEuler_energy_nonincreasing_of_posDef
   dsimp [finiteConnectionEnergy]
   nlinarith
 
+
+
+
+/-- Quantitative energy decay for a genuinely coupled implicit-Euler
+step under uniform coercivity. If the quadratic form of the stiffness
+matrix is bounded below by μ times the squared Euclidean norm, then
+the energy before the step is bounded by the energy after the step
+with the explicit factor 1 + 2τμ.
+
+**Assumptions:** finite real coordinate space Fin m; nonnegative
+time step τ; a real coupling matrix A whose quadratic form satisfies
+μ * ‖y‖² ≤ ⟪y, Ay⟫ for every vector y, with μ > 0; and the implicit
+step relation x = y + τ A y. Symmetry is not separately required:
+the stated coercivity of the quadratic form is the exact property
+used. This is a finite discrete estimate, not a continuous-time
+semigroup or decay-rate theorem. -/
+theorem finiteCoupledImplicitEuler_energy_quantitative_contraction_of_coercive
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (τ μ : ℝ)
+    (hτ : 0 ≤ τ) (hμ : 0 < μ)
+    (hcoercive : ∀ y : Fin m → ℝ,
+      μ * finiteConnectionEnergy y ≤
+        ∑ i : Fin m, y i * (∑ j : Fin m, A i j * y j))
+    (x y : Fin m → ℝ)
+    (hstep : ∀ i,
+      x i = y i + τ * (∑ j : Fin m, A i j * y j)) :
+    (1 + 2 * τ * μ) * finiteConnectionEnergy y ≤
+      finiteConnectionEnergy x := by
+  let q : ℝ :=
+    ∑ i : Fin m, y i * (∑ j : Fin m, A i j * y j)
+  let z : ℝ :=
+    ∑ i : Fin m, (∑ j : Fin m, A i j * y j) ^ 2
+  have hq : μ * finiteConnectionEnergy y ≤ q := by
+    exact hcoercive y
+  have hz : 0 ≤ z := by
+    dsimp [z]
+    exact Finset.sum_nonneg fun i hi => sq_nonneg _
+  have henergy :
+      finiteConnectionEnergy x =
+        finiteConnectionEnergy y + 2 * τ * q + τ ^ 2 * z := by
+    rw [finiteConnectionEnergy, finiteConnectionEnergy]
+    calc
+      (∑ i : Fin m, x i ^ 2) =
+          ∑ i : Fin m, (y i + τ * (∑ j : Fin m, A i j * y j)) ^ 2 := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [hstep i]
+      _ = ∑ i : Fin m,
+          ((y i) ^ 2 +
+            2 * τ * (y i * (∑ j : Fin m, A i j * y j)) +
+            τ ^ 2 * (∑ j : Fin m, A i j * y j) ^ 2) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+      _ = (∑ i : Fin m, y i ^ 2) +
+          (∑ i : Fin m, 2 * τ *
+            (y i * (∑ j : Fin m, A i j * y j))) +
+          (∑ i : Fin m, τ ^ 2 *
+            (∑ j : Fin m, A i j * y j) ^ 2) := by
+            rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
+      _ = finiteConnectionEnergy y + 2 * τ * q + τ ^ 2 * z := by
+            simp [finiteConnectionEnergy, q, z, ← Finset.mul_sum]
+  have hE : 0 ≤ finiteConnectionEnergy y :=
+    finiteConnectionEnergy_nonneg y
+  have hcross :
+      2 * τ * (μ * finiteConnectionEnergy y) ≤ 2 * τ * q :=
+    mul_le_mul_of_nonneg_left hq (by positivity)
+  rw [henergy]
+  dsimp [finiteConnectionEnergy]
+  nlinarith [hz, hE, hcross, hτ]
+
 end CRPCRD.Omnidirectional
 
 
