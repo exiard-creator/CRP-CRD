@@ -1354,15 +1354,14 @@ theorem finiteStochasticKernelDetailedBalance_backward_l2_equality_iff_constant_
     have hstep {a b : Fin n}
         (hab : 0 < K.weight b a) (hmean : f a = m a) :
         f b = f a ∧ f b = m b := by
-      have hproduct : 0 < π b * K.weight a b := by
-        rw [← hbal b a]
-        exact mul_pos (hπ_pos a) hab
+      have hproduct : 0 < π a * K.weight b a := mul_pos (hπ_pos a) hab
       have hreverse : 0 < K.weight a b := by
+        have hbal' : π a * K.weight b a = π b * K.weight a b := hbal b a
         by_contra hnot
         have hle : K.weight a b ≤ 0 := le_of_not_gt hnot
-        nlinarith
-      have hba := hlocal b a hab
-      have hab' := hlocal a b hreverse
+        nlinarith [hπ_pos b]
+      have hba := hlocal a b hab
+      have hab' := hlocal b a hreverse
       constructor
       · calc
           f b = m a := hba
@@ -1372,7 +1371,7 @@ theorem finiteStochasticKernelDetailedBalance_backward_l2_equality_iff_constant_
             calc
               f b = m a := hba
               _ = f a := hmean.symm
-          _ = m b := hab'.symm
+          _ = m b := hab'
     have hreach :
         ∀ {b : Fin n},
           Relation.ReflTransGen
