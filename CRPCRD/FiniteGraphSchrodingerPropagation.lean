@@ -1021,31 +1021,14 @@ theorem finiteWeightedGraphP123Laplacian_meanZero_coercivity
       (∑ i : Fin n, (x a) ^ 2) =
         (Fintype.card (Fin n) : ℝ) * (x a) ^ 2 := by
     simp
-  have hvariance :
-      (∑ i, (x i - x a) ^ 2) =
-        (∑ i, (x i) ^ 2) +
-          (Fintype.card (Fin n) : ℝ) * (x a) ^ 2 := by
-    calc
-      (∑ i, (x i - x a) ^ 2) =
-          ∑ i, (x i ^ 2 - 2 * (x i * x a) + (x a) ^ 2) := by
-            apply Finset.sum_congr rfl
-            intro i hi
-            ring
-      _ = (∑ i, (x i) ^ 2) -
-            2 * (∑ i, x i * x a) +
-            ∑ i, (x a) ^ 2 := by
-              rw [Finset.sum_add_distrib, Finset.sum_sub_distrib]
-              have hcomm : (∑ i, x i * x a * 2) =
-                  (∑ i, x a * x i) * 2 := by
-                rw [Finset.sum_mul]
-                apply Finset.sum_congr rfl
-                intro i hi
-                ring
-              linarith [hcomm]
-      _ = (∑ i, (x i) ^ 2) +
-            (Fintype.card (Fin n) : ℝ) * (x a) ^ 2 := by
-              rw [hcross, hconstant]
-              ring
+  have hexp : (∑ i, (x i - x a) ^ 2) =
+      ∑ i, ((x i) ^ 2 - 2 * (x i * x a) + (x a) ^ 2) := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    ring
+  rw [hexp, Finset.sum_add_distrib, Finset.sum_sub_distrib,
+    ← Finset.mul_sum, hcross, hconstant]
+  ring
   have hnorm_le :
       (∑ i, (x i) ^ 2) ≤ ∑ i, (x i - x a) ^ 2 := by
     rw [hvariance]
