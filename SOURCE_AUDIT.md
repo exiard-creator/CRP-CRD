@@ -1,3 +1,27 @@
+## 有限 path holonomy の内部 spur 挿入不変性 (2026-12-27)
+
+Added `discretePathHolonomy_cancel_internal_spur` to
+`CRPCRD/FinitePullbackConnection.lean`. Inserting an immediately
+reversed edge pair at any internal vertex leaves the U(1)-valued
+holonomy of a finite path unchanged. This is a finite path-reduction
+invariance result, not merely the zero transport of the spur itself.
+
+**Assumptions:** an arbitrary vertex type, a real-valued discrete
+edge connection satisfying antisymmetry `A y x = -A x y`, and
+arbitrary finite prefix and suffix lists plus the inserted vertex.
+No closed-path, graph finiteness, or field-equation assumption is
+required.
+
+**Scope:** invariance under this elementary spur insertion for
+finite Abelian paths. It does not establish invariance under general
+homotopy, non-Abelian path reduction, or continuum deformation.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## 有限 path holonomy の経路反転に対する逆元則 (2026-12-27)
 
 Added `discretePathHolonomy_reverse_mul` to
