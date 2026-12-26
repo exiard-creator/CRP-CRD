@@ -1,3 +1,46 @@
+## 有限 Schrödinger Green 列の狭義正値性 (2026-12-27)
+
+Added `finiteWeightedGraphP123Schrodinger_green_column_pos` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For each vertex j,
+the unique solution with point source `f(i) = if i = j then 1 else 0`
+is strictly positive at every vertex. This gives strict positivity
+of every Green-function column in the finite weighted-graph model.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative edge weights and real on-site potential; pointwise
+`0 < c + G.potential i`; positive-edge connectivity between every
+pair of vertices; and the finite coordinatewise Schrödinger operator.
+Existence and uniqueness are derived from the existing finite
+resolvent theorem. No uniform positive lower bound on edge weights,
+continuum Green function, or infinite-dimensional claim is added.
+
+**Duplicate check:** searched the exact proposed name
+`finiteWeightedGraphP123Schrodinger_green_column_pos` and semantic
+variants for finite Schrödinger Green kernels, Green-matrix entry
+positivity, and point-source response positivity. No equivalent
+declaration was found. The existing
+`finiteWeightedGraphP123Schrodinger_resolvent_pos_of_connected`
+proves positivity for an arbitrary nonnegative source that is
+positive somewhere, while the existing existence/uniqueness theorem
+does not specialize that result to the canonical point-source
+columns. The new theorem packages both facts as a Green-column result.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+**Audit reconciliation:** the older §16 note saying that the concrete
+Dyck-plan singlet basis was not assembled is stale. The current source
+contains `finiteQubitDyckPlanPairingSet_singlet_basis`, which combines
+the concrete noncrossing family, profile injectivity, and Catalan
+cardinality. Muse's report for commit `54207cd` confirms the target
+multiview module and full repository build, but does not by itself
+verify the separate ladder-operator module; the basis theorem's
+verification status therefore remains dependent on its own reported
+build result.
+
+---
+
 ## 有限 visibility-weighted ray 目的関数の強凸ギャップ評価 (2026-12-27)
 
 Added `finiteVisibilityRayObjective_strong_convexity_gap` to
