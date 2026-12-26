@@ -463,4 +463,117 @@ theorem finiteNonlinearUnresolved_finite_horizon_sensitivity_varying_input
   exact hfinal
 
 
+/-- A nonautonomous finite nonlinear unresolved recurrence. The
+resolved and unresolved linear coefficients may vary at every step. -/
+def IsFiniteNonlinearUnresolvedTrajectoryVarying
+    (A B : ℕ → ℝ) (N : ℕ → ℝ → ℝ → ℝ)
+    (x y : ℕ → ℝ) : Prop :=
+  ∀ n, y (n + 1) =
+    A n * y n + B n * x n + N n (x n) (y n)
+
+/-- Recursive finite-horizon error envelope for a time-varying
+nonlinear memory system. -/
+def finiteNonlinearUnresolvedErrorEnvelope
+    (r c δ : ℕ → ℝ) (D₀ : ℝ) : ℕ → ℝ
+  | 0 => D₀
+  | n + 1 =>
+      r n * finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ n +
+        c n * δ n
+
+/-- Nonautonomous discrete Grönwall estimate for nonlinear memory.
+At each step, the unresolved feedback coefficient and the resolved
+input gain may vary. Under the stated stepwise Lipschitz bounds and
+input-error envelope, the actual discrepancy is bounded by the
+recursively accumulated envelope. No uniform contraction assumption
+is required over a finite horizon. -/
+theorem finiteNonlinearUnresolved_varying_coefficients_error_bound
+    (A B Lx Ly δ : ℕ → ℝ) (D₀ : ℝ)
+    (N : ℕ → ℝ → ℝ → ℝ) (x x' y y' : ℕ → ℝ)
+    (hinit : |y 0 - y' 0| ≤ D₀)
+    (hy : IsFiniteNonlinearUnresolvedTrajectoryVarying A B N x y)
+    (hy' : IsFiniteNonlinearUnresolvedTrajectoryVarying A B N x' y')
+    (hLx : ∀ n, 0 ≤ Lx n) (hLy : ∀ n, 0 ≤ Ly n)
+    (hδ : ∀ n, 0 ≤ δ n) (hD₀ : 0 ≤ D₀)
+    (hinput : ∀ n, |x n - x' n| ≤ δ n)
+    (hNL : ∀ n u u' v v',
+      |N n u v - N n u' v'| ≤
+        Lx n * |u - u'| + Ly n * |v - v'|) :
+    ∀ n,
+      |y n - y' n| ≤
+        finiteNonlinearUnresolvedErrorEnvelope
+          (fun k => |A k| + Ly k)
+          (fun k => |B k| + Lx k) δ D₀ n := by
+  let r : ℕ → ℝ := fun k => |A k| + Ly k
+  let c : ℕ → ℝ := fun k => |B k| + Lx k
+  have hr0 : ∀ k, 0 ≤ r k := by
+    intro k
+    dsimp [r]
+    positivity
+  have hc0 : ∀ k, 0 ≤ c k := by
+    intro k
+    dsimp [c]
+    positivity
+  have hbound : ∀ n,
+      |y n - y' n| ≤
+        finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ n := by
+    intro n
+    induction n with
+    | zero =>
+        simpa [finiteNonlinearUnresolvedErrorEnvelope] using hinit
+    | succ n ih =>
+        have hstep :
+            |y (n + 1) - y' (n + 1)| ≤
+              r n * |y n - y' n| + c n * δ n := by
+          rw [hy n, hy' n]
+          have hdecomp :
+              A n * y n + B n * x n + N n (x n) (y n) -
+                (A n * y' n + B n * x' n + N n (x' n) (y' n)) =
+              A n * (y n - y' n) +
+                B n * (x n - x' n) +
+                (N n (x n) (y n) - N n (x' n) (y' n)) := by
+            ring
+          rw [hdecomp]
+          calc
+            |A n * (y n - y' n) +
+                B n * (x n - x' n) +
+                (N n (x n) (y n) - N n (x' n) (y' n))| ≤
+              |A n| * |y n - y' n| +
+                |B n| * |x n - x' n| +
+                |N n (x n) (y n) - N n (x' n) (y' n)| := by
+                  calc
+                    _ ≤ |A n * (y n - y' n) +
+                        B n * (x n - x' n)| +
+                        |N n (x n) (y n) - N n (x' n) (y' n)| :=
+                      abs_add_le _ _
+                    _ ≤ |A n * (y n - y' n)| +
+                        |B n * (x n - x' n)| +
+                        |N n (x n) (y n) - N n (x' n) (y' n)| := by
+                      exact add_le_add_right (abs_add_le _ _) _
+                    _ = _ := by rw [abs_mul, abs_mul]
+            _ ≤ |A n| * |y n - y' n| +
+                |B n| * |x n - x' n| +
+                (Lx n * |x n - x' n| + Ly n * |y n - y' n|) := by
+                  exact add_le_add_left
+                    (hNL n (x n) (x' n) (y n) (y' n)) _
+            _ ≤ r n * |y n - y' n| + c n * δ n := by
+                  dsimp [r, c]
+                  have hx := hinput n
+                  have hcx := mul_le_mul_of_nonneg_left hx
+                    (by positivity : 0 ≤ |B n| + Lx n)
+                  nlinarith [abs_nonneg (y n - y' n),
+                    abs_nonneg (x n - x' n)]
+        calc
+          |y (n + 1) - y' (n + 1)| ≤
+              r n * |y n - y' n| + c n * δ n := hstep
+          _ ≤ r n *
+                finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ n +
+                c n * δ n := by
+              exact add_le_add
+                (mul_le_mul_of_nonneg_left ih (hr0 n)) le_rfl
+          _ = finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ (n + 1) := by
+              rfl
+  intro n
+  exact hbound n
+
+
 end CRPCRD.Omnidirectional
