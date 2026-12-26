@@ -5835,33 +5835,6 @@ theorem finiteQubitDyckPlanPairingSet_noncrossing
   rw [← hPw]
   exact finiteQubitDyckWordType_toPerfectPairing_noncrossing k w
 
-/-- The concrete Dyck-plan image family has singlets which form a
-basis (linear independence and spanning) of the finite middle-weight
-E/F/H infinitesimal-invariant subspace. Its noncrossing property,
-profile injectivity, and Catalan cardinality are all discharged by
-the concrete construction. This is not a claim about the full
-group-fixed subspace; integration from the Lie algebra action is
-separate. -/
-theorem finiteQubitDyckPlanPairingSet_singlet_basis
-    (k : Nat) (hk : 0 < k) :
-    (let S := finiteQubitDyckPlanPairingSet k
-     let v : {P // P ∈ S} →
-        finiteQubitMiddleWeightInfinitesimalInvariantSubspace k := fun P =>
-       ⟨⟨finiteQubitPerfectPairingSinglet P.1,
-           finiteQubitPerfectPairingSinglet_mem_middleWeight P.1⟩,
-         finiteQubitPerfectPairingSinglet_mem_middleWeightInfinitesimalInvariant
-           P.1⟩
-     LinearIndependent ℂ v ∧
-       Submodule.span ℂ (Set.range v) = ⊤) := by
-  let S := finiteQubitDyckPlanPairingSet k
-  have hinj :
-      Function.Injective (finiteQubitDyckWordType_toPerfectPairing k) :=
-    finiteQubitDyckWordType_toPerfectPairing_injective k
-  have hcard : S.card = catalan k :=
-    finiteQubitDyckPlanPairingSet_card k hinj
-  exact finiteQubitPerfectPairingSinglet_basis_of_catalan
-    hk S (finiteQubitDyckPlanPairingSet_noncrossing k)
-    (finiteQubitDyckPlanPairingSet_profile_injective k) hcard
 
 
 /-! ### Catalan count versus the concrete invariant-subspace dimension
@@ -5999,6 +5972,35 @@ theorem finiteQubitPerfectPairingSinglet_basis_of_catalan
         _ = Module.finrank ℂ (finiteQubitMiddleWeightInfinitesimalInvariantSubspace k) :=
           finiteQubitDyckWordType_card_eq_middleInvariant_finrank k hk)
   exact ⟨hli, hspan⟩
+
+
+/-- The concrete Dyck-plan image family has singlets which form a
+basis (linear independence and spanning) of the finite middle-weight
+E/F/H infinitesimal-invariant subspace. Its noncrossing property,
+profile injectivity, and Catalan cardinality are all discharged by
+the concrete construction. This is not a claim about the full
+group-fixed subspace; integration from the Lie algebra action is
+separate. -/
+theorem finiteQubitDyckPlanPairingSet_singlet_basis
+    (k : Nat) (hk : 0 < k) :
+    (let S := finiteQubitDyckPlanPairingSet k
+     let v : {P // P ∈ S} →
+        finiteQubitMiddleWeightInfinitesimalInvariantSubspace k := fun P =>
+       ⟨⟨finiteQubitPerfectPairingSinglet P.1,
+           finiteQubitPerfectPairingSinglet_mem_middleWeight P.1⟩,
+         finiteQubitPerfectPairingSinglet_mem_middleWeightInfinitesimalInvariant
+           P.1⟩
+     LinearIndependent ℂ v ∧
+       Submodule.span ℂ (Set.range v) = ⊤) := by
+  let S := finiteQubitDyckPlanPairingSet k
+  have hinj :
+      Function.Injective (finiteQubitDyckWordType_toPerfectPairing k) :=
+    finiteQubitDyckWordType_toPerfectPairing_injective k
+  have hcard : S.card = catalan k :=
+    finiteQubitDyckPlanPairingSet_card k hinj
+  exact finiteQubitPerfectPairingSinglet_basis_of_catalan
+    hk S (finiteQubitDyckPlanPairingSet_noncrossing k)
+    (finiteQubitDyckPlanPairingSet_profile_injective k) hcard
 
 
 end CRPCRD
