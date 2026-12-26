@@ -1,3 +1,37 @@
+## 有限 Schrödinger resolvent の経路別定量的正値伝播下界 (2026-12-27)
+
+Added `finiteWeightedGraphP123Schrodinger_resolvent_path_lower_bound`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For a
+nonnegative source that is strictly positive at a specified vertex,
+the theorem gives every vertex a quantitative lower bound along some
+positive-edge path: there exists a finite path length m such that
+`(ε / M)^m * (f j / M) ≤ x i`. This strengthens qualitative strict
+positivity by retaining explicit dependence on the edge lower bound,
+the diagonal-plus-degree upper bound, and a path length.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative edge weights and fixed real on-site potential;
+`0 < c + Vᵢ` at every vertex; `0 < ε` and `0 < M`;
+every positive edge has weight at least ε; the total coefficient
+`c + Vᵢ + Σⱼ κᵢⱼ` is at most M at every vertex; a pointwise
+nonnegative source with `f j > 0` at the selected source vertex;
+positive-edge connectivity; and a candidate solution of the
+coordinatewise Schrödinger equation. The statement is finite and
+discrete and makes no continuum or uniform-geometry claim.
+
+**Duplicate check:** searched the exact declaration name and semantic
+variants for quantitative lower bounds propagated along positive-edge
+paths for finite Schrödinger resolvents. No equivalent declaration
+was found. Existing `finiteWeightedGraphP123Schrodinger_resolvent_pos_of_connected`
+proves only strict positivity, without an explicit path-dependent
+lower bound.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## 有限 Schrödinger resolvent の狭義ソース比較原理 (2026-12-27)
 
 Added `finiteWeightedGraphP123Schrodinger_resolvent_strict_monotone_of_connected`
