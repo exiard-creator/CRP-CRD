@@ -632,6 +632,7 @@ theorem finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro j hj
+    ring
   have hswap : t₂ = -t₁ := by
     dsimp [t₁, t₂]
     calc
@@ -644,7 +645,6 @@ theorem finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy
             apply Finset.sum_congr rfl
             intro j hj
             rw [G.kappa_symm]
-            ring
       _ = - ∑ i, ∑ j, G.kappa i j * (x i - x j) * x i := by
             simp_rw [show ∀ i j,
               G.kappa i j * (x j - x i) * x i =
