@@ -2640,4 +2640,145 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_shift_monotone
   intro i
   exact sub_nonneg.mp (hnonneg i)
 
+
+
+/-- L¹ absolute-source domination for a finite Schrödinger resolvent
+with a nonconstant on-site potential. If z solves the same operator
+equation with source |f|, then |xᵢ| ≤ zᵢ pointwise. A uniform positive
+lower bound μ on c + Vᵢ consequently gives
+μ * Σᵢ |xᵢ| ≤ Σᵢ |fᵢ|.
+
+**Assumptions:** finite vertex type Fin n; the existing symmetric,
+nonnegative weighted-graph structure and its real on-site potential;
+μ > 0 and μ ≤ c + G.potential i at every vertex; real fields x,z,f;
+and the explicit coordinatewise equations for x with source f and
+z with source |f|. The result is conditional on both candidate
+solutions; it asserts neither existence nor invertibility. No
+connectedness or positive lower bound on edge weights is required. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_l1_absolute_source_bound
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c μ : ℝ) (hμ : 0 < μ)
+    (hdiag : ∀ i : Fin n, μ ≤ c + G.potential i)
+    (x z f : Fin n → ℝ)
+    (hx : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i)
+    (hz : ∀ i,
+      c * z i +
+        (G.potential i * z i +
+          finiteWeightedGraphP123LaplacianAction G z i) = |f i|) :
+    μ * (∑ i, |x i|) ≤ ∑ i, |f i| := by
+  have hpositive : ∀ i : Fin n, 0 < c + G.potential i := by
+    intro i
+    exact lt_of_lt_of_le hμ (hdiag i)
+  have hzn :=
+    finiteWeightedGraphP123Schrodinger_resolvent_nonneg
+      G c hpositive z (fun i => |f i|)
+      (by intro i; exact abs_nonneg _) hz
+  have hcompare (u v p q : Fin n → ℝ)
+      (hu : ∀ i,
+        c * u i +
+          (G.potential i * u i +
+            finiteWeightedGraphP123LaplacianAction G u i) = p i)
+      (hv : ∀ i,
+        c * v i +
+          (G.potential i * v i +
+            finiteWeightedGraphP123LaplacianAction G v i) = q i)
+      (hpq : ∀ i, p i ≤ q i) :
+      ∀ i, u i ≤ v i := by
+    have haction (i : Fin n) :
+        finiteWeightedGraphP123LaplacianAction G
+            (fun j => v j - u j) i =
+          finiteWeightedGraphP123LaplacianAction G v i -
+            finiteWeightedGraphP123LaplacianAction G u i := by
+      simp only [finiteWeightedGraphP123LaplacianAction]
+      rw [← Finset.sum_sub_distrib]
+      apply Finset.sum_congr rfl
+      intro j hj
+      ring
+    have hsolve (i : Fin n) :
+        c * (v i - u i) +
+          (G.potential i * (v i - u i) +
+            finiteWeightedGraphP123LaplacianAction G
+              (fun j => v j - u j) i) = q i - p i := by
+      rw [haction i]
+      linarith [hu i, hv i]
+    have hsource : ∀ i, 0 ≤ q i - p i := by
+      intro i
+      exact sub_nonneg.mpr (hpq i)
+    have hnonneg :=
+      finiteWeightedGraphP123Schrodinger_resolvent_nonneg
+        G c hpositive (fun i => v i - u i)
+        (fun i => q i - p i) hsource hsolve
+    intro i
+    exact sub_nonneg.mp (hnonneg i)
+  have hupper := hcompare x z f (fun i => |f i|)
+    hx hz (by intro i; exact le_abs_self (f i))
+  have hnegSolve : ∀ i,
+      c * (-x i) +
+        (G.potential i * (-x i) +
+          finiteWeightedGraphP123LaplacianAction G
+            (fun j => -x j) i) = -f i := by
+    intro i
+    have hsum :
+        finiteWeightedGraphP123LaplacianAction G
+            (fun j => -x j) i =
+          -finiteWeightedGraphP123LaplacianAction G x i := by
+      simp only [finiteWeightedGraphP123LaplacianAction]
+      rw [show (fun j => G.kappa i j * ((-x i) - (-x j))) =
+          (fun j => -(G.kappa i j * (x i - x j))) from by
+            funext j
+            ring]
+      rw [Finset.sum_neg_distrib]
+    rw [hsum]
+    linarith [hx i]
+  have hlower := hcompare (fun i => -x i) z
+    (fun i => -f i) (fun i => |f i|)
+    hnegSolve hz (by intro i; exact neg_le_abs (f i))
+  have habs : ∀ i, |x i| ≤ z i := by
+    intro i
+    have hleft : -z i ≤ x i := by linarith [hlower i]
+    exact abs_le.mpr ⟨hleft, hupper i⟩
+  have hsumabs : (∑ i, |x i|) ≤ ∑ i, z i := by
+    apply Finset.sum_le_sum
+    intro i hi
+    exact habs i
+  have hL :
+      (∑ i, finiteWeightedGraphP123LaplacianAction G z i) = 0 := by
+    have hbilin :=
+      finiteWeightedGraphP123Laplacian_bilinear_eq_half_edge_energy
+        G (fun _ => (1 : ℝ)) z
+    simpa using hbilin
+  have hmassEq :
+      (∑ i, |f i|) =
+        ∑ i, (c + G.potential i) * z i := by
+    have hsum :
+        (∑ i, (c * z i +
+          (G.potential i * z i +
+            finiteWeightedGraphP123LaplacianAction G z i))) =
+          ∑ i, |f i| := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      exact hz i
+    rw [Finset.sum_add_distrib, Finset.sum_add_distrib, hL,
+      add_zero] at hsum
+    calc
+      ∑ i, |f i| =
+          ∑ i, (c * z i + G.potential i * z i) := hsum.symm
+      _ = ∑ i, (c + G.potential i) * z i := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        ring
+  have hmassLower :
+      μ * (∑ i, z i) ≤ ∑ i, |f i| := by
+    rw [hmassEq]
+    apply Finset.sum_le_sum
+    intro i hi
+    exact mul_le_mul_of_nonneg_right (hdiag i) (hzn i)
+  calc
+    μ * (∑ i, |x i|) ≤ μ * (∑ i, z i) :=
+      mul_le_mul_of_nonneg_left hsumabs (le_of_lt hμ)
+    _ ≤ ∑ i, |f i| := hmassLower
+
 end CRPCRD
