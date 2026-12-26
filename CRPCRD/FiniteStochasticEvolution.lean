@@ -423,19 +423,18 @@ theorem finiteStochasticEvolutionIterate_cesaro_l1_drift
         ((finiteStochasticEvolutionIterate K (r + 1) ρ).population i -
           (finiteStochasticEvolutionIterate K r ρ).population i))|) ≤
       2 / (m : ℝ) := by
-  have htel (i : Fin n) :
-      (∑ r ∈ Finset.range m,
+  have htel_all (k : ℕ) (i : Fin n) :
+      (∑ r ∈ Finset.range k,
         ((finiteStochasticEvolutionIterate K (r + 1) ρ).population i -
           (finiteStochasticEvolutionIterate K r ρ).population i)) =
-        (finiteStochasticEvolutionIterate K m ρ).population i -
+        (finiteStochasticEvolutionIterate K k ρ).population i -
           ρ.population i := by
-    induction m with
-    | zero => simp at hm
-    | succ m ih =>
-        rw [Finset.sum_range_succ]
-        rw [ih]
-        simp only [Nat.succ_eq_add_one]
+    induction k with
+    | zero => simp [finiteStochasticEvolutionIterate]
+    | succ k ih =>
+        rw [Finset.sum_range_succ, ih]
         ring
+  have htel (i : Fin n) := htel_all m i
   have hdist :
       (∑ i, |(finiteStochasticEvolutionIterate K m ρ).population i -
         ρ.population i|) ≤ 2 := by
@@ -450,10 +449,10 @@ theorem finiteStochasticEvolutionIterate_cesaro_l1_drift
                 0 ≤ (finiteStochasticEvolutionIterate K m ρ).population i :=
               (finiteStochasticEvolutionIterate K m ρ).nonneg i
             have hright : 0 ≤ ρ.population i := ρ.nonneg i
-            simpa [abs_of_nonneg hleft, abs_of_nonneg hright] using
-              (abs_sub_le
-                ((finiteStochasticEvolutionIterate K m ρ).population i)
-                (ρ.population i))
+            have h := abs_sub_le
+              ((finiteStochasticEvolutionIterate K m ρ).population i)
+              0 (ρ.population i)
+            simpa [abs_of_nonneg hleft, abs_of_nonneg hright] using h
       _ = (∑ i, (finiteStochasticEvolutionIterate K m ρ).population i) +
           ∑ i, ρ.population i := by
             rw [Finset.sum_add_distrib]
