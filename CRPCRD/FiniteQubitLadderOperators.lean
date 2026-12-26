@@ -5411,6 +5411,28 @@ theorem finiteQubitPerfectPairingSinglet_catalan_family_dimension
           (finiteQubitMiddleWeightInfinitesimalInvariantSubspace k) :=
         finiteQubitDyckWordType_card_eq_middleInvariant_finrank k hk
 
+
+/-- Every finite perfect-pairing singlet lies in the middle-weight
+infinitesimal-invariant subspace: it is annihilated by E, F, and H.
+This packages the three separately proved finite ladder identities
+as one subspace-membership theorem. It does not assert a Catalan basis
+classification or an infinite-dimensional representation result. -/
+theorem finiteQubitPerfectPairingSinglet_mem_middleWeightInfinitesimalInvariant
+    {k : Nat} (P : FiniteQubitPerfectPairing k) :
+    ⟨finiteQubitPerfectPairingSinglet P,
+      finiteQubitPerfectPairingSinglet_mem_middleWeight P⟩ ∈
+      finiteQubitMiddleWeightInfinitesimalInvariantSubspace k := by
+  change finiteQubitLadderE (2 * k)
+      (finiteQubitPerfectPairingSinglet P) = 0 ∧
+    finiteQubitLadderF (2 * k)
+      (finiteQubitPerfectPairingSinglet P) = 0 ∧
+    finiteQubitLadderH (2 * k)
+      (finiteQubitPerfectPairingSinglet P) = 0
+  exact ⟨finiteQubitLadderE_perfectPairingSinglet P,
+    finiteQubitLadderF_perfectPairingSinglet P,
+    finiteQubitLadderH_perfectPairingSinglet P⟩
+
+
 /-- The noncrossing singlet family indexed by a finite set S is a
 basis of the middle-weight infinitesimal-invariant subspace whenever
 its prefix profiles are injective and its cardinality is Catalan.
@@ -5430,15 +5452,14 @@ noncomputable def finiteQubitPerfectPairingSinglet_basis_of_catalan
     Basis {P // P ∈ S} ℂ
       (finiteQubitMiddleWeightInfinitesimalInvariantSubspace k) := by
   classical
-  let V := finiteQubitMiddleWeightInfinitesimalInvariantSubspace k
   let v : {P // P ∈ S} → V := fun P =>
     ⟨⟨finiteQubitPerfectPairingSinglet P.1,
         finiteQubitPerfectPairingSinglet_mem_middleWeight P.1⟩,
       finiteQubitPerfectPairingSinglet_mem_middleWeightInfinitesimalInvariant
         P.1⟩
   let incl :
-      V →ₗ[ℂ] (FiniteQubitBitString (2 * k) → ℂ) :=
-    (finiteQubitWeightSubspace (2 * k) k).subtype.comp V.subtype
+      finiteQubitMiddleWeightInfinitesimalInvariantSubspace k →ₗ[ℂ] (FiniteQubitBitString (2 * k) → ℂ) :=
+    (finiteQubitWeightSubspace (2 * k) k).subtype.comp (finiteQubitMiddleWeightInfinitesimalInvariantSubspace k).subtype
   have hincl_inj : Function.Injective incl := by
     intro x y h
     apply Subtype.ext
@@ -5463,29 +5484,9 @@ noncomputable def finiteQubitPerfectPairingSinglet_basis_of_catalan
       _ = catalan k := hcard
       _ = Fintype.card (finiteQubitDyckWordType k) := by
         rw [finiteQubitDyckWordType_card]
-      _ = Module.finrank ℂ V :=
+      _ = Module.finrank ℂ (finiteQubitMiddleWeightInfinitesimalInvariantSubspace k) :=
         finiteQubitDyckWordType_card_eq_middleInvariant_finrank k hk
   exact Basis.mk hli hspan
-
-/-- Every finite perfect-pairing singlet lies in the middle-weight
-infinitesimal-invariant subspace: it is annihilated by E, F, and H.
-This packages the three separately proved finite ladder identities
-as one subspace-membership theorem. It does not assert a Catalan basis
-classification or an infinite-dimensional representation result. -/
-theorem finiteQubitPerfectPairingSinglet_mem_middleWeightInfinitesimalInvariant
-    {k : Nat} (P : FiniteQubitPerfectPairing k) :
-    ⟨finiteQubitPerfectPairingSinglet P,
-      finiteQubitPerfectPairingSinglet_mem_middleWeight P⟩ ∈
-      finiteQubitMiddleWeightInfinitesimalInvariantSubspace k := by
-  change finiteQubitLadderE (2 * k)
-      (finiteQubitPerfectPairingSinglet P) = 0 ∧
-    finiteQubitLadderF (2 * k)
-      (finiteQubitPerfectPairingSinglet P) = 0 ∧
-    finiteQubitLadderH (2 * k)
-      (finiteQubitPerfectPairingSinglet P) = 0
-  exact ⟨finiteQubitLadderE_perfectPairingSinglet P,
-    finiteQubitLadderF_perfectPairingSinglet P,
-    finiteQubitLadderH_perfectPairingSinglet P⟩
 
 
 end CRPCRD
