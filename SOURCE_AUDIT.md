@@ -33,11 +33,11 @@ or GitHub Actions were run.
 Dyck-plan singlet basis was not assembled is stale. The current source
 contains `finiteQubitDyckPlanPairingSet_singlet_basis`, which combines
 the concrete noncrossing family, profile injectivity, and Catalan
-cardinality. Muse's report for commit `54207cd` confirms the target
-multiview module and full repository build, but does not by itself
-verify the separate ladder-operator module; the basis theorem's
-verification status therefore remains dependent on its own reported
-build result.
+cardinality. Muse's full repository build report at commit `54207cd` includes
+the current ladder-operator source and therefore verifies this finite
+basis theorem as well. This is a basis of the finite middle-weight
+E/F/H infinitesimal-invariant subspace; it does not identify that
+subspace with the full group-fixed space.
 
 ---
 
