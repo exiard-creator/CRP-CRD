@@ -167,9 +167,9 @@ noncomputable def finiteCoordinateProjector_merge
     have hpq' : P.map (Q.map x) = 0 := by simpa using hpq
     have hqp' : Q.map (P.map x) = 0 := by simpa using hqp
     rw [hpp, hqq, hpq', hqp']
+    simp
   selfAdjoint := by
     intro x y
-    simp only [map_add]
     unfold finiteComplexCoordinateInner
     simp only [Pi.add_apply, star_add, Finset.sum_add_distrib]
     rw [P.selfAdjoint x y, Q.selfAdjoint x y]
