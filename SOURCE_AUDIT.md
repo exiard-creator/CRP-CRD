@@ -1,3 +1,33 @@
+## 有限 Hermitian Hamiltonian と可換な観測量の保存則 (2026-12-27)
+
+Added `finiteHermitianHamiltonian_conservedObservable` to
+`CRPCRD/FiniteControlledInteractionExponential.lean`. For the finite
+Schrödinger propagator (U(t)=\exp(-itH)), it proves the exact
+Heisenberg-picture conservation identity (U(t)^* O U(t)=O) at
+every real time.
+
+**Assumptions:** finite complex coordinate space indexed by
+`ε × ι`; Hermitian Hamiltonian `Hᴴ = H`; Hermitian observable
+`Oᴴ = O`; and the explicit commutation relation `H * O = O * H`.
+The time parameter is any real number and the normalization is
+`ℏ = 1`. No spectral nondegeneracy or initial-state restriction
+is needed. This is a finite-matrix statement only.
+
+**Duplicate check:** grep/search checked the exact declaration name
+and semantic variants for conservation of a Hermitian observable
+commuting with a finite Hamiltonian under its matrix-exponential
+Schrödinger evolution. No equivalent theorem was found. The existing
+`finiteControlledExp_skewHermitian_unitary` proves generic
+unitarity, and `finiteHermitianHamiltonian_schrodinger_propagator_unitary`
+proves unitarity for a Hermitian Hamiltonian; neither states
+conservation of a commuting observable.
+
+**UNVERIFIED:** code commit `c303ffc` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
+pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限 Hermitian Hamiltonian による Schrödinger propagator のユニタリ性 (2026-12-27)
 
 Added `finiteHermitianHamiltonian_schrodinger_propagator_unitary`
@@ -26,9 +56,9 @@ specific controlled-interaction construction; neither states the
 general Hermitian-Hamiltonian specialization with the `-itH`
 generator.
 
-**UNVERIFIED:** code commit `806f6e4` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
-pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed that the target module
+`CRPCRD.FiniteControlledInteractionExponential` passed with exit 0
+and no errors for commit `a942118`.
 
 ---
 
