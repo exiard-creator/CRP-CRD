@@ -1,3 +1,39 @@
+## 有限重み付きグラフ Schrödinger resolvent のポテンシャル比較原理 (2026-12-27)
+
+Added `finiteWeightedGraphP123Schrodinger_resolvent_potential_monotone` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For two finite
+weighted-graph Schrödinger operators with the same graph Laplacian,
+shift, and nonnegative source, increasing the on-site potential
+pointwise decreases any corresponding solution pointwise. The proof
+uses positivity preservation for the higher-potential solution, then
+applies the minimum principle to the difference equation with source
+`(W.potential - G.potential) * y`.
+
+**Assumptions:** finite vertex type `Fin n`; two existing graph
+structures with the same symmetric nonnegative edge weights (the
+Laplacian component is therefore identical) and respective real
+potentials; fixed real shift `c`; pointwise
+`G.potential i ≤ W.potential i`; `0 < c + G.potential i` at
+every vertex (which implies strict positivity for `W)); a common
+pointwise nonnegative source; and candidate solutions of both
+coordinatewise equations. No connectedness or uniform positive
+edge-weight lower bound is required. The theorem is conditional on
+both solutions and makes no new existence claim.
+
+**Duplicate check:** searched the exact proposed declaration name,
+potential-monotonicity variants, and finite graph Schrödinger
+resolvent comparisons with ordered potentials and a common
+nonnegative source. Existing shift-monotonicity compares different
+scalar shifts for one fixed potential; existing source monotonicity
+compares different sources for one fixed operator. Neither compares
+two ordered on-site potentials. No equivalent theorem was found.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## 非定数ポテンシャルを持つ有限 Schrödinger resolvent の存在・一意性 (2026-12-27)
 
 Added `finiteWeightedGraphP123Schrodinger_resolvent_existsUnique`
