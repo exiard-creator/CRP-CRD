@@ -7917,3 +7917,40 @@ pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
 pending. No local build or GitHub Actions were run.
 
 ---
+
+
+## 任意の有限完全ペアリング singlet の対角 SU(2) 不変性 (2026-12-27)
+
+Added `finiteQubitDiagonalSU2Matrix_mulVec_siteRelabel` and
+`finiteQubitPerfectPairingSinglet_invariant` to
+`CRPCRD/FiniteQubitLadderOperators.lean`. The first theorem proves
+that the componentwise diagonal action commutes with every finite site
+permutation. The second applies this identity to the explicit
+site-relabeling equivalence from an arbitrary oriented perfect pairing
+to the standard adjacent pairing, proving that every such paired
+singlet is fixed by every `FiniteQubitSU2` action.
+
+**Assumptions:** a finite even number `2*k` of qubit sites; an existing
+labelled, oriented perfect-pairing equivalence
+`Fin k × Fin 2 ≃ Fin (2*k)`; and an arbitrary element of the existing
+finite SU(2) matrix model. No noncrossing condition, middle-weight
+restriction beyond the singlet's existing definition, or additional
+physical premise is imposed.
+
+**Duplicate check:** searched the exact proposed declaration name and
+semantic variants for arbitrary perfect-pairing singlet invariance under
+the diagonal SU(2) action. The existing
+`finiteQubitStandardPairingSinglet_invariant` covers only the standard
+adjacent pairing; the existing arbitrary-pairing results establish
+E/F/H annihilation and site-relabelled coefficients, but not this
+group-action invariance statement. No equivalent arbitrary-pairing
+invariance theorem was found.
+
+**Scope:** this proves that the constructed paired singlets belong to
+the finite group-fixed subspace. It does not prove the converse that
+the full group-fixed subspace equals the E/F/H common kernel, nor does
+it claim a continuum or infinite-dimensional representation result.
+
+**UNVERIFIED:** code commit `c40959b` and this audit entry are pushed
+to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
+No local build or GitHub Actions were run.
