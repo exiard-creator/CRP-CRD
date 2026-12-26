@@ -119,6 +119,21 @@ def finiteGeneralPartialTraceRightDensity
     rw [finiteGeneralPartialTraceRight_trace]
     exact ρ.trace_one
 
+
+/-- The partial trace of a finite Kronecker product is the left
+factor multiplied by the trace of the discarded right factor. This
+characterizes the operation on elementary tensor-product operators;
+no positivity, self-adjointness, or normalization assumptions are
+needed. -/
+theorem finiteGeneralPartialTraceRight_kronecker
+    (M : Matrix A A ℂ) (N : Matrix D D ℂ) :
+    finiteGeneralPartialTraceRight (Matrix.kroneckerMap (· * ·) M N) =
+      (Matrix.trace N) • M := by
+  ext a b
+  simp [finiteGeneralPartialTraceRight, Matrix.kroneckerMap_apply,
+    Matrix.trace, Matrix.diag, Finset.mul_sum]
+  ring
+
 end
 
 end CRPCRD
