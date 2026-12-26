@@ -2033,6 +2033,58 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_l2_bound
     nlinarith [hquad]
 
 
+/-- L² perturbation stability for the shifted finite weighted-graph
+resolvent. If x and y solve the same shifted graph equation with
+sources f and g, respectively, then the squared Euclidean distance
+between the solutions is bounded by the squared distance between the
+sources divided by c².
+
+**Assumptions:** a finite vertex type Fin n; the existing symmetric,
+nonnegative weighted-graph structure; one common shift c > 0; real
+fields x, y, f, and g; and the two coordinatewise resolvent equations.
+No connectedness, lower edge-weight bound, or existence assumption
+is added: the theorem is conditional on the two displayed solutions. -/
+theorem finiteWeightedGraphP123Laplacian_resolvent_l2_difference_bound
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : ℝ) (hc : 0 < c)
+    (x y f g : Fin n → ℝ)
+    (hx : ∀ i,
+      c * x i + finiteWeightedGraphP123LaplacianAction G x i = f i)
+    (hy : ∀ i,
+      c * y i + finiteWeightedGraphP123LaplacianAction G y i = g i) :
+    c ^ 2 * (∑ i, (x i - y i) ^ 2) ≤
+      ∑ i, (f i - g i) ^ 2 := by
+  have hlinear (i : Fin n) :
+      finiteWeightedGraphP123LaplacianAction G
+          (fun j => x j - y j) i =
+        finiteWeightedGraphP123LaplacianAction G x i -
+          finiteWeightedGraphP123LaplacianAction G y i := by
+    change
+      (∑ j, G.kappa i j * ((x i - y i) - (x j - y j))) =
+        (∑ j, G.kappa i j * (x i - x j)) -
+          (∑ j, G.kappa i j * (y i - y j))
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro j _
+    ring
+  have hdiff : ∀ i,
+      c * (x i - y i) +
+          finiteWeightedGraphP123LaplacianAction G
+            (fun j => x j - y j) i = f i - g i := by
+    intro i
+    rw [hlinear i]
+    calc
+      c * (x i - y i) +
+          (finiteWeightedGraphP123LaplacianAction G x i -
+            finiteWeightedGraphP123LaplacianAction G y i) =
+          (c * x i + finiteWeightedGraphP123LaplacianAction G x i) -
+            (c * y i + finiteWeightedGraphP123LaplacianAction G y i) := by
+              ring
+      _ = f i - g i := by rw [hx i, hy i]
+  exact finiteWeightedGraphP123Laplacian_resolvent_l2_bound
+    G c hc (fun i => x i - y i) (fun i => f i - g i) hdiff
+
+
 /-- Resolvent Dirichlet-energy estimate for a finite symmetric
 nonnegative weighted graph. For a positive shift, the weighted edge
 energy of a solution is controlled by the squared source norm:
