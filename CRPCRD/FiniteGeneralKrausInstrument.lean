@@ -57,6 +57,68 @@ def finiteGeneralKrausInstrumentApply
     (X : Matrix ι ι ℂ) : Matrix ι ι ℂ :=
   ∑ k, ∑ a, M.operators k a * X * (M.operators k a)ᴴ
 
+/-- The Heisenberg-picture map dual to the nonselective
+Schrödinger-picture Kraus map, acting on arbitrary complex matrices. -/
+def finiteGeneralKrausInstrumentHeisenbergApply
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (Y : Matrix ι ι ℂ) : Matrix ι ι ℂ :=
+  ∑ k, ∑ a, (M.operators k a)ᴴ * Y * M.operators k a
+
+/-- Finite-dimensional Schrödinger-Heisenberg duality for a general
+multi-Kraus instrument. For arbitrary complex input and observable
+matrices, the trace pairing is preserved by passing to the adjoint
+Kraus map; neither matrix is required to be positive or normalized. -/
+theorem finiteGeneralKrausInstrumentApply_trace_pairing
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (X Y : Matrix ι ι ℂ) :
+    Matrix.trace (Y * finiteGeneralKrausInstrumentApply M X) =
+      Matrix.trace (finiteGeneralKrausInstrumentHeisenbergApply M Y * X) := by
+  unfold finiteGeneralKrausInstrumentApply
+    finiteGeneralKrausInstrumentHeisenbergApply
+  calc
+    Matrix.trace (Y * (∑ k, ∑ a,
+        M.operators k a * X * (M.operators k a)ᴴ)) =
+      ∑ k, Matrix.trace (Y * (∑ a,
+        M.operators k a * X * (M.operators k a)ᴴ)) := by
+          rw [Matrix.mul_sum, Matrix.trace_sum]
+    _ = ∑ k, ∑ a, Matrix.trace
+        (Y * (M.operators k a * X * (M.operators k a)ᴴ)) := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          rw [Matrix.mul_sum, Matrix.trace_sum]
+    _ = ∑ k, ∑ a, Matrix.trace
+        ((M.operators k a)ᴴ * Y * M.operators k a * X) := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          apply Finset.sum_congr rfl
+          intro a ha
+          calc
+            Matrix.trace
+                (Y * (M.operators k a * X * (M.operators k a)ᴴ)) =
+              Matrix.trace
+                ((Y * (M.operators k a * X)) *
+                  (M.operators k a)ᴴ) := by
+                    rw [← Matrix.mul_assoc]
+            _ = Matrix.trace
+                ((M.operators k a)ᴴ *
+                  (Y * (M.operators k a * X))) := by
+                    rw [Matrix.trace_mul_comm]
+            _ = Matrix.trace
+                ((M.operators k a)ᴴ * Y * M.operators k a * X) := by
+                    simp only [Matrix.mul_assoc]
+    _ = Matrix.trace
+        ((∑ k, ∑ a,
+          (M.operators k a)ᴴ * Y * M.operators k a) * X) := by
+            rw [Matrix.sum_mul, Matrix.sum_mul, Matrix.trace_sum,
+              Matrix.trace_sum]
+
+/-- The Heisenberg-picture map is unital by the instrument's
+Kraus-completeness identity. -/
+theorem finiteGeneralKrausInstrumentHeisenbergApply_one
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α)) :
+    finiteGeneralKrausInstrumentHeisenbergApply M 1 = 1 := by
+  simp [finiteGeneralKrausInstrumentHeisenbergApply, M.completeness]
+
 /-- The finite nonselective Kraus map preserves the trace of every
 complex matrix. The only structural assumption is the instrument's
 Kraus completeness identity; X need not be positive or normalized. -/
