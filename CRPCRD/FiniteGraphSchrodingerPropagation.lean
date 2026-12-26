@@ -1517,7 +1517,7 @@ theorem finiteWeightedGraphP123SchrodingerPropagator_entry_bound
       finiteWeightedGraphP123Generator G hbar hhbar i j :
         Matrix (Fin n) (Fin n) ℂ)‖ ≤ M)
     (i j : Fin n) :
-    ‖CRPCRD.finiteGraphP124SchrodingerPropagator
+    ‖_root_.finiteGraphP124SchrodingerPropagator
       (fun a b => finiteWeightedGraphP123Generator G hbar hhbar a b)
       t hbar i j‖ ≤
       Real.exp (|t| * M / hbar) *
@@ -1529,7 +1529,7 @@ theorem finiteWeightedGraphP123SchrodingerPropagator_entry_bound
     intro a b hab
     exact finiteWeightedGraphP123Generator_local
       G D hadj hbar hhbar a b (by simpa [H] using hab)
-  have hbound := CRPCRD.finiteGraphP124_schrodingerPropagator_norm_le
+  have hbound := _root_.finiteGraphP124_schrodingerPropagator_norm_le
     D H hlocal t hbar M hhbar (by simpa [H] using hM) i j
   simpa [H] using hbound
 
