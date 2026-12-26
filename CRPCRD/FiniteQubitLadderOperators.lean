@@ -5471,7 +5471,7 @@ noncomputable def finiteQubitPerfectPairingSinglet_basis_of_catalan
     exact congrArg (fun f : FiniteQubitBitString (2 * k) → ℂ => f)
       h
   have hincl : LinearMap.ker incl = ⊥ :=
-    (LinearMap.ker_eq_bot (f := incl)).mpr hincl_inj
+    LinearMap.ker_eq_bot_of_injective hincl_inj
   have hli0 :=
     finiteQubitPerfectPairingSinglet_linearIndependent_of_profiles_injective
       S hprofiles
