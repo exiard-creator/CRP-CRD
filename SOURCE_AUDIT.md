@@ -1,3 +1,28 @@
+## Theorem 22.21: 有限閉路 Wilson holonomy の gauge invariance (2026-12-27)
+
+Added `discretePathHolonomy`, `discretePathHolonomy_gauge_covariant`,
+and `discreteClosedPathHolonomy_gauge_invariant` to
+`CRPCRD/FinitePullbackConnection.lean`. The open-path U(1) holonomy
+transforms by the relative gauge phase at its endpoint and startpoint;
+for every closed finite vertex path this factor is exactly one, so
+the Wilson-loop holonomy is gauge invariant. This extends the
+existing triangular-loop identity to arbitrary finite closed paths.
+
+**Assumptions:** an arbitrary vertex type, a real-valued edge
+connection, a real vertex gauge parameter, and (for the closed-loop
+corollary) the explicit endpoint condition
+`discretePathEndpoint start vertices = start`. No edge
+antisymmetry, graph finiteness, or field equation is required.
+
+**Scope:** finite combinatorial paths and exact vertex gauge changes.
+This does not establish continuum holonomy, curvature integration,
+or topological classification of gauge fields.
+
+**UNVERIFIED:** pushed to main; pending Muse build with Lean 4.19.0 /
+Mathlib 4.19.0. No local build or GitHub Actions were run.
+
+---
+
 ## Theorem 24.1 / Proposition 22.17: 有限 fan 三角形分割の離散 Stokes 恒等式 (2026-12-27)
 
 Added discreteFanCurvature_eq_boundary to
