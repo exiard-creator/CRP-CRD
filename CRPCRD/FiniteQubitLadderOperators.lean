@@ -5289,6 +5289,48 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_noncrossing
   · simpa [hqright, hrright, hpi, hpj] using Fin.lt_iff_val_lt_val.mp hpij
 
 
+/-! ### The finite image of all recursive Dyck pairing plans
+
+Choose one recursive plan for each Dyck word of semilength k and collect
+the resulting perfect pairings as a finite set. The choice is harmless
+for defining the image family; injectivity of this map is the remaining
+step needed to identify its cardinality with the Catalan number.
+UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0 build.
+-/
+
+/-- A chosen recursive pairing-plan image, indexed by a Dyck word
+of semilength k. -/
+noncomputable def finiteQubitDyckWordType_toPerfectPairing
+    (k : Nat) (w : finiteQubitDyckWordType k) :
+    FiniteQubitPerfectPairing k :=
+  cast w.2
+    (finiteQubitDyckPairingPlan_toPerfectPairing
+      (Classical.choice (finiteQubitDyckWord_exists_pairingPlan w.1)))
+
+/-- The finite set S of perfect pairings obtained as the image of all
+Dyck words of semilength k under the chosen recursive pairing plan. -/
+noncomputable def finiteQubitDyckPlanPairingSet
+    (k : Nat) : Finset (FiniteQubitPerfectPairing k) := by
+  classical
+  exact Finset.univ.image (finiteQubitDyckWordType_toPerfectPairing k)
+
+/-- If the chosen recursive plan map is injective, its image set has
+exactly Catalan k elements. This isolates the remaining injectivity
+obligation from the already established Dyck-word count.
+UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0 build. -/
+theorem finiteQubitDyckPlanPairingSet_card
+    (k : Nat)
+    (hinj : Function.Injective
+      (finiteQubitDyckWordType_toPerfectPairing k)) :
+    (finiteQubitDyckPlanPairingSet k).card = catalan k := by
+  classical
+  unfold finiteQubitDyckPlanPairingSet
+  rw [Finset.card_image_iff.mpr (by
+    intro a ha b hb hab
+    exact hinj hab)]
+  exact finiteQubitDyckWordType_card k
+
+
 /-! ### Left endpoints of the converted pairing -/
 
 /-- The set of left endpoints of the converted perfect pairing is
