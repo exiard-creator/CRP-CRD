@@ -1500,6 +1500,76 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_unique
   funext i
   linarith [hxy i, hyx i]
 
+/-- Uniqueness for a finite weighted-graph Schrödinger
+resolvent with a possibly nonconstant on-site potential. If every
+total diagonal coefficient c + Vᵢ is strictly positive, two real
+fields satisfying the same equation (c I + V + L)x = f must agree.
+
+**Assumptions:** finite vertex type Fin n; the existing symmetric,
+nonnegative weighted-graph structure; real c and on-site potential;
+pointwise 0 < c + G.potential i; and two candidate real fields
+satisfying the same coordinatewise equation. No connectedness or
+uniform positive lower bound on edge weights is required. The result
+is conditional on solutions and does not assert existence. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_unique
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : ℝ) (hdiag : ∀ i : Fin n, 0 < c + G.potential i)
+    (f x y : Fin n → ℝ)
+    (hx : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i)
+    (hy : ∀ i,
+      c * y i +
+        (G.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction G y i) = f i) :
+    x = y := by
+  classical
+  let d : Fin n → ℝ := fun i => x i - y i
+  have hlin (i : Fin n) :
+      finiteWeightedGraphP123LaplacianAction G (fun j => d j) i =
+        finiteWeightedGraphP123LaplacianAction G x i -
+          finiteWeightedGraphP123LaplacianAction G y i := by
+    simp only [finiteWeightedGraphP123LaplacianAction, d]
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  have hzero (i : Fin n) :
+      c * d i +
+        (G.potential i * d i +
+          finiteWeightedGraphP123LaplacianAction G d i) = 0 := by
+    rw [hlin i]
+    dsimp [d]
+    linarith [hx i, hy i]
+  have hpos :=
+    finiteWeightedGraphP123Schrodinger_resolvent_nonneg
+      G c hdiag d (fun _ => 0)
+      (by intro i; norm_num) hzero
+  have hnegAction (i : Fin n) :
+      finiteWeightedGraphP123LaplacianAction G (fun j => -d j) i =
+        -finiteWeightedGraphP123LaplacianAction G d i := by
+    simp only [finiteWeightedGraphP123LaplacianAction]
+    rw [← Finset.sum_neg_distrib]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  have hnegSolve (i : Fin n) :
+      c * (-d i) +
+        (G.potential i * (-d i) +
+          finiteWeightedGraphP123LaplacianAction G (fun j => -d j) i) = 0 := by
+    rw [hnegAction i]
+    linarith [hzero i]
+  have hneg :=
+    finiteWeightedGraphP123Schrodinger_resolvent_nonneg
+      G c hdiag (fun i => -d i) (fun _ => 0)
+      (by intro i; norm_num) hnegSolve
+  funext i
+  have hle : d i ≤ 0 := by linarith [hneg i]
+  have hge : 0 ≤ d i := hpos i
+  dsimp [d] at hle hge
+  linarith
+
 /-- Exact energy balance for a solution of the shifted finite
 weighted-graph resolvent equation. Pairing the equation
 (c I + L)x = f with x gives the mass term c‖x‖² plus the
