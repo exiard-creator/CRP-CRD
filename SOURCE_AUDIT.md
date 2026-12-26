@@ -1,3 +1,24 @@
+## 任意の有限完全ペアリング singlet の成分ノルム二分法 (2026-12-27)
+
+finiteQubitPerfectPairingSinglet_component_normSq_zero_or_one を
+FiniteQubitLadderOperators.lean に追加した。任意の有限完全ペアリング
+P と計算基底 bit-string x に対し、非正規化 singlet 成分の複素ノルム二乗が
+0 または 1 であることを示す。既存の標準隣接ペアリング版の結果を、
+finiteQubitPerfectPairingSinglet_eq_relabelled_standard が与える
+有限サイト置換を通して一般のラベル付き・向き付きペアリングへ移した。
+
+仮定は有限サイト数 2k、既存の FiniteQubitPerfectPairing k 構造、
+およびその定義済み singlet 成分のみ。連続テンソル積や無限次元主張は含まない。
+実装前に GitHub code search で定理名および「任意 perfect pairing singlet component norm」
+相当の同内容を検索し、同一結果が存在しないことを確認した。標準隣接ペアリングの
+既存定理とは対象範囲が異なる。
+
+**UNVERIFIED:** code commit 8f41654 を main に push 済み。
+Muse の Lean 4.19.0 / Mathlib 4.19.0 ビルド待ち。ローカルビルドと
+GitHub Actions は実行していない。
+
+---
+
 ## 有限重み付きグラフ resolvent の Dirichlet エネルギー評価 (2026-12-27)
 
 Added `finiteWeightedGraphP123Laplacian_resolvent_dirichlet_energy_bound`
