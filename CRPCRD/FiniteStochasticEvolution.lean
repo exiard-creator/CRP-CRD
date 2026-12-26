@@ -1319,4 +1319,102 @@ theorem finiteStochasticKernelDetailedBalance_backward_l2_equality_iff
       _ = 0 := hsumzero
 
 
+/-- Under reversibility, connected support and one positive self-loop
+force equality in backward L² contraction to occur only for constant
+observables. The self-loop rules out the alternating-class equality
+modes that can persist on a bipartite reversible chain.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+Fin n; a strictly positive reference weight π; detailed balance;
+one state root with K(root,root) > 0; and every state reachable from
+root by a finite chain of positive transition weights. No normalization
+of π, uniform lower bound on transition weights, or separate
+aperiodicity assumption is required. This is a finite discrete-time
+statement. -/
+theorem finiteStochasticKernelDetailedBalance_backward_l2_equality_iff_constant_of_connected_selfLoop
+    {n : ℕ} (K : FiniteStochasticKernel n) (π f : Fin n → ℝ)
+    (root : Fin n) (hπ_pos : ∀ j, 0 < π j)
+    (hbal : finiteStochasticKernelDetailedBalance K π)
+    (hself : 0 < K.weight root root)
+    (hconnected : ∀ i,
+      Relation.ReflTransGen
+        (fun a b : Fin n => 0 < K.weight b a) root i) :
+    (∑ i, π i * f i ^ 2) -
+        (∑ j, π j *
+          (finiteStochasticKernelBackwardAction K f j) ^ 2) = 0 ↔
+      ∃ c : ℝ, ∀ i, f i = c := by
+  constructor
+  · intro heq
+    have hlocal :=
+      (finiteStochasticKernelDetailedBalance_backward_l2_equality_iff
+        K π f hπ_pos hbal).mp heq
+    let m : Fin n → ℝ := finiteStochasticKernelBackwardAction K f
+    have hrootmean : f root = m root := by
+      exact hlocal root root hself
+    have hstep {a b : Fin n}
+        (hab : 0 < K.weight b a) (hmean : f a = m a) :
+        f b = f a ∧ f b = m b := by
+      have hproduct : 0 < π b * K.weight a b := by
+        rw [← hbal b a]
+        exact mul_pos (hπ_pos a) hab
+      have hreverse : 0 < K.weight a b := by
+        by_contra hnot
+        have hle : K.weight a b ≤ 0 := le_of_not_gt hnot
+        nlinarith
+      have hba := hlocal b a hab
+      have hab' := hlocal a b hreverse
+      constructor
+      · calc
+          f b = m a := hba
+          _ = f a := hmean.symm
+      · calc
+          f b = f a := by
+            calc
+              f b = m a := hba
+              _ = f a := hmean.symm
+          _ = m b := hab'.symm
+    have hreach :
+        ∀ {b : Fin n},
+          Relation.ReflTransGen
+            (fun a b : Fin n => 0 < K.weight b a) root b →
+          f b = f root ∧ f b = m b := by
+      intro b hpath
+      induction hpath with
+      | refl =>
+          exact ⟨rfl, hrootmean⟩
+      | tail hpath hab ih =>
+          obtain ⟨hconstant, hmean⟩ := ih
+          have hnext := hstep hab hmean
+          exact ⟨hnext.1.trans hconstant, hnext.2⟩
+    refine ⟨f root, ?_⟩
+    intro i
+    exact (hreach (hconnected i)).1
+  · rintro ⟨c, hf⟩
+    have hback (j : Fin n) :
+        finiteStochasticKernelBackwardAction K f j = c := by
+      change (∑ i, K.weight i j * f i) = c
+      calc
+        (∑ i, K.weight i j * f i) =
+            ∑ i, K.weight i j * c := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              rw [hf i]
+        _ = c := by
+              rw [← Finset.sum_mul, K.column_sum_one j]
+              ring
+    have hfirst : (∑ i, π i * f i ^ 2) =
+        ∑ i, π i * c ^ 2 := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      rw [hf i]
+    have hsecond :
+        (∑ j, π j *
+          (finiteStochasticKernelBackwardAction K f j) ^ 2) =
+        ∑ j, π j * c ^ 2 := by
+      apply Finset.sum_congr rfl
+      intro j hj
+      rw [hback j]
+    rw [hfirst, hsecond]
+    exact sub_self _
+
 end CRPCRD.Omnidirectional
