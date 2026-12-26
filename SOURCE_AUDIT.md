@@ -5214,3 +5214,23 @@ continuous Volterra sensitivity theorem.
 
 **UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 build is pending.
 No local build or GitHub Actions were run.
+
+
+## Theorem 10.3: nonautonomous finite nonlinear-memory stability
+
+Added `finiteNonlinearUnresolved_varying_coefficients_error_bound`
+to `CRPCRD/FiniteNonlinearMemory.lean`. This extends the finite
+sensitivity result to step-dependent resolved/unresolved coefficients
+and step-dependent nonlinear Lipschitz constants. Assume both
+trajectories satisfy the stated nonautonomous recurrence, the nonlinear
+term obeys the per-step bound with `Lx n,Ly n ≥ 0`, the resolved
+history discrepancy is bounded by `δ n ≥ 0`, and the initial
+unresolved discrepancy is at most `D₀ ≥ 0`. The theorem bounds every
+finite-time unresolved discrepancy by the recursively accumulated
+envelope with feedback factor `|A n|+Ly n` and input gain
+`|B n|+Lx n`. No uniform contraction assumption is needed on a
+finite horizon. This is a discrete nonautonomous Grönwall estimate,
+not a continuous-time Volterra result.
+
+**UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 build is pending.
+No local build or GitHub Actions were run.
