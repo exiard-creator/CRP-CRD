@@ -4777,32 +4777,39 @@ theorem finiteQubitListPositionsOf_append
 def finiteQubitDyckWordUPositions (w : DyckWord) : List Nat :=
   finiteQubitListPositionsOf DyckStep.U 0 w.toList
 
+ /-- Membership in the positions of a symbol is equivalent to
+the list entry at that position being the symbol. -/
+theorem mem_positionsOf_iff
+    (a : DyckStep) (offset : Nat) (l : List DyckStep)
+    (i : Nat) (hi : i < l.length) :
+    offset + i ∈ finiteQubitListPositionsOf a offset l ↔
+      l[i] = a := by
+  induction l generalizing offset i with
+  | nil =>
+      simp at hi
+  | cons b bs ih =>
+      cases i with
+      | zero =>
+          simp [finiteQubitListPositionsOf]
+      | succ i =>
+          have hi' : i < bs.length := by
+            simp at hi
+            omega
+          have hne : offset + Nat.succ i ≠ offset := by omega
+          simpa [finiteQubitListPositionsOf, hne,
+            Nat.add_assoc] using ih (offset + 1) i hi'
+
 /-- A position is recorded among the U-positions exactly when the
 corresponding list entry is U. -/
 theorem finiteQubitDyckWord_mem_UPositions_iff
     (w : DyckWord) (i : Nat) (hi : i < w.toList.length) :
     i ∈ finiteQubitDyckWordUPositions w ↔
       w.toList[i] = DyckStep.U := by
-  revert hi
-  induction hlist : w.toList generalizing i with
-  | nil =>
-      intro hi
-      simp at hi
-  | cons a xs ih =>
-      intro hi
-      cases i with
-      | zero =>
-          simp [finiteQubitDyckWordUPositions,
-            finiteQubitListPositionsOf, hlist]
-      | succ i =>
-          have hi' : i < xs.length := by
-            simp [hlist] at hi
-            omega
-          have htail := ih hi'
-          simp [finiteQubitDyckWordUPositions,
-            finiteQubitListPositionsOf, hlist, htail]
+  simpa [finiteQubitDyckWordUPositions] using
+    (mem_positionsOf_iff DyckStep.U 0 w.toList i hi)
 
 /-- A Dyck word is determined by its set of U-positions when its
+
 semilength is fixed. -/
 theorem finiteQubitDyckWord_eq_of_UPositions_eq
     (w v : DyckWord) (hsemi : w.semilength = v.semilength)
