@@ -7671,3 +7671,36 @@ state theorem proves uniqueness but not convergence of iterates.
 **UNVERIFIED:** code commit `5221ae0` and this audit entry are
 pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
 pending. No local build or GitHub Actions were run.
+
+
+## 有限一様正値確率核による任意2初期状態間の幾何的混合評価 (2026-12-27)
+
+Added `finiteStochasticEvolutionIterate_l1_pairwise_geometric_contraction`
+to `CRPCRD/FiniteStochasticEvolution.lean`. For any two initial
+finite probability states, their distributions after m applications
+of the same uniformly positive finite column-stochastic kernel have
+ℓ¹ distance at most `(1 - nε)^m` times their initial ℓ¹ distance.
+This is a pairwise loss-of-memory / mixing estimate: unlike the
+existing convergence-to-invariant-state theorem, it does not assume
+or choose a stationary state.
+
+**Assumptions:** finite state space `Fin n`; the existing
+nonnegative column-stochastic kernel; a uniform entrywise lower
+bound `0 < ε ≤ K.weight i j`; `n * ε ≤ 1` and explicitly
+`0 < n * ε`; and two arbitrary finite probability states.
+No irreducibility or reversibility assumption is added beyond the
+stated uniform positivity. This is a finite discrete-time estimate.
+
+**Duplicate check:** searched the exact proposed name
+`finiteStochasticEvolutionIterate_l1_pairwise_geometric_contraction`
+and semantic variants for pairwise geometric contraction / mixing
+of two iterated finite Markov distributions. No matching declaration
+or equivalent pairwise estimate was found. The existing
+`finiteStochasticEvolutionIterate_l1_geometric_bound` compares
+one evolving state to a supplied invariant state and therefore has
+a strictly narrower premise; it does not establish this two-start
+bound.
+
+**UNVERIFIED:** code commit `545d242` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
+pending. No local build or GitHub Actions were run.
