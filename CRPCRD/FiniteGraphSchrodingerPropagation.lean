@@ -3472,4 +3472,85 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_existsUnique
     rw [hxi]
     exact hyi.symm
 
+
+/-- Green reciprocity for the finite weighted-graph Schrödinger
+resolvent. If x and y solve the same operator equation with sources
+f and g, respectively, then the source-solution pairings agree:
+⟪y,f⟫ = ⟪x,g⟫. This is the finite-dimensional symmetry of the
+resolvent pairing; it needs no positivity, connectedness, or
+invertibility assumption because it is conditional on the two
+displayed solutions. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_reciprocity
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (c : ℝ)
+    (f g x y : Fin n → ℝ)
+    (hx : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i)
+    (hy : ∀ i,
+      c * y i +
+        (G.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction G y i) = g i) :
+    (∑ i, y i * f i) = ∑ i, x i * g i := by
+  have hL :
+      (∑ i, y i * finiteWeightedGraphP123LaplacianAction G x i) =
+        ∑ i, x i * finiteWeightedGraphP123LaplacianAction G y i := by
+    rw [finiteWeightedGraphP123Laplacian_bilinear_eq_half_edge_energy
+      G y x, finiteWeightedGraphP123Laplacian_bilinear_eq_half_edge_energy
+      G x y]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro i hi
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  have hdiag :
+      (∑ i, y i * (c * x i + G.potential i * x i)) =
+        ∑ i, x i * (c * y i + G.potential i * y i) := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    ring
+  have hoperator :
+      (∑ i, y i *
+        (c * x i + (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i))) =
+        ∑ i, x i *
+        (c * y i + (G.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction G y i)) := by
+    calc
+      _ = ∑ i, (y i * (c * x i + G.potential i * x i) +
+          y i * finiteWeightedGraphP123LaplacianAction G x i) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+      _ = (∑ i, y i * (c * x i + G.potential i * x i)) +
+          ∑ i, y i * finiteWeightedGraphP123LaplacianAction G x i := by
+            rw [Finset.sum_add_distrib]
+      _ = (∑ i, x i * (c * y i + G.potential i * y i)) +
+          ∑ i, x i * finiteWeightedGraphP123LaplacianAction G y i := by
+            rw [hdiag, hL]
+      _ = ∑ i, (x i * (c * y i + G.potential i * y i) +
+          x i * finiteWeightedGraphP123LaplacianAction G y i) := by
+            rw [Finset.sum_add_distrib]
+      _ = _ := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+  calc
+    (∑ i, y i * f i) =
+        ∑ i, y i *
+          (c * x i + (G.potential i * x i +
+            finiteWeightedGraphP123LaplacianAction G x i)) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              rw [← hx i]
+    _ = ∑ i, x i *
+        (c * y i + (G.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction G y i)) := hoperator
+    _ = ∑ i, x i * g i := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          rw [hy i]
+
+
 end CRPCRD
