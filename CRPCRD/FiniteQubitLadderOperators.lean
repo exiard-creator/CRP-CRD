@@ -3480,7 +3480,6 @@ theorem finiteQubitPerfectPairingNoncrossing_partner_eq_of_DyckWord_eq
 Dyck-prefix profiles has all coefficients zero. -/
 theorem finiteQubitPerfectPairingSinglet_relation_zero_of_profiles_injective
     {k : Nat} (S : Finset (FiniteQubitPerfectPairing k))
-    (_hnc : ∀ P ∈ S, finiteQubitPerfectPairingNoncrossing P)
     (hprofiles : Function.Injective
       (fun P : {P // P ∈ S} =>
         finiteQubitPerfectPairingDyckPrefixProfile P.1))
@@ -3578,8 +3577,8 @@ theorem finiteQubitPerfectPairingSinglet_relation_zero_of_profiles_injective
       Finsupp.mem_support_iff.mpr hP
     simpa [hempty] using hmem
 
-/-- Noncrossing paired singlets whose Dyck-prefix profiles are
-pairwise distinct are linearly independent. -/
+/-- Paired singlets whose Dyck-prefix profiles are pairwise distinct
+are linearly independent; no noncrossing hypothesis is needed. -/
 theorem finiteQubitPerfectPairingSinglet_linearIndependent_of_profiles_injective
     {k : Nat} (S : Finset (FiniteQubitPerfectPairing k))
     (_hnc : ∀ P ∈ S, finiteQubitPerfectPairingNoncrossing P)
@@ -3599,7 +3598,7 @@ theorem finiteQubitPerfectPairingSinglet_linearIndependent_of_profiles_injective
     simp
   exact sub_eq_zero.mp
     (finiteQubitPerfectPairingSinglet_relation_zero_of_profiles_injective
-      S _hnc hprofiles (l₁ - l₂) hdiff)
+      S hprofiles (l₁ - l₂) hdiff)
 
 
 
@@ -4809,7 +4808,6 @@ Dyck words of semilength k.
 UNVERIFIED: pending the user's build. -/
 theorem finiteQubitPerfectPairingSinglet_catalan_sized_independent
     {k : Nat} (S : Finset (FiniteQubitPerfectPairing k))
-    (hnc : ∀ P ∈ S, finiteQubitPerfectPairingNoncrossing P)
     (hprofiles : Function.Injective
       (fun P : {P // P ∈ S} =>
         finiteQubitPerfectPairingDyckPrefixProfile P.1))
@@ -4821,7 +4819,7 @@ theorem finiteQubitPerfectPairingSinglet_catalan_sized_independent
   constructor
   · exact
       finiteQubitPerfectPairingSinglet_linearIndependent_of_profiles_injective
-        S hnc hprofiles
+        S hprofiles
   · rw [hcard, finiteQubitDyckWordType_card]
 
 
@@ -5292,12 +5290,12 @@ theorem finiteQubitDyckWordType_card_eq_middleInvariant_finrank
     finiteQubitMiddleWeightInfinitesimalInvariant_finrank k hk]
 
 /-- Conditional completion criterion for a concrete finite family:
-once its noncrossing members have distinct prefix profiles and its
-cardinality is Catalan, the existing triangular-independence theorem
-gives linear independence and the family has exactly the dimension of
-the invariant subspace. The Dyck-plan-to-family injectivity and profile
-identification are separate obligations, so this theorem does not
-claim that those hypotheses have already been discharged.
+once its members have distinct prefix profiles and its cardinality is
+Catalan, the existing triangular-independence theorem gives linear
+independence and the family has exactly the dimension of the invariant
+subspace. The Dyck-plan-to-family injectivity and profile identification
+are separate obligations, so this theorem does not claim that those
+hypotheses have already been discharged.
 UNVERIFIED: pending the user's build. -/
 theorem finiteQubitPerfectPairingSinglet_catalan_family_dimension
     {k : Nat} (hk : 0 < k)
