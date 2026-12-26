@@ -681,4 +681,67 @@ theorem finiteWeightedGraphP123Laplacian_energy_nonneg
   exact mul_nonneg (G.kappa_nonneg i j) (sq_nonneg (x i - x j))
 
 
+/-- On a complete positively weighted finite graph, the kernel of the
+positive-sign weighted Laplacian consists exactly of constant functions.
+The strict positivity assumption is imposed only off the diagonal; it
+rules out disconnected zero-weight pairs and is stronger than mere
+nonnegativity of the graph weights. -/
+theorem finiteWeightedGraphP123Laplacian_eq_zero_iff_constant
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (hpos : ∀ i j : Fin n, i ≠ j → 0 < G.kappa i j)
+    (x : Fin n → ℝ) :
+    (∀ i, finiteWeightedGraphP123LaplacianAction G x i = 0) ↔
+      ∀ i j, x i = x j := by
+  constructor
+  · intro hL
+    have henergy :
+        (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) = 0 := by
+      have hq :
+          (∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i) = 0 := by
+        simp [hL]
+      rw [← finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy] at hq
+      nlinarith
+    have hinner_nonneg (i : Fin n) :
+        0 ≤ ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+      apply Finset.sum_nonneg
+      intro j hj
+      exact mul_nonneg (G.kappa_nonneg i j) (sq_nonneg (x i - x j))
+    have hterm (i j : Fin n) :
+        G.kappa i j * (x i - x j) ^ 2 = 0 := by
+      have hjle :
+          G.kappa i j * (x i - x j) ^ 2 ≤
+            ∑ k, G.kappa i k * (x i - x k) ^ 2 :=
+        Finset.single_le_sum
+          (fun k hk => mul_nonneg (G.kappa_nonneg i k)
+            (sq_nonneg (x i - x k))) (Finset.mem_univ j)
+      have hile :
+          (∑ k, G.kappa i k * (x i - x k) ^ 2) ≤
+            ∑ k, ∑ l, G.kappa k l * (x k - x l) ^ 2 :=
+        Finset.single_le_sum (fun k hk => hinner_nonneg k)
+          (Finset.mem_univ i)
+      have hnonneg :
+          0 ≤ G.kappa i j * (x i - x j) ^ 2 :=
+        mul_nonneg (G.kappa_nonneg i j) (sq_nonneg (x i - x j))
+      linarith
+    intro i j
+    by_cases hij : i = j
+    · simp [hij]
+    · have hsq : (x i - x j) ^ 2 = 0 := by
+        by_contra hne
+        have hsquare : 0 < (x i - x j) ^ 2 :=
+          sq_pos_of_ne_zero hne
+        have hpositive :
+            0 < G.kappa i j * (x i - x j) ^ 2 :=
+          mul_pos (hpos i j hij) hsquare
+        linarith [hterm i j]
+      nlinarith
+  · intro hconst i
+    simp only [finiteWeightedGraphP123LaplacianAction]
+    apply Finset.sum_eq_zero
+    intro j hj
+    rw [hconst i j]
+    ring
+
+
+
 end CRPCRD
