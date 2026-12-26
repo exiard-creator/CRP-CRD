@@ -1,3 +1,41 @@
+## 共通 retained record を仮定しない有限混合 branching の部分トレース (2026-12-27)
+
+Added `FiniteUnrestrictedMixedBranchingData` and the declarations
+`finiteUnrestrictedMixedBranching_partialTrace_eq_mixture`,
+`finiteUnrestrictedMixedBranchingReducedMatrix_entry`,
+`finiteUnrestrictedMixedBranchingReducedMatrix_positive`,
+`finiteUnrestrictedMixedBranchingReducedMatrix_trace_one`, and
+`finiteUnrestrictedMixedBranchingDensity` to
+`CRPCRD/FinitePureBranchingBroadcast.lean`. The finite classical
+mixture may now use a different normalized retained record in every
+mixture component. Its reduced matrix has no coherence between
+distinct pointer sectors; within each sector, the retained-record
+outer products are averaged with the component branch weights.
+Positivity and trace one are derived, yielding a density state.
+
+**Assumptions:** finite pointer, retained, discarded, and mixture
+index types; nonnegative normalized classical mixture weights; each
+component satisfies the existing pure finite branching hypotheses,
+including normalized branch amplitudes, normalized retained records,
+and orthogonal discarded records. No common retained-record
+condition across mixture components is assumed. This is a finite
+coordinate/classical-mixture result only.
+
+**Duplicate check:** searched the exact new structure/theorem names and
+semantic variants for arbitrary finite mixtures with component-dependent
+retained records. The existing
+`FiniteMixedBranchingExtension` and
+`finiteMixedBranching_partialTrace_eq_spectrumBroadcast` require a
+shared retained record; the existing explicit spectrum-broadcast
+entry formula also relies on that shared-record field. No equivalent
+unrestricted finite-mixture result was found.
+
+**UNVERIFIED:** implementation and this audit entry are pushed to
+`main`; Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No
+local build or GitHub Actions were run.
+
+---
+
 ## 有限制御相互作用における非Hermitianブロック作用素の保存 (2026-12-27)
 
 Added `finiteControlledInteraction_conservedBlockOperator` to
