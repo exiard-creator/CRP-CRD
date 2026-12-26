@@ -744,4 +744,60 @@ theorem finiteWeightedGraphP123Laplacian_eq_zero_iff_constant
 
 
 
+/-- For an arbitrary finite symmetric nonnegative weighted graph, the
+kernel of the weighted Laplacian consists exactly of functions that
+agree across every strictly positive-weight pair. No connectedness or
+completeness assumption is imposed. -/
+theorem finiteWeightedGraphP123Laplacian_eq_zero_iff_edgewise_constant
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (x : Fin n → ℝ) :
+    (∀ i, finiteWeightedGraphP123LaplacianAction G x i = 0) ↔
+      ∀ i j, 0 < G.kappa i j → x i = x j := by
+  constructor
+  · intro hL i j hij
+    have henergy :
+        (∑ k, ∑ l, G.kappa k l * (x k - x l) ^ 2) = 0 := by
+      have hq :
+          (∑ k, x k * finiteWeightedGraphP123LaplacianAction G x k) = 0 := by
+        simp [hL]
+      rw [finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy] at hq
+      nlinarith
+    have hrow_nonneg (k : Fin n) :
+        0 ≤ ∑ l, G.kappa k l * (x k - x l) ^ 2 := by
+      apply Finset.sum_nonneg
+      intro l hl
+      exact mul_nonneg (G.kappa_nonneg k l) (sq_nonneg (x k - x l))
+    have hterm : G.kappa i j * (x i - x j) ^ 2 = 0 := by
+      have hfirst :
+          G.kappa i j * (x i - x j) ^ 2 ≤
+            ∑ l, G.kappa i l * (x i - x l) ^ 2 :=
+        Finset.single_le_sum
+          (fun l hl => mul_nonneg (G.kappa_nonneg i l)
+            (sq_nonneg (x i - x l))) (Finset.mem_univ j)
+      have hsecond :
+          (∑ l, G.kappa i l * (x i - x l) ^ 2) ≤
+            ∑ k, ∑ l, G.kappa k l * (x k - x l) ^ 2 :=
+        Finset.single_le_sum (fun k hk => hrow_nonneg k)
+          (Finset.mem_univ i)
+      have hnonneg :
+          0 ≤ G.kappa i j * (x i - x j) ^ 2 :=
+        mul_nonneg (G.kappa_nonneg i j) (sq_nonneg (x i - x j))
+      linarith
+    have hsq : (x i - x j) ^ 2 = 0 := by
+      have hnonneg : 0 ≤ (x i - x j) ^ 2 := sq_nonneg _
+      nlinarith
+    nlinarith
+  · intro hedge i
+    simp only [finiteWeightedGraphP123LaplacianAction]
+    apply Finset.sum_eq_zero
+    intro j hj
+    by_cases hpos : 0 < G.kappa i j
+    · rw [hedge i j hpos]
+      simp
+    · have hzero : G.kappa i j = 0 := by
+        have hnonneg := G.kappa_nonneg i j
+        linarith
+      simp [hzero]
+
+
+
 end CRPCRD
