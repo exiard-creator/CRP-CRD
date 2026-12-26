@@ -559,7 +559,7 @@ theorem finiteNonlinearUnresolved_varying_coefficients_error_bound
                   dsimp [r, c]
                   have hx := hinput n
                   have hcx := mul_le_mul_of_nonneg_left hx
-                    (add_nonneg (abs_nonneg _) (hLx n))
+                    (add_nonneg (abs_nonneg (B n)) (hLx n))
                   nlinarith [abs_nonneg (y n - y' n),
                     abs_nonneg (x n - x' n)]
         calc
