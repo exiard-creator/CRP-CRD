@@ -966,3 +966,52 @@ theorem finiteGeneralKrausInstrumentSelectiveApply_trace_pairing
     _ = Matrix.trace
         ((∑ a, (M.operators k a)ᴴ * Y * M.operators k a) * X) := by
           rw [Matrix.sum_mul, Matrix.trace_sum]
+
+/-- Sequential composition reverses order in the Heisenberg picture:
+the adjoint map of the composite instrument is the Heisenberg map of
+the first instrument applied to the Heisenberg image under the second.
+The identity holds for arbitrary complex observables, without
+positivity, Hermiticity, or normalization assumptions on the observable.
+
+**Assumptions:** two finite Kraus instruments with their existing
+completeness identities and finite outcome/Kraus index types. The
+composite applies M first and N second. This is a finite-dimensional
+matrix identity only. -/
+theorem finiteGeneralKrausInstrumentHeisenbergApply_compose
+    {β : Type*} [Fintype β] [DecidableEq β]
+    {γ : Type*} [Fintype γ] [DecidableEq γ]
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (N : FiniteGeneralKrausInstrument (ι := ι) (κ := β) (α := γ))
+    (Y : Matrix ι ι ℂ) :
+    finiteGeneralKrausInstrumentHeisenbergApply
+        (finiteGeneralKrausInstrumentCompose M N) Y =
+      finiteGeneralKrausInstrumentHeisenbergApply M
+        (finiteGeneralKrausInstrumentHeisenbergApply N Y) := by
+  classical
+  unfold finiteGeneralKrausInstrumentHeisenbergApply
+    finiteGeneralKrausInstrumentCompose
+  simp only [Fintype.sum_prod_type]
+  simp_rw [Matrix.conjTranspose_mul, Matrix.mul_assoc]
+  calc
+    (∑ k, ∑ j, ∑ a, ∑ b,
+        (M.operators k a)ᴴ * (N.operators j b)ᴴ *
+          Y * N.operators j b * M.operators k a) =
+      ∑ k, ∑ a, ∑ j, ∑ b,
+        (M.operators k a)ᴴ * (N.operators j b)ᴴ *
+          Y * N.operators j b * M.operators k a := by
+            apply Finset.sum_congr rfl
+            intro k _
+            rw [Finset.sum_comm]
+    _ = ∑ k, ∑ a,
+        (M.operators k a)ᴴ *
+          (∑ j, ∑ b,
+            (N.operators j b)ᴴ * Y * N.operators j b) *
+          M.operators k a := by
+            apply Finset.sum_congr rfl
+            intro k _
+            apply Finset.sum_congr rfl
+            intro a _
+            simp_rw [← Matrix.mul_sum, ← Matrix.sum_mul]
+    _ = finiteGeneralKrausInstrumentHeisenbergApply M
+        (finiteGeneralKrausInstrumentHeisenbergApply N Y) := rfl
+
