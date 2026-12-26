@@ -196,8 +196,7 @@ theorem finiteQubitPauliZ_mul_X
         simp [Function.update_apply, h]
       · simp [Function.update_apply, hj, Ne.symm hj]
     simp [finiteQubitPauliX, finiteQubitPauliY,
-      finiteQubitPauliZ, h, hupdate, Function.update_self,
-      Function.update_self]
+      finiteQubitPauliZ, h, hupdate, Function.update_self]
     rw [Complex.I_sq]
     ring
   · have hupdate : Function.update x site false = x := by
@@ -207,8 +206,7 @@ theorem finiteQubitPauliZ_mul_X
         simp [Function.update_apply, h]
       · simp [Function.update_apply, hj, Ne.symm hj]
     simp [finiteQubitPauliX, finiteQubitPauliY,
-      finiteQubitPauliZ, h, hupdate, Function.update_self,
-      Function.update_self]
+      finiteQubitPauliZ, h, hupdate, Function.update_self]
     rw [Complex.I_sq]
     ring
 
