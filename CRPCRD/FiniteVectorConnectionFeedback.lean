@@ -1049,3 +1049,44 @@ theorem finiteCoupledImplicitEuler_energy_nonincreasing_of_posDef
   nlinarith
 
 end CRPCRD.Omnidirectional
+
+
+namespace CRPCRD.Omnidirectional
+
+/-- An affine, genuinely coupled implicit-Euler step is nonexpansive
+relative to any stated equilibrium. The forcing vector must equal
+the stiffness matrix applied to that equilibrium. Thus the estimate
+controls deviations from the forced stationary state, not merely
+decay of the unforced origin. -/
+theorem finiteCoupledImplicitEuler_affine_energy_nonincreasing_of_posDef
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (τ : ℝ)
+    (hτ : 0 ≤ τ)
+    (hsymm : ∀ i j, A i j = A j i)
+    (hpos : ∀ y : Fin m → ℝ, y ≠ 0 →
+      0 < ∑ i : Fin m, y i * (∑ j : Fin m, A i j * y j))
+    (b e x y : Fin m → ℝ)
+    (hforce : ∀ i, b i = ∑ j : Fin m, A i j * e j)
+    (hstep : ∀ i, x i =
+      y i + τ * ((∑ j : Fin m, A i j * y j) - b i)) :
+    finiteConnectionEnergy (fun i => y i - e i) ≤
+      finiteConnectionEnergy (fun i => x i - e i) := by
+  have hshift : ∀ i,
+      x i - e i =
+        (y i - e i) +
+          τ * (∑ j : Fin m, A i j * (y j - e j)) := by
+    intro i
+    rw [hstep i, hforce i]
+    rw [← Finset.sum_sub_distrib]
+    have hsum :
+        (∑ j : Fin m, (A i j * y j - A i j * e j)) =
+          ∑ j : Fin m, A i j * (y j - e j) := by
+      apply Finset.sum_congr rfl
+      intro j hj
+      ring
+    rw [hsum]
+    ring
+  exact finiteCoupledImplicitEuler_energy_nonincreasing_of_posDef
+    A τ hτ hsymm hpos (fun i => x i - e i)
+    (fun i => y i - e i) hshift
+
+end CRPCRD.Omnidirectional
