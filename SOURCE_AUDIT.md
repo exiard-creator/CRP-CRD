@@ -1,3 +1,31 @@
+## 有限直交射影族による非選択 Lüders チャネルの冪等性 (2026-12-27)
+
+Added `finiteProjectiveLudersChannel` and
+`finiteProjectiveLudersChannel_idempotent` to
+`CRPCRD/FiniteGeneralMixedInstrument.lean`. The channel
+`A ↦ Σₖ Pₖ A Pₖ^*` is idempotent: after one nonselective
+projective measurement has removed cross-sector terms, repeating
+the same measurement leaves the matrix unchanged.
+
+**Assumptions:** finite outcome and coordinate types; every
+projector is self-adjoint and idempotent; and distinct projectors
+have zero ordered product. Completeness of the projector family,
+positivity or trace normalization of the input, and any rank
+restriction are not assumed. The theorem is a finite matrix identity.
+
+**Duplicate check:** searched the exact proposed declaration name
+and semantic variants for idempotence of the finite nonselective
+Lüders/dephasing channel built from pairwise orthogonal projectors.
+No equivalent declaration was found. Existing selective-update
+repeatability concerns one selected outcome and does not establish
+idempotence of the full nonselective channel.
+
+**UNVERIFIED:** code commit `1d71131` and this audit entry are
+pushed to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
+pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限混合測定における射影選択更新の反復性 (2026-12-27)
 
 Added `finiteGeneralSelectiveMatrix_projector_repeatability` to
@@ -22,7 +50,7 @@ the source search. Existing results prove positivity, trace
 identification, and conditional-state normalization, but do not
 state that a projective selective update is idempotent.
 
-**UNVERIFIED:** code and this audit entry are pushed to `main`;
+**VERIFIED:** Muse confirmed commit `c685f76` passed `CRPCRD.FiniteGeneralMixedInstrument` (exit 0, zero errors) and the full repository build. code and this audit entry are pushed to `main`;
 Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
 or GitHub Actions were run.
 
