@@ -199,7 +199,8 @@ theorem finiteGeneralPartialTraceRight_product_outer_eq_zero_iff_record_orthogon
     · exact hs
     · exact absurd hxy (mul_ne_zero ha (star_ne_zero.mpr hb))
   · intro h
-    simp [h]
+    rw [h]
+    simp
 
 /-- Partial trace over two discarded finite factors is associative:
 tracing out E and then D agrees with tracing out the combined factor
