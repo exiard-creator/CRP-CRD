@@ -740,6 +740,59 @@ theorem finiteWeightedGraphP123Laplacian_energy_nonneg
   exact mul_nonneg (G.kappa_nonneg i j) (sq_nonneg (x i - x j))
 
 
+
+/-- Lower spectral-form bound for the finite weighted-graph
+Schrödinger operator. A pointwise lower bound on the on-site potential
+is inherited by the full quadratic form because the symmetric
+nonnegative graph Laplacian contributes a nonnegative Dirichlet energy.
+No connectedness, completeness, or positive lower edge-weight bound is
+needed. -/
+theorem finiteWeightedGraphP123Schrodinger_quadratic_lower_bound
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (v₀ : ℝ) (hV : ∀ i : Fin n, v₀ ≤ G.potential i)
+    (x : Fin n → ℝ) :
+    v₀ * (∑ i, (x i) ^ 2) ≤
+      ∑ i, x i *
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) := by
+  have hpotential :
+      v₀ * (∑ i, (x i) ^ 2) ≤
+        ∑ i, x i * (G.potential i * x i) := by
+    calc
+      v₀ * (∑ i, (x i) ^ 2) =
+          ∑ i, v₀ * (x i) ^ 2 := by
+            rw [Finset.mul_sum]
+      _ ≤ ∑ i, G.potential i * (x i) ^ 2 := by
+            apply Finset.sum_le_sum
+            intro i hi
+            exact mul_le_mul_of_nonneg_right (hV i) (sq_nonneg (x i))
+      _ = ∑ i, x i * (G.potential i * x i) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+  have henergy :=
+    finiteWeightedGraphP123Laplacian_energy_nonneg G x
+  have hcombine :
+      (∑ i, x i * (G.potential i * x i)) +
+          (∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i) =
+        ∑ i, x i *
+          (G.potential i * x i +
+            finiteWeightedGraphP123LaplacianAction G x i) := by
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro i hi
+    ring
+  calc
+    v₀ * (∑ i, (x i) ^ 2) ≤
+        ∑ i, x i * (G.potential i * x i) := hpotential
+    _ ≤ (∑ i, x i * (G.potential i * x i)) +
+          (∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i) :=
+      le_add_of_nonneg_right henergy
+    _ = ∑ i, x i *
+          (G.potential i * x i +
+            finiteWeightedGraphP123LaplacianAction G x i) := hcombine
+
+
 /-- On a complete positively weighted finite graph, the kernel of the
 positive-sign weighted Laplacian consists exactly of constant functions.
 The strict positivity assumption is imposed only off the diagonal; it
