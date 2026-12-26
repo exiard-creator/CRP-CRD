@@ -197,7 +197,7 @@ theorem finiteQubitPauliZ_mul_X
       · simp [Function.update_apply, hj, Ne.symm hj]
     simp [finiteQubitPauliX, finiteQubitPauliY,
       finiteQubitPauliZ, h, hupdate, Function.update_self]
-    rw [Complex.I_sq]
+    rw [← mul_assoc, Complex.I_mul_I]
     ring
   · have hupdate : Function.update x site false = x := by
       funext j
@@ -207,7 +207,7 @@ theorem finiteQubitPauliZ_mul_X
       · simp [Function.update_apply, hj, Ne.symm hj]
     simp [finiteQubitPauliX, finiteQubitPauliY,
       finiteQubitPauliZ, h, hupdate, Function.update_self]
-    rw [Complex.I_sq]
+    rw [← mul_assoc, Complex.I_mul_I]
     ring
 
 end CRPCRD
