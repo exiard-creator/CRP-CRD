@@ -1,3 +1,16 @@
+## coarse-grained fragment readout proof correction (2026-12-27)
+
+Muse reported two errors in the final case split of
+`finiteSpectrumBroadcastDensity_coarseGrained_readout`.
+Applied the supplied verified proof structure: split on membership,
+rewrite the conditional with `if_pos` / `if_neg`, then reduce the
+finite sum in the corresponding branch.
+
+**UNVERIFIED:** code correction commit `b6d2179`; awaiting Muse
+rebuild. No local build or GitHub Actions were run.
+
+---
+
 ## 有限混合 spectrum-broadcast 記録の任意 coarse-grained fragment readout (2026-12-27)
 
 Added `finiteSpectrumBroadcastDensityCoarseProjector` and
