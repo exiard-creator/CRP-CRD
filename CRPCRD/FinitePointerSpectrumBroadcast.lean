@@ -438,7 +438,7 @@ theorem finiteSpectrumBroadcastGlobalMatrix_pointerMarginal
       _ = (S.weight k : ℂ) *
             (∑ x : R → ι,
               ∏ r, (S.record r k).matrix (x r) (x r)) := by
-                rw [Finset.mul_sum]
+                rw [← Finset.mul_sum]
       _ = (S.weight k : ℂ) := by rw [hfragment k]; simp
       _ = if k = k then (S.weight k : ℂ) else 0 := by simp
   · have hzero : ∀ x : R → ι,
