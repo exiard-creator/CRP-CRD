@@ -94,4 +94,28 @@ theorem twoDimensional_alternating_equivariant_return_eq_zero
   rw [hzero e0, hzero e1, h01, h10]
   simp
 
+
+/-! UNVERIFIED: the exact alternating-bilinear formulation below is
+pending Muse validation. -/
+
+/-- The n = 2 obstruction from the alternating condition alone.
+The skew relation used in the coordinate proof is derived by
+polarizing T u u = 0; it is not an additional hypothesis. -/
+theorem twoDimensional_alternating_bilinear_equivariant_return_eq_zero
+    (T : VecN 2 →ₗ[ℝ] VecN 2 →ₗ[ℝ] VecN 2)
+    (halt : ∀ u, T u u = 0)
+    (hequiv : ∀ u v,
+      T (coordinateQuarterTurnTwo u)
+        (coordinateQuarterTurnTwo v) =
+          coordinateQuarterTurnTwo (T u v)) :
+    T = 0 := by
+  have hskew : ∀ u v, T u v = -T v u := by
+    intro u v
+    have h := halt (u + v)
+    have hsum : T u v + T v u = 0 := by
+      simpa [map_add, LinearMap.add_apply, halt u, halt v] using h
+    linarith
+  exact twoDimensional_alternating_equivariant_return_eq_zero
+    T halt hskew hequiv
+
 end CRPCRD.SpatialClosure
