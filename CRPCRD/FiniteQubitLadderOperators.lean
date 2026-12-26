@@ -5591,7 +5591,7 @@ theorem finiteQubitDyckWordType_toPerfectPairing_injective
           (by simpa [finiteQubitDyckWordUPositions] using hn)
       have hlen := DyckWord.two_mul_semilength_eq_length (p := w.1)
       have hnFin : n < 2 * k := by
-        rw [← w.2] at hlen
+        rw [w.2] at hlen
         omega
       have hmem :
           (⟨n, hnFin⟩ : Fin (2 * k)) ∈
@@ -5611,7 +5611,7 @@ theorem finiteQubitDyckWordType_toPerfectPairing_injective
           (by simpa [finiteQubitDyckWordUPositions] using hn)
       have hlen := DyckWord.two_mul_semilength_eq_length (p := v.1)
       have hnFin : n < 2 * k := by
-        rw [← v.2] at hlen
+        rw [v.2] at hlen
         omega
       have hmem :
           (⟨n, hnFin⟩ : Fin (2 * k)) ∈
@@ -5744,7 +5744,7 @@ theorem finiteQubitDyckPlanPairingSet_profile_injective
           DyckStep.U 0 w.1.toList n (by simpa [finiteQubitDyckWordUPositions] using hn)
       have hlen := DyckWord.two_mul_semilength_eq_length (p := w.1)
       have hnFin : n < 2 * k := by
-        rw [← w.2] at hlen
+        rw [w.2] at hlen
         omega
       have hn' := (finiteQubitDyckWordType_toPerfectPairing_partner_left_iff
         k w ⟨n, hnFin⟩).mpr hn
@@ -5758,7 +5758,7 @@ theorem finiteQubitDyckPlanPairingSet_profile_injective
           DyckStep.U 0 v.1.toList n (by simpa [finiteQubitDyckWordUPositions] using hn)
       have hlen := DyckWord.two_mul_semilength_eq_length (p := v.1)
       have hnFin : n < 2 * k := by
-        rw [← v.2] at hlen
+        rw [v.2] at hlen
         omega
       have hn' := (finiteQubitDyckWordType_toPerfectPairing_partner_left_iff
         k v ⟨n, hnFin⟩).mpr hn
