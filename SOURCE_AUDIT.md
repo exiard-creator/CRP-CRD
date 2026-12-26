@@ -7954,3 +7954,42 @@ it claim a continuum or infinite-dimensional representation result.
 **UNVERIFIED:** code commit `c40959b` and this audit entry are pushed
 to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
 No local build or GitHub Actions were run.
+
+
+## 有限 Schrödinger resolvent の連結グラフ上の強い正値保存 (2026-12-27)
+
+Added `finiteWeightedGraphP123Schrodinger_resolvent_pos_of_connected`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. It strengthens
+the existing nonnegative-solution theorem: if the source is
+coordinatewise nonnegative and positive at at least one vertex, then
+every candidate solution is strictly positive on the entire
+positive-edge connected graph, even with a nonconstant on-site
+potential.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative edge weights; real on-site potential and pointwise
+strict positivity `0 < c + G.potential i`; real fields `x,f`;
+`f i ≥ 0` at every vertex and `f j > 0` for at least one vertex;
+positive-weight connectivity between every pair of vertices; and
+the explicit coordinatewise equation
+`c*x i + (G.potential i*x i + Lx i) = f i`.
+No uniform positive lower bound on positive edge weights is required.
+The result is conditional on a candidate solution and makes no
+existence or invertibility claim.
+
+**Duplicate check:** before implementation, searched the exact
+proposed declaration name and semantic variants for strict positivity
+of finite weighted-graph Schrödinger resolvents with nonconstant
+potential. No matching theorem was found. The existing
+`finiteWeightedGraphP123Laplacian_resolvent_pos_of_connected`
+covers only the zero-potential shifted Laplacian; the existing
+`finiteWeightedGraphP123Schrodinger_resolvent_nonneg` proves only
+nonnegativity and does not propagate strict positivity through
+positive-edge connectivity.
+
+**Scope:** finite, discrete, real-valued resolvent only. No
+continuum, infinite-dimensional, or analytic Schrödinger claim.
+
+**UNVERIFIED:** code commit `da61142` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
+pending. No local build or GitHub Actions were run.
