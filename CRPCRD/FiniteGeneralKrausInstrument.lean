@@ -109,8 +109,10 @@ theorem finiteGeneralKrausInstrumentApply_trace_pairing
     _ = Matrix.trace
         ((∑ k, ∑ a,
           (M.operators k a)ᴴ * Y * M.operators k a) * X) := by
-            rw [Matrix.sum_mul, Matrix.sum_mul, Matrix.trace_sum,
-              Matrix.trace_sum]
+            rw [Matrix.sum_mul, Matrix.trace_sum]
+            apply Finset.sum_congr rfl
+            intro k hk
+            rw [Matrix.sum_mul, Matrix.trace_sum]
 
 /-- The Heisenberg-picture map is unital by the instrument's
 Kraus-completeness identity. -/
