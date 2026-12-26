@@ -67,6 +67,26 @@ theorem finiteMultiBranchReducedEntry_eq_zero_of_orthogonal
   ring
 
 
+/-- The finite apparatus-overlap kernel is positive semidefinite.
+It is a Gram matrix: its feature coordinate at x and branch k is
+the conjugate of the apparatus amplitude A k x. -/
+theorem finiteMultiBranchApparatusOverlap_posSemidef
+    {K E : Type*} [Fintype K] [DecidableEq K] [Fintype E]
+    (A : K → E → ℂ) :
+    Matrix.PosSemidef
+      (fun k l => finiteMultiBranchApparatusOverlap A k l) := by
+  classical
+  let C : Matrix E K ℂ := fun x k => star (A k x)
+  have hC : Matrix.PosSemidef (Cᴴ * C) :=
+    Matrix.posSemidef_conjTranspose_mul_self C
+  have hEq :
+      (fun k l => finiteMultiBranchApparatusOverlap A k l) = Cᴴ * C := by
+    ext k l
+    simp [finiteMultiBranchApparatusOverlap, C, Matrix.mul_apply,
+      Matrix.conjTranspose_apply]
+  rw [hEq]
+  exact hC
+
 /-- The finite apparatus-overlap kernel is Hermitian: exchanging the
 two branch labels conjugates the overlap. -/
 theorem finiteMultiBranchApparatusOverlap_conj_symm
