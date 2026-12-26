@@ -376,6 +376,63 @@ theorem finiteSpectrumBroadcastDensity_allFragmentConsensus
 
 
 
+
+/-- The coarse-grained pointer event on one fragment is the sum of
+its orthogonal branch-support projectors. -/
+def finiteSpectrumBroadcastDensityCoarseProjector
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R)
+    (r : R) (A : Finset K) : Matrix ι ι ℂ :=
+  ∑ j ∈ A, S.supportProjector r j
+
+/-- Exact finite mixed-state readout for an arbitrary coarse-grained
+fragment event: its probability is one on branches in the selected
+set and zero on branches outside it. This does not require the support
+projectors to exhaust the fragment space. -/
+theorem finiteSpectrumBroadcastDensity_coarseGrained_readout
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R)
+    (r : R) (A : Finset K) (k : K) :
+    Matrix.trace
+      (finiteSpectrumBroadcastDensityCoarseProjector S r A *
+        (S.record r k).matrix) =
+      if k ∈ A then 1 else 0 := by
+  classical
+  have hterm (j : K) :
+      Matrix.trace
+        (S.supportProjector r j * (S.record r k).matrix) =
+        if j = k then 1 else 0 :=
+    finiteSpectrumBroadcastDensity_readout S r j k
+  calc
+    Matrix.trace
+        (finiteSpectrumBroadcastDensityCoarseProjector S r A *
+          (S.record r k).matrix) =
+        ∑ j ∈ A, Matrix.trace
+          (S.supportProjector r j * (S.record r k).matrix) := by
+            simp [finiteSpectrumBroadcastDensityCoarseProjector,
+              Matrix.sum_mul, Matrix.trace_sum]
+    _ = ∑ j ∈ A, (if j = k then (1 : ℂ) else 0) := by
+          apply Finset.sum_congr rfl
+          intro j hj
+          exact hterm j
+    _ = if k ∈ A then 1 else 0 := by
+          by_cases hk : k ∈ A
+          · rw [Finset.sum_eq_single k]
+            · simp
+            · intro j hj hjk
+              simp [hjk]
+            · simp [hk]
+          · apply Finset.sum_eq_zero
+            intro j hj
+            have hjk : j ≠ k := by
+              intro h
+              apply hk
+              simpa [h] using hj
+            simp [hjk]
+
+
 /-- Matrix entries of the global finite spectrum-broadcast state on
 the pointer system and all finite environment fragments. The matrix
 is block diagonal in the pointer label and each diagonal block is the
