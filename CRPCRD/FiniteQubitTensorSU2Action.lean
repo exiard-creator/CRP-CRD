@@ -356,13 +356,7 @@ theorem finiteQubitStandardPairingSinglet_invariant
           (x ⟨2 * j.val, by omega⟩)
           (x ⟨2 * j.val + 1, by omega⟩)
     _ = finiteQubitStandardPairingSinglet k x := by
-        show (∑ x : FiniteQubitBitString (2 * k),
-      Complex.normSq
-        (∏ j : Fin k,
-          (if x ⟨2 * j.val, by omega⟩ =
-              x ⟨2 * j.val + 1, by omega⟩ then (0 : ℂ)
-           else if x ⟨2 * j.val, by omega⟩ = 0 then 1 else -1))) =
-    (2 : ℝ) ^ k
+        unfold finiteQubitStandardPairingSinglet
         have hpair (a b : Fin 2) :
             finiteTwoQubitSU2Singlet (a, b) =
               (if a = b then 0 else if a = 0 then 1 else -1) := by
@@ -409,7 +403,13 @@ theorem finiteQubitStandardPairingSinglet_component_normSq_zero_or_one
     generalize hb : x ⟨2 * j.val + 1, by omega⟩ = b
     fin_cases a <;> fin_cases b <;>
       simp [ha, hb, Complex.normSq_ofReal]
-  rw [finiteQubitStandardPairingSinglet]
+  show (∑ x : FiniteQubitBitString (2 * k),
+      Complex.normSq
+        (∏ j : Fin k,
+          (if x ⟨2 * j.val, by omega⟩ =
+              x ⟨2 * j.val + 1, by omega⟩ then (0 : ℂ)
+           else if x ⟨2 * j.val, by omega⟩ = 0 then 1 else -1))) =
+    (2 : ℝ) ^ k
   exact hprod
     (fun j =>
       if x ⟨2 * j.val, by omega⟩ =
