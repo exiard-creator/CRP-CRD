@@ -1367,43 +1367,6 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_pos_of_connected
   linarith
 
 
-/-- Strict positivity of every Green column for a connected finite
-weighted-graph Schrödinger resolvent. The point source at any chosen
-vertex has a unique solution, and that solution is strictly positive
-at every vertex.
-
-**Assumptions:** finite vertex type; the existing symmetric,
-nonnegative edge weights and real on-site potential; pointwise
-positivity of the total diagonal coefficient c + Vᵢ; positive-edge
-connectivity between every pair of vertices; and the finite
-coordinatewise Schrödinger operator. No uniform positive lower bound
-on edge weights is required. -/
-theorem finiteWeightedGraphP123Schrodinger_green_column_pos
-    {n : ℕ} (G : FiniteWeightedGraphP123 n)
-    (c : ℝ) (hdiag : ∀ i : Fin n, 0 < c + G.potential i)
-    (hconnected : ∀ i j,
-      FiniteWeightedGraphP123PositiveConnected G i j)
-    (j : Fin n) :
-    ∃ x : Fin n → ℝ,
-      (∀ i,
-        c * x i +
-          (G.potential i * x i +
-            finiteWeightedGraphP123LaplacianAction G x i) =
-          (if i = j then 1 else 0)) ∧
-      ∀ i, 0 < x i := by
-  obtain ⟨x, hx, _hunique⟩ :=
-    finiteWeightedGraphP123Schrodinger_resolvent_existsUnique
-      G c hdiag (fun i => if i = j then 1 else 0)
-  refine ⟨x, hx, ?_⟩
-  apply finiteWeightedGraphP123Schrodinger_resolvent_pos_of_connected
-    G c hdiag x (fun i => if i = j then 1 else 0)
-  · intro i
-    by_cases hij : i = j <;> simp [hij]
-  · exact ⟨j, by simp⟩
-  · exact hconnected
-  · exact hx
-
-
 /-- Order preservation of the shifted finite weighted-graph resolvent.
 If two sources are ordered coordinatewise, then any corresponding
 solutions of (c I + L)x = f are ordered in the same way. This follows
@@ -3509,6 +3472,44 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_existsUnique
     change (T x) i = (T y) i
     rw [hxi]
     exact hyi.symm
+
+
+/-- Strict positivity of every Green column for a connected finite
+weighted-graph Schrödinger resolvent. The point source at any chosen
+vertex has a unique solution, and that solution is strictly positive
+at every vertex.
+
+**Assumptions:** finite vertex type; the existing symmetric,
+nonnegative edge weights and real on-site potential; pointwise
+positivity of the total diagonal coefficient c + Vᵢ; positive-edge
+connectivity between every pair of vertices; and the finite
+coordinatewise Schrödinger operator. No uniform positive lower bound
+on edge weights is required. -/
+theorem finiteWeightedGraphP123Schrodinger_green_column_pos
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : ℝ) (hdiag : ∀ i : Fin n, 0 < c + G.potential i)
+    (hconnected : ∀ i j,
+      FiniteWeightedGraphP123PositiveConnected G i j)
+    (j : Fin n) :
+    ∃ x : Fin n → ℝ,
+      (∀ i,
+        c * x i +
+          (G.potential i * x i +
+            finiteWeightedGraphP123LaplacianAction G x i) =
+          (if i = j then 1 else 0)) ∧
+      ∀ i, 0 < x i := by
+  obtain ⟨x, hx, _hunique⟩ :=
+    finiteWeightedGraphP123Schrodinger_resolvent_existsUnique
+      G c hdiag (fun i => if i = j then 1 else 0)
+  refine ⟨x, hx, ?_⟩
+  apply finiteWeightedGraphP123Schrodinger_resolvent_pos_of_connected
+    G c hdiag x (fun i => if i = j then 1 else 0)
+  · intro i
+    by_cases hij : i = j <;> simp [hij]
+  · exact ⟨j, by simp⟩
+  · exact hconnected
+  · exact hx
+
 
 
 /-- Green reciprocity for the finite weighted-graph Schrödinger
