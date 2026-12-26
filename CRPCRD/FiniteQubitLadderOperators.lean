@@ -5149,14 +5149,14 @@ theorem finiteQubitDyckPairingPlan_zero_partner_eq_firstReturn
       (⟨0, by
         have hlen := DyckWord.two_mul_semilength_eq_length (p := w)
         have hlength : 0 < w.toList.length :=
-          DyckWord.length_pos_iff.mpr hw
+          List.length_pos_iff.mpr (DyckWord.toList_ne_nil.mpr hw)
         have hpos := DyckWord.firstReturn_pos hw
         omega⟩ : Fin (2 * w.semilength))).val =
       (finiteQubitDyckWordInsidePart w).toList.length + 1 := by
   let i : Fin (2 * w.semilength) := ⟨0, by
     have hlen := DyckWord.two_mul_semilength_eq_length (p := w)
     have hlength : 0 < w.toList.length :=
-      DyckWord.length_pos_iff.mpr hw
+      List.length_pos_iff.mpr (DyckWord.toList_ne_nil.mpr hw)
     have hpos := DyckWord.firstReturn_pos hw
     omega⟩
   let q : Nat × Nat :=
