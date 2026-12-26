@@ -1,3 +1,31 @@
+## 任意の有限完全ペアリング singlet の厳密な support 条件 (2026-12-27)
+
+Added `finiteQubitPerfectPairingSinglet_ne_zero_iff` to
+`CRPCRD/FiniteQubitLadderOperators.lean`. It characterizes the
+computational-basis support of an arbitrary oriented perfect-pairing
+singlet: a coefficient is nonzero if and only if every paired pair
+of endpoints carries opposite bits. This is an exact support
+selection rule for arbitrary finite pairings, not only adjacent
+standard pairs.
+
+**Assumptions:** a finite site set of size `2*k`, an existing
+`FiniteQubitPerfectPairing k`, and a computational-basis bit string.
+The pairing's oriented endpoint equivalence is used explicitly. No
+normalization, noncrossing condition, or continuum/infinite-dimensional
+assumption is introduced.
+
+**Duplicate check:** before implementation, searched the exact
+proposed declaration name and semantically equivalent arbitrary
+perfect-pairing support criteria; no matching declaration was found.
+The existing `finiteQubitStandardPairingSinglet_ne_zero_iff` covers
+only the standard adjacent pairing.
+
+**UNVERIFIED:** code commit `efe14ac` is
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module build
+is pending. No local build or GitHub Actions were run.
+
+---
+
 ## 任意の有限完全ペアリング singlet の成分ノルム二分法 (2026-12-27)
 
 finiteQubitPerfectPairingSinglet_component_normSq_zero_or_one を
