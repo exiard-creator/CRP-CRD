@@ -6072,10 +6072,10 @@ coefficients is invariant under the corresponding permutation of sites. -/
 theorem finiteQubitDiagonalSU2Matrix_mulVec_siteRelabel
     {n : ℕ} (e : Fin n ≃ Fin n) (W : FiniteQubitSU2)
     (v : FiniteQubitBitString n → ℂ) :
-    finiteQubitDiagonalSU2Matrix n W *ᵥ
-        finiteQubitVectorRelabel e v =
+    Matrix.mulVec (finiteQubitDiagonalSU2Matrix n W)
+        (finiteQubitVectorRelabel e v) =
       finiteQubitVectorRelabel e
-        (finiteQubitDiagonalSU2Matrix n W *ᵥ v) := by
+        (Matrix.mulVec (finiteQubitDiagonalSU2Matrix n W) v) := by
   classical
   let rEquiv : FiniteQubitBitString n ≃ FiniteQubitBitString n :=
     { toFun := finiteQubitSiteRelabel e
@@ -6122,6 +6122,10 @@ theorem finiteQubitDiagonalSU2Matrix_mulVec_siteRelabel
               (finiteQubitSiteRelabel e y i)) *
             v (finiteQubitSiteRelabel e y)
         rw [hprod]
+        congr 1
+        apply Finset.prod_congr rfl
+        intro i _
+        rfl
 
 /-- Every oriented finite perfect-pairing singlet is invariant under
 the componentwise diagonal SU(2) action. This follows by transporting
@@ -6131,8 +6135,8 @@ subspace equals the E/F/H common kernel. -/
 theorem finiteQubitPerfectPairingSinglet_invariant
     {k : ℕ} (P : FiniteQubitPerfectPairing k)
     (W : FiniteQubitSU2) :
-    finiteQubitDiagonalSU2Matrix (2 * k) W *ᵥ
-        finiteQubitPerfectPairingSinglet P =
+    Matrix.mulVec (finiteQubitDiagonalSU2Matrix (2 * k) W)
+        (finiteQubitPerfectPairingSinglet P) =
       finiteQubitPerfectPairingSinglet P := by
   have hrepr :
       finiteQubitPerfectPairingSinglet P =
@@ -6141,7 +6145,10 @@ theorem finiteQubitPerfectPairingSinglet_invariant
           (finiteQubitStandardPairingSinglet k) := by
     funext x
     exact finiteQubitPerfectPairingSinglet_eq_relabelled_standard P x
-  rw [hrepr, finiteQubitDiagonalSU2Matrix_mulVec_siteRelabel,
-    finiteQubitStandardPairingSinglet_invariant]
+  rw [hrepr,
+    finiteQubitDiagonalSU2Matrix_mulVec_siteRelabel
+      (finiteQubitPerfectPairingSiteEquiv P) W
+      (finiteQubitStandardPairingSinglet k),
+    finiteQubitStandardPairingSinglet_invariant k W]
 
 end CRPCRD
