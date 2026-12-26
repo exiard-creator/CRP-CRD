@@ -478,7 +478,6 @@ theorem finiteModeCoupling_skew_spectralEnergy_derivative_eq_zero
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro j _
-    ring
   rw [hdist]
   linarith
 
