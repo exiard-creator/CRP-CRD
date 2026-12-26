@@ -1,3 +1,24 @@
+## Proposition 20.2: finite seven-dimensional algebraic exclusion (2026-12-26)
+
+Added `CRPCRD/FiniteProposition20_2SevenDimensional.lean` and imported
+it from `CRPCRD.lean`. The theorem applies the existing finite
+alternating-bilinear return obstruction at (n=7), under equivariance
+for every coordinate-plane quarter-turn, and combines it with the
+five-form Hodge-degree calculation. The finite theorem concludes that
+the return map is zero and that the Hodge complement of a two-form is
+not a one-form.
+
+The quarter-turn identities are restrictions of the paper's
+orientation-preserving-isometry naturality condition; they are not
+new physical premises. The result remains a coordinate-generator
+formalization and does not prove the abstract SO(7) representation
+classification or classify exceptional stable three-forms.
+
+**UNVERIFIED:** Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
+No local build or GitHub Actions were run.
+
+---
+
 ## Theorem 24.1(f): finite discrete current-curl shear decomposition (2026-12-26)
 
 Added `CRPCRD/FiniteTheorem24_1DiscreteShear.lean` and imported it from
@@ -927,14 +948,31 @@ broadcasting results.
 
 ### Definition 20.1 / Proposition 20.2 — minimal primitive structures
 
-Source: Section 20 (PDF p. 43).
+Source: Section 20 (PDF p. 43); the proposition is conditional on
+Definition 20.1's primitive-free naturality and minimal construction
+from the two one-forms, wedge, metric, orientation, and Hodge star.
 
-The paper's argument depends on primitive-free naturality from
-Definition 13.3 and the classification theorem (Theorem 13.4), as well
-as the Hodge-degree observation. The current Minimality.lean
-proves only the degree observation. It does not formalize the
-equivariant-map classification and must not be cited as a formal proof
-of Proposition 20.2.
+The finite coordinate component is now formalized in
+`CRPCRD/FiniteProposition20_2SevenDimensional.lean`. In dimension
+seven it applies the existing finite (n\ge4) stabilizer theorem to
+show that an alternating bilinear vector-return map equivariant under
+all coordinate-plane quarter-turns is zero; it also records that the
+Hodge complement of a two-form has degree five, not one. These
+quarter-turns are orientation-preserving isometries, so the displayed
+equivariance identities are consequences of the paper's full
+naturality premise, restricted to this finite family.
+
+**Scope limitation:** this is a finite coordinate-generator
+formalization, not the abstract exterior-power/SO(7) classification
+on arbitrary oriented Euclidean spaces. It does not construct or
+classify the exceptional stable three-form or seven-dimensional
+cross-product structure. It therefore formalizes the algebraic
+obstruction available under the minimal primitive restriction, not
+the physical justification for adopting that restriction.
+
+**UNVERIFIED:** the new module and root import have been pushed to
+`main`, but have not been checked by Lean 4.19.0 / Mathlib 4.19.0.
+Muse build confirmation is pending. No GitHub Actions were run.
 
 ### Theorem 24.1 — main conditional package
 
