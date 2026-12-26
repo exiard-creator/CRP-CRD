@@ -4768,7 +4768,8 @@ theorem finiteQubitListPositionsOf_lt_offset_add_length
           simpa [finiteQubitListPositionsOf, h,
             List.mem_append, List.mem_singleton] using hn
         rcases hsplit with hhead | htail
-        · omega
+        · subst n
+          omega
         · have hbound := ih (offset + 1) n htail
           simp only [List.length_cons]
           omega
@@ -5585,10 +5586,11 @@ theorem finiteQubitDyckWordType_toPerfectPairing_injective
     constructor
     · intro hn
       have hnBound :
-          n < w.1.toList.length :=
-        finiteQubitListPositionsOf_lt_offset_add_length
-          DyckStep.U 0 w.1.toList n
-          (by simpa [finiteQubitDyckWordUPositions] using hn)
+          n < w.1.toList.length := by
+        simpa using
+          (finiteQubitListPositionsOf_lt_offset_add_length
+            DyckStep.U 0 w.1.toList n
+            (by simpa [finiteQubitDyckWordUPositions] using hn))
       have hlen := DyckWord.two_mul_semilength_eq_length (p := w.1)
       have hnFin : n < 2 * k := by
         rw [w.2] at hlen
@@ -5605,10 +5607,11 @@ theorem finiteQubitDyckWordType_toPerfectPairing_injective
       exact hmem
     · intro hn
       have hnBound :
-          n < v.1.toList.length :=
-        finiteQubitListPositionsOf_lt_offset_add_length
-          DyckStep.U 0 v.1.toList n
-          (by simpa [finiteQubitDyckWordUPositions] using hn)
+          n < v.1.toList.length := by
+        simpa using
+          (finiteQubitListPositionsOf_lt_offset_add_length
+            DyckStep.U 0 v.1.toList n
+            (by simpa [finiteQubitDyckWordUPositions] using hn))
       have hlen := DyckWord.two_mul_semilength_eq_length (p := v.1)
       have hnFin : n < 2 * k := by
         rw [v.2] at hlen
@@ -5640,7 +5643,7 @@ theorem finiteQubitDyckWordType_toPerfectPairing_partner_left_iff
   classical
   let p : FiniteQubitDyckPairingPlan word :=
     Classical.choice (finiteQubitDyckWord_exists_pairingPlan word)
-  let P := finiteQubitDyckWordType_toPerfectPairing k ⟨word, rfl⟩
+  let P := finiteQubitDyckWordType_toPerfectPairing word.semilength ⟨word, rfl⟩
   let q := P.indexEquiv.symm i
   have hi : P.indexEquiv q = i := P.indexEquiv.apply_symm_apply i
   rcases q with ⟨j, b⟩
@@ -5663,7 +5666,7 @@ theorem finiteQubitDyckWordType_toPerfectPairing_partner_left_iff
           x.val ∈ finiteQubitDyckWordUPositions word} := by
     simpa [P, finiteQubitDyckWordType_toPerfectPairing] using
       finiteQubitDyckWordType_toPerfectPairing_leftEndpoints_eq_uPositions
-        k ⟨word, rfl⟩
+        word.semilength ⟨word, rfl⟩
   have hright_notU :
       (P.indexEquiv (j, (1 : Fin 2))).val ∉
         finiteQubitDyckWordUPositions word := by
@@ -5732,6 +5735,8 @@ theorem finiteQubitDyckPlanPairingSet_profile_injective
         i < finiteQubitPerfectPairingPartner Q i := by
     intro i
     exact Set.ext_iff.mp hleft i
+  have hleft'' := hleft'
+  rw [← hPw, ← hQv] at hleft''
   have hU :
       ∀ n, n ∈ finiteQubitDyckWordUPositions w.1 ↔
         n ∈ finiteQubitDyckWordUPositions v.1 := by
@@ -5739,30 +5744,34 @@ theorem finiteQubitDyckPlanPairingSet_profile_injective
     constructor
     · intro hn
       have hnBound :
-          n < w.1.toList.length :=
-        finiteQubitListPositionsOf_lt_offset_add_length
-          DyckStep.U 0 w.1.toList n (by simpa [finiteQubitDyckWordUPositions] using hn)
+          n < w.1.toList.length := by
+        simpa using
+          (finiteQubitListPositionsOf_lt_offset_add_length
+            DyckStep.U 0 w.1.toList n
+            (by simpa [finiteQubitDyckWordUPositions] using hn))
       have hlen := DyckWord.two_mul_semilength_eq_length (p := w.1)
       have hnFin : n < 2 * k := by
         rw [w.2] at hlen
         omega
       have hn' := (finiteQubitDyckWordType_toPerfectPairing_partner_left_iff
         k w ⟨n, hnFin⟩).mpr hn
-      have hq := (hleft' (⟨n, hnFin⟩ : Fin (2 * k))).mp hn'
+      have hq := (hleft'' (⟨n, hnFin⟩ : Fin (2 * k))).mp hn'
       exact (finiteQubitDyckWordType_toPerfectPairing_partner_left_iff
         k v ⟨n, hnFin⟩).mp hq
     · intro hn
       have hnBound :
-          n < v.1.toList.length :=
-        finiteQubitListPositionsOf_lt_offset_add_length
-          DyckStep.U 0 v.1.toList n (by simpa [finiteQubitDyckWordUPositions] using hn)
+          n < v.1.toList.length := by
+        simpa using
+          (finiteQubitListPositionsOf_lt_offset_add_length
+            DyckStep.U 0 v.1.toList n
+            (by simpa [finiteQubitDyckWordUPositions] using hn))
       have hlen := DyckWord.two_mul_semilength_eq_length (p := v.1)
       have hnFin : n < 2 * k := by
         rw [v.2] at hlen
         omega
       have hn' := (finiteQubitDyckWordType_toPerfectPairing_partner_left_iff
         k v ⟨n, hnFin⟩).mpr hn
-      have hq := (hleft' (⟨n, hnFin⟩ : Fin (2 * k))).mpr hn'
+      have hq := (hleft'' (⟨n, hnFin⟩ : Fin (2 * k))).mpr hn'
       exact (finiteQubitDyckWordType_toPerfectPairing_partner_left_iff
         k w ⟨n, hnFin⟩).mp hq
   have hwv : w = v :=
