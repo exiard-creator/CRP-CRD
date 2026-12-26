@@ -384,6 +384,17 @@ theorem finiteSpectrumBroadcastGlobalMatrix_trace_one
     _ = 1 := by
       exact_mod_cast S.weight_sum_one
 
+/-- The global finite broadcast density matrix has no coherence
+between distinct pointer labels. -/
+theorem finiteSpectrumBroadcastGlobalMatrix_offDiagonal_pointer_zero
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R)
+    (k l : K) (x y : R → ι) (hkl : k ≠ l) :
+    finiteSpectrumBroadcastGlobalMatrix S (k, x) (l, y) = 0 := by
+  simp [finiteSpectrumBroadcastGlobalMatrix, hkl]
+
+
 /-- Marginalizing all fragment coordinates from the global
 finite spectrum-broadcast matrix recovers the classical pointer
 distribution. The off-diagonal pointer entries vanish, while the
@@ -716,17 +727,6 @@ def finiteSpectrumBroadcastGlobalDensityState
   matrix := finiteSpectrumBroadcastGlobalMatrix S.data
   positive := finiteSpectrumBroadcastGlobalMatrix_posSemidef S.data
   trace_one := finiteSpectrumBroadcastGlobalMatrix_trace_one S.data
-
-/-- The global finite broadcast density matrix has no coherence
-between distinct pointer labels. -/
-theorem finiteSpectrumBroadcastGlobalMatrix_offDiagonal_pointer_zero
-    {K R : Type*} [Fintype K] [DecidableEq K]
-    [Fintype R] [DecidableEq R]
-    (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R)
-    (k l : K) (x y : R → ι) (hkl : k ≠ l) :
-    finiteSpectrumBroadcastGlobalMatrix S (k, x) (l, y) = 0 := by
-  simp [finiteSpectrumBroadcastGlobalMatrix, hkl]
-
 
 /-- A nonzero eigenvector of a nondegenerate finite diagonal
 observable determines a rank-one matrix with no off-diagonal
