@@ -4962,7 +4962,8 @@ root module. The finite-coordinate results are:
 - `finiteParallelogram_identity`: the finite-coordinate parallelogram
   identity, with no orthogonality assumption.
 - `integerPurePower_zero_insertion`: the trivial integer zero-input
-  identity, explicitly not a nonzero Fermat solution.
+  identity under the explicit nonzero-exponent hypothesis `n ≠ 0`
+  (the zero-exponent case is false), explicitly not a nonzero Fermat solution.
 
 These supplement the existing continuous real pure-power closure and
 conditional arithmetic-boundary formalization. They do not prove Fermat's
