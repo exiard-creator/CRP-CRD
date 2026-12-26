@@ -3454,24 +3454,21 @@ coverage is claimed.
 
 ### First paper, Section 8.4, Theorem 8.17, Corollary 8.18, Theorem 8.19, Proposition 8.20 (PDF pp. 17–18)
 
-`FiniteGeneralQuantumMeasurement.lean` is a finite matrix-effect / pure
-input construction. It assumes effects or a normalized positive effect
-family as data; it does not prove the affine representation theorem
-(Theorem 8.17) from an arbitrary affine function on the full density
-operator space. The companion `FiniteAffineQuantumReadout.lean` proves
-reconstruction only after a complex-linear extension and
-star-compatibility are supplied. Deriving those hypotheses from the
-paper's affine density-state premise remains open.
+`FiniteGeneralQuantumMeasurement.lean` is the finite matrix-effect / pure
+input construction. The finite density-domain affine representation is
+now supplied by the later affine-extension and Hermitian-complexification
+modules; the older claim that it remains open is superseded. This is not
+an infinite-dimensional representation theorem.
 
 The finite outcome normalization and square-root Kraus completeness
 identities are represented. The outcome-labelled amplitude map preserves
 the total squared norm and each pointer-sector squared norm gives the
-corresponding POVM readout. The module does not prove the full operator
-compression identity V†ΠₖV=Eₖ as an operator equation, nor does it
-bundle that map as the full Naimark unitary dilation. The pure-state
-conditional update is for the square-root Kraus choice only. The general
-family Mₖα, mixed density-operator instrument, and apparatus unitary
-extension in Proposition 8.20 must not be attributed to this module.
+corresponding POVM readout. The later `FiniteGeneralNaimarkIsometry.lean`
+module adds the bundled isometry, fixed-sector embedding, finite unitary
+extension, and effect compression. The pure-state conditional update in
+this original module is for the square-root Kraus choice; the general
+finite Kraus family and mixed-state instrument are handled by the
+companion instrument modules.
 No infinite-dimensional or trace-class claim is made.
 
 ### First paper, Section 12, Propositions 12.2–12.4 (PDF pp. 31–32)
