@@ -679,4 +679,122 @@ theorem finiteModeCoupling_implicitMidpoint_resolvent_energy_eq
           ring
 
 
+/-- The finite coupling operator is linear in its mode vector. -/
+def finiteModeCouplingLinearMap
+    {n : ℕ} (V : Fin n → Fin n → ℝ) :
+    (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ) where
+  toFun := finiteModeCoupling V
+  map_add' x y := by
+    funext i
+    simp [finiteModeCoupling, Finset.sum_add_distrib, mul_add]
+  map_smul' c x := by
+    funext i
+    simp [finiteModeCoupling, Finset.mul_sum, mul_assoc,
+      mul_left_comm, mul_comm]
+
+/-- The linear resolvent map for one implicit-midpoint step:
+(I - (τ/2)V). -/
+def finiteModeCouplingImplicitMidpointResolventMap
+    {n : ℕ} (V : Fin n → Fin n → ℝ) (τ : ℝ) :
+    (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ) :=
+  LinearMap.id - (τ / 2 : ℝ) • finiteModeCouplingLinearMap V
+
+/--
+For a finite real mode space and a skew-symmetric coupling matrix,
+the implicit-midpoint resolvent map is bijective for every real step
+size. Thus every forcing vector has exactly one solution of
+z - (τ/2)Vz = b. Skew-symmetry is the only condition on V; no
+spectral block assumption or step-size restriction is required.
+This is a finite-dimensional solvability result, not a continuum
+well-posedness theorem.
+-/
+theorem finiteModeCoupling_implicitMidpoint_resolvent_bijective
+    {n : ℕ} (V : Fin n → Fin n → ℝ) (τ : ℝ)
+    (hskew : ∀ i j, V i j = -V j i) :
+    Function.Bijective
+      (finiteModeCouplingImplicitMidpointResolventMap V τ) := by
+  let L := finiteModeCouplingImplicitMidpointResolventMap V τ
+  have hinj : Function.Injective L := by
+    intro x y hxy
+    have hzero : L (x - y) = 0 := by
+      rw [map_sub, sub_eq_zero.mpr hxy]
+    let d : Fin n → ℝ := x - y
+    have hcoord (i : Fin n) :
+        d i - τ * finiteModeCoupling V (fun j => d j / 2) i = 0 := by
+      have h := congrFun hzero i
+      have hhalf (u : Fin n → ℝ) (i : Fin n) :
+          finiteModeCoupling V (fun j => u j / 2) i =
+            (1 / 2 : ℝ) * finiteModeCoupling V u i := by
+        unfold finiteModeCoupling
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro j hj
+        ring
+      change (x i - y i) -
+          (τ / 2) * finiteModeCoupling V (x - y) i = 0 at h
+      rw [hhalf d i] at h
+      dsimp [d]
+      nlinarith
+    have henergy :=
+      finiteModeCoupling_implicitMidpoint_resolvent_energy_eq
+        d V τ hskew
+    have hleft :
+        (∑ i : Fin n,
+          (d i - τ * finiteModeCoupling V
+            (fun j => d j / 2) i) ^ 2) = 0 := by
+      apply Finset.sum_eq_zero
+      intro i hi
+      simp [hcoord i]
+    rw [hleft] at henergy
+    have hsum : (∑ i : Fin n, d i ^ 2) = 0 := by
+      have hnonneg :
+          0 ≤ (τ ^ 2 / 4) *
+            (∑ i : Fin n, (finiteModeCoupling V d i) ^ 2) := by
+        positivity
+      nlinarith
+    have hpoint (i : Fin n) : d i = 0 := by
+      have hle := Finset.single_le_sum
+        (s := Finset.univ) (f := fun j : Fin n => d j ^ 2)
+        (fun j hj => sq_nonneg (d j))
+        (Finset.mem_univ i)
+      have hsq : d i ^ 2 = 0 := by nlinarith [hsum, hle]
+      nlinarith [hsq]
+    apply funext
+    intro i
+    have := hpoint i
+    dsimp [d] at this
+    linarith
+  have hsurj : Function.Surjective L :=
+    LinearMap.surjective_of_injective hinj
+  exact ⟨hinj, hsurj⟩
+
+/-- Every finite forcing vector has a unique implicit-midpoint
+resolvent state for a skew-symmetric coupling and arbitrary real
+step size. -/
+theorem finiteModeCoupling_implicitMidpoint_resolvent_existsUnique
+    {n : ℕ} (V : Fin n → Fin n → ℝ) (τ : ℝ)
+    (b : Fin n → ℝ)
+    (hskew : ∀ i j, V i j = -V j i) :
+    ∃! z : Fin n → ℝ,
+      ∀ i, z i - (τ / 2) * finiteModeCoupling V z i = b i := by
+  have hbij :=
+    finiteModeCoupling_implicitMidpoint_resolvent_bijective V τ hskew
+  obtain ⟨z, hz⟩ := hbij.2 b
+  refine ⟨z, ?_, ?_⟩
+  · intro i
+    have h := congrFun hz i
+    simpa [finiteModeCouplingImplicitMidpointResolventMap,
+      finiteModeCouplingLinearMap] using h
+  · intro y hy
+    apply hbij.1
+    apply funext
+    intro i
+    have hz' := hz
+    have hzi := congrFun hz' i
+    have hyi := hy i
+    simp [finiteModeCouplingImplicitMidpointResolventMap,
+      finiteModeCouplingLinearMap] at hzi
+    linarith
+
+
 end CRPCRD.Omnidirectional
