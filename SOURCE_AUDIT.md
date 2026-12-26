@@ -1,3 +1,30 @@
+## Finite tetrahedral discrete Bianchi identity (2026-12-26)
+
+Added `finiteTetrahedronBoundaryCurvature` and
+`finiteTetrahedronBoundaryCurvature_eq_zero` to
+`CRPCRD/FiniteGaugeCovariantDerivative.lean`. The oriented sum of
+the four triangular link curvatures on the boundary of a tetrahedron
+vanishes exactly: each directed edge contribution cancels with its
+reverse. This is the finite abelian cochain identity corresponding to
+the boundary-of-a-boundary cancellation.
+
+**Assumptions:** an arbitrary vertex type and an arbitrary real
+directed-link assignment (A : V \to V \to \mathbb{R}), with four
+vertices supplied as arguments. No finiteness, distinctness,
+nondegeneracy, field equation, gauge fixing, or positivity assumption
+is required.
+
+**Scope:** this is an exact finite simplicial identity for the
+specified tetrahedral boundary. It is not a continuum differential
+Bianchi theorem, a non-abelian curvature identity, or a statement
+about dynamics.
+
+**UNVERIFIED:** code pushed to `main` in commit
+`9fae06d`; Lean 4.19.0 / Mathlib 4.19.0 verification is pending.
+No local build or GitHub Actions were run.
+
+---
+
 ## Theorem 22.21: finite triangular curvature and Wilson-loop holonomy (2026-12-26)
 
 Added `finiteTriangleCurvature_gauge_invariant` and
