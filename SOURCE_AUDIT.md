@@ -8194,3 +8194,38 @@ single-solution estimate and does not compare two sources.
 **UNVERIFIED:** code commit `e555f5b` and this audit entry are pushed
 to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
 No local build or GitHub Actions were run.
+
+
+## 非定数ポテンシャルを持つ有限 Schrödinger resolvent の最大値ノルム評価 (2026-12-27)
+
+Added `finiteWeightedGraphP123Schrodinger_resolvent_abs_bound` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. If the total
+diagonal coefficient `c + G.potential i` is bounded below by
+`μ > 0` and the source satisfies `|f i| ≤ M`, then every
+coordinate of a candidate solution satisfies `|x i| ≤ M / μ`.
+The proof compares the solution and its negative with constant
+barriers using the finite Schrödinger positivity principle.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted-graph structure and fixed real on-site
+potential; `μ > 0` and `μ ≤ c + G.potential i` at every vertex;
+a real bound `M` and the pointwise source bound `|f i| ≤ M`;
+real fields `x,f`; and the explicit coordinatewise Schrödinger
+equation. The theorem is conditional on the candidate solution and
+asserts neither existence nor invertibility. No connectedness or
+positive lower bound on edge weights is required. The empty vertex
+case is handled separately.
+
+**Duplicate check:** before implementation, searched the exact name
+`finiteWeightedGraphP123Schrodinger_resolvent_abs_bound` and
+semantic variants for a maximum-norm / L∞ bound for the finite
+Schrödinger resolvent with nonconstant potential. No equivalent
+declaration was found. The existing
+`finiteWeightedGraphP123Laplacian_resolvent_abs_bound` covers only
+the zero-potential shifted Laplacian; the Schrödinger L¹ and L²
+bounds control different norms and do not state this coordinatewise
+maximum estimate.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
