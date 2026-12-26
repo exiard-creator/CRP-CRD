@@ -177,7 +177,11 @@ theorem finiteCurvatureEnergy_explicitEuler_le
     D η coupling hη curvature source
   have hscaled := mul_le_mul_of_nonneg_left hpair
     (show 0 ≤ 2 * τ by positivity)
-  field_simp at hscaled ⊢
+  have hRHS : 2 * τ * (-(η / 2) * ‖D.codifferential curvature‖ ^ 2 + coupling ^ 2 / (2 * η) * ‖source‖ ^ 2)
+      = τ * (-η * ‖D.codifferential curvature‖ ^ 2 + (coupling ^ 2 / η) * ‖source‖ ^ 2) := by
+    field_simp
+    ring
+  rw [hRHS] at hscaled
   linarith
 
 end CRPCRD
