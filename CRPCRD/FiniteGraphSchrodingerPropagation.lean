@@ -666,6 +666,65 @@ theorem finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy
   rw [hq, henergy, hswap]
   ring
 
+
+/-- Bilinear Dirichlet-form identity for the finite weighted graph
+Laplacian. It expresses the pairing of an arbitrary real field x with
+the Laplacian of another field y as a symmetric edge-difference form.
+In particular, it gives the finite-dimensional self-adjointness
+identity without requiring connectedness or strictly positive edges. -/
+theorem finiteWeightedGraphP123Laplacian_bilinear_eq_half_edge_energy
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (x y : Fin n → ℝ) :
+    (∑ i, x i * finiteWeightedGraphP123LaplacianAction G y i) =
+      (1 / 2 : ℝ) *
+        ∑ i, ∑ j,
+          G.kappa i j * (x i - x j) * (y i - y j) := by
+  classical
+  let t₁ : ℝ := ∑ i, ∑ j,
+    G.kappa i j * (y i - y j) * x i
+  let t₂ : ℝ := ∑ i, ∑ j,
+    G.kappa i j * (y i - y j) * x j
+  have hleft :
+      (∑ i, x i * finiteWeightedGraphP123LaplacianAction G y i) = t₁ := by
+    dsimp [t₁, finiteWeightedGraphP123LaplacianAction]
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  have hswap : t₂ = -t₁ := by
+    dsimp [t₁, t₂]
+    calc
+      (∑ i, ∑ j, G.kappa i j * (y i - y j) * x j)
+          = ∑ j, ∑ i, G.kappa i j * (y i - y j) * x j :=
+            Finset.sum_comm
+      _ = ∑ i, ∑ j, G.kappa i j * (y j - y i) * x i := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            apply Finset.sum_congr rfl
+            intro j hj
+            rw [G.kappa_symm]
+      _ = - ∑ i, ∑ j, G.kappa i j * (y i - y j) * x i := by
+            simp_rw [show ∀ i j,
+              G.kappa i j * (y j - y i) * x i =
+                -(G.kappa i j * (y i - y j) * x i) from
+              fun i j => by ring]
+            simp
+  have hedge :
+      (∑ i, ∑ j,
+        G.kappa i j * (x i - x j) * (y i - y j)) = t₁ - t₂ := by
+    dsimp [t₁, t₂]
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  rw [hleft, hedge, hswap]
+  ring
+
 /-- Nonnegativity of the finite weighted graph Dirichlet energy.
 Only symmetric, nonnegative edge weights are required; no connectedness
 or positive lower bound on individual edges is assumed. -/
