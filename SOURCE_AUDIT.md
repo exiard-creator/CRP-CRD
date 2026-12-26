@@ -1,3 +1,37 @@
+## 有限重み付きグラフ Schrödinger resolvent の coercive L² 評価 (2026-12-27)
+
+Added `finiteWeightedGraphP123Schrodinger_resolvent_l2_bound`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For a real
+on-site potential and a candidate solution of
+`(c I + V + L)x = f`, it proves
+`μ² Σᵢ xᵢ² ≤ Σᵢ fᵢ²` whenever `μ > 0` and
+`μ ≤ c + Vᵢ` at every vertex. This is an L² stability estimate
+for the finite discrete Schrödinger resolvent with nonconstant
+potential; it extends the zero-potential shifted-Laplacian estimate.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted-graph structure; real `c` and `μ` with
+`μ > 0`; the pointwise coercivity condition
+`μ ≤ c + G.potential i`; real fields `x,f`; and the explicit
+coordinatewise equation
+`c*x i + (G.potential i*x i + Lx i) = f i`.
+No connectedness or positive lower edge-weight bound is required.
+The theorem is conditional on the displayed solution and asserts
+no existence result.
+
+**Duplicate check:** searched the exact proposed theorem name and
+semantic variants for a finite weighted-graph Schrödinger resolvent
+L² estimate with a pointwise lower bound on the total diagonal
+potential. The existing quadratic-form lower bound is not a
+resolvent estimate, and the existing Laplacian resolvent L² theorem
+has no on-site potential. No equivalent declaration was found.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## 有限重み付きグラフ resolvent のシフト係数に関する単調性 (2026-12-27)
 
 Added `finiteWeightedGraphP123Laplacian_resolvent_shift_monotone`
