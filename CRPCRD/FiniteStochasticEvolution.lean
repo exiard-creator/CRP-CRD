@@ -462,11 +462,22 @@ theorem finiteStochasticEvolutionIterate_cesaro_l1_drift
       (1 / (m : ℝ)) *
         (∑ i, |(finiteStochasticEvolutionIterate K m ρ).population i -
           ρ.population i|) := by
-            rw [Finset.sum_congr rfl]
-            intro i hi
-            rw [htel i, abs_mul, abs_of_nonneg (by positivity)]
-            ring_nf
-            simp
+            calc
+              (∑ i, |(1 / (m : ℝ)) *
+                  (∑ r ∈ Finset.range m,
+                    ((finiteStochasticEvolutionIterate K (r + 1) ρ).population i -
+                      (finiteStochasticEvolutionIterate K r ρ).population i))|) =
+                ∑ i, (1 / (m : ℝ)) *
+                  |(finiteStochasticEvolutionIterate K m ρ).population i -
+                    ρ.population i| := by
+                      apply Finset.sum_congr rfl
+                      intro i hi
+                      rw [htel i, abs_mul,
+                        abs_of_nonneg (by positivity)]
+              _ = (1 / (m : ℝ)) *
+                    (∑ i, |(finiteStochasticEvolutionIterate K m ρ).population i -
+                      ρ.population i|) := by
+                    rw [Finset.mul_sum]
     _ ≤ (1 / (m : ℝ)) * 2 := by
           apply mul_le_mul_of_nonneg_left hdist
           positivity
