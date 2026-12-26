@@ -101,4 +101,22 @@ theorem finiteTheorem24_1_gauge_covariance_package
       norm_num
     simpa [pow_two] using hnormSq
 
+
+/-- Finite-coordinate package for conclusion (a) of Theorem 24.1.
+
+For the nonzero complementary pair (a, -a), the balance readout given
+by addition is zero although the pair itself is nonzero. The sole
+mathematical premise is a ≠ 0, matching the paper's nonzero-pair
+assumption; no further premise is introduced.
+-/
+theorem finiteTheorem24_1_balance_readout_package
+    (a : ℝ) (ha : a ≠ 0) :
+    (a, -a) ≠ (0, 0) ∧ a + (-a) = 0 := by
+  constructor
+  · intro h
+    have hfirst : a = 0 := by
+      exact congrArg Prod.fst h
+    exact ha hfirst
+  · ring
+
 end CRPCRD
