@@ -1,3 +1,41 @@
+## §9.4: 有限 skew-coupling implicit-midpoint resolvent のノルム恒等式 (2026-12-26)
+
+Added `finiteModeCoupling_implicitMidpoint_resolvent_energy_eq`
+to `CRPCRD/FiniteSpectralSectors.lean`. For an arbitrary finite
+real mode vector, a real skew-symmetric coupling matrix
+(`V i j = -V j i`), and any real step size `τ`, the theorem proves
+
+`‖(I - (τ/2)V)z‖₂² = ‖z‖₂² + (τ²/4)‖Vz‖₂²`
+
+in coordinate-sum form. In particular, the implicit-midpoint
+resolvent is norm-nondecreasing, and its homogeneous equation has
+trivial kernel. No spectral block-diagonality, positivity of spectral
+weights, or restriction on the step size is assumed. This is a finite
+algebraic stability identity; it does not claim a continuum estimate
+or solve the inhomogeneous system.
+
+**Assumptions:** finite coordinate index `Fin n`, real entries, and
+skew-symmetry of `V` only. The identity is unconditional in `z`
+and `τ`.
+
+**UNVERIFIED:** code pushed to `main` in commit
+`a69bc8f512df01bb971f46b4c66b8af61d7a4b52`. Lean 4.19.0 /
+Mathlib 4.19.0 build is pending. No local build or GitHub Actions
+were run.
+
+---
+
+## §8.21: product-branch coherence under finite partial trace verified (2026-12-26)
+
+Muse confirmed `finiteGeneralPartialTraceRight_product_outer` in
+`CRPCRD.FiniteGeneralPartialTrace` at commit `f1fa529`
+(exit 0, zero errors). The previously recorded product-outer identity
+is therefore **VERIFIED** for arbitrary finite retained/discarded
+coordinate types and arbitrary complex retained and record vectors;
+no normalization or orthogonality is required for the identity.
+
+---
+
 ## §8 / Proposition 8.21: general finite product-branch coherence under partial trace (2026-12-26)
 
 Muse confirmed the finite partial-trace adjoint theorem at commit
