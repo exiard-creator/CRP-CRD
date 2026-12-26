@@ -708,6 +708,64 @@ theorem finiteGeneralKrausInstrumentSelectiveApply_compose
 
 
 
+
+/-- The sequential Born probability obeys the conditional chain rule:
+the probability of the pair of outcomes is the first-stage probability
+times the second-stage probability evaluated on the normalized
+first-stage conditional state.
+
+**Assumptions:** finite Kraus instruments M and N satisfying their
+existing completeness identities, a finite density input, and
+strict positivity of the selected first-stage outcome probability.
+The positivity premise is exactly what permits normalization of the
+first-stage branch; no assumption is made on the second-stage outcome.
+
+**Scope:** two finite-dimensional discrete instrument steps. The
+identity does not define conditional probabilities on zero-probability
+branches and makes no continuous-outcome or infinite-dimensional claim.
+-/
+theorem finiteGeneralKrausInstrumentSequentialOutcomeProbability_chain
+    {β : Type*} [Fintype β] [DecidableEq β]
+    {γ : Type*} [Fintype γ] [DecidableEq γ]
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (N : FiniteGeneralKrausInstrument (ι := ι) (κ := β) (α := γ))
+    (k : κ) (j : β) (ρ : FiniteGeneralDensityState ι)
+    (hp : 0 < finiteGeneralKrausInstrumentOutcomeProbability M k ρ) :
+    finiteGeneralKrausInstrumentOutcomeProbability
+        (finiteGeneralKrausInstrumentCompose M N) (k, j) ρ =
+      finiteGeneralKrausInstrumentOutcomeProbability M k ρ *
+        finiteGeneralKrausInstrumentOutcomeProbability N j
+          (finiteGeneralKrausInstrumentConditionalDensity M k ρ hp) := by
+  classical
+  let p := finiteGeneralKrausInstrumentOutcomeProbability M k ρ
+  let X := finiteGeneralKrausInstrumentSelectiveApply M k ρ.matrix
+  let Y := finiteGeneralKrausInstrumentSelectiveApply N j X
+  have hbranch :
+      finiteGeneralKrausInstrumentOutcomeProbability
+          (finiteGeneralKrausInstrumentCompose M N) (k, j) ρ =
+        (Matrix.trace Y).re := by
+    show (Matrix.trace
+      (finiteGeneralKrausInstrumentSelectiveMatrix
+        (finiteGeneralKrausInstrumentCompose M N) (k, j) ρ)).re = _
+    rw [finiteGeneralKrausInstrumentSelectiveMatrix,
+      finiteGeneralKrausInstrumentSelectiveApply_compose]
+    rfl
+  have hconditional :
+      finiteGeneralKrausInstrumentOutcomeProbability N j
+          (finiteGeneralKrausInstrumentConditionalDensity M k ρ hp) =
+        ((1 / p : ℝ) * (Matrix.trace Y).re) := by
+    unfold finiteGeneralKrausInstrumentOutcomeProbability
+      finiteGeneralKrausInstrumentSelectiveMatrix
+      finiteGeneralKrausInstrumentConditionalDensity
+      finiteGeneralKrausInstrumentSelectiveApply
+    simp only [Matrix.mul_smul, Matrix.smul_mul, Finset.sum_smul,
+      Matrix.trace_smul, Complex.mul_re]
+    simp [p, X, Y, Complex.ofReal_re, Complex.ofReal_im]
+  rw [hbranch, hconditional]
+  dsimp [p]
+  field_simp [ne_of_gt hp]
+
+
 /-- Marginal consistency for a sequential finite Kraus instrument:
 summing the probabilities of all second-stage outcomes recovers the
 probability of the selected first-stage outcome. The first-stage
