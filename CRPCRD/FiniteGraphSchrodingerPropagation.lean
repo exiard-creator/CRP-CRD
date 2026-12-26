@@ -2090,11 +2090,6 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_l2_bound
         _ = (∑ i, x i * f i) -
               c * (∑ i, (x i) ^ 2) := by
               rw [Finset.mul_sum]
-              apply congrArg₂ (fun a b : ℝ => a - b)
-              · rfl
-              · apply Finset.sum_congr rfl
-                intro i hi
-                ring
     rw [hrewrite] at hquadratic
     change μ * (∑ i, (x i) ^ 2) ≤ ∑ i, x i * f i
     linarith
