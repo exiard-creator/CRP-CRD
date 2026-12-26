@@ -2449,9 +2449,12 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_abs_bound
           hnegSolve hbarrier
           (by
             intro i
-            exact le_trans (abs_le.mp (hf i)).1 (by linarith [hbarrierLower i]))
+            show -f i ≤ (c + G.potential i) * (M / μ)
+            exact le_trans (abs_le.mp (hf i)).1 (hbarrierLower i))
       intro i
-      exact abs_le.mpr ⟨by linarith [hlower i], hupper i⟩
+      have h := hlower i
+      simp only [] at h
+      exact abs_le.mpr ⟨by linarith, hupper i⟩
     
     
 /-- Quantitative L² stability for two solutions of the finite
