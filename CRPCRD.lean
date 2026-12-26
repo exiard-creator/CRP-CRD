@@ -35,6 +35,7 @@ import CRPCRD.FinitePureKernel
 import CRPCRD.FiniteDecoherence
 import CRPCRD.FiniteBroadcastRecords
 import CRPCRD.FiniteFisherInformation
+import CRPCRD.FiniteCompatibleFieldGenerator
 import CRPCRD.FiniteCanonicalUncertainty
 import CRPCRD.FiniteCCRObstruction
 import CRPCRD.FiniteRepeatableRecords
