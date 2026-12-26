@@ -2067,7 +2067,8 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_l2_bound
         (∑ i, x i *
           (G.potential i * x i +
             finiteWeightedGraphP123LaplacianAction G x i)) =
-          P - c * S := by
+          (∑ i, x i * f i) -
+            c * (∑ i, (x i) ^ 2) := by
       calc
         (∑ i, x i *
           (G.potential i * x i +
@@ -2088,11 +2089,14 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_l2_bound
                       rw [Finset.sum_sub_distrib]
         _ = (∑ i, x i * f i) -
               c * (∑ i, (x i) ^ 2) := by
-              congr 1
-              rw [← Finset.mul_sum]
-    have hquadratic' := hquadratic
-    rw [hrewrite] at hquadratic'
-    dsimp [S, P] at hquadratic' ⊢
+              rw [Finset.mul_sum]
+              apply congrArg₂ (fun a b : ℝ => a - b)
+              · rfl
+              · apply Finset.sum_congr rfl
+                intro i hi
+                ring
+    rw [hrewrite] at hquadratic
+    change μ * (∑ i, (x i) ^ 2) ≤ ∑ i, x i * f i
     linarith
   have hcs := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ x f
   have hsquare : (μ * S) ^ 2 ≤ P ^ 2 := by
