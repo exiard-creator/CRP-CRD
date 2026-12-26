@@ -3581,7 +3581,6 @@ theorem finiteQubitPerfectPairingSinglet_relation_zero_of_profiles_injective
 are linearly independent; no noncrossing hypothesis is needed. -/
 theorem finiteQubitPerfectPairingSinglet_linearIndependent_of_profiles_injective
     {k : Nat} (S : Finset (FiniteQubitPerfectPairing k))
-    (_hnc : ∀ P ∈ S, finiteQubitPerfectPairingNoncrossing P)
     (hprofiles : Function.Injective
       (fun P : {P // P ∈ S} =>
         finiteQubitPerfectPairingDyckPrefixProfile P.1)) :
@@ -5300,7 +5299,6 @@ UNVERIFIED: pending the user's build. -/
 theorem finiteQubitPerfectPairingSinglet_catalan_family_dimension
     {k : Nat} (hk : 0 < k)
     (S : Finset (FiniteQubitPerfectPairing k))
-    (hnc : ∀ P ∈ S, finiteQubitPerfectPairingNoncrossing P)
     (hprofiles : Function.Injective
       (fun P : {P // P ∈ S} =>
         finiteQubitPerfectPairingDyckPrefixProfile P.1))
@@ -5314,7 +5312,7 @@ theorem finiteQubitPerfectPairingSinglet_catalan_family_dimension
   constructor
   · exact
       finiteQubitPerfectPairingSinglet_linearIndependent_of_profiles_injective
-        S hnc hprofiles
+        S hprofiles
   · calc
       S.card = catalan k := hcard
       _ = Fintype.card (finiteQubitDyckWordType k) := by
