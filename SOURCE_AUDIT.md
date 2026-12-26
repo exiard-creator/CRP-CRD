@@ -1,3 +1,24 @@
+## §12: 有限疎重み付きグラフの平均ゼロ star-Poincaré 評価 (2026-12-26)
+
+Added `finiteWeightedGraphP123Laplacian_star_meanZero_coercivity`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. A uniformly
+positive anchor-star controls deviations from the anchor; the
+mean-zero condition then yields a lower bound for the full squared
+Euclidean norm by the graph Dirichlet energy.
+
+**Assumptions:** finite vertex set `Fin n`; the existing symmetric,
+nonnegative graph weights; a chosen anchor `a`; an explicit
+`κ₀ > 0`; every non-anchor vertex has an anchor edge of weight at
+least `κ₀`; and the field satisfies `∑ i, x i = 0`. No lower
+bound on edges between non-anchor vertices, graph completeness,
+connectedness beyond the anchor-star, or continuum limit is assumed.
+
+**UNVERIFIED:** code and this audit entry pushed to `main`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## §12: 有限重み付きグラフ Schrödinger 伝播の距離依存振幅上界 (2026-12-26)
 
 Added `finiteWeightedGraphP123SchrodingerPropagator_entry_bound`
