@@ -4452,3 +4452,26 @@ The new theorem and this audit entry are **UNVERIFIED** pending
 Muse's Lean 4.19.0 / Mathlib 4.19.0 build. No continuous or
 infinite-dimensional statement is involved. No local build or
 GitHub Actions were run.
+
+
+## §16 noncrossing singlet profile recovery: outer first-return partner (2026-12-26)
+
+Added `finiteQubitDyckPairingPlan_zero_partner_eq_firstReturn` in
+`FiniteQubitLadderOperators.lean`. For a nonempty Dyck word and its
+recursive first-return pairing plan, the partner of position zero is
+proved to be the closing position of the first-return decomposition
+(the interior-word length plus one). The proof identifies the plan's
+unique pair containing zero with its explicitly constructed outer
+pair, then reads off the opposite endpoint. This establishes the
+outermost LIFO/stack step for the recursively constructed finite
+pairing.
+
+This is not yet the converse theorem for every arbitrary noncrossing
+perfect pairing with a given left-endpoint set. The remaining work is
+to prove that an arbitrary noncrossing pairing is forced to agree with
+the first-return decomposition, recurse on the interior and exterior
+intervals, and derive partner-map/pairing injectivity from equal
+profiles. The new Lean theorem is **UNVERIFIED** pending Muse's
+Lean 4.19.0 / Mathlib 4.19.0 build. No continuous or
+infinite-dimensional statement is involved. No local build or
+GitHub Actions were run.
