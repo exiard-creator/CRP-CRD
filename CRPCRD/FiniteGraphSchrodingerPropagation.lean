@@ -332,7 +332,7 @@ theorem finiteGraphP124_schrodingerPropagator_norm_le
       x ^ (m + G.dist i j) /
         (Nat.factorial (m + G.dist i j) : ℝ) := by
     dsimp [f]
-    rw [Complex.norm_mul, norm_inv, Complex.norm_natCast]
+    rw [Complex.norm_mul, ← Complex.ofReal_inv, Complex.norm_real, abs_of_nonneg (by positivity)]
     calc
       (Nat.factorial (m + G.dist i j) : ℝ)⁻¹ *
           ‖(A ^ (m + G.dist i j)) i j‖
@@ -1500,8 +1500,8 @@ theorem finiteWeightedGraphP123Schrodinger_quadratic_upper_bound
     _ = (v₁ + 2 * D) * (∑ i, (x i) ^ 2) := by ring
 
 
-attribute [local instance] instFiniteGraphP124MatrixNormedRing
-  instFiniteGraphP124MatrixNormedAlgebra
+attribute [local instance] _root_.instFiniteGraphP124MatrixNormedRing
+  _root_.instFiniteGraphP124MatrixNormedAlgebra
 
 /-- Quantitative propagation bound for the Schrödinger propagator of
 a finite weighted graph. The graph's adjacency support supplies the
