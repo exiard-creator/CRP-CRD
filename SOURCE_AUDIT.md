@@ -1,3 +1,39 @@
+## 有限 Schrödinger resolvent のソース順序保存 (2026-12-27)
+
+Added `finiteWeightedGraphP123Schrodinger_resolvent_order_monotone`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For a fixed
+finite weighted graph and possibly nonconstant on-site potential, the
+theorem proves that pointwise ordering of two real source fields
+implies the same pointwise ordering of any two corresponding
+coordinatewise solutions. The proof applies the existing positivity
+principle to the difference of the two solutions.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative edge weights and fixed real potential; strictly positive
+total diagonal coefficient `c + G.potential i) at every vertex;
+two real candidate solutions satisfying the same explicit
+coordinatewise Schrödinger operator equation; and pointwise source
+ordering `f i ≤ g i). No graph connectedness or uniform positive
+lower bound on edge weights is required. The theorem is conditional
+on the candidate solutions and does not assert their existence.
+
+**Duplicate check:** before implementation, searched the exact proposed
+name `finiteWeightedGraphP123Schrodinger_resolvent_order_monotone`
+and semantic variants for order preservation / comparison of
+finite Schrödinger resolvents. No equivalent declaration was found.
+The existing positivity theorem handles one nonnegative source;
+shift-monotonicity compares two shifts for one common source. Neither
+states comparison for two ordered sources under the same operator.
+
+**Scope:** finite, discrete, real-valued Schrödinger operator only.
+No continuum or infinite-dimensional operator theorem is claimed.
+
+**UNVERIFIED:** code commit `ad1db27` and this audit entry are pushed
+to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
+No local build or GitHub Actions were run.
+
+---
+
 ## Proposition 16.5: 有限二量子ビット SU(2) 不変 singlet の位相を除く一意性 (2026-12-27)
 
 有限二量子ビット空間で、正規化条件
