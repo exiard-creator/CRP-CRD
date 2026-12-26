@@ -111,6 +111,22 @@ noncomputable def discretePathHolonomy
     (vertices : List V) : ℂ :=
   Complex.exp (Complex.I * (discretePathIntegral A start vertices : ℂ))
 
+/-- Under an exact discrete gauge change, path transport changes by
+the endpoint-minus-startpoint gauge value. -/
+theorem discretePathIntegral_gauge_transform
+    {V : Type*} (A : DiscreteConnection V)
+    (χ : DiscreteGaugeParameter V) (start : V) (vertices : List V) :
+    discretePathIntegral (discreteGaugeTransform A χ) start vertices =
+      discretePathIntegral A start vertices +
+        χ (discretePathEndpoint start vertices) - χ start := by
+  induction vertices generalizing start with
+  | nil =>
+      simp [discretePathIntegral, discretePathEndpoint]
+  | cons next rest ih =>
+      simp [discretePathIntegral, discreteGaugeTransform,
+        discreteGaugeDifferential, discretePathEndpoint, ih]
+      ring
+
 /-- An open-path holonomy transforms by the relative gauge phase at
 its endpoint and starting point. This is the finite-path Wilson-line
 covariance law; it requires no antisymmetry or closed-path assumption. -/
@@ -161,22 +177,6 @@ theorem discretePathIntegral_pullback
   | nil => rfl
   | cons next rest ih =>
       simp [discretePathIntegral, discretePullbackConnection, ih]
-
-/-- Under an exact discrete gauge change, path transport changes by
-the endpoint-minus-startpoint gauge value. -/
-theorem discretePathIntegral_gauge_transform
-    {V : Type*} (A : DiscreteConnection V)
-    (χ : DiscreteGaugeParameter V) (start : V) (vertices : List V) :
-    discretePathIntegral (discreteGaugeTransform A χ) start vertices =
-      discretePathIntegral A start vertices +
-        χ (discretePathEndpoint start vertices) - χ start := by
-  induction vertices generalizing start with
-  | nil =>
-      simp [discretePathIntegral, discretePathEndpoint]
-  | cons next rest ih =>
-      simp [discretePathIntegral, discreteGaugeTransform,
-        discreteGaugeDifferential, discretePathEndpoint, ih]
-      ring
 
 /-- Additive holonomy around a closed discrete path is gauge invariant. -/
 theorem discretePathIntegral_closed_gauge_invariant
