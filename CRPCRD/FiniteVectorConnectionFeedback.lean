@@ -1115,8 +1115,8 @@ theorem finiteCoupledImplicitEuler_energy_quantitative_contraction_of_coercive
       2 * τ * (μ * finiteConnectionEnergy y) ≤ 2 * τ * q :=
     mul_le_mul_of_nonneg_left hq (by positivity)
   rw [henergy]
-  dsimp [finiteConnectionEnergy]
-  nlinarith [hz, hE, hcross, hτ]
+  have hEdef : finiteConnectionEnergy y = ∑ i : Fin m, y i ^ 2 := rfl
+  nlinarith [hz, hE, hcross, hτ, hEdef]
 
 end CRPCRD.Omnidirectional
 
