@@ -79,6 +79,8 @@ theorem finiteQubitPauliDirection_existsUnique
     simpa [z] using h
   have hReal : p * p + z.re * z.re + z.im * z.im = 1 := by
     have hr := congrArg Complex.re hSquare
+    simp [Complex.add_re, Complex.mul_re, Complex.mul_im,
+      Complex.conj_re, Complex.conj_im] at hr
     linarith [hr]
   have hUnit : normSq3 a = 1 := by
     simp [normSq3, dot3, a]
