@@ -150,18 +150,23 @@ theorem groupPathTransport_cancel_internal_spur
     simp only [groupPathTransport]
     rw [hA pivot next]
     group
+  have hassoc :
+      pre ++ ([next, pivot] ++ suffix) =
+        (pre ++ [next, pivot]) ++ suffix := by
+    rw [← List.append_assoc]
+  have hend : discretePathEndpoint pivot [next, pivot] = pivot := by
+    simp [discretePathEndpoint]
   calc
     groupPathTransport A start
         (pre ++ ([next, pivot] ++ suffix)) =
-        (groupPathTransport A pivot suffix *
-          groupPathTransport A pivot [next, pivot]) *
-          groupPathTransport A start pre := by
-            rw [groupPathTransport_append, groupPathTransport_append]
-            rfl
+        groupPathTransport A
+          (discretePathEndpoint start (pre ++ [next, pivot])) suffix *
+          groupPathTransport A start (pre ++ [next, pivot]) := by
+            rw [hassoc, groupPathTransport_append]
     _ = groupPathTransport A pivot suffix *
           groupPathTransport A start pre := by
-            rw [hspur]
-            group
+            rw [discretePathEndpoint_append, hend,
+              groupPathTransport_cancel_endpoint_spur A hA start pre next]
     _ = groupPathTransport A start (pre ++ suffix) := by
             rw [groupPathTransport_append]
 
