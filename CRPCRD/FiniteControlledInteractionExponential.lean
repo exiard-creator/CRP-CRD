@@ -202,6 +202,56 @@ theorem finiteHermitianHamiltonian_conservedObservable
     _ = (Uᴴ * U) * O := by rw [← Matrix.mul_assoc]
     _ = O := by rw [hunitary.1]; simp
 
+
+/-- A block-diagonal observable that is Hermitian and commutes with
+the environment Hamiltonian in each pointer sector is conserved by
+the full finite controlled interaction evolution. The observable may
+differ between pointer sectors. -/
+theorem finiteControlledInteraction_conservedBlockObservable
+    (D : FiniteControlledInteractionData (ι := ι) (ε := ε))
+    (O : ι → Matrix ε ε ℂ)
+    (hO : ∀ i, (O i)ᴴ = O i)
+    (hcomm : ∀ i, D.environment * O i = O i * D.environment)
+    (t : ℝ) :
+    let H := finiteControlledInteractionHamiltonian D
+    let B := Matrix.blockDiagonal O
+    let U := NormedSpace.exp ℂ
+      ((-Complex.I * ((t / D.hbar : ℝ) : ℂ)) • H)
+    Uᴴ * B * U = B := by
+  let H := finiteControlledInteractionHamiltonian D
+  let B := Matrix.blockDiagonal O
+  let Hblocks := fun i =>
+    (D.coupling * D.eigenvalue i : ℂ) • D.environment
+  have hH : Hᴴ = H := by
+    simpa [H] using finiteControlledInteractionHamiltonian_hermitian D
+  have hB : Bᴴ = B := by
+    dsimp [B]
+    rw [Matrix.blockDiagonal_conjTranspose]
+    congr 1
+    funext i
+    exact hO i
+  have hHB : H * B = B * H := by
+    change Matrix.blockDiagonal Hblocks * Matrix.blockDiagonal O =
+      Matrix.blockDiagonal O * Matrix.blockDiagonal Hblocks
+    calc
+      Matrix.blockDiagonal Hblocks * Matrix.blockDiagonal O =
+          Matrix.blockDiagonal (fun i => Hblocks i * O i) := by
+            rw [← Matrix.blockDiagonal_mul]
+      _ = Matrix.blockDiagonal (fun i => O i * Hblocks i) := by
+            congr 1
+            funext i
+            dsimp [Hblocks]
+            rw [Matrix.smul_mul, Matrix.mul_smul]
+            exact congrArg
+              (fun X : Matrix ε ε ℂ =>
+                (D.coupling * D.eigenvalue i : ℂ) • X) (hcomm i)
+      _ = Matrix.blockDiagonal O * Matrix.blockDiagonal Hblocks := by
+            rw [Matrix.blockDiagonal_mul]
+  simpa [H, B] using
+    finiteHermitianHamiltonian_conservedObservable H B hH hB hHB
+      (t / D.hbar)
+
+
 /-- The full finite controlled evolution matrix is unitary. -/
 theorem finiteControlledInteraction_propagator_unitary
     (D : FiniteControlledInteractionData (ι := ι) (ε := ε)) :
