@@ -5019,3 +5019,29 @@ is proved by this addition.
 
 **UNVERIFIED:** Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
 No GitHub Actions were run.
+
+
+## Theorem 11.1: finite coupled implicit-Euler energy contraction (2026-12-26)
+
+Added `finiteCoupledImplicitEuler_energy_nonincreasing_of_posDef`
+to `CRPCRD/FiniteVectorConnectionFeedback.lean`. For a finite real
+symmetric stiffness matrix whose quadratic form is strictly positive
+on every nonzero vector, and a nonnegative step size, the theorem
+proves that any implicit-Euler step satisfying
+`x = y + τ K y` is nonexpansive in the finite Euclidean
+sum-of-squares energy:
+`Σᵢ yᵢ² ≤ Σᵢ xᵢ²`. The proof expands the exact one-step energy
+identity; the positive-definite quadratic term and squared increment
+are both nonnegative. This derives an energy contraction from the
+paper's symmetric positive-definite stiffness condition, rather than
+assuming a separate contraction factor.
+
+**Scope:** this is a one-step finite-dimensional implicit-Euler
+estimate. It does not prove existence or uniqueness of the implicit
+step, a non-diagonal sup-norm/row-sum estimate, the continuous
+trace-class semigroup bound, or global existence for the ODE. The
+matrix symmetry and positive-definite quadratic-form conditions and
+the discrete step relation are explicit.
+
+**UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0
+module-only build is pending. No local build or GitHub Actions were run.
