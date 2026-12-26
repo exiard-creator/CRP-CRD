@@ -1027,4 +1027,85 @@ theorem finiteStochasticKernelDetailedBalance_dirichletForm_identity
   ring
 
 
+
+/-- The backward observable action of a finite reversible stochastic
+kernel is contractive in the weighted L² seminorm. The reference
+weights need only be nonnegative; they need not be normalized or
+strictly positive. Detailed balance supplies the stationarity identity
+used in the proof.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+`Fin n`, a pointwise nonnegative real reference weight `π`, and
+detailed balance. This is a finite discrete-time statement only. -/
+theorem finiteStochasticKernelDetailedBalance_backward_l2_contraction
+    {n : ℕ} (K : FiniteStochasticKernel n) (π f : Fin n → ℝ)
+    (hπ_nonneg : ∀ j, 0 ≤ π j)
+    (hbal : finiteStochasticKernelDetailedBalance K π) :
+    (∑ j, π j *
+        (finiteStochasticKernelBackwardAction K f j) ^ 2) ≤
+      ∑ i, π i * f i ^ 2 := by
+  have hstationary (i : Fin n) :
+      ∑ j, π j * K.weight i j = π i := by
+    calc
+      (∑ j, π j * K.weight i j) =
+          ∑ j, π i * K.weight j i := by
+            apply Finset.sum_congr rfl
+            intro j hj
+            exact hbal i j
+      _ = π i := by
+            rw [← Finset.mul_sum]
+            simp [K.column_sum_one i]
+  have hlocal (j : Fin n) :
+      (∑ i, K.weight i j * f i) ^ 2 ≤
+        ∑ i, K.weight i j * f i ^ 2 := by
+    let m := ∑ i, K.weight i j * f i
+    have hcolumn : ∑ i, K.weight i j = 1 :=
+      K.column_sum_one j
+    have hvariance_nonneg :
+        0 ≤ ∑ i, K.weight i j * (f i - m) ^ 2 := by
+      apply Finset.sum_nonneg
+      intro i hi
+      exact mul_nonneg (K.weight_nonneg i j) (sq_nonneg _)
+    have hvariance :
+        (∑ i, K.weight i j * (f i - m) ^ 2) =
+          (∑ i, K.weight i j * f i ^ 2) - m ^ 2 := by
+      calc
+        (∑ i, K.weight i j * (f i - m) ^ 2) =
+            ∑ i, (K.weight i j * f i ^ 2 -
+              2 * m * (K.weight i j * f i) +
+              K.weight i j * m ^ 2) := by
+                apply Finset.sum_congr rfl
+                intro i hi
+                ring
+        _ = (∑ i, K.weight i j * f i ^ 2) -
+              2 * m * (∑ i, K.weight i j * f i) +
+              (∑ i, K.weight i j) * m ^ 2 := by
+                rw [Finset.sum_add_distrib, Finset.sum_sub_distrib]
+                rw [← Finset.mul_sum, ← Finset.sum_mul]
+        _ = (∑ i, K.weight i j * f i ^ 2) - m ^ 2 := by
+              simp [m, hcolumn]
+              <;> ring
+    dsimp [m] at hvariance_nonneg ⊢
+    nlinarith
+  calc
+    (∑ j, π j *
+        (finiteStochasticKernelBackwardAction K f j) ^ 2) ≤
+        ∑ j, π j * (∑ i, K.weight i j * f i ^ 2) := by
+          apply Finset.sum_le_sum
+          intro j hj
+          exact mul_le_mul_of_nonneg_left (hlocal j) (hπ_nonneg j)
+    _ = ∑ i, (∑ j, π j * K.weight i j) * f i ^ 2 := by
+          rw [finiteStochasticKernelBackwardAction, Finset.sum_comm]
+          apply Finset.sum_congr rfl
+          intro i hi
+          rw [← Finset.sum_mul]
+          apply Finset.sum_congr rfl
+          intro j hj
+          ring
+    _ = ∑ i, π i * f i ^ 2 := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          rw [hstationary i]
+
+
 end CRPCRD.Omnidirectional
