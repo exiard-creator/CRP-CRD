@@ -215,7 +215,7 @@ theorem finiteCurvatureEnergy_explicitEuler_nonincreasing
         (D.d (finiteConnectionVelocity D η coupling curvature source))
         (D.d (finiteConnectionVelocity D η coupling curvature source)) : ℝ) =
         ‖D.d (finiteConnectionVelocity D η coupling curvature source)‖ ^ 2 := by
-    simp
+    exact real_inner_self_eq_norm_sq _
   rw [hnorm] at hbound
   nlinarith [hstep]
 
