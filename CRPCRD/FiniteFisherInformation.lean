@@ -253,8 +253,7 @@ theorem finitePositionScoreCovariance_sq_le_variance_mul_fisher
     have hρne : ρ i ≠ 0 := ne_of_gt (hρ i)
     have hs : Real.sqrt (ρ i) ≠ 0 := hsqrt i
     field_simp [hρne, hs]
-    rw [Real.mul_self_sqrt (le_of_lt (hρ i))]
-    <;> ring
+    ring
   have hvar :
       finitePositionVariance ρ x μ = ∑ i, (u i) ^ 2 := by
     unfold finitePositionVariance
