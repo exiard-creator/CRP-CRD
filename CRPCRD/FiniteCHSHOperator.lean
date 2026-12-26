@@ -143,7 +143,11 @@ theorem finiteCHSHOperator_norm_le_two_sqrt_two
     (hA₁B₁ : A₁ * B₁ = B₁ * A₁) :
     ‖finiteCHSHOperator A₀ A₁ B₀ B₁‖ ≤ 2 * Real.sqrt 2 := by
   let C := finiteCHSHOperator A₀ A₁ B₀ B₁
-  have hnorm_one : ‖(1 : R)‖ ≤ 1 := norm_one_le
+  have hnorm_one : ‖(1 : R)‖ ≤ 1 := by
+    by_cases h : Nontrivial R
+    · rw [norm_one]
+    · have hsub : Subsingleton R := not_nontrivial_iff_subsingleton.mp h
+      simp [Subsingleton.elim (1 : R) 0]
   have hnormA₀ : ‖A₀‖ ≤ 1 := by
     have hsquare : ‖A₀‖ ^ 2 = ‖A₀ * A₀‖ := by
       rw [pow_two, ← CStarRing.norm_self_mul_star,
@@ -250,9 +254,17 @@ theorem finiteCHSHOperator_norm_le_two_sqrt_two
           ‖finiteOperatorCommutator A₀ A₁ *
             finiteOperatorCommutator B₀ B₁‖ := norm_sub_le _ _
       _ ≤ 4 + 4 := by
-        have hfour : ‖(4 : R) * (1 : R)‖ = 4 := by norm_num
-        rw [hfour]
-        exact add_le_add_left hcommProduct 4
+        have hfour : ‖(4 : R) * (1 : R)‖ ≤ 4 := by
+          calc
+            ‖(4 : R) * (1 : R)‖ = ‖(4 : R)‖ * ‖(1 : R)‖ := norm_mul _ _
+            _ ≤ 4 * 1 := by
+              apply mul_le_mul
+              · exact norm_num_le
+              · exact hnorm_one
+              · exact norm_nonneg _
+              · norm_num
+            _ = 4 := by norm_num
+        exact add_le_add hfour hcommProduct
       _ = 8 := by norm_num
   have hsqrt : (2 * Real.sqrt 2) ^ 2 = 8 := by
     have h := Real.sq_sqrt (show 0 ≤ (2 : ℝ) by norm_num)
