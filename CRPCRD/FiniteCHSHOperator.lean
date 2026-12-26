@@ -208,8 +208,10 @@ theorem finiteCHSHOperator_norm_le_two_sqrt_two
           finiteOperatorCommutator B₀ B₁‖ ≤
           ‖finiteOperatorCommutator A₀ A₁‖ *
             ‖finiteOperatorCommutator B₀ B₁‖ := norm_mul_le _ _
+      _ ≤ 2 * ‖finiteOperatorCommutator B₀ B₁‖ :=
+        mul_le_mul_of_nonneg_right hcommA (norm_nonneg _)
       _ ≤ 2 * 2 :=
-        mul_le_mul hcommA hcommB (norm_nonneg _) (by norm_num)
+        mul_le_mul_of_nonneg_left hcommB (by norm_num)
       _ = 4 := by norm_num
   have hCsquare :
       C * C = 4 * (1 : R) -
