@@ -160,8 +160,6 @@ theorem finiteTwoQubitSU2_invariant_normalized_unique
   · simpa [finiteTwoQubitNormalizedSU2Singlet,
       finiteTwoQubitSU2Singlet] using h11
 
-end CRPCRD
-
 
 /-- The phase-independent coordinate consequence of Proposition 16.5:
 for every normalized vector fixed by the diagonal SU(2) action, its
@@ -181,3 +179,5 @@ theorem finiteTwoQubitSU2_invariant_normalized_01_coefficient
   have hcoord := congrFun hψ (0, 1)
   simpa [finiteTwoQubitNormalizedSU2Singlet,
     finiteTwoQubitSU2Singlet, smul_eq_mul] using hcoord
+
+end CRPCRD
