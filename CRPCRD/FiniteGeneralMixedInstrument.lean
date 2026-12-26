@@ -273,6 +273,38 @@ theorem finiteGeneralLudersOutcomeProbability_nonneg
   exact finiteGeneralTrace_re_nonneg _
     (finiteGeneralLudersSelectiveMatrix_posSemidef E hE ρ)
 
+/-- A single finite Lüders effect bounded above by the identity
+has outcome probability at most one. The two order bounds are stated
+as positive semidefiniteness of E and I - E; the input is a normalized
+finite density matrix. -/
+theorem finiteGeneralLudersOutcomeProbability_le_one
+    (E : Matrix ι ι ℂ) (hE : Matrix.PosSemidef E)
+    (hcomp : Matrix.PosSemidef (1 - E))
+    (ρ : FiniteGeneralDensityState ι) :
+    finiteGeneralLudersOutcomeProbability E hE ρ ≤ 1 := by
+  have hcomp_nonneg :
+      0 ≤ (Matrix.trace ((1 - E) * ρ.matrix)).re := by
+    rw [← finiteGeneralLudersSelectiveMatrix_trace (E := 1 - E) hcomp ρ]
+    exact finiteGeneralTrace_re_nonneg _
+      (finiteGeneralLudersSelectiveMatrix_posSemidef (1 - E) hcomp ρ)
+  have hsum_matrix :
+      E * ρ.matrix + (1 - E) * ρ.matrix = ρ.matrix := by
+    rw [Matrix.sub_mul, Matrix.one_mul]
+    abel
+  have hsum :
+      finiteGeneralLudersOutcomeProbability E hE ρ +
+        (Matrix.trace ((1 - E) * ρ.matrix)).re = 1 := by
+    unfold finiteGeneralLudersOutcomeProbability
+    calc
+      (Matrix.trace (E * ρ.matrix)).re +
+          (Matrix.trace ((1 - E) * ρ.matrix)).re =
+        (Matrix.trace
+          (E * ρ.matrix + (1 - E) * ρ.matrix)).re := by
+            rw [Matrix.trace_add, Complex.add_re]
+      _ = (Matrix.trace ρ.matrix).re := by rw [hsum_matrix]
+      _ = 1 := by rw [ρ.trace_one]; norm_num
+  linarith
+
 /-- The normalized conditional density matrix for one arbitrary
 positive-semidefinite effect, defined when Re Tr(Eρ) is positive. -/
 def finiteGeneralLudersConditionalDensity
