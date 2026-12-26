@@ -204,7 +204,6 @@ additional conditions on the represented matrix. -/
 theorem tracelessHermitian_twoByTwo_eq_unique_pauliDirection
     (M : Matrix (Fin 2) (Fin 2) ℂ)
     (h00 : (M 0 0).im = 0)
-    (h11 : (M 1 1).im = 0)
     (h10 : M 1 0 = star (M 0 1))
     (htrace : M 0 0 + M 1 1 = 0) :
     ∃! a : Vec3, M = pauliDirectionMatrix a := by
@@ -212,10 +211,6 @@ theorem tracelessHermitian_twoByTwo_eq_unique_pauliDirection
     apply Complex.ext
     · simp
     · simp [h00]
-  have h11real : M 1 1 = ((M 1 1).re : ℂ) := by
-    apply Complex.ext
-    · simp
-    · simp [h11]
   have h11eq : M 1 1 = -M 0 0 := by
     linear_combination htrace
   have h01decomp :
