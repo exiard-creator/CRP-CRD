@@ -908,7 +908,7 @@ theorem finiteWeightedGraphP123Laplacian_strong_maximum_principle
     | refl a =>
         intro _
         rfl
-    | edge hedge =>
+    | @edge _ a b hedge =>
         intro hmaxa
         exact (finiteWeightedGraphP123Laplacian_maximum_principle
           G x a hmaxa (hharmonic a)) _ hedge
