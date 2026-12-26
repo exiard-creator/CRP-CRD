@@ -1133,4 +1133,84 @@ theorem finiteModeDirichletEnergy_heat_eq_iff_no_active_positive_mode
     · simp [finiteModeHeatEvolution, hf]
 
 
+/-- A two-sided exponential estimate for finite heat energy when the
+spectral values lie in a prescribed interval. The lower spectral bound
+controls the slowest possible decay from above, while the upper
+spectral bound controls the fastest possible decay from below. -/
+theorem finiteModeDirichletEnergy_heat_spectral_band_bound
+    {n : ℕ} (κ t μ Λ : ℝ) (eigenvalue f : Fin n → ℝ)
+    (hκ : 0 ≤ κ) (ht : 0 ≤ t)
+    (heigenvalue : ∀ i, 0 ≤ eigenvalue i)
+    (hlower : ∀ i, μ ≤ eigenvalue i)
+    (hupper : ∀ i, eigenvalue i ≤ Λ) :
+    Real.exp (-2 * κ * t * Λ) *
+        finiteModeDirichletEnergy eigenvalue f ≤
+      finiteModeDirichletEnergy eigenvalue
+        (finiteModeHeatEvolution κ t eigenvalue f) ∧
+      finiteModeDirichletEnergy eigenvalue
+        (finiteModeHeatEvolution κ t eigenvalue f) ≤
+      Real.exp (-2 * κ * t * μ) *
+        finiteModeDirichletEnergy eigenvalue f := by
+  classical
+  constructor
+  · have hfactor :
+        Real.exp (-κ * t * Λ) ^ 2 =
+          Real.exp (-2 * κ * t * Λ) := by
+      rw [pow_two, ← Real.exp_add]
+      congr 1
+      ring
+    unfold finiteModeDirichletEnergy
+    calc
+      Real.exp (-2 * κ * t * Λ) *
+          (∑ i, eigenvalue i * (f i) ^ 2) =
+        ∑ i, Real.exp (-2 * κ * t * Λ) *
+          (eigenvalue i * (f i) ^ 2) := by
+            rw [Finset.mul_sum]
+      _ ≤ ∑ i, eigenvalue i *
+          (Real.exp (-κ * t * eigenvalue i) * f i) ^ 2 := by
+        apply Finset.sum_le_sum
+        intro i hi
+        have harg : -κ * t * Λ ≤ -κ * t * eigenvalue i := by
+          have hmul := mul_le_mul_of_nonneg_left
+            (hupper i) (mul_nonneg hκ ht)
+          nlinarith [hmul]
+        have hexp :
+            Real.exp (-κ * t * Λ) ≤
+              Real.exp (-κ * t * eigenvalue i) :=
+          Real.exp_le_exp.mpr harg
+        have hnonneg₁ : 0 ≤ Real.exp (-κ * t * Λ) := by positivity
+        have hnonneg₂ :
+            0 ≤ Real.exp (-κ * t * eigenvalue i) := by positivity
+        have hsquare :
+            (Real.exp (-κ * t * Λ)) ^ 2 ≤
+              (Real.exp (-κ * t * eigenvalue i)) ^ 2 := by
+          nlinarith [mul_nonneg
+            (sub_nonneg.mpr hexp)
+            (add_nonneg hnonneg₁ hnonneg₂)]
+        have hweighted := mul_le_mul_of_nonneg_left
+          hsquare (heigenvalue i)
+        have hfield := mul_le_mul_of_nonneg_right
+          hweighted (sq_nonneg (f i))
+        calc
+          Real.exp (-2 * κ * t * Λ) *
+              (eigenvalue i * (f i) ^ 2) =
+            (eigenvalue i *
+              (Real.exp (-κ * t * Λ)) ^ 2) * (f i) ^ 2 := by
+                rw [← hfactor]
+                ring
+          _ ≤ (eigenvalue i *
+              (Real.exp (-κ * t * eigenvalue i)) ^ 2) *
+              (f i) ^ 2 := hfield
+          _ = eigenvalue i *
+              (Real.exp (-κ * t * eigenvalue i) * f i) ^ 2 := by
+                ring
+  · have hupperBound :=
+      finiteModeDiscardedTailEnergy_heat_gap_bound
+        κ t μ eigenvalue f (P := fun _ => False)
+        hκ ht heigenvalue
+        (by intro i hi; exact (hi trivial).elim)
+    simpa [finiteModeDiscardedTailEnergy, finiteModeDirichletEnergy]
+      using hupperBound
+
+
 end CRPCRD.Omnidirectional
