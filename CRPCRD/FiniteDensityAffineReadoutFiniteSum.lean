@@ -277,9 +277,9 @@ theorem finiteDensityDomainAffineReadout_finiteWeightedMixture
   have hreadout :=
     finiteDensityDomainAffineReadout_finiteWeightedSum
       R (Fintype.card κ) w' ρ' hw' hsum'
-  rw [hstate]
+  rw [← hstate]
   calc
-    R.value (finiteDensityWeightedMixture w ρ hw hsum) =
+    R.value (finiteDensityWeightedMixture w' ρ' hw' hsum') =
         ∑ i : Fin (Fintype.card κ), w' i * R.value (ρ' i) :=
       hreadout
     _ = ∑ k, w k * R.value (ρ k) := by
