@@ -13,9 +13,9 @@ least `κ₀`; and the field satisfies `∑ i, x i = 0`. No lower
 bound on edges between non-anchor vertices, graph completeness,
 connectedness beyond the anchor-star, or continuum limit is assumed.
 
-**UNVERIFIED:** code and this audit entry pushed to `main`;
-Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
-or GitHub Actions were run.
+**VERIFIED:** Muse confirmed the module
+`CRPCRD.FiniteGraphSchrodingerPropagation` at commit `f868c4c`
+(exit 0, zero errors). No local build or GitHub Actions were run.
 
 ---
 
@@ -797,9 +797,9 @@ edges between non-anchor vertices, and completeness is not assumed.
 The conclusion is a finite discrete coercivity estimate, not the
 regular-lattice continuum limit of Proposition 12.5.
 
-**UNVERIFIED:** code and audit entry pushed to `main`; Muse's Lean
-4.19.0 / Mathlib 4.19.0 build is pending. No local build or GitHub
-Actions were run.
+**VERIFIED:** Muse confirmed the module
+`CRPCRD.FiniteGraphSchrodingerPropagation` at commit `f868c4c`
+(exit 0, zero errors). No local build or GitHub Actions were run.
 
 ## §9.4: 有限 implicit-midpoint resolvent の forcing 差に対する厳密恒等式 (2026-12-26)
 
