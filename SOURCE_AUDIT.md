@@ -18,7 +18,7 @@ outcomes only. This does not establish the corresponding statement
 for arbitrary Hilbert spaces, continuous-spectrum observables, or
 infinite outcome families.
 
-**UNVERIFIED:** code pushed to `main` in commit `b813d09`.
+**UNVERIFIED:** code pushed to `main` in commit `75b73da`.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
 or GitHub Actions were run.
 
