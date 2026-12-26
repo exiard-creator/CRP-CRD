@@ -132,7 +132,7 @@ theorem finiteGeneralPartialTraceRight_kronecker
   ext a b
   simp [finiteGeneralPartialTraceRight, Matrix.kroneckerMap_apply,
     Matrix.trace, Matrix.diag]
-  rw [Finset.mul_sum]
+  rw [Finset.sum_mul]
   ring
 
 end
