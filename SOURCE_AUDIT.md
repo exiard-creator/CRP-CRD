@@ -1,3 +1,34 @@
+## 有限 Boolean 格子上の位相流 curl と接続曲率の同一視 (2026-12-27)
+
+Added `finiteShearGradient`, `finiteShearCurl_gradient_eq_zero`, and
+`finiteTheorem24_1DiscretePhaseFlow_curl_eq_neg_connection` to
+`CRPCRD/FiniteTheorem24_1DiscreteShear.lean`. The scalar phase-gradient
+part has zero discrete curl, so the curl of the finite gauge-invariant
+phase flow `dS/hbar - A` is exactly `-curl(A)`. This identifies the
+vorticity of the finite phase flow with the curvature of the link
+connection, independently of the scalar phase representative.
+
+**Assumptions:** the existing periodic Boolean grid
+`Bool × Bool × Bool`; arbitrary real scalar phase `S`, arbitrary
+real three-component link field `A`, and arbitrary real `hbar`.
+No nonzero-`hbar`, regularity, field equation, or continuum assumption
+is required. The result is a finite algebraic identity only.
+
+**Duplicate check:** searched the exact proposed declaration names
+and semantic variants for zero curl of the finite scalar gradient and
+for the identity between phase-flow curl and negative connection curl.
+The existing `finiteShearCurl_densityProduct` and
+`finiteTheorem24_1_discrete_current_curl_shear` establish the
+density-current product decomposition, but no theorem identified
+phase-flow curl directly with connection curvature. No equivalent
+declaration was found.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## 有限可逆確率核の後退作用素に対する重み付き L² 縮小性 (2026-12-27)
 
 Muse confirmed commit `8092e60`: `CRPCRD.FiniteStochasticEvolution` passed
