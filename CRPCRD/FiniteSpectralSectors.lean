@@ -432,7 +432,7 @@ spectral energy. The block condition is essential: it ensures that
 every nonzero coupling coefficient connects equal spectral weights.
 -/
 theorem finiteModeCoupling_skew_spectralEnergy_derivative_eq_zero
-    {n : ℕ} (eigenvalue V x : Fin n → ℝ)
+    {n : ℕ} (eigenvalue x : Fin n → ℝ) (V : Fin n → Fin n → ℝ)
     (hskew : ∀ i j, V i j = - V j i)
     (hblock : ∀ i j, eigenvalue i ≠ eigenvalue j → V i j = 0) :
     ∑ i, eigenvalue i * x i *
