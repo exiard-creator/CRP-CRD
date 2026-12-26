@@ -1,3 +1,33 @@
+## 有限重み付きグラフ resolvent のシフト係数に関する単調性 (2026-12-27)
+
+Added `finiteWeightedGraphP123Laplacian_resolvent_shift_monotone`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For a
+coordinatewise nonnegative source, if candidate solutions satisfy
+`(c I + L)x = f` and `(d I + L)y = f` with `0 < c ≤ d`,
+then `y i ≤ x i` at every vertex. Thus increasing the positive
+identity shift decreases the resolvent solution pointwise.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted-graph structure; `0 < c ≤ d`; a pointwise
+nonnegative source; and both explicit coordinatewise resolvent
+equations. No connectedness or uniform positive edge-weight lower
+bound is required. The result is conditional on the two candidate
+solutions and does not assert existence.
+
+**Duplicate check:** searched the exact proposed declaration name,
+the repository's resolvent declarations, and semantic variants for
+comparison of solutions at different positive shifts. The existing
+`finiteWeightedGraphP123Laplacian_resolvent_monotone` compares
+different ordered sources at one fixed shift; it does not compare
+different shifts for a common source. No equivalent shift-monotonicity
+theorem was found.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## 有限重み付きグラフ resolvent の L² 入力摂動安定性 (2026-12-27)
 
 Added `finiteWeightedGraphP123Laplacian_resolvent_l2_difference_bound`
