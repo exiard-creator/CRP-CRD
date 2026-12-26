@@ -30,7 +30,8 @@ shared retained record; the existing explicit spectrum-broadcast
 entry formula also relies on that shared-record field. No equivalent
 unrestricted finite-mixture result was found.
 
-**UNVERIFIED:** implementation commits `8b38590` and `f63c976`,
+**UNVERIFIED:** implementation commits `8b38590`, `f63c976`, and
+`e3a9511`,
 and this audit entry, are pushed to `main`; Muse's Lean 4.19.0 /
 Mathlib 4.19.0 build is pending. No local build or GitHub Actions
 were run.
