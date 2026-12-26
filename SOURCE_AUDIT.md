@@ -9349,3 +9349,38 @@ selected family. No equivalent declaration was found.
 **UNVERIFIED:** code commit `83f61d4` and this audit entry are pushed
 to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
 No local build or GitHub Actions were run.
+
+
+## 有限混合 spectrum-broadcast の coarse-grained 全 fragment consensus (2026-12-27)
+
+Added `finiteSpectrumBroadcastDensity_coarseGrained_allFragmentConsensus` to
+`CRPCRD/FinitePointerSpectrumBroadcast.lean`. For any selected
+finite set of pointer branches, every fragment's coarse-grained
+support-projector event has the same conditional indicator on each
+branch. The product of these fragment readout probabilities therefore
+reconstructs the total classical weight of the selected branch set.
+This strengthens the existing single-branch all-fragment consensus
+and the one-fragment coarse-grained readout to a joint coarse-grained
+event statement.
+
+**Assumptions:** finite branch and fragment types, with a nonempty
+fragment type; nonnegative normalized branch weights; finite-dimensional
+trace-one mixed record states; pairwise orthogonal self-adjoint
+idempotent support projectors; and left/right support of each branch
+record on its corresponding projector. No purity, rank-one support,
+or completeness of the projectors is assumed. This is a finite matrix
+statement only.
+
+**Duplicate check:** searched the exact proposed declaration name and
+semantic variants for coarse-grained consensus across all fragments.
+The existing `finiteSpectrumBroadcastDensity_allFragmentConsensus`
+handles one branch label at a time, while
+`finiteSpectrumBroadcastDensity_coarseGrained_readout` handles an
+arbitrary selected branch set on one fragment only. No theorem combining
+arbitrary coarse-graining with the product readout across all fragments
+was found.
+
+**UNVERIFIED:** code commit `1e65d7a`
+and this audit entry are pushed to `main`. Muse's Lean 4.19.0 /
+Mathlib 4.19.0 build is pending. No local build or GitHub Actions
+were run.
