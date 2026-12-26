@@ -707,6 +707,53 @@ theorem finiteGeneralKrausInstrumentSelectiveApply_compose
           (M.operators k a)ᴴ) := rfl
 
 
+
+/-- Marginal consistency for a sequential finite Kraus instrument:
+summing the probabilities of all second-stage outcomes recovers the
+probability of the selected first-stage outcome. The first-stage
+branch is not normalized, so this identity also covers zero-probability
+branches without introducing a conditional state.
+
+**Assumptions:** both instruments satisfy their existing finite Kraus
+completeness identities and have finite outcome/Kraus index types.
+The input is an arbitrary finite density state. -/
+theorem finiteGeneralKrausInstrumentSequentialOutcomeProbability_marginal
+    {β : Type*} [Fintype β] [DecidableEq β]
+    {γ : Type*} [Fintype γ] [DecidableEq γ]
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (N : FiniteGeneralKrausInstrument (ι := ι) (κ := β) (α := γ))
+    (k : κ) (ρ : FiniteGeneralDensityState ι) :
+    (∑ j : β,
+      finiteGeneralKrausInstrumentOutcomeProbability
+        (finiteGeneralKrausInstrumentCompose M N) (k, j) ρ) =
+      finiteGeneralKrausInstrumentOutcomeProbability M k ρ := by
+  classical
+  have hsum :
+      (∑ j : β,
+        Matrix.trace
+          (finiteGeneralKrausInstrumentSelectiveApply N j
+            (finiteGeneralKrausInstrumentSelectiveApply M k ρ.matrix))) =
+        Matrix.trace
+          (finiteGeneralKrausInstrumentSelectiveApply M k ρ.matrix) := by
+    change Matrix.trace
+      (finiteGeneralKrausInstrumentApply N
+        (finiteGeneralKrausInstrumentSelectiveApply M k ρ.matrix)) = _
+    exact finiteGeneralKrausInstrumentApply_trace N _
+  have hbranch (j : β) :
+      finiteGeneralKrausInstrumentOutcomeProbability
+          (finiteGeneralKrausInstrumentCompose M N) (k, j) ρ =
+        (Matrix.trace
+          (finiteGeneralKrausInstrumentSelectiveApply N j
+            (finiteGeneralKrausInstrumentSelectiveApply M k ρ.matrix))).re := by
+    unfold finiteGeneralKrausInstrumentOutcomeProbability
+      finiteGeneralKrausInstrumentSelectiveMatrix
+    rw [finiteGeneralKrausInstrumentSelectiveApply_compose]
+  rw [Finset.sum_congr rfl (fun j _ => hbranch j)]
+  · rw [← Complex.re_sum, hsum]
+    rfl
+  · intro j hj
+    exact hbranch j
+
 /-- The Heisenberg-picture map for one fixed outcome of a finite
 Kraus instrument. It is the adjoint of that outcome's selective
 Schrödinger map and does not sum over the outcome index. -/
