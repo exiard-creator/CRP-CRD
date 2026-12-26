@@ -1,3 +1,23 @@
+## §9.4: 有限 implicit-midpoint forcing 安定性の等号条件 (2026-12-26)
+
+Added `finiteModeCoupling_implicitMidpoint_resolvent_forcing_stability_eq_iff`
+to `CRPCRD/FiniteSpectralSectors.lean`. The nonexpansive forcing
+estimate is an equality exactly when the step size is zero or the
+coupling annihilates the difference between the two solution states.
+This gives a sharpness criterion, not only an upper bound.
+
+**Assumptions:** finite real coordinate space `Fin n`; a real
+skew-symmetric coupling matrix; arbitrary real step size; and two
+states satisfying their explicit implicit-midpoint equations for the
+given forcing vectors. No nonzero-step, invertibility, spectral
+decomposition, or continuum assumption is imposed.
+
+**UNVERIFIED:** theorem pushed to `main` in code commit
+`4a8478c`; Muse's Lean 4.19.0 / Mathlib 4.19.0 module build is
+pending. No local build or GitHub Actions were run.
+
+---
+
 ## §9.2: 有限熱発展のスペクトル帯域によるエネルギー両側評価 (2026-12-26)
 
 Added `finiteModeDirichletEnergy_heat_spectral_band_bound` to
@@ -13,9 +33,9 @@ values; and explicit pointwise spectral bounds
 decomposition beyond the given diagonal model, uniform gap inferred
 from graph structure, or continuum limit is claimed.
 
-**UNVERIFIED:** code and this audit entry pushed to `main`;
-Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
-or GitHub Actions were run.
+**VERIFIED:** Muse confirmed `CRPCRD.FiniteSpectralSectors` at
+commit `efcbdbd` (exit 0, zero errors). No local build or
+GitHub Actions were run.
 
 ---
 
