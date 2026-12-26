@@ -729,7 +729,7 @@ theorem finiteWeightedGraphP123Laplacian_eq_zero_iff_constant
     · have hsq : (x i - x j) ^ 2 = 0 := by
         by_contra hne
         have hsquare : 0 < (x i - x j) ^ 2 :=
-          sq_pos_of_ne_zero hne
+          lt_of_le_of_ne (sq_nonneg _) (Ne.symm hne)
         have hpositive :
             0 < G.kappa i j * (x i - x j) ^ 2 :=
           mul_pos (hpos i j hij) hsquare
