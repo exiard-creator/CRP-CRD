@@ -6122,10 +6122,6 @@ theorem finiteQubitDiagonalSU2Matrix_mulVec_siteRelabel
               (finiteQubitSiteRelabel e y i)) *
             v (finiteQubitSiteRelabel e y)
         rw [hprod]
-        congr 1
-        apply Finset.prod_congr rfl
-        intro i _
-        rfl
 
 /-- Every oriented finite perfect-pairing singlet is invariant under
 the componentwise diagonal SU(2) action. This follows by transporting
