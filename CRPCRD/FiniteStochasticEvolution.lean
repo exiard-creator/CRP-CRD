@@ -892,4 +892,32 @@ theorem finiteStochasticKernelDetailedBalance_iff_backward_selfAdjoint
     simpa [f, g] using h
 
 
+/-- A normalized nonnegative detailed-balance weight is an invariant
+probability state for the corresponding finite column-stochastic
+kernel. No strict positivity of individual transition entries,
+irreducibility, or uniqueness assumption is needed. -/
+theorem finiteStochasticKernelDetailedBalance_invariantProbability
+    {n : ℕ} (K : FiniteStochasticKernel n) (π : Fin n → ℝ)
+    (hπ_nonneg : ∀ i, 0 ≤ π i)
+    (hπ_total : ∑ i, π i = 1)
+    (hbal : finiteStochasticKernelDetailedBalance K π) :
+    finiteStochasticEvolution K
+      ⟨π, hπ_nonneg, hπ_total⟩ =
+    ⟨π, hπ_nonneg, hπ_total⟩ := by
+  apply finiteProbabilityState_ext
+  intro i
+  change (∑ j, K.weight i j * π j) = π i
+  calc
+    (∑ j, K.weight i j * π j) =
+        ∑ j, π i * K.weight j i := by
+          apply Finset.sum_congr rfl
+          intro j hj
+          calc
+            K.weight i j * π j = π j * K.weight i j := by ring
+            _ = π i * K.weight j i := hbal i j
+    _ = π i := by
+          rw [← Finset.mul_sum]
+          simp [K.column_sum_one i]
+
+
 end CRPCRD.Omnidirectional
