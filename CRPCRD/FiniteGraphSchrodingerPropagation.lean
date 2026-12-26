@@ -1206,12 +1206,12 @@ theorem finiteWeightedGraphP123Laplacian_degree_upper_bound
               (fun i _ => Finset.sum_add_distrib)]
             rw [Finset.sum_add_distrib]
             congr 1
-            · rw [← Finset.mul_sum]
+            · rw [Finset.mul_sum]
               apply Finset.sum_congr rfl; intro i _
               rw [← Finset.mul_sum]
               apply Finset.sum_congr rfl; intro j _
               ring
-            · rw [← Finset.mul_sum]
+            · rw [Finset.mul_sum]
               apply Finset.sum_congr rfl; intro i _
               rw [← Finset.mul_sum]
               apply Finset.sum_congr rfl; intro j _
