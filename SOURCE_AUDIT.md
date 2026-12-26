@@ -1,3 +1,29 @@
+## §8.28–8.29: 有限 spectrum-broadcast 状態の pointer 周辺分布 (2026-12-26)
+
+Added `finiteSpectrumBroadcastGlobalMatrix_pointerMarginal` to
+`CRPCRD/FinitePointerSpectrumBroadcast.lean`. Summing the global
+pointer × fragment-coordinate matrix over every joint fragment basis
+coordinate gives the diagonal classical pointer weight; off-diagonal
+pointer entries vanish. Thus tracing out all finite fragment
+coordinates recovers exactly the prescribed pointer distribution.
+
+**Assumptions:** finite pointer and fragment index types; the existing
+`FiniteSpectrumBroadcastDensityData` structure, including
+nonnegative normalized branch weights and trace-one positive local
+mixed record states. The local records may be arbitrary mixed states
+and their support projectors need not exhaust each fragment space.
+
+**Scope:** the finite product-coordinate global state defined in this
+module. This is the pointer marginal identity for that construction,
+not an infinite-dimensional partial-trace theorem or a proof of the
+full general spectrum-broadcast theorem.
+
+**UNVERIFIED:** code pushed to `main` in commit `69171a8`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module build is pending. No local
+build or GitHub Actions were run.
+
+---
+
 ## §8: 逐次有限 Kraus 測定の条件付き確率連鎖則 (2026-12-26)
 
 Added `finiteGeneralKrausInstrumentSequentialOutcomeProbability_chain`
