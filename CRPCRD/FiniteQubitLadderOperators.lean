@@ -4813,17 +4813,17 @@ theorem finiteQubitDyckWord_eq_of_UPositions_eq
     omega
   · intro i hiw hiv
     have hmem :
-        i.val ∈ finiteQubitDyckWordUPositions w ↔
-          i.val ∈ finiteQubitDyckWordUPositions v := by
+        i ∈ finiteQubitDyckWordUPositions w ↔
+          i ∈ finiteQubitDyckWordUPositions v := by
       rw [hU]
-    have hwU := finiteQubitDyckWord_mem_UPositions_iff w i.val hiw
-    have hvU := finiteQubitDyckWord_mem_UPositions_iff v i.val hiv
+    have hwU := finiteQubitDyckWord_mem_UPositions_iff w i hiw
+    have hvU := finiteQubitDyckWord_mem_UPositions_iff v i hiv
     have hstep :
-        w.toList[i.val] = DyckStep.U ↔
-          v.toList[i.val] = DyckStep.U :=
+        w.toList[i] = DyckStep.U ↔
+          v.toList[i] = DyckStep.U :=
       hwU.symm.trans (hmem.trans hvU)
-    cases hleft : w.toList[i.val] <;>
-      cases hright : v.toList[i.val] <;>
+    cases hleft : w.toList[i] <;>
+      cases hright : v.toList[i] <;>
       simp_all
 
 
