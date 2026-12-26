@@ -135,41 +135,6 @@ theorem groupTransportedRelationalComparison_cancel_endpoint_spur
   simp [discretePathEndpoint]
 
 
-/-- Inserting an immediately reversed edge pair between an arbitrary
-pre and suffix leaves the full ordered path transport unchanged. -/
-theorem groupPathTransport_cancel_internal_spur
-    (A : GroupEdgeTransport V G)
-    (hA : ∀ x y, A y x = (A x y)⁻¹)
-    (start : V) (pre suffix : List V) (next : V) :
-    groupPathTransport A start
-      (pre ++
-        ([next, discretePathEndpoint start pre] ++ suffix)) =
-      groupPathTransport A start (pre ++ suffix) := by
-  let pivot := discretePathEndpoint start pre
-  have hspur : groupPathTransport A pivot [next, pivot] = 1 := by
-    simp only [groupPathTransport]
-    rw [hA pivot next]
-    group
-  have hassoc :
-      pre ++ ([next, pivot] ++ suffix) =
-        (pre ++ [next, pivot]) ++ suffix := by
-    rw [← List.append_assoc]
-  have hend : discretePathEndpoint pivot [next, pivot] = pivot := by
-    simp [discretePathEndpoint]
-  calc
-    groupPathTransport A start
-        (pre ++ ([next, pivot] ++ suffix)) =
-        groupPathTransport A
-          (discretePathEndpoint start (pre ++ [next, pivot])) suffix *
-          groupPathTransport A start (pre ++ [next, pivot]) := by
-            rw [hassoc, groupPathTransport_append]
-    _ = groupPathTransport A pivot suffix *
-          groupPathTransport A start pre := by
-            rw [discretePathEndpoint_append, hend,
-              groupPathTransport_cancel_endpoint_spur A hA start pre next]
-    _ = groupPathTransport A start (pre ++ suffix) := by
-            rw [groupPathTransport_append]
-
 /-- The endpoint is unchanged by inserting a reversed edge pair
 between any pre and suffix. -/
 theorem groupPathEndpoint_cancel_internal_spur
