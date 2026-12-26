@@ -867,4 +867,58 @@ theorem finiteModeCoupling_implicitMidpoint_resolvent_forcing_stability
     (z₁ - z₂) (b₁ - b₂) V τ hskew hsolve
 
 
+/--
+The forcing-stability estimate has an exact defect identity: the
+squared forcing difference equals the squared solution difference
+plus the squared coupling residual weighted by τ²/4. In particular,
+the nonexpansive estimate is sharp precisely when the difference
+state is annihilated by the coupling (or τ = 0).
+-/
+theorem finiteModeCoupling_implicitMidpoint_resolvent_forcing_energy_eq
+    {n : ℕ} (z₁ z₂ b₁ b₂ : Fin n → ℝ)
+    (V : Fin n → Fin n → ℝ) (τ : ℝ)
+    (hskew : ∀ i j, V i j = -V j i)
+    (hsolve₁ : ∀ i, z₁ i - (τ / 2) * finiteModeCoupling V z₁ i = b₁ i)
+    (hsolve₂ : ∀ i, z₂ i - (τ / 2) * finiteModeCoupling V z₂ i = b₂ i) :
+    (∑ i : Fin n, (b₁ i - b₂ i) ^ 2) =
+      (∑ i : Fin n, (z₁ i - z₂ i) ^ 2) +
+        (τ ^ 2 / 4) *
+          (∑ i : Fin n,
+            (finiteModeCoupling V (z₁ - z₂) i) ^ 2) := by
+  have hsolve : ∀ i,
+      (z₁ i - z₂ i) -
+        (τ / 2) * finiteModeCoupling V (z₁ - z₂) i =
+          b₁ i - b₂ i := by
+    intro i
+    have hlin := congrFun
+      (map_sub (finiteModeCouplingLinearMap V) z₁ z₂) i
+    simp [finiteModeCouplingLinearMap] at hlin
+    rw [hlin]
+    linarith [hsolve₁ i, hsolve₂ i]
+  have henergy :=
+    finiteModeCoupling_implicitMidpoint_resolvent_energy_eq
+      (z₁ - z₂) V τ hskew
+  have hhalf (i : Fin n) :
+      finiteModeCoupling V (fun j => (z₁ j - z₂ j) / 2) i =
+        (1 / 2 : ℝ) * finiteModeCoupling V (z₁ - z₂) i := by
+    unfold finiteModeCoupling
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  have hleft :
+      (∑ i : Fin n,
+        ((z₁ i - z₂ i) -
+          τ * finiteModeCoupling V
+            (fun j => (z₁ j - z₂ j) / 2) i) ^ 2) =
+        ∑ i : Fin n, (b₁ i - b₂ i) ^ 2 := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [hhalf i, ← hsolve i]
+    congr 1
+    ring
+  rw [hleft] at henergy
+  exact henergy.symm
+
+
 end CRPCRD.Omnidirectional
