@@ -1582,7 +1582,7 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_path_lower_bound
         (c + G.potential j + ∑ k : Fin n, G.kappa j k) * x j ≤
           M * x j :=
       mul_le_mul_of_nonneg_right (hdiagUpper j) (hxnonneg j)
-    exact (div_le_iff₀ hM).2 (le_trans hfirst hsecond)
+    exact (div_le_iff₀ hM).2 (by have h := le_trans hfirst hsecond; nlinarith [h])
   have hedgeRatio (a b : Fin n) (hab : 0 < G.kappa a b) :
       (ε / M) * x b ≤ x a := by
     have hsumNonneg :
@@ -1611,7 +1611,7 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_path_lower_bound
       le_trans hleft (le_trans hbalanceBound hright)
     calc
       (ε / M) * x b = (ε * x b) / M := by ring
-      _ ≤ x a := (div_le_iff₀ hM).2 hmul
+      _ ≤ x a := (div_le_iff₀ hM).2 (by nlinarith [hmul])
   have hα : 0 ≤ ε / M := div_nonneg (le_of_lt hε) (le_of_lt hM)
   have hpath :
       ∀ a b : Fin n,
@@ -1621,7 +1621,7 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_path_lower_bound
     induction hab with
     | refl a =>
         exact ⟨0, by simp⟩
-    | edge hedge =>
+    | @edge a b hedge =>
         exact ⟨1, by simpa using hedgeRatio a b hedge⟩
     | @trans a b d hab hbd ihab ihbd =>
         obtain ⟨m, hm⟩ := ihab
@@ -1634,8 +1634,7 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_path_lower_bound
         have hpow :
             (ε / M) ^ m * ((ε / M) ^ k * x d) =
               (ε / M) ^ (m + k) * x d := by
-          rw [← pow_add]
-          ring
+          rw [← mul_assoc, ← pow_add]
         refine ⟨m + k, ?_⟩
         calc
           (ε / M) ^ (m + k) * x d =
