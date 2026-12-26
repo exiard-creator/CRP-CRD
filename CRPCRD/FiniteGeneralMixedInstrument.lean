@@ -196,6 +196,115 @@ theorem finitePosSemidef_ofReal_smul
     simp only [Matrix.smul_mulVec_assoc, dotProduct_smul]
     exact mul_nonneg (by exact_mod_cast hr) (hA.2 ψ)
 
+/-- The unnormalized Lüders selective output for one arbitrary
+positive-semidefinite effect. No POVM complement or other outcome is
+assumed; positive semidefiniteness already supplies self-adjointness
+of the effect and its square root. -/
+def finiteGeneralLudersSelectiveMatrix
+    (E : Matrix ι ι ℂ) (hE : Matrix.PosSemidef E)
+    (ρ : FiniteGeneralDensityState ι) : Matrix ι ι ℂ :=
+  hE.sqrt * ρ.matrix * hE.sqrt
+
+/-- The single-effect Lüders selective output is positive
+semidefinite. -/
+theorem finiteGeneralLudersSelectiveMatrix_posSemidef
+    (E : Matrix ι ι ℂ) (hE : Matrix.PosSemidef E)
+    (ρ : FiniteGeneralDensityState ι) :
+    Matrix.PosSemidef (finiteGeneralLudersSelectiveMatrix E hE ρ) := by
+  have h := ρ.positive.mul_mul_conjTranspose_same hE.sqrt
+  have hs : hE.sqrtᴴ = hE.sqrt :=
+    hE.posSemidef_sqrt.isHermitian.eq
+  simpa [finiteGeneralLudersSelectiveMatrix, hs] using h
+
+/-- The probability of the single-effect Lüders outcome is
+Re Tr(Eρ), with no POVM normalization premise. -/
+def finiteGeneralLudersOutcomeProbability
+    (E : Matrix ι ι ℂ) (hE : Matrix.PosSemidef E)
+    (ρ : FiniteGeneralDensityState ι) : ℝ :=
+  (Matrix.trace (E * ρ.matrix)).re
+
+/-- The trace of the single-effect selective output is the
+Born trace Tr(Eρ). -/
+theorem finiteGeneralLudersSelectiveMatrix_trace
+    (E : Matrix ι ι ℂ) (hE : Matrix.PosSemidef E)
+    (ρ : FiniteGeneralDensityState ι) :
+    Matrix.trace (finiteGeneralLudersSelectiveMatrix E hE ρ) =
+      Matrix.trace (E * ρ.matrix) := by
+  unfold finiteGeneralLudersSelectiveMatrix
+  calc
+    Matrix.trace (hE.sqrt * ρ.matrix * hE.sqrt) =
+        Matrix.trace (ρ.matrix * (hE.sqrt * hE.sqrt)) := by
+          rw [Matrix.trace_mul_cycle, Matrix.trace_mul_comm]
+    _ = Matrix.trace (ρ.matrix * E) := by
+          rw [hE.sqrt_mul_self]
+    _ = Matrix.trace (E * ρ.matrix) :=
+          Matrix.trace_mul_comm _ _
+
+/-- The single-effect Lüders outcome probability is nonnegative. -/
+theorem finiteGeneralLudersOutcomeProbability_nonneg
+    (E : Matrix ι ι ℂ) (hE : Matrix.PosSemidef E)
+    (ρ : FiniteGeneralDensityState ι) :
+    0 ≤ finiteGeneralLudersOutcomeProbability E hE ρ := by
+  rw [← finiteGeneralLudersSelectiveMatrix_trace]
+  exact finiteGeneralTrace_re_nonneg _
+    (finiteGeneralLudersSelectiveMatrix_posSemidef E hE ρ)
+
+/-- The normalized conditional density matrix for one arbitrary
+positive-semidefinite effect, defined when Re Tr(Eρ) is positive. -/
+def finiteGeneralLudersConditionalDensity
+    (E : Matrix ι ι ℂ) (hE : Matrix.PosSemidef E)
+    (ρ : FiniteGeneralDensityState ι)
+    (hp : 0 < finiteGeneralLudersOutcomeProbability E hE ρ) :
+    FiniteGeneralDensityState ι where
+  matrix :=
+    ((1 / finiteGeneralLudersOutcomeProbability E hE ρ : ℝ) : ℂ) •
+      finiteGeneralLudersSelectiveMatrix E hE ρ
+  positive := finitePosSemidef_ofReal_smul _
+    (finiteGeneralLudersSelectiveMatrix_posSemidef E hE ρ) _ (by positivity)
+  trace_one := by
+    have htrace :
+        Matrix.trace (finiteGeneralLudersSelectiveMatrix E hE ρ) =
+          (finiteGeneralLudersOutcomeProbability E hE ρ : ℂ) := by
+      apply Complex.ext
+      · rfl
+      · exact finiteGeneralTrace_im_eq_zero _
+          (finiteGeneralLudersSelectiveMatrix_posSemidef E hE ρ)
+    rw [Matrix.trace_smul, htrace]
+    push_cast
+    field_simp [ne_of_gt hp]
+
+/-- The single-effect Lüders conditional state has trace one. -/
+theorem finiteGeneralLudersConditionalDensity_trace_one
+    (E : Matrix ι ι ℂ) (hE : Matrix.PosSemidef E)
+    (ρ : FiniteGeneralDensityState ι)
+    (hp : 0 < finiteGeneralLudersOutcomeProbability E hE ρ) :
+    Matrix.trace (finiteGeneralLudersConditionalDensity E hE ρ hp).matrix = 1 :=
+  (finiteGeneralLudersConditionalDensity E hE ρ hp).trace_one
+
+/-- Multiplying the normalized single-effect conditional state by
+its outcome probability recovers the unnormalized Lüders output. -/
+theorem finiteGeneralLudersConditionalDensity_scaled
+    (E : Matrix ι ι ℂ) (hE : Matrix.PosSemidef E)
+    (ρ : FiniteGeneralDensityState ι)
+    (hp : 0 < finiteGeneralLudersOutcomeProbability E hE ρ) :
+    (finiteGeneralLudersOutcomeProbability E hE ρ : ℂ) •
+      (finiteGeneralLudersConditionalDensity E hE ρ hp).matrix =
+        finiteGeneralLudersSelectiveMatrix E hE ρ := by
+  change
+    (finiteGeneralLudersOutcomeProbability E hE ρ : ℂ) •
+      (((1 / finiteGeneralLudersOutcomeProbability E hE ρ : ℝ) : ℂ) •
+        finiteGeneralLudersSelectiveMatrix E hE ρ) =
+      finiteGeneralLudersSelectiveMatrix E hE ρ
+  rw [smul_smul]
+  have hp0 : finiteGeneralLudersOutcomeProbability E hE ρ ≠ 0 :=
+    ne_of_gt hp
+  have hscalar :
+      (finiteGeneralLudersOutcomeProbability E hE ρ : ℂ) *
+        ((1 / finiteGeneralLudersOutcomeProbability E hE ρ : ℝ) : ℂ) = 1 := by
+    push_cast
+    field_simp [hp0]
+  rw [hscalar, one_smul]
+
 /-- Normalized conditional mixed state for a strictly positive
 outcome probability. -/
 def finiteGeneralConditionalDensity
