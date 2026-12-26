@@ -26,7 +26,7 @@ uniform positive lower bound on every transition entry; the new
 statement replaces that stronger condition with reversibility and
 connected support. No equivalent declaration was found.
 
-**UNVERIFIED:** initial code commit `898569c`, proof-structure correction `a52bbdd`, and this audit entry are
+**UNVERIFIED:** initial code commit `898569c`, proof-structure corrections `a52bbdd` and `74e447f`, and this audit entry are
 pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
 pending. No local build or GitHub Actions were run.
 ## 有限可逆確率核の L² 等号条件と定数関数性 (2026-12-27)
