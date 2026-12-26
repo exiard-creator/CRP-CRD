@@ -350,6 +350,7 @@ theorem finiteSpectrumBroadcastDensity_allFragmentConsensus
         if j = k then 1 else 0 := by
     by_cases hjk : j = k
     · subst j
+      simp only [if_true]
       apply Finset.prod_eq_one
       intro r hr
       simpa using
