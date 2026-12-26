@@ -26,8 +26,9 @@ proves diagonality but does not use idempotence to classify the
 diagonal entries. No equivalent arbitrary-rank coordinate-projection
 classification was found.
 
-**UNVERIFIED:** code commit `6a8f369` and this audit entry are pushed
-to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
+**UNVERIFIED:** initial code commit `6a8f369`; proof correction commit
+`10a3f39`; this audit entry is pushed to `main`. Muse's Lean 4.19.0 /
+Mathlib 4.19.0 build is pending.
 No local build or GitHub Actions were run.
 
 ---
