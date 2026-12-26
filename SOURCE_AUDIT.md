@@ -1,3 +1,34 @@
+## 有限時間幅にわたる強制 explicit-Euler 曲率エネルギー散逸の累積評価 (2026-12-27)
+
+Added `finiteCurvatureEnergy_explicitEuler_forced_iterated_dissipation` to
+`CRPCRD/FiniteCurvatureEnergy.lean`. It lifts the verified one-step
+forced spectral-gap estimate to an arbitrary finite number of
+explicit-Euler steps: terminal curvature energy plus the sum of
+stepwise dissipation is bounded by initial curvature energy plus
+the sum of source-input costs.
+
+**Assumptions:** the existing real curvature/codifferential
+adjunction; positive damping `η`, gap `μ`, and dissipation margin
+`ν`; nonnegative fixed step `τ`; curvature and source sequences
+satisfying the explicit-Euler recurrence; and, at every step, the
+spectral-gap inequality and the quadratic Euler-correction bound
+used by `finiteCurvatureEnergy_explicitEuler_forced_quantitative_dissipation`.
+The result concerns a finite horizon only; it asserts no
+infinite-time convergence or continuum evolution.
+
+**Duplicate check:** searched the exact proposed declaration name
+and semantic variants for finite-horizon accumulated curvature
+dissipation with nonzero source input. No equivalent declaration
+was found. Existing curvature-energy declarations establish
+one-step estimates only; the repository's finite holonomy and
+curvature modules do not state this accumulated energy inequality.
+
+**UNVERIFIED:** code commit `148b1d8` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
+pending. No local build or GitHub Actions were run.
+
+---
+
 ## 非零ソース付き有限 explicit-Euler 曲率エネルギーの定量的散逸 (2026-12-27)
 
 Added `finiteCurvatureEnergy_explicitEuler_forced_quantitative_dissipation`
