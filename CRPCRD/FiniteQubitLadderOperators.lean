@@ -4752,6 +4752,33 @@ theorem finiteQubitListPositionsOf_shift
         simp [h, List.map_map, Function.comp_def,
           Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
 
+ /-- Every recorded position is strictly before the end of its source list. -/
+theorem finiteQubitListPositionsOf_lt_offset_add_length
+    (a : DyckStep) (offset : Nat) (l : List DyckStep)
+    (n : Nat) (hn : n ∈ finiteQubitListPositionsOf a offset l) :
+    n < offset + l.length := by
+  induction l generalizing offset n with
+  | nil =>
+      simp [finiteQubitListPositionsOf] at hn
+  | cons b bs ih =>
+      by_cases h : b = a
+      · have hsplit :
+            n = offset ∨
+              n ∈ finiteQubitListPositionsOf a (offset + 1) bs := by
+          simpa [finiteQubitListPositionsOf, h,
+            List.mem_append, List.mem_singleton] using hn
+        rcases hsplit with hhead | htail
+        · omega
+        · have hbound := ih (offset + 1) n htail
+          simp only [List.length_cons]
+          omega
+      · have htail :
+            n ∈ finiteQubitListPositionsOf a (offset + 1) bs := by
+          simpa [finiteQubitListPositionsOf, h] using hn
+        have hbound := ih (offset + 1) n htail
+        simp only [List.length_cons]
+        omega
+
 /-- Positions in an append split into the positions in the first
 list and the shifted positions in the second list. -/
 theorem finiteQubitListPositionsOf_append
@@ -4860,8 +4887,8 @@ theorem finiteQubitDyckWord_mem_UPositions_iff
 semilength is fixed. -/
 theorem finiteQubitDyckWord_eq_of_UPositions_eq
     (w v : DyckWord) (hsemi : w.semilength = v.semilength)
-    (hU : finiteQubitDyckWordUPositions w =
-      finiteQubitDyckWordUPositions v) :
+    (hU : ∀ n, n ∈ finiteQubitDyckWordUPositions w ↔
+      n ∈ finiteQubitDyckWordUPositions v) :
     w = v := by
   ext1
   apply List.ext_get
@@ -4869,10 +4896,7 @@ theorem finiteQubitDyckWord_eq_of_UPositions_eq
     have hv := DyckWord.two_mul_semilength_eq_length (p := v)
     omega
   · intro i hiw hiv
-    have hmem :
-        i ∈ finiteQubitDyckWordUPositions w ↔
-          i ∈ finiteQubitDyckWordUPositions v := by
-      rw [hU]
+    have hmem := hU i
     have hwU := finiteQubitDyckWord_mem_UPositions_iff w i hiw
     have hvU := finiteQubitDyckWord_mem_UPositions_iff v i hiv
     have hstep :
@@ -5670,26 +5694,38 @@ theorem finiteQubitDyckPlanPairingSet_profile_injective
     intro i
     exact Set.ext_iff.mp hleft i
   have hU :
-      finiteQubitDyckWordUPositions w.1 =
-        finiteQubitDyckWordUPositions v.1 := by
-    ext n
+      ∀ n, n ∈ finiteQubitDyckWordUPositions w.1 ↔
+        n ∈ finiteQubitDyckWordUPositions v.1 := by
+    intro n
     constructor
     · intro hn
+      have hnBound :
+          n < w.1.toList.length :=
+        finiteQubitListPositionsOf_lt_offset_add_length
+          DyckStep.U 0 w.1.toList n (by simpa [finiteQubitDyckWordUPositions] using hn)
+      have hlen := DyckWord.two_mul_semilength_eq_length (p := w.1)
+      have hnFin : n < 2 * k := by
+        rw [← w.2] at hlen
+        omega
       have hn' := (finiteQubitDyckWordType_toPerfectPairing_partner_left_iff
-        k w ⟨n, by
-          have := w.2
-          omega⟩).mpr hn
-      have hq := (hleft' (⟨n, by omega⟩ : Fin (2 * k))).mp hn'
+        k w ⟨n, hnFin⟩).mpr hn
+      have hq := (hleft' (⟨n, hnFin⟩ : Fin (2 * k))).mp hn'
       exact (finiteQubitDyckWordType_toPerfectPairing_partner_left_iff
-        k v ⟨n, by omega⟩).mp hq
+        k v ⟨n, hnFin⟩).mp hq
     · intro hn
+      have hnBound :
+          n < v.1.toList.length :=
+        finiteQubitListPositionsOf_lt_offset_add_length
+          DyckStep.U 0 v.1.toList n (by simpa [finiteQubitDyckWordUPositions] using hn)
+      have hlen := DyckWord.two_mul_semilength_eq_length (p := v.1)
+      have hnFin : n < 2 * k := by
+        rw [← v.2] at hlen
+        omega
       have hn' := (finiteQubitDyckWordType_toPerfectPairing_partner_left_iff
-        k v ⟨n, by
-          have := v.2
-          omega⟩).mpr hn
-      have hq := (hleft' (⟨n, by omega⟩ : Fin (2 * k))).mpr hn'
+        k v ⟨n, hnFin⟩).mpr hn
+      have hq := (hleft' (⟨n, hnFin⟩ : Fin (2 * k))).mpr hn'
       exact (finiteQubitDyckWordType_toPerfectPairing_partner_left_iff
-        k w ⟨n, by omega⟩).mp hq
+        k w ⟨n, hnFin⟩).mp hq
   have hwv : w = v :=
     Subtype.ext (finiteQubitDyckWord_eq_of_UPositions_eq
       w.1 v.1 (w.2.trans v.2.symm) hU)
