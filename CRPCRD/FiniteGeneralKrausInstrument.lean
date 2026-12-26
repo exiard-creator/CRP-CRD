@@ -331,6 +331,68 @@ theorem finiteGeneralKrausInstrumentAmplification_posSemidef
           (M.operators k a ⊗ₖ (1 : Matrix β β ℂ))).add ih
   exact hsum Finset.univ
 
+/-- A selective finite Kraus operation is trace-nonincreasing on
+every positive-semidefinite input matrix, without requiring unit trace. -/
+theorem finiteGeneralKrausInstrumentSelectiveTrace_le
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (k : κ) (X : Matrix ι ι ℂ) (hX : Matrix.PosSemidef X) :
+    (Matrix.trace
+      (∑ a, M.operators k a * X * (M.operators k a)ᴴ)).re ≤
+        (Matrix.trace X).re := by
+  let E := finiteGeneralKrausInstrumentEffect M k
+  let hE := finiteGeneralKrausInstrumentEffect_complement_posSemidef M k
+  let S := hE.sqrt
+  have hSXS : Matrix.PosSemidef (S * X * S) := by
+    have h := hX.mul_mul_conjTranspose_same S
+    have hS : Sᴴ = S := hE.posSemidef_sqrt.isHermitian
+    simpa [S, hS] using h
+  have htrace :
+      Matrix.trace (X * (1 - E)) = Matrix.trace (S * X * S) := by
+    calc
+      Matrix.trace (X * (1 - E)) =
+          Matrix.trace (X * (S * S)) := by
+            simp [E, S, hE.sqrt_mul_self]
+      _ = Matrix.trace ((X * S) * S) := by
+            simp [Matrix.mul_assoc]
+      _ = Matrix.trace (S * (X * S)) :=
+            Matrix.trace_mul_comm _ _
+      _ = Matrix.trace (S * X * S) := by
+            simp [Matrix.mul_assoc]
+  have hnonneg : 0 ≤ (Matrix.trace (X * (1 - E))).re := by
+    rw [htrace]
+    exact finiteGeneralTrace_re_nonneg _ hSXS
+  have hselective :
+      Matrix.trace
+        (∑ a, M.operators k a * X * (M.operators k a)ᴴ) =
+        Matrix.trace (X * E) := by
+    dsimp [E]
+    rw [Matrix.trace_sum, Matrix.mul_sum, Matrix.trace_sum]
+    apply Finset.sum_congr rfl
+    intro a ha
+    calc
+      Matrix.trace (M.operators k a * X * (M.operators k a)ᴴ) =
+          Matrix.trace ((M.operators k a)ᴴ *
+            (M.operators k a * X)) := by
+              rw [Matrix.trace_mul_comm]
+      _ = Matrix.trace (((M.operators k a)ᴴ *
+            M.operators k a) * X) := by
+              rw [← Matrix.mul_assoc]
+      _ = Matrix.trace (X * ((M.operators k a)ᴴ *
+            M.operators k a)) :=
+              Matrix.trace_mul_comm _ _
+  have hdiff :
+      (Matrix.trace (X * (1 - E))).re =
+        (Matrix.trace X).re -
+          (Matrix.trace
+            (∑ a, M.operators k a * X * (M.operators k a)ᴴ)).re := by
+    rw [Matrix.mul_sub, Matrix.mul_one, Matrix.trace_sub,
+      Complex.sub_re]
+    rw [finiteGeneralTrace_im_eq_zero X hX]
+    rw [hselective]
+    rfl
+  rw [hdiff] at hnonneg
+  linarith
+
 /-- The trace of a selective outcome is no greater than the input
 trace. This is the trace-nonincreasing part of Proposition 8.20. -/
 theorem finiteGeneralKrausInstrumentOutcomeProbability_le_one
