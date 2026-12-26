@@ -60,16 +60,6 @@ theorem finiteCoordinateProjector_comp_eq_zero_iff_range_orthogonal
     exact hcoord
 
 
-/-- Coarse-graining any finite set of pairwise orthogonal projective
-outcomes preserves the sum of their Born weights.
-
-The selected branches are combined by vector addition.  Their total
-squared-amplitude weight is exactly the sum of the individual weights.
-Only self-adjointness of each projector and pairwise zero products are
-needed; neither normalization of the input vector nor completeness of
-the full projector family is assumed. -/
-
-
 /-- The product of two finite-coordinate self-adjoint projectors
 vanishes exactly when their ranges are orthogonal.  Range membership
 is stated using the actual linear-map ranges, rather than only pairs
