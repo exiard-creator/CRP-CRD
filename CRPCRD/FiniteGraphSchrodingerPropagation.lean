@@ -1966,4 +1966,60 @@ theorem finiteWeightedGraphP123SchrodingerPropagator_entry_bound
 
 
 
+
+/-- L² stability of the shifted finite weighted-graph resolvent.
+For c > 0, the Euclidean squared norm of a solution is bounded by
+the squared norm of its source divided by c². The proof combines the
+exact resolvent energy identity, nonnegativity of the Dirichlet edge
+energy, and finite Cauchy–Schwarz.
+
+**Assumptions:** finite vertex type Fin n; the existing symmetric,
+nonnegative weighted-graph structure; c > 0; real fields x and f;
+and the coordinatewise equation (c I + L)x = f. No connectedness
+or uniform positive lower bound on edge weights is needed. -/
+theorem finiteWeightedGraphP123Laplacian_resolvent_l2_bound
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : ℝ) (hc : 0 < c) (x f : Fin n → ℝ)
+    (hsolve : ∀ i,
+      c * x i + finiteWeightedGraphP123LaplacianAction G x i = f i) :
+    c ^ 2 * (∑ i, (x i) ^ 2) ≤ ∑ i, (f i) ^ 2 := by
+  let S : ℝ := ∑ i, (x i) ^ 2
+  let P : ℝ := ∑ i, x i * f i
+  let F : ℝ := ∑ i, (f i) ^ 2
+  have hS : 0 ≤ S := by
+    dsimp [S]
+    exact Finset.sum_nonneg fun i hi => sq_nonneg (x i)
+  have hF : 0 ≤ F := by
+    dsimp [F]
+    exact Finset.sum_nonneg fun i hi => sq_nonneg (f i)
+  have hDir :
+      0 ≤ (1 / 2 : ℝ) * ∑ i, ∑ j,
+        G.kappa i j * (x i - x j) ^ 2 := by
+    apply mul_nonneg (by norm_num)
+    apply Finset.sum_nonneg
+    intro i hi
+    apply Finset.sum_nonneg
+    intro j hj
+    exact mul_nonneg (G.kappa_nonneg i j) (sq_nonneg (x i - x j))
+  have henergy :=
+    finiteWeightedGraphP123Laplacian_resolvent_energy_identity
+      G c x f hsolve
+  have hpair : c * S ≤ P := by
+    dsimp [S, P]
+    linarith [henergy, hDir]
+  have hcs := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ x f
+  have hsquare : (c * S) ^ 2 ≤ P ^ 2 := by
+    nlinarith [sq_nonneg (P - c * S), sq_nonneg (P + c * S)]
+  have hquad : (c * S) ^ 2 ≤ S * F := by
+    dsimp [S, P, F] at hsquare ⊢
+    nlinarith [hcs]
+  by_cases hSz : S = 0
+  · simp [hSz, F]
+  · have hSpos : 0 < S := lt_of_le_of_ne hS (Ne.symm hSz)
+    by_contra hnot
+    have hbad : 0 < c ^ 2 * S - F := lt_of_not_ge hnot
+    have hprod := mul_pos hSpos hbad
+    nlinarith [hquad]
+
+
 end CRPCRD
