@@ -4579,7 +4579,7 @@ inspection or Muse verification established the finite result:
   `FinitePointerSpectrumBroadcast.lean`. The follow-up theorem
   `finiteProductPointer_rankOne_eq_spectralProjector` now identifies
   the normalized rank-one matrix itself with the coordinate spectral
-  projector `Matrix.single k k 1`, not merely with its ray/support.
+  projector `Matrix.stdBasisMatrix k k 1`, not merely with its ray/support.
   Its finite hypotheses are the injective real diagonal spectrum,
   a nonzero environment matrix entry, nonzero coupling, and vector
   normalization. This is a coordinate-eigenbasis statement and does
@@ -4822,7 +4822,7 @@ The theorem `finiteProductPointer_rankOne_eq_spectralProjector` in
 `FinitePointerSpectrumBroadcast.lean` strengthens the earlier support
 classification: a normalized rank-one matrix satisfying the finite
 product-coupling commutant equation is equal as a matrix to one of the
-coordinate spectral projectors `Matrix.single k k 1`. The proof uses
+coordinate spectral projectors `Matrix.stdBasisMatrix k k 1`. The proof uses
 the existing nondegenerate diagonal-spectrum and nonzero-coupling
 commutant lemma, the unique-coordinate support theorem, and the unit
 norm to fix the surviving diagonal entry to one. No new mathematical
