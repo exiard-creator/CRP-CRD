@@ -3890,11 +3890,11 @@ hypotheses beyond the explicit orthogonal decomposition and
 normalization used by this finite statement.
 
 This formalizes the orthogonal-branch normalization step in
-Theorem 8.14, equation (50). The branch vectors are supplied directly:
-the construction of branches as (P_k\psi) from a finite family of
-mutually orthogonal, complete projectors is not added here. Therefore
-this is not described as the full projective-measurement theorem, and
-it does not establish the arbitrary-Hilbert-space result. The new
+Theorem 8.14, equation (50). The module constructs the branch vectors
+as (P_k\psi) from a finite family of mutually orthogonal, complete
+self-adjoint projectors and proves their weights sum to one. This is
+the finite-coordinate projective-measurement normalization step; the
+arbitrary-Hilbert-space result remains open. The new
 module is unverified pending Muse's Lean 4.19.0 build.
 
 
@@ -3904,9 +3904,10 @@ The finite spectral-mixture step requested for Theorem 8.17 is present
 in `FiniteDensitySpectralMixture.lean` and imported by the root
 `CRPCRD.lean`: eigenvector columns are normalized rank-one density
 states, and the finite eigenvalue-weighted sum is proved equal to the
-original density matrix. This is only the finite spectral
-decomposition step. It does not establish the unrestricted
-density-domain affine-readout representation theorem.
+original density matrix. This is the finite spectral-decomposition
+step; the separate finite density-domain affine-extension chain also
+establishes the finite-dimensional effect representation. Neither
+route claims an infinite-dimensional or continuity theorem.
 
 Theorem 8.22 remains on hold because the existing finite-dimensional
 algebraic commutant theorem alone does not establish equivalence with
