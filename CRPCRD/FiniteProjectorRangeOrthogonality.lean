@@ -115,8 +115,8 @@ theorem finiteCoordinateProjector_coarse_graining_weight
                 ((P a).map ψ + ∑ i ∈ t, (P i).map ψ) =
               finiteProjectiveBranchWeight ((P a).map ψ) +
                 finiteProjectiveBranchWeight (∑ i ∈ t, (P i).map ψ) := by
-          unfold finiteProjectiveBranchWeight
-          exact congrArg Complex.re hnorm
+          simpa [finiteProjectiveBranchWeight, Complex.add_re] using
+            congrArg Complex.re hnorm
         calc
           finiteProjectiveBranchWeight (∑ i ∈ insert a t, (P i).map ψ) =
               finiteProjectiveBranchWeight
