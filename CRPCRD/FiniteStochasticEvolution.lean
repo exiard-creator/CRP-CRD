@@ -820,4 +820,73 @@ theorem finiteStochasticEvolutionNonautonomousIterate_l1_exponential_contraction
       mul_le_mul_of_nonneg_right hprod hinitial
 
 
+
+/-- The backward action of a column-stochastic kernel on observables. -/
+def finiteStochasticKernelBackwardAction {n : ℕ}
+    (K : FiniteStochasticKernel n) (f : Fin n → ℝ) : Fin n → ℝ :=
+  fun j => ∑ i, K.weight i j * f i
+
+/-- The real weighted inner product associated with a strictly
+positive finite reference measure. -/
+def finiteWeightedInnerProduct {n : ℕ}
+    (π f g : Fin n → ℝ) : ℝ :=
+  ∑ i, π i * f i * g i
+
+/-- Detailed balance for a finite column-stochastic kernel with
+respect to a positive reference measure π. -/
+def finiteStochasticKernelDetailedBalance {n : ℕ}
+    (K : FiniteStochasticKernel n) (π : Fin n → ℝ) : Prop :=
+  ∀ i j, π j * K.weight i j = π i * K.weight j i
+
+/-- A finite stochastic kernel is reversible with respect to π
+exactly when its backward observable action is self-adjoint in the
+π-weighted inner product. The reference weights are assumed strictly
+positive; no stationarity or normalization premise is hidden, and the
+identity is purely finite-dimensional. -/
+theorem finiteStochasticKernelDetailedBalance_iff_backward_selfAdjoint
+    {n : ℕ} (K : FiniteStochasticKernel n) (π : Fin n → ℝ)
+    (hπ : ∀ i, 0 < π i) :
+    finiteStochasticKernelDetailedBalance K π ↔
+      ∀ f g : Fin n → ℝ,
+        finiteWeightedInnerProduct π
+          (finiteStochasticKernelBackwardAction K f) g =
+        finiteWeightedInnerProduct π f
+          (finiteStochasticKernelBackwardAction K g) := by
+  constructor
+  · intro hbal f g
+    unfold finiteWeightedInnerProduct finiteStochasticKernelBackwardAction
+    calc
+      (∑ j, π j * (∑ i, K.weight i j * f i) * g j) =
+          ∑ j, ∑ i, (π j * K.weight i j) * (f i * g j) := by
+            apply Finset.sum_congr rfl
+            intro j hj
+            rw [Finset.sum_mul]
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+      _ = ∑ i, ∑ j, (π i * K.weight j i) * (f i * g j) := by
+            rw [Finset.sum_comm]
+            apply Finset.sum_congr rfl
+            intro i hi
+            apply Finset.sum_congr rfl
+            intro j hj
+            rw [hbal i j]
+      _ = ∑ i, π i * f i * (∑ j, K.weight j i * g j) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [← Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro j hj
+            ring
+  · intro hself i j
+    let f : Fin n → ℝ := fun k => if k = i then 1 else 0
+    let g : Fin n → ℝ := fun k => if k = j then 1 else 0
+    have h := hself f g
+    change
+      (∑ k, π k * (∑ l, K.weight l k * f l) * g k) =
+        (∑ k, π k * f k * (∑ l, K.weight l k * g l)) at h
+    simp [f, g, Finset.sum_ite_eq', Finset.sum_ite_eq] at h
+    simpa [f, g] using h.symm
+
+
 end CRPCRD.Omnidirectional
