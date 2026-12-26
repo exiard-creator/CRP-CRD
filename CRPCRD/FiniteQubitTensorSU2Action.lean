@@ -411,4 +411,20 @@ theorem finiteQubitStandardPairingSinglet_component_normSq_zero_or_one
       else if x ⟨2 * j.val, by omega⟩ = 0 then 1 else -1)
     Finset.univ hlocal
 
+
+
+/-- Exact support criterion for the standard adjacent-pairing singlet:
+a computational-basis coefficient is nonzero precisely when every
+adjacent pair contains opposite bits. Thus the support is described
+without reference to coefficient magnitudes or phase conventions. -/
+theorem finiteQubitStandardPairingSinglet_ne_zero_iff
+    (k : Nat) (x : FiniteQubitBitString (2 * k)) :
+    finiteQubitStandardPairingSinglet k x ≠ 0 ↔
+      ∀ j : Fin k,
+        x ⟨2 * j.val, by omega⟩ ≠
+          x ⟨2 * j.val + 1, by omega⟩ := by
+  classical
+  simp [finiteQubitStandardPairingSinglet, Finset.prod_ne_zero_iff]
+
+
 end CRPCRD
