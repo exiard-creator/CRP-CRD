@@ -2562,7 +2562,9 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_l1_absolute_source_bound
   have habs : ∀ i, |x i| ≤ z i := by
     intro i
     simp only [] at hlower
-    have hleft : -z i ≤ x i := by linarith [hlower i]
+    have h := hlower i
+    simp only [] at h
+    have hleft : -z i ≤ x i := by linarith
     exact abs_le.mpr ⟨hleft, hupper i⟩
   have hsum : (∑ i, |x i|) ≤ ∑ i, z i := by
     apply Finset.sum_le_sum
@@ -2753,7 +2755,7 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_l1_absolute_source_bound
   have hmassEq :
       (∑ i, |f i|) =
         ∑ i, (c + G.potential i) * z i := by
-    have hsum :
+    have hsumSource :
         (∑ i, (c * z i +
           (G.potential i * z i +
             finiteWeightedGraphP123LaplacianAction G z i))) =
@@ -2761,18 +2763,27 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_l1_absolute_source_bound
       apply Finset.sum_congr rfl
       intro i hi
       exact hz i
-    rw [Finset.sum_add_distrib, Finset.sum_add_distrib, hL,
-      add_zero] at hsum
+    have hsum :
+        (∑ i, |f i|) =
+          ∑ i, (c * z i + G.potential i * z i) := by
+      calc
+        ∑ i, |f i| =
+            ∑ i, (c * z i +
+              (G.potential i * z i +
+                finiteWeightedGraphP123LaplacianAction G z i)) :=
+          hsumSource.symm
+        _ = ∑ i, (c * z i + G.potential i * z i) := by
+          rw [Finset.sum_add_distrib, Finset.sum_add_distrib, hL]
+          simp
     calc
-      ∑ i, |f i| =
-          ∑ i, (c * z i + G.potential i * z i) := hsum.symm
+      ∑ i, |f i| = ∑ i, (c * z i + G.potential i * z i) := hsum
       _ = ∑ i, (c + G.potential i) * z i := by
         apply Finset.sum_congr rfl
         intro i hi
         ring
   have hmassLower :
       μ * (∑ i, z i) ≤ ∑ i, |f i| := by
-    rw [hmassEq]
+    rw [hmassEq, Finset.mul_sum]
     apply Finset.sum_le_sum
     intro i hi
     exact mul_le_mul_of_nonneg_right (hdiag i) (hzn i)
