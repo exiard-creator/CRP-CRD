@@ -1,3 +1,33 @@
+## 有限混合測定における射影選択更新の反復性 (2026-12-27)
+
+Added `finiteGeneralSelectiveMatrix_projector_repeatability` to
+`CRPCRD/FiniteGeneralMixedInstrument.lean`. When the selected
+Kraus operator is a self-adjoint idempotent, applying the same
+selective operation to its unnormalized output leaves that output
+unchanged. This is the finite matrix repeatability identity for a
+projective selective outcome.
+
+**Assumptions:** the existing finite POVM and density matrix; for the
+selected outcome Kraus operator (K_k), the explicit algebraic
+conditions (K_k^2=K_k) and (K_k^*=K_k). No rank-one condition,
+purity assumption, or additional state restriction is imposed.
+The conclusion concerns the unnormalized selective output and is
+finite-dimensional only.
+
+**Duplicate check:** searched the exact proposed declaration name
+and semantic variants for idempotence/repeatability of a finite
+mixed-state selective Lüders/Kraus update under a self-adjoint
+idempotent Kraus operator. No equivalent declaration was found in
+the source search. Existing results prove positivity, trace
+identification, and conditional-state normalization, but do not
+state that a projective selective update is idempotent.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## 有限 Boolean 格子上の位相流 curl と接続曲率の同一視 (2026-12-27)
 
 Added `finiteShearGradient`, `finiteShearCurl_gradient_eq_zero`, and
@@ -23,9 +53,9 @@ density-current product decomposition, but no theorem identified
 phase-flow curl directly with connection curvature. No equivalent
 declaration was found.
 
-**UNVERIFIED:** code and this audit entry are pushed to `main`;
-Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
-or GitHub Actions were run.
+**VERIFIED:** Muse confirmed audit/code commit `f900461`
+passed `CRPCRD.FiniteTheorem24_1DiscreteShear` and the full
+repository build (exit 0, zero errors).
 
 ---
 
