@@ -1,3 +1,26 @@
+## §8: finite mixed-state Born probabilities normalize across all outcomes (2026-12-26)
+
+Added `finiteGeneralMixedOutcomeProbability_sum_eq_one` to
+`CRPCRD/FiniteGeneralMixedInstrument.lean`. The theorem proves that
+the scalar Born probabilities of all outcomes of a finite POVM sum
+exactly to one. It combines the trace identity for each selective
+Kraus output with trace preservation of the nonselective instrument
+and the unit trace of the input density matrix.
+
+**Assumptions:** finite outcome and state-coordinate types; the
+existing finite POVM's Kraus-completeness relation; and an input
+positive-semidefinite density matrix with trace one. No outcome
+orthogonality, rank-one effect, nondegeneracy, or extra normalization
+assumption is added. This is a finite-dimensional mixed-state
+normalization theorem, not an infinite-dimensional or
+measure-theoretic Born-rule result.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## Finite tetrahedral discrete Bianchi identity (2026-12-26)
 
 Added `finiteTetrahedronBoundaryCurvature` and
