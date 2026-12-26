@@ -1,3 +1,27 @@
+## Proposition 16.3: finite complementary projective outcome (2026-12-26)
+
+Added `finiteCoordinateProjector_complement` to
+`CRPCRD/FiniteProjectorRangeOrthogonality.lean`. For a finite
+self-adjoint idempotent complex-linear projector P, the complementary
+map I - P is again a self-adjoint idempotent projector. This supplies
+the algebraic complement needed for a finite two-outcome projective
+measurement.
+
+**Assumptions:** a finite complex coordinate space and one existing
+projector satisfying the self-adjointness and idempotence fields of
+`FiniteCoordinateProjector`. No input state, normalization,
+completeness family, rank, or nontriviality assumption is required.
+
+**Scope:** finite-dimensional algebraic projector complement only.
+It does not assert an infinite-dimensional extension or a
+measure-theoretic two-outcome measurement theorem.
+
+**UNVERIFIED:** code pushed to `main` in commit `66f9721`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## Proposition 16.3: closure of two-outcome coarse-graining (2026-12-26)
 
 Added `finiteCoordinateProjector_merge` to
