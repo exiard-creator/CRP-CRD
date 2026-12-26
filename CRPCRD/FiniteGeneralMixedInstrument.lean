@@ -204,10 +204,11 @@ theorem finiteGeneralMixedOutcomeProbability_le_one
   have hle :
       finiteGeneralMixedOutcomeProbability M k ρ ≤
         ∑ j, finiteGeneralMixedOutcomeProbability M j ρ := by
-    apply Finset.single_le_sum
-    · intro j hj
-      exact finiteGeneralMixedOutcomeProbability_nonneg M j ρ
-    · exact Finset.mem_univ k
+    exact Finset.single_le_sum
+      (s := Finset.univ)
+      (f := fun j => finiteGeneralMixedOutcomeProbability M j ρ)
+      (fun j _ => finiteGeneralMixedOutcomeProbability_nonneg M j ρ)
+      (Finset.mem_univ k)
   rw [finiteGeneralMixedOutcomeProbability_sum_eq_one] at hle
   exact hle
 
