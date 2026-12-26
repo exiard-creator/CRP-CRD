@@ -9491,3 +9491,10 @@ not this reversibility characterization.
 **UNVERIFIED:** code commit `25eb3aa` and this
 audit entry are pending Muse's Lean 4.19.0 / Mathlib 4.19.0 build.
 No local build or GitHub Actions were run.
+
+
+### Proof refinement — detailed-balance characterization (2026-12-27)
+
+Reordered the finite-sum factorization explicitly and retained the
+basis-test equality in its direct orientation. The theorem statement
+and assumptions are unchanged. **UNVERIFIED** pending Muse's build.
