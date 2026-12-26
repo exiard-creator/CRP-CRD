@@ -8095,3 +8095,37 @@ strictly-positive covariance quadratic-form theorem was found.
 **UNVERIFIED:** code and this audit entry are pushed to `main`.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
 or GitHub Actions were run.
+
+## 有限 Schrödinger resolvent のシフト単調性（非定数ポテンシャル） (2026-12-27)
+
+Added `finiteWeightedGraphP123Schrodinger_resolvent_shift_monotone`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For one fixed
+finite weighted graph with a possibly nonconstant on-site potential,
+if (c \le d), both total diagonal coefficients are positive, and
+the common source is nonnegative, then the solution at shift (d)
+is pointwise no larger than the solution at shift (c). This extends
+the existing constant-potential-free Laplacian shift comparison to
+the finite Schrödinger operator.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted-graph structure and its fixed real potential;
+(c \le d) and (0 < c + G.potential i) at every vertex (which
+also implies positivity at shift (d)); a common pointwise
+nonnegative source; and candidate fields satisfying both explicit
+coordinatewise equations. No connectedness or uniform positive lower
+edge-weight bound is required. The theorem is conditional on both
+candidate solutions and makes no existence claim.
+
+**Duplicate check:** searched the exact proposed declaration name and
+semantic variants for shift monotonicity of a finite Schrödinger
+resolvent with a nonconstant on-site potential. The existing
+`finiteWeightedGraphP123Laplacian_resolvent_shift_monotone` treats
+only the operator (cI+L), while
+`finiteWeightedGraphP123Schrodinger_resolvent_nonneg` supplies
+positivity preservation but does not compare two shifts. No
+equivalent declaration was found in the source.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
