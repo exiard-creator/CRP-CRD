@@ -1,3 +1,30 @@
+## §12: 有限重み付きグラフ Schrödinger 伝播の距離依存振幅上界 (2026-12-26)
+
+Added `finiteWeightedGraphP123SchrodingerPropagator_entry_bound`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. This connects
+the graph's adjacency/coupling support directly to the quantitative
+finite-matrix propagation estimate: an amplitude between vertices at
+distance d is bounded by
+`exp(|t| M / ℏ) * (|t| M / ℏ)^d / d!`.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted graph; a distance-like function with zero
+diagonal and triangle inequality; every adjacent pair has distance at
+most one; `ℏ > 0`; and the explicit L-infinity induced matrix-norm
+bound `‖H‖ ≤ M` for the graph's scaled Hamiltonian generator. The
+result does not assume connectedness or uniform positive edge weights.
+
+**Scope:** quantitative finite/discrete propagation bound only. The
+norm bound `M` is an explicit hypothesis, not an inferred degree or
+potential estimate. No regular-lattice continuum limit is claimed.
+
+**VERIFIED:** Muse confirmed commit `19e0366` for
+`CRPCRD.FiniteGraphSchrodingerPropagation` (exit 0, zero errors),
+and reported that the full build also succeeded. No local build or
+GitHub Actions were run.
+
+---
+
 ## §12: 有限重み付きグラフ Schrödinger 作用素の二次形式上界 (2026-12-26)
 
 Added `finiteWeightedGraphP123Schrodinger_quadratic_upper_bound`
