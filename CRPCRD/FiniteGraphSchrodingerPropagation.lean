@@ -1130,45 +1130,6 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_nonneg
 
 
 
-/-- Uniqueness of solutions to the shifted finite weighted-graph
-resolvent equation. For a fixed source and a strictly positive shift,
-there is at most one real field solving (c I + L)x = f.
-
-**Assumptions:** finite vertex type, the existing symmetric
-nonnegative graph weights, c > 0, and two candidate fields satisfying
-the same coordinatewise resolvent equation. No connectedness or
-strict lower bound on edge weights is required. This is uniqueness
-conditional on solutions; it does not assert existence. -/
-theorem finiteWeightedGraphP123Laplacian_resolvent_unique
-    {n : ℕ} (G : FiniteWeightedGraphP123 n)
-    (c : ℝ) (hc : 0 < c) (f x y : Fin n → ℝ)
-    (hx : ∀ i,
-      c * x i + finiteWeightedGraphP123LaplacianAction G x i = f i)
-    (hy : ∀ i,
-      c * y i + finiteWeightedGraphP123LaplacianAction G y i = f i) :
-    x = y := by
-  classical
-  have hlin (i : Fin n) :
-      finiteWeightedGraphP123LaplacianAction G (fun j => x j - y j) i =
-        finiteWeightedGraphP123LaplacianAction G x i -
-          finiteWeightedGraphP123LaplacianAction G y i := by
-    simp only [finiteWeightedGraphP123LaplacianAction]
-    rw [← Finset.sum_sub_distrib]
-    apply Finset.sum_congr rfl
-    intro j hj
-    ring
-  have hzero (i : Fin n) :
-      c * (x i - y i) +
-        finiteWeightedGraphP123LaplacianAction G (fun j => x j - y j) i = 0 := by
-    rw [hlin i]
-    linarith [hx i, hy i]
-  have hxy := finiteWeightedGraphP123Laplacian_resolvent_monotone
-    G c hc x y f f (by intro i; rfl) hx hy
-  have hyx := finiteWeightedGraphP123Laplacian_resolvent_monotone
-    G c hc y x f f (by intro i; rfl) hy hx
-  funext i
-  linarith [hxy i, hyx i]
-
 /-- Strict positivity for a connected finite weighted-graph resolvent.
 If the source is nonnegative and is strictly positive at at least one
 vertex, then every solution of (c I + L)x = f is strictly positive
@@ -1288,6 +1249,45 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_monotone
   intro i
   exact sub_nonneg.mp (hnonneg i)
 
+
+/-- Uniqueness of solutions to the shifted finite weighted-graph
+resolvent equation. For a fixed source and a strictly positive shift,
+there is at most one real field solving (c I + L)x = f.
+
+**Assumptions:** finite vertex type, the existing symmetric
+nonnegative graph weights, c > 0, and two candidate fields satisfying
+the same coordinatewise resolvent equation. No connectedness or
+strict lower bound on edge weights is required. This is uniqueness
+conditional on solutions; it does not assert existence. -/
+theorem finiteWeightedGraphP123Laplacian_resolvent_unique
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : ℝ) (hc : 0 < c) (f x y : Fin n → ℝ)
+    (hx : ∀ i,
+      c * x i + finiteWeightedGraphP123LaplacianAction G x i = f i)
+    (hy : ∀ i,
+      c * y i + finiteWeightedGraphP123LaplacianAction G y i = f i) :
+    x = y := by
+  classical
+  have hlin (i : Fin n) :
+      finiteWeightedGraphP123LaplacianAction G (fun j => x j - y j) i =
+        finiteWeightedGraphP123LaplacianAction G x i -
+          finiteWeightedGraphP123LaplacianAction G y i := by
+    simp only [finiteWeightedGraphP123LaplacianAction]
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  have hzero (i : Fin n) :
+      c * (x i - y i) +
+        finiteWeightedGraphP123LaplacianAction G (fun j => x j - y j) i = 0 := by
+    rw [hlin i]
+    linarith [hx i, hy i]
+  have hxy := finiteWeightedGraphP123Laplacian_resolvent_monotone
+    G c hc x y f f (by intro i; rfl) hx hy
+  have hyx := finiteWeightedGraphP123Laplacian_resolvent_monotone
+    G c hc y x f f (by intro i; rfl) hy hx
+  funext i
+  linarith [hxy i, hyx i]
 
 /-- A quantitative pinned Poincare estimate for a complete finite
 weighted graph. If every off-diagonal coupling is bounded below by
