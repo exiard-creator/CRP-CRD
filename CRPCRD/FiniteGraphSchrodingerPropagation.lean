@@ -1700,6 +1700,64 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_total_mass
       rw [Finset.mul_sum]
     _ = ∑ i, f i := hsum
 
+
+/-- Exact energy balance for a candidate solution of the finite
+weighted-graph Schrödinger resolvent. The source pairing with the
+solution equals the on-site-plus-shift quadratic energy together with
+one half of the weighted edge-difference energy.
+
+**Assumptions:** finite vertex type Fin n; the existing symmetric
+weighted-graph structure; real shift c and real fields x,f; and the
+displayed coordinatewise Schrödinger equation. No sign condition on
+the potential, shift, source, or solution, no connectedness, and no
+positive lower bound on edge weights are required. The identity is
+conditional on a candidate solution. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_energy_identity
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : ℝ) (x f : Fin n → ℝ)
+    (hsolve : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i) :
+    (∑ i, f i * x i) =
+      (∑ i, (c + G.potential i) * (x i) ^ 2) +
+        (1 / 2 : ℝ) *
+          ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+  calc
+    (∑ i, f i * x i) =
+        ∑ i, x i *
+          (c * x i +
+            (G.potential i * x i +
+              finiteWeightedGraphP123LaplacianAction G x i)) := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      rw [hsolve i]
+      ring
+    _ =
+        c * (∑ i, (x i) ^ 2) +
+          ∑ i, x i *
+            (G.potential i * x i +
+              finiteWeightedGraphP123LaplacianAction G x i) := by
+      rw [Finset.sum_add_distrib]
+      simp_rw [mul_add, Finset.sum_add_distrib]
+      simp_rw [← Finset.mul_sum]
+      ring
+    _ =
+        c * (∑ i, (x i) ^ 2) +
+          ((∑ i, G.potential i * (x i) ^ 2) +
+            (1 / 2 : ℝ) *
+              ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) := by
+      rw [finiteWeightedGraphP123Schrodinger_quadratic_eq_potential_add_edge_energy]
+    _ =
+        (∑ i, (c + G.potential i) * (x i) ^ 2) +
+          (1 / 2 : ℝ) *
+            ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+      congr 1
+      rw [Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro i hi
+      ring
+
 /-- Total weighted-mass balance for the finite Schrödinger resolvent.
 Summing the coordinate equations cancels the symmetric graph
 Laplacian. With a nonconstant on-site potential, the conserved
