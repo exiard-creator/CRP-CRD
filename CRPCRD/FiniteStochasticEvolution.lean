@@ -1605,4 +1605,133 @@ theorem finiteStochasticKernel_invariantProbability_positive_of_stronglyConnecte
   intro i
   exact hreach (hconnected seed i)
 
+
+/-- A finite stochastic kernel has at most one invariant probability
+state when its directed positive-transition graph is strongly
+connected. This does not require reversibility or detailed balance.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+Fin n; two invariant probability states; and directed reachability
+between every ordered pair, with an edge from a to b defined by
+K.weight b a > 0. Strong connectivity supplies strict positivity of
+the reference invariant state; a finite maximum-principle argument
+then forces the ratio of the two invariant states to be constant.
+This is a finite discrete-time result. -/
+theorem finiteStochasticKernel_invariantProbability_unique_of_stronglyConnected
+    {n : ℕ} (K : FiniteStochasticKernel n)
+    (σ ρ : FiniteProbabilityState n)
+    (hσ : finiteStochasticEvolution K σ = σ)
+    (hρ : finiteStochasticEvolution K ρ = ρ)
+    (hconnected : ∀ i j,
+      Relation.ReflTransGen
+        (fun a b : Fin n => 0 < K.weight b a) i j) :
+    ρ = σ := by
+  classical
+  have hσpos :=
+    finiteStochasticKernel_invariantProbability_positive_of_stronglyConnected
+      K σ hσ hconnected
+  let f : Fin n → ℝ := fun i => ρ.population i / σ.population i
+  have hρfixed (i : Fin n) :
+      (∑ j, K.weight i j * ρ.population j) = ρ.population i := by
+    have h := congrArg
+      (fun s : FiniteProbabilityState n => s.population i) hρ
+    simpa only [finiteStochasticEvolution] using h
+  have hσfixed (i : Fin n) :
+      (∑ j, K.weight i j * σ.population j) = σ.population i := by
+    have h := congrArg
+      (fun s : FiniteProbabilityState n => s.population i) hσ
+    simpa only [finiteStochasticEvolution] using h
+  have hn : 0 < n := by
+    rcases Nat.eq_zero_or_pos n with hzero | hpos
+    · subst hzero
+      simp at σ.total_one
+    · exact hpos
+  obtain ⟨root, hroot_mem, hroot_max⟩ :=
+    Finset.exists_max_image Finset.univ
+      (Finset.univ_nonempty_iff.mpr ⟨⟨0, hn⟩⟩) f
+  let M : ℝ := f root
+  have hmax (i : Fin n) : f i ≤ M :=
+    hroot_max i (Finset.mem_univ i)
+  have hlocal {a b : Fin n}
+      (hab : 0 < K.weight b a) (hb : f b = M) :
+      f a = M := by
+    have hρratio (j : Fin n) :
+        ρ.population j = σ.population j * f j := by
+      dsimp [f]
+      field_simp
+    have hsumzero :
+        (∑ j, K.weight b j * σ.population j * (M - f j)) = 0 := by
+      calc
+        (∑ j, K.weight b j * σ.population j * (M - f j)) =
+            M * (∑ j, K.weight b j * σ.population j) -
+              (∑ j, K.weight b j * ρ.population j) := by
+                rw [Finset.sum_sub_distrib]
+                apply Finset.sum_congr rfl
+                intro j hj
+                rw [hρratio]
+                ring
+        _ = M * σ.population b - ρ.population b := by
+              rw [hσfixed b, hρfixed b]
+        _ = 0 := by
+              have hb' : ρ.population b = σ.population b * M := by
+                have := congrArg (fun x : ℝ => x * σ.population b) hb
+                dsimp [f] at this
+                field_simp at this
+                nlinarith
+              rw [hb']
+              ring
+    have hterm_nonneg (j : Fin n) :
+        0 ≤ K.weight b j * σ.population j * (M - f j) :=
+      mul_nonneg
+        (mul_nonneg (K.weight_nonneg b j) (σ.nonneg j))
+        (sub_nonneg.mpr (hmax j))
+    have hterm_le :
+        K.weight b a * σ.population a * (M - f a) ≤ 0 := by
+      calc
+        _ ≤ ∑ j, K.weight b j * σ.population j * (M - f j) := by
+          exact Finset.single_le_sum
+            (fun j hj => hterm_nonneg j) (Finset.mem_univ a)
+        _ = 0 := hsumzero
+    have hfactor : 0 < K.weight b a * σ.population a :=
+      mul_pos hab (hσpos a)
+    have hzero : M - f a = 0 := by
+      by_contra hne
+      have hpos : 0 < M - f a := lt_of_le_of_ne (sub_nonneg.mpr (hmax a)) (Ne.symm hne)
+      nlinarith [hfactor]
+    linarith
+  have hreach : ∀ {i : Fin n},
+      Relation.ReflTransGen
+        (fun a b : Fin n => 0 < K.weight b a) i root →
+      f i = M := by
+    intro i hpath
+    induction hpath with
+    | refl => rfl
+    | tail hpath hstep ih =>
+        exact hlocal hstep ih
+  have hconstant (i : Fin n) : f i = M :=
+    hreach (hconnected i root)
+  have hρeq (i : Fin n) :
+      ρ.population i = M * σ.population i := by
+    have hi := hconstant i
+    dsimp [f] at hi
+    have := (div_eq_iff (ne_of_gt (hσpos i))).1 hi
+    nlinarith
+  have hM : M = 1 := by
+    have hsum : (∑ i, ρ.population i) =
+        M * (∑ i, σ.population i) := by
+      calc
+        (∑ i, ρ.population i) =
+            ∑ i, M * σ.population i := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              exact hρeq i
+        _ = M * (∑ i, σ.population i) := by
+              rw [Finset.mul_sum]
+    rw [ρ.total_one, σ.total_one] at hsum
+    linarith
+  apply finiteProbabilityState_ext
+  intro i
+  rw [hρeq i, hM]
+  ring
+
 end CRPCRD.Omnidirectional
