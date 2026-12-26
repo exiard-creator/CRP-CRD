@@ -177,46 +177,46 @@ def finitePositionScoreCovariance {n : ℕ}
   ∑ i, ρ i * (x i - μ) * (ρ' i / ρ i)
 
 /-- If the finite logarithmic score is exactly linear in centered
-position with slope -λ, the covariance-Fisher product identity is
+position with slope -slope, the covariance-Fisher product identity is
 sharp. This is a finite score-profile statement, not a claim that a
 finite-support density is a Gaussian on ℝ, and it does not supply the
 continuum integration-by-parts identity Cov(x,ρ'/ρ) = -1. -/
 theorem finiteGaussianScore_fisher_equality
-    {n : ℕ} (ρ ρ' x : Fin n → ℝ) (μ λ : ℝ)
+    {n : ℕ} (ρ ρ' x : Fin n → ℝ) (μ slope : ℝ)
     (hρ : ∀ i, 0 < ρ i)
-    (hscore : ∀ i, ρ' i = -λ * (x i - μ) * ρ i) :
+    (hscore : ∀ i, ρ' i = -slope * (x i - μ) * ρ i) :
     (finitePositionScoreCovariance ρ ρ' x μ) ^ 2 =
       finitePositionVariance ρ x μ *
         finiteAmplitudeFisherInformation ρ ρ' := by
   have hcov :
       finitePositionScoreCovariance ρ ρ' x μ =
-        -λ * finitePositionVariance ρ x μ := by
+        -slope * finitePositionVariance ρ x μ := by
     unfold finitePositionScoreCovariance finitePositionVariance
     calc
       (∑ i, ρ i * (x i - μ) * (ρ' i / ρ i)) =
-          ∑ i, -λ * (ρ i * (x i - μ) ^ 2) := by
+          ∑ i, -slope * (ρ i * (x i - μ) ^ 2) := by
             apply Finset.sum_congr rfl
             intro i hi
             rw [hscore i]
             have hne : ρ i ≠ 0 := ne_of_gt (hρ i)
             field_simp
             <;> ring
-      _ = -λ * (∑ i, ρ i * (x i - μ) ^ 2) := by
+      _ = -slope * (∑ i, ρ i * (x i - μ) ^ 2) := by
             rw [Finset.mul_sum]
   have hfish :
       finiteAmplitudeFisherInformation ρ ρ' =
-        λ ^ 2 * finitePositionVariance ρ x μ := by
+        slope ^ 2 * finitePositionVariance ρ x μ := by
     unfold finiteAmplitudeFisherInformation finitePositionVariance
     calc
       (∑ i, (ρ' i) ^ 2 / ρ i) =
-          ∑ i, λ ^ 2 * (ρ i * (x i - μ) ^ 2) := by
+          ∑ i, slope ^ 2 * (ρ i * (x i - μ) ^ 2) := by
             apply Finset.sum_congr rfl
             intro i hi
             rw [hscore i]
             have hne : ρ i ≠ 0 := ne_of_gt (hρ i)
             field_simp
             <;> ring
-      _ = λ ^ 2 * (∑ i, ρ i * (x i - μ) ^ 2) := by
+      _ = slope ^ 2 * (∑ i, ρ i * (x i - μ) ^ 2) := by
             rw [Finset.mul_sum]
   rw [hcov, hfish]
   ring
