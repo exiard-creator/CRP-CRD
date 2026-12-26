@@ -231,15 +231,19 @@ theorem tracelessHermitian_twoByTwo_eq_unique_pauliDirection
   have hrepr : M = pauliDirectionMatrix a := by
     ext i j
     fin_cases i <;> fin_cases j
-    · simp [pauliDirectionMatrix, ha2, h00real]
-    · rw [h01decomp]
-      simp [pauliDirectionMatrix, ha0, ha1]
+    · show M 0 0 = (a 2 : ℂ)
+      rw [ha2, h00real]
+      simp
+    · show M 0 1 = (a 0 : ℂ) - Complex.I * (a 1 : ℂ)
+      rw [h01decomp, ha0, ha1]
+      push_cast
       ring
-    · rw [h10, h01star]
-      simp [pauliDirectionMatrix, ha0, ha1]
+    · show M 1 0 = (a 0 : ℂ) + Complex.I * (a 1 : ℂ)
+      rw [h10, h01star, ha0, ha1]
+      push_cast
       ring
-    · rw [h11eq, h00real]
-      simp [pauliDirectionMatrix, ha2]
+    · show M 1 1 = -(a 2 : ℂ)
+      rw [h11eq, h00real, ha2]
   refine ⟨a, hrepr, ?_⟩
   intro b hb
   have hab : pauliDirectionMatrix a = pauliDirectionMatrix b :=
@@ -266,9 +270,12 @@ theorem tracelessHermitian_twoByTwo_eq_unique_pauliDirection
     linarith
   funext r
   fin_cases r
-  · exact ha0b
-  · exact ha1b
-  · exact ha2b
+  · show b 0 = a 0
+    exact ha0b.symm
+  · show b 1 = a 1
+    exact ha1b.symm
+  · show b 2 = a 2
+    exact ha2b.symm
 
 end
 
