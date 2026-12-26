@@ -1,3 +1,23 @@
+## Theorem 24.1 finite balance-readout clause (2026-12-26)
+
+Added `finiteTheorem24_1_balance_readout_package` to
+`CRPCRD/FiniteTheorem24_1DiscretePackage.lean` for conclusion (a).
+For a real complementary pair `(a, -a)`, the theorem states both that
+the pair is nonzero and that its additive balance readout is zero.
+Its only premise is `a ≠ 0`, exactly the nonzero-pair condition in
+assumption (i); addition is the balance readout specified in
+assumption (ii). No extra mathematical premise is introduced.
+
+This is the finite two-coordinate algebraic readout statement only.
+It does not derive the CRP postulate or claim that every physical zero
+is a cancellation.
+
+**UNVERIFIED:** the new declaration has not yet been checked by the
+Lean 4.19.0 / Mathlib 4.19.0 build. No local build or GitHub Actions
+were run.
+
+---
+
 ## Theorem 24.1 finite discrete gauge-covariance clause (2026-12-26)
 
 Added `finiteTheorem24_1_gauge_covariance_package` to
