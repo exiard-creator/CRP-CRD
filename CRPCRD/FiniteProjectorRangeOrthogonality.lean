@@ -267,4 +267,55 @@ theorem finiteCoordinateProjector_complement_weight_add
   simpa [finiteProjectiveBranchWeight, Q,
     LinearMap.sub_apply, LinearMap.id_apply, hsum] using hreal.symm
 
+
+/-- Coarse-graining any finite subfamily of pairwise orthogonal
+finite-coordinate projectors yields another self-adjoint idempotent
+projector. The selected outcomes need not exhaust the full space.
+
+**Assumptions:** finite outcome and coordinate types; each member is
+a self-adjoint idempotent complex-linear projector; and distinct
+members have zero ordered product. No completeness or state
+normalization assumption is needed. -/
+noncomputable def finiteCoordinateProjector_finite_coarse_graining
+    {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (P : ι → FiniteCoordinateProjector κ) (s : Finset ι)
+    (horthP : ∀ i j, i ≠ j →
+      (P i).map.comp (P j).map = 0) :
+    FiniteCoordinateProjector κ where
+  map := ∑ i ∈ s, (P i).map
+  idempotent := by
+    classical
+    apply LinearMap.ext
+    intro x
+    simp only [LinearMap.sum_apply, map_sum]
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [Finset.sum_eq_single i]
+    · have hid := congrArg
+        (fun L : (κ → ℂ) →ₗ[ℂ] (κ → ℂ) => L x)
+        (P i).idempotent
+      simpa using hid
+    · intro j hj hji
+      have hzero : (P i).map ((P j).map x) = 0 := by
+        have h := congrArg
+          (fun L : (κ → ℂ) →ₗ[ℂ] (κ → ℂ) => L x)
+          (horthP i j (Ne.symm hji))
+        simpa using h
+      exact hzero
+    · intro hnot
+      exact (hnot hi).elim
+  selfAdjoint := by
+    classical
+    intro x y
+    change finiteComplexCoordinateInner
+        ((∑ i ∈ s, (P i).map) x) y =
+      finiteComplexCoordinateInner x
+        ((∑ i ∈ s, (P i).map) y)
+    simp only [finiteComplexCoordinateInner, LinearMap.sum_apply,
+      Finset.sum_apply, star_sum, Finset.sum_mul, Finset.mul_sum]
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro i hi
+    exact (P i).selfAdjoint x y
+
 end CRPCRD
