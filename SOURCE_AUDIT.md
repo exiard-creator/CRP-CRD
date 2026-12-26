@@ -1,3 +1,29 @@
+## §12: 有限重み付きグラフ Schrödinger 作用素の二次形式上界 (2026-12-26)
+
+Added `finiteWeightedGraphP123Schrodinger_quadratic_upper_bound`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. The theorem
+bounds the full finite Schrödinger quadratic form above by
+`(v₁ + 2D) * ‖x‖²`, combining a pointwise upper bound on the
+on-site potential with a weighted-degree upper bound on the graph
+Laplacian. It applies to sparse graphs and nonuniform edge weights.
+
+**Assumptions:** finite vertex type `Fin n`; the graph's existing
+symmetric, nonnegative real couplings; a pointwise potential bound
+`G.potential i ≤ v₁`; an explicit `D ≥ 0`; and the pointwise
+weighted-degree bound `∑ j, G.kappa i j ≤ D`. The field is arbitrary.
+No connectedness, completeness, or positive lower edge-weight bound
+is assumed.
+
+**Scope:** finite-dimensional real quadratic-form upper bound for the
+discrete weighted-graph Schrödinger operator. No infinite-dimensional
+spectral theorem or continuum estimate is claimed.
+
+**UNVERIFIED:** code and this audit entry pushed to `main`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## §12: 有限重み付きグラフ Schrödinger 作用素の二次形式下界 (2026-12-26)
 
 Added `finiteWeightedGraphP123Schrodinger_quadratic_lower_bound`
@@ -18,9 +44,9 @@ the discrete weighted-graph Schrödinger operator. It does not assert
 an infinite-dimensional spectral theorem or a continuum lower-bound
 result.
 
-**UNVERIFIED:** code pushed to `main` in commit `c4c2dc6`.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
-or GitHub Actions were run.
+**VERIFIED:** Muse confirmed commit `9a75244` for
+`CRPCRD.FiniteGraphSchrodingerPropagation` (exit 0, zero errors).
+No local build or GitHub Actions were run.
 
 ---
 
