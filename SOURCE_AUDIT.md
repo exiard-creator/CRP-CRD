@@ -1,3 +1,22 @@
+## Section 8.4 audit reconciliation and finite Lüders addition (2026-12-26)
+
+The stale entries for Theorem 8.19 and Proposition 8.20 have been
+removed from the remaining-gaps list after checking the actual modules:
+the general finite Naimark isometry is in
+`FiniteGeneralNaimarkIsometry.lean`, and the arbitrary finite Kraus
+instrument is in `FiniteGeneralKrausInstrument.lean`. The finite
+non-diagonal affine-effect and POVM results for Theorem 8.17 and
+Corollary 8.18 are also implemented in their dedicated modules.
+These are finite-dimensional formalizations only.
+
+A standalone single-effect Lüders theorem was added to
+`FiniteGeneralMixedInstrument.lean`: for a finite density matrix ρ
+and a positive-semidefinite matrix E, with
+p = Re Tr(Eρ) > 0, it defines (√E ρ √E)/p and states positivity,
+trace-one, and probability-rescaling results. The code is explicitly
+**UNVERIFIED** pending Muse's Lean 4.19.0 build. No local build or
+GitHub Actions were run.
+
 ## Muse-reported proof failures and structural repair (2026-12-26)
 
 Muse built the two target modules at base commit `914c00f` and reported exactly five known errors, with no new or regressed errors:
