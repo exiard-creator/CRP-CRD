@@ -2469,6 +2469,26 @@ theorem finiteQubitPerfectPairingSinglet_component_normSq_zero_or_one
 
 /-- Every nonzero component of an arbitrary paired singlet has
 exactly k zero bits and k one bits. -/
+/-- Every nonzero component of an arbitrary paired singlet has
+exactly k zero bits and k one bits. -/
+/-- Exact support criterion for an arbitrary oriented perfect-pairing
+singlet: a computational-basis coefficient is nonzero exactly when
+the two bits at the paired endpoints differ, for every pair. -/
+theorem finiteQubitPerfectPairingSinglet_ne_zero_iff
+    {k : Nat} (P : FiniteQubitPerfectPairing k)
+    (x : FiniteQubitBitString (2 * k)) :
+    finiteQubitPerfectPairingSinglet P x ≠ 0 ↔
+      ∀ j : Fin k,
+        x (P.indexEquiv (j, 0)) ≠ x (P.indexEquiv (j, 1)) := by
+  rw [finiteQubitPerfectPairingSinglet_eq_relabelled_standard]
+  simpa [finiteQubitVectorRelabel, finiteQubitSiteRelabel,
+    finiteQubitPerfectPairingSiteEquiv_apply] using
+    finiteQubitStandardPairingSinglet_ne_zero_iff k
+      (finiteQubitSiteRelabel (finiteQubitPerfectPairingSiteEquiv P) x)
+
+
+/-- Every nonzero component of an arbitrary paired singlet has
+exactly k zero bits and k one bits. -/
 /-- Exact support criterion for an arbitrary oriented perfect-pairing
 singlet: a computational-basis coefficient is nonzero exactly when
 the two bits at the paired endpoints differ, for every pair. -/
