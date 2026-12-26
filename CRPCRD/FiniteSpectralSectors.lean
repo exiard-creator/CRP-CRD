@@ -553,14 +553,14 @@ theorem finiteModeCoupling_implicitMidpoint_unique
   let d : Fin n → ℝ := fun i => xNext i - yNext i
   have hstep (i : Fin n) :
       d i = τ * finiteModeCoupling V (fun j => d j / 2) i := by
+    have hsub : xNext i - yNext i =
+        τ * (finiteModeCoupling V (fun j => (xNext j + x j) / 2) i -
+          finiteModeCoupling V (fun j => (yNext j + x j) / 2) i) := by
+      linarith [hx i, hy i]
     dsimp [d]
-    rw [hx i, hy i]
+    rw [hsub]
     unfold finiteModeCoupling
-    rw [← mul_sub, ← Finset.sum_sub_distrib]
-    congr 1
-    apply Finset.sum_congr rfl
-    intro j hj
-    ring
+    rw [← Finset.sum_sub_distrib]
   have hzero :
       ∑ i : Fin n, d i * (∑ j : Fin n, V i j * d j) = 0 := by
     have h := finiteModeCoupling_skew_spectralEnergy_derivative_eq_zero
@@ -575,7 +575,7 @@ theorem finiteModeCoupling_implicitMidpoint_unique
     have hrow (i : Fin n) :
         (∑ j : Fin n, V i j * (d j / 2)) =
           (1 / 2 : ℝ) * ∑ j : Fin n, V i j * d j := by
-      rw [← Finset.mul_sum]
+      rw [Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro j hj
       ring
@@ -585,7 +585,7 @@ theorem finiteModeCoupling_implicitMidpoint_unique
           ((1 / 2 : ℝ) * ∑ j : Fin n, V i j * d j)) =
         (1 / 2 : ℝ) *
           ∑ i : Fin n, d i * (∑ j : Fin n, V i j * d j) := by
-            rw [← Finset.mul_sum]
+            rw [Finset.mul_sum]
             apply Finset.sum_congr rfl
             intro i hi
             ring
@@ -602,7 +602,6 @@ theorem finiteModeCoupling_implicitMidpoint_unique
       _ = τ * ∑ i : Fin n, d i *
           finiteModeCoupling V (fun j => d j / 2) i := by
             rw [Finset.mul_sum]
-            apply congrArg
             apply Finset.sum_congr rfl
             intro i hi
             ring
@@ -613,10 +612,12 @@ theorem finiteModeCoupling_implicitMidpoint_unique
     (s := Finset.univ) (f := fun j : Fin n => d j ^ 2)
     (fun j hj => sq_nonneg (d j))
     (Finset.mem_univ i)
-  have hdi : d i ^ 2 = 0 := by nlinarith [hsum, hle]
+  have hdi : d i ^ 2 = 0 := by
+    simp only [] at hle
+    nlinarith [hsum, hle, sq_nonneg (d i)]
   have hdi' : d i = 0 := by nlinarith [hdi]
   dsimp [d] at hdi'
-  linarith
+  linarith [hdi']
 
 
 end CRPCRD.Omnidirectional
