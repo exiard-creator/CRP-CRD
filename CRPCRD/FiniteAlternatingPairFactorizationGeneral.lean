@@ -320,7 +320,7 @@ theorem alternatingPairFactorN_existsUnique_of_diagonal_zero
     simp only [map_add, LinearMap.add_apply] at h
     rw [hzero u, hzero v] at h
     have hsum : R u v + R v u = 0 := by
-      simpa [add_assoc, add_comm, add_left_comm] using h.symm
+      simpa [add_assoc, add_comm, add_left_comm] using h
     calc
       R u v = R u v + 0 := by simp
       _ = R u v + (R v u + -R v u) := by simp
