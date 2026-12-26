@@ -601,4 +601,83 @@ theorem finiteGraphP124_matrixPower_entry_norm_le
       ‖(H ^ m) i j‖ ≤ ‖H ^ m‖ := hentry
       _ ≤ ‖H‖ ^ m := hpow m
 
+
+/-- The real weighted graph Laplacian associated with the coupling
+matrix. The sign convention is positive semidefinite:
+(Lx)_i = ∑ⱼ κᵢⱼ (xᵢ - xⱼ). -/
+def finiteWeightedGraphP123LaplacianAction {n : ℕ}
+    (G : FiniteWeightedGraphP123 n) (x : Fin n → ℝ) :
+    Fin n → ℝ :=
+  fun i => ∑ j, G.kappa i j * (x i - x j)
+
+/-- Exact finite Dirichlet-energy identity for the weighted graph
+Laplacian. Symmetry of the couplings is essential for pairing the
+(i,j) and (j,i) contributions. -/
+theorem finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (x : Fin n → ℝ) :
+    (∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i) =
+      (1 / 2 : ℝ) *
+        ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+  classical
+  let q : ℝ := ∑ i, x i *
+    finiteWeightedGraphP123LaplacianAction G x i
+  let t₁ : ℝ := ∑ i, ∑ j,
+    G.kappa i j * (x i - x j) * x i
+  let t₂ : ℝ := ∑ i, ∑ j,
+    G.kappa i j * (x i - x j) * x j
+  have hq : q = t₁ := by
+    dsimp [q, t₁, finiteWeightedGraphP123LaplacianAction]
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  have hswap : t₂ = -t₁ := by
+    dsimp [t₁, t₂]
+    calc
+      (∑ i, ∑ j, G.kappa i j * (x i - x j) * x j)
+          = ∑ j, ∑ i, G.kappa i j * (x i - x j) * x j :=
+            Finset.sum_comm
+      _ = ∑ i, ∑ j, G.kappa i j * (x j - x i) * x i := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            apply Finset.sum_congr rfl
+            intro j hj
+            rw [G.kappa_symm]
+            ring
+      _ = - ∑ i, ∑ j, G.kappa i j * (x i - x j) * x i := by
+            simp_rw [show ∀ i j,
+              G.kappa i j * (x j - x i) * x i =
+                -(G.kappa i j * (x i - x j) * x i) from
+              fun i j => by ring]
+            simp
+  have henergy : (∑ i, ∑ j,
+      G.kappa i j * (x i - x j) ^ 2) = t₁ - t₂ := by
+    dsimp [t₁, t₂]
+    apply Finset.sum_congr rfl
+    intro i hi
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  change q = (1 / 2 : ℝ) *
+    (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2)
+  rw [hq, henergy, hswap]
+  ring
+
+/-- Nonnegativity of the finite weighted graph Dirichlet energy.
+Only symmetric, nonnegative edge weights are required; no connectedness
+or positive lower bound on individual edges is assumed. -/
+theorem finiteWeightedGraphP123Laplacian_energy_nonneg
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (x : Fin n → ℝ) :
+    0 ≤ ∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i := by
+  rw [finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy]
+  apply mul_nonneg (by norm_num)
+  apply Finset.sum_nonneg
+  intro i hi
+  apply Finset.sum_nonneg
+  intro j hj
+  exact mul_nonneg (G.kappa_nonneg i j) (sq_nonneg (x i - x j))
+
+
 end CRPCRD
