@@ -5474,3 +5474,22 @@ was applied at `9f1df27`. Muse then identified the missing finite
 product-sum expansion and index-sum exchange; its verified full proof
 was applied at `1760501`. Awaiting Muse's Lean 4.19.0 / Mathlib 4.19.0
 rebuild. No local build or GitHub Actions were run.
+
+
+## Theorem 9.4: uniqueness of the finite implicit-midpoint update (2026-12-26)
+
+Added `finiteModeCoupling_implicitMidpoint_unique` to
+`CRPCRD/FiniteSpectralSectors.lean`. For a fixed initial finite mode
+state, if two candidate next states both satisfy the same implicit-
+midpoint equation for a skew-symmetric real coupling matrix, then the
+two next states are equal. The proof uses cancellation of the
+skew-symmetric quadratic form. No spectral block-diagonality, positivity
+of spectral weights, or restriction on the real step size is required.
+
+This establishes uniqueness conditional on a solution satisfying the
+update equation; it does not establish existence or provide a numerical
+solver. The result is finite-dimensional and discrete-time, and does
+not prove a continuum evolution theorem.
+
+**UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0
+build is pending. No local build or GitHub Actions were run.
