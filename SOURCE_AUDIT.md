@@ -1,3 +1,29 @@
+## Proposition 16.3: finite projector-outcome coarse-graining (2026-12-26)
+
+Added `finiteCoordinateProjector_coarse_graining_weight` to
+`CRPCRD/FiniteProjectorRangeOrthogonality.lean`. For any selected
+finite subset of a pairwise orthogonal family of finite-coordinate
+projectors, the squared-amplitude weight of the sum of the selected
+branches equals the sum of their individual Born weights. This is the
+finite coarse-graining law for projective outcomes.
+
+**Assumptions:** finite outcome and coordinate types; each member is
+a self-adjoint idempotent complex-linear projector (as encoded by
+`FiniteCoordinateProjector`); distinct projectors have zero product;
+and an arbitrary input vector. The input need not be normalized, and
+the full projector family need not be complete.
+
+**Scope:** finite complex coordinate spaces and finite projective
+outcomes only. This does not establish the corresponding statement
+for arbitrary Hilbert spaces, continuous-spectrum observables, or
+infinite outcome families.
+
+**UNVERIFIED:** code pushed to `main` in commit `b813d09`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## §8: 有限 multi-Kraus 選択的操作の一般正半定値入力に対するトレース非増加性 (2026-12-26)
 
 Added `finiteGeneralKrausInstrumentSelectiveTrace_le` to
