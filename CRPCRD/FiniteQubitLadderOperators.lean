@@ -3498,6 +3498,27 @@ theorem finiteQubitPerfectPairingNoncrossing_partner_eq_of_DyckWord_eq
       _ = finiteQubitPerfectPairingPartner Q i := hQinv.symm
 
 
+/-- For noncrossing perfect pairings, equality of the full
+Dyck-prefix profiles determines the partner involution. The profile
+first determines the binary Dyck word; noncrossing then forces the
+same stack matching. This is uniqueness of the unlabelled matching,
+not equality of auxiliary pair labels or endpoint-orientation data.
+UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0 build. -/
+theorem finiteQubitPerfectPairingNoncrossing_partner_eq_of_profile_eq
+    {k : Nat} (P Q : FiniteQubitPerfectPairing k)
+    (hncP : finiteQubitPerfectPairingNoncrossing P)
+    (hncQ : finiteQubitPerfectPairingNoncrossing Q)
+    (hprofile :
+      finiteQubitPerfectPairingDyckPrefixProfile P =
+        finiteQubitPerfectPairingDyckPrefixProfile Q) :
+    ∀ i : Fin (2 * k),
+      finiteQubitPerfectPairingPartner P i =
+        finiteQubitPerfectPairingPartner Q i := by
+  have hword :=
+    finiteQubitPerfectPairingDyckWord_eq_of_profile_eq P Q hprofile
+  exact finiteQubitPerfectPairingNoncrossing_partner_eq_of_DyckWord_eq
+    P Q hncP hncQ hword
+
 /-- A finite linear relation among paired singlets with distinct
 Dyck-prefix profiles has all coefficients zero. -/
 theorem finiteQubitPerfectPairingSinglet_relation_zero_of_profiles_injective
