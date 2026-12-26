@@ -1568,7 +1568,7 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_unique
   have hle : d i ≤ 0 := by linarith [hneg i]
   have hge : 0 ≤ d i := hpos i
   dsimp [d] at hle hge
-  linarith
+  linarith [hpos i, hneg i]
 
 /-- Exact energy balance for a solution of the shifted finite
 weighted-graph resolvent equation. Pairing the equation
