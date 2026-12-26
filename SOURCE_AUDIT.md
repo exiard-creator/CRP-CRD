@@ -4021,3 +4021,38 @@ or any infinite-dimensional result.
 The new Lean declaration is **UNVERIFIED** pending the user's Lean 4.19.0 /
 Mathlib 4.19.0 build. The audit reconciliation is a source inspection,
 not a build verification. No GitHub Actions were run.
+
+
+## Follow-up source reconciliation and finite Hermiticity result (2026-12-26)
+
+A further declaration-level inspection corrects two overly broad
+"remaining" labels in the preceding reconciliation:
+
+- **Proposition 8.23 rank-one finite classification:** this finite part
+  is already implemented in `FinitePointerSpectrumBroadcast.lean`.
+  The declarations `finiteProductPointer_rankOne_offDiagonal_zero`,
+  `finiteProductPointer_rankOne_support_subsingleton`, and
+  `finiteProductPointer_rankOne_exists_unique_coordinate` show that a
+  normalized rank-one pointer vector satisfying the finite commutant
+  condition has exactly one nonzero coordinate. The arbitrary
+  bounded-operator spectral theorem is not inferred from this result.
+- **Proposition 8.23 controlled evolution:** the file contains finite
+  controlled-evolution data and the block-diagonal matrix, but the
+  conditional exponential formula is a structure field (an input
+  premise), not derived by a new theorem in this module. The finite
+  derivation of that formula remains open; no continuous functional
+  calculus claim is made.
+
+### New finite self-contained result — Hermiticity of branch overlaps
+
+`FiniteMultiBranchDecoherence.lean` now proves conjugate symmetry of
+the finite apparatus-overlap kernel and Hermiticity of the resulting
+finite reduced branch matrix:
+`finiteMultiBranchApparatusOverlap_conj_symm` and
+`finiteMultiBranchReducedEntry_conj_symm`. These are finite-sum
+identities for the explicitly defined pure-branch partial-trace model.
+They do not prove a general mixed-state partial trace or an
+infinite-dimensional trace-class result.
+
+The new declarations are **UNVERIFIED** pending the user's Lean 4.19.0 /
+Mathlib 4.19.0 build. No GitHub Actions were run.
