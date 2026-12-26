@@ -177,6 +177,7 @@ theorem finiteCurvatureEnergy_explicitEuler_le
     D η coupling hη curvature source
   have hscaled := mul_le_mul_of_nonneg_left hpair
     (show 0 ≤ 2 * τ by positivity)
-  nlinarith
+  field_simp at hscaled ⊢
+  linarith
 
 end CRPCRD
