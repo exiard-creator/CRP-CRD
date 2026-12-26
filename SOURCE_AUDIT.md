@@ -9936,3 +9936,15 @@ A second proof refinement makes the endpoint L¹ estimate explicitly
 use nonnegativity of both probability states when simplifying
 `abs_sub_le`. Code refinement commit: `0304b8e`. **UNVERIFIED**
 pending Muse's Lean 4.19.0 build.
+
+
+### Muse-reported Cesàro drift proof correction (2026-12-27)
+
+After Muse reported failures at lines 437 and 453 on code commit
+`b7a72c6`, revised the telescoping proof to establish
+`htel_all` for every horizon by induction before specializing to
+`m`. Also applied the three-argument `abs_sub_le` form with
+zero as the middle term, then simplified using endpoint
+nonnegativity. The theorem statement and assumptions are unchanged.
+Code correction commit: `cbccf91`. **UNVERIFIED** pending Muse's
+Lean 4.19.0 / Mathlib 4.19.0 build.
