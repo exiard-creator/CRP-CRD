@@ -2403,7 +2403,10 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_dirichlet_energy_bound
     exact Finset.sum_nonneg fun i hi => sq_nonneg (f i)
   have hE : 0 ≤ E := by
     dsimp [E]
-    positivity
+    apply mul_nonneg (by norm_num)
+    exact Finset.sum_nonneg fun i _ =>
+      Finset.sum_nonneg fun j _ =>
+        mul_nonneg (G.kappa_nonneg i j) (sq_nonneg _)
   have hV : ∀ i : Fin n, μ - c ≤ G.potential i := by
     intro i
     linarith [hcoercive i]
