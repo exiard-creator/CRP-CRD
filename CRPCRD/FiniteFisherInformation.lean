@@ -69,6 +69,37 @@ theorem finiteAmplitudeFisherInformation_nonneg
   intro i hi
   exact div_nonneg (sq_nonneg _) (le_of_lt (hρ i))
 
+
+/-- The finite amplitude Fisher information vanishes exactly when
+the density derivative vanishes at every coordinate. Strict positivity
+of the density weights rules out cancellation between nonzero
+coordinate contributions. -/
+theorem finiteAmplitudeFisherInformation_eq_zero_iff
+    {n : ℕ} (ρ ρ' : Fin n → ℝ)
+    (hρ : ∀ i, 0 < ρ i) :
+    finiteAmplitudeFisherInformation ρ ρ' = 0 ↔
+      ∀ i, ρ' i = 0 := by
+  constructor
+  · intro hzero i
+    have hnonneg : ∀ j, 0 ≤ (ρ' j) ^ 2 / ρ j := by
+      intro j
+      exact div_nonneg (sq_nonneg _) (le_of_lt (hρ j))
+    have hle :
+        (ρ' i) ^ 2 / ρ i ≤
+          ∑ j, (ρ' j) ^ 2 / ρ j :=
+      Finset.single_le_sum
+        (fun j hj => hnonneg j) (Finset.mem_univ i)
+    have hterm : (ρ' i) ^ 2 / ρ i = 0 :=
+      le_antisymm (by simpa [finiteAmplitudeFisherInformation, hzero] using hle)
+        (hnonneg i)
+    have hnum : (ρ' i) ^ 2 = 0 := by
+      rcases (div_eq_zero_iff).mp hterm with h | h
+      · exact h
+      · exact False.elim ((ne_of_gt (hρ i)) h)
+    nlinarith
+  · intro hzero
+    simp [finiteAmplitudeFisherInformation, hzero]
+
 /-- The weighted local momentum second moment decomposes into the
 phase-gradient second moment plus the amplitude Fisher term. -/
 theorem finiteMomentumSecondMoment_decomposition
