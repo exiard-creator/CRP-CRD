@@ -676,4 +676,91 @@ theorem finiteStochasticEvolutionNonautonomousIterate_l1_pairwise_geometric_cont
           rw [pow_succ]
           ring
 
+
+/-- A time-dependent Doeblin minorization gives a product-form
+contraction bound for a nonautonomous finite stochastic evolution.
+The lower bound may vary from step to step; the accumulated factor is
+the product of the individual one-step contraction factors.
+
+**Assumptions:** a fixed finite state space; at each time m a
+nonnegative column-stochastic kernel K m; a sequence ε m > 0 with
+ε m ≤ K m.weight i j for every pair of states; n * ε m ≤ 1 and
+0 < n * ε m at every step; and two arbitrary finite probability
+initial states. -/
+theorem finiteStochasticEvolutionNonautonomousIterate_l1_time_dependent_geometric_contraction
+    {n : ℕ} (K : ℕ → FiniteStochasticKernel n)
+    (ε : ℕ → ℝ)
+    (hε : ∀ m, 0 < ε m)
+    (hlower : ∀ m i j, ε m ≤ (K m).weight i j)
+    (hεmass : ∀ m, (n : ℝ) * ε m ≤ 1)
+    (hεtotal : ∀ m, 0 < (n : ℝ) * ε m)
+    (ρ σ : FiniteProbabilityState n) (m : ℕ) :
+    (∑ i, |(finiteStochasticEvolutionNonautonomousIterate K m ρ).population i -
+        (finiteStochasticEvolutionNonautonomousIterate K m σ).population i|) ≤
+      (∏ r ∈ Finset.range m, (1 - (n : ℝ) * ε r)) *
+        (∑ j, |ρ.population j - σ.population j|) := by
+  induction m with
+  | zero =>
+      simp [finiteStochasticEvolutionNonautonomousIterate]
+  | succ m ih =>
+      let τ := finiteStochasticEvolutionNonautonomousIterate K m ρ
+      let υ := finiteStochasticEvolutionNonautonomousIterate K m σ
+      have hzero : ∑ j, (τ.population j - υ.population j) = 0 := by
+        rw [Finset.sum_sub_distrib, τ.total_one, υ.total_one]
+        ring
+      have hτi (i : Fin n) :
+          (∑ j, (K m).weight i j * τ.population j) =
+            (finiteStochasticEvolution (K m) τ).population i := rfl
+      have hυi (i : Fin n) :
+          (∑ j, (K m).weight i j * υ.population j) =
+            (finiteStochasticEvolution (K m) υ).population i := rfl
+      have hcontract :=
+        finiteStochasticKernel_l1_zeroMass_strict_contraction
+          (K m) (ε m) (hε m) (hlower m) (hεmass m)
+          (fun j => τ.population j - υ.population j) hzero
+      have heq :
+          (∑ i, |∑ j, (K m).weight i j *
+              (τ.population j - υ.population j)|) =
+            ∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+              (finiteStochasticEvolution (K m) υ).population i| := by
+        calc
+          (∑ i, |∑ j, (K m).weight i j *
+              (τ.population j - υ.population j)|) =
+              ∑ i, |(∑ j, (K m).weight i j * τ.population j) -
+                (∑ j, (K m).weight i j * υ.population j)| := by
+                  apply Finset.sum_congr rfl
+                  intro i _
+                  congr 1
+                  rw [← Finset.sum_sub_distrib]
+                  apply Finset.sum_congr rfl
+                  intro j _
+                  ring
+          _ = ∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+                (finiteStochasticEvolution (K m) υ).population i| := by
+                apply Finset.sum_congr rfl
+                intro i _
+                rw [hτi i, hυi i]
+      rw [heq] at hcontract
+      have hq : 0 ≤ 1 - (n : ℝ) * ε m :=
+        sub_nonneg.mpr (hεmass m)
+      change
+        (∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+          (finiteStochasticEvolution (K m) υ).population i|) ≤
+        (∏ r ∈ Finset.range (m + 1), (1 - (n : ℝ) * ε r)) *
+          (∑ j, |ρ.population j - σ.population j|)
+      calc
+        (∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+            (finiteStochasticEvolution (K m) υ).population i|) ≤
+            (1 - (n : ℝ) * ε m) *
+              (∑ j, |τ.population j - υ.population j|) :=
+          hcontract
+        _ ≤ (1 - (n : ℝ) * ε m) *
+              ((∏ r ∈ Finset.range m, (1 - (n : ℝ) * ε r)) *
+                (∑ j, |ρ.population j - σ.population j|)) :=
+          mul_le_mul_of_nonneg_left ih hq
+        _ = (∏ r ∈ Finset.range (m + 1), (1 - (n : ℝ) * ε r)) *
+              (∑ j, |ρ.population j - σ.population j|) := by
+          rw [Finset.prod_range_succ]
+          ring
+
 end CRPCRD.Omnidirectional
