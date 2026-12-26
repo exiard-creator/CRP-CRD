@@ -52,10 +52,12 @@ theorem finiteCoordinateProjector_comp_eq_zero_iff_range_orthogonal
     funext i
     have hcoord :
         finiteComplexCoordinateInner
-          (finiteCoordinateBasisVector i) (P.map (Q.map y)) = 0 := by
+          (finiteCoordinateBasisVector i)
+          (P.map (Q.map (finiteCoordinateBasisVector y))) = 0 := by
       rw [← P.selfAdjoint]
-      exact h (finiteCoordinateBasisVector i) (Q.map y)
+      exact h (finiteCoordinateBasisVector i)
+        (Q.map (finiteCoordinateBasisVector y))
     rw [finiteComplexCoordinateInner_basis_left] at hcoord
-    exact hcoord
+    simpa [finiteCoordinateBasisVector] using hcoord
 
 end CRPCRD
