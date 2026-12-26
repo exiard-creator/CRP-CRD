@@ -1199,6 +1199,50 @@ theorem finiteWeightedGraphP123Laplacian_star_pinned_coercivity
 
 
 
+/-- A finite mean-zero coercivity estimate on a sparse weighted graph
+from a single uniformly positive anchor star. The star condition
+controls deviations from the anchor; the mean-zero condition then
+controls the Euclidean norm. No lower bound on non-star edges or
+completeness assumption is needed. -/
+theorem finiteWeightedGraphP123Laplacian_star_meanZero_coercivity
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (κ₀ : ℝ) (hκ₀ : 0 < κ₀)
+    (a : Fin n)
+    (hstar : ∀ i : Fin n, i ≠ a → κ₀ ≤ G.kappa i a)
+    (x : Fin n → ℝ) (hsum : ∑ i, x i = 0) :
+    (κ₀ / 2) * (∑ i, (x i) ^ 2) ≤
+      ∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i := by
+  have hcross : ∑ i, x i * x a = 0 := by
+    rw [← Finset.sum_mul, hsum]
+    simp
+  have hconstant :
+      (∑ i : Fin n, (x a) ^ 2) =
+        (Fintype.card (Fin n) : ℝ) * (x a) ^ 2 := by
+    simp
+  have hvariance :
+      (∑ i, (x i - x a) ^ 2) =
+        (∑ i, (x i) ^ 2) +
+          (Fintype.card (Fin n) : ℝ) * (x a) ^ 2 := by
+    have hexp : (∑ i, (x i - x a) ^ 2) =
+        ∑ i, ((x i) ^ 2 - 2 * (x i * x a) + (x a) ^ 2) := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      ring
+    rw [hexp, Finset.sum_add_distrib, Finset.sum_sub_distrib,
+      ← Finset.mul_sum, hcross, hconstant]
+    ring
+  have hnorm_le :
+      (∑ i, (x i) ^ 2) ≤ ∑ i, (x i - x a) ^ 2 := by
+    rw [hvariance]
+    nlinarith [sq_nonneg (x a)]
+  have hpinned :=
+    finiteWeightedGraphP123Laplacian_star_pinned_coercivity
+      G κ₀ hκ₀ a hstar x
+  exact le_trans
+    (mul_le_mul_of_nonneg_left hnorm_le (by positivity))
+    hpinned
+
+
 
 /-- A finite Poincare-type spectral-gap estimate for a complete
 weighted graph. Under a uniform positive lower bound on every
