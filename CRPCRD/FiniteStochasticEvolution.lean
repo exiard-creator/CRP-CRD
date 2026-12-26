@@ -492,4 +492,91 @@ theorem finiteStochasticEvolutionIterate_l1_geometric_bound
           rw [pow_succ]
           ring
 
+
+/-- Two arbitrary initial probability states lose their initial
+distinguishability at a geometric rate under repeated application of
+the same uniformly positive finite stochastic kernel.
+
+Unlike the convergence-to-a-stationary-state estimate, this pairwise
+bound does not assume or select an invariant state. It compares any
+two initial distributions directly.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel, a
+uniform entrywise lower bound ε > 0, n * ε ≤ 1, and 0 < n * ε.
+Both initial states are finite probability states. -/
+theorem finiteStochasticEvolutionIterate_l1_pairwise_geometric_contraction
+    {n : ℕ} (K : FiniteStochasticKernel n) (ε : ℝ)
+    (hε : 0 < ε)
+    (hlower : ∀ i j, ε ≤ K.weight i j)
+    (hεmass : (n : ℝ) * ε ≤ 1)
+    (hεtotal : 0 < (n : ℝ) * ε)
+    (ρ σ : FiniteProbabilityState n) (m : ℕ) :
+    (∑ i, |(finiteStochasticEvolutionIterate K m ρ).population i -
+        (finiteStochasticEvolutionIterate K m σ).population i|) ≤
+      (1 - (n : ℝ) * ε) ^ m *
+        (∑ j, |ρ.population j - σ.population j|) := by
+  have hq : 0 ≤ 1 - (n : ℝ) * ε := by
+    exact sub_nonneg.mpr hεmass
+  induction m with
+  | zero =>
+      simp [finiteStochasticEvolutionIterate]
+  | succ m ih =>
+      let τ := finiteStochasticEvolutionIterate K m ρ
+      let υ := finiteStochasticEvolutionIterate K m σ
+      have hzero : ∑ j, (τ.population j - υ.population j) = 0 := by
+        rw [Finset.sum_sub_distrib, τ.total_one, υ.total_one]
+        ring
+      have hτi (i : Fin n) :
+          (∑ j, K.weight i j * τ.population j) =
+            (finiteStochasticEvolution K τ).population i := rfl
+      have hυi (i : Fin n) :
+          (∑ j, K.weight i j * υ.population j) =
+            (finiteStochasticEvolution K υ).population i := rfl
+      have hcontract :=
+        finiteStochasticKernel_l1_zeroMass_strict_contraction
+          K ε hε hlower hεmass
+          (fun j => τ.population j - υ.population j) hzero
+      have heq :
+          (∑ i, |∑ j, K.weight i j *
+              (τ.population j - υ.population j)|) =
+            ∑ i, |(finiteStochasticEvolution K τ).population i -
+              (finiteStochasticEvolution K υ).population i| := by
+        calc
+          (∑ i, |∑ j, K.weight i j *
+              (τ.population j - υ.population j)|) =
+              ∑ i, |(∑ j, K.weight i j * τ.population j) -
+                (∑ j, K.weight i j * υ.population j)| := by
+                  apply Finset.sum_congr rfl
+                  intro i _
+                  congr 1
+                  rw [← Finset.sum_sub_distrib]
+                  apply Finset.sum_congr rfl
+                  intro j _
+                  ring
+          _ = ∑ i, |(finiteStochasticEvolution K τ).population i -
+                (finiteStochasticEvolution K υ).population i| := by
+                apply Finset.sum_congr rfl
+                intro i _
+                rw [hτi i, hυi i]
+      rw [heq] at hcontract
+      change
+        (∑ i, |(finiteStochasticEvolution K τ).population i -
+          (finiteStochasticEvolution K υ).population i|) ≤
+        (1 - (n : ℝ) * ε) ^ (m + 1) *
+          (∑ j, |ρ.population j - σ.population j|)
+      calc
+        (∑ i, |(finiteStochasticEvolution K τ).population i -
+            (finiteStochasticEvolution K υ).population i|) ≤
+            (1 - (n : ℝ) * ε) *
+              (∑ j, |τ.population j - υ.population j|) :=
+          hcontract
+        _ ≤ (1 - (n : ℝ) * ε) *
+              ((1 - (n : ℝ) * ε) ^ m *
+                (∑ j, |ρ.population j - σ.population j|)) :=
+          mul_le_mul_of_nonneg_left ih hq
+        _ = (1 - (n : ℝ) * ε) ^ (m + 1) *
+              (∑ j, |ρ.population j - σ.population j|) := by
+          rw [pow_succ]
+          ring
+
 end CRPCRD.Omnidirectional
