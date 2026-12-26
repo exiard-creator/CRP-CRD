@@ -9836,3 +9836,33 @@ found.
 `CRPCRD.FiniteStochasticEvolution` with exit 0 and zero errors,
 and the full repository build succeeded. No local build or GitHub
 Actions were run.
+
+
+## 強連結な有限確率核の不変確率状態の一意性（非可逆版） (2026-12-27)
+
+Added `finiteStochasticKernel_invariantProbability_unique_of_stronglyConnected`
+to `CRPCRD/FiniteStochasticEvolution.lean`. It proves uniqueness
+of an invariant probability state for a finite strongly connected
+directed transition graph without detailed balance or reversibility.
+The proof obtains strict positivity of one invariant state from the
+previously verified reachability result, then applies a finite
+maximum-principle argument to the ratio of two invariant states.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+`Fin n`; two invariant probability states; and directed reachability
+between every ordered pair, with an edge from a to b defined by
+`K.weight b a > 0`. No reversibility, detailed balance, self-loop,
+or aperiodicity assumption is made. This is a finite discrete-time
+statement.
+
+**Duplicate check:** inspected all invariant-probability uniqueness
+declarations in `FiniteStochasticEvolution.lean` and searched the
+exact proposed name and semantic variants. The existing uniform
+minorization theorem requires every transition entry to have a
+positive lower bound; the existing connected-support uniqueness
+theorem requires detailed balance. No nonreversible strongly
+connected uniqueness theorem was found.
+
+**UNVERIFIED:** code commit `298e188` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
+pending. No local build or GitHub Actions were run.
