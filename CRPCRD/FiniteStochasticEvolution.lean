@@ -1546,4 +1546,63 @@ theorem finiteStochasticKernelDetailedBalance_invariantProbability_unique_of_con
   rw [hρeq i, hc_one]
   ring
 
+
+/-- Every coordinate of an invariant probability state is strictly
+positive when the directed positive-transition graph of a finite
+column-stochastic kernel is strongly connected.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+Fin n; an invariant probability state; and directed reachability
+between every ordered pair, where an edge from a to b means
+K.weight b a > 0. No reversibility, detailed balance, self-loop,
+or a priori strict-positivity assumption on the invariant state is
+required. This is a finite discrete-time result. -/
+theorem finiteStochasticKernel_invariantProbability_positive_of_stronglyConnected
+    {n : ℕ} (K : FiniteStochasticKernel n)
+    (ρ : FiniteProbabilityState n)
+    (hρ : finiteStochasticEvolution K ρ = ρ)
+    (hconnected : ∀ i j,
+      Relation.ReflTransGen
+        (fun a b : Fin n => 0 < K.weight b a) i j) :
+    ∀ i, 0 < ρ.population i := by
+  have hfixed (i : Fin n) :
+      (∑ j, K.weight i j * ρ.population j) = ρ.population i := by
+    have h := congrArg
+      (fun s : FiniteProbabilityState n => s.population i) hρ
+    simpa only [finiteStochasticEvolution] using h
+  have hseed : ∃ i, 0 < ρ.population i := by
+    by_contra hnone
+    push_neg at hnone
+    have hzero : ∀ i, ρ.population i = 0 := by
+      intro i
+      exact le_antisymm (hnone i) (ρ.nonneg i)
+    have hsum : (∑ i, ρ.population i) = 0 := by
+      simp [hzero]
+    linarith [ρ.total_one]
+  obtain ⟨seed, hseed⟩ := hseed
+  have hstep {a b : Fin n}
+      (hab : 0 < K.weight b a) (ha : 0 < ρ.population a) :
+      0 < ρ.population b := by
+    have hterm : 0 < K.weight b a * ρ.population a :=
+      mul_pos hab ha
+    have hle :
+        K.weight b a * ρ.population a ≤
+          ∑ j, K.weight b j * ρ.population j := by
+      exact Finset.single_le_sum
+        (fun j hj =>
+          mul_nonneg (K.weight_nonneg b j) (ρ.nonneg j))
+        (Finset.mem_univ a)
+    rw [hfixed b] at hle
+    exact lt_of_lt_of_le hterm hle
+  have hreach : ∀ {b : Fin n},
+      Relation.ReflTransGen
+        (fun a b : Fin n => 0 < K.weight b a) seed b →
+      0 < ρ.population b := by
+    intro b hpath
+    induction hpath with
+    | refl => exact hseed
+    | tail hpath hab ih => exact hstep hab ih
+  intro i
+  exact hreach (hconnected seed i)
+
 end CRPCRD.Omnidirectional
