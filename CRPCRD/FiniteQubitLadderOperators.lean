@@ -5419,18 +5419,14 @@ theorem finiteQubitDyckWordType_toPerfectPairing_leftEndpoints_eq_uPositions
             (j, (0 : Fin 2))) =
       {i : Fin (2 * k) |
         i.val ∈ finiteQubitDyckWordUPositions w.1} := by
+  obtain ⟨w, hw⟩ := w
+  subst hw
   classical
-  let p : FiniteQubitDyckPairingPlan w.1 :=
-    Classical.choice (finiteQubitDyckWord_exists_pairingPlan w.1)
+  let p : FiniteQubitDyckPairingPlan w :=
+    Classical.choice (finiteQubitDyckWord_exists_pairingPlan w)
   have hleft :=
     finiteQubitDyckPairingPlan_toPerfectPairing_leftEndpoints_eq_uPositions p
-  have hcast :
-      finiteQubitDyckWordType_toPerfectPairing k w =
-        cast (congrArg FiniteQubitPerfectPairing w.2)
-          (finiteQubitDyckPairingPlan_toPerfectPairing p) := by
-    rfl
-  rw [hcast]
-  simpa [p] using hleft
+  simpa [p, finiteQubitDyckWordType_toPerfectPairing] using hleft
 
 
 /-! ### Catalan count versus the concrete invariant-subspace dimension
