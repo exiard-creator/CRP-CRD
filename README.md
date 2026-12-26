@@ -1727,10 +1727,10 @@ FiniteTensorCompositionUniversalProperty.lean adds a finite-dimensional surjecti
 
 - `FiniteOrthogonalVectorPythagoras.lean` proves the finite-family
   Pythagorean squared-norm identity for pairwise orthogonal complex
-  coordinate vectors, corresponding to the vector-norm clause of
-  Proposition 16.3, equation (169), PDF p.38. The equivalence between
-  zero products of self-adjoint projectors and orthogonality of their
-  ranges is still open.
+  coordinate vectors, corresponding to Proposition 16.3, equation
+  (169), PDF p.38. `FiniteProjectorRangeOrthogonality.lean` now also
+  proves that two finite self-adjoint idempotent projectors have zero
+  product exactly when their actual linear-map ranges are orthogonal.
 - `SingletCorrelation.lean` proves the one-qubit Pauli product formula
   \(\sigma(a)\sigma(b)=(a\cdot b)I+i\sigma(a\times b)\), the
   algebraic identity used in Proposition 16.4, PDF p.39. The converse
