@@ -1,3 +1,34 @@
+## 有限可逆確率核の後退作用素に対する重み付き L² 縮小性 (2026-12-27)
+
+Added `finiteStochasticKernelDetailedBalance_backward_l2_contraction`
+to `CRPCRD/FiniteStochasticEvolution.lean`. It proves that the
+backward observable action of a finite reversible column-stochastic
+kernel is contractive in the weighted L² seminorm. The proof uses
+finite Jensen variance and the stationarity identity derived from
+detailed balance.
+
+**Assumptions:** finite state space `Fin n`; the existing
+nonnegative column-stochastic kernel; an arbitrary pointwise
+nonnegative real reference weight `π`; and detailed balance
+`πⱼ Kᵢⱼ = πᵢ Kⱼᵢ`. No normalization or strict positivity of `π`,
+irreducibility, or aperiodicity is assumed. The result is finite
+and discrete only.
+
+**Duplicate check:** searched the exact proposed declaration name
+and semantic variants for weighted L² contraction of the backward
+finite Markov operator under an invariant/reversible reference
+measure. No equivalent declaration was found. The existing
+Dirichlet-form identity gives the quadratic form of `I-P`, while
+the existing L¹ results concern a different norm; neither states
+this weighted L² contraction.
+
+**UNVERIFIED:** implementation commits `e9c3643` and `83e8e37`
+and this audit update are pushed to `main`. Muse's Lean 4.19.0 /
+Mathlib 4.19.0 build is pending. No local build or GitHub Actions
+were run.
+
+---
+
 ## coarse-grained fragment readout proof correction (2026-12-27)
 
 Muse reported two errors in the final case split of
@@ -9464,8 +9495,9 @@ No local build or GitHub Actions were run.
 Replaced the scalar-factor extraction step in
 `finiteStochasticEvolutionNonautonomousIterate_l1_exponential_contraction`
 with the finite-sum negation and scalar-sum identities. The theorem
-statement and assumptions are unchanged. **UNVERIFIED** pending Muse's
-rebuild; no local build or GitHub Actions were run.
+statement and assumptions are unchanged. **VERIFIED:** Muse later
+confirmed the target module and full repository build succeeded
+(exit 0, zero errors) for descendant commit `237acc5`.
 
 
 ## 有限確率核の detailed balance と重み付き自己共役性の同値 (2026-12-27)
@@ -9552,6 +9584,7 @@ declaration was found. The existing graph Schrödinger energy
 identities concern weighted graph Laplacians, not the detailed-
 balance observable form of a column-stochastic kernel.
 
-**UNVERIFIED:** code commit `4163b98` and this audit entry are
-pushed to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
-pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed descendant commit `237acc5` passed
+`CRPCRD.FiniteStochasticEvolution` with exit 0 and zero errors,
+and the full repository build succeeded. No local build or GitHub
+Actions were run.
