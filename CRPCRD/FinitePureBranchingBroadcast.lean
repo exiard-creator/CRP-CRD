@@ -475,9 +475,14 @@ theorem finiteMixedBranchWeight_sum_eq_one
   simp only [finiteMixedBranchWeight]
   rw [Finset.sum_comm]
   calc
-    (∑ ℓ, M.weight ℓ *
-        ∑ k, Complex.normSq ((M.component ℓ).coefficient k)) =
-      ∑ ℓ, M.weight ℓ * 1 := by
+    (∑ ℓ, ∑ k, M.weight ℓ *
+        Complex.normSq ((M.component ℓ).coefficient k)) =
+      ∑ ℓ, M.weight ℓ *
+        ∑ k, Complex.normSq ((M.component ℓ).coefficient k) := by
+        apply Finset.sum_congr rfl
+        intro ℓ hℓ
+        rw [← Finset.mul_sum]
+    _ = ∑ ℓ, M.weight ℓ * 1 := by
         apply Finset.sum_congr rfl
         intro ℓ hℓ
         rw [(M.component ℓ).coefficient_normalized]
