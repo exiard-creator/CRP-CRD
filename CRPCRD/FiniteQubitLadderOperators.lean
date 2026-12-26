@@ -5536,6 +5536,62 @@ theorem finiteQubitDyckWordType_toPerfectPairing_leftEndpoints_eq_uPositions
   simpa [p, finiteQubitDyckWordType_toPerfectPairing] using hleft
 
 
+/-- The chosen Dyck-word-to-pairing map is injective: equality of
+pairings gives equality of their left-endpoint sets, hence equality of
+the source words' U-position sets. -/
+theorem finiteQubitDyckWordType_toPerfectPairing_injective
+    (k : Nat) :
+    Function.Injective (finiteQubitDyckWordType_toPerfectPairing k) := by
+  intro w v hp
+  apply finiteQubitDyckWord_eq_of_UPositions_eq w.1 v.1
+    (by exact congrArg Subtype.val (congrArg (fun P : FiniteQubitPerfectPairing k => P) hp) ▸ rfl)
+  have hleft :
+      Set.range
+          (fun j : Fin k =>
+            (finiteQubitDyckWordType_toPerfectPairing k w).indexEquiv
+              (j, (0 : Fin 2))) =
+        Set.range
+          (fun j : Fin k =>
+            (finiteQubitDyckWordType_toPerfectPairing k v).indexEquiv
+              (j, (0 : Fin 2))) := by
+    rw [hp]
+  have hU :
+      finiteQubitDyckWordUPositions w.1 =
+        finiteQubitDyckWordUPositions v.1 := by
+    rw [← finiteQubitDyckWordType_toPerfectPairing_leftEndpoints_eq_uPositions k w,
+      ← finiteQubitDyckWordType_toPerfectPairing_leftEndpoints_eq_uPositions k v]
+    exact hleft
+
+/-- The prefix-profile map is injective on the concrete image family.
+For each member of the image, choose a Dyck-word representative;
+profile equality identifies the left endpoints, hence the U-positions
+and representative words, and therefore the represented pairings.
+UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0 build. -/
+theorem finiteQubitDyckPlanPairingSet_profile_injective
+    (k : Nat) :
+    Function.Injective
+      (fun P : {P // P ∈ finiteQubitDyckPlanPairingSet k} =>
+        finiteQubitPerfectPairingDyckPrefixProfile P.1) := by
+  classical
+  intro P Q hprofile
+  obtain ⟨w, hw, rfl⟩ := Finset.mem_image.mp P.2
+  obtain ⟨v, hv, rfl⟩ := Finset.mem_image.mp Q.2
+  have hleft :=
+    finiteQubitPerfectPairing_leftEndpoints_eq_of_profile_eq
+      (finiteQubitDyckWordType_toPerfectPairing k w)
+      (finiteQubitDyckWordType_toPerfectPairing k v) hprofile
+  have hU :
+      finiteQubitDyckWordUPositions w.1 =
+        finiteQubitDyckWordUPositions v.1 := by
+    rw [← finiteQubitDyckWordType_toPerfectPairing_leftEndpoints_eq_uPositions k w,
+      ← finiteQubitDyckWordType_toPerfectPairing_leftEndpoints_eq_uPositions k v]
+    exact hleft
+  have hwv : w = v :=
+    Subtype.ext (finiteQubitDyckWord_eq_of_UPositions_eq
+      w.1 v.1 rfl hU)
+  exact congrArg (finiteQubitDyckWordType_toPerfectPairing k) hwv
+
+
 /-! ### Catalan count versus the concrete invariant-subspace dimension
 
 The dimension calculation for the middle-weight infinitesimal-invariant
