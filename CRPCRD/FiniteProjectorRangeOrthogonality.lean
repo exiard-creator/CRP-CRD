@@ -138,7 +138,7 @@ theorem finiteCoordinateProjector_coarse_graining_weight
 /-- Merging two orthogonal finite-coordinate projective outcomes
 produces another finite-coordinate projector.  The two ordered zero
 product assumptions express orthogonality of the two ranges. -/
-def finiteCoordinateProjector_merge
+noncomputable def finiteCoordinateProjector_merge
     {κ : Type*} [Fintype κ]
     (P Q : FiniteCoordinateProjector κ)
     (hPQ : P.map.comp Q.map = 0)
@@ -167,7 +167,6 @@ def finiteCoordinateProjector_merge
     have hpq' : P.map (Q.map x) = 0 := by simpa using hpq
     have hqp' : Q.map (P.map x) = 0 := by simpa using hqp
     rw [hpp, hqq, hpq', hqp']
-    simp
   selfAdjoint := by
     intro x y
     simp only [map_add]
