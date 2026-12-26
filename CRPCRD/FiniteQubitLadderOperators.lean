@@ -6070,12 +6070,12 @@ action. The finite sum is reindexed by the induced permutation of
 computational-basis bit strings, while the product of local matrix
 coefficients is invariant under the corresponding permutation of sites. -/
 theorem finiteQubitDiagonalSU2Matrix_mulVec_siteRelabel
-    {n : ℕ} (e : Fin n ≃ Fin n) (U : FiniteQubitSU2)
+    {n : ℕ} (e : Fin n ≃ Fin n) (W : FiniteQubitSU2)
     (v : FiniteQubitBitString n → ℂ) :
-    finiteQubitDiagonalSU2Matrix n U *ᵥ
+    finiteQubitDiagonalSU2Matrix n W *ᵥ
         finiteQubitVectorRelabel e v =
       finiteQubitVectorRelabel e
-        (finiteQubitDiagonalSU2Matrix n U *ᵥ v) := by
+        (finiteQubitDiagonalSU2Matrix n W *ᵥ v) := by
   classical
   let rEquiv : FiniteQubitBitString n ≃ FiniteQubitBitString n :=
     { toFun := finiteQubitSiteRelabel e
@@ -6094,31 +6094,31 @@ theorem finiteQubitDiagonalSU2Matrix_mulVec_siteRelabel
   calc
     (∑ y : FiniteQubitBitString n,
         (∏ i : Fin n,
-          (U : Matrix (Fin 2) (Fin 2) ℂ) (x i) (y i)) *
+          (W : Matrix (Fin 2) (Fin 2) ℂ) (x i) (y i)) *
           v (finiteQubitSiteRelabel e y)) =
       ∑ z : FiniteQubitBitString n,
         (∏ i : Fin n,
-          (U : Matrix (Fin 2) (Fin 2) ℂ) (x (e i)) (z i)) *
+          (W : Matrix (Fin 2) (Fin 2) ℂ) (x (e i)) (z i)) *
           v z := by
         apply Fintype.sum_equiv rEquiv
         intro y
         have hprod :
             (∏ i : Fin n,
-              (U : Matrix (Fin 2) (Fin 2) ℂ) (x i) (y i)) =
+              (W : Matrix (Fin 2) (Fin 2) ℂ) (x i) (y i)) =
             ∏ i : Fin n,
-              (U : Matrix (Fin 2) (Fin 2) ℂ) (x (e i)) (y (e i)) := by
+              (W : Matrix (Fin 2) (Fin 2) ℂ) (x (e i)) (y (e i)) := by
           exact Fintype.prod_equiv e.symm
             (fun i : Fin n =>
-              (U : Matrix (Fin 2) (Fin 2) ℂ) (x i) (y i))
+              (W : Matrix (Fin 2) (Fin 2) ℂ) (x i) (y i))
             (fun i : Fin n =>
-              (U : Matrix (Fin 2) (Fin 2) ℂ) (x (e i)) (y (e i)))
+              (W : Matrix (Fin 2) (Fin 2) ℂ) (x (e i)) (y (e i)))
             (by intro i; simp)
         change
           (∏ i : Fin n,
-            (U : Matrix (Fin 2) (Fin 2) ℂ) (x i) (y i)) *
+            (W : Matrix (Fin 2) (Fin 2) ℂ) (x i) (y i)) *
             v (finiteQubitSiteRelabel e y) =
           (∏ i : Fin n,
-            (U : Matrix (Fin 2) (Fin 2) ℂ) (x (e i))
+            (W : Matrix (Fin 2) (Fin 2) ℂ) (x (e i))
               (finiteQubitSiteRelabel e y i)) *
             v (finiteQubitSiteRelabel e y)
         rw [hprod]
@@ -6130,8 +6130,8 @@ site permutation; it does not assert that the full group-fixed
 subspace equals the E/F/H common kernel. -/
 theorem finiteQubitPerfectPairingSinglet_invariant
     {k : ℕ} (P : FiniteQubitPerfectPairing k)
-    (U : FiniteQubitSU2) :
-    finiteQubitDiagonalSU2Matrix (2 * k) U *ᵥ
+    (W : FiniteQubitSU2) :
+    finiteQubitDiagonalSU2Matrix (2 * k) W *ᵥ
         finiteQubitPerfectPairingSinglet P =
       finiteQubitPerfectPairingSinglet P := by
   have hrepr :
