@@ -5544,8 +5544,9 @@ theorem finiteQubitDyckWordType_toPerfectPairing_injective
     (k : Nat) :
     Function.Injective (finiteQubitDyckWordType_toPerfectPairing k) := by
   intro w v hp
-  apply finiteQubitDyckWord_eq_of_UPositions_eq w.1 v.1
-    (w.2.trans v.2.symm)
+  exact Subtype.ext
+    (finiteQubitDyckWord_eq_of_UPositions_eq w.1 v.1
+      (w.2.trans v.2.symm) hU)
   have hleft :
       Set.range
           (fun j : Fin k =>
@@ -5575,22 +5576,27 @@ theorem finiteQubitDyckPlanPairingSet_profile_injective
         finiteQubitPerfectPairingDyckPrefixProfile P.1) := by
   classical
   intro P Q hprofile
-  obtain ⟨w, hw, rfl⟩ := Finset.mem_image.mp P.2
-  obtain ⟨v, hv, rfl⟩ := Finset.mem_image.mp Q.2
+  obtain ⟨P, hP⟩ := P
+  obtain ⟨Q, hQ⟩ := Q
+  obtain ⟨w, hw, hPw⟩ := Finset.mem_image.mp hP
+  obtain ⟨v, hv, hQv⟩ := Finset.mem_image.mp hQ
   have hleft :=
-    finiteQubitPerfectPairing_leftEndpoints_eq_of_profile_eq
-      (finiteQubitDyckWordType_toPerfectPairing k w)
-      (finiteQubitDyckWordType_toPerfectPairing k v) hprofile
+    finiteQubitPerfectPairing_leftEndpoints_eq_of_profile_eq P Q hprofile
   have hU :
       finiteQubitDyckWordUPositions w.1 =
         finiteQubitDyckWordUPositions v.1 := by
     rw [← finiteQubitDyckWordType_toPerfectPairing_leftEndpoints_eq_uPositions k w,
       ← finiteQubitDyckWordType_toPerfectPairing_leftEndpoints_eq_uPositions k v]
+    rw [hPw, hQv] at hleft
     exact hleft
   have hwv : w = v :=
     Subtype.ext (finiteQubitDyckWord_eq_of_UPositions_eq
-      w.1 v.1 rfl hU)
-  exact congrArg (finiteQubitDyckWordType_toPerfectPairing k) hwv
+      w.1 v.1 (w.2.trans v.2.symm) hU)
+  have hpair :
+      finiteQubitDyckWordType_toPerfectPairing k w =
+        finiteQubitDyckWordType_toPerfectPairing k v :=
+    congrArg (finiteQubitDyckWordType_toPerfectPairing k) hwv
+  exact Subtype.ext (hPw.symm.trans (hpair.trans hQv))
 
 
 /-! ### Catalan count versus the concrete invariant-subspace dimension
