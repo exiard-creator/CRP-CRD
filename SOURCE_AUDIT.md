@@ -9384,3 +9384,15 @@ was found.
 and this audit entry are pushed to `main`. Muse's Lean 4.19.0 /
 Mathlib 4.19.0 build is pending. No local build or GitHub Actions
 were run.
+
+
+## coarse-grained all-fragment consensus proof correction (2026-12-27)
+
+Muse reported a type mismatch at line 470 in
+`finiteSpectrumBroadcastDensity_coarseGrained_allFragmentConsensus`.
+Changed the successful-membership branch from `simpa using` to
+`simpa [hk] using`. The theorem statement and assumptions are unchanged.
+
+**UNVERIFIED:** correction code commit `e388a6e`
+is pushed to `main`; awaiting Muse rebuild. No local build or GitHub
+Actions were run.
