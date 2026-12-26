@@ -4782,18 +4782,23 @@ theorem finiteQubitListPositionsOf_ge_offset
     (a : DyckStep) (offset : Nat) (l : List DyckStep)
     (n : Nat) (hn : n ∈ finiteQubitListPositionsOf a offset l) :
     offset ≤ n := by
-  induction l generalizing offset with
+  induction l generalizing offset n with
   | nil =>
-      simp [finiteQubitListPositionsOf] at hn
+      cases hn
   | cons b bs ih =>
       by_cases h : b = a
-      · simp [finiteQubitListPositionsOf, h] at hn
-        rcases hn with hn | hn
-        · simp at hn
-          omega
-        · exact le_trans (by omega) (ih (offset + 1) n hn)
-      · simp [finiteQubitListPositionsOf, h] at hn
-        exact le_trans (by omega) (ih (offset + 1) n hn)
+      · have hmem :
+            n = offset ∨
+              n ∈ finiteQubitListPositionsOf a (offset + 1) bs := by
+          simpa [finiteQubitListPositionsOf, h,
+            List.mem_append, List.mem_singleton] using hn
+        rcases hmem with rfl | htail
+        · omega
+        · exact le_trans (by omega) (ih (offset + 1) n htail)
+      · have htail :
+            n ∈ finiteQubitListPositionsOf a (offset + 1) bs := by
+          simpa [finiteQubitListPositionsOf, h] using hn
+        exact le_trans (by omega) (ih (offset + 1) n htail)
 
 /-- Membership in the positions of a symbol is equivalent to
 the list entry at that position being the symbol. -/
@@ -4808,7 +4813,20 @@ theorem mem_positionsOf_iff
   | cons b bs ih =>
       cases i with
       | zero =>
-          simp [finiteQubitListPositionsOf]
+          constructor
+          · intro hmem
+            by_cases h : b = a
+            · exact h
+            · have hsplit := List.mem_append.mp hmem
+              rcases hsplit with hhead | htail
+              · simp [h] at hhead
+              · have hge :=
+                  finiteQubitListPositionsOf_ge_offset a (offset + 1)
+                    bs offset htail
+                omega
+          · intro hba
+            subst b
+            simp [finiteQubitListPositionsOf]
       | succ i =>
           have hi' : i < bs.length := by
             simp at hi
@@ -4818,7 +4836,6 @@ theorem mem_positionsOf_iff
                 (if b = a then [offset] else []) := by
             by_cases h : b = a
             · simp [h]
-              omega
             · simp [h]
           have htail :
               offset + Nat.succ i ∈
