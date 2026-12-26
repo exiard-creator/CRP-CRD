@@ -153,6 +153,7 @@ theorem discretePathHolonomy_gauge_covariant
     push_cast
     ring
   rw [hsplit, Complex.exp_add]
+  ring
 
 /-- Holonomy around a closed finite path is invariant under every
 exact vertex gauge transformation. -/
