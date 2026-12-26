@@ -1,5 +1,7 @@
 import Mathlib
 
+open scoped Matrix ComplexOrder
+
 /-!
 # Finite arbitrary-branch decoherence by apparatus overlaps
 
