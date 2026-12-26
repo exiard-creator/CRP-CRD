@@ -9457,3 +9457,12 @@ existing result.
 **UNVERIFIED:** code and this audit entry are being pushed to
 `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
 No local build or GitHub Actions were run.
+
+
+### Proof-shape correction — finite nonautonomous exponential mixing (2026-12-27)
+
+Replaced the scalar-factor extraction step in
+`finiteStochasticEvolutionNonautonomousIterate_l1_exponential_contraction`
+with the finite-sum negation and scalar-sum identities. The theorem
+statement and assumptions are unchanged. **UNVERIFIED** pending Muse's
+rebuild; no local build or GitHub Actions were run.
