@@ -162,6 +162,45 @@ theorem finiteGeneralPartialTraceRight_product_outer
   simp [finiteGeneralPartialTraceRight, Finset.mul_sum,
     Matrix.smul_apply, mul_assoc, mul_comm, mul_left_comm]
 
+/-- Exact finite decoherence criterion for a factorized off-diagonal
+rank-one operator. If both retained branch vectors are nonzero, the
+reduced off-diagonal operator vanishes exactly when the discarded
+record vectors are orthogonal. -/
+theorem finiteGeneralPartialTraceRight_product_outer_eq_zero_iff_record_orthogonal
+    (x y : A → ℂ) (e f : D → ℂ)
+    (hx : x ≠ 0) (hy : y ≠ 0) :
+    finiteGeneralPartialTraceRight
+        (fun p q : A × D =>
+          x p.1 * e p.2 * star (y q.1) * star (f q.2)) = 0 ↔
+      (∑ z : D, e z * star (f z)) = 0 := by
+  rw [finiteGeneralPartialTraceRight_product_outer]
+  constructor
+  · intro h
+    have hx' : ∃ a, x a ≠ 0 := by
+      by_contra h'
+      push_neg at h'
+      apply hx
+      funext a
+      exact h' a
+    have hy' : ∃ b, y b ≠ 0 := by
+      by_contra h'
+      push_neg at h'
+      apply hy
+      funext b
+      exact h' b
+    obtain ⟨a, ha⟩ := hx'
+    obtain ⟨b, hb⟩ := hy'
+    have hentry := congrArg (fun M : Matrix A A ℂ => M a b) h
+    have hmul :
+        (∑ z : D, e z * star (f z)) *
+          (x a * star (y b)) = 0 := by
+      simpa [Matrix.smul_apply] using hentry
+    rcases mul_eq_zero.mp hmul with hs | hxy
+    · exact hs
+    · exact False.elim (hxy (mul_ne_zero ha (star_ne_zero.mpr hb)))
+  · intro h
+    simp [h]
+
 /-- Partial trace over two discarded finite factors is associative:
 tracing out E and then D agrees with tracing out the combined factor
 D × E. The matrix on A × (D × E) is re-associated explicitly for
