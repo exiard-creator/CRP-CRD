@@ -7734,3 +7734,33 @@ kernel sequence.
 **UNVERIFIED:** code and this audit entry are pushed to `main`;
 Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
 or GitHub Actions were run.
+
+
+## 時刻ごとに異なる minorization に対する有限非自律混合評価 (2026-12-27)
+
+Added `finiteStochasticEvolutionNonautonomousIterate_l1_time_dependent_geometric_contraction` to
+`CRPCRD/FiniteStochasticEvolution.lean`. Unlike the preceding
+common-lower-bound result, each time step may have its own minorization
+constant ε m. The L¹ distance between two arbitrary initial
+probability states is bounded after m steps by the initial distance
+times `∏ r ∈ Finset.range m, (1 - n * ε r)`. Thus the estimate records
+the accumulated contraction rather than replacing all stepwise bounds
+by a single uniform minimum.
+
+**Assumptions:** a fixed finite state space; a sequence of nonnegative
+column-stochastic kernels K m; ε m > 0 and
+ε m ≤ K m.weight i j for every m,i,j; n * ε m ≤ 1 and
+0 < n * ε m for every m; and two arbitrary finite probability
+initial states. No time-homogeneity, invariant distribution,
+reversibility, or stationarity is assumed.
+
+**Duplicate check:** searched the exact declaration name and
+semantically equivalent time-dependent Doeblin/minorization product
+bounds for nonhomogeneous finite Markov kernels. No matching
+declaration was found. The existing nonautonomous theorem assumes a
+single common ε and yields a constant-base power; this theorem allows
+stepwise ε m and retains their full product.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
