@@ -154,8 +154,6 @@ theorem finiteGeneralPartialTraceRight_bimodule
   simp [finiteGeneralPartialTraceRight,
     finiteGeneralPartialTraceRight_lift, Matrix.mul_apply,
     Finset.mul_sum, Finset.sum_mul, mul_assoc]
-  simp [Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ,
-    mul_assoc]
 
 
 end
