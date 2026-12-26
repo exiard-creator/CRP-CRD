@@ -624,7 +624,7 @@ theorem finiteWeightedGraphP123Laplacian_product_rule
           ∑ j, G.kappa i j * (f i - f j) * (g i - g j) := by
   classical
   simp only [finiteWeightedGraphP123LaplacianAction]
-  rw [← Finset.mul_sum, ← Finset.mul_sum]
+  rw [Finset.mul_sum, Finset.mul_sum]
   rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
   intro j hj
