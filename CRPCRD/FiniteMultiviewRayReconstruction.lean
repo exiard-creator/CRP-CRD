@@ -703,7 +703,7 @@ theorem finiteVisibilityRayInformation_positiveDefinite_iff_coverage
             finiteRayTransverseProjection (D.direction q) e = 0 := by
           by_contra hne
           exact hnone ⟨q, hv, hne⟩
-        simp [htransverse]
+        exact Or.inr (by simp [dot3])
       · have hvisibility : D.visibility q = 0 :=
           le_antisymm (le_of_not_gt hv) (D.visibility_nonneg q)
         simp [hvisibility]
