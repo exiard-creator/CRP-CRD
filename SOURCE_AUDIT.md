@@ -6471,3 +6471,27 @@ instrument theorem is claimed.
 **UNVERIFIED:** code and audit entry pushed to `main`; Muse's
 Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build or
 GitHub Actions were run.
+
+
+## §9.4: 有限 skew-coupling implicit-midpoint のユークリッドノルム保存 (2026-12-26)
+
+Added `finiteModeCoupling_implicitMidpoint_normSq_eq` to
+`CRPCRD/FiniteSpectralSectors.lean`. Every solution of the finite
+implicit-midpoint update preserves the Euclidean squared norm exactly.
+The result does not require spectral block-diagonality or a restriction
+on the real step size.
+
+**Assumptions:** finite real coordinate space `Fin n`, a
+skew-symmetric real coupling matrix, and the stated coordinatewise
+implicit-midpoint update equation. No existence premise is hidden:
+the theorem is conditional on a candidate `xNext) satisfying that
+equation. No positivity or spectral decomposition assumption is used.
+
+**Scope:** exact norm conservation for finite-dimensional,
+discrete-time updates only; no continuum evolution or infinite-
+dimensional operator result is claimed.
+
+**UNVERIFIED:** code and audit entry pushed to `main`; Muse's Lean
+4.19.0 / Mathlib 4.19.0 build is pending. No local build or GitHub
+Actions were run.
+
