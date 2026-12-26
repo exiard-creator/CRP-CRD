@@ -763,4 +763,62 @@ theorem finiteStochasticEvolutionNonautonomousIterate_l1_time_dependent_geometri
           rw [Finset.prod_range_succ]
           ring
 
+
+/-- Finite-horizon exponential mixing estimate for a nonautonomous
+sequence of finite stochastic kernels. At each step m, every matrix
+entry is bounded below by ε m > 0 and n * ε m ≤ 1. The pairwise
+L¹ distance contracts by exp(-n * Σ ε m) over the time interval.
+The minorization parameter may vary arbitrarily with time; no common
+positive lower bound is assumed. -/
+theorem finiteStochasticEvolutionNonautonomousIterate_l1_exponential_contraction
+    {n : ℕ} (K : ℕ → FiniteStochasticKernel n)
+    (ε : ℕ → ℝ)
+    (hε : ∀ m, 0 < ε m)
+    (hlower : ∀ m i j, ε m ≤ (K m).weight i j)
+    (hεmass : ∀ m, (n : ℝ) * ε m ≤ 1)
+    (hεtotal : ∀ m, 0 < (n : ℝ) * ε m)
+    (ρ σ : FiniteProbabilityState n) (m : ℕ) :
+    (∑ i, |(finiteStochasticEvolutionNonautonomousIterate K m ρ).population i -
+        (finiteStochasticEvolutionNonautonomousIterate K m σ).population i|) ≤
+      Real.exp (-((n : ℝ) * (∑ r ∈ Finset.range m, ε r))) *
+        (∑ j, |ρ.population j - σ.population j|) := by
+  have hproduct :=
+    finiteStochasticEvolutionNonautonomousIterate_l1_time_dependent_geometric_contraction
+      K ε hε hlower hεmass hεtotal ρ σ m
+  have hfactor : ∀ r ∈ Finset.range m, 0 ≤ 1 - (n : ℝ) * ε r := by
+    intro r hr
+    exact sub_nonneg.mpr (hεmass r)
+  have hexp : ∀ r ∈ Finset.range m,
+      1 - (n : ℝ) * ε r ≤ Real.exp (-((n : ℝ) * ε r)) := by
+    intro r hr
+    have h := Real.add_one_le_exp (-((n : ℝ) * ε r))
+    convert h using 1 <;> ring
+  have hprod :
+      (∏ r ∈ Finset.range m, (1 - (n : ℝ) * ε r)) ≤
+        Real.exp (-((n : ℝ) * (∑ r ∈ Finset.range m, ε r))) := by
+    calc
+      (∏ r ∈ Finset.range m, (1 - (n : ℝ) * ε r)) ≤
+          ∏ r ∈ Finset.range m, Real.exp (-((n : ℝ) * ε r)) := by
+            apply Finset.prod_le_prod
+            · intro r hr
+              exact hfactor r hr
+            · intro r hr
+              exact hexp r hr
+      _ = Real.exp (-((n : ℝ) * (∑ r ∈ Finset.range m, ε r))) := by
+            rw [← Real.exp_sum]
+            congr 1
+            rw [Finset.sum_mul]
+            ring
+  have hinitial : 0 ≤ ∑ j, |ρ.population j - σ.population j| :=
+    Finset.sum_nonneg fun j _ => abs_nonneg _
+  calc
+    (∑ i, |(finiteStochasticEvolutionNonautonomousIterate K m ρ).population i -
+        (finiteStochasticEvolutionNonautonomousIterate K m σ).population i|) ≤
+      (∏ r ∈ Finset.range m, (1 - (n : ℝ) * ε r)) *
+        (∑ j, |ρ.population j - σ.population j|) := hproduct
+    _ ≤ Real.exp (-((n : ℝ) * (∑ r ∈ Finset.range m, ε r))) *
+        (∑ j, |ρ.population j - σ.population j|) :=
+      mul_le_mul_of_nonneg_right hprod hinitial
+
+
 end CRPCRD.Omnidirectional
