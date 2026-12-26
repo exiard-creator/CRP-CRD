@@ -3172,17 +3172,21 @@ def finiteWeightedGraphP123SchrodingerOperatorLinearMap
   map_add' x y := by
     funext i
     simp [finiteWeightedGraphP123LaplacianAction, mul_add]
-    rw [Finset.sum_add_distrib]
-    congr 1
-    apply Finset.sum_congr rfl
-    intro j _
+    rw [show (∑ j, G.kappa i j * (x i + y i - (x j + y j))) =
+        (∑ j, G.kappa i j * (x i - x j)) + ∑ j, G.kappa i j * (y i - y j) from by
+      rw [← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro j _
+      ring]
     ring
   map_smul' a x := by
     funext i
     simp [finiteWeightedGraphP123LaplacianAction, mul_add]
-    rw [Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro j _
+    rw [show (∑ j, G.kappa i j * (a * x i - a * x j)) =
+        ∑ j, a * (G.kappa i j * (x i - x j)) from by
+      apply Finset.sum_congr rfl
+      intro j _
+      ring]
     ring
 
 /-- Every finite real source has exactly one solution of the
@@ -3226,7 +3230,8 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_existsUnique
       show c * y i +
           (G.potential i * y i +
             finiteWeightedGraphP123LaplacianAction G y i) = T x i
-      rw [← hxy]
+      have h := congrFun hxy i
+      rw [← h]
       rfl
     exact finiteWeightedGraphP123Schrodinger_resolvent_unique
       G c hdiag (T x) x y hx hy
@@ -3243,6 +3248,7 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_existsUnique
     have hxi := congrFun hx i
     have hyi := hy i
     change (T x) i = (T y) i
-    rw [hxi, hyi]
+    rw [hxi]
+    exact hyi.symm
 
 end CRPCRD
