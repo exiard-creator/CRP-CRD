@@ -2026,7 +2026,9 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_l2_bound
   · have hSpos : 0 < S := lt_of_le_of_ne hS (Ne.symm hSz)
     classical
     by_contra hnot
-    have hbad : 0 < c ^ 2 * S - F := lt_of_not_ge hnot
+    have hbad : 0 < c ^ 2 * S - F := by
+      dsimp [S, F] at hnot ⊢
+      linarith
     have hprod := mul_pos hSpos hbad
     nlinarith [hquad]
 
