@@ -42,9 +42,9 @@ required.
 finite Abelian paths. It does not establish invariance under general
 homotopy, non-Abelian path reduction, or continuum deformation.
 
-**UNVERIFIED:** code and this audit entry are pushed to `main`;
-Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
-or GitHub Actions were run.
+**VERIFIED:** Muse confirmed commit `51fd41d`; module
+`CRPCRD.FinitePullbackConnection` and the full repository build
+succeeded (exit 0, zero errors).
 
 ---
 
