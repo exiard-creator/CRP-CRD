@@ -7704,3 +7704,33 @@ bound.
 **UNVERIFIED:** code commit `545d242` and this audit entry are
 pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
 pending. No local build or GitHub Actions were run.
+
+
+## 有限時間依存確率核列の一様幾何的混合評価 (2026-12-27)
+
+Added `finiteStochasticEvolutionNonautonomousIterate` and
+`finiteStochasticEvolutionNonautonomousIterate_l1_pairwise_geometric_contraction`
+to `CRPCRD/FiniteStochasticEvolution.lean`. The transition kernel may
+change at every discrete time step. If all kernels share one uniform
+entrywise lower bound ε, then the L¹ distance between the evolutions
+of any two initial probability states is at most
+(1 - nε)^m times their initial distance after m steps. This extends
+the homogeneous pairwise mixing estimate to nonautonomous finite
+Markov evolution, without assuming a stationary distribution.
+
+**Assumptions:** a fixed finite state space Fin n; at each time m, a
+nonnegative column-stochastic kernel K m; one common ε > 0 satisfying
+ε ≤ K m.weight i j for all m,i,j; nε ≤ 1 and 0 < nε; and two
+arbitrary finite probability initial states. No time-homogeneity,
+invariant state, reversibility, or stationarity is assumed.
+
+**Duplicate check:** searched the exact declaration name and
+semantically equivalent finite time-varying stochastic-kernel /
+nonhomogeneous Markov-chain geometric L¹ contraction formulations.
+No matching declaration was found. The existing homogeneous
+pairwise theorem uses one fixed kernel and does not cover a changing
+kernel sequence.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
