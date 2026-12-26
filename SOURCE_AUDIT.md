@@ -2796,10 +2796,8 @@ infinite-dimensional or continuous theorem.
   were grep-checked before this audit update; no duplicate theorem
   was added.
 
-  **UNVERIFIED:** although the declaration is present on `main`,
-  Muse's Lean 4.19.0 / Mathlib 4.19.0 build of
-  `CRPCRD.FiniteCHSHOperator` has not been confirmed in this round.
-  No local build or GitHub Actions were run.
+  **VERIFIED:** Muse confirmed that `finiteCHSHOperator_norm_le_two_sqrt_two`
+  passed in the full repository build.
 
 FiniteDensityReadout.lean and FiniteSingletProbabilities.lean cover
 restricted finite-dimensional readout and singlet-probability models;
@@ -7520,4 +7518,35 @@ bound or a continuum resolvent theorem.
 
 **UNVERIFIED:** code commit `7847003` and this audit entry are pushed
 to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0 module build is
+pending. No local build or GitHub Actions were run.
+
+
+## 有限 column-stochastic evolution の L¹ / total-variation contraction (2026-12-27)
+
+Added `finiteStochasticEvolution_l1_contraction` to
+`CRPCRD/FiniteStochasticEvolution.lean`. For any two finite
+probability states `ρ` and `σ`, and any column-stochastic kernel
+`K`, the theorem proves that the sum of absolute coordinate
+differences after one stochastic step is no larger than before:
+`Σᵢ |(Kρ)ᵢ − (Kσ)ᵢ| ≤ Σⱼ |ρⱼ − σⱼ|`.
+Thus the finite Markov evolution is nonexpansive in total variation
+(the conventional factor 1/2 cancels on both sides). The proof uses
+the triangle inequality, nonnegative transition weights, and unit
+column sums.
+
+**Assumptions:** finite state space `Fin n`; the existing
+`FiniteStochasticKernel` with nonnegative entries and column sums
+equal to one; and two existing `FiniteProbabilityState` values.
+No irreducibility, reversibility, strictly positive transition
+probabilities, or stationary distribution is assumed.
+
+**Duplicate check:** grep searched the exact proposed declaration
+`finiteStochasticEvolution_l1_contraction` and semantic variants
+for finite column-stochastic L¹ / total-variation contraction.
+No matching theorem was found in the repository. Existing results
+establish state preservation, composition, and associativity, but
+not this distance-contraction estimate.
+
+**UNVERIFIED:** code commit `245b36b` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
 pending. No local build or GitHub Actions were run.
