@@ -392,7 +392,7 @@ theorem finiteWeightedGraphP123Hamiltonian_quadraticForm_im_zero
     intro i hi
     apply Finset.sum_congr rfl
     intro j hj
-    simp
+    simp [finiteWeightedGraphP123Hamiltonian_hermitian G j i]
     ring
   have him := congrArg Complex.im hq
   have hstar : (star q).im = -q.im := Complex.conj_im q
