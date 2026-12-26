@@ -190,13 +190,125 @@ theorem finiteGaussianScore_fisher_equality
         finiteAmplitudeFisherInformation ρ ρ' := by
   have hcov :
       finitePositionScoreCovariance ρ ρ' x μ =
+        -slope * finitePositionVariance ρ x μ := by
+    unfold finitePositionScoreCovariance finitePositionVariance
+    calc
+      (∑ i, ρ i * (x i - μ) * (ρ' i / ρ i)) =
+          ∑ i, -slope * (ρ i * (x i - μ) ^ 2) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [hscore i]
+            have hne : ρ i ≠ 0 := ne_of_gt (hρ i)
+            field_simp
+            <;> ring
+      _ = -slope * (∑ i, ρ i * (x i - μ) ^ 2) := by
+            rw [Finset.mul_sum]
+  have hfish :
+      finiteAmplitudeFisherInformation ρ ρ' =
+        slope ^ 2 * finitePositionVariance ρ x μ := by
+    unfold finiteAmplitudeFisherInformation finitePositionVariance
+    calc
+      (∑ i, (ρ' i) ^ 2 / ρ i) =
+          ∑ i, slope ^ 2 * (ρ i * (x i - μ) ^ 2) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [hscore i]
+            have hne : ρ i ≠ 0 := ne_of_gt (hρ i)
+            field_simp
+            <;> ring
+      _ = slope ^ 2 * (∑ i, ρ i * (x i - μ) ^ 2) := by
+            rw [Finset.mul_sum]
+  rw [hcov, hfish]
+  ring
+
+end
+
+
+
+/-- Finite weighted Cauchy--Schwarz bound for position and logarithmic
+score. Strictly positive weights make the score well-defined. This is
+the algebraic covariance--Fisher inequality; it does not assert the
+continuum integration-by-parts identity or the Cramér--Rao lower bound
+with right-hand side one. -/
+theorem finitePositionScoreCovariance_sq_le_variance_mul_fisher
+    {n : ℕ} (ρ ρ' x : Fin n → ℝ) (μ : ℝ)
+    (hρ : ∀ i, 0 < ρ i) :
+    (finitePositionScoreCovariance ρ ρ' x μ) ^ 2 ≤
+      finitePositionVariance ρ x μ *
+        finiteAmplitudeFisherInformation ρ ρ' := by
+  let u : Fin n → ℝ := fun i =>
+    Real.sqrt (ρ i) * (x i - μ)
+  let v : Fin n → ℝ := fun i =>
+    ρ' i / Real.sqrt (ρ i)
+  have hsqrt : ∀ i, Real.sqrt (ρ i) ≠ 0 := by
+    intro i
+    exact ne_of_gt (Real.sqrt_pos.2 (hρ i))
+  have hcov :
+      finitePositionScoreCovariance ρ ρ' x μ =
         ∑ i, u i * v i := by
     unfold finitePositionScoreCovariance
     apply Finset.sum_congr rfl
     intro i hi
     dsimp [u, v]
     have hs := hsqrt i
-    field_simp [hs]
+    have hsq : Real.sqrt (ρ i) ^ 2 = ρ i :=
+      Real.sq_sqrt (le_of_lt (hρ i))
+    field_simp
+    rw [hsq]
+    <;> ring
+  have hvar :
+      finitePositionVariance ρ x μ = ∑ i, (u i) ^ 2 := by
+    unfold finitePositionVariance
+    dsimp [u]
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [Real.sq_sqrt (le_of_lt (hρ i))]
+    <;> ring
+  have hfish :
+      finiteAmplitudeFisherInformation ρ ρ' =
+        ∑ i, (v i) ^ 2 := by
+    unfold finiteAmplitudeFisherInformation
+    dsimp [v]
+    apply Finset.sum_congr rfl
+    intro i hi
+    have hs := hsqrt i
+    rw [Real.sq_sqrt (le_of_lt (hρ i))]
+    field_simp
+  have hcs := Finset.sum_mul_sq_le_sq_mul_sq
+    Finset.univ u v
+  rw [hcov, hvar, hfish]
+  exact hcs
+
+
+/-- Finite weighted Cauchy--Schwarz bound for position and logarithmic
+score. Strictly positive weights make the score well-defined. This is
+the algebraic covariance--Fisher inequality; it does not assert the
+continuum integration-by-parts identity or the Cramér--Rao lower bound
+with right-hand side one. -/
+theorem finitePositionScoreCovariance_sq_le_variance_mul_fisher
+    {n : ℕ} (ρ ρ' x : Fin n → ℝ) (μ : ℝ)
+    (hρ : ∀ i, 0 < ρ i) :
+    (finitePositionScoreCovariance ρ ρ' x μ) ^ 2 ≤
+      finitePositionVariance ρ x μ *
+        finiteAmplitudeFisherInformation ρ ρ' := by
+  let u : Fin n → ℝ := fun i =>
+    Real.sqrt (ρ i) * (x i - μ)
+  let v : Fin n → ℝ := fun i =>
+    ρ' i / Real.sqrt (ρ i)
+  have hsqrt : ∀ i, Real.sqrt (ρ i) ≠ 0 := by
+    intro i
+    exact ne_of_gt (Real.sqrt_pos.2 (hρ i))
+  have hcov :
+      finitePositionScoreCovariance ρ ρ' x μ =
+        ∑ i, u i * v i := by
+    unfold finitePositionScoreCovariance
+    apply Finset.sum_congr rfl
+    intro i hi
+    dsimp [u, v]
+    have hρne : ρ i ≠ 0 := ne_of_gt (hρ i)
+    have hs : Real.sqrt (ρ i) ≠ 0 := hsqrt i
+    field_simp [hρne, hs]
+    rw [Real.mul_self_sqrt (le_of_lt (hρ i))]
     <;> ring
   have hvar :
       finitePositionVariance ρ x μ = ∑ i, (u i) ^ 2 := by
@@ -216,17 +328,18 @@ theorem finiteGaussianScore_fisher_equality
     dsimp [v]
     apply Finset.sum_congr rfl
     intro i hi
-    have hs := hsqrt i
+    have hs : Real.sqrt (ρ i) ≠ 0 := hsqrt i
     calc
       (ρ' i) ^ 2 / ρ i =
           (ρ' i) ^ 2 / (Real.sqrt (ρ i)) ^ 2 := by
             rw [Real.sq_sqrt (le_of_lt (hρ i))]
       _ = (ρ' i / Real.sqrt (ρ i)) ^ 2 := by
             field_simp [hs]
-
   have hcs := Finset.sum_mul_sq_le_sq_mul_sq
     Finset.univ u v
   rw [hcov, hvar, hfish]
   exact hcs
+
+end
 
 end CRPCRD
