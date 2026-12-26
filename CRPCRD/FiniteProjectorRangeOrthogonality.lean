@@ -90,6 +90,7 @@ theorem finiteCoordinateProjector_coarse_graining_weight
             finiteComplexCoordinateInner ((P a).map ψ)
               (∑ i ∈ t, (P i).map ψ) = 0 := by
           rw [(P a).selfAdjoint]
+          rw [map_sum]
           unfold finiteComplexCoordinateInner
           simp only [Finset.sum_apply]
           simp_rw [Finset.mul_sum]
