@@ -96,9 +96,8 @@ scalar shifts for one fixed potential; existing source monotonicity
 compares different sources for one fixed operator. Neither compares
 two ordered on-site potentials. No equivalent theorem was found.
 
-**UNVERIFIED:** code and this audit entry are pushed to `main`;
-Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
-or GitHub Actions were run.
+**VERIFIED:** Muse confirmed `CRPCRD.FiniteGraphSchrodingerPropagation`
+at commit `def64dd` (Lean 4.19.0 / Mathlib 4.19.0), exit 0 with no errors.
 
 ---
 
