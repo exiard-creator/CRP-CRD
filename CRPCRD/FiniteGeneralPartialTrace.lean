@@ -81,6 +81,11 @@ theorem finiteGeneralPartialTraceRight_posSemidef
         dotProduct (star x)
             (finiteGeneralPartialTraceRight M *ᵥ x) =
           ∑ z : D, dotProduct (star (embed z)) (M *ᵥ embed z) := by
+      show dotProduct (star x)
+            (finiteGeneralPartialTraceRight M *ᵥ x) =
+          ∑ z : D, dotProduct
+            (star (fun p : A × D => if p.2 = z then x p.1 else 0))
+            (M *ᵥ (fun p : A × D => if p.2 = z then x p.1 else 0))
       simp only [dotProduct, Matrix.mulVec, finiteGeneralPartialTraceRight,
         Pi.star_apply, Fintype.sum_prod_type]
       simp only [Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte,
