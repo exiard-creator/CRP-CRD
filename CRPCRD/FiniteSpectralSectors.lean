@@ -670,8 +670,8 @@ theorem finiteModeCoupling_implicitMidpoint_resolvent_energy_eq
           τ * (∑ i : Fin n, z i * finiteModeCoupling V z i) +
           (τ ^ 2 / 4) *
             (∑ i : Fin n, (finiteModeCoupling V z i) ^ 2) := by
-          simp_rw [Finset.sum_sub_distrib, Finset.mul_sum]
-          ring
+          rw [Finset.sum_add_distrib, Finset.sum_sub_distrib,
+            Finset.mul_sum, Finset.mul_sum]
     _ = (∑ i : Fin n, z i ^ 2) +
           (τ ^ 2 / 4) *
             (∑ i : Fin n, (finiteModeCoupling V z i) ^ 2) := by
