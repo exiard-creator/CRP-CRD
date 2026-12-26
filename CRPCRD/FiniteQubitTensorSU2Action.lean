@@ -240,7 +240,7 @@ theorem finiteQubitPairing_actionTerm_factorization
             (y ⟨2 * j.val, by omega⟩,
              y ⟨2 * j.val + 1, by omega⟩)) := by
   classical
-  rw [finiteQubitStandardPairingSinglet]
+  simp only [finiteQubitStandardPairingSinglet]
   calc
     (∏ i : Fin (2 * k),
         (U : Matrix (Fin 2) (Fin 2) ℂ) (x i) (y i)) *
