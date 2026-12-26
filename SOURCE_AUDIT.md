@@ -1,3 +1,30 @@
+## §16 Proposition 16.4: unique Pauli-direction coordinates for traceless Hermitian 2×2 matrices (2026-12-26)
+
+Added `tracelessHermitian_twoByTwo_eq_unique_pauliDirection` and
+the coordinate matrix `pauliDirectionMatrix` to
+`CRPCRD/SingletCorrelation.lean`. Every traceless Hermitian complex
+matrix on a two-coordinate space is represented by exactly one real
+three-vector in the explicit Pauli coordinate convention. This
+supplies the finite matrix-classification converse to the previously
+proved Pauli product identity.
+
+**Assumptions:** the finite index type is exactly `Fin 2`; both
+diagonal entries are real; the lower off-diagonal entry is the complex
+conjugate of the upper one; and the trace is zero. No positivity,
+involution, or unit-length condition is assumed. In particular, this
+theorem does not claim that the representing vector is unit unless
+the additional involution condition is separately established.
+
+**Scope:** exact algebraic classification of traceless Hermitian
+2×2 matrices only. No arbitrary-dimensional, infinite-dimensional,
+or continuum classification is claimed.
+
+**UNVERIFIED:** code pushed to `main` in commit `fb8f129`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module build is pending. No local
+build or GitHub Actions were run.
+
+---
+
 ## §12: 有限重み付きグラフ resolvent の正値性保存 (2026-12-26)
 
 Added `finiteWeightedGraphP123Laplacian_resolvent_nonneg`
