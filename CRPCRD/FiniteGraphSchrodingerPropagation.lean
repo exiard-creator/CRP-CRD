@@ -925,6 +925,59 @@ theorem finiteWeightedGraphP123Laplacian_strong_maximum_principle
   exact hprop i j hconn hmax
 
 
+/-- Strong discrete maximum principle for superharmonic fields.
+If the graph Laplacian is nonpositive at every vertex and a real
+field attains a global maximum at one vertex, then the field is
+constant on that vertex's positive-weight connected component.
+Unlike the harmonic version, the hypothesis is an inequality and
+does not require the Laplacian to vanish identically. -/
+theorem finiteWeightedGraphP123Laplacian_superharmonic_strong_maximum_principle
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (x : Fin n → ℝ)
+    (i : Fin n)
+    (hmax : ∀ j, x j ≤ x i)
+    (hsuper : ∀ v,
+      finiteWeightedGraphP123LaplacianAction G x v ≤ 0) :
+    ∀ j, FiniteWeightedGraphP123PositiveConnected G i j →
+      x j = x i := by
+  have hprop : ∀ (a b : Fin n),
+      FiniteWeightedGraphP123PositiveConnected G a b →
+        (∀ k, x k ≤ x a) → x b = x a := by
+    intro a b hab
+    induction hab with
+    | refl a =>
+        intro _
+        rfl
+    | @edge a b hedge =>
+        intro hmaxa
+        have hrow :
+            (∑ j, G.kappa a j * (x a - x j)) ≤ 0 := by
+          simpa [finiteWeightedGraphP123LaplacianAction] using hsuper a
+        have hnonneg (j : Fin n) :
+            0 ≤ G.kappa a j * (x a - x j) :=
+          mul_nonneg (G.kappa_nonneg a j) (sub_nonneg.mpr (hmaxa j))
+        have hle :
+            G.kappa a b * (x a - x b) ≤
+              ∑ j, G.kappa a j * (x a - x j) :=
+          Finset.single_le_sum
+            (fun j hj => hnonneg j) (Finset.mem_univ b)
+        have hterm : G.kappa a b * (x a - x b) = 0 := by
+          linarith [hnonneg b]
+        have hdiff : x a - x b = 0 :=
+          (mul_eq_zero.mp hterm).resolve_left (ne_of_gt hedge)
+        linarith
+    | @trans a b c hab hbc ihab ihbc =>
+        intro hmaxa
+        have hba : x b = x a := ihab hmaxa
+        have hmaxb : ∀ k, x k ≤ x b := by
+          intro k
+          rw [hba]
+          exact hmaxa k
+        have hcb : x c = x b := ihbc hmaxb
+        exact hcb.trans hba
+  intro j hconn
+  exact hprop i j hconn hmax
+
+
 /-- A quantitative pinned Poincare estimate for a complete finite
 weighted graph. If every off-diagonal coupling is bounded below by
 a common positive constant, then the Dirichlet energy controls the
