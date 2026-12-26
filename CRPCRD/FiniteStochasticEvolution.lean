@@ -316,4 +316,53 @@ theorem finiteStochasticKernel_l1_zeroMass_strict_contraction
           simp_rw [hcolumn]
           rw [← Finset.mul_sum]
 
+
+/-- A finite column-stochastic kernel with a uniform positive lower
+bound on every entry has at most one invariant probability state.
+The proof applies the strict zero-mass ℓ¹ contraction to the
+difference of two invariant states.
+
+The explicit assumption 0 < n * ε records that the contraction
+factor is strictly below one; for a nonempty probability space it
+follows from ε > 0. -/
+theorem finiteStochasticKernel_invariant_probability_unique
+    {n : ℕ} (K : FiniteStochasticKernel n) (ε : ℝ)
+    (hε : 0 < ε)
+    (hlower : ∀ i j, ε ≤ K.weight i j)
+    (hεmass : (n : ℝ) * ε ≤ 1)
+    (hεtotal : 0 < (n : ℝ) * ε)
+    (ρ σ : FiniteProbabilityState n)
+    (hρ : finiteStochasticEvolution K ρ = ρ)
+    (hσ : finiteStochasticEvolution K σ = σ) :
+    ρ = σ := by
+  have hzero : ∑ j, (ρ.population j - σ.population j) = 0 := by
+    rw [Finset.sum_sub_distrib, ρ.total_one, σ.total_one]
+    ring
+  have hcontract :=
+    finiteStochasticKernel_l1_zeroMass_strict_contraction
+      K ε hε hlower hεmass
+      (fun j => ρ.population j - σ.population j) hzero
+  rw [hρ, hσ] at hcontract
+  have hdist_nonneg :
+      0 ≤ ∑ j, |ρ.population j - σ.population j| := by
+    apply Finset.sum_nonneg
+    intro j hj
+    exact abs_nonneg _
+  have hdist_zero :
+      (∑ j, |ρ.population j - σ.population j|) = 0 := by
+    nlinarith
+  apply finiteProbabilityState_ext
+  intro i
+  have hcoord :
+      |ρ.population i - σ.population i| = 0 := by
+    have hle :
+        |ρ.population i - σ.population i| ≤
+          ∑ j, |ρ.population j - σ.population j| :=
+      Finset.single_le_sum
+        (fun j hj => abs_nonneg (ρ.population j - σ.population j))
+        (Finset.mem_univ i)
+    rw [hdist_zero] at hle
+    exact le_antisymm hle (abs_nonneg _)
+  exact sub_eq_zero.mp (abs_eq_zero.mp hcoord)
+
 end CRPCRD.Omnidirectional
