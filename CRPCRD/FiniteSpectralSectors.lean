@@ -839,4 +839,32 @@ theorem finiteModeCoupling_implicitMidpoint_resolvent_norm_le
   nlinarith [henergy, hnonneg]
 
 
+/--
+The finite skew-coupling implicit-midpoint resolvent depends
+nonexpansively on its forcing: any two solutions corresponding to
+forcing vectors b₁ and b₂ differ in Euclidean norm by at most
+‖b₁-b₂‖₂. This is a finite-dimensional input-stability estimate.
+-/
+theorem finiteModeCoupling_implicitMidpoint_resolvent_forcing_stability
+    {n : ℕ} (z₁ z₂ b₁ b₂ : Fin n → ℝ)
+    (V : Fin n → Fin n → ℝ) (τ : ℝ)
+    (hskew : ∀ i j, V i j = -V j i)
+    (hsolve₁ : ∀ i, z₁ i - (τ / 2) * finiteModeCoupling V z₁ i = b₁ i)
+    (hsolve₂ : ∀ i, z₂ i - (τ / 2) * finiteModeCoupling V z₂ i = b₂ i) :
+    (∑ i : Fin n, (z₁ i - z₂ i) ^ 2) ≤
+      ∑ i : Fin n, (b₁ i - b₂ i) ^ 2 := by
+  have hsolve : ∀ i,
+      (z₁ i - z₂ i) -
+        (τ / 2) * finiteModeCoupling V (z₁ - z₂) i =
+          b₁ i - b₂ i := by
+    intro i
+    have hlin := congrFun
+      (map_sub (finiteModeCouplingLinearMap V) z₁ z₂) i
+    simp [finiteModeCouplingLinearMap] at hlin
+    rw [hlin]
+    linarith [hsolve₁ i, hsolve₂ i]
+  exact finiteModeCoupling_implicitMidpoint_resolvent_norm_le
+    (z₁ - z₂) (b₁ - b₂) V τ hskew hsolve
+
+
 end CRPCRD.Omnidirectional
