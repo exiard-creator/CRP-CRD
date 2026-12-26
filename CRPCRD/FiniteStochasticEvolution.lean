@@ -362,6 +362,7 @@ theorem finiteStochasticKernel_invariant_probability_unique
               apply Finset.sum_congr rfl
               intro i _
               congr 1
+              rw [← Finset.sum_sub_distrib]
               apply Finset.sum_congr rfl
               intro j _
               ring
