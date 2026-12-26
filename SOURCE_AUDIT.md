@@ -1,3 +1,36 @@
+## 有限可逆確率核の L² 等号条件と定数関数性 (2026-12-27)
+
+Added `finiteStochasticKernelDetailedBalance_backward_l2_equality_iff_constant_of_connected_selfLoop` to
+`CRPCRD/FiniteStochasticEvolution.lean`. Under connected positive
+transition support and one positive self-loop, equality in the
+backward weighted L² contraction holds exactly for constant
+observables. The self-loop excludes the alternating-class equality
+modes possible for reversible bipartite chains.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+`Fin n`; a strictly positive reference weight `π`; detailed
+balance; a specified root with a positive self-loop; and every state
+reachable from that root by a finite chain of positive transition
+weights. Detailed balance and strict positivity of `π` make the
+support relation symmetric. No normalization of `π`, uniform
+transition lower bound, or separate aperiodicity premise is assumed.
+This is a finite discrete-time result.
+
+**Duplicate check:** searched the exact declaration name and
+semantic variants for the equivalence between zero backward L²
+dissipation and constancy under reversible connected support with a
+positive self-loop. No equivalent declaration was found. The
+existing `finiteStochasticKernelDetailedBalance_backward_l2_equality_iff`
+characterizes equality by local constancy on each incoming support
+column, but does not propagate that condition globally or identify
+the constant-observable equality class.
+
+**UNVERIFIED:** code commit `7725a18` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
+pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限可逆確率核の後退 L² 縮小における等号条件 (2026-12-27)
 
 Added `finiteStochasticKernelDetailedBalance_backward_l2_equality_iff`
