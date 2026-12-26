@@ -1,3 +1,39 @@
+## 非零ソース付き有限 explicit-Euler 曲率エネルギーの定量的散逸 (2026-12-27)
+
+Added `finiteCurvatureEnergy_explicitEuler_forced_quantitative_dissipation`
+to `CRPCRD/FiniteCurvatureEnergy.lean`. This extends the existing
+spectral-gap dissipation estimate from zero source to arbitrary source:
+the next-step curvature norm plus a positive dissipation margin is
+bounded by the current curvature norm plus an explicit quadratic
+source-input term.
+
+**Assumptions:** the existing real inner-product-space curvature /
+codifferential adjunction; positive damping eta; nonnegative step tau;
+positive spectral-gap constant mu and dissipation margin nu; the
+pointwise gap inequality
+`mu * ‖curvature‖ ≤ ‖codifferential curvature‖`; arbitrary source;
+and the explicit quadratic-step bound
+`tau^2 * ‖d(velocity)‖^2 ≤
+tau * (eta * mu^2 - nu) * ‖curvature‖^2`.
+The conclusion is a finite/algebraic one-step estimate, not a
+continuum evolution or PDE theorem.
+
+**Duplicate check:** searched the exact proposed declaration name
+and semantic variants for a source-driven explicit-Euler curvature
+energy estimate with a spectral gap and positive dissipation margin.
+No equivalent declaration was found. The existing
+`finiteCurvatureEnergy_explicitEuler_quantitative_dissipation`
+assumes zero source; the general-source
+`finiteCurvatureEnergy_explicitEuler_le` retains the codifferential
+term and quadratic-step correction but does not derive a positive
+gap-based dissipation margin with an explicit source norm term.
+
+**UNVERIFIED:** code commit `3fe7381` and this audit entry are pushed
+to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
+No local build or GitHub Actions were run.
+
+---
+
 ## 有限交代双線形関係の対角条件からの外積因子化 (2026-12-27)
 
 Added `alternatingPairFactorN_existsUnique_of_diagonal_zero` to
@@ -24,9 +60,9 @@ condition alone. The existing
 vanishing and skew-symmetry; no declaration with only the diagonal
 hypothesis was found.
 
-**UNVERIFIED:** code commit `b78eb63` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
-pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed that commit `25ab979` passed the
+full repository build with Lean 4.19.0 / Mathlib 4.19.0 (exit 0,
+zero errors).
 
 ---
 
@@ -88,9 +124,9 @@ was found. Existing
 prove nonincrease under a direct damping-margin condition, but do
 not conclude the gap-parameterized positive dissipation inequality.
 
-**UNVERIFIED:** code commit `cc17dd4` (proof-scaling correction `dbf116e`) and this audit entry are pushed to `main`.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
-or GitHub Actions were run.
+**VERIFIED:** Muse confirmed that commit `25ab979` passed the
+full repository build with Lean 4.19.0 / Mathlib 4.19.0 (exit 0,
+zero errors).
 
 ---
 
