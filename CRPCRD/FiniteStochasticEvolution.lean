@@ -807,8 +807,7 @@ theorem finiteStochasticEvolutionNonautonomousIterate_l1_exponential_contraction
       _ = Real.exp (-((n : ℝ) * (∑ r ∈ Finset.range m, ε r))) := by
             rw [← Real.exp_sum]
             congr 1
-            rw [Finset.sum_mul]
-            ring
+            rw [Finset.sum_neg_distrib, ← Finset.mul_sum]
   have hinitial : 0 ≤ ∑ j, |ρ.population j - σ.population j| :=
     Finset.sum_nonneg fun j _ => abs_nonneg _
   calc
