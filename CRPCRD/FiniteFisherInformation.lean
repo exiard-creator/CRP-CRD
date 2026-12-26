@@ -14,7 +14,7 @@ Var(P) = Varρ(S) + (ℏ²/4) Σᵢ (ρᵢ')²/ρᵢ.
 
 This is a finite algebraic identity. It does not formalize the
 continuum differential operator, integration-by-parts hypotheses,
-or the position–momentum uncertainty inequality.
+or the continuum position–momentum uncertainty inequality. It also proves a finite Gaussian-score equality identity under an explicit linear-score hypothesis.
 -/
 
 namespace CRPCRD
