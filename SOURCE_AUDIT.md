@@ -1,3 +1,29 @@
+## Theorem 22.21: finite gauge-invariant field/covariant-derivative wedge (2026-12-26)
+
+Added `finiteCovariantFieldDerivativeWedge_gauge_invariant` to
+`CRPCRD/FiniteGaugeCovariantDerivative.lean`. At a directed edge
+`x → y`, the finite complex field at the target vertex and its
+link-covariant difference both transform by the same unit phase.
+Their real/imaginary oriented wedge is therefore gauge invariant.
+This formalizes a local pair-frame invariant that complements the
+finite covariant edge-energy result.
+
+**Assumptions:** arbitrary vertex type, real-valued link connection
+and gauge parameter, complex vertex field, and an arbitrary directed
+edge. No finiteness, edge-weight, positivity, or field-equation
+assumption is needed for this pointwise identity.
+
+**Scope:** this is a finite algebraic local wedge coefficient. It
+does not construct differential forms, a Hodge operator, a manifold
+covariant-gradient identity, or the full feedback/curvature bridge
+of Theorem 22.21.
+
+**UNVERIFIED:** code and audit entry pushed to `main`; Muse's Lean
+4.19.0 / Mathlib 4.19.0 build is pending. No local build or GitHub
+Actions were run.
+
+---
+
 
 ## Theorem 22.5: finite gauge-invariant covariant edge energy (2026-12-26)
 
