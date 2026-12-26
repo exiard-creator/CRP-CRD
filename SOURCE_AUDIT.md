@@ -7885,3 +7885,35 @@ balance are distinct statements; none gives this L¹ estimate.
 **UNVERIFIED:** code and this audit entry are pushed to `main`.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
 or GitHub Actions were run.
+
+
+## 有限重み付きグラフ Schrödinger resolvent の正値保存 (2026-12-27)
+
+Added `finiteWeightedGraphP123Schrodinger_resolvent_nonneg` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. It extends the
+existing shifted-Laplacian positivity principle to a nonconstant
+on-site potential: if `(c + Vᵢ) > 0` at every vertex, the source
+is pointwise nonnegative, and a candidate field satisfies
+`(c I + V + L)x = f`, then `xᵢ ≥ 0` at every vertex.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted-graph structure; real `c` and pointwise strict
+positivity `0 < c + G.potential i`; real fields `x,f`; a
+pointwise nonnegative source; and the explicit coordinatewise
+Schrödinger equation. No connectedness or uniform positive lower
+edge-weight bound is required. The theorem is conditional on the
+displayed solution and makes no existence claim.
+
+**Duplicate check:** searched the exact proposed declaration name and
+semantic variants for positivity preservation of a finite
+weighted-graph Schrödinger resolvent with nonconstant on-site
+potential. The existing resolvent nonnegativity theorem covers only
+the constant-shift operator `c I + L`; the existing Schrödinger
+quadratic-form and L² bounds do not imply or state this pointwise
+order result. No equivalent declaration was found.
+
+**UNVERIFIED:** code commit `e63de30` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
+pending. No local build or GitHub Actions were run.
+
+---
