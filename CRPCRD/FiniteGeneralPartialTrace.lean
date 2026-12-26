@@ -300,6 +300,26 @@ theorem finiteGeneralPartialTraceRight_local_expectation
           rw [finiteGeneralPartialTraceRight_trace]
 
 
+/-- The finite partial trace onto a retained factor is surjective whenever
+the discarded coordinate type is nonempty. A matrix on the retained
+system can be embedded as a product with a rank-one diagonal matrix
+of trace one on the discarded factor.
+
+**Assumption:** the discarded finite coordinate type D is nonempty.
+No positivity, Hermiticity, or normalization condition is imposed on
+the retained matrix. -/
+theorem finiteGeneralPartialTraceRight_surjective
+    (hD : Nonempty D) (M : Matrix A A ℂ) :
+    ∃ X : Matrix (A × D) (A × D) ℂ,
+      finiteGeneralPartialTraceRight X = M := by
+  obtain ⟨d⟩ := hD
+  refine ⟨Matrix.kroneckerMap (· * ·) M (Matrix.single d d (1 : ℂ)), ?_⟩
+  rw [finiteGeneralPartialTraceRight_kronecker]
+  have htrace : Matrix.trace (Matrix.single d d (1 : ℂ)) = 1 := by
+    simp [Matrix.trace]
+  rw [htrace, one_smul]
+
+
 end
 
 end CRPCRD
