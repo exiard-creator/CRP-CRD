@@ -10,7 +10,7 @@ controls the total solution mass, independently of graph topology.
 **Assumptions:** finite vertex type `Fin n`; the existing symmetric
 weighted-graph structure; arbitrary real `c` and real fields `x,f`;
 and the explicit coordinatewise resolvent equation. No positivity of
-`c) or `f`, connectedness, strict edge-weight lower bound, or
+`c` or `f`, connectedness, strict edge-weight lower bound, or
 separate existence premise is imposed. The result is conditional on
 a candidate solution.
 
