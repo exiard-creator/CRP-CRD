@@ -54,7 +54,6 @@ theorem finiteGeneralPartialTraceRight_trace
       Matrix.trace M := by
   simp only [Matrix.trace, Matrix.diag, finiteGeneralPartialTraceRight,
     Fintype.sum_prod_type]
-  rw [Finset.sum_comm]
 
 end
 
