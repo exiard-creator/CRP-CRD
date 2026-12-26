@@ -5158,3 +5158,21 @@ or Banach-space regularity in Theorem 10.1.
 
 **UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0
 module-only build is pending. No local build or GitHub Actions were run.
+
+
+## Proposition 9.6: finite bounded-input memory response
+
+Added `anisotropicMemoryResponse_finite_bound` to
+`CRPCRD/AnisotropicMemoryEstimate.lean`. For a finite causal
+convolution at horizon n, assume each kernel coefficient satisfies
+`‖K k‖ ≤ |ε|² M C² q^k`, with M,C ≥ 0 and 0 ≤ q < 1, and every
+input sample in the history has norm at most B, with B ≥ 0. The
+theorem bounds the norm of the accumulated response by
+`B |ε|² M C²/(1-q)`, uniformly in the finite horizon.
+
+This is a finite discrete input-to-response estimate, not merely a
+kernel-sum statement. It does not derive geometric decay from the
+unresolved propagator, nor prove a continuous-time Volterra estimate.
+
+**UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 build is pending.
+No local build or GitHub Actions were run.
