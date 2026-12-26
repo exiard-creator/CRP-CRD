@@ -3,6 +3,8 @@ import CRPCRD.FiniteHermitianCurrent
 import CRPCRD.PairExchange
 import CRPCRD.FiniteGaugeCovariantDerivative
 import CRPCRD.CrossProduct
+import CRPCRD.GeneralHodgeDegree
+import CRPCRD.FiniteWinding
 
 /-!
 # Finite discrete component of Theorem 24.1
@@ -151,5 +153,47 @@ theorem finiteTheorem24_1_cross_product_closure_package
       CRPCRD.SpatialClosure.cross3_ne_zero_of_independent_pair a b ha hnot,
       CRPCRD.SpatialClosure.cross3_left_mem_span a b,
       CRPCRD.SpatialClosure.cross3_right_mem_span a b⟩
+
+
+/-- Finite degree-bookkeeping package for conclusion (e) of Theorem 24.1.
+
+For the finite Hodge-degree model, a two-form complement has one-form
+degree exactly in dimension three. This is the degree-matching
+consequence only; it does not formalize the full SO(n)-natural
+primitive-free return-map classification or derive the minimality
+postulate. -/
+theorem finiteTheorem24_1_same_type_degree_package
+    (n : ℕ) (hn : 2 ≤ n) :
+    CRPCRD.SpatialClosure.generalHodgeComplementDegree n 2 = 1 ↔
+      n = 3 := by
+  exact CRPCRD.SpatialClosure.generalHodge_two_form_output_one_iff_three
+    n hn
+
+/-- Finite degree-exclusion package for conclusion (g) of Theorem 24.1.
+
+In dimension seven the Hodge complement of a two-form has degree five,
+not the one-form degree required for same-type return. This excludes
+the seven-dimensional branch only within the Hodge-only minimal-degree
+model; it does not formalize the exceptional G2 multiplication data
+or prove a general classification of seven-dimensional cross products. -/
+theorem finiteTheorem24_1_seven_dimensional_hodge_exclusion_package :
+    CRPCRD.SpatialClosure.generalHodgeComplementDegree 7 2 = 5 ∧
+      CRPCRD.SpatialClosure.generalHodgeComplementDegree 7 2 ≠ 1 := by
+  exact CRPCRD.SpatialClosure.generalHodge_two_form_seven_dimensional
+
+/-- Finite lifted-phase analogue for conclusion (i) of Theorem 24.1.
+
+For a finite sampled real phase lift, an endpoint-preserving perturbation
+preserves the integer winding label. The endpoint condition is explicit:
+this is not the continuous homotopy-invariance theorem for a
+circle-valued field on a spatial loop, nor does it identify nodal
+defect-line directions. -/
+theorem finiteTheorem24_1_finite_winding_package
+    (θ δ : ℕ → ℝ) (n : ℕ) (m : ℤ)
+    (hperiodic : δ n = δ 0) :
+    CRPCRD.HasFinitePhaseWinding (fun i => θ i + δ i) n m ↔
+      CRPCRD.HasFinitePhaseWinding θ n m := by
+  exact CRPCRD.finitePhaseWinding_iff_after_periodic_perturbation
+    θ δ n m hperiodic
 
 end CRPCRD
