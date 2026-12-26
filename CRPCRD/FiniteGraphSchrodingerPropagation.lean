@@ -1441,4 +1441,64 @@ theorem finiteWeightedGraphP123Laplacian_degree_upper_bound
       mul_le_mul_of_nonneg_left htotal (by norm_num)
     _ = 2 * D * (∑ i, (x i) ^ 2) := by ring
 
+
+/-- Upper spectral-form bound for the finite weighted-graph
+Schrödinger operator. A pointwise upper bound on the on-site potential,
+together with an explicit upper bound on every weighted vertex degree,
+bounds the full quadratic form from above. This applies to sparse
+finite graphs with nonuniform edge weights; it does not require
+connectedness or a positive lower edge-weight bound. -/
+theorem finiteWeightedGraphP123Schrodinger_quadratic_upper_bound
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (v₁ D : ℝ) (hV : ∀ i : Fin n, G.potential i ≤ v₁)
+    (hD : 0 ≤ D)
+    (hdegree : ∀ i : Fin n, (∑ j, G.kappa i j) ≤ D)
+    (x : Fin n → ℝ) :
+    (∑ i, x i *
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i)) ≤
+      (v₁ + 2 * D) * (∑ i, (x i) ^ 2) := by
+  have hpotential :
+      (∑ i, x i * (G.potential i * x i)) ≤
+        v₁ * (∑ i, (x i) ^ 2) := by
+    calc
+      (∑ i, x i * (G.potential i * x i)) =
+          ∑ i, G.potential i * (x i) ^ 2 := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+      _ ≤ ∑ i, v₁ * (x i) ^ 2 := by
+            apply Finset.sum_le_sum
+            intro i hi
+            exact mul_le_mul_of_nonneg_right (hV i) (sq_nonneg (x i))
+      _ = v₁ * (∑ i, (x i) ^ 2) := by
+            rw [Finset.mul_sum]
+  have hlaplacian :=
+    finiteWeightedGraphP123Laplacian_degree_upper_bound
+      G D hD hdegree x
+  have hcombine :
+      (∑ i, x i * (G.potential i * x i)) +
+          (∑ i, x i *
+            finiteWeightedGraphP123LaplacianAction G x i) =
+        ∑ i, x i *
+          (G.potential i * x i +
+            finiteWeightedGraphP123LaplacianAction G x i) := by
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro i hi
+    ring
+  calc
+    (∑ i, x i *
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i))
+        =
+        (∑ i, x i * (G.potential i * x i)) +
+          (∑ i, x i *
+            finiteWeightedGraphP123LaplacianAction G x i) :=
+      hcombine.symm
+    _ ≤ v₁ * (∑ i, (x i) ^ 2) +
+          2 * D * (∑ i, (x i) ^ 2) :=
+      add_le_add hpotential hlaplacian
+    _ = (v₁ + 2 * D) * (∑ i, (x i) ^ 2) := by ring
+
 end CRPCRD
