@@ -247,8 +247,10 @@ theorem tracelessHermitian_twoByTwo_eq_unique_pauliDirection
       simp [pauliDirectionMatrix, ha2]
   refine ⟨a, hrepr, ?_⟩
   intro b hb
-  have h00b := congrArg (fun N : Matrix (Fin 2) (Fin 2) ℂ => N 0 0) hb
-  have h01b := congrArg (fun N : Matrix (Fin 2) (Fin 2) ℂ => N 0 1) hb
+  have hab : pauliDirectionMatrix a = pauliDirectionMatrix b :=
+    hrepr.symm.trans hb
+  have h00b := congrArg (fun N : Matrix (Fin 2) (Fin 2) ℂ => N 0 0) hab
+  have h01b := congrArg (fun N : Matrix (Fin 2) (Fin 2) ℂ => N 0 1) hab
   have ha2b : a 2 = b 2 := by
     have h : (a 2 : ℂ) = (b 2 : ℂ) := by
       simpa [pauliDirectionMatrix] using h00b
