@@ -2576,4 +2576,68 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_l1_absolute_source_bound
       mul_le_mul_of_nonneg_left hsum (le_of_lt hc)
     _ = ∑ i, |f i| := hmass
 
+
+/-- Increasing the scalar shift of a finite Schrödinger resolvent
+decreases its solution pointwise, even in the presence of a
+nonconstant on-site potential. The proof first establishes
+nonnegativity of the solution at the larger shift, then applies
+positivity preservation to the difference.
+
+**Assumptions:** finite vertex type Fin n; the existing symmetric,
+nonnegative weighted-graph structure and its fixed real potential;
+two shifts c ≤ d such that c + G.potential i > 0 at every vertex;
+a pointwise nonnegative common source; and candidate solutions of
+both coordinatewise equations. No connectedness or uniform positive
+lower bound on edge weights is required. The result is conditional
+on both solutions and asserts no existence theorem. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_shift_monotone
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c d : ℝ) (hcd : c ≤ d)
+    (hdiag : ∀ i : Fin n, 0 < c + G.potential i)
+    (x y f : Fin n → ℝ)
+    (hf : ∀ i, 0 ≤ f i)
+    (hx : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i)
+    (hy : ∀ i,
+      d * y i +
+        (G.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction G y i) = f i) :
+    ∀ i, y i ≤ x i := by
+  have hddiag : ∀ i : Fin n, 0 < d + G.potential i := by
+    intro i
+    linarith [hdiag i]
+  have hy_nonneg :=
+    finiteWeightedGraphP123Schrodinger_resolvent_nonneg
+      G d hddiag y f hf hy
+  have hshift : 0 ≤ d - c := sub_nonneg.mpr hcd
+  have haction (i : Fin n) :
+      finiteWeightedGraphP123LaplacianAction G
+          (fun j => x j - y j) i =
+        finiteWeightedGraphP123LaplacianAction G x i -
+          finiteWeightedGraphP123LaplacianAction G y i := by
+    simp only [finiteWeightedGraphP123LaplacianAction]
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  have hsolve (i : Fin n) :
+      c * (x i - y i) +
+        (G.potential i * (x i - y i) +
+          finiteWeightedGraphP123LaplacianAction G
+            (fun j => x j - y j) i) =
+        (d - c) * y i := by
+    rw [haction i]
+    linarith [hx i, hy i]
+  have hsource : ∀ i, 0 ≤ (d - c) * y i := by
+    intro i
+    exact mul_nonneg hshift (hy_nonneg i)
+  have hnonneg :=
+    finiteWeightedGraphP123Schrodinger_resolvent_nonneg
+      G c hdiag (fun i => x i - y i)
+      (fun i => (d - c) * y i) hsource hsolve
+  intro i
+  exact sub_nonneg.mp (hnonneg i)
+
 end CRPCRD
