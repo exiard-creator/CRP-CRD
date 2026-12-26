@@ -119,6 +119,22 @@ theorem finiteGeneralPartialTraceRight_posSemidef
     rw [hsum]
     exact Finset.sum_nonneg (fun z hz => hterm z)
 
+/-- Complete-positivity criterion for the finite partial trace:
+after adjoining an arbitrary finite untouched ancilla C to the retained
+system, tracing out D still sends every positive-semidefinite joint
+matrix to a positive-semidefinite matrix. The retained coordinate is
+C × A, so this is the finite-dimensional amplification criterion for
+complete positivity; no state normalization or Hermiticity premise
+beyond positive semidefiniteness is added. -/
+theorem finiteGeneralPartialTraceRight_completelyPositive
+    {C : Type*} [Fintype C] [DecidableEq C]
+    (M : Matrix ((C × A) × D) ((C × A) × D) ℂ)
+    (hM : Matrix.PosSemidef M) :
+    Matrix.PosSemidef
+      (finiteGeneralPartialTraceRight (A := C × A) M) := by
+  exact finiteGeneralPartialTraceRight_posSemidef
+    (A := C × A) (D := D) M hM
+
 /-- Taking the partial trace of a finite density matrix produces
 another finite density matrix. This is a finite-dimensional result. -/
 def finiteGeneralPartialTraceRightDensity
