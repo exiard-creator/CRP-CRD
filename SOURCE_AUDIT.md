@@ -5324,3 +5324,23 @@ a continuum limit.
 **UNVERIFIED:** code and audit pushed to `main`; Muse build pending.
 No local build or GitHub Actions were run.
 
+
+
+## §16: exact computational support of the finite paired singlet (2026-12-26)
+
+Added `finiteQubitStandardPairingSinglet_ne_zero_iff` to
+`FiniteQubitTensorSU2Action.lean`. For the standard adjacent pairing
+on (2k) qubits, a computational-basis coefficient is nonzero exactly
+when every pair ((2j,2j+1)) contains opposite bits. This identifies
+the support of the state explicitly, complementing the existing
+zero-or-one squared-magnitude theorem: on that support the coefficient
+is necessarily (+1) or (-1), and outside it the coefficient is zero.
+
+The result assumes the fixed adjacent-pairing convention in the
+existing definition. It is a finite coordinate support theorem; it
+does not classify all SU(2)-invariant vectors or prove that these
+vectors span the full invariant subspace.
+
+**UNVERIFIED:** code and audit pushed to `main`; Muse's Lean 4.19.0 /
+Mathlib 4.19.0 build is pending. No local build or GitHub Actions were run.
+
