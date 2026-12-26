@@ -996,4 +996,59 @@ theorem finiteWeightedGraphP123Laplacian_star_pinned_coercivity
       mul_le_mul_of_nonneg_left hbound (by norm_num)
 
 
+
+
+/-- A finite Poincare-type spectral-gap estimate for a complete
+weighted graph. Under a uniform positive lower bound on every
+off-diagonal coupling, every mean-zero real field has Dirichlet
+energy at least (κ₀ / 2) times its squared Euclidean norm.
+
+The mean-zero condition removes the constant mode. The estimate is
+finite-dimensional and does not assert a continuum spectral-gap
+limit; the constant is a valid, not necessarily optimal, lower bound. -/
+theorem finiteWeightedGraphP123Laplacian_meanZero_coercivity
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (κ₀ : ℝ) (hκ₀ : 0 < κ₀)
+    (hmin : ∀ i j : Fin n, i ≠ j → κ₀ ≤ G.kappa i j)
+    (x : Fin n → ℝ) (hsum : ∑ i, x i = 0)
+    (a : Fin n) :
+    (κ₀ / 2) * (∑ i, (x i) ^ 2) ≤
+      ∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i := by
+  have hcross : ∑ i, x i * x a = 0 := by
+    rw [← Finset.sum_mul, hsum]
+    simp
+  have hconstant :
+      (∑ i : Fin n, (x a) ^ 2) =
+        (Fintype.card (Fin n) : ℝ) * (x a) ^ 2 := by
+    simp
+  have hvariance :
+      (∑ i, (x i - x a) ^ 2) =
+        (∑ i, (x i) ^ 2) +
+          (Fintype.card (Fin n) : ℝ) * (x a) ^ 2 := by
+    calc
+      (∑ i, (x i - x a) ^ 2) =
+          ∑ i, (x i ^ 2 - 2 * (x i * x a) + (x a) ^ 2) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+      _ = (∑ i, (x i) ^ 2) -
+            2 * (∑ i, x i * x a) +
+            ∑ i, (x a) ^ 2 := by
+              rw [Finset.sum_add_distrib, Finset.sum_sub_distrib]
+              ring
+      _ = (∑ i, (x i) ^ 2) +
+            (Fintype.card (Fin n) : ℝ) * (x a) ^ 2 := by
+              rw [hcross, hconstant]
+              ring
+  have hnorm_le :
+      (∑ i, (x i) ^ 2) ≤ ∑ i, (x i - x a) ^ 2 := by
+    rw [hvariance]
+    nlinarith [sq_nonneg (x a)]
+  have hpinned :=
+    finiteWeightedGraphP123Laplacian_pinned_coercivity
+      G κ₀ hκ₀ hmin x a
+  exact le_trans
+    (mul_le_mul_of_nonneg_left hnorm_le (by positivity))
+    hpinned
+
 end CRPCRD
