@@ -2367,6 +2367,132 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_l2_bound
 
 
 
+/-- Dirichlet-energy estimate for the finite Schrödinger resolvent.
+If the total diagonal coefficient c + Vᵢ is bounded below by μ > 0,
+then μ times the weighted edge-difference energy of a solution is
+bounded by the squared Euclidean norm of its source.
+
+**Assumptions:** finite vertex type Fin n; the existing symmetric,
+nonnegative weighted-graph structure and fixed real on-site
+potential; μ > 0 and μ ≤ c + G.potential i at every vertex; real
+fields x and f; and the explicit coordinatewise Schrödinger
+resolvent equation. No connectedness or positive lower edge-weight
+bound is required. The result is conditional on a candidate solution. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_dirichlet_energy_bound
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c μ : ℝ) (hμ : 0 < μ)
+    (hcoercive : ∀ i : Fin n, μ ≤ c + G.potential i)
+    (x f : Fin n → ℝ)
+    (hsolve : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i) :
+    μ * ((1 / 2 : ℝ) * ∑ i, ∑ j,
+      G.kappa i j * (x i - x j) ^ 2) ≤ ∑ i, (f i) ^ 2 := by
+  classical
+  let S : ℝ := ∑ i, (x i) ^ 2
+  let P : ℝ := ∑ i, x i * f i
+  let F : ℝ := ∑ i, (f i) ^ 2
+  let E : ℝ := (1 / 2 : ℝ) * ∑ i, ∑ j,
+    G.kappa i j * (x i - x j) ^ 2
+  have hS : 0 ≤ S := by
+    dsimp [S]
+    exact Finset.sum_nonneg fun i hi => sq_nonneg (x i)
+  have hF : 0 ≤ F := by
+    dsimp [F]
+    exact Finset.sum_nonneg fun i hi => sq_nonneg (f i)
+  have hE : 0 ≤ E := by
+    dsimp [E]
+    positivity
+  have hV : ∀ i : Fin n, μ - c ≤ G.potential i := by
+    intro i
+    linarith [hcoercive i]
+  have hpotential :
+      (μ - c) * S ≤ ∑ i, G.potential i * (x i) ^ 2 := by
+    dsimp [S]
+    calc
+      (μ - c) * (∑ i, (x i) ^ 2) =
+          ∑ i, (μ - c) * (x i) ^ 2 := by
+            rw [Finset.mul_sum]
+      _ ≤ ∑ i, G.potential i * (x i) ^ 2 := by
+            apply Finset.sum_le_sum
+            intro i hi
+            exact mul_le_mul_of_nonneg_right (hV i) (sq_nonneg (x i))
+  have hform :=
+    finiteWeightedGraphP123Schrodinger_quadratic_eq_potential_add_edge_energy
+      G x
+  have hformLower :
+      (μ - c) * S + E ≤
+        ∑ i, x i *
+          (G.potential i * x i +
+            finiteWeightedGraphP123LaplacianAction G x i) := by
+    rw [hform]
+    dsimp [E]
+    exact add_le_add hpotential le_rfl
+  have hinner (i : Fin n) :
+      G.potential i * x i +
+        finiteWeightedGraphP123LaplacianAction G x i =
+          f i - c * x i := by
+    linarith [hsolve i]
+  have hrewrite :
+      (∑ i, x i *
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i)) =
+        P - c * S := by
+    calc
+      (∑ i, x i *
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i)) =
+          ∑ i, x i * (f i - c * x i) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [hinner i]
+      _ = (∑ i, x i * f i) - (∑ i, c * (x i) ^ 2) := by
+            calc
+              (∑ i, x i * (f i - c * x i)) =
+                  ∑ i, (x i * f i - c * (x i) ^ 2) := by
+                    apply Finset.sum_congr rfl
+                    intro i hi
+                    ring
+              _ = (∑ i, x i * f i) -
+                  (∑ i, c * (x i) ^ 2) := by
+                    rw [Finset.sum_sub_distrib]
+      _ = P - c * S := by
+            simp only [P, S]
+            rw [Finset.mul_sum]
+  have hpairEnergy : μ * S + E ≤ P := by
+    rw [hrewrite] at hformLower
+    dsimp [S, P] at hformLower ⊢
+    linarith
+  have hcs := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ x f
+  have hL2 :=
+    finiteWeightedGraphP123Schrodinger_resolvent_l2_bound
+      G c μ hμ hcoercive x f hsolve
+  have hcsScaled : μ ^ 2 * P ^ 2 ≤ μ ^ 2 * S * F := by
+    have h := mul_le_mul_of_nonneg_left hcs (sq_nonneg μ)
+    dsimp [S, P, F] at h ⊢
+    nlinarith
+  have hL2Scaled : μ ^ 2 * S * F ≤ F ^ 2 := by
+    have h := mul_le_mul_of_nonneg_right hL2 hF
+    dsimp [S, F] at h ⊢
+    nlinarith
+  have hmuP : μ * P ≤ F := by
+    have hP : 0 ≤ P := le_trans (by positivity) (le_trans (by
+      dsimp [P, S, E] at hpairEnergy ⊢
+      linarith) (by positivity))
+    nlinarith [hcsScaled, hL2Scaled, hP, hF, hμ]
+  have hE_le_P : E ≤ P := by
+    have hmass : 0 ≤ μ * S := mul_nonneg (le_of_lt hμ) hS
+    linarith [hpairEnergy]
+  have hfinal := mul_le_mul_of_nonneg_left hE_le_P (le_of_lt hμ)
+  calc
+    μ * ((1 / 2 : ℝ) * ∑ i, ∑ j,
+        G.kappa i j * (x i - x j) ^ 2) = μ * E := by rfl
+    _ ≤ μ * P := hfinal
+    _ ≤ F := hmuP
+    _ = ∑ i, (f i) ^ 2 := by rfl
+
+
 /-- Maximum-norm estimate for the finite Schrödinger resolvent with
 a possibly nonconstant on-site potential. If the total diagonal
 coefficient is bounded below by μ > 0 and |fᵢ| ≤ M, then every
