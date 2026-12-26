@@ -1172,6 +1172,8 @@ theorem finiteStochasticKernelDetailedBalance_backward_variance_identity
     _ = ∑ j, π j *
         ((∑ i, K.weight i j * f i ^ 2) -
           (∑ i, K.weight i j * f i) ^ 2) := by
+          apply Finset.sum_congr rfl
+          intro j hj
           rw [mul_sub, Finset.mul_sum]
           congr 1
           apply Finset.sum_congr rfl
