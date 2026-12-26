@@ -1494,6 +1494,162 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_strict_monotone_of_connecte
   linarith
 
 
+/-- Quantitative propagation of a positive resolvent source along
+positive-weight paths. A uniform lower bound ε on every positive edge
+and a uniform upper bound M on the total diagonal-plus-degree
+coefficient imply that each edge transmits at least the factor ε/M
+of the value at its far endpoint. Consequently, from a source vertex
+j with f j > 0, every vertex i in the positive-edge connected graph
+admits a finite path length m for which
+(ε/M)^m * (f j/M) ≤ x i.
+
+**Assumptions:** finite vertex type Fin n; the existing symmetric,
+nonnegative edge weights and fixed real on-site potential;
+0 < c + Vᵢ at every vertex; 0 < ε ≤ κᵢⱼ on every positive edge;
+0 < M and c + Vᵢ + Σⱼ κᵢⱼ ≤ M at every vertex; a nonnegative
+source with f j > 0 at the specified source vertex; positive-edge
+connectivity; and a candidate solution of the coordinatewise
+Schrödinger equation. No regularity, uniform graph geometry, or
+continuum estimate is asserted. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_path_lower_bound
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c ε M : ℝ)
+    (hdiag : ∀ i : Fin n, 0 < c + G.potential i)
+    (hε : 0 < ε) (hM : 0 < M)
+    (hedgeLower : ∀ i j, 0 < G.kappa i j → ε ≤ G.kappa i j)
+    (hdiagUpper : ∀ i : Fin n,
+      c + G.potential i + ∑ j, G.kappa i j ≤ M)
+    (x f : Fin n → ℝ) (j : Fin n)
+    (hf : ∀ i, 0 ≤ f i) (hsource : 0 < f j)
+    (hconnected : ∀ i k,
+      FiniteWeightedGraphP123PositiveConnected G i k)
+    (hsolve : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i) :
+    ∀ i, ∃ m : ℕ,
+      (ε / M) ^ m * (f j / M) ≤ x i := by
+  classical
+  have hxnonneg :=
+    finiteWeightedGraphP123Schrodinger_resolvent_nonneg
+      G c hdiag x f hf hsolve
+  have hsum_expand (i : Fin n) :
+      (∑ k : Fin n, G.kappa i k *
+        (x i - x k)) =
+        x i * (∑ k : Fin n, G.kappa i k) -
+          ∑ k : Fin n, G.kappa i k * x k := by
+    calc
+      (∑ k : Fin n, G.kappa i k * (x i - x k)) =
+          ∑ k : Fin n,
+            (G.kappa i k * x i - G.kappa i k * x k) := by
+              apply Finset.sum_congr rfl
+              intro k hk
+              ring
+      _ = (∑ k : Fin n, G.kappa i k * x i) -
+            ∑ k : Fin n, G.kappa i k * x k := by
+              rw [Finset.sum_sub_distrib]
+      _ = x i * (∑ k : Fin n, G.kappa i k) -
+            ∑ k : Fin n, G.kappa i k * x k := by
+              congr 1
+              calc
+                (∑ k : Fin n, G.kappa i k * x i) =
+                    ∑ k : Fin n, x i * G.kappa i k := by
+                      apply Finset.sum_congr rfl
+                      intro k hk
+                      ring
+                _ = x i * (∑ k : Fin n, G.kappa i k) := by
+                      rw [Finset.mul_sum]
+  have hbalance (i : Fin n) :
+      (c + G.potential i + ∑ k : Fin n, G.kappa i k) * x i =
+        f i + ∑ k : Fin n, G.kappa i k * x k := by
+    have heq := hsolve i
+    change c * x i +
+        (G.potential i * x i +
+          ∑ k : Fin n, G.kappa i k * (x i - x k)) = f i at heq
+    rw [hsum_expand i] at heq
+    linear_combination heq
+  have hsourceBase : f j / M ≤ x j := by
+    have hsumNonneg :
+        0 ≤ ∑ k : Fin n, G.kappa j k * x k :=
+      Finset.sum_nonneg fun k hk =>
+        mul_nonneg (G.kappa_nonneg j k) (hxnonneg k)
+    have hfirst :
+        f j ≤
+          (c + G.potential j + ∑ k : Fin n, G.kappa j k) * x j := by
+      rw [hbalance j]
+      linarith
+    have hsecond :
+        (c + G.potential j + ∑ k : Fin n, G.kappa j k) * x j ≤
+          M * x j :=
+      mul_le_mul_of_nonneg_right (hdiagUpper j) (hxnonneg j)
+    exact (div_le_iff₀ hM).2 (le_trans hfirst hsecond)
+  have hedgeRatio (a b : Fin n) (hab : 0 < G.kappa a b) :
+      (ε / M) * x b ≤ x a := by
+    have hsumNonneg :
+        0 ≤ ∑ k : Fin n, G.kappa a k * x k :=
+      Finset.sum_nonneg fun k hk =>
+        mul_nonneg (G.kappa_nonneg a k) (hxnonneg k)
+    have hterm :
+        G.kappa a b * x b ≤
+          ∑ k : Fin n, G.kappa a k * x k :=
+      Finset.single_le_sum
+        (fun k hk => mul_nonneg (G.kappa_nonneg a k) (hxnonneg k))
+        (Finset.mem_univ b)
+    have hbalanceBound :
+        G.kappa a b * x b ≤
+          (c + G.potential a + ∑ k : Fin n, G.kappa a k) * x a := by
+      rw [hbalance a]
+      linarith [hf a]
+    have hleft :
+        ε * x b ≤ G.kappa a b * x b :=
+      mul_le_mul_of_nonneg_right (hedgeLower a b hab) (hxnonneg b)
+    have hright :
+        (c + G.potential a + ∑ k : Fin n, G.kappa a k) * x a ≤
+          M * x a :=
+      mul_le_mul_of_nonneg_right (hdiagUpper a) (hxnonneg a)
+    have hmul : ε * x b ≤ M * x a :=
+      le_trans hleft (le_trans hbalanceBound hright)
+    calc
+      (ε / M) * x b = (ε * x b) / M := by ring
+      _ ≤ x a := (div_le_iff₀ hM).2 hmul
+  have hα : 0 ≤ ε / M := div_nonneg (le_of_lt hε) (le_of_lt hM)
+  have hpath :
+      ∀ a b : Fin n,
+        FiniteWeightedGraphP123PositiveConnected G a b →
+        ∃ m : ℕ, (ε / M) ^ m * x b ≤ x a := by
+    intro a b hab
+    induction hab with
+    | refl a =>
+        exact ⟨0, by simp⟩
+    | edge hedge =>
+        exact ⟨1, by simpa using hedgeRatio a b hedge⟩
+    | @trans a b d hab hbd ihab ihbd =>
+        obtain ⟨m, hm⟩ := ihab
+        obtain ⟨k, hk⟩ := ihbd
+        have hscaled :=
+          mul_le_mul_of_nonneg_left hk (pow_nonneg hα m)
+        have hcombine :
+            (ε / M) ^ m * ((ε / M) ^ k * x d) ≤
+              (ε / M) ^ m * x b := hscaled
+        have hpow :
+            (ε / M) ^ m * ((ε / M) ^ k * x d) =
+              (ε / M) ^ (m + k) * x d := by
+          rw [← pow_add]
+          ring
+        refine ⟨m + k, ?_⟩
+        calc
+          (ε / M) ^ (m + k) * x d =
+              (ε / M) ^ m * ((ε / M) ^ k * x d) := hpow.symm
+          _ ≤ (ε / M) ^ m * x b := hcombine
+          _ ≤ x a := hm
+  intro i
+  obtain ⟨m, hm⟩ := hpath i j (hconnected i j)
+  have hscaled :=
+    mul_le_mul_of_nonneg_left hsourceBase (pow_nonneg hα m)
+  refine ⟨m, ?_⟩
+  exact le_trans hscaled hm
+
+
 /-- Order preservation of the shifted finite weighted-graph resolvent.
 If two sources are ordered coordinatewise, then any corresponding
 solutions of (c I + L)x = f are ordered in the same way. This follows
