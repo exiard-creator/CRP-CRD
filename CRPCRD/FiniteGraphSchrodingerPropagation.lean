@@ -306,7 +306,7 @@ theorem finiteGraphP124_schrodingerPropagator_norm_le
     dsimp [A, x]
     rw [norm_smul, Complex.norm_mul, Complex.norm_I,
       one_mul, norm_neg, Complex.norm_real]
-    rw [abs_div, abs_neg, abs_of_pos hhbar]
+    rw [Real.norm_eq_abs, abs_div, abs_of_pos hhbar]
     calc
       (|t| / hbar) * ‖H‖ ≤ (|t| / hbar) * M :=
         mul_le_mul_of_nonneg_left hM (by positivity)
@@ -332,7 +332,7 @@ theorem finiteGraphP124_schrodingerPropagator_norm_le
       x ^ (m + G.dist i j) /
         (Nat.factorial (m + G.dist i j) : ℝ) := by
     dsimp [f]
-    rw [Complex.norm_mul, Complex.norm_inv, Complex.norm_natCast]
+    rw [Complex.norm_mul, norm_inv, Complex.norm_natCast]
     calc
       (Nat.factorial (m + G.dist i j) : ℝ)⁻¹ *
           ‖(A ^ (m + G.dist i j)) i j‖
@@ -1500,15 +1500,15 @@ theorem finiteWeightedGraphP123Schrodinger_quadratic_upper_bound
     _ = (v₁ + 2 * D) * (∑ i, (x i) ^ 2) := by ring
 
 
+attribute [local instance] instFiniteGraphP124MatrixNormedRing
+  instFiniteGraphP124MatrixNormedAlgebra
+
 /-- Quantitative propagation bound for the Schrödinger propagator of
 a finite weighted graph. The graph's adjacency support supplies the
 one-step locality hypothesis, while an explicit operator-norm bound
 controls the prefactor. Thus an amplitude between vertices at graph
 distance d is bounded by the factorially suppressed dth-order tail.
 The result is finite and discrete; no continuum limit is asserted. -/
-attribute [local instance] instFiniteGraphP124MatrixNormedRing
-  instFiniteGraphP124MatrixNormedAlgebra
-
 theorem finiteWeightedGraphP123SchrodingerPropagator_entry_bound
     {n : ℕ} (G : FiniteWeightedGraphP123 n)
     (D : _root_.FiniteGraphP124Distance n)
