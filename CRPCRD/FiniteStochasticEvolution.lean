@@ -176,4 +176,55 @@ theorem finiteStochasticEvolution_preserves_state
     (∑ i, (finiteStochasticEvolution K ρ).population i) = 1 :=
   (finiteStochasticEvolution K ρ).total_one
 
+
+/-- A finite column-stochastic evolution contracts the ℓ¹ distance
+between probability states. Equivalently, it is nonexpansive in total
+variation (up to the conventional factor 1/2). The only hypotheses are
+the existing nonnegative column-stochastic kernel and two probability
+states; no irreducibility, reversibility, or strictly positive
+transition probabilities are required. -/
+theorem finiteStochasticEvolution_l1_contraction
+    {n : ℕ} (K : FiniteStochasticKernel n)
+    (ρ σ : FiniteProbabilityState n) :
+    (∑ i, |(finiteStochasticEvolution K ρ).population i -
+        (finiteStochasticEvolution K σ).population i|) ≤
+      ∑ j, |ρ.population j - σ.population j| := by
+  have hdiff (i : Fin n) :
+      (finiteStochasticEvolution K ρ).population i -
+        (finiteStochasticEvolution K σ).population i =
+      ∑ j, K.weight i j * (ρ.population j - σ.population j) := by
+    simp only [finiteStochasticEvolution]
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  calc
+    (∑ i, |(finiteStochasticEvolution K ρ).population i -
+        (finiteStochasticEvolution K σ).population i|) =
+      ∑ i, |∑ j, K.weight i j *
+        (ρ.population j - σ.population j)| := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          rw [← hdiff i]
+    _ ≤ ∑ i, ∑ j, |K.weight i j *
+        (ρ.population j - σ.population j)| := by
+          apply Finset.sum_le_sum
+          intro i hi
+          exact Finset.abs_sum_le_sum_abs _ _
+    _ = ∑ i, ∑ j, K.weight i j *
+        |ρ.population j - σ.population j| := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          apply Finset.sum_congr rfl
+          intro j hj
+          rw [abs_mul, abs_of_nonneg (K.weight_nonneg i j)]
+    _ = ∑ j, (∑ i, K.weight i j) *
+        |ρ.population j - σ.population j| := by
+          rw [Finset.sum_comm]
+          apply Finset.sum_congr rfl
+          intro j hj
+          rw [← Finset.sum_mul]
+    _ = ∑ j, |ρ.population j - σ.population j| := by
+          simp [K.column_sum_one]
+
 end CRPCRD.Omnidirectional
