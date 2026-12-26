@@ -694,7 +694,7 @@ def finiteModeCouplingLinearMap
 
 /-- The linear resolvent map for one implicit-midpoint step:
 (I - (τ/2)V). -/
-def finiteModeCouplingImplicitMidpointResolventMap
+noncomputable def finiteModeCouplingImplicitMidpointResolventMap
     {n : ℕ} (V : Fin n → Fin n → ℝ) (τ : ℝ) :
     (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ) :=
   LinearMap.id - (τ / 2 : ℝ) • finiteModeCouplingLinearMap V
@@ -732,7 +732,7 @@ theorem finiteModeCoupling_implicitMidpoint_resolvent_bijective
         ring
       change (x i - y i) -
           (τ / 2) * finiteModeCoupling V (x - y) i = 0 at h
-      rw [hhalf d i] at h
+      rw [hhalf]
       dsimp [d]
       nlinarith
     have henergy :=
@@ -751,13 +751,15 @@ theorem finiteModeCoupling_implicitMidpoint_resolvent_bijective
           0 ≤ (τ ^ 2 / 4) *
             (∑ i : Fin n, (finiteModeCoupling V d i) ^ 2) := by
         positivity
-      nlinarith
+      nlinarith [henergy, hnonneg, (Finset.sum_nonneg (s := Finset.univ) (fun i _ => sq_nonneg (d i)))]
     have hpoint (i : Fin n) : d i = 0 := by
       have hle := Finset.single_le_sum
         (s := Finset.univ) (f := fun j : Fin n => d j ^ 2)
         (fun j hj => sq_nonneg (d j))
         (Finset.mem_univ i)
-      have hsq : d i ^ 2 = 0 := by nlinarith [hsum, hle]
+      have hsq : d i ^ 2 = 0 := by
+        simp only [] at hle
+        nlinarith [hsum, hle, sq_nonneg (d i)]
       nlinarith [hsq]
     apply funext
     intro i
@@ -793,8 +795,8 @@ theorem finiteModeCoupling_implicitMidpoint_resolvent_existsUnique
     have hzi := congrFun hz' i
     have hyi := hy i
     simp [finiteModeCouplingImplicitMidpointResolventMap,
-      finiteModeCouplingLinearMap] at hzi
-    linarith
+      finiteModeCouplingLinearMap] at hzi ⊢
+    linarith [hzi, hyi]
 
 
 end CRPCRD.Omnidirectional
