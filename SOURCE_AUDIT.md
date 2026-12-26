@@ -1,3 +1,25 @@
+## 有限 path holonomy の経路反転に対する逆元則 (2026-12-27)
+
+Added `discretePathHolonomy_reverse_mul` to
+`CRPCRD/FinitePullbackConnection.lean`. Reversing a finite path
+changes its U(1)-valued holonomy to the multiplicative inverse of
+the forward holonomy, stated as the product-equals-one identity.
+
+**Assumptions:** an arbitrary vertex type, a real-valued discrete
+edge connection satisfying antisymmetry
+`A y x = -A x y`, and an arbitrary finite vertex list. No
+closed-path condition, graph finiteness, or field equation is needed.
+
+**Scope:** inverse law for exponentiated Abelian transport along
+finite combinatorial paths. It does not establish non-Abelian
+path-ordering or continuum parallel transport.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## 有限 path holonomy の concatenation composition law (2026-12-27)
 
 Added `discretePathHolonomy_append` to
