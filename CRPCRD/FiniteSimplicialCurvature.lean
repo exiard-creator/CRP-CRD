@@ -64,4 +64,55 @@ theorem discreteQuadrilateral_diagonal_independence
   rw [discreteQuadrilateralCirculation_split_ik A hA,
     discreteQuadrilateralCirculation_split_jl A hA]
 
+
+/-- Sum of the oriented triangle curvatures in the fan triangulation
+of a finite polygonal path based at anchor. The list contains the
+successive boundary vertices, excluding the anchor. -/
+def discreteFanCurvature
+    {V : Type*} (A : DiscreteConnection V) (anchor : V) :
+    List V → ℝ
+  | [] => 0
+  | [_] => 0
+  | x :: y :: rest =>
+      discreteTriangleCurvature A anchor x y +
+        discreteFanCurvature A anchor (y :: rest)
+
+/-- Boundary circulation of the closed path from anchor through the
+listed vertices and back to anchor. -/
+def discreteFanBoundaryCirculation
+    {V : Type*} (A : DiscreteConnection V) (anchor : V) :
+    List V → ℝ
+  | [] => 0
+  | [x] => A anchor x + A x anchor
+  | x :: y :: rest =>
+      A anchor x + A x y +
+        (discreteFanBoundaryCirculation A anchor (y :: rest) -
+          A anchor y)
+
+/-- Finite discrete Stokes identity for a fan triangulation: the sum
+of the triangle curvatures equals the circulation around the polygonal
+boundary. Antisymmetry of the edge cochain is the explicit orientation
+condition; no geometric embedding or nondegeneracy of the vertices is
+required. -/
+theorem discreteFanCurvature_eq_boundary
+    {V : Type*} (A : DiscreteConnection V)
+    (hA : ∀ x y, A y x = -A x y) (anchor : V) (xs : List V) :
+    discreteFanCurvature A anchor xs =
+      discreteFanBoundaryCirculation A anchor xs := by
+  induction xs with
+  | nil =>
+      simp [discreteFanCurvature, discreteFanBoundaryCirculation]
+  | cons x xs ih =>
+      cases xs with
+      | nil =>
+          simp [discreteFanCurvature, discreteFanBoundaryCirculation,
+            hA x anchor]
+      | cons y rest =>
+          simp only [discreteFanCurvature,
+            discreteFanBoundaryCirculation,
+            discreteTriangleCurvature]
+          rw [ih]
+          ring
+
+
 end CRPCRD.Omnidirectional
