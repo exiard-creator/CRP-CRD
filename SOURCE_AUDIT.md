@@ -1,3 +1,28 @@
+## §9.4: 有限 implicit-midpoint 更新の内積保存 (2026-12-26)
+
+Added `finiteModeCoupling_implicitMidpoint_inner_eq` to
+`CRPCRD/FiniteSpectralSectors.lean`. Two states evolved by the same
+implicit-midpoint step for a skew-symmetric finite coupling preserve
+their Euclidean inner product. Thus the update preserves pairwise
+angles and orthogonality, not only each state's norm.
+
+**Assumptions:** finite real coordinate space `Fin n`; a real
+skew-symmetric coupling matrix; a common arbitrary real step size;
+and the two explicit coordinatewise implicit-midpoint update
+equations. No spectral block-diagonality, step-size restriction,
+positivity, or existence premise is assumed; the result is conditional
+on the two candidate updates satisfying their equations.
+
+**Scope:** pairwise inner-product preservation for the finite
+discrete-time update only. No infinite-dimensional or continuum
+evolution theorem is claimed.
+
+**UNVERIFIED:** code pushed to `main` in commit `15a516f`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module build is pending. No
+local build or GitHub Actions were run.
+
+---
+
 ## §12: 有限重み付きグラフ resolvent の順序保存 (2026-12-26)
 
 Added `finiteWeightedGraphP123Laplacian_resolvent_monotone`
