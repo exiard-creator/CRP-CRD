@@ -559,7 +559,7 @@ theorem finiteModeCoupling_implicitMidpoint_normSq_eq
     calc
       (∑ i : Fin n, xNext i ^ 2) - ∑ i : Fin n, x i ^ 2 =
           ∑ i : Fin n, (xNext i - x i) * (xNext i + x i) := by
-            rw [Finset.sum_sub_distrib]
+            rw [← Finset.sum_sub_distrib]
             apply Finset.sum_congr rfl
             intro i hi
             ring
