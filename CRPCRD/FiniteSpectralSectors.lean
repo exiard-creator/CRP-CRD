@@ -471,6 +471,15 @@ theorem finiteModeCoupling_skew_spectralEnergy_derivative_eq_zero
       _ = -(∑ i : Fin n, ∑ j : Fin n,
           eigenvalue j * x j * (V j i * x i)) := by simp
   rw [hswap] at hneg
+  have hdist : (∑ i, eigenvalue i * x i * (∑ j, V i j * x j)) =
+      ∑ i, ∑ j, eigenvalue i * x i * (V i j * x j) := by
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j _
+    ring
+  rw [hdist]
   linarith
 
 
