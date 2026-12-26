@@ -222,6 +222,33 @@ theorem discretePathIntegral_append
   | cons next rest ih =>
       simp [discretePathIntegral, discretePathEndpoint, ih, add_assoc]
 
+
+
+/-- U(1) holonomy is multiplicative under concatenation of finite
+paths, with the second segment based at the endpoint of the first.
+This is the composition law for finite Abelian parallel transport. -/
+theorem discretePathHolonomy_append
+    {V : Type*} (A : DiscreteConnection V)
+    (start : V) (first second : List V) :
+    discretePathHolonomy A start (first ++ second) =
+      discretePathHolonomy A start first *
+        discretePathHolonomy A
+          (discretePathEndpoint start first) second := by
+  unfold discretePathHolonomy
+  rw [discretePathIntegral_append]
+  have hsplit :
+      Complex.I *
+          ((discretePathIntegral A start first +
+            discretePathIntegral A
+              (discretePathEndpoint start first) second : ℝ) : ℂ) =
+        Complex.I * (discretePathIntegral A start first : ℂ) +
+          Complex.I *
+            (discretePathIntegral A
+              (discretePathEndpoint start first) second : ℂ) := by
+    push_cast
+    ring
+  rw [hsplit, Complex.exp_add]
+
 /-- Closed-loop additive holonomy is additive under concatenation
 of two based closed paths. -/
 theorem discretePathIntegral_closed_append
