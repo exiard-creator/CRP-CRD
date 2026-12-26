@@ -49,6 +49,59 @@ theorem finiteGeneralKrausInstrumentEffect_sum
     ∑ k, finiteGeneralKrausInstrumentEffect M k = 1 := by
   simpa [finiteGeneralKrausInstrumentEffect] using M.completeness
 
+
+/-- The nonselective Kraus map on an arbitrary complex matrix,
+without imposing positivity or trace normalization on the input. -/
+def finiteGeneralKrausInstrumentApply
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (X : Matrix ι ι ℂ) : Matrix ι ι ℂ :=
+  ∑ k, ∑ a, M.operators k a * X * (M.operators k a)ᴴ
+
+/-- The finite nonselective Kraus map preserves the trace of every
+complex matrix. The only structural assumption is the instrument's
+Kraus completeness identity; X need not be positive or normalized. -/
+theorem finiteGeneralKrausInstrumentApply_trace
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (X : Matrix ι ι ℂ) :
+    Matrix.trace (finiteGeneralKrausInstrumentApply M X) =
+      Matrix.trace X := by
+  unfold finiteGeneralKrausInstrumentApply
+  rw [Matrix.trace_sum]
+  calc
+    (∑ k, Matrix.trace
+        (∑ a, M.operators k a * X * (M.operators k a)ᴴ)) =
+      ∑ k, Matrix.trace
+        (X * (∑ a, (M.operators k a)ᴴ * M.operators k a)) := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          rw [Matrix.trace_sum]
+          calc
+            (∑ a, Matrix.trace
+                (M.operators k a * X * (M.operators k a)ᴴ)) =
+              ∑ a, Matrix.trace
+                (X * ((M.operators k a)ᴴ * M.operators k a)) := by
+                  apply Finset.sum_congr rfl
+                  intro a ha
+                  calc
+                    Matrix.trace
+                        (M.operators k a * X * (M.operators k a)ᴴ) =
+                      Matrix.trace
+                        ((M.operators k a)ᴴ *
+                          (M.operators k a * X)) := by
+                            rw [Matrix.trace_mul_comm]
+                    _ = Matrix.trace
+                        (X * ((M.operators k a)ᴴ * M.operators k a)) := by
+                            rw [← Matrix.mul_assoc,
+                              Matrix.trace_mul_comm]
+            _ = Matrix.trace
+                (X * (∑ a, (M.operators k a)ᴴ * M.operators k a)) := by
+                  rw [Matrix.mul_sum, Matrix.trace_sum]
+    _ = Matrix.trace (X * (∑ k, ∑ a,
+          (M.operators k a)ᴴ * M.operators k a)) := by
+          rw [Matrix.mul_sum, Matrix.trace_sum]
+    _ = Matrix.trace (X * 1) := by rw [M.completeness]
+    _ = Matrix.trace X := by rw [Matrix.mul_one]
+
 /-- The unnormalized selective output for outcome k, retaining all
 Kraus branches belonging to that outcome. -/
 def finiteGeneralKrausInstrumentSelectiveMatrix
