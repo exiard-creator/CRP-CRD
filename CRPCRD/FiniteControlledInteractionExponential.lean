@@ -254,6 +254,80 @@ theorem finiteControlledInteraction_conservedBlockObservable
       (t / D.hbar)
 
 
+/-- A block-diagonal operator, not necessarily Hermitian, is
+conserved by the finite controlled interaction evolution whenever
+each block commutes with the environment Hamiltonian. This extends
+the observable conservation law to arbitrary complex operators.
+
+**Assumptions:** the existing finite controlled-interaction data,
+nonzero real `D.hbar`, an arbitrary family of complex square
+matrices `O i`, and sectorwise commutation with the environment
+Hamiltonian. No Hermiticity or normality assumption on the blocks
+is imposed. -/
+theorem finiteControlledInteraction_conservedBlockOperator
+    (D : FiniteControlledInteractionData (ι := ι) (ε := ε))
+    (O : ι → Matrix ε ε ℂ)
+    (hcomm : ∀ i, D.environment * O i = O i * D.environment)
+    (t : ℝ) :
+    let H := finiteControlledInteractionHamiltonian D
+    let B := Matrix.blockDiagonal O
+    let U := NormedSpace.exp ℂ
+      ((-Complex.I * ((t / D.hbar : ℝ) : ℂ)) • H)
+    Uᴴ * B * U = B := by
+  let H := finiteControlledInteractionHamiltonian D
+  let B := Matrix.blockDiagonal O
+  let Hblocks := fun i =>
+    (D.coupling * D.eigenvalue i : ℂ) • D.environment
+  have hH : Hᴴ = H := by
+    simpa [H] using finiteControlledInteractionHamiltonian_hermitian D
+  have hHB : H * B = B * H := by
+    change Matrix.blockDiagonal Hblocks * Matrix.blockDiagonal O =
+      Matrix.blockDiagonal O * Matrix.blockDiagonal Hblocks
+    calc
+      Matrix.blockDiagonal Hblocks * Matrix.blockDiagonal O =
+          Matrix.blockDiagonal (fun i => Hblocks i * O i) := by
+            rw [← Matrix.blockDiagonal_mul]
+      _ = Matrix.blockDiagonal (fun i => O i * Hblocks i) := by
+            congr 1
+            funext i
+            show ((D.coupling * D.eigenvalue i : ℂ) • D.environment) * O i =
+              O i * ((D.coupling * D.eigenvalue i : ℂ) • D.environment)
+            rw [Matrix.smul_mul, Matrix.mul_smul]
+            exact congrArg
+              (fun X : Matrix ε ε ℂ =>
+                (D.coupling * D.eigenvalue i : ℂ) • X) (hcomm i)
+      _ = Matrix.blockDiagonal O * Matrix.blockDiagonal Hblocks := by
+            rw [Matrix.blockDiagonal_mul]
+  let U := NormedSpace.exp ℂ
+    ((-Complex.I * ((t / D.hbar : ℝ) : ℂ)) • H)
+  let A := (-Complex.I * ((t / D.hbar : ℝ) : ℂ)) • H
+  letI : SeminormedRing (Matrix ε ε ℂ) :=
+    Matrix.linftyOpSemiNormedRing
+  letI : NormedRing (Matrix ε ε ℂ) :=
+    Matrix.linftyOpNormedRing
+  letI : NormedAlgebra ℂ (Matrix ε ε ℂ) :=
+    Matrix.linftyOpNormedAlgebra
+  have hAskew : Aᴴ = -A := by
+    dsimp [A]
+    rw [Matrix.conjTranspose_smul, hH]
+    ext i j
+    simp [Complex.conj_I]
+    <;> ring
+  have hunitary := finiteControlledExp_skewHermitian_unitary A hAskew
+  have hgenComm : Commute A B := by
+    dsimp [A]
+    simp [Commute, SemiconjBy, hHB]
+  have hUComm : U * B = B * U := by
+    have h := hgenComm.exp_left ℂ
+    change U * B = B * U at h
+    exact h
+  calc
+    Uᴴ * B * U = Uᴴ * (B * U) := by rw [Matrix.mul_assoc]
+    _ = Uᴴ * (U * B) := by rw [← hUComm]
+    _ = (Uᴴ * U) * B := by rw [← Matrix.mul_assoc]
+    _ = B := by rw [hunitary.1]; simp
+
+
 /-- The full finite controlled evolution matrix is unitary. -/
 theorem finiteControlledInteraction_propagator_unitary
     (D : FiniteControlledInteractionData (ι := ι) (ε := ε)) :
