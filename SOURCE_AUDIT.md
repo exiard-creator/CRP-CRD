@@ -9930,3 +9930,9 @@ and `Finset.mul_sum`, avoiding a rewrite invocation on the
 congruence theorem. The theorem statement and assumptions are
 unchanged. Code refinement commit: `220dfac`. **UNVERIFIED**
 pending Muse's build.
+
+
+A second proof refinement makes the endpoint L¹ estimate explicitly
+use nonnegativity of both probability states when simplifying
+`abs_sub_le`. Code refinement commit: `0304b8e`. **UNVERIFIED**
+pending Muse's Lean 4.19.0 build.
