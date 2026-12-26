@@ -3159,4 +3159,81 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_l1_absolute_source_bound
       mul_le_mul_of_nonneg_left hsumabs (le_of_lt hμ)
     _ ≤ ∑ i, |f i| := hmassLower
 
+
+/-- The finite real Schrödinger operator with on-site potential,
+represented as a linear endomorphism of the vertex fields. -/
+def finiteWeightedGraphP123SchrodingerOperatorLinearMap
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (c : ℝ) :
+    (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ) where
+  toFun x := fun i =>
+    c * x i +
+      (G.potential i * x i +
+        finiteWeightedGraphP123LaplacianAction G x i)
+  map_add' x y := by
+    funext i
+    simp [finiteWeightedGraphP123LaplacianAction,
+      Finset.sum_add_distrib, mul_add]
+    ring
+  map_smul' a x := by
+    funext i
+    simp [finiteWeightedGraphP123LaplacianAction,
+      Finset.mul_sum, mul_add, mul_assoc, mul_left_comm, mul_comm]
+
+/-- Every finite real source has exactly one solution of the
+weighted-graph Schrödinger resolvent equation whenever the total
+diagonal coefficient c + Vᵢ is strictly positive at every vertex.
+The proof identifies the coordinate operator as a linear endomorphism,
+uses the existing positivity-based uniqueness theorem for injectivity,
+and obtains surjectivity from finite dimensionality.
+
+**Assumptions:** finite vertex type Fin n; the existing symmetric,
+nonnegative weighted-graph structure and fixed real on-site potential;
+real shift c with pointwise 0 < c + G.potential i; and an arbitrary
+real source f. No connectedness or positive lower bound on edge
+weights is required. This is a finite-dimensional existence-and-
+uniqueness result; it makes no continuum or infinite-dimensional
+claim. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_existsUnique
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : ℝ) (hdiag : ∀ i : Fin n, 0 < c + G.potential i)
+    (f : Fin n → ℝ) :
+    ∃! x : Fin n → ℝ, ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i := by
+  let T := finiteWeightedGraphP123SchrodingerOperatorLinearMap G c
+  have hinj : Function.Injective T := by
+    intro x y hxy
+    have hx : ∀ i,
+        c * x i +
+          (G.potential i * x i +
+            finiteWeightedGraphP123LaplacianAction G x i) =
+          (T x) i := by
+      intro i
+      rfl
+    have hy : ∀ i,
+        c * y i +
+          (G.potential i * y i +
+            finiteWeightedGraphP123LaplacianAction G y i) =
+          (T x) i := by
+      intro i
+      rw [← hxy]
+      rfl
+    exact finiteWeightedGraphP123Schrodinger_resolvent_unique
+      G c hdiag (T x) x y hx hy
+  have hsurj : Function.Surjective T :=
+    LinearMap.surjective_of_injective hinj
+  obtain ⟨x, hx⟩ := hsurj f
+  refine ⟨x, ?_, ?_⟩
+  · intro i
+    have hi := congrFun hx i
+    simpa [T, finiteWeightedGraphP123SchrodingerOperatorLinearMap] using hi
+  · intro y hy
+    apply finiteWeightedGraphP123Schrodinger_resolvent_unique
+      G c hdiag f x y
+    · intro i
+      have hi := congrFun hx i
+      simpa [T, finiteWeightedGraphP123SchrodingerOperatorLinearMap] using hi
+    · exact hy
+
 end CRPCRD
