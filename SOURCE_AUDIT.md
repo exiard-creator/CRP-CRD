@@ -1,3 +1,29 @@
+## §12: 有限重み付きグラフの劣調和関数に対する強最大値原理 (2026-12-26)
+
+Added `finiteWeightedGraphP123Laplacian_superharmonic_strong_maximum_principle`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. If the
+weighted graph Laplacian is nonpositive at every vertex, a global
+maximum forces the field to be constant on the positive-weight
+connected component of the maximizing vertex. This extends the
+harmonic strong maximum principle from equality of the Laplacian to
+the one-sided superharmonic inequality.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative graph weights; the pointwise inequality
+`finiteWeightedGraphP123LaplacianAction G x v ≤ 0` at every vertex;
+and a global maximum at the selected vertex. The conclusion is only
+on its positive-weight connected component. No completeness, global
+connectedness, or uniform positive lower edge bound is assumed.
+
+**Scope:** finite sparse weighted graphs and the discrete Laplacian
+only. No infinite-graph or continuum maximum principle is claimed.
+
+**UNVERIFIED:** code pushed to `main` in commit `3b00e27`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## §12: 有限重み付きグラフの連結成分上の強最大値原理 (2026-12-26)
 
 Added `finiteWeightedGraphP123Laplacian_strong_maximum_principle` to
@@ -18,8 +44,8 @@ the whole graph is assumed.
 **Scope:** finite sparse weighted graphs and discrete Laplacians only.
 No infinite-graph or continuum maximum principle is claimed.
 
-**UNVERIFIED:** code pushed to `main` in commit
-`bdb9086`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
+**VERIFIED:** Muse confirmed commit `e311fa5` for
+`CRPCRD.FiniteGraphSchrodingerPropagation` (exit 0, zero errors).
 No local build or GitHub Actions were run.
 
 ---
