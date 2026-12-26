@@ -5461,6 +5461,8 @@ establish an infinite-dimensional trace-class result.
 
 **UNVERIFIED:** initially pushed at `8996dbd`; Muse reported that
 the lift definition and theorem were outside the section carrying the
-finite-index assumptions. They were moved inside that section at
-`416dd55`. The corrected declaration is awaiting Muse's Lean 4.19.0 /
+finite-index assumptions. After the first move at `416dd55`, a stray
+`end` still closed the section before the lift declaration. That
+`end` was removed at `3ea7ccd`, leaving the section-closing `end`
+and `end CRPCRD` at the file end. Awaiting Muse's Lean 4.19.0 /
 Mathlib 4.19.0 rebuild. No local build or GitHub Actions were run.
