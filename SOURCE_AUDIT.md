@@ -8,9 +8,10 @@ three-vector in the explicit Pauli coordinate convention. This
 supplies the finite matrix-classification converse to the previously
 proved Pauli product identity.
 
-**Assumptions:** the finite index type is exactly `Fin 2`; both
-diagonal entries are real; the lower off-diagonal entry is the complex
-conjugate of the upper one; and the trace is zero. No positivity,
+**Assumptions:** the finite index type is exactly `Fin 2`; the first
+diagonal entry is real; the lower off-diagonal entry is the complex
+conjugate of the upper one; and the trace is zero. The second
+diagonal entry is then automatically real. No positivity,
 involution, or unit-length condition is assumed. In particular, this
 theorem does not claim that the representing vector is unit unless
 the additional involution condition is separately established.
@@ -19,7 +20,7 @@ the additional involution condition is separately established.
 2×2 matrices only. No arbitrary-dimensional, infinite-dimensional,
 or continuum classification is claimed.
 
-**UNVERIFIED:** code pushed to `main` in commit `fb8f129`.
+**UNVERIFIED:** code pushed to `main` in commit `a4f23c6`.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 module build is pending. No local
 build or GitHub Actions were run.
 
