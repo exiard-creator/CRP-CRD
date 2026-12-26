@@ -991,27 +991,31 @@ theorem finiteGeneralKrausInstrumentHeisenbergApply_compose
   unfold finiteGeneralKrausInstrumentHeisenbergApply
     finiteGeneralKrausInstrumentCompose
   simp only [Fintype.sum_prod_type]
-  simp_rw [Matrix.conjTranspose_mul, Matrix.mul_assoc]
+  symm
+  rw [Finset.sum_congr rfl
+    (g := fun k => ∑ a, ∑ j, ∑ b,
+      (M.operators k a)ᴴ * ((N.operators j b)ᴴ * Y *
+        N.operators j b) * M.operators k a)
+    (fun k _ => by
+      apply Finset.sum_congr rfl; intro a _
+      rw [Matrix.mul_sum, Matrix.sum_mul]
+      apply Finset.sum_congr rfl; intro j _
+      rw [Matrix.mul_sum, Matrix.sum_mul])]
   calc
-    (∑ k, ∑ j, ∑ a, ∑ b,
-        (M.operators k a)ᴴ * (N.operators j b)ᴴ *
-          Y * N.operators j b * M.operators k a) =
-      ∑ k, ∑ a, ∑ j, ∑ b,
-        (M.operators k a)ᴴ * (N.operators j b)ᴴ *
-          Y * N.operators j b * M.operators k a := by
-            apply Finset.sum_congr rfl
-            intro k _
+    (∑ k, ∑ a, ∑ j, ∑ b,
+        (M.operators k a)ᴴ * ((N.operators j b)ᴴ * Y *
+          N.operators j b) * M.operators k a) =
+      ∑ k, ∑ j, ∑ a, ∑ b,
+        (M.operators k a)ᴴ * ((N.operators j b)ᴴ * Y *
+          N.operators j b) * M.operators k a := by
+            apply Finset.sum_congr rfl; intro k _
             rw [Finset.sum_comm]
-    _ = ∑ k, ∑ a,
-        (M.operators k a)ᴴ *
-          (∑ j, ∑ b,
-            (N.operators j b)ᴴ * Y * N.operators j b) *
-          M.operators k a := by
-            apply Finset.sum_congr rfl
-            intro k _
-            apply Finset.sum_congr rfl
-            intro a _
-            simp_rw [← Matrix.mul_sum, ← Matrix.sum_mul]
-    _ = finiteGeneralKrausInstrumentHeisenbergApply M
-        (finiteGeneralKrausInstrumentHeisenbergApply N Y) := rfl
+    _ = ∑ k, ∑ j, ∑ a, ∑ b,
+        (N.operators j b * M.operators k a)ᴴ * Y *
+          (N.operators j b * M.operators k a) := by
+            apply Finset.sum_congr rfl; intro k _
+            apply Finset.sum_congr rfl; intro j _
+            apply Finset.sum_congr rfl; intro a _
+            apply Finset.sum_congr rfl; intro b _
+            simp only [Matrix.conjTranspose_mul, Matrix.mul_assoc]
 
