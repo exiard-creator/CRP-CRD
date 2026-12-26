@@ -1,3 +1,35 @@
+## 非定数ポテンシャルを持つ有限 Schrödinger resolvent の重み付き総量収支 (2026-12-27)
+
+Added `finiteWeightedGraphP123Schrodinger_resolvent_total_mass`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. Summing the
+coordinate equations and cancelling the symmetric graph Laplacian
+gives the exact balance
+`Σᵢ (c + G.potential i) xᵢ = Σᵢ fᵢ`. Unlike the existing
+constant-shift Laplacian identity, the total solution mass is
+weighted by the vertex-dependent diagonal coefficient.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric
+weighted-graph structure; the fixed real on-site potential; arbitrary
+real `c` and real fields `x,f`; and the explicit coordinatewise
+Schrödinger equation. No sign condition on `c`, the potential, or
+the source, no connectedness, and no positive edge-weight lower
+bound are required. The statement is conditional on a candidate
+solution and makes no existence or invertibility claim.
+
+**Duplicate check:** searched the exact proposed declaration name
+and semantic variants for the weighted total-mass balance of a
+finite Schrödinger resolvent with nonconstant on-site potential.
+The existing `finiteWeightedGraphP123Laplacian_resolvent_total_mass`
+only gives the unweighted identity for `c I + L`; the existing
+Schrödinger quadratic-form identity is an energy identity, not this
+summed coordinate balance. No equivalent declaration was found.
+
+**UNVERIFIED:** code commit `68afcf0` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
+pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限重み付きグラフ Schrödinger resolvent の coercive L² 評価 (2026-12-27)
 
 Added `finiteWeightedGraphP123Schrodinger_resolvent_l2_bound`
