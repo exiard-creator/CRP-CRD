@@ -5468,6 +5468,7 @@ and `end CRPCRD` at the file end. Muse then reported a no-progress
 `simp_rw` at line 157; that command was removed at `8b03286`.
 Muse then reported that the final `simp` block at lines 157-158
 also made no progress because the preceding `simp` had closed the goal;
-that redundant block was removed at `2c23069`. The revised proof is
-awaiting Muse's Lean 4.19.0 / Mathlib 4.19.0 rebuild. No local build or
-GitHub Actions were run.
+that redundant block was removed at `2c23069`. Muse then reported
+unsolved goals after the broad `simp`; its verified `simp only` rewrite
+was applied at `9f1df27`. Awaiting Muse's Lean 4.19.0 / Mathlib 4.19.0
+rebuild. No local build or GitHub Actions were run.
