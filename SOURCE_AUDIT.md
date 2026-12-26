@@ -1,3 +1,29 @@
+## §8: 独立した有限 Kraus 分岐を持つ測定の結果確率正規化 (2026-12-26)
+
+Added `finiteGeneralKrausInstrumentOutcomeProbability_sum_eq_one`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. The theorem proves
+that the probabilities of all outcomes sum to one even when each
+outcome has its own finite Kraus-operator family. It follows by
+summing the selective-output traces and applying the instrument's
+global Kraus-completeness identity.
+
+**Assumptions:** finite state, outcome, and Kraus index types; the
+existing completeness condition
+`∑ k, ∑ a, Kₖₐᴴ Kₖₐ = 1`; and an input positive-semidefinite
+density matrix with trace one. No rank-one, single-Kraus-per-outcome,
+or outcome-orthogonality assumption is imposed.
+
+**Scope:** finite-dimensional multi-Kraus instruments and mixed
+states. This is a finite Born-probability normalization theorem; it
+does not establish an infinite-dimensional trace-class or
+measure-theoretic result, nor a unitary apparatus dilation.
+
+**UNVERIFIED:** code pushed to `main` in commit `5b8a09a`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## §8: 有限一般 POVM の各結果確率の上界 (2026-12-26)
 
 Added `finiteGeneralMixedOutcomeProbability_le_one` to
