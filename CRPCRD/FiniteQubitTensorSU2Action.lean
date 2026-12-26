@@ -433,4 +433,59 @@ theorem finiteQubitStandardPairingSinglet_ne_zero_iff
     split <;> norm_num
 
 
+/-- The squared coefficient norm of the unnormalized standard
+adjacent-pairing singlet, summed over the computational basis, is
+exactly 2^k. Each adjacent pair contributes two basis states of
+squared magnitude one. This gives the exact finite normalization
+constant without assuming a normalized state. -/
+theorem finiteQubitStandardPairingSinglet_sum_normSq
+    (k : Nat) :
+    (∑ x : FiniteQubitBitString (2 * k),
+      Complex.normSq (finiteQubitStandardPairingSinglet k x)) =
+      (2 : ℝ) ^ k := by
+  classical
+  have hprod (g : Fin k → ℂ) (s : Finset (Fin k)) :
+      Complex.normSq (∏ j ∈ s, g j) =
+        ∏ j ∈ s, Complex.normSq (g j) := by
+    induction s using Finset.induction_on with
+    | empty => simp
+    | @insert j s hj ih =>
+        simp only [Finset.prod_insert hj, Complex.normSq_mul, ih]
+  rw [finiteQubitStandardPairingSinglet]
+  calc
+    (∑ x : FiniteQubitBitString (2 * k),
+        Complex.normSq
+          (∏ j : Fin k,
+            (if x ⟨2 * j.val, by omega⟩ =
+                x ⟨2 * j.val + 1, by omega⟩ then (0 : ℂ)
+             else if x ⟨2 * j.val, by omega⟩ = 0 then 1 else -1))) =
+      ∑ x : FiniteQubitBitString (2 * k),
+        ∏ j : Fin k,
+          Complex.normSq
+            (if x ⟨2 * j.val, by omega⟩ =
+                x ⟨2 * j.val + 1, by omega⟩ then (0 : ℂ)
+             else if x ⟨2 * j.val, by omega⟩ = 0 then 1 else -1) := by
+          apply Finset.sum_congr rfl
+          intro x hx
+          exact hprod
+            (fun j =>
+              if x ⟨2 * j.val, by omega⟩ =
+                  x ⟨2 * j.val + 1, by omega⟩ then 0
+              else if x ⟨2 * j.val, by omega⟩ = 0 then 1 else -1)
+            Finset.univ
+    _ = ∏ j : Fin k,
+          ∑ a : Fin 2, ∑ b : Fin 2,
+            Complex.normSq
+              (if a = b then (0 : ℂ) else if a = 0 then 1 else -1) := by
+          exact finiteQubitPairing_sum_prod k (fun _ a b =>
+            Complex.normSq
+              (if a = b then (0 : ℂ) else if a = 0 then 1 else -1))
+    _ = (2 : ℝ) ^ k := by
+          congr 1
+          · apply Finset.prod_congr rfl
+            intro j hj
+            norm_num [Complex.normSq_ofReal]
+          · simp
+
+
 end CRPCRD
