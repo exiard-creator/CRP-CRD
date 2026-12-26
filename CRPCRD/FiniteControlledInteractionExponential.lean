@@ -139,6 +139,30 @@ theorem finiteControlledExp_skewHermitian_unitary
     rw [← Matrix.exp_add_of_commute ℂ A (-A) hcomm.symm]
     simp
 
+/-!
+### Finite-dimensional Schrödinger propagator
+
+For a finite complex coordinate space, a Hermitian Hamiltonian generates
+a unitary propagator through the exponential of \(-itH\). This is the
+finite-matrix, dimensionless-time (\(\hbar=1\)) evolution statement;
+it does not assert an unbounded-operator or infinite-dimensional result.
+-/
+
+/-- A Hermitian finite matrix generates a unitary Schrödinger propagator
+at every real time. Both left and right unitary identities are included. -/
+theorem finiteHermitianHamiltonian_schrodinger_propagator_unitary
+    (H : Matrix (ε × ι) (ε × ι) ℂ)
+    (hH : Hᴴ = H) (t : ℝ) :
+    (NormedSpace.exp ℂ ((-Complex.I * (t : ℂ)) • H))ᴴ *
+        NormedSpace.exp ℂ ((-Complex.I * (t : ℂ)) • H) = 1 ∧
+      NormedSpace.exp ℂ ((-Complex.I * (t : ℂ)) • H) *
+        (NormedSpace.exp ℂ ((-Complex.I * (t : ℂ)) • H))ᴴ = 1 := by
+  apply finiteControlledExp_skewHermitian_unitary
+  rw [Matrix.conjTranspose_smul, hH]
+  ext i j
+  simp [Complex.conj_I]
+  <;> ring
+
 /-- The full finite controlled evolution matrix is unitary. -/
 theorem finiteControlledInteraction_propagator_unitary
     (D : FiniteControlledInteractionData (ι := ι) (ε := ε)) :
