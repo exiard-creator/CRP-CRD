@@ -1,3 +1,28 @@
+
+## §8: 有限部分トレースの全射性 (2026-12-26)
+
+Added `finiteGeneralPartialTraceRight_surjective` to
+`CRPCRD/FiniteGeneralPartialTrace.lean`. Every matrix on the retained
+finite coordinate space is the partial trace of a matrix on the product
+space. The construction tensors the retained matrix with a rank-one
+diagonal matrix of trace one on the discarded factor.
+
+**Assumptions:** finite coordinate types A and D with decidable equality,
+and an explicit `Nonempty D` assumption. The retained matrix is
+otherwise arbitrary: no positivity, Hermiticity, or trace normalization
+is required. Nonemptiness is necessary for this construction because an
+empty discarded coordinate space has only the zero partial trace.
+
+**Scope:** this is surjectivity of the finite matrix partial-trace map.
+It does not assert a positive or density-state-preserving section for
+arbitrary inputs, nor an infinite-dimensional trace-class result.
+
+**UNVERIFIED:** code pushed to `main`; Muse's Lean 4.19.0 /
+Mathlib 4.19.0 build is pending. No local build or GitHub Actions
+were run.
+
+---
+
 ## §8: complete positivity of the finite partial trace (2026-12-26)
 
 Added `finiteGeneralPartialTraceRight_completelyPositive` to
@@ -17,9 +42,9 @@ assumption is imposed.
 This does not establish an infinite-dimensional trace-class or
 operator-algebraic result.
 
-**UNVERIFIED:** code pushed to `main`; Muse's Lean 4.19.0 /
-Mathlib 4.19.0 build is pending. No local build or GitHub Actions
-were run.
+**VERIFIED:** Muse confirmed commit `4a997a2` for
+`CRPCRD.FiniteGeneralPartialTrace` (exit 0, zero errors). No local
+build or GitHub Actions were run.
 
 ---
 
