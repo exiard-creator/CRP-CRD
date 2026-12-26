@@ -9832,6 +9832,7 @@ existence/uniqueness theorems do not establish this general
 nonreversible positivity conclusion. No equivalent declaration was
 found.
 
-**UNVERIFIED:** code commit `1961cdc` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
-pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed descendant commit `d9421ae` passed
+`CRPCRD.FiniteStochasticEvolution` with exit 0 and zero errors,
+and the full repository build succeeded. No local build or GitHub
+Actions were run.
