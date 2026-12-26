@@ -1,3 +1,23 @@
+## Finite reduced branch-kernel positivity (2026-12-26)
+
+A declaration-level comparison confirms that the pure-branch reduced
+entry already has its finite partial-trace factorization, orthogonal
+record vanishing, and Hermitian symmetry. The newly Muse-verified
+apparatus-overlap positivity result is recorded above; its earlier
+UNVERIFIED label is superseded by Muse's successful build at
+`eceb087`.
+
+The selected additional finite, self-contained result is
+`finiteMultiBranchReducedKernel_posSemidef` in
+`FiniteMultiBranchDecoherence.lean`. It identifies the reduced branch
+kernel itself with the Gram matrix of the correlated branch-amplitude
+coordinate vectors and proves positive semidefiniteness. The result
+concerns only the explicitly defined finite pure-branch partial-trace
+model. It does not establish the corresponding general mixed-state
+trace-class theorem or any continuous/infinite-dimensional claim.
+The new Lean declaration is **UNVERIFIED** pending Muse's Lean 4.19.0 /
+Mathlib 4.19.0 build. No local build or GitHub Actions were run.
+
 ## Finite apparatus-overlap positivity and audit reconciliation (2026-12-26)
 
 A fresh comparison with the current Lean sources confirms that the
@@ -9,15 +29,11 @@ branch kernels. The previous finite mixed-branch normalization theorem
 commit `d7fd316` (module `CRPCRD.FinitePureBranchingBroadcast`,
 exit 0, zero errors); it is no longer unverified.
 
-The selected new finite, self-contained result is
-`finiteMultiBranchApparatusOverlap_posSemidef` in
-`FiniteMultiBranchDecoherence.lean`. It proves that the finite
-apparatus-overlap kernel is positive semidefinite by exhibiting it as
-a Gram matrix of conjugated apparatus-amplitude coordinate vectors.
-This establishes positivity only for the finite overlap matrix in the
-existing coordinate model. The new theorem is **UNVERIFIED** pending
-Muse's Lean 4.19.0 / Mathlib 4.19.0 build. No local build or GitHub
-Actions were run.
+Muse confirmed `finiteMultiBranchApparatusOverlap_posSemidef` in
+`FiniteMultiBranchDecoherence.lean` at commit `eceb087` (exit 0,
+zero errors). It proves positivity of the finite apparatus-overlap
+kernel by a Gram-matrix factorization. This is only the finite
+coordinate result.
 
 The remaining scope limits are unchanged: this finite Gram-matrix
 result does not establish a continuous or infinite-dimensional
