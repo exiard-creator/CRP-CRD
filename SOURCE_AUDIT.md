@@ -4880,3 +4880,30 @@ weakened or replaced.
 **UNVERIFIED:** the new arbitrary-finite-dimensional Theorem 8.26
 declarations have not yet been checked by Lean 4.19.0 / Mathlib 4.19.0.
 No GitHub Actions were run.
+
+
+## Corollary 10.2: finite no-simultaneous-sharpness criterion (2026-12-26)
+
+Added `CRPCRD.FiniteCanonicalUncertainty` and imported it from the
+root module. For arbitrary finite coordinate spaces, the theorem
+`finiteCommonEigenvector_commutator_eq_zero` proves that a common
+eigenvector of two complex-linear observables is annihilated by their
+commutator. The theorem
+`finiteNoSimultaneousSharpness_of_commutator_scalar` then rules out a
+nonzero common eigenvector whenever the commutator acts on that state
+as a nonzero scalar.
+
+This is the finite algebraic no-simultaneous-sharpness consequence.
+It does not assert a global finite-dimensional canonical commutation
+relation, does not overcome the finite trace obstruction, and is not
+the full Robertson--Schrödinger inequality.
+
+The existing `FiniteFisherInformation.lean` proves the finite
+amplitude--phase momentum-variance decomposition, nonnegativity of
+the phase variance and Fisher term, and the lower bound by the Fisher
+contribution. The continuum integration-by-parts Cramér--Rao step and
+the position--momentum uncertainty theorem remain unformalized.
+
+**UNVERIFIED:** the new finite no-simultaneous-sharpness declarations
+and this audit update await Muse's Lean 4.19.0 / Mathlib 4.19.0 build.
+No GitHub Actions were run.
