@@ -212,4 +212,42 @@ noncomputable def finiteCoordinateProjector_complement
     unfold finiteComplexCoordinateInner at hP
     rw [hP]
 
+
+/-- For any finite-coordinate orthogonal projector, the two complementary
+branches satisfy the exact two-outcome Born-weight normalization:
+their weights add to the squared-amplitude weight of the input.
+
+No normalization of the input vector is assumed. -/
+theorem finiteCoordinateProjector_complement_weight_add
+    {κ : Type*} [Fintype κ]
+    (P : FiniteCoordinateProjector κ) (ψ : κ → ℂ) :
+    finiteProjectiveBranchWeight (P.map ψ) +
+      finiteProjectiveBranchWeight
+        ((finiteCoordinateProjector_complement P).map ψ) =
+      finiteProjectiveBranchWeight ψ := by
+  classical
+  let Q := finiteCoordinateProjector_complement P
+  have hPidem : P.map (P.map ψ) = P.map ψ := by
+    have h := congrArg
+      (fun L : (κ → ℂ) →ₗ[ℂ] (κ → ℂ) => L ψ) P.idempotent
+    simpa using h
+  have hcross :
+      finiteComplexCoordinateInner (P.map ψ) (Q.map ψ) = 0 := by
+    rw [P.selfAdjoint]
+    have hzero : P.map (Q.map ψ) = 0 := by
+      change P.map ((LinearMap.id - P.map) ψ) = 0
+      simp only [LinearMap.sub_apply, LinearMap.id_apply, map_sub]
+      rw [hPidem]
+      simp
+    simp [hzero, finiteComplexCoordinateInner]
+  have hpyth :=
+    finiteComplexCoordinateNormSq_add_of_inner_eq_zero
+      (P.map ψ) (Q.map ψ) hcross
+  have hsum : P.map ψ + Q.map ψ = ψ := by
+    change P.map ψ + (LinearMap.id - P.map) ψ = ψ
+    simp
+  have hreal := congrArg Complex.re hpyth
+  simpa [finiteProjectiveBranchWeight, Q,
+    LinearMap.sub_apply, LinearMap.id_apply, hsum] using hreal.symm
+
 end CRPCRD
