@@ -9866,3 +9866,11 @@ connected uniqueness theorem was found.
 **UNVERIFIED:** code commit `298e188` and this audit entry are
 pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
 pending. No local build or GitHub Actions were run.
+
+
+### Maximum-principle proof refinement (2026-12-27)
+
+Refined the finite weighted-sum decomposition and generalized the
+path induction so that equality propagates backward along each
+directed edge. The theorem statement and assumptions are unchanged.
+Code revision: `2d915d3`. **UNVERIFIED** pending Muse's build.
