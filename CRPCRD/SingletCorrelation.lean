@@ -182,6 +182,97 @@ theorem pauliDirectionAction_product_formula
     simp only [Complex.I_sq]
     ring
 
+
+/-- The 2×2 matrix of the Pauli observable in a real direction.
+Its diagonal entries are opposite and its off-diagonal entries are
+complex conjugates. -/
+def pauliDirectionMatrix (a : Vec3) :
+    Matrix (Fin 2) (Fin 2) ℂ :=
+  fun i j =>
+    if i = 0 then
+      if j = 0 then (a 2 : ℂ)
+      else (a 0 : ℂ) - Complex.I * (a 1 : ℂ)
+    else if j = 0 then
+      (a 0 : ℂ) + Complex.I * (a 1 : ℂ)
+    else -(a 2 : ℂ)
+
+/-- Every traceless Hermitian 2×2 complex matrix has a unique real
+Pauli-direction representation. The hypotheses spell out Hermiticity
+on the diagonal and off-diagonal entries, together with trace zero.
+No involution or unit-length assumption is included: those are
+additional conditions on the represented matrix. -/
+theorem tracelessHermitian_twoByTwo_eq_unique_pauliDirection
+    (M : Matrix (Fin 2) (Fin 2) ℂ)
+    (h00 : (M 0 0).im = 0)
+    (h11 : (M 1 1).im = 0)
+    (h10 : M 1 0 = star (M 0 1))
+    (htrace : M 0 0 + M 1 1 = 0) :
+    ∃! a : Vec3, M = pauliDirectionMatrix a := by
+  have h00real : M 0 0 = ((M 0 0).re : ℂ) := by
+    apply Complex.ext
+    · simp
+    · simp [h00]
+  have h11real : M 1 1 = ((M 1 1).re : ℂ) := by
+    apply Complex.ext
+    · simp
+    · simp [h11]
+  have h11eq : M 1 1 = -M 0 0 := by
+    linear_combination htrace
+  have h01decomp :
+      M 0 1 = ((M 0 1).re : ℂ) +
+        Complex.I * ((M 0 1).im : ℂ) := by
+    apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im]
+  have h01star :
+      star (M 0 1) = ((M 0 1).re : ℂ) -
+        Complex.I * ((M 0 1).im : ℂ) := by
+    apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im]
+  let a : Vec3 := fun r =>
+    if r = 0 then (M 0 1).re
+    else if r = 1 then -(M 0 1).im
+    else (M 0 0).re
+  have ha0 : a 0 = (M 0 1).re := by simp [a]
+  have ha1 : a 1 = -(M 0 1).im := by simp [a]
+  have ha2 : a 2 = (M 0 0).re := by simp [a]
+  have hrepr : M = pauliDirectionMatrix a := by
+    ext i j
+    fin_cases i <;> fin_cases j
+    · simp [pauliDirectionMatrix, ha2, h00real]
+    · rw [h01decomp]
+      simp [pauliDirectionMatrix, ha0, ha1]
+      ring
+    · rw [h10, h01star]
+      simp [pauliDirectionMatrix, ha0, ha1]
+      ring
+    · rw [h11eq, h00real]
+      simp [pauliDirectionMatrix, ha2]
+  refine ⟨a, hrepr, ?_⟩
+  intro b hb
+  have h00b := congrArg (fun N : Matrix (Fin 2) (Fin 2) ℂ => N 0 0) hb
+  have h01b := congrArg (fun N : Matrix (Fin 2) (Fin 2) ℂ => N 0 1) hb
+  have ha2b : a 2 = b 2 := by
+    have h : (a 2 : ℂ) = (b 2 : ℂ) := by
+      simpa [pauliDirectionMatrix] using h00b
+    exact_mod_cast h
+  have ha0b : a 0 = b 0 := by
+    have h : (a 0 : ℂ) - Complex.I * (a 1 : ℂ) =
+        (b 0 : ℂ) - Complex.I * (b 1 : ℂ) := by
+      simpa [pauliDirectionMatrix] using h01b
+    have hre := congrArg Complex.re h
+    simpa [Complex.mul_re, Complex.I_re, Complex.I_im] using hre
+  have ha1b : a 1 = b 1 := by
+    have h : (a 0 : ℂ) - Complex.I * (a 1 : ℂ) =
+        (b 0 : ℂ) - Complex.I * (b 1 : ℂ) := by
+      simpa [pauliDirectionMatrix] using h01b
+    have him := congrArg Complex.im h
+    have him' : -(a 1) = -(b 1) := by
+      simpa [Complex.mul_im, Complex.I_re, Complex.I_im] using him
+    linarith
+  funext r
+  fin_cases r
+  · exact ha0b
+  · exact ha1b
+  · exact ha2b
+
 end
 
 end CRPCRD
