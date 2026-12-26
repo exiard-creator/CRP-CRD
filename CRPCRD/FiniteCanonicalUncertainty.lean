@@ -23,7 +23,7 @@ theorem finiteCommonEigenvector_commutator_eq_zero
     (hQ : Q ψ = q • ψ) (hP : P ψ = p • ψ) :
     (Q.comp P - P.comp Q) ψ = 0 := by
   change Q (P ψ) - P (Q ψ) = 0
-  rw [map_smul, map_smul, hQ, hP, smul_smul, smul_smul,
+  rw [hP, hQ, map_smul, map_smul, hQ, hP, smul_smul, smul_smul,
     mul_comm p q, sub_self]
 
 /-- Finite-dimensional no-simultaneous-sharpness criterion: if the
