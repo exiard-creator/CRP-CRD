@@ -4491,3 +4491,17 @@ injectivity of this chosen map. The definition and theorem are
 The injectivity proof, noncrossing-family transfer, and application of
 the conditional singlet-basis theorem remain open. No GitHub Actions
 were run.
+
+
+## §16 chosen Dyck-plan endpoint bridge (2026-12-26)
+
+Added `finiteQubitDyckWordType_toPerfectPairing_leftEndpoints_eq_uPositions`
+in `FiniteQubitLadderOperators.lean`. It transports the established
+plan-level left-endpoint/U-position identity through the noncomputable
+choice used by the concrete Dyck-word-to-pairing map. This isolates the
+endpoint correspondence needed for the next prefix-count/profile
+comparison. It does **not** yet prove equality of the pairing's
+`finiteQubitPerfectPairingDyckPrefixProfile` with the source Dyck-word
+prefix profile, nor injectivity of the chosen map. The declaration is
+**UNVERIFIED** pending Muse's Lean 4.19.0 / Mathlib 4.19.0 build.
+No GitHub Actions were run.
