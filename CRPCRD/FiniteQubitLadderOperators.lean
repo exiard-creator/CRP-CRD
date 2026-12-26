@@ -4777,7 +4777,25 @@ theorem finiteQubitListPositionsOf_append
 def finiteQubitDyckWordUPositions (w : DyckWord) : List Nat :=
   finiteQubitListPositionsOf DyckStep.U 0 w.toList
 
- /-- Membership in the positions of a symbol is equivalent to
+ /-- Every position recorded from a list is at least its initial offset. -/
+theorem finiteQubitListPositionsOf_ge_offset
+    (a : DyckStep) (offset : Nat) (l : List DyckStep)
+    (n : Nat) (hn : n ∈ finiteQubitListPositionsOf a offset l) :
+    offset ≤ n := by
+  induction l generalizing offset with
+  | nil =>
+      simp [finiteQubitListPositionsOf] at hn
+  | cons b bs ih =>
+      by_cases h : b = a
+      · simp [finiteQubitListPositionsOf, h] at hn
+        rcases hn with hn | hn
+        · simp at hn
+          omega
+        · exact le_trans (by omega) (ih (offset + 1) n hn)
+      · simp [finiteQubitListPositionsOf, h] at hn
+        exact le_trans (by omega) (ih (offset + 1) n hn)
+
+/-- Membership in the positions of a symbol is equivalent to
 the list entry at that position being the symbol. -/
 theorem mem_positionsOf_iff
     (a : DyckStep) (offset : Nat) (l : List DyckStep)
@@ -4795,9 +4813,20 @@ theorem mem_positionsOf_iff
           have hi' : i < bs.length := by
             simp at hi
             omega
-          have hne : offset + Nat.succ i ≠ offset := by omega
-          simpa [finiteQubitListPositionsOf, hne,
-            Nat.add_assoc] using ih (offset + 1) i hi'
+          have hnot :
+              offset + Nat.succ i ∉
+                (if b = a then [offset] else []) := by
+            by_cases h : b = a
+            · simp [h]
+              omega
+            · simp [h]
+          have htail :
+              offset + Nat.succ i ∈
+                finiteQubitListPositionsOf a (offset + 1) bs ↔
+              bs[i] = a := by
+            simpa [Nat.add_assoc, Nat.add_comm 1 i] using
+              (ih (offset + 1) i hi')
+          simpa [finiteQubitListPositionsOf, hnot] using htail
 
 /-- A position is recorded among the U-positions exactly when the
 corresponding list entry is U. -/
