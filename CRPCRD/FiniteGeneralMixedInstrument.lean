@@ -451,4 +451,52 @@ theorem finiteGeneralConditionalDensity_trace_one
 
 end
 
+
+/-- The finite nonselective Lüders channel associated with a family
+of projectors. The adjoint is retained explicitly so the definition
+also displays the usual Kraus form of a projective measurement. -/
+def finiteProjectiveLudersChannel
+    (P : κ → Matrix ι ι ℂ) (A : Matrix ι ι ℂ) :
+    Matrix ι ι ℂ :=
+  ∑ k, P k * A * (P k)ᴴ
+
+/-- A finite projective Lüders channel is idempotent: once all
+orthogonal projective sectors have been dephased, applying the same
+nonselective measurement again changes nothing.
+
+**Assumptions:** finite outcome and coordinate types; each outcome
+operator is self-adjoint and idempotent; and distinct outcomes are
+orthogonal in the ordered-product sense. Completeness of the
+projectors and positivity or normalization of the input matrix are
+not needed. This is a finite matrix identity. -/
+theorem finiteProjectiveLudersChannel_idempotent
+    (P : κ → Matrix ι ι ℂ) (A : Matrix ι ι ℂ)
+    (hself : ∀ k, (P k)ᴴ = P k)
+    (hidempotent : ∀ k, P k * P k = P k)
+    (horthogonal : ∀ k l, k ≠ l → P k * P l = 0) :
+    finiteProjectiveLudersChannel P
+        (finiteProjectiveLudersChannel P A) =
+      finiteProjectiveLudersChannel P A := by
+  classical
+  simp_rw [hself]
+  unfold finiteProjectiveLudersChannel
+  calc
+    (∑ k, P k * (∑ l, P l * A * P l) * P k) =
+        ∑ k, ∑ l, (P k * P l) * A * (P l * P k) := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          rw [Matrix.mul_sum, Finset.sum_mul]
+          apply Finset.sum_congr rfl
+          intro l hl
+          simp only [Matrix.mul_assoc]
+    _ = ∑ k, P k * A * P k := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          rw [Finset.sum_eq_single k]
+          · simp only [hidempotent k, Matrix.mul_assoc]
+          · intro l hl hne
+            rw [horthogonal k l hne]
+            simp
+          · simp
+
 end CRPCRD
