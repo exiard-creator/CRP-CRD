@@ -364,11 +364,11 @@ theorem finiteModeDirichletEnergy_heat_strict
       (sq_nonneg (f i))
     simpa [finiteModeHeatEvolution, mul_pow, mul_assoc,
       mul_left_comm, mul_comm] using hfield
-  · obtain ⟨i, hλ, hf⟩ := hactive
+  · obtain ⟨i, heig, hf⟩ := hactive
     refine ⟨i, Finset.mem_univ i, ?_⟩
     have hprod : κ * eigenvalue i * t₁ <
         κ * eigenvalue i * t₂ :=
-      mul_lt_mul_of_pos_left ht (mul_pos hκ hλ)
+      mul_lt_mul_of_pos_left ht (mul_pos hκ heig)
     have harg : -κ * t₂ * eigenvalue i <
         -κ * t₁ * eigenvalue i := by
       nlinarith [hprod]
@@ -381,7 +381,7 @@ theorem finiteModeDirichletEnergy_heat_strict
           (Real.exp (-κ * t₁ * eigenvalue i)) ^ 2 := by
       have hpos := Real.exp_pos (-κ * t₂ * eigenvalue i)
       nlinarith
-    have hweighted := mul_lt_mul_of_pos_left hsq hλ
+    have hweighted := mul_lt_mul_of_pos_left hsq heig
     have hfield := mul_lt_mul_of_pos_right hweighted
       (sq_pos_of_ne_zero hf)
     simpa [finiteModeHeatEvolution, mul_pow, mul_assoc,
