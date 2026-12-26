@@ -508,11 +508,11 @@ theorem finiteNonlinearUnresolved_varying_coefficients_error_bound
   have hr0 : ∀ k, 0 ≤ r k := by
     intro k
     dsimp [r]
-    positivity
+    exact add_nonneg (abs_nonneg _) (hLy k)
   have hc0 : ∀ k, 0 ≤ c k := by
     intro k
     dsimp [c]
-    positivity
+    exact add_nonneg (abs_nonneg _) (hLx k)
   have hbound : ∀ n,
       |y n - y' n| ≤
         finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ n := by
@@ -559,7 +559,7 @@ theorem finiteNonlinearUnresolved_varying_coefficients_error_bound
                   dsimp [r, c]
                   have hx := hinput n
                   have hcx := mul_le_mul_of_nonneg_left hx
-                    (by positivity : 0 ≤ |B n| + Lx n)
+                    (add_nonneg (abs_nonneg _) (hLx n))
                   nlinarith [abs_nonneg (y n - y' n),
                     abs_nonneg (x n - x' n)]
         calc
