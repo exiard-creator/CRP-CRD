@@ -159,6 +159,7 @@ theorem anisotropicMemoryResponse_finite_bound
     _ ≤ ∑ k ∈ Finset.range n, B * ‖K k‖ := by
           apply Finset.sum_le_sum
           intro k hk
+          have hklt : k < n := Finset.mem_range.mp hk
           have hindex : n - 1 - k < n := by omega
           calc
             ‖K k * f (n - 1 - k)‖ ≤
