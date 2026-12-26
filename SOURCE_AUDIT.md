@@ -4393,3 +4393,37 @@ of Proposition 16.5, not an extension to arbitrary tensor powers.
 The new declaration and this audit update are **UNVERIFIED** pending
 Muse's Lean 4.19.0 / Mathlib 4.19.0 build. No local build or GitHub
 Actions were run.
+
+## §16 singlet-family independence: remove redundant noncrossing premise (2026-12-26)
+
+A source-level dependency review of
+`FiniteQubitLadderOperators.lean` found that the triangular-support
+proof of
+`finiteQubitPerfectPairingSinglet_relation_zero_of_profiles_injective`
+and its linear-independence corollary never used the supplied
+noncrossing-family hypothesis. The proof only needs injectivity of
+the Dyck-prefix-profile map: a nonzero coefficient is detected at a
+maximal profile, and profile injectivity isolates its corresponding
+singlet coordinate.
+
+The unused premise has therefore been removed from both the
+relation-zero theorem and
+`finiteQubitPerfectPairingSinglet_linearIndependent_of_profiles_injective`.
+It has also been removed from
+`finiteQubitPerfectPairingSinglet_catalan_family_dimension`, whose
+linear-independence conclusion now requires only profile injectivity;
+the Catalan cardinality premise remains for the dimension equality.
+Repository code search found no consumers outside this module, and
+the in-module call sites were updated.
+
+This is a genuine weakening of sufficient hypotheses for the finite
+triangular-independence result, not a proof that the concrete
+Dyck-plan-to-pairing map is injective or that its prefix profiles are
+distinct. The unconditional Catalan noncrossing-singlet basis and the
+identification of the full infinitesimal-invariant subspace therefore
+remain open. No continuous, infinite-dimensional, or general
+Clebsch--Gordan claim is made.
+
+The source change and this audit entry are **UNVERIFIED** pending
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build. No local build or GitHub
+Actions were run.
