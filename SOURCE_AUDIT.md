@@ -1,3 +1,29 @@
+## §8: 有限 multi-Kraus 選択的操作の一般正半定値入力に対するトレース非増加性 (2026-12-26)
+
+Added `finiteGeneralKrausInstrumentSelectiveTrace_le` to
+`CRPCRD/FiniteGeneralKrausInstrument.lean`. For an arbitrary
+positive-semidefinite finite input matrix (X), the theorem proves
+that the real trace of the selected Kraus output
+(sum_a K_{ka} X K_{ka}^{\dagger}) is at most the real trace of
+(X). Unlike the density-state probability bound, the input need
+not have trace one.
+
+**Assumptions:** finite state, outcome, and Kraus index types; the
+existing finite Kraus instrument, including global completeness;
+and (X\succeq 0). No trace-one normalization, invertibility,
+single-Kraus, or rank-one assumption is imposed.
+
+**Scope:** this is the trace-nonincreasing property of each
+finite-dimensional selective Kraus operation on positive inputs.
+It does not establish an infinite-dimensional trace-class theorem
+or a measure-theoretic instrument result.
+
+**UNVERIFIED:** code pushed to `main` in commit `c4ac333`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## §8: 有限 multi-Kraus 測定における効果演算子形式の Born 則 (2026-12-26)
 
 Added `finiteGeneralKrausInstrumentOutcomeProbability_eq_effectTrace`
