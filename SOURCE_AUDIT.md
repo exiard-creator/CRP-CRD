@@ -1,3 +1,24 @@
+## §12: 有限重み付きグラフの平均ゼロ Poincaré 型評価 (2026-12-26)
+
+Added `finiteWeightedGraphP123Laplacian_meanZero_coercivity` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For a real-valued
+mean-zero field on a finite complete weighted graph, its graph
+Dirichlet energy bounds its squared Euclidean norm from below.
+
+**Assumptions:** finite vertex type `Fin n`; the graph's existing
+symmetry and nonnegative-weight conditions; a uniform constant
+`κ₀ > 0` with `κ₀ ≤ κ(i,j)` for every distinct pair; and the
+explicit mean-zero condition `∑ i, x i = 0`. An anchor vertex is
+also supplied (so the theorem is stated for nonempty `Fin n`).
+No continuum limit or optimal spectral-gap constant is claimed.
+The bound `κ₀ / 2` is sufficient, not asserted to be sharp.
+
+**UNVERIFIED:** code pushed to `main` in commit
+`066e743`; Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
+No local build or GitHub Actions were run.
+
+---
+
 ## §8: 任意複素行列に対する有限 Kraus 非選択写像のトレース保存 (2026-12-26)
 
 Added `finiteGeneralKrausInstrumentApply` and
