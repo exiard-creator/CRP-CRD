@@ -5400,6 +5400,39 @@ theorem finiteQubitDyckPairingPlan_toPerfectPairing_leftEndpoints_eq_uPositions
     exact hleftVal.trans hget'
 
 
+/-! ### Left endpoints of the chosen Dyck-word image
+
+The recursive plan is selected noncomputably for each Dyck word.  This
+wrapper transports the already proved plan-level left-endpoint theorem
+to that chosen map.  It is the combinatorial input for the subsequent
+prefix-profile count comparison.
+UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0 build.
+-/
+
+/-- The left endpoints of the chosen pairing attached to a Dyck word
+are precisely the U-positions of that word. -/
+theorem finiteQubitDyckWordType_toPerfectPairing_leftEndpoints_eq_uPositions
+    (k : Nat) (w : finiteQubitDyckWordType k) :
+    Set.range
+        (fun j : Fin k =>
+          (finiteQubitDyckWordType_toPerfectPairing k w).indexEquiv
+            (j, (0 : Fin 2))) =
+      {i : Fin (2 * k) |
+        i.val ∈ finiteQubitDyckWordUPositions w.1} := by
+  classical
+  let p : FiniteQubitDyckPairingPlan w.1 :=
+    Classical.choice (finiteQubitDyckWord_exists_pairingPlan w.1)
+  have hleft :=
+    finiteQubitDyckPairingPlan_toPerfectPairing_leftEndpoints_eq_uPositions p
+  have hcast :
+      finiteQubitDyckWordType_toPerfectPairing k w =
+        cast (congrArg FiniteQubitPerfectPairing w.2)
+          (finiteQubitDyckPairingPlan_toPerfectPairing p) := by
+    rfl
+  rw [hcast]
+  simpa [p] using hleft
+
+
 /-! ### Catalan count versus the concrete invariant-subspace dimension
 
 The dimension calculation for the middle-weight infinitesimal-invariant
