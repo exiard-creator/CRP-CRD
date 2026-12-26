@@ -5464,5 +5464,7 @@ the lift definition and theorem were outside the section carrying the
 finite-index assumptions. After the first move at `416dd55`, a stray
 `end` still closed the section before the lift declaration. That
 `end` was removed at `3ea7ccd`, leaving the section-closing `end`
-and `end CRPCRD` at the file end. Awaiting Muse's Lean 4.19.0 /
-Mathlib 4.19.0 rebuild. No local build or GitHub Actions were run.
+and `end CRPCRD` at the file end. Muse then reported a no-progress
+`simp_rw` at line 157; that command was removed at `8b03286`.
+The revised proof is awaiting Muse's Lean 4.19.0 / Mathlib 4.19.0
+rebuild. No local build or GitHub Actions were run.
