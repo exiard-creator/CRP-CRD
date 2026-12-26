@@ -1044,4 +1044,71 @@ theorem finiteWeightedGraphP123Laplacian_meanZero_coercivity
     (mul_le_mul_of_nonneg_left hnorm_le (by positivity))
     hpinned
 
+
+/-- Uniform upper bound for the Dirichlet energy of a finite weighted
+graph. If every coupling is at most K, then the graph Laplacian
+quadratic form is bounded above by 2 K n times the Euclidean squared
+norm. This is a finite-dimensional operator-size estimate, complementary
+to the lower coercivity estimates above. -/
+theorem finiteWeightedGraphP123Laplacian_energy_upper_bound
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (K : ℝ) (hK : 0 ≤ K)
+    (hupper : ∀ i j : Fin n, G.kappa i j ≤ K)
+    (x : Fin n → ℝ) :
+    (∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i) ≤
+      2 * K * (n : ℝ) * (∑ i, (x i) ^ 2) := by
+  have hdiff (i j : Fin n) :
+      (x i - x j) ^ 2 ≤ 2 * (x i) ^ 2 + 2 * (x j) ^ 2 := by
+    nlinarith [sq_nonneg (x i + x j)]
+  have hterm (i j : Fin n) :
+      G.kappa i j * (x i - x j) ^ 2 ≤
+        2 * K * ((x i) ^ 2 + (x j) ^ 2) := by
+    calc
+      G.kappa i j * (x i - x j) ^ 2 ≤
+          K * (x i - x j) ^ 2 :=
+        mul_le_mul_of_nonneg_right (hupper i j)
+          (sq_nonneg (x i - x j))
+      _ ≤ K * (2 * (x i) ^ 2 + 2 * (x j) ^ 2) :=
+        mul_le_mul_of_nonneg_left (hdiff i j) hK
+      _ = 2 * K * ((x i) ^ 2 + (x j) ^ 2) := by ring
+  have hdouble :
+      (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) ≤
+        ∑ i, ∑ j, 2 * K * ((x i) ^ 2 + (x j) ^ 2) := by
+    apply Finset.sum_le_sum
+    intro i hi
+    apply Finset.sum_le_sum
+    intro j hj
+    exact hterm i j
+  have hfactor :
+      (∑ i, ∑ j, 2 * K * ((x i) ^ 2 + (x j) ^ 2)) =
+        2 * K * (∑ i, ∑ j, ((x i) ^ 2 + (x j) ^ 2)) := by
+    calc
+      (∑ i, ∑ j, 2 * K * ((x i) ^ 2 + (x j) ^ 2)) =
+          ∑ i, (2 * K) * (∑ j, ((x i) ^ 2 + (x j) ^ 2)) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [← Finset.sum_mul]
+      _ = 2 * K * (∑ i, ∑ j, ((x i) ^ 2 + (x j) ^ 2)) := by
+            rw [← Finset.sum_mul]
+  have hpair :
+      (∑ i : Fin n, ∑ j : Fin n, ((x i) ^ 2 + (x j) ^ 2)) =
+        2 * (n : ℝ) * (∑ i, (x i) ^ 2) := by
+    simp [Finset.sum_add_distrib, Finset.sum_const, Finset.sum_comm,
+      Fintype.card_fin]
+    ring
+  rw [finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy]
+  calc
+    (1 / 2 : ℝ) *
+        (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) ≤
+      (1 / 2 : ℝ) *
+        (∑ i, ∑ j, 2 * K * ((x i) ^ 2 + (x j) ^ 2)) :=
+      mul_le_mul_of_nonneg_left hdouble (by norm_num)
+    _ = K * (∑ i, ∑ j, ((x i) ^ 2 + (x j) ^ 2)) := by
+      rw [hfactor]
+      ring
+    _ = 2 * K * (n : ℝ) * (∑ i, (x i) ^ 2) := by
+      rw [hpair]
+      ring
+
+
 end CRPCRD
