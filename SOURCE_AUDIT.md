@@ -9874,3 +9874,18 @@ Refined the finite weighted-sum decomposition and generalized the
 path induction so that equality propagates backward along each
 directed edge. The theorem statement and assumptions are unchanged.
 Code revision: `2d915d3`. **UNVERIFIED** pending Muse's build.
+
+
+### Maximum-principle proof correction — strongly connected invariant uniqueness (2026-12-27)
+
+Applied Muse's verified proof corrections to
+`finiteStochasticKernel_invariantProbability_unique_of_stronglyConnected`:
+use a local copy of the normalization equation in the empty-state
+contradiction, correct the argument order of `Finset.exists_max_image`,
+derive the maximizing-coordinate ratio identity directly from
+`hρratio`, and isolate the positive factor in the zero-product
+argument. The theorem statement and assumptions are unchanged.
+
+**UNVERIFIED:** correction code commit `b6fb8c8` is pushed to
+`main`; awaiting Muse's Lean 4.19.0 rebuild. No local build or
+GitHub Actions were run.
