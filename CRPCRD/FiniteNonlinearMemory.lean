@@ -429,7 +429,7 @@ theorem finiteNonlinearUnresolved_finite_horizon_sensitivity_varying_input
               r * (r ^ (n - 1 - k) * δ k) =
                   (r * r ^ (n - 1 - k)) * δ k := by ring
               _ = r ^ (n - 1 - k + 1) * δ k := by
-                    rw [← pow_succ]
+                    rw [← pow_succ']
               _ = r ^ (n - k) * δ k := by rw [heq]
           calc
             (∑ k ∈ Finset.range n,
@@ -454,8 +454,8 @@ theorem finiteNonlinearUnresolved_finite_horizon_sensitivity_varying_input
                   (mul_le_mul_of_nonneg_left ih hr0) le_rfl
           _ = r ^ (n + 1) * D₀ +
                 c * (∑ k ∈ Finset.range (n + 1),
-                  r ^ (n - (n)) * δ n) := by
-                rw [pow_succ, ← hsum]
+                  r ^ (n - k) * δ k) := by
+                rw [pow_succ', ← hsum]
                 ring
   intro n
   have hfinal := hbound n
