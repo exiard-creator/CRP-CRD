@@ -139,12 +139,12 @@ This follows solely from the three edge product rules above. -/
 theorem finiteShearCurl_densityProduct
     (rho : FiniteShearGrid → ℝ) (v : FiniteShearVector) :
     finiteShearCurl (finiteShearDensityProduct rho v) =
-      (fun p => finiteShearWeightedVorticity rho v |>.1 p +
-        finiteShearDensityPhaseShear rho v |>.1 p,
-       fun p => finiteShearWeightedVorticity rho v |>.2.1 p +
-        finiteShearDensityPhaseShear rho v |>.2.1 p,
-       fun p => finiteShearWeightedVorticity rho v |>.2.2 p +
-        finiteShearDensityPhaseShear rho v |>.2.2 p) := by
+      (fun p => (finiteShearWeightedVorticity rho v).1 p +
+        (finiteShearDensityPhaseShear rho v).1 p,
+       fun p => (finiteShearWeightedVorticity rho v).2.1 p +
+        (finiteShearDensityPhaseShear rho v).2.1 p,
+       fun p => (finiteShearWeightedVorticity rho v).2.2 p +
+        (finiteShearDensityPhaseShear rho v).2.2 p) := by
   apply Prod.ext
   · funext p
     simp [finiteShearCurl, finiteShearDensityProduct,
@@ -189,6 +189,25 @@ def finiteTheorem24_1DiscreteWeightedVorticity
     FiniteShearVector :=
   finiteShearScale (m⁻¹) (finiteShearWeightedVorticity rho v)
 
+/-- The discrete curl commutes with constant scalar multiplication. -/
+theorem finiteShearCurl_scale (c : ℝ) (F : FiniteShearVector) :
+    finiteShearCurl (finiteShearScale c F) =
+      finiteShearScale c (finiteShearCurl F) := by
+  apply Prod.ext
+  · funext p
+    simp [finiteShearCurl, finiteShearScale, finiteShearDx,
+      finiteShearDy, finiteShearDz]
+    ring
+  · apply Prod.ext
+    · funext p
+      simp [finiteShearCurl, finiteShearScale, finiteShearDx,
+        finiteShearDy, finiteShearDz]
+      ring
+    · funext p
+      simp [finiteShearCurl, finiteShearScale, finiteShearDx,
+        finiteShearDy, finiteShearDz]
+      ring
+
 /-- Finite-grid counterpart of the current-curl shear decomposition
 in Theorem 24.1(f). For nonzero m and hbar, the curl of the finite
 covariant current is the sum of the normalized density/phase shear
@@ -205,36 +224,33 @@ theorem finiteTheorem24_1_discrete_current_curl_shear
       finiteShearScale (2 * hbar / m)
         (finiteTheorem24_1DiscreteShear rho v hbar) +
       finiteTheorem24_1DiscreteWeightedVorticity rho v m := by
-  have hbase := finiteShearCurl_densityProduct rho v
-  have hm0 : m⁻¹ * m = 1 := inv_mul_cancel₀ hm
-  have hh0 : (2 * hbar)⁻¹ * (2 * hbar) = 1 := by
-    apply inv_mul_cancel₀
-    positivity
+  rw [finiteTheorem24_1DiscreteCurrent, finiteShearCurl_scale,
+    finiteShearCurl_densityProduct]
   apply Prod.ext
   · funext p
-    have h := congrArg (fun F : FiniteShearVector => F.1 p) hbase
-    simp [finiteTheorem24_1DiscreteCurrent, finiteShearScale,
-      finiteTheorem24_1DiscreteShear,
+    simp [finiteTheorem24_1DiscreteShear,
       finiteTheorem24_1DiscreteWeightedVorticity,
-      finiteShearScale, hm0, hh0] at h ⊢
+      finiteShearScale]
+    have hm0 : m ≠ 0 := hm
+    have hh0 : 2 * hbar ≠ 0 := mul_ne_zero (by norm_num) hhbar
     field_simp
-    nlinarith [h]
+    ring
   · apply Prod.ext
     · funext p
-      have h := congrArg (fun F : FiniteShearVector => F.2.1 p) hbase
-      simp [finiteTheorem24_1DiscreteCurrent, finiteShearScale,
-        finiteTheorem24_1DiscreteShear,
+      simp [finiteTheorem24_1DiscreteShear,
         finiteTheorem24_1DiscreteWeightedVorticity,
-        hm0, hh0] at h ⊢
+        finiteShearScale]
+      have hm0 : m ≠ 0 := hm
+      have hh0 : 2 * hbar ≠ 0 := mul_ne_zero (by norm_num) hhbar
       field_simp
-      nlinarith [h]
+      ring
     · funext p
-      have h := congrArg (fun F : FiniteShearVector => F.2.2 p) hbase
-      simp [finiteTheorem24_1DiscreteCurrent, finiteShearScale,
-        finiteTheorem24_1DiscreteShear,
+      simp [finiteTheorem24_1DiscreteShear,
         finiteTheorem24_1DiscreteWeightedVorticity,
-        hm0, hh0] at h ⊢
+        finiteShearScale]
+      have hm0 : m ≠ 0 := hm
+      have hh0 : 2 * hbar ≠ 0 := mul_ne_zero (by norm_num) hhbar
       field_simp
-      nlinarith [h]
+      ring
 
 end CRPCRD
