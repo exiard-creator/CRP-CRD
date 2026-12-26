@@ -5471,9 +5471,8 @@ noncomputable def finiteQubitPerfectPairingSinglet_basis_of_catalan
     LinearIndependent.of_comp incl (by
       simpa [v, incl, Function.comp_def,
         Submodule.subtype_apply] using hli0)
-  have hspan : Submodule.span ℂ (Set.range v) = ⊤ := by
-    apply Submodule.eq_top_of_finrank_eq
-    calc
+  have hspan : Submodule.span ℂ (Set.range v) = ⊤ :=
+    Submodule.eq_top_of_finrank_eq (calc
       Module.finrank ℂ (Submodule.span ℂ (Set.range v)) =
           Fintype.card {P // P ∈ S} := finrank_span_eq_card hli
       _ = S.card := by simp
@@ -5481,8 +5480,8 @@ noncomputable def finiteQubitPerfectPairingSinglet_basis_of_catalan
       _ = Fintype.card (finiteQubitDyckWordType k) := by
         rw [finiteQubitDyckWordType_card]
       _ = Module.finrank ℂ (finiteQubitMiddleWeightInfinitesimalInvariantSubspace k) :=
-        finiteQubitDyckWordType_card_eq_middleInvariant_finrank k hk
-  exact Basis.mk hli hspan
+        finiteQubitDyckWordType_card_eq_middleInvariant_finrank k hk)
+  exact Basis.mk hli (le_of_eq hspan.symm)
 
 
 end CRPCRD
