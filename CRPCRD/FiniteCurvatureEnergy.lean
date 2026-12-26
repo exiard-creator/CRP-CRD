@@ -184,4 +184,39 @@ theorem finiteCurvatureEnergy_explicitEuler_le
   rw [hRHS] at hscaled
   linarith
 
+
+/-- Sufficient finite-step condition for nonincrease of curvature
+energy under the explicit-Euler update. The hypothesis explicitly
+requires the damping margin to dominate the source contribution and
+the quadratic time-step correction. This is a discrete one-step
+statement, not a continuum dissipation theorem. -/
+theorem finiteCurvatureEnergy_explicitEuler_nonincreasing
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (τ η coupling : ℝ) (hτ : 0 ≤ τ) (hη : 0 < η)
+    (curvature : F) (source : A)
+    (hstep :
+      τ ^ 2 *
+          ‖D.d (finiteConnectionVelocity D η coupling curvature source)‖ ^ 2 ≤
+        τ * (η * ‖D.codifferential curvature‖ ^ 2 -
+          (coupling ^ 2 / η) * ‖source‖ ^ 2)) :
+    (inner
+      (curvature + τ • D.d
+        (finiteConnectionVelocity D η coupling curvature source))
+      (curvature + τ • D.d
+        (finiteConnectionVelocity D η coupling curvature source)) : ℝ) ≤
+      (inner curvature curvature : ℝ) := by
+  have hbound := finiteCurvatureEnergy_explicitEuler_le
+    D τ η coupling hτ hη curvature source
+  have hnorm :
+      (inner
+        (D.d (finiteConnectionVelocity D η coupling curvature source))
+        (D.d (finiteConnectionVelocity D η coupling curvature source)) : ℝ) =
+        ‖D.d (finiteConnectionVelocity D η coupling curvature source)‖ ^ 2 := by
+    simp
+  rw [hnorm] at hbound
+  nlinarith [hstep]
+
 end CRPCRD
