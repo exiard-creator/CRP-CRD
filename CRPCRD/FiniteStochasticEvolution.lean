@@ -359,11 +359,9 @@ theorem finiteStochasticKernel_invariant_probability_unique
           (ρ.population j - σ.population j)|) =
           ∑ i, |(∑ j, K.weight i j * ρ.population j) -
             (∑ j, K.weight i j * σ.population j)| := by
+              congr 1
               apply Finset.sum_congr rfl
-              intro i hi
-              rw [← Finset.sum_sub_distrib]
-              apply Finset.sum_congr rfl
-              intro j hj
+              intro j _
               ring
       _ = ∑ i, |ρ.population i - σ.population i| := by
             apply Finset.sum_congr rfl
