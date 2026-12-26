@@ -5437,7 +5437,28 @@ positive, self-adjoint, or normalized. This is a finite matrix identity;
 it does not assert an infinite-dimensional trace-class result or a
 continuum quantum-channel theorem.
 
-**UNVERIFIED:** proof's scalar-sum rewrite corrected and pushed to
-`main` at commit `f9a2db0` following Muse's reported goal orientation.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 rebuild is pending. No local build
-or GitHub Actions were run.
+**VERIFIED:** Muse confirmed the target module
+`CRPCRD.FiniteGeneralPartialTrace` at commit `bf170ce`
+(exit 0, zero errors). The proof correction was pushed at
+`f9a2db0`. No GitHub Actions were run.
+
+
+## §8: retained-factor bimodule law for the general finite partial trace (2026-12-26)
+
+Added `finiteGeneralPartialTraceRight_lift` and
+`finiteGeneralPartialTraceRight_bimodule` to
+`CRPCRD/FiniteGeneralPartialTrace.lean`. For arbitrary finite complex
+matrices L and R acting on the retained factor and an arbitrary joint
+matrix M, the partial trace of
+`(L ⊗ I) M (R ⊗ I)` equals
+`L (partialTrace_D M) R`.
+
+**Assumptions:** only finite index types and the explicitly defined
+identity action on the discarded factor. No positivity, self-adjointness,
+invertibility, or normalization assumptions are imposed. This is the
+finite-dimensional retained-system bimodule property; it does not
+establish an infinite-dimensional trace-class result.
+
+**UNVERIFIED:** pushed to `main` at commit `8996dbd`.
+The new declaration has not been checked by Lean 4.19.0 / Mathlib 4.19.0.
+Muse confirmation is pending. No local build or GitHub Actions were run.
