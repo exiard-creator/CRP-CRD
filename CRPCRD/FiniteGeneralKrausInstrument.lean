@@ -545,3 +545,41 @@ theorem finiteGeneralKrausInstrumentOutcomeProbability_le_one
       finiteGeneralKrausInstrumentSelectiveMatrix_trace]
   rw [hdiff] at hnonneg
   linarith
+
+
+/-- Sequential composition of two finite Kraus instruments. The
+instrument `M` is applied first and `N` second. The composite outcome
+and Kraus labels are paired, and each composite Kraus operator is
+`Nⱼᵦ * Mₖₐ`. Its completeness proof uses the completeness identities
+of both component instruments. -/
+def finiteGeneralKrausInstrumentCompose
+    {β : Type*} [Fintype β] [DecidableEq β]
+    {γ : Type*} [Fintype γ] [DecidableEq γ]
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (N : FiniteGeneralKrausInstrument (ι := ι) (κ := β) (α := γ)) :
+    FiniteGeneralKrausInstrument
+      (ι := ι) (κ := κ × β) (α := α × γ) where
+  operators := fun q r => N.operators q.2 r.2 * M.operators q.1 r.1
+  completeness := by
+    classical
+    simp only [Finset.sum_product]
+    simp_rw [Matrix.conjTranspose_mul, Matrix.mul_assoc]
+    calc
+      (∑ k, ∑ j, ∑ a, ∑ b,
+          (M.operators k a)ᴴ *
+            ((N.operators j b)ᴴ * N.operators j b) *
+            M.operators k a) =
+        ∑ k, ∑ a,
+          (M.operators k a)ᴴ *
+            (∑ j, ∑ b,
+              (N.operators j b)ᴴ * N.operators j b) *
+            M.operators k a := by
+              simp_rw [← Matrix.sum_mul, ← Matrix.mul_sum]
+              simp [Matrix.mul_assoc]
+      _ = ∑ k, ∑ a,
+          (M.operators k a)ᴴ * (1 : Matrix ι ι ℂ) *
+            M.operators k a := by rw [N.completeness]
+      _ = ∑ k, ∑ a,
+          (M.operators k a)ᴴ * M.operators k a := by
+            simp
+      _ = 1 := M.completeness
