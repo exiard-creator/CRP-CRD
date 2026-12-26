@@ -356,7 +356,7 @@ theorem finiteQubitStandardPairingSinglet_invariant
           (x ⟨2 * j.val, by omega⟩)
           (x ⟨2 * j.val + 1, by omega⟩)
     _ = finiteQubitStandardPairingSinglet k x := by
-        rw [finiteQubitStandardPairingSinglet]
+        unfold finiteQubitStandardPairingSinglet
         have hpair (a b : Fin 2) :
             finiteTwoQubitSU2Singlet (a, b) =
               (if a = b then 0 else if a = 0 then 1 else -1) := by
