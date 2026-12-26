@@ -6144,3 +6144,30 @@ nor a continuum limit.
 `8159577f5a842204b071f57ceffdc85255d3e820`. Lean 4.19.0 /
 Mathlib 4.19.0 verification is pending. No local build or GitHub
 Actions were run.
+
+
+## §8: 有限部分トレースにおける環境記録の直交性と干渉消失の同値条件 (2026-12-26)
+
+Added `finiteGeneralPartialTraceRight_product_outer_eq_zero_iff_record_orthogonal`
+to `CRPCRD/FiniteGeneralPartialTrace.lean`. For a factorized off-diagonal
+rank-one operator, if both retained branch vectors are nonzero, its
+partial trace vanishes exactly when the discarded record vectors have
+zero overlap. This gives an exact finite criterion for complete
+suppression of that coherence term by the discarded record.
+
+**Assumptions:** finite coordinate types A and D; arbitrary complex
+vectors x, y, e, f; and explicitly nonzero retained vectors x and y.
+No normalization, positivity, or orthogonality assumption is imposed
+on the record vectors. Their orthogonality is the theorem's conclusion
+characterizing vanishing coherence.
+
+**Scope:** factorized rank-one off-diagonal operators on finite
+coordinate spaces only. This does not assert a general decoherence
+theorem for arbitrary states, dynamics, or infinite-dimensional
+environments.
+
+**UNVERIFIED:** code pushed to `main` in commit `e57cc9a`. Muse's
+Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build or
+GitHub Actions were run.
+
+---
