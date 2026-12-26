@@ -1,3 +1,37 @@
+## 非退化有限ポインタ可換環における任意 rank の冪等射影分類 (2026-12-27)
+
+Added `finiteProductPointer_idempotent_commutant_coordinate_classification`
+to `CRPCRD/FiniteProductPointerCoupling.lean`. The existing
+product-coupling commutant criterion forces an idempotent pointer
+matrix to be diagonal. The idempotence equation then forces each
+diagonal entry to be either zero or one. Thus every such pointer
+sector is a coordinate projection of arbitrary rank, extending the
+existing normalized rank-one spectral-projector classification.
+
+**Assumptions:** finite pointer and environment coordinate types;
+a real diagonal observable with injective eigenvalue map; a nonzero
+finite environment matrix entry; nonzero real product-coupling
+constant; the explicit product-coupling commutator equation; and
+matrix idempotence (P^2=P). Self-adjointness is not assumed, so
+the conclusion is an algebraic coordinate projection; it is an
+orthogonal projector only when self-adjointness is separately given.
+This is finite matrix algebra only.
+
+**Duplicate check:** searched the exact proposed declaration name and
+semantic variants for arbitrary-rank idempotent classification under
+the finite nondegenerate product-coupling commutant. Existing
+`finiteProductPointer_rankOne_eq_spectralProjector` treats only
+normalized rank-one matrices; `finiteProductPointer_commutator_iff_diagonal`
+proves diagonality but does not use idempotence to classify the
+diagonal entries. No equivalent arbitrary-rank coordinate-projection
+classification was found.
+
+**UNVERIFIED:** code commit `6a8f369` and this audit entry are pushed
+to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
+No local build or GitHub Actions were run.
+
+---
+
 ## 共通 retained record を仮定しない有限混合 branching の部分トレース (2026-12-27)
 
 Added `FiniteUnrestrictedMixedBranchingData` and the declarations
