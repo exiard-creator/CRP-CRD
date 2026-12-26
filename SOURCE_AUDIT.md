@@ -6318,3 +6318,30 @@ Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build or
 GitHub Actions were run.
 
 ---
+
+
+## §8: 合成に関する有限 Kraus instrument の閉性 (2026-12-26)
+
+Added `finiteGeneralKrausInstrumentCompose` to
+`CRPCRD/FiniteGeneralKrausInstrument.lean`. Given two finite
+Kraus instruments on the same finite state-coordinate space, with
+the first instrument applied before the second, their sequential
+composition is represented as a finite Kraus instrument. The
+composite outcome and Kraus labels are Cartesian products, and each
+composite Kraus operator is the second operator multiplied by the
+first. The completeness proof is intended to follow by applying the
+second instrument's completeness identity between the first
+instrument's adjoint and operator.
+
+**Assumptions:** both instruments have finite outcome and Kraus-index
+types with decidable equality, act on the same finite coordinate type,
+and satisfy their explicit Kraus-completeness identities. No
+positivity, state normalization, or rank restriction is added.
+
+**Scope:** algebraic closure under sequential composition for finite
+matrix Kraus instruments. This does not assert an infinite-dimensional
+instrument-composition theorem or a unitary dilation.
+
+**UNVERIFIED:** code and this audit entry pushed to `main`; Muse's
+Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build or
+GitHub Actions were run.
