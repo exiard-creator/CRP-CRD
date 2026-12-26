@@ -4768,7 +4768,7 @@ theorem finiteQubitListPositionsOf_lt_offset_add_length
           simpa [finiteQubitListPositionsOf, h,
             List.mem_append, List.mem_singleton] using hn
         rcases hsplit with hhead | htail
-        · subst n
+        · rw [hhead]
           omega
         · have hbound := ih (offset + 1) n htail
           simp only [List.length_cons]
@@ -5650,15 +5650,15 @@ theorem finiteQubitDyckWordType_toPerfectPairing_partner_left_iff
   have hleft := finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_left p j
   have hright := finiteQubitDyckPairingPlan_toPerfectPairing_indexEquiv_right p j
   have hordered := finiteQubitDyckPairingPlan_pairs_ordered p
-  have hpair := hordered
-    ((p.pairs[j.val]'(by
+  have hpair := hordered _
+    (List.get_mem p.pairs ⟨j.val, by
       rw [finiteQubitDyckPairingPlan_pairs_length]
-      exact j.isLt))
-      (List.get_mem _ _))
+      exact j.isLt⟩)
+  have hP : P = finiteQubitDyckPairingPlan_toPerfectPairing p := rfl
   have hlt :
       (P.indexEquiv (j, (0 : Fin 2))).val <
         (P.indexEquiv (j, (1 : Fin 2))).val := by
-    rw [hleft, hright]
+    rw [hP, hleft, hright]
     exact hpair
   have hset :
       Set.range (fun l : Fin word.semilength =>
@@ -5673,9 +5673,12 @@ theorem finiteQubitDyckWordType_toPerfectPairing_partner_left_iff
         finiteQubitDyckWordUPositions word := by
     intro hu
     have hmem : P.indexEquiv (j, (1 : Fin 2)) ∈
-        Set.range (fun l : Fin k => P.indexEquiv (l, (0 : Fin 2))) := by
-      rw [hset]
-      exact hu
+        Set.range (fun l : Fin word.semilength => P.indexEquiv (l, (0 : Fin 2))) := by
+      have hmem : P.indexEquiv (j, (1 : Fin 2)) ∈
+          {x : Fin (2 * word.semilength) |
+            x.val ∈ finiteQubitDyckWordUPositions word} := by
+        exact ⟨hu, rfl⟩
+      exact hset.symm ▸ hmem
     obtain ⟨l, hl⟩ := hmem
     have heq :
         P.indexEquiv (j, (1 : Fin 2)) =
@@ -5696,16 +5699,23 @@ theorem finiteQubitDyckWordType_toPerfectPairing_partner_left_iff
   have hUleft :
       (P.indexEquiv (j, (0 : Fin 2))).val ∈
         finiteQubitDyckWordUPositions word := by
-    rw [hset]
-    exact ⟨j, rfl⟩
+    have hmem : P.indexEquiv (j, (0 : Fin 2)) ∈
+        {x : Fin (2 * word.semilength) |
+          x.val ∈ finiteQubitDyckWordUPositions word} :=
+      hset ▸ ⟨j, rfl⟩
+    exact hmem
   fin_cases b
-  · rw [← hi, hpartner0]
+  · have hi0 : i = P.indexEquiv (j, (0 : Fin 2)) := hi.symm
+    subst i
+    rw [hpartner0]
     constructor
     · intro _
       exact hUleft
     · intro _
       exact Fin.lt_iff_val_lt_val.mpr hlt
-  · rw [← hi, hpartner1]
+  · have hi1 : i = P.indexEquiv (j, (1 : Fin 2)) := hi.symm
+    subst i
+    rw [hpartner1]
     constructor
     · intro h
       exact False.elim (not_lt_of_ge (le_of_lt hlt)
