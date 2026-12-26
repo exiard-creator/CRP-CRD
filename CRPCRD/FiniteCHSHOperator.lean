@@ -147,37 +147,25 @@ theorem finiteCHSHOperator_norm_le_two_sqrt_two
     have hsquare : ‖A₀‖ ^ 2 = ‖A₀ * A₀‖ := by
       rw [pow_two, ← CStarRing.norm_self_mul_star,
         IsSelfAdjoint.star_eq hA₀self]
-    have hsquare' : ‖A₀‖ ^ 2 = 1 := by
-      rw [hA₀] at hsquare
-      norm_num at hsquare
-      exact hsquare
+    rw [hA₀, norm_one] at hsquare
     nlinarith [norm_nonneg A₀]
   have hnormA₁ : ‖A₁‖ = 1 := by
     have hsquare : ‖A₁‖ ^ 2 = ‖A₁ * A₁‖ := by
       rw [pow_two, ← CStarRing.norm_self_mul_star,
         IsSelfAdjoint.star_eq hA₁self]
-    have hsquare' : ‖A₁‖ ^ 2 = 1 := by
-      rw [hA₁] at hsquare
-      norm_num at hsquare
-      exact hsquare
+    rw [hA₁, norm_one] at hsquare
     nlinarith [norm_nonneg A₁]
   have hnormB₀ : ‖B₀‖ = 1 := by
     have hsquare : ‖B₀‖ ^ 2 = ‖B₀ * B₀‖ := by
       rw [pow_two, ← CStarRing.norm_self_mul_star,
         IsSelfAdjoint.star_eq hB₀self]
-    have hsquare' : ‖B₀‖ ^ 2 = 1 := by
-      rw [hB₀] at hsquare
-      norm_num at hsquare
-      exact hsquare
+    rw [hB₀, norm_one] at hsquare
     nlinarith [norm_nonneg B₀]
   have hnormB₁ : ‖B₁‖ = 1 := by
     have hsquare : ‖B₁‖ ^ 2 = ‖B₁ * B₁‖ := by
       rw [pow_two, ← CStarRing.norm_self_mul_star,
         IsSelfAdjoint.star_eq hB₁self]
-    have hsquare' : ‖B₁‖ ^ 2 = 1 := by
-      rw [hB₁] at hsquare
-      norm_num at hsquare
-      exact hsquare
+    rw [hB₁, norm_one] at hsquare
     nlinarith [norm_nonneg B₁]
   have hCself : IsSelfAdjoint C := by
     rw [isSelfAdjoint_iff]
@@ -249,7 +237,8 @@ theorem finiteCHSHOperator_norm_le_two_sqrt_two
     have h := Real.sq_sqrt (show 0 ≤ (2 : ℝ) by norm_num)
     nlinarith
   have htarget : 0 ≤ 2 * Real.sqrt 2 := by positivity
-  nlinarith [norm_nonneg C, sq_nonneg (‖C‖ - 2 * Real.sqrt 2)]
+  have hCnonneg : 0 ≤ ‖C‖ := norm_nonneg C
+  nlinarith [sq_nonneg (‖C‖ - 2 * Real.sqrt 2)]
 
 
 end CRPCRD
