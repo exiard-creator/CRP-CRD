@@ -383,6 +383,169 @@ theorem finiteMixedBranching_partialTrace_eq_spectrumBroadcast
           rw [hentry]
 
 
+
+/-- A finite classical mixture of pure branching inputs with no
+cross-component identification of retained records. Each component
+has its own normalized retained and discarded records. -/
+structure FiniteUnrestrictedMixedBranchingData
+    (Λ : Type*) [Fintype Λ] [DecidableEq Λ] where
+  weight : Λ → ℝ
+  weight_nonneg : ∀ ℓ, 0 ≤ weight ℓ
+  weight_normalized : ∑ ℓ, weight ℓ = 1
+  component : Λ → FinitePureBranchingData (K := K) (H := H) (D := D)
+
+/-- The global matrix of an unrestricted finite classical mixture
+of pure branching components. -/
+def finiteUnrestrictedMixedBranchingGlobalMatrix
+    {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
+    (M : FiniteUnrestrictedMixedBranchingData
+      (K := K) (H := H) (D := D) Λ) :
+    Matrix ((K × H) × D) ((K × H) × D) ℂ :=
+  ∑ ℓ, (M.weight ℓ : ℂ) •
+    finitePureBranchingGlobalMatrix (M.component ℓ)
+
+/-- The reduced matrix of an unrestricted finite mixture, defined
+as the sum of its componentwise pure reductions. -/
+def finiteUnrestrictedMixedBranchingReducedMatrix
+    {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
+    (M : FiniteUnrestrictedMixedBranchingData
+      (K := K) (H := H) (D := D) Λ) :
+    Matrix (K × H) (K × H) ℂ :=
+  ∑ ℓ, (M.weight ℓ : ℂ) •
+    finitePureSpectrumBroadcastMatrix (M.component ℓ)
+
+/-- Partial trace commutes with an arbitrary finite classical mixture
+of pure branching inputs. Unlike the common-record extension above,
+the retained record may depend on the mixture component. -/
+theorem finiteUnrestrictedMixedBranching_partialTrace_eq_mixture
+    {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
+    (M : FiniteUnrestrictedMixedBranchingData
+      (K := K) (H := H) (D := D) Λ) :
+    finitePartialTraceDiscarded
+      (finiteUnrestrictedMixedBranchingGlobalMatrix M) =
+        finiteUnrestrictedMixedBranchingReducedMatrix M := by
+  classical
+  ext a b
+  simp only [finitePartialTraceDiscarded,
+    finiteUnrestrictedMixedBranchingGlobalMatrix,
+    finiteUnrestrictedMixedBranchingReducedMatrix,
+    Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro ℓ hℓ
+  have hentry :
+      (∑ z, finitePureBranchingGlobalMatrix (M.component ℓ)
+        ((a.1, a.2), z) ((b.1, b.2), z)) =
+        finitePureSpectrumBroadcastMatrix (M.component ℓ) a b := by
+    simpa [finitePartialTraceDiscarded] using
+      congrArg (fun X : Matrix (K × H) (K × H) ℂ => X a b)
+        (finitePureBranching_partialTrace_eq_spectrumBroadcast
+          (M.component ℓ))
+  calc
+    (∑ z, (M.weight ℓ : ℂ) *
+        finitePureBranchingGlobalMatrix (M.component ℓ)
+          ((a.1, a.2), z) ((b.1, b.2), z)) =
+      (M.weight ℓ : ℂ) *
+        (∑ z, finitePureBranchingGlobalMatrix (M.component ℓ)
+          ((a.1, a.2), z) ((b.1, b.2), z)) := by
+            rw [← Finset.mul_sum]
+    _ = (M.weight ℓ : ℂ) *
+        finitePureSpectrumBroadcastMatrix (M.component ℓ) a b := by
+          rw [hentry]
+
+/-- Entrywise form of the reduced unrestricted mixture: distinct
+pointer sectors have zero coherence, while within one sector the
+retained-record matrix is averaged component by component. -/
+theorem finiteUnrestrictedMixedBranchingReducedMatrix_entry
+    {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
+    (M : FiniteUnrestrictedMixedBranchingData
+      (K := K) (H := H) (D := D) Λ)
+    (a b : K × H) :
+    finiteUnrestrictedMixedBranchingReducedMatrix M a b =
+      if a.1 = b.1 then
+        ∑ ℓ, (M.weight ℓ : ℂ) *
+          Complex.normSq ((M.component ℓ).coefficient a.1) *
+          (M.component ℓ).retainedRecord a.1 a.2 *
+          star ((M.component ℓ).retainedRecord b.1 b.2)
+      else 0 := by
+  classical
+  by_cases hab : a.1 = b.1
+  · simp only [finiteUnrestrictedMixedBranchingReducedMatrix,
+      Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, if_pos hab]
+    rw [Finset.sum_congr rfl]
+    intro ℓ hℓ
+    rw [finitePureSpectrumBroadcastMatrix_entry]
+    simp only [if_pos hab]
+    rw [← hab]
+    simp only [star_mul]
+    calc
+      ((M.weight ℓ : ℂ) *
+          ((M.component ℓ).coefficient a.1 *
+            (M.component ℓ).retainedRecord a.1 a.2) *
+            (star ((M.component ℓ).coefficient a.1) *
+              star ((M.component ℓ).retainedRecord a.1 b.2))) =
+        (M.weight ℓ : ℂ) *
+          Complex.normSq ((M.component ℓ).coefficient a.1) *
+            (M.component ℓ).retainedRecord a.1 a.2 *
+              star ((M.component ℓ).retainedRecord b.1 b.2) := by
+                rw [Complex.normSq_eq_conj_mul_self]
+                ring
+  · simp only [finiteUnrestrictedMixedBranchingReducedMatrix,
+      Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, if_neg hab]
+    apply Finset.sum_eq_zero
+    intro ℓ hℓ
+    rw [finitePureSpectrumBroadcastMatrix_entry]
+    simp [hab]
+
+/-- The reduced unrestricted mixture is a normalized finite density
+matrix; no common retained-record hypothesis is needed. -/
+theorem finiteUnrestrictedMixedBranchingReducedMatrix_positive
+    {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
+    (M : FiniteUnrestrictedMixedBranchingData
+      (K := K) (H := H) (D := D) Λ) :
+    Matrix.PosSemidef (finiteUnrestrictedMixedBranchingReducedMatrix M) := by
+  classical
+  have hsum : ∀ s : Finset Λ,
+      Matrix.PosSemidef
+        (∑ ℓ ∈ s, (M.weight ℓ : ℂ) •
+          finitePureSpectrumBroadcastMatrix (M.component ℓ)) := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty =>
+        simp
+        exact Matrix.PosSemidef.zero
+    | @insert ℓ s hℓ ih =>
+        rw [Finset.sum_insert hℓ]
+        exact Matrix.PosSemidef.add
+          (finitePosSemidef_ofReal_smul _
+            (finitePureSpectrumBroadcast_positive (M.component ℓ))
+            (M.weight ℓ) (M.weight_nonneg ℓ))
+          ih
+  simpa [finiteUnrestrictedMixedBranchingReducedMatrix] using
+    hsum Finset.univ
+
+theorem finiteUnrestrictedMixedBranchingReducedMatrix_trace_one
+    {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
+    (M : FiniteUnrestrictedMixedBranchingData
+      (K := K) (H := H) (D := D) Λ) :
+    Matrix.trace (finiteUnrestrictedMixedBranchingReducedMatrix M) = 1 := by
+  classical
+  rw [finiteUnrestrictedMixedBranchingReducedMatrix, Matrix.trace_sum]
+  simp_rw [Matrix.trace_smul, finitePureSpectrumBroadcast_trace_one]
+  simp only [smul_eq_mul, mul_one]
+  exact_mod_cast M.weight_normalized
+
+/-- Density-state packaging for the unrestricted finite mixture. -/
+def finiteUnrestrictedMixedBranchingDensity
+    {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
+    (M : FiniteUnrestrictedMixedBranchingData
+      (K := K) (H := H) (D := D) Λ) :
+    FiniteGeneralDensityState (K × H) where
+  matrix := finiteUnrestrictedMixedBranchingReducedMatrix M
+  positive := finiteUnrestrictedMixedBranchingReducedMatrix_positive M
+  trace_one := finiteUnrestrictedMixedBranchingReducedMatrix_trace_one M
+
+
 /-- The mixed output has the explicit spectrum-broadcast block form:
 the branch probabilities are averaged over the classical mixing
 variable, while the common retained record in each branch is unchanged. -/
