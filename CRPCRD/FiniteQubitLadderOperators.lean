@@ -2477,10 +2477,39 @@ theorem finiteQubitPerfectPairingSinglet_ne_zero_iff
       ∀ j : Fin k,
         x (P.indexEquiv (j, 0)) ≠ x (P.indexEquiv (j, 1)) := by
   rw [finiteQubitPerfectPairingSinglet_eq_relabelled_standard]
-  simpa [finiteQubitVectorRelabel, finiteQubitSiteRelabel,
-    finiteQubitPerfectPairingSiteEquiv_apply] using
+  let e := finiteQubitPerfectPairingSiteEquiv P
+  have h0 (j : Fin k) :
+      finiteQubitPairingIndexEquiv k (j, (0 : Fin 2)) =
+        ⟨2 * j.val, by omega⟩ := by
+    apply Fin.ext
+    simp [finiteQubitPairingIndexEquiv_apply]
+  have h1 (j : Fin k) :
+      finiteQubitPairingIndexEquiv k (j, (1 : Fin 2)) =
+        ⟨2 * j.val + 1, by omega⟩ := by
+    apply Fin.ext
+    simp [finiteQubitPairingIndexEquiv_apply]
+  have he0 (j : Fin k) :
+      e ⟨2 * j.val, by omega⟩ = P.indexEquiv (j, (0 : Fin 2)) := by
+    rw [← h0 j, finiteQubitPerfectPairingSiteEquiv_apply]
+  have he1 (j : Fin k) :
+      e ⟨2 * j.val + 1, by omega⟩ = P.indexEquiv (j, (1 : Fin 2)) := by
+    rw [← h1 j, finiteQubitPerfectPairingSiteEquiv_apply]
+  have hstandard :=
     finiteQubitStandardPairingSinglet_ne_zero_iff k
-      (finiteQubitSiteRelabel (finiteQubitPerfectPairingSiteEquiv P) x)
+      (finiteQubitSiteRelabel e x)
+  constructor
+  · intro hx j
+    have hj := (hstandard.mp hx) j
+    change x (e ⟨2 * j.val, by omega⟩) ≠
+      x (e ⟨2 * j.val + 1, by omega⟩) at hj
+    rw [he0 j, he1 j] at hj
+    exact hj
+  · intro hx
+    apply hstandard.mpr
+    intro j
+    have hj := hx j
+    rw [← he0 j, ← he1 j]
+    exact hj
 
 
 /-- Every nonzero component of an arbitrary paired singlet has
