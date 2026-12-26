@@ -1,11 +1,29 @@
-## Mixed-branch probability normalization and audit reconciliation (2026-12-26)
+## Finite apparatus-overlap positivity and audit reconciliation (2026-12-26)
 
-A fresh code check confirms that the finite pure/mixed branching module already derives the pure partial-trace formula, the mixed partial-trace formula, the explicit spectrum-broadcast block form, positivity, and trace one. The shared-retained-record premise is explicit in `FiniteMixedBranchingExtension`; it is not an unrestricted consensus theorem. These implemented finite claims should be treated as complete in the current code inventory, while the historical development notes below are not a list of current open tasks.
+A fresh comparison with the current Lean sources confirms that the
+finite multi-branch decoherence module already proves the reduced
+partial-trace factorization, vanishing coherence for orthogonal
+apparatus records, and Hermitian symmetry of the overlap and reduced
+branch kernels. The previous finite mixed-branch normalization theorem
+`finiteMixedBranchWeight_sum_eq_one` is now confirmed by Muse at
+commit `d7fd316` (module `CRPCRD.FinitePureBranchingBroadcast`,
+exit 0, zero errors); it is no longer unverified.
 
-The selected finite, self-contained addition is `finiteMixedBranchWeight_sum_eq_one`: the branch weights obtained by averaging each component's squared coefficient over the classical mixing variable sum to one. Its proof exchanges the two finite sums, applies each component's coefficient normalization, and then applies normalization of the classical mixture weights. This is a finite probability identity only. The new theorem is **UNVERIFIED** pending Muse's Lean 4.19.0 / Mathlib 4.19.0 build. No local build or GitHub Actions were run.
+The selected new finite, self-contained result is
+`finiteMultiBranchApparatusOverlap_posSemidef` in
+`FiniteMultiBranchDecoherence.lean`. It proves that the finite
+apparatus-overlap kernel is positive semidefinite by exhibiting it as
+a Gram matrix of conjugated apparatus-amplitude coordinate vectors.
+This establishes positivity only for the finite overlap matrix in the
+existing coordinate model. The new theorem is **UNVERIFIED** pending
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build. No local build or GitHub
+Actions were run.
 
-The remaining scope limits are unchanged: no arbitrary continuous-time or infinite-dimensional theorem is inferred from these finite constructions; no unrestricted mixed branching without the common retained-record condition is claimed; and the full Catalan noncrossing-singlet basis / arbitrary-even-qubit invariant-subspace classification remain open.
- 
+The remaining scope limits are unchanged: this finite Gram-matrix
+result does not establish a continuous or infinite-dimensional
+trace-class theorem, nor does it close the Catalan noncrossing-singlet
+basis or arbitrary-even-qubit invariant-subspace classification.
+
 ## Finite paired-singlet norm and current reconciliation (2026-12-26)
 
 The previous audit entries describing two-qubit invariant-ray uniqueness as open are superseded: `FiniteQubitSingletUniqueness.lean` proves uniqueness up to phase for normalized vectors fixed by every diagonal SU(2) action, and the coefficient corollary is now inside `namespace CRPCRD`. This remains a two-qubit theorem. It does not classify invariant subspaces for arbitrary even tensor powers.
