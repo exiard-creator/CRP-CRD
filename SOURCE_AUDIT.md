@@ -1,3 +1,31 @@
+
+## §8: 有限 Kraus 写像の Schrödinger–Heisenberg 双対性 (2026-12-26)
+
+Added `finiteGeneralKrausInstrumentHeisenbergApply`,
+`finiteGeneralKrausInstrumentApply_trace_pairing`, and
+`finiteGeneralKrausInstrumentHeisenbergApply_one` to
+`CRPCRD/FiniteGeneralKrausInstrument.lean`. The trace pairing of the
+nonselective Schrödinger-picture map with an arbitrary observable is
+equal to the pairing of the input matrix with the adjoint Kraus map.
+The Kraus-completeness identity also makes the Heisenberg map unital.
+
+**Assumptions:** finite state, outcome, and Kraus-index types with
+decidable equality, and the existing global Kraus-completeness identity.
+The duality theorem accepts arbitrary complex matrices for both input
+and observable; neither positivity, Hermiticity, nor trace
+normalization is assumed. Unitality uses the same explicit
+completeness identity.
+
+**Scope:** finite-dimensional matrix channels only. This does not
+assert an infinite-dimensional trace-class duality or a continuum
+Heisenberg-picture theorem.
+
+**UNVERIFIED:** code and this audit entry pushed to `main`; Muse's
+Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build or
+GitHub Actions were run.
+
+---
+
 ## Proposition 4.3: strict positivity under finite positive kernel sampling (2026-12-26)
 
 Added `finiteComplexKernelStrictlyPositive` and
