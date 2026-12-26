@@ -235,7 +235,7 @@ theorem finiteCoordinateProjector_complement_weight_add
       finiteComplexCoordinateInner (P.map ψ) (Q.map ψ) = 0 := by
     rw [P.selfAdjoint]
     have hzero : P.map (Q.map ψ) = 0 := by
-      change P.map ((LinearMap.id - P.map) ψ) = 0
+      change P.map (((LinearMap.id - P.map) : (κ → ℂ) →ₗ[ℂ] (κ → ℂ)) ψ) = 0
       simp only [LinearMap.sub_apply, LinearMap.id_apply, map_sub]
       rw [hPidem]
       simp
@@ -244,7 +244,7 @@ theorem finiteCoordinateProjector_complement_weight_add
     finiteComplexCoordinateNormSq_add_of_inner_eq_zero
       (P.map ψ) (Q.map ψ) hcross
   have hsum : P.map ψ + Q.map ψ = ψ := by
-    change P.map ψ + (LinearMap.id - P.map) ψ = ψ
+    change P.map ψ + ((LinearMap.id - P.map) : (κ → ℂ) →ₗ[ℂ] (κ → ℂ)) ψ = ψ
     simp
   have hreal := congrArg Complex.re hpyth
   simpa [finiteProjectiveBranchWeight, Q,
