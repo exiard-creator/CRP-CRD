@@ -4847,3 +4847,36 @@ observable's eigenbasis; it is not an arbitrary-basis or
 infinite-dimensional spectral theorem. This code addition is
 **UNVERIFIED** pending Muse's Lean 4.19.0 / Mathlib 4.19.0 build.
 No local build or GitHub Actions were run.
+
+
+## Theorem 8.26: arbitrary finite-dimensional repeatable-record orthogonality (2026-12-26)
+
+Generalized the existing two-coordinate proof in
+`CRPCRD/FiniteRepeatableRecords.lean` to arbitrary finite coordinate
+spaces for both the system and apparatus. The new declarations
+`finitePureInner`, `finiteSystemApparatusInner`,
+`FiniteUnitaryInteraction`, and
+`finiteRepeatableRecord_orthogonal_general` use the standard finite
+complex inner products and an inner-product-preserving interaction.
+The apparatus input is normalized, and distinguishability is expressed
+by the strict record-overlap condition `Complex.abs ... < 1`.
+The overlap identity is derived directly from preservation of the
+product inner product; no dimension-two restriction remains.
+
+Theorem 8.28 and Proposition 8.29 already have finite matrix
+formalizations in `FinitePointerSpectrumBroadcast.lean`,
+`FinitePureBranchingBroadcast.lean`, and
+`FiniteFragmentwiseBroadcast.lean`: arbitrary finite mixed fragment
+records with orthogonal support projectors; derived global positivity
+and trace-one; finite partial-trace reduction for pure branching with
+orthogonal discarded records; a finite common-retained-record classical
+mixture; and commuting, complete local observer effects. These are
+finite-coordinate/tensor-basis constructions, not infinite-dimensional
+trace-class or general continuous-environment results. Their existing
+hypotheses (including orthogonal support and, for the mixed branching
+extension, common retained records) are explicit and have not been
+weakened or replaced.
+
+**UNVERIFIED:** the new arbitrary-finite-dimensional Theorem 8.26
+declarations have not yet been checked by Lean 4.19.0 / Mathlib 4.19.0.
+No GitHub Actions were run.
