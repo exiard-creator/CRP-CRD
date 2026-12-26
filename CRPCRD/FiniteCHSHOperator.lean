@@ -15,8 +15,9 @@ commuting-representation form of the displayed identity; it does not
 construct the tensor-product algebra or its canonical embeddings.
 
 The scalar deterministic identity and local-hidden-variable bound
-in (178), and the operator-norm estimate yielding 2√2 in (181), are
-not proved in this module.
+in (178) are proved in BellCHSH.lean. The C⋆-algebra operator-norm
+estimate yielding 2√2 in (181) is proved below for arbitrary
+self-adjoint binary observables with commuting cross-party actions.
 -/
 
 namespace CRPCRD
