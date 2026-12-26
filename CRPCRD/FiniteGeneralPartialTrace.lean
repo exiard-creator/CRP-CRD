@@ -197,7 +197,7 @@ theorem finiteGeneralPartialTraceRight_product_outer_eq_zero_iff_record_orthogon
       simpa [Matrix.smul_apply] using hentry
     rcases mul_eq_zero.mp hmul with hs | hxy
     · exact hs
-    · exact False.elim (hxy (mul_ne_zero ha (star_ne_zero.mpr hb)))
+    · exact absurd hxy (mul_ne_zero ha (star_ne_zero.mpr hb))
   · intro h
     simp [h]
 
