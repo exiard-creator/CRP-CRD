@@ -361,6 +361,19 @@ theorem finiteWeightedGraphP123Hamiltonian_zero_of_not_adj
   simp [finiteWeightedGraphP123Hamiltonian, hij,
     G.kappa_zero_of_not_adj i j hnadj]
 
+/-- Off-diagonal support of the finite weighted-graph Hamiltonian:
+a nonzero coupling entry can occur only on an adjacent pair. This is
+the one-edge locality premise used by the finite propagation-order
+argument; it is a finite graph statement. -/
+theorem finiteWeightedGraphP123Hamiltonian_nonzero_implies_adjacent
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (i j : Fin n)
+    (hij : i ≠ j)
+    (hH : finiteWeightedGraphP123Hamiltonian G i j ≠ 0) :
+    G.adjacent i j := by
+  by_contra hnadj
+  exact hH (finiteWeightedGraphP123Hamiltonian_zero_of_not_adj
+    G i j hij hnadj)
+
 /-- The weighted-graph Hamiltonian is Hermitian. The real potential
 and the real weighted-Laplacian diagonal are retained on the diagonal. -/
 theorem finiteWeightedGraphP123Hamiltonian_hermitian
