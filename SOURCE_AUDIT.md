@@ -7793,3 +7793,31 @@ stepwise ε m and retains their full product.
 **UNVERIFIED:** code and this audit entry are pushed to `main`;
 Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
 or GitHub Actions were run.
+
+
+## 有限重み付きグラフ resolvent の L¹ 絶対値入力評価 (2026-12-27)
+
+Added `finiteWeightedGraphP123Laplacian_resolvent_l1_absolute_source_bound` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. If x solves
+`(c I + L)x = f` and a comparison field z solves
+`(c I + L)z = |f|`, the theorem proves
+`c * Σᵢ |xᵢ| ≤ Σᵢ |fᵢ|`.
+It combines the existing order-preserving resolvent comparison,
+positivity for the absolute-source solution, and total-mass balance.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted-graph structure; c > 0; real fields x, z, f;
+and both explicit coordinatewise resolvent equations. This is
+conditional on the two candidate solutions; it does not assert
+existence or invertibility. No connectedness or positive lower bound
+on edge weights is required.
+
+**Duplicate check:** searched the exact declaration name and
+semantic variants for finite weighted-graph resolvent L¹ bounds and
+absolute-source estimates. No matching theorem was found. Existing
+L² stability, L∞ maximum-norm control, monotonicity, and total-mass
+balance are distinct statements; none gives this L¹ estimate.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
