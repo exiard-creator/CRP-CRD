@@ -1,3 +1,31 @@
+## Finite weighted-graph Hamiltonian coefficient audit (2026-12-26)
+
+A fresh source comparison confirms that the finite weighted-graph
+Hamiltonian in `CRPCRD/FiniteGraphSchrodingerPropagation.lean`
+already defines the diagonal coefficient as the real on-site potential
+plus the sum of incident couplings, and the off-diagonal coefficient
+as the negative real coupling. The off-diagonal identity
+`finiteWeightedGraphP123Hamiltonian_offDiagonal_eq_neg_kappa`
+was successfully built by Muse at commit `b21a92b`
+(module `CRPCRD.FiniteGraphSchrodingerPropagation`, exit 0,
+zero errors).
+
+The newly added
+`finiteWeightedGraphP123Hamiltonian_diagonal_eq_potential_add_couplings`
+makes the diagonal coefficient an explicit theorem as well. It is a
+finite algebraic identity for the declared weighted-graph model; it
+does not prove a continuum limit, an infinite-dimensional statement,
+or any additional physical classification. This theorem is
+**UNVERIFIED** pending Muse's Lean 4.19.0 / Mathlib 4.19.0 build.
+No local build or GitHub Actions were run.
+
+This audit entry records the current code status and does not erase
+historical entries elsewhere in this file. In particular, the finite
+graph results do not close Proposition 12.5's regular-lattice
+continuum scaling limit.
+
+---
+
 ## Finite weighted-graph off-diagonal coefficient (2026-12-26)
 
 The preceding finite graph locality addition is Muse-verified at
