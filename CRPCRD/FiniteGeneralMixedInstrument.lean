@@ -192,6 +192,26 @@ theorem finiteGeneralMixedOutcomeProbability_sum_eq_one
           rw [ρ.trace_one]
           norm_num
 
+/-- Every outcome of a finite POVM has probability at most one
+on a finite mixed density state. Together with
+`finiteGeneralMixedOutcomeProbability_nonneg`, this gives the
+full probability interval for each outcome of a general finite
+mixed-state measurement. -/
+theorem finiteGeneralMixedOutcomeProbability_le_one
+    (M : FiniteGeneralPOVM ι κ) (k : κ)
+    (ρ : FiniteGeneralDensityState ι) :
+    finiteGeneralMixedOutcomeProbability M k ρ ≤ 1 := by
+  have hle :
+      finiteGeneralMixedOutcomeProbability M k ρ ≤
+        ∑ j, finiteGeneralMixedOutcomeProbability M j ρ := by
+    apply Finset.single_le_sum
+    · intro j hj
+      exact finiteGeneralMixedOutcomeProbability_nonneg M j ρ
+    · exact Finset.mem_univ k
+  rw [finiteGeneralMixedOutcomeProbability_sum_eq_one] at hle
+  exact hle
+
+
 /-- The nonselective output of a density matrix is again a density
 matrix; this is the trace-preserving instrument theorem. -/
 def finiteGeneralNonselectiveDensity
