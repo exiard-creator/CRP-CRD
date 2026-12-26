@@ -942,4 +942,58 @@ theorem finiteWeightedGraphP123Laplacian_pinned_coercivity
       mul_le_mul_of_nonneg_left hbound (by norm_num)
 
 
+/-- A pinned coercivity estimate on a finite weighted graph from a
+single positive-weight star centered at the anchor. It is enough that
+every other vertex is joined directly to the anchor with coupling at
+least κ₀; no lower bound is required on edges between non-anchor
+vertices, and the graph need not be complete. -/
+theorem finiteWeightedGraphP123Laplacian_star_pinned_coercivity
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (κ₀ : ℝ) (hκ₀ : 0 < κ₀)
+    (a : Fin n)
+    (hstar : ∀ i : Fin n, i ≠ a → κ₀ ≤ G.kappa i a)
+    (x : Fin n → ℝ) :
+    (κ₀ / 2) * (∑ i, (x i - x a) ^ 2) ≤
+      ∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i := by
+  rw [finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy]
+  have hpoint (i : Fin n) :
+      κ₀ * (x i - x a) ^ 2 ≤
+        G.kappa i a * (x i - x a) ^ 2 := by
+    by_cases hia : i = a
+    · subst i
+      simp
+    · exact mul_le_mul_of_nonneg_right
+        (hstar i hia) (sq_nonneg (x i - x a))
+  have hstar_sum :
+      (∑ i, κ₀ * (x i - x a) ^ 2) ≤
+        ∑ i, G.kappa i a * (x i - x a) ^ 2 := by
+    apply Finset.sum_le_sum
+    intro i hi
+    exact hpoint i
+  have hrow_sum :
+      (∑ i, G.kappa i a * (x i - x a) ^ 2) ≤
+        ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+    apply Finset.sum_le_sum
+    intro i hi
+    calc
+      G.kappa i a * (x i - x a) ^ 2 =
+          (fun j : Fin n => G.kappa i j * (x i - x j) ^ 2) a := rfl
+      _ ≤ ∑ j, G.kappa i j * (x i - x j) ^ 2 :=
+        Finset.single_le_sum
+          (fun j hj => mul_nonneg (G.kappa_nonneg i j)
+            (sq_nonneg (x i - x j)))
+          (Finset.mem_univ a)
+  have hbound := le_trans hstar_sum hrow_sum
+  calc
+    (κ₀ / 2) * (∑ i, (x i - x a) ^ 2) =
+        (1 / 2 : ℝ) * (∑ i, κ₀ * (x i - x a) ^ 2) := by
+          rw [Finset.mul_sum, Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro i hi
+          ring
+    _ ≤ (1 / 2 : ℝ) *
+        (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) :=
+      mul_le_mul_of_nonneg_left hbound (by norm_num)
+
+
 end CRPCRD
