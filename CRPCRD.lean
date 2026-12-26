@@ -13,6 +13,7 @@ import CRPCRD.Minimality
 import CRPCRD.FiniteContinuity
 import CRPCRD.FiniteHermitianCurrent
 import CRPCRD.FiniteTheorem24_1DiscretePackage
+import CRPCRD.FiniteTheorem24_1DiscreteShear
 import CRPCRD.FiniteGraphSchrodingerPropagation
 import CRPCRD.FiniteTransverseShear
 import CRPCRD.FiniteTransverseShearEvolution
