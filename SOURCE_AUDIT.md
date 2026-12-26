@@ -1,3 +1,30 @@
+## Theorem 22.21: finite triangular curvature and Wilson-loop holonomy (2026-12-26)
+
+Added `finiteTriangleCurvature_gauge_invariant` and
+`finiteTriangleHolonomy_gauge_invariant` to
+`CRPCRD/FiniteGaugeCovariantDerivative.lean`. The signed sum of
+real link variables around a directed three-edge closed loop is
+unchanged by the vertex gauge transformation, because the endpoint
+gauge increments telescope. Its U(1) phase (the finite Wilson-loop
+holonomy) is therefore gauge invariant as well.
+
+**Assumptions:** arbitrary vertex type, three directed link values,
+real-valued connection and vertex gauge parameter. The loop is
+specified by the ordered vertices (x,y,z,x); no distinctness,
+nonzero-area, field equation, edge weights, or positivity condition
+is assumed.
+
+**Scope:** this is a finite discrete closed-loop curvature/holonomy
+identity. It does not prove a continuum Stokes theorem, classify
+nontrivial homotopy sectors, or establish the conditional continuum
+holonomy signature discussed in Theorem 22.21.
+
+**UNVERIFIED:** code pushed to `main` in commit
+`c3a87e7`; Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
+No local build or GitHub Actions were run.
+
+---
+
 ## Theorem 22.21: finite gauge-invariant field/covariant-derivative wedge (2026-12-26)
 
 Added `finiteCovariantFieldDerivativeWedge_gauge_invariant` to
