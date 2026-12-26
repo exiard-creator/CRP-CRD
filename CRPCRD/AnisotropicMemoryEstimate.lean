@@ -81,4 +81,54 @@ theorem anisotropicMemoryKernel_eq_zero_of_right_zero
     anisotropicMemoryKernel L V R = 0 := by
   simp [anisotropicMemoryKernel, hR]
 
+
+/--
+Finite-horizon accumulation of an exponentially decaying memory kernel.
+If each step's kernel norm is bounded by a common prefactor times q^k,
+with 0 ≤ q < 1, then the sum of the stepwise norms is bounded uniformly
+by the corresponding geometric-series constant. This is a discrete
+finite-horizon estimate; it does not construct a propagator.
+-/
+theorem anisotropicMemoryKernel_finite_accumulation_bound
+    {A : Type*} [NormedRing A]
+    (K : ℕ → A) (ε M C q : ℝ) (n : ℕ)
+    (hM : 0 ≤ M) (hC : 0 ≤ C)
+    (hq0 : 0 ≤ q) (hq1 : q < 1)
+    (hK : ∀ k, ‖K k‖ ≤ |ε| ^ 2 * M * C ^ 2 * q ^ k) :
+    (∑ k ∈ Finset.range n, ‖K k‖) ≤
+      |ε| ^ 2 * M * C ^ 2 / (1 - q) := by
+  have hgeom : ∀ n : ℕ,
+      (1 - q) * (∑ k ∈ Finset.range n, q ^ k) = 1 - q ^ n := by
+    intro n
+    induction n with
+    | zero =>
+        simp
+    | succ n ih =>
+        rw [Finset.sum_range_succ, pow_succ]
+        calc
+          (1 - q) * ((∑ k ∈ Finset.range n, q ^ k) + q ^ n) =
+              (1 - q) * (∑ k ∈ Finset.range n, q ^ k) +
+                (1 - q) * q ^ n := by ring
+          _ = (1 - q ^ n) + (1 - q) * q ^ n := by rw [ih]
+          _ = 1 - q ^ n * q := by ring
+          _ = 1 - q ^ (n + 1) := by rw [pow_succ]
+  have hden : 0 < 1 - q := by linarith
+  have hgeom_bound :
+      (∑ k ∈ Finset.range n, q ^ k) ≤ 1 / (1 - q) := by
+    rw [div_le_iff₀ hden]
+    have hpow : 0 ≤ q ^ n := pow_nonneg hq0 n
+    nlinarith [hgeom n]
+  have hcoef : 0 ≤ |ε| ^ 2 * M * C ^ 2 := by positivity
+  calc
+    (∑ k ∈ Finset.range n, ‖K k‖) ≤
+        ∑ k ∈ Finset.range n,
+          (|ε| ^ 2 * M * C ^ 2) * q ^ k := by
+            apply Finset.sum_le_sum
+            intro k hk
+            exact hK k
+    _ = (|ε| ^ 2 * M * C ^ 2) *
+        (∑ k ∈ Finset.range n, q ^ k) := by rw [Finset.mul_sum]
+    _ ≤ |ε| ^ 2 * M * C ^ 2 / (1 - q) := by
+      exact mul_le_mul_of_nonneg_left hgeom_bound hcoef
+
 end CRPCRD.Omnidirectional
