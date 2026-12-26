@@ -705,3 +705,54 @@ theorem finiteGeneralKrausInstrumentSelectiveApply_compose
     _ = finiteGeneralKrausInstrumentSelectiveApply N j
         (∑ a, M.operators k a * X *
           (M.operators k a)ᴴ) := rfl
+
+
+/-- The Heisenberg-picture map for one fixed outcome of a finite
+Kraus instrument. It is the adjoint of that outcome's selective
+Schrödinger map and does not sum over the outcome index. -/
+def finiteGeneralKrausInstrumentSelectiveHeisenbergApply
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (k : κ) (Y : Matrix ι ι ℂ) : Matrix ι ι ℂ :=
+  ∑ a, (M.operators k a)ᴴ * Y * M.operators k a
+
+/-- Outcome-by-outcome Schrödinger-Heisenberg trace-pairing duality.
+For a fixed outcome k, the selective Schrödinger map and its
+selective Heisenberg adjoint give the same trace pairing for arbitrary
+complex input and observable matrices. No positivity, Hermiticity,
+trace normalization, or nonzero-probability assumption is required. -/
+theorem finiteGeneralKrausInstrumentSelectiveApply_trace_pairing
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (k : κ) (X Y : Matrix ι ι ℂ) :
+    Matrix.trace
+        (Y * finiteGeneralKrausInstrumentSelectiveApply M k X) =
+      Matrix.trace
+        (finiteGeneralKrausInstrumentSelectiveHeisenbergApply M k Y * X) := by
+  unfold finiteGeneralKrausInstrumentSelectiveApply
+    finiteGeneralKrausInstrumentSelectiveHeisenbergApply
+  calc
+    Matrix.trace (Y * (∑ a,
+        M.operators k a * X * (M.operators k a)ᴴ)) =
+      ∑ a, Matrix.trace
+        (Y * (M.operators k a * X * (M.operators k a)ᴴ)) := by
+          rw [Matrix.mul_sum, Matrix.trace_sum]
+    _ = ∑ a, Matrix.trace
+        ((M.operators k a)ᴴ * Y * M.operators k a * X) := by
+          apply Finset.sum_congr rfl
+          intro a ha
+          calc
+            Matrix.trace
+                (Y * (M.operators k a * X * (M.operators k a)ᴴ)) =
+              Matrix.trace
+                ((Y * M.operators k a * X) *
+                  (M.operators k a)ᴴ) := by
+                    rw [← Matrix.mul_assoc]
+            _ = Matrix.trace
+                ((M.operators k a)ᴴ *
+                  (Y * M.operators k a * X)) := by
+                    rw [Matrix.trace_mul_comm]
+            _ = Matrix.trace
+                ((M.operators k a)ᴴ * Y * M.operators k a * X) := by
+                    simp only [Matrix.mul_assoc]
+    _ = Matrix.trace
+        ((∑ a, (M.operators k a)ᴴ * Y * M.operators k a) * X) := by
+          rw [Matrix.sum_mul, Matrix.trace_sum]
