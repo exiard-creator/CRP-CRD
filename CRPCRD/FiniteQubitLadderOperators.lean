@@ -30,11 +30,11 @@ representation-theoretic extensions, not propositions stated in the
 paper. The code defines the common infinitesimal kernel, but does not
 prove that it equals the fixed-vector subspace of the group action
 defined in FiniteQubitTensorSU2Action.lean; the Lie-algebra-to-group
-integration step is not formalized. Nor does it yet construct a
-concrete Catalan-sized noncrossing pairing family and prove that it
-spans the entire invariant subspace. The conditional theorem retains
-its profile-injectivity and cardinality hypotheses rather than
-silently assuming them.
+integration step is not formalized. It constructs a concrete Catalan-sized noncrossing pairing
+family and proves that its singlets form a basis of the finite
+middle-weight E/F/H common kernel. The code does not identify this
+infinitesimal kernel with the fixed-vector subspace of the full group
+action; the Lie-algebra-to-group integration step remains open.
 
 The E/F/H convention is the standard complexified spin-ladder
 normalization; the singlet vectors are unnormalized, which does not
@@ -5805,6 +5805,63 @@ theorem finiteQubitDyckPlanPairingSet_profile_injective
         finiteQubitDyckWordType_toPerfectPairing k v :=
     congrArg (finiteQubitDyckWordType_toPerfectPairing k) hwv
   exact Subtype.ext (hPw.symm.trans (hpair.trans hQv))
+
+
+/-- The chosen pairing associated with any Dyck word is noncrossing.
+This transports the plan-level noncrossing theorem through the
+noncomputable choice and the semilength cast. -/
+theorem finiteQubitDyckWordType_toPerfectPairing_noncrossing
+    (k : Nat) (w : finiteQubitDyckWordType k) :
+    finiteQubitPerfectPairingNoncrossing
+      (finiteQubitDyckWordType_toPerfectPairing k w) := by
+  obtain ⟨word, hword⟩ := w
+  subst hword
+  classical
+  let p : FiniteQubitDyckPairingPlan word :=
+    Classical.choice (finiteQubitDyckWord_exists_pairingPlan word)
+  have hnc :=
+    finiteQubitDyckPairingPlan_toPerfectPairing_noncrossing p
+  simpa [finiteQubitDyckWordType_toPerfectPairing, p] using hnc
+
+/-- Every member of the concrete Dyck-plan image family is
+noncrossing. -/
+theorem finiteQubitDyckPlanPairingSet_noncrossing
+    (k : Nat) :
+    ∀ P ∈ finiteQubitDyckPlanPairingSet k,
+      finiteQubitPerfectPairingNoncrossing P := by
+  classical
+  intro P hP
+  obtain ⟨w, hw, hPw⟩ := Finset.mem_image.mp hP
+  rw [← hPw]
+  exact finiteQubitDyckWordType_toPerfectPairing_noncrossing k w
+
+/-- The concrete Dyck-plan image family has singlets which form a
+basis (linear independence and spanning) of the finite middle-weight
+E/F/H infinitesimal-invariant subspace. Its noncrossing property,
+profile injectivity, and Catalan cardinality are all discharged by
+the concrete construction. This is not a claim about the full
+group-fixed subspace; integration from the Lie algebra action is
+separate. -/
+theorem finiteQubitDyckPlanPairingSet_singlet_basis
+    (k : Nat) (hk : 0 < k) :
+    (let S := finiteQubitDyckPlanPairingSet k
+     let v : {P // P ∈ S} →
+        finiteQubitMiddleWeightInfinitesimalInvariantSubspace k := fun P =>
+       ⟨⟨finiteQubitPerfectPairingSinglet P.1,
+           finiteQubitPerfectPairingSinglet_mem_middleWeight P.1⟩,
+         finiteQubitPerfectPairingSinglet_mem_middleWeightInfinitesimalInvariant
+           P.1⟩
+     LinearIndependent ℂ v ∧
+       Submodule.span ℂ (Set.range v) = ⊤) := by
+  let S := finiteQubitDyckPlanPairingSet k
+  have hinj :
+      Function.Injective (finiteQubitDyckWordType_toPerfectPairing k) :=
+    finiteQubitDyckWordType_toPerfectPairing_injective k
+  have hcard : S.card = catalan k :=
+    finiteQubitDyckPlanPairingSet_card k hinj
+  exact finiteQubitPerfectPairingSinglet_basis_of_catalan
+    hk S (finiteQubitDyckPlanPairingSet_noncrossing k)
+    (finiteQubitDyckPlanPairingSet_profile_injective k) hcard
 
 
 /-! ### Catalan count versus the concrete invariant-subspace dimension
