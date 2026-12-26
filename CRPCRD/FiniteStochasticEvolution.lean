@@ -405,6 +405,73 @@ def finiteStochasticEvolutionIterate {n : ℕ}
       finiteStochasticEvolution K
         (finiteStochasticEvolutionIterate K m ρ)
 
+/-- The Cesàro average of the first m iterates of a finite
+column-stochastic evolution has an L¹ one-step drift bounded by
+2/m. Equivalently, the time-averaged state is an approximate
+invariant state, with an explicit finite-horizon error that does not
+assume irreducibility, reversibility, or existence of an invariant
+state.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel, an
+arbitrary finite probability state, and a positive integer horizon m.
+This is a finite discrete-time estimate. -/
+theorem finiteStochasticEvolutionIterate_cesaro_l1_drift
+    {n : ℕ} (K : FiniteStochasticKernel n)
+    (ρ : FiniteProbabilityState n) (m : ℕ) (hm : 0 < m) :
+    (∑ i, |(1 / (m : ℝ)) *
+      (∑ r ∈ Finset.range m,
+        ((finiteStochasticEvolutionIterate K (r + 1) ρ).population i -
+          (finiteStochasticEvolutionIterate K r ρ).population i))|) ≤
+      2 / (m : ℝ) := by
+  have htel (i : Fin n) :
+      (∑ r ∈ Finset.range m,
+        ((finiteStochasticEvolutionIterate K (r + 1) ρ).population i -
+          (finiteStochasticEvolutionIterate K r ρ).population i)) =
+        (finiteStochasticEvolutionIterate K m ρ).population i -
+          ρ.population i := by
+    induction m with
+    | zero => simp at hm
+    | succ m ih =>
+        rw [Finset.sum_range_succ]
+        rw [ih]
+        simp only [Nat.succ_eq_add_one]
+        ring
+  have hdist :
+      (∑ i, |(finiteStochasticEvolutionIterate K m ρ).population i -
+        ρ.population i|) ≤ 2 := by
+    calc
+      (∑ i, |(finiteStochasticEvolutionIterate K m ρ).population i -
+          ρ.population i|) ≤
+        ∑ i, ((finiteStochasticEvolutionIterate K m ρ).population i +
+          ρ.population i) := by
+            apply Finset.sum_le_sum
+            intro i hi
+            exact abs_sub_le _ _
+      _ = (∑ i, (finiteStochasticEvolutionIterate K m ρ).population i) +
+          ∑ i, ρ.population i := by
+            rw [Finset.sum_add_distrib]
+      _ = 2 := by
+            rw [(finiteStochasticEvolutionIterate K m ρ).total_one,
+              ρ.total_one]
+            norm_num
+  calc
+    (∑ i, |(1 / (m : ℝ)) *
+        (∑ r ∈ Finset.range m,
+          ((finiteStochasticEvolutionIterate K (r + 1) ρ).population i -
+            (finiteStochasticEvolutionIterate K r ρ).population i))|) =
+      (1 / (m : ℝ)) *
+        (∑ i, |(finiteStochasticEvolutionIterate K m ρ).population i -
+          ρ.population i|) := by
+            rw [Finset.sum_congr rfl]
+            intro i hi
+            rw [htel i, abs_mul, abs_of_nonneg (by positivity)]
+            ring_nf
+            simp
+    _ ≤ (1 / (m : ℝ)) * 2 := by
+          apply mul_le_mul_of_nonneg_left hdist
+          positivity
+    _ = 2 / (m : ℝ) := by ring
+
 /-- Quantitative geometric convergence toward a given invariant state
 for a uniformly positive finite stochastic kernel.
 
