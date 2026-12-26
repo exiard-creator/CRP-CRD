@@ -1,5 +1,6 @@
 import Mathlib
 import CRPCRD.FiniteProductPointerCoupling
+import CRPCRD.FiniteNondegeneratePointerEigenvector
 import CRPCRD.FiniteGeneralMixedInstrument
 
 /-!
