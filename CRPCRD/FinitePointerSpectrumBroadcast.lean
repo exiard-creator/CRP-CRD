@@ -321,6 +321,60 @@ theorem finiteSpectrumBroadcastDensity_nondisturbing
     _ = ρ := by simp [ρ]
 
 
+/-- Joint readout consensus for arbitrary finite mixed spectrum-broadcast
+records. For every nonempty finite family of fragments, the product
+of the fragments' conditional readout probabilities is one exactly
+on the matching branch and zero on every other branch. Averaging
+over the normalized branch weights therefore recovers the same
+pointer distribution for the joint readout of all fragments.
+
+**Assumptions:** finite branch and fragment types, with at least one
+fragment; nonnegative branch weights summing to one; finite-dimensional
+trace-one mixed record states; and pairwise orthogonal, self-adjoint
+idempotent support projectors with each record supported on its own
+projector. No purity, rank-one support, or completeness of the
+support projectors is required. -/
+theorem finiteSpectrumBroadcastDensity_allFragmentConsensus
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R] [Nonempty R]
+    (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R)
+    (j : K) :
+    (∑ k, (S.weight k : ℂ) *
+      ∏ r, Matrix.trace
+        (S.supportProjector r j * (S.record r k).matrix)) =
+      (S.weight j : ℂ) := by
+  classical
+  have hproduct (k : K) :
+      (∏ r, Matrix.trace
+        (S.supportProjector r j * (S.record r k).matrix)) =
+        if j = k then 1 else 0 := by
+    by_cases hjk : j = k
+    · subst j
+      apply Finset.prod_eq_one
+      intro r hr
+      simpa using
+        (finiteSpectrumBroadcastDensity_readout S r k k)
+    · obtain ⟨r₀⟩ := ‹Nonempty R›
+      have hzero :
+          Matrix.trace
+            (S.supportProjector r₀ j * (S.record r₀ k).matrix) = 0 := by
+        simpa [hjk] using
+          (finiteSpectrumBroadcastDensity_readout S r₀ j k)
+      rw [Finset.prod_eq_zero (Finset.mem_univ r₀) hzero]
+      simp [hjk]
+  calc
+    (∑ k, (S.weight k : ℂ) *
+        ∏ r, Matrix.trace
+          (S.supportProjector r j * (S.record r k).matrix)) =
+        ∑ k, (S.weight k : ℂ) * (if j = k then 1 else 0) := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          rw [hproduct k]
+    _ = (S.weight j : ℂ) := by
+          simp
+
+
+
 /-- Matrix entries of the global finite spectrum-broadcast state on
 the pointer system and all finite environment fragments. The matrix
 is block diagonal in the pointer label and each diagonal block is the
