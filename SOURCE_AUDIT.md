@@ -1,3 +1,27 @@
+## Theorem 24.1 finite-coordinate complex-structure clause (2026-12-26)
+
+Added `finiteTheorem24_1_complex_structure_package` to
+`CRPCRD/FiniteTheorem24_1DiscretePackage.lean` for conclusion (b) of
+the paper's conditional theorem. In the existing real pair-plane model,
+the oriented quarter-turn squares to minus the identity, preserves the
+positive pair norm, has determinant one, and corresponds to multiplication
+by the imaginary unit under `pairToComplex`. The root
+`CRPCRD.lean` now imports the finite Theorem 24.1 package module.
+
+This is the exact finite two-coordinate algebraic realization of the
+complex-structure conclusion. The orientation and quarter-turn exchange
+are represented by the declared model; they are not derived from a
+static complementary pair, and this result does not prove the paper's
+continuous exchange theorem or its uniqueness statement. It adds no
+premises to the paper's conditional theorem and does not claim that the
+full theorem has been formalized.
+
+**UNVERIFIED:** the package extension and root import have not yet been
+checked by the Lean 4.19.0 / Mathlib 4.19.0 build. No local build or
+GitHub Actions were run.
+
+---
+
 ## Theorem 24.1 finite continuity clause package (2026-12-26)
 
 The original theorem in Section 24 has eight assumptions and nine
