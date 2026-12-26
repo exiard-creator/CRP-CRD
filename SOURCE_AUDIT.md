@@ -1,3 +1,30 @@
+## §12: 有限連結重み付きグラフ resolvent の厳密正値性 (2026-12-26)
+
+Added `finiteWeightedGraphP123Laplacian_resolvent_pos_of_connected`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For a solution
+of `(c I + L)x = f), if the source is nonnegative and positive at
+at least one vertex, then positive-edge connectivity forces the
+solution to be strictly positive at every vertex. The proof propagates
+a hypothetical zero along positive edges and contradicts the positive
+source.
+
+**Assumptions:** finite vertex type; the existing symmetric
+nonnegative graph weights; `c > 0`; a coordinatewise nonnegative
+source with at least one strictly positive coordinate; a solution of
+the displayed resolvent equation; and positive-edge connectivity
+between every pair of vertices. No uniform positive lower bound on
+edge weights is assumed.
+
+**Scope:** strict positivity for the shifted resolvent on a connected
+finite weighted graph only. No continuum or infinite-dimensional
+maximum principle is claimed.
+
+**UNVERIFIED:** code pushed to `main` in commit `d96157b`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## §8.28–8.29: 有限 spectrum-broadcast 状態の pointer 周辺分布 (2026-12-26)
 
 Added `finiteSpectrumBroadcastGlobalMatrix_pointerMarginal` to
