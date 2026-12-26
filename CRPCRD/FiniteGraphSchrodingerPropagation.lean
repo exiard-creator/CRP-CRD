@@ -1152,6 +1152,62 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_nonneg
 
 
 
+ /-- Order comparison for the finite Schrödinger resolvent with a
+possibly nonconstant on-site potential. If two fields solve the same
+operator equation and their sources are pointwise ordered, then the
+solutions have the same pointwise order.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted graph and fixed real potential; strictly positive
+total diagonal coefficient `c + G.potential i) at every vertex;
+two real candidate solutions with explicit coordinatewise equations;
+and pointwise source order. No connectedness or uniform lower bound
+on edge weights is required. The result asserts comparison conditional
+on the two solutions; it does not assert existence. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_order_monotone
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : ℝ) (hdiag : ∀ i : Fin n, 0 < c + G.potential i)
+    (x y f g : Fin n → ℝ)
+    (hfg : ∀ i, f i ≤ g i)
+    (hxsolve : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i)
+    (hysolve : ∀ i,
+      c * y i +
+        (G.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction G y i) = g i) :
+    ∀ i, x i ≤ y i := by
+  classical
+  let z : Fin n → ℝ := fun i => y i - x i
+  have hL (i : Fin n) :
+      finiteWeightedGraphP123LaplacianAction G z i =
+        finiteWeightedGraphP123LaplacianAction G y i -
+          finiteWeightedGraphP123LaplacianAction G x i := by
+    simp only [finiteWeightedGraphP123LaplacianAction, z]
+    rw [Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  have hzsolve : ∀ i,
+      c * z i +
+        (G.potential i * z i +
+          finiteWeightedGraphP123LaplacianAction G z i) =
+        g i - f i := by
+    intro i
+    rw [hL]
+    dsimp [z]
+    linear_combination hysolve i - hxsolve i
+  have hnonneg : ∀ i, 0 ≤ g i - f i := by
+    intro i
+    exact sub_nonneg.mpr (hfg i)
+  have hz := finiteWeightedGraphP123Schrodinger_resolvent_nonneg
+    G c hdiag z (fun i => g i - f i) hnonneg hzsolve
+  intro i
+  have hi := hz i
+  dsimp [z] at hi
+  linarith
+
 /-- Strict positivity for a connected finite weighted-graph resolvent.
 If the source is nonnegative and is strictly positive at at least one
 vertex, then every solution of (c I + L)x = f is strictly positive
