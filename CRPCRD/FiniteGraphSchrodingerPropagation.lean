@@ -1176,6 +1176,61 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_pos_of_connected
   have hxnonneg :=
     finiteWeightedGraphP123Laplacian_resolvent_nonneg
       G c hc x f hf hsolve
+/-- Positivity preservation for a finite weighted-graph Schrödinger
+resolvent with a nonconstant on-site potential. If the total diagonal
+coefficient c + Vᵢ is strictly positive at every vertex and
+(c I + V + L)x = f coordinatewise with f nonnegative, then x is
+nonnegative. The proof uses a negative global minimum and the
+nonpositive Laplacian row there. No connectedness or positive lower
+edge-weight bound is required. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_nonneg
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : ℝ) (hdiag : ∀ i : Fin n, 0 < c + G.potential i)
+    (x f : Fin n → ℝ)
+    (hf : ∀ i, 0 ≤ f i)
+    (hsolve : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i) :
+    ∀ i, 0 ≤ x i := by
+  classical
+  by_contra hnot
+  push_neg at hnot
+  have hnegative :
+      (Finset.univ.filter fun j : Fin n => x j < 0).Nonempty := by
+    obtain ⟨j, hj⟩ := hnot
+    exact ⟨j, Finset.mem_filter.mpr ⟨Finset.mem_univ j, hj⟩⟩
+  obtain ⟨i, hi, hmin⟩ :=
+    (Finset.univ.filter fun j : Fin n => x j < 0).exists_min_image
+      (fun j => x j) hnegative
+  have hxi : x i < 0 := (Finset.mem_filter.mp hi).2
+  have hminAll : ∀ j, x i ≤ x j := by
+    intro j
+    by_cases hj : x j < 0
+    · exact hmin j (Finset.mem_filter.mpr ⟨Finset.mem_univ j, hj⟩)
+    · exact le_trans (le_of_lt hxi) (le_of_not_gt hj)
+  have hrow :
+      finiteWeightedGraphP123LaplacianAction G x i ≤ 0 := by
+    unfold finiteWeightedGraphP123LaplacianAction
+    apply Finset.sum_nonpos
+    intro j hj
+    exact mul_nonpos_of_nonneg_of_nonpos
+      (G.kappa_nonneg i j) (sub_nonpos.mpr (hminAll j))
+  have hdiagTerm : (c + G.potential i) * x i < 0 :=
+    mul_neg_of_pos_of_neg (hdiag i) hxi
+  have hsolve' :
+      (c + G.potential i) * x i +
+        finiteWeightedGraphP123LaplacianAction G x i = f i := by
+    calc
+      (c + G.potential i) * x i +
+          finiteWeightedGraphP123LaplacianAction G x i =
+        c * x i +
+          (G.potential i * x i +
+            finiteWeightedGraphP123LaplacianAction G x i) := by ring
+      _ = f i := hsolve i
+  linarith [hf i]
+
+
   have hzero_vertex (v : Fin n) (hv : x v = 0) :
       f v = 0 ∧ ∀ j, 0 < G.kappa v j → x j = 0 := by
     have hsum_nonneg :
