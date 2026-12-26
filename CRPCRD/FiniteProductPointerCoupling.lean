@@ -75,4 +75,40 @@ theorem finiteProductPointer_commutator_iff_diagonal
       simp [finiteProductPointerCommutatorEntry]
     · simp [finiteProductPointerCommutatorEntry, hdiag i j hij]
 
+
+/-- The entry of the commutator of a finite real diagonal observable
+with a complex matrix. -/
+def finiteDiagonalCommutatorEntry
+    {ι : Type*} (d : ι → ℝ) (P : Matrix ι ι ℂ)
+    (i j : ι) : ℂ :=
+  (((d i - d j : ℝ) : ℂ)) * P i j
+
+/-- A matrix commuting with a finite diagonal observable having
+distinct diagonal entries must itself be diagonal. This is the
+standalone finite commutant step underlying the product-coupling
+criterion above. -/
+theorem finiteDiagonalCommutator_iff_diagonal
+    {ι : Type*} [DecidableEq ι]
+    (d : ι → ℝ) (hd : Function.Injective d)
+    (P : Matrix ι ι ℂ) :
+    (∀ i j, finiteDiagonalCommutatorEntry d P i j = 0) ↔
+      (∀ i j, i ≠ j → P i j = 0) := by
+  constructor
+  · intro hcomm i j hij
+    have hdiff : d i - d j ≠ 0 := by
+      intro h
+      exact hij (hd (sub_eq_zero.mp h))
+    have hdiffC : ((d i - d j : ℝ) : ℂ) ≠ 0 :=
+      Complex.ofReal_ne_zero.mpr hdiff
+    have h := hcomm i j
+    unfold finiteDiagonalCommutatorEntry at h
+    rcases mul_eq_zero.mp h with hzero | hzero
+    · exact False.elim (hdiffC hzero)
+    · exact hzero
+  · intro hdiag i j
+    by_cases hij : i = j
+    · subst j
+      simp [finiteDiagonalCommutatorEntry]
+    · simp [finiteDiagonalCommutatorEntry, hdiag i j hij]
+
 end CRPCRD
