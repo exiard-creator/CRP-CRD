@@ -463,6 +463,27 @@ theorem finiteMixedSpectrumBroadcastMatrix_spectrumBroadcast_form
     intro ℓ hℓ
     rw [finitePureSpectrumBroadcastMatrix_entry]
     simp [hab]
+
+/-- The mixed branch weights form a normalized probability
+distribution. This follows by exchanging the two finite sums and
+using normalization of every component's input amplitudes. -/
+theorem finiteMixedBranchWeight_sum_eq_one
+    {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
+    (M : FiniteMixedBranchingExtension (K := K) (H := H) (D := D) Λ) :
+    (∑ k, finiteMixedBranchWeight M k) = 1 := by
+  classical
+  simp only [finiteMixedBranchWeight]
+  rw [Finset.sum_comm]
+  calc
+    (∑ ℓ, M.weight ℓ *
+        ∑ k, Complex.normSq ((M.component ℓ).coefficient k)) =
+      ∑ ℓ, M.weight ℓ * 1 := by
+        apply Finset.sum_congr rfl
+        intro ℓ hℓ
+        rw [(M.component ℓ).coefficient_normalized]
+    _ = 1 := by
+        simp [M.weight_normalized]
+
 /-- Positivity of the mixed reduced state follows from positivity of
 each pure component and nonnegative mixture weights. -/
 theorem finiteMixedSpectrumBroadcast_positive
