@@ -472,7 +472,7 @@ theorem finiteUnrestrictedMixedBranchingReducedMatrix_entry
   by_cases hab : a.1 = b.1
   · simp only [finiteUnrestrictedMixedBranchingReducedMatrix,
       Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, if_pos hab]
-    rw [Finset.sum_congr rfl]
+    apply Finset.sum_congr rfl
     intro ℓ hℓ
     rw [finitePureSpectrumBroadcastMatrix_entry]
     simp only [if_pos hab]
