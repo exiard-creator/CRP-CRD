@@ -30,7 +30,7 @@ coordinate-plane quarter-turn, then it is zero. In the same dimension,
 the Hodge complement of a two-form has degree five, not one.
 
 The equivariance premise is the restriction of the paper's naturality
-condition to a finite generating family of orientation-preserving
+condition to a finite family of orientation-preserving
 isometries. No independent exceptional multiplication tensor is
 introduced. -/
 theorem finiteProposition20_2_seven_dimensional_conditional_exclusion
