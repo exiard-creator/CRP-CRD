@@ -201,6 +201,61 @@ def finiteTheorem24_1DiscreteWeightedVorticity
     FiniteShearVector :=
   finiteShearScale (m⁻¹) (finiteShearWeightedVorticity rho v)
 
+/-- The discrete gradient of a scalar potential has zero curl
+on the finite periodic Boolean grid. Mixed coordinate differences
+commute because the three coordinate flips act on independent bits. -/
+def finiteShearGradient (S : FiniteShearGrid → ℝ) : FiniteShearVector :=
+  (finiteShearDx S, finiteShearDy S, finiteShearDz S)
+
+theorem finiteShearCurl_gradient_eq_zero
+    (S : FiniteShearGrid → ℝ) :
+    finiteShearCurl (finiteShearGradient S) =
+      (fun _ => 0, fun _ => 0, fun _ => 0) := by
+  apply Prod.ext
+  · funext p
+    simp [finiteShearCurl, finiteShearGradient, finiteShearDx,
+      finiteShearDy, finiteShearDz, finiteShearFlipX,
+      finiteShearFlipY, finiteShearFlipZ]
+    ring
+  · apply Prod.ext
+    · funext p
+      simp [finiteShearCurl, finiteShearGradient, finiteShearDx,
+        finiteShearDy, finiteShearDz, finiteShearFlipX,
+        finiteShearFlipY, finiteShearFlipZ]
+      ring
+    · funext p
+      simp [finiteShearCurl, finiteShearGradient, finiteShearDx,
+        finiteShearDy, finiteShearDz, finiteShearFlipX,
+        finiteShearFlipY, finiteShearFlipZ]
+      ring
+
+/-- The curl of the finite gauge-invariant phase flow is exactly the
+negative curl of the link connection: the scalar phase contributes
+no curvature. This is the finite-grid identity d(dS)=0 expressed in
+the Boolean-cube vector/curl model. No nonzero or normalization
+assumption on hbar is needed for this algebraic identity. -/
+theorem finiteTheorem24_1DiscretePhaseFlow_curl_eq_neg_connection
+    (S : FiniteShearGrid → ℝ) (A : FiniteShearVector) (hbar : ℝ) :
+    finiteShearCurl (finiteTheorem24_1DiscretePhaseFlow S A hbar) =
+      - finiteShearCurl A := by
+  apply Prod.ext
+  · funext p
+    simp [finiteTheorem24_1DiscretePhaseFlow, finiteShearCurl,
+      finiteShearDx, finiteShearDy, finiteShearDz,
+      finiteShearFlipX, finiteShearFlipY, finiteShearFlipZ]
+    ring
+  · apply Prod.ext
+    · funext p
+      simp [finiteTheorem24_1DiscretePhaseFlow, finiteShearCurl,
+        finiteShearDx, finiteShearDy, finiteShearDz,
+        finiteShearFlipX, finiteShearFlipY, finiteShearFlipZ]
+      ring
+    · funext p
+      simp [finiteTheorem24_1DiscretePhaseFlow, finiteShearCurl,
+        finiteShearDx, finiteShearDy, finiteShearDz,
+        finiteShearFlipX, finiteShearFlipY, finiteShearFlipZ]
+      ring
+
 /-- The discrete curl commutes with constant scalar multiplication. -/
 theorem finiteShearCurl_scale (c : ℝ) (F : FiniteShearVector) :
     finiteShearCurl (finiteShearScale c F) =
