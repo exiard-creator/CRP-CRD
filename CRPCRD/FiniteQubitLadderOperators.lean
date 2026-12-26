@@ -5661,8 +5661,9 @@ theorem finiteQubitDyckWordType_toPerfectPairing_partner_left_iff
     rw [hleft, hright]
     exact hpair
   have hset :
-      Set.range (fun l : Fin k => P.indexEquiv (l, (0 : Fin 2))) =
-        {x : Fin (2 * k) |
+      Set.range (fun l : Fin word.semilength =>
+        P.indexEquiv (l, (0 : Fin 2))) =
+        {x : Fin (2 * word.semilength) |
           x.val ∈ finiteQubitDyckWordUPositions word} := by
     simpa [P, finiteQubitDyckWordType_toPerfectPairing] using
       finiteQubitDyckWordType_toPerfectPairing_leftEndpoints_eq_uPositions
