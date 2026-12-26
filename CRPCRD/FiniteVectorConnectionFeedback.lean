@@ -990,3 +990,62 @@ theorem finiteDiagonalImplicitFeedbackTrajectory_constant_equilibrium
   ring
 
 end CRPCRD.Omnidirectional
+
+
+namespace CRPCRD.Omnidirectional
+
+/-- One implicit-Euler step for a genuinely coupled finite stiffness
+matrix is nonexpansive in Euclidean energy when the stiffness is
+symmetric positive definite. The step relation is
+`x = y + τ K y`; the positive-definite quadratic form supplies the
+dissipative cross term. This is a finite discrete stability result,
+not a continuous-time semigroup estimate. -/
+theorem finiteCoupledImplicitEuler_energy_nonincreasing_of_posDef
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (τ : ℝ)
+    (hτ : 0 ≤ τ)
+    (hsymm : ∀ i j, A i j = A j i)
+    (hpos : ∀ y : Fin m → ℝ, y ≠ 0 →
+      0 < ∑ i : Fin m, y i * (∑ j : Fin m, A i j * y j))
+    (x y : Fin m → ℝ)
+    (hstep : ∀ i, x i = y i + τ * (∑ j : Fin m, A i j * y j)) :
+    finiteConnectionEnergy y ≤ finiteConnectionEnergy x := by
+  let q : ℝ := ∑ i : Fin m, y i * (∑ j : Fin m, A i j * y j)
+  let z : ℝ := ∑ i : Fin m, (∑ j : Fin m, A i j * y j) ^ 2
+  have hq : 0 ≤ q := by
+    dsimp [q]
+    by_cases hy : y = 0
+    · simp [hy]
+    · exact (hpos y hy).le
+  have hz : 0 ≤ z := by
+    dsimp [z]
+    exact Finset.sum_nonneg fun i hi => sq_nonneg _
+  have henergy :
+      finiteConnectionEnergy x =
+        finiteConnectionEnergy y + 2 * τ * q + τ ^ 2 * z := by
+    rw [finiteConnectionEnergy, finiteConnectionEnergy]
+    calc
+      (∑ i : Fin m, x i ^ 2) =
+          ∑ i : Fin m, (y i + τ * (∑ j : Fin m, A i j * y j)) ^ 2 := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [hstep i]
+      _ = ∑ i : Fin m,
+          ((y i) ^ 2 +
+            2 * τ * (y i * (∑ j : Fin m, A i j * y j)) +
+            τ ^ 2 * (∑ j : Fin m, A i j * y j) ^ 2) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+      _ = (∑ i : Fin m, y i ^ 2) +
+          (∑ i : Fin m, 2 * τ *
+            (y i * (∑ j : Fin m, A i j * y j))) +
+          (∑ i : Fin m, τ ^ 2 *
+            (∑ j : Fin m, A i j * y j) ^ 2) := by
+            rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
+      _ = finiteConnectionEnergy y + 2 * τ * q + τ ^ 2 * z := by
+            simp [finiteConnectionEnergy, q, z, ← Finset.mul_sum]
+  rw [henergy]
+  dsimp [finiteConnectionEnergy]
+  nlinarith
+
+end CRPCRD.Omnidirectional
