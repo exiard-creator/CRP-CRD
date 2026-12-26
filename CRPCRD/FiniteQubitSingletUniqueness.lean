@@ -100,7 +100,7 @@ theorem finiteTwoQubitSU2_invariant_normalized_unique
     have hcoord : (0 : Fin 2 × Fin 2) = (0, 0) := rfl
     rw [hcoord] at h
     have h' : (4 : ℂ) * ψ (0, 0) = 0 := by
-      linear_combination -3 * h
+      linear_combination -2 * h
     exact (mul_eq_zero.mp h').resolve_left (by norm_num)
   have h11 : ψ (1, 1) = 0 := by
     have h := congrFun hz (1, 1)
@@ -123,8 +123,8 @@ theorem finiteTwoQubitSU2_invariant_normalized_unique
   have hNorm' :
       Complex.normSq (ψ (0, 1)) +
         Complex.normSq (ψ (1, 0)) = 1 := by
-    simpa [Fintype.sum_prod_type, Fin.sum_univ_succ,
-      hzero, hone, h00, h11] using hNorm
+    simpa [Fintype.sum_prod_type, Fin.sum_univ_succ, h00, h11]
+      using hNorm
   have hCoeff :
       2 * Complex.normSq (ψ (0, 1)) = 1 := by
     rw [h10, Complex.normSq_neg] at hNorm'
