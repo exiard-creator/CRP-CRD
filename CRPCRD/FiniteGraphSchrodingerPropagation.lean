@@ -372,6 +372,30 @@ theorem finiteWeightedGraphP123Hamiltonian_hermitian
   · simp [finiteWeightedGraphP123Hamiltonian, hij, Ne.symm hij,
       G.kappa_symm]
 
+/-- For the finite weighted-graph Hamiltonian, the quadratic form
+`∑ⱼ conj(ψⱼ) (Hψ)ⱼ` is real. This is the algebraic reality
+statement used in the total pair-weight conservation argument. -/
+theorem finiteWeightedGraphP123Hamiltonian_quadraticForm_im_zero
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (ψ : Fin n → ℂ) :
+    (∑ i, star (ψ i) *
+      finiteHamiltonianAction (finiteWeightedGraphP123Hamiltonian G) ψ i).im = 0 := by
+  let q : ℂ := ∑ i, star (ψ i) *
+    finiteHamiltonianAction (finiteWeightedGraphP123Hamiltonian G) ψ i
+  have hq : star q = q := by
+    dsimp [q]
+    simp only [star_sum, star_mul, star_star]
+    unfold finiteHamiltonianAction
+    simp only [star_sum, star_mul, star_star]
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro i hi
+    apply Finset.sum_congr rfl
+    intro j hj
+    rw [finiteWeightedGraphP123Hamiltonian_hermitian G i j, star_star]
+    ring
+  have him := congrArg Complex.im hq
+  simp only [Complex.conj_im] at him
+  linarith
 /-- Dividing the Hamiltonian by the positive action scale gives the
 generator in ψ̇ = −iHψ/ℏ, matching the existing finite Schrödinger
 vector-field convention. -/
