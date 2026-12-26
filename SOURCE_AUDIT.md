@@ -4116,3 +4116,49 @@ paragraphs where the current code already contains a finite derivation.
 The new pairing-singlet membership theorem is **UNVERIFIED** pending
 Muse's Lean 4.19.0 / Mathlib 4.19.0 build. No local build or GitHub
 Actions were run.
+
+## Current source reconciliation and finite singlet orthogonality (2026-12-26)
+
+This entry supersedes earlier "remaining" labels where later source
+inspection or Muse verification established the finite result:
+
+- **Proposition 8.23, rank-one pointer classification:** the finite
+  normalized rank-one commutant classification is implemented in
+  `FinitePointerSpectrumBroadcast.lean`. Muse reports that module
+  successful at commit `cdec7dd`. This does not imply a general
+  bounded-operator spectral theorem.
+- **Proposition 8.23, controlled evolution:** the finite exponential
+  and block-propagator identity is derived in
+  `FiniteControlledInteractionExponential.lean`; the
+  `conditional_formula` field in the separate broadcast data structure
+  is an input premise, not the derivation. No continuous functional
+  calculus result is claimed.
+- **Theorem 8.21 / Proposition 8.29:** the finite pure-branch overlap
+  factorization and orthogonal-record decoherence are in
+  `FiniteMultiBranchDecoherence.lean`; pure-branch and common-retained-
+  record mixture partial-trace formulas, positivity, and trace-one are
+  in `FinitePureBranchingBroadcast.lean`. General mixed-state
+  partial-trace and unrestricted observer-consensus results remain open.
+- **§16:** the finite pairing-singlet E/F/H annihilation and membership
+  in the middle-weight infinitesimal-invariant subspace are implemented
+  in `FiniteQubitLadderOperators.lean`. The unconditional Catalan
+  noncrossing-singlet basis theorem, concrete full invariant-subspace
+  classification for arbitrary even qubit count, and
+  Clebsch--Gordan decomposition remain open. The normalized two-qubit
+  singlet invariance is finite; uniqueness of the invariant ray remains
+  open.
+
+### New finite self-contained result — singlet orthogonality to symmetric vectors
+
+`FiniteQubitSU2Action.lean` adds
+`finiteTwoQubitSU2Singlet_orthogonal_of_swap_symmetric`: the
+antisymmetric two-qubit singlet is orthogonal in the finite coordinate
+inner product to every vector invariant under swapping the two
+coordinates. This is a finite algebraic lemma relevant to the
+uniqueness analysis of Proposition 16.5. It does not prove that every
+SU(2)-invariant vector is swap-antisymmetric, and does not prove
+uniqueness up to phase.
+
+The new declaration is **UNVERIFIED** pending Muse's Lean 4.19.0 /
+Mathlib 4.19.0 build. No local build or GitHub Actions were run.
+
