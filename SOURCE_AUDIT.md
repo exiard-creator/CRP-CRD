@@ -7993,3 +7993,39 @@ continuum, infinite-dimensional, or analytic Schrödinger claim.
 **UNVERIFIED:** code commit `da61142` and this audit entry are
 pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
 pending. No local build or GitHub Actions were run.
+
+
+## 非定数ポテンシャルを持つ有限 Schrödinger resolvent の解の一意性 (2026-12-27)
+
+Added `finiteWeightedGraphP123Schrodinger_resolvent_unique` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For a fixed source,
+any two candidate real solutions of the same finite Schrödinger
+resolvent equation agree when the total diagonal coefficient
+`c + G.potential i` is strictly positive at every vertex. The proof
+applies the existing pointwise positivity-preservation theorem to the
+difference of the two solutions and to its negative.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative edge weights; real on-site potential and real `c`;
+pointwise `0 < c + G.potential i`; two real fields `x,y` and a
+common real source `f`; and both explicit coordinatewise equations
+`c*x i + (G.potential i*x i + Lx i) = f i` and the corresponding
+equation for `y`. No connectedness or uniform positive lower bound
+on edge weights is required. The theorem is conditional on candidate
+solutions and does not assert existence.
+
+**Duplicate check:** searched the exact declaration name
+`finiteWeightedGraphP123Schrodinger_resolvent_unique` and semantic
+variants for uniqueness/injectivity of finite weighted-graph
+Schrödinger resolvents with on-site potential. No matching theorem was
+found. The existing `finiteWeightedGraphP123Laplacian_resolvent_unique`
+covers only the constant-shift operator `c I + L`; the existing
+Schrödinger result proves positivity preservation, not uniqueness for
+the nonconstant-potential operator.
+
+**Scope:** finite, discrete, real-valued resolvent only. No continuum
+or infinite-dimensional operator theorem is claimed.
+
+**UNVERIFIED:** code commit `0c75ded` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
+pending. No local build or GitHub Actions were run.
