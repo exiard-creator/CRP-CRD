@@ -9488,13 +9488,41 @@ declaration was found in the repository. Existing stochastic results
 cover mass preservation, composition, L¹ contraction, and mixing, but
 not this reversibility characterization.
 
-**UNVERIFIED:** code commit `25eb3aa` and this
-audit entry are pending Muse's Lean 4.19.0 / Mathlib 4.19.0 build.
-No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed that the detailed-balance
+characterization, including the proof refinement, passed
+`CRPCRD.FiniteStochasticEvolution` and the full repository build
+with exit 0 and zero errors for commit `f4cf5e7`.
 
 
-### Proof refinement — detailed-balance characterization (2026-12-27)
+## 有限 detailed balance からの不変確率状態の構成 (2026-12-27)
 
-Reordered the finite-sum factorization explicitly and retained the
-basis-test equality in its direct orientation. The theorem statement
-and assumptions are unchanged. **UNVERIFIED** pending Muse's build.
+Added `finiteStochasticKernelDetailedBalance_invariantProbability`
+to `CRPCRD/FiniteStochasticEvolution.lean`. It proves that any
+normalized nonnegative reference weight satisfying detailed balance
+is an invariant probability state of the corresponding finite
+column-stochastic kernel. This supplies an existence construction
+for a stationary distribution directly from reversibility, without
+assuming strictly positive transition entries, irreducibility, or
+uniqueness.
+
+**Assumptions:** finite state space `Fin n`; the existing finite
+column-stochastic kernel; a pointwise nonnegative reference weight
+`π) with `Σᵢ πᵢ = 1`; and the detailed-balance equations
+`πⱼ Kᵢⱼ = πᵢ Kⱼᵢ`. No strict positivity of `π), transition
+entries, or irreducibility is assumed. The result is finite and
+discrete only.
+
+**Duplicate check:** searched the exact declaration name and
+semantic variants for the implication from finite detailed balance
+to an invariant probability state. The existing
+`finiteStochasticKernel_invariant_probability_unique` proves
+uniqueness under a uniform strictly-positive lower bound on every
+transition entry; it does not construct an invariant state from
+detailed balance. The newly verified
+`finiteStochasticKernelDetailedBalance_iff_backward_selfAdjoint`
+characterizes reversibility but does not state stationarity.
+No equivalent declaration was found.
+
+**UNVERIFIED:** code commit `5067bf7` and this audit entry are
+pushed to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
+pending. No local build or GitHub Actions were run.
