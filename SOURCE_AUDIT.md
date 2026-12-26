@@ -1,3 +1,38 @@
+## 有限混合 spectrum-broadcast 記録の任意 coarse-grained fragment readout (2026-12-27)
+
+Added `finiteSpectrumBroadcastDensityCoarseProjector` and
+`finiteSpectrumBroadcastDensity_coarseGrained_readout` to
+`CRPCRD/FinitePointerSpectrumBroadcast.lean`. For any selected
+finite set of pointer labels, the sum of the corresponding orthogonal
+fragment-support projectors has conditional readout probability
+exactly one on branches in that set and zero on branches outside it.
+The support projectors need not be complete; the result therefore
+also covers coarse-grained events with a nontrivial residual outcome.
+
+**Assumptions:** finite branch and fragment index types; the existing
+finite-dimensional trace-one mixed record density matrices; pairwise
+orthogonal self-adjoint idempotent support projectors; and the
+existing left/right support conditions for each branch record. No
+purity, rank-one support, or completeness assumption is added. This
+is a finite matrix statement only.
+
+**Duplicate check:** searched the exact new declaration names and
+semantic variants for coarse-grained readout probabilities of
+arbitrary mixed spectrum-broadcast fragment records. Existing
+`finiteSpectrumBroadcastDensity_readout` treats one branch label
+at a time, while
+`finiteSpectrumBroadcastDensity_allFragmentConsensus` treats
+joint readout of all fragments for one label at a time. The existing
+finite projector coarse-graining results establish projector closure
+and Born-weight bounds for vector inputs, not this branch-conditioned
+mixed-record event formula. No equivalent declaration was found.
+
+**UNVERIFIED:** code commit `c8c9aa2` and this audit entry are
+pushed to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
+pending. No local build or GitHub Actions were run.
+
+---
+
 ## 非退化有限ポインタ可換環における任意 rank の冪等射影分類 (2026-12-27)
 
 Added `finiteProductPointer_idempotent_commutant_coordinate_classification`
