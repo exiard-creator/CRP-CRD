@@ -371,4 +371,61 @@ theorem finiteCurvatureEnergy_explicitEuler_forced_quantitative_dissipation
   nlinarith [henergy', hgapScaled, hstep]
 
 
+/-- Finite-horizon accumulation of the forced explicit-Euler
+curvature-energy estimate. The one-step spectral-gap and quadratic
+correction hypotheses are imposed at every step; summing them gives
+a bound on the terminal curvature energy plus the accumulated
+dissipation, with the accumulated source input on the right.
+
+**Assumptions:** the existing real curvature/codifferential
+adjunction; positive damping, gap, and dissipation margin; a
+nonnegative fixed step size; a sequence of curvature states and
+external sources satisfying the explicit-Euler recurrence; and,
+at each of the finitely many steps, the spectral-gap and quadratic
+correction bounds from the one-step forced estimate. This is a
+finite-horizon discrete result only; no infinite-time convergence
+or continuum evolution is asserted. -/
+theorem finiteCurvatureEnergy_explicitEuler_forced_iterated_dissipation
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (τ η coupling μ ν : ℝ)
+    (hτ : 0 ≤ τ) (hη : 0 < η)
+    (hμ : 0 < μ) (hν : 0 < ν)
+    (N : ℕ) (curvature : ℕ → F) (source : ℕ → A)
+    (hupdate : ∀ k,
+      curvature (k + 1) =
+        curvature k + τ •
+          D.d (finiteConnectionVelocity D η coupling (curvature k) (source k)))
+    (hgap : ∀ k,
+      μ * ‖curvature k‖ ≤ ‖D.codifferential (curvature k)‖)
+    (hstep : ∀ k,
+      τ ^ 2 *
+          ‖D.d (finiteConnectionVelocity D η coupling (curvature k) (source k))‖ ^ 2 ≤
+        τ * (η * μ ^ 2 - ν) * ‖curvature k‖ ^ 2) :
+    ‖curvature N‖ ^ 2 +
+        τ * ν * (∑ k in Finset.range N, ‖curvature k‖ ^ 2) ≤
+      ‖curvature 0‖ ^ 2 +
+        τ * (coupling ^ 2 / η) *
+          (∑ k in Finset.range N, ‖source k‖ ^ 2) := by
+  have hone : ∀ k,
+      ‖curvature (k + 1)‖ ^ 2 + τ * ν * ‖curvature k‖ ^ 2 ≤
+        ‖curvature k‖ ^ 2 +
+          τ * (coupling ^ 2 / η) * ‖source k‖ ^ 2 := by
+    intro k
+    have h := finiteCurvatureEnergy_explicitEuler_forced_quantitative_dissipation
+      D τ η coupling μ ν hτ hη hμ hν (curvature k) (source k)
+      (hgap k) (hstep k)
+    rw [← hupdate k] at h
+    exact h
+  induction N with
+  | zero =>
+      simp
+  | succ N ih =>
+      rw [Finset.sum_range_succ, Finset.sum_range_succ]
+      have h := hone N
+      nlinarith [ih, h]
+
+
 end CRPCRD
