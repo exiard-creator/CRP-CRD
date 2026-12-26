@@ -4162,3 +4162,54 @@ uniqueness up to phase.
 The new declaration is **UNVERIFIED** pending Muse's Lean 4.19.0 /
 Mathlib 4.19.0 build. No local build or GitHub Actions were run.
 
+
+
+## Latest source-to-code reconciliation and finite singlet coefficient (2026-12-26)
+
+This section is authoritative where older audit paragraphs below
+describe results as missing that are present in the current source tree.
+
+- **Proposition 16.5, two-qubit uniqueness:** the concrete finite theorem
+  `finiteTwoQubitSU2_invariant_normalized_unique` is already implemented
+  in `FiniteQubitSingletUniqueness.lean` and imported by the root
+  `CRPCRD.lean`. It proves that every unit-norm vector fixed by every
+  diagonal SU(2) action is a phase multiple of the normalized singlet.
+  Thus the earlier audit statements that this two-qubit uniqueness clause
+  remains open are stale. The theorem is a finite two-qubit result; it
+  does not prove a general even-qubit invariant-subspace classification
+  or a Clebsch--Gordan decomposition.
+- **Proposition 8.23:** the finite rank-one pointer classification is in
+  `FinitePointerSpectrumBroadcast.lean`, and the finite controlled
+  exponential/block-propagator identity is derived in
+  `FiniteControlledInteractionExponential.lean`. These finite items
+  are implemented. General bounded-operator spectral theory and
+  continuous functional calculus remain open.
+- **Theorem 8.21 / Proposition 8.29:** pure-branch overlap factorization,
+  orthogonal-record decoherence, and finite pure/common-retained-record
+  mixture partial-trace formulas are implemented in
+  `FiniteMultiBranchDecoherence.lean` and
+  `FinitePureBranchingBroadcast.lean`. General mixed-state
+  trace-class partial trace and unrestricted observer consensus remain
+  open.
+- **§16 noncrossing singlets:** recursive pairing plans and conditional
+  finite independence/dimension results exist in
+  `FiniteQubitLadderOperators.lean`; the unconditional Catalan
+  basis theorem and concrete arbitrary-even-qubit invariant-subspace
+  classification remain open.
+- **Theorem 8.22:** the continuous-time equivalence with invariance
+  under the full unitary group remains an analytic open item. Finite
+  commutant calculations are not a proof of that equivalence.
+
+### New finite self-contained consequence — singlet coefficient
+
+`FiniteQubitSingletUniqueness.lean` now also proves
+`finiteTwoQubitSU2_invariant_normalized_01_coefficient`. It extracts
+the fixed `|01⟩` coordinate from the existing uniqueness theorem:
+for every normalized diagonally SU(2)-invariant two-qubit vector,
+there is a phase of norm one such that this coordinate is that phase
+times (1/\sqrt{2}). This is a finite two-qubit coordinate consequence
+of Proposition 16.5, not an extension to arbitrary tensor powers.
+
+The new declaration and this audit update are **UNVERIFIED** pending
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build. No local build or GitHub
+Actions were run.
