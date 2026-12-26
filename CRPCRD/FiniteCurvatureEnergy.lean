@@ -219,4 +219,42 @@ theorem finiteCurvatureEnergy_explicitEuler_nonincreasing
   rw [hnorm] at hbound
   nlinarith [hstep]
 
+
+/-- A directly checkable finite CFL-style sufficient condition for
+explicit-Euler curvature-energy decay. If the update velocity is
+bounded by V and the step satisfies τ V² ≤ the available damping
+margin, then the energy is nonincreasing. The velocity bound is an
+explicit hypothesis; this theorem does not estimate it from the
+operator data. -/
+theorem finiteCurvatureEnergy_explicitEuler_nonincreasing_of_velocity_bound
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (τ η coupling V : ℝ) (hτ : 0 ≤ τ) (hη : 0 < η)
+    (hV : 0 ≤ V)
+    (curvature : F) (source : A)
+    (hvelocity :
+      ‖D.d (finiteConnectionVelocity D η coupling curvature source)‖ ≤ V)
+    (hCFL :
+      τ * V ^ 2 ≤
+        η * ‖D.codifferential curvature‖ ^ 2 -
+          (coupling ^ 2 / η) * ‖source‖ ^ 2) :
+    (inner
+      (curvature + τ • D.d
+        (finiteConnectionVelocity D η coupling curvature source))
+      (curvature + τ • D.d
+        (finiteConnectionVelocity D η coupling curvature source)) : ℝ) ≤
+      (inner curvature curvature : ℝ) := by
+  apply finiteCurvatureEnergy_explicitEuler_nonincreasing
+    D τ η coupling hτ hη curvature source
+  have hnorm : 0 ≤
+      ‖D.d (finiteConnectionVelocity D η coupling curvature source)‖ := norm_nonneg _
+  have hsq :
+      ‖D.d (finiteConnectionVelocity D η coupling curvature source)‖ ^ 2 ≤
+        V ^ 2 := by
+    nlinarith [hvelocity]
+  have hscaled := mul_le_mul_of_nonneg_left hsq hτ
+  nlinarith [hCFL]
+
 end CRPCRD
