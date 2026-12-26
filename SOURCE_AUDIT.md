@@ -1,4 +1,28 @@
 
+## Theorem 22.5: finite gauge-invariant covariant edge energy (2026-12-26)
+
+Added `finiteUnitPhase_norm`,
+`finiteCovariantDifference_norm_gauge_invariant`, and
+`finiteCovariantEdgeEnergy_gauge_invariant` to
+`CRPCRD/FiniteGaugeCovariantDerivative.lean`. The covariant
+difference transforms by the target-vertex phase, whose norm is one;
+therefore every weighted finite sum of squared edge-difference norms
+is unchanged by the simultaneous field/connection gauge
+transformation.
+
+**Assumptions:** a finite vertex type; real-valued link connection
+and gauge parameter; complex vertex field; arbitrary real edge
+weights. Weight symmetry and nonnegativity are not needed for this
+gauge-invariance identity.
+
+**Scope:** finite discrete gauge-invariant kinetic/edge energy. This
+does not construct the continuum one-form wedge, Hodge operator, or
+the full covariant-gradient/Hodge bridge of Theorem 22.21.
+
+**UNVERIFIED:** pushed to `main`; Muse Lean 4.19.0 / Mathlib 4.19.0
+build pending. No local build or GitHub Actions were run.
+
+
 ## Section 12: finite star-pinned coercivity on a sparse weighted graph (2026-12-26)
 
 Added `finiteWeightedGraphP123Laplacian_star_pinned_coercivity`
