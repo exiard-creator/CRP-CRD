@@ -257,4 +257,63 @@ theorem finiteStochasticKernel_l1_operator_bound
     _ = ∑ j, |x j| := by
           simp [K.column_sum_one]
 
+
+/-- A uniform positive lower bound on every entry of a finite
+column-stochastic kernel gives a strict ℓ¹ contraction on
+zero-mass signed vectors. The contraction factor is 1 - n * ε,
+where ε is the common entrywise lower bound. -/
+theorem finiteStochasticKernel_l1_zeroMass_strict_contraction
+    {n : ℕ} (K : FiniteStochasticKernel n) (ε : ℝ)
+    (hε : 0 < ε)
+    (hlower : ∀ i j, ε ≤ K.weight i j)
+    (hεmass : (n : ℝ) * ε ≤ 1)
+    (x : Fin n → ℝ) (hx : ∑ j, x j = 0) :
+    (∑ i, |∑ j, K.weight i j * x j|) ≤
+      (1 - (n : ℝ) * ε) * ∑ j, |x j| := by
+  have hcenter (i : Fin n) :
+      (∑ j, K.weight i j * x j) =
+        ∑ j, (K.weight i j - ε) * x j := by
+    calc
+      (∑ j, K.weight i j * x j) =
+          ∑ j, ((K.weight i j - ε) * x j + ε * x j) := by
+            apply Finset.sum_congr rfl
+            intro j hj
+            ring
+      _ = (∑ j, (K.weight i j - ε) * x j) +
+          ε * (∑ j, x j) := by
+            rw [Finset.sum_add_distrib, ← Finset.mul_sum]
+      _ = ∑ j, (K.weight i j - ε) * x j := by
+            rw [hx]
+            ring
+  have hcolumn (j : Fin n) :
+      (∑ i, (K.weight i j - ε)) =
+        1 - (n : ℝ) * ε := by
+    rw [Finset.sum_sub_distrib, K.column_sum_one j]
+    simp
+  calc
+    (∑ i, |∑ j, K.weight i j * x j|) =
+        ∑ i, |∑ j, (K.weight i j - ε) * x j| := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          rw [hcenter i]
+    _ ≤ ∑ i, ∑ j, |(K.weight i j - ε) * x j| := by
+          apply Finset.sum_le_sum
+          intro i hi
+          exact Finset.abs_sum_le_sum_abs _ _
+    _ = ∑ j, (∑ i, (K.weight i j - ε)) * |x j| := by
+          rw [Finset.sum_comm]
+          apply Finset.sum_congr rfl
+          intro j hj
+          calc
+            (∑ i, |(K.weight i j - ε) * x j|) =
+                ∑ i, (K.weight i j - ε) * |x j| := by
+                  apply Finset.sum_congr rfl
+                  intro i hi
+                  rw [abs_mul, abs_of_nonneg (sub_nonneg.mpr (hlower i j))]
+            _ = (∑ i, (K.weight i j - ε)) * |x j| := by
+                  rw [Finset.sum_mul]
+    _ = (1 - (n : ℝ) * ε) * ∑ j, |x j| := by
+          simp_rw [hcolumn]
+          rw [Finset.mul_sum]
+
 end CRPCRD.Omnidirectional
