@@ -1129,6 +1129,49 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_nonneg
   linarith [hf i]
 
 
+/-- Order preservation of the shifted finite weighted-graph resolvent.
+If two sources are ordered coordinatewise, then any corresponding
+solutions of (c I + L)x = f are ordered in the same way. This follows
+by applying positivity preservation to the difference of the two
+solutions; it does not require uniqueness or existence of solutions. -/
+theorem finiteWeightedGraphP123Laplacian_resolvent_monotone
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : ℝ) (hc : 0 < c)
+    (x y f g : Fin n → ℝ)
+    (hfg : ∀ i, f i ≤ g i)
+    (hx : ∀ i,
+      c * x i + finiteWeightedGraphP123LaplacianAction G x i = f i)
+    (hy : ∀ i,
+      c * y i + finiteWeightedGraphP123LaplacianAction G y i = g i) :
+    ∀ i, x i ≤ y i := by
+  have hsource : ∀ i, 0 ≤ g i - f i := by
+    intro i
+    exact sub_nonneg.mpr (hfg i)
+  have haction (i : Fin n) :
+      finiteWeightedGraphP123LaplacianAction G (fun j => y j - x j) i =
+        finiteWeightedGraphP123LaplacianAction G y i -
+          finiteWeightedGraphP123LaplacianAction G x i := by
+    simp only [finiteWeightedGraphP123LaplacianAction]
+    rw [Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  have hsolve : ∀ i,
+      c * (y i - x i) +
+        finiteWeightedGraphP123LaplacianAction G (fun j => y j - x j) i =
+          g i - f i := by
+    intro i
+    rw [haction i]
+    rw [← hy i, ← hx i]
+    ring
+  have hnonneg :=
+    finiteWeightedGraphP123Laplacian_resolvent_nonneg
+      G c hc (fun i => y i - x i) (fun i => g i - f i)
+      hsource hsolve
+  intro i
+  exact sub_nonneg.mp (hnonneg i)
+
+
 /-- A quantitative pinned Poincare estimate for a complete finite
 weighted graph. If every off-diagonal coupling is bounded below by
 a common positive constant, then the Dirichlet energy controls the
