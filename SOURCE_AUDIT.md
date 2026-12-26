@@ -7636,3 +7636,38 @@ invariant-state uniqueness.
 **UNVERIFIED:** code commit `2e7b3b0` and this audit entry are pushed
 to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0 module build is
 pending. No local build or GitHub Actions were run.
+
+
+## 有限一様正値確率核の不変状態への幾何収束評価 (2026-12-27)
+
+Added `finiteStochasticEvolutionIterate` and
+`finiteStochasticEvolutionIterate_l1_geometric_bound` to
+`CRPCRD/FiniteStochasticEvolution.lean`. For a finite
+column-stochastic kernel whose entries are uniformly bounded below
+by ε > 0, the ℓ¹ distance between the m-step evolution of any
+initial probability state and a supplied invariant probability state
+is at most
+`(1 - nε)^m` times the initial ℓ¹ distance. This upgrades the
+one-step strict contraction and invariant-state uniqueness results
+to an explicit finite-time geometric convergence estimate.
+
+**Assumptions:** finite state space `Fin n`; the existing
+nonnegative column-stochastic kernel; a uniform entrywise lower bound
+ε > 0; `n * ε ≤ 1` and explicitly `0 < n * ε`; an arbitrary
+initial finite probability state; and a supplied invariant finite
+probability state. The invariant-state premise is explicit: this
+result does not establish existence. It is a discrete finite-state
+estimate only and makes no continuous-time or infinite-dimensional
+claim.
+
+**Duplicate check:** searched the exact declaration name
+`finiteStochasticEvolutionIterate_l1_geometric_bound` and semantic
+variants for iterated finite stochastic evolution, geometric ℓ¹
+convergence, and Doeblin-type convergence to an invariant state.
+No matching declaration or equivalent estimate was found. The
+existing strict contraction is one-step, and the existing invariant
+state theorem proves uniqueness but not convergence of iterates.
+
+**UNVERIFIED:** code commit `5221ae0` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
+pending. No local build or GitHub Actions were run.
