@@ -207,7 +207,7 @@ theorem finiteTriangleCurvature_gauge_invariant
 
 /-- U(1) holonomy around the directed triangular loop, obtained by
 exponentiating its finite link curvature. -/
-def finiteTriangleHolonomy
+noncomputable def finiteTriangleHolonomy
     {V : Type*} (A : V → V → ℝ) (x y z : V) : ℂ :=
   finiteUnitPhase (finiteTriangleCurvature A x y z)
 
