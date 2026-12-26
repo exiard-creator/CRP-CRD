@@ -55,7 +55,7 @@ theorem finiteCoordinateProjector_comp_eq_zero_iff_range_orthogonal
         finiteComplexCoordinateInner
           (finiteCoordinateBasisVector i) (P.map (Q.map y)) = 0 := by
       rw [← P.selfAdjoint]
-      exact h (finiteCoordinateBasisVector i) (Q.map y)
+      exact h (finiteCoordinateBasisVector i) y
     rw [finiteComplexCoordinateInner_basis_left] at hcoord
     exact hcoord
 
