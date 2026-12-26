@@ -1181,4 +1181,141 @@ theorem finiteStochasticKernelDetailedBalance_backward_variance_identity
           ring
 
 
+/-- Equality case of the reversible finite-kernel backward L²
+contraction. The dissipation vanishes exactly when, for every target
+state j, the observable is constant on the support of the incoming
+column K.weight · j. Equivalently, every source state with positive
+transition weight into j has the same value as the conditional mean.
+
+**Assumptions:** finite nonnegative column-stochastic kernel on
+`Fin n`; strictly positive reference weights `π`; and detailed
+balance. No irreducibility or aperiodicity is assumed. This is a
+finite discrete-time equality characterization. -/
+theorem finiteStochasticKernelDetailedBalance_backward_l2_equality_iff
+    {n : ℕ} (K : FiniteStochasticKernel n) (π f : Fin n → ℝ)
+    (hπ_pos : ∀ j, 0 < π j)
+    (hbal : finiteStochasticKernelDetailedBalance K π) :
+    (∑ i, π i * f i ^ 2) -
+        (∑ j, π j *
+          (finiteStochasticKernelBackwardAction K f j) ^ 2) = 0 ↔
+      ∀ j i, 0 < K.weight i j →
+        f i = finiteStochasticKernelBackwardAction K f j := by
+  classical
+  let m : Fin n → ℝ := fun j => ∑ i, K.weight i j * f i
+  have hidentity :
+      (∑ i, π i * f i ^ 2) - (∑ j, π j * (m j) ^ 2) =
+        ∑ j, π j *
+          ((∑ i, K.weight i j * f i ^ 2) - (m j) ^ 2) := by
+    simpa [m, finiteStochasticKernelBackwardAction] using
+      (finiteStochasticKernelDetailedBalance_backward_variance_identity
+        K π f (fun j => le_of_lt (hπ_pos j)) hbal)
+  have hlocal (j : Fin n) :
+      (∑ i, K.weight i j * f i ^ 2) - (m j) ^ 2 =
+        ∑ i, K.weight i j * (f i - m j) ^ 2 := by
+    have hcolumn := K.column_sum_one j
+    have hvariance :
+        (∑ i, K.weight i j * (f i - m j) ^ 2) =
+          (∑ i, K.weight i j * f i ^ 2) - (m j) ^ 2 := by
+      calc
+        (∑ i, K.weight i j * (f i - m j) ^ 2) =
+            ∑ i, (K.weight i j * f i ^ 2 -
+              2 * m j * (K.weight i j * f i) +
+              K.weight i j * (m j) ^ 2) := by
+                apply Finset.sum_congr rfl
+                intro i hi
+                ring
+        _ = (∑ i, K.weight i j * f i ^ 2) -
+              2 * m j * (∑ i, K.weight i j * f i) +
+              (∑ i, K.weight i j) * (m j) ^ 2 := by
+                rw [Finset.sum_add_distrib, Finset.sum_sub_distrib]
+                rw [← Finset.mul_sum, ← Finset.sum_mul]
+        _ = (∑ i, K.weight i j * f i ^ 2) - (m j) ^ 2 := by
+              simp [m, hcolumn]
+              <;> ring
+    exact hvariance.symm
+  have hlocal_nonneg (j : Fin n) :
+      0 ≤ (∑ i, K.weight i j * f i ^ 2) - (m j) ^ 2 := by
+    rw [hlocal j]
+    apply Finset.sum_nonneg
+    intro i hi
+    exact mul_nonneg (K.weight_nonneg i j) (sq_nonneg (f i - m j))
+  constructor
+  · intro hzero
+    have hsumzero :
+        (∑ j, π j *
+          ((∑ i, K.weight i j * f i ^ 2) - (m j) ^ 2)) = 0 := by
+      calc
+        _ = (∑ i, π i * f i ^ 2) -
+              (∑ j, π j * (m j) ^ 2) := hidentity.symm
+        _ = 0 := by
+              simpa [m, finiteStochasticKernelBackwardAction] using hzero
+    intro j i hweight
+    have hterm_nonneg (l : Fin n) :
+        0 ≤ π l *
+          ((∑ a, K.weight a l * f a ^ 2) - (m l) ^ 2) :=
+      mul_nonneg (le_of_lt (hπ_pos l)) (hlocal_nonneg l)
+    have hterm_le :
+        π j * ((∑ a, K.weight a j * f a ^ 2) - (m j) ^ 2) ≤ 0 := by
+      calc
+        _ ≤ ∑ l, π l *
+            ((∑ a, K.weight a l * f a ^ 2) - (m l) ^ 2) :=
+          Finset.single_le_sum (fun l hl => hterm_nonneg l)
+            (Finset.mem_univ j)
+        _ = 0 := hsumzero
+    have hvariance_zero :
+        (∑ a, K.weight a j * f a ^ 2) - (m j) ^ 2 = 0 := by
+      have hmul :
+          π j * ((∑ a, K.weight a j * f a ^ 2) - (m j) ^ 2) = 0 :=
+        le_antisymm hterm_le (hterm_nonneg j)
+      rcases mul_eq_zero.mp hmul with hπzero | hvarzero
+      · exact (ne_of_gt (hπ_pos j)) hπzero
+      · exact hvarzero
+    have hdeviation_sum :
+        (∑ a, K.weight a j * (f a - m j) ^ 2) = 0 := by
+      rw [← hlocal j]
+      exact hvariance_zero
+    have hdeviation_nonneg (a : Fin n) :
+        0 ≤ K.weight a j * (f a - m j) ^ 2 :=
+      mul_nonneg (K.weight_nonneg a j) (sq_nonneg (f a - m j))
+    have hdeviation_le :
+        K.weight i j * (f i - m j) ^ 2 ≤ 0 := by
+      calc
+        _ ≤ ∑ a, K.weight a j * (f a - m j) ^ 2 :=
+          Finset.single_le_sum
+            (fun a ha => hdeviation_nonneg a) (Finset.mem_univ i)
+        _ = 0 := hdeviation_sum
+    have hproduct_zero :
+        K.weight i j * (f i - m j) ^ 2 = 0 :=
+      le_antisymm hdeviation_le (hdeviation_nonneg i)
+    have hsquare_zero : (f i - m j) ^ 2 = 0 :=
+      (mul_eq_zero.mp hproduct_zero).resolve_left (ne_of_gt hweight)
+    have heq : f i - m j = 0 := by nlinarith [hsquare_zero]
+    change f i = m j
+    linarith
+  · intro hconstant
+    have hdeviation_sum (j : Fin n) :
+        (∑ i, K.weight i j * (f i - m j) ^ 2) = 0 := by
+      apply Finset.sum_eq_zero
+      intro i hi
+      rcases eq_or_lt_of_le (K.weight_nonneg i j) with hzero | hpositive
+      · simp [hzero]
+      · rw [hconstant j i hpositive]
+        simp
+    have hsumzero :
+        (∑ j, π j *
+          ((∑ i, K.weight i j * f i ^ 2) - (m j) ^ 2)) = 0 := by
+      apply Finset.sum_eq_zero
+      intro j hj
+      rw [hlocal j, hdeviation_sum j]
+      simp
+    calc
+      (∑ i, π i * f i ^ 2) -
+          (∑ j, π j *
+            (finiteStochasticKernelBackwardAction K f j) ^ 2) =
+        ∑ j, π j *
+          ((∑ i, K.weight i j * f i ^ 2) - (m j) ^ 2) := by
+            simpa [m, finiteStochasticKernelBackwardAction] using hidentity
+      _ = 0 := hsumzero
+
+
 end CRPCRD.Omnidirectional
