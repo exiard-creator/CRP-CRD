@@ -3191,10 +3191,9 @@ def finiteWeightedGraphP123SchrodingerOperatorLinearMap
     congr 1
     · ring
     · congr 1
-      · ring
-      · apply Finset.sum_congr rfl
-        intro j _
-        ring
+      apply Finset.sum_congr rfl
+      intro j _
+      ring
 
 /-- Every finite real source has exactly one solution of the
 weighted-graph Schrödinger resolvent equation whenever the total
