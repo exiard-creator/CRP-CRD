@@ -5,6 +5,7 @@ import CRPCRD.FiniteGaugeCovariantDerivative
 import CRPCRD.CrossProduct
 import CRPCRD.GeneralHodgeDegree
 import CRPCRD.FiniteWinding
+import CRPCRD.FiniteTheorem24_1DiscreteShear
 
 /-!
 # Finite discrete component of Theorem 24.1
@@ -195,5 +196,23 @@ theorem finiteTheorem24_1_finite_winding_package
       CRPCRD.HasFinitePhaseWinding θ n m := by
   exact CRPCRD.finitePhaseWinding_iff_after_periodic_perturbation
     θ δ n m hperiodic
+
+
+/-- Finite periodic-grid package for conclusion (f) of Theorem 24.1.
+The exact endpoint-average product rule yields a density/phase shear
+term plus a density-weighted vorticity term. The latter is staggered
+by edge averages, as required on this finite grid; it is not asserted
+to be the continuum pointwise product rho times curl(v). -/
+theorem finiteTheorem24_1_curl_shear_package
+    (rho : CRPCRD.FiniteShearGrid → ℝ)
+    (v : CRPCRD.FiniteShearVector)
+    (m hbar : ℝ) (hm : m ≠ 0) (hhbar : hbar ≠ 0) :
+    CRPCRD.finiteShearCurl
+        (CRPCRD.finiteTheorem24_1DiscreteCurrent rho v m) =
+      CRPCRD.finiteShearScale (2 * hbar / m)
+        (CRPCRD.finiteTheorem24_1DiscreteShear rho v hbar) +
+      CRPCRD.finiteTheorem24_1DiscreteWeightedVorticity rho v m := by
+  exact CRPCRD.finiteTheorem24_1_discrete_current_curl_shear
+    rho v m hbar hm hhbar
 
 end CRPCRD
