@@ -2452,6 +2452,21 @@ theorem finiteQubitPerfectPairingSinglet_eq_relabelled_standard
   simp [h0inv, h1inv, finiteQubitPerfectPairingSiteEquiv_apply,
     finiteQubitPairingIndexEquiv_apply]
 
+/-- For any oriented perfect pairing, every computational-basis
+component of its unnormalized singlet has squared magnitude zero or one.
+This extends the standard adjacent-pairing component statement through
+the explicit finite site-relabeling equivalence. -/
+theorem finiteQubitPerfectPairingSinglet_component_normSq_zero_or_one
+    {k : Nat} (P : FiniteQubitPerfectPairing k)
+    (x : FiniteQubitBitString (2 * k)) :
+    Complex.normSq (finiteQubitPerfectPairingSinglet P x) = 0 ∨
+      Complex.normSq (finiteQubitPerfectPairingSinglet P x) = 1 := by
+  rw [finiteQubitPerfectPairingSinglet_eq_relabelled_standard]
+  simpa [finiteQubitVectorRelabel] using
+    finiteQubitStandardPairingSinglet_component_normSq_zero_or_one k
+      (finiteQubitSiteRelabel (finiteQubitPerfectPairingSiteEquiv P) x)
+
+
 /-- Every nonzero component of an arbitrary paired singlet has
 exactly k zero bits and k one bits. -/
 theorem finiteQubitPerfectPairingSinglet_bit_counts
