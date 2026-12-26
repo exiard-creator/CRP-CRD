@@ -8129,3 +8129,36 @@ equivalent declaration was found in the source.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
 or GitHub Actions were run.
 
+## 非定数ポテンシャルを持つ有限 Schrödinger resolvent の L¹ 絶対値入力評価 (2026-12-27)
+
+Added `finiteWeightedGraphP123Schrodinger_resolvent_l1_absolute_source_bound` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. If x solves the
+finite Schrödinger equation with source f and z solves the same
+operator equation with source |f|, positivity preservation applied
+to the two comparison differences proves |xᵢ| ≤ zᵢ. Summing the
+comparison and using cancellation of the symmetric graph Laplacian
+gives the quantitative estimate
+`μ * Σᵢ |xᵢ| ≤ Σᵢ |fᵢ|`, where μ is a pointwise lower bound for
+the total diagonal coefficient c + G.potential i.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted-graph structure and real on-site potential;
+`μ > 0` and `μ ≤ c + G.potential i` at every vertex; real fields
+x,z,f; and both explicit coordinatewise equations, including the
+comparison equation with source |f|. The result is conditional on
+both candidate solutions and asserts neither existence nor
+invertibility. No connectedness or positive lower bound on edge
+weights is required.
+
+**Duplicate check:** searched the exact proposed declaration name
+and semantic variants for L¹ absolute-source domination of finite
+Schrödinger resolvents with nonconstant potential. The existing
+`finiteWeightedGraphP123Laplacian_resolvent_l1_absolute_source_bound`
+is for the zero-potential operator cI+L; the existing
+Schrödinger positivity and uniqueness results do not state an L¹
+estimate. No equivalent declaration was found.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
