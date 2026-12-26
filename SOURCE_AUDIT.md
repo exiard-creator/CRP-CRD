@@ -1,3 +1,26 @@
+## Proposition 4.3: strict positivity under finite positive kernel sampling (2026-12-26)
+
+Added `finiteComplexKernelStrictlyPositive` and
+`finiteWeightedSampleKernel_strictlyPositive_iff` to
+`CRPCRD/FiniteComplexPositiveKernel.lean`. The theorem characterizes
+exactly when diagonal square-root sampling preserves strict positive
+definiteness: the sampled kernel is strictly positive definite if
+and only if the original finite Hermitian positive kernel is, provided
+every sampling weight is strictly positive. The key point is that
+coefficient rescaling by the square roots is then invertible; allowing
+zero weights could erase nonzero directions.
+
+**Assumptions:** finite coordinate set; the existing Hermitian
+positive-semidefinite complex kernel; and the explicit pointwise
+condition `0 < w.value i` for every coordinate. No continuum limit
+or convergence of sampled measures is claimed.
+
+**UNVERIFIED:** code pushed to `main` in commit
+`90f5e44`; Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
+No local build or GitHub Actions were run.
+
+---
+
 ## §12: 有限重み付きグラフの平均ゼロ Poincaré 型評価 (2026-12-26)
 
 Added `finiteWeightedGraphP123Laplacian_meanZero_coercivity` to
