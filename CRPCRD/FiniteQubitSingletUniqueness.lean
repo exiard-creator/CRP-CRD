@@ -123,8 +123,8 @@ theorem finiteTwoQubitSU2_invariant_normalized_unique
   have hNormExpanded :
       Complex.normSq (ψ (0, 0)) +
         Complex.normSq (ψ (0, 1)) +
-        Complex.normSq (ψ (1, 0)) +
-        Complex.normSq (ψ (1, 1)) = 1 := by
+        (Complex.normSq (ψ (1, 0)) +
+          Complex.normSq (ψ (1, 1))) = 1 := by
     simpa only [Fintype.sum_prod_type, Fin.sum_univ_two] using hNorm
   rw [h00, h11] at hNormExpanded
   simp at hNormExpanded
