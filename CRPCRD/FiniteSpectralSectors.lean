@@ -532,4 +532,92 @@ theorem finiteModeCoupling_implicitMidpoint_spectralEnergy_eq
   exact sub_eq_zero.mp hdiff
 
 
+/--
+For a fixed initial state, an implicit-midpoint update driven by a
+skew-symmetric finite mode-coupling matrix has at most one solution.
+No spectral block assumption is needed for uniqueness. This is an
+algebraic uniqueness result only; it does not assert existence.
+-/
+theorem finiteModeCoupling_implicitMidpoint_unique
+    {n : ℕ} (x xNext yNext : Fin n → ℝ)
+    (V : Fin n → Fin n → ℝ) (τ : ℝ)
+    (hskew : ∀ i j, V i j = - V j i)
+    (hx : ∀ i,
+      xNext i - x i =
+        τ * finiteModeCoupling V (fun j => (xNext j + x j) / 2) i)
+    (hy : ∀ i,
+      yNext i - x i =
+        τ * finiteModeCoupling V (fun j => (yNext j + x j) / 2) i) :
+    xNext = yNext := by
+  classical
+  let d : Fin n → ℝ := fun i => xNext i - yNext i
+  have hstep (i : Fin n) :
+      d i = τ * finiteModeCoupling V (fun j => d j / 2) i := by
+    dsimp [d]
+    rw [hx i, hy i]
+    unfold finiteModeCoupling
+    rw [← Finset.sum_sub_distrib]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  have hzero :
+      ∑ i : Fin n, d i * (∑ j : Fin n, V i j * d j) = 0 := by
+    have h := finiteModeCoupling_skew_spectralEnergy_derivative_eq_zero
+      (eigenvalue := fun _ : Fin n => (1 : ℝ))
+      (x := d) (V := V) hskew
+      (by intro i j h; exact (h rfl).elim)
+    simpa using h
+  have hquad :
+      ∑ i : Fin n, d i *
+        finiteModeCoupling V (fun j => d j / 2) i = 0 := by
+    unfold finiteModeCoupling
+    calc
+      (∑ i : Fin n, d i * (∑ j : Fin n, V i j * (d j / 2))) =
+          ∑ i : Fin n, d i *
+            ((1 / 2 : ℝ) * ∑ j : Fin n, V i j * d j) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              rw [← Finset.mul_sum]
+              apply congrArg
+              apply Finset.sum_congr rfl
+              intro j hj
+              ring
+      _ = (1 / 2 : ℝ) *
+          ∑ i : Fin n, d i * (∑ j : Fin n, V i j * d j) := by
+            rw [Finset.mul_sum]
+            apply congrArg
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+      _ = 0 := by rw [hzero]; ring
+  have hsum : ∑ i : Fin n, d i ^ 2 = 0 := by
+    calc
+      (∑ i : Fin n, d i ^ 2) =
+          ∑ i : Fin n, d i *
+            (τ * finiteModeCoupling V (fun j => d j / 2) i) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              rw [hstep i]
+              ring
+      _ = τ * ∑ i : Fin n, d i *
+          finiteModeCoupling V (fun j => d j / 2) i := by
+            rw [Finset.mul_sum]
+            apply congrArg
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+      _ = 0 := by rw [hquad]; ring
+  apply funext
+  intro i
+  have hle := Finset.single_le_sum
+    (s := Finset.univ) (f := fun j : Fin n => d j ^ 2)
+    (fun j hj => sq_nonneg (d j))
+    (Finset.mem_univ i)
+  have hdi : d i ^ 2 = 0 := by nlinarith [hsum, hle]
+  have hdi' : d i = 0 := by nlinarith [hdi]
+  dsimp [d] at hdi'
+  linarith
+
+
 end CRPCRD.Omnidirectional
