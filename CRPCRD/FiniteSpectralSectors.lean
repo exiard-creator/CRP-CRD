@@ -424,4 +424,54 @@ theorem finiteModeDiscardedTailEnergy_heat_gap_bound
         (∑ i, if P i then 0 else eigenvalue i * (f i) ^ 2) := by
       rw [Finset.mul_sum]
 
+
+/--
+A skew-symmetric coupling that is block diagonal with respect to the
+spectral values has zero instantaneous contribution to the weighted
+spectral energy. The block condition is essential: it ensures that
+every nonzero coupling coefficient connects equal spectral weights.
+-/
+theorem finiteModeCoupling_skew_spectralEnergy_derivative_eq_zero
+    {n : ℕ} (eigenvalue V x : Fin n → ℝ)
+    (hskew : ∀ i j, V i j = - V j i)
+    (hblock : ∀ i j, eigenvalue i ≠ eigenvalue j → V i j = 0) :
+    ∑ i, eigenvalue i * x i *
+      (∑ j, V i j * x j) = 0 := by
+  classical
+  have hterm (i j : Fin n) :
+      eigenvalue i * x i * (V i j * x j) =
+        -(eigenvalue j * x j * (V j i * x i)) := by
+    by_cases heq : eigenvalue i = eigenvalue j
+    · rw [hskew i j, heq]
+      ring
+    · have h₁ : V i j = 0 := hblock i j heq
+      have h₂ : V j i = 0 := hblock j i (Ne.symm heq)
+      simp [h₁, h₂]
+  have hswap :
+      (∑ i : Fin n, ∑ j : Fin n,
+        eigenvalue j * x j * (V j i * x i)) =
+      ∑ i : Fin n, ∑ j : Fin n,
+        eigenvalue i * x i * (V i j * x j) := by
+    rw [Finset.sum_comm]
+  have hneg :
+      (∑ i : Fin n, ∑ j : Fin n,
+        eigenvalue i * x i * (V i j * x j)) =
+      -(∑ i : Fin n, ∑ j : Fin n,
+        eigenvalue j * x j * (V j i * x i)) := by
+    calc
+      (∑ i : Fin n, ∑ j : Fin n,
+          eigenvalue i * x i * (V i j * x j)) =
+        ∑ i : Fin n, ∑ j : Fin n,
+          -(eigenvalue j * x j * (V j i * x i)) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            apply Finset.sum_congr rfl
+            intro j hj
+            exact hterm i j
+      _ = -(∑ i : Fin n, ∑ j : Fin n,
+          eigenvalue j * x j * (V j i * x i)) := by simp
+  rw [hswap] at hneg
+  linarith
+
+
 end CRPCRD.Omnidirectional
