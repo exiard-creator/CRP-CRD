@@ -5433,18 +5433,14 @@ theorem finiteQubitPerfectPairingSinglet_mem_middleWeightInfinitesimalInvariant
     finiteQubitLadderH_perfectPairingSinglet P⟩
 
 
-set_option maxHeartbeats 0 in
-set_option synthInstance.maxHeartbeats 400000 in
-
-/-- The noncrossing singlet family indexed by a finite set S is a
-basis of the middle-weight infinitesimal-invariant subspace whenever
-its prefix profiles are injective and its cardinality is Catalan.
-The hypotheses explicitly retain the two obligations not yet discharged
-for the concrete recursive Dyck-plan image: profile injectivity and
-Catalan cardinality of that image. The statement concerns the finite
-common kernel of E, F, and H, not the group-fixed subspace.
-UNVERIFIED: pending the user's Lean 4.19.0 / Mathlib 4.19.0 build. -/
-noncomputable def finiteQubitPerfectPairingSinglet_basis_of_catalan
+/-- The two conditions for the noncrossing singlet family indexed by
+a finite set S to be a basis of the middle-weight infinitesimal-invariant
+subspace: linear independence and spanning. The hypotheses explicitly
+retain the two obligations not yet discharged for the concrete recursive
+Dyck-plan image: profile injectivity and Catalan cardinality of that image.
+The statement concerns the finite common kernel of E, F, and H, not the
+group-fixed subspace. -/
+theorem finiteQubitPerfectPairingSinglet_basis_of_catalan
     {k : Nat} (hk : 0 < k)
     (S : Finset (FiniteQubitPerfectPairing k))
     (hnc : ∀ P ∈ S, finiteQubitPerfectPairingNoncrossing P)
@@ -5452,8 +5448,14 @@ noncomputable def finiteQubitPerfectPairingSinglet_basis_of_catalan
       (fun P : {P // P ∈ S} =>
         finiteQubitPerfectPairingDyckPrefixProfile P.1))
     (hcard : S.card = catalan k) :
-    Basis {P // P ∈ S} ℂ
-      (finiteQubitMiddleWeightInfinitesimalInvariantSubspace k) := by
+    (let v : {P // P ∈ S} →
+        finiteQubitMiddleWeightInfinitesimalInvariantSubspace k := fun P =>
+      ⟨⟨finiteQubitPerfectPairingSinglet P.1,
+          finiteQubitPerfectPairingSinglet_mem_middleWeight P.1⟩,
+        finiteQubitPerfectPairingSinglet_mem_middleWeightInfinitesimalInvariant
+          P.1⟩
+     LinearIndependent ℂ v ∧
+       Submodule.span ℂ (Set.range v) = ⊤) := by
   classical
   let v : {P // P ∈ S} →
       finiteQubitMiddleWeightInfinitesimalInvariantSubspace k := fun P =>
@@ -5481,7 +5483,7 @@ noncomputable def finiteQubitPerfectPairingSinglet_basis_of_catalan
         rw [finiteQubitDyckWordType_card]
       _ = Module.finrank ℂ (finiteQubitMiddleWeightInfinitesimalInvariantSubspace k) :=
         finiteQubitDyckWordType_card_eq_middleInvariant_finrank k hk)
-  exact Basis.mk hli (le_of_eq hspan.symm)
+  exact ⟨hli, hspan⟩
 
 
 end CRPCRD
