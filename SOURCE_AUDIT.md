@@ -9427,3 +9427,33 @@ Heisenberg composition identity itself.
 audit entry are pushed to `main`. Muse's Lean 4.19.0 /
 Mathlib 4.19.0 rebuild is pending. No local build or GitHub Actions
 were run.
+
+
+## 時刻依存 minorization を持つ有限非自律確率発展の指数収縮評価 (2026-12-27)
+
+Added `finiteStochasticEvolutionNonautonomousIterate_l1_exponential_contraction` to
+`CRPCRD/FiniteStochasticEvolution.lean`. The existing product-form
+finite-time contraction estimate is strengthened to an exponential
+bound
+`exp(-n * Σ_{r<m} ε_r)`. The minorization parameter may vary at
+every step; no uniform positive lower bound across time is assumed.
+
+**Assumptions:** finite state space `Fin n`; a sequence of
+column-stochastic kernels; for each time r, every kernel entry is at
+least `ε r > 0`, with `n * ε r ≤ 1); two normalized probability
+states; and a finite horizon m. This is a finite discrete-time
+statement. It makes no infinite-time convergence or continuous-time
+claim.
+
+**Duplicate check:** searched the exact declaration name and semantic
+variants for exponential L¹ contraction under time-varying finite
+minorization. The existing
+`finiteStochasticEvolutionNonautonomousIterate_l1_time_dependent_geometric_contraction`
+gives the product of stepwise factors, but no exponential-sum bound
+was found. The new theorem only packages that product into a sharper
+closed-form rate using `1 - x ≤ exp(-x)`; it does not replace the
+existing result.
+
+**UNVERIFIED:** code and this audit entry are being pushed to
+`main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
+No local build or GitHub Actions were run.
