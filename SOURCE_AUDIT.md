@@ -1,3 +1,19 @@
+## Finite weighted-graph off-diagonal coefficient (2026-12-26)
+
+The preceding finite graph locality addition is Muse-verified at
+commit `3fb1da7` for module
+`CRPCRD.FiniteGraphSchrodingerPropagation` (exit 0, zero errors).
+The newly added theorem
+`finiteWeightedGraphP123Hamiltonian_offDiagonal_eq_neg_kappa`
+makes the graph Hamiltonian's off-diagonal coefficient explicit:
+for distinct vertices it is exactly the negative real coupling
+`-G.kappa i j`. This is a finite algebraic identity within the
+weighted-graph model. It does not assert a continuum limit,
+infinite-dimensional evolution, or any additional paper-level
+classification. The new theorem is **UNVERIFIED** pending Muse's
+Lean 4.19.0 / Mathlib 4.19.0 build. No local build or GitHub
+Actions were run.
+
 ## Finite weighted-graph Hamiltonian locality (2026-12-26)
 
 A declaration-level audit of `FiniteGraphSchrodingerPropagation.lean`
@@ -11,15 +27,20 @@ Accordingly, the earlier remaining-gap entry for Propositions
 12.2–12.4 has been narrowed: the regular-lattice continuum scaling
 of Proposition 12.5 remains open.
 
-The selected new finite, self-contained result is
-`finiteWeightedGraphP123Hamiltonian_nonzero_implies_adjacent`.
-It packages the off-diagonal support condition in the forward
-direction: for distinct vertices, a nonzero Hamiltonian entry
-forces graph adjacency. This makes the one-edge locality condition
-available directly from the graph Hamiltonian rather than requiring
-users to manually reverse the existing zero-on-nonadjacent theorem.
-It is restricted to the finite weighted graph model and makes no
-continuum or infinite-dimensional claim. The new declaration is
+Muse confirmed commit `3fb1da7`, module
+`CRPCRD.FiniteGraphSchrodingerPropagation`, exit 0 with zero errors.
+This verifies the finite graph Hamiltonian locality declaration
+`finiteWeightedGraphP123Hamiltonian_nonzero_implies_adjacent` and
+the previously recorded finite graph propagation results for that
+module build.
+
+The next selected finite, self-contained result is
+`finiteWeightedGraphP123Hamiltonian_offDiagonal_eq_neg_kappa`.
+It states explicitly that for distinct vertices the Hamiltonian
+entry equals the negative real edge coupling. This exposes the
+off-diagonal coupling encoded by the finite weighted-graph
+Hamiltonian without adding assumptions or extending the result
+beyond the finite graph model. The new declaration is
 **UNVERIFIED** pending Muse's Lean 4.19.0 / Mathlib 4.19.0 build.
 No local build or GitHub Actions were run.
 
