@@ -1,3 +1,28 @@
+## Section 12: finite weighted-graph Dirichlet energy identity (2026-12-26)
+
+Added `finiteWeightedGraphP123LaplacianAction`,
+`finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy`, and
+`finiteWeightedGraphP123Laplacian_energy_nonneg` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For a finite
+undirected weighted graph with symmetric nonnegative couplings, the
+quadratic form of the positive-sign weighted graph Laplacian is exactly
+one half of the sum over ordered vertex pairs of
+`κᵢⱼ (xᵢ-xⱼ)^2`, and is therefore nonnegative.
+
+The proof uses symmetry to pair the two orientations of each edge and
+nonnegativity of each coupling. It does not require graph connectedness,
+strictly positive edge weights, or a spectral-gap assumption. This is a
+finite discrete Dirichlet-form result for the graph Laplacian already
+underlying the Hamiltonian in equation (133). It does not prove the
+regular-lattice continuum scaling limit in Proposition 12.5, identify
+the kernel without an additional connectedness premise, or establish a
+continuum PDE result.
+
+**UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0
+build is pending. No local build or GitHub Actions were run.
+
+---
+
 ## Proposition 9.6: finite accumulated anisotropic memory bound (2026-12-26)
 
 Added `anisotropicMemoryKernel_finite_accumulation_bound` to
