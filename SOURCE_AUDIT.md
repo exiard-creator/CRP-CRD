@@ -9396,3 +9396,34 @@ Changed the successful-membership branch from `simpa using` to
 **UNVERIFIED:** correction code commit `e388a6e`
 is pushed to `main`; awaiting Muse rebuild. No local build or GitHub
 Actions were run.
+
+## 有限 Kraus 測定の逐次合成に対する Heisenberg 描像の反変合成則 (2026-12-27)
+
+Added `finiteGeneralKrausInstrumentHeisenbergApply_compose` to
+`CRPCRD/FiniteGeneralKrausInstrument.lean`. For sequential finite
+instruments M then N, the Heisenberg map of the composite equals the
+Heisenberg map of M applied to the Heisenberg image under N. This is
+the order-reversing adjoint counterpart of the existing
+Schrödinger-picture composition theorem.
+
+**Assumptions:** finite outcome and Kraus-index types; two existing
+finite Kraus instruments M and N satisfying their completeness
+identities; arbitrary complex observable matrix Y. No positivity,
+Hermiticity, or normalization assumption is imposed on Y. The result
+is finite-dimensional and makes no infinite-dimensional or
+continuous-outcome claim.
+
+**Duplicate check:** searched the exact proposed name
+`finiteGeneralKrausInstrumentHeisenbergApply_compose` and semantic
+variants for the Heisenberg-picture composition law of sequential
+finite Kraus instruments. Existing
+`finiteGeneralKrausInstrumentApply_compose` proves the
+Schrödinger-picture order, and
+`finiteGeneralKrausInstrumentApply_trace_pairing` gives
+Schrödinger-Heisenberg trace duality, but no theorem states the
+Heisenberg composition identity itself.
+
+**UNVERIFIED:** implementation code commit `756999c` and this
+audit entry are pushed to `main`. Muse's Lean 4.19.0 /
+Mathlib 4.19.0 rebuild is pending. No local build or GitHub Actions
+were run.
