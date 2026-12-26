@@ -1,3 +1,23 @@
+## §9.1: 有限熱エネルギー減衰の等号条件 (2026-12-26)
+
+Added `finiteModeDirichletEnergy_heat_eq_iff_no_active_positive_mode`
+to `CRPCRD/FiniteSpectralSectors.lean`. It characterizes equality
+between two strictly ordered heat-evolution times: equality holds
+exactly when every coordinate has either zero spectral value or zero
+initial amplitude. Thus every initially active positive mode forces
+strict energy loss, while zero modes and inactive modes contribute
+nothing.
+
+**Assumptions:** finite coordinate set `Fin n`; positive damping
+`0 < κ`; strictly ordered times `t₁ < t₂`; and nonnegative
+spectral values. No uniform spectral gap or continuum limit is claimed.
+
+**UNVERIFIED:** code and this audit entry pushed to `main`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## §9: 有限熱発展の厳密なスペクトルエネルギー減衰 (2026-12-26)
 
 Added `finiteModeDirichletEnergy_heat_strict` to
@@ -13,9 +33,10 @@ active mode `i` with `0 < eigenvalue i` and `f i ≠ 0`.
 No uniform spectral gap, eigenvalue multiplicity assumption, or
 continuum limit is claimed.
 
-**UNVERIFIED:** code and this audit entry pushed to `main`;
-Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
-or GitHub Actions were run.
+**VERIFIED:** Muse confirmed
+`CRPCRD.FiniteSpectralSectors` at commit `0061e56`
+(exit 0, zero errors); Muse also reported that the full build succeeded.
+No local build or GitHub Actions were run.
 
 ---
 
