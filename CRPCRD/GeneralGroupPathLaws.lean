@@ -182,4 +182,56 @@ theorem groupClosedPathTransport_cancel_internal_spur
   · rw [groupPathEndpoint_cancel_internal_spur, hclosed]
   · exact groupPathTransport_cancel_internal_spur A hA start pre suffix next
 
+
+/-- Finite paths based at the same vertex are spur-equivalent when
+one can be obtained from the other by finitely many insertions or
+deletions of an edge immediately followed by its reverse. -/
+inductive FiniteGroupPathSpurEquiv (start : V) :
+    List V → List V → Prop where
+  | refl (vertices : List V) :
+      FiniteGroupPathSpurEquiv start vertices vertices
+  | insert (pre suffix : List V) (next : V) :
+      FiniteGroupPathSpurEquiv start (pre ++ suffix)
+        (pre ++ ([next, discretePathEndpoint start pre] ++ suffix))
+  | symm {first second : List V} :
+      FiniteGroupPathSpurEquiv start first second →
+      FiniteGroupPathSpurEquiv start second first
+  | trans {first middle last : List V} :
+      FiniteGroupPathSpurEquiv start first middle →
+      FiniteGroupPathSpurEquiv start middle last →
+      FiniteGroupPathSpurEquiv start first last
+
+/-- Any finite sequence of internal spur insertions and deletions
+preserves the endpoint of a finite group-valued path. -/
+theorem discretePathEndpoint_eq_of_spur_equiv
+    (start : V) {first second : List V}
+    (h : FiniteGroupPathSpurEquiv start first second) :
+    discretePathEndpoint start first =
+      discretePathEndpoint start second := by
+  induction h with
+  | refl vertices => rfl
+  | insert pre suffix next =>
+      exact (groupPathEndpoint_cancel_internal_spur
+        start pre suffix next).symm
+  | symm _ ih => exact ih.symm
+  | trans _ _ ih₁ ih₂ => exact ih₁.trans ih₂
+
+/-- Any finite sequence of internal spur insertions and deletions
+preserves ordered transport for a group-valued edge connection whose
+oppositely oriented edges carry inverse group elements. -/
+theorem groupPathTransport_eq_of_spur_equiv
+    (A : GroupEdgeTransport V G)
+    (hA : ∀ x y, A y x = (A x y)⁻¹)
+    (start : V) {first second : List V}
+    (h : FiniteGroupPathSpurEquiv start first second) :
+    groupPathTransport A start first =
+      groupPathTransport A start second := by
+  induction h with
+  | refl vertices => rfl
+  | insert pre suffix next =>
+      exact (groupPathTransport_cancel_internal_spur
+        A hA start pre suffix next).symm
+  | symm _ ih => exact ih.symm
+  | trans _ _ ih₁ ih₂ => exact ih₁.trans ih₂
+
 end CRPCRD.Omnidirectional
