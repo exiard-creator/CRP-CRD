@@ -871,13 +871,16 @@ theorem finiteStochasticKernelDetailedBalance_iff_backward_selfAdjoint
             apply Finset.sum_congr rfl
             intro j hj
             rw [hbal i j]
-      _ = ∑ i, π i * f i * (∑ j, K.weight j i * g j) := by
+      _ = ∑ i, ∑ j, (π i * f i) * (K.weight j i * g j) := by
             apply Finset.sum_congr rfl
             intro i hi
-            rw [← Finset.mul_sum]
             apply Finset.sum_congr rfl
             intro j hj
             ring
+      _ = ∑ i, π i * f i * (∑ j, K.weight j i * g j) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [Finset.mul_sum]
   · intro hself i j
     let f : Fin n → ℝ := fun k => if k = i then 1 else 0
     let g : Fin n → ℝ := fun k => if k = j then 1 else 0
@@ -886,7 +889,7 @@ theorem finiteStochasticKernelDetailedBalance_iff_backward_selfAdjoint
       (∑ k, π k * (∑ l, K.weight l k * f l) * g k) =
         (∑ k, π k * f k * (∑ l, K.weight l k * g l)) at h
     simp [f, g, Finset.sum_ite_eq', Finset.sum_ite_eq] at h
-    simpa [f, g] using h.symm
+    simpa [f, g] using h
 
 
 end CRPCRD.Omnidirectional
