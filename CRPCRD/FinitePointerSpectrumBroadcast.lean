@@ -434,6 +434,63 @@ theorem finiteSpectrumBroadcastDensity_coarseGrained_readout
             simp [hjk]
 
 
+/-- Joint coarse-grained readout consensus for arbitrary finite mixed
+spectrum-broadcast records. Every fragment measures the same selected
+branch event, and the product of their conditional event probabilities
+is exactly the indicator of membership in that event. Averaging over
+the normalized branch weights therefore returns the total weight of
+the selected branches.
+
+**Assumptions:** finite branch and fragment types, with at least one
+fragment; the existing nonnegative normalized branch weights;
+finite-dimensional trace-one mixed record states; and pairwise
+orthogonal self-adjoint idempotent support projectors with each record
+supported on its own projector. No purity, rank-one support, or
+completeness of the support projectors is assumed. -/
+theorem finiteSpectrumBroadcastDensity_coarseGrained_allFragmentConsensus
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R] [Nonempty R]
+    (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R)
+    (A : Finset K) :
+    (∑ k, (S.weight k : ℂ) *
+      ∏ r, Matrix.trace
+        (finiteSpectrumBroadcastDensityCoarseProjector S r A *
+          (S.record r k).matrix)) =
+      ∑ k ∈ A, (S.weight k : ℂ) := by
+  classical
+  have hproduct (k : K) :
+      (∏ r, Matrix.trace
+        (finiteSpectrumBroadcastDensityCoarseProjector S r A *
+          (S.record r k).matrix)) =
+        if k ∈ A then 1 else 0 := by
+    by_cases hk : k ∈ A
+    · simp only [if_pos hk]
+      apply Finset.prod_eq_one
+      intro r hr
+      simpa using
+        (finiteSpectrumBroadcastDensity_coarseGrained_readout S r A k)
+    · obtain ⟨r₀⟩ := ‹Nonempty R›
+      have hzero :
+          Matrix.trace
+            (finiteSpectrumBroadcastDensityCoarseProjector S r₀ A *
+              (S.record r₀ k).matrix) = 0 := by
+        simpa [hk] using
+          (finiteSpectrumBroadcastDensity_coarseGrained_readout S r₀ A k)
+      rw [Finset.prod_eq_zero (Finset.mem_univ r₀) hzero]
+      simp [hk]
+  calc
+    (∑ k, (S.weight k : ℂ) *
+        ∏ r, Matrix.trace
+          (finiteSpectrumBroadcastDensityCoarseProjector S r A *
+            (S.record r k).matrix)) =
+      ∑ k, (S.weight k : ℂ) * (if k ∈ A then 1 else 0) := by
+        apply Finset.sum_congr rfl
+        intro k hk
+        rw [hproduct k]
+    _ = ∑ k ∈ A, (S.weight k : ℂ) := by
+        simp [Finset.sum_filter]
+
+
 /-- Matrix entries of the global finite spectrum-broadcast state on
 the pointer system and all finite environment fragments. The matrix
 is block diagonal in the pointer label and each diagonal block is the
