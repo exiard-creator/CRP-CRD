@@ -25,7 +25,7 @@ was found. Existing
 prove nonincrease under a direct damping-margin condition, but do
 not conclude the gap-parameterized positive dissipation inequality.
 
-**UNVERIFIED:** code and this audit entry are pushed to `main`.
+**UNVERIFIED:** code commit `cc17dd4` (proof-scaling correction `dbf116e`) and this audit entry are pushed to `main`.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
 or GitHub Actions were run.
 
