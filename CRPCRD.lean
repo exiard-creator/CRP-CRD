@@ -155,6 +155,7 @@ import CRPCRD.FinitePureBranchingBroadcast
 import CRPCRD.FiniteGeneralPartialTrace
 import CRPCRD.FiniteFragmentwiseBroadcast
 import CRPCRD.PurePowerClosureAndFermatBoundary
+import CRPCRD.FiniteQuadraticFermatBoundary
 import CRPCRD.FiniteTensorCoordinates
 import CRPCRD.FiniteTensorCoordinateEquiv
 import CRPCRD.FiniteQubitPauliTensor
