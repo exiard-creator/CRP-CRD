@@ -5476,7 +5476,7 @@ noncomputable def finiteQubitPerfectPairingSinglet_basis_of_catalan
     finiteQubitPerfectPairingSinglet_linearIndependent_of_profiles_injective
       S hprofiles
   have hli : LinearIndependent ℂ v := by
-    apply (LinearMap.linearIndependent_iff incl hincl).2
+    apply (LinearMap.linearIndependent_iff incl hincl).mp
     simpa [v, incl, Function.comp_def,
       Submodule.subtype_apply] using hli0
   have hspan : Submodule.span ℂ (Set.range v) = ⊤ := by
