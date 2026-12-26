@@ -311,7 +311,8 @@ theorem finiteWeightedSampleKernel_strictlyPositive_iff {N : ℕ}
     have hcoeff :
         (fun i => (Real.sqrt (w.value i) : ℂ) * d i) = c := by
       funext i
-      simp [d, hroot i]
+      dsimp [d]
+      field_simp
     have hd : d ≠ 0 := by
       intro hzero
       apply hc
@@ -319,8 +320,8 @@ theorem finiteWeightedSampleKernel_strictlyPositive_iff {N : ℕ}
       have hi := congrFun hzero i
       calc
         c i = (Real.sqrt (w.value i) : ℂ) * d i := by
-          rw [hcoeff]
-          rfl
+          have := congrFun hcoeff i
+          simpa using this.symm
         _ = 0 := by rw [hi]; simp
     have hq := finiteWeightedSampleKernel_quadratic_eq K w d
     rw [hcoeff] at hq
