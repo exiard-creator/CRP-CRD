@@ -687,6 +687,7 @@ theorem finiteModeCoupling_implicitMidpoint_inner_eq
       _ = τ * (finiteModeCoupling V midX i +
           finiteModeCoupling V midY i) := by
             rw [hx i, hy i]
+            ring
       _ = τ * finiteModeCoupling V
           (fun j => midX j + midY j) i := by
             rw [hcouple_add]
