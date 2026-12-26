@@ -1463,7 +1463,8 @@ theorem finiteStochasticKernelDetailedBalance_invariantProbability_unique_of_con
               nlinarith [hb]
         _ = ρ.population i := hρfixed i
     dsimp [finiteStochasticKernelBackwardAction, f]
-    exact (eq_div_iff (ne_of_gt (hπ_pos i))).2 hbalance.symm
+    apply (eq_div_iff (ne_of_gt (hπ_pos i))).2
+    nlinarith [hbalance]
   have henergy :
       (∑ j, ∑ i, π j * K.weight i j * (f i - f j) ^ 2) = 0 := by
     have hid := finiteStochasticKernelDetailedBalance_dirichletForm_identity
@@ -1479,21 +1480,20 @@ theorem finiteStochasticKernelDetailedBalance_invariantProbability_unique_of_con
   have hedge {i j : Fin n} (hweight : 0 < K.weight i j) :
       f i = f j := by
     have hnonneg (a b : Fin n) :
-        0 ≤ π a * K.weight b a * (f b - f a) ^ 2 :=
+        0 ≤ π b * K.weight a b * (f a - f b) ^ 2 :=
       mul_nonneg
-        (mul_nonneg (le_of_lt (hπ_pos a)) (K.weight_nonneg b a))
+        (mul_nonneg (le_of_lt (hπ_pos b)) (K.weight_nonneg a b))
         (sq_nonneg _)
     have hle :
         π j * K.weight i j * (f i - f j) ^ 2 ≤ 0 := by
       calc
-        _ ≤ ∑ b, ∑ a, π a * K.weight b a * (f b - f a) ^ 2 := by
+        _ ≤ ∑ a, π j * K.weight a j * (f a - f j) ^ 2 := by
+          exact Finset.single_le_sum
+            (fun a ha => hnonneg a j) (Finset.mem_univ i)
+        _ ≤ ∑ b, ∑ a, π b * K.weight a b * (f a - f b) ^ 2 := by
           exact Finset.single_le_sum
             (fun b hb => Finset.sum_nonneg fun a ha => hnonneg a b)
-            (Finset.mem_univ i) |>.trans (by
-              apply Finset.single_le_sum
-              · intro a ha
-                exact hnonneg a i
-              · exact Finset.mem_univ j)
+            (Finset.mem_univ j)
         _ = 0 := henergy
     have hprod :
         π j * K.weight i j * (f i - f j) ^ 2 = 0 :=
@@ -1521,7 +1521,7 @@ theorem finiteStochasticKernelDetailedBalance_invariantProbability_unique_of_con
   have hρeq (i : Fin n) : ρ.population i = c * π i := by
     have hi := hc i
     dsimp [f] at hi
-    have := (eq_div_iff (ne_of_gt (hπ_pos i))).1 hi
+    have := (div_eq_iff (ne_of_gt (hπ_pos i))).1 hi
     nlinarith
   have hc_one : c = 1 := by
     have hsum : (∑ i, ρ.population i) = c * (∑ i, π i) := by
