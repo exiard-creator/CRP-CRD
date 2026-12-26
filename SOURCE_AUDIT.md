@@ -1,3 +1,36 @@
+## 有限制御相互作用における非Hermitianブロック作用素の保存 (2026-12-27)
+
+Added `finiteControlledInteraction_conservedBlockOperator` to
+`CRPCRD/FiniteControlledInteractionExponential.lean`. It proves
+the Heisenberg conservation identity for an arbitrary complex
+block-diagonal operator, removing the Hermiticity restriction on
+each block from the existing block-observable theorem.
+
+**Assumptions:** the existing finite controlled-interaction data
+(including its nonzero real `hbar`); an arbitrary family of finite
+complex square matrices `O i`; and sectorwise commutation
+`D.environment * O i = O i * D.environment`. No Hermiticity,
+normality, or positivity of the blocks is assumed. The Hamiltonian
+remains the existing finite Hermitian controlled-interaction
+Hamiltonian, and the result is finite-dimensional only.
+
+**Duplicate check:** before implementation, searched the exact
+proposed declaration name and semantic variants for conservation of
+arbitrary, potentially non-Hermitian block-diagonal operators under
+the finite controlled-interaction propagator. No equivalent
+declaration was found. The existing
+`finiteControlledInteraction_conservedBlockObservable` assumes
+Hermitian blocks; the generic
+`finiteHermitianHamiltonian_conservedObservable` also states a
+Hermiticity premise for its observable.
+
+**UNVERIFIED:** code commits `13432cf` and `5e47382`, and this
+audit entry, are pushed to `main`. Muse's Lean 4.19.0 /
+Mathlib 4.19.0 build is pending. No local build or GitHub Actions
+were run.
+
+---
+
 ## 有限時間幅にわたる強制 explicit-Euler 曲率エネルギー散逸の累積評価 (2026-12-27)
 
 Added `finiteCurvatureEnergy_explicitEuler_forced_iterated_dissipation` to
@@ -23,9 +56,9 @@ was found. Existing curvature-energy declarations establish
 one-step estimates only; the repository's finite holonomy and
 curvature modules do not state this accumulated energy inequality.
 
-**UNVERIFIED:** code commit `148b1d8` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
-pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed that audit commit `9553d6c`
+passed `CRPCRD.FiniteCurvatureEnergy` and the full repository build
+with exit 0 and zero errors.
 
 ---
 
