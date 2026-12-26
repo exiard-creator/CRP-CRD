@@ -4907,3 +4907,28 @@ the position--momentum uncertainty theorem remain unformalized.
 **UNVERIFIED:** the new finite no-simultaneous-sharpness declarations
 and this audit update await Muse's Lean 4.19.0 / Mathlib 4.19.0 build.
 No GitHub Actions were run.
+
+
+## Theorem 10.7: finite Gaussian-score equality (2026-12-26)
+
+Added `finitePositionVariance`,
+`finitePositionScoreCovariance`, and
+`finiteGaussianScore_fisher_equality` to
+`CRPCRD/FiniteFisherInformation.lean`. Under strict positivity of the
+finite weights and the explicit score-profile hypothesis
+`ρ' i = -λ * (x i - μ) * ρ i`, the theorem proves the exact identity
+`Covρ(x,ρ'/ρ)^2 = Varρ(x) * I_F(ρ)`. Thus the finite
+covariance--Fisher product is saturated by a linear centered score.
+
+**Scope:** this is the finite algebraic equality case corresponding to
+the Gaussian score condition. It does not claim that a finite-support
+density is a Gaussian on the real line, and it does not infer the
+continuum integration-by-parts relation
+`Covρ(x,ρ'/ρ) = -1`. Therefore it is not a finite proof of the
+full Kennard position--momentum inequality or of a discrete
+Cramér--Rao bound. Those require a separately stated finite
+difference/boundary structure; none has been silently added.
+
+**UNVERIFIED:** the new Lean declaration and documentation have been
+pushed to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
+No GitHub Actions were run.
