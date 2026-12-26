@@ -342,7 +342,35 @@ theorem finiteStochasticKernel_invariant_probability_unique
     finiteStochasticKernel_l1_zeroMass_strict_contraction
       K ε hε hlower hεmass
       (fun j => ρ.population j - σ.population j) hzero
-  rw [hρ, hσ] at hcontract
+  have hρi (i : Fin n) :
+      (∑ j, K.weight i j * ρ.population j) = ρ.population i := by
+    have h := congrArg (fun s : FiniteProbabilityState n => s.population i) hρ
+    simpa only [finiteStochasticEvolution] using h
+  have hσi (i : Fin n) :
+      (∑ j, K.weight i j * σ.population j) = σ.population i := by
+    have h := congrArg (fun s : FiniteProbabilityState n => s.population i) hσ
+    simpa only [finiteStochasticEvolution] using h
+  have heq :
+      (∑ i, |∑ j, K.weight i j *
+          (ρ.population j - σ.population j)|) =
+        ∑ j, |ρ.population j - σ.population j| := by
+    calc
+      (∑ i, |∑ j, K.weight i j *
+          (ρ.population j - σ.population j)|) =
+          ∑ i, |(∑ j, K.weight i j * ρ.population j) -
+            (∑ j, K.weight i j * σ.population j)| := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              rw [← Finset.sum_sub_distrib]
+              apply Finset.sum_congr rfl
+              intro j hj
+              ring
+      _ = ∑ i, |ρ.population i - σ.population i| := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [hρi i, hσi i]
+      _ = ∑ j, |ρ.population j - σ.population j| := rfl
+  rw [heq] at hcontract
   have hdist_nonneg :
       0 ≤ ∑ j, |ρ.population j - σ.population j| := by
     apply Finset.sum_nonneg
