@@ -8029,3 +8029,40 @@ or infinite-dimensional operator theorem is claimed.
 **UNVERIFIED:** code commit `0c75ded` and this audit entry are
 pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
 pending. No local build or GitHub Actions were run.
+
+
+## 有限 visibility-weighted ray 情報作用素の正定値性と横断被覆の同値 (2026-12-27)
+
+Added `finiteVisibilityRayInformation_positiveDefinite_iff_coverage` to
+`CRPCRD/FiniteMultiviewRayReconstruction.lean`. It proves the exact
+necessary-and-sufficient finite geometric criterion: the visibility-
+weighted information operator is strictly positive on every nonzero
+displacement exactly when every nonzero displacement has a nonzero
+transverse component in at least one view whose visibility is strictly
+positive. This upgrades the existing sufficient implication from
+coverage to positive definiteness to an equivalence, identifying the
+precise degeneracy condition rather than relying only on the
+two-nonparallel-ray sufficient test.
+
+**Assumptions:** a finite index type `Fin n`; unit ray directions;
+nonnegative visibility weights; and for each view a self-adjoint
+precision map strictly positive on its transverse plane. No uniform
+positive lower bound on visibility or precision is assumed. Views with
+zero visibility do not contribute. The result is finite-dimensional
+and concerns the information operator in Definition 6.3; it does not
+claim a continuous-camera or probabilistic marginalization theorem.
+
+**Duplicate check:** before implementation, searched the exact proposed
+name `finiteVisibilityRayInformation_positiveDefinite_iff_coverage`
+and semantic variants for equivalence between positive definiteness
+and transverse coverage of visibility-weighted ray families. No
+matching declaration was found. The existing
+`finiteVisibilityRayInformation_positiveDefinite` proves only the
+forward construction from coverage to positive definiteness, while
+`finiteVisibilityRayCoverage_of_two_nonparallel` gives only a
+sufficient geometric condition for coverage; neither proves the
+converse or the equivalence.
+
+**UNVERIFIED:** code commit `d5e7527` and this audit entry are pushed
+to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
+No local build or GitHub Actions were run.
