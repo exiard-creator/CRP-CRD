@@ -32,10 +32,15 @@ private theorem singletZQuarterTurnMatrix_mem :
     singletZQuarterTurnMatrix ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ := by
   apply Matrix.mem_specialUnitaryGroup_iff.mpr
   constructor
-  · ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [singletZQuarterTurnMatrix, Matrix.conjTranspose,
-        Matrix.mul_apply, Fin.sum_univ_succ]
+  · constructor
+    · ext i j
+      fin_cases i <;> fin_cases j <;>
+        simp [singletZQuarterTurnMatrix, Matrix.conjTranspose,
+          Matrix.mul_apply, Fin.sum_univ_succ]
+    · ext i j
+      fin_cases i <;> fin_cases j <;>
+        simp [singletZQuarterTurnMatrix, Matrix.conjTranspose,
+          Matrix.mul_apply, Fin.sum_univ_succ]
   · rw [Matrix.det_fin_two]
     simp [singletZQuarterTurnMatrix]
     ring
@@ -44,10 +49,15 @@ private theorem singletXHalfTurnMatrix_mem :
     singletXHalfTurnMatrix ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ := by
   apply Matrix.mem_specialUnitaryGroup_iff.mpr
   constructor
-  · ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [singletXHalfTurnMatrix, Matrix.conjTranspose,
-        Matrix.mul_apply, Fin.sum_univ_succ]
+  · constructor
+    · ext i j
+      fin_cases i <;> fin_cases j <;>
+        simp [singletXHalfTurnMatrix, Matrix.conjTranspose,
+          Matrix.mul_apply, Fin.sum_univ_succ]
+    · ext i j
+      fin_cases i <;> fin_cases j <;>
+        simp [singletXHalfTurnMatrix, Matrix.conjTranspose,
+          Matrix.mul_apply, Fin.sum_univ_succ]
   · rw [Matrix.det_fin_two]
     simp [singletXHalfTurnMatrix]
     ring
@@ -89,7 +99,9 @@ theorem finiteTwoQubitSU2_invariant_normalized_unique
     rw [finiteTwoQubitDiagonalSU2Action_apply] at h
     simp [singletZQuarterTurn, singletZQuarterTurnMatrix,
       Fin.sum_univ_succ] at h
-    have h' : (2 : ℂ) * ψ (0, 0) = 0 := by
+    have hcoord : (0 : Fin 2 × Fin 2) = (0, 0) := rfl
+    rw [hcoord] at h
+    have h' : (4 : ℂ) * ψ (0, 0) = 0 := by
       linear_combination h
     exact (mul_eq_zero.mp h').resolve_left (by norm_num)
   have h11 : ψ (1, 1) = 0 := by
@@ -97,7 +109,9 @@ theorem finiteTwoQubitSU2_invariant_normalized_unique
     rw [finiteTwoQubitDiagonalSU2Action_apply] at h
     simp [singletZQuarterTurn, singletZQuarterTurnMatrix,
       Fin.sum_univ_succ] at h
-    have h' : (2 : ℂ) * ψ (1, 1) = 0 := by
+    have hcoord : (1 : Fin 2 × Fin 2) = (1, 1) := rfl
+    rw [hcoord] at h
+    have h' : (4 : ℂ) * ψ (1, 1) = 0 := by
       linear_combination h
     exact (mul_eq_zero.mp h').resolve_left (by norm_num)
   have h10 : ψ (1, 0) = -ψ (0, 1) := by
@@ -109,8 +123,8 @@ theorem finiteTwoQubitSU2_invariant_normalized_unique
   have hNorm' :
       Complex.normSq (ψ (0, 1)) +
         Complex.normSq (ψ (1, 0)) = 1 := by
-    rw [Fintype.sum_prod_type] at hNorm
-    simpa [h00, h11] using hNorm
+    simpa [Fintype.sum_prod_type, Fin.sum_univ_succ, h00, h11]
+      using hNorm
   have hCoeff :
       2 * Complex.normSq (ψ (0, 1)) = 1 := by
     rw [h10, Complex.normSq_neg] at hNorm'
