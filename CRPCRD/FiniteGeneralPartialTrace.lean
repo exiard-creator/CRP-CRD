@@ -59,6 +59,17 @@ theorem finiteGeneralPartialTraceRight_trace
     Fintype.sum_prod_type]
 
 
+/-- The finite partial trace preserves the adjoint operation.
+Equivalently, it sends Hermitian matrices to Hermitian matrices. This
+holds for arbitrary complex matrices, without positivity or
+normalization assumptions. -/
+theorem finiteGeneralPartialTraceRight_conjTranspose
+    (M : Matrix (A × D) (A × D) ℂ) :
+    finiteGeneralPartialTraceRight Mᴴ =
+      (finiteGeneralPartialTraceRight M)ᴴ := by
+  ext a b
+  simp [finiteGeneralPartialTraceRight, Matrix.conjTranspose_apply]
+
 /-- Partial trace over a finite factor preserves positive
 semidefiniteness. The quadratic form is the finite sum of the
 quadratic forms of the vectors supported on each discarded
