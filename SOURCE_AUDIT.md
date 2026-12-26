@@ -1,3 +1,32 @@
+## 有限重み付きグラフ resolvent の L² 入力摂動安定性 (2026-12-27)
+
+Added `finiteWeightedGraphP123Laplacian_resolvent_l2_difference_bound`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For two
+candidate solutions x and y of the same shifted graph resolvent with
+sources f and g, respectively, the theorem proves
+`c² Σᵢ (xᵢ-yᵢ)² ≤ Σᵢ (fᵢ-gᵢ)²`. Thus the solution map is
+quantitatively 1/c-Lipschitz in the finite Euclidean norm, whenever
+the two solutions are given.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted-graph structure; a common shift `c > 0`;
+real-valued fields x, y, f, and g; and both explicit coordinatewise
+resolvent equations. No connectedness, uniform positive edge-weight
+lower bound, or separate existence premise is required. The result
+is conditional on the two candidate solutions.
+
+**Duplicate check:** searched the exact proposed declaration name
+and semantic variants for L² stability of the difference of two
+finite graph resolvent solutions under source perturbation. No
+matching theorem was found. The existing single-solution L² bound
+does not state this two-source perturbation estimate.
+
+**UNVERIFIED:** code commit `ceb2642` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
+pending. No local build or GitHub Actions were run.
+
+---
+
 ## 任意の有限完全ペアリング singlet の厳密な support 条件 (2026-12-27)
 
 Added `finiteQubitPerfectPairingSinglet_ne_zero_iff` to
