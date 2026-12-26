@@ -1837,4 +1837,54 @@ theorem finiteWeightedGraphP123SchrodingerPropagator_entry_bound
     D H hlocal t hbar M hhbar (by simpa [H] using hM) i j
   simpa [H] using hbound
 
+
+/-- A finite Poincare-type coercivity estimate on the mean-zero
+subspace of a complete weighted graph. A uniform positive lower
+bound on every off-diagonal coupling forces the graph Laplacian
+quadratic form to control the Euclidean squared norm of every
+mean-zero real field. The constant is deliberately conservative;
+no sharp spectral-gap claim is made. -/
+theorem finiteWeightedGraphP123Laplacian_meanZero_coercivity
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (κ₀ : ℝ) (hκ₀ : 0 < κ₀)
+    (hmin : ∀ i j : Fin n, i ≠ j → κ₀ ≤ G.kappa i j)
+    (x : Fin n → ℝ)
+    (hmean : (∑ i, x i) = 0) :
+    (κ₀ / 2) * (∑ i, (x i) ^ 2) ≤
+      ∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i := by
+  classical
+  let a : Fin n := ⟨0, Nat.zero_lt_of_lt (Nat.zero_lt_succ _)⟩
+  have hanchor :
+      (∑ i, (x i) ^ 2) ≤ ∑ i, (x i - x a) ^ 2 := by
+    have hexpand :
+        (∑ i, (x i - x a) ^ 2) =
+          (∑ i, (x i) ^ 2) +
+            (n : ℝ) * (x a) ^ 2 -
+              2 * x a * (∑ i, x i) := by
+      calc
+        (∑ i, (x i - x a) ^ 2) =
+            ∑ i, ((x i) ^ 2 - 2 * x i * x a + (x a) ^ 2) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              ring
+        _ = (∑ i, (x i) ^ 2) -
+              2 * x a * (∑ i, x i) +
+              (n : ℝ) * (x a) ^ 2 := by
+              rw [Finset.sum_sub_distrib, Finset.sum_add_distrib]
+              rw [← Finset.mul_sum]
+              simp [Finset.sum_const, Fintype.card_fin]
+              ring
+        _ = (∑ i, (x i) ^ 2) +
+              (n : ℝ) * (x a) ^ 2 -
+              2 * x a * (∑ i, x i) := by ring
+    rw [hexpand, hmean]
+    have hn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg _
+    nlinarith [sq_nonneg (x a)]
+  have hpinned :=
+    finiteWeightedGraphP123Laplacian_pinned_coercivity
+      G κ₀ hκ₀ hmin x a
+  exact le_trans
+    (mul_le_mul_of_nonneg_left hanchor (by positivity))
+    hpinned
+
 end CRPCRD
