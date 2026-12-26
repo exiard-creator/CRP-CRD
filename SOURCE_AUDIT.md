@@ -6421,3 +6421,28 @@ is claimed.
 **UNVERIFIED:** code and this audit entry pushed to `main`;
 Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
 or GitHub Actions were run.
+
+
+## §8: sequential finite Kraus outcome probability marginalization (2026-12-26)
+
+Added `finiteGeneralKrausInstrumentSequentialOutcomeProbability_marginal`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. For two sequential
+finite instruments, summing the joint probabilities over every
+second-stage outcome recovers the probability of the selected
+first-stage outcome. The identity is stated for the original
+unnormalized first-stage branch, so it remains valid even when that
+branch has zero probability; no conditional-state division is used.
+
+**Assumptions:** both instruments satisfy their existing finite
+Kraus-completeness identities; outcome and Kraus-index types are finite
+with decidable equality; the input is an existing finite density state.
+No full-rank, nonzero-branch, or additional normalization assumption
+is added.
+
+**Scope:** finite-dimensional sequential instruments and discrete
+outcome marginalization only. No continuous-outcome or
+infinite-dimensional instrument theorem is claimed.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
