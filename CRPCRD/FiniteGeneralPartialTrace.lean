@@ -154,8 +154,13 @@ theorem finiteGeneralPartialTraceRight_bimodule
   simp only [finiteGeneralPartialTraceRight,
     finiteGeneralPartialTraceRight_lift, Matrix.mul_apply,
     Finset.mul_sum, Finset.sum_mul, mul_assoc,
+    Fintype.sum_prod_type,
     Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ,
-    ↓reduceIte]
+    ↓reduceIte, mul_ite, ite_mul, zero_mul, mul_zero]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro x _
+  rw [Finset.sum_comm]
 
 
 end
