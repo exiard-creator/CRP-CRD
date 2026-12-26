@@ -114,6 +114,20 @@ theorem groupClosedPathTransport_gauge_conjugate
   rw [groupPathTransport_gauge_covariant, hclosed]
 
 
+/-- Inserting an immediately reversed edge pair at the endpoint
+of a finite path leaves its ordered transport unchanged. -/
+theorem groupPathTransport_cancel_endpoint_spur_core
+    (A : GroupEdgeTransport V G)
+    (hA : ∀ x y, A y x = (A x y)⁻¹)
+    (start : V) (vertices : List V) (next : V) :
+    groupPathTransport A start
+      (vertices ++ [next, discretePathEndpoint start vertices]) =
+        groupPathTransport A start vertices := by
+  rw [groupPathTransport_append]
+  simp only [groupPathTransport]
+  rw [hA (discretePathEndpoint start vertices) next]
+  group
+
 /-- In a group-valued finite path, inserting an edge immediately
 followed by its inverse at an internal vertex leaves the ordered
 transport unchanged. -/
@@ -126,10 +140,10 @@ theorem groupPathTransport_cancel_internal_spur
         ([next, discretePathEndpoint start pathPrefix] ++ suffix)) =
       groupPathTransport A start (pathPrefix ++ suffix) := by
   let pivot := discretePathEndpoint start pathPrefix
-  have hspur : groupPathTransport A pivot [next, pivot] = 1 := by
-    simp only [groupPathTransport]
-    rw [hA pivot next]
-    simp
+  have hassoc :
+      pathPrefix ++ ([next, pivot] ++ suffix) =
+        (pathPrefix ++ [next, pivot]) ++ suffix := by
+    rw [← List.append_assoc]
   have hend : discretePathEndpoint pivot [next, pivot] = pivot := by
     simp [discretePathEndpoint]
   calc
@@ -139,16 +153,12 @@ theorem groupPathTransport_cancel_internal_spur
           (discretePathEndpoint start (pathPrefix ++ [next, pivot]))
           suffix *
           groupPathTransport A start (pathPrefix ++ [next, pivot]) := by
-            rw [groupPathTransport_append]
-    _ = groupPathTransport A pivot suffix *
-          (groupPathTransport A pivot [next, pivot] *
-            groupPathTransport A start pathPrefix) := by
-          rw [discretePathEndpoint_append, hend,
-            groupPathTransport_append]
+            rw [hassoc, groupPathTransport_append]
     _ = groupPathTransport A pivot suffix *
           groupPathTransport A start pathPrefix := by
-          rw [hspur]
-          simp
+          rw [discretePathEndpoint_append, hend,
+            groupPathTransport_cancel_endpoint_spur_core
+              A hA start pathPrefix next]
     _ = groupPathTransport A start (pathPrefix ++ suffix) := by
           rw [groupPathTransport_append]
 
