@@ -317,7 +317,7 @@ theorem alternatingPairFactorN_existsUnique_of_diagonal_zero
   have hskew : ∀ u v, R u v = -R v u := by
     intro u v
     have h := hzero (u + v)
-    simp only [map_add] at h
+    simp only [map_add, LinearMap.add_apply] at h
     rw [hzero u, hzero v] at h
     have hsum : R u v + R v u = 0 := by
       simpa [add_assoc, add_comm, add_left_comm] using h.symm
