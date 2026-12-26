@@ -677,6 +677,7 @@ theorem finiteGeneralKrausInstrumentSelectiveApply_compose
   unfold finiteGeneralKrausInstrumentSelectiveApply
     finiteGeneralKrausInstrumentCompose
   simp only [Fintype.sum_prod_type]
+  rw [Finset.sum_comm]
   calc
     (∑ b, ∑ a,
         (N.operators j b * M.operators k a) * X *
