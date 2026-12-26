@@ -88,8 +88,11 @@ theorem finiteQubitPauliDirection_existsUnique
     ext i j
     fin_cases i <;> fin_cases j
     · simp [finitePauliDirectionMatrix, a, h00_eq, p]
-    · simp [finitePauliDirectionMatrix, a, z]
-    · simp [finitePauliDirectionMatrix, a, z, h10_eq]
+    · apply Complex.ext <;>
+        simp [finitePauliDirectionMatrix, a, z, Complex.mul_re, Complex.mul_im]
+    · apply Complex.ext <;>
+        simp [finitePauliDirectionMatrix, a, z, h10_eq,
+          Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im]
     · simp [finitePauliDirectionMatrix, a, h11_eq, p]
 
   refine ⟨a, ⟨hUnit, hMatrix⟩, ?_⟩
