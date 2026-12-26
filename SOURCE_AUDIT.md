@@ -2,7 +2,7 @@
 
 Added `CRPCRD/FiniteProposition20_2SevenDimensional.lean` and imported
 it from `CRPCRD.lean`. The theorem applies the existing finite
-alternating-bilinear return obstruction at (n=7), under equivariance
+alternating-bilinear return obstruction at dimension seven, under equivariance
 for every coordinate-plane quarter-turn, and combines it with the
 five-form Hodge-degree calculation. The finite theorem concludes that
 the return map is zero and that the Hodge complement of a two-form is
