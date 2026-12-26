@@ -1,3 +1,28 @@
+## Theorem 24.1 finite discrete gauge-covariance clause (2026-12-26)
+
+Added `finiteTheorem24_1_gauge_covariance_package` to
+`CRPCRD/FiniteTheorem24_1DiscretePackage.lean` for conclusion (c).
+For a finite vertex set, arbitrary complex vertex fields, a real link
+connection, and an arbitrary real vertex phase, the discrete
+link-covariant difference transforms by the phase at its target vertex.
+The oriented real/imaginary wedge of two such transformed differences
+is invariant. The unit-modulus property is derived from the defined
+complex exponential phase; it is not introduced as an extra premise.
+
+This is the finite link-variable analogue of the two covariance
+statements in conclusion (c). The wedge is a scalar oriented-area
+analogue, not the manifold-valued Hodge expression
+`⋆[Re(D_A ψ) ∧ Im(D_A ψ)]`; no continuum differential form or Hodge
+star is claimed. The only model restriction is finiteness of the vertex
+type for this finite discrete package. The original theorem's smooth
+manifold assumptions are not asserted to follow from this finite model.
+
+**UNVERIFIED:** the new theorem and its import dependencies have not
+yet been checked by the Lean 4.19.0 / Mathlib 4.19.0 build. No local
+build or GitHub Actions were run.
+
+---
+
 ## Theorem 24.1 finite-coordinate complex-structure clause (2026-12-26)
 
 Added `finiteTheorem24_1_complex_structure_package` to
