@@ -1700,6 +1700,43 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_total_mass
       rw [Finset.mul_sum]
     _ = ∑ i, f i := hsum
 
+/-- Total weighted-mass balance for the finite Schrödinger resolvent.
+Summing the coordinate equations cancels the symmetric graph
+Laplacian. With a nonconstant on-site potential, the conserved
+balance is the sum of (c + Vᵢ)xᵢ, rather than c times the unweighted
+total mass. No sign or connectedness assumption is needed. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_total_mass
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : ℝ) (x f : Fin n → ℝ)
+    (hsolve : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i) :
+    (∑ i, (c + G.potential i) * x i) = ∑ i, f i := by
+  have hL :
+      (∑ i, finiteWeightedGraphP123LaplacianAction G x i) = 0 := by
+    have hbilin :=
+      finiteWeightedGraphP123Laplacian_bilinear_eq_half_edge_energy
+        G (fun _ => (1 : ℝ)) x
+    simpa using hbilin
+  have hsum :
+      (∑ i,
+        ((c + G.potential i) * x i +
+          finiteWeightedGraphP123LaplacianAction G x i)) =
+        ∑ i, f i := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    calc
+      (c + G.potential i) * x i +
+          finiteWeightedGraphP123LaplacianAction G x i =
+        c * x i +
+          (G.potential i * x i +
+            finiteWeightedGraphP123LaplacianAction G x i) := by ring
+      _ = f i := hsolve i
+  rw [Finset.sum_add_distrib, hL, add_zero] at hsum
+  exact hsum
+
+
 /-- A quantitative pinned Poincare estimate for a complete finite
 weighted graph. If every off-diagonal coupling is bounded below by
 a common positive constant, then the Dirichlet energy controls the
