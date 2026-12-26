@@ -52,8 +52,9 @@ theorem finiteGeneralPartialTraceRight_trace
     (M : Matrix (A × D) (A × D) ℂ) :
     Matrix.trace (finiteGeneralPartialTraceRight M) =
       Matrix.trace M := by
-  simp [Matrix.trace, finiteGeneralPartialTraceRight,
-    Fintype.sum_prod_type, Finset.sum_comm]
+  simp only [Matrix.trace, Matrix.diag, finiteGeneralPartialTraceRight,
+    Fintype.sum_prod_type]
+  rw [Finset.sum_comm]
 
 end
 
