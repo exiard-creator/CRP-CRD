@@ -77,10 +77,11 @@ theorem finiteMultiBranchApparatusOverlap_posSemidef
       (fun k l => finiteMultiBranchApparatusOverlap A k l) := by
   classical
   let C : Matrix E K ℂ := fun x k => star (A k x)
-  have hC : Matrix.PosSemidef (Cᴴ * C) :=
+  have hC : Matrix.PosSemidef (C.conjTranspose * C) :=
     Matrix.posSemidef_conjTranspose_mul_self C
   have hEq :
-      (fun k l => finiteMultiBranchApparatusOverlap A k l) = Cᴴ * C := by
+      (fun k l => finiteMultiBranchApparatusOverlap A k l) =
+        C.conjTranspose * C := by
     ext k l
     simp [finiteMultiBranchApparatusOverlap, C, Matrix.mul_apply,
       Matrix.conjTranspose_apply]
