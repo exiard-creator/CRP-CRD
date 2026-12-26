@@ -137,10 +137,24 @@ theorem finiteQubitPauliX_mul_Y
       fun x => Complex.I * finiteQubitPauliZ site ψ x := by
   funext x
   by_cases h : x site
-  · simp [finiteQubitPauliX, finiteQubitPauliY,
-      finiteQubitPauliZ, h, Function.update_self]
-  · simp [finiteQubitPauliX, finiteQubitPauliY,
-      finiteQubitPauliZ, h, Function.update_self]
+  · have hupdate : Function.update x site true = x := by
+      funext j
+      by_cases hj : j = site
+      · subst j
+        simp [Function.update_apply, h]
+      · simp [Function.update_apply, hj, hj.symm]
+    simp [finiteQubitPauliX, finiteQubitPauliY,
+      finiteQubitPauliZ, h, hupdate, Function.update_self,
+      Complex.I_mul_I]
+  · have hupdate : Function.update x site false = x := by
+      funext j
+      by_cases hj : j = site
+      · subst j
+        simp [Function.update_apply, h]
+      · simp [Function.update_apply, hj, hj.symm]
+    simp [finiteQubitPauliX, finiteQubitPauliY,
+      finiteQubitPauliZ, h, hupdate, Function.update_self,
+      Complex.I_mul_I]
 
 /-- The ordered product Y Z at one site is i X. -/
 theorem finiteQubitPauliY_mul_Z
@@ -149,10 +163,24 @@ theorem finiteQubitPauliY_mul_Z
       fun x => Complex.I * finiteQubitPauliX site ψ x := by
   funext x
   by_cases h : x site
-  · simp [finiteQubitPauliX, finiteQubitPauliY,
-      finiteQubitPauliZ, h, Function.update_self]
-  · simp [finiteQubitPauliX, finiteQubitPauliY,
-      finiteQubitPauliZ, h, Function.update_self]
+  · have hupdate : Function.update x site true = x := by
+      funext j
+      by_cases hj : j = site
+      · subst j
+        simp [Function.update_apply, h]
+      · simp [Function.update_apply, hj, hj.symm]
+    simp [finiteQubitPauliX, finiteQubitPauliY,
+      finiteQubitPauliZ, h, hupdate, Function.update_self,
+      Complex.I_mul_I]
+  · have hupdate : Function.update x site false = x := by
+      funext j
+      by_cases hj : j = site
+      · subst j
+        simp [Function.update_apply, h]
+      · simp [Function.update_apply, hj, hj.symm]
+    simp [finiteQubitPauliX, finiteQubitPauliY,
+      finiteQubitPauliZ, h, hupdate, Function.update_self,
+      Complex.I_mul_I]
 
 /-- The ordered product Z X at one site is i Y. -/
 theorem finiteQubitPauliZ_mul_X
@@ -161,9 +189,23 @@ theorem finiteQubitPauliZ_mul_X
       fun x => Complex.I * finiteQubitPauliY site ψ x := by
   funext x
   by_cases h : x site
-  · simp [finiteQubitPauliX, finiteQubitPauliY,
-      finiteQubitPauliZ, h, Function.update_self]
-  · simp [finiteQubitPauliX, finiteQubitPauliY,
-      finiteQubitPauliZ, h, Function.update_self]
+  · have hupdate : Function.update x site true = x := by
+      funext j
+      by_cases hj : j = site
+      · subst j
+        simp [Function.update_apply, h]
+      · simp [Function.update_apply, hj, hj.symm]
+    simp [finiteQubitPauliX, finiteQubitPauliY,
+      finiteQubitPauliZ, h, hupdate, Function.update_self,
+      Complex.I_mul_I]
+  · have hupdate : Function.update x site false = x := by
+      funext j
+      by_cases hj : j = site
+      · subst j
+        simp [Function.update_apply, h]
+      · simp [Function.update_apply, hj, hj.symm]
+    simp [finiteQubitPauliX, finiteQubitPauliY,
+      finiteQubitPauliZ, h, hupdate, Function.update_self,
+      Complex.I_mul_I]
 
 end CRPCRD
