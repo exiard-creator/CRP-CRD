@@ -1311,6 +1311,59 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_unique
   funext i
   linarith [hxy i, hyx i]
 
+/-- Exact energy balance for a solution of the shifted finite
+weighted-graph resolvent equation. Pairing the equation
+(c I + L)x = f with x gives the mass term c‖x‖² plus the
+nonnegative Dirichlet edge energy, exactly equal to the source pairing.
+No sign assumption on c or f is needed for this identity. -/
+theorem finiteWeightedGraphP123Laplacian_resolvent_energy_identity
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : ℝ) (x f : Fin n → ℝ)
+    (hsolve : ∀ i,
+      c * x i + finiteWeightedGraphP123LaplacianAction G x i = f i) :
+    c * (∑ i, (x i) ^ 2) +
+        (1 / 2 : ℝ) * ∑ i, ∑ j,
+          G.kappa i j * (x i - x j) ^ 2 =
+      ∑ i, x i * f i := by
+  have hmass :
+      (∑ i, x i * (c * x i)) =
+        c * (∑ i, (x i) ^ 2) := by
+    calc
+      (∑ i, x i * (c * x i)) =
+          ∑ i, c * (x i) ^ 2 := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+      _ = c * (∑ i, (x i) ^ 2) := by
+            rw [← Finset.mul_sum]
+  have hsplit :
+      (∑ i, x i *
+          (c * x i + finiteWeightedGraphP123LaplacianAction G x i)) =
+        (∑ i, x i * (c * x i)) +
+          (∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i) := by
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro i hi
+    ring
+  have hsource :
+      (∑ i, x i *
+          (c * x i + finiteWeightedGraphP123LaplacianAction G x i)) =
+        ∑ i, x i * f i := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [hsolve i]
+  calc
+    c * (∑ i, (x i) ^ 2) +
+        (1 / 2 : ℝ) * ∑ i, ∑ j,
+          G.kappa i j * (x i - x j) ^ 2
+        =
+      (∑ i, x i * (c * x i)) +
+        (∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i) := by
+          rw [hmass,
+            finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy]
+    _ = ∑ i, x i * f i := by
+          rw [← hsplit, hsource]
+
 /-- A quantitative pinned Poincare estimate for a complete finite
 weighted graph. If every off-diagonal coupling is bounded below by
 a common positive constant, then the Dirichlet energy controls the
