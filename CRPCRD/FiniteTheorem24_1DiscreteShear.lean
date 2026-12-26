@@ -1,5 +1,7 @@
 import Mathlib
 
+noncomputable section
+
 /-!
 # Finite Boolean-cube product rule and current-curl shear identity
 
@@ -264,3 +266,5 @@ theorem finiteTheorem24_1_discrete_current_curl_shear
       ring
 
 end CRPCRD
+
+end
