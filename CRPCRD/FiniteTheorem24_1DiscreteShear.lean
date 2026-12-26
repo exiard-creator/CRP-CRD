@@ -167,6 +167,16 @@ theorem finiteShearCurl_densityProduct
 def finiteShearScale (c : ℝ) (F : FiniteShearVector) : FiniteShearVector :=
   (fun p => c * F.1 p, fun p => c * F.2.1 p, fun p => c * F.2.2 p)
 
+/-- Discrete gauge-invariant phase-flow field dS/hbar - A,
+formed from the three finite coordinate differences and a real
+three-component link-potential field A. -/
+def finiteTheorem24_1DiscretePhaseFlow
+    (S : FiniteShearGrid → ℝ) (A : FiniteShearVector) (hbar : ℝ) :
+    FiniteShearVector :=
+  (fun p => hbar⁻¹ * finiteShearDx S p - A.1 p,
+    fun p => hbar⁻¹ * finiteShearDy S p - A.2.1 p,
+    fun p => hbar⁻¹ * finiteShearDz S p - A.2.2 p)
+
 /-- Finite covariant current j = rho v / m. Here v is the
 discrete gauge-invariant phase-flow input; no continuum derivative
 or field equation is assumed. -/
