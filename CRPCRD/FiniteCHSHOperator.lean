@@ -255,15 +255,16 @@ theorem finiteCHSHOperator_norm_le_two_sqrt_two
             finiteOperatorCommutator B₀ B₁‖ := norm_sub_le _ _
       _ ≤ 4 + 4 := by
         have hfour : ‖(4 : R) * (1 : R)‖ ≤ 4 := by
+          have h : (4 : R) * (1 : R) = 1 + 1 + 1 + 1 := by norm_num
+          rw [h]
           calc
-            ‖(4 : R) * (1 : R)‖ = ‖(4 : R)‖ * ‖(1 : R)‖ := norm_mul _ _
-            _ ≤ 4 * 1 := by
-              apply mul_le_mul
-              · exact norm_num_le
-              · exact hnorm_one
-              · exact norm_nonneg _
-              · norm_num
-            _ = 4 := by norm_num
+            ‖(1 : R) + 1 + 1 + 1‖ ≤
+                ‖(1 : R)‖ + ‖(1 : R)‖ + ‖(1 : R)‖ + ‖(1 : R)‖ := by
+              exact (norm_add_le _ _).trans
+                (add_le_add_right
+                  ((norm_add_le _ _).trans
+                    (add_le_add_right (norm_add_le _ _) _)) _)
+            _ ≤ 4 := by linarith [hnorm_one]
         exact add_le_add hfour hcommProduct
       _ = 8 := by norm_num
   have hsqrt : (2 * Real.sqrt 2) ^ 2 = 8 := by
