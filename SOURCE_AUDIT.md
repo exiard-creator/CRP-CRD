@@ -1,3 +1,24 @@
+## §9: 有限熱発展の厳密なスペクトルエネルギー減衰 (2026-12-26)
+
+Added `finiteModeDirichletEnergy_heat_strict` to
+`CRPCRD/FiniteSpectralSectors.lean`. It strengthens the existing
+nonincreasing-energy estimate: if at least one mode has a strictly
+positive spectral value and a nonzero initial coefficient, then
+positive damping makes the total finite spectral Dirichlet energy
+strictly smaller at every strictly later time.
+
+**Assumptions:** finite coordinate set `Fin n`; positive damping
+`0 < κ`; nonnegative spectral values; `t₁ < t₂`; and an explicit
+active mode `i` with `0 < eigenvalue i` and `f i ≠ 0`.
+No uniform spectral gap, eigenvalue multiplicity assumption, or
+continuum limit is claimed.
+
+**UNVERIFIED:** code and this audit entry pushed to `main`;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## §9.4: 有限 implicit-midpoint 更新の線形保存量 (2026-12-26)
 
 Added `finiteModeCoupling_implicitMidpoint_linear_invariant`
