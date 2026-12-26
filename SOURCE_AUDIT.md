@@ -1,3 +1,30 @@
+## 有限 Fisher 情報の消失条件 (2026-12-27)
+
+Added `finiteAmplitudeFisherInformation_eq_zero_iff` to
+`CRPCRD/FiniteFisherInformation.lean`. For strictly positive finite
+density weights, the amplitude Fisher information
+`Σᵢ (ρ'ᵢ)²/ρᵢ` is zero if and only if every coordinate derivative
+`ρ'ᵢ` is zero. The result characterizes exactly when the finite
+amplitude contribution to the momentum-variance decomposition
+vanishes; it excludes cancellation because each summand is
+nonnegative.
+
+**Assumptions:** finite index type `Fin n`; real-valued density
+weights and derivative; and strict pointwise positivity
+`0 < ρ i`. No normalization of the weights is required.
+
+**Duplicate check:** searched the exact declaration name and
+semantic variants for vanishing/zero Fisher information on finite
+positive weights. The module previously contained only nonnegativity,
+the variance decomposition, and covariance bounds; no equivalent
+zero-characterization theorem was found.
+
+**UNVERIFIED:** code commit `9c24375` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
+pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限 Schrödinger resolvent の厳密エネルギー収支 (2026-12-27)
 
 Added `finiteWeightedGraphP123Schrodinger_resolvent_energy_identity`
@@ -26,9 +53,9 @@ not substitute the resolvent equation or express the result as a
 source pairing. No equivalent resolvent energy-balance declaration
 was found.
 
-**UNVERIFIED:** code and this audit entry are pushed to `main`;
-Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
-or GitHub Actions were run.
+**VERIFIED:** Muse confirmed code commit `9ee9158`; the target
+module and full repository build succeeded (Lean 4.19.0 / Mathlib 4.19.0,
+exit 0, zero errors).
 
 ---
 
