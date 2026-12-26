@@ -1,3 +1,31 @@
+## §8: 有限一般 POVM の各結果確率の上界 (2026-12-26)
+
+Added `finiteGeneralMixedOutcomeProbability_le_one` to
+`CRPCRD/FiniteGeneralMixedInstrument.lean`. For every outcome of
+an arbitrary existing finite POVM and every finite mixed density
+matrix, the Born probability is at most one. The proof combines
+nonnegativity of each outcome probability with the normalization
+identity for the complete finite outcome family. Together with the
+existing nonnegativity theorem, this gives the full interval
+(0 \le p_k \le 1) for each outcome of a general finite mixed-state
+measurement.
+
+**Assumptions:** finite state-coordinate and outcome types; the
+existing finite POVM, including its Kraus-completeness condition; and
+an input positive-semidefinite density matrix with trace one. No
+outcome orthogonality, rank-one effect, nondegeneracy, or additional
+normalization premise is introduced.
+
+**Scope:** finite-dimensional matrix POVMs and mixed states only.
+No infinite-dimensional trace-class or measure-theoretic probability
+claim is made.
+
+**UNVERIFIED:** code pushed to `main` in commit
+`28acb1c`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
+No local build or GitHub Actions were run.
+
+---
+
 ## §8.21: 有限部分トレースによる保持系の局所期待値保存 (2026-12-26)
 
 Added `finiteGeneralPartialTraceRight_local_expectation` to
