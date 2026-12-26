@@ -1,3 +1,28 @@
+## §8: 任意複素行列に対する有限 Kraus 非選択写像のトレース保存 (2026-12-26)
+
+Added `finiteGeneralKrausInstrumentApply` and
+`finiteGeneralKrausInstrumentApply_trace` to
+`CRPCRD/FiniteGeneralKrausInstrument.lean`. The nonselective
+multi-Kraus map preserves the matrix trace for every complex input
+matrix, extending the existing density-state result to the full
+finite matrix space.
+
+**Assumptions:** finite state, outcome, and Kraus-index types with
+decidable equality; an instrument satisfying the explicit completeness
+identity
+`∑ k, ∑ a, Kₖₐᴴ Kₖₐ = 1`; and an arbitrary complex matrix X.
+No positivity, Hermiticity, or trace-one assumption is imposed on X.
+
+**Scope:** finite-dimensional Kraus maps only. This is trace
+preservation of the linear nonselective map; it does not assert an
+infinite-dimensional trace-class extension or a unitary dilation.
+
+**UNVERIFIED:** code pushed to `main` in commit
+`151d68c`; Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
+No local build or GitHub Actions were run.
+
+---
+
 
 ## §8: 有限部分トレースの全射性 (2026-12-26)
 
