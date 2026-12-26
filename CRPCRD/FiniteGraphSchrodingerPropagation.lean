@@ -1544,6 +1544,41 @@ theorem finiteWeightedGraphP123Schrodinger_quadratic_upper_bound
     _ = (v₁ + 2 * D) * (∑ i, (x i) ^ 2) := by ring
 
 
+/-- Exact quadratic-form decomposition for the finite weighted-graph
+Schrödinger operator: the on-site potential energy plus one half of
+the weighted edge-difference energy. This identifies the full
+quadratic form, rather than only bounding it, and makes its positivity
+mechanism explicit. -/
+theorem finiteWeightedGraphP123Schrodinger_quadratic_eq_potential_add_edge_energy
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (x : Fin n → ℝ) :
+    (∑ i, x i *
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i)) =
+      (∑ i, G.potential i * (x i) ^ 2) +
+        (1 / 2 : ℝ) *
+          ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+  calc
+    (∑ i, x i *
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i)) =
+      (∑ i, x i * (G.potential i * x i)) +
+        (∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i) := by
+          rw [← Finset.sum_add_distrib]
+          apply Finset.sum_congr rfl
+          intro i hi
+          ring
+    _ = (∑ i, G.potential i * (x i) ^ 2) +
+        (∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i) := by
+          congr 1
+          apply Finset.sum_congr rfl
+          intro i hi
+          ring
+    _ = (∑ i, G.potential i * (x i) ^ 2) +
+        (1 / 2 : ℝ) *
+          ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+          rw [finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy]
+
+
 attribute [local instance] _root_.instFiniteGraphP124MatrixNormedRing
   _root_.instFiniteGraphP124MatrixNormedAlgebra
 
