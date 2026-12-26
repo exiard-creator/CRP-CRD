@@ -1545,48 +1545,6 @@ theorem finiteVec3SmallestEigenvalue_pos
 /-- Equation (50), norm form: the least eigenvalue times the
 reconstruction error norm is bounded by the norm of the normal-equation
 residual. The Euclidean norm is represented as sqrt(normSq3). -/
-/-- Strong-convexity gap for the finite visibility-weighted ray
-objective. At any solution of the normal equation, the excess
-least-squares objective controls the squared reconstruction error by
-the smallest eigenvalue of the information operator.
-
-**Assumptions:** finite family of rays; the existing unit directions,
-nonnegative visibility weights, and self-adjoint transverse precision
-maps; strict positive definiteness of the resulting information
-operator; and a candidate normal-equation solution. This is a finite
-three-dimensional quadratic-growth estimate, not a probabilistic
-concentration bound. -/
-theorem finiteVisibilityRayObjective_strong_convexity_gap
-    {n : ℕ} (D : FiniteVisibilityWeightedRayData n)
-    (xstar x : Vec3)
-    (hpositive : ∀ e, e ≠ 0 →
-      0 < dot3 (finiteVisibilityRayInformation D e) e)
-    (hnormal :
-      finiteVisibilityRayInformation D xstar =
-        finiteVisibilityRayRightHandSide D) :
-    0 < finiteVec3SmallestEigenvalue
-        (finiteVisibilityRayInformation D)
-        (finiteVisibilityRayInformation_selfAdjoint D) ∧
-      finiteVec3SmallestEigenvalue
-        (finiteVisibilityRayInformation D)
-        (finiteVisibilityRayInformation_selfAdjoint D) *
-        normSq3 (x - xstar) ≤
-          finiteVisibilityRayObjective D x -
-            finiteVisibilityRayObjective D xstar := by
-  let H := finiteVisibilityRayInformation D
-  have hself : ∀ u v, dot3 (H u) v = dot3 u (H v) := by
-    intro u v
-    exact finiteVisibilityRayInformation_selfAdjoint D u v
-  have hminpos :=
-    finiteVec3SmallestEigenvalue_pos H hself hpositive
-  have hgap :
-      finiteVec3SmallestEigenvalue H hself * normSq3 (x - xstar) ≤
-        finiteVisibilityRayObjective D x -
-          finiteVisibilityRayObjective D xstar := by
-    rw [finiteVisibilityRayObjective_difference D xstar x hself hnormal]
-    exact finiteVec3SmallestEigenvalue_coercive H hself (x - xstar)
-  exact ⟨hminpos, hgap⟩
-
 theorem finiteVisibilityRay_error_bound_norm
     {n : ℕ} (D : FiniteVisibilityWeightedRayData n)
     (xstar xhat : Vec3) (epsilon : Fin n → Vec3)
@@ -1632,6 +1590,49 @@ theorem finiteVisibilityRay_error_bound_norm
   nlinarith [hsq, hsq']
 
 
+
+
+/-- Strong-convexity gap for the finite visibility-weighted ray
+objective. At any solution of the normal equation, the excess
+least-squares objective controls the squared reconstruction error by
+the smallest eigenvalue of the information operator.
+
+**Assumptions:** finite family of rays; the existing unit directions,
+nonnegative visibility weights, and self-adjoint transverse precision
+maps; strict positive definiteness of the resulting information
+operator; and a candidate normal-equation solution. This is a finite
+three-dimensional quadratic-growth estimate, not a probabilistic
+concentration bound. -/
+theorem finiteVisibilityRayObjective_strong_convexity_gap
+    {n : ℕ} (D : FiniteVisibilityWeightedRayData n)
+    (xstar x : Vec3)
+    (hpositive : ∀ e, e ≠ 0 →
+      0 < dot3 (finiteVisibilityRayInformation D e) e)
+    (hnormal :
+      finiteVisibilityRayInformation D xstar =
+        finiteVisibilityRayRightHandSide D) :
+    0 < finiteVec3SmallestEigenvalue
+        (finiteVisibilityRayInformation D)
+        (finiteVisibilityRayInformation_selfAdjoint D) ∧
+      finiteVec3SmallestEigenvalue
+        (finiteVisibilityRayInformation D)
+        (finiteVisibilityRayInformation_selfAdjoint D) *
+        normSq3 (x - xstar) ≤
+          finiteVisibilityRayObjective D x -
+            finiteVisibilityRayObjective D xstar := by
+  let H := finiteVisibilityRayInformation D
+  have hself : ∀ u v, dot3 (H u) v = dot3 u (H v) := by
+    intro u v
+    exact finiteVisibilityRayInformation_selfAdjoint D u v
+  have hminpos :=
+    finiteVec3SmallestEigenvalue_pos H hself hpositive
+  have hgap :
+      finiteVec3SmallestEigenvalue H hself * normSq3 (x - xstar) ≤
+        finiteVisibilityRayObjective D x -
+          finiteVisibilityRayObjective D xstar := by
+    rw [finiteVisibilityRayObjective_difference D xstar x hself hnormal]
+    exact finiteVec3SmallestEigenvalue_coercive H hself (x - xstar)
+  exact ⟨hminpos, hgap⟩
 
 /-- Divided form of equation (50): the Euclidean reconstruction error
 is at most the forcing norm divided by the least information
