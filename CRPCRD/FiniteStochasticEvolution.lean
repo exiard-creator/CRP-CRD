@@ -227,4 +227,34 @@ theorem finiteStochasticEvolution_l1_contraction
     _ = ∑ j, |ρ.population j - σ.population j| := by
           simp [K.column_sum_one]
 
+
+/-- A finite column-stochastic kernel is an ℓ¹ contraction on every
+real signed vector, without a probability or zero-total-mass
+assumption. This is the operator-norm form of total-variation
+contraction. -/
+theorem finiteStochasticKernel_l1_operator_bound
+    {n : ℕ} (K : FiniteStochasticKernel n) (x : Fin n → ℝ) :
+    (∑ i, |∑ j, K.weight i j * x j|) ≤
+      ∑ j, |x j| := by
+  calc
+    (∑ i, |∑ j, K.weight i j * x j|) ≤
+        ∑ i, ∑ j, |K.weight i j * x j| := by
+          apply Finset.sum_le_sum
+          intro i hi
+          exact Finset.abs_sum_le_sum_abs _ _
+    _ = ∑ j, (∑ i, K.weight i j) * |x j| := by
+          rw [Finset.sum_comm]
+          apply Finset.sum_congr rfl
+          intro j hj
+          calc
+            (∑ i, |K.weight i j * x j|) =
+                ∑ i, K.weight i j * |x j| := by
+                  apply Finset.sum_congr rfl
+                  intro i hi
+                  rw [abs_mul, abs_of_nonneg (K.weight_nonneg i j)]
+            _ = (∑ i, K.weight i j) * |x j| := by
+                  rw [Finset.sum_mul]
+    _ = ∑ j, |x j| := by
+          simp [K.column_sum_one]
+
 end CRPCRD.Omnidirectional
