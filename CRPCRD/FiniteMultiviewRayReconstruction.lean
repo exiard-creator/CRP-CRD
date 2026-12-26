@@ -1141,6 +1141,35 @@ theorem finiteRayGaussianCovariance_selfAdjoint
     _ = dot3 u (finiteRayGaussianCovariance H hpositive v) := by
           rw [finiteRayGaussianCovariance_right_inverse]
 
+/-- The inverse of a positive-definite information operator is
+itself positive definite: every nonzero finite displacement has
+strictly positive covariance quadratic form. -/
+theorem finiteRayGaussianCovariance_positiveDefinite
+    (H : Vec3 →ₗ[ℝ] Vec3)
+    (hpositive : ∀ e, e ≠ 0 → 0 < dot3 (H e) e)
+    (u : Vec3) (hu : u ≠ 0) :
+    0 < dot3 (finiteRayGaussianCovariance H hpositive u) u := by
+  have hCu : finiteRayGaussianCovariance H hpositive u ≠ 0 := by
+    intro hz
+    apply hu
+    calc
+      u = H (finiteRayGaussianCovariance H hpositive u) :=
+        (finiteRayGaussianCovariance_right_inverse H hpositive u).symm
+      _ = H 0 := by rw [hz]
+      _ = 0 := map_zero H
+  have hcov := hpositive
+    (finiteRayGaussianCovariance H hpositive u) hCu
+  calc
+    0 < dot3
+        (H (finiteRayGaussianCovariance H hpositive u))
+        (finiteRayGaussianCovariance H hpositive u) := hcov
+    _ = dot3
+        (finiteRayGaussianCovariance H hpositive u)
+        (H (finiteRayGaussianCovariance H hpositive u)) :=
+      multiview_dot3_comm _ _
+    _ = dot3 (finiteRayGaussianCovariance H hpositive u) u := by
+      rw [finiteRayGaussianCovariance_right_inverse]
+
 /-- Algebraic interface for a finite independent-Gaussian information
 model. Each whitened ray score contributes the same operator to
 Fisher information and score covariance; independence is represented
