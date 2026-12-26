@@ -7579,3 +7579,32 @@ the full operator bound for arbitrary real vectors.
 **UNVERIFIED:** code commit `232cd1c` and this audit entry are pushed
 to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
 No local build or GitHub Actions were run.
+
+
+## 有限 column-stochastic kernel の一様正下限制約による L¹ 厳密縮小 (2026-12-27)
+
+Added `finiteStochasticKernel_l1_zeroMass_strict_contraction`
+to `CRPCRD/FiniteStochasticEvolution.lean`. For a zero-total-mass
+real vector, if every kernel entry is at least ε > 0, then
+`‖Kx‖₁ ≤ (1 - nε) ‖x‖₁`. The proof subtracts the common
+ε component from every entry; the common component vanishes because
+the input has total mass zero, while the residual column sums are
+exactly 1 - nε.
+
+**Assumptions:** finite coordinate type `Fin n`; an existing
+nonnegative column-stochastic kernel; a uniform lower bound
+`0 < ε ≤ K.weight i j` for every pair; `nε ≤ 1`; and a real
+input vector with `∑ j, x j = 0`. No irreducibility or
+reversibility assumption is used. The result is the finite
+Doeblin-type strict contraction estimate on the zero-mass subspace.
+
+**Duplicate check:** searched the exact proposed declaration name
+and semantic variants for strict ℓ¹ contraction of finite stochastic
+kernels under a uniform positive entrywise lower bound. No matching
+theorem was found. The existing arbitrary-vector ℓ¹ nonexpansive
+bound has no strict factor and does not use a zero-mass hypothesis.
+
+**UNVERIFIED:** code commits `1cf521c` (addition) and `d3ec008`
+(proof factorization correction), plus this audit entry, are pushed
+to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
+No local build or GitHub Actions were run.
