@@ -1208,12 +1208,12 @@ theorem finiteWeightedGraphP123Laplacian_degree_upper_bound
             congr 1
             · rw [Finset.mul_sum]
               apply Finset.sum_congr rfl; intro i _
-              rw [← Finset.mul_sum]
+              rw [Finset.mul_sum]
               apply Finset.sum_congr rfl; intro j _
               ring
             · rw [Finset.mul_sum]
               apply Finset.sum_congr rfl; intro i _
-              rw [← Finset.mul_sum]
+              rw [Finset.mul_sum]
               apply Finset.sum_congr rfl; intro j _
               ring
   rw [finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy]
