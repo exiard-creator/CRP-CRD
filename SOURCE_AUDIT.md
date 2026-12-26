@@ -5417,9 +5417,9 @@ one-edge adjacency conclusion; no propagation along arbitrary paths
 is claimed. This is a local finite graph statement, not a continuum
 elliptic maximum principle.
 
-**UNVERIFIED:** corrected code and audit entry pushed to `main`;
-Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No GitHub
-Actions were run.
+**VERIFIED:** Muse confirmed the corrected declaration at commit
+`56cce28` (module `CRPCRD.FiniteGraphSchrodingerPropagation`,
+exit 0, zero errors). No GitHub Actions were run.
 
 
 ## §8: finite partial trace on elementary tensor-product operators (2026-12-26)
