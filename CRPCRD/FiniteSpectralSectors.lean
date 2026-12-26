@@ -799,4 +799,44 @@ theorem finiteModeCoupling_implicitMidpoint_resolvent_existsUnique
     linarith [hzi, hyi]
 
 
+/--
+The inverse of the finite skew-coupling implicit-midpoint resolvent is
+nonexpansive in the Euclidean norm. If z solves
+z - (τ/2)Vz = b, then ‖z‖₂ ≤ ‖b‖₂.
+The only operator hypothesis is skew-symmetry; the result is finite
+dimensional and has no restriction on the real step size.
+-/
+theorem finiteModeCoupling_implicitMidpoint_resolvent_norm_le
+    {n : ℕ} (z b : Fin n → ℝ)
+    (V : Fin n → Fin n → ℝ) (τ : ℝ)
+    (hskew : ∀ i j, V i j = -V j i)
+    (hsolve : ∀ i, z i - (τ / 2) * finiteModeCoupling V z i = b i) :
+    (∑ i : Fin n, z i ^ 2) ≤ ∑ i : Fin n, b i ^ 2 := by
+  have henergy :=
+    finiteModeCoupling_implicitMidpoint_resolvent_energy_eq z V τ hskew
+  have hhalf (i : Fin n) :
+      finiteModeCoupling V (fun j => z j / 2) i =
+        (1 / 2 : ℝ) * finiteModeCoupling V z i := by
+    unfold finiteModeCoupling
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  have hleft :
+      (∑ i : Fin n,
+        (z i - τ * finiteModeCoupling V (fun j => z j / 2) i) ^ 2) =
+      ∑ i : Fin n, b i ^ 2 := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [hhalf i, ← hsolve i]
+    congr 1
+    ring
+  rw [hleft] at henergy
+  have hnonneg :
+      0 ≤ (τ ^ 2 / 4) *
+        (∑ i : Fin n, (finiteModeCoupling V z i) ^ 2) := by
+    positivity
+  nlinarith [henergy, hnonneg]
+
+
 end CRPCRD.Omnidirectional
