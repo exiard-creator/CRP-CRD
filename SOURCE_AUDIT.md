@@ -1,3 +1,30 @@
+## Theorem 24.1 / Proposition 22.17: 有限 fan 三角形分割の離散 Stokes 恒等式 (2026-12-27)
+
+Added discreteFanCurvature_eq_boundary to
+CRPCRD/FiniteSimplicialCurvature.lean. For any finite list of
+boundary vertices, the sum of the oriented triangle curvatures in the
+fan triangulation based at a chosen anchor equals the circulation
+around the resulting closed polygonal path. This extends the existing
+quadrilateral diagonal-splitting identities to arbitrary finite
+fan-triangulated polygons.
+
+**Assumptions:** an arbitrary vertex type, a real-valued discrete
+edge connection, and the explicit antisymmetry condition
+A y x = -A x y. The list may contain repeated vertices; no
+geometric embedding, nondegeneracy, or positivity assumption is
+needed.
+
+**Scope:** a finite combinatorial Stokes identity for this specified
+fan triangulation. It does not establish the continuum Stokes theorem,
+curvature-flux convergence, or triangulation-independence for general
+surfaces.
+
+**UNVERIFIED:** code and this audit entry are pushed to main;
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## §24.1: 有限重み付きグラフ Laplacian の離散 Leibniz 則 (2026-12-27)
 
 Added `finiteWeightedGraphP123Laplacian_product_rule` to
