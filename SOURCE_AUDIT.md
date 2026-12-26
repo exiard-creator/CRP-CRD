@@ -6446,3 +6446,28 @@ infinite-dimensional instrument theorem is claimed.
 **UNVERIFIED:** code and this audit entry are pushed to `main`;
 Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
 or GitHub Actions were run.
+
+
+## §8: 有限 Kraus instrument の逐次合成における第一段階結果の周辺化 (2026-12-26)
+
+Added `finiteGeneralKrausInstrumentSequentialFirstOutcomeProbability_marginal`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. Summing the joint
+probabilities over all first-stage outcomes gives the probability of
+a fixed second-stage outcome after applying the first instrument
+nonselectively. This complements the second-stage marginalization
+identity and makes explicit which intermediate outcome information
+is discarded.
+
+**Assumptions:** both instruments satisfy their existing finite
+Kraus-completeness identities; outcome and Kraus-index types are
+finite with decidable equality; and the input is a finite density
+state. No invertibility, nonzero-branch, or additional normalization
+assumption is imposed.
+
+**Scope:** finite-dimensional matrix instruments with discrete
+outcomes only. No continuous-outcome or infinite-dimensional
+instrument theorem is claimed.
+
+**UNVERIFIED:** code and audit entry pushed to `main`; Muse's
+Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build or
+GitHub Actions were run.
