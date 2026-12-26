@@ -1,3 +1,39 @@
+## 有限 Schrödinger resolvent の入力・ポテンシャル同時比較原理 (2026-12-27)
+
+Added `finiteWeightedGraphP123Schrodinger_resolvent_joint_monotone`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For two finite
+weighted-graph Schrödinger equations with the same shift and
+pointwise-identical edge weights, if both the on-site potential and
+the source for the larger potential are ordered upward, then the
+corresponding solution for the larger operator/source is pointwise
+no larger. The proof writes the difference equation with the
+nonnegative source
+`(f-g) + (W.potential-G.potential)*y` and applies the existing
+positivity-preservation theorem.
+
+**Assumptions:** finite vertex type `Fin n`; two existing graph
+structures with pointwise identical symmetric nonnegative edge
+weights; fixed real shift `c`; pointwise
+`G.potential i ≤ W.potential i`; `0 < c + G.potential i`
+at every vertex; pointwise ordered sources `g i ≤ f i` with
+`g i ≥ 0`; and candidate solutions of both coordinatewise
+Schrödinger equations. No connectedness or uniform positive
+edge-weight lower bound is required. This is conditional on the
+two candidate solutions and asserts no existence result.
+
+**Duplicate check:** searched the exact proposed declaration name,
+source-monotonicity and joint-comparison name variants, and semantic
+queries for finite graph Schrödinger comparison under ordered
+potentials and forcing. Existing Laplacian source monotonicity and
+Schrödinger potential monotonicity each vary only one input; no
+equivalent joint comparison theorem was found.
+
+**UNVERIFIED:** code commit `b553821` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
+pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限重み付きグラフ Schrödinger resolvent のポテンシャル比較原理 (2026-12-27)
 
 Added `finiteWeightedGraphP123Schrodinger_resolvent_potential_monotone` to
