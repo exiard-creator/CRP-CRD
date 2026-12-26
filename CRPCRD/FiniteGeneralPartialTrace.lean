@@ -316,7 +316,7 @@ theorem finiteGeneralPartialTraceRight_surjective
   refine ⟨Matrix.kroneckerMap (· * ·) M (Matrix.stdBasisMatrix d d (1 : ℂ)), ?_⟩
   rw [finiteGeneralPartialTraceRight_kronecker]
   have htrace : Matrix.trace (Matrix.stdBasisMatrix d d (1 : ℂ)) = 1 := by
-    simp [Matrix.trace]
+    simp [Matrix.trace, Matrix.stdBasisMatrix]
   rw [htrace, one_smul]
 
 
