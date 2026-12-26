@@ -1,3 +1,36 @@
+## Proposition 22.22: 有限 explicit-Euler 曲率エネルギーの定量的散逸 (2026-12-27)
+
+Added `finiteCurvatureEnergy_explicitEuler_quantitative_dissipation`
+to `CRPCRD/FiniteCurvatureEnergy.lean`. Under a spectral-gap lower
+bound for the codifferential and an explicit step-size bound on the
+quadratic Euler correction, the zero-source update satisfies
+`‖F_next‖² + τ ν ‖F‖² ≤ ‖F‖²`. This strengthens the existing
+one-step nonincrease result by retaining an explicit positive
+dissipation margin.
+
+**Assumptions:** the existing real inner-product-space adjunction
+between the curvature map and codifferential; positive damping
+`η`, nonnegative step `τ`, positive gap `μ` and margin `ν`;
+`μ * ‖F‖ ≤ ‖codifferential F‖`; zero source; and
+`τ² * ‖d(velocity)‖² ≤ τ * (η μ² - ν) * ‖F‖²`.
+This is a finite/algebraic explicit-step estimate, not a continuum
+PDE or time-evolution theorem.
+
+**Duplicate check:** GitHub code search checked the exact proposed
+name and semantic variants for a spectral-gap quantitative
+explicit-Euler curvature-energy estimate. No equivalent declaration
+was found. Existing
+`finiteCurvatureEnergy_explicitEuler_nonincreasing` and
+`finiteCurvatureEnergy_explicitEuler_nonincreasing_of_velocity_bound`
+prove nonincrease under a direct damping-margin condition, but do
+not conclude the gap-parameterized positive dissipation inequality.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
+or GitHub Actions were run.
+
+---
+
 ## 有限 Hermitian Hamiltonian と可換な観測量の保存則 (2026-12-27)
 
 Added `finiteHermitianHamiltonian_conservedObservable` to
