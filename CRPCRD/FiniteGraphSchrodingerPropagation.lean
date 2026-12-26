@@ -1407,6 +1407,36 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_abs_bound
   intro i
   exact abs_le.mpr ⟨hlower i, hupper i⟩
 
+/-- Total-mass balance for the shifted finite weighted-graph
+resolvent. Summing the coordinate equations cancels the graph
+Laplacian by symmetry of the edge weights, leaving the shift times
+the total solution mass equal to the total source mass. This identity
+does not require positivity of the source or connectedness. -/
+theorem finiteWeightedGraphP123Laplacian_resolvent_total_mass
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : ℝ) (x f : Fin n → ℝ)
+    (hsolve : ∀ i,
+      c * x i + finiteWeightedGraphP123LaplacianAction G x i = f i) :
+    c * (∑ i, x i) = ∑ i, f i := by
+  have hL :
+      (∑ i, finiteWeightedGraphP123LaplacianAction G x i) = 0 := by
+    have hbilin :=
+      finiteWeightedGraphP123Laplacian_bilinear_eq_half_edge_energy
+        G (fun _ => (1 : ℝ)) x
+    simpa using hbilin
+  have hsum :
+      (∑ i, (c * x i +
+        finiteWeightedGraphP123LaplacianAction G x i)) =
+          ∑ i, f i := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    exact hsolve i
+  rw [Finset.sum_add_distrib, hL, add_zero] at hsum
+  calc
+    c * (∑ i, x i) = ∑ i, c * x i := by
+      rw [Finset.mul_sum]
+    _ = ∑ i, f i := hsum
+
 /-- A quantitative pinned Poincare estimate for a complete finite
 weighted graph. If every off-diagonal coupling is bounded below by
 a common positive constant, then the Dirichlet energy controls the
