@@ -8162,3 +8162,35 @@ estimate. No equivalent declaration was found.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending. No local build
 or GitHub Actions were run.
 
+
+
+## 非定数ポテンシャルを持つ有限 Schrödinger resolvent の L² 摂動安定性 (2026-12-27)
+
+Added `finiteWeightedGraphP123Schrodinger_resolvent_l2_difference_bound` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For two candidate
+solutions of the same finite weighted-graph Schrödinger operator with
+a fixed, possibly nonconstant on-site potential, the theorem proves
+`μ² Σᵢ (xᵢ-yᵢ)² ≤ Σᵢ (fᵢ-gᵢ)²` whenever the total diagonal
+coefficient `c + G.potential i` is bounded below by `μ > 0).
+It is a quantitative source-to-solution stability estimate.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted-graph structure and its fixed real on-site
+potential; `μ > 0` and `μ ≤ c + G.potential i` at every vertex;
+real fields `x,y,f,g`; and both explicit coordinatewise equations
+for the same operator and shift. The result is conditional on both
+candidate solutions; it asserts neither existence nor invertibility.
+No connectedness or positive lower bound on edge weights is required.
+
+**Duplicate check:** searched the exact proposed declaration name,
+the Schrödinger-resolvent L² declarations, and semantic variants for
+two-solution/source-difference stability with nonconstant potential.
+No matching declaration was found. The existing
+`finiteWeightedGraphP123Laplacian_resolvent_l2_difference_bound`
+covers only the zero-potential shifted Laplacian, while
+`finiteWeightedGraphP123Schrodinger_resolvent_l2_bound` is a
+single-solution estimate and does not compare two sources.
+
+**UNVERIFIED:** code commit `e555f5b` and this audit entry are pushed
+to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is pending.
+No local build or GitHub Actions were run.
