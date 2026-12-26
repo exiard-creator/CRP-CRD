@@ -98,13 +98,13 @@ unitary condition relevant to the argument.
 
 /-- Standard inner product on an arbitrary finite complex coordinate
 space. -/
-def finitePureInner
+noncomputable def finitePureInner
     {E : Type*} [Fintype E]
     (ψ φ : E → ℂ) : ℂ :=
   dotProduct (star ψ) φ
 
 /-- Product inner product on a finite system–apparatus pair. -/
-def finiteSystemApparatusInner
+noncomputable def finiteSystemApparatusInner
     {S A : Type*} [Fintype S] [Fintype A]
     (x y : (S → ℂ) × (A → ℂ)) : ℂ :=
   finitePureInner x.1 y.1 * finitePureInner x.2 y.2
