@@ -1,3 +1,28 @@
+## §8: complete positivity of the finite partial trace (2026-12-26)
+
+Added `finiteGeneralPartialTraceRight_completelyPositive` to
+`CRPCRD/FiniteGeneralPartialTrace.lean`. It states the ancilla-stable
+positivity property: for every finite untouched ancilla coordinate
+type C, every positive-semidefinite matrix on ((C × A) × D) remains
+positive semidefinite after tracing out D. This is the finite
+amplification criterion for complete positivity of the partial-trace
+map, with the ancilla grouped into the retained coordinate.
+
+**Assumptions:** finite coordinate types C, A, and D with decidable
+equality, and positive semidefiniteness of the input matrix. No
+trace-one normalization, invertibility, rank, or product-state
+assumption is imposed.
+
+**Scope:** finite complex matrices and arbitrary finite ancillas only.
+This does not establish an infinite-dimensional trace-class or
+operator-algebraic result.
+
+**UNVERIFIED:** code pushed to `main`; Muse's Lean 4.19.0 /
+Mathlib 4.19.0 build is pending. No local build or GitHub Actions
+were run.
+
+---
+
 ## Proposition 16.3: finite complementary-outcome Born-weight normalization (2026-12-26)
 
 Added `finiteCoordinateProjector_complement_weight_add` to
