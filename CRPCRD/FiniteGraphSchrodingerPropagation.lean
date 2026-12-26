@@ -933,7 +933,9 @@ theorem finiteWeightedGraphP123Laplacian_pinned_coercivity
   calc
     (κ₀ / 2) * (∑ i, (x i - x a) ^ 2) =
         (1 / 2 : ℝ) * (∑ i, κ₀ * (x i - x a) ^ 2) := by
-          rw [Finset.mul_sum]
+          rw [Finset.mul_sum, Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro i hi
           ring
     _ ≤ (1 / 2 : ℝ) *
         (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) :=
