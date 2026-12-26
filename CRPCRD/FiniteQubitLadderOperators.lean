@@ -6186,21 +6186,22 @@ theorem finiteQubitMiddleWeightInfinitesimalInvariantSubspace_diagonalSU2_fixed
       x ∈ Submodule.span ℂ (Set.range v) →
         Matrix.mulVec (finiteQubitDiagonalSU2Matrix (2 * k) W) (incl x) =
           incl x := by
-    intro x hx
-    refine Submodule.span_induction hx ?_ ?_ ?_ ?_
-    · simp [incl]
-    · intro a b ha hb
-      change Matrix.mulVec (finiteQubitDiagonalSU2Matrix (2 * k) W)
-          (incl a + incl b) = incl a + incl b
-      rw [Matrix.mulVec_add, ha, hb]
-    · intro c a ha
-      change Matrix.mulVec (finiteQubitDiagonalSU2Matrix (2 * k) W)
-          (c • incl a) = c • incl a
-      rw [Matrix.mulVec_smul, ha]
+    refine Submodule.span_induction (p := fun x _ =>
+      Matrix.mulVec (finiteQubitDiagonalSU2Matrix (2 * k) W) (incl x) =
+        incl x) ?_ ?_ ?_ ?_ hx
     · intro y hy
       rcases hy with ⟨P, rfl⟩
       simpa [incl, v] using
         finiteQubitPerfectPairingSinglet_invariant P.1 W
+    · simp [incl]
+    · intro a b _ _ ha hb
+      change Matrix.mulVec (finiteQubitDiagonalSU2Matrix (2 * k) W)
+          (incl a + incl b) = incl a + incl b
+      rw [Matrix.mulVec_add, ha, hb]
+    · intro c a _ ha
+      change Matrix.mulVec (finiteQubitDiagonalSU2Matrix (2 * k) W)
+          (c • incl a) = c • incl a
+      rw [Matrix.mulVec_smul, ha]
   simpa [incl] using hfixed z hz
 
 end CRPCRD
