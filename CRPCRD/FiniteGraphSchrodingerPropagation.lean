@@ -1425,6 +1425,75 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_pos_of_connected
   linarith
 
 
+/-- Strict source comparison for the finite Schrödinger resolvent.
+If two candidate solutions use the same finite weighted graph and
+on-site potential, their sources are ordered everywhere and strictly
+ordered at at least one vertex, then the solutions are strictly
+ordered at every vertex, provided the graph is connected by
+positive-weight edges and the total diagonal coefficient is positive.
+
+The proof applies the connected strict-positivity principle to the
+difference of the two solutions.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative edge weights and fixed real on-site potential;
+`0 < c + G.potential i` at every vertex; pointwise source order
+`f i ≤ g i` with strict inequality at some vertex; positive-edge
+connectivity between every pair; and two candidate solutions of the
+same coordinatewise Schrödinger equation. No uniform positive lower
+bound on edge weights is required. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_strict_monotone_of_connected
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : ℝ) (hdiag : ∀ i : Fin n, 0 < c + G.potential i)
+    (x y f g : Fin n → ℝ)
+    (hfg : ∀ i, f i ≤ g i)
+    (hstrict : ∃ j, f j < g j)
+    (hconnected : ∀ i j,
+      FiniteWeightedGraphP123PositiveConnected G i j)
+    (hxsolve : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i)
+    (hysolve : ∀ i,
+      c * y i +
+        (G.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction G y i) = g i) :
+    ∀ i, x i < y i := by
+  classical
+  let z : Fin n → ℝ := fun i => y i - x i
+  have hL (i : Fin n) :
+      finiteWeightedGraphP123LaplacianAction G z i =
+        finiteWeightedGraphP123LaplacianAction G y i -
+          finiteWeightedGraphP123LaplacianAction G x i := by
+    simp only [finiteWeightedGraphP123LaplacianAction, z]
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  have hzsolve : ∀ i,
+      c * z i +
+        (G.potential i * z i +
+          finiteWeightedGraphP123LaplacianAction G z i) =
+        g i - f i := by
+    intro i
+    rw [hL]
+    dsimp [z]
+    linear_combination hysolve i - hxsolve i
+  have hnonneg : ∀ i, 0 ≤ g i - f i := by
+    intro i
+    exact sub_nonneg.mpr (hfg i)
+  obtain ⟨j, hj⟩ := hstrict
+  have hsource : 0 < g j - f j := by linarith
+  have hz :=
+    finiteWeightedGraphP123Schrodinger_resolvent_pos_of_connected
+      G c hdiag z (fun i => g i - f i) hnonneg
+      ⟨j, hsource⟩ hconnected hzsolve
+  intro i
+  have hi := hz i
+  dsimp [z] at hi
+  linarith
+
+
 /-- Order preservation of the shifted finite weighted-graph resolvent.
 If two sources are ordered coordinatewise, then any corresponding
 solutions of (c I + L)x = f are ordered in the same way. This follows
