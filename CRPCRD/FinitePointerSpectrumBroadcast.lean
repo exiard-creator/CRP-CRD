@@ -384,6 +384,70 @@ theorem finiteSpectrumBroadcastGlobalMatrix_trace_one
     _ = 1 := by
       exact_mod_cast S.weight_sum_one
 
+/-- Marginalizing all fragment coordinates from the global
+finite spectrum-broadcast matrix recovers the classical pointer
+distribution. The off-diagonal pointer entries vanish, while the
+diagonal entry is exactly the corresponding branch weight.
+
+**Assumptions:** finite nonempty or empty index types as already
+supported by the data structure; nonnegative normalized branch
+weights; and each local mixed record is a trace-one density matrix.
+The result uses the full product-coordinate construction above.
+
+**Scope:** finite tensor-coordinate spectrum-broadcast states only;
+no infinite-dimensional partial-trace or measurement theorem is
+claimed. -/
+theorem finiteSpectrumBroadcastGlobalMatrix_pointerMarginal
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R)
+    (k l : K) :
+    (∑ x : R → ι,
+      finiteSpectrumBroadcastGlobalMatrix S (k, x) (l, x)) =
+      if k = l then (S.weight k : ℂ) else 0 := by
+  classical
+  by_cases hkl : k = l
+  · subst l
+    have hfragment (k : K) :
+        (∑ x : R → ι, ∏ r,
+          (S.record r k).matrix (x r) (x r)) = 1 := by
+      calc
+        (∑ x : R → ι, ∏ r,
+            (S.record r k).matrix (x r) (x r)) =
+            ∏ r, ∑ i, (S.record r k).matrix i i := by
+              exact (Fintype.prod_sum
+                (f := fun r i => (S.record r k).matrix i i)).symm
+        _ = ∏ r, Matrix.trace (S.record r k).matrix := by
+          apply Fintype.prod_congr
+          intro r
+          rfl
+        _ = ∏ r, (1 : ℂ) := by
+          apply Fintype.prod_congr
+          intro r
+          simpa [Matrix.trace] using (S.record r k).trace_one
+        _ = 1 := by simp
+    calc
+      (∑ x : R → ι,
+          finiteSpectrumBroadcastGlobalMatrix S (k, x) (k, x)) =
+          ∑ x : R → ι,
+            (S.weight k : ℂ) *
+              ∏ r, (S.record r k).matrix (x r) (x r) := by
+                apply Finset.sum_congr rfl
+                intro x hx
+                simp [finiteSpectrumBroadcastGlobalMatrix]
+      _ = (S.weight k : ℂ) *
+            (∑ x : R → ι,
+              ∏ r, (S.record r k).matrix (x r) (x r)) := by
+                rw [Finset.mul_sum]
+      _ = (S.weight k : ℂ) := by rw [hfragment k]; simp
+      _ = if k = k then (S.weight k : ℂ) else 0 := by simp
+  · have hzero : ∀ x : R → ι,
+        finiteSpectrumBroadcastGlobalMatrix S (k, x) (l, x) = 0 := by
+      intro x
+      exact finiteSpectrumBroadcastGlobalMatrix_offDiagonal_pointer_zero
+        S k l x x hkl
+    simp [hkl, hzero]
+
 /-- Embed one fragment coordinate into a fixed pointer block
 of the full pointer × fragment-coordinate space. -/
 def finiteSpectrumBroadcastBranchEmbedding
