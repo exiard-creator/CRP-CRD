@@ -4576,9 +4576,15 @@ inspection or Muse verification established the finite result:
 
 - **Proposition 8.23, rank-one pointer classification:** the finite
   normalized rank-one commutant classification is implemented in
-  `FinitePointerSpectrumBroadcast.lean`. Muse reports that module
-  successful at commit `cdec7dd`. This does not imply a general
-  bounded-operator spectral theorem.
+  `FinitePointerSpectrumBroadcast.lean`. The follow-up theorem
+  `finiteProductPointer_rankOne_eq_spectralProjector` now identifies
+  the normalized rank-one matrix itself with the coordinate spectral
+  projector `Matrix.single k k 1`, not merely with its ray/support.
+  Its finite hypotheses are the injective real diagonal spectrum,
+  a nonzero environment matrix entry, nonzero coupling, and vector
+  normalization. This is a coordinate-eigenbasis statement and does
+  not imply a general bounded-operator spectral theorem. The explicit
+  matrix-identification addition is **UNVERIFIED** pending Muse's build.
 - **Proposition 8.23, controlled evolution:** the finite exponential
   and block-propagator identity is derived in
   `FiniteControlledInteractionExponential.lean`; the
@@ -4808,3 +4814,21 @@ action; the Lie-algebra-to-group integration step and any broader
 Clebsch–Gordan classification remain open. This is a finite
 representation-theoretic extension, not a claim that the paper states
 a general (2k)-qubit Catalan basis theorem.
+
+
+### Proposition 8.23 — exact finite rank-one/spectral-projector identification (2026-12-26)
+
+The theorem `finiteProductPointer_rankOne_eq_spectralProjector` in
+`FinitePointerSpectrumBroadcast.lean` strengthens the earlier support
+classification: a normalized rank-one matrix satisfying the finite
+product-coupling commutant equation is equal as a matrix to one of the
+coordinate spectral projectors `Matrix.single k k 1`. The proof uses
+the existing nondegenerate diagonal-spectrum and nonzero-coupling
+commutant lemma, the unique-coordinate support theorem, and the unit
+norm to fix the surviving diagonal entry to one. No new mathematical
+assumption is added beyond the finite data already explicit in the
+module and normalization of the rank-one vector. The result is in the
+observable's eigenbasis; it is not an arbitrary-basis or
+infinite-dimensional spectral theorem. This code addition is
+**UNVERIFIED** pending Muse's Lean 4.19.0 / Mathlib 4.19.0 build.
+No local build or GitHub Actions were run.
