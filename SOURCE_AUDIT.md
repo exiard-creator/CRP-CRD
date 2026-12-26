@@ -1,3 +1,34 @@
+## 任意有限閉路の非可換 holonomy に対する基点変更則 (2026-12-27)
+
+Added `pathTransport_closed_cyclic_conjugate` to
+`CRPCRD/GaugeTransport.lean`. If a closed finite path is split
+into an initial segment and a remaining segment, cyclically moving
+the initial segment to the end changes the based holonomy by
+conjugation with the transport along that segment. Hence the
+conjugacy class is independent of the chosen base vertex along the
+closed path.
+
+**Assumptions:** an arbitrary group-valued edge transport, a finite
+vertex path represented by two lists, and the explicit closedness
+condition that the concatenated path returns to its starting vertex.
+No commutativity, inverse-edge law, graph finiteness, topology, or
+continuum connection is assumed.
+
+**Duplicate check:** GitHub code search checked the exact proposed
+name and semantic variants for cyclic basepoint change of arbitrary
+finite closed-path holonomy. Existing
+`groupTriangleHolonomy_cyclic_at_j` and
+`groupTriangleHolonomy_cyclic_at_k` cover only a three-edge
+triangle; `pathTransport_closed_conjugate` concerns gauge changes,
+not cyclic relocation of the basepoint. No equivalent arbitrary
+finite-path declaration was found.
+
+**UNVERIFIED:** code commit `23598c6` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
+pending. No local build or GitHub Actions were run.
+
+---
+
 ## Proposition 22.22: 有限 explicit-Euler 曲率エネルギーの定量的散逸 (2026-12-27)
 
 Added `finiteCurvatureEnergy_explicitEuler_quantitative_dissipation`
