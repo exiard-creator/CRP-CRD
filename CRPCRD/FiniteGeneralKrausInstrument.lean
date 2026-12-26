@@ -365,31 +365,15 @@ theorem finiteGeneralKrausInstrumentSelectiveTrace_le
       Matrix.trace
         (∑ a, M.operators k a * X * (M.operators k a)ᴴ) =
         Matrix.trace (X * E) := by
-    dsimp [E]
-    rw [Matrix.trace_sum, Matrix.mul_sum, Matrix.trace_sum]
-    apply Finset.sum_congr rfl
-    intro a ha
-    calc
-      Matrix.trace (M.operators k a * X * (M.operators k a)ᴴ) =
-          Matrix.trace ((M.operators k a)ᴴ *
-            (M.operators k a * X)) := by
-              rw [Matrix.trace_mul_comm]
-      _ = Matrix.trace (((M.operators k a)ᴴ *
-            M.operators k a) * X) := by
-              rw [← Matrix.mul_assoc]
-      _ = Matrix.trace (X * ((M.operators k a)ᴴ *
-            M.operators k a)) :=
-              Matrix.trace_mul_comm _ _
+    dsimp [E, finiteGeneralKrausInstrumentEffect]
+    rw [Matrix.mul_sum, Matrix.trace_sum, Matrix.trace_sum]
   have hdiff :
       (Matrix.trace (X * (1 - E))).re =
         (Matrix.trace X).re -
           (Matrix.trace
             (∑ a, M.operators k a * X * (M.operators k a)ᴴ)).re := by
-    rw [Matrix.mul_sub, Matrix.mul_one, Matrix.trace_sub,
+    rw [hselective, Matrix.mul_sub, Matrix.mul_one, Matrix.trace_sub,
       Complex.sub_re]
-    rw [finiteGeneralTrace_im_eq_zero X hX]
-    rw [hselective]
-    rfl
   rw [hdiff] at hnonneg
   linarith
 
