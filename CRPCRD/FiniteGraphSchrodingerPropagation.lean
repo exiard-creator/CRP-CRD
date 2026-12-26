@@ -1129,6 +1129,53 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_nonneg
   linarith [hf i]
 
 
+
+/-- Uniqueness of solutions to the shifted finite weighted-graph
+resolvent equation. For a fixed source and a strictly positive shift,
+there is at most one real field solving (c I + L)x = f.
+
+**Assumptions:** finite vertex type, the existing symmetric
+nonnegative graph weights, c > 0, and two candidate fields satisfying
+the same coordinatewise resolvent equation. No connectedness or
+strict lower bound on edge weights is required. This is uniqueness
+conditional on solutions; it does not assert existence. -/
+theorem finiteWeightedGraphP123Laplacian_resolvent_unique
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : ℝ) (hc : 0 < c) (f x y : Fin n → ℝ)
+    (hx : ∀ i,
+      c * x i + finiteWeightedGraphP123LaplacianAction G x i = f i)
+    (hy : ∀ i,
+      c * y i + finiteWeightedGraphP123LaplacianAction G y i = f i) :
+    x = y := by
+  classical
+  have hlin (i : Fin n) :
+      finiteWeightedGraphP123LaplacianAction G (fun j => x j - y j) i =
+        finiteWeightedGraphP123LaplacianAction G x i -
+          finiteWeightedGraphP123LaplacianAction G y i := by
+    simp only [finiteWeightedGraphP123LaplacianAction]
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  have hzero (i : Fin n) :
+      c * (x i - y i) +
+        finiteWeightedGraphP123LaplacianAction G (fun j => x j - y j) i = 0 := by
+    rw [hlin i, ← hx i, ← hy i]
+    ring
+  have hpos := finiteWeightedGraphP123Laplacian_resolvent_nonneg
+    G c hc (fun i => x i - y i) (fun _ => 0)
+    (by intro i; norm_num) hzero
+  have hneg := finiteWeightedGraphP123Laplacian_resolvent_nonneg
+    G c hc (fun i => y i - x i) (fun _ => 0)
+    (by intro i; norm_num) (by
+      intro i
+      have := hzero i
+      linarith)
+  funext i
+  have := hpos i
+  have := hneg i
+  linarith
+
 /-- Strict positivity for a connected finite weighted-graph resolvent.
 If the source is nonnegative and is strictly positive at at least one
 vertex, then every solution of (c I + L)x = f is strictly positive
