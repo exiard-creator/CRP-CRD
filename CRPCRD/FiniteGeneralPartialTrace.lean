@@ -137,4 +137,29 @@ theorem finiteGeneralPartialTraceRight_kronecker
 
 end
 
+
+/-- Lift an operator on the retained factor to the tensor product by
+acting trivially on the discarded factor. -/
+def finiteGeneralPartialTraceRight_lift
+    (L : Matrix A A ℂ) : Matrix (A × D) (A × D) ℂ :=
+  fun p q => if p.2 = q.2 then L p.1 q.1 else 0
+
+/-- The finite partial trace is a bimodule map for operators acting
+only on the retained factor. No positivity or normalization
+assumption is required. -/
+theorem finiteGeneralPartialTraceRight_bimodule
+    (L R : Matrix A A ℂ) (M : Matrix (A × D) (A × D) ℂ) :
+    finiteGeneralPartialTraceRight
+        (finiteGeneralPartialTraceRight_lift L * M *
+          finiteGeneralPartialTraceRight_lift R) =
+      L * finiteGeneralPartialTraceRight M * R := by
+  ext a b
+  simp [finiteGeneralPartialTraceRight,
+    finiteGeneralPartialTraceRight_lift, Matrix.mul_apply,
+    Finset.mul_sum, Finset.sum_mul, mul_assoc]
+  simp_rw [mul_ite, ite_mul, zero_mul, mul_zero]
+  simp [Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ,
+    mul_assoc]
+
+
 end CRPCRD
