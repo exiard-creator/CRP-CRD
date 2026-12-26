@@ -745,7 +745,7 @@ theorem finiteGeneralKrausInstrumentSelectiveApply_trace_pairing
               Matrix.trace
                 ((Y * M.operators k a * X) *
                   (M.operators k a)ᴴ) := by
-                    rw [← Matrix.mul_assoc]
+                    simp only [Matrix.mul_assoc]
             _ = Matrix.trace
                 ((M.operators k a)ᴴ *
                   (Y * M.operators k a * X)) := by
