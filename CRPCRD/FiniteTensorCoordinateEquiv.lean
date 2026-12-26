@@ -43,6 +43,7 @@ theorem finiteTensorCoordinateEquiv_tmul
     (x ⊗ₜ[ℂ] y) p = x p.1 * y p.2
   rw [Basis.tensorProduct_repr_tmul_apply]
   simp [finiteFunctionBasis, Pi.basisFun_repr]
+  exact mul_comm _ _
 
 /-- Coordinate inner product on a finite function space. -/
 noncomputable def finiteFunctionInner
