@@ -1152,7 +1152,7 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_monotone
         finiteWeightedGraphP123LaplacianAction G y i -
           finiteWeightedGraphP123LaplacianAction G x i := by
     simp only [finiteWeightedGraphP123LaplacianAction]
-    rw [Finset.sum_sub_distrib]
+    rw [← Finset.sum_sub_distrib]
     apply Finset.sum_congr rfl
     intro j hj
     ring
