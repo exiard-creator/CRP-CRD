@@ -556,7 +556,7 @@ theorem finiteModeCoupling_implicitMidpoint_unique
     dsimp [d]
     rw [hx i, hy i]
     unfold finiteModeCoupling
-    rw [← Finset.sum_sub_distrib]
+    rw [← mul_sub, ← Finset.sum_sub_distrib]
     congr 1
     apply Finset.sum_congr rfl
     intro j hj
@@ -572,21 +572,20 @@ theorem finiteModeCoupling_implicitMidpoint_unique
       ∑ i : Fin n, d i *
         finiteModeCoupling V (fun j => d j / 2) i = 0 := by
     unfold finiteModeCoupling
+    have hrow (i : Fin n) :
+        (∑ j : Fin n, V i j * (d j / 2)) =
+          (1 / 2 : ℝ) * ∑ j : Fin n, V i j * d j := by
+      rw [← Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro j hj
+      ring
+    simp_rw [hrow]
     calc
-      (∑ i : Fin n, d i * (∑ j : Fin n, V i j * (d j / 2))) =
-          ∑ i : Fin n, d i *
-            ((1 / 2 : ℝ) * ∑ j : Fin n, V i j * d j) := by
-              apply Finset.sum_congr rfl
-              intro i hi
-              rw [← Finset.mul_sum]
-              apply congrArg
-              apply Finset.sum_congr rfl
-              intro j hj
-              ring
-      _ = (1 / 2 : ℝ) *
+      (∑ i : Fin n, d i *
+          ((1 / 2 : ℝ) * ∑ j : Fin n, V i j * d j)) =
+        (1 / 2 : ℝ) *
           ∑ i : Fin n, d i * (∑ j : Fin n, V i j * d j) := by
-            rw [Finset.mul_sum]
-            apply congrArg
+            rw [← Finset.mul_sum]
             apply Finset.sum_congr rfl
             intro i hi
             ring
