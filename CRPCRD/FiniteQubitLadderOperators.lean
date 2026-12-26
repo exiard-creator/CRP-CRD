@@ -6148,4 +6148,59 @@ theorem finiteQubitPerfectPairingSinglet_invariant
       (finiteQubitStandardPairingSinglet k),
     finiteQubitStandardPairingSinglet_invariant k W]
 
+
+/-- Every vector in the finite middle-weight E/F/H common kernel is
+fixed by every element of the componentwise diagonal finite SU(2)
+action. The concrete Dyck-plan singlet family is a basis of this
+kernel, and each basis singlet is group-invariant. This proves the
+Lie-algebra-kernel-to-group-fixed implication in this finite
+coordinate representation; it makes no infinite-dimensional claim. -/
+theorem finiteQubitMiddleWeightInfinitesimalInvariantSubspace_diagonalSU2_fixed
+    (k : Nat) (hk : 0 < k) (W : FiniteQubitSU2)
+    (z : finiteQubitMiddleWeightInfinitesimalInvariantSubspace k) :
+    Matrix.mulVec (finiteQubitDiagonalSU2Matrix (2 * k) W)
+        ((finiteQubitWeightSubspace (2 * k) k).subtype
+          ((finiteQubitMiddleWeightInfinitesimalInvariantSubspace k).subtype z)) =
+      ((finiteQubitWeightSubspace (2 * k) k).subtype
+        ((finiteQubitMiddleWeightInfinitesimalInvariantSubspace k).subtype z)) := by
+  classical
+  let S := finiteQubitDyckPlanPairingSet k
+  let v : {P // P ∈ S} →
+      finiteQubitMiddleWeightInfinitesimalInvariantSubspace k := fun P =>
+    ⟨⟨finiteQubitPerfectPairingSinglet P.1,
+        finiteQubitPerfectPairingSinglet_mem_middleWeight P.1⟩,
+      finiteQubitPerfectPairingSinglet_mem_middleWeightInfinitesimalInvariant
+        P.1⟩
+  let incl :
+      finiteQubitMiddleWeightInfinitesimalInvariantSubspace k →ₗ[ℂ]
+        (FiniteQubitBitString (2 * k) → ℂ) :=
+    (finiteQubitWeightSubspace (2 * k) k).subtype.comp
+      (finiteQubitMiddleWeightInfinitesimalInvariantSubspace k).subtype
+  have hspan : Submodule.span ℂ (Set.range v) = ⊤ := by
+    simpa [S, v] using
+      (finiteQubitDyckPlanPairingSet_singlet_basis k hk).2
+  have hz : z ∈ Submodule.span ℂ (Set.range v) := by
+    rw [hspan]
+    simp
+  have hfixed : ∀ x : finiteQubitMiddleWeightInfinitesimalInvariantSubspace k,
+      x ∈ Submodule.span ℂ (Set.range v) →
+        Matrix.mulVec (finiteQubitDiagonalSU2Matrix (2 * k) W) (incl x) =
+          incl x := by
+    intro x hx
+    refine Submodule.span_induction hx ?_ ?_ ?_ ?_
+    · simp [incl]
+    · intro a b ha hb
+      change Matrix.mulVec (finiteQubitDiagonalSU2Matrix (2 * k) W)
+          (incl a + incl b) = incl a + incl b
+      rw [Matrix.mulVec_add, ha, hb]
+    · intro c a ha
+      change Matrix.mulVec (finiteQubitDiagonalSU2Matrix (2 * k) W)
+          (c • incl a) = c • incl a
+      rw [Matrix.mulVec_smul, ha]
+    · intro y hy
+      rcases hy with ⟨P, rfl⟩
+      simpa [incl, v] using
+        finiteQubitPerfectPairingSinglet_invariant P.1 W
+  simpa [incl] using hfixed z hz
+
 end CRPCRD
