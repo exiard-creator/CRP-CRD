@@ -193,7 +193,7 @@ theorem finiteHermitianHamiltonian_conservedObservable
     dsimp [A]
     simp [Commute, SemiconjBy, hHO]
   have hUComm : U * O = O * U := by
-    have h := hgenComm.exp_left
+    have h := hgenComm.exp_left ℂ
     change U * O = O * U at h
     exact h
   calc
