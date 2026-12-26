@@ -532,6 +532,52 @@ theorem finiteModeCoupling_implicitMidpoint_spectralEnergy_eq
   exact sub_eq_zero.mp hdiff
 
 
+
+/--
+An implicit-midpoint update driven by a skew-symmetric finite
+mode-coupling matrix preserves the Euclidean squared norm exactly.
+No spectral block-diagonality or step-size restriction is required.
+-/
+theorem finiteModeCoupling_implicitMidpoint_normSq_eq
+    {n : ℕ} (x xNext : Fin n → ℝ)
+    (V : Fin n → Fin n → ℝ) (τ : ℝ)
+    (hskew : ∀ i j, V i j = - V j i)
+    (hstep : ∀ i,
+      xNext i - x i =
+        τ * finiteModeCoupling V (fun j => (xNext j + x j) / 2) i) :
+    (∑ i : Fin n, xNext i ^ 2) = ∑ i : Fin n, x i ^ 2 := by
+  classical
+  let mid : Fin n → ℝ := fun i => (xNext i + x i) / 2
+  have hzero : ∑ i : Fin n, mid i * finiteModeCoupling V mid i = 0 := by
+    have h := finiteModeCoupling_skew_spectralEnergy_derivative_eq_zero
+      (eigenvalue := fun _ : Fin n => (1 : ℝ))
+      (x := mid) (V := V) hskew
+      (by intro i j h; exact (h rfl).elim)
+    simpa using h
+  have hdiff :
+      (∑ i : Fin n, xNext i ^ 2) - ∑ i : Fin n, x i ^ 2 = 0 := by
+    calc
+      (∑ i : Fin n, xNext i ^ 2) - ∑ i : Fin n, x i ^ 2 =
+          ∑ i : Fin n, (xNext i - x i) * (xNext i + x i) := by
+            rw [Finset.sum_sub_distrib]
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+      _ = ∑ i : Fin n, (τ * finiteModeCoupling V mid i) * (2 * mid i) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [hstep i]
+            dsimp [mid]
+            ring
+      _ = 2 * τ * ∑ i : Fin n, mid i * finiteModeCoupling V mid i := by
+            rw [Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+      _ = 0 := by rw [hzero]; ring
+  exact sub_eq_zero.mp hdiff
+
+
 /--
 For a fixed initial state, an implicit-midpoint update driven by a
 skew-symmetric finite mode-coupling matrix has at most one solution.
