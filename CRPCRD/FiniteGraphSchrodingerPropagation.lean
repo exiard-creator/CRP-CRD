@@ -1734,26 +1734,27 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_energy_identity
       rw [hsolve i]
       ring
     _ =
-        c * (∑ i, (x i) ^ 2) +
+        (∑ i, c * (x i) ^ 2) +
           ∑ i, x i *
             (G.potential i * x i +
               finiteWeightedGraphP123LaplacianAction G x i) := by
-      rw [Finset.sum_add_distrib]
-      simp_rw [mul_add, Finset.sum_add_distrib]
-      simp_rw [← Finset.mul_sum]
+      rw [← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro i hi
       ring
     _ =
         c * (∑ i, (x i) ^ 2) +
           ((∑ i, G.potential i * (x i) ^ 2) +
             (1 / 2 : ℝ) *
               ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) := by
+      rw [← Finset.mul_sum]
       rw [finiteWeightedGraphP123Schrodinger_quadratic_eq_potential_add_edge_energy]
     _ =
         (∑ i, (c + G.potential i) * (x i) ^ 2) +
           (1 / 2 : ℝ) *
             ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
-      congr 1
-      rw [Finset.sum_add_distrib]
+      rw [← Finset.mul_sum]
+      rw [← Finset.sum_add_distrib]
       apply Finset.sum_congr rfl
       intro i hi
       ring
