@@ -1,3 +1,28 @@
+## Theorem 9.4: skew block-coupling conserves finite spectral energy (2026-12-26)
+
+Added `finiteModeCoupling_skew_spectralEnergy_derivative_eq_zero`
+to `CRPCRD/FiniteSpectralSectors.lean`. For a finite real mode
+space, assume the coupling matrix is skew-symmetric
+(`V i j = -V j i`) and block diagonal with respect to the declared
+spectral values (entries vanish whenever the two spectral values
+differ). The theorem proves
+`Σᵢ λᵢ xᵢ (Σⱼ Vᵢⱼ xⱼ) = 0`. Equivalently, along the finite
+linear flow `ẋ = Vx`, the instantaneous derivative of the
+quadratic spectral energy `Σᵢ λᵢ xᵢ²` is zero.
+
+The proof uses both assumptions: skew-symmetry cancels paired
+within-sector contributions, while block diagonality ensures that
+nonzero couplings have equal spectral weights. No positivity of the
+spectral values is needed for this conservation identity. This is a
+finite-dimensional algebraic result; it does not construct the
+continuum anisotropic propagator, prove its decay, or replace the
+conditional kernel estimates in Proposition 9.6.
+
+**UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0
+module-only build is pending. No local build or GitHub Actions were run.
+
+---
+
 ## §13 classification: finite coordinate-rotation obstruction for n ≥ 5 (2026-12-26)
 
 Added
