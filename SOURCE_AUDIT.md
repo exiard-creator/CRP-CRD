@@ -1,3 +1,28 @@
+## 有限重み付きグラフ resolvent の総量収支恒等式 (2026-12-27)
+
+Added `finiteWeightedGraphP123Laplacian_resolvent_total_mass` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. Summing the
+coordinate equations for `(c I + L)x = f` cancels the Laplacian
+contribution by symmetry of the edge weights and yields the exact
+balance `c * Σᵢ xᵢ = Σᵢ fᵢ`. This identifies how the shift term
+controls the total solution mass, independently of graph topology.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric
+weighted-graph structure; arbitrary real `c` and real fields `x,f`;
+and the explicit coordinatewise resolvent equation. No positivity of
+`c) or `f`, connectedness, strict edge-weight lower bound, or
+separate existence premise is imposed. The result is conditional on
+a candidate solution.
+
+**Scope:** an exact finite discrete total-mass balance. It is not an
+infinite-dimensional trace or continuum conservation theorem.
+
+**UNVERIFIED:** code commit `d3bb3c0` and this audit entry are pushed
+to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full builds
+are pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限重み付きグラフ resolvent の最大値ノルム評価 (2026-12-27)
 
 Added `finiteWeightedGraphP123Laplacian_resolvent_abs_bound` to
@@ -19,9 +44,9 @@ The statement is conditional on a candidate solution.
 not an infinite-dimensional or continuum operator theorem, and makes
 no claim about sharpness beyond the displayed bound.
 
-**UNVERIFIED:** code commit `2722d33` and this audit entry are pushed
-to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0 module build is
-pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed code commit `0ea8d17`; module
+`CRPCRD.FiniteGraphSchrodingerPropagation` succeeded (exit 0, zero
+errors), and the full repository build succeeded.
 
 ---
 
