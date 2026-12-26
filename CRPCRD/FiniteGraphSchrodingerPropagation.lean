@@ -345,6 +345,17 @@ def finiteWeightedGraphP123Hamiltonian {n : ℕ}
   else
     ((-G.kappa i j : ℝ) : ℂ)
 
+/-- On distinct vertices, the finite weighted-graph Hamiltonian
+entry is exactly the negative real edge coupling. This identifies
+the off-diagonal Hamiltonian data with the graph coupling; it is a
+finite algebraic identity. -/
+theorem finiteWeightedGraphP123Hamiltonian_offDiagonal_eq_neg_kappa
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (i j : Fin n)
+    (hij : i ≠ j) :
+    finiteWeightedGraphP123Hamiltonian G i j =
+      ((-G.kappa i j : ℝ) : ℂ) := by
+  simp [finiteWeightedGraphP123Hamiltonian, hij]
+
 
 /-- Irreflexivity and support of the coupling imply that there are no
 self-edge weights. -/
