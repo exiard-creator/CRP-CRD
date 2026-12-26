@@ -3247,6 +3247,7 @@ This formalizes invariance for the concrete finite even-qubit componentwise acti
      `finiteQubitStandardPairingSinglet_invariant` の不変性までをコード化した。これは singlet 不変部分空間全体の基底定理ではない。
    - 各非交差完全ペアリング (P) に対し、各ペア ((i,j)), (i<j) に二量子 singlet (|0_i1_j\rangle-|1_i0_j\rangle) を置き、テンソル積ベクトル (v_P) を定義する。サイト置換は成分表示の対角 (U^{\otimes 2k}) と可換なので、各 (v_P) の SU(2) 不変性は既存の局所縮約から移せる。
    - **線形独立性の見通し：** 非交差ペアリングの各左端を 0、右端を 1 とした Dyck 語を対応させる。非交差条件の下では Dyck 語からスタック規則でペアリングを復元できる。各 (v_P) の展開でこの語を辞書式先頭項として選び、他の語との三角性または先頭項の一意性を示せば独立性が得られる。符号規約と基底順序を固定し、係数が ±1 であることを明示する。
+   - **今回追加した回復定理：** `FiniteQubitLadderOperators.lean` の `finiteQubitPerfectPairingNoncrossing_partner_eq_of_profile_eq` は、二つの非交差完全ペアリングで Dyck-prefix profile が一致すれば、全サイトで partner involution が一致することを示す。profile から二値 Dyck word を復元し、既存の非交差 matching 一意性定理へ接続した。これは補助的なペア番号・端点向きまで含む構造体の等式ではなく、非交差の**非ラベル付きマッチング**の一意性である。コードは追加済みだが Muse の再ビルド前のため **未検証**。
    - **張ることの見通し：** 重み (0) 部分空間の次元は \(\binom{2k}{k}\)、重み (2) 部分空間の次元は \(\binom{2k}{k+1}\)。昇降演算子 (E,F,H) を bit-string 上に具体的に定義し、\([E,F]=H\)、随伴関係 (E^*=F) を証明する。重み (2) 上で対応する降下写像が単射であることから、重み (0\to2) の (E) が全射となり、
      \[
        \dim\ker(E|_{W_0})=
