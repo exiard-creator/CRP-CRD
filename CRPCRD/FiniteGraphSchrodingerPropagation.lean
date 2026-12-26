@@ -1088,6 +1088,47 @@ theorem finiteWeightedGraphP123Laplacian_superharmonic_strong_maximum_principle
   exact hprop i j hconn hmax
 
 
+/-- Positivity preservation for the shifted finite weighted-graph
+Laplacian resolvent. If c is strictly positive and
+(c I + L)x = f coordinatewise with f nonnegative, then x is
+nonnegative. The proof uses a negative global minimum as a
+contradiction. No connectedness or uniform positive lower bound on
+the edge weights is required. -/
+theorem finiteWeightedGraphP123Laplacian_resolvent_nonneg
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : ℝ) (hc : 0 < c) (x f : Fin n → ℝ)
+    (hf : ∀ i, 0 ≤ f i)
+    (hsolve : ∀ i,
+      c * x i + finiteWeightedGraphP123LaplacianAction G x i = f i) :
+    ∀ i, 0 ≤ x i := by
+  classical
+  by_contra hnot
+  push_neg at hnot
+  have hnegative :
+      (Finset.univ.filter fun j : Fin n => x j < 0).Nonempty := by
+    obtain ⟨j, hj⟩ := hnot
+    exact ⟨j, Finset.mem_filter.mpr ⟨Finset.mem_univ j, hj⟩⟩
+  obtain ⟨i, hi, hmin⟩ :=
+    (Finset.univ.filter fun j : Fin n => x j < 0).exists_min_image
+      (fun j => x j) hnegative
+  have hxi : x i < 0 := (Finset.mem_filter.mp hi).2
+  have hminAll : ∀ j, x i ≤ x j := by
+    intro j
+    by_cases hj : x j < 0
+    · exact hmin j (Finset.mem_filter.mpr ⟨Finset.mem_univ j, hj⟩)
+    · exact le_trans (le_of_lt hxi) (le_of_not_gt hj)
+  have hrow :
+      finiteWeightedGraphP123LaplacianAction G x i ≤ 0 := by
+    unfold finiteWeightedGraphP123LaplacianAction
+    apply Finset.sum_nonpos
+    intro j hj
+    exact mul_nonpos_of_nonneg_of_nonpos
+      (G.kappa_nonneg i j) (sub_nonpos.mpr (hminAll j))
+  have hcx : c * x i < 0 := mul_neg_of_pos_of_neg hc hxi
+  have := hsolve i
+  linarith [hf i]
+
+
 /-- A quantitative pinned Poincare estimate for a complete finite
 weighted graph. If every off-diagonal coupling is bounded below by
 a common positive constant, then the Dirichlet energy controls the
