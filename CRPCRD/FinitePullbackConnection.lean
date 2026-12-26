@@ -104,6 +104,52 @@ theorem discretePathEndpoint_map
   | cons next rest ih =>
       simp [discretePathEndpoint, ih]
 
+/-- U(1)-valued holonomy along a finite oriented vertex path,
+obtained by exponentiating its real connection transport. -/
+noncomputable def discretePathHolonomy
+    {V : Type*} (A : DiscreteConnection V) (start : V)
+    (vertices : List V) : ℂ :=
+  Complex.exp (Complex.I * (discretePathIntegral A start vertices : ℂ))
+
+/-- An open-path holonomy transforms by the relative gauge phase at
+its endpoint and starting point. This is the finite-path Wilson-line
+covariance law; it requires no antisymmetry or closed-path assumption. -/
+theorem discretePathHolonomy_gauge_covariant
+    {V : Type*} (A : DiscreteConnection V)
+    (χ : DiscreteGaugeParameter V) (start : V)
+    (vertices : List V) :
+    discretePathHolonomy (discreteGaugeTransform A χ) start vertices =
+      Complex.exp
+        (Complex.I *
+          ((χ (discretePathEndpoint start vertices) : ℂ) -
+            (χ start : ℂ))) *
+        discretePathHolonomy A start vertices := by
+  unfold discretePathHolonomy
+  rw [discretePathIntegral_gauge_transform]
+  have hsplit :
+      Complex.I *
+          ((discretePathIntegral A start vertices +
+            χ (discretePathEndpoint start vertices) - χ start : ℝ) : ℂ) =
+        Complex.I * (discretePathIntegral A start vertices : ℂ) +
+          Complex.I *
+            ((χ (discretePathEndpoint start vertices) : ℂ) -
+              (χ start : ℂ)) := by
+    push_cast
+    ring
+  rw [hsplit, Complex.exp_add]
+
+/-- Holonomy around a closed finite path is invariant under every
+exact vertex gauge transformation. -/
+theorem discreteClosedPathHolonomy_gauge_invariant
+    {V : Type*} (A : DiscreteConnection V)
+    (χ : DiscreteGaugeParameter V) (start : V)
+    (vertices : List V)
+    (hclosed : discretePathEndpoint start vertices = start) :
+    discretePathHolonomy (discreteGaugeTransform A χ) start vertices =
+      discretePathHolonomy A start vertices := by
+  rw [discretePathHolonomy_gauge_covariant, hclosed]
+  simp
+
 /-- Additive transport of a pulled-back connection equals transport
 along the corresponding mapped path in the original vertex set. -/
 theorem discretePathIntegral_pullback
