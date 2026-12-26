@@ -91,6 +91,7 @@ import CRPCRD.FiniteVectorKernelConnectionDynamics
 import CRPCRD.FiniteGeneralDimensionalStabilizer
 import CRPCRD.FiniteGeneralDimensionalBivectorNoReturn
 import CRPCRD.FiniteHodgeDegree
+import CRPCRD.FiniteProposition20_2SevenDimensional
 import CRPCRD.FiniteAngularHodgeDegree
 import CRPCRD.FiniteObservationFiberClosure
 import CRPCRD.FiniteTwoDimensionalReturn
