@@ -1644,11 +1644,12 @@ theorem finiteStochasticKernel_invariantProbability_unique_of_stronglyConnected
   have hn : 0 < n := by
     rcases Nat.eq_zero_or_pos n with hzero | hpos
     · subst hzero
-      simp at σ.total_one
+      have htot := σ.total_one
+      simp at htot
     · exact hpos
   obtain ⟨root, hroot_mem, hroot_max⟩ :=
-    Finset.exists_max_image Finset.univ
-      (Finset.univ_nonempty_iff.mpr ⟨⟨0, hn⟩⟩) f
+    Finset.exists_max_image Finset.univ f
+      (Finset.univ_nonempty_iff.mpr ⟨⟨0, hn⟩⟩)
   let M : ℝ := f root
   have hmax (i : Fin n) : f i ≤ M :=
     hroot_max i (Finset.mem_univ i)
@@ -1676,10 +1677,9 @@ theorem finiteStochasticKernel_invariantProbability_unique_of_stronglyConnected
               rw [hσfixed b, hρfixed b]
         _ = 0 := by
               have hb' : ρ.population b = σ.population b * M := by
-                have := congrArg (fun x : ℝ => x * σ.population b) hb
-                dsimp [f] at this
-                field_simp at this
-                nlinarith
+                have h := hρratio b
+                rw [hb] at h
+                exact h
               rw [hb']
               ring
     have hterm_nonneg (j : Fin n) :
@@ -1696,12 +1696,11 @@ theorem finiteStochasticKernel_invariantProbability_unique_of_stronglyConnected
         _ = 0 := hsumzero
     have hfactor : 0 < K.weight b a * σ.population a :=
       mul_pos hab (hσpos a)
-    have hzero : M - f a = 0 := by
-      by_contra hne
-      have hle : M - f a ≤ 0 := le_of_not_gt hne
-      have hnonneg : 0 ≤ M - f a := sub_nonneg.mpr (hmax a)
-      exact hne (le_antisymm hle hnonneg)
-    nlinarith [hfactor]
+    have hprod : K.weight b a * σ.population a * (M - f a) = 0 :=
+      le_antisymm hterm_le (hterm_nonneg a)
+    have hzero : M - f a = 0 :=
+      (mul_eq_zero.mp hprod).resolve_left (ne_of_gt hfactor)
+    linarith
   have hreach : ∀ {i j : Fin n},
       Relation.ReflTransGen
         (fun a b : Fin n => 0 < K.weight b a) i j →
