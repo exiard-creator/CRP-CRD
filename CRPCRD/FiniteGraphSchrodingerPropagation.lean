@@ -396,7 +396,9 @@ theorem finiteWeightedGraphP123Hamiltonian_quadraticForm_im_zero
     rw [finiteWeightedGraphP123Hamiltonian_hermitian G i j, star_star]
     ring
   have him := congrArg Complex.im hq
-  simp only [Complex.conj_im] at him
+  have him' : -q.im = q.im := by
+    simpa only [Complex.star_def, Complex.conj_im] using him
+  change q.im = 0
   linarith
 /-- Dividing the Hamiltonian by the positive action scale gives the
 generator in ψ̇ = −iHψ/ℏ, matching the existing finite Schrödinger
