@@ -125,4 +125,58 @@ theorem finiteCurvatureEnergyPairing_le
         (coupling ^ 2 / (2 * η)) * ‖source‖ ^ 2 := by
           nlinarith [hyoung]
 
+
+/-- Exact one-step energy increment for an explicit finite curvature
+update. The time step is a real scalar; no differential equation or
+limit is assumed. -/
+theorem finiteCurvatureEnergy_explicitEuler_increment
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (τ η coupling : ℝ) (curvature : F) (source : A) :
+    (inner
+      (curvature + τ • D.d
+        (finiteConnectionVelocity D η coupling curvature source))
+      (curvature + τ • D.d
+        (finiteConnectionVelocity D η coupling curvature source)) : ℝ) =
+      (inner curvature curvature : ℝ) +
+        2 * τ * (inner curvature
+          (D.d (finiteConnectionVelocity D η coupling curvature source)) : ℝ) +
+        τ ^ 2 * (inner
+          (D.d (finiteConnectionVelocity D η coupling curvature source))
+          (D.d (finiteConnectionVelocity D η coupling curvature source)) : ℝ) := by
+  simp [inner_add_left, inner_add_right, inner_smul_left,
+    inner_smul_right, real_inner_comm]
+  <;> ring
+
+/-- Finite explicit-Euler curvature-energy estimate. Under positive
+damping and a nonnegative step, the instantaneous source/dissipation
+bound controls the linear energy increment; the final quadratic term
+is the exact discrete-step correction. -/
+theorem finiteCurvatureEnergy_explicitEuler_le
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (τ η coupling : ℝ) (hτ : 0 ≤ τ) (hη : 0 < η)
+    (curvature : F) (source : A) :
+    (inner
+      (curvature + τ • D.d
+        (finiteConnectionVelocity D η coupling curvature source))
+      (curvature + τ • D.d
+        (finiteConnectionVelocity D η coupling curvature source)) : ℝ) ≤
+      (inner curvature curvature : ℝ) +
+        τ * (-η * ‖D.codifferential curvature‖ ^ 2 +
+          (coupling ^ 2 / η) * ‖source‖ ^ 2) +
+        τ ^ 2 * (inner
+          (D.d (finiteConnectionVelocity D η coupling curvature source))
+          (D.d (finiteConnectionVelocity D η coupling curvature source)) : ℝ) := by
+  rw [finiteCurvatureEnergy_explicitEuler_increment]
+  have hpair := finiteCurvatureEnergyPairing_le
+    D η coupling hη curvature source
+  have hscaled := mul_le_mul_of_nonneg_left hpair
+    (show 0 ≤ 2 * τ by positivity)
+  nlinarith
+
 end CRPCRD
