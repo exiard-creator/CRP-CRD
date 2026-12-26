@@ -5507,3 +5507,32 @@ according to Muse's verified corrections in code commit `1b4caad`
 (hstep subtraction, sum-factor rewrites, removal of an unnecessary
 congruence step, and the final coordinate-square argument).
 The theorem remains **UNVERIFIED** until Muse rebuilds this revision.
+
+## Theorem 9.4: finite implicit-midpoint uniqueness verified (2026-12-26)
+
+Muse confirmed `finiteModeCoupling_implicitMidpoint_unique` in
+`CRPCRD.FiniteSpectralSectors` at commit `88513a2` (module build
+exit 0, zero errors). The result gives uniqueness conditional on the
+implicit-midpoint update equation, under skew-symmetry alone; it does
+not establish existence.
+
+## §8: composition law for two finite partial traces (2026-12-26)
+
+Added `finiteGeneralPartialTraceRight_prod` to
+`CRPCRD/FiniteGeneralPartialTrace.lean`. For finite index types
+A, D, and E and an arbitrary complex matrix on
+A × (D × E), tracing out E first and then D gives exactly the same
+matrix as tracing out the combined discarded factor D × E. The
+re-association of the triple product coordinates is made explicit in
+the theorem.
+
+**Assumptions:** only finiteness and decidable equality of the three
+coordinate types. The input matrix need not be positive, Hermitian, or
+normalized. This is the finite-dimensional composition law for partial
+trace; it makes no claim about infinite-dimensional trace-class
+operators.
+
+**UNVERIFIED:** the theorem was pushed to `main` in code commits
+`2117f79` and `186609f` (the latter corrects the explicit
+re-association map). Lean 4.19.0 / Mathlib 4.19.0 verification is
+pending. No local build or GitHub Actions were run.
