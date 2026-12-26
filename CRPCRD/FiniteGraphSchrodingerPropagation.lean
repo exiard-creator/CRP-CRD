@@ -886,6 +886,45 @@ theorem finiteWeightedGraphP123Laplacian_maximum_principle
   exact hedge j hpos
 
 
+/-- Strong discrete maximum principle on positive-weight components.
+If a real field is harmonic at every vertex and attains a global
+maximum at a chosen vertex, then it is constant on the entire
+positive-coupling component of that vertex. This applies to sparse
+finite graphs with nonuniform nonnegative edge weights; no completeness
+or uniform lower bound on positive weights is assumed. -/
+theorem finiteWeightedGraphP123Laplacian_strong_maximum_principle
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (x : Fin n → ℝ)
+    (i : Fin n)
+    (hmax : ∀ j, x j ≤ x i)
+    (hharmonic : ∀ v,
+      finiteWeightedGraphP123LaplacianAction G x v = 0) :
+    ∀ j, FiniteWeightedGraphP123PositiveConnected G i j →
+      x j = x i := by
+  have hprop : ∀ (a b : Fin n),
+      FiniteWeightedGraphP123PositiveConnected G a b →
+        (∀ k, x k ≤ x a) → x b = x a := by
+    intro a b hab
+    induction hab with
+    | refl a =>
+        intro _
+        rfl
+    | edge hedge =>
+        intro hmaxa
+        exact (finiteWeightedGraphP123Laplacian_maximum_principle
+          G x a hmaxa (hharmonic a)) _ hedge
+    | @trans a b c hab hbc ihab ihbc =>
+        intro hmaxa
+        have hba : x b = x a := ihab hmaxa
+        have hmaxb : ∀ k, x k ≤ x b := by
+          intro k
+          rw [hba]
+          exact hmaxa k
+        have hcb : x c = x b := ihbc hmaxb
+        exact hcb.trans hba
+  intro j hconn
+  exact hprop i j hconn hmax
+
+
 /-- A quantitative pinned Poincare estimate for a complete finite
 weighted graph. If every off-diagonal coupling is bounded below by
 a common positive constant, then the Dirichlet energy controls the
