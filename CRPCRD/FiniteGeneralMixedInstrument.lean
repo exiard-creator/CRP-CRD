@@ -118,6 +118,25 @@ theorem finiteGeneralMixedOutcomeProbability_eq_effectTrace
   unfold finiteGeneralMixedOutcomeProbability
   rw [← finiteGeneralSelectiveMatrix_trace_eq_effect]
 
+ /-- The probabilities of all outcomes of a finite POVM sum to one.
+This is the finite Born-rule normalization identity for a mixed
+density state. -/
+theorem finiteGeneralMixedOutcomeProbability_sum_eq_one
+    (M : FiniteGeneralPOVM ι κ)
+    (ρ : FiniteGeneralDensityState ι) :
+    (∑ k, finiteGeneralMixedOutcomeProbability M k ρ) = 1 := by
+  calc
+    (∑ k, finiteGeneralMixedOutcomeProbability M k ρ) =
+        (Matrix.trace (finiteGeneralNonselectiveMatrix M ρ)).re := by
+          simp [finiteGeneralMixedOutcomeProbability,
+            finiteGeneralNonselectiveMatrix, Matrix.trace_sum,
+            Complex.re_sum]
+    _ = (Matrix.trace ρ.matrix).re := by
+          rw [finiteGeneralNonselectiveMatrix_trace]
+    _ = 1 := by
+          rw [ρ.trace_one]
+          norm_num
+
 /-- The nonselective mixed-state output, summing all outcomes. -/
 def finiteGeneralNonselectiveMatrix
     (M : FiniteGeneralPOVM ι κ)
