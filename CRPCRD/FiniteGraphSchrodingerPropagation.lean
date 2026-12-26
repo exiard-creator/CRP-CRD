@@ -54,6 +54,155 @@ cone are not formalized. The code has not been build-verified.
 
 
 -/
+
+
+/-- A finite natural-valued distance-like function. The matrix-power
+argument uses only zero diagonal and the triangle inequality; symmetry
+and separation are not required here. To instantiate the paper's
+undirected graph distance, supply its usual metric properties as well. -/
+structure FiniteGraphP124Distance (n : ℕ) where
+  dist : Fin n → Fin n → ℕ
+  dist_self : ∀ i, dist i i = 0
+  dist_triangle : ∀ i k j, dist i j ≤ dist i k + dist k j
+
+/-- Proposition 12.4, algebraic core: if a matrix generator has no
+nonzero entry beyond one graph edge, then its mth power has no
+nonzero entry between vertices whose graph distance exceeds m. -/
+theorem finiteGraphP124_matrixPower_eq_zero_below_distance
+    {n : ℕ} (G : FiniteGraphP124Distance n)
+    (H : Matrix (Fin n) (Fin n) ℂ)
+    (hlocal : ∀ i j, H i j ≠ 0 → G.dist i j ≤ 1)
+    (m : ℕ) (i j : Fin n) (hfar : m < G.dist i j) :
+    (H ^ m) i j = 0 := by
+  classical
+  induction m generalizing i j with
+  | zero =>
+      have hij : i ≠ j := by
+        intro h
+        subst j
+        have : 0 < G.dist i i := by simpa using hfar
+        rw [G.dist_self] at this
+        omega
+      simp [Matrix.one_apply, hij]
+  | succ m ih =>
+      rw [pow_succ]
+      simp only [Matrix.mul_apply]
+      apply Finset.sum_eq_zero
+      intro k hk
+      by_cases hleft : (H ^ m) i k = 0
+      · simp [hleft]
+      · by_cases hright : H k j = 0
+        · simp [hright]
+        · have hik : G.dist i k ≤ m := by
+            by_contra hnot
+            have hgt : m < G.dist i k := by omega
+            exact hleft (ih i k hgt)
+          have hkj : G.dist k j ≤ 1 := hlocal k j hright
+          have htri := G.dist_triangle i k j
+          omega
+
+/-- The finite matrix exponential used for Proposition 12.4. Its norm
+is Mathlib's L-infinity induced operator norm (the maximum absolute
+row-sum norm). The local normed-algebra choice is explicit because
+Mathlib deliberately does not choose a canonical matrix norm. -/
+noncomputable local instance instFiniteGraphP124MatrixNormedRing {n : ℕ} :
+    NormedRing (Matrix (Fin n) (Fin n) ℂ) :=
+  Matrix.linftyOpNormedRing
+
+noncomputable local instance instFiniteGraphP124MatrixNormedAlgebra {n : ℕ} :
+    NormedAlgebra ℂ (Matrix (Fin n) (Fin n) ℂ) :=
+  Matrix.linftyOpNormedAlgebra
+
+noncomputable def finiteGraphP124MatrixExp {n : ℕ}
+    (H : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=
+  NormedSpace.exp ℂ H
+
+/-- Proposition 12.4, equation (138), finite-matrix form. If the
+matrix is supported on the diagonal and one-edge transitions, then
+the (i,j) coefficient of its exponential has no contributions below
+the graph distance. The remaining series is indexed from zero, with
+the factorial and matrix-power indices shifted by the distance. -/
+theorem finiteGraphP124_matrixExp_entry_eq_tail
+    {n : ℕ} (G : FiniteGraphP124Distance n)
+    (H : Matrix (Fin n) (Fin n) ℂ)
+    (hlocal : ∀ i j, H i j ≠ 0 → G.dist i j ≤ 1)
+    (r : ℕ) (i j : Fin n) (hr : r ≤ G.dist i j) :
+    finiteGraphP124MatrixExp H i j =
+      ∑' m : ℕ, ((Nat.factorial (m + r) : ℝ)⁻¹) • (H ^ (m + r)) i j := by
+  change (NormedSpace.exp ℂ H) i j = _
+  let f : ℕ → Matrix (Fin n) (Fin n) ℂ :=
+    fun m => ((Nat.factorial m : ℂ)⁻¹) • H ^ m
+  have hs : HasSum f (NormedSpace.exp ℂ H) := by
+    simpa [f] using (NormedSpace.exp_series_hasSum_exp' (𝕂 := ℂ) H)
+  have hshift : Summable (fun m : ℕ => f (m + r)) :=
+    (summable_nat_add_iff r).mpr hs.summable
+  have hsplit := hs.summable.sum_add_tsum_nat_add r
+  have hentry := congrArg (fun X : Matrix (Fin n) (Fin n) ℂ => X i j) hsplit
+  simp only [Matrix.add_apply] at hentry
+  let ev₁ : Matrix (Fin n) (Fin n) ℂ →L[ℂ] (Fin n → ℂ) :=
+    ContinuousLinearMap.proj i
+  let ev₂ : (Fin n → ℂ) →L[ℂ] ℂ :=
+    ContinuousLinearMap.proj j
+  let ev : Matrix (Fin n) (Fin n) ℂ →L[ℂ] ℂ :=
+    ev₂.comp ev₁
+  have hev := ev.map_tsum hshift
+  have hev' :
+      (∑' m : ℕ, f (m + r)) i j =
+        ∑' m : ℕ, f (m + r) i j := by
+    simpa [ev] using hev
+  rw [hs.tsum_eq] at hentry
+  rw [hev'] at hentry
+  simp only [Matrix.add_apply, Matrix.sum_apply, Matrix.smul_apply, f] at hentry
+  have hlow :
+      (∑ m ∈ Finset.range r,
+        ((Nat.factorial m : ℂ)⁻¹) • (H ^ m) i j) = 0 := by
+    apply Finset.sum_eq_zero
+    intro m hm
+    have hm' : m < r := Finset.mem_range.mp hm
+    have hfar : m < G.dist i j := lt_of_lt_of_le hm' hr
+    rw [finiteGraphP124_matrixPower_eq_zero_below_distance
+      G H hlocal m i j hfar]
+    simp
+  rw [hlow, zero_add] at hentry
+  simpa [Nat.add_comm, Complex.real_smul] using hentry.symm
+
+/-- Each matrix-power entry is bounded by the corresponding power of
+the L-infinity induced operator norm. This is the norm choice used
+for M in the finite-graph exponential estimate; it is the maximum
+absolute row-sum norm, not the Hilbert-space L2 operator norm. -/
+theorem finiteGraphP124_matrixPower_entry_norm_le
+    {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ)
+    (m : ℕ) (i j : Fin n) :
+    ‖(H ^ m) i j‖ ≤ ‖H‖ ^ m := by
+  cases n with
+  | zero => exact Fin.elim0 i
+  | succ n =>
+    letI : Nonempty (Fin (n + 1)) := ⟨0⟩
+    have hentry : ‖(H ^ m) i j‖ ≤ ‖H ^ m‖ := by
+      rw [Matrix.linfty_opNorm_def]
+      have hrow :
+          ‖(H ^ m) i j‖₊ ≤
+            ∑ k : Fin (n + 1), ‖(H ^ m) i k‖₊ :=
+        Finset.single_le_sum
+          (s := Finset.univ)
+          (f := fun k : Fin (n + 1) => ‖(H ^ m) i k‖₊)
+          (fun k hk => zero_le (‖(H ^ m) i k‖₊))
+          (Finset.mem_univ j)
+      have hsup := Finset.le_sup (s := (Finset.univ : Finset (Fin (n + 1))))
+        (f := fun i : Fin (n + 1) => ∑ k : Fin (n + 1), ‖(H ^ m) i k‖₊)
+        (Finset.mem_univ i)
+      exact_mod_cast le_trans hrow hsup
+    have hpow (m : ℕ) : ‖H ^ m‖ ≤ ‖H‖ ^ m := by
+      induction m with
+      | zero => simp
+      | succ m ih =>
+          rw [pow_succ, pow_succ]
+          exact (Matrix.linfty_opNorm_mul (H ^ m) H).trans
+            (mul_le_mul_of_nonneg_right ih (norm_nonneg _))
+    calc
+      ‖(H ^ m) i j‖ ≤ ‖H ^ m‖ := hentry
+      _ ≤ ‖H‖ ^ m := hpow m
+
 /-- The factorial product divides the factorial of the sum, hence is
 no larger than it. This is the natural-number comparison underlying
 the scalar exponential-tail estimate. -/
@@ -118,7 +267,8 @@ theorem finiteGraphP124_real_factorial_tail_le_exp
           (∑' k : ℕ, x ^ k / (Nat.factorial k : ℝ)) :=
       hbase.tsum_mul_left _
     _ = Real.exp x * (x ^ r / (Nat.factorial r : ℝ)) := by
-      rw [Real.exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum_div ℝ]
+      have hexp := congrFun (NormedSpace.exp_eq_tsum_div ℝ) x
+      rw [Real.exp_eq_exp_ℝ, hexp]
       ring
 
 /-- Schrödinger propagator for the finite graph Hamiltonian. The
@@ -217,9 +367,6 @@ theorem finiteGraphP124_schrodingerPropagator_norm_le
     _ ≤ Real.exp x *
         (x ^ (G.dist i j) /
           (Nat.factorial (G.dist i j) : ℝ)) := htailBound
-The regular-lattice continuum limit in Proposition 12.5 is expressly
-excluded. This module has not been build-verified; verification awaits
-the next full Lean 4.19.0 / Mathlib 4.19.0 build.
 
 namespace CRPCRD
 
@@ -263,51 +410,6 @@ theorem finiteGraphP123_regionComplementBalance
     (∑ i ∈ R, finiteQuantumDensityDerivative H ψ i) +
       (∑ i ∈ Rᶜ, finiteQuantumDensityDerivative H ψ i) = 0 := by
   exact finiteQuantumDensityRate_region_complement H ψ hH R
-
-/-- A finite natural-valued distance-like function. The matrix-power
-argument uses only zero diagonal and the triangle inequality; symmetry
-and separation are not required here. To instantiate the paper's
-undirected graph distance, supply its usual metric properties as well. -/
-structure FiniteGraphP124Distance (n : ℕ) where
-  dist : Fin n → Fin n → ℕ
-  dist_self : ∀ i, dist i i = 0
-  dist_triangle : ∀ i k j, dist i j ≤ dist i k + dist k j
-
-/-- Proposition 12.4, algebraic core: if a matrix generator has no
-nonzero entry beyond one graph edge, then its mth power has no
-nonzero entry between vertices whose graph distance exceeds m. -/
-theorem finiteGraphP124_matrixPower_eq_zero_below_distance
-    {n : ℕ} (G : FiniteGraphP124Distance n)
-    (H : Matrix (Fin n) (Fin n) ℂ)
-    (hlocal : ∀ i j, H i j ≠ 0 → G.dist i j ≤ 1)
-    (m : ℕ) (i j : Fin n) (hfar : m < G.dist i j) :
-    (H ^ m) i j = 0 := by
-  classical
-  induction m generalizing i j with
-  | zero =>
-      have hij : i ≠ j := by
-        intro h
-        subst j
-        have : 0 < G.dist i i := by simpa using hfar
-        rw [G.dist_self] at this
-        omega
-      simp [Matrix.one_apply, hij]
-  | succ m ih =>
-      rw [pow_succ]
-      simp only [Matrix.mul_apply]
-      apply Finset.sum_eq_zero
-      intro k hk
-      by_cases hleft : (H ^ m) i k = 0
-      · simp [hleft]
-      · by_cases hright : H k j = 0
-        · simp [hright]
-        · have hik : G.dist i k ≤ m := by
-            by_contra hnot
-            have hgt : m < G.dist i k := by omega
-            exact hleft (ih i k hgt)
-          have hkj : G.dist k j ≤ 1 := hlocal k j hright
-          have htri := G.dist_triangle i k j
-          omega
 
 /-- Every matrix-power coefficient of order strictly below the graph
 distance is zero: the first-possible-transfer-order assertion of
@@ -497,109 +599,6 @@ theorem finiteWeightedGraphP123Generator_local
         G.kappa_zero_of_not_adj i j hadj'
       simp [finiteWeightedGraphP123Generator,
         finiteWeightedGraphP123Hamiltonian, hij, hk] at hnonzero
-
-
-/-- The finite matrix exponential used for Proposition 12.4. Its norm
-is Mathlib's L-infinity induced operator norm (the maximum absolute
-row-sum norm). The local normed-algebra choice is explicit because
-Mathlib deliberately does not choose a canonical matrix norm. -/
-noncomputable local instance instFiniteGraphP124MatrixNormedRing {n : ℕ} :
-    NormedRing (Matrix (Fin n) (Fin n) ℂ) :=
-  Matrix.linftyOpNormedRing
-
-noncomputable local instance instFiniteGraphP124MatrixNormedAlgebra {n : ℕ} :
-    NormedAlgebra ℂ (Matrix (Fin n) (Fin n) ℂ) :=
-  Matrix.linftyOpNormedAlgebra
-
-noncomputable def finiteGraphP124MatrixExp {n : ℕ}
-    (H : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=
-  NormedSpace.exp ℂ H
-
-/-- Proposition 12.4, equation (138), finite-matrix form. If the
-matrix is supported on the diagonal and one-edge transitions, then
-the (i,j) coefficient of its exponential has no contributions below
-the graph distance. The remaining series is indexed from zero, with
-the factorial and matrix-power indices shifted by the distance. -/
-theorem finiteGraphP124_matrixExp_entry_eq_tail
-    {n : ℕ} (G : FiniteGraphP124Distance n)
-    (H : Matrix (Fin n) (Fin n) ℂ)
-    (hlocal : ∀ i j, H i j ≠ 0 → G.dist i j ≤ 1)
-    (r : ℕ) (i j : Fin n) (hr : r ≤ G.dist i j) :
-    finiteGraphP124MatrixExp H i j =
-      ∑' m : ℕ, ((Nat.factorial (m + r) : ℝ)⁻¹) • (H ^ (m + r)) i j := by
-  change (NormedSpace.exp ℂ H) i j = _
-  let f : ℕ → Matrix (Fin n) (Fin n) ℂ :=
-    fun m => ((Nat.factorial m : ℂ)⁻¹) • H ^ m
-  have hs : HasSum f (NormedSpace.exp ℂ H) := by
-    simpa [f] using (NormedSpace.exp_series_hasSum_exp' (𝕂 := ℂ) H)
-  have hshift : Summable (fun m : ℕ => f (m + r)) :=
-    (summable_nat_add_iff r).mpr hs.summable
-  have hsplit := hs.summable.sum_add_tsum_nat_add r
-  have hentry := congrArg (fun X : Matrix (Fin n) (Fin n) ℂ => X i j) hsplit
-  simp only [Matrix.add_apply] at hentry
-  let ev₁ : Matrix (Fin n) (Fin n) ℂ →L[ℂ] (Fin n → ℂ) :=
-    ContinuousLinearMap.proj i
-  let ev₂ : (Fin n → ℂ) →L[ℂ] ℂ :=
-    ContinuousLinearMap.proj j
-  let ev : Matrix (Fin n) (Fin n) ℂ →L[ℂ] ℂ :=
-    ev₂.comp ev₁
-  have hev := ev.map_tsum hshift
-  have hev' :
-      (∑' m : ℕ, f (m + r)) i j =
-        ∑' m : ℕ, f (m + r) i j := by
-    simpa [ev] using hev
-  rw [hs.tsum_eq] at hentry
-  rw [hev'] at hentry
-  simp only [Matrix.add_apply, Matrix.sum_apply, Matrix.smul_apply, f] at hentry
-  have hlow :
-      (∑ m ∈ Finset.range r,
-        ((Nat.factorial m : ℂ)⁻¹) • (H ^ m) i j) = 0 := by
-    apply Finset.sum_eq_zero
-    intro m hm
-    have hm' : m < r := Finset.mem_range.mp hm
-    have hfar : m < G.dist i j := lt_of_lt_of_le hm' hr
-    rw [finiteGraphP124_matrixPower_eq_zero_below_distance
-      G H hlocal m i j hfar]
-    simp
-  rw [hlow, zero_add] at hentry
-  simpa [Nat.add_comm, Complex.real_smul] using hentry.symm
-
-/-- Each matrix-power entry is bounded by the corresponding power of
-the L-infinity induced operator norm. This is the norm choice used
-for M in the finite-graph exponential estimate; it is the maximum
-absolute row-sum norm, not the Hilbert-space L2 operator norm. -/
-theorem finiteGraphP124_matrixPower_entry_norm_le
-    {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ)
-    (m : ℕ) (i j : Fin n) :
-    ‖(H ^ m) i j‖ ≤ ‖H‖ ^ m := by
-  cases n with
-  | zero => exact Fin.elim0 i
-  | succ n =>
-    letI : Nonempty (Fin (n + 1)) := ⟨0⟩
-    have hentry : ‖(H ^ m) i j‖ ≤ ‖H ^ m‖ := by
-      rw [Matrix.linfty_opNorm_def]
-      have hrow :
-          ‖(H ^ m) i j‖₊ ≤
-            ∑ k : Fin (n + 1), ‖(H ^ m) i k‖₊ :=
-        Finset.single_le_sum
-          (s := Finset.univ)
-          (f := fun k : Fin (n + 1) => ‖(H ^ m) i k‖₊)
-          (fun k hk => zero_le (‖(H ^ m) i k‖₊))
-          (Finset.mem_univ j)
-      have hsup := Finset.le_sup (s := (Finset.univ : Finset (Fin (n + 1))))
-        (f := fun i : Fin (n + 1) => ∑ k : Fin (n + 1), ‖(H ^ m) i k‖₊)
-        (Finset.mem_univ i)
-      exact_mod_cast le_trans hrow hsup
-    have hpow (m : ℕ) : ‖H ^ m‖ ≤ ‖H‖ ^ m := by
-      induction m with
-      | zero => simp
-      | succ m ih =>
-          rw [pow_succ, pow_succ]
-          exact (Matrix.linfty_opNorm_mul (H ^ m) H).trans
-            (mul_le_mul_of_nonneg_right ih (norm_nonneg _))
-    calc
-      ‖(H ^ m) i j‖ ≤ ‖H ^ m‖ := hentry
-      _ ≤ ‖H‖ ^ m := hpow m
 
 
 /-- The real weighted graph Laplacian associated with the coupling
@@ -1510,14 +1509,14 @@ distance d is bounded by the factorially suppressed dth-order tail.
 The result is finite and discrete; no continuum limit is asserted. -/
 theorem finiteWeightedGraphP123SchrodingerPropagator_entry_bound
     {n : ℕ} (G : FiniteWeightedGraphP123 n)
-    (D : FiniteGraphP124Distance n)
+    (D : _root_.FiniteGraphP124Distance n)
     (hadj : ∀ i j, G.adjacent i j → D.dist i j ≤ 1)
     (t hbar M : ℝ) (hhbar : 0 < hbar)
     (hM : ‖(fun i j =>
       finiteWeightedGraphP123Generator G hbar hhbar i j :
         Matrix (Fin n) (Fin n) ℂ)‖ ≤ M)
     (i j : Fin n) :
-    ‖finiteGraphP124SchrodingerPropagator
+    ‖_root_.finiteGraphP124SchrodingerPropagator
       (fun a b => finiteWeightedGraphP123Generator G hbar hhbar a b)
       t hbar i j‖ ≤
       Real.exp (|t| * M / hbar) *
@@ -1529,7 +1528,7 @@ theorem finiteWeightedGraphP123SchrodingerPropagator_entry_bound
     intro a b hab
     exact finiteWeightedGraphP123Generator_local
       G D hadj hbar hhbar a b (by simpa [H] using hab)
-  have hbound := finiteGraphP124_schrodingerPropagator_norm_le
+  have hbound := _root_.finiteGraphP124_schrodingerPropagator_norm_le
     D H hlocal t hbar M hhbar (by simpa [H] using hM) i j
   simpa [H] using hbound
 
