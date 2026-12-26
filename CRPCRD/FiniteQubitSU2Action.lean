@@ -150,7 +150,7 @@ of the invariant ray is a separate statement and is not claimed here.
 /-- The normalized two-qubit computational singlet. -/
 noncomputable def finiteTwoQubitNormalizedSU2Singlet :
     FiniteTwoQubitTensorState :=
-  (1 / Real.sqrt 2 : ℝ) • finiteTwoQubitSU2Singlet
+  ((1 / Real.sqrt 2 : ℝ) : ℂ) • finiteTwoQubitSU2Singlet
 
 /-- The normalized singlet has total squared coordinate norm one. -/
 theorem finiteTwoQubitNormalizedSU2Singlet_normSq :
@@ -180,7 +180,7 @@ theorem finiteTwoQubitDiagonalSU2Action_normalizedSinglet
     (Matrix.kronecker
       (U : Matrix (Fin 2) (Fin 2) ℂ)
       (U : Matrix (Fin 2) (Fin 2) ℂ)).mulVec
-        ((1 / Real.sqrt 2 : ℝ) • finiteTwoQubitSU2Singlet) =
-      (1 / Real.sqrt 2 : ℝ) • finiteTwoQubitSU2Singlet
+        (((1 / Real.sqrt 2 : ℝ) : ℂ) • finiteTwoQubitSU2Singlet) =
+      ((1 / Real.sqrt 2 : ℝ) : ℂ) • finiteTwoQubitSU2Singlet
   rw [Matrix.mulVec_smul]
   rw [finiteTwoQubitDiagonalSU2Action_singlet]
