@@ -5176,3 +5176,23 @@ unresolved propagator, nor prove a continuous-time Volterra estimate.
 
 **UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 build is pending.
 No local build or GitHub Actions were run.
+
+
+## §22 Proposition 22.22: velocity-bound CFL criterion for finite explicit Euler
+
+Added `finiteCurvatureEnergy_explicitEuler_nonincreasing_of_velocity_bound`
+to `CRPCRD/FiniteCurvatureEnergy.lean`. In the existing finite
+adjoint curvature model, assume positive damping `η>0`, nonnegative
+step `τ≥0`, an explicit update-velocity bound
+`‖d(velocity)‖≤V` with `V≥0`, and the sufficient step condition
+`τ V² ≤ η‖codifferential curvature‖² -
+(coupling²/η)‖source‖²`. The theorem derives the one-step
+nonincrease of curvature energy by establishing the quadratic
+Euler correction bound and applying the existing energy estimate.
+
+The CFL-style condition is state-dependent and conditional on the
+supplied velocity bound; it does not derive V from an operator norm,
+prove unconditional stability, or establish the continuum PDE result.
+
+**UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 build is pending.
+No local build or GitHub Actions were run.
