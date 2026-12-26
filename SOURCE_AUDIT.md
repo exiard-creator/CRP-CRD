@@ -1,3 +1,30 @@
+## 有限重み付きグラフ resolvent の最大値ノルム評価 (2026-12-27)
+
+Added `finiteWeightedGraphP123Laplacian_resolvent_abs_bound` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For a solution of
+`(c I + L)x = f` with `c > 0`, a uniform source bound
+`|f i| ≤ M` implies the coordinatewise estimate
+`|x i| ≤ M / c`. The proof compares the solution with the two
+constant barrier solutions using the already established resolvent
+order-preservation theorem.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted-graph structure; `c > 0`; an arbitrary real
+bound `M`; the pointwise source bound `|f i| ≤ M`; and the explicit
+coordinatewise resolvent equation. No connectedness, positive lower
+bound on edge weights, or separate existence assumption is used.
+The statement is conditional on a candidate solution.
+
+**Scope:** a finite discrete maximum-norm resolvent estimate. It is
+not an infinite-dimensional or continuum operator theorem, and makes
+no claim about sharpness beyond the displayed bound.
+
+**UNVERIFIED:** code commit `2722d33` and this audit entry are pushed
+to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0 module build is
+pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限重み付きグラフ resolvent の厳密エネルギー収支 (2026-12-27)
 
 Added `finiteWeightedGraphP123Laplacian_resolvent_energy_identity`
@@ -20,9 +47,9 @@ For `c > 0` and `f ≥ 0`, the existing positivity results can be
 combined with it, but this theorem alone does not claim a continuum
 resolvent estimate or an operator-norm bound.
 
-**UNVERIFIED:** code commit `334bb35` and this audit entry are pushed
-to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0 module build is
-pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed commit `7da6bb7`; module
+`CRPCRD.FiniteGraphSchrodingerPropagation` succeeded (exit 0,
+zero errors).
 
 ---
 
