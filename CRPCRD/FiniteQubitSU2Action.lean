@@ -169,8 +169,6 @@ theorem finiteTwoQubitNormalizedSU2Singlet_normSq :
   simp only [Fin.sum_univ_succ]
   simp [finiteTwoQubitSU2Singlet, Prod.ext_iff, Fin.ext_iff,
     Complex.normSq_mul, Complex.normSq_ofReal]
-  field_simp [hsqrt]
-  nlinarith [hsquare]
 
 /-- The normalized singlet is invariant under the diagonal SU(2)
 action on the two finite qubit factors. -/
