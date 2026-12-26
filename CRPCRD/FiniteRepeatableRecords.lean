@@ -86,4 +86,80 @@ theorem finiteRepeatableRecord_orthogonal
       hψ hϕ hA₀)
     hrecord
 
+
+/-! ## Arbitrary finite-dimensional system and apparatus spaces
+
+The two-coordinate example above is a special case.  This version uses
+arbitrary finite coordinate spaces for the system and apparatus, with
+their standard complex inner products.  The only dynamical premise is
+preservation of the product inner product, the finite-dimensional
+unitary condition relevant to the argument.
+-/
+
+/-- Standard inner product on an arbitrary finite complex coordinate
+space. -/
+def finitePureInner
+    {E : Type*} [Fintype E]
+    (ψ φ : E → ℂ) : ℂ :=
+  dotProduct (star ψ) φ
+
+/-- Product inner product on a finite system–apparatus pair. -/
+def finiteSystemApparatusInner
+    {S A : Type*} [Fintype S] [Fintype A]
+    (x y : (S → ℂ) × (A → ℂ)) : ℂ :=
+  finitePureInner x.1 y.1 * finitePureInner x.2 y.2
+
+/-- An inner-product-preserving interaction between arbitrary finite
+system and apparatus coordinate spaces. -/
+structure FiniteUnitaryInteraction
+    (S A : Type*) [Fintype S] [Fintype A] where
+  toFun : ((S → ℂ) × (A → ℂ)) → ((S → ℂ) × (A → ℂ))
+  inner_preserving : ∀ x y,
+    finiteSystemApparatusInner (toFun x) (toFun y) =
+      finiteSystemApparatusInner x y
+
+/-- Finite-dimensional repeatability gives the same overlap identity
+without restricting either Hilbert-space dimension to two. -/
+theorem finiteRepeatableRecord_inner_relation_general
+    {S A : Type*} [Fintype S] [Fintype A]
+    (U : FiniteUnitaryInteraction S A)
+    (ψ ϕ : S → ℂ) (A₀ Aψ Aϕ : A → ℂ)
+    (hψ : U.toFun (ψ, A₀) = (ψ, Aψ))
+    (hϕ : U.toFun (ϕ, A₀) = (ϕ, Aϕ))
+    (hA₀ : finitePureInner A₀ A₀ = 1) :
+    finitePureInner ψ ϕ =
+      finitePureInner ψ ϕ * finitePureInner Aψ Aϕ := by
+  have h := U.inner_preserving (ψ, A₀) (ϕ, A₀)
+  rw [hψ, hϕ] at h
+  simpa [finiteSystemApparatusInner, hA₀] using h.symm
+
+/-- A distinguishable pair of finite apparatus records forces
+orthogonality of the unchanged finite system states. -/
+theorem finiteRepeatableRecord_orthogonal_of_record_overlap_general
+    (sOverlap aOverlap : ℂ)
+    (hrelation : sOverlap = sOverlap * aOverlap)
+    (hrecord : Complex.abs aOverlap < 1) :
+    sOverlap = 0 := by
+  exact finiteRepeatableRecord_orthogonal_of_record_overlap
+    sOverlap aOverlap hrelation hrecord
+
+/-- Arbitrary finite-dimensional form of Theorem 8.26: an
+inner-product-preserving interaction cannot leave two nonorthogonal
+system states unchanged while writing distinguishable apparatus
+records. -/
+theorem finiteRepeatableRecord_orthogonal_general
+    {S A : Type*} [Fintype S] [Fintype A]
+    (U : FiniteUnitaryInteraction S A)
+    (ψ ϕ : S → ℂ) (A₀ Aψ Aϕ : A → ℂ)
+    (hψ : U.toFun (ψ, A₀) = (ψ, Aψ))
+    (hϕ : U.toFun (ϕ, A₀) = (ϕ, Aϕ))
+    (hA₀ : finitePureInner A₀ A₀ = 1)
+    (hrecord : Complex.abs (finitePureInner Aψ Aϕ) < 1) :
+    finitePureInner ψ ϕ = 0 := by
+  apply finiteRepeatableRecord_orthogonal_of_record_overlap_general
+    (finitePureInner ψ ϕ) (finitePureInner Aψ Aϕ)
+    (finiteRepeatableRecord_inner_relation_general
+      U ψ ϕ A₀ Aψ Aϕ hψ hϕ hA₀)
+    hrecord
+
 end CRPCRD
