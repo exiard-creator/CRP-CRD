@@ -1987,9 +1987,6 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_l2_bound
   let S : ℝ := ∑ i, (x i) ^ 2
   let P : ℝ := ∑ i, x i * f i
   let F : ℝ := ∑ i, (f i) ^ 2
-  have hS : 0 ≤ S := by
-    dsimp [S]
-    exact Finset.sum_nonneg fun i hi => sq_nonneg (x i)
   have hF : 0 ≤ F := by
     dsimp [F]
     exact Finset.sum_nonneg fun i hi => sq_nonneg (f i)
