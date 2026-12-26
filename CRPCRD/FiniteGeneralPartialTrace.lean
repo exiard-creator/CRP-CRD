@@ -137,7 +137,6 @@ theorem finiteGeneralPartialTraceRight_kronecker
 
 end
 
-
 /-- Lift an operator on the retained factor to the tensor product by
 acting trivially on the discarded factor. -/
 def finiteGeneralPartialTraceRight_lift
@@ -161,5 +160,7 @@ theorem finiteGeneralPartialTraceRight_bimodule
   simp [Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ,
     mul_assoc]
 
+
+end
 
 end CRPCRD
