@@ -2329,6 +2329,127 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_l2_bound
 
 
 
+
+/-- Maximum-norm estimate for the finite Schrödinger resolvent with
+a possibly nonconstant on-site potential. If the total diagonal
+coefficient is bounded below by μ > 0 and |fᵢ| ≤ M, then every
+coordinate of a candidate solution satisfies |xᵢ| ≤ M / μ.
+The comparison barriers are the constant fields ±M/μ.
+
+**Assumptions:** finite vertex type Fin n; the existing symmetric,
+nonnegative weighted-graph structure and fixed real on-site
+potential; μ > 0 and μ ≤ c + G.potential i at every vertex;
+M is a real uniform bound with |f i| ≤ M; and the explicit
+coordinatewise Schrödinger equation. No connectedness or positive
+lower edge-weight bound is required. The result is conditional on
+the candidate solution and asserts no existence or invertibility. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_abs_bound
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c μ M : ℝ) (hμ : 0 < μ)
+    (hdiag : ∀ i : Fin n, μ ≤ c + G.potential i)
+    (x f : Fin n → ℝ)
+    (hf : ∀ i, |f i| ≤ M)
+    (hsolve : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i) :
+    ∀ i, |x i| ≤ M / μ := by
+  have hpositive : ∀ i : Fin n, 0 < c + G.potential i := by
+    intro i
+    exact lt_of_lt_of_le hμ (hdiag i)
+  have hM : 0 ≤ M := by
+    have h := hf (Classical.choice (inferInstance : Nonempty (Fin n)))
+    exact le_trans (abs_nonneg _) h
+  have hratio : μ * (M / μ) = M := by
+    field_simp [ne_of_gt hμ]
+  have hB : 0 ≤ M / μ := div_nonneg hM (le_of_lt hμ)
+  have hconst (b : ℝ) (i : Fin n) :
+      finiteWeightedGraphP123LaplacianAction G (fun _ => b) i = 0 := by
+    simp [finiteWeightedGraphP123LaplacianAction]
+  have hbarrier (i : Fin n) :
+      c * (M / μ) +
+        (G.potential i * (M / μ) +
+          finiteWeightedGraphP123LaplacianAction G (fun _ => M / μ) i) =
+        (c + G.potential i) * (M / μ) := by
+    rw [hconst]
+    ring
+  have hbarrierLower (i : Fin n) :
+      M ≤ (c + G.potential i) * (M / μ) := by
+    calc
+      M = μ * (M / μ) := hratio.symm
+      _ ≤ (c + G.potential i) * (M / μ) :=
+        mul_le_mul_of_nonneg_right (hdiag i) hB
+  have hcompare (u v p q : Fin n → ℝ)
+      (hu : ∀ i,
+        c * u i +
+          (G.potential i * u i +
+            finiteWeightedGraphP123LaplacianAction G u i) = p i)
+      (hv : ∀ i,
+        c * v i +
+          (G.potential i * v i +
+            finiteWeightedGraphP123LaplacianAction G v i) = q i)
+      (hpq : ∀ i, p i ≤ q i) :
+      ∀ i, u i ≤ v i := by
+    have haction (i : Fin n) :
+        finiteWeightedGraphP123LaplacianAction G
+            (fun j => v j - u j) i =
+          finiteWeightedGraphP123LaplacianAction G v i -
+            finiteWeightedGraphP123LaplacianAction G u i := by
+      simp only [finiteWeightedGraphP123LaplacianAction]
+      rw [← Finset.sum_sub_distrib]
+      apply Finset.sum_congr rfl
+      intro j _
+      ring
+    have hdiff (i : Fin n) :
+        c * (v i - u i) +
+          (G.potential i * (v i - u i) +
+            finiteWeightedGraphP123LaplacianAction G
+              (fun j => v j - u j) i) = q i - p i := by
+      rw [haction i]
+      linarith [hu i, hv i]
+    have hsource : ∀ i, 0 ≤ q i - p i := by
+      intro i
+      exact sub_nonneg.mpr (hpq i)
+    have hnonneg :=
+      finiteWeightedGraphP123Schrodinger_resolvent_nonneg
+        G c hpositive (fun i => v i - u i)
+        (fun i => q i - p i) hsource hdiff
+    intro i
+    exact sub_nonneg.mp (hnonneg i)
+  have hupper := hcompare x (fun _ => M / μ) f
+      (fun i => (c + G.potential i) * (M / μ))
+      hsolve hbarrier
+      (by
+        intro i
+        exact le_trans (abs_le.mp (hf i)).2 (hbarrierLower i))
+  have hnegSolve : ∀ i,
+      c * (-x i) +
+        (G.potential i * (-x i) +
+          finiteWeightedGraphP123LaplacianAction G (fun j => -x j) i) =
+        -f i := by
+    intro i
+    have hsum :
+        finiteWeightedGraphP123LaplacianAction G (fun j => -x j) i =
+          -finiteWeightedGraphP123LaplacianAction G x i := by
+      simp only [finiteWeightedGraphP123LaplacianAction]
+      rw [show (fun j => G.kappa i j * ((-x i) - (-x j))) =
+          (fun j => -(G.kappa i j * (x i - x j))) from by
+            funext j
+            ring]
+      rw [Finset.sum_neg_distrib]
+    rw [hsum]
+    linarith [hsolve i]
+  have hlower := hcompare (fun i => -x i) (fun _ => M / μ)
+      (fun i => -f i)
+      (fun i => (c + G.potential i) * (M / μ))
+      hnegSolve hbarrier
+      (by
+        intro i
+        exact le_trans (abs_le.mp (hf i)).1 (by linarith [hbarrierLower i]))
+  intro i
+  exact abs_le.mpr ⟨by linarith [hlower i], hupper i⟩
+
+
 /-- Quantitative L² stability for two solutions of the finite
 Schrödinger resolvent with the same nonconstant on-site potential.
 If the total diagonal coefficient is bounded below by μ > 0, then
