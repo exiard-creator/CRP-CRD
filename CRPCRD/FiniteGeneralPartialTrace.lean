@@ -146,6 +146,22 @@ theorem finiteGeneralPartialTraceRight_kronecker
   rw [Finset.sum_mul]
   ring
 
+/-- Finite partial trace of a factorized off-diagonal rank-one
+operator. The retained factors may be different vectors x and y,
+and the discarded factors may be different record vectors e and f.
+The reduced off-diagonal operator is the retained rank-one operator
+multiplied by the discarded-record overlap. -/
+theorem finiteGeneralPartialTraceRight_product_outer
+    (x y : A → ℂ) (e f : D → ℂ) :
+    finiteGeneralPartialTraceRight
+        (fun p q : A × D =>
+          x p.1 * e p.2 * star (y q.1) * star (f q.2)) =
+      (∑ z : D, e z * star (f z)) •
+        (fun a b => x a * star (y b)) := by
+  ext a b
+  simp [finiteGeneralPartialTraceRight, Finset.mul_sum,
+    Matrix.smul_apply, mul_assoc, mul_comm, mul_left_comm]
+
 /-- Partial trace over two discarded finite factors is associative:
 tracing out E and then D agrees with tracing out the combined factor
 D × E. The matrix on A × (D × E) is re-associated explicitly for
