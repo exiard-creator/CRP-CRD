@@ -5647,3 +5647,24 @@ operators.
 `2117f79` and `186609f` (the latter corrects the explicit
 re-association map). Lean 4.19.0 / Mathlib 4.19.0 verification is
 pending. No local build or GitHub Actions were run.
+
+
+## §9.4: 有限 skew-coupling implicit-midpoint resolvent の逆写像ノルム評価 (2026-12-26)
+
+Added `finiteModeCoupling_implicitMidpoint_resolvent_norm_le` to
+`CRPCRD/FiniteSpectralSectors.lean`. If a finite real vector (z)
+solves (z-(τ/2)Vz=b), the theorem proves
+(sum_i z_i^2lesum_i b_i^2). Thus the uniquely solvable
+implicit-midpoint resolvent has a nonexpansive inverse in the
+Euclidean norm.
+
+**Assumptions:** finite coordinate index `Fin n), real entries,
+skew-symmetry (V_{ij}=-V_{ji}), and the displayed solution equation.
+There is no step-size restriction or spectral block assumption.
+This is a finite-dimensional estimate; it does not assert an
+infinite-dimensional operator-norm or continuum evolution bound.
+
+**UNVERIFIED:** code pushed to `main` in commit
+`083714fa9ed314473d18ece5dc78b208abfdaae4`. Muse's Lean 4.19.0 /
+Mathlib 4.19.0 rebuild is pending. No local build or GitHub Actions
+were run.
