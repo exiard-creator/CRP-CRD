@@ -278,4 +278,68 @@ theorem finiteWeightedSamplePositiveKernel_trace_nonneg
 
 end
 
+/-- Strict positive definiteness of a finite complex kernel, expressed
+through its Hermitian sesquilinear quadratic form. -/
+def finiteComplexKernelStrictlyPositive {N : ℕ}
+    (K : Fin N → Fin N → ℂ) : Prop :=
+  ∀ c, c ≠ 0 →
+    0 < (finiteComplexKernelQuadratic K c).re
+
+/-- Strictly positive diagonal sampling weights preserve, and reflect,
+strict positive definiteness of a finite Hermitian positive kernel.
+The square-root rescaling of coefficient vectors is invertible exactly
+because every sampling weight is strictly positive.
+
+**Assumptions:** finite coordinate set; an existing Hermitian
+positive-semidefinite kernel; and strictly positive weight at every
+coordinate. Zero weights are excluded because they can erase
+directions and destroy strict positive definiteness. -/
+theorem finiteWeightedSampleKernel_strictlyPositive_iff {N : ℕ}
+    (K : FiniteComplexPositiveKernel N)
+    (w : FiniteNonnegativeWeights N)
+    (hw : ∀ i, 0 < w.value i) :
+    finiteComplexKernelStrictlyPositive
+        (finiteWeightedSampleKernel K.kernel w) ↔
+      finiteComplexKernelStrictlyPositive K.kernel := by
+  constructor
+  · intro hsample c hc
+    let d : Fin N → ℂ :=
+      fun i => c i / (Real.sqrt (w.value i) : ℂ)
+    have hroot (i : Fin N) :
+        (Real.sqrt (w.value i) : ℂ) ≠ 0 := by
+      exact_mod_cast (ne_of_gt (Real.sqrt_pos.2 (hw i)))
+    have hcoeff :
+        (fun i => (Real.sqrt (w.value i) : ℂ) * d i) = c := by
+      funext i
+      simp [d, hroot i]
+    have hd : d ≠ 0 := by
+      intro hzero
+      apply hc
+      funext i
+      have hi := congrFun hzero i
+      calc
+        c i = (Real.sqrt (w.value i) : ℂ) * d i := by
+          rw [hcoeff]
+          rfl
+        _ = 0 := by rw [hi]; simp
+    have hq := finiteWeightedSampleKernel_quadratic_eq K w d
+    rw [hcoeff] at hq
+    rw [← hq]
+    exact hsample d hd
+  · intro hkernel c hc
+    have hroot (i : Fin N) :
+        (Real.sqrt (w.value i) : ℂ) ≠ 0 := by
+      exact_mod_cast (ne_of_gt (Real.sqrt_pos.2 (hw i)))
+    have hcoeff :
+        (fun i => (Real.sqrt (w.value i) : ℂ) * c i) ≠ 0 := by
+      intro hzero
+      apply hc
+      funext i
+      have hi := congrFun hzero i
+      exact (mul_eq_zero.mp hi).resolve_left (hroot i)
+    have hq := finiteWeightedSampleKernel_quadratic_eq K w c
+    rw [hq]
+    exact hkernel _ hcoeff
+
+
 end CRPCRD.Omnidirectional
