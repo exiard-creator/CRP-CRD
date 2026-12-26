@@ -170,9 +170,15 @@ noncomputable def finiteCoordinateProjector_merge
     simp
   selfAdjoint := by
     intro x y
+    show finiteComplexCoordinateInner ((P.map + Q.map) x) y =
+      finiteComplexCoordinateInner x ((P.map + Q.map) y)
+    simp only [LinearMap.add_apply]
     unfold finiteComplexCoordinateInner
-    simp only [Pi.add_apply, star_add, Finset.sum_add_distrib]
-    rw [P.selfAdjoint x y, Q.selfAdjoint x y]
-    rfl
+    simp only [Pi.add_apply, star_add, add_mul, mul_add,
+      Finset.sum_add_distrib]
+    have hP := P.selfAdjoint x y
+    have hQ := Q.selfAdjoint x y
+    unfold finiteComplexCoordinateInner at hP hQ
+    rw [hP, hQ]
 
 end CRPCRD
