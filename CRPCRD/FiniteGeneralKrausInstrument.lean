@@ -595,3 +595,26 @@ def finiteGeneralKrausInstrumentCompose
           (M.operators k a)ᴴ * M.operators k a := by
             simp
       _ = 1 := M.completeness
+
+
+/-- The nonselective map of a sequentially composed finite Kraus
+instrument is exactly the composition of the two nonselective maps.
+The first instrument M acts before N. This holds for every complex
+input matrix, without positivity, Hermiticity, or normalization
+assumptions on the input. -/
+theorem finiteGeneralKrausInstrumentApply_compose
+    {β : Type*} [Fintype β] [DecidableEq β]
+    {γ : Type*} [Fintype γ] [DecidableEq γ]
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (N : FiniteGeneralKrausInstrument (ι := ι) (κ := β) (α := γ))
+    (X : Matrix ι ι ℂ) :
+    finiteGeneralKrausInstrumentApply
+        (finiteGeneralKrausInstrumentCompose M N) X =
+      finiteGeneralKrausInstrumentApply N
+        (finiteGeneralKrausInstrumentApply M X) := by
+  classical
+  ext i l
+  simp [finiteGeneralKrausInstrumentApply,
+    finiteGeneralKrausInstrumentCompose, Matrix.mul_apply,
+    Finset.sum_comm, Finset.sum_mul, Finset.mul_sum,
+    mul_assoc]
