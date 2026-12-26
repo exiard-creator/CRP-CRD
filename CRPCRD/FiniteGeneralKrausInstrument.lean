@@ -167,6 +167,25 @@ theorem finiteGeneralKrausInstrumentNonselectiveMatrix_trace
     _ = Matrix.trace ρ.matrix := by
           rw [finiteGeneralKrausInstrumentEffect_sum, Matrix.mul_one]
 
+/-- The probabilities of all outcomes of a finite multi-Kraus
+instrument sum to one. The Kraus index may vary independently within
+each outcome. -/
+theorem finiteGeneralKrausInstrumentOutcomeProbability_sum_eq_one
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (ρ : FiniteGeneralDensityState ι) :
+    (∑ k, finiteGeneralKrausInstrumentOutcomeProbability M k ρ) = 1 := by
+  calc
+    (∑ k, finiteGeneralKrausInstrumentOutcomeProbability M k ρ) =
+        (Matrix.trace (finiteGeneralKrausInstrumentNonselectiveMatrix M ρ)).re := by
+          simp [finiteGeneralKrausInstrumentOutcomeProbability,
+            finiteGeneralKrausInstrumentNonselectiveMatrix,
+            Matrix.trace_sum, Complex.re_sum]
+    _ = (Matrix.trace ρ.matrix).re := by
+          rw [finiteGeneralKrausInstrumentNonselectiveMatrix_trace]
+    _ = 1 := by
+          rw [ρ.trace_one]
+          norm_num
+
 /-- The total finite Kraus operation maps a density matrix to a
 density matrix. -/
 def finiteGeneralKrausInstrumentNonselectiveDensity
