@@ -1,3 +1,42 @@
+## 有限 Kraus instrument の結果選択的 Heisenberg 逐次合成則 (2026-12-27)
+
+Added
+`finiteGeneralKrausInstrumentSelectiveHeisenbergApply_compose`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. For a composite
+instrument that applies M first and N second, the Heisenberg map
+conditioned on the paired outcome (k,j) is exactly the selective
+Heisenberg map of M at k applied to the selective Heisenberg image
+of N at j. This supplies the outcome-resolved counterpart of the
+existing nonselective contravariant composition law and completes
+the selective Schrödinger/Heisenberg composition pairing.
+
+**Assumptions:** finite outcome and Kraus-index types for both
+instruments, arbitrary complex observable, and the existing finite
+instrument structures. No positivity, Hermiticity, or normalization
+assumption on the observable is imposed. The algebraic identity
+does not use the Kraus-completeness equations.
+
+**Duplicate check:** inspected and grepped the complete current
+`FiniteGeneralKrausInstrument.lean`; the exact proposed theorem
+name was absent. GitHub exact-name search returned no results.
+The existing
+`finiteGeneralKrausInstrumentHeisenbergApply_compose` sums over
+all outcomes, while
+`finiteGeneralKrausInstrumentSelectiveApply_compose` is the
+Schrödinger-picture selective law. Neither gives the fixed-outcome
+Heisenberg identity proved here. The declaration is inside
+`namespace CRPCRD`, after the selective Heisenberg map, the
+instrument composition definition, and the nonselective Heisenberg
+composition theorem it uses.
+
+**UNVERIFIED:** code commit
+`3974f156e2d6a829170968dc581ec083e6ec1f28` is pushed to
+`main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and
+full-repository builds are pending. No local build or GitHub
+Actions were run.
+
+---
+
 ## 有限 multi-Kraus instrument の選択的 Heisenberg 写像に対する完全正値性 (2026-12-27)
 
 Added
