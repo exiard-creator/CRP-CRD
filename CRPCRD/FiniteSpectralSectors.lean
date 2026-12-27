@@ -1534,7 +1534,10 @@ theorem finiteModeHeatEvolution_hasDerivAt
   have harg :
       HasDerivAt (fun u : ℝ => -κ * u * eigenvalue i)
         (-κ * eigenvalue i) t := by
-    convert (hasDerivAt_id t).const_mul (-κ * eigenvalue i) using 1 <;> ring
+    have h := (hasDerivAt_id t).const_mul (-κ * eigenvalue i)
+    convert h using 1
+    · ext u; simp; ring
+    · ring
   have hexp := (Real.hasDerivAt_exp _).comp t harg
   have hmul := hexp.mul_const (f i)
   convert hmul using 1 <;> simp [finiteModeHeatEvolution] <;> ring
