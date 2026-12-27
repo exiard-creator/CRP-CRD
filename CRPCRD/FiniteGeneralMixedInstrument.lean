@@ -972,4 +972,60 @@ theorem finiteProjectiveLudersChannel_posSemidef
 
 end
 
+
+/-- Every output of a finite projective Lüders channel commutes with
+each projector in the family, even when the family is incomplete.
+Thus dephasing always lands in the commutant of the selected
+projectors; completeness is needed only for the converse
+characterization of all fixed matrices.
+
+**Assumptions:** finite outcome and coordinate types; every projector
+is self-adjoint and idempotent; and distinct projectors have zero
+ordered product. The input matrix is arbitrary. No completeness,
+positivity, Hermiticity, or trace normalization is assumed. -/
+theorem finiteProjectiveLudersChannel_output_commutes_with_projectors
+    (P : κ → Matrix ι ι ℂ) (A : Matrix ι ι ℂ)
+    (hself : ∀ k, (P k)ᴴ = P k)
+    (hidempotent : ∀ k, P k * P k = P k)
+    (horthogonal : ∀ k l, k ≠ l → P k * P l = 0) :
+    ∀ k, P k * finiteProjectiveLudersChannel P A =
+      finiteProjectiveLudersChannel P A * P k := by
+  classical
+  intro k
+  have hleft :
+      P k * finiteProjectiveLudersChannel P A =
+        P k * A * P k := by
+    unfold finiteProjectiveLudersChannel
+    simp_rw [hself]
+    rw [Matrix.mul_sum, Finset.sum_eq_single k]
+    · have h : P k * (P k * A * P k) =
+          (P k * P k) * A * P k := by
+        simp [Matrix.mul_assoc]
+      rw [h, hidempotent k]
+    · intro j hj hjne
+      have h : P k * (P j * A * P j) =
+          (P k * P j) * A * P j := by
+        simp [Matrix.mul_assoc]
+      rw [h, horthogonal k j (Ne.symm hjne)]
+      simp
+    · simp
+  have hright :
+      finiteProjectiveLudersChannel P A * P k =
+        P k * A * P k := by
+    unfold finiteProjectiveLudersChannel
+    simp_rw [hself]
+    rw [Matrix.sum_mul, Finset.sum_eq_single k]
+    · have h : P k * A * P k * P k =
+          P k * A * (P k * P k) := by
+        rw [Matrix.mul_assoc]
+      rw [h, hidempotent k]
+    · intro j hj hjne
+      have h : P j * A * P j * P k =
+          P j * A * (P j * P k) := by
+        rw [Matrix.mul_assoc]
+      rw [h, horthogonal j k hjne]
+      simp
+    · simp
+  exact fun k => (hleft).trans hright.symm
+
 end CRPCRD
