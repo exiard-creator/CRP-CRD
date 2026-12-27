@@ -1228,7 +1228,7 @@ theorem finiteModeCoupling_implicitMidpoint_resolvent_inner_product_eq
     simp only [hlin, add_mul, mul_add, Finset.sum_add_distrib] at h
     have h₁ := hzero z₁
     have h₂ := hzero z₂
-    rw [Finset.sum_add_distrib] at h
+    rw [Finset.sum_add_distrib]
     linarith
   have hpoint (i : Fin n) :
       b₁ i * b₂ i =
