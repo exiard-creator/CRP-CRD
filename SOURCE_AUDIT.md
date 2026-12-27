@@ -22,7 +22,7 @@ self-adjointness. GitHub exact-name search returned no match; semantic
 search found no equivalent range-only theorem. The declaration is
 inside `namespace CRPCRD`, after the general commutant criterion.
 
-**UNVERIFIED:** code commit `3f888c9` is pushed to `main`.
+**VERIFIED:** Muse confirmed code commit `7f90d36`: `CRPCRD.FinitePointerCommutant` passed with exit 0 and zero errors, and the full repository build succeeded.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
 builds are pending. No local build or GitHub Actions were run.
 
