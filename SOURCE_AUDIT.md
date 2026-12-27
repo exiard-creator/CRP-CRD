@@ -18035,3 +18035,48 @@ explicit. No existing definition or theorem statement was changed.
 `fd4473ca7c05001ec8e7747332b9d21f51998ffe` is pushed to `main`.
 Muse's Lean 4.19.0 target-module and full-repository builds are
 pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限 weighted-graph Schrödinger resolvent の正値 support と source component の完全一致 (2026-12-28)
+
+Added
+`finiteWeightedGraphP123Schrodinger_resolvent_positive_support_iff_source_component`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. It proves an
+exact support theorem: a candidate resolvent solution is strictly
+positive at vertex i if and only if the nonnegative source is
+strictly positive at some vertex in the same positive-coupling
+connected component. Equivalently, the positive support of the
+solution is exactly the union of positive-edge components that meet
+the positive support of the source.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric
+nonnegative edge couplings and real on-site potential; strictly
+positive diagonal coefficient `c + G.potential i` at every vertex;
+a pointwise nonnegative source; and the displayed coordinatewise
+resolvent equation for a candidate solution. No global connectedness,
+uniform positive lower bound on edge weights, or additional existence,
+invertibility, irreducibility, or continuum premise is added. The
+claim is solely for the finite weighted-graph model.
+
+**Duplicate check:** exact-name search for
+`finiteWeightedGraphP123Schrodinger_resolvent_positive_support_iff_source_component`
+returned no match. Semantic inspection found
+`finiteWeightedGraphP123Schrodinger_resolvent_pos_on_positive_component`,
+which proves that a positive source in the target component implies
+strict positivity at the target, but not the converse support
+localization. The converse is proved by maximizing the candidate
+solution over the target's finite positive-edge component: at a
+positive component maximum, every Laplacian summand is nonnegative,
+so the resolvent equation forces a strictly positive source value
+in that same component. The theorem is appended inside
+`namespace CRPCRD` and the existing noncomputable section, after all
+referenced declarations and outside proof blocks. No existing
+definition or theorem statement was changed.
+
+**UNVERIFIED:** source commit
+`9e3e01f5583f068d4f3c00aa7258b8b4d39b1b86` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
+builds are pending. No `error/error.md` changes and no GitHub Actions
+were used.
