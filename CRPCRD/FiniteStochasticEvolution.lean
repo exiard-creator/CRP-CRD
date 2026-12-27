@@ -2578,4 +2578,90 @@ theorem finiteStochasticKernel_invariantProbability_cut_flow_balance
   linarith [hout, hin]
 
 
+/-- Every real-valued observable has zero mean one-step increment
+under an invariant probability state. Equivalently, the stationary
+edge flow has zero pairing with every discrete observable gradient.
+
+**Assumptions:** a finite state space `Fin n`; a nonnegative
+column-stochastic kernel; an invariant finite probability state;
+and an arbitrary function `f : Fin n → ℝ`. No reversibility,
+irreducibility, connectedness, or positivity of individual
+transition weights is assumed. This is a finite discrete-time
+stationary balance identity. -/
+theorem finiteStochasticKernel_invariantProbability_observable_drift_zero
+    {n : ℕ} (K : FiniteStochasticKernel n)
+    (ρ : FiniteProbabilityState n)
+    (hρ : finiteStochasticEvolution K ρ = ρ)
+    (f : Fin n → ℝ) :
+    (∑ a, ρ.population a *
+      (∑ b, K.weight b a * (f b - f a))) = 0 := by
+  have hfixed (b : Fin n) :
+      (∑ a, K.weight b a * ρ.population a) =
+        ρ.population b := by
+    have h := congrArg
+      (fun s : FiniteProbabilityState n => s.population b) hρ
+    simpa only [finiteStochasticEvolution] using h
+  have hfirst :
+      (∑ a, ρ.population a *
+        (∑ b, K.weight b a * f b)) =
+      ∑ b, ρ.population b * f b := by
+    calc
+      (∑ a, ρ.population a *
+          (∑ b, K.weight b a * f b)) =
+          ∑ b, f b * (∑ a, K.weight b a * ρ.population a) := by
+            calc
+              _ = ∑ a, ∑ b,
+                  (ρ.population a * K.weight b a) * f b := by
+                    apply Finset.sum_congr rfl
+                    intro a ha
+                    rw [Finset.mul_sum]
+                    apply Finset.sum_congr rfl
+                    intro b hb
+                    ring
+              _ = ∑ b, ∑ a,
+                  (K.weight b a * ρ.population a) * f b := by
+                    rw [Finset.sum_comm]
+                    apply Finset.sum_congr rfl
+                    intro b hb
+                    apply Finset.sum_congr rfl
+                    intro a ha
+                    ring
+              _ = ∑ b, f b *
+                  (∑ a, K.weight b a * ρ.population a) := by
+                    apply Finset.sum_congr rfl
+                    intro b hb
+                    rw [Finset.sum_mul]
+                    apply Finset.sum_congr rfl
+                    intro a ha
+                    ring
+      _ = ∑ b, ρ.population b * f b := by
+            apply Finset.sum_congr rfl
+            intro b hb
+            rw [hfixed b]
+            ring
+  have hsecond :
+      (∑ a, ρ.population a * f a *
+        (∑ b, K.weight b a)) =
+      ∑ a, ρ.population a * f a := by
+    apply Finset.sum_congr rfl
+    intro a ha
+    rw [K.column_sum_one a]
+    ring
+  calc
+    (∑ a, ρ.population a *
+        (∑ b, K.weight b a * (f b - f a))) =
+      (∑ a, ρ.population a *
+        (∑ b, K.weight b a * f b)) -
+      (∑ a, ρ.population a * f a *
+        (∑ b, K.weight b a)) := by
+          apply Finset.sum_congr rfl
+          intro a ha
+          rw [Finset.sum_sub_distrib]
+          ring
+    _ = (∑ b, ρ.population b * f b) -
+        (∑ a, ρ.population a * f a) := by
+          rw [hfirst, hsecond]
+    _ = 0 := by ring
+
+
 end CRPCRD.Omnidirectional
