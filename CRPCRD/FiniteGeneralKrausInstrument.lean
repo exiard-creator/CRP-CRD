@@ -1675,3 +1675,46 @@ theorem finiteGeneralKrausInstrumentCompose_threeStage_effect_third_marginal
   exact finiteGeneralKrausInstrumentCompose_effect_second_marginal
     (M := finiteGeneralKrausInstrumentCompose M N) (N := P)
     (k := (k, j))
+
+
+
+/-- Three-stage outcome-selective Schrödinger operation for finite
+Kraus instruments. Selecting k in M, then j in N, then l in P is
+exactly the nested application of the three selective maps in
+chronological order. This is the state-update counterpart of the
+three-stage outcome-effect identity, and it holds for arbitrary
+complex input matrices, including unnormalized and non-Hermitian ones.
+
+**Assumptions:** three finite Kraus instruments on the same finite
+system, with finite outcome and Kraus-index types and the completeness
+identities packaged in their structures. No positivity, Hermiticity,
+or trace-normalization assumption is imposed on the input matrix. -/
+theorem finiteGeneralKrausInstrumentSelectiveApply_threeStage
+    {β γ δ ε : Type*}
+    [Fintype β] [DecidableEq β] [Fintype γ] [DecidableEq γ]
+    [Fintype δ] [DecidableEq δ] [Fintype ε] [DecidableEq ε]
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (N : FiniteGeneralKrausInstrument (ι := ι) (κ := β) (α := γ))
+    (P : FiniteGeneralKrausInstrument (ι := ι) (κ := δ) (α := ε))
+    (k : κ) (j : β) (l : δ) (X : Matrix ι ι ℂ) :
+    finiteGeneralKrausInstrumentSelectiveApply
+        (finiteGeneralKrausInstrumentCompose
+          (finiteGeneralKrausInstrumentCompose M N) P)
+        ((k, j), l) X =
+      finiteGeneralKrausInstrumentSelectiveApply P l
+        (finiteGeneralKrausInstrumentSelectiveApply N j
+          (finiteGeneralKrausInstrumentSelectiveApply M k X)) := by
+  calc
+    finiteGeneralKrausInstrumentSelectiveApply
+        (finiteGeneralKrausInstrumentCompose
+          (finiteGeneralKrausInstrumentCompose M N) P)
+        ((k, j), l) X =
+      finiteGeneralKrausInstrumentSelectiveApply P l
+        (finiteGeneralKrausInstrumentSelectiveApply
+          (finiteGeneralKrausInstrumentCompose M N) (k, j) X) :=
+      finiteGeneralKrausInstrumentSelectiveApply_compose
+        (finiteGeneralKrausInstrumentCompose M N) P (k, j) l X
+    _ = finiteGeneralKrausInstrumentSelectiveApply P l
+        (finiteGeneralKrausInstrumentSelectiveApply N j
+          (finiteGeneralKrausInstrumentSelectiveApply M k X)) := by
+          rw [finiteGeneralKrausInstrumentSelectiveApply_compose]
