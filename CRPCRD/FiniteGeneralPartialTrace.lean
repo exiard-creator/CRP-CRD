@@ -50,34 +50,35 @@ theorem finiteGeneralPartialTraceRight_kraus_sum
     (M : Matrix (A × D) (A × D) ℂ) :
     finiteGeneralPartialTraceRight M =
       ∑ z : D,
-        finiteGeneralPartialTraceRight_krausOperator z * M *
-          (finiteGeneralPartialTraceRight_krausOperator z)ᴴ := by
+        finiteGeneralPartialTraceRight_krausOperator (A := A) (D := D) z * M *
+          (finiteGeneralPartialTraceRight_krausOperator (A := A) (D := D) z)ᴴ := by
   ext a b
-  simp only [Matrix.sum_apply, Matrix.mul_apply,
-    Matrix.conjTranspose_apply,
-    finiteGeneralPartialTraceRight_krausOperator]
-  have hleft (z : D) (q : A × D) :
-      (∑ p : A × D,
-        (if p = (a, z) then (1 : ℂ) else 0) * M p q) =
-          M (a, z) q := by
+  simp only [finiteGeneralPartialTraceRight, Matrix.sum_apply]
+  apply Finset.sum_congr rfl
+  intro z _
+  have hleft : ∀ q : A × D,
+      ((finiteGeneralPartialTraceRight_krausOperator (A := A) (D := D) z * M) :
+        Matrix A (A × D) ℂ) a q = M (a, z) q := by
+    intro q
+    simp only [Matrix.mul_apply, finiteGeneralPartialTraceRight_krausOperator]
     rw [Finset.sum_eq_single (a, z)]
     · simp
     · intro p _ hp
       simp [hp]
     · simp
-  simp_rw [hleft]
-  simp only [star_ite, star_one, star_zero]
-  have hright (z : D) :
-      (∑ q : A × D,
-        M (a, z) q * (if q = (b, z) then (1 : ℂ) else 0)) =
-          M (a, z) (b, z) := by
+  have hterm : ((finiteGeneralPartialTraceRight_krausOperator (A := A) (D := D) z * M *
+        (finiteGeneralPartialTraceRight_krausOperator (A := A) (D := D) z)ᴴ) :
+        Matrix A A ℂ) a b = M (a, z) (b, z) := by
+    rw [Matrix.mul_apply]
+    simp_rw [hleft]
+    simp only [Matrix.conjTranspose_apply,
+      finiteGeneralPartialTraceRight_krausOperator]
     rw [Finset.sum_eq_single (b, z)]
     · simp
     · intro q _ hq
       simp [hq]
     · simp
-  simp_rw [hright]
-  rfl
+  exact hterm.symm
 
 /-- The general finite partial trace is additive. -/
 theorem finiteGeneralPartialTraceRight_add
