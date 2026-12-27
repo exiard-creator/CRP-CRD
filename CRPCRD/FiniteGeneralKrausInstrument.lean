@@ -1305,3 +1305,46 @@ theorem finiteGeneralKrausInstrumentCompose_effect
         M N k j (1 : Matrix ι ι ℂ)
     _ = finiteGeneralKrausInstrumentSelectiveHeisenbergApply M k
           (finiteGeneralKrausInstrumentEffect N j) := by rw [hN]
+
+
+/-- Marginalizing the second-stage outcome effects of a sequential
+finite Kraus instrument recovers the first-stage selected effect.
+This is the operator-level POVM marginal law corresponding to the
+second-outcome probability marginal.
+
+**Assumptions:** two finite Kraus instruments with finite system,
+outcome, and Kraus-index types and their instrument completeness
+identities. No input state or positivity premise is needed. -/
+theorem finiteGeneralKrausInstrumentCompose_effect_second_marginal
+    {β : Type*} [Fintype β] [DecidableEq β]
+    {γ : Type*} [Fintype γ] [DecidableEq γ]
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (N : FiniteGeneralKrausInstrument (ι := ι) (κ := β) (α := γ))
+    (k : κ) :
+    (∑ j : β,
+      finiteGeneralKrausInstrumentEffect
+        (finiteGeneralKrausInstrumentCompose M N) (k, j)) =
+      finiteGeneralKrausInstrumentEffect M k := by
+  calc
+    (∑ j : β,
+      finiteGeneralKrausInstrumentEffect
+        (finiteGeneralKrausInstrumentCompose M N) (k, j)) =
+      ∑ j : β,
+        finiteGeneralKrausInstrumentSelectiveHeisenbergApply M k
+          (finiteGeneralKrausInstrumentEffect N j) := by
+            apply Finset.sum_congr rfl
+            intro j hj
+            exact finiteGeneralKrausInstrumentCompose_effect M N k j
+    _ = finiteGeneralKrausInstrumentSelectiveHeisenbergApply M k
+          (∑ j : β, finiteGeneralKrausInstrumentEffect N j) := by
+            unfold finiteGeneralKrausInstrumentSelectiveHeisenbergApply
+            rw [Finset.sum_comm]
+            apply Finset.sum_congr rfl
+            intro a ha
+            rw [← Matrix.sum_mul, ← Matrix.mul_sum]
+    _ = finiteGeneralKrausInstrumentSelectiveHeisenbergApply M k
+          (1 : Matrix ι ι ℂ) := by
+            rw [finiteGeneralKrausInstrumentEffect_sum]
+    _ = finiteGeneralKrausInstrumentEffect M k := by
+          simp [finiteGeneralKrausInstrumentSelectiveHeisenbergApply,
+            finiteGeneralKrausInstrumentEffect, Matrix.mul_one]
