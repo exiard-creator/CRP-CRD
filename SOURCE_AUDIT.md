@@ -14007,3 +14007,34 @@ definition it uses.
 `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full
 repository builds are pending. No local build or GitHub Actions
 were run.
+
+
+## 有限 multi-Kraus instrument の Heisenberg ancilla amplification の unital 性 (2026-12-27)
+
+Added `finiteGeneralKrausInstrumentHeisenbergAmplification_one` to
+`CRPCRD/FiniteGeneralKrausInstrument.lean`. It proves that the
+Heisenberg Kraus map remains unital after tensor amplification by
+the identity on every finite ancilla. Together with the
+ancilla-amplified positive-semidefinite preservation theorem, this
+establishes the finite-level unital completely positive structure
+of the adjoint instrument map.
+
+**Assumptions:** finite system, outcome, and Kraus-index types;
+an arbitrary finite ancilla; and the existing instrument
+Kraus-completeness identity. No positivity or normalization
+assumption on an input matrix is involved because the theorem
+evaluates the map at the identity.
+
+**Duplicate check:** grepped the complete current
+`FiniteGeneralKrausInstrument.lean` before insertion; the exact
+declaration name was absent. GitHub exact-name search returned no
+matches. Semantic search found the unamplified unitality theorem
+`finiteGeneralKrausInstrumentHeisenbergApply_one`, but no
+ancilla-amplified unitality theorem. The new theorem is inside
+`namespace CRPCRD`, immediately after the amplified
+positive-semidefinite preservation theorem it complements.
+
+**UNVERIFIED:** code commit
+`ceb2c43075eebee18c4b361204f191d14a239372` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
+builds are pending. No local build or GitHub Actions were run.
