@@ -101,14 +101,14 @@ nondegeneracy or spectral-gap assumption is required. -/
 theorem finiteSelfAdjointPointerProjector_rangeInvariant_commutes
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     (P H : Matrix ι ι ℂ)
-    (hPstar : Pᴴ = P)
+    (hPstar : P.conjTranspose = P)
     (hPid : P * P = P)
-    (hHstar : Hᴴ = H)
+    (hHstar : H.conjTranspose = H)
     (hrange : P * H * P = H * P) :
     P * H = H * P := by
   have hkernel : P * H * P = P * H := by
     have h := congrArg Matrix.conjTranspose hrange
-    simpa [Matrix.conjTranspose_mul, hPstar, hHstar] using h
+    simpa [Matrix.conjTranspose_mul, hPstar, hHstar, Matrix.mul_assoc] using h
   calc
     P * H = P * H * P := hkernel.symm
     _ = H * P := hrange
