@@ -482,9 +482,6 @@ theorem finiteProjectiveLudersChannel_complete_block_expansion
       apply Finset.sum_congr rfl
       intro k hk
       rw [Matrix.mul_sum]
-      apply Finset.sum_congr rfl
-      intro l hl
-      simp [Matrix.mul_assoc]
 
 /-- A finite projective Lüders channel is idempotent: once all
 orthogonal projective sectors have been dephased, applying the same
