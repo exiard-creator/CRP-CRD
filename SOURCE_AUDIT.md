@@ -1,3 +1,33 @@
+## 有限 weighted-graph Schrödinger resolvent の coercivity 等号条件 (2026-12-27)
+
+Added
+`finiteWeightedGraphP123Schrodinger_resolvent_coercive_energy_equality_iff_vanishing_defects`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. Under the
+pointwise coercivity bound, equality in the source-pairing lower
+bound holds exactly when every diagonal-coercivity contribution and
+every weighted edge-difference contribution vanishes. This gives
+the equality case, not merely another estimate.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted graph; real shift c and μ; pointwise
+`μ ≤ c + G.potential i`; and real fields x,f satisfying the
+coordinatewise resolvent equation. No connectedness or positive
+lower bound on edge weights is required.
+
+**Duplicate check:** grepped the complete current
+`FiniteGraphSchrodingerPropagation.lean` source for the exact
+declaration name; no match existed. GitHub exact-name search returned
+no result, and semantic search found no equality characterization
+splitting the diagonal defect from edge Dirichlet contributions.
+The proof is placed after the existing exact coercivity-defect
+identity on which it depends.
+
+**UNVERIFIED:** code commit `6b680dc` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module build and full repository
+build are pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限 weighted-graph Schrödinger resolvent の coercivity defect 完全分解 (2026-12-27)
 
 Added
@@ -26,9 +56,11 @@ the full shifted potential energy and graph Dirichlet energy, while
 the existing coercive lower bound gives only an inequality; neither
 states the exact μ-shifted defect decomposition.
 
-**UNVERIFIED:** code commit `90ca6d5` is pushed to `main`.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 module build and full repository
-build are pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed commit `dab3f7d`:
+`CRPCRD.FiniteGraphSchrodingerPropagation` passed with exit 0 and
+zero errors, and the full repository build succeeded. The theorem
+is included in that tested revision; its statement and assumptions
+are unchanged.
 
 ---
 
