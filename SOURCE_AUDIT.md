@@ -13723,7 +13723,7 @@ is inside `namespace CRPCRD`, immediately after the channel
 definition it uses.
 
 **UNVERIFIED:** final code commit
-`9b3f90b3ec128a921c713df5eaf20bcc3d412cef` is pushed to
+`195e8eb792d42e399b61707a2392ffc0c4aa6b89` is pushed to
 `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full
 repository builds are pending. No local build or GitHub Actions
 were run.
