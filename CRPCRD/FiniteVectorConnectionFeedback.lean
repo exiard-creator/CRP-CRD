@@ -1159,7 +1159,6 @@ theorem finiteCoupledImplicitEuler_affine_energy_nonincreasing_of_posDef
     A τ hτ hsymm hpos (fun i => x i - e i)
     (fun i => y i - e i) hshift
 
-end CRPCRD.Omnidirectional
 
 
 
@@ -1207,3 +1206,5 @@ theorem finiteCoupledImplicitEuler_affine_energy_quantitative_contraction_of_coe
   exact finiteCoupledImplicitEuler_energy_quantitative_contraction_of_coercive
     A τ μ hτ hμ hcoercive
     (fun i => x i - e i) (fun i => y i - e i) hshift
+
+end CRPCRD.Omnidirectional
