@@ -5739,15 +5739,13 @@ gap estimate. After subtracting the universal lower bound
 `c * n * ‖x‖²`, the remaining energy is precisely the sum of
 the edge differences weighted by the excess coupling above `c`.
 
-**Assumptions:** finite vertex type `Fin n`; symmetric nonnegative
-weighted graph; a strictly positive common lower bound `c` on every
-off-diagonal coupling; and a mean-zero real field. No connectedness
-or upper bound on the couplings is needed. -/
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric
+weighted graph; an arbitrary real comparison level `c`; and a
+mean-zero real field. No sign or lower-bound condition on `c` or the
+edge couplings is required for this exact algebraic identity. -/
 theorem finiteWeightedGraphP123Laplacian_complete_spectral_gap_defect_identity
     {n : ℕ} (G : FiniteWeightedGraphP123 n)
-    (c : ℝ) (hc : 0 < c)
-    (hκ : ∀ i j : Fin n, i ≠ j → c ≤ G.kappa i j)
-    (x : Fin n → ℝ) (hmean : ∑ i, x i = 0) :
+    (c : ℝ) (x : Fin n → ℝ) (hmean : ∑ i, x i = 0) :
     (∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i) -
         c * (n : ℝ) * (∑ i, (x i) ^ 2) =
       (1 / 2 : ℝ) *
