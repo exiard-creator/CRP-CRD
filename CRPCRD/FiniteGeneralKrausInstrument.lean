@@ -593,7 +593,7 @@ theorem finiteGeneralKrausInstrumentEventProbability_complement
   have hdis : Disjoint s sᶜ := by
     apply Finset.disjoint_left.mpr
     intro k hkS hkComp
-    exact hkComp hkS
+    exact (Finset.mem_compl.mp hkComp) hkS
   have hunion : s ∪ sᶜ = Finset.univ := by
     ext k
     simp
