@@ -13231,7 +13231,43 @@ its original POVM outcome probabilities. The declarations are inside
 `namespace CRPCRD`, after the event-effect positivity and
 complement-positivity results they use.
 
-**UNVERIFIED:** corrected code commit `7e0470d` is pushed to
-`main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full
-repository builds are pending. No local build or GitHub Actions
-were run.
+**VERIFIED:** Muse confirmed build commit `3aba1cd`:
+`CRPCRD.FiniteGeneralQuantumMeasurement` passed with exit 0 and
+zero errors, and the full repository build succeeded. This verifies
+the code in commit `7e0470d`.
+
+
+---
+
+## 有限 POVM の任意イベント／補集合に対する二枝 Kraus 完全性 (2026-12-27)
+
+Added `finiteGeneralPOVMEventKraus_effect` and
+`finiteGeneralPOVMEventKraus_compl_completeness` to
+`CRPCRD/FiniteGeneralQuantumMeasurement.lean`. The first proves
+that the square-root Kraus operator of a coarse-grained event
+reconstructs its event effect as K†K. The second proves the
+operator-level completeness identity for the two branches formed by
+an arbitrary event and its complement. Thus the pair is a valid
+two-outcome Kraus family on the full finite space, not merely a
+pair whose scalar readout probabilities happen to sum correctly.
+
+**Assumptions:** finite coordinate and outcome types; positive
+semidefinite POVM effects summing to the identity; and an arbitrary
+finite event S. No commutativity, rank, spectral, input-state, or
+normalization assumption is imposed. The result is finite and
+discrete.
+
+**Duplicate check:** inspected the complete current
+`FiniteGeneralQuantumMeasurement.lean` and grepped for both exact
+declaration names; neither existed. GitHub exact-name searches for
+both names returned no matches. The existing
+`finiteGeneralPOVMEventKraus_readout` proves only equality of the
+event-branch scalar readout with the sum of outcome probabilities;
+the new result identifies the operator K†K and proves completeness
+of the event/complement Kraus pair at matrix level. Both declarations
+are inside `namespace CRPCRD`, after the event Kraus definition and
+the event/complement effect identities they use.
+
+**UNVERIFIED:** code commit `c1a6c1e` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
