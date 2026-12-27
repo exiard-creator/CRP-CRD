@@ -694,11 +694,6 @@ theorem finiteModeCoupling_implicitMidpoint_spectralEnergy_eq
 
 
 
-/--
-An implicit-midpoint update driven by a skew-symmetric finite
-mode-coupling matrix preserves the Euclidean squared norm exactly.
-No spectral block-diagonality or step-size restriction is required.
--/
 /-- Exact finite cutoff energy exchange under a skew, spectrally
 block-diagonal implicit-midpoint coupling. The change in energy retained
 by an arbitrary selected set of modes is precisely the flux from the
@@ -748,6 +743,7 @@ theorem finiteModeCoupling_implicitMidpoint_cutoff_energy_exchange
     rw [← Finset.sum_add_distrib]
     apply Finset.sum_congr rfl
     intro j hj
+    simp only [Pi.sub_apply]
     ring
   have hinternal :
       (∑ i, if P i then
@@ -760,7 +756,6 @@ theorem finiteModeCoupling_implicitMidpoint_cutoff_energy_exchange
           intro i hi
           by_cases hp : P i
           · simp [cut, finiteModeCutoff, hp]
-            ring
           · simp [cut, finiteModeCutoff, hp]
       _ = 0 := by
         have hz :=
@@ -786,10 +781,10 @@ theorem finiteModeCoupling_implicitMidpoint_cutoff_energy_exchange
             eigenvalue i * mid i *
               finiteModeCoupling V (mid - cut) i else 0) := by
     unfold finiteModeRetainedEnergy
-    rw [Finset.sum_sub_distrib]
+    rw [← Finset.sum_sub_distrib]
     calc
-      (∑ i, (if P i then eigenvalue i * (xNext i) ^ 2 else 0) -
-        (if P i then eigenvalue i * (x i) ^ 2 else 0)) =
+      (∑ i, ((if P i then eigenvalue i * (xNext i) ^ 2 else 0) -
+        (if P i then eigenvalue i * (x i) ^ 2 else 0))) =
         ∑ i, if P i then
           2 * τ * eigenvalue i * mid i *
             finiteModeCoupling V mid i else 0 := by
@@ -798,7 +793,7 @@ theorem finiteModeCoupling_implicitMidpoint_cutoff_energy_exchange
               by_cases hp : P i
               · simp only [if_pos hp]
                 dsimp [mid]
-                nlinarith [hstep i]
+                linear_combination (eigenvalue i * (xNext i + x i)) * hstep i
               · simp [hp]
       _ = 2 * τ *
           (∑ i, if P i then
@@ -826,12 +821,31 @@ theorem finiteModeCoupling_implicitMidpoint_cutoff_energy_exchange
         finiteModeRetainedEnergy eigenvalue z P +
           finiteModeDiscardedTailEnergy eigenvalue z P :=
     finiteModeDirichletEnergy_eq_retained_add_tail eigenvalue z P
+  have hmidcut : mid - cut =
+      (fun j => if P j then 0 else (xNext j + x j) / 2) := by
+    funext j
+    by_cases hp : P j <;> simp [mid, cut, finiteModeCutoff, hp]
+  rw [hmidcut] at hretained
   refine ⟨?_, ?_⟩
-  · simpa [mid, cut, finiteModeCutoff] using hretained
+  · simpa [mid] using hretained
   · have htotal' := htotal
     rw [hretained_tail x, hretained_tail xNext] at htotal'
-    linarith [hretained]
+    have hretained' : finiteModeRetainedEnergy eigenvalue xNext P -
+        finiteModeRetainedEnergy eigenvalue x P =
+      2 * τ *
+        (∑ i, if P i then
+          eigenvalue i * ((xNext i + x i) / 2) *
+            finiteModeCoupling V
+              (fun j => if P j then 0 else (xNext j + x j) / 2) i
+          else 0) := by
+      simpa [mid] using hretained
+    linarith [hretained']
 
+/--
+An implicit-midpoint update driven by a skew-symmetric finite
+mode-coupling matrix preserves the Euclidean squared norm exactly.
+No spectral block-diagonality or step-size restriction is required.
+-/
 theorem finiteModeCoupling_implicitMidpoint_normSq_eq
     {n : ℕ} (x xNext : Fin n → ℝ)
     (V : Fin n → Fin n → ℝ) (τ : ℝ)
