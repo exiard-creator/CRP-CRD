@@ -1,3 +1,32 @@
+## 五段階有限 Kraus instrument の outcome-selective state-update 合成則 (2026-12-28)
+
+Added `finiteGeneralKrausInstrumentSelectiveApply_fiveStage` to
+`CRPCRD/FiniteGeneralKrausInstrument.lean`. The outcome of a
+left-associated five-instrument composite acts as the five
+chronological selective Schrödinger updates, retaining the complete
+output matrix rather than only its trace or probability.
+
+**Assumptions:** five finite Kraus instruments on the same finite
+system, finite outcome and Kraus-index types, and the completeness
+identities built into their structures. The input is an arbitrary
+complex matrix; positivity, Hermiticity, and trace normalization are
+not assumed.
+
+**Duplicate check:** exact-name GitHub search returned no matches.
+The existing four-stage selective-update theorem handles four
+instruments; no five-stage outcome-resolved state-update identity
+was present. The theorem is appended after the four-stage result it
+uses, inside the existing `namespace CRPCRD` and noncomputable
+section, outside all existing proofs.
+
+**UNVERIFIED:** code commit
+`89d6c05594987b0ce67ad46936c5c8c493efc38f` is pushed to
+`main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and
+full-repository builds are pending. No local build or GitHub Actions
+were run.
+
+---
+
 ## 四段階有限 Kraus instrument の joint-event 確率と Born trace pairing (2026-12-28)
 
 Added
@@ -27,10 +56,11 @@ operator theorem and all other referenced declarations, inside
 `namespace CRPCRD` and the existing noncomputable section, outside
 all existing proof blocks.
 
-**UNVERIFIED:** code commit
-`dc88416522a862a566a42254e2bfbaf1e5743e3b` is pushed to `main`.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
-builds are pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed the corrected code at commit
+`3dad700ef67532d1ff850a74cf498f2aaf8c3fac` builds successfully:
+target module `CRPCRD.FiniteGeneralKrausInstrument` exited 0 with
+zero errors, and the full repository build also succeeded. No
+GitHub Actions were run.
 
 ---
 
