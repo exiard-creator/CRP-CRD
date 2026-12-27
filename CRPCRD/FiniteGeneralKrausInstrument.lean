@@ -438,6 +438,33 @@ theorem finiteGeneralKrausInstrumentOutcomeProbability_eq_effectTrace
   unfold finiteGeneralKrausInstrumentOutcomeProbability
   rw [finiteGeneralKrausInstrumentSelectiveMatrix_trace]
 
+/-- Born's rule for an arbitrary finite event of a finite
+multi-Kraus instrument. Summing the probabilities of the selected
+outcomes is equivalent to pairing the input density matrix with the
+sum of their effects. This is the coarse-grained event version of the
+single-outcome Born rule; it does not require the event to be nonempty.
+
+**Assumptions:** a finite Kraus instrument with its built-in
+completeness identity, a finite density input, and an arbitrary
+finite event subset of the outcome type. -/
+theorem finiteGeneralKrausInstrumentEventProbability_eq_effectTrace
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (s : Finset κ) (ρ : FiniteGeneralDensityState ι) :
+    (∑ k ∈ s, finiteGeneralKrausInstrumentOutcomeProbability M k ρ) =
+      (Matrix.trace
+        (ρ.matrix * (∑ k ∈ s, finiteGeneralKrausInstrumentEffect M k))).re := by
+  calc
+    (∑ k ∈ s, finiteGeneralKrausInstrumentOutcomeProbability M k ρ) =
+        ∑ k ∈ s,
+          (Matrix.trace (ρ.matrix * finiteGeneralKrausInstrumentEffect M k)).re := by
+            apply Finset.sum_congr rfl
+            intro k hk
+            exact finiteGeneralKrausInstrumentOutcomeProbability_eq_effectTrace
+              M k ρ
+    _ = (Matrix.trace
+        (ρ.matrix * (∑ k ∈ s, finiteGeneralKrausInstrumentEffect M k))).re := by
+          rw [Matrix.mul_sum, Matrix.trace_sum, Complex.re_sum]
+
 /-- The nonselective output sums all outcomes and all Kraus
 branches. -/
 def finiteGeneralKrausInstrumentNonselectiveMatrix
