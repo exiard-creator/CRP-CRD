@@ -675,6 +675,53 @@ theorem finiteGeneralPartialTraceRight_retainedKraus_intertwines
           exact finiteGeneralPartialTraceRight_bimodule
             (A := A) (D := D) (K e) ((K e)ᴴ) M
 
+/-- Two successive finite Kraus operations on the retained factor
+flatten to the product Kraus family, and this sequential operation
+commutes with discarding the independent factor D. The rightmost
+family V acts first, followed by W.
+
+**Assumptions:** finite retained and discarded coordinate types and
+finite Kraus-index types E and F; arbitrary complex retained Kraus
+matrices V and W; and an arbitrary complex joint input matrix M.
+No completeness, positivity, Hermiticity, or trace-normalization
+assumption is imposed. -/
+theorem finiteGeneralPartialTraceRight_retainedKraus_sequential_compose
+    {E F : Type*} [Fintype E] [DecidableEq E]
+    [Fintype F] [DecidableEq F]
+    (V : E → Matrix A A ℂ)
+    (W : F → Matrix A A ℂ)
+    (M : Matrix (A × D) (A × D) ℂ) :
+    finiteGeneralPartialTraceRight
+        (∑ p : F × E,
+          finiteGeneralPartialTraceRight_lift (A := A) (D := D)
+              (W p.1 * V p.2) * M *
+            (finiteGeneralPartialTraceRight_lift (A := A) (D := D)
+              (W p.1 * V p.2))ᴴ) =
+      ∑ j, W j *
+        (∑ i, V i * finiteGeneralPartialTraceRight M * (V i)ᴴ) *
+        (W j)ᴴ := by
+  rw [finiteGeneralPartialTraceRight_retainedKraus_intertwines]
+  calc
+    (∑ p : F × E,
+        (W p.1 * V p.2) * finiteGeneralPartialTraceRight M *
+          (W p.1 * V p.2)ᴴ) =
+      ∑ j, ∑ i,
+        W j * (V i * finiteGeneralPartialTraceRight M * (V i)ᴴ) *
+          (W j)ᴴ := by
+            rw [Fintype.sum_prod_type]
+            apply Finset.sum_congr rfl
+            intro j hj
+            apply Finset.sum_congr rfl
+            intro i hi
+            simp [Matrix.conjTranspose_mul, Matrix.mul_assoc]
+    _ = ∑ j, W j *
+        (∑ i, V i * finiteGeneralPartialTraceRight M * (V i)ᴴ) *
+        (W j)ᴴ := by
+          apply Finset.sum_congr rfl
+          intro j hj
+          rw [Matrix.mul_sum, Matrix.sum_mul]
+
+
 
 /-- The reduced state reproduces every expectation value of an
 observable acting only on the retained factor. Equivalently, measuring
