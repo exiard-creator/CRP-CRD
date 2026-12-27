@@ -1,3 +1,33 @@
+## Finite diagonal Schrödinger additive-time composition law (2026-12-27)
+
+Added `finiteDiagonalSchrodingerEvolution_add` to
+`CRPCRD/FiniteSpectralSectors.lean`. Applying the diagonal
+Schrödinger evolution first at complex time (w) and then at
+complex time (z) equals one evolution at time (z+w). This is
+the explicit composition/group-parameter law for the finite
+diagonal evolution, complementing the existing coordinatewise
+generator equation.
+
+**Assumptions:** a finite coordinate type, arbitrary real spectral
+values, arbitrary complex initial amplitudes, and arbitrary complex
+times (z,w). No positivity, nonzero-mode, or normalization
+assumption is required.
+
+**Duplicate check:** exact-name and semantic GitHub searches found
+no declaration of this additive-time composition identity. The
+existing module has the evolution definition and its derivative
+equation, but no composition law for two time parameters. The new
+theorem is appended after the derivative theorem, inside
+`namespace CRPCRD.Omnidirectional`, outside existing proofs.
+
+**UNVERIFIED:** code commit
+`953bff46e84fce76a00f9460212ef088ee8ec94a` and this audit update
+are pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target
+module and full-repository builds are pending. No GitHub Actions
+were run.
+
+---
+
 ## Three-stage finite Kraus instrument selective state-update law (2026-12-27)
 
 Added `finiteGeneralKrausInstrumentSelectiveApply_threeStage` to
