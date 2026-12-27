@@ -1,3 +1,47 @@
+## 任意の有限 fragment 部分集合に対する完全な reduced matrix の部分トレース則 (2026-12-28)
+
+Added `finiteSpectrumBroadcastGlobalMatrix_finiteFragmentPartialTrace`
+and
+`finiteSpectrumBroadcastGlobalMatrix_finiteFragmentPartialTrace_eq_tensor_product`
+to `CRPCRD/FinitePointerSpectrumBroadcast.lean`. For any finite
+selected fragment set T, the full reduced matrix on those fragments,
+including off-diagonal coherences, equals the classical branch-weighted
+sum of the tensor products of the selected conditional record matrices.
+The retained tensor coordinates are indexed by functions on the
+subtype `{r // r ∈ T}`; unselected fragment coordinates and the pointer
+are traced out.
+
+**Assumptions:** finite pointer, fragment, and local-coordinate types;
+the existing `FiniteSpectrumBroadcastDensityData`, which packages
+nonnegative normalized branch weights and trace-one finite mixed
+record states; and an arbitrary finite selected set T. No nonempty-set,
+purity, rank-one-support, or support-projector-completeness premise is
+required. The trace-one property of every unselected record state is
+used to collapse its coordinate sum to one.
+
+**Duplicate check:** inspected the complete current
+`FinitePointerSpectrumBroadcast.lean`. It already contains the full
+one-fragment reduced-matrix mixture, full two- and three-fragment
+partial-trace tensor-product formulas, and an arbitrary-finite-subset
+joint-diagonal marginal identity. The latter only handles diagonal
+probabilities; it does not give the full off-diagonal reduced matrix
+for an arbitrary selected subset. Exact-name search for the new
+definition and theorem returned no matches. No existing declaration
+was changed or duplicated.
+
+**Scope:** this is a finite-dimensional partial-trace identity for the
+finite spectrum-broadcast matrix model. It states a mixture of
+branchwise tensor products, not unconditional statistical independence
+after averaging over the shared branch. It makes no infinite-dimensional
+or continuum claim and adds no premise to any paper theorem.
+
+**UNVERIFIED:** source commit
+`8cb4f65c9c554e1b3cdfa531040d5c211faa2fdb` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository builds are pending.
+No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## Proposition 24.1 — finite Boolean-grid transverse shear creation (2026-12-28)
 
 Added two declarations to
