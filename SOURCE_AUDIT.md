@@ -15361,3 +15361,39 @@ Muse の commit `9d50bff` ビルドで報告された
 `36376beb47948e65925942be95aec06ccda902fa` と本監査記録は
 `main` に push 済み。Muse の Lean 4.19.0 対象モジュールおよび
 全体ビルドの再確認待ち。GitHub Actions は使用していない。
+
+
+## 有限 weighted graph の異なるシフトに対する Green kernel 合成恒等式 (2026-12-28)
+
+Added `finiteWeightedGraphP123Schrodinger_greenKernel_two_shift_composition`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For Green-column
+families at shifts c and d of the same finite weighted-graph
+Schrödinger operator, the c-kernel applied to a d-Green column is
+the exact finite convolution appearing in the two-shift resolvent
+identity. In particular, the kernel difference is represented by
+the product of the two Green kernels and the shift gap; the formula
+is written without division and also covers c = d.
+
+**Assumptions:** finite vertex type; one fixed symmetric
+nonnegative weighted graph and real on-site potential; pointwise
+strict positivity of c + Vᵢ, ensuring uniqueness at shift c; and
+two arbitrary Green-column families satisfying their respective
+point-source equations at shifts c and d. No connectedness,
+positivity at shift d, or independent invertibility premise at d
+is required beyond the supplied Green equations.
+
+**Duplicate check:** the exact proposed declaration name was
+searched in the repository and returned no matches. Semantic
+inspection found the existing conditional two-shift solution
+identity and Green-column representation, but no theorem expressing
+the resulting identity as an explicit finite convolution of two
+Green kernels. The theorem is inside `namespace CRPCRD` and the
+existing noncomputable section, immediately after the two-shift
+resolvent identity and after the Green representation theorem it
+uses; it is outside all existing proof blocks.
+
+**UNVERIFIED:** code commit
+`f42abd7c1d723a6ff6250988647bdd7493064a81` and this audit update
+are pushed to `main`. Muse's Lean 4.19.0 target-module and
+full-repository builds are pending. No local build or GitHub Actions
+were run.
