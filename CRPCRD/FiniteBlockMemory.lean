@@ -760,6 +760,39 @@ theorem finiteNonautonomousVectorResolvedMemory_eq_finite_convolution
       simp [hindex, Finset.sum_range_succ]
 
 
+/-- Finite-horizon causality of the nonautonomous resolved memory:
+the state at horizon N depends only on the coefficient matrices and
+unresolved inputs at indices strictly smaller than N. In particular,
+changing any later coefficients or inputs cannot affect the state
+already produced at time N.
+
+**Assumptions:** finite coordinate dimensions r and s; two arbitrary
+time-indexed real resolved matrices A, A' and coupling matrices B, B'
+of the displayed shapes; two arbitrary unresolved input histories
+y and y'; and pointwise agreement of A, B, and y at every index
+k < N. No symmetry, positivity, invertibility, stationarity, or
+regularity assumption is imposed. -/
+theorem finiteNonautonomousVectorResolvedMemory_prefix_ext
+    (A A' : ℕ → Matrix (Fin r) (Fin r) ℝ)
+    (B B' : ℕ → Matrix (Fin r) (Fin s) ℝ)
+    (y y' : ℕ → Fin s → ℝ) (N : ℕ)
+    (hA : ∀ k, k < N → A k = A' k)
+    (hB : ∀ k, k < N → B k = B' k)
+    (hy : ∀ k, k < N → y k = y' k) :
+    finiteNonautonomousVectorResolvedMemory A B y N =
+      finiteNonautonomousVectorResolvedMemory A' B' y' N := by
+  induction N with
+  | zero =>
+      simp [finiteNonautonomousVectorResolvedMemory]
+  | succ N ih =>
+      simp only [finiteNonautonomousVectorResolvedMemory]
+      rw [ih
+        (fun k hk => hA k (by omega))
+        (fun k hk => hB k (by omega))
+        (fun k hk => hy k (by omega))]
+      rw [hA N (by omega), hB N (by omega), hy N (by omega)]
+
+
 /-- The time-ordered resolved propagator satisfies the nonautonomous
 two-horizon cocycle law: propagating for m steps and then for n
 additional steps is the product of the later propagator with the
