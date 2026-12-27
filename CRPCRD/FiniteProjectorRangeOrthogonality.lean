@@ -364,7 +364,7 @@ theorem finiteCoordinateProjector_finite_coarse_graining_comp_member
   intro x
   simp only [LinearMap.comp_apply,
     finiteCoordinateProjector_finite_coarse_graining]
-  change (∑ j ∈ s, (P j).map ((P i).map x)) = (P i).map x
+  simp only [LinearMap.sum_apply]
   rw [Finset.sum_eq_single i]
   · have hid := congrArg
       (fun L : (κ → ℂ) →ₗ[ℂ] (κ → ℂ) => L x) (P i).idempotent
