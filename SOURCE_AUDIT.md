@@ -15661,7 +15661,36 @@ with `no goals`. Removed that redundant fourth rewrite at the reported
 line (2288 in the tested revision). The remaining three rewrites are
 unchanged.
 
-**UNVERIFIED:** repair commit
-`6c0b12c70a4ddd150b75fa0c7e23d20f2d763717` is pushed to `main`.
-Muse's target-module and full-repository builds are pending. No local
-build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed that the repair at commit
+`6c0b12c70a4ddd150b75fa0c7e23d20f2d763717` was included in tested
+commit `b98441f`; target module `CRPCRD.FiniteGeneralKrausInstrument`
+exited 0 with zero errors, and the full repository build succeeded.
+No GitHub Actions were run.
+
+
+## 六段階有限 Kraus instrument の条件付き確率 chain rule (2026-12-28)
+
+Added `finiteGeneralKrausInstrumentSequentialOutcomeProbability_sixStage_chain`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. It extends the
+five-stage sequential conditional-probability factorization to six
+chronological selective outcomes.
+
+**Assumptions:** six finite Kraus instruments on the same finite
+system, finite outcome and Kraus-index types, each instrument's
+built-in completeness identity, and a finite density input. The first
+five selected outcomes must have strictly positive conditional
+probability to define the five intermediate normalized conditional
+states. The sixth outcome needs no positivity assumption. No
+invertibility assumption is used.
+
+**Duplicate check:** exact-name search returned no matches. A semantic
+search found no six-stage conditional chain theorem. The proof composes
+the existing one-stage chain identity with the verified five-stage
+chain theorem. The declaration is appended after both dependencies,
+inside `namespace CRPCRD` and the existing noncomputable section,
+outside all existing proof blocks.
+
+**UNVERIFIED:** code commit
+`857414994c8f0f64f94143f79e5cae19074c2c1a` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository builds are pending.
+No local build or GitHub Actions were run.
