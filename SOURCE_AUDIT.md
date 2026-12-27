@@ -1,3 +1,38 @@
+## 有限 pointer 対角 block 分解からの各射影との可換性 (2026-12-27)
+
+Added
+`finitePointerProjector_diagonal_decomposition_implies_commutation`
+to `CRPCRD/FinitePointerCommutant.lean`. It proves the converse
+structural direction: if an interaction matrix is exactly its sum
+of diagonal sector blocks for a pairwise orthogonal idempotent
+family, then it commutes with every member of that family. Unlike
+the forward reconstruction theorem, this result starts from the
+decomposition identity and recovers sector invariance.
+
+**Assumptions:** finite outcome and matrix-coordinate types; arbitrary
+complex matrices `P k` and `H`; pairwise ordered-product
+orthogonality `P i * P j = 0` for distinct indices; idempotence
+`P k * P k = P k`; and the exact decomposition
+`H = ∑ k, P k * H * P k`. No separate completeness premise is
+needed because the decomposition is assumed directly. No
+self-adjointness, positivity, or state normalization is required.
+
+**Duplicate check:** inspected and grepped the complete current
+`FinitePointerCommutant.lean` source for the exact proposed
+declaration name; it had zero occurrences before insertion.
+GitHub exact-name search returned no matches. Semantic searches
+found the existing forward commuting-family reconstruction and
+cross-sector block-elimination results, but no converse theorem
+recovering commutation from the supplied diagonal decomposition.
+The declaration is inside `namespace CRPCRD`, after the existing
+decomposition and cross-sector results it uses conceptually.
+
+**UNVERIFIED:** code commit `0e88342` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限 pointer projector の対角 sector 分解からの異 sector block 消失 (2026-12-27)
 
 Added
@@ -24,9 +59,9 @@ off-diagonal block vanishing from a supplied diagonal reconstruction.
 The theorem is placed inside `namespace CRPCRD`, after the
 commuting-family decomposition it complements.
 
-**UNVERIFIED:** code is pushed to `main`. Muse's Lean 4.19.0 /
-Mathlib 4.19.0 module and full repository builds are pending.
-No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed code commit `39a571b`:
+`CRPCRD.FinitePointerCommutant` passed with exit 0 and zero
+errors, and the full repository build succeeded.
 
 ---
 
