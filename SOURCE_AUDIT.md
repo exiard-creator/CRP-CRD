@@ -17642,3 +17642,38 @@ unchanged.
 `ffbcd2b9a5185a3d292265a59167fb9557d846d6` is pushed to `main`.
 Muse's Lean 4.19.0 target-module and full-repository builds are
 pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限確率核の共通 minorization による定常分布の摂動安定性 (2026-12-28)
+
+Added `finiteStochasticKernel_invariantProbability_l1_perturbation_bound`
+to `CRPCRD/FiniteStochasticEvolution.lean`. For invariant
+probability states of two different finite stochastic kernels, the
+L¹ distance is bounded by the stationary-state-weighted columnwise
+kernel discrepancy divided by the mass of a common minorizing measure
+for the reference kernel. This is a quantitative stationary-state
+sensitivity estimate, not merely uniqueness under a fixed kernel.
+
+**Assumptions:** finite column-stochastic kernels K and L; a common
+minorizing vector ν with νᵢ ≥ 0, νᵢ ≤ Kᵢⱼ for every i,j, and
+0 < ∑ᵢ νᵢ ≤ 1; and invariant probability states ρ and σ for K and L,
+respectively. No irreducibility, reversibility, or entrywise
+positivity of L is required.
+
+**Duplicate check:** exact-name search and semantic inspection of
+`FiniteStochasticEvolution.lean` found no stationary-distribution
+perturbation estimate. Existing results prove contraction for a
+single kernel, uniqueness under minorization, and one-step evolution
+stability under simultaneous input/kernel perturbations; none bounds
+the distance between stationary states of two different kernels.
+The proof combines the zero-mass Doeblin contraction for K with the
+existing one-step kernel perturbation estimate at σ and the triangle
+inequality. The theorem is appended after all dependencies, inside
+`namespace CRPCRD.Omnidirectional`, outside all proof blocks.
+No existing declaration was changed.
+
+**UNVERIFIED:** source commit `b50e98b320a2e493994f36fbe8ea223019865aa4` is pushed to `main`. Muse's
+Lean 4.19.0 target-module and full-repository builds are pending.
+No `error/error.md` changes and no GitHub Actions were used.
