@@ -420,7 +420,7 @@ theorem finiteShearPotentialPhaseUpdate_thirdComponent_pointwise
     finiteShearGradient, finiteShearAvgX, finiteShearAvgY,
     finiteShearDx, finiteShearDy, finiteShearDz,
     finiteShearFlipX, finiteShearFlipY, finiteShearFlipZ]
-  ring
+  cases h1 : p.1 <;> cases h2 : p.2.1 <;> simp [h1, h2] <;> ring
 
 end CRPCRD
 
