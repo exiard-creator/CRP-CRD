@@ -13467,3 +13467,42 @@ the reduced-state trace-one theorem it uses.
 **UNVERIFIED:** code commit `93d3807` is pushed to `main`.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
 builds are pending. No local build or GitHub Actions were run.
+
+
+## 有限 unrestricted mixed branching 全体行列の正値性 (2026-12-27)
+
+Muse confirmed audit commit `e353339`: the target module
+`CRPCRD.FinitePureBranchingBroadcast` and the full repository build
+both succeeded (exit 0, zero errors). The preceding
+`finiteUnrestrictedMixedBranchingGlobalMatrix_trace_one` result is
+therefore build-verified.
+
+Added
+`finiteUnrestrictedMixedBranchingGlobalMatrix_positive` to
+`CRPCRD/FinitePureBranchingBroadcast.lean`. It proves positivity of
+the *pre-trace global matrix* for an arbitrary finite classical
+mixture, not merely positivity of its reduced matrix. Each pure
+component is represented as a rank-one outer product of its full
+branching amplitude; finite sums with nonnegative real weights
+preserve positive semidefiniteness.
+
+**Assumptions:** finite pointer, retained, discarded, and classical
+mixture index types; each component supplies the existing finite
+branching data; and every classical mixture weight is nonnegative.
+Weight normalization, record normalization, and discarded-record
+orthogonality are not required for this positivity theorem itself.
+This is a finite-coordinate matrix result.
+
+**Duplicate check:** grepped the current complete
+`FinitePureBranchingBroadcast.lean` source and searched GitHub for
+the exact name
+`finiteUnrestrictedMixedBranchingGlobalMatrix_positive`; no
+pre-existing declaration was found. Semantic searches found
+positivity results for the reduced matrix and common-record mixed
+output, but not for the unrestricted pre-trace global matrix. The
+new theorem is inside `namespace CRPCRD`, after the global matrix
+definition and after the rank-one positivity helper it uses.
+
+**UNVERIFIED:** code commit `9ab258e` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
+builds are pending. No local build or GitHub Actions were run.
