@@ -16061,8 +16061,43 @@ proof derives termwise vanishing from the nonnegative finite double
 sum and conversely substitutes the vanishing terms into the exact
 defect identity.
 
+**VERIFIED:** Muse confirmed that tested commit
+`0bf8006` includes implementation commit
+`b3ac2492672b717b33429652bd7152037022e192`; target module
+`CRPCRD.FiniteGraphSchrodingerPropagation` exited 0 with zero
+errors, and the full-repository build succeeded. No GitHub Actions
+were run.
+
+
+---
+
+## 捨てる部分系への四段階有限 Kraus 操作の weighted 合成則 (2026-12-28)
+
+Added
+`finiteGeneralPartialTraceRight_discardedKraus_four_stage_weighted_compose`
+to `CRPCRD/FiniteGeneralPartialTrace.lean`. Four successive finite
+Kraus operations on the discarded subsystem flatten to the
+left-to-right chronological product family, with an arbitrary
+intermediate observable pulled back through all four stages. The
+identity retains the full weighted effect, not only the trace or
+the unweighted completeness effect.
+
+**Assumptions:** finite discarded coordinate type; finite Kraus-index
+types E, F, G, and H; arbitrary complex Kraus families V, W, U, X;
+and an arbitrary complex observable T. No completeness, positivity,
+Hermiticity, invertibility, or normalization assumption is imposed.
+
+**Duplicate check:** exact-name and semantic GitHub searches returned
+no matches. The existing weighted sequential-composition law covers
+two stages and the weighted pullback law covers three stages; no
+four-stage weighted composition identity was present. The theorem is
+appended after both referenced declarations, inside
+`namespace CRPCRD` and the existing noncomputable section, outside
+all existing proof blocks. Its proof composes the generic two-stage
+weighted law with the existing three-stage weighted law.
+
 **UNVERIFIED:** implementation commit
-`b3ac2492672b717b33429652bd7152037022e192` and this audit update
+`b48367b5bb864b6ce0c14c0296c4e7eb612183f8` and this audit update
 are pushed to `main`. Muse's Lean 4.19.0 target-module and
 full-repository builds are pending. No local build or GitHub
 Actions were run.
