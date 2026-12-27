@@ -16854,3 +16854,8 @@ It is now consistently written as
 `isCompact_stdSimplex (Fin n)`, matching the index-type-only
 standard-simplex API. This is part of the same unverified correction
 round; the theorem statement and assumptions remain unchanged.
+
+
+**Correction (Muse failure report, 2026-12-28; source commit `af17362ce36df516ff33d60f53146bf64b8dbd97`):** applied the requested Lean 4.19 API and elaboration corrections to `finiteStochasticKernel_exists_invariantProbability`: the initial point mass is defined by an explicit coordinatewise conditional; the standard simplex uses its index-type-only argument; convergence types and filters are explicitly qualified; the coordinatewise `single_le_sum` arguments remain explicit; the missing absolute-value delimiter in the telescoping calc step is restored; and the bound-limit proof uses `Filter.tendsto_add_atTop_nat` with composition. The theorem statement and sole hypothesis `0 < n` are unchanged. `error/error.md` was not modified.
+
+**UNVERIFIED:** corrected source is pushed to `main`; Muse's target-module and full-repository builds are pending. No GitHub Actions were used.
