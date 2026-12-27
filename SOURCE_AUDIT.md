@@ -1,3 +1,33 @@
+## 有限 discarded-subsystem Kraus 効果の三段階合成則 (2026-12-27)
+
+Added `finiteGeneralPartialTraceRight_discardedKraus_three_stage_effect_compose`
+to `CRPCRD/FiniteGeneralPartialTrace.lean`. Three successive finite
+discarded-factor Kraus families V, W, U flatten to the triple-product
+family `U k * (W j * V i)`; equivalently, their total effect is the
+nested sandwich sum
+`∑ i, V iᴴ * (∑ j, W jᴴ * (∑ k, U kᴴ * U k) * W j) * V i`.
+The proof reduces the three-index sum to the weighted two-stage
+composition theorem already present in the module.
+
+**Assumptions:** finite discarded coordinate type and finite index
+types E, F, G; arbitrary complex Kraus matrices V, W, U. No
+completeness, positivity, Hermiticity, invertibility, or normalization
+assumption is imposed.
+
+**Duplicate check:** exact-name and semantic searches found no existing
+three-stage discarded-factor effect flattening theorem. Existing
+two-stage and weighted two-stage results do not state this three-family
+identity. The declaration is appended inside `namespace CRPCRD`,
+after the weighted sequential-composition theorem, outside existing
+proof blocks.
+
+**UNVERIFIED:** code commit `365e097a66d2742f0de7e4611876f527e84058df`
+and this audit entry are pushed to `main`. Muse's Lean 4.19.0 /
+Mathlib 4.19.0 target-module and full-repository builds are pending.
+No GitHub Actions were run.
+
+---
+
 ## 有限 discarded-subsystem Kraus 効果の重み付き逐次合成則 (2026-12-27)
 
 Added `finiteGeneralPartialTraceRight_discardedKraus_weighted_sequential_compose`
