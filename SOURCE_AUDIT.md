@@ -1,3 +1,49 @@
+## 有限スペクトル cutoff と skew coupling の retained/tail energy 交換則 (2026-12-27)
+
+Added
+`finiteModeCoupling_implicitMidpoint_cutoff_energy_exchange` to
+`CRPCRD/FiniteSpectralSectors.lean`. For an arbitrary finite mode
+selection, a skew-symmetric coupling that does not mix unequal
+spectral weights transfers retained weighted energy only through
+the boundary between selected and discarded modes. The exact
+transfer is the cross-cutoff coupling flux evaluated at the
+implicit-midpoint state; the discarded-tail energy changes by the
+negative of the same amount. This connects the existing exact
+finite tail decomposition with the block-diagonal coupling
+conservation law, rather than merely restating either result.
+
+**Assumptions:** finite coordinate type `Fin n`; arbitrary real
+spectral weights, initial and updated vectors, coupling matrix,
+and step size; skew-symmetry; zero coupling entries between
+unequal spectral weights; an arbitrary decidable cutoff predicate;
+and the coordinatewise implicit-midpoint update equation. No
+nonnegativity of spectral weights, cutoff closure, or step-size
+restriction is assumed.
+
+**Duplicate check:** fetched and inspected the complete current
+`FiniteSpectralSectors.lean`; grep for the exact proposed
+declaration name found no prior declaration. GitHub exact-name
+search and semantic search for a finite implicit-midpoint
+cutoff-energy boundary-flux identity returned no matches. Existing
+`finiteModeDirichletEnergy_eq_retained_add_tail` only decomposes
+the static energy, while
+`finiteModeCoupling_implicitMidpoint_spectralEnergy_eq` proves
+conservation of the total energy under block-diagonal coupling;
+neither identifies the retained/tail transfer across an arbitrary
+cutoff. The new theorem is inside
+`namespace CRPCRD.Omnidirectional`, after the spectral-energy
+conservation theorem it uses and outside all existing proof blocks.
+
+**UNVERIFIED:** implementation and proof-structure commits
+`00ff2c026969761ca107006c3d1b540fa3b2bf67`,
+`92160ee386df3564a88d9cdf108bdc877a2bb71d`, and
+`ce39d827d4022ff38f752296b6b9d5a5b71a0c73` are pushed to
+`main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and
+full-repository builds are pending. No local build or GitHub
+Actions were run.
+
+---
+
 ## 有限部分トレースと保持系 Kraus 操作の intertwining (2026-12-27)
 
 Added
