@@ -35,10 +35,16 @@ the continuous time-derivative formula, or a continuum limit. It
 does not change any paper theorem statement or add assumptions to
 one.
 
-**UNVERIFIED:** source commit
-`53403cbcdf29e859823bab044e3e37d40388818b` adds the declarations.
-Muse's Lean 4.19.0 target-module and full-repository build are pending.
-No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed that
+corrected source commit `d057e453d80eb099014f1307d2ff4284639c8a02`
+(including the subsequent identifier correction `63deaf7)) builds
+successfully: target module
+`CRPCRD.FiniteTheorem24_1DiscreteShear` exited 0 with zero errors,
+and the full-repository build succeeded. Both shear-generation
+declarations are verified. The identifier-only correction from
+reserved `λ` to `lam` leaves the theorem statements, assumptions,
+and claims unchanged. No `error/error.md` changes and no GitHub
+Actions were used.
 
 ---
 
