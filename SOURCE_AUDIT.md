@@ -22,8 +22,6 @@ theorem and its finite-event additivity dependency, inside
 all existing proof blocks.
 
 **UNVERIFIED:** the initial proof failed Muse's Lean 4.19.0 check at the complement-membership step. Replaced `exact hkComp hkS` with `exact (Finset.mem_compl.mp hkComp) hkS` in source commit `c73c2de923052dbcb8141af65f75cdaf6be44b18`, pushed to `main`. The corrected target-module and full-repository builds are pending. No GitHub Actions were run.
-Muse's Lean 4.19.0 target-module and full-repository builds are
-pending. No local build or GitHub Actions were run.
 
 ---
 
