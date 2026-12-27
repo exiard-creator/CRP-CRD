@@ -1,3 +1,35 @@
+## 有限 visibility-ray 最小解の一意性と情報作用素 kernel の自明性の同値 (2026-12-28)
+
+Added `finiteVisibilityRayObjective_unique_iff_information_kernel_trivial`
+to `CRPCRD/FiniteMultiviewRayReconstruction.lean`. Assuming one
+normal-equation solution exists, the residual objective has exactly
+one global minimizer if and only if the assembled information
+operator has trivial kernel. This is an exact uniqueness criterion
+that identifies non-uniqueness with invisible finite-view directions.
+
+**Assumptions:** finite `FiniteVisibilityWeightedRayData n`,
+self-adjointness of the assembled information operator, and an
+explicit reference solution of the normal equation. No coverage or
+positive-definiteness assumption is imposed; the criterion is stated
+directly in terms of the operator kernel. The proof combines the
+coverage-free global-minimum result with the affine-kernel
+characterization immediately preceding it.
+
+**Duplicate check:** exact-name search returned no match. The existing
+coverage-based uniqueness theorem concerns the normal objective and
+does not give this residual-objective iff-kernel criterion. The new
+theorem is placed at the end of `namespace CRPCRD.Omnidirectional`,
+after all referenced declarations and outside the completed section
+and proof blocks. The finite index type is explicit. No existing
+theorem statement or definition was changed.
+
+**UNVERIFIED:** source commit
+`87811fe31d2dc4c8df5c7af2cf9c83b951d68095` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository builds are
+pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限 visibility-ray 最小解集合の情報作用素 kernel による affine 特徴づけ (2026-12-28)
 
 Added `finiteVisibilityRayObjective_minimizers_eq_affine_information_kernel`
@@ -25,10 +57,11 @@ outside the completed noncomputable section and all proof blocks.
 The finite type parameter is explicit. No existing theorem statement
 or definition was changed.
 
-**UNVERIFIED:** source commit
-`9cd82bd01d053e05c8dae3d1dcdf1d0cab0307e0` is pushed to `main`.
-Muse's Lean 4.19.0 target-module and full-repository builds are
-pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed that
+source commit `9cd82bd01d053e05c8dae3d1dcdf1d0cab0307e0`
+builds successfully: `CRPCRD.FiniteMultiviewRayReconstruction`
+exited 0 with zero errors, and the full-repository build succeeded.
+No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
