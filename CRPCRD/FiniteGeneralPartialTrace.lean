@@ -272,16 +272,35 @@ theorem finiteGeneralPartialTraceRight_discarded_cyclic
       finiteGeneralPartialTraceRight
         (M * finiteGeneralPartialTraceRight_discardedLift U) := by
   ext a b
-  simp only [finiteGeneralPartialTraceRight, Matrix.mul_apply,
-    finiteGeneralPartialTraceRight_discardedLift]
-  simp_rw [Fintype.sum_prod_type]
-  simp only [Finset.sum_ite_eq, Finset.sum_ite_eq',
-    Finset.mem_univ, ↓reduceIte, mul_zero, zero_mul]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro z _
+  have hleft : finiteGeneralPartialTraceRight
+        (finiteGeneralPartialTraceRight_discardedLift U * M) a b =
+      ∑ z, ∑ v, U z v * M (a, v) (b, z) := by
+    simp only [finiteGeneralPartialTraceRight, Matrix.mul_apply,
+      finiteGeneralPartialTraceRight_discardedLift, Fintype.sum_prod_type]
+    apply Finset.sum_congr rfl
+    intro z _
+    rw [Finset.sum_eq_single a]
+    · simp
+    · intro x _ hx
+      simp [Ne.symm hx]
+    · simp
+  have hright : finiteGeneralPartialTraceRight
+        (M * finiteGeneralPartialTraceRight_discardedLift U) a b =
+      ∑ z, ∑ v, M (a, z) (b, v) * U v z := by
+    simp only [finiteGeneralPartialTraceRight, Matrix.mul_apply,
+      finiteGeneralPartialTraceRight_discardedLift, Fintype.sum_prod_type]
+    apply Finset.sum_congr rfl
+    intro z _
+    rw [Finset.sum_eq_single b]
+    · simp
+    · intro x _ hx
+      simp [hx]
+    · simp
+  rw [hleft, hright, Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro v _
+  apply Finset.sum_congr rfl
+  intro z _
   ring
 
 /-- A unitary change of coordinates on the discarded subsystem does not
