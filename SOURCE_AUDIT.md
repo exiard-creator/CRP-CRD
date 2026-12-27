@@ -25,10 +25,11 @@ weighted-graph Schrödinger resolvent strict positivity / positive
 definiteness found the energy identity and nonnegative Laplacian
 energy, but no strict positive source-solution pairing theorem.
 
-**UNVERIFIED:** code commit `124e44a` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
-full repository builds are pending. No local build or GitHub Actions
-were run.
+**UNVERIFIED:** initial code commit `124e44a` failed Muse's
+module build at line 2603. Applied Muse's exact verified proof
+correction in code commit `97fbbda`. The corrected theorem and full
+repository build are pending Muse verification. No local build or
+GitHub Actions were run.
 
 ---
 
