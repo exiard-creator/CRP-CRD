@@ -2152,6 +2152,7 @@ fragments, while the column assignment is inserted independently there.
 This is a finite matrix partial trace, with the retained tensor
 coordinates represented by functions on the selected subtype. -/
 noncomputable def finiteSpectrumBroadcastGlobalMatrix_finiteFragmentPartialTrace
+    {ι : Type*} [Fintype ι] [DecidableEq ι]
     {K R : Type*}
     [Fintype K] [DecidableEq K]
     [Fintype R] [DecidableEq R]
@@ -2184,6 +2185,7 @@ branchwise tensor-product matrices. It does not assert statistical
 independence after averaging over the shared classical branch, and it
 does not claim an infinite-dimensional result. -/
 theorem finiteSpectrumBroadcastGlobalMatrix_finiteFragmentPartialTrace_eq_tensor_product
+    {ι : Type*} [Fintype ι] [DecidableEq ι]
     {K R : Type*}
     [Fintype K] [DecidableEq K]
     [Fintype R] [DecidableEq R]
