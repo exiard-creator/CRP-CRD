@@ -1225,9 +1225,10 @@ theorem finiteModeCoupling_implicitMidpoint_resolvent_inner_product_eq
         (z₁ i * finiteModeCoupling V z₂ i +
           z₂ i * finiteModeCoupling V z₁ i)) = 0 := by
     have h := hzero (fun i => z₁ i + z₂ i)
-    simp only [hlin, add_mul, Finset.sum_add_distrib] at h
+    simp only [hlin, add_mul, mul_add, Finset.sum_add_distrib] at h
     have h₁ := hzero z₁
     have h₂ := hzero z₂
+    rw [Finset.sum_add_distrib] at h
     linarith
   have hpoint (i : Fin n) :
       b₁ i * b₂ i =
@@ -1263,7 +1264,8 @@ theorem finiteModeCoupling_implicitMidpoint_resolvent_inner_product_eq
               (z₁ i * finiteModeCoupling V z₂ i +
                 z₂ i * finiteModeCoupling V z₁ i)) := by
           rw [Finset.sum_add_distrib, Finset.sum_sub_distrib,
-            Finset.mul_sum, Finset.mul_sum]
+            Finset.sum_add_distrib, ← Finset.mul_sum,
+            ← Finset.mul_sum, Finset.sum_add_distrib]
     _ = (∑ i : Fin n, z₁ i * z₂ i) +
           (τ ^ 2 / 4) *
             (∑ i : Fin n,
