@@ -35,8 +35,10 @@ branchwise tensor products, not unconditional statistical independence
 after averaging over the shared branch. It makes no infinite-dimensional
 or continuum claim and adds no premise to any paper theorem.
 
+**Lean 4.19.0 typeclass correction (2026-12-28):** Muse's first build exposed that the two new declarations accidentally redeclared `ι` locally, shadowing the section-level local-coordinate type `ι` used by `FiniteSpectrumBroadcastDensityData`. This made the explicit `[Fintype ι]` and `[DecidableEq ι]` instances refer to a different type from the record matrices, causing the reported function-space `Fintype`, decidability, universe, and scalar-action synthesis failures. Removed only the shadowing local type binder and its now-redundant instance binders from both declarations; they now use the existing section-level `ι` and its finite instances. No mathematical assumptions, theorem statements, or definitions' mathematical content were changed. Muse's requested target-module and full-repository recheck are pending.
+
 **UNVERIFIED:** source commit
-`8cb4f65c9c554e1b3cdfa531040d5c211faa2fdb` is pushed to `main`.
+`0295dd0290778ac025b3f6f2d9294d0abf4961e0` is pushed to `main`.
 Muse's Lean 4.19.0 target-module and full-repository builds are pending.
 No `error/error.md` changes and no GitHub Actions were used.
 
