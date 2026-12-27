@@ -25,8 +25,11 @@ reduced-matrix level. The theorem is appended after both dependencies,
 inside `namespace CRPCRD` and the existing noncomputable section,
 outside existing proof blocks.
 
-**UNVERIFIED:** source commit
-`93e73b1461d55a6b0e313969edb6ed9dffef8af9` is pushed to `main`.
+**UNVERIFIED:** source implementation commit
+`93e73b1461d55a6b0e313969edb6ed9dffef8af9` and adjoint-parenthesization
+repair commit `0b54faba1896ca567cb68ebaa8886123e1144e6f` are pushed
+to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and
+full-repository builds are pending.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and
 full-repository builds are pending. No GitHub Actions were run.
 
