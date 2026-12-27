@@ -2984,11 +2984,10 @@ theorem finiteStochasticKernel_exists_invariantProbability
   classical
   let q : Fin n := ⟨0, hn⟩
   let ρ : FiniteProbabilityState n :=
-    ⟨Pi.single q (1 : ℝ), by
+    ⟨fun i => if i = q then (1 : ℝ) else 0, by
       intro i
-      by_cases h : i = q <;> simp [Pi.single_apply, h], by
-      classical
-      simp [Pi.single_apply]⟩
+      by_cases h : i = q <;> simp [h], by
+      simp⟩
   let cesaro : ℕ → Fin n → ℝ := fun m i =>
     (1 / ((m + 1 : ℕ) : ℝ)) *
       ∑ r ∈ Finset.range (m + 1),
@@ -3039,7 +3038,7 @@ theorem finiteStochasticKernel_exists_invariantProbability
   have hevolve_cont : Continuous evolveVec := by
     fun_prop [evolveVec]
   have hcesaro_seq :
-      Filter.Tendsto (fun m => cesaro (φ m)) atTop (𝓝 x) := by
+      Filter.Tendsto (fun m => cesaro (φ m)) Filter.atTop (nhds x) := by
     simpa only [Function.comp_apply] using hseq
   have htel (k : ℕ) (i : Fin n) :
       (∑ r ∈ Finset.range k,
@@ -3092,7 +3091,7 @@ theorem finiteStochasticKernel_exists_invariantProbability
       _ = |(1 / ((m + 1 : ℕ) : ℝ)) *
             (∑ r ∈ Finset.range (m + 1),
               ((finiteStochasticEvolutionIterate K (r + 1) ρ).population i -
-                (finiteStochasticEvolutionIterate K r ρ).population i)) := by
+                (finiteStochasticEvolutionIterate K r ρ).population i))| := by
               rw [← htel (m + 1) i]
       _ ≤ ∑ j, |(1 / ((m + 1 : ℕ) : ℝ)) *
             (∑ r ∈ Finset.range (m + 1),
@@ -3101,33 +3100,32 @@ theorem finiteStochasticKernel_exists_invariantProbability
               hsingle
       _ ≤ 2 / ((m + 1 : ℕ) : ℝ) := hdrift
   have hboundlim :
-      Filter.Tendsto (fun m => 2 / ((φ m + 1 : ℕ) : ℝ)) atTop (𝓝 0) := by
-    simpa only [Function.comp_apply] using
-      (tendsto_const_div_atTop_nhds_zero_nat (2 : ℝ)).comp
-        (tendsto_atTop_add_const_right atTop 1 hφ.tendsto_atTop)
+      Filter.Tendsto (fun m => 2 / ((φ m + 1 : ℕ) : ℝ)) Filter.atTop (nhds 0) :=
+    (tendsto_const_div_atTop_nhds_zero_nat (2 : ℝ)).comp
+      ((Filter.tendsto_add_atTop_nat 1).comp hφ.tendsto_atTop)
   have hdefect_tendsto :
       Filter.Tendsto
         (fun m => evolveVec (cesaro (φ m)) - cesaro (φ m))
-        atTop (𝓝 (0 : Fin n → ℝ)) := by
+        Filter.atTop (nhds (0 : Fin n → ℝ)) := by
     refine tendsto_pi_nhds.2 ?_
     intro i
     have habs :
         Filter.Tendsto
           (fun m => |(evolveVec (cesaro (φ m)) - cesaro (φ m)) i|)
-          atTop (𝓝 0) := by
+          Filter.atTop (nhds 0) := by
       apply squeeze_zero (fun m => abs_nonneg _) ?_ hboundlim
       intro m
       simpa using hcoordBound (φ m) i
     exact (tendsto_zero_iff_norm_tendsto_zero).2
       (by simpa only [Real.norm_eq_abs] using habs)
   have hevolve_seq :
-      Filter.Tendsto (fun m => evolveVec (cesaro (φ m))) atTop
-        (𝓝 (evolveVec x)) :=
+      Filter.Tendsto (fun m => evolveVec (cesaro (φ m))) Filter.atTop
+        (nhds (evolveVec x)) :=
     hevolve_cont.continuousAt.tendsto.comp hcesaro_seq
   have hdefect_limit :
-      Tendsto
+      Filter.Tendsto
         (fun m => evolveVec (cesaro (φ m)) - cesaro (φ m))
-        atTop (𝓝 (evolveVec x - x)) :=
+        Filter.atTop (nhds (evolveVec x - x)) :=
     hevolve_seq.sub hcesaro_seq
   have hfixed : evolveVec x = x :=
     sub_eq_zero.mp (tendsto_nhds_unique hdefect_limit hdefect_tendsto)
