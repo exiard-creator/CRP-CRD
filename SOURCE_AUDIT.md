@@ -15912,7 +15912,47 @@ three-shift theorem it invokes, inside `namespace CRPCRD`, outside
 all existing proof blocks. Its finite outer summation and all
 assumptions are explicit.
 
-**UNVERIFIED:** source commit
-`b28aa70c05f1f5381203ba3ddab4c21401394814` is pushed to `main`.
-Muse's Lean 4.19.0 target-module and full-repository builds are
-pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed that the corrected code at commit
+`21c5dfe3a2e82fb78138c6f28849bb33b0492013` builds successfully:
+target module `CRPCRD.FiniteGraphSchrodingerPropagation` exited 0
+with zero errors, and the full-repository build also succeeded.
+The proof's final two `calc` steps were replaced with the verified
+nested finite-sum rearrangements. No GitHub Actions were run.
+
+---
+
+## 八段階有限 Kraus instrument の joint-event 効果 coarse-graining (2026-12-28)
+
+Added
+`finiteGeneralKrausInstrumentCompose_eightStage_effect_joint_coarse_graining`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. For arbitrary finite
+selected event subsets at all eight stages, the joint effect of the
+left-associated eight-instrument composite equals the chronological
+composition of all eight selective Heisenberg pullbacks applied to
+the eighth-stage coarse-grained effect. Every stage remains
+outcome-resolved; no intermediate outcome is marginalized.
+
+**Assumptions:** eight finite Kraus instruments on the same finite
+system; finite outcome and Kraus-index types (including the explicitly
+declared eighth-stage types); the completeness identities built into
+the instruments; and arbitrary finite event subsets at all eight
+stages. No input state, invertibility, or nonzero-probability
+assumption is required.
+
+**Duplicate check:** the exact-name GitHub search returned no
+matches, and semantic search for an eight-stage finite Kraus
+joint-event coarse-graining law returned no matching declaration.
+The theorem extends the existing seven-stage joint-event law by
+applying the generic two-instrument joint coarse-graining identity
+to the seven-stage composite and then expanding its six selective
+Heisenberg composition layers. It is placed after the seven-stage
+joint-effect and marginal theorems, inside `namespace CRPCRD` and
+the existing noncomputable section, outside all existing proof
+blocks. All newly introduced finite outcome and Kraus instances are
+explicit.
+
+**UNVERIFIED:** implementation and this audit update are pushed to
+`main` in the commits recorded below. Muse's Lean 4.19.0 target-module
+and full-repository builds are pending. No local build or GitHub
+Actions were run.
+
