@@ -563,7 +563,7 @@ theorem finiteProjectiveLudersChannel_hilbertSchmidt_residual_orthogonal
     (P := P) (A := finiteProjectiveLudersChannel P A) (B := B) hself
   have hfixed := finiteProjectiveLudersChannel_idempotent
     (P := P) (A := A) hself hidempotent horthogonal
-  rw [Matrix.sub_conjTranspose, Matrix.sub_mul, Matrix.trace_sub]
+  rw [Matrix.conjTranspose_sub, Matrix.sub_mul, Matrix.trace_sub]
   rw [hpair]
   rw [hfixed] at hpair_fixed
   rw [hpair_fixed]
