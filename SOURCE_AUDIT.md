@@ -1,3 +1,32 @@
+## Sequential finite Kraus instrument effects obey second-outcome marginalization (2026-12-27)
+
+Added `finiteGeneralKrausInstrumentCompose_effect_second_marginal`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. Summing the
+paired-outcome effects of the sequential composite over every
+second-stage outcome recovers exactly the selected first-stage
+effect. This is the operator-level POVM marginal law, not merely
+the corresponding equality after evaluating a particular input
+state.
+
+**Assumptions:** two finite Kraus instruments with finite system,
+outcome, and Kraus-index types and their instrument completeness
+identities. No input state or positivity premise is required.
+
+**Duplicate check:** repository search for the exact theorem name
+and related sequential-effect marginal names returned no matches.
+The existing outcome-probability marginal theorem proves only the
+state-evaluated trace identity; the new result establishes the
+stronger operator equality. It is placed after
+`finiteGeneralKrausInstrumentCompose_effect` and uses that theorem
+and the existing effect-completeness identity.
+
+**UNVERIFIED:** implementation commit
+`5d494d8b656b59316336852233802e8bfa21ff4f` is pushed to `main`.
+Muse's target-module and full-repository Lean 4.19.0 / Mathlib 4.19.0
+builds are pending. No GitHub Actions were run.
+
+---
+
 ## Sequential finite Kraus instrument effects compose contravariantly (2026-12-27)
 
 Added `finiteGeneralKrausInstrumentCompose_effect` to
@@ -23,10 +52,10 @@ effect as the pulled-back second-stage effect. The declaration is
 placed after the selective Heisenberg composition theorem it uses,
 at the end of the same `namespace CRPCRD` file.
 
-**UNVERIFIED:** implementation commit
-`33b601abc0a9462298c836166a55ade6ee9f7ce8` is pushed to `main`.
-Muse's target-module and full-repository Lean 4.19.0 / Mathlib 4.19.0
-builds are pending. No GitHub Actions were run.
+**Verification:** Muse confirmed commit `ca0f1a1`: the target module
+`CRPCRD.FiniteGeneralKrausInstrument` completed with exit code 0 and
+zero errors, and the full repository build succeeded. No GitHub
+Actions were run.
 
 ---
 
