@@ -110,6 +110,39 @@ theorem finiteStochasticKernelComp_assoc
                 (∑ k, L.weight l k * M.weight k j) := by
                   rw [Finset.mul_sum]
 
+/-- Uniform entrywise minorization constants compose multiplicatively
+(up to the finite intermediate-state factor). If every entry of K is
+at least εK and every entry of L is at least εL, then every entry of
+the composed kernel K after L is at least n * εK * εL.
+
+**Assumptions:** finite state space Fin n; two nonnegative
+column-stochastic kernels K and L; nonnegative constants εK and εL;
+and the stated uniform entrywise lower bounds. No irreducibility,
+reversibility, invariant probability state, or strict positivity
+beyond these explicit lower bounds is assumed. -/
+theorem finiteStochasticKernelComp_uniformMinorization
+    {n : ℕ} (K L : FiniteStochasticKernel n)
+    (εK εL : ℝ)
+    (hεK : 0 ≤ εK) (hεL : 0 ≤ εL)
+    (hK : ∀ i j, εK ≤ K.weight i j)
+    (hL : ∀ i j, εL ≤ L.weight i j) :
+    ∀ i j,
+      (n : ℝ) * εK * εL ≤
+        (finiteStochasticKernelComp K L).weight i j := by
+  intro i j
+  change (n : ℝ) * εK * εL ≤
+    ∑ k, K.weight i k * L.weight k j
+  calc
+    (n : ℝ) * εK * εL =
+        ∑ k : Fin n, εK * εL := by
+          simp [Finset.sum_const, Finset.card_univ, Fintype.card_fin]
+    _ ≤ ∑ k : Fin n, K.weight i k * L.weight k j := by
+          apply Finset.sum_le_sum
+          intro k hk
+          exact mul_le_mul (hK i k) (hL k j)
+            (K.weight_nonneg i k) hεL
+
+
 /-- One discrete evolution step by a column-stochastic kernel. -/
 def finiteStochasticEvolution {n : ℕ}
     (K : FiniteStochasticKernel n) (ρ : FiniteProbabilityState n) :
