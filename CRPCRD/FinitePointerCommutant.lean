@@ -22,6 +22,38 @@ structure FinitePointerProjector (V : Type*)
   map : V →ₗ[ℂ] V
   idempotent : map.comp map = map
 
+/-- A finite pointer matrix commutes with the one-step interaction
+matrix exactly when it commutes with every discrete-time iterate.
+This is the algebraic all-horizons form of the static commutant
+criterion; it concerns powers of a fixed matrix, not a continuous-time
+unitary group.
+
+**Assumptions:** a finite coordinate type and two arbitrary complex
+square matrices P and H. No idempotence, self-adjointness,
+positivity, invertibility, or spectral assumption is required. -/
+theorem finitePointerMatrix_commutes_iff_all_discrete_iterates
+    {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (P H : Matrix ι ι ℂ) :
+    P * H = H * P ↔
+      ∀ n : ℕ, P * H ^ n = H ^ n * P := by
+  constructor
+  · intro h n
+    induction n with
+    | zero =>
+        simp
+    | succ n ih =>
+        rw [pow_succ]
+        calc
+          P * (H ^ n * H) = (P * H ^ n) * H := by
+            rw [Matrix.mul_assoc]
+          _ = (H ^ n * P) * H := by rw [ih]
+          _ = H ^ n * (P * H) := by rw [Matrix.mul_assoc]
+          _ = H ^ n * (H * P) := by rw [h]
+          _ = (H ^ n * H) * P := by rw [Matrix.mul_assoc]
+  · intro h
+    simpa using h 1
+
+
 /-- Commutation with an interaction generator makes the projector
 range invariant under that generator. -/
 theorem finitePointerProjector_range_invariant
