@@ -1,3 +1,38 @@
+## 有限グラフ Schrödinger resolvent のポテンシャル摂動に対する L² 安定性 (2026-12-27)
+
+Added
+`finiteWeightedGraphP123Schrodinger_resolvent_two_potential_l2_stability`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For two
+solutions with the same source, shift, and edge couplings but
+different on-site potentials, the squared L² difference of the
+solutions is bounded by the squared L² norm of the potential
+difference multiplied pointwise by the second solution. This is a
+quantitative finite-dimensional resolvent perturbation estimate.
+
+**Assumptions:** finite vertex type; identical edge-coupling
+coefficients; the first graph's existing symmetric nonnegative
+weights; a coercivity margin `μ > 0` with
+`μ ≤ c + G.potential i` at every vertex; and both coordinatewise
+resolvent equations with the same source and shift. No connectedness,
+uniform edge-weight lower bound, or positivity condition on the
+second potential is required. The estimate is conditional on the
+displayed solutions and does not assert their existence.
+
+**Duplicate check:** inspected
+`FiniteGraphSchrodingerPropagation.lean` and searched the exact
+proposed declaration name and semantic variants for a two-potential
+resolvent L² perturbation estimate. Existing results cover source
+perturbations at a fixed potential, shift perturbations, and the
+two-potential cross-pairing identity, but none gives this norm bound
+for a common source and changing potential.
+
+**UNVERIFIED:** code commit `4678041` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
+full repository builds are pending. No local build or GitHub Actions
+were run.
+
+---
+
 ## 有限グラフ Schrödinger resolvent の異なるポテンシャル間の交差ペアリング恒等式 (2026-12-27)
 
 Added
@@ -23,10 +58,10 @@ existing same-potential reciprocity and two-shift pairing results,
 but no identity comparing the pairings under two different
 potentials with common edge couplings.
 
-**UNVERIFIED:** code commit `567d212` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
-full repository builds are pending. No local build or GitHub Actions
-were run.
+**VERIFIED:** Muse confirmed audit/code commit `d261d6b`:
+`CRPCRD.FiniteGraphSchrodingerPropagation` passed with exit 0 and
+zero errors, and the full repository build succeeded. The theorem
+statement and assumptions are unchanged.
 
 ---
 
