@@ -496,6 +496,41 @@ theorem finiteProjectiveLudersChannel_compose_eq_product_family
       rw [Fintype.sum_prod_type]
 
 
+/-- Composition law for arbitrary finite Kraus families.
+Applying the Q-channel and then the P-channel is exactly the single
+channel with ordered product Kraus operators (k,l) ↦ P k * Q l.
+Unlike the self-adjoint specialization above, no adjoint-free or
+self-adjointness assumption is imposed.
+
+**Assumptions:** finite outcome and coordinate types, arbitrary complex
+matrices P and Q, and an arbitrary input matrix A. No positivity,
+trace normalization, completeness, or commutation assumption is needed. -/
+theorem finiteProjectiveLudersChannel_compose_eq_product_family_general
+    (P : κ → Matrix ι ι ℂ) (Q : κ → Matrix ι ι ℂ)
+    (A : Matrix ι ι ℂ) :
+    finiteProjectiveLudersChannel P
+        (finiteProjectiveLudersChannel Q A) =
+      finiteProjectiveLudersChannel
+        (fun kl : κ × κ => P kl.1 * Q kl.2) A := by
+  classical
+  unfold finiteProjectiveLudersChannel
+  simp_rw [Matrix.conjTranspose_mul]
+  calc
+    (∑ k, P k * (∑ l, Q l * A * (Q l)ᴴ) * (P k)ᴴ) =
+        ∑ k, ∑ l,
+          (P k * Q l) * A * ((Q l)ᴴ * (P k)ᴴ) := by
+      apply Finset.sum_congr rfl
+      intro k hk
+      rw [Matrix.mul_sum, Finset.sum_mul]
+      apply Finset.sum_congr rfl
+      intro l hl
+      simp only [Matrix.mul_assoc]
+    _ = ∑ kl : κ × κ,
+          (P kl.1 * Q kl.2) * A *
+            ((Q kl.2)ᴴ * (P kl.1)ᴴ) := by
+      rw [Fintype.sum_prod_type]
+
+
 /-- A complete finite family of projectors resolves every matrix into
 its ordered sector-to-sector blocks. This is the exact finite
 block-matrix expansion underlying the separation of diagonal
