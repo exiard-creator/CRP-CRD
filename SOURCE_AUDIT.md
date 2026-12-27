@@ -15070,3 +15070,35 @@ intertwining theorem it extends.
 `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and
 full-repository builds are pending. No local build or GitHub Actions
 were run.
+
+
+## 異なる有限結果型を持つ三段階 Lüders channel の合成・平坦化則 (2026-12-27)
+
+Added
+`finiteProjectiveLudersChannel_three_stage_compose_eq_product_family`
+to `CRPCRD/FiniteGeneralMixedInstrument.lean`. The composition
+of three arbitrary finite Kraus-form channels is represented by one
+channel indexed by the right-associated product outcome type
+`κ × (lam × nu)`, with ordered Kraus operators
+`P k * (Q l * R m)`. The rightmost channel acts first.
+
+**Assumptions:** finite outcome types `κ`, `lam`, and `nu`, and
+the finite coordinate type `ι` already declared in the surrounding
+section; arbitrary complex operator families `P`, `Q`, and `R`;
+and an arbitrary complex input matrix `A`. No self-adjointness,
+projection, orthogonality, completeness, positivity, or
+trace-normalization assumption is required.
+
+**Duplicate check:** inspected the complete current
+`FiniteGeneralMixedInstrument.lean`, confirmed the exact proposed
+declaration name was absent, and searched GitHub for that exact name
+with no results. Existing two-stage composition laws do not state
+this three-stage flattening identity with three independently typed
+outcome spaces. The theorem is inside `namespace CRPCRD` and the
+existing `noncomputable section`, after the two-stage composition
+law it uses.
+
+**UNVERIFIED:** implementation is pushed to `main` in commit
+`4ee76163f62cd29541c7fa44284a38c0aa6b4a76`. Muse's Lean 4.19.0 /
+Mathlib 4.19.0 target-module and full-repository builds are pending.
+No local build or GitHub Actions were run.
