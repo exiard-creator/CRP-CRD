@@ -599,7 +599,7 @@ theorem finiteProjectiveLudersChannel_hilbertSchmidt_pythagorean
       finiteProjectiveLudersChannel_hilbertSchmidt_residual_orthogonal
         (P := P) (A := A) (B := A) hself hidempotent horthogonal
   have hcross' : Matrix.trace (Qᴴ * R) = 0 := by
-    have h := congrArg Complex.conj hcross
+    have h := congrArg star hcross
     rw [← Matrix.trace_conjTranspose, Matrix.conjTranspose_mul,
       Matrix.conjTranspose_conjTranspose] at h
     simpa using h
@@ -612,6 +612,7 @@ theorem finiteProjectiveLudersChannel_hilbertSchmidt_pythagorean
           Matrix.trace (Rᴴ * Q) + Matrix.trace (Rᴴ * R) := by
       simp only [Matrix.conjTranspose_add, add_mul, mul_add,
         Matrix.trace_add]
+      ring
     _ = Matrix.trace (Qᴴ * Q) + Matrix.trace (Rᴴ * R) := by
       rw [hcross, hcross']
       simp
