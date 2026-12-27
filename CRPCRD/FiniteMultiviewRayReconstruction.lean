@@ -1030,8 +1030,6 @@ theorem finiteMultiviewRayCoverage_of_two_nonparallel
   rw [hdir, cross3_smul_right, cross3_self]
   simp
 
-/-- Two positively visible, nonparallel calibrated rays are a
-sufficient geometric condition for visibility-weighted coverage. -/
 /-- Exact finite geometric characterization of transverse coverage:
 the positively weighted ray family covers every nonzero displacement
 if and only if it contains at least one pair of nonparallel ray
