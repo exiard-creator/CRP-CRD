@@ -15742,3 +15742,46 @@ zero errors, and the full-repository build also succeeded. The theorem
 code is from commit
 `857414994c8f0f64f94143f79e5cae19074c2c1a`. No GitHub Actions
 were run.
+
+## 六段階有限 Kraus instrument joint-effect 定理の instance 修正確認 (2026-12-28)
+
+Muse confirmed that the repaired code at commit
+`d2e9373ce7a9b8dd3cd10a8115b68b888ecc9087` is included in tested
+commit `3868776`: target module
+`CRPCRD.FiniteGeneralKrausInstrument` exited 0 with zero errors,
+and the full-repository build succeeded. The missing
+`[Fintype η] [DecidableEq η]` instances are now present. The
+six-stage joint-event coarse-graining theorem is therefore VERIFIED.
+No GitHub Actions were run.
+
+
+## 七段階有限 Kraus instrument の joint-effect coarse-graining (2026-12-28)
+
+Added
+`finiteGeneralKrausInstrumentCompose_sevenStage_effect_joint_coarse_graining`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. For arbitrary finite
+event subsets at all seven stages, the joint effect of the
+left-associated seven-instrument composite equals the chronological
+composition of the seven selective Heisenberg pullbacks applied to
+the seventh-stage coarse-grained effect.
+
+**Assumptions:** seven finite Kraus instruments on the same finite
+system; finite outcome and Kraus-index types; the completeness
+identities packaged in each instrument; and arbitrary finite event
+subsets at all seven stages. No input state, invertibility, or
+nonzero-probability assumption is required.
+
+**Duplicate check:** exact-name and semantic GitHub searches returned
+no matches. The existing six-stage joint-event theorem covers only
+six instruments. The new theorem uses the generic two-instrument
+joint coarse-graining identity followed by five selective-Heisenberg
+composition rewrites. It is appended after all referenced declarations,
+inside `namespace CRPCRD` and the existing noncomputable section,
+outside all existing proof blocks. All added outcome/Kraus types have
+explicit finite and decidable-equality instances.
+
+**UNVERIFIED:** code commit
+`5530138541d24f159c7553da0666993cfef37b17` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository builds are
+pending. No local build or GitHub Actions were run.
+
