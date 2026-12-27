@@ -219,6 +219,30 @@ def finiteControlledBranchAmplitude
     (c : ι → ℂ) (initial : ε → ℂ) (i : ι) (x : ε) : ℂ :=
   c i * finiteControlledEnvironmentState D initial i x
 
+
+/-- Exact finite state-vector record-generation formula for a
+controlled pointer interaction. Acting on a product input whose
+system amplitudes are c and whose environment state is initial, the
+controlled propagator preserves each pointer amplitude and replaces
+the common environment factor by that branch's conditional record.
+
+**Assumptions:** finite pointer and environment coordinate types and
+the existing finite controlled-evolution data. The identity itself
+does not require normalized input vectors, orthogonality of the
+conditional records, or any distinct-eigenvalue hypothesis beyond
+those already packaged in the data structure. -/
+theorem finiteControlledPointerMatrix_productState_action
+    (D : FiniteControlledPointerEvolution (ι := ι) (ε := ε))
+    (c : ι → ℂ) (initial : ε → ℂ) :
+    finiteControlledPointerMatrix D *ᵥ
+        (fun q : ι × ε => c q.1 * initial q.2) =
+      fun q => finiteControlledBranchAmplitude D c initial q.1 q.2 := by
+  funext q
+  rcases q with ⟨i, x⟩
+  simp [Matrix.mulVec, finiteControlledPointerMatrix,
+    finiteControlledBranchAmplitude, finiteControlledEnvironmentState,
+    Fintype.sum_prod_type, mul_assoc, mul_left_comm, mul_comm]
+
 /-- The conditional environment record is perfectly distinguishable
 from another record precisely under the orthogonality condition
 used by the finite projective readout. -/
