@@ -26,10 +26,11 @@ state theorem, inside `namespace CRPCRD.Omnidirectional`, with all
 finite type parameters and assumptions explicit. No existing
 definition or theorem statement was changed.
 
-**UNVERIFIED:** source commit
-`8d47e68ca8d9d6c2143c0c061d597127d43d4d1f` is pushed to `main`. Muse's Lean 4.19.0
-target-module and full-repository builds are pending. No
-`error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** source commit
+`8d47e68ca8d9d6c2143c0c061d597127d43d4d1f` builds successfully:
+`CRPCRD.FiniteStochasticEvolution` exited 0 with zero errors, and
+the full-repository build succeeded (Muse reported audit commit
+`41c69b5`). No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
@@ -17960,3 +17961,39 @@ statement was changed.
 the full-repository build succeeded. This verifies source commit
 `b7f07113d6ae55fafb9afc48743886205c7d28c6`. No `error/error.md`
 changes and no GitHub Actions were used.
+
+
+## 有限凸混合 kernel の非自律有限時間 L¹ 収縮積則 (2026-12-28)
+
+Added
+`finiteStochasticEvolutionNonautonomousIterate_finiteKernelConvexCombination_l1_contraction_bound`
+to `CRPCRD/FiniteStochasticEvolution.lean`. At every time step,
+the transition kernel may be a different finite convex mixture.
+The L¹ distance after m steps is bounded by the initial distance
+multiplied by the product of the stepwise mixture-weighted averages
+of the component contraction factors.
+
+**Assumptions:** a finite component index type; at every time,
+finite nonnegative column-stochastic component kernels; nonnegative
+mixture weights summing to one; nonnegative component contraction
+factors; and a pairwise L¹ contraction estimate for every component
+kernel and every pair of finite probability states. No common
+invariant state, time-homogeneity, irreducibility, or reversibility
+is assumed.
+
+**Duplicate check:** exact-name search returned no match. A semantic
+search found no nonautonomous finite-horizon theorem combining
+time-varying convex mixtures with the product of their weighted
+component contraction factors. The module already proves the
+one-step finite-mixture weighted contraction bound and separate
+nonautonomous minorization contraction results, but not this
+time-varying mixture composition law. The theorem is appended inside
+`namespace CRPCRD.Omnidirectional`, after the mixture contraction
+theorem and all referenced definitions. The finite component type,
+its instances, and all hypotheses are explicit. No existing
+definition or theorem statement was changed.
+
+**UNVERIFIED:** source commit
+`ddc001cb4ecc64a483b1f77bfe309c117b7da875` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository builds are
+pending. No `error/error.md` changes and no GitHub Actions were used.
