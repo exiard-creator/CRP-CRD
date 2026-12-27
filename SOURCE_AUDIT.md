@@ -11192,3 +11192,43 @@ state the matrix-valued multi-charge result.
 and the full repository build succeeded. The included correction
 adds `abel` after the first matrix-expansion rewrite; the theorem
 statement and assumptions are unchanged.
+
+
+## 有限 weighted-graph Schrödinger resolvent の Green 核表示公式 (2026-12-27)
+
+Added
+`finiteWeightedGraphP123Schrodinger_resolvent_green_representation`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For any
+finite source, the resolvent solution is represented as the sum of
+the point-source Green columns weighted by the source coordinates.
+The theorem is stated conditionally on a supplied family of columns
+satisfying the unit point-source equations; combined with the
+existing existence-and-uniqueness theorem, it gives the unique
+solution's exact finite Green representation.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted graph and real potential; arbitrary real shift
+`c); arbitrary real source `f); and a Green-column family satisfying
+the displayed point-source equations. No connectedness, positivity,
+or diagonal coercivity is needed for this conditional superposition
+identity. To obtain the Green columns from the existing
+existence-and-uniqueness theorem, assume pointwise `0 < c + Vᵢ`.
+
+**Duplicate check:** inspected the complete current
+`FiniteGraphSchrodingerPropagation.lean` and grepped its theorem
+declarations. Exact-name search for
+`finiteWeightedGraphP123Schrodinger_resolvent_green_representation`
+and semantic search for a finite weighted-graph Schrödinger
+Green-kernel representation of an arbitrary source as a weighted
+sum of point-source columns returned no matches. Existing
+`finiteWeightedGraphP123Schrodinger_greenKernel_symmetric`,
+`finiteWeightedGraphP123Schrodinger_green_column_pos`, and
+`finiteWeightedGraphP123Schrodinger_resolvent_existsUnique`
+establish kernel symmetry, positivity of columns, and unique
+solvability, respectively; none states this arbitrary-source
+Green representation formula.
+
+**UNVERIFIED:** code commit `444461f` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
+full repository builds are pending. No local build or GitHub
+Actions were run.
