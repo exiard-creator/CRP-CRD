@@ -13576,3 +13576,14 @@ factorization.
 The audit update is pushed separately. No Lean build was run locally
 and no GitHub Actions workflow was invoked; Muse's target-module and
 full-repository Lean 4.19.0 / Mathlib 4.19.0 build remain pending.
+
+
+## 三つの異なる fragment の有限 joint diagonal marginal (2026-12-27)
+
+Added `finiteSpectrumBroadcastGlobalMatrix_threeFragmentJointDiagonal` to `CRPCRD/FinitePointerSpectrumBroadcast.lean`. After tracing out the pointer and all other fragments, the joint diagonal distribution of three pairwise distinct retained fragments is the classical mixture over the common branch label of the product of the three conditional local diagonal probabilities. Thus each branch is conditionally product across all three fragments, while the shared branch label can still induce genuine three-way correlations in the mixture.
+
+**Assumptions:** finite branch, fragment, and local-coordinate types; three pairwise distinct retained fragments; the existing nonnegative normalized branch weights; and trace-one finite mixed record states. No purity, rank-one support, or completeness of support projectors is required. This is a finite-coordinate joint-diagonal marginal result; it does not claim a full three-fragment off-diagonal partial-trace identity.
+
+**Duplicate check:** inspected the complete current `FinitePointerSpectrumBroadcast.lean`, grepped for the exact declaration name (zero occurrences before insertion; one after insertion), and searched GitHub for the exact name (zero results before insertion). The declaration is inside `namespace CRPCRD`, after the global matrix definition and the two-fragment joint-diagonal result it generalizes. Its factorization uses the existing trace-one assumptions for every discarded fragment.
+
+**UNVERIFIED:** code is pushed to `main` in commit `7e7e50f`. No local Lean build or GitHub Actions workflow was run; Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository builds are pending.
