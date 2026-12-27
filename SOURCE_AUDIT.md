@@ -1,3 +1,38 @@
+## 破棄部分系に対する有限 Kraus 操作の部分トレース逐次合成則 (2026-12-27)
+
+Added `finiteGeneralPartialTraceRight_discardedKraus_sequential_compose`
+to `CRPCRD/FiniteGeneralPartialTrace.lean`. Applying a finite
+discarded-subsystem Kraus family V and then a second family W, and
+only then taking the retained partial trace, is exactly equivalent
+to applying the single pairwise-product family
+`(j,i) ↦ W j * V i` before taking the partial trace. This is an
+operation-level composition theorem, not only an equality of
+Kraus effect operators.
+
+**Assumptions:** finite retained and discarded coordinate types;
+finite index types E and F; arbitrary complex Kraus matrices V and W;
+and an arbitrary complex joint input matrix. Neither operation is
+assumed trace preserving or complete. No positivity, Hermiticity,
+or trace-normalization premise is imposed.
+
+**Duplicate check:** inspected the complete current
+`FiniteGeneralPartialTrace.lean` and grepped its declarations.
+The existing `finiteGeneralPartialTraceRight_bipartiteKraus_compose`
+combines retained- and discarded-factor operations, while
+`finiteGeneralPartialTraceRight_discardedKraus_effect_sequential_compose`
+only combines the associated effect operators. Neither states the
+discarded-only sequential operation identity. Exact-name and semantic
+GitHub searches returned no matching declaration. The new theorem
+is inside `namespace CRPCRD`, after the effect-composition theorem
+and all partial-trace/Kraus-effect results it uses, outside existing
+proof blocks.
+
+**UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0
+target-module and full-repository builds are pending. No GitHub
+Actions were run.
+
+---
+
 
 ## 破棄部分系に対する有限 Kraus 効果の逐次合成則 (2026-12-27)
 
