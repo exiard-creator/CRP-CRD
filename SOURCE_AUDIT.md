@@ -21,10 +21,10 @@ transition edge. Existing results establish positivity propagation
 along positive paths, but do not state this quantitative weighted
 one-edge inequality.
 
-**UNVERIFIED:** code commit `db9b23e` and
-this audit entry are pushed to `main`. Muse's Lean 4.19.0 /
-Mathlib 4.19.0 module and full repository builds are pending.
-No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed audit commit `c8d21cf`:
+`CRPCRD.FiniteStochasticEvolution` passed with exit 0 and zero
+errors, and the full repository build succeeded. The theorem
+statement and assumptions are unchanged.
 
 ---
 
@@ -55,10 +55,10 @@ proves global positivity only under strong connectivity; its internal
 one-step argument is not exposed as this reachable-set theorem.
 No equivalent standalone path-propagation declaration was found.
 
-**UNVERIFIED:** code commit `327fce8` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
-full repository builds are pending. No local build or GitHub Actions
-were run.
+**VERIFIED:** Muse confirmed audit commit `c8d21cf`:
+`CRPCRD.FiniteStochasticEvolution` passed with exit 0 and zero
+errors, and the full repository build succeeded. The theorem
+statement and assumptions are unchanged.
 
 ---
 
@@ -10954,3 +10954,33 @@ Muse confirmed code commit `b0bb744`:
 zero errors, and the full repository build succeeded. Therefore
 `finiteWeightedGraphP123Schrodinger_propagator_unitary` is
 **VERIFIED**. The theorem statement and assumptions are unchanged.
+
+
+## 有限強圧性を仮定した affine implicit-Euler 更新の定量的エネルギー収縮 (2026-12-27)
+
+Added
+`finiteCoupledImplicitEuler_affine_energy_quantitative_contraction_of_coercive`
+to `CRPCRD/FiniteVectorConnectionFeedback.lean`. This strengthens
+the existing affine nonincrease result to an explicit one-step
+contraction margin:
+`(1 + 2 τ μ) E(y-e) ≤ E(x-e)`, where e is the forced equilibrium.
+
+**Assumptions:** finite real coordinate space `Fin m`; τ ≥ 0;
+μ > 0; a real coupling matrix A whose quadratic form obeys
+`μ E(v) ≤ ⟪v, A v⟫` for every v; forcing exactly
+`b = A e`; and the implicit update `x = y + τ(Ay-b)`.
+Symmetry is not separately assumed. The conclusion is a finite
+one-step estimate, not a continuous-time decay theorem.
+
+**Duplicate check:** grep of the complete current
+`FiniteVectorConnectionFeedback.lean` found no declaration with
+the proposed name. Exact-name GitHub search returned no match.
+Semantic searches found the existing affine positive-definite
+nonincrease theorem and the unforced coercive quantitative theorem,
+but no theorem combining affine equilibrium shifting with the
+explicit coercive energy margin.
+
+**UNVERIFIED:** code commit `c0ccbb0` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
+full repository builds are pending. No local build or GitHub Actions
+were run.
