@@ -990,6 +990,133 @@ theorem finiteNondegenerateDiagonal_rankOne_offDiagonal_zero
   · simp [finiteProductPointerRankOneMatrix, Matrix.vecMulVec,
       hzero i hi]
 
+
+/-- The reduced state of one fragment obtained by tracing out the
+pointer and all other fragments. The row coordinate of the retained
+fragment is fixed by the indicator, while all discarded coordinates
+are summed over exactly once. -/
+def finiteSpectrumBroadcastGlobalMatrix_fragmentPartialTrace
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R)
+    (r : R) : Matrix ι ι ℂ :=
+  fun i j =>
+    ∑ k, ∑ x : R → ι,
+      if x r = i then
+        finiteSpectrumBroadcastGlobalMatrix S
+          (k, x) (k, Function.update x r j)
+      else 0
+
+/-- The one-fragment reduced density matrix of the global mixed
+spectrum-broadcast state is the branch-weighted mixture of that
+fragment's conditional record states.
+
+**Assumptions:** finite pointer, fragment, and local coordinate types;
+nonnegative normalized branch weights; and arbitrary finite
+trace-one mixed record density matrices. The support-projector
+orthogonality assumptions in the data structure are not needed for
+this marginal identity. The result is a finite partial-trace formula,
+not an infinite-dimensional statement. -/
+theorem finiteSpectrumBroadcastGlobalMatrix_fragmentPartialTrace_eq_mixture
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R)
+    (r : R) :
+    finiteSpectrumBroadcastGlobalMatrix_fragmentPartialTrace S r =
+      ∑ k, (S.weight k : ℂ) • (S.record r k).matrix := by
+  classical
+  ext i j
+  change
+    (∑ k, ∑ x : R → ι,
+      if x r = i then
+        (S.weight k : ℂ) *
+          ∏ s, (S.record s k).matrix (x s)
+            (Function.update x r j s)
+      else 0) =
+    ∑ k, (S.weight k : ℂ) * (S.record r k).matrix i j
+  have hinner (k : K) :
+      (∑ x : R → ι,
+        if x r = i then
+          (S.weight k : ℂ) *
+            ∏ s, (S.record s k).matrix (x s)
+              (Function.update x r j s)
+        else 0) =
+        (S.weight k : ℂ) * (S.record r k).matrix i j := by
+    let g : R → ι → ℂ := fun s a =>
+      if s = r then
+        if a = i then (S.record r k).matrix i j else 0
+      else (S.record s k).matrix a a
+    have hprod (x : R → ι) :
+        (if x r = i then
+          ∏ s, (S.record s k).matrix (x s)
+            (Function.update x r j s)
+        else 0) =
+          ∏ s, g s (x s) := by
+      by_cases hx : x r = i
+      · rw [if_pos hx]
+        apply Fintype.prod_congr
+        intro s
+        by_cases hs : s = r
+        · subst s
+          simp [g, hx]
+        · simp [g, hs]
+      · rw [if_neg hx]
+        have hz : g r (x r) = 0 := by simp [g, hx]
+        rw [Finset.prod_eq_zero (Finset.mem_univ r) hz]
+    have hfactor (s : R) :
+        (∑ a, g s a) =
+          if s = r then (S.record r k).matrix i j else 1 := by
+      by_cases hs : s = r
+      · subst s
+        simp [g]
+      · simp [g, hs, Matrix.trace, (S.record s k).trace_one]
+    calc
+      (∑ x : R → ι,
+          if x r = i then
+            (S.weight k : ℂ) *
+              ∏ s, (S.record s k).matrix (x s)
+                (Function.update x r j s)
+          else 0) =
+        (S.weight k : ℂ) *
+          ∑ x : R → ι,
+            if x r = i then
+              ∏ s, (S.record s k).matrix (x s)
+                (Function.update x r j s)
+            else 0 := by
+              calc
+                _ = ∑ x : R → ι,
+                    (S.weight k : ℂ) *
+                      (if x r = i then
+                        ∏ s, (S.record s k).matrix (x s)
+                          (Function.update x r j s)
+                       else 0) := by
+                         apply Finset.sum_congr rfl
+                         intro x hx
+                         by_cases hxi : x r = i <;> simp [hxi]
+                _ = _ := by rw [Finset.mul_sum]
+      _ = (S.weight k : ℂ) *
+          ∑ x : R → ι, ∏ s, g s (x s) := by
+            congr 1
+            apply Finset.sum_congr rfl
+            intro x hx
+            exact hprod x
+      _ = (S.weight k : ℂ) *
+          ∏ s, ∑ a, g s a := by
+            congr 1
+            exact (Fintype.prod_sum
+              (f := fun s a => g s a)).symm
+      _ = (S.weight k : ℂ) *
+          ∏ s, if s = r then (S.record r k).matrix i j else 1 := by
+            congr 1
+            apply Fintype.prod_congr
+            intro s
+            exact hfactor s
+      _ = (S.weight k : ℂ) * (S.record r k).matrix i j := by
+            simp
+  apply Finset.sum_congr rfl
+  intro k hk
+  exact hinner k
+
 end
 
 end CRPCRD
