@@ -3874,4 +3874,90 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_reciprocity
           rw [hy i]
 
 
+/-- Two-shift Green identity for the finite weighted-graph
+Schrödinger resolvent. If x and y solve the equations with possibly
+different real shifts c and d, then the difference of the two
+source-solution pairings is exactly the shift difference times the
+cross-pairing.
+
+**Assumptions:** a finite symmetric nonnegative weighted graph, a
+fixed real on-site potential, arbitrary real shifts c and d, and
+arbitrary real sources and solutions satisfying the displayed
+equations. No positivity, connectedness, invertibility, or existence
+assumption is needed beyond the two stated solution equations. This
+is a finite-dimensional algebraic identity. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_two_shift_pairing
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (c d : ℝ)
+    (f g x y : Fin n → ℝ)
+    (hx : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i)
+    (hy : ∀ i,
+      d * y i +
+        (G.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction G y i) = g i) :
+    (∑ i, y i * f i) =
+      (∑ i, x i * g i) +
+        (c - d) * (∑ i, y i * x i) := by
+  have hx0 : ∀ i,
+      (0 : ℝ) * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) =
+        f i - c * x i := by
+    intro i
+    linarith [hx i]
+  have hy0 : ∀ i,
+      (0 : ℝ) * y i +
+        (G.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction G y i) =
+        g i - d * y i := by
+    intro i
+    linarith [hy i]
+  have hrec :=
+    finiteWeightedGraphP123Schrodinger_resolvent_reciprocity
+      G 0 (fun i => f i - c * x i)
+      (fun i => g i - d * y i) x y hx0 hy0
+  have hleft :
+      (∑ i, y i * f i) =
+        (∑ i, y i * (f i - c * x i)) +
+          c * (∑ i, y i * x i) := by
+    calc
+      (∑ i, y i * f i) =
+          ∑ i, (y i * (f i - c * x i) + c * (y i * x i)) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+      _ = (∑ i, y i * (f i - c * x i)) +
+          c * (∑ i, y i * x i) := by
+            rw [Finset.sum_add_distrib, ← Finset.mul_sum]
+  have hright :
+      (∑ i, x i * g i) =
+        (∑ i, x i * (g i - d * y i)) +
+          d * (∑ i, y i * x i) := by
+    calc
+      (∑ i, x i * g i) =
+          ∑ i, (x i * (g i - d * y i) + d * (y i * x i)) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+      _ = (∑ i, x i * (g i - d * y i)) +
+          d * (∑ i, y i * x i) := by
+            rw [Finset.sum_add_distrib, ← Finset.mul_sum]
+            congr 1
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+  calc
+    (∑ i, y i * f i) =
+        (∑ i, y i * (f i - c * x i)) +
+          c * (∑ i, y i * x i) := hleft
+    _ = (∑ i, x i * (g i - d * y i)) +
+          c * (∑ i, y i * x i) := by rw [hrec]
+    _ = (∑ i, x i * g i) +
+          (c - d) * (∑ i, y i * x i) := by
+            rw [hright]
+            ring
+
+
 end CRPCRD
