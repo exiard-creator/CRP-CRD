@@ -1,3 +1,32 @@
+## 有限 Kraus instrument の正確率イベント support 特徴付け (2026-12-28)
+
+Added `finiteGeneralKrausInstrumentEventProbability_pos_iff_exists_positive`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. An arbitrary finite
+event has strictly positive total probability exactly when at least
+one selected outcome has strictly positive probability. This gives
+the positive-support counterpart of the zero-probability event law.
+
+**Assumptions:** a finite multi-Kraus instrument with its built-in
+Kraus-completeness identity, a finite density input, and an arbitrary
+finite event subset. The proof uses nonnegativity of every outcome
+probability. No nonempty-event or all-branches-positive assumption
+is required.
+
+**Duplicate check:** exact-name GitHub search returned no matches.
+Semantic search found branchwise outcome nonnegativity and the
+zero-event iff all selected branches vanish theorem, but no
+strict-positivity characterization for arbitrary finite events.
+The declaration is placed immediately after the zero-event
+characterization, inside `namespace CRPCRD` and the existing
+noncomputable section, outside all existing proof blocks.
+
+**UNVERIFIED:** source commit
+`aaa2ca18b0e9ea4370ef1436df51382f84d76222` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository builds are
+pending. No GitHub Actions were run.
+
+---
+
 ## 有限 Kraus instrument の零確率イベント support 特徴付け (2026-12-28)
 
 Added `finiteGeneralKrausInstrumentEventProbability_eq_zero_iff_forall_eq_zero`
@@ -21,10 +50,7 @@ event-probability certainty characterization, inside
 `namespace CRPCRD` and the existing noncomputable section, outside
 all existing proof blocks.
 
-**UNVERIFIED:** source commit
-`143c7b7484803b159a9b1b5a321ca204268b4e50` is pushed to `main`.
-Muse's Lean 4.19.0 target-module and full-repository builds are
-pending. No GitHub Actions were run.
+**VERIFIED:** Muse confirmed that audit commit `32820d0` builds successfully: target module `CRPCRD.FiniteGeneralKrausInstrument` exited 0 with zero errors, and the full-repository build succeeded. The tested source includes implementation commit `143c7b7484803b159a9b1b5a321ca204268b4e50`. No GitHub Actions were run.
 
 ---
 
