@@ -939,15 +939,21 @@ theorem finiteGeneralPartialTraceRight_discardedKraus_effect_sequential_compose
     (W : F → Matrix D D ℂ) :
     (∑ p : F × E, (W p.1 * V p.2)ᴴ * (W p.1 * V p.2)) =
       ∑ i, (V i)ᴴ * (∑ j, (W j)ᴴ * W j) * V i := by
-  ext a b
-  simp only [Matrix.sum_apply, Matrix.mul_apply,
-    Matrix.conjTranspose_apply, Matrix.sum_mul, Matrix.mul_sum]
-  simp_rw [Matrix.conjTranspose_mul, Matrix.mul_assoc]
-  rw [Fintype.sum_prod_type]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro i hi
-  simp [Matrix.mul_assoc]
+  calc
+    (∑ p : F × E, (W p.1 * V p.2)ᴴ * (W p.1 * V p.2)) =
+        ∑ j, ∑ i, (V i)ᴴ * ((W j)ᴴ * W j) * V i := by
+          rw [Fintype.sum_prod_type]
+          apply Finset.sum_congr rfl
+          intro j hj
+          apply Finset.sum_congr rfl
+          intro i hi
+          simp [Matrix.conjTranspose_mul, Matrix.mul_assoc]
+    _ = ∑ i, ∑ j, (V i)ᴴ * ((W j)ᴴ * W j) * V i :=
+          Finset.sum_comm
+    _ = ∑ i, (V i)ᴴ * (∑ j, (W j)ᴴ * W j) * V i := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          rw [Matrix.mul_sum, Matrix.sum_mul]
 
 
 
