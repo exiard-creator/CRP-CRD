@@ -3141,4 +3141,81 @@ theorem finiteStochasticKernel_exists_invariantProbability
   simpa [σ, evolveVec, finiteStochasticEvolution] using hi
 
 
+/-- Convex combinations of invariant finite probability states remain
+invariant under the same finite stochastic kernel.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel; two
+invariant finite probability states; and a mixing coefficient in
+[0, 1]. No irreducibility, uniqueness, reversibility, or positivity
+of individual transition weights is required. -/
+theorem finiteStochasticEvolution_invariant_convexCombination
+    {n : ℕ} (K : FiniteStochasticKernel n)
+    (ρ σ : FiniteProbabilityState n)
+    (hρ : finiteStochasticEvolution K ρ = ρ)
+    (hσ : finiteStochasticEvolution K σ = σ)
+    (t : ℝ) (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    let τ : FiniteProbabilityState n :=
+      ⟨fun i => t * ρ.population i + (1 - t) * σ.population i,
+        (by
+          intro i
+          exact add_nonneg
+            (mul_nonneg ht0 (ρ.nonneg i))
+            (mul_nonneg (sub_nonneg.mpr ht1) (σ.nonneg i))),
+        (by
+          calc
+            (∑ i, (t * ρ.population i + (1 - t) * σ.population i)) =
+                t * (∑ i, ρ.population i) +
+                  (1 - t) * (∑ i, σ.population i) := by
+                    rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
+            _ = 1 := by rw [ρ.total_one, σ.total_one]; ring)⟩
+    finiteStochasticEvolution K τ = τ := by
+  dsimp
+  let τ : FiniteProbabilityState n :=
+    ⟨fun i => t * ρ.population i + (1 - t) * σ.population i,
+      (by
+        intro i
+        exact add_nonneg
+          (mul_nonneg ht0 (ρ.nonneg i))
+          (mul_nonneg (sub_nonneg.mpr ht1) (σ.nonneg i))),
+      (by
+        calc
+          (∑ i, (t * ρ.population i + (1 - t) * σ.population i)) =
+              t * (∑ i, ρ.population i) +
+                (1 - t) * (∑ i, σ.population i) := by
+                  rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
+          _ = 1 := by rw [ρ.total_one, σ.total_one]; ring)⟩
+  have hρi (i : Fin n) :
+      (∑ j, K.weight i j * ρ.population j) = ρ.population i := by
+    have h := congrArg
+      (fun s : FiniteProbabilityState n => s.population i) hρ
+    simpa [finiteStochasticEvolution] using h
+  have hσi (i : Fin n) :
+      (∑ j, K.weight i j * σ.population j) = σ.population i := by
+    have h := congrArg
+      (fun s : FiniteProbabilityState n => s.population i) hσ
+    simpa [finiteStochasticEvolution] using h
+  apply finiteProbabilityState_ext
+  intro i
+  change
+    (∑ j, K.weight i j *
+      (t * ρ.population j + (1 - t) * σ.population j)) =
+      t * ρ.population i + (1 - t) * σ.population i
+  calc
+    (∑ j, K.weight i j *
+        (t * ρ.population j + (1 - t) * σ.population j)) =
+        t * (∑ j, K.weight i j * ρ.population j) +
+          (1 - t) * (∑ j, K.weight i j * σ.population j) := by
+            calc
+              _ = ∑ j,
+                    (t * (K.weight i j * ρ.population j) +
+                      (1 - t) * (K.weight i j * σ.population j)) := by
+                    apply Finset.sum_congr rfl
+                    intro j hj
+                    ring
+              _ = _ := by
+                    rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
+    _ = t * ρ.population i + (1 - t) * σ.population i := by
+          rw [hρi i, hσi i]
+
+
 end CRPCRD.Omnidirectional
