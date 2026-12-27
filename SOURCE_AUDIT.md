@@ -1,3 +1,34 @@
+
+## Three-stage finite Kraus instrument joint-event effect coarse-graining (2026-12-27)
+
+Added `finiteGeneralKrausInstrumentCompose_threeStage_effect_joint_coarse_graining`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. For arbitrary finite
+event subsets at all three stages, the joint-event effect of the
+three-step composite is the first-stage selective Heisenberg
+pullback of the second-stage pullback of the third-stage event
+effect. Unlike a single-outcome three-stage identity, this retains
+arbitrary coarse-grained events at every stage.
+
+**Assumptions:** three finite Kraus instruments on the same finite
+system, with their completeness identities; finite event subsets
+of all three outcome types. No input state or nonzero-probability
+assumption is required.
+
+**Duplicate check:** exact-name search returned no matches. The
+existing two-stage joint-event coarse-graining theorem and
+three-stage single-outcome effect theorem do not state this
+three-stage event-subset identity. The declaration is inside
+`namespace CRPCRD`, after the two-stage coarse-graining and
+selective Heisenberg composition results it uses, and outside
+existing proof blocks.
+
+**UNVERIFIED:** code commit `18f4a67331b881e7c728095a2031487b89a5a30f` and this
+audit update are pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0
+target-module and full-repository builds are pending. No GitHub
+Actions were run.
+
+---
+
 ## Three-stage finite Kraus instrument outcome effect composition (2026-12-27)
 
 Added `finiteGeneralKrausInstrumentCompose_threeStage_effect` to
