@@ -24,8 +24,7 @@ Heisenberg map using its composition identity. The declaration is
 appended after its dependencies, inside `namespace CRPCRD` and the
 existing noncomputable section, outside all existing proof blocks.
 
-**UNVERIFIED:** source commit
-`9c03b23fdf1f37b7bfa15487247977fc5183fa19` is pushed to `main`.
+**UNVERIFIED (修正反映):** Muse reported a Lean failure in the initial source at the theorem's closing parentheses and proof shape. The correction is pushed in source commit `dba25f502d7abbf6e5be5ca9949330d9b345fcdf`: the theorem-local heartbeat option is set to 800000, the closing parenthesis is corrected, and the final composite selective-Heisenberg sum is established pointwise before rewriting the eight-stage theorem. Muse's target-module and full-repository builds for this correction are pending. No GitHub Actions were run.
 Muse's Lean 4.19.0 target-module and full-repository builds are
 pending. No GitHub Actions were run.
 
