@@ -4073,28 +4073,29 @@ theorem finiteWeightedGraphP123Schrodinger_propagator_unitary
     (t hbar : ℝ) (hhbar : 0 < hbar) :
     let H : Matrix (Fin n) (Fin n) ℂ :=
       fun i j => finiteWeightedGraphP123Hamiltonian G i j
-    let U : Matrix (Fin n) (Fin n) ℂ :=
-      _root_.finiteGraphP124SchrodingerPropagator H t hbar
-    Uᴴ * U = 1 ∧ U * Uᴴ = 1 := by
+    (_root_.finiteGraphP124SchrodingerPropagator H t hbar).conjTranspose *
+        _root_.finiteGraphP124SchrodingerPropagator H t hbar = 1 ∧
+      _root_.finiteGraphP124SchrodingerPropagator H t hbar *
+        (_root_.finiteGraphP124SchrodingerPropagator H t hbar).conjTranspose = 1 := by
   classical
   let H : Matrix (Fin n) (Fin n) ℂ :=
     fun i j => finiteWeightedGraphP123Hamiltonian G i j
   let A : Matrix (Fin n) (Fin n) ℂ :=
     ((Complex.I : ℂ) * (-(t / hbar : ℝ))) • H
-  have hH : Hᴴ = H := by
+  have hH : H.conjTranspose = H := by
     ext i j
     simp [H, Matrix.conjTranspose_apply,
       finiteWeightedGraphP123Hamiltonian_hermitian G i j]
-  have hA : Aᴴ = -A := by
-    rw [A, Matrix.conjTranspose_smul, hH]
+  have hA : A.conjTranspose = -A := by
+    simp only [A, Matrix.conjTranspose_smul, hH]
     ext i j
     simp [Complex.conj_I]
     <;> ring
   have hcomm : Commute (-A) A := by
     simp only [Commute, SemiconjBy, mul_neg, neg_mul]
   have hunit :
-      (NormedSpace.exp ℂ A)ᴴ * NormedSpace.exp ℂ A = 1 ∧
-        NormedSpace.exp ℂ A * (NormedSpace.exp ℂ A)ᴴ = 1 := by
+      (NormedSpace.exp ℂ A).conjTranspose * NormedSpace.exp ℂ A = 1 ∧
+        NormedSpace.exp ℂ A * (NormedSpace.exp ℂ A).conjTranspose = 1 := by
     constructor
     · rw [← Matrix.exp_conjTranspose ℂ A, hA]
       rw [← Matrix.exp_add_of_commute ℂ (-A) A hcomm]
