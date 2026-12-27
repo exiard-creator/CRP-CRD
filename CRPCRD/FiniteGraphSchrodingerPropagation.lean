@@ -5780,6 +5780,7 @@ theorem finiteWeightedGraphP123Laplacian_complete_spectral_gap_defect_identity
           (∑ i : Fin n, ∑ j : Fin n, (x i) ^ 2) -
             (∑ i : Fin n, ∑ j : Fin n, 2 * x i * x j) +
             (∑ i : Fin n, ∑ j : Fin n, (x j) ^ 2) := by
+        rw [← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
         apply Finset.sum_congr rfl
         intro i hi
         rw [← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
