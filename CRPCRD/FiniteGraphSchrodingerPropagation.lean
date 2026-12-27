@@ -5803,6 +5803,12 @@ theorem finiteWeightedGraphP123Laplacian_complete_spectral_gap_defect_identity
         apply Finset.sum_congr rfl
         intro j hj
         ring
+      _ = ∑ i,
+          ((∑ j, G.kappa i j * (x i - x j) ^ 2) -
+            ∑ j, c * (x i - x j) ^ 2) := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        rw [Finset.sum_sub_distrib]
       _ = (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) -
           ∑ i, ∑ j, c * (x i - x j) ^ 2 := by
         rw [Finset.sum_sub_distrib]
