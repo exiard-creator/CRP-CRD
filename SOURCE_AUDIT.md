@@ -1,3 +1,39 @@
+## 四段階有限 Kraus instrument の joint-event 確率と Born trace pairing (2026-12-28)
+
+Added
+`finiteGeneralKrausInstrumentCompose_fourStage_joint_event_probability_eq_effectTrace`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. For arbitrary finite
+event subsets at all four stages, the total probability of the
+selected four-outcome event equals the Born trace pairing of the
+input density matrix with the chronological selective Heisenberg
+pullbacks of the fourth-stage coarse-grained effect. This is the
+state-level probability counterpart of the existing four-stage
+operator-level joint-event coarse-graining law.
+
+**Assumptions:** four finite Kraus instruments on the same finite
+system, finite outcome and Kraus-index types, and the completeness
+identities built into their structures; a finite density input; and
+arbitrary finite event subsets at all four stages. No invertibility,
+nonzero-probability, or additional normalization assumption is
+required.
+
+**Duplicate check:** exact-name search returned no matches before
+implementation. Semantic searches found the existing two-stage
+joint-event probability/trace identity and the four-stage
+operator-level joint-event coarse-graining theorem, but no
+four-stage probability identity combining arbitrary event sets at
+all four stages. The theorem is appended after the four-stage
+operator theorem and all other referenced declarations, inside
+`namespace CRPCRD` and the existing noncomputable section, outside
+all existing proof blocks.
+
+**UNVERIFIED:** code commit
+`dc88416522a862a566a42254e2bfbaf1e5743e3b` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
 ## 四段階有限 Kraus instrument の条件付き outcome 確率 chain rule (2026-12-28)
 
 Added `finiteGeneralKrausInstrumentSequentialOutcomeProbability_fourStage_chain`
@@ -20,10 +56,11 @@ factorization. The theorem is appended after the existing chain-rule
 dependencies, inside `namespace CRPCRD` and the existing
 noncomputable section, outside all existing proofs.
 
-**UNVERIFIED:** code commit
-`5afc29d0a385b5612cadb8ae755d51b9aff96ac6` is pushed to `main`.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
-builds are pending. No GitHub Actions were run.
+**VERIFIED:** Muse confirmed code commit
+`5afc29d0a385b5612cadb8ae755d51b9aff96ac6` builds successfully:
+target module `CRPCRD.FiniteGeneralKrausInstrument` exited 0 with
+zero errors, and the full repository build also succeeded. No
+GitHub Actions were run.
 
 ---
 
