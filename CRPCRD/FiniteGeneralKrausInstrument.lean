@@ -2285,4 +2285,3 @@ theorem finiteGeneralKrausInstrumentCompose_fiveStage_effect_joint_coarse_graini
           rw [finiteGeneralKrausInstrumentSelectiveHeisenbergApply_compose]
           rw [finiteGeneralKrausInstrumentSelectiveHeisenbergApply_compose]
           rw [finiteGeneralKrausInstrumentSelectiveHeisenbergApply_compose]
-          rw [finiteGeneralKrausInstrumentSelectiveHeisenbergApply_compose]
