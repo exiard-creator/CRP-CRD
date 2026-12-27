@@ -1848,7 +1848,8 @@ The trace-one condition on the third fragment's conditional density
 matrix is used to perform the marginalization. No purity or
 rank-one-support assumption is required. -/
 theorem finiteSpectrumBroadcastGlobalMatrix_threeFragmentJointDiagonal_marginalize
-    {K R : Type*} [Fintype K] [DecidableEq K]
+    {ι K R : Type*} [Fintype ι] [DecidableEq ι]
+    [Fintype K] [DecidableEq K]
     [Fintype R] [DecidableEq R]
     (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R)
     (r s t : R) (hrs : r ≠ s) (hrt : r ≠ t) (hst : s ≠ t)
@@ -1861,10 +1862,9 @@ theorem finiteSpectrumBroadcastGlobalMatrix_threeFragmentJointDiagonal_marginali
         (S.record r k).matrix i i *
         (S.record s k).matrix j j := by
   classical
-  rw [finiteSpectrumBroadcastGlobalMatrix_threeFragmentJointDiagonal
-    S r s t hrs hrt hst]
-  rw [finiteSpectrumBroadcastGlobalMatrix_twoFragmentJointDiagonal
-    S r s hrs i j]
+  rw [Finset.sum_congr rfl (fun l _ =>
+    finiteSpectrumBroadcastGlobalMatrix_threeFragmentJointDiagonal
+      S r s t hrs hrt hst i j l)]
   calc
     (∑ l : ι, ∑ k,
         (S.weight k : ℂ) *
