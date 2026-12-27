@@ -1104,9 +1104,7 @@ theorem finiteMultiviewRayCoverage_iff_exists_two_nonparallel
         rw [hparallel]
         exact hprojection
       exact htransverse hzero
-    exact ⟨q₁, q₂, hw₁, hw₂, by
-      intro hz
-      exact hnonparallel (by simpa [cross3_comm] using hz)⟩
+    exact ⟨q₂, q₁, hw₂, hw₁, hnonparallel⟩
   · rintro ⟨q₁, q₂, hw₁, hw₂, hnonparallel⟩
     exact finiteMultiviewRayCoverage_of_two_nonparallel
       D q₁ q₂ hw₁ hw₂ hnonparallel
