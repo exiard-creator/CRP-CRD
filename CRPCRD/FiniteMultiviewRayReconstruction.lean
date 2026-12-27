@@ -2033,6 +2033,47 @@ theorem finiteVisibilityRayObjective_centered_second_difference
     simpa using hplus
   linarith
 
+/-- Scaled centered second-difference identity for the finite
+visibility-weighted ray objective. For every real displacement scale
+t, the odd first-order terms cancel and the remaining curvature is
+2 t² times the information energy. This generalizes the unit-scale
+centered identity without assuming positive definiteness or coverage. -/
+theorem finiteVisibilityRayObjective_scaled_centered_second_difference
+    {n : ℕ} (D : FiniteVisibilityWeightedRayData n)
+    (x v : Vec3) (t : ℝ)
+    (hself : ∀ u w,
+      dot3 (finiteVisibilityRayInformation D u) w =
+        dot3 u (finiteVisibilityRayInformation D w)) :
+    finiteVisibilityRayObjective D (x + t • v) +
+        finiteVisibilityRayObjective D (x - t • v) -
+          2 * finiteVisibilityRayObjective D x =
+      2 * t ^ 2 * dot3 (finiteVisibilityRayInformation D v) v := by
+  have hplus :=
+    finiteVisibilityRayObjective_increment_exact D x v t hself
+  have hminus :=
+    finiteVisibilityRayObjective_increment_exact D x v (-t) hself
+  have hminus' :
+      finiteVisibilityRayObjective D (x - t • v) -
+          finiteVisibilityRayObjective D x =
+        -(2 * t *
+            dot3
+              (finiteVisibilityRayInformation D x -
+                finiteVisibilityRayRightHandSide D) v) +
+          t ^ 2 *
+            dot3 (finiteVisibilityRayInformation D v) v := by
+    simpa [sub_eq_add_neg, neg_smul, mul_assoc, neg_sq] using hminus
+  have hplus' :
+      finiteVisibilityRayObjective D (x + t • v) -
+          finiteVisibilityRayObjective D x =
+        2 * t *
+            dot3
+              (finiteVisibilityRayInformation D x -
+                finiteVisibilityRayRightHandSide D) v +
+          t ^ 2 *
+            dot3 (finiteVisibilityRayInformation D v) v := by
+    simpa using hplus
+  nlinarith [hplus', hminus']
+
 
 end
 
