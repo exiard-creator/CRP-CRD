@@ -16904,3 +16904,35 @@ It is appended after all referenced declarations, inside
 `646df3a705fac39deba800c7b1facfe8fb17db39` is pushed to `main`. Muse's
 Lean 4.19.0 target-module and full-repository builds are pending.
 No GitHub Actions were run.
+
+
+---
+
+## 有限確率核の凸混合に対する共通不変状態の保存 (2026-12-28)
+
+Added `finiteStochasticKernelConvexCombination` and
+`finiteStochasticEvolution_invariant_under_kernelConvexCombination`
+to `CRPCRD/FiniteStochasticEvolution.lean`. If one finite
+probability state is invariant under each of two finite stochastic
+kernels, it remains invariant under every convex mixture of those
+kernels. The kernel mixture is itself proved to be column-stochastic.
+
+**Assumptions:** finite nonnegative column-stochastic kernels K and L;
+a finite probability state ρ with
+`finiteStochasticEvolution K ρ = ρ` and
+`finiteStochasticEvolution L ρ = ρ`; and a real coefficient t
+satisfying `0 ≤ t` and `t ≤ 1`. No irreducibility, uniqueness,
+reversibility, or strictly positive transition weights are assumed.
+
+**Duplicate check:** exact-name and semantic GitHub searches found
+no existing common-invariant-state theorem for convex mixtures of
+finite stochastic kernels. The definition verifies nonnegativity and
+unit column sums; the theorem expands the finite evolution sum,
+uses linearity, and applies both invariance hypotheses. Both
+declarations are appended inside `namespace CRPCRD.Omnidirectional`,
+after all referenced declarations and outside existing proofs.
+
+**UNVERIFIED:** implementation source commit
+`301d79d0da201dd87d587fe60cdf8d553ed6c9fb` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository builds are
+pending. No GitHub Actions were run.
