@@ -1,3 +1,34 @@
+## 有限部分トレースの明示的な Kraus 和表示 (2026-12-27)
+
+Added `finiteGeneralPartialTraceRight_krausOperator` and
+`finiteGeneralPartialTraceRight_kraus_sum` to
+`CRPCRD/FiniteGeneralPartialTrace.lean`. The theorem represents
+tracing out the finite factor D as a sum of congruence maps
+`K_z * M * K_zᴴ`, where each rectangular `K_z` selects one
+ discarded-coordinate slice. This gives an explicit Kraus family
+for the partial-trace channel, rather than only its positivity
+preservation property.
+
+**Assumptions:** finite retained and discarded coordinate types and
+an arbitrary complex joint matrix M. No positivity, Hermiticity,
+normalization, or nonemptiness assumption is required.
+
+**Duplicate check:** inspected and grepped the complete current
+`FiniteGeneralPartialTrace.lean`; the exact proposed declaration
+name had zero occurrences. GitHub exact-name search returned no
+matches. Semantic search found the general Kraus discussion in the
+paper but no explicit finite slice-operator Kraus-sum theorem for
+this partial-trace map. The declarations are inside
+`namespace CRPCRD`, immediately after the partial-trace definition
+on which the formula is based.
+
+**UNVERIFIED:** code commit `ec3dbb0` is pushed to
+`main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full
+repository builds are pending. No local build or GitHub Actions were
+run.
+
+---
+
 ## 有限 partial trace の破棄部分系演算子に関する巡回性 (2026-12-27)
 
 Added `finiteGeneralPartialTraceRight_discarded_cyclic` to
