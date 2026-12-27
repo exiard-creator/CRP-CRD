@@ -1,3 +1,32 @@
+## 八段階有限 Kraus instrument の条件付き outcome 確率 chain rule (2026-12-28)
+
+Added `finiteGeneralKrausInstrumentSequentialOutcomeProbability_eightStage_chain`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. The joint probability
+of eight selected sequential outcomes factors into the eight
+chronological conditional probabilities, each evaluated on the
+normalized state after the preceding selected outcomes.
+
+**Assumptions:** eight finite Kraus instruments on the same finite
+system; finite outcome and Kraus-index types; each instrument's
+built-in Kraus-completeness identity; and a finite density input.
+The first seven selected outcomes must have strictly positive
+conditional probabilities so that the seven intermediate conditional
+density states are defined. The eighth outcome need not have positive
+probability.
+
+**Duplicate check:** exact-name search returned no matches. Semantic
+search found the existing seven-stage conditional chain rule but no
+eight-stage factorization. The new theorem is appended immediately
+after the seven-stage dependency, inside `namespace CRPCRD` and the
+existing noncomputable section, outside existing proof blocks.
+
+**UNVERIFIED:** implementation commit
+`41b55d5dd038a604f2c4b0160e4eb5bf3d278ef9` is pushed to `main`.
+Muse's Lean target-module and full-repository builds are pending.
+No GitHub Actions were run.
+
+---
+
 ## 四段階 trace-preserving discarded-Kraus 操作と保持系 Kraus 操作の部分トレース両立則 (2026-12-28)
 
 Added `finiteGeneralPartialTraceRight_tracePreserving_fourStage_discardedKraus_commutes_with_retainedKraus` to
