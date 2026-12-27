@@ -4191,6 +4191,7 @@ theorem finiteStochasticEvolutionNonautonomousIterate_l1_general_contraction_per
               ∑ r ∈ Finset.range m, δ r := by
         rw [Finset.prod_range_succ]
         nlinarith [mul_nonneg (hq_nonneg m) hsum_nonneg,
+          mul_nonneg (sub_nonneg.mpr (hq_le_one m)) hsum_nonneg,
           mul_nonneg hprod_nonneg hinitial_nonneg]
       change
         (∑ i, |(finiteStochasticEvolution (K m) τ).population i -
