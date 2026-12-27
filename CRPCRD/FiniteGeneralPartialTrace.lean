@@ -233,6 +233,23 @@ theorem finiteGeneralPartialTraceRight_prod
   ext a b
   simp [finiteGeneralPartialTraceRight, Fintype.sum_prod_type]
 
+ /-- The partial trace is invariant under a bijective relabeling of the
+discarded finite coordinate. The joint matrix is transported along the
+equivalence on both discarded indices before tracing. Thus the reduced
+operator is independent of the chosen names for discarded basis
+coordinates; no positivity or normalization assumption is required. -/
+theorem finiteGeneralPartialTraceRight_reindex
+    {E : Type*} [Fintype E] [DecidableEq E]
+    (e : D ≃ E) (M : Matrix (A × D) (A × D) ℂ) :
+    finiteGeneralPartialTraceRight (A := A) (D := E)
+        (fun p q : A × E =>
+          M (p.1, e.symm p.2) (q.1, e.symm q.2)) =
+      finiteGeneralPartialTraceRight (A := A) (D := D) M := by
+  ext a b
+  simp only [finiteGeneralPartialTraceRight]
+  exact Equiv.sum_comp e.symm (fun z : D => M (a, z) (b, z))
+
+
 /-- Lift an operator on the retained factor to the tensor product by
 acting trivially on the discarded factor. -/
 def finiteGeneralPartialTraceRight_lift
