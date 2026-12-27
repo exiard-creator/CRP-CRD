@@ -3218,4 +3218,77 @@ theorem finiteStochasticEvolution_invariant_convexCombination
           rw [hρi i, hσi i]
 
 
+/-- Convex combination of two finite column-stochastic kernels.
+The first kernel is applied with weight t and the second with weight
+1 - t. -/
+def finiteStochasticKernelConvexCombination
+    {n : ℕ} (t : ℝ) (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
+    (K L : FiniteStochasticKernel n) : FiniteStochasticKernel n where
+  weight i j := t * K.weight i j + (1 - t) * L.weight i j
+  weight_nonneg i j := by
+    exact add_nonneg
+      (mul_nonneg ht0 (K.weight_nonneg i j))
+      (mul_nonneg (sub_nonneg.mpr ht1) (L.weight_nonneg i j))
+  column_sum_one j := by
+    calc
+      (∑ i, (t * K.weight i j + (1 - t) * L.weight i j)) =
+          t * (∑ i, K.weight i j) +
+            (1 - t) * (∑ i, L.weight i j) := by
+              rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
+      _ = 1 := by
+            rw [K.column_sum_one, L.column_sum_one]
+            ring
+
+/-- A common invariant probability state remains invariant when two
+finite stochastic kernels are mixed convexly.
+
+**Assumptions:** finite nonnegative column-stochastic kernels K and L;
+a finite probability state ρ invariant under each kernel; and a real
+mixing coefficient t with 0 ≤ t ≤ 1. The result does not require
+irreducibility, uniqueness, reversibility, or strictly positive
+transition weights. -/
+theorem finiteStochasticEvolution_invariant_under_kernelConvexCombination
+    {n : ℕ} (K L : FiniteStochasticKernel n)
+    (ρ : FiniteProbabilityState n)
+    (hK : finiteStochasticEvolution K ρ = ρ)
+    (hL : finiteStochasticEvolution L ρ = ρ)
+    (t : ℝ) (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    finiteStochasticEvolution
+      (finiteStochasticKernelConvexCombination t ht0 ht1 K L) ρ = ρ := by
+  apply finiteProbabilityState_ext
+  intro i
+  have hKi :
+      (∑ j, K.weight i j * ρ.population j) = ρ.population i := by
+    have h := congrArg
+      (fun s : FiniteProbabilityState n => s.population i) hK
+    simpa [finiteStochasticEvolution] using h
+  have hLi :
+      (∑ j, L.weight i j * ρ.population j) = ρ.population i := by
+    have h := congrArg
+      (fun s : FiniteProbabilityState n => s.population i) hL
+    simpa [finiteStochasticEvolution] using h
+  change
+    (∑ j,
+      (t * K.weight i j + (1 - t) * L.weight i j) *
+        ρ.population j) = ρ.population i
+  calc
+    (∑ j,
+        (t * K.weight i j + (1 - t) * L.weight i j) *
+          ρ.population j) =
+        t * (∑ j, K.weight i j * ρ.population j) +
+          (1 - t) * (∑ j, L.weight i j * ρ.population j) := by
+            calc
+              _ = ∑ j,
+                    (t * (K.weight i j * ρ.population j) +
+                      (1 - t) * (L.weight i j * ρ.population j)) := by
+                    apply Finset.sum_congr rfl
+                    intro j hj
+                    ring
+              _ = _ := by
+                    rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
+    _ = ρ.population i := by
+          rw [hKi, hLi]
+          ring
+
+
 end CRPCRD.Omnidirectional
