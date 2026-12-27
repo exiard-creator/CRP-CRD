@@ -826,6 +826,94 @@ theorem finiteStochasticEvolutionIterate_l1_pairwise_geometric_contraction
           rw [pow_succ]
           ring
 
+/-- Pairwise geometric L¹ mixing under a common nonuniform
+minorization. Repeated application of one finite column-stochastic
+kernel contracts the distance between any two initial probability
+states by the m-th power of 1 - ∑ᵢ νᵢ.
+
+This extends the uniform entrywise lower-bound estimate to a shared
+minorizing subprobability vector whose coordinates may vary.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel; a
+common vector ν with νᵢ ≥ 0, νᵢ ≤ Kᵢⱼ for every i,j, and
+0 < ∑ᵢ νᵢ ≤ 1; two arbitrary finite probability states; and a
+natural-number iteration horizon. No invariant state, irreducibility,
+reversibility, or uniform entrywise lower bound is assumed. -/
+theorem finiteStochasticEvolutionIterate_l1_pairwise_geometric_contraction_of_common_minorization
+    {n : ℕ} (K : FiniteStochasticKernel n) (ν : Fin n → ℝ)
+    (hνnonneg : ∀ i, 0 ≤ ν i)
+    (hminor : ∀ i j, ν i ≤ K.weight i j)
+    (hνmass_pos : 0 < ∑ i, ν i)
+    (hνmass_le_one : ∑ i, ν i ≤ 1)
+    (ρ σ : FiniteProbabilityState n) (m : ℕ) :
+    (∑ i, |(finiteStochasticEvolutionIterate K m ρ).population i -
+        (finiteStochasticEvolutionIterate K m σ).population i|) ≤
+      (1 - ∑ i, ν i) ^ m *
+        (∑ j, |ρ.population j - σ.population j|) := by
+  have hq : 0 ≤ 1 - ∑ i, ν i :=
+    sub_nonneg.mpr hνmass_le_one
+  induction m with
+  | zero =>
+      simp [finiteStochasticEvolutionIterate]
+  | succ m ih =>
+      let τ := finiteStochasticEvolutionIterate K m ρ
+      let υ := finiteStochasticEvolutionIterate K m σ
+      have hzero : ∑ j, (τ.population j - υ.population j) = 0 := by
+        rw [Finset.sum_sub_distrib, τ.total_one, υ.total_one]
+        ring
+      have hτi (i : Fin n) :
+          (∑ j, K.weight i j * τ.population j) =
+            (finiteStochasticEvolution K τ).population i := rfl
+      have hυi (i : Fin n) :
+          (∑ j, K.weight i j * υ.population j) =
+            (finiteStochasticEvolution K υ).population i := rfl
+      have hcontract :=
+        finiteStochasticKernel_l1_zeroMass_strict_contraction_of_common_minorization
+          K ν hνnonneg hminor hνmass_pos hνmass_le_one
+          (fun j => τ.population j - υ.population j) hzero
+      have heq :
+          (∑ i, |∑ j, K.weight i j *
+              (τ.population j - υ.population j)|) =
+            ∑ i, |(finiteStochasticEvolution K τ).population i -
+              (finiteStochasticEvolution K υ).population i| := by
+        calc
+          (∑ i, |∑ j, K.weight i j *
+              (τ.population j - υ.population j)|) =
+              ∑ i, |(∑ j, K.weight i j * τ.population j) -
+                (∑ j, K.weight i j * υ.population j)| := by
+                  apply Finset.sum_congr rfl
+                  intro i _
+                  congr 1
+                  rw [← Finset.sum_sub_distrib]
+                  apply Finset.sum_congr rfl
+                  intro j _
+                  ring
+          _ = ∑ i, |(finiteStochasticEvolution K τ).population i -
+                (finiteStochasticEvolution K υ).population i| := by
+                apply Finset.sum_congr rfl
+                intro i _
+                rw [hτi i, hυi i]
+      rw [heq] at hcontract
+      change
+        (∑ i, |(finiteStochasticEvolution K τ).population i -
+          (finiteStochasticEvolution K υ).population i|) ≤
+        (1 - ∑ i, ν i) ^ (m + 1) *
+          (∑ j, |ρ.population j - σ.population j|)
+      calc
+        (∑ i, |(finiteStochasticEvolution K τ).population i -
+            (finiteStochasticEvolution K υ).population i|) ≤
+            (1 - ∑ i, ν i) *
+              (∑ j, |τ.population j - υ.population j|) :=
+          hcontract
+        _ ≤ (1 - ∑ i, ν i) *
+              ((1 - ∑ i, ν i) ^ m *
+                (∑ j, |ρ.population j - σ.population j|)) :=
+          mul_le_mul_of_nonneg_left ih hq
+        _ = (1 - ∑ i, ν i) ^ (m + 1) *
+              (∑ j, |ρ.population j - σ.population j|) := by
+          rw [pow_succ]
+          ring
+
 
 /-- The state obtained after a finite number of steps with a
 time-dependent sequence of finite stochastic kernels. At step m, the
