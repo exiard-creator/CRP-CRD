@@ -16873,7 +16873,7 @@ the scalar parameter of `stdSimplex` from the index parameter of
 the scalar type. The theorem statement and sole hypothesis `0 < n`
 are unchanged; this remains a finite/discrete theorem.
 
-**VERIFIED (Muse result, 2026-12-28):** Muse confirmed that source commit `32c5f45` builds successfully: target module `CRPCRD.FiniteStochasticEvolution` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteStochasticKernel_exists_invariantProbability`, including the restored scalar parameter in the Cesàro simplex membership and the index-only compactness invocation. No GitHub Actions were run.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed that the corrected source commit `912fe9e3c1efce61b037ef0957c8d81a488a555d` builds successfully: target module `CRPCRD.FiniteStochasticEvolution` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteStochasticKernel_exists_invariantProbability`, including the explicitly typed `stdSimplex ℝ (Fin n)` membership set and the index-only compactness invocation `isCompact_stdSimplex (Fin n)`. The theorem statement and sole hypothesis `0 < n` are unchanged. No GitHub Actions were run.
 
 
 ---
