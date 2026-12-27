@@ -5939,4 +5939,48 @@ theorem finiteWeightedGraphP123Laplacian_edgewise_defect_identity
         ∑ i, ∑ j, (G.kappa i j - c i j) * (x i - x j) ^ 2 := by
           rw [← hsum]
 
+
+/-- Edge-dependent Dirichlet-energy comparison for a finite weighted
+graph. A nonnegative threshold may vary independently from edge to
+edge; if every graph coupling dominates its corresponding threshold,
+the graph energy dominates the threshold-weighted edge energy.
+
+**Assumptions:** a finite vertex type `Fin n`, a
+`FiniteWeightedGraphP123 n`, a nonnegative real threshold
+`c : Fin n → Fin n → ℝ`, and pointwise domination
+`c i j ≤ G.kappa i j`. No mean-zero, connectedness, or
+strict-positivity assumption is required. -/
+theorem finiteWeightedGraphP123Laplacian_edgewise_energy_comparison
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : Fin n → Fin n → ℝ) (x : Fin n → ℝ)
+    (hc : ∀ i j, 0 ≤ c i j)
+    (hdom : ∀ i j, c i j ≤ G.kappa i j) :
+    0 ≤ (1 / 2 : ℝ) * (∑ i, ∑ j, c i j * (x i - x j) ^ 2) ∧
+      (1 / 2 : ℝ) * (∑ i, ∑ j, c i j * (x i - x j) ^ 2) ≤
+        ∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i := by
+  constructor
+  · apply mul_nonneg
+    · norm_num
+    · apply Finset.sum_nonneg
+      intro i hi
+      apply Finset.sum_nonneg
+      intro j hj
+      exact mul_nonneg (hc i j) (sq_nonneg (x i - x j))
+  · have hdefect :
+        0 ≤ (1 / 2 : ℝ) *
+          ∑ i, ∑ j, (G.kappa i j - c i j) * (x i - x j) ^ 2 := by
+      apply mul_nonneg
+      · norm_num
+      · apply Finset.sum_nonneg
+        intro i hi
+        apply Finset.sum_nonneg
+        intro j hj
+        exact mul_nonneg (sub_nonneg.mpr (hdom i j))
+          (sq_nonneg (x i - x j))
+    have hidentity :=
+      finiteWeightedGraphP123Laplacian_edgewise_defect_identity G c x
+    apply (sub_nonneg).mp
+    rw [hidentity]
+    exact hdefect
+
 end CRPCRD
