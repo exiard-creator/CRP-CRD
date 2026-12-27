@@ -2407,3 +2407,83 @@ theorem finiteGeneralKrausInstrumentSequentialOutcomeProbability_sixStage_chain
                         (finiteGeneralKrausInstrumentConditionalDensity N j
                           (finiteGeneralKrausInstrumentConditionalDensity M k ρ hp) hq) hr) hs) ht))))) := by
           rw [hinner]
+
+
+/-- Six-stage joint-event coarse-graining for finite Kraus
+instruments. For arbitrary finite selected outcome sets at all six
+stages, the joint effect of the left-associated composite is the
+sum of the six chronological selective Heisenberg pullbacks of the
+last-stage coarse-grained effect. Every stage remains outcome
+restricted; no intermediate stage is marginalized.
+
+**Assumptions:** six finite Kraus instruments on the same finite
+system, finite outcome and Kraus-index types, their built-in
+completeness identities, and arbitrary finite event subsets at all
+six stages. No input state, invertibility, or nonzero-probability
+assumption is required. -/
+theorem finiteGeneralKrausInstrumentCompose_sixStage_effect_joint_coarse_graining
+    {β γ δ ε ζ η μ ν ξ π : Type*}
+    [Fintype β] [DecidableEq β] [Fintype γ] [DecidableEq γ]
+    [Fintype δ] [DecidableEq δ] [Fintype ε] [DecidableEq ε]
+    [Fintype ζ] [DecidableEq ζ] [Fintype μ] [DecidableEq μ]
+    [Fintype ν] [DecidableEq ν] [Fintype ξ] [DecidableEq ξ]
+    [Fintype π] [DecidableEq π]
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (N : FiniteGeneralKrausInstrument (ι := ι) (κ := β) (α := γ))
+    (P : FiniteGeneralKrausInstrument (ι := ι) (κ := δ) (α := ε))
+    (Q : FiniteGeneralKrausInstrument (ι := ι) (κ := ζ) (α := η))
+    (R : FiniteGeneralKrausInstrument (ι := ι) (κ := μ) (α := ν))
+    (S : FiniteGeneralKrausInstrument (ι := ι) (κ := ξ) (α := π))
+    (s : Finset κ) (t : Finset β) (u : Finset δ)
+    (v : Finset ζ) (w : Finset μ) (x : Finset ξ) :
+    (∑ q ∈ ((((s ×ˢ t) ×ˢ u) ×ˢ v) ×ˢ w), ∑ o ∈ x,
+      finiteGeneralKrausInstrumentEffect
+        (finiteGeneralKrausInstrumentCompose
+          (finiteGeneralKrausInstrumentCompose
+            (finiteGeneralKrausInstrumentCompose
+              (finiteGeneralKrausInstrumentCompose
+                (finiteGeneralKrausInstrumentCompose M N) P) Q) R) S)
+        (q, o)) =
+      ∑ q ∈ ((((s ×ˢ t) ×ˢ u) ×ˢ v) ×ˢ w),
+        finiteGeneralKrausInstrumentSelectiveHeisenbergApply M q.1.1.1.1
+          (finiteGeneralKrausInstrumentSelectiveHeisenbergApply N q.1.1.1.2
+            (finiteGeneralKrausInstrumentSelectiveHeisenbergApply P q.1.1.2
+              (finiteGeneralKrausInstrumentSelectiveHeisenbergApply Q q.1.2
+                (finiteGeneralKrausInstrumentSelectiveHeisenbergApply R q.2
+                  (∑ o ∈ x, finiteGeneralKrausInstrumentEffect S o))))) := by
+  calc
+    (∑ q ∈ ((((s ×ˢ t) ×ˢ u) ×ˢ v) ×ˢ w), ∑ o ∈ x,
+      finiteGeneralKrausInstrumentEffect
+        (finiteGeneralKrausInstrumentCompose
+          (finiteGeneralKrausInstrumentCompose
+            (finiteGeneralKrausInstrumentCompose
+              (finiteGeneralKrausInstrumentCompose
+                (finiteGeneralKrausInstrumentCompose M N) P) Q) R) S)
+        (q, o)) =
+      ∑ q ∈ ((((s ×ˢ t) ×ˢ u) ×ˢ v) ×ˢ w),
+        finiteGeneralKrausInstrumentSelectiveHeisenbergApply
+          (finiteGeneralKrausInstrumentCompose
+            (finiteGeneralKrausInstrumentCompose
+              (finiteGeneralKrausInstrumentCompose
+                (finiteGeneralKrausInstrumentCompose M N) P) Q) R)
+          q (∑ o ∈ x, finiteGeneralKrausInstrumentEffect S o) :=
+      finiteGeneralKrausInstrumentCompose_effect_joint_coarse_graining
+        (finiteGeneralKrausInstrumentCompose
+          (finiteGeneralKrausInstrumentCompose
+            (finiteGeneralKrausInstrumentCompose
+              (finiteGeneralKrausInstrumentCompose M N) P) Q) R)
+        S ((((s ×ˢ t) ×ˢ u) ×ˢ v) ×ˢ w) x
+    _ =
+      ∑ q ∈ ((((s ×ˢ t) ×ˢ u) ×ˢ v) ×ˢ w),
+        finiteGeneralKrausInstrumentSelectiveHeisenbergApply M q.1.1.1.1
+          (finiteGeneralKrausInstrumentSelectiveHeisenbergApply N q.1.1.1.2
+            (finiteGeneralKrausInstrumentSelectiveHeisenbergApply P q.1.1.2
+              (finiteGeneralKrausInstrumentSelectiveHeisenbergApply Q q.1.2
+                (finiteGeneralKrausInstrumentSelectiveHeisenbergApply R q.2
+                  (∑ o ∈ x, finiteGeneralKrausInstrumentEffect S o))))) := by
+          apply Finset.sum_congr rfl
+          intro q hq
+          rw [finiteGeneralKrausInstrumentSelectiveHeisenbergApply_compose]
+          rw [finiteGeneralKrausInstrumentSelectiveHeisenbergApply_compose]
+          rw [finiteGeneralKrausInstrumentSelectiveHeisenbergApply_compose]
+          rw [finiteGeneralKrausInstrumentSelectiveHeisenbergApply_compose]
