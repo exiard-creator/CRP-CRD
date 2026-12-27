@@ -692,6 +692,35 @@ def finiteMixedSpectrumBroadcastDensity
   positive := finiteMixedSpectrumBroadcast_positive M
   trace_one := finiteMixedSpectrumBroadcast_trace_one M
 
+
+/-- Partial trace over the discarded finite coordinate preserves the
+matrix trace. This is the finite-dimensional trace-preservation
+identity, with no positivity or normalization assumption on the
+input matrix. -/
+private theorem finitePartialTraceDiscarded_trace
+    (M : Matrix ((K × H) × D) ((K × H) × D) ℂ) :
+    Matrix.trace (finitePartialTraceDiscarded M) = Matrix.trace M := by
+  simp [Matrix.trace, finitePartialTraceDiscarded, Fintype.sum_prod_type]
+
+/-- The full pre-trace state of an arbitrary finite classical mixture
+of pure branching components has trace one. The retained records may
+vary freely between mixture components; only each component's
+normalized branch amplitudes, normalized retained records, and
+orthonormal discarded records are required.
+
+This is a finite-coordinate statement. It does not assume a common
+retained-record family across the classical mixture and does not
+assert an infinite-dimensional partial-trace theorem. -/
+theorem finiteUnrestrictedMixedBranchingGlobalMatrix_trace_one
+    {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
+    (M : FiniteUnrestrictedMixedBranchingData
+      (K := K) (H := H) (D := D) Λ) :
+    Matrix.trace (finiteUnrestrictedMixedBranchingGlobalMatrix M) = 1 := by
+  rw [← finitePartialTraceDiscarded_trace
+    (finiteUnrestrictedMixedBranchingGlobalMatrix M)]
+  rw [finiteUnrestrictedMixedBranching_partialTrace_eq_mixture]
+  exact finiteUnrestrictedMixedBranchingReducedMatrix_trace_one M
+
 end
 
 end CRPCRD
