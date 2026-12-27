@@ -26,8 +26,8 @@ unitarity of general Hermitian matrix propagators and a coordinatewise
 generator equation for real diagonal heat evolution, but not this
 complex Schrödinger coordinate evolution.
 
-**UNVERIFIED:** code commit `17cf648` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
+**UNVERIFIED:** initial code commit `17cf648` was corrected in
+code commit `a76a925`; this audit entry is pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
 full repository builds are pending. No local build or GitHub
 Actions were run.
 
