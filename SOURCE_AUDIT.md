@@ -12584,3 +12584,44 @@ and zero errors, and the full repository build succeeded. This
 validates the theorem code from `4b05267` in the corrected source
 revision `95f3fd2`; only a redundant documentation-comment
 correction was made.
+
+
+## 時間依存有限 block 発展における時間依存線形観測量の保存 (2026-12-27)
+
+Added
+`finiteNonautonomousVectorBlockEvolution_conserved_time_dependent_linear_observable`
+and its time-dependent trajectory definition to
+`CRPCRD/FiniteBlockMemory.lean`. The block matrices may vary at
+every discrete step, and the observation matrices may also vary
+with time. The theorem proves that the time-n observable
+`P n · xₙ + Q n · yₙ` remains exactly equal to its initial value
+when the observation coefficients satisfy the corresponding
+backward-adjoint transport identities at each step. This extends
+the existing autonomous, fixed-observable conservation theorem to
+nonautonomous dynamics and time-dependent conserved charges.
+
+**Assumptions:** finite dimensions r, s, q; arbitrary time-indexed
+real matrices Aₙ : r×r, Bₙ : r×s, Cₙ : s×r, Dₙ : s×s,
+Pₙ : q×r, and Qₙ : q×s; arbitrary initial resolved and unresolved
+vectors; and for every n,
+`Pₙ₊₁ Aₙ + Qₙ₊₁ Cₙ = Pₙ` and
+`Pₙ₊₁ Bₙ + Qₙ₊₁ Dₙ = Qₙ`.
+No symmetry, positivity, invertibility, stationarity, or rank
+assumption is imposed. The result is finite and discrete-time.
+
+**Duplicate check:** inspected and grepped the complete current
+`FiniteBlockMemory.lean` source; the exact proposed declaration
+name and the nonautonomous vector-block evolution definition were
+absent. GitHub exact-name and semantic searches for time-dependent
+linear-observable conservation in a finite nonautonomous block
+recurrence returned no matches. The existing
+`finiteVectorBlockEvolution_conserved_linear_observable` treats
+autonomous blocks and fixed observation matrices; it does not cover
+time-varying block matrices and time-varying observation
+coefficients. The new declarations are inside
+`namespace CRPCRD.Omnidirectional`, after the vector block
+evolution and matrix-vector identities on which the proof relies.
+
+**UNVERIFIED:** code commit `0e9aaf8` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
