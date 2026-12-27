@@ -574,6 +574,38 @@ theorem finiteGeneralKrausInstrumentOutcomeProbability_sum_eq_one
           rw [ρ.trace_one]
           norm_num
 
+/-- The probability of a finite outcome event and of its
+complement sum to one. This is the complement law for the discrete
+probability measure induced by a finite multi-Kraus instrument.
+
+**Assumptions:** a finite Kraus instrument with its built-in
+completeness identity, a finite density input, and an arbitrary
+finite event subset of the outcome type. No nonempty-event,
+strict-positivity, or nonzero-probability assumption is required. -/
+theorem finiteGeneralKrausInstrumentEventProbability_complement
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (s : Finset κ) (ρ : FiniteGeneralDensityState ι) :
+    (∑ k ∈ sᶜ,
+      finiteGeneralKrausInstrumentOutcomeProbability M k ρ) =
+      1 - ∑ k ∈ s,
+        finiteGeneralKrausInstrumentOutcomeProbability M k ρ := by
+  classical
+  have hdis : Disjoint s sᶜ := by
+    apply Finset.disjoint_left.mpr
+    intro k hkS hkComp
+    exact hkComp hkS
+  have hunion : s ∪ sᶜ = Finset.univ := by
+    ext k
+    simp
+  have htotal :
+      (∑ k ∈ s ∪ sᶜ,
+        finiteGeneralKrausInstrumentOutcomeProbability M k ρ) = 1 := by
+    rw [hunion]
+    simpa using finiteGeneralKrausInstrumentOutcomeProbability_sum_eq_one M ρ
+  rw [finiteGeneralKrausInstrumentEventProbability_union M s sᶜ hdis ρ] at htotal
+  linarith
+
+
 /-- The total finite Kraus operation maps a density matrix to a
 density matrix. -/
 def finiteGeneralKrausInstrumentNonselectiveDensity
