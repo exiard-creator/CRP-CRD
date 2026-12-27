@@ -923,6 +923,61 @@ theorem finiteGeneralPartialTraceRight_bipartiteKraus_compose
   exact hret
 
 
+/-- Two successive finite Kraus operations on the discarded factor
+are equivalent, after partial trace, to the single Kraus family of
+pairwise operator products. The first family is applied first, so
+the combined operators are `W j * V i`.
+
+**Assumptions:** finite retained and discarded coordinate types,
+finite Kraus-index types for both stages, arbitrary complex Kraus
+matrices, and an arbitrary complex joint matrix. Neither operation
+is required to be trace preserving; no positivity, Hermiticity, or
+normalization assumption is imposed. -/
+theorem finiteGeneralPartialTraceRight_discardedKraus_sequential_compose
+    {E F : Type*} [Fintype E] [DecidableEq E]
+    [Fintype F] [DecidableEq F]
+    (V : E → Matrix D D ℂ)
+    (W : F → Matrix D D ℂ)
+    (M : Matrix (A × D) (A × D) ℂ) :
+    finiteGeneralPartialTraceRight
+      (∑ j, finiteGeneralPartialTraceRight_discardedLift (A := A) (D := D) (W j) *
+        (∑ i, finiteGeneralPartialTraceRight_discardedLift
+          (A := A) (D := D) (V i) * M *
+          (finiteGeneralPartialTraceRight_discardedLift
+            (A := A) (D := D) (V i))ᴴ) *
+        (finiteGeneralPartialTraceRight_discardedLift
+          (A := A) (D := D) (W j))ᴴ) =
+    finiteGeneralPartialTraceRight
+      (∑ p : F × E,
+        finiteGeneralPartialTraceRight_discardedLift
+          (A := A) (D := D) (W p.1 * V p.2) * M *
+        (finiteGeneralPartialTraceRight_discardedLift
+          (A := A) (D := D) (W p.1 * V p.2))ᴴ) := by
+  rw [finiteGeneralPartialTraceRight_discardedKraus_effect
+    (A := A) (D := D) (V := fun j => W j)
+    (M := ∑ i, finiteGeneralPartialTraceRight_discardedLift
+      (A := A) (D := D) (V i) * M *
+      (finiteGeneralPartialTraceRight_discardedLift
+        (A := A) (D := D) (V i))ᴴ)]
+  rw [finiteGeneralPartialTraceRight_discardedKraus_effect
+    (A := A) (D := D) (V := V) (M := M)]
+  rw [finiteGeneralPartialTraceRight_discardedKraus_effect
+    (A := A) (D := D) (V := fun p : F × E => W p.1 * V p.2)
+    (M := M)]
+  congr 2
+  ext a b
+  simp only [Matrix.sum_apply, Matrix.mul_apply,
+    Matrix.conjTranspose_apply,
+    Matrix.sum_mul, Matrix.mul_sum]
+  simp_rw [Matrix.conjTranspose_mul, Matrix.mul_assoc]
+  rw [Fintype.sum_prod_type]
+  apply Finset.sum_congr rfl
+  intro j hj
+  apply Finset.sum_congr rfl
+  intro i hi
+  simp [Matrix.mul_assoc]
+
+
 
 end
 
