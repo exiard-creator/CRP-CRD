@@ -573,6 +573,45 @@ theorem finiteMultiviewRayInformation_positiveDefinite
 
 /-- The visibility-weighted information quadratic is the sum of
 transverse precision energies. -/
+/-- Exact geometric criterion for nondegeneracy of the ordinary
+finite multiview information operator. Its quadratic form is strictly
+positive on every nonzero displacement if and only if every such
+displacement has a nonzero transverse component in at least one
+strictly positively weighted view.
+
+**Assumptions:** a finite family of unit ray directions and
+nonnegative correspondence weights. No lower bound uniform in the
+view index and no two-nonparallel-rays premise are required. This is
+the finite calibrated-ray model of Proposition 6.2. -/
+theorem finiteMultiviewRayInformation_positiveDefinite_iff_coverage
+    {n : ℕ} (D : FiniteMultiviewRayData n) :
+    (∀ e, e ≠ 0 →
+      0 < dot3 (finiteMultiviewRayInformation D e) e) ↔
+      finiteMultiviewRayCoverage D := by
+  constructor
+  · intro hpositive e he
+    by_contra hnone
+    have hsum :
+        (∑ q : Fin n,
+          D.weight q *
+            normSq3 (finiteRayTransverseProjection (D.direction q) e)) = 0 := by
+      apply Finset.sum_eq_zero
+      intro q hq
+      by_cases hw : 0 < D.weight q
+      · have htransverse :
+            finiteRayTransverseProjection (D.direction q) e = 0 := by
+          by_contra hne
+          exact hnone ⟨q, hw, hne⟩
+        simp [htransverse]
+      · have hweight : D.weight q = 0 :=
+          le_antisymm (le_of_not_gt hw) (D.weight_nonneg q)
+        simp [hweight]
+    have hquadratic := finiteMultiviewRayInformation_quadratic D e
+    rw [hsum] at hquadratic
+    linarith [hpositive e he]
+  · intro hcoverage
+    exact finiteMultiviewRayInformation_positiveDefinite D hcoverage
+
 theorem finiteVisibilityRayInformation_quadratic
     {n : ℕ} (D : FiniteVisibilityWeightedRayData n) (e : Vec3) :
     dot3 (finiteVisibilityRayInformation D e) e =
