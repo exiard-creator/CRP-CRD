@@ -1,3 +1,33 @@
+## 有限 discarded-subsystem Kraus 操作の効果作用素による部分トレース公式 (2026-12-27)
+
+Added `finiteGeneralPartialTraceRight_discardedKraus_effect` to
+`CRPCRD/FiniteGeneralPartialTrace.lean`. For an arbitrary finite
+Kraus family acting only on the discarded subsystem, the reduced
+output is the original partial trace with the lifted Kraus effect
+sum_e (V e)ᴴ * V e multiplied on the right. This removes the
+trace-preserving completeness restriction from the existing
+discarded-Kraus invariance theorem; that theorem follows by setting
+the effect to identity.
+
+**Assumptions:** finite retained, discarded, and Kraus-index types;
+arbitrary complex discarded-system Kraus matrices; and an arbitrary
+complex joint matrix. No Kraus completeness, positivity,
+Hermiticity, or normalization assumption is imposed.
+
+**Duplicate check:** repository search for the exact declaration
+and semantic searches for discarded-Kraus partial-trace effect
+formulas found no matching theorem. The result uses the existing
+discarded-factor cyclicity identity and finite partial-trace
+linearity. It is placed inside namespace CRPCRD, after the
+cyclicity and lift definitions it references, outside all existing
+proof blocks.
+
+**UNVERIFIED:** implementation is pushed to main; Muse's Lean
+4.19.0 / Mathlib 4.19.0 target-module and full-repository builds
+are pending. No GitHub Actions were run.
+
+---
+
 ## Sequential finite Kraus instrument joint-event probability as a Born effect pairing (2026-12-27)
 
 Added
