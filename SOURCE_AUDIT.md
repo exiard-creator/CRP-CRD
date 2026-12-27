@@ -1,3 +1,38 @@
+## 有限確率核の凸混合に対する重み付き L¹ 収縮係数評価 (2026-12-28)
+
+Added
+`finiteStochasticEvolution_finiteKernelConvexCombination_l1_contraction_bound`
+to `CRPCRD/FiniteStochasticEvolution.lean`. The pairwise L¹
+contraction factor of a finite convex mixture is bounded by the
+mixture-weighted average of the component contraction factors.
+
+**Assumptions:** finite index type α; finite nonnegative
+column-stochastic kernels K a; nonnegative weights w a summing to
+one; nonnegative coefficients c a; and a pairwise L¹ contraction
+bound with coefficient c a for every component kernel and every
+pair of finite probability states. No irreducibility, reversibility,
+common invariant state, or strict positivity is assumed.
+
+**Duplicate check:** exact-name searches for
+`finiteStochasticEvolution_finiteKernelConvexCombination_l1_contraction_bound`,
+`finiteStochasticEvolution_convexMixture_l1_contraction`, and
+`finiteStochasticKernelFiniteConvexCombination_l1_contraction`
+returned no matches. The existing module defines finite convex
+mixtures and proves preservation of a common invariant state and
+weighted minorization, but does not bound the mixture's pairwise
+L¹ contraction factor by the weighted component factors. The new
+theorem is placed after the mixture definition and its invariant
+state theorem, inside `namespace CRPCRD.Omnidirectional`, with all
+finite type parameters and assumptions explicit. No existing
+definition or theorem statement was changed.
+
+**UNVERIFIED:** source commit
+`8d47e68ca8d9d6c2143c0c061d597127d43d4d1f` is pushed to `main`. Muse's Lean 4.19.0
+target-module and full-repository builds are pending. No
+`error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## Minorization 付き非自律有限確率発展の収縮・摂動混合評価 (2026-12-28)
 
 Added
