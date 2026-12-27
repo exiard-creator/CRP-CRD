@@ -32,8 +32,9 @@ sum. The new declarations are inside
 `namespace CRPCRD.Omnidirectional`, after the varying-coefficient
 error-envelope definition and theorem they use.
 
-**UNVERIFIED:** code commit
-`3c36240af3b76958bde60ed558daef6842c57a2f` is pushed to
+**UNVERIFIED:** corrected code commit
+`2476bc412c17201e26e2ea036fc2463e31746600` (superseding
+`3c36240af3b76958bde60ed558daef6842c57a2f`) is pushed to
 `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and
 full-repository builds are pending. No local build or GitHub
 Actions were run.
