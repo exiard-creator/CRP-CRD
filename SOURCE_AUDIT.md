@@ -1,3 +1,41 @@
+## 有限 visibility-weighted ray objective の coverage 不要な最小化条件の完全特徴づけ (2026-12-28)
+
+Added `finiteVisibilityRayObjective_minimizer_iff_normal_equation_without_coverage`
+to `CRPCRD/FiniteMultiviewRayReconstruction.lean`. It proves that a
+point globally minimizes the original finite visibility-weighted
+residual objective if and only if it solves the normal equation,
+without assuming transverse coverage, positive definiteness,
+invertibility, or uniqueness. The forward implication uses the exact
+objective increment for arbitrary real displacement scales and the
+nonnegative information quadratic; the reverse implication uses the
+coverage-free global-minimum result recorded above.
+
+**Assumptions:** finite `FiniteVisibilityWeightedRayData n`, an
+arbitrary candidate point, and self-adjointness of the assembled
+information operator. Nonnegative visibility weights and strictly
+positive transverse precision are supplied by the data structure.
+No global positive-definiteness or coverage assumption is added.
+
+**Duplicate check:** exact-name search for
+`finiteVisibilityRayObjective_minimizer_iff_normal_equation_without_coverage`
+returned no match. Semantic search found the existing
+`finiteVisibilityRayObjective_minimizer_iff_normal_equation`, which
+requires positive definiteness. The new theorem removes that
+nondegeneracy premise for the equivalence itself: in the degenerate
+case the normal equation still characterizes all global minimizers,
+without asserting uniqueness. It is placed at the end of
+`namespace CRPCRD.Omnidirectional`, after the nonnegativity,
+increment, and coverage-free global-minimum dependencies, and outside
+all existing proof blocks. No existing definition or theorem
+statement was changed.
+
+**UNVERIFIED:** source commit
+`4a8adcfade569fe38601415ffc91c00804872732` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository rebuilds are
+pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限 visibility-weighted ray objective の coverage 不要な大域最小性 (2026-12-28)
 
 Added `finiteVisibilityRayInformation_quadratic_nonneg` and
@@ -31,10 +69,13 @@ from the finite precision-energy sum. Both declarations are inside
 outside existing proof blocks. No existing definition or theorem
 statement was changed.
 
-**UNVERIFIED:** source commit
-`a94f964ac362bacc441abfc7a037dbf0eea26353` is pushed to `main`.
-Muse's Lean 4.19.0 target-module and full-repository builds are
-pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed that
+corrected source commit `5da3e03d5225f2a0def6216f7e4481c195bd44cc`
+builds successfully: `CRPCRD.FiniteMultiviewRayReconstruction`
+exited 0 with zero errors, and the full-repository build succeeded.
+The tested source includes both declarations above and the two
+Lean proof corrections from `5da3e03`. No `error/error.md` changes
+and no GitHub Actions were used.
 
 ---
 
