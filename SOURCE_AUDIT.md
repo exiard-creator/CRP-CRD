@@ -15878,8 +15878,41 @@ as a finite triple convolution. The new theorem is placed directly
 after the two-shift theorem it uses, inside `namespace CRPCRD`, and
 outside all existing proof blocks. All assumptions are explicit.
 
-**UNVERIFIED:** code commit
-`b60bc1869560c7072c845190e5250e0f3fe83c47` and this audit update
-are pushed to `main`. Muse's Lean 4.19.0 target-module and
-full-repository builds are pending. No local build or GitHub Actions
-were run.
+**VERIFIED:** Muse confirmed that tested commit
+`b56c851` builds successfully: target module
+`CRPCRD.FiniteGraphSchrodingerPropagation` exited 0 with zero
+errors, and the full-repository build also succeeded. The two
+requested `Finset.mul_sum` repairs are included in that tested
+commit. No GitHub Actions were run.
+
+
+---
+
+## 有限 weighted-graph Schrödinger の四層 Green kernel 合成則 (2026-12-28)
+
+Added `finiteWeightedGraphP123Schrodinger_greenKernel_four_layer_composition`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. It extends the
+three-shift resolvent-difference convolution by an arbitrary finite
+outer kernel, yielding an explicit four-factor chronological
+convolution. The outer kernel need not itself satisfy a Green equation;
+the identity is a genuine finite left-composition law and involves no
+division by shift differences.
+
+**Assumptions:** finite vertex type; one fixed symmetric nonnegative
+weighted graph and real potential; pointwise `0 < c + Vᵢ`; Green
+columns at shifts c, d, and e satisfying their point-source equations;
+and an arbitrary real outer kernel. No positivity at d or e,
+connectedness, outer-kernel equation, or nonzero shift-gap assumption
+is required.
+
+**Duplicate check:** exact-name GitHub search returned no matches;
+semantic search for four-shift Green-kernel composition also returned
+no matches. The theorem is placed immediately after the verified
+three-shift theorem it invokes, inside `namespace CRPCRD`, outside
+all existing proof blocks. Its finite outer summation and all
+assumptions are explicit.
+
+**UNVERIFIED:** source commit
+`b28aa70c05f1f5381203ba3ddab4c21401394814` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository builds are
+pending. No local build or GitHub Actions were run.
