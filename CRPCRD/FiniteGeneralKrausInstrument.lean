@@ -643,6 +643,34 @@ theorem finiteGeneralKrausInstrumentEventProbability_mem_unitInterval
   · linarith
 
 
+/-- A finite event occurs with certainty exactly when its
+complementary event has probability zero. This characterizes
+probability-one coarse-grained outcomes without requiring each
+individual outcome in the selected event to have positive
+probability.
+
+**Assumptions:** a finite multi-Kraus instrument with its built-in
+Kraus-completeness identity, a finite density input, and an arbitrary
+finite event subset of the outcome type. No nonempty-event or
+strict-positivity assumption is required. -/
+theorem finiteGeneralKrausInstrumentEventProbability_eq_one_iff_complement_eq_zero
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (s : Finset κ) (ρ : FiniteGeneralDensityState ι) :
+    (∑ k ∈ s,
+      finiteGeneralKrausInstrumentOutcomeProbability M k ρ) = 1 ↔
+    (∑ k ∈ sᶜ,
+      finiteGeneralKrausInstrumentOutcomeProbability M k ρ) = 0 := by
+  have hcomp :=
+    finiteGeneralKrausInstrumentEventProbability_complement M s ρ
+  constructor
+  · intro h
+    rw [hcomp]
+    linarith
+  · intro h
+    rw [hcomp] at h
+    linarith
+
+
 /-- The total finite Kraus operation maps a density matrix to a
 density matrix. -/
 def finiteGeneralKrausInstrumentNonselectiveDensity
