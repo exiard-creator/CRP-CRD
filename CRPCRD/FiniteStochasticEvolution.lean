@@ -169,6 +169,40 @@ theorem finiteStochasticEvolution_comp
                 (∑ j, L.weight k j * ρ.population j) := by
                   rw [Finset.mul_sum]
 
+/-- Finite sequential compositions preserve a common invariant state.
+For a seed kernel K and any finite list of further kernels, if the
+same probability state is invariant under every kernel in the list
+and under K, then it is invariant under the ordered composition
+obtained by folding kernel composition from K.
+
+**Assumptions:** one finite state space, finite nonnegative
+column-stochastic kernels, and one probability state invariant under
+each kernel in the finite sequence. No irreducibility, uniqueness,
+reversibility, positivity lower bound, or time-homogeneity condition
+beyond the finite list is required. -/
+theorem finiteStochasticEvolution_invariant_under_finiteKernelComposition
+    {n : ℕ} (K : FiniteStochasticKernel n)
+    (ks : List (FiniteStochasticKernel n))
+    (ρ : FiniteProbabilityState n)
+    (hK : finiteStochasticEvolution K ρ = ρ)
+    (hks : ∀ L ∈ ks, finiteStochasticEvolution L ρ = ρ) :
+    finiteStochasticEvolution (ks.foldl finiteStochasticKernelComp K) ρ = ρ := by
+  induction ks generalizing K with
+  | nil =>
+      simpa using hK
+  | cons L ks ih =>
+      have hL : finiteStochasticEvolution L ρ = ρ :=
+        hks L (by simp)
+      have hcomp :
+          finiteStochasticEvolution (finiteStochasticKernelComp K L) ρ = ρ := by
+        rw [finiteStochasticEvolution_comp, hL, hK]
+      have htail : ∀ M ∈ ks, finiteStochasticEvolution M ρ = ρ := by
+        intro M hM
+        exact hks M (by simp [hM])
+      simpa only [List.foldl_cons] using
+        (ih (K := finiteStochasticKernelComp K L) hcomp htail)
+
+
 /-- A finite stochastic evolution preserves every probability state. -/
 theorem finiteStochasticEvolution_preserves_state
     {n : ℕ} (K : FiniteStochasticKernel n)
