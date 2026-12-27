@@ -2711,6 +2711,137 @@ theorem finiteStochasticKernel_invariantProbability_observable_drift_zero
 
 
 
+
+/-- The stationary mean squared one-step increment of any real
+observable equals twice its stationary pairing with the defect of
+the backward Markov action. This is the finite, not-necessarily-
+reversible Dirichlet-form identity.
+
+**Assumptions:** a finite state space `Fin n`; a nonnegative
+column-stochastic kernel; an invariant finite probability state;
+and an arbitrary observable `f : Fin n → ℝ`. No detailed balance,
+reversibility, irreducibility, or positivity of individual transition
+weights is assumed. This is a finite discrete-time identity. -/
+theorem finiteStochasticKernel_invariantProbability_dirichletForm_identity
+    {n : ℕ} (K : FiniteStochasticKernel n)
+    (ρ : FiniteProbabilityState n)
+    (hρ : finiteStochasticEvolution K ρ = ρ)
+    (f : Fin n → ℝ) :
+    2 * finiteWeightedInnerProduct ρ.population f
+        (fun j => f j - finiteStochasticKernelBackwardAction K f j) =
+      ∑ j, ∑ i, ρ.population j * K.weight i j * (f i - f j) ^ 2 := by
+  have hstationary (i : Fin n) :
+      ∑ j, ρ.population j * K.weight i j = ρ.population i := by
+    have h := congrArg
+      (fun s : FiniteProbabilityState n => s.population i) hρ
+    have hfixed :
+        (∑ j, K.weight i j * ρ.population j) =
+          ρ.population i := by
+      simpa only [finiteStochasticEvolution] using h
+    calc
+      (∑ j, ρ.population j * K.weight i j) =
+          ∑ j, K.weight i j * ρ.population j := by
+            apply Finset.sum_congr rfl
+            intro j hj
+            ring
+      _ = ρ.population i := hfixed
+  have hA :
+      (∑ j, ∑ i, ρ.population j * K.weight i j * f i ^ 2) =
+        ∑ i, ρ.population i * f i ^ 2 := by
+    calc
+      (∑ j, ∑ i, ρ.population j * K.weight i j * f i ^ 2) =
+          ∑ i, ∑ j, ρ.population j * K.weight i j * f i ^ 2 := by
+            rw [Finset.sum_comm]
+      _ = ∑ i, (∑ j, ρ.population j * K.weight i j) * f i ^ 2 := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [← Finset.sum_mul]
+      _ = ∑ i, ρ.population i * f i ^ 2 := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [hstationary i]
+  have hB :
+      (∑ j, ∑ i, ρ.population j * K.weight i j * f j ^ 2) =
+        ∑ j, ρ.population j * f j ^ 2 := by
+    apply Finset.sum_congr rfl
+    intro j hj
+    calc
+      (∑ i, ρ.population j * K.weight i j * f j ^ 2) =
+          ∑ i, K.weight i j * (ρ.population j * f j ^ 2) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+      _ = (∑ i, K.weight i j) * (ρ.population j * f j ^ 2) := by
+            rw [← Finset.sum_mul]
+      _ = ρ.population j * f j ^ 2 := by
+            simp [K.column_sum_one j]
+  have hC :
+      (∑ j, ∑ i, ρ.population j * K.weight i j * (f i * f j)) =
+        ∑ j, ρ.population j * f j *
+          (∑ i, K.weight i j * f i) := by
+    apply Finset.sum_congr rfl
+    intro j hj
+    calc
+      (∑ i, ρ.population j * K.weight i j * (f i * f j)) =
+          ∑ i, (ρ.population j * f j) * (K.weight i j * f i) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+      _ = ρ.population j * f j *
+          (∑ i, K.weight i j * f i) := by
+            rw [Finset.mul_sum]
+  have hExpand :
+      (∑ j, ∑ i, ρ.population j * K.weight i j *
+          (f i - f j) ^ 2) =
+        (∑ j, ∑ i, ρ.population j * K.weight i j * f i ^ 2) +
+        (∑ j, ∑ i, ρ.population j * K.weight i j * f j ^ 2) -
+          2 * (∑ j, ∑ i,
+            ρ.population j * K.weight i j * (f i * f j)) := by
+    calc
+      (∑ j, ∑ i, ρ.population j * K.weight i j *
+          (f i - f j) ^ 2) =
+          ∑ j, ∑ i,
+            (ρ.population j * K.weight i j * f i ^ 2 +
+              ρ.population j * K.weight i j * f j ^ 2 -
+              2 * (ρ.population j * K.weight i j * (f i * f j))) := by
+                apply Finset.sum_congr rfl
+                intro j hj
+                apply Finset.sum_congr rfl
+                intro i hi
+                ring
+      _ =
+          (∑ j, ∑ i, ρ.population j * K.weight i j * f i ^ 2) +
+          (∑ j, ∑ i, ρ.population j * K.weight i j * f j ^ 2) -
+            2 * (∑ j, ∑ i,
+              ρ.population j * K.weight i j * (f i * f j)) := by
+              simp_rw [Finset.sum_sub_distrib, Finset.sum_add_distrib,
+                Finset.mul_sum]
+  have hLeft :
+      2 * (∑ j, ρ.population j * f j *
+          (f j - (∑ i, K.weight i j * f i))) =
+        2 * ((∑ j, ρ.population j * f j ^ 2) -
+          (∑ j, ρ.population j * f j *
+            (∑ i, K.weight i j * f i))) := by
+    congr 1
+    calc
+      (∑ j, ρ.population j * f j *
+          (f j - (∑ i, K.weight i j * f i))) =
+          ∑ j, (ρ.population j * f j ^ 2 -
+            ρ.population j * f j * (∑ i, K.weight i j * f i)) := by
+              apply Finset.sum_congr rfl
+              intro j hj
+              ring
+      _ = (∑ j, ρ.population j * f j ^ 2) -
+          (∑ j, ρ.population j * f j *
+            (∑ i, K.weight i j * f i)) := by
+            rw [Finset.sum_sub_distrib]
+  unfold finiteWeightedInnerProduct finiteStochasticKernelBackwardAction
+  rw [hExpand, hA, hB, hC, hLeft]
+  ring
+
+
+
+
 /-- Every positive transition between states in the support of a
 finite invariant probability lies on a directed cycle: if a has
 positive invariant mass and a positive transition a → b, then b can
