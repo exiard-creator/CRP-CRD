@@ -1174,14 +1174,14 @@ theorem finiteSpectrumBroadcastGlobalMatrix_twoFragmentJointDiagonal
           simp [g, hx.1]
         · by_cases hts : t = s
           · subst t
-            simp [g, hts, hrs, hx.2]
+            simp [g, Ne.symm hrs, hx.2]
           · simp [g, htr, hts]
       · rw [if_neg hx]
         rcases not_and_or.mp hx with hri | hsj
         · have hz : g r (x r) = 0 := by simp [g, hri]
           rw [Finset.prod_eq_zero (Finset.mem_univ r) hz]
         · have hz : g s (x s) = 0 := by
-            simp [g, hrs, hsj]
+            simp [g, Ne.symm hrs, hsj]
           rw [Finset.prod_eq_zero (Finset.mem_univ s) hz]
     have hfactor (t : R) :
         (∑ a, g t a) =
@@ -1206,7 +1206,7 @@ theorem finiteSpectrumBroadcastGlobalMatrix_twoFragmentJointDiagonal
               ∏ t, (S.record t k).matrix (x t) (x t)
             else 0 := by
               simp only [finiteSpectrumBroadcastGlobalMatrix]
-              rw [← Finset.mul_sum]
+              rw [Finset.mul_sum]
               apply Finset.sum_congr rfl
               intro x hx
               by_cases hcond : x r = i ∧ x s = j <;> simp [hcond]
@@ -1225,7 +1225,34 @@ theorem finiteSpectrumBroadcastGlobalMatrix_twoFragmentJointDiagonal
           ((S.record r k).matrix i i *
             (S.record s k).matrix j j) := by
               congr 1
-              simp [hfactor, hrs]
+              rw [Finset.prod_congr rfl (fun t _ => hfactor t)]
+              have hprod2 :
+                  (∏ t, if t = r then (S.record r k).matrix i i
+                    else if t = s then (S.record s k).matrix j j else 1) =
+                    (S.record r k).matrix i i *
+                      (S.record s k).matrix j j := by
+                rw [← Finset.prod_erase_mul Finset.univ
+                  (fun t => if t = r then (S.record r k).matrix i i
+                    else if t = s then (S.record s k).matrix j j else 1)
+                  (Finset.mem_univ r)]
+                have herase :
+                    (∏ t ∈ Finset.univ.erase r,
+                      if t = r then (S.record r k).matrix i i
+                      else if t = s then (S.record s k).matrix j j else 1) =
+                      (S.record s k).matrix j j := by
+                  have hs_mem : s ∈ Finset.univ.erase r := by
+                    simp [Ne.symm hrs]
+                  rw [Finset.prod_eq_single s]
+                  · simp [Ne.symm hrs]
+                  · intro t ht hts
+                    have htr : t ≠ r := by
+                      simpa using (Finset.mem_erase.mp ht).1
+                    simp [htr, hts]
+                  · intro hnot
+                    exact (hnot hs_mem).elim
+                rw [herase]
+                simp [mul_comm]
+              exact hprod2
       _ = (S.weight k : ℂ) *
           (S.record r k).matrix i i *
           (S.record s k).matrix j j := by ring
