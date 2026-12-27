@@ -703,6 +703,66 @@ theorem finiteGeneralKrausInstrumentEventProbability_eq_zero_iff_forall_eq_zero
     exact h k hk
 
 
+/-- A finite event has strictly positive probability exactly when
+at least one outcome in the event has strictly positive probability.
+Together with the zero-probability characterization, this identifies
+the support of every coarse-grained event directly from its branches.
+
+**Assumptions:** a finite multi-Kraus instrument with its built-in
+Kraus-completeness identity, a finite density input, and an arbitrary
+finite event subset. The proof uses nonnegativity of every outcome
+probability; it assumes neither a nonempty event nor strict positivity
+of all branches. -/
+theorem finiteGeneralKrausInstrumentEventProbability_pos_iff_exists_positive
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (s : Finset κ) (ρ : FiniteGeneralDensityState ι) :
+    0 < (∑ k ∈ s,
+      finiteGeneralKrausInstrumentOutcomeProbability M k ρ) ↔
+    ∃ k ∈ s, 0 < finiteGeneralKrausInstrumentOutcomeProbability M k ρ := by
+  classical
+  have hnonneg :
+      0 ≤ (∑ k ∈ s,
+        finiteGeneralKrausInstrumentOutcomeProbability M k ρ) := by
+    apply Finset.sum_nonneg
+    intro k hk
+    exact finiteGeneralKrausInstrumentOutcomeProbability_nonneg M k ρ
+  constructor
+  · intro hpos
+    by_contra hex
+    have hall :
+        ∀ k ∈ s,
+          finiteGeneralKrausInstrumentOutcomeProbability M k ρ = 0 := by
+      intro k hk
+      have hnot : ¬ 0 < finiteGeneralKrausInstrumentOutcomeProbability M k ρ := by
+        intro hp
+        exact hex ⟨k, hk, hp⟩
+      exact le_antisymm
+        (le_of_not_gt hnot)
+        (finiteGeneralKrausInstrumentOutcomeProbability_nonneg M k ρ)
+    have hzero :=
+      (finiteGeneralKrausInstrumentEventProbability_eq_zero_iff_forall_eq_zero
+        M s ρ).2 hall
+    linarith
+  · rintro ⟨k, hk, hp⟩
+    have hrest :
+        0 ≤
+          (∑ j ∈ s.erase k,
+            finiteGeneralKrausInstrumentOutcomeProbability M j ρ) := by
+      apply Finset.sum_nonneg
+      intro j hj
+      exact finiteGeneralKrausInstrumentOutcomeProbability_nonneg M j ρ
+    have hsum :
+        (∑ j ∈ s,
+          finiteGeneralKrausInstrumentOutcomeProbability M j ρ) =
+        finiteGeneralKrausInstrumentOutcomeProbability M k ρ +
+          (∑ j ∈ s.erase k,
+            finiteGeneralKrausInstrumentOutcomeProbability M j ρ) := by
+      rw [← Finset.add_sum_erase s
+        (fun j => finiteGeneralKrausInstrumentOutcomeProbability M j ρ) hk]
+    rw [hsum]
+    linarith
+
+
 /-- The total finite Kraus operation maps a density matrix to a
 density matrix. -/
 def finiteGeneralKrausInstrumentNonselectiveDensity
