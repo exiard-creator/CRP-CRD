@@ -10398,3 +10398,41 @@ specialization with the paper's explicit positive action scale.
 pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
 full repository builds are pending. No local build or GitHub Actions
 were run.
+
+
+## 有限 skew 結合の implicit-midpoint 更新におけるノルム保存 (2026-12-27)
+
+Added `finiteModeCoupling_implicitMidpoint_preserves_norm_sq` to
+`CRPCRD/FiniteSpectralSectors.lean`. It proves the exact conservation
+law `Σᵢ (xNextᵢ)² = Σᵢ xᵢ²` for one implicit-midpoint step driven by
+a skew-symmetric finite mode-coupling matrix. The step size may be any
+real number, including zero or a negative value. This is a finite
+discrete-time conservation theorem, not a continuous-flow claim.
+
+**Assumptions:** finite real coordinate space `Fin n`; arbitrary real
+skew-symmetric coupling matrix `V`; arbitrary real step size `τ`;
+and an input/output pair satisfying the coordinatewise implicit-midpoint
+update equation. No spectral block decomposition, positivity, or step-size
+restriction is assumed.
+
+**Duplicate check:** grep searched the exact declaration name and
+semantic variants for norm/squared-energy preservation of the finite
+implicit-midpoint update. The existing
+`finiteModeCoupling_implicitMidpoint_resolvent_energy_eq` concerns the
+resolvent expression `z - (τ/2)V(z/2)`, not conservation between an
+input state and an actual implicit-midpoint output. The existing
+`finiteModeCoupling_implicitMidpoint_unique` proves uniqueness only;
+neither states the one-step norm conservation law. No equivalent
+declaration was found.
+
+**UNVERIFIED:** code commit `09825b4` and this audit entry are pushed
+to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full
+repository builds are pending. No local build or GitHub Actions were run.
+
+## 有限重み付きグラフ Schrödinger propagator のユニタリ性 — Muse確認 (2026-12-27)
+
+Muse confirmed code commit `b0bb744`:
+`CRPCRD.FiniteGraphSchrodingerPropagation` passed with exit 0 and
+zero errors, and the full repository build succeeded. Therefore
+`finiteWeightedGraphP123Schrodinger_propagator_unitary` is
+**VERIFIED**. The theorem statement and assumptions are unchanged.
