@@ -1992,7 +1992,7 @@ theorem finiteGeneralKrausInstrumentCompose_fourStage_joint_event_probability_eq
           finiteGeneralKrausInstrumentSelectiveHeisenbergApply M q.1.1
             (finiteGeneralKrausInstrumentSelectiveHeisenbergApply N q.1.2
               (finiteGeneralKrausInstrumentSelectiveHeisenbergApply P q.2
-                (∑ m ∈ v, finiteGeneralKrausInstrumentEffect Q m))))).re := by
+                (∑ m ∈ v, finiteGeneralKrausInstrumentEffect Q m)))))).re := by
   calc
     (∑ q ∈ (s ×ˢ t) ×ˢ u, ∑ m ∈ v,
       finiteGeneralKrausInstrumentOutcomeProbability
