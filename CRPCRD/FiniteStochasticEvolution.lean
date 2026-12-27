@@ -3379,9 +3379,6 @@ theorem finiteStochasticEvolution_invariant_under_finiteKernelConvexCombination
                   ring
 
 
-end CRPCRD.Omnidirectional
-
-
 /-- Stability of invariant probability states under perturbations of a
 finite stochastic kernel. If the reference kernel K has a common
 minorizing measure of mass m > 0, then an invariant state of K and
@@ -3444,7 +3441,7 @@ theorem finiteStochasticKernel_invariantProbability_l1_perturbation_bound
       apply Finset.sum_congr rfl
       intro j hj
       ring
-    rw [heq] at hraw
+    rw [heq]
     simpa [d] using hraw
   have hsecond :
       (∑ i, |(finiteStochasticEvolution K σ).population i -
@@ -3484,3 +3481,5 @@ theorem finiteStochasticKernel_invariantProbability_l1_perturbation_bound
     dsimp [d, e] at hdist ⊢
     nlinarith
   simpa [d, e] using hresult
+
+end CRPCRD.Omnidirectional
