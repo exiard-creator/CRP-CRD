@@ -4079,4 +4079,142 @@ theorem finiteStochasticEvolutionNonautonomousIterate_finiteKernelConvexCombinat
               rw [Finset.prod_range_succ]
               ring
 
+
+
+
+/-- Finite-horizon perturbation stability under arbitrary
+time-dependent one-step L¹ contraction factors. Unlike the
+minorization-specific estimate above, this theorem accepts any
+verified pairwise contraction coefficient q r in [0,1] for the
+reference kernel at each step. The initial discrepancy is multiplied
+by the product of these factors; uniform one-step kernel errors
+accumulate additively.
+
+**Assumptions:** a fixed finite state space; two sequences of finite
+nonnegative column-stochastic kernels K and L; coefficients q r in
+[0,1]; a pairwise L¹ contraction estimate with coefficient q r for
+every pair of probability states under K r; and nonnegative bounds
+δ r on every columnwise L¹ discrepancy between K r and L r. No
+minorization, irreducibility, invariant state, reversibility, or
+time-homogeneity is required. -/
+theorem finiteStochasticEvolutionNonautonomousIterate_l1_general_contraction_perturbation_bound
+    {n : ℕ} (K L : ℕ → FiniteStochasticKernel n)
+    (q δ : ℕ → ℝ)
+    (hq_nonneg : ∀ r, 0 ≤ q r)
+    (hq_le_one : ∀ r, q r ≤ 1)
+    (hδ : ∀ r, 0 ≤ δ r)
+    (hcontract : ∀ r (ρ σ : FiniteProbabilityState n),
+      (∑ i, |(finiteStochasticEvolution (K r) ρ).population i -
+          (finiteStochasticEvolution (K r) σ).population i|) ≤
+        q r * (∑ j, |ρ.population j - σ.population j|))
+    (hcolumn : ∀ r j,
+      (∑ i, |(K r).weight i j - (L r).weight i j|) ≤ δ r)
+    (ρ σ : FiniteProbabilityState n) (m : ℕ) :
+    (∑ i, |(finiteStochasticEvolutionNonautonomousIterate K m ρ).population i -
+        (finiteStochasticEvolutionNonautonomousIterate L m σ).population i|) ≤
+      (∏ r ∈ Finset.range m, q r) *
+          (∑ j, |ρ.population j - σ.population j|) +
+        ∑ r ∈ Finset.range m, δ r := by
+  induction m with
+  | zero =>
+      simp [finiteStochasticEvolutionNonautonomousIterate]
+  | succ m ih =>
+      let τ := finiteStochasticEvolutionNonautonomousIterate K m ρ
+      let υ := finiteStochasticEvolutionNonautonomousIterate L m σ
+      have hweighted :
+          (∑ j, υ.population j *
+            (∑ i, |(K m).weight i j - (L m).weight i j|)) ≤ δ m := by
+        calc
+          (∑ j, υ.population j *
+              (∑ i, |(K m).weight i j - (L m).weight i j|)) ≤
+              ∑ j, υ.population j * δ m := by
+                apply Finset.sum_le_sum
+                intro j hj
+                exact mul_le_mul_of_nonneg_left
+                  (hcolumn m j) (υ.nonneg j)
+          _ = δ m := by
+                rw [← Finset.sum_mul, υ.total_one]
+                ring
+      have hperturb :=
+        finiteStochasticEvolution_l1_perturbation_bound
+          (K m) (L m) υ υ
+      have hsecond :
+          (∑ i, |(finiteStochasticEvolution (K m) υ).population i -
+              (finiteStochasticEvolution (L m) υ).population i|) ≤ δ m := by
+        calc
+          (∑ i, |(finiteStochasticEvolution (K m) υ).population i -
+              (finiteStochasticEvolution (L m) υ).population i|) ≤
+              (∑ j, |υ.population j - υ.population j|) +
+                ∑ j, υ.population j *
+                  (∑ i, |(K m).weight i j - (L m).weight i j|) :=
+            hperturb
+          _ ≤ δ m := by
+            simpa using hweighted
+      have hfirst :
+          (∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+              (finiteStochasticEvolution (K m) υ).population i|) ≤
+            q m * (∑ j, |τ.population j - υ.population j|) :=
+        hcontract m τ υ
+      have htriangle :
+          (∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+              (finiteStochasticEvolution (L m) υ).population i|) ≤
+            (∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+              (finiteStochasticEvolution (K m) υ).population i|) +
+            (∑ i, |(finiteStochasticEvolution (K m) υ).population i -
+              (finiteStochasticEvolution (L m) υ).population i|) := by
+        calc
+          _ ≤ ∑ i,
+              (|(finiteStochasticEvolution (K m) τ).population i -
+                  (finiteStochasticEvolution (K m) υ).population i| +
+                |(finiteStochasticEvolution (K m) υ).population i -
+                  (finiteStochasticEvolution (L m) υ).population i|) := by
+                apply Finset.sum_le_sum
+                intro i hi
+                exact abs_sub_le _ _ _
+          _ = _ := Finset.sum_add_distrib
+      have hsum_nonneg :
+          0 ≤ ∑ r ∈ Finset.range m, δ r :=
+        Finset.sum_nonneg fun r _ => hδ r
+      have hinitial_nonneg :
+          0 ≤ ∑ j, |ρ.population j - σ.population j| :=
+        Finset.sum_nonneg fun j _ => abs_nonneg _
+      have hprod_nonneg :
+          0 ≤ ∏ r ∈ Finset.range m, q r :=
+        Finset.prod_nonneg fun r hr => hq_nonneg r
+      have hscaled :
+          q m *
+              ((∏ r ∈ Finset.range m, q r) *
+                (∑ j, |ρ.population j - σ.population j|) +
+                ∑ r ∈ Finset.range m, δ r) ≤
+            (∏ r ∈ Finset.range (m + 1), q r) *
+                (∑ j, |ρ.population j - σ.population j|) +
+              ∑ r ∈ Finset.range m, δ r := by
+        rw [Finset.prod_range_succ]
+        nlinarith [mul_nonneg (hq_nonneg m) hsum_nonneg,
+          mul_nonneg hprod_nonneg hinitial_nonneg]
+      change
+        (∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+            (finiteStochasticEvolution (L m) υ).population i|) ≤
+          (∏ r ∈ Finset.range (m + 1), q r) *
+              (∑ j, |ρ.population j - σ.population j|) +
+            ∑ r ∈ Finset.range (m + 1), δ r
+      calc
+        (∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+            (finiteStochasticEvolution (L m) υ).population i|) ≤
+            q m * (∑ j, |τ.population j - υ.population j|) + δ m := by
+              exact le_trans htriangle (add_le_add hfirst hsecond)
+        _ ≤ q m *
+              ((∏ r ∈ Finset.range m, q r) *
+                (∑ j, |ρ.population j - σ.population j|) +
+                ∑ r ∈ Finset.range m, δ r) + δ m := by
+              exact add_le_add_right
+                (mul_le_mul_of_nonneg_left ih (hq_nonneg m)) _
+        _ ≤ (∏ r ∈ Finset.range (m + 1), q r) *
+              (∑ j, |ρ.population j - σ.population j|) +
+              ∑ r ∈ Finset.range m, δ r + δ m := by
+              exact add_le_add_right hscaled _
+        _ = _ := by
+              rw [Finset.sum_range_succ]
+              ring
+
 end CRPCRD.Omnidirectional
