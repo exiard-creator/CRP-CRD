@@ -1,3 +1,34 @@
+## 有限不変確率状態の support における正遷移 predecessor の存在 (2026-12-27)
+
+Added
+`finiteStochasticKernel_invariantProbability_positive_has_positive_predecessor`
+to `CRPCRD/FiniteStochasticEvolution.lean`. It proves that every
+coordinate carrying strictly positive stationary mass receives
+positive transition mass from at least one coordinate that itself
+has strictly positive stationary mass. Thus the directed graph
+induced by the positive support has no vertex with zero in-degree.
+
+**Assumptions:** finite state space `Fin n`; a nonnegative
+column-stochastic kernel; an invariant probability state; and one
+target coordinate with positive mass. No irreducibility,
+reversibility, aperiodicity, or global positivity assumption is
+needed. The conclusion concerns only the finite positive support.
+
+**Duplicate check:** inspected all declarations in the complete
+current `FiniteStochasticEvolution.lean` source and checked exact
+and related declaration names for invariant-support predecessors
+and incoming-support existence. Existing results give propagation
+along a specified positive path and a quantitative lower bound for
+each specified edge, but do not assert existence of a positive
+predecessor for every positive-mass target.
+
+**UNVERIFIED:** code commit `b67cd72` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
+full repository builds are pending. No local build or GitHub
+Actions were run.
+
+---
+
 ## 有限 weighted-graph Schrödinger resolvent のシフト恒等式 (2026-12-27)
 
 Added
@@ -26,10 +57,10 @@ and two-shift pairing identities, but no exact solution-level
 resolvent identity expressing the difference as
 `(d - c) R_c y`.
 
-**UNVERIFIED:** code commit `bcb190b` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
-full repository builds are pending. No local build or GitHub
-Actions were run.
+**VERIFIED:** Muse confirmed audit commit `545bcd6`:
+`CRPCRD.FiniteGraphSchrodingerPropagation` passed with exit 0
+and zero errors, and the full repository build succeeded. The
+included code commit `bcb190b` and theorem statement are unchanged.
 
 ---
 
