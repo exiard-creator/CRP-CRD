@@ -1,3 +1,39 @@
+## 不完全な有限 projective Lüders channel の像の可換性 (2026-12-27)
+
+Added
+`finiteProjectiveLudersChannel_output_commutes_with_projectors`
+to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It proves that
+the output of the nonselective projective Lüders channel commutes
+with every projector in the family even when the family is
+incomplete. The existing fixed-point iff theorem requires
+completeness to characterize arbitrary fixed matrices; this new
+direction establishes that every channel output lies in the
+projector commutant without that premise.
+
+**Assumptions:** finite outcome and coordinate types; each projector
+is self-adjoint and idempotent; and distinct projectors satisfy
+ordered-product orthogonality. The input matrix is arbitrary. No
+completeness, positivity, Hermiticity, or trace normalization is
+assumed.
+
+**Duplicate check:** inspected the complete current
+`FiniteGeneralMixedInstrument.lean` and grepped for the exact
+declaration name. GitHub exact-name and semantic searches for
+incomplete-family Lüders-output commutation returned no matches.
+The existing
+`finiteProjectiveLudersChannel_fixed_iff_commutes` assumes
+completeness and characterizes fixed inputs; the new theorem proves
+the image-to-commutant direction under strictly weaker assumptions.
+The declaration is inside `namespace CRPCRD`, after the channel
+definition and the algebraic projector results it uses.
+
+**UNVERIFIED:** implementation commits `5beb0f1` and
+`dfb07e2` are pushed to `main`. Muse's Lean 4.19.0 /
+Mathlib 4.19.0 module and full repository builds are pending.
+No local build or GitHub Actions were run.
+
+---
+
 ## 有限 density mixture の最終重み tail 状態の一意性 (2026-12-27)
 
 Added
