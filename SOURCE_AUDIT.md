@@ -13506,3 +13506,36 @@ definition and after the rank-one positivity helper it uses.
 **UNVERIFIED:** code commit `9ab258e` is pushed to `main`.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
 builds are pending. No local build or GitHub Actions were run.
+
+
+## 二つの異なる fragment の有限 joint diagonal marginal (2026-12-27)
+
+Added `finiteSpectrumBroadcastGlobalMatrix_twoFragmentJointDiagonal`
+to `CRPCRD/FinitePointerSpectrumBroadcast.lean`. After tracing out
+the pointer and all other fragments, the joint diagonal distribution
+of two distinct retained fragments is the classical branch mixture
+of the products of their conditional diagonal distributions. This
+makes explicit that each branch is a product across fragments while
+the shared classical branch label can still induce correlations
+between fragments.
+
+**Assumptions:** finite branch, fragment, and local coordinate types;
+two distinct retained fragments; nonnegative normalized branch
+weights; and trace-one finite mixed record density matrices. No
+purity, rank-one support, or completeness of support projectors is
+required. The theorem concerns the joint diagonal marginal; it does
+not assert that the full off-diagonal two-fragment reduced matrix
+factorizes.
+
+**Duplicate check:** fetched and inspected the complete current
+`FinitePointerSpectrumBroadcast.lean`, grepped for the exact proposed
+declaration name, and found no occurrence. GitHub exact-name search
+also returned no results. Semantic search found the existing
+all-fragment readout consensus and one-fragment partial-trace mixture,
+but no two-distinct-fragment joint diagonal marginal formula. The
+declaration is inside `namespace CRPCRD`, after the global matrix
+definition and one-fragment partial-trace result it builds on.
+
+**UNVERIFIED:** code commit `c705a01` is pushed to
+`main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full
+repository builds are pending. No local build or GitHub Actions were run.
