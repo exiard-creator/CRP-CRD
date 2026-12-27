@@ -54,10 +54,16 @@ remaining eight instruments. The theorem is appended after all
 dependencies, inside `namespace CRPCRD` and the existing
 noncomputable section, outside existing proof blocks.
 
-**UNVERIFIED:** source commit
-`92555f3029cfe1d9888a12bf95e43f6574b6dc0e` is pushed to `main`.
-Muse's Lean 4.19.0 target-module and full-repository builds are pending.
-No GitHub Actions were run.
+**Muse failure and correction:** Muse reported that commit `ce8d9e8` failed in the target module due to synthesized `DecidableEq` composition depth and heartbeat exhaustion. Added theorem-local options immediately before this theorem's doc comment:
+
+```lean
+set_option synthInstance.maxSize 4096 in
+set_option maxHeartbeats 800000 in
+```
+
+Corrected source commit: `e94c767b188a96a864e833d582b21e7d42a3372e`.
+
+**UNVERIFIED:** the targeted options correction is pushed to `main`; Muse's rebuild is pending. No GitHub Actions were run.
 
 ---
 
