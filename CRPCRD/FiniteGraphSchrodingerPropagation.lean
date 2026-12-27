@@ -3989,6 +3989,82 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_green_representation
       simp [hT]
 
 
+/-- Exact resolvent identity for two scalar shifts of the same
+finite weighted-graph Schrödinger operator. If x solves the equation
+at shift c with source f, y solves it at shift d with the same source,
+and z solves the equation at shift c with source y, then
+x = y + (d - c) z. Equivalently, the difference of the two shifted
+solutions is exactly (d - c) times the c-resolvent applied to y.
+
+**Assumptions:** finite vertex type Fin n; the existing symmetric,
+nonnegative weighted graph and fixed real potential; pointwise
+strict positivity of c + Vᵢ, ensuring existence and uniqueness for
+the c-resolvent; and candidate fields x, y, z satisfying the three
+displayed coordinatewise equations. No connectedness or positive
+lower bound on edge weights is needed. The result is finite-
+dimensional and conditional on the supplied d-shift solution y. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_shift_identity
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c d : ℝ) (hdiag : ∀ i : Fin n, 0 < c + G.potential i)
+    (f x y z : Fin n → ℝ)
+    (hx : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i)
+    (hy : ∀ i,
+      d * y i +
+        (G.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction G y i) = f i)
+    (hz : ∀ i,
+      c * z i +
+        (G.potential i * z i +
+          finiteWeightedGraphP123LaplacianAction G z i) = y i) :
+    ∀ i, x i = y i + (d - c) * z i := by
+  let T := finiteWeightedGraphP123SchrodingerOperatorLinearMap G c
+  have hTy : T y = f - (d - c) • y := by
+    funext i
+    change c * y i +
+      (G.potential i * y i +
+        finiteWeightedGraphP123LaplacianAction G y i) =
+      f i - (d - c) * y i
+    linear_combination (hy i)
+  have hTz : T z = y := by
+    funext i
+    exact hz i
+  have hTsum : T (y + (d - c) • z) = f := by
+    calc
+      T (y + (d - c) • z) = T y + T ((d - c) • z) := by
+        rw [map_add]
+      _ = T y + (d - c) • T z := by
+        rw [map_smul]
+      _ = (f - (d - c) • y) + (d - c) • y := by
+        rw [hTy, hTz]
+      _ = f := by
+        ext i
+        simp
+  have hcand : ∀ i,
+      c * (y + (d - c) • z) i +
+        (G.potential i * (y + (d - c) • z) i +
+          finiteWeightedGraphP123LaplacianAction G
+            (y + (d - c) • z) i) = f i := by
+    intro i
+    have hi := congrFun hTsum i
+    change c * (y + (d - c) • z) i +
+      (G.potential i * (y + (d - c) • z) i +
+        finiteWeightedGraphP123LaplacianAction G
+          (y + (d - c) • z) i) = f i
+    exact hi
+  obtain ⟨u, hu, huniq⟩ :=
+    finiteWeightedGraphP123Schrodinger_resolvent_existsUnique
+      G c hdiag f
+  have hxu : x = u := huniq x hx
+  have hcu : y + (d - c) • z = u := huniq (y + (d - c) • z) hcand
+  have hresult : x = y + (d - c) • z := hxu.trans hcu.symm
+  intro i
+  have hi := congrFun hresult i
+  simpa using hi
+
+
 /-- Strict positivity of every Green column for a connected finite
 weighted-graph Schrödinger resolvent. The point source at any chosen
 vertex has a unique solution, and that solution is strictly positive
