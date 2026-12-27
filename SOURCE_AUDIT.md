@@ -1,3 +1,33 @@
+## Sequential finite Kraus instrument joint-event probability as a Born effect pairing (2026-12-27)
+
+Added
+`finiteGeneralKrausInstrumentCompose_joint_event_probability_eq_effectTrace`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. For arbitrary finite
+event subsets at both stages, the sum of sequential joint-outcome
+probabilities equals the Born trace pairing with the first-stage
+selective Heisenberg pullbacks of the second-stage event effect.
+This connects the operator-level two-sided coarse-graining law to
+the actual probability of a coarse-grained sequential event.
+
+**Assumptions:** two finite Kraus instruments satisfying their
+existing completeness identities, a finite density state on the
+common system, and arbitrary finite subsets of both outcome spaces.
+No invertibility or nonzero-probability assumption is required.
+
+**Duplicate check:** exact-name search and semantic search for a
+sequential joint-event probability/effect-trace theorem returned
+no matches. The proof uses the existing single-outcome
+Born-effect trace identity and the verified
+`finiteGeneralKrausInstrumentCompose_effect_joint_coarse_graining`.
+The declaration is appended inside `namespace CRPCRD`, after all
+referenced declarations and outside existing proof blocks.
+
+**UNVERIFIED:** implementation commit pending Muse's Lean 4.19.0 /
+Mathlib 4.19.0 target-module and full-repository builds. No GitHub
+Actions were run.
+
+---
+
 ## Sequential finite Kraus instrument joint-event effect coarse-graining (2026-12-27)
 
 Added
