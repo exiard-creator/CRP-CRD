@@ -1,3 +1,36 @@
+## 有限 density mixture の最終重み tail 状態の一意性 (2026-12-27)
+
+Added
+`finiteDensityWeightedMixture_lastWeight_tail_unique` to
+`CRPCRD/FiniteDensityAffineExtension.lean`. It proves that the
+normalized residual density state in a last-weight binary
+decomposition is uniquely determined by the original weighted
+mixture and the selected component. The proof cancels the strictly
+positive residual coefficient at the matrix-entry level. This
+complements the preceding construction theorem: existence and
+uniqueness of the finite tail state are now both formalized.
+
+**Assumptions:** finite outcome and coordinate types; arbitrary
+finite density states; nonnegative weights summing to one; a selected
+component with weight strictly below one; and two supplied exact
+matrix-level decomposition identities. No commutativity, purity,
+full-rank, or spectral assumption is imposed.
+
+**Duplicate check:** inspected the complete current
+`FiniteDensityAffineExtension.lean` and grepped for the exact
+declaration name; it was absent. GitHub exact-name search returned
+no matches. The preceding
+`finiteDensityWeightedMixture_lastWeight_decomposition` proves
+existence of a tail state, not uniqueness between two candidate
+tails. The declaration is inside `namespace CRPCRD`, after the
+finite weighted-mixture decomposition theorem it uses.
+
+**UNVERIFIED:** code commit `57dd406` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限 density mixture の最終重み分解 (2026-12-27)
 
 Added
