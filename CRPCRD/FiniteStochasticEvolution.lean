@@ -3386,6 +3386,36 @@ def finiteStochasticKernelFiniteConvexCombination
             rw [(K a).column_sum_one j]
       _ = 1 := by simp [hw_sum]
 
+/-- Uniform entrywise minorization is preserved by finite convex
+mixtures, with the minorization constants averaged using the same
+mixture weights.
+
+**Assumptions:** a finite index type of finite nonnegative
+column-stochastic kernels; nonnegative mixture weights summing to one;
+and, for each component kernel a, an entrywise lower bound ε a.
+No positivity of ε a is required for the lower-bound identity itself,
+and no irreducibility, reversibility, or invariant-state assumption
+is imposed. The resulting bound can be used directly in the finite
+minorization-based contraction theorems. -/
+theorem finiteStochasticKernelFiniteConvexCombination_uniformMinorization
+    {α : Type} {n : ℕ} [Fintype α] [DecidableEq α]
+    (K : α → FiniteStochasticKernel n)
+    (w ε : α → ℝ)
+    (hw_nonneg : ∀ a, 0 ≤ w a)
+    (hw_sum : ∑ a, w a = 1)
+    (hminor : ∀ a i j, ε a ≤ (K a).weight i j) :
+    ∀ i j,
+      (∑ a, w a * ε a) ≤
+        (finiteStochasticKernelFiniteConvexCombination
+          w hw_nonneg hw_sum K).weight i j := by
+  intro i j
+  change (∑ a, w a * ε a) ≤
+    ∑ a, w a * (K a).weight i j
+  apply Finset.sum_le_sum
+  intro a ha
+  exact mul_le_mul_of_nonneg_left (hminor a i j) (hw_nonneg a)
+
+
 /-- A common invariant probability state remains invariant under any
 finite convex mixture of a finite family of stochastic kernels.
 
