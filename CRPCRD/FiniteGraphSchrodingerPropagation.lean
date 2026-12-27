@@ -5056,4 +5056,98 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_coercivity_defect_identity
       ring
     _ = _ := by rw [hdiag]
 
+
+/-- Equality characterization for the coercive energy lower bound
+of the finite weighted-graph Schrödinger resolvent. Equality holds
+exactly when both the pointwise diagonal-coercivity defect and every
+weighted edge-difference contribution vanish.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted graph; real shift c and μ; the pointwise
+coercivity bound `μ ≤ c + G.potential i`; and real fields x,f
+satisfying the coordinatewise resolvent equation. No connectedness
+or positive lower bound on edge weights is required. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_coercive_energy_equality_iff_vanishing_defects
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c μ : ℝ)
+    (hcoercive : ∀ i : Fin n, μ ≤ c + G.potential i)
+    (x f : Fin n → ℝ)
+    (hsolve : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i) :
+    (∑ i, f i * x i) = μ * (∑ i, (x i) ^ 2) ↔
+      (∀ i, (c + G.potential i - μ) * (x i) ^ 2 = 0) ∧
+      (∀ i j, G.kappa i j * (x i - x j) ^ 2 = 0) := by
+  have hdiag_nonneg (i : Fin n) :
+      0 ≤ (c + G.potential i - μ) * (x i) ^ 2 :=
+    mul_nonneg (sub_nonneg.mpr (hcoercive i)) (sq_nonneg (x i))
+  have hedge_inner_nonneg (i : Fin n) :
+      0 ≤ ∑ j, G.kappa i j * (x i - x j) ^ 2 :=
+    Finset.sum_nonneg fun j hj =>
+      mul_nonneg (G.kappa_nonneg i j) (sq_nonneg (x i - x j))
+  have hedge_nonneg :
+      0 ≤ ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 :=
+    Finset.sum_nonneg fun i hi => hedge_inner_nonneg i
+  have hdiag_sum_nonneg :
+      0 ≤ ∑ i, (c + G.potential i - μ) * (x i) ^ 2 :=
+    Finset.sum_nonneg fun i hi => hdiag_nonneg i
+  have hid :=
+    finiteWeightedGraphP123Schrodinger_resolvent_coercivity_defect_identity
+      G c μ x f hsolve
+  constructor
+  · intro heq
+    have hpair :
+        (∑ i, f i * x i) - μ * (∑ i, (x i) ^ 2) = 0 := by
+      rw [heq]
+      ring
+    rw [hid] at hpair
+    have hdiag_zero :
+        (∑ i, (c + G.potential i - μ) * (x i) ^ 2) = 0 := by
+      have hhalf :
+          0 ≤ (1 / 2 : ℝ) *
+            ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 :=
+        mul_nonneg (by norm_num) hedge_nonneg
+      linarith
+    have hedge_zero :
+        (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) = 0 := by
+      have hhalf_nonneg :
+          0 ≤ (1 / 2 : ℝ) *
+            ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 :=
+        mul_nonneg (by norm_num) hedge_nonneg
+      linarith
+    have hdiag_each :=
+      (Finset.sum_eq_zero_iff_of_nonneg
+        (fun i hi => hdiag_nonneg i)).mp hdiag_zero
+    have hedge_outer :=
+      (Finset.sum_eq_zero_iff_of_nonneg
+        (fun i hi => hedge_inner_nonneg i)).mp hedge_zero
+    constructor
+    · intro i
+      exact hdiag_each i (Finset.mem_univ i)
+    · intro i j
+      have hinner := hedge_outer i (Finset.mem_univ i)
+      have hterms :=
+        (Finset.sum_eq_zero_iff_of_nonneg
+          (fun j hj =>
+            mul_nonneg (G.kappa_nonneg i j)
+              (sq_nonneg (x i - x j)))).mp hinner
+      exact hterms j (Finset.mem_univ j)
+  · rintro ⟨hdiag_each, hedge_each⟩
+    have hdiag_zero :
+        (∑ i, (c + G.potential i - μ) * (x i) ^ 2) = 0 := by
+      apply Finset.sum_eq_zero
+      intro i hi
+      exact hdiag_each i
+    have hedge_zero :
+        (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) = 0 := by
+      apply Finset.sum_eq_zero
+      intro i hi
+      apply Finset.sum_eq_zero
+      intro j hj
+      exact hedge_each i j
+    have hpair := hid
+    rw [hdiag_zero, hedge_zero] at hpair
+    linarith
+
 end CRPCRD
