@@ -28,11 +28,14 @@ theorem combines those dependencies with the unit-direction
 normalization to establish the converse. The visibility-weighted
 variant is not claimed by this theorem.
 
-**UNVERIFIED:** corrected implementation is pushed to `main` in
-source commit `e29f243f8706ff762de99afc5115b7e8c6c20b10`.
-Muse's Lean 4.19.0 target-module and full-repository builds are
-pending. No `error/error.md` changes and no GitHub Actions were
-used.
+**UNVERIFIED:** the initial implementation was pushed in source
+commit `e29f243f8706ff762de99afc5115b7e8c6c20b10`. Muse identified
+an orphaned documentation comment immediately before this theorem;
+it has been removed in source commit
+`a8e2a89cc996e4e06e8d7e9252ed847bc87179bd`. The theorem statement
+and assumptions are unchanged. Muse's Lean 4.19.0 target-module and
+full-repository builds of the corrected source are pending. No
+`error/error.md` changes and no GitHub Actions were used.
 
 ---
 
