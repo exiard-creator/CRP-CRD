@@ -334,12 +334,13 @@ theorem finiteGeneralPartialTraceRight_hilbertSchmidt_adjoint
   have h := finiteGeneralPartialTraceRight_local_expectation
     (A := A) (D := D) (L := Lᴴ) M
   have hlift :
-      finiteGeneralPartialTraceRight_lift (Lᴴ) =
+      (finiteGeneralPartialTraceRight_lift (Lᴴ) :
+        Matrix (A × D) (A × D) ℂ) =
         (finiteGeneralPartialTraceRight_lift L)ᴴ := by
     ext p q
     by_cases hpq : p.2 = q.2
     · simp [finiteGeneralPartialTraceRight_lift, hpq]
-    · simp [finiteGeneralPartialTraceRight_lift, hpq]
+    · simp [finiteGeneralPartialTraceRight_lift, hpq, Ne.symm hpq]
   rw [hlift] at h
   exact h
 
