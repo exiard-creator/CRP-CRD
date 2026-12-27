@@ -1,3 +1,35 @@
+## 有限 block evolution の二時間区間合成則 (2026-12-27)
+
+Added
+`finiteVectorBlockEvolution_compose_horizons` to
+`CRPCRD/FiniteBlockMemory.lean`. It states that evolving the
+autonomous finite resolved–unresolved block system for N + L steps
+is exactly the same as evolving for N steps and restarting the same
+update from the intermediate state for L further steps. This is a
+trajectory-level composition law, distinct from the already stated
+split-horizon formula for the accumulated resolved-memory term.
+
+**Assumptions:** finite coordinate dimensions r and s; arbitrary real
+square blocks A and D; arbitrary rectangular coupling blocks B and C;
+and an arbitrary initial pair of vectors. No symmetry, positivity,
+contraction, or invertibility assumptions are imposed. The result is
+finite and discrete-time only.
+
+**Duplicate check:** inspected the complete current
+`FiniteBlockMemory.lean` and grepped all declarations for block
+evolution, trajectory composition, semigroup, and split-horizon
+identities. Exact-name search for
+`finiteVectorBlockEvolution_compose_horizons` returned no matches.
+Semantic searches found the memory-only split-horizon theorem and
+variation-of-constants formula, but no composition law for the full
+block trajectory restarted from its intermediate state.
+
+**UNVERIFIED:** code commit `41c651d` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限 projective Lüders channel の Hilbert–Schmidt 最良近似恒等式 (2026-12-27)
 
 Added
@@ -26,9 +58,11 @@ fixed point also returned no equivalent declaration. The existing
 covers only the special case C = 0 and does not state the
 fixed-point best-approximation identity.
 
-**UNVERIFIED:** code commit `ff6c76c` is pushed to `main`.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
-builds are pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed audit commit `1dd6592`:
+`CRPCRD.FiniteGeneralMixedInstrument` passed with exit 0 and zero
+errors, and the full repository build succeeded. The theorem is
+included in that tested revision; its statement and assumptions
+are unchanged.
 
 ---
 
@@ -612,10 +646,10 @@ gives a single-horizon closed sum, and
 constants along the full trajectory; neither states the two-window
 composition law. No equivalent declaration was found.
 
-**UNVERIFIED:** code commit `6cc06ab` and
-this audit entry are pushed to `main`. Muse's Lean 4.19.0 /
-Mathlib 4.19.0 build is pending. No local build or GitHub Actions
-were run.
+**VERIFIED:** Muse confirmed full repository build at audit commit
+`1dd6592` (Lean 4.19.0 / Mathlib 4.19.0, exit 0, zero errors).
+This theorem is included in that tested revision; its statement
+and assumptions are unchanged.
 
 
 
