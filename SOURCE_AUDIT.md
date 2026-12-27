@@ -1,3 +1,33 @@
+## 有限不変確率状態の遷移辺に沿った質量下界 (2026-12-27)
+
+Added
+`finiteStochasticKernel_invariantProbability_edge_mass_lower_bound`
+to `CRPCRD/FiniteStochasticEvolution.lean`. For any source a and
+target b, the invariant mass at b is bounded below by the transition
+weight from a to b multiplied by the invariant mass at a. This is a
+quantitative one-edge estimate, not merely a positivity statement.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+Fin n; an invariant probability state; and arbitrary coordinates
+a and b. No reversibility, irreducibility, connectedness, or strict
+positivity of either coordinate is assumed. This is finite and
+discrete-time only.
+
+**Duplicate check:** inspected the full current
+`FiniteStochasticEvolution.lean`, searched the exact proposed
+declaration name (no match), and searched semantic variants for
+a coordinatewise lower bound on invariant mass from an incoming
+transition edge. Existing results establish positivity propagation
+along positive paths, but do not state this quantitative weighted
+one-edge inequality.
+
+**UNVERIFIED:** code commit `db9b23e` and
+this audit entry are pushed to `main`. Muse's Lean 4.19.0 /
+Mathlib 4.19.0 module and full repository builds are pending.
+No local build or GitHub Actions were run.
+
+---
+
 ## 有限不変確率状態の到達可能 support 閉性 (2026-12-27)
 
 Added
