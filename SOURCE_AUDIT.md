@@ -17267,3 +17267,18 @@ statements are unchanged.
 `ea5e636fb0352f23fe7db3627e8175d3ed262b99` is pushed to `main`.
 Muse's Lean 4.19.0 target-module and full-repository builds are
 pending. No local build or GitHub Actions were run.
+
+
+**Correction (Muse Lean 4.19.0 failure report, 2026-12-28):** the
+initial shear-witness source used the reserved token `λ` as an
+ordinary identifier in the phase-update definition and theorem
+parameter. All occurrences in the new shear-witness section have
+been renamed to the ordinary identifier `lam`, including the
+corresponding documentation references. This is a lexical/parser
+correction only: both theorem statements, assumptions, definitions
+of the update, and proof claims are unchanged.
+
+**UNVERIFIED:** corrected source commit
+`d057e453d80eb099014f1307d2ff4284639c8a02` is pushed to `main`.
+Muse's target-module and full-repository rebuilds are pending.
+No `error/error.md` changes and no GitHub Actions were used.
