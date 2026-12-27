@@ -871,16 +871,16 @@ theorem finiteGeneralPartialTraceRight_discardedKraus_effect
           exact hpartial_sum _
     _ = finiteGeneralPartialTraceRight
         (M * lift (∑ e, (V e)ᴴ * V e)) := by
-          congr 1
-          ext p q
-          rcases p with ⟨a, u⟩
-          rcases q with ⟨b, v⟩
-          by_cases hab : a = b
-          · subst b
-            simp [lift, finiteGeneralPartialTraceRight_discardedLift,
-              Matrix.sum_apply]
-          · simp [lift, finiteGeneralPartialTraceRight_discardedLift,
-              Matrix.sum_apply, hab]
+          have hlift_sum : (∑ e, lift ((V e)ᴴ * V e)) =
+              lift (∑ e, (V e)ᴴ * V e) := by
+            ext ⟨a, u⟩ ⟨b, v⟩
+            by_cases hab : a = b
+            · subst b
+              simp [lift, finiteGeneralPartialTraceRight_discardedLift,
+                Matrix.sum_apply]
+            · simp [lift, finiteGeneralPartialTraceRight_discardedLift,
+                Matrix.sum_apply, hab]
+          rw [hlift_sum]
 
 
 end
