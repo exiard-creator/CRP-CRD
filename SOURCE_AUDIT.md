@@ -1,3 +1,38 @@
+## 有限 weighted-graph Schrödinger resolvent の定量的エネルギー coercivity (2026-12-27)
+
+Added
+`finiteWeightedGraphP123Schrodinger_resolvent_coercive_energy_lower_bound`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. It proves
+`μ * Σᵢ xᵢ² ≤ Σᵢ fᵢ xᵢ`: the source-solution pairing controls the
+squared Euclidean norm with the pointwise coercivity margin μ.
+Unlike strict positivity alone, this gives a quantitative lower
+bound and retains the nonnegative graph Dirichlet contribution
+through the exact resolvent energy identity.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted graph; real shift c and μ with μ > 0;
+`μ ≤ c + G.potential i` at every vertex; and real fields x,f
+satisfying the coordinatewise resolvent equation. No connectedness,
+source sign, or positive lower bound on individual edge weights is
+required. The theorem is conditional on the supplied solution.
+
+**Duplicate check:** grepped the complete current
+`FiniteGraphSchrodingerPropagation.lean` source for the exact
+declaration name; no match existed. GitHub exact-name search returned
+no results. Semantic searches for finite graph resolvent energy
+coercivity and a μ-weighted squared-norm lower bound found the exact
+energy identity and related pointwise estimates, but no theorem
+stating this source-pairing coercivity inequality. The proof is
+placed after its dependency
+`finiteWeightedGraphP123Schrodinger_resolvent_energy_identity`.
+
+**UNVERIFIED:** code commit `ef249b1` is
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module build
+and full repository build are pending. No local build or GitHub
+Actions were run.
+
+---
+
 ## 有限 weighted-graph Schrödinger resolvent の非零ソースに対する狭義正値性 (2026-12-27)
 
 Added
@@ -25,11 +60,11 @@ weighted-graph Schrödinger resolvent strict positivity / positive
 definiteness found the energy identity and nonnegative Laplacian
 energy, but no strict positive source-solution pairing theorem.
 
-**UNVERIFIED:** initial code commit `124e44a` failed Muse's
-module build at line 2603. Applied Muse's exact verified proof
-correction in code commit `97fbbda`. The corrected theorem and full
-repository build are pending Muse verification. No local build or
-GitHub Actions were run.
+**VERIFIED:** Muse confirmed audit commit `815ab96`:
+`CRPCRD.FiniteGraphSchrodingerPropagation` passed with exit 0 and
+zero errors, and the full repository build succeeded. The corrected
+code commit `97fbbda` and this theorem are included in the tested
+revision; the theorem statement and assumptions are unchanged.
 
 ---
 
