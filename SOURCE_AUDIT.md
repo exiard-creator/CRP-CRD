@@ -1,3 +1,35 @@
+## 有限 partial trace の破棄部分系演算子に関する巡回性 (2026-12-27)
+
+Added `finiteGeneralPartialTraceRight_discarded_cyclic` to
+`CRPCRD/FiniteGeneralPartialTrace.lean`. It proves that multiplying
+an arbitrary joint matrix on the left or right by an operator acting
+only on the discarded subsystem gives the same retained partial
+trace. Equivalently, the partial trace of the commutator with any
+discarded-factor operator vanishes. This extends the previously
+formalized unitary-conjugation invariance to arbitrary, not
+necessarily unitary or self-adjoint, operators.
+
+**Assumptions:** finite retained and discarded coordinate types;
+an arbitrary complex matrix U on the discarded factor; and an
+arbitrary joint complex matrix M. No self-adjointness, unitarity,
+positivity, or normalization assumption is required.
+
+**Duplicate check:** inspected and grepped the complete current
+`FiniteGeneralPartialTrace.lean`; the exact proposed declaration
+name had zero occurrences. GitHub exact-name search returned no
+matches. Semantic search found the paper's scalar trace-cyclicity
+discussion but no matrix-valued identity asserting equality of the
+two reduced matrices after left versus right multiplication by an
+arbitrary discarded-factor operator. The theorem is inside
+`namespace CRPCRD`, immediately after the discarded-factor lift
+definition it uses.
+
+**UNVERIFIED:** code commit `5cdab28` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限 partial trace の破棄部分系ユニタリ不変性 (2026-12-27)
 
 Added `finiteGeneralPartialTraceRight_discardedUnitary_invariant`
