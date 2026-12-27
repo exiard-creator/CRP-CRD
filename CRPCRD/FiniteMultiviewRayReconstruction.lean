@@ -2211,6 +2211,117 @@ theorem finiteVisibilityRayObjective_independentlyScaled_mixed_second_difference
     hsmul_right, mul_assoc, mul_left_comm, mul_comm] using h
 
 
+/-- Without transverse coverage or positive definiteness, global
+minimizers of the finite visibility-weighted residual objective are
+still exactly the solutions of the normal equation. The forward
+direction uses nonnegativity of the information quadratic and the
+exact objective increment at an arbitrary real displacement scale;
+the reverse direction is the coverage-free global-minimum theorem.
+
+**Assumptions:** finite `FiniteVisibilityWeightedRayData n` and
+self-adjointness of the assembled information operator. The data
+structure supplies nonnegative visibility weights and positive
+transverse precision. No coverage, global positive-definiteness,
+invertibility, or uniqueness assumption is imposed. -/
+theorem finiteVisibilityRayObjective_minimizer_iff_normal_equation_without_coverage
+    {n : ℕ} (D : FiniteVisibilityWeightedRayData n)
+    (x : Vec3)
+    (hself : ∀ u v,
+      dot3 (finiteVisibilityRayInformation D u) v =
+        dot3 u (finiteVisibilityRayInformation D v)) :
+    (∀ y, finiteVisibilityRayObjective D x ≤
+      finiteVisibilityRayObjective D y) ↔
+      finiteVisibilityRayInformation D x =
+        finiteVisibilityRayRightHandSide D := by
+  constructor
+  · intro hmin
+    have hstationary : ∀ v,
+        dot3
+          (finiteVisibilityRayInformation D x -
+            finiteVisibilityRayRightHandSide D) v = 0 := by
+      intro v
+      let g := dot3
+        (finiteVisibilityRayInformation D x -
+          finiteVisibilityRayRightHandSide D) v
+      let q := dot3 (finiteVisibilityRayInformation D v) v
+      have hq : 0 ≤ q := by
+        simpa [q] using
+          finiteVisibilityRayInformation_quadratic_nonneg D v
+      let t : ℝ := -g / (q + 1)
+      have hden : 0 < q + 1 := by linarith
+      have hinc :=
+        finiteVisibilityRayObjective_increment_exact D x v t hself
+      have hmin' := hmin (x + t • v)
+      have hineq :
+          0 ≤ 2 * t *
+              dot3
+                (finiteVisibilityRayInformation D x -
+                  finiteVisibilityRayRightHandSide D) v +
+            t ^ 2 * dot3 (finiteVisibilityRayInformation D v) v := by
+        linarith [hinc, hmin']
+      have hineq' :
+          0 ≤ 2 * ((-g) / (q + 1)) * g +
+            ((-g) / (q + 1)) ^ 2 * q := by
+        simpa [g, q, t] using hineq
+      have hmul := mul_nonneg hineq' (sq_nonneg (q + 1))
+      have hcancel :
+          (2 * ((-g) / (q + 1)) * g +
+              ((-g) / (q + 1)) ^ 2 * q) * (q + 1) ^ 2 =
+            -g ^ 2 * (q + 2) := by
+        field_simp [ne_of_gt hden]
+        <;> ring
+      rw [hcancel] at hmul
+      have hg : g = 0 := by
+        by_contra hne
+        have hg2 : 0 < g ^ 2 := sq_pos_of_ne_zero hne
+        have hq2 : 0 < q + 2 := by linarith
+        have hprod : 0 < g ^ 2 * (q + 2) := mul_pos hg2 hq2
+        nlinarith
+      simpa [g] using hg
+    have hzz := hstationary
+      (finiteVisibilityRayInformation D x -
+        finiteVisibilityRayRightHandSide D)
+    have h0 :
+        (finiteVisibilityRayInformation D x -
+          finiteVisibilityRayRightHandSide D) 0 = 0 := by
+      have hzz' := hzz
+      simp [dot3] at hzz'
+      nlinarith [
+        sq_nonneg ((finiteVisibilityRayInformation D x -
+          finiteVisibilityRayRightHandSide D) 1),
+        sq_nonneg ((finiteVisibilityRayInformation D x -
+          finiteVisibilityRayRightHandSide D) 2)]
+    have h1 :
+        (finiteVisibilityRayInformation D x -
+          finiteVisibilityRayRightHandSide D) 1 = 0 := by
+      have hzz' := hzz
+      simp [dot3] at hzz'
+      nlinarith [
+        sq_nonneg ((finiteVisibilityRayInformation D x -
+          finiteVisibilityRayRightHandSide D) 0),
+        sq_nonneg ((finiteVisibilityRayInformation D x -
+          finiteVisibilityRayRightHandSide D) 2)]
+    have h2 :
+        (finiteVisibilityRayInformation D x -
+          finiteVisibilityRayRightHandSide D) 2 = 0 := by
+      have hzz' := hzz
+      simp [dot3] at hzz'
+      nlinarith [
+        sq_nonneg ((finiteVisibilityRayInformation D x -
+          finiteVisibilityRayRightHandSide D) 0),
+        sq_nonneg ((finiteVisibilityRayInformation D x -
+          finiteVisibilityRayRightHandSide D) 1)]
+    have hz :
+        finiteVisibilityRayInformation D x -
+          finiteVisibilityRayRightHandSide D = 0 := by
+      ext i
+      fin_cases i <;> simp [h0, h1, h2]
+    exact sub_eq_zero.mp hz
+  · intro hnormal y
+    exact finiteVisibilityRayObjective_global_minimum_without_coverage
+      D x hself hnormal y
+
+
 end
 
 end CRPCRD.Omnidirectional
