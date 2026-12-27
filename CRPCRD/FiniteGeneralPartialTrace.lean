@@ -518,12 +518,14 @@ theorem finiteGeneralPartialTraceRight_discardedKraus_invariant
   have hlift_mul (U W : Matrix D D ℂ) :
       lift U * lift W = lift (U * W) := by
     ext p q
-    by_cases hpq : p.1 = q.1
-    · subst q
+    rcases p with ⟨a, u⟩
+    rcases q with ⟨b, v⟩
+    by_cases hab : a = b
+    · subst b
       simp [lift, finiteGeneralPartialTraceRight_discardedLift,
         Matrix.mul_apply, Fintype.sum_prod_type]
     · simp [lift, finiteGeneralPartialTraceRight_discardedLift,
-        Matrix.mul_apply, hpq, Ne.symm hpq]
+        Matrix.mul_apply, hab, Ne.symm hab, Fintype.sum_prod_type]
   have hcompleteLift :
       (∑ e, lift ((V e)ᴴ * V e)) =
         (1 : Matrix (A × D) (A × D) ℂ) := by
@@ -531,16 +533,24 @@ theorem finiteGeneralPartialTraceRight_discardedKraus_invariant
       (∑ e, lift ((V e)ᴴ * V e)) =
           lift (∑ e, (V e)ᴴ * V e) := by
             ext p q
-            simp [lift, finiteGeneralPartialTraceRight_discardedLift,
-              Matrix.sum_apply, Finset.sum_comm]
+            rcases p with ⟨a, u⟩
+            rcases q with ⟨b, v⟩
+            by_cases hab : a = b
+            · subst b
+              simp [lift, finiteGeneralPartialTraceRight_discardedLift,
+                Matrix.sum_apply]
+            · simp [lift, finiteGeneralPartialTraceRight_discardedLift,
+                Matrix.sum_apply, hab]
       _ = lift (1 : Matrix D D ℂ) := by rw [hV]
       _ = 1 := by
             ext p q
-            by_cases hpq : p.1 = q.1
-            · subst q
+            rcases p with ⟨a, u⟩
+            rcases q with ⟨b, v⟩
+            by_cases hab : a = b
+            · subst b
               simp [lift, finiteGeneralPartialTraceRight_discardedLift]
             · simp [lift, finiteGeneralPartialTraceRight_discardedLift,
-                hpq, Ne.symm hpq]
+                hab]
   have hpartial_sum (F : E → Matrix (A × D) (A × D) ℂ) :
       finiteGeneralPartialTraceRight (∑ e, F e) =
         ∑ e, finiteGeneralPartialTraceRight (F e) := by
