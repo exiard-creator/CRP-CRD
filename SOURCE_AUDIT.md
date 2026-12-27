@@ -1,3 +1,35 @@
+## 有限 weighted-graph Schrödinger Green 核の正定値二次形式 (2026-12-27)
+
+Added `finiteWeightedGraphP123Schrodinger_greenKernel_quadratic_form_pos`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For every
+nonzero real source, the quadratic form of a supplied finite Green
+kernel is strictly positive. This establishes positive definiteness
+of the inverse resolvent, rather than only entrywise positivity.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted graph and real potential; pointwise
+`0 < c + G.potential i`; a family of Green columns satisfying the
+unit point-source resolvent equations; and a nonzero real source.
+No connectedness or uniform positive lower bound on edge weights
+is required. The Green-column family is supplied conditionally.
+
+**Duplicate check:** grepped the complete current
+`FiniteGraphSchrodingerPropagation.lean` before implementation;
+the exact declaration name had zero matches. GitHub exact-name
+search returned no matches. Semantic search found Green-column
+positivity, reciprocity, and arbitrary-source representation, but
+no strict positive-definiteness theorem for the Green quadratic
+form. The proof combines the existing finite Green representation
+with the strict source-solution pairing theorem, and is placed after
+both dependencies inside `namespace CRPCRD`.
+
+**UNVERIFIED:** code commit `a0ed726` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module build
+and full repository build are pending. No local build or GitHub
+Actions were run.
+
+---
+
 ## 有限 projective Lüders channel の正半定値性保存 (2026-12-27)
 
 Added `finiteProjectiveLudersChannel_posSemidef` to
@@ -19,10 +51,10 @@ nonselective map with density-state inputs; this theorem establishes
 positivity for the finite projective Lüders channel on arbitrary
 positive-semidefinite matrices and arbitrary matrix families.
 
-**UNVERIFIED:** code commit `02f15cb` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module build
-and full repository build are pending. No local build or GitHub
-Actions were run.
+**VERIFIED:** Muse confirmed audit commit `a64ea90`:
+`CRPCRD.FiniteGeneralMixedInstrument` passed with exit 0 and zero
+errors, and the full repository build succeeded. This verifies the
+code commit `02f15cb` containing this theorem.
 
 ---
 
