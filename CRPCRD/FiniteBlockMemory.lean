@@ -598,4 +598,31 @@ theorem finiteNonautonomousVectorBlockEvolution_conserved_time_dependent_linear_
           hstep n (finiteNonautonomousVectorBlockEvolution A B C D z₀ n)
         _ = (P 0).mulVec z₀.1 + (Q 0).mulVec z₀.2 := ih
 
+
+/-- The nonautonomous block evolution satisfies the two-time
+composition law: evolving for m steps and then evolving for n more
+steps with the time-shifted coefficient sequence is identical to
+evolving once for m+n steps. This is the finite discrete cocycle
+property of the time-dependent state transition. -/
+theorem finiteNonautonomousVectorBlockEvolution_compose_horizons
+    (A : ℕ → Matrix (Fin r) (Fin r) ℝ)
+    (B : ℕ → Matrix (Fin r) (Fin s) ℝ)
+    (C : ℕ → Matrix (Fin s) (Fin r) ℝ)
+    (D : ℕ → Matrix (Fin s) (Fin s) ℝ)
+    (z₀ : (Fin r → ℝ) × (Fin s → ℝ))
+    (m n : ℕ) :
+    finiteNonautonomousVectorBlockEvolution A B C D z₀ (m + n) =
+      finiteNonautonomousVectorBlockEvolution
+        (fun k => A (m + k))
+        (fun k => B (m + k))
+        (fun k => C (m + k))
+        (fun k => D (m + k))
+        (finiteNonautonomousVectorBlockEvolution A B C D z₀ m) n := by
+  induction n with
+  | zero =>
+      simp [finiteNonautonomousVectorBlockEvolution]
+  | succ n ih =>
+      rw [Nat.add_succ]
+      simp [finiteNonautonomousVectorBlockEvolution, ih]
+
 end CRPCRD.Omnidirectional
