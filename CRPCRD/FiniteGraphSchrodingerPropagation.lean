@@ -3645,6 +3645,95 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_potential_monotone
   exact sub_nonneg.mp (hnonneg i)
 
 
+
+
+/-- Strict comparison under a pointwise increase of the on-site
+potential. With the graph and source fixed, increasing the potential
+strictly at even one vertex strictly decreases the resolvent solution
+at every vertex when the positive-edge graph is connected.
+
+**Assumptions:** finite vertex type; identical symmetric,
+nonnegative edge weights; pointwise ordered potentials with strict
+inequality somewhere; positive total diagonal coefficients for the
+smaller-potential operator; a common nonnegative source that is
+strictly positive somewhere; positive-edge connectedness; and
+candidate solutions of both coordinatewise equations. No uniform
+positive lower bound on edge weights is required. The statement is
+conditional on the two solutions and makes no separate existence
+claim. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_strict_potential_monotone_of_connected
+    {n : ℕ} (G W : FiniteWeightedGraphP123 n)
+    (c : ℝ)
+    (hweights : ∀ i j : Fin n, G.kappa i j = W.kappa i j)
+    (hpotential : ∀ i : Fin n, G.potential i ≤ W.potential i)
+    (hpotentialStrict : ∃ j : Fin n, G.potential j < W.potential j)
+    (hdiag : ∀ i : Fin n, 0 < c + G.potential i)
+    (x y f : Fin n → ℝ)
+    (hf : ∀ i, 0 ≤ f i)
+    (hsource : ∃ j, 0 < f j)
+    (hconnected : ∀ i j,
+      FiniteWeightedGraphP123PositiveConnected G i j)
+    (hx : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i)
+    (hy : ∀ i,
+      c * y i +
+        (W.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction W y i) = f i) :
+    ∀ i, y i < x i := by
+  have hWdiag : ∀ i : Fin n, 0 < c + W.potential i := by
+    intro i
+    linarith [hdiag i, hpotential i]
+  have hypos :=
+    finiteWeightedGraphP123Schrodinger_resolvent_pos_of_connected
+      W c hWdiag y f hf hsource hconnected hy
+  let z : Fin n → ℝ := fun i => x i - y i
+  have haction (i : Fin n) :
+      finiteWeightedGraphP123LaplacianAction G z i =
+        finiteWeightedGraphP123LaplacianAction G x i -
+          finiteWeightedGraphP123LaplacianAction G y i := by
+    simp only [finiteWeightedGraphP123LaplacianAction, z]
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  have hsameL (i : Fin n) :
+      finiteWeightedGraphP123LaplacianAction G y i =
+        finiteWeightedGraphP123LaplacianAction W y i := by
+    simp only [finiteWeightedGraphP123LaplacianAction]
+    apply Finset.sum_congr rfl
+    intro j hj
+    rw [hweights i j]
+  have hzsolve : ∀ i,
+      c * z i +
+        (G.potential i * z i +
+          finiteWeightedGraphP123LaplacianAction G z i) =
+        (W.potential i - G.potential i) * y i := by
+    intro i
+    rw [haction i, hsameL i]
+    dsimp [z]
+    linear_combination hx i - hy i
+  have hsourceNonneg : ∀ i,
+      0 ≤ (W.potential i - G.potential i) * y i := by
+    intro i
+    exact mul_nonneg
+      (sub_nonneg.mpr (hpotential i)) (le_of_lt (hypos i))
+  obtain ⟨j, hj⟩ := hpotentialStrict
+  have hsourceStrict : 0 <
+      (W.potential j - G.potential j) * y j :=
+    mul_pos (by linarith) (hypos j)
+  have hzpos :=
+    finiteWeightedGraphP123Schrodinger_resolvent_pos_of_connected
+      G c hdiag z
+      (fun i => (W.potential i - G.potential i) * y i)
+      hsourceNonneg ⟨j, hsourceStrict⟩ hconnected hzsolve
+  intro i
+  have hi := hzpos i
+  dsimp [z] at hi
+  linarith
+
+
 /-- Joint comparison for the finite weighted-graph Schrödinger
 resolvent. If both the on-site potential and the source are increased
 pointwise, with the larger-potential source nonnegative, then the
