@@ -1,3 +1,32 @@
+## 有限 partial trace の Hilbert–Schmidt 随伴作用素 (2026-12-27)
+
+Added `finiteGeneralPartialTraceRight_hilbertSchmidt_adjoint` to
+`CRPCRD/FiniteGeneralPartialTrace.lean`. It identifies the
+Hilbert–Schmidt adjoint of tracing out a finite subsystem: the
+adjoint operation lifts a retained-system observable to the joint
+system by acting as the identity on the discarded factor. This is
+the finite matrix duality between reduced-state evolution and
+observable pullback.
+
+**Assumptions:** finite retained and discarded coordinate types;
+an arbitrary complex observable and arbitrary joint matrix. No
+positivity, Hermiticity, trace-one, or nonemptiness assumption is
+required.
+
+**Duplicate check:** grepped the complete current
+`FiniteGeneralPartialTrace.lean`; the exact declaration name had
+zero occurrences before insertion. GitHub exact-name and semantic
+searches for the Hilbert–Schmidt adjoint of finite partial trace
+returned no equivalent declaration. The theorem is inside
+`namespace CRPCRD`, after the partial-trace lift and local
+expectation identity on which its proof depends.
+
+**UNVERIFIED:** code commit `dc5e979` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限 weighted-graph Schrödinger resolvent の正辺連結成分上の定量的経路下界 (2026-12-27)
 
 Added
