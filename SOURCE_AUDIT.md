@@ -16718,3 +16718,22 @@ all existing proof blocks.
 **UNVERIFIED:** source commit `6bb459c83abd20bdbdbcaa3a90e4dcc34a113362`
 is pushed to `main`. Muse's Lean 4.19.0 target-module and
 full-repository builds are pending. No GitHub Actions were run.
+
+
+**Correction (Muse failure report, 2026-12-28):** Muse reported that
+the six-stage weighted-composition proof at tested audit commit
+`008beb6` failed around line 1812 due to a missing parenthesis
+and product association. The theorem body from the final
+`(T : Matrix D D ℂ) :` onward was replaced with the requested
+parenthesized grouping
+`(Z j * (Y i * X h)) * (U g * (W f * V e))`, and the
+corresponding nested weighted-effect expression and two-step
+`calc` proof. The theorem statement's assumptions and mathematical
+claim were retained.
+
+**UNVERIFIED:** corrected source commit
+`815c5546f733ae54346ec52cb2a1e1b7569cbb52` is pushed to
+`main`. The complete source file was restored from the preceding
+source commit before applying the targeted replacement. Muse's
+Lean 4.19.0 target-module and full-repository builds are pending.
+No GitHub Actions were run.
