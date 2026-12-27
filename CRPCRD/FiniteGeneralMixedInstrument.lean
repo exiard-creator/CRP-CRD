@@ -774,6 +774,69 @@ theorem finiteProjectiveLudersChannel_fixed_iff_commutes
         rw [Matrix.sum_mul]
       _ = A := by rw [hcomplete, one_mul]
 
+
+
+/-- Finite-family Pythagorean identity for mutually orthogonal
+self-adjoint projections. The sum of the projections acts as the
+orthogonal projection onto the sum of their ranges, and its
+Hilbert--Schmidt energy on an arbitrary matrix is the sum of the
+energies of the individual branches.
+
+**Assumptions:** finite outcome and coordinate types; every projector
+is self-adjoint and idempotent; and distinct projectors have zero
+ordered product. Completeness of the family is not required. The
+input matrix is arbitrary; no positivity, Hermiticity, or trace
+normalization is assumed. This is a finite-dimensional matrix result. -/
+theorem finiteOrthogonalProjectorFamily_hilbertSchmidt_pythagorean
+    (P : κ → Matrix ι ι ℂ) (A : Matrix ι ι ℂ)
+    (hself : ∀ k, (P k)ᴴ = P k)
+    (hidempotent : ∀ k, P k * P k = P k)
+    (horthogonal : ∀ k l, k ≠ l → P k * P l = 0) :
+    Matrix.trace (((∑ k, P k) * A)ᴴ * ((∑ k, P k) * A)) =
+      ∑ k, Matrix.trace ((P k * A)ᴴ * (P k * A)) := by
+  let Q : Matrix ι ι ℂ := ∑ k, P k
+  have hQself : Qᴴ = Q := by
+    simp [Q, Matrix.conjTranspose_sum, hself]
+  have hQidempotent : Q * Q = Q := by
+    calc
+      Q * Q = ∑ k, P k * Q := by
+        simp [Q, Matrix.sum_mul]
+      _ = ∑ k, ∑ l, P k * P l := by
+        simp [Q, Matrix.mul_sum]
+      _ = ∑ k, P k := by
+        apply Finset.sum_congr rfl
+        intro k hk
+        rw [Finset.sum_eq_single k]
+        · exact hidempotent k
+        · intro l hl hlne
+          rw [horthogonal k l (Ne.symm hlne)]
+          simp
+        · simp
+      _ = Q := by rfl
+  have hterm (k : κ) :
+      Matrix.trace ((P k * A)ᴴ * (P k * A)) =
+        Matrix.trace (Aᴴ * P k * A) := by
+    rw [Matrix.conjTranspose_mul, hself k]
+    simp [Matrix.mul_assoc, hidempotent k]
+  calc
+    Matrix.trace ((Q * A)ᴴ * (Q * A)) =
+        Matrix.trace (Aᴴ * Qᴴ * (Q * A)) := by
+          rw [Matrix.conjTranspose_mul]
+          simp [Matrix.mul_assoc]
+    _ = Matrix.trace (Aᴴ * Q * A) := by
+          rw [hQself]
+          congr 1
+          calc
+            Aᴴ * Q * (Q * A) = Aᴴ * (Q * Q) * A := by
+              simp [Matrix.mul_assoc]
+            _ = Aᴴ * Q * A := by rw [hQidempotent]
+    _ = ∑ k, Matrix.trace (Aᴴ * P k * A) := by
+          simp only [Q, Matrix.mul_sum, Matrix.sum_mul, Matrix.trace_sum]
+    _ = ∑ k, Matrix.trace ((P k * A)ᴴ * (P k * A)) := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          exact (hterm k).symm
+
 end
 
 end CRPCRD
