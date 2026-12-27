@@ -1,3 +1,45 @@
+## 非自律有限 block memory 畳み込み表示 — Muse確認 (2026-12-27)
+
+Muse confirmed audit commit `8d505be`: module
+`CRPCRD.FiniteBlockMemory` passed with exit 0 and zero errors,
+and the full repository build succeeded. This verifies the memory
+convolution theorem in code commit `072ae5a`; its statement and
+assumptions are unchanged.
+
+---
+
+## 非自律有限 resolved propagator の二時間 cocycle 則 (2026-12-27)
+
+Added
+`finiteNonautonomousResolvedPropagator_compose_horizons`
+to `CRPCRD/FiniteBlockMemory.lean`. It proves that propagation
+over m steps followed by n further steps equals the later
+time-ordered propagator multiplied on the left of the earlier one.
+The order is significant and no commutativity of the time-dependent
+matrices is assumed.
+
+**Assumptions:** finite coordinate dimension r; an arbitrary
+sequence of real square matrices Aₙ; and natural-number starting
+offset and two horizons. No commutativity, invertibility, symmetry,
+positivity, or stationarity assumption is imposed.
+
+**Duplicate check:** inspected the complete current
+`FiniteBlockMemory.lean` source and confirmed the exact proposed
+declaration was absent. GitHub exact-name and semantic searches
+for the nonautonomous resolved-propagator cocycle law returned no
+matches. The existing full block-state horizon composition theorem
+concerns the coupled resolved/unresolved state evolution; it does
+not state the ordered cocycle identity for the separately defined
+resolved-space propagator. The declaration is inside
+`namespace CRPCRD.Omnidirectional`, immediately after the
+propagator and its finite convolution theorem.
+
+**UNVERIFIED:** code commit `a787f5b` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
 ## 非自律有限 block memory の有限畳み込み表示 (2026-12-27)
 
 Added `finiteNonautonomousVectorResolvedMemory_eq_finite_convolution`
