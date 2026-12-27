@@ -1,3 +1,37 @@
+## 有限部分トレースと保持系 Kraus 操作の intertwining (2026-12-27)
+
+Added
+`finiteGeneralPartialTraceRight_retainedKraus_intertwines` to
+`CRPCRD/FiniteGeneralPartialTrace.lean`. Applying an arbitrary
+finite Kraus family to the retained subsystem before discarding the
+other subsystem gives exactly the same reduced matrix as first
+taking the partial trace and then applying that Kraus family.
+This extends the existing retained-factor bimodule identity from a
+single left/right operator sandwich to a general finite completely
+positive Kraus sum.
+
+**Assumptions:** finite retained, discarded, and Kraus-index types;
+an arbitrary family of complex retained-system Kraus matrices; and
+an arbitrary complex joint matrix. Kraus completeness, positivity,
+Hermiticity, and trace normalization are not assumed.
+
+**Duplicate check:** inspected and grepped the complete current
+`FiniteGeneralPartialTrace.lean`; the exact proposed theorem name
+was absent. GitHub exact-name and semantic searches for retained
+Kraus/partial-trace intertwining returned no matches. The existing
+`finiteGeneralPartialTraceRight_bimodule` handles one operator
+on each side, but does not state the finite Kraus-sum intertwining
+law. The new theorem is inside `namespace CRPCRD`, immediately
+after the retained-factor lift and bimodule theorem it uses.
+
+**UNVERIFIED:** implementation commit
+`81eed05a90c203922fb53696c82f5e9a226a8681` is pushed to
+`main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and
+full-repository builds are pending. No local build or GitHub
+Actions were run.
+
+---
+
 ## 有限 Kraus instrument の結果選択的 Heisenberg 逐次合成則 (2026-12-27)
 
 Added
