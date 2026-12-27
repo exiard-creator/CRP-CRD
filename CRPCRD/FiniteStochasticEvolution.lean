@@ -3855,8 +3855,7 @@ theorem finiteStochasticEvolutionNonautonomousIterate_l1_contraction_perturbatio
         have hprod_nonneg :
             0 ≤ ∏ r ∈ Finset.range m, (1 - ∑ i, ν r i) :=
           Finset.prod_nonneg fun r hr =>
-            Finset.prod_nonneg fun _ _ =>
-              sub_nonneg.mpr (hνmass_le_one r)
+            sub_nonneg.mpr (hνmass_le_one r)
         nlinarith [mul_nonneg (sub_nonneg.mpr (hνmass_le_one m)) hsum_nonneg,
           mul_nonneg (sub_nonneg.mpr (hνmass_le_one m))
             (mul_nonneg hprod_nonneg hinitial_nonneg)]
