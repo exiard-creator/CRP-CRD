@@ -2330,6 +2330,53 @@ theorem finiteVisibilityRayObjective_minimizer_iff_normal_equation_without_cover
     exact finiteVisibilityRayObjective_global_minimum_without_coverage
       D x hself hnormal y
 
+/-- Complete affine description of all minimizers of the finite
+visibility-weighted ray objective. Once one normal-equation solution
+exists, every global minimizer is obtained by adding an element of the
+kernel of the visibility-weighted information operator, and every such
+kernel displacement preserves global minimality.
+
+**Assumptions:** finite `FiniteVisibilityWeightedRayData n`,
+self-adjointness of the assembled information operator, and one
+reference solution of the normal equation. No transverse coverage,
+positive definiteness, invertibility, or uniqueness is assumed. The
+kernel records precisely the directions invisible to the assembled
+finite information operator. -/
+theorem finiteVisibilityRayObjective_minimizers_eq_affine_information_kernel
+    {n : ℕ} (D : FiniteVisibilityWeightedRayData n)
+    (x₀ : Vec3)
+    (hself : ∀ u v,
+      dot3 (finiteVisibilityRayInformation D u) v =
+        dot3 u (finiteVisibilityRayInformation D v))
+    (hbase :
+      finiteVisibilityRayInformation D x₀ =
+        finiteVisibilityRayRightHandSide D) :
+    ∀ x, (∀ y, finiteVisibilityRayObjective D x ≤
+      finiteVisibilityRayObjective D y) ↔
+      x - x₀ ∈ LinearMap.ker (finiteVisibilityRayInformation D) := by
+  intro x
+  have hmin :=
+    finiteVisibilityRayObjective_minimizer_iff_normal_equation_without_coverage
+      D x hself
+  constructor
+  · intro hglobal
+    have hnormal := hmin.mp hglobal
+    change finiteVisibilityRayInformation D (x - x₀) = 0
+    rw [map_sub, hnormal, hbase]
+    simp
+  · intro hkernel
+    change finiteVisibilityRayInformation D (x - x₀) = 0 at hkernel
+    have hdiff :
+        finiteVisibilityRayInformation D x -
+          finiteVisibilityRayInformation D x₀ = 0 := by
+      simpa only [map_sub] using hkernel
+    have hnormal :
+        finiteVisibilityRayInformation D x =
+          finiteVisibilityRayRightHandSide D := by
+      rw [sub_eq_zero.mp hdiff, hbase]
+    exact hmin.mpr hnormal
+
+
 
 end
 
