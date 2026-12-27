@@ -1032,6 +1032,86 @@ theorem finiteMultiviewRayCoverage_of_two_nonparallel
 
 /-- Two positively visible, nonparallel calibrated rays are a
 sufficient geometric condition for visibility-weighted coverage. -/
+/-- Exact finite geometric characterization of transverse coverage:
+the positively weighted ray family covers every nonzero displacement
+if and only if it contains at least one pair of nonparallel ray
+directions with strictly positive weights. The pair need not be
+specified in advance; it may be selected from any finite family.
+
+**Assumptions:** finite calibrated unit ray directions and
+nonnegative correspondence weights. No uniform positive lower bound
+on weights or prescribed pair of views is assumed. This is only the
+finite three-dimensional ray model. -/
+theorem finiteMultiviewRayCoverage_iff_exists_two_nonparallel
+    {n : ℕ} (D : FiniteMultiviewRayData n) :
+    finiteMultiviewRayCoverage D ↔
+      ∃ q₁ q₂ : Fin n,
+        0 < D.weight q₁ ∧
+        0 < D.weight q₂ ∧
+        cross3 (D.direction q₁) (D.direction q₂) ≠ 0 := by
+  constructor
+  · intro hcoverage
+    let e : Vec3 := fun _ => 1
+    have he : e ≠ 0 := by
+      intro hz
+      have hzero := congrFun hz 0
+      norm_num [e] at hzero
+    obtain ⟨q₁, hw₁, _⟩ := hcoverage e he
+    have hr₁ : D.direction q₁ ≠ 0 := by
+      intro hz
+      have hunit := D.direction_unit q₁
+      rw [hz] at hunit
+      norm_num [normSq3, dot3] at hunit
+    obtain ⟨q₂, hw₂, htransverse⟩ :=
+      hcoverage (D.direction q₁) hr₁
+    have hr₂ : D.direction q₂ ≠ 0 := by
+      intro hz
+      have hunit := D.direction_unit q₂
+      rw [hz] at hunit
+      norm_num [normSq3, dot3] at hunit
+    have hnonparallel :
+        cross3 (D.direction q₂) (D.direction q₁) ≠ 0 := by
+      intro hcross
+      obtain ⟨a, hparallel⟩ :=
+        (cross3_eq_zero_iff_parallel
+          (D.direction q₂) (D.direction q₁)).mp hcross
+          |>.resolve_left hr₂
+      have hrr : dot3 (D.direction q₂) (D.direction q₂) = 1 := by
+        simpa [normSq3] using D.direction_unit q₂
+      have hdot :
+          dot3 (D.direction q₂) (a • D.direction q₂) = a := by
+        calc
+          dot3 (D.direction q₂) (a • D.direction q₂) =
+              dot3 (a • D.direction q₂) (D.direction q₂) :=
+                multiview_dot3_comm _ _
+          _ = a * dot3 (D.direction q₂) (D.direction q₂) :=
+                finiteMultiview_dot3_smul_left a
+                  (D.direction q₂) (D.direction q₂)
+          _ = a := by rw [hrr]; ring
+      have hprojection :
+          finiteRayTransverseProjection (D.direction q₂)
+              (a • D.direction q₂) = 0 := by
+        change
+          (a • D.direction q₂) -
+            dot3 (D.direction q₂) (a • D.direction q₂) •
+              D.direction q₂ = 0
+        rw [hdot]
+        ext i
+        simp [Pi.smul_apply]
+      have hzero :
+          finiteRayTransverseProjection
+              (D.direction q₂) (D.direction q₁) = 0 := by
+        rw [hparallel]
+        exact hprojection
+      exact htransverse hzero
+    exact ⟨q₁, q₂, hw₁, hw₂, by
+      intro hz
+      exact hnonparallel (by simpa [cross3_comm] using hz)⟩
+  · rintro ⟨q₁, q₂, hw₁, hw₂, hnonparallel⟩
+    exact finiteMultiviewRayCoverage_of_two_nonparallel
+      D q₁ q₂ hw₁ hw₂ hnonparallel
+
+
 theorem finiteVisibilityRayCoverage_of_two_nonparallel
     {n : ℕ} (D : FiniteVisibilityWeightedRayData n)
     (q₁ q₂ : Fin n)
