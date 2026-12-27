@@ -2922,4 +2922,45 @@ theorem finiteStochasticKernel_invariantProbability_positive_edge_return_path
   linarith
 
 
+/-- Reachability inside the support of a finite invariant probability
+is symmetric: if a positive-mass state can reach another state by a
+finite path of positive transitions, then the latter can also reach
+the former. Consequently, no transient vertex is reachable from the
+stationary support.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+`Fin n`; an invariant finite probability state; a source with
+strictly positive invariant mass; and a finite path of strictly
+positive transition weights from that source. No irreducibility,
+reversibility, aperiodicity, or global positivity is assumed. -/
+theorem finiteStochasticKernel_invariantProbability_positive_support_reachability_symmetric
+    {n : ℕ} (K : FiniteStochasticKernel n)
+    (ρ : FiniteProbabilityState n)
+    (hρ : finiteStochasticEvolution K ρ = ρ)
+    (a b : Fin n)
+    (ha : 0 < ρ.population a)
+    (hab : Relation.ReflTransGen
+      (fun u v : Fin n => 0 < K.weight v u) a b) :
+    Relation.ReflTransGen
+      (fun u v : Fin n => 0 < K.weight v u) b a := by
+  have hsupport : ∀ {v : Fin n},
+      Relation.ReflTransGen
+        (fun u v : Fin n => 0 < K.weight v u) a v →
+      0 < ρ.population v := by
+    intro v hpath
+    induction hpath with
+    | refl => exact ha
+    | @tail u v hprev huv ih =>
+        exact finiteStochasticKernel_invariantProbability_support_closed
+          K ρ hρ u v ih huv
+  induction hab with
+  | refl => exact Relation.ReflTransGen.refl
+  | @tail u v hprev huv ih =>
+      have hu : 0 < ρ.population u := hsupport hprev
+      have hback :=
+        finiteStochasticKernel_invariantProbability_positive_edge_return_path
+          K ρ hρ u v hu huv
+      exact Relation.ReflTransGen.trans hback ih
+
+
 end CRPCRD.Omnidirectional
