@@ -428,12 +428,11 @@ theorem finiteAmplitudeFisherInformation_event_coarseGrain_defect
               dsimp [D, W]
               rw [Finset.sum_add_distrib, Finset.sum_sub_distrib,
                 ← Finset.mul_sum, ← Finset.mul_sum]
-  dsimp [W, D] at *
-  rw [show (∑ i ∈ s, ρ i) = W from rfl,
-      show (∑ i ∈ s, ρ' i) = D from rfl]
-  dsimp [m] at *
-  rw [← hexpand]
-  field_simp [hWne, hD]
+  change
+    (∑ i ∈ s, (ρ' i) ^ 2 / ρ i) - D ^ 2 / W =
+      ∑ i ∈ s, ρ i * (ρ' i / ρ i - m) ^ 2
+  rw [← hexpand, hD]
+  field_simp [hWne]
   <;> ring
 
 
