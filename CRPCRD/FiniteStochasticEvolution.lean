@@ -2399,4 +2399,44 @@ theorem finiteStochasticKernel_invariantProbability_edge_mass_lower_bound
   exact hle
 
 
+/-- Stationary probability mass is conserved on every finite subset
+under one application of a column-stochastic kernel. The mass currently
+in S equals the total incoming mass from all source states, weighted
+by the probability of each source state.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+Fin n; an invariant finite probability state; and an arbitrary
+subset S of Fin n. No reversibility, irreducibility, connectedness,
+or positivity of individual transition weights is assumed. This is
+a finite discrete-time balance identity. -/
+theorem finiteStochasticKernel_invariantProbability_subset_mass_balance
+    {n : ℕ} (K : FiniteStochasticKernel n)
+    (ρ : FiniteProbabilityState n)
+    (hρ : finiteStochasticEvolution K ρ = ρ)
+    (S : Finset (Fin n)) :
+    (∑ b ∈ S, ρ.population b) =
+      ∑ a, ρ.population a * (∑ b ∈ S, K.weight b a) := by
+  have hfixed (b : Fin n) :
+      (∑ a, K.weight b a * ρ.population a) =
+        ρ.population b := by
+    have h := congrArg
+      (fun s : FiniteProbabilityState n => s.population b) hρ
+    simpa only [finiteStochasticEvolution] using h
+  calc
+    (∑ b ∈ S, ρ.population b) =
+        ∑ b ∈ S, ∑ a, K.weight b a * ρ.population a := by
+          apply Finset.sum_congr rfl
+          intro b hb
+          exact (hfixed b).symm
+    _ = ∑ a, ∑ b ∈ S, K.weight b a * ρ.population a := by
+          rw [Finset.sum_comm]
+    _ = ∑ a, ρ.population a * (∑ b ∈ S, K.weight b a) := by
+          apply Finset.sum_congr rfl
+          intro a ha
+          rw [Finset.sum_mul]
+          apply Finset.sum_congr rfl
+          intro b hb
+          ring
+
+
 end CRPCRD.Omnidirectional
