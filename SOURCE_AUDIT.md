@@ -16737,3 +16737,51 @@ claim were retained.
 source commit before applying the targeted replacement. Muse's
 Lean 4.19.0 target-module and full-repository builds are pending.
 No GitHub Actions were run.
+
+
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed that audit
+commit `b7b2a70` builds successfully: target module
+`CRPCRD.FiniteGeneralPartialTrace` exited 0 with zero errors, and
+the full-repository build succeeded. This verifies the corrected
+six-stage weighted-composition theorem from source commit
+`815c5546f733ae54346ec52cb2a1e1b7569cbb52`. No GitHub Actions
+were run.
+
+
+---
+
+## 捨てる部分系への七段階有限 Kraus weighted 効果合成則 (2026-12-28)
+
+Added
+`finiteGeneralPartialTraceRight_discardedKraus_seven_stage_weighted_compose`
+to `CRPCRD/FiniteGeneralPartialTrace.lean`. Seven successive
+finite Kraus families V, W, U, X, Y, Z, Q flatten into the
+chronological product family whose final two stages are grouped as
+`Q k * Z j`. The theorem equates the full weighted effect sum for
+an arbitrary observable T with the seven nested Heisenberg
+pullbacks. It therefore extends the arbitrary-observable weighted
+composition law from six stages to seven.
+
+**Assumptions:** finite discarded coordinate type D and finite
+index types E, F, G, H, I, J, K; arbitrary complex Kraus matrices
+V, W, U, X, Y, Z, Q; and an arbitrary complex observable T.
+No completeness, positivity, Hermiticity, invertibility, or
+normalization assumption is imposed.
+
+**Duplicate check:** exact-name GitHub search for the seven-stage
+declaration returned no matches. Semantic search for a seven-stage
+weighted Kraus composition law on a discarded finite subsystem
+with arbitrary observable also returned no matches. The proof
+applies the existing six-stage weighted composition theorem to the
+composite final family `fun r : K × J => Q r.1 * Z r.2`, then
+expands that family with the existing two-stage weighted
+sequential-composition identity. The theorem is appended after both
+dependencies, inside `namespace CRPCRD` and the existing
+noncomputable section, outside all existing proof blocks. All
+finite index instances are explicit.
+
+**UNVERIFIED:** implementation commit
+`2bb577331c62810a5f250f48c8bfabf889391eaa` and this audit update
+are pushed to `main`. Muse's Lean 4.19.0 target-module and
+full-repository builds are pending. No local build or GitHub
+Actions were run.
