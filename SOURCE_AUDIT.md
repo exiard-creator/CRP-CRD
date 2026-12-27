@@ -1,3 +1,34 @@
+## 有限定常確率系の任意 cut における流量保存則 (2026-12-27)
+
+Added
+`finiteStochasticKernel_invariantProbability_cut_flow_balance`
+to `CRPCRD/FiniteStochasticEvolution.lean`. For every subset S
+of a finite state space, the total stationary probability flow
+from S to its complement equals the total flow from the complement
+into S. This is a boundary-flux conservation identity; transitions
+internal to S cancel.
+
+**Assumptions:** finite state space `Fin n`; a nonnegative
+column-stochastic kernel; an invariant finite probability state;
+and an arbitrary subset S. No reversibility, irreducibility,
+connectedness, or strictly positive transition entries are required.
+The result is finite and discrete-time only.
+
+**Duplicate check:** inspected the complete current
+`FiniteStochasticEvolution.lean` declaration list and searched
+the exact proposed name and semantic variants for stationary cut,
+boundary, incoming, and outgoing flow identities. No equivalent
+declaration was found. The existing subset-mass balance theorem
+gives total incoming mass into S from all sources, but does not
+separate cross-boundary inflow and outflow or assert their equality.
+
+**UNVERIFIED:** code commit `5f85f13` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
+full repository builds are pending. No local build or GitHub
+Actions were run.
+
+---
+
 ## 有限不変確率状態の support における正遷移 predecessor の存在 (2026-12-27)
 
 Added
@@ -22,10 +53,10 @@ along a specified positive path and a quantitative lower bound for
 each specified edge, but do not assert existence of a positive
 predecessor for every positive-mass target.
 
-**UNVERIFIED:** code commit `b67cd72` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
-full repository builds are pending. No local build or GitHub
-Actions were run.
+**VERIFIED:** Muse confirmed audit commit `66acd84`:
+`CRPCRD.FiniteStochasticEvolution` passed with exit 0 and zero
+errors, and the full repository build succeeded. The theorem in
+code commit `b67cd72` is included in the tested revision.
 
 ---
 
