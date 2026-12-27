@@ -1633,8 +1633,8 @@ admits a finite path length m for which
 nonnegative edge weights and fixed real on-site potential;
 0 < c + Vᵢ at every vertex; 0 < ε ≤ κᵢⱼ on every positive edge;
 0 < M and c + Vᵢ + Σⱼ κᵢⱼ ≤ M at every vertex; a nonnegative
-source with f j > 0 at the specified source vertex; positive-edge
-connectivity; and a candidate solution of the coordinatewise
+source with f j > 0 at the specified source vertex; a positive-edge
+path from each target to j; and a candidate solution of the coordinatewise
 Schrödinger equation. No regularity, uniform graph geometry, or
 continuum estimate is asserted. -/
 theorem finiteWeightedGraphP123Schrodinger_resolvent_path_lower_bound
