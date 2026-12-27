@@ -340,6 +340,52 @@ theorem finiteDensityWeightedMixture_lastWeight_decomposition
   have hcomp : 1 - (1 - w k) = w k := by ring
   rw [← hcdef, hcomp, hsplit, ← htailMatrix]
 
+
+/-- The normalized tail state in a last-weight decomposition is unique.
+
+If two density states give the same decomposition of a fixed finite
+weighted mixture at the same selected component, then their matrices
+coincide. The positive residual weight makes cancellation possible.
+
+**Assumptions:** finite outcome and coordinate types; arbitrary
+density states; nonnegative normalized weights; a selected component
+with weight strictly below one; and two supplied matrix-level
+decomposition identities. No commutativity, purity, or spectral
+assumption is imposed. -/
+theorem finiteDensityWeightedMixture_lastWeight_tail_unique
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (w : κ → ℝ) (ρ : κ → FiniteGeneralDensityState ι)
+    (hw : ∀ i, 0 ≤ w i) (hsum : ∑ i, w i = 1)
+    (k : κ) (σ τ : FiniteGeneralDensityState ι)
+    (hlt : w k < 1)
+    (hσ :
+      (finiteDensityWeightedMixture w ρ hw hsum).matrix =
+        (finiteDensityConvexMix σ (ρ k) (1 - w k)
+          (by linarith [hw k]) (by linarith [hw k])).matrix)
+    (hτ :
+      (finiteDensityWeightedMixture w ρ hw hsum).matrix =
+        (finiteDensityConvexMix τ (ρ k) (1 - w k)
+          (by linarith [hw k]) (by linarith [hw k])).matrix) :
+    σ = τ := by
+  have hmix :
+      (finiteDensityConvexMix σ (ρ k) (1 - w k)
+        (by linarith [hw k]) (by linarith [hw k])).matrix =
+      (finiteDensityConvexMix τ (ρ k) (1 - w k)
+        (by linarith [hw k]) (by linarith [hw k])).matrix :=
+    hσ.symm.trans hτ
+  apply FiniteGeneralDensityState.ext
+  ext i j
+  have hentry := congrArg (fun M : Matrix ι ι ℂ => M i j) hmix
+  simp only [finiteDensityConvexMix, Matrix.add_apply,
+    Matrix.smul_apply] at hentry
+  have hc : ((1 - w k : ℝ) : ℂ) ≠ 0 := by
+    exact_mod_cast (sub_ne_zero.mpr (ne_of_lt hlt))
+  have hcancel :
+      ((1 - w k : ℝ) : ℂ) * σ.matrix i j =
+        ((1 - w k : ℝ) : ℂ) * τ.matrix i j := by
+    linear_combination hentry
+  exact mul_left_cancel₀ hc hcancel
+
 end
 
 end CRPCRD
