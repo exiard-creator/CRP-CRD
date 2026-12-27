@@ -1,3 +1,35 @@
+## Sequential finite Kraus instrument effects compose contravariantly (2026-12-27)
+
+Added `finiteGeneralKrausInstrumentCompose_effect` to
+`CRPCRD/FiniteGeneralKrausInstrument.lean`. The effect associated
+with a paired outcome `(k,j)) of the sequential composite is exactly
+the first instrument's outcome-selective Heisenberg image of the
+second instrument's effect. This gives an operator-level
+characterization of the effective POVM for sequential measurement,
+complementing the existing state-update and probability chain rules.
+
+**Assumptions:** finite system, outcome, and Kraus-index types for
+both instruments, with the completeness identities required by the
+finite instrument structures. No input state, positivity,
+Hermiticity, or probability-normalization premise is used in the
+effect identity.
+
+**Duplicate check:** searched the repository for the exact proposed
+name and related sequential-effect composition names; no matches
+were returned. Existing results establish Schrödinger and
+Heisenberg map composition and sequential probability chain/marginal
+rules, but do not explicitly identify the composite paired-outcome
+effect as the pulled-back second-stage effect. The declaration is
+placed after the selective Heisenberg composition theorem it uses,
+at the end of the same `namespace CRPCRD` file.
+
+**UNVERIFIED:** implementation commit
+`33b601abc0a9462298c836166a55ade6ee9f7ce8` is pushed to `main`.
+Muse's target-module and full-repository Lean 4.19.0 / Mathlib 4.19.0
+builds are pending. No GitHub Actions were run.
+
+---
+
 ## Selective Heisenberg amplification maps identity to the selected effect (2026-12-27)
 
 Added `finiteGeneralKrausInstrumentSelectiveHeisenbergAmplification_one`
