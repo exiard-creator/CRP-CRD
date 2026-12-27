@@ -3020,6 +3020,7 @@ theorem finiteGeneralKrausInstrumentSequentialOutcomeProbability_sevenStage_chai
           rw [hinner]
 
 
+set_option synthInstance.maxSize 2048 in
 /-- Eight-stage conditional outcome-probability chain rule for finite
 Kraus instruments. The probability of eight selected sequential
 outcomes factors into the eight chronological conditional
@@ -3123,7 +3124,7 @@ theorem finiteGeneralKrausInstrumentSequentialOutcomeProbability_eightStage_chai
                           (finiteGeneralKrausInstrumentConditionalDensity Q m
                             (finiteGeneralKrausInstrumentConditionalDensity P l
                               (finiteGeneralKrausInstrumentConditionalDensity N j
-                                (finiteGeneralKrausInstrumentConditionalDensity M k state hp) hq) hr) hs) ht) hu) hv))))))) := by
+                                (finiteGeneralKrausInstrumentConditionalDensity M k state hp) hq) hr) hs) ht) hu) hv)))))) := by
   have houter :=
     finiteGeneralKrausInstrumentSequentialOutcomeProbability_chain
       M (finiteGeneralKrausInstrumentCompose N
@@ -3195,8 +3196,9 @@ theorem finiteGeneralKrausInstrumentSequentialOutcomeProbability_eightStage_chai
                           (finiteGeneralKrausInstrumentConditionalDensity Q m
                             (finiteGeneralKrausInstrumentConditionalDensity P l
                               (finiteGeneralKrausInstrumentConditionalDensity N j
-                                (finiteGeneralKrausInstrumentConditionalDensity M k state hp) hq) hr) hs) ht) hu) hv))))))) := by
+                                (finiteGeneralKrausInstrumentConditionalDensity M k state hp) hq) hr) hs) ht) hu) hv)))))) := by
           rw [hinner]
+          ring
 
 
 
