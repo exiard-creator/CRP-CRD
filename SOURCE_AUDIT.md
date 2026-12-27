@@ -13167,6 +13167,35 @@ possibly noncommuting matrix POVM was found. The new theorem is
 inside `namespace CRPCRD`, after the event readout and total
 readout-sum results it uses.
 
-**UNVERIFIED:** code commit `4714467` is pushed to `main`.
+**VERIFIED:** Muse confirmed corrected code commit `a9e6f0a`:
+`CRPCRD.FiniteGeneralQuantumMeasurement` passed with exit 0 and
+zero errors, and the full repository build succeeded.
+
+
+## 一般有限 POVM の任意イベント補効果の正半定値性 (2026-12-27)
+
+Added `finiteGeneralPOVM_eventEffect_complement_positive` to
+`CRPCRD/FiniteGeneralQuantumMeasurement.lean`. It proves that the
+complement of the effect obtained by coarse-graining any finite
+outcome event is positive semidefinite. Together with the event
+effect positivity theorem, every event effect is therefore bounded
+between zero and the identity as an operator, not merely at the
+level of a selected input vector.
+
+**Assumptions:** finite coordinate and outcome types; positive
+semidefinite effects whose total sum is the identity; and an
+arbitrary finite event. No commutativity, rank, or spectral
+assumption is imposed.
+
+**Duplicate check:** inspected the complete current
+`FiniteGeneralQuantumMeasurement.lean` and searched the exact
+proposed declaration name in the repository. GitHub exact-name and
+semantic searches found no equivalent complement-positivity theorem
+for a general, possibly noncommuting matrix POVM. The existing
+single-outcome complement theorem does not cover arbitrary event
+sums. The theorem is inside `namespace CRPCRD`, after the event
+effect and its positivity theorem.
+
+**UNVERIFIED:** code commit `85678c6` is pushed to `main`.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
 builds are pending. No local build or GitHub Actions were run.
