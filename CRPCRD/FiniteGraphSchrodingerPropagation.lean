@@ -5664,4 +5664,73 @@ theorem finiteWeightedGraphP123Laplacian_complete_spectral_gap
       _ ≤ (1 / 2 : ℝ) *
           (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) := by
             exact mul_le_mul_of_nonneg_left hedge (by norm_num)
+
+/-- Joint shift-and-potential resolvent pairing identity for finite
+weighted-graph Schrödinger operators. When the two equations use the
+same edge couplings but different scalar shifts and on-site
+potentials, the difference of their source-solution pairings is the
+sum of both perturbations weighted by the product of the solutions.
+
+**Assumptions:** a finite vertex type; two weighted graphs with
+identical edge coefficients; arbitrary real shifts and potentials;
+and arbitrary candidate solutions satisfying the two displayed
+resolvent equations. No positivity, connectedness, coercivity,
+invertibility, or existence assumption is needed beyond those
+solutions. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_two_potential_shift_pairing
+    {n : ℕ} (G W : FiniteWeightedGraphP123 n) (c d : ℝ)
+    (hweights : ∀ i j : Fin n, G.kappa i j = W.kappa i j)
+    (f g x y : Fin n → ℝ)
+    (hx : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i)
+    (hy : ∀ i,
+      d * y i +
+        (W.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction W y i) = g i) :
+    (∑ i, y i * f i) =
+      (∑ i, x i * g i) +
+        ∑ i, ((c - d) + (G.potential i - W.potential i)) * x i * y i := by
+  have hsameL (i : Fin n) :
+      finiteWeightedGraphP123LaplacianAction G y i =
+        finiteWeightedGraphP123LaplacianAction W y i := by
+    simp only [finiteWeightedGraphP123LaplacianAction]
+    apply Finset.sum_congr rfl
+    intro j hj
+    rw [hweights i j]
+  have hyG : ∀ i,
+      c * y i +
+        (G.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction G y i) =
+        g i + ((c - d) +
+          (G.potential i - W.potential i)) * y i := by
+    intro i
+    rw [hsameL i]
+    linarith [hy i]
+  have hrec :=
+    finiteWeightedGraphP123Schrodinger_resolvent_reciprocity
+      G c f
+      (fun i => g i + ((c - d) +
+        (G.potential i - W.potential i)) * y i)
+      x y hx hyG
+  calc
+    (∑ i, y i * f i) =
+        ∑ i, x i * (g i + ((c - d) +
+          (G.potential i - W.potential i)) * y i) := hrec
+    _ = ∑ i, (x i * g i +
+          x i * (((c - d) +
+            (G.potential i - W.potential i)) * y i)) := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      ring
+    _ = (∑ i, x i * g i) +
+          ∑ i, ((c - d) +
+            (G.potential i - W.potential i)) * x i * y i := by
+      rw [Finset.sum_add_distrib]
+      congr 1
+      apply Finset.sum_congr rfl
+      intro i hi
+      ring
+
 end CRPCRD
