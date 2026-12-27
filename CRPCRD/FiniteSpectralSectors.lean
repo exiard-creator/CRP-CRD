@@ -1910,10 +1910,6 @@ theorem finiteDiagonalSchrodingerEvolution_hasDerivAt
     simp [finiteDiagonalSchrodingerEvolution] <;> ring
 
 
-end CRPCRD.Omnidirectional
-
-
-
 /-- Additive-time composition law for the finite diagonal
 Schrödinger evolution. Evolving an arbitrary amplitude family by
 complex time w and then by complex time z is exactly one evolution
@@ -1946,3 +1942,6 @@ theorem finiteDiagonalSchrodingerEvolution_add
         ((z + w) * (-Complex.I * (eigenvalue i : ℂ))) * f i := by
           congr 1
           ring
+
+
+end CRPCRD.Omnidirectional
