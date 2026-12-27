@@ -8955,13 +8955,13 @@ This formalizes invariance for the concrete finite even-qubit componentwise acti
 2. **§16 有限次元テンソル積・射影・CHSH の補完**
    - Theorem 16.1 の代数テンソル積の普遍性、純テンソル上の内積因子化、線形拡張の一意性は既存有限座標形式化がある。有限次元での座標同値・基底独立性を補強できる。
    - Proposition 16.3 の有限個の直交射影について、積が零であることと像の直交性、射影和の Pythagoras 恒等式を一般有限行列で補完できる。
-   - **今回追加（未検証）：** `FiniteProjectorRangeOrthogonality.lean` の `finiteCoordinateProjector_finite_coarse_graining_comp_member` は、有限個の自己共役冪等射影が相異なる添字間で積ゼロを満たすとき、選択部分族の和射影が各選択射影を合成でそのまま保持することを示す。有限添字・有限複素座標、相互直交、選択添字の所属を仮定し、完全性・状態正規化は不要。コード修正 commit `a1d8f38`（367行の有限和の適用簡約を修正）。Muse の Lean ビルド確認待ち。
+   - **検証済み：** `FiniteProjectorRangeOrthogonality.lean` の `finiteCoordinateProjector_finite_coarse_graining_comp_member` は、有限個の自己共役冪等射影が相異なる添字間で積ゼロを満たすとき、選択部分族の和射影が各選択射影を合成でそのまま保持することを示す。有限添字・有限複素座標、相互直交、選択添字の所属を仮定し、完全性・状態正規化は不要。修正コード commit `a1d8f38`。Muse は監査 commit `058971a` について対象モジュール成功（exit 0、エラー0）と全体ビルド成功を確認。
    - Theorem 16.7 の一般量子 CHSH 上界は、まず有限次元複素行列で自己共役 involution、作用素ノルム、交換子ノルムを接続する。現行の一般 C*-代数証明とは区別し、有限行列の具体スペクトル・ノルム証明を独立に行う。
 
 3. **§8 有限一般測定の残り**
    - Theorem 8.17：有限密度行列のスペクトル凸分解と線形拡張付き読出しはある。残りは「密度行列上のアフィン関数」だけから Hermitian 行列への実線形拡張を構成し、複素線形化・トレース対との一意性につなぐこと。有限凸集合／Hermitian 行列空間の線形代数で進められる。
    - Corollary 8.18 / Theorem 8.19 / Proposition 8.20：有限 POVM・Kraus・CP・選択／非選択 instrument・有限次元 Naimark の大部分は実装済み。対角特例との完全な同値、全ての仮定のもとでの合成・圧縮等式を最終照合する余地がある。無限次元への拡張はここに含めない。
-   - Propositions 8.21, 8.28–8.29：有限純粋分岐と有限 fragment は実装済み。任意有限混合密度の全体テンソル積状態について、局所直交支持から全体 positivity・trace-one・部分トレース後の spectrum-broadcast 形を導くことは有限行列の仕事として残る。既存の `FinitePointerSpectrumBroadcast` の仮定付き局所定理を、全体状態構成へ接続する。
+   - Propositions 8.21, 8.28–8.29：有限純粋分岐と有限 fragment は実装済み。全体 pointer × fragment 行列の positivity・trace-one と pointer marginal は実装済み。今回 `finiteSpectrumBroadcastGlobalMatrix_fragmentPartialTrace_eq_mixture` を追加し、pointer と他 fragment を部分トレースした任意の一 fragment の reduced density matrix が、枝重み付き条件付き mixed-record の混合になることを示した。残りは複数 fragment の同時部分トレース・相関構造を一般形で整理すること。
    - Proposition 8.23：有限非退化積結合の対角性、rank-one 分類、有限行列指数のブロック表示は追加済み。条件付き環境識別を含む各結論の仮定・同値を一つの有限行列定理パッケージに整理できる。
 
 4. **§12・§13・§20 の有限代数補完**
@@ -13399,3 +13399,36 @@ the iff characterization of equality. The new theorem is inside
 Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
 builds are pending. No local build or GitHub Actions were run.
 
+
+
+---
+
+## 有限混合 spectrum-broadcast 状態の一 fragment 部分トレース (2026-12-27)
+
+Added `finiteSpectrumBroadcastGlobalMatrix_fragmentPartialTrace` and
+`finiteSpectrumBroadcastGlobalMatrix_fragmentPartialTrace_eq_mixture`
+to `CRPCRD/FinitePointerSpectrumBroadcast.lean`. The new theorem
+traces out the pointer and all other fragments from the global
+pointer–fragment matrix and proves that the retained fragment is
+exactly the branch-weighted mixture of its conditional mixed record
+states. The sum fixes the retained row coordinate and sums every
+discarded coordinate once.
+
+**Assumptions:** finite pointer, fragment, and local coordinate types;
+the existing normalized nonnegative branch weights; and finite
+trace-one mixed record density matrices. The support-projector
+orthogonality fields are not needed for this marginal identity. No
+purity or rank-one assumption is made.
+
+**Duplicate check:** inspected the complete current
+`FinitePointerSpectrumBroadcast.lean`; the exact declaration name
+was absent. Repository exact-name search returned no matches.
+Semantic searches found the existing global trace-one, pointer
+marginal, and joint-readout consensus results, but no one-fragment
+partial-trace identity recovering the weighted mixed-record state.
+The declarations are inside `namespace CRPCRD`, after the global
+matrix construction they use.
+
+**UNVERIFIED:** code commit `6d9b949` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
