@@ -4608,17 +4608,21 @@ theorem finiteWeightedGraphP123Schrodinger_greenKernel_four_layer_composition
         (∑ m, outer j m *
           (∑ l, ∑ k,
             greenE m l * greenD l k * greenC k i)) := by
-          rw [← Finset.mul_sum]
-          congr 1
+          rw [Finset.mul_sum]
           apply Finset.sum_congr rfl
           intro m hm
           ring
     _ = (d - c) * (∑ m, ∑ l, ∑ k,
           outer j m * greenE m l * greenD l k * greenC k i) := by
           congr 1
-          rw [Finset.mul_sum]
           apply Finset.sum_congr rfl
           intro m hm
+          rw [Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro l hl
+          rw [Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro k hk
           ring
 
 /-- Strict positivity of every Green column for a connected finite
