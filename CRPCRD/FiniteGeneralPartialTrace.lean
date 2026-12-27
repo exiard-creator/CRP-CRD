@@ -256,6 +256,34 @@ def finiteGeneralPartialTraceRight_discardedLift
     (U : Matrix D D ℂ) : Matrix (A × D) (A × D) ℂ :=
   fun p q => if p.1 = q.1 then U p.2 q.2 else 0
 
+/-- Cyclicity of the finite partial trace on the discarded factor.
+Multiplication on the left or right by an operator acting only on the
+discarded subsystem gives the same reduced matrix. Equivalently, the
+partial trace of the commutator with such an operator is zero.
+
+**Assumptions:** finite retained and discarded coordinate types; an
+arbitrary complex matrix U on the discarded factor; and an arbitrary
+joint complex matrix M. No self-adjointness, unitarity, positivity,
+or normalization assumption is required. -/
+theorem finiteGeneralPartialTraceRight_discarded_cyclic
+    (U : Matrix D D ℂ) (M : Matrix (A × D) (A × D) ℂ) :
+    finiteGeneralPartialTraceRight
+        (finiteGeneralPartialTraceRight_discardedLift U * M) =
+      finiteGeneralPartialTraceRight
+        (M * finiteGeneralPartialTraceRight_discardedLift U) := by
+  ext a b
+  simp only [finiteGeneralPartialTraceRight, Matrix.mul_apply,
+    finiteGeneralPartialTraceRight_discardedLift]
+  simp_rw [Fintype.sum_prod_type]
+  simp only [Finset.sum_ite_eq, Finset.sum_ite_eq',
+    Finset.mem_univ, ↓reduceIte, mul_zero, zero_mul]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro z _
+  apply Finset.sum_congr rfl
+  intro v _
+  ring
+
 /-- A unitary change of coordinates on the discarded subsystem does not
 change the partial trace. This is stronger than invariance under a
 permutation of discarded coordinates: arbitrary finite unitary mixing
