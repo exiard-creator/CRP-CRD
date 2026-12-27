@@ -10156,3 +10156,40 @@ neither states the residual orthogonality conclusion.
 to `main`. The new theorem has not yet been checked by Muse's
 Lean 4.19.0 / Mathlib 4.19.0 build. No local build or GitHub
 Actions were run.
+
+
+## 有限 projective Lüders channel の固定点可換性判定 (2026-12-27)
+
+Muse confirmed code commit `ff162ff`: module
+`CRPCRD.FiniteGeneralMixedInstrument` passed with exit 0 and zero
+errors, and the full repository build succeeded. Therefore
+`finiteProjectiveLudersChannel_hilbertSchmidt_residual_orthogonal`
+is **VERIFIED**; its statement and assumptions are unchanged.
+
+Added `finiteProjectiveLudersChannel_fixed_iff_commutes` to
+`CRPCRD/FiniteGeneralMixedInstrument.lean`. For a complete finite
+orthogonal projective family, it characterizes fixed points of the
+nonselective Lüders channel exactly as matrices commuting with every
+projector. This identifies the full fixed-point algebra, not merely
+the idempotence of the channel.
+
+**Assumptions:** finite outcome and coordinate types; every
+projector is self-adjoint and idempotent; distinct projectors have
+zero ordered product; and completeness `∑ k, P k = 1`. The input
+matrix is arbitrary: no positivity, Hermiticity, or trace
+normalization is assumed. The result is finite-dimensional only.
+
+**Duplicate check:** searched the exact proposed declaration name
+and semantic variants for fixed-point characterization of the
+finite projective Lüders channel by commutation with each projector.
+No equivalent declaration was found. The existing
+`finiteProjectiveLudersChannel_idempotent`,
+`finiteProjectiveLudersChannel_hilbertSchmidt_selfAdjoint`, and
+`finiteProjectiveLudersChannel_hilbertSchmidt_residual_orthogonal`
+establish idempotence, trace-pairing self-adjointness, and residual
+orthogonality, respectively, but none characterizes all fixed
+points as the commutant under completeness.
+
+**UNVERIFIED:** code commit `13b0422` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+build are pending. No local build or GitHub Actions were run.
