@@ -1,3 +1,45 @@
+## 非自律有限 nonlinear memory の時変誤差伝播核による明示評価 (2026-12-27)
+
+Added
+`finiteNonlinearUnresolved_varying_coefficients_error_bound_explicit`
+to `CRPCRD/FiniteNonlinearMemory.lean`, together with
+`finiteNonlinearUnresolvedPropagator` and the exact identity
+`finiteNonlinearUnresolvedErrorEnvelope_eq_propagator_sum`.
+The recursive nonautonomous error envelope is now expressed as a
+finite variation-of-constants sum: the initial discrepancy is
+transported through every later coefficient, while each input
+perturbation is weighted only by the suffix propagator after its
+injection time. This makes the time-local influence of each
+perturbation explicit, rather than leaving it inside a recursive
+envelope.
+
+**Assumptions:** finite natural-number horizon; real time-varying
+linear coefficients; nonnegative stepwise Lipschitz constants and
+input-error bounds; an initial discrepancy bound; and the existing
+separate Lipschitz estimate for the nonlinear term. No uniform
+contraction or stationarity assumption is required.
+
+**Duplicate check:** inspected the complete current
+`FiniteNonlinearMemory.lean` source; the exact proposed theorem
+name and propagator representation were absent. GitHub exact-name
+search for
+`finiteNonlinearUnresolvedErrorEnvelope_eq_propagator_sum`
+returned no matches. The existing
+`finiteNonlinearUnresolved_varying_coefficients_error_bound`
+only bounds the discrepancy by the recursively defined envelope;
+it does not expand that envelope into the explicit suffix-product
+sum. The new declarations are inside
+`namespace CRPCRD.Omnidirectional`, after the varying-coefficient
+error-envelope definition and theorem they use.
+
+**UNVERIFIED:** code commit
+`3c36240af3b76958bde60ed558daef6842c57a2f` is pushed to
+`main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and
+full-repository builds are pending. No local build or GitHub
+Actions were run.
+
+---
+
 ## 有限 multiview 情報作用素の非退化性と transverse coverage の同値 (2026-12-27)
 
 Added `finiteMultiviewRayInformation_positiveDefinite_iff_coverage`
@@ -24,11 +66,10 @@ weighted multiview information operator. The new result is placed
 inside `namespace CRPCRD`, after the quadratic-form identity and
 the one-way positivity theorem it uses.
 
-**UNVERIFIED:** code commit
-`363a656a1db0f75e0e10a894f9ec0dd3488249d9` is pushed to
-`main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full
-repository builds are pending. No local build or GitHub Actions
-were run.
+**VERIFIED:** Muse confirmed the corrected code commit
+`df2ef24` builds `CRPCRD.FiniteMultiviewRayReconstruction` with
+exit 0 and zero errors, and the full repository build succeeds.
+No GitHub Actions workflow was run.
 
 ---
 
