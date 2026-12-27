@@ -1,3 +1,31 @@
+## 四段階有限 Kraus instrument の outcome-selective state-update 合成則 (2026-12-28)
+
+Added `finiteGeneralKrausInstrumentSelectiveApply_fourStage` to
+`CRPCRD/FiniteGeneralKrausInstrument.lean`. For four sequential
+finite instruments, the outcome of the left-associated product-indexed
+composite acts exactly as the four chronological selective
+Schrödinger maps nested in order. The identity retains the full output
+matrix, not merely the outcome probability or trace.
+
+**Assumptions:** four finite Kraus instruments on one finite system,
+with finite outcome and Kraus-index types and each instrument's
+completeness identity. The input is an arbitrary complex matrix; no
+positivity, Hermiticity, or trace-normalization assumption is needed.
+
+**Duplicate check:** exact-name search returned no matches. Semantic
+search found the existing two-stage selective composition and the
+three-stage selective state-update identity, but no four-stage
+outcome-resolved state-update law. The declaration is appended after
+the three-stage theorem it invokes, inside `namespace CRPCRD` and
+the existing noncomputable section, outside all existing proofs.
+
+**UNVERIFIED:** code commit
+`8a037aa4a2541d875e726474e21ecbb7e2ae98e5` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
+builds are pending. No GitHub Actions were run.
+
+---
+
 ## 任意の有限 fragment 集合に対する spectrum-broadcast joint diagonal marginal law (2026-12-28)
 
 Added `finiteSpectrumBroadcastGlobalMatrix_finiteFragmentJointDiagonal`
