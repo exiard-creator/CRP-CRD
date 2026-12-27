@@ -24,9 +24,40 @@ Heisenberg map using its composition identity. The declaration is
 appended after its dependencies, inside `namespace CRPCRD` and the
 existing noncomputable section, outside all existing proof blocks.
 
-**UNVERIFIED (修正反映):** Muse reported a Lean failure in the initial source at the theorem's closing parentheses and proof shape. The correction is pushed in source commit `dba25f502d7abbf6e5be5ca9949330d9b345fcdf`: the theorem-local heartbeat option is set to 800000, the closing parenthesis is corrected, and the final composite selective-Heisenberg sum is established pointwise before rewriting the eight-stage theorem. Muse's target-module and full-repository builds for this correction are pending. No GitHub Actions were run.
-Muse's Lean 4.19.0 target-module and full-repository builds are
-pending. No GitHub Actions were run.
+**VERIFIED:** Muse confirmed that commit `4a7220e` builds successfully:
+`CRPCRD.FiniteGeneralKrausInstrument` exited 0 with zero errors,
+and the full-repository build succeeded. The tested source contains
+the correction in commit
+`dba25f502d7abbf6e5be5ca9949330d9b345fcdf`. No GitHub Actions were run.
+
+---
+
+## 九段階有限 Kraus instrument の条件付き outcome 確率 chain rule (2026-12-28)
+
+Added `finiteGeneralKrausInstrumentSequentialOutcomeProbability_nineStage_chain`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. The joint probability
+of nine selected sequential outcomes factors into the nine chronological
+conditional outcome probabilities, each evaluated on the normalized
+state produced by all preceding selected outcomes.
+
+**Assumptions:** nine finite Kraus instruments on the same finite
+system; finite outcome and Kraus-index types; their built-in
+completeness identities; a finite density input; and strictly positive
+conditional probabilities for the first eight selected outcomes.
+The ninth outcome need not have positive probability.
+
+**Duplicate check:** exact-name search returned no matches. Semantic
+search found conditional chain rules through eight stages, but no
+nine-stage version. The proof applies the one-stage chain rule to the
+first instrument and the verified eight-stage chain rule to the
+remaining eight instruments. The theorem is appended after all
+dependencies, inside `namespace CRPCRD` and the existing
+noncomputable section, outside existing proof blocks.
+
+**UNVERIFIED:** source commit
+`92555f3029cfe1d9888a12bf95e43f6574b6dc0e` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository builds are pending.
+No GitHub Actions were run.
 
 ---
 
