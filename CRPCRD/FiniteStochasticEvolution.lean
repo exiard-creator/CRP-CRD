@@ -3445,7 +3445,7 @@ theorem finiteStochasticKernel_invariantProbability_l1_perturbation_bound
       intro j hj
       ring
     rw [heq] at hraw
-    simpa [d, hρi, hσi] using hraw
+    simpa [d] using hraw
   have hsecond :
       (∑ i, |(finiteStochasticEvolution K σ).population i -
           (finiteStochasticEvolution L σ).population i|) ≤ e := by
@@ -3459,11 +3459,12 @@ theorem finiteStochasticKernel_invariantProbability_l1_perturbation_bound
           (finiteStochasticEvolution L σ).population i|) := by
     have hcoord (i : Fin n) :
         ρ.population i - σ.population i =
-          ((finiteStochasticEvolution K ρ).population i -
-            (finiteStochasticEvolution K σ).population i) +
-          ((finiteStochasticEvolution K σ).population i -
-            (finiteStochasticEvolution L σ).population i) := by
+          ((∑ j, K.weight i j * ρ.population j) -
+            (∑ j, K.weight i j * σ.population j)) +
+          ((∑ j, K.weight i j * σ.population j) -
+            (∑ j, L.weight i j * σ.population j)) := by
       rw [hρi i, hσi i]
+      ring
     calc
       d = ∑ i, |ρ.population i - σ.population i| := rfl
       _ ≤ ∑ i,
