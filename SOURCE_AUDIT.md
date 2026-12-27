@@ -1,3 +1,37 @@
+## 有限不変確率状態の到達可能 support 閉性 (2026-12-27)
+
+Added
+`finiteStochasticKernel_invariantProbability_positive_of_reachable`
+to `CRPCRD/FiniteStochasticEvolution.lean`. It proves that strict
+positivity at one coordinate of an invariant probability propagates
+to every vertex reachable along positive directed transition edges.
+This isolates the support-propagation principle without assuming
+global strong connectivity.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+Fin n; an invariant probability state; a seed coordinate with
+strictly positive mass; and a finite directed path, where
+a → b means K.weight b a > 0. No reversibility, irreducibility,
+aperiodicity, or positivity outside the reachable set is assumed.
+This is finite and discrete-time only.
+
+**Duplicate check:** inspected the full current
+`FiniteStochasticEvolution.lean`, searched the exact proposed
+declaration name (no match), and searched semantic variants for
+positivity propagation along directed positive-transition paths.
+The existing
+`finiteStochasticKernel_invariantProbability_positive_of_stronglyConnected`
+proves global positivity only under strong connectivity; its internal
+one-step argument is not exposed as this reachable-set theorem.
+No equivalent standalone path-propagation declaration was found.
+
+**UNVERIFIED:** code commit `327fce8` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
+full repository builds are pending. No local build or GitHub Actions
+were run.
+
+---
+
 ## 有限確率発展の Cesàro 平均に対する厳密な境界項恒等式 (2026-12-27)
 
 Added
@@ -23,10 +57,11 @@ exact Cesàro boundary identity. The existing
 L¹ bound `2/m` by telescoping; no theorem states the exact
 one-step kernel defect as the endpoint difference divided by m.
 
-**UNVERIFIED:** code commit `9443db3` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
-full repository builds are pending. No local build or GitHub Actions
-were run.
+**VERIFIED:** Muse confirmed code commit `994b973`:
+`CRPCRD.FiniteStochasticEvolution` passed with exit 0 and zero
+errors, and the full repository build succeeded. The four proof
+corrections are included; the theorem statement and assumptions
+are unchanged.
 
 ---
 
