@@ -2365,4 +2365,38 @@ theorem finiteStochasticKernel_invariantProbability_positive_of_reachable
   | tail hpath hab ih => exact hstep hab ih
 
 
+
+/-- Quantitative one-edge propagation of invariant probability mass.
+The mass at a target is at least the incoming transition weight
+times the mass at any specified source. This strengthens mere
+support propagation with an explicit lower bound.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+Fin n; an invariant probability state; and any ordered pair of
+states. No reversibility, irreducibility, connectedness, or strict
+positivity of either coordinate is assumed. This is a finite
+discrete-time estimate. -/
+theorem finiteStochasticKernel_invariantProbability_edge_mass_lower_bound
+    {n : ℕ} (K : FiniteStochasticKernel n)
+    (ρ : FiniteProbabilityState n)
+    (hρ : finiteStochasticEvolution K ρ = ρ)
+    (a b : Fin n) :
+    K.weight b a * ρ.population a ≤ ρ.population b := by
+  have hfixed :
+      (∑ j, K.weight b j * ρ.population j) =
+        ρ.population b := by
+    have h := congrArg
+      (fun s : FiniteProbabilityState n => s.population b) hρ
+    simpa only [finiteStochasticEvolution] using h
+  have hle :
+      K.weight b a * ρ.population a ≤
+        ∑ j, K.weight b j * ρ.population j := by
+    exact Finset.single_le_sum
+      (fun j hj =>
+        mul_nonneg (K.weight_nonneg b j) (ρ.nonneg j))
+      (Finset.mem_univ a)
+  rw [hfixed] at hle
+  exact hle
+
+
 end CRPCRD.Omnidirectional
