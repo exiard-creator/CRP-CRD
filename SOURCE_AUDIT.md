@@ -13691,3 +13691,40 @@ Dirichlet-energy identity it uses.
 `4eb357b016b1160b0e686c7690b63fdfd25335f7`. The Lean 4.19.0 /
 Mathlib 4.19.0 target-module and full-repository builds are pending
 Muse's verification. No local build or GitHub Actions were run.
+
+
+---
+
+## 有限 self-adjoint Kraus family の可換合成則 (2026-12-27)
+
+Added `finiteProjectiveLudersChannel_compose_commuting_families_eq_product_family`
+to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It proves that applying
+one finite channel followed by another, when every operator in the two
+self-adjoint families commutes across families, is exactly the single
+finite channel whose Kraus operators are the pairwise products
+`P k * Q l`. This is a channel-composition identity, not merely
+idempotence of one projective channel.
+
+**Assumptions:** finite outcome types and a finite coordinate type;
+both operator families are self-adjoint; and
+`P k * Q l = Q l * P k` for every pair of outcomes. No
+idempotence, within-family orthogonality, completeness, positivity,
+or input-state normalization is assumed.
+
+**Duplicate check:** inspected and grepped the current complete
+`FiniteGeneralMixedInstrument.lean` source for the exact proposed
+name; it was absent. GitHub exact-name search returned no matches.
+Semantic searches for composition of finite Lüders channels under
+cross-family commutation found no equivalent theorem. Existing
+`finiteProjectiveLudersChannel_idempotent` concerns repeating one
+orthogonal projective family and does not establish the composition
+law for two distinct commuting self-adjoint families. The theorem
+is inside `namespace CRPCRD`, immediately after the channel
+definition it uses.
+
+**UNVERIFIED:** implementation commits
+`b4593420ae749528746d15b3e8f61079de6be027` and proof-structure
+refinement `dccff234cdbf414dd26d1892e44e906f46e40d1d` are pushed
+to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full
+repository builds are pending. No local build or GitHub Actions
+were run.
