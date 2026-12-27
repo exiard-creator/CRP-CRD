@@ -10120,3 +10120,39 @@ block with the supplied verified sequence using
 assumptions are unchanged. Correction commit: `6d2853c`.
 The theorem remains **UNVERIFIED** pending Muse's module and full
 repository build.
+
+
+## 有限 projective Lüders channel の Hilbert–Schmidt 残差直交性 (2026-12-27)
+
+Muse confirmed code commit `8874ae7`: `CRPCRD.FiniteGeneralMixedInstrument`
+passed with exit 0 and zero errors, and the full repository build
+succeeded. Therefore
+`finiteProjectiveLudersChannel_hilbertSchmidt_selfAdjoint` is
+**VERIFIED**. Its theorem statement and assumptions are unchanged.
+
+Added `finiteProjectiveLudersChannel_hilbertSchmidt_residual_orthogonal`
+to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It states that the
+difference between an arbitrary matrix and its projective Lüders
+dephasing is Hilbert–Schmidt orthogonal to every dephased matrix.
+Together with idempotence, this identifies the channel as the
+orthogonal projection onto its fixed-point range in the finite
+Hilbert–Schmidt pairing.
+
+**Assumptions:** finite outcome and coordinate types; every outcome
+operator is self-adjoint and idempotent; and distinct outcomes have
+zero ordered product. Completeness is not required. This is a finite
+matrix statement only.
+
+**Duplicate check:** searched the exact declaration name and
+semantic variants for Hilbert–Schmidt orthogonality of the Lüders
+residual to the channel range. No equivalent declaration was found.
+The existing
+`finiteProjectiveLudersChannel_hilbertSchmidt_selfAdjoint`
+establishes trace-pairing self-adjointness, and
+`finiteProjectiveLudersChannel_idempotent` establishes idempotence;
+neither states the residual orthogonality conclusion.
+
+**UNVERIFIED:** code commits `6b8e53a` and `36459fa` are pushed
+to `main`. The new theorem has not yet been checked by Muse's
+Lean 4.19.0 / Mathlib 4.19.0 build. No local build or GitHub
+Actions were run.
