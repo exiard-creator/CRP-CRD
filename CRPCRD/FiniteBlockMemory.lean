@@ -222,9 +222,11 @@ theorem finiteVectorBlock_resolved_exact_memory
                   (fun k =>
                     (finiteVectorBlockEvolution A B C D z₀ k).2) N) +
               B.mulVec (finiteVectorBlockEvolution A B C D z₀ N).2)
-      rw [ih]
-      rw [Matrix.mulVec_add]
-      rw [← Matrix.mulVec_mulVec]
-      rw [← Matrix.pow_succ']
+      rw [ih, Matrix.mulVec_add]
+      have hpow : A.mulVec ((A ^ N).mulVec z₀.1) =
+          (A ^ (N + 1)).mulVec z₀.1 := by
+        rw [Matrix.mulVec_mulVec, pow_succ']
+      rw [hpow]
+      simp only [finiteVectorBlockMemory, add_assoc]
 
 end CRPCRD.Omnidirectional
