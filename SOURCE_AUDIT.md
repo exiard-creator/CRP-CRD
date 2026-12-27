@@ -1,3 +1,33 @@
+## 五段階有限 Kraus instrument の条件付き outcome 確率 chain rule (2026-12-28)
+
+Added `finiteGeneralKrausInstrumentSequentialOutcomeProbability_fiveStage_chain`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. The probability of
+five selected sequential outcomes factors into the five chronological
+conditional probabilities, with each stage evaluated on the normalized
+state produced by all previous selected outcomes. This extends the
+existing four-stage conditional chain rule.
+
+**Assumptions:** five finite Kraus instruments on the same finite
+system, finite outcome and Kraus-index types, their built-in
+completeness identities, and a finite density input. The first four
+selected outcomes must have strictly positive conditional
+probabilities to define the four intermediate conditional states;
+the fifth outcome need not have positive probability.
+
+**Duplicate check:** exact-name search returned no matches. Semantic
+search found the existing two-stage and four-stage conditional chain
+rules, but no five-stage factorization. The theorem is placed after
+the existing four-stage chain rule and its two-stage dependency,
+inside `namespace CRPCRD` and the existing noncomputable section,
+outside existing proof blocks.
+
+**UNVERIFIED:** source commit `eb8de4990e21efd8774c7f7b179f422fcc42813b`
+is pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target
+module and full-repository builds are pending. No local build or
+GitHub Actions were run.
+
+---
+
 ## 五段階有限 Kraus instrument の outcome-selective state-update 合成則 (2026-12-28)
 
 Added `finiteGeneralKrausInstrumentSelectiveApply_fiveStage` to
@@ -19,10 +49,12 @@ was present. The theorem is appended after the four-stage result it
 uses, inside the existing `namespace CRPCRD` and noncomputable
 section, outside all existing proofs.
 
-**UNVERIFIED:** code commit
-`89d6c05594987b0ce67ad46936c5c8c493efc38f` is pushed to
-`main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and
-full-repository builds are pending. No local build or GitHub Actions
+**VERIFIED:** Muse confirmed that `main` at commit
+`b69b4901910b11e7b7aafe260b2e0c233be77e10` builds successfully;
+the target module `CRPCRD.FiniteGeneralKrausInstrument` exited 0
+with zero errors, and the full repository build also succeeded.
+The theorem code is from commit
+`89d6c05594987b0ce67ad46936c5c8c493efc38f`. No GitHub Actions
 were run.
 
 ---
