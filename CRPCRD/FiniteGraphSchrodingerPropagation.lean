@@ -4620,10 +4620,7 @@ theorem finiteWeightedGraphP123Schrodinger_greenKernel_four_layer_composition
           intro m hm
           rw [Finset.mul_sum]
           apply Finset.sum_congr rfl
-          intro l hl
-          rw [Finset.mul_sum]
-          apply Finset.sum_congr rfl
-          intro k hk
+          intro m hm
           ring
 
 /-- Strict positivity of every Green column for a connected finite
