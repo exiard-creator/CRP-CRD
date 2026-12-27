@@ -182,10 +182,11 @@ theorem finiteStochasticKernelFiniteComposition_uniformMinorization
             (finiteStochasticKernelComp K L).weight i j :=
         finiteStochasticKernelComp_uniformMinorization
           K L ε₀ ε hε₀ hε hK hL
+      have hδ : 0 ≤ (n : ℝ) * ε₀ * ε :=
+        mul_nonneg (mul_nonneg (Nat.cast_nonneg n) hε₀) hε
       have hrec :=
         ih (K := finiteStochasticKernelComp K L)
-          (ε₀ := (n : ℝ) * ε₀ * ε) (le_of_eq rfl)
-          hfirst htail
+          (ε₀ := (n : ℝ) * ε₀ * ε) hδ hfirst htail
       intro i j
       have hrec' :
           (n : ℝ) ^ ks.length * ((n : ℝ) * ε₀ * ε) *
@@ -193,21 +194,18 @@ theorem finiteStochasticKernelFiniteComposition_uniformMinorization
             (ks.foldl finiteStochasticKernelComp
               (finiteStochasticKernelComp K L)).weight i j := by
         simpa using hrec i j
-      calc
-        (n : ℝ) ^ (ks.length + 1) * ε₀ * ε ^ (ks.length + 1) =
+      have hpow :
+          (n : ℝ) ^ (ks.length + 1) * ε₀ * ε ^ (ks.length + 1) =
             (n : ℝ) ^ ks.length * ((n : ℝ) * ε₀ * ε) *
               ε ^ ks.length := by
-                rw [pow_succ]
-                ring
-        _ ≤
-            (ks.foldl finiteStochasticKernelComp
-              (finiteStochasticKernelComp K L)).weight i j := hrec'
-      simpa [List.length_cons, List.foldl_cons] using
-        (show
+        rw [pow_succ, pow_succ]
+        ring
+      have hbound :
           (n : ℝ) ^ (ks.length + 1) * ε₀ * ε ^ (ks.length + 1) ≤
             (ks.foldl finiteStochasticKernelComp
-              (finiteStochasticKernelComp K L)).weight i j
-          from le_rfl)
+              (finiteStochasticKernelComp K L)).weight i j :=
+        hpow ▸ hrec'
+      simpa [List.length_cons, List.foldl_cons] using hbound
 
 
 /-- One discrete evolution step by a column-stochastic kernel. -/
