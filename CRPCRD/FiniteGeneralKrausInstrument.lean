@@ -202,8 +202,31 @@ theorem finiteGeneralKrausInstrumentHeisenbergAmplification_one
     finiteGeneralKrausInstrumentHeisenbergAmplification M
         (1 : Matrix (ι × β) (ι × β) ℂ) = 1 := by
   classical
-  simp [finiteGeneralKrausInstrumentHeisenbergAmplification,
-    Matrix.mul_kronecker_mul, M.completeness]
+  have hterm (k : κ) (a : α) :
+      (((M.operators k a)ᴴ) ⊗ₖ (1 : Matrix β β ℂ)) *
+          (1 : Matrix (ι × β) (ι × β) ℂ) *
+          (((M.operators k a)ᴴ) ⊗ₖ (1 : Matrix β β ℂ))ᴴ =
+        ((M.operators k a)ᴴ * M.operators k a) ⊗ₖ
+          (1 : Matrix β β ℂ) := by
+    rw [Matrix.mul_one]
+    ext ⟨i, b⟩ ⟨j, c⟩
+    by_cases hbc : b = c
+    · subst c
+      simp [Matrix.mul_apply, Fintype.sum_prod_type,
+        Finset.sum_mul, Finset.mul_sum, Matrix.one_apply]
+    · simp [Matrix.mul_apply, Fintype.sum_prod_type, hbc, Ne.symm hbc,
+        Finset.sum_mul, Finset.mul_sum, Matrix.one_apply]
+  unfold finiteGeneralKrausInstrumentHeisenbergAmplification
+  rw [Finset.sum_congr rfl (fun k _ =>
+    Finset.sum_congr rfl (fun a _ => hterm k a))]
+  ext ⟨i, b⟩ ⟨j, c⟩
+  by_cases hbc : b = c
+  · subst c
+    have hcomp := congrFun (congrFun M.completeness i) j
+    simp only [Matrix.sum_apply, Matrix.kronecker_apply,
+      Matrix.one_apply_eq, mul_one]
+    simpa [Matrix.sum_apply, Matrix.one_apply] using hcomp
+  · simp [Matrix.sum_apply, hbc, Ne.symm hbc]
 
 
 /-- The finite nonselective Kraus map preserves the trace of every
