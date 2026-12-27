@@ -12116,3 +12116,60 @@ edge inside the stationary support.
 **UNVERIFIED:** code commit `165c24c` is pushed to `main`.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
 builds are pending. No local build or GitHub Actions were run.
+
+
+## 有限 projective Lüders channel の異なる sector 間ブロック消失 (2026-12-27)
+
+Added
+`finiteProjectiveLudersChannel_offDiagonal_block_zero` to
+`CRPCRD/FiniteGeneralMixedInstrument.lean`. The nonselective
+Lüders output has zero matrix block between any two distinct
+projector sectors, even when the projector family is incomplete.
+
+**Assumptions:** finite outcome and coordinate types; every
+projector is self-adjoint and idempotent; distinct projectors have
+zero ordered product; and the two selected outcomes are distinct.
+The input matrix is arbitrary. Completeness, positivity, and trace
+normalization are not assumed.
+
+**Duplicate check:** the complete module source was inspected and
+grepped for the exact declaration before implementation; no prior
+declaration existed.
+
+**VERIFIED:** Muse confirmed code commit `22bd76d`:
+`CRPCRD.FiniteGeneralMixedInstrument` passed with exit 0 and zero
+errors, and the full repository build succeeded.
+
+
+## 有限 weighted-graph Schrödinger resolvent の正辺連結成分上の厳密正値性 (2026-12-27)
+
+Added
+`finiteWeightedGraphP123Schrodinger_resolvent_pos_on_positive_component`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. It proves
+strict positivity of a resolvent solution at every vertex that is
+positive-edge connected to at least one vertex where the
+nonnegative source is strictly positive. Unlike the existing
+globally connected result, the graph may be disconnected; positivity
+is localized to the relevant positive-edge component.
+
+**Assumptions:** finite vertex type `Fin n`; the existing
+symmetric nonnegative edge weights and real on-site potential;
+pointwise positive total diagonal coefficient
+`0 < c + G.potential i`; a pointwise nonnegative source; a
+candidate solution satisfying the coordinatewise equation
+`(c I + V + L)x = f`; and, for each target vertex, a positive-edge
+path from that target to a strictly positive source vertex. No global
+connectedness or uniform positive lower bound on edge weights is
+required. The conclusion is conditional on the supplied solution.
+
+**Duplicate check:** inspected and grepped the complete current
+`FiniteGraphSchrodingerPropagation.lean` source for the exact
+proposed name; no declaration existed. GitHub exact-name search
+also returned no results. The existing theorem
+`finiteWeightedGraphP123Schrodinger_resolvent_pos_of_connected`
+requires global positive-edge connectivity and does not provide
+this component-local conclusion.
+
+**UNVERIFIED:** code commit `4b05267` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module build and full repository
+build are pending. No local build or GitHub Actions were run.
