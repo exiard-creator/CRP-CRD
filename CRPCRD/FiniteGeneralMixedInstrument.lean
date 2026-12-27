@@ -458,6 +458,34 @@ def finiteProjectiveLudersChannel
     Matrix ι ι ℂ :=
   ∑ k, P k * A * (P k)ᴴ
 
+
+/-- A complete finite family of projectors resolves every matrix into
+its ordered sector-to-sector blocks. This is the exact finite
+block-matrix expansion underlying the separation of diagonal
+(pointer-preserving) terms from off-diagonal coherence terms.
+
+**Assumptions:** finite outcome and coordinate types; and completeness
+of the family, `∑ k, P k = 1`. No self-adjointness, idempotence,
+mutual orthogonality, positivity, or normalization of the input
+matrix is needed for this algebraic expansion. -/
+theorem finiteProjectiveLudersChannel_complete_block_expansion
+    (P : κ → Matrix ι ι ℂ) (A : Matrix ι ι ℂ)
+    (hcomplete : ∑ k, P k = 1) :
+    A = ∑ k, ∑ l, P k * A * P l := by
+  classical
+  calc
+    A = (∑ k, P k) * A * (∑ l, P l) := by
+      rw [hcomplete]
+      simp
+    _ = ∑ k, ∑ l, P k * A * P l := by
+      rw [Matrix.sum_mul, Finset.sum_mul]
+      apply Finset.sum_congr rfl
+      intro k hk
+      rw [Matrix.mul_sum]
+      apply Finset.sum_congr rfl
+      intro l hl
+      simp [Matrix.mul_assoc]
+
 /-- A finite projective Lüders channel is idempotent: once all
 orthogonal projective sectors have been dephased, applying the same
 nonselective measurement again changes nothing.
