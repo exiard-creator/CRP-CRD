@@ -1,3 +1,44 @@
+## 有限リスト確率核合成に対する一様 minorization の有限時間積則 (2026-12-28)
+
+Added
+`finiteStochasticKernelFiniteComposition_uniformMinorization`
+to `CRPCRD/FiniteStochasticEvolution.lean`. For a seed kernel
+with entrywise lower bound ε₀ and a finite list of kernels each
+with entrywise lower bound ε, the ordered fold composition has
+entrywise lower bound
+`(n : ℝ) ^ ks.length * ε₀ * ε ^ ks.length`.
+This extends the verified binary composition estimate to an
+arbitrary finite horizon and gives an explicit decay/positivity
+bound for sequentially composed kernels.
+
+**Assumptions:** fixed finite state space `Fin n`; a seed and a
+finite list of finite nonnegative column-stochastic kernels;
+nonnegative constants ε₀ and ε; a seed entrywise lower bound ε₀;
+and the common entrywise lower bound ε for every kernel in the list.
+No irreducibility, reversibility, invariant state, or additional
+strict-positivity condition is assumed.
+
+**Duplicate check:** exact-name searches for
+`finiteStochasticKernelFiniteComposition_uniformMinorization`,
+`finiteStochasticKernelListComposition_uniformMinorization`, and
+`finiteStochasticKernelComp_list_uniformMinorization` returned no
+matches. The existing
+`finiteStochasticKernelComp_uniformMinorization` handles exactly
+two kernels; no finite-list fold theorem with the explicit
+`n^m * ε₀ * ε^m` bound was found. The new theorem is placed
+immediately after the binary composition minorization theorem,
+inside `namespace CRPCRD.Omnidirectional`, after all referenced
+declarations and outside proof blocks. The finite index and list
+types are explicit. No existing definition or theorem statement
+was changed.
+
+**UNVERIFIED:** corrected source commit
+`cbd9a0c7580a9809eb050fe4081699bd05d10374` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository builds are
+pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限確率核の有限凸混合に対する一様 minorization 下界の重み付き保存則 (2026-12-28)
 
 Added
