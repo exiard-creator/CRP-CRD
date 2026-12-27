@@ -257,6 +257,8 @@ outcome-resolved state-update law. The declaration is appended after
 the three-stage theorem it invokes, inside `namespace CRPCRD` and
 the existing noncomputable section, outside all existing proofs.
 
+**REPAIR APPLIED (2026-12-28):** Muse reported a failure at line 4550; removed the redundant `rw [← Finset.mul_sum]` exactly as requested. The corrected source is pushed in commit `2e66d41ff7dd0b9b5eff9f377d4b5c6c6322f62a`. **UNVERIFIED pending Muse retest.**
+
 **UNVERIFIED:** code commit
 `8a037aa4a2541d875e726474e21ecbb7e2ae98e5` is pushed to `main`.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
