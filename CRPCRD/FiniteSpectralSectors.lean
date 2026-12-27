@@ -1030,7 +1030,7 @@ theorem finiteModeCoupling_implicitMidpoint_preserves_norm_sq
             ring
       _ = τ * (2 * ∑ i : Fin n,
           mid i * finiteModeCoupling V mid i) := by
-            rw [Finset.mul_sum]
+            rw [Finset.mul_sum, Finset.mul_sum]
             apply Finset.sum_congr rfl
             intro i hi
             ring
