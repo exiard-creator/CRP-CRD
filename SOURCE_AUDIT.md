@@ -13622,3 +13622,40 @@ is pushed to `main`. The Lean 4.19.0 / Mathlib 4.19.0 target-module
 and full-repository builds are pending. No local build or GitHub
 Actions were run.
 
+
+
+## 三つの異なる fragment の有限 full partial trace (2026-12-27)
+
+Added
+`finiteSpectrumBroadcastGlobalMatrix_threeFragmentPartialTrace` and
+`finiteSpectrumBroadcastGlobalMatrix_threeFragmentPartialTrace_eq_tensor_product`
+to `CRPCRD/FinitePointerSpectrumBroadcast.lean`. Tracing out the
+pointer and all other fragments now yields the full three-fragment
+reduced matrix as the classical branch mixture of the tensor products
+of the three local conditional density matrices. The identity holds
+for arbitrary row and column coordinates, so it retains all
+off-diagonal coherences in each of the three fragments; it is stronger
+than the existing three-fragment joint-diagonal marginal theorem.
+
+**Assumptions:** finite branch, fragment, and local-coordinate types;
+three pairwise distinct retained fragments; the existing nonnegative
+normalized branch weights; and trace-one finite mixed record states.
+No purity, rank-one support, or support-projector completeness is
+assumed.
+
+**Duplicate check:** inspected the complete current
+`FinitePointerSpectrumBroadcast.lean` and grepped its declarations;
+the proposed full three-fragment partial-trace definition and theorem
+were absent. GitHub exact-name search for
+`finiteSpectrumBroadcastGlobalMatrix_threeFragmentPartialTrace_eq_tensor_product`
+returned no match. Semantic search found the existing two-fragment
+full partial-trace formula and three-fragment joint-diagonal marginal,
+but no full three-fragment off-diagonal partial-trace identity. The
+new theorem is inside `namespace CRPCRD`, after the existing
+two-fragment full partial-trace theorem and the three-fragment
+joint-diagonal theorem it extends.
+
+**UNVERIFIED:** code commit `3f42e76b75ab50dc9d62247f54d733da9cbb873c`
+is pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module
+and full-repository builds are pending. No local build or GitHub
+Actions were run.
