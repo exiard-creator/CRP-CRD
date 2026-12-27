@@ -785,6 +785,35 @@ theorem finiteGeneralPartialTraceRight_associative
   rw [Fintype.sum_prod_type]
 
 
+/-- The order of discarding two independent finite tensor factors does
+not affect the retained matrix. The right-hand factor D and the
+additional factor E may be traced out in either order; the second route
+uses the canonical coordinate swap to regard the input as a matrix on
+(A × E) × D.
+
+**Assumptions:** finite retained and discarded coordinate types A, D,
+and E, and an arbitrary complex matrix on (A × D) × E. No positivity,
+Hermiticity, trace normalization, or nonemptiness assumption is
+required. -/
+theorem finiteGeneralPartialTraceRight_discardedFactors_commute
+    {E : Type*} [Fintype E] [DecidableEq E]
+    (M : Matrix ((A × D) × E) ((A × D) × E) ℂ) :
+    finiteGeneralPartialTraceRight
+        (A := A) (D := D)
+        (finiteGeneralPartialTraceRight
+          (A := A × D) (D := E) M) =
+      finiteGeneralPartialTraceRight
+        (A := A) (D := E)
+        (finiteGeneralPartialTraceRight
+          (A := A × E) (D := D)
+          (fun p q : (A × E) × D =>
+            M ((p.1.1, p.2), p.1.2)
+              ((q.1.1, q.2), q.1.2))) := by
+  ext a b
+  simp only [finiteGeneralPartialTraceRight]
+  rw [Finset.sum_comm]
+
+
 
 /-- A finite Kraus operation acting only on the discarded subsystem
 has a precise effect-valued partial-trace formula, even when it is
