@@ -3344,7 +3344,7 @@ theorem finiteGeneralKrausInstrumentCompose_eightStage_joint_event_probability_e
                     (finiteGeneralKrausInstrumentSelectiveHeisenbergApply S
                       q.1.2
                       (finiteGeneralKrausInstrumentSelectiveHeisenbergApply T
-                        q.2 (∑ r ∈ z, finiteGeneralKrausInstrumentEffect U r))))))))).re := by
+                        q.2 (∑ r ∈ z, finiteGeneralKrausInstrumentEffect U r)))))))))).re := by
   classical
   calc
     (∑ q ∈ ((((((s ×ˢ t) ×ˢ u) ×ˢ v) ×ˢ w) ×ˢ x) ×ˢ y), ∑ r ∈ z,
