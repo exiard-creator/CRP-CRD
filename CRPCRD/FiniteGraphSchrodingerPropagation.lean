@@ -6112,4 +6112,63 @@ theorem finiteWeightedGraphP123Laplacian_edgewise_energy_comparison
     rw [hidentity]
     exact hdefect
 
+
+/-- Equality characterization for the edge-dependent Dirichlet-energy
+comparison. The threshold-weighted energy reaches the full graph
+energy exactly when every edge contribution from the excess coupling
+vanishes.
+
+**Assumptions:** a finite vertex type `Fin n`, a finite symmetric
+weighted graph `G), an arbitrary real threshold profile
+`c : Fin n → Fin n → ℝ), an arbitrary real field `x), and the
+pointwise domination `c i j ≤ G.kappa i j`. No strict positivity,
+connectedness, mean-zero, or threshold symmetry is required. -/
+theorem finiteWeightedGraphP123Laplacian_edgewise_energy_equality_iff_vanishing_defects
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : Fin n → Fin n → ℝ) (x : Fin n → ℝ)
+    (hdom : ∀ i j, c i j ≤ G.kappa i j) :
+    (1 / 2 : ℝ) * (∑ i, ∑ j, c i j * (x i - x j) ^ 2) =
+        ∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i ↔
+      ∀ i j, (G.kappa i j - c i j) * (x i - x j) ^ 2 = 0 := by
+  have hterm_nonneg (i j : Fin n) :
+      0 ≤ (G.kappa i j - c i j) * (x i - x j) ^ 2 :=
+    mul_nonneg (sub_nonneg.mpr (hdom i j)) (sq_nonneg (x i - x j))
+  have hinner_nonneg (i : Fin n) :
+      0 ≤ ∑ j, (G.kappa i j - c i j) * (x i - x j) ^ 2 :=
+    Finset.sum_nonneg fun j hj => hterm_nonneg i j
+  have htotal_nonneg :
+      0 ≤ ∑ i, ∑ j, (G.kappa i j - c i j) * (x i - x j) ^ 2 :=
+    Finset.sum_nonneg fun i hi => hinner_nonneg i
+  have hidentity :=
+    finiteWeightedGraphP123Laplacian_edgewise_defect_identity G c x
+  constructor
+  · intro heq
+    have hidentity' := hidentity
+    rw [heq] at hidentity'
+    have hzero :
+        (∑ i, ∑ j,
+          (G.kappa i j - c i j) * (x i - x j) ^ 2) = 0 := by
+      linarith
+    have houter :=
+      (Finset.sum_eq_zero_iff_of_nonneg
+        (fun i hi => hinner_nonneg i)).mp hzero
+    intro i j
+    have hinner :=
+      (Finset.sum_eq_zero_iff_of_nonneg
+        (fun j hj => hterm_nonneg i j)).mp
+          (houter i (Finset.mem_univ i))
+    exact hinner j (Finset.mem_univ j)
+  · intro heach
+    have hzero :
+        (∑ i, ∑ j,
+          (G.kappa i j - c i j) * (x i - x j) ^ 2) = 0 := by
+      apply Finset.sum_eq_zero
+      intro i hi
+      apply Finset.sum_eq_zero
+      intro j hj
+      exact heach i j
+    have hidentity' := hidentity
+    rw [hzero] at hidentity'
+    linarith
+
 end CRPCRD
