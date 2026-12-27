@@ -1789,10 +1789,19 @@ theorem finiteVisibilityRayObjective_increment_exact
         finiteVisibilityRayInformation D x +
           t • finiteVisibilityRayInformation D v := by
     simp
-  rw [hmap, multiview_dot3_add_left, multiview_dot3_add_right,
-    finiteMultiview_dot3_smul_left, hsmulRight,
-    multiview_dot3_add_right, hsmulRight,
-    hself v x, multiview_dot3_sub_left]
+  have hcross :
+      dot3 (finiteVisibilityRayInformation D v) x =
+        dot3 (finiteVisibilityRayInformation D x) v := by
+    calc
+      dot3 (finiteVisibilityRayInformation D v) x =
+          dot3 v (finiteVisibilityRayInformation D x) :=
+        hself v x
+      _ = dot3 (finiteVisibilityRayInformation D x) v :=
+        multiview_dot3_comm _ _
+  rw [hmap]
+  simp only [multiview_dot3_add_left, multiview_dot3_add_right,
+    finiteMultiview_dot3_smul_left, hsmulRight, hcross,
+    multiview_dot3_sub_left]
   ring
 
 
