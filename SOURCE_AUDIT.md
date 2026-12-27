@@ -1,3 +1,37 @@
+## 有限 discarded-subsystem Kraus 操作の厳密な trace-defect 公式 (2026-12-27)
+
+Added `finiteGeneralPartialTraceRight_discardedKraus_trace_defect`
+to `CRPCRD/FiniteGeneralPartialTrace.lean`. The trace difference
+between the original reduced operator and the reduced operator after
+a Kraus operation on the discarded factor is exactly
+`Tr(M * (1 - lift(∑ e, V_eᴴ * V_e)))`. Thus the defect is paired
+with the complement of the Kraus effect; the identity covers
+trace-preserving, trace-decreasing, and trace-increasing families.
+
+**Assumptions:** finite retained and discarded coordinate types, a
+finite Kraus-index type, arbitrary complex Kraus matrices, and an
+arbitrary complex joint input matrix M. No completeness,
+positivity, Hermiticity, or normalization assumption is imposed.
+The proof combines the existing arbitrary-effect partial-trace
+formula with trace preservation by finite partial trace and matrix
+trace linearity.
+
+**Duplicate check:** exact-name search returned no matches.
+Semantic repository search found no finite discarded-Kraus
+partial-trace trace-defect identity. Existing declarations give
+the effect formula and the trace-preserving special case, but do not
+state this exact defect formula. The new theorem is inside
+`namespace CRPCRD`, after the existing effect and sequential
+composition results it uses, outside all existing proof blocks.
+
+**UNVERIFIED:** code commit
+`206b46e31a6783330d88227e101fa3e95344d714` and this audit update
+are pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0
+target-module and full-repository builds are pending. No GitHub
+Actions were run.
+
+---
+
 ## 有限 discarded-subsystem Kraus 効果の三段階重み付き合成則 (2026-12-27)
 
 Added `finiteGeneralPartialTraceRight_discardedKraus_three_stage_weighted_compose`
