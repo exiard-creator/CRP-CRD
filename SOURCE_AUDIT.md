@@ -1,3 +1,35 @@
+## 有限 visibility-weighted ray objective の中心二階差分恒等式 (2026-12-28)
+
+Added `finiteVisibilityRayObjective_centered_second_difference` to
+`CRPCRD/FiniteMultiviewRayReconstruction.lean`. The sum of the
+objective values at opposite displacements, minus twice the value
+at the center, equals twice the information quadratic energy of
+the displacement. This isolates the exact curvature term by
+cancelling the first-order normal-equation residual.
+
+**Assumptions:** `FiniteVisibilityWeightedRayData n`, a point
+`x`, a displacement `v`, and self-adjointness of the assembled
+finite visibility-weighted information operator. No positive
+definiteness, coverage, strict visibility lower bound, or
+nonzero-displacement premise is required.
+
+**Duplicate check:** exact-name search returned no match. Semantic
+search found the existing one-sided exact increment identity
+`finiteVisibilityRayObjective_increment_exact`, but no centered
+opposite-displacement identity. The new theorem combines that
+increment identity at parameters (1) and (-1), cancelling the
+linear terms. It is appended immediately after the increment
+identity, inside `namespace CRPCRD.Omnidirectional` and the
+existing section, outside all existing proofs. Existing definitions
+and theorem statements are unchanged.
+
+**UNVERIFIED:** source commit
+`872287b5c5ccc8f73d2679f805f1322287980cd0` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository builds are
+pending. No local build or GitHub Actions were run.
+
+---
+
 ## Theorem 24.1(f) 有限離散 current-curl/shear 分解のコード照合 (2026-12-28)
 
 The audit's earlier statement that a faithful finite discrete version of
@@ -77,10 +109,12 @@ by existence of such a pair. The new theorem is placed after
 existing namespace and noncomputable section, outside all existing
 proofs. Existing definitions and theorem statements are unchanged.
 
-**UNVERIFIED:** implementation is pushed to `main` in source commit
-`94384b633169b085a862ff5240ec8356c2c0b9df`. Muse's Lean 4.19.0
-target-module and full-repository builds are pending. No GitHub
-Actions were run.
+**VERIFIED:** Muse confirmed that commit `902df91` builds
+successfully: `CRPCRD.FiniteMultiviewRayReconstruction` exited 0
+with zero errors, and the full-repository build succeeded. The
+tested source contains this theorem from source commit
+`94384b633169b085a862ff5240ec8356c2c0b9df`. No GitHub Actions
+were run.
 
 ---
 
