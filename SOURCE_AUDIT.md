@@ -13432,3 +13432,38 @@ matrix construction they use.
 **UNVERIFIED:** initial code commit `6d9b949`; proof corrections commit `0dfba48` is pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository builds are pending. No local build or GitHub Actions were run.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
 builds are pending. No local build or GitHub Actions were run.
+
+
+## 有限 unrestricted mixed branching 全体状態の trace-one 定理 (2026-12-27)
+
+Added
+`finiteUnrestrictedMixedBranchingGlobalMatrix_trace_one` to
+`CRPCRD/FinitePureBranchingBroadcast.lean`. It proves that the
+pre-trace global matrix of an arbitrary finite classical mixture of
+pure branching components has trace one, even when the retained
+record vectors differ between mixture components. The proof uses
+trace preservation of the finite discarded-coordinate partial trace
+and the existing trace-one theorem for the reduced unrestricted
+mixture.
+
+**Assumptions:** finite pointer, retained, discarded, and classical
+mixture index types; nonnegative normalized classical mixture
+weights; in every component, normalized branch amplitudes,
+normalized retained records, and pairwise orthonormal discarded
+records. No common retained-record hypothesis is imposed. No
+positivity assumption on the global matrix is needed for this
+trace identity. This is a finite-coordinate result only.
+
+**Duplicate check:** grepped the complete current
+`FinitePureBranchingBroadcast.lean` source and searched GitHub for
+the exact declaration name
+`finiteUnrestrictedMixedBranchingGlobalMatrix_trace_one`; no match
+existed before implementation. Semantic searches found the trace-one
+theorem for the *reduced* unrestricted mixture, but no trace-one
+result for the pre-trace global mixture. The proof is placed inside
+`namespace CRPCRD`, after the partial-trace mixture identity and
+the reduced-state trace-one theorem it uses.
+
+**UNVERIFIED:** code commit `93d3807` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
