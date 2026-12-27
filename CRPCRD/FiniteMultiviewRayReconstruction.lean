@@ -1996,6 +1996,36 @@ theorem finiteVisibilityRayObjective_increment_exact
   ring
 
 
+/-- Exact centered second-difference identity for the finite
+visibility-weighted ray objective. The first-order terms cancel between
+opposite displacements, leaving precisely twice the information energy.
+Only self-adjointness is assumed; positive definiteness and coverage
+are not needed. -/
+theorem finiteVisibilityRayObjective_centered_second_difference
+    {n : ℕ} (D : FiniteVisibilityWeightedRayData n)
+    (x v : Vec3)
+    (hself : ∀ u w,
+      dot3 (finiteVisibilityRayInformation D u) w =
+        dot3 u (finiteVisibilityRayInformation D w)) :
+    finiteVisibilityRayObjective D (x + v) +
+        finiteVisibilityRayObjective D (x - v) -
+          2 * finiteVisibilityRayObjective D x =
+      2 * dot3 (finiteVisibilityRayInformation D v) v := by
+  have hplus :=
+    finiteVisibilityRayObjective_increment_exact D x v 1 hself
+  have hminus :=
+    finiteVisibilityRayObjective_increment_exact D x v (-1) hself
+  have hminus' :
+      finiteVisibilityRayObjective D (x - v) -
+          finiteVisibilityRayObjective D x =
+        -(2 * dot3
+            (finiteVisibilityRayInformation D x -
+              finiteVisibilityRayRightHandSide D) v) +
+          dot3 (finiteVisibilityRayInformation D v) v := by
+    simpa [mul_assoc] using hminus
+  linarith
+
+
 end
 
 end CRPCRD.Omnidirectional
