@@ -10065,3 +10065,10 @@ passed with exit 0 and zero errors, and the full repository build
 succeeded. The proof-structure correction removing the redundant
 four-line `congr` block is therefore **VERIFIED**; the theorem
 statement and assumptions are unchanged.
+
+
+**Muse correction (2026-12-27):** Muse reported a `no goals`
+error at the redundant `ring` immediately after `rw [hx i, hy i]`
+in the new shift-stability proof. That line was removed as verified
+by the supplied patch. Correction commit: `323eb16`.
+The theorem remains **UNVERIFIED** pending a successful Muse build.
