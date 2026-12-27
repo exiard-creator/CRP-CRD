@@ -15845,6 +15845,39 @@ The theorem is appended after
 `finiteWeightedGraphP123Laplacian_edgewise_defect_identity`, inside
 `namespace CRPCRD`, outside all existing proof blocks.
 
-**UNVERIFIED:** source and audit commits are pushed to `main`.
-Muse's Lean 4.19.0 target-module and full-repository builds are
-pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed that commit
+`1bad960` builds successfully: target module
+`CRPCRD.FiniteGraphSchrodingerPropagation` exited 0 with zero
+errors, and the full-repository build succeeded. The theorem code
+is from commit `fe67b51347726cd4d5e39a701751b3b736d426bf`.
+No GitHub Actions were run.
+
+
+## 有限 weighted graph の三シフト Green kernel 合成則 (2026-12-28)
+
+Added `finiteWeightedGraphP123Schrodinger_greenKernel_three_shift_composition`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. It composes
+the two-shift Green-kernel resolvent difference on the left with a
+third Green kernel and identifies the result with the corresponding
+finite triple convolution. The identity is stated after multiplying
+out the shift difference, so it remains valid when shifts coincide.
+
+**Assumptions:** finite vertex type; one fixed symmetric
+nonnegative weighted graph and real on-site potential; pointwise
+`0 < c + G.potential i`; and three Green-column families satisfying
+their point-source equations at shifts c, d, and e. No positivity
+condition at d or e, connectedness, or nonzero shift-gap assumption
+is required.
+
+**Duplicate check:** exact-name GitHub search returned no matches.
+The existing two-shift theorem gives a single resolvent difference,
+but no theorem composing that difference with a third Green kernel
+as a finite triple convolution. The new theorem is placed directly
+after the two-shift theorem it uses, inside `namespace CRPCRD`, and
+outside all existing proof blocks. All assumptions are explicit.
+
+**UNVERIFIED:** code commit
+`b60bc1869560c7072c845190e5250e0f3fe83c47` and this audit update
+are pushed to `main`. Muse's Lean 4.19.0 target-module and
+full-repository builds are pending. No local build or GitHub Actions
+were run.
