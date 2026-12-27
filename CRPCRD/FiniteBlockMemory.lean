@@ -250,19 +250,13 @@ theorem finiteVectorResolvedMemory_eq_finite_convolution
       simp [finiteVectorResolvedMemory]
   | succ N ih =>
       rw [finiteVectorResolvedMemory, ih, Finset.sum_range_succ]
-      rw [Matrix.mulVec_add]
       have hdist :
           A.mulVec
               (∑ k ∈ Finset.range N,
                 (A ^ (N - 1 - k)).mulVec (B.mulVec (y k))) =
             ∑ k ∈ Finset.range N,
               A.mulVec ((A ^ (N - 1 - k)).mulVec (B.mulVec (y k))) := by
-        induction N with
-        | zero =>
-            simp
-        | succ N ihN =>
-            rw [Finset.sum_range_succ, Matrix.mulVec_add, ihN,
-              Finset.sum_range_succ]
+        exact map_sum (Matrix.mulVecLin A) _ _
       rw [hdist]
       have hsum :
           (∑ k ∈ Finset.range N,
