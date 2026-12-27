@@ -1,3 +1,38 @@
+## 有限 visibility-weighted ray objective の独立スケール混合二階差分恒等式 (2026-12-28)
+
+Added `finiteVisibilityRayObjective_independentlyScaled_mixed_second_difference`
+to `CRPCRD/FiniteMultiviewRayReconstruction.lean`. For arbitrary real
+scales s and t, the mixed finite difference along s • u and t • v
+is exactly 2*s*t times the information pairing of u and v. This
+extends the existing unit-scale mixed second-difference identity to
+independent displacement scales and exposes its bilinear parameter
+law.
+
+**Assumptions:** finite `FiniteVisibilityWeightedRayData n`; arbitrary
+base point and displacement vectors; arbitrary real scales s and t;
+and self-adjointness of the assembled finite visibility-weighted
+information operator. No positive definiteness, transverse coverage,
+nonzero scale, or nonzero displacement is assumed.
+
+**Duplicate check:** exact-name search for
+`finiteVisibilityRayObjective_independentlyScaled_mixed_second_difference`
+returned no matches. Semantic search found the existing
+`finiteVisibilityRayObjective_mixed_second_difference`, which covers
+only unit displacements. The new theorem specializes that identity
+to independently scaled vectors and uses linearity of the information
+operator and both arguments of the finite dot product to derive the
+factor s*t. It is placed immediately after the mixed identity, inside
+`namespace CRPCRD.Omnidirectional` and its existing section, after all
+dependencies and outside all proof blocks. No existing declaration
+was changed.
+
+**UNVERIFIED:** source commit
+`eb687215edd49908095676fe7cd49c3ed9c9cbc5` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository builds are
+pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 任意の選択 fragment 集合に対する fragment-wise coarse-grained readout consensus (2026-12-28)
 
 Added `finiteSpectrumBroadcastDensity_selectedFragmentwiseCoarseGrained_consensus`
