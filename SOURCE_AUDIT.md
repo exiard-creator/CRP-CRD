@@ -1,3 +1,35 @@
+## 八段階有限 Kraus instrument の joint-event 確率と Born trace pairing (2026-12-28)
+
+Added `finiteGeneralKrausInstrumentCompose_eightStage_joint_event_probability_eq_effectTrace`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. For arbitrary finite
+event subsets at all eight stages, the total joint-event probability
+equals the Born trace pairing of the input density state with the
+eight chronological selective Heisenberg pullbacks of the eighth-stage
+coarse-grained effect.
+
+**Assumptions:** eight finite Kraus instruments on the same finite
+system; finite outcome and Kraus-index types; their built-in Kraus
+completeness identities; a finite density input; and arbitrary finite
+event subsets at all eight stages. No invertibility,
+nonzero-probability, or additional normalization assumption is
+required.
+
+**Duplicate check:** exact-name and semantic searches found no
+eight-stage joint-event probability / effect-trace theorem. The
+existing seven-stage state-level pairing and eight-stage
+operator-level joint-event coarse-graining laws were present. The
+new theorem applies the one-outcome Born trace identity termwise,
+uses finite linearity of trace, and then invokes the eight-stage
+operator-level coarse-graining theorem. It is placed after all
+dependencies, inside the existing namespace and noncomputable
+section, outside existing proof blocks.
+
+**UNVERIFIED:** implementation commit `8efe48c72dcdd152df02d9c5c6c50f6af507d3d3` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository builds are
+pending. No GitHub Actions were run.
+
+---
+
 ## 四段階有限 discarded-Kraus 操作の部分トレース逐次合成則 (2026-12-28)
 
 Added `finiteGeneralPartialTraceRight_discardedKraus_four_stage_sequential_compose` to
