@@ -17180,8 +17180,46 @@ after the unit-scale centered identity, inside
 outside existing proofs. Existing definitions and theorem statements
 are unchanged.
 
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed that audit
+commit `0052a57` builds successfully: target module
+`CRPCRD.FiniteMultiviewRayReconstruction` exited 0 with zero errors,
+and the full-repository build succeeded. This verifies the scaled
+centered second-difference theorem in source commit
+`38c1f382aa74d81e3775218d9d91aa00c3188ee8`. No GitHub Actions were
+run.
+
+
+
+---
+
+## 有限 visibility-weighted ray objective の混合二階差分・交差曲率恒等式 (2026-12-28)
+
+Added `finiteVisibilityRayObjective_mixed_second_difference` to
+`CRPCRD/FiniteMultiviewRayReconstruction.lean`. For arbitrary
+displacements u and v, the mixed finite difference
+F(x+u+v) - F(x+u) - F(x+v) + F(x) equals
+2⟨H_occ u,v⟩. This identifies the exact bilinear cross-curvature
+of the finite visibility-weighted objective and gives the
+two-direction polarization form of its quadratic structure.
+
+**Assumptions:** finite `FiniteVisibilityWeightedRayData n`,
+arbitrary `x u v : Vec3`, and self-adjointness of the assembled
+information operator. No positive definiteness, transverse
+coverage, nonzero displacement, or positive visibility lower bound
+is assumed.
+
+**Duplicate check:** exact-name search returned no match.
+Semantic searches for a visibility-ray mixed finite-difference
+identity and a finite multiview objective cross-difference found
+no matching declaration. The proof subtracts the existing exact
+increment identity at base points x+u and x; self-adjointness
+identifies the remaining cross term with ⟨H_occ u,v⟩. The theorem
+is appended after the scaled centered second-difference theorem,
+inside `namespace CRPCRD.Omnidirectional`, after all dependencies
+and outside existing proofs. Existing definitions and theorem
+statements are unchanged.
+
 **UNVERIFIED:** source commit
-`38c1f382aa74d81e3775218d9d91aa00c3188ee8` is pushed to `main`.
+`ea5e636fb0352f23fe7db3627e8175d3ed262b99` is pushed to `main`.
 Muse's Lean 4.19.0 target-module and full-repository builds are
 pending. No local build or GitHub Actions were run.
-
