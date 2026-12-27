@@ -497,6 +497,48 @@ theorem finiteProjectiveLudersChannel_idempotent
             simp
           · simp
 
+/-- The finite projective Lüders channel is self-adjoint for the
+Hilbert-Schmidt trace pairing. Thus its action on either argument of
+the pairing gives the same result.
+
+**Assumptions:** finite outcome and coordinate types and a
+self-adjoint operator for each outcome. Idempotence, mutual
+orthogonality, completeness, and positivity of the input matrices
+are not required. This is a finite-dimensional matrix identity. -/
+theorem finiteProjectiveLudersChannel_hilbertSchmidt_selfAdjoint
+    (P : κ → Matrix ι ι ℂ) (A B : Matrix ι ι ℂ)
+    (hself : ∀ k, (P k)ᴴ = P k) :
+    Matrix.trace (Aᴴ * finiteProjectiveLudersChannel P B) =
+      Matrix.trace ((finiteProjectiveLudersChannel P A)ᴴ * B) := by
+  classical
+  unfold finiteProjectiveLudersChannel
+  have hterm (k : κ) :
+      Matrix.trace (Aᴴ * (P k * B * P k)) =
+        Matrix.trace ((P k * Aᴴ * P k) * B) := by
+    calc
+      Matrix.trace (Aᴴ * (P k * B * P k)) =
+          Matrix.trace ((Aᴴ * P k * B) * P k) := by
+            simp [Matrix.mul_assoc]
+      _ = Matrix.trace (P k * (Aᴴ * P k * B)) :=
+        Matrix.trace_mul_comm _ _
+      _ = Matrix.trace ((P k * Aᴴ * P k) * B) := by
+            simp [Matrix.mul_assoc]
+  calc
+    Matrix.trace (Aᴴ * ∑ k, P k * B * (P k)ᴴ) =
+        ∑ k, Matrix.trace (Aᴴ * (P k * B * (P k)ᴴ)) := by
+          rw [Matrix.mul_sum, Matrix.trace_sum]
+    _ = ∑ k, Matrix.trace ((P k * Aᴴ * P k) * B) := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          rw [hself k]
+          exact hterm k
+    _ = Matrix.trace ((∑ k, P k * A * (P k)ᴴ)ᴴ * B) := by
+          rw [map_sum, Matrix.sum_mul, Matrix.trace_sum]
+          apply Finset.sum_congr rfl
+          intro k hk
+          simp only [star_mul, hself k]
+          rfl
+
 end
 
 end CRPCRD
