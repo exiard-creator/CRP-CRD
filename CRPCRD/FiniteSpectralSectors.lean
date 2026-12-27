@@ -744,11 +744,11 @@ theorem finiteModeCoupling_implicitMidpoint_cutoff_energy_exchange
       finiteModeCoupling V mid i =
         finiteModeCoupling V cut i +
           finiteModeCoupling V (mid - cut) i := by
-    have hvec : mid = cut + (mid - cut) := by
-      funext j
-      simp
-    rw [hvec]
-    simp [finiteModeCoupling, Finset.sum_add_distrib, add_mul]
+    unfold finiteModeCoupling
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
   have hinternal :
       (∑ i, if P i then
         eigenvalue i * mid i * finiteModeCoupling V cut i else 0) = 0 := by
