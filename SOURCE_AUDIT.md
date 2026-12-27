@@ -13394,7 +13394,7 @@ expresses the loss as a weighted score variance, but does not state
 the iff characterization of equality. The new theorem is inside
 `namespace CRPCRD`, after the defect identity it uses.
 
-**UNVERIFIED:** code commit `09e3e63` is pushed to `main`.
+**UNVERIFIED:** proof corrected in code commit `73e2b4f`; pending Muse build verification.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
 builds are pending. No local build or GitHub Actions were run.
 
