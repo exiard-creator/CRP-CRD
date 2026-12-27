@@ -187,6 +187,25 @@ theorem finiteGeneralKrausInstrumentHeisenbergAmplification_posSemidef
   exact hsum Finset.univ
 
 
+/-- The ancilla-amplified Heisenberg map is unital on every finite
+ancilla. Together with the preceding complete-positivity theorem,
+this identifies the amplified adjoint map as a unital positive map
+at every finite matrix level.
+
+**Assumptions:** a finite system, outcome, and Kraus-index type,
+together with an arbitrary finite ancilla. The only operator
+normalization used is the instrument's Kraus-completeness identity.
+-/
+theorem finiteGeneralKrausInstrumentHeisenbergAmplification_one
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    {β : Type*} [Fintype β] [DecidableEq β] :
+    finiteGeneralKrausInstrumentHeisenbergAmplification M
+        (1 : Matrix (ι × β) (ι × β) ℂ) = 1 := by
+  classical
+  simp [finiteGeneralKrausInstrumentHeisenbergAmplification,
+    Matrix.mul_kronecker_mul, M.completeness]
+
+
 /-- The finite nonselective Kraus map preserves the trace of every
 complex matrix. The only structural assumption is the instrument's
 Kraus completeness identity; X need not be positive or normalized. -/
