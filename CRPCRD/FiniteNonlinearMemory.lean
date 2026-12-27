@@ -626,10 +626,8 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_eq_propagator_sum
                 (n - 1 - k)) * r n +
             c n * δ n := by
         rw [Finset.sum_range_succ]
-        have hlast :
-            finiteNonlinearUnresolvedPropagator r (n + 1) 0 = 1 := by
-          rfl
-        rw [hlast]
+        simp only [Nat.sub_self, finiteNonlinearUnresolvedPropagator,
+          mul_one]
         have hterms :
             (∑ k ∈ Finset.range n,
               c k * δ k *
