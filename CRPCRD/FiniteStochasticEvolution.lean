@@ -411,6 +411,75 @@ theorem finiteStochasticKernel_l1_zeroMass_strict_contraction
           rw [← Finset.mul_sum]
 
 
+
+
+/-- Doeblin-type strict ℓ¹ contraction from a common subprobability
+minorization. A finite column-stochastic kernel contracts every
+zero-total-mass signed vector by the factor 1 - ∑ᵢ νᵢ whenever each
+column dominates the same nonnegative measure ν of strictly
+positive total mass. This generalizes the uniform entrywise lower
+bound by allowing a nonuniform minorizing measure.
+
+**Assumptions:** finite state space; nonnegative column-stochastic
+kernel; common minorizing vector ν with νᵢ ≥ 0,
+νᵢ ≤ Kᵢⱼ for every i,j, and 0 < ∑ᵢ νᵢ ≤ 1; and a real signed
+vector with zero total mass. No irreducibility, reversibility, or
+strict positivity of individual entries is required. -/
+theorem finiteStochasticKernel_l1_zeroMass_strict_contraction_of_common_minorization
+    {n : ℕ} (K : FiniteStochasticKernel n)
+    (ν : Fin n → ℝ)
+    (hνnonneg : ∀ i, 0 ≤ ν i)
+    (hminor : ∀ i j, ν i ≤ K.weight i j)
+    (hνmass_pos : 0 < ∑ i, ν i)
+    (hνmass_le_one : ∑ i, ν i ≤ 1)
+    (x : Fin n → ℝ) (hx : ∑ j, x j = 0) :
+    (∑ i, |∑ j, K.weight i j * x j|) ≤
+      (1 - ∑ i, ν i) * ∑ j, |x j| := by
+  have hcenter (i : Fin n) :
+      (∑ j, K.weight i j * x j) =
+        ∑ j, (K.weight i j - ν i) * x j := by
+    calc
+      (∑ j, K.weight i j * x j) =
+          ∑ j, ((K.weight i j - ν i) * x j + ν i * x j) := by
+            apply Finset.sum_congr rfl
+            intro j hj
+            ring
+      _ = (∑ j, (K.weight i j - ν i) * x j) +
+          ν i * (∑ j, x j) := by
+            rw [Finset.sum_add_distrib, ← Finset.mul_sum]
+      _ = ∑ j, (K.weight i j - ν i) * x j := by
+            rw [hx]
+            ring
+  have hcolumn (j : Fin n) :
+      (∑ i, (K.weight i j - ν i)) =
+        1 - ∑ i, ν i := by
+    rw [Finset.sum_sub_distrib, K.column_sum_one j]
+  calc
+    (∑ i, |∑ j, K.weight i j * x j|) =
+        ∑ i, |∑ j, (K.weight i j - ν i) * x j| := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          rw [hcenter i]
+    _ ≤ ∑ i, ∑ j, |(K.weight i j - ν i) * x j| := by
+          apply Finset.sum_le_sum
+          intro i hi
+          exact Finset.abs_sum_le_sum_abs _ _
+    _ = ∑ j, (∑ i, (K.weight i j - ν i)) * |x j| := by
+          rw [Finset.sum_comm]
+          apply Finset.sum_congr rfl
+          intro j hj
+          calc
+            (∑ i, |(K.weight i j - ν i) * x j|) =
+                ∑ i, (K.weight i j - ν i) * |x j| := by
+                  apply Finset.sum_congr rfl
+                  intro i hi
+                  rw [abs_mul, abs_of_nonneg (sub_nonneg.mpr (hminor i j))]
+            _ = (∑ i, (K.weight i j - ν i)) * |x j| := by
+                  rw [Finset.sum_mul]
+    _ = (1 - ∑ i, ν i) * ∑ j, |x j| := by
+          simp_rw [hcolumn]
+          rw [← Finset.mul_sum]
+
 /-- A finite column-stochastic kernel with a uniform positive lower
 bound on every entry has at most one invariant probability state.
 The proof applies the strict zero-mass ℓ¹ contraction to the
