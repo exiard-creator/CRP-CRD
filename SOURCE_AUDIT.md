@@ -1,3 +1,36 @@
+## 有限 multi-Kraus instrument の Heisenberg 写像に対する完全正値性 (2026-12-27)
+
+Added `finiteGeneralKrausInstrumentHeisenbergAmplification` and
+`finiteGeneralKrausInstrumentHeisenbergAmplification_posSemidef`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. The result proves
+positive-semidefinite preservation for the Heisenberg-picture map
+after tensoring it with the identity map on an arbitrary finite
+ancilla. Thus it establishes complete positivity of the adjoint
+Kraus map, not only positivity on the system space.
+
+**Assumptions:** finite system, outcome, Kraus-index, and ancilla
+types; an arbitrary finite Kraus instrument; and a positive
+semidefinite input matrix on the system–ancilla product space.
+Kraus completeness is part of the instrument structure but is not
+used by this positivity proof. No trace normalization is required.
+
+**Duplicate check:** inspected the complete current
+`FiniteGeneralKrausInstrument.lean` and grepped for the proposed
+declaration and amplification names; neither existed before insertion.
+GitHub exact-name search returned no results. Semantic search found
+the existing Schrödinger-picture selective amplification theorem
+`finiteGeneralKrausInstrumentAmplification_posSemidef`, but no
+Heisenberg-picture ancilla-amplification result. The new declaration
+is inside `namespace CRPCRD`, after the Heisenberg map and its
+unitality theorem, and before the trace-preservation results.
+
+**UNVERIFIED:** code commit
+`dfc8e319d58516936ab44fe7475743657337cdb0` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
 ## 任意有限 Kraus 族の逐次チャネル合成則 (2026-12-27)
 
 Added `finiteProjectiveLudersChannel_compose_eq_product_family_general` to
