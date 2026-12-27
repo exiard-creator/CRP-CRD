@@ -1595,6 +1595,74 @@ theorem finiteStochasticKernelDetailedBalance_backward_l2_equality_iff_constant_
     exact sub_self _
 
 
+/-- Equality characterization for the backward L² contraction using
+only the support of the finite transition kernel. The dissipation
+vanishes exactly when, for each target state, all source states with
+positive transition weight into that target have the same observable
+value. Thus the equality condition can be read directly from the
+incoming-neighbor sets, without evaluating the backward conditional
+mean.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+Fin n; strictly positive reference weights π; and detailed balance
+with respect to π. No irreducibility, connectedness, or aperiodicity
+is assumed. This is a finite discrete-time characterization. -/
+theorem finiteStochasticKernelDetailedBalance_backward_l2_equality_iff_support_pairwise_constant
+    {n : ℕ} (K : FiniteStochasticKernel n) (π f : Fin n → ℝ)
+    (hπ_pos : ∀ j, 0 < π j)
+    (hbal : finiteStochasticKernelDetailedBalance K π) :
+    (∑ i, π i * f i ^ 2) -
+        (∑ j, π j *
+          (finiteStochasticKernelBackwardAction K f j) ^ 2) = 0 ↔
+      ∀ j i k, 0 < K.weight i j → 0 < K.weight k j →
+        f i = f k := by
+  constructor
+  · intro heq
+    have hlocal :=
+      (finiteStochasticKernelDetailedBalance_backward_l2_equality_iff
+        K π f hπ_pos hbal).mp heq
+    intro j i k hij hkj
+    calc
+      f i = finiteStochasticKernelBackwardAction K f j := hlocal j i hij
+      _ = f k := (hlocal j k hkj).symm
+  · intro hpair
+    apply
+      (finiteStochasticKernelDetailedBalance_backward_l2_equality_iff
+        K π f hπ_pos hbal).mpr
+    intro j i hij
+    have hexists : ∃ k, 0 < K.weight k j := by
+      by_contra h
+      push_neg at h
+      have hzero : ∀ k, K.weight k j = 0 := by
+        intro k
+        exact le_antisymm (h k) (K.weight_nonneg k j)
+      have hsum : (∑ k, K.weight k j) = 0 := by
+        simp [hzero]
+      rw [K.column_sum_one j] at hsum
+      norm_num at hsum
+    obtain ⟨k, hkj⟩ := hexists
+    have hmean :
+        finiteStochasticKernelBackwardAction K f j = f k := by
+      change (∑ a, K.weight a j * f a) = f k
+      calc
+        (∑ a, K.weight a j * f a) =
+            ∑ a, K.weight a j * f k := by
+              apply Finset.sum_congr rfl
+              intro a ha
+              by_cases hweight : 0 < K.weight a j
+              · rw [hpair j a k hweight hkj]
+              · have hzero : K.weight a j = 0 :=
+                  le_antisymm (le_of_not_gt hweight)
+                    (K.weight_nonneg a j)
+                simp [hzero]
+        _ = f k := by
+              rw [← Finset.sum_mul, K.column_sum_one j]
+              ring
+    calc
+      f i = f k := hpair j i k hij hkj
+      _ = finiteStochasticKernelBackwardAction K f j := hmean.symm
+
+
 /-- A reversible finite stochastic kernel has at most one invariant
 probability state when its positive-transition support is connected.
 Unlike the uniform-minorization uniqueness theorem above, this does
