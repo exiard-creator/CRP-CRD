@@ -1,3 +1,33 @@
+## 四段階有限 discarded-Kraus 操作の部分トレース逐次合成則 (2026-12-28)
+
+Added `finiteGeneralPartialTraceRight_discardedKraus_four_stage_sequential_compose` to
+`CRPCRD/FiniteGeneralPartialTrace.lean`. It groups four chronological
+discarded-subsystem Kraus stages into two composite stages and proves
+that partial tracing the resulting joint output is equivalent to
+applying one flattened product Kraus family before the partial trace.
+Unlike an effect-only identity, the theorem retains the full reduced
+output matrix.
+
+**Assumptions:** finite retained and discarded coordinate types;
+finite Kraus-index types E, F, G, and H; arbitrary complex Kraus
+families V, W, U, X; and an arbitrary complex joint input matrix M.
+No Kraus completeness, positivity, Hermiticity, or trace-normalization
+assumption is imposed.
+
+**Duplicate check:** exact-name search returned no matches. Semantic
+search found the existing two-stage full partial-trace composition and
+four-stage weighted effect-composition laws, but no four-stage
+full-output partial-trace composition theorem. The theorem is appended
+after its two-stage dependency, inside `namespace CRPCRD` and the
+existing noncomputable section, outside all existing proof blocks.
+
+**UNVERIFIED:** source commit
+`01acea8fd893a3f7aa6354a2c00e46917aaba408` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
+builds are pending. No GitHub Actions were run.
+
+---
+
 
 ---
 
