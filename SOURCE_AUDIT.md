@@ -1,3 +1,39 @@
+## 有限モード結合と任意座標 cut-off の可換性の必要十分条件 (2026-12-27)
+
+Added
+`finiteModeCoupling_commutes_cutoff_iff_no_cross_terms` to
+`CRPCRD/FiniteSpectralSectors.lean`. A real finite mode-coupling
+operator commutes with a selected/discarded coordinate cutoff for
+every input vector exactly when every matrix entry crossing that
+partition is zero. The converse is obtained by testing coordinate
+basis vectors, so the criterion detects all cross-block entries.
+
+**Assumptions:** finite coordinate type `Fin n`; an arbitrary
+mode-selection predicate; and an arbitrary real coupling matrix.
+No symmetry, positivity, spectral nondegeneracy, or invertibility
+assumption is imposed. This is a finite algebraic cutoff-invariance
+criterion, not a continuum spectral theorem.
+
+**Duplicate check:** inspected the complete current
+`FiniteSpectralSectors.lean` source and grepped for the exact
+declaration name before insertion; it was absent. GitHub exact-name
+search returned no match. The existing
+`finiteModeHeatEvolution_commutes_cutoff` covers only the diagonal
+heat evolution, while
+`finiteModeCoupling_preserves_spectral_sector` is a one-way
+criterion for equal-eigenvalue sectors. Neither characterizes
+commutation of an arbitrary coupling with an arbitrary selected-mode
+cutoff. The declaration is inside
+`namespace CRPCRD.Omnidirectional`, immediately after the cutoff
+definition it uses.
+
+**UNVERIFIED:** code commit
+`74bb4f17f53bdd9a4b22a85a4bd3362990329272` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限スペクトル部門保存と結合行列のブロック対角性の同値 (2026-12-27)
 
 Added
@@ -25,10 +61,9 @@ eigenspaces. The theorem is inside
 `namespace CRPCRD.Omnidirectional`, immediately after the
 one-way preservation theorem it strengthens.
 
-**UNVERIFIED:** code commit
-`ad5f6ac8e211b037b6342b1650ad997106499076` is pushed to `main`.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
-builds are pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed audit commit `4faf25e`; target
+module `CRPCRD.FiniteSpectralSectors` exited 0 with zero errors,
+and the full repository build succeeded. No GitHub Actions were run.
 
 ---
 
