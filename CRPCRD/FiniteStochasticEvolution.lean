@@ -3662,7 +3662,7 @@ No minorization, irreducibility, invariant state, reversibility, or
 time-homogeneity assumption is required. -/
 theorem finiteStochasticEvolutionNonautonomousIterate_l1_perturbation_bound
     {n : ℕ} (K L : ℕ → FiniteStochasticKernel n)
-    (δ : ℕ → ℝ) (hδ : ∀ r, 0 ≤ δ r)
+    (δ : ℕ → ℝ)
     (hcolumn : ∀ r j,
       (∑ i, |(K r).weight i j - (L r).weight i j|) ≤ δ r)
     (ρ σ : FiniteProbabilityState n) (m : ℕ) :
