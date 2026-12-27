@@ -1,3 +1,33 @@
+## 有限 pointer commutant の二側逆行列への保存 (2026-12-27)
+
+Added `finitePointerMatrix_commutes_with_two_sided_inverse` to
+`CRPCRD/FinitePointerCommutant.lean`. It proves that a matrix
+commuting with the interaction matrix also commutes with any
+two-sided inverse of that matrix. Thus, when the finite discrete
+interaction operator is invertible, its inverse preserves the same
+pointer-sector commutant.
+
+**Assumptions:** a finite coordinate type; arbitrary complex square
+matrices P, H, and R; P * H = H * P; and both H * R = 1 and
+R * H = 1. No normality, self-adjointness, positivity, or spectral
+nondegeneracy is assumed.
+
+**Duplicate check:** inspected and grepped the complete current
+`FinitePointerCommutant.lean` source for the exact declaration name;
+it was absent. GitHub exact-name search returned no matches.
+Semantic searches found no finite pointer-matrix theorem asserting
+commutation with a supplied two-sided inverse. The preceding
+all-discrete-iterates theorem concerns natural powers and does not
+state this inverse-preservation result. The declaration is inside
+`namespace CRPCRD`, after the commutant criterion and its
+discrete-iterate extension.
+
+**UNVERIFIED:** code commit `ee8fbdd` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限 pointer commutant の全離散時間反復に対する特徴づけ (2026-12-27)
 
 Added
