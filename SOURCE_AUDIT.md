@@ -1,3 +1,38 @@
+## 有限非交差ペアリングの相手端点を最初の釣り合い点で特徴づける定理 (2026-12-27)
+
+Added
+`finiteQubitPerfectPairingNoncrossing_partner_first_balance_point`
+to `CRPCRD/FiniteQubitLadderOperators.lean`. For a chosen left
+endpoint (i), its partner (j) is characterized as the unique
+position (t) in ([i,j]) where the closed interval ([i,t])
+contains equally many left and right endpoints. Every earlier
+position has a strict excess of left endpoints. This makes the
+stack/first-return interpretation of a finite noncrossing matching
+explicit.
+
+**Assumptions:** finite perfect pairing on `Fin (2*k)`; the
+noncrossing condition; a selected left endpoint; and a candidate
+position between that endpoint and its partner. No Catalan-family
+enumeration, auxiliary pair-label uniqueness, or continuum claim
+is made.
+
+**Duplicate check:** grepped the complete
+`FiniteQubitLadderOperators.lean`; the exact declaration name
+had zero matches. GitHub exact-name and semantic searches found
+no equivalent first-balance-point theorem. The source already
+contained interval endpoint balance at the partner and strict
+prefix imbalance before it, but did not package them as the
+first-return characterization. The new theorem is inside
+`namespace CRPCRD` and placed immediately after both dependency
+lemmas.
+
+**UNVERIFIED:** code commit `36cbb5e` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module
+build and full repository build are pending. No local build or
+GitHub Actions were run.
+
+---
+
 ## 有限 conditional record ray の rank-one projective distinguishability (2026-12-27)
 
 Added `finiteEnvironmentRecordRayProjector`,
