@@ -1,3 +1,37 @@
+## 四段階 trace-preserving discarded-Kraus 操作と保持系 Kraus 操作の部分トレース両立則 (2026-12-28)
+
+Added `finiteGeneralPartialTraceRight_tracePreserving_fourStage_discardedKraus_commutes_with_retainedKraus` to
+`CRPCRD/FiniteGeneralPartialTrace.lean`. Four chronological
+discarded-subsystem Kraus stages V, W, U, X, each satisfying its own
+Kraus completeness identity, can be composed before partial trace
+without changing the reduced result of an arbitrary independent
+retained-subsystem Kraus operation K. The input joint matrix remains
+arbitrary and the conclusion is an equality of full reduced matrices,
+not merely equality of traces.
+
+**Assumptions:** finite retained/discarded coordinate types; finite
+Kraus-index types E, F, G, H, J; arbitrary complex families V, W, U,
+X and K; arbitrary complex joint input M; and four separate
+trace-preserving identities `∑ V†V = 1`, `∑ W†W = 1`,
+`∑ U†U = 1`, and `∑ X†X = 1`. No positivity, Hermiticity, or
+trace normalization of M is assumed.
+
+**Duplicate check:** exact-name search returned no matches. Semantic
+search found the general four-stage weighted effect-composition law
+and the one-stage discarded-channel/retained-channel compatibility
+law, but no theorem combining four independently trace-preserving
+discarded stages with the retained Kraus operation at the full
+reduced-matrix level. The theorem is appended after both dependencies,
+inside `namespace CRPCRD` and the existing noncomputable section,
+outside existing proof blocks.
+
+**UNVERIFIED:** source commit
+`93e73b1461d55a6b0e313969edb6ed9dffef8af9` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and
+full-repository builds are pending. No GitHub Actions were run.
+
+---
+
 ## 八段階有限 Kraus instrument の joint-event 確率と Born trace pairing (2026-12-28)
 
 Added `finiteGeneralKrausInstrumentCompose_eightStage_joint_event_probability_eq_effectTrace`
@@ -24,9 +58,14 @@ operator-level coarse-graining theorem. It is placed after all
 dependencies, inside the existing namespace and noncomputable
 section, outside existing proof blocks.
 
-**UNVERIFIED:** implementation commit `8efe48c72dcdd152df02d9c5c6c50f6af507d3d3` is pushed to `main`.
-Muse's Lean 4.19.0 target-module and full-repository builds are
-pending. No GitHub Actions were run.
+**VERIFIED:** Muse confirmed that the corrected source at
+commit `9cf2c3927e69ddca30f4edc26e907d9c8e241b9f` builds successfully:
+`CRPCRD.FiniteGeneralKrausInstrument` exited 0 with zero errors,
+and the full repository build also succeeded. The initial theorem
+implementation was added in commit
+`8efe48c72dcdd152df02d9c5c6c50f6af507d3d3`; the syntax repair was
+made in `9cf2c3927e69ddca30f4edc26e907d9c8e241b9f`.
+No GitHub Actions were run.
 
 ---
 
