@@ -1,3 +1,37 @@
+## 有限不変確率 support 内の到達可能性の対称性 (2026-12-27)
+
+Added
+`finiteStochasticKernel_invariantProbability_positive_support_reachability_symmetric`
+to `CRPCRD/FiniteStochasticEvolution.lean`. If a state with
+positive invariant mass can reach another state through a finite
+path of positive transitions, then that other state can reach the
+original state as well. Thus no transient vertex is reachable from
+the stationary support.
+
+**Assumptions:** finite state space `Fin n`; a nonnegative
+column-stochastic kernel; an invariant finite probability state;
+a source with strictly positive invariant mass; and a finite path
+of strictly positive transition weights from that source. No
+irreducibility, reversibility, aperiodicity, or global positivity
+is assumed.
+
+**Duplicate check:** grepped the complete current
+`FiniteStochasticEvolution.lean`; the exact proposed declaration
+name had zero matches. The existing
+`finiteStochasticKernel_invariantProbability_support_closed`
+proves one-step forward support closure, while
+`finiteStochasticKernel_invariantProbability_positive_edge_return_path`
+proves a return path for one specified positive edge. Neither
+states symmetry of reachability along an arbitrary finite positive
+path. GitHub exact-name search returned no match.
+
+**UNVERIFIED:** code commit `9c1efb7` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module build
+and full repository build are pending. No local build or GitHub
+Actions were run.
+
+---
+
 ## 有限不変確率に対する非可逆 Dirichlet 形式恒等式 (2026-12-27)
 
 Added `finiteStochasticKernel_invariantProbability_dirichletForm_identity`
@@ -22,10 +56,10 @@ from an invariant probability state. The new theorem is placed
 inside the existing namespace after its required stochastic
 definitions and the invariant-observable balance result.
 
-**UNVERIFIED:** code commit `f05402d` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module build
-and full repository build are pending. No local build or GitHub
-Actions were run.
+**VERIFIED:** Muse confirmed audit commit `996842c`:
+`CRPCRD.FiniteStochasticEvolution` passed with exit 0 and zero
+errors, and the full repository build succeeded. This verifies the
+code commit `f05402d` containing this theorem.
 
 ---
 
