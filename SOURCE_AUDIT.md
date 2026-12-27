@@ -23,10 +23,10 @@ form. The proof combines the existing finite Green representation
 with the strict source-solution pairing theorem, and is placed after
 both dependencies inside `namespace CRPCRD`.
 
-**UNVERIFIED:** code commit `a0ed726` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module build
-and full repository build are pending. No local build or GitHub
-Actions were run.
+**VERIFIED:** Muse confirmed audit commit `b4774d6`:
+`CRPCRD.FiniteGraphSchrodingerPropagation` passed with exit 0 and
+zero errors, and the full repository build succeeded. This verifies
+the code commit `a0ed726` containing this theorem.
 
 ---
 
