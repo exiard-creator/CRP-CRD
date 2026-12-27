@@ -539,6 +539,36 @@ theorem finiteProjectiveLudersChannel_hilbertSchmidt_selfAdjoint
           simp only [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose, hself k]
           simp [Matrix.mul_assoc]
 
+
+/-- The residual removed by a finite projective Lüders channel is
+Hilbert--Schmidt orthogonal to every dephased observable. Equivalently,
+the channel is the orthogonal projection onto its fixed-point range
+for the trace pairing.
+
+**Assumptions:** finite outcome and coordinate types; each outcome
+operator is self-adjoint and idempotent; and distinct outcomes have
+zero ordered product. Completeness is not required. This is a finite
+matrix identity and makes no infinite-dimensional claim. -/
+theorem finiteProjectiveLudersChannel_hilbertSchmidt_residual_orthogonal
+    (P : κ → Matrix ι ι ℂ) (A B : Matrix ι ι ℂ)
+    (hself : ∀ k, (P k)ᴴ = P k)
+    (hidempotent : ∀ k, P k * P k = P k)
+    (horthogonal : ∀ k l, k ≠ l → P k * P l = 0) :
+    Matrix.trace
+        ((A - finiteProjectiveLudersChannel P A)ᴴ *
+          finiteProjectiveLudersChannel P B) = 0 := by
+  have hpair := finiteProjectiveLudersChannel_hilbertSchmidt_selfAdjoint
+    (P := P) (A := A) (B := B) hself
+  have hpair_fixed := finiteProjectiveLudersChannel_hilbertSchmidt_selfAdjoint
+    (P := P) (A := finiteProjectiveLudersChannel P A) (B := B) hself
+  have hfixed := finiteProjectiveLudersChannel_idempotent
+    (P := P) (A := A) hself hidempotent horthogonal
+  rw [Matrix.sub_conjTranspose, Matrix.sub_mul, Matrix.trace_sub]
+  rw [hpair]
+  rw [hfixed] at hpair_fixed
+  rw [hpair_fixed]
+  simp
+
 end
 
 end CRPCRD
