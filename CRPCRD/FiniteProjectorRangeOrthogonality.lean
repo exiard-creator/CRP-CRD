@@ -343,6 +343,43 @@ noncomputable def finiteCoordinateProjector_finite_coarse_graining
             rw [Finset.sum_comm]
 
 
+/-- Coarse-graining a finite family of pairwise orthogonal
+projectors preserves each selected branch: composing the coarse-grained
+projector with any selected member returns that member.
+
+**Assumptions:** finite outcome and coordinate types; self-adjoint
+idempotent complex-linear projectors; pairwise zero ordered products;
+and membership of the selected index in the coarse-graining set.
+No completeness or input-state normalization is required. -/
+theorem finiteCoordinateProjector_finite_coarse_graining_comp_member
+    {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]
+    (P : ι → FiniteCoordinateProjector κ) (s : Finset ι)
+    (horthP : ∀ i j, i ≠ j →
+      (P i).map.comp (P j).map = 0)
+    (i : ι) (hi : i ∈ s) :
+    (finiteCoordinateProjector_finite_coarse_graining P s horthP).map.comp
+      (P i).map = (P i).map := by
+  classical
+  apply LinearMap.ext
+  intro x
+  simp only [LinearMap.comp_apply,
+    finiteCoordinateProjector_finite_coarse_graining]
+  change (∑ j ∈ s, (P j).map ((P i).map x)) = (P i).map x
+  rw [Finset.sum_eq_single i]
+  · have hid := congrArg
+      (fun L : (κ → ℂ) →ₗ[ℂ] (κ → ℂ) => L x) (P i).idempotent
+    simpa using hid
+  · intro j hj hji
+    have hzero : (P j).map ((P i).map x) = 0 := by
+      have h := congrArg
+        (fun L : (κ → ℂ) →ₗ[ℂ] (κ → ℂ) => L x)
+        (horthP j i hji)
+      simpa using h
+    exact hzero
+  · intro hnot
+    exact (hnot hi).elim
+
+
 /-- The total Born weight of any selected finite family of pairwise
 orthogonal projective outcomes is bounded by the input weight, even
 when the selected family is not complete. This is the finite
