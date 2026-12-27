@@ -3502,8 +3502,8 @@ theorem finiteQubitPerfectPairingNoncrossing_partner_first_balance_point
     omega
   · intro h
     subst t
-    exact finiteQubitPerfectPairingNoncrossing_interval_endpoint_balance
-      P hnc i (finiteQubitPerfectPairingPartner P i) hi rfl
+    exact (finiteQubitPerfectPairingNoncrossing_interval_endpoint_balance
+      P hnc i (finiteQubitPerfectPairingPartner P i) hi rfl).symm
 
 
 /-! ### Uniqueness of the noncrossing matching from its Dyck word -/
