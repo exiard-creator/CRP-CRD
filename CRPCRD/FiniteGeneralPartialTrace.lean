@@ -1695,21 +1695,21 @@ theorem finiteGeneralPartialTraceRight_tracePreserving_fourStage_discardedKraus_
     (hU : ∑ k, (U k)ᴴ * U k = 1)
     (hX : ∑ h, (X h)ᴴ * X h = 1) :
     finiteGeneralPartialTraceRight
-      (∑ e, finiteGeneralPartialTraceRight_lift (A := A) (D := D) (K e) *
+      (∑ e, (finiteGeneralPartialTraceRight_lift (A := A) (D := D) (K e) *
         (∑ p : H × (G × (F × E)),
           finiteGeneralPartialTraceRight_discardedLift (A := A) (D := D)
               (X p.1 * (U p.2.1 * (W p.2.2.1 * V p.2.2.2))) * M *
             ((finiteGeneralPartialTraceRight_discardedLift (A := A) (D := D)
-              (X p.1 * (U p.2.1 * (W p.2.2.1 * V p.2.2.2))) )ᴴ) *
-        (finiteGeneralPartialTraceRight_lift (A := A) (D := D) (K e))ᴴ) =
+              (X p.1 * (U p.2.1 * (W p.2.2.1 * V p.2.2.2))) )ᴴ)) *
+        (finiteGeneralPartialTraceRight_lift (A := A) (D := D) (K e))ᴴ)) =
     ∑ e, K e * finiteGeneralPartialTraceRight M * (K e)ᴴ := by
   have hflat :
       ∑ p : H × (G × (F × E)),
         (X p.1 * (U p.2.1 * (W p.2.2.1 * V p.2.2.2)))ᴴ *
           (X p.1 * (U p.2.1 * (W p.2.2.1 * V p.2.2.2))) = 1 := by
-    rw [finiteGeneralPartialTraceRight_discardedKraus_four_stage_weighted_compose
-      (D := D) V W U X (1 : Matrix D D ℂ)]
-    simp [hX, hU, hW, hV]
+    have h := finiteGeneralPartialTraceRight_discardedKraus_four_stage_weighted_compose
+      (D := D) V W U X (1 : Matrix D D ℂ)
+    simpa [hX, hU, hW, hV] using h
   exact finiteGeneralPartialTraceRight_bipartiteKraus_tracePreserving_discarded_reduces_to_retainedKraus
     (A := A) (D := D) K
     (fun p : H × (G × (F × E)) =>
