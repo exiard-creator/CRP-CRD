@@ -10223,6 +10223,37 @@ variation-of-constants identity. The existing
 `finiteResolvedMemory_eq_finite_convolution` are scalar-only; no
 equivalent vector-valued theorem or definition was found.
 
-**UNVERIFIED:** code commit `3d3f86c` is pushed to `main`.
+**VERIFIED:** Muse confirmed commit `996bb6a`:
+`CRPCRD.FiniteBlockMemory` passed with exit 0 and zero errors,
+and the full repository build succeeded. The theorem statement
+and assumptions are unchanged.
+
+
+## 有限次元ベクトル値 block memory の閉形式 convolution 恒等式 (2026-12-27)
+
+Added `finiteVectorResolvedMemory_eq_finite_convolution` to
+`CRPCRD/FiniteBlockMemory.lean`. It expresses the vector-valued
+causal memory exactly as a finite sum of unresolved inputs,
+each propagated through the resolved dynamics by the appropriate
+matrix power. This upgrades the scalar finite convolution formula
+to rectangular block coupling and vector-valued histories.
+
+**Assumptions:** finite coordinate dimensions r and s; arbitrary
+real matrices A : Fin r → Fin r and B : Fin s → Fin r in matrix
+form; an arbitrary unresolved vector history; and a finite horizon
+N. No symmetry, positivity, contraction, or invertibility
+assumption is imposed. The result is finite and discrete-time only.
+
+**Duplicate check:** searched the exact declaration name
+`finiteVectorResolvedMemory_eq_finite_convolution`, the existing
+vector block-memory theorem, and semantic variants for a vector-valued
+finite convolution formula. No equivalent declaration was found.
+The existing `finiteResolvedMemory_eq_finite_convolution` is
+scalar-valued, while `finiteVectorBlock_resolved_exact_memory`
+is the vector-valued variation-of-constants identity but leaves the
+memory accumulator recursive; neither states this closed matrix
+convolution formula.
+
+**UNVERIFIED:** code commit `3bb1343` is pushed to `main`.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
 build are pending. No local build or GitHub Actions were run.
