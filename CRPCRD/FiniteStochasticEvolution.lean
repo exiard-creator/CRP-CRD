@@ -694,6 +694,7 @@ theorem finiteStochasticEvolutionIterate_cesaro_boundary_identity
         c * (∑ j, K.weight i j *
           (∑ r ∈ Finset.range m,
             (finiteStochasticEvolutionIterate K r ρ).population j)) := by
+              rw [Finset.mul_sum]
               apply Finset.sum_congr rfl
               intro j hj
               ring
@@ -712,9 +713,6 @@ theorem finiteStochasticEvolutionIterate_cesaro_boundary_identity
       _ = c * (∑ r ∈ Finset.range m,
           (finiteStochasticEvolutionIterate K (r + 1) ρ).population i) := by
               congr 1
-              apply Finset.sum_congr rfl
-              intro r hr
-              exact hstep r
   have htel (k : ℕ) :
       (∑ r ∈ Finset.range k,
         (finiteStochasticEvolutionIterate K (r + 1) ρ).population i) -
@@ -726,9 +724,10 @@ theorem finiteStochasticEvolutionIterate_cesaro_boundary_identity
     | zero =>
         simp [finiteStochasticEvolutionIterate]
     | succ k ih =>
-        rw [Finset.sum_range_succ, Finset.sum_range_succ, ih]
-        simp only [finiteStochasticEvolutionIterate]
-        ring
+        rw [Finset.sum_range_succ, Finset.sum_range_succ]
+        have := ih
+        simp only [finiteStochasticEvolutionIterate] at this ⊢
+        linarith [this]
   change
     (∑ j, K.weight i j *
         (c * (∑ r ∈ Finset.range m,
@@ -737,10 +736,7 @@ theorem finiteStochasticEvolutionIterate_cesaro_boundary_identity
         (finiteStochasticEvolutionIterate K r ρ).population i) =
       c * ((finiteStochasticEvolutionIterate K m ρ).population i -
         ρ.population i)
-  rw [hfirst]
-  rw [← mul_sub]
-  rw [htel m]
-  simp [c, finiteStochasticEvolutionIterate]
+  rw [hfirst, ← mul_sub, htel m]
 
 /-- Quantitative geometric convergence toward a given invariant state
 for a uniformly positive finite stochastic kernel.
