@@ -484,7 +484,7 @@ theorem finiteAmplitudeFisherInformation_event_coarseGrain_eq_iff
       · exact False.elim ((ne_of_gt (hρ i hi)) h)
       · exact h
     have : ρ' i / ρ i - m = 0 := (sq_eq_zero_iff).mp hsq
-    dsimp [m]
+    have hm : m = (∑ j ∈ s, ρ' j) / (∑ j ∈ s, ρ j) := rfl
     linarith
   · intro hscore
     have hsum :
@@ -492,9 +492,10 @@ theorem finiteAmplitudeFisherInformation_event_coarseGrain_eq_iff
       apply Finset.sum_eq_zero
       intro i hi
       rw [hscore i hi]
+      have hm : m = (∑ j ∈ s, ρ' j) / (∑ j ∈ s, ρ j) := rfl
+      rw [hm]
       simp
-    rw [← hdef]
-    linarith
+    linarith [hdef, hsum]
 
 
 
