@@ -1162,6 +1162,82 @@ theorem finiteVisibilityRayCoverage_of_two_nonparallel
   rw [hdir, cross3_smul_right, cross3_self]
   simp
 
+/-- Exact finite geometric characterization of visibility-weighted
+transverse coverage: every nonzero displacement has a nonzero
+transverse component in a positively visible view if and only if
+the finite ray family contains a positively visible nonparallel pair.
+
+**Assumptions:** finite unit ray directions, nonnegative posterior
+visibility weights, and the existing per-view transverse-precision
+structure. The characterization itself uses the visibility weights
+and unit directions; no uniform positive visibility lower bound,
+prescribed pair, or continuity assumption is required. -/
+theorem finiteVisibilityRayCoverage_iff_exists_two_nonparallel
+    {n : ℕ} (D : FiniteVisibilityWeightedRayData n) :
+    finiteVisibilityRayCoverage D ↔
+      ∃ q₁ q₂ : Fin n,
+        0 < D.visibility q₁ ∧
+        0 < D.visibility q₂ ∧
+        cross3 (D.direction q₁) (D.direction q₂) ≠ 0 := by
+  constructor
+  · intro hcoverage
+    let e : Vec3 := fun _ => 1
+    have he : e ≠ 0 := by
+      intro hz
+      have hzero := congrFun hz 0
+      norm_num [e] at hzero
+    obtain ⟨q₁, hv₁, _⟩ := hcoverage e he
+    have hr₁ : D.direction q₁ ≠ 0 := by
+      intro hz
+      have hunit := D.direction_unit q₁
+      rw [hz] at hunit
+      norm_num [normSq3, dot3] at hunit
+    obtain ⟨q₂, hv₂, htransverse⟩ :=
+      hcoverage (D.direction q₁) hr₁
+    have hr₂ : D.direction q₂ ≠ 0 := by
+      intro hz
+      have hunit := D.direction_unit q₂
+      rw [hz] at hunit
+      norm_num [normSq3, dot3] at hunit
+    have hnonparallel :
+        cross3 (D.direction q₂) (D.direction q₁) ≠ 0 := by
+      intro hcross
+      obtain ⟨a, hparallel⟩ :=
+        (cross3_eq_zero_iff_parallel
+          (D.direction q₂) (D.direction q₁)).mp hcross
+          |>.resolve_left hr₂
+      have hrr : dot3 (D.direction q₂) (D.direction q₂) = 1 := by
+        simpa [normSq3] using D.direction_unit q₂
+      have hdot :
+          dot3 (D.direction q₂) (a • D.direction q₂) = a := by
+        calc
+          dot3 (D.direction q₂) (a • D.direction q₂) =
+              dot3 (a • D.direction q₂) (D.direction q₂) :=
+                multiview_dot3_comm _ _
+          _ = a * dot3 (D.direction q₂) (D.direction q₂) :=
+                finiteMultiview_dot3_smul_left a
+                  (D.direction q₂) (D.direction q₂)
+          _ = a := by rw [hrr]; ring
+      have hprojection :
+          finiteRayTransverseProjection (D.direction q₂)
+              (a • D.direction q₂) = 0 := by
+        change
+          (a • D.direction q₂) -
+            dot3 (D.direction q₂) (a • D.direction q₂) •
+              D.direction q₂ = 0
+        rw [hdot]
+        ext i
+        simp [Pi.smul_apply]
+      have hzero :
+          finiteRayTransverseProjection
+              (D.direction q₂) (D.direction q₁) = 0 := by
+        rw [hparallel]
+        exact hprojection
+      exact htransverse hzero
+    exact ⟨q₂, q₁, hv₂, hv₁, hnonparallel⟩
+  · rintro ⟨q₁, q₂, hv₁, hv₂, hnonparallel⟩
+    exact finiteVisibilityRayCoverage_of_two_nonparallel
+      D q₁ q₂ hv₁ hv₂ hnonparallel
 
 
 /-- Strict minimization of the original equation-(44) residual
