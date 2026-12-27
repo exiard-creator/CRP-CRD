@@ -1,3 +1,44 @@
+## 有限確率核の有限凸混合に対する一様 minorization 下界の重み付き保存則 (2026-12-28)
+
+Added
+`finiteStochasticKernelFiniteConvexCombination_uniformMinorization`
+to `CRPCRD/FiniteStochasticEvolution.lean`. If each component
+kernel `K a` has entrywise lower bound `ε a`, then the finite
+convex mixture has entrywise lower bound
+`∑ a, w a * ε a`. The bound is the exact mixture-weighted
+combination of the component minorization constants and can be
+passed to the existing finite strict-contraction results.
+
+**Assumptions:** a finite index type `α`; finite nonnegative
+column-stochastic kernels `K a`; nonnegative weights `w a`
+summing to one; and componentwise entrywise lower bounds
+`ε a ≤ (K a).weight i j`. The constants `ε a` need not be
+strictly positive for this lower-bound theorem. No irreducibility,
+reversibility, invariant probability state, or extra positivity
+assumption is imposed.
+
+**Duplicate check:** exact-name searches for
+`finiteStochasticKernelFiniteConvexCombination_uniformMinorization`,
+`finiteStochasticKernelFiniteConvexCombination_minorization`, and
+`finiteStochasticKernelConvexCombination_uniformMinorization`
+returned no matches. The module already defines finite convex
+mixtures and proves preservation of common invariant states, while
+the separate binary-composition theorem gives a multiplicative
+minorization law. Neither gives the weighted lower-bound law for
+arbitrary finite convex mixtures. The theorem is placed immediately
+after the finite-mixture kernel definition, inside
+`namespace CRPCRD.Omnidirectional`, before the invariant-state
+mixture theorem that follows. All finite type parameters and
+instances are explicit; no existing definition or theorem statement
+was changed.
+
+**UNVERIFIED:** source commit
+`332d9bbe7ebc433ec89e1eeb6aaff41bffe42254` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository builds are
+pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限確率核の合成に対する一様 minorization 下界の積則 (2026-12-28)
 
 Added
@@ -26,10 +67,11 @@ associativity theorem, inside `namespace CRPCRD.Omnidirectional`,
 with all finite type parameters and assumptions explicit. No
 existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source commit
-`8d68266fc79ecc79ce89edc3511f2eaaf41431e4` is pushed to `main`.
-Muse's Lean 4.19.0 target-module and full-repository builds are
-pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** corrected source commit
+`42df547effb27e611913005d99f6b9529f8230ed` builds successfully:
+`CRPCRD.FiniteStochasticEvolution` exited 0 with zero errors, and
+the full-repository build succeeded. No `error/error.md` changes
+and no GitHub Actions were used.
 
 ---
 
