@@ -810,19 +810,22 @@ theorem finiteOrthogonalProjectorFamily_hilbertSchmidt_pythagorean
         · exact hidempotent k
         · intro l hl hlne
           rw [horthogonal k l (Ne.symm hlne)]
-          simp
         · simp
       _ = Q := by rfl
   have hterm (k : κ) :
       Matrix.trace ((P k * A)ᴴ * (P k * A)) =
         Matrix.trace (Aᴴ * P k * A) := by
     rw [Matrix.conjTranspose_mul, hself k]
-    simp [Matrix.mul_assoc, hidempotent k]
+    congr 1
+    calc Aᴴ * P k * (P k * A) = Aᴴ * ((P k * P k) * A) := by
+          simp [Matrix.mul_assoc]
+      _ = Aᴴ * P k * A := by
+            rw [hidempotent k]
+            simp [Matrix.mul_assoc]
   calc
     Matrix.trace ((Q * A)ᴴ * (Q * A)) =
         Matrix.trace (Aᴴ * Qᴴ * (Q * A)) := by
           rw [Matrix.conjTranspose_mul]
-          simp [Matrix.mul_assoc]
     _ = Matrix.trace (Aᴴ * Q * A) := by
           rw [hQself]
           congr 1
