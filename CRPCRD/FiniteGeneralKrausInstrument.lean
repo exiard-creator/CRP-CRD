@@ -1382,3 +1382,49 @@ theorem finiteGeneralKrausInstrumentCompose_effect_first_marginal
             exact finiteGeneralKrausInstrumentCompose_effect M N k j
     _ = finiteGeneralKrausInstrumentHeisenbergApply M
           (finiteGeneralKrausInstrumentEffect N j) := rfl
+
+/-- Coarse-graining both outcomes of a sequential finite Kraus
+instrument gives the sum of the first-stage selective Heisenberg
+pullbacks of the second-stage event effect. This is the joint-event
+POVM effect for arbitrary finite event sets in the two outcome
+spaces, not just a marginal over all outcomes.
+
+**Assumptions:** two finite Kraus instruments with finite system,
+outcome, and Kraus-index types and their existing completeness
+identities; arbitrary finite subsets of the two outcome types.
+No input state, positivity, or probability-nonzero assumption is
+required. -/
+theorem finiteGeneralKrausInstrumentCompose_effect_joint_coarse_graining
+    {β : Type*} [Fintype β] [DecidableEq β]
+    {γ : Type*} [Fintype γ] [DecidableEq γ]
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (N : FiniteGeneralKrausInstrument (ι := ι) (κ := β) (α := γ))
+    (s : Finset κ) (t : Finset β) :
+    (∑ k ∈ s, ∑ j ∈ t,
+      finiteGeneralKrausInstrumentEffect
+        (finiteGeneralKrausInstrumentCompose M N) (k, j)) =
+      ∑ k ∈ s,
+        finiteGeneralKrausInstrumentSelectiveHeisenbergApply M k
+          (∑ j ∈ t, finiteGeneralKrausInstrumentEffect N j) := by
+  calc
+    (∑ k ∈ s, ∑ j ∈ t,
+      finiteGeneralKrausInstrumentEffect
+        (finiteGeneralKrausInstrumentCompose M N) (k, j)) =
+      ∑ k ∈ s, ∑ j ∈ t,
+        finiteGeneralKrausInstrumentSelectiveHeisenbergApply M k
+          (finiteGeneralKrausInstrumentEffect N j) := by
+            apply Finset.sum_congr rfl
+            intro k hk
+            apply Finset.sum_congr rfl
+            intro j hj
+            exact finiteGeneralKrausInstrumentCompose_effect M N k j
+    _ = ∑ k ∈ s,
+          finiteGeneralKrausInstrumentSelectiveHeisenbergApply M k
+            (∑ j ∈ t, finiteGeneralKrausInstrumentEffect N j) := by
+            apply Finset.sum_congr rfl
+            intro k hk
+            unfold finiteGeneralKrausInstrumentSelectiveHeisenbergApply
+            rw [Finset.sum_comm]
+            apply Finset.sum_congr rfl
+            intro a ha
+            rw [← Matrix.sum_mul, ← Matrix.mul_sum]
