@@ -1425,23 +1425,7 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_pos_of_connected
   linarith
 
 
-/-- Strict source comparison for the finite Schrödinger resolvent.
-If two candidate solutions use the same finite weighted graph and
-on-site potential, their sources are ordered everywhere and strictly
-ordered at at least one vertex, then the solutions are strictly
-ordered at every vertex, provided the graph is connected by
-positive-weight edges and the total diagonal coefficient is positive.
 
-The proof applies the connected strict-positivity principle to the
-difference of the two solutions.
-
-**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
-nonnegative edge weights and fixed real on-site potential;
-`0 < c + G.potential i` at every vertex; pointwise source order
-`f i ≤ g i` with strict inequality at some vertex; positive-edge
-connectivity between every pair; and two candidate solutions of the
-same coordinatewise Schrödinger equation. No uniform positive lower
-bound on edge weights is required. -/
 /-- Strict positivity on the positive-edge component of a source.
 For a nonnegative source, every vertex in the positive-coupling
 component of any strictly positive source coordinate has a strictly
