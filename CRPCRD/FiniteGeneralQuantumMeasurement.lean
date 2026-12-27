@@ -640,6 +640,51 @@ theorem finiteGeneralPOVMEventKraus_readout
   change finiteHermitianEffectReadout E ψ = _
   exact hread
 
+
+/-- The square-root Kraus operator of a coarse-grained event
+reproduces that event's effect through K†K. -/
+theorem finiteGeneralPOVMEventKraus_effect
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ) (S : Finset κ) :
+    (finiteGeneralPOVMEventKraus M S)ᴴ *
+      finiteGeneralPOVMEventKraus M S =
+        finiteGeneralPOVMEventEffect M S := by
+  let E := finiteGeneralPOVMEventEffectAsEffect M S
+  change E.positive.sqrtᴴ * E.positive.sqrt = E.toMatrix
+  rw [E.positive.posSemidef_sqrt.isHermitian.eq,
+    E.positive.sqrt_mul_self]
+
+/-- The two square-root Kraus branches associated with an arbitrary
+event and its complement satisfy the operator-level completeness
+identity. This is stronger than equality of their readout
+probabilities: their effects sum to the identity on the full space. -/
+theorem finiteGeneralPOVMEventKraus_compl_completeness
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ) (S : Finset κ) :
+    (finiteGeneralPOVMEventKraus M S)ᴴ *
+        finiteGeneralPOVMEventKraus M S +
+      (finiteGeneralPOVMEventKraus M Sᶜ)ᴴ *
+        finiteGeneralPOVMEventKraus M Sᶜ = 1 := by
+  classical
+  rw [finiteGeneralPOVMEventKraus_effect,
+    finiteGeneralPOVMEventKraus_effect]
+  have hdisj : Disjoint S Sᶜ := by
+    simp [Finset.disjoint_left]
+  have hunion : S ∪ Sᶜ = (Finset.univ : Finset κ) := by
+    ext k
+    simp
+  calc
+    finiteGeneralPOVMEventEffect M S +
+        finiteGeneralPOVMEventEffect M Sᶜ =
+      finiteGeneralPOVMEventEffect M (S ∪ Sᶜ) := by
+        unfold finiteGeneralPOVMEventEffect
+        exact (Finset.sum_union hdisj).symm
+    _ = finiteGeneralPOVMEventEffect M Finset.univ := by
+      rw [hunion]
+    _ = 1 := by
+      unfold finiteGeneralPOVMEventEffect
+      simpa using M.normalized
+
 end
 
 end CRPCRD
