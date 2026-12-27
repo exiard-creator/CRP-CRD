@@ -172,4 +172,42 @@ theorem finitePointerProjector_complete_commuting_family_block_decomposition
             ← Matrix.mul_assoc, hidempotent k]
 
 
+/-- A diagonal sector-block decomposition has no blocks between
+distinct sectors when the finite projectors are pairwise orthogonal.
+This is the converse structural consequence to the commutation-based
+block decomposition above: once the full matrix is reconstructed
+from diagonal blocks, every off-diagonal sector block must vanish.
+
+**Assumptions:** finite outcome and matrix-coordinate types; an
+arbitrary complex matrix family and interaction matrix; pairwise
+ordered-product orthogonality
+`P i * P j = 0` for distinct indices; and the exact diagonal
+decomposition `H = ∑ k, P k * H * P k`. No positivity,
+self-adjointness, idempotence, or state normalization is required. -/
+theorem finitePointerProjector_block_decomposition_eliminates_cross_sector_blocks
+    {ι K : Type*} [Fintype ι] [DecidableEq ι]
+    [Fintype K] [DecidableEq K]
+    (P : K → Matrix ι ι ℂ) (H : Matrix ι ι ℂ)
+    (horth : ∀ i j, i ≠ j → P i * P j = 0)
+    (hdecomp : H = ∑ k, P k * H * P k)
+    (i j : K) (hij : i ≠ j) :
+    P i * H * P j = 0 := by
+  rw [hdecomp]
+  simp only [Matrix.mul_sum, Finset.sum_mul]
+  apply Finset.sum_eq_zero
+  intro k hk
+  by_cases hik : i = k
+  · subst k
+    have hright : P i * H * P i * P j = 0 := by
+      rw [← Matrix.mul_assoc, horth i j hij]
+      simp
+    exact hright
+  · have hleft : P i * P k = 0 := horth i k hik
+    calc
+      P i * (P k * H * P k) * P j =
+          ((P i * P k) * H * P k) * P j := by
+            simp [Matrix.mul_assoc]
+      _ = 0 := by rw [hleft]; simp
+
+
 end CRPCRD
