@@ -3032,7 +3032,7 @@ theorem finiteStochasticKernel_exists_invariantProbability
     exact ⟨hcesaro_nonneg m, hcesaro_total m⟩
   obtain ⟨x, hx, φ, hφ, hseq⟩ :=
     IsCompact.tendsto_subseq
-      (isCompact_stdSimplex ℝ (Fin n)) hcesaro_mem
+      (isCompact_stdSimplex (Fin n)) hcesaro_mem
   change (∀ i, 0 ≤ x i) ∧ ∑ i, x i = 1 at hx
   let evolveVec : (Fin n → ℝ) → (Fin n → ℝ) :=
     fun p i => ∑ j, K.weight i j * p j
