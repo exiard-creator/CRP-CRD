@@ -379,7 +379,8 @@ theorem finiteDensityWeightedMixture_lastWeight_tail_unique
   simp only [finiteDensityConvexMix, Matrix.add_apply,
     Matrix.smul_apply] at hentry
   have hc : ((1 - w k : ℝ) : ℂ) ≠ 0 := by
-    exact_mod_cast (sub_ne_zero.mpr (ne_of_lt hlt))
+    exact_mod_cast (ne_of_gt (sub_pos.mpr hlt))
+  simp only [smul_eq_mul] at hentry
   have hcancel :
       ((1 - w k : ℝ) : ℂ) * σ.matrix i j =
         ((1 - w k : ℝ) : ℂ) * τ.matrix i j := by
