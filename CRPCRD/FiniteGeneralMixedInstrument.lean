@@ -459,6 +459,41 @@ def finiteProjectiveLudersChannel
   ∑ k, P k * A * (P k)ᴴ
 
 
+
+/-- Composition law for two finite self-adjoint Kraus families that
+commute across families. Applying the Q-channel and then the P-channel
+is exactly the single channel whose Kraus operators are the products
+P k * Q l.
+
+**Assumptions:** finite outcome types and a finite coordinate type;
+both operator families are self-adjoint; and every P k commutes with
+every Q l. No idempotence, within-family orthogonality, completeness,
+positivity, or input-state normalization is required. -/
+theorem finiteProjectiveLudersChannel_compose_commuting_families_eq_product_family
+    (P : κ → Matrix ι ι ℂ) (Q : κ → Matrix ι ι ℂ)
+    (A : Matrix ι ι ℂ)
+    (hPself : ∀ k, (P k)ᴴ = P k)
+    (hQself : ∀ l, (Q l)ᴴ = Q l)
+    (hPQ : ∀ k l, P k * Q l = Q l * P k) :
+    finiteProjectiveLudersChannel P
+        (finiteProjectiveLudersChannel Q A) =
+      finiteProjectiveLudersChannel
+        (fun kl : κ × κ => P kl.1 * Q kl.2) A := by
+  classical
+  unfold finiteProjectiveLudersChannel
+  simp only [hPself, hQself, Matrix.conjTranspose_mul]
+  simp_rw [hPQ]
+  simp only [Matrix.mul_sum, Matrix.sum_mul]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro k hk
+  apply Finset.sum_congr rfl
+  intro l hl
+  simp only [Matrix.mul_assoc]
+  congr 1
+  simp [hPQ k l, Matrix.mul_assoc]
+
+
 /-- A complete finite family of projectors resolves every matrix into
 its ordered sector-to-sector blocks. This is the exact finite
 block-matrix expansion underlying the separation of diagonal
