@@ -576,4 +576,117 @@ theorem finiteNonlinearUnresolved_varying_coefficients_error_bound
   exact hbound n
 
 
+/-- Finite-time propagator for a nonautonomous scalar error recurrence.
+The factor at the latest step acts on the left; no commutativity
+assumption is needed because the coefficients are real scalars. -/
+def finiteNonlinearUnresolvedPropagator
+    (r : ℕ → ℝ) (k : ℕ) : ℕ → ℝ
+  | 0 => 1
+  | m + 1 =>
+      r (k + m) * finiteNonlinearUnresolvedPropagator r k m
+
+/-- The propagator advances by multiplying by the coefficient at
+the newly traversed time step. -/
+theorem finiteNonlinearUnresolvedPropagator_succ
+    (r : ℕ → ℝ) (k m : ℕ) :
+    finiteNonlinearUnresolvedPropagator r k (m + 1) =
+      r (k + m) * finiteNonlinearUnresolvedPropagator r k m := by
+  rfl
+
+/-- Closed finite-horizon form of the nonautonomous error envelope.
+The initial discrepancy is transported through every step, while
+the input error introduced at step k is transported only through
+the later steps k+1,...,n-1. -/
+theorem finiteNonlinearUnresolvedErrorEnvelope_eq_propagator_sum
+    (r c δ : ℕ → ℝ) (D₀ : ℝ) (n : ℕ) :
+    finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ n =
+      finiteNonlinearUnresolvedPropagator r 0 n * D₀ +
+        ∑ k ∈ Finset.range n,
+          c k * δ k *
+            finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k) := by
+  induction n with
+  | zero =>
+      simp [finiteNonlinearUnresolvedErrorEnvelope,
+        finiteNonlinearUnresolvedPropagator]
+  | succ n ih =>
+      rw [finiteNonlinearUnresolvedErrorEnvelope, ih]
+      have hinitial :
+          finiteNonlinearUnresolvedPropagator r 0 (n + 1) =
+            r n * finiteNonlinearUnresolvedPropagator r 0 n := by
+        simpa using
+          (finiteNonlinearUnresolvedPropagator_succ r 0 n)
+      have hsum :
+          (∑ k ∈ Finset.range (n + 1),
+            c k * δ k *
+              finiteNonlinearUnresolvedPropagator r (k + 1)
+                (n - k)) =
+          (∑ k ∈ Finset.range n,
+            c k * δ k *
+              finiteNonlinearUnresolvedPropagator r (k + 1)
+                (n - 1 - k)) * r n +
+            c n * δ n := by
+        rw [Finset.sum_range_succ]
+        have hlast :
+            finiteNonlinearUnresolvedPropagator r (n + 1) 0 = 1 := by
+          rfl
+        rw [hlast]
+        have hterms :
+            (∑ k ∈ Finset.range n,
+              c k * δ k *
+                finiteNonlinearUnresolvedPropagator r (k + 1)
+                  (n - k)) =
+            (∑ k ∈ Finset.range n,
+              c k * δ k *
+                (r n *
+                  finiteNonlinearUnresolvedPropagator r (k + 1)
+                    (n - 1 - k))) := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          have hklt : k < n := Finset.mem_range.mp hk
+          have hlength : n - k = (n - 1 - k) + 1 := by omega
+          have hstart : (k + 1) + (n - 1 - k) = n := by omega
+          rw [hlength,
+            finiteNonlinearUnresolvedPropagator_succ,
+            hstart]
+        rw [hterms, Finset.sum_mul]
+        simp [mul_assoc, mul_left_comm, mul_comm]
+      rw [hinitial, hsum]
+      ring
+
+/-- The varying-coefficient nonlinear-memory estimate has an exact
+closed form: the initial discrepancy is multiplied by the full
+propagator, and each input perturbation is weighted by the suffix
+propagator from the step where it enters. -/
+theorem finiteNonlinearUnresolved_varying_coefficients_error_bound_explicit
+    (A B Lx Ly δ : ℕ → ℝ) (D₀ : ℝ)
+    (N : ℕ → ℝ → ℝ → ℝ) (x x' y y' : ℕ → ℝ)
+    (hinit : |y 0 - y' 0| ≤ D₀)
+    (hy : IsFiniteNonlinearUnresolvedTrajectoryVarying A B N x y)
+    (hy' : IsFiniteNonlinearUnresolvedTrajectoryVarying A B N x' y')
+    (hLx : ∀ n, 0 ≤ Lx n) (hLy : ∀ n, 0 ≤ Ly n)
+    (hδ : ∀ n, 0 ≤ δ n) (hD₀ : 0 ≤ D₀)
+    (hinput : ∀ n, |x n - x' n| ≤ δ n)
+    (hNL : ∀ n u u' v v',
+      |N n u v - N n u' v'| ≤
+        Lx n * |u - u'| + Ly n * |v - v'|) :
+    ∀ n,
+      |y n - y' n| ≤
+        finiteNonlinearUnresolvedPropagator
+            (fun k => |A k| + Ly k) 0 n * D₀ +
+          ∑ k ∈ Finset.range n,
+            (|B k| + Lx k) * δ k *
+              finiteNonlinearUnresolvedPropagator
+                (fun j => |A j| + Ly j) (k + 1) (n - 1 - k) := by
+  intro n
+  have hbound :=
+    finiteNonlinearUnresolved_varying_coefficients_error_bound
+      A B Lx Ly δ D₀ N x x' y y' hinit hy hy'
+      hLx hLy hδ hD₀ hinput hNL n
+  have hexplicit :=
+    finiteNonlinearUnresolvedErrorEnvelope_eq_propagator_sum
+      (fun k => |A k| + Ly k)
+      (fun k => |B k| + Lx k) δ D₀ n
+  simpa using hbound.trans_eq hexplicit
+
+
 end CRPCRD.Omnidirectional
