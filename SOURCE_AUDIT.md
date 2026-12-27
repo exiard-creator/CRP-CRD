@@ -11049,9 +11049,11 @@ input state and an actual implicit-midpoint output. The existing
 neither states the one-step norm conservation law. No equivalent
 declaration was found.
 
-**UNVERIFIED:** code commit `09825b4` and this audit entry are pushed
-to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full
-repository builds are pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed full repository build at audit
+commit `cc7feb1`, which includes code commit `09825b4`.
+The implicit-midpoint norm-conservation theorem therefore compiles
+under Lean 4.19.0 / Mathlib 4.19.0. Its statement and assumptions
+are unchanged.
 
 ## 有限重み付きグラフ Schrödinger propagator のユニタリ性 — Muse確認 (2026-12-27)
 
@@ -11185,7 +11187,8 @@ declaration. The existing scalar theorem
 one-dimensional scalar coordinates and scalar weights; it does not
 state the matrix-valued multi-charge result.
 
-**UNVERIFIED:** code commit `8671516` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
-full repository builds are pending. No local build or GitHub
-Actions were run.
+**VERIFIED:** Muse confirmed audit commit `cc7feb1`:
+`CRPCRD.FiniteBlockMemory` passed with exit 0 and zero errors,
+and the full repository build succeeded. The included correction
+adds `abel` after the first matrix-expansion rewrite; the theorem
+statement and assumptions are unchanged.
