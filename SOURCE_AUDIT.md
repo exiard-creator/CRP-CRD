@@ -1,3 +1,34 @@
+## 有限不変確率に対する非可逆 Dirichlet 形式恒等式 (2026-12-27)
+
+Added `finiteStochasticKernel_invariantProbability_dirichletForm_identity`
+to `CRPCRD/FiniteStochasticEvolution.lean`. The stationary mean
+squared one-step increment of an arbitrary real observable equals
+twice its stationary pairing with the defect of the backward Markov
+action. This is the finite Dirichlet-form identity without a
+reversibility assumption.
+
+**Assumptions:** finite state space `Fin n`; a nonnegative
+column-stochastic kernel; an invariant finite probability state;
+and an arbitrary real observable. Detailed balance, reversibility,
+irreducibility, and positivity of individual transition weights
+are not assumed. Finite and discrete time only.
+
+**Duplicate check:** grepped the complete current
+`FiniteStochasticEvolution.lean` before implementation; the exact
+declaration name had zero matches. GitHub exact-name search returned
+no matches. Semantic search found the existing Dirichlet identity
+under detailed balance, but no corresponding identity derived only
+from an invariant probability state. The new theorem is placed
+inside the existing namespace after its required stochastic
+definitions and the invariant-observable balance result.
+
+**UNVERIFIED:** code commit `f05402d` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module build
+and full repository build are pending. No local build or GitHub
+Actions were run.
+
+---
+
 ## 有限 weighted-graph Schrödinger resolvent の source・potential 同時摂動 L² 安定性 (2026-12-27)
 
 Added `finiteWeightedGraphP123Schrodinger_resolvent_joint_l2_stability` to
