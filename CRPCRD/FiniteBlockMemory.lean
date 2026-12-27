@@ -491,3 +491,112 @@ theorem finiteVectorBlockEvolution_conserved_linear_observable
         _ = P.mulVec z₀.1 + Q.mulVec z₀.2 := ih
 
 end CRPCRD.Omnidirectional
+
+
+namespace CRPCRD.Omnidirectional
+
+variable {r s q : ℕ}
+
+/-- A time-dependent finite-dimensional resolved–unresolved block
+trajectory. At step n, the four block matrices with index n advance
+the state at time n to the state at time n+1. -/
+def finiteNonautonomousVectorBlockEvolution
+    (A : ℕ → Matrix (Fin r) (Fin r) ℝ)
+    (B : ℕ → Matrix (Fin r) (Fin s) ℝ)
+    (C : ℕ → Matrix (Fin s) (Fin r) ℝ)
+    (D : ℕ → Matrix (Fin s) (Fin s) ℝ)
+    (z₀ : (Fin r → ℝ) × (Fin s → ℝ)) : ℕ →
+      (Fin r → ℝ) × (Fin s → ℝ)
+  | 0 => z₀
+  | n + 1 =>
+      finiteVectorBlockStep (A n) (B n) (C n) (D n)
+        (finiteNonautonomousVectorBlockEvolution A B C D z₀ n)
+
+/-- A time-dependent linear observable is conserved by a
+nonautonomous finite block evolution when its coefficient matrices
+are transported backwards by the adjoint block recurrence.
+
+The observable at time n is
+P n applied to the resolved state plus Q n applied to the unresolved
+state. The two displayed identities are precisely the one-step
+conditions that make this quantity unchanged from n to n+1.
+
+**Assumptions:** finite coordinate dimensions r, s, q; arbitrary
+time-indexed real block matrices Aₙ, Bₙ, Cₙ, Dₙ of the displayed
+shapes; arbitrary time-indexed observation matrices Pₙ and Qₙ;
+and, at every step n,
+Pₙ₊₁ Aₙ + Qₙ₊₁ Cₙ = Pₙ and
+Pₙ₊₁ Bₙ + Qₙ₊₁ Dₙ = Qₙ.
+The initial state is arbitrary. No symmetry, positivity,
+invertibility, stationarity, or rank assumption is imposed.
+This is an exact finite discrete-time conservation law. -/
+theorem finiteNonautonomousVectorBlockEvolution_conserved_time_dependent_linear_observable
+    (A : ℕ → Matrix (Fin r) (Fin r) ℝ)
+    (B : ℕ → Matrix (Fin r) (Fin s) ℝ)
+    (C : ℕ → Matrix (Fin s) (Fin r) ℝ)
+    (D : ℕ → Matrix (Fin s) (Fin s) ℝ)
+    (P : ℕ → Matrix (Fin q) (Fin r) ℝ)
+    (Q : ℕ → Matrix (Fin q) (Fin s) ℝ)
+    (z₀ : (Fin r → ℝ) × (Fin s → ℝ))
+    (hP : ∀ n, P (n + 1) * A n + Q (n + 1) * C n = P n)
+    (hQ : ∀ n, P (n + 1) * B n + Q (n + 1) * D n = Q n)
+    (n : ℕ) :
+    (P n).mulVec
+        (finiteNonautonomousVectorBlockEvolution A B C D z₀ n).1 +
+      (Q n).mulVec
+        (finiteNonautonomousVectorBlockEvolution A B C D z₀ n).2 =
+      (P 0).mulVec z₀.1 + (Q 0).mulVec z₀.2 := by
+  have hstep (t : ℕ) (z : (Fin r → ℝ) × (Fin s → ℝ)) :
+      (P (t + 1)).mulVec
+          ((A t).mulVec z.1 + (B t).mulVec z.2) +
+        (Q (t + 1)).mulVec
+          ((C t).mulVec z.1 + (D t).mulVec z.2) =
+        (P t).mulVec z.1 + (Q t).mulVec z.2 := by
+    calc
+      (P (t + 1)).mulVec
+            ((A t).mulVec z.1 + (B t).mulVec z.2) +
+          (Q (t + 1)).mulVec
+            ((C t).mulVec z.1 + (D t).mulVec z.2) =
+        ((P (t + 1) * A t).mulVec z.1 +
+          (P (t + 1) * B t).mulVec z.2) +
+        ((Q (t + 1) * C t).mulVec z.1 +
+          (Q (t + 1) * D t).mulVec z.2) := by
+            rw [Matrix.mulVec_add, Matrix.mulVec_add,
+              Matrix.mulVec_mulVec, Matrix.mulVec_mulVec,
+              Matrix.mulVec_mulVec, Matrix.mulVec_mulVec]
+            abel
+      _ = ((P (t + 1) * A t).mulVec z.1 +
+            (Q (t + 1) * C t).mulVec z.1) +
+          ((P (t + 1) * B t).mulVec z.2 +
+            (Q (t + 1) * D t).mulVec z.2) := by
+              abel
+      _ = (P (t + 1) * A t + Q (t + 1) * C t).mulVec z.1 +
+          (P (t + 1) * B t + Q (t + 1) * D t).mulVec z.2 := by
+            rw [Matrix.add_mulVec, Matrix.add_mulVec]
+      _ = (P t).mulVec z.1 + (Q t).mulVec z.2 := by
+            rw [hP t, hQ t]
+  induction n with
+  | zero =>
+      simp [finiteNonautonomousVectorBlockEvolution]
+  | succ n ih =>
+      change
+        (P (n + 1)).mulVec
+            ((A n).mulVec
+              (finiteNonautonomousVectorBlockEvolution A B C D z₀ n).1 +
+             (B n).mulVec
+              (finiteNonautonomousVectorBlockEvolution A B C D z₀ n).2) +
+          (Q (n + 1)).mulVec
+            ((C n).mulVec
+              (finiteNonautonomousVectorBlockEvolution A B C D z₀ n).1 +
+             (D n).mulVec
+              (finiteNonautonomousVectorBlockEvolution A B C D z₀ n).2) =
+          (P 0).mulVec z₀.1 + (Q 0).mulVec z₀.2
+      calc
+        _ = (P n).mulVec
+              (finiteNonautonomousVectorBlockEvolution A B C D z₀ n).1 +
+            (Q n).mulVec
+              (finiteNonautonomousVectorBlockEvolution A B C D z₀ n).2 :=
+          hstep n (finiteNonautonomousVectorBlockEvolution A B C D z₀ n)
+        _ = (P 0).mulVec z₀.1 + (Q 0).mulVec z₀.2 := ih
+
+end CRPCRD.Omnidirectional
