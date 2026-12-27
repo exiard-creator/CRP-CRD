@@ -1,4 +1,37 @@
 
+## Three-stage finite Kraus instrument conditional probability chain rule (2026-12-27)
+
+Added `finiteGeneralKrausInstrumentSequentialOutcomeProbability_threeStage_chain` to
+`CRPCRD/FiniteGeneralKrausInstrument.lean`. The joint probability
+of three sequential selected outcomes factors into the first
+outcome probability, the second outcome probability conditioned
+on the normalized first branch, and the third outcome probability
+conditioned on the normalized second branch. The proof composes
+the existing two-stage conditional chain rule twice, using the
+right-associated instrument composition.
+
+**Assumptions:** three finite Kraus instruments on the same finite
+system with their built-in completeness identities, and a finite
+density input. The first selected outcome must have positive
+probability, and the second selected outcome must have positive
+probability on the first conditional state. No positivity premise
+is needed for the final outcome.
+
+**Duplicate check:** exact-name search returned no matches. The
+existing theorem gives the two-stage conditional chain rule; the
+new result states its three-stage conditional factorization with
+the nested conditional density states. It is appended after its
+dependencies, inside `namespace CRPCRD` and the existing
+noncomputable section, outside all existing proofs.
+
+**UNVERIFIED:** code commit `f0b132020b5040d6646659e327781e75f9f9dfc1` and this
+audit update are pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0
+target-module and full-repository builds are pending. No GitHub
+Actions were run.
+
+---
+
+
 ## Three-stage finite Kraus instrument joint-event effect coarse-graining (2026-12-27)
 
 Added `finiteGeneralKrausInstrumentCompose_threeStage_effect_joint_coarse_graining`
