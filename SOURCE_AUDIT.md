@@ -1,3 +1,37 @@
+## 有限 multiview 情報作用素の非退化性と transverse coverage の同値 (2026-12-27)
+
+Added `finiteMultiviewRayInformation_positiveDefinite_iff_coverage`
+to `CRPCRD/FiniteMultiviewRayReconstruction.lean`. The finite
+information quadratic is strictly positive on every nonzero
+displacement exactly when every such displacement has a nonzero
+transverse component in at least one view with positive correspondence
+weight. This upgrades the earlier one-way coverage implication to an
+exact necessary-and-sufficient geometric criterion; the two-nonparallel
+view condition remains only a convenient sufficient test.
+
+**Assumptions:** finite view index type `Fin n`; unit calibrated ray
+directions; nonnegative finite correspondence weights. No uniform
+positive lower bound on weights and no distinguished pair of
+nonparallel rays are assumed.
+
+**Duplicate check:** grepped the complete current
+`FiniteMultiviewRayReconstruction.lean` source before insertion;
+the exact theorem name was absent. GitHub exact-name search returned
+no matches. Semantic searches found the existing one-way theorem
+`finiteMultiviewRayInformation_positiveDefinite` and the analogous
+visibility-weighted iff theorem, but no iff theorem for the ordinary
+weighted multiview information operator. The new result is placed
+inside `namespace CRPCRD`, after the quadratic-form identity and
+the one-way positivity theorem it uses.
+
+**UNVERIFIED:** code commit
+`363a656a1db0f75e0e10a894f9ec0dd3488249d9` is pushed to
+`main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full
+repository builds are pending. No local build or GitHub Actions
+were run.
+
+---
+
 ## 有限 partial trace の二段階縮約に対する結合則 (2026-12-27)
 
 Added `finiteGeneralPartialTraceRight_associative` to
@@ -8610,7 +8644,7 @@ Theorem 6.4 is only partially formalized at this stage:
 
 Remaining source-level gap:
 1. The Gaussian covariance statement is represented by an algebraic independent-score model whose per-view covariance additivity is supplied as model data. A probabilistic derivation from a specified joint Gaussian likelihood and statistical independence assumptions is not formalized.
-2. The two-nonparallel-ray condition is a sufficient condition for positive definiteness, not a necessary characterization of all nondegenerate multiview configurations. The theorem's positive-definite information hypothesis remains the primary condition, as in Proposition 6.2 and Theorem 6.4.
+2. The exact necessary-and-sufficient criterion is now formalized: positive definiteness is equivalent to transverse coverage by the positively weighted views (`finiteMultiviewRayInformation_positiveDefinite_iff_coverage`). The two-nonparallel-ray condition remains a convenient sufficient geometric test, not a necessary two-view characterization; other finite ray families can satisfy coverage collectively.
 
 No continuous-camera, continuum-angular, or arbitrary binary-mixture marginalization claim is included. The finite model is not build-verified; the successful historical build at ed97643 predates this module and does not verify it.
 
