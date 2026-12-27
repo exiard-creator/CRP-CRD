@@ -481,17 +481,19 @@ theorem finiteProjectiveLudersChannel_compose_commuting_families_eq_product_fami
         (fun kl : κ × κ => P kl.1 * Q kl.2) A := by
   classical
   unfold finiteProjectiveLudersChannel
-  simp only [hPself, hQself, Matrix.conjTranspose_mul]
-  simp_rw [hPQ]
-  simp only [Matrix.mul_sum, Matrix.sum_mul]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro k hk
-  apply Finset.sum_congr rfl
-  intro l hl
-  simp only [Matrix.mul_assoc]
-  congr 1
-  simp [hPQ k l, Matrix.mul_assoc]
+  simp_rw [hPself, hQself]
+  calc
+    (∑ k, P k * (∑ l, Q l * A * Q l) * P k) =
+        ∑ k, ∑ l, (P k * Q l) * A * (Q l * P k) := by
+      apply Finset.sum_congr rfl
+      intro k hk
+      rw [Matrix.mul_sum, Finset.sum_mul]
+      apply Finset.sum_congr rfl
+      intro l hl
+      simp only [Matrix.mul_assoc]
+    _ = ∑ kl : κ × κ,
+          (P kl.1 * Q kl.2) * A * (Q kl.2 * P kl.1) := by
+      rw [Fintype.sum_prod_type]
 
 
 /-- A complete finite family of projectors resolves every matrix into
