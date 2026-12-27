@@ -2,7 +2,7 @@
 
 Added `finiteGeneralKrausInstrumentCompose_effect` to
 `CRPCRD/FiniteGeneralKrausInstrument.lean`. The effect associated
-with a paired outcome `(k,j)) of the sequential composite is exactly
+with a paired outcome `(k,j)` of the sequential composite is exactly
 the first instrument's outcome-selective Heisenberg image of the
 second instrument's effect. This gives an operator-level
 characterization of the effective POVM for sequential measurement,
