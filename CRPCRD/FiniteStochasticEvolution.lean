@@ -135,12 +135,11 @@ theorem finiteStochasticKernelComp_uniformMinorization
   calc
     (n : ℝ) * εK * εL =
         ∑ k : Fin n, εK * εL := by
-          simp [Finset.sum_const, Finset.card_univ, Fintype.card_fin]
+          simp [Finset.sum_const, Finset.card_univ, Fintype.card_fin, mul_assoc]
     _ ≤ ∑ k : Fin n, K.weight i k * L.weight k j := by
           apply Finset.sum_le_sum
           intro k hk
-          exact mul_le_mul (hK i k) (hL k j)
-            (K.weight_nonneg i k) hεL
+          exact mul_le_mul (hK i k) (hL k j) hεL (le_trans hεK (hK i k))
 
 
 /-- One discrete evolution step by a column-stochastic kernel. -/
