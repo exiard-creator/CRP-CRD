@@ -840,6 +840,50 @@ theorem finiteOrthogonalProjectorFamily_hilbertSchmidt_pythagorean
           intro k hk
           exact (hterm k).symm
 
+
+/-- A complete finite family of self-adjoint projections gives a
+trace-preserving nonselective Lüders channel. The input matrix need
+not be positive, Hermitian, or normalized.
+
+**Assumptions:** finite outcome and coordinate types; every outcome
+operator is self-adjoint and idempotent; and the projectors are
+complete (their sum is the identity). Pairwise orthogonality is not
+needed as a separate premise. This is a finite-dimensional matrix
+identity only. -/
+theorem finiteProjectiveLudersChannel_trace_preserving
+    (P : κ → Matrix ι ι ℂ) (A : Matrix ι ι ℂ)
+    (hself : ∀ k, (P k)ᴴ = P k)
+    (hidempotent : ∀ k, P k * P k = P k)
+    (hcomplete : ∑ k, P k = 1) :
+    Matrix.trace (finiteProjectiveLudersChannel P A) =
+      Matrix.trace A := by
+  classical
+  unfold finiteProjectiveLudersChannel
+  calc
+    Matrix.trace (∑ k, P k * A * (P k)ᴴ) =
+        ∑ k, Matrix.trace (P k * A * P k) := by
+          rw [Matrix.trace_sum]
+          apply Finset.sum_congr rfl
+          intro k hk
+          rw [hself k]
+    _ = ∑ k, Matrix.trace (P k * A) := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          calc
+            Matrix.trace (P k * A * P k) =
+                Matrix.trace ((P k * A) * P k) := by
+                  simp [Matrix.mul_assoc]
+            _ = Matrix.trace (P k * (P k * A)) :=
+                  Matrix.trace_mul_comm _ _
+            _ = Matrix.trace ((P k * P k) * A) := by
+                  simp [Matrix.mul_assoc]
+            _ = Matrix.trace (P k * A) := by
+                  rw [hidempotent k]
+    _ = Matrix.trace ((∑ k, P k) * A) := by
+          rw [Matrix.sum_mul, Matrix.trace_sum]
+    _ = Matrix.trace (1 * A) := by rw [hcomplete]
+    _ = Matrix.trace A := by simp
+
 end
 
 end CRPCRD
