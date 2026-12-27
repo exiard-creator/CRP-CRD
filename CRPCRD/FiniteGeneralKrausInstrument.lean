@@ -2114,3 +2114,103 @@ theorem finiteGeneralKrausInstrumentSelectiveApply_fiveStage
             (finiteGeneralKrausInstrumentSelectiveApply N j
               (finiteGeneralKrausInstrumentSelectiveApply M k X)))) := by
           rw [finiteGeneralKrausInstrumentSelectiveApply_fourStage]
+
+
+/-- Five-stage conditional chain rule for finite Kraus instruments.
+The probability of five sequential selected outcomes factors into
+the five chronological conditional outcome probabilities. Each
+conditional probability is evaluated on the normalized state
+produced by all preceding selected outcomes.
+
+**Assumptions:** five finite Kraus instruments on the same finite
+system, with finite outcome and Kraus-index types and their built-in
+completeness identities, and a finite density input. The first four
+selected outcomes must have strictly positive conditional
+probability so that the four intermediate conditional states are
+defined. No positivity assumption is imposed on the fifth outcome. -/
+theorem finiteGeneralKrausInstrumentSequentialOutcomeProbability_fiveStage_chain
+    {β γ δ ε ζ η μ ν : Type*}
+    [Fintype β] [DecidableEq β] [Fintype γ] [DecidableEq γ]
+    [Fintype δ] [DecidableEq δ] [Fintype ε] [DecidableEq ε]
+    [Fintype ζ] [DecidableEq ζ] [Fintype η] [DecidableEq η]
+    [Fintype μ] [DecidableEq μ] [Fintype ν] [DecidableEq ν]
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (N : FiniteGeneralKrausInstrument (ι := ι) (κ := β) (α := γ))
+    (P : FiniteGeneralKrausInstrument (ι := ι) (κ := δ) (α := ε))
+    (Q : FiniteGeneralKrausInstrument (ι := ι) (κ := ζ) (α := η))
+    (R : FiniteGeneralKrausInstrument (ι := ι) (κ := μ) (α := ν))
+    (k : κ) (j : β) (l : δ) (m : ζ) (n : μ)
+    (ρ : FiniteGeneralDensityState ι)
+    (hp : 0 < finiteGeneralKrausInstrumentOutcomeProbability M k ρ)
+    (hq : 0 < finiteGeneralKrausInstrumentOutcomeProbability N j
+      (finiteGeneralKrausInstrumentConditionalDensity M k ρ hp))
+    (hr : 0 < finiteGeneralKrausInstrumentOutcomeProbability P l
+      (finiteGeneralKrausInstrumentConditionalDensity N j
+        (finiteGeneralKrausInstrumentConditionalDensity M k ρ hp) hq))
+    (hs : 0 < finiteGeneralKrausInstrumentOutcomeProbability Q m
+      (finiteGeneralKrausInstrumentConditionalDensity P l
+        (finiteGeneralKrausInstrumentConditionalDensity N j
+          (finiteGeneralKrausInstrumentConditionalDensity M k ρ hp) hq) hr)) :
+    finiteGeneralKrausInstrumentOutcomeProbability
+        (finiteGeneralKrausInstrumentCompose M
+          (finiteGeneralKrausInstrumentCompose N
+            (finiteGeneralKrausInstrumentCompose P
+              (finiteGeneralKrausInstrumentCompose Q R))))
+        (k, (j, (l, (m, n)))) ρ =
+      finiteGeneralKrausInstrumentOutcomeProbability M k ρ *
+        (finiteGeneralKrausInstrumentOutcomeProbability N j
+          (finiteGeneralKrausInstrumentConditionalDensity M k ρ hp) *
+          (finiteGeneralKrausInstrumentOutcomeProbability P l
+            (finiteGeneralKrausInstrumentConditionalDensity N j
+              (finiteGeneralKrausInstrumentConditionalDensity M k ρ hp) hq) *
+            (finiteGeneralKrausInstrumentOutcomeProbability Q m
+              (finiteGeneralKrausInstrumentConditionalDensity P l
+                (finiteGeneralKrausInstrumentConditionalDensity N j
+                  (finiteGeneralKrausInstrumentConditionalDensity M k ρ hp) hq) hr) *
+              finiteGeneralKrausInstrumentOutcomeProbability R n
+                (finiteGeneralKrausInstrumentConditionalDensity Q m
+                  (finiteGeneralKrausInstrumentConditionalDensity P l
+                    (finiteGeneralKrausInstrumentConditionalDensity N j
+                      (finiteGeneralKrausInstrumentConditionalDensity M k ρ hp) hq) hr) hs)))) := by
+  have houter :=
+    finiteGeneralKrausInstrumentSequentialOutcomeProbability_chain
+      M (finiteGeneralKrausInstrumentCompose N
+        (finiteGeneralKrausInstrumentCompose P
+          (finiteGeneralKrausInstrumentCompose Q R)))
+      k (j, (l, (m, n))) ρ hp
+  have hinner :=
+    finiteGeneralKrausInstrumentSequentialOutcomeProbability_fourStage_chain
+      N P Q R j l m n
+      (finiteGeneralKrausInstrumentConditionalDensity M k ρ hp) hq hr hs
+  calc
+    finiteGeneralKrausInstrumentOutcomeProbability
+        (finiteGeneralKrausInstrumentCompose M
+          (finiteGeneralKrausInstrumentCompose N
+            (finiteGeneralKrausInstrumentCompose P
+              (finiteGeneralKrausInstrumentCompose Q R))))
+        (k, (j, (l, (m, n)))) ρ =
+      finiteGeneralKrausInstrumentOutcomeProbability M k ρ *
+        finiteGeneralKrausInstrumentOutcomeProbability
+          (finiteGeneralKrausInstrumentCompose N
+            (finiteGeneralKrausInstrumentCompose P
+              (finiteGeneralKrausInstrumentCompose Q R)))
+          (j, (l, (m, n)))
+          (finiteGeneralKrausInstrumentConditionalDensity M k ρ hp) :=
+      houter
+    _ =
+      finiteGeneralKrausInstrumentOutcomeProbability M k ρ *
+        (finiteGeneralKrausInstrumentOutcomeProbability N j
+          (finiteGeneralKrausInstrumentConditionalDensity M k ρ hp) *
+          (finiteGeneralKrausInstrumentOutcomeProbability P l
+            (finiteGeneralKrausInstrumentConditionalDensity N j
+              (finiteGeneralKrausInstrumentConditionalDensity M k ρ hp) hq) *
+            (finiteGeneralKrausInstrumentOutcomeProbability Q m
+              (finiteGeneralKrausInstrumentConditionalDensity P l
+                (finiteGeneralKrausInstrumentConditionalDensity N j
+                  (finiteGeneralKrausInstrumentConditionalDensity M k ρ hp) hq) hr) *
+              finiteGeneralKrausInstrumentOutcomeProbability R n
+                (finiteGeneralKrausInstrumentConditionalDensity Q m
+                  (finiteGeneralKrausInstrumentConditionalDensity P l
+                    (finiteGeneralKrausInstrumentConditionalDensity N j
+                      (finiteGeneralKrausInstrumentConditionalDensity M k ρ hp) hq) hr) hs)))) := by
+          rw [hinner]
