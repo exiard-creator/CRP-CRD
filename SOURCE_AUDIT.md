@@ -10009,3 +10009,17 @@ correction term.
 **UNVERIFIED:** code commit `0255f6d` and this audit entry are
 pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
 pending. No local build or GitHub Actions were run.
+
+**Proof-structure correction (2026-12-27):** Muse reported
+`no goals to be solved` at the final main `calc` block (line 3947)
+in code commit `0255f6d`. The preceding `hleft`, `hrec`, and
+`hright` facts already establish the three equalities needed by
+the conclusion. Replaced the redundant nested final `calc` chain
+with the direct closure `rw [hleft, hrec, hright]; ring`.
+This is a proof-script restructuring only: the theorem statement,
+all hypotheses, and the finite/discrete scope are unchanged.
+The file `error/error.md` was not modified.
+
+**UNVERIFIED:** corrected code commit `3ee6b2c` and this audit
+record are pushed to `main`. Muse's module and full repository
+rebuild are pending. No local build or GitHub Actions were run.
