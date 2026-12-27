@@ -218,6 +218,96 @@ theorem finiteDensityAffineShiftValue_independent
   field_simp
   <;> ring
 
+
+/-- Split a normalized finite density mixture at one selected weight.
+
+When the selected weight is strictly below one, the remaining
+components can be renormalized into another density state. The
+original weighted matrix is then exactly the binary convex mixture
+of that tail state and the selected component.
+
+**Assumptions:** finite outcome and matrix-coordinate types; arbitrary
+finite density states; nonnegative weights summing to one; and a
+selected index whose weight is strictly less than one. No full-rank,
+commutativity, purity, or spectral assumption is imposed.
+
+The conclusion is stated at the matrix level; the tail state itself
+is constructed as the finite weighted mixture of the renormalized
+remaining weights. -/
+theorem finiteDensityWeightedMixture_lastWeight_decomposition
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (w : κ → ℝ) (ρ : κ → FiniteGeneralDensityState ι)
+    (hw : ∀ i, 0 ≤ w i) (hsum : ∑ i, w i = 1)
+    (k : κ) (hlt : w k < 1) :
+    ∃ σ : FiniteGeneralDensityState ι,
+      (finiteDensityWeightedMixture w ρ hw hsum).matrix =
+        (finiteDensityConvexMix σ (ρ k) (1 - w k)
+          (by linarith [hw k]) (by linarith [hw k])).matrix := by
+  classical
+  let c : ℝ := 1 - w k
+  have hc : 0 < c := by
+    dsimp [c]
+    linarith
+  have hcle : c ≤ 1 := by
+    dsimp [c]
+    linarith [hw k]
+  have htail :
+      ∑ i ∈ Finset.univ.erase k, w i = c := by
+    have h := Finset.sum_erase_add
+      (s := Finset.univ) (f := w) (a := k) (Finset.mem_univ k)
+    rw [hsum] at h
+    dsimp [c]
+    linarith
+  let v : κ → ℝ := fun i => if i = k then 0 else w i / c
+  have hv : ∀ i, 0 ≤ v i := by
+    intro i
+    by_cases hik : i = k
+    · simp [v, hik]
+    · simp [v, div_nonneg (hw i) (le_of_lt hc)]
+  have hvs : ∑ i, v i = 1 := by
+    calc
+      ∑ i, v i =
+          ∑ i ∈ Finset.univ.erase k, w i / c := by
+            simp [v, Finset.sum_ite_irrel]
+      _ = (∑ i ∈ Finset.univ.erase k, w i) / c := by
+            rw [Finset.sum_div]
+      _ = 1 := by
+            rw [htail]
+            exact div_self (ne_of_gt hc)
+  let σ := finiteDensityWeightedMixture v ρ hv hvs
+  have htailMatrix :
+      (c : ℂ) • (∑ i, (v i : ℂ) • (ρ i).matrix) =
+        ∑ i ∈ Finset.univ.erase k, (w i : ℂ) • (ρ i).matrix := by
+    rw [smul_sum]
+    calc
+      ∑ i, (c : ℂ) • ((v i : ℂ) • (ρ i).matrix) =
+          ∑ i, (if i = k then 0 else (w i : ℂ) • (ρ i).matrix) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            by_cases hik : i = k
+            · subst i
+              simp [v]
+            · simp [v, hik]
+              push_cast
+              field_simp [ne_of_gt hc]
+      _ = ∑ i ∈ Finset.univ.erase k, (w i : ℂ) • (ρ i).matrix := by
+            simp [Finset.sum_ite_irrel]
+  have hsplit :
+      (∑ i, (w i : ℂ) • (ρ i).matrix) =
+        (∑ i ∈ Finset.univ.erase k, (w i : ℂ) • (ρ i).matrix) +
+          (w k : ℂ) • (ρ k).matrix := by
+    simpa using
+      (Finset.sum_erase_add (s := Finset.univ)
+        (f := fun i => (w i : ℂ) • (ρ i).matrix)
+        (a := k) (Finset.mem_univ k))
+  refine ⟨σ, ?_⟩
+  change
+    (∑ i, (w i : ℂ) • (ρ i).matrix) =
+      (c : ℂ) • (∑ i, (v i : ℂ) • (ρ i).matrix) +
+        ((1 - w k : ℝ) : ℂ) • (ρ k).matrix
+  rw [hsplit, ← htailMatrix]
+  simp [c]
+
 end
 
 end CRPCRD
