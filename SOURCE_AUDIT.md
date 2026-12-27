@@ -1,3 +1,32 @@
+## 有限 Kraus instrument の有限イベント coarse-graining Born 則 (2026-12-28)
+
+Added `finiteGeneralKrausInstrumentEventProbability_eq_effectTrace`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. For any finite
+outcome event subset, the sum of its outcome probabilities equals
+the Born trace pairing of the input density matrix with the sum of
+the selected outcome effects. This establishes the event-level
+Born rule without selecting individual outcomes or requiring the
+event to be nonempty.
+
+**Assumptions:** a finite Kraus instrument with its built-in
+completeness identity; a finite density input; and an arbitrary
+finite event subset of the finite outcome type. No positivity
+assumption on the event cardinality or nonzero event probability is
+required.
+
+**Duplicate check:** exact-name GitHub search returned no matches.
+The existing single-outcome probability/effect-trace identity was
+the direct dependency; no finite-event probability/effect-trace
+identity was found. The theorem is inserted immediately after that
+single-outcome identity, inside `namespace CRPCRD` and the existing
+noncomputable section, outside all existing proof blocks.
+
+**UNVERIFIED:** source commit `4989e938c630861184ff36fdb370d1c95d3b2f5a` is pushed
+to `main`. Muse's target-module and full-repository builds are
+pending. No GitHub Actions were run.
+
+---
+
 ## 八段階有限 Kraus instrument の条件付き outcome 確率 chain rule (2026-12-28)
 
 Added `finiteGeneralKrausInstrumentSequentialOutcomeProbability_eightStage_chain`
@@ -20,10 +49,10 @@ eight-stage factorization. The new theorem is appended immediately
 after the seven-stage dependency, inside `namespace CRPCRD` and the
 existing noncomputable section, outside existing proof blocks.
 
-**UNVERIFIED:** implementation commit
-`41b55d5dd038a604f2c4b0160e4eb5bf3d278ef9` is pushed to `main`.
-Muse's Lean target-module and full-repository builds are pending.
-No GitHub Actions were run.
+**VERIFIED:** Muse confirmed that the repaired source at commit
+`a3f2cb239d124dbe0bcca925cd7f7bfb0f41ff14` builds successfully:
+`CRPCRD.FiniteGeneralKrausInstrument` exited 0 with zero errors,
+and the full repository build also succeeded. No GitHub Actions were run.
 
 ---
 
