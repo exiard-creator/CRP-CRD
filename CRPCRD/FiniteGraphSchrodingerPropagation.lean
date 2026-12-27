@@ -5581,45 +5581,49 @@ theorem finiteWeightedGraphP123Laplacian_complete_spectral_gap
     (c : ℝ) (hc : 0 < c)
     (hκ : ∀ i j : Fin n, i ≠ j → c ≤ G.kappa i j)
     (x : Fin n → ℝ) (hmean : ∑ i, x i = 0) :
-    c * (n : ℝ) * (∑ i, (x i) ^ 2) ≤
-      ∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i := by
-  classical
+    0 < c ∧
+      c * (n : ℝ) * (∑ i, (x i) ^ 2) ≤
+        ∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i := by
+  constructor
+  · exact hc
+  ·
+    classical
   rw [finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy]
-  have hterm (i j : Fin n) :
-      c * (x i - x j) ^ 2 ≤
-        G.kappa i j * (x i - x j) ^ 2 := by
-    by_cases hij : i = j
-    · subst j
-      simp
-    · exact mul_le_mul_of_nonneg_right (hκ i j hij)
-        (sq_nonneg (x i - x j))
-  have hedge :
-      c * (∑ i, ∑ j, (x i - x j) ^ 2) ≤
-        ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+    have hterm (i j : Fin n) :
+        c * (x i - x j) ^ 2 ≤
+          G.kappa i j * (x i - x j) ^ 2 := by
+      by_cases hij : i = j
+      · subst j
+        simp
+      · exact mul_le_mul_of_nonneg_right (hκ i j hij)
+          (sq_nonneg (x i - x j))
+    have hedge :
+        c * (∑ i, ∑ j, (x i - x j) ^ 2) ≤
+          ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+      calc
+        c * (∑ i, ∑ j, (x i - x j) ^ 2) =
+            ∑ i, ∑ j, c * (x i - x j) ^ 2 := by
+              simp [Finset.mul_sum]
+        _ ≤ ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+              apply Finset.sum_le_sum
+              intro i hi
+              apply Finset.sum_le_sum
+              intro j hj
+              exact hterm i j
+    have hpair :
+        (∑ i, ∑ j, (x i - x j) ^ 2) =
+          2 * (n : ℝ) * (∑ i, (x i) ^ 2) := by
+      simp_rw [sub_sq]
+      simp [Finset.sum_add_distrib, Finset.sum_sub_distrib,
+        Finset.sum_mul, Finset.mul_sum, Finset.sum_comm, hmean]
+      <;> ring
     calc
-      c * (∑ i, ∑ j, (x i - x j) ^ 2) =
-          ∑ i, ∑ j, c * (x i - x j) ^ 2 := by
-            simp [Finset.mul_sum]
-      _ ≤ ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
-            apply Finset.sum_le_sum
-            intro i hi
-            apply Finset.sum_le_sum
-            intro j hj
-            exact hterm i j
-  have hpair :
-      (∑ i, ∑ j, (x i - x j) ^ 2) =
-        2 * (n : ℝ) * (∑ i, (x i) ^ 2) := by
-    simp_rw [sub_sq]
-    simp [Finset.sum_add_distrib, Finset.sum_sub_distrib,
-      Finset.sum_mul, Finset.mul_sum, Finset.sum_comm, hmean]
-    <;> ring
-  calc
-    c * (n : ℝ) * (∑ i, (x i) ^ 2) =
-        (1 / 2 : ℝ) *
-          (c * (∑ i, ∑ j, (x i - x j) ^ 2)) := by
-            rw [hpair]
-            ring
-    _ ≤ (1 / 2 : ℝ) *
-        (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) := by
-          exact mul_le_mul_of_nonneg_left hedge (by norm_num)
+      c * (n : ℝ) * (∑ i, (x i) ^ 2) =
+          (1 / 2 : ℝ) *
+            (c * (∑ i, ∑ j, (x i - x j) ^ 2)) := by
+              rw [hpair]
+              ring
+      _ ≤ (1 / 2 : ℝ) *
+          (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) := by
+            exact mul_le_mul_of_nonneg_left hedge (by norm_num)
 end CRPCRD
