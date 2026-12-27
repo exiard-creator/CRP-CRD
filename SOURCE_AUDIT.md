@@ -1,3 +1,28 @@
+## 有限 Kraus instrument の disjoint event 確率有限加法則 (2026-12-28)
+
+Added `finiteGeneralKrausInstrumentEventProbability_union` to
+`CRPCRD/FiniteGeneralKrausInstrument.lean`. For two disjoint finite
+outcome events, the probability of their union is exactly the sum of
+their event probabilities. This is the finite additivity law for the
+instrument's induced discrete probability measure.
+
+**Assumptions:** a finite Kraus instrument with its built-in
+completeness identity; a finite density input; and two disjoint
+finite subsets of the outcome type. No positivity or nonzero
+probability premise for either event is required.
+
+**Duplicate check:** exact-name GitHub search returned no matches.
+The theorem uses the existing outcome-probability definition and
+finite-sum union law. It is inserted immediately after the finite
+event Born-rule theorem, inside `namespace CRPCRD` and the existing
+noncomputable section, outside existing proof blocks.
+
+**UNVERIFIED:** source commit `fc700e956c896aea57eaf7f94927e2a4c44b7b1a` is pushed
+to `main`. Muse's target-module and full-repository builds are
+pending. No GitHub Actions were run.
+
+---
+
 ## 有限 Kraus instrument の有限イベント coarse-graining Born 則 (2026-12-28)
 
 Added `finiteGeneralKrausInstrumentEventProbability_eq_effectTrace`
@@ -21,9 +46,10 @@ identity was found. The theorem is inserted immediately after that
 single-outcome identity, inside `namespace CRPCRD` and the existing
 noncomputable section, outside all existing proof blocks.
 
-**UNVERIFIED:** source commit `4989e938c630861184ff36fdb370d1c95d3b2f5a` is pushed
-to `main`. Muse's target-module and full-repository builds are
-pending. No GitHub Actions were run.
+**VERIFIED:** Muse confirmed that commit
+`4f855a1390f76048f08127e7b3a1beac113d0bca` builds successfully:
+`CRPCRD.FiniteGeneralKrausInstrument` exited 0 with zero errors,
+and the full repository build also succeeded. No GitHub Actions were run.
 
 ---
 
