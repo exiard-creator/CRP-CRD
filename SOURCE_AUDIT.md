@@ -63,7 +63,7 @@ set_option maxHeartbeats 800000 in
 
 Corrected source commit: `e94c767b188a96a864e833d582b21e7d42a3372e`.
 
-**UNVERIFIED:** the targeted options correction is pushed to `main`; Muse's rebuild is pending. No GitHub Actions were run.
+**VERIFIED:** Muse confirmed that commit `79dc1ed` builds successfully: target module `CRPCRD.FiniteGeneralKrausInstrument` exited 0 with zero errors, and the full-repository build succeeded. The tested source includes the theorem-local synthesis and heartbeat options in source commit `e94c767b188a96a864e833d582b21e7d42a3372e`. No GitHub Actions were run.
 
 ---
 
@@ -16654,4 +16654,36 @@ inside the existing namespace and section, outside existing proofs.
 **UNVERIFIED:** source commit
 `3e93426c9fe7a609eed0ae8423ac8bb6dd89677b` is pushed to `main`.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and
+full-repository builds are pending. No GitHub Actions were run.
+
+
+---
+
+## 有限部分トレースにおける五段階 discarded-Kraus 操作の不可視性 (2026-12-28)
+
+Added `finiteGeneralPartialTraceRight_tracePreserving_fiveStage_discardedKraus_commutes_with_retainedKraus`
+to `CRPCRD/FiniteGeneralPartialTrace.lean`. Five chronological
+trace-preserving Kraus operations V, W, U, X, Y on the discarded
+factor disappear under partial trace, while an arbitrary independent
+Kraus operation K on the retained factor remains as the reduced
+Kraus operation. The result is an equality of full reduced matrices.
+
+**Assumptions:** finite retained and discarded coordinate types;
+finite index types E, F, G, H, I, J; arbitrary complex matrices
+V, W, U, X, Y, K and arbitrary complex joint input M; and five
+separate completeness identities `∑ V†V = 1`, `∑ W†W = 1`,
+`∑ U†U = 1`, `∑ X†X = 1`, and `∑ Y†Y = 1`. No positivity,
+Hermiticity, or trace normalization of M is assumed.
+
+**Duplicate check:** exact-name search and semantic search returned
+no matching five-stage theorem. The proof composes the last two
+discarded stages into the finite family indexed by I × H, derives
+its completeness from the weighted sequential-composition identity,
+and applies the verified four-stage retained/discarded compatibility
+law. The declaration is appended after that dependency, inside
+`namespace CRPCRD` and the existing noncomputable section, outside
+all existing proof blocks.
+
+**UNVERIFIED:** source commit `c5d0fd109996256daa7a240140dfb89fa4a33c9b`
+is pushed to `main`. Muse's Lean 4.19.0 target-module and
 full-repository builds are pending. No GitHub Actions were run.
