@@ -1,3 +1,37 @@
+## 有限 weighted-graph Schrödinger resolvent の source に関する L¹ 安定性 (2026-12-27)
+
+Added
+`finiteWeightedGraphP123Schrodinger_resolvent_source_l1_stability`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For two
+candidate solutions at the same finite weighted-graph Schrödinger
+operator, the L¹ distance between the solutions, multiplied by the
+coercivity constant μ, is bounded by the L¹ distance between their
+sources. The proof constructs the unique auxiliary solution for the
+absolute source difference and applies the established L¹ resolvent
+estimate to the difference equation.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted graph and real potential; `0 < μ`; pointwise
+`μ ≤ c + G.potential i`; and two candidate fields satisfying the
+displayed equations for sources f and g. No connectedness or positive
+lower bound on individual edge weights is required. This is a finite
+dimensional resolvent estimate.
+
+**Duplicate check:** inspected the complete current
+`FiniteGraphSchrodingerPropagation.lean` declaration list and grepped
+the exact proposed name; no match was found. Semantic search for
+finite Schrödinger resolvent L¹ source perturbation/stability found
+the existing absolute-source L¹ bound and L∞ source stability, but no
+L¹ estimate for the difference of two arbitrary source solutions.
+The result is an operator stability estimate, not a restatement of
+the existing absolute-source estimate.
+
+**UNVERIFIED:** code commit `d8c6755` and this audit entry are
+pushed to `main`. Awaiting Muse's Lean 4.19.0 / Mathlib 4.19.0
+build. No local build or GitHub Actions were run.
+
+---
+
 ## 有限定常確率系の任意 cut における流量保存則 (2026-12-27)
 
 Added
@@ -11366,6 +11400,8 @@ general-observable identity was found. Existing subset mass balance
 and cut-flow balance cover indicator observables / set boundaries,
 but do not state the arbitrary real-observable identity.
 
-**UNVERIFIED:** initial code commit `b252652`, proof corrections `c5757e8` and
-`5763245` are pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0
-build is pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed audit commit `5299dbe`:
+`CRPCRD.FiniteStochasticEvolution` passed with exit 0 and zero errors,
+and the full repository build succeeded. The latest proof correction
+`5763245` is included in the tested revision; theorem statement and
+assumptions are unchanged.
