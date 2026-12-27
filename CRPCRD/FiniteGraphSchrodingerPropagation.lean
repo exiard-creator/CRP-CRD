@@ -4496,6 +4496,64 @@ theorem finiteWeightedGraphP123Schrodinger_greenKernel_two_shift_composition
   simpa [x, y, z] using hresult i
 
 
+
+/-- Three-shift Green-kernel composition law for a finite
+weighted-graph Schrödinger operator. Composing the resolvent
+difference between shifts c and d on the left with the Green kernel
+at a third shift e gives the corresponding triple finite convolution.
+This is the operator-level associativity law behind iterated
+resolvent identities, without division by any shift difference.
+
+**Assumptions:** a finite vertex type; one fixed symmetric
+nonnegative weighted graph and real on-site potential; pointwise
+strict positivity of c + Vᵢ; and Green-column families at shifts c,
+d, and e satisfying their point-source equations. No positivity at
+d or e, connectedness, or nonzero shift-gap assumption is needed. -/
+theorem finiteWeightedGraphP123Schrodinger_greenKernel_three_shift_composition
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (c d e : ℝ)
+    (hdiag : ∀ i : Fin n, 0 < c + G.potential i)
+    (greenC greenD greenE : Fin n → Fin n → ℝ)
+    (hgreenC : ∀ j i,
+      c * greenC j i +
+        (G.potential i * greenC j i +
+          finiteWeightedGraphP123LaplacianAction G (greenC j) i) =
+        (if i = j then 1 else 0))
+    (hgreenD : ∀ j i,
+      d * greenD j i +
+        (G.potential i * greenD j i +
+          finiteWeightedGraphP123LaplacianAction G (greenD j) i) =
+        (if i = j then 1 else 0))
+    (hgreenE : ∀ j i,
+      e * greenE j i +
+        (G.potential i * greenE j i +
+          finiteWeightedGraphP123LaplacianAction G (greenE j) i) =
+        (if i = j then 1 else 0)) :
+    ∀ j i,
+      (∑ l, greenE j l * (greenC l i - greenD l i)) =
+        (d - c) * (∑ l, ∑ k,
+          greenE j l * greenD l k * greenC k i) := by
+  intro j i
+  have hCD :=
+    finiteWeightedGraphP123Schrodinger_greenKernel_two_shift_composition
+      G c d hdiag greenC greenD hgreenC hgreenD
+  calc
+    (∑ l, greenE j l * (greenC l i - greenD l i)) =
+        ∑ l, greenE j l *
+          ((d - c) * (∑ k, greenD l k * greenC k i)) := by
+            apply Finset.sum_congr rfl
+            intro l hl
+            rw [hCD l i]
+            ring
+    _ = (d - c) * (∑ l, ∑ k,
+          greenE j l * greenD l k * greenC k i) := by
+            simp_rw [mul_assoc, Finset.mul_sum]
+            rw [← Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro l hl
+            apply Finset.sum_congr rfl
+            intro k hk
+            ring
+
 /-- Strict positivity of every Green column for a connected finite
 weighted-graph Schrödinger resolvent. The point source at any chosen
 vertex has a unique solution, and that solution is strictly positive
