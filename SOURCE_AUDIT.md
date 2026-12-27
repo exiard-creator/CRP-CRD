@@ -17367,7 +17367,51 @@ all-vertex signed response formula. The new theorem is placed inside
 and witness theorem, outside all proof blocks. Existing definitions
 and theorem statements are unchanged.
 
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed that
+corrected source commit
+`d1f6f8221670471bbbd377694bb8f46db43066e4` builds successfully:
+target module `CRPCRD.FiniteTheorem24_1DiscreteShear` exited 0
+with zero errors, and the full-repository build succeeded. The
+verified correction performs explicit Boolean-coordinate case
+splits in the final pointwise algebraic proof; the theorem statement
+and assumptions are unchanged. No `error/error.md` changes and no
+GitHub Actions were used.
+
+
+---
+
+## 有限 Boolean 格子の transverse shear 全ベクトル点ごとの特徴付け (2026-12-28)
+
+Added `finiteShearPotentialPhaseUpdate_fullVector_pointwise` to
+`CRPCRD/FiniteTheorem24_1DiscreteShear.lean`. For every update
+coefficient, the complete density/phase shear vector is exactly
+`(0, 0, p ↦ -lam * sign(x) * sign(y))): the first two components
+vanish at every vertex, while the third has the signed profile
+proved by the preceding pointwise component theorem. This identifies
+the full vector response, not merely one component or a nonzero
+witness.
+
+**Assumptions:** the finite periodic grid
+`Bool × Bool × Bool`; the existing seed density depending only on
+the first coordinate; the existing transverse potential depending
+only on the second coordinate; and an arbitrary real update
+coefficient `lam`. No nonzero-coefficient, positivity,
+normalization, or field-equation assumption is required. The update
+is the explicit finite kinematic potential-gradient rule.
+
+**Duplicate check:** exact-name search for
+`finiteShearPotentialPhaseUpdate_fullVector_pointwise` and semantic
+searches for the full-vector pointwise shear response returned no
+matches. The existing theorem
+`finiteShearPotentialPhaseUpdate_thirdComponent_pointwise` gives
+only the third component; the earlier zero-shear and nonzero-witness
+theorems do not establish the vanishing of the first two components
+at every vertex. The new theorem is placed inside `namespace CRPCRD`,
+after its component theorem and all referenced definitions, outside
+all proof blocks. Existing declarations and theorem statements are
+unchanged.
+
 **UNVERIFIED:** source commit
-`5bb22df9f7f228a1fd3d3e9ec306a1fdb5eebce8` is pushed to `main`.
+`ffbcd2b9a5185a3d292265a59167fb9557d846d6` is pushed to `main`.
 Muse's Lean 4.19.0 target-module and full-repository builds are
 pending. No `error/error.md` changes and no GitHub Actions were used.
