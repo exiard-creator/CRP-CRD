@@ -10110,3 +10110,13 @@ result was found.
 pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
 full repository build are pending. No local build or GitHub Actions
 were run.
+
+
+**Muse correction (2026-12-27):** Muse reported a rewrite failure at
+the final calc step in code commit `9e926fe`. Replaced that proof
+block with the supplied verified sequence using
+`Matrix.conjTranspose_sum`, `Matrix.conjTranspose_mul`, and
+`Matrix.conjTranspose_conjTranspose`. The theorem statement and
+assumptions are unchanged. Correction commit: `6d2853c`.
+The theorem remains **UNVERIFIED** pending Muse's module and full
+repository build.
