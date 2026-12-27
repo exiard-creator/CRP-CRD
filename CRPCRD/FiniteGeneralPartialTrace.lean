@@ -786,6 +786,102 @@ theorem finiteGeneralPartialTraceRight_associative
 
 
 
+/-- A finite Kraus operation acting only on the discarded subsystem
+has a precise effect-valued partial-trace formula, even when it is
+not trace preserving. The reduced output is the original partial
+trace multiplied by the lift of the Kraus effect
+sum_e (V e)ᴴ * V e; the trace-preserving invariance theorem is the
+special case where this effect is the identity.
+
+**Assumptions:** finite retained, discarded, and Kraus-index types;
+an arbitrary family of complex discarded-system Kraus matrices; and
+an arbitrary complex joint matrix. No completeness, positivity,
+Hermiticity, or normalization assumption is imposed. -/
+theorem finiteGeneralPartialTraceRight_discardedKraus_effect
+    {E : Type*} [Fintype E] [DecidableEq E]
+    (V : E → Matrix D D ℂ)
+    (M : Matrix (A × D) (A × D) ℂ) :
+    finiteGeneralPartialTraceRight
+      (∑ e, finiteGeneralPartialTraceRight_discardedLift (A := A) (D := D) (V e) *
+        M *
+        (finiteGeneralPartialTraceRight_discardedLift (A := A) (D := D) (V e))ᴴ) =
+      finiteGeneralPartialTraceRight
+        (M * finiteGeneralPartialTraceRight_discardedLift (A := A) (D := D)
+          (∑ e, (V e)ᴴ * V e)) := by
+  classical
+  let lift := finiteGeneralPartialTraceRight_discardedLift (A := A) (D := D)
+  have hlift_star (U : Matrix D D ℂ) :
+      lift Uᴴ = (lift U)ᴴ := by
+    ext p q
+    by_cases hpq : p.1 = q.1
+    · simp [lift, finiteGeneralPartialTraceRight_discardedLift, hpq,
+        Matrix.conjTranspose_apply]
+    · simp [lift, finiteGeneralPartialTraceRight_discardedLift, hpq,
+        Ne.symm hpq, Matrix.conjTranspose_apply]
+  have hlift_mul (U W : Matrix D D ℂ) :
+      lift U * lift W = lift (U * W) := by
+    ext p q
+    rcases p with ⟨a, u⟩
+    rcases q with ⟨b, v⟩
+    by_cases hab : a = b
+    · subst b
+      simp [lift, finiteGeneralPartialTraceRight_discardedLift,
+        Matrix.mul_apply, Fintype.sum_prod_type]
+    · simp [lift, finiteGeneralPartialTraceRight_discardedLift,
+        Matrix.mul_apply, hab, Ne.symm hab, Fintype.sum_prod_type]
+  have hpartial_sum (F : E → Matrix (A × D) (A × D) ℂ) :
+      finiteGeneralPartialTraceRight (∑ e, F e) =
+        ∑ e, finiteGeneralPartialTraceRight (F e) := by
+    ext a b
+    simp only [finiteGeneralPartialTraceRight, Matrix.sum_apply]
+    exact Finset.sum_comm
+  have hterm (e : E) :
+      finiteGeneralPartialTraceRight (lift (V e) * M * (lift (V e))ᴴ) =
+        finiteGeneralPartialTraceRight (M * lift ((V e)ᴴ * V e)) := by
+    calc
+      finiteGeneralPartialTraceRight (lift (V e) * M * (lift (V e))ᴴ) =
+          finiteGeneralPartialTraceRight (lift (V e) * (M * lift ((V e)ᴴ))) := by
+            rw [← hlift_star]
+            simp [Matrix.mul_assoc]
+      _ = finiteGeneralPartialTraceRight
+          ((M * lift ((V e)ᴴ)) * lift (V e)) := by
+            simpa [Matrix.mul_assoc] using
+              (finiteGeneralPartialTraceRight_discarded_cyclic
+                (A := A) (D := D) (V e) (M * lift ((V e)ᴴ)))
+      _ = finiteGeneralPartialTraceRight
+          (M * (lift ((V e)ᴴ) * lift (V e))) := by
+            congr 1
+            simp [Matrix.mul_assoc]
+      _ = finiteGeneralPartialTraceRight (M * lift ((V e)ᴴ * V e)) := by
+            rw [hlift_mul]
+  calc
+    finiteGeneralPartialTraceRight
+        (∑ e, lift (V e) * M * (lift (V e))ᴴ) =
+      ∑ e, finiteGeneralPartialTraceRight
+        (lift (V e) * M * (lift (V e))ᴴ) := hpartial_sum _
+    _ = ∑ e, finiteGeneralPartialTraceRight
+        (M * lift ((V e)ᴴ * V e)) := by
+          apply Finset.sum_congr rfl
+          intro e he
+          exact hterm e
+    _ = finiteGeneralPartialTraceRight
+        (M * ∑ e, lift ((V e)ᴴ * V e)) := by
+          symm
+          rw [Matrix.mul_sum]
+          exact hpartial_sum _
+    _ = finiteGeneralPartialTraceRight
+        (M * lift (∑ e, (V e)ᴴ * V e)) := by
+          congr 1
+          ext p q
+          rcases p with ⟨a, u⟩
+          rcases q with ⟨b, v⟩
+          by_cases hab : a = b
+          · subst b
+            simp [lift, finiteGeneralPartialTraceRight_discardedLift,
+              Matrix.sum_apply]
+          · simp [lift, finiteGeneralPartialTraceRight_discardedLift,
+              Matrix.sum_apply, hab]
+
 
 end
 
