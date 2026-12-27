@@ -11440,7 +11440,45 @@ stability estimates, but no corresponding L¹ estimate. The new
 result is the L¹ stability counterpart and is not a restatement of
 the same-potential source L¹ theorem.
 
-**UNVERIFIED:** code commit `66573de` and this audit entry are
+**VERIFIED:** Muse confirmed audit commit `f309428`:
+`CRPCRD.FiniteGraphSchrodingerPropagation` passed with exit 0 and zero
+errors, and the full repository build succeeded. The implementation
+is in code commit `66573de`; theorem statement and assumptions are
+unchanged.
+
+
+## 有限 weighted-graph Schrödinger resolvent の source・potential 同時摂動 L¹ 安定性 (2026-12-27)
+
+Added
+`finiteWeightedGraphP123Schrodinger_resolvent_joint_l1_stability`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For two
+candidate solutions with identical edge couplings but different
+on-site potentials and different sources, the L¹ solution
+difference is bounded by the L¹ norm of the combined perturbation:
+the source difference plus the potential difference multiplied by
+the second solution. This gives a single stability estimate for
+simultaneous data and operator perturbations, rather than requiring
+the source and potential changes to be treated separately.
+
+**Assumptions:** finite vertex type `Fin n`; two symmetric,
+nonnegative weighted graphs with pointwise identical edge-coupling
+arrays; a common real shift c; `0 < μ` and
+`μ ≤ c + G.potential i` at every vertex for the reference graph;
+and candidate fields satisfying the displayed equations for sources
+f and g. No connectedness or positive lower bound on individual
+edge weights is required. Candidate solutions are supplied
+conditionally; no existence claim is made.
+
+**Duplicate check:** inspected the full current
+`FiniteGraphSchrodingerPropagation.lean` declaration list and
+grepped the exact proposed name before implementation; no match
+existed. GitHub exact-name and semantic searches for simultaneous
+source/potential L¹ stability also returned no matches. Existing
+source-only L¹ stability and same-source two-potential L¹ stability
+are separate special cases; neither states the combined perturbation
+bound.
+
+**UNVERIFIED:** code commit `a04d822` and this audit entry are
 pushed to `main`. Awaiting Muse's Lean 4.19.0 / Mathlib 4.19.0
 module and full repository build. No local build or GitHub Actions
 were run.
