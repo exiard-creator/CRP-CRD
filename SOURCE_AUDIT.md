@@ -14178,3 +14178,40 @@ and after the coarse-grained readout theorem it uses.
 full-repository builds are pending. No local build or GitHub Actions
 were run.
 
+
+
+## 捨てる部分系への有限 trace-preserving Kraus 操作に対する部分トレース不変性 (2026-12-27)
+
+Added
+`finiteGeneralPartialTraceRight_discardedKraus_invariant`
+to `CRPCRD/FiniteGeneralPartialTrace.lean`. Applying any finite
+Kraus channel solely to the discarded subsystem leaves the reduced
+operator on the retained subsystem unchanged. The result extends
+the existing invariance under a single discarded-subsystem unitary
+to general nonunitary trace-preserving operations, including finite
+noise and measure-and-forget channels.
+
+**Assumptions:** finite retained and discarded coordinate types,
+a finite Kraus-index type, an arbitrary complex matrix on the joint
+system, and the Kraus completeness identity
+`∑ e, (V e)ᴴ * V e = 1`. No positivity, Hermiticity, or
+trace normalization assumption on the joint matrix is required.
+
+**Duplicate check:** fetched the complete current
+`FiniteGeneralPartialTrace.lean` and grepped for the exact proposed
+declaration name; no occurrence existed. GitHub exact-name search
+returned no results. Semantic repository searches found the existing
+discarded-unitary invariance theorem
+`finiteGeneralPartialTraceRight_discardedUnitary_invariant`,
+but no invariance theorem for an arbitrary finite trace-preserving
+Kraus family. The new declaration is inside `namespace CRPCRD`,
+after the discarded-factor lift, cyclicity, and unitary-invariance
+results it uses, and before the retained-factor lift section.
+
+**UNVERIFIED:** implementation and proof-structure correction
+commits `74fbd375c50d5c52ae77df8024fe8a4970caf763` and
+`cfaa6b69f15812bc8317abc4db30b193bcb74a95` are pushed to
+`main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and
+full-repository builds are pending. No local build or GitHub Actions
+were run.
+
