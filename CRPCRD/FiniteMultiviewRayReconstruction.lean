@@ -2155,8 +2155,13 @@ theorem finiteVisibilityRayObjective_independentlyScaled_mixed_second_difference
   have h :=
     finiteVisibilityRayObjective_mixed_second_difference
       D x (s • u) (t • v) hself
+  have hsmul_right : ∀ (a : Vec3) (c : ℝ) (b : Vec3),
+      dot3 a (c • b) = c * dot3 a b := by
+    intro a c b
+    rw [multiview_dot3_comm, finiteMultiview_dot3_smul_left,
+      multiview_dot3_comm]
   simpa [map_smul, finiteMultiview_dot3_smul_left,
-    dot3_smul_right, mul_assoc, mul_left_comm, mul_comm] using h
+    hsmul_right, mul_assoc, mul_left_comm, mul_comm] using h
 
 
 end
