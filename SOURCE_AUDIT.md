@@ -16160,3 +16160,36 @@ outside all existing proof blocks.
 `6ed87eebf87ba50b4635f4c865666c73ca2e736f` is pushed to `main`.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
 builds are pending. No GitHub Actions were run.
+
+
+## 六段階有限 Kraus instrument の joint-event 確率と Born trace pairing (2026-12-28)
+
+Added `finiteGeneralKrausInstrumentCompose_sixStage_joint_event_probability_eq_effectTrace`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. For arbitrary finite
+event subsets at all six stages, the joint-event probability equals
+the Born trace pairing of the input density matrix with the
+chronological selective Heisenberg pullbacks of the sixth-stage
+coarse-grained effect. This connects the six-stage operator
+coarse-graining identity to the corresponding state-level event
+probability, retaining arbitrary event sets at every stage.
+
+**Assumptions:** six finite Kraus instruments on the same finite
+system, finite outcome and Kraus-index types, their built-in
+completeness identities, a finite density input, and arbitrary
+finite event subsets at all six stages. No invertibility,
+nonzero-probability, or additional normalization assumption is
+required.
+
+**Duplicate check:** exact-name search found no six-stage probability
+/ effect-trace theorem. Semantic search found the four-stage
+probability pairing and the six-stage operator-level coarse-graining
+law, but no six-stage state-level Born pairing. The new theorem
+combines the one-outcome Born rule, finite linearity of trace, and
+the six-stage coarse-graining theorem. It is appended after all
+referenced declarations, inside the existing namespace and section,
+outside all existing proof blocks.
+
+**UNVERIFIED:** source commit
+`f984b8ef3e450ac324515aa3eea2fd2dee66399b` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
+builds are pending. No GitHub Actions were run.
