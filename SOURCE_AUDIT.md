@@ -1,3 +1,31 @@
+## 有限 partial trace の破棄部分系ユニタリ不変性 (2026-12-27)
+
+Added `finiteGeneralPartialTraceRight_discardedUnitary_invariant`
+to `CRPCRD/FiniteGeneralPartialTrace.lean`. It proves that
+conjugating an arbitrary joint matrix by a unitary acting only on
+the discarded tensor factor leaves the retained partial trace
+unchanged. Unlike coordinate reindexing, this permits arbitrary
+finite unitary mixing of discarded coordinates.
+
+**Assumptions:** finite retained and discarded coordinate types;
+an arbitrary complex joint matrix M; and a discarded-factor
+matrix U satisfying `Uᴴ * U = 1`. No positivity, Hermiticity,
+trace-one, or nonemptiness assumption is imposed.
+
+**Duplicate check:** inspected and grepped the complete current
+`FiniteGeneralPartialTrace.lean` before insertion. The exact
+declaration name was absent; the module had no theorem for
+invariance under arbitrary discarded-factor unitary conjugation.
+GitHub exact-name and semantic searches returned no equivalent
+declaration. The theorem is inside `namespace CRPCRD` and is
+placed after the partial-trace coordinate-reindexing result.
+
+**UNVERIFIED:** code commit `e52fb55` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限 partial trace の破棄座標再ラベル不変性 (2026-12-27)
 
 Added `finiteGeneralPartialTraceRight_reindex` to
@@ -20,9 +48,11 @@ returned no equivalent theorem. The declaration is inside
 `namespace CRPCRD` and follows the two-factor partial-trace
 composition theorem it complements.
 
-**UNVERIFIED:** code commit `7c420cb` is pushed to `main`.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
-builds are pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed audit commit `251ab78`:
+`CRPCRD.FiniteGeneralPartialTrace` passed with exit 0 and zero
+errors, and the full repository build succeeded. This verifies
+code commit `7c420cb`; the theorem statement and assumptions are
+unchanged.
 
 ---
 
