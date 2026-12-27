@@ -1,3 +1,40 @@
+## 有限 Schrödinger resolvent のポテンシャル増加に対する狭義比較 (2026-12-27)
+
+Added
+`finiteWeightedGraphP123Schrodinger_resolvent_strict_potential_monotone_of_connected`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For the same
+nonnegative source and graph, a pointwise increase of the on-site
+potential that is strict at one vertex makes the solution strictly
+smaller at every vertex when the positive-edge graph is connected.
+The proof applies the connected strict-positivity principle twice:
+first to establish positivity of the larger-potential solution, then
+to the difference equation.
+
+**Assumptions:** finite vertex type; identical symmetric,
+nonnegative edge weights; pointwise ordered potentials with strict
+inequality at some vertex; positive total diagonal coefficients for
+the smaller-potential operator (which implies the same for the
+larger one); a common nonnegative source strictly positive at some
+vertex; positive-edge connectedness; and candidate solutions of
+both coordinatewise resolvent equations. No uniform positive lower
+bound on edge weights is required. The result is conditional on the
+solutions and does not separately prove existence.
+
+**Duplicate check:** grep of
+`FiniteGraphSchrodingerPropagation.lean` and GitHub code search
+found the existing weak potential comparison
+`finiteWeightedGraphP123Schrodinger_resolvent_potential_monotone`
+and joint source/potential comparison, but no strict potential
+comparison under connectedness. The new result strengthens the
+strictness conclusion and is not a restatement of source comparison.
+
+**UNVERIFIED:** code commit `4460c71` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
+full repository builds are pending. No local build or GitHub Actions
+were run.
+
+---
+
 ## 有限 visibility-weighted ray 目的関数の厳密な二次増分公式 (2026-12-27)
 
 Added `finiteVisibilityRayObjective_increment_exact` to
@@ -27,10 +64,9 @@ also found no equivalent theorem. The existing objective expansion
 and square-completion theorems are related but do not state this
 general increment formula.
 
-**UNVERIFIED:** implementation commit `bb29f08` and proof-structure
-correction `d3e42d7` are pushed to `main`. Muse's Lean 4.19.0 /
-Mathlib 4.19.0 module and full repository builds are pending.
-No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed audit/code commit `933c2ff`:
+`CRPCRD.FiniteMultiviewRayReconstruction` passed with exit 0 and
+zero errors, and the full repository build succeeded.
 
 ---
 
