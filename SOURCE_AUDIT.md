@@ -17674,6 +17674,6 @@ inequality. The theorem is appended after all dependencies, inside
 `namespace CRPCRD.Omnidirectional`, outside all proof blocks.
 No existing declaration was changed.
 
-**UNVERIFIED:** source commit `b50e98b320a2e493994f36fbe8ea223019865aa4` is pushed to `main`. Muse's
+**Proof normalization correction:** source commit `b7afe73796372c740d2c6b5a044720ac4ab0e57c` removes an over-eager simplification of the evolved-state terms and makes the triangle-decomposition coordinates explicit. The theorem statement and assumptions are unchanged.\n\n**UNVERIFIED:** corrected source commit `b7afe73796372c740d2c6b5a044720ac4ab0e57c` is pushed to `main`. Muse's
 Lean 4.19.0 target-module and full-repository builds are pending.
 No `error/error.md` changes and no GitHub Actions were used.
