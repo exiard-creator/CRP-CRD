@@ -1026,6 +1026,9 @@ theorem finiteSpectrumBroadcastGlobalMatrix_fragmentPartialTrace_eq_mixture
       ∑ k, (S.weight k : ℂ) • (S.record r k).matrix := by
   classical
   ext i j
+  simp only [finiteSpectrumBroadcastGlobalMatrix_fragmentPartialTrace,
+    finiteSpectrumBroadcastGlobalMatrix, Matrix.sum_apply,
+    Matrix.smul_apply, smul_eq_mul]
   change
     (∑ k, ∑ x : R → ι,
       if x r = i then
@@ -1069,7 +1072,8 @@ theorem finiteSpectrumBroadcastGlobalMatrix_fragmentPartialTrace_eq_mixture
       by_cases hs : s = r
       · subst s
         simp [g]
-      · simp [g, hs, Matrix.trace, (S.record s k).trace_one]
+      · have htr := (S.record s k).trace_one
+        simpa [g, hs, Matrix.trace] using htr
     calc
       (∑ x : R → ι,
           if x r = i then
