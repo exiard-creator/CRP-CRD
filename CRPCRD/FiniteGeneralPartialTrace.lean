@@ -1261,5 +1261,69 @@ theorem finiteGeneralPartialTraceRight_discardedKraus_trace_defect
 end
 
 
+/-- Observable-resolved trace-defect formula for a finite Kraus
+operation acting only on the discarded factor. Instead of measuring
+only the total trace, this identity computes the change in the
+expectation of every retained-system matrix observable. The defect is
+the full-system trace pairing of the lifted observable, the input,
+and the complement of the discarded Kraus effect.
+
+**Assumptions:** finite retained and discarded coordinate types, a
+finite Kraus-index type, an arbitrary complex retained observable,
+arbitrary complex Kraus matrices, and an arbitrary complex joint
+input matrix. No completeness, positivity, Hermiticity, or
+normalization assumption is imposed. -/
+theorem finiteGeneralPartialTraceRight_discardedKraus_observable_trace_defect
+    {E : Type*} [Fintype E] [DecidableEq E]
+    (O : Matrix A A ℂ)
+    (V : E → Matrix D D ℂ)
+    (M : Matrix (A × D) (A × D) ℂ) :
+    Matrix.trace (O * finiteGeneralPartialTraceRight M) -
+      Matrix.trace
+        (O * finiteGeneralPartialTraceRight
+          (∑ e, finiteGeneralPartialTraceRight_discardedLift
+            (A := A) (D := D) (V e) * M *
+            (finiteGeneralPartialTraceRight_discardedLift
+              (A := A) (D := D) (V e))ᴴ)) =
+      Matrix.trace
+        ((finiteGeneralPartialTraceRight_lift (A := A) (D := D) O * M) *
+          ((1 : Matrix (A × D) (A × D) ℂ) -
+            finiteGeneralPartialTraceRight_discardedLift (A := A) (D := D)
+              (∑ e, (V e)ᴴ * V e))) := by
+  have hfirst :=
+    finiteGeneralPartialTraceRight_local_expectation
+      (A := A) (D := D) O M
+  have hsecond :=
+    finiteGeneralPartialTraceRight_local_expectation
+      (A := A) (D := D) O
+      (∑ e, finiteGeneralPartialTraceRight_discardedLift
+        (A := A) (D := D) (V e) * M *
+        (finiteGeneralPartialTraceRight_discardedLift
+          (A := A) (D := D) (V e))ᴴ)
+  rw [finiteGeneralPartialTraceRight_discardedKraus_effect] at hsecond
+  calc
+    Matrix.trace (O * finiteGeneralPartialTraceRight M) -
+        Matrix.trace
+          (O * finiteGeneralPartialTraceRight
+            (∑ e, finiteGeneralPartialTraceRight_discardedLift
+              (A := A) (D := D) (V e) * M *
+              (finiteGeneralPartialTraceRight_discardedLift
+                (A := A) (D := D) (V e))ᴴ)) =
+      Matrix.trace
+          (finiteGeneralPartialTraceRight_lift (A := A) (D := D) O * M) -
+        Matrix.trace
+          (finiteGeneralPartialTraceRight_lift (A := A) (D := D) O *
+            (M * finiteGeneralPartialTraceRight_discardedLift
+              (A := A) (D := D) (∑ e, (V e)ᴴ * V e))) := by
+                rw [hfirst, hsecond]
+    _ =
+      Matrix.trace
+        ((finiteGeneralPartialTraceRight_lift (A := A) (D := D) O * M) *
+          ((1 : Matrix (A × D) (A × D) ℂ) -
+            finiteGeneralPartialTraceRight_discardedLift (A := A) (D := D)
+              (∑ e, (V e)ᴴ * V e))) := by
+          rw [Matrix.mul_sub, Matrix.trace_sub, Matrix.mul_one]
+          congr 1
+          simp [Matrix.mul_assoc]
 
 end CRPCRD
