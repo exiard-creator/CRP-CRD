@@ -510,7 +510,8 @@ theorem finiteGeneralPOVM_eventReadout_compl
       finiteGeneralPOVMEventReadout M S ψ +
         finiteGeneralPOVMEventReadout M Sᶜ ψ =
           finiteGeneralPOVMEventReadout M (S ∪ Sᶜ) ψ := by
-    simp [finiteGeneralPOVMEventReadout, Finset.sum_union, hdisj]
+    unfold finiteGeneralPOVMEventReadout
+    exact (Finset.sum_union hdisj).symm
   calc
     finiteGeneralPOVMEventReadout M S ψ +
         finiteGeneralPOVMEventReadout M Sᶜ ψ =
