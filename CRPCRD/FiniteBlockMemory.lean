@@ -466,6 +466,7 @@ theorem finiteVectorBlockEvolution_conserved_linear_observable
             rw [Matrix.mulVec_add, Matrix.mulVec_add,
               Matrix.mulVec_mulVec, Matrix.mulVec_mulVec,
               Matrix.mulVec_mulVec, Matrix.mulVec_mulVec]
+            abel
       _ = ((P * A).mulVec z.1 + (Q * C).mulVec z.1) +
             ((P * B).mulVec z.2 + (Q * D).mulVec z.2) := by
               abel
