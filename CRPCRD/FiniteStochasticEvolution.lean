@@ -2433,7 +2433,7 @@ theorem finiteStochasticKernel_invariantProbability_subset_mass_balance
     _ = ∑ a, ρ.population a * (∑ b ∈ S, K.weight b a) := by
           apply Finset.sum_congr rfl
           intro a ha
-          rw [Finset.sum_mul]
+          rw [Finset.mul_sum]
           apply Finset.sum_congr rfl
           intro b hb
           ring
