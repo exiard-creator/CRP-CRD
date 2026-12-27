@@ -331,7 +331,14 @@ theorem finitePointerMatrix_commutes_with_two_sided_inverse
     P * R = (R * H) * (P * R) := by rw [hright]; simp
     _ = R * (H * (P * R)) := by rw [Matrix.mul_assoc]
     _ = R * (P * (H * R)) := by
-      rw [Matrix.mul_assoc, ← hcomm, ← Matrix.mul_assoc]
+      have h : H * (P * R) = P * (H * R) := by
+        calc
+          H * (P * R) = (H * P) * R := by
+            rw [Matrix.mul_assoc]
+          _ = (P * H) * R := by rw [← hcomm]
+          _ = P * (H * R) := by
+            rw [Matrix.mul_assoc]
+      rw [h]
     _ = R * P := by rw [hleft]; simp
 
 
