@@ -4553,6 +4553,79 @@ theorem finiteWeightedGraphP123Schrodinger_greenKernel_three_shift_composition
             intro k hk
             ring
 
+
+/-- Four-layer finite Green-kernel composition law. The three-shift
+resolvent-difference convolution remains valid after arbitrary finite
+left-composition by an additional kernel. Thus the identity records
+the full four-factor chronological convolution without dividing by
+any shift difference.
+
+**Assumptions:** a finite vertex type; one fixed symmetric,
+nonnegative weighted graph and real on-site potential; pointwise
+strict positivity of c + Vᵢ; Green-column families at shifts c, d,
+and e satisfying their point-source equations; and an arbitrary
+finite outer kernel. No equation or positivity assumption is needed
+for the outer kernel, and no positivity at d or e, connectedness, or
+nonzero shift-gap assumption is required. -/
+theorem finiteWeightedGraphP123Schrodinger_greenKernel_four_layer_composition
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (c d e : ℝ)
+    (hdiag : ∀ i : Fin n, 0 < c + G.potential i)
+    (greenC greenD greenE outer : Fin n → Fin n → ℝ) :
+    (∀ j i,
+      c * greenC j i +
+        (G.potential i * greenC j i +
+          finiteWeightedGraphP123LaplacianAction G (greenC j) i) =
+        (if i = j then 1 else 0)) →
+    (∀ j i,
+      d * greenD j i +
+        (G.potential i * greenD j i +
+          finiteWeightedGraphP123LaplacianAction G (greenD j) i) =
+        (if i = j then 1 else 0)) →
+    (∀ j i,
+      e * greenE j i +
+        (G.potential i * greenE j i +
+          finiteWeightedGraphP123LaplacianAction G (greenE j) i) =
+        (if i = j then 1 else 0)) →
+    ∀ j i,
+      (∑ m, outer j m *
+        (∑ l, greenE m l * (greenC l i - greenD l i))) =
+      (d - c) * (∑ m, ∑ l, ∑ k,
+        outer j m * greenE m l * greenD l k * greenC k i) := by
+  intro hgreenC hgreenD hgreenE j i
+  have hthree :=
+    finiteWeightedGraphP123Schrodinger_greenKernel_three_shift_composition
+      G c d e hdiag greenC greenD greenE hgreenC hgreenD hgreenE
+  calc
+    (∑ m, outer j m *
+        (∑ l, greenE m l * (greenC l i - greenD l i))) =
+      ∑ m, outer j m *
+        ((d - c) * (∑ l, ∑ k,
+          greenE m l * greenD l k * greenC k i)) := by
+            apply Finset.sum_congr rfl
+            intro m hm
+            rw [hthree m i]
+    _ = (d - c) *
+        (∑ m, outer j m *
+          (∑ l, ∑ k,
+            greenE m l * greenD l k * greenC k i)) := by
+          rw [← Finset.mul_sum]
+          congr 1
+          apply Finset.sum_congr rfl
+          intro m hm
+          ring
+    _ = (d - c) * (∑ m, ∑ l, ∑ k,
+          outer j m * greenE m l * greenD l k * greenC k i) := by
+          congr 1
+          apply Finset.sum_congr rfl
+          intro m hm
+          rw [Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro l hl
+          rw [Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro k hk
+          ring
+
 /-- Strict positivity of every Green column for a connected finite
 weighted-graph Schrödinger resolvent. The point source at any chosen
 vertex has a unique solution, and that solution is strictly positive
