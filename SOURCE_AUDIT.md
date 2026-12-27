@@ -1,3 +1,43 @@
+## 有限 visibility-weighted ray objective の coverage 不要な大域最小性 (2026-12-28)
+
+Added `finiteVisibilityRayInformation_quadratic_nonneg` and
+`finiteVisibilityRayObjective_global_minimum_without_coverage` to
+`CRPCRD/FiniteMultiviewRayReconstruction.lean`. The information
+quadratic is nonnegative for every displacement because each
+visibility-weighted transverse precision contribution is
+nonnegative. Consequently, any solution of the normal equations is
+a global minimizer of the original residual objective, even when
+transverse coverage fails. Coverage remains necessary for the
+existing strict-positive-definiteness and uniqueness conclusions;
+this result does not claim uniqueness in the degenerate case.
+
+**Assumptions:** finite `FiniteVisibilityWeightedRayData n`;
+self-adjointness of the assembled information operator; and a point
+satisfying the normal equation. Nonnegative visibility weights and
+strict positivity of each precision map on its transverse plane
+come from the data structure. No transverse coverage or global
+positive-definiteness assumption is added.
+
+**Duplicate check:** exact-name search for
+`finiteVisibilityRayObjective_global_minimum_without_coverage`
+returned no matches. The existing
+`finiteVisibilityRayObjective_strict_minimum` and
+`finiteVisibilityRayObjective_minimizer_iff_normal_equation`
+assume positive definiteness; the new theorem isolates the weaker
+global-minimum conclusion from the existing square-completion
+identity and proves the required semidefinite property directly
+from the finite precision-energy sum. Both declarations are inside
+`namespace CRPCRD.Omnidirectional`, after their dependencies and
+outside existing proof blocks. No existing definition or theorem
+statement was changed.
+
+**UNVERIFIED:** source commit
+`a94f964ac362bacc441abfc7a037dbf0eea26353` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository builds are
+pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限 visibility-weighted ray objective の独立スケール混合二階差分恒等式 (2026-12-28)
 
 Added `finiteVisibilityRayObjective_independentlyScaled_mixed_second_difference`
