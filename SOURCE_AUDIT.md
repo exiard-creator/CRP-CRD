@@ -1,3 +1,35 @@
+## 有限確率発展の Cesàro 平均に対する厳密な境界項恒等式 (2026-12-27)
+
+Added
+`finiteStochasticEvolutionIterate_cesaro_boundary_identity` to
+`CRPCRD/FiniteStochasticEvolution.lean`. For the Cesàro average of
+the first m iterates of a finite column-stochastic kernel, applying
+the kernel and subtracting the average gives exactly
+`(iterate(m) - initial) / m`, coordinatewise. This is the exact
+finite-horizon endpoint identity underlying approximate stationarity;
+it does not assume convergence of the Cesàro averages.
+
+**Assumptions:** finite state space; a nonnegative column-stochastic
+kernel; an arbitrary finite probability initial state; and a positive
+integer horizon m. No irreducibility, reversibility, aperiodicity,
+or invariant probability state is assumed. The result is finite and
+discrete-time only.
+
+**Duplicate check:** inspected the full
+`FiniteStochasticEvolution.lean` source and searched the exact
+proposed declaration name plus semantic variants for a coordinatewise
+exact Cesàro boundary identity. The existing
+`finiteStochasticEvolutionIterate_cesaro_l1_drift` proves only the
+L¹ bound `2/m` by telescoping; no theorem states the exact
+one-step kernel defect as the endpoint difference divided by m.
+
+**UNVERIFIED:** code commit `9443db3` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
+full repository builds are pending. No local build or GitHub Actions
+were run.
+
+---
+
 ## 有限対角 Schrödinger 発展の生成子方程式 (2026-12-27)
 
 Added
