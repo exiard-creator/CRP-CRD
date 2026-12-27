@@ -4457,4 +4457,60 @@ theorem finiteWeightedGraphP123Schrodinger_propagator_unitary
     _root_.finiteGraphP124MatrixExp] using hunit
 
 
+
+/-- Pointwise L-infinity stability of the finite weighted-graph
+Schrödinger resolvent with respect to its source. For two candidate
+solutions of the same operator, a uniform source difference bound
+M yields the sharp coordinatewise estimate |xᵢ - yᵢ| ≤ M / μ.
+
+**Assumptions:** finite vertex type Fin n; the existing symmetric,
+nonnegative weighted-graph structure and fixed real on-site
+potential; μ > 0 and μ ≤ c + G.potential i at every vertex;
+two real candidate solutions of the coordinatewise resolvent
+equation with sources f and g; and the pointwise bound
+|f i - g i| ≤ M. No connectedness or positive lower edge-weight
+bound is required. The result is conditional on both candidate
+solutions and makes no existence or invertibility claim. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_source_linf_stability
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c μ M : ℝ) (hμ : 0 < μ)
+    (hdiag : ∀ i : Fin n, μ ≤ c + G.potential i)
+    (x y f g : Fin n → ℝ)
+    (hsource : ∀ i, |f i - g i| ≤ M)
+    (hx : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i)
+    (hy : ∀ i,
+      c * y i +
+        (G.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction G y i) = g i) :
+    ∀ i, |x i - y i| ≤ M / μ := by
+  have hlinear (i : Fin n) :
+      finiteWeightedGraphP123LaplacianAction G
+          (fun j => x j - y j) i =
+        finiteWeightedGraphP123LaplacianAction G x i -
+          finiteWeightedGraphP123LaplacianAction G y i := by
+    change
+      (∑ j, G.kappa i j * ((x i - y i) - (x j - y j))) =
+        (∑ j, G.kappa i j * (x i - x j)) -
+          (∑ j, G.kappa i j * (y i - y j))
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  have hdiff : ∀ i,
+      c * (x i - y i) +
+        (G.potential i * (x i - y i) +
+          finiteWeightedGraphP123LaplacianAction G
+            (fun j => x j - y j) i) = f i - g i := by
+    intro i
+    rw [hlinear i]
+    linear_combination hx i - hy i
+  exact finiteWeightedGraphP123Schrodinger_resolvent_abs_bound
+    G c μ M hμ hdiag
+    (fun i => x i - y i) (fun i => f i - g i)
+    hsource hdiff
+
+
 end CRPCRD
