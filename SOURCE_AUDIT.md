@@ -1,3 +1,34 @@
+## 任意有限 Kraus 族の逐次チャネル合成則 (2026-12-27)
+
+Added `finiteProjectiveLudersChannel_compose_eq_product_family_general` to
+`CRPCRD/FiniteGeneralMixedInstrument.lean`. The composition of two
+finite Kraus channels is represented exactly by the ordered product
+family `(k,l) ↦ P k * Q l`, retaining the adjoint on each composed
+Kraus operator. This extends the preceding self-adjoint-family
+composition theorem to arbitrary complex Kraus matrices.
+
+**Assumptions:** finite outcome and coordinate types; arbitrary
+complex matrices in both Kraus families; and an arbitrary input
+matrix. No self-adjointness, positivity, trace normalization,
+completeness, orthogonality, or commutation assumption is imposed.
+
+**Duplicate check:** inspected the complete current
+`FiniteGeneralMixedInstrument.lean` and grepped for the exact new
+declaration name; it was absent. GitHub exact-name search returned
+no results. The existing
+`finiteProjectiveLudersChannel_compose_eq_product_family`
+requires both Kraus families to be self-adjoint and therefore does
+not cover arbitrary Kraus operators. The new theorem is inside
+`namespace CRPCRD`, immediately after that self-adjoint
+composition theorem and before the finite block-expansion results.
+
+**UNVERIFIED:** implementation commit
+`4080d44639ecbaf547181d5d405072ba2fda015a` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限 skew 結合 implicit-midpoint resolvent の二入力内積欠損恒等式 (2026-12-27)
 
 Added
