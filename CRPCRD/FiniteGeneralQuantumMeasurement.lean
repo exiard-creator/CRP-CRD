@@ -466,6 +466,29 @@ theorem finiteGeneralPOVM_eventReadout_nonneg
   intro k hk
   exact finiteGeneralPOVMReadout_nonneg M k ψ
 
+
+/-- A coarse-grained event probability is bounded by the total
+input squared norm. In particular, normalized pure inputs assign
+probability at most one to every event, not only to individual
+outcomes. -/
+theorem finiteGeneralPOVM_eventReadout_le_normSq
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ) (S : Finset κ) (ψ : ι → ℂ) :
+    finiteGeneralPOVMEventReadout M S ψ ≤
+      Complex.re (dotProduct (star ψ) ψ) := by
+  classical
+  unfold finiteGeneralPOVMEventReadout
+  calc
+    (∑ k ∈ S, finiteGeneralPOVMReadout M k ψ) ≤
+        ∑ k ∈ (Finset.univ : Finset κ),
+          finiteGeneralPOVMReadout M k ψ := by
+      apply Finset.sum_le_sum_of_subset_of_nonneg
+      · exact Finset.subset_univ S
+      · intro k hk hnot
+        exact finiteGeneralPOVMReadout_nonneg M k ψ
+    _ = Complex.re (dotProduct (star ψ) ψ) :=
+      finiteGeneralPOVMReadout_sum M ψ
+
 end
 
 end CRPCRD
