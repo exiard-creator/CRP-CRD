@@ -319,6 +319,7 @@ theorem finiteVectorResolvedMemory_split_at_horizon
             A.mulVec ((A ^ (L - 1 - j)).mulVec (B.mulVec (y (N + j)))) =
               (A ^ ((L - 1 - j) + 1)).mulVec (B.mulVec (y (N + j))) := by
           rw [Matrix.mulVec_mulVec, pow_succ']
+        have hjlt : j < L := Finset.mem_range.mp hj
         have hexp : (L - 1 - j) + 1 = L - j := by omega
         rw [hterm, hexp]
       rw [hsum, Finset.sum_range_succ]
@@ -327,11 +328,16 @@ theorem finiteVectorResolvedMemory_split_at_horizon
           (A ^ (L + 1)).mulVec (finiteVectorResolvedMemory A B y N) := by
         rw [Matrix.mulVec_mulVec, pow_succ']
       rw [hpow]
-      congr 1
-      · simp
-      · apply Finset.sum_congr rfl
+      have hlast : (A ^ (L + 1 - 1 - L)).mulVec (B.mulVec (y (N + L))) =
+          B.mulVec (y (N + L)) := by simp
+      rw [hlast]
+      have hsum2 : (∑ j ∈ Finset.range L,
+            (A ^ (L - j)).mulVec (B.mulVec (y (N + j)))) =
+          ∑ j ∈ Finset.range L,
+            (A ^ (L + 1 - 1 - j)).mulVec (B.mulVec (y (N + j))) := by
+        apply Finset.sum_congr rfl
         intro j hj
-        congr 1
-        omega
+        congr 2
+      rw [hsum2, add_assoc]
 
 end CRPCRD.Omnidirectional
