@@ -423,3 +423,70 @@ theorem finiteBlockEvolution_conserved_linear_observable
         _ = α * z₀.1 + β * z₀.2 := ih
 
 end CRPCRD.Omnidirectional
+
+
+namespace CRPCRD.Omnidirectional
+
+variable {r s q : ℕ}
+
+/-- Conservation of a finite vector-valued linear observable for the
+resolved–unresolved block recurrence. The two matrix identities say
+that the block row (P,Q) is a left invariant of the one-step block
+operator, so every component of the resulting q-dimensional charge
+is conserved.
+
+**Assumptions:** finite dimensions r, s, q; arbitrary real blocks
+A : r×r, B : r×s, C : s×r, D : s×s; arbitrary real observation
+maps P : q×r and Q : q×s; and
+P*A + Q*C = P, P*B + Q*D = Q. The initial state is arbitrary.
+No symmetry, positivity, invertibility, or rank assumptions are
+imposed. This is a finite discrete-time conservation law. -/
+theorem finiteVectorBlockEvolution_conserved_linear_observable
+    (A : Matrix (Fin r) (Fin r) ℝ)
+    (B : Matrix (Fin r) (Fin s) ℝ)
+    (C : Matrix (Fin s) (Fin r) ℝ)
+    (D : Matrix (Fin s) (Fin s) ℝ)
+    (P : Matrix (Fin q) (Fin r) ℝ)
+    (Q : Matrix (Fin q) (Fin s) ℝ)
+    (z₀ : (Fin r → ℝ) × (Fin s → ℝ))
+    (hP : P * A + Q * C = P)
+    (hQ : P * B + Q * D = Q) (n : ℕ) :
+    P.mulVec (finiteVectorBlockEvolution A B C D z₀ n).1 +
+        Q.mulVec (finiteVectorBlockEvolution A B C D z₀ n).2 =
+      P.mulVec z₀.1 + Q.mulVec z₀.2 := by
+  have hstep (z : (Fin r → ℝ) × (Fin s → ℝ)) :
+      P.mulVec (A.mulVec z.1 + B.mulVec z.2) +
+          Q.mulVec (C.mulVec z.1 + D.mulVec z.2) =
+        P.mulVec z.1 + Q.mulVec z.2 := by
+    calc
+      P.mulVec (A.mulVec z.1 + B.mulVec z.2) +
+          Q.mulVec (C.mulVec z.1 + D.mulVec z.2) =
+        (P * A).mulVec z.1 + (P * B).mulVec z.2 +
+          (Q * C).mulVec z.1 + (Q * D).mulVec z.2 := by
+            rw [Matrix.mulVec_add, Matrix.mulVec_add,
+              Matrix.mulVec_mulVec, Matrix.mulVec_mulVec,
+              Matrix.mulVec_mulVec, Matrix.mulVec_mulVec]
+      _ = ((P * A).mulVec z.1 + (Q * C).mulVec z.1) +
+            ((P * B).mulVec z.2 + (Q * D).mulVec z.2) := by
+              abel
+      _ = (P * A + Q * C).mulVec z.1 +
+            (P * B + Q * D).mulVec z.2 := by
+              rw [Matrix.add_mulVec, Matrix.add_mulVec]
+      _ = P.mulVec z.1 + Q.mulVec z.2 := by rw [hP, hQ]
+  induction n with
+  | zero =>
+      simp [finiteVectorBlockEvolution]
+  | succ n ih =>
+      change
+        P.mulVec (A.mulVec (finiteVectorBlockEvolution A B C D z₀ n).1 +
+            B.mulVec (finiteVectorBlockEvolution A B C D z₀ n).2) +
+          Q.mulVec (C.mulVec (finiteVectorBlockEvolution A B C D z₀ n).1 +
+            D.mulVec (finiteVectorBlockEvolution A B C D z₀ n).2) =
+          P.mulVec z₀.1 + Q.mulVec z₀.2
+      calc
+        _ = P.mulVec (finiteVectorBlockEvolution A B C D z₀ n).1 +
+              Q.mulVec (finiteVectorBlockEvolution A B C D z₀ n).2 :=
+          hstep (finiteVectorBlockEvolution A B C D z₀ n)
+        _ = P.mulVec z₀.1 + Q.mulVec z₀.2 := ih
+
+end CRPCRD.Omnidirectional
