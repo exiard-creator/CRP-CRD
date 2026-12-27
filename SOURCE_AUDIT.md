@@ -1,3 +1,36 @@
+## 非自律有限 block memory の有限畳み込み表示 (2026-12-27)
+
+Added `finiteNonautonomousVectorResolvedMemory_eq_finite_convolution`
+to `CRPCRD/FiniteBlockMemory.lean`, together with a time-ordered
+resolved propagator and a causal memory recurrence. It expresses
+the memory at a finite horizon as the sum of every unresolved input
+`B k · y k`, transported through all later time-dependent resolved
+updates. The newest update acts on the left, preserving the order of
+the nonautonomous dynamics.
+
+**Assumptions:** finite coordinate dimensions r and s; arbitrary
+time-indexed real matrices Aₙ : r×r and Bₙ : r×s; an arbitrary
+unresolved vector history; and a finite natural-number horizon.
+No symmetry, positivity, invertibility, stationarity, or contraction
+assumption is imposed.
+
+**Duplicate check:** inspected the complete current
+`FiniteBlockMemory.lean` source and confirmed that neither the
+proposed theorem name nor the new propagator/memory definitions
+were present. GitHub exact-name and semantic searches for a
+nonautonomous finite resolved-memory convolution returned no
+matches. The existing convolution and split-horizon theorems use a
+single time-independent resolved matrix A; they do not cover
+chronologically ordered, time-varying resolved updates. The new
+declarations are inside `namespace CRPCRD.Omnidirectional`, after
+the nonautonomous block evolution declarations.
+
+**UNVERIFIED:** code commit `072ae5a` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
 ## 非自律有限 block 発展の初期状態に関する有限時刻 injectivity (2026-12-27)
 
 Added `finiteNonautonomousVectorBlockEvolution_injective_initial_state`
