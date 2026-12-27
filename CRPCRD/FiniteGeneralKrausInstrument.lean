@@ -2055,3 +2055,62 @@ theorem finiteGeneralKrausInstrumentCompose_fourStage_joint_event_probability_eq
                 (finiteGeneralKrausInstrumentSelectiveHeisenbergApply P q.2
                   (∑ m ∈ v, finiteGeneralKrausInstrumentEffect Q m)))))).re := by
           rw [finiteGeneralKrausInstrumentCompose_fourStage_effect_joint_coarse_graining]
+ 
+/-- Five-stage outcome-selective Schrödinger operation for finite
+Kraus instruments. The outcome of the left-associated composite of
+five instruments acts as the five chronological selective updates.
+The identity retains the full output matrix, not only its trace or
+outcome probability.
+
+**Assumptions:** five finite Kraus instruments on the same finite
+system, with finite outcome and Kraus-index types and their built-in
+completeness identities. The input is an arbitrary complex matrix;
+positivity, Hermiticity, and trace normalization are not required. -/
+theorem finiteGeneralKrausInstrumentSelectiveApply_fiveStage
+    {β γ δ ε ζ η μ ν : Type*}
+    [Fintype β] [DecidableEq β] [Fintype γ] [DecidableEq γ]
+    [Fintype δ] [DecidableEq δ] [Fintype ε] [DecidableEq ε]
+    [Fintype ζ] [DecidableEq ζ] [Fintype η] [DecidableEq η]
+    [Fintype μ] [DecidableEq μ] [Fintype ν] [DecidableEq ν]
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (N : FiniteGeneralKrausInstrument (ι := ι) (κ := β) (α := γ))
+    (P : FiniteGeneralKrausInstrument (ι := ι) (κ := δ) (α := ε))
+    (Q : FiniteGeneralKrausInstrument (ι := ι) (κ := ζ) (α := η))
+    (R : FiniteGeneralKrausInstrument (ι := ι) (κ := μ) (α := ν))
+    (k : κ) (j : β) (l : δ) (m : ζ) (n : μ)
+    (X : Matrix ι ι ℂ) :
+    finiteGeneralKrausInstrumentSelectiveApply
+        (finiteGeneralKrausInstrumentCompose
+          (finiteGeneralKrausInstrumentCompose
+            (finiteGeneralKrausInstrumentCompose
+              (finiteGeneralKrausInstrumentCompose M N) P) Q) R)
+        ((((k, j), l), m), n) X =
+      finiteGeneralKrausInstrumentSelectiveApply R n
+        (finiteGeneralKrausInstrumentSelectiveApply Q m
+          (finiteGeneralKrausInstrumentSelectiveApply P l
+            (finiteGeneralKrausInstrumentSelectiveApply N j
+              (finiteGeneralKrausInstrumentSelectiveApply M k X)))) := by
+  calc
+    finiteGeneralKrausInstrumentSelectiveApply
+        (finiteGeneralKrausInstrumentCompose
+          (finiteGeneralKrausInstrumentCompose
+            (finiteGeneralKrausInstrumentCompose
+              (finiteGeneralKrausInstrumentCompose M N) P) Q) R)
+        ((((k, j), l), m), n) X =
+      finiteGeneralKrausInstrumentSelectiveApply R n
+        (finiteGeneralKrausInstrumentSelectiveApply
+          (finiteGeneralKrausInstrumentCompose
+            (finiteGeneralKrausInstrumentCompose
+              (finiteGeneralKrausInstrumentCompose M N) P) Q)
+          (((k, j), l), m) X) :=
+      finiteGeneralKrausInstrumentSelectiveApply_compose
+        (finiteGeneralKrausInstrumentCompose
+          (finiteGeneralKrausInstrumentCompose
+            (finiteGeneralKrausInstrumentCompose M N) P) Q)
+        R (((k, j), l), m) n X
+    _ = finiteGeneralKrausInstrumentSelectiveApply R n
+        (finiteGeneralKrausInstrumentSelectiveApply Q m
+          (finiteGeneralKrausInstrumentSelectiveApply P l
+            (finiteGeneralKrausInstrumentSelectiveApply N j
+              (finiteGeneralKrausInstrumentSelectiveApply M k X)))) := by
+          rw [finiteGeneralKrausInstrumentSelectiveApply_fourStage]
