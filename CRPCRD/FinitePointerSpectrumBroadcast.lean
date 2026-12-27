@@ -674,8 +674,7 @@ theorem finiteSpectrumBroadcastDensity_selectedFragmentwiseCoarseGrained_consens
         simpa [hr₀] using
           (finiteSpectrumBroadcastDensity_coarseGrained_readout
             S r₀.1 (A r₀.1) k)
-      rw [Finset.prod_eq_zero (Finset.mem_univ r₀) hzero]
-      simp [hk]
+      rw [Finset.prod_eq_zero (Finset.mem_univ r₀) hzero, if_neg hk]
   calc
     (∑ k, (S.weight k : ℂ) *
         ∏ r : {r // r ∈ T},
@@ -2152,8 +2151,7 @@ fragments, while the column assignment is inserted independently there.
 This is a finite matrix partial trace, with the retained tensor
 coordinates represented by functions on the selected subtype. -/
 noncomputable def finiteSpectrumBroadcastGlobalMatrix_finiteFragmentPartialTrace
-    {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {K R : Type*}
+    {ι K R : Type*} [Fintype ι] [DecidableEq ι]
     [Fintype K] [DecidableEq K]
     [Fintype R] [DecidableEq R]
     (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R)
@@ -2185,8 +2183,7 @@ branchwise tensor-product matrices. It does not assert statistical
 independence after averaging over the shared classical branch, and it
 does not claim an infinite-dimensional result. -/
 theorem finiteSpectrumBroadcastGlobalMatrix_finiteFragmentPartialTrace_eq_tensor_product
-    {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {K R : Type*}
+    {ι K R : Type*} [Fintype ι] [DecidableEq ι]
     [Fintype K] [DecidableEq K]
     [Fintype R] [DecidableEq R]
     (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R)
