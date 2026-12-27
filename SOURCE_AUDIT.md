@@ -1,3 +1,36 @@
+
+## 有限直交射影族の Hilbert–Schmidt Pythagoras 恒等式 (2026-12-27)
+
+Added `finiteOrthogonalProjectorFamily_hilbertSchmidt_pythagorean` to
+`CRPCRD/FiniteGeneralMixedInstrument.lean`. For a finite family
+of mutually orthogonal self-adjoint idempotent matrices, the
+Hilbert–Schmidt energy of the sum-projection applied to an arbitrary
+matrix is exactly the sum of the branch energies. The proof uses
+the finite sum projection's self-adjointness and idempotence, then
+expands the trace pairing.
+
+**Assumptions:** finite outcome type `κ` and finite coordinate
+type `ι`; `P k` is self-adjoint and idempotent for every outcome;
+and `P k * P l = 0` for distinct outcomes. Completeness
+`∑ k, P k = 1` is not required. The input matrix is arbitrary:
+no positivity, Hermiticity, or trace normalization is assumed.
+This is a finite-dimensional matrix theorem only.
+
+**Duplicate check:** grepped the complete current
+`FiniteGeneralMixedInstrument.lean` for the exact proposed
+declaration name (zero matches before implementation). GitHub
+exact-name search returned no matches. Semantic search found the
+projective Lüders-channel Pythagorean identity, but no corresponding
+identity for the sum of an arbitrary finite mutually orthogonal
+projector family acting on a matrix.
+
+**UNVERIFIED:** code commit `bf212eb` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module build
+and full repository build are pending. No local build or GitHub
+Actions were run.
+
+---
+
 ## 有限 weighted-graph Schrödinger resolvent の coercivity 等号条件 (2026-12-27)
 
 Added
@@ -22,7 +55,7 @@ splitting the diagonal defect from edge Dirichlet contributions.
 The proof is placed after the existing exact coercivity-defect
 identity on which it depends.
 
-**UNVERIFIED:** code commit `6b680dc` is pushed to `main`.
+**VERIFIED:** Muse confirmed commit `7c66ce2`: `CRPCRD.FiniteGraphSchrodingerPropagation` passed with exit 0 and zero errors, and the full repository build succeeded. The theorem statement and assumptions are unchanged.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 module build and full repository
 build are pending. No local build or GitHub Actions were run.
 
