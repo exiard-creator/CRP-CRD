@@ -1,3 +1,39 @@
+## 有限 projective Lüders channel の Hilbert–Schmidt Pythagoras 恒等式 (2026-12-27)
+
+Added
+`finiteProjectiveLudersChannel_hilbertSchmidt_pythagorean`
+to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It decomposes
+the Hilbert–Schmidt square of an arbitrary matrix into the sum of
+the square of its Lüders-dephased part and the square of the
+coherence residual. The cross terms vanish by the already stated
+residual-orthogonality theorem. This is an exact finite-dimensional
+Pythagorean identity, not merely idempotence or fixed-point
+characterization.
+
+**Assumptions:** finite outcome and coordinate types; each outcome
+operator is self-adjoint and idempotent; and distinct outcome
+projectors have zero ordered product. Completeness is not required.
+The input matrix is arbitrary: no positivity, Hermiticity, or trace
+normalization is assumed. No infinite-dimensional extension is
+claimed.
+
+**Duplicate check:** inspected the complete current
+`FiniteGeneralMixedInstrument.lean` source and grepped its
+declarations for Lüders-channel Hilbert–Schmidt norm or Pythagorean
+identities. Exact-name search for
+`finiteProjectiveLudersChannel_hilbertSchmidt_pythagorean`
+and semantic searches for a trace-square decomposition returned
+no equivalent declaration. The existing
+`finiteProjectiveLudersChannel_hilbertSchmidt_residual_orthogonal`
+proves only vanishing of the cross pairing; it does not state the
+resulting norm-square decomposition.
+
+**UNVERIFIED:** code commit `5fa8814` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限不変確率状態の遷移辺に沿った質量下界 (2026-12-27)
 
 Added
