@@ -595,6 +595,32 @@ theorem finiteGeneralPartialTraceRight_hilbertSchmidt_adjoint
   rw [hlift] at h
   exact h
 
+/-- Associativity of discarding two finite tensor factors. Tracing out
+E first and then D is exactly the same matrix as tracing out the
+combined factor D × E in one step.
+
+**Assumptions:** finite retained, discarded, and second-discarded
+coordinate types, and an arbitrary complex matrix on A × (D × E).
+No positivity, Hermiticity, normalization, or nonemptiness assumption
+is required. The product-coordinate association is made explicit in
+the statement. -/
+theorem finiteGeneralPartialTraceRight_associative
+    {E : Type*} [Fintype E] [DecidableEq E]
+    (M : Matrix (A × (D × E)) (A × (D × E)) ℂ) :
+    finiteGeneralPartialTraceRight
+        (A := A) (D := D)
+        (finiteGeneralPartialTraceRight
+          (A := A × D) (D := E)
+          (fun p q : (A × D) × E =>
+            M (p.1.1, (p.1.2, p.2))
+              (q.1.1, (q.1.2, q.2)))) =
+      finiteGeneralPartialTraceRight
+        (A := A) (D := D × E) M := by
+  ext a b
+  simp only [finiteGeneralPartialTraceRight]
+  rw [Fintype.sum_prod_type]
+
+
 
 
 end
