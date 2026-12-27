@@ -2288,6 +2288,8 @@ theorem finiteVisibilityRayObjective_minimizer_iff_normal_equation_without_cover
       simp [dot3] at hzz'
       nlinarith [
         sq_nonneg ((finiteVisibilityRayInformation D x -
+          finiteVisibilityRayRightHandSide D) 0),
+        sq_nonneg ((finiteVisibilityRayInformation D x -
           finiteVisibilityRayRightHandSide D) 1),
         sq_nonneg ((finiteVisibilityRayInformation D x -
           finiteVisibilityRayRightHandSide D) 2)]
@@ -2300,6 +2302,8 @@ theorem finiteVisibilityRayObjective_minimizer_iff_normal_equation_without_cover
         sq_nonneg ((finiteVisibilityRayInformation D x -
           finiteVisibilityRayRightHandSide D) 0),
         sq_nonneg ((finiteVisibilityRayInformation D x -
+          finiteVisibilityRayRightHandSide D) 1),
+        sq_nonneg ((finiteVisibilityRayInformation D x -
           finiteVisibilityRayRightHandSide D) 2)]
     have h2 :
         (finiteVisibilityRayInformation D x -
@@ -2310,7 +2314,9 @@ theorem finiteVisibilityRayObjective_minimizer_iff_normal_equation_without_cover
         sq_nonneg ((finiteVisibilityRayInformation D x -
           finiteVisibilityRayRightHandSide D) 0),
         sq_nonneg ((finiteVisibilityRayInformation D x -
-          finiteVisibilityRayRightHandSide D) 1)]
+          finiteVisibilityRayRightHandSide D) 1),
+        sq_nonneg ((finiteVisibilityRayInformation D x -
+          finiteVisibilityRayRightHandSide D) 2)]
     have hz :
         finiteVisibilityRayInformation D x -
           finiteVisibilityRayRightHandSide D = 0 := by
