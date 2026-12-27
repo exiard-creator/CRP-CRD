@@ -238,6 +238,56 @@ def finiteModeCutoff {n : ℕ}
     (f : Fin n → ℝ) : Fin n → ℝ :=
   fun i => if P i then f i else 0
 
+
+/--
+A finite mode coupling commutes with a selected coordinate cutoff
+exactly when it has no matrix entries crossing the selected/discarded
+partition. This characterizes cutoff invariance for arbitrary input
+vectors, not only for eigenvalue-level sectors.
+
+**Assumptions:** a finite coordinate type, an arbitrary predicate
+selecting modes, and an arbitrary real coupling matrix. No symmetry,
+positivity, or spectral nondegeneracy is required.
+-/
+theorem finiteModeCoupling_commutes_cutoff_iff_no_cross_terms
+    {n : ℕ} (P : Fin n → Prop) [DecidablePred P]
+    (V : Fin n → Fin n → ℝ) :
+    (∀ x : Fin n → ℝ,
+      finiteModeCutoff P (finiteModeCoupling V x) =
+        finiteModeCoupling V (finiteModeCutoff P x)) ↔
+    (∀ i j, (P i ∧ ¬ P j) ∨ (¬ P i ∧ P j) → V i j = 0) := by
+  constructor
+  · intro h i j hcross
+    let e : Fin n → ℝ := fun k => if k = j then 1 else 0
+    have hentry :
+        (if P i then V i j else 0) =
+          (if P j then V i j else 0) := by
+      have h := congrFun (h e) i
+      simpa [finiteModeCutoff, finiteModeCoupling, e] using h
+    rcases hcross with hleft | hright
+    · simp [hleft.1, hleft.2] at hentry
+      exact hentry
+    · simp [hright.1, hright.2] at hentry
+      exact hentry.symm
+  · intro h x
+    funext i
+    by_cases hi : P i
+    · simp only [finiteModeCutoff, finiteModeCoupling, if_pos hi]
+      apply Finset.sum_congr rfl
+      intro j hj
+      by_cases hjP : P j
+      · simp [hjP]
+      · have hz := h i j (Or.inl ⟨hi, hjP⟩)
+        simp [hjP, hz]
+    · simp only [finiteModeCutoff, finiteModeCoupling, if_neg hi]
+      have hzero : ∀ j, V i j * (if P j then x j else 0) = 0 := by
+        intro j
+        by_cases hjP : P j
+        · have hz := h i j (Or.inr ⟨hi, hjP⟩)
+          simp [hjP, hz]
+        · simp [hjP]
+      simp [hzero]
+
 /-- A diagonal spectral evolution preserves every selected mode
 sector and commutes with its coordinate cutoff. -/
 theorem finiteModeHeatEvolution_commutes_cutoff
