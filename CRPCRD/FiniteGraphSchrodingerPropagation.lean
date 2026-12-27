@@ -2600,7 +2600,10 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_strict_positive_pairing_of_
     apply hf
     funext i
     have hi := hsolve i
-    simpa [hx0] using hi
+    rw [hx0] at hi
+    simp only [Pi.zero_apply, mul_zero, zero_add,
+      finiteWeightedGraphP123LaplacianAction] at hi
+    simpa using hi.symm
   obtain ⟨i, hi⟩ := Function.ne_iff.mp hxne
   have hterm :
       0 < (c + G.potential i) * (x i) ^ 2 :=
