@@ -3541,6 +3541,122 @@ theorem finiteStochasticEvolution_invariant_under_finiteKernelConvexCombination
                   ring
 
 
+/-- A finite convex mixture of stochastic kernels inherits the
+weighted average of their pairwise L¹ contraction factors. Thus
+randomizing among kernels cannot produce a larger contraction
+coefficient than the mixture-weighted component coefficients.
+
+**Assumptions:** a finite index type α; finite nonnegative
+column-stochastic kernels K a; nonnegative mixture weights summing
+to one; nonnegative real coefficients c a; and, for every component,
+the stated pairwise L¹ contraction estimate on all finite probability
+states. No irreducibility, reversibility, common invariant state,
+or strict positivity of transition weights is required. -/
+theorem finiteStochasticEvolution_finiteKernelConvexCombination_l1_contraction_bound
+    {α : Type} {n : ℕ} [Fintype α] [DecidableEq α]
+    (K : α → FiniteStochasticKernel n)
+    (w c : α → ℝ)
+    (hw_nonneg : ∀ a, 0 ≤ w a)
+    (hw_sum : ∑ a, w a = 1)
+    (hc_nonneg : ∀ a, 0 ≤ c a)
+    (hcontract : ∀ a (ρ σ : FiniteProbabilityState n),
+      (∑ i, |(finiteStochasticEvolution (K a) ρ).population i -
+          (finiteStochasticEvolution (K a) σ).population i|) ≤
+        c a * (∑ j, |ρ.population j - σ.population j|))
+    (ρ σ : FiniteProbabilityState n) :
+    (∑ i,
+      |(finiteStochasticEvolution
+          (finiteStochasticKernelFiniteConvexCombination
+            w hw_nonneg hw_sum K) ρ).population i -
+        (finiteStochasticEvolution
+          (finiteStochasticKernelFiniteConvexCombination
+            w hw_nonneg hw_sum K) σ).population i|) ≤
+      (∑ a, w a * c a) * (∑ j, |ρ.population j - σ.population j|) := by
+  let M := finiteStochasticKernelFiniteConvexCombination
+    w hw_nonneg hw_sum K
+  have hmix (ξ : FiniteProbabilityState n) (i : Fin n) :
+      (finiteStochasticEvolution M ξ).population i =
+        ∑ a, w a * (finiteStochasticEvolution (K a) ξ).population i := by
+    change
+      (∑ j, (∑ a, w a * (K a).weight i j) * ξ.population j) =
+        ∑ a, w a * (∑ j, (K a).weight i j * ξ.population j)
+    calc
+      _ = ∑ j, ∑ a, w a * ((K a).weight i j * ξ.population j) := by
+            apply Finset.sum_congr rfl
+            intro j hj
+            rw [Finset.sum_mul]
+            apply Finset.sum_congr rfl
+            intro a ha
+            ring
+      _ = ∑ a, ∑ j, w a * ((K a).weight i j * ξ.population j) := by
+            rw [Finset.sum_comm]
+      _ = ∑ a, w a * (∑ j, (K a).weight i j * ξ.population j) := by
+            apply Finset.sum_congr rfl
+            intro a ha
+            rw [← Finset.mul_sum]
+  have hcoord (i : Fin n) :
+      (finiteStochasticEvolution M ρ).population i -
+          (finiteStochasticEvolution M σ).population i =
+        ∑ a, w a *
+          ((finiteStochasticEvolution (K a) ρ).population i -
+            (finiteStochasticEvolution (K a) σ).population i) := by
+    rw [hmix ρ i, hmix σ i, ← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro a ha
+    ring
+  calc
+    (∑ i,
+        |(finiteStochasticEvolution M ρ).population i -
+          (finiteStochasticEvolution M σ).population i|) =
+      ∑ i, |∑ a, w a *
+        ((finiteStochasticEvolution (K a) ρ).population i -
+          (finiteStochasticEvolution (K a) σ).population i)| := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [hcoord i]
+    _ ≤ ∑ i, ∑ a, |w a *
+        ((finiteStochasticEvolution (K a) ρ).population i -
+          (finiteStochasticEvolution (K a) σ).population i)| := by
+            apply Finset.sum_le_sum
+            intro i hi
+            exact Finset.abs_sum_le_sum_abs _ _
+    _ = ∑ a, w a *
+        (∑ i, |(finiteStochasticEvolution (K a) ρ).population i -
+          (finiteStochasticEvolution (K a) σ).population i|) := by
+            rw [Finset.sum_comm]
+            apply Finset.sum_congr rfl
+            intro a ha
+            calc
+              (∑ i, |w a *
+                  ((finiteStochasticEvolution (K a) ρ).population i -
+                    (finiteStochasticEvolution (K a) σ).population i)|) =
+                ∑ i, w a *
+                  |(finiteStochasticEvolution (K a) ρ).population i -
+                    (finiteStochasticEvolution (K a) σ).population i| := by
+                      apply Finset.sum_congr rfl
+                      intro i hi
+                      rw [abs_mul, abs_of_nonneg (hw_nonneg a)]
+              _ = w a *
+                  (∑ i, |(finiteStochasticEvolution (K a) ρ).population i -
+                    (finiteStochasticEvolution (K a) σ).population i|) := by
+                      rw [Finset.mul_sum]
+    _ ≤ ∑ a, w a *
+        (c a * (∑ j, |ρ.population j - σ.population j|)) := by
+            apply Finset.sum_le_sum
+            intro a ha
+            exact mul_le_mul_of_nonneg_left
+              (hcontract a ρ σ) (hw_nonneg a)
+    _ = (∑ a, w a * c a) *
+        (∑ j, |ρ.population j - σ.population j|) := by
+            calc
+              _ = ∑ a, (w a * c a) *
+                    (∑ j, |ρ.population j - σ.population j|) := by
+                      apply Finset.sum_congr rfl
+                      intro a ha
+                      ring
+              _ = _ := by rw [Finset.sum_mul]
+
+
 /-- Stability of invariant probability states under perturbations of a
 finite stochastic kernel. If the reference kernel K has a common
 minorizing measure of mass m > 0, then an invariant state of K and
