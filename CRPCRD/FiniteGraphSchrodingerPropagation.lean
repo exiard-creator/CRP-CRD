@@ -3685,9 +3685,19 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_strict_potential_monotone_o
   have hWdiag : ∀ i : Fin n, 0 < c + W.potential i := by
     intro i
     linarith [hdiag i, hpotential i]
+  have hconnectedW : ∀ i j,
+      FiniteWeightedGraphP123PositiveConnected W i j := by
+    intro i j
+    induction hconnected i j with
+    | refl i => exact FiniteWeightedGraphP123PositiveConnected.refl i
+    | edge h =>
+        apply FiniteWeightedGraphP123PositiveConnected.edge
+        rwa [← hweights]
+    | trans _ _ ih1 ih2 =>
+        exact FiniteWeightedGraphP123PositiveConnected.trans ih1 ih2
   have hypos :=
     finiteWeightedGraphP123Schrodinger_resolvent_pos_of_connected
-      W c hWdiag y f hf hsource hconnected hy
+      W c hWdiag y f hf hsource hconnectedW hy
   let z : Fin n → ℝ := fun i => x i - y i
   have haction (i : Fin n) :
       finiteWeightedGraphP123LaplacianAction G z i =
