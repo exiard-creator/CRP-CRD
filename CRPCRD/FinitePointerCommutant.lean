@@ -240,9 +240,18 @@ theorem finitePointerProjector_diagonal_decomposition_implies_commutation
         rw [Matrix.mul_sum]
       _ = P i * H * P i := by
         rw [Finset.sum_eq_single i]
-        · simp [Matrix.mul_assoc, hidempotent i]
+        · calc
+            P i * (P i * H * P i) =
+                (P i * P i) * H * P i := by
+                  simp only [Matrix.mul_assoc]
+            _ = P i * H * P i := by rw [hidempotent i]
         · intro k hk hki
-          simp [Matrix.mul_assoc, horth i k (Ne.symm hki)]
+          calc
+            P i * (P k * H * P k) =
+                (P i * P k) * H * P k := by
+                  simp only [Matrix.mul_assoc]
+            _ = 0 := by
+                  rw [horth i k (Ne.symm hki)]; simp
         · simp
   have hright : H * P i = P i * H * P i := by
     calc
@@ -252,9 +261,18 @@ theorem finitePointerProjector_diagonal_decomposition_implies_commutation
         rw [Finset.sum_mul]
       _ = P i * H * P i := by
         rw [Finset.sum_eq_single i]
-        · simp [Matrix.mul_assoc, hidempotent i]
+        · calc
+            (P i * H * P i) * P i =
+                P i * H * (P i * P i) := by
+                  simp only [Matrix.mul_assoc]
+            _ = P i * H * P i := by rw [hidempotent i]
         · intro k hk hki
-          simp [Matrix.mul_assoc, horth k i hki]
+          calc
+            (P k * H * P k) * P i =
+                P k * H * (P k * P i) := by
+                  simp only [Matrix.mul_assoc]
+            _ = 0 := by
+                  rw [horth k i hki]; simp
         · simp
   exact hleft.trans hright.symm
 
