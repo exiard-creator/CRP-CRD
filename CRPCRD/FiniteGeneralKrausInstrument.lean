@@ -465,6 +465,25 @@ theorem finiteGeneralKrausInstrumentEventProbability_eq_effectTrace
         (ρ.matrix * (∑ k ∈ s, finiteGeneralKrausInstrumentEffect M k))).re := by
           rw [Matrix.mul_sum, Matrix.trace_sum, Complex.re_sum]
 
+/-- Finite additivity of the event probability of a Kraus
+instrument: probabilities of two disjoint finite outcome events add
+when the events are united. This is the finite-event analogue of
+additivity of a probability measure, with no assumptions on the
+individual outcome probabilities beyond those supplied by the
+instrument and density-state structures.
+
+**Assumptions:** a finite Kraus instrument, a finite density input,
+and disjoint finite subsets of the outcome type. -/
+theorem finiteGeneralKrausInstrumentEventProbability_union
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (s t : Finset κ) (hst : Disjoint s t)
+    (ρ : FiniteGeneralDensityState ι) :
+    (∑ k ∈ s ∪ t,
+      finiteGeneralKrausInstrumentOutcomeProbability M k ρ) =
+      (∑ k ∈ s, finiteGeneralKrausInstrumentOutcomeProbability M k ρ) +
+        ∑ k ∈ t, finiteGeneralKrausInstrumentOutcomeProbability M k ρ := by
+  exact Finset.sum_union hst _
+
 /-- The nonselective output sums all outcomes and all Kraus
 branches. -/
 def finiteGeneralKrausInstrumentNonselectiveMatrix
