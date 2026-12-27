@@ -26,11 +26,11 @@ L¹ estimate for the difference of two arbitrary source solutions.
 The result is an operator stability estimate, not a restatement of
 the existing absolute-source estimate.
 
-**UNVERIFIED:** code commit `d8c6755` was initially pushed, then the
-unchanged theorem block (documentation and proof) was moved after its
-`finiteWeightedGraphP123Schrodinger_resolvent_existsUnique` dependency
-in code commit `4ce6772`. Awaiting Muse's Lean 4.19.0 / Mathlib 4.19.0
-build. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed audit commit `f74c875`:
+`CRPCRD.FiniteGraphSchrodingerPropagation` passed with exit 0 and zero
+errors, and the full repository build succeeded. The unchanged theorem
+block was moved after its `finiteWeightedGraphP123Schrodinger_resolvent_existsUnique`
+dependency in code commit `4ce6772`; its statement and assumptions are unchanged.
 
 ---
 
