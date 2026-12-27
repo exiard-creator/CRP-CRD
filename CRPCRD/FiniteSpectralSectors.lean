@@ -1186,6 +1186,93 @@ theorem finiteModeCoupling_implicitMidpoint_resolvent_energy_eq
           ring
 
 
+/--
+The skew-symmetric implicit-midpoint resolvent has an exact
+two-input inner-product defect identity. The forcing inner product
+equals the solution inner product plus the pairing of the two
+coupling responses, weighted by tau squared over four. The scalar
+norm identity is recovered by taking the two inputs equal.
+
+**Assumptions:** a finite coordinate type, an arbitrary real
+skew-symmetric coupling matrix, two arbitrary real input vectors,
+and an arbitrary real step size. No spectral block, positivity,
+or step-size restriction is imposed.
+-/
+theorem finiteModeCoupling_implicitMidpoint_resolvent_inner_product_eq
+    {n : ℕ} (z₁ z₂ b₁ b₂ : Fin n → ℝ)
+    (V : Fin n → Fin n → ℝ) (τ : ℝ)
+    (hskew : ∀ i j, V i j = -V j i)
+    (hsolve₁ : ∀ i, z₁ i - (τ / 2) * finiteModeCoupling V z₁ i = b₁ i)
+    (hsolve₂ : ∀ i, z₂ i - (τ / 2) * finiteModeCoupling V z₂ i = b₂ i) :
+    (∑ i : Fin n, b₁ i * b₂ i) =
+      (∑ i : Fin n, z₁ i * z₂ i) +
+        (τ ^ 2 / 4) *
+          (∑ i : Fin n,
+            finiteModeCoupling V z₁ i * finiteModeCoupling V z₂ i) := by
+  have hzero (x : Fin n → ℝ) :
+      (∑ i : Fin n, x i * finiteModeCoupling V x i) = 0 := by
+    have h := finiteModeCoupling_skew_spectralEnergy_derivative_eq_zero
+      (eigenvalue := fun _ : Fin n => (1 : ℝ))
+      (x := x) (V := V) hskew
+      (by intro i j h; exact (h rfl).elim)
+    simpa [finiteModeCoupling] using h
+  have hlin (i : Fin n) :
+      finiteModeCoupling V (fun j => z₁ j + z₂ j) i =
+        finiteModeCoupling V z₁ i + finiteModeCoupling V z₂ i := by
+    simp [finiteModeCoupling, Finset.sum_add_distrib, mul_add]
+  have hcross :
+      (∑ i : Fin n,
+        (z₁ i * finiteModeCoupling V z₂ i +
+          z₂ i * finiteModeCoupling V z₁ i)) = 0 := by
+    have h := hzero (fun i => z₁ i + z₂ i)
+    simp only [hlin, add_mul, Finset.sum_add_distrib] at h
+    have h₁ := hzero z₁
+    have h₂ := hzero z₂
+    linarith
+  have hpoint (i : Fin n) :
+      b₁ i * b₂ i =
+        z₁ i * z₂ i +
+          (τ ^ 2 / 4) *
+            (finiteModeCoupling V z₁ i *
+              finiteModeCoupling V z₂ i) -
+          (τ / 2) *
+            (z₁ i * finiteModeCoupling V z₂ i +
+              z₂ i * finiteModeCoupling V z₁ i) := by
+    rw [← hsolve₁ i, ← hsolve₂ i]
+    ring
+  calc
+    (∑ i : Fin n, b₁ i * b₂ i) =
+        ∑ i : Fin n,
+          (z₁ i * z₂ i +
+            (τ ^ 2 / 4) *
+              (finiteModeCoupling V z₁ i *
+                finiteModeCoupling V z₂ i) -
+            (τ / 2) *
+              (z₁ i * finiteModeCoupling V z₂ i +
+                z₂ i * finiteModeCoupling V z₁ i)) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          exact hpoint i
+    _ = (∑ i : Fin n, z₁ i * z₂ i) +
+          (τ ^ 2 / 4) *
+            (∑ i : Fin n,
+              finiteModeCoupling V z₁ i *
+                finiteModeCoupling V z₂ i) -
+          (τ / 2) *
+            (∑ i : Fin n,
+              (z₁ i * finiteModeCoupling V z₂ i +
+                z₂ i * finiteModeCoupling V z₁ i)) := by
+          rw [Finset.sum_add_distrib, Finset.sum_sub_distrib,
+            Finset.mul_sum, Finset.mul_sum]
+    _ = (∑ i : Fin n, z₁ i * z₂ i) +
+          (τ ^ 2 / 4) *
+            (∑ i : Fin n,
+              finiteModeCoupling V z₁ i *
+                finiteModeCoupling V z₂ i) := by
+          rw [hcross]
+          ring
+
+
 /-- The finite coupling operator is linear in its mode vector. -/
 def finiteModeCouplingLinearMap
     {n : ℕ} (V : Fin n → Fin n → ℝ) :
