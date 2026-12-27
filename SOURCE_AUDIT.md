@@ -1,3 +1,36 @@
+## 有限 Kraus instrument の九段階 joint-event 確率と Born trace pairing (2026-12-28)
+
+Added `finiteGeneralKrausInstrumentCompose_nineStage_joint_event_probability_eq_effectTrace`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. For arbitrary finite
+event subsets at all nine chronological stages, the joint-event
+probability equals the Born trace pairing of the input density state
+with the nine selective Heisenberg pullbacks of the final-stage
+coarse-grained effect.
+
+**Assumptions:** nine finite multi-Kraus instruments on the same
+finite system; finite outcome and Kraus-index types; each instrument's
+built-in Kraus-completeness identity; a finite density input; and
+arbitrary finite event subsets at all nine stages. No invertibility
+or nonzero-probability assumption is required.
+
+**Construction and duplicate check:** exact-name search returned no
+matches. Semantic search found the eight-stage joint-event
+probability / effect-trace theorem and the nine-stage joint-event
+effect coarse-graining theorem, but no corresponding nine-stage
+probability / effect-trace identity. The proof groups the first two
+instruments into their finite composite, applies the verified
+eight-stage probability law, and expands the composite selective
+Heisenberg map using its composition identity. The declaration is
+appended after its dependencies, inside `namespace CRPCRD` and the
+existing noncomputable section, outside all existing proof blocks.
+
+**UNVERIFIED:** source commit
+`9c03b23fdf1f37b7bfa15487247977fc5183fa19` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository builds are
+pending. No GitHub Actions were run.
+
+---
+
 ## 有限 Kraus instrument の正確率イベント support 特徴付け (2026-12-28)
 
 Added `finiteGeneralKrausInstrumentEventProbability_pos_iff_exists_positive`
@@ -20,10 +53,7 @@ The declaration is placed immediately after the zero-event
 characterization, inside `namespace CRPCRD` and the existing
 noncomputable section, outside all existing proof blocks.
 
-**UNVERIFIED:** source commit
-`aaa2ca18b0e9ea4370ef1436df51382f84d76222` is pushed to `main`.
-Muse's Lean 4.19.0 target-module and full-repository builds are
-pending. No GitHub Actions were run.
+**VERIFIED:** Muse confirmed that audit commit `1746218` builds successfully: target module `CRPCRD.FiniteGeneralKrausInstrument` exited 0 with zero errors, and the full-repository build succeeded. The tested source includes implementation commit `aaa2ca18b0e9ea4370ef1436df51382f84d76222`. No GitHub Actions were run.
 
 ---
 
