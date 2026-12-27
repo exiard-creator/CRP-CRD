@@ -22,7 +22,7 @@ state this inverse-preservation result. The declaration is inside
 `namespace CRPCRD`, after the commutant criterion and its
 discrete-iterate extension.
 
-**UNVERIFIED:** code commit `ee8fbdd` is pushed to `main`.
+**UNVERIFIED:** code commit `ee8fbdd` is pushed to `main`. Muse reported a proof error at line 334; the indicated explicit associativity calculation was applied in code commit `44ebc89`. The corrected proof is awaiting rebuild.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
 builds are pending. No local build or GitHub Actions were run.
 
