@@ -1,3 +1,36 @@
+## 有限 weighted-graph Schrödinger resolvent の source・potential 同時摂動 L∞ 安定性 (2026-12-27)
+
+Added `finiteWeightedGraphP123Schrodinger_resolvent_joint_linf_stability` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. With unchanged
+edge couplings, it bounds the pointwise solution difference by
+the uniform bound on the combined source/potential residual,
+divided by the coercivity margin. This is the supremum-norm
+counterpart to the existing simultaneous L¹ stability estimate.
+
+**Assumptions:** finite vertex type `Fin n`; two symmetric,
+nonnegative weighted graphs with identical edge-coupling arrays;
+a common real shift c; μ > 0 and
+`μ ≤ c + G.potential i` for the reference graph; two candidate
+fields satisfying their respective coordinatewise resolvent
+equations; and a uniform residual bound M. No connectedness or
+positive lower bound on individual edge weights is required.
+Candidate solutions are supplied conditionally; no existence claim
+is made. The theorem is finite and discrete only.
+
+**Duplicate check:** grepped the complete current
+`FiniteGraphSchrodingerPropagation.lean` before implementation:
+the exact declaration name had zero matches. GitHub exact-name
+search returned zero matches. Semantic search found the existing
+source-only L∞ estimate and joint source/potential L¹ estimate,
+but no corresponding joint L∞ estimate.
+
+**UNVERIFIED:** code commit `90f5de8`
+and this audit entry are pushed to `main`. Muse's Lean 4.19.0 /
+Mathlib 4.19.0 module build and full repository build are pending.
+No local build or GitHub Actions were run.
+
+---
+
 
 ## 有限直交射影族の Hilbert–Schmidt Pythagoras 恒等式 (2026-12-27)
 
