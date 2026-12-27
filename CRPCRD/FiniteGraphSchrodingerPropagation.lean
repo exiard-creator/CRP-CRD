@@ -5588,7 +5588,7 @@ theorem finiteWeightedGraphP123Laplacian_complete_spectral_gap
   · exact hc
   ·
     classical
-  rw [finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy]
+    rw [finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy]
     have hterm (i j : Fin n) :
         c * (x i - x j) ^ 2 ≤
           G.kappa i j * (x i - x j) ^ 2 := by
