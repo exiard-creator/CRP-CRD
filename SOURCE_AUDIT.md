@@ -1,3 +1,46 @@
+## 非自律有限 resolved memory の有限時刻因果性 (2026-12-27)
+
+Added
+`finiteNonautonomousVectorResolvedMemory_prefix_ext` to
+`CRPCRD/FiniteBlockMemory.lean`. It proves that the resolved memory
+at horizon N is unchanged when the resolved-update matrices, coupling
+matrices, and unresolved input histories are replaced by alternatives
+that agree at every index k < N. Thus data at time N or later cannot
+retroactively affect the state already produced at horizon N.
+
+**Assumptions:** finite coordinate dimensions r and s; arbitrary
+time-indexed real matrices A, A' : r×r and B, B' : r×s; arbitrary
+input histories y and y'; and pointwise agreement of A, B, and y
+for all k < N. No symmetry, positivity, invertibility,
+stationarity, or regularity assumption is imposed.
+
+**Duplicate check:** inspected the complete current
+`FiniteBlockMemory.lean` source and confirmed the exact theorem name
+was absent before insertion. GitHub exact-name and semantic searches
+for finite-horizon causal/prefix dependence of nonautonomous resolved
+memory returned no matches. The existing finite convolution formula
+describes the weighted input sum, while the propagator cocycle theorem
+describes time composition; neither states invariance under arbitrary
+changes to all coefficient and input data outside the causal prefix.
+The theorem is inside `namespace CRPCRD.Omnidirectional`, after the
+resolved-memory definition and convolution theorem it uses.
+
+**UNVERIFIED:** code commit `f860ff7` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
+## 非自律有限 resolved propagator の二時間 cocycle 則 — Muse確認 (2026-12-27)
+
+Muse confirmed code commit `e7e84b2`: module
+`CRPCRD.FiniteBlockMemory` passed with exit 0 and zero errors,
+and the full repository build succeeded. The corrected
+`finiteNonautonomousResolvedPropagator_compose_horizons` proof
+is **VERIFIED**.
+
+---
+
 ## 非自律有限 block memory 畳み込み表示 — Muse確認 (2026-12-27)
 
 Muse confirmed audit commit `8d505be`: module
