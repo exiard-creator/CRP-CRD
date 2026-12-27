@@ -3291,4 +3291,88 @@ theorem finiteStochasticEvolution_invariant_under_kernelConvexCombination
           ring
 
 
+/-- A finite convex mixture of a finite family of column-stochastic
+kernels. The coefficient function is a probability distribution on
+the finite index type. -/
+def finiteStochasticKernelFiniteConvexCombination
+    {α n : Type} [Fintype α] [DecidableEq α] [Fintype n] [DecidableEq n]
+    (w : α → ℝ) (hw_nonneg : ∀ a, 0 ≤ w a)
+    (hw_sum : ∑ a, w a = 1)
+    (K : α → FiniteStochasticKernel n) :
+    FiniteStochasticKernel n where
+  weight i j := ∑ a, w a * (K a).weight i j
+  weight_nonneg i j := by
+    apply Finset.sum_nonneg
+    intro a ha
+    exact mul_nonneg (hw_nonneg a) ((K a).weight_nonneg i j)
+  column_sum_one j := by
+    calc
+      (∑ i, ∑ a, w a * (K a).weight i j) =
+          ∑ a, ∑ i, w a * (K a).weight i j := by
+            rw [Finset.sum_comm]
+      _ = ∑ a, w a * (∑ i, (K a).weight i j) := by
+            apply Finset.sum_congr rfl
+            intro a ha
+            rw [← Finset.mul_sum]
+      _ = 1 := by
+            simp [hw_sum, (fun a => (K a).column_sum_one j)]
+
+/-- A common invariant probability state remains invariant under any
+finite convex mixture of a finite family of stochastic kernels.
+
+**Assumptions:** a finite index type of kernels; nonnegative mixture
+weights summing to one; finite nonnegative column-stochastic kernels;
+and one finite probability state invariant under every kernel in the
+family. No irreducibility, uniqueness, reversibility, or strict
+positivity of transition weights is assumed. -/
+theorem finiteStochasticEvolution_invariant_under_finiteKernelConvexCombination
+    {α n : Type} [Fintype α] [DecidableEq α] [Fintype n] [DecidableEq n]
+    (K : α → FiniteStochasticKernel n)
+    (ρ : FiniteProbabilityState n)
+    (hK : ∀ a, finiteStochasticEvolution (K a) ρ = ρ)
+    (w : α → ℝ) (hw_nonneg : ∀ a, 0 ≤ w a)
+    (hw_sum : ∑ a, w a = 1) :
+    finiteStochasticEvolution
+      (finiteStochasticKernelFiniteConvexCombination
+        w hw_nonneg hw_sum K) ρ = ρ := by
+  apply finiteProbabilityState_ext
+  intro i
+  have hKi (a : α) :
+      (∑ j, (K a).weight i j * ρ.population j) =
+        ρ.population i := by
+    have h := congrArg
+      (fun s : FiniteProbabilityState n => s.population i) (hK a)
+    simpa [finiteStochasticEvolution] using h
+  change
+    (∑ j, (∑ a, w a * (K a).weight i j) *
+      ρ.population j) = ρ.population i
+  calc
+    (∑ j, (∑ a, w a * (K a).weight i j) *
+        ρ.population j) =
+        ∑ a, w a * (∑ j, (K a).weight i j * ρ.population j) := by
+          calc
+            _ = ∑ j, ∑ a, w a * (K a).weight i j *
+                  ρ.population j := by
+                    apply Finset.sum_congr rfl
+                    intro j hj
+                    rw [Finset.sum_mul]
+            _ = ∑ a, ∑ j, w a * (K a).weight i j *
+                  ρ.population j := by
+                    rw [Finset.sum_comm]
+            _ = ∑ a, w a *
+                  (∑ j, (K a).weight i j * ρ.population j) := by
+                    apply Finset.sum_congr rfl
+                    intro a ha
+                    rw [← Finset.mul_sum]
+    _ = ρ.population i := by
+          calc
+            _ = ∑ a, w a * ρ.population i := by
+                  apply Finset.sum_congr rfl
+                  intro a ha
+                  rw [hKi a]
+            _ = ρ.population i := by
+                  rw [← Finset.sum_mul, hw_sum]
+                  ring
+
+
 end CRPCRD.Omnidirectional
