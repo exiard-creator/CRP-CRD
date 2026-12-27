@@ -4128,6 +4128,8 @@ theorem finiteGeneralKrausInstrumentCompose_nineStage_joint_event_probability_eq
   exact h
 
 
+set_option synthInstance.maxSize 4096 in
+set_option maxHeartbeats 800000 in
 /-- Nine-stage conditional outcome-probability chain rule for finite
 Kraus instruments. The probability of nine selected sequential
 outcomes factors into the nine chronological conditional
