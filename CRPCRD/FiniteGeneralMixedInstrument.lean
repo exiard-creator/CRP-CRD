@@ -1144,19 +1144,19 @@ different outcome types. The first and second instruments may have
 unrelated finite outcome spaces; their composite is represented by
 the product-indexed family of ordered operator products.
 
-**Assumptions:** finite outcome types κ and λ and a finite coordinate
+**Assumptions:** finite outcome types κ and lam and a finite coordinate
 type ι; arbitrary complex operator families P and Q and arbitrary
 input matrix A. No self-adjointness, idempotence, orthogonality,
 completeness, positivity, or trace-normalization assumption is needed.
 -/
 theorem finiteProjectiveLudersChannel_compose_eq_product_family_distinct_indices
-    {κ λ ι : Type*} [Fintype κ] [Fintype λ] [Fintype ι]
-    (P : κ → Matrix ι ι ℂ) (Q : λ → Matrix ι ι ℂ)
+    {κ lam ι : Type*} [Fintype κ] [Fintype lam] [Fintype ι]
+    (P : κ → Matrix ι ι ℂ) (Q : lam → Matrix ι ι ℂ)
     (A : Matrix ι ι ℂ) :
     finiteProjectiveLudersChannel P
         (finiteProjectiveLudersChannel Q A) =
       finiteProjectiveLudersChannel
-        (fun kl : κ × λ => P kl.1 * Q kl.2) A := by
+        (fun kl : κ × lam => P kl.1 * Q kl.2) A := by
   classical
   unfold finiteProjectiveLudersChannel
   simp_rw [Matrix.conjTranspose_mul]
