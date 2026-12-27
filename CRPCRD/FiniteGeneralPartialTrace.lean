@@ -1258,9 +1258,6 @@ theorem finiteGeneralPartialTraceRight_discardedKraus_trace_defect
 
 
 
-end
-
-
 /-- Observable-resolved trace-defect formula for a finite Kraus
 operation acting only on the discarded factor. Instead of measuring
 only the total trace, this identity computes the change in the
@@ -1300,7 +1297,6 @@ theorem finiteGeneralPartialTraceRight_discardedKraus_observable_trace_defect
         (A := A) (D := D) (V e) * M *
         (finiteGeneralPartialTraceRight_discardedLift
           (A := A) (D := D) (V e))ᴴ)
-  rw [finiteGeneralPartialTraceRight_discardedKraus_effect] at hsecond
   calc
     Matrix.trace (O * finiteGeneralPartialTraceRight M) -
         Matrix.trace
@@ -1315,7 +1311,14 @@ theorem finiteGeneralPartialTraceRight_discardedKraus_observable_trace_defect
           (finiteGeneralPartialTraceRight_lift (A := A) (D := D) O *
             (M * finiteGeneralPartialTraceRight_discardedLift
               (A := A) (D := D) (∑ e, (V e)ᴴ * V e))) := by
-                rw [hfirst, hsecond]
+                have hthird :=
+                  finiteGeneralPartialTraceRight_local_expectation
+                    (A := A) (D := D) O
+                    (M * finiteGeneralPartialTraceRight_discardedLift
+                      (A := A) (D := D) (∑ e, (V e)ᴴ * V e))
+                rw [hfirst, ← hthird,
+                  ← finiteGeneralPartialTraceRight_discardedKraus_effect,
+                  hsecond]
     _ =
       Matrix.trace
         ((finiteGeneralPartialTraceRight_lift (A := A) (D := D) O * M) *
@@ -1325,5 +1328,7 @@ theorem finiteGeneralPartialTraceRight_discardedKraus_observable_trace_defect
           rw [Matrix.mul_sub, Matrix.trace_sub, Matrix.mul_one]
           congr 1
           simp [Matrix.mul_assoc]
+
+end
 
 end CRPCRD
