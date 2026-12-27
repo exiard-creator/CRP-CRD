@@ -1,3 +1,36 @@
+## 有限確率核の共通 minorization による L¹ 厳密縮小 (2026-12-27)
+
+Added
+`finiteStochasticKernel_l1_zeroMass_strict_contraction_of_common_minorization`
+to `CRPCRD/FiniteStochasticEvolution.lean`. If every column of a
+finite column-stochastic kernel dominates a common nonnegative
+subprobability vector ν with positive total mass, then the kernel
+contracts every zero-mass signed vector in L¹ by
+`1 - ∑ i, ν i`. This extends the constant entrywise lower-bound
+case to nonuniform common minorizing measures.
+
+**Assumptions:** finite state space; nonnegative column-stochastic
+kernel; νᵢ ≥ 0 and νᵢ ≤ Kᵢⱼ for every row/column pair;
+0 < ∑ᵢ νᵢ ≤ 1; and zero total mass of the signed input. No
+irreducibility, reversibility, or strictly positive individual
+transition entries are assumed.
+
+**Duplicate check:** searched the exact declaration name and
+semantic variants for common-measure / Doeblin minorization
+contraction of finite column-stochastic kernels on zero-mass signed
+vectors. No equivalent result was found. The existing
+`finiteStochasticKernel_l1_zeroMass_strict_contraction` assumes
+the same scalar ε lower bound at every matrix entry; this result
+allows a nonuniform vector ν and recovers that estimate as a
+special case when ν is constant.
+
+**UNVERIFIED:** code commit `9e70816`
+and this audit entry are pushed to `main`. Muse's Lean 4.19.0 /
+Mathlib 4.19.0 module and full repository builds are pending.
+No local build or GitHub Actions were run.
+
+---
+
 
 ## 有限グラフ Schrödinger resolvent の連結条件下での厳密な総量欠損 (2026-12-27)
 
@@ -30,9 +63,10 @@ exact balance identity, while
 provides strict positivity; neither states the strict quantitative
 mass deficit under a diagonal lower bound with one strict site.
 
-**UNVERIFIED:** code and this audit entry are pushed to `main`.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
-builds are pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed audit commit `abd17df`:
+`CRPCRD.FiniteGraphSchrodingerPropagation` passed with exit 0 and
+zero errors, and the full repository build succeeded. The theorem
+statement and assumptions are unchanged.
 
 ---
 
