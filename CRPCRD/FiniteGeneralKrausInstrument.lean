@@ -3195,7 +3195,8 @@ theorem finiteGeneralKrausInstrumentCompose_sevenStage_joint_event_probability_e
                   (finiteGeneralKrausInstrumentSelectiveHeisenbergApply R
                     q.1.2
                     (finiteGeneralKrausInstrumentSelectiveHeisenbergApply S
-                      q.2 (∑ z ∈ y, finiteGeneralKrausInstrumentEffect T z)))))))).re := by
+                      q.2 (∑ z ∈ y, finiteGeneralKrausInstrumentEffect T z))))))))).re := by
+  classical
   calc
     (∑ q ∈ (((((s ×ˢ t) ×ˢ u) ×ˢ v) ×ˢ w) ×ˢ x), ∑ z ∈ y,
       finiteGeneralKrausInstrumentOutcomeProbability
@@ -3257,7 +3258,7 @@ theorem finiteGeneralKrausInstrumentCompose_sevenStage_joint_event_probability_e
                         (finiteGeneralKrausInstrumentCompose
                           (finiteGeneralKrausInstrumentCompose
                             (finiteGeneralKrausInstrumentCompose M N) P) Q) R) S) T)
-                  (q, z) := by
+                  (q, z)) := by
             intro q hq
             rw [Matrix.mul_sum, Matrix.trace_sum]
           conv_rhs => rw [Matrix.mul_sum, Matrix.trace_sum,
@@ -3282,5 +3283,5 @@ theorem finiteGeneralKrausInstrumentCompose_sevenStage_joint_event_probability_e
                     (finiteGeneralKrausInstrumentSelectiveHeisenbergApply R
                       q.1.2
                       (finiteGeneralKrausInstrumentSelectiveHeisenbergApply S
-                        q.2 (∑ z ∈ y, finiteGeneralKrausInstrumentEffect T z)))))))).re := by
+                        q.2 (∑ z ∈ y, finiteGeneralKrausInstrumentEffect T z))))))))).re := by
           rw [finiteGeneralKrausInstrumentCompose_sevenStage_effect_joint_coarse_graining]
