@@ -1,3 +1,38 @@
+## 時間依存・非一様 minorization による有限確率発展の積型 L¹ 混合 (2026-12-27)
+
+Added
+`finiteStochasticEvolutionNonautonomousIterate_l1_pairwise_geometric_contraction_of_time_dependent_common_minorization`
+to `CRPCRD/FiniteStochasticEvolution.lean`. For a sequence of
+finite stochastic kernels whose columns at each time dominate a
+shared, potentially nonuniform vector νₘ, the L¹ distance between
+any two initial probability states is bounded by the product
+`∏ₘ (1 - ∑ᵢ νₘᵢ)` over the finite time horizon. This extends the
+existing time-dependent scalar Doeblin bound to time-varying
+nonuniform minorizing measures.
+
+**Assumptions:** fixed finite state space; each Kₘ is a
+nonnegative column-stochastic kernel; for every m, νₘᵢ ≥ 0 and
+νₘᵢ ≤ Kₘᵢⱼ for all i,j, with 0 < ∑ᵢ νₘᵢ ≤ 1; two arbitrary finite
+probability initial states; and a finite horizon. No invariant
+state, irreducibility, reversibility, or time-independent
+minorization is assumed.
+
+**Duplicate check:** grep/search checked the exact proposed
+declaration and semantic variants for nonautonomous pairwise
+L¹ / total-variation contraction under time-dependent nonuniform
+minorization. No equivalent result was found. The existing
+`finiteStochasticEvolutionNonautonomousIterate_l1_time_dependent_geometric_contraction`
+allows εₘ to vary with time but requires the same scalar lower
+bound at every matrix entry at that step; the new result permits
+a nonuniform vector νₘ.
+
+**UNVERIFIED:** code commit `6bc4381` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
+full repository builds are pending. No local build or GitHub
+Actions were run.
+
+---
+
 ## 共通 minorization による有限確率発展の pairwise 幾何的 L¹ 混合 (2026-12-27)
 
 Added
@@ -27,10 +62,10 @@ theorem permits a nonuniform vector ν. The existing
 also uses time-dependent scalar entrywise lower bounds, not a
 common nonuniform minorizing vector.
 
-**UNVERIFIED:** code commit `e891f85` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
-full repository builds are pending. No local build or GitHub
-Actions were run.
+**VERIFIED:** Muse confirmed audit commit `ddd53e5`:
+`CRPCRD.FiniteStochasticEvolution` passed with exit 0 and zero
+errors, and the full repository build succeeded. The theorem
+statement and assumptions are unchanged.
 
 ---
 
