@@ -3970,8 +3970,20 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_green_representation
           (fun k => ∑ j, f j * green j k) i) = f i
   calc
     _ = T (∑ j, f j • green j) i := by
-      simp [T, FiniteWeightedGraphP123SchrodingerOperatorLinearMap,
-        FiniteWeightedGraphP123LaplacianAction, Finset.mul_sum]
+      show c * (∑ j, f j * green j i) +
+          (G.potential i * (∑ j, f j * green j i) +
+            finiteWeightedGraphP123LaplacianAction G
+              (fun k => ∑ j, f j * green j k) i) =
+        c * (∑ j, f j • green j) i +
+          (G.potential i * (∑ j, f j • green j) i +
+            finiteWeightedGraphP123LaplacianAction G
+              (∑ j, f j • green j) i)
+      have hfun : (fun k => ∑ j, f j * green j k) =
+          ∑ j, f j • green j := by
+        funext k
+        simp [Finset.sum_apply, Pi.smul_apply]
+      rw [hfun]
+      simp [Finset.sum_apply, Pi.smul_apply]
     _ = (∑ j, f j • T (green j)) i := hi
     _ = f i := by
       simp [hT]
