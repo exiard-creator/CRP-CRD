@@ -15957,3 +15957,38 @@ are pushed to `main`. Muse's Lean 4.19.0 target-module and
 full-repository builds are pending. No local build or GitHub
 Actions were run.
 
+
+
+---
+
+## 八段階有限 Kraus instrument の最終 outcome marginal consistency (2026-12-28)
+
+Added `finiteGeneralKrausInstrumentCompose_eightStage_effect_eighth_marginal`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. Summing the eighth
+instrument's outcome over its complete finite outcome type, while
+retaining arbitrary selected event subsets at the first seven stages,
+recovers the seven-stage joint-event effect exactly.
+
+**Assumptions:** eight finite Kraus instruments on the same finite
+system; finite outcome and Kraus-index types; each instrument's
+built-in Kraus completeness identity; and arbitrary finite event
+subsets for the first seven stages. The eighth outcome is summed over
+its full finite type. No input state, positivity, invertibility, or
+nonzero-probability assumption is required.
+
+**Duplicate check:** exact-name GitHub search for the eight-stage
+marginal declaration returned no matches. Semantic search for an
+eight-stage final-outcome marginal identity found no matching
+declaration. The proof applies the existing two-instrument
+second-marginal theorem to the seven-stage composite and the eighth
+instrument. The declaration is appended after the eight-stage
+joint-event theorem and all referenced dependencies, inside
+`namespace CRPCRD` and the noncomputable section, outside existing
+proofs.
+
+**UNVERIFIED:** source commit
+`ef804a508e889641d5ac3d8294b14c3ab66f4b36` is pushed to `main`.
+Muse's target-module and full-repository builds are pending. The
+preceding eight-stage joint-event theorem was confirmed by Muse at
+commit `1b679e9`; this new marginal theorem has not yet been built.
+No GitHub Actions were run.
