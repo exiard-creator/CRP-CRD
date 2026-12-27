@@ -2378,6 +2378,71 @@ theorem finiteVisibilityRayObjective_minimizers_eq_affine_information_kernel
 
 
 
+/-- Uniqueness of the finite visibility-weighted residual minimizer is
+equivalent to triviality of the assembled information operator's
+kernel, provided a normal-equation solution exists. Together with the
+affine-kernel description above, this gives an exact algebraic
+criterion for whether the finite views determine a unique point.
+
+**Assumptions:** finite `FiniteVisibilityWeightedRayData n`,
+self-adjointness of the information operator, and an explicit
+reference solution of the normal equation. No coverage or
+positive-definiteness assumption is built into the statement;
+uniqueness is characterized directly by the absence of invisible
+kernel directions. -/
+theorem finiteVisibilityRayObjective_unique_iff_information_kernel_trivial
+    {n : ℕ} (D : FiniteVisibilityWeightedRayData n)
+    (x₀ : Vec3)
+    (hself : ∀ u v,
+      dot3 (finiteVisibilityRayInformation D u) v =
+        dot3 u (finiteVisibilityRayInformation D v))
+    (hbase :
+      finiteVisibilityRayInformation D x₀ =
+        finiteVisibilityRayRightHandSide D) :
+    (∃! x, ∀ y, finiteVisibilityRayObjective D x ≤
+      finiteVisibilityRayObjective D y) ↔
+      LinearMap.ker (finiteVisibilityRayInformation D) = ⊥ := by
+  constructor
+  · intro hunique
+    rcases hunique with ⟨xstar, hstar, huniq⟩
+    apply le_antisymm
+    · intro v hv
+      have hmin0 :
+          ∀ y, finiteVisibilityRayObjective D x₀ ≤
+            finiteVisibilityRayObjective D y :=
+        finiteVisibilityRayObjective_global_minimum_without_coverage
+          D x₀ hself hbase
+      have hshift :
+          (x₀ + v) - x₀ ∈
+            LinearMap.ker (finiteVisibilityRayInformation D) := by
+        change finiteVisibilityRayInformation D ((x₀ + v) - x₀) = 0
+        rw [map_sub, map_add, hbase, hv]
+        simp
+      have hshiftmin :=
+        (finiteVisibilityRayObjective_minimizers_eq_affine_information_kernel
+          D x₀ hself hbase (x₀ + v)).mpr hshift
+      have heq0 := huniq x₀ hmin0
+      have heqv := huniq (x₀ + v) hshiftmin
+      have hvEq : x₀ + v = x₀ := heqv.trans heq0.symm
+      have hvzero : v = 0 := by
+        apply add_left_cancel (a := x₀)
+        simpa using hvEq
+      exact hvzero
+    · exact bot_le
+  · intro hker
+    refine ⟨x₀,
+      finiteVisibilityRayObjective_global_minimum_without_coverage
+        D x₀ hself hbase, ?_⟩
+    intro y hy
+    have hyker :=
+      (finiteVisibilityRayObjective_minimizers_eq_affine_information_kernel
+        D x₀ hself hbase y).mp hy
+    have hzero : y - x₀ = 0 := by
+      simpa [hker] using hyker
+    exact sub_eq_zero.mp hzero
+
+
+
 end
 
 end CRPCRD.Omnidirectional
