@@ -3366,6 +3366,7 @@ theorem finiteStochasticEvolution_invariant_under_finiteKernelConvexCombination
                   (∑ j, (K a).weight i j * ρ.population j) := by
                     apply Finset.sum_congr rfl
                     intro a ha
+                    simp_rw [mul_assoc]
                     rw [← Finset.mul_sum]
     _ = ρ.population i := by
           calc
