@@ -97,6 +97,9 @@ theorem finiteGeneralPartialTraceRight_kraus_completeness :
       simp [h1, h2]
     · simp [h1]
 
+/-- Explicit finite Kraus-sum formula for the general partial trace.
+This realizes discarding D as a finite family of slice operators,
+independently of any positivity or state-normalization premise. -/
 theorem finiteGeneralPartialTraceRight_kraus_sum
     (M : Matrix (A × D) (A × D) ℂ) :
     finiteGeneralPartialTraceRight M =
