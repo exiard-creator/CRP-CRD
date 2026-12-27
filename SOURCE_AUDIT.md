@@ -1,3 +1,37 @@
+## 有限 projective Lüders channel の Hilbert–Schmidt 最良近似恒等式 (2026-12-27)
+
+Added
+`finiteProjectiveLudersChannel_hilbertSchmidt_best_approximation`
+to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For any matrix C
+fixed by the projective Lüders channel, the squared Hilbert–Schmidt
+distance from A to C splits exactly into the squared distance from
+the dephased matrix Φ(A) to C and the squared coherence residual.
+Thus Φ(A) is the unique Hilbert–Schmidt best approximation to A
+within the fixed-point subspace.
+
+**Assumptions:** finite outcome and coordinate types; each outcome
+projector is self-adjoint and idempotent; distinct projectors have
+zero ordered product; and C is fixed by the channel. Completeness is
+not required. A and C are otherwise arbitrary complex matrices.
+This is a finite-dimensional matrix identity only.
+
+**Duplicate check:** inspected the complete current
+`FiniteGeneralMixedInstrument.lean` source and grepped all
+declarations related to the finite projective Lüders channel,
+Hilbert–Schmidt pairings, residual orthogonality, and Pythagorean
+decomposition. Exact-name search returned no match; semantic searches
+for a best-approximation / distance decomposition to an arbitrary
+fixed point also returned no equivalent declaration. The existing
+`finiteProjectiveLudersChannel_hilbertSchmidt_pythagorean`
+covers only the special case C = 0 and does not state the
+fixed-point best-approximation identity.
+
+**UNVERIFIED:** code commit `ff6c76c` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限 projective Lüders channel の Hilbert–Schmidt Pythagoras 恒等式 (2026-12-27)
 
 Added
@@ -28,9 +62,10 @@ no equivalent declaration. The existing
 proves only vanishing of the cross pairing; it does not state the
 resulting norm-square decomposition.
 
-**UNVERIFIED:** code commit `5fa8814` is pushed to `main`.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
-builds are pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed corrected code commit `c1c901b`:
+`CRPCRD.FiniteGeneralMixedInstrument` passed with exit 0 and zero
+errors, and the full repository build succeeded. The theorem
+statement and assumptions are unchanged.
 
 ---
 
@@ -11047,6 +11082,7 @@ subset-mass / cut-flow identities also returned no equivalent
 declaration. Existing invariant-coordinate equations and global
 mass preservation do not state this arbitrary-subset identity.
 
-**UNVERIFIED:** code commit `42aeb42` is pushed to `main`.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
-builds are pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed corrected code commit `b1e7763`:
+`CRPCRD.FiniteStochasticEvolution` passed with exit 0 and zero
+errors, and the full repository build succeeded. The theorem
+statement and assumptions are unchanged.
