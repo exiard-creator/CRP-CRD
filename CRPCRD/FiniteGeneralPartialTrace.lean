@@ -30,6 +30,55 @@ def finiteGeneralPartialTraceRight
     (M : Matrix (A × D) (A × D) ℂ) : Matrix A A ℂ :=
   fun a b => ∑ z : D, M (a, z) (b, z)
 
+
+/-- The partial trace over a finite discarded factor has an explicit
+Kraus representation. For each discarded coordinate z, the rectangular
+operator K_z selects the z-slice of the joint system, and the reduced
+operator is the sum of K_z M K_zᴴ over all z.
+
+**Assumptions:** finite retained and discarded coordinate types and an
+arbitrary complex joint matrix M. No positivity, Hermiticity,
+normalization, or nonemptiness assumption is required. -/
+def finiteGeneralPartialTraceRight_krausOperator
+    (z : D) : Matrix A (A × D) ℂ :=
+  fun a p => if p = (a, z) then 1 else 0
+
+/-- Explicit finite Kraus-sum formula for the general partial trace.
+This realizes discarding D as a finite family of slice operators,
+independently of any positivity or state-normalization premise. -/
+theorem finiteGeneralPartialTraceRight_kraus_sum
+    (M : Matrix (A × D) (A × D) ℂ) :
+    finiteGeneralPartialTraceRight M =
+      ∑ z : D,
+        finiteGeneralPartialTraceRight_krausOperator z * M *
+          (finiteGeneralPartialTraceRight_krausOperator z)ᴴ := by
+  ext a b
+  simp only [Matrix.sum_apply, Matrix.mul_apply,
+    Matrix.conjTranspose_apply,
+    finiteGeneralPartialTraceRight_krausOperator]
+  have hleft (z : D) (q : A × D) :
+      (∑ p : A × D,
+        (if p = (a, z) then (1 : ℂ) else 0) * M p q) =
+          M (a, z) q := by
+    rw [Finset.sum_eq_single (a, z)]
+    · simp
+    · intro p _ hp
+      simp [hp]
+    · simp
+  simp_rw [hleft]
+  simp only [star_ite, star_one, star_zero]
+  have hright (z : D) :
+      (∑ q : A × D,
+        M (a, z) q * (if q = (b, z) then (1 : ℂ) else 0)) =
+          M (a, z) (b, z) := by
+    rw [Finset.sum_eq_single (b, z)]
+    · simp
+    · intro q _ hq
+      simp [hq]
+    · simp
+  simp_rw [hright]
+  rfl
+
 /-- The general finite partial trace is additive. -/
 theorem finiteGeneralPartialTraceRight_add
     (M N : Matrix (A × D) (A × D) ℂ) :
