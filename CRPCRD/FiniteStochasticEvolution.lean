@@ -2730,11 +2730,11 @@ theorem finiteStochasticKernel_invariantProbability_positive_edge_return_path
     (hab : 0 < K.weight b a) :
     Relation.ReflTransGen
       (fun u v : Fin n => 0 < K.weight v u) b a := by
+  classical
   let S : Finset (Fin n) :=
     Finset.univ.filter fun v =>
       Relation.ReflTransGen
         (fun u w : Fin n => 0 < K.weight w u) b v
-  classical
   have hbS : b ∈ S := by
     simp only [S, Finset.mem_filter, Finset.mem_univ, true_and]
     exact Relation.ReflTransGen.refl
