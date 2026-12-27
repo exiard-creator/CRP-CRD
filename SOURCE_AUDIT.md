@@ -13587,3 +13587,38 @@ Added `finiteSpectrumBroadcastGlobalMatrix_threeFragmentJointDiagonal` to `CRPCR
 **Duplicate check:** inspected the complete current `FinitePointerSpectrumBroadcast.lean`, grepped for the exact declaration name (zero occurrences before insertion; one after insertion), and searched GitHub for the exact name (zero results before insertion). The declaration is inside `namespace CRPCRD`, after the global matrix definition and the two-fragment joint-diagonal result it generalizes. Its factorization uses the existing trace-one assumptions for every discarded fragment.
 
 **UNVERIFIED:** code is pushed to `main` in commit `7e7e50f`. No local Lean build or GitHub Actions workflow was run; Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository builds are pending.
+
+## 有限複素行列表示における一般 CHSH ノルム上界 (2026-12-27)
+
+Added `finiteMatrixCHSHOperator_norm_le_two_sqrt_two` to
+`CRPCRD/FiniteCHSHOperator.lean`. It states the Tsirelson
+`2√2` operator-norm bound directly for arbitrary finite complex
+matrices, with self-adjoint involution hypotheses and explicit
+cross-party commutation equations. Unlike the singlet-specific
+Pauli expectation theorem, it places no restriction on the matrix
+dimension or observable basis.
+
+**Assumptions:** finite coordinate type `Fin n`; four complex
+matrices, each self-adjoint and squaring to identity; and all four
+cross-party commutation relations. No state vector, Pauli
+parametrization, or fixed dimension is assumed.
+
+**Duplicate check:** inspected the complete `FiniteCHSHOperator.lean`
+and searched the exact proposed declaration name before insertion;
+there was no match. Repository semantic search found the general
+C⋆-algebra bound and the singlet-specific Pauli bound, but no
+declaration stated directly for finite complex matrices. A post-write
+grep confirms exactly one occurrence. The theorem is inside
+`namespace CRPCRD`, after the general CHSH norm theorem it
+specializes.
+
+**Proof scope:** this finite-matrix theorem reuses the already
+formalized C⋆-algebra estimate through the standard matrix
+C⋆-algebra instance; it is not an independent spectral-decomposition
+proof of the Tsirelson bound.
+
+**UNVERIFIED:** code commit `6f5b663b3524a07c1a7e6e1dc5436cd1c8ede754`
+is pushed to `main`. The Lean 4.19.0 / Mathlib 4.19.0 target-module
+and full-repository builds are pending. No local build or GitHub
+Actions were run.
+
