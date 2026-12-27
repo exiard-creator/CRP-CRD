@@ -1,3 +1,29 @@
+## Three-stage finite Kraus instrument outcome effect composition (2026-12-27)
+
+Added `finiteGeneralKrausInstrumentCompose_threeStage_effect` to
+`CRPCRD/FiniteGeneralKrausInstrument.lean`. For selected outcomes
+of three sequential instruments, the composite outcome effect is
+the first instrument's selective Heisenberg pullback of the middle
+instrument's selective pullback of the final effect. This extends
+the outcome-resolved POVM composition law from two stages to three.
+
+**Assumptions:** finite outcome and Kraus-index types for all three
+instruments, with the completeness identities packaged in their
+instrument structures. No input state or extra positivity,
+normalization, or invertibility assumption is required.
+
+**Duplicate check:** exact-name GitHub search returned no matches.
+The existing two-stage effect identity and Heisenberg composition
+identity do not state the nested three-stage outcome effect. The
+new theorem is appended after both dependencies, inside the existing
+namespace/section and outside all existing proofs.
+
+**UNVERIFIED:** code commit `647756d4b7493136242e476c4ca187dda0fd2847` and this
+audit update are pushed to `main`. Muse's target-module and full
+repository builds are pending. No GitHub Actions were run.
+
+---
+
 ## 有限 retained-subsystem Kraus 逐次操作の observable pairing 双対則 (2026-12-27)
 
 Added `finiteGeneralPartialTraceRight_retainedKraus_sequential_observable_pairing`
