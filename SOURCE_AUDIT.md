@@ -1,3 +1,35 @@
+## 有限 partial trace の二段階縮約に対する結合則 (2026-12-27)
+
+Added `finiteGeneralPartialTraceRight_associative` to
+`CRPCRD/FiniteGeneralPartialTrace.lean`. Tracing out the finite
+factor E and then D gives exactly the same retained matrix as
+tracing out the combined factor D × E in one operation. This makes
+the order-independent grouping law for successive finite subsystem
+discarding explicit, with the coordinate association written out.
+
+**Assumptions:** finite retained, discarded, and second-discarded
+coordinate types; an arbitrary complex matrix on A × (D × E).
+No positivity, Hermiticity, normalization, or nonemptiness assumption
+is required.
+
+**Duplicate check:** inspected and grepped the complete current
+`FiniteGeneralPartialTrace.lean` source; the exact declaration name
+was absent. GitHub exact-name search returned no matches. Semantic
+searches for successive finite partial-trace associativity found no
+equivalent result. Existing linearity, trace, Kraus, product, and
+Hilbert–Schmidt-adjoint theorems do not state this two-stage
+contraction identity. The theorem is inside `namespace CRPCRD`,
+after the partial-trace definitions and the existing structural
+identities it uses.
+
+**UNVERIFIED:** code commit
+`ed023dd65478dd4200ad5a22eff34e94d7c4bd58` is pushed to
+`main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full
+repository builds are pending. No local build or GitHub Actions
+were run.
+
+---
+
 ## 不完全な有限 projective Lüders channel の trace 公式 (2026-12-27)
 
 Added
