@@ -2318,4 +2318,51 @@ theorem finiteStochasticKernel_invariantProbability_unique_of_stronglyConnected
   rw [hρeq i, hM]
   ring
 
+
+/-- Positivity of an invariant probability propagates along every
+directed path in the positive-transition support. This is the local
+support-closure principle underlying the strongly-connected
+full-support theorem, but does not require the entire graph to be
+strongly connected.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+Fin n; an invariant probability state; a seed coordinate with
+strictly positive mass; and a finite directed path whose edge
+a → b means K.weight b a > 0. No reversibility, irreducibility,
+aperiodicity, or positivity outside the reachable set is assumed.
+This is a finite discrete-time statement. -/
+theorem finiteStochasticKernel_invariantProbability_positive_of_reachable
+    {n : ℕ} (K : FiniteStochasticKernel n)
+    (ρ : FiniteProbabilityState n)
+    (hρ : finiteStochasticEvolution K ρ = ρ)
+    (seed : Fin n) (hseed : 0 < ρ.population seed) :
+    ∀ {i : Fin n},
+      Relation.ReflTransGen
+        (fun a b : Fin n => 0 < K.weight b a) seed i →
+      0 < ρ.population i := by
+  have hfixed (i : Fin n) :
+      (∑ j, K.weight i j * ρ.population j) = ρ.population i := by
+    have h := congrArg
+      (fun s : FiniteProbabilityState n => s.population i) hρ
+    simpa only [finiteStochasticEvolution] using h
+  have hstep {a b : Fin n}
+      (hab : 0 < K.weight b a) (ha : 0 < ρ.population a) :
+      0 < ρ.population b := by
+    have hterm : 0 < K.weight b a * ρ.population a :=
+      mul_pos hab ha
+    have hle :
+        K.weight b a * ρ.population a ≤
+          ∑ j, K.weight b j * ρ.population j := by
+      exact Finset.single_le_sum
+        (fun j hj =>
+          mul_nonneg (K.weight_nonneg b j) (ρ.nonneg j))
+        (Finset.mem_univ a)
+    rw [hfixed b] at hle
+    exact lt_of_lt_of_le hterm hle
+  intro i hpath
+  induction hpath with
+  | refl => exact hseed
+  | tail hpath hab ih => exact hstep hab ih
+
+
 end CRPCRD.Omnidirectional
