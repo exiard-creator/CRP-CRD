@@ -1,3 +1,46 @@
+## Minorization 付き非自律有限確率発展の収縮・摂動混合評価 (2026-12-28)
+
+Added
+`finiteStochasticEvolutionNonautonomousIterate_l1_contraction_perturbation_bound`
+to `CRPCRD/FiniteStochasticEvolution.lean`. This combines
+time-dependent strict contraction of a reference kernel sequence
+with per-step perturbations of a second kernel sequence. After m
+steps, the initial L¹ discrepancy is multiplied by the product of
+the reference minorization factors, while the kernel perturbation
+errors accumulate additively:
+`(∏ r ∈ range m, (1 - ∑ i, ν r i)) * initialDistance
+ + ∑ r ∈ range m, δ r`.
+
+**Assumptions:** fixed finite state space `Fin n`; two sequences
+of finite nonnegative column-stochastic kernels K and L; for every
+time r, a nonnegative vector ν r dominated entrywise by every
+column of K r, with `0 < ∑ i, ν r i ≤ 1`; and a uniform
+columnwise kernel discrepancy bound
+`∑ i, |(K r).weight i j - (L r).weight i j| ≤ δ r`,
+where δ r ≥ 0. No invariant state, reversibility, irreducibility,
+or time-homogeneity is assumed. The proof combines the existing
+common-minorization zero-mass contraction and one-step kernel
+perturbation estimate, then inducts over the finite horizon.
+
+**Duplicate check:** exact-name searches for
+`finiteStochasticEvolutionNonautonomousIterate_l1_contraction_perturbation_bound`,
+`finiteStochasticEvolutionNonautonomousIterate_l1_damped_error_bound`,
+and `finiteStochasticEvolutionNonautonomousIterate_l1_stability_minorization`
+returned no matches. Existing declarations separately establish
+nonautonomous contraction and additive finite-horizon perturbation,
+but not their combined contraction-weighted stability estimate.
+The theorem is at the end of `namespace CRPCRD.Omnidirectional`,
+after all referenced declarations and outside proof blocks. All
+finite types and hypotheses are explicit. No existing definition
+or theorem statement was changed.
+
+**UNVERIFIED:** source commit
+`9c735fbb60ac7c009b43f9619acb82da91bff665` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository builds are
+pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 非自律有限確率発展の有限時間 kernel 摂動安定性 (2026-12-28)
 
 Added
@@ -31,10 +74,11 @@ at the end of `namespace CRPCRD.Omnidirectional`, after all
 referenced declarations and outside proof blocks. No existing
 definition or theorem statement was changed.
 
-**UNVERIFIED:** source commit
-`9bc17bd53632b0e5f8d4458a66c52b20a5ff2525` is pushed to `main`.
-Muse's Lean 4.19.0 target-module and full-repository builds are
-pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** source commit
+`9bc17bd53632b0e5f8d4458a66c52b20a5ff2525` builds successfully:
+`CRPCRD.FiniteStochasticEvolution` exited 0 with zero errors, and
+the full-repository build succeeded (audit commit `306fcd1`).
+No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
