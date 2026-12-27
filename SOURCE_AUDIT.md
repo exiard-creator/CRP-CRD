@@ -1,3 +1,33 @@
+
+## 有限自己共役ポインター射影の range 不変性からの可換性 (2026-12-27)
+
+Added `finiteSelfAdjointPointerProjector_rangeInvariant_commutes` to
+`CRPCRD/FinitePointerCommutant.lean`. For an orthogonal finite
+pointer projector and a Hermitian interaction generator, invariance
+of the projector range alone implies that the projector commutes
+with the generator. Self-adjointness makes kernel invariance follow
+from range invariance by taking adjoints, strengthening the existing
+general idempotent criterion that requires both invariance premises.
+
+**Assumptions:** finite coordinate type; complex matrices P and H;
+P is self-adjoint and idempotent; H is self-adjoint; and range
+invariance (P H P = H P). No spectral-gap or nondegeneracy
+assumption is required.
+
+**Duplicate check:** inspected and grepped the complete
+`FinitePointerCommutant.lean` source for the exact name and the
+range-only implication. The existing general criterion requires
+both range and kernel invariance and does not derive the latter from
+self-adjointness. GitHub exact-name search returned no match; semantic
+search found no equivalent range-only theorem. The declaration is
+inside `namespace CRPCRD`, after the general commutant criterion.
+
+**UNVERIFIED:** code commit `3f888c9` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限部分トレース Kraus 演算子族の完全性関係 (2026-12-27)
 
 Added `finiteGeneralPartialTraceRight_kraus_completeness` to
