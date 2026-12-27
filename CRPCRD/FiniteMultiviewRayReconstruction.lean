@@ -2130,6 +2130,35 @@ theorem finiteVisibilityRayObjective_mixed_second_difference
   linarith [hshift', hbase', hcross]
 
 
+/-- Independently scaled mixed finite-difference identity for the
+finite visibility-weighted ray objective. Scaling the two displacement
+directions by arbitrary real parameters scales the cross-curvature by
+their product. This records the full bilinear parameter dependence,
+not only the unit-displacement case.
+
+**Assumptions:** finite visibility-weighted ray data, arbitrary
+base point and displacement vectors, arbitrary real scales, and
+self-adjointness of the assembled information operator. No positive
+definiteness, coverage, nonzero scale, or nonzero displacement is
+required. -/
+theorem finiteVisibilityRayObjective_independentlyScaled_mixed_second_difference
+    {n : ℕ} (D : FiniteVisibilityWeightedRayData n)
+    (x u v : Vec3) (s t : ℝ)
+    (hself : ∀ a b,
+      dot3 (finiteVisibilityRayInformation D a) b =
+        dot3 a (finiteVisibilityRayInformation D b)) :
+    finiteVisibilityRayObjective D (x + s • u + t • v) -
+        finiteVisibilityRayObjective D (x + s • u) -
+          finiteVisibilityRayObjective D (x + t • v) +
+            finiteVisibilityRayObjective D x =
+      2 * (s * t) * dot3 (finiteVisibilityRayInformation D u) v := by
+  have h :=
+    finiteVisibilityRayObjective_mixed_second_difference
+      D x (s • u) (t • v) hself
+  simpa [map_smul, finiteMultiview_dot3_smul_left,
+    dot3_smul_right, mul_assoc, mul_left_comm, mul_comm] using h
+
+
 end
 
 end CRPCRD.Omnidirectional
