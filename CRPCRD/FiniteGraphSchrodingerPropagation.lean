@@ -3921,6 +3921,62 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_existsUnique
     exact hyi.symm
 
 
+
+/-- Finite Green representation for an arbitrary source: if each
+column of a supplied kernel solves the unit point-source equation,
+then the solution for any source is the finite weighted sum of those
+columns. This is the exact discrete Green-kernel superposition formula.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted graph and real potential; a real shift `c`;
+an arbitrary real source; and a family of Green columns satisfying
+the displayed point-source equations. No positivity, connectedness,
+or diagonal coercivity is needed for this conditional representation.
+When the point-source columns are obtained from the existing
+existence-and-uniqueness theorem, the formula gives the unique
+resolvent solution. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_green_representation
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (c : ℝ)
+    (green : Fin n → Fin n → ℝ)
+    (hgreen : ∀ j i,
+      c * green j i +
+        (G.potential i * green j i +
+          finiteWeightedGraphP123LaplacianAction G (green j) i) =
+        (if i = j then 1 else 0))
+    (f : Fin n → ℝ) :
+    ∀ i,
+      c * (∑ j, f j * green j i) +
+        (G.potential i * (∑ j, f j * green j i) +
+          finiteWeightedGraphP123LaplacianAction G
+            (fun k => ∑ j, f j * green j k) i) = f i := by
+  let T := finiteWeightedGraphP123SchrodingerOperatorLinearMap G c
+  have hT (j : Fin n) :
+      T (green j) = fun i => if i = j then 1 else 0 := by
+    funext i
+    exact hgreen j i
+  intro i
+  have hsum :
+      T (∑ j, f j • green j) =
+        ∑ j, f j • T (green j) := by
+    rw [map_sum]
+    apply Finset.sum_congr rfl
+    intro j hj
+    exact map_smul T (f j) (green j)
+  have hi := congrFun hsum i
+  change
+    c * (∑ j, f j * green j i) +
+      (G.potential i * (∑ j, f j * green j i) +
+        finiteWeightedGraphP123LaplacianAction G
+          (fun k => ∑ j, f j * green j k) i) = f i
+  calc
+    _ = T (∑ j, f j • green j) i := by
+      simp [T, FiniteWeightedGraphP123SchrodingerOperatorLinearMap,
+        FiniteWeightedGraphP123LaplacianAction, Finset.mul_sum]
+    _ = (∑ j, f j • T (green j)) i := hi
+    _ = f i := by
+      simp [hT]
+
+
 /-- Strict positivity of every Green column for a connected finite
 weighted-graph Schrödinger resolvent. The point source at any chosen
 vertex has a unique solution, and that solution is strictly positive
