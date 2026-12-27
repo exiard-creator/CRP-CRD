@@ -1,3 +1,34 @@
+## 有限 controlled pointer interaction の状態ベクトル記録生成公式 (2026-12-27)
+
+Added `finiteControlledPointerMatrix_productState_action` to
+`CRPCRD/FinitePointerSpectrumBroadcast.lean`. It proves the exact
+state-vector action of the controlled propagator on an arbitrary
+product input: each pointer amplitude is preserved and the
+environment factor is replaced by the corresponding conditional
+record state. This supplies the finite state-vector record-generation
+formula identified as a remaining part of Proposition 8.23.
+
+**Assumptions:** finite pointer and environment coordinate types and
+the existing finite controlled-evolution data. The input amplitudes
+and environment vector are arbitrary; normalization and pairwise
+orthogonality of records are not required.
+
+**Duplicate check:** grepped the complete current
+`FinitePointerSpectrumBroadcast.lean` before implementation.
+There were no occurrences of `mulVec` or any existing
+controlled-product-state action formula, and the exact proposed name
+had zero matches. GitHub exact-name and semantic searches returned
+no equivalent theorem. The declaration is placed inside
+`namespace CRPCRD`, immediately after the branch-amplitude
+definition on which it depends.
+
+**UNVERIFIED:** code commit `f35ca37` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module build
+and full repository build are pending. No local build or GitHub
+Actions were run.
+
+---
+
 ## 有限 weighted-graph Schrödinger Green 核の正定値二次形式 (2026-12-27)
 
 Added `finiteWeightedGraphP123Schrodinger_greenKernel_quadratic_form_pos`
