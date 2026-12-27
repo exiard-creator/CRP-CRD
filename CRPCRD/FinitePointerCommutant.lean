@@ -309,4 +309,30 @@ theorem finitePointerProjector_diagonal_decomposition_implies_commutation
   exact hleft.trans hright.symm
 
 
+
+/-- If a pointer matrix commutes with a finite interaction matrix,
+then it also commutes with any two-sided inverse of that matrix.
+This is the finite discrete resolvent consequence of the commutant
+criterion: whenever the interaction matrix is invertible, its inverse
+preserves the same pointer sectors.
+
+**Assumptions:** a finite coordinate type; arbitrary complex square
+matrices P, H, and R; the commutation identity P * H = H * P; and
+both inverse identities H * R = 1 and R * H = 1. No normality,
+self-adjointness, positivity, or spectral nondegeneracy is assumed. -/
+theorem finitePointerMatrix_commutes_with_two_sided_inverse
+    {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (P H R : Matrix ι ι ℂ)
+    (hcomm : P * H = H * P)
+    (hleft : H * R = 1)
+    (hright : R * H = 1) :
+    P * R = R * P := by
+  calc
+    P * R = (R * H) * (P * R) := by rw [hright]; simp
+    _ = R * (H * (P * R)) := by rw [Matrix.mul_assoc]
+    _ = R * (P * (H * R)) := by
+      rw [Matrix.mul_assoc, ← hcomm, ← Matrix.mul_assoc]
+    _ = R * P := by rw [hleft]; simp
+
+
 end CRPCRD
