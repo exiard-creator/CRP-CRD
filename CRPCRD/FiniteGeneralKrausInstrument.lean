@@ -1831,3 +1831,47 @@ theorem finiteGeneralKrausInstrumentCompose_fourStage_effect_joint_coarse_graini
         intro q hq
         rw [finiteGeneralKrausInstrumentSelectiveHeisenbergApply_compose]
         rw [finiteGeneralKrausInstrumentSelectiveHeisenbergApply_compose]
+
+/-- Four-stage marginal consistency for finite Kraus instruments.
+After retaining arbitrary selected events in the first three stages
+and summing over every outcome of the fourth stage, the four-stage
+joint effect reduces exactly to the three-stage joint-event effect.
+Thus the last-stage outcome can be forgotten at the operator level
+without losing any of the earlier event restrictions.
+
+**Assumptions:** four finite Kraus instruments on the same finite
+system, with finite outcome and Kraus-index types and the completeness
+identities packaged in their structures; arbitrary finite event
+subsets at the first three stages. The fourth-stage outcome is summed
+over its entire finite type. No input state, positivity assumption
+beyond the instrument structures, or nonzero-probability condition
+is required. -/
+theorem finiteGeneralKrausInstrumentCompose_fourStage_effect_fourth_marginal
+    {β γ δ ε ζ η : Type*}
+    [Fintype β] [DecidableEq β] [Fintype γ] [DecidableEq γ]
+    [Fintype δ] [DecidableEq δ] [Fintype ε] [DecidableEq ε]
+    [Fintype ζ] [DecidableEq ζ] [Fintype η] [DecidableEq η]
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (N : FiniteGeneralKrausInstrument (ι := ι) (κ := β) (α := γ))
+    (P : FiniteGeneralKrausInstrument (ι := ι) (κ := δ) (α := ε))
+    (Q : FiniteGeneralKrausInstrument (ι := ι) (κ := ζ) (α := η))
+    (s : Finset κ) (t : Finset β) (u : Finset δ) :
+    (∑ q ∈ s ×ˢ t, ∑ l ∈ u, ∑ m : ζ,
+      finiteGeneralKrausInstrumentEffect
+        (finiteGeneralKrausInstrumentCompose
+          (finiteGeneralKrausInstrumentCompose
+            (finiteGeneralKrausInstrumentCompose M N) P) Q)
+        ((q, l), m)) =
+      ∑ q ∈ s ×ˢ t, ∑ l ∈ u,
+        finiteGeneralKrausInstrumentEffect
+          (finiteGeneralKrausInstrumentCompose
+            (finiteGeneralKrausInstrumentCompose M N) P) (q, l) := by
+  apply Finset.sum_congr rfl
+  intro q hq
+  apply Finset.sum_congr rfl
+  intro l hl
+  exact finiteGeneralKrausInstrumentCompose_effect_second_marginal
+    (M := finiteGeneralKrausInstrumentCompose
+      (finiteGeneralKrausInstrumentCompose M N) P)
+    (N := Q) (k := (q, l))
+
