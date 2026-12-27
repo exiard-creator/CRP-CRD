@@ -2688,6 +2688,7 @@ theorem finiteGeneralKrausInstrumentCompose_eightStage_effect_joint_coarse_grain
                     (finiteGeneralKrausInstrumentSelectiveHeisenbergApply T
                       q.2
                       (∑ r ∈ z, finiteGeneralKrausInstrumentEffect U r))))))) := by
+  classical
   calc
     (∑ q ∈ ((((((s ×ˢ t) ×ˢ u) ×ˢ v) ×ˢ w) ×ˢ x) ×ˢ y), ∑ r ∈ z,
       finiteGeneralKrausInstrumentEffect
