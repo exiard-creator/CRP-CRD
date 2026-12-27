@@ -489,6 +489,38 @@ theorem finiteGeneralPOVM_eventReadout_le_normSq
     _ = Complex.re (dotProduct (star ψ) ψ) :=
       finiteGeneralPOVMReadout_sum M ψ
 
+
+/-- The probabilities of a finite event and its complement sum to
+the squared norm of the input. For normalized pure inputs this is
+exactly one. This holds for arbitrary, possibly noncommuting POVM
+effects and arbitrary finite outcome events. -/
+theorem finiteGeneralPOVM_eventReadout_compl
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ) (S : Finset κ) (ψ : ι → ℂ) :
+    finiteGeneralPOVMEventReadout M S ψ +
+      finiteGeneralPOVMEventReadout M Sᶜ ψ =
+        Complex.re (dotProduct (star ψ) ψ) := by
+  classical
+  have hdisj : Disjoint S Sᶜ := by
+    simp [Finset.disjoint_left]
+  have hunion : S ∪ Sᶜ = (Finset.univ : Finset κ) := by
+    ext k
+    simp
+  have htotal :
+      finiteGeneralPOVMEventReadout M S ψ +
+        finiteGeneralPOVMEventReadout M Sᶜ ψ =
+          finiteGeneralPOVMEventReadout M (S ∪ Sᶜ) ψ := by
+    simp [finiteGeneralPOVMEventReadout, Finset.sum_union, hdisj]
+  calc
+    finiteGeneralPOVMEventReadout M S ψ +
+        finiteGeneralPOVMEventReadout M Sᶜ ψ =
+          finiteGeneralPOVMEventReadout M (S ∪ Sᶜ) ψ := htotal
+    _ = finiteGeneralPOVMEventReadout M Finset.univ ψ := by
+      rw [hunion]
+    _ = Complex.re (dotProduct (star ψ) ψ) := by
+      unfold finiteGeneralPOVMEventReadout
+      exact finiteGeneralPOVMReadout_sum M ψ
+
 end
 
 end CRPCRD
