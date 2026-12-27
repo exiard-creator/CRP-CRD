@@ -16932,7 +16932,46 @@ uses linearity, and applies both invariance hypotheses. Both
 declarations are appended inside `namespace CRPCRD.Omnidirectional`,
 after all referenced declarations and outside existing proofs.
 
-**UNVERIFIED:** implementation source commit
-`301d79d0da201dd87d587fe60cdf8d553ed6c9fb` is pushed to `main`.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed that audit
+commit `795043c` builds successfully: target module
+`CRPCRD.FiniteStochasticEvolution` exited 0 with zero errors, and
+the full-repository build succeeded. This verifies the theorem in
+source commit `301d79d0da201dd87d587fe60cdf8d553ed6c9fb`.
+No GitHub Actions were run.
+
+
+---
+
+## 有限個の確率核の凸混合に対する共通不変状態の保存 (2026-12-28)
+
+Added `finiteStochasticKernelFiniteConvexCombination` and
+`finiteStochasticEvolution_invariant_under_finiteKernelConvexCombination`
+to `CRPCRD/FiniteStochasticEvolution.lean`. A finite family of
+column-stochastic kernels is mixed using arbitrary nonnegative
+weights summing to one. The resulting kernel is proved
+column-stochastic, and any probability state invariant under every
+member of the family remains invariant under the mixture.
+
+**Assumptions:** a finite kernel-index type `α`; kernels
+`K : α → FiniteStochasticKernel n`; a finite probability state ρ;
+pointwise invariance under every kernel; and weights
+`w : α → ℝ` with `0 ≤ w a` for all a and `∑ a, w a = 1`.
+No irreducibility, uniqueness, reversibility, or strict positivity
+of transition weights is assumed. This strictly generalizes the
+two-kernel convex-mixture result.
+
+**Duplicate check:** exact-name search found no declarations for
+the new definition or theorem. Semantic search found no finite-family
+weighted-mixture invariance result. The declarations are appended
+inside `namespace CRPCRD.Omnidirectional`, after the existing
+two-kernel mixture theorem and outside all existing proof blocks.
+The proof explicitly exchanges the two finite sums and factors the
+common invariant-state equation.
+
+**UNVERIFIED:** source changes are pushed to `main` in commits
+`bdcfdfe1941d988628580d5b9d63499a3cafc1f4`,
+`447472968916a5157036d276bcef46c8ca5b7e84`, and
+`7262dc47eee4e70dc172fbd97b954d2102b80294`. The final source
+commit is `7262dc47eee4e70dc172fbd97b954d2102b80294`.
 Muse's Lean 4.19.0 target-module and full-repository builds are
 pending. No GitHub Actions were run.
