@@ -15102,3 +15102,33 @@ law it uses.
 `4ee76163f62cd29541c7fa44284a38c0aa6b4a76`. Muse's Lean 4.19.0 /
 Mathlib 4.19.0 target-module and full-repository builds are pending.
 No local build or GitHub Actions were run.
+
+
+## 三段階有限 Kraus instrument の最終結果周辺化則 (2026-12-27)
+
+Added
+`finiteGeneralKrausInstrumentCompose_threeStage_effect_third_marginal` to
+`CRPCRD/FiniteGeneralKrausInstrument.lean`. Summing the
+three-stage joint effects over all final-stage outcomes recovers
+the joint effect of the first two stages. This is an operator-level
+marginal identity and therefore holds independently of any selected
+input state or outcome probability.
+
+**Assumptions:** three finite Kraus instruments on the same finite
+system, with finite outcome and Kraus-index types and their built-in
+Kraus completeness identities. No input state or nonzero-probability
+assumption is needed.
+
+**Duplicate check:** inspected the current declarations in
+`FiniteGeneralKrausInstrument.lean` and confirmed the exact proposed
+name was absent; GitHub exact-name search returned no matches. The
+existing two-stage `finiteGeneralKrausInstrumentCompose_effect_second_marginal`
+does not explicitly state this three-stage joint-effect marginal.
+The new theorem specializes that marginal law to the composite of
+the first two instruments and is placed after the three-stage
+composition and probability-chain declarations it extends.
+
+**UNVERIFIED:** code commit
+`9ac184cff411822b9da81e244f31e331e997c31c` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
+builds are pending. No local build or GitHub Actions were run.
