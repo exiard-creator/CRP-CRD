@@ -548,14 +548,16 @@ theorem finiteGeneralPartialTraceRight_discardedKraus_invariant
             rcases q with ⟨b, v⟩
             by_cases hab : a = b
             · subst b
-              simp [lift, finiteGeneralPartialTraceRight_discardedLift]
+              simp [lift, finiteGeneralPartialTraceRight_discardedLift,
+                Matrix.one_apply, Prod.ext_iff]
             · simp [lift, finiteGeneralPartialTraceRight_discardedLift,
-                hab]
+                hab, Matrix.one_apply, Prod.ext_iff]
   have hpartial_sum (F : E → Matrix (A × D) (A × D) ℂ) :
       finiteGeneralPartialTraceRight (∑ e, F e) =
         ∑ e, finiteGeneralPartialTraceRight (F e) := by
     ext a b
-    simp [finiteGeneralPartialTraceRight, Finset.sum_comm]
+    simp only [finiteGeneralPartialTraceRight, Matrix.sum_apply]
+    exact Finset.sum_comm
   have hterm (e : E) :
       finiteGeneralPartialTraceRight
           (lift (V e) * M * (lift (V e))ᴴ) =
@@ -591,7 +593,7 @@ theorem finiteGeneralPartialTraceRight_discardedKraus_invariant
           exact hterm e
     _ = finiteGeneralPartialTraceRight
         (M * ∑ e, lift ((V e)ᴴ * V e)) := by
-          rw [← Matrix.mul_sum]
+          rw [Matrix.mul_sum]
           symm
           exact hpartial_sum (fun e => M * lift ((V e)ᴴ * V e))
     _ = finiteGeneralPartialTraceRight M := by
