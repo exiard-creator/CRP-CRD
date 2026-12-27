@@ -3025,13 +3025,17 @@ theorem finiteStochasticKernel_exists_invariantProbability
       _ = 1 := by
             have hN : ((m + 1 : ℕ) : ℝ) ≠ 0 := by positivity
             field_simp
+  let probabilitySimplex : Set (Fin n → ℝ) :=
+    (stdSimplex ℝ (Fin n) : Set (Fin n → ℝ))
   have hcesaro_mem (m : ℕ) :
-      cesaro m ∈ stdSimplex ℝ (Fin n) := by
+      cesaro m ∈ probabilitySimplex := by
     change (∀ i, 0 ≤ cesaro m i) ∧ ∑ i, cesaro m i = 1
     exact ⟨hcesaro_nonneg m, hcesaro_total m⟩
+  have hsimplex_compact : IsCompact probabilitySimplex := by
+    simpa [probabilitySimplex] using
+      (isCompact_stdSimplex (Fin n))
   obtain ⟨x, hx, φ, hφ, hseq⟩ :=
-    IsCompact.tendsto_subseq
-      (isCompact_stdSimplex (Fin n)) hcesaro_mem
+    IsCompact.tendsto_subseq hsimplex_compact hcesaro_mem
   change (∀ i, 0 ≤ x i) ∧ ∑ i, x i = 1 at hx
   let evolveVec : (Fin n → ℝ) → (Fin n → ℝ) :=
     fun p i => ∑ j, K.weight i j * p j
