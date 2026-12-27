@@ -13331,6 +13331,38 @@ quantity; neither states contraction for an aggregated event.
 The theorem is inside `namespace CRPCRD`, after the Fisher
 information definition and its existing inequalities.
 
-**UNVERIFIED:** code commit `8bb0bd8` is pushed to `main`.
+**VERIFIED:** Muse confirmed audit commit `3a98bbe`:
+`CRPCRD.FiniteFisherInformation` passed with exit 0 and zero
+errors, and the full repository build succeeded. This verifies
+the theorem in code commit `8bb0bd8`. No GitHub Actions were run.
+
+
+## 有限 Fisher 情報の coarse-graining 損失の厳密な分散表示 (2026-12-27)
+
+Added `finiteAmplitudeFisherInformation_event_coarseGrain_defect`
+to `CRPCRD/FiniteFisherInformation.lean`. It identifies the exact
+difference between the fine-event Fisher contribution and the
+aggregated-event contribution as the within-event weighted variance
+of the logarithmic score `ρ'/ρ`. This gives the equality mechanism
+behind the Fisher contraction inequality, rather than only another
+upper bound.
+
+**Assumptions:** finite coordinate type; a nonempty finite event;
+strictly positive weights on that event; arbitrary real derivative
+values. No normalization, sign, or assumptions outside the event
+are imposed.
+
+**Duplicate check:** inspected the complete current
+`FiniteFisherInformation.lean` and searched the exact proposed
+declaration name in the repository; no match was found. Semantic
+search for the exact finite coarse-graining defect / within-event
+score-variance identity returned no existing theorem. The preceding
+`finiteAmplitudeFisherInformation_event_coarseGrain_le` proves
+only non-increase; it does not identify the exact defect as a
+weighted score variance. The new theorem is inside
+`namespace CRPCRD`, after the Fisher definitions and the
+coarse-graining inequality it refines.
+
+**UNVERIFIED:** code commit `85c4a65` is pushed to `main`.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
 builds are pending. No local build or GitHub Actions were run.
