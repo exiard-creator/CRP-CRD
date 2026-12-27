@@ -2709,4 +2709,79 @@ theorem finiteStochasticKernel_invariantProbability_observable_drift_zero
     _ = 0 := by ring
 
 
+
+
+/-- Every positive transition between states in the support of a
+finite invariant probability lies on a directed cycle: if a has
+positive invariant mass and a positive transition a → b, then b can
+reach a by a finite path of positive transitions.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+Fin n; an invariant finite probability state; positive invariant
+mass at the source; and a positive transition from source to target.
+No irreducibility, reversibility, aperiodicity, or global positivity
+is assumed. The conclusion concerns finite directed reachability. -/
+theorem finiteStochasticKernel_invariantProbability_positive_edge_return_path
+    {n : ℕ} (K : FiniteStochasticKernel n)
+    (ρ : FiniteProbabilityState n)
+    (hρ : finiteStochasticEvolution K ρ = ρ)
+    (a b : Fin n)
+    (ha : 0 < ρ.population a)
+    (hab : 0 < K.weight b a) :
+    Relation.ReflTransGen
+      (fun u v : Fin n => 0 < K.weight v u) b a := by
+  let S : Finset (Fin n) :=
+    Finset.univ.filter fun v =>
+      Relation.ReflTransGen
+        (fun u w : Fin n => 0 < K.weight w u) b v
+  have hbS : b ∈ S := by
+    simp [S]
+  have hclosed {u v : Fin n} (hu : u ∈ S)
+      (huv : 0 < K.weight v u) : v ∈ S := by
+    have hpath := (Finset.mem_filter.mp hu).2
+    exact Finset.mem_filter.mpr
+      ⟨Finset.mem_univ v, Relation.ReflTransGen.tail hpath huv⟩
+  have hout :
+      (∑ u ∈ S, ρ.population u *
+        (∑ v ∈ Finset.univ \ S, K.weight v u)) = 0 := by
+    apply Finset.sum_eq_zero
+    intro u hu
+    have hinner :
+        (∑ v ∈ Finset.univ \ S, K.weight v u) = 0 := by
+      apply Finset.sum_eq_zero
+      intro v hv
+      have hvout : v ∉ S := (Finset.mem_sdiff.mp hv).2
+      by_contra hne
+      have hpos : 0 < K.weight v u :=
+        lt_of_le_of_ne (K.weight_nonneg v u) (Ne.symm hne)
+      exact hvout (hclosed hu hpos)
+    rw [hinner]
+    ring
+  have hcut :=
+    finiteStochasticKernel_invariantProbability_cut_flow_balance
+      K ρ hρ S
+  rw [hout] at hcut
+  by_contra hna
+  have haout : a ∈ Finset.univ \ S :=
+    Finset.mem_sdiff.mpr ⟨Finset.mem_univ a, hna⟩
+  have hinner :
+      K.weight b a ≤ ∑ v ∈ S, K.weight v a := by
+    exact Finset.single_le_sum
+      (fun v hv => K.weight_nonneg v a) hbS
+  have hterm :
+      0 < ρ.population a * (∑ v ∈ S, K.weight v a) :=
+    mul_pos ha (lt_of_lt_of_le hab hinner)
+  have hle :
+      ρ.population a * (∑ v ∈ S, K.weight v a) ≤
+        ∑ u ∈ Finset.univ \ S,
+          ρ.population u * (∑ v ∈ S, K.weight v u) := by
+    exact Finset.single_le_sum
+      (fun u hu =>
+        mul_nonneg (ρ.nonneg u)
+          (Finset.sum_nonneg fun v hv => K.weight_nonneg v u))
+      haout
+  rw [← hcut] at hle
+  linarith
+
+
 end CRPCRD.Omnidirectional
