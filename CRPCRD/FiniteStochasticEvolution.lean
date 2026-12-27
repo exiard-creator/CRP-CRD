@@ -3295,7 +3295,7 @@ theorem finiteStochasticEvolution_invariant_under_kernelConvexCombination
 kernels. The coefficient function is a probability distribution on
 the finite index type. -/
 def finiteStochasticKernelFiniteConvexCombination
-    {α n : Type} [Fintype α] [DecidableEq α] [Fintype n] [DecidableEq n]
+    {α : Type} {n : ℕ} [Fintype α] [DecidableEq α]
     (w : α → ℝ) (hw_nonneg : ∀ a, 0 ≤ w a)
     (hw_sum : ∑ a, w a = 1)
     (K : α → FiniteStochasticKernel n) :
@@ -3326,7 +3326,7 @@ and one finite probability state invariant under every kernel in the
 family. No irreducibility, uniqueness, reversibility, or strict
 positivity of transition weights is assumed. -/
 theorem finiteStochasticEvolution_invariant_under_finiteKernelConvexCombination
-    {α n : Type} [Fintype α] [DecidableEq α] [Fintype n] [DecidableEq n]
+    {α : Type} {n : ℕ} [Fintype α] [DecidableEq α]
     (K : α → FiniteStochasticKernel n)
     (ρ : FiniteProbabilityState n)
     (hK : ∀ a, finiteStochasticEvolution (K a) ρ = ρ)
