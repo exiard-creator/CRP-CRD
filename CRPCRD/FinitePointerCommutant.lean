@@ -87,4 +87,31 @@ theorem finitePointerProjector_commutes_iff_invariant
     exact finitePointerProjector_commutes_of_invariant
       P H hrange hkernel
 
+
+/-- For a finite-dimensional orthogonal pointer projector, invariance
+of its range alone already forces commutation with a Hermitian
+interaction generator. The kernel-invariance premise in the general
+idempotent criterion is automatic here because the projector and
+generator are both self-adjoint.
+
+**Assumptions:** a finite coordinate type; matrices P and H over ℂ;
+P is self-adjoint and idempotent; H is self-adjoint; and the range of
+P is invariant under H, expressed as P * H * P = H * P. No
+nondegeneracy or spectral-gap assumption is required. -/
+theorem finiteSelfAdjointPointerProjector_rangeInvariant_commutes
+    {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (P H : Matrix ι ι ℂ)
+    (hPstar : Pᴴ = P)
+    (hPid : P * P = P)
+    (hHstar : Hᴴ = H)
+    (hrange : P * H * P = H * P) :
+    P * H = H * P := by
+  have hkernel : P * H * P = P * H := by
+    have h := congrArg Matrix.conjTranspose hrange
+    simpa [Matrix.conjTranspose_mul, hPstar, hHstar] using h
+  calc
+    P * H = P * H * P := hkernel.symm
+    _ = H * P := hrange
+
+
 end CRPCRD
