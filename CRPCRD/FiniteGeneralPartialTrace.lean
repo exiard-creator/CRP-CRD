@@ -46,6 +46,25 @@ def finiteGeneralPartialTraceRight_krausOperator
 /-- Explicit finite Kraus-sum formula for the general partial trace.
 This realizes discarding D as a finite family of slice operators,
 independently of any positivity or state-normalization premise. -/
+/-- The finite slice Kraus operators form a complete family:
+their adjoint products sum to the identity on the joint system.
+Together with `finiteGeneralPartialTraceRight_kraus_sum`, this is
+the operator-level trace-preserving normalization of the partial-trace
+Kraus representation.
+
+**Assumptions:** finite retained and discarded coordinate types.
+No state, positivity, or normalization assumption is needed. -/
+theorem finiteGeneralPartialTraceRight_kraus_completeness :
+    ∑ z : D,
+      (finiteGeneralPartialTraceRight_krausOperator (A := A) (D := D) z)ᴴ *
+        finiteGeneralPartialTraceRight_krausOperator (A := A) (D := D) z =
+      (1 : Matrix (A × D) (A × D) ℂ) := by
+  ext p q
+  simp [Matrix.mul_apply, Matrix.conjTranspose_apply,
+    finiteGeneralPartialTraceRight_krausOperator,
+    Matrix.one_apply, Finset.sum_ite_eq', Finset.mem_univ,
+    Prod.mk.injEq, eq_comm]
+
 theorem finiteGeneralPartialTraceRight_kraus_sum
     (M : Matrix (A × D) (A × D) ℂ) :
     finiteGeneralPartialTraceRight M =
