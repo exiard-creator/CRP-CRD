@@ -1,3 +1,41 @@
+
+## 有限 weighted-graph Schrödinger resolvent のソース摂動 L∞ 安定性 (2026-12-27)
+
+Added
+`finiteWeightedGraphP123Schrodinger_resolvent_source_linf_stability`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For two
+candidate solutions of the same finite Schrödinger operator, a
+uniform pointwise source difference bound `|f i - g i| ≤ M`
+implies the sharp coordinatewise estimate
+`|x i - y i| ≤ M / μ`.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted graph and fixed real on-site potential;
+`μ > 0` and `μ ≤ c + G.potential i` at every vertex; two candidate
+solutions satisfying the coordinatewise resolvent equations for
+sources `f` and `g`; and the uniform source-difference bound.
+No connectedness or positive lower bound on edge weights is needed.
+The theorem is conditional on the candidate solutions and does not
+assert existence or invertibility.
+
+**Duplicate check:** inspected the current full
+`FiniteGraphSchrodingerPropagation.lean` source and searched the
+exact proposed declaration name plus semantic variants for a
+same-operator, two-source pointwise L-infinity resolvent stability
+estimate. No equivalent theorem was found. Existing
+`finiteWeightedGraphP123Schrodinger_resolvent_order_monotone`
+proves only order preservation, while
+`finiteWeightedGraphP123Schrodinger_resolvent_abs_bound`
+bounds one solution from one source. The existing two-potential
+L-infinity theorem varies the operator potential, not the source.
+
+**UNVERIFIED:** code commit `443156b` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
+full repository builds are pending. No local build or GitHub
+Actions were run.
+
+---
+
 ## 有限グラフ Schrödinger resolvent のポテンシャル摂動に対する L∞ 安定性 (2026-12-27)
 
 Added
