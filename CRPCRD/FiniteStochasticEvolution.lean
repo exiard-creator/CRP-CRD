@@ -2455,6 +2455,41 @@ theorem finiteStochasticKernel_invariantProbability_positive_has_positive_predec
   exact ⟨a, ha, hweight⟩
 
 
+
+/-- The support of a finite invariant probability state is closed
+under every positive transition: a positive-mass source cannot send
+positive transition weight to a zero-mass target.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+Fin n and an invariant finite probability state. No irreducibility,
+reversibility, aperiodicity, or strict positivity of all transition
+weights is assumed. This is a finite discrete-time support-closure
+property. -/
+theorem finiteStochasticKernel_invariantProbability_support_closed
+    {n : ℕ} (K : FiniteStochasticKernel n)
+    (ρ : FiniteProbabilityState n)
+    (hρ : finiteStochasticEvolution K ρ = ρ)
+    (a b : Fin n)
+    (ha : 0 < ρ.population a)
+    (hab : 0 < K.weight b a) :
+    0 < ρ.population b := by
+  have hfixed :
+      (∑ j, K.weight b j * ρ.population j) =
+        ρ.population b := by
+    have h := congrArg
+      (fun s : FiniteProbabilityState n => s.population b) hρ
+    simpa only [finiteStochasticEvolution] using h
+  have hterm :
+      K.weight b a * ρ.population a ≤
+        ∑ j, K.weight b j * ρ.population j := by
+    exact Finset.single_le_sum
+      (fun j hj =>
+        mul_nonneg (K.weight_nonneg b j) (ρ.nonneg j))
+      (Finset.mem_univ a)
+  rw [hfixed] at hterm
+  exact lt_of_lt_of_le (mul_pos hab ha) hterm
+
+
 /-- Stationary probability mass is conserved on every finite subset
 under one application of a column-stochastic kernel. The mass currently
 in S equals the total incoming mass from all source states, weighted
