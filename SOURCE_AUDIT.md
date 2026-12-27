@@ -13366,3 +13366,35 @@ coarse-graining inequality it refines.
 **UNVERIFIED:** corrected proof commit `7bb1deb` is pushed to `main` (superseding initial implementation commit `85c4a65`).
 Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
 builds are pending. No local build or GitHub Actions were run.
+
+## 有限 Fisher coarse-graining の等号条件 (2026-12-27)
+
+Added
+`finiteAmplitudeFisherInformation_event_coarseGrain_eq_iff`
+to `CRPCRD/FiniteFisherInformation.lean`. It characterizes
+equality in the finite-event Fisher contraction inequality exactly:
+equality holds if and only if the logarithmic score `ρ'/ρ` is
+constant across the event, with value equal to the aggregate score.
+This identifies precisely when deterministic event aggregation
+loses no Fisher information.
+
+**Assumptions:** a finite nonempty event
+`s : Finset (Fin n)`; strictly positive weights on that event;
+and arbitrary real derivative values. No normalization or
+assumptions outside the event are required.
+
+**Duplicate check:** GitHub exact-name search for
+`finiteAmplitudeFisherInformation_event_coarseGrain_eq_iff`
+returned no matches. Semantic searches for Fisher coarse-graining
+equality characterized by a constant logarithmic score and for the
+weighted-square equality condition also returned no matches. The
+existing exact defect identity
+`finiteAmplitudeFisherInformation_event_coarseGrain_defect`
+expresses the loss as a weighted score variance, but does not state
+the iff characterization of equality. The new theorem is inside
+`namespace CRPCRD`, after the defect identity it uses.
+
+**UNVERIFIED:** code commit `09e3e63` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
+
