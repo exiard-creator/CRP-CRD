@@ -1,3 +1,33 @@
+## 有限 weighted-graph Schrödinger resolvent の shift・potential 同時摂動 pairing 恒等式 (2026-12-28)
+
+Added `finiteWeightedGraphP123Schrodinger_resolvent_two_potential_shift_pairing` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. It combines the
+existing two-shift pairing identity and two-potential pairing
+identity: for two candidate resolvent solutions with the same edge
+couplings but independently changed scalar shifts and on-site
+potentials, the cross-pairing defect is exactly the sum of the two
+perturbation terms weighted by the product of the solutions.
+
+**Assumptions:** a finite vertex type; identical edge coefficients
+for the two weighted graphs; arbitrary real shifts and potentials;
+and two arbitrary candidate solutions satisfying their coordinatewise
+resolvent equations. No positivity, connectedness, coercivity,
+invertibility, or existence premise is imposed beyond those displayed
+solutions.
+
+**Duplicate check:** exact-name GitHub search returned no matches.
+Semantic inspection found separate existing results for shift-only
+and potential-only cross-pairings, but no joint identity. The new
+theorem is placed inside `namespace CRPCRD`, after the resolvent
+reciprocity theorem it invokes and at file scope, outside existing
+proof blocks.
+
+**UNVERIFIED:** code commit `934ef59683ac05c7b18811d03880255a50ff1973` is pushed to
+`main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and
+full-repository builds are pending. No GitHub Actions were run.
+
+---
+
 ## Finite diagonal Schrödinger additive-time composition law (2026-12-27)
 
 Added `finiteDiagonalSchrodingerEvolution_add` to
