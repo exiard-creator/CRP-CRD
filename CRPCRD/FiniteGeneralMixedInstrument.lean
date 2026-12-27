@@ -884,6 +884,34 @@ theorem finiteProjectiveLudersChannel_trace_preserving
     _ = Matrix.trace (1 * A) := by rw [hcomplete]
     _ = Matrix.trace A := by simp
 
+
+/-- The finite projective Lüders channel preserves positive
+semidefiniteness. This holds even without assuming that the effects
+are idempotent, mutually orthogonal, or complete: each summand is a
+matrix congruence of the input.
+
+**Assumptions:** finite outcome and coordinate types, an arbitrary
+family of complex matrices, and a positive-semidefinite input matrix.
+No projection, orthogonality, completeness, or trace-normalization
+hypothesis is needed. -/
+theorem finiteProjectiveLudersChannel_posSemidef
+    (P : κ → Matrix ι ι ℂ) (A : Matrix ι ι ℂ)
+    (hA : Matrix.PosSemidef A) :
+    Matrix.PosSemidef (finiteProjectiveLudersChannel P A) := by
+  classical
+  unfold finiteProjectiveLudersChannel
+  have hsum : ∀ s : Finset κ,
+      Matrix.PosSemidef (∑ k in s, P k * A * (P k)ᴴ) := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty =>
+        simp
+        exact Matrix.PosSemidef.zero
+    | @insert k s hk ih =>
+        rw [Finset.sum_insert hk]
+        exact (hA.mul_mul_conjTranspose_same (P k)).add ih
+  exact hsum Finset.univ
+
 end
 
 end CRPCRD
