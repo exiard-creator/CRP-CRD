@@ -15780,8 +15780,41 @@ inside `namespace CRPCRD` and the existing noncomputable section,
 outside all existing proof blocks. All added outcome/Kraus types have
 explicit finite and decidable-equality instances.
 
+**VERIFIED:** Muse confirmed that code commit
+`5530138541d24f159c7553da0666993cfef37b17` is included in tested
+commit `b6071ba`: target module
+`CRPCRD.FiniteGeneralKrausInstrument` exited 0 with zero errors,
+and the full-repository build succeeded. No GitHub Actions were run.
+
+## 七段階有限 Kraus instrument の最終 outcome 周辺化則 (2026-12-28)
+
+Added
+`finiteGeneralKrausInstrumentCompose_sevenStage_effect_seventh_marginal`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. Summing the seventh
+stage's effect over its entire finite outcome type, while retaining
+arbitrary selected finite event subsets at each of the first six
+stages, recovers exactly the six-stage joint-event effect.
+
+**Assumptions:** seven finite Kraus instruments on the same finite
+system; finite outcome and Kraus-index types; each instrument's
+built-in Kraus completeness identity; arbitrary finite event subsets
+at the first six stages; and full marginalization of the seventh
+outcome. No input state, positivity, invertibility, or
+nonzero-probability assumption is required.
+
+**Duplicate check:** exact-name and semantic GitHub searches returned
+no matches. Existing marginal laws cover two stages and the
+four-stage final-outcome case; no seven-stage final-outcome marginal
+was present. The proof applies the existing two-instrument
+second-outcome marginal theorem pointwise to the composite of the
+first six instruments, then sums over the retained six-stage event
+tuples. The declaration is placed after the seven-stage joint-effect
+theorem and all referenced declarations, inside `namespace CRPCRD`
+and the existing noncomputable section, outside all existing proofs.
+All additional outcome and Kraus type instances are explicit.
+
 **UNVERIFIED:** code commit
-`5530138541d24f159c7553da0666993cfef37b17` is pushed to `main`.
+`6ec949baf769ed263a7722cbdd82cd97e163464e` is pushed to `main`.
 Muse's Lean 4.19.0 target-module and full-repository builds are
 pending. No local build or GitHub Actions were run.
 
