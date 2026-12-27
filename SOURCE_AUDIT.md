@@ -15986,9 +15986,46 @@ joint-event theorem and all referenced dependencies, inside
 `namespace CRPCRD` and the noncomputable section, outside existing
 proofs.
 
-**UNVERIFIED:** source commit
-`ef804a508e889641d5ac3d8294b14c3ab66f4b36` is pushed to `main`.
-Muse's target-module and full-repository builds are pending. The
-preceding eight-stage joint-event theorem was confirmed by Muse at
-commit `1b679e9`; this new marginal theorem has not yet been built.
-No GitHub Actions were run.
+**VERIFIED:** Muse confirmed that the corrected proof at commit
+`d7bc458` builds successfully: target module
+`CRPCRD.FiniteGeneralKrausInstrument` exited 0 with zero errors,
+and the full-repository build succeeded. The correction replaces
+the final marginal proof with the second-marginal theorem applied
+to the seven-stage composite and eighth instrument. No GitHub
+Actions were run.
+
+
+---
+
+## 九段階有限 Kraus instrument の最終 outcome marginal consistency (2026-12-28)
+
+Added
+`finiteGeneralKrausInstrumentCompose_nineStage_effect_ninth_marginal`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. Summing the ninth
+instrument's outcome over its complete finite outcome type, while
+retaining arbitrary selected event subsets at the first eight stages,
+recovers exactly the eight-stage joint-event effect.
+
+**Assumptions:** nine finite Kraus instruments on the same finite
+system; finite outcome and Kraus-index types (including the ninth
+instrument's explicitly declared finite types); each instrument's
+built-in Kraus completeness identity; arbitrary finite event subsets
+at the first eight stages; and full marginalization of the ninth
+outcome. No input state, positivity, invertibility, or
+nonzero-probability assumption is required.
+
+**Duplicate check:** exact-name and semantic GitHub searches for a
+nine-stage final-outcome marginal returned no matches. The existing
+eight-stage marginal theorem stops at eight instruments. The new
+theorem applies the generic two-instrument second-marginal identity
+pointwise to the left-associated eight-stage composite and ninth
+instrument, then sums over the retained eight-stage event tuples.
+It is appended after all referenced declarations, inside
+`namespace CRPCRD` and the existing noncomputable section, outside
+all existing proof blocks. The new outcome and Kraus-index types
+have explicit finite and decidable-equality instances.
+
+**UNVERIFIED:** implementation commit
+`1d5616a7a6fe4258cdc78c4ce83c1bd424369106` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository builds are
+pending. No local build or GitHub Actions were run.
