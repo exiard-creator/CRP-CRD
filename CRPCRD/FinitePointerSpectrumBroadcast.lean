@@ -1623,6 +1623,218 @@ theorem finiteSpectrumBroadcastGlobalMatrix_twoFragmentPartialTrace_eq_tensor_pr
           (S.record s k).matrix p.2 q.2)) p q := by
             simp [Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
 
+
+/-- The full three-fragment reduced matrix, obtained by tracing out
+the pointer and every other fragment. The retained row and column
+coordinates are inserted independently into three pairwise distinct
+fragment slots. -/
+def finiteSpectrumBroadcastGlobalMatrix_threeFragmentPartialTrace
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R)
+    (r s u : R) : Matrix (ι × ι × ι) (ι × ι × ι) ℂ :=
+  fun p q =>
+    ∑ k, ∑ x : R → ι,
+      if x r = p.1 ∧ x s = p.2.1 ∧ x u = p.2.2 then
+        finiteSpectrumBroadcastGlobalMatrix S
+          (k, x)
+          (k, Function.update
+            (Function.update (Function.update x r q.1) s q.2.1) u q.2.2)
+      else 0
+
+/-- The full three-fragment partial trace is the classical branch
+mixture of tensor products of the three conditional record density
+matrices. Unlike the joint-diagonal marginal formula, this identity
+retains all off-diagonal coherences in all three fragments.
+
+**Assumptions:** finite branch, fragment, and local-coordinate types;
+three pairwise distinct retained fragments; the existing nonnegative
+normalized branch weights; and trace-one finite mixed record states.
+No purity, rank-one support, or support-projector completeness is
+assumed. -/
+theorem finiteSpectrumBroadcastGlobalMatrix_threeFragmentPartialTrace_eq_tensor_product
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R)
+    (r s u : R) (hrs : r ≠ s) (hru : r ≠ u) (hsu : s ≠ u) :
+    finiteSpectrumBroadcastGlobalMatrix_threeFragmentPartialTrace S r s u =
+      ∑ k, (S.weight k : ℂ) •
+        (fun p q =>
+          (S.record r k).matrix p.1 q.1 *
+          (S.record s k).matrix p.2.1 q.2.1 *
+          (S.record u k).matrix p.2.2 q.2.2) := by
+  classical
+  ext p q
+  simp only [finiteSpectrumBroadcastGlobalMatrix_threeFragmentPartialTrace,
+    Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
+  have hinner (k : K) :
+      (∑ x : R → ι,
+        if x r = p.1 ∧ x s = p.2.1 ∧ x u = p.2.2 then
+          finiteSpectrumBroadcastGlobalMatrix S
+            (k, x)
+            (k, Function.update
+              (Function.update (Function.update x r q.1) s q.2.1) u q.2.2)
+        else 0) =
+        (S.weight k : ℂ) *
+          ((S.record r k).matrix p.1 q.1 *
+            (S.record s k).matrix p.2.1 q.2.1 *
+            (S.record u k).matrix p.2.2 q.2.2) := by
+    let g : R → ι → ℂ := fun v a =>
+      if v = r then
+        if a = p.1 then (S.record r k).matrix p.1 q.1 else 0
+      else if v = s then
+        if a = p.2.1 then (S.record s k).matrix p.2.1 q.2.1 else 0
+      else if v = u then
+        if a = p.2.2 then (S.record u k).matrix p.2.2 q.2.2 else 0
+      else (S.record v k).matrix a a
+    have hprod (x : R → ι) :
+        (if x r = p.1 ∧ x s = p.2.1 ∧ x u = p.2.2 then
+          ∏ v, (S.record v k).matrix (x v)
+            (Function.update
+              (Function.update (Function.update x r q.1) s q.2.1) u q.2.2 v)
+        else 0) = ∏ v, g v (x v) := by
+      by_cases hx : x r = p.1 ∧ x s = p.2.1 ∧ x u = p.2.2
+      · rw [if_pos hx]
+        apply Fintype.prod_congr
+        intro v
+        by_cases hvr : v = r
+        · subst v
+          simp [g, hrs, Ne.symm hrs, hru, Ne.symm hru, hx.1]
+        · by_cases hvs : v = s
+          · subst v
+            simp [g, hrs, Ne.symm hrs, hsu, Ne.symm hsu, hx.2.1]
+          · by_cases hvu : v = u
+            · subst v
+              simp [g, hru, Ne.symm hru, hsu, Ne.symm hsu, hx.2.2]
+            · simp [g, hvr, hvs, hvu]
+      · rw [if_neg hx]
+        rcases not_and_or.mp hx with hri | hrest
+        · have hz : g r (x r) = 0 := by simp [g, hri]
+          rw [Finset.prod_eq_zero (Finset.mem_univ r) hz]
+        · rcases not_and_or.mp hrest with hsj | hut
+          · have hz : g s (x s) = 0 := by
+              simp [g, Ne.symm hrs, hsj]
+            rw [Finset.prod_eq_zero (Finset.mem_univ s) hz]
+          · have hz : g u (x u) = 0 := by
+              simp [g, Ne.symm hru, Ne.symm hsu, hut]
+            rw [Finset.prod_eq_zero (Finset.mem_univ u) hz]
+    have hfactor (v : R) :
+        (∑ a, g v a) =
+          if v = r then (S.record r k).matrix p.1 q.1
+          else if v = s then (S.record s k).matrix p.2.1 q.2.1
+          else if v = u then (S.record u k).matrix p.2.2 q.2.2 else 1 := by
+      by_cases hvr : v = r
+      · subst v
+        simp [g, hrs, hru]
+      · by_cases hvs : v = s
+        · subst v
+          simp [g, Ne.symm hrs, hsu]
+        · by_cases hvu : v = u
+          · subst v
+            simp [g, Ne.symm hru, Ne.symm hsu]
+          · have htrace := (S.record v k).trace_one
+            simpa [g, hvr, hvs, hvu, Matrix.trace] using htrace
+    have hprod3 :
+        (∏ v, if v = r then (S.record r k).matrix p.1 q.1
+          else if v = s then (S.record s k).matrix p.2.1 q.2.1
+          else if v = u then (S.record u k).matrix p.2.2 q.2.2 else 1) =
+          (S.record r k).matrix p.1 q.1 *
+            (S.record s k).matrix p.2.1 q.2.1 *
+            (S.record u k).matrix p.2.2 q.2.2 := by
+      let f : R → ℂ := fun v =>
+        if v = r then (S.record r k).matrix p.1 q.1
+        else if v = s then (S.record s k).matrix p.2.1 q.2.1
+        else if v = u then (S.record u k).matrix p.2.2 q.2.2 else 1
+      have hrs_mem : s ∈ Finset.univ.erase r := by simp [Ne.symm hrs]
+      have hru_mem : u ∈ (Finset.univ.erase r).erase s := by
+        simp [Ne.symm hru, Ne.symm hsu]
+      have hrest :
+          ∏ v ∈ (Finset.univ.erase r).erase s, f v =
+            (S.record u k).matrix p.2.2 q.2.2 := by
+        rw [Finset.prod_eq_single u]
+        · simp [f, Ne.symm hru, Ne.symm hsu]
+        · intro v hv hvu
+          have hvs : v ≠ s := (Finset.mem_erase.mp hv).1
+          have hvr : v ≠ r :=
+            (Finset.mem_erase.mp (Finset.mem_erase.mp hv).2).1
+          simp [f, hvr, hvs, hvu]
+        · intro hnot
+          exact (hnot hru_mem).elim
+      rw [← Finset.prod_erase_mul Finset.univ f (Finset.mem_univ r)]
+      rw [← Finset.prod_erase_mul (Finset.univ.erase r) f hrs_mem]
+      have hfr : f r = (S.record r k).matrix p.1 q.1 := by
+        simp [f, hrs, hru]
+      have hfs : f s = (S.record s k).matrix p.2.1 q.2.1 := by
+        simp [f, Ne.symm hrs, hsu]
+      rw [hfr, hfs, hrest]
+      ring
+    calc
+      (∑ x : R → ι,
+          if x r = p.1 ∧ x s = p.2.1 ∧ x u = p.2.2 then
+            finiteSpectrumBroadcastGlobalMatrix S
+              (k, x)
+              (k, Function.update
+                (Function.update (Function.update x r q.1) s q.2.1) u q.2.2)
+          else 0) =
+        (S.weight k : ℂ) *
+          ∑ x : R → ι,
+            if x r = p.1 ∧ x s = p.2.1 ∧ x u = p.2.2 then
+              ∏ v, (S.record v k).matrix (x v)
+                (Function.update
+                  (Function.update (Function.update x r q.1) s q.2.1) u q.2.2 v)
+            else 0 := by
+              simp only [finiteSpectrumBroadcastGlobalMatrix]
+              calc
+                _ = ∑ x : R → ι,
+                    (S.weight k : ℂ) *
+                      (if x r = p.1 ∧ x s = p.2.1 ∧ x u = p.2.2 then
+                        ∏ v, (S.record v k).matrix (x v)
+                          (Function.update
+                            (Function.update (Function.update x r q.1) s q.2.1) u q.2.2 v)
+                       else 0) := by
+                         apply Finset.sum_congr rfl
+                         intro x hx
+                         by_cases hcond : x r = p.1 ∧ x s = p.2.1 ∧ x u = p.2.2 <;>
+                           simp [hcond]
+                _ = _ := by rw [Finset.mul_sum]
+      _ = (S.weight k : ℂ) *
+          ∑ x : R → ι, ∏ v, g v (x v) := by
+            congr 1
+            apply Finset.sum_congr rfl
+            intro x hx
+            exact hprod x
+      _ = (S.weight k : ℂ) * ∏ v, ∑ a, g v a := by
+            congr 1
+            exact (Fintype.prod_sum (f := fun v a => g v a)).symm
+      _ = (S.weight k : ℂ) *
+          ((S.record r k).matrix p.1 q.1 *
+            (S.record s k).matrix p.2.1 q.2.1 *
+            (S.record u k).matrix p.2.2 q.2.2) := by
+              congr 1
+              rw [Finset.prod_congr rfl (fun v _ => hfactor v)]
+              rw [hprod3]
+  calc
+    (∑ k, ∑ x : R → ι,
+        if x r = p.1 ∧ x s = p.2.1 ∧ x u = p.2.2 then
+          finiteSpectrumBroadcastGlobalMatrix S
+            (k, x)
+            (k, Function.update
+              (Function.update (Function.update x r q.1) s q.2.1) u q.2.2)
+        else 0) =
+      ∑ k, (S.weight k : ℂ) *
+        ((S.record r k).matrix p.1 q.1 *
+          (S.record s k).matrix p.2.1 q.2.1 *
+          (S.record u k).matrix p.2.2 q.2.2) := by
+            apply Finset.sum_congr rfl
+            intro k hk
+            exact hinner k
+    _ = (∑ k, (S.weight k : ℂ) •
+        (fun p q =>
+          (S.record r k).matrix p.1 q.1 *
+          (S.record s k).matrix p.2.1 q.2.1 *
+          (S.record u k).matrix p.2.2 q.2.2)) p q := by
+            simp [Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
+
 end
 
 end CRPCRD
