@@ -4001,6 +4001,7 @@ theorem finiteGeneralKrausInstrumentCompose_nineStage_effect_joint_coarse_graini
 
 
 
+set_option maxHeartbeats 800000 in
 /-- Nine-stage joint-event probability law for finite Kraus
 instruments. For arbitrary finite event sets at all nine stages, the
 joint probability is the Born trace pairing of the input density
@@ -4063,10 +4064,65 @@ theorem finiteGeneralKrausInstrumentCompose_nineStage_joint_event_probability_eq
                     (finiteGeneralKrausInstrumentSelectiveHeisenbergApply T
                       q.1.2
                       (finiteGeneralKrausInstrumentSelectiveHeisenbergApply U
-                        q.2 (∑ a ∈ r, finiteGeneralKrausInstrumentEffect V a)))))))))).re := by
+                        q.2 (∑ a ∈ r, finiteGeneralKrausInstrumentEffect V a))))))))))).re := by
   classical
   have h :=
     finiteGeneralKrausInstrumentCompose_eightStage_joint_event_probability_eq_effectTrace
       (finiteGeneralKrausInstrumentCompose M N) P Q R S T U V
       (s ×ˢ t) u v w x y z r state
-  simpa only [finiteGeneralKrausInstrumentSelectiveHeisenbergApply_compose] using h
+  have hsum :
+      (∑ q ∈ (((((((s ×ˢ t) ×ˢ u) ×ˢ v) ×ˢ w) ×ˢ x) ×ˢ y) ×ˢ z),
+        finiteGeneralKrausInstrumentSelectiveHeisenbergApply M
+          q.1.1.1.1.1.1.1
+          (finiteGeneralKrausInstrumentSelectiveHeisenbergApply N
+            q.1.1.1.1.1.1.2
+            (finiteGeneralKrausInstrumentSelectiveHeisenbergApply P
+              q.1.1.1.1.1.2
+              (finiteGeneralKrausInstrumentSelectiveHeisenbergApply Q
+                q.1.1.1.1.2
+                (finiteGeneralKrausInstrumentSelectiveHeisenbergApply R
+                  q.1.1.1.2
+                  (finiteGeneralKrausInstrumentSelectiveHeisenbergApply S
+                    q.1.1.2
+                    (finiteGeneralKrausInstrumentSelectiveHeisenbergApply T
+                      q.1.2
+                      (finiteGeneralKrausInstrumentSelectiveHeisenbergApply U
+                        q.2 (∑ a ∈ r,
+                          finiteGeneralKrausInstrumentEffect V a))))))))) =
+      ∑ q ∈ (((((((s ×ˢ t) ×ˢ u) ×ˢ v) ×ˢ w) ×ˢ x) ×ˢ y) ×ˢ z),
+        finiteGeneralKrausInstrumentSelectiveHeisenbergApply
+          (finiteGeneralKrausInstrumentCompose M N)
+          q.1.1.1.1.1.1
+          (finiteGeneralKrausInstrumentSelectiveHeisenbergApply P
+            q.1.1.1.1.1.2
+            (finiteGeneralKrausInstrumentSelectiveHeisenbergApply Q
+              q.1.1.1.1.2
+              (finiteGeneralKrausInstrumentSelectiveHeisenbergApply R
+                q.1.1.1.2
+                (finiteGeneralKrausInstrumentSelectiveHeisenbergApply S
+                  q.1.1.2
+                  (finiteGeneralKrausInstrumentSelectiveHeisenbergApply T
+                    q.1.2
+                    (finiteGeneralKrausInstrumentSelectiveHeisenbergApply U
+                      q.2 (∑ a ∈ r,
+                        finiteGeneralKrausInstrumentEffect V a))))))) := by
+    apply Finset.sum_congr rfl
+    intro q hq
+    have hcomp := finiteGeneralKrausInstrumentSelectiveHeisenbergApply_compose
+      M N q.1.1.1.1.1.1.1 q.1.1.1.1.1.1.2
+      (finiteGeneralKrausInstrumentSelectiveHeisenbergApply P
+        q.1.1.1.1.1.2
+        (finiteGeneralKrausInstrumentSelectiveHeisenbergApply Q
+          q.1.1.1.1.2
+          (finiteGeneralKrausInstrumentSelectiveHeisenbergApply R
+            q.1.1.1.2
+            (finiteGeneralKrausInstrumentSelectiveHeisenbergApply S
+              q.1.1.2
+              (finiteGeneralKrausInstrumentSelectiveHeisenbergApply T
+                q.1.2
+                (finiteGeneralKrausInstrumentSelectiveHeisenbergApply U
+                  q.2 (∑ a ∈ r,
+                    finiteGeneralKrausInstrumentEffect V a)))))))
+    simpa using hcomp.symm
+  rw [hsum]
+  exact h
