@@ -1,3 +1,31 @@
+## 有限 pointer commutant の片側逆行列への保存 (2026-12-27)
+
+Added `finitePointerMatrix_commutes_with_right_inverse` to
+`CRPCRD/FinitePointerCommutant.lean`. In finite square complex
+matrix dimension, a single identity `H * R = 1` implies
+`R * H = 1`; consequently, any matrix commuting with H also
+commutes with this one-sidedly supplied inverse R. This removes a
+redundant inverse premise from the previous two-sided result.
+
+**Assumptions:** a finite coordinate type; arbitrary complex square
+matrices P, H, and R; P * H = H * P; and only H * R = 1. No
+separate R * H = 1 premise, normality, self-adjointness, positivity,
+or spectral nondegeneracy is assumed.
+
+**Duplicate check:** grepped the complete current
+`FinitePointerCommutant.lean` source for the proposed declaration
+name; it was absent. GitHub exact-name search returned no matches.
+The existing `finitePointerMatrix_commutes_with_two_sided_inverse`
+requires both inverse identities and therefore does not state this
+weaker-premise result. The theorem is inside `namespace CRPCRD`,
+after the two-sided inverse theorem it invokes.
+
+**UNVERIFIED:** code commit `c6f967f` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限 pointer commutant の二側逆行列への保存 (2026-12-27)
 
 Added `finitePointerMatrix_commutes_with_two_sided_inverse` to
