@@ -15813,8 +15813,38 @@ theorem and all referenced declarations, inside `namespace CRPCRD`
 and the existing noncomputable section, outside all existing proofs.
 All additional outcome and Kraus type instances are explicit.
 
-**UNVERIFIED:** code commit
-`6ec949baf769ed263a7722cbdd82cd97e163464e` is pushed to `main`.
+**VERIFIED:** Muse confirmed that commit
+`834c356` builds successfully: target module
+`CRPCRD.FiniteGeneralKrausInstrument` exited 0 with zero errors,
+and the full-repository build succeeded. The theorem code is from
+commit `6ec949baf769ed263a7722cbdd82cd97e163464e`.
+No GitHub Actions were run.
+
+
+## 有限 weighted graph の edgewise Dirichlet energy 比較定理 (2026-12-28)
+
+Added `finiteWeightedGraphP123Laplacian_edgewise_energy_comparison` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. It proves a
+two-sided energy comparison for an arbitrary nonnegative,
+edge-dependent threshold profile dominated pointwise by the graph
+couplings: the threshold-weighted edge energy is nonnegative and
+is bounded above by the graph Dirichlet energy. This gives a usable
+nonuniform edgewise comparison estimate from the exact defect law.
+
+**Assumptions:** finite vertex type `Fin n`; the existing finite
+symmetric weighted graph; arbitrary real field `x`; a threshold
+`c : Fin n → Fin n → ℝ` with `0 ≤ c i j` and
+`c i j ≤ G.kappa i j` for every ordered edge. No mean-zero,
+connectedness, or strict-positivity assumption is required.
+
+**Duplicate check:** exact-name GitHub search returned no matches.
+Semantic inspection found the exact edgewise defect identity and
+scalar-threshold comparison results, but no two-sided energy
+comparison for an arbitrary nonnegative edge-dependent lower profile.
+The theorem is appended after
+`finiteWeightedGraphP123Laplacian_edgewise_defect_identity`, inside
+`namespace CRPCRD`, outside all existing proof blocks.
+
+**UNVERIFIED:** source and audit commits are pushed to `main`.
 Muse's Lean 4.19.0 target-module and full-repository builds are
 pending. No local build or GitHub Actions were run.
-
