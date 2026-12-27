@@ -618,17 +618,11 @@ theorem finiteGeneralPartialTraceRight_local_lifts_commute
         finiteGeneralPartialTraceRight_discardedLift (A := A) (D := D) U =
       finiteGeneralPartialTraceRight_discardedLift (A := A) (D := D) U *
         finiteGeneralPartialTraceRight_lift (A := A) (D := D) L := by
-  ext p q
+  ext ⟨a, u⟩ ⟨b, v⟩
   simp only [Matrix.mul_apply, finiteGeneralPartialTraceRight_lift,
-    finiteGeneralPartialTraceRight_discardedLift]
-  by_cases hA : p.1 = q.1
-  · by_cases hD : p.2 = q.2
-    · simp [hA, hD]
-      ring
-    · simp [hA, hD]
-  · by_cases hD : p.2 = q.2
-    · simp [hA, hD]
-    · simp [hA, hD]
+    finiteGeneralPartialTraceRight_discardedLift, Fintype.sum_prod_type]
+  simp
+  ring
 
 
 /-- The finite partial trace is a bimodule map for operators acting
