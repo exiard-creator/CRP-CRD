@@ -16780,8 +16780,9 @@ dependencies, inside `namespace CRPCRD` and the existing
 noncomputable section, outside all existing proof blocks. All
 finite index instances are explicit.
 
-**UNVERIFIED:** implementation commit
-`2bb577331c62810a5f250f48c8bfabf889391eaa` and this audit update
-are pushed to `main`. Muse's Lean 4.19.0 target-module and
-full-repository builds are pending. No local build or GitHub
-Actions were run.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed that corrected source commit
+`f7e63eac964610b24ad779536e9dadf3f0014a87` builds successfully:
+target module `CRPCRD.FiniteGeneralPartialTrace` exited 0 with zero
+errors, and the full-repository build succeeded. The correction
+adds the missing closing parenthesis in the first `calc` step.
+No GitHub Actions were run.
