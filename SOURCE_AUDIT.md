@@ -49,9 +49,11 @@ returned no equivalent declaration. The theorem is inside
 `namespace CRPCRD`, after the partial-trace lift and local
 expectation identity on which its proof depends.
 
-**UNVERIFIED:** proof corrected per Muse's verified instructions; latest code commit `0998d85` is pushed to `main`.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
-builds are pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed audit commit `0ab1548`:
+`CRPCRD.FiniteGeneralPartialTrace` passed with exit 0 and zero
+errors, and the full repository build succeeded. This verifies
+corrected code commit `0998d85`; the theorem statement and
+assumptions are unchanged.
 
 ---
 
