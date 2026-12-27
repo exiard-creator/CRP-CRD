@@ -1329,6 +1329,37 @@ theorem finiteGeneralPartialTraceRight_discardedKraus_observable_trace_defect
           congr 1
           simp [Matrix.mul_assoc]
 
+
+/-- A trace-preserving operation on the discarded subsystem disappears
+from the reduced description, leaving precisely the retained-system
+Kraus operation. This is the channel-level compatibility law between
+discarding a subsystem and applying independent local operations.
+
+**Assumptions:** finite retained and discarded coordinate types and
+finite Kraus-index types E and F; arbitrary complex retained Kraus
+operators K and discarded Kraus operators V; an arbitrary complex
+joint input matrix M; and trace preservation of the discarded
+operation, expressed by `∑ f, (V f)ᴴ * V f = 1`. No positivity,
+Hermiticity, or normalization assumption on M is required. -/
+theorem finiteGeneralPartialTraceRight_bipartiteKraus_tracePreserving_discarded_reduces_to_retainedKraus
+    {E F : Type*} [Fintype E] [DecidableEq E]
+    [Fintype F] [DecidableEq F]
+    (K : E → Matrix A A ℂ)
+    (V : F → Matrix D D ℂ)
+    (M : Matrix (A × D) (A × D) ℂ)
+    (hV : ∑ f, (V f)ᴴ * V f = 1) :
+    finiteGeneralPartialTraceRight
+      (∑ e, finiteGeneralPartialTraceRight_lift (A := A) (D := D) (K e) *
+        (∑ f, finiteGeneralPartialTraceRight_discardedLift
+          (A := A) (D := D) (V f) * M *
+          (finiteGeneralPartialTraceRight_discardedLift
+            (A := A) (D := D) (V f))ᴴ) *
+        (finiteGeneralPartialTraceRight_lift (A := A) (D := D) (K e))ᴴ) =
+      ∑ e, K e * finiteGeneralPartialTraceRight M * (K e)ᴴ := by
+  rw [finiteGeneralPartialTraceRight_bipartiteKraus_compose]
+  simp [hV, finiteGeneralPartialTraceRight_discardedLift,
+    Matrix.one_apply]
+
 end
 
 end CRPCRD
