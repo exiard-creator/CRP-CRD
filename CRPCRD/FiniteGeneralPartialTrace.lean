@@ -627,6 +627,55 @@ theorem finiteGeneralPartialTraceRight_bimodule
   rw [Finset.sum_comm]
 
 
+ /-- A finite Kraus operation acting only on the retained subsystem
+commutes with taking the partial trace over the discarded subsystem.
+Thus the reduced output is obtained by applying the same Kraus family
+directly to the reduced input.
+
+**Assumptions:** finite retained, discarded, and Kraus-index types;
+an arbitrary family of complex Kraus matrices on the retained
+subsystem; and an arbitrary complex joint matrix. No Kraus
+completeness, positivity, Hermiticity, or trace-normalization
+assumption is required. -/
+theorem finiteGeneralPartialTraceRight_retainedKraus_intertwines
+    {E : Type*} [Fintype E] [DecidableEq E]
+    (K : E → Matrix A A ℂ)
+    (M : Matrix (A × D) (A × D) ℂ) :
+    finiteGeneralPartialTraceRight
+        (∑ e, finiteGeneralPartialTraceRight_lift (A := A) (D := D) (K e) *
+          M *
+          (finiteGeneralPartialTraceRight_lift (A := A) (D := D) (K e))ᴴ) =
+      ∑ e, K e * finiteGeneralPartialTraceRight M * (K e)ᴴ := by
+  classical
+  have hlift_star (L : Matrix A A ℂ) :
+      finiteGeneralPartialTraceRight_lift (A := A) (D := D) Lᴴ =
+        (finiteGeneralPartialTraceRight_lift (A := A) (D := D) L)ᴴ := by
+    ext p q
+    by_cases hpq : p.2 = q.2
+    · simp [finiteGeneralPartialTraceRight_lift, hpq,
+        Matrix.conjTranspose_apply]
+    · simp [finiteGeneralPartialTraceRight_lift, hpq,
+        Ne.symm hpq, Matrix.conjTranspose_apply]
+  calc
+    finiteGeneralPartialTraceRight
+        (∑ e, finiteGeneralPartialTraceRight_lift (A := A) (D := D) (K e) *
+          M *
+          (finiteGeneralPartialTraceRight_lift (A := A) (D := D) (K e))ᴴ) =
+      ∑ e, finiteGeneralPartialTraceRight
+        (finiteGeneralPartialTraceRight_lift (A := A) (D := D) (K e) *
+          M *
+          (finiteGeneralPartialTraceRight_lift (A := A) (D := D) (K e))ᴴ) := by
+            ext a b
+            simp only [finiteGeneralPartialTraceRight, Matrix.sum_apply]
+            exact Finset.sum_comm
+    _ = ∑ e, K e * finiteGeneralPartialTraceRight M * (K e)ᴴ := by
+          apply Finset.sum_congr rfl
+          intro e he
+          rw [← hlift_star]
+          exact finiteGeneralPartialTraceRight_bimodule
+            (A := A) (D := D) (K e) ((K e)ᴴ) M
+
+
 /-- The reduced state reproduces every expectation value of an
 observable acting only on the retained factor. Equivalently, measuring
 L on the retained subsystem before discarding D gives the same
