@@ -14887,3 +14887,34 @@ section, immediately after the associativity theorem it complements.
 `29cb4bac11fc51a8e43a78260d1e509017554976`. Muse's Lean 4.19.0 / Mathlib 4.19.0
 target-module and full-repository builds are pending. No local build
 or GitHub Actions were run.
+
+
+## 保持部分系への二段階有限 Kraus 操作の合成則 (2026-12-27)
+
+Added `finiteGeneralPartialTraceRight_retainedKraus_sequential_compose` to
+`CRPCRD/FiniteGeneralPartialTrace.lean`. Two successive Kraus
+operations on the retained subsystem, with V acting before W, are
+equivalent to the flattened product family `(j,i) ↦ W j * V i`.
+The same identity shows that the sequential retained operation may
+be performed directly on the reduced matrix after discarding D.
+
+**Assumptions:** finite coordinate types A and D; finite Kraus-index
+types E and F; arbitrary complex matrices V and W; and an arbitrary
+complex joint input M. No Kraus completeness, positivity,
+Hermiticity, or trace normalization is assumed.
+
+**Duplicate check:** inspected the current declarations in
+`FiniteGeneralPartialTrace.lean` and searched GitHub for the exact
+proposed name; no match was found. The existing
+`finiteGeneralPartialTraceRight_retainedKraus_intertwines` handles
+one retained Kraus family, while the existing sequential composition
+laws concern the discarded factor. This theorem adds the missing
+two-stage retained-side composition and its compatibility with
+partial trace. It is inside `namespace CRPCRD` and the existing
+noncomputable section, immediately after the retained-Kraus
+intertwining theorem it extends.
+
+**UNVERIFIED:** code commit `c90045e6c338c0abbc15618719db39cb30b76e2c` is pushed to
+`main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and
+full-repository builds are pending. No local build or GitHub Actions
+were run.
