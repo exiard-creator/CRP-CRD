@@ -16845,3 +16845,12 @@ probability theorem's statement and sole nonemptiness hypothesis
 **UNVERIFIED:** corrected source is pushed to `main`; Muse's
 Lean 4.19.0 target-module and full-repository builds are pending.
 No `error/error.md` changes and no GitHub Actions were used.
+
+
+**Follow-up API correction:** final inspection of the pushed source
+showed that the compactness invocation still carried the obsolete
+scalar argument even though the membership type had been corrected.
+It is now consistently written as
+`isCompact_stdSimplex (Fin n)`, matching the index-type-only
+standard-simplex API. This is part of the same unverified correction
+round; the theorem statement and assumptions remain unchanged.
