@@ -21,7 +21,7 @@ returned no equivalent declaration. The theorem is inside
 `namespace CRPCRD`, after the partial-trace lift and local
 expectation identity on which its proof depends.
 
-**UNVERIFIED:** corrected code commit `883ae8b` is pushed to `main`.
+**UNVERIFIED:** proof corrected per Muse's verified instructions; latest code commit `0998d85` is pushed to `main`.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
 builds are pending. No local build or GitHub Actions were run.
 
