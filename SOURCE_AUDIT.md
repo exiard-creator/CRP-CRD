@@ -1,3 +1,42 @@
+## 有限グラフ Schrödinger resolvent のポテンシャル摂動に対する L∞ 安定性 (2026-12-27)
+
+Added
+`finiteWeightedGraphP123Schrodinger_resolvent_two_potential_linf_stability`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. If the two
+resolvent problems have the same source, shift, and edge couplings,
+and the potential difference is uniformly bounded by δ while the
+second solution is uniformly bounded by B, then the solution
+difference is pointwise bounded by δB/μ. This is a quantitative
+sup-norm perturbation estimate, complementing the preceding L²
+estimate.
+
+**Assumptions:** finite vertex type; identical edge-coupling
+coefficients; the first graph's symmetric nonnegative weights;
+μ > 0 and μ ≤ c + G.potential i at every vertex; δ,B ≥ 0;
+the uniform bounds |W.potential i - G.potential i| ≤ δ and
+|y i| ≤ B; and both coordinatewise resolvent equations with common
+source and shift. No connectedness, positive lower edge-weight
+bound, or positivity condition on the second potential is required.
+The theorem is conditional on the displayed solutions.
+
+**Duplicate check:** inspected the full current
+`FiniteGraphSchrodingerPropagation.lean`, searched the exact
+proposed name (no match), and searched semantic variants for
+finite weighted-graph Schrödinger resolvent L∞ potential
+perturbation estimates. The existing pointwise absolute bound is
+for one solution with a bounded source; the prior two-potential
+result is an L² estimate. No theorem combines the two-potential
+perturbation with uniform potential/solution bounds to give this
+pointwise sup-norm estimate.
+
+**UNVERIFIED:** code commit `0c84fcf` (proof binder-order
+correction after initial commit `459ea88`) and this audit entry
+are pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module
+and full repository builds are pending. No local build or GitHub
+Actions were run.
+
+---
+
 ## 有限グラフ Schrödinger resolvent のポテンシャル摂動に対する L² 安定性 (2026-12-27)
 
 Added
@@ -26,10 +65,10 @@ perturbations at a fixed potential, shift perturbations, and the
 two-potential cross-pairing identity, but none gives this norm bound
 for a common source and changing potential.
 
-**UNVERIFIED:** code commit `4678041` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
-full repository builds are pending. No local build or GitHub Actions
-were run.
+**VERIFIED:** Muse confirmed audit commit `f7440d9`:
+`CRPCRD.FiniteGraphSchrodingerPropagation` passed with exit 0
+and zero errors, and the full repository build succeeded. The
+theorem statement and assumptions are unchanged.
 
 ---
 
