@@ -3096,7 +3096,6 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_shift_stability_bound
             finiteWeightedGraphP123LaplacianAction G y i)) +
           (d - c) * y i by ring]
     rw [hx i, hy i]
-    ring
   exact finiteWeightedGraphP123Schrodinger_resolvent_l2_bound
     G c μ hμ hcoercive
     (fun i => x i - y i)
