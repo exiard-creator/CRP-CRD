@@ -1,3 +1,29 @@
+## 有限部分トレース Kraus 演算子族の完全性関係 (2026-12-27)
+
+Added `finiteGeneralPartialTraceRight_kraus_completeness` to
+`CRPCRD/FiniteGeneralPartialTrace.lean`. It proves the operator
+identity `∑ z, K_zᴴ * K_z = 1` for the finite slice Kraus family.
+Together with the explicit Kraus-sum representation, this supplies
+the normalization condition of the partial-trace Kraus channel and
+makes its trace-preserving structure explicit at the operator level.
+
+**Assumptions:** finite retained and discarded coordinate types.
+No positivity, Hermiticity, trace normalization, or nonemptiness
+assumption on a state or input matrix is required.
+
+**Duplicate check:** inspected the complete current
+`FiniteGeneralPartialTrace.lean` and grepped for the proposed
+declaration and the Kraus completeness identity; neither was present.
+GitHub exact-name and semantic searches returned no equivalent
+declaration. The theorem is inside `namespace CRPCRD`, after the
+Kraus-operator definition it uses.
+
+**UNVERIFIED:** code commit `95039fa` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限部分トレースの明示的な Kraus 和表示 (2026-12-27)
 
 Added `finiteGeneralPartialTraceRight_krausOperator` and
