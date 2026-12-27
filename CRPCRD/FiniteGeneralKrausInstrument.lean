@@ -151,6 +151,42 @@ theorem finiteGeneralKrausInstrumentHeisenbergAmplification_posSemidef
       (finiteGeneralKrausInstrumentHeisenbergAmplification M Y) := by
   classical
   unfold finiteGeneralKrausInstrumentHeisenbergAmplification
+  have hinner (k : κ) :
+      Matrix.PosSemidef
+        (∑ a,
+          (((M.operators k a)ᴴ) ⊗ₖ (1 : Matrix β β ℂ)) * Y *
+            (((M.operators k a)ᴴ) ⊗ₖ (1 : Matrix β β ℂ))ᴴ) := by
+    have hsum : ∀ s : Finset α,
+        Matrix.PosSemidef
+          (∑ a in s,
+            (((M.operators k a)ᴴ) ⊗ₖ (1 : Matrix β β ℂ)) * Y *
+              (((M.operators k a)ᴴ) ⊗ₖ (1 : Matrix β β ℂ))ᴴ) := by
+      intro s
+      induction s using Finset.induction_on with
+      | empty =>
+          simp
+          exact Matrix.PosSemidef.zero
+      | @insert a s ha ih =>
+          rw [Finset.sum_insert ha]
+          exact (hY.mul_mul_conjTranspose_same
+            ((M.operators k a)ᴴ ⊗ₖ (1 : Matrix β β ℂ))).add ih
+    exact hsum Finset.univ
+  have hsum : ∀ s : Finset κ,
+      Matrix.PosSemidef
+        (∑ k in s, ∑ a,
+          (((M.operators k a)ᴴ) ⊗ₖ (1 : Matrix β β ℂ)) * Y *
+            (((M.operators k a)ᴴ) ⊗ₖ (1 : Matrix β β ℂ))ᴴ) := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty =>
+        simp
+        exact Matrix.PosSemidef.zero
+    | @insert k s hk ih =>
+        rw [Finset.sum_insert hk]
+        exact (hinner k).add ih
+  exact hsum Finset.univ
+
+
 /-- The selective Heisenberg-picture operation for one outcome,
 amplified by the identity on an arbitrary finite ancilla. It sums
 only over the Kraus indices belonging to the selected outcome. -/
@@ -194,41 +230,6 @@ theorem finiteGeneralKrausInstrumentSelectiveHeisenbergAmplification_posSemidef
         rw [Finset.sum_insert ha]
         exact (hY.mul_mul_conjTranspose_same
           ((M.operators k a)ᴴ ⊗ₖ (1 : Matrix β β ℂ))).add ih
-  exact hsum Finset.univ
-
-  have hinner (k : κ) :
-      Matrix.PosSemidef
-        (∑ a,
-          (((M.operators k a)ᴴ) ⊗ₖ (1 : Matrix β β ℂ)) * Y *
-            (((M.operators k a)ᴴ) ⊗ₖ (1 : Matrix β β ℂ))ᴴ) := by
-    have hsum : ∀ s : Finset α,
-        Matrix.PosSemidef
-          (∑ a in s,
-            (((M.operators k a)ᴴ) ⊗ₖ (1 : Matrix β β ℂ)) * Y *
-              (((M.operators k a)ᴴ) ⊗ₖ (1 : Matrix β β ℂ))ᴴ) := by
-      intro s
-      induction s using Finset.induction_on with
-      | empty =>
-          simp
-          exact Matrix.PosSemidef.zero
-      | @insert a s ha ih =>
-          rw [Finset.sum_insert ha]
-          exact (hY.mul_mul_conjTranspose_same
-            ((M.operators k a)ᴴ ⊗ₖ (1 : Matrix β β ℂ))).add ih
-    exact hsum Finset.univ
-  have hsum : ∀ s : Finset κ,
-      Matrix.PosSemidef
-        (∑ k in s, ∑ a,
-          (((M.operators k a)ᴴ) ⊗ₖ (1 : Matrix β β ℂ)) * Y *
-            (((M.operators k a)ᴴ) ⊗ₖ (1 : Matrix β β ℂ))ᴴ) := by
-    intro s
-    induction s using Finset.induction_on with
-    | empty =>
-        simp
-        exact Matrix.PosSemidef.zero
-    | @insert k s hk ih =>
-        rw [Finset.sum_insert hk]
-        exact (hinner k).add ih
   exact hsum Finset.univ
 
 
