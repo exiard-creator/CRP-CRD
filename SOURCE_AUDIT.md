@@ -22,10 +22,10 @@ search returned zero matches. Semantic search found the existing
 source-only L² difference bound and same-source two-potential L²
 stability theorem, but no joint source/potential L² estimate.
 
-**UNVERIFIED:** code commit `17a4b6b`
-and this audit entry are pushed to `main`. Muse's Lean 4.19.0 /
-Mathlib 4.19.0 module and full repository builds are pending.
-No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed code commit `65b272f`:
+`CRPCRD.FiniteGraphSchrodingerPropagation` passed with exit 0
+and zero errors, and the full repository build succeeded. The
+theorem statement and assumptions are unchanged.
 
 ---
 
@@ -11717,3 +11717,34 @@ bound.
 zero errors, and the full repository build succeeded. The theorem
 in code commit `a04d822` is included in the tested revision; its
 statement and assumptions are unchanged.
+
+
+## 有限不変確率状態の support の正遷移に対する閉性 (2026-12-27)
+
+Added
+`finiteStochasticKernel_invariantProbability_support_closed`
+to `CRPCRD/FiniteStochasticEvolution.lean`. It proves that if
+a source state has positive invariant mass and a transition from
+that source to a target has positive weight, then the target also
+has positive invariant mass. Thus the support of an invariant
+probability state is forward-closed under positive transitions.
+
+**Assumptions:** finite state space `Fin n`; a nonnegative
+column-stochastic kernel; an invariant finite probability state;
+and one positive-mass source with a positive transition to the
+target. No irreducibility, reversibility, aperiodicity, or global
+positivity assumption is required. The result is finite and
+discrete-time only.
+
+**Duplicate check:** inspected the complete current
+`FiniteStochasticEvolution.lean` source and grepped for the exact
+proposed declaration; no match existed. Exact-name GitHub search
+also returned no match. The existing
+`finiteStochasticKernel_invariantProbability_positive_has_positive_predecessor`
+proves an incoming positive predecessor exists for each positive
+target; it does not prove this forward-closure implication for a
+specified positive source and transition.
+
+**UNVERIFIED:** code commit `db0a5e6` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
