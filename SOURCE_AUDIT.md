@@ -1,3 +1,47 @@
+## Proposition 24.1 — finite Boolean-grid transverse shear creation (2026-12-28)
+
+Added two declarations to
+`CRPCRD/FiniteTheorem24_1DiscreteShear.lean`:
+
+- `finiteShearSeedDensity_zeroPhaseFlow_zero_shear` proves that the
+  explicit density profile depending only on the first Boolean
+  coordinate has zero density/phase shear under the zero phase-flow
+  field.
+- `finiteShearPotentialPhaseUpdate_generates_nonzero_shear` proves
+  that the explicit second-coordinate potential-gradient update
+  produces a nonzero third shear component at
+  `(false,false,false)), with exact value (-\lambda) for
+  every nonzero real update coefficient \(\lambda\).
+
+**Assumptions:** the finite periodic grid
+`Bool × Bool × Bool`; the stated first-coordinate density profile;
+the stated second-coordinate potential; and a nonzero real update
+coefficient. The update is explicitly defined as
+`-λ * finiteShearGradient V`.
+
+**Duplicate check:** inspected the complete current
+`FiniteTheorem24_1DiscreteShear.lean` and its package module
+`FiniteTheorem24_1DiscretePackage.lean`, and searched for the exact
+new declaration names and semantic variants. The existing code proves
+the static finite curl/shear decomposition and the phase-flow curl
+identity, but contains no finite dynamic zero-shear-to-nonzero-shear
+witness. No duplicate was found.
+
+**Scope boundary:** this is a finite kinematic example on a periodic
+Boolean grid. The potential-gradient phase update is an explicit
+algebraic update rule; it is not derived from a discrete Schrödinger
+equation. This does not prove the paper's continuum Gaussian example,
+the continuous time-derivative formula, or a continuum limit. It
+does not change any paper theorem statement or add assumptions to
+one.
+
+**UNVERIFIED:** source commit
+`53403cbcdf29e859823bab044e3e37d40388818b` adds the declarations.
+Muse's Lean 4.19.0 target-module and full-repository build are pending.
+No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限 visibility-weighted ray objective の中心二階差分恒等式 (2026-12-28)
 
 Added `finiteVisibilityRayObjective_centered_second_difference` to
