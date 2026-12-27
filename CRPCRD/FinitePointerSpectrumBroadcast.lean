@@ -2074,4 +2074,149 @@ theorem finiteSpectrumBroadcastGlobalMatrix_finiteFragmentJointDiagonal
             intro k hk
             exact hinner k
 
+
+/-- The full reduced matrix on an arbitrary finite selected family of
+spectrum-broadcast fragments, obtained by tracing out the pointer and
+all unselected fragments. The row assignment is fixed on the selected
+fragments, while the column assignment is inserted independently there.
+
+This is a finite matrix partial trace, with the retained tensor
+coordinates represented by functions on the selected subtype. -/
+def finiteSpectrumBroadcastGlobalMatrix_finiteFragmentPartialTrace
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R)
+    (T : Finset R) :
+    Matrix ({r // r ∈ T} → ι) ({r // r ∈ T} → ι) ℂ :=
+  fun p q =>
+    ∑ k, ∑ x : R → ι,
+      if ∀ r : {r // r ∈ T}, x r.1 = p r then
+        finiteSpectrumBroadcastGlobalMatrix S
+          (k, x)
+          (k, fun r => if hr : r ∈ T then q ⟨r, hr⟩ else x r)
+      else 0
+
+/-- For any finite selected set of fragments, the complete reduced
+matrix (including off-diagonal coherences) is the branch-weighted
+mixture of tensor products of the selected conditional record
+density matrices.
+
+**Assumptions:** finite pointer, fragment, and local-coordinate types;
+the normalized nonnegative branch weights and trace-one mixed record
+states packaged in `FiniteSpectrumBroadcastDensityData`; and an
+arbitrary finite selected fragment set. No nonemptiness of the selected
+set, purity, rank-one support, or support-projector completeness is
+required.
+
+**Scope:** this is an exact finite-dimensional partial-trace identity.
+It identifies the retained multi-fragment state as a mixture of
+branchwise tensor-product matrices. It does not assert statistical
+independence after averaging over the shared classical branch, and it
+does not claim an infinite-dimensional result. -/
+theorem finiteSpectrumBroadcastGlobalMatrix_finiteFragmentPartialTrace_eq_tensor_product
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R)
+    (T : Finset R) :
+    finiteSpectrumBroadcastGlobalMatrix_finiteFragmentPartialTrace S T =
+      ∑ k, (S.weight k : ℂ) •
+        (fun p q =>
+          ∏ r : {r // r ∈ T},
+            (S.record r.1 k).matrix (p r) (q r)) := by
+  classical
+  ext p q
+  simp only [finiteSpectrumBroadcastGlobalMatrix_finiteFragmentPartialTrace,
+    finiteSpectrumBroadcastGlobalMatrix, Matrix.sum_apply,
+    Matrix.smul_apply, smul_eq_mul]
+  have hinner (k : K) :
+      (∑ x : R → ι,
+        if ∀ r : {r // r ∈ T}, x r.1 = p r then
+          (S.weight k : ℂ) *
+            ∏ r, (S.record r k).matrix (x r)
+              (if hr : r ∈ T then q ⟨r, hr⟩ else x r)
+        else 0) =
+        (S.weight k : ℂ) *
+          ∏ r : {r // r ∈ T},
+            (S.record r.1 k).matrix (p r) (q r) := by
+    let g : R → ι → ℂ := fun t b =>
+      if ht : t ∈ T then
+        if b = p ⟨t, ht⟩ then
+          (S.record t k).matrix (p ⟨t, ht⟩) (q ⟨t, ht⟩)
+        else 0
+      else (S.record t k).matrix b b
+    have hprod (x : R → ι) :
+        (if ∀ r : {r // r ∈ T}, x r.1 = p r then
+          ∏ r, (S.record r k).matrix (x r)
+            (if hr : r ∈ T then q ⟨r, hr⟩ else x r)
+        else 0) = ∏ r, g r (x r) := by
+      by_cases hx : ∀ r : {r // r ∈ T}, x r.1 = p r
+      · rw [if_pos hx]
+        apply Fintype.prod_congr
+        intro r
+        by_cases hr : r ∈ T
+        · have hxr : x r = p ⟨r, hr⟩ := hx ⟨r, hr⟩
+          simp [g, hr, hxr]
+        · simp [g, hr]
+      · rw [if_neg hx]
+        push_neg at hx
+        obtain ⟨r, hxr⟩ := hx
+        have hz : g r.1 (x r.1) = 0 := by
+          simp [g, r.2, hxr]
+        rw [Finset.prod_eq_zero (Finset.mem_univ r.1) hz]
+    have hfactor (r : R) :
+        (∑ b, g r b) =
+          if hr : r ∈ T then
+            (S.record r k).matrix (p ⟨r, hr⟩) (q ⟨r, hr⟩)
+          else 1 := by
+      by_cases hr : r ∈ T
+      · simp [g, hr]
+      · have htrace := (S.record r k).trace_one
+        simpa [g, hr, Matrix.trace] using htrace
+    calc
+      (∑ x : R → ι,
+          if ∀ r : {r // r ∈ T}, x r.1 = p r then
+            (S.weight k : ℂ) *
+              ∏ r, (S.record r k).matrix (x r)
+                (if hr : r ∈ T then q ⟨r, hr⟩ else x r)
+          else 0) =
+        (S.weight k : ℂ) *
+          ∑ x : R → ι,
+            if ∀ r : {r // r ∈ T}, x r.1 = p r then
+              ∏ r, (S.record r k).matrix (x r)
+                (if hr : r ∈ T then q ⟨r, hr⟩ else x r)
+            else 0 := by
+              rw [Finset.mul_sum]
+              apply Finset.sum_congr rfl
+              intro x hx
+              by_cases hcond : ∀ r : {r // r ∈ T}, x r.1 = p r <;>
+                simp [hcond]
+      _ = (S.weight k : ℂ) * ∑ x : R → ι, ∏ r, g r (x r) := by
+            congr 1
+            apply Finset.sum_congr rfl
+            intro x hx
+            exact hprod x
+      _ = (S.weight k : ℂ) * ∏ r, ∑ b, g r b := by
+            congr 1
+            exact (Fintype.prod_sum (f := fun r b => g r b)).symm
+      _ = (S.weight k : ℂ) *
+          ∏ r : {r // r ∈ T},
+            (S.record r.1 k).matrix (p r) (q r) := by
+              congr 1
+              rw [Fintype.prod_congr]
+              intro r
+              exact hfactor r.1
+  calc
+    (∑ k, ∑ x : R → ι,
+        if ∀ r : {r // r ∈ T}, x r.1 = p r then
+          (S.weight k : ℂ) *
+            ∏ r, (S.record r k).matrix (x r)
+              (if hr : r ∈ T then q ⟨r, hr⟩ else x r)
+        else 0) =
+      ∑ k, (S.weight k : ℂ) *
+        ∏ r : {r // r ∈ T},
+          (S.record r.1 k).matrix (p r) (q r) := by
+            apply Finset.sum_congr rfl
+            intro k hk
+            exact hinner k
+
 end CRPCRD
