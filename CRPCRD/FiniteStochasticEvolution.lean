@@ -3314,8 +3314,11 @@ def finiteStochasticKernelFiniteConvexCombination
             apply Finset.sum_congr rfl
             intro a ha
             rw [← Finset.mul_sum]
-      _ = 1 := by
-            simp [hw_sum, (fun a => (K a).column_sum_one j)]
+      _ = ∑ a, w a * 1 := by
+            apply Finset.sum_congr rfl
+            intro a ha
+            rw [(K a).column_sum_one j]
+      _ = 1 := by simp [hw_sum]
 
 /-- A common invariant probability state remains invariant under any
 finite convex mixture of a finite family of stochastic kernels.
