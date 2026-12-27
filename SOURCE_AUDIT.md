@@ -17,9 +17,13 @@ finite-sum union law. It is inserted immediately after the finite
 event Born-rule theorem, inside `namespace CRPCRD` and the existing
 noncomputable section, outside existing proof blocks.
 
-**UNVERIFIED:** source commit `fc700e956c896aea57eaf7f94927e2a4c44b7b1a` is pushed
-to `main`. Muse's target-module and full-repository builds are
-pending. No GitHub Actions were run.
+**UNVERIFIED:** the initial proof at source commit
+`fc700e956c896aea57eaf7f94927e2a4c44b7b1a` had an extra argument
+in the `Finset.sum_union` application. It was corrected at commit
+`16f9ada5c00a52fbbff9bc02bb1440d74d73695e` to
+`exact Finset.sum_union hst`. The corrected source is pushed to
+`main`; Muse's target-module and full-repository builds are pending.
+No GitHub Actions were run.
 
 ---
 
