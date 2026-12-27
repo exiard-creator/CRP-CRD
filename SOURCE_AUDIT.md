@@ -1,3 +1,32 @@
+## 有限 discarded-subsystem Kraus 効果の重み付き逐次合成則 (2026-12-27)
+
+Added `finiteGeneralPartialTraceRight_discardedKraus_weighted_sequential_compose`
+to `CRPCRD/FiniteGeneralPartialTrace.lean`. For arbitrary finite Kraus
+families V and W and an arbitrary intermediate matrix T, the effect of
+the pairwise-product family `W j * V i`, with T inserted between each
+adjoint and operator, equals the iterated sandwich sum
+`∑ i, V iᴴ * (∑ j, W jᴴ * T * W j) * V i`. Taking T to be identity
+recovers the unweighted sequential-effect identity; nontrivial T
+supports composition with an intervening observable/effect.
+
+**Assumptions:** finite discarded coordinate type and finite index types
+E and F; arbitrary complex matrices V, W, and T. No completeness,
+positivity, Hermiticity, invertibility, or normalization assumption
+is imposed.
+
+**Duplicate check:** exact-name and semantic GitHub searches found no
+matching weighted sequential Kraus identity. The existing
+`finiteGeneralPartialTraceRight_discardedKraus_effect_sequential_compose`
+is the special case T = identity. The new declaration is appended
+inside `namespace CRPCRD`, after the existing sequential composition
+results, and outside all existing proof blocks.
+
+**UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 / Mathlib 4.19.0
+target-module and full-repository builds are pending. No GitHub Actions
+were run.
+
+---
+
 ## 破棄部分系に対する有限 Kraus 操作の部分トレース逐次合成則 (2026-12-27)
 
 Added `finiteGeneralPartialTraceRight_discardedKraus_sequential_compose`
