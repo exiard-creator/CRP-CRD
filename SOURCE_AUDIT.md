@@ -1,3 +1,32 @@
+## 四段階有限 Kraus instrument の条件付き outcome 確率 chain rule (2026-12-28)
+
+Added `finiteGeneralKrausInstrumentSequentialOutcomeProbability_fourStage_chain`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. The joint probability
+of four sequential selected outcomes factors into the first outcome
+probability and the next three conditional probabilities, each
+evaluated on the normalized conditional state from the preceding
+stage. This extends the existing three-stage conditional chain rule.
+
+**Assumptions:** four finite Kraus instruments on the same finite
+system, finite outcome and Kraus-index types, and their built-in
+completeness identities; a finite density input; and strictly
+positive probabilities for the first three selected outcomes on
+their respective preceding conditional states. No positivity
+condition is imposed on the fourth outcome.
+
+**Duplicate check:** exact-name search returned no matches. Semantic
+search found the three-stage chain rule but no four-stage conditional
+factorization. The theorem is appended after the existing chain-rule
+dependencies, inside `namespace CRPCRD` and the existing
+noncomputable section, outside all existing proofs.
+
+**UNVERIFIED:** code commit
+`5afc29d0a385b5612cadb8ae755d51b9aff96ac6` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
+builds are pending. No GitHub Actions were run.
+
+---
+
 ## 四段階有限 Kraus instrument の joint-event 効果 coarse-graining (2026-12-28)
 
 Added `finiteGeneralKrausInstrumentCompose_fourStage_effect_joint_coarse_graining`
@@ -15482,10 +15511,11 @@ The declaration is appended after all referenced results, inside
 `namespace CRPCRD` and the existing noncomputable section, outside
 all existing proofs.
 
-**UNVERIFIED:** code commit
-`916deaaa749b826e3fb7ba72b5842cbe861dfd5d` is pushed to `main`.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
-builds are pending. No GitHub Actions were run.
+**VERIFIED:** Muse confirmed that code commit
+`916deaaa749b826e3fb7ba72b5842cbe861dfd5d` builds successfully:
+target module `CRPCRD.FiniteGeneralKrausInstrument` exited 0 with
+zero errors, and the full repository build also succeeded. No
+GitHub Actions were run.
 
 ---
 
