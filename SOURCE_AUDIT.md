@@ -16873,5 +16873,34 @@ the scalar parameter of `stdSimplex` from the index parameter of
 the scalar type. The theorem statement and sole hypothesis `0 < n`
 are unchanged; this remains a finite/discrete theorem.
 
-**UNVERIFIED:** this API correction is pushed to `main`; Muse target
-module and full builds are pending. `error/error.md` was not changed.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed that source commit `32c5f45` builds successfully: target module `CRPCRD.FiniteStochasticEvolution` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteStochasticKernel_exists_invariantProbability`, including the restored scalar parameter in the Cesàro simplex membership and the index-only compactness invocation. No GitHub Actions were run.
+
+
+---
+
+## 有限確率核における不変確率状態の凸結合閉性 (2026-12-28)
+
+Added `finiteStochasticEvolution_invariant_convexCombination` to
+`CRPCRD/FiniteStochasticEvolution.lean`. For one fixed finite
+column-stochastic kernel, any convex combination of two invariant
+probability states is again invariant. Thus the invariant probability
+states form a convex subset of the finite probability simplex.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel K;
+two finite probability states ρ and σ satisfying
+`finiteStochasticEvolution K ρ = ρ` and
+`finiteStochasticEvolution K σ = σ`; and a real mixing coefficient
+t with `0 ≤ t` and `t ≤ 1`. No irreducibility, uniqueness,
+reversibility, or strictly positive transition weights are assumed.
+
+**Duplicate check:** exact-name and semantic GitHub searches did not
+find this convex-closure theorem. The proof constructs the mixed
+probability state, verifies nonnegativity and unit total mass, and
+uses finite-sum linearity together with the two invariance equations.
+It is appended after all referenced declarations, inside
+`namespace CRPCRD.Omnidirectional`, outside existing proofs.
+
+**UNVERIFIED:** implementation source commit
+`646df3a705fac39deba800c7b1facfe8fb17db39` is pushed to `main`. Muse's
+Lean 4.19.0 target-module and full-repository builds are pending.
+No GitHub Actions were run.
