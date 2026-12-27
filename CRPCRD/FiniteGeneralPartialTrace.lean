@@ -1663,6 +1663,58 @@ theorem finiteGeneralPartialTraceRight_discardedKraus_four_stage_sequential_comp
       (W := fun q : H × G => X q.1 * U q.2)
       M)
 
+
+/-- Four trace-preserving Kraus stages acting only on the discarded
+subsystem are invisible after partial trace, even when an arbitrary
+Kraus operation is applied independently to the retained subsystem.
+The four discarded stages act chronologically as V, W, U, X.
+
+**Assumptions:** finite retained and discarded coordinate types;
+finite Kraus-index types E, F, G, H and J; arbitrary complex
+retained Kraus matrices K and discarded Kraus matrices V, W, U, X;
+an arbitrary complex joint input matrix M; and trace-preserving
+completeness identities for each discarded stage:
+the sums of V†V, W†W, U†U, and X†X are all the identity.
+No positivity, Hermiticity, or trace-normalization assumption on M
+is imposed. -/
+theorem finiteGeneralPartialTraceRight_tracePreserving_fourStage_discardedKraus_commutes_with_retainedKraus
+    {E F G H J : Type*}
+    [Fintype E] [DecidableEq E]
+    [Fintype F] [DecidableEq F]
+    [Fintype G] [DecidableEq G]
+    [Fintype H] [DecidableEq H]
+    [Fintype J] [DecidableEq J]
+    (K : J → Matrix A A ℂ)
+    (V : E → Matrix D D ℂ)
+    (W : F → Matrix D D ℂ)
+    (U : G → Matrix D D ℂ)
+    (X : H → Matrix D D ℂ)
+    (M : Matrix (A × D) (A × D) ℂ)
+    (hV : ∑ i, (V i)ᴴ * V i = 1)
+    (hW : ∑ j, (W j)ᴴ * W j = 1)
+    (hU : ∑ k, (U k)ᴴ * U k = 1)
+    (hX : ∑ h, (X h)ᴴ * X h = 1) :
+    finiteGeneralPartialTraceRight
+      (∑ e, finiteGeneralPartialTraceRight_lift (A := A) (D := D) (K e) *
+        (∑ p : H × (G × (F × E)),
+          finiteGeneralPartialTraceRight_discardedLift (A := A) (D := D)
+              (X p.1 * (U p.2.1 * (W p.2.2.1 * V p.2.2.2))) * M *
+            (finiteGeneralPartialTraceRight_discardedLift (A := A) (D := D)
+              (X p.1 * (U p.2.1 * (W p.2.2.1 * V p.2.2.2)))ᴴ) *
+        (finiteGeneralPartialTraceRight_lift (A := A) (D := D) (K e))ᴴ) =
+    ∑ e, K e * finiteGeneralPartialTraceRight M * (K e)ᴴ := by
+  have hflat :
+      ∑ p : H × (G × (F × E)),
+        (X p.1 * (U p.2.1 * (W p.2.2.1 * V p.2.2.2)))ᴴ *
+          (X p.1 * (U p.2.1 * (W p.2.2.1 * V p.2.2.2))) = 1 := by
+    rw [finiteGeneralPartialTraceRight_discardedKraus_four_stage_weighted_compose
+      (D := D) V W U X (1 : Matrix D D ℂ)]
+    simp [hX, hU, hW, hV]
+  exact finiteGeneralPartialTraceRight_bipartiteKraus_tracePreserving_discarded_reduces_to_retainedKraus
+    (A := A) (D := D) K
+    (fun p : H × (G × (F × E)) =>
+      X p.1 * (U p.2.1 * (W p.2.2.1 * V p.2.2.2))) M hflat
+
 end
 
 end CRPCRD
