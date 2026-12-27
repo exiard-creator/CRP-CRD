@@ -1026,6 +1026,6 @@ theorem finiteProjectiveLudersChannel_output_commutes_with_projectors
       rw [h, horthogonal j k hjne]
       simp
     · simp
-  exact fun k => (hleft).trans hright.symm
+  exact hleft.trans hright.symm
 
 end CRPCRD
