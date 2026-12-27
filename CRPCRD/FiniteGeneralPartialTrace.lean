@@ -1356,9 +1356,19 @@ theorem finiteGeneralPartialTraceRight_bipartiteKraus_tracePreserving_discarded_
             (A := A) (D := D) (V f))ᴴ) *
         (finiteGeneralPartialTraceRight_lift (A := A) (D := D) (K e))ᴴ) =
       ∑ e, K e * finiteGeneralPartialTraceRight M * (K e)ᴴ := by
-  rw [finiteGeneralPartialTraceRight_bipartiteKraus_compose]
-  simp [hV, finiteGeneralPartialTraceRight_discardedLift,
-    Matrix.one_apply]
+  rw [finiteGeneralPartialTraceRight_bipartiteKraus_compose, hV]
+  have hlift_one :
+      finiteGeneralPartialTraceRight_discardedLift (A := A) (D := D)
+          (1 : Matrix D D ℂ) =
+        (1 : Matrix (A × D) (A × D) ℂ) := by
+    ext ⟨a, u⟩ ⟨b, v⟩
+    by_cases hab : a = b
+    · subst b
+      simp [finiteGeneralPartialTraceRight_discardedLift,
+        Matrix.one_apply, Prod.ext_iff]
+    · simp [finiteGeneralPartialTraceRight_discardedLift, hab,
+        Ne.symm hab, Matrix.one_apply, Prod.ext_iff]
+  simp [hlift_one]
 
 end
 
