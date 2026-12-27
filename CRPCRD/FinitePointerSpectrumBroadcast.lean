@@ -1121,6 +1121,129 @@ theorem finiteSpectrumBroadcastGlobalMatrix_fragmentPartialTrace_eq_mixture
   intro k hk
   exact hinner k
 
+
+/-- The joint diagonal marginal of two distinct fragments is the
+classical branch mixture of the products of their conditional
+diagonal distributions. This is the two-fragment correlation law
+obtained after tracing out the pointer and all other fragments.
+
+**Assumptions:** finite branch, fragment, and local coordinate types;
+two distinct retained fragments; nonnegative normalized branch
+weights; and trace-one finite mixed record states. No purity,
+rank-one support, or completeness of support projectors is required.
+The conditional product form is asserted branchwise; correlations
+between the two fragments can still arise through the shared
+classical branch mixture. -/
+theorem finiteSpectrumBroadcastGlobalMatrix_twoFragmentJointDiagonal
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R)
+    (r s : R) (hrs : r ≠ s) (i j : ι) :
+    (∑ k, ∑ x : R → ι,
+      if x r = i ∧ x s = j then
+        finiteSpectrumBroadcastGlobalMatrix S (k, x) (k, x)
+      else 0) =
+      ∑ k, (S.weight k : ℂ) *
+        (S.record r k).matrix i i *
+        (S.record s k).matrix j j := by
+  classical
+  have hinner (k : K) :
+      (∑ x : R → ι,
+        if x r = i ∧ x s = j then
+          finiteSpectrumBroadcastGlobalMatrix S (k, x) (k, x)
+        else 0) =
+        (S.weight k : ℂ) *
+          (S.record r k).matrix i i *
+          (S.record s k).matrix j j := by
+    let g : R → ι → ℂ := fun t a =>
+      if t = r then
+        if a = i then (S.record r k).matrix i i else 0
+      else if t = s then
+        if a = j then (S.record s k).matrix j j else 0
+      else (S.record t k).matrix a a
+    have hprod (x : R → ι) :
+        (if x r = i ∧ x s = j then
+          ∏ t, (S.record t k).matrix (x t) (x t)
+        else 0) = ∏ t, g t (x t) := by
+      by_cases hx : x r = i ∧ x s = j
+      · rw [if_pos hx]
+        apply Fintype.prod_congr
+        intro t
+        by_cases htr : t = r
+        · subst t
+          simp [g, hx.1]
+        · by_cases hts : t = s
+          · subst t
+            simp [g, hts, hrs, hx.2]
+          · simp [g, htr, hts]
+      · rw [if_neg hx]
+        rcases not_and_or.mp hx with hri | hsj
+        · have hz : g r (x r) = 0 := by simp [g, hri]
+          rw [Finset.prod_eq_zero (Finset.mem_univ r) hz]
+        · have hz : g s (x s) = 0 := by
+            simp [g, hrs, hsj]
+          rw [Finset.prod_eq_zero (Finset.mem_univ s) hz]
+    have hfactor (t : R) :
+        (∑ a, g t a) =
+          if t = r then (S.record r k).matrix i i
+          else if t = s then (S.record s k).matrix j j else 1 := by
+      by_cases htr : t = r
+      · subst t
+        simp [g]
+      · by_cases hts : t = s
+        · subst t
+          simp [g, hrs]
+        · have htrace := (S.record t k).trace_one
+          simpa [g, htr, hts, Matrix.trace] using htrace
+    calc
+      (∑ x : R → ι,
+          if x r = i ∧ x s = j then
+            finiteSpectrumBroadcastGlobalMatrix S (k, x) (k, x)
+          else 0) =
+        (S.weight k : ℂ) *
+          ∑ x : R → ι,
+            if x r = i ∧ x s = j then
+              ∏ t, (S.record t k).matrix (x t) (x t)
+            else 0 := by
+              simp only [finiteSpectrumBroadcastGlobalMatrix]
+              rw [← Finset.mul_sum]
+              apply Finset.sum_congr rfl
+              intro x hx
+              by_cases hcond : x r = i ∧ x s = j <;> simp [hcond]
+      _ = (S.weight k : ℂ) *
+          ∑ x : R → ι, ∏ t, g t (x t) := by
+            congr 1
+            apply Finset.sum_congr rfl
+            intro x hx
+            exact hprod x
+      _ = (S.weight k : ℂ) *
+          ∏ t, ∑ a, g t a := by
+            congr 1
+            exact (Fintype.prod_sum
+              (f := fun t a => g t a)).symm
+      _ = (S.weight k : ℂ) *
+          ((S.record r k).matrix i i *
+            (S.record s k).matrix j j) := by
+              congr 1
+              simp [hfactor, hrs]
+      _ = (S.weight k : ℂ) *
+          (S.record r k).matrix i i *
+          (S.record s k).matrix j j := by ring
+  calc
+    (∑ k, ∑ x : R → ι,
+        if x r = i ∧ x s = j then
+          finiteSpectrumBroadcastGlobalMatrix S (k, x) (k, x)
+        else 0) =
+      ∑ k, ((S.weight k : ℂ) *
+        (S.record r k).matrix i i *
+        (S.record s k).matrix j j) := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          exact hinner k
+    _ = ∑ k, (S.weight k : ℂ) *
+        (S.record r k).matrix i i *
+        (S.record s k).matrix j j := rfl
+
 end
 
 end CRPCRD
