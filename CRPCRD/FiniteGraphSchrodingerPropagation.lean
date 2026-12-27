@@ -4049,6 +4049,37 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_green_representation
       simp [hT]
 
 
+
+/-- The Green kernel of a finite weighted-graph Schrödinger
+resolvent has a strictly positive quadratic form on every nonzero
+real source. In particular, the inverse resolvent is positive
+definite, not merely entrywise nonnegative.
+
+**Assumptions:** finite vertex type Fin n; the existing symmetric,
+nonnegative weighted graph and real potential; strict pointwise
+positivity of c + Vᵢ; a supplied Green-column family satisfying
+the point-source resolvent equations; and a nonzero real source.
+No connectedness or uniform positive lower bound on edge weights
+is required. -/
+theorem finiteWeightedGraphP123Schrodinger_greenKernel_quadratic_form_pos
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : ℝ) (hdiag : ∀ i : Fin n, 0 < c + G.potential i)
+    (green : Fin n → Fin n → ℝ)
+    (hgreen : ∀ j i,
+      c * green j i +
+        (G.potential i * green j i +
+          finiteWeightedGraphP123LaplacianAction G (green j) i) =
+        (if i = j then 1 else 0))
+    (f : Fin n → ℝ) (hf : f ≠ 0) :
+    0 < ∑ i, f i * (∑ j, f j * green j i) := by
+  have hsolve :=
+    finiteWeightedGraphP123Schrodinger_resolvent_green_representation
+      G c green hgreen f
+  exact finiteWeightedGraphP123Schrodinger_resolvent_strict_positive_pairing_of_nonzero_source
+    G c hdiag (fun i => ∑ j, f j * green j i) f hf hsolve
+
+
+
 /-- Exact resolvent identity for two scalar shifts of the same
 finite weighted-graph Schrödinger operator. If x solves the equation
 at shift c with source f, y solves it at shift d with the same source,
