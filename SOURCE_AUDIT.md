@@ -29,9 +29,11 @@ the explicit reverse sum-distribution rewrite and pointwise
 The theorem statement and assumptions are unchanged.
 Correction code commit: `ebe4ec5`.
 
-**UNVERIFIED:** code commit `ebe4ec5` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 rebuild is
-pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed audit commit `0791e97`:
+`CRPCRD.FiniteStochasticEvolution` passed with exit 0 and zero
+errors, and the full repository build succeeded. The corrected
+code commit `ebe4ec5` and this theorem are included in the tested
+revision; the theorem statement and assumptions are unchanged.
 
 ---
 
@@ -11336,3 +11338,34 @@ Green representation formula.
 and zero errors, and the full repository build succeeded. The
 corrected proof is included; the theorem statement and assumptions
 are unchanged.
+
+
+---
+
+## 有限不変確率状態における任意 observable の平均 drift 消失 (2026-12-27)
+
+Added
+`finiteStochasticKernel_invariantProbability_observable_drift_zero`
+to `CRPCRD/FiniteStochasticEvolution.lean`. It proves that the
+stationary edge flow pairs to zero with every discrete observable
+gradient: the expected one-step change of any real-valued observable
+is exactly zero. This is the general observable balance identity;
+the cut-flow law is recovered by choosing an indicator observable.
+
+**Assumptions:** finite state space `Fin n`; a nonnegative
+column-stochastic kernel; an invariant finite probability state;
+and an arbitrary real-valued observable. No reversibility,
+irreducibility, connectedness, or strict positivity of individual
+transition weights is assumed. Finite discrete time only.
+
+**Duplicate check:** grepped the complete current
+`FiniteStochasticEvolution.lean` source for the exact proposed
+name and searched semantic variants for stationary observable
+increments, expected drift, and edge-gradient pairing. No equivalent
+general-observable identity was found. Existing subset mass balance
+and cut-flow balance cover indicator observables / set boundaries,
+but do not state the arbitrary real-observable identity.
+
+**UNVERIFIED:** code commit `b252652` and this
+audit entry are pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0
+build is pending. No local build or GitHub Actions were run.
