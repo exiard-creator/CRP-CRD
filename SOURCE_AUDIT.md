@@ -11148,7 +11148,44 @@ resolved–unresolved block evolution returned no matches. Existing
 trajectory composition and memory identities do not establish this
 coefficient-characterized conservation law.
 
-**UNVERIFIED:** code commit `2f5bc5a` and this audit entry are
+**VERIFIED:** Muse confirmed audit commit `f86c171`:
+`CRPCRD.FiniteBlockMemory` passed with exit 0 and zero errors,
+and the full repository build succeeded. The included code commit
+`2f5bc5a` and theorem statement are unchanged.
+
+
+## 有限 vector block evolution のベクトル値保存線形観測量 (2026-12-27)
+
+Added
+`finiteVectorBlockEvolution_conserved_linear_observable` to
+`CRPCRD/FiniteBlockMemory.lean`. It proves conservation of an
+arbitrary q-dimensional linear charge of the resolved and unresolved
+states. The observation maps P and Q form a left invariant of the
+full one-step block operator:
+`P*A + Q*C = P` and `P*B + Q*D = Q`.
+Unlike the scalar conserved-observable theorem, this permits
+multiple coupled conserved quantities and arbitrary finite
+coordinate dimensions.
+
+**Assumptions:** finite dimensions r, s, q; arbitrary real block
+matrices A, B, C, D and observation matrices P, Q of the displayed
+shapes; the two left-invariance identities above; and an arbitrary
+initial state. No symmetry, positivity, invertibility, or rank
+assumption is imposed. The result is finite and discrete-time only.
+
+**Duplicate check:** inspected the complete current
+`FiniteBlockMemory.lean` and grepped every declaration for
+conserved observables, invariant linear functionals, block evolution,
+and matrix-valued invariants. Exact-name search for
+`finiteVectorBlockEvolution_conserved_linear_observable` and
+semantic searches for vector-valued conserved linear charges of the
+finite resolved–unresolved block recurrence returned no equivalent
+declaration. The existing scalar theorem
+`finiteBlockEvolution_conserved_linear_observable` treats only
+one-dimensional scalar coordinates and scalar weights; it does not
+state the matrix-valued multi-charge result.
+
+**UNVERIFIED:** code commit `8671516` and this audit entry are
 pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
 full repository builds are pending. No local build or GitHub
 Actions were run.
