@@ -631,11 +631,13 @@ theorem finiteGeneralPOVMEventKraus_readout
       finiteGeneralPOVMEventReadout M S ψ := by
   let E := finiteGeneralPOVMEventEffectAsEffect M S
   have hread := finiteGeneralPOVMEventReadout_eq_effectReadout M S ψ
-  unfold finiteGeneralPOVMEventKraus
+  change Complex.re (dotProduct (star (E.positive.sqrt *ᵥ ψ))
+    (E.positive.sqrt *ᵥ ψ)) = finiteGeneralPOVMEventReadout M S ψ
   rw [Matrix.star_mulVec, ← Matrix.dotProduct_mulVec,
     Matrix.mulVec_mulVec]
   rw [E.positive.posSemidef_sqrt.isHermitian.eq,
     E.positive.sqrt_mul_self]
+  change finiteHermitianEffectReadout E ψ = _
   exact hread
 
 end
