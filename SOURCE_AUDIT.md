@@ -1,3 +1,39 @@
+## 有限 visibility-weighted ray coverage と正可視性・非平行ペアの同値（2026-12-28）
+
+Added `finiteVisibilityRayCoverage_iff_exists_two_nonparallel` to
+`CRPCRD/FiniteMultiviewRayReconstruction.lean`. It characterizes
+the finite visibility-weighted transverse-coverage condition exactly:
+every nonzero displacement has a nonzero transverse component in
+some positively visible view if and only if the family contains two
+positively visible, nonparallel calibrated ray directions. The
+converse uses the unit direction of one positively visible ray as
+the test displacement; the second coverage witness must then be
+nonparallel to it. The forward implication reuses the existing
+two-ray sufficient-condition theorem.
+
+**Assumptions:** `FiniteVisibilityWeightedRayData n`, which supplies
+a finite family of unit directions, nonnegative posterior visibility
+weights, and per-view self-adjoint precision maps strictly positive
+on the transverse plane. The geometric equivalence requires no
+uniform positive lower bound on visibility, no prescribed pair, and
+no continuous-camera or continuum assumption.
+
+**Duplicate check:** exact-name search returned no declaration.
+Semantic search found the existing coverage definition, its
+positive-definiteness equivalence, and the sufficient theorem for a
+given nonparallel pair, but no equivalence characterizing coverage
+by existence of such a pair. The new theorem is placed after
+`finiteVisibilityRayCoverage_of_two_nonparallel`, inside the
+existing namespace and noncomputable section, outside all existing
+proofs. Existing definitions and theorem statements are unchanged.
+
+**UNVERIFIED:** implementation is pushed to `main` in source commit
+`94384b633169b085a862ff5240ec8356c2c0b9df`. Muse's Lean 4.19.0
+target-module and full-repository builds are pending. No GitHub
+Actions were run.
+
+---
+
 ## 有限 multiview ray の coverage と正重み非平行ペアの同値（2026-12-28）
 
 Added `finiteMultiviewRayCoverage_iff_exists_two_nonparallel` to
