@@ -10072,3 +10072,41 @@ error at the redundant `ring` immediately after `rw [hx i, hy i]`
 in the new shift-stability proof. That line was removed as verified
 by the supplied patch. Correction commit: `323eb16`.
 The theorem remains **UNVERIFIED** pending a successful Muse build.
+
+
+## 有限グラフ Schrödinger resolvent の shift 摂動 L² 安定性 — Muse確認 (2026-12-27)
+
+Muse confirmed commit `3da86fc`: `CRPCRD.FiniteGraphSchrodingerPropagation`
+passed with exit 0 and zero errors, and the full repository build
+succeeded. The theorem
+`finiteWeightedGraphP123Schrodinger_resolvent_shift_stability_bound`
+is therefore **VERIFIED**. The proof-only correction in code commit
+`323eb16` removed the redundant tactic after the rewriting step;
+the statement and assumptions are unchanged.
+
+## 有限 projective Lüders channel の Hilbert–Schmidt 自己共役性 (2026-12-27)
+
+Added `finiteProjectiveLudersChannel_hilbertSchmidt_selfAdjoint`
+to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It proves that the
+finite projective Lüders channel is self-adjoint with respect to the
+Hilbert–Schmidt trace pairing:
+`Tr(A† Φ(B)) = Tr(Φ(A)† B)`.
+
+**Assumptions:** finite outcome and coordinate types, and
+self-adjointness of every outcome operator. Idempotence,
+pairwise orthogonality, completeness, and positivity or normalization
+of the input matrices are not required. This is a finite-dimensional
+matrix identity.
+
+**Duplicate check:** searched the exact declaration name,
+`finiteProjectiveLudersChannel` combined with Hilbert–Schmidt /
+self-adjoint terminology, and semantic variants for trace-pairing
+self-adjointness of the projective Lüders channel. The existing
+`finiteProjectiveLudersChannel_idempotent` proves idempotence under
+stronger projector assumptions, but no trace-pairing self-adjointness
+result was found.
+
+**UNVERIFIED:** code commit `9e926fe` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
+full repository build are pending. No local build or GitHub Actions
+were run.
