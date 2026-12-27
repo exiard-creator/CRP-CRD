@@ -2075,6 +2075,61 @@ theorem finiteVisibilityRayObjective_scaled_centered_second_difference
   nlinarith [hplus', hminus']
 
 
+/-- Mixed finite second-difference identity for the finite
+visibility-weighted ray objective. The mixed increment in two
+independent displacement directions is exactly the bilinear
+information pairing. This is the polarization-level cross-curvature
+identity, not merely a one-directional convexity bound.
+
+**Assumptions:** finite visibility-weighted ray data and
+self-adjointness of the assembled information operator. The
+displacements are arbitrary; no positive definiteness, coverage,
+or nonzero-displacement assumption is required. -/
+theorem finiteVisibilityRayObjective_mixed_second_difference
+    {n : ℕ} (D : FiniteVisibilityWeightedRayData n)
+    (x u v : Vec3)
+    (hself : ∀ a b,
+      dot3 (finiteVisibilityRayInformation D a) b =
+        dot3 a (finiteVisibilityRayInformation D b)) :
+    finiteVisibilityRayObjective D (x + u + v) -
+        finiteVisibilityRayObjective D (x + u) -
+          finiteVisibilityRayObjective D (x + v) +
+            finiteVisibilityRayObjective D x =
+      2 * dot3 (finiteVisibilityRayInformation D u) v := by
+  have hshift :=
+    finiteVisibilityRayObjective_increment_exact D (x + u) v 1 hself
+  have hbase :=
+    finiteVisibilityRayObjective_increment_exact D x v 1 hself
+  have hshift' :
+      finiteVisibilityRayObjective D (x + u + v) -
+          finiteVisibilityRayObjective D (x + u) =
+        2 * dot3
+            (finiteVisibilityRayInformation D (x + u) -
+              finiteVisibilityRayRightHandSide D) v +
+          dot3 (finiteVisibilityRayInformation D v) v := by
+    simpa [add_assoc] using hshift
+  have hbase' :
+      finiteVisibilityRayObjective D (x + v) -
+          finiteVisibilityRayObjective D x =
+        2 * dot3
+            (finiteVisibilityRayInformation D x -
+              finiteVisibilityRayRightHandSide D) v +
+          dot3 (finiteVisibilityRayInformation D v) v := by
+    simpa using hbase
+  have hcross :
+      dot3
+          (finiteVisibilityRayInformation D (x + u) -
+            finiteVisibilityRayRightHandSide D) v -
+        dot3
+          (finiteVisibilityRayInformation D x -
+            finiteVisibilityRayRightHandSide D) v =
+        dot3 (finiteVisibilityRayInformation D u) v := by
+    rw [map_add, multiview_dot3_sub_left, multiview_dot3_add_left,
+      multiview_dot3_sub_left]
+    ring
+  linarith [hshift', hbase', hcross]
+
+
 end
 
 end CRPCRD.Omnidirectional
