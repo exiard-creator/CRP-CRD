@@ -5611,12 +5611,50 @@ theorem finiteWeightedGraphP123Laplacian_complete_spectral_gap
               intro j hj
               exact hterm i j
     have hpair :
-        (∑ i, ∑ j, (x i - x j) ^ 2) =
-          2 * (n : ℝ) * (∑ i, (x i) ^ 2) := by
-      simp_rw [sub_sq]
-      simp [Finset.sum_add_distrib, Finset.sum_sub_distrib,
-        Finset.sum_mul, Finset.mul_sum, Finset.sum_comm, hmean]
-      <;> ring
+        (∑ i : Fin n, ∑ j : Fin n, (x i - x j) ^ 2) =
+          2 * (n : ℝ) * (∑ i : Fin n, (x i) ^ 2) := by
+      have h1 : (∑ i : Fin n, ∑ j : Fin n, (x i) ^ 2) =
+          (n : ℝ) * ∑ i : Fin n, (x i) ^ 2 := by
+        have hinner : ∀ i : Fin n, (∑ j : Fin n, (x i) ^ 2) =
+            (n : ℝ) * (x i) ^ 2 := by
+          intro i
+          simp [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+        rw [Finset.sum_congr rfl (fun i _ => hinner i),
+          ← Finset.mul_sum]
+      have h2 : (∑ i : Fin n, ∑ j : Fin n, (x j) ^ 2) =
+          (n : ℝ) * ∑ j : Fin n, (x j) ^ 2 := by
+        rw [Finset.sum_comm]
+        have hinner : ∀ j : Fin n, (∑ i : Fin n, (x j) ^ 2) =
+            (n : ℝ) * (x j) ^ 2 := by
+          intro j
+          simp [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+        rw [Finset.sum_congr rfl (fun j _ => hinner j),
+          ← Finset.mul_sum]
+      have h3 : (∑ i : Fin n, ∑ j : Fin n, 2 * x i * x j) = 0 := by
+        apply Finset.sum_eq_zero
+        intro i hi
+        rw [← Finset.mul_sum, hmean, mul_zero]
+      calc
+        (∑ i : Fin n, ∑ j : Fin n, (x i - x j) ^ 2) =
+            (∑ i : Fin n, ∑ j : Fin n, (x i) ^ 2) -
+              (∑ i : Fin n, ∑ j : Fin n, 2 * x i * x j) +
+              (∑ i : Fin n, ∑ j : Fin n, (x j) ^ 2) := by
+                have hinner : ∀ i : Fin n,
+                    (∑ j : Fin n, (x i - x j) ^ 2) =
+                      (∑ j : Fin n, (x i) ^ 2) -
+                        (∑ j : Fin n, 2 * x i * x j) +
+                        (∑ j : Fin n, (x j) ^ 2) := by
+                  intro i
+                  rw [← Finset.sum_sub_distrib,
+                    ← Finset.sum_add_distrib]
+                  apply Finset.sum_congr rfl
+                  intro j hj
+                  ring
+                rw [Finset.sum_congr rfl (fun i _ => hinner i),
+                  Finset.sum_add_distrib, Finset.sum_sub_distrib]
+        _ = 2 * (n : ℝ) * (∑ i : Fin n, (x i) ^ 2) := by
+              rw [h1, h2, h3]
+              ring
     calc
       c * (n : ℝ) * (∑ i, (x i) ^ 2) =
           (1 / 2 : ℝ) *
