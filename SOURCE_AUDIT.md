@@ -1,4 +1,35 @@
 
+## 有限ベクトル値 block memory の split-horizon 合成則 (2026-12-27)
+
+Added `finiteVectorResolvedMemory_split_at_horizon` to
+`CRPCRD/FiniteBlockMemory.lean`. The causal memory at horizon
+`N + L` is decomposed into the first-horizon memory propagated
+through `L` resolved steps, plus the finite convolution of inputs
+arriving during the second interval. This gives an exact composition
+law for splitting a discrete memory calculation into two time windows.
+
+**Assumptions:** finite coordinate dimensions r and s; arbitrary real
+square resolved matrix A and rectangular coupling matrix B; an
+arbitrary unresolved vector history; and natural horizons N and L.
+No symmetry, positivity, contraction, or invertibility assumption
+is imposed. This is a finite discrete-time identity only.
+
+**Duplicate check:** searched the exact declaration name
+`finiteVectorResolvedMemory_split_at_horizon` and semantic variants
+for a split-time composition/cocycle law for vector-valued block
+memory. The existing `finiteVectorResolvedMemory_eq_finite_convolution`
+gives a single-horizon closed sum, and
+`finiteVectorBlock_resolved_exact_memory` gives variation of
+constants along the full trajectory; neither states the two-window
+composition law. No equivalent declaration was found.
+
+**UNVERIFIED:** code commit `6cc06ab` and
+this audit entry are pushed to `main`. Muse's Lean 4.19.0 /
+Mathlib 4.19.0 build is pending. No local build or GitHub Actions
+were run.
+
+
+
 ---
 
 ## 連結な有限可逆確率核の不変確率状態の一意性 (2026-12-27)
