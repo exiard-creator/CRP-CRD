@@ -625,4 +625,37 @@ theorem finiteNonautonomousVectorBlockEvolution_compose_horizons
       rw [Nat.add_succ]
       simp [finiteNonautonomousVectorBlockEvolution, ih]
 
+
+/-- Injectivity of every one-step nonautonomous block update implies
+that the finite-time evolution map is injective in its initial state.
+Thus two trajectories that agree at a finite observation time must
+have had identical initial resolved and unresolved states.
+
+**Assumptions:** finite coordinate dimensions r and s; arbitrary
+time-dependent real block matrices Aₙ, Bₙ, Cₙ, Dₙ of the displayed
+shapes; and injectivity of the associated one-step state update at
+every time n. No symmetry, positivity, stationarity, or explicit
+matrix-inverse hypothesis is required; the one-step injectivity
+premise is the exact condition used. -/
+theorem finiteNonautonomousVectorBlockEvolution_injective_initial_state
+    (A : ℕ → Matrix (Fin r) (Fin r) ℝ)
+    (B : ℕ → Matrix (Fin r) (Fin s) ℝ)
+    (C : ℕ → Matrix (Fin s) (Fin r) ℝ)
+    (D : ℕ → Matrix (Fin s) (Fin s) ℝ)
+    (hinjective : ∀ n,
+      Function.Injective (fun z =>
+        finiteVectorBlockStep (A n) (B n) (C n) (D n) z))
+    (n : ℕ) :
+    Function.Injective (fun z₀ =>
+      finiteNonautonomousVectorBlockEvolution A B C D z₀ n) := by
+  induction n with
+  | zero =>
+      intro z z' h
+      simpa [finiteNonautonomousVectorBlockEvolution] using h
+  | succ n ih =>
+      intro z z' h
+      apply ih
+      apply hinjective n
+      simpa [finiteNonautonomousVectorBlockEvolution] using h
+
 end CRPCRD.Omnidirectional
