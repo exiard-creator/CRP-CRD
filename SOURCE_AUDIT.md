@@ -15650,3 +15650,18 @@ GitHub Actions were run.
 
 ---
 
+
+## 五段階 Kraus instrument joint-effect proof の冗長 rewrite 修正 (2026-12-28)
+
+Muse reported that the four-stage expansion in
+`finiteGeneralKrausInstrumentCompose_fiveStage_effect_joint_coarse_graining`
+failed at the fourth repeated
+`finiteGeneralKrausInstrumentSelectiveHeisenbergApply_compose` rewrite
+with `no goals`. Removed that redundant fourth rewrite at the reported
+line (2288 in the tested revision). The remaining three rewrites are
+unchanged.
+
+**UNVERIFIED:** repair commit
+`6c0b12c70a4ddd150b75fa0c7e23d20f2d763717` is pushed to `main`.
+Muse's target-module and full-repository builds are pending. No local
+build or GitHub Actions were run.
