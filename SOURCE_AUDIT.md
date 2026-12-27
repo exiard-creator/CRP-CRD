@@ -1,3 +1,35 @@
+## 有限 discarded-subsystem Kraus 効果の三段階重み付き合成則 (2026-12-27)
+
+Added `finiteGeneralPartialTraceRight_discardedKraus_three_stage_weighted_compose`
+to `CRPCRD/FiniteGeneralPartialTrace.lean`. For three successive
+finite discarded-factor Kraus families, the effect identity now
+holds with an arbitrary matrix observable T inserted between each
+composite adjoint and composite operator:
+`∑_{i} V_iᴴ (∑_{j} W_jᴴ (∑_{k} U_kᴴ T U_k) W_j) V_i`.
+This is the three-stage weighted pullback law, not restricted to
+the identity effect; the proof composes the existing weighted
+two-stage identity twice.
+
+**Assumptions:** finite discarded coordinate type and finite index
+types E, F, G; arbitrary complex Kraus matrices V, W, U and arbitrary
+complex matrix T. No completeness, positivity, Hermiticity,
+invertibility, or normalization assumption is imposed.
+
+**Duplicate check:** exact-name and semantic searches found no
+three-stage weighted discarded-Kraus pullback theorem. The existing
+three-stage result handles only T = identity, while the weighted
+two-stage theorem handles only two families. The new declaration
+is inside `namespace CRPCRD`, after the weighted two-stage and
+three-stage unweighted theorems, outside existing proof blocks.
+
+**UNVERIFIED:** code commit
+`57f82561a379bf9d35eae1750818a820509750b1` and this audit entry
+are pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0
+target-module and full-repository builds are pending. No GitHub
+Actions were run.
+
+---
+
 ## 有限 discarded-subsystem Kraus 効果の三段階合成則 (2026-12-27)
 
 Added `finiteGeneralPartialTraceRight_discardedKraus_three_stage_effect_compose`
