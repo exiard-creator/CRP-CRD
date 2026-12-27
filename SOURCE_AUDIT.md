@@ -13268,6 +13268,38 @@ of the event/complement Kraus pair at matrix level. Both declarations
 are inside `namespace CRPCRD`, after the event Kraus definition and
 the event/complement effect identities they use.
 
-**UNVERIFIED:** code commit `c1a6c1e` is pushed to `main`.
+**VERIFIED:** Muse confirmed audit commit `48fd527`:
+`CRPCRD.FiniteGeneralQuantumMeasurement` passed with exit 0 and
+zero errors, and the full repository build succeeded. This verifies
+the code in commit `c1a6c1e`.
+
+
+---
+
+## 有限 Cramér–Rao 不等式（有限 score 正規化条件下）(2026-12-27)
+
+Added `finiteCramerRao_positionVariance_mul_fisher_ge_one` to
+`CRPCRD/FiniteFisherInformation.lean`. It proves the product of
+finite position variance and amplitude Fisher information is at least
+one when the finite position/log-score covariance is normalized to
+`-1`. This supplies a finite discrete Cramér–Rao inequality rather
+than asserting the continuum integration-by-parts identity.
+
+**Assumptions:** finite coordinate type `Fin n`; strictly positive
+weights `ρ i`; arbitrary real arrays `ρ'` and `x`; arbitrary
+center `μ`; and the explicit finite score-normalization condition
+`finitePositionScoreCovariance ρ ρ' x μ = -1`. No probability
+normalization `∑ ρ = 1` is needed for this algebraic inequality.
+The score-normalization condition is essential and is not claimed
+to follow automatically for finite-support data.
+
+**Duplicate check:** inspected and grepped the complete current
+`FiniteFisherInformation.lean`; the exact declaration name was
+absent. GitHub exact-name search returned no match. The existing
+`finitePositionScoreCovariance_sq_le_variance_mul_fisher` proves
+the covariance-squared bound but does not instantiate the
+unit-normalized score case as a finite Cramér–Rao theorem.
+
+**UNVERIFIED:** code commit `06f1078` is pushed to `main`.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
 builds are pending. No local build or GitHub Actions were run.
