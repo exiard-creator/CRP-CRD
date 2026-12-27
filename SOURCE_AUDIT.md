@@ -1,3 +1,37 @@
+## 有限 multi-Kraus instrument の選択的 Heisenberg 写像に対する完全正値性 (2026-12-27)
+
+Added
+`finiteGeneralKrausInstrumentSelectiveHeisenbergAmplification` and
+`finiteGeneralKrausInstrumentSelectiveHeisenbergAmplification_posSemidef`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. For a fixed outcome,
+the adjoint Kraus operation remains positive after tensor amplification
+by the identity on every finite ancilla. This establishes complete
+positivity outcome by outcome, rather than only for the nonselective
+sum over all outcomes.
+
+**Assumptions:** finite system, outcome, Kraus-index, and ancilla
+types; an arbitrary selected outcome; and a positive-semidefinite
+input observable. No Kraus-completeness, outcome normalization, or
+trace normalization is needed for this positivity theorem.
+
+**Duplicate check:** inspected the complete current
+`FiniteGeneralKrausInstrument.lean` and grepped for the proposed
+selective-Heisenberg amplification names; neither existed.
+GitHub exact-name search returned no matches. The existing
+`finiteGeneralKrausInstrumentHeisenbergAmplification_posSemidef`
+proves complete positivity only after summing over every outcome;
+the new result isolates each individual outcome map. Both
+declarations are inside `namespace CRPCRD`, after the general
+Heisenberg amplification definition and before its unitality result.
+
+**UNVERIFIED:** code commit
+`769df60cba97c9380d4aa7e48e259d5044a717de` is pushed to
+`main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and
+full-repository builds are pending. No local build or GitHub Actions
+were run.
+
+---
+
 ## 有限 multi-Kraus instrument の Heisenberg 写像に対する完全正値性 (2026-12-27)
 
 Added `finiteGeneralKrausInstrumentHeisenbergAmplification` and
