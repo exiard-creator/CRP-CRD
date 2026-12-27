@@ -263,12 +263,29 @@ theorem finiteDensityWeightedMixture_lastWeight_decomposition
     intro i
     by_cases hik : i = k
     · simp [v, hik]
-    · simp [v, div_nonneg (hw i) (le_of_lt hc)]
+    · have : v i = w i / c := by simp [v, hik]
+      rw [this]
+      exact div_nonneg (hw i) (le_of_lt hc)
   have hvs : ∑ i, v i = 1 := by
+    have hsplitv :
+        (∑ i, v i) =
+          (∑ i ∈ Finset.univ.erase k, w i / c) := by
+      have h := Finset.sum_erase_add
+        (s := Finset.univ) (f := v) (a := k) (Finset.mem_univ k)
+      have herase :
+          (∑ i ∈ Finset.univ.erase k, v i) =
+            ∑ i ∈ Finset.univ.erase k, w i / c := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        have hik : i ≠ k := by
+          simpa using (Finset.mem_erase.mp hi).1
+        simp [v, hik]
+      have hvk : v k = 0 := by simp [v]
+      rw [herase, hvk, add_zero] at h
+      exact h.symm
     calc
       ∑ i, v i =
-          ∑ i ∈ Finset.univ.erase k, w i / c := by
-            simp [v, Finset.sum_ite_irrel]
+          ∑ i ∈ Finset.univ.erase k, w i / c := hsplitv
       _ = (∑ i ∈ Finset.univ.erase k, w i) / c := by
             rw [Finset.sum_div]
       _ = 1 := by
@@ -278,7 +295,7 @@ theorem finiteDensityWeightedMixture_lastWeight_decomposition
   have htailMatrix :
       (c : ℂ) • (∑ i, (v i : ℂ) • (ρ i).matrix) =
         ∑ i ∈ Finset.univ.erase k, (w i : ℂ) • (ρ i).matrix := by
-    rw [smul_sum]
+    rw [Finset.smul_sum]
     calc
       ∑ i, (c : ℂ) • ((v i : ℂ) • (ρ i).matrix) =
           ∑ i, (if i = k then 0 else (w i : ℂ) • (ρ i).matrix) := by
@@ -287,11 +304,28 @@ theorem finiteDensityWeightedMixture_lastWeight_decomposition
             by_cases hik : i = k
             · subst i
               simp [v]
-            · simp [v, hik]
+            · have hvi : v i = w i / c := by simp [v, hik]
+              rw [hvi]
               push_cast
+              rw [smul_smul]
               field_simp [ne_of_gt hc]
+              simp [hik]
       _ = ∑ i ∈ Finset.univ.erase k, (w i : ℂ) • (ρ i).matrix := by
-            simp [Finset.sum_ite_irrel]
+            have h := Finset.sum_erase_add
+              (s := Finset.univ)
+              (f := fun i => if i = k then 0 else (w i : ℂ) • (ρ i).matrix)
+              (a := k) (Finset.mem_univ k)
+            have herase :
+                (∑ i ∈ Finset.univ.erase k,
+                    (if i = k then 0 else (w i : ℂ) • (ρ i).matrix)) =
+                  ∑ i ∈ Finset.univ.erase k, (w i : ℂ) • (ρ i).matrix := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              have hik : i ≠ k := by
+                simpa using (Finset.mem_erase.mp hi).1
+              simp [hik]
+            rw [herase] at h
+            simpa using h.symm
   have hsplit :
       (∑ i, (w i : ℂ) • (ρ i).matrix) =
         (∑ i ∈ Finset.univ.erase k, (w i : ℂ) • (ρ i).matrix) +
@@ -301,12 +335,10 @@ theorem finiteDensityWeightedMixture_lastWeight_decomposition
         (f := fun i => (w i : ℂ) • (ρ i).matrix)
         (a := k) (Finset.mem_univ k))
   refine ⟨σ, ?_⟩
-  change
-    (∑ i, (w i : ℂ) • (ρ i).matrix) =
-      (c : ℂ) • (∑ i, (v i : ℂ) • (ρ i).matrix) +
-        ((1 - w k : ℝ) : ℂ) • (ρ k).matrix
-  rw [hsplit, ← htailMatrix]
-  simp [c]
+  dsimp only [σ, finiteDensityWeightedMixture, finiteDensityConvexMix]
+  have hcdef : c = 1 - w k := rfl
+  have hcomp : 1 - (1 - w k) = w k := by ring
+  rw [← hcdef, hcomp, hsplit, ← htailMatrix]
 
 end
 
