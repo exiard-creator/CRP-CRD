@@ -2576,3 +2576,58 @@ theorem finiteGeneralKrausInstrumentCompose_sevenStage_effect_joint_coarse_grain
           rw [finiteGeneralKrausInstrumentSelectiveHeisenbergApply_compose]
           rw [finiteGeneralKrausInstrumentSelectiveHeisenbergApply_compose]
 
+/-- Seven-stage final-outcome marginal consistency for finite Kraus
+instruments. Summing the seventh-stage outcome over its entire finite
+type, while retaining arbitrary selected event sets in the first six
+stages, recovers exactly the six-stage joint-event effect.
+
+**Assumptions:** seven finite Kraus instruments on the same finite
+system; finite outcome and Kraus-index types; the completeness
+identities packaged in each instrument; and arbitrary finite event
+subsets at the first six stages. The seventh-stage outcome is summed
+over its full finite type. No input state, positivity, invertibility,
+or nonzero-probability assumption is required. -/
+theorem finiteGeneralKrausInstrumentCompose_sevenStage_effect_seventh_marginal
+    {β γ δ ε ζ η μ ν ξ π ρ σ : Type*}
+    [Fintype β] [DecidableEq β] [Fintype γ] [DecidableEq γ]
+    [Fintype δ] [DecidableEq δ] [Fintype ε] [DecidableEq ε]
+    [Fintype ζ] [DecidableEq ζ] [Fintype η] [DecidableEq η]
+    [Fintype μ] [DecidableEq μ] [Fintype ν] [DecidableEq ν]
+    [Fintype ξ] [DecidableEq ξ] [Fintype π] [DecidableEq π]
+    [Fintype ρ] [DecidableEq ρ] [Fintype σ] [DecidableEq σ]
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (N : FiniteGeneralKrausInstrument (ι := ι) (κ := β) (α := γ))
+    (P : FiniteGeneralKrausInstrument (ι := ι) (κ := δ) (α := ε))
+    (Q : FiniteGeneralKrausInstrument (ι := ι) (κ := ζ) (α := η))
+    (R : FiniteGeneralKrausInstrument (ι := ι) (κ := μ) (α := ν))
+    (S : FiniteGeneralKrausInstrument (ι := ι) (κ := ξ) (α := π))
+    (T : FiniteGeneralKrausInstrument (ι := ι) (κ := ρ) (α := σ))
+    (s : Finset κ) (t : Finset β) (u : Finset δ)
+    (v : Finset ζ) (w : Finset μ) (x : Finset ξ) :
+    (∑ q ∈ (((((s ×ˢ t) ×ˢ u) ×ˢ v) ×ˢ w) ×ˢ x), ∑ z : ρ,
+      finiteGeneralKrausInstrumentEffect
+        (finiteGeneralKrausInstrumentCompose
+          (finiteGeneralKrausInstrumentCompose
+            (finiteGeneralKrausInstrumentCompose
+              (finiteGeneralKrausInstrumentCompose
+                (finiteGeneralKrausInstrumentCompose
+                  (finiteGeneralKrausInstrumentCompose M N) P) Q) R) S) T)
+        (q, z)) =
+      ∑ q ∈ (((((s ×ˢ t) ×ˢ u) ×ˢ v) ×ˢ w) ×ˢ x),
+        finiteGeneralKrausInstrumentEffect
+          (finiteGeneralKrausInstrumentCompose
+            (finiteGeneralKrausInstrumentCompose
+              (finiteGeneralKrausInstrumentCompose
+                (finiteGeneralKrausInstrumentCompose
+                  (finiteGeneralKrausInstrumentCompose M N) P) Q) R) S)
+          q := by
+  apply Finset.sum_congr rfl
+  intro q hq
+  exact finiteGeneralKrausInstrumentCompose_effect_second_marginal
+    (finiteGeneralKrausInstrumentCompose
+      (finiteGeneralKrausInstrumentCompose
+        (finiteGeneralKrausInstrumentCompose
+          (finiteGeneralKrausInstrumentCompose
+            (finiteGeneralKrausInstrumentCompose M N) P) Q) R) S)
+    T q
+
