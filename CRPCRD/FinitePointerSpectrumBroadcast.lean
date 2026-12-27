@@ -1424,13 +1424,10 @@ theorem finiteSpectrumBroadcastGlobalMatrix_threeFragmentJointDiagonal
                   · intro hnot
                     exact (hnot ht_mem).elim
                 rw [htail]
-                simp [f, Ne.symm hrs, Ne.symm hrt, Ne.symm hst,
-                  mul_assoc]
+                simp only [f, if_neg (Ne.symm hrs), if_neg (Ne.symm hrt),
+                  if_neg (Ne.symm hst), if_true]
+                ring
               simpa [f] using hprod3
-      _ = (S.weight k : ℂ) *
-          (S.record r k).matrix i i *
-          (S.record s k).matrix j j *
-          (S.record t k).matrix l l := by ring
   calc
     (∑ k, ∑ x : R → ι,
         if x r = i ∧ x s = j ∧ x t = l then
