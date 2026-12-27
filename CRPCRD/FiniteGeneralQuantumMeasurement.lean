@@ -522,6 +522,41 @@ theorem finiteGeneralPOVM_eventReadout_compl
       unfold finiteGeneralPOVMEventReadout
       exact finiteGeneralPOVMReadout_sum M ψ
 
+
+/-- The complement of a coarse-grained event effect is positive
+semidefinite. Thus every finite event defines a genuine effect
+operator between zero and the identity, even for noncommuting POVMs. -/
+theorem finiteGeneralPOVM_eventEffect_complement_positive
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ) (S : Finset κ) :
+    Matrix.PosSemidef (1 - finiteGeneralPOVMEventEffect M S) := by
+  classical
+  have hdisj : Disjoint S Sᶜ := by
+    simp [Finset.disjoint_left]
+  have hunion : S ∪ Sᶜ = (Finset.univ : Finset κ) := by
+    ext k
+    simp
+  have hsum :
+      finiteGeneralPOVMEventEffect M S +
+        finiteGeneralPOVMEventEffect M Sᶜ = 1 := by
+    calc
+      finiteGeneralPOVMEventEffect M S +
+          finiteGeneralPOVMEventEffect M Sᶜ =
+          finiteGeneralPOVMEventEffect M (S ∪ Sᶜ) := by
+            unfold finiteGeneralPOVMEventEffect
+            exact (Finset.sum_union hdisj).symm
+      _ = finiteGeneralPOVMEventEffect M Finset.univ := by
+        rw [hunion]
+      _ = 1 := by
+        unfold finiteGeneralPOVMEventEffect
+        simpa using M.normalized
+  have hEq :
+      finiteGeneralPOVMEventEffect M Sᶜ =
+        1 - finiteGeneralPOVMEventEffect M S :=
+    (eq_sub_iff_add_eq).2 (by simpa [add_comm] using hsum)
+  rw [← hEq]
+  exact finiteGeneralPOVM_eventEffect_positive M Sᶜ
+
 end
 
 end CRPCRD
