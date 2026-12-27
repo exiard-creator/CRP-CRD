@@ -1493,3 +1493,45 @@ theorem finiteGeneralKrausInstrumentCompose_joint_event_probability_eq_effectTra
             finiteGeneralKrausInstrumentSelectiveHeisenbergApply M k
               (∑ j ∈ t, finiteGeneralKrausInstrumentEffect N j)))).re := by
           rw [finiteGeneralKrausInstrumentCompose_effect_joint_coarse_graining]
+
+
+
+/-- The outcome effect of a three-stage finite Kraus instrument is
+the reverse-order Heisenberg pullback of the final-stage effect
+through the selected middle and first outcomes. This gives the
+outcome-resolved POVM composition law for three successive
+measurements, not merely the two-stage case.
+
+**Assumptions:** finite outcome and Kraus-index types for all three
+instruments, and the completeness identities packaged in their
+instrument structures. The identity is algebraic and imposes no
+additional assumptions on an input state or observable. -/
+theorem finiteGeneralKrausInstrumentCompose_threeStage_effect
+    {β γ δ ε : Type*}
+    [Fintype β] [DecidableEq β] [Fintype γ] [DecidableEq γ]
+    [Fintype δ] [DecidableEq δ] [Fintype ε] [DecidableEq ε]
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (N : FiniteGeneralKrausInstrument (ι := ι) (κ := β) (α := γ))
+    (P : FiniteGeneralKrausInstrument (ι := ι) (κ := δ) (α := ε))
+    (k : κ) (j : β) (l : δ) :
+    finiteGeneralKrausInstrumentEffect
+        (finiteGeneralKrausInstrumentCompose
+          (finiteGeneralKrausInstrumentCompose M N) P) ((k, j), l) =
+      finiteGeneralKrausInstrumentSelectiveHeisenbergApply M k
+        (finiteGeneralKrausInstrumentSelectiveHeisenbergApply N j
+          (finiteGeneralKrausInstrumentEffect P l)) := by
+  calc
+    finiteGeneralKrausInstrumentEffect
+        (finiteGeneralKrausInstrumentCompose
+          (finiteGeneralKrausInstrumentCompose M N) P) ((k, j), l) =
+      finiteGeneralKrausInstrumentSelectiveHeisenbergApply
+        (finiteGeneralKrausInstrumentCompose M N) (k, j)
+        (finiteGeneralKrausInstrumentEffect P l) :=
+      finiteGeneralKrausInstrumentCompose_effect
+        (finiteGeneralKrausInstrumentCompose M N) P (k, j) l
+    _ =
+      finiteGeneralKrausInstrumentSelectiveHeisenbergApply M k
+        (finiteGeneralKrausInstrumentSelectiveHeisenbergApply N j
+          (finiteGeneralKrausInstrumentEffect P l)) :=
+      finiteGeneralKrausInstrumentSelectiveHeisenbergApply_compose
+        M N k j (finiteGeneralKrausInstrumentEffect P l)
