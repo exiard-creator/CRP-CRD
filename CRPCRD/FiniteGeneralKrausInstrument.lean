@@ -1218,6 +1218,6 @@ theorem finiteGeneralKrausInstrumentSelectiveHeisenbergApply_compose
           M.operators k a := by
             apply Finset.sum_congr rfl
             intro a ha
-            rw [← Matrix.mul_sum, ← Matrix.sum_mul]
+            rw [← Matrix.sum_mul, ← Matrix.mul_sum]
     _ = finiteGeneralKrausInstrumentSelectiveHeisenbergApply M k
         (∑ b, (N.operators j b)ᴴ * Y * N.operators j b) := rfl
