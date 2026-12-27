@@ -3998,3 +3998,75 @@ theorem finiteGeneralKrausInstrumentCompose_nineStage_effect_joint_coarse_graini
           rw [finiteGeneralKrausInstrumentSelectiveHeisenbergApply_compose]
           rw [finiteGeneralKrausInstrumentSelectiveHeisenbergApply_compose]
           rw [finiteGeneralKrausInstrumentSelectiveHeisenbergApply_compose]
+
+
+
+/-- Nine-stage joint-event probability law for finite Kraus
+instruments. For arbitrary finite event sets at all nine stages, the
+joint probability is the Born trace pairing of the input density
+state with the nine chronological selective Heisenberg pullbacks of
+the final-stage coarse-grained effect.
+
+**Assumptions:** nine finite Kraus instruments on the same finite
+system; finite outcome and Kraus-index types; their built-in Kraus
+completeness identities; a finite density input; and arbitrary finite
+event subsets at all nine stages. No invertibility or
+nonzero-probability assumption is required. -/
+theorem finiteGeneralKrausInstrumentCompose_nineStage_joint_event_probability_eq_effectTrace
+    {β γ δ ε ζ η μ ν ξ π ρ σ τ ω χ ψ : Type*}
+    [Fintype β] [DecidableEq β] [Fintype γ] [DecidableEq γ]
+    [Fintype δ] [DecidableEq δ] [Fintype ε] [DecidableEq ε]
+    [Fintype ζ] [DecidableEq ζ] [Fintype η] [DecidableEq η]
+    [Fintype μ] [DecidableEq μ] [Fintype ν] [DecidableEq ν]
+    [Fintype ξ] [DecidableEq ξ] [Fintype π] [DecidableEq π]
+    [Fintype ρ] [DecidableEq ρ] [Fintype σ] [DecidableEq σ]
+    [Fintype τ] [DecidableEq τ] [Fintype ω] [DecidableEq ω]
+    [Fintype χ] [DecidableEq χ] [Fintype ψ] [DecidableEq ψ]
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (N : FiniteGeneralKrausInstrument (ι := ι) (κ := β) (α := γ))
+    (P : FiniteGeneralKrausInstrument (ι := ι) (κ := δ) (α := ε))
+    (Q : FiniteGeneralKrausInstrument (ι := ι) (κ := ζ) (α := η))
+    (R : FiniteGeneralKrausInstrument (ι := ι) (κ := μ) (α := ν))
+    (S : FiniteGeneralKrausInstrument (ι := ι) (κ := ξ) (α := π))
+    (T : FiniteGeneralKrausInstrument (ι := ι) (κ := ρ) (α := σ))
+    (U : FiniteGeneralKrausInstrument (ι := ι) (κ := τ) (α := ω))
+    (V : FiniteGeneralKrausInstrument (ι := ι) (κ := χ) (α := ψ))
+    (s : Finset κ) (t : Finset β) (u : Finset δ) (v : Finset ζ)
+    (w : Finset μ) (x : Finset ξ) (y : Finset ρ) (z : Finset τ)
+    (r : Finset χ) (state : FiniteGeneralDensityState ι) :
+    (∑ q ∈ (((((((s ×ˢ t) ×ˢ u) ×ˢ v) ×ˢ w) ×ˢ x) ×ˢ y) ×ˢ z),
+      ∑ a ∈ r,
+        finiteGeneralKrausInstrumentOutcomeProbability
+          (finiteGeneralKrausInstrumentCompose
+            (finiteGeneralKrausInstrumentCompose
+              (finiteGeneralKrausInstrumentCompose
+                (finiteGeneralKrausInstrumentCompose
+                  (finiteGeneralKrausInstrumentCompose
+                    (finiteGeneralKrausInstrumentCompose
+                      (finiteGeneralKrausInstrumentCompose
+                        (finiteGeneralKrausInstrumentCompose M N) P) Q) R) S) T) U) V)
+          (q, a) state) =
+    (Matrix.trace (state.matrix *
+      (∑ q ∈ (((((((s ×ˢ t) ×ˢ u) ×ˢ v) ×ˢ w) ×ˢ x) ×ˢ y) ×ˢ z),
+        finiteGeneralKrausInstrumentSelectiveHeisenbergApply M
+          q.1.1.1.1.1.1.1
+          (finiteGeneralKrausInstrumentSelectiveHeisenbergApply N
+            q.1.1.1.1.1.1.2
+            (finiteGeneralKrausInstrumentSelectiveHeisenbergApply P
+              q.1.1.1.1.1.2
+              (finiteGeneralKrausInstrumentSelectiveHeisenbergApply Q
+                q.1.1.1.1.2
+                (finiteGeneralKrausInstrumentSelectiveHeisenbergApply R
+                  q.1.1.1.2
+                  (finiteGeneralKrausInstrumentSelectiveHeisenbergApply S
+                    q.1.1.2
+                    (finiteGeneralKrausInstrumentSelectiveHeisenbergApply T
+                      q.1.2
+                      (finiteGeneralKrausInstrumentSelectiveHeisenbergApply U
+                        q.2 (∑ a ∈ r, finiteGeneralKrausInstrumentEffect V a)))))))))).re := by
+  classical
+  have h :=
+    finiteGeneralKrausInstrumentCompose_eightStage_joint_event_probability_eq_effectTrace
+      (finiteGeneralKrausInstrumentCompose M N) P Q R S T U V
+      (s ×ˢ t) u v w x y z r state
+  simpa only [finiteGeneralKrausInstrumentSelectiveHeisenbergApply_compose] using h
