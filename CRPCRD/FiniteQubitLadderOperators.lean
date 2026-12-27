@@ -3470,6 +3470,42 @@ theorem finiteQubitPerfectPairingNoncrossing_interval_strict_prefix_balance
 
 
 
+/-- For a noncrossing pairing, the partner of a left endpoint is
+the first position at which the closed interval from that endpoint
+contains equally many left and right endpoints. Before the partner,
+the left-endpoint count is strictly larger; at the partner the two
+counts balance.
+
+**Assumptions:** a finite perfect pairing on `Fin (2*k)`, its
+noncrossing condition, and a chosen left endpoint. This is a
+finite combinatorial characterization; it does not identify
+auxiliary pair labels or endpoint orientations. -/
+theorem finiteQubitPerfectPairingNoncrossing_partner_first_balance_point
+    {k : Nat} (P : FiniteQubitPerfectPairing k)
+    (hnc : finiteQubitPerfectPairingNoncrossing P)
+    (i : Fin (2 * k))
+    (hi : i < finiteQubitPerfectPairingPartner P i)
+    (t : Fin (2 * k))
+    (hit : i ≤ t)
+    (htj : t ≤ finiteQubitPerfectPairingPartner P i) :
+    finiteQubitPerfectPairingIntervalOneCount P i t =
+        finiteQubitPerfectPairingIntervalZeroCount P i t ↔
+      t = finiteQubitPerfectPairingPartner P i := by
+  constructor
+  · intro hbalance
+    by_contra hne
+    have hbefore : t < finiteQubitPerfectPairingPartner P i :=
+      lt_of_le_of_ne htj hne
+    have hstrict :=
+      finiteQubitPerfectPairingNoncrossing_interval_strict_prefix_balance
+        P hnc i (finiteQubitPerfectPairingPartner P i) t hi rfl hit hbefore
+    omega
+  · intro h
+    subst t
+    exact finiteQubitPerfectPairingNoncrossing_interval_endpoint_balance
+      P hnc i (finiteQubitPerfectPairingPartner P i) hi rfl
+
+
 /-! ### Uniqueness of the noncrossing matching from its Dyck word -/
 
 /-- If two noncrossing pairings have the same Dyck word, then their
