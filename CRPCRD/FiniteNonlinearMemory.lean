@@ -648,7 +648,9 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_eq_propagator_sum
             hstart]
         rw [hterms, Finset.sum_mul]
         simp [mul_assoc, mul_left_comm, mul_comm]
-      rw [hinitial, hsum]
+      rw [hinitial]
+      simp only [Nat.add_sub_cancel]
+      rw [hsum]
       ring
 
 /-- The varying-coefficient nonlinear-memory estimate has an exact
