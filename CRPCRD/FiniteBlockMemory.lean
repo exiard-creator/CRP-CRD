@@ -375,3 +375,51 @@ theorem finiteVectorResolvedMemory_split_at_horizon
       rw [hsum2, add_assoc]
 
 end CRPCRD.Omnidirectional
+
+
+namespace CRPCRD.Omnidirectional
+
+/-- Conservation of a weighted linear observable for the finite
+two-component block recurrence. The coefficient identities say
+exactly that the row functional (α, β) is a left eigenvector of the
+one-step block matrix with eigenvalue one.
+
+**Assumptions:** arbitrary real scalar blocks A, B, C, D and initial
+state; real weights α and β satisfying α*A + β*C = α and
+α*B + β*D = β. No symmetry, positivity, invertibility, or
+nonzero-weight assumption is required. This is an exact finite
+discrete-time conservation law. -/
+theorem finiteBlockEvolution_conserved_linear_observable
+    (A B C D α β : ℝ) (z₀ : ℝ × ℝ)
+    (hα : α * A + β * C = α)
+    (hβ : α * B + β * D = β) (n : ℕ) :
+    α * (finiteBlockEvolution A B C D z₀ n).1 +
+        β * (finiteBlockEvolution A B C D z₀ n).2 =
+      α * z₀.1 + β * z₀.2 := by
+  have hstep (z : ℝ × ℝ) :
+      α * (A * z.1 + B * z.2) +
+          β * (C * z.1 + D * z.2) =
+        α * z.1 + β * z.2 := by
+    calc
+      α * (A * z.1 + B * z.2) +
+          β * (C * z.1 + D * z.2) =
+        (α * A + β * C) * z.1 +
+          (α * B + β * D) * z.2 := by ring
+      _ = α * z.1 + β * z.2 := by rw [hα, hβ]
+  induction n with
+  | zero =>
+      simp [finiteBlockEvolution]
+  | succ n ih =>
+      change
+        α * (A * (finiteBlockEvolution A B C D z₀ n).1 +
+              B * (finiteBlockEvolution A B C D z₀ n).2) +
+          β * (C * (finiteBlockEvolution A B C D z₀ n).1 +
+              D * (finiteBlockEvolution A B C D z₀ n).2) =
+        α * z₀.1 + β * z₀.2
+      calc
+        _ = α * (finiteBlockEvolution A B C D z₀ n).1 +
+              β * (finiteBlockEvolution A B C D z₀ n).2 :=
+          hstep (finiteBlockEvolution A B C D z₀ n)
+        _ = α * z₀.1 + β * z₀.2 := ih
+
+end CRPCRD.Omnidirectional
