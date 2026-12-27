@@ -45,11 +45,11 @@ theorem finitePointerMatrix_commutes_iff_all_discrete_iterates
         rw [pow_succ]
         calc
           P * (H ^ n * H) = (P * H ^ n) * H := by
-            rw [Matrix.mul_assoc]
+            rw [← Matrix.mul_assoc]
           _ = (H ^ n * P) * H := by rw [ih]
           _ = H ^ n * (P * H) := by rw [Matrix.mul_assoc]
           _ = H ^ n * (H * P) := by rw [h]
-          _ = (H ^ n * H) * P := by rw [Matrix.mul_assoc]
+          _ = (H ^ n * H) * P := by rw [← Matrix.mul_assoc]
   · intro h
     simpa using h 1
 
