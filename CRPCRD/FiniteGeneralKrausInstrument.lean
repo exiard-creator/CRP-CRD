@@ -1428,3 +1428,55 @@ theorem finiteGeneralKrausInstrumentCompose_effect_joint_coarse_graining
             apply Finset.sum_congr rfl
             intro a ha
             rw [← Matrix.sum_mul, ← Matrix.mul_sum]
+
+/-- The probability of a joint event in a sequential finite Kraus
+instrument is the Born trace pairing with its coarse-grained joint
+effect. This converts the operator-level two-sided event
+coarse-graining identity into the corresponding state-level event
+probability law.
+
+**Assumptions:** two finite Kraus instruments with their existing
+completeness identities, a finite density state on the common
+system, and arbitrary finite subsets of both outcome spaces. No
+invertibility or nonzero-probability premise is required. -/
+theorem finiteGeneralKrausInstrumentCompose_joint_event_probability_eq_effectTrace
+    {β : Type*} [Fintype β] [DecidableEq β]
+    {γ : Type*} [Fintype γ] [DecidableEq γ]
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (N : FiniteGeneralKrausInstrument (ι := ι) (κ := β) (α := γ))
+    (s : Finset κ) (t : Finset β) (ρ : FiniteGeneralDensityState ι) :
+    (∑ k ∈ s, ∑ j ∈ t,
+      finiteGeneralKrausInstrumentOutcomeProbability
+        (finiteGeneralKrausInstrumentCompose M N) (k, j) ρ) =
+      (Matrix.trace (ρ.matrix *
+        (∑ k ∈ s,
+          finiteGeneralKrausInstrumentSelectiveHeisenbergApply M k
+            (∑ j ∈ t, finiteGeneralKrausInstrumentEffect N j)))).re := by
+  calc
+    (∑ k ∈ s, ∑ j ∈ t,
+      finiteGeneralKrausInstrumentOutcomeProbability
+        (finiteGeneralKrausInstrumentCompose M N) (k, j) ρ) =
+      ∑ k ∈ s, ∑ j ∈ t,
+        (Matrix.trace (ρ.matrix *
+          finiteGeneralKrausInstrumentEffect
+            (finiteGeneralKrausInstrumentCompose M N) (k, j))).re := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          apply Finset.sum_congr rfl
+          intro j hj
+          exact finiteGeneralKrausInstrumentOutcomeProbability_eq_effectTrace
+            (finiteGeneralKrausInstrumentCompose M N) (k, j) ρ
+    _ = (Matrix.trace (ρ.matrix *
+          (∑ k ∈ s, ∑ j ∈ t,
+            finiteGeneralKrausInstrumentEffect
+              (finiteGeneralKrausInstrumentCompose M N) (k, j)))).re := by
+          congr 1
+          rw [Matrix.mul_sum, Matrix.trace_sum]
+          apply Finset.sum_congr rfl
+          intro k hk
+          rw [Matrix.mul_sum, Matrix.trace_sum]
+    _ = (Matrix.trace (ρ.matrix *
+          (∑ k ∈ s,
+            finiteGeneralKrausInstrumentSelectiveHeisenbergApply M k
+              (∑ j ∈ t, finiteGeneralKrausInstrumentEffect N j)))).re := by
+          rw [finiteGeneralKrausInstrumentCompose_effect_joint_coarse_graining]
