@@ -1,3 +1,33 @@
+## 有限 Kraus instrument の零確率イベント support 特徴付け (2026-12-28)
+
+Added `finiteGeneralKrausInstrumentEventProbability_eq_zero_iff_forall_eq_zero`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. A finite event has
+probability zero exactly when every outcome in that event has zero
+probability. This characterizes the support of the induced finite
+outcome distribution at the event level.
+
+**Assumptions:** a finite multi-Kraus instrument with its built-in
+Kraus-completeness identity, a finite density input, and an arbitrary
+finite event subset. The proof uses nonnegativity of every selective
+outcome probability; no nonempty-event or strict-positivity
+assumption is required.
+
+**Duplicate check:** exact-name GitHub search returned no matches.
+Semantic search found the branchwise outcome nonnegativity theorem
+and event complement / unit-interval laws, but no equivalence
+characterizing a zero-probability finite event by vanishing of every
+selected branch. The declaration is placed after the existing
+event-probability certainty characterization, inside
+`namespace CRPCRD` and the existing noncomputable section, outside
+all existing proof blocks.
+
+**UNVERIFIED:** source commit
+`143c7b7484803b159a9b1b5a321ca204268b4e50` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository builds are
+pending. No GitHub Actions were run.
+
+---
+
 ## 有限 Kraus instrument の確率1イベント補集合特徴付け (2026-12-28)
 
 Added `finiteGeneralKrausInstrumentEventProbability_eq_one_iff_complement_eq_zero`
