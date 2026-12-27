@@ -1,3 +1,33 @@
+## Finite Lüders composition with distinct outcome types (2026-12-27)
+
+Added `finiteProjectiveLudersChannel_compose_eq_product_family_distinct_indices`
+to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It generalizes the
+existing finite sequential Lüders/Kraus composition identity from a
+shared outcome type to two unrelated finite outcome types. The
+composite is indexed by the Cartesian product, with operator order
+preserving the order of application.
+
+**Assumptions:** finite outcome types κ and λ and a finite coordinate
+type ι; arbitrary complex operator families P and Q and arbitrary
+input matrix A. No self-adjointness, idempotence, orthogonality,
+completeness, positivity, or trace-normalization assumption is needed.
+
+**Duplicate check:** exact-name and semantic GitHub searches returned
+no matching declaration. The existing general composition theorem
+uses one common outcome type for both families; this result removes
+that restriction and proves the product-indexed formula for κ × λ.
+The declaration is after the existing Lüders composition results,
+inside `namespace CRPCRD`, and outside the preceding section and
+all existing proof blocks. Its type parameters and Fintype instances
+are explicit.
+
+**UNVERIFIED:** code commit
+`dabc3eedf6b193e8b86c726ee657c93eed2f4820` and this audit update are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module
+and full-repository builds are pending. No GitHub Actions were run.
+
+---
+
 
 ## Three-stage finite Kraus instrument conditional probability chain rule (2026-12-27)
 
