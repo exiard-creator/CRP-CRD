@@ -16222,6 +16222,7 @@ one-outcome Born rule, finite linearity of trace, and the seven-stage
 effect coarse-graining law. It is appended after all dependencies,
 inside the existing namespace and section, outside existing proofs.
 
-**UNVERIFIED:** source commit pending push. Muse's Lean 4.19.0 /
-Mathlib 4.19.0 target-module and full-repository builds are pending.
-No GitHub Actions were run.
+**UNVERIFIED:** source commit
+`3e93426c9fe7a609eed0ae8423ac8bb6dd89677b` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and
+full-repository builds are pending. No GitHub Actions were run.
