@@ -4968,19 +4968,6 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_joint_l1_stability
     ring
   simpa only [hsource_eq] using hbound
 
-/-- Joint L∞ stability of the finite weighted-graph Schrödinger
-resolvent under simultaneous changes of source and on-site potential.
-With unchanged edge couplings, the pointwise residual of the second
-candidate when viewed under the first operator controls the solution
-difference in the supremum norm.
-
-**Assumptions:** finite vertex type `Fin n`; two symmetric,
-nonnegative weighted graphs with identical edge-coupling arrays;
-a common real shift c; a positive coercivity margin μ for the first
-operator; two candidate fields satisfying their respective
-coordinatewise resolvent equations; and a uniform bound M on the
-combined source/potential residual. No connectedness or positive
-lower bound on individual edge weights is required. -/
 /-- Joint L² stability of the finite weighted-graph Schrödinger
 resolvent under simultaneous changes of source and on-site potential.
 With unchanged edge couplings, the squared L² solution difference,
