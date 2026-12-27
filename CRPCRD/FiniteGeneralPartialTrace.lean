@@ -43,9 +43,6 @@ def finiteGeneralPartialTraceRight_krausOperator
     (z : D) : Matrix A (A × D) ℂ :=
   fun a p => if p = (a, z) then 1 else 0
 
-/-- Explicit finite Kraus-sum formula for the general partial trace.
-This realizes discarding D as a finite family of slice operators,
-independently of any positivity or state-normalization premise. -/
 /-- The finite slice Kraus operators form a complete family:
 their adjoint products sum to the identity on the joint system.
 Together with `finiteGeneralPartialTraceRight_kraus_sum`, this is
@@ -60,10 +57,45 @@ theorem finiteGeneralPartialTraceRight_kraus_completeness :
         finiteGeneralPartialTraceRight_krausOperator (A := A) (D := D) z =
       (1 : Matrix (A × D) (A × D) ℂ) := by
   ext p q
-  simp [Matrix.mul_apply, Matrix.conjTranspose_apply,
-    finiteGeneralPartialTraceRight_krausOperator,
-    Matrix.one_apply, Finset.sum_ite_eq', Finset.mem_univ,
-    Prod.mk.injEq, eq_comm]
+  obtain ⟨a, u⟩ := p
+  obtain ⟨b, v⟩ := q
+  simp only [Matrix.sum_apply, Matrix.mul_apply, Matrix.conjTranspose_apply,
+    finiteGeneralPartialTraceRight_krausOperator, Matrix.one_apply,
+    Prod.mk.injEq]
+  by_cases hab : a = b
+  · subst hab
+    by_cases huv : u = v
+    · subst huv
+      rw [Finset.sum_eq_single u]
+      · simp
+      · intro x _ hx
+        simp [hx, Ne.symm hx]
+      · simp
+    · rw [if_neg (by simp [huv])]
+      apply Finset.sum_eq_zero
+      intro x _
+      apply Finset.sum_eq_zero
+      intro y _
+      by_cases h1 : a = y ∧ v = x
+      · have h2 : ¬ (a = y ∧ u = x) := by
+          rintro ⟨-, hu⟩
+          exact huv (hu.trans h1.2.symm)
+        have hux : ¬ u = x := by
+          intro hu
+          exact huv (hu.trans h1.2.symm)
+        simp [h1, h2, hux]
+      · simp [h1]
+  · rw [if_neg (by simp [hab])]
+    apply Finset.sum_eq_zero
+    intro x _
+    apply Finset.sum_eq_zero
+    intro y _
+    by_cases h1 : b = y ∧ v = x
+    · have h2 : ¬ (a = y ∧ u = x) := by
+        rintro ⟨ha, -⟩
+        exact hab (ha.trans h1.1.symm)
+      simp [h1, h2]
+    · simp [h1]
 
 theorem finiteGeneralPartialTraceRight_kraus_sum
     (M : Matrix (A × D) (A × D) ℂ) :
