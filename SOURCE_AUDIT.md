@@ -15346,3 +15346,18 @@ theorem; it is outside all existing proof blocks.
 `728251e7e66ab289cbf837bc817f43be4382c6ff` is pushed to
 `main`. Muse's Lean 4.19.0 target-module and full-repository builds
 are pending. No local build or GitHub Actions were run.
+
+
+## 有限 tensor locality theorem の Muse 指摘に基づく証明修正 (2026-12-28)
+
+Muse の commit `9d50bff` ビルドで報告された
+`finiteGeneralPartialTraceRight_local_lifts_commute` の証明失敗を修正。
+添字を `⟨a, u⟩` と `⟨b, v⟩` に分解し、
+`Fintype.sum_prod_type` による有限直積和の展開後、
+`simp` と `ring` で等式を閉じる証明構造に置き換えた。
+定理文・仮定・数学的主張は変更していない。
+
+**UNVERIFIED:** 修正コード commit
+`36376beb47948e65925942be95aec06ccda902fa` と本監査記録は
+`main` に push 済み。Muse の Lean 4.19.0 対象モジュールおよび
+全体ビルドの再確認待ち。GitHub Actions は使用していない。
