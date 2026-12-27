@@ -522,6 +522,36 @@ theorem finiteProjectiveLudersChannel_idempotent
             simp
           · simp
 
+/-- A finite nonselective Lüders channel removes every matrix block
+between two distinct sectors of an orthogonal projector family.
+Unlike the complete-family fixed-point characterization below,
+this statement allows an incomplete family: no assumption that the
+projectors sum to the identity is needed.
+
+**Assumptions:** finite outcome and coordinate types; self-adjoint
+idempotent projectors; and pairwise orthogonality
+`P k * P l = 0` for distinct outcomes. The input matrix is arbitrary,
+and no completeness, positivity, or trace normalization is assumed. -/
+theorem finiteProjectiveLudersChannel_offDiagonal_block_zero
+    (P : κ → Matrix ι ι ℂ) (A : Matrix ι ι ℂ)
+    (hself : ∀ k, (P k)ᴴ = P k)
+    (hidempotent : ∀ k, P k * P k = P k)
+    (horthogonal : ∀ k l, k ≠ l → P k * P l = 0)
+    (k l : κ) (hkl : k ≠ l) :
+    P k * finiteProjectiveLudersChannel P A * P l = 0 := by
+  classical
+  unfold finiteProjectiveLudersChannel
+  simp_rw [hself]
+  rw [Matrix.mul_sum, Finset.sum_mul]
+  apply Finset.sum_eq_zero
+  intro j hj
+  by_cases hjk : j = k
+  · subst j
+    simp [Matrix.mul_assoc, hidempotent k, horthogonal k l hkl]
+  · have hzero : P k * P j = 0 :=
+      horthogonal k j (Ne.symm hjk)
+    simp [Matrix.mul_assoc, hzero]
+
 /-- The finite projective Lüders channel is self-adjoint for the
 Hilbert-Schmidt trace pairing. Thus its action on either argument of
 the pairing gives the same result.
