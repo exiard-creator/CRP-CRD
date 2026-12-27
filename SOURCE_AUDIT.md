@@ -15289,3 +15289,33 @@ and all referenced energy identities, outside existing proof blocks.
 `main`. Muse's Lean 4.19.0 target-module and full-repository builds
 are pending. No GitHub Actions were run.
 
+## 有限 weighted graph の edgewise threshold に対する Dirichlet energy 厳密欠損分解 (2026-12-28)
+
+Added `finiteWeightedGraphP123Laplacian_edgewise_defect_identity`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. It generalizes
+the scalar comparison-level defect identity to an arbitrary
+edge-dependent threshold function: subtracting the threshold-weighted
+edge energy from the graph Dirichlet energy gives exactly the
+edgewise excess-coupling sum. The threshold need not be symmetric,
+and no mean-zero condition is needed.
+
+**Assumptions:** finite vertex type `Fin n`, the existing symmetric
+finite weighted graph, an arbitrary real function
+`c : Fin n → Fin n → ℝ`, and an arbitrary real field
+`x : Fin n → ℝ`. No positivity or lower-bound relation between
+`c` and the graph couplings is assumed for this exact identity.
+
+**Duplicate check:** the exact declaration name was absent from the
+complete source and GitHub exact-name search returned no matches.
+The existing `finiteWeightedGraphP123Laplacian_complete_spectral_gap_defect_identity`
+only treats one scalar threshold and additionally assumes zero mean;
+this theorem permits independent thresholds on every ordered edge.
+It is placed inside `namespace CRPCRD`, after the energy identity
+and the scalar-threshold defect identity it generalizes, outside all
+existing proof blocks. All type parameters and instances are explicit
+or inferred from the finite graph structure.
+
+**UNVERIFIED:** code commit
+`71dcf45d4447196371ad2a6a660253757741040d` is pushed to
+`main`. Muse's Lean 4.19.0 target-module and full-repository builds
+are pending. No local build or GitHub Actions were run.
