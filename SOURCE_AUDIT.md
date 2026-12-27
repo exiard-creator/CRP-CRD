@@ -16193,3 +16193,35 @@ outside all existing proof blocks.
 `f984b8ef3e450ac324515aa3eea2fd2dee66399b` is pushed to `main`.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
 builds are pending. No GitHub Actions were run.
+
+
+---
+
+## 七段階有限 Kraus instrument の joint-event 確率と Born trace pairing (2026-12-28)
+
+Added `finiteGeneralKrausInstrumentCompose_sevenStage_joint_event_probability_eq_effectTrace`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. For arbitrary finite
+event subsets at all seven stages, the joint-event probability equals
+the Born trace pairing of the input density matrix with the seven
+chronological selective Heisenberg pullbacks of the seventh-stage
+coarse-grained effect. This is the state-level counterpart of the
+existing seven-stage operator-level coarse-graining law.
+
+**Assumptions:** seven finite Kraus instruments on the same finite
+system, finite outcome and Kraus-index types, their built-in
+completeness identities, a finite density input, and arbitrary finite
+event subsets at all seven stages. No invertibility,
+nonzero-probability, or additional normalization assumption is
+required.
+
+**Duplicate check:** exact-name search returned no match. Semantic
+search found the six-stage state-level Born pairing and seven-stage
+operator-level coarse-graining theorem, but no seven-stage
+state-level joint-event probability pairing. The theorem applies the
+one-outcome Born rule, finite linearity of trace, and the seven-stage
+effect coarse-graining law. It is appended after all dependencies,
+inside the existing namespace and section, outside existing proofs.
+
+**UNVERIFIED:** source commit pending push. Muse's Lean 4.19.0 /
+Mathlib 4.19.0 target-module and full-repository builds are pending.
+No GitHub Actions were run.
