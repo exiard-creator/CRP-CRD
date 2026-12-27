@@ -2630,7 +2630,7 @@ theorem finiteStochasticKernel_invariantProbability_observable_drift_zero
                   (∑ a, K.weight b a * ρ.population a) := by
                     apply Finset.sum_congr rfl
                     intro b hb
-                    rw [Finset.sum_mul]
+                    rw [← Finset.mul_sum]
                     apply Finset.sum_congr rfl
                     intro a ha
                     ring
