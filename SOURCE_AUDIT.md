@@ -10364,3 +10364,37 @@ criterion.
 pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
 full repository builds are pending. No local build or GitHub
 Actions were run.
+
+
+## 有限重み付きグラフ Schrödinger propagator のユニタリ性 (2026-12-27)
+
+Added `finiteWeightedGraphP123Schrodinger_propagator_unitary` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. It establishes both
+left and right unitary identities for the graph-specific Schrödinger
+propagator with the explicit action scale `hbar). Thus the finite
+weighted-graph evolution preserves total squared amplitude at every
+real time. This supplies the unitary-evolution consequence for the
+actual graph Hamiltonian used in Propositions 12.2–12.4, rather than
+leaving its physical propagator as only a norm-tail estimate.
+
+**Assumptions:** finite vertex type `Fin n); the existing symmetric
+nonnegative weighted graph and real on-site potential (which make
+the graph Hamiltonian Hermitian); arbitrary real time `t`; and
+strictly positive real action scale `hbar`. No connectedness,
+aperiodicity, lower edge-weight bound, or continuum assumption is
+required.
+
+**Duplicate check:** grep checked the exact declaration name
+`finiteWeightedGraphP123Schrodinger_propagator_unitary` and searched
+for finite weighted-graph propagator unitarity / norm preservation.
+No graph-specific theorem with the explicit `hbar)-scaled
+propagator was found. The existing generic
+`finiteHermitianHamiltonian_schrodinger_propagator_unitary`
+covers an arbitrary finite Hermitian matrix with dimensionless
+`hbar = 1`; it does not state this weighted-graph Hamiltonian
+specialization with the paper's explicit positive action scale.
+
+**UNVERIFIED:** code commit `ec5a3b4` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
+full repository builds are pending. No local build or GitHub Actions
+were run.
