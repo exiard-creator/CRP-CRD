@@ -3036,6 +3036,73 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_l2_difference_bound
     (fun i => x i - y i) (fun i => f i - g i) hdiff
 
 
+/-- Quantitative L² stability under a change of the real shift in
+the finite weighted-graph Schrödinger resolvent. The estimate controls
+the difference of solutions by the combined source mismatch and the
+explicit shift-perturbation term (d-c)y.
+
+**Assumptions:** a finite symmetric nonnegative weighted graph with
+its fixed real potential; a coercivity margin μ > 0 for the reference
+shift c, meaning μ ≤ c + Vᵢ at every vertex; arbitrary real shifts
+c and d; and two real solutions satisfying the corresponding
+coordinatewise resolvent equations with sources f and g. No
+connectedness or positive lower bound on edge weights is required.
+This is a finite-dimensional conditional stability estimate. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_shift_stability_bound
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c d μ : ℝ) (hμ : 0 < μ)
+    (hcoercive : ∀ i : Fin n, μ ≤ c + G.potential i)
+    (x y f g : Fin n → ℝ)
+    (hx : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i)
+    (hy : ∀ i,
+      d * y i +
+        (G.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction G y i) = g i) :
+    μ ^ 2 * (∑ i, (x i - y i) ^ 2) ≤
+      ∑ i, (f i - g i + (d - c) * y i) ^ 2 := by
+  have hlinear (i : Fin n) :
+      finiteWeightedGraphP123LaplacianAction G
+          (fun j => x j - y j) i =
+        finiteWeightedGraphP123LaplacianAction G x i -
+          finiteWeightedGraphP123LaplacianAction G y i := by
+    change
+      (∑ j, G.kappa i j * ((x i - y i) - (x j - y j))) =
+        (∑ j, G.kappa i j * (x i - x j)) -
+          (∑ j, G.kappa i j * (y i - y j))
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro j _
+    ring
+  have hdiff : ∀ i,
+      c * (x i - y i) +
+        (G.potential i * (x i - y i) +
+          finiteWeightedGraphP123LaplacianAction G
+            (fun j => x j - y j) i) =
+        f i - g i + (d - c) * y i := by
+    intro i
+    rw [hlinear i]
+    rw [show c * (x i - y i) +
+        (G.potential i * (x i - y i) +
+          (finiteWeightedGraphP123LaplacianAction G x i -
+            finiteWeightedGraphP123LaplacianAction G y i)) =
+        (c * x i +
+          (G.potential i * x i +
+            finiteWeightedGraphP123LaplacianAction G x i)) -
+        (d * y i +
+          (G.potential i * y i +
+            finiteWeightedGraphP123LaplacianAction G y i)) +
+          (d - c) * y i by ring]
+    rw [hx i, hy i]
+    ring
+  exact finiteWeightedGraphP123Schrodinger_resolvent_l2_bound
+    G c μ hμ hcoercive
+    (fun i => x i - y i)
+    (fun i => f i - g i + (d - c) * y i) hdiff
+
+
 /-- L² stability of the shifted finite weighted-graph resolvent.
 For c > 0, the Euclidean squared norm of a solution is bounded by
 the squared norm of its source divided by c². The proof combines the
