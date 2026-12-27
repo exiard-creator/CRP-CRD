@@ -29,11 +29,11 @@ result is an L² estimate. No theorem combines the two-potential
 perturbation with uniform potential/solution bounds to give this
 pointwise sup-norm estimate.
 
-**UNVERIFIED:** code commit `0c84fcf` (proof binder-order
-correction after initial commit `459ea88`) and this audit entry
-are pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module
-and full repository builds are pending. No local build or GitHub
-Actions were run.
+**VERIFIED:** Muse confirmed code commit `7aaa057`:
+`CRPCRD.FiniteGraphSchrodingerPropagation` passed with exit 0
+and zero errors, and the full repository build succeeded. The
+proof correction changed the final `mul_le_mul` argument from
+`hB` to `hδ`; the theorem statement and assumptions are unchanged.
 
 ---
 
