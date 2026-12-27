@@ -1192,7 +1192,7 @@ theorem finiteSpectrumBroadcastGlobalMatrix_twoFragmentJointDiagonal
         simp [g]
       · by_cases hts : t = s
         · subst t
-          simp [g, hrs]
+          simp [g, hrs, Ne.symm hrs]
         · have htrace := (S.record t k).trace_one
           simpa [g, htr, hts, Matrix.trace] using htrace
     calc
@@ -1338,10 +1338,10 @@ theorem finiteSpectrumBroadcastGlobalMatrix_twoFragmentPartialTrace_eq_tensor_pr
         intro t
         by_cases htr : t = r
         · subst t
-          simp [g, Ne.symm hrs, hx.1]
+          simp [g, hrs, Ne.symm hrs, hx.1]
         · by_cases hts : t = s
           · subst t
-            simp [g, hrs, hx.2]
+            simp [g, hrs, Ne.symm hrs, hx.2]
           · simp [g, htr, hts]
       · rw [if_neg hx]
         rcases not_and_or.mp hx with hri | hsj
