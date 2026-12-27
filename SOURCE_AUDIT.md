@@ -9946,5 +9946,6 @@ After Muse reported failures at lines 437 and 453 on code commit
 `m`. Also applied the three-argument `abs_sub_le` form with
 zero as the middle term, then simplified using endpoint
 nonnegativity. The theorem statement and assumptions are unchanged.
-Code correction commit: `cbccf91`. **UNVERIFIED** pending Muse's
-Lean 4.19.0 / Mathlib 4.19.0 build.
+Code correction commit: `cbccf91`. **VERIFIED:** Muse confirmed
+commit `e283940` passed `CRPCRD.FiniteStochasticEvolution` with
+exit 0 and zero errors, and the full repository build succeeded.
