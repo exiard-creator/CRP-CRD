@@ -1,3 +1,38 @@
+## 有限確率核の合成に対する一様 minorization 下界の積則 (2026-12-28)
+
+Added
+`finiteStochasticKernelComp_uniformMinorization` to
+`CRPCRD/FiniteStochasticEvolution.lean`. If every entry of K is at
+least εK and every entry of L is at least εL, then every entry of the
+composed kernel K after L is at least n·εK·εL. This is a quantitative
+composition law for Doeblin-type uniform lower bounds and supplies a
+composable minorization estimate for finite stochastic evolution.
+
+**Assumptions:** finite state space `Fin n`; two finite nonnegative
+column-stochastic kernels K and L; nonnegative real constants εK and
+εL; and entrywise lower bounds εK ≤ Kᵢⱼ and εL ≤ Lᵢⱼ. No
+irreducibility, reversibility, invariant probability state, or
+additional positivity assumption is required.
+
+**Duplicate check:** exact-name search for
+`finiteStochasticKernelComp_uniformMinorization` returned no match.
+The module already proves binary composition, associativity,
+one-step L¹ contraction, and strict contraction under uniform
+minorization, but does not give the entrywise lower-bound law for
+composed kernels. The proof expands the composition sum and applies
+the two entrywise bounds termwise. The declaration is placed
+immediately after the kernel-composition definition and its
+associativity theorem, inside `namespace CRPCRD.Omnidirectional`,
+with all finite type parameters and assumptions explicit. No
+existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source commit
+`8d68266fc79ecc79ce89edc3511f2eaaf41431e4` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository builds are
+pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限 visibility-ray 最小解の一意性と情報作用素 kernel の自明性の同値 (2026-12-28)
 
 Added `finiteVisibilityRayObjective_unique_iff_information_kernel_trivial`
@@ -17715,7 +17750,9 @@ binary evolution-composition theorem, inside
 and outside all proof blocks. No existing definition or theorem
 statement was changed.
 
-**UNVERIFIED:** source commit
-`b7f07113d6ae55fafb9afc48743886205c7d28c6` is pushed to `main`.
-Muse's Lean 4.19.0 target-module and full-repository builds are
-pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed audit commit
+`0860ebf029cb48e3f6c31a3dc5bc79b4563e0e53`: target module
+`CRPCRD.FiniteStochasticEvolution` exited 0 with zero errors, and
+the full-repository build succeeded. This verifies source commit
+`b7f07113d6ae55fafb9afc48743886205c7d28c6`. No `error/error.md`
+changes and no GitHub Actions were used.
