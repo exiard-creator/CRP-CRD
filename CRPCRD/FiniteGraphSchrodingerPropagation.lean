@@ -4513,4 +4513,76 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_source_linf_stability
     hsource hdiff
 
 
+
+
+/-- Strict total-mass defect for the finite weighted-graph
+Schrödinger resolvent. If the source is nonnegative and nonzero, the
+positive-edge graph is connected, and the diagonal coefficient is
+at least μ everywhere and strictly larger at one vertex, then the
+total solution mass is strictly smaller than the total source mass
+divided by μ.
+
+**Assumptions:** finite vertex type; symmetric nonnegative weighted
+graph; μ > 0; μ ≤ c + G.potential i at every vertex, with strict
+inequality at at least one vertex; nonnegative source with at least
+one strictly positive coordinate; positive-edge connectivity; and
+a candidate solution of the coordinatewise resolvent equation.
+No uniform positive lower bound on edge weights is required. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_strict_mass_defect_of_connected
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c μ : ℝ) (hμ : 0 < μ)
+    (hcoercive : ∀ i : Fin n, μ ≤ c + G.potential i)
+    (hstrict : ∃ j : Fin n, μ < c + G.potential j)
+    (x f : Fin n → ℝ)
+    (hf : ∀ i, 0 ≤ f i)
+    (hsource : ∃ j, 0 < f j)
+    (hconnected : ∀ i j,
+      FiniteWeightedGraphP123PositiveConnected G i j)
+    (hsolve : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i) :
+    μ * (∑ i, x i) < ∑ i, f i := by
+  have hdiag : ∀ i : Fin n, 0 < c + G.potential i := by
+    intro i
+    exact lt_of_lt_of_le hμ (hcoercive i)
+  have hxpos :=
+    finiteWeightedGraphP123Schrodinger_resolvent_pos_of_connected
+      G c hdiag x f hf hsource hconnected hsolve
+  have hmass :=
+    finiteWeightedGraphP123Schrodinger_resolvent_total_mass
+      G c x f hsolve
+  obtain ⟨j, hj⟩ := hstrict
+  have hdefect_nonneg : ∀ i : Fin n,
+      0 ≤ (c + G.potential i - μ) * x i := by
+    intro i
+    exact mul_nonneg
+      (sub_nonneg.mpr (hcoercive i))
+      (le_of_lt (hxpos i))
+  have hdefect_pos :
+      0 < (c + G.potential j - μ) * x j :=
+    mul_pos (by linarith) (hxpos j)
+  have hsum_defect :
+      0 < ∑ i, (c + G.potential i - μ) * x i := by
+    exact lt_of_lt_of_le hdefect_pos
+      (Finset.single_le_sum
+        (fun i hi => hdefect_nonneg i) (Finset.mem_univ j))
+  have hdecomp :
+      (∑ i, (c + G.potential i) * x i) =
+        μ * (∑ i, x i) +
+          ∑ i, (c + G.potential i - μ) * x i := by
+    calc
+      _ = ∑ i, (μ * x i +
+            (c + G.potential i - μ) * x i) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              ring
+      _ = (∑ i, μ * x i) +
+            ∑ i, (c + G.potential i - μ) * x i := by
+              rw [Finset.sum_add_distrib]
+      _ = _ := by rw [← Finset.mul_sum]
+  rw [← hmass, hdecomp]
+  linarith
+
+
 end CRPCRD
