@@ -1,3 +1,35 @@
+## 有限 retained-subsystem Kraus 逐次操作の observable pairing 双対則 (2026-12-27)
+
+Added `finiteGeneralPartialTraceRight_retainedKraus_sequential_observable_pairing`
+to `CRPCRD/FiniteGeneralPartialTrace.lean`. The trace pairing of the
+reduced output after two successive retained-side Kraus operations
+equals the pairing of the original reduced input with the observable
+pulled back through the second stage and then the first stage. This
+states the explicit Schrödinger-Heisenberg duality for the sequential
+operation, rather than only its output-matrix composition law.
+
+**Assumptions:** finite retained and discarded coordinate types and
+finite Kraus-index types E and F; arbitrary complex retained Kraus
+matrices V and W, an arbitrary complex retained observable O, and an
+arbitrary complex joint input matrix M. No completeness, positivity,
+Hermiticity, or trace-normalization assumption is imposed.
+
+**Duplicate check:** exact-name GitHub search returned no matches.
+The existing retained-Kraus intertwining and sequential-composition
+theorems identify the reduced output, while the local-expectation
+theorem handles a single observable pairing; none states this
+two-stage reverse-order observable pullback identity. The theorem
+is inside `namespace CRPCRD`, after the retained-Kraus composition
+and local-expectation declarations it uses, and outside existing
+proof blocks.
+
+**UNVERIFIED:** code commit
+`553bf46b32610d001455274dbbb5e46ef6bf70cd` and this audit update are pushed to
+`main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and
+full-repository builds are pending. No GitHub Actions were run.
+
+---
+
 ## 有限 discarded-subsystem Kraus 操作の observable-resolved trace-defect 公式 (2026-12-27)
 
 Added `finiteGeneralPartialTraceRight_discardedKraus_observable_trace_defect`
