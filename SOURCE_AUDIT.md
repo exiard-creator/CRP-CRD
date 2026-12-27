@@ -75,8 +75,10 @@ or continuum claim and adds no premise to any paper theorem.
 
 **Lean 4.19.0 typeclass correction (2026-12-28):** Muse's first build exposed that the two new declarations accidentally redeclared `ι` locally, shadowing the section-level local-coordinate type `ι` used by `FiniteSpectrumBroadcastDensityData`. This made the explicit `[Fintype ι]` and `[DecidableEq ι]` instances refer to a different type from the record matrices, causing the reported function-space `Fintype`, decidability, universe, and scalar-action synthesis failures. Removed only the shadowing local type binder and its now-redundant instance binders from both declarations; they now use the existing section-level `ι` and its finite instances. No mathematical assumptions, theorem statements, or definitions' mathematical content were changed. Muse's requested target-module and full-repository recheck are pending.
 
+**Lean 4.19.0 binder-scope correction (2026-12-28):** Muse identified that the section-level `ι` variable is out of scope for these declarations because the enclosing section has already ended. The prior attempt removed the local binder, leaving `(ι := ι)` to refer to an unbound implicit type. Both declarations now explicitly bind `{ι : Type*} [Fintype ι] [DecidableEq ι]` alongside `{K R : Type*}` and their finite instances. This is a type-parameter scoping correction only; the definitions, theorem statement, mathematical assumptions, and proof claims are unchanged. Target-module and full-repository rebuild by Muse are pending.
+
 **UNVERIFIED:** source commit
-`0295dd0290778ac025b3f6f2d9294d0abf4961e0` is pushed to `main`.
+`4050fbc3511e232cb5b52a12693224191d111301` is pushed to `main`.
 Muse's Lean 4.19.0 target-module and full-repository builds are pending.
 No `error/error.md` changes and no GitHub Actions were used.
 
