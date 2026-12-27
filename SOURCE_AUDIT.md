@@ -13076,3 +13076,35 @@ evolution and matrix-vector identities on which the proof relies.
 **UNVERIFIED:** code commit `0e9aaf8` is pushed to `main`.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
 builds are pending. No local build or GitHub Actions were run.
+
+
+## 有限 POVM の任意イベントへの coarse-graining と正値性 (2026-12-27)
+
+Added `finiteGeneralPOVMEventEffect` and
+`finiteGeneralPOVM_eventEffect_positive` to
+`CRPCRD/FiniteGeneralQuantumMeasurement.lean`. For any subset
+of outcomes, the sum of its effects is again positive semidefinite.
+This formalizes the event effect obtained by coarse-graining an
+arbitrary finite collection of POVM outcomes; it does not assume
+that the effects commute, have rank one, or are simultaneously
+diagonalizable. Also added the corresponding event-probability sum
+and its nonnegativity theorem.
+
+**Assumptions:** finite outcome type and finite coordinate type;
+a POVM consisting of positive-semidefinite effects whose total sum
+is the identity; and an arbitrary finite subset of outcomes. The
+input vector is arbitrary and need not be normalized.
+
+**Duplicate check:** searched the exact proposed declaration name
+`finiteGeneralPOVM_eventEffect_positive` in the repository; no
+match was found. Inspected the complete
+`FiniteGeneralQuantumMeasurement.lean` source. The existing
+`finiteGeneralPOVM_effect_complement_positive` concerns the
+complement of one individual outcome, while
+`FiniteDiagonalPOVM` has a two-level diagonal coarse-graining
+result. Neither establishes positivity of the sum over an arbitrary
+event for a general, possibly noncommuting matrix POVM.
+
+**UNVERIFIED:** code commit `c5b8003` is pushed to `main`.
+Lean 4.19.0 / Mathlib 4.19.0 module and full repository builds are
+pending Muse confirmation. No local build or GitHub Actions were run.
