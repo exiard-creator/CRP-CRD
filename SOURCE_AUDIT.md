@@ -1,3 +1,33 @@
+
+---
+
+## 六段階有限 Kraus instrument の joint-event 効果 coarse-graining (2026-12-28)
+
+Added `finiteGeneralKrausInstrumentCompose_sixStage_effect_joint_coarse_graining`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. For arbitrary finite
+event subsets at all six stages, the joint effect of the left-associated
+six-instrument composite is the sum of the six chronological selective
+Heisenberg pullbacks of the final-stage coarse-grained effect. All six
+outcome restrictions remain explicit; no intermediate stage is
+marginalized.
+
+**Assumptions:** six finite Kraus instruments on the same finite
+system, finite outcome and Kraus-index types, their built-in
+completeness identities, and arbitrary finite event subsets at all
+six stages. No input state, invertibility, or nonzero-probability
+assumption is required.
+
+**Duplicate check:** exact-name and semantic GitHub searches returned
+no six-stage match. The theorem extends the existing five-stage
+arbitrary-event coarse-graining law by composing it with the existing
+one-stage joint-effect coarse-graining identity. It is appended after
+all dependencies, inside `namespace CRPCRD` and the noncomputable
+section, outside existing proof blocks.
+
+**UNVERIFIED:** source commit
+`d3f4ac8129c5844a1e502ce74b0d417ad5335abf` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
+builds are pending. No local build or GitHub Actions were run.
 ## 五段階有限 Kraus instrument の joint-event 効果 coarse-graining (2026-12-28)
 
 Added `finiteGeneralKrausInstrumentCompose_fiveStage_effect_joint_coarse_graining` to
@@ -15690,7 +15720,10 @@ chain theorem. The declaration is appended after both dependencies,
 inside `namespace CRPCRD` and the existing noncomputable section,
 outside all existing proof blocks.
 
-**UNVERIFIED:** code commit
-`857414994c8f0f64f94143f79e5cae19074c2c1a` is pushed to `main`.
-Muse's Lean 4.19.0 target-module and full-repository builds are pending.
-No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed that `main` at commit
+`a949904d975ab1761fbecc20b056f71a7b0747d2` builds successfully:
+target module `CRPCRD.FiniteGeneralKrausInstrument` exited 0 with
+zero errors, and the full-repository build also succeeded. The theorem
+code is from commit
+`857414994c8f0f64f94143f79e5cae19074c2c1a`. No GitHub Actions
+were run.
