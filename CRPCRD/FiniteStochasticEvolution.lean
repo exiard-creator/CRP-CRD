@@ -2963,4 +2963,174 @@ theorem finiteStochasticKernel_invariantProbability_positive_support_reachabilit
       exact Relation.ReflTransGen.trans hback ih
 
 
+/-- Every finite column-stochastic kernel on a nonempty finite state
+space has an invariant probability state.
+
+The proof uses Cesàro averages of the iterates of a point mass. Each
+average lies in the standard probability simplex, which is compact.
+The existing finiteStochasticEvolutionIterate_cesaro_l1_drift
+bound gives a one-step defect at most 2 / (m + 1). A convergent
+subsequence therefore has an invariant limit, since finite stochastic
+evolution is continuous coordinatewise.
+
+Assumptions: a finite nonnegative column-stochastic kernel on Fin n
+and the explicit nonemptiness condition 0 < n. No irreducibility,
+reversibility, aperiodicity, or positive lower bound on transition
+weights is assumed. -/
+theorem finiteStochasticKernel_invariant_probability_exists
+    {n : ℕ} (K : FiniteStochasticKernel n) (hn : 0 < n) :
+    ∃ σ : FiniteProbabilityState n,
+      finiteStochasticEvolution K σ = σ := by
+  classical
+  let q : Fin n := ⟨0, hn⟩
+  let ρ : FiniteProbabilityState n :=
+    ⟨Pi.single q (1 : ℝ), by
+      intro i
+      simp, by
+      simp⟩
+  let cesaro : ℕ → Fin n → ℝ := fun m i =>
+    (1 / ((m + 1 : ℕ) : ℝ)) *
+      ∑ r ∈ Finset.range (m + 1),
+        (finiteStochasticEvolutionIterate K r ρ).population i
+  have hsumIter (m : ℕ) :
+      (∑ i, ∑ r ∈ Finset.range (m + 1),
+        (finiteStochasticEvolutionIterate K r ρ).population i) =
+        ((m + 1 : ℕ) : ℝ) := by
+    rw [Finset.sum_comm]
+    calc
+      (∑ r ∈ Finset.range (m + 1), ∑ i,
+          (finiteStochasticEvolutionIterate K r ρ).population i) =
+          ∑ r ∈ Finset.range (m + 1), 1 := by
+            apply Finset.sum_congr rfl
+            intro r hr
+            exact (finiteStochasticEvolutionIterate K r ρ).total_one
+      _ = ((m + 1 : ℕ) : ℝ) := by simp
+  have hcesaro_nonneg (m : ℕ) (i : Fin n) : 0 ≤ cesaro m i := by
+    simp only [cesaro]
+    apply mul_nonneg
+    · positivity
+    · apply Finset.sum_nonneg
+      intro r hr
+      exact (finiteStochasticEvolutionIterate K r ρ).nonneg i
+  have hcesaro_total (m : ℕ) : ∑ i, cesaro m i = 1 := by
+    calc
+      (∑ i, cesaro m i) =
+          (1 / ((m + 1 : ℕ) : ℝ)) *
+            (∑ i, ∑ r ∈ Finset.range (m + 1),
+              (finiteStochasticEvolutionIterate K r ρ).population i) := by
+                simp only [cesaro]
+                rw [← Finset.mul_sum]
+      _ = (1 / ((m + 1 : ℕ) : ℝ)) * ((m + 1 : ℕ) : ℝ) := by
+            rw [hsumIter]
+      _ = 1 := by
+            have hN : ((m + 1 : ℕ) : ℝ) ≠ 0 := by positivity
+            field_simp
+  have hcesaro_mem (m : ℕ) :
+      cesaro m ∈ stdSimplex ℝ (Fin n) := by
+    change (∀ i, 0 ≤ cesaro m i) ∧ ∑ i, cesaro m i = 1
+    exact ⟨hcesaro_nonneg m, hcesaro_total m⟩
+  obtain ⟨x, hx, φ, hφ, hseq⟩ :=
+    IsCompact.tendsto_subseq
+      (isCompact_stdSimplex ℝ (Fin n)) hcesaro_mem
+  change (∀ i, 0 ≤ x i) ∧ ∑ i, x i = 1 at hx
+  let evolveVec : (Fin n → ℝ) → (Fin n → ℝ) :=
+    fun p i => ∑ j, K.weight i j * p j
+  have hevolve_cont : Continuous evolveVec := by
+    fun_prop [evolveVec]
+  have hcesaro_seq :
+      Tendsto (fun m => cesaro (φ m)) atTop (𝓝 x) := by
+    simpa only [Function.comp_apply] using hseq
+  have htel (k : ℕ) (i : Fin n) :
+      (∑ r ∈ Finset.range k,
+        ((finiteStochasticEvolutionIterate K (r + 1) ρ).population i -
+          (finiteStochasticEvolutionIterate K r ρ).population i)) =
+        (finiteStochasticEvolutionIterate K k ρ).population i -
+          ρ.population i := by
+    induction k with
+    | zero =>
+        simp [finiteStochasticEvolutionIterate]
+    | succ k ih =>
+        rw [Finset.sum_range_succ, ih]
+        simp only [finiteStochasticEvolutionIterate]
+        ring
+  have hboundary (m : ℕ) (i : Fin n) :
+      evolveVec (cesaro m) i - cesaro m i =
+        (1 / ((m + 1 : ℕ) : ℝ)) *
+          ((finiteStochasticEvolutionIterate K (m + 1) ρ).population i -
+            ρ.population i) := by
+    simpa [evolveVec, cesaro] using
+      (finiteStochasticEvolutionIterate_cesaro_boundary_identity
+        K ρ (m + 1) (Nat.succ_pos m) i)
+  have hcoordBound (m : ℕ) (i : Fin n) :
+      |evolveVec (cesaro m) i - cesaro m i| ≤
+        2 / ((m + 1 : ℕ) : ℝ) := by
+    have hdrift :=
+      finiteStochasticEvolutionIterate_cesaro_l1_drift
+        K ρ (m + 1) (Nat.succ_pos m)
+    have hsingle :
+        |(1 / ((m + 1 : ℕ) : ℝ)) *
+          (∑ r ∈ Finset.range (m + 1),
+            ((finiteStochasticEvolutionIterate K (r + 1) ρ).population i -
+              (finiteStochasticEvolutionIterate K r ρ).population i))| ≤
+        ∑ j, |(1 / ((m + 1 : ℕ) : ℝ)) *
+          (∑ r ∈ Finset.range (m + 1),
+            ((finiteStochasticEvolutionIterate K (r + 1) ρ).population j -
+              (finiteStochasticEvolutionIterate K r ρ).population j))| :=
+      Finset.single_le_sum
+        (fun j hj => abs_nonneg _) (Finset.mem_univ i)
+    calc
+      |evolveVec (cesaro m) i - cesaro m i| =
+          |(1 / ((m + 1 : ℕ) : ℝ)) *
+            ((finiteStochasticEvolutionIterate K (m + 1) ρ).population i -
+              ρ.population i)| := by rw [hboundary]
+      _ = |(1 / ((m + 1 : ℕ) : ℝ)) *
+            (∑ r ∈ Finset.range (m + 1),
+              ((finiteStochasticEvolutionIterate K (r + 1) ρ).population i -
+                (finiteStochasticEvolutionIterate K r ρ).population i)) := by
+              rw [← htel (m + 1) i]
+      _ ≤ ∑ j, |(1 / ((m + 1 : ℕ) : ℝ)) *
+            (∑ r ∈ Finset.range (m + 1),
+              ((finiteStochasticEvolutionIterate K (r + 1) ρ).population j -
+                (finiteStochasticEvolutionIterate K r ρ).population j))| :=
+              hsingle
+      _ ≤ 2 / ((m + 1 : ℕ) : ℝ) := hdrift
+  have hboundlim :
+      Tendsto (fun m => 2 / ((φ m + 1 : ℕ) : ℝ)) atTop (𝓝 0) := by
+    simpa only [Function.comp_apply] using
+      (tendsto_const_div_atTop_nhds_zero_nat (2 : ℝ)).comp
+        (tendsto_atTop_add_const_right atTop 1 hφ.tendsto_atTop)
+  have hdefect_tendsto :
+      Tendsto
+        (fun m => evolveVec (cesaro (φ m)) - cesaro (φ m))
+        atTop (𝓝 (0 : Fin n → ℝ)) := by
+    refine tendsto_pi_nhds.2 ?_
+    intro i
+    have habs :
+        Tendsto
+          (fun m => |(evolveVec (cesaro (φ m)) - cesaro (φ m)) i|)
+          atTop (𝓝 0) := by
+      apply squeeze_zero (fun m => abs_nonneg _) ?_ hboundlim
+      intro m
+      simpa using hcoordBound (φ m) i
+    exact (tendsto_zero_iff_norm_tendsto_zero).2
+      (by simpa only [Real.norm_eq_abs] using habs)
+  have hevolve_seq :
+      Tendsto (fun m => evolveVec (cesaro (φ m))) atTop
+        (𝓝 (evolveVec x)) :=
+    hevolve_cont.continuousAt.tendsto.comp hcesaro_seq
+  have hdefect_limit :
+      Tendsto
+        (fun m => evolveVec (cesaro (φ m)) - cesaro (φ m))
+        atTop (𝓝 (evolveVec x - x)) :=
+    hevolve_seq.sub hcesaro_seq
+  have hfixed : evolveVec x = x :=
+    sub_eq_zero.mp (tendsto_nhds_unique hdefect_limit hdefect_tendsto)
+  let σ : FiniteProbabilityState n := ⟨x, hx.1, hx.2⟩
+  refine ⟨σ, ?_⟩
+  apply finiteProbabilityState_ext
+  intro i
+  have hi := congrFun hfixed i
+  simpa [σ, evolveVec, finiteStochasticEvolution] using hi
+
+
 end CRPCRD.Omnidirectional
