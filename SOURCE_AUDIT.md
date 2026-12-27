@@ -13659,3 +13659,35 @@ joint-diagonal theorem it extends.
 is pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module
 and full-repository builds are pending. No local build or GitHub
 Actions were run.
+
+## Section 12: quantitative spectral gap for a complete finite weighted graph (2026-12-27)
+
+Added `finiteWeightedGraphP123Laplacian_complete_spectral_gap` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For a finite weighted
+graph whose every off-diagonal coupling is at least a common positive
+constant `c`, the theorem proves the Poincare/spectral-gap estimate
+`c * n * Σᵢ xᵢ² ≤ Σᵢ xᵢ (Lx)ᵢ` for every mean-zero real vertex field.
+The constant is explicit: `n*c`. The proof combines the existing
+Dirichlet-energy identity, the uniform edge lower bound, and the
+finite pairwise-difference identity for a mean-zero vector.
+
+**Assumptions:** finite vertex type `Fin n`; symmetric nonnegative
+weights from `FiniteWeightedGraphP123`; a constant `c > 0` with
+`c ≤ κᵢⱼ` for every distinct pair; and `Σᵢ xᵢ = 0`. The conclusion
+includes positivity of `c`. The uniform lower bound is stronger than
+mere connectedness; this theorem does not claim a quantitative gap
+for arbitrary sparse connected graphs or a continuum Poincare bound.
+
+**Duplicate check:** inspected the complete current
+`FiniteGraphSchrodingerPropagation.lean` and checked that the exact
+proposed theorem name was absent. GitHub exact-name search also
+returned no match. Existing results characterize the Laplacian kernel
+on positive-edge components and establish Dirichlet-energy positivity,
+but do not give this quantitative `n*c` lower bound. The theorem is
+inside `namespace CRPCRD`, after the Laplacian action and the
+Dirichlet-energy identity it uses.
+
+**UNVERIFIED:** code is pushed to `main` in commit
+`4eb357b016b1160b0e686c7690b63fdfd25335f7`. The Lean 4.19.0 /
+Mathlib 4.19.0 target-module and full-repository builds are pending
+Muse's verification. No local build or GitHub Actions were run.
