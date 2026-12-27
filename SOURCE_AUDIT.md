@@ -1,3 +1,34 @@
+## 有限定常確率状態における任意 observable の期待値保存 (2026-12-28)
+
+Added `finiteStochasticKernel_invariantProbability_observable_expectation_preserved` to `CRPCRD/FiniteStochasticEvolution.lean`. It states the
+observable-side stationarity identity: averaging the one-step conditional
+expectation against an invariant distribution leaves the observable's
+stationary expectation unchanged.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+`Fin n`; an invariant finite probability state; and an arbitrary real
+observable `f : Fin n → ℝ`. No reversibility, irreducibility, or
+strict positivity of transition weights is assumed. The proof derives
+the coordinate stationarity equations and exchanges the two finite
+sums; no existing definition or theorem statement is changed.
+
+**Duplicate check:** exact-name searches for
+`finiteStochasticKernel_invariantProbability_observable_expectation_preserved`,
+`finiteStochasticKernel_invariantProbability_observable_mean_preserved`,
+and `finiteStochasticKernel_stationary_expectation_invariant` returned
+no matches. The module has a stationary observable-drift-zero identity,
+but this exported expectation-preservation equation is a distinct,
+directly reusable dual formulation. The theorem is appended inside
+`namespace CRPCRD.Omnidirectional`, after all referenced declarations
+and outside existing proof blocks. All finite type parameters are
+explicit.
+
+**UNVERIFIED:** source commit pending; Muse Lean 4.19.0 target-module
+and full-repository builds are required. No `error/error.md` changes
+and no GitHub Actions were used.
+
+---
+
 ## 有限確率核の凸混合に対する重み付き L¹ 収縮係数評価 (2026-12-28)
 
 Added
