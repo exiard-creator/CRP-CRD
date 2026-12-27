@@ -2425,7 +2425,7 @@ theorem finiteGeneralKrausInstrumentCompose_sixStage_effect_joint_coarse_grainin
     {β γ δ ε ζ η μ ν ξ π : Type*}
     [Fintype β] [DecidableEq β] [Fintype γ] [DecidableEq γ]
     [Fintype δ] [DecidableEq δ] [Fintype ε] [DecidableEq ε]
-    [Fintype ζ] [DecidableEq ζ] [Fintype μ] [DecidableEq μ]
+    [Fintype ζ] [DecidableEq ζ] [Fintype η] [DecidableEq η] [Fintype μ] [DecidableEq μ]
     [Fintype ν] [DecidableEq ν] [Fintype ξ] [DecidableEq ξ]
     [Fintype π] [DecidableEq π]
     (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
