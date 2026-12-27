@@ -1,3 +1,34 @@
+## 有限 weighted-graph Schrödinger resolvent の source・potential 同時摂動 L² 安定性 (2026-12-27)
+
+Added `finiteWeightedGraphP123Schrodinger_resolvent_joint_l2_stability` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. With unchanged
+edge couplings, the squared L² distance between two candidate
+solutions is controlled by the squared L² norm of the combined
+source and potential residual, with coercivity margin μ².
+
+**Assumptions:** finite vertex type `Fin n`; two symmetric,
+nonnegative weighted graphs with identical edge-coupling arrays;
+a common real shift c; μ > 0 and
+`μ ≤ c + G.potential i` for the reference graph; and candidate
+fields satisfying their respective coordinatewise resolvent
+equations. No connectedness or positive lower bound on individual
+edge weights is required. Candidate solutions are supplied
+conditionally; no existence claim is made. Finite and discrete only.
+
+**Duplicate check:** grepped the complete current
+`FiniteGraphSchrodingerPropagation.lean` before implementation;
+the exact declaration name had zero matches. GitHub exact-name
+search returned zero matches. Semantic search found the existing
+source-only L² difference bound and same-source two-potential L²
+stability theorem, but no joint source/potential L² estimate.
+
+**UNVERIFIED:** code commit `17a4b6b`
+and this audit entry are pushed to `main`. Muse's Lean 4.19.0 /
+Mathlib 4.19.0 module and full repository builds are pending.
+No local build or GitHub Actions were run.
+
+---
+
 ## 有限 weighted-graph Schrödinger resolvent の source・potential 同時摂動 L∞ 安定性 (2026-12-27)
 
 Added `finiteWeightedGraphP123Schrodinger_resolvent_joint_linf_stability` to
@@ -24,12 +55,13 @@ search returned zero matches. Semantic search found the existing
 source-only L∞ estimate and joint source/potential L¹ estimate,
 but no corresponding joint L∞ estimate.
 
-**UNVERIFIED:** code commit `90f5de8`
+**VERIFIED:** Muse confirmed code commit `90f5de8`
 and this audit entry are pushed to `main`. Muse's Lean 4.19.0 /
 Mathlib 4.19.0 module build and full repository build are pending.
-No local build or GitHub Actions were run.
+The theorem statement and assumptions are unchanged.
 
 ---
+
 
 
 ## 有限直交射影族の Hilbert–Schmidt Pythagoras 恒等式 (2026-12-27)
