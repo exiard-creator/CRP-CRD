@@ -1020,8 +1020,8 @@ theorem finiteGeneralPartialTraceRight_discardedKraus_sequential_compose
         Matrix.sum_apply]
     · simp [lift, finiteGeneralPartialTraceRight_discardedLift,
         Matrix.sum_apply, hab]
-  have hpartial_sum {X : Type*} [Fintype X]
-      (T : X → Matrix (A × D) (A × D) ℂ) :
+  have hpartial_sum
+      (T : E → Matrix (A × D) (A × D) ℂ) :
       finiteGeneralPartialTraceRight (∑ x, T x) =
         ∑ x, finiteGeneralPartialTraceRight (T x) := by
     ext a b
@@ -1042,7 +1042,10 @@ theorem finiteGeneralPartialTraceRight_discardedKraus_sequential_compose
     _ = ∑ i, finiteGeneralPartialTraceRight
         (lift (V i) * M * (lift (V i))ᴴ *
           lift (∑ j, (W j)ᴴ * W j)) := by
-          rw [Matrix.sum_mul, hpartial_sum]
+          rw [Matrix.sum_mul]
+          exact hpartial_sum (fun i =>
+            lift (V i) * M * (lift (V i))ᴴ *
+              lift (∑ j, (W j)ᴴ * W j))
     _ = ∑ i, finiteGeneralPartialTraceRight
         (M * lift ((V i)ᴴ * (∑ j, (W j)ᴴ * W j) * V i)) := by
           apply Finset.sum_congr rfl
@@ -1073,13 +1076,14 @@ theorem finiteGeneralPartialTraceRight_discardedKraus_sequential_compose
     _ = finiteGeneralPartialTraceRight
         (M * lift (∑ i, (V i)ᴴ * (∑ j, (W j)ᴴ * W j) * V i)) := by
           symm
-          rw [← hlift_sum, Matrix.mul_sum, hpartial_sum]
+          rw [← hlift_sum, Matrix.mul_sum]
+          exact hpartial_sum (fun i =>
+            M * lift ((V i)ᴴ * (∑ j, (W j)ᴴ * W j) * V i))
     _ = finiteGeneralPartialTraceRight
         (M * lift (∑ p : F × E,
           (W p.1 * V p.2)ᴴ * (W p.1 * V p.2))) := by
-          congr 1
-          exact finiteGeneralPartialTraceRight_discardedKraus_effect_sequential_compose
-            (A := A) (D := D) V W
+          rw [← finiteGeneralPartialTraceRight_discardedKraus_effect_sequential_compose
+            (D := D) V W]
 
 
 
