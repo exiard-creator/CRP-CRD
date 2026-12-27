@@ -16791,29 +16791,37 @@ No GitHub Actions were run.
 
 ## 任意の有限確率核に対する不変確率状態の存在（Cesàro 平均とコンパクト性、2026-12-28）
 
-Added `finiteStochasticKernel_invariant_probability_exists` to
-`CRPCRD/FiniteStochasticEvolution.lean`. The proof starts from a
-point-mass probability state, forms the Cesàro averages of its
-iterates, and places those averages in the compact standard
-probability simplex. The existing
+Added `finiteStochasticKernel_exists_invariantProbability` to
+`CRPCRD/FiniteStochasticEvolution.lean`. This is a finite/discrete
+existence theorem only: it does not assert an invariant probability
+measure for continuous or general state spaces. Starting from a
+point-mass probability state, the proof forms Cesàro averages of its
+iterates. Each average lies in the compact standard probability
+simplex. The existing
 `finiteStochasticEvolutionIterate_cesaro_l1_drift` estimate bounds
 the one-step defect by (2/(m+1)). A convergent subsequence therefore
 has zero limiting defect. Coordinatewise continuity of the finite
 stochastic evolution identifies the limit as an invariant state.
 
-**Assumptions:** a finite nonnegative column-stochastic kernel on
-`Fin n`, with the explicit nonemptiness condition `0 < n`.
-No irreducibility, reversibility, aperiodicity, or uniform positive
-lower bound on transition weights is assumed. The theorem is inside
-`namespace CRPCRD.Omnidirectional`, after the Cesàro drift and
-boundary-identity dependencies, and before the namespace closes.
+**Assumptions:** exactly a finite column-stochastic kernel
+`K : FiniteStochasticKernel n` and `0 < n`. Nonnegativity and
+column sums equal to one are part of the existing kernel definition;
+they are not additional hypotheses hidden in auxiliary lemmas.
+No irreducibility, reversibility, detailed balance, aperiodicity,
+or positive lower bound on transition weights is assumed. The theorem
+is inside `namespace CRPCRD.Omnidirectional`, after the Cesàro drift
+and boundary-identity dependencies, and before the namespace closes.
 
 **Duplicate check:** exact-name search for
-`finiteStochasticKernel_invariant_probability_exists` returned no
-existing declaration. The implementation is pushed to `main` in
-source commit `ebfdec53c9bee4da5df407d1bd892354de010313`.
+`finiteStochasticKernel_exists_invariantProbability` returned no
+declaration. The earlier unverified draft of this same result in this
+file was renamed to the requested canonical name; no second theorem
+with the same conclusion was added. The telescoping helper proof was
+simplified to match the already established drift proof and avoid an
+unnecessary simplifier followed by a potentially redundant tactic.
+Source commit: `eace3b2003fd7d18a43f280d1867705076295671`.
 
-**UNVERIFIED:** no Lean build was run for this change. Muse's
+**UNVERIFIED:** no Lean build was run for this source change. Muse's
 Lean 4.19.0 target-module build and full-repository build are pending.
 No GitHub Actions were run.
 
