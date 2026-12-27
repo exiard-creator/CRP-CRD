@@ -16029,3 +16029,40 @@ have explicit finite and decidable-equality instances.
 `1d5616a7a6fe4258cdc78c4ce83c1bd424369106` is pushed to `main`.
 Muse's Lean 4.19.0 target-module and full-repository builds are
 pending. No local build or GitHub Actions were run.
+
+
+---
+
+## 有限 weighted graph の edgewise energy comparison 等号条件 (2026-12-28)
+
+Added
+`finiteWeightedGraphP123Laplacian_edgewise_energy_equality_iff_vanishing_defects`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. It characterizes
+equality in the edge-dependent Dirichlet-energy upper comparison:
+the threshold-weighted energy equals the graph energy if and only if
+every excess-coupling contribution
+`(G.kappa i j - c i j) * (x i - x j)^2` vanishes. Equivalently,
+the field is constant across every ordered pair whose coupling
+strictly exceeds its threshold.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric
+finite weighted graph; an arbitrary real edge-threshold profile
+`c`; an arbitrary real field `x`; and pointwise domination
+`c i j ≤ G.kappa i j`. No strict positivity, connectedness,
+mean-zero, or symmetry of the threshold profile is required.
+
+**Duplicate check:** exact-name GitHub search returned no matches.
+Semantic search found the edgewise defect identity and the one-sided
+energy comparison, but no necessary-and-sufficient equality
+characterization. The theorem is placed immediately after
+`finiteWeightedGraphP123Laplacian_edgewise_energy_comparison`,
+inside `namespace CRPCRD`, outside all existing proof blocks. Its
+proof derives termwise vanishing from the nonnegative finite double
+sum and conversely substitutes the vanishing terms into the exact
+defect identity.
+
+**UNVERIFIED:** implementation commit
+`b3ac2492672b717b33429652bd7152037022e192` and this audit update
+are pushed to `main`. Muse's Lean 4.19.0 target-module and
+full-repository builds are pending. No local build or GitHub
+Actions were run.
