@@ -658,4 +658,105 @@ theorem finiteNonautonomousVectorBlockEvolution_injective_initial_state
       apply hinjective n
       simpa [finiteNonautonomousVectorBlockEvolution] using h
 
+
+/-!
+### Nonautonomous finite-dimensional resolved memory
+
+The propagator below transports a resolved-space contribution
+injected at time k through the subsequent, time-dependent resolved
+blocks. The memory formula is the nonautonomous discrete
+variation-of-constants identity.
+-/
+
+/-- Propagation of a resolved vector contribution injected at time k
+through j subsequent resolved updates. The newest update acts on the
+left, matching the chronological recurrence. -/
+def finiteNonautonomousResolvedPropagator
+    (A : ℕ → Matrix (Fin r) (Fin r) ℝ) (k : ℕ) :
+    ℕ → Matrix (Fin r) (Fin r) ℝ
+  | 0 => 1
+  | j + 1 => A (k + j + 1) *
+      finiteNonautonomousResolvedPropagator A k j
+
+/-- Causal resolved-space memory for a time-dependent block
+recurrence, driven by an arbitrary unresolved vector history. -/
+def finiteNonautonomousVectorResolvedMemory
+    (A : ℕ → Matrix (Fin r) (Fin r) ℝ)
+    (B : ℕ → Matrix (Fin r) (Fin s) ℝ)
+    (y : ℕ → Fin s → ℝ) : ℕ → Fin r → ℝ
+  | 0 => 0
+  | n + 1 =>
+      (A n).mulVec
+          (finiteNonautonomousVectorResolvedMemory A B y n) +
+        (B n).mulVec (y n)
+
+/-- Nonautonomous finite convolution formula for the resolved memory.
+An unresolved input at time k is first coupled by B k and then
+transported by the ordered product of all subsequent resolved
+updates through time N-1.
+
+**Assumptions:** finite coordinate dimensions r and s; arbitrary
+time-dependent real matrices A n : r×r and B n : r×s; an arbitrary
+unresolved vector history y; and a finite natural-number horizon N.
+No symmetry, positivity, invertibility, stationarity, or contraction
+assumption is imposed. -/
+theorem finiteNonautonomousVectorResolvedMemory_eq_finite_convolution
+    (A : ℕ → Matrix (Fin r) (Fin r) ℝ)
+    (B : ℕ → Matrix (Fin r) (Fin s) ℝ)
+    (y : ℕ → Fin s → ℝ) (N : ℕ) :
+    finiteNonautonomousVectorResolvedMemory A B y N =
+      ∑ k ∈ Finset.range N,
+        (finiteNonautonomousResolvedPropagator A k (N - 1 - k)).mulVec
+          ((B k).mulVec (y k)) := by
+  induction N with
+  | zero =>
+      simp [finiteNonautonomousVectorResolvedMemory]
+  | succ N ih =>
+      rw [finiteNonautonomousVectorResolvedMemory, ih,
+        Finset.sum_range_succ]
+      have hdist :
+          (A N).mulVec
+              (∑ k ∈ Finset.range N,
+                (finiteNonautonomousResolvedPropagator A k
+                  (N - 1 - k)).mulVec ((B k).mulVec (y k))) =
+            ∑ k ∈ Finset.range N,
+              (A N).mulVec
+                ((finiteNonautonomousResolvedPropagator A k
+                  (N - 1 - k)).mulVec ((B k).mulVec (y k))) := by
+        exact map_sum (Matrix.mulVecLin (A N)) _ _
+      rw [hdist]
+      have hterms :
+          (∑ k ∈ Finset.range N,
+              (A N).mulVec
+                ((finiteNonautonomousResolvedPropagator A k
+                  (N - 1 - k)).mulVec ((B k).mulVec (y k)))) =
+            ∑ k ∈ Finset.range N,
+              (finiteNonautonomousResolvedPropagator A k
+                (N - k)).mulVec ((B k).mulVec (y k)) := by
+        apply Finset.sum_congr rfl
+        intro k hk
+        have hklt : k < N := Finset.mem_range.mp hk
+        have hexp : N - k = (N - 1 - k) + 1 := by omega
+        have hprop :
+            finiteNonautonomousResolvedPropagator A k (N - k) =
+              A N * finiteNonautonomousResolvedPropagator A k
+                (N - 1 - k) := by
+          rw [hexp]
+          change A (k + (N - 1 - k) + 1) *
+              finiteNonautonomousResolvedPropagator A k
+                (N - 1 - k) = _
+          have hindex : k + (N - 1 - k) + 1 = N := by omega
+          rw [hindex]
+        rw [Matrix.mulVec_mulVec, hprop]
+      rw [hterms]
+      have hlast :
+          (finiteNonautonomousResolvedPropagator A N
+              ((N + 1) - 1 - N)).mulVec ((B N).mulVec (y N)) =
+            (B N).mulVec (y N) := by
+        simp [finiteNonautonomousResolvedPropagator]
+      rw [hlast]
+      have hindex :
+          N + 1 - 1 - N = 0 := by omega
+      simp [hindex, Finset.sum_range_succ]
+
 end CRPCRD.Omnidirectional
