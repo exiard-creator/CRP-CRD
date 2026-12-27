@@ -482,7 +482,7 @@ theorem finiteGeneralKrausInstrumentEventProbability_union
       finiteGeneralKrausInstrumentOutcomeProbability M k ρ) =
       (∑ k ∈ s, finiteGeneralKrausInstrumentOutcomeProbability M k ρ) +
         ∑ k ∈ t, finiteGeneralKrausInstrumentOutcomeProbability M k ρ := by
-  exact Finset.sum_union hst _
+  exact Finset.sum_union hst
 
 /-- The nonselective output sums all outcomes and all Kraus
 branches. -/
