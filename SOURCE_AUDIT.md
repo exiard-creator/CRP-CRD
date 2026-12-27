@@ -1,3 +1,41 @@
+## 有限 multiview ray の coverage と正重み非平行ペアの同値（2026-12-28）
+
+Added `finiteMultiviewRayCoverage_iff_exists_two_nonparallel` to
+`CRPCRD/FiniteMultiviewRayReconstruction.lean`. The exact
+transverse-coverage condition for the finite three-dimensional
+calibrated-ray family is equivalent to the existence of at least
+one pair of strictly positively weighted, nonparallel ray
+directions among the entire finite family. The pair is existential;
+the theorem does not require a prescribed pair or claim that a
+particular two-view subset is sufficient for a larger data set.
+
+**Assumptions:** a finite family of unit ray directions and
+nonnegative correspondence weights, as packaged in
+`FiniteMultiviewRayData n`. No uniform positive lower bound,
+fixed pair of views, or additional geometric premise is assumed.
+The result is only for the finite three-dimensional ray model of
+Section 6; it makes no continuous-camera or continuum claim.
+
+**Duplicate check:** inspected the current complete
+`FiniteMultiviewRayReconstruction.lean` source and confirmed that
+the exact declaration name was absent. The existing
+`finiteMultiviewRayCoverage_of_two_nonparallel` proves only the
+sufficient direction for a supplied pair. The existing
+`finiteMultiviewRayInformation_positiveDefinite_iff_coverage`
+characterizes coverage analytically but does not characterize it
+by existence of a positively weighted nonparallel pair. This
+theorem combines those dependencies with the unit-direction
+normalization to establish the converse. The visibility-weighted
+variant is not claimed by this theorem.
+
+**UNVERIFIED:** corrected implementation is pushed to `main` in
+source commit `e29f243f8706ff762de99afc5115b7e8c6c20b10`.
+Muse's Lean 4.19.0 target-module and full-repository builds are
+pending. No `error/error.md` changes and no GitHub Actions were
+used.
+
+---
+
 ## 有限 Kraus instrument の九段階 joint-event 確率と Born trace pairing (2026-12-28)
 
 Added `finiteGeneralKrausInstrumentCompose_nineStage_joint_event_probability_eq_effectTrace`
