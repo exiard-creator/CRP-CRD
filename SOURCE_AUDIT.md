@@ -1,3 +1,43 @@
+## 非自律有限確率発展の有限時間 kernel 摂動安定性 (2026-12-28)
+
+Added
+`finiteStochasticEvolutionNonautonomousIterate_l1_perturbation_bound`
+to `CRPCRD/FiniteStochasticEvolution.lean`. For two arbitrary
+time-dependent sequences of finite stochastic kernels, if every
+column's one-step L¹ kernel discrepancy at time r is bounded by
+δ r, then after m steps the output-state L¹ discrepancy is bounded
+by the initial discrepancy plus `∑ r ∈ range m, δ r`. This is a
+finite-horizon accumulated-error estimate for nonautonomous Markov
+evolution, not merely a one-step perturbation statement.
+
+**Assumptions:** fixed finite state space `Fin n`; two sequences
+of finite nonnegative column-stochastic kernels; real error bounds
+δ r; and the uniform columnwise condition
+`∑ i, |(K r).weight i j - (L r).weight i j| ≤ δ r` for every
+time r and state j. No minorization, irreducibility, invariant
+state, reversibility, or time-homogeneity is assumed. The proof
+iterates the existing one-step perturbation estimate and uses the
+normalization of each intermediate probability state.
+
+**Duplicate check:** exact-name searches for
+`finiteStochasticEvolutionNonautonomousIterate_l1_perturbation_bound`,
+`finiteStochasticEvolutionNonautonomousIterate_perturbation`, and
+`finiteStochasticEvolutionNonautonomousIterate_kernel_discrepancy_bound`
+returned no matches. The module already contains one-step kernel
+perturbation and nonautonomous pairwise contraction theorems, but
+no finite-horizon additive error accumulation bound for two
+different time-dependent kernel sequences. The theorem is placed
+at the end of `namespace CRPCRD.Omnidirectional`, after all
+referenced declarations and outside proof blocks. No existing
+definition or theorem statement was changed.
+
+**UNVERIFIED:** source commit
+`9bc17bd53632b0e5f8d4458a66c52b20a5ff2525` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository builds are
+pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限リスト確率核合成に対する一様 minorization の有限時間積則 (2026-12-28)
 
 Added
@@ -32,10 +72,11 @@ declarations and outside proof blocks. The finite index and list
 types are explicit. No existing definition or theorem statement
 was changed.
 
-**UNVERIFIED:** corrected source commit
-`cbd9a0c7580a9809eb050fe4081699bd05d10374` is pushed to `main`.
-Muse's Lean 4.19.0 target-module and full-repository builds are
-pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** corrected source commit
+`cbd9a0c7580a9809eb050fe4081699bd05d10374` builds successfully:
+`CRPCRD.FiniteStochasticEvolution` exited 0 with zero errors, and
+the full-repository build succeeded (audit commit `0690bd0`).
+No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
@@ -73,10 +114,11 @@ mixture theorem that follows. All finite type parameters and
 instances are explicit; no existing definition or theorem statement
 was changed.
 
-**UNVERIFIED:** source commit
-`332d9bbe7ebc433ec89e1eeb6aaff41bffe42254` is pushed to `main`.
-Muse's Lean 4.19.0 target-module and full-repository builds are
-pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** source commit
+`332d9bbe7ebc433ec89e1eeb6aaff41bffe42254` builds successfully:
+`CRPCRD.FiniteStochasticEvolution` exited 0 with zero errors, and
+the full-repository build succeeded (audit commit `c1294ab`).
+No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
