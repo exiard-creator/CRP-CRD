@@ -1,3 +1,38 @@
+## 有限 weighted-graph Schrödinger resolvent のシフト恒等式 (2026-12-27)
+
+Added
+`finiteWeightedGraphP123Schrodinger_resolvent_shift_identity`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For two
+solutions with the same source but different scalar shifts, the
+difference is exactly the shift difference multiplied by the
+solution of the reference-shift resolvent with source equal to the
+second solution. This is the exact finite resolvent identity, not
+only a monotonicity or norm-stability estimate.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted graph and fixed real potential; pointwise
+`0 < c + G.potential i` for the reference shift c; and candidate
+fields x, y, z satisfying the three coordinatewise equations at
+shifts c, d, and c, respectively. No connectedness or positive
+lower bound on edge weights is needed. The d-shift solution is
+supplied conditionally; existence and uniqueness of the reference
+c-resolvent follow from the existing theorem.
+
+**Duplicate check:** inspected the complete current
+`FiniteGraphSchrodingerPropagation.lean` declaration list and
+searched the exact proposed name; no match was found. Semantic
+inspection found existing shift monotonicity, shift stability bounds,
+and two-shift pairing identities, but no exact solution-level
+resolvent identity expressing the difference as
+`(d - c) R_c y`.
+
+**UNVERIFIED:** code commit `bcb190b` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
+full repository builds are pending. No local build or GitHub
+Actions were run.
+
+---
+
 ## 有限 block evolution の二時間区間合成則 (2026-12-27)
 
 Added
@@ -11228,7 +11263,8 @@ establish kernel symmetry, positivity of columns, and unique
 solvability, respectively; none states this arbitrary-source
 Green representation formula.
 
-**UNVERIFIED:** code commit `444461f` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
-full repository builds are pending. No local build or GitHub
-Actions were run.
+**VERIFIED:** Muse confirmed code commit `a7c5a42`:
+`CRPCRD.FiniteGraphSchrodingerPropagation` passed with exit 0
+and zero errors, and the full repository build succeeded. The
+corrected proof is included; the theorem statement and assumptions
+are unchanged.
