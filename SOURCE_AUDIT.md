@@ -14825,3 +14825,37 @@ commits `74fbd375c50d5c52ae77df8024fe8a4970caf763` and
 full-repository builds are pending. No local build or GitHub Actions
 were run.
 
+## 捨てる部分系の trace-preserving 操作を消去する有限 bipartite Kraus 縮約則 (2026-12-27)
+
+Added
+`finiteGeneralPartialTraceRight_bipartiteKraus_tracePreserving_discarded_reduces_to_retainedKraus`
+to `CRPCRD/FiniteGeneralPartialTrace.lean`. For independent Kraus
+operations on the retained and discarded factors, if the discarded
+operation is trace-preserving, taking the partial trace after both
+operations is exactly the retained Kraus operation applied to the
+original reduced matrix. This is the trace-preserving specialization
+of the general bipartite composition identity and explicitly states
+that a local trace-preserving operation on a subsystem being discarded
+has no effect on the retained description.
+
+**Assumptions:** finite retained and discarded coordinate types;
+finite Kraus-index types E and F; arbitrary complex retained Kraus
+operators K and discarded Kraus operators V; arbitrary complex joint
+input matrix M; and discarded-family completeness
+`∑ f, (V f)ᴴ * V f = 1`. No positivity, Hermiticity, or
+normalization assumption on M is required.
+
+**Duplicate check:** inspected the complete current
+`FiniteGeneralPartialTrace.lean`, checked the exact proposed
+declaration name (absent before insertion), and searched GitHub for
+that exact name (no matches). The existing
+`finiteGeneralPartialTraceRight_bipartiteKraus_compose` retains the
+discarded Kraus effect in its formula and does not state this
+trace-preserving reduction to the retained-only channel. The theorem
+is inside `namespace CRPCRD` and the existing noncomputable section,
+after the bipartite composition theorem it specializes.
+
+**UNVERIFIED:** code commit
+`8e0715fe627ff8538728584f4ab2008d45337cba` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
+builds are pending. No local build or GitHub Actions were run.
