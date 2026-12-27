@@ -970,8 +970,6 @@ theorem finiteProjectiveLudersChannel_posSemidef
         exact (hA.mul_mul_conjTranspose_same (P k)).add ih
   exact hsum Finset.univ
 
-end
-
 
 /-- Every output of a finite projective Lüders channel commutes with
 each projector in the family, even when the family is incomplete.
@@ -1027,5 +1025,8 @@ theorem finiteProjectiveLudersChannel_output_commutes_with_projectors
       simp
     · simp
   exact hleft.trans hright.symm
+
+end
+
 
 end CRPCRD
