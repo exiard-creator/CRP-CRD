@@ -957,6 +957,132 @@ theorem finiteGeneralPartialTraceRight_discardedKraus_effect_sequential_compose
 
 
 
+/-- Sequential discarded-subsystem Kraus operations reduce to the
+single pairwise-product Kraus family. The first operation has Kraus
+operators V i and the second has Kraus operators W j, so the
+composite operators are W j * V i. The identity also covers
+trace-decreasing operations.
+
+**Assumptions:** finite retained and discarded coordinate types,
+finite Kraus-index types for both stages, arbitrary complex Kraus
+matrices, and an arbitrary complex joint input matrix. Neither
+Kraus family is assumed complete; no positivity, Hermiticity, or
+trace-normalization premise is imposed. -/
+theorem finiteGeneralPartialTraceRight_discardedKraus_sequential_compose
+    {E F : Type*} [Fintype E] [DecidableEq E]
+    [Fintype F] [DecidableEq F]
+    (V : E → Matrix D D ℂ)
+    (W : F → Matrix D D ℂ)
+    (M : Matrix (A × D) (A × D) ℂ) :
+    finiteGeneralPartialTraceRight
+      (∑ j, finiteGeneralPartialTraceRight_discardedLift (A := A) (D := D) (W j) *
+        (∑ i, finiteGeneralPartialTraceRight_discardedLift
+          (A := A) (D := D) (V i) * M *
+          (finiteGeneralPartialTraceRight_discardedLift
+            (A := A) (D := D) (V i))ᴴ) *
+        (finiteGeneralPartialTraceRight_discardedLift
+          (A := A) (D := D) (W j))ᴴ) =
+    finiteGeneralPartialTraceRight
+      (M * finiteGeneralPartialTraceRight_discardedLift (A := A) (D := D)
+        (∑ p : F × E,
+          (W p.1 * V p.2)ᴴ * (W p.1 * V p.2))) := by
+  classical
+  let lift := finiteGeneralPartialTraceRight_discardedLift (A := A) (D := D)
+  let firstStage :=
+    ∑ i, lift (V i) * M * (lift (V i))ᴴ
+  have hlift_star (U : Matrix D D ℂ) :
+      lift Uᴴ = (lift U)ᴴ := by
+    ext p q
+    by_cases hpq : p.1 = q.1
+    · simp [lift, finiteGeneralPartialTraceRight_discardedLift, hpq,
+        Matrix.conjTranspose_apply]
+    · simp [lift, finiteGeneralPartialTraceRight_discardedLift, hpq,
+        Ne.symm hpq, Matrix.conjTranspose_apply]
+  have hlift_mul (U T : Matrix D D ℂ) :
+      lift U * lift T = lift (U * T) := by
+    ext p q
+    rcases p with ⟨a, u⟩
+    rcases q with ⟨b, v⟩
+    by_cases hab : a = b
+    · subst b
+      simp [lift, finiteGeneralPartialTraceRight_discardedLift,
+        Matrix.mul_apply, Fintype.sum_prod_type]
+    · simp [lift, finiteGeneralPartialTraceRight_discardedLift,
+        Matrix.mul_apply, hab, Ne.symm hab, Fintype.sum_prod_type]
+  have hlift_sum (G : E → Matrix D D ℂ) :
+      (∑ i, lift (G i)) = lift (∑ i, G i) := by
+    ext p q
+    rcases p with ⟨a, u⟩
+    rcases q with ⟨b, v⟩
+    by_cases hab : a = b
+    · subst b
+      simp [lift, finiteGeneralPartialTraceRight_discardedLift,
+        Matrix.sum_apply]
+    · simp [lift, finiteGeneralPartialTraceRight_discardedLift,
+        Matrix.sum_apply, hab]
+  have hpartial_sum {X : Type*} [Fintype X]
+      (T : X → Matrix (A × D) (A × D) ℂ) :
+      finiteGeneralPartialTraceRight (∑ x, T x) =
+        ∑ x, finiteGeneralPartialTraceRight (T x) := by
+    ext a b
+    simp only [finiteGeneralPartialTraceRight, Matrix.sum_apply]
+    exact Finset.sum_comm
+  have hsecond :=
+    finiteGeneralPartialTraceRight_discardedKraus_effect
+      (A := A) (D := D) W firstStage
+  calc
+    finiteGeneralPartialTraceRight
+        (∑ j, lift (W j) * firstStage * (lift (W j))ᴴ) =
+      finiteGeneralPartialTraceRight
+        (firstStage * lift (∑ j, (W j)ᴴ * W j)) := by
+          exact hsecond
+    _ = finiteGeneralPartialTraceRight
+        ((∑ i, lift (V i) * M * (lift (V i))ᴴ) *
+          lift (∑ j, (W j)ᴴ * W j)) := rfl
+    _ = ∑ i, finiteGeneralPartialTraceRight
+        (lift (V i) * M * (lift (V i))ᴴ *
+          lift (∑ j, (W j)ᴴ * W j)) := by
+          rw [Matrix.sum_mul, hpartial_sum]
+    _ = ∑ i, finiteGeneralPartialTraceRight
+        (M * lift ((V i)ᴴ * (∑ j, (W j)ᴴ * W j) * V i)) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          calc
+            finiteGeneralPartialTraceRight
+                (lift (V i) * M * (lift (V i))ᴴ *
+                  lift (∑ j, (W j)ᴴ * W j)) =
+              finiteGeneralPartialTraceRight
+                (lift (V i) * (M * (lift (V i))ᴴ *
+                  lift (∑ j, (W j)ᴴ * W j))) := by
+                    simp [Matrix.mul_assoc]
+            _ = finiteGeneralPartialTraceRight
+                ((M * (lift (V i))ᴴ *
+                  lift (∑ j, (W j)ᴴ * W j)) * lift (V i)) := by
+                    exact finiteGeneralPartialTraceRight_discarded_cyclic
+                      (A := A) (D := D) (V i)
+                      (M * (lift (V i))ᴴ * lift (∑ j, (W j)ᴴ * W j))
+            _ = finiteGeneralPartialTraceRight
+                (M * ((lift (V i))ᴴ *
+                  lift (∑ j, (W j)ᴴ * W j) * lift (V i))) := by
+                    congr 1
+                    simp [Matrix.mul_assoc]
+            _ = finiteGeneralPartialTraceRight
+                (M * lift ((V i)ᴴ * (∑ j, (W j)ᴴ * W j) * V i)) := by
+                    congr 1
+                    rw [← hlift_star, ← hlift_mul, ← hlift_mul]
+    _ = finiteGeneralPartialTraceRight
+        (M * lift (∑ i, (V i)ᴴ * (∑ j, (W j)ᴴ * W j) * V i)) := by
+          symm
+          rw [Matrix.mul_sum, ← hlift_sum, hpartial_sum]
+    _ = finiteGeneralPartialTraceRight
+        (M * lift (∑ p : F × E,
+          (W p.1 * V p.2)ᴴ * (W p.1 * V p.2))) := by
+          congr 1
+          exact finiteGeneralPartialTraceRight_discardedKraus_effect_sequential_compose
+            (A := A) (D := D) V W
+
+
+
 end
 
 
