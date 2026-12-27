@@ -699,6 +699,142 @@ An implicit-midpoint update driven by a skew-symmetric finite
 mode-coupling matrix preserves the Euclidean squared norm exactly.
 No spectral block-diagonality or step-size restriction is required.
 -/
+/-- Exact finite cutoff energy exchange under a skew, spectrally
+block-diagonal implicit-midpoint coupling. The change in energy retained
+by an arbitrary selected set of modes is precisely the flux from the
+discarded modes into that set, evaluated at the midpoint state. By
+conservation of the total weighted spectral energy, the discarded-tail
+change is the negative of this same flux.
+
+**Assumptions:** a finite coordinate type; arbitrary real spectral
+weights, state vectors, coupling matrix, and step size; skew-symmetry
+of the coupling; block-diagonality across unequal spectral weights;
+and the stated implicit-midpoint update equation. No positivity of
+the spectral weights, cutoff closure, or step-size restriction is
+assumed. -/
+theorem finiteModeCoupling_implicitMidpoint_cutoff_energy_exchange
+    {n : ℕ} (eigenvalue x xNext : Fin n → ℝ)
+    (V : Fin n → Fin n → ℝ) (τ : ℝ)
+    (P : Fin n → Prop) [DecidablePred P]
+    (hskew : ∀ i j, V i j = -V j i)
+    (hblock : ∀ i j, eigenvalue i ≠ eigenvalue j → V i j = 0)
+    (hstep : ∀ i,
+      xNext i - x i =
+        τ * finiteModeCoupling V (fun j => (xNext j + x j) / 2) i) :
+    finiteModeRetainedEnergy eigenvalue xNext P -
+        finiteModeRetainedEnergy eigenvalue x P =
+      2 * τ *
+        (∑ i, if P i then
+          eigenvalue i * ((xNext i + x i) / 2) *
+            finiteModeCoupling V
+              (fun j => if P j then 0 else (xNext j + x j) / 2) i
+          else 0) ∧
+    finiteModeDiscardedTailEnergy eigenvalue xNext P -
+        finiteModeDiscardedTailEnergy eigenvalue x P =
+      -(2 * τ *
+        (∑ i, if P i then
+          eigenvalue i * ((xNext i + x i) / 2) *
+            finiteModeCoupling V
+              (fun j => if P j then 0 else (xNext j + x j) / 2) i
+          else 0)) := by
+  classical
+  let mid : Fin n → ℝ := fun i => (xNext i + x i) / 2
+  let cut : Fin n → ℝ := finiteModeCutoff P mid
+  have hlin (i : Fin n) :
+      finiteModeCoupling V mid i =
+        finiteModeCoupling V cut i +
+          finiteModeCoupling V (mid - cut) i := by
+    have hvec : mid = cut + (mid - cut) := by
+      funext j
+      simp
+    rw [hvec]
+    simp [finiteModeCoupling, Finset.sum_add_distrib, add_mul]
+  have hinternal :
+      (∑ i, if P i then
+        eigenvalue i * mid i * finiteModeCoupling V cut i else 0) = 0 := by
+    calc
+      (∑ i, if P i then
+        eigenvalue i * mid i * finiteModeCoupling V cut i else 0) =
+        ∑ i, eigenvalue i * cut i * finiteModeCoupling V cut i := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          by_cases hp : P i
+          · simp [cut, finiteModeCutoff, hp]
+            ring
+          · simp [cut, finiteModeCutoff, hp]
+      _ = 0 := by
+        have hz :=
+          finiteModeCoupling_skew_spectralEnergy_derivative_eq_zero
+            eigenvalue cut V hskew hblock
+        simpa [finiteModeCoupling, mul_assoc] using hz
+  have hsplit :
+      (∑ i, if P i then
+        eigenvalue i * mid i * finiteModeCoupling V mid i else 0) =
+      (∑ i, if P i then
+        eigenvalue i * mid i * finiteModeCoupling V cut i else 0) +
+      (∑ i, if P i then
+        eigenvalue i * mid i * finiteModeCoupling V (mid - cut) i else 0) := by
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro i hi
+    by_cases hp : P i <;> simp [hp, hlin, mul_add, add_mul]
+  have hretained :
+      finiteModeRetainedEnergy eigenvalue xNext P -
+          finiteModeRetainedEnergy eigenvalue x P =
+        2 * τ *
+          (∑ i, if P i then
+            eigenvalue i * mid i *
+              finiteModeCoupling V (mid - cut) i else 0) := by
+    unfold finiteModeRetainedEnergy
+    rw [Finset.sum_sub_distrib]
+    calc
+      (∑ i, (if P i then eigenvalue i * (xNext i) ^ 2 else 0) -
+        (if P i then eigenvalue i * (x i) ^ 2 else 0)) =
+        ∑ i, if P i then
+          2 * τ * eigenvalue i * mid i *
+            finiteModeCoupling V mid i else 0 := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              by_cases hp : P i
+              · simp only [if_pos hp]
+                rw [hstep i]
+                dsimp [mid]
+                ring
+              · simp [hp]
+      _ = 2 * τ *
+          (∑ i, if P i then
+            eigenvalue i * mid i * finiteModeCoupling V mid i else 0) := by
+              rw [Finset.mul_sum]
+              apply Finset.sum_congr rfl
+              intro i hi
+              by_cases hp : P i <;> simp [hp] <;> ring
+      _ = 2 * τ *
+          ((∑ i, if P i then
+            eigenvalue i * mid i * finiteModeCoupling V cut i else 0) +
+           (∑ i, if P i then
+            eigenvalue i * mid i * finiteModeCoupling V (mid - cut) i else 0)) := by
+              rw [hsplit]
+      _ = 2 * τ *
+          (∑ i, if P i then
+            eigenvalue i * mid i * finiteModeCoupling V (mid - cut) i else 0) := by
+              rw [hinternal]
+              simp
+  have htotal :=
+    finiteModeCoupling_implicitMidpoint_spectralEnergy_eq
+      eigenvalue x xNext V τ hskew hblock hstep
+  have hretained_tail (z : Fin n → ℝ) :
+      finiteModeDirichletEnergy eigenvalue z =
+        finiteModeRetainedEnergy eigenvalue z P +
+          finiteModeDiscardedTailEnergy eigenvalue z P :=
+    finiteModeDirichletEnergy_eq_retained_add_tail eigenvalue z P
+  refine ⟨?_, ?_⟩
+  · simpa [mid, cut, finiteModeCutoff] using hretained
+  · have hx := hretained_tail x
+    have hy := hretained_tail xNext
+    rw [htotal] at hy
+    rw [hretained_tail x, hretained_tail xNext] at htotal
+    linarith [hretained]
+
 theorem finiteModeCoupling_implicitMidpoint_normSq_eq
     {n : ℕ} (x xNext : Fin n → ℝ)
     (V : Fin n → Fin n → ℝ) (τ : ℝ)
