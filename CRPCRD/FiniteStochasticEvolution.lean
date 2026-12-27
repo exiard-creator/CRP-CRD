@@ -2495,4 +2495,85 @@ theorem finiteStochasticKernel_invariantProbability_subset_mass_balance
           ring
 
 
+/-- In a stationary finite stochastic system, the total probability
+flow leaving any subset equals the total probability flow entering it.
+The identity is a cut-balance law: internal transitions cancel, and
+only transitions crossing the boundary remain.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+Fin n, an invariant finite probability state, and an arbitrary subset
+S. No reversibility, irreducibility, connectedness, or positivity of
+individual transition weights is assumed. This is a finite
+discrete-time conservation law. -/
+theorem finiteStochasticKernel_invariantProbability_cut_flow_balance
+    {n : ℕ} (K : FiniteStochasticKernel n)
+    (ρ : FiniteProbabilityState n)
+    (hρ : finiteStochasticEvolution K ρ = ρ)
+    (S : Finset (Fin n)) :
+    (∑ a ∈ S, ρ.population a *
+      (∑ b ∈ Finset.univ \ S, K.weight b a)) =
+    ∑ a ∈ Finset.univ \ S, ρ.population a *
+      (∑ b ∈ S, K.weight b a) := by
+  let T : Finset (Fin n) := Finset.univ \ S
+  have hdisj : Disjoint S T := by
+    apply Finset.disjoint_left.mpr
+    intro a haS haT
+    exact (Finset.mem_sdiff.mp haT).2 haS
+  have hunion : S ∪ T = Finset.univ := by
+    ext a
+    simp [T]
+  have hsplit (f : Fin n → ℝ) :
+      (∑ a ∈ S, f a) + (∑ a ∈ T, f a) = ∑ a, f a := by
+    calc
+      (∑ a ∈ S, f a) + (∑ a ∈ T, f a) =
+          ∑ a ∈ S ∪ T, f a := (Finset.sum_union hdisj).symm
+      _ = ∑ a, f a := by rw [hunion]
+  have hcolumn (a : Fin n) :
+      (∑ b ∈ S, K.weight b a) +
+        (∑ b ∈ T, K.weight b a) = 1 := by
+    have h := hsplit (fun b => K.weight b a)
+    simpa only [K.column_sum_one a] using h
+  have hstationary :=
+    finiteStochasticKernel_invariantProbability_subset_mass_balance
+      K ρ hρ S
+  have hout :
+      (∑ a ∈ S, ρ.population a) =
+        (∑ a ∈ S, ρ.population a *
+          (∑ b ∈ S, K.weight b a)) +
+        (∑ a ∈ S, ρ.population a *
+          (∑ b ∈ T, K.weight b a)) := by
+    calc
+      (∑ a ∈ S, ρ.population a) =
+          ∑ a ∈ S, ρ.population a *
+            ((∑ b ∈ S, K.weight b a) +
+              (∑ b ∈ T, K.weight b a)) := by
+                apply Finset.sum_congr rfl
+                intro a ha
+                rw [hcolumn a]
+                ring
+      _ = (∑ a ∈ S, ρ.population a *
+            (∑ b ∈ S, K.weight b a)) +
+          (∑ a ∈ S, ρ.population a *
+            (∑ b ∈ T, K.weight b a)) := by
+              rw [Finset.sum_add_distrib]
+  have hin :
+      (∑ b ∈ S, ρ.population b) =
+        (∑ a ∈ S, ρ.population a *
+          (∑ b ∈ S, K.weight b a)) +
+        (∑ a ∈ T, ρ.population a *
+          (∑ b ∈ S, K.weight b a)) := by
+    calc
+      (∑ b ∈ S, ρ.population b) =
+          ∑ a, ρ.population a * (∑ b ∈ S, K.weight b a) :=
+            hstationary
+      _ = (∑ a ∈ S, ρ.population a *
+            (∑ b ∈ S, K.weight b a)) +
+          (∑ a ∈ T, ρ.population a *
+            (∑ b ∈ S, K.weight b a)) :=
+              (hsplit (fun a =>
+                ρ.population a * (∑ b ∈ S, K.weight b a))).symm
+  dsimp [T]
+  linarith [hout, hin]
+
+
 end CRPCRD.Omnidirectional
