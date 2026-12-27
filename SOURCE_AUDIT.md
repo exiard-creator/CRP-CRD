@@ -13429,6 +13429,6 @@ partial-trace identity recovering the weighted mixed-record state.
 The declarations are inside `namespace CRPCRD`, after the global
 matrix construction they use.
 
-**UNVERIFIED:** code commit `6d9b949` is pushed to `main`.
+**UNVERIFIED:** initial code commit `6d9b949`; proof corrections commit `0dfba48` is pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository builds are pending. No local build or GitHub Actions were run.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
 builds are pending. No local build or GitHub Actions were run.
