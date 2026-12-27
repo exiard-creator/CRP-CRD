@@ -4182,6 +4182,91 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_two_potential_pairing
           ring
 
 
+/-- Quantitative L² stability of the finite weighted-graph
+Schrödinger resolvent under a change of on-site potential. For two
+solutions with the same source, shift, and edge couplings, the
+difference of the solutions is controlled by the pointwise potential
+difference acting on the second solution.
+
+**Assumptions:** finite vertex type; identical edge-coupling
+coefficients for the two graphs; the first graph's symmetric
+nonnegative weighted-graph structure; a coercivity margin μ > 0
+with μ ≤ c + G.potential i at every vertex; and two candidate
+solutions for the same source and shift. No connectedness or positive
+lower bound on edge weights is required. No positivity condition on
+the second potential is imposed. This is a finite-dimensional
+conditional perturbation estimate. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_two_potential_l2_stability
+    {n : ℕ} (G W : FiniteWeightedGraphP123 n)
+    (c μ : ℝ) (hμ : 0 < μ)
+    (hcoercive : ∀ i : Fin n, μ ≤ c + G.potential i)
+    (hweights : ∀ i j : Fin n, G.kappa i j = W.kappa i j)
+    (f x y : Fin n → ℝ)
+    (hx : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i)
+    (hy : ∀ i,
+      c * y i +
+        (W.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction W y i) = f i) :
+    μ ^ 2 * (∑ i, (x i - y i) ^ 2) ≤
+      ∑ i, ((W.potential i - G.potential i) * y i) ^ 2 := by
+  have hsameL (i : Fin n) :
+      finiteWeightedGraphP123LaplacianAction G y i =
+        finiteWeightedGraphP123LaplacianAction W y i := by
+    simp only [finiteWeightedGraphP123LaplacianAction]
+    apply Finset.sum_congr rfl
+    intro j hj
+    rw [hweights i j]
+  have hlinear (i : Fin n) :
+      finiteWeightedGraphP123LaplacianAction G
+          (fun j => x j - y j) i =
+        finiteWeightedGraphP123LaplacianAction G x i -
+          finiteWeightedGraphP123LaplacianAction G y i := by
+    change
+      (∑ j, G.kappa i j * ((x i - y i) - (x j - y j))) =
+        (∑ j, G.kappa i j * (x i - x j)) -
+          (∑ j, G.kappa i j * (y i - y j))
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  have hyG : ∀ i,
+      c * y i +
+        (G.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction G y i) =
+        f i + (G.potential i - W.potential i) * y i := by
+    intro i
+    rw [hsameL i]
+    linarith [hy i]
+  have hdiff : ∀ i,
+      c * (x i - y i) +
+        (G.potential i * (x i - y i) +
+          finiteWeightedGraphP123LaplacianAction G
+            (fun j => x j - y j) i) =
+        (W.potential i - G.potential i) * y i := by
+    intro i
+    rw [hlinear i]
+    rw [show
+      c * (x i - y i) +
+          (G.potential i * (x i - y i) +
+            (finiteWeightedGraphP123LaplacianAction G x i -
+              finiteWeightedGraphP123LaplacianAction G y i)) =
+        (c * x i +
+          (G.potential i * x i +
+            finiteWeightedGraphP123LaplacianAction G x i)) -
+        (c * y i +
+          (G.potential i * y i +
+            finiteWeightedGraphP123LaplacianAction G y i)) by ring]
+    rw [hx i, hyG i]
+    ring
+  exact finiteWeightedGraphP123Schrodinger_resolvent_l2_bound
+    G c μ hμ hcoercive
+    (fun i => x i - y i)
+    (fun i => (W.potential i - G.potential i) * y i) hdiff
+
+
 /-- Symmetry of the finite weighted-graph Schrödinger Green kernel.
 For point sources at vertices i and j, the unique solutions have
 cross-components equal: the response at j to a unit source at i
