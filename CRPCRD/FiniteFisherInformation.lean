@@ -333,5 +333,56 @@ theorem finiteCramerRao_positionVariance_mul_fisher_ge_one
   rw [hscore_normalized] at hcs
   nlinarith
 
+/-- Coarse-graining a nonempty finite event cannot increase its
+amplitude Fisher-information contribution. The derivative of the
+aggregated weight is the sum of the coordinate derivatives, and
+the aggregated weight is the sum of the positive coordinate weights.
+This is the finite event-level Fisher contraction inequality.
+
+The event must be nonempty so that its aggregated weight is strictly
+positive. No normalization of the weights or derivatives is assumed. -/
+theorem finiteAmplitudeFisherInformation_event_coarseGrain_le
+    {n : ℕ} (s : Finset (Fin n)) (ρ ρ' : Fin n → ℝ)
+    (hs : s.Nonempty) (hρ : ∀ i ∈ s, 0 < ρ i) :
+    (∑ i ∈ s, ρ' i) ^ 2 / (∑ i ∈ s, ρ i) ≤
+      ∑ i ∈ s, (ρ' i) ^ 2 / ρ i := by
+  let u : Fin n → ℝ := fun i => ρ' i / Real.sqrt (ρ i)
+  let v : Fin n → ℝ := fun i => Real.sqrt (ρ i)
+  have hsqrt : ∀ i ∈ s, Real.sqrt (ρ i) ≠ 0 := by
+    intro i hi
+    exact ne_of_gt (Real.sqrt_pos.2 (hρ i hi))
+  have hcross :
+      (∑ i ∈ s, u i * v i) = ∑ i ∈ s, ρ' i := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    dsimp [u, v]
+    exact div_mul_cancel₀ _ (hsqrt i hi)
+  have hweight :
+      (∑ i ∈ s, (v i) ^ 2) = ∑ i ∈ s, ρ i := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    dsimp [v]
+    rw [Real.sq_sqrt (le_of_lt (hρ i hi))]
+  have hinfo :
+      (∑ i ∈ s, (u i) ^ 2) =
+        ∑ i ∈ s, (ρ' i) ^ 2 / ρ i := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    dsimp [u]
+    have hs' : Real.sqrt (ρ i) ≠ 0 := hsqrt i hi
+    calc
+      (ρ' i / Real.sqrt (ρ i)) ^ 2 =
+          (ρ' i) ^ 2 / (Real.sqrt (ρ i)) ^ 2 := by
+            field_simp [hs']
+      _ = (ρ' i) ^ 2 / ρ i := by
+            rw [Real.sq_sqrt (le_of_lt (hρ i hi))]
+  have hcs := Finset.sum_mul_sq_le_sq_mul_sq s u v
+  rw [hcross, hweight, hinfo] at hcs
+  have hweight_pos : 0 < ∑ i ∈ s, ρ i :=
+    Finset.sum_pos (fun i hi => hρ i hi) hs
+  apply (div_le_iff₀ hweight_pos).2
+  nlinarith [hcs]
+
+
 
 end CRPCRD
