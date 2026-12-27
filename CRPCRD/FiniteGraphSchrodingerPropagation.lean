@@ -5833,4 +5833,48 @@ theorem finiteWeightedGraphP123Laplacian_complete_spectral_gap_defect_identity
         ∑ i, ∑ j, (G.kappa i j - c) * (x i - x j) ^ 2 := by
           rw [← hsum]
 
+
+
+/-- Edgewise exact defect decomposition for the finite weighted-graph
+Dirichlet energy. Unlike the scalar-threshold spectral-gap identity,
+the comparison level may vary independently on every ordered edge.
+No mean-zero condition or symmetry assumption on the comparison
+field is needed; symmetry of the graph couplings is already part of
+the graph structure.
+
+**Assumptions:** a finite vertex type `Fin n`, a
+`FiniteWeightedGraphP123 n`, an arbitrary real edge-threshold
+function `c`, and an arbitrary real field `x`. -/
+theorem finiteWeightedGraphP123Laplacian_edgewise_defect_identity
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : Fin n → Fin n → ℝ) (x : Fin n → ℝ) :
+    (∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i) -
+        (1 / 2 : ℝ) * (∑ i, ∑ j, c i j * (x i - x j) ^ 2) =
+      (1 / 2 : ℝ) *
+        ∑ i, ∑ j, (G.kappa i j - c i j) * (x i - x j) ^ 2 := by
+  classical
+  have hsum :
+      (∑ i, ∑ j,
+        (G.kappa i j - c i j) * (x i - x j) ^ 2) =
+        (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) -
+          ∑ i, ∑ j, c i j * (x i - x j) ^ 2 := by
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  calc
+    (∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i) -
+        (1 / 2 : ℝ) * (∑ i, ∑ j, c i j * (x i - x j) ^ 2) =
+      (1 / 2 : ℝ) *
+        ((∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) -
+          ∑ i, ∑ j, c i j * (x i - x j) ^ 2) := by
+            rw [finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy]
+            ring
+    _ = (1 / 2 : ℝ) *
+        ∑ i, ∑ j, (G.kappa i j - c i j) * (x i - x j) ^ 2 := by
+          rw [← hsum]
+
 end CRPCRD
