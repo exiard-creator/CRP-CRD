@@ -1,3 +1,36 @@
+## Sequential finite Kraus instrument effects obey first-outcome marginalization (2026-12-27)
+
+Added `finiteGeneralKrausInstrumentCompose_effect_first_marginal`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. Summing the
+paired-outcome effects over every first-stage outcome yields the
+nonselective Heisenberg image under the first instrument of the
+selected second-stage effect. This is the operator-level POVM
+marginal law for retaining the second outcome while forgetting the
+first; it identifies the effective second-stage measurement after
+the first instrument has acted without conditioning on its result.
+
+**Assumptions:** two finite Kraus instruments with finite system,
+outcome, and Kraus-index types and their existing completeness
+identities. No input state, positivity, or nonzero-probability
+assumption is required.
+
+**Duplicate check:** repository exact-name search returned no match.
+The existing
+`finiteGeneralKrausInstrumentSequentialFirstOutcomeProbability_marginal`
+establishes only the state-evaluated trace/probability marginal;
+`finiteGeneralKrausInstrumentCompose_effect` gives the paired
+effect but not its first-outcome marginal. The new declaration is
+inside `namespace CRPCRD`, after the composition-effect theorem
+and the nonselective Heisenberg-map definition it uses. It is
+outside all existing proof blocks.
+
+**UNVERIFIED:** implementation commit
+`c7ff4d68047b735783e5fa3672d5e15e4ccbae67` is pushed to `main`.
+Muse's target-module and full-repository Lean 4.19.0 / Mathlib 4.19.0
+builds are pending. No GitHub Actions were run.
+
+---
+
 ## Sequential finite Kraus instrument effects obey second-outcome marginalization (2026-12-27)
 
 Added `finiteGeneralKrausInstrumentCompose_effect_second_marginal`
@@ -20,10 +53,10 @@ stronger operator equality. It is placed after
 `finiteGeneralKrausInstrumentCompose_effect` and uses that theorem
 and the existing effect-completeness identity.
 
-**UNVERIFIED:** implementation commit
-`5d494d8b656b59316336852233802e8bfa21ff4f` is pushed to `main`.
-Muse's target-module and full-repository Lean 4.19.0 / Mathlib 4.19.0
-builds are pending. No GitHub Actions were run.
+**VERIFIED:** Muse confirmed audit commit `d0d7868`: the target
+module `CRPCRD.FiniteGeneralKrausInstrument` exited 0 with zero
+errors, and the full repository build succeeded. No GitHub Actions
+were run.
 
 ---
 
