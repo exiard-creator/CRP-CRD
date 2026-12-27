@@ -1979,8 +1979,8 @@ the support projectors is required. The result is a finite diagonal
 marginal identity; it makes no independence claim after averaging
 over the shared branch. -/
 theorem finiteSpectrumBroadcastGlobalMatrix_finiteFragmentJointDiagonal
-    {K R : Type*} [Fintype K] [DecidableEq K]
-    [Fintype R] [DecidableEq R]
+    {ι K R : Type*} [Fintype ι] [DecidableEq ι]
+    [Fintype K] [DecidableEq K] [Fintype R] [DecidableEq R]
     (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R)
     (T : Finset R) (a : R → ι) :
     (∑ k, ∑ x : R → ι,
