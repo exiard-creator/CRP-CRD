@@ -4434,6 +4434,68 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_shift_identity
   simpa using hi
 
 
+/-- Two-shift Green-kernel composition identity for a finite
+weighted-graph Schrödinger operator. The Green kernel at shift c,
+composed with the Green kernel at shift d, gives their difference
+divided by the shift gap. The formula is stated without division, so
+it remains valid even when c = d.
+
+**Assumptions:** finite vertex type; one fixed symmetric
+nonnegative weighted graph and real on-site potential; pointwise
+strict positivity of c + Vᵢ (which supplies uniqueness for the
+c-resolvent); and two arbitrary Green-column families satisfying
+the point-source equations at shifts c and d. No positivity,
+connectedness, or invertibility assumption at shift d is needed
+beyond the supplied Green equations. -/
+theorem finiteWeightedGraphP123Schrodinger_greenKernel_two_shift_composition
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (c d : ℝ)
+    (hdiag : ∀ i : Fin n, 0 < c + G.potential i)
+    (greenC greenD : Fin n → Fin n → ℝ)
+    (hgreenC : ∀ j i,
+      c * greenC j i +
+        (G.potential i * greenC j i +
+          finiteWeightedGraphP123LaplacianAction G (greenC j) i) =
+        (if i = j then 1 else 0))
+    (hgreenD : ∀ j i,
+      d * greenD j i +
+        (G.potential i * greenD j i +
+          finiteWeightedGraphP123LaplacianAction G (greenD j) i) =
+        (if i = j then 1 else 0)) :
+    ∀ j i,
+      greenC j i =
+        greenD j i +
+          (d - c) * (∑ k, greenD j k * greenC k i) := by
+  intro j i
+  let f : Fin n → ℝ := fun k => if k = j then 1 else 0
+  let x : Fin n → ℝ := greenC j
+  let y : Fin n → ℝ := greenD j
+  let z : Fin n → ℝ := fun v => ∑ k, greenD j k * greenC k v
+  have hx : ∀ v,
+      c * x v +
+        (G.potential v * x v +
+          finiteWeightedGraphP123LaplacianAction G x v) = f v := by
+    intro v
+    simpa [x, f] using hgreenC j v
+  have hy : ∀ v,
+      d * y v +
+        (G.potential v * y v +
+          finiteWeightedGraphP123LaplacianAction G y v) = f v := by
+    intro v
+    simpa [y, f] using hgreenD j v
+  have hz : ∀ v,
+      c * z v +
+        (G.potential v * z v +
+          finiteWeightedGraphP123LaplacianAction G z v) = y v := by
+    intro v
+    simpa [z, y] using
+      (finiteWeightedGraphP123Schrodinger_resolvent_green_representation
+        G c greenC hgreenC (fun k => greenD j k) v)
+  have hresult :=
+    finiteWeightedGraphP123Schrodinger_resolvent_shift_identity
+      G c d hdiag f x y z hx hy hz
+  simpa [x, y, z] using hresult i
+
+
 /-- Strict positivity of every Green column for a connected finite
 weighted-graph Schrödinger resolvent. The point source at any chosen
 vertex has a unique solution, and that solution is strictly positive
