@@ -1,3 +1,37 @@
+## 有限 discarded-subsystem Kraus 操作の observable-resolved trace-defect 公式 (2026-12-27)
+
+Added `finiteGeneralPartialTraceRight_discardedKraus_observable_trace_defect`
+to `CRPCRD/FiniteGeneralPartialTrace.lean`. For every retained-system
+matrix observable O, the change in its trace pairing with the reduced
+matrix under an arbitrary finite discarded-factor Kraus operation is
+exactly the full-system pairing of the lifted observable, the input M,
+and the complement of the Kraus effect. The previous scalar
+trace-defect identity is recovered by choosing O to be the identity;
+the new theorem retains all observable-resolved information.
+
+**Assumptions:** finite retained and discarded coordinate types, a
+finite Kraus-index type, an arbitrary complex retained observable,
+arbitrary complex Kraus matrices, and an arbitrary complex joint
+input matrix. No completeness, positivity, Hermiticity, or
+normalization assumption is imposed.
+
+**Duplicate check:** exact-name GitHub search returned no matches.
+Inspected the complete current `FiniteGeneralPartialTrace.lean`
+and its declarations: the existing scalar trace-defect theorem and
+local-expectation identity provide the ingredients, but no theorem
+combines them into this observable-resolved defect formula. The new
+declaration is inside `namespace CRPCRD`, after the scalar
+trace-defect, local-expectation, and discarded-Kraus effect
+declarations it uses, outside existing proof blocks.
+
+**UNVERIFIED:** code commit
+`368b661c84054c07d5363b0a9338d85fa24af705` and this audit update
+are pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0
+target-module and full-repository builds are pending. No GitHub
+Actions were run.
+
+---
+
 ## 有限 discarded-subsystem Kraus 操作の厳密な trace-defect 公式 (2026-12-27)
 
 Added `finiteGeneralPartialTraceRight_discardedKraus_trace_defect`
