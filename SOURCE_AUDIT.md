@@ -1,3 +1,35 @@
+## 任意の有限 fragment 集合に対する spectrum-broadcast joint diagonal marginal law (2026-12-28)
+
+Added `finiteSpectrumBroadcastGlobalMatrix_finiteFragmentJointDiagonal`
+to `CRPCRD/FinitePointerSpectrumBroadcast.lean`. For an arbitrary
+finite selected subset of fragments and an arbitrary outcome assignment,
+summing the global diagonal over all unobserved fragment coordinates
+factors branchwise into the product of the selected local diagonal
+probabilities, then averages that product over the classical branch
+weights. This extends the existing two- and three-fragment formulas
+to an arbitrary finite subset, including the empty subset.
+
+**Assumptions:** finite branch, fragment, and local-coordinate types;
+nonnegative normalized branch weights and trace-one mixed local record
+states packaged in `FiniteSpectrumBroadcastDensityData`; an arbitrary
+finite selected fragment subset and outcome assignment. No nonempty
+subset, purity, rank-one support, or support-projector completeness
+assumption is required. The identity is branchwise; averaging over the
+shared branch does not assert unconditional independence.
+
+**Duplicate check:** exact-name search returned no matches. Semantic
+search found the existing two- and three-fragment formulas, but no
+arbitrary finite-subset diagonal marginal identity. The theorem is
+appended at file scope inside `namespace CRPCRD` and the existing
+noncomputable section, after all referenced definitions and results.
+
+**UNVERIFIED:** code commit
+`47fc07dfac892e30e74f8478b0d587b5ecea2ab3` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
+builds are pending. No GitHub Actions were run.
+
+---
+
 ## 有限 weighted-graph Schrödinger resolvent の shift・potential 同時摂動 pairing 恒等式 (2026-12-28)
 
 Added `finiteWeightedGraphP123Schrodinger_resolvent_two_potential_shift_pairing` to
