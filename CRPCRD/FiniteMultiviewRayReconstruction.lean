@@ -1749,6 +1749,53 @@ theorem finiteVisibilityRayObjective_minimizer_iff_normal_equation
         D x hself hpositive hnormal y hy).le
 
 
+/-- Exact second-order increment formula for the finite
+visibility-weighted ray objective (47). It identifies the linear
+response in any displacement direction with the residual of the
+normal equation, while the quadratic term is the information energy
+of that displacement.
+
+**Assumptions:** finite ray index type; the existing unit directions,
+visibility weights, and self-adjoint transverse precision maps
+encoded in `FiniteVisibilityWeightedRayData`; and self-adjointness
+of the assembled information operator. No positive-definiteness,
+coverage, or nonzero-visibility lower bound is required. This is an
+exact finite-dimensional identity. -/
+theorem finiteVisibilityRayObjective_increment_exact
+    {n : ℕ} (D : FiniteVisibilityWeightedRayData n)
+    (x v : Vec3) (t : ℝ)
+    (hself : ∀ u w,
+      dot3 (finiteVisibilityRayInformation D u) w =
+        dot3 u (finiteVisibilityRayInformation D w)) :
+    finiteVisibilityRayObjective D (x + t • v) -
+        finiteVisibilityRayObjective D x =
+      2 * t *
+          dot3
+            (finiteVisibilityRayInformation D x -
+              finiteVisibilityRayRightHandSide D) v +
+        t ^ 2 *
+          dot3 (finiteVisibilityRayInformation D v) v := by
+  have hsmulRight (a : ℝ) (u w : Vec3) :
+      dot3 u (a • w) = a * dot3 u w := by
+    rw [multiview_dot3_comm, finiteMultiview_dot3_smul_left,
+      multiview_dot3_comm]
+  rw [finiteVisibilityRayObjective_eq_normalObjective_add_constant
+      D (x + t • v),
+    finiteVisibilityRayObjective_eq_normalObjective_add_constant D x]
+  simp only [finiteVisibilityRayNormalObjective,
+    finiteMultiviewObjective]
+  have hmap :
+      finiteVisibilityRayInformation D (x + t • v) =
+        finiteVisibilityRayInformation D x +
+          t • finiteVisibilityRayInformation D v := by
+    simp
+  rw [hmap, multiview_dot3_add_left, multiview_dot3_add_right,
+    finiteMultiview_dot3_smul_left, hsmulRight,
+    multiview_dot3_add_right, hsmulRight,
+    hself v x, multiview_dot3_sub_left]
+  ring
+
+
 end
 
 end CRPCRD.Omnidirectional
