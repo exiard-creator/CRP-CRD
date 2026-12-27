@@ -1,3 +1,35 @@
+## 有限グラフ Schrödinger resolvent の異なるポテンシャル間の交差ペアリング恒等式 (2026-12-27)
+
+Added
+`finiteWeightedGraphP123Schrodinger_resolvent_two_potential_pairing`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For two
+candidate solutions with the same edge couplings and shift but
+different on-site potentials, the difference between the
+source-solution pairings is exactly the finite sum of the potential
+difference weighted by the product of the two solutions. This is a
+two-potential resolvent identity, extending the existing same-potential
+reciprocity and two-shift pairing identities.
+
+**Assumptions:** finite vertex type; pointwise identical edge-coupling
+coefficients (so the graph Laplacians agree); arbitrary real
+potentials and shift; and candidate solutions satisfying the two
+coordinatewise resolvent equations. No positivity, connectedness,
+invertibility, or separate existence assumption is imposed.
+
+**Duplicate check:** grep of
+`FiniteGraphSchrodingerPropagation.lean` and GitHub code search
+for the exact declaration name and semantic variants found the
+existing same-potential reciprocity and two-shift pairing results,
+but no identity comparing the pairings under two different
+potentials with common edge couplings.
+
+**UNVERIFIED:** code commit `567d212` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
+full repository builds are pending. No local build or GitHub Actions
+were run.
+
+---
+
 ## 有限 Schrödinger resolvent のポテンシャル増加に対する狭義比較 (2026-12-27)
 
 Added
@@ -28,10 +60,11 @@ and joint source/potential comparison, but no strict potential
 comparison under connectedness. The new result strengthens the
 strictness conclusion and is not a restatement of source comparison.
 
-**UNVERIFIED:** code commit `4460c71` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
-full repository builds are pending. No local build or GitHub Actions
-were run.
+**VERIFIED:** Muse confirmed correction commit `1477845`:
+`CRPCRD.FiniteGraphSchrodingerPropagation` passed with exit 0 and
+zero errors, and the full repository build succeeded. The connectedness
+transfer correction is included; the theorem statement and assumptions
+are unchanged.
 
 ---
 
