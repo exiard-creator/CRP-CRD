@@ -1,3 +1,33 @@
+## 有限 Kraus instrument の event probability 包含単調性 (2026-12-28)
+
+Added `finiteGeneralKrausInstrumentEventProbability_mono` to
+`CRPCRD/FiniteGeneralKrausInstrument.lean`. If one finite outcome
+event is included in another, its total probability is no greater
+than the probability of the larger event. The proof uses the
+nonnegativity of each selective outcome probability, which is
+established from positivity of the selective Kraus output.
+
+**Assumptions:** a finite Kraus instrument (with its built-in
+completeness identity), a finite density input, and finite outcome
+sets `s` and `t` with `s ⊆ t`. No nonempty-event or
+strictly-positive-probability assumption is required.
+
+**Duplicate check:** exact-name search for
+`finiteGeneralKrausInstrumentEventProbability_mono` returned no
+matches. Semantic search found the general finite-sum
+subset-monotonicity lemma used by an existing POVM normalization
+proof, but no event-probability monotonicity theorem for the general
+multi-Kraus instrument. The theorem is placed immediately after the
+disjoint-event finite-additivity theorem, inside `namespace CRPCRD`
+and the existing noncomputable section, outside existing proofs.
+
+**UNVERIFIED:** implementation commit
+`cb87ead3c7283d555a67a7614c5ec1a20e91cbdd` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository builds are
+pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限 Kraus instrument の disjoint event 確率有限加法則 (2026-12-28)
 
 Added `finiteGeneralKrausInstrumentEventProbability_union` to
@@ -17,13 +47,12 @@ finite-sum union law. It is inserted immediately after the finite
 event Born-rule theorem, inside `namespace CRPCRD` and the existing
 noncomputable section, outside existing proof blocks.
 
-**UNVERIFIED:** the initial proof at source commit
-`fc700e956c896aea57eaf7f94927e2a4c44b7b1a` had an extra argument
-in the `Finset.sum_union` application. It was corrected at commit
-`16f9ada5c00a52fbbff9bc02bb1440d74d73695e` to
-`exact Finset.sum_union hst`. The corrected source is pushed to
-`main`; Muse's target-module and full-repository builds are pending.
-No GitHub Actions were run.
+**VERIFIED:** Muse confirmed that tested commit
+`35ba263` builds successfully: target module
+`CRPCRD.FiniteGeneralKrausInstrument` exited 0 with zero errors,
+and the full-repository build succeeded. This includes the corrected
+`Finset.sum_union` proof at source commit
+`16f9ada5c00a52fbbff9bc02bb1440d74d73695e`. No GitHub Actions were run.
 
 ---
 
