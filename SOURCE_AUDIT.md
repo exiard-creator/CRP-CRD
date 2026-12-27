@@ -1,3 +1,37 @@
+## 有限 weighted-graph Schrödinger resolvent の正辺連結成分上の狭義ソース比較 (2026-12-27)
+
+Added
+`finiteWeightedGraphP123Schrodinger_resolvent_strict_monotone_on_positive_component` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. If two sources
+are ordered pointwise and strictly ordered at a vertex in the same
+positive-edge component as a target, their resolvent solutions are
+strictly ordered at that target. Unlike the existing global strict
+comparison theorem, this does not require the entire graph to be
+connected.
+
+**Assumptions:** finite vertex type `Fin n`; the existing
+symmetric, nonnegative edge weights and real on-site potential;
+pointwise `0 < c + G.potential i`; pointwise source order
+`f i ≤ g i`; candidate fields satisfying the two coordinatewise
+resolvent equations; and, for each target in the conclusion, a
+positive-edge path to a vertex where `f j < g j`. No global
+connectedness or uniform positive lower bound on edge weights is
+required. The result is conditional on the supplied solutions.
+
+**Duplicate check:** inspected and grepped the complete current
+`FiniteGraphSchrodingerPropagation.lean`; the exact proposed
+declaration name had zero occurrences. GitHub exact-name search
+returned no matches. Semantic search found only the global
+connected strict-comparison result; it does not give this
+component-local conclusion.
+
+**UNVERIFIED:** code commit `cc57954` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module build and full
+repository build are pending. No local build or GitHub Actions were
+run.
+
+---
+
 ## 有限 Lüders チャネルによる異なる射影 sector 間 coherence の消去 (2026-12-27)
 
 Added `finiteProjectiveLudersChannel_offDiagonal_block_zero` to
@@ -12170,6 +12204,9 @@ also returned no results. The existing theorem
 requires global positive-edge connectivity and does not provide
 this component-local conclusion.
 
-**UNVERIFIED:** code commit `4b05267` is pushed to `main`.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 module build and full repository
-build are pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed corrected code commit `95f3fd2`:
+`CRPCRD.FiniteGraphSchrodingerPropagation` passed with exit 0
+and zero errors, and the full repository build succeeded. This
+validates the theorem code from `4b05267` in the corrected source
+revision `95f3fd2`; only a redundant documentation-comment
+correction was made.
