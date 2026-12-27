@@ -569,6 +569,67 @@ theorem finiteProjectiveLudersChannel_hilbertSchmidt_residual_orthogonal
   rw [hpair_fixed]
   simp
 
+
+/-- For a complete finite orthogonal projective family, the fixed
+points of the nonselective Lüders channel are exactly the matrices
+commuting with every projector.
+
+**Assumptions:** finite outcome and coordinate types; every outcome
+operator is self-adjoint and idempotent; distinct outcomes have zero
+ordered product; and the projectors are complete
+(`∑ k, P k = 1`). No positivity, Hermiticity, or trace normalization
+is required of the matrix A. This is a finite-dimensional matrix
+characterization only. -/
+theorem finiteProjectiveLudersChannel_fixed_iff_commutes
+    (P : κ → Matrix ι ι ℂ) (A : Matrix ι ι ℂ)
+    (hself : ∀ k, (P k)ᴴ = P k)
+    (hidempotent : ∀ k, P k * P k = P k)
+    (horthogonal : ∀ k l, k ≠ l → P k * P l = 0)
+    (hcomplete : ∑ k, P k = 1) :
+    finiteProjectiveLudersChannel P A = A ↔
+      ∀ k, P k * A = A * P k := by
+  classical
+  constructor
+  · intro hfixed k
+    have hleft :
+        P k * finiteProjectiveLudersChannel P A =
+          P k * A * P k := by
+      unfold finiteProjectiveLudersChannel
+      simp_rw [hself]
+      rw [Matrix.mul_sum, Finset.sum_eq_single k]
+      · simp [hidempotent k, Matrix.mul_assoc]
+      · intro j hj hjne
+        rw [horthogonal k j hjne]
+        simp
+      · simp
+    have hright :
+        finiteProjectiveLudersChannel P A * P k =
+          P k * A * P k := by
+      unfold finiteProjectiveLudersChannel
+      simp_rw [hself]
+      rw [Matrix.sum_mul, Finset.sum_eq_single k]
+      · simp [hidempotent k, Matrix.mul_assoc]
+      · intro j hj hjne
+        rw [horthogonal j k hjne]
+        simp
+      · simp
+    rw [hfixed] at hleft hright
+    calc
+      P k * A = P k * A * P k := hleft
+      _ = A * P k := hright.symm
+  · intro hcomm
+    unfold finiteProjectiveLudersChannel
+    simp_rw [hself]
+    calc
+      (∑ k, P k * A * P k) = ∑ k, P k * A := by
+        apply Finset.sum_congr rfl
+        intro k hk
+        rw [← hcomm k]
+        simp [Matrix.mul_assoc, hidempotent k]
+      _ = (∑ k, P k) * A := by
+        rw [Matrix.sum_mul]
+      _ = A := by rw [hcomplete, one_mul]
+
 end
 
 end CRPCRD
