@@ -228,6 +228,100 @@ theorem finiteStochasticEvolution_l1_contraction
           simp [K.column_sum_one]
 
 
+/-- Stability of one finite stochastic step under simultaneous
+perturbations of the input probability state and the transition
+kernel. The output L¹ distance is bounded by the input L¹ distance
+plus the input-probability-weighted sum of the columnwise kernel
+L¹ discrepancies.
+
+**Assumptions:** two finite nonnegative column-stochastic kernels on
+the same finite state space, and two finite probability states. No
+irreducibility, reversibility, lower bound on transition weights, or
+invariant-state assumption is required. This is a finite
+discrete-time perturbation estimate. -/
+theorem finiteStochasticEvolution_l1_perturbation_bound
+    {n : ℕ} (K L : FiniteStochasticKernel n)
+    (ρ σ : FiniteProbabilityState n) :
+    (∑ i, |(finiteStochasticEvolution K ρ).population i -
+        (finiteStochasticEvolution L σ).population i|) ≤
+      (∑ j, |ρ.population j - σ.population j|) +
+        ∑ j, ρ.population j *
+          (∑ i, |K.weight i j - L.weight i j|) := by
+  have hkernel :
+      (∑ i, |(finiteStochasticEvolution K ρ).population i -
+          (finiteStochasticEvolution L ρ).population i|) ≤
+        ∑ j, ρ.population j *
+          (∑ i, |K.weight i j - L.weight i j|) := by
+    have hdiff (i : Fin n) :
+        (finiteStochasticEvolution K ρ).population i -
+          (finiteStochasticEvolution L ρ).population i =
+        ∑ j, (K.weight i j - L.weight i j) * ρ.population j := by
+      simp only [finiteStochasticEvolution]
+      rw [← Finset.sum_sub_distrib]
+      apply Finset.sum_congr rfl
+      intro j hj
+      ring
+    calc
+      (∑ i, |(finiteStochasticEvolution K ρ).population i -
+          (finiteStochasticEvolution L ρ).population i|) =
+        ∑ i, |∑ j, (K.weight i j - L.weight i j) *
+          ρ.population j| := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [← hdiff i]
+      _ ≤ ∑ i, ∑ j, |(K.weight i j - L.weight i j) *
+          ρ.population j| := by
+            apply Finset.sum_le_sum
+            intro i hi
+            exact Finset.abs_sum_le_sum_abs _ _
+      _ = ∑ j, ρ.population j *
+          (∑ i, |K.weight i j - L.weight i j|) := by
+            rw [Finset.sum_comm]
+            apply Finset.sum_congr rfl
+            intro j hj
+            calc
+              (∑ i, |(K.weight i j - L.weight i j) *
+                  ρ.population j|) =
+                ∑ i, |K.weight i j - L.weight i j| *
+                  ρ.population j := by
+                    apply Finset.sum_congr rfl
+                    intro i hi
+                    rw [abs_mul, abs_of_nonneg (ρ.nonneg j)]
+              _ = (∑ i, |K.weight i j - L.weight i j|) *
+                    ρ.population j := by
+                    rw [Finset.sum_mul]
+              _ = ρ.population j *
+                    (∑ i, |K.weight i j - L.weight i j|) := by
+                    ring
+  calc
+    (∑ i, |(finiteStochasticEvolution K ρ).population i -
+        (finiteStochasticEvolution L σ).population i|) ≤
+      ∑ i, (|(finiteStochasticEvolution K ρ).population i -
+          (finiteStochasticEvolution L ρ).population i| +
+        |(finiteStochasticEvolution L ρ).population i -
+          (finiteStochasticEvolution L σ).population i|) := by
+            apply Finset.sum_le_sum
+            intro i hi
+            exact abs_sub_le
+              ((finiteStochasticEvolution K ρ).population i)
+              ((finiteStochasticEvolution L ρ).population i)
+              ((finiteStochasticEvolution L σ).population i)
+    _ = (∑ i, |(finiteStochasticEvolution K ρ).population i -
+          (finiteStochasticEvolution L ρ).population i|) +
+        (∑ i, |(finiteStochasticEvolution L ρ).population i -
+          (finiteStochasticEvolution L σ).population i|) := by
+            rw [Finset.sum_add_distrib]
+    _ ≤ (∑ j, ρ.population j *
+          (∑ i, |K.weight i j - L.weight i j|)) +
+        (∑ j, |ρ.population j - σ.population j|) := by
+          exact add_le_add hkernel
+            (finiteStochasticEvolution_l1_contraction L ρ σ)
+    _ = (∑ j, |ρ.population j - σ.population j|) +
+        ∑ j, ρ.population j *
+          (∑ i, |K.weight i j - L.weight i j|) := by
+            ring
+
+
 /-- A finite column-stochastic kernel is an ℓ¹ contraction on every
 real signed vector, without a probability or zero-total-mass
 assumption. This is the operator-norm form of total-variation
