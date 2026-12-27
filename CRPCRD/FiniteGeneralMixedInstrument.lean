@@ -460,21 +460,21 @@ def finiteProjectiveLudersChannel
 
 
 
-/-- Composition law for two finite self-adjoint Kraus families that
-commute across families. Applying the Q-channel and then the P-channel
-is exactly the single channel whose Kraus operators are the products
-P k * Q l.
+/-- Composition law for two finite self-adjoint Kraus families.
+Applying the Q-channel and then the P-channel is exactly the single
+channel whose Kraus operators are the ordered products P k * Q l.
+The order is essential: no commutation between the two families is
+assumed.
 
-**Assumptions:** finite outcome types and a finite coordinate type;
-both operator families are self-adjoint; and every P k commutes with
-every Q l. No idempotence, within-family orthogonality, completeness,
-positivity, or input-state normalization is required. -/
-theorem finiteProjectiveLudersChannel_compose_commuting_families_eq_product_family
+**Assumptions:** finite outcome and coordinate types; both operator
+families are self-adjoint. No idempotence, within-family
+orthogonality, completeness, positivity, or input-state
+normalization is required. -/
+theorem finiteProjectiveLudersChannel_compose_eq_product_family
     (P : κ → Matrix ι ι ℂ) (Q : κ → Matrix ι ι ℂ)
     (A : Matrix ι ι ℂ)
     (hPself : ∀ k, (P k)ᴴ = P k)
-    (hQself : ∀ l, (Q l)ᴴ = Q l)
-    (hPQ : ∀ k l, P k * Q l = Q l * P k) :
+    (hQself : ∀ l, (Q l)ᴴ = Q l) :
     finiteProjectiveLudersChannel P
         (finiteProjectiveLudersChannel Q A) =
       finiteProjectiveLudersChannel
