@@ -1,3 +1,39 @@
+## 有限 visibility-weighted ray 目的関数の厳密な二次増分公式 (2026-12-27)
+
+Added `finiteVisibilityRayObjective_increment_exact` to
+`CRPCRD/FiniteMultiviewRayReconstruction.lean`. For every base
+point, displacement direction, and real step, the exact objective
+increment is the sum of a linear term given by the normal-equation
+residual and a quadratic term given by the information energy.
+This gives an exact finite directional expansion of equation (47),
+without assuming the base point is already a minimizer.
+
+**Assumptions:** a finite ray index type; the existing unit ray
+directions, visibility weights in `[0,1]`, and self-adjoint
+transverse precision maps encoded by
+`FiniteVisibilityWeightedRayData`; and self-adjointness of the
+assembled information operator. No positive definiteness, geometric
+coverage, or uniform positive visibility lower bound is required.
+This is an exact finite-dimensional identity, not a probabilistic
+or continuum-camera result.
+
+**Duplicate check:** grep of
+`FiniteMultiviewRayReconstruction.lean` for derivative, gradient,
+stationary-point, and objective-increment declarations found the
+existing global-minimizer/normal-equation equivalence, but no
+arbitrary-base-point second-order increment identity. GitHub code
+search for the exact proposed declaration and semantic variants
+also found no equivalent theorem. The existing objective expansion
+and square-completion theorems are related but do not state this
+general increment formula.
+
+**UNVERIFIED:** implementation commit `bb29f08` and proof-structure
+correction `d3e42d7` are pushed to `main`. Muse's Lean 4.19.0 /
+Mathlib 4.19.0 module and full repository builds are pending.
+No local build or GitHub Actions were run.
+
+---
+
 
 
 ## 有限対角 heat 発展の無限小生成子方程式 (2026-12-27)
@@ -20,10 +56,10 @@ generator equation of `finiteModeHeatEvolution`. Existing results
 establish its semigroup law, cutoff commutation, and energy decay,
 but no coordinatewise generator equation was found.
 
-**UNVERIFIED:** code commit `03ba5a7` and
-this audit entry are pushed to `main`. Muse's Lean 4.19.0 /
-Mathlib 4.19.0 build is pending. No local build or GitHub Actions
-were run.
+**VERIFIED:** Muse confirmed code correction commit `694e781`:
+`CRPCRD.FiniteSpectralSectors` passed with exit 0 and zero errors,
+and the full repository build succeeded. The theorem statement and
+assumptions are unchanged.
 
 ## 有限ベクトル値 block memory の split-horizon 合成則 (2026-12-27)
 
