@@ -2159,6 +2159,7 @@ theorem finiteWeightedGraphP123Laplacian_resolvent_energy_identity
             intro i hi
             ring
       _ = c * (∑ i, (x i) ^ 2) := by
+            rw [← Finset.mul_sum]
   have hsplit :
       (∑ i, x i *
           (c * x i + finiteWeightedGraphP123LaplacianAction G x i)) =
@@ -4546,7 +4547,6 @@ theorem finiteWeightedGraphP123Schrodinger_greenKernel_three_shift_composition
     _ = (d - c) * (∑ l, ∑ k,
           greenE j l * greenD l k * greenC k i) := by
             simp_rw [mul_assoc, Finset.mul_sum]
-            rw [← Finset.mul_sum]
             apply Finset.sum_congr rfl
             intro l hl
             apply Finset.sum_congr rfl
