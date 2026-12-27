@@ -780,9 +780,23 @@ theorem finiteNonautonomousResolvedPropagator_compose_horizons
   | zero =>
       simp [finiteNonautonomousResolvedPropagator]
   | succ n ih =>
-      simp only [Nat.add_succ, finiteNonautonomousResolvedPropagator]
-      rw [ih]
-      have hindex : k + (m + n) + 1 = (k + m) + n + 1 := by omega
-      rw [hindex, Matrix.mul_assoc]
+      have hstep : finiteNonautonomousResolvedPropagator A k (m + (n + 1)) =
+          A (k + m + n + 1) *
+            finiteNonautonomousResolvedPropagator A k (m + n) := by
+        have hexp : m + (n + 1) = (m + n) + 1 := by omega
+        rw [hexp]
+        change A (k + (m + n) + 1) *
+            finiteNonautonomousResolvedPropagator A k (m + n) = _
+        have hindex : k + (m + n) + 1 = k + m + n + 1 := by omega
+        rw [hindex]
+      rw [hstep, ih]
+      have hstep2 : finiteNonautonomousResolvedPropagator A (k + m) (n + 1) =
+          A (k + m + n + 1) *
+            finiteNonautonomousResolvedPropagator A (k + m) n := by
+        change A ((k + m) + n + 1) *
+            finiteNonautonomousResolvedPropagator A (k + m) n = _
+        have hindex : (k + m) + n + 1 = k + m + n + 1 := by omega
+        rw [hindex]
+      rw [hstep2, Matrix.mul_assoc]
 
 end CRPCRD.Omnidirectional
