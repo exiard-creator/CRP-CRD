@@ -16825,3 +16825,23 @@ Source commit: `eace3b2003fd7d18a43f280d1867705076295671`.
 Lean 4.19.0 target-module build and full-repository build are pending.
 No GitHub Actions were run.
 
+
+
+**Correction (Muse failure report, 2026-12-28):** Muse reported
+seven errors in the first implementation at source commit
+`eace3b2`. The correction addresses the common API/type causes
+rather than applying isolated tactic substitutions: the compact
+simplex is now instantiated with its index type only
+(`stdSimplex (Fin n)`), convergence statements use the fully
+qualified `Filter.Tendsto`, and the coordinatewise estimate now
+supplies `Finset.single_le_sum` with its explicit finite set and
+coordinate-indexed nonnegative summand. The point-mass state's
+nonnegativity proof now splits on equality with its support and
+simplifies `Pi.single_apply` explicitly; its total-mass proof also
+uses the explicit single-function simplification. The invariant
+probability theorem's statement and sole nonemptiness hypothesis
+`0 < n` are unchanged. The theorem remains a finite/discrete result.
+
+**UNVERIFIED:** corrected source is pushed to `main`; Muse's
+Lean 4.19.0 target-module and full-repository builds are pending.
+No `error/error.md` changes and no GitHub Actions were used.
