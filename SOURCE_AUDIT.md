@@ -1,3 +1,37 @@
+## 有限 weighted-graph Schrödinger resolvent の非零ソースに対する狭義正値性 (2026-12-27)
+
+Added
+`finiteWeightedGraphP123Schrodinger_resolvent_strict_positive_pairing_of_nonzero_source`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For every
+nonzero source f and any candidate resolvent solution x, the pairing
+`Σᵢ fᵢ xᵢ` is strictly positive. The energy identity decomposes
+this pairing into the strictly positive shifted on-site quadratic
+term and the nonnegative weighted edge-difference energy. This
+establishes strict positive-definiteness of the finite resolvent
+inverse in its source pairing.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted graph; pointwise `0 < c + G.potential i`;
+a nonzero real source f; and a candidate field x satisfying the
+coordinatewise resolvent equation. No connectedness or positive
+lower bound on individual edge weights is required. No existence
+claim beyond the supplied candidate solution is made.
+
+**Duplicate check:** inspected the complete current
+`FiniteGraphSchrodingerPropagation.lean` declaration list and
+grepped the exact proposed name; no declaration existed. GitHub
+exact-name search returned no matches. Semantic search for finite
+weighted-graph Schrödinger resolvent strict positivity / positive
+definiteness found the energy identity and nonnegative Laplacian
+energy, but no strict positive source-solution pairing theorem.
+
+**UNVERIFIED:** code commit `124e44a` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
+full repository builds are pending. No local build or GitHub Actions
+were run.
+
+---
+
 ## 有限 weighted-graph Schrödinger resolvent の source に関する L¹ 安定性 (2026-12-27)
 
 Added
@@ -11478,7 +11512,8 @@ source-only L¹ stability and same-source two-potential L¹ stability
 are separate special cases; neither states the combined perturbation
 bound.
 
-**UNVERIFIED:** code commit `a04d822` and this audit entry are
-pushed to `main`. Awaiting Muse's Lean 4.19.0 / Mathlib 4.19.0
-module and full repository build. No local build or GitHub Actions
-were run.
+**VERIFIED:** Muse confirmed audit commit `f8bbf22`:
+`CRPCRD.FiniteGraphSchrodingerPropagation` passed with exit 0 and
+zero errors, and the full repository build succeeded. The theorem
+in code commit `a04d822` is included in the tested revision; its
+statement and assumptions are unchanged.
