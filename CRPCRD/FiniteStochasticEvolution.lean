@@ -2555,7 +2555,10 @@ theorem finiteStochasticKernel_invariantProbability_cut_flow_balance
             (∑ b ∈ S, K.weight b a)) +
           (∑ a ∈ S, ρ.population a *
             (∑ b ∈ T, K.weight b a)) := by
-              rw [Finset.sum_add_distrib]
+              rw [← Finset.sum_add_distrib]
+              apply Finset.sum_congr rfl
+              intro a ha
+              ring
   have hin :
       (∑ b ∈ S, ρ.population b) =
         (∑ a ∈ S, ρ.population a *
@@ -2572,7 +2575,6 @@ theorem finiteStochasticKernel_invariantProbability_cut_flow_balance
             (∑ b ∈ S, K.weight b a)) :=
               (hsplit (fun a =>
                 ρ.population a * (∑ b ∈ S, K.weight b a))).symm
-  dsimp [T]
   linarith [hout, hin]
 
 
