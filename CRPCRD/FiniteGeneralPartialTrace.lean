@@ -1122,6 +1122,52 @@ theorem finiteGeneralPartialTraceRight_discardedKraus_weighted_sequential_compos
       rw [Matrix.mul_sum, Matrix.sum_mul]
 
 
+/-- Three successive finite Kraus operations on the discarded factor
+flatten to the single triple-product Kraus family. The rightmost family
+V acts first, then W, then U; the resulting Kraus operators are
+U k * (W j * V i). The identity is the associativity law for
+three-stage discarded-factor effects.
+
+**Assumptions:** finite discarded coordinate type and finite index types
+E, F, and G; arbitrary complex Kraus matrices V, W, and U. No
+completeness, positivity, Hermiticity, invertibility, or normalization
+assumption is imposed. -/
+theorem finiteGeneralPartialTraceRight_discardedKraus_three_stage_effect_compose
+    {E F G : Type*} [Fintype E] [DecidableEq E]
+    [Fintype F] [DecidableEq F]
+    [Fintype G] [DecidableEq G]
+    (V : E → Matrix D D ℂ)
+    (W : F → Matrix D D ℂ)
+    (U : G → Matrix D D ℂ) :
+    (∑ p : G × (F × E),
+      (U p.1 * (W p.2.1 * V p.2.2))ᴴ *
+        (U p.1 * (W p.2.1 * V p.2.2))) =
+      ∑ i, (V i)ᴴ *
+        (∑ j, (W j)ᴴ * (∑ k, (U k)ᴴ * U k) * W j) * V i := by
+  calc
+    (∑ p : G × (F × E),
+        (U p.1 * (W p.2.1 * V p.2.2))ᴴ *
+          (U p.1 * (W p.2.1 * V p.2.2))) =
+      ∑ q : F × E, ∑ k : G,
+        (W q.1 * V q.2)ᴴ * ((U k)ᴴ * U k) * (W q.1 * V q.2) := by
+          rw [Fintype.sum_prod_type, Finset.sum_comm]
+          apply Finset.sum_congr rfl
+          intro q hq
+          apply Finset.sum_congr rfl
+          intro k hk
+          simp [Matrix.conjTranspose_mul, Matrix.mul_assoc]
+    _ = ∑ q : F × E,
+        (W q.1 * V q.2)ᴴ * (∑ k, (U k)ᴴ * U k) *
+          (W q.1 * V q.2) := by
+          apply Finset.sum_congr rfl
+          intro q hq
+          rw [Matrix.mul_sum, Matrix.sum_mul]
+    _ = ∑ i, (V i)ᴴ *
+        (∑ j, (W j)ᴴ * (∑ k, (U k)ᴴ * U k) * W j) * V i := by
+          exact finiteGeneralPartialTraceRight_discardedKraus_weighted_sequential_compose
+            (D := D) V W (∑ k, (U k)ᴴ * U k)
+
+
 
 
 end
