@@ -1644,3 +1644,34 @@ theorem finiteGeneralKrausInstrumentSequentialOutcomeProbability_threeStage_chai
             (finiteGeneralKrausInstrumentConditionalDensity N j
               (finiteGeneralKrausInstrumentConditionalDensity M k ρ hp) hq)) := by
           rw [hinner]
+
+
+/-- Marginal consistency of a three-stage finite instrument after
+forgetting the final outcome. Summing the three-stage joint effects
+over every final-stage result recovers exactly the joint effect of
+the first two stages. This identifies the operator-level marginal,
+not merely its probability on a chosen input state.
+
+**Assumptions:** three finite Kraus instruments on the same finite
+system, with finite outcome and Kraus-index types and the completeness
+identities built into their instrument structures. No input state,
+positivity premise beyond those structures, or nonzero-probability
+assumption is required. -/
+theorem finiteGeneralKrausInstrumentCompose_threeStage_effect_third_marginal
+    {β γ δ ε : Type*}
+    [Fintype β] [DecidableEq β] [Fintype γ] [DecidableEq γ]
+    [Fintype δ] [DecidableEq δ] [Fintype ε] [DecidableEq ε]
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (N : FiniteGeneralKrausInstrument (ι := ι) (κ := β) (α := γ))
+    (P : FiniteGeneralKrausInstrument (ι := ι) (κ := δ) (α := ε))
+    (k : κ) (j : β) :
+    (∑ l : δ,
+      finiteGeneralKrausInstrumentEffect
+        (finiteGeneralKrausInstrumentCompose
+          (finiteGeneralKrausInstrumentCompose M N) P)
+        ((k, j), l)) =
+      finiteGeneralKrausInstrumentEffect
+        (finiteGeneralKrausInstrumentCompose M N) (k, j) := by
+  exact finiteGeneralKrausInstrumentCompose_effect_second_marginal
+    (M := finiteGeneralKrausInstrumentCompose M N) (N := P)
+    (k := (k, j))
