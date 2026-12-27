@@ -10316,7 +10316,51 @@ point-source entrywise symmetry theorem was found. The existing
 is a general bilinear pairing identity; it does not state the
 Green-kernel entry equality for the unique point-source solutions.
 
-**UNVERIFIED:** code commit `7eb7b9e` and this audit entry are
+**VERIFIED:** Muse confirmed code commit `7eb7b9e`:
+`CRPCRD.FiniteGraphSchrodingerPropagation` passed with exit 0
+and zero errors, and the full repository build succeeded. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
+full repository builds are pending. No local build or GitHub
+Actions were run.
+
+
+**Muse confirmation (2026-12-27):** Muse confirmed code commit
+`7eb7b9e`: `CRPCRD.FiniteGraphSchrodingerPropagation` passed
+with exit 0 and zero errors, and the full repository build
+succeeded. Therefore
+`finiteWeightedGraphP123Schrodinger_greenKernel_symmetric`
+is **VERIFIED**. The theorem statement and assumptions are
+unchanged.
+
+
+## 有限可逆 Markov 核の逆向き L² 等号条件 — 遷移支持による特徴づけ (2026-12-27)
+
+Added
+`finiteStochasticKernelDetailedBalance_backward_l2_equality_iff_support_pairwise_constant`
+to `CRPCRD/FiniteStochasticEvolution.lean`. It characterizes
+zero dissipation of the reversible backward L² contraction
+without referring to the conditional mean: for each target state,
+all source states with positive transition weight into that target
+must carry the same observable value. This gives a direct
+incoming-support criterion for the equality case, including
+reducible and periodic finite kernels.
+
+**Assumptions:** finite nonnegative column-stochastic kernel on
+`Fin n`; strictly positive reference weights `π`; and detailed
+balance with respect to `π`. No irreducibility, connectedness,
+or aperiodicity is assumed. The result is finite and discrete-time.
+
+**Duplicate check:** grep/search checked the exact proposed
+declaration
+`finiteStochasticKernelDetailedBalance_backward_l2_equality_iff_support_pairwise_constant`
+and semantic variants for the pairwise incoming-support
+characterization of backward L² equality. No equivalent theorem
+was found. The existing
+`finiteStochasticKernelDetailedBalance_backward_l2_equality_iff`
+uses equality with the backward conditional mean at each incoming
+edge; this addition gives the equivalent pairwise support-only
+criterion.
+
+**UNVERIFIED:** code commit `5ba35d0` and this audit entry are
 pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
 full repository builds are pending. No local build or GitHub
 Actions were run.
