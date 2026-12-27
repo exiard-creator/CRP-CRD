@@ -1,3 +1,40 @@
+## 有限 qubit ladder 演算子のサイト置換 equivariance (2026-12-27)
+
+Added `finiteQubitLadderF_siteRelabel` and
+`finiteQubitLadderOperators_siteRelabel_equivariant` to
+`CRPCRD/FiniteQubitLadderOperators.lean`. The missing lowering
+operator covariance is now proved: arbitrary permutations of the
+finite qubit sites commute with F, complementing the existing E and
+H covariance lemmas. The combined theorem records simultaneous
+equivariance of all three E/F/H operators, so site relabelling
+preserves their common kernel. This supplies the finite permutation
+symmetry needed when transporting explicit singlet constructions
+between different site orderings.
+
+**Assumptions:** a finite site type `Fin n`; an arbitrary site
+equivalence `e : Fin n ≃ Fin n`; and an arbitrary complex-valued
+amplitude function on finite bit strings. No normalization,
+pairing, noncrossing, or SU(2) matrix assumption is required.
+
+**Duplicate check:** inspected and grepped the complete current
+`FiniteQubitLadderOperators.lean`; no declaration named
+`finiteQubitLadderF_siteRelabel` existed. GitHub exact-name and
+semantic searches for lowering-operator/site-relabel equivariance
+returned no matches. Existing `finiteQubitLadderE_siteRelabel`
+and `finiteQubitLadderH_siteRelabel` established only two of the
+three covariance identities; the new result supplies the missing
+F identity and packages all three. The declarations are inside
+`namespace CRPCRD`, after the update/relabel and E/H covariance
+lemmas they use, and outside all existing proof blocks.
+
+**UNVERIFIED:** implementation commit
+`9470b9a35d77706a8b811fd03c54b993179078e6` is pushed to
+`main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and
+full-repository builds are pending. No local build or GitHub
+Actions were run.
+
+---
+
 ## 有限スペクトル cutoff と skew coupling の retained/tail energy 交換則 (2026-12-27)
 
 Added
