@@ -56,8 +56,7 @@ source-only L∞ estimate and joint source/potential L¹ estimate,
 but no corresponding joint L∞ estimate.
 
 **VERIFIED:** Muse confirmed code commit `90f5de8`
-and this audit entry are pushed to `main`. Muse's Lean 4.19.0 /
-Mathlib 4.19.0 module build and full repository build are pending.
+and this audit entry are pushed to `main`. `CRPCRD.FiniteGraphSchrodingerPropagation` passed with exit 0 and zero errors; the full repository build also succeeded.
 The theorem statement and assumptions are unchanged.
 
 ---
