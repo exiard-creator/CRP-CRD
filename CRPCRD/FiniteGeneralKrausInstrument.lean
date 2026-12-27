@@ -121,6 +121,72 @@ theorem finiteGeneralKrausInstrumentHeisenbergApply_one
     finiteGeneralKrausInstrumentHeisenbergApply M 1 = 1 := by
   simp [finiteGeneralKrausInstrumentHeisenbergApply, M.completeness]
 
+/-- The Heisenberg-picture Kraus map amplified by an identity
+channel on an arbitrary finite ancilla. The Kraus operators act by
+their adjoints on the observable side. -/
+def finiteGeneralKrausInstrumentHeisenbergAmplification
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    {β : Type*} [Fintype β] [DecidableEq β]
+    (Y : Matrix (ι × β) (ι × β) ℂ) :
+    Matrix (ι × β) (ι × β) ℂ :=
+  ∑ k, ∑ a,
+    (((M.operators k a)ᴴ) ⊗ₖ (1 : Matrix β β ℂ)) * Y *
+      (((M.operators k a)ᴴ) ⊗ₖ (1 : Matrix β β ℂ))ᴴ
+
+/-- The Heisenberg-picture map of a finite multi-Kraus instrument is
+completely positive: every finite-dimensional identity amplification
+preserves positive semidefiniteness.
+
+**Assumptions:** a finite outcome type, a finite Kraus-index type,
+a finite system coordinate type, and an arbitrary finite ancilla
+type. The input observable matrix must be positive semidefinite.
+No trace normalization or additional condition on the Kraus
+operators is needed for positivity. -/
+theorem finiteGeneralKrausInstrumentHeisenbergAmplification_posSemidef
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    {β : Type*} [Fintype β] [DecidableEq β]
+    (Y : Matrix (ι × β) (ι × β) ℂ)
+    (hY : Matrix.PosSemidef Y) :
+    Matrix.PosSemidef
+      (finiteGeneralKrausInstrumentHeisenbergAmplification M Y) := by
+  classical
+  unfold finiteGeneralKrausInstrumentHeisenbergAmplification
+  have hinner (k : κ) :
+      Matrix.PosSemidef
+        (∑ a,
+          (((M.operators k a)ᴴ) ⊗ₖ (1 : Matrix β β ℂ)) * Y *
+            (((M.operators k a)ᴴ) ⊗ₖ (1 : Matrix β β ℂ))ᴴ) := by
+    have hsum : ∀ s : Finset α,
+        Matrix.PosSemidef
+          (∑ a in s,
+            (((M.operators k a)ᴴ) ⊗ₖ (1 : Matrix β β ℂ)) * Y *
+              (((M.operators k a)ᴴ) ⊗ₖ (1 : Matrix β β ℂ))ᴴ) := by
+      intro s
+      induction s using Finset.induction_on with
+      | empty =>
+          simp
+          exact Matrix.PosSemidef.zero
+      | @insert a s ha ih =>
+          rw [Finset.sum_insert ha]
+          exact (hY.mul_mul_conjTranspose_same
+            ((M.operators k a)ᴴ ⊗ₖ (1 : Matrix β β ℂ))).add ih
+    exact hsum Finset.univ
+  have hsum : ∀ s : Finset κ,
+      Matrix.PosSemidef
+        (∑ k in s, ∑ a,
+          (((M.operators k a)ᴴ) ⊗ₖ (1 : Matrix β β ℂ)) * Y *
+            (((M.operators k a)ᴴ) ⊗ₖ (1 : Matrix β β ℂ))ᴴ) := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty =>
+        simp
+        exact Matrix.PosSemidef.zero
+    | @insert k s hk ih =>
+        rw [Finset.sum_insert hk]
+        exact (hinner k).add ih
+  exact hsum Finset.univ
+
+
 /-- The finite nonselective Kraus map preserves the trace of every
 complex matrix. The only structural assumption is the instrument's
 Kraus completeness identity; X need not be positive or normalized. -/
