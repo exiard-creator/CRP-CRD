@@ -13303,3 +13303,34 @@ unit-normalized score case as a finite Cramér–Rao theorem.
 **UNVERIFIED:** code commit `06f1078` is pushed to `main`.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
 builds are pending. No local build or GitHub Actions were run.
+
+
+## 有限 Fisher 情報のイベント coarse-graining 収縮不等式 (2026-12-27)
+
+Added `finiteAmplitudeFisherInformation_event_coarseGrain_le` to
+`CRPCRD/FiniteFisherInformation.lean`. For any nonempty finite
+event, the Fisher contribution formed from the aggregated weight
+and aggregated derivative is bounded above by the sum of the
+coordinatewise Fisher contributions. This is the event-level
+finite data-processing inequality for deterministic coarse-graining.
+
+**Assumptions:** a finite coordinate type; a nonempty event
+`s : Finset (Fin n)`; strictly positive weights on that event;
+and arbitrary real derivative values. No normalization of the
+weights or derivatives, and no assumptions outside the event, are
+required.
+
+**Duplicate check:** inspected the complete current
+`FiniteFisherInformation.lean`; the exact declaration name was
+absent. Repository exact-name search returned no match, and
+semantic search for finite Fisher-information coarse-graining or
+aggregation found no existing theorem. The existing
+`finiteAmplitudeFisherInformation` defines the unaggregated sum,
+and the covariance/Fisher Cauchy--Schwarz theorem bounds a different
+quantity; neither states contraction for an aggregated event.
+The theorem is inside `namespace CRPCRD`, after the Fisher
+information definition and its existing inequalities.
+
+**UNVERIFIED:** code commit `8bb0bd8` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
