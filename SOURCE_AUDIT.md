@@ -1,3 +1,45 @@
+## 非自律有限 block 発展の二時間合成則 (2026-12-27)
+
+Added `finiteNonautonomousVectorBlockEvolution_compose_horizons`
+to `CRPCRD/FiniteBlockMemory.lean`. It proves the two-time
+composition law for a time-dependent block recurrence: evolving
+from time 0 for m steps and then for n further steps using the
+coefficient sequences shifted by m agrees exactly with one
+evolution over m+n steps. This is the finite discrete cocycle law
+for the nonautonomous state transition.
+
+**Assumptions:** finite coordinate dimensions r and s; arbitrary
+time-indexed real block matrices Aₙ, Bₙ, Cₙ, Dₙ of the declared
+rectangular shapes; an arbitrary initial resolved/unresolved state;
+and natural-number horizons m and n. No symmetry, positivity,
+invertibility, stationarity, or rank assumption is imposed.
+
+**Duplicate check:** inspected and grepped the complete current
+`FiniteBlockMemory.lean` source for the exact proposed name; it
+had zero occurrences before insertion. GitHub exact-name search
+returned no matches. The existing
+`finiteVectorBlockEvolution_compose_horizons` concerns the
+autonomous recurrence with fixed blocks and does not express the
+time-shifted cocycle law for nonautonomous coefficients. The
+declaration is inside `namespace CRPCRD.Omnidirectional`, after
+the nonautonomous evolution definition it uses.
+
+**UNVERIFIED:** code commit `6072150` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
+## 時間依存有限 block 発展における時間依存線形観測量の保存 — Muse確認 (2026-12-27)
+
+Muse confirmed corrected code commit `be2a886`:
+`CRPCRD.FiniteBlockMemory` passed with exit 0 and zero errors,
+and the full repository build succeeded. The redundant `abel`
+after the first matrix-vector expansion was removed; the theorem
+statement and assumptions are unchanged. Status: **VERIFIED**.
+
+---
+
 ## 有限 pointer 対角 block 分解からの各射影との可換性 (2026-12-27)
 
 Added
