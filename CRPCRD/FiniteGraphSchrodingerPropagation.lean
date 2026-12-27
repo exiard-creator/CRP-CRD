@@ -3944,16 +3944,8 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_two_shift_pairing
       _ = (∑ i, x i * (g i - d * y i)) +
           d * (∑ i, y i * x i) := by
             rw [Finset.sum_add_distrib, ← Finset.mul_sum]
-  calc
-    (∑ i, y i * f i) =
-        (∑ i, y i * (f i - c * x i)) +
-          c * (∑ i, y i * x i) := hleft
-    _ = (∑ i, x i * (g i - d * y i)) +
-          c * (∑ i, y i * x i) := by rw [hrec]
-    _ = (∑ i, x i * g i) +
-          (c - d) * (∑ i, y i * x i) := by
-            rw [hright]
-            ring
+  rw [hleft, hrec, hright]
+  ring
 
 
 end CRPCRD
