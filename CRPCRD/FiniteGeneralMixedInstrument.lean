@@ -597,9 +597,13 @@ theorem finiteProjectiveLudersChannel_fixed_iff_commutes
       unfold finiteProjectiveLudersChannel
       simp_rw [hself]
       rw [Matrix.mul_sum, Finset.sum_eq_single k]
-      · simp [hidempotent k, Matrix.mul_assoc]
+      · have h : P k * (P k * A * P k) = (P k * P k) * A * P k := by
+          simp [Matrix.mul_assoc]
+        rw [h, hidempotent k]
       · intro j hj hjne
-        rw [horthogonal k j hjne]
+        have : P k * (P j * A * P j) = (P k * P j) * A * P j := by
+          simp [Matrix.mul_assoc]
+        rw [this, horthogonal k j (Ne.symm hjne)]
         simp
       · simp
     have hright :
@@ -608,9 +612,13 @@ theorem finiteProjectiveLudersChannel_fixed_iff_commutes
       unfold finiteProjectiveLudersChannel
       simp_rw [hself]
       rw [Matrix.sum_mul, Finset.sum_eq_single k]
-      · simp [hidempotent k, Matrix.mul_assoc]
+      · have h : P k * A * P k * P k = P k * A * (P k * P k) := by
+          rw [Matrix.mul_assoc]
+        rw [h, hidempotent k]
       · intro j hj hjne
-        rw [horthogonal j k hjne]
+        have : P j * A * P j * P k = P j * A * (P j * P k) := by
+          rw [Matrix.mul_assoc]
+        rw [this, horthogonal j k hjne]
         simp
       · simp
     rw [hfixed] at hleft hright
@@ -624,8 +632,10 @@ theorem finiteProjectiveLudersChannel_fixed_iff_commutes
       (∑ k, P k * A * P k) = ∑ k, P k * A := by
         apply Finset.sum_congr rfl
         intro k hk
-        rw [← hcomm k]
-        simp [Matrix.mul_assoc, hidempotent k]
+        have h : P k * A * P k = P k * (A * P k) := by
+          simp [Matrix.mul_assoc]
+        rw [h, ← hcomm k]
+        simp only [← Matrix.mul_assoc, hidempotent k]
       _ = (∑ k, P k) * A := by
         rw [Matrix.sum_mul]
       _ = A := by rw [hcomplete, one_mul]
