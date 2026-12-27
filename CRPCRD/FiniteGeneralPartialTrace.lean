@@ -605,6 +605,32 @@ def finiteGeneralPartialTraceRight_lift
     (L : Matrix A A ℂ) : Matrix (A × D) (A × D) ℂ :=
   fun p q => if p.2 = q.2 then L p.1 q.1 else 0
 
+/-- Operators lifted from the two different tensor factors commute.
+This is the finite matrix locality law underlying the compatibility
+of independent retained- and discarded-subsystem operations.
+
+**Assumptions:** finite retained and discarded coordinate types and
+arbitrary complex matrices on each factor. No self-adjointness,
+unitarity, positivity, or normalization assumption is required. -/
+theorem finiteGeneralPartialTraceRight_local_lifts_commute
+    (L : Matrix A A ℂ) (U : Matrix D D ℂ) :
+    finiteGeneralPartialTraceRight_lift (A := A) (D := D) L *
+        finiteGeneralPartialTraceRight_discardedLift (A := A) (D := D) U =
+      finiteGeneralPartialTraceRight_discardedLift (A := A) (D := D) U *
+        finiteGeneralPartialTraceRight_lift (A := A) (D := D) L := by
+  ext p q
+  simp only [Matrix.mul_apply, finiteGeneralPartialTraceRight_lift,
+    finiteGeneralPartialTraceRight_discardedLift]
+  by_cases hA : p.1 = q.1
+  · by_cases hD : p.2 = q.2
+    · simp [hA, hD]
+      ring
+    · simp [hA, hD]
+  · by_cases hD : p.2 = q.2
+    · simp [hA, hD]
+    · simp [hA, hD]
+
+
 /-- The finite partial trace is a bimodule map for operators acting
 only on the retained factor. No positivity or normalization
 assumption is required. -/
