@@ -797,9 +797,8 @@ theorem finiteModeCoupling_implicitMidpoint_cutoff_energy_exchange
               intro i hi
               by_cases hp : P i
               · simp only [if_pos hp]
-                rw [hstep i]
                 dsimp [mid]
-                ring
+                nlinarith [hstep i]
               · simp [hp]
       _ = 2 * τ *
           (∑ i, if P i then
@@ -829,10 +828,8 @@ theorem finiteModeCoupling_implicitMidpoint_cutoff_energy_exchange
     finiteModeDirichletEnergy_eq_retained_add_tail eigenvalue z P
   refine ⟨?_, ?_⟩
   · simpa [mid, cut, finiteModeCutoff] using hretained
-  · have hx := hretained_tail x
-    have hy := hretained_tail xNext
-    rw [htotal] at hy
-    rw [hretained_tail x, hretained_tail xNext] at htotal
+  · have htotal' := htotal
+    rw [hretained_tail x, hretained_tail xNext] at htotal'
     linarith [hretained]
 
 theorem finiteModeCoupling_implicitMidpoint_normSq_eq
