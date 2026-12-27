@@ -1,3 +1,33 @@
+## 有限 projective Lüders channel のトレース保存則 (2026-12-27)
+
+Added `finiteProjectiveLudersChannel_trace_preserving` to
+`CRPCRD/FiniteGeneralMixedInstrument.lean`. It proves that the
+nonselective channel associated with a complete finite projective
+family preserves the matrix trace, for arbitrary input matrices.
+
+**Assumptions:** finite outcome and coordinate types; each
+projector is self-adjoint and idempotent; and the finite projectors
+sum to the identity. Pairwise orthogonality is not required as a
+separate premise. No positivity, Hermiticity, or trace normalization
+of the input matrix is assumed. This is a finite-dimensional matrix
+identity only.
+
+**Duplicate check:** grepped the complete current
+`FiniteGeneralMixedInstrument.lean`; the proposed declaration name
+had zero matches. GitHub exact-name search returned no results.
+The existing `finiteProjectiveLudersChannel_hilbertSchmidt_selfAdjoint`
+proves self-adjointness for the Hilbert--Schmidt pairing, not trace
+preservation. The new theorem is placed after the channel definition
+and its related finite projective-channel results, inside
+`namespace CRPCRD`.
+
+**UNVERIFIED:** code commit `7aaa5f2` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module build
+and full repository build are pending. No local build or GitHub
+Actions were run.
+
+---
+
 ## 有限不変確率 support 内の到達可能性の対称性 (2026-12-27)
 
 Added
@@ -25,10 +55,10 @@ proves a return path for one specified positive edge. Neither
 states symmetry of reachability along an arbitrary finite positive
 path. GitHub exact-name search returned no match.
 
-**UNVERIFIED:** code commit `9c1efb7` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module build
-and full repository build are pending. No local build or GitHub
-Actions were run.
+**VERIFIED:** Muse confirmed audit commit `65557dc`:
+`CRPCRD.FiniteStochasticEvolution` passed with exit 0 and zero
+errors, and the full repository build succeeded. This verifies the
+code commit `9c1efb7` containing this theorem.
 
 ---
 
