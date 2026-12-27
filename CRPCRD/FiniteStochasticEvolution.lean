@@ -4218,4 +4218,57 @@ theorem finiteStochasticEvolutionNonautonomousIterate_l1_general_contraction_per
               rw [Finset.sum_range_succ]
               ring
 
+
+
+/-- A stationary finite probability state preserves the expectation of
+any real-valued observable under one application of the transition
+kernel. This is the dual, observable-side form of stationarity.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+Fin n, an invariant finite probability state, and an arbitrary
+observable f : Fin n → ℝ. No reversibility, irreducibility, or
+positivity of individual transition weights is required. -/
+theorem finiteStochasticKernel_invariantProbability_observable_expectation_preserved
+    {n : ℕ} (K : FiniteStochasticKernel n)
+    (ρ : FiniteProbabilityState n)
+    (hρ : finiteStochasticEvolution K ρ = ρ)
+    (f : Fin n → ℝ) :
+    (∑ a, ρ.population a * (∑ b, K.weight b a * f b)) =
+      ∑ b, ρ.population b * f b := by
+  have hfixed (b : Fin n) :
+      (∑ a, K.weight b a * ρ.population a) = ρ.population b := by
+    have h := congrArg
+      (fun s : FiniteProbabilityState n => s.population b) hρ
+    simpa only [finiteStochasticEvolution] using h
+  calc
+    (∑ a, ρ.population a * (∑ b, K.weight b a * f b)) =
+        ∑ b, f b * (∑ a, K.weight b a * ρ.population a) := by
+          calc
+            _ = ∑ a, ∑ b, (ρ.population a * K.weight b a) * f b := by
+                  apply Finset.sum_congr rfl
+                  intro a ha
+                  rw [Finset.mul_sum]
+                  apply Finset.sum_congr rfl
+                  intro b hb
+                  ring
+            _ = ∑ b, ∑ a, (K.weight b a * ρ.population a) * f b := by
+                  rw [Finset.sum_comm]
+                  apply Finset.sum_congr rfl
+                  intro b hb
+                  apply Finset.sum_congr rfl
+                  intro a ha
+                  ring
+            _ = ∑ b, f b * (∑ a, K.weight b a * ρ.population a) := by
+                  apply Finset.sum_congr rfl
+                  intro b hb
+                  rw [Finset.mul_sum]
+    _ = ∑ b, f b * ρ.population b := by
+          apply Finset.sum_congr rfl
+          intro b hb
+          rw [hfixed b]
+    _ = ∑ b, ρ.population b * f b := by
+          apply Finset.sum_congr rfl
+          intro b hb
+          ring
+
 end CRPCRD.Omnidirectional
