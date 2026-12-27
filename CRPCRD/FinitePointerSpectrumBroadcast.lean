@@ -297,6 +297,7 @@ theorem finiteEnvironmentRecords_rankOneProjector_perfectly_distinguishes
     simp [hnorm]
   · rw [finiteEnvironmentRecordRayProjector_mulVec]
     have hzero : dotProduct (star e) f = 0 := horth
+    funext x
     simp [hzero]
 
 /-- Finite spectrum-broadcast data with arbitrary mixed density
