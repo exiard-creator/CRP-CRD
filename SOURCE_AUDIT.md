@@ -1,3 +1,31 @@
+## 有限 Kraus instrument の確率1イベント補集合特徴付け (2026-12-28)
+
+Added `finiteGeneralKrausInstrumentEventProbability_eq_one_iff_complement_eq_zero`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. A finite coarse-grained
+event has probability exactly one if and only if its complementary
+event has probability zero. This is a certainty characterization
+for arbitrary finite outcome subsets.
+
+**Assumptions:** a finite multi-Kraus instrument with its built-in
+Kraus-completeness identity, a finite density input, and an arbitrary
+finite event subset. No nonempty-event or strict-positivity
+assumption is required.
+
+**Duplicate check:** exact-name search returned no matches. Semantic
+search found finite POVM probability bounds and the component
+complement/additivity laws, but no certainty iff zero-complement
+characterization for arbitrary finite events of the general
+multi-Kraus instrument. The declaration is placed immediately after
+the event-probability unit-interval theorem, inside
+`namespace CRPCRD` and the existing noncomputable section, outside
+all existing proof blocks.
+
+**UNVERIFIED:** implementation is pushed to `main`. Muse's Lean
+4.19.0 target-module and full-repository builds are pending. No
+GitHub Actions were run.
+
+---
+
 ## 有限 Kraus instrument のイベント確率単位区間則 (2026-12-28)
 
 Added `finiteGeneralKrausInstrumentEventProbability_mem_unitInterval` to
@@ -22,9 +50,10 @@ placed immediately after the event-complement law, inside
 `namespace CRPCRD` and the existing noncomputable section, outside
 all existing proof blocks.
 
-**UNVERIFIED:** source implementation is pushed to `main`; Muse's
-Lean 4.19.0 target-module and full-repository builds are pending.
-No GitHub Actions were run.
+**VERIFIED:** Muse confirmed that commit
+`fda53cd` builds successfully: target module
+`CRPCRD.FiniteGeneralKrausInstrument` exited 0 with zero errors,
+and the full-repository build succeeded. No GitHub Actions were run.
 
 ---
 
