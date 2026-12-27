@@ -3504,7 +3504,7 @@ theorem finiteGeneralKrausInstrumentCompose_nineStage_effect_joint_coarse_graini
                     (finiteGeneralKrausInstrumentSelectiveHeisenbergApply T
                       q.1.2
                       (finiteGeneralKrausInstrumentSelectiveHeisenbergApply U
-                        q.2 (∑ a ∈ r, finiteGeneralKrausInstrumentEffect V a))))))))) := by
+                        q.2 (∑ a ∈ r, finiteGeneralKrausInstrumentEffect V a)))))))) := by
   classical
   calc
     (∑ q ∈ (((((((s ×ˢ t) ×ˢ u) ×ˢ v) ×ˢ w) ×ˢ x) ×ˢ y) ×ˢ z), ∑ a ∈ r,
@@ -3551,7 +3551,7 @@ theorem finiteGeneralKrausInstrumentCompose_nineStage_effect_joint_coarse_graini
                     (finiteGeneralKrausInstrumentSelectiveHeisenbergApply T
                       q.1.2
                       (finiteGeneralKrausInstrumentSelectiveHeisenbergApply U
-                        q.2 (∑ a ∈ r, finiteGeneralKrausInstrumentEffect V a))))))))) := by
+                        q.2 (∑ a ∈ r, finiteGeneralKrausInstrumentEffect V a)))))))) := by
           apply Finset.sum_congr rfl
           intro q hq
           rw [finiteGeneralKrausInstrumentSelectiveHeisenbergApply_compose]
