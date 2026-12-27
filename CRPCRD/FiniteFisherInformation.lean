@@ -431,7 +431,8 @@ theorem finiteAmplitudeFisherInformation_event_coarseGrain_defect
   change
     (∑ i ∈ s, (ρ' i) ^ 2 / ρ i) - D ^ 2 / W =
       ∑ i ∈ s, ρ i * (ρ' i / ρ i - m) ^ 2
-  rw [← hexpand, hD]
+  rw [hexpand]
+  dsimp [m]
   field_simp [hWne]
   <;> ring
 
