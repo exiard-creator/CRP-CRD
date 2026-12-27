@@ -2986,8 +2986,9 @@ theorem finiteStochasticKernel_exists_invariantProbability
   let ρ : FiniteProbabilityState n :=
     ⟨Pi.single q (1 : ℝ), by
       intro i
-      simp, by
-      simp⟩
+      by_cases h : i = q <;> simp [Pi.single_apply, h], by
+      classical
+      simp [Pi.single_apply]⟩
   let cesaro : ℕ → Fin n → ℝ := fun m i =>
     (1 / ((m + 1 : ℕ) : ℝ)) *
       ∑ r ∈ Finset.range (m + 1),
@@ -3026,7 +3027,7 @@ theorem finiteStochasticKernel_exists_invariantProbability
             have hN : ((m + 1 : ℕ) : ℝ) ≠ 0 := by positivity
             field_simp
   have hcesaro_mem (m : ℕ) :
-      cesaro m ∈ stdSimplex ℝ (Fin n) := by
+      cesaro m ∈ stdSimplex (Fin n) := by
     change (∀ i, 0 ≤ cesaro m i) ∧ ∑ i, cesaro m i = 1
     exact ⟨hcesaro_nonneg m, hcesaro_total m⟩
   obtain ⟨x, hx, φ, hφ, hseq⟩ :=
@@ -3038,7 +3039,7 @@ theorem finiteStochasticKernel_exists_invariantProbability
   have hevolve_cont : Continuous evolveVec := by
     fun_prop [evolveVec]
   have hcesaro_seq :
-      Tendsto (fun m => cesaro (φ m)) atTop (𝓝 x) := by
+      Filter.Tendsto (fun m => cesaro (φ m)) atTop (𝓝 x) := by
     simpa only [Function.comp_apply] using hseq
   have htel (k : ℕ) (i : Fin n) :
       (∑ r ∈ Finset.range k,
@@ -3076,7 +3077,13 @@ theorem finiteStochasticKernel_exists_invariantProbability
             ((finiteStochasticEvolutionIterate K (r + 1) ρ).population j -
               (finiteStochasticEvolutionIterate K r ρ).population j))| :=
       Finset.single_le_sum
-        (fun j hj => abs_nonneg _) (Finset.mem_univ i)
+        (s := Finset.univ)
+        (f := fun j => |(1 / ((m + 1 : ℕ) : ℝ)) *
+          (∑ r ∈ Finset.range (m + 1),
+            ((finiteStochasticEvolutionIterate K (r + 1) ρ).population j -
+              (finiteStochasticEvolutionIterate K r ρ).population j))|)
+        (fun j hj => abs_nonneg _)
+        (Finset.mem_univ i)
     calc
       |evolveVec (cesaro m) i - cesaro m i| =
           |(1 / ((m + 1 : ℕ) : ℝ)) *
@@ -3094,18 +3101,18 @@ theorem finiteStochasticKernel_exists_invariantProbability
               hsingle
       _ ≤ 2 / ((m + 1 : ℕ) : ℝ) := hdrift
   have hboundlim :
-      Tendsto (fun m => 2 / ((φ m + 1 : ℕ) : ℝ)) atTop (𝓝 0) := by
+      Filter.Tendsto (fun m => 2 / ((φ m + 1 : ℕ) : ℝ)) atTop (𝓝 0) := by
     simpa only [Function.comp_apply] using
       (tendsto_const_div_atTop_nhds_zero_nat (2 : ℝ)).comp
         (tendsto_atTop_add_const_right atTop 1 hφ.tendsto_atTop)
   have hdefect_tendsto :
-      Tendsto
+      Filter.Tendsto
         (fun m => evolveVec (cesaro (φ m)) - cesaro (φ m))
         atTop (𝓝 (0 : Fin n → ℝ)) := by
     refine tendsto_pi_nhds.2 ?_
     intro i
     have habs :
-        Tendsto
+        Filter.Tendsto
           (fun m => |(evolveVec (cesaro (φ m)) - cesaro (φ m)) i|)
           atTop (𝓝 0) := by
       apply squeeze_zero (fun m => abs_nonneg _) ?_ hboundlim
@@ -3114,7 +3121,7 @@ theorem finiteStochasticKernel_exists_invariantProbability
     exact (tendsto_zero_iff_norm_tendsto_zero).2
       (by simpa only [Real.norm_eq_abs] using habs)
   have hevolve_seq :
-      Tendsto (fun m => evolveVec (cesaro (φ m))) atTop
+      Filter.Tendsto (fun m => evolveVec (cesaro (φ m))) atTop
         (𝓝 (evolveVec x)) :=
     hevolve_cont.continuousAt.tendsto.comp hcesaro_seq
   have hdefect_limit :
