@@ -1,4 +1,41 @@
 
+## 有限グラフ Schrödinger resolvent の連結条件下での厳密な総量欠損 (2026-12-27)
+
+Added
+`finiteWeightedGraphP123Schrodinger_resolvent_strict_mass_defect_of_connected`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For a
+nonnegative, nonzero source on a positive-edge connected finite
+graph, if the diagonal coefficient is bounded below by μ everywhere
+and strictly exceeds μ at one vertex, then
+`μ * (∑ i, x i) < ∑ i, f i`. The proof combines strict positivity
+of the solution at every vertex with the exact total-mass balance;
+the strict diagonal excess therefore creates a strictly positive
+summed defect.
+
+**Assumptions:** finite vertex type; symmetric nonnegative edge
+weights; μ > 0; μ ≤ c + G.potential i at every vertex and strict
+inequality at some vertex; nonnegative source with at least one
+strictly positive coordinate; positive-edge connectivity; and a
+candidate solution satisfying the coordinatewise resolvent equation.
+No uniform positive lower bound on edge weights is required. The
+result is conditional on the displayed solution.
+
+**Duplicate check:** searched the exact proposed declaration name
+and semantic variants for a strict total-mass deficit in the finite
+Schrödinger resolvent under connected support and a nonzero
+nonnegative source. No equivalent theorem was found. Existing
+`finiteWeightedGraphP123Schrodinger_resolvent_total_mass` is an
+exact balance identity, while
+`finiteWeightedGraphP123Schrodinger_resolvent_pos_of_connected`
+provides strict positivity; neither states the strict quantitative
+mass deficit under a diagonal lower bound with one strict site.
+
+**UNVERIFIED:** code and this audit entry are pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限 weighted-graph Schrödinger resolvent のソース摂動 L∞ 安定性 (2026-12-27)
 
 Added
@@ -29,10 +66,10 @@ proves only order preservation, while
 bounds one solution from one source. The existing two-potential
 L-infinity theorem varies the operator potential, not the source.
 
-**UNVERIFIED:** code commit `443156b` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
-full repository builds are pending. No local build or GitHub
-Actions were run.
+**VERIFIED:** Muse confirmed audit commit `554f60b`:
+`CRPCRD.FiniteGraphSchrodingerPropagation` passed with exit 0 and
+zero errors, and the full repository build succeeded. The theorem
+statement and assumptions are unchanged.
 
 ---
 
