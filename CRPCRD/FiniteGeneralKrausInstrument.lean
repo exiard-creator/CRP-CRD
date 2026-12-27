@@ -1535,3 +1535,52 @@ theorem finiteGeneralKrausInstrumentCompose_threeStage_effect
           (finiteGeneralKrausInstrumentEffect P l)) :=
       finiteGeneralKrausInstrumentSelectiveHeisenbergApply_compose
         M N k j (finiteGeneralKrausInstrumentEffect P l)
+
+
+/-- Three-stage finite-instrument joint-event coarse-graining.
+The first two instruments are combined into a finite instrument, then
+the selected event in the third instrument is pulled back through
+the second and first selected outcomes. This retains arbitrary event
+subsets at all three stages, rather than marginalizing an entire stage.
+
+**Assumptions:** three finite Kraus instruments on the same finite
+system, with the completeness identities in their structures, and
+arbitrary finite event subsets of their outcome types. No input state,
+positivity premise beyond the instrument structures, or
+nonzero-probability assumption is required. -/
+theorem finiteGeneralKrausInstrumentCompose_threeStage_effect_joint_coarse_graining
+    {β γ δ ε : Type*}
+    [Fintype β] [DecidableEq β] [Fintype γ] [DecidableEq γ]
+    [Fintype δ] [DecidableEq δ] [Fintype ε] [DecidableEq ε]
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (N : FiniteGeneralKrausInstrument (ι := ι) (κ := β) (α := γ))
+    (P : FiniteGeneralKrausInstrument (ι := ι) (κ := δ) (α := ε))
+    (s : Finset κ) (t : Finset β) (u : Finset δ) :
+    (∑ q ∈ s ×ˢ t, ∑ l ∈ u,
+      finiteGeneralKrausInstrumentEffect
+        (finiteGeneralKrausInstrumentCompose
+          (finiteGeneralKrausInstrumentCompose M N) P) (q, l)) =
+      ∑ q ∈ s ×ˢ t,
+        finiteGeneralKrausInstrumentSelectiveHeisenbergApply M q.1
+          (finiteGeneralKrausInstrumentSelectiveHeisenbergApply N q.2
+            (∑ l ∈ u, finiteGeneralKrausInstrumentEffect P l)) := by
+  calc
+    (∑ q ∈ s ×ˢ t, ∑ l ∈ u,
+        finiteGeneralKrausInstrumentEffect
+          (finiteGeneralKrausInstrumentCompose
+            (finiteGeneralKrausInstrumentCompose M N) P) (q, l)) =
+      ∑ q ∈ s ×ˢ t,
+        finiteGeneralKrausInstrumentSelectiveHeisenbergApply
+          (finiteGeneralKrausInstrumentCompose M N) q
+          (∑ l ∈ u, finiteGeneralKrausInstrumentEffect P l) :=
+      finiteGeneralKrausInstrumentCompose_effect_joint_coarse_graining
+        (finiteGeneralKrausInstrumentCompose M N) P (s ×ˢ t) u
+    _ =
+      ∑ q ∈ s ×ˢ t,
+        finiteGeneralKrausInstrumentSelectiveHeisenbergApply M q.1
+          (finiteGeneralKrausInstrumentSelectiveHeisenbergApply N q.2
+            (∑ l ∈ u, finiteGeneralKrausInstrumentEffect P l)) := by
+          apply Finset.sum_congr rfl
+          intro q hq
+          exact finiteGeneralKrausInstrumentSelectiveHeisenbergApply_compose
+            M N q.1 q.2 (∑ l ∈ u, finiteGeneralKrausInstrumentEffect P l)
