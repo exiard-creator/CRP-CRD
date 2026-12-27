@@ -1,3 +1,34 @@
+## 完全な有限 pointer projector 族による相互作用行列の sector 分解 (2026-12-27)
+
+Added `finitePointerProjector_complete_commuting_family_block_decomposition`
+to `CRPCRD/FinitePointerCommutant.lean`. A complete finite family
+of idempotent projectors, each commuting with the interaction matrix,
+gives an exact decomposition of that matrix as the sum of its
+diagonal sector blocks. This packages simultaneous sector invariance
+as a global block-decomposition identity.
+
+**Assumptions:** finite outcome and matrix-coordinate types; complex
+matrices `P k` and `H`; completeness `∑ k, P k = 1`; idempotence
+`P k * P k = P k` for each outcome; and commutation
+`P k * H = H * P k` for each outcome. Pairwise orthogonality,
+self-adjointness, positivity, and state normalization are not
+required.
+
+**Duplicate check:** inspected and grepped the complete current
+`FinitePointerCommutant.lean` for the exact declaration name and
+the full-family diagonal-block identity; no match existed.
+GitHub exact-name and semantic searches found no equivalent theorem.
+The existing cross-sector zero-block result is a two-projector
+statement and does not give the complete-family reconstruction of
+`H`. The theorem is inside `namespace CRPCRD`, after the
+single-projector commutation and cross-sector results it extends.
+
+**UNVERIFIED:** code commit `9f3a756` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
 
 ## 有限自己共役ポインター射影の range 不変性からの可換性 (2026-12-27)
 
@@ -22,9 +53,9 @@ self-adjointness. GitHub exact-name search returned no match; semantic
 search found no equivalent range-only theorem. The declaration is
 inside `namespace CRPCRD`, after the general commutant criterion.
 
-**VERIFIED:** Muse confirmed code commit `7f90d36`: `CRPCRD.FinitePointerCommutant` passed with exit 0 and zero errors, and the full repository build succeeded.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
-builds are pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed code commit `7f90d36`:
+`CRPCRD.FinitePointerCommutant` passed with exit 0 and zero
+errors, and the full repository build succeeded.
 
 ---
 
@@ -53,9 +84,10 @@ generator commuting with a selected sector projector. The theorem is
 inside `namespace CRPCRD`, after the existing pointer commutant
 criteria.
 
-**UNVERIFIED:** code commit `7479a63` is pushed to `main`.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
-builds are pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed audit commit `435e298`:
+`CRPCRD.FinitePointerCommutant` passed with exit 0 and zero
+errors, and the full repository build succeeded. This verifies
+code commit `7479a63`.
 
 ---
 
