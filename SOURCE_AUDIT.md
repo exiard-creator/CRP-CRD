@@ -1,3 +1,31 @@
+## 有限 projective Lüders channel の正半定値性保存 (2026-12-27)
+
+Added `finiteProjectiveLudersChannel_posSemidef` to
+`CRPCRD/FiniteGeneralMixedInstrument.lean`. The channel maps every
+positive-semidefinite input matrix to a positive-semidefinite output:
+each summand is a matrix congruence, and finite sums preserve
+positive semidefiniteness.
+
+**Assumptions:** finite outcome and coordinate types; an arbitrary
+family of complex matrices; and a positive-semidefinite input matrix.
+No idempotence, mutual orthogonality, completeness, or trace
+normalization is assumed.
+
+**Duplicate check:** grepped the complete current
+`FiniteGeneralMixedInstrument.lean`; the exact declaration name
+had zero matches. GitHub exact-name search returned no matches.
+The existing positivity theorem concerns the general POVM
+nonselective map with density-state inputs; this theorem establishes
+positivity for the finite projective Lüders channel on arbitrary
+positive-semidefinite matrices and arbitrary matrix families.
+
+**UNVERIFIED:** code commit `02f15cb` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module build
+and full repository build are pending. No local build or GitHub
+Actions were run.
+
+---
+
 ## 有限 projective Lüders channel のトレース保存則 (2026-12-27)
 
 Added `finiteProjectiveLudersChannel_trace_preserving` to
@@ -21,10 +49,10 @@ preservation. The new theorem is placed after the channel definition
 and its related finite projective-channel results, inside
 `namespace CRPCRD`.
 
-**UNVERIFIED:** code commit `7aaa5f2` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module build
-and full repository build are pending. No local build or GitHub
-Actions were run.
+**VERIFIED:** Muse confirmed audit commit `f41777b`:
+`CRPCRD.FiniteGeneralMixedInstrument` passed with exit 0 and zero
+errors, and the full repository build succeeded. This verifies the
+code commit `7aaa5f2` containing this theorem.
 
 ---
 
