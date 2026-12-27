@@ -15951,8 +15951,9 @@ the existing noncomputable section, outside all existing proof
 blocks. All newly introduced finite outcome and Kraus instances are
 explicit.
 
-**UNVERIFIED:** implementation and this audit update are pushed to
-`main` in the commits recorded below. Muse's Lean 4.19.0 target-module
-and full-repository builds are pending. No local build or GitHub
+**UNVERIFIED:** implementation commit
+`05bdb9536e990a6bb0259ce971b3621f9c6d108a` and this audit record
+are pushed to `main`. Muse's Lean 4.19.0 target-module and
+full-repository builds are pending. No local build or GitHub
 Actions were run.
 
