@@ -3026,7 +3026,7 @@ theorem finiteStochasticKernel_exists_invariantProbability
             have hN : ((m + 1 : ℕ) : ℝ) ≠ 0 := by positivity
             field_simp
   have hcesaro_mem (m : ℕ) :
-      cesaro m ∈ stdSimplex (Fin n) := by
+      cesaro m ∈ stdSimplex ℝ (Fin n) := by
     change (∀ i, 0 ≤ cesaro m i) ∧ ∑ i, cesaro m i = 1
     exact ⟨hcesaro_nonneg m, hcesaro_total m⟩
   obtain ⟨x, hx, φ, hφ, hseq⟩ :=
