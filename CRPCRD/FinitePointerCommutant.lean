@@ -114,4 +114,31 @@ theorem finiteSelfAdjointPointerProjector_rangeInvariant_commutes
     _ = H * P := hrange
 
 
+
+/-- If two pointer-sector projectors are orthogonal and the interaction
+generator commutes with the second projector, then the generator has no
+matrix block from the second sector into the first.
+
+This is the finite algebraic selection rule behind block stability:
+it applies to arbitrary complex matrices and does not require the
+projectors to be self-adjoint, idempotent, or complete.
+
+**Assumptions:** a pair of indices i and j; matrices P i, P j, and H
+over ℂ; the commutation identity P j * H = H * P j; and the ordered
+orthogonality identity P i * P j = 0. -/
+theorem finitePointerProjector_commutation_eliminates_cross_sector_blocks
+    {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (P : ι → Matrix ι ι ℂ) (H : Matrix ι ι ℂ)
+    (i j : ι)
+    (hcomm : P j * H = H * P j)
+    (horth : P i * P j = 0) :
+    P i * H * P j = 0 := by
+  calc
+    P i * H * P j = P i * (H * P j) := by
+      rw [Matrix.mul_assoc]
+    _ = P i * (P j * H) := by rw [← hcomm]
+    _ = (P i * P j) * H := by rw [Matrix.mul_assoc]
+    _ = 0 := by rw [horth]; simp
+
+
 end CRPCRD
