@@ -1,3 +1,53 @@
+## Theorem 24.1(f) 有限離散 current-curl/shear 分解のコード照合 (2026-12-28)
+
+The audit's earlier statement that a faithful finite discrete version of
+Theorem 24.1(f) still needed a discrete product rule is stale. The
+current source already contains the substantive finite-grid result:
+
+- `CRPCRD/FiniteTheorem24_1DiscreteShear.lean` proves the exact
+  endpoint-average product rules
+  `finiteShearDx_mul`, `finiteShearDy_mul`, and
+  `finiteShearDz_mul`, then derives
+  `finiteShearCurl_densityProduct`.
+- The same module proves
+  `finiteTheorem24_1_discrete_current_curl_shear`: the curl of the
+  finite covariant current is the sum of the normalized density/phase
+  shear and the density-weighted vorticity term.
+- `CRPCRD/FiniteTheorem24_1DiscretePackage.lean` exposes this as
+  `finiteTheorem24_1_curl_shear_package` and also provides the
+  phase-flow form using (dS/\hbar-A).
+
+**Assumptions and scope:** the construction uses the explicitly
+defined periodic Boolean grid `Bool × Bool × Bool`, three real
+component fields, and nonzero normalization constants (m) and
+\(\hbar\). The identity is exact for this finite staggered-grid
+model. Its vorticity term uses endpoint-averaged density, as required
+by the exact finite-difference product rule; it is not silently
+identified with pointwise \(\rho\,\mathrm{curl}(v)\).
+
+**Duplicate check:** inspected the complete current
+`FiniteTheorem24_1DiscreteShear.lean` and
+`FiniteTheorem24_1DiscretePackage.lean`. The product-rule lemmas,
+density-product curl identity, current-curl decomposition, and
+package wrappers already exist. No duplicate theorem was added; this
+is an audit reconciliation only.
+
+This closes the finite periodic-grid algebraic analogue of the
+current-curl/shear decomposition. It does **not** prove the full
+three-dimensional Riemannian/Hodge identity, shear orthogonality,
+phase-defect qualifications, or a continuum limit. Those broader
+paper statements remain outside this finite package.
+
+**UNVERIFIED:** the existing implementation is recorded in current
+source blobs `8b85fb2ca25d9981f6f82afdae7d5b43cd31376e` and
+`f7ef4e406499f0e5f3d29be3ead284a03da14a15`; Muse's Lean 4.19.0
+target-module and full-repository verification for this implementation
+has not been supplied in this turn. No source theorem or assumption
+was changed. No `error/error.md` changes and no GitHub Actions were
+used.
+
+---
+
 ## 有限 visibility-weighted ray coverage と正可視性・非平行ペアの同値（2026-12-28）
 
 Added `finiteVisibilityRayCoverage_iff_exists_two_nonparallel` to
