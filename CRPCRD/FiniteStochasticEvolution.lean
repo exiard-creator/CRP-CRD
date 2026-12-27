@@ -3380,3 +3380,106 @@ theorem finiteStochasticEvolution_invariant_under_finiteKernelConvexCombination
 
 
 end CRPCRD.Omnidirectional
+
+
+/-- Stability of invariant probability states under perturbations of a
+finite stochastic kernel. If the reference kernel K has a common
+minorizing measure of mass m > 0, then an invariant state of K and
+an invariant state of a perturbed kernel L differ in L¹ by at most
+the stationary-state-weighted columnwise L¹ discrepancy divided by m.
+
+**Assumptions:** finite nonnegative column-stochastic kernels K and L;
+a common nonnegative minorizing vector ν with νᵢ ≤ Kᵢⱼ for all i,j
+and 0 < ∑ᵢ νᵢ ≤ 1; and invariant probability states ρ for K and σ
+for L. No irreducibility, reversibility, or entrywise positivity
+assumption is required beyond the stated common minorization. -/
+theorem finiteStochasticKernel_invariantProbability_l1_perturbation_bound
+    {n : ℕ} (K L : FiniteStochasticKernel n)
+    (ν : Fin n → ℝ)
+    (hνnonneg : ∀ i, 0 ≤ ν i)
+    (hminor : ∀ i j, ν i ≤ K.weight i j)
+    (hνmass_pos : 0 < ∑ i, ν i)
+    (hνmass_le_one : ∑ i, ν i ≤ 1)
+    (ρ σ : FiniteProbabilityState n)
+    (hρ : finiteStochasticEvolution K ρ = ρ)
+    (hσ : finiteStochasticEvolution L σ = σ) :
+    (∑ i, |ρ.population i - σ.population i|) ≤
+      (∑ j, σ.population j *
+        (∑ i, |K.weight i j - L.weight i j|)) / (∑ i, ν i) := by
+  let d : ℝ := ∑ i, |ρ.population i - σ.population i|
+  let e : ℝ := ∑ j, σ.population j *
+    (∑ i, |K.weight i j - L.weight i j|)
+  have hρi (i : Fin n) :
+      (∑ j, K.weight i j * ρ.population j) = ρ.population i := by
+    have h := congrArg
+      (fun s : FiniteProbabilityState n => s.population i) hρ
+    simpa [finiteStochasticEvolution] using h
+  have hσi (i : Fin n) :
+      (∑ j, L.weight i j * σ.population j) = σ.population i := by
+    have h := congrArg
+      (fun s : FiniteProbabilityState n => s.population i) hσ
+    simpa [finiteStochasticEvolution] using h
+  have hzero :
+      ∑ j, (ρ.population j - σ.population j) = 0 := by
+    rw [Finset.sum_sub_distrib, ρ.total_one, σ.total_one]
+    ring
+  have hraw :=
+    finiteStochasticKernel_l1_zeroMass_strict_contraction_of_common_minorization
+      K ν hνnonneg hminor hνmass_pos hνmass_le_one
+      (fun j => ρ.population j - σ.population j) hzero
+  have hfirst :
+      (∑ i, |(finiteStochasticEvolution K ρ).population i -
+          (finiteStochasticEvolution K σ).population i|) ≤
+        (1 - ∑ i, ν i) * d := by
+    have heq :
+        (∑ i, |(finiteStochasticEvolution K ρ).population i -
+            (finiteStochasticEvolution K σ).population i|) =
+          (∑ i, |∑ j, K.weight i j *
+            (ρ.population j - σ.population j)|) := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      congr 1
+      simp only [finiteStochasticEvolution]
+      rw [← Finset.sum_sub_distrib]
+      apply Finset.sum_congr rfl
+      intro j hj
+      ring
+    rw [heq] at hraw
+    simpa [d, hρi, hσi] using hraw
+  have hsecond :
+      (∑ i, |(finiteStochasticEvolution K σ).population i -
+          (finiteStochasticEvolution L σ).population i|) ≤ e := by
+    simpa [e] using
+      (finiteStochasticEvolution_l1_perturbation_bound K L σ σ)
+  have htriangle :
+      d ≤
+        (∑ i, |(finiteStochasticEvolution K ρ).population i -
+          (finiteStochasticEvolution K σ).population i|) +
+        (∑ i, |(finiteStochasticEvolution K σ).population i -
+          (finiteStochasticEvolution L σ).population i|) := by
+    have hcoord (i : Fin n) :
+        ρ.population i - σ.population i =
+          ((finiteStochasticEvolution K ρ).population i -
+            (finiteStochasticEvolution K σ).population i) +
+          ((finiteStochasticEvolution K σ).population i -
+            (finiteStochasticEvolution L σ).population i) := by
+      rw [hρi i, hσi i]
+    calc
+      d = ∑ i, |ρ.population i - σ.population i| := rfl
+      _ ≤ ∑ i,
+          (|(finiteStochasticEvolution K ρ).population i -
+              (finiteStochasticEvolution K σ).population i| +
+            |(finiteStochasticEvolution K σ).population i -
+              (finiteStochasticEvolution L σ).population i|) := by
+                apply Finset.sum_le_sum
+                intro i hi
+                rw [hcoord i]
+                exact abs_add_le _ _
+      _ = _ := by rw [Finset.sum_add_distrib]
+  have hdist : d ≤ (1 - ∑ i, ν i) * d + e :=
+    le_trans htriangle (add_le_add hfirst hsecond)
+  have hresult : d ≤ e / (∑ i, ν i) := by
+    apply (le_div_iff₀ hνmass_pos).2
+    dsimp [d, e] at hdist ⊢
+    nlinarith
+  simpa [d, e] using hresult
