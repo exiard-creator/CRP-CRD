@@ -151,6 +151,51 @@ theorem finiteGeneralKrausInstrumentHeisenbergAmplification_posSemidef
       (finiteGeneralKrausInstrumentHeisenbergAmplification M Y) := by
   classical
   unfold finiteGeneralKrausInstrumentHeisenbergAmplification
+/-- The selective Heisenberg-picture operation for one outcome,
+amplified by the identity on an arbitrary finite ancilla. It sums
+only over the Kraus indices belonging to the selected outcome. -/
+def finiteGeneralKrausInstrumentSelectiveHeisenbergAmplification
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (k : κ) {β : Type*} [Fintype β] [DecidableEq β]
+    (Y : Matrix (ι × β) (ι × β) ℂ) :
+    Matrix (ι × β) (ι × β) ℂ :=
+  ∑ a,
+    (((M.operators k a)ᴴ) ⊗ₖ (1 : Matrix β β ℂ)) * Y *
+      (((M.operators k a)ᴴ) ⊗ₖ (1 : Matrix β β ℂ))ᴴ
+
+/-- Every finite-ancilla amplification of an outcome-selective
+Heisenberg Kraus operation is completely positive.
+
+**Assumptions:** finite system, outcome, Kraus-index, and ancilla
+types; an arbitrary selected outcome; and a positive-semidefinite
+input observable. No completeness, outcome normalization, or trace
+normalization is needed for this positivity statement. -/
+theorem finiteGeneralKrausInstrumentSelectiveHeisenbergAmplification_posSemidef
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (k : κ) {β : Type*} [Fintype β] [DecidableEq β]
+    (Y : Matrix (ι × β) (ι × β) ℂ)
+    (hY : Matrix.PosSemidef Y) :
+    Matrix.PosSemidef
+      (finiteGeneralKrausInstrumentSelectiveHeisenbergAmplification
+        M k Y) := by
+  classical
+  unfold finiteGeneralKrausInstrumentSelectiveHeisenbergAmplification
+  have hsum : ∀ s : Finset α,
+      Matrix.PosSemidef
+        (∑ a in s,
+          (((M.operators k a)ᴴ) ⊗ₖ (1 : Matrix β β ℂ)) * Y *
+            (((M.operators k a)ᴴ) ⊗ₖ (1 : Matrix β β ℂ))ᴴ) := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty =>
+        simp
+        exact Matrix.PosSemidef.zero
+    | @insert a s ha ih =>
+        rw [Finset.sum_insert ha]
+        exact (hY.mul_mul_conjTranspose_same
+          ((M.operators k a)ᴴ ⊗ₖ (1 : Matrix β β ℂ))).add ih
+  exact hsum Finset.univ
+
   have hinner (k : κ) :
       Matrix.PosSemidef
         (∑ a,
