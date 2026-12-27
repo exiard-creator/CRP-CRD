@@ -1900,7 +1900,7 @@ theorem finiteGeneralPartialTraceRight_discardedKraus_seven_stage_weighted_compo
                 (∑ r : K × J,
                   (Q r.1 * Z r.2)ᴴ * T * (Q r.1 * Z r.2)) *
                 Y i)) * X h)) *
-            U g)) * W f)) * V e := by
+            U g)) * W f)) * V e) := by
               exact finiteGeneralPartialTraceRight_discardedKraus_six_stage_weighted_compose
                 (D := D) (V := V) (W := W) (U := U)
                 (X := X) (Y := Y)
