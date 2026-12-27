@@ -4288,9 +4288,9 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_two_potential_linf_stabilit
     (hcoercive : ∀ i : Fin n, μ ≤ c + G.potential i)
     (hδ : 0 ≤ δ) (hB : 0 ≤ B)
     (hweights : ∀ i j : Fin n, G.kappa i j = W.kappa i j)
+    (f x y : Fin n → ℝ)
     (hpotential : ∀ i, |W.potential i - G.potential i| ≤ δ)
     (hybound : ∀ i, |y i| ≤ B)
-    (f x y : Fin n → ℝ)
     (hx : ∀ i,
       c * x i +
         (G.potential i * x i +
@@ -4361,10 +4361,7 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_two_potential_linf_stabilit
       (fun i => x i - y i)
       (fun i => (W.potential i - G.potential i) * y i)
       hsource hdiff
-  intro i
-  have hi := hbound i
-  have hnonneg : 0 ≤ δ * B := mul_nonneg hδ hB
-  exact le_trans hi (div_le_div_of_nonneg_right (le_refl (δ * B)) (le_of_lt hμ))
+  exact hbound
 
 
 /-- Symmetry of the finite weighted-graph Schrödinger Green kernel.
