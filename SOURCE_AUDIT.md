@@ -26,8 +26,10 @@ L¹ estimate for the difference of two arbitrary source solutions.
 The result is an operator stability estimate, not a restatement of
 the existing absolute-source estimate.
 
-**UNVERIFIED:** code commit `d8c6755` and this audit entry are
-pushed to `main`. Awaiting Muse's Lean 4.19.0 / Mathlib 4.19.0
+**UNVERIFIED:** code commit `d8c6755` was initially pushed, then the
+unchanged theorem block (documentation and proof) was moved after its
+`finiteWeightedGraphP123Schrodinger_resolvent_existsUnique` dependency
+in code commit `4ce6772`. Awaiting Muse's Lean 4.19.0 / Mathlib 4.19.0
 build. No local build or GitHub Actions were run.
 
 ---
