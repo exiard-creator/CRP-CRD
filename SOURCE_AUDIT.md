@@ -17009,10 +17009,16 @@ two-kernel mixture theorem and outside all existing proof blocks.
 The proof explicitly exchanges the two finite sums and factors the
 common invariant-state equation.
 
-**UNVERIFIED:** source changes are pushed to `main` in commits
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed that
+source commit `8bfc669` builds successfully for the target module
+`CRPCRD.FiniteStochasticEvolution`. This verifies
+`finiteStochasticEvolution_invariant_under_finiteKernelConvexCombination`.
+The separate full-repository build failed in
+`CRPCRD.FiniteMultiviewRayReconstruction` at the ray-coverage
+documentation-comment issue; that failure is unrelated to this
+module. The implementation source history is
 `bdcfdfe1941d988628580d5b9d63499a3cafc1f4`,
-`447472968916a5157036d276bcef46c8ca5b7e84`, and
-`7262dc47eee4e70dc172fbd97b954d2102b80294`. The final source
-commit is `7262dc47eee4e70dc172fbd97b954d2102b80294`.
-Muse's Lean 4.19.0 target-module and full-repository builds are
-pending. No GitHub Actions were run.
+`447472968916a5157036d276bcef46c8ca5b7e84`,
+`7262dc47eee4e70dc172fbd97b954d2102b80294`, and
+`8bfc6696b0a41692dbd70879a1827bb13a126ed2`.
+No GitHub Actions were run.
