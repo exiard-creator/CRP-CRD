@@ -2121,8 +2121,9 @@ theorem finiteSpectrumBroadcastGlobalMatrix_finiteFragmentPartialTrace_eq_tensor
     finiteSpectrumBroadcastGlobalMatrix_finiteFragmentPartialTrace S T =
       ∑ k, (S.weight k : ℂ) •
         (fun p q =>
-          ∏ r : {r // r ∈ T},
-            (S.record r.1 k).matrix (p r) (q r)) := by
+          ∏ r : R, if hr : r ∈ T then
+            (S.record r k).matrix (p ⟨r, hr⟩) (q ⟨r, hr⟩)
+          else 1) := by
   classical
   ext p q
   simp only [finiteSpectrumBroadcastGlobalMatrix_finiteFragmentPartialTrace,
@@ -2136,8 +2137,9 @@ theorem finiteSpectrumBroadcastGlobalMatrix_finiteFragmentPartialTrace_eq_tensor
               (if hr : r ∈ T then q ⟨r, hr⟩ else x r)
         else 0) =
         (S.weight k : ℂ) *
-          ∏ r : {r // r ∈ T},
-            (S.record r.1 k).matrix (p r) (q r) := by
+          ∏ r : R, if hr : r ∈ T then
+            (S.record r k).matrix (p ⟨r, hr⟩) (q ⟨r, hr⟩)
+          else 1 := by
     let g : R → ι → ℂ := fun t b =>
       if ht : t ∈ T then
         if b = p ⟨t, ht⟩ then
@@ -2199,12 +2201,13 @@ theorem finiteSpectrumBroadcastGlobalMatrix_finiteFragmentPartialTrace_eq_tensor
             congr 1
             exact (Fintype.prod_sum (f := fun r b => g r b)).symm
       _ = (S.weight k : ℂ) *
-          ∏ r : {r // r ∈ T},
-            (S.record r.1 k).matrix (p r) (q r) := by
+          ∏ r : R, if hr : r ∈ T then
+            (S.record r k).matrix (p ⟨r, hr⟩) (q ⟨r, hr⟩)
+          else 1 := by
               congr 1
-              rw [Fintype.prod_congr]
+              apply Fintype.prod_congr
               intro r
-              exact hfactor r.1
+              exact hfactor r
   calc
     (∑ k, ∑ x : R → ι,
         if ∀ r : {r // r ∈ T}, x r.1 = p r then
@@ -2213,8 +2216,9 @@ theorem finiteSpectrumBroadcastGlobalMatrix_finiteFragmentPartialTrace_eq_tensor
               (if hr : r ∈ T then q ⟨r, hr⟩ else x r)
         else 0) =
       ∑ k, (S.weight k : ℂ) *
-        ∏ r : {r // r ∈ T},
-          (S.record r.1 k).matrix (p r) (q r) := by
+        ∏ r : R, if hr : r ∈ T then
+          (S.record r k).matrix (p ⟨r, hr⟩) (q ⟨r, hr⟩)
+        else 1 := by
             apply Finset.sum_congr rfl
             intro k hk
             exact hinner k
