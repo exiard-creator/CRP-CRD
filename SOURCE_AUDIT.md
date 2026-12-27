@@ -1,3 +1,40 @@
+## 有限 skew 結合 implicit-midpoint resolvent の二入力内積欠損恒等式 (2026-12-27)
+
+Added
+`finiteModeCoupling_implicitMidpoint_resolvent_inner_product_eq`
+to `CRPCRD/FiniteSpectralSectors.lean`. For two arbitrary forcing
+vectors and their corresponding implicit-midpoint resolvent states,
+the forcing inner product equals the state inner product plus
+`τ²/4` times the inner product of their coupling responses. This
+is the bilinear defect identity underlying the existing squared-norm
+resolvent identity; setting the two states equal recovers that
+quadratic estimate.
+
+**Assumptions:** finite coordinate type `Fin n`; an arbitrary real
+skew-symmetric coupling matrix; two real solution vectors and their
+forcing vectors satisfying the resolvent equations; and an arbitrary
+real step size. No spectral block condition, positivity, invertibility
+premise, or step-size restriction is assumed. The theorem is finite
+and discrete.
+
+**Duplicate check:** inspected the complete current
+`FiniteSpectralSectors.lean` and grepped for the exact proposed
+declaration name; it was absent. GitHub exact-name search returned
+no results. A semantic repository search found the scalar energy
+identity
+`finiteModeCoupling_implicitMidpoint_resolvent_energy_eq` and the
+forcing-difference defect identity, but no two-input inner-product
+identity. The new theorem is inside
+`namespace CRPCRD.Omnidirectional`, after the skew-energy identity
+and resolvent energy identity it uses.
+
+**UNVERIFIED:** code commit
+`f4abc906b2ecaf88ce6620e335bfb460b56e6366` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限モード結合と任意座標 cut-off の可換性の必要十分条件 (2026-12-27)
 
 Added
@@ -27,10 +64,12 @@ cutoff. The declaration is inside
 `namespace CRPCRD.Omnidirectional`, immediately after the cutoff
 definition it uses.
 
-**UNVERIFIED:** code commit
-`74bb4f17f53bdd9a4b22a85a4bd3362990329272` is pushed to `main`.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
-builds are pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed the corrected code commit
+`370d0ec`: target module `CRPCRD.FiniteSpectralSectors` exited 0
+with zero errors, and the full repository build succeeded. The
+original implementation commit was `74bb4f1`; the proof correction
+was supplied by Muse and pushed in `370d0ec`. No GitHub Actions
+were run.
 
 ---
 
