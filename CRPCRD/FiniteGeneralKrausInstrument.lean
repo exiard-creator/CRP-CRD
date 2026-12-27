@@ -1348,3 +1348,37 @@ theorem finiteGeneralKrausInstrumentCompose_effect_second_marginal
     _ = finiteGeneralKrausInstrumentEffect M k := by
           simp [finiteGeneralKrausInstrumentSelectiveHeisenbergApply,
             finiteGeneralKrausInstrumentEffect, Matrix.mul_one]
+
+/-- Marginalizing the first-stage outcome effects of a sequential
+finite Kraus instrument gives the nonselective Heisenberg pullback
+of the second-stage effect. In other words, after forgetting the
+first outcome, the effective POVM for the second outcome is obtained
+by applying the adjoint of the entire first instrument.
+
+**Assumptions:** two finite Kraus instruments with finite system,
+outcome, and Kraus-index types and their existing completeness
+identities. No input state, positivity, or nonzero-probability
+assumption is required. -/
+theorem finiteGeneralKrausInstrumentCompose_effect_first_marginal
+    {β : Type*} [Fintype β] [DecidableEq β]
+    {γ : Type*} [Fintype γ] [DecidableEq γ]
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (N : FiniteGeneralKrausInstrument (ι := ι) (κ := β) (α := γ))
+    (j : β) :
+    (∑ k : κ,
+      finiteGeneralKrausInstrumentEffect
+        (finiteGeneralKrausInstrumentCompose M N) (k, j)) =
+      finiteGeneralKrausInstrumentHeisenbergApply M
+        (finiteGeneralKrausInstrumentEffect N j) := by
+  calc
+    (∑ k : κ,
+      finiteGeneralKrausInstrumentEffect
+        (finiteGeneralKrausInstrumentCompose M N) (k, j)) =
+      ∑ k : κ,
+        finiteGeneralKrausInstrumentSelectiveHeisenbergApply M k
+          (finiteGeneralKrausInstrumentEffect N j) := by
+            apply Finset.sum_congr rfl
+            intro k hk
+            exact finiteGeneralKrausInstrumentCompose_effect M N k j
+    _ = finiteGeneralKrausInstrumentHeisenbergApply M
+          (finiteGeneralKrausInstrumentEffect N j) := rfl
