@@ -22,10 +22,16 @@ no equivalent theorem. The declaration is placed inside
 `namespace CRPCRD`, immediately after the branch-amplitude
 definition on which it depends.
 
-**UNVERIFIED:** code commit `f35ca37` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module build
-and full repository build are pending. No local build or GitHub
-Actions were run.
+**Proof correction (2026-12-27):** Muse reported an unsolved goal
+at line 239 for code commit `f35ca37`. Replaced the broad `simp`
+with the verified finite-sum expansion sequence supplied in the
+build report. The theorem statement and assumptions are unchanged.
+The correction is in code commit `95465a6`.
+
+**UNVERIFIED:** corrected code commit `95465a6` and this audit
+entry are pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0
+module build and full repository build are pending. No local build
+or GitHub Actions were run.
 
 ---
 
