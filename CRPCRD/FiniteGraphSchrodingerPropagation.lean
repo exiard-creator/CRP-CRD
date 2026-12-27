@@ -4113,6 +4113,75 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_two_shift_pairing
   ring
 
 
+/-- Cross-pairing identity for two finite weighted-graph
+Schrödinger resolvents with the same edge couplings and shift but
+different on-site potentials. The discrepancy between the two
+source-solution pairings is exactly the potential difference
+weighted by the product of the two solutions.
+
+**Assumptions:** finite vertex type; identical edge-coupling
+coefficients (hence the same graph Laplacian); arbitrary real
+potentials and shift; and two candidate solutions satisfying their
+coordinatewise resolvent equations. No positivity, connectedness,
+invertibility, or existence premise is needed beyond the displayed
+solutions. This is an exact finite-dimensional resolvent identity. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_two_potential_pairing
+    {n : ℕ} (G W : FiniteWeightedGraphP123 n) (c : ℝ)
+    (hweights : ∀ i j : Fin n, G.kappa i j = W.kappa i j)
+    (f g x y : Fin n → ℝ)
+    (hx : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i)
+    (hy : ∀ i,
+      c * y i +
+        (W.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction W y i) = g i) :
+    (∑ i, y i * f i) =
+      (∑ i, x i * g i) +
+        ∑ i, (G.potential i - W.potential i) * x i * y i := by
+  have hsameL (i : Fin n) :
+      finiteWeightedGraphP123LaplacianAction G y i =
+        finiteWeightedGraphP123LaplacianAction W y i := by
+    simp only [finiteWeightedGraphP123LaplacianAction]
+    apply Finset.sum_congr rfl
+    intro j hj
+    rw [hweights i j]
+  have hyG : ∀ i,
+      c * y i +
+        (G.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction G y i) =
+        g i + (G.potential i - W.potential i) * y i := by
+    intro i
+    rw [hsameL i]
+    linarith [hy i]
+  have hrec :=
+    finiteWeightedGraphP123Schrodinger_resolvent_reciprocity
+      G c f
+      (fun i => g i + (G.potential i - W.potential i) * y i)
+      x y hx hyG
+  calc
+    (∑ i, y i * f i) =
+        ∑ i, x i *
+          (g i + (G.potential i - W.potential i) * y i) := hrec
+    _ = (∑ i, x i * g i) +
+          ∑ i, (G.potential i - W.potential i) * x i * y i := by
+      calc
+        _ = ∑ i, (x i * g i +
+              x i * ((G.potential i - W.potential i) * y i)) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          ring
+        _ = (∑ i, x i * g i) +
+              ∑ i, x i * ((G.potential i - W.potential i) * y i) := by
+          rw [Finset.sum_add_distrib]
+        _ = _ := by
+          congr 1
+          apply Finset.sum_congr rfl
+          intro i hi
+          ring
+
+
 /-- Symmetry of the finite weighted-graph Schrödinger Green kernel.
 For point sources at vertices i and j, the unique solutions have
 cross-components equal: the response at j to a unit source at i
