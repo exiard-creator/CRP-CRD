@@ -762,6 +762,107 @@ theorem finiteGeneralPartialTraceRight_local_expectation
           rw [finiteGeneralPartialTraceRight_trace]
 
 
+
+
+/-- The trace pairing of two successive retained-subsystem Kraus
+operations is the pairing with the Heisenberg observable pulled back
+through the two stages in reverse order. Combined with the partial
+trace, this gives an explicit Schrödinger-Heisenberg duality for
+sequential local operations on the retained subsystem.
+
+**Assumptions:** finite retained and discarded coordinate types and
+finite Kraus-index types E and F; arbitrary complex retained Kraus
+matrices V and W, an arbitrary complex retained observable O, and
+an arbitrary complex joint input matrix M. No completeness,
+positivity, Hermiticity, or trace-normalization assumption is imposed. -/
+theorem finiteGeneralPartialTraceRight_retainedKraus_sequential_observable_pairing
+    {E F : Type*} [Fintype E] [DecidableEq E]
+    [Fintype F] [DecidableEq F]
+    (V : E → Matrix A A ℂ)
+    (W : F → Matrix A A ℂ)
+    (O : Matrix A A ℂ)
+    (M : Matrix (A × D) (A × D) ℂ) :
+    Matrix.trace
+        (O *
+          (∑ j, W j *
+            (∑ i, V i * finiteGeneralPartialTraceRight M * (V i)ᴴ) *
+            (W j)ᴴ)) =
+      Matrix.trace
+        ((∑ i, (V i)ᴴ *
+          (∑ j, (W j)ᴴ * O * W j) * V i) *
+          finiteGeneralPartialTraceRight M) := by
+  calc
+    Matrix.trace
+        (O *
+          (∑ j, W j *
+            (∑ i, V i * finiteGeneralPartialTraceRight M * (V i)ᴴ) *
+            (W j)ᴴ)) =
+      ∑ j, Matrix.trace
+        (O *
+          (W j *
+            (∑ i, V i * finiteGeneralPartialTraceRight M * (V i)ᴴ) *
+            (W j)ᴴ)) := by
+              rw [Matrix.mul_sum, Matrix.trace_sum]
+    _ = ∑ j, Matrix.trace
+        ((W j)ᴴ * O * W j *
+          (∑ i, V i * finiteGeneralPartialTraceRight M * (V i)ᴴ)) := by
+          apply Finset.sum_congr rfl
+          intro j hj
+          calc
+            Matrix.trace
+                (O *
+                  (W j *
+                    (∑ i, V i * finiteGeneralPartialTraceRight M * (V i)ᴴ) *
+                    (W j)ᴴ)) =
+              Matrix.trace
+                ((O * W j *
+                  (∑ i, V i * finiteGeneralPartialTraceRight M * (V i)ᴴ)) *
+                  (W j)ᴴ) := by
+                    simp only [Matrix.mul_assoc]
+            _ = Matrix.trace
+                ((W j)ᴴ *
+                  (O * W j *
+                    (∑ i, V i * finiteGeneralPartialTraceRight M * (V i)ᴴ))) := by
+                    rw [Matrix.trace_mul_comm]
+            _ = Matrix.trace
+                ((W j)ᴴ * O * W j *
+                  (∑ i, V i * finiteGeneralPartialTraceRight M * (V i)ᴴ)) := by
+                    simp only [Matrix.mul_assoc]
+    _ = Matrix.trace
+        ((∑ j, (W j)ᴴ * O * W j) *
+          (∑ i, V i * finiteGeneralPartialTraceRight M * (V i)ᴴ)) := by
+          rw [Matrix.sum_mul, Matrix.trace_sum]
+    _ = ∑ i, Matrix.trace
+        ((∑ j, (W j)ᴴ * O * W j) *
+          (V i * finiteGeneralPartialTraceRight M * (V i)ᴴ)) := by
+          rw [Matrix.mul_sum, Matrix.trace_sum]
+    _ = ∑ i, Matrix.trace
+        ((V i)ᴴ * (∑ j, (W j)ᴴ * O * W j) * V i *
+          finiteGeneralPartialTraceRight M) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          calc
+            Matrix.trace
+                ((∑ j, (W j)ᴴ * O * W j) *
+                  (V i * finiteGeneralPartialTraceRight M * (V i)ᴴ)) =
+              Matrix.trace
+                (((∑ j, (W j)ᴴ * O * W j) * V i *
+                  finiteGeneralPartialTraceRight M) * (V i)ᴴ) := by
+                    simp only [Matrix.mul_assoc]
+            _ = Matrix.trace
+                ((V i)ᴴ *
+                  ((∑ j, (W j)ᴴ * O * W j) * V i *
+                    finiteGeneralPartialTraceRight M)) := by
+                    rw [Matrix.trace_mul_comm]
+            _ = Matrix.trace
+                ((V i)ᴴ * (∑ j, (W j)ᴴ * O * W j) * V i *
+                  finiteGeneralPartialTraceRight M) := by
+                    simp only [Matrix.mul_assoc]
+    _ = Matrix.trace
+        ((∑ i, (V i)ᴴ * (∑ j, (W j)ᴴ * O * W j) * V i) *
+          finiteGeneralPartialTraceRight M) := by
+          rw [Matrix.sum_mul, Matrix.trace_sum]
+
 /-- The finite partial trace onto a retained factor is surjective whenever
 the discarded coordinate type is nonempty. A matrix on the retained
 system can be embedded as a product with a rank-one diagonal matrix
