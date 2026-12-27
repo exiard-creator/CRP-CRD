@@ -397,9 +397,7 @@ theorem finiteShearPotentialPhaseUpdate_generates_nonzero_shear
       finiteShearGradient, finiteShearAvgX, finiteShearAvgY,
       finiteShearDx, finiteShearDy, finiteShearDz,
       finiteShearFlipX, finiteShearFlipY, finiteShearFlipZ]
-    ring
-  rw [hvalue] at hcomponent
-  simp at hcomponent
+  have : -lam = 0 := by simpa [hvalue] using hcomponent
   exact hlam (by linarith)
 
 end CRPCRD
