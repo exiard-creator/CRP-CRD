@@ -1,3 +1,33 @@
+## 有限 Kraus instrument のイベント確率単位区間則 (2026-12-28)
+
+Added `finiteGeneralKrausInstrumentEventProbability_mem_unitInterval` to
+`CRPCRD/FiniteGeneralKrausInstrument.lean`. Every finite outcome
+event has probability between zero and one. The lower bound is
+obtained by summing the nonnegative selective outcome probabilities;
+the upper bound applies the same argument to the complementary event
+and invokes the finite-event complement law.
+
+**Assumptions:** a finite multi-Kraus instrument with its built-in
+Kraus-completeness identity, a finite density input, and an arbitrary
+finite event subset. No nonempty-event, strict-positivity, or
+nonzero-probability premise is required.
+
+**Duplicate check:** exact-name search for
+`finiteGeneralKrausInstrumentEventProbability_mem_unitInterval`
+and `finiteGeneralKrausInstrumentEventProbability_nonneg` returned
+no matches. Semantic search found the component outcome
+nonnegativity and complement identities, but no theorem giving both
+unit-interval bounds for an arbitrary finite event. The theorem is
+placed immediately after the event-complement law, inside
+`namespace CRPCRD` and the existing noncomputable section, outside
+all existing proof blocks.
+
+**UNVERIFIED:** source implementation is pushed to `main`; Muse's
+Lean 4.19.0 target-module and full-repository builds are pending.
+No GitHub Actions were run.
+
+---
+
 ## 有限 Kraus instrument のイベント補集合確率則 (2026-12-28)
 
 Added `finiteGeneralKrausInstrumentEventProbability_complement` to
