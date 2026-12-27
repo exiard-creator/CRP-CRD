@@ -14859,3 +14859,31 @@ after the bipartite composition theorem it specializes.
 `8e0715fe627ff8538728584f4ab2008d45337cba` is pushed to `main`.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
 builds are pending. No local build or GitHub Actions were run.
+
+
+## 二つの有限 discarded factor の部分トレース順序独立性 (2026-12-27)
+
+Added `finiteGeneralPartialTraceRight_discardedFactors_commute` to
+`CRPCRD/FiniteGeneralPartialTrace.lean`. It proves that discarding
+the D and E tensor factors in either order gives the same retained
+matrix. The second order is expressed using the canonical swap of
+coordinates, so the identity compares the two legitimate iterated
+partial-trace routes on the same original input.
+
+**Assumptions:** finite coordinate types A, D, and E; an arbitrary
+complex matrix on `(A × D) × E`. No positivity, Hermiticity,
+trace-one, or nonemptiness assumption is required.
+
+**Duplicate check:** inspected the current complete
+`FiniteGeneralPartialTrace.lean` and its declarations. The existing
+`finiteGeneralPartialTraceRight_associative` combines successive
+discarding into one trace over a product factor, but does not compare
+the two different orders after swapping the tensor coordinates.
+GitHub exact-name search for `finiteGeneralPartialTraceRight_discardedFactors_commute` returned no matches. The new
+theorem is inside `namespace CRPCRD` and the existing noncomputable
+section, immediately after the associativity theorem it complements.
+
+**UNVERIFIED:** implementation is pushed to `main` in commit
+`29cb4bac11fc51a8e43a78260d1e509017554976`. Muse's Lean 4.19.0 / Mathlib 4.19.0
+target-module and full-repository builds are pending. No local build
+or GitHub Actions were run.
