@@ -1515,4 +1515,29 @@ theorem finiteModeCoupling_implicitMidpoint_resolvent_forcing_stability_eq_iff
       ring
 
 
+/--
+The finite diagonal heat evolution satisfies its coordinatewise
+infinitesimal generator equation. Each spectral coordinate evolves
+with instantaneous rate equal to minus the damping coefficient times
+its spectral value and current amplitude.
+
+**Assumptions:** a finite coordinate type, arbitrary real damping and
+time, arbitrary real spectral values, and arbitrary initial data.
+No positivity, spectral-gap, or time-sign restriction is required.
+-/
+theorem finiteModeHeatEvolution_hasDerivAt
+    {n : ℕ} (κ t : ℝ) (eigenvalue f : Fin n → ℝ) (i : Fin n) :
+    HasDerivAt
+      (fun u : ℝ => finiteModeHeatEvolution κ u eigenvalue f i)
+      (-κ * eigenvalue i *
+        finiteModeHeatEvolution κ t eigenvalue f i) t := by
+  have harg :
+      HasDerivAt (fun u : ℝ => -κ * u * eigenvalue i)
+        (-κ * eigenvalue i) t := by
+    convert (hasDerivAt_id t).const_mul (-κ * eigenvalue i) using 1 <;> ring
+  have hexp := (Real.hasDerivAt_exp _).comp t harg
+  have hmul := hexp.mul_const (f i)
+  convert hmul using 1 <;> simp [finiteModeHeatEvolution] <;> ring
+
+
 end CRPCRD.Omnidirectional
