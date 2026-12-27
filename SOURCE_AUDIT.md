@@ -11407,3 +11407,40 @@ but do not state the arbitrary real-observable identity.
 and the full repository build succeeded. The latest proof correction
 `5763245` is included in the tested revision; theorem statement and
 assumptions are unchanged.
+
+
+## 有限 weighted-graph Schrödinger resolvent の二つの potential に対する L¹ 安定性 (2026-12-27)
+
+Added `finiteWeightedGraphP123Schrodinger_resolvent_two_potential_l1_stability` to
+`CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For two
+candidate solutions with the same source and identical edge
+couplings but different on-site potentials, the L¹ distance between
+the solutions, multiplied by the coercivity margin of the reference
+operator, is bounded by the L¹ norm of the potential difference
+weighted by the second solution. The proof rewrites the second
+solution as a solution for the reference operator with a perturbed
+source, then applies the already established source L¹ stability
+theorem.
+
+**Assumptions:** finite vertex type `Fin n`; two existing symmetric,
+nonnegative weighted graphs with pointwise identical edge-coupling
+arrays; a common real shift c; `0 < μ` and
+`μ ≤ c + G.potential i` at every vertex; and two candidate fields
+satisfying the displayed equations with the same source. No
+connectedness or positive lower bound on individual edge weights is
+required. Candidate solutions are supplied conditionally; no
+existence theorem is asserted.
+
+**Duplicate check:** inspected the complete current
+`FiniteGraphSchrodingerPropagation.lean` declaration list and
+grepped the exact proposed name; no match existed before this
+implementation. GitHub exact-name search returned no results.
+Semantic searches found the existing two-potential L² and L∞
+stability estimates, but no corresponding L¹ estimate. The new
+result is the L¹ stability counterpart and is not a restatement of
+the same-potential source L¹ theorem.
+
+**UNVERIFIED:** code commit `66573de` and this audit entry are
+pushed to `main`. Awaiting Muse's Lean 4.19.0 / Mathlib 4.19.0
+module and full repository build. No local build or GitHub Actions
+were run.
