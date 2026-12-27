@@ -5733,4 +5733,99 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_two_potential_shift_pairing
       intro i hi
       ring
 
+
+/-- Exact excess-energy decomposition for the complete-graph spectral
+gap estimate. After subtracting the universal lower bound
+`c * n * ‖x‖²`, the remaining energy is precisely the sum of
+the edge differences weighted by the excess coupling above `c`.
+
+**Assumptions:** finite vertex type `Fin n`; symmetric nonnegative
+weighted graph; a strictly positive common lower bound `c` on every
+off-diagonal coupling; and a mean-zero real field. No connectedness
+or upper bound on the couplings is needed. -/
+theorem finiteWeightedGraphP123Laplacian_complete_spectral_gap_defect_identity
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : ℝ) (hc : 0 < c)
+    (hκ : ∀ i j : Fin n, i ≠ j → c ≤ G.kappa i j)
+    (x : Fin n → ℝ) (hmean : ∑ i, x i = 0) :
+    (∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i) -
+        c * (n : ℝ) * (∑ i, (x i) ^ 2) =
+      (1 / 2 : ℝ) *
+        ∑ i, ∑ j, (G.kappa i j - c) * (x i - x j) ^ 2 := by
+  have hpair :
+      (∑ i : Fin n, ∑ j : Fin n, (x i - x j) ^ 2) =
+        2 * (n : ℝ) * (∑ i : Fin n, (x i) ^ 2) := by
+    have h1 :
+        (∑ i : Fin n, ∑ j : Fin n, (x i) ^ 2) =
+          (n : ℝ) * ∑ i : Fin n, (x i) ^ 2 := by
+      have hinner : ∀ i : Fin n,
+          (∑ j : Fin n, (x i) ^ 2) = (n : ℝ) * (x i) ^ 2 := by
+        intro i
+        simp [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+      rw [Finset.sum_congr rfl (fun i _ => hinner i), ← Finset.mul_sum]
+    have h2 :
+        (∑ i : Fin n, ∑ j : Fin n, (x j) ^ 2) =
+          (n : ℝ) * ∑ j : Fin n, (x j) ^ 2 := by
+      rw [Finset.sum_comm]
+      have hinner : ∀ j : Fin n,
+          (∑ i : Fin n, (x j) ^ 2) = (n : ℝ) * (x j) ^ 2 := by
+        intro j
+        simp [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+      rw [Finset.sum_congr rfl (fun j _ => hinner j), ← Finset.mul_sum]
+    have hcross :
+        (∑ i : Fin n, ∑ j : Fin n, 2 * x i * x j) = 0 := by
+      apply Finset.sum_eq_zero
+      intro i hi
+      rw [← Finset.mul_sum, hmean, mul_zero]
+    calc
+      (∑ i : Fin n, ∑ j : Fin n, (x i - x j) ^ 2) =
+          (∑ i : Fin n, ∑ j : Fin n, (x i) ^ 2) -
+            (∑ i : Fin n, ∑ j : Fin n, 2 * x i * x j) +
+            (∑ i : Fin n, ∑ j : Fin n, (x j) ^ 2) := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        rw [← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+        apply Finset.sum_congr rfl
+        intro j hj
+        ring
+      _ = 2 * (n : ℝ) * (∑ i : Fin n, (x i) ^ 2) := by
+        rw [h1, h2, hcross]
+        ring
+  have hsum :
+      (∑ i, ∑ j, (G.kappa i j - c) * (x i - x j) ^ 2) =
+        (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) -
+          c * (∑ i, ∑ j, (x i - x j) ^ 2) := by
+    calc
+      (∑ i, ∑ j, (G.kappa i j - c) * (x i - x j) ^ 2) =
+          ∑ i, ∑ j,
+            (G.kappa i j * (x i - x j) ^ 2 -
+              c * (x i - x j) ^ 2) := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        apply Finset.sum_congr rfl
+        intro j hj
+        ring
+      _ = (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) -
+          ∑ i, ∑ j, c * (x i - x j) ^ 2 := by
+        rw [Finset.sum_sub_distrib]
+      _ = (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) -
+          c * (∑ i, ∑ j, (x i - x j) ^ 2) := by
+        congr 1
+        simp [Finset.mul_sum]
+  calc
+    (∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i) -
+        c * (n : ℝ) * (∑ i, (x i) ^ 2) =
+      (1 / 2 : ℝ) *
+          (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) -
+        c * (n : ℝ) * (∑ i, (x i) ^ 2) := by
+          rw [finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy]
+    _ = (1 / 2 : ℝ) *
+          ((∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) -
+            c * (∑ i, ∑ j, (x i - x j) ^ 2)) := by
+          rw [hpair]
+          ring
+    _ = (1 / 2 : ℝ) *
+        ∑ i, ∑ j, (G.kappa i j - c) * (x i - x j) ^ 2 := by
+          rw [← hsum]
+
 end CRPCRD
