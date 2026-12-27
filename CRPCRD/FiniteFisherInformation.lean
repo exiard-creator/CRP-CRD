@@ -384,5 +384,58 @@ theorem finiteAmplitudeFisherInformation_event_coarseGrain_le
   nlinarith [hcs]
 
 
+/-- Exact finite Fisher-information loss under event coarse-graining.
+The loss is the weighted within-event variance of the logarithmic
+score ρ'/ρ. Thus the contraction inequality is strict precisely
+when the score is not constant on the event.
+
+Assumptions: the event is finite and nonempty, and its weights are
+strictly positive. No normalization or sign condition on ρ' is
+required. -/
+theorem finiteAmplitudeFisherInformation_event_coarseGrain_defect
+    {n : ℕ} (s : Finset (Fin n)) (ρ ρ' : Fin n → ℝ)
+    (hs : s.Nonempty) (hρ : ∀ i ∈ s, 0 < ρ i) :
+    (∑ i ∈ s, (ρ' i) ^ 2 / ρ i) -
+        (∑ i ∈ s, ρ' i) ^ 2 / (∑ i ∈ s, ρ i) =
+      ∑ i ∈ s, ρ i *
+        (ρ' i / ρ i -
+          (∑ j ∈ s, ρ' j) / (∑ j ∈ s, ρ j)) ^ 2 := by
+  let W := ∑ i ∈ s, ρ i
+  let D := ∑ i ∈ s, ρ' i
+  let m := D / W
+  have hW : 0 < W := by
+    dsimp [W]
+    exact Finset.sum_pos (fun i hi => hρ i hi) hs
+  have hWne : W ≠ 0 := ne_of_gt hW
+  have hD : D = m * W := by
+    dsimp [m]
+    field_simp [hWne]
+  have hexpand :
+      (∑ i ∈ s, ρ i * (ρ' i / ρ i - m) ^ 2) =
+        (∑ i ∈ s, (ρ' i) ^ 2 / ρ i) -
+          2 * m * D + m ^ 2 * W := by
+    calc
+      (∑ i ∈ s, ρ i * (ρ' i / ρ i - m) ^ 2) =
+          ∑ i ∈ s,
+            ((ρ' i) ^ 2 / ρ i - 2 * m * ρ' i + m ^ 2 * ρ i) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              have hne : ρ i ≠ 0 := ne_of_gt (hρ i hi)
+              field_simp [hne]
+              <;> ring
+      _ = (∑ i ∈ s, (ρ' i) ^ 2 / ρ i) -
+            2 * m * D + m ^ 2 * W := by
+              dsimp [D, W]
+              rw [Finset.sum_add_distrib, Finset.sum_sub_distrib,
+                ← Finset.mul_sum, ← Finset.mul_sum]
+  dsimp [W, D] at *
+  rw [show (∑ i ∈ s, ρ i) = W from rfl,
+      show (∑ i ∈ s, ρ' i) = D from rfl]
+  dsimp [m] at *
+  rw [← hexpand]
+  field_simp [hWne, hD]
+  <;> ring
+
+
 
 end CRPCRD
