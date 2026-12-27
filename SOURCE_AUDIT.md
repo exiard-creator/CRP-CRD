@@ -17674,6 +17674,48 @@ inequality. The theorem is appended after all dependencies, inside
 `namespace CRPCRD.Omnidirectional`, outside all proof blocks.
 No existing declaration was changed.
 
-**Proof normalization correction:** source commit `b7afe73796372c740d2c6b5a044720ac4ab0e57c` removes an over-eager simplification of the evolved-state terms and makes the triangle-decomposition coordinates explicit. The theorem statement and assumptions are unchanged.\n\n**UNVERIFIED:** corrected source commit `b7afe73796372c740d2c6b5a044720ac4ab0e57c` is pushed to `main`. Muse's
-Lean 4.19.0 target-module and full-repository builds are pending.
-No `error/error.md` changes and no GitHub Actions were used.
+**Proof normalization correction:** source commit `b7afe73796372c740d2c6b5a044720ac4ab0e57c` removes an over-eager simplification of the evolved-state terms and makes the triangle-decomposition coordinates explicit. The theorem statement and assumptions are unchanged.\n\n**VERIFIED (Muse result, 2026-12-28):** Muse confirmed source commit
+`e5e43b692507c7e6cf20e3727252cd7c569054ee` builds successfully:
+`CRPCRD.FiniteStochasticEvolution` exited 0 with zero errors, and the
+full-repository build succeeded. The tested source includes the
+namespace-placement and proof-rewrite corrections. No `error/error.md`
+changes and no GitHub Actions were used.
+
+
+---
+
+## 有限列確率核の任意有限逐次合成に対する共通不変状態の保存 (2026-12-28)
+
+Added
+`finiteStochasticEvolution_invariant_under_finiteKernelComposition`
+to `CRPCRD/FiniteStochasticEvolution.lean`. It proves closure of a
+common invariant probability state under an arbitrary finite ordered
+sequence of stochastic kernels: if the state is invariant under a
+seed kernel and every kernel in a finite list, it remains invariant
+under the list-folded composition. This extends the existing
+one-step composition identity to finite sequences of varying kernels.
+
+**Assumptions:** one finite state space; a seed finite nonnegative
+column-stochastic kernel; a finite list of finite nonnegative
+column-stochastic kernels on that same space; and one probability
+state invariant under every kernel in the seed-plus-list family. No
+irreducibility, uniqueness, reversibility, positive lower bound, or
+stationarity of intermediate states beyond the common invariance
+premise is assumed.
+
+**Duplicate check:** exact-name and semantic searches for finite-list
+kernel-composition invariance returned no match. The module already
+contains binary kernel composition, its associativity, and the
+identity that evolution by a binary composition equals two successive
+steps. It did not state closure for an arbitrary finite list. The new
+induction uses that binary identity at each fold step and preserves the
+same invariant state throughout. It is placed immediately after the
+binary evolution-composition theorem, inside
+`namespace CRPCRD.Omnidirectional`, after all referenced declarations
+and outside all proof blocks. No existing definition or theorem
+statement was changed.
+
+**UNVERIFIED:** source commit
+`b7f07113d6ae55fafb9afc48743886205c7d28c6` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository builds are
+pending. No `error/error.md` changes and no GitHub Actions were used.
