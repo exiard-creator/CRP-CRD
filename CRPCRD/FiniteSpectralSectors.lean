@@ -112,6 +112,39 @@ theorem finiteModeCoupling_preserves_spectral_sector
   · simp [hblock i j hEq]
 
 
+/--
+A finite mode coupling preserves every eigenspace of a diagonal
+mode operator if and only if it has no matrix entries between
+distinct spectral values. The forward implication is tested on each
+coordinate basis vector, so no symmetry or sign condition on the
+coupling matrix is needed.
+-/
+theorem finiteModeCoupling_preserves_spectral_sector_iff_block_diagonal
+    {n : ℕ} (eigenvalue : Fin n → ℝ) (V : Fin n → Fin n → ℝ) :
+    (∀ μ (x : Fin n → ℝ),
+      (∀ j, eigenvalue j ≠ μ → x j = 0) →
+      ∀ i, eigenvalue i ≠ μ → finiteModeCoupling V x i = 0) ↔
+    (∀ i j, eigenvalue i ≠ eigenvalue j → V i j = 0) := by
+  constructor
+  · intro h i j hij
+    let x : Fin n → ℝ := fun k => if k = j then 1 else 0
+    have hsupport : ∀ k, eigenvalue k ≠ eigenvalue j → x k = 0 := by
+      intro k hk
+      dsimp [x]
+      by_cases hkj : k = j
+      · subst k
+        exact (hk rfl).elim
+      · simp [hkj]
+    have hpres := h (eigenvalue j) x hsupport i hij
+    have hsum : finiteModeCoupling V x i = V i j := by
+      simp [finiteModeCoupling, x]
+    rw [hsum] at hpres
+    exact hpres
+  · intro h μ x hsupport i hi
+    exact finiteModeCoupling_preserves_spectral_sector
+      eigenvalue V x μ hsupport h i hi
+
+
 /-- Finite diagonal spectral energy for mode amplitudes. -/
 def finiteModeDirichletEnergy {n : ℕ}
     (eigenvalue f : Fin n → ℝ) : ℝ :=
