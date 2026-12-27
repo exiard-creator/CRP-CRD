@@ -141,4 +141,35 @@ theorem finitePointerProjector_commutation_eliminates_cross_sector_blocks
     _ = 0 := by rw [horth]; simp
 
 
+
+/-- A complete finite family of commuting idempotent pointer
+projectors decomposes the interaction generator into its diagonal
+sector blocks. Pairwise orthogonality and self-adjointness are not
+needed for this algebraic identity.
+
+**Assumptions:** finite outcome and matrix-coordinate types; a family
+of complex matrices whose sum is the identity; each member is
+idempotent; and every member commutes with the arbitrary complex
+interaction matrix H. No positivity, Hermiticity, or state
+normalization is assumed. -/
+theorem finitePointerProjector_complete_commuting_family_block_decomposition
+    {ι K : Type*} [Fintype ι] [DecidableEq ι]
+    [Fintype K] [DecidableEq K]
+    (P : K → Matrix ι ι ℂ) (H : Matrix ι ι ℂ)
+    (hcomplete : ∑ k, P k = 1)
+    (hidempotent : ∀ k, P k * P k = P k)
+    (hcommutes : ∀ k, P k * H = H * P k) :
+    H = ∑ k, P k * H * P k := by
+  calc
+    H = (∑ k, P k) * H := by rw [hcomplete]; simp
+    _ = ∑ k, P k * H := by rw [Finset.sum_mul]
+    _ = ∑ k, P k * H * P k := by
+      apply Finset.sum_congr rfl
+      intro k hk
+      calc
+        P k * H = P k * H * P k := by
+          rw [Matrix.mul_assoc, ← hcommutes k,
+            ← Matrix.mul_assoc, hidempotent k]
+
+
 end CRPCRD
