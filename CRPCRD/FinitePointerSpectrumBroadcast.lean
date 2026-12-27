@@ -1837,4 +1837,65 @@ theorem finiteSpectrumBroadcastGlobalMatrix_threeFragmentPartialTrace_eq_tensor_
 
 end
 
+
+/-- Marginal consistency of the finite three-fragment joint diagonal:
+summing over the third retained fragment's local coordinate recovers
+the two-fragment joint diagonal marginal.
+
+**Assumptions:** a finite spectrum-broadcast density data structure,
+three pairwise distinct fragment labels, and finite local coordinates.
+The trace-one condition on the third fragment's conditional density
+matrix is used to perform the marginalization. No purity or
+rank-one-support assumption is required. -/
+theorem finiteSpectrumBroadcastGlobalMatrix_threeFragmentJointDiagonal_marginalize
+    {K R : Type*} [Fintype K] [DecidableEq K]
+    [Fintype R] [DecidableEq R]
+    (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R)
+    (r s t : R) (hrs : r ≠ s) (hrt : r ≠ t) (hst : s ≠ t)
+    (i j : ι) :
+    (∑ l : ι, ∑ k, ∑ x : R → ι,
+      if x r = i ∧ x s = j ∧ x t = l then
+        finiteSpectrumBroadcastGlobalMatrix S (k, x) (k, x)
+      else 0) =
+      ∑ k, (S.weight k : ℂ) *
+        (S.record r k).matrix i i *
+        (S.record s k).matrix j j := by
+  classical
+  rw [finiteSpectrumBroadcastGlobalMatrix_threeFragmentJointDiagonal
+    S r s t hrs hrt hst]
+  rw [finiteSpectrumBroadcastGlobalMatrix_twoFragmentJointDiagonal
+    S r s hrs i j]
+  calc
+    (∑ l : ι, ∑ k,
+        (S.weight k : ℂ) *
+          (S.record r k).matrix i i *
+          (S.record s k).matrix j j *
+          (S.record t k).matrix l l) =
+      ∑ k, ∑ l : ι,
+        (S.weight k : ℂ) *
+          (S.record r k).matrix i i *
+          (S.record s k).matrix j j *
+          (S.record t k).matrix l l := by
+            rw [Finset.sum_comm]
+    _ = ∑ k,
+        ((S.weight k : ℂ) *
+          (S.record r k).matrix i i *
+          (S.record s k).matrix j j) *
+          (∑ l : ι, (S.record t k).matrix l l) := by
+            apply Finset.sum_congr rfl
+            intro k hk
+            rw [← Finset.mul_sum]
+    _ = ∑ k, (S.weight k : ℂ) *
+        (S.record r k).matrix i i *
+        (S.record s k).matrix j j := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          have htrace :
+              (∑ l : ι, (S.record t k).matrix l l) = 1 := by
+            simpa [Matrix.trace] using (S.record t k).trace_one
+          rw [htrace, mul_one]
+    _ = ∑ k, (S.weight k : ℂ) *
+        (S.record r k).matrix i i *
+        (S.record s k).matrix j j := rfl
+
 end CRPCRD
