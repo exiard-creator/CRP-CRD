@@ -564,7 +564,6 @@ theorem finiteNonautonomousVectorBlockEvolution_conserved_time_dependent_linear_
             rw [Matrix.mulVec_add, Matrix.mulVec_add,
               Matrix.mulVec_mulVec, Matrix.mulVec_mulVec,
               Matrix.mulVec_mulVec, Matrix.mulVec_mulVec]
-            abel
       _ = ((P (t + 1) * A t).mulVec z.1 +
             (Q (t + 1) * C t).mulVec z.1) +
           ((P (t + 1) * B t).mulVec z.2 +
