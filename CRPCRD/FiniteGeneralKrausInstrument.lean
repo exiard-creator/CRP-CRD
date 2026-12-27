@@ -671,6 +671,38 @@ theorem finiteGeneralKrausInstrumentEventProbability_eq_one_iff_complement_eq_ze
     linarith
 
 
+/-- A finite event has zero probability exactly when every
+outcome contained in that event has zero probability. This identifies
+the support of the instrument's finite outcome distribution without
+requiring strict positivity of any branch.
+
+**Assumptions:** a finite multi-Kraus instrument with its built-in
+Kraus-completeness identity, a finite density input, and an arbitrary
+finite event subset. The equivalence uses nonnegativity of each
+selective outcome probability; no nonempty-event assumption is needed. -/
+theorem finiteGeneralKrausInstrumentEventProbability_eq_zero_iff_forall_eq_zero
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (s : Finset κ) (ρ : FiniteGeneralDensityState ι) :
+    (∑ k ∈ s,
+      finiteGeneralKrausInstrumentOutcomeProbability M k ρ) = 0 ↔
+    ∀ k ∈ s, finiteGeneralKrausInstrumentOutcomeProbability M k ρ = 0 := by
+  classical
+  have hnonneg : ∀ k ∈ s,
+      0 ≤ finiteGeneralKrausInstrumentOutcomeProbability M k ρ := by
+    intro k hk
+    exact finiteGeneralKrausInstrumentOutcomeProbability_nonneg M k ρ
+  constructor
+  · intro h k hk
+    have hzero :
+        ∀ k ∈ s, finiteGeneralKrausInstrumentOutcomeProbability M k ρ = 0 :=
+      (Finset.sum_eq_zero_iff_of_nonneg hnonneg).mp h
+    exact hzero k hk
+  · intro h
+    apply Finset.sum_eq_zero
+    intro k hk
+    exact h k hk
+
+
 /-- The total finite Kraus operation maps a density matrix to a
 density matrix. -/
 def finiteGeneralKrausInstrumentNonselectiveDensity
