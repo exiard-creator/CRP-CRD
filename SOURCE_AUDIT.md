@@ -1,3 +1,35 @@
+## 四段階有限 Kraus instrument の joint-event 効果 coarse-graining (2026-12-28)
+
+Added `finiteGeneralKrausInstrumentCompose_fourStage_effect_joint_coarse_graining`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. For arbitrary finite
+event subsets at all four stages, the joint effect of the
+left-associated product instrument is the sum of the four
+chronological selective Heisenberg pullbacks of the final
+coarse-grained effect. Every stage remains outcome-resolved; the
+identity neither fixes a selected outcome nor marginalizes an
+intermediate stage.
+
+**Assumptions:** four finite Kraus instruments on the same finite
+system, with finite outcome and Kraus-index types and their built-in
+completeness identities; arbitrary finite event subsets at all four
+stages. No input state, invertibility, or nonzero-probability
+assumption is required.
+
+**Duplicate check:** exact-name search returned no matches. Semantic
+search found the existing two-stage arbitrary-event coarse-graining
+and three-stage arbitrary-event identity, but no four-stage
+four-event-set identity. The declaration is appended after its
+three-stage and selective-Heisenberg composition dependencies,
+inside `namespace CRPCRD` and the existing noncomputable section,
+outside all existing proofs.
+
+**UNVERIFIED:** code commit
+`3c22d1fcd76e0d3512cf0d733088dd42e1fb886e` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
+builds are pending. No GitHub Actions were run.
+
+---
+
 ## 四段階有限 Kraus instrument の outcome-selective state-update 合成則 (2026-12-28)
 
 Added `finiteGeneralKrausInstrumentSelectiveApply_fourStage` to
