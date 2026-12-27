@@ -1,3 +1,37 @@
+## 有限 weighted-graph Schrödinger resolvent の coercivity defect 完全分解 (2026-12-27)
+
+Added
+`finiteWeightedGraphP123Schrodinger_resolvent_coercivity_defect_identity`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. It gives the
+exact equality
+`⟨f,x⟩ - μ‖x‖² = Σᵢ(c+Vᵢ-μ)xᵢ² + ½Σᵢⱼκᵢⱼ(xᵢ-xⱼ)²`.
+This identifies both nonnegative sources of slack in the quantitative
+coercivity inequality: pointwise diagonal excess and graph
+Dirichlet energy. It is stronger than the lower bound alone because
+it gives the exact defect decomposition, including cases where μ
+or the shifted diagonal is not positive.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted graph; arbitrary real shift c and μ; and real
+fields x,f satisfying the coordinatewise resolvent equation. No
+positivity assumption on μ or the shifted diagonal, no connectedness,
+and no positive lower bound on edge weights are required. The result
+is conditional on the supplied solution.
+
+**Duplicate check:** grepped the complete current
+`FiniteGraphSchrodingerPropagation.lean` source for the exact
+declaration name; no match existed. GitHub exact-name search returned
+no results. The existing energy identity decomposes the pairing into
+the full shifted potential energy and graph Dirichlet energy, while
+the existing coercive lower bound gives only an inequality; neither
+states the exact μ-shifted defect decomposition.
+
+**UNVERIFIED:** code commit `90ca6d5` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module build and full repository
+build are pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限 weighted-graph Schrödinger resolvent の定量的エネルギー coercivity (2026-12-27)
 
 Added
@@ -26,10 +60,11 @@ stating this source-pairing coercivity inequality. The proof is
 placed after its dependency
 `finiteWeightedGraphP123Schrodinger_resolvent_energy_identity`.
 
-**UNVERIFIED:** code commit `ef249b1` is
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module build
-and full repository build are pending. No local build or GitHub
-Actions were run.
+**VERIFIED:** Muse confirmed commit `3ebafef`:
+`CRPCRD.FiniteGraphSchrodingerPropagation` passed with exit 0 and
+zero errors, and the full repository build succeeded. The theorem
+is included in that tested revision; its statement and assumptions
+are unchanged.
 
 ---
 
