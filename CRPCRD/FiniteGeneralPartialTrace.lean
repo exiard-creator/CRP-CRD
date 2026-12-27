@@ -319,9 +319,6 @@ theorem finiteGeneralPartialTraceRight_surjective
     simp [Matrix.trace, Matrix.stdBasisMatrix]
   rw [htrace, one_smul]
 
-
-end
-
 /-- The Hilbert--Schmidt adjoint of the finite partial-trace map is
 the operator lift that acts trivially on the discarded factor. In
 particular, tracing out a subsystem is dual to pulling an observable
@@ -345,6 +342,11 @@ theorem finiteGeneralPartialTraceRight_hilbertSchmidt_adjoint
     · simp [finiteGeneralPartialTraceRight_lift, hpq]
   rw [hlift] at h
   exact h
+
+
+
+end
+
 
 
 end CRPCRD
