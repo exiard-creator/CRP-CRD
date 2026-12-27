@@ -15256,3 +15256,36 @@ composition and probability-chain declarations it extends.
 `9ac184cff411822b9da81e244f31e331e997c31c` is pushed to `main`.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
 builds are pending. No local build or GitHub Actions were run.
+
+
+## 有限 weighted graph の complete spectral-gap excess-energy 厳密分解 (2026-12-28)
+
+Added `finiteWeightedGraphP123Laplacian_complete_spectral_gap_defect_identity`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For every
+mean-zero real field and every real comparison level (c), the
+Dirichlet energy minus (c n\sum_i x_i^2) is exactly one half of
+the sum of edge differences weighted by ((\kappa_{ij}-c)).
+Thus the usual complete-graph lower bound is refined to an exact
+defect formula; this identity itself needs no positivity or uniform
+lower-bound assumption on the couplings.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric
+weighted-graph structure (whose couplings are nonnegative); arbitrary
+real (c); and a real field with zero mean. No connectedness,
+strict positivity, or pointwise lower bound on the couplings is
+required for the identity.
+
+**Duplicate check:** exact-name search returned no matches.
+Semantic inspection found the existing complete-graph spectral-gap
+inequality and the general half-edge Dirichlet-energy identity, but
+no exact excess-energy decomposition relative to an arbitrary
+comparison level (c). The declaration is appended inside
+`namespace CRPCRD`, after the complete-graph spectral-gap theorem
+and all referenced energy identities, outside existing proof blocks.
+
+**UNVERIFIED:** code commits
+`116117324365d8311a5f5693d547654b7a176271` and
+`961e4c9be76a66d15181457983bbb8fade4a963b` are pushed to
+`main`. Muse's Lean 4.19.0 target-module and full-repository builds
+are pending. No GitHub Actions were run.
+
