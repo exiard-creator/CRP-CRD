@@ -484,6 +484,26 @@ theorem finiteGeneralKrausInstrumentEventProbability_union
         ∑ k ∈ t, finiteGeneralKrausInstrumentOutcomeProbability M k ρ := by
   exact Finset.sum_union hst
 
+/-- Event probabilities are monotone under inclusion of finite
+outcome events. Thus enlarging the set of accepted outcomes cannot
+decrease the probability assigned by a finite Kraus instrument.
+
+**Assumptions:** a finite Kraus instrument, a finite density input,
+and inclusion of one finite outcome event in another. The
+nonnegativity needed for monotonicity follows from positivity of
+each selective Kraus output. -/
+theorem finiteGeneralKrausInstrumentEventProbability_mono
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (s t : Finset κ) (hst : s ⊆ t)
+    (ρ : FiniteGeneralDensityState ι) :
+    (∑ k ∈ s,
+      finiteGeneralKrausInstrumentOutcomeProbability M k ρ) ≤
+      ∑ k ∈ t,
+        finiteGeneralKrausInstrumentOutcomeProbability M k ρ := by
+  apply Finset.sum_le_sum_of_subset_of_nonneg hst
+  intro k hk hnot
+  exact finiteGeneralKrausInstrumentOutcomeProbability_nonneg M k ρ
+
 /-- The nonselective output sums all outcomes and all Kraus
 branches. -/
 def finiteGeneralKrausInstrumentNonselectiveMatrix
