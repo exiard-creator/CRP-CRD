@@ -11366,6 +11366,6 @@ general-observable identity was found. Existing subset mass balance
 and cut-flow balance cover indicator observables / set boundaries,
 but do not state the arbitrary real-observable identity.
 
-**UNVERIFIED:** initial code commit `b252652` and proof correction
-`c5757e8` are pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0
+**UNVERIFIED:** initial code commit `b252652`, proof corrections `c5757e8` and
+`5763245` are pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0
 build is pending. No local build or GitHub Actions were run.
