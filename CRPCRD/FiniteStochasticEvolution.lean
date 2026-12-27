@@ -3644,4 +3644,76 @@ theorem finiteStochasticKernel_invariantProbability_l1_perturbation_bound
     nlinarith
   simpa [d, e] using hresult
 
+
+
+
+/-- Finite-horizon stability of nonautonomous stochastic evolution
+under stepwise kernel perturbations. Two time-dependent kernel
+sequences may differ at every step; if the columnwise L¹ discrepancy
+at step r is bounded by δ r uniformly over input states, then the
+output distributions differ by at most the initial discrepancy plus
+the sum of these per-step errors.
+
+**Assumptions:** a fixed finite state space; two sequences of finite
+nonnegative column-stochastic kernels; nonnegative error bounds δ r;
+and a uniform columnwise L¹ bound
+∑ᵢ |K r.weight i j - L r.weight i j| ≤ δ r for every r,j.
+No minorization, irreducibility, invariant state, reversibility, or
+time-homogeneity assumption is required. -/
+theorem finiteStochasticEvolutionNonautonomousIterate_l1_perturbation_bound
+    {n : ℕ} (K L : ℕ → FiniteStochasticKernel n)
+    (δ : ℕ → ℝ) (hδ : ∀ r, 0 ≤ δ r)
+    (hcolumn : ∀ r j,
+      (∑ i, |(K r).weight i j - (L r).weight i j|) ≤ δ r)
+    (ρ σ : FiniteProbabilityState n) (m : ℕ) :
+    (∑ i, |(finiteStochasticEvolutionNonautonomousIterate K m ρ).population i -
+        (finiteStochasticEvolutionNonautonomousIterate L m σ).population i|) ≤
+      (∑ j, |ρ.population j - σ.population j|) +
+        ∑ r ∈ Finset.range m, δ r := by
+  induction m with
+  | zero =>
+      simp [finiteStochasticEvolutionNonautonomousIterate]
+  | succ m ih =>
+      let τ := finiteStochasticEvolutionNonautonomousIterate K m ρ
+      let υ := finiteStochasticEvolutionNonautonomousIterate L m σ
+      have hstep :=
+        finiteStochasticEvolution_l1_perturbation_bound
+          (K m) (L m) τ υ
+      have hweighted :
+          (∑ j, τ.population j *
+            (∑ i, |(K m).weight i j - (L m).weight i j|)) ≤ δ m := by
+        calc
+          (∑ j, τ.population j *
+              (∑ i, |(K m).weight i j - (L m).weight i j|)) ≤
+              ∑ j, τ.population j * δ m := by
+                apply Finset.sum_le_sum
+                intro j hj
+                exact mul_le_mul_of_nonneg_left
+                  (hcolumn m j) (τ.nonneg j)
+          _ = δ m := by
+                rw [← Finset.sum_mul, τ.total_one]
+                ring
+      have hnext :
+          (∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+              (finiteStochasticEvolution (L m) υ).population i|) ≤
+            (∑ j, |τ.population j - υ.population j|) + δ m :=
+        le_trans hstep (add_le_add_left hweighted _)
+      change
+        (∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+            (finiteStochasticEvolution (L m) υ).population i|) ≤
+          (∑ j, |ρ.population j - σ.population j|) +
+            ∑ r ∈ Finset.range (m + 1), δ r
+      calc
+        (∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+            (finiteStochasticEvolution (L m) υ).population i|) ≤
+            (∑ j, |τ.population j - υ.population j|) + δ m :=
+          hnext
+        _ ≤ ((∑ j, |ρ.population j - σ.population j|) +
+              ∑ r ∈ Finset.range m, δ r) + δ m :=
+          add_le_add_right ih _
+        _ = (∑ j, |ρ.population j - σ.population j|) +
+              ∑ r ∈ Finset.range (m + 1), δ r := by
+                rw [Finset.sum_range_succ]
+                ring
+
 end CRPCRD.Omnidirectional
