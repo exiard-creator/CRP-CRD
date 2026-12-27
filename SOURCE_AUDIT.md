@@ -13539,3 +13539,40 @@ definition and one-fragment partial-trace result it builds on.
 **UNVERIFIED:** code commit `c705a01` is pushed to
 `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full
 repository builds are pending. No local build or GitHub Actions were run.
+
+
+## 二つの異なる fragment の有限 full partial trace (2026-12-27)
+
+Added `finiteSpectrumBroadcastGlobalMatrix_twoFragmentPartialTrace`
+and
+`finiteSpectrumBroadcastGlobalMatrix_twoFragmentPartialTrace_eq_tensor_product`
+to `CRPCRD/FinitePointerSpectrumBroadcast.lean`. The reduced matrix
+retains both row and column coordinates of two distinct fragments;
+the theorem proves every matrix entry, including off-diagonal
+coherences, equals the classical branch mixture of the two local
+conditional density-matrix entries' products. Thus it strengthens
+the earlier joint-diagonal marginal theorem to the full two-fragment
+reduced state.
+
+**Assumptions:** finite branch, fragment, and local-coordinate types;
+two distinct retained fragments; the existing data structure's
+nonnegative normalized branch weights and trace-one finite mixed
+record states. The proof uses trace one to sum out every discarded
+fragment. It requires neither purity nor rank-one support nor
+completeness of support projectors. The result is finite-dimensional
+and does not assert an infinite-dimensional partial-trace theorem.
+
+**Duplicate check:** inspected the complete current
+`FinitePointerSpectrumBroadcast.lean`, grepped for the exact new
+theorem name (zero prior occurrences), and searched GitHub for that
+exact name (zero results). The theorem is inside `namespace CRPCRD`,
+after the global matrix definition and the existing one-fragment and
+two-fragment diagonal marginal results. The proof uses the existing
+finite trace-one local-record assumptions and the finite product-sum
+factorization.
+
+**UNVERIFIED:** code is pushed to `main` in commit
+`f5a0711` (following initial implementation commit `b66f634`).
+The audit update is pushed separately. No Lean build was run locally
+and no GitHub Actions workflow was invoked; Muse's target-module and
+full-repository Lean 4.19.0 / Mathlib 4.19.0 build remain pending.
