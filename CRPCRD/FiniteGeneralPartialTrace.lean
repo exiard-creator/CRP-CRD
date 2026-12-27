@@ -1073,7 +1073,7 @@ theorem finiteGeneralPartialTraceRight_discardedKraus_sequential_compose
     _ = finiteGeneralPartialTraceRight
         (M * lift (∑ i, (V i)ᴴ * (∑ j, (W j)ᴴ * W j) * V i)) := by
           symm
-          rw [Matrix.mul_sum, ← hlift_sum, hpartial_sum]
+          rw [← hlift_sum, Matrix.mul_sum, hpartial_sum]
     _ = finiteGeneralPartialTraceRight
         (M * lift (∑ p : F × E,
           (W p.1 * V p.2)ᴴ * (W p.1 * V p.2))) := by
