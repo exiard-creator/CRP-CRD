@@ -652,6 +652,96 @@ theorem finiteStochasticEvolutionIterate_cesaro_l1_drift
           positivity
     _ = 2 / (m : ℝ) := by ring
 
+/-- The one-step defect of the Cesàro average of the first m
+iterates is exactly the endpoint defect divided by m. Thus the
+approximate-invariance estimate is a finite-horizon boundary identity,
+not an asymptotic assertion.
+
+**Assumptions:** a finite state space, a nonnegative column-stochastic
+kernel, an arbitrary probability initial state, and a positive integer
+horizon m. No irreducibility, reversibility, aperiodicity, or invariant
+state is assumed. -/
+theorem finiteStochasticEvolutionIterate_cesaro_boundary_identity
+    {n : ℕ} (K : FiniteStochasticKernel n)
+    (ρ : FiniteProbabilityState n) (m : ℕ) (hm : 0 < m)
+    (i : Fin n) :
+    (∑ j, K.weight i j *
+        ((1 / (m : ℝ)) *
+          (∑ r ∈ Finset.range m,
+            (finiteStochasticEvolutionIterate K r ρ).population j))) -
+      (1 / (m : ℝ)) *
+        (∑ r ∈ Finset.range m,
+          (finiteStochasticEvolutionIterate K r ρ).population i) =
+      (1 / (m : ℝ)) *
+        ((finiteStochasticEvolutionIterate K m ρ).population i -
+          ρ.population i) := by
+  let c : ℝ := 1 / (m : ℝ)
+  have hstep (r : ℕ) :
+      (∑ j, K.weight i j *
+        (finiteStochasticEvolutionIterate K r ρ).population j) =
+        (finiteStochasticEvolutionIterate K (r + 1) ρ).population i := by
+    simp [finiteStochasticEvolutionIterate, finiteStochasticEvolution]
+  have hfirst :
+      (∑ j, K.weight i j *
+        (c * (∑ r ∈ Finset.range m,
+          (finiteStochasticEvolutionIterate K r ρ).population j))) =
+      c * (∑ r ∈ Finset.range m,
+        (finiteStochasticEvolutionIterate K (r + 1) ρ).population i) := by
+    calc
+      (∑ j, K.weight i j *
+          (c * (∑ r ∈ Finset.range m,
+            (finiteStochasticEvolutionIterate K r ρ).population j))) =
+        c * (∑ j, K.weight i j *
+          (∑ r ∈ Finset.range m,
+            (finiteStochasticEvolutionIterate K r ρ).population j)) := by
+              apply Finset.sum_congr rfl
+              intro j hj
+              ring
+      _ = c * (∑ j, ∑ r ∈ Finset.range m,
+          K.weight i j *
+            (finiteStochasticEvolutionIterate K r ρ).population j) := by
+              congr 1
+              apply Finset.sum_congr rfl
+              intro j hj
+              rw [Finset.mul_sum]
+      _ = c * (∑ r ∈ Finset.range m, ∑ j,
+          K.weight i j *
+            (finiteStochasticEvolutionIterate K r ρ).population j) := by
+              congr 1
+              rw [Finset.sum_comm]
+      _ = c * (∑ r ∈ Finset.range m,
+          (finiteStochasticEvolutionIterate K (r + 1) ρ).population i) := by
+              congr 1
+              apply Finset.sum_congr rfl
+              intro r hr
+              exact hstep r
+  have htel (k : ℕ) :
+      (∑ r ∈ Finset.range k,
+        (finiteStochasticEvolutionIterate K (r + 1) ρ).population i) -
+      (∑ r ∈ Finset.range k,
+        (finiteStochasticEvolutionIterate K r ρ).population i) =
+      (finiteStochasticEvolutionIterate K k ρ).population i -
+        ρ.population i := by
+    induction k with
+    | zero =>
+        simp [finiteStochasticEvolutionIterate]
+    | succ k ih =>
+        rw [Finset.sum_range_succ, Finset.sum_range_succ, ih]
+        simp only [finiteStochasticEvolutionIterate]
+        ring
+  change
+    (∑ j, K.weight i j *
+        (c * (∑ r ∈ Finset.range m,
+          (finiteStochasticEvolutionIterate K r ρ).population j))) -
+      c * (∑ r ∈ Finset.range m,
+        (finiteStochasticEvolutionIterate K r ρ).population i) =
+      c * ((finiteStochasticEvolutionIterate K m ρ).population i -
+        ρ.population i)
+  rw [hfirst]
+  rw [← mul_sub]
+  rw [htel m]
+  simp [c, finiteStochasticEvolutionIterate]
+
 /-- Quantitative geometric convergence toward a given invariant state
 for a uniformly positive finite stochastic kernel.
 
