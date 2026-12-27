@@ -1,3 +1,33 @@
+## 有限 Kraus instrument のイベント補集合確率則 (2026-12-28)
+
+Added `finiteGeneralKrausInstrumentEventProbability_complement` to
+`CRPCRD/FiniteGeneralKrausInstrument.lean`. For every finite
+outcome event, the probability of its complement is exactly one
+minus the event probability. The proof combines finite event
+additivity with normalization of the sum over all outcomes.
+
+**Assumptions:** a finite multi-Kraus instrument with its built-in
+Kraus-completeness identity, a finite density input, and an arbitrary
+finite event subset of the finite outcome type. No nonempty-event,
+strict-positivity, or nonzero-probability premise is required.
+
+**Duplicate check:** exact-name search for
+`finiteGeneralKrausInstrumentEventProbability_complement` returned
+no matches. Semantic search found the complement law in the separate
+two-level diagonal POVM specialization, but no corresponding theorem
+for the general finite multi-Kraus instrument. The declaration is
+placed after the existing total-outcome probability normalization
+theorem and its finite-event additivity dependency, inside
+`namespace CRPCRD` and the existing noncomputable section, outside
+all existing proof blocks.
+
+**UNVERIFIED:** source commit
+`d88669a9253cc5f992de46937a1a9873fec2ff34` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository builds are
+pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限 Kraus instrument の event probability 包含単調性 (2026-12-28)
 
 Added `finiteGeneralKrausInstrumentEventProbability_mono` to
