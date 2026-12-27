@@ -4354,7 +4354,7 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_two_potential_linf_stabilit
     intro i
     rw [abs_mul]
     exact mul_le_mul (hpotential i) (hybound i)
-      (abs_nonneg _) hB
+      (abs_nonneg _) hδ
   have hbound :=
     finiteWeightedGraphP123Schrodinger_resolvent_abs_bound
       G c μ (δ * B) hμ hcoercive
