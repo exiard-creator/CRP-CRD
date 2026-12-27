@@ -3716,4 +3716,175 @@ theorem finiteStochasticEvolutionNonautonomousIterate_l1_perturbation_bound
                 rw [Finset.sum_range_succ]
                 ring
 
+
+
+/-- Finite-horizon perturbation stability with contraction of the
+reference nonautonomous evolution. The initial-state discrepancy is
+damped by the product of the reference kernels' one-step
+minorization factors, while time-local kernel errors accumulate
+additively.
+
+**Assumptions:** a fixed finite state space; two sequences of finite
+nonnegative column-stochastic kernels K and L; a time-dependent
+nonnegative common minorizing vector ν for each reference kernel K r,
+with mass in (0,1]; and a uniform columnwise L¹ discrepancy bound
+δ r between K r and L r. No invariant state, reversibility,
+irreducibility, or time-homogeneity is assumed. -/
+theorem finiteStochasticEvolutionNonautonomousIterate_l1_contraction_perturbation_bound
+    {n : ℕ} (K L : ℕ → FiniteStochasticKernel n)
+    (ν : ℕ → Fin n → ℝ) (δ : ℕ → ℝ)
+    (hνnonneg : ∀ r i, 0 ≤ ν r i)
+    (hminor : ∀ r i j, ν r i ≤ (K r).weight i j)
+    (hνmass_pos : ∀ r, 0 < ∑ i, ν r i)
+    (hνmass_le_one : ∀ r, ∑ i, ν r i ≤ 1)
+    (hδ : ∀ r, 0 ≤ δ r)
+    (hcolumn : ∀ r j,
+      (∑ i, |(K r).weight i j - (L r).weight i j|) ≤ δ r)
+    (ρ σ : FiniteProbabilityState n) (m : ℕ) :
+    (∑ i, |(finiteStochasticEvolutionNonautonomousIterate K m ρ).population i -
+        (finiteStochasticEvolutionNonautonomousIterate L m σ).population i|) ≤
+      (∏ r ∈ Finset.range m, (1 - ∑ i, ν r i)) *
+          (∑ j, |ρ.population j - σ.population j|) +
+        ∑ r ∈ Finset.range m, δ r := by
+  induction m with
+  | zero =>
+      simp [finiteStochasticEvolutionNonautonomousIterate]
+  | succ m ih =>
+      let τ := finiteStochasticEvolutionNonautonomousIterate K m ρ
+      let υ := finiteStochasticEvolutionNonautonomousIterate L m σ
+      have hzero : ∑ j, (τ.population j - υ.population j) = 0 := by
+        rw [Finset.sum_sub_distrib, τ.total_one, υ.total_one]
+        ring
+      have hτi (i : Fin n) :
+          (∑ j, (K m).weight i j * τ.population j) =
+            (finiteStochasticEvolution (K m) τ).population i := rfl
+      have hυi (i : Fin n) :
+          (∑ j, (K m).weight i j * υ.population j) =
+            (finiteStochasticEvolution (K m) υ).population i := rfl
+      have hcontract :=
+        finiteStochasticKernel_l1_zeroMass_strict_contraction_of_common_minorization
+          (K m) (ν m) (hνnonneg m) (hminor m)
+          (hνmass_pos m) (hνmass_le_one m)
+          (fun j => τ.population j - υ.population j) hzero
+      have heq :
+          (∑ i, |∑ j, (K m).weight i j *
+              (τ.population j - υ.population j)|) =
+            ∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+              (finiteStochasticEvolution (K m) υ).population i| := by
+        calc
+          (∑ i, |∑ j, (K m).weight i j *
+              (τ.population j - υ.population j)|) =
+              ∑ i, |(∑ j, (K m).weight i j * τ.population j) -
+                (∑ j, (K m).weight i j * υ.population j)| := by
+                  apply Finset.sum_congr rfl
+                  intro i _
+                  congr 1
+                  rw [← Finset.sum_sub_distrib]
+                  apply Finset.sum_congr rfl
+                  intro j _
+                  ring
+          _ = ∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+                (finiteStochasticEvolution (K m) υ).population i| := by
+                apply Finset.sum_congr rfl
+                intro i _
+                rw [hτi i, hυi i]
+      rw [heq] at hcontract
+      have hq : 0 ≤ 1 - ∑ i, ν m i :=
+        sub_nonneg.mpr (hνmass_le_one m)
+      have hqle : 1 - ∑ i, ν m i ≤ 1 := by
+        linarith [hνmass_pos m]
+      have hweighted :
+          (∑ j, υ.population j *
+            (∑ i, |(K m).weight i j - (L m).weight i j|)) ≤ δ m := by
+        calc
+          (∑ j, υ.population j *
+              (∑ i, |(K m).weight i j - (L m).weight i j|)) ≤
+              ∑ j, υ.population j * δ m := by
+                apply Finset.sum_le_sum
+                intro j _
+                exact mul_le_mul_of_nonneg_left
+                  (hcolumn m j) (υ.nonneg j)
+          _ = δ m := by
+                rw [← Finset.sum_mul, υ.total_one]
+                ring
+      have hperturb :=
+        finiteStochasticEvolution_l1_perturbation_bound
+          (K m) (L m) υ υ
+      have hsecond :
+          (∑ i, |(finiteStochasticEvolution (K m) υ).population i -
+              (finiteStochasticEvolution (L m) υ).population i|) ≤ δ m := by
+        calc
+          (∑ i, |(finiteStochasticEvolution (K m) υ).population i -
+              (finiteStochasticEvolution (L m) υ).population i|) ≤
+              (∑ j, |υ.population j - υ.population j|) +
+                ∑ j, υ.population j *
+                  (∑ i, |(K m).weight i j - (L m).weight i j|) :=
+            hperturb
+          _ ≤ δ m := by
+            simpa using hweighted
+      have htriangle :
+          (∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+              (finiteStochasticEvolution (L m) υ).population i|) ≤
+            (∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+              (finiteStochasticEvolution (K m) υ).population i|) +
+            (∑ i, |(finiteStochasticEvolution (K m) υ).population i -
+              (finiteStochasticEvolution (L m) υ).population i|) := by
+        apply Finset.sum_le_sum
+        intro i _
+        exact abs_sub_le _ _ _
+      have hfirst :
+          (∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+              (finiteStochasticEvolution (K m) υ).population i|) ≤
+            (1 - ∑ i, ν m i) * (∑ j, |τ.population j - υ.population j|) :=
+        hcontract
+      have hsum_nonneg :
+          0 ≤ ∑ r ∈ Finset.range m, δ r :=
+        Finset.sum_nonneg fun r _ => hδ r
+      have hinitial_nonneg :
+          0 ≤ ∑ j, |ρ.population j - σ.population j| :=
+        Finset.sum_nonneg fun j _ => abs_nonneg _
+      have hscaled :
+          (1 - ∑ i, ν m i) *
+              ((∏ r ∈ Finset.range m, (1 - ∑ i, ν r i)) *
+                (∑ j, |ρ.population j - σ.population j|) +
+                ∑ r ∈ Finset.range m, δ r) ≤
+            (∏ r ∈ Finset.range (m + 1), (1 - ∑ i, ν r i)) *
+                (∑ j, |ρ.population j - σ.population j|) +
+              ∑ r ∈ Finset.range m, δ r := by
+        rw [Finset.prod_range_succ]
+        have hprod_nonneg :
+            0 ≤ ∏ r ∈ Finset.range m, (1 - ∑ i, ν r i) :=
+          Finset.prod_nonneg fun r hr =>
+            Finset.prod_nonneg fun _ _ =>
+              sub_nonneg.mpr (hνmass_le_one r)
+        nlinarith [mul_nonneg (sub_nonneg.mpr (hνmass_le_one m)) hsum_nonneg,
+          mul_nonneg (sub_nonneg.mpr (hνmass_le_one m))
+            (mul_nonneg hprod_nonneg hinitial_nonneg)]
+      change
+        (∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+            (finiteStochasticEvolution (L m) υ).population i|) ≤
+          (∏ r ∈ Finset.range (m + 1), (1 - ∑ i, ν r i)) *
+              (∑ j, |ρ.population j - σ.population j|) +
+            ∑ r ∈ Finset.range (m + 1), δ r
+      calc
+        (∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+            (finiteStochasticEvolution (L m) υ).population i|) ≤
+            (1 - ∑ i, ν m i) * (∑ j, |τ.population j - υ.population j|) +
+              δ m := by
+                exact le_trans htriangle (add_le_add hfirst hsecond)
+        _ ≤
+            (1 - ∑ i, ν m i) *
+              ((∏ r ∈ Finset.range m, (1 - ∑ i, ν r i)) *
+                (∑ j, |ρ.population j - σ.population j|) +
+                ∑ r ∈ Finset.range m, δ r) + δ m := by
+                apply add_le_add_right
+                exact mul_le_mul_of_nonneg_left ih hq
+        _ ≤
+            (∏ r ∈ Finset.range (m + 1), (1 - ∑ i, ν r i)) *
+                (∑ j, |ρ.population j - σ.population j|) +
+              ∑ r ∈ Finset.range m, δ r + δ m := by
+                exact add_le_add_right hscaled _
+        _ = _ := by
+              rw [Finset.sum_range_succ]
+
 end CRPCRD.Omnidirectional
