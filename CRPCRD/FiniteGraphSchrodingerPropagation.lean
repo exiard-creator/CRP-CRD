@@ -4616,8 +4616,6 @@ theorem finiteWeightedGraphP123Schrodinger_greenKernel_four_layer_composition
     _ = (d - c) * (∑ m, ∑ l, ∑ k,
           outer j m * greenE m l * greenD l k * greenC k i) := by
           congr 1
-          apply Finset.sum_congr rfl
-          intro m hm
           rw [Finset.mul_sum]
           apply Finset.sum_congr rfl
           intro m hm
