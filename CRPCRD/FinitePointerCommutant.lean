@@ -357,7 +357,7 @@ theorem finitePointerMatrix_commutes_with_right_inverse
     (hcomm : P * H = H * P)
     (hright : H * R = 1) :
     P * R = R * P := by
-  have hleft : R * H = 1 := (mul_eq_one_comm).mp hright
+  have hleft : R * H = 1 := Matrix.mul_eq_one_comm.mp hright
   exact finitePointerMatrix_commutes_with_two_sided_inverse
     P H R hcomm hright hleft
 
