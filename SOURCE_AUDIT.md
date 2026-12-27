@@ -8955,6 +8955,7 @@ This formalizes invariance for the concrete finite even-qubit componentwise acti
 2. **§16 有限次元テンソル積・射影・CHSH の補完**
    - Theorem 16.1 の代数テンソル積の普遍性、純テンソル上の内積因子化、線形拡張の一意性は既存有限座標形式化がある。有限次元での座標同値・基底独立性を補強できる。
    - Proposition 16.3 の有限個の直交射影について、積が零であることと像の直交性、射影和の Pythagoras 恒等式を一般有限行列で補完できる。
+   - **今回追加（未検証）：** `FiniteProjectorRangeOrthogonality.lean` の `finiteCoordinateProjector_finite_coarse_graining_comp_member` は、有限個の自己共役冪等射影が相異なる添字間で積ゼロを満たすとき、選択部分族の和射影が各選択射影を合成でそのまま保持することを示す。有限添字・有限複素座標、相互直交、選択添字の所属を仮定し、完全性・状態正規化は不要。コード commit `59662c5`。Muse の Lean ビルド確認待ち。
    - Theorem 16.7 の一般量子 CHSH 上界は、まず有限次元複素行列で自己共役 involution、作用素ノルム、交換子ノルムを接続する。現行の一般 C*-代数証明とは区別し、有限行列の具体スペクトル・ノルム証明を独立に行う。
 
 3. **§8 有限一般測定の残り**
