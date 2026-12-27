@@ -571,8 +571,6 @@ theorem finiteMultiviewRayInformation_positiveDefinite
         ((normSq3_eq_zero_iff _).mp hz)
     exact lt_of_le_of_ne (multiview_normSq3_nonneg _) (Ne.symm hnorm)
 
-/-- The visibility-weighted information quadratic is the sum of
-transverse precision energies. -/
 /-- Exact geometric criterion for nondegeneracy of the ordinary
 finite multiview information operator. Its quadratic form is strictly
 positive on every nonzero displacement if and only if every such
@@ -602,7 +600,7 @@ theorem finiteMultiviewRayInformation_positiveDefinite_iff_coverage
             finiteRayTransverseProjection (D.direction q) e = 0 := by
           by_contra hne
           exact hnone ⟨q, hw, hne⟩
-        simp [htransverse]
+        simp [htransverse, normSq3, dot3]
       · have hweight : D.weight q = 0 :=
           le_antisymm (le_of_not_gt hw) (D.weight_nonneg q)
         simp [hweight]
@@ -612,6 +610,8 @@ theorem finiteMultiviewRayInformation_positiveDefinite_iff_coverage
   · intro hcoverage
     exact finiteMultiviewRayInformation_positiveDefinite D hcoverage
 
+/-- The visibility-weighted information quadratic is the sum of
+transverse precision energies. -/
 theorem finiteVisibilityRayInformation_quadratic
     {n : ℕ} (D : FiniteVisibilityWeightedRayData n) (e : Vec3) :
     dot3 (finiteVisibilityRayInformation D e) e =
