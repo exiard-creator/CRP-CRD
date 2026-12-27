@@ -14111,3 +14111,32 @@ positive-semidefinite preservation theorem it complements.
 `ceb2c43075eebee18c4b361204f191d14a239372` is pushed to `main`.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
 builds are pending. No local build or GitHub Actions were run.
+
+
+## 三 fragment joint diagonal marginal の有限周辺化整合性 (2026-12-27)
+
+Added `finiteSpectrumBroadcastGlobalMatrix_threeFragmentJointDiagonal_marginalize` to `CRPCRD/FinitePointerSpectrumBroadcast.lean`.
+Summing the three-fragment joint diagonal marginal over the third
+fragment's local coordinate recovers exactly the existing
+two-fragment joint diagonal marginal. The proof uses the finite
+three-fragment factorization and the trace-one condition of the
+third fragment's conditional density matrix.
+
+**Assumptions:** finite branch, fragment, and local-coordinate types;
+three pairwise distinct retained fragment labels; and the existing
+trace-one conditional finite density matrices. No purity,
+rank-one-support, or support-projector completeness assumption is
+required. This is a finite discrete marginal-consistency identity.
+
+**Duplicate check:** inspected the complete current
+`FinitePointerSpectrumBroadcast.lean`, grepped for the exact
+proposed theorem name (no occurrence), and searched GitHub for the
+exact name (no results). The existing two- and three-fragment joint
+diagonal formulae give the separate marginals but do not state this
+explicit marginalization identity. The new theorem is inside
+`namespace CRPCRD`, after both formulae it uses.
+
+**UNVERIFIED:** code commit `a9ebeba69684192ae32ed462520e510b72449aa2` is pushed to
+`main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and
+full-repository builds are pending. No local build or GitHub Actions
+were run.
