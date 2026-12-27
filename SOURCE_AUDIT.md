@@ -9977,6 +9977,35 @@ kernel, while `finiteStochasticKernel_l1_operator_bound` treats a
 single kernel acting on a signed vector; neither bounds simultaneous
 changes in both the kernel and input probability state.
 
-**UNVERIFIED:** code commit `e78ec72` and this audit entry are
+**VERIFIED:** Muse confirmed commit `7222ad8` passed
+`CRPCRD.FiniteStochasticEvolution` with exit 0 and zero errors,
+and the full repository build succeeded.
+
+## 有限重み付きグラフ Schrödinger resolvent の二つの shift に対する Green 恒等式 (2026-12-27)
+
+Added `finiteWeightedGraphP123Schrodinger_resolvent_two_shift_pairing`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For solutions
+of the same finite weighted-graph Schrödinger operator with distinct
+real shifts c and d, it gives the exact identity
+`⟪y,f⟫ = ⟪x,g⟫ + (c-d)⟪y,x⟫`. This extends the existing
+same-shift Green reciprocity to two different shifts and exposes the
+precise correction term rather than merely asserting symmetry.
+
+**Assumptions:** finite symmetric nonnegative weighted graph; fixed
+real on-site potential; arbitrary real shifts c and d; and arbitrary
+real sources and solutions satisfying the two displayed resolvent
+equations. No positivity, connectedness, invertibility, or separate
+existence assumption is required. The result is finite-dimensional
+and algebraic; it makes no continuum or infinite-dimensional claim.
+
+**Duplicate check:** searched the exact declaration name and semantic
+variants for a two-shift finite weighted-graph Schrödinger resolvent
+pairing / distinct-shift Green identity. No equivalent declaration
+was found. The existing
+`finiteWeightedGraphP123Schrodinger_resolvent_reciprocity`
+covers only a common shift and therefore has no shift-difference
+correction term.
+
+**UNVERIFIED:** code commit `0255f6d` and this audit entry are
 pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 build is
 pending. No local build or GitHub Actions were run.
