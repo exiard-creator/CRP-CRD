@@ -1,3 +1,40 @@
+## 不完全な有限 projective Lüders channel の trace 公式 (2026-12-27)
+
+Added
+`finiteProjectiveLudersChannel_trace_eq_total_projector_pairing`
+to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It gives the exact
+trace of the channel output for an arbitrary input and an
+incomplete projector family:
+`trace(Λ(A)) = trace((∑ k, P k) * A)`.
+Consequently, the trace defect is determined by the failure of the
+projector sum to equal the identity. This is stronger than the
+existing trace-preservation theorem in that it identifies the
+trace for incomplete families, rather than assuming completeness
+and concluding trace preservation.
+
+**Assumptions:** finite outcome and coordinate types; each
+projector is self-adjoint and idempotent. Pairwise orthogonality
+and completeness are not assumed. The input matrix is arbitrary;
+no positivity, Hermiticity, or trace normalization is assumed.
+
+**Duplicate check:** inspected the complete current
+`FiniteGeneralMixedInstrument.lean` and confirmed the exact
+proposed declaration name was absent. GitHub exact-name search
+returned no match. Semantic searches for the trace formula of an
+incomplete finite Lüders channel found no theorem stating this
+identity. The existing
+`finiteProjectiveLudersChannel_trace_preserving` assumes
+completeness and proves only trace preservation; the new formula
+works without completeness or pairwise orthogonality. It is placed
+inside `namespace CRPCRD`, after the channel definition and before
+the completeness-based trace-preservation result.
+
+**UNVERIFIED:** code commit `60b17d5` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
 ## 不完全な有限 projective Lüders channel の像の可換性 (2026-12-27)
 
 Added
