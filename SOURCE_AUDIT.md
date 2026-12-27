@@ -1,3 +1,36 @@
+## Sequential finite Kraus instrument joint-event effect coarse-graining (2026-12-27)
+
+Added
+`finiteGeneralKrausInstrumentCompose_effect_joint_coarse_graining`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. For arbitrary
+finite event sets in both outcome spaces, the effect of the joint
+event in the sequential composite equals the sum, over first-stage
+event outcomes, of the first-stage selective Heisenberg pullback
+of the second-stage event effect. This is a two-sided
+coarse-graining law and retains both event restrictions; it is
+stronger than either full-outcome marginal identity.
+
+**Assumptions:** two finite Kraus instruments with finite system,
+outcome, and Kraus-index types and their existing completeness
+identities; arbitrary finite subsets of both outcome types. No
+input state, positivity, or nonzero-probability assumption is
+required.
+
+**Duplicate check:** repository exact-name search and semantic
+search for sequential Kraus joint-event effect coarse-graining
+returned no matches. The proof combines
+`finiteGeneralKrausInstrumentCompose_effect` with finite
+linearity of the selective Heisenberg map. It is placed inside
+`namespace CRPCRD`, after all referenced declarations and outside
+existing proof blocks.
+
+**UNVERIFIED:** implementation commit
+`e45c7149a095091e763e92a0593378993198aba8` is pushed to `main`.
+Muse's target-module and full-repository Lean 4.19.0 / Mathlib 4.19.0
+builds are pending. No GitHub Actions were run.
+
+---
+
 ## Sequential finite Kraus instrument effects obey first-outcome marginalization (2026-12-27)
 
 Added `finiteGeneralKrausInstrumentCompose_effect_first_marginal`
@@ -24,10 +57,10 @@ inside `namespace CRPCRD`, after the composition-effect theorem
 and the nonselective Heisenberg-map definition it uses. It is
 outside all existing proof blocks.
 
-**UNVERIFIED:** implementation commit
-`c7ff4d68047b735783e5fa3672d5e15e4ccbae67` is pushed to `main`.
-Muse's target-module and full-repository Lean 4.19.0 / Mathlib 4.19.0
-builds are pending. No GitHub Actions were run.
+**VERIFIED:** Muse confirmed audit commit `329b740`: the target
+module `CRPCRD.FiniteGeneralKrausInstrument` exited 0 with zero
+errors, and the full repository build succeeded. No GitHub Actions
+were run.
 
 ---
 
