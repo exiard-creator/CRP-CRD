@@ -2399,6 +2399,62 @@ theorem finiteStochasticKernel_invariantProbability_edge_mass_lower_bound
   exact hle
 
 
+/-- Every positive-mass state of a finite invariant probability
+has at least one positive-mass predecessor connected to it by a
+positive transition. Thus the directed positive-transition graph
+induced on the support of an invariant probability has no vertex
+without an incoming edge.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+Fin n; an invariant probability state; and a target coordinate with
+strictly positive invariant mass. No irreducibility, reversibility,
+aperiodicity, or global positivity assumption is required. This is
+a finite discrete-time support statement. -/
+theorem finiteStochasticKernel_invariantProbability_positive_has_positive_predecessor
+    {n : ℕ} (K : FiniteStochasticKernel n)
+    (ρ : FiniteProbabilityState n)
+    (hρ : finiteStochasticEvolution K ρ = ρ)
+    (b : Fin n) (hb : 0 < ρ.population b) :
+    ∃ a : Fin n,
+      0 < ρ.population a ∧ 0 < K.weight b a := by
+  have hfixed :
+      (∑ a, K.weight b a * ρ.population a) =
+        ρ.population b := by
+    have h := congrArg
+      (fun s : FiniteProbabilityState n => s.population b) hρ
+    simpa only [finiteStochasticEvolution] using h
+  have hexists :
+      ∃ a : Fin n, 0 < K.weight b a * ρ.population a := by
+    by_contra hnone
+    push_neg at hnone
+    have hzero : ∀ a : Fin n,
+        K.weight b a * ρ.population a = 0 := by
+      intro a
+      exact le_antisymm (hnone a)
+        (mul_nonneg (K.weight_nonneg b a) (ρ.nonneg a))
+    have hsum :
+        (∑ a, K.weight b a * ρ.population a) = 0 := by
+      simp [hzero]
+    rw [hfixed] at hsum
+    linarith
+  obtain ⟨a, hprod⟩ := hexists
+  have ha : 0 < ρ.population a := by
+    by_contra h
+    have hle : ρ.population a ≤ 0 := le_of_not_gt h
+    have hzero : ρ.population a = 0 :=
+      le_antisymm hle (ρ.nonneg a)
+    rw [hzero] at hprod
+    norm_num at hprod
+  have hweight : 0 < K.weight b a := by
+    by_contra h
+    have hle : K.weight b a ≤ 0 := le_of_not_gt h
+    have hzero : K.weight b a = 0 :=
+      le_antisymm hle (K.weight_nonneg b a)
+    rw [hzero] at hprod
+    norm_num at hprod
+  exact ⟨a, ha, hweight⟩
+
+
 /-- Stationary probability mass is conserved on every finite subset
 under one application of a column-stochastic kernel. The mass currently
 in S equals the total incoming mass from all source states, weighted
