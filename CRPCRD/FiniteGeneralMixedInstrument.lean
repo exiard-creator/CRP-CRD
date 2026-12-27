@@ -1139,6 +1139,43 @@ theorem finiteProjectiveLudersChannel_output_commutes_with_projectors
     · simp
   exact hleft.trans hright.symm
 
+/-- Sequential composition of finite Lüders-form Kraus maps with
+different outcome types. The first and second instruments may have
+unrelated finite outcome spaces; their composite is represented by
+the product-indexed family of ordered operator products.
+
+**Assumptions:** finite outcome types κ and λ and a finite coordinate
+type ι; arbitrary complex operator families P and Q and arbitrary
+input matrix A. No self-adjointness, idempotence, orthogonality,
+completeness, positivity, or trace-normalization assumption is needed.
+-/
+theorem finiteProjectiveLudersChannel_compose_eq_product_family_distinct_indices
+    {κ λ ι : Type*} [Fintype κ] [Fintype λ] [Fintype ι]
+    (P : κ → Matrix ι ι ℂ) (Q : λ → Matrix ι ι ℂ)
+    (A : Matrix ι ι ℂ) :
+    finiteProjectiveLudersChannel P
+        (finiteProjectiveLudersChannel Q A) =
+      finiteProjectiveLudersChannel
+        (fun kl : κ × λ => P kl.1 * Q kl.2) A := by
+  classical
+  unfold finiteProjectiveLudersChannel
+  simp_rw [Matrix.conjTranspose_mul]
+  calc
+    (∑ k, P k * (∑ l, Q l * A * (Q l)ᴴ) * (P k)ᴴ) =
+        ∑ k, ∑ l,
+          (P k * Q l) * A * ((Q l)ᴴ * (P k)ᴴ) := by
+      apply Finset.sum_congr rfl
+      intro k hk
+      rw [Matrix.mul_sum, Finset.sum_mul]
+      apply Finset.sum_congr rfl
+      intro l hl
+      simp only [Matrix.mul_assoc]
+    _ = ∑ kl : κ × λ,
+          (P kl.1 * Q kl.2) * A *
+            ((Q kl.2)ᴴ * (P kl.1)ᴴ) := by
+      rw [Fintype.sum_prod_type]
+
+
 end
 
 
