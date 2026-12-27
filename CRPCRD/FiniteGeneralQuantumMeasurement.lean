@@ -557,6 +557,87 @@ theorem finiteGeneralPOVM_eventEffect_complement_positive
   rw [← hEq]
   exact finiteGeneralPOVM_eventEffect_positive M Sᶜ
 
+
+/-- Package an arbitrary coarse-grained POVM event as a single
+finite Hermitian effect. Both positivity and positivity of the
+complement are inherited from the event and its complementary event. -/
+def finiteGeneralPOVMEventEffectAsEffect
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ) (S : Finset κ) :
+    FiniteHermitianEffect ι where
+  toMatrix := finiteGeneralPOVMEventEffect M S
+  positive := finiteGeneralPOVM_eventEffect_positive M S
+  complement_positive :=
+    finiteGeneralPOVM_eventEffect_complement_positive M S
+
+/-- The quadratic readout of the event effect is exactly the sum
+of the original POVM outcome probabilities in that event. -/
+theorem finiteGeneralPOVMEventReadout_eq_effectReadout
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ) (S : Finset κ) (ψ : ι → ℂ) :
+    finiteHermitianEffectReadout
+        (finiteGeneralPOVMEventEffectAsEffect M S) ψ =
+      finiteGeneralPOVMEventReadout M S ψ := by
+  classical
+  have hvec :
+      finiteGeneralPOVMEventEffect M S *ᵥ ψ =
+        ∑ k ∈ S, M.effects k *ᵥ ψ := by
+    ext i
+    simp only [finiteGeneralPOVMEventEffect, Matrix.mulVec, dotProduct,
+      Matrix.sum_apply, Finset.sum_apply]
+    change
+      (∑ x : ι, (∑ k ∈ S, M.effects k i x) * ψ x) =
+        ∑ k ∈ S, ∑ x : ι, M.effects k i x * ψ x
+    calc
+      (∑ x : ι, (∑ k ∈ S, M.effects k i x) * ψ x) =
+          ∑ x : ι, ∑ k ∈ S, M.effects k i x * ψ x := by
+        apply Finset.sum_congr rfl
+        intro x hx
+        rw [Finset.sum_mul]
+      _ = ∑ k ∈ S, ∑ x : ι, M.effects k i x * ψ x := by
+        rw [Finset.sum_comm]
+  have hdot :
+      dotProduct (star ψ) (∑ k ∈ S, M.effects k *ᵥ ψ) =
+        ∑ k ∈ S, dotProduct (star ψ) (M.effects k *ᵥ ψ) := by
+    simp only [dotProduct, Finset.sum_apply]
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro k hk
+    rw [Finset.mul_sum]
+  change
+    Complex.re (dotProduct (star ψ)
+      (finiteGeneralPOVMEventEffect M S *ᵥ ψ)) =
+      ∑ k ∈ S, Complex.re
+        (dotProduct (star ψ) (M.effects k *ᵥ ψ))
+  rw [hvec, hdot, Complex.re_sum]
+
+/-- The square-root Kraus operator for a coarse-grained event. -/
+def finiteGeneralPOVMEventKraus
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ) (S : Finset κ) :
+    Matrix ι ι ℂ :=
+  (finiteGeneralPOVMEventEffectAsEffect M S).positive.sqrt
+
+/-- The norm-square of the event Kraus amplitude equals the total
+probability of the original outcomes in the event. Thus coarse
+graining outcomes before taking the square root preserves the
+event's probability as a single effective branch. -/
+theorem finiteGeneralPOVMEventKraus_readout
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ) (S : Finset κ) (ψ : ι → ℂ) :
+    Complex.re (dotProduct
+      (star (finiteGeneralPOVMEventKraus M S *ᵥ ψ))
+      (finiteGeneralPOVMEventKraus M S *ᵥ ψ)) =
+      finiteGeneralPOVMEventReadout M S ψ := by
+  let E := finiteGeneralPOVMEventEffectAsEffect M S
+  have hread := finiteGeneralPOVMEventReadout_eq_effectReadout M S ψ
+  unfold finiteGeneralPOVMEventKraus
+  rw [Matrix.star_mulVec, ← Matrix.dotProduct_mulVec,
+    Matrix.mulVec_mulVec]
+  rw [E.positive.posSemidef_sqrt.isHermitian.eq,
+    E.positive.sqrt_mul_self]
+  exact hread
+
 end
 
 end CRPCRD
