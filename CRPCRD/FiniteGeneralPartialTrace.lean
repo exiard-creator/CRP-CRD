@@ -882,6 +882,47 @@ theorem finiteGeneralPartialTraceRight_discardedKraus_effect
                 Matrix.sum_apply, hab]
           rw [hlift_sum]
 
+/-- Sequential finite Kraus operations on the retained and discarded
+factors combine into a single reduced-state formula. The discarded
+operation may be trace decreasing; its Kraus effect is inserted on
+the right before taking the partial trace, while the retained Kraus
+operation acts on the resulting reduced matrix.
+
+**Assumptions:** finite retained, discarded, and both Kraus-index
+types; arbitrary complex Kraus matrices on each factor; and an
+arbitrary complex joint matrix. Neither Kraus family is assumed
+complete, and no positivity, Hermiticity, or normalization premise
+is imposed. -/
+theorem finiteGeneralPartialTraceRight_bipartiteKraus_compose
+    {E F : Type*} [Fintype E] [DecidableEq E]
+    [Fintype F] [DecidableEq F]
+    (K : E → Matrix A A ℂ)
+    (V : F → Matrix D D ℂ)
+    (M : Matrix (A × D) (A × D) ℂ) :
+    finiteGeneralPartialTraceRight
+      (∑ e, finiteGeneralPartialTraceRight_lift (A := A) (D := D) (K e) *
+        (∑ f, finiteGeneralPartialTraceRight_discardedLift
+          (A := A) (D := D) (V f) * M *
+          (finiteGeneralPartialTraceRight_discardedLift
+            (A := A) (D := D) (V f))ᴴ) *
+        (finiteGeneralPartialTraceRight_lift (A := A) (D := D) (K e))ᴴ) =
+      ∑ e, K e *
+        finiteGeneralPartialTraceRight
+          (M * finiteGeneralPartialTraceRight_discardedLift
+            (A := A) (D := D) (∑ f, (V f)ᴴ * V f)) *
+        (K e)ᴴ := by
+  have hret := finiteGeneralPartialTraceRight_retainedKraus_intertwines
+    (A := A) (D := D) K
+    (∑ f, finiteGeneralPartialTraceRight_discardedLift
+      (A := A) (D := D) (V f) * M *
+      (finiteGeneralPartialTraceRight_discardedLift
+        (A := A) (D := D) (V f))ᴴ)
+  have hdisc := finiteGeneralPartialTraceRight_discardedKraus_effect
+    (A := A) (D := D) V M
+  rw [hdisc] at hret
+  exact hret
+
+
 
 end
 
