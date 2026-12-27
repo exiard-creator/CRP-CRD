@@ -1,4 +1,33 @@
 
+## 破棄部分系に対する有限 Kraus 操作の逐次合成則 (2026-12-27)
+
+Added `finiteGeneralPartialTraceRight_discardedKraus_sequential_compose`
+to `CRPCRD/FiniteGeneralPartialTrace.lean`. Two successive Kraus
+operations on the discarded factor reduce to one finite Kraus family
+whose operators are the pairwise products `W j * V i`, preserving
+the order of application. The identity remains valid for
+trace-decreasing operations and arbitrary joint matrices.
+
+**Assumptions:** finite retained/discarded coordinate types and
+finite Kraus-index types; arbitrary complex Kraus matrices for both
+stages and an arbitrary complex joint matrix. No completeness,
+positivity, Hermiticity, or normalization premise is assumed.
+
+**Duplicate check:** exact-name and semantic repository searches
+found no matching sequential discarded-factor Kraus/partial-trace
+composition theorem. The proof uses the established
+`finiteGeneralPartialTraceRight_discardedKraus_effect` formula
+for each stage and for the combined family. The declaration is
+inside `namespace CRPCRD`, after all referenced declarations,
+and outside existing proof blocks.
+
+**UNVERIFIED:** pushed to main; Muse's Lean 4.19.0 / Mathlib 4.19.0
+target-module and full-repository builds are pending. No GitHub
+Actions were run.
+
+---
+
+
 ## Retained/discarded 両部分系に作用する有限 Kraus 操作の合成則 (2026-12-27)
 
 Added `finiteGeneralPartialTraceRight_bipartiteKraus_compose` to
