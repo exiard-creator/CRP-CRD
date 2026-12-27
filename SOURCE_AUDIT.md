@@ -27,8 +27,9 @@ the image-to-commutant direction under strictly weaker assumptions.
 The declaration is inside `namespace CRPCRD`, after the channel
 definition and the algebraic projector results it uses.
 
-**UNVERIFIED:** implementation commits `5beb0f1` and
-`dfb07e2` are pushed to `main`. Muse's Lean 4.19.0 /
+**UNVERIFIED:** implementation commits `5beb0f1`,
+`dfb07e2`, and final placement correction `5452606` are pushed
+to `main`. Muse's Lean 4.19.0 /
 Mathlib 4.19.0 module and full repository builds are pending.
 No local build or GitHub Actions were run.
 
