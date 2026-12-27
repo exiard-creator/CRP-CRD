@@ -16684,6 +16684,37 @@ law. The declaration is appended after that dependency, inside
 `namespace CRPCRD` and the existing noncomputable section, outside
 all existing proof blocks.
 
-**UNVERIFIED:** source commit `c5d0fd109996256daa7a240140dfb89fa4a33c9b`
+**VERIFIED:** Muse confirmed that audit commit `e7313d0` builds successfully: target module `CRPCRD.FiniteGeneralPartialTrace` exited 0 with zero errors, and the full-repository build succeeded. The tested source includes implementation commit `c5d0fd109996256daa7a240140dfb89fa4a33c9b`. No GitHub Actions were run.
+
+
+---
+
+## 有限 discarded-Kraus 効果の六段階重み付き合成則 (2026-12-28)
+
+Added `finiteGeneralPartialTraceRight_discardedKraus_six_stage_weighted_compose`
+to `CRPCRD/FiniteGeneralPartialTrace.lean`. Six chronological
+finite Kraus families V, W, U, X, Y, Z flatten to the composite
+operator Z * (Y * (X * (U * (W * V)))); the theorem gives the
+corresponding nested Heisenberg pullback for an arbitrary observable
+T. This is an observable-level composition identity for arbitrary,
+potentially non-trace-preserving Kraus families.
+
+**Assumptions:** finite discarded coordinate type and finite index
+types E, F, G, H, I, J; arbitrary complex Kraus matrices V, W, U,
+X, Y, Z; and arbitrary complex observable T. No completeness,
+positivity, Hermiticity, invertibility, or normalization assumptions
+are imposed.
+
+**Duplicate check:** exact-name searches for the six-stage theorem
+returned no matches. Semantic search did not find a six-stage
+weighted discarded-Kraus composition identity. The proof groups
+the final three stages into one finite composite family, applies the
+existing four-stage weighted composition theorem, and expands the
+three-stage weighted composition using its existing theorem. The
+declaration is appended inside `namespace CRPCRD` and the existing
+noncomputable section, after all referenced dependencies and outside
+all existing proof blocks.
+
+**UNVERIFIED:** source commit `6bb459c83abd20bdbdbcaa3a90e4dcc34a113362`
 is pushed to `main`. Muse's Lean 4.19.0 target-module and
 full-repository builds are pending. No GitHub Actions were run.
