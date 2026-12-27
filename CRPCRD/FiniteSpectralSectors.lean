@@ -1911,3 +1911,38 @@ theorem finiteDiagonalSchrodingerEvolution_hasDerivAt
 
 
 end CRPCRD.Omnidirectional
+
+
+
+/-- Additive-time composition law for the finite diagonal
+Schrödinger evolution. Evolving an arbitrary amplitude family by
+complex time w and then by complex time z is exactly one evolution
+by z + w. Thus the diagonal evolution is a representation of the
+additive complex-time parameter, coordinate by coordinate.
+
+**Assumptions:** a finite coordinate type, arbitrary real spectral
+values, arbitrary complex initial amplitudes, and arbitrary complex
+times z and w. No spectral positivity, nonzero-mode, or
+normalization assumption is required. -/
+theorem finiteDiagonalSchrodingerEvolution_add
+    {n : ℕ} (z w : ℂ) (eigenvalue : Fin n → ℝ)
+    (f : Fin n → ℂ) :
+    finiteDiagonalSchrodingerEvolution z eigenvalue
+        (finiteDiagonalSchrodingerEvolution w eigenvalue f) =
+      finiteDiagonalSchrodingerEvolution (z + w) eigenvalue f := by
+  funext i
+  simp only [finiteDiagonalSchrodingerEvolution]
+  calc
+    Complex.exp (z * (-Complex.I * (eigenvalue i : ℂ))) *
+        (Complex.exp (w * (-Complex.I * (eigenvalue i : ℂ))) * f i) =
+      (Complex.exp (z * (-Complex.I * (eigenvalue i : ℂ))) *
+        Complex.exp (w * (-Complex.I * (eigenvalue i : ℂ)))) * f i := by
+          ring
+    _ = Complex.exp
+        (z * (-Complex.I * (eigenvalue i : ℂ)) +
+          w * (-Complex.I * (eigenvalue i : ℂ))) * f i := by
+          rw [← Complex.exp_add]
+    _ = Complex.exp
+        ((z + w) * (-Complex.I * (eigenvalue i : ℂ))) * f i := by
+          congr 1
+          ring
