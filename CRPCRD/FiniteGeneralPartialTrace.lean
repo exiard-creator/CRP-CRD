@@ -250,6 +250,48 @@ theorem finiteGeneralPartialTraceRight_reindex
   exact Equiv.sum_comp e.symm (fun z : D => M (a, z) (b, z))
 
 
+/-- Lift an operator on the discarded factor to the tensor product
+by acting trivially on the retained factor. -/
+def finiteGeneralPartialTraceRight_discardedLift
+    (U : Matrix D D ℂ) : Matrix (A × D) (A × D) ℂ :=
+  fun p q => if p.1 = q.1 then U p.2 q.2 else 0
+
+/-- A unitary change of coordinates on the discarded subsystem does not
+change the partial trace. This is stronger than invariance under a
+permutation of discarded coordinates: arbitrary finite unitary mixing
+of those coordinates is allowed.
+
+**Assumptions:** finite retained and discarded coordinate types, an
+arbitrary joint complex matrix, and a discarded-factor matrix U
+satisfying Uᴴ * U = 1. No positivity, Hermiticity, or normalization
+assumption is imposed on the joint matrix. -/
+theorem finiteGeneralPartialTraceRight_discardedUnitary_invariant
+    (U : Matrix D D ℂ) (M : Matrix (A × D) (A × D) ℂ)
+    (hU : Uᴴ * U = 1) :
+    finiteGeneralPartialTraceRight
+        (finiteGeneralPartialTraceRight_discardedLift U * M *
+          (finiteGeneralPartialTraceRight_discardedLift U)ᴴ) =
+      finiteGeneralPartialTraceRight M := by
+  have hcol (u v : D) :
+      (∑ z : D, U z u * star (U z v)) =
+        if u = v then 1 else 0 := by
+    have h := congrArg (fun X : Matrix D D ℂ => X v u) hU
+    simpa [Matrix.mul_apply, Matrix.conjTranspose_apply,
+      mul_comm] using h
+  ext a b
+  simp only [finiteGeneralPartialTraceRight, Matrix.mul_apply,
+    finiteGeneralPartialTraceRight_discardedLift,
+    Matrix.conjTranspose_apply]
+  simp only [Finset.sum_ite_eq, Finset.sum_ite_eq',
+    Finset.mem_univ, ↓reduceIte, mul_zero, zero_mul]
+  simp_rw [Finset.sum_comm (s := Finset.univ) (t := Finset.univ)]
+  simp_rw [Finset.sum_comm (s := Finset.univ) (t := Finset.univ)]
+  simp_rw [← Finset.sum_mul]
+  simp_rw [← Finset.mul_sum]
+  simp_rw [hcol]
+  simp
+  
+
 /-- Lift an operator on the retained factor to the tensor product by
 acting trivially on the discarded factor. -/
 def finiteGeneralPartialTraceRight_lift
