@@ -275,4 +275,63 @@ theorem finiteVectorResolvedMemory_eq_finite_convolution
       rw [hsum]
       simp
 
+
+/-- Split-horizon composition law for vector-valued causal memory.
+The memory accumulated over the first N steps is propagated through
+the next L resolved steps, and the inputs arriving during those L
+steps contribute a fresh finite convolution.
+
+**Assumptions:** finite coordinate dimensions r and s; arbitrary real
+matrices A and B of the displayed square/rectangular shapes; an
+arbitrary unresolved vector history; and natural horizons N and L.
+No symmetry, positivity, contraction, or invertibility assumption
+is imposed. -/
+theorem finiteVectorResolvedMemory_split_at_horizon
+    (A : Matrix (Fin r) (Fin r) ℝ)
+    (B : Matrix (Fin r) (Fin s) ℝ)
+    (y : ℕ → Fin s → ℝ) (N L : ℕ) :
+    finiteVectorResolvedMemory A B y (N + L) =
+      (A ^ L).mulVec (finiteVectorResolvedMemory A B y N) +
+        ∑ j ∈ Finset.range L,
+          (A ^ (L - 1 - j)).mulVec (B.mulVec (y (N + j))) := by
+  induction L with
+  | zero =>
+      simp
+  | succ L ih =>
+      have hindex : N + (L + 1) = (N + L) + 1 := by omega
+      rw [hindex, finiteVectorResolvedMemory, ih, Matrix.mulVec_add]
+      have hdist :
+          A.mulVec
+              (∑ j ∈ Finset.range L,
+                (A ^ (L - 1 - j)).mulVec (B.mulVec (y (N + j)))) =
+            ∑ j ∈ Finset.range L,
+              A.mulVec ((A ^ (L - 1 - j)).mulVec (B.mulVec (y (N + j)))) := by
+        exact map_sum (Matrix.mulVecLin A) _ _
+      rw [hdist]
+      have hsum :
+          (∑ j ∈ Finset.range L,
+              A.mulVec ((A ^ (L - 1 - j)).mulVec (B.mulVec (y (N + j))))) =
+            ∑ j ∈ Finset.range L,
+              (A ^ (L - j)).mulVec (B.mulVec (y (N + j))) := by
+        apply Finset.sum_congr rfl
+        intro j hj
+        have hterm :
+            A.mulVec ((A ^ (L - 1 - j)).mulVec (B.mulVec (y (N + j)))) =
+              (A ^ ((L - 1 - j) + 1)).mulVec (B.mulVec (y (N + j))) := by
+          rw [Matrix.mulVec_mulVec, pow_succ']
+        have hexp : (L - 1 - j) + 1 = L - j := by omega
+        rw [hterm, hexp]
+      rw [hsum, Finset.sum_range_succ]
+      have hpow : A.mulVec ((A ^ L).mulVec
+          (finiteVectorResolvedMemory A B y N)) =
+          (A ^ (L + 1)).mulVec (finiteVectorResolvedMemory A B y N) := by
+        rw [Matrix.mulVec_mulVec, pow_succ']
+      rw [hpow]
+      congr 1
+      · simp
+      · apply Finset.sum_congr rfl
+        intro j hj
+        congr 1
+        omega
+
 end CRPCRD.Omnidirectional
