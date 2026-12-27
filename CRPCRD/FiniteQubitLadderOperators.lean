@@ -2398,6 +2398,58 @@ theorem finiteQubitLadderH_siteRelabel
     finiteQubitSiteRelabel, finiteQubitZeroCount_siteRelabel,
     finiteQubitOneCount_siteRelabel]
 
+/-- F commutes with every permutation of the sites. The proof
+reindexes the finite sum over the flipped-one site and uses the
+equivariance of a single-site update. -/
+theorem finiteQubitLadderF_siteRelabel
+    {n : Nat} (e : Fin n ≃ Fin n)
+    (v : FiniteQubitBitString n → ℂ) :
+    finiteQubitLadderF n (finiteQubitVectorRelabel e v) =
+      finiteQubitVectorRelabel e (finiteQubitLadderF n v) := by
+  classical
+  funext x
+  change
+    (∑ i : Fin n,
+      if x i = 1 then
+        v (finiteQubitSiteRelabel e (Function.update x i 0)) else 0) =
+    ∑ j : Fin n,
+      if x (e j) = 1 then
+        v (Function.update (finiteQubitSiteRelabel e x) j 0) else 0
+  calc
+    (∑ i : Fin n,
+      if x i = 1 then
+        v (finiteQubitSiteRelabel e (Function.update x i 0)) else 0) =
+      ∑ j : Fin n,
+        if x (e j) = 1 then
+          v (finiteQubitSiteRelabel e (Function.update x (e j) 0)) else 0 := by
+            symm
+            refine Fintype.sum_equiv e _ _ ?_
+            intro i
+            simp [finiteQubitSiteRelabel_update]
+    _ = ∑ j : Fin n,
+        if x (e j) = 1 then
+          v (Function.update (finiteQubitSiteRelabel e x) j 0) else 0 := by
+            apply Finset.sum_congr rfl
+            intro j hj
+            rw [finiteQubitSiteRelabel_update]
+
+/-- The three finite qubit ladder operators E, F, and H are
+equivariant under every permutation of the sites. In particular,
+site relabelling preserves their simultaneous kernel, the finite
+infinitesimal-invariant sector. -/
+theorem finiteQubitLadderOperators_siteRelabel_equivariant
+    {n : Nat} (e : Fin n ≃ Fin n)
+    (v : FiniteQubitBitString n → ℂ) :
+    finiteQubitLadderE n (finiteQubitVectorRelabel e v) =
+        finiteQubitVectorRelabel e (finiteQubitLadderE n v) ∧
+      finiteQubitLadderF n (finiteQubitVectorRelabel e v) =
+        finiteQubitVectorRelabel e (finiteQubitLadderF n v) ∧
+      finiteQubitLadderH n (finiteQubitVectorRelabel e v) =
+        finiteQubitVectorRelabel e (finiteQubitLadderH n v) := by
+  exact ⟨finiteQubitLadderE_siteRelabel e v,
+    finiteQubitLadderF_siteRelabel e v,
+    finiteQubitLadderH_siteRelabel e v⟩
+
 /-- The standard adjacent-pair coordinates are sent to the chosen
 pair's two oriented endpoints by the site permutation. -/
 @[simp]
