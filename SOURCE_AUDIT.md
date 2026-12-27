@@ -6,8 +6,7 @@ discarded-subsystem Kraus stages V, W, U, X, each satisfying its own
 Kraus completeness identity, can be composed before partial trace
 without changing the reduced result of an arbitrary independent
 retained-subsystem Kraus operation K. The input joint matrix remains
-arbitrary and the conclusion is an equality of full reduced matrices,
-not merely equality of traces.
+arbitrary and the conclusion is an equality of full reduced matrices.
 
 **Assumptions:** finite retained/discarded coordinate types; finite
 Kraus-index types E, F, G, H, J; arbitrary complex families V, W, U,
@@ -25,13 +24,44 @@ reduced-matrix level. The theorem is appended after both dependencies,
 inside `namespace CRPCRD` and the existing noncomputable section,
 outside existing proof blocks.
 
-**UNVERIFIED:** source implementation commit
-`93e73b1461d55a6b0e313969edb6ed9dffef8af9` and adjoint-parenthesization
-repair commit `0b54faba1896ca567cb68ebaa8886123e1144e6f` are pushed
-to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and
-full-repository builds are pending.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and
-full-repository builds are pending. No GitHub Actions were run.
+**VERIFIED:** Muse confirmed that commit
+`4c7675ff4c0ee0fb23520b58274ec2ce850a6aec` builds successfully:
+`CRPCRD.FiniteGeneralPartialTrace` exited 0 with zero errors, and
+the full repository build also succeeded. The source repair includes
+the theorem implementation and the final parenthesization/`hflat`
+proof correction. No GitHub Actions were run.
+
+---
+
+## 九段階有限 Kraus instrument の joint-event 効果 coarse-graining (2026-12-28)
+
+Added `finiteGeneralKrausInstrumentCompose_nineStage_effect_joint_coarse_graining`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. For arbitrary finite
+event subsets at all nine chronological stages, the joint effect of
+the left-associated composite equals the sum of the nine selective
+Heisenberg pullbacks of the ninth-stage coarse-grained effect. All
+nine event restrictions remain explicit; no intermediate outcome
+is marginalized.
+
+**Assumptions:** nine finite Kraus instruments on the same finite
+system; finite outcome and Kraus-index types; the Kraus-completeness
+identities packaged in each instrument; and arbitrary finite event
+subsets at all nine stages. No input state, invertibility, or
+nonzero-probability assumption is required.
+
+**Duplicate check:** exact-name search returned no matches. Semantic
+search found existing general joint-event coarse-graining and
+nine-stage final-outcome marginalization results, but no nine-stage
+joint-event effect identity retaining arbitrary event subsets at
+every stage. The theorem is appended after its eight-stage
+joint-event coarse-graining and nine-stage marginal dependencies,
+inside `namespace CRPCRD` and the existing noncomputable section,
+outside existing proof blocks.
+
+**UNVERIFIED:** implementation commit
+`86be5781fcbd8e8fcce485a00fbed8a127b4b986` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
+builds are pending. No GitHub Actions were run.
 
 ---
 
