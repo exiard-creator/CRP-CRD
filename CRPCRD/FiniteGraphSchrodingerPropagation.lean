@@ -3572,6 +3572,65 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_l1_absolute_source_bound
 
 
 
+
+/-- Quantitative L¹ stability of the finite weighted-graph
+Schrödinger resolvent with respect to its source. The difference of
+the two solutions is controlled in L¹ by the L¹ difference of the
+sources, with the coercivity constant as the inverse operator bound.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted graph and real potential; `0 < μ` and
+`μ ≤ c + G.potential i` at every vertex; and two candidate fields
+solving the displayed resolvent equations for sources f and g.
+No connectedness or lower bound on individual edge weights is
+required. The finite-dimensional positive-diagonal existence and
+uniqueness theorem supplies the auxiliary solution for `|f-g|`.
+-/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_source_l1_stability
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c μ : ℝ) (hμ : 0 < μ)
+    (hdiag : ∀ i : Fin n, μ ≤ c + G.potential i)
+    (x y f g : Fin n → ℝ)
+    (hx : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i)
+    (hy : ∀ i,
+      c * y i +
+        (G.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction G y i) = g i) :
+    μ * (∑ i, |x i - y i|) ≤ ∑ i, |f i - g i| := by
+  have hpositive : ∀ i : Fin n, 0 < c + G.potential i := by
+    intro i
+    exact lt_of_lt_of_le hμ (hdiag i)
+  obtain ⟨z, hz, hzu⟩ :=
+    finiteWeightedGraphP123Schrodinger_resolvent_existsUnique
+      G c hpositive (fun i => |f i - g i|)
+  have hlinear (i : Fin n) :
+      finiteWeightedGraphP123LaplacianAction G
+          (fun j => x j - y j) i =
+        finiteWeightedGraphP123LaplacianAction G x i -
+          finiteWeightedGraphP123LaplacianAction G y i := by
+    change
+      (∑ j, G.kappa i j * ((x i - y i) - (x j - y j))) =
+        (∑ j, G.kappa i j * (x i - x j)) -
+          (∑ j, G.kappa i j * (y i - y j))
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  have hdiff : ∀ i,
+      c * (x i - y i) +
+        (G.potential i * (x i - y i) +
+          finiteWeightedGraphP123LaplacianAction G
+            (fun j => x j - y j) i) = f i - g i := by
+    intro i
+    rw [hlinear i]
+    linear_combination hx i - hy i
+  exact finiteWeightedGraphP123Schrodinger_resolvent_l1_absolute_source_bound
+    G c μ hμ hdiag (fun i => x i - y i) (fun i => z i)
+    (fun i => f i - g i) hdiff hz
+
 /-- Potential comparison for the finite weighted-graph Schrödinger
 resolvent. If the on-site potential is increased pointwise while the
 total diagonal remains strictly positive, a nonnegative common source
