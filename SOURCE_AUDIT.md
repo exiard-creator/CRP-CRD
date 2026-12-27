@@ -26,10 +26,11 @@ unitarity of general Hermitian matrix propagators and a coordinatewise
 generator equation for real diagonal heat evolution, but not this
 complex Schrödinger coordinate evolution.
 
-**UNVERIFIED:** initial code commit `17cf648` was corrected in
-code commit `a76a925`; this audit entry is pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
-full repository builds are pending. No local build or GitHub
-Actions were run.
+**VERIFIED:** Muse confirmed audit commit `d7fa6fd`:
+`CRPCRD.FiniteSpectralSectors` passed with exit 0 and zero
+errors, and the full repository build succeeded. The corrected
+code commit `a76a925` is included; theorem statement and assumptions
+are unchanged.
 
 ---
 
