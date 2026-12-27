@@ -27,9 +27,9 @@ recovering commutation from the supplied diagonal decomposition.
 The declaration is inside `namespace CRPCRD`, after the existing
 decomposition and cross-sector results it uses conceptually.
 
-**UNVERIFIED:** code commit `0e88342` is pushed to `main`.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
-builds are pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed corrected code commit `f3437a1`:
+`CRPCRD.FinitePointerCommutant` passed with exit 0 and zero
+errors, and the full repository build succeeded.
 
 ---
 
