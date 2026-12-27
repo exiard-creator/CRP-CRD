@@ -1,3 +1,41 @@
+## 任意の選択 fragment 集合に対する fragment-wise coarse-grained readout consensus (2026-12-28)
+
+Added `finiteSpectrumBroadcastDensity_selectedFragmentwiseCoarseGrained_consensus`
+to `CRPCRD/FinitePointerSpectrumBroadcast.lean`. For any selected
+finite subset of fragments, each retained fragment may choose its own
+finite branch event. The product of the conditional readout
+probabilities on a fixed branch is exactly the indicator that the
+branch belongs to every selected event; averaging over the branch
+weights gives the weight of their intersection. This extends the
+existing all-fragment theorem to arbitrary selected subsets, including
+the empty subset.
+
+**Assumptions:** finite branch, fragment, and local-coordinate types;
+the existing nonnegative branch weights summing to one; finite
+trace-one mixed record states; and pairwise orthogonal self-adjoint
+idempotent support projectors with each record supported on its own
+projector. No nonempty-fragment assumption, purity, rank-one support,
+or support-projector completeness is required.
+
+**Duplicate check:** exact-name search for
+`finiteSpectrumBroadcastDensity_selectedFragmentwiseCoarseGrained_consensus`
+returned no matches. Semantic search found the existing
+`finiteSpectrumBroadcastDensity_fragmentwiseCoarseGrained_allFragmentConsensus`,
+which requires `[Nonempty R]` and multiplies over every fragment.
+The new theorem instead indexes the product and branch-membership
+condition by the subtype of an arbitrary `T : Finset R`; this also
+covers the empty selected set without an extra assumption. It is
+placed after the coarse-grained readout lemma and its all-fragment
+predecessor, inside `namespace CRPCRD` and the existing section,
+outside all proof blocks. No existing declaration was changed.
+
+**UNVERIFIED:** source commit
+`2028804e99e8ccf6f00d41b7bc0c87fe5be8e669` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository builds are
+pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 任意の有限 fragment 部分集合に対する完全な reduced matrix の部分トレース則 (2026-12-28)
 
 Added `finiteSpectrumBroadcastGlobalMatrix_finiteFragmentPartialTrace`
