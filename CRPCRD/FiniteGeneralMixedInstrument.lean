@@ -533,11 +533,11 @@ theorem finiteProjectiveLudersChannel_hilbertSchmidt_selfAdjoint
           rw [hself k]
           exact hterm k
     _ = Matrix.trace ((∑ k, P k * A * (P k)ᴴ)ᴴ * B) := by
-          rw [map_sum, Matrix.sum_mul, Matrix.trace_sum]
+          rw [Matrix.conjTranspose_sum, Matrix.sum_mul, Matrix.trace_sum]
           apply Finset.sum_congr rfl
           intro k hk
-          simp only [star_mul, hself k]
-          rfl
+          simp only [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose, hself k]
+          simp [Matrix.mul_assoc]
 
 end
 
