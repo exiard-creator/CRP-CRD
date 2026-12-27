@@ -2082,8 +2082,9 @@ fragments, while the column assignment is inserted independently there.
 
 This is a finite matrix partial trace, with the retained tensor
 coordinates represented by functions on the selected subtype. -/
-def finiteSpectrumBroadcastGlobalMatrix_finiteFragmentPartialTrace
-    {K R : Type*} [Fintype K] [DecidableEq K]
+noncomputable def finiteSpectrumBroadcastGlobalMatrix_finiteFragmentPartialTrace
+    {ι K R : Type*} [Fintype ι] [DecidableEq ι]
+    [Fintype K] [DecidableEq K]
     [Fintype R] [DecidableEq R]
     (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R)
     (T : Finset R) :
@@ -2114,7 +2115,8 @@ branchwise tensor-product matrices. It does not assert statistical
 independence after averaging over the shared classical branch, and it
 does not claim an infinite-dimensional result. -/
 theorem finiteSpectrumBroadcastGlobalMatrix_finiteFragmentPartialTrace_eq_tensor_product
-    {K R : Type*} [Fintype K] [DecidableEq K]
+    {ι K R : Type*} [Fintype ι] [DecidableEq ι]
+    [Fintype K] [DecidableEq K]
     [Fintype R] [DecidableEq R]
     (S : FiniteSpectrumBroadcastDensityData (ι := ι) K R)
     (T : Finset R) :
@@ -2222,5 +2224,11 @@ theorem finiteSpectrumBroadcastGlobalMatrix_finiteFragmentPartialTrace_eq_tensor
             apply Finset.sum_congr rfl
             intro k hk
             exact hinner k
+    _ = (∑ k, (S.weight k : ℂ) •
+          (fun p q =>
+            ∏ r : R, if hr : r ∈ T then
+              (S.record r k).matrix (p ⟨r, hr⟩) (q ⟨r, hr⟩)
+            else 1)) p q := by
+            simp [Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
 
 end CRPCRD
