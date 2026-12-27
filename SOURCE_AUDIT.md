@@ -1,3 +1,35 @@
+## Three-stage finite Kraus instrument selective state-update law (2026-12-27)
+
+Added `finiteGeneralKrausInstrumentSelectiveApply_threeStage` to
+`CRPCRD/FiniteGeneralKrausInstrument.lean`. Selecting one outcome
+at each of three sequential stages is exactly the nested
+Schrödinger-picture selective update, in chronological order. This
+is the state-update counterpart to the existing three-stage
+outcome-effect pullback law; unlike a probability identity, it
+retains the full output matrix.
+
+**Assumptions:** three finite Kraus instruments on the same finite
+system, with finite outcome and Kraus-index types and the
+completeness identities packaged in their structures. The input is
+an arbitrary complex matrix; positivity, Hermiticity, and trace
+normalization are not required.
+
+**Duplicate check:** exact-name search returned no matches.
+Semantic searches found the existing two-stage selective update
+composition and three-stage Heisenberg/effect results, but no
+three-stage outcome-selective Schrödinger update identity. The
+declaration is appended after its two-stage dependency, inside the
+existing namespace and noncomputable section, outside all existing
+proofs.
+
+**UNVERIFIED:** code commit
+`054bf7ccbb5f65bc29fa123270b519da2291ae1e` and this audit update
+are pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target
+module and full-repository builds are pending. No GitHub Actions
+were run.
+
+---
+
 ## Finite Lüders composition with distinct outcome types (2026-12-27)
 
 Added `finiteProjectiveLudersChannel_compose_eq_product_family_distinct_indices`
