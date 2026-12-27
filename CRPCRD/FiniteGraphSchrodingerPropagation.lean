@@ -5012,4 +5012,48 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_coercive_energy_lower_bound
     G c x f hsolve]
   exact le_trans hpotential (le_add_of_nonneg_right hedge)
 
+
+
+/-- Exact defect decomposition for the coercive energy bound of the
+finite weighted-graph Schrödinger resolvent. The excess of the
+source-solution pairing over μ times the squared Euclidean norm is
+the sum of the pointwise diagonal-coercivity defect and the graph
+Dirichlet energy.
+
+**Assumptions:** finite vertex type Fin n; the existing symmetric,
+nonnegative weighted graph; real shift c and μ; and real fields x,f
+satisfying the coordinatewise resolvent equation. No positivity
+assumption on μ or on the shifted diagonal is needed for the identity,
+and no connectedness or positive lower bound on edge weights is
+required. The result is conditional on the supplied solution. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_coercivity_defect_identity
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c μ : ℝ) (x f : Fin n → ℝ)
+    (hsolve : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i) :
+    (∑ i, f i * x i) - μ * (∑ i, (x i) ^ 2) =
+      (∑ i, (c + G.potential i - μ) * (x i) ^ 2) +
+        (1 / 2 : ℝ) *
+          ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+  have hdiag :
+      (∑ i, (c + G.potential i) * (x i) ^ 2) -
+          μ * (∑ i, (x i) ^ 2) =
+        ∑ i, (c + G.potential i - μ) * (x i) ^ 2 := by
+    rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro i hi
+    ring
+  calc
+    (∑ i, f i * x i) - μ * (∑ i, (x i) ^ 2) =
+        ((∑ i, (c + G.potential i) * (x i) ^ 2) -
+          μ * (∑ i, (x i) ^ 2)) +
+          (1 / 2 : ℝ) *
+            ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+      rw [finiteWeightedGraphP123Schrodinger_resolvent_energy_identity
+        G c x f hsolve]
+      ring
+    _ = _ := by rw [hdiag]
+
 end CRPCRD
