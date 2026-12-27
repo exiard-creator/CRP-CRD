@@ -6171,4 +6171,89 @@ theorem finiteWeightedGraphP123Laplacian_edgewise_energy_equality_iff_vanishing_
     rw [hzero] at hidentity'
     linarith
 
+
+/-- Exact support characterization for a finite weighted-graph
+Schrödinger resolvent. A solution is strictly positive at a vertex
+exactly when the nonnegative source is strictly positive somewhere in
+the same positive-coupling component. Thus the positive support of
+the resolvent solution is precisely the union of the positive-edge
+components meeting the positive support of the source.
+
+**Assumptions:** a finite vertex type; the existing symmetric
+nonnegative weighted graph and real on-site potential; strictly
+positive total diagonal coefficient at every vertex; a pointwise
+nonnegative source; and a candidate solution of the displayed
+coordinatewise resolvent equation. No global connectedness, uniform
+positive edge-weight bound, or existence/invertibility premise is
+added. This is an exact finite-graph support statement, not a
+continuum Schrödinger claim. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_positive_support_iff_source_component
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : ℝ) (hdiag : ∀ i : Fin n, 0 < c + G.potential i)
+    (x f : Fin n → ℝ)
+    (hf : ∀ i, 0 ≤ f i)
+    (hsolve : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i) :
+    ∀ i, 0 < x i ↔
+      ∃ j, 0 < f j ∧ FiniteWeightedGraphP123PositiveConnected G i j := by
+  classical
+  have hxnonneg :=
+    finiteWeightedGraphP123Schrodinger_resolvent_nonneg
+      G c hdiag x f hf hsolve
+  intro i
+  constructor
+  · intro hxi
+    let component := Finset.univ.filter
+      fun j : Fin n => FiniteWeightedGraphP123PositiveConnected G i j
+    have hcomponent_nonempty : component.Nonempty := by
+      refine ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ i, ?_⟩⟩
+      exact FiniteWeightedGraphP123PositiveConnected.refl i
+    obtain ⟨k, hk, hmax⟩ :=
+      component.exists_max_image (fun j => x j) hcomponent_nonempty
+    have hik : FiniteWeightedGraphP123PositiveConnected G i k :=
+      (Finset.mem_filter.mp hk).2
+    have hxk : 0 < x k := by
+      have hmemi : i ∈ component :=
+        Finset.mem_filter.mpr
+          ⟨Finset.mem_univ i, FiniteWeightedGraphP123PositiveConnected.refl i⟩
+      exact lt_of_lt_of_le hxi (hmax i hmemi)
+    have hlap_nonneg :
+        0 ≤ finiteWeightedGraphP123LaplacianAction G x k := by
+      unfold finiteWeightedGraphP123LaplacianAction
+      apply Finset.sum_nonneg
+      intro j hj
+      by_cases hedge : 0 < G.kappa k j
+      · have hcomponent_j :
+            FiniteWeightedGraphP123PositiveConnected G i j :=
+          FiniteWeightedGraphP123PositiveConnected.trans hik
+            (FiniteWeightedGraphP123PositiveConnected.edge hedge)
+        have hmemj : j ∈ component :=
+          Finset.mem_filter.mpr ⟨Finset.mem_univ j, hcomponent_j⟩
+        exact mul_nonneg (G.kappa_nonneg k j)
+          (sub_nonneg.mpr (hmax j hmemj))
+      · have hkzero : G.kappa k j = 0 :=
+          le_antisymm (le_of_not_gt hedge) (G.kappa_nonneg k j)
+        simp [hkzero]
+    have hdiag_term : 0 < (c + G.potential k) * x k :=
+      mul_pos (hdiag k) hxk
+    have hsolve' :
+        (c + G.potential k) * x k +
+          finiteWeightedGraphP123LaplacianAction G x k = f k := by
+      calc
+        (c + G.potential k) * x k +
+            finiteWeightedGraphP123LaplacianAction G x k =
+          c * x k +
+            (G.potential k * x k +
+              finiteWeightedGraphP123LaplacianAction G x k) := by ring
+        _ = f k := hsolve k
+    have hfk : 0 < f k := by
+      linarith
+    exact ⟨k, hfk, hik⟩
+  · intro hsource
+    exact
+      finiteWeightedGraphP123Schrodinger_resolvent_pos_on_positive_component
+        G c hdiag x f hf hsolve i hsource
+
 end CRPCRD
