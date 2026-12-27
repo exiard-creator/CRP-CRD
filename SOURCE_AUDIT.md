@@ -13105,6 +13105,34 @@ complement of one individual outcome, while
 result. Neither establishes positivity of the sum over an arbitrary
 event for a general, possibly noncommuting matrix POVM.
 
-**UNVERIFIED:** code commit `c5b8003` is pushed to `main`.
+**VERIFIED:** Muse confirmed audit commit `0a82cf6`:
+`CRPCRD.FiniteGeneralQuantumMeasurement` passed with exit 0 and
+zero errors, and the full repository build succeeded.
+
+
+## 有限 POVM の coarse-grained event probability 上界 (2026-12-27)
+
+Added `finiteGeneralPOVM_eventReadout_le_normSq` to
+`CRPCRD/FiniteGeneralQuantumMeasurement.lean`. The probability
+assigned to any subset of outcomes is bounded by the input vector's
+squared norm. Thus, for a normalized pure input, every coarse-grained
+event has probability at most one, extending the individual-outcome
+bound to arbitrary unions of outcomes.
+
+**Assumptions:** finite outcome and coordinate types; a finite POVM
+with positive-semidefinite effects summing to the identity; an
+arbitrary finite event (subset of outcomes); and an arbitrary input
+vector. The input need not be normalized. No commutativity, rank,
+or spectral assumptions are imposed.
+
+**Duplicate check:** inspected the complete current
+`FiniteGeneralQuantumMeasurement.lean`, searched the exact proposed
+declaration name, and searched for a general finite-POVM event
+probability upper bound. No same-name or equivalent general event
+bound was found. The existing theorem
+`finiteGeneralPOVMReadout_le_normSq` handles only one outcome;
+the newly added event readout is a sum over an arbitrary subset.
+
+**UNVERIFIED:** code commit `31b0771` is pushed to `main`.
 Lean 4.19.0 / Mathlib 4.19.0 module and full repository builds are
 pending Muse confirmation. No local build or GitHub Actions were run.
