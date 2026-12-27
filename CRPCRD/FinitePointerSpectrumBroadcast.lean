@@ -1440,11 +1440,11 @@ theorem finiteSpectrumBroadcastGlobalMatrix_twoFragmentPartialTrace_eq_tensor_pr
             apply Finset.sum_congr rfl
             intro k hk
             exact hinner k
-    _ = ∑ k, (S.weight k : ℂ) •
+    _ = (∑ k, (S.weight k : ℂ) •
         (fun p q =>
           (S.record r k).matrix p.1 q.1 *
-          (S.record s k).matrix p.2 q.2) p q := by
-            rfl
+          (S.record s k).matrix p.2 q.2)) p q := by
+            simp [Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
 
 end
 
