@@ -211,4 +211,52 @@ theorem finitePointerProjector_block_decomposition_eliminates_cross_sector_block
       _ = 0 := by rw [hleft]; simp
 
 
+/-- An exact diagonal sector-block reconstruction forces every
+member of a pairwise orthogonal idempotent family to commute with
+the reconstructed interaction matrix. This is the converse direction
+to the complete commuting-family block-decomposition theorem.
+
+**Assumptions:** finite outcome and matrix-coordinate types; arbitrary
+complex matrices P k and H; pairwise ordered-product orthogonality
+P i * P j = 0 for distinct indices; idempotence P k * P k = P k;
+and the exact decomposition H = ∑ k, P k * H * P k. No separate
+completeness premise is needed because the decomposition is assumed
+directly. No self-adjointness, positivity, or state normalization
+is required. -/
+theorem finitePointerProjector_diagonal_decomposition_implies_commutation
+    {ι K : Type*} [Fintype ι] [DecidableEq ι]
+    [Fintype K] [DecidableEq K]
+    (P : K → Matrix ι ι ℂ) (H : Matrix ι ι ℂ)
+    (horth : ∀ i j, i ≠ j → P i * P j = 0)
+    (hidempotent : ∀ k, P k * P k = P k)
+    (hdecomp : H = ∑ k, P k * H * P k) :
+    ∀ i, P i * H = H * P i := by
+  intro i
+  have hleft : P i * H = P i * H * P i := by
+    calc
+      P i * H = P i * (∑ k, P k * H * P k) :=
+        congrArg (fun X : Matrix ι ι ℂ => P i * X) hdecomp
+      _ = ∑ k, P i * (P k * H * P k) := by
+        rw [Matrix.mul_sum]
+      _ = P i * H * P i := by
+        rw [Finset.sum_eq_single i]
+        · simp [Matrix.mul_assoc, hidempotent i]
+        · intro k hk hki
+          simp [Matrix.mul_assoc, horth i k (Ne.symm hki)]
+        · simp
+  have hright : H * P i = P i * H * P i := by
+    calc
+      H * P i = (∑ k, P k * H * P k) * P i :=
+        congrArg (fun X : Matrix ι ι ℂ => X * P i) hdecomp
+      _ = ∑ k, (P k * H * P k) * P i := by
+        rw [Finset.sum_mul]
+      _ = P i * H * P i := by
+        rw [Finset.sum_eq_single i]
+        · simp [Matrix.mul_assoc, hidempotent i]
+        · intro k hk hki
+          simp [Matrix.mul_assoc, horth k i hki]
+        · simp
+  exact hleft.trans hright.symm
+
+
 end CRPCRD
