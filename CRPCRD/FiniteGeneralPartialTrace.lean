@@ -1567,6 +1567,56 @@ theorem finiteGeneralPartialTraceRight_bipartiteKraus_tracePreserving_discarded_
         Ne.symm hab, Matrix.one_apply, Prod.ext_iff]
   simp [hlift_one]
 
+
+/-- Four successive finite Kraus operations on the discarded factor
+obey the weighted effect-composition law for an arbitrary observable.
+The rightmost family V acts first, followed chronologically by W, U,
+and X. The flattened Kraus family is indexed by
+H × (G × (F × E)) and has operators
+X h * (U k * (W j * V i)).
+
+**Assumptions:** finite discarded coordinate type and finite
+Kraus-index types E, F, G, and H; arbitrary complex Kraus matrices
+V, W, U, X; and an arbitrary complex observable T. No completeness,
+positivity, Hermiticity, invertibility, or normalization assumption
+is imposed. -/
+theorem finiteGeneralPartialTraceRight_discardedKraus_four_stage_weighted_compose
+    {E F G H : Type*} [Fintype E] [DecidableEq E]
+    [Fintype F] [DecidableEq F]
+    [Fintype G] [DecidableEq G]
+    [Fintype H] [DecidableEq H]
+    (V : E → Matrix D D ℂ)
+    (W : F → Matrix D D ℂ)
+    (U : G → Matrix D D ℂ)
+    (X : H → Matrix D D ℂ)
+    (T : Matrix D D ℂ) :
+    (∑ p : H × (G × (F × E)),
+      (X p.1 * (U p.2.1 * (W p.2.2.1 * V p.2.2.2)))ᴴ * T *
+        (X p.1 * (U p.2.1 * (W p.2.2.1 * V p.2.2.2)))) =
+      ∑ i, (V i)ᴴ *
+        (∑ j, (W j)ᴴ *
+          (∑ k, (U k)ᴴ * (∑ h, (X h)ᴴ * T * X h) * U k) * W j) *
+        V i := by
+  calc
+    (∑ p : H × (G × (F × E)),
+        (X p.1 * (U p.2.1 * (W p.2.2.1 * V p.2.2.2)))ᴴ * T *
+          (X p.1 * (U p.2.1 * (W p.2.2.1 * V p.2.2.2))) =
+      ∑ q : G × (F × E),
+        (U q.1 * (W q.2.1 * V q.2.2))ᴴ *
+          (∑ h, (X h)ᴴ * T * X h) *
+          (U q.1 * (W q.2.1 * V q.2.2)) := by
+            exact finiteGeneralPartialTraceRight_discardedKraus_weighted_sequential_compose
+              (D := D)
+              (V := fun q : G × (F × E) =>
+                U q.1 * (W q.2.1 * V q.2.2))
+              (W := X) T
+    _ = ∑ i, (V i)ᴴ *
+        (∑ j, (W j)ᴴ *
+          (∑ k, (U k)ᴴ * (∑ h, (X h)ᴴ * T * X h) * U k) * W j) *
+        V i := by
+          exact finiteGeneralPartialTraceRight_discardedKraus_three_stage_weighted_compose
+            (D := D) V W U (∑ h, (X h)ᴴ * T * X h)
+
 end
 
 end CRPCRD
