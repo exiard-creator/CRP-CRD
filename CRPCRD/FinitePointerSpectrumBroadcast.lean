@@ -239,9 +239,13 @@ theorem finiteControlledPointerMatrix_productState_action
       fun q => finiteControlledBranchAmplitude D c initial q.1 q.2 := by
   funext q
   rcases q with ⟨i, x⟩
-  simp [Matrix.mulVec, finiteControlledPointerMatrix,
+  simp only [Matrix.mulVec, finiteControlledPointerMatrix,
     finiteControlledBranchAmplitude, finiteControlledEnvironmentState,
-    Fintype.sum_prod_type, mul_assoc, mul_left_comm, mul_comm]
+    Matrix.of_apply, dotProduct, Fintype.sum_prod_type_right]
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro y hy
+  simp [mul_comm, mul_left_comm, mul_assoc]
 
 /-- The conditional environment record is perfectly distinguishable
 from another record precisely under the orthogonality condition
