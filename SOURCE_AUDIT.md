@@ -1,3 +1,37 @@
+## 有限スペクトル部門保存と結合行列のブロック対角性の同値 (2026-12-27)
+
+Added
+`finiteModeCoupling_preserves_spectral_sector_iff_block_diagonal`
+to `CRPCRD/FiniteSpectralSectors.lean`. It characterizes exactly
+when an arbitrary finite coupling preserves every eigenspace of a
+diagonal mode operator: this holds if and only if all coupling
+entries between distinct spectral values vanish. The converse is
+proved by testing preservation on each coordinate basis vector.
+
+**Assumptions:** finite coordinate type `Fin n`; arbitrary real
+diagonal spectral values and an arbitrary real coupling matrix. No
+symmetry, skew-symmetry, positivity, or nondegeneracy of the
+spectral values is assumed. Repeated eigenvalues are grouped into
+the same spectral sector.
+
+**Duplicate check:** inspected and grepped the complete current
+`FiniteSpectralSectors.lean` before insertion; the exact theorem
+name was absent. GitHub exact-name and semantic searches returned
+no equivalent result. The existing
+`finiteModeCoupling_preserves_spectral_sector` proves only the
+block-diagonal-to-preservation direction, whereas the new theorem
+also recovers every off-sector zero entry from preservation of all
+eigenspaces. The theorem is inside
+`namespace CRPCRD.Omnidirectional`, immediately after the
+one-way preservation theorem it strengthens.
+
+**UNVERIFIED:** code commit
+`ad5f6ac8e211b037b6342b1650ad997106499076` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
 ## 非自律有限 nonlinear memory の時変誤差伝播核による明示評価 (2026-12-27)
 
 Added
