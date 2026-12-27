@@ -275,4 +275,33 @@ theorem finiteCHSHOperator_norm_le_two_sqrt_two
   nlinarith [sq_nonneg (‖C‖ - 2 * Real.sqrt 2)]
 
 
+
+
+/-- The Tsirelson bound in an explicit finite matrix representation.
+This is the concrete finite-dimensional specialization of the
+commuting-representation estimate above: all four observables are
+square matrices on the same finite coordinate space, with the
+cross-party commutation relations imposed entrywise through matrix
+multiplication.
+
+Assumptions: a finite coordinate type; four self-adjoint involutive
+complex matrices; and pairwise commutation between the two parties.
+No Pauli form, dimension restriction, or state-vector assumption is
+needed. -/
+theorem finiteMatrixCHSHOperator_norm_le_two_sqrt_two
+    {n : ℕ} (A₀ A₁ B₀ B₁ : Matrix (Fin n) (Fin n) ℂ)
+    (hA₀ : A₀ * A₀ = 1) (hA₁ : A₁ * A₁ = 1)
+    (hB₀ : B₀ * B₀ = 1) (hB₁ : B₁ * B₁ = 1)
+    (hA₀self : IsSelfAdjoint A₀) (hA₁self : IsSelfAdjoint A₁)
+    (hB₀self : IsSelfAdjoint B₀) (hB₁self : IsSelfAdjoint B₁)
+    (hA₀B₀ : A₀ * B₀ = B₀ * A₀)
+    (hA₀B₁ : A₀ * B₁ = B₁ * A₀)
+    (hA₁B₀ : A₁ * B₀ = B₀ * A₁)
+    (hA₁B₁ : A₁ * B₁ = B₁ * A₁) :
+    ‖finiteCHSHOperator A₀ A₁ B₀ B₁‖ ≤ 2 * Real.sqrt 2 := by
+  exact finiteCHSHOperator_norm_le_two_sqrt_two
+    A₀ A₁ B₀ B₁ hA₀ hA₁ hB₀ hB₁
+    hA₀self hA₁self hB₀self hB₁self
+    hA₀B₀ hA₀B₁ hA₁B₀ hA₁B₁
+
 end CRPCRD
