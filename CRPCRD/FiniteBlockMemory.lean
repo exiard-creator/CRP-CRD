@@ -759,4 +759,30 @@ theorem finiteNonautonomousVectorResolvedMemory_eq_finite_convolution
           N + 1 - 1 - N = 0 := by omega
       simp [hindex, Finset.sum_range_succ]
 
+
+/-- The time-ordered resolved propagator satisfies the nonautonomous
+two-horizon cocycle law: propagating for m steps and then for n
+additional steps is the product of the later propagator with the
+earlier one. The order of multiplication is essential when the
+time-dependent matrices do not commute.
+
+**Assumptions:** finite coordinate dimension r; an arbitrary
+sequence of real square matrices Aₙ; and natural-number starting
+offset k and horizons m, n. No commutativity, invertibility,
+symmetry, positivity, or stationarity assumption is imposed. -/
+theorem finiteNonautonomousResolvedPropagator_compose_horizons
+    (A : ℕ → Matrix (Fin r) (Fin r) ℝ)
+    (k m n : ℕ) :
+    finiteNonautonomousResolvedPropagator A k (m + n) =
+      finiteNonautonomousResolvedPropagator A (k + m) n *
+        finiteNonautonomousResolvedPropagator A k m := by
+  induction n with
+  | zero =>
+      simp [finiteNonautonomousResolvedPropagator]
+  | succ n ih =>
+      simp only [Nat.add_succ, finiteNonautonomousResolvedPropagator]
+      rw [ih]
+      have hindex : k + (m + n) + 1 = (k + m) + n + 1 := by omega
+      rw [hindex, Matrix.mul_assoc]
+
 end CRPCRD.Omnidirectional
