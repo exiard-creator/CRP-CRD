@@ -11208,7 +11208,7 @@ solution's exact finite Green representation.
 
 **Assumptions:** finite vertex type `Fin n`; the existing symmetric,
 nonnegative weighted graph and real potential; arbitrary real shift
-`c); arbitrary real source `f); and a Green-column family satisfying
+`c`; arbitrary real source `f`; and a Green-column family satisfying
 the displayed point-source equations. No connectedness, positivity,
 or diagonal coercivity is needed for this conditional superposition
 identity. To obtain the Green columns from the existing
