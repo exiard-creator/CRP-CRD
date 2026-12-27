@@ -10980,7 +10980,37 @@ nonincrease theorem and the unforced coercive quantitative theorem,
 but no theorem combining affine equilibrium shifting with the
 explicit coercive energy margin.
 
-**UNVERIFIED:** code commit `c0ccbb0` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
-full repository builds are pending. No local build or GitHub Actions
-were run.
+**VERIFIED:** Muse confirmed code commit `c9fad69`:
+`CRPCRD.FiniteVectorConnectionFeedback` passed with exit 0 and
+zero errors, and the full repository build succeeded. The namespace
+boundary correction is included; the theorem statement and
+assumptions are unchanged.
+
+
+## 有限不変確率状態の任意部分集合に対する質量収支恒等式 (2026-12-27)
+
+Added
+`finiteStochasticKernel_invariantProbability_subset_mass_balance`
+to `CRPCRD/FiniteStochasticEvolution.lean`. It states that for
+every finite subset S, the stationary mass in S equals the sum over
+all source states of the source mass multiplied by the probability
+of transitioning into S. This is a subset-level stationary flow
+identity, not a reversibility or pairwise detailed-balance claim.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+Fin n; an invariant finite probability state; and an arbitrary
+Finset S of states. No reversibility, irreducibility, connectedness,
+or strict positivity of transition weights is assumed. The result
+is finite and discrete-time only.
+
+**Duplicate check:** inspected the complete current
+`FiniteStochasticEvolution.lean`, grepped its declarations and
+searched the exact proposed theorem name. The exact-name GitHub
+search returned no matches. Semantic searches for stationary
+subset-mass / cut-flow identities also returned no equivalent
+declaration. Existing invariant-coordinate equations and global
+mass preservation do not state this arbitrary-subset identity.
+
+**UNVERIFIED:** code commit `42aeb42` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
