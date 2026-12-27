@@ -1160,3 +1160,50 @@ theorem finiteCoupledImplicitEuler_affine_energy_nonincreasing_of_posDef
     (fun i => y i - e i) hshift
 
 end CRPCRD.Omnidirectional
+
+
+
+/-- Quantitative contraction of an affine, genuinely coupled
+implicit-Euler step relative to a prescribed equilibrium. If the
+forcing is exactly A e and the quadratic form of A is uniformly
+coercive with constant μ > 0, then the equilibrium error energy
+contracts by the explicit factor (1 + 2 τ μ)⁻¹.
+
+**Assumptions:** finite real coordinate space Fin m; nonnegative
+time step τ; a real matrix A whose quadratic form satisfies
+μ * ‖v‖² ≤ ⟪v, A v⟫ for every v, with μ > 0; a prescribed
+equilibrium e; forcing b = A e; and the implicit step
+x = y + τ (A y - b). Symmetry is not separately assumed.
+This is a finite one-step estimate and makes no continuous-time
+decay claim. -/
+theorem finiteCoupledImplicitEuler_affine_energy_quantitative_contraction_of_coercive
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (τ μ : ℝ)
+    (hτ : 0 ≤ τ) (hμ : 0 < μ)
+    (hcoercive : ∀ v : Fin m → ℝ,
+      μ * finiteConnectionEnergy v ≤
+        ∑ i : Fin m, v i * (∑ j : Fin m, A i j * v j))
+    (b e x y : Fin m → ℝ)
+    (hforce : ∀ i, b i = ∑ j : Fin m, A i j * e j)
+    (hstep : ∀ i,
+      x i = y i + τ * ((∑ j : Fin m, A i j * y j) - b i)) :
+    (1 + 2 * τ * μ) *
+        finiteConnectionEnergy (fun i => y i - e i) ≤
+      finiteConnectionEnergy (fun i => x i - e i) := by
+  have hshift : ∀ i,
+      x i - e i =
+        (y i - e i) +
+          τ * (∑ j : Fin m, A i j * (y j - e j)) := by
+    intro i
+    rw [hstep i, hforce i]
+    rw [← Finset.sum_sub_distrib]
+    have hsum :
+        (∑ j : Fin m, (A i j * y j - A i j * e j)) =
+          ∑ j : Fin m, A i j * (y j - e j) := by
+      apply Finset.sum_congr rfl
+      intro j hj
+      ring
+    rw [hsum]
+    ring
+  exact finiteCoupledImplicitEuler_energy_quantitative_contraction_of_coercive
+    A τ μ hτ hμ hcoercive
+    (fun i => x i - e i) (fun i => y i - e i) hshift
