@@ -2285,31 +2285,34 @@ theorem finiteVisibilityRayObjective_minimizer_iff_normal_equation_without_cover
         (finiteVisibilityRayInformation D x -
           finiteVisibilityRayRightHandSide D) 0 = 0 := by
       have hzz' := hzz
-      simp [dot3] at hzz'
+      simp only [dot3, Pi.sub_apply] at hzz'
+      simp only [Pi.sub_apply]
       nlinarith [
         sq_nonneg ((finiteVisibilityRayInformation D x -
-          finiteVisibilityRayRightHandSide D) 0),
-        sq_nonneg ((finiteVisibilityRayInformation D x -
           finiteVisibilityRayRightHandSide D) 1),
+        sq_nonneg ((finiteVisibilityRayInformation D x -
+          finiteVisibilityRayRightHandSide D) 0),
         sq_nonneg ((finiteVisibilityRayInformation D x -
           finiteVisibilityRayRightHandSide D) 2)]
     have h1 :
         (finiteVisibilityRayInformation D x -
           finiteVisibilityRayRightHandSide D) 1 = 0 := by
       have hzz' := hzz
-      simp [dot3] at hzz'
+      simp only [dot3, Pi.sub_apply] at hzz'
+      simp only [Pi.sub_apply]
       nlinarith [
+        sq_nonneg ((finiteVisibilityRayInformation D x -
+          finiteVisibilityRayRightHandSide D) 2),
         sq_nonneg ((finiteVisibilityRayInformation D x -
           finiteVisibilityRayRightHandSide D) 0),
         sq_nonneg ((finiteVisibilityRayInformation D x -
-          finiteVisibilityRayRightHandSide D) 1),
-        sq_nonneg ((finiteVisibilityRayInformation D x -
-          finiteVisibilityRayRightHandSide D) 2)]
+          finiteVisibilityRayRightHandSide D) 1)]
     have h2 :
         (finiteVisibilityRayInformation D x -
           finiteVisibilityRayRightHandSide D) 2 = 0 := by
       have hzz' := hzz
-      simp [dot3] at hzz'
+      simp only [dot3, Pi.sub_apply] at hzz'
+      simp only [Pi.sub_apply]
       nlinarith [
         sq_nonneg ((finiteVisibilityRayInformation D x -
           finiteVisibilityRayRightHandSide D) 0),
