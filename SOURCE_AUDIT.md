@@ -1,3 +1,37 @@
+## 有限 weighted-graph Schrödinger resolvent の正辺連結成分上の定量的経路下界 (2026-12-27)
+
+Added
+`finiteWeightedGraphP123Schrodinger_resolvent_path_lower_bound_on_positive_component`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. It gives an
+explicit lower bound at every target in the positive-edge component
+of a chosen positive-source vertex:
+`(ε / M)^m * (f j / M) ≤ x i` for some finite path length m.
+Unlike the existing global path lower-bound theorem, it does not
+require the graph to be connected outside the component containing j.
+
+**Assumptions:** finite vertex type `Fin n`; symmetric nonnegative
+edge weights and the existing real potential; pointwise
+`0 < c + G.potential i`; uniform `0 < ε` lower bound on every
+positive edge; `0 < M` and
+`c + G.potential i + ∑ j, G.kappa i j ≤ M` at every vertex;
+nonnegative source with `0 < f j`; a supplied candidate solution
+of the coordinatewise resolvent equation; and a positive-edge path
+from each target to j. No global connectedness is assumed.
+
+**Duplicate check:** grepped the complete current
+`FiniteGraphSchrodingerPropagation.lean`; the exact proposed name
+had zero occurrences. GitHub exact-name search returned no matches.
+Semantic search found the existing path lower-bound theorem, but it
+requires global positive-edge connectivity and does not state this
+component-local result.
+
+**UNVERIFIED:** corrected code commit `4d230e6` is pushed to
+`main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full
+repository builds are pending. No local build or GitHub Actions were
+run.
+
+---
+
 ## 有限 weighted-graph Schrödinger resolvent の正辺連結成分上の狭義ソース比較 (2026-12-27)
 
 Added
@@ -25,10 +59,11 @@ returned no matches. Semantic search found only the global
 connected strict-comparison result; it does not give this
 component-local conclusion.
 
-**UNVERIFIED:** code commit `cc57954` is pushed to `main`.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 module build and full
-repository build are pending. No local build or GitHub Actions were
-run.
+**VERIFIED:** Muse confirmed audit commit `7c2c2a0`:
+`CRPCRD.FiniteGraphSchrodingerPropagation` passed with exit 0
+and zero errors, and the full repository build succeeded. This
+includes code commit `cc57954`; theorem statement and assumptions
+are unchanged.
 
 ---
 
