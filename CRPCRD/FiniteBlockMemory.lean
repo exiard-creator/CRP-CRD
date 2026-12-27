@@ -229,4 +229,56 @@ theorem finiteVectorBlock_resolved_exact_memory
       rw [hpow]
       simp only [finiteVectorBlockMemory, add_assoc]
 
+
+/-- Closed finite convolution formula for vector-valued resolved
+memory. Each unresolved input at time k is propagated through the
+resolved dynamics for the remaining N - 1 - k steps.
+
+**Assumptions:** finite coordinate dimensions r and s; arbitrary
+real resolved and unresolved blocks A and B; and an arbitrary
+unresolved vector history. No symmetry, positivity, contraction,
+or invertibility assumption is required. -/
+theorem finiteVectorResolvedMemory_eq_finite_convolution
+    (A : Matrix (Fin r) (Fin r) ℝ)
+    (B : Matrix (Fin r) (Fin s) ℝ)
+    (y : ℕ → Fin s → ℝ) (N : ℕ) :
+    finiteVectorResolvedMemory A B y N =
+      ∑ k ∈ Finset.range N,
+        (A ^ (N - 1 - k)).mulVec (B.mulVec (y k)) := by
+  induction N with
+  | zero =>
+      simp [finiteVectorResolvedMemory]
+  | succ N ih =>
+      rw [finiteVectorResolvedMemory, ih, Finset.sum_range_succ]
+      rw [Matrix.mulVec_add]
+      have hdist :
+          A.mulVec
+              (∑ k ∈ Finset.range N,
+                (A ^ (N - 1 - k)).mulVec (B.mulVec (y k))) =
+            ∑ k ∈ Finset.range N,
+              A.mulVec ((A ^ (N - 1 - k)).mulVec (B.mulVec (y k))) := by
+        induction N with
+        | zero =>
+            simp
+        | succ N ihN =>
+            rw [Finset.sum_range_succ, Matrix.mulVec_add, ihN,
+              Finset.sum_range_succ]
+      rw [hdist]
+      have hsum :
+          (∑ k ∈ Finset.range N,
+              A.mulVec ((A ^ (N - 1 - k)).mulVec (B.mulVec (y k)))) =
+            ∑ k ∈ Finset.range N,
+              (A ^ (N + 1 - 1 - k)).mulVec (B.mulVec (y k)) := by
+        apply Finset.sum_congr rfl
+        intro k hk
+        have hklt : k < N := Finset.mem_range.mp hk
+        have hterm :
+            A.mulVec ((A ^ (N - 1 - k)).mulVec (B.mulVec (y k))) =
+              (A ^ ((N - 1 - k) + 1)).mulVec (B.mulVec (y k)) := by
+          rw [Matrix.mulVec_mulVec, pow_succ']
+        have hexp : (N - 1 - k) + 1 = N + 1 - 1 - k := by omega
+        rw [hterm, hexp]
+      rw [hsum]
+      simp
+
 end CRPCRD.Omnidirectional
