@@ -550,7 +550,10 @@ theorem finiteProjectiveLudersChannel_offDiagonal_block_zero
     simp [Matrix.mul_assoc, hidempotent k, horthogonal k l hkl]
   · have hzero : P k * P j = 0 :=
       horthogonal k j (Ne.symm hjk)
-    simp [Matrix.mul_assoc, hzero]
+    calc P k * (P j * A * P j) * P l
+        = (P k * P j) * (A * P j * P l) := by
+          simp [Matrix.mul_assoc]
+      _ = 0 := by rw [hzero]; simp
 
 /-- The finite projective Lüders channel is self-adjoint for the
 Hilbert-Schmidt trace pairing. Thus its action on either argument of
