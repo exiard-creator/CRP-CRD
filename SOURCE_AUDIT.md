@@ -1,3 +1,34 @@
+## 有限 Lüders チャネルによる異なる射影 sector 間 coherence の消去 (2026-12-27)
+
+Added `finiteProjectiveLudersChannel_offDiagonal_block_zero` to
+`CRPCRD/FiniteGeneralMixedInstrument.lean`. The output of the
+nonselective Lüders channel has zero matrix block between any two
+distinct projector sectors. This proves explicit off-diagonal
+coherence removal even when the projector family is incomplete.
+
+**Assumptions:** finite outcome and coordinate types; every
+projector is self-adjoint and idempotent; and distinct projectors
+are orthogonal in the ordered-product sense. The input matrix is
+arbitrary. Completeness (`∑ k, P k = 1`), positivity, and trace
+normalization are not assumed.
+
+**Duplicate check:** grepped the complete current
+`FiniteGeneralMixedInstrument.lean` before implementation; the
+exact declaration name had zero matches. GitHub exact-name and
+semantic searches for off-diagonal block elimination by an
+incomplete finite Lüders channel returned no equivalent theorem.
+The existing channel idempotence and complete-family fixed-point
+characterization do not state this cross-sector block identity
+without completeness. The theorem is inside `namespace CRPCRD`,
+after the channel definition and its idempotence result.
+
+**UNVERIFIED:** code commit `5776c23` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module build and full
+repository build are pending. No local build or GitHub Actions
+were run.
+
+---
+
 ## 完全な有限射影族による行列の sector-to-sector block 展開 (2026-12-27)
 
 Added `finiteProjectiveLudersChannel_complete_block_expansion` to
@@ -20,10 +51,11 @@ state this ordered sector-block expansion. The theorem is inside
 `namespace CRPCRD`, immediately after the channel definition and
 before the related channel identities.
 
-**UNVERIFIED:** code commit `2eb765e` is pushed to `main`.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 module build and full
-repository build are pending. No local build or GitHub Actions
-were run.
+**VERIFIED:** Muse confirmed corrected code commit `4a337af`:
+`CRPCRD.FiniteGeneralMixedInstrument` passed with exit 0 and zero
+errors, and the full repository build succeeded. The correction
+removes redundant sum-congruence steps after `Matrix.mul_sum`;
+the theorem statement and assumptions are unchanged.
 
 ---
 
