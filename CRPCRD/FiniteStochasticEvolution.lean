@@ -142,6 +142,74 @@ theorem finiteStochasticKernelComp_uniformMinorization
           exact mul_le_mul (hK i k) (hL k j) hεL (le_trans hεK (hK i k))
 
 
+/-- Uniform entrywise minorization composes across an arbitrary
+finite list of stochastic kernels. Starting from a kernel whose
+entries are bounded below by ε₀, composing m further kernels whose
+entries are each bounded below by ε yields the bound
+n^m * ε₀ * ε^m.
+
+**Assumptions:** a fixed finite state space Fin n; a seed finite
+nonnegative column-stochastic kernel; a finite list of such kernels;
+nonnegative lower-bound constants ε₀ and ε; and the stated
+entrywise lower bounds for the seed and every listed kernel. No
+irreducibility, reversibility, invariant state, or strict positivity
+beyond the explicit lower bounds is assumed. The result iterates the
+binary composition minorization law and is stated for an arbitrary
+finite horizon. -/
+theorem finiteStochasticKernelFiniteComposition_uniformMinorization
+    {n : ℕ} (K : FiniteStochasticKernel n)
+    (ks : List (FiniteStochasticKernel n))
+    (ε₀ ε : ℝ)
+    (hε₀ : 0 ≤ ε₀) (hε : 0 ≤ ε)
+    (hK : ∀ i j, ε₀ ≤ K.weight i j)
+    (hks : ∀ L ∈ ks, ∀ i j, ε ≤ L.weight i j) :
+    ∀ i j,
+      (n : ℝ) ^ ks.length * ε₀ * ε ^ ks.length ≤
+        (ks.foldl finiteStochasticKernelComp K).weight i j := by
+  induction ks generalizing K ε₀ with
+  | nil =>
+      intro i j
+      simpa using hK i j
+  | cons L ks ih =>
+      have hL : ∀ i j, ε ≤ L.weight i j := by
+        intro i j
+        exact hks L (by simp) i j
+      have htail : ∀ M ∈ ks, ∀ i j, ε ≤ M.weight i j := by
+        intro M hM i j
+        exact hks M (by simp [hM]) i j
+      have hfirst :
+          ∀ i j, (n : ℝ) * ε₀ * ε ≤
+            (finiteStochasticKernelComp K L).weight i j :=
+        finiteStochasticKernelComp_uniformMinorization
+          K L ε₀ ε hε₀ hε hK hL
+      have hrec :=
+        ih (K := finiteStochasticKernelComp K L)
+          (ε₀ := (n : ℝ) * ε₀ * ε) (le_of_eq rfl)
+          hfirst htail
+      intro i j
+      have hrec' :
+          (n : ℝ) ^ ks.length * ((n : ℝ) * ε₀ * ε) *
+              ε ^ ks.length ≤
+            (ks.foldl finiteStochasticKernelComp
+              (finiteStochasticKernelComp K L)).weight i j := by
+        simpa using hrec i j
+      calc
+        (n : ℝ) ^ (ks.length + 1) * ε₀ * ε ^ (ks.length + 1) =
+            (n : ℝ) ^ ks.length * ((n : ℝ) * ε₀ * ε) *
+              ε ^ ks.length := by
+                rw [pow_succ]
+                ring
+        _ ≤
+            (ks.foldl finiteStochasticKernelComp
+              (finiteStochasticKernelComp K L)).weight i j := hrec'
+      simpa [List.length_cons, List.foldl_cons] using
+        (show
+          (n : ℝ) ^ (ks.length + 1) * ε₀ * ε ^ (ks.length + 1) ≤
+            (ks.foldl finiteStochasticKernelComp
+              (finiteStochasticKernelComp K L)).weight i j
+          from le_rfl)
+
+
 /-- One discrete evolution step by a column-stochastic kernel. -/
 def finiteStochasticEvolution {n : ℕ}
     (K : FiniteStochasticKernel n) (ρ : FiniteProbabilityState n) :
