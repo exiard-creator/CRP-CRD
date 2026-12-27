@@ -23,10 +23,11 @@ three-stage and selective-Heisenberg composition dependencies,
 inside `namespace CRPCRD` and the existing noncomputable section,
 outside all existing proofs.
 
-**UNVERIFIED:** code commit
-`3c22d1fcd76e0d3512cf0d733088dd42e1fb886e` is pushed to `main`.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
-builds are pending. No GitHub Actions were run.
+**VERIFIED:** Muse confirmed that code commit
+`3c22d1fcd76e0d3512cf0d733088dd42e1fb886e` builds successfully:
+target module `CRPCRD.FiniteGeneralKrausInstrument` exited 0 with
+zero errors, and the full repository build also succeeded. No
+GitHub Actions were run.
 
 ---
 
@@ -15457,3 +15458,34 @@ uses; it is outside all existing proof blocks.
 are pushed to `main`. Muse's Lean 4.19.0 target-module and
 full-repository builds are pending. No local build or GitHub Actions
 were run.
+
+
+## 四段階有限 Kraus instrument の第4 outcome 周辺化則 (2026-12-28)
+
+Added `finiteGeneralKrausInstrumentCompose_fourStage_effect_fourth_marginal`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. Summing the four-stage
+joint effects over every fourth-stage outcome, while retaining
+arbitrary selected event subsets in the first three stages, recovers
+the three-stage joint-event effect exactly at the operator level.
+
+**Assumptions:** four finite Kraus instruments on the same finite
+system, finite outcome and Kraus-index types, and the completeness
+identities packaged in their structures; arbitrary finite event
+subsets at the first three stages. The fourth-stage outcome is summed
+over its full finite type. No input state or nonzero-probability
+assumption is required.
+
+**Duplicate check:** exact-name and semantic GitHub searches returned
+no matches. The proof applies the existing two-stage fourth-outcome
+marginal identity to the composite of the first three instruments.
+The declaration is appended after all referenced results, inside
+`namespace CRPCRD` and the existing noncomputable section, outside
+all existing proofs.
+
+**UNVERIFIED:** code commit
+`916deaaa749b826e3fb7ba72b5842cbe861dfd5d` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
+builds are pending. No GitHub Actions were run.
+
+---
+
