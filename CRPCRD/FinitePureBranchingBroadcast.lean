@@ -721,6 +721,49 @@ theorem finiteUnrestrictedMixedBranchingGlobalMatrix_trace_one
   rw [finiteUnrestrictedMixedBranching_partialTrace_eq_mixture]
   exact finiteUnrestrictedMixedBranchingReducedMatrix_trace_one M
 
+
+/-- The pre-trace global matrix of an arbitrary finite classical
+mixture of pure branching components is positive semidefinite.
+Each component is a rank-one outer product of its full branching
+amplitude, and the nonnegative classical weights preserve positivity.
+
+**Assumptions:** finite pointer, retained, discarded, and mixture
+index types; each component has the finite branching data above; and
+the classical mixture weights are nonnegative. Weight normalization,
+record normalization, and discarded-record orthogonality are not
+needed for positivity itself. -/
+theorem finiteUnrestrictedMixedBranchingGlobalMatrix_positive
+    {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
+    (M : FiniteUnrestrictedMixedBranchingData
+      (K := K) (H := H) (D := D) Λ) :
+    Matrix.PosSemidef (finiteUnrestrictedMixedBranchingGlobalMatrix M) := by
+  classical
+  have hcomponent (ℓ : Λ) :
+      Matrix.PosSemidef
+        (finitePureBranchingGlobalMatrix (M.component ℓ)) := by
+    simpa [finitePureBranchingGlobalMatrix] using
+      (finiteBranchingOuterProduct_posSemidef
+        (fun a : (K × H) × D =>
+          finitePureBranchingAmplitude (M.component ℓ)
+            a.1.1 a.1.2 a.2))
+  have hsum : ∀ s : Finset Λ,
+      Matrix.PosSemidef
+        (∑ ℓ ∈ s, (M.weight ℓ : ℂ) •
+          finitePureBranchingGlobalMatrix (M.component ℓ)) := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty =>
+        simp
+        exact Matrix.PosSemidef.zero
+    | @insert ℓ s hℓs ih =>
+        rw [Finset.sum_insert hℓs]
+        exact Matrix.PosSemidef.add
+          (finitePosSemidef_ofReal_smul _
+            (hcomponent ℓ) (M.weight ℓ) (M.weight_nonneg ℓ))
+          ih
+  simpa [finiteUnrestrictedMixedBranchingGlobalMatrix] using
+    hsum Finset.univ
+
 end
 
 end CRPCRD
