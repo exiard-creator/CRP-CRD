@@ -4849,4 +4849,64 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_two_potential_l1_stability
     ring
   simpa only [hsource_eq] using hsource
 
+
+/-- Joint L¹ stability of the finite weighted-graph Schrödinger
+resolvent under simultaneous changes of source and on-site
+potential. With unchanged edge couplings, the solution difference
+is controlled by the L¹ norm of the combined forcing perturbation:
+the source difference plus the potential difference multiplied
+pointwise by the second solution.
+
+**Assumptions:** finite vertex type `Fin n`; two symmetric,
+nonnegative weighted graphs with identical edge-coupling arrays;
+a common real shift c; a coercivity margin `0 < μ` and
+`μ ≤ c + G.potential i` at every vertex for the reference graph;
+and two candidate fields satisfying the displayed equations for
+possibly different sources f and g. No connectedness or positive
+lower bound on individual edge weights is required. The result is
+conditional on the supplied candidate solutions and asserts no
+existence theorem. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_joint_l1_stability
+    {n : ℕ} (G W : FiniteWeightedGraphP123 n)
+    (c μ : ℝ) (hμ : 0 < μ)
+    (hcoercive : ∀ i : Fin n, μ ≤ c + G.potential i)
+    (hweights : ∀ i j : Fin n, G.kappa i j = W.kappa i j)
+    (f g x y : Fin n → ℝ)
+    (hx : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i)
+    (hy : ∀ i,
+      c * y i +
+        (W.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction W y i) = g i) :
+    μ * (∑ i, |x i - y i|) ≤
+      ∑ i, |(f i - g i) +
+        (W.potential i - G.potential i) * y i| := by
+  have hsameL (i : Fin n) :
+      finiteWeightedGraphP123LaplacianAction G y i =
+        finiteWeightedGraphP123LaplacianAction W y i := by
+    simp only [finiteWeightedGraphP123LaplacianAction]
+    apply Finset.sum_congr rfl
+    intro j hj
+    rw [hweights i j]
+  have hyG : ∀ i,
+      c * y i +
+        (G.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction G y i) =
+        g i + (G.potential i - W.potential i) * y i := by
+    intro i
+    rw [hsameL i]
+    linarith [hy i]
+  have hbound :=
+    finiteWeightedGraphP123Schrodinger_resolvent_source_l1_stability
+      G c μ hμ hcoercive x y f
+      (fun i => g i + (G.potential i - W.potential i) * y i)
+      hx hyG
+  have hsource_eq (i : Fin n) :
+      f i - (g i + (G.potential i - W.potential i) * y i) =
+        (f i - g i) + (W.potential i - G.potential i) * y i := by
+    ring
+  simpa only [hsource_eq] using hbound
+
 end CRPCRD
