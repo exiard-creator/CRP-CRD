@@ -198,10 +198,11 @@ theorem finitePointerProjector_block_decomposition_eliminates_cross_sector_block
   intro k hk
   by_cases hik : i = k
   · subst k
-    have hright : P i * H * P i * P j = 0 := by
-      rw [← Matrix.mul_assoc, horth i j hij]
-      simp
-    exact hright
+    calc
+      P i * (P i * H * P i) * P j =
+          P i * (P i * H) * (P i * P j) := by
+            simp only [Matrix.mul_assoc]
+      _ = 0 := by rw [horth i j hij]; simp
   · have hleft : P i * P k = 0 := horth i k hik
     calc
       P i * (P k * H * P k) * P j =
