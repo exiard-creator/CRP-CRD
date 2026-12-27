@@ -1470,11 +1470,24 @@ theorem finiteGeneralKrausInstrumentCompose_joint_event_probability_eq_effectTra
           (∑ k ∈ s, ∑ j ∈ t,
             finiteGeneralKrausInstrumentEffect
               (finiteGeneralKrausInstrumentCompose M N) (k, j)))).re := by
-          congr 1
-          rw [Matrix.mul_sum, Matrix.trace_sum]
+          have h1 : ∀ k ∈ s,
+              Matrix.trace (ρ.matrix *
+                ∑ j ∈ t, finiteGeneralKrausInstrumentEffect
+                  (finiteGeneralKrausInstrumentCompose M N) (k, j)) =
+              ∑ j ∈ t, Matrix.trace (ρ.matrix *
+                finiteGeneralKrausInstrumentEffect
+                  (finiteGeneralKrausInstrumentCompose M N) (k, j)) := by
+            intro k hk
+            rw [Matrix.mul_sum, Matrix.trace_sum]
+          conv_rhs => rw [Matrix.mul_sum, Matrix.trace_sum,
+            Finset.sum_congr rfl h1]
+          change _ = Complex.reAddGroupHom _
+          rw [map_sum Complex.reAddGroupHom]
           apply Finset.sum_congr rfl
           intro k hk
-          rw [Matrix.mul_sum, Matrix.trace_sum]
+          change _ = Complex.reAddGroupHom _
+          rw [map_sum Complex.reAddGroupHom]
+          exact Finset.sum_congr rfl (fun j _ => rfl)
     _ = (Matrix.trace (ρ.matrix *
           (∑ k ∈ s,
             finiteGeneralKrausInstrumentSelectiveHeisenbergApply M k
