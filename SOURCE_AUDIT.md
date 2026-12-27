@@ -10023,3 +10023,45 @@ The file `error/error.md` was not modified.
 **UNVERIFIED:** corrected code commit `3ee6b2c` and this audit
 record are pushed to `main`. Muse's module and full repository
 rebuild are pending. No local build or GitHub Actions were run.
+
+
+## 有限グラフ Schrödinger resolvent の shift 摂動に対する L² 安定性 (2026-12-27)
+
+Added `finiteWeightedGraphP123Schrodinger_resolvent_shift_stability_bound`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. For solutions
+with different real shifts c and d, the estimate controls their
+squared L² distance by the squared combined residual
+`f - g + (d - c) * y`. Thus it quantifies the effect of changing
+both the source and the resolvent shift, rather than only proving
+order monotonicity or a same-shift source stability estimate.
+
+**Assumptions:** finite symmetric nonnegative weighted graph with
+fixed real on-site potential; reference shift c with a uniform
+pointwise coercivity margin μ > 0, namely μ ≤ c + Vᵢ; arbitrary
+real shift d; and two candidate solutions satisfying the two
+coordinatewise resolvent equations. No connectedness or positive
+lower bound on edge weights is required. This is a finite,
+discrete, conditional estimate and asserts no existence result.
+
+**Duplicate check:** grep/search checked the exact declaration
+`finiteWeightedGraphP123Schrodinger_resolvent_shift_stability_bound`
+and semantic variants for L² stability under distinct shifts.
+Existing `finiteWeightedGraphP123Schrodinger_resolvent_l2_difference_bound`
+covers source changes only at one fixed shift; existing
+`finiteWeightedGraphP123Schrodinger_resolvent_two_shift_pairing`
+is a scalar Green pairing identity, not a norm estimate for the
+difference of solutions. The existing shift-monotonicity results
+require ordered shifts and nonnegative sources and do not provide
+this quantitative estimate. No equivalent declaration was found.
+
+**UNVERIFIED:** code commit `42b699b` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+build are pending. No local build or GitHub Actions were run.
+
+## 有限グラフ Schrödinger resolvent の二つの shift に対する Green 恒等式 — Muse確認 (2026-12-27)
+
+Muse confirmed commit `9647c65`: `CRPCRD.FiniteGraphSchrodingerPropagation`
+passed with exit 0 and zero errors, and the full repository build
+succeeded. The proof-structure correction removing the redundant
+four-line `congr` block is therefore **VERIFIED**; the theorem
+statement and assumptions are unchanged.
