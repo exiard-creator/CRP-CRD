@@ -13363,6 +13363,6 @@ weighted score variance. The new theorem is inside
 `namespace CRPCRD`, after the Fisher definitions and the
 coarse-graining inequality it refines.
 
-**UNVERIFIED:** code commit `85c4a65` is pushed to `main`.
+**UNVERIFIED:** corrected proof commit `7bb1deb` is pushed to `main` (superseding initial implementation commit `85c4a65`).
 Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
 builds are pending. No local build or GitHub Actions were run.
