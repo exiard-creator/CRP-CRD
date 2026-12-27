@@ -233,6 +233,46 @@ theorem finiteGeneralKrausInstrumentSelectiveHeisenbergAmplification_posSemidef
   exact hsum Finset.univ
 
 
+/-- The selected-outcome Heisenberg amplification sends the identity
+observable to the selected outcome effect tensored with the ancilla
+identity.
+
+**Assumptions:** finite system, outcome, Kraus-index, and ancilla
+types, and an arbitrary selected outcome. No Kraus-completeness or
+outcome-normalization assumption is needed; the identity is mapped
+to the (possibly subunital) selected effect. -/
+theorem finiteGeneralKrausInstrumentSelectiveHeisenbergAmplification_one
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (k : κ) {β : Type*} [Fintype β] [DecidableEq β] :
+    finiteGeneralKrausInstrumentSelectiveHeisenbergAmplification M k
+        (1 : Matrix (ι × β) (ι × β) ℂ) =
+      (finiteGeneralKrausInstrumentEffect M k) ⊗ₖ
+        (1 : Matrix β β ℂ) := by
+  classical
+  have hterm (a : α) :
+      (((M.operators k a)ᴴ) ⊗ₖ (1 : Matrix β β ℂ)) *
+          (1 : Matrix (ι × β) (ι × β) ℂ) *
+          (((M.operators k a)ᴴ) ⊗ₖ (1 : Matrix β β ℂ))ᴴ =
+        ((M.operators k a)ᴴ * M.operators k a) ⊗ₖ
+          (1 : Matrix β β ℂ) := by
+    rw [Matrix.mul_one]
+    ext ⟨i, b⟩ ⟨j, c⟩
+    by_cases hbc : b = c
+    · subst c
+      simp [Matrix.mul_apply, Fintype.sum_prod_type,
+        Finset.sum_mul, Finset.mul_sum, Matrix.one_apply]
+    · simp [Matrix.mul_apply, Fintype.sum_prod_type, hbc, Ne.symm hbc,
+        Finset.sum_mul, Finset.mul_sum, Matrix.one_apply]
+  unfold finiteGeneralKrausInstrumentSelectiveHeisenbergAmplification
+  rw [Finset.sum_congr rfl (fun a _ => hterm a)]
+  ext ⟨i, b⟩ ⟨j, c⟩
+  by_cases hbc : b = c
+  · subst c
+    simp [finiteGeneralKrausInstrumentEffect, Matrix.sum_apply,
+      Matrix.kronecker_apply, Matrix.one_apply_eq, mul_one]
+  · simp [finiteGeneralKrausInstrumentEffect, Matrix.sum_apply,
+      Matrix.kronecker_apply, hbc, Ne.symm hbc, Matrix.one_apply]
+
 /-- The ancilla-amplified Heisenberg map is unital on every finite
 ancilla. Together with the preceding complete-positivity theorem,
 this identifies the amplified adjoint map as a unital positive map
