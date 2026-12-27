@@ -263,7 +263,12 @@ theorem finiteModeCoupling_commutes_cutoff_iff_no_cross_terms
         (if P i then V i j else 0) =
           (if P j then V i j else 0) := by
       have h := congrFun (h e) i
-      simpa [finiteModeCutoff, finiteModeCoupling, e] using h
+      simp only [finiteModeCutoff, finiteModeCoupling, e, mul_ite, mul_one, mul_zero] at h
+      rw [Finset.sum_eq_single j (s := Finset.univ) (f := fun x => if P x then if x = j then V i x else 0 else 0)] at h
+      · simpa using h
+      · intro x _ hxj
+        by_cases hPx : P x <;> simp [hPx, hxj]
+      · simp
     rcases hcross with hleft | hright
     · simp [hleft.1, hleft.2] at hentry
       exact hentry
