@@ -1604,7 +1604,7 @@ theorem finiteGeneralPartialTraceRight_discardedKraus_four_stage_weighted_compos
       ∑ q : G × (F × E),
         (U q.1 * (W q.2.1 * V q.2.2))ᴴ *
           (∑ h, (X h)ᴴ * T * X h) *
-          (U q.1 * (W q.2.1 * V q.2.2)) := by
+          (U q.1 * (W q.2.1 * V q.2.2))) := by
             exact finiteGeneralPartialTraceRight_discardedKraus_weighted_sequential_compose
               (D := D)
               (V := fun q : G × (F × E) =>
