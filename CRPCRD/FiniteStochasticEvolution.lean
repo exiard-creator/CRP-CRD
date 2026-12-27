@@ -2977,7 +2977,7 @@ Assumptions: a finite nonnegative column-stochastic kernel on Fin n
 and the explicit nonemptiness condition 0 < n. No irreducibility,
 reversibility, aperiodicity, or positive lower bound on transition
 weights is assumed. -/
-theorem finiteStochasticKernel_invariant_probability_exists
+theorem finiteStochasticKernel_exists_invariantProbability
     {n : ℕ} (K : FiniteStochasticKernel n) (hn : 0 < n) :
     ∃ σ : FiniteProbabilityState n,
       finiteStochasticEvolution K σ = σ := by
@@ -3051,7 +3051,6 @@ theorem finiteStochasticKernel_invariant_probability_exists
         simp [finiteStochasticEvolutionIterate]
     | succ k ih =>
         rw [Finset.sum_range_succ, ih]
-        simp only [finiteStochasticEvolutionIterate]
         ring
   have hboundary (m : ℕ) (i : Fin n) :
       evolveVec (cesaro m) i - cesaro m i =
