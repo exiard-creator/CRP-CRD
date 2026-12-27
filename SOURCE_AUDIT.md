@@ -5362,10 +5362,16 @@ infinite-dimensional or continuous theorem.
   that module independently derives a unique supported coordinate
   from the commutant condition. `FiniteControlledInteractionExponential.lean`
   proves the finite block-diagonal exponential identity and unitarity.
-  These are finite-coordinate algebraic results. The full
-  state-vector record-generation formula and conditional-ray
-  distinguishability remain unformalized; no general bounded-operator
-  spectral theorem or continuous-time Hilbert-space result is claimed.
+  These finite-coordinate results now also include
+  `finiteControlledPointerMatrix_productState_action`, the exact
+  controlled action on arbitrary finite product input vectors, and
+  `finiteEnvironmentRecords_rankOneProjector_perfectly_distinguishes`,
+  which constructs the rank-one record projector and proves that it
+  fixes its normalized ray while annihilating an orthogonal ray.
+  The finite state-vector record-generation and conditional-ray
+  distinguishability steps are therefore formalized. No general
+  bounded-operator spectral theorem or continuous-time
+  Hilbert-space result is claimed.
 - Theorem 8.26: FiniteRepeatableRecords.lean formalizes the
   finite two-component product-state argument. AbstractRepeatableRecords.lean
   generalizes its algebraic core to arbitrary system and apparatus
