@@ -646,7 +646,8 @@ theorem finiteVisibilityRayInformation_quadratic_nonneg
   apply mul_nonneg (D.visibility_nonneg q)
   let P := finiteRayTransverseProjection (D.direction q)
   by_cases hz : P e = 0
-  · simp [hz, dot3]
+  · have hz' : finiteRayTransverseProjection (D.direction q) e = 0 := hz
+    simp [hz', dot3]
   · have hproj : P (P e) = P e :=
       finiteRayTransverseProjection_idempotent
         (D.direction q) e (D.direction_unit q)
@@ -1531,8 +1532,9 @@ theorem finiteVisibilityRayObjective_global_minimum_without_coverage
     ∀ x, finiteVisibilityRayObjective D xstar ≤
       finiteVisibilityRayObjective D x := by
   intro x
-  rw [finiteVisibilityRayObjective_difference D xstar x hself hnormal]
-  exact finiteVisibilityRayInformation_quadratic_nonneg D (x - xstar)
+  have hdiff := finiteVisibilityRayObjective_difference D xstar x hself hnormal
+  have hnonneg := finiteVisibilityRayInformation_quadratic_nonneg D (x - xstar)
+  linarith
 
 /-- The inverse estimator map in the algebraic Gaussian model is
 self-adjoint, so its right covariance factor is its adjoint. -/
