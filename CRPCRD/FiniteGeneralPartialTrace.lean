@@ -1167,6 +1167,47 @@ theorem finiteGeneralPartialTraceRight_discardedKraus_three_stage_effect_compose
           exact finiteGeneralPartialTraceRight_discardedKraus_weighted_sequential_compose
             (D := D) V W (∑ k, (U k)ᴴ * U k)
 
+/-- Three successive finite discarded-factor Kraus families obey a
+weighted effect-composition law for an arbitrary intermediate
+observable T. Unlike the unweighted three-stage effect identity, T
+need not be the identity: it is pulled back through all three stages.
+The rightmost family V acts first, followed by W and then U.
+
+**Assumptions:** finite discarded coordinate type and finite index
+types E, F, and G; arbitrary complex Kraus matrices V, W, U and an
+arbitrary complex matrix T. No completeness, positivity,
+Hermiticity, invertibility, or normalization assumption is imposed. -/
+theorem finiteGeneralPartialTraceRight_discardedKraus_three_stage_weighted_compose
+    {E F G : Type*} [Fintype E] [DecidableEq E]
+    [Fintype F] [DecidableEq F]
+    [Fintype G] [DecidableEq G]
+    (V : E → Matrix D D ℂ)
+    (W : F → Matrix D D ℂ)
+    (U : G → Matrix D D ℂ)
+    (T : Matrix D D ℂ) :
+    (∑ p : G × (F × E),
+      (U p.1 * (W p.2.1 * V p.2.2))ᴴ * T *
+        (U p.1 * (W p.2.1 * V p.2.2))) =
+      ∑ i, (V i)ᴴ *
+        (∑ j, (W j)ᴴ * (∑ k, (U k)ᴴ * T * U k) * W j) * V i := by
+  calc
+    (∑ p : G × (F × E),
+        (U p.1 * (W p.2.1 * V p.2.2))ᴴ * T *
+          (U p.1 * (W p.2.1 * V p.2.2))) =
+      ∑ q : F × E,
+        (W q.1 * V q.2)ᴴ *
+          (∑ k, (U k)ᴴ * T * U k) *
+          (W q.1 * V q.2) := by
+            exact finiteGeneralPartialTraceRight_discardedKraus_weighted_sequential_compose
+              (D := D) (V := fun q : F × E => W q.1 * V q.2)
+              (W := U) T
+    _ = ∑ i, (V i)ᴴ *
+        (∑ j, (W j)ᴴ * (∑ k, (U k)ᴴ * T * U k) * W j) * V i := by
+          exact finiteGeneralPartialTraceRight_discardedKraus_weighted_sequential_compose
+            (D := D) (V := V) (W := W)
+            (∑ k, (U k)ᴴ * T * U k)
+
+
 
 
 
