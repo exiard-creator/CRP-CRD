@@ -4014,4 +4014,51 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_two_shift_pairing
   ring
 
 
+/-- Symmetry of the finite weighted-graph Schrödinger Green kernel.
+For point sources at vertices i and j, the unique solutions have
+cross-components equal: the response at j to a unit source at i
+equals the response at i to a unit source at j.
+
+**Assumptions:** finite vertex type Fin n; the existing symmetric,
+nonnegative weighted graph and real on-site potential; and strict
+pointwise positivity of c + Vᵢ. No connectedness or positive
+lower bound on edge weights is required. Existence and uniqueness
+of the two point-source solutions follow from the same diagonal
+positivity premise. This is a finite-dimensional identity. -/
+theorem finiteWeightedGraphP123Schrodinger_greenKernel_symmetric
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : ℝ) (hdiag : ∀ k : Fin n, 0 < c + G.potential k)
+    (i j : Fin n) :
+    ∃ x y : Fin n → ℝ,
+      (∀ k,
+        c * x k +
+          (G.potential k * x k +
+            finiteWeightedGraphP123LaplacianAction G x k) =
+          (if k = i then 1 else 0)) ∧
+      (∀ k,
+        c * y k +
+          (G.potential k * y k +
+            finiteWeightedGraphP123LaplacianAction G y k) =
+          (if k = j then 1 else 0)) ∧
+      x j = y i := by
+  obtain ⟨x, hx, _huniqueX⟩ :=
+    finiteWeightedGraphP123Schrodinger_resolvent_existsUnique
+      G c hdiag (fun k => if k = i then 1 else 0)
+  obtain ⟨y, hy, _huniqueY⟩ :=
+    finiteWeightedGraphP123Schrodinger_resolvent_existsUnique
+      G c hdiag (fun k => if k = j then 1 else 0)
+  have hrec :=
+    finiteWeightedGraphP123Schrodinger_resolvent_reciprocity
+      G c (fun k => if k = i then 1 else 0)
+      (fun k => if k = j then 1 else 0) x y hx hy
+  have hleft :
+      (∑ k, y k * (if k = i then 1 else 0)) = y i := by
+    simp
+  have hright :
+      (∑ k, x k * (if k = j then 1 else 0)) = x j := by
+    simp
+  rw [hleft, hright] at hrec
+  exact ⟨x, y, hx, hy, hrec.symm⟩
+
+
 end CRPCRD
