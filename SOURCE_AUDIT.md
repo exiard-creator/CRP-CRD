@@ -22,10 +22,16 @@ declaration was found. The existing subset-mass balance theorem
 gives total incoming mass into S from all sources, but does not
 separate cross-boundary inflow and outflow or assert their equality.
 
-**UNVERIFIED:** code commit `5f85f13` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
-full repository builds are pending. No local build or GitHub
-Actions were run.
+**Muse correction (2026-12-27):** Muse reported proof errors at
+lines 2558 and 2575. Replaced the second `hout` calc step with
+the explicit reverse sum-distribution rewrite and pointwise
+`Finset.sum_congr` proof, then removed the trailing `dsimp [T]`.
+The theorem statement and assumptions are unchanged.
+Correction code commit: `ebe4ec5`.
+
+**UNVERIFIED:** code commit `ebe4ec5` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 rebuild is
+pending. No local build or GitHub Actions were run.
 
 ---
 
