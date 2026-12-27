@@ -2023,6 +2023,14 @@ theorem finiteVisibilityRayObjective_centered_second_difference
               finiteVisibilityRayRightHandSide D) v) +
           dot3 (finiteVisibilityRayInformation D v) v := by
     simpa [mul_assoc] using hminus
+  have hplus' :
+      finiteVisibilityRayObjective D (x + v) -
+          finiteVisibilityRayObjective D x =
+        2 * dot3
+            (finiteVisibilityRayInformation D x -
+              finiteVisibilityRayRightHandSide D) v +
+          dot3 (finiteVisibilityRayInformation D v) v := by
+    simpa using hplus
   linarith
 
 
