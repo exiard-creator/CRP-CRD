@@ -342,4 +342,24 @@ theorem finitePointerMatrix_commutes_with_two_sided_inverse
     _ = R * P := by rw [hleft]; simp
 
 
+
+/-- A one-sided inverse is sufficient for commutant preservation in
+finite complex matrix dimension: a right inverse of the interaction
+matrix is automatically also a left inverse.
+
+**Assumptions:** a finite coordinate type; arbitrary complex square
+matrices P, H, and R; P * H = H * P; and the single identity
+H * R = 1. No separate premise R * H = 1, normality,
+self-adjointness, positivity, or spectral nondegeneracy is required. -/
+theorem finitePointerMatrix_commutes_with_right_inverse
+    {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (P H R : Matrix ι ι ℂ)
+    (hcomm : P * H = H * P)
+    (hright : H * R = 1) :
+    P * R = R * P := by
+  have hleft : R * H = 1 := (mul_eq_one_comm).mp hright
+  exact finitePointerMatrix_commutes_with_two_sided_inverse
+    P H R hcomm hright hleft
+
+
 end CRPCRD
