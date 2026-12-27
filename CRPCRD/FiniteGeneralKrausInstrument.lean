@@ -2802,4 +2802,5 @@ theorem finiteGeneralKrausInstrumentCompose_eightStage_effect_eighth_marginal
       (finiteGeneralKrausInstrumentCompose
         (finiteGeneralKrausInstrumentCompose
           (finiteGeneralKrausInstrumentCompose
-            (finiteGeneralKrausInstrumentCompose M N) P) Q) R) S) T q
+            (finiteGeneralKrausInstrumentCompose
+              (finiteGeneralKrausInstrumentCompose M N) P) Q) R) S) T) U q
