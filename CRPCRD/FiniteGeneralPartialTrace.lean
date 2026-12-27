@@ -277,19 +277,60 @@ theorem finiteGeneralPartialTraceRight_discardedUnitary_invariant
         if u = v then 1 else 0 := by
     have h := congrArg (fun X : Matrix D D ℂ => X v u) hU
     simpa [Matrix.mul_apply, Matrix.conjTranspose_apply,
-      mul_comm] using h
+      Matrix.one_apply, mul_comm, eq_comm] using h
   ext a b
-  simp only [finiteGeneralPartialTraceRight, Matrix.mul_apply,
-    finiteGeneralPartialTraceRight_discardedLift,
-    Matrix.conjTranspose_apply]
-  simp only [Finset.sum_ite_eq, Finset.sum_ite_eq',
-    Finset.mem_univ, ↓reduceIte, mul_zero, zero_mul]
-  simp_rw [Finset.sum_comm (s := Finset.univ) (t := Finset.univ)]
-  simp_rw [Finset.sum_comm (s := Finset.univ) (t := Finset.univ)]
-  simp_rw [← Finset.sum_mul]
-  simp_rw [← Finset.mul_sum]
-  simp_rw [hcol]
-  simp
+  have hterm (z : D) :
+      ((finiteGeneralPartialTraceRight_discardedLift (A := A) (D := D) U * M *
+        (finiteGeneralPartialTraceRight_discardedLift (A := A) (D := D) U)ᴴ) :
+        Matrix (A × D) (A × D) ℂ) (a, z) (b, z) =
+      ∑ u, ∑ v, U z u * M (a, u) (b, v) * star (U z v) := by
+    rw [Matrix.mul_apply]
+    have hsingle : ∀ q : A × D,
+        (finiteGeneralPartialTraceRight_discardedLift (A := A) (D := D) U * M)
+          (a, z) q = ∑ u, U z u * M (a, u) q := by
+      intro q
+      simp only [Matrix.mul_apply, finiteGeneralPartialTraceRight_discardedLift,
+        Fintype.sum_prod_type]
+      simp [Finset.sum_mul]
+    simp_rw [hsingle]
+    simp only [Matrix.conjTranspose_apply,
+      finiteGeneralPartialTraceRight_discardedLift, Fintype.sum_prod_type]
+    rw [Finset.sum_eq_single b]
+    · rw [Finset.sum_comm]
+      simp [Finset.sum_mul, Finset.mul_sum, mul_assoc]
+    · intro x _ hx
+      simp [Ne.symm hx]
+    · simp
+  simp only [finiteGeneralPartialTraceRight]
+  simp_rw [hterm]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro u _
+  have hsum : (∑ z : D, ∑ v : D,
+        U z u * M (a, u) (b, v) * star (U z v)) = M (a, u) (b, u) := by
+    rw [Finset.sum_comm]
+    rw [Finset.sum_eq_single u]
+    · have hfactor : (∑ z : D,
+          U z u * M (a, u) (b, u) * star (U z u)) =
+          M (a, u) (b, u) * (∑ z : D, U z u * star (U z u)) := by
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro z _
+        ring
+      rw [hfactor, hcol u u]
+      simp
+    · intro v _ hv
+      have hfactor : (∑ z : D,
+          U z u * M (a, u) (b, v) * star (U z v)) =
+          M (a, u) (b, v) * (∑ z : D, U z u * star (U z v)) := by
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro z _
+        ring
+      rw [hfactor, hcol u v]
+      simp [Ne.symm hv]
+    · simp
+  exact hsum
   
 
 /-- Lift an operator on the retained factor to the tensor product by
