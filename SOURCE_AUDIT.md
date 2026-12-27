@@ -16131,3 +16131,32 @@ weighted law with the existing three-stage weighted law.
 are pushed to `main`. Muse's Lean 4.19.0 target-module and
 full-repository builds are pending. No local build or GitHub
 Actions were run.
+
+
+## 七段階有限 Kraus instrument の条件付き outcome 確率 chain rule (2026-12-28)
+
+Added `finiteGeneralKrausInstrumentSequentialOutcomeProbability_sevenStage_chain`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. The joint probability
+of seven selected sequential outcomes factors into the seven
+chronological conditional outcome probabilities. Each conditional
+state is normalized after the preceding selected outcome; the
+seventh outcome itself need not have positive probability.
+
+**Assumptions:** seven finite Kraus instruments on the same finite
+system, finite outcome and Kraus-index types, the completeness
+identities built into the instrument structures, and a finite density
+input. The first six selected outcomes must have strictly positive
+conditional probabilities to define the six intermediate conditional
+states. No positivity assumption is imposed on the seventh outcome.
+
+**Duplicate check:** exact-name and semantic searches found the
+existing six-stage conditional chain rule but no seven-stage
+factorization. The proof composes the one-stage conditional chain
+rule with the existing six-stage theorem. The declaration is appended
+after its dependencies, inside the existing namespace and section,
+outside all existing proof blocks.
+
+**UNVERIFIED:** source commit
+`6ed87eebf87ba50b4635f4c865666c73ca2e736f` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
+builds are pending. No GitHub Actions were run.
