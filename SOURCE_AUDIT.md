@@ -1,3 +1,41 @@
+## 有限 density mixture の最終重み分解 (2026-12-27)
+
+Added
+`finiteDensityWeightedMixture_lastWeight_decomposition` to
+`CRPCRD/FiniteDensityAffineExtension.lean`. For any selected
+component whose normalized weight is strictly below one, the
+remaining finite family is renormalized to a density state, and
+the original weighted density matrix is represented exactly as a
+binary convex mixture of that tail state and the selected component.
+This supplies the matrix-level tail construction needed by the
+finite last-weight induction for affine density readouts.
+
+**Assumptions:** finite outcome and coordinate types; arbitrary
+finite density states; nonnegative real weights with total one; and
+a selected index (k) with (w_k < 1). No full-rank,
+commutativity, purity, or spectral assumption is imposed. The
+conclusion is an exact matrix identity and does not assert a
+continuum or infinite-dimensional result.
+
+**Duplicate check:** inspected the complete
+`FiniteDensityAffineExtension.lean` source and searched the
+repository for the exact proposed declaration and equivalent
+last-weight tail-state construction; no existing match was found.
+The existing weighted-mixture closure theorem only proves that the
+full weighted sum is a density state. The existing binary-tree
+readout theorem covers recursively specified trees, while the
+previous last-weight readout step assumes the tail state and
+matrix decomposition as premises; none constructs that tail state
+from an arbitrary finite weight family. The new theorem is inside
+`namespace CRPCRD`, after the density-mixture and binary-mixture
+definitions it uses.
+
+**UNVERIFIED:** code commit `2108ab0` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限 pointer commutant の片側逆行列への保存 (2026-12-27)
 
 Added `finitePointerMatrix_commutes_with_right_inverse` to
@@ -20,9 +58,11 @@ requires both inverse identities and therefore does not state this
 weaker-premise result. The theorem is inside `namespace CRPCRD`,
 after the two-sided inverse theorem it invokes.
 
-**UNVERIFIED:** code commit `c6f967f` is pushed to `main`.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
-builds are pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed corrected code commit `bc23c25`:
+`CRPCRD.FinitePointerCommutant` passed with exit 0 and zero errors,
+and the full repository build succeeded. The correction only uses
+the Mathlib lemma `Matrix.mul_eq_one_comm`; the theorem statement
+and assumptions are unchanged.
 
 ---
 
