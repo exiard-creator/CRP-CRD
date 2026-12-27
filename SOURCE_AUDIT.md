@@ -13136,3 +13136,37 @@ the newly added event readout is a sum over an arbitrary subset.
 **UNVERIFIED:** code commit `31b0771` is pushed to `main`.
 Lean 4.19.0 / Mathlib 4.19.0 module and full repository builds are
 pending Muse confirmation. No local build or GitHub Actions were run.
+
+
+---
+
+## 一般有限 POVM の event と補集合の確率保存 (2026-12-27)
+
+Added `finiteGeneralPOVM_eventReadout_compl` to
+`CRPCRD/FiniteGeneralQuantumMeasurement.lean`. It proves that
+the probabilities of any finite event and its complement sum exactly
+to the input vector's squared norm. For normalized pure inputs this
+is one. Unlike the existing two-level diagonal POVM result, this
+applies to arbitrary finite matrix POVMs, including noncommuting
+effects, and arbitrary finite outcome subsets.
+
+**Assumptions:** finite coordinate and outcome types; positive
+semidefinite POVM effects whose sum is the identity; an arbitrary
+finite event; and an arbitrary input vector. The input need not be
+normalized. No commutativity, rank, or spectral assumptions are
+imposed.
+
+**Duplicate check:** inspected the complete
+`FiniteGeneralQuantumMeasurement.lean` source and confirmed the
+exact declaration name was absent. GitHub exact-name search returned
+no match. Semantic search found the existing
+`finiteDiagonalPOVMEventProbability_compl`, but that theorem is
+restricted to the two-level diagonal POVM and mixed-state structure;
+no equivalent complement-normalization theorem for a general
+possibly noncommuting matrix POVM was found. The new theorem is
+inside `namespace CRPCRD`, after the event readout and total
+readout-sum results it uses.
+
+**UNVERIFIED:** code commit `4714467` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
