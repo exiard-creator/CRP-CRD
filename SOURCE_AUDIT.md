@@ -1,3 +1,28 @@
+## Selective Heisenberg amplification maps identity to the selected effect (2026-12-27)
+
+Added `finiteGeneralKrausInstrumentSelectiveHeisenbergAmplification_one`
+to `CRPCRD/FiniteGeneralKrausInstrument.lean`. For an arbitrary
+selected outcome and finite ancilla, the amplified selective
+Heisenberg map sends the identity observable to the corresponding
+Kraus effect tensored with the ancilla identity.
+
+**Assumptions:** finite system, outcome, Kraus-index, and ancilla
+types. No completeness or outcome-normalization assumption is needed;
+the selected effect can be subunital.
+
+**Duplicate check:** the exact theorem name was searched in the
+repository and returned no matches. The existing nonselective
+amplification unitality theorem uses the global completeness identity
+and does not establish this outcome-selective identity/effect formula.
+
+**Placement:** inside `namespace CRPCRD`, immediately after
+`finiteGeneralKrausInstrumentSelectiveHeisenbergAmplification_posSemidef`;
+all referenced definitions precede the declaration.
+
+**Verification:** code not yet built; pending Muse verification.
+
+---
+
 ## 有限 qubit ladder 演算子のサイト置換 equivariance (2026-12-27)
 
 Added `finiteQubitLadderF_siteRelabel` and
