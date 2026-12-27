@@ -1617,6 +1617,52 @@ theorem finiteGeneralPartialTraceRight_discardedKraus_four_stage_weighted_compos
           exact finiteGeneralPartialTraceRight_discardedKraus_three_stage_weighted_compose
             (D := D) V W U (∑ h, (X h)ᴴ * T * X h)
 
+
+/-- Four successive finite Kraus operations acting only on the discarded
+subsystem can be grouped into two composite Kraus stages before taking
+the partial trace. The first block consists of V followed by W, and the
+second block consists of U followed by X. Thus the resulting product
+operators are X h * (U k * (W j * V i)); the identity retains the full
+reduced output, not merely its trace or effect.
+
+**Assumptions:** finite retained and discarded coordinate types and
+finite index types E, F, G, and H; arbitrary complex Kraus matrices
+V, W, U, X; and an arbitrary complex joint input matrix M. No
+Kraus-completeness, positivity, Hermiticity, or trace-normalization
+assumption is imposed. -/
+theorem finiteGeneralPartialTraceRight_discardedKraus_four_stage_sequential_compose
+    {E F G H : Type*} [Fintype E] [DecidableEq E]
+    [Fintype F] [DecidableEq F]
+    [Fintype G] [DecidableEq G]
+    [Fintype H] [DecidableEq H]
+    (V : E → Matrix D D ℂ)
+    (W : F → Matrix D D ℂ)
+    (U : G → Matrix D D ℂ)
+    (X : H → Matrix D D ℂ)
+    (M : Matrix (A × D) (A × D) ℂ) :
+    finiteGeneralPartialTraceRight
+      (∑ q : H × G,
+        finiteGeneralPartialTraceRight_discardedLift (A := A) (D := D)
+            (X q.1 * U q.2) *
+          (∑ p : F × E,
+            finiteGeneralPartialTraceRight_discardedLift (A := A) (D := D)
+                (W p.1 * V p.2) * M *
+              (finiteGeneralPartialTraceRight_discardedLift
+                (A := A) (D := D) (W p.1 * V p.2))ᴴ) *
+          (finiteGeneralPartialTraceRight_discardedLift
+            (A := A) (D := D) (X q.1 * U q.2))ᴴ) =
+    finiteGeneralPartialTraceRight
+      (M * finiteGeneralPartialTraceRight_discardedLift (A := A) (D := D)
+        (∑ p : (H × G) × (F × E),
+          (X p.1.1 * (U p.1.2 * (W p.2.1 * V p.2.2)))ᴴ *
+            (X p.1.1 * (U p.1.2 * (W p.2.1 * V p.2.2))))) := by
+  simpa [Matrix.mul_assoc] using
+    (finiteGeneralPartialTraceRight_discardedKraus_sequential_compose
+      (A := A) (D := D)
+      (V := fun p : F × E => W p.1 * V p.2)
+      (W := fun q : H × G => X q.1 * U q.2)
+      M)
+
 end
 
 end CRPCRD
