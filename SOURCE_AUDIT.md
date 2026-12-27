@@ -1,3 +1,48 @@
+## 有限 pointer commutant の全離散時間反復に対する特徴づけ (2026-12-27)
+
+Added
+`finitePointerMatrix_commutes_iff_all_discrete_iterates` to
+`CRPCRD/FinitePointerCommutant.lean`. It proves that a finite
+complex matrix commutes with a one-step interaction matrix if and
+only if it commutes with every natural-number power of that matrix.
+Thus the sector commutant condition is stable at every discrete
+horizon, not merely at one step. This is a finite algebraic
+discrete-time extension of the §8.22 commutant work; it does not
+assert the continuous-time unitary-group equivalence.
+
+**Assumptions:** a finite coordinate type and arbitrary complex
+square matrices P and H. Idempotence, self-adjointness, positivity,
+invertibility, and spectral assumptions are not required.
+
+**Duplicate check:** inspected the complete current
+`FinitePointerCommutant.lean` and grepped its declarations; the
+exact name and an equivalent all-natural-powers commutation theorem
+were absent. GitHub exact-name search returned no matches, and
+semantic search found no matching finite pointer-commutant result.
+The existing §8.22 theorem characterizes commutation by invariance
+of the range and kernel for the one-step generator; it does not
+state the all-discrete-iterates equivalence. The new theorem is
+inside `namespace CRPCRD`, after the file imports and before the
+existing generator-invariance lemmas; it uses only matrix
+associativity and natural powers.
+
+**UNVERIFIED:** final code commit `f51df9b` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
+## 非自律有限 resolved memory の有限時刻因果性 — Muse確認 (2026-12-27)
+
+Muse confirmed audit commit `40700d2`: module
+`CRPCRD.FiniteBlockMemory` passed with exit 0 and zero errors,
+and the full repository build succeeded. The included code commit
+`f860ff7` containing
+`finiteNonautonomousVectorResolvedMemory_prefix_ext` is therefore
+**VERIFIED**.
+
+---
+
 ## 非自律有限 resolved memory の有限時刻因果性 (2026-12-27)
 
 Added
