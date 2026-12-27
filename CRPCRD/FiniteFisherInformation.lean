@@ -316,4 +316,22 @@ theorem finitePositionScoreCovariance_sq_le_variance_mul_fisher
   exact hcs
 
 
+/-- Finite Cramér--Rao inequality under the explicit score
+normalization Covρ(x, ρ'/ρ) = -1. The normalization is the finite
+analogue of the integration-by-parts identity; it is an assumption,
+not an automatic consequence of finite support. -/
+theorem finiteCramerRao_positionVariance_mul_fisher_ge_one
+    {n : ℕ} (ρ ρ' x : Fin n → ℝ) (μ : ℝ)
+    (hρ : ∀ i, 0 < ρ i)
+    (hscore_normalized :
+      finitePositionScoreCovariance ρ ρ' x μ = -1) :
+    1 ≤ finitePositionVariance ρ x μ *
+      finiteAmplitudeFisherInformation ρ ρ' := by
+  have hcs :=
+    finitePositionScoreCovariance_sq_le_variance_mul_fisher
+      ρ ρ' x μ hρ
+  rw [hscore_normalized] at hcs
+  nlinarith
+
+
 end CRPCRD
