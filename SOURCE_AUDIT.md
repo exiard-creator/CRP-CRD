@@ -1,3 +1,44 @@
+## 非自律有限 block 発展の初期状態に関する有限時刻 injectivity (2026-12-27)
+
+Added `finiteNonautonomousVectorBlockEvolution_injective_initial_state`
+to `CRPCRD/FiniteBlockMemory.lean`. It proves that if each
+time-dependent one-step block update is injective, then the complete
+finite-horizon evolution map is injective in the initial resolved
+and unresolved state. Consequently, two trajectories agreeing at
+any finite observation time must have started from the same state.
+
+**Assumptions:** finite coordinate dimensions r and s; arbitrary
+time-indexed real matrices Aₙ : r×r, Bₙ : r×s, Cₙ : s×r,
+Dₙ : s×s; and injectivity of each one-step state update at every
+time n. No symmetry, positivity, stationarity, or explicit inverse
+matrix is assumed. The one-step injectivity condition is stated
+directly and is sufficient.
+
+**Duplicate check:** inspected the complete current
+`FiniteBlockMemory.lean` source and confirmed the exact proposed
+name was absent before insertion. GitHub exact-name and semantic
+searches for injectivity of the finite nonautonomous block evolution
+returned no matches. The existing two-time composition and
+time-dependent observable-conservation theorems do not establish
+injectivity with respect to the initial state. The declaration is
+inside `namespace CRPCRD.Omnidirectional`, after the evolution
+definition and step operator it uses.
+
+**UNVERIFIED:** code commit `f4b9e02` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
+## 非自律有限 block 発展の二時間合成則 — Muse確認 (2026-12-27)
+
+Muse confirmed audit commit `6f55a3f`:
+`CRPCRD.FiniteBlockMemory` passed with exit 0 and zero errors,
+and the full repository build succeeded. This verifies code commit
+`6072150`; the new two-time composition theorem is **VERIFIED**.
+
+---
+
 ## 非自律有限 block 発展の二時間合成則 (2026-12-27)
 
 Added `finiteNonautonomousVectorBlockEvolution_compose_horizons`
