@@ -437,5 +437,65 @@ theorem finiteAmplitudeFisherInformation_event_coarseGrain_defect
   <;> ring
 
 
+/-- Equality in finite-event Fisher coarse-graining holds exactly when
+the logarithmic score is constant on the event. Equivalently, every
+coordinate score equals the aggregate score (the derivative of the
+event weight divided by the event weight).
+
+Assumptions: the event is finite and nonempty, and all weights on it
+are strictly positive. Derivative values are arbitrary real numbers;
+no normalization is imposed. -/
+theorem finiteAmplitudeFisherInformation_event_coarseGrain_eq_iff
+    {n : ℕ} (s : Finset (Fin n)) (ρ ρ' : Fin n → ℝ)
+    (hs : s.Nonempty) (hρ : ∀ i ∈ s, 0 < ρ i) :
+    (∑ i ∈ s, ρ' i) ^ 2 / (∑ i ∈ s, ρ i) =
+        ∑ i ∈ s, (ρ' i) ^ 2 / ρ i ↔
+      ∀ i ∈ s,
+        ρ' i / ρ i =
+          (∑ j ∈ s, ρ' j) / (∑ j ∈ s, ρ j) := by
+  let m := (∑ j ∈ s, ρ' j) / (∑ j ∈ s, ρ j)
+  have hW : 0 < ∑ i ∈ s, ρ i :=
+    Finset.sum_pos (fun i hi => hρ i hi) hs
+  have hterm_nonneg : ∀ i ∈ s,
+      0 ≤ ρ i * (ρ' i / ρ i - m) ^ 2 := by
+    intro i hi
+    exact mul_nonneg (le_of_lt (hρ i hi)) (sq_nonneg _)
+  have hdef :=
+    finiteAmplitudeFisherInformation_event_coarseGrain_defect
+      s ρ ρ' hs hρ
+  change
+    (∑ i ∈ s, (ρ' i) ^ 2 / ρ i) -
+        (∑ i ∈ s, ρ' i) ^ 2 / (∑ i ∈ s, ρ i) =
+      ∑ i ∈ s, ρ i * (ρ' i / ρ i - m) ^ 2 at hdef
+  constructor
+  · intro heq i hi
+    have hsum : ∑ j ∈ s, ρ j * (ρ' j / ρ j - m) ^ 2 = 0 := by
+      rw [← hdef]
+      linarith
+    have hle :
+        ρ i * (ρ' i / ρ i - m) ^ 2 ≤
+          ∑ j ∈ s, ρ j * (ρ' j / ρ j - m) ^ 2 :=
+      Finset.single_le_sum
+        (fun j hj => hterm_nonneg j hj) hi
+    have hzero : ρ i * (ρ' i / ρ i - m) ^ 2 = 0 :=
+      le_antisymm (by simpa [hsum] using hle) (hterm_nonneg i hi)
+    have hsq : (ρ' i / ρ i - m) ^ 2 = 0 := by
+      rcases mul_eq_zero.mp hzero with h | h
+      · exact False.elim ((ne_of_gt (hρ i hi)) h)
+      · exact h
+    have : ρ' i / ρ i - m = 0 := (sq_eq_zero_iff).mp hsq
+    dsimp [m]
+    linarith
+  · intro hscore
+    have hsum :
+        ∑ i ∈ s, ρ i * (ρ' i / ρ i - m) ^ 2 = 0 := by
+      apply Finset.sum_eq_zero
+      intro i hi
+      rw [hscore i hi]
+      simp
+    rw [← hdef]
+    linarith
+
+
 
 end CRPCRD
