@@ -423,6 +423,49 @@ theorem finiteDiagonalEffect2_asGeneral_basis1
   simp [finiteHermitianEffectReadout, finiteDiagonalEffect2_asGeneral,
     Matrix.mulVec_diagonal, Matrix.dotProduct]
 
+
+/-- The effect associated with an arbitrary event (a subset of
+outcomes) is the sum of the effects in that event. -/
+def finiteGeneralPOVMEventEffect
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ) (S : Finset κ) :
+    Matrix ι ι ℂ :=
+  ∑ k ∈ S, M.effects k
+
+/-- Coarse-graining any finite event preserves positivity of its
+effect. No commutativity or rank assumption on the individual effects
+is required. -/
+theorem finiteGeneralPOVM_eventEffect_positive
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ) (S : Finset κ) :
+    Matrix.PosSemidef (finiteGeneralPOVMEventEffect M S) := by
+  classical
+  induction S using Finset.induction_on with
+  | empty =>
+      simp [finiteGeneralPOVMEventEffect]
+      exact Matrix.PosSemidef.zero
+  | @insert a S ha ih =>
+      simpa [finiteGeneralPOVMEventEffect, Finset.sum_insert, ha] using
+        (M.effects_positive a).add ih
+
+/-- The probability assigned to a coarse-grained event is the sum
+of its outcome probabilities. -/
+def finiteGeneralPOVMEventReadout
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ) (S : Finset κ) (ψ : ι → ℂ) : ℝ :=
+  ∑ k ∈ S, finiteGeneralPOVMReadout M k ψ
+
+/-- Every coarse-grained event has nonnegative probability. -/
+theorem finiteGeneralPOVM_eventReadout_nonneg
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ) (S : Finset κ) (ψ : ι → ℂ) :
+    0 ≤ finiteGeneralPOVMEventReadout M S ψ := by
+  classical
+  unfold finiteGeneralPOVMEventReadout
+  apply Finset.sum_nonneg
+  intro k hk
+  exact finiteGeneralPOVMReadout_nonneg M k ψ
+
 end
 
 end CRPCRD
