@@ -5564,4 +5564,62 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_coercive_energy_equality_if
     rw [hdiag_zero, hedge_zero] at hpair
     linarith
 
+/-- A quantitative Poincare inequality for a complete finite weighted
+graph. If every off-diagonal coupling is bounded below by a common
+constant `c > 0`, then the graph Laplacian has spectral gap at
+least `n * c` on the mean-zero subspace:
+`c * n * Σᵢ xᵢ² ≤ Σᵢ xᵢ (Lx)ᵢ`.
+
+**Assumptions:** finite vertex type `Fin n`, symmetric nonnegative
+graph weights from `G`, a uniform strictly positive lower bound on
+every off-diagonal coupling, and zero mean of `x`. No potential term
+or continuum limit is involved. The uniform lower-bound premise is
+deliberately stronger than connectedness and is appropriate to this
+complete-graph estimate. -/
+theorem finiteWeightedGraphP123Laplacian_complete_spectral_gap
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : ℝ) (hc : 0 < c)
+    (hκ : ∀ i j : Fin n, i ≠ j → c ≤ G.kappa i j)
+    (x : Fin n → ℝ) (hmean : ∑ i, x i = 0) :
+    c * (n : ℝ) * (∑ i, (x i) ^ 2) ≤
+      ∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i := by
+  classical
+  rw [finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy]
+  have hterm (i j : Fin n) :
+      c * (x i - x j) ^ 2 ≤
+        G.kappa i j * (x i - x j) ^ 2 := by
+    by_cases hij : i = j
+    · subst j
+      simp
+    · exact mul_le_mul_of_nonneg_right (hκ i j hij)
+        (sq_nonneg (x i - x j))
+  have hedge :
+      c * (∑ i, ∑ j, (x i - x j) ^ 2) ≤
+        ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+    calc
+      c * (∑ i, ∑ j, (x i - x j) ^ 2) =
+          ∑ i, ∑ j, c * (x i - x j) ^ 2 := by
+            simp [Finset.mul_sum]
+      _ ≤ ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+            apply Finset.sum_le_sum
+            intro i hi
+            apply Finset.sum_le_sum
+            intro j hj
+            exact hterm i j
+  have hpair :
+      (∑ i, ∑ j, (x i - x j) ^ 2) =
+        2 * (n : ℝ) * (∑ i, (x i) ^ 2) := by
+    simp_rw [sub_sq]
+    simp [Finset.sum_add_distrib, Finset.sum_sub_distrib,
+      Finset.sum_mul, Finset.mul_sum, Finset.sum_comm, hmean]
+    <;> ring
+  calc
+    c * (n : ℝ) * (∑ i, (x i) ^ 2) =
+        (1 / 2 : ℝ) *
+          (c * (∑ i, ∑ j, (x i - x j) ^ 2)) := by
+            rw [hpair]
+            ring
+    _ ≤ (1 / 2 : ℝ) *
+        (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) := by
+          exact mul_le_mul_of_nonneg_left hedge (by norm_num)
 end CRPCRD
