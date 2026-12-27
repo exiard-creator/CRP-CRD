@@ -1099,6 +1099,96 @@ theorem finiteStochasticEvolutionNonautonomousIterate_l1_time_dependent_geometri
           ring
 
 
+/-- Product-form pairwise L¹ mixing for a nonautonomous finite
+stochastic evolution under time-dependent, possibly nonuniform
+minorization vectors. At each step m, every column of K m dominates
+the same nonnegative vector ν m; the contraction factor at that step
+is 1 - ∑ᵢ ν m i.
+
+**Assumptions:** a fixed finite state space; for every time m, a
+nonnegative column-stochastic kernel K m; a vector ν m with
+ν m i ≥ 0, ν m i ≤ (K m).weight i j for all i,j, and
+0 < ∑ᵢ ν m i ≤ 1; two arbitrary finite probability initial states;
+and a finite horizon. No invariant state, reversibility,
+irreducibility, or time-independent minorizing measure is assumed. -/
+theorem finiteStochasticEvolutionNonautonomousIterate_l1_pairwise_geometric_contraction_of_time_dependent_common_minorization
+    {n : ℕ} (K : ℕ → FiniteStochasticKernel n)
+    (ν : ℕ → Fin n → ℝ)
+    (hνnonneg : ∀ m i, 0 ≤ ν m i)
+    (hminor : ∀ m i j, ν m i ≤ (K m).weight i j)
+    (hνmass_pos : ∀ m, 0 < ∑ i, ν m i)
+    (hνmass_le_one : ∀ m, ∑ i, ν m i ≤ 1)
+    (ρ σ : FiniteProbabilityState n) (m : ℕ) :
+    (∑ i, |(finiteStochasticEvolutionNonautonomousIterate K m ρ).population i -
+        (finiteStochasticEvolutionNonautonomousIterate K m σ).population i|) ≤
+      (∏ r ∈ Finset.range m, (1 - ∑ i, ν r i)) *
+        (∑ j, |ρ.population j - σ.population j|) := by
+  induction m with
+  | zero =>
+      simp [finiteStochasticEvolutionNonautonomousIterate]
+  | succ m ih =>
+      let τ := finiteStochasticEvolutionNonautonomousIterate K m ρ
+      let υ := finiteStochasticEvolutionNonautonomousIterate K m σ
+      have hzero : ∑ j, (τ.population j - υ.population j) = 0 := by
+        rw [Finset.sum_sub_distrib, τ.total_one, υ.total_one]
+        ring
+      have hτi (i : Fin n) :
+          (∑ j, (K m).weight i j * τ.population j) =
+            (finiteStochasticEvolution (K m) τ).population i := rfl
+      have hυi (i : Fin n) :
+          (∑ j, (K m).weight i j * υ.population j) =
+            (finiteStochasticEvolution (K m) υ).population i := rfl
+      have hcontract :=
+        finiteStochasticKernel_l1_zeroMass_strict_contraction_of_common_minorization
+          (K m) (ν m) (hνnonneg m) (hminor m)
+          (hνmass_pos m) (hνmass_le_one m)
+          (fun j => τ.population j - υ.population j) hzero
+      have heq :
+          (∑ i, |∑ j, (K m).weight i j *
+              (τ.population j - υ.population j)|) =
+            ∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+              (finiteStochasticEvolution (K m) υ).population i| := by
+        calc
+          (∑ i, |∑ j, (K m).weight i j *
+              (τ.population j - υ.population j)|) =
+              ∑ i, |(∑ j, (K m).weight i j * τ.population j) -
+                (∑ j, (K m).weight i j * υ.population j)| := by
+                  apply Finset.sum_congr rfl
+                  intro i _
+                  congr 1
+                  rw [← Finset.sum_sub_distrib]
+                  apply Finset.sum_congr rfl
+                  intro j _
+                  ring
+          _ = ∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+                (finiteStochasticEvolution (K m) υ).population i| := by
+                apply Finset.sum_congr rfl
+                intro i _
+                rw [hτi i, hυi i]
+      rw [heq] at hcontract
+      have hq : 0 ≤ 1 - ∑ i, ν m i :=
+        sub_nonneg.mpr (hνmass_le_one m)
+      change
+        (∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+          (finiteStochasticEvolution (K m) υ).population i|) ≤
+        (∏ r ∈ Finset.range (m + 1), (1 - ∑ i, ν r i)) *
+          (∑ j, |ρ.population j - σ.population j|)
+      calc
+        (∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+            (finiteStochasticEvolution (K m) υ).population i|) ≤
+            (1 - ∑ i, ν m i) *
+              (∑ j, |τ.population j - υ.population j|) :=
+          hcontract
+        _ ≤ (1 - ∑ i, ν m i) *
+              ((∏ r ∈ Finset.range m, (1 - ∑ i, ν r i)) *
+                (∑ j, |ρ.population j - σ.population j|)) :=
+          mul_le_mul_of_nonneg_left ih hq
+        _ = (∏ r ∈ Finset.range (m + 1), (1 - ∑ i, ν r i)) *
+              (∑ j, |ρ.population j - σ.population j|) := by
+          rw [Finset.prod_range_succ]
+          ring
+
+
 /-- Finite-horizon exponential mixing estimate for a nonautonomous
 sequence of finite stochastic kernels. At each step m, every matrix
 entry is bounded below by ε m > 0 and n * ε m ≤ 1. The pairwise
