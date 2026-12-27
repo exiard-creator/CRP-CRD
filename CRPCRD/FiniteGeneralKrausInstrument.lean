@@ -606,6 +606,43 @@ theorem finiteGeneralKrausInstrumentEventProbability_complement
   linarith
 
 
+/-- Every finite outcome event of a finite multi-Kraus instrument
+has probability in the unit interval. The lower bound follows from
+positivity of each selective output; the upper bound follows by
+applying the same nonnegativity argument to the complementary event
+and using the finite-event complement law.
+
+**Assumptions:** a finite Kraus instrument with its built-in
+Kraus-completeness identity, a finite density input, and an arbitrary
+finite subset of the outcome type. No nonempty-event,
+strict-positivity, or nonzero-probability assumption is required. -/
+theorem finiteGeneralKrausInstrumentEventProbability_mem_unitInterval
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (s : Finset κ) (ρ : FiniteGeneralDensityState ι) :
+    0 ≤ (∑ k ∈ s,
+      finiteGeneralKrausInstrumentOutcomeProbability M k ρ) ∧
+    (∑ k ∈ s,
+      finiteGeneralKrausInstrumentOutcomeProbability M k ρ) ≤ 1 := by
+  classical
+  have hnonneg :
+      0 ≤ (∑ k ∈ s,
+        finiteGeneralKrausInstrumentOutcomeProbability M k ρ) := by
+    apply Finset.sum_nonneg
+    intro k hk
+    exact finiteGeneralKrausInstrumentOutcomeProbability_nonneg M k ρ
+  have hcomp_nonneg :
+      0 ≤ (∑ k ∈ sᶜ,
+        finiteGeneralKrausInstrumentOutcomeProbability M k ρ) := by
+    apply Finset.sum_nonneg
+    intro k hk
+    exact finiteGeneralKrausInstrumentOutcomeProbability_nonneg M k ρ
+  have hcomp :=
+    finiteGeneralKrausInstrumentEventProbability_complement M s ρ
+  constructor
+  · exact hnonneg
+  · linarith
+
+
 /-- The total finite Kraus operation maps a density matrix to a
 density matrix. -/
 def finiteGeneralKrausInstrumentNonselectiveDensity
