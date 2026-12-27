@@ -4968,6 +4968,66 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_joint_l1_stability
     ring
   simpa only [hsource_eq] using hbound
 
+/-- Joint L∞ stability of the finite weighted-graph Schrödinger
+resolvent under simultaneous changes of source and on-site potential.
+With unchanged edge couplings, the pointwise residual of the second
+candidate when viewed under the first operator controls the solution
+difference in the supremum norm.
+
+**Assumptions:** finite vertex type `Fin n`; two symmetric,
+nonnegative weighted graphs with identical edge-coupling arrays;
+a common real shift c; a positive coercivity margin μ for the first
+operator; two candidate fields satisfying their respective
+coordinatewise resolvent equations; and a uniform bound M on the
+combined source/potential residual. No connectedness or positive
+lower bound on individual edge weights is required. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_joint_linf_stability
+    {n : ℕ} (G W : FiniteWeightedGraphP123 n)
+    (c μ M : ℝ) (hμ : 0 < μ)
+    (hcoercive : ∀ i : Fin n, μ ≤ c + G.potential i)
+    (hweights : ∀ i j : Fin n, G.kappa i j = W.kappa i j)
+    (f g x y : Fin n → ℝ)
+    (hresidual : ∀ i,
+      |(f i - g i) + (W.potential i - G.potential i) * y i| ≤ M)
+    (hx : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i)
+    (hy : ∀ i,
+      c * y i +
+        (W.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction W y i) = g i) :
+    ∀ i, |x i - y i| ≤ M / μ := by
+  have hsameL (i : Fin n) :
+      finiteWeightedGraphP123LaplacianAction G y i =
+        finiteWeightedGraphP123LaplacianAction W y i := by
+    simp only [finiteWeightedGraphP123LaplacianAction]
+    apply Finset.sum_congr rfl
+    intro j hj
+    rw [hweights i j]
+  have hyG : ∀ i,
+      c * y i +
+        (G.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction G y i) =
+        g i + (G.potential i - W.potential i) * y i := by
+    intro i
+    rw [hsameL i]
+    linarith [hy i]
+  have hsource : ∀ i,
+      |f i - (g i + (G.potential i - W.potential i) * y i)| ≤ M := by
+    intro i
+    have heq :
+        f i - (g i + (G.potential i - W.potential i) * y i) =
+          (f i - g i) + (W.potential i - G.potential i) * y i := by
+      ring
+    rw [heq]
+    exact hresidual i
+  exact finiteWeightedGraphP123Schrodinger_resolvent_source_linf_stability
+    G c μ M hμ hcoercive x y f
+    (fun i => g i + (G.potential i - W.potential i) * y i)
+    hsource hx hyG
+
+
 /-- Quantitative coercivity of the finite weighted-graph
 Schrödinger resolvent in the Euclidean squared norm. If the shifted
 on-site coefficient is bounded below by μ > 0 at every vertex, then
