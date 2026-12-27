@@ -13196,6 +13196,42 @@ single-outcome complement theorem does not cover arbitrary event
 sums. The theorem is inside `namespace CRPCRD`, after the event
 effect and its positivity theorem.
 
-**UNVERIFIED:** code commit `85678c6` is pushed to `main`.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
-builds are pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed audit commit `a3620d0`:
+`CRPCRD.FiniteGeneralQuantumMeasurement` passed with exit 0 and
+zero errors, and the full repository build succeeded.
+
+
+## 一般有限 POVM の coarse-grained event Kraus readout (2026-12-27)
+
+Added `finiteGeneralPOVMEventEffectAsEffect`,
+`finiteGeneralPOVMEventReadout_eq_effectReadout`,
+`finiteGeneralPOVMEventKraus`, and
+`finiteGeneralPOVMEventKraus_readout` to
+`CRPCRD/FiniteGeneralQuantumMeasurement.lean`. An arbitrary
+finite event is packaged as one valid effect, and the square-root
+Kraus amplitude of that effect has squared norm equal to the sum of
+the original outcome probabilities in the event. This formalizes
+coarse-graining at the level of a single effective measurement
+branch, rather than only establishing positivity and probability
+bounds for the event.
+
+**Assumptions:** finite coordinate and outcome types; positive
+semidefinite POVM effects whose total sum is the identity; an
+arbitrary finite event; and an arbitrary input vector, not
+necessarily normalized. No commutativity, rank, or spectral
+assumption is imposed.
+
+**Duplicate check:** inspected the complete current
+`FiniteGeneralQuantumMeasurement.lean` and grepped for all four
+proposed declaration names. GitHub exact-name searches returned no
+matches. Semantic searches found general Naimark isometry results
+for multi-Kraus instruments, but no result identifying the square-root
+Kraus readout of an arbitrary coarse-grained event with the sum of
+its original POVM outcome probabilities. The declarations are inside
+`namespace CRPCRD`, after the event-effect positivity and
+complement-positivity results they use.
+
+**UNVERIFIED:** corrected code commit `7e0470d` is pushed to
+`main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full
+repository builds are pending. No local build or GitHub Actions
+were run.
