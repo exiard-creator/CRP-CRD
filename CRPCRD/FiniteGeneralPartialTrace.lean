@@ -1208,6 +1208,53 @@ theorem finiteGeneralPartialTraceRight_discardedKraus_three_stage_weighted_compo
             (∑ k, (U k)ᴴ * T * U k)
 
 
+/-- Exact trace-defect formula for an arbitrary finite Kraus operation
+acting only on the discarded factor. The trace lost by the reduced
+operator is the pairing of the joint input with the complement of the
+Kraus effect. This identity applies to trace-preserving,
+trace-decreasing, and trace-increasing Kraus families alike.
+
+**Assumptions:** finite retained and discarded coordinate types, a
+finite Kraus-index type, and an arbitrary complex joint matrix M.
+The Kraus operators are arbitrary complex matrices; no completeness,
+positivity, Hermiticity, or normalization assumption is imposed. -/
+theorem finiteGeneralPartialTraceRight_discardedKraus_trace_defect
+    {E : Type*} [Fintype E] [DecidableEq E]
+    (V : E → Matrix D D ℂ)
+    (M : Matrix (A × D) (A × D) ℂ) :
+    Matrix.trace (finiteGeneralPartialTraceRight M) -
+      Matrix.trace
+        (finiteGeneralPartialTraceRight
+          (∑ e, finiteGeneralPartialTraceRight_discardedLift
+            (A := A) (D := D) (V e) * M *
+            (finiteGeneralPartialTraceRight_discardedLift
+              (A := A) (D := D) (V e))ᴴ)) =
+      Matrix.trace
+        (M * ((1 : Matrix (A × D) (A × D) ℂ) -
+          finiteGeneralPartialTraceRight_discardedLift (A := A) (D := D)
+            (∑ e, (V e)ᴴ * V e))) := by
+  calc
+    Matrix.trace (finiteGeneralPartialTraceRight M) -
+        Matrix.trace
+          (finiteGeneralPartialTraceRight
+            (∑ e, finiteGeneralPartialTraceRight_discardedLift
+              (A := A) (D := D) (V e) * M *
+              (finiteGeneralPartialTraceRight_discardedLift
+                (A := A) (D := D) (V e))ᴴ)) =
+      Matrix.trace M -
+        Matrix.trace
+          (M * finiteGeneralPartialTraceRight_discardedLift
+            (A := A) (D := D) (∑ e, (V e)ᴴ * V e)) := by
+              rw [finiteGeneralPartialTraceRight_trace,
+                finiteGeneralPartialTraceRight_discardedKraus_effect,
+                finiteGeneralPartialTraceRight_trace]
+    _ = Matrix.trace
+        (M * ((1 : Matrix (A × D) (A × D) ℂ) -
+          finiteGeneralPartialTraceRight_discardedLift (A := A) (D := D)
+            (∑ e, (V e)ᴴ * V e))) := by
+              rw [Matrix.mul_sub, Matrix.trace_sub, Matrix.mul_one]
+
+
 
 
 
