@@ -70,11 +70,16 @@ three-dimensional Riemannian/Hodge identity, shear orthogonality,
 phase-defect qualifications, or a continuum limit. Those broader
 paper statements remain outside this finite package.
 
-**UNVERIFIED:** the existing implementation is recorded in current
-source blobs `8b85fb2ca25d9981f6f82afdae7d5b43cd31376e` and
-`f7ef4e406499f0e5f3d29be3ead284a03da14a15`; Muse's Lean 4.19.0
-target-module and full-repository verification for this implementation
-has not been supplied in this turn. No source theorem or assumption
+**VERIFIED:** Muse confirmed that the current `main` includes
+`FiniteTheorem24_1DiscreteShear.lean`,
+`FiniteTheorem24_1DiscretePackage.lean`, and the visibility-weighted
+ray-coverage addition at commit `94384b6`. The target modules exited 0
+with zero errors and the full-repository build succeeded. The finite
+scope and staggered endpoint-average interpretation described above
+are unchanged. The implementation is recorded in current source
+blobs `8b85fb2ca25d9981f6f82afdae7d5b43cd31376e` and
+`f7ef4e406499f0e5f3d29be3ead284a03da14a15`; Muse's Lean 4.19.0 target-module and full-repository verification
+was supplied on 2026-12-28. No source theorem or assumption
 was changed. No `error/error.md` changes and no GitHub Actions were
 used.
 
