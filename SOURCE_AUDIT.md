@@ -24,9 +24,10 @@ Semantic searches found the memory-only split-horizon theorem and
 variation-of-constants formula, but no composition law for the full
 block trajectory restarted from its intermediate state.
 
-**UNVERIFIED:** code commit `41c651d` is pushed to `main`.
-Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
-builds are pending. No local build or GitHub Actions were run.
+**VERIFIED:** Muse confirmed audit commit `4c0ffd8`:
+`CRPCRD.FiniteBlockMemory` passed with exit 0 and zero errors,
+and the full repository build succeeded. The included code commit
+`41c651d` and theorem statement are unchanged.
 
 ---
 
@@ -11120,3 +11121,34 @@ mass preservation do not state this arbitrary-subset identity.
 `CRPCRD.FiniteStochasticEvolution` passed with exit 0 and zero
 errors, and the full repository build succeeded. The theorem
 statement and assumptions are unchanged.
+
+
+## 有限 scalar block evolution の保存線形観測量 (2026-12-27)
+
+Added
+`finiteBlockEvolution_conserved_linear_observable` to
+`CRPCRD/FiniteBlockMemory.lean`. It proves that a weighted linear
+observable of the resolved and unresolved coordinates is exactly
+conserved at every discrete time when its coefficient row is a
+left eigenvector of the one-step block matrix with eigenvalue one.
+
+**Assumptions:** arbitrary real scalar blocks A, B, C, D; arbitrary
+initial pair; and real weights α, β satisfying
+`α*A + β*C = α` and `α*B + β*D = β`. No symmetry, positivity,
+invertibility, or nonzero-weight assumption is imposed. This is a
+finite discrete-time conservation law.
+
+**Duplicate check:** inspected the complete current
+`FiniteBlockMemory.lean` and grepped its declarations for block
+invariants, conserved observables, weighted sums, and conservation
+laws. Exact-name search for
+`finiteBlockEvolution_conserved_linear_observable` and semantic
+search for a conserved weighted linear functional of the scalar
+resolved–unresolved block evolution returned no matches. Existing
+trajectory composition and memory identities do not establish this
+coefficient-characterized conservation law.
+
+**UNVERIFIED:** code commit `2f5bc5a` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
+full repository builds are pending. No local build or GitHub
+Actions were run.
