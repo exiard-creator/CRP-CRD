@@ -23,10 +23,13 @@ identity, inside `namespace CRPCRD.Omnidirectional` and the
 existing section, outside all existing proofs. Existing definitions
 and theorem statements are unchanged.
 
-**UNVERIFIED:** source commit
-`872287b5c5ccc8f73d2679f805f1322287980cd0` is pushed to `main`.
-Muse's Lean 4.19.0 target-module and full-repository builds are
-pending. No local build or GitHub Actions were run.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed that
+corrected source commit `36a6ba530850906310f15d5a5503d5b8449cdc1b`
+builds successfully: target module
+`CRPCRD.FiniteMultiviewRayReconstruction` exited 0 with zero errors,
+and the full-repository build succeeded. The tested correction adds
+the explicitly normalized positive-displacement increment identity
+used by the centered proof. No GitHub Actions were run.
 
 ---
 
@@ -17146,3 +17149,39 @@ module. The implementation source history is
 `7262dc47eee4e70dc172fbd97b954d2102b80294`, and
 `8bfc6696b0a41692dbd70879a1827bb13a126ed2`.
 No GitHub Actions were run.
+
+---
+
+## 有限 visibility-weighted ray objective の任意スケール中心二階差分恒等式 (2026-12-28)
+
+Added `finiteVisibilityRayObjective_scaled_centered_second_difference`
+to `CRPCRD/FiniteMultiviewRayReconstruction.lean`. For every real
+scale `t), the sum of the objective at `x + t • v` and
+`x - t • v`, minus twice its value at `x`, equals
+`2 * t^2` times the information quadratic energy of `v`.
+This strictly generalizes the already verified unit-scale centered
+second-difference identity and exposes the exact scale dependence
+of the finite quadratic objective.
+
+**Assumptions:** `FiniteVisibilityWeightedRayData n`, arbitrary
+`x v : Vec3`, arbitrary `t : ℝ`, and self-adjointness of the
+assembled information operator. No positive definiteness, transverse
+coverage, nonzero displacement, or positive lower bound on visibility
+is assumed. The result remains within the finite calibrated-ray model.
+
+**Duplicate check:** exact-name searches for
+`finiteVisibilityRayObjective_scaled_centered_second_difference`
+and `finiteVisibilityRayObjective_centered_second_difference_scaled`
+returned no matches. The existing exact increment theorem gives the
+two signed increments; their linear terms cancel and their quadratic
+terms both scale as `t^2`. The declaration is appended immediately
+after the unit-scale centered identity, inside
+`namespace CRPCRD.Omnidirectional`, after all dependencies and
+outside existing proofs. Existing definitions and theorem statements
+are unchanged.
+
+**UNVERIFIED:** source commit
+`38c1f382aa74d81e3775218d9d91aa00c3188ee8` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository builds are
+pending. No local build or GitHub Actions were run.
+
