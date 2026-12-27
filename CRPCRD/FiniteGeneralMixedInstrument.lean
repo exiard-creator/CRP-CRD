@@ -1176,6 +1176,36 @@ theorem finiteProjectiveLudersChannel_compose_eq_product_family_distinct_indices
       rw [Fintype.sum_prod_type]
 
 
+/-- Flattening law for three successive finite Kraus-form Lüders
+channels with independent outcome types. The rightmost channel acts
+first, and the resulting single channel has Kraus operators
+(k,(l,m)) ↦ P k * (Q l * R m).
+
+**Assumptions:** finite outcome types κ, lam, and nu and a finite
+coordinate type ι; arbitrary complex operator families P, Q, R and
+arbitrary complex input matrix A. No self-adjointness, projection,
+orthogonality, completeness, positivity, or trace-normalization
+assumption is required. -/
+theorem finiteProjectiveLudersChannel_three_stage_compose_eq_product_family
+    {lam nu : Type*} [Fintype lam] [Fintype nu]
+    (P : κ → Matrix ι ι ℂ)
+    (Q : lam → Matrix ι ι ℂ)
+    (R : nu → Matrix ι ι ℂ)
+    (A : Matrix ι ι ℂ) :
+    finiteProjectiveLudersChannel P
+        (finiteProjectiveLudersChannel Q
+          (finiteProjectiveLudersChannel R A)) =
+      finiteProjectiveLudersChannel
+        (fun k_lm : κ × (lam × nu) =>
+          P k_lm.1 * (Q k_lm.2.1 * R k_lm.2.2)) A := by
+  rw [finiteProjectiveLudersChannel_compose_eq_product_family_distinct_indices
+    (P := Q) (Q := R) (A := A)]
+  rw [finiteProjectiveLudersChannel_compose_eq_product_family_distinct_indices
+    (P := P)
+    (Q := fun lm : lam × nu => Q lm.1 * R lm.2)
+    (A := A)]
+
+
 end
 
 
