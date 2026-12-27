@@ -1,3 +1,35 @@
+
+## Retained/discarded 両部分系に作用する有限 Kraus 操作の合成則 (2026-12-27)
+
+Added `finiteGeneralPartialTraceRight_bipartiteKraus_compose` to
+`CRPCRD/FiniteGeneralPartialTrace.lean`. It combines an arbitrary
+finite Kraus operation on the discarded factor with an arbitrary
+finite Kraus operation on the retained factor. After discarding the
+second subsystem, the result is the retained Kraus operation applied
+to the partial trace of the original joint matrix multiplied by the
+lifted discarded Kraus effect. This covers sequential local
+operations on both sides, including trace-decreasing operations.
+
+**Assumptions:** finite retained, discarded, and both Kraus-index
+types; arbitrary complex Kraus matrices on each factor; and an
+arbitrary complex joint matrix. Neither Kraus family is assumed
+complete. No positivity, Hermiticity, or normalization premise is
+required.
+
+**Duplicate check:** exact-name and semantic repository searches
+found no matching bipartite retained/discarded Kraus composition
+identity. The proof composes the existing
+`finiteGeneralPartialTraceRight_retainedKraus_intertwines` and
+`finiteGeneralPartialTraceRight_discardedKraus_effect` results.
+The theorem is placed inside `namespace CRPCRD`, after both
+referenced declarations and outside all existing proof blocks.
+
+**UNVERIFIED:** pushed to main; Muse's Lean 4.19.0 / Mathlib 4.19.0
+target-module and full-repository builds are pending. No GitHub
+Actions were run.
+
+---
+
 ## 有限 discarded-subsystem Kraus 操作の効果作用素による部分トレース公式 (2026-12-27)
 
 Added `finiteGeneralPartialTraceRight_discardedKraus_effect` to
