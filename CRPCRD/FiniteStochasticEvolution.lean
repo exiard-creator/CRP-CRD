@@ -2734,8 +2734,10 @@ theorem finiteStochasticKernel_invariantProbability_positive_edge_return_path
     Finset.univ.filter fun v =>
       Relation.ReflTransGen
         (fun u w : Fin n => 0 < K.weight w u) b v
+  classical
   have hbS : b ∈ S := by
-    simp [S]
+    simp only [S, Finset.mem_filter, Finset.mem_univ, true_and]
+    exact Relation.ReflTransGen.refl
   have hclosed {u v : Fin n} (hu : u ∈ S)
       (huv : 0 < K.weight v u) : v ∈ S := by
     have hpath := (Finset.mem_filter.mp hu).2
@@ -2752,6 +2754,7 @@ theorem finiteStochasticKernel_invariantProbability_positive_edge_return_path
       intro v hv
       have hvout : v ∉ S := (Finset.mem_sdiff.mp hv).2
       by_contra hne
+      push_neg at hne
       have hpos : 0 < K.weight v u :=
         lt_of_le_of_ne (K.weight_nonneg v u) (Ne.symm hne)
       exact hvout (hclosed hu hpos)
@@ -2762,8 +2765,12 @@ theorem finiteStochasticKernel_invariantProbability_positive_edge_return_path
       K ρ hρ S
   rw [hout] at hcut
   by_contra hna
+  push_neg at hna
+  have haS : a ∉ S := by
+    intro hmem
+    exact hna (Finset.mem_filter.mp hmem).2
   have haout : a ∈ Finset.univ \ S :=
-    Finset.mem_sdiff.mpr ⟨Finset.mem_univ a, hna⟩
+    Finset.mem_sdiff.mpr ⟨Finset.mem_univ a, haS⟩
   have hinner :
       K.weight b a ≤ ∑ v ∈ S, K.weight v a := by
     exact Finset.single_le_sum
