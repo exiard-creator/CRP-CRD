@@ -3018,3 +3018,126 @@ theorem finiteGeneralKrausInstrumentSequentialOutcomeProbability_sevenStage_chai
                             (finiteGeneralKrausInstrumentConditionalDensity N j
                               (finiteGeneralKrausInstrumentConditionalDensity M k state hp) hq) hr) hs) ht) hu)))))) := by
           rw [hinner]
+
+
+/-- Six-stage joint-event probability law for finite Kraus
+instruments. For arbitrary finite event sets at all six stages, the
+total probability of the selected six-outcome event is the Born trace
+pairing with the chronological selective Heisenberg pullbacks of the
+sixth-stage coarse-grained effect. This is the state-level
+probability counterpart of the six-stage operator coarse-graining
+identity.
+
+**Assumptions:** six finite Kraus instruments on the same finite
+system, with finite outcome and Kraus-index types and their built-in
+completeness identities; a finite density input; and arbitrary
+finite event subsets at all six stages. No invertibility,
+nonzero-probability, or extra normalization assumption is required. -/
+theorem finiteGeneralKrausInstrumentCompose_sixStage_joint_event_probability_eq_effectTrace
+    {β γ δ ε ζ η μ ν ξ π : Type*}
+    [Fintype β] [DecidableEq β] [Fintype γ] [DecidableEq γ]
+    [Fintype δ] [DecidableEq δ] [Fintype ε] [DecidableEq ε]
+    [Fintype ζ] [DecidableEq ζ] [Fintype η] [DecidableEq η]
+    [Fintype μ] [DecidableEq μ] [Fintype ν] [DecidableEq ν]
+    [Fintype ξ] [DecidableEq ξ] [Fintype π] [DecidableEq π]
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (N : FiniteGeneralKrausInstrument (ι := ι) (κ := β) (α := γ))
+    (P : FiniteGeneralKrausInstrument (ι := ι) (κ := δ) (α := ε))
+    (Q : FiniteGeneralKrausInstrument (ι := ι) (κ := ζ) (α := η))
+    (R : FiniteGeneralKrausInstrument (ι := ι) (κ := μ) (α := ν))
+    (S : FiniteGeneralKrausInstrument (ι := ι) (κ := ξ) (α := π))
+    (s : Finset κ) (t : Finset β) (u : Finset δ)
+    (v : Finset ζ) (w : Finset μ) (x : Finset ξ)
+    (ρ : FiniteGeneralDensityState ι) :
+    (∑ q ∈ ((((s ×ˢ t) ×ˢ u) ×ˢ v) ×ˢ w), ∑ o ∈ x,
+      finiteGeneralKrausInstrumentOutcomeProbability
+        (finiteGeneralKrausInstrumentCompose
+          (finiteGeneralKrausInstrumentCompose
+            (finiteGeneralKrausInstrumentCompose
+              (finiteGeneralKrausInstrumentCompose
+                (finiteGeneralKrausInstrumentCompose M N) P) Q) R) S)
+        (q, o) ρ) =
+      (Matrix.trace (ρ.matrix *
+        (∑ q ∈ ((((s ×ˢ t) ×ˢ u) ×ˢ v) ×ˢ w),
+          finiteGeneralKrausInstrumentSelectiveHeisenbergApply M q.1.1.1.1
+            (finiteGeneralKrausInstrumentSelectiveHeisenbergApply N q.1.1.1.2
+              (finiteGeneralKrausInstrumentSelectiveHeisenbergApply P q.1.1.2
+                (finiteGeneralKrausInstrumentSelectiveHeisenbergApply Q q.1.2
+                  (finiteGeneralKrausInstrumentSelectiveHeisenbergApply R q.2
+                    (∑ o ∈ x, finiteGeneralKrausInstrumentEffect S o)))))))).re := by
+  calc
+    (∑ q ∈ ((((s ×ˢ t) ×ˢ u) ×ˢ v) ×ˢ w), ∑ o ∈ x,
+      finiteGeneralKrausInstrumentOutcomeProbability
+        (finiteGeneralKrausInstrumentCompose
+          (finiteGeneralKrausInstrumentCompose
+            (finiteGeneralKrausInstrumentCompose
+              (finiteGeneralKrausInstrumentCompose
+                (finiteGeneralKrausInstrumentCompose M N) P) Q) R) S)
+        (q, o) ρ) =
+      ∑ q ∈ ((((s ×ˢ t) ×ˢ u) ×ˢ v) ×ˢ w), ∑ o ∈ x,
+        (Matrix.trace (ρ.matrix *
+          finiteGeneralKrausInstrumentEffect
+            (finiteGeneralKrausInstrumentCompose
+              (finiteGeneralKrausInstrumentCompose
+                (finiteGeneralKrausInstrumentCompose
+                  (finiteGeneralKrausInstrumentCompose
+                    (finiteGeneralKrausInstrumentCompose M N) P) Q) R) S)
+            (q, o))).re := by
+          apply Finset.sum_congr rfl
+          intro q hq
+          apply Finset.sum_congr rfl
+          intro o ho
+          exact finiteGeneralKrausInstrumentOutcomeProbability_eq_effectTrace
+            (finiteGeneralKrausInstrumentCompose
+              (finiteGeneralKrausInstrumentCompose
+                (finiteGeneralKrausInstrumentCompose
+                  (finiteGeneralKrausInstrumentCompose
+                    (finiteGeneralKrausInstrumentCompose M N) P) Q) R) S)
+            (q, o) ρ
+    _ = (Matrix.trace (ρ.matrix *
+          (∑ q ∈ ((((s ×ˢ t) ×ˢ u) ×ˢ v) ×ˢ w), ∑ o ∈ x,
+            finiteGeneralKrausInstrumentEffect
+              (finiteGeneralKrausInstrumentCompose
+                (finiteGeneralKrausInstrumentCompose
+                  (finiteGeneralKrausInstrumentCompose
+                    (finiteGeneralKrausInstrumentCompose
+                      (finiteGeneralKrausInstrumentCompose M N) P) Q) R) S)
+              (q, o)))).re := by
+          have hinner : ∀ q ∈ ((((s ×ˢ t) ×ˢ u) ×ˢ v) ×ˢ w),
+              Matrix.trace (ρ.matrix *
+                ∑ o ∈ x,
+                  finiteGeneralKrausInstrumentEffect
+                    (finiteGeneralKrausInstrumentCompose
+                      (finiteGeneralKrausInstrumentCompose
+                        (finiteGeneralKrausInstrumentCompose
+                          (finiteGeneralKrausInstrumentCompose
+                            (finiteGeneralKrausInstrumentCompose M N) P) Q) R) S)
+                    (q, o)) =
+              ∑ o ∈ x, Matrix.trace (ρ.matrix *
+                finiteGeneralKrausInstrumentEffect
+                  (finiteGeneralKrausInstrumentCompose
+                    (finiteGeneralKrausInstrumentCompose
+                      (finiteGeneralKrausInstrumentCompose
+                        (finiteGeneralKrausInstrumentCompose
+                          (finiteGeneralKrausInstrumentCompose M N) P) Q) R) S)
+                  (q, o)) := by
+            intro q hq
+            rw [Matrix.mul_sum, Matrix.trace_sum]
+          conv_rhs => rw [Matrix.mul_sum, Matrix.trace_sum,
+            Finset.sum_congr rfl hinner]
+          change _ = Complex.reAddGroupHom _
+          rw [map_sum Complex.reAddGroupHom]
+          apply Finset.sum_congr rfl
+          intro q hq
+          change _ = Complex.reAddGroupHom _
+          rw [map_sum Complex.reAddGroupHom]
+          exact Finset.sum_congr rfl (fun o _ => rfl)
+    _ = (Matrix.trace (ρ.matrix *
+          (∑ q ∈ ((((s ×ˢ t) ×ˢ u) ×ˢ v) ×ˢ w),
+            finiteGeneralKrausInstrumentSelectiveHeisenbergApply M q.1.1.1.1
+              (finiteGeneralKrausInstrumentSelectiveHeisenbergApply N q.1.1.1.2
+                (finiteGeneralKrausInstrumentSelectiveHeisenbergApply P q.1.1.2
+                  (finiteGeneralKrausInstrumentSelectiveHeisenbergApply Q q.1.2
+                    (finiteGeneralKrausInstrumentSelectiveHeisenbergApply R q.2
+                      (∑ o ∈ x, finiteGeneralKrausInstrumentEffect S o)))))))).re := by
+          rw [finiteGeneralKrausInstrumentCompose_sixStage_effect_joint_coarse_graining]
