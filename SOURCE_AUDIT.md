@@ -14140,3 +14140,41 @@ explicit marginalization identity. The new theorem is inside
 `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and
 full-repository builds are pending. No local build or GitHub Actions
 were run.
+
+
+## fragment ごとに異なる有限 coarse-grained イベントの joint consensus (2026-12-27)
+
+Added
+`finiteSpectrumBroadcastDensity_fragmentwiseCoarseGrained_allFragmentConsensus`
+to `CRPCRD/FinitePointerSpectrumBroadcast.lean`. Each fragment may
+select its own finite set of pointer branches. The product of the
+conditional event probabilities is exactly the indicator that the
+branch belongs to every selected set; averaging over branches gives
+the total weight of the intersection of those fragment-dependent
+events. This extends the existing common-event coarse-grained
+consensus theorem to heterogeneous event choices.
+
+**Assumptions:** finite branch and fragment types, with a nonempty
+fragment type; the existing finite trace-one mixed record states,
+orthogonal self-adjoint idempotent support projectors, and support
+conditions in `FiniteSpectrumBroadcastDensityData`. The event family
+is an arbitrary map `R → Finset K`. No purity, rank-one support, or
+completeness of support projectors is assumed.
+
+**Duplicate check:** fetched the complete current
+`FinitePointerSpectrumBroadcast.lean` and grepped for the exact
+declaration name; there were zero occurrences. GitHub exact-name
+search also returned no matches. The existing
+`finiteSpectrumBroadcastDensity_coarseGrained_allFragmentConsensus`
+requires every fragment to use the same event `A`; the new theorem
+allows a different event `A r) at each fragment and characterizes
+the intersection. It is placed inside `namespace CRPCRD`, directly
+after the common-event coarse-grained consensus theorem it extends
+and after the coarse-grained readout theorem it uses.
+
+**UNVERIFIED:** code commit
+`40813eb5099dd140196b7ee7d3cfc80035c6942f` is pushed to
+`main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and
+full-repository builds are pending. No local build or GitHub Actions
+were run.
+
