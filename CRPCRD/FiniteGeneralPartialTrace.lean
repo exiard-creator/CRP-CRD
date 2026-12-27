@@ -1085,6 +1085,43 @@ theorem finiteGeneralPartialTraceRight_discardedKraus_sequential_compose
           rw [← finiteGeneralPartialTraceRight_discardedKraus_effect_sequential_compose
             (D := D) V W]
 
+/-- A weighted sequential-composition identity for finite discarded-factor
+Kraus families. The arbitrary matrix T is inserted between the second-stage
+adjoint and operator, so the ordinary sequential effect law is recovered
+by taking T to be the identity. This also supplies the algebraic step for
+three or more successive Kraus stages.
+
+**Assumptions:** finite discarded coordinate type and finite index types
+E and F; arbitrary complex matrices V, W, and T. No completeness,
+positivity, Hermiticity, invertibility, or normalization assumption is
+imposed. -/
+theorem finiteGeneralPartialTraceRight_discardedKraus_weighted_sequential_compose
+    {E F : Type*} [Fintype E] [DecidableEq E]
+    [Fintype F] [DecidableEq F]
+    (V : E → Matrix D D ℂ)
+    (W : F → Matrix D D ℂ)
+    (T : Matrix D D ℂ) :
+    (∑ p : F × E,
+      (W p.1 * V p.2)ᴴ * T * (W p.1 * V p.2)) =
+      ∑ i, (V i)ᴴ * (∑ j, (W j)ᴴ * T * W j) * V i := by
+  calc
+    (∑ p : F × E,
+        (W p.1 * V p.2)ᴴ * T * (W p.1 * V p.2)) =
+      ∑ j, ∑ i, (V i)ᴴ * ((W j)ᴴ * T * W j) * V i := by
+        rw [Fintype.sum_prod_type]
+        apply Finset.sum_congr rfl
+        intro j hj
+        apply Finset.sum_congr rfl
+        intro i hi
+        simp [Matrix.conjTranspose_mul, Matrix.mul_assoc]
+    _ = ∑ i, ∑ j, (V i)ᴴ * ((W j)ᴴ * T * W j) * V i :=
+      Finset.sum_comm
+    _ = ∑ i, (V i)ᴴ * (∑ j, (W j)ᴴ * T * W j) * V i := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      rw [Matrix.mul_sum, Matrix.sum_mul]
+
+
 
 
 end
