@@ -1573,8 +1573,11 @@ theorem finiteDiagonalSchrodingerEvolution_hasDerivAt
       HasDerivAt
         (fun u : ℂ => u * (-Complex.I * (eigenvalue i : ℂ)))
         (-Complex.I * (eigenvalue i : ℂ)) z := by
-    convert (hasDerivAt_id z).const_mul
-      (-Complex.I * (eigenvalue i : ℂ)) using 1 <;> simp
+    have h := (hasDerivAt_id z).const_mul
+      (-Complex.I * (eigenvalue i : ℂ))
+    convert h using 1
+    · ext u; simp; ring
+    · simp
   have hexp :=
     (Complex.hasDerivAt_exp
       (z * (-Complex.I * (eigenvalue i : ℂ)))).comp z harg
