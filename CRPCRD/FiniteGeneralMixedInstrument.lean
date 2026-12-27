@@ -625,6 +625,85 @@ theorem finiteProjectiveLudersChannel_hilbertSchmidt_pythagorean
       rfl
 
 
+/-- Best-approximation identity for the finite projective Lüders
+channel: among all matrices fixed by the channel, its dephased output
+is the Hilbert--Schmidt orthogonal projection of the input. The
+squared distance to any fixed matrix splits into the squared distance
+to the dephased output and the squared coherence residual.
+
+**Assumptions:** finite outcome and coordinate types; each outcome
+operator is self-adjoint and idempotent; distinct outcome projectors
+have zero ordered product; and the comparison matrix is fixed by the
+channel. Completeness is not required. The input and comparison
+matrices are otherwise arbitrary complex matrices. This is a finite
+matrix identity only. -/
+theorem finiteProjectiveLudersChannel_hilbertSchmidt_best_approximation
+    (P : κ → Matrix ι ι ℂ) (A C : Matrix ι ι ℂ)
+    (hself : ∀ k, (P k)ᴴ = P k)
+    (hidempotent : ∀ k, P k * P k = P k)
+    (horthogonal : ∀ k l, k ≠ l → P k * P l = 0)
+    (hC : finiteProjectiveLudersChannel P C = C) :
+    Matrix.trace ((A - C)ᴴ * (A - C)) =
+      Matrix.trace
+          ((finiteProjectiveLudersChannel P A - C)ᴴ *
+            (finiteProjectiveLudersChannel P A - C)) +
+        Matrix.trace
+          ((A - finiteProjectiveLudersChannel P A)ᴴ *
+            (A - finiteProjectiveLudersChannel P A)) := by
+  let Q := finiteProjectiveLudersChannel P A
+  let R := A - Q
+  have hQcross : Matrix.trace (Rᴴ * Q) = 0 := by
+    simpa [R, Q] using
+      finiteProjectiveLudersChannel_hilbertSchmidt_residual_orthogonal
+        (P := P) (A := A) (B := A) hself hidempotent horthogonal
+  have hCcross : Matrix.trace (Rᴴ * C) = 0 := by
+    rw [← hC]
+    simpa [R] using
+      finiteProjectiveLudersChannel_hilbertSchmidt_residual_orthogonal
+        (P := P) (A := A) (B := C) hself hidempotent horthogonal
+  have hQcross' : Matrix.trace (Qᴴ * R) = 0 := by
+    have h := congrArg star hQcross
+    rw [← Matrix.trace_conjTranspose, Matrix.conjTranspose_mul,
+      Matrix.conjTranspose_conjTranspose] at h
+    simpa using h
+  have hCcross' : Matrix.trace (Cᴴ * R) = 0 := by
+    have h := congrArg star hCcross
+    rw [← Matrix.trace_conjTranspose, Matrix.conjTranspose_mul,
+      Matrix.conjTranspose_conjTranspose] at h
+    simpa using h
+  have hcross_left : Matrix.trace ((Q - C)ᴴ * R) = 0 := by
+    rw [Matrix.conjTranspose_sub, Matrix.sub_mul, Matrix.trace_sub]
+    rw [hQcross', hCcross']
+    simp
+  have hcross_right : Matrix.trace (Rᴴ * (Q - C)) = 0 := by
+    rw [Matrix.mul_sub, Matrix.trace_sub, hQcross, hCcross]
+    simp
+  have hdecomp : A - C = (Q - C) + R := by
+    simp [R, Q]
+  calc
+    Matrix.trace ((A - C)ᴴ * (A - C)) =
+        Matrix.trace (((Q - C) + R)ᴴ * ((Q - C) + R)) := by
+          rw [hdecomp]
+    _ = Matrix.trace ((Q - C)ᴴ * (Q - C)) +
+          Matrix.trace ((Q - C)ᴴ * R) +
+          Matrix.trace (Rᴴ * (Q - C)) +
+          Matrix.trace (Rᴴ * R) := by
+        simp only [Matrix.conjTranspose_add, add_mul, mul_add,
+          Matrix.trace_add]
+        ring
+    _ = Matrix.trace ((Q - C)ᴴ * (Q - C)) +
+          Matrix.trace (Rᴴ * R) := by
+        rw [hcross_left, hcross_right]
+        simp
+    _ = Matrix.trace
+          ((finiteProjectiveLudersChannel P A - C)ᴴ *
+            (finiteProjectiveLudersChannel P A - C)) +
+        Matrix.trace
+          ((A - finiteProjectiveLudersChannel P A)ᴴ *
+            (A - finiteProjectiveLudersChannel P A)) := by
+          rfl
+
+
 /-- For a complete finite orthogonal projective family, the fixed
 points of the nonselective Lüders channel are exactly the matrices
 commuting with every projector.
