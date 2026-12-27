@@ -2572,6 +2572,62 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_energy_identity
       intro i hi
       ring
 
+
+/-- Strict positivity of the source-solution pairing for the finite
+weighted-graph Schrödinger resolvent. Under a strictly positive
+shifted on-site coefficient, every nonzero source has a strictly
+positive quadratic pairing with its resolvent solution. Equivalently,
+the inverse finite Schrödinger operator is strictly positive definite
+in this source pairing.
+
+**Assumptions:** finite vertex type `Fin n`; the existing symmetric,
+nonnegative weighted graph; a real shift c with
+`0 < c + G.potential i` at every vertex; a source f that is not
+identically zero; and a candidate solution x satisfying the
+coordinatewise resolvent equation. No connectedness or positive
+lower bound on individual edge weights is needed. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_strict_positive_pairing_of_nonzero_source
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : ℝ) (hdiag : ∀ i : Fin n, 0 < c + G.potential i)
+    (x f : Fin n → ℝ) (hf : f ≠ 0)
+    (hsolve : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i) :
+    0 < ∑ i, f i * x i := by
+  have hxne : x ≠ 0 := by
+    intro hx0
+    apply hf
+    funext i
+    have hi := hsolve i
+    simpa [hx0] using hi
+  obtain ⟨i, hi⟩ := Function.ne_iff.mp hxne
+  have hterm :
+      0 < (c + G.potential i) * (x i) ^ 2 :=
+    mul_pos (hdiag i) (sq_pos_of_ne_zero hi)
+  have hfirst :
+      0 < ∑ j, (c + G.potential j) * (x j) ^ 2 := by
+    apply lt_of_lt_of_le hterm
+    exact Finset.single_le_sum
+      (fun j hj => mul_nonneg (le_of_lt (hdiag j)) (sq_nonneg (x j)))
+      (Finset.mem_univ i)
+  have hedge :
+      0 ≤ (1 / 2 : ℝ) *
+        ∑ j, ∑ k, G.kappa j k * (x j - x k) ^ 2 := by
+    apply mul_nonneg (by norm_num)
+    apply Finset.sum_nonneg
+    intro j hj
+    apply Finset.sum_nonneg
+    intro k hk
+    exact mul_nonneg (G.kappa_nonneg j k) (sq_nonneg (x j - x k))
+  have henergy :=
+    finiteWeightedGraphP123Schrodinger_resolvent_energy_identity
+      G c x f hsolve
+  rw [henergy]
+  linarith
+
+
+
 attribute [local instance] _root_.instFiniteGraphP124MatrixNormedRing
   _root_.instFiniteGraphP124MatrixNormedAlgebra
 
