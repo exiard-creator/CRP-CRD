@@ -1170,7 +1170,7 @@ theorem finiteProjectiveLudersChannel_compose_eq_product_family_distinct_indices
       apply Finset.sum_congr rfl
       intro l hl
       simp only [Matrix.mul_assoc]
-    _ = ∑ kl : κ × λ,
+    _ = ∑ kl : κ × lam,
           (P kl.1 * Q kl.2) * A *
             ((Q kl.2)ᴴ * (P kl.1)ᴴ) := by
       rw [Fintype.sum_prod_type]
