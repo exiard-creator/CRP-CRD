@@ -11745,6 +11745,38 @@ proves an incoming positive predecessor exists for each positive
 target; it does not prove this forward-closure implication for a
 specified positive source and transition.
 
-**UNVERIFIED:** code commit `db0a5e6` is pushed to `main`.
+**VERIFIED:** Muse confirmed code commit `db0a5e6`:
+`CRPCRD.FiniteStochasticEvolution` passed with exit 0 and zero
+errors, and the full repository build succeeded. The theorem
+statement and assumptions are unchanged.
+
+
+## 有限不変確率状態の support 内の正遷移に対する帰還路 (2026-12-27)
+
+Added
+`finiteStochasticKernel_invariantProbability_positive_edge_return_path`
+to `CRPCRD/FiniteStochasticEvolution.lean`. It proves that every
+positive transition whose source has positive invariant mass lies
+on a directed cycle: the target can reach the source by a finite
+path of positive transitions. The proof uses the stationary cut-flow
+balance on the set reachable from the target; since that set has no
+outgoing positive edge, it cannot receive positive stationary flow
+from outside.
+
+**Assumptions:** finite state space `Fin n`; a nonnegative
+column-stochastic kernel; an invariant finite probability state;
+positive invariant mass at the source; and a positive transition
+from source to target. No irreducibility, reversibility,
+aperiodicity, or global positivity assumption is required. The
+conclusion is finite directed reachability only.
+
+**Duplicate check:** inspected and grepped the complete current
+`FiniteStochasticEvolution.lean`; the exact declaration name was
+absent. GitHub exact-name search returned no results. Existing
+support-closure and positive-reachability results only propagate
+mass forward; they do not establish a return path for each positive
+edge inside the stationary support.
+
+**UNVERIFIED:** code commit `165c24c` is pushed to `main`.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
 builds are pending. No local build or GitHub Actions were run.
