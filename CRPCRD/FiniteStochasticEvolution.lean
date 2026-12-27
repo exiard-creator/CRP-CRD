@@ -4009,4 +4009,74 @@ theorem finiteStochasticEvolutionNonautonomousIterate_l1_contraction_perturbatio
               rw [Finset.sum_range_succ]
               ring
 
+
+
+
+/-- Finite-horizon contraction for nonautonomous evolution whose
+kernel at each step is a finite convex mixture. The contraction
+factor is bounded by the product of the stepwise mixture-weighted
+averages of the component contraction factors.
+
+**Assumptions:** a finite component index type; at each time, finite
+nonnegative column-stochastic component kernels; nonnegative mixture
+weights summing to one; nonnegative component contraction factors;
+and a pairwise L¹ contraction estimate for every component kernel
+and every pair of finite probability states. No common invariant
+state, time-homogeneity, irreducibility, or reversibility is assumed. -/
+theorem finiteStochasticEvolutionNonautonomousIterate_finiteKernelConvexCombination_l1_contraction_bound
+    {α : Type} {n : ℕ} [Fintype α] [DecidableEq α]
+    (K : ℕ → α → FiniteStochasticKernel n)
+    (w c : ℕ → α → ℝ)
+    (hw_nonneg : ∀ r a, 0 ≤ w r a)
+    (hw_sum : ∀ r, ∑ a, w r a = 1)
+    (hc_nonneg : ∀ r a, 0 ≤ c r a)
+    (hcontract : ∀ r a (ρ σ : FiniteProbabilityState n),
+      (∑ i, |(finiteStochasticEvolution (K r a) ρ).population i -
+          (finiteStochasticEvolution (K r a) σ).population i|) ≤
+        c r a * (∑ j, |ρ.population j - σ.population j|))
+    (ρ σ : FiniteProbabilityState n) (m : ℕ) :
+    (∑ i,
+      |(finiteStochasticEvolutionNonautonomousIterate
+          (fun r => finiteStochasticKernelFiniteConvexCombination
+            (w r) (hw_nonneg r) (hw_sum r) (K r)) m ρ).population i -
+        (finiteStochasticEvolutionNonautonomousIterate
+          (fun r => finiteStochasticKernelFiniteConvexCombination
+            (w r) (hw_nonneg r) (hw_sum r) (K r)) m σ).population i|) ≤
+      (∏ r ∈ Finset.range m, ∑ a, w r a * c r a) *
+        (∑ j, |ρ.population j - σ.population j|) := by
+  let M : ℕ → FiniteStochasticKernel n := fun r =>
+    finiteStochasticKernelFiniteConvexCombination
+      (w r) (hw_nonneg r) (hw_sum r) (K r)
+  have hfactor_nonneg (r : ℕ) : 0 ≤ ∑ a, w r a * c r a :=
+    Finset.sum_nonneg fun a _ =>
+      mul_nonneg (hw_nonneg r a) (hc_nonneg r a)
+  induction m with
+  | zero =>
+      simp [finiteStochasticEvolutionNonautonomousIterate]
+  | succ m ih =>
+      let τ := finiteStochasticEvolutionNonautonomousIterate M m ρ
+      let υ := finiteStochasticEvolutionNonautonomousIterate M m σ
+      have hstep :=
+        finiteStochasticEvolution_finiteKernelConvexCombination_l1_contraction_bound
+          (K m) (w m) (c m) (hw_nonneg m) (hw_sum m) (hc_nonneg m)
+          (hcontract m) τ υ
+      change
+        (∑ i, |(finiteStochasticEvolution (M m) τ).population i -
+          (finiteStochasticEvolution (M m) υ).population i|) ≤
+        (∏ r ∈ Finset.range (m + 1), ∑ a, w r a * c r a) *
+          (∑ j, |ρ.population j - σ.population j|)
+      calc
+        (∑ i, |(finiteStochasticEvolution (M m) τ).population i -
+            (finiteStochasticEvolution (M m) υ).population i|) ≤
+            (∑ a, w m a * c m a) *
+              (∑ j, |τ.population j - υ.population j|) := hstep
+        _ ≤ (∑ a, w m a * c m a) *
+              ((∏ r ∈ Finset.range m, ∑ a, w r a * c r a) *
+                (∑ j, |ρ.population j - σ.population j|)) := by
+              exact mul_le_mul_of_nonneg_left ih (hfactor_nonneg m)
+        _ = (∏ r ∈ Finset.range (m + 1), ∑ a, w r a * c r a) *
+              (∑ j, |ρ.population j - σ.population j|) := by
+              rw [Finset.prod_range_succ]
+              ring
+
 end CRPCRD.Omnidirectional
