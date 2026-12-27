@@ -18075,8 +18075,11 @@ in that same component. The theorem is appended inside
 referenced declarations and outside proof blocks. No existing
 definition or theorem statement was changed.
 
-**UNVERIFIED:** source commit
-`9e3e01f5583f068d4f3c00aa7258b8b4d39b1b86` is pushed to `main`.
+**Proof cleanup:** corrected source commit
+`d2cbe4fa505807524febba5a5ef454df61cf8509` removes an unused local proof binding; the theorem statement and proof argument are unchanged.
+
+**UNVERIFIED:** corrected source commit
+`d2cbe4fa505807524febba5a5ef454df61cf8509` is pushed to `main`.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
 builds are pending. No `error/error.md` changes and no GitHub Actions
 were used.
