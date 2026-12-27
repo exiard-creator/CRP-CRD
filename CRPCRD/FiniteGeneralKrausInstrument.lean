@@ -1261,3 +1261,47 @@ theorem finiteGeneralKrausInstrumentSelectiveHeisenbergApply_compose
             rw [← Matrix.sum_mul, ← Matrix.mul_sum]
     _ = finiteGeneralKrausInstrumentSelectiveHeisenbergApply M k
         (∑ b, (N.operators j b)ᴴ * Y * N.operators j b) := rfl
+
+
+/-- The effect of a paired outcome in a sequential finite Kraus
+instrument is the first instrument's selective Heisenberg image of
+the second instrument's effect. Thus the effective POVM of the
+two-step procedure is obtained by pulling the second-stage effect
+back through the selected first-stage operation.
+
+**Assumptions:** finite system, outcome, and Kraus-index types for
+both instruments, with the completeness identities required by the
+finite instrument structures. No state, positivity, or
+normalization premise is involved in this operator identity. -/
+theorem finiteGeneralKrausInstrumentCompose_effect
+    {β : Type*} [Fintype β] [DecidableEq β]
+    {γ : Type*} [Fintype γ] [DecidableEq γ]
+    (M : FiniteGeneralKrausInstrument (ι := ι) (κ := κ) (α := α))
+    (N : FiniteGeneralKrausInstrument (ι := ι) (κ := β) (α := γ))
+    (k : κ) (j : β) :
+    finiteGeneralKrausInstrumentEffect
+        (finiteGeneralKrausInstrumentCompose M N) (k, j) =
+      finiteGeneralKrausInstrumentSelectiveHeisenbergApply M k
+        (finiteGeneralKrausInstrumentEffect N j) := by
+  have hN :
+      finiteGeneralKrausInstrumentSelectiveHeisenbergApply N j
+          (1 : Matrix ι ι ℂ) =
+        finiteGeneralKrausInstrumentEffect N j := by
+    simp [finiteGeneralKrausInstrumentSelectiveHeisenbergApply,
+      finiteGeneralKrausInstrumentEffect, Matrix.mul_one]
+  calc
+    finiteGeneralKrausInstrumentEffect
+        (finiteGeneralKrausInstrumentCompose M N) (k, j) =
+      finiteGeneralKrausInstrumentSelectiveHeisenbergApply
+        (finiteGeneralKrausInstrumentCompose M N) (k, j)
+          (1 : Matrix ι ι ℂ) := by
+            simp [finiteGeneralKrausInstrumentEffect,
+              finiteGeneralKrausInstrumentSelectiveHeisenbergApply,
+              Matrix.mul_one]
+    _ = finiteGeneralKrausInstrumentSelectiveHeisenbergApply M k
+          (finiteGeneralKrausInstrumentSelectiveHeisenbergApply N j
+            (1 : Matrix ι ι ℂ)) :=
+      finiteGeneralKrausInstrumentSelectiveHeisenbergApply_compose
+        M N k j (1 : Matrix ι ι ℂ)
+    _ = finiteGeneralKrausInstrumentSelectiveHeisenbergApply M k
+          (finiteGeneralKrausInstrumentEffect N j) := by rw [hN]
