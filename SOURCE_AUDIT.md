@@ -1,4 +1,30 @@
 
+## 破棄部分系に対する有限 Kraus 効果の逐次合成則 (2026-12-27)
+
+Added `finiteGeneralPartialTraceRight_discardedKraus_effect_sequential_compose`
+to `CRPCRD/FiniteGeneralPartialTrace.lean`. It proves that two
+successive discarded-factor Kraus operations have the same effect
+operator as the single pairwise-product family `W j * V i`, with
+the order reflecting that V is applied first. This is the operator
+normalization law underlying sequential trace-decreasing operations.
+
+**Assumptions:** finite discarded and Kraus-index types and arbitrary
+complex Kraus matrices for both stages. No completeness,
+positivity, Hermiticity, or normalization premise is imposed.
+
+**Duplicate check:** exact-name and semantic repository searches
+found no matching sequential discarded-factor Kraus-effect
+composition theorem. The declaration is inside `namespace CRPCRD`,
+after the existing finite partial-trace Kraus-effect theorem and
+outside all existing proof blocks.
+
+**UNVERIFIED:** pushed to main; Muse's Lean 4.19.0 / Mathlib 4.19.0
+target-module and full-repository builds are pending. No GitHub
+Actions were run.
+
+---
+
+
 ## 破棄部分系に対する有限 Kraus 操作の逐次合成則 (2026-12-27)
 
 Added `finiteGeneralPartialTraceRight_discardedKraus_sequential_compose`
