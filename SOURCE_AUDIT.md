@@ -1,3 +1,32 @@
+## 完全な有限射影族による行列の sector-to-sector block 展開 (2026-12-27)
+
+Added `finiteProjectiveLudersChannel_complete_block_expansion` to
+`CRPCRD/FiniteGeneralMixedInstrument.lean`. Every matrix is exactly
+the finite double sum of all ordered blocks `P k * A * P l`. This
+makes explicit the decomposition into diagonal sector terms and
+off-diagonal coherence terms that underlies projective dephasing.
+
+**Assumptions:** finite outcome and coordinate types; and a complete
+family satisfying `∑ k, P k = 1`. No self-adjointness,
+idempotence, pairwise orthogonality, positivity, or normalization
+of the input matrix is needed for this algebraic resolution identity.
+
+**Duplicate check:** grepped the complete current
+`FiniteGeneralMixedInstrument.lean` before implementation; the
+exact declaration name had zero matches. GitHub exact-name search
+also returned no matches. Existing Lüders-channel idempotence,
+Hilbert–Schmidt projection, and trace-preservation results do not
+state this ordered sector-block expansion. The theorem is inside
+`namespace CRPCRD`, immediately after the channel definition and
+before the related channel identities.
+
+**UNVERIFIED:** code commit `2eb765e` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module build and full
+repository build are pending. No local build or GitHub Actions
+were run.
+
+---
+
 ## 有限非交差ペアリングの相手端点を最初の釣り合い点で特徴づける定理 (2026-12-27)
 
 Added
@@ -26,10 +55,11 @@ first-return characterization. The new theorem is inside
 `namespace CRPCRD` and placed immediately after both dependency
 lemmas.
 
-**UNVERIFIED:** code commit `36cbb5e` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module
-build and full repository build are pending. No local build or
-GitHub Actions were run.
+**VERIFIED:** Muse confirmed corrected code commit `e65718c`:
+`CRPCRD.FiniteQubitLadderOperators` passed with exit 0 and zero
+errors, and the full repository build succeeded. The correction
+only reverses the endpoint-balance equality in the proof; the
+theorem statement and assumptions are unchanged.
 
 ---
 
@@ -65,10 +95,11 @@ GitHub exact-name and semantic searches returned no equivalent
 declaration. The new declarations are inside `namespace CRPCRD`
 and follow the existing record-overlap definition they use.
 
-**UNVERIFIED:** code commit `4044781` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module
-build and full repository build are pending. No local build or
-GitHub Actions were run.
+**VERIFIED:** Muse confirmed corrected code commit `808775d`:
+`CRPCRD.FinitePointerSpectrumBroadcast` passed with exit 0 and
+zero errors, and the full repository build succeeded. The proof
+correction adds function extensionality in the orthogonal branch;
+the theorem statements and assumptions are unchanged.
 
 ---
 
