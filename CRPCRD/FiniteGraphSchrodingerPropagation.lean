@@ -6199,9 +6199,6 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_positive_support_iff_source
     ∀ i, 0 < x i ↔
       ∃ j, 0 < f j ∧ FiniteWeightedGraphP123PositiveConnected G i j := by
   classical
-  have hxnonneg :=
-    finiteWeightedGraphP123Schrodinger_resolvent_nonneg
-      G c hdiag x f hf hsolve
   intro i
   constructor
   · intro hxi
