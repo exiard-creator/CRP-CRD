@@ -1506,6 +1506,68 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_pos_on_positive_component
 
 
 
+/-- Strict source comparison localized to a positive-edge component.
+If two nonnegative-order sources satisfy f ≤ g and are strictly
+ordered at some vertex in the same positive-edge component as a
+target, then the corresponding resolvent solutions are strictly
+ordered at that target. The graph need not be connected globally.
+
+**Assumptions:** finite vertex type Fin n; the existing symmetric,
+nonnegative edge weights and real on-site potential; pointwise
+0 < c + G.potential i; pointwise source order f ≤ g; two candidate
+solutions of the displayed coordinatewise resolvent equations; and,
+for each target, a positive-edge path to a vertex where f < g.
+No global connectedness or uniform positive lower bound on edge
+weights is required. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_strict_monotone_on_positive_component
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : ℝ) (hdiag : ∀ i : Fin n, 0 < c + G.potential i)
+    (x y f g : Fin n → ℝ)
+    (hfg : ∀ i, f i ≤ g i)
+    (hxsolve : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i)
+    (hysolve : ∀ i,
+      c * y i +
+        (G.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction G y i) = g i) :
+    ∀ i, (∃ j, f j < g j ∧
+      FiniteWeightedGraphP123PositiveConnected G i j) → x i < y i := by
+  classical
+  let z : Fin n → ℝ := fun i => y i - x i
+  have hL (i : Fin n) :
+      finiteWeightedGraphP123LaplacianAction G z i =
+        finiteWeightedGraphP123LaplacianAction G y i -
+          finiteWeightedGraphP123LaplacianAction G x i := by
+    simp only [finiteWeightedGraphP123LaplacianAction, z]
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  have hzsolve : ∀ i,
+      c * z i +
+        (G.potential i * z i +
+          finiteWeightedGraphP123LaplacianAction G z i) =
+        g i - f i := by
+    intro i
+    rw [hL]
+    dsimp [z]
+    linear_combination hysolve i - hxsolve i
+  have hnonneg : ∀ i, 0 ≤ g i - f i := by
+    intro i
+    exact sub_nonneg.mpr (hfg i)
+  intro i hi
+  obtain ⟨j, hjstrict, hij⟩ := hi
+  have hsource : 0 < g j - f j := by linarith
+  have hz :=
+    finiteWeightedGraphP123Schrodinger_resolvent_pos_on_positive_component
+      G c hdiag z (fun k => g k - f k) hnonneg hzsolve
+  have hzi : 0 < z i := hz i ⟨j, hsource, hij⟩
+  dsimp [z] at hzi
+  linarith
+
+
 theorem finiteWeightedGraphP123Schrodinger_resolvent_strict_monotone_of_connected
     {n : ℕ} (G : FiniteWeightedGraphP123 n)
     (c : ℝ) (hdiag : ∀ i : Fin n, 0 < c + G.potential i)
