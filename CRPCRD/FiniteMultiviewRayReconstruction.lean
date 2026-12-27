@@ -632,6 +632,27 @@ theorem finiteVisibilityRayInformation_quadratic
     ((D.precision q).apply
       (finiteRayTransverseProjection (D.direction q) e)) e
 
+/-- The finite visibility-weighted information operator is positive
+semidefinite even when transverse coverage fails. Each summand in its
+quadratic form is nonnegative: a zero transverse projection contributes
+zero, while a nonzero transverse projection has positive precision
+energy. -/
+theorem finiteVisibilityRayInformation_quadratic_nonneg
+    {n : ℕ} (D : FiniteVisibilityWeightedRayData n) (e : Vec3) :
+    0 ≤ dot3 (finiteVisibilityRayInformation D e) e := by
+  rw [finiteVisibilityRayInformation_quadratic]
+  apply Finset.sum_nonneg
+  intro q hq
+  apply mul_nonneg (D.visibility_nonneg q)
+  let P := finiteRayTransverseProjection (D.direction q)
+  by_cases hz : P e = 0
+  · simp [hz, dot3]
+  · have hproj : P (P e) = P e :=
+      finiteRayTransverseProjection_idempotent
+        (D.direction q) e (D.direction_unit q)
+    exact le_of_lt ((D.precision q).positiveOnTransverse
+      (D.direction q) (P e) (D.direction_unit q) hproj hz)
+
 /-- A geometric coverage condition for the visibility-weighted rays:
 every nonzero displacement is transverse to at least one view with
 strictly positive posterior visibility. -/
@@ -1488,6 +1509,30 @@ theorem finiteVisibilityRayObjective_difference
     finiteMultiviewObjective_difference
       (finiteVisibilityRayInformation D)
       (finiteVisibilityRayRightHandSide D) xstar x hself hnormal]
+
+/-- A solution of the finite visibility-weighted normal equations
+is a global minimizer of the original residual objective, even without
+transverse coverage. Coverage is needed for uniqueness and strict
+minimality, but not for existence of a global minimum at a normal-
+equation solution.
+
+**Assumptions:** finite visibility-weighted ray data, self-adjointness
+of the assembled information operator, and the stated normal equation.
+No coverage or positive-definiteness assumption is imposed. -/
+theorem finiteVisibilityRayObjective_global_minimum_without_coverage
+    {n : ℕ} (D : FiniteVisibilityWeightedRayData n)
+    (xstar : Vec3)
+    (hself : ∀ u v,
+      dot3 (finiteVisibilityRayInformation D u) v =
+        dot3 u (finiteVisibilityRayInformation D v))
+    (hnormal :
+      finiteVisibilityRayInformation D xstar =
+        finiteVisibilityRayRightHandSide D) :
+    ∀ x, finiteVisibilityRayObjective D xstar ≤
+      finiteVisibilityRayObjective D x := by
+  intro x
+  rw [finiteVisibilityRayObjective_difference D xstar x hself hnormal]
+  exact finiteVisibilityRayInformation_quadratic_nonneg D (x - xstar)
 
 /-- The inverse estimator map in the algebraic Gaussian model is
 self-adjoint, so its right covariance factor is its adjoint. -/
