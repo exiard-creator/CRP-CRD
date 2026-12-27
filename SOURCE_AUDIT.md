@@ -1,3 +1,35 @@
+## 有限 pointer projector の対角 sector 分解からの異 sector block 消失 (2026-12-27)
+
+Added
+`finitePointerProjector_block_decomposition_eliminates_cross_sector_blocks`
+to `CRPCRD/FinitePointerCommutant.lean`. It proves that an exact
+diagonal sector-block reconstruction forces every block between
+distinct sectors to vanish. This is the converse structural
+consequence to the commutation-based reconstruction theorem: the
+decomposition itself is sufficient to establish the selection rule.
+
+**Assumptions:** finite outcome and matrix-coordinate types; arbitrary
+complex matrices `P k` and `H`; pairwise ordered-product
+orthogonality `P i * P j = 0` for distinct indices; and the exact
+decomposition `H = ∑ k, P k * H * P k`. No positivity,
+self-adjointness, idempotence, or state normalization is required.
+
+**Duplicate check:** inspected and grepped the complete current
+`FinitePointerCommutant.lean` for the exact declaration name and
+existing cross-sector/decomposition declarations; the exact name had
+zero occurrences. GitHub exact-name search returned no results.
+Semantic search found only the existing Lüders-channel block
+elimination and the commuting-family reconstruction; neither derives
+off-diagonal block vanishing from a supplied diagonal reconstruction.
+The theorem is placed inside `namespace CRPCRD`, after the
+commuting-family decomposition it complements.
+
+**UNVERIFIED:** code is pushed to `main`. Muse's Lean 4.19.0 /
+Mathlib 4.19.0 module and full repository builds are pending.
+No local build or GitHub Actions were run.
+
+---
+
 ## 完全な有限 pointer projector 族による相互作用行列の sector 分解 (2026-12-27)
 
 Added `finitePointerProjector_complete_commuting_family_block_decomposition`
