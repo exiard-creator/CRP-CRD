@@ -17993,7 +17993,45 @@ theorem and all referenced definitions. The finite component type,
 its instances, and all hypotheses are explicit. No existing
 definition or theorem statement was changed.
 
-**UNVERIFIED:** source commit
-`ddc001cb4ecc64a483b1f77bfe309c117b7da875` is pushed to `main`.
+**VERIFIED (Muse result, 2026-12-28):** Muse reported audit
+commit `6cb413f`: source commit
+`ddc001cb4ecc64a483b1f77bfe309c117b7da875` builds successfully;
+`CRPCRD.FiniteStochasticEvolution` exited 0 with zero errors, and
+the full-repository build succeeded. No `error/error.md` changes
+and no GitHub Actions were used.
+
+
+## 任意の一段収縮係数を用いた非自律有限確率発展の摂動安定性 (2026-12-28)
+
+Added
+`finiteStochasticEvolutionNonautonomousIterate_l1_general_contraction_perturbation_bound`
+to `CRPCRD/FiniteStochasticEvolution.lean`. This generalizes the
+minorization-specific finite-horizon perturbation theorem: any
+time-dependent pairwise L¹ contraction factors q r in [0,1] may be
+used. The initial-state discrepancy is damped by their product,
+while the uniform per-step kernel perturbation bounds accumulate
+additively.
+
+**Assumptions:** fixed finite state space; two sequences of finite
+nonnegative column-stochastic kernels K and L; q r in [0,1];
+for every r, a pairwise L¹ contraction estimate with coefficient
+q r for K r on all finite probability states; and a nonnegative
+uniform columnwise L¹ discrepancy bound δ r between K r and L r.
+No common minorizing measure, irreducibility, invariant state,
+reversibility, or time-homogeneity is required.
+
+**Duplicate check:** exact-name and semantic searches found no
+matching general finite-horizon theorem. The existing
+`finiteStochasticEvolutionNonautonomousIterate_l1_contraction_perturbation_bound`
+requires a common-minorization vector at every step. This result
+replaces that structural premise with the more general, explicit
+one-step pairwise contraction estimate, so it applies to contraction
+mechanisms not derived from minorization. It is appended inside
+`namespace CRPCRD.Omnidirectional`, after the relevant evolution
+and perturbation declarations; all finite types and hypotheses are
+explicit. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** corrected source commit
+`fd4473ca7c05001ec8e7747332b9d21f51998ffe` is pushed to `main`.
 Muse's Lean 4.19.0 target-module and full-repository builds are
 pending. No `error/error.md` changes and no GitHub Actions were used.
