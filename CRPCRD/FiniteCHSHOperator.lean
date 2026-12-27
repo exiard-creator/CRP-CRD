@@ -277,6 +277,8 @@ theorem finiteCHSHOperator_norm_le_two_sqrt_two
 
 
 
+open scoped ComplexOrder
+
 /-- The Tsirelson bound in an explicit finite matrix representation.
 This is the concrete finite-dimensional specialization of the
 commuting-representation estimate above: all four observables are
@@ -289,7 +291,7 @@ complex matrices; and pairwise commutation between the two parties.
 No Pauli form, dimension restriction, or state-vector assumption is
 needed. -/
 theorem finiteMatrixCHSHOperator_norm_le_two_sqrt_two
-    {n : ℕ} (A₀ A₁ B₀ B₁ : Matrix (Fin n) (Fin n) ℂ)
+    {n : ℕ} (A₀ A₁ B₀ B₁ : CStarMatrix (Fin n) (Fin n) ℂ)
     (hA₀ : A₀ * A₀ = 1) (hA₁ : A₁ * A₁ = 1)
     (hB₀ : B₀ * B₀ = 1) (hB₁ : B₁ * B₁ = 1)
     (hA₀self : IsSelfAdjoint A₀) (hA₁self : IsSelfAdjoint A₁)
