@@ -15319,3 +15319,30 @@ or inferred from the finite graph structure.
 `71dcf45d4447196371ad2a6a660253757741040d` is pushed to
 `main`. Muse's Lean 4.19.0 target-module and full-repository builds
 are pending. No local build or GitHub Actions were run.
+
+## 有限 tensor product の異なる局所因子に作用する持ち上げ演算子の可換性 (2026-12-28)
+
+Added `finiteGeneralPartialTraceRight_local_lifts_commute` to
+`CRPCRD/FiniteGeneralPartialTrace.lean`. It proves that arbitrary
+operators lifted from the retained and discarded finite tensor
+factors commute on the joint space. This is the algebraic locality
+law supporting the interchange of independent local operations.
+
+**Assumptions:** finite retained and discarded coordinate types and
+arbitrary complex matrices on each factor. No self-adjointness,
+unitarity, positivity, trace preservation, or normalization assumption
+is required.
+
+**Duplicate check:** the exact theorem name was absent from the
+source, and GitHub exact-name search returned no matches. The source
+defines the two local lifts separately and contains partial-trace
+bimodule and Kraus-intertwining results, but no explicit operator
+commutation theorem for the two lifted tensor factors. The theorem
+is inside `namespace CRPCRD` and the existing noncomputable section,
+after both lift definitions and before the partial-trace bimodule
+theorem; it is outside all existing proof blocks.
+
+**UNVERIFIED:** code commit
+`728251e7e66ab289cbf837bc817f43be4382c6ff` is pushed to
+`main`. Muse's Lean 4.19.0 target-module and full-repository builds
+are pending. No local build or GitHub Actions were run.
