@@ -3829,9 +3829,15 @@ theorem finiteStochasticEvolutionNonautonomousIterate_l1_contraction_perturbatio
               (finiteStochasticEvolution (K m) υ).population i|) +
             (∑ i, |(finiteStochasticEvolution (K m) υ).population i -
               (finiteStochasticEvolution (L m) υ).population i|) := by
-        apply Finset.sum_le_sum
-        intro i _
-        exact abs_sub_le _ _ _
+        calc
+          _ ≤ ∑ i, (|(finiteStochasticEvolution (K m) τ).population i -
+                (finiteStochasticEvolution (K m) υ).population i| +
+              |(finiteStochasticEvolution (K m) υ).population i -
+                (finiteStochasticEvolution (L m) υ).population i|) := by
+              apply Finset.sum_le_sum
+              intro i _
+              exact abs_sub_le _ _ _
+          _ = _ := Finset.sum_add_distrib
       have hfirst :
           (∑ i, |(finiteStochasticEvolution (K m) τ).population i -
               (finiteStochasticEvolution (K m) υ).population i|) ≤
@@ -3885,5 +3891,6 @@ theorem finiteStochasticEvolutionNonautonomousIterate_l1_contraction_perturbatio
                 exact add_le_add_right hscaled _
         _ = _ := by
               rw [Finset.sum_range_succ]
+              ring
 
 end CRPCRD.Omnidirectional
