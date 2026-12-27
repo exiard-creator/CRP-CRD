@@ -1,4 +1,30 @@
 
+
+## 有限対角 heat 発展の無限小生成子方程式 (2026-12-27)
+
+Added `finiteModeHeatEvolution_hasDerivAt` to
+`CRPCRD/FiniteSpectralSectors.lean`. It proves the coordinatewise
+differential equation for the finite diagonal heat evolution: the
+instantaneous derivative is the negative damping coefficient times
+the spectral value and current coordinate amplitude.
+
+**Assumptions:** a finite coordinate type; arbitrary real damping
+coefficient and time; arbitrary real spectral values and initial
+coordinates. No positivity, spectral-gap, or time-sign restriction
+is imposed. This is a finite-coordinate differentiability result,
+not a continuum heat-semigroup theorem.
+
+**Duplicate check:** searched the exact proposed declaration name
+and semantic variants for the time derivative / infinitesimal
+generator equation of `finiteModeHeatEvolution`. Existing results
+establish its semigroup law, cutoff commutation, and energy decay,
+but no coordinatewise generator equation was found.
+
+**UNVERIFIED:** code commit `03ba5a7` and
+this audit entry are pushed to `main`. Muse's Lean 4.19.0 /
+Mathlib 4.19.0 build is pending. No local build or GitHub Actions
+were run.
+
 ## 有限ベクトル値 block memory の split-horizon 合成則 (2026-12-27)
 
 Added `finiteVectorResolvedMemory_split_at_horizon` to
