@@ -54,10 +54,10 @@ linearity of the selective Heisenberg map. It is placed inside
 `namespace CRPCRD`, after all referenced declarations and outside
 existing proof blocks.
 
-**UNVERIFIED:** implementation commit
-`e45c7149a095091e763e92a0593378993198aba8` is pushed to `main`.
-Muse's target-module and full-repository Lean 4.19.0 / Mathlib 4.19.0
-builds are pending. No GitHub Actions were run.
+**VERIFIED:** Muse confirmed commit `6411e44`: the target
+module `CRPCRD.FiniteGeneralKrausInstrument` exited 0 with zero
+errors, and the full repository build succeeded. No GitHub Actions
+were run.
 
 ---
 
