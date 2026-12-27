@@ -28,6 +28,38 @@ builds are pending. No local build or GitHub Actions were run.
 
 ---
 
+## 有限ポインター射影の可換性による sector 間ブロック消失 (2026-12-27)
+
+Added `finitePointerProjector_commutation_eliminates_cross_sector_blocks`
+to `CRPCRD/FinitePointerCommutant.lean`. If the interaction
+generator commutes with the projector of the destination sector, and
+the two sector projectors have zero ordered product, then the
+corresponding cross-sector matrix block vanishes. This is a finite
+algebraic selection rule for pointer-sector stability.
+
+**Assumptions:** finite coordinate type; arbitrary complex matrices
+`P i`, `P j`, and `H`; the commutation identity
+`P j * H = H * P j`; and the ordered orthogonality identity
+`P i * P j = 0`. The projectors need not be self-adjoint,
+idempotent, or complete. No positivity or normalization is assumed.
+
+**Duplicate check:** inspected the complete current
+`FinitePointerCommutant.lean` source and grepped for the exact
+declaration name and the cross-sector implication. No match existed.
+GitHub exact-name and semantic searches found no equivalent result.
+The existing `finiteProjectiveLudersChannel_offDiagonal_block_zero`
+concerns the output of a Lüders channel, not the block of an arbitrary
+generator commuting with a selected sector projector. The theorem is
+inside `namespace CRPCRD`, after the existing pointer commutant
+criteria.
+
+**UNVERIFIED:** code commit `7479a63` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
+
 ## 有限部分トレース Kraus 演算子族の完全性関係 (2026-12-27)
 
 Added `finiteGeneralPartialTraceRight_kraus_completeness` to
