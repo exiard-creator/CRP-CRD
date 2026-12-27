@@ -259,6 +259,46 @@ theorem finiteEnvironmentRecords_perfectly_distinguishable_of_orthogonal
     (horth : finiteEnvironmentRecordsOrthogonal e f) :
     dotProduct (star e) f = 0 := horth
 
+/-- The rank-one operator associated with a finite conditional
+environment record ray. -/
+def finiteEnvironmentRecordRayProjector (e : ε → ℂ) :
+    Matrix ε ε ℂ :=
+  Matrix.vecMulVec e (star e)
+
+/-- The rank-one record operator acts on a vector by its overlap
+with the selected record ray. -/
+theorem finiteEnvironmentRecordRayProjector_mulVec
+    (e f : ε → ℂ) :
+    finiteEnvironmentRecordRayProjector e *ᵥ f =
+      fun x => e x * dotProduct (star e) f := by
+  funext x
+  simp [finiteEnvironmentRecordRayProjector, Matrix.mulVec,
+    Matrix.vecMulVec, dotProduct, Finset.mul_sum, mul_assoc]
+
+/-- A normalized finite conditional record ray is perfectly
+distinguishable from every orthogonal record ray by its rank-one
+projector: the selected ray is fixed and the orthogonal ray is
+annihilated.
+
+**Assumptions:** a finite environment coordinate type; a selected
+record vector with unit inner product; and zero overlap with the
+other record. The other vector need not be normalized for the
+annihilation conclusion. This is a finite-dimensional projective
+measurement statement only. -/
+theorem finiteEnvironmentRecords_rankOneProjector_perfectly_distinguishes
+    (e f : ε → ℂ)
+    (hnorm : dotProduct (star e) e = 1)
+    (horth : finiteEnvironmentRecordsOrthogonal e f) :
+    finiteEnvironmentRecordRayProjector e *ᵥ e = e ∧
+      finiteEnvironmentRecordRayProjector e *ᵥ f = 0 := by
+  constructor
+  · rw [finiteEnvironmentRecordRayProjector_mulVec]
+    funext x
+    simp [hnorm]
+  · rw [finiteEnvironmentRecordRayProjector_mulVec]
+    have hzero : dotProduct (star e) f = 0 := horth
+    simp [hzero]
+
 /-- Finite spectrum-broadcast data with arbitrary mixed density
 operators on each fragment and orthogonal support projectors. -/
 structure FiniteSpectrumBroadcastDensityData
