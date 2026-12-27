@@ -1,3 +1,38 @@
+## 有限対角 Schrödinger 発展の生成子方程式 (2026-12-27)
+
+Added
+`finiteDiagonalSchrodingerEvolution` and
+`finiteDiagonalSchrodingerEvolution_hasDerivAt` to
+`CRPCRD/FiniteSpectralSectors.lean`. The evolution is defined
+coordinatewise by the complex exponential of a real diagonal
+spectral generator, and each coordinate is proved to satisfy its
+exact infinitesimal generator equation.
+
+**Assumptions:** a finite coordinate type; arbitrary real spectral
+values; arbitrary complex initial amplitudes; and the explicitly
+diagonal self-adjoint generator. No positivity, spectral gap,
+nonzero eigenvalue, or state normalization is assumed. The time
+parameter is complex for the holomorphic derivative statement;
+the physical real-time orbit is its restriction to real parameters.
+This is a finite-dimensional diagonal specialization of the
+generator-to-Schrödinger-evolution direction in Theorem 8.6, not an
+unbounded-operator or infinite-dimensional result.
+
+**Duplicate check:** grep searched the exact declaration name and
+semantic variants for a finite diagonal Schrödinger evolution
+satisfying a coordinatewise derivative/generator equation. No
+equivalent declaration was found. Existing finite results include
+unitarity of general Hermitian matrix propagators and a coordinatewise
+generator equation for real diagonal heat evolution, but not this
+complex Schrödinger coordinate evolution.
+
+**UNVERIFIED:** code commit `17cf648` and this audit entry are
+pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
+full repository builds are pending. No local build or GitHub
+Actions were run.
+
+---
+
 ## 時間依存・非一様 minorization による有限確率発展の積型 L¹ 混合 (2026-12-27)
 
 Added
@@ -26,10 +61,10 @@ allows εₘ to vary with time but requires the same scalar lower
 bound at every matrix entry at that step; the new result permits
 a nonuniform vector νₘ.
 
-**UNVERIFIED:** code commit `6bc4381` and this audit entry are
-pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 module and
-full repository builds are pending. No local build or GitHub
-Actions were run.
+**VERIFIED:** Muse confirmed audit commit `1260ebe`:
+`CRPCRD.FiniteStochasticEvolution` passed with exit 0 and zero
+errors, and the full repository build succeeded. The theorem
+statement and assumptions are unchanged.
 
 ---
 
