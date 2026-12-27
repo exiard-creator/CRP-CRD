@@ -1,6 +1,21 @@
 
 ---
 
+## 六段階 joint-event coarse-graining の不足インスタンス修正 (2026-12-28)
+
+Muse reported a missing `Fintype η` instance in
+`finiteGeneralKrausInstrumentCompose_sixStage_effect_joint_coarse_graining`.
+Added the corresponding `[Fintype η] [DecidableEq η]` assumptions
+to the theorem's instance list, as requested. No theorem statement
+or proof body was otherwise changed.
+
+**UNVERIFIED:** repair commit
+`d2e9373ce7a9b8dd3cd10a8115b68b888ecc9087` is pushed to `main`.
+Muse's target-module and full-repository builds are pending.
+No GitHub Actions were run.
+
+---
+
 ## 六段階有限 Kraus instrument の joint-event 効果 coarse-graining (2026-12-28)
 
 Added `finiteGeneralKrausInstrumentCompose_sixStage_effect_joint_coarse_graining`
