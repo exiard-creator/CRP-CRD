@@ -481,7 +481,7 @@ theorem finiteProjectiveLudersChannel_compose_eq_product_family
         (fun kl : κ × κ => P kl.1 * Q kl.2) A := by
   classical
   unfold finiteProjectiveLudersChannel
-  simp_rw [hPself, hQself]
+  simp_rw [Matrix.conjTranspose_mul, hPself, hQself]
   calc
     (∑ k, P k * (∑ l, Q l * A * Q l) * P k) =
         ∑ k, ∑ l, (P k * Q l) * A * (Q l * P k) := by
