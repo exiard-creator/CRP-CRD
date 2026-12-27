@@ -1,3 +1,31 @@
+## 有限 partial trace の破棄座標再ラベル不変性 (2026-12-27)
+
+Added `finiteGeneralPartialTraceRight_reindex` to
+`CRPCRD/FiniteGeneralPartialTrace.lean`. It proves that applying
+a bijective relabeling to both discarded-factor indices of an
+arbitrary joint matrix does not change its reduced operator. This
+makes the finite partial trace independent of the names chosen for
+the discarded coordinate basis.
+
+**Assumptions:** finite retained and discarded coordinate types,
+a finite coordinate type E, an equivalence `e : D ≃ E`, and an
+arbitrary complex matrix on A × D. No positivity, Hermiticity,
+trace-one, or nonemptiness assumption is required.
+
+**Duplicate check:** inspected and grepped the complete current
+`FiniteGeneralPartialTrace.lean`; the exact declaration name was
+absent. GitHub exact-name and semantic searches for invariance of
+finite partial trace under relabeling of the discarded coordinate
+returned no equivalent theorem. The declaration is inside
+`namespace CRPCRD` and follows the two-factor partial-trace
+composition theorem it complements.
+
+**UNVERIFIED:** code commit `7c420cb` is pushed to `main`.
+Muse's Lean 4.19.0 / Mathlib 4.19.0 module and full repository
+builds are pending. No local build or GitHub Actions were run.
+
+---
+
 ## 有限 partial trace の Hilbert–Schmidt 随伴作用素 (2026-12-27)
 
 Added `finiteGeneralPartialTraceRight_hilbertSchmidt_adjoint` to
