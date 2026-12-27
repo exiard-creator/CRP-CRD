@@ -28,14 +28,13 @@ theorem combines those dependencies with the unit-direction
 normalization to establish the converse. The visibility-weighted
 variant is not claimed by this theorem.
 
-**UNVERIFIED:** the initial implementation was pushed in source
-commit `e29f243f8706ff762de99afc5115b7e8c6c20b10`. Muse identified
-an orphaned documentation comment immediately before this theorem;
-it has been removed in source commit
-`a8e2a89cc996e4e06e8d7e9252ed847bc87179bd`. The theorem statement
-and assumptions are unchanged. Muse's Lean 4.19.0 target-module and
-full-repository builds of the corrected source are pending. No
-`error/error.md` changes and no GitHub Actions were used.
+**VERIFIED:** Muse confirmed that corrected source commit
+`a8e2a89cc996e4e06e8d7e9252ed847bc87179bd` builds successfully:
+`CRPCRD.FiniteMultiviewRayReconstruction` exited 0 with zero errors,
+and the full-repository build succeeded. The only correction was
+removal of an orphaned documentation comment; the theorem statement
+and assumptions are unchanged. No `error/error.md` changes and no
+GitHub Actions were used.
 
 ---
 
