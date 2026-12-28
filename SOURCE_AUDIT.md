@@ -20811,3 +20811,16 @@ Added `finiteGeneralEventConditionalDensity_finite_partition_reconstruct_nonsele
 **Duplicate and placement check:** exact-name inspection found no existing declaration. The proof composes the existing finite-family conditional-state mixture theorem with the event scaled-reconstruction theorem and the definition of the nonselective output. It is placed after all referenced declarations, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** source implementation is pushed to `main` in commit `a400ae392af6a71fd817a57d99df5230bf861480`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 二段階測定の有限事象間合成則 (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_two_stage_finite_event_compose` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For arbitrary finite outcome subsets at both stages, summing the joint ordered Kraus branches equals applying the second-stage event operation as a finite Kraus sum inside each retained first-stage event branch. The identity preserves the disturbance and order of both instruments and generalizes full-outcome second-stage marginalization to arbitrary selected subsets at both stages.
+
+**Assumptions:** finite coordinate and outcome types; two normalized finite POVMs with positive effects; an arbitrary complex input matrix; and arbitrary finite subsets of outcomes at both stages. No positivity, Hermiticity, trace normalization, commutation, invertibility, or full-rank assumption on the input is required.
+
+**Duplicate and placement check:** exact-name inspection found no existing declaration. The proof uses finite-sum distributivity of matrix multiplication and the adjoint-of-product identity. It is appended after all referenced declarations, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation is pushed to `main` in commit `d7e52fa81d014f66cc5696713407dda0a00ece2b`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
