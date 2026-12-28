@@ -21106,4 +21106,36 @@ Added `finiteGeneralPOVM_eventEffect_inclusion_exclusion` to `CRPCRD/FiniteGener
 
 **Duplicate and placement check:** exact declaration-name search found no prior implementation. The proof applies the finite-sum union/intersection identity to the matrix-valued effect function. It is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after the event-effect positivity and monotonicity declarations and outside all proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main` in commit `5d8d9ae`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `52bf290`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the finite operator-valued inclusion-exclusion law. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM のイベントと補集合の確率完全性 (2026-12-29)
+
+Added `finiteGeneralMixedOutcomeProbability_compl` to
+`CRPCRD/FiniteGeneralMixedInstrument.lean`. For every finite outcome
+event, the probability sum over its complement is exactly one minus
+the probability sum over the event. Equivalently, an event and its
+complement form a normalized two-cell probability partition, including
+when either cell has zero probability.
+
+**Assumptions:** finite coordinate and outcome types; one normalized
+finite general POVM with positive effects; a finite density input; and
+an arbitrary finite outcome event. No positive-probability,
+commutativity, invertibility, or full-rank assumption is required.
+
+**Duplicate and placement check:** exact declaration-name inspection
+found no existing theorem with this event-complement probability
+identity. The proof partitions the finite outcome type into the event
+and its complement, applies the existing normalization theorem for
+the total outcome probability, and rearranges the resulting real
+identity. It is appended inside `namespace CRPCRD` and the existing
+`noncomputable section`, after all referenced declarations and
+outside proof blocks and doc-comment gaps. No existing definition or
+theorem statement was changed.
+
+**UNVERIFIED:** implementation source commit
+`7ed56d332c00427abd0ab3d3912ec98efaf7f8cd` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository builds are pending.
+No `error/error.md` changes and no GitHub Actions were used.
