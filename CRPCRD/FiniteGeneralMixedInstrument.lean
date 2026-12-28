@@ -8403,6 +8403,90 @@ theorem finiteGeneralMixedOutcomeProbability_ten_stage_tenth_outcome_marginal
           simpa [A] using htrace
 
 
+/-- Jointly forgetting the first two outcomes of a nine-stage finite
+general-POVM experiment composes the first two nonselective Kraus
+channels in chronological order. The remaining seven outcomes stay
+selective, and the identity is stated for unnormalized output matrices.
+Thus the two discarded outcomes are marginalized jointly without
+discarding the state disturbance caused by either measurement.
+
+**Assumptions:** finite coordinate type and nine finite outcome types;
+nine normalized finite POVMs with positive effects; and an arbitrary
+finite density input. No commutation, invertibility, full-rank,
+conditional-state normalization, or positive-probability assumption
+is imposed.
+-/
+theorem finiteGeneralSelectiveMatrix_nine_stage_first_two_outcomes_joint_marginal
+    {lam nu xi omega tau upsilon phi psi : Type*}
+    [Fintype lam] [DecidableEq lam]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    [Fintype omega] [DecidableEq omega]
+    [Fintype tau] [DecidableEq tau]
+    [Fintype upsilon] [DecidableEq upsilon]
+    [Fintype phi] [DecidableEq phi]
+    [Fintype psi] [DecidableEq psi]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι nu)
+    (Q : FiniteGeneralPOVM ι xi)
+    (R : FiniteGeneralPOVM ι omega)
+    (S : FiniteGeneralPOVM ι tau)
+    (T : FiniteGeneralPOVM ι upsilon)
+    (U : FiniteGeneralPOVM ι phi)
+    (V : FiniteGeneralPOVM ι psi)
+    (m : nu) (n : xi) (o : omega) (p : tau)
+    (q : upsilon) (r : phi) (s : psi)
+    (ρ : FiniteGeneralDensityState ι) :
+    let B := ((((((finiteGeneralPOVMKraus P m *
+      finiteGeneralPOVMKraus Q n) *
+      finiteGeneralPOVMKraus R o) *
+      finiteGeneralPOVMKraus S p) *
+      finiteGeneralPOVMKraus T q) *
+      finiteGeneralPOVMKraus U r) *
+      finiteGeneralPOVMKraus V s);
+    (∑ k, ∑ l,
+      (((finiteGeneralPOVMKraus M k *
+        finiteGeneralPOVMKraus N l) * B) *
+        ρ.matrix) *
+        ((finiteGeneralPOVMKraus M k *
+          finiteGeneralPOVMKraus N l) * B)ᴴ) =
+      ∑ k, finiteGeneralPOVMKraus M k *
+        (∑ l, finiteGeneralPOVMKraus N l *
+          (B * ρ.matrix * Bᴴ) *
+          (finiteGeneralPOVMKraus N l)ᴴ) *
+        (finiteGeneralPOVMKraus M k)ᴴ := by
+  classical
+  let B := ((((((finiteGeneralPOVMKraus P m *
+    finiteGeneralPOVMKraus Q n) *
+    finiteGeneralPOVMKraus R o) *
+    finiteGeneralPOVMKraus S p) *
+    finiteGeneralPOVMKraus T q) *
+    finiteGeneralPOVMKraus U r) *
+    finiteGeneralPOVMKraus V s)
+  calc
+    (∑ k, ∑ l,
+      (((finiteGeneralPOVMKraus M k *
+        finiteGeneralPOVMKraus N l) * B) *
+        ρ.matrix) *
+        ((finiteGeneralPOVMKraus M k *
+          finiteGeneralPOVMKraus N l) * B)ᴴ) =
+      ∑ k, finiteGeneralPOVMKraus M k *
+        (∑ l, finiteGeneralPOVMKraus N l *
+          (B * ρ.matrix * Bᴴ) *
+          (finiteGeneralPOVMKraus N l)ᴴ) *
+        (finiteGeneralPOVMKraus M k)ᴴ := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          have h :=
+            finiteGeneralSelectiveMatrix_nine_stage_second_outcome_marginal
+              (M := M) (N := N) (P := P) (Q := Q) (R := R)
+              (S := S) (T := T) (U := U) (V := V)
+              (k := k) (m := m) (n := n) (o := o)
+              (p := p) (q := q) (r := r) (s := s) (ρ := ρ)
+          simpa [B] using h
+
+
 end
 
 
