@@ -21093,4 +21093,17 @@ Added `finiteGeneralPOVM_eventEffect_mono` to `CRPCRD/FiniteGeneralMixedInstrume
 
 **Duplicate and placement check:** exact-name search found no prior declaration. The proof decomposes T into the disjoint union S ∪ (T \\ S), identifies the effect difference with the effect of the residual event, and applies `finiteGeneralPOVM_eventEffect_posSemidef`. It is placed inside `namespace CRPCRD` and the existing `noncomputable section`, after the referenced positivity theorem and all other declarations, immediately before the section/namespace closing markers. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `1652094`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralPOVM_eventEffect_mono`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM の重複イベントに対する粗視化効果の包除則 (2026-12-29)
+
+Added `finiteGeneralPOVM_eventEffect_inclusion_exclusion` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For arbitrary finite outcome events S and T, including overlapping events, the coarse-grained effects satisfy E(S ∪ T) + E(S ∩ T) = E(S) + E(T). This is the finite operator-valued inclusion-exclusion law and extends disjoint-event additivity to overlapping events.
+
+**Assumptions:** finite coordinate and outcome types; one normalized finite general POVM with positive effects; and arbitrary finite events S and T. No disjointness, input-state, probability, commutativity, invertibility, or full-rank assumption is required.
+
+**Duplicate and placement check:** exact declaration-name search found no prior implementation. The proof applies the finite-sum union/intersection identity to the matrix-valued effect function. It is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after the event-effect positivity and monotonicity declarations and outside all proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main` in commit `5d8d9ae`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
