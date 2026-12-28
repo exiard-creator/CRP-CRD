@@ -1,3 +1,15 @@
+## 有限一般 POVM 四段階逐次測定の条件付き Born 連鎖則 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_four_stage_chain_rule` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. The product of the four successive outcome probabilities, each evaluated on the normalized conditional state produced by the preceding selected outcome, equals the joint Born probability of the chronologically ordered four-Kraus branch.
+
+**Assumptions:** finite coordinate type and four finite outcome types; four normalized finite POVMs with positive effects; an arbitrary finite density input; and strict positivity of the first, second, and third selected outcome probabilities at their respective conditional states. No commutation, invertibility, or full-rank assumptions are imposed.
+
+**Duplicate and placement check:** complete target-module declaration inspection found no four-stage conditional Born chain-rule theorem; the module had the corresponding two- and three-stage chain rules. The theorem is placed immediately after the referenced three-stage chain rule, inside `namespace CRPCRD` and the existing `noncomputable section`, before the following doc comment, outside all proof blocks. Its proof combines two successive conditional-density rescaling identities with the existing two-stage chain rule for the final pair. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限一般 POVM 六段階逐次測定の第三結果スカラー確率周辺化 (2026-12-28)
 
 Added `finiteGeneralMixedOutcomeProbability_six_stage_third_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the six-stage joint Born probabilities over the third outcome equals the trace probability of the retained first, second, fourth, fifth, and sixth outcomes, with the third measurement's nonselective Kraus channel inserted between the retained two-stage prefix and two-stage suffix. This is the scalar-probability counterpart of the existing six-stage third-outcome selective-matrix marginal.
