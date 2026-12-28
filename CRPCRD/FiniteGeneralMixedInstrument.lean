@@ -9890,6 +9890,46 @@ theorem finiteGeneralSelectiveMatrix_six_stage_finite_event_effect_trace_arbitra
   intro p hp
   rw [Matrix.trace_mul_cycle, Matrix.trace_mul_comm]
 
+
+/-- Coarse-grained effects are monotone under inclusion of finite
+outcome events: enlarging an event adds a positive-semidefinite effect.
+
+**Assumptions:** finite coordinate and outcome types; a normalized finite
+general POVM with positive effects; and finite events S ⊆ T. No input
+state, commutativity, invertibility, full-rank, or probability condition
+is required. -/
+theorem finiteGeneralPOVM_eventEffect_mono
+    (M : FiniteGeneralPOVM ι κ)
+    (S T : Finset κ) (hST : S ⊆ T) :
+    Matrix.PosSemidef
+      ((∑ k in T, M.effects k) - (∑ k in S, M.effects k)) := by
+  classical
+  have hdisj : Disjoint S (T \ S) := by
+    apply Finset.disjoint_left.mpr
+    intro k hkS hkDiff
+    exact (Finset.mem_sdiff.mp hkDiff).2 hkS
+  have hunion : S ∪ (T \ S) = T := by
+    ext k
+    simp [hST]
+  have hsum :
+      (∑ k in S, M.effects k) +
+        (∑ k in T \ S, M.effects k) =
+          ∑ k in T, M.effects k := by
+    calc
+      (∑ k in S, M.effects k) +
+          (∑ k in T \ S, M.effects k) =
+        ∑ k in S ∪ (T \ S), M.effects k := by
+          rw [Finset.sum_union hdisj]
+      _ = ∑ k in T, M.effects k := by rw [hunion]
+  have hdiff :
+      (∑ k in T, M.effects k) -
+          (∑ k in S, M.effects k) =
+        ∑ k in T \ S, M.effects k := by
+    rw [← hsum]
+    abel
+  rw [hdiff]
+  exact finiteGeneralPOVM_eventEffect_posSemidef M (T \ S)
+
 end
 
 
