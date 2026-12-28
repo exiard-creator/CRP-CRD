@@ -19405,4 +19405,17 @@ Added `finiteGeneralSelectiveMatrix_two_stage_second_outcome_marginal` to `CRPCR
 
 **Duplicate check:** exact-name GitHub code search for `finiteGeneralSelectiveMatrix_two_stage_second_outcome_marginal` returned no matches. Inspection of the complete current module found the complementary first-outcome marginal `finiteGeneralSelectiveMatrix_two_stage_marginal`, the fixed-outcome two-stage product-Kraus identity, and the single-measurement nonselective definition, but no theorem summing the two-stage matrix branches over the second outcome. The declaration is placed inside `namespace CRPCRD` and the existing `noncomputable section`, immediately after the first-outcome matrix marginal and outside all existing proof blocks. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source commit `3d51f916610625618e4d6a48a0fa92956a05f31b` is pushed to `main`. Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `58a67f5`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the corrected source commit `58a67f568792fd6e818972286c6b02f194bba9e3`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 二段階一般 POVM の第二結果を周辺化した逐次 Born 確率 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_two_stage_second_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the joint Born probabilities over the second measurement's outcomes equals the first selected outcome's probability evaluated on the second measurement's nonselective output. This records at scalar probability level how the second measurement's state disturbance changes the later outcome statistics.
+
+**Assumptions:** finite coordinate and outcome types; two normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, or positive-probability assumption is imposed.
+
+**Duplicate check:** exact-name searches for `finiteGeneralMixedOutcomeProbability_two_stage_second_outcome_marginal` and `finiteGeneralMixedOutcomeProbability_second_outcome_marginal` returned no matches. Inspection found the complementary matrix-valued second-outcome marginal and the scalar marginal summing over first outcomes while fixing the second, but no scalar second-outcome marginal retaining the post-measurement disturbance. The theorem is placed inside `namespace CRPCRD` and the existing `noncomputable section`, after the matrix-valued marginal it uses and outside all proof blocks. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source commit pending Muse's Lean 4.19.0 target-module and full-repository builds. No `error/error.md` changes and no GitHub Actions were used.
