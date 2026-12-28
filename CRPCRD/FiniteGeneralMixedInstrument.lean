@@ -2559,8 +2559,10 @@ theorem finiteGeneralSelectiveMatrix_four_stage_second_outcome_marginal
   let B := finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus Q n
   calc
     (∑ l,
-        ((A * finiteGeneralPOVMKraus N l) * B) * ρ.matrix *
-          ((A * finiteGeneralPOVMKraus N l) * B)ᴴ) =
+        (((A * finiteGeneralPOVMKraus N l) * finiteGeneralPOVMKraus M k) *
+          finiteGeneralPOVMKraus Q n) * ρ.matrix *
+          (((A * finiteGeneralPOVMKraus N l) * finiteGeneralPOVMKraus M k) *
+            finiteGeneralPOVMKraus Q n)ᴴ) =
         ∑ l, A *
           (finiteGeneralPOVMKraus N l * (B * ρ.matrix * Bᴴ) *
             (finiteGeneralPOVMKraus N l)ᴴ) * Aᴴ := by
