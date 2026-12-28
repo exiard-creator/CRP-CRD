@@ -20304,3 +20304,16 @@ Added `finiteGeneralSelectiveMatrix_eight_stage_fifth_outcome_marginal` to `CRPC
 **Duplicate and placement check:** exact-name inspection found no eight-stage fifth-outcome selective-matrix marginal. The source had the eight-stage fourth-outcome matrix and scalar marginals, but no fifth-outcome matrix counterpart. The new theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. Its proof factors the Kraus product into a four-stage prefix, the fifth-stage Kraus operator, and a retained three-stage suffix, then distributes the finite sum through matrix multiplication. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** implementation is pushed to `main` in source commit `acfecfaa0c08abaf16ffebebf60f1abe9fa3f809`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 八段階逐次測定の第五結果スカラー確率周辺化 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_eight_stage_fifth_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the eight-stage joint Born probabilities over the fifth outcome equals the real trace of the retained four-stage Kraus prefix surrounding the fifth measurement's nonselective Kraus channel and the selected three-stage suffix. This is the scalar probability counterpart of the eight-stage fifth-outcome selective-matrix marginal.
+
+**Assumptions:** finite coordinate type and eight finite outcome types; eight normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection found no eight-stage fifth-outcome scalar probability marginal. The corresponding selective-matrix marginal was verified by Muse at `2ea3f04` and is used in the proof by taking the real trace and applying finite trace linearity. The new theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, immediately after the referenced matrix theorem and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main` in source commit `e422497a0b6927e4e46838368b87c66ce922db90`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
