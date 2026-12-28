@@ -19347,11 +19347,12 @@ and sequential chain-rule declarations it references, outside all
 existing proof blocks. No existing definition or theorem statement
 was changed.
 
-**UNVERIFIED:** source commit
-`b092357dce852ff2a7f6a22485d4134f77624990` is pushed to
-`main`. Muse Lean 4.19.0 target-module and full-repository builds
-are pending. No `error/error.md` changes and no GitHub Actions were
-used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit
+`197138e`: target module
+`CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors,
+and the full-repository build succeeded. This verifies source commit
+`b092357dce852ff2a7f6a22485d4134f77624990`. No
+`error/error.md` changes and no GitHub Actions were used.
 
 
 ---
