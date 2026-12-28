@@ -4675,4 +4675,38 @@ theorem finiteStochasticKernelNonautonomousBackwardAdjointIterate_split
         (ih (finiteStochasticKernelBackwardAction (K (m + l)) f))
 
 
+
+/-- Splitting a finite nonautonomous forward evolution at an
+intermediate time is exactly equivalent to evolving the initial state
+through the first segment and then evolving that result through the
+time-shifted second segment.
+
+**Assumptions:** a sequence of finite nonnegative column-stochastic
+kernels on one fixed finite state space, an arbitrary finite
+probability state, and two natural-number time horizons. No
+time-homogeneity, invariant state, irreducibility, or reversibility
+assumption is required. -/
+theorem finiteStochasticEvolutionNonautonomousIterate_split
+    {n : ℕ} (K : ℕ → FiniteStochasticKernel n)
+    (m l : ℕ) (ρ : FiniteProbabilityState n) :
+    finiteStochasticEvolutionNonautonomousIterate K (m + l) ρ =
+      finiteStochasticEvolutionNonautonomousIterate
+        (fun r => K (m + r)) l
+        (finiteStochasticEvolutionNonautonomousIterate K m ρ) := by
+  induction l generalizing ρ with
+  | zero =>
+      simp [finiteStochasticEvolutionNonautonomousIterate]
+  | succ l ih =>
+      rw [Nat.add_succ]
+      change
+        finiteStochasticEvolution (K (m + l))
+          (finiteStochasticEvolutionNonautonomousIterate K (m + l) ρ) =
+        finiteStochasticEvolution (K (m + l))
+          (finiteStochasticEvolutionNonautonomousIterate
+            (fun r => K (m + r)) l
+            (finiteStochasticEvolutionNonautonomousIterate K m ρ))
+      exact congrArg
+        (finiteStochasticEvolution (K (m + l))) (ih ρ)
+
+
 end CRPCRD.Omnidirectional
