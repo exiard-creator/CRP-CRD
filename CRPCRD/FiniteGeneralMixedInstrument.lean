@@ -5936,6 +5936,82 @@ theorem finiteGeneralMixedOutcomeProbability_eight_stage_third_outcome_marginal
           simpa [A, B] using htrace
 
 
+/-- The selective-matrix marginal for the fourth outcome of an
+eight-stage finite general-POVM experiment. Forgetting the fourth
+outcome inserts the fourth measurement's nonselective Kraus channel
+between the retained three-stage prefix and the selected four-stage
+suffix, preserving the unnormalized branch and the disturbance of the
+unobserved measurement.
+
+**Assumptions:** finite coordinate type and eight finite outcome types;
+eight normalized finite POVMs with positive effects; and an arbitrary
+finite density input. No commutation, invertibility, full-rank,
+conditional-state normalization, or positive-probability assumption
+is imposed.
+-/
+theorem finiteGeneralSelectiveMatrix_eight_stage_fourth_outcome_marginal
+    {lam nu xi omega tau upsilon phi : Type*}
+    [Fintype lam] [DecidableEq lam]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    [Fintype omega] [DecidableEq omega]
+    [Fintype tau] [DecidableEq tau]
+    [Fintype upsilon] [DecidableEq upsilon]
+    [Fintype phi] [DecidableEq phi]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι nu)
+    (Q : FiniteGeneralPOVM ι xi)
+    (R : FiniteGeneralPOVM ι omega)
+    (S : FiniteGeneralPOVM ι tau)
+    (T : FiniteGeneralPOVM ι upsilon)
+    (U : FiniteGeneralPOVM ι phi)
+    (k : κ) (l : lam) (m : nu) (o : omega)
+    (p : tau) (q : upsilon) (r : phi)
+    (ρ : FiniteGeneralDensityState ι) :
+    let A := ((finiteGeneralPOVMKraus M k *
+      finiteGeneralPOVMKraus N l) *
+      finiteGeneralPOVMKraus P m);
+    let B := (((finiteGeneralPOVMKraus R o *
+      finiteGeneralPOVMKraus S p) *
+      finiteGeneralPOVMKraus T q) *
+      finiteGeneralPOVMKraus U r);
+    (∑ n,
+      (((A * finiteGeneralPOVMKraus Q n) * B) *
+        ρ.matrix * ((A * finiteGeneralPOVMKraus Q n) * B)ᴴ)) =
+      A *
+        (∑ n,
+          finiteGeneralPOVMKraus Q n *
+            (B * ρ.matrix * Bᴴ) *
+            (finiteGeneralPOVMKraus Q n)ᴴ) *
+        Aᴴ := by
+  classical
+  let A := (finiteGeneralPOVMKraus M k *
+    finiteGeneralPOVMKraus N l) *
+    finiteGeneralPOVMKraus P m
+  let B := ((finiteGeneralPOVMKraus R o *
+    finiteGeneralPOVMKraus S p) *
+    finiteGeneralPOVMKraus T q) *
+    finiteGeneralPOVMKraus U r
+  calc
+    (∑ n,
+        ((A * finiteGeneralPOVMKraus Q n) * B) *
+          ρ.matrix * ((A * finiteGeneralPOVMKraus Q n) * B)ᴴ) =
+      ∑ n, A *
+        (finiteGeneralPOVMKraus Q n *
+          (B * ρ.matrix * Bᴴ) *
+          (finiteGeneralPOVMKraus Q n)ᴴ) * Aᴴ := by
+            apply Finset.sum_congr rfl
+            intro n hn
+            rw [Matrix.conjTranspose_mul]
+            simp [A, B, Matrix.mul_assoc, Matrix.conjTranspose_mul]
+    _ = A *
+        (∑ n, finiteGeneralPOVMKraus Q n *
+          (B * ρ.matrix * Bᴴ) *
+          (finiteGeneralPOVMKraus Q n)ᴴ) * Aᴴ := by
+            rw [Matrix.mul_sum, Matrix.sum_mul]
+
+
 end
 
 
