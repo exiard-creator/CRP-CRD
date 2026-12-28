@@ -2989,6 +2989,84 @@ theorem finiteGeneralSelectiveMatrix_five_stage_first_outcome_marginal
           (finiteGeneralPOVMKraus P m)ᴴ := by
           rfl
 
+
+/-- The five-stage finite general-POVM selective-matrix marginal
+obtained by forgetting the second measurement outcome while retaining
+the first, third, fourth, and fifth selected outcomes. Summing the
+second-stage Kraus operators inserts that measurement's nonselective
+channel between the retained first-stage operation and the branch
+formed by the last three selected operators.
+
+**Assumptions:** finite coordinate and outcome types; five normalized
+finite POVMs with positive effects; and an arbitrary finite density
+input. No commutation, invertibility, full-rank, conditional-state
+normalization, or positive-probability assumption is imposed.
+-/
+theorem finiteGeneralSelectiveMatrix_five_stage_second_outcome_marginal
+    {lam : Type*} [Fintype lam] [DecidableEq lam]
+    {mu : Type*} [Fintype mu] [DecidableEq mu]
+    {nu : Type*} [Fintype nu] [DecidableEq nu]
+    {xi : Type*} [Fintype xi] [DecidableEq xi]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι mu)
+    (Q : FiniteGeneralPOVM ι nu)
+    (R : FiniteGeneralPOVM ι xi)
+    (k : κ) (m : mu) (n : nu) (o : xi)
+    (ρ : FiniteGeneralDensityState ι) :
+    (∑ l,
+      ((((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
+          finiteGeneralPOVMKraus M k) * finiteGeneralPOVMKraus Q n) *
+          finiteGeneralPOVMKraus R o) * ρ.matrix *
+        (((((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
+            finiteGeneralPOVMKraus M k) * finiteGeneralPOVMKraus Q n) *
+            finiteGeneralPOVMKraus R o)ᴴ)) =
+      finiteGeneralPOVMKraus P m *
+        (∑ l,
+          finiteGeneralPOVMKraus N l *
+            ((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus Q n) *
+                finiteGeneralPOVMKraus R o) * ρ.matrix *
+              (((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus Q n) *
+                  finiteGeneralPOVMKraus R o)ᴴ)) *
+            (finiteGeneralPOVMKraus N l)ᴴ) *
+        (finiteGeneralPOVMKraus P m)ᴴ := by
+  classical
+  let A := finiteGeneralPOVMKraus P m
+  let B := (finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus Q n) *
+    finiteGeneralPOVMKraus R o
+  calc
+    (∑ l,
+        ((((A * finiteGeneralPOVMKraus N l) *
+            finiteGeneralPOVMKraus M k) *
+            finiteGeneralPOVMKraus Q n) *
+            finiteGeneralPOVMKraus R o) * ρ.matrix *
+          (((((A * finiteGeneralPOVMKraus N l) *
+              finiteGeneralPOVMKraus M k) *
+              finiteGeneralPOVMKraus Q n) *
+              finiteGeneralPOVMKraus R o)ᴴ)) =
+        ∑ l, A *
+          (finiteGeneralPOVMKraus N l * (B * ρ.matrix * Bᴴ) *
+            (finiteGeneralPOVMKraus N l)ᴴ) * Aᴴ := by
+          apply Finset.sum_congr rfl
+          intro l hl
+          rw [Matrix.conjTranspose_mul]
+          simp [A, B, Matrix.mul_assoc, Matrix.conjTranspose_mul]
+    _ = A *
+        (∑ l,
+          finiteGeneralPOVMKraus N l * (B * ρ.matrix * Bᴴ) *
+            (finiteGeneralPOVMKraus N l)ᴴ) * Aᴴ := by
+          rw [Matrix.mul_sum, Matrix.sum_mul]
+    _ = finiteGeneralPOVMKraus P m *
+        (∑ l,
+          finiteGeneralPOVMKraus N l *
+            ((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus Q n) *
+                finiteGeneralPOVMKraus R o) * ρ.matrix *
+              (((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus Q n) *
+                  finiteGeneralPOVMKraus R o)ᴴ)) *
+            (finiteGeneralPOVMKraus N l)ᴴ) *
+        (finiteGeneralPOVMKraus P m)ᴴ := by
+          rfl
+
 end
 
 
