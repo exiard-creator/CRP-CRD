@@ -1,3 +1,15 @@
+## 有限一般 POVM 十一段階逐次測定の第四結果周辺化・任意複素行列版 (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_eleven_stage_fourth_outcome_marginal_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. This extends the existing eleven-stage fourth-outcome selective-matrix marginal from finite density-state inputs to arbitrary complex matrices. Summing over the fourth outcome inserts the fourth POVM's nonselective Kraus channel between the fixed three-stage prefix and seven-stage suffix.
+
+**Assumptions:** the eleven finite general POVMs with their finite outcome instances, fixed outcomes at stages 1--3 and 5--11, and an arbitrary complex matrix input. No positivity, Hermiticity, trace normalization, commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact theorem-name search found no prior declaration. The theorem is placed immediately after the density-state fourth-outcome marginal it generalizes and before the scalar probability counterpart, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. Its proof is the same branchwise associativity and conjugate-transpose factorization, with the density matrix replaced by an unrestricted matrix. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限一般POVMの11段階第1結果周辺化の任意複素行列版 (2026-12-29)
 
 Added `finiteGeneralSelectiveMatrix_eleven_stage_first_outcome_marginal_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It generalizes the existing eleven-stage first-outcome selective-matrix marginal from finite density-state inputs to arbitrary complex matrices. Summing over the first outcome leaves the first POVM's nonselective Kraus action on the branch formed by the ten retained later Kraus operators.
