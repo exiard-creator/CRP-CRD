@@ -1269,6 +1269,37 @@ theorem finiteGeneralPOVMLudersChannel_hilbertSchmidt_selfAdjoint_trace
             rw [finiteGeneralPOVMKraus_completeness, mul_one]
 
 
+/-- The finite general-POVM Lüders channel is unital: it preserves
+the identity matrix as well as preserving trace. Hence this
+nonselective square-root update is bistochastic at the matrix level.
+
+**Assumptions:** finite outcome and coordinate types and a normalized
+finite POVM, with positivity of each effect, as encoded by
+`FiniteGeneralPOVM`. No condition on an input state is needed. -/
+theorem finiteGeneralPOVMLudersChannel_unital
+    (M : FiniteGeneralPOVM ι κ) :
+    finiteGeneralPOVMLudersChannel M 1 = 1 := by
+  classical
+  have hself (k : κ) :
+      (finiteGeneralPOVMKraus M k)ᴴ =
+        finiteGeneralPOVMKraus M k := by
+    simp only [finiteGeneralPOVMKraus]
+    exact (M.effects_positive k).posSemidef_sqrt.isHermitian.eq
+  change finiteProjectiveLudersChannel
+    (finiteGeneralPOVMKraus M) 1 = 1
+  unfold finiteProjectiveLudersChannel
+  calc
+    (∑ k, finiteGeneralPOVMKraus M k * 1 *
+        (finiteGeneralPOVMKraus M k)ᴴ) =
+      ∑ k, (finiteGeneralPOVMKraus M k)ᴴ *
+        finiteGeneralPOVMKraus M k := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          rw [hself k]
+          simp [Matrix.mul_assoc]
+    _ = 1 := finiteGeneralPOVMKraus_completeness M
+
+
 
 end
 
