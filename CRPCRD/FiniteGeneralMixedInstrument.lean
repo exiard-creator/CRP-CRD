@@ -8353,31 +8353,31 @@ theorem finiteGeneralSelectiveMatrix_ten_stage_tenth_outcome_marginal_arbitrary_
     (W : FiniteGeneralPOVM ι psi)
     (k : κ) (l : lam) (m : nu) (n : xi)
     (o : omega) (p : tau) (q : upsilon) (r : phi) (s : chi)
-    (A : Matrix ι ι ℂ) :
+    (X : Matrix ι ι ℂ) :
     let A := ((((((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p) * finiteGeneralPOVMKraus T q) * finiteGeneralPOVMKraus U r) * finiteGeneralPOVMKraus V s);
     (∑ t,
-      ((A * finiteGeneralPOVMKraus W t) * A) *
+      ((A * finiteGeneralPOVMKraus W t) * X) *
         (A * finiteGeneralPOVMKraus W t)ᴴ) =
       A *
         (∑ t,
-          finiteGeneralPOVMKraus W t * A *
+          finiteGeneralPOVMKraus W t * X *
             (finiteGeneralPOVMKraus W t)ᴴ) *
         Aᴴ := by
   classical
   let A := ((((((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p) * finiteGeneralPOVMKraus T q) * finiteGeneralPOVMKraus U r) * finiteGeneralPOVMKraus V s)
   calc
     (∑ t,
-      ((A * finiteGeneralPOVMKraus W t) * A) *
+      ((A * finiteGeneralPOVMKraus W t) * X) *
         (A * finiteGeneralPOVMKraus W t)ᴴ) =
       ∑ t, A *
-        (finiteGeneralPOVMKraus W t * A *
+        (finiteGeneralPOVMKraus W t * X *
           (finiteGeneralPOVMKraus W t)ᴴ) * Aᴴ := by
             apply Finset.sum_congr rfl
             intro t ht
             rw [Matrix.conjTranspose_mul]
             simp [A, Matrix.mul_assoc, Matrix.conjTranspose_mul]
     _ = A *
-        (∑ t, finiteGeneralPOVMKraus W t * A *
+        (∑ t, finiteGeneralPOVMKraus W t * X *
           (finiteGeneralPOVMKraus W t)ᴴ) * Aᴴ := by
             rw [Matrix.mul_sum, Matrix.sum_mul]
 
