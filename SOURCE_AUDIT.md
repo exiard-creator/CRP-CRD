@@ -1,3 +1,40 @@
+## 非自律有限確率核列に共通不変状態を持つ observable 期待値保存 (2026-12-28)
+
+Added
+\`finiteStochasticKernelNonautonomousBackwardIterate\` and
+\`finiteStochasticKernel_nonautonomous_invariantProbability_observable_expectation_preserved\`
+to \`CRPCRD/FiniteStochasticEvolution.lean\`. The theorem extends
+one-step stationary observable expectation preservation to a finite
+composition of time-dependent backward actions, where the kernel may
+change at every step but all kernels share one invariant probability
+state.
+
+**Assumptions:** a sequence of finite nonnegative column-stochastic
+kernels on a fixed finite state space; a finite probability state
+invariant under every kernel in the sequence; an arbitrary real
+observable; and a finite horizon. No reversibility,
+time-homogeneity, irreducibility, or strict positivity is assumed.
+
+**Duplicate check:** exact-name and semantic searches for
+\`finiteStochasticKernelNonautonomousBackwardIterate\`,
+\`finiteStochasticKernel_nonautonomous_invariantProbability_observable_expectation_preserved\`,
+and finite-horizon stationary expectation preservation for
+time-dependent backward observable actions returned no matches.
+The existing result handles one kernel and one backward action;
+this theorem handles arbitrary finite compositions of changing
+kernels under a common invariant state. Both declarations are
+appended inside \`namespace CRPCRD.Omnidirectional\`, after the
+one-step expectation theorem and the backward-action definition,
+outside existing proof blocks. All finite types and assumptions are
+explicit. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source commit
+\`203d6b7bb20a77b38fba5e6b2fe7798ff3096b0f\` is pushed to \`main\`.
+Muse Lean 4.19.0 target-module and full-repository builds are
+pending. No \`error/error.md\` changes and no GitHub Actions were used.
+
+---
+
 ## 有限可逆確率核の後退 observable 作用における有限時間 L² 散逸恒等式 (2026-12-28)
 
 Added `finiteStochasticKernelDetailedBalance_backward_l2_iterate_dissipation_identity` to
@@ -27,10 +64,11 @@ after the backward-iterate definition and one-step variance identity,
 outside existing proof blocks. All finite types and assumptions are
 explicit. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source commit
-`28e068196f21a6f8590348bbee9cefc146ad74a7` is pushed to `main`.
-Muse Lean 4.19.0 target-module and full-repository builds are
-pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed source
+commit \`89dc5a4072b5590a423bdb9fa57b91727109a2f3\` builds successfully:
+\`CRPCRD.FiniteStochasticEvolution\` exited 0 with zero errors, and
+the full-repository build succeeded. No \`error/error.md\` changes
+and no GitHub Actions were used. No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 ## 有限可逆確率核の後退 observable 作用の有限反復 L² 収縮 (2026-12-28)
