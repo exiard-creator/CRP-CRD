@@ -19503,8 +19503,46 @@ existing `noncomputable section`, after the referenced
 declarations, outside all existing proof blocks. No existing
 definition or theorem statement was changed.
 
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit
+`00910c2`: target module `CRPCRD.FiniteGeneralMixedInstrument`
+exited 0 with zero errors, and the full-repository build succeeded.
+This verifies source commit
+`056b642410f72545c1fce1a935e7eff30fc3d588`. No
+`error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 三段階逐次測定の最初の結果の確率周辺化 (2026-12-28)
+
+Added
+`finiteGeneralMixedOutcomeProbability_three_stage_first_outcome_marginal`
+to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the joint
+Born probabilities over every outcome of the first measurement
+equals the probability of the two retained later outcomes evaluated
+after the first measurement's nonselective channel. This is the
+scalar probability counterpart of the three-stage first-outcome
+matrix marginal and makes the disturbance from forgetting the first
+outcome explicit at the probability level.
+
+**Assumptions:** finite coordinate and outcome types; three normalized
+finite POVMs with positive effects; and an arbitrary finite density
+input. No conditional-state positivity, commutation, invertibility,
+full-rank, or positive-probability assumption is imposed.
+
+**Duplicate check:** exact-name and semantic searches for
+`finiteGeneralMixedOutcomeProbability_three_stage_first_outcome_marginal`
+returned no match. The source contained the corresponding
+three-stage matrix marginal and the two-stage scalar
+second-outcome marginal, but no three-stage scalar marginal summing
+over the first outcome while retaining the two later outcomes. The
+declaration is placed inside `namespace CRPCRD` and the existing
+`noncomputable section`, after the referenced matrix marginal and
+all declarations it uses, outside existing proof blocks. No existing
+definition or theorem statement was changed.
+
 **UNVERIFIED:** source commit
-`056b642410f72545c1fce1a935e7eff30fc3d588` is pushed to
+`7cabe0472fc3d632e60f8cd8507c6d9671b0593b` is pushed to
 `main`. Muse's Lean 4.19.0 target-module and full-repository builds
 are pending. No `error/error.md` changes and no GitHub Actions were
 used.
