@@ -3276,14 +3276,11 @@ theorem finiteGeneralMixedOutcomeProbability_four_stage_chain_rule
           (finiteGeneralConditionalDensity N l
             (finiteGeneralConditionalDensity M i ρ hp₁) hp₂) hp₃) =
     (Matrix.trace
-      (((finiteGeneralPOVMKraus Q n *
-          finiteGeneralPOVMKraus P m) *
-          finiteGeneralPOVMKraus N l) *
-          finiteGeneralPOVMKraus M i * ρ.matrix *
-        ((((finiteGeneralPOVMKraus Q n *
-            finiteGeneralPOVMKraus P m) *
-            finiteGeneralPOVMKraus N l) *
-            finiteGeneralPOVMKraus M i)ᴴ))).re := by
+      (((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+          (finiteGeneralPOVMKraus N l * finiteGeneralPOVMKraus M i)) *
+          ρ.matrix *
+        (((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+          (finiteGeneralPOVMKraus N l * finiteGeneralPOVMKraus M i))ᴴ))).re := by
   let ρ₁ := finiteGeneralConditionalDensity M i ρ hp₁
   let ρ₂ := finiteGeneralConditionalDensity N l ρ₁ hp₂
   let p₁ := finiteGeneralMixedOutcomeProbability M i ρ
@@ -3305,7 +3302,7 @@ theorem finiteGeneralMixedOutcomeProbability_four_stage_chain_rule
     calc
       ((p₁ * p₂ : ℝ) : ℂ) • ρ₂.matrix =
           (p₁ : ℂ) • ((p₂ : ℂ) • ρ₂.matrix) := by
-            simp [ofReal_mul, smul_smul]
+            simp only [Complex.ofReal_mul, ← smul_smul]
       _ = (p₁ : ℂ) • finiteGeneralSelectiveMatrix N l ρ₁ := by
             rw [hscale₂]
       _ = finiteGeneralPOVMKraus N l *
@@ -3333,7 +3330,7 @@ theorem finiteGeneralMixedOutcomeProbability_four_stage_chain_rule
           rw [hscale₁₂]
       _ = (X * Y) * ρ.matrix * (X * Y)ᴴ := by
           rw [Matrix.conjTranspose_mul]
-          simp [Matrix.mul_assoc, Matrix.conjTranspose_mul]
+          simp only [Y, Matrix.conjTranspose_mul, Matrix.mul_assoc]
   have htrace := congrArg Matrix.trace hmatrix
   rw [Matrix.trace_smul] at htrace
   have hreal := congrArg Complex.re htrace
