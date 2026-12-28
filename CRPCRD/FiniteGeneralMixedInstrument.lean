@@ -9858,7 +9858,7 @@ theorem finiteGeneralSelectiveMatrix_seven_stage_finite_event_compose
             finiteGeneralPOVMKraus Q n) *
               finiteGeneralPOVMKraus R o) *
                 finiteGeneralPOVMKraus L p) *
-                  finiteGeneralPOVMKraus O q)ᴴ)))) =
+                  finiteGeneralPOVMKraus O q)ᴴ)) =
       ∑ k in S,
         finiteGeneralPOVMKraus M k *
           (∑ l in T,
@@ -9902,7 +9902,9 @@ theorem finiteGeneralSelectiveMatrix_seven_stage_finite_event_compose
     Matrix.mul_sum, Matrix.sum_mul]
   apply Finset.sum_congr rfl
   intro p hp
-  rw [Matrix.mul_sum, Matrix.sum_mul]
+  rw [Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul,
+    Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul,
+    Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul]
   apply Finset.sum_congr rfl
   intro q hq
   rw [Matrix.conjTranspose_mul]
