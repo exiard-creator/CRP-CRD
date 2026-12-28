@@ -9947,7 +9947,7 @@ theorem finiteGeneralPOVM_eventEffect_inclusion_exclusion
         (∑ k in T, M.effects k) := by
   classical
   simpa using
-    (Finset.sum_union_inter (s := S) (t := T) (f := M.effects))
+    (Finset.sum_union_inter (f := M.effects))
 
 end
 
