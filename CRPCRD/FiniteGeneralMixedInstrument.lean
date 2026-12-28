@@ -8917,6 +8917,44 @@ theorem finiteGeneralEventConditionalDensity_finite_partition_reconstruct_nonsel
       simp [finiteGeneralEventSelectiveMatrix, finiteGeneralNonselectiveMatrix]
 
 
+
+/-- Coarse-graining both stages of a sequential pair of finite
+general-POVM measurements over arbitrary finite events composes the
+second-stage event operation inside each retained first-stage branch.
+The identity preserves the ordered Kraus disturbance and does not
+replace either selected event by a nonselective measurement over all
+outcomes.
+
+**Assumptions:** finite coordinate and outcome types; two normalized
+finite POVMs with positive effects; an arbitrary complex input matrix;
+and arbitrary finite subsets of outcomes at both stages. No
+positivity, Hermiticity, trace normalization, commutation,
+invertibility, or full-rank assumption on the input is required. -/
+theorem finiteGeneralSelectiveMatrix_two_stage_finite_event_compose
+    {lam : Type*} [Fintype lam] [DecidableEq lam]
+    (M : FiniteGeneralPOVM ι κ) (N : FiniteGeneralPOVM ι lam)
+    (S : Finset κ) (T : Finset lam) (A : Matrix ι ι ℂ) :
+    (∑ k in S, ∑ l in T,
+      (finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+        A *
+        ((finiteGeneralPOVMKraus M k *
+          finiteGeneralPOVMKraus N l)ᴴ)) =
+      ∑ k in S,
+        finiteGeneralPOVMKraus M k *
+          (∑ l in T,
+            finiteGeneralPOVMKraus N l * A *
+              (finiteGeneralPOVMKraus N l)ᴴ) *
+          (finiteGeneralPOVMKraus M k)ᴴ := by
+  classical
+  apply Finset.sum_congr rfl
+  intro k hk
+  rw [Matrix.mul_sum, Matrix.sum_mul]
+  apply Finset.sum_congr rfl
+  intro l hl
+  rw [Matrix.conjTranspose_mul]
+  simp [Matrix.mul_assoc]
+
+
 end
 
 
