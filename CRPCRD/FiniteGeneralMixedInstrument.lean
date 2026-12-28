@@ -2312,6 +2312,98 @@ theorem finiteGeneralMixedOutcomeProbability_six_stage_third_outcome_marginal
 
 
 /-- The six-stage finite general-POVM selective-matrix marginal
+obtained by forgetting the fourth measurement outcome while retaining
+the first three and the final two selected outcomes. Summing over the
+fourth-stage Kraus operators inserts that measurement's nonselective
+operation between the retained three-stage prefix and two-stage suffix.
+
+**Assumptions:** finite coordinate and six finite outcome types; six
+normalized finite POVMs with positive effects; and an arbitrary
+finite density input. No conditional-state normalization,
+positive-probability, commutation, invertibility, or full-rank
+assumption is imposed.
+-/
+theorem finiteGeneralSelectiveMatrix_six_stage_fourth_outcome_marginal
+    {lam nu xi omega tau : Type*}
+    [Fintype lam] [DecidableEq lam]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    [Fintype omega] [DecidableEq omega]
+    [Fintype tau] [DecidableEq tau]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι nu)
+    (Q : FiniteGeneralPOVM ι xi)
+    (R : FiniteGeneralPOVM ι omega)
+    (S : FiniteGeneralPOVM ι tau)
+    (k : κ) (l : lam) (m : nu) (o : omega) (p : tau)
+    (ρ : FiniteGeneralDensityState ι) :
+    (∑ n,
+      (((((finiteGeneralPOVMKraus M k *
+          finiteGeneralPOVMKraus N l) *
+          finiteGeneralPOVMKraus P m) *
+          finiteGeneralPOVMKraus Q n) *
+          (finiteGeneralPOVMKraus R o *
+            finiteGeneralPOVMKraus S p)) *
+        ρ.matrix *
+        ((((((finiteGeneralPOVMKraus M k *
+            finiteGeneralPOVMKraus N l) *
+            finiteGeneralPOVMKraus P m) *
+            finiteGeneralPOVMKraus Q n) *
+            (finiteGeneralPOVMKraus R o *
+              finiteGeneralPOVMKraus S p)))ᴴ)) =
+      ((finiteGeneralPOVMKraus M k *
+          finiteGeneralPOVMKraus N l) *
+          finiteGeneralPOVMKraus P m) *
+        (∑ n,
+          finiteGeneralPOVMKraus Q n *
+            ((finiteGeneralPOVMKraus R o *
+                finiteGeneralPOVMKraus S p) *
+              ρ.matrix *
+              (finiteGeneralPOVMKraus R o *
+                finiteGeneralPOVMKraus S p)ᴴ) *
+            (finiteGeneralPOVMKraus Q n)ᴴ) *
+        (((finiteGeneralPOVMKraus M k *
+            finiteGeneralPOVMKraus N l) *
+            finiteGeneralPOVMKraus P m)ᴴ) := by
+  classical
+  let A := (finiteGeneralPOVMKraus M k *
+    finiteGeneralPOVMKraus N l) * finiteGeneralPOVMKraus P m
+  let B := finiteGeneralPOVMKraus R o * finiteGeneralPOVMKraus S p
+  calc
+    (∑ n,
+        ((A * finiteGeneralPOVMKraus Q n) * B) * ρ.matrix *
+          ((A * finiteGeneralPOVMKraus Q n) * B)ᴴ) =
+      ∑ n, A *
+        (finiteGeneralPOVMKraus Q n * (B * ρ.matrix * Bᴴ) *
+          (finiteGeneralPOVMKraus Q n)ᴴ) * Aᴴ := by
+            apply Finset.sum_congr rfl
+            intro n hn
+            rw [Matrix.conjTranspose_mul]
+            simp [A, B, Matrix.mul_assoc, Matrix.conjTranspose_mul]
+    _ = A *
+        (∑ n,
+          finiteGeneralPOVMKraus Q n * (B * ρ.matrix * Bᴴ) *
+            (finiteGeneralPOVMKraus Q n)ᴴ) * Aᴴ := by
+            rw [Matrix.mul_sum, Matrix.sum_mul]
+    _ = ((finiteGeneralPOVMKraus M k *
+          finiteGeneralPOVMKraus N l) *
+          finiteGeneralPOVMKraus P m) *
+        (∑ n,
+          finiteGeneralPOVMKraus Q n *
+            ((finiteGeneralPOVMKraus R o *
+                finiteGeneralPOVMKraus S p) *
+              ρ.matrix *
+              (finiteGeneralPOVMKraus R o *
+                finiteGeneralPOVMKraus S p)ᴴ) *
+            (finiteGeneralPOVMKraus Q n)ᴴ) *
+        (((finiteGeneralPOVMKraus M k *
+            finiteGeneralPOVMKraus N l) *
+            finiteGeneralPOVMKraus P m)ᴴ) := by
+            rfl
+
+
+/-- The six-stage finite general-POVM selective-matrix marginal
 obtained by forgetting the second measurement outcome while retaining
 the first, third, fourth, fifth, and sixth selected outcomes. Summing
 the second-stage Kraus operators inserts that measurement's
