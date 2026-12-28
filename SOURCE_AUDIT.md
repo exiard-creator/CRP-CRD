@@ -21220,4 +21220,17 @@ Added `finiteGeneralSelectiveMatrix_eight_stage_finite_event_compose` to `CRPCRD
 
 **Duplicate and placement check:** exact-name inspection found no existing declaration. The theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. The proof distributes each finite matrix sum stage by stage while preserving chronological Kraus-product order. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation source is pushed to `main` in commit `b1944bec55f5307156ae878167e9ef108e576c87`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `9fcbfe0`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. The final proof distributes the nested finite sums with the stage-wise rewrite counts corrected to 1 through 7. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般POVMの9段階有限イベント選択的計測合成則 (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_nine_stage_finite_event_compose` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It extends the eight-stage finite-event selective Kraus composition identity to nine sequential finite general-POVM instruments, retaining the chronological order of all nine Kraus factors and allowing arbitrary finite event restrictions at every stage.
+
+**Assumptions:** finite coordinate type and nine finite outcome types; nine normalized finite general POVMs with positive effects; arbitrary finite event subsets at all nine stages; and arbitrary complex matrix input. No positivity, Hermiticity, trace normalization, positive event probability, commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection found no existing declaration. The theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. The proof expands the nine finite sums stage by stage and applies the adjoint-of-product identity at the terminal branch. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
