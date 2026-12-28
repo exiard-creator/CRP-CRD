@@ -20620,7 +20620,7 @@ Added `finiteGeneralSelectiveMatrix_nine_stage_third_outcome_marginal` to `CRPCR
 
 **Duplicate and placement check:** exact-name inspection found no nine-stage third-outcome selective-matrix marginal. The adjacent nine-stage second-outcome theorem supplies the finite-sum factorization pattern. The new theorem is placed after the referenced declarations and before the ninth-outcome theorem's doc comment, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `144f404`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_two_stage_finite_event_compose`. No `error/error.md` changes and no GitHub Actions were used.
 
 
 ---
@@ -20861,5 +20861,18 @@ Added `finiteGeneralMixedOutcomeProbability_two_stage_finite_event_compose` to `
 **Assumptions:** finite coordinate and outcome types; two normalized finite POVMs with positive effects; an arbitrary finite density input; and arbitrary finite outcome subsets at both stages. No positive-event-probability, commutativity, invertibility, or full-rank assumption is imposed.
 
 **Duplicate and placement check:** exact-name inspection found no prior declaration. The proof applies the existing `finiteGeneralSelectiveMatrix_two_stage_finite_event_compose` to the input density matrix, then takes matrix trace and real part. The theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM の有限互いに素イベント族に対する無条件 Born 確率加法性 (2026-12-29)
+
+Added `finiteGeneralMixedOutcomeProbability_finite_disjoint_union` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For any finite pairwise-disjoint family of outcome events, the Born probability of the union is the sum of the probabilities of all member events. Unlike the conditional-state mixture theorem, this identity also covers empty events and zero-probability cells without normalization or positivity assumptions on their probabilities.
+
+**Assumptions:** finite coordinate and outcome types; one normalized finite general POVM with positive effects; an arbitrary finite density input; a finite index set; and pairwise-disjoint events. No positive-probability, commutativity, invertibility, or full-rank assumption is required.
+
+**Duplicate and placement check:** exact-name inspection found no prior declaration. The proof uses the finite-set sum-over-disjoint-biUnion identity, matching the established proof pattern already used by the finite-event selective-matrix decomposition. The theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
