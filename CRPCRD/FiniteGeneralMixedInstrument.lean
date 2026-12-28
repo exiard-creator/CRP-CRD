@@ -4106,7 +4106,7 @@ theorem finiteGeneralMixedOutcomeProbability_five_stage_second_outcome_marginal
     (k : κ) (m : mu) (n : nu) (o : xi)
     (ρ : FiniteGeneralDensityState ι) :
     (∑ l, (Matrix.trace
-      ((((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
+      (((((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
           finiteGeneralPOVMKraus M k) * finiteGeneralPOVMKraus Q n) *
           finiteGeneralPOVMKraus R o) * ρ.matrix *
         (((((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
@@ -4124,7 +4124,7 @@ theorem finiteGeneralMixedOutcomeProbability_five_stage_second_outcome_marginal
           (finiteGeneralPOVMKraus P m)ᴴ)).re := by
   calc
     (∑ l, (Matrix.trace
-      ((((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
+      (((((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
           finiteGeneralPOVMKraus M k) * finiteGeneralPOVMKraus Q n) *
           finiteGeneralPOVMKraus R o) * ρ.matrix *
         (((((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
@@ -4132,12 +4132,12 @@ theorem finiteGeneralMixedOutcomeProbability_five_stage_second_outcome_marginal
             finiteGeneralPOVMKraus R o)ᴴ))).re) =
         (Matrix.trace
           (∑ l,
-            ((((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
+            (((((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
                 finiteGeneralPOVMKraus M k) * finiteGeneralPOVMKraus Q n) *
                 finiteGeneralPOVMKraus R o) * ρ.matrix *
               (((((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
                   finiteGeneralPOVMKraus M k) * finiteGeneralPOVMKraus Q n) *
-                  finiteGeneralPOVMKraus R o)ᴴ))).re := by
+                  finiteGeneralPOVMKraus R o)ᴴ)))).re := by
           rw [Matrix.trace_sum, Complex.re_sum]
     _ = (Matrix.trace
           (finiteGeneralPOVMKraus P m *
