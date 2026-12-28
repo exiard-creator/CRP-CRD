@@ -18,7 +18,7 @@ Added `finiteStochasticEvolutionNonautonomousIterate_l1_uniform_contraction_pert
 
 **Duplicate check:** exact-name search found no existing declaration. The module had a general perturbation estimate with time-varying error bounds and the newer contraction-damped estimate with arbitrary δ r. Neither states the uniform per-step specialization with the explicit linear m ε envelope. The theorem is placed at the end of `namespace CRPCRD.Omnidirectional`, after the damped estimate and its accumulated-error definition. All finite types and hypotheses are explicit; no existing definition or theorem statement was changed.
 
-**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `a02954e`: target module `CRPCRD.FiniteStochasticEvolution` exited 0 with zero errors, and the full-repository build succeeded. This verifies source commit `e5723f2458d7a9836ee175f3a4a040c1e981353c`. No corrected source commit `e5723f2458d7a9836ee175f3a4a040c1e981353c` is pushed to `main`. Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `a02954e`: target module `CRPCRD.FiniteStochasticEvolution` exited 0 with zero errors, and the full-repository build succeeded. This verifies source commit `e5723f2458d7a9836ee175f3a4a040c1e981353c`. No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
