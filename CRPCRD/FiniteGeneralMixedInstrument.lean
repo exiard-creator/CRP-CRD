@@ -10066,6 +10066,42 @@ additivity, this law applies to arbitrary overlapping outcome events.
 finite general POVM with positive effects; and arbitrary finite events
 S and T. No disjointness, state, probability, commutativity,
 invertibility, or full-rank assumption is required. -/
+/-- For nested finite outcome events, the difference of their
+coarse-grained effects is exactly the effect of the set-theoretic
+difference. This gives an operator identity underlying the
+positive-semidefinite monotonicity theorem, rather than only its order
+consequence.
+
+**Assumptions:** finite coordinate and outcome types; a normalized
+finite general POVM with positive effects; and finite events S ⊆ T.
+No input state, probability, commutativity, invertibility, or full-rank
+assumption is required. -/
+theorem finiteGeneralPOVM_eventEffect_sdiff_eq
+    (M : FiniteGeneralPOVM ι κ)
+    (S T : Finset κ) (hST : S ⊆ T) :
+    (∑ k in T, M.effects k) - (∑ k in S, M.effects k) =
+      ∑ k in T \ S, M.effects k := by
+  classical
+  have hdisj : Disjoint S (T \ S) := by
+    apply Finset.disjoint_left.mpr
+    intro k hkS hkDiff
+    exact (Finset.mem_sdiff.mp hkDiff).2 hkS
+  have hunion : S ∪ (T \ S) = T :=
+    Finset.union_sdiff_of_subset hST
+  have hsum :
+      (∑ k in S, M.effects k) +
+        (∑ k in T \ S, M.effects k) =
+          ∑ k in T, M.effects k := by
+    calc
+      (∑ k in S, M.effects k) +
+          (∑ k in T \ S, M.effects k) =
+        ∑ k in S ∪ (T \ S), M.effects k := by
+          rw [Finset.sum_union hdisj]
+      _ = ∑ k in T, M.effects k := by rw [hunion]
+  rw [← hsum]
+  abel
+
+
 theorem finiteGeneralPOVM_eventEffect_inclusion_exclusion
     (M : FiniteGeneralPOVM ι κ)
     (S T : Finset κ) :
