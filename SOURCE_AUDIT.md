@@ -6,7 +6,7 @@ Added `finiteGeneralPOVM_eventEffect_compl_posSemidef` to `CRPCRD/FiniteGeneralM
 
 **Duplicate and placement check:** exact declaration-name search found no existing implementation. The theorem is placed immediately after `finiteGeneralPOVM_eventEffect_posSemidef`, inside `namespace CRPCRD` and the existing `noncomputable section`, after the referenced positivity theorem and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `5c547cc`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
@@ -21081,3 +21081,16 @@ Added `finiteGeneralPOVM_finite_partition_effects_sum` to `CRPCRD/FiniteGeneralM
 **Duplicate and placement check:** exact-name search found no existing declaration. The proof reindexes the disjoint union of the cells and applies the POVM normalization field. It is placed immediately after the finite-partition selective-output completeness theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
 **VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `1e2720f`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralPOVM_finite_partition_effects_sum`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM の有限イベント効果の単調性 (2026-12-29)
+
+Added `finiteGeneralPOVM_eventEffect_mono` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. If finite outcome events satisfy S ⊆ T, then the difference between their coarse-grained effects, E(T) − E(S), is positive semidefinite. Thus the event-effect assignment is monotone in the Löwner order, not merely bounded above by the identity.
+
+**Assumptions:** finite coordinate and outcome types; one normalized finite general POVM with positive effects; and finite events S ⊆ T. No input state, commutativity, invertibility, full-rank, or positive-probability assumption is required.
+
+**Duplicate and placement check:** exact-name search found no prior declaration. The proof decomposes T into the disjoint union S ∪ (T \\ S), identifies the effect difference with the effect of the residual event, and applies `finiteGeneralPOVM_eventEffect_posSemidef`. It is placed inside `namespace CRPCRD` and the existing `noncomputable section`, after the referenced positivity theorem and all other declarations, immediately before the section/namespace closing markers. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
