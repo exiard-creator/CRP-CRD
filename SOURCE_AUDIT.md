@@ -18720,3 +18720,65 @@ definition or theorem statement was changed.
 `main`. Muse Lean 4.19.0 target-module and full-repository builds
 are pending. No `error/error.md` changes and no GitHub Actions
 were used.
+
+
+---
+
+## 有限中点更新の既存保存則の照合と検証状態 (2026-12-28)
+
+実コード照合により、有限中点法の二乗ノルム保存は既に
+`finiteModeCoupling_implicitMidpoint_normSq_eq` として
+`CRPCRD/FiniteSpectralSectors.lean` に存在することを確認した。
+さらに同じソースには、同一の歪対称結合行列による2つの中点軌道の
+内積を保存する
+`finiteModeCoupling_implicitMidpoint_inner_eq` も存在する。
+これは個々のノルム保存より強く、内積・角度・直交性の保存を含む。
+したがって、いずれも重複実装しない。
+
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed
+`CRPCRD.FiniteSpectralSectors` exited 0 with zero errors and the
+full-repository build succeeded while checking commits
+`4be919ff4db8547f65f2f3ed9cb0b3187104a14a` and
+`ed790191fd16447e123cbab7c13e83cf3d63baf7`. This verifies the
+existing finite midpoint norm- and inner-product-preservation
+declarations. No `error/error.md` changes and no GitHub Actions
+were used.
+
+## 有限離散ゲージ接続の平坦性と純ゲージ性の同値 (2026-12-28)
+
+Added
+`finiteTriangleCurvature_eq_zero_iff_isPureGauge` to
+`CRPCRD/FiniteGaugeCovariantDerivative.lean`.
+
+The theorem characterizes antisymmetric real link assignments on
+the complete graph over a finite nonempty vertex set: vanishing
+oriented triangular curvature on every ordered triple is equivalent
+to the existence of a vertex potential whose endpoint differences
+reconstruct every link value. The forward direction fixes one base
+vertex and reconstructs the potential from its outgoing links; the
+reverse direction telescopes the potential differences around each
+triangle.
+
+**Assumptions:** an explicit finite nonempty vertex type
+(`[Fintype V]` and `[Nonempty V]`), an antisymmetric real link
+assignment, and zero triangular curvature for all triples. This is
+the finite complete-graph discrete Poincaré lemma. It does not claim
+that flat connections on arbitrary graphs with nontrivial cycles are
+pure gauge, and it makes no continuum or manifold claim.
+
+**Duplicate check:** exact-name and semantic searches for finite
+triangle-flat link connections being vertex-potential differences
+returned no matching theorem. The source already defines triangle
+curvature, proves its gauge invariance, and proves the tetrahedral
+additive Bianchi cancellation; none gives the converse classification
+of all flat complete-graph link assignments as pure vertex
+differences. The theorem is appended inside `namespace CRPCRD`
+and the existing noncomputable section, after the curvature and
+gauge-transform definitions. No existing definition or theorem
+statement was changed.
+
+**UNVERIFIED:** source commit
+`569b8bbbfe728fb30005b85912982120d951f7f2` is pushed to
+`main`. Muse Lean 4.19.0 target-module and full-repository builds
+are pending. No `error/error.md` changes and no GitHub Actions
+were used.
