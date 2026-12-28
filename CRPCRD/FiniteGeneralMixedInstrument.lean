@@ -8757,6 +8757,42 @@ theorem finiteGeneralEventConditionalDensity_scaled
   rw [hscalar, one_smul]
 
 
+/-- For two disjoint finite outcome events, the unnormalized branch
+of their union is the sum of the two event branches. Consequently,
+when both event probabilities are positive, the conditional state
+of the union is the probability-weighted mixture of the two event
+conditional states.
+
+**Assumptions:** finite coordinate and outcome types; one normalized
+finite POVM with positive effects; an arbitrary finite density input;
+disjoint finite events; and strictly positive probability for each
+event. No commutativity, invertibility, or full-rank assumption is
+imposed. -/
+theorem finiteGeneralEventConditionalDensity_disjoint_union
+    (M : FiniteGeneralPOVM ι κ)
+    (S T : Finset κ) (ρ : FiniteGeneralDensityState ι)
+    (hST : Disjoint S T)
+    (hpS : 0 < ∑ k in S, finiteGeneralMixedOutcomeProbability M k ρ)
+    (hpT : 0 < ∑ k in T, finiteGeneralMixedOutcomeProbability M k ρ) :
+    (∑ k in S ∪ T, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+        (finiteGeneralEventConditionalDensity M (S ∪ T) ρ (by
+          rw [Finset.sum_union hST]
+          exact add_pos hpS hpT)).matrix =
+      (∑ k in S, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+          (finiteGeneralEventConditionalDensity M S ρ hpS).matrix +
+        (∑ k in T, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+          (finiteGeneralEventConditionalDensity M T ρ hpT).matrix := by
+  classical
+  have hpU : 0 < ∑ k in S ∪ T, finiteGeneralMixedOutcomeProbability M k ρ := by
+    rw [Finset.sum_union hST]
+    exact add_pos hpS hpT
+  rw [finiteGeneralEventConditionalDensity_scaled M (S ∪ T) ρ hpU,
+    finiteGeneralEventConditionalDensity_scaled M S ρ hpS,
+    finiteGeneralEventConditionalDensity_scaled M T ρ hpT]
+  unfold finiteGeneralEventSelectiveMatrix
+  rw [Finset.sum_union hST]
+
+
 end
 
 
