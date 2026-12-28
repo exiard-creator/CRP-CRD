@@ -1,3 +1,15 @@
+## 非自律有限確率発展における収縮減衰付き摂動誤差評価 (2026-12-28)
+
+Added `finiteStochasticEvolutionNonautonomousIterate_l1_contraction_damped_perturbation_bound` and its recursive accumulated-error definition to `CRPCRD/FiniteStochasticEvolution.lean`. The estimate tracks the time of each kernel perturbation: each earlier error is multiplied by all later reference-kernel contraction factors before being added to the final discrepancy. This is sharper than the existing unweighted additive-error bound.
+
+**Assumptions:** a fixed finite state space; two time-dependent sequences of finite nonnegative column-stochastic kernels; stepwise coefficients q r in [0,1]; a pairwise L¹ contraction estimate with coefficient q r for every pair of finite probability states under the reference kernel K r; and nonnegative uniform columnwise L¹ discrepancy bounds δ r between K r and L r. No minorization, invariant state, reversibility, irreducibility, or time-homogeneity is assumed.
+
+**Duplicate check:** exact-name search for `finiteStochasticEvolutionNonautonomousIterate_l1_contraction_damped_perturbation_bound` found no existing declaration. Semantic inspection found the general finite-horizon perturbation theorem, which accumulates errors without later contraction damping, and the contraction/perturbation combination with the same unweighted error sum. Neither records the later contraction of errors injected at earlier times. The new theorem is placed at the end of `namespace CRPCRD.Omnidirectional`, after its referenced evolution and one-step perturbation results. All finite types and assumptions are explicit; no existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source commit `7899d884bcf7aa67932f0162814f0fab8d94e5ee` is pushed to `main`. Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 
 ---
 
