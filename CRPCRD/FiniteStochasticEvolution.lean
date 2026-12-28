@@ -4314,4 +4314,71 @@ theorem finiteStochasticKernelDetailedBalance_backward_l2_iterate_contraction
       simpa [finiteStochasticKernelBackwardIterate] using
         le_trans hstep ih
 
+
+/-- The weighted L² loss over any finite number of backward steps is
+exactly the sum of the one-step conditional-variance dissipations.
+This is a finite-horizon telescoping identity, not only a monotonicity
+bound.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+`Fin n`, a pointwise nonnegative reference weight `π`, detailed
+balance with respect to `π`, an arbitrary real observable, and a
+finite horizon. The reference weight need not be normalized or
+strictly positive; no irreducibility or aperiodicity is assumed. -/
+theorem finiteStochasticKernelDetailedBalance_backward_l2_iterate_dissipation_identity
+    {n : ℕ} (K : FiniteStochasticKernel n) (π f : Fin n → ℝ)
+    (hπ_nonneg : ∀ j, 0 ≤ π j)
+    (hbal : finiteStochasticKernelDetailedBalance K π)
+    (m : ℕ) :
+    (∑ i, π i * f i ^ 2) -
+        (∑ j, π j *
+          (finiteStochasticKernelBackwardIterate K m f j) ^ 2) =
+      ∑ r ∈ Finset.range m, ∑ j, π j *
+        ((∑ i, K.weight i j *
+            (finiteStochasticKernelBackwardIterate K r f i) ^ 2) -
+          (finiteStochasticKernelBackwardIterate K (r + 1) f j) ^ 2) := by
+  induction m with
+  | zero =>
+      simp
+  | succ m ih =>
+      have hstep :
+          (∑ i, π i *
+              (finiteStochasticKernelBackwardIterate K m f i) ^ 2) -
+            (∑ j, π j *
+              (finiteStochasticKernelBackwardIterate K (m + 1) f j) ^ 2) =
+          ∑ j, π j *
+            ((∑ i, K.weight i j *
+                (finiteStochasticKernelBackwardIterate K m f i) ^ 2) -
+              (finiteStochasticKernelBackwardIterate K (m + 1) f j) ^ 2) := by
+        simpa only [finiteStochasticKernelBackwardIterate] using
+          (finiteStochasticKernelDetailedBalance_backward_variance_identity
+            K π (finiteStochasticKernelBackwardIterate K m f)
+            hπ_nonneg hbal)
+      calc
+        (∑ i, π i * f i ^ 2) -
+            (∑ j, π j *
+              (finiteStochasticKernelBackwardIterate K (m + 1) f j) ^ 2) =
+            ((∑ i, π i * f i ^ 2) -
+              (∑ i, π i *
+                (finiteStochasticKernelBackwardIterate K m f i) ^ 2)) +
+            ((∑ i, π i *
+                (finiteStochasticKernelBackwardIterate K m f i) ^ 2) -
+              (∑ j, π j *
+                (finiteStochasticKernelBackwardIterate K (m + 1) f j) ^ 2)) := by
+                  ring
+        _ = (∑ r ∈ Finset.range m, ∑ j, π j *
+              ((∑ i, K.weight i j *
+                  (finiteStochasticKernelBackwardIterate K r f i) ^ 2) -
+                (finiteStochasticKernelBackwardIterate K (r + 1) f j) ^ 2)) +
+            (∑ j, π j *
+              ((∑ i, K.weight i j *
+                  (finiteStochasticKernelBackwardIterate K m f i) ^ 2) -
+                (finiteStochasticKernelBackwardIterate K (m + 1) f j) ^ 2)) := by
+                  rw [ih, hstep]
+        _ = ∑ r ∈ Finset.range (m + 1), ∑ j, π j *
+              ((∑ i, K.weight i j *
+                  (finiteStochasticKernelBackwardIterate K r f i) ^ 2) -
+                (finiteStochasticKernelBackwardIterate K (r + 1) f j) ^ 2) := by
+                  rw [Finset.sum_range_succ]
+
 end CRPCRD.Omnidirectional
