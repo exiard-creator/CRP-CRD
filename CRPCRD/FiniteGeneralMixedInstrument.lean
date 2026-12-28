@@ -1522,9 +1522,6 @@ theorem finiteGeneralPOVMLudersChannel_output_commutes_with_kraus_of_commuting_i
         (finiteGeneralPOVMKraus M j)ᴴ) *
           finiteGeneralPOVMKraus M i := by
             rw [Matrix.sum_mul]
-            congr 1
-            funext j
-            rw [hself j]
 
 
 
