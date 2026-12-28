@@ -4274,4 +4274,44 @@ theorem finiteStochasticKernel_invariantProbability_observable_expectation_prese
           intro b hb
           ring
 
+
+/-- Finite iteration of the backward observable action of a stochastic
+kernel. The iteration is defined by repeated application of the same
+finite-dimensional operator. -/
+def finiteStochasticKernelBackwardIterate {n : ℕ}
+    (K : FiniteStochasticKernel n) :
+    ℕ → (Fin n → ℝ) → Fin n → ℝ
+  | 0, f => f
+  | m + 1, f =>
+      finiteStochasticKernelBackwardAction K
+        (finiteStochasticKernelBackwardIterate K m f)
+
+/-- Every finite power of a reversible finite stochastic kernel is
+contractive in the weighted L² seminorm. This lifts the one-step
+backward-action contraction to an arbitrary finite horizon.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+Fin n, a pointwise nonnegative reference weight π, detailed
+balance with respect to π, an arbitrary real observable, and a
+finite iteration count. The weights need not be normalized or
+strictly positive; no irreducibility or aperiodicity is assumed. -/
+theorem finiteStochasticKernelDetailedBalance_backward_l2_iterate_contraction
+    {n : ℕ} (K : FiniteStochasticKernel n) (π f : Fin n → ℝ)
+    (hπ_nonneg : ∀ j, 0 ≤ π j)
+    (hbal : finiteStochasticKernelDetailedBalance K π)
+    (m : ℕ) :
+    (∑ j, π j *
+        (finiteStochasticKernelBackwardIterate K m f j) ^ 2) ≤
+      ∑ i, π i * f i ^ 2 := by
+  induction m with
+  | zero =>
+      simp [finiteStochasticKernelBackwardIterate]
+  | succ m ih =>
+      have hstep :=
+        finiteStochasticKernelDetailedBalance_backward_l2_contraction
+          K π (finiteStochasticKernelBackwardIterate K m f)
+          hπ_nonneg hbal
+      simpa [finiteStochasticKernelBackwardIterate] using
+        le_trans hstep ih
+
 end CRPCRD.Omnidirectional
