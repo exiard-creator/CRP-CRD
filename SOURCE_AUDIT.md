@@ -6,7 +6,7 @@ Added `finiteGeneralSelectiveMatrix_eleven_stage_first_outcome_marginal_arbitrar
 
 **Duplicate and placement check:** exact declaration-name search found no prior implementation. The theorem is placed immediately after the density-state eleven-stage first-outcome marginal it generalizes and before the scalar probability counterpart, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. The proof uses associativity and the adjoint-of-product identity branchwise; no positivity argument or density-state property is needed. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `3902788`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
@@ -21361,5 +21361,18 @@ Added `finiteGeneralSelectiveMatrix_ten_stage_tenth_outcome_marginal_arbitrary_m
 **Assumptions:** finite coordinate type and ten finite outcome types; ten normalized finite general POVMs with positive effects; fixed outcomes at the first nine stages; and an arbitrary complex input matrix. No positivity, Hermiticity, trace normalization, commutativity, invertibility, or full-rank assumption is imposed.
 
 **Duplicate and placement check:** exact-name search found no prior declaration. The theorem is placed inside `namespace CRPCRD`, immediately after the density-state tenth-outcome marginal theorem it generalizes and before the scalar probability counterpart; it is outside proof blocks and doc-comment gaps. The proof uses finite-sum congruence, the adjoint-of-product identity, and matrix sum distributivity. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般POVMの11段階有限イベント選択的計測合成則 (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_eleven_stage_finite_event_compose` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It extends the ten-stage finite-event composition identity to eleven sequential finite general-POVM instruments. Summing all eleven ordered Kraus branches over arbitrary finite event subsets equals the nested composition of the eleven coarse-grained selective instrument maps, preserving chronological operator order.
+
+**Assumptions:** finite coordinate type and eleven finite outcome types; eleven normalized finite general POVMs with positive effects; arbitrary finite event subsets at every stage; and an arbitrary complex input matrix. No positivity, Hermiticity, trace normalization, positive event probability, commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection found no existing declaration. The theorem is placed inside `namespace CRPCRD` and the existing `noncomputable section`, immediately after the ten-stage finite-event composition theorem and before that section closes, outside proof blocks and doc-comment gaps. The proof distributes each finite matrix sum stage by stage and uses the adjoint-of-product identity at the terminal branch. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
