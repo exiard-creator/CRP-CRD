@@ -2606,16 +2606,16 @@ theorem finiteGeneralSelectiveMatrix_four_stage_third_outcome_marginal
     (N : FiniteGeneralPOVM ι lam)
     (P : FiniteGeneralPOVM ι mu)
     (Q : FiniteGeneralPOVM ι nu)
-    (k : κ) (l : lam) (n : nu)
+    (m : mu) (l : lam) (n : nu)
     (ρ : FiniteGeneralDensityState ι) :
-    (∑ m,
+    (∑ k,
       (((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
           finiteGeneralPOVMKraus M k) * finiteGeneralPOVMKraus Q n) *
         ρ.matrix *
         ((((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
             finiteGeneralPOVMKraus M k) * finiteGeneralPOVMKraus Q n)ᴴ)) =
       (finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
-        (∑ m,
+        (∑ k,
           finiteGeneralPOVMKraus M k *
             (finiteGeneralPOVMKraus Q n * ρ.matrix *
               (finiteGeneralPOVMKraus Q n)ᴴ) *
@@ -2625,30 +2625,29 @@ theorem finiteGeneralSelectiveMatrix_four_stage_third_outcome_marginal
   let A := finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l
   let B := finiteGeneralPOVMKraus Q n
   calc
-    (∑ m,
-        ((A * finiteGeneralPOVMKraus M m) * B) * ρ.matrix *
-          ((A * finiteGeneralPOVMKraus M m) * B)ᴴ) =
-        ∑ m, A *
-          (finiteGeneralPOVMKraus M m * (B * ρ.matrix * Bᴴ) *
-            (finiteGeneralPOVMKraus M m)ᴴ) * Aᴴ := by
+    (∑ k,
+        ((A * finiteGeneralPOVMKraus M k) * B) * ρ.matrix *
+          ((A * finiteGeneralPOVMKraus M k) * B)ᴴ) =
+        ∑ k, A *
+          (finiteGeneralPOVMKraus M k * (B * ρ.matrix * Bᴴ) *
+            (finiteGeneralPOVMKraus M k)ᴴ) * Aᴴ := by
           apply Finset.sum_congr rfl
-          intro m hm
+          intro k hk
           rw [Matrix.conjTranspose_mul]
           simp [A, B, Matrix.mul_assoc, Matrix.conjTranspose_mul]
     _ = A *
-        (∑ m,
-          finiteGeneralPOVMKraus M m * (B * ρ.matrix * Bᴴ) *
-            (finiteGeneralPOVMKraus M m)ᴴ) * Aᴴ := by
+        (∑ k,
+          finiteGeneralPOVMKraus M k * (B * ρ.matrix * Bᴴ) *
+            (finiteGeneralPOVMKraus M k)ᴴ) * Aᴴ := by
           rw [Matrix.mul_sum, Matrix.sum_mul]
     _ = (finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
-        (∑ m,
-          finiteGeneralPOVMKraus M m *
+        (∑ k,
+          finiteGeneralPOVMKraus M k *
             (finiteGeneralPOVMKraus Q n * ρ.matrix *
               (finiteGeneralPOVMKraus Q n)ᴴ) *
-            (finiteGeneralPOVMKraus M m)ᴴ) *
+            (finiteGeneralPOVMKraus M k)ᴴ) *
         (finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l)ᴴ := by
           rfl
-
 
 end
 
