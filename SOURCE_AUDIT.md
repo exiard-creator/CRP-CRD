@@ -1,3 +1,15 @@
+## 有限一般 POVM 十一段階逐次測定の第十一結果選択行列周辺化 (2026-12-28)
+
+Added `finiteGeneralSelectiveMatrix_eleven_stage_eleventh_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the unnormalized eleven-stage selective matrices over the eleventh outcome inserts the eleventh POVM's nonselective Kraus channel after the retained ten-stage selected Kraus prefix. The equality preserves the disturbance of the unobserved final measurement at matrix level.
+
+**Assumptions:** finite coordinate type and eleven finite outcome types; eleven normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** exact declaration inspection found no eleven-stage eleventh-outcome selective-matrix marginal. The module already contains the eleven-stage finite general-POVM Kraus composition law and the ten-stage tenth-outcome selective-matrix marginal. The new theorem is placed immediately after the eleven-stage composition theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. Its proof factors each final branch into a fixed ten-stage prefix and the eleventh Kraus operator, then distributes the finite sum through matrix multiplication and conjugate-transpose multiplication. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限一般 POVM 十段階逐次測定の第十結果スカラー確率周辺化 (2026-12-28)
 
 Added `finiteGeneralMixedOutcomeProbability_ten_stage_tenth_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the ten-stage joint Born probabilities over the tenth outcome equals the real trace probability obtained by retaining the first nine selected outcomes and inserting the tenth POVM's nonselective Kraus channel. This is the scalar-probability counterpart of the ten-stage tenth-outcome selective-matrix marginal.
@@ -6,7 +18,7 @@ Added `finiteGeneralMixedOutcomeProbability_ten_stage_tenth_outcome_marginal` to
 
 **Duplicate and placement check:** exact declaration inspection found no ten-stage tenth-outcome scalar marginal. The ten-stage selective-matrix marginal is already present and is the sole substantive lemma used. The new theorem is placed immediately after that referenced matrix theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. Its proof moves the finite sum through matrix trace and complex real part, then applies the ten-stage matrix marginal. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `102198e`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the theorem after the two requested syntax repairs in source commit `102198e6fbc5fdfc2c0c54739c318cb06fafde7c`. No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
