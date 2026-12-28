@@ -5849,6 +5849,93 @@ theorem finiteGeneralSelectiveMatrix_eight_stage_third_outcome_marginal
           (finiteGeneralPOVMKraus P m)ᴴ) * Aᴴ := by
             rw [Matrix.mul_sum, Matrix.sum_mul]
 
+/-- The scalar Born-probability marginal for the third outcome of an
+eight-stage finite general-POVM experiment. Summing the joint
+probabilities over the third outcome inserts the third measurement's
+nonselective Kraus channel between the retained two-stage prefix and
+the selected five-stage suffix. This is the scalar probability
+counterpart of the selective-matrix marginal.
+
+**Assumptions:** finite coordinate type and eight finite outcome types;
+eight normalized finite POVMs with positive effects; and an arbitrary
+finite density input. No commutation, invertibility, full-rank,
+conditional-state normalization, or positive-probability assumption
+is imposed.
+-/
+theorem finiteGeneralMixedOutcomeProbability_eight_stage_third_outcome_marginal
+    {lam nu xi omega tau upsilon phi : Type*}
+    [Fintype lam] [DecidableEq lam]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    [Fintype omega] [DecidableEq omega]
+    [Fintype tau] [DecidableEq tau]
+    [Fintype upsilon] [DecidableEq upsilon]
+    [Fintype phi] [DecidableEq phi]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι nu)
+    (Q : FiniteGeneralPOVM ι xi)
+    (R : FiniteGeneralPOVM ι omega)
+    (S : FiniteGeneralPOVM ι tau)
+    (T : FiniteGeneralPOVM ι upsilon)
+    (U : FiniteGeneralPOVM ι phi)
+    (k : κ) (l : lam) (n : xi) (o : omega)
+    (p : tau) (q : upsilon) (r : phi)
+    (ρ : FiniteGeneralDensityState ι) :
+    let A := finiteGeneralPOVMKraus M k *
+      finiteGeneralPOVMKraus N l;
+    let B := (((((finiteGeneralPOVMKraus Q n *
+      finiteGeneralPOVMKraus R o) *
+      finiteGeneralPOVMKraus S p) *
+      finiteGeneralPOVMKraus T q) *
+      finiteGeneralPOVMKraus U r));
+    (∑ m,
+      (Matrix.trace
+        (((A * finiteGeneralPOVMKraus P m) * B) *
+          ρ.matrix * ((A * finiteGeneralPOVMKraus P m) * B)ᴴ)).re) =
+      (Matrix.trace
+        (A *
+          (∑ m,
+            finiteGeneralPOVMKraus P m *
+              (B * ρ.matrix * Bᴴ) *
+              (finiteGeneralPOVMKraus P m)ᴴ) *
+          Aᴴ)).re := by
+  classical
+  let A := finiteGeneralPOVMKraus M k *
+    finiteGeneralPOVMKraus N l
+  let B := (((((finiteGeneralPOVMKraus Q n *
+    finiteGeneralPOVMKraus R o) *
+    finiteGeneralPOVMKraus S p) *
+    finiteGeneralPOVMKraus T q) *
+    finiteGeneralPOVMKraus U r))
+  calc
+    (∑ m,
+      (Matrix.trace
+        (((A * finiteGeneralPOVMKraus P m) * B) *
+          ρ.matrix * ((A * finiteGeneralPOVMKraus P m) * B)ᴴ)).re) =
+      (Matrix.trace
+        (∑ m,
+          ((A * finiteGeneralPOVMKraus P m) * B) *
+            ρ.matrix * ((A * finiteGeneralPOVMKraus P m) * B)ᴴ)).re := by
+              rw [Matrix.trace_sum, Complex.re_sum]
+    _ = (Matrix.trace
+        (A *
+          (∑ m,
+            finiteGeneralPOVMKraus P m *
+              (B * ρ.matrix * Bᴴ) *
+              (finiteGeneralPOVMKraus P m)ᴴ) *
+          Aᴴ)).re := by
+          have h :=
+            finiteGeneralSelectiveMatrix_eight_stage_third_outcome_marginal
+              (M := M) (N := N) (P := P) (Q := Q) (R := R)
+              (S := S) (T := T) (U := U)
+              (k := k) (l := l) (n := n) (o := o)
+              (p := p) (q := q) (r := r) (ρ := ρ)
+          have htrace := congrArg
+            (fun X : Matrix ι ι ℂ => (Matrix.trace X).re) h
+          simpa [A, B] using htrace
+
+
 end
 
 
