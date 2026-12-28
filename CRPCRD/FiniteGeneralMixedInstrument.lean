@@ -8955,6 +8955,38 @@ theorem finiteGeneralSelectiveMatrix_two_stage_finite_event_compose
   simp [Matrix.mul_assoc]
 
 
+/-- The trace of the unnormalized selective output for a finite event
+is the complex Born trace against the sum of the event's POVM effects.
+This is the matrix-trace form of finite-event coarse graining and
+connects the instrument-level branch directly to its event effect.
+
+**Assumptions:** finite coordinate and outcome types; one normalized
+finite POVM with positive effects, encoded by `FiniteGeneralPOVM`;
+an arbitrary finite density input; and an arbitrary finite event.
+No commutation, invertibility, full-rank, or positive-probability
+assumption is imposed.
+-/
+theorem finiteGeneralEventSelectiveMatrix_trace_eq_effect
+    (M : FiniteGeneralPOVM ι κ)
+    (S : Finset κ)
+    (ρ : FiniteGeneralDensityState ι) :
+    Matrix.trace (finiteGeneralEventSelectiveMatrix M S ρ) =
+      Matrix.trace (ρ.matrix * (∑ k in S, M.effects k)) := by
+  classical
+  unfold finiteGeneralEventSelectiveMatrix
+  rw [Matrix.trace_sum]
+  calc
+    (∑ k in S, Matrix.trace (finiteGeneralSelectiveMatrix M k ρ)) =
+        ∑ k in S, Matrix.trace (ρ.matrix * M.effects k) := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          exact finiteGeneralSelectiveMatrix_trace_eq_effect M k ρ
+    _ = Matrix.trace (∑ k in S, ρ.matrix * M.effects k) := by
+          rw [← Matrix.trace_sum]
+    _ = Matrix.trace (ρ.matrix * (∑ k in S, M.effects k)) := by
+          rw [Matrix.mul_sum]
+
+
 end
 
 
