@@ -2422,14 +2422,14 @@ theorem finiteGeneralSelectiveMatrix_four_stage_last_outcome_marginal
     (k : κ) (l : lam) (m : mu)
     (ρ : FiniteGeneralDensityState ι) :
     (∑ n,
-      (((finiteGeneralPOVMKraus Q n *
-          finiteGeneralPOVMKraus P m) *
+      ((((finiteGeneralPOVMKraus P m *
           finiteGeneralPOVMKraus N l) *
-          finiteGeneralPOVMKraus M k) * ρ.matrix *
-        ((((finiteGeneralPOVMKraus Q n *
-            finiteGeneralPOVMKraus P m) *
+          finiteGeneralPOVMKraus M k) *
+          finiteGeneralPOVMKraus Q n) * ρ.matrix *
+        (((((finiteGeneralPOVMKraus P m *
             finiteGeneralPOVMKraus N l) *
-            finiteGeneralPOVMKraus M k)ᴴ)) =
+            finiteGeneralPOVMKraus M k) *
+            finiteGeneralPOVMKraus Q n)ᴴ))) =
       ((finiteGeneralPOVMKraus P m *
           finiteGeneralPOVMKraus N l) *
           finiteGeneralPOVMKraus M k) *
@@ -2442,9 +2442,9 @@ theorem finiteGeneralSelectiveMatrix_four_stage_last_outcome_marginal
     finiteGeneralPOVMKraus N l) * finiteGeneralPOVMKraus M k
   calc
     (∑ n,
-        (finiteGeneralPOVMKraus Q n * A) * ρ.matrix *
-          (finiteGeneralPOVMKraus Q n * A)ᴴ) =
-        ∑ n, Aᴴᴴ *
+        (A * finiteGeneralPOVMKraus Q n) * ρ.matrix *
+          (A * finiteGeneralPOVMKraus Q n)ᴴ) =
+        ∑ n, A *
           (finiteGeneralPOVMKraus Q n * ρ.matrix *
             (finiteGeneralPOVMKraus Q n)ᴴ) * Aᴴ := by
           apply Finset.sum_congr rfl
