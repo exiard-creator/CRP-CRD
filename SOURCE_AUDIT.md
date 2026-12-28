@@ -20691,3 +20691,18 @@ Added `finiteGeneralMixedOutcomeProbability_event_le_one` to `CRPCRD/FiniteGener
 **Duplicate and placement check:** exact declaration-name inspection found no event-level upper-bound theorem. It is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after the existing event coarse-graining theorem and all referenced declarations, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** source implementation is pushed to `main` in commit `98d1d033570d69c07d542eeda989377e963b19e5`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM の任意の有限結果事象に対する効果行列の正値性 (2026-12-28)
+
+Muse confirmed commit `1359ccc`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_event_le_one`, the probability upper bound for every finite event.
+
+Added `finiteGeneralPOVM_eventEffect_posSemidef` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For any finite subset of outcomes, the sum of its POVM effects is positive semidefinite. This establishes that coarse-graining mutually exclusive outcomes preserves the operator-level positivity required of an event effect.
+
+**Assumptions:** finite coordinate and outcome types; a normalized finite POVM with positive semidefinite individual effects (encoded by `FiniteGeneralPOVM`); and an arbitrary finite subset of outcomes. No commutation, invertibility, full-rank, or positive-probability assumption is required.
+
+**Duplicate and placement check:** exact declaration-name inspection found no implementation. The proof is finite-set induction using positivity of each effect and closure of positive semidefinite matrices under addition. The theorem is placed inside `namespace CRPCRD` and the existing `noncomputable section`, after the existing finite-event probability results, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
