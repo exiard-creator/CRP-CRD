@@ -20706,3 +20706,18 @@ Added `finiteGeneralPOVM_eventEffect_posSemidef` to `CRPCRD/FiniteGeneralMixedIn
 **Duplicate and placement check:** exact declaration-name inspection found no implementation. The proof is finite-set induction using positivity of each effect and closure of positive semidefinite matrices under addition. The theorem is placed inside `namespace CRPCRD` and the existing `noncomputable section`, after the existing finite-event probability results, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** source implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM の任意の有限結果事象に対する補事象効果の正値性 (2026-12-28)
+
+Muse confirmed commit `ce26b04`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralPOVM_eventEffect_posSemidef`, positivity of the coarse-grained event effect.
+
+Added `finiteGeneralPOVM_eventEffect_complement_positive` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For every finite event S, the complementary effect `1 - ∑ k in S, M.effects k` is positive semidefinite. Hence the event effect is bounded above by the identity in the operator order. This is the operator-level complement theorem for arbitrary coarse-grained events, extending the existing single-outcome complement result.
+
+**Assumptions:** finite coordinate and outcome types; a normalized finite POVM with positive semidefinite effects (encoded by `FiniteGeneralPOVM`); and an arbitrary finite subset of outcomes. No commutation, invertibility, full-rank, or positive-probability assumption is required.
+
+**Duplicate and placement check:** exact declaration-name inspection found no prior arbitrary-event complement theorem. The proof uses finite-set positivity under addition, partitions the universal outcome sum into S and its complement, and uses POVM normalization. The theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after the preceding event-effect positivity theorem, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
