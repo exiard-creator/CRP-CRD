@@ -10476,7 +10476,9 @@ matrix. No positivity, Hermiticity, trace normalization, positive
 event probability, commutativity, invertibility, or full-rank
 assumption is imposed. -/
 theorem finiteGeneralSelectiveMatrix_seven_stage_finite_event_effect_trace_arbitrary_matrix
-    {lam mu nu xi om pi : Type*}
+    {ι κ lam mu nu xi om pi : Type*}
+    [Fintype ι] [DecidableEq ι]
+    [Fintype κ] [DecidableEq κ]
     [Fintype lam] [DecidableEq lam]
     [Fintype mu] [DecidableEq mu]
     [Fintype nu] [DecidableEq nu]
