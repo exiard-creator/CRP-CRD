@@ -2252,16 +2252,16 @@ theorem finiteGeneralMixedOutcomeProbability_six_stage_third_outcome_marginal
     (ρ : FiniteGeneralDensityState ι) :
     (∑ m,
       (Matrix.trace
-        (((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+        ((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
           finiteGeneralPOVMKraus P m) *
           ((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus R o) *
-            finiteGeneralPOVMKraus S p) * ρ.matrix *
+            finiteGeneralPOVMKraus S p)) * ρ.matrix *
           (((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
               finiteGeneralPOVMKraus P m) *
               ((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus R o) *
-                finiteGeneralPOVMKraus S p)))ᴴ)).re) =
+                finiteGeneralPOVMKraus S p)))ᴴ))).re) =
       (Matrix.trace
-        ((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+        (((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
           (∑ m,
             finiteGeneralPOVMKraus P m *
               (((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus R o) *
@@ -2269,7 +2269,7 @@ theorem finiteGeneralMixedOutcomeProbability_six_stage_third_outcome_marginal
                 (((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus R o) *
                   finiteGeneralPOVMKraus S p)ᴴ)) *
               (finiteGeneralPOVMKraus P m)ᴴ) *
-          (finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l)ᴴ)).re := by
+          (finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l)ᴴ))).re := by
   classical
   let A := finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l
   let B := (finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus R o) *
@@ -2298,7 +2298,7 @@ theorem finiteGeneralMixedOutcomeProbability_six_stage_third_outcome_marginal
                   (fun X : Matrix ι ι ℂ => (Matrix.trace X).re) h
                 simpa [A, B] using htrace
     _ = (Matrix.trace
-          ((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+          (((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
             (∑ m,
               finiteGeneralPOVMKraus P m *
                 (((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus R o) *
@@ -2306,7 +2306,7 @@ theorem finiteGeneralMixedOutcomeProbability_six_stage_third_outcome_marginal
                   (((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus R o) *
                     finiteGeneralPOVMKraus S p)ᴴ)) *
                 (finiteGeneralPOVMKraus P m)ᴴ) *
-            (finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l)ᴴ)).re := by
+            (finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l)ᴴ))).re := by
                 rfl
 
 
