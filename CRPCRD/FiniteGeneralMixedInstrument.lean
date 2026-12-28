@@ -2626,24 +2626,26 @@ theorem finiteGeneralMixedOutcomeProbability_six_stage_fifth_outcome_marginal
             finiteGeneralPOVMKraus R o) *
             finiteGeneralPOVMKraus S p) *
           ρ.matrix *
-          (((((((finiteGeneralPOVMKraus M k *
+          ((((((finiteGeneralPOVMKraus M k *
               finiteGeneralPOVMKraus N l) *
               finiteGeneralPOVMKraus P m) *
               finiteGeneralPOVMKraus Q n) *
               finiteGeneralPOVMKraus R o) *
-              finiteGeneralPOVMKraus S p)ᴴ)).re) =
+              finiteGeneralPOVMKraus S p)ᴴ)).re))) =
       (Matrix.trace
-        ((((finiteGeneralPOVMKraus M k *
+        (((((finiteGeneralPOVMKraus M k *
             finiteGeneralPOVMKraus N l) *
             finiteGeneralPOVMKraus P m) *
+            finiteGeneralPOVMKraus Q n) *
           (∑ o,
             finiteGeneralPOVMKraus R o *
-              ((finiteGeneralPOVMKraus S p * ρ.matrix) *
+              (finiteGeneralPOVMKraus S p * ρ.matrix *
                 (finiteGeneralPOVMKraus S p)ᴴ) *
               (finiteGeneralPOVMKraus R o)ᴴ)) *
-          (((finiteGeneralPOVMKraus M k *
+          (((((finiteGeneralPOVMKraus M k *
               finiteGeneralPOVMKraus N l) *
-              finiteGeneralPOVMKraus P m)ᴴ))).re := by
+              finiteGeneralPOVMKraus P m) *
+              finiteGeneralPOVMKraus Q n)ᴴ))).re := by
   classical
   let A := (((finiteGeneralPOVMKraus M k *
     finiteGeneralPOVMKraus N l) *
