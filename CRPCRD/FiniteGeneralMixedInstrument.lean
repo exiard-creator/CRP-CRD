@@ -1809,6 +1809,48 @@ theorem finiteGeneralMixedOutcomeProbability_two_stage_chain_rule
   simpa [Complex.mul_re] using hreal
 
 
+/-- Marginalizing the second outcome of a sequential pair of finite
+general-POVM measurements recovers the probability of the first
+selected outcome. Equivalently, the joint Born probabilities of all
+second-stage outcomes form a normalized conditional distribution
+weighted by the first-stage probability.
+
+**Assumptions:** finite coordinate and outcome types; two normalized
+finite POVMs with positive effects; a finite density input; and
+strict positivity of the first selected outcome probability, needed
+to form the intermediate conditional state. No invertibility or
+full-rank assumption is imposed on either effect or the input state.
+-/
+theorem finiteGeneralMixedOutcomeProbability_two_stage_marginal
+    {lam : Type*} [Fintype lam] [DecidableEq lam]
+    (M : FiniteGeneralPOVM ι κ) (N : FiniteGeneralPOVM ι lam)
+    (l : lam) (ρ : FiniteGeneralDensityState ι)
+    (hp : 0 < finiteGeneralMixedOutcomeProbability N l ρ) :
+    (∑ k, (Matrix.trace
+      ((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+        ρ.matrix *
+        ((finiteGeneralPOVMKraus M k *
+          finiteGeneralPOVMKraus N l)ᴴ))).re) =
+      finiteGeneralMixedOutcomeProbability N l ρ := by
+  calc
+    (∑ k, (Matrix.trace
+        ((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+          ρ.matrix *
+          ((finiteGeneralPOVMKraus M k *
+            finiteGeneralPOVMKraus N l)ᴴ))).re) =
+        ∑ k, finiteGeneralMixedOutcomeProbability N l ρ *
+          finiteGeneralMixedOutcomeProbability M k
+            (finiteGeneralConditionalDensity N l ρ hp) := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          exact (finiteGeneralMixedOutcomeProbability_two_stage_chain_rule
+            (M := M) (N := N) (k := k) (l := l) (ρ := ρ) hp).symm
+    _ = finiteGeneralMixedOutcomeProbability N l ρ := by
+          rw [← Finset.mul_sum,
+            finiteGeneralMixedOutcomeProbability_sum_eq_one]
+          simp
+
+
 end
 
 
