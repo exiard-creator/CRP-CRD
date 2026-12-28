@@ -9615,7 +9615,7 @@ theorem finiteGeneralSelectiveMatrix_six_stage_finite_event_compose
           finiteGeneralPOVMKraus P m) *
             finiteGeneralPOVMKraus Q n) *
               finiteGeneralPOVMKraus R o) *
-                finiteGeneralPOVMKraus L p)ᴴ)) =
+                finiteGeneralPOVMKraus L p)ᴴ))) =
       ∑ k in S,
         finiteGeneralPOVMKraus M k *
           (∑ l in T,
