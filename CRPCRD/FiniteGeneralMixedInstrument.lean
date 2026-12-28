@@ -9949,6 +9949,34 @@ theorem finiteGeneralPOVM_eventEffect_inclusion_exclusion
   simpa using
     (Finset.sum_union_inter (f := M.effects))
 
+
+/-- The probabilities of a finite outcome event and its complement
+sum to one. This is the event-level complement law for a normalized
+finite general POVM, including events of zero probability.
+
+**Assumptions:** finite coordinate and outcome types; one normalized
+finite general POVM with positive effects; a finite density input;
+and an arbitrary finite outcome event. No positive-probability,
+commutativity, invertibility, or full-rank assumption is required. -/
+theorem finiteGeneralMixedOutcomeProbability_compl
+    (M : FiniteGeneralPOVM ι κ)
+    (ρ : FiniteGeneralDensityState ι)
+    (S : Finset κ) :
+    (∑ k in Sᶜ, finiteGeneralMixedOutcomeProbability M k ρ) =
+      1 - (∑ k in S, finiteGeneralMixedOutcomeProbability M k ρ) := by
+  classical
+  have hdisj : Disjoint S Sᶜ := by
+    simp [Finset.disjoint_left]
+  have hunion : S ∪ Sᶜ = (Finset.univ : Finset κ) := by
+    ext k
+    simp
+  have hsum :
+      (∑ k in S, finiteGeneralMixedOutcomeProbability M k ρ) +
+        (∑ k in Sᶜ, finiteGeneralMixedOutcomeProbability M k ρ) = 1 := by
+    rw [← Finset.sum_union hdisj, hunion]
+    exact finiteGeneralMixedOutcomeProbability_sum_eq_one M ρ
+  linarith
+
 end
 
 
