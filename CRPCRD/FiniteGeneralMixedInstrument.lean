@@ -9424,7 +9424,8 @@ theorem finiteGeneralSelectiveMatrix_four_stage_finite_event_compose
   rw [Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul]
   apply Finset.sum_congr rfl
   intro m hm
-  rw [Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul]
+  rw [Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul,
+    Matrix.mul_sum, Matrix.sum_mul]
   apply Finset.sum_congr rfl
   intro n hn
   rw [Matrix.conjTranspose_mul]
