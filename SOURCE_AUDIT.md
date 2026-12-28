@@ -20123,4 +20123,16 @@ Added `finiteGeneralSelectiveMatrix_seven_stage_last_outcome_marginal` to `CRPCR
 
 **Duplicate and placement check:** the exact theorem name was absent from the current source declaration list. The source already contained the six-stage final-outcome matrix marginal, but no seven-stage counterpart. The theorem is placed inside `namespace CRPCRD` and the existing `noncomputable section`, immediately before the namespace terminators, after every declaration it references, and outside all existing proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main` in source commit `568352efe2080c741f3255a7e5d781277c488104`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `8ec6078`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the seven-stage selective-matrix marginal in source commit `568352efe2080c741f3255a7e5d781277c488104`. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
+## 有限一般 POVM 七段階逐次測定の最終結果スカラー確率周辺化 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_seven_stage_last_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the real trace probabilities over the seventh outcome equals the real trace of the retained six-stage Kraus prefix applied around the seventh measurement's nonselective Lüders output. This supplies the scalar Born-probability marginal corresponding to the seven-stage selective-matrix marginal.
+
+**Assumptions:** finite coordinate type and seven finite outcome types; seven normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** the exact theorem name was absent from the declaration list. The seven-stage selective-matrix marginal is already present and is the matrix identity used by this scalar probability theorem. The theorem is placed immediately after that matrix theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside existing proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation commit `5bea73d0f690746a457ca6502e3336da7a5e68af` is pushed to `main`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
