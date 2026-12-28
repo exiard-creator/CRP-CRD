@@ -19156,7 +19156,7 @@ projective fixed-point theorem, the POVM Kraus completeness result,
 and the general-POVM channel definition. No existing definition or
 theorem statement was changed.
 
-**UNVERIFIED:** source commit `PENDING_SOURCE_COMMIT` is pushed to
+**UNVERIFIED:** source commit `1e39b480f96cb1b26114269a74689cf1e8d417b1` is pushed to
 `main`. Muse Lean 4.19.0 target-module and full-repository builds
 are pending. No `error/error.md` changes and no GitHub Actions were
 used.
