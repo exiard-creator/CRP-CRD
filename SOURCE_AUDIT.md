@@ -19002,10 +19002,12 @@ projective composition results, outside existing proof blocks. All
 additional finite types and instances are explicit. No existing
 definition or theorem statement was changed.
 
-**UNVERIFIED:** source commit
-`efcb3dcd606bbde4766fecef7ab73b299df4ddda` is pushed to `main`.
-Muse Lean 4.19.0 target-module and full-repository builds are pending.
-No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit
+`910a0cc`: target module `CRPCRD.FiniteGeneralMixedInstrument`
+exited 0 with zero errors, and the full-repository build succeeded.
+This verifies source commit
+`efcb3dcd606bbde4766fecef7ab73b299df4ddda`. No
+`error/error.md` changes and no GitHub Actions were used.
 
 
 ---
@@ -19037,7 +19039,46 @@ the channel definition and all referenced declarations, outside all
 existing proof blocks. No existing definition or theorem statement
 was changed.
 
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit
+`910a0cc`: target module `CRPCRD.FiniteGeneralMixedInstrument`
+exited 0 with zero errors, and the full-repository build succeeded.
+This verifies source commit
+`43c8a996e917186840fd79ed1104b71accc363e8`. No
+`error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM Lüders channel の Kraus 可換子に関する双加群則 (2026-12-28)
+
+Added
+`finiteGeneralPOVMLudersChannel_bimodule_of_commuting_factors`
+to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It proves the exact
+bimodule identity
+`Φ(L * A * R) = L * Φ(A) * R` whenever both L and R commute with
+every positive square-root Kraus operator of the finite POVM. Thus
+the channel respects left and right multiplication by the common
+commutant of its Kraus family.
+
+**Assumptions:** finite coordinate and outcome types; a normalized
+finite POVM with positive effects, encoded by `FiniteGeneralPOVM`;
+arbitrary complex matrices A, L, and R; and explicit commutation of
+L and R with every square-root Kraus operator. No positivity,
+Hermiticity, invertibility, or unitarity assumptions are imposed on
+the three input matrices.
+
+**Duplicate check:** exact-name search for
+`finiteGeneralPOVMLudersChannel_bimodule_of_commuting_factors`
+and semantic search for finite general-POVM Lüders-channel bimodule
+identities returned no match. The module has trace/self-adjointness,
+unitality, positivity, composition, and commutant-output results,
+but no two-sided module identity for arbitrary left and right
+commutant factors. The theorem is placed inside `namespace CRPCRD`
+and the existing `noncomputable section`, after the channel
+definition and all referenced declarations, outside all existing
+proof blocks. No existing definition or theorem statement was changed.
+
 **UNVERIFIED:** source commit
-`43c8a996e917186840fd79ed1104b71accc363e8` is pushed to `main`.
+`c28317dc27d1273f4aa1283aa3f0f8d1f87ab0b5` is pushed to `main`.
 Muse Lean 4.19.0 target-module and full-repository builds are pending.
 No `error/error.md` changes and no GitHub Actions were used.
