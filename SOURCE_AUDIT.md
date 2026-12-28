@@ -1,3 +1,15 @@
+## 有限一般 POVM 十一段階逐次測定の第三結果選択行列周辺化 (2026-12-28)
+
+Added `finiteGeneralSelectiveMatrix_eleven_stage_third_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the unnormalized selective matrices over the third outcome inserts the third POVM's nonselective Kraus channel between the retained first-two-stage Kraus prefix and the selected eight-stage suffix. This is a matrix-level marginal and retains the disturbance of the unobserved third measurement.
+
+**Assumptions:** finite coordinate type and eleven finite outcome types; eleven normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection found no declaration or reference with this name. The theorem uses the existing finite POVM Kraus operators and finite-sum matrix factorization. It is placed immediately after the eleven-stage second-outcome scalar marginal, inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and before the next theorem's doc comment. No existing definition or theorem statement was changed.
+
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `e3ae3a6`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_eleven_stage_second_outcome_marginal`. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限一般 POVM 十一段階逐次測定の第二結果スカラー確率周辺化 (2026-12-28)
 
 Added `finiteGeneralMixedOutcomeProbability_eleven_stage_second_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. This is the Born-probability counterpart of the eleven-stage second-outcome selective-matrix marginal: the finite sum of joint branch probabilities equals the real trace of the retained first-stage Kraus operator surrounding the second POVM's nonselective Kraus channel and the selected nine-stage suffix.
