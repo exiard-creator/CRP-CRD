@@ -3027,7 +3027,7 @@ theorem finiteGeneralSelectiveMatrix_five_stage_second_outcome_marginal
             ((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus Q n) *
                 finiteGeneralPOVMKraus R o) * ρ.matrix *
               (((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus Q n) *
-                  finiteGeneralPOVMKraus R o)ᴴ)) *
+                  finiteGeneralPOVMKraus R o)ᴴ))) *
             (finiteGeneralPOVMKraus N l)ᴴ) *
         (finiteGeneralPOVMKraus P m)ᴴ := by
   classical
@@ -3062,7 +3062,7 @@ theorem finiteGeneralSelectiveMatrix_five_stage_second_outcome_marginal
             ((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus Q n) *
                 finiteGeneralPOVMKraus R o) * ρ.matrix *
               (((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus Q n) *
-                  finiteGeneralPOVMKraus R o)ᴴ)) *
+                  finiteGeneralPOVMKraus R o)ᴴ))) *
             (finiteGeneralPOVMKraus N l)ᴴ) *
         (finiteGeneralPOVMKraus P m)ᴴ := by
           rfl
