@@ -2047,6 +2047,91 @@ theorem finiteGeneralSelectiveMatrix_three_stage_last_outcome_marginal
         (finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l)ᴴ := by
           rfl
 
+
+/-- The three-stage sequential Born rule for finite general-POVM
+measurements. The product of the first outcome probability and the
+two successive conditional outcome probabilities equals the joint
+probability of the ordered three-Kraus branch. The intermediate
+conditional states are normalized after each selected outcome, while
+the identity reconstructs the unnormalized joint branch exactly.
+
+**Assumptions:** finite coordinate and outcome types; three normalized
+finite POVMs with positive effects; a finite density input; strict
+positivity of the selected first outcome probability; and strict
+positivity of the selected second outcome probability evaluated on
+the first conditional state. No invertibility, full-rank, or
+commutation assumption is imposed.
+-/
+theorem finiteGeneralMixedOutcomeProbability_three_stage_chain_rule
+    {lam : Type*} [Fintype lam] [DecidableEq lam]
+    {mu : Type*} [Fintype mu] [DecidableEq mu]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι mu)
+    (i : κ) (l : lam) (m : mu)
+    (ρ : FiniteGeneralDensityState ι)
+    (hp₁ : 0 < finiteGeneralMixedOutcomeProbability M i ρ)
+    (hp₂ : 0 < finiteGeneralMixedOutcomeProbability N l
+      (finiteGeneralConditionalDensity M i ρ hp₁)) :
+    finiteGeneralMixedOutcomeProbability M i ρ *
+      finiteGeneralMixedOutcomeProbability N l
+        (finiteGeneralConditionalDensity M i ρ hp₁) *
+      finiteGeneralMixedOutcomeProbability P m
+        (finiteGeneralConditionalDensity N l
+          (finiteGeneralConditionalDensity M i ρ hp₁) hp₂) =
+    (Matrix.trace
+      (((finiteGeneralPOVMKraus P m *
+          finiteGeneralPOVMKraus N l) *
+          finiteGeneralPOVMKraus M i) * ρ.matrix *
+        (((finiteGeneralPOVMKraus P m *
+            finiteGeneralPOVMKraus N l) *
+            finiteGeneralPOVMKraus M i)ᴴ))).re := by
+  let ρ₁ := finiteGeneralConditionalDensity M i ρ hp₁
+  let p₁ := finiteGeneralMixedOutcomeProbability M i ρ
+  let p₂ := finiteGeneralMixedOutcomeProbability N l ρ₁
+  let X := finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l
+  have h23 :=
+    finiteGeneralMixedOutcomeProbability_two_stage_chain_rule
+      (M := P) (N := N) (k := m) (l := l) (ρ := ρ₁) hp₂
+  have hscale :=
+    finiteGeneralConditionalDensity_scaled
+      (M := M) (k := i) (ρ := ρ) hp₁
+  have hmatrix :
+      (p₁ : ℂ) • (X * ρ₁.matrix * Xᴴ) =
+        (X * finiteGeneralPOVMKraus M i) * ρ.matrix *
+          (X * finiteGeneralPOVMKraus M i)ᴴ := by
+    calc
+      (p₁ : ℂ) • (X * ρ₁.matrix * Xᴴ) =
+          X * ((p₁ : ℂ) • ρ₁.matrix) * Xᴴ := by
+            simp [Matrix.mul_smul, Matrix.smul_mul]
+      _ = X * finiteGeneralSelectiveMatrix M i ρ * Xᴴ := by
+            rw [hscale]
+      _ = (X * finiteGeneralPOVMKraus M i) * ρ.matrix *
+            (X * finiteGeneralPOVMKraus M i)ᴴ := by
+              rw [Matrix.conjTranspose_mul]
+              simp [Matrix.mul_assoc]
+  have htrace := congrArg Matrix.trace hmatrix
+  rw [Matrix.trace_smul] at htrace
+  have hreal := congrArg Complex.re htrace
+  have hweighted :
+      p₁ * (Matrix.trace (X * ρ₁.matrix * Xᴴ)).re =
+        (Matrix.trace
+          ((X * finiteGeneralPOVMKraus M i) * ρ.matrix *
+            (X * finiteGeneralPOVMKraus M i)ᴴ)).re := by
+    simpa [Complex.mul_re] using hreal
+  calc
+    (p₁ * p₂) *
+        finiteGeneralMixedOutcomeProbability P m
+          (finiteGeneralConditionalDensity N l ρ₁ hp₂) =
+      p₁ * (p₂ *
+        finiteGeneralMixedOutcomeProbability P m
+          (finiteGeneralConditionalDensity N l ρ₁ hp₂)) := by ring
+    _ = p₁ * (Matrix.trace (X * ρ₁.matrix * Xᴴ)).re := by
+          rw [h23]
+    _ = (Matrix.trace
+          ((X * finiteGeneralPOVMKraus M i) * ρ.matrix *
+            (X * finiteGeneralPOVMKraus M i)ᴴ)).re := hweighted
+
 end
 
 
