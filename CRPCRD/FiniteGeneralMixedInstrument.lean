@@ -8593,6 +8593,32 @@ theorem finiteGeneralMixedOutcomeProbability_sum_eq_effectTrace
           rw [Matrix.mul_sum]
 
 
+/-- The probability of any selected finite event in a normalized
+finite general POVM is at most one. Unlike the single-outcome bound,
+this controls the sum over an arbitrary set of mutually exclusive
+outcomes, so it is a genuine coarse-grained event bound.
+
+**Assumptions:** finite coordinate and outcome types; a normalized
+finite POVM with positive effects; an arbitrary finite density input;
+and an arbitrary finite subset of outcomes. No commutation,
+invertibility, full-rank, or positive-probability assumption is needed.
+-/
+theorem finiteGeneralMixedOutcomeProbability_event_le_one
+    (M : FiniteGeneralPOVM ι κ)
+    (ρ : FiniteGeneralDensityState ι)
+    (S : Finset κ) :
+    (∑ k ∈ S, finiteGeneralMixedOutcomeProbability M k ρ) ≤ 1 := by
+  calc
+    (∑ k ∈ S, finiteGeneralMixedOutcomeProbability M k ρ) ≤
+        ∑ k, finiteGeneralMixedOutcomeProbability M k ρ := by
+          exact Finset.sum_le_sum_of_subset_of_nonneg
+            (Finset.subset_univ S)
+            (by
+              intro k hk hnot
+              exact finiteGeneralMixedOutcomeProbability_nonneg M k ρ)
+    _ = 1 := finiteGeneralMixedOutcomeProbability_sum_eq_one M ρ
+
+
 end
 
 
