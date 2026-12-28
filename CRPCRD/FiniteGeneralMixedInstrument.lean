@@ -1777,6 +1777,38 @@ theorem finiteGeneralSelectiveMatrix_conditional_two_stage_scaled
 
 
 
+/-- The sequential Born rule for two finite general-POVM measurements:
+the probability of the first selected outcome multiplied by the
+conditional probability of the second selected outcome equals the
+joint probability of the ordered two-stage Kraus branch.
+
+**Assumptions:** finite coordinate and outcome types; two normalized
+finite POVMs with positive effects; a finite density input; and
+strict positivity of the first selected outcome probability, so its
+conditional state is defined. No invertibility or full-rank
+assumption is imposed on either effect or the input state.
+-/
+theorem finiteGeneralMixedOutcomeProbability_two_stage_chain_rule
+    {lam : Type*} [Fintype lam] [DecidableEq lam]
+    (M : FiniteGeneralPOVM ι κ) (N : FiniteGeneralPOVM ι lam)
+    (k : κ) (l : lam) (ρ : FiniteGeneralDensityState ι)
+    (hp : 0 < finiteGeneralMixedOutcomeProbability N l ρ) :
+    finiteGeneralMixedOutcomeProbability N l ρ *
+      finiteGeneralMixedOutcomeProbability M k
+        (finiteGeneralConditionalDensity N l ρ hp) =
+      (Matrix.trace
+        ((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+          ρ.matrix *
+          ((finiteGeneralPOVMKraus M k *
+            finiteGeneralPOVMKraus N l)ᴴ))).re := by
+  have htrace := congrArg Matrix.trace
+    (finiteGeneralSelectiveMatrix_conditional_two_stage_scaled
+      (M := M) (N := N) (k := k) (l := l) (ρ := ρ) hp)
+  rw [Matrix.trace_smul, finiteGeneralSelectiveMatrix_trace] at htrace
+  have hreal := congrArg Complex.re htrace
+  simpa [Complex.mul_re] using hreal
+
+
 end
 
 
