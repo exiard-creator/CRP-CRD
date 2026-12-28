@@ -4959,4 +4959,54 @@ theorem finiteStochasticEvolutionNonautonomousWeightedPerturbationError_split
         Finset.prod_range_succ]
       ring
 
+
+/-- The contraction-damped accumulated perturbation error is bounded
+by the unweighted sum of the stepwise error bounds whenever every
+contraction factor lies in [0,1]. This gives a variable-error
+finite-horizon estimate, without requiring a uniform per-step bound.
+
+**Assumptions:** arbitrary real sequences q and δ on ℕ, with
+0 ≤ q r ≤ 1 and 0 ≤ δ r for every r, and a finite horizon m.
+-/
+theorem finiteStochasticEvolutionNonautonomousWeightedPerturbationError_le_sum
+    (q δ : ℕ → ℝ)
+    (hq_nonneg : ∀ r, 0 ≤ q r)
+    (hq_le_one : ∀ r, q r ≤ 1)
+    (hδ : ∀ r, 0 ≤ δ r)
+    (m : ℕ) :
+    finiteStochasticEvolutionNonautonomousWeightedPerturbationError
+        q δ m ≤ ∑ r ∈ Finset.range m, δ r := by
+  have herror_nonneg (k : ℕ) :
+      0 ≤ finiteStochasticEvolutionNonautonomousWeightedPerturbationError
+        q δ k := by
+    induction k with
+    | zero =>
+        simp [finiteStochasticEvolutionNonautonomousWeightedPerturbationError]
+    | succ k ih =>
+        simp [finiteStochasticEvolutionNonautonomousWeightedPerturbationError]
+        exact add_nonneg (mul_nonneg (hq_nonneg k) ih) (hδ k)
+  induction m with
+  | zero =>
+      simp [finiteStochasticEvolutionNonautonomousWeightedPerturbationError]
+  | succ k ih =>
+      change
+        q k * finiteStochasticEvolutionNonautonomousWeightedPerturbationError
+            q δ k + δ k ≤
+          (∑ r ∈ Finset.range k, δ r) + δ k
+      have hmul :
+          q k * finiteStochasticEvolutionNonautonomousWeightedPerturbationError
+              q δ k ≤
+            finiteStochasticEvolutionNonautonomousWeightedPerturbationError
+              q δ k := by
+        calc
+          _ ≤ 1 * finiteStochasticEvolutionNonautonomousWeightedPerturbationError
+                q δ k :=
+            mul_le_mul_of_nonneg_right (hq_le_one k) (herror_nonneg k)
+          _ = _ := one_mul _
+      calc
+        _ ≤ finiteStochasticEvolutionNonautonomousWeightedPerturbationError
+              q δ k + δ k :=
+          add_le_add_right hmul _
+        _ = _ := by rw [ih, Finset.sum_range_succ]
+
 end CRPCRD.Omnidirectional
