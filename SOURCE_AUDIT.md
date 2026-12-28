@@ -18261,6 +18261,43 @@ one-step results, outside existing proof blocks. All finite types and
 hypotheses are explicit. No existing definition or theorem statement
 was changed.
 
-**UNVERIFIED:** source commit \`5b4f209b9be49b7c21a65fbf0b5411f654ee29ff\` is pushed to
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit
+\`aa46b6b2aad51059d989dabcd5458a87c84d3d01\` builds successfully:
+\`CRPCRD.FiniteStochasticEvolution\` exited 0 with zero errors, and
+the full-repository build succeeded. No \`error/error.md\` changes
+and no GitHub Actions were used.
+
+
+---
+
+## 非自律可逆有限確率核列に沿った有限時間 weighted L² 散逸恒等式 (2026-12-28)
+
+Added
+\`finiteStochasticKernelNonautonomousDetailedBalance_backward_l2_dissipation_identity\`
+to \`CRPCRD/FiniteStochasticEvolution.lean\`. It identifies the
+total weighted L² energy loss under a time-dependent sequence of
+reversible kernels with the exact sum of one-step conditional
+variance dissipations along the changing observable trajectory.
+Unlike a bound alone, this is an equality for every finite horizon.
+
+**Assumptions:** finite nonnegative column-stochastic kernels on a
+fixed finite state space; a common pointwise nonnegative weight π;
+detailed balance of every time-step kernel with respect to π; an
+arbitrary real observable; and a finite horizon. The weight need not
+be normalized or strictly positive. No irreducibility, aperiodicity,
+or time-homogeneity is assumed.
+
+**Duplicate check:** exact-name search returned no match. Semantic
+search found the fixed-kernel finite-horizon dissipation identity,
+but no corresponding identity for a time-dependent kernel sequence.
+The new theorem composes the existing one-step variance identity
+with the nonautonomous backward iterate, using each time-step kernel
+at its corresponding trajectory step. It is appended inside
+\`namespace CRPCRD.Omnidirectional\`, after the nonautonomous
+iterate definition and all referenced one-step results, outside
+existing proof blocks. All finite types and assumptions are explicit.
+No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source commit \`dd9d697dac4dd3b2c361da4920d5dff53572a7f4\` is pushed to
 \`main\`. Muse Lean 4.19.0 target-module and full-repository builds
 are pending. No \`error/error.md\` changes and no GitHub Actions were used.
