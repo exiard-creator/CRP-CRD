@@ -18573,3 +18573,47 @@ Added `finiteStochasticEvolutionNonautonomousIterate_l1_geometric_convergence_to
 **Duplicate check:** exact-name search returned no match. Semantic searches found the existing pairwise geometric-contraction theorem under time-dependent common minorization and the separate common-invariant observable-expectation theorem, but no theorem combining the time-varying contraction product with an explicit L¹ distance-to-common-invariant bound. The new theorem is appended inside `namespace CRPCRD.Omnidirectional`, after both referenced declarations and outside all proof blocks. It is a synthesis of mixing and stationarity, not a duplicate of either result. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** source commit `91f64e65025807d96cf68dd79e5efe9a51689dd9` is pushed to `main`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 非確率核領域の実コード照合と有限中点更新の存在・一意性 (2026-12-28)
+
+**既存宣言との照合（重複追加なし）：**
+
+- `FiniteQubitLadderOperators.lean` に
+  `finiteQubitDyckPlanPairingSet_singlet_basis` が既に存在する。
+  具体的なDyck-plan像の非交差性・profile単射性・Catalan個数を使い、
+  有限 middle-weight E/F/H infinitesimal-invariant subspace の
+  線形独立性と全射的張り合わせを結論する。したがって、以前の
+  「具体的Catalan基底は未成立」という記述は現行ソースには当てはまらない。
+  ただし、これは Lie 代数不変部分空間の有限版であり、全 SU(2) 群の
+  固定部分空間との同一視や一般の Clebsch–Gordan 分解を主張しない。
+  Museの今回のビルド確認はまだないため、コード状態は実装済み・未検証とする。
+- `FiniteGraphSchrodingerPropagation.lean` に
+  `finiteWeightedGraphP123Schrodinger_resolvent_positive_support_iff_source_component`
+  が既に存在する。正値解の support と、source の正値点を含む
+  正結合成分との一致を述べる有限グラフ定理であり、重複追加しない。
+  この宣言もMuseの確認待ちであり、未検証のままとする。
+
+**新規追加：**
+`finiteModeCoupling_implicitMidpoint_exists` と
+`finiteModeCoupling_implicitMidpoint_existsUnique` を
+`CRPCRD/FiniteSpectralSectors.lean` に追加した。有限実ベクトル空間上で、
+歪対称結合行列 (V) と任意の実ステップ幅 (	au) に対し、
+任意の初期状態 (x) から中点更新式を満たす次状態が存在し、
+既存の一意性定理と合わせてただ一つであることを示す。
+証明では (I-(\tau/2)V) の線形写像を定義し、既存の一意性定理から
+単射性を得て、有限次元の単射・全射同値を用いる。
+
+**仮定:** `n : ℕ`、初期状態 (x : \mathrm{Fin}\ n \to \mathbb R)、
+実行列 (V)、歪対称性 (V_{ij}=-V_{ji})、任意の実数 (	au)。
+スペクトル・ブロック対角性、正値性、ステップ幅の制限は不要。
+これは有限次元・離散時間の線形更新の存在一意性であり、
+連続時間発展や論文の一般・連続主張を証明したものではない。
+既存の定義・定理文は変更していない。
+
+**UNVERIFIED:** 最終ソース commit
+`174c5ae60fa7a775dd92b64e72a9a6eb756a0eb3` を `main` に push 済み。
+MuseによるLean 4.19.0対象モジュール・全体ビルド確認待ち。
+`error/error.md` は変更していない。GitHub Actionsも使用していない。
