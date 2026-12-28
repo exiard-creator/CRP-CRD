@@ -18667,7 +18667,7 @@ outside all existing proof blocks. No existing definition or
 theorem statement was changed.
 
 **UNVERIFIED:** corrected source commit
-`01366c21e4bdc94419459b440802d7f940f34e81` is pushed to
+`c4c5df9a421271d73885dec79d579ec3bf415ba9` is pushed to
 `main`. Muse Lean 4.19.0 target-module and full-repository builds
 are pending. No `error/error.md` changes and no GitHub Actions
 were used.
