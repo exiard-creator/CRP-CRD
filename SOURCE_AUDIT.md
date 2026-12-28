@@ -1,3 +1,15 @@
+## 6段階有限一般 POVM の第2結果スカラー確率周辺化則 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_six_stage_second_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the six-stage joint Born probabilities over the second outcome equals the trace probability of the retained first, third, fourth, fifth, and sixth outcomes with the second measurement's nonselective Kraus operation inserted between the first selected operator and the retained suffix. This is the scalar-probability counterpart of the six-stage second-outcome selective-matrix marginal.
+
+**Assumptions:** finite coordinate and six finite outcome types; six normalized finite POVMs with positive effects; and an arbitrary finite density input. No conditional-state normalization, positive-probability, commutation, invertibility, or full-rank assumption is imposed.
+
+**Duplicate check:** exact-name source inspection and declaration listing found no six-stage second-outcome scalar probability theorem. The module already contained the corresponding six-stage second-outcome selective-matrix marginal and the six-stage first-outcome scalar marginal, but no scalar probability identity summing over the second outcome. The new theorem is placed immediately after the six-stage first-outcome scalar marginal, inside `namespace CRPCRD` and the existing `noncomputable section`, after its referenced matrix theorem and outside all proof blocks. Its proof transfers the matrix marginal through trace and real-part finite summation. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 6段階有限一般 POVM の第2結果選択行列周辺化則 (2026-12-28)
 
 Added `finiteGeneralSelectiveMatrix_six_stage_second_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing over the second-stage outcome inserts that POVM's nonselective Kraus operation between the retained first-stage Kraus operator and the retained four-stage suffix. This is a distinct interior-outcome marginal, preserving the unnormalized state update.
