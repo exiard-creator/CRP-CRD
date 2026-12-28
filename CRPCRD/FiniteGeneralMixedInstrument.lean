@@ -1897,6 +1897,56 @@ theorem finiteGeneralSelectiveMatrix_two_stage_marginal
             rw [← Finset.smul_sum]
             rfl
 
+
+/-- Marginalizing the second measurement outcome in a sequential
+finite general-POVM experiment leaves the first selected branch
+followed by the nonselective state change of the second measurement.
+This is the complementary matrix-valued marginal to
+`finiteGeneralSelectiveMatrix_two_stage_marginal`: it sums over the
+second outcome while retaining the disturbance caused by that
+measurement, rather than replacing it by the identity channel.
+
+**Assumptions:** finite coordinate and outcome types; two normalized
+finite POVMs with positive effects; and an arbitrary finite density
+input. No positive-probability condition is needed because the
+statement uses unnormalized selective branches, and no invertibility,
+full-rank, or commutation assumption is imposed.
+-/
+theorem finiteGeneralSelectiveMatrix_two_stage_second_outcome_marginal
+    {lam : Type*} [Fintype lam] [DecidableEq lam]
+    (M : FiniteGeneralPOVM ι κ) (N : FiniteGeneralPOVM ι lam)
+    (k : κ) (ρ : FiniteGeneralDensityState ι) :
+    (∑ l,
+      (finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+        ρ.matrix *
+        ((finiteGeneralPOVMKraus M k *
+          finiteGeneralPOVMKraus N l)ᴴ)) =
+      finiteGeneralSelectiveMatrix M k
+        (finiteGeneralNonselectiveMatrix N ρ) := by
+  classical
+  calc
+    (∑ l,
+        (finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+          ρ.matrix *
+          ((finiteGeneralPOVMKraus M k *
+            finiteGeneralPOVMKraus N l)ᴴ)) =
+        ∑ l, finiteGeneralPOVMKraus M k *
+          (finiteGeneralPOVMKraus N l * ρ.matrix *
+            (finiteGeneralPOVMKraus N l)ᴴ) *
+          (finiteGeneralPOVMKraus M k)ᴴ := by
+            apply Finset.sum_congr rfl
+            intro l hl
+            rw [Matrix.conjTranspose_mul]
+            simp [Matrix.mul_assoc]
+    _ = finiteGeneralPOVMKraus M k *
+        (∑ l, finiteGeneralPOVMKraus N l * ρ.matrix *
+          (finiteGeneralPOVMKraus N l)ᴴ) *
+        (finiteGeneralPOVMKraus M k)ᴴ := by
+          rw [Matrix.mul_sum, Matrix.sum_mul]
+    _ = finiteGeneralSelectiveMatrix M k
+        (finiteGeneralNonselectiveMatrix N ρ) := by
+          rfl
+
 end
 
 
