@@ -28,10 +28,11 @@ one-step expectation theorem and the backward-action definition,
 outside existing proof blocks. All finite types and assumptions are
 explicit. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source commit
-\`203d6b7bb20a77b38fba5e6b2fe7798ff3096b0f\` is pushed to \`main\`.
-Muse Lean 4.19.0 target-module and full-repository builds are
-pending. No \`error/error.md\` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed source
+commit \`965fec8fb42cc766de490977e5d60f712474b2f8\` builds successfully:
+\`CRPCRD.FiniteStochasticEvolution\` exited 0 with zero errors, and
+the full-repository build succeeded. No \`error/error.md\` changes
+and no GitHub Actions were used.
 
 ---
 
@@ -18225,3 +18226,41 @@ definition or theorem statement was changed.
 Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository
 builds are pending. No `error/error.md` changes and no GitHub Actions
 were used.
+
+
+---
+
+## 非自律可逆有限確率核列の共通重みに関する有限時間 weighted L² 収縮 (2026-12-28)
+
+Added
+\`finiteStochasticKernelNonautonomousDetailedBalance_backward_l2_contraction\`
+to \`CRPCRD/FiniteStochasticEvolution.lean\`. The theorem extends
+the stationary-kernel finite-iterate contraction to a finite
+composition whose kernel may change at every step, provided every
+kernel is reversible with respect to the same nonnegative reference
+weight. The weighted L² seminorm of the resulting observable never
+exceeds its initial value.
+
+**Assumptions:** a sequence of finite nonnegative column-stochastic
+kernels on a fixed finite state space; a pointwise nonnegative common
+weight π; detailed balance of every kernel with respect to π; an
+arbitrary real observable; and a finite horizon. The weight need not
+be normalized or strictly positive. No irreducibility, aperiodicity,
+or time-homogeneity is assumed.
+
+**Duplicate check:** exact-name and semantic searches for
+\`finiteStochasticKernelNonautonomousDetailedBalance_backward_l2_contraction\`
+and finite-horizon weighted L² contraction under time-dependent
+reversible kernels with a common weight returned no matches. The
+existing results cover one-step contraction and finite iteration of
+one fixed kernel; this theorem permits a different reversible kernel
+at each time while retaining a common weighted L² bound. It is
+appended inside \`namespace CRPCRD.Omnidirectional\`, after the
+nonautonomous backward-iterate definition and all referenced
+one-step results, outside existing proof blocks. All finite types and
+hypotheses are explicit. No existing definition or theorem statement
+was changed.
+
+**UNVERIFIED:** source commit \`5b4f209b9be49b7c21a65fbf0b5411f654ee29ff\` is pushed to
+\`main\`. Muse Lean 4.19.0 target-module and full-repository builds
+are pending. No \`error/error.md\` changes and no GitHub Actions were used.
