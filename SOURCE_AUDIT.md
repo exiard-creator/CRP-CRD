@@ -19664,31 +19664,22 @@ This verifies source commit
 
 ## 有限一般 POVM 四段階逐次測定の最終結果行列周辺化 (2026-12-28)
 
-Added
-`finiteGeneralSelectiveMatrix_four_stage_last_outcome_marginal`
-to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For four sequential
-finite general-POVM measurements, summing over the fourth outcome
-equals applying the fourth measurement's nonselective Kraus channel
-to the input of the selected three-stage branch. The first three
-outcomes remain selected, while the unobserved fourth measurement's
-state disturbance is retained.
+Added `finiteGeneralSelectiveMatrix_four_stage_last_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For four sequential finite general-POVM measurements, summing over the fourth outcome equals applying the fourth measurement's nonselective Kraus channel to the input of the selected three-stage branch. The first three outcomes remain selected, while the unobserved fourth measurement's state disturbance is retained.
 
-**Assumptions:** finite coordinate and outcome types; four normalized
-finite POVMs with positive effects; and an arbitrary finite density
-input. No conditional-state positivity, commutation, invertibility,
-full-rank, or positive-probability assumption is imposed.
+**Assumptions:** finite coordinate and outcome types; four normalized finite POVMs with positive effects; and an arbitrary finite density input. No conditional-state positivity, commutation, invertibility, full-rank, or positive-probability assumption is imposed.
 
-**Duplicate check:** exact-name search for
-`finiteGeneralSelectiveMatrix_four_stage_last_outcome_marginal`
-returned no match. The source contained the corresponding
-three-stage last-outcome matrix marginal, but no four-stage identity
-for the same marginal. The theorem is placed inside `namespace CRPCRD`
-and the existing `noncomputable section`, after the referenced
-nonselective-matrix definition, outside existing proof blocks. No
-existing definition or theorem statement was changed.
+**Duplicate check:** exact-name search for `finiteGeneralSelectiveMatrix_four_stage_last_outcome_marginal` returned no match. The source contained the corresponding three-stage last-outcome matrix marginal, but no four-stage identity for the same marginal. The theorem is placed inside `namespace CRPCRD` and the existing `noncomputable section`, after the referenced nonselective-matrix definition, outside existing proof blocks. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source commit
-`bd2a49282789db7cdbc0fbd621c1000b8ff0bdba` is pushed to
-`main`. Muse's Lean 4.19.0 target-module and full-repository builds
-are pending. No `error/error.md` changes and no GitHub Actions were
-used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `6fde694`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the corrected source theorem in commit `6fde694ec8e9f18772a5a3ad213b13f838b9309c`. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
+## 有限一般 POVM 四段階逐次測定の最終結果確率周辺化 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_four_stage_last_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the four-stage joint Born probabilities over every fourth-measurement outcome equals the Born probability of the retained first three outcomes after replacing the fourth measurement with its nonselective Kraus channel. This is the scalar probability counterpart of the four-stage selective-matrix marginal and records the state disturbance caused by the unobserved final measurement.
+
+**Assumptions:** finite coordinate and outcome types; four normalized finite POVMs with positive effects; and an arbitrary finite density input. No conditional-state positivity, commutation, invertibility, full-rank, or positive-probability assumption is imposed.
+
+**Duplicate check:** exact-name GitHub code search and a related-name search for `four_stage_last_outcome_marginal` returned no matches. The module contained the four-stage matrix-valued last-outcome marginal and the three-stage scalar last-outcome marginal, but no four-stage scalar identity. The theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, immediately after the referenced four-stage matrix marginal and outside all existing proof blocks. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source commit `789a5b8ee526a5bd7a85b9224ca8ec45eb67d7d1` is pushed to `main`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
