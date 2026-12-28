@@ -20673,3 +20673,21 @@ Added `finiteGeneralMixedOutcomeProbability_sum_eq_effectTrace` to `CRPCRD/Finit
 **Duplicate and placement check:** exact declaration-name inspection found no implementation of this event-level coarse-graining identity. The proof uses the existing single-outcome effect-trace Born rule, finite trace linearity, real-part linearity, and distributivity of matrix multiplication over finite sums. It is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** source implementation is pushed to `main` in commit `bc570433c5f9ce88a6efa8fb89af2c6ae7be2f5a`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+## 直近の Muse 検証記録 (2026-12-28)
+
+**VERIFIED (Muse result):** Muse confirmed commit `6d9a0fd`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_sum_eq_effectTrace`, the finite-event coarse-graining Born-trace identity. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM の任意の有限結果事象に対する確率上界 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_event_le_one` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For any subset of mutually exclusive outcomes, the sum of their mixed-state Born probabilities is at most one. The proof compares the subset sum with the full outcome sum using nonnegativity, then applies the existing normalization theorem `finiteGeneralMixedOutcomeProbability_sum_eq_one`.
+
+**Assumptions:** finite coordinate and outcome types; one normalized finite general POVM with positive effects; an arbitrary finite density input; and an arbitrary finite subset of outcomes. No commutation, invertibility, full-rank, or positive-probability assumption is needed.
+
+**Duplicate and placement check:** exact declaration-name inspection found no event-level upper-bound theorem. It is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after the existing event coarse-graining theorem and all referenced declarations, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation is pushed to `main` in commit `98d1d033570d69c07d542eeda989377e963b19e5`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
