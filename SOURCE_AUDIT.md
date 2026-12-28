@@ -20178,3 +20178,25 @@ Added `finiteGeneralMixedOutcomeProbability_seven_stage_last_outcome_marginal` t
 **Duplicate and placement check:** the exact theorem name was absent from the declaration list. The seven-stage selective-matrix marginal is already present and is the matrix identity used by this scalar probability theorem. The theorem is placed immediately after that matrix theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside existing proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** source implementation commit `5bea73d0f690746a457ca6502e3336da7a5e68af` is pushed to `main`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 八段階逐次測定の最終結果スカラー確率周辺化 (2026-12-28)
+
+Muse confirmed commit `bb0d2dd`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_eight_stage_last_outcome_marginal` in source commit `758042a73540d54a0af08150ddbc9c0e05948944`.
+
+**VERIFIED:** the eight-stage scalar last-outcome marginal is verified by the supplied Muse result. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 八段階逐次測定の初回結果行列周辺化 (2026-12-28)
+
+Added `finiteGeneralSelectiveMatrix_eight_stage_first_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the eight-stage unnormalized selective matrices over the first outcome retains the first measurement's nonselective Kraus operation outside the branch formed by the seven selected later operations. This preserves the disturbance of the unobserved initial measurement.
+
+**Assumptions:** finite coordinate type and eight finite outcome types; eight normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** the current source contained the eight-stage last-outcome matrix and scalar marginals, but no eight-stage first-outcome matrix marginal. The new theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside existing proofs and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
