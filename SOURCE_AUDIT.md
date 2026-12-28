@@ -26,10 +26,12 @@ iterate definition and outside existing proof blocks. All finite
 types and assumptions are explicit. No existing definition or
 theorem statement was changed.
 
-**UNVERIFIED:** source commit
-\`00a00a2de55a63bce35aa906cb7924930a66f633\` is pushed to \`main\`.
-Muse Lean 4.19.0 target-module and full-repository builds are pending.
-No \`error/error.md\` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit
+\`b925d19\`: target module \`CRPCRD.FiniteStochasticEvolution\`
+exited 0 with zero errors, and the full-repository build succeeded.
+This verifies source commit
+\`00a00a2de55a63bce35aa906cb7924930a66f633\`. No
+\`error/error.md\` changes and no GitHub Actions were used.
 
 ---
 
@@ -18411,3 +18413,40 @@ commit \`dd9d697dac4dd3b2c361da4920d5dff53572a7f4\` builds successfully:
 \`CRPCRD.FiniteStochasticEvolution\` exited 0 with zero errors, and
 the full-repository build succeeded. No \`error/error.md\` changes
 and no GitHub Actions were used.
+
+
+---
+
+## 非自律有限確率発展の forward state 時間区間分割則 (2026-12-28)
+
+Added
+\`finiteStochasticEvolutionNonautonomousIterate_split\` to
+\`CRPCRD/FiniteStochasticEvolution.lean\`. The theorem proves
+that evolving a finite probability state through a combined
+time-dependent horizon is exactly the same as evolving through the
+initial segment and then through the correspondingly shifted
+remaining segment. This is the chronological composition law for
+forward state evolution.
+
+**Assumptions:** a sequence of finite nonnegative column-stochastic
+kernels on one fixed finite state space, an arbitrary finite
+probability state, and two natural-number time horizons. No
+time-homogeneity, invariant state, irreducibility, or reversibility
+assumption is required.
+
+**Duplicate check:** exact-name search for
+\`finiteStochasticEvolutionNonautonomousIterate_split\` and
+semantic searches for finite nonautonomous forward-evolution
+concatenation found no matching theorem. The module already defines
+the nonautonomous forward iterate and proves contraction and
+perturbation estimates, but does not state its arbitrary
+intermediate-time composition law. The theorem is appended inside
+\`namespace CRPCRD.Omnidirectional\`, after all referenced
+definitions and outside proof blocks. All finite types are explicit;
+no existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source commit
+\`116c6c70206e2c5530fba87f8314f1a75d796e7e\` is pushed to
+\`main\`. Muse Lean 4.19.0 target-module and full-repository
+builds are pending. No \`error/error.md\` changes and no
+GitHub Actions were used.
