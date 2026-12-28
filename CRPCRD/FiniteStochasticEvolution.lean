@@ -5010,4 +5010,45 @@ theorem finiteStochasticEvolutionNonautonomousWeightedPerturbationError_le_sum
           add_le_add_right hmul _
         _ ≤ _ := add_le_add_right ih _
 
+
+/-- Finite-horizon L¹ stability for nonautonomous stochastic evolutions
+with time-dependent contraction factors and time-dependent kernel
+perturbation bounds. The initial discrepancy is damped by the product
+of the reference contractions, and each step contributes at most its
+own columnwise kernel discrepancy bound.
+
+**Assumptions:** a fixed finite state space; two sequences of finite
+nonnegative column-stochastic kernels K and L; coefficients q r in
+[0,1]; for every r, a pairwise L¹ contraction estimate with coefficient
+q r for K r on all finite probability states; nonnegative per-step
+bounds δ r on the columnwise L¹ discrepancy between K r and L r;
+arbitrary initial finite probability states; and a finite horizon.
+No uniform perturbation bound, minorization, invariant state,
+reversibility, or time-homogeneity is assumed. -/
+theorem finiteStochasticEvolutionNonautonomousIterate_l1_variable_contraction_perturbation_bound
+    {n : ℕ} (K L : ℕ → FiniteStochasticKernel n)
+    (q δ : ℕ → ℝ)
+    (hq_nonneg : ∀ r, 0 ≤ q r)
+    (hq_le_one : ∀ r, q r ≤ 1)
+    (hδ : ∀ r, 0 ≤ δ r)
+    (hcontract : ∀ r (ρ σ : FiniteProbabilityState n),
+      (∑ i, |(finiteStochasticEvolution (K r) ρ).population i -
+          (finiteStochasticEvolution (K r) σ).population i|) ≤
+        q r * (∑ j, |ρ.population j - σ.population j|))
+    (hcolumn : ∀ r j,
+      (∑ i, |(K r).weight i j - (L r).weight i j|) ≤ δ r)
+    (ρ σ : FiniteProbabilityState n) (m : ℕ) :
+    (∑ i, |(finiteStochasticEvolutionNonautonomousIterate K m ρ).population i -
+        (finiteStochasticEvolutionNonautonomousIterate L m σ).population i|) ≤
+      (∏ r ∈ Finset.range m, q r) *
+          (∑ j, |ρ.population j - σ.population j|) +
+        ∑ r ∈ Finset.range m, δ r := by
+  have hmain :=
+    finiteStochasticEvolutionNonautonomousIterate_l1_contraction_damped_perturbation_bound
+      K L q δ hq_nonneg hq_le_one hδ hcontract hcolumn ρ σ m
+  have hsum :=
+    finiteStochasticEvolutionNonautonomousWeightedPerturbationError_le_sum
+      q δ hq_nonneg hq_le_one hδ m
+  exact le_trans hmain (add_le_add_left hsum _)
+
 end CRPCRD.Omnidirectional
