@@ -1,3 +1,15 @@
+## 有限一般 POVM の有限イベント効果の単位行列上界 (2026-12-29)
+
+Added `finiteGeneralPOVM_eventEffect_compl_posSemidef` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For every finite event (S), the complement of its coarse-grained effect, (I-\sum_{k\in S}M_k), is positive semidefinite. The proof establishes that this difference is exactly the effect of the complementary event, then applies the existing finite-event effect positivity theorem.
+
+**Assumptions:** finite coordinate and outcome types; a normalized finite general POVM with positive effects; and an arbitrary finite outcome event. No input state, commutativity, invertibility, full-rank, or nonzero-event-probability assumption is required.
+
+**Duplicate and placement check:** exact declaration-name search found no existing implementation. The theorem is placed immediately after `finiteGeneralPOVM_eventEffect_posSemidef`, inside `namespace CRPCRD` and the existing `noncomputable section`, after the referenced positivity theorem and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限一般 POVM の有限部分分割に対する効果粗視化整合則 (2026-12-29)
 
 Added `finiteGeneralPOVM_finite_subpartition_effect_sum` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For a finite pairwise-disjoint family of outcome events, the sum of effects over any selected subfamily equals the effect of the union of exactly those selected cells. This proves consistency of coarse-graining under restriction to a subfamily; unlike the full-partition normalization theorem, it does not require the selected cells to cover all outcomes.
@@ -6,7 +18,7 @@ Added `finiteGeneralPOVM_finite_subpartition_effect_sum` to `CRPCRD/FiniteGenera
 
 **Duplicate and placement check:** exact declaration-name search found no existing implementation. The proof restricts the original pairwise-disjointness hypothesis to the selected subfamily and applies `Finset.sum_biUnion`. The theorem is placed immediately after `finiteGeneralPOVM_finite_partition_effects_sum`, inside `namespace CRPCRD` and the existing `noncomputable section`, after its referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `eff6a65`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralPOVM_finite_subpartition_effect_sum`. No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
