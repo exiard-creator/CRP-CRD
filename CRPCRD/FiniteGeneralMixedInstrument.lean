@@ -8618,6 +8618,35 @@ theorem finiteGeneralMixedOutcomeProbability_event_le_one
               exact finiteGeneralMixedOutcomeProbability_nonneg M k ρ)
     _ = 1 := finiteGeneralMixedOutcomeProbability_sum_eq_one M ρ
 
+/-- The effect obtained by coarse-graining any finite event of a
+normalized finite general POVM is positive semidefinite. Thus every
+finite subset of outcomes defines a legitimate positive event effect,
+not merely a scalar probability.
+
+**Assumptions:** finite coordinate and outcome types; a normalized
+finite POVM whose individual effects are positive semidefinite,
+encoded by `FiniteGeneralPOVM`; and an arbitrary finite subset of
+outcomes. No commutation, invertibility, full-rank, or positive-probability
+assumption is required.
+-/
+theorem finiteGeneralPOVM_eventEffect_posSemidef
+    (M : FiniteGeneralPOVM ι κ)
+    (S : Finset κ) :
+    Matrix.PosSemidef (∑ k in S, M.effects k) := by
+  classical
+  have hsumPos : ∀ s : Finset κ,
+      Matrix.PosSemidef (∑ k in s, M.effects k) := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty =>
+        simp
+        exact Matrix.PosSemidef.zero
+    | @insert a s ha ih =>
+        rw [Finset.sum_insert ha]
+        exact (M.effects_positive a).add ih
+  exact hsumPos S
+
+
 
 end
 
