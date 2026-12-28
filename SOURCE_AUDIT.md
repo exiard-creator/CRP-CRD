@@ -20927,4 +20927,17 @@ Added `finiteGeneralSelectiveMatrix_two_stage_finite_event_effect_trace_arbitrar
 
 **Duplicate and placement check:** exact-name search found no declaration. The proof is the branchwise cyclic-trace calculation already used for the density-state version, with the input generalized from `ρ.matrix` to arbitrary `A`. It is appended inside `namespace CRPCRD` and the existing `noncomputable section`, immediately after the referenced density-state theorem, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `308baac`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 三段階有限イベントの任意複素行列入力 Heisenberg トレース双対則 (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_three_stage_finite_event_effect_trace_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. The theorem extends the arbitrary-matrix two-stage duality to three sequential measurements, each restricted to an arbitrary finite event. The effective observable is the sum of adjoint-product operators of the ordered three-Kraus branches.
+
+**Assumptions:** finite coordinate and outcome types; three normalized finite POVMs with positive effects; arbitrary finite event subsets at all three stages; and an arbitrary complex input matrix. No positivity, Hermiticity, trace normalization, positive event probability, commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact-name search found no declaration. The proof distributes matrix multiplication and trace over the three finite sums, then applies cyclicity of trace to each ordered product Kraus branch. It is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and immediately after the arbitrary-matrix two-stage theorem, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
 **UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
