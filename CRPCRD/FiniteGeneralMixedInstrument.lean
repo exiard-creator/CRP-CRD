@@ -1359,6 +1359,56 @@ theorem finiteGeneralPOVMLudersChannel_compose_eq_product_kraus
 
 
 
+/-- Two finite general-POVM Lüders channels commute whenever every
+square-root Kraus operator of the first POVM commutes with every
+square-root Kraus operator of the second. This gives an explicit
+sufficient condition for order-independence of sequential
+nonselective measurements, even when the two outcome spaces differ.
+
+**Assumptions:** finite coordinate and outcome types; two normalized
+finite POVMs with positive effects, encoded by
+`FiniteGeneralPOVM`; and pairwise commutation of their square-root
+Kraus operators. The input is an arbitrary complex matrix, with no
+positivity, Hermiticity, or trace-normalization requirement. -/
+theorem finiteGeneralPOVMLudersChannel_commute_of_kraus_commute
+    {lam : Type*} [Fintype lam] [DecidableEq lam]
+    (M : FiniteGeneralPOVM ι κ) (N : FiniteGeneralPOVM ι lam)
+    (A : Matrix ι ι ℂ)
+    (hcomm : ∀ i j,
+      finiteGeneralPOVMKraus M i * finiteGeneralPOVMKraus N j =
+        finiteGeneralPOVMKraus N j * finiteGeneralPOVMKraus M i) :
+    finiteGeneralPOVMLudersChannel M
+        (finiteGeneralPOVMLudersChannel N A) =
+      finiteGeneralPOVMLudersChannel N
+        (finiteGeneralPOVMLudersChannel M A) := by
+  rw [finiteGeneralPOVMLudersChannel_compose_eq_product_kraus
+    (M := M) (N := N) (A := A)]
+  rw [finiteGeneralPOVMLudersChannel_compose_eq_product_kraus
+    (M := N) (N := M) (A := A)]
+  change
+    (∑ ij : κ × lam,
+      (finiteGeneralPOVMKraus M ij.1 *
+        finiteGeneralPOVMKraus N ij.2) * A *
+        ((finiteGeneralPOVMKraus M ij.1 *
+          finiteGeneralPOVMKraus N ij.2)ᴴ)) =
+    ∑ ji : lam × κ,
+      (finiteGeneralPOVMKraus N ji.1 *
+        finiteGeneralPOVMKraus M ji.2) * A *
+        ((finiteGeneralPOVMKraus N ji.1 *
+          finiteGeneralPOVMKraus M ji.2)ᴴ)
+  simp_rw [Matrix.conjTranspose_mul]
+  rw [Fintype.sum_prod_type, Fintype.sum_prod_type, Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  have h := hcomm i j
+  have hstar := congrArg Matrix.conjTranspose h
+  simp only [Matrix.conjTranspose_mul] at hstar
+  rw [h, hstar]
+
+
+
 end
 
 
