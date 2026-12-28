@@ -20621,3 +20621,16 @@ Added `finiteGeneralSelectiveMatrix_nine_stage_third_outcome_marginal` to `CRPCR
 **Duplicate and placement check:** exact-name inspection found no nine-stage third-outcome selective-matrix marginal. The adjacent nine-stage second-outcome theorem supplies the finite-sum factorization pattern. The new theorem is placed after the referenced declarations and before the ninth-outcome theorem's doc comment, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 九段階逐次測定の第三結果スカラー確率周辺化 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_nine_stage_third_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the real joint Born probabilities over the third outcome equals the real trace of the retained two-stage Kraus prefix surrounding the third POVM's nonselective Kraus channel and the selected six-stage suffix. The proof takes the real trace of the already-established third-outcome selective-matrix marginal, using finite trace and real-part linearity.
+
+**Assumptions:** finite coordinate type and nine finite outcome types; nine normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection found no prior scalar theorem with this name. It is placed immediately after the referenced third-outcome selective-matrix theorem and before the ninth-outcome theorem's doc comment, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation and this audit entry are pushed to `main` in source commit `06164eae844284e764e183ff0403eeeb80398c98`. Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
