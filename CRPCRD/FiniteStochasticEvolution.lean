@@ -4381,4 +4381,50 @@ theorem finiteStochasticKernelDetailedBalance_backward_l2_iterate_dissipation_id
                 (finiteStochasticKernelBackwardIterate K (r + 1) f j) ^ 2) := by
                   rw [Finset.sum_range_succ]
 
+
+/-- Finite-horizon preservation of a stationary expectation under a
+time-dependent sequence of backward observable actions. Each kernel
+may differ from the others, but the same finite probability state is
+invariant under every kernel in the sequence.
+
+**Assumptions:** a sequence of finite nonnegative column-stochastic
+kernels on a fixed finite state space; a finite probability state
+invariant under every time-step kernel; an arbitrary real observable;
+and a finite horizon. No reversibility, irreducibility, or
+time-homogeneity is assumed. -/
+def finiteStochasticKernelNonautonomousBackwardIterate {n : ℕ}
+    (K : ℕ → FiniteStochasticKernel n) :
+    ℕ → (Fin n → ℝ) → Fin n → ℝ
+  | 0, f => f
+  | m + 1, f =>
+      finiteStochasticKernelBackwardAction K m
+        (finiteStochasticKernelNonautonomousBackwardIterate K m f)
+
+/-- The expectation of an observable is unchanged by any finite
+composition of backward actions when every time-dependent kernel
+shares the same invariant finite probability state. -/
+theorem finiteStochasticKernel_nonautonomous_invariantProbability_observable_expectation_preserved
+    {n : ℕ} (K : ℕ → FiniteStochasticKernel n)
+    (ρ : FiniteProbabilityState n)
+    (hρ : ∀ m, finiteStochasticEvolution (K m) ρ = ρ)
+    (f : Fin n → ℝ) (m : ℕ) :
+    (∑ j, ρ.population j *
+      finiteStochasticKernelNonautonomousBackwardIterate K m f j) =
+    ∑ j, ρ.population j * f j := by
+  induction m with
+  | zero =>
+      simp [finiteStochasticKernelNonautonomousBackwardIterate]
+  | succ m ih =>
+      calc
+        (∑ j, ρ.population j *
+            finiteStochasticKernelNonautonomousBackwardIterate K (m + 1) f j) =
+          ∑ j, ρ.population j *
+            finiteStochasticKernelNonautonomousBackwardIterate K m f j := by
+              simpa [finiteStochasticKernelNonautonomousBackwardIterate,
+                finiteStochasticKernelBackwardAction] using
+                (finiteStochasticKernel_invariantProbability_observable_expectation_preserved
+                  (K m) ρ (hρ m)
+                  (finiteStochasticKernelNonautonomousBackwardIterate K m f))
+        _ = ∑ j, ρ.population j * f j := ih
+
 end CRPCRD.Omnidirectional
