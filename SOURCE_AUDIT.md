@@ -21299,7 +21299,7 @@ Added `finiteGeneralSelectiveMatrix_eight_stage_finite_event_effect_trace_arbitr
 
 **Duplicate and placement check:** exact-name search found no prior declaration. The theorem is appended inside `namespace CRPCRD`, after the seven-stage trace-duality theorem it extends, and outside all proof blocks and doc-comment gaps. The proof expands the eight finite sums using matrix multiplication and trace linearity, then applies cyclicity of trace to each terminal branch. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `fd21b33`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. No `error/error.md` changes and no GitHub Actions were used.
 
 
 ---
@@ -21313,3 +21313,16 @@ Added `finiteGeneralSelectiveMatrix_nine_stage_finite_event_effect_trace_arbitra
 **Duplicate and placement check:** exact-name inspection found no prior declaration. The theorem is appended inside `namespace CRPCRD`, after the eight-stage trace-duality theorem it extends, and outside all proof blocks and doc-comment gaps. Its proof expands the nine finite sums using matrix multiplication and trace linearity, then applies cyclicity of trace to each terminal branch. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** source implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般POVMの10段階イベント選択出力とHeisenberg効果のトレース双対性 (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_ten_stage_finite_event_effect_trace_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It extends the nine-stage arbitrary-matrix trace-duality identity to ten sequential finite general-POVM instruments: the trace of the ten-stage selective Kraus output equals the trace pairing of the arbitrary input matrix with the ten-stage Heisenberg event effect. This supplies the trace-duality counterpart to the existing ten-stage finite-event composition law.
+
+**Assumptions:** finite coordinate type and ten finite outcome types; ten normalized finite general POVMs with positive effects; arbitrary finite event subsets at all ten stages; and an arbitrary complex matrix input. No positivity, Hermiticity, trace normalization, positive event probability, commutativity, invertibility, or full-rank assumption is imposed. All finite-type instances are explicit because the declaration is outside the ambient section.
+
+**Duplicate and placement check:** exact declaration-name inspection found no prior declaration. The theorem is placed inside `namespace CRPCRD`, after the nine-stage trace-duality theorem it extends, and outside all proof blocks and doc-comment gaps. The proof distributes all ten finite sums, including the newly added tenth stage, then applies cyclicity of trace to each terminal branch. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
