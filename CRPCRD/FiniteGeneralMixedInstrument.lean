@@ -4079,6 +4079,76 @@ theorem finiteGeneralSelectiveMatrix_five_stage_second_outcome_marginal
           rfl
 
 
+/-- The five-stage finite general-POVM selective-matrix marginal
+obtained by forgetting the third measurement outcome while retaining
+the first, second, fourth, and fifth selected outcomes. Summing the
+third-stage Kraus operators inserts that measurement's nonselective
+channel between the retained two-stage prefix and the retained
+two-stage suffix.
+
+**Assumptions:** finite coordinate and outcome types; five normalized
+finite POVMs with positive effects; and an arbitrary finite density
+input. No commutation, invertibility, full-rank, conditional-state
+normalization, or positive-probability assumption is imposed.
+-/
+theorem finiteGeneralSelectiveMatrix_five_stage_third_outcome_marginal
+    {lam : Type*} [Fintype lam] [DecidableEq lam]
+    {mu : Type*} [Fintype mu] [DecidableEq mu]
+    {nu : Type*} [Fintype nu] [DecidableEq nu]
+    {xi : Type*} [Fintype xi] [DecidableEq xi]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι mu)
+    (Q : FiniteGeneralPOVM ι nu)
+    (R : FiniteGeneralPOVM ι xi)
+    (m : mu) (l : lam) (n : nu) (o : xi)
+    (ρ : FiniteGeneralDensityState ι) :
+    (∑ k,
+      (((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
+          finiteGeneralPOVMKraus M k) *
+          (finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus R o)) *
+        ρ.matrix *
+        ((((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
+            finiteGeneralPOVMKraus M k) *
+            (finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus R o))ᴴ)) =
+      (finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
+        (∑ k,
+          finiteGeneralPOVMKraus M k *
+            ((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus R o) *
+              ρ.matrix *
+              (finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus R o)ᴴ) *
+            (finiteGeneralPOVMKraus M k)ᴴ) *
+        (finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l)ᴴ := by
+  classical
+  let A := finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l
+  let B := finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus R o
+  calc
+    (∑ k,
+        ((A * finiteGeneralPOVMKraus M k) * B) * ρ.matrix *
+          ((A * finiteGeneralPOVMKraus M k) * B)ᴴ) =
+      ∑ k, A *
+        (finiteGeneralPOVMKraus M k * (B * ρ.matrix * Bᴴ) *
+          (finiteGeneralPOVMKraus M k)ᴴ) * Aᴴ := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          rw [Matrix.conjTranspose_mul]
+          simp [A, B, Matrix.mul_assoc, Matrix.conjTranspose_mul]
+    _ = A *
+        (∑ k,
+          finiteGeneralPOVMKraus M k * (B * ρ.matrix * Bᴴ) *
+            (finiteGeneralPOVMKraus M k)ᴴ) * Aᴴ := by
+          rw [Matrix.mul_sum, Matrix.sum_mul]
+    _ = (finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
+        (∑ k,
+          finiteGeneralPOVMKraus M k *
+            ((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus R o) *
+              ρ.matrix *
+              (finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus R o)ᴴ) *
+            (finiteGeneralPOVMKraus M k)ᴴ) *
+        (finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l)ᴴ := by
+          rfl
+
+
 /-- The scalar Born-probability marginal for a five-stage finite
 general-POVM experiment obtained by forgetting the second outcome
 while retaining the first, third, fourth, and fifth selected outcomes.
