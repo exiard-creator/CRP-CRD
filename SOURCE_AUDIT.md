@@ -18890,7 +18890,43 @@ and the existing `noncomputable section`, after all referenced
 declarations and outside existing proof blocks. No existing
 definition or theorem statement was changed.
 
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed audit commit
+`f8dfad4`: target module `CRPCRD.FiniteGeneralMixedInstrument`
+exited 0 with zero errors, and the full-repository build succeeded.
+This verifies source commit
+`091f988d5cfc1ebb0e428768664b3431afee3964`. No
+`error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM Lüders channel の異なる測定間の合成則 (2026-12-28)
+
+Added `finiteGeneralPOVMLudersChannel_compose_eq_product_kraus` to
+`CRPCRD/FiniteGeneralMixedInstrument.lean`. It identifies the exact
+sequential composition of two nonselective square-root-Kraus POVM
+channels with a single finite Kraus-sum channel indexed by the
+Cartesian product of their independent outcome spaces. The ordered
+Kraus operators are the products of the later and earlier measurement
+operators; they need not be positive or self-adjoint.
+
+**Assumptions:** finite coordinate and outcome types; two normalized
+finite POVMs with positive effects, encoded by
+`FiniteGeneralPOVM`; and an arbitrary complex input matrix. No
+positivity, Hermiticity, or trace-normalization assumption is imposed
+on the input.
+
+**Duplicate check:** exact-name search for
+`finiteGeneralPOVMLudersChannel_compose_eq_product_kraus` returned
+no match; semantic search found the generic finite Kraus-channel
+composition law but no specialization connecting two general-POVM
+Lüders channels with distinct outcome spaces. The theorem is appended
+inside `namespace CRPCRD` and the existing `noncomputable section`,
+after the channel definition and all referenced composition results,
+outside existing proof blocks. All additional finite type assumptions
+are explicit. No existing definition or theorem statement was changed.
+
 **UNVERIFIED:** source commit
-`091f988d5cfc1ebb0e428768664b3431afee3964` is pushed to `main`.
+`5d4073a8c54eb73e142fc862e056f967b27e5f6a` is pushed to `main`.
 Muse Lean 4.19.0 target-module and full-repository builds are pending.
 No `error/error.md` changes and no GitHub Actions were used.
