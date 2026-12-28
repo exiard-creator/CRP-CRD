@@ -19227,8 +19227,47 @@ the referenced Kraus and channel-composition declarations and outside
 all existing proof blocks. No existing definition or theorem
 statement was changed.
 
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed audit
+commit `ee52353`: target module
+`CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors,
+and the full-repository build succeeded. This verifies source commit
+`55086ec9441bf924849d96eb05412c38e52f1766`. No
+`error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM の条件付き状態を介した二段階選択枝の確率重み再構成 (2026-12-28)
+
+Added
+`finiteGeneralSelectiveMatrix_conditional_two_stage_scaled`
+to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It proves that
+weighting the second selective branch, evaluated on the normalized
+conditional state after the first outcome, by the first outcome's
+probability reconstructs the joint unnormalized two-stage branch.
+This is the sequential finite Born-update identity and removes the
+intermediate normalization factor exactly.
+
+**Assumptions:** finite coordinate and outcome types; two normalized
+finite POVMs with positive effects; a finite density input; and
+strict positivity of the first selected outcome probability. No
+full-rank or invertibility assumption is imposed on either effect or
+the input state.
+
+**Duplicate check:** exact-name search for
+`finiteGeneralSelectiveMatrix_conditional_two_stage_scaled`
+returned no match. Semantic search found the fixed-outcome two-stage
+Kraus product identity and the one-outcome conditional-density
+rescaling identity, but no theorem combining them to reconstruct the
+sequential branch from the normalized intermediate conditional state.
+The theorem is appended inside `namespace CRPCRD` and the existing
+noncomputable section, after the referenced conditional-density
+rescaling and two-stage selective-composition declarations, outside
+all existing proof blocks. No existing definition or theorem
+statement was changed.
+
 **UNVERIFIED:** source commit
-`55086ec9441bf924849d96eb05412c38e52f1766` is pushed to
+`5e40fb1d692cdbba4b318ca0ad8aaf29116f5cc1` is pushed to
 `main`. Muse Lean 4.19.0 target-module and full-repository builds
 are pending. No `error/error.md` changes and no GitHub Actions were
 used.
