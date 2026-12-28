@@ -19266,8 +19266,49 @@ rescaling and two-stage selective-composition declarations, outside
 all existing proof blocks. No existing definition or theorem
 statement was changed.
 
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit
+`c17951e`: target module `CRPCRD.FiniteGeneralMixedInstrument`
+exited 0 with zero errors, and the full-repository build succeeded.
+This verifies source commit
+`5e40fb1d692cdbba4b318ca0ad8aaf29116f5cc1`. No
+`error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM の二段階逐次 Born 確率の連鎖律 (2026-12-28)
+
+Added
+`finiteGeneralMixedOutcomeProbability_two_stage_chain_rule` to
+`CRPCRD/FiniteGeneralMixedInstrument.lean`. The theorem states that
+the probability of a selected outcome of the first measurement times
+the conditional probability of a selected outcome of the second
+measurement equals the joint probability of the ordered composite
+Kraus branch. It is the scalar sequential Born rule corresponding to
+the previously added matrix-valued conditional branch reconstruction.
+
+**Assumptions:** finite coordinate and outcome types; two normalized
+finite POVMs with positive effects; a finite density input; and
+strict positivity of the first selected outcome probability, which
+is required to define the intermediate conditional state. No
+invertibility or full-rank assumption is imposed on either effect or
+the input state.
+
+**Duplicate check:** exact-name search for
+`finiteGeneralMixedOutcomeProbability_two_stage_chain_rule`
+returned no match. The source already contains the one-step
+probability/trace identity, the two-stage selective Kraus composition
+law, and the matrix-valued conditional two-stage reconstruction, but
+not the corresponding scalar chain rule identifying the product of
+successive conditional probabilities with the joint composite-branch
+Born probability. The theorem is appended inside `namespace CRPCRD`
+and the existing `noncomputable section`, after all referenced
+conditional-state and two-stage composition declarations, outside
+existing proof blocks. No existing definition or theorem statement
+was changed.
+
 **UNVERIFIED:** source commit
-`5e40fb1d692cdbba4b318ca0ad8aaf29116f5cc1` is pushed to
+`a9c45e31c7fef954eb1064d3e191e4b6feee9147` is pushed to
 `main`. Muse Lean 4.19.0 target-module and full-repository builds
 are pending. No `error/error.md` changes and no GitHub Actions were
 used.
