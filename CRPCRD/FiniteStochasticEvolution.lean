@@ -5078,4 +5078,49 @@ theorem finiteStochasticEvolutionNonautonomousIterate_split_adjoint_pairing
     (fun r => K (m + r))
     (finiteStochasticEvolutionNonautonomousIterate K m ρ) f l
 
+
+
+/-- Geometric convergence to a common invariant probability state for
+a nonautonomous finite stochastic evolution. Each time-dependent
+kernel may have its own minorizing vector; the contraction factors
+therefore vary with time, and their product controls convergence to
+the common invariant state.
+
+**Assumptions:** a fixed finite state space; a sequence of finite
+nonnegative column-stochastic kernels; for every time r, a
+nonnegative minorizing vector ν r dominated entrywise by every column
+of K r, with total mass in (0, 1]; a common finite probability state
+μ invariant under every K r; an arbitrary initial finite probability
+state σ; and a finite horizon m. No time-homogeneity, reversibility,
+or irreducibility is assumed. -/
+theorem finiteStochasticEvolutionNonautonomousIterate_l1_geometric_convergence_to_common_invariant_of_time_dependent_common_minorization
+    {n : ℕ} (K : ℕ → FiniteStochasticKernel n)
+    (ν : ℕ → Fin n → ℝ)
+    (hνnonneg : ∀ r i, 0 ≤ ν r i)
+    (hminor : ∀ r i j, ν r i ≤ (K r).weight i j)
+    (hνmass_pos : ∀ r, 0 < ∑ i, ν r i)
+    (hνmass_le_one : ∀ r, ∑ i, ν r i ≤ 1)
+    (μ : FiniteProbabilityState n)
+    (hμ : ∀ r, finiteStochasticEvolution (K r) μ = μ)
+    (σ : FiniteProbabilityState n) (m : ℕ) :
+    (∑ i, |(finiteStochasticEvolutionNonautonomousIterate K m σ).population i -
+        μ.population i|) ≤
+      (∏ r ∈ Finset.range m, (1 - ∑ i, ν r i)) *
+        (∑ j, |σ.population j - μ.population j|) := by
+  have hfixed : ∀ k,
+      finiteStochasticEvolutionNonautonomousIterate K k μ = μ := by
+    intro k
+    induction k with
+    | zero =>
+        rfl
+    | succ k ih =>
+        change finiteStochasticEvolution (K k)
+          (finiteStochasticEvolutionNonautonomousIterate K k μ) = μ
+        rw [ih, hμ k]
+  have hmix :=
+    finiteStochasticEvolutionNonautonomousIterate_l1_pairwise_geometric_contraction_of_time_dependent_common_minorization
+      K ν hνnonneg hminor hνmass_pos hνmass_le_one σ μ m
+  rw [hfixed m] at hmix
+  exact hmix
+
 end CRPCRD.Omnidirectional
