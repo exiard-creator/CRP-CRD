@@ -9015,6 +9015,42 @@ theorem finiteGeneralEventSelectiveMatrix_compl_sum_eq_nonselective
   rw [← hunion, Finset.sum_union hdisj]
 
 
+/-- The joint probability of two sequential finite measurement events
+is unchanged when the second event's Kraus branches are first
+coarse-grained inside each retained first-event branch. This is the
+scalar probability law corresponding to the operator-valued
+two-stage finite-event composition identity.
+
+**Assumptions:** finite coordinate and outcome types; two normalized
+finite POVMs with positive effects; an arbitrary finite density input;
+and arbitrary finite outcome events at both stages. No positivity of
+the event probabilities, commutativity, invertibility, or full-rank
+assumption is required. -/
+theorem finiteGeneralMixedOutcomeProbability_two_stage_finite_event_compose
+    {lam : Type*} [Fintype lam] [DecidableEq lam]
+    (M : FiniteGeneralPOVM ι κ) (N : FiniteGeneralPOVM ι lam)
+    (S : Finset κ) (T : Finset lam)
+    (ρ : FiniteGeneralDensityState ι) :
+    (∑ k in S, ∑ l in T,
+      (Matrix.trace
+        ((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+          ρ.matrix *
+          ((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l)ᴴ))).re) =
+      (Matrix.trace
+        (∑ k in S,
+          finiteGeneralPOVMKraus M k *
+            (∑ l in T,
+              finiteGeneralPOVMKraus N l * ρ.matrix *
+                (finiteGeneralPOVMKraus N l)ᴴ) *
+            (finiteGeneralPOVMKraus M k)ᴴ)).re := by
+  have hmatrix :=
+    finiteGeneralSelectiveMatrix_two_stage_finite_event_compose
+      (M := M) (N := N) (S := S) (T := T) (A := ρ.matrix)
+  have htrace := congrArg Matrix.trace hmatrix
+  have hreal := congrArg Complex.re htrace
+  simpa only [Matrix.trace_sum, Complex.re_sum] using hreal
+
+
 end
 
 
