@@ -1,3 +1,15 @@
+## 4段階有限一般 POVM Lüders channel の合成・Kraus 平坦化則 (2026-12-28)
+
+Added `finiteGeneralPOVMLudersChannel_four_stage_compose_eq_product_kraus` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It flattens four sequential finite general-POVM Lüders channels into one finite Kraus-sum channel indexed by `κ × (lam × (nu × xi))`, with the ordered product of the four POVM square-root Kraus operators.
+
+**Assumptions:** finite coordinate and four finite outcome types; four normalized finite POVMs with positive effects (the `FiniteGeneralPOVM` structure); arbitrary complex input matrix. No positivity, Hermiticity, or trace-one assumption is imposed on the input.
+
+**Duplicate check:** exact-name search found no four-stage POVM composition declaration. The source had two-stage and three-stage POVM composition laws and a four-stage arbitrary-Kraus flattening law, but no four-stage POVM-specialized result. The new theorem is placed after its three-stage predecessor and after the referenced four-stage arbitrary-Kraus theorem, inside `namespace CRPCRD` and the existing noncomputable section, outside all proof blocks. It reduces directly to the existing arbitrary-Kraus four-stage theorem. No existing declaration or theorem statement was changed.
+
+**UNVERIFIED:** implementation commit `11876b76a2b9cd8db2c2a34deffe036e15ae8e9c` is pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 5段階・異なる有限結果型を持つ任意 Kraus channel の合成・平坦化則 (2026-12-28)
 
 Added `finiteProjectiveLudersChannel_five_stage_compose_eq_product_family` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. The theorem flattens five successive finite Kraus-form Lüders channels into one channel indexed by `κ × (lam × (nu × (xi × omega)))`, preserving chronological operator order as `P k * (Q l * (R n * (S o * T p)))`.
@@ -6,7 +18,7 @@ Added `finiteProjectiveLudersChannel_five_stage_compose_eq_product_family` to `C
 
 **Duplicate check:** exact-name search found no matching five-stage declaration. The current source contains two-stage arbitrary-index, three-stage, and four-stage flattening laws, but no five-stage version. The theorem is placed immediately after the four-stage theorem, inside `namespace CRPCRD` and its existing noncomputable section, after all referenced declarations and outside all proof blocks. It composes the existing distinct-finite-index two-stage identity four times. No existing declaration or theorem statement was changed.
 
-**UNVERIFIED:** implementation commit `354b59a43711d77487603430a52c0e1cccef2925` is pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `b74323bd4105efd8bea5f6d01d0cd7feefc9ea93`: `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. No GitHub Actions were used.
 
 ---
 
