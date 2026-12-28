@@ -9054,6 +9054,36 @@ theorem finiteGeneralEventSelectiveMatrix_compl_sum_eq_nonselective
   rw [← hunion, Finset.sum_union hdisj]
 
 
+/-- The unnormalized selective outputs of a finite measurable partition
+of the outcome space sum to the full nonselective instrument output.
+This extends the two-cell event/complement completeness identity to
+an arbitrary finite family of pairwise-disjoint cells and arbitrary
+complex matrix inputs.
+
+**Assumptions:** a finite coordinate type and finite outcome type;
+one normalized finite general POVM with positive effects, encoded by
+`FiniteGeneralPOVM`; a finite index type with a finite family of
+outcome events; pairwise disjointness of those events; their union
+covers every outcome; and an arbitrary complex input matrix. No
+positivity, Hermiticity, trace normalization, commutativity,
+invertibility, full-rank, or nonzero-cell-probability assumption is
+imposed. -/
+theorem finiteGeneralEventSelectiveMatrix_finite_partition_sum_eq_nonselective_arbitrary_matrix
+    {α : Type*} [DecidableEq α]
+    (M : FiniteGeneralPOVM ι κ)
+    (F : Finset α) (E : α → Finset κ)
+    (A : Matrix ι ι ℂ)
+    (hdisj : ∀ a ∈ F, ∀ b ∈ F, a ≠ b → Disjoint (E a) (E b))
+    (hcover : F.biUnion E = Finset.univ) :
+    (∑ a in F, ∑ k in E a,
+      finiteGeneralPOVMKraus M k * A *
+        (finiteGeneralPOVMKraus M k)ᴴ) =
+      ∑ k, finiteGeneralPOVMKraus M k * A *
+        (finiteGeneralPOVMKraus M k)ᴴ := by
+  classical
+  rw [← Finset.sum_biUnion hdisj, hcover]
+
+
 /-- The joint probability of two sequential finite measurement events
 is unchanged when the second event's Kraus branches are first
 coarse-grained inside each retained first-event branch. This is the
