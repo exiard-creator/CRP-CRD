@@ -10221,6 +10221,92 @@ theorem finiteGeneralSelectiveMatrix_eight_stage_finite_event_compose
   rw [Matrix.conjTranspose_mul]
   simp [Matrix.mul_assoc]
 
+
+/-- The nine-stage selective Kraus sum over arbitrary finite events
+is equal to the nested composition of the nine coarse-grained finite
+instrument maps, with chronological Kraus-product order preserved.
+
+**Assumptions:** finite coordinate type and nine finite outcome types;
+nine normalized finite general POVMs with positive effects; arbitrary
+finite event subsets at all nine stages; and an arbitrary complex input
+matrix. No positivity, Hermiticity, trace normalization, positive event
+probability, commutativity, invertibility, or full-rank assumption is
+imposed. -/
+theorem finiteGeneralSelectiveMatrix_nine_stage_finite_event_compose
+    {lam : Type*}
+    [Fintype lam] [DecidableEq lam]
+    {mu : Type*}
+    [Fintype mu] [DecidableEq mu]
+    {nu : Type*}
+    [Fintype nu] [DecidableEq nu]
+    {xi : Type*}
+    [Fintype xi] [DecidableEq xi]
+    {om : Type*}
+    [Fintype om] [DecidableEq om]
+    {pi : Type*}
+    [Fintype pi] [DecidableEq pi]
+    {rho : Type*}
+    [Fintype rho] [DecidableEq rho]
+    {sigma : Type*}
+    [Fintype sigma] [DecidableEq sigma]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι mu)
+    (Q : FiniteGeneralPOVM ι nu)
+    (R : FiniteGeneralPOVM ι xi)
+    (L : FiniteGeneralPOVM ι om)
+    (O : FiniteGeneralPOVM ι pi)
+    (B : FiniteGeneralPOVM ι rho)
+    (C : FiniteGeneralPOVM ι sigma)
+    (S : Finset κ)
+    (T : Finset lam)
+    (U : Finset mu)
+    (V : Finset nu)
+    (W : Finset xi)
+    (X : Finset om)
+    (Y : Finset pi)
+    (Z : Finset rho)
+    (H : Finset sigma)
+    (A : Matrix ι ι ℂ) :
+    (∑ k in S, ∑ l in T, ∑ m in U, ∑ n in V, ∑ o in W, ∑ p in X, ∑ q in Y, ∑ r in Z, ∑ s in H, ((((((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus L p) * finiteGeneralPOVMKraus O q) * finiteGeneralPOVMKraus B r) * finiteGeneralPOVMKraus C s) * A * (((((((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus L p) * finiteGeneralPOVMKraus O q) * finiteGeneralPOVMKraus B r) * finiteGeneralPOVMKraus C s))ᴴ) =
+      ∑ k in S, finiteGeneralPOVMKraus M k * (∑ l in T, finiteGeneralPOVMKraus N l * (∑ m in U, finiteGeneralPOVMKraus P m * (∑ n in V, finiteGeneralPOVMKraus Q n * (∑ o in W, finiteGeneralPOVMKraus R o * (∑ p in X, finiteGeneralPOVMKraus L p * (∑ q in Y, finiteGeneralPOVMKraus O q * (∑ r in Z, finiteGeneralPOVMKraus B r * (∑ s in H, finiteGeneralPOVMKraus C s * A * (finiteGeneralPOVMKraus C s)ᴴ) * (finiteGeneralPOVMKraus B r)ᴴ) * (finiteGeneralPOVMKraus O q)ᴴ) * (finiteGeneralPOVMKraus L p)ᴴ) * (finiteGeneralPOVMKraus R o)ᴴ) * (finiteGeneralPOVMKraus Q n)ᴴ) * (finiteGeneralPOVMKraus P m)ᴴ) * (finiteGeneralPOVMKraus N l)ᴴ) * (finiteGeneralPOVMKraus M k)ᴴ := by
+  classical
+  apply Finset.sum_congr rfl
+  intro k hk
+  rw [Matrix.mul_sum, Matrix.sum_mul]
+  
+  apply Finset.sum_congr rfl
+  intro l hl
+  rw [Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul]
+  
+  apply Finset.sum_congr rfl
+  intro m hm
+  rw [Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul]
+  
+  apply Finset.sum_congr rfl
+  intro n hn
+  rw [Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul]
+  
+  apply Finset.sum_congr rfl
+  intro o ho
+  rw [Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul]
+  
+  apply Finset.sum_congr rfl
+  intro p hp
+  rw [Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul]
+  
+  apply Finset.sum_congr rfl
+  intro q hq
+  rw [Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul]
+  
+  apply Finset.sum_congr rfl
+  intro r hr
+  rw [Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul]
+  apply Finset.sum_congr rfl
+  intro s hs
+  rw [Matrix.conjTranspose_mul]
+  simp [Matrix.mul_assoc]
+
 end
 
 
