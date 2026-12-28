@@ -8670,7 +8670,8 @@ theorem finiteGeneralPOVM_eventEffect_compl_posSemidef
   have hsum :
       (∑ k in S, M.effects k) +
         (∑ k in Sᶜ, M.effects k) = 1 := by
-    rw [← hunion, Finset.sum_union hdisj, M.normalized]
+    rw [← Finset.sum_union hdisj, hunion]
+    exact M.normalized
   have hcompl :
       1 - (∑ k in S, M.effects k) =
         ∑ k in Sᶜ, M.effects k := by
