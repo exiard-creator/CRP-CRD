@@ -9929,6 +9929,26 @@ theorem finiteGeneralPOVM_eventEffect_mono
   rw [hdiff]
   exact finiteGeneralPOVM_eventEffect_posSemidef M (T \ S)
 
+
+/-- The coarse-grained effect of a union and that of the intersection
+satisfy the finite inclusion-exclusion identity. Unlike disjoint-union
+additivity, this law applies to arbitrary overlapping outcome events.
+
+**Assumptions:** finite coordinate and outcome types; one normalized
+finite general POVM with positive effects; and arbitrary finite events
+S and T. No disjointness, state, probability, commutativity,
+invertibility, or full-rank assumption is required. -/
+theorem finiteGeneralPOVM_eventEffect_inclusion_exclusion
+    (M : FiniteGeneralPOVM ι κ)
+    (S T : Finset κ) :
+    (∑ k in S ∪ T, M.effects k) +
+        (∑ k in S ∩ T, M.effects k) =
+      (∑ k in S, M.effects k) +
+        (∑ k in T, M.effects k) := by
+  classical
+  simpa using
+    (Finset.sum_union_inter (s := S) (t := T) (f := M.effects))
+
 end
 
 
