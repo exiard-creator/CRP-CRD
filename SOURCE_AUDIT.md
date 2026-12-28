@@ -19393,3 +19393,16 @@ statement was changed.
 `main`. Muse Lean 4.19.0 target-module and full-repository builds
 are pending. No `error/error.md` changes and no GitHub Actions were
 used.
+
+
+---
+
+## 有限 general-POVM 逐次測定の第二 outcome に関する選択行列 marginal law (2026-12-28)
+
+Added `finiteGeneralSelectiveMatrix_two_stage_second_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the ordered two-stage selective matrices over every second-measurement outcome yields the first selected branch applied to the nonselective output of the second measurement. This is the complementary marginal to the existing theorem that sums over first-measurement outcomes while fixing the second outcome; it explicitly retains the second measurement's state disturbance.
+
+**Assumptions:** finite coordinate and outcome types; two normalized finite POVMs with positive effects; and an arbitrary finite density input. No conditional-state positivity premise is needed because the theorem concerns unnormalized branches. No invertibility, full-rank, or commutation assumption is imposed.
+
+**Duplicate check:** exact-name GitHub code search for `finiteGeneralSelectiveMatrix_two_stage_second_outcome_marginal` returned no matches. Inspection of the complete current module found the complementary first-outcome marginal `finiteGeneralSelectiveMatrix_two_stage_marginal`, the fixed-outcome two-stage product-Kraus identity, and the single-measurement nonselective definition, but no theorem summing the two-stage matrix branches over the second outcome. The declaration is placed inside `namespace CRPCRD` and the existing `noncomputable section`, immediately after the first-outcome matrix marginal and outside all existing proof blocks. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source commit `3d51f916610625618e4d6a48a0fa92956a05f31b` is pushed to `main`. Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
