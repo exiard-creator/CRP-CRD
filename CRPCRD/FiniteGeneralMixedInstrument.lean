@@ -1269,6 +1269,8 @@ theorem finiteProjectiveLudersChannel_four_stage_compose_eq_product_family
             (Q k_lno.2.1 *
               (R k_lno.2.2.1 * S k_lno.2.2.2))) A := by
   rw [finiteProjectiveLudersChannel_compose_eq_product_family_distinct_indices
+    (P := R) (Q := S) (A := A)]
+  rw [finiteProjectiveLudersChannel_compose_eq_product_family_distinct_indices
     (P := Q)
     (Q := fun no : nu × xi => R no.1 * S no.2)
     (A := A)]
