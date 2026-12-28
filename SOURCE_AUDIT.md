@@ -20607,7 +20607,7 @@ Added `finiteGeneralMixedOutcomeProbability_nine_stage_second_outcome_marginal` 
 
 **Duplicate and placement check:** exact declaration-name inspection found no nine-stage second-outcome scalar probability marginal. The proof applies the real trace to the immediately preceding second-outcome selective-matrix theorem, using finite trace and real-part linearity. It is placed after the referenced matrix theorem and before the ninth-outcome theorem's doc comment, inside `namespace CRPCRD` and the existing `noncomputable section`, outside all proof blocks. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `6119c82`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_nine_stage_second_outcome_marginal` in source commit `a127a8648e78142f2e0bb2b5f427c4ccd312d9b9`. No `error/error.md` changes and no GitHub Actions were used. No `error/error.md` changes and no GitHub Actions were used.
 
 
 ---
