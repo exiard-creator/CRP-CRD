@@ -1,3 +1,15 @@
+## 有限一般 POVM 十一段階逐次測定の第二結果選択行列周辺化 (2026-12-28)
+
+Added `finiteGeneralSelectiveMatrix_eleven_stage_second_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing over the second measurement outcome inserts the second POVM's nonselective Kraus channel between the retained first-stage Kraus operator and the selected nine-stage suffix. The identity is at the unnormalized matrix level and retains the disturbance of the unobserved measurement.
+
+**Assumptions:** finite coordinate type and eleven finite outcome types; eleven normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection found no eleven-stage second-outcome selective-matrix marginal. The module contains the corresponding eight-stage second-outcome marginal and the eleven-stage first- and eleventh-outcome marginals. The new theorem is placed after all eleven-stage declarations and before the six-stage declarations, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. Its proof factors each branch into the retained first Kraus operator, the summed second Kraus operator, and the fixed nine-stage suffix, then distributes finite sums through matrix multiplication. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限一般 POVM 十一段階逐次測定の第十一結果選択行列周辺化 (2026-12-28)
 
 Added `finiteGeneralSelectiveMatrix_eleven_stage_eleventh_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the unnormalized eleven-stage selective matrices over the eleventh outcome inserts the eleventh POVM's nonselective Kraus channel after the retained ten-stage selected Kraus prefix. The equality preserves the disturbance of the unobserved final measurement at matrix level.
