@@ -8319,6 +8319,69 @@ theorem finiteGeneralSelectiveMatrix_ten_stage_tenth_outcome_marginal
             rw [Matrix.mul_sum, Matrix.sum_mul]
 
 
+/-- For any complex input matrix, summing the ten-stage selective Kraus
+outputs over the tenth outcome applies the final POVM's nonselective
+Kraus channel, surrounded by the retained nine-stage Kraus prefix.
+This is the arbitrary-input-matrix extension of the density-state
+marginal identity.
+
+**Assumptions:** finite coordinate type and ten finite outcome types;
+ten normalized finite POVMs with positive effects; and an arbitrary
+complex input matrix. No positivity, Hermiticity, trace normalization,
+commutation, invertibility, or full-rank assumption is imposed.
+-/
+theorem finiteGeneralSelectiveMatrix_ten_stage_tenth_outcome_marginal_arbitrary_matrix
+    {lam nu xi omega tau upsilon phi chi psi : Type*}
+    [Fintype lam] [DecidableEq lam]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    [Fintype omega] [DecidableEq omega]
+    [Fintype tau] [DecidableEq tau]
+    [Fintype upsilon] [DecidableEq upsilon]
+    [Fintype phi] [DecidableEq phi]
+    [Fintype chi] [DecidableEq chi]
+    [Fintype psi] [DecidableEq psi]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι nu)
+    (Q : FiniteGeneralPOVM ι xi)
+    (R : FiniteGeneralPOVM ι omega)
+    (S : FiniteGeneralPOVM ι tau)
+    (T : FiniteGeneralPOVM ι upsilon)
+    (U : FiniteGeneralPOVM ι phi)
+    (V : FiniteGeneralPOVM ι chi)
+    (W : FiniteGeneralPOVM ι psi)
+    (k : κ) (l : lam) (m : nu) (n : xi)
+    (o : omega) (p : tau) (q : upsilon) (r : phi) (s : chi)
+    (A : Matrix ι ι ℂ) :
+    let A := ((((((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p) * finiteGeneralPOVMKraus T q) * finiteGeneralPOVMKraus U r) * finiteGeneralPOVMKraus V s);
+    (∑ t,
+      ((A * finiteGeneralPOVMKraus W t) * A) *
+        (A * finiteGeneralPOVMKraus W t)ᴴ) =
+      A *
+        (∑ t,
+          finiteGeneralPOVMKraus W t * A *
+            (finiteGeneralPOVMKraus W t)ᴴ) *
+        Aᴴ := by
+  classical
+  let A := ((((((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p) * finiteGeneralPOVMKraus T q) * finiteGeneralPOVMKraus U r) * finiteGeneralPOVMKraus V s)
+  calc
+    (∑ t,
+      ((A * finiteGeneralPOVMKraus W t) * A) *
+        (A * finiteGeneralPOVMKraus W t)ᴴ) =
+      ∑ t, A *
+        (finiteGeneralPOVMKraus W t * A *
+          (finiteGeneralPOVMKraus W t)ᴴ) * Aᴴ := by
+            apply Finset.sum_congr rfl
+            intro t ht
+            rw [Matrix.conjTranspose_mul]
+            simp [A, Matrix.mul_assoc, Matrix.conjTranspose_mul]
+    _ = A *
+        (∑ t, finiteGeneralPOVMKraus W t * A *
+          (finiteGeneralPOVMKraus W t)ᴴ) * Aᴴ := by
+            rw [Matrix.mul_sum, Matrix.sum_mul]
+
+
 /-- The scalar Born-probability marginal for the tenth outcome of a
 ten-stage finite general-POVM experiment. Summing the joint probabilities
 over all tenth-stage results gives the real trace probability obtained by
