@@ -1,3 +1,40 @@
+
+---
+
+## 非自律有限確率発展の forward state / backward observable 双対性 (2026-12-28)
+
+Added
+\`finiteStochasticKernelNonautonomousBackwardAdjointIterate\` and
+\`finiteStochasticKernelNonautonomous_forward_backward_adjoint_pairing\`
+to \`CRPCRD/FiniteStochasticEvolution.lean\`. The theorem gives an
+exact finite-horizon pairing identity between the forward evolution
+of an initial probability state and the reverse-ordered adjoint
+evolution of an arbitrary observable. The reverse operator order is
+essential: it is the finite-dimensional adjoint of the chronological
+forward composition.
+
+**Assumptions:** a sequence of finite nonnegative column-stochastic
+kernels on one fixed finite state space; an arbitrary initial finite
+probability state; an arbitrary real observable; and a finite natural
+horizon. No invariant state, detailed balance, reversibility,
+irreducibility, or time-homogeneity is assumed.
+
+**Duplicate check:** exact-name searches for
+\`finiteStochasticKernelNonautonomousBackwardAdjointIterate\` and
+\`finiteStochasticKernelNonautonomous_forward_backward_adjoint_pairing\`
+returned no matches. Semantic search found the separate forward
+nonautonomous iterate and backward observable action, but no
+finite-horizon pairing theorem connecting them with the required
+reverse composition order. The helper definition and theorem are
+appended inside \`namespace CRPCRD.Omnidirectional\`, after all
+referenced forward and backward evolution declarations and outside
+existing proof blocks. All finite types and assumptions are explicit.
+No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source commit
+\`6b08ad236a636cf9809b729a1548b1720ac0fb0b\` is pushed to \`main\`.
+Muse Lean 4.19.0 target-module and full-repository builds are pending.
+No \`error/error.md\` changes and no GitHub Actions were used.
 ## 非自律有限確率発展の有限時間分割・再結合則 (2026-12-28)
 
 Added
@@ -25,10 +62,12 @@ nonautonomous iterate definition and all referenced declarations,
 outside existing proof blocks. No existing definition or theorem
 statement was changed.
 
-**UNVERIFIED:** source commit \`82472543fe4742391153469ba3de9a2171da2b88\`
-is pushed to \`main\`. Muse Lean 4.19.0 target-module and
-full-repository builds are pending. No \`error/error.md\` changes
-and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit
+\`79b36be8cc7ff7d31f9f309259ee2e2f033aa7a3\`: target module
+\`CRPCRD.FiniteStochasticEvolution\` exited 0 with zero errors, and
+the full-repository build succeeded. The verified source is
+\`82472543fe4742391153469ba3de9a2171da2b88\`. No
+\`error/error.md\` changes and no GitHub Actions were used.
 
 ---
 
