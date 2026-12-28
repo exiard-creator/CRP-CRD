@@ -6323,27 +6323,39 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_two_graph_pairing
             G.kappa i j * (y i - y j) * (x i - x j)) =
         (1 / 2 : ℝ) *
           ((∑ i, ∑ j,
-              G.kappa i j * (x i - x j) * (y i - y j)) -
+              W.kappa i j * (x i - x j) * (y i - y j)) +
             ∑ i, ∑ j,
-              W.kappa i j * (x i - x j) * (y i - y j)) := by
-                congr 1
-                apply Finset.sum_congr rfl
-                intro i hi
-                apply Finset.sum_congr rfl
-                intro j hj
-                ring
+              (G.kappa i j - W.kappa i j) *
+                (x i - x j) * (y i - y j)) := by
+                  congr 1
+                  calc
+                    (∑ i, ∑ j,
+                        G.kappa i j * (y i - y j) * (x i - x j)) =
+                      ∑ i, ∑ j,
+                        (W.kappa i j * (x i - x j) * (y i - y j) +
+                          (G.kappa i j - W.kappa i j) *
+                            (x i - x j) * (y i - y j)) := by
+                              apply Finset.sum_congr rfl
+                              intro i hi
+                              apply Finset.sum_congr rfl
+                              intro j hj
+                              ring
+                    _ = (∑ i, ∑ j,
+                          W.kappa i j * (x i - x j) * (y i - y j)) +
+                          ∑ i, ∑ j,
+                            (G.kappa i j - W.kappa i j) *
+                              (x i - x j) * (y i - y j) := by
+                                rw [Finset.sum_add_distrib,
+                                  Finset.sum_add_distrib]
       _ = (1 / 2 : ℝ) *
-          (∑ i, ∑ j,
-            (G.kappa i j - W.kappa i j) *
-              (x i - x j) * (y i - y j)) := by
-                congr 1
-                rw [← Finset.sum_sub_distrib]
-                apply Finset.sum_congr rfl
-                intro i hi
-                rw [← Finset.sum_sub_distrib]
-                apply Finset.sum_congr rfl
-                intro j hj
-                ring
+            (∑ i, ∑ j,
+              W.kappa i j * (x i - x j) * (y i - y j)) +
+          (1 / 2 : ℝ) *
+            (∑ i, ∑ j,
+              (G.kappa i j - W.kappa i j) *
+                (x i - x j) * (y i - y j)) := by
+                  rw [mul_add]
+
   have hleft :
       (∑ i, y i *
         (c * x i +
