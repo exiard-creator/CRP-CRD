@@ -20368,4 +20368,17 @@ Added `finiteGeneralSelectiveMatrix_eight_stage_eighth_outcome_marginal` to `CRP
 
 **Duplicate and placement check:** exact-name inspection found no eight-stage eighth-outcome selective-matrix marginal or eighth-outcome marginal declaration. The proof factors each branch into the seven-stage prefix and final Kraus operator, then distributes the finite sum through matrix multiplication. The theorem is placed after all referenced declarations, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `ac9191e`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the theorem in source commit `c3aaa05bdb2e4c33c27db2ff83268b445d4e4234`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 八段階逐次測定の第八結果スカラー確率周辺化 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_eight_stage_eighth_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the joint Born probabilities over every eighth-stage result equals the real trace of the retained seven-stage Kraus prefix surrounding the eighth POVM's nonselective Kraus channel. This is the scalar probability identity corresponding to the eighth-outcome selective-matrix marginal.
+
+**Assumptions:** finite coordinate type and eight finite outcome types; eight normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection found no eight-stage eighth-outcome scalar marginal. The proof takes the real trace of the eighth-outcome matrix marginal and uses finite trace linearity. The theorem is placed immediately after the referenced matrix theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
 **UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
