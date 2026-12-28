@@ -1,4 +1,17 @@
 
+## 6段階有限一般 POVM の第3結果選択行列周辺化則 (2026-12-28)
+
+Added `finiteGeneralSelectiveMatrix_six_stage_third_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing over the third outcome inserts that POVM's nonselective Kraus operation between the retained first-two-stage Kraus prefix and the retained final-three-stage suffix. The identity keeps the unnormalized state update and is an interior-outcome marginal, not another endpoint marginal.
+
+**Assumptions:** finite coordinate and six finite outcome types; six normalized finite POVMs with positive effects; and an arbitrary finite density input. No conditional-state normalization, positive-probability, commutation, invertibility, or full-rank assumption is imposed.
+
+**Duplicate check:** exact-name GitHub code search returned no match. Inspection of the complete target module found six-stage first- and last-outcome selective-matrix marginals, but no third-outcome marginal. The theorem is placed after the six-stage first-outcome matrix theorem, inside `namespace CRPCRD` and the existing noncomputable section, outside proof blocks. The proof factors the Kraus product into a two-stage prefix, the summed third-stage Kraus operator, and a three-stage suffix, then distributes the finite sum through matrix multiplication. No existing theorem statement or definition was changed.
+
+**UNVERIFIED:** implementation commit `de4268ba1dec8ca0b32ea7eda33d743f4d98f046` is pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
+
 ## 6段階有限一般 POVM の初回結果スカラー確率周辺化則 (2026-12-28)
 
 Added `finiteGeneralMixedOutcomeProbability_six_stage_first_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the six-stage joint Born probabilities over the first outcome equals the trace probability of the retained five-stage branch after the first POVM's nonselective Kraus action. This is the scalar-probability counterpart of the six-stage first-outcome selective-matrix marginal theorem.
@@ -7,7 +20,7 @@ Added `finiteGeneralMixedOutcomeProbability_six_stage_first_outcome_marginal` to
 
 **Duplicate check:** exact-name GitHub code search returned no match. Source inspection found the six-stage first-outcome matrix marginal but no corresponding scalar Born-probability marginal. The theorem is placed after the referenced matrix theorem, inside `namespace CRPCRD` and the existing noncomputable section, outside proof blocks. Its proof transfers the matrix identity through trace and real part using finite trace/re summation. No existing theorem statement or definition was changed.
 
-**UNVERIFIED:** implementation commit `c5326ab2816df059c35924cc95673c7c9efb11d4` is pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `b40c95e`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the six-stage first-outcome scalar Born-probability marginal theorem. No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
