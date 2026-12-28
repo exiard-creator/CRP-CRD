@@ -20646,4 +20646,17 @@ Added `finiteGeneralSelectiveMatrix_nine_stage_first_two_outcomes_joint_marginal
 
 **Duplicate and placement check:** exact-name source inspection found no declaration with this name. The proof applies the existing nine-stage second-outcome matrix marginal separately for each fixed first outcome, then sums the resulting identities over the first outcome. It is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `8379eaa`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the joint matrix marginal. No `error/error.md` changes and no GitHub Actions were used. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 九段階逐次測定の最初の二結果の同時スカラー確率周辺化 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_nine_stage_first_two_outcomes_joint_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the real joint Born probabilities over both initial outcomes equals the sum over the first outcome of the real trace after the second POVM's nonselective Kraus channel. This is the scalar counterpart of the joint first-two-outcome selective-matrix composition law.
+
+**Assumptions:** finite coordinate type and nine finite outcome types; nine normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection found no prior declaration. For each fixed first outcome, the proof applies the existing nine-stage second-outcome scalar marginal and then sums those equalities over the first outcome. The theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after the referenced scalar theorem and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
 **UNVERIFIED:** implementation and this audit entry are pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
