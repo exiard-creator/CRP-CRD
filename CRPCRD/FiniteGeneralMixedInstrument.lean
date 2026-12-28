@@ -1942,6 +1942,102 @@ finite density input. No conditional-state normalization,
 positive-probability, commutation, invertibility, or full-rank
 assumption is imposed.
 -/
+/-- The six-stage finite general-POVM selective-matrix marginal
+obtained by forgetting the third measurement outcome while retaining
+the first, second, fourth, fifth, and sixth selected outcomes. Summing
+the third-stage Kraus operators inserts that measurement's
+nonselective operation between the retained two-stage prefix and
+three-stage suffix.
+
+**Assumptions:** finite coordinate and six finite outcome types; six
+normalized finite POVMs with positive effects; and an arbitrary
+finite density input. No conditional-state normalization,
+positive-probability, commutation, invertibility, or full-rank
+assumption is imposed.
+-/
+theorem finiteGeneralSelectiveMatrix_six_stage_third_outcome_marginal
+    {lam nu xi omega tau : Type*}
+    [Fintype lam] [DecidableEq lam]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    [Fintype omega] [DecidableEq omega]
+    [Fintype tau] [DecidableEq tau]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι nu)
+    (Q : FiniteGeneralPOVM ι xi)
+    (R : FiniteGeneralPOVM ι omega)
+    (S : FiniteGeneralPOVM ι tau)
+    (k : κ) (l : lam) (n : xi) (o : omega) (p : tau)
+    (ρ : FiniteGeneralDensityState ι) :
+    (∑ m,
+      (((finiteGeneralPOVMKraus M k *
+          finiteGeneralPOVMKraus N l) *
+          finiteGeneralPOVMKraus P m) *
+          ((finiteGeneralPOVMKraus Q n *
+              finiteGeneralPOVMKraus R o) *
+              finiteGeneralPOVMKraus S p)) *
+        ρ.matrix *
+        (((((finiteGeneralPOVMKraus M k *
+              finiteGeneralPOVMKraus N l) *
+              finiteGeneralPOVMKraus P m) *
+              ((finiteGeneralPOVMKraus Q n *
+                  finiteGeneralPOVMKraus R o) *
+                  finiteGeneralPOVMKraus S p)))ᴴ)) =
+      (finiteGeneralPOVMKraus M k *
+        finiteGeneralPOVMKraus N l) *
+        (∑ m,
+          finiteGeneralPOVMKraus P m *
+            (((finiteGeneralPOVMKraus Q n *
+                finiteGeneralPOVMKraus R o) *
+                finiteGeneralPOVMKraus S p) *
+              ρ.matrix *
+              (((finiteGeneralPOVMKraus Q n *
+                  finiteGeneralPOVMKraus R o) *
+                  finiteGeneralPOVMKraus S p)ᴴ)) *
+            (finiteGeneralPOVMKraus P m)ᴴ) *
+        (finiteGeneralPOVMKraus M k *
+          finiteGeneralPOVMKraus N l)ᴴ := by
+  classical
+  let A := finiteGeneralPOVMKraus M k *
+    finiteGeneralPOVMKraus N l
+  let B := (finiteGeneralPOVMKraus Q n *
+    finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p
+  calc
+    (∑ m,
+        ((A * finiteGeneralPOVMKraus P m) * B) * ρ.matrix *
+          ((A * finiteGeneralPOVMKraus P m) * B)ᴴ) =
+      ∑ m, A *
+        (finiteGeneralPOVMKraus P m *
+          (B * ρ.matrix * Bᴴ) *
+          (finiteGeneralPOVMKraus P m)ᴴ) * Aᴴ := by
+            apply Finset.sum_congr rfl
+            intro m hm
+            rw [Matrix.conjTranspose_mul]
+            simp [A, B, Matrix.mul_assoc, Matrix.conjTranspose_mul]
+    _ = A *
+        (∑ m,
+          finiteGeneralPOVMKraus P m *
+            (B * ρ.matrix * Bᴴ) *
+            (finiteGeneralPOVMKraus P m)ᴴ) * Aᴴ := by
+            rw [Matrix.mul_sum, Matrix.sum_mul]
+    _ = (finiteGeneralPOVMKraus M k *
+          finiteGeneralPOVMKraus N l) *
+        (∑ m,
+          finiteGeneralPOVMKraus P m *
+            (((finiteGeneralPOVMKraus Q n *
+                finiteGeneralPOVMKraus R o) *
+                finiteGeneralPOVMKraus S p) *
+              ρ.matrix *
+              (((finiteGeneralPOVMKraus Q n *
+                  finiteGeneralPOVMKraus R o) *
+                  finiteGeneralPOVMKraus S p)ᴴ)) *
+            (finiteGeneralPOVMKraus P m)ᴴ) *
+        (finiteGeneralPOVMKraus M k *
+          finiteGeneralPOVMKraus N l)ᴴ := by
+            rfl
+
+
 theorem finiteGeneralMixedOutcomeProbability_six_stage_first_outcome_marginal
     {lam nu xi omega tau : Type*}
     [Fintype lam] [DecidableEq lam]
