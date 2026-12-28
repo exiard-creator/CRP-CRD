@@ -5051,4 +5051,31 @@ theorem finiteStochasticEvolutionNonautonomousIterate_l1_variable_contraction_pe
       q δ hq_nonneg hq_le_one hδ m
   exact le_trans hmain (add_le_add_left hsum _)
 
+
+/-- The forward evolution over a concatenated nonautonomous horizon,
+paired with a terminal observable, equals the pairing of the
+intermediate-time state with the backward adjoint propagated only
+through the shifted second segment. This is the segment-wise
+forward/backward duality form of the finite-time composition law.
+
+**Assumptions:** a sequence of finite nonnegative column-stochastic
+kernels on one fixed finite state space; an arbitrary initial finite
+probability state; an arbitrary real terminal observable; and two
+finite natural-number time horizons. No invariant state,
+reversibility, irreducibility, or time-homogeneity is assumed. -/
+theorem finiteStochasticEvolutionNonautonomousIterate_split_adjoint_pairing
+    {n : ℕ} (K : ℕ → FiniteStochasticKernel n)
+    (ρ : FiniteProbabilityState n) (f : Fin n → ℝ) (m l : ℕ) :
+    (∑ i,
+      (finiteStochasticEvolutionNonautonomousIterate K (m + l) ρ).population i *
+        f i) =
+      ∑ j,
+        (finiteStochasticEvolutionNonautonomousIterate K m ρ).population j *
+          finiteStochasticKernelNonautonomousBackwardAdjointIterate
+            (fun r => K (m + r)) l f j := by
+  rw [finiteStochasticEvolutionNonautonomousIterate_split]
+  exact finiteStochasticKernelNonautonomous_forward_backward_adjoint_pairing
+    (fun r => K (m + r))
+    (finiteStochasticEvolutionNonautonomousIterate K m ρ) f l
+
 end CRPCRD.Omnidirectional
