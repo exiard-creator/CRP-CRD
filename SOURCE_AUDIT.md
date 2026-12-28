@@ -20035,3 +20035,16 @@ Added `finiteGeneralSelectiveMatrix_five_stage_second_outcome_marginal` to `CRPC
 **Duplicate check:** exact-name search and inspection of all declarations in `FiniteGeneralMixedInstrument.lean` found no five-stage second-outcome selective-matrix marginal. The module contained four-stage second-outcome and five-stage first-/last-outcome marginals, but no theorem combining five stages with an interior second-outcome sum. The declaration is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced finite-POVM definitions and existing marginal declarations, outside all proof blocks. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** implementation is pushed to `main` in source commit `24dbdcea831475254eaa0686dc087046c9545a36`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 五段階逐次測定の第三結果確率周辺化 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_five_stage_third_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the five-stage joint Born probabilities over the third measurement outcome gives the scalar probability of the retained first, second, fourth, and fifth outcomes, with the third measurement's nonselective Kraus channel inserted between the retained two-stage prefix and suffix. This is the scalar probability counterpart of the existing `finiteGeneralSelectiveMatrix_five_stage_third_outcome_marginal`.
+
+**Assumptions:** finite coordinate and five finite outcome types; five normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate check:** exact-name inspection of `FiniteGeneralMixedInstrument.lean` found no existing scalar five-stage third-outcome marginal. The corresponding five-stage selective-matrix marginal already existed. The scalar theorem is placed immediately after that referenced matrix theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, outside all existing proof blocks and doc-comment gaps. It uses the trace-sum identity and the matrix marginal theorem; no existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main` in source commit `f1417b328243705ca08e0c4c09480e5da159fbc7`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
