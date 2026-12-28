@@ -21270,6 +21270,6 @@ Added `finiteGeneralPOVM_eventEffect_sdiff_eq` to `CRPCRD/FiniteGeneralMixedInst
 
 **Assumptions:** finite coordinate and outcome types; a normalized finite general POVM with positive effects; and finite events `S ⊆ T`. No input state, probability, commutativity, invertibility, or full-rank assumption is required.
 
-**Duplicate and placement check:** exact declaration-name search found no existing theorem. The proof decomposes `T` into the disjoint union `S ∪ (T \\ S)`, applies finite-sum union, and rearranges the matrix equality. It is placed inside `namespace CRPCRD` and the existing `noncomputable section`, immediately before the already-defined event-effect inclusion-exclusion theorem, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+**Duplicate and placement check:** exact declaration-name search found no existing theorem. The proof decomposes `T` into the disjoint union `S ∪ (T \\ S)`, applies finite-sum union, and rearranges the matrix equality. It is placed inside `namespace CRPCRD` and the existing `noncomputable section`, immediately after the completed event-effect inclusion-exclusion theorem, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
