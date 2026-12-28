@@ -20200,3 +20200,16 @@ Added `finiteGeneralSelectiveMatrix_eight_stage_first_outcome_marginal` to `CRPC
 **Duplicate and placement check:** the current source contained the eight-stage last-outcome matrix and scalar marginals, but no eight-stage first-outcome matrix marginal. The new theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside existing proofs and doc-comment gaps. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** source implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 八段階逐次測定の初回結果スカラー確率周辺化 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_eight_stage_first_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Taking the real trace of the eight-stage first-outcome selective-matrix marginal yields the scalar Born-probability marginal: summing over the unobserved initial outcome is equivalent to retaining the first measurement's nonselective Kraus operation around the selected seven-stage branch.
+
+**Assumptions:** finite coordinate type and eight finite outcome types; eight normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** the source had the eight-stage first-outcome matrix marginal but no corresponding scalar probability marginal. The theorem is appended inside `namespace CRPCRD` and the existing noncomputable section, immediately after all referenced declarations and outside existing proof blocks and doc-comment gaps. Its proof applies the trace-real-part map to the matrix marginal and uses finite trace linearity. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main` in source commit `d606ce45e229b3fcadef08517a3c2aae7884dca0`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
