@@ -8061,7 +8061,7 @@ theorem finiteGeneralMixedOutcomeProbability_nine_stage_third_outcome_marginal
     finiteGeneralPOVMKraus S p) *
     finiteGeneralPOVMKraus T q) *
     finiteGeneralPOVMKraus U r) *
-    finiteGeneralPOVMKraus V s)
+    finiteGeneralPOVMKraus V s))
   calc
     (∑ m,
       (Matrix.trace
