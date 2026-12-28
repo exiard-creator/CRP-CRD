@@ -21181,4 +21181,17 @@ Added `finiteGeneralMixedOutcomeProbability_event_inclusion_exclusion` to `CRPCR
 
 **Duplicate and placement check:** exact-name search found no existing declaration. The proof applies the finite-sum union/intersection identity to the scalar outcome-probability function. It is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation source commit `470840b3e5e2e45bc400bc3f360313e48cef4493` is pushed to `main`. Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `91c57a5`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_event_inclusion_exclusion`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限イベントBorn確率の包含単調性 (2026-12-29)
+
+Added `finiteGeneralMixedOutcomeProbability_mono` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For finite outcome events S ⊆ T, the sum of mixed-state Born probabilities over S is at most the corresponding sum over T. This is the probability-measure monotonicity law and allows added outcomes with zero probability.
+
+**Assumptions:** finite coordinate and outcome types; one normalized finite general POVM with positive effects; a finite density input; and finite events S and T with S ⊆ T. Neither event needs strictly positive probability. No commutativity, invertibility, or full-rank assumption is required.
+
+**Duplicate and placement check:** exact-name search found no existing declaration. The proof applies nonnegativity of each outcome probability to the finite-sum subset inequality. It is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation source commit `a97a34f37e699f29217322970ce9de828fc757a1` is pushed to `main`. Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
