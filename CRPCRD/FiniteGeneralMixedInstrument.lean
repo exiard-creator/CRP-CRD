@@ -8987,6 +8987,34 @@ theorem finiteGeneralEventSelectiveMatrix_trace_eq_effect
           rw [Matrix.mul_sum]
 
 
+/-- The unnormalized selective outputs of any finite event and its
+complement add exactly to the nonselective measurement output. This is
+the operator-level completeness law for coarse-grained instrument
+branches; unlike a decomposition into normalized conditional states,
+it requires no positive-probability assumption for either branch.
+
+**Assumptions:** finite coordinate and outcome types; one normalized
+finite POVM with positive effects; an arbitrary finite density input;
+and an arbitrary finite event. No commutation, invertibility,
+full-rank, or nonzero-event-probability assumption is imposed.
+-/
+theorem finiteGeneralEventSelectiveMatrix_compl_sum_eq_nonselective
+    (M : FiniteGeneralPOVM ι κ)
+    (S : Finset κ)
+    (ρ : FiniteGeneralDensityState ι) :
+    finiteGeneralEventSelectiveMatrix M S ρ +
+      finiteGeneralEventSelectiveMatrix M Sᶜ ρ =
+        finiteGeneralNonselectiveMatrix M ρ := by
+  classical
+  unfold finiteGeneralEventSelectiveMatrix finiteGeneralNonselectiveMatrix
+  have hdisj : Disjoint S Sᶜ := by
+    simp [Finset.disjoint_left]
+  have hunion : S ∪ Sᶜ = (Finset.univ : Finset κ) := by
+    ext k
+    simp
+  rw [← hunion, Finset.sum_union hdisj]
+
+
 end
 
 
