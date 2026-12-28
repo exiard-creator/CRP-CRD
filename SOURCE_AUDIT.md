@@ -1,3 +1,15 @@
+## 有限一般 POVM 六段階逐次測定の第三結果スカラー確率周辺化 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_six_stage_third_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the six-stage joint Born probabilities over the third outcome equals the trace probability of the retained first, second, fourth, fifth, and sixth outcomes, with the third measurement's nonselective Kraus channel inserted between the retained two-stage prefix and two-stage suffix. This is the scalar-probability counterpart of the existing six-stage third-outcome selective-matrix marginal.
+
+**Assumptions:** finite coordinate and six finite outcome types; six normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** exact-name GitHub code search and complete target-module declaration inspection found no six-stage third-outcome scalar marginal. The module already contained the corresponding six-stage third-outcome matrix marginal and six-stage first-/second-outcome scalar marginals. The theorem is placed immediately after the referenced six-stage third-outcome matrix marginal, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. Its proof transfers the matrix marginal through matrix trace and the complex real-part finite sum. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation source commit `a7ac89a824a23d13b31df868da8be42121cd0864` is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限一般 POVM 五段階逐次測定の第三結果選択行列周辺化 (2026-12-28)
 
 Added `finiteGeneralSelectiveMatrix_five_stage_third_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing over the third measurement outcome replaces that selected Kraus factor by the third POVM's nonselective Kraus operation, while retaining the first, second, fourth, and fifth outcomes. The identity explicitly preserves the unnormalized state disturbance between the retained two-stage prefix and two-stage suffix.
