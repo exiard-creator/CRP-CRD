@@ -449,6 +449,39 @@ theorem finiteGeneralConditionalDensity_trace_one
     Matrix.trace (finiteGeneralConditionalDensity M k ρ hp).matrix = 1 :=
   (finiteGeneralConditionalDensity M k ρ hp).trace_one
 
+/-- Multiplying the normalized conditional state of a finite-POVM
+outcome by its Born probability recovers the unnormalized selective
+Kraus output. This is the exact finite ensemble-weight reconstruction
+identity for each strictly positive-probability branch.
+
+**Assumptions:** finite coordinate and outcome types; a normalized
+finite POVM with positive effects, encoded by `FiniteGeneralPOVM`;
+a finite density input; and strict positivity of the selected outcome
+probability. No invertibility or full-rank assumption on the effect
+or input state is required.
+-/
+theorem finiteGeneralConditionalDensity_scaled
+    (M : FiniteGeneralPOVM ι κ) (k : κ)
+    (ρ : FiniteGeneralDensityState ι)
+    (hp : 0 < finiteGeneralMixedOutcomeProbability M k ρ) :
+    (finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+      (finiteGeneralConditionalDensity M k ρ hp).matrix =
+        finiteGeneralSelectiveMatrix M k ρ := by
+  change
+    (finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+      (((1 / finiteGeneralMixedOutcomeProbability M k ρ : ℝ) : ℂ) •
+        finiteGeneralSelectiveMatrix M k ρ) =
+      finiteGeneralSelectiveMatrix M k ρ
+  rw [smul_smul]
+  have hp0 : finiteGeneralMixedOutcomeProbability M k ρ ≠ 0 :=
+    ne_of_gt hp
+  have hscalar :
+      (finiteGeneralMixedOutcomeProbability M k ρ : ℂ) *
+        ((1 / finiteGeneralMixedOutcomeProbability M k ρ : ℝ) : ℂ) = 1 := by
+    push_cast
+    field_simp [hp0]
+  rw [hscalar, one_smul]
+
 
 /-- The finite nonselective Lüders channel associated with a family
 of projectors. The adjoint is retained explicitly so the definition
