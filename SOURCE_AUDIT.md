@@ -1,3 +1,15 @@
+## 6段階有限一般 POVM の最終結果スカラー確率周辺化則 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_six_stage_last_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the sixth-stage joint Born probabilities equals the trace probability of the retained five-stage branch after applying the sixth POVM's nonselective Lüders channel. This is the scalar-probability counterpart of the six-stage selective-matrix marginal theorem.
+
+**Assumptions:** finite coordinate and six finite outcome types; six normalized finite POVMs with positive effects; and an arbitrary finite density input. No conditional-state normalization, positive-probability, commutation, invertibility, or full-rank assumption is imposed.
+
+**Duplicate check:** exact-name GitHub search returned no match. Source inspection found the six-stage selective-matrix marginal but no corresponding scalar Born-probability marginal. The declaration is placed inside `namespace CRPCRD`, after the referenced six-stage matrix theorem and outside all proof blocks. Its proof moves the finite sum through matrix trace and real part, then applies the matrix marginal identity. No existing theorem statement or definition was changed.
+
+**UNVERIFIED:** implementation commit `b3498cfe8df020a7a6521d5c498e937d039aa1bb` is pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 
 
 ---
@@ -23,7 +35,7 @@ Added `finiteGeneralSelectiveMatrix_six_stage_last_outcome_marginal` to `CRPCRD/
 
 **Duplicate check:** exact-name GitHub search returned no match, and source inspection found no six-stage last-outcome marginal theorem. The theorem is placed inside `namespace CRPCRD`, after the six-stage POVM composition theorem and outside its proof, with all additional finite typeclasses explicit. Its proof uses finite-sum distributivity and the final POVM's nonselective-matrix definition; no existing declaration or theorem statement was changed.
 
-**UNVERIFIED:** implementation commit `af96f7e5ba4760d2247437191c36ab7d5d27d38c` is pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository builds are pending. No GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `8141d01`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the theorem and its closing-parenthesis repair. No GitHub Actions were used.
 
 ---
 
