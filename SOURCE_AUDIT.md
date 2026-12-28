@@ -1,3 +1,38 @@
+## 有限可逆確率核の後退 observable 作用の有限反復 L² 収縮 (2026-12-28)
+
+Added `finiteStochasticKernelBackwardIterate` and
+`finiteStochasticKernelDetailedBalance_backward_l2_iterate_contraction`
+to `CRPCRD/FiniteStochasticEvolution.lean`. The theorem lifts the
+existing one-step reversible backward-action contraction to every
+finite iteration count: the weighted L² seminorm of the observable
+cannot increase under any finite power of the transition operator.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+`Fin n`; a pointwise nonnegative reference weight π; detailed balance
+with respect to π; an arbitrary real observable; and a finite
+iteration count. The reference weights need not be normalized or
+strictly positive. No irreducibility or aperiodicity is assumed.
+
+**Duplicate check:** exact-name searches for
+`finiteStochasticKernelBackwardIterate`,
+`finiteStochasticKernelDetailedBalance_backward_l2_iterate_contraction`,
+`backward_l2_finite_iterate_contraction`, and a semantic search for
+iterated backward-action L² contraction returned no matches. The
+existing theorem
+`finiteStochasticKernelDetailedBalance_backward_l2_contraction`
+proves only the one-step estimate; this addition provides an
+explicit finite-iterate operator and a horizon-uniform power bound.
+The declarations are appended inside
+`namespace CRPCRD.Omnidirectional`, after the one-step contraction
+theorem and all dependencies, outside existing proof blocks. No
+existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source commit
+`2e8155109b2afe16a4170b07fecd752a92398ce0` is pushed to `main`.
+Muse Lean 4.19.0 target-module and full-repository builds are
+pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
 ## 有限定常確率状態における任意 observable の期待値保存 (2026-12-28)
 
 Added `finiteStochasticKernel_invariantProbability_observable_expectation_preserved` to `CRPCRD/FiniteStochasticEvolution.lean`. It states the
@@ -23,9 +58,11 @@ directly reusable dual formulation. The theorem is appended inside
 and outside existing proof blocks. All finite type parameters are
 explicit.
 
-**UNVERIFIED:** source commit pending; Muse Lean 4.19.0 target-module
-and full-repository builds are required. No `error/error.md` changes
-and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed source commit
+`383af89cb4810f4db5bcbbb5c09edaa2e660dd26` builds successfully:
+`CRPCRD.FiniteStochasticEvolution` exited 0 with zero errors, and the
+full-repository build succeeded. No `error/error.md` changes and no
+GitHub Actions were used.
 
 ---
 
