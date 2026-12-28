@@ -4562,4 +4562,91 @@ theorem finiteStochasticKernelNonautonomousBackwardIterate_split
         (finiteStochasticKernelBackwardAction (K (m + l))) ih
 
 
+/-- The adjoint observable evolution associated with a nonautonomous
+finite stochastic evolution. At each new time step, the newest
+backward action is prepended, which is the order required by the
+duality with the forward state evolution. -/
+def finiteStochasticKernelNonautonomousBackwardAdjointIterate
+    {n : ℕ} (K : ℕ → FiniteStochasticKernel n) :
+    ℕ → (Fin n → ℝ) → Fin n → ℝ
+  | 0, f => f
+  | m + 1, f =>
+      finiteStochasticKernelNonautonomousBackwardAdjointIterate K m
+        (finiteStochasticKernelBackwardAction (K m) f)
+
+/-- Exact finite-time duality between nonautonomous forward state
+evolution and its backward observable adjoint.
+
+**Assumptions:** a sequence of finite nonnegative column-stochastic
+kernels on a fixed finite state space, an arbitrary initial finite
+probability state, an arbitrary real observable, and a finite horizon.
+No invariant state, reversibility, irreducibility, or
+time-homogeneity is assumed. The backward adjoint is composed in
+reverse operator order, as required by the forward evolution. -/
+theorem finiteStochasticKernelNonautonomous_forward_backward_adjoint_pairing
+    {n : ℕ} (K : ℕ → FiniteStochasticKernel n)
+    (ρ : FiniteProbabilityState n) (f : Fin n → ℝ) (m : ℕ) :
+    (∑ i,
+      (finiteStochasticEvolutionNonautonomousIterate K m ρ).population i *
+        f i) =
+      ∑ j, ρ.population j *
+        finiteStochasticKernelNonautonomousBackwardAdjointIterate K m f j := by
+  induction m generalizing f with
+  | zero =>
+      simp [finiteStochasticEvolutionNonautonomousIterate,
+        finiteStochasticKernelNonautonomousBackwardAdjointIterate]
+  | succ m ih =>
+      have hstep :
+          (∑ i,
+            (finiteStochasticEvolution (K m)
+              (finiteStochasticEvolutionNonautonomousIterate K m ρ)).population i *
+                f i) =
+            ∑ j,
+              (finiteStochasticEvolutionNonautonomousIterate K m ρ).population j *
+                finiteStochasticKernelBackwardAction (K m) f j := by
+        simp only [finiteStochasticEvolution,
+          finiteStochasticKernelBackwardAction]
+        calc
+          (∑ i,
+              (∑ j, (K m).weight i j *
+                (finiteStochasticEvolutionNonautonomousIterate K m ρ).population j) *
+                  f i) =
+              ∑ i, ∑ j,
+                ((K m).weight i j *
+                  (finiteStochasticEvolutionNonautonomousIterate K m ρ).population j) *
+                    f i := by
+                      apply Finset.sum_congr rfl
+                      intro i hi
+                      rw [Finset.sum_mul]
+          _ = ∑ j, ∑ i,
+                ((K m).weight i j *
+                  (finiteStochasticEvolutionNonautonomousIterate K m ρ).population j) *
+                    f i := by
+                      rw [Finset.sum_comm]
+          _ = ∑ j,
+                (finiteStochasticEvolutionNonautonomousIterate K m ρ).population j *
+                  (∑ i, (K m).weight i j * f i) := by
+                    apply Finset.sum_congr rfl
+                    intro j hj
+                    rw [Finset.mul_sum]
+                    apply Finset.sum_congr rfl
+                    intro i hi
+                    ring
+      calc
+        (∑ i,
+            (finiteStochasticEvolutionNonautonomousIterate K (m + 1) ρ).population i *
+              f i) =
+            ∑ j,
+              (finiteStochasticEvolutionNonautonomousIterate K m ρ).population j *
+                finiteStochasticKernelBackwardAction (K m) f j := by
+                  simpa [finiteStochasticEvolutionNonautonomousIterate] using hstep
+        _ = ∑ j, ρ.population j *
+              finiteStochasticKernelNonautonomousBackwardAdjointIterate K m
+                (finiteStochasticKernelBackwardAction (K m) f) j :=
+                  ih (finiteStochasticKernelBackwardAction (K m) f)
+        _ = ∑ j, ρ.population j *
+              finiteStochasticKernelNonautonomousBackwardAdjointIterate K (m + 1) f j := by
+                rfl
+
+
 end CRPCRD.Omnidirectional
