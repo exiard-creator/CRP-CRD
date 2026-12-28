@@ -1,3 +1,14 @@
+## 有限一般 POVM 八段階逐次測定の最終結果スカラー確率周辺化 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_eight_stage_last_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the eight-stage joint Born probabilities over the final outcome equals the real trace probability obtained by retaining the first seven selected outcomes and inserting the eighth measurement's nonselective Lüders channel.
+
+**Assumptions:** finite coordinate type and eight finite outcome types; eight normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** declaration inspection found the eight-stage final-outcome selective-matrix marginal but no scalar counterpart. The new theorem is placed immediately after and applies the matrix marginal under `Matrix.trace`, moving the finite sum through trace and complex real part. It remains inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main` in source commit `758042a73540d54a0af08150ddbc9c0e05948944`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
 ## 有限一般 POVM 八段階逐次測定の最終結果行列周辺化 (2026-12-28)
 
 Added `finiteGeneralSelectiveMatrix_eight_stage_last_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing over the eighth outcome replaces the final selected Kraus operation with the eighth POVM's nonselective Lüders channel, while preserving the first seven selected outcomes and their unnormalized state disturbance.
@@ -5,6 +16,9 @@ Added `finiteGeneralSelectiveMatrix_eight_stage_last_outcome_marginal` to `CRPCR
 **Assumptions:** finite coordinate type and eight finite outcome types; eight normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
 
 **Duplicate and placement check:** exact declaration inspection found the seven-stage last-outcome matrix marginal but no eight-stage counterpart. The new theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after the referenced `finiteGeneralNonselectiveMatrix` definition and all existing declarations, outside proof blocks and doc-comment gaps. Its proof factors the eight Kraus operators into a seven-stage prefix and the final Kraus operator, then distributes the finite sum through left and right matrix multiplication. No existing definition or theorem statement was changed.
+
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `5d0b9b0`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralSelectiveMatrix_eight_stage_last_outcome_marginal` in source commit `9a3dd0cbd1e9045563dd2d46532017d906d9bba8`. No `error/error.md` changes and no GitHub Actions were used.
+
 
 **UNVERIFIED:** implementation is pushed to `main` in source commit `9a3dd0cbd1e9045563dd2d46532017d906d9bba8`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
 
