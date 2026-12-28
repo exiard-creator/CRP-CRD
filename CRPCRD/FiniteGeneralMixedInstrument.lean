@@ -5643,13 +5643,13 @@ theorem finiteGeneralSelectiveMatrix_eight_stage_second_outcome_marginal
     (k : κ) (m : nu) (n : xi) (o : omega)
     (p : tau) (q : upsilon) (r : phi)
     (ρ : FiniteGeneralDensityState ι) :
-    let A := finiteGeneralPOVMKraus M k
+    let A := finiteGeneralPOVMKraus M k;
     let B := ((((((finiteGeneralPOVMKraus P m *
       finiteGeneralPOVMKraus Q n) *
       finiteGeneralPOVMKraus R o) *
       finiteGeneralPOVMKraus S p) *
       finiteGeneralPOVMKraus T q) *
-      finiteGeneralPOVMKraus U r)
+      finiteGeneralPOVMKraus U r));
     (∑ l,
       (((A * finiteGeneralPOVMKraus N l) * B) *
         ρ.matrix * ((A * finiteGeneralPOVMKraus N l) * B)ᴴ)) =
@@ -5666,7 +5666,7 @@ theorem finiteGeneralSelectiveMatrix_eight_stage_second_outcome_marginal
     finiteGeneralPOVMKraus R o) *
     finiteGeneralPOVMKraus S p) *
     finiteGeneralPOVMKraus T q) *
-    finiteGeneralPOVMKraus U r)
+    finiteGeneralPOVMKraus U r))
   calc
     (∑ l,
         ((A * finiteGeneralPOVMKraus N l) * B) *
