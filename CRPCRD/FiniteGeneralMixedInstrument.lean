@@ -1257,6 +1257,7 @@ theorem finiteGeneralPOVMLudersChannel_hilbertSchmidt_selfAdjoint_trace
         ∑ k, Matrix.trace
           (A * ((finiteGeneralPOVMKraus M k)ᴴ *
             finiteGeneralPOVMKraus M k)) := by
+              rw [Matrix.trace_sum]
               apply Finset.sum_congr rfl
               intro k hk
               rw [Matrix.trace_mul_cycle, Matrix.trace_mul_comm]
