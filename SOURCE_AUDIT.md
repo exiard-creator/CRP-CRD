@@ -1,3 +1,15 @@
+## 有限一般POVMの11段階目結果周辺化の任意複素行列版 (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_eleven_stage_eleventh_outcome_marginal_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It generalizes the existing eleven-stage eleventh-outcome selective-matrix marginal from finite density-state inputs to arbitrary complex matrices. Summing over the eleventh outcome inserts the final POVM's nonselective Kraus channel after the retained ten-stage Kraus prefix.
+
+**Assumptions:** finite coordinate type and eleven finite outcome types; eleven normalized finite general POVMs with positive effects; fixed outcomes at the first ten stages; and an arbitrary complex input matrix. No positivity, Hermiticity, trace normalization, commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact declaration-name search found no prior implementation. The theorem is placed immediately after the density-state eleven-stage eleventh-outcome marginal it generalizes and before the scalar probability counterpart, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. The proof factors each branch into the retained ten-stage prefix and final Kraus operator, then distributes the finite sum through matrix multiplication. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限一般 POVM の有限イベント効果の単位行列上界 (2026-12-29)
 
 Added `finiteGeneralPOVM_eventEffect_compl_posSemidef` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For every finite event (S), the complement of its coarse-grained effect, (I-\sum_{k\in S}M_k), is positive semidefinite. The proof establishes that this difference is exactly the effect of the complementary event, then applies the existing finite-event effect positivity theorem.
