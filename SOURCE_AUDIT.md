@@ -1,3 +1,15 @@
+## 10段階有限一般 POVM Lüders channel の合成・Kraus 平坦化則 (2026-12-28)
+
+Added `finiteGeneralPOVMLudersChannel_ten_stage_compose_eq_product_kraus` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It flattens ten successive finite general-POVM Lüders channels into one finite Kraus-sum channel indexed by the nested product of ten independent outcome types, preserving chronological operator order.
+
+**Assumptions:** finite coordinate type and ten finite outcome types; ten normalized finite POVMs with positive effects, encoded by `FiniteGeneralPOVM`; and an arbitrary complex input matrix. No positivity, Hermiticity, trace-normalization, commutation, invertibility, or full-rank assumption is imposed on the input.
+
+**Duplicate and placement check:** source declaration inspection found the nine-stage POVM composition theorem and the arbitrary-Kraus two-stage distinct-finite-index composition law, but no ten-stage POVM composition theorem. The new theorem is placed immediately after the referenced nine-stage theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, before the following marginal declarations and outside proof blocks and doc-comment gaps. Its proof first flattens the inner nine POVM channels, then composes the outermost channel using the arbitrary-Kraus two-stage law. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation source commit `d828f08cd67fa71eeb26f0ddef41a92d0a63bee3` is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限一般 POVM 六段階逐次測定の第五結果スカラー確率周辺化 (2026-12-28)
 
 Added `finiteGeneralMixedOutcomeProbability_six_stage_fifth_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the six-stage joint Born probabilities over the fifth outcome equals the trace probability obtained by retaining the first four and sixth selected outcomes while inserting the fifth measurement's nonselective Kraus operation between the four-stage prefix and the final selected operation. This is the scalar counterpart of the existing six-stage fifth-outcome selective-matrix marginal.
