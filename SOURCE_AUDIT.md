@@ -21259,4 +21259,17 @@ Added `finiteGeneralPOVM_eventEffect_compl` to `CRPCRD/FiniteGeneralMixedInstrum
 
 **Duplicate and placement check:** exact-name inspection found no existing declaration. The proof partitions the finite outcome space into an event and its complement, applies POVM normalization, and rearranges the matrix identity. It is placed inside `namespace CRPCRD` and the existing `noncomputable section`, immediately after `finiteGeneralPOVM_eventEffect_compl_posSemidef`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `1355fd0`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralPOVM_eventEffect_compl`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般POVMの包含イベント効果差分の厳密な集合差表現 (2026-12-29)
+
+Added `finiteGeneralPOVM_eventEffect_sdiff_eq` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For finite events `S ⊆ T`, the operator difference between the coarse-grained effects of `T` and `S` is exactly the coarse-grained effect over `T \\ S`. This strengthens the existing positive-semidefinite monotonicity result by identifying its difference operator exactly.
+
+**Assumptions:** finite coordinate and outcome types; a normalized finite general POVM with positive effects; and finite events `S ⊆ T`. No input state, probability, commutativity, invertibility, or full-rank assumption is required.
+
+**Duplicate and placement check:** exact declaration-name search found no existing theorem. The proof decomposes `T` into the disjoint union `S ∪ (T \\ S)`, applies finite-sum union, and rearranges the matrix equality. It is placed inside `namespace CRPCRD` and the existing `noncomputable section`, immediately before the already-defined event-effect inclusion-exclusion theorem, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
 **UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
