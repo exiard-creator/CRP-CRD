@@ -4927,4 +4927,36 @@ theorem finiteStochasticEvolutionNonautonomousIterate_l1_uniform_contraction_per
       (fun _ => hε) hcontract hcolumn ρ σ m
   exact le_trans hmain (add_le_add_left (herror_bound m) _)
 
+
+/-- Exact composition law for the contraction-damped accumulated
+perturbation error. Splitting a horizon after m steps separates the
+errors accumulated in the first segment from those in the shifted
+second segment; the first-segment error is multiplied by every
+contraction factor in the second segment.
+
+**Assumptions:** arbitrary real-valued contraction and error sequences
+on the natural numbers, and two finite horizons. The identity is
+algebraic and requires no sign or stochasticity assumptions. -/
+theorem finiteStochasticEvolutionNonautonomousWeightedPerturbationError_split
+    (q δ : ℕ → ℝ) (m l : ℕ) :
+    finiteStochasticEvolutionNonautonomousWeightedPerturbationError
+        q δ (m + l) =
+      (∏ r ∈ Finset.range l, q (m + r)) *
+          finiteStochasticEvolutionNonautonomousWeightedPerturbationError q δ m +
+        finiteStochasticEvolutionNonautonomousWeightedPerturbationError
+          (fun r => q (m + r)) (fun r => δ (m + r)) l := by
+  induction l with
+  | zero =>
+      simp [finiteStochasticEvolutionNonautonomousWeightedPerturbationError]
+  | succ l ih =>
+      rw [Nat.add_succ]
+      change
+        q (m + l) *
+            finiteStochasticEvolutionNonautonomousWeightedPerturbationError
+              q δ (m + l) + δ (m + l) = _
+      rw [ih]
+      simp only [finiteStochasticEvolutionNonautonomousWeightedPerturbationError,
+        Finset.prod_range_succ]
+      ring
+
 end CRPCRD.Omnidirectional
