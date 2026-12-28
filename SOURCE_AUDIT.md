@@ -21017,4 +21017,17 @@ Added `finiteGeneralSelectiveMatrix_six_stage_finite_event_effect_trace_arbitrar
 
 **Duplicate and placement check:** exact-name search found no existing declaration. The theorem is placed immediately after the six-stage finite-event Kraus composition theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. Its proof expands the six finite sums through matrix multiplication and trace, then applies cyclicity of trace and trace commutation to each fixed Kraus branch. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `6a56ee0`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the six-stage arbitrary-matrix Heisenberg trace-duality theorem. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM の任意有限イベントに対する任意複素行列入力 Born トレース双対則 (2026-12-29)
+
+Added `finiteGeneralEventSelectiveMatrix_trace_eq_effect_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For any complex matrix input, the trace of the sum of the selected Kraus branches equals the trace pairing of the input with the sum of the selected POVM effects. This extends the existing finite-event density-state identity to arbitrary matrices, so positivity, Hermiticity, and trace normalization of the input are unnecessary.
+
+**Assumptions:** finite coordinate and outcome types; one normalized finite POVM with positive effects; an arbitrary finite outcome event; and an arbitrary complex matrix input. No positivity, Hermiticity, trace normalization, commutativity, invertibility, full-rank, or positive-event-probability assumption is imposed.
+
+**Duplicate and placement check:** exact declaration-name inspection found no prior implementation. The proof uses linearity of matrix trace over the finite event sum, cyclicity of trace for each Kraus branch, and the positive square-root identities for each POVM effect. It is inserted inside `namespace CRPCRD` and the existing `noncomputable section`, immediately after the density-state finite-event trace/effect theorem and before the complement theorem, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source commit `cb06975314a095ab6a0b3d00aa9594344e301e6e` is pushed to `main`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
