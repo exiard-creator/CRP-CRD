@@ -8647,25 +8647,26 @@ theorem finiteGeneralPOVM_eventEffect_posSemidef
   exact hsumPos S
 
 
-/-- The complement of the effect of any finite event in a normalized
-finite general POVM is positive semidefinite. Equivalently, the
-coarse-grained event effect is bounded above by the identity operator.
-This extends the single-outcome complement theorem to arbitrary finite
-events and gives the operator form of the event probability upper bound.
 
-**Assumptions:** finite coordinate and outcome types; a normalized
-finite POVM with positive semidefinite effects (encoded by
-`FiniteGeneralPOVM`); and an arbitrary finite subset of outcomes.
-No commutation, invertibility, full-rank, or positive-probability
-assumption is required.
--/
-theorem finiteGeneralPOVM_eventEffect_complement_positive
+/-- The unnormalized mixed-state output associated with a finite event
+is the sum of the selective outputs of all outcomes in that event. -/
+def finiteGeneralEventSelectiveMatrix
     (M : FiniteGeneralPOVM ι κ)
-    (S : Finset κ) :
-    Matrix.PosSemidef (1 - ∑ k in S, M.effects k) := by
+    (S : Finset κ)
+    (ρ : FiniteGeneralDensityState ι) : Matrix ι ι ℂ :=
+  ∑ k in S, finiteGeneralSelectiveMatrix M k ρ
+
+/-- Coarse-graining a finite event preserves positive semidefiniteness
+of its unnormalized mixed-state output. -/
+theorem finiteGeneralEventSelectiveMatrix_posSemidef
+    (M : FiniteGeneralPOVM ι κ)
+    (S : Finset κ)
+    (ρ : FiniteGeneralDensityState ι) :
+    Matrix.PosSemidef (finiteGeneralEventSelectiveMatrix M S ρ) := by
   classical
   have hsumPos : ∀ s : Finset κ,
-      Matrix.PosSemidef (∑ k in s, M.effects k) := by
+      Matrix.PosSemidef
+        (∑ k in s, finiteGeneralSelectiveMatrix M k ρ) := by
     intro s
     induction s using Finset.induction_on with
     | empty =>
@@ -8673,20 +8674,85 @@ theorem finiteGeneralPOVM_eventEffect_complement_positive
         exact Matrix.PosSemidef.zero
     | @insert a s ha ih =>
         rw [Finset.sum_insert ha]
-        exact (M.effects_positive a).add ih
-  let T : Finset κ := Finset.univ \ S
-  have hsum :
-      (∑ k in T, M.effects k) + (∑ k in S, M.effects k) = 1 := by
-    have h := Finset.sum_sdiff (Finset.subset_univ S)
-      (f := fun k => M.effects k)
-    simpa [T, M.normalized] using h.symm
-  have hEq :
-      (∑ k in T, M.effects k) =
-        1 - ∑ k in S, M.effects k :=
-    (eq_sub_iff_add_eq).2 (by simpa [add_comm] using hsum)
-  rw [← hEq]
-  exact hsumPos T
+        exact (finiteGeneralSelectiveMatrix_posSemidef M a ρ).add ih
+  exact hsumPos S
 
+/-- The trace of the coarse-grained selective output is the event
+probability, embedded as a real scalar in ℂ. -/
+theorem finiteGeneralEventSelectiveMatrix_trace
+    (M : FiniteGeneralPOVM ι κ)
+    (S : Finset κ)
+    (ρ : FiniteGeneralDensityState ι) :
+    Matrix.trace (finiteGeneralEventSelectiveMatrix M S ρ) =
+      (∑ k in S, finiteGeneralMixedOutcomeProbability M k ρ : ℝ) := by
+  apply Complex.ext
+  · simp [finiteGeneralEventSelectiveMatrix,
+      finiteGeneralMixedOutcomeProbability, Matrix.trace_sum, Complex.re_sum]
+  · rw [finiteGeneralEventSelectiveMatrix, Matrix.trace_sum]
+    apply Finset.sum_eq_zero
+    intro k hk
+    exact finiteGeneralTrace_im_eq_zero _
+      (finiteGeneralSelectiveMatrix_posSemidef M k ρ)
+
+/-- The normalized conditional density matrix for a finite event of
+POVM outcomes. Its unnormalized branch is the sum of the selective
+mixed-state outputs in the event, divided by the total event
+probability. The event may contain any finite subset of outcomes.
+
+**Assumptions:** a finite coordinate type and finite outcome type;
+a normalized finite POVM with positive effects, encoded by
+`FiniteGeneralPOVM`; an arbitrary finite density input; an arbitrary
+event `S : Finset κ`; and strict positivity of the event probability.
+No commutativity, invertibility, or full-rank assumption is imposed. -/
+def finiteGeneralEventConditionalDensity
+    (M : FiniteGeneralPOVM ι κ)
+    (S : Finset κ)
+    (ρ : FiniteGeneralDensityState ι)
+    (hp : 0 < ∑ k in S, finiteGeneralMixedOutcomeProbability M k ρ) :
+    FiniteGeneralDensityState ι where
+  matrix :=
+    ((1 / (∑ k in S, finiteGeneralMixedOutcomeProbability M k ρ) : ℝ) : ℂ) •
+      finiteGeneralEventSelectiveMatrix M S ρ
+  positive := finitePosSemidef_ofReal_smul _
+    (finiteGeneralEventSelectiveMatrix_posSemidef M S ρ) _ (by positivity)
+  trace_one := by
+    rw [Matrix.trace_smul, finiteGeneralEventSelectiveMatrix_trace]
+    push_cast
+    field_simp [hp.ne']
+
+/-- Weighting the normalized conditional state of a finite event by
+its total Born probability recovers the sum of its unnormalized
+selective branches. This is the finite coarse-grained ensemble
+reconstruction law, valid even when the event contains noncommuting
+POVM outcomes.
+
+**Assumptions:** finite coordinate and outcome types; a normalized
+finite POVM with positive effects; an arbitrary finite density input;
+an arbitrary finite event; and strictly positive total event
+probability. No commutativity, invertibility, or full-rank assumption
+is imposed. -/
+theorem finiteGeneralEventConditionalDensity_scaled
+    (M : FiniteGeneralPOVM ι κ)
+    (S : Finset κ)
+    (ρ : FiniteGeneralDensityState ι)
+    (hp : 0 < ∑ k in S, finiteGeneralMixedOutcomeProbability M k ρ) :
+    (∑ k in S, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+      (finiteGeneralEventConditionalDensity M S ρ hp).matrix =
+        finiteGeneralEventSelectiveMatrix M S ρ := by
+  change
+    (∑ k in S, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+      (((1 / (∑ k in S, finiteGeneralMixedOutcomeProbability M k ρ) : ℝ) : ℂ) •
+        finiteGeneralEventSelectiveMatrix M S ρ) =
+      finiteGeneralEventSelectiveMatrix M S ρ
+  rw [smul_smul]
+  have hp0 : (∑ k in S, finiteGeneralMixedOutcomeProbability M k ρ) ≠ 0 :=
+    ne_of_gt hp
+  have hscalar :
+      (∑ k in S, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) *
+        ((1 / (∑ k in S, finiteGeneralMixedOutcomeProbability M k ρ) : ℝ) : ℂ) = 1 := by
+    push_cast
+    field_simp [hp0]
+  rw [hscalar, one_smul]
 
 
 end
