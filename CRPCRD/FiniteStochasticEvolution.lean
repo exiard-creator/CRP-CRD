@@ -4649,4 +4649,30 @@ theorem finiteStochasticKernelNonautonomous_forward_backward_adjoint_pairing
                 rfl
 
 
+/-- Splitting the adjoint of a nonautonomous finite stochastic
+evolution reverses the order of the two time segments: the observable
+is first acted on by the later, time-shifted segment, then by the
+initial segment. This is the contravariant composition law for the
+finite-time adjoint evolution.
+
+**Assumptions:** a sequence of finite nonnegative column-stochastic
+kernels on a fixed finite state space, an arbitrary real observable,
+and two finite natural-number horizons. No invariant state,
+reversibility, or time-homogeneity is required. -/
+theorem finiteStochasticKernelNonautonomousBackwardAdjointIterate_split
+    {n : ℕ} (K : ℕ → FiniteStochasticKernel n)
+    (m l : ℕ) (f : Fin n → ℝ) :
+    finiteStochasticKernelNonautonomousBackwardAdjointIterate K (m + l) f =
+      finiteStochasticKernelNonautonomousBackwardAdjointIterate K m
+        (finiteStochasticKernelNonautonomousBackwardAdjointIterate
+          (fun r => K (m + r)) l f) := by
+  induction l with
+  | zero =>
+      simp [finiteStochasticKernelNonautonomousBackwardAdjointIterate]
+  | succ l ih =>
+      rw [Nat.add_succ]
+      simpa [finiteStochasticKernelNonautonomousBackwardAdjointIterate] using
+        (ih (finiteStochasticKernelBackwardAction (K (m + l)) f))
+
+
 end CRPCRD.Omnidirectional
