@@ -7958,7 +7958,7 @@ theorem finiteGeneralSelectiveMatrix_nine_stage_third_outcome_marginal
       finiteGeneralPOVMKraus S p) *
       finiteGeneralPOVMKraus T q) *
       finiteGeneralPOVMKraus U r) *
-      finiteGeneralPOVMKraus V s);
+      finiteGeneralPOVMKraus V s));
     (∑ m,
       (((A * finiteGeneralPOVMKraus P m) * B) *
         ρ.matrix * ((A * finiteGeneralPOVMKraus P m) * B)ᴴ)) =
@@ -7977,7 +7977,7 @@ theorem finiteGeneralSelectiveMatrix_nine_stage_third_outcome_marginal
     finiteGeneralPOVMKraus S p) *
     finiteGeneralPOVMKraus T q) *
     finiteGeneralPOVMKraus U r) *
-    finiteGeneralPOVMKraus V s)
+    finiteGeneralPOVMKraus V s))
   calc
     (∑ m,
         ((A * finiteGeneralPOVMKraus P m) * B) *
