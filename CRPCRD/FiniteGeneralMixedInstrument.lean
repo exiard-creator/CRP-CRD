@@ -6848,7 +6848,7 @@ theorem finiteGeneralMixedOutcomeProbability_nine_stage_ninth_outcome_marginal
       finiteGeneralPOVMKraus R o) *
       finiteGeneralPOVMKraus S p) *
       finiteGeneralPOVMKraus T q) *
-      finiteGeneralPOVMKraus U r);
+      finiteGeneralPOVMKraus U r));
     (∑ s,
       (Matrix.trace
         ((A * finiteGeneralPOVMKraus V s) * ρ.matrix *
@@ -6867,7 +6867,7 @@ theorem finiteGeneralMixedOutcomeProbability_nine_stage_ninth_outcome_marginal
     finiteGeneralPOVMKraus R o) *
     finiteGeneralPOVMKraus S p) *
     finiteGeneralPOVMKraus T q) *
-    finiteGeneralPOVMKraus U r)
+    finiteGeneralPOVMKraus U r))
   calc
     (∑ s,
       (Matrix.trace
