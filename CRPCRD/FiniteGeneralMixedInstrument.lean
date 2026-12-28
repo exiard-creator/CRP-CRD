@@ -1583,6 +1583,44 @@ theorem finiteGeneralPOVMLudersChannel_bimodule_of_commuting_factors
           rw [Matrix.mul_sum, Matrix.sum_mul]
 
 
+/-- A finite general-POVM Lüders channel is idempotent when its
+square-root Kraus operators form an orthogonal family of projections.
+Thus the general-POVM channel reduces to a projective dephasing map
+under these explicit spectral conditions.
+
+**Assumptions:** finite coordinate and outcome types; a normalized
+finite POVM with positive effects, encoded by `FiniteGeneralPOVM`;
+and each square-root Kraus operator is idempotent and pairwise
+orthogonal for distinct outcomes. Self-adjointness of the Kraus
+operators follows from positivity of the POVM effects. The input is
+an arbitrary complex matrix; no positivity, Hermiticity, or
+trace-normalization premise is imposed.
+-/
+theorem finiteGeneralPOVMLudersChannel_idempotent_of_orthogonal_projector_kraus
+    (M : FiniteGeneralPOVM ι κ) (A : Matrix ι ι ℂ)
+    (hidempotent : ∀ k,
+      finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus M k =
+        finiteGeneralPOVMKraus M k)
+    (horthogonal : ∀ k l, k ≠ l →
+      finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus M l = 0) :
+    finiteGeneralPOVMLudersChannel M
+        (finiteGeneralPOVMLudersChannel M A) =
+      finiteGeneralPOVMLudersChannel M A := by
+  have hself : ∀ k,
+      (finiteGeneralPOVMKraus M k)ᴴ =
+        finiteGeneralPOVMKraus M k := by
+    intro k
+    simp only [finiteGeneralPOVMKraus]
+    exact (M.effects_positive k).posSemidef_sqrt.isHermitian.eq
+  change
+    finiteProjectiveLudersChannel (finiteGeneralPOVMKraus M)
+      (finiteProjectiveLudersChannel (finiteGeneralPOVMKraus M) A) =
+    finiteProjectiveLudersChannel (finiteGeneralPOVMKraus M) A
+  exact finiteProjectiveLudersChannel_idempotent
+    (P := finiteGeneralPOVMKraus M) (A := A)
+    hself hidempotent horthogonal
+
+
 
 end
 
