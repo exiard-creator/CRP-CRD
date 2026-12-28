@@ -20112,3 +20112,15 @@ Added `finiteGeneralSelectiveMatrix_six_stage_fifth_outcome_marginal` to `CRPCRD
 **Duplicate and placement check:** exact-name and six-stage fifth-outcome searches found no existing selective-matrix marginal for the fifth outcome. The source contained first-, second-, third-, fourth-, and last-outcome six-stage marginals, but no fifth-outcome counterpart. The new theorem is placed immediately after the six-stage fourth-outcome scalar marginal, inside `namespace CRPCRD` and the existing `noncomputable section`, outside all proof blocks and doc-comment gaps. Its proof factors the Kraus product into a four-stage prefix, the fifth-stage Kraus operator, and the retained final operation, then distributes the finite sum through matrix multiplication. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** source implementation commit `914facce5374a0ea97c54378a9c0a0b51ae2e888` is pushed to `main`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
+## 有限一般 POVM 七段階逐次測定の最終結果選択行列周辺化 (2026-12-28)
+
+Added `finiteGeneralSelectiveMatrix_seven_stage_last_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the seventh-stage unnormalized selective matrices over the seventh outcome replaces the final selected Kraus operation by the seventh measurement's nonselective Lüders channel, acting on the branch produced by the first six selected outcomes.
+
+**Assumptions:** finite coordinate type and seven finite outcome types; seven normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** the exact theorem name was absent from the current source declaration list. The source already contained the six-stage final-outcome matrix marginal, but no seven-stage counterpart. The theorem is placed inside `namespace CRPCRD` and the existing `noncomputable section`, immediately before the namespace terminators, after every declaration it references, and outside all existing proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main` in source commit `4e00e49df4be011e2ec03a85d9b0ec095d426ae2`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
