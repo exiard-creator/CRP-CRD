@@ -2,6 +2,19 @@
 
 ---
 
+## 6段階有限一般 POVM Lüders channel の合成・Kraus 平坦化則 (2026-12-28)
+
+Added `finiteGeneralPOVMLudersChannel_six_stage_compose_eq_product_kraus` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It flattens six sequential finite general-POVM Lüders channels into one finite Kraus-sum channel indexed by `κ × (lam × (nu × (xi × (omega × tau))) )`, preserving the ordered product of the six POVM square-root Kraus operators.
+
+**Assumptions:** finite coordinate and six finite outcome types; six normalized finite POVMs with positive effects, encoded by `FiniteGeneralPOVM`; and an arbitrary complex input matrix. No positivity, Hermiticity, or trace-normalization assumption is imposed on the input.
+
+**Duplicate check:** exact-name and source searches found no six-stage POVM-specific composition theorem. The source contains the five-stage POVM specialization and five-stage arbitrary-Kraus flattening law. The new declaration is placed after those dependencies, inside `namespace CRPCRD` and the existing noncomputable section, outside all proof blocks. It composes the five-stage arbitrary-Kraus theorem with the distinct-index two-stage law; no existing declaration or theorem statement was changed.
+
+**UNVERIFIED:** implementation commit `9e40b932073d88081ad0638605f03759e6062df3` is pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
 ## 5段階有限一般 POVM Lüders channel の合成・Kraus 平坦化則 (2026-12-28)
 
 Added `finiteGeneralPOVMLudersChannel_five_stage_compose_eq_product_kraus` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It flattens five sequential finite general-POVM Lüders channels into one finite Kraus-sum channel indexed by `κ × (lam × (nu × (xi × omega)))`, preserving the ordered product of the five POVM square-root Kraus operators.
@@ -10,7 +23,7 @@ Added `finiteGeneralPOVMLudersChannel_five_stage_compose_eq_product_kraus` to `C
 
 **Duplicate check:** exact-name search and source inspection found no five-stage POVM-specific composition theorem. The source already contains the four-stage POVM specialization and the five-stage arbitrary-Kraus flattening law. The new declaration is placed after both referenced dependencies, inside `namespace CRPCRD` and the existing noncomputable section, outside all proof blocks. It specializes the existing five-stage arbitrary-Kraus theorem; no existing declaration or theorem statement was changed.
 
-**UNVERIFIED:** implementation commit `28d90bfaffdfabfc10c23770d5f8c264997d10bf` is pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `e5b01b7`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies implementation commit `28d90bfaffdfabfc10c23770d5f8c264997d10bf`. No `error/error.md` changes and no GitHub Actions were used.
 ## 4段階有限一般 POVM Lüders channel の合成・Kraus 平坦化則 (2026-12-28)
 
 Added `finiteGeneralPOVMLudersChannel_four_stage_compose_eq_product_kraus` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It flattens four sequential finite general-POVM Lüders channels into one finite Kraus-sum channel indexed by `κ × (lam × (nu × xi))`, with the ordered product of the four POVM square-root Kraus operators.
