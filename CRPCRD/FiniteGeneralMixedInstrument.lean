@@ -2915,11 +2915,6 @@ theorem finiteGeneralSelectiveMatrix_five_stage_last_outcome_marginal
             finiteGeneralPOVMKraus Q n)ᴴ) := by
           rfl
 
-end
-
-
-end CRPCRD
-
 /-- The five-stage finite general-POVM selective-matrix marginal
 obtained by forgetting the first measurement outcome while retaining
 the four later selected outcomes. Summing over the first-stage Kraus
@@ -2993,3 +2988,8 @@ theorem finiteGeneralSelectiveMatrix_five_stage_first_outcome_marginal
                 finiteGeneralPOVMKraus R o)ᴴ)) *
           (finiteGeneralPOVMKraus P m)ᴴ := by
           rfl
+
+end
+
+
+end CRPCRD
