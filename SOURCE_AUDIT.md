@@ -1,3 +1,37 @@
+## 非自律有限確率発展の有限時間分割・再結合則 (2026-12-28)
+
+Added
+\`finiteStochasticKernelNonautonomousBackwardIterate_split\` to
+\`CRPCRD/FiniteStochasticEvolution.lean\`. The theorem states that
+an evolution of length m + l equals the length-m evolution followed
+by a length-l evolution using the time-shifted kernel sequence.
+It supplies an exact composition law for splitting and resuming a
+time-inhomogeneous finite stochastic evolution at any intermediate
+time.
+
+**Assumptions:** a sequence of finite nonnegative column-stochastic
+kernels on a fixed finite state space; an arbitrary real observable;
+and two finite natural-number horizons. No invariant state,
+reversibility, strict positivity, or time-homogeneity is assumed.
+The state space and all horizons are explicit.
+
+**Duplicate check:** exact-name search for
+\`finiteStochasticKernelNonautonomousBackwardIterate_split\` returned
+no match. Semantic searches found the iterate definition and its
+expectation/contraction/dissipation results, but no finite-horizon
+split law for the time-shifted kernel sequence. The theorem is
+appended inside \`namespace CRPCRD.Omnidirectional\`, after the
+nonautonomous iterate definition and all referenced declarations,
+outside existing proof blocks. No existing definition or theorem
+statement was changed.
+
+**UNVERIFIED:** source commit \`82472543fe4742391153469ba3de9a2171da2b88\`
+is pushed to \`main\`. Muse Lean 4.19.0 target-module and
+full-repository builds are pending. No \`error/error.md\` changes
+and no GitHub Actions were used.
+
+---
+
 ## 非自律有限確率核列に共通不変状態を持つ observable 期待値保存 (2026-12-28)
 
 Added
@@ -18298,6 +18332,8 @@ iterate definition and all referenced one-step results, outside
 existing proof blocks. All finite types and assumptions are explicit.
 No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source commit \`dd9d697dac4dd3b2c361da4920d5dff53572a7f4\` is pushed to
-\`main\`. Muse Lean 4.19.0 target-module and full-repository builds
-are pending. No \`error/error.md\` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed source
+commit \`dd9d697dac4dd3b2c361da4920d5dff53572a7f4\` builds successfully:
+\`CRPCRD.FiniteStochasticEvolution\` exited 0 with zero errors, and
+the full-repository build succeeded. No \`error/error.md\` changes
+and no GitHub Actions were used.
