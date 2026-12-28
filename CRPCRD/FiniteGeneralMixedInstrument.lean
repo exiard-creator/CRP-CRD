@@ -1300,6 +1300,30 @@ theorem finiteGeneralPOVMLudersChannel_unital
     _ = 1 := finiteGeneralPOVMKraus_completeness M
 
 
+/-- A finite general-POVM Lüders channel sends every positive
+semidefinite input to a positive semidefinite output and preserves
+its matrix trace. This is the positive, trace-preserving part of the
+finite quantum-channel property on the full positive cone, without
+requiring the input to have trace one.
+
+**Assumptions:** finite outcome and coordinate types, a normalized
+finite POVM with positive effects, and a positive-semidefinite input
+matrix. No input trace normalization is assumed. -/
+theorem finiteGeneralPOVMLudersChannel_posSemidef_trace
+    (M : FiniteGeneralPOVM ι κ) (A : Matrix ι ι ℂ)
+    (hA : Matrix.PosSemidef A) :
+    Matrix.PosSemidef (finiteGeneralPOVMLudersChannel M A) ∧
+      Matrix.trace (finiteGeneralPOVMLudersChannel M A) =
+        Matrix.trace A := by
+  constructor
+  · change Matrix.PosSemidef
+      (finiteProjectiveLudersChannel (finiteGeneralPOVMKraus M) A)
+    exact finiteProjectiveLudersChannel_posSemidef
+      (P := finiteGeneralPOVMKraus M) A hA
+  · exact (finiteGeneralPOVMLudersChannel_hilbertSchmidt_selfAdjoint_trace
+      M A A).2
+
+
 
 end
 
