@@ -1732,6 +1732,39 @@ theorem finiteGeneralSelectiveMatrix_two_stage_compose_eq_product_kraus
   simp [Matrix.mul_assoc]
 
 
+/-- Weighting the second selective branch, evaluated on the normalized
+post-measurement state of the first outcome, by the first outcome's
+probability reconstructs the joint unnormalized two-stage branch.
+This is the sequential finite Born-update identity: normalization
+between measurements introduces no extra factor in the joint branch.
+
+**Assumptions:** finite coordinate and outcome types; two normalized
+finite POVMs with positive effects; a finite density input; and
+strict positivity of the first selected outcome probability. No
+full-rank or invertibility assumption is imposed on either effect or
+the input state.
+-/
+theorem finiteGeneralSelectiveMatrix_conditional_two_stage_scaled
+    {lam : Type*} [Fintype lam] [DecidableEq lam]
+    (M : FiniteGeneralPOVM ι κ) (N : FiniteGeneralPOVM ι lam)
+    (k : κ) (l : lam) (ρ : FiniteGeneralDensityState ι)
+    (hp : 0 < finiteGeneralMixedOutcomeProbability N l ρ) :
+    (finiteGeneralMixedOutcomeProbability N l ρ : ℂ) •
+      finiteGeneralSelectiveMatrix M k
+        (finiteGeneralConditionalDensity N l ρ hp) =
+      (finiteGeneralPOVMKraus M k *
+        finiteGeneralPOVMKraus N l) * ρ.matrix *
+          ((finiteGeneralPOVMKraus M k *
+            finiteGeneralPOVMKraus N l)ᴴ) := by
+  change
+    (finiteGeneralMixedOutcomeProbability N l ρ : ℂ) •
+      (finiteGeneralPOVMKraus M k *
+        (((1 / finiteGeneralMixedOutcomeProbability N l ρ : ℝ) : ℂ) •
+          (finiteGeneralPOVM M l * ρ.matrix *
+            (finiteGeneralPOVM M l)ᴴ)) *
+        (finiteGeneralPOVMKraus M k)ᴴ) = _
+
+
 
 end
 
