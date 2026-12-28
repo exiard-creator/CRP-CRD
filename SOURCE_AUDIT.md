@@ -19419,3 +19419,16 @@ Added `finiteGeneralMixedOutcomeProbability_two_stage_second_outcome_marginal` t
 **Duplicate check:** exact-name searches for `finiteGeneralMixedOutcomeProbability_two_stage_second_outcome_marginal` and `finiteGeneralMixedOutcomeProbability_second_outcome_marginal` returned no matches. Inspection found the complementary matrix-valued second-outcome marginal and the scalar marginal summing over first outcomes while fixing the second, but no scalar second-outcome marginal retaining the post-measurement disturbance. The theorem is placed inside `namespace CRPCRD` and the existing `noncomputable section`, after the matrix-valued marginal it uses and outside all proof blocks. No existing definition or theorem statement was changed.
 
 **VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `391bd05`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies source commit `f7b8c302a080a1b5d8c039f3ea26786fb3485154`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 三段階逐次測定の最終結果周辺化 (2026-12-28)
+
+Added `finiteGeneralSelectiveMatrix_three_stage_last_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. The theorem sums the three-stage unnormalized selective output matrices over the last measurement's outcomes and identifies the result as the first two selected Kraus operators surrounding the last measurement's nonselective output. It generalizes the two-stage last-outcome matrix marginal to a genuine three-stage sequential instrument and preserves the final measurement's state disturbance.
+
+**Assumptions:** finite coordinate and outcome types; three normalized finite POVMs with positive effects; and an arbitrary finite density input. No conditional-state positivity, commutation, invertibility, or full-rank assumption is imposed.
+
+**Duplicate check:** exact-name searches for `finiteGeneralSelectiveMatrix_three_stage`, `finiteGeneralMixedOutcomeProbability_three_stage`, and `finiteGeneralSelectiveMatrix_three_stage_last_outcome_marginal` returned no matches. The module contained the two-stage last-outcome matrix marginal, but no three-stage counterpart. The declaration is inside `namespace CRPCRD` and the existing `noncomputable section`, after the two-stage marginal declarations it generalizes, and outside all existing proof blocks. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source commit `779d92087ec91efa244227224cdf77ab3d06f5e2` is pushed to `main`. Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
