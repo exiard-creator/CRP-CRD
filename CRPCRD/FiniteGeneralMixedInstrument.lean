@@ -1402,7 +1402,7 @@ theorem finiteGeneralPOVMLudersChannel_commute_of_kraus_commute
   intro i hi
   apply Finset.sum_congr rfl
   intro j hj
-  have h := hcomm i j
+  have h := hcomm j i
   have hstar := congrArg Matrix.conjTranspose h
   simp only [Matrix.conjTranspose_mul] at hstar
   rw [h, hstar]
