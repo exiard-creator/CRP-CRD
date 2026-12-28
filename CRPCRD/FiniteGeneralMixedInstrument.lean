@@ -9081,7 +9081,29 @@ theorem finiteGeneralEventSelectiveMatrix_finite_partition_sum_eq_nonselective_a
       ∑ k, finiteGeneralPOVMKraus M k * A *
         (finiteGeneralPOVMKraus M k)ᴴ := by
   classical
-  rw [← Finset.sum_biUnion hdisj, hcover]
+  rw [← Finset.sum_biUnion hdisj, hcover]/-- Coarse-graining a finite POVM along any finite partition of
+its outcome space produces a normalized finite family of event
+effects: the sum of the effects of all partition cells is the
+identity. This is the Heisenberg-effect completeness law dual to
+the partitioned selective-instrument completeness theorem.
+
+**Assumptions:** finite coordinate and outcome types; a normalized
+finite general POVM with positive effects; a finite index family of
+outcome events; pairwise disjointness of the cells; and coverage of
+every outcome. No condition on an input state or on cell
+probabilities is required. -/
+theorem finiteGeneralPOVM_finite_partition_effects_sum
+    {α : Type*} [DecidableEq α]
+    (M : FiniteGeneralPOVM ι κ)
+    (F : Finset α) (E : α → Finset κ)
+    (hdisj : ∀ a ∈ F, ∀ b ∈ F, a ≠ b → Disjoint (E a) (E b))
+    (hcover : F.biUnion E = Finset.univ) :
+    (∑ a in F, ∑ k in E a, M.effects k) = 1 := by
+  classical
+  rw [← Finset.sum_biUnion hdisj, hcover, M.normalized]
+
+
+
 
 
 /-- The joint probability of two sequential finite measurement events
