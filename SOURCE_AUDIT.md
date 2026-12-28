@@ -20836,4 +20836,17 @@ Added `finiteGeneralEventSelectiveMatrix_trace_eq_effect` to `CRPCRD/FiniteGener
 
 **Duplicate and placement check:** exact-name search found no prior declaration. The proof combines the existing single-outcome selective trace/effect identity with linearity of matrix trace and distributivity over finite sums. The theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source implementation is pushed to `main` in commit `dd4ff996deedf53f570aa21f12653e8aca6f7a4f`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `27f63e4`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the finite-event complex Born trace identity. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM の有限イベントと補事象の選択出力完全性 (2026-12-29)
+
+Added `finiteGeneralEventSelectiveMatrix_compl_sum_eq_nonselective` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. The unnormalized selective output for an arbitrary finite event plus the output for its complement equals the full nonselective measurement output. This is the operator-level completeness law for coarse-grained instrument branches and remains valid even when either event has zero probability.
+
+**Assumptions:** finite coordinate and outcome types; one normalized finite POVM with positive effects; an arbitrary finite density input; and an arbitrary finite event. No commutation, invertibility, full-rank, or positive-event-probability assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection found no prior declaration. The proof partitions the full finite outcome type into the event and its complement, then applies finite-sum additivity to the selective output matrices. It is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced definitions and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation is pushed to `main` in commit `0b288fec16c40f0383ee0fcaccc4c23ab95f7e86`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
