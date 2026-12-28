@@ -1,6 +1,38 @@
 
 ---
 
+## 非自律有限確率発展の backward adjoint 逆順分割則 (2026-12-28)
+
+Added
+\`finiteStochasticKernelNonautonomousBackwardAdjointIterate_split\`
+to \`CRPCRD/FiniteStochasticEvolution.lean\`. The theorem gives
+the exact contravariant split law: the adjoint evolution over a
+combined horizon applies the later time-shifted segment to the
+observable first, followed by the initial segment. This is the
+composition law dual to the forward chronological split.
+
+**Assumptions:** a sequence of finite nonnegative column-stochastic
+kernels on one fixed finite state space, an arbitrary real observable,
+and two finite natural-number horizons. No invariant state,
+reversibility, or time-homogeneity is assumed.
+
+**Duplicate check:** exact-name search for
+\`finiteStochasticKernelNonautonomousBackwardAdjointIterate_split\`
+returned no match. Semantic search found the forward/backward
+pairing and the ordinary backward-iterate split law, but no split
+law for the reverse-ordered adjoint iterate. The theorem is appended
+inside \`namespace CRPCRD.Omnidirectional\`, after the adjoint
+iterate definition and outside existing proof blocks. All finite
+types and assumptions are explicit. No existing definition or
+theorem statement was changed.
+
+**UNVERIFIED:** source commit
+\`00a00a2de55a63bce35aa906cb7924930a66f633\` is pushed to \`main\`.
+Muse Lean 4.19.0 target-module and full-repository builds are pending.
+No \`error/error.md\` changes and no GitHub Actions were used.
+
+---
+
 ## 非自律有限確率発展の forward state / backward observable 双対性 (2026-12-28)
 
 Added
@@ -31,10 +63,13 @@ referenced forward and backward evolution declarations and outside
 existing proof blocks. All finite types and assumptions are explicit.
 No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source commit
-\`6b08ad236a636cf9809b729a1548b1720ac0fb0b\` is pushed to \`main\`.
-Muse Lean 4.19.0 target-module and full-repository builds are pending.
-No \`error/error.md\` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit
+\`4d9b963c179c6891b427d46ad8791a294b9969ee\`: target module
+\`CRPCRD.FiniteStochasticEvolution\` exited 0 with zero errors, and
+the full-repository build succeeded. The verified source commit is
+\`6b08ad236a636cf9809b729a1548b1720ac0fb0b\`. No
+\`error/error.md\` changes and no GitHub Actions were used.
+
 ## 非自律有限確率発展の有限時間分割・再結合則 (2026-12-28)
 
 Added
