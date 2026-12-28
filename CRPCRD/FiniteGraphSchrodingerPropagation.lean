@@ -6253,4 +6253,170 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_positive_support_iff_source
       finiteWeightedGraphP123Schrodinger_resolvent_pos_on_positive_component
         G c hdiag x f hf hsolve i hsource
 
+
+/-- Two-graph Green pairing identity for finite weighted-graph
+Schrödinger resolvents. The two operators may differ simultaneously
+in their scalar shifts, on-site potentials, and symmetric edge
+couplings. The source-pairing discrepancy is exactly the sum of the
+diagonal perturbation weighted by x*y and the edge perturbation
+weighted by the product of endpoint differences.
+
+**Assumptions:** a finite vertex type; two finite symmetric
+nonnegative weighted graphs; arbitrary real shifts, potentials,
+sources, and candidate solutions; and the two displayed
+coordinatewise resolvent equations. No equality of edge weights,
+positivity of the solutions or sources, connectedness, coercivity,
+or invertibility assumption is required. This is an exact
+finite-dimensional identity. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_two_graph_pairing
+    {n : ℕ} (G W : FiniteWeightedGraphP123 n) (c d : ℝ)
+    (f g x y : Fin n → ℝ)
+    (hx : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i)
+    (hy : ∀ i,
+      d * y i +
+        (W.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction W y i) = g i) :
+    (∑ i, y i * f i) =
+      (∑ i, x i * g i) +
+        (∑ i, ((c - d) +
+          (G.potential i - W.potential i)) * x i * y i) +
+        (1 / 2 : ℝ) *
+          (∑ i, ∑ j,
+            (G.kappa i j - W.kappa i j) *
+              (x i - x j) * (y i - y j)) := by
+  have hdiag :
+      (∑ i, y i * (c * x i + G.potential i * x i)) =
+        (∑ i, x i * (d * y i + W.potential i * y i)) +
+          ∑ i, ((c - d) +
+            (G.potential i - W.potential i)) * x i * y i := by
+    calc
+      (∑ i, y i * (c * x i + G.potential i * x i)) =
+          ∑ i, (x i * (d * y i + W.potential i * y i) +
+            ((c - d) + (G.potential i - W.potential i)) *
+              x i * y i) := by
+                apply Finset.sum_congr rfl
+                intro i hi
+                ring
+      _ = (∑ i, x i * (d * y i + W.potential i * y i)) +
+            ∑ i, ((c - d) +
+              (G.potential i - W.potential i)) * x i * y i := by
+                rw [Finset.sum_add_distrib]
+  have hL :
+      (∑ i, y i *
+        finiteWeightedGraphP123LaplacianAction G x i) =
+        (∑ i, x i *
+          finiteWeightedGraphP123LaplacianAction W y i) +
+          (1 / 2 : ℝ) *
+            (∑ i, ∑ j,
+              (G.kappa i j - W.kappa i j) *
+                (x i - x j) * (y i - y j)) := by
+    rw [finiteWeightedGraphP123Laplacian_bilinear_eq_half_edge_energy
+      G y x,
+      finiteWeightedGraphP123Laplacian_bilinear_eq_half_edge_energy
+      W x y]
+    calc
+      (1 / 2 : ℝ) *
+          (∑ i, ∑ j,
+            G.kappa i j * (y i - y j) * (x i - x j)) =
+        (1 / 2 : ℝ) *
+          ((∑ i, ∑ j,
+              G.kappa i j * (x i - x j) * (y i - y j)) -
+            ∑ i, ∑ j,
+              W.kappa i j * (x i - x j) * (y i - y j)) := by
+                congr 1
+                apply Finset.sum_congr rfl
+                intro i hi
+                apply Finset.sum_congr rfl
+                intro j hj
+                ring
+      _ = (1 / 2 : ℝ) *
+          (∑ i, ∑ j,
+            (G.kappa i j - W.kappa i j) *
+              (x i - x j) * (y i - y j)) := by
+                congr 1
+                rw [← Finset.sum_sub_distrib]
+                apply Finset.sum_congr rfl
+                intro i hi
+                rw [← Finset.sum_sub_distrib]
+                apply Finset.sum_congr rfl
+                intro j hj
+                ring
+  have hleft :
+      (∑ i, y i *
+        (c * x i +
+          (G.potential i * x i +
+            finiteWeightedGraphP123LaplacianAction G x i))) =
+        (∑ i, y i * (c * x i + G.potential i * x i)) +
+          ∑ i, y i *
+            finiteWeightedGraphP123LaplacianAction G x i := by
+    rw [Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro i hi
+    ring
+  have hright :
+      (∑ i, x i *
+        (d * y i +
+          (W.potential i * y i +
+            finiteWeightedGraphP123LaplacianAction W y i))) =
+        (∑ i, x i * (d * y i + W.potential i * y i)) +
+          ∑ i, x i *
+            finiteWeightedGraphP123LaplacianAction W y i := by
+    rw [Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro i hi
+    ring
+  have hoperator :
+      (∑ i, y i *
+        (c * x i +
+          (G.potential i * x i +
+            finiteWeightedGraphP123LaplacianAction G x i))) =
+        (∑ i, x i *
+          (d * y i +
+            (W.potential i * y i +
+              finiteWeightedGraphP123LaplacianAction W y i))) +
+          (∑ i, ((c - d) +
+            (G.potential i - W.potential i)) * x i * y i) +
+          (1 / 2 : ℝ) *
+            (∑ i, ∑ j,
+              (G.kappa i j - W.kappa i j) *
+                (x i - x j) * (y i - y j)) := by
+    rw [hleft, hright, hdiag, hL]
+    ring
+  calc
+    (∑ i, y i * f i) =
+        ∑ i, y i *
+          (c * x i +
+            (G.potential i * x i +
+              finiteWeightedGraphP123LaplacianAction G x i)) := by
+                apply Finset.sum_congr rfl
+                intro i hi
+                rw [← hx i]
+    _ =
+        (∑ i, x i *
+          (d * y i +
+            (W.potential i * y i +
+              finiteWeightedGraphP123LaplacianAction W y i))) +
+          (∑ i, ((c - d) +
+            (G.potential i - W.potential i)) * x i * y i) +
+          (1 / 2 : ℝ) *
+            (∑ i, ∑ j,
+              (G.kappa i j - W.kappa i j) *
+                (x i - x j) * (y i - y j)) := hoperator
+    _ =
+        (∑ i, x i * g i) +
+          (∑ i, ((c - d) +
+            (G.potential i - W.potential i)) * x i * y i) +
+          (1 / 2 : ℝ) *
+            (∑ i, ∑ j,
+              (G.kappa i j - W.kappa i j) *
+                (x i - x j) * (y i - y j)) := by
+                  congr 1
+                  apply Finset.sum_congr rfl
+                  intro i hi
+                  rw [hy i]
+
+
 end CRPCRD
