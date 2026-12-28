@@ -20568,4 +20568,17 @@ Added `finiteGeneralMixedOutcomeProbability_eleven_stage_fourth_outcome_marginal
 
 **Duplicate and placement check:** exact declaration-name inspection found no eleven-stage fourth-outcome scalar marginal. The corresponding selective-matrix marginal was verified by Muse at `21a8541` and is used by taking the real trace and applying finite trace linearity. The theorem is placed immediately after that matrix theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `824c92c`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_eleven_stage_fourth_outcome_marginal` in source commit `824c92c6c463f1759bcb6865051e32722814db13`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 九段階逐次測定の第一結果スカラー確率周辺化 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_nine_stage_first_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the real joint Born probabilities over the first outcome equals the real trace of the first POVM's nonselective Kraus action on the branch formed by the eight retained later operations. This is the scalar-probability counterpart of the nine-stage first-outcome selective-matrix marginal.
+
+**Assumptions:** finite coordinate type and nine finite outcome types; nine normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** exact declaration-name inspection found no nine-stage first-outcome scalar marginal. The corresponding selective-matrix theorem is already present and is used by applying the real trace and finite trace/real-part linearity. The new theorem is placed immediately after that matrix theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, before the following ninth-outcome matrix theorem's doc comment, and outside all proof blocks. No existing definition or theorem statement was changed.
+
 **UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
