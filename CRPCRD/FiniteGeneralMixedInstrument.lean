@@ -2204,7 +2204,7 @@ theorem finiteGeneralMixedOutcomeProbability_eleven_stage_eleventh_outcome_margi
     finiteGeneralPOVMKraus T q) *
     finiteGeneralPOVMKraus U r) *
     finiteGeneralPOVMKraus V s) *
-    finiteGeneralPOVMKraus W t)
+    finiteGeneralPOVMKraus W t))
   calc
     (∑ u,
       (Matrix.trace
