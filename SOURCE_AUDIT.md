@@ -10,6 +10,8 @@ Added `finiteGeneralPOVMLudersChannel_ten_stage_compose_eq_product_kraus` to `CR
 
 ---
 
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `773dc0a`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_seven_stage_last_outcome_marginal`. No `error/error.md` changes and no GitHub Actions were used.
+
 ## 有限一般 POVM 六段階逐次測定の第五結果スカラー確率周辺化 (2026-12-28)
 
 Added `finiteGeneralMixedOutcomeProbability_six_stage_fifth_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the six-stage joint Born probabilities over the fifth outcome equals the trace probability obtained by retaining the first four and sixth selected outcomes while inserting the fifth measurement's nonselective Kraus operation between the four-stage prefix and the final selected operation. This is the scalar counterpart of the existing six-stage fifth-outcome selective-matrix marginal.
