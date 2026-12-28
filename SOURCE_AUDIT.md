@@ -21135,8 +21135,7 @@ identity. It is appended inside `namespace CRPCRD` and the existing
 outside proof blocks and doc-comment gaps. No existing definition or
 theorem statement was changed.
 
-**UNVERIFIED:** implementation source commit
-`7ed56d332c00427abd0ab3d3912ec98efaf7f8cd` is pushed to `main`.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `99d38a5`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_compl`.
 Muse's Lean 4.19.0 target-module and full-repository builds are pending.
 No `error/error.md` changes and no GitHub Actions were used.
 
