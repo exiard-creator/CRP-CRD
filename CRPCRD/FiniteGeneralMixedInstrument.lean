@@ -1921,8 +1921,8 @@ theorem finiteGeneralSelectiveMatrix_two_stage_second_outcome_marginal
         ρ.matrix *
         ((finiteGeneralPOVMKraus M k *
           finiteGeneralPOVMKraus N l)ᴴ)) =
-      finiteGeneralSelectiveMatrix M k
-        (finiteGeneralNonselectiveMatrix N ρ) := by
+      finiteGeneralPOVMKraus M k * finiteGeneralNonselectiveMatrix N ρ *
+        (finiteGeneralPOVMKraus M k)ᴴ := by
   classical
   calc
     (∑ l,
@@ -1943,8 +1943,8 @@ theorem finiteGeneralSelectiveMatrix_two_stage_second_outcome_marginal
           (finiteGeneralPOVMKraus N l)ᴴ) *
         (finiteGeneralPOVMKraus M k)ᴴ := by
           rw [Matrix.mul_sum, Matrix.sum_mul]
-    _ = finiteGeneralSelectiveMatrix M k
-        (finiteGeneralNonselectiveMatrix N ρ) := by
+    _ = finiteGeneralPOVMKraus M k * finiteGeneralNonselectiveMatrix N ρ *
+        (finiteGeneralPOVMKraus M k)ᴴ := by
           rfl
 
 end
