@@ -1812,13 +1812,13 @@ theorem finiteGeneralMixedOutcomeProbability_six_stage_last_outcome_marginal
     (ρ : FiniteGeneralDensityState ι) :
     (∑ p,
       (Matrix.trace
-        (((((((finiteGeneralPOVMKraus M k *
+        ((((((finiteGeneralPOVMKraus M k *
             finiteGeneralPOVMKraus N l) *
             finiteGeneralPOVMKraus P m) *
             finiteGeneralPOVMKraus Q n) *
             finiteGeneralPOVMKraus R o) *
             finiteGeneralPOVMKraus S p) * ρ.matrix *
-          (((((((finiteGeneralPOVMKraus M k *
+          ((((((finiteGeneralPOVMKraus M k *
               finiteGeneralPOVMKraus N l) *
               finiteGeneralPOVMKraus P m) *
               finiteGeneralPOVMKraus Q n) *
@@ -1839,13 +1839,13 @@ theorem finiteGeneralMixedOutcomeProbability_six_stage_last_outcome_marginal
   calc
     (∑ p,
         (Matrix.trace
-          (((((((finiteGeneralPOVMKraus M k *
+          ((((((finiteGeneralPOVMKraus M k *
               finiteGeneralPOVMKraus N l) *
               finiteGeneralPOVMKraus P m) *
               finiteGeneralPOVMKraus Q n) *
               finiteGeneralPOVMKraus R o) *
               finiteGeneralPOVMKraus S p) * ρ.matrix *
-            (((((((finiteGeneralPOVMKraus M k *
+            ((((((finiteGeneralPOVMKraus M k *
                 finiteGeneralPOVMKraus N l) *
                 finiteGeneralPOVMKraus P m) *
                 finiteGeneralPOVMKraus Q n) *
@@ -1859,7 +1859,7 @@ theorem finiteGeneralMixedOutcomeProbability_six_stage_last_outcome_marginal
                 finiteGeneralPOVMKraus Q n) *
                 finiteGeneralPOVMKraus R o) *
                 finiteGeneralPOVMKraus S p) * ρ.matrix *
-              (((((((finiteGeneralPOVMKraus M k *
+              ((((((finiteGeneralPOVMKraus M k *
                   finiteGeneralPOVMKraus N l) *
                   finiteGeneralPOVMKraus P m) *
                   finiteGeneralPOVMKraus Q n) *
