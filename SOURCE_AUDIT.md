@@ -21233,4 +21233,17 @@ Added `finiteGeneralSelectiveMatrix_nine_stage_finite_event_compose` to `CRPCRD/
 
 **Duplicate and placement check:** exact-name inspection found no existing declaration. The theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. The proof expands the nine finite sums stage by stage and applies the adjoint-of-product identity at the terminal branch. No existing definition or theorem statement was changed.
 
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `f030670`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the nine-stage finite-event selective composition theorem. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般POVMの10段階有限イベント選択的計測合成則 (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_ten_stage_finite_event_compose` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It extends the nine-stage finite-event selective Kraus composition identity to ten sequential finite general-POVM instruments, preserving the chronological order of all ten Kraus factors and allowing arbitrary finite event restrictions at every stage.
+
+**Assumptions:** finite coordinate type and ten finite outcome types; ten normalized finite general POVMs with positive effects; arbitrary finite event subsets at all ten stages; and arbitrary complex matrix input. No positivity, Hermiticity, trace normalization, positive event probability, commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection found no existing declaration. The theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. Its proof distributes each finite matrix sum stage by stage and applies the adjoint-of-product identity at the terminal branch. No existing definition or theorem statement was changed.
+
 **UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
