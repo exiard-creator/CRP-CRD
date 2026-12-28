@@ -1,3 +1,21 @@
+## 4段階・異なる有限結果型を持つ任意 Kraus channel の合成・平坦化則 (2026-12-28)
+
+Added finiteProjectiveLudersChannel_four_stage_compose_eq_product_family to CRPCRD/FiniteGeneralMixedInstrument.lean. The theorem flattens four successive finite Kraus channels into one channel indexed by κ × (lam × (nu × xi)), preserving chronological operator order as P k * (Q l * (R n * S o)). It is a genuine four-stage extension of the existing two- and three-stage laws.
+
+**Assumptions:** finite outcome types κ, lam, nu, xi and the existing finite coordinate type ι; arbitrary complex Kraus families and arbitrary complex input matrix. No self-adjointness, projection, orthogonality, completeness, positivity, trace normalization, or commutation assumptions are imposed.
+
+**Duplicate check:** inspected the complete current source and confirmed the exact four-stage declaration was absent before insertion. Existing two-stage arbitrary-index composition and three-stage flattening results did not provide the four-stage statement. The declaration is inside namespace CRPCRD and the existing noncomputable section, immediately after the three-stage composition theorem and before the general POVM channel definitions. It composes the existing fully polymorphic two-stage identity twice. No existing declaration or theorem statement was changed.
+
+**UNVERIFIED:** source commit 31cad4d00a93f76628cc72123600f7b6aabc68b0 is pushed to main. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository builds are pending. No GitHub Actions were used.
+
+---
+
+## 5段階有限一般 POVM の第2結果周辺化定理 — Muse確認 (2026-12-28)
+
+Muse confirmed source commit 219261934c55a46aebe9e8ed08f9a55db8b9387f: CRPCRD.FiniteGeneralMixedInstrument exited 0 with zero errors, and the full-repository build succeeded. The two specified closing-parenthesis corrections in finiteGeneralSelectiveMatrix_five_stage_second_outcome_marginal are therefore VERIFIED. No theorem statement or other source declaration was changed by that repair.
+
+---
+
 ## 収縮減衰付き摂動誤差の非重み付き有限和上界 (2026-12-28)
 
 Added `finiteStochasticEvolutionNonautonomousWeightedPerturbationError_le_sum` to `CRPCRD/FiniteStochasticEvolution.lean`. It bounds the recursively accumulated contraction-damped error by the ordinary finite sum of the per-step error bounds. Unlike the uniform-ε estimate, the stepwise errors δ r may vary arbitrarily with time; later contraction can only reduce their total contribution.
