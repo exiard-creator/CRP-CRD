@@ -1,3 +1,15 @@
+## 7段階有限一般 POVM Lüders channel の合成・Kraus 平坦化則 (2026-12-28)
+
+Added `finiteGeneralPOVMLudersChannel_seven_stage_compose_eq_product_kraus` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It flattens seven sequential finite general-POVM Lüders channels with independent outcome types into one finite Kraus-sum channel indexed by the nested seven-fold outcome product. The operator order follows the chronological measurement order.
+
+**Assumptions:** finite coordinate type and seven finite outcome types; seven normalized finite POVMs with positive effects, encoded by `FiniteGeneralPOVM`; and an arbitrary complex input matrix. No positivity, Hermiticity, trace-normalization, commutation, invertibility, or full-rank assumption is imposed on the input or composite Kraus products.
+
+**Duplicate check:** exact-name GitHub code search and source inspection found no seven-stage composition declaration. The source already contains the six-stage POVM-specific composition law and the distinct-finite-index two-stage arbitrary-Kraus composition law. The new theorem is placed immediately after the six-stage POVM composition theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, before the six-stage marginal declarations and outside all proof blocks. Its proof flattens the inner six POVM channels using the existing six-stage theorem, then composes the outer channel using the arbitrary-Kraus distinct-index law. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 6段階有限一般 POVM の第2結果スカラー確率周辺化則 (2026-12-28)
 
 Added `finiteGeneralMixedOutcomeProbability_six_stage_second_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the six-stage joint Born probabilities over the second outcome equals the trace probability of the retained first, third, fourth, fifth, and sixth outcomes with the second measurement's nonselective Kraus operation inserted between the first selected operator and the retained suffix. This is the scalar-probability counterpart of the six-stage second-outcome selective-matrix marginal.
