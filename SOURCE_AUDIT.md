@@ -1,3 +1,15 @@
+## 収縮減衰付き摂動誤差の有限時間区間合成則 (2026-12-28)
+
+Added `finiteStochasticEvolutionNonautonomousWeightedPerturbationError_split` to `CRPCRD/FiniteStochasticEvolution.lean`. The theorem gives an exact two-segment composition identity for the recursively accumulated perturbation error: errors from the first segment are damped by the product of all contraction factors in the shifted second segment, while errors injected in the second segment are represented by the same recurrence on the shifted sequences.
+
+**Assumptions:** arbitrary real-valued sequences of contraction factors and nonnegative-error bounds are not required for the algebraic identity; only two finite horizons are assumed. In the stochastic stability application, the existing theorem supplies the usual nonnegativity and [0,1] contraction hypotheses. The identity itself is stronger because it is valid for arbitrary real sequences.
+
+**Duplicate check:** exact-name search returned no declaration. The audit and source already contain the recursive weighted-error definition and the full-horizon damped perturbation estimate, but no exact finite-horizon split/composition identity for the accumulated error. The theorem is placed inside `namespace CRPCRD.Omnidirectional`, immediately after the referenced recursive definition and its existing finite-horizon bound, at the end of the module and outside all proof blocks. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source commit `3480121d99ea2f140efbaa27d70077c5f006d6ba` is pushed to `main`. Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 一様な一段摂動上界による非自律有限確率発展の線形時間安定性 (2026-12-28)
 
 Added `finiteStochasticEvolutionNonautonomousIterate_l1_uniform_contraction_perturbation_bound` to `CRPCRD/FiniteStochasticEvolution.lean`. It converts the contraction-damped perturbation estimate into a uniform finite-horizon bound: when every step has an L¹ contraction factor in [0,1] and every columnwise kernel discrepancy is at most ε, the final state discrepancy is bounded by the initial discrepancy multiplied by the contraction product, plus m ε.
@@ -6,7 +18,7 @@ Added `finiteStochasticEvolutionNonautonomousIterate_l1_uniform_contraction_pert
 
 **Duplicate check:** exact-name search found no existing declaration. The module had a general perturbation estimate with time-varying error bounds and the newer contraction-damped estimate with arbitrary δ r. Neither states the uniform per-step specialization with the explicit linear m ε envelope. The theorem is placed at the end of `namespace CRPCRD.Omnidirectional`, after the damped estimate and its accumulated-error definition. All finite types and hypotheses are explicit; no existing definition or theorem statement was changed.
 
-**UNVERIFIED:** corrected source commit `e5723f2458d7a9836ee175f3a4a040c1e981353c` is pushed to `main`. Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `a02954e`: target module `CRPCRD.FiniteStochasticEvolution` exited 0 with zero errors, and the full-repository build succeeded. This verifies source commit `e5723f2458d7a9836ee175f3a4a040c1e981353c`. No corrected source commit `e5723f2458d7a9836ee175f3a4a040c1e981353c` is pushed to `main`. Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
