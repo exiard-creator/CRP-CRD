@@ -6,7 +6,7 @@ Added `finiteStochasticEvolutionNonautonomousWeightedPerturbationError_le_sum` t
 
 **Duplicate check:** exact-name search returned no match. Semantic search found the underlying one-step perturbation inequality and the weighted recursive error, but no finite-horizon theorem bounding that weighted recurrence by the sum of arbitrary time-varying error bounds. The theorem is appended inside `namespace CRPCRD.Omnidirectional`, after the recurrence definition and the existing damped and split estimates. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source commit `9a158899e10a4fe90111128e877cbbf8b0754da5` is pushed to `main`. Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `7a81e482d8cb3fb83520837f64e89b38921b316a`: target module `CRPCRD.FiniteStochasticEvolution` exited 0 with zero errors, and the full-repository build succeeded. This verifies source commit `9a158899e10a4fe90111128e877cbbf8b0754da5` and its proof correction. No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
@@ -18534,3 +18534,16 @@ was changed.
 \`main\`. Muse Lean 4.19.0 target-module and full-repository
 builds are pending. No \`error/error.md\` changes and no
 GitHub Actions were used.
+
+
+---
+
+## 時間依存の収縮率・摂動上界による有限確率発展の L¹ 安定性 (2026-12-28)
+
+Added `finiteStochasticEvolutionNonautonomousIterate_l1_variable_contraction_perturbation_bound` to `CRPCRD/FiniteStochasticEvolution.lean`. This gives a finite-horizon L¹ estimate with both a time-varying contraction factor and a time-varying one-step kernel discrepancy: the initial-state difference is multiplied by the product of the reference contraction factors, and the perturbations accumulate as the finite sum of their individual bounds.
+
+**Assumptions:** a fixed finite state space; two sequences of finite nonnegative column-stochastic kernels K and L; for every time r, a pairwise L¹ contraction estimate for K r with coefficient q r, where 0 ≤ q r ≤ 1; nonnegative columnwise L¹ discrepancy bounds δ r for K r and L r; arbitrary initial finite probability states; and a finite horizon. No uniform perturbation bound, minorization, invariant state, reversibility, or time-homogeneity is assumed.
+
+**Duplicate check:** exact-name search and semantic searches for a finite nonautonomous L¹ stability theorem with arbitrary time-dependent columnwise discrepancy bounds returned no match. The existing damped perturbation theorem yields the same estimate with a recursive weighted-error term; the newly verified finite-sum lemma bounds that term by the sum of the individual δ r. This theorem combines those results into an explicit variable-error finite-horizon bound, not a mere restatement of the uniform-ε corollary. It is appended inside `namespace CRPCRD.Omnidirectional`, after both referenced theorems and outside all proof blocks. All finite types and hypotheses are explicit. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source commit `6fdbd02f5f491341593ec8e253edc7e3532ac3a0` is pushed to `main`. Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
