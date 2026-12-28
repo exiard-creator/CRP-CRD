@@ -5501,40 +5501,9 @@ theorem finiteGeneralSelectiveMatrix_eight_stage_first_outcome_marginal
     (l : lam) (m : nu) (n : xi) (o : omega)
     (p : tau) (q : upsilon) (r : phi)
     (ρ : FiniteGeneralDensityState ι) :
-    (∑ k,
-      ((finiteGeneralPOVMKraus M k *
-        (((((((finiteGeneralPOVMKraus N l *
-          finiteGeneralPOVMKraus P m) *
-          finiteGeneralPOVMKraus Q n) *
-          finiteGeneralPOVMKraus R o) *
-          finiteGeneralPOVMKraus S p) *
-          finiteGeneralPOVMKraus T q) *
-          finiteGeneralPOVMKraus U r)) *
-        ρ.matrix *
-        (finiteGeneralPOVMKraus M k *
-          (((((((finiteGeneralPOVMKraus N l *
-            finiteGeneralPOVMKraus P m) *
-            finiteGeneralPOVMKraus Q n) *
-            finiteGeneralPOVMKraus R o) *
-            finiteGeneralPOVMKraus S p) *
-            finiteGeneralPOVMKraus T q) *
-            finiteGeneralPOVMKraus U r))ᴴ)) =
-      ∑ k, finiteGeneralPOVMKraus M k *
-        (((((((finiteGeneralPOVMKraus N l *
-          finiteGeneralPOVMKraus P m) *
-          finiteGeneralPOVMKraus Q n) *
-          finiteGeneralPOVMKraus R o) *
-          finiteGeneralPOVMKraus S p) *
-          finiteGeneralPOVMKraus T q) *
-          finiteGeneralPOVMKraus U r) *
-        ρ.matrix *
-        (((((((finiteGeneralPOVMKraus N l *
-          finiteGeneralPOVMKraus P m) *
-          finiteGeneralPOVMKraus Q n) *
-          finiteGeneralPOVMKraus R o) *
-          finiteGeneralPOVMKraus S p) *
-          finiteGeneralPOVMKraus T q) *
-          finiteGeneralPOVMKraus U r)ᴴ) *
+    (∑ k, ((finiteGeneralPOVMKraus M k * ((((((finiteGeneralPOVMKraus N l * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p) * finiteGeneralPOVMKraus T q) * finiteGeneralPOVMKraus U r)) * ρ.matrix *
+        (finiteGeneralPOVMKraus M k * ((((((finiteGeneralPOVMKraus N l * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p) * finiteGeneralPOVMKraus T q) * finiteGeneralPOVMKraus U r))ᴴ)) =
+      ∑ k, finiteGeneralPOVMKraus M k * (((((((finiteGeneralPOVMKraus N l * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p) * finiteGeneralPOVMKraus T q) * finiteGeneralPOVMKraus U r) * ρ.matrix * ((((((finiteGeneralPOVMKraus N l * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p) * finiteGeneralPOVMKraus T q) * finiteGeneralPOVMKraus U r)ᴴ) *
         (finiteGeneralPOVMKraus M k)ᴴ := by
   classical
   let A := ((((((finiteGeneralPOVMKraus N l *
@@ -5553,22 +5522,7 @@ theorem finiteGeneralSelectiveMatrix_eight_stage_first_outcome_marginal
           intro k hk
           rw [Matrix.conjTranspose_mul]
           simp [A, Matrix.mul_assoc, Matrix.conjTranspose_mul]
-    _ = ∑ k, finiteGeneralPOVMKraus M k *
-          (((((((finiteGeneralPOVMKraus N l *
-            finiteGeneralPOVMKraus P m) *
-            finiteGeneralPOVMKraus Q n) *
-            finiteGeneralPOVMKraus R o) *
-            finiteGeneralPOVMKraus S p) *
-            finiteGeneralPOVMKraus T q) *
-            finiteGeneralPOVMKraus U r) *
-          ρ.matrix *
-          (((((((finiteGeneralPOVMKraus N l *
-            finiteGeneralPOVMKraus P m) *
-            finiteGeneralPOVMKraus Q n) *
-            finiteGeneralPOVMKraus R o) *
-            finiteGeneralPOVMKraus S p) *
-            finiteGeneralPOVMKraus T q) *
-            finiteGeneralPOVMKraus U r)ᴴ) *
+    _ = ∑ k, finiteGeneralPOVMKraus M k * (((((((finiteGeneralPOVMKraus N l * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p) * finiteGeneralPOVMKraus T q) * finiteGeneralPOVMKraus U r) * ρ.matrix * ((((((finiteGeneralPOVMKraus N l * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p) * finiteGeneralPOVMKraus T q) * finiteGeneralPOVMKraus U r)ᴴ) *
           (finiteGeneralPOVMKraus M k)ᴴ := by
           rfl
 
