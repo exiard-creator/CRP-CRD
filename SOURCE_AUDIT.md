@@ -19465,8 +19465,46 @@ after the referenced two-stage chain-rule and conditional-state
 scaling declarations, outside all existing proof blocks. No existing
 definition or theorem statement was changed.
 
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit
+`1a7bbc5`: target module `CRPCRD.FiniteGeneralMixedInstrument`
+exited 0 with zero errors, and the full-repository build succeeded.
+This verifies source commit
+`1a7bbc572b2cb40f654d9d6e00c512ff7f6202ac`. No
+`error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 三段階逐次測定の最初の結果周辺化 (2026-12-28)
+
+Added `finiteGeneralSelectiveMatrix_three_stage_first_outcome_marginal`
+to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the
+three-stage unnormalized selective output matrices over every
+first-measurement outcome is exactly the ordered pair of later
+selected Kraus operators surrounding the first measurement's
+nonselective output. This is the first-outcome counterpart to the
+existing three-stage last-outcome marginal; the two identities
+expose how forgetting either endpoint of a sequential instrument
+retains the disturbance of the unobserved measurement.
+
+**Assumptions:** finite coordinate and outcome types; three normalized
+finite POVMs with positive effects; and an arbitrary finite density
+input. No conditional-state positivity, commutation, invertibility,
+full-rank, or positive-probability assumption is imposed.
+
+**Duplicate check:** exact-name search for
+`finiteGeneralSelectiveMatrix_three_stage_first_outcome_marginal`
+returned no match. Inspection found the two-stage second-outcome
+marginal and the three-stage last-outcome marginal, but no
+three-stage first-outcome marginal with the two later outcomes fixed.
+The declaration is placed inside `namespace CRPCRD` and the
+existing `noncomputable section`, after the referenced
+`finiteGeneralNonselectiveMatrix` and three-stage marginal
+declarations, outside all existing proof blocks. No existing
+definition or theorem statement was changed.
+
 **UNVERIFIED:** source commit
-`96f4b38e07fe32ce5532ba40a58c952a70d38895` is pushed to
+`056b642410f72545c1fce1a935e7eff30fc3d588` is pushed to
 `main`. Muse's Lean 4.19.0 target-module and full-repository builds
 are pending. No `error/error.md` changes and no GitHub Actions were
 used.
