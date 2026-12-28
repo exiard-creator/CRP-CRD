@@ -19078,7 +19078,46 @@ and the existing `noncomputable section`, after the channel
 definition and all referenced declarations, outside all existing
 proof blocks. No existing definition or theorem statement was changed.
 
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit
+`130e386`: target module `CRPCRD.FiniteGeneralMixedInstrument`
+exited 0 with zero errors, and the full-repository build succeeded.
+This verifies source commit
+`c28317dc27d1273f4aa1283aa3f0f8d1f87ab0b5`. No
+`error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM Lüders channel の直交射影 Kraus 系に対する冪等性 (2026-12-28)
+
+Added
+`finiteGeneralPOVMLudersChannel_idempotent_of_orthogonal_projector_kraus`
+to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It proves that
+applying the same finite general-POVM Lüders channel twice has the
+same effect as applying it once, provided its square-root Kraus
+operators are mutually orthogonal projections. This specializes the
+existing projective Lüders idempotence theorem to a normalized
+general-POVM representation.
+
+**Assumptions:** finite coordinate and outcome types; a normalized
+finite POVM with positive effects, encoded by `FiniteGeneralPOVM`;
+idempotence of every square-root Kraus operator; and zero ordered
+products for distinct outcomes. Self-adjointness follows from
+positive semidefiniteness of the POVM effects. The input is an
+arbitrary complex matrix, with no positivity, Hermiticity, or
+trace-one assumption.
+
+**Duplicate check:** exact-name search for
+`finiteGeneralPOVMLudersChannel_idempotent_of_orthogonal_projector_kraus`
+returned no match. Semantic search found the general projective
+Lüders-channel idempotence theorem, but no specialization to the
+square-root Kraus family of a finite general POVM. The declaration is
+appended inside `namespace CRPCRD` and the existing noncomputable
+section, after the channel and projective idempotence declarations.
+All finite types are inherited explicitly from the section variables.
+No existing definition or theorem statement was changed.
+
 **UNVERIFIED:** source commit
-`c28317dc27d1273f4aa1283aa3f0f8d1f87ab0b5` is pushed to `main`.
+`832a2ff3efa3edbbe7a0c8e5dd0c41e676bc71ae` is pushed to `main`.
 Muse Lean 4.19.0 target-module and full-repository builds are pending.
 No `error/error.md` changes and no GitHub Actions were used.
