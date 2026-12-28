@@ -2689,11 +2689,14 @@ theorem finiteGeneralSelectiveMatrix_four_stage_first_outcome_marginal
     finiteGeneralPOVMKraus Q n
   calc
     (∑ m,
-        ((finiteGeneralPOVMKraus P m * A) * ρ.matrix) *
-          (finiteGeneralPOVMKraus P m * A)ᴴ) =
-        ∑ m, finiteGeneralPOVMKraus P m *
-          (A * ρ.matrix * Aᴴ) *
-          (finiteGeneralPOVMKraus P m)ᴴ := by
+      (((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
+          finiteGeneralPOVMKraus M k) * finiteGeneralPOVMKraus Q n) *
+        ρ.matrix *
+        ((((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
+            finiteGeneralPOVMKraus M k) * finiteGeneralPOVMKraus Q n)ᴴ)) =
+      ∑ m, finiteGeneralPOVMKraus P m *
+        (A * ρ.matrix * Aᴴ) *
+        (finiteGeneralPOVMKraus P m)ᴴ := by
           apply Finset.sum_congr rfl
           intro m hm
           rw [Matrix.conjTranspose_mul]
@@ -2706,7 +2709,6 @@ theorem finiteGeneralSelectiveMatrix_four_stage_first_outcome_marginal
                 finiteGeneralPOVMKraus Q n)ᴴ)) *
           (finiteGeneralPOVMKraus P m)ᴴ := by
           rfl
-
 
 end
 
