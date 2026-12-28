@@ -8563,6 +8563,36 @@ theorem finiteGeneralMixedOutcomeProbability_nine_stage_first_two_outcomes_joint
   simpa [B] using h
 
 
+/-- The probability of an arbitrary finite event of POVM outcomes is
+the Born trace of the sum of its effects. This is the finite
+coarse-graining law: a subset of mutually exclusive outcomes can be
+treated as one event without normalizing any conditional state.
+
+**Assumptions:** a finite coordinate type, a finite outcome type, a
+normalized finite POVM with positive effects (encoded by
+`FiniteGeneralPOVM`), an arbitrary finite density input, and an
+arbitrary subset of outcomes. No commutation, invertibility,
+full-rank, or positive-probability assumption is imposed.
+-/
+theorem finiteGeneralMixedOutcomeProbability_sum_eq_effectTrace
+    (M : FiniteGeneralPOVM ι κ)
+    (ρ : FiniteGeneralDensityState ι)
+    (S : Finset κ) :
+    (∑ k ∈ S, finiteGeneralMixedOutcomeProbability M k ρ) =
+      (Matrix.trace (ρ.matrix * (∑ k ∈ S, M.effects k))).re := by
+  classical
+  calc
+    (∑ k ∈ S, finiteGeneralMixedOutcomeProbability M k ρ) =
+        ∑ k ∈ S, (Matrix.trace (ρ.matrix * M.effects k)).re := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          exact finiteGeneralMixedOutcomeProbability_eq_effectTrace M k ρ
+    _ = (Matrix.trace (∑ k ∈ S, ρ.matrix * M.effects k)).re := by
+          rw [Matrix.trace_sum, Complex.re_sum]
+    _ = (Matrix.trace (ρ.matrix * (∑ k ∈ S, M.effects k))).re := by
+          rw [Matrix.mul_sum]
+
+
 end
 
 
