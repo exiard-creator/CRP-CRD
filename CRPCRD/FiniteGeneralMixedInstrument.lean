@@ -2024,20 +2024,6 @@ theorem finiteGeneralSelectiveMatrix_six_stage_third_outcome_marginal
             rfl
 
 
-/-- The scalar Born-probability marginal for a six-stage finite
-general-POVM experiment obtained by forgetting the first outcome.
-Summing the joint probabilities over the first measurement's
-outcomes equals the trace probability of the retained five-stage
-branch after applying the first measurement's nonselective Kraus
-operation. This is the scalar counterpart of
-`finiteGeneralSelectiveMatrix_six_stage_first_outcome_marginal`.
-
-**Assumptions:** finite coordinate and six finite outcome types; six
-normalized finite POVMs with positive effects; and an arbitrary
-finite density input. No conditional-state normalization,
-positive-probability, commutation, invertibility, or full-rank
-assumption is imposed.
--/
 /-- The six-stage finite general-POVM selective-matrix marginal
 obtained by forgetting the second measurement outcome while retaining
 the first, third, fourth, fifth, and sixth selected outcomes. Summing
@@ -2066,72 +2052,48 @@ theorem finiteGeneralSelectiveMatrix_six_stage_second_outcome_marginal
     (S : FiniteGeneralPOVM ι tau)
     (k : κ) (m : nu) (n : xi) (o : omega) (p : tau)
     (ρ : FiniteGeneralDensityState ι) :
-    (∑ l,
-      (((((finiteGeneralPOVMKraus M k *
-          finiteGeneralPOVMKraus N l) *
-          finiteGeneralPOVMKraus P m) *
-          finiteGeneralPOVMKraus Q n) *
-          finiteGeneralPOVMKraus R o) *
-          finiteGeneralPOVMKraus S p) * ρ.matrix *
-        (((((finiteGeneralPOVMKraus M k *
-            finiteGeneralPOVMKraus N l) *
-            finiteGeneralPOVMKraus P m) *
-            finiteGeneralPOVMKraus Q n) *
-            finiteGeneralPOVMKraus R o) *
-            finiteGeneralPOVMKraus S p)ᴴ)) =
+    (∑ l, (((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) * (((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p)) * ρ.matrix *
+        ((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) * (((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p))ᴴ)) =
       finiteGeneralPOVMKraus M k *
-        (∑ l,
-          finiteGeneralPOVMKraus N l *
-            (((((finiteGeneralPOVMKraus P m *
-                finiteGeneralPOVMKraus Q n) *
-                finiteGeneralPOVMKraus R o) *
-                finiteGeneralPOVMKraus S p) * ρ.matrix *
-              ((((finiteGeneralPOVMKraus P m *
-                  finiteGeneralPOVMKraus Q n) *
-                  finiteGeneralPOVMKraus R o) *
-                  finiteGeneralPOVMKraus S p)ᴴ)) *
-            (finiteGeneralPOVMKraus N l)ᴴ) *
+        (∑ l, finiteGeneralPOVMKraus N l *
+            ((((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p) * ρ.matrix * (((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p)ᴴ) * (finiteGeneralPOVMKraus N l)ᴴ) *
         (finiteGeneralPOVMKraus M k)ᴴ := by
   classical
   let A := finiteGeneralPOVMKraus M k
-  let B := (((finiteGeneralPOVMKraus P m *
-    finiteGeneralPOVMKraus Q n) *
-    finiteGeneralPOVMKraus R o) *
-    finiteGeneralPOVMKraus S p)
+  let B := (((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p)
   calc
-    (∑ l,
-        (((A * finiteGeneralPOVMKraus N l) * B) * ρ.matrix) *
-          ((A * finiteGeneralPOVMKraus N l) * B)ᴴ) =
-      ∑ l, A *
-        (finiteGeneralPOVMKraus N l *
-          (B * ρ.matrix * Bᴴ) *
-          (finiteGeneralPOVMKraus N l)ᴴ) * Aᴴ := by
+    (∑ l, (((A * finiteGeneralPOVMKraus N l) * B) * ρ.matrix *
+          ((A * finiteGeneralPOVMKraus N l) * B)ᴴ)) =
+      ∑ l, A * (finiteGeneralPOVMKraus N l *
+          (B * ρ.matrix * Bᴴ) * (finiteGeneralPOVMKraus N l)ᴴ) * Aᴴ := by
             apply Finset.sum_congr rfl
             intro l hl
             rw [Matrix.conjTranspose_mul]
             simp [A, B, Matrix.mul_assoc, Matrix.conjTranspose_mul]
-    _ = A *
-        (∑ l,
-          finiteGeneralPOVMKraus N l *
-            (B * ρ.matrix * Bᴴ) *
-            (finiteGeneralPOVMKraus N l)ᴴ) * Aᴴ := by
+    _ = A * (∑ l, finiteGeneralPOVMKraus N l *
+            (B * ρ.matrix * Bᴴ) * (finiteGeneralPOVMKraus N l)ᴴ) * Aᴴ := by
             rw [Matrix.mul_sum, Matrix.sum_mul]
     _ = finiteGeneralPOVMKraus M k *
-        (∑ l,
-          finiteGeneralPOVMKraus N l *
-            ((((finiteGeneralPOVMKraus P m *
-                finiteGeneralPOVMKraus Q n) *
-                finiteGeneralPOVMKraus R o) *
-                finiteGeneralPOVMKraus S p) * ρ.matrix *
-              ((((finiteGeneralPOVMKraus P m *
-                  finiteGeneralPOVMKraus Q n) *
-                  finiteGeneralPOVMKraus R o) *
-                  finiteGeneralPOVMKraus S p)ᴴ)) *
-            (finiteGeneralPOVMKraus N l)ᴴ) *
-        (finiteGeneralPOVMKraus M k)ᴴ := by
+          (∑ l, finiteGeneralPOVMKraus N l *
+              ((((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p) * ρ.matrix * (((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p)ᴴ) * (finiteGeneralPOVMKraus N l)ᴴ) *
+          (finiteGeneralPOVMKraus M k)ᴴ := by
             rfl
 
 
+/-- The scalar Born-probability marginal for a six-stage finite
+general-POVM experiment obtained by forgetting the first outcome.
+Summing the joint probabilities over the first measurement's
+outcomes equals the trace probability of the retained five-stage
+branch after applying the first measurement's nonselective Kraus
+operation. This is the scalar counterpart of
+`finiteGeneralSelectiveMatrix_six_stage_first_outcome_marginal`.
+
+**Assumptions:** finite coordinate and six finite outcome types; six
+normalized finite POVMs with positive effects; and an arbitrary
+finite density input. No conditional-state normalization,
+positive-probability, commutation, invertibility, or full-rank
+assumption is imposed.
+-/
 theorem finiteGeneralMixedOutcomeProbability_six_stage_first_outcome_marginal
     {lam nu xi omega tau : Type*}
     [Fintype lam] [DecidableEq lam]
