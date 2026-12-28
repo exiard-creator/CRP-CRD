@@ -1947,6 +1947,53 @@ theorem finiteGeneralSelectiveMatrix_two_stage_second_outcome_marginal
         (finiteGeneralPOVMKraus M k)ᴴ := by
           rfl
 
+
+/-- Summing the joint Born probabilities over every outcome of the
+second measurement gives the probability of the first selected
+outcome evaluated after the second measurement's nonselective state
+change. In general this need not equal the first-outcome probability
+before the second measurement: the identity makes the disturbance
+visible at the scalar probability level.
+
+**Assumptions:** finite coordinate and outcome types; two normalized
+finite POVMs with positive effects; and an arbitrary finite density
+input. No commutation, invertibility, full-rank, or positive-probability
+assumption is imposed.
+-/
+theorem finiteGeneralMixedOutcomeProbability_two_stage_second_outcome_marginal
+    {lam : Type*} [Fintype lam] [DecidableEq lam]
+    (M : FiniteGeneralPOVM ι κ) (N : FiniteGeneralPOVM ι lam)
+    (k : κ) (ρ : FiniteGeneralDensityState ι) :
+    (∑ l,
+      (Matrix.trace
+        ((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+          ρ.matrix *
+          ((finiteGeneralPOVMKraus M k *
+            finiteGeneralPOVMKraus N l)ᴴ))).re) =
+      (Matrix.trace
+        (finiteGeneralPOVMKraus M k *
+          finiteGeneralNonselectiveMatrix N ρ *
+          (finiteGeneralPOVMKraus M k)ᴴ)).re := by
+  calc
+    (∑ l,
+        (Matrix.trace
+          ((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+            ρ.matrix *
+            ((finiteGeneralPOVMKraus M k *
+              finiteGeneralPOVMKraus N l)ᴴ))).re) =
+        (Matrix.trace
+          (∑ l,
+            (finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+              ρ.matrix *
+              ((finiteGeneralPOVMKraus M k *
+                finiteGeneralPOVMKraus N l)ᴴ))).re := by
+          rw [Matrix.trace_sum, Complex.re_sum]
+    _ = (Matrix.trace
+          (finiteGeneralPOVMKraus M k *
+            finiteGeneralNonselectiveMatrix N ρ *
+            (finiteGeneralPOVMKraus M k)ᴴ)).re := by
+          rw [finiteGeneralSelectiveMatrix_two_stage_second_outcome_marginal]
+
 end
 
 
