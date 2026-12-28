@@ -8841,6 +8841,35 @@ theorem finiteGeneralEventConditionalDensity_finite_disjoint_union
             (hp a.1 a.2)).symm
 
 
+/-- A partition of all measurement outcomes into two disjoint finite
+events decomposes the nonselective post-measurement output into the
+probability-weighted conditional states of the two events. This is the
+ensemble reconstruction law for a complete two-cell coarse-graining.
+
+**Assumptions:** finite coordinate and outcome types; a normalized
+finite POVM with positive effects; an arbitrary finite density input;
+two disjoint finite events whose union is the full outcome type; and
+strictly positive probability for each event. No commutativity,
+invertibility, or full-rank assumption is imposed. -/
+theorem finiteGeneralEventConditionalDensity_partition_reconstruct_nonselective
+    (M : FiniteGeneralPOVM ι κ)
+    (S T : Finset κ)
+    (ρ : FiniteGeneralDensityState ι)
+    (hST : Disjoint S T)
+    (hcover : S ∪ T = Finset.univ)
+    (hpS : 0 < ∑ k in S, finiteGeneralMixedOutcomeProbability M k ρ)
+    (hpT : 0 < ∑ k in T, finiteGeneralMixedOutcomeProbability M k ρ) :
+    (∑ k in S, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+        (finiteGeneralEventConditionalDensity M S ρ hpS).matrix +
+      (∑ k in T, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+        (finiteGeneralEventConditionalDensity M T ρ hpT).matrix =
+      finiteGeneralNonselectiveMatrix M ρ := by
+  rw [← finiteGeneralEventConditionalDensity_scaled M S ρ hpS,
+    ← finiteGeneralEventConditionalDensity_scaled M T ρ hpT]
+  unfold finiteGeneralEventSelectiveMatrix finiteGeneralNonselectiveMatrix
+  rw [← hcover, Finset.sum_union hST]
+
+
 end
 
 
