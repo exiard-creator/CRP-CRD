@@ -19307,8 +19307,48 @@ conditional-state and two-stage composition declarations, outside
 existing proof blocks. No existing definition or theorem statement
 was changed.
 
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit
+`be6736c`: target module `CRPCRD.FiniteGeneralMixedInstrument`
+exited 0 with zero errors, and the full-repository build succeeded.
+This verifies source commit
+`a9c45e31c7fef954eb1064d3e191e4b6feee9147`. No
+`error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM の二段階逐次確率の第2結果周辺化則 (2026-12-28)
+
+Added
+`finiteGeneralMixedOutcomeProbability_two_stage_marginal` to
+`CRPCRD/FiniteGeneralMixedInstrument.lean`. It proves that summing
+the joint Born probabilities of the ordered composite Kraus branches
+over every outcome of the second measurement recovers the probability
+of the selected first-stage outcome. Thus the second-stage outcomes
+form a complete conditional distribution, weighted by the first
+outcome probability.
+
+**Assumptions:** finite coordinate and outcome types; two normalized
+finite POVMs with positive effects; a finite density input; and
+strict positivity of the selected first-stage probability, required
+to define the intermediate conditional density state. No
+invertibility or full-rank assumption is imposed on either effect or
+the input state.
+
+**Duplicate check:** exact-name search for
+`finiteGeneralMixedOutcomeProbability_two_stage_marginal`
+returned no match. The source contains the one-stage normalization
+`finiteGeneralMixedOutcomeProbability_sum_eq_one` and the
+two-stage scalar chain rule, but not the result identifying the sum
+of all joint second-stage branch probabilities with the first-stage
+probability. The theorem is appended inside `namespace CRPCRD` and
+the existing `noncomputable section`, after the conditional-state
+and sequential chain-rule declarations it references, outside all
+existing proof blocks. No existing definition or theorem statement
+was changed.
+
 **UNVERIFIED:** source commit
-`a9c45e31c7fef954eb1064d3e191e4b6feee9147` is pushed to
+`b092357dce852ff2a7f6a22485d4134f77624990` is pushed to
 `main`. Muse Lean 4.19.0 target-module and full-repository builds
 are pending. No `error/error.md` changes and no GitHub Actions were
 used.
