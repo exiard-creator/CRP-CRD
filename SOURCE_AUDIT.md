@@ -19733,4 +19733,16 @@ Added `finiteGeneralMixedOutcomeProbability_four_stage_first_outcome_marginal` t
 
 **Duplicate check:** exact-name GitHub code search returned no match. The source contained the four-stage first-outcome selective-matrix marginal and the four-stage last-outcome scalar marginal, but no scalar first-outcome marginal. The declaration is appended inside `namespace CRPCRD` and the existing noncomputable section, immediately after the four-stage first-outcome matrix marginal and outside all existing proof blocks. No existing definition or theorem statement was changed.
 
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `147ec1a`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the scalar first-outcome theorem in source commit `c17160e3f43b17d759702aca145f802b70afd68d`. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
+## 有限一般 POVM 四段階逐次測定の第二結果確率周辺化 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_four_stage_second_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the four-stage joint Born probabilities over the second measurement's outcomes gives the probability of the retained first, third, and fourth outcomes, with the second measurement's nonselective disturbance retained between the surrounding selected operations.
+
+**Assumptions:** finite coordinate and outcome types; four normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate check:** exact-name and related-name GitHub code searches returned no matches. The source contained the four-stage second-outcome selective-matrix marginal, but no scalar probability counterpart. The declaration is appended inside `namespace CRPCRD` and the existing noncomputable section, after the matrix marginal it references and outside all existing proof blocks. No existing definition or theorem statement was changed.
+
 **UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
