@@ -20542,7 +20542,7 @@ Added `finiteGeneralSelectiveMatrix_eleven_stage_first_outcome_marginal` to `CRP
 
 **Duplicate and placement check:** exact declaration inspection found no eleven-stage first-outcome selective-matrix marginal. The proof uses finite-sum congruence and the conjugate-transpose product rule, following the established six-stage first-outcome pattern. The theorem is placed after the eleven-stage declarations, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `a39257e`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralSelectiveMatrix_nine_stage_second_outcome_marginal` in source commit `a39257ecff72b298d60f895d46fec29b6b852223`. No `error/error.md` changes and no GitHub Actions were used.
 
 
 ---
@@ -20581,7 +20581,7 @@ Added `finiteGeneralMixedOutcomeProbability_nine_stage_first_outcome_marginal` t
 
 **Duplicate and placement check:** exact declaration-name inspection found no nine-stage first-outcome scalar marginal. The corresponding selective-matrix theorem is already present and is used by applying the real trace and finite trace/real-part linearity. The new theorem is placed immediately after that matrix theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, before the following ninth-outcome matrix theorem's doc comment, and outside all proof blocks. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `b2963be`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_nine_stage_first_outcome_marginal` in source commit `b2963beab885ea8e12543d8f41e3f2cb706150ab`. No `error/error.md` changes and no GitHub Actions were used.
 
 
 ---
@@ -20593,5 +20593,18 @@ Added `finiteGeneralSelectiveMatrix_nine_stage_second_outcome_marginal` to `CRPC
 **Assumptions:** finite coordinate type and nine finite outcome types; nine normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
 
 **Duplicate and placement check:** exact declaration-name inspection found no nine-stage second-outcome selective-matrix marginal. The proof follows the existing eleven-stage second-outcome factorization, shortened to the seven-stage suffix. It is placed after the existing nine-stage first-outcome matrix and scalar marginal theorems, inside `namespace CRPCRD` and the existing `noncomputable section`, before the ninth-outcome theorem's doc comment, and outside all proof blocks. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 九段階逐次測定の第二結果スカラー確率周辺化 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_nine_stage_second_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the real joint Born probabilities over the second outcome equals the real trace of the retained first-stage Kraus operator surrounding the second POVM's nonselective Kraus channel and the selected seven-stage suffix. This is the scalar-probability counterpart of `finiteGeneralSelectiveMatrix_nine_stage_second_outcome_marginal`.
+
+**Assumptions:** finite coordinate type and nine finite outcome types; nine normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** exact declaration-name inspection found no nine-stage second-outcome scalar probability marginal. The proof applies the real trace to the immediately preceding second-outcome selective-matrix theorem, using finite trace and real-part linearity. It is placed after the referenced matrix theorem and before the ninth-outcome theorem's doc comment, inside `namespace CRPCRD` and the existing `noncomputable section`, outside all proof blocks. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
