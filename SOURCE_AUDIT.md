@@ -21325,4 +21325,17 @@ Added `finiteGeneralSelectiveMatrix_ten_stage_finite_event_effect_trace_arbitrar
 
 **Duplicate and placement check:** exact declaration-name inspection found no prior declaration. The theorem is placed inside `namespace CRPCRD`, after the nine-stage trace-duality theorem it extends, and outside all proof blocks and doc-comment gaps. The proof distributes all ten finite sums, including the newly added tenth stage, then applies cyclicity of trace to each terminal branch. No existing definition or theorem statement was changed.
 
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `8545ad0`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the ten-stage finite-event trace-duality theorem. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般POVMの10段階目結果周辺化の任意行列版 (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_ten_stage_tenth_outcome_marginal_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It generalizes the existing ten-stage tenth-outcome marginal identity from density-state inputs to arbitrary complex matrices. Summing over the tenth outcome is exactly the final POVM's nonselective Kraus channel, conjugated by the retained nine-stage Kraus prefix.
+
+**Assumptions:** finite coordinate type and ten finite outcome types; ten normalized finite general POVMs with positive effects; fixed outcomes at the first nine stages; and an arbitrary complex input matrix. No positivity, Hermiticity, trace normalization, commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact-name search found no prior declaration. The theorem is placed inside `namespace CRPCRD`, immediately after the density-state tenth-outcome marginal theorem it generalizes and before the scalar probability counterpart; it is outside proof blocks and doc-comment gaps. The proof uses finite-sum congruence, the adjoint-of-product identity, and matrix sum distributivity. No existing definition or theorem statement was changed.
+
 **UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
