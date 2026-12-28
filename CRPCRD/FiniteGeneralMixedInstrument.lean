@@ -5383,6 +5383,90 @@ theorem finiteGeneralSelectiveMatrix_eight_stage_last_outcome_marginal
             finiteGeneralPOVMKraus T q)ᴴ)) := by
           rfl
 
+/-- The scalar Born-probability marginal obtained by forgetting the
+eighth outcome of an eight-stage finite general-POVM experiment. Summing
+the joint probabilities over the last outcome equals the real trace
+probability obtained by replacing the eighth selected operation with
+the eighth measurement's nonselective Lüders channel.
+
+**Assumptions:** finite coordinate type and eight finite outcome types;
+eight normalized finite POVMs with positive effects; and an arbitrary
+finite density input. No commutation, invertibility, full-rank,
+conditional-state normalization, or positive-probability assumption
+is imposed.
+-/
+theorem finiteGeneralMixedOutcomeProbability_eight_stage_last_outcome_marginal
+    {lam nu xi omega tau upsilon phi : Type*}
+    [Fintype lam] [DecidableEq lam]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    [Fintype omega] [DecidableEq omega]
+    [Fintype tau] [DecidableEq tau]
+    [Fintype upsilon] [DecidableEq upsilon]
+    [Fintype phi] [DecidableEq phi]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι nu)
+    (Q : FiniteGeneralPOVM ι xi)
+    (R : FiniteGeneralPOVM ι omega)
+    (S : FiniteGeneralPOVM ι tau)
+    (T : FiniteGeneralPOVM ι upsilon)
+    (U : FiniteGeneralPOVM ι phi)
+    (k : κ) (l : lam) (m : nu) (n : xi) (o : omega) (p : tau)
+    (q : upsilon) (ρ : FiniteGeneralDensityState ι) :
+    (∑ r, (Matrix.trace
+        ((((((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+            finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) *
+            finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p) *
+            finiteGeneralPOVMKraus T q) * finiteGeneralPOVMKraus U r) *
+          ρ.matrix *
+          ((((((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+              finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) *
+              finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p) *
+              finiteGeneralPOVMKraus T q) * finiteGeneralPOVMKraus U r)ᴴ))).re) =
+      (Matrix.trace
+        (((((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+            finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) *
+            finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p) *
+            finiteGeneralPOVMKraus T q) *
+          finiteGeneralNonselectiveMatrix U ρ *
+          (((((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+              finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) *
+              finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p) *
+              finiteGeneralPOVMKraus T q)ᴴ))).re := by
+  classical
+  let A := ((((((finiteGeneralPOVMKraus M k *
+    finiteGeneralPOVMKraus N l) *
+    finiteGeneralPOVMKraus P m) *
+    finiteGeneralPOVMKraus Q n) *
+    finiteGeneralPOVMKraus R o) *
+    finiteGeneralPOVMKraus S p) *
+    finiteGeneralPOVMKraus T q)
+  change
+    (∑ r, (Matrix.trace
+      ((A * finiteGeneralPOVMKraus U r) * ρ.matrix *
+        (A * finiteGeneralPOVMKraus U r)ᴴ)).re) =
+      (Matrix.trace
+        (A * finiteGeneralNonselectiveMatrix U ρ * Aᴴ)).re
+  calc
+    (∑ r, (Matrix.trace
+      ((A * finiteGeneralPOVMKraus U r) * ρ.matrix *
+        (A * finiteGeneralPOVMKraus U r)ᴴ)).re) =
+      (Matrix.trace
+        (∑ r,
+          (A * finiteGeneralPOVMKraus U r) * ρ.matrix *
+            (A * finiteGeneralPOVMKraus U r)ᴴ)).re := by
+          rw [Matrix.trace_sum, Complex.re_sum]
+    _ = (Matrix.trace
+          (A * finiteGeneralNonselectiveMatrix U ρ * Aᴴ)).re := by
+          have h :=
+            finiteGeneralSelectiveMatrix_eight_stage_last_outcome_marginal
+              M N P Q R S T U k l m n o p q ρ
+          have htrace := congrArg
+            (fun X : Matrix ι ι ℂ => (Matrix.trace X).re) h
+          rw [Matrix.trace_sum, Complex.re_sum]
+          simpa [A] using htrace
+
 
 end
 
