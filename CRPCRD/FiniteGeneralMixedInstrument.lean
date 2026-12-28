@@ -8816,9 +8816,9 @@ theorem finiteGeneralEventConditionalDensity_finite_disjoint_union
       finiteGeneralMixedOutcomeProbability M k ρ) :
     (∑ k in F.biUnion E, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
         (finiteGeneralEventConditionalDensity M (F.biUnion E) ρ hpUnion).matrix =
-      ∑ a in F,
-        (∑ k in E a, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
-          (finiteGeneralEventConditionalDensity M (E a) ρ (hp a (by assumption))).matrix := by
+      ∑ a in F.attach,
+        (∑ k in E a.1, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+          (finiteGeneralEventConditionalDensity M (E a.1) ρ (hp a.1 a.2)).matrix := by
   classical
   rw [finiteGeneralEventConditionalDensity_scaled M (F.biUnion E) ρ hpUnion]
   calc
@@ -8828,12 +8828,17 @@ theorem finiteGeneralEventConditionalDensity_finite_disjoint_union
             (∑ k in F.biUnion E, finiteGeneralSelectiveMatrix M k ρ) =
               ∑ a in F, ∑ k in E a, finiteGeneralSelectiveMatrix M k ρ
           rw [Finset.sum_biUnion hdisj]
-    _ = ∑ a in F,
-        (∑ k in E a, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
-          (finiteGeneralEventConditionalDensity M (E a) ρ (hp a (by assumption))).matrix := by
+    _ = ∑ a in F.attach,
+        finiteGeneralEventSelectiveMatrix M (E a.1) ρ := by
+          exact (Finset.sum_attach F
+            (fun a => finiteGeneralEventSelectiveMatrix M (E a) ρ)).symm
+    _ = ∑ a in F.attach,
+        (∑ k in E a.1, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+          (finiteGeneralEventConditionalDensity M (E a.1) ρ (hp a.1 a.2)).matrix := by
           apply Finset.sum_congr rfl
           intro a ha
-          exact (finiteGeneralEventConditionalDensity_scaled M (E a) ρ (hp a ha)).symm
+          exact (finiteGeneralEventConditionalDensity_scaled M (E a.1) ρ
+            (hp a.1 a.2)).symm
 
 
 end
