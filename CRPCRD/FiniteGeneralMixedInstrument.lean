@@ -10195,6 +10195,7 @@ theorem finiteGeneralSelectiveMatrix_eight_stage_finite_event_compose
     (∑ k in S, ∑ l in T, ∑ m in U, ∑ n in V, ∑ o in W, ∑ p in X, ∑ q in Y, ∑ r in Z, ((((((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus L p) * finiteGeneralPOVMKraus O q) * finiteGeneralPOVMKraus B r)) * A * ((((((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus L p) * finiteGeneralPOVMKraus O q) * finiteGeneralPOVMKraus B r))ᴴ) =
       ∑ k in S, finiteGeneralPOVMKraus M k * (∑ l in T, finiteGeneralPOVMKraus N l * (∑ m in U, finiteGeneralPOVMKraus P m * (∑ n in V, finiteGeneralPOVMKraus Q n * (∑ o in W, finiteGeneralPOVMKraus R o * (∑ p in X, finiteGeneralPOVMKraus L p * (∑ q in Y, finiteGeneralPOVMKraus O q * (∑ r in Z, finiteGeneralPOVMKraus B r * A * (finiteGeneralPOVMKraus B r)ᴴ) * (finiteGeneralPOVMKraus O q)ᴴ) * (finiteGeneralPOVMKraus L p)ᴴ) * (finiteGeneralPOVMKraus R o)ᴴ) * (finiteGeneralPOVMKraus Q n)ᴴ) * (finiteGeneralPOVMKraus P m)ᴴ) * (finiteGeneralPOVMKraus N l)ᴴ) * (finiteGeneralPOVMKraus M k)ᴴ := by
   classical
+  apply Finset.sum_congr rfl
   intro k hk
   rw [Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul]
   apply Finset.sum_congr rfl
@@ -10215,9 +10216,6 @@ theorem finiteGeneralSelectiveMatrix_eight_stage_finite_event_compose
   apply Finset.sum_congr rfl
   intro q hq
   rw [Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul]
-  apply Finset.sum_congr rfl
-  intro r hr
-  rw [Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul]
   apply Finset.sum_congr rfl
   intro r hr
   rw [Matrix.conjTranspose_mul]
