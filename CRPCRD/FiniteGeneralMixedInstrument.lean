@@ -8680,6 +8680,35 @@ theorem finiteGeneralPOVM_eventEffect_compl_posSemidef
   rw [hcompl]
   exact finiteGeneralPOVM_eventEffect_posSemidef M Sᶜ
 
+/-- The coarse-grained effect of the complementary event is exactly
+the identity minus the effect of the event. This identifies the
+complement operation at the operator level, not only through its
+positive-semidefinite remainder.
+
+**Assumptions:** finite coordinate and outcome types; a normalized
+finite general POVM with positive effects; and an arbitrary finite
+outcome event. No state, probability, commutativity, invertibility,
+or full-rank assumption is required. -/
+theorem finiteGeneralPOVM_eventEffect_compl
+    (M : FiniteGeneralPOVM ι κ)
+    (S : Finset κ) :
+    (∑ k in Sᶜ, M.effects k) =
+      1 - (∑ k in S, M.effects k) := by
+  classical
+  have hdisj : Disjoint S Sᶜ := by
+    simp [Finset.disjoint_left]
+  have hunion : S ∪ Sᶜ = (Finset.univ : Finset κ) := by
+    ext k
+    simp
+  have hsum :
+      (∑ k in S, M.effects k) +
+        (∑ k in Sᶜ, M.effects k) = 1 := by
+    rw [← Finset.sum_union hdisj, hunion]
+    exact M.normalized
+  rw [← hsum]
+  abel
+
+
 
 
 
