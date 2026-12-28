@@ -9314,13 +9314,13 @@ theorem finiteGeneralSelectiveMatrix_three_stage_finite_event_effect_trace_arbit
               finiteGeneralPOVMKraus N l) *
                 finiteGeneralPOVMKraus P m))) := by
   classical
-  rw [Matrix.mul_sum, Matrix.trace_sum, Matrix.trace_sum, Matrix.trace_sum]
+  rw [Matrix.mul_sum, Matrix.trace_sum, Matrix.trace_sum]
   apply Finset.sum_congr rfl
   intro k hk
   rw [Matrix.mul_sum, Matrix.trace_sum, Matrix.trace_sum]
   apply Finset.sum_congr rfl
   intro l hl
-  rw [Matrix.mul_sum, Matrix.trace_sum]
+  rw [Matrix.mul_sum, Matrix.trace_sum, Matrix.trace_sum]
   apply Finset.sum_congr rfl
   intro m hm
   rw [Matrix.trace_mul_cycle, Matrix.trace_mul_comm]
