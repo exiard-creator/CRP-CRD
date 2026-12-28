@@ -21246,4 +21246,17 @@ Added `finiteGeneralSelectiveMatrix_ten_stage_finite_event_compose` to `CRPCRD/F
 
 **Duplicate and placement check:** exact-name inspection found no existing declaration. The theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. Its proof distributes each finite matrix sum stage by stage and applies the adjoint-of-product identity at the terminal branch. No existing definition or theorem statement was changed.
 
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `31d6126`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralSelectiveMatrix_ten_stage_finite_event_compose`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般POVMの補集合イベント効果の厳密な作用素恒等式 (2026-12-29)
+
+Added `finiteGeneralPOVM_eventEffect_compl` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. The theorem identifies the coarse-grained effect of the complementary event exactly as the identity minus the original event effect. This strengthens the existing positive-semidefinite complement bound to an explicit operator equality and supplies the Heisenberg-picture counterpart of the scalar event-probability complement law.
+
+**Assumptions:** finite coordinate and outcome types; a normalized finite general POVM with positive effects; and an arbitrary finite outcome event. No input state, probability, commutativity, invertibility, or full-rank assumption is required.
+
+**Duplicate and placement check:** exact-name inspection found no existing declaration. The proof partitions the finite outcome space into an event and its complement, applies POVM normalization, and rearranges the matrix identity. It is placed inside `namespace CRPCRD` and the existing `noncomputable section`, immediately after `finiteGeneralPOVM_eventEffect_compl_posSemidef`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
 **UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
