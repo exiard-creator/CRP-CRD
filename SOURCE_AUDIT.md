@@ -20251,4 +20251,17 @@ Added `finiteGeneralSelectiveMatrix_eight_stage_third_outcome_marginal` to `CRPC
 
 **Duplicate and placement check:** exact declaration inspection found no eight-stage third-outcome selective-matrix marginal. The corresponding eight-stage second-outcome marginal supplies the algebraic pattern. The new theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `eec8b02`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralSelectiveMatrix_eight_stage_third_outcome_marginal` in source commit `eec8b020d76db8d2cf820eff7da2a57854dfa778`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 八段階逐次測定の第三結果スカラー確率周辺化 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_eight_stage_third_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the joint Born probabilities over the third outcome equals the real trace of the retained two-stage Kraus prefix surrounding the third measurement's nonselective Kraus channel and the selected five-stage suffix. This is the scalar probability counterpart of the verified third-outcome selective-matrix marginal.
+
+**Assumptions:** finite coordinate type and eight finite outcome types; eight normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** exact declaration inspection found no eight-stage third-outcome scalar probability marginal. The corresponding eight-stage third-outcome selective-matrix marginal is verified by Muse at `eec8b02` and is used directly in the proof by taking the real trace and applying finite trace linearity. The new theorem is placed immediately after that matrix theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main` in source commit `fc2ba00c00a574fe93cd63b5dca76228e0465493`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
