@@ -1928,20 +1928,6 @@ theorem finiteGeneralSelectiveMatrix_six_stage_first_outcome_marginal
           rfl
 
 
-/-- The scalar Born-probability marginal for a six-stage finite
-general-POVM experiment obtained by forgetting the first outcome.
-Summing the joint probabilities over the first measurement's
-outcomes equals the trace probability of the retained five-stage
-branch after applying the first measurement's nonselective Kraus
-operation. This is the scalar counterpart of
-`finiteGeneralSelectiveMatrix_six_stage_first_outcome_marginal`.
-
-**Assumptions:** finite coordinate and six finite outcome types; six
-normalized finite POVMs with positive effects; and an arbitrary
-finite density input. No conditional-state normalization,
-positive-probability, commutation, invertibility, or full-rank
-assumption is imposed.
--/
 /-- The six-stage finite general-POVM selective-matrix marginal
 obtained by forgetting the third measurement outcome while retaining
 the first, second, fourth, fifth, and sixth selected outcomes. Summing
@@ -2038,6 +2024,20 @@ theorem finiteGeneralSelectiveMatrix_six_stage_third_outcome_marginal
             rfl
 
 
+/-- The scalar Born-probability marginal for a six-stage finite
+general-POVM experiment obtained by forgetting the first outcome.
+Summing the joint probabilities over the first measurement's
+outcomes equals the trace probability of the retained five-stage
+branch after applying the first measurement's nonselective Kraus
+operation. This is the scalar counterpart of
+`finiteGeneralSelectiveMatrix_six_stage_first_outcome_marginal`.
+
+**Assumptions:** finite coordinate and six finite outcome types; six
+normalized finite POVMs with positive effects; and an arbitrary
+finite density input. No conditional-state normalization,
+positive-probability, commutation, invertibility, or full-rank
+assumption is imposed.
+-/
 theorem finiteGeneralMixedOutcomeProbability_six_stage_first_outcome_marginal
     {lam nu xi omega tau : Type*}
     [Fintype lam] [DecidableEq lam]
