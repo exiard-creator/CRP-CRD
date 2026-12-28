@@ -6659,12 +6659,6 @@ theorem finiteGeneralMixedOutcomeProbability_eight_stage_eighth_outcome_marginal
 
 
 
-end
-
-
-end CRPCRD
-
-
 /-- Forgetting the first outcome in a nine-stage finite general-POVM
 experiment retains the first measurement's nonselective Kraus operation
 around the branch formed by the eight selected later operations. This
@@ -6733,3 +6727,9 @@ theorem finiteGeneralSelectiveMatrix_nine_stage_first_outcome_marginal
           intro k hk
           rw [Matrix.conjTranspose_mul]
           simp [A, Matrix.mul_assoc, Matrix.conjTranspose_mul]
+
+
+end
+
+
+end CRPCRD
