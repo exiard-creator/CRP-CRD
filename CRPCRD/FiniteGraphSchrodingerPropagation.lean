@@ -6328,6 +6328,7 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_two_graph_pairing
               (G.kappa i j - W.kappa i j) *
                 (x i - x j) * (y i - y j)) := by
                   congr 1
+                  congr 1
                   calc
                     (∑ i, ∑ j,
                         G.kappa i j * (y i - y j) * (x i - x j)) =
@@ -6345,7 +6346,7 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_two_graph_pairing
                           ∑ i, ∑ j,
                             (G.kappa i j - W.kappa i j) *
                               (x i - x j) * (y i - y j) := by
-                                simp only [Finset.sum_add_distrib]
+                                simp_rw [Finset.sum_add_distrib]
       _ = (1 / 2 : ℝ) *
             (∑ i, ∑ j,
               W.kappa i j * (x i - x j) * (y i - y j)) +
