@@ -18962,7 +18962,47 @@ general-POVM Kraus families. The theorem is appended inside
 the channel composition theorem and outside existing proof blocks.
 No existing definition or theorem statement was changed.
 
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit
+`fe906c5`: target module `CRPCRD.FiniteGeneralMixedInstrument`
+exited 0 with zero errors, and the full-repository build succeeded.
+This verifies source commit
+`fe906c502cc80de99fe29898f32fbf0945ce18ca`. No
+`error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM Lüders channel の三段階逐次合成則 (2026-12-28)
+
+Added
+`finiteGeneralPOVMLudersChannel_three_stage_compose_eq_product_kraus`
+to `CRPCRD/FiniteGeneralMixedInstrument.lean`. The theorem flattens
+three successive nonselective square-root-Kraus channels into one
+finite Kraus-sum channel indexed by the nested product of their three
+independent outcome spaces. The composite Kraus operator is
+`K_M(k) * (K_N(l) * K_P(m))`, preserving the order in which the
+three measurements act.
+
+**Assumptions:** finite coordinate and outcome types; three normalized
+finite POVMs with positive effects, encoded by
+`FiniteGeneralPOVM`; and an arbitrary complex input matrix. No
+positivity, Hermiticity, or trace-normalization assumption is imposed
+on the input.
+
+**Duplicate check:** exact-name search for
+`finiteGeneralPOVMLudersChannel_three_stage_compose_eq_product_kraus`
+returned no match. The module already contains the two-channel
+general-POVM composition theorem and a three-stage composition law
+for arbitrary projective Kraus families, but not this explicit
+three-stage specialization to three independently normalized finite
+POVMs with their distinct outcome types. The theorem is placed inside
+`namespace CRPCRD` and the existing `noncomputable section`, after
+the general-POVM two-stage composition theorem and all referenced
+projective composition results, outside existing proof blocks. All
+additional finite types and instances are explicit. No existing
+definition or theorem statement was changed.
+
 **UNVERIFIED:** source commit
-`0beb741f51ccad65b7ace2135843448ceb5ee617` is pushed to `main`.
+`efcb3dcd606bbde4766fecef7ab73b299df4ddda` is pushed to `main`.
 Muse Lean 4.19.0 target-module and full-repository builds are pending.
 No `error/error.md` changes and no GitHub Actions were used.
