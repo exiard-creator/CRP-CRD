@@ -20608,3 +20608,16 @@ Added `finiteGeneralMixedOutcomeProbability_nine_stage_second_outcome_marginal` 
 **Duplicate and placement check:** exact declaration-name inspection found no nine-stage second-outcome scalar probability marginal. The proof applies the real trace to the immediately preceding second-outcome selective-matrix theorem, using finite trace and real-part linearity. It is placed after the referenced matrix theorem and before the ninth-outcome theorem's doc comment, inside `namespace CRPCRD` and the existing `noncomputable section`, outside all proof blocks. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 九段階逐次測定の第三結果選択行列周辺化 (2026-12-28)
+
+Added `finiteGeneralSelectiveMatrix_nine_stage_third_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing over the third measurement outcome replaces the third selective Kraus operation by its nonselective Kraus channel, between the retained first-two-stage prefix and the selected six-stage suffix. The equality is for unnormalized output matrices, so the disturbance from the unobserved third measurement is retained.
+
+**Assumptions:** finite coordinate type and nine finite outcome types; nine normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection found no nine-stage third-outcome selective-matrix marginal. The adjacent nine-stage second-outcome theorem supplies the finite-sum factorization pattern. The new theorem is placed after the referenced declarations and before the ninth-outcome theorem's doc comment, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
