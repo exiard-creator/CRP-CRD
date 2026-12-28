@@ -4459,4 +4459,73 @@ theorem finiteStochasticKernelNonautonomousDetailedBalance_backward_l2_contracti
       simpa [finiteStochasticKernelNonautonomousBackwardIterate] using
         le_trans hstep ih
 
+
+/-- The weighted L² energy loss along a finite sequence of
+time-dependent reversible stochastic kernels is the sum of the
+one-step conditional-variance dissipations evaluated along the
+successive observable trajectory.
+
+**Assumptions:** a sequence of finite nonnegative column-stochastic
+kernels on a fixed finite state space; a common pointwise nonnegative
+weight π satisfying detailed balance for every kernel; an arbitrary
+real observable; and a finite horizon. The weight need not be
+normalized or strictly positive. No irreducibility, aperiodicity,
+or time-homogeneity is assumed. -/
+theorem finiteStochasticKernelNonautonomousDetailedBalance_backward_l2_dissipation_identity
+    {n : ℕ} (K : ℕ → FiniteStochasticKernel n) (π f : Fin n → ℝ)
+    (hπ_nonneg : ∀ j, 0 ≤ π j)
+    (hbal : ∀ r, finiteStochasticKernelDetailedBalance (K r) π)
+    (m : ℕ) :
+    (∑ i, π i * f i ^ 2) -
+        (∑ j, π j *
+          (finiteStochasticKernelNonautonomousBackwardIterate K m f j) ^ 2) =
+      ∑ r ∈ Finset.range m, ∑ j, π j *
+        ((∑ i, (K r).weight i j *
+            (finiteStochasticKernelNonautonomousBackwardIterate K r f i) ^ 2) -
+          (finiteStochasticKernelNonautonomousBackwardIterate K (r + 1) f j) ^ 2) := by
+  induction m with
+  | zero =>
+      simp [finiteStochasticKernelNonautonomousBackwardIterate]
+  | succ m ih =>
+      have hstep :
+          (∑ i, π i *
+              (finiteStochasticKernelNonautonomousBackwardIterate K m f i) ^ 2) -
+            (∑ j, π j *
+              (finiteStochasticKernelNonautonomousBackwardIterate K (m + 1) f j) ^ 2) =
+          ∑ j, π j *
+            ((∑ i, (K m).weight i j *
+                (finiteStochasticKernelNonautonomousBackwardIterate K m f i) ^ 2) -
+              (finiteStochasticKernelNonautonomousBackwardIterate K (m + 1) f j) ^ 2) := by
+        simpa only [finiteStochasticKernelNonautonomousBackwardIterate] using
+          (finiteStochasticKernelDetailedBalance_backward_variance_identity
+            (K m) π
+            (finiteStochasticKernelNonautonomousBackwardIterate K m f)
+            hπ_nonneg (hbal m))
+      calc
+        (∑ i, π i * f i ^ 2) -
+            (∑ j, π j *
+              (finiteStochasticKernelNonautonomousBackwardIterate K (m + 1) f j) ^ 2) =
+            ((∑ i, π i * f i ^ 2) -
+              (∑ i, π i *
+                (finiteStochasticKernelNonautonomousBackwardIterate K m f i) ^ 2)) +
+            ((∑ i, π i *
+                (finiteStochasticKernelNonautonomousBackwardIterate K m f i) ^ 2) -
+              (∑ j, π j *
+                (finiteStochasticKernelNonautonomousBackwardIterate K (m + 1) f j) ^ 2)) := by
+                  ring
+        _ = (∑ r ∈ Finset.range m, ∑ j, π j *
+              ((∑ i, (K r).weight i j *
+                  (finiteStochasticKernelNonautonomousBackwardIterate K r f i) ^ 2) -
+                (finiteStochasticKernelNonautonomousBackwardIterate K (r + 1) f j) ^ 2)) +
+            (∑ j, π j *
+              ((∑ i, (K m).weight i j *
+                  (finiteStochasticKernelNonautonomousBackwardIterate K m f i) ^ 2) -
+                (finiteStochasticKernelNonautonomousBackwardIterate K (m + 1) f j) ^ 2)) := by
+                  rw [ih, hstep]
+        _ = ∑ r ∈ Finset.range (m + 1), ∑ j, π j *
+              ((∑ i, (K r).weight i j *
+                  (finiteStochasticKernelNonautonomousBackwardIterate K r f i) ^ 2) -
+                (finiteStochasticKernelNonautonomousBackwardIterate K (r + 1) f j) ^ 2) := by
+                  rw [Finset.sum_range_succ]
+
 end CRPCRD.Omnidirectional
