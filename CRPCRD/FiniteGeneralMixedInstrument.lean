@@ -9153,6 +9153,53 @@ theorem finiteGeneralMixedOutcomeProbability_two_stage_first_marginal_finite_eve
   exact hjoint
 
 
+/-- Summing over every outcome of the second measurement in a
+sequential finite general-POVM experiment gives the probability of
+the retained first-stage event evaluated on the nonselective output
+of the second measurement. Thus the unobserved second measurement's
+state disturbance is retained, rather than incorrectly identifying
+the result with the first-stage probability on the original input.
+
+**Assumptions:** finite coordinate and outcome types; two normalized
+finite POVMs with positive effects; an arbitrary finite density input;
+and an arbitrary finite subset of first-stage outcomes. No
+positive-probability, commutation, invertibility, or full-rank
+assumption is required.
+-/
+theorem finiteGeneralMixedOutcomeProbability_two_stage_second_marginal_finite_event
+    {lam : Type*} [Fintype lam] [DecidableEq lam]
+    (M : FiniteGeneralPOVM ι κ) (N : FiniteGeneralPOVM ι lam)
+    (S : Finset κ) (ρ : FiniteGeneralDensityState ι) :
+    (∑ k in S, ∑ l,
+      (Matrix.trace
+        ((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+          ρ.matrix *
+          ((finiteGeneralPOVMKraus M k *
+            finiteGeneralPOVMKraus N l)ᴴ))).re) =
+      ∑ k in S,
+        finiteGeneralMixedOutcomeProbability M k
+          (finiteGeneralNonselectiveDensity N ρ) := by
+  classical
+  have hjoint :=
+    finiteGeneralMixedOutcomeProbability_two_stage_finite_event_compose
+      (M := M) (N := N) (S := S) (T := Finset.univ) (ρ := ρ)
+  have hmatrix :
+      (∑ k in S, ∑ l,
+        (Matrix.trace
+          ((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+            ρ.matrix *
+            ((finiteGeneralPOVMKraus M k *
+              finiteGeneralPOVMKraus N l)ᴴ))).re) =
+        (Matrix.trace
+          (finiteGeneralEventSelectiveMatrix M S
+            (finiteGeneralNonselectiveDensity N ρ))).re := by
+    simpa [finiteGeneralEventSelectiveMatrix,
+      finiteGeneralNonselectiveDensity, finiteGeneralNonselectiveMatrix,
+      finiteGeneralSelectiveMatrix] using hjoint
+  rw [finiteGeneralEventSelectiveMatrix_trace] at hmatrix
+  simpa using hmatrix
+
+
 end
 
 
