@@ -1310,11 +1310,11 @@ theorem finiteProjectiveLudersChannel_five_stage_compose_eq_product_family
             (finiteProjectiveLudersChannel S
               (finiteProjectiveLudersChannel T A)))) =
       finiteProjectiveLudersChannel
-        (fun k_lnop : κ × (lam × (nu × (xi × omega)) =>
-          P k_ln.1 *
-            (Q k_ln.2.1 *
-              (R k_ln.2.2.1 *
-                (S k_ln.2.2.2.1 * T k_ln.2.2.2.2)))) A := by
+        (fun k_lnop : κ × (lam × (nu × (xi × omega))) =>
+          P k_lnop.1 *
+            (Q k_lnop.2.1 *
+              (R k_lnop.2.2.1 *
+                (S k_lnop.2.2.2.1 * T k_lnop.2.2.2.2)))) A := by
   rw [finiteProjectiveLudersChannel_compose_eq_product_family_distinct_indices
     (P := S) (Q := T) (A := A)]
   rw [finiteProjectiveLudersChannel_compose_eq_product_family_distinct_indices
