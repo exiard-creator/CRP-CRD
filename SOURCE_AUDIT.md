@@ -20875,4 +20875,17 @@ Added `finiteGeneralMixedOutcomeProbability_finite_disjoint_union` to `CRPCRD/Fi
 
 **Duplicate and placement check:** exact-name inspection found no prior declaration. The proof uses the finite-set sum-over-disjoint-biUnion identity, matching the established proof pattern already used by the finite-event selective-matrix decomposition. The theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `bf90309`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_finite_disjoint_union`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 二段階測定の任意イベント周辺化則 (2026-12-29)
+
+Added `finiteGeneralMixedOutcomeProbability_two_stage_first_marginal_finite_event` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing over every first-stage outcome and any finite event of second-stage outcomes recovers exactly the second-stage event's Born probability. This extends the existing single-outcome second-stage marginal theorem to arbitrary finite events and removes its positive-probability premise, so empty and zero-probability events are included.
+
+**Assumptions:** finite coordinate and outcome types; two normalized finite POVMs with positive effects; an arbitrary finite density input; and an arbitrary finite subset of second-stage outcomes. No positive-probability, commutation, invertibility, or full-rank assumption is required.
+
+**Duplicate and placement check:** exact declaration-name inspection found no prior implementation. The proof applies the established two-stage finite-event composition law and proves trace preservation of the first-stage nonselective Kraus sum for the arbitrary event-selective input matrix using Kraus completeness. It is placed inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
