@@ -1,3 +1,15 @@
+## 一様な一段摂動上界による非自律有限確率発展の線形時間安定性 (2026-12-28)
+
+Added `finiteStochasticEvolutionNonautonomousIterate_l1_uniform_contraction_perturbation_bound` to `CRPCRD/FiniteStochasticEvolution.lean`. It converts the contraction-damped perturbation estimate into a uniform finite-horizon bound: when every step has an L¹ contraction factor in [0,1] and every columnwise kernel discrepancy is at most ε, the final state discrepancy is bounded by the initial discrepancy multiplied by the contraction product, plus m ε.
+
+**Assumptions:** a fixed finite state space; two sequences of finite nonnegative column-stochastic kernels K and L; stepwise pairwise L¹ contraction estimates for K with coefficients q r in [0,1]; a uniform ε ≥ 0 bounding every columnwise L¹ difference between K r and L r; and arbitrary initial finite probability states. No minorization, invariant state, reversibility, irreducibility, or time-homogeneity is assumed.
+
+**Duplicate check:** exact-name search found no existing declaration. The module had a general perturbation estimate with time-varying error bounds and the newer contraction-damped estimate with arbitrary δ r. Neither states the uniform per-step specialization with the explicit linear m ε envelope. The theorem is placed at the end of `namespace CRPCRD.Omnidirectional`, after the damped estimate and its accumulated-error definition. All finite types and hypotheses are explicit; no existing definition or theorem statement was changed.
+
+**UNVERIFIED:** corrected source commit `e5723f2458d7a9836ee175f3a4a040c1e981353c` is pushed to `main`. Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 非自律有限確率発展における収縮減衰付き摂動誤差評価 (2026-12-28)
 
 Added `finiteStochasticEvolutionNonautonomousIterate_l1_contraction_damped_perturbation_bound` and its recursive accumulated-error definition to `CRPCRD/FiniteStochasticEvolution.lean`. The estimate tracks the time of each kernel perturbation: each earlier error is multiplied by all later reference-kernel contraction factors before being added to the final discrepancy. This is sharper than the existing unweighted additive-error bound.
