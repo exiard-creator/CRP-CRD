@@ -21004,6 +21004,17 @@ Added `finiteGeneralSelectiveMatrix_six_stage_finite_event_compose` to `CRPCRD/F
 
 **Duplicate and placement check:** exact-name inspection found no previous declaration. The proof expands each of the six finite sums using matrix multiplication distributivity, then applies the adjoint-of-product identity to the terminal Kraus branch and reassociates multiplication. It is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after the referenced finite-POVM and five-stage composition declarations, outside all proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `a1d74d2`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. No `error/error.md` changes and no GitHub Actions were used.
 
 **Prior verification update:** Muse's successful build at commit `8badd48` (target module exit 0, zero errors, full repository build success) verifies `finiteGeneralSelectiveMatrix_five_stage_finite_event_effect_trace_arbitrary_matrix`, which had been marked unverified pending that result.
+
+
+## Six-stage finite-event Heisenberg trace duality for arbitrary matrices
+
+Added `finiteGeneralSelectiveMatrix_six_stage_finite_event_effect_trace_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For six sequential finite general-POVM measurements restricted to arbitrary finite outcome events, the trace of the unnormalized selective output for any complex input matrix equals the trace pairing of that input with the six-stage composed Heisenberg-picture event effect, formed by summing the adjoint-product of each ordered six-Kraus branch.
+
+**Assumptions:** finite coordinate type and six finite outcome types; six normalized finite POVMs with positive effects; arbitrary finite event subsets at all six stages; arbitrary complex input matrix. No positivity, Hermiticity, trace normalization, positive event probability, commutativity, invertibility, or full-rank assumption is required.
+
+**Duplicate and placement check:** exact-name search found no existing declaration. The theorem is placed immediately after the six-stage finite-event Kraus composition theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. Its proof expands the six finite sums through matrix multiplication and trace, then applies cyclicity of trace and trace commutation to each fixed Kraus branch. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
