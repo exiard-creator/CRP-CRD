@@ -20059,4 +20059,17 @@ Added `finiteGeneralSelectiveMatrix_six_stage_fourth_outcome_marginal` to `CRPCR
 
 **Duplicate and placement check:** exact-name and related-name searches found no six-stage fourth-outcome selective-matrix marginal. The module already contained six-stage first-, second-, third-, and last-outcome matrix marginals, but no fourth-outcome counterpart. The new theorem is placed after the six-stage third-outcome scalar theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. Its proof factors the six Kraus operators into a three-stage prefix, the summed fourth-stage Kraus operator, and a two-stage suffix, then distributes the finite sum through matrix multiplication. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source implementation commit `c8d487aaa381c7ef9260af0db3e74eaaad4a5531` is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `3b6cb24`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the corrected six-stage fourth-outcome matrix marginal in source commit `3b6cb242ed96e55ae9fa84b665d218e110194f20`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 六段階逐次測定の第四結果スカラー確率周辺化 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_six_stage_fourth_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the six-stage joint Born probabilities over the fourth outcome equals the trace probability of the retained first, second, third, fifth, and sixth outcomes with the fourth measurement's nonselective Kraus operation inserted between the retained three-stage prefix and two-stage suffix. This is the scalar probability counterpart of `finiteGeneralSelectiveMatrix_six_stage_fourth_outcome_marginal`.
+
+**Assumptions:** finite coordinate and six finite outcome types; six normalized finite POVMs with positive effects; and an arbitrary finite density input. No conditional-state normalization, positive-probability, commutation, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection of all declarations in `FiniteGeneralMixedInstrument.lean` found no existing six-stage fourth-outcome scalar marginal. The corresponding six-stage selective-matrix marginal already existed. The scalar theorem is placed immediately after that referenced matrix theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, outside all existing proof blocks and doc-comment gaps. Its proof applies the matrix marginal under `Matrix.trace` and moves the finite sum through trace using `Matrix.trace_sum` and `Complex.re_sum`. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main` in source commit `26b2547a8410adf44a395977c3cc1c02c11f5289`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
