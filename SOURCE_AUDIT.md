@@ -18559,4 +18559,17 @@ Added `finiteStochasticEvolutionNonautonomousIterate_split_adjoint_pairing` to `
 
 **Duplicate check:** exact-name search returned no match. The module contains the full-horizon forward/backward adjoint pairing and separate forward and backward-adjoint split laws, but no theorem stating their combined intermediate-time pairing identity. The result composes those two existing structural laws; it is not an additional estimate or a restatement of the unsplit pairing. It is appended inside `namespace CRPCRD.Omnidirectional`, after both referenced theorems and outside all proof blocks. All finite types and assumptions are explicit. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source commit `1a839e8e98f353f14c1e1b8cd5db212973e565c2` is pushed to `main`. Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed audit commit `a846d0818ed6aa2ddf3a93709b283d3abacc412b`: target module `CRPCRD.FiniteStochasticEvolution` exited 0 with zero errors, and the full-repository build succeeded. This verifies source commit `1a839e8e98f353f14c1e1b8cd5db212973e565c2`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 時間依存 minorization の下での共通不変状態への幾何収束 (2026-12-28)
+
+Added `finiteStochasticEvolutionNonautonomousIterate_l1_geometric_convergence_to_common_invariant_of_time_dependent_common_minorization` to `CRPCRD/FiniteStochasticEvolution.lean`. It upgrades the existing pairwise L¹ contraction estimate to convergence toward a specified common invariant probability state. The minorizing vector may vary at every step, so the bound retains the exact product of the time-dependent factors (1-\sum_i \nu_r(i)), rather than imposing a uniform minorization constant.
+
+**Assumptions:** a fixed finite state space; a sequence of finite nonnegative column-stochastic kernels (K_r); for each r, a nonnegative vector `ν r` dominated entrywise by every column of (K_r), with total mass in (0, 1]; a common finite probability state μ satisfying (K_r μ=μ) at every step; an arbitrary initial finite probability state σ; and a finite horizon m. No time-homogeneity, reversibility, or irreducibility is assumed.
+
+**Duplicate check:** exact-name search returned no match. Semantic searches found the existing pairwise geometric-contraction theorem under time-dependent common minorization and the separate common-invariant observable-expectation theorem, but no theorem combining the time-varying contraction product with an explicit L¹ distance-to-common-invariant bound. The new theorem is appended inside `namespace CRPCRD.Omnidirectional`, after both referenced declarations and outside all proof blocks. It is a synthesis of mixing and stationarity, not a duplicate of either result. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source commit `91f64e65025807d96cf68dd79e5efe9a51689dd9` is pushed to `main`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
