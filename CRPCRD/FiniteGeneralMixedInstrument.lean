@@ -9908,9 +9908,8 @@ theorem finiteGeneralPOVM_eventEffect_mono
     apply Finset.disjoint_left.mpr
     intro k hkS hkDiff
     exact (Finset.mem_sdiff.mp hkDiff).2 hkS
-  have hunion : S ∪ (T \ S) = T := by
-    ext k
-    simp [hST]
+  have hunion : S ∪ (T \ S) = T :=
+    Finset.union_sdiff_of_subset hST
   have hsum :
       (∑ k in S, M.effects k) +
         (∑ k in T \ S, M.effects k) =
