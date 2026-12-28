@@ -9977,6 +9977,42 @@ theorem finiteGeneralMixedOutcomeProbability_compl
     exact finiteGeneralMixedOutcomeProbability_sum_eq_one M ρ
   linarith
 
+
+/-- Coarse-grained selective Kraus outputs obey finite
+inclusion-exclusion for arbitrary, possibly overlapping outcome
+events and arbitrary complex matrix inputs. Thus the operator-valued
+instrument map is finitely additive with the overlap counted exactly
+once, without requiring the input to be a density matrix.
+
+**Assumptions:** finite coordinate and outcome types; one normalized
+finite general POVM with positive effects; arbitrary finite outcome
+events S and T; and an arbitrary complex input matrix. No positivity,
+Hermiticity, trace normalization, disjointness, commutativity,
+invertibility, full-rank, or positive-probability assumption is
+required. -/
+theorem finiteGeneralSelectiveMatrix_event_inclusion_exclusion_arbitrary_matrix
+    (M : FiniteGeneralPOVM ι κ)
+    (S T : Finset κ)
+    (A : Matrix ι ι ℂ) :
+    (∑ k in S ∪ T,
+      finiteGeneralPOVMKraus M k * A *
+        (finiteGeneralPOVMKraus M k)ᴴ) +
+      (∑ k in S ∩ T,
+        finiteGeneralPOVMKraus M k * A *
+          (finiteGeneralPOVMKraus M k)ᴴ) =
+      (∑ k in S,
+        finiteGeneralPOVMKraus M k * A *
+          (finiteGeneralPOVMKraus M k)ᴴ) +
+      (∑ k in T,
+        finiteGeneralPOVMKraus M k * A *
+          (finiteGeneralPOVMKraus M k)ᴴ) := by
+  classical
+  simpa using
+    (Finset.sum_union_inter
+      (f := fun k =>
+        finiteGeneralPOVMKraus M k * A *
+          (finiteGeneralPOVMKraus M k)ᴴ))
+
 end
 
 
