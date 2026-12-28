@@ -2233,18 +2233,6 @@ theorem finiteGeneralMixedOutcomeProbability_eleven_stage_eleventh_outcome_margi
           simpa [A] using htrace
 
 
-/-- The six-stage finite general-POVM selective-matrix marginal
-obtained by forgetting the sixth (last) measurement outcome.
-Summing over the final Kraus operators replaces that selected
-operation by the sixth measurement's nonselective channel on the
-unnormalized branch produced by the first five selected outcomes.
-
-**Assumptions:** finite coordinate and six finite outcome types; six
-normalized finite POVMs with positive effects; and an arbitrary
-finite density input. No conditional-state normalization,
-positive-probability, commutation, invertibility, or full-rank
-assumption is imposed.
--/
 /-- The eleven-stage finite general-POVM selective-matrix marginal
 obtained by forgetting the first (leftmost) measurement outcome while
 retaining the other ten selected outcomes. Summing over the first
@@ -2310,7 +2298,7 @@ theorem finiteGeneralSelectiveMatrix_eleven_stage_first_outcome_marginal
     finiteGeneralPOVMKraus U r) *
     finiteGeneralPOVMKraus V s) *
     finiteGeneralPOVMKraus W t) *
-    finiteGeneralPOVMKraus X u
+    finiteGeneralPOVMKraus X u)
   calc
     (∑ k,
       ((finiteGeneralPOVMKraus M k * B) * ρ.matrix) *
@@ -2324,6 +2312,18 @@ theorem finiteGeneralSelectiveMatrix_eleven_stage_first_outcome_marginal
           simp [B, Matrix.mul_assoc, Matrix.conjTranspose_mul]
 
 
+/-- The six-stage finite general-POVM selective-matrix marginal
+obtained by forgetting the sixth (last) measurement outcome.
+Summing over the final Kraus operators replaces that selected
+operation by the sixth measurement's nonselective channel on the
+unnormalized branch produced by the first five selected outcomes.
+
+**Assumptions:** finite coordinate and six finite outcome types; six
+normalized finite POVMs with positive effects; and an arbitrary
+finite density input. No conditional-state normalization,
+positive-probability, commutation, invertibility, or full-rank
+assumption is imposed.
+-/
 theorem finiteGeneralSelectiveMatrix_six_stage_last_outcome_marginal
     {lam nu xi omega tau : Type*}
     [Fintype lam] [DecidableEq lam]
