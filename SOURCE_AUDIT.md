@@ -18816,8 +18816,44 @@ complex matrices. The declarations are appended inside the existing
 Kraus, completeness, and projective-channel results. No existing
 definition or theorem statement was changed.
 
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit
+`cfc2576`: target module `CRPCRD.FiniteGeneralMixedInstrument`
+exited 0 with zero errors, and the full-repository build succeeded.
+This verifies source commit `29ff3e9de6095e3bcc406d179907fbde8a3a668c`
+and its trace-sum proof correction. No `error/error.md` changes and
+no GitHub Actions were used.
+
+
+---
+
+## 有限 POVM Lüders channel の unitality（恒等行列保存） (2026-12-28)
+
+Added `finiteGeneralPOVMLudersChannel_unital` to
+`CRPCRD/FiniteGeneralMixedInstrument.lean`. The theorem proves that
+the nonselective square-root-Kraus Lüders channel fixes the identity
+matrix. Together with the already implemented trace-preservation
+theorem, this establishes the finite-dimensional bistochastic
+property of the channel.
+
+**Assumptions:** finite outcome and coordinate types and a normalized
+finite POVM whose effects are positive, as encoded by
+`FiniteGeneralPOVM`. The input is the identity matrix; no density
+normalization or state-positivity premise is needed.
+
+**Duplicate check:** exact-name searches for
+`finiteGeneralPOVMLudersChannel_unital` and
+`finiteProjectiveLudersChannel_one` returned no matches. The module
+already proves trace preservation for arbitrary complex matrices and
+Hilbert--Schmidt self-adjointness, but had no identity-preservation
+theorem for the general-POVM square-root channel. The new theorem
+uses self-adjointness of each positive square-root Kraus operator and
+the Kraus completeness relation. It is appended inside
+`namespace CRPCRD` and the existing `noncomputable section`, after
+the channel definition and its trace/self-adjointness theorem, and
+outside all existing proof blocks. No existing definition or theorem
+statement was changed.
+
 **UNVERIFIED:** source commit
-`29ff3e9de6095e3bcc406d179907fbde8a3a668c` is pushed to
-`main`. Muse Lean 4.19.0 target-module and full-repository builds
-are pending. No `error/error.md` changes and no GitHub Actions
-were used.
+`639ad73e1c1d33ef88152f98e477b373589d21f3` is pushed to `main`.
+Muse Lean 4.19.0 target-module and full-repository builds are pending.
+No `error/error.md` changes and no GitHub Actions were used.
