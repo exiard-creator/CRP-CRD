@@ -20277,4 +20277,17 @@ Added `finiteGeneralSelectiveMatrix_eight_stage_fourth_outcome_marginal` to `CRP
 
 **Duplicate and placement check:** exact-name inspection found no eight-stage fourth-outcome selective-matrix marginal. The proof follows the established finite-sum factorization pattern of the verified eight-stage third-outcome matrix marginal, with the prefix extended to three selected Kraus operations. The theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main` in source commit `bc2230de20ed8bd847229b9961749c70e3bf3fbe`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `2966003`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the eight-stage fourth-outcome selective-matrix marginal in source commit `bc2230de20ed8bd847229b9961749c70e3bf3fbe`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 八段階逐次測定の第四結果スカラー確率周辺化 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_eight_stage_fourth_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the eight-stage joint Born probabilities over the fourth outcome equals the real trace of the retained three-stage Kraus prefix surrounding the fourth measurement's nonselective Kraus channel and the selected four-stage suffix. This is the scalar probability counterpart of the eight-stage fourth-outcome selective-matrix marginal.
+
+**Assumptions:** finite coordinate type and eight finite outcome types; eight normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection found no eight-stage fourth-outcome scalar probability marginal. The corresponding selective-matrix marginal was verified by Muse at `2966003` and is used in the proof by taking the real trace and applying finite trace linearity. The new theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, immediately after the referenced matrix theorem and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main` in source commit `0560f4f10aae3951c403b3d204a5d867fa3bba48`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
