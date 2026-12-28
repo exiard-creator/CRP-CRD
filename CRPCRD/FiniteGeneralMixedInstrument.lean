@@ -1907,61 +1907,23 @@ theorem finiteGeneralSelectiveMatrix_six_stage_first_outcome_marginal
     (S : FiniteGeneralPOVM ι tau)
     (l : lam) (m : nu) (n : xi) (o : omega) (p : tau)
     (ρ : FiniteGeneralDensityState ι) :
-    (∑ k,
-      ((finiteGeneralPOVMKraus M k *
-          (((((finiteGeneralPOVMKraus N l *
-              finiteGeneralPOVMKraus P m) *
-              finiteGeneralPOVMKraus Q n) *
-              finiteGeneralPOVMKraus R o) *
-              finiteGeneralPOVMKraus S p)) * ρ.matrix *
-        (finiteGeneralPOVMKraus M k *
-          (((((finiteGeneralPOVMKraus N l *
-              finiteGeneralPOVMKraus P m) *
-              finiteGeneralPOVMKraus Q n) *
-              finiteGeneralPOVMKraus R o) *
-              finiteGeneralPOVMKraus S p))ᴴ)) =
-      ∑ k,
-        finiteGeneralPOVMKraus M k *
-          (((((finiteGeneralPOVMKraus N l *
-              finiteGeneralPOVMKraus P m) *
-              finiteGeneralPOVMKraus Q n) *
-              finiteGeneralPOVMKraus R o) *
-              finiteGeneralPOVMKraus S p) * ρ.matrix *
-            (((((finiteGeneralPOVMKraus N l *
-                finiteGeneralPOVMKraus P m) *
-                finiteGeneralPOVMKraus Q n) *
-                finiteGeneralPOVMKraus R o) *
-                finiteGeneralPOVMKraus S p)ᴴ)) *
-          (finiteGeneralPOVMKraus M k)ᴴ := by
+    (∑ k, ((finiteGeneralPOVMKraus M k * ((((finiteGeneralPOVMKraus N l * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p)) * ρ.matrix *
+        (finiteGeneralPOVMKraus M k * ((((finiteGeneralPOVMKraus N l * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p))ᴴ)) =
+      ∑ k, finiteGeneralPOVMKraus M k *
+        (((((finiteGeneralPOVMKraus N l * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p) * ρ.matrix * ((((finiteGeneralPOVMKraus N l * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p)ᴴ) * (finiteGeneralPOVMKraus M k)ᴴ := by
   classical
-  let A := ((((finiteGeneralPOVMKraus N l *
-    finiteGeneralPOVMKraus P m) *
-    finiteGeneralPOVMKraus Q n) *
-    finiteGeneralPOVMKraus R o) *
-    finiteGeneralPOVMKraus S p)
+  let A := ((((finiteGeneralPOVMKraus N l * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p)
   calc
-    (∑ k,
-      ((finiteGeneralPOVMKraus M k * A) * ρ.matrix *
+    (∑ k, ((finiteGeneralPOVMKraus M k * A) * ρ.matrix *
         (finiteGeneralPOVMKraus M k * A)ᴴ)) =
       ∑ k, finiteGeneralPOVMKraus M k *
-        (A * ρ.matrix * Aᴴ) *
-        (finiteGeneralPOVMKraus M k)ᴴ := by
+        (A * ρ.matrix * Aᴴ) * (finiteGeneralPOVMKraus M k)ᴴ := by
           apply Finset.sum_congr rfl
           intro k hk
           rw [Matrix.conjTranspose_mul]
           simp [A, Matrix.mul_assoc, Matrix.conjTranspose_mul]
-    _ = ∑ k,
-        finiteGeneralPOVMKraus M k *
-          ((((finiteGeneralPOVMKraus N l *
-              finiteGeneralPOVMKraus P m) *
-              finiteGeneralPOVMKraus Q n) *
-              finiteGeneralPOVMKraus R o) *
-              finiteGeneralPOVMKraus S p) * ρ.matrix *
-            (((((finiteGeneralPOVMKraus N l *
-                finiteGeneralPOVMKraus P m) *
-                finiteGeneralPOVMKraus Q n) *
-                finiteGeneralPOVMKraus R o) *
-                finiteGeneralPOVMKraus S p)ᴴ) *
+    _ = ∑ k, finiteGeneralPOVMKraus M k *
+          (((((finiteGeneralPOVMKraus N l * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p) * ρ.matrix * ((((finiteGeneralPOVMKraus N l * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p)ᴴ) *
           (finiteGeneralPOVMKraus M k)ᴴ := by
           rfl
 
