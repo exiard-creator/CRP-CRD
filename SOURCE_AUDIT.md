@@ -21194,4 +21194,17 @@ Added `finiteGeneralMixedOutcomeProbability_mono` to `CRPCRD/FiniteGeneralMixedI
 
 **Duplicate and placement check:** exact-name search found no existing declaration. The proof applies nonnegativity of each outcome probability to the finite-sum subset inequality. It is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation source commit `a97a34f37e699f29217322970ce9de828fc757a1` is pushed to `main`. Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `fd5103a`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_mono`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般POVMの7段階有限イベント選択的計測合成則 (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_seven_stage_finite_event_compose` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. The theorem extends the existing six-stage finite-event composition law to seven sequential finite general POVMs. The sum over all seven finite event subsets of the ordered product-Kraus branches equals the nested composition of the seven coarse-grained selective instrument maps, for arbitrary complex matrix input.
+
+**Assumptions:** finite coordinate type and seven finite outcome types; seven normalized finite general POVMs with positive effects; arbitrary finite event subsets at all seven stages; and an arbitrary complex input matrix. No positivity, Hermiticity, trace normalization, positive event probability, commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact theorem-name inspection found no prior declaration. The theorem is placed inside `namespace CRPCRD` and the existing `noncomputable section`, immediately after the six-stage finite-event composition theorem, which it extends, and outside all proof blocks and doc-comment gaps. The proof distributes the finite matrix sums stage by stage while preserving chronological Kraus-product order. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation source is pushed to `main` in commit `751b18dd9565b6267d9514f1773e14532f2c22a2`. Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
