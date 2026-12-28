@@ -4262,6 +4262,9 @@ theorem finiteStochasticKernel_invariantProbability_observable_expectation_prese
                   apply Finset.sum_congr rfl
                   intro b hb
                   rw [Finset.mul_sum]
+                  apply Finset.sum_congr rfl
+                  intro a ha
+                  ring
     _ = ∑ b, f b * ρ.population b := by
           apply Finset.sum_congr rfl
           intro b hb
