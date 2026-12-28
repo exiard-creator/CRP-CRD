@@ -1370,6 +1370,44 @@ finite POVMs with positive effects, encoded by
 `FiniteGeneralPOVM`; and pairwise commutation of their square-root
 Kraus operators. The input is an arbitrary complex matrix, with no
 positivity, Hermiticity, or trace-normalization requirement. -/
+/-- Three successive finite general-POVM Lüders channels with
+independent outcome spaces flatten to one finite Kraus-sum channel.
+The composite Kraus family is indexed by the nested product of all
+three outcome types, with operator order matching the chronological
+measurement order.
+
+**Assumptions:** finite coordinate and outcome types; three normalized
+finite POVMs with positive effects, encoded by `FiniteGeneralPOVM`;
+and an arbitrary complex input matrix. No positivity, Hermiticity,
+or trace-normalization assumption is imposed on the input. -/
+theorem finiteGeneralPOVMLudersChannel_three_stage_compose_eq_product_kraus
+    {lam nu : Type*} [Fintype lam] [DecidableEq lam]
+    [Fintype nu] [DecidableEq nu]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι nu)
+    (A : Matrix ι ι ℂ) :
+    finiteGeneralPOVMLudersChannel M
+        (finiteGeneralPOVMLudersChannel N
+          (finiteGeneralPOVMLudersChannel P A)) =
+      finiteProjectiveLudersChannel
+        (fun k_lm : κ × (lam × nu) =>
+          finiteGeneralPOVMKraus M k_lm.1 *
+            (finiteGeneralPOVMKraus N k_lm.2.1 *
+              finiteGeneralPOVMKraus P k_lm.2.2)) A := by
+  change finiteProjectiveLudersChannel
+      (finiteGeneralPOVMKraus M)
+      (finiteProjectiveLudersChannel
+        (finiteGeneralPOVMKraus N)
+        (finiteProjectiveLudersChannel
+          (finiteGeneralPOVMKraus P) A)) = _
+  exact finiteProjectiveLudersChannel_three_stage_compose_eq_product_family
+    (P := finiteGeneralPOVMKraus M)
+    (Q := finiteGeneralPOVMKraus N)
+    (R := finiteGeneralPOVMKraus P)
+    (A := A)
+
+
 theorem finiteGeneralPOVMLudersChannel_commute_of_kraus_commute
     {lam : Type*} [Fintype lam] [DecidableEq lam]
     (M : FiniteGeneralPOVM ι κ) (N : FiniteGeneralPOVM ι lam)
