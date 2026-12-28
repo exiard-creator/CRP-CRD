@@ -1755,6 +1755,71 @@ theorem finiteGeneralPOVMLudersChannel_seven_stage_compose_eq_product_kraus
     (A := A)
 
 
+/-- Eight successive finite general-POVM Lüders channels with
+independent finite outcome spaces flatten to one finite Kraus-sum
+channel. The composite Kraus family is indexed by the nested product
+of all eight outcome types, preserving chronological operator order.
+
+**Assumptions:** finite coordinate and eight finite outcome types;
+eight normalized finite POVMs with positive effects, encoded by
+`FiniteGeneralPOVM`; and an arbitrary complex input matrix. No
+positivity, Hermiticity, or trace-normalization assumption is imposed
+on the input. -/
+theorem finiteGeneralPOVMLudersChannel_eight_stage_compose_eq_product_kraus
+    {lam nu xi omega tau upsilon phi : Type*}
+    [Fintype lam] [DecidableEq lam]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    [Fintype omega] [DecidableEq omega]
+    [Fintype tau] [DecidableEq tau]
+    [Fintype upsilon] [DecidableEq upsilon]
+    [Fintype phi] [DecidableEq phi]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι nu)
+    (Q : FiniteGeneralPOVM ι xi)
+    (R : FiniteGeneralPOVM ι omega)
+    (S : FiniteGeneralPOVM ι tau)
+    (T : FiniteGeneralPOVM ι upsilon)
+    (U : FiniteGeneralPOVM ι phi)
+    (A : Matrix ι ι ℂ) :
+    finiteGeneralPOVMLudersChannel M
+        (finiteGeneralPOVMLudersChannel N
+          (finiteGeneralPOVMLudersChannel P
+            (finiteGeneralPOVMLudersChannel Q
+              (finiteGeneralPOVMLudersChannel R
+                (finiteGeneralPOVMLudersChannel S
+                  (finiteGeneralPOVMLudersChannel T
+                    (finiteGeneralPOVMLudersChannel U A))))))) =
+      finiteProjectiveLudersChannel
+        (fun k_lnopqrsu :
+            κ × (lam × (nu × (xi × (omega × (tau × (upsilon × phi)))))) =>
+          finiteGeneralPOVMKraus M k_lnopqrsu.1 *
+            (finiteGeneralPOVMKraus N k_lnopqrsu.2.1 *
+              (finiteGeneralPOVMKraus P k_lnopqrsu.2.2.1 *
+                (finiteGeneralPOVMKraus Q k_lnopqrsu.2.2.2.1 *
+                  (finiteGeneralPOVMKraus R k_lnopqrsu.2.2.2.2.1 *
+                    (finiteGeneralPOVMKraus S k_lnopqrsu.2.2.2.2.2.1 *
+                      (finiteGeneralPOVMKraus T k_lnopqrsu.2.2.2.2.2.2.1 *
+                        finiteGeneralPOVMKraus U k_lnopqrsu.2.2.2.2.2.2.2))))))) A := by
+  rw [finiteGeneralPOVMLudersChannel_seven_stage_compose_eq_product_kraus
+    (M := N) (N := P) (P := Q) (Q := R) (R := S) (S := T) (T := U)
+    (A := A)]
+  change finiteProjectiveLudersChannel (finiteGeneralPOVMKraus M) _ = _
+  exact finiteProjectiveLudersChannel_compose_eq_product_family_distinct_indices
+    (P := finiteGeneralPOVMKraus M)
+    (Q := fun l_nopqrsu :
+        lam × (nu × (xi × (omega × (tau × (upsilon × phi)))) ) =>
+      finiteGeneralPOVMKraus N l_nopqrsu.1 *
+        (finiteGeneralPOVMKraus P l_nopqrsu.2.1 *
+          (finiteGeneralPOVMKraus Q l_nopqrsu.2.2.1 *
+            (finiteGeneralPOVMKraus R l_nopqrsu.2.2.2.1 *
+              (finiteGeneralPOVMKraus S l_nopqrsu.2.2.2.2.1 *
+                (finiteGeneralPOVMKraus T l_nopqrsu.2.2.2.2.2.1 *
+                  finiteGeneralPOVMKraus U l_nopqrsu.2.2.2.2.2.2)))))
+    (A := A)
+
+
 /-- The six-stage finite general-POVM selective-matrix marginal
 obtained by forgetting the sixth (last) measurement outcome.
 Summing over the final Kraus operators replaces that selected
