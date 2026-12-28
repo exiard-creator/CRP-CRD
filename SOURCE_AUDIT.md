@@ -19745,7 +19745,7 @@ Added `finiteGeneralMixedOutcomeProbability_four_stage_second_outcome_marginal` 
 
 **Duplicate check:** exact-name and related-name GitHub code searches returned no matches. The source contained the four-stage second-outcome selective-matrix marginal, but no scalar probability counterpart. The declaration is appended inside `namespace CRPCRD` and the existing noncomputable section, after the matrix marginal it references and outside all existing proof blocks. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `295f27e`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralSelectiveMatrix_five_stage_last_outcome_marginal` in source commit `295f27edaf0283ee244b497352d03867097a281c`. No `error/error.md` changes and no GitHub Actions were used.
 
 
 ---
@@ -19757,5 +19757,18 @@ Added `finiteGeneralSelectiveMatrix_five_stage_last_outcome_marginal` to `CRPCRD
 **Assumptions:** finite coordinate and outcome types; five normalized finite POVMs with positive effects; and an arbitrary finite density input. No conditional-state normalization, positive-probability, commutation, invertibility, or full-rank assumption is imposed.
 
 **Duplicate check:** exact-name searches for `finiteGeneralSelectiveMatrix_five_stage_last_outcome_marginal` and `five_stage_last_outcome_marginal` returned no matches. The source contained the four-stage last-outcome selective-matrix marginal, but no five-stage counterpart. The theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced definitions and existing four-stage marginal theorems, outside all existing proof blocks. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 五段階逐次測定の初回結果行列周辺化 (2026-12-28)
+
+Added `finiteGeneralSelectiveMatrix_five_stage_first_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the five-stage unnormalized selective matrices over the first outcome leaves the first measurement's Kraus operators as an explicit nonselective sum surrounding the branch formed by the four retained later outcomes. This is the five-stage first-outcome counterpart to the existing four-stage theorem and complements the five-stage last-outcome marginal.
+
+**Assumptions:** finite coordinate and outcome types; five normalized finite POVMs with positive effects; and an arbitrary finite density input. No conditional-state normalization, positive-probability, commutation, invertibility, or full-rank assumption is imposed.
+
+**Duplicate check:** exact-name and five-stage declaration searches found no existing first-outcome selective-matrix marginal; the current source contained only `finiteGeneralSelectiveMatrix_five_stage_last_outcome_marginal`. The theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, immediately after the five-stage last-outcome theorem and outside all proof blocks. All outcome types and instances are explicit. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
