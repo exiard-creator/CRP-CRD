@@ -6,7 +6,7 @@ Added `finiteStochasticEvolutionNonautonomousIterate_l1_contraction_damped_pertu
 
 **Duplicate check:** exact-name search for `finiteStochasticEvolutionNonautonomousIterate_l1_contraction_damped_perturbation_bound` found no existing declaration. Semantic inspection found the general finite-horizon perturbation theorem, which accumulates errors without later contraction damping, and the contraction/perturbation combination with the same unweighted error sum. Neither records the later contraction of errors injected at earlier times. The new theorem is placed at the end of `namespace CRPCRD.Omnidirectional`, after its referenced evolution and one-step perturbation results. All finite types and assumptions are explicit; no existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source commit `7899d884bcf7aa67932f0162814f0fab8d94e5ee` is pushed to `main`. Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed audit commit `df4b913`: target module `CRPCRD.FiniteStochasticEvolution` exited 0 with zero errors, and the full-repository build succeeded. This verifies source commit `7899d884bcf7aa67932f0162814f0fab8d94e5ee`. No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
