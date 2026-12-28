@@ -1948,8 +1948,8 @@ theorem finiteGeneralPOVMLudersChannel_eleven_stage_compose_eq_product_kraus
                       (finiteGeneralPOVMKraus T k_lnopqrstuvw.2.2.2.2.2.2.1 *
                         (finiteGeneralPOVMKraus U k_lnopqrstuvw.2.2.2.2.2.2.2.1 *
                           (finiteGeneralPOVMKraus V k_lnopqrstuvw.2.2.2.2.2.2.2.2.1 *
-                            finiteGeneralPOVMKraus W k_lnopqrstuvw.2.2.2.2.2.2.2.2.2.1 *
-                              finiteGeneralPOVMKraus X k_lnopqrstuvw.2.2.2.2.2.2.2.2.2.2)))))))))) A := by
+                            (finiteGeneralPOVMKraus W k_lnopqrstuvw.2.2.2.2.2.2.2.2.2.1 *
+                              finiteGeneralPOVMKraus X k_lnopqrstuvw.2.2.2.2.2.2.2.2.2.2))))))))))) A := by
   rw [finiteGeneralPOVMLudersChannel_ten_stage_compose_eq_product_kraus
     (M := N) (N := P) (P := Q) (Q := R) (R := S) (S := T) (T := U)
     (U := V) (V := W) (W := X) (A := A)]
@@ -1966,8 +1966,8 @@ theorem finiteGeneralPOVMLudersChannel_eleven_stage_compose_eq_product_kraus
                 (finiteGeneralPOVMKraus T l_nopqrstuvw.2.2.2.2.2.1 *
                   (finiteGeneralPOVMKraus U l_nopqrstuvw.2.2.2.2.2.2.1 *
                     (finiteGeneralPOVMKraus V l_nopqrstuvw.2.2.2.2.2.2.2.1 *
-                      finiteGeneralPOVMKraus W l_nopqrstuvw.2.2.2.2.2.2.2.2.1 *
-                        finiteGeneralPOVMKraus X l_nopqrstuvw.2.2.2.2.2.2.2.2.2)))))))))
+                      (finiteGeneralPOVMKraus W l_nopqrstuvw.2.2.2.2.2.2.2.2.1 *
+                        finiteGeneralPOVMKraus X l_nopqrstuvw.2.2.2.2.2.2.2.2.2))))))))))
     (A := A)
 
 
