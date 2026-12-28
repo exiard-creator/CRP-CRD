@@ -4666,7 +4666,7 @@ theorem finiteStochasticKernelNonautonomousBackwardAdjointIterate_split
       finiteStochasticKernelNonautonomousBackwardAdjointIterate K m
         (finiteStochasticKernelNonautonomousBackwardAdjointIterate
           (fun r => K (m + r)) l f) := by
-  induction l with
+  induction l generalizing f with
   | zero =>
       simp [finiteStochasticKernelNonautonomousBackwardAdjointIterate]
   | succ l ih =>
