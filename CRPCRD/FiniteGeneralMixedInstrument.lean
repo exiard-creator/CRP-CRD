@@ -4428,6 +4428,82 @@ theorem finiteGeneralSelectiveMatrix_five_stage_third_outcome_marginal
 
 
 /-- The scalar Born-probability marginal for a five-stage finite
+general-POVM experiment obtained by forgetting the third outcome while
+retaining the first, second, fourth, and fifth selected outcomes.
+Summing the joint probabilities over the third-stage outcomes inserts
+the third measurement's nonselective Kraus channel between the retained
+two-stage prefix and the retained two-stage suffix. This is the scalar
+counterpart of
+`finiteGeneralSelectiveMatrix_five_stage_third_outcome_marginal`.
+
+**Assumptions:** finite coordinate and five finite outcome types;
+five normalized finite POVMs with positive effects; and an arbitrary
+finite density input. No commutation, invertibility, full-rank,
+conditional-state normalization, or positive-probability assumption
+is imposed.
+-/
+theorem finiteGeneralMixedOutcomeProbability_five_stage_third_outcome_marginal
+    {lam : Type*} [Fintype lam] [DecidableEq lam]
+    {mu : Type*} [Fintype mu] [DecidableEq mu]
+    {nu : Type*} [Fintype nu] [DecidableEq nu]
+    {xi : Type*} [Fintype xi] [DecidableEq xi]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι mu)
+    (Q : FiniteGeneralPOVM ι nu)
+    (R : FiniteGeneralPOVM ι xi)
+    (m : mu) (l : lam) (n : nu) (o : xi)
+    (ρ : FiniteGeneralDensityState ι) :
+    (∑ k, (Matrix.trace
+      (((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
+          finiteGeneralPOVMKraus M k) *
+          (finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus R o) *
+        ρ.matrix *
+        ((((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
+            finiteGeneralPOVMKraus M k) *
+            (finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus R o))ᴴ))).re) =
+      (Matrix.trace
+        ((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
+          (∑ k,
+            finiteGeneralPOVMKraus M k *
+              ((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus R o) *
+                ρ.matrix *
+                (finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus R o)ᴴ) *
+              (finiteGeneralPOVMKraus M k)ᴴ) *
+          (finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l)ᴴ)).re := by
+  calc
+    (∑ k, (Matrix.trace
+      (((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
+          finiteGeneralPOVMKraus M k) *
+          (finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus R o) *
+        ρ.matrix *
+        ((((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
+            finiteGeneralPOVMKraus M k) *
+            (finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus R o))ᴴ))).re) =
+        (Matrix.trace
+          (∑ k,
+            (((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
+                finiteGeneralPOVMKraus M k) *
+                (finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus R o)) *
+              ρ.matrix *
+              ((((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
+                  finiteGeneralPOVMKraus M k) *
+                  (finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus R o))ᴴ))).re := by
+          rw [Matrix.trace_sum, Complex.re_sum]
+    _ = (Matrix.trace
+          ((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
+            (∑ k,
+              finiteGeneralPOVMKraus M k *
+                ((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus R o) *
+                  ρ.matrix *
+                  (finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus R o)ᴴ) *
+                (finiteGeneralPOVMKraus M k)ᴴ) *
+            (finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l)ᴴ)).re := by
+          rw [finiteGeneralSelectiveMatrix_five_stage_third_outcome_marginal]
+
+
+
+/-- The scalar Born-probability marginal for a five-stage finite
 general-POVM experiment obtained by forgetting the second outcome
 while retaining the first, third, fourth, and fifth selected outcomes.
 Summing the joint probabilities over the second-stage outcomes gives
