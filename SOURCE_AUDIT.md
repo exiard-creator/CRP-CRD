@@ -18445,8 +18445,47 @@ intermediate-time composition law. The theorem is appended inside
 definitions and outside proof blocks. All finite types are explicit;
 no existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source commit
-\`116c6c70206e2c5530fba87f8314f1a75d796e7e\` is pushed to
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed audit
+commit \`3183f38\`: target module
+\`CRPCRD.FiniteStochasticEvolution\` exited 0 with zero errors,
+and the full-repository build succeeded. This verifies source commit
+\`116c6c70206e2c5530fba87f8314f1a75d796e7e\`. No
+\`error/error.md\` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限確率核の有限リスト合成と逐次状態発展の厳密な同値 (2026-12-28)
+
+Added
+\`finiteStochasticEvolution_finiteKernelComposition\` to
+\`CRPCRD/FiniteStochasticEvolution.lean\`. It identifies the
+state obtained from the left-folded composition of a seed kernel
+and a finite list of further kernels with successive state evolution
+through that list in reverse order, followed by the seed kernel.
+This is an exact finite-list composition identity, not merely an
+invariance or contraction estimate.
+
+**Assumptions:** one finite state space; a seed finite nonnegative
+column-stochastic kernel; a finite list of finite nonnegative
+column-stochastic kernels on the same space; and an arbitrary finite
+probability state. No invariant state, reversibility,
+irreducibility, or time-homogeneity is assumed.
+
+**Duplicate check:** exact-name search for
+\`finiteStochasticEvolution_finiteKernelComposition\` returned
+no match. Semantic inspection found the binary identity
+\`finiteStochasticEvolution_comp\` and finite-list preservation
+of a common invariant state, but no theorem identifying arbitrary
+finite-list kernel composition with the corresponding reverse-order
+successive state evolution. The theorem is placed inside
+\`namespace CRPCRD.Omnidirectional\`, immediately after the
+binary composition identity and before the invariant-state result.
+All types and assumptions are explicit; no existing declaration
+was changed.
+
+**UNVERIFIED:** corrected source commit
+\`927abb5bae26c55a4f24ca8f67aa2d503f5fb34b\` is pushed to
 \`main\`. Muse Lean 4.19.0 target-module and full-repository
 builds are pending. No \`error/error.md\` changes and no
 GitHub Actions were used.
