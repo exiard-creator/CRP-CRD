@@ -20123,4 +20123,4 @@ Added `finiteGeneralSelectiveMatrix_seven_stage_last_outcome_marginal` to `CRPCR
 
 **Duplicate and placement check:** the exact theorem name was absent from the current source declaration list. The source already contained the six-stage final-outcome matrix marginal, but no seven-stage counterpart. The theorem is placed inside `namespace CRPCRD` and the existing `noncomputable section`, immediately before the namespace terminators, after every declaration it references, and outside all existing proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main` in source commit `4e00e49df4be011e2ec03a85d9b0ec095d426ae2`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**UNVERIFIED:** implementation is pushed to `main` in source commit `568352efe2080c741f3255a7e5d781277c488104`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
