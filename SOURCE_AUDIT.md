@@ -20469,4 +20469,17 @@ Added `finiteGeneralMixedOutcomeProbability_eleven_stage_eleventh_outcome_margin
 
 **Duplicate and placement check:** exact declaration inspection found no eleven-stage eleventh-outcome scalar marginal. The corresponding matrix marginal was verified by Muse at `ca3a74d` and is used by taking the real trace and applying finite trace linearity. The new theorem is placed immediately after the referenced matrix theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `fe938c8`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the eleven-stage eleventh-outcome scalar marginal in source commit `fe938c81666c4674821142d2069af90aa423c9b5`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 十一段階逐次測定の第一結果選択行列周辺化 (2026-12-28)
+
+Added `finiteGeneralSelectiveMatrix_eleven_stage_first_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing over the first measurement outcome while retaining the other ten selected outcomes factors the first-stage Kraus operator outside the fixed ten-stage suffix. The resulting matrix identity makes explicit the nonselective first-stage action on the unnormalized retained branch.
+
+**Assumptions:** finite coordinate type and eleven finite outcome types; eleven normalized finite POVMs with positive effects; and an arbitrary finite density input. No conditional-state normalization, positive-probability, commutation, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact declaration inspection found no eleven-stage first-outcome selective-matrix marginal. The proof uses finite-sum congruence and the conjugate-transpose product rule, following the established six-stage first-outcome pattern. The theorem is placed after the eleven-stage declarations, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
 **UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
