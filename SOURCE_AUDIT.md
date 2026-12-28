@@ -20199,7 +20199,7 @@ Added `finiteGeneralSelectiveMatrix_eight_stage_first_outcome_marginal` to `CRPC
 
 **Duplicate and placement check:** the current source contained the eight-stage last-outcome matrix and scalar marginals, but no eight-stage first-outcome matrix marginal. The new theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside existing proofs and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `fdc6827`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the eight-stage first-outcome selective-matrix marginal in source commit `fdc6827413ed105c5874fd3b9d6f63485d0b2c2b`. No `error/error.md` changes and no GitHub Actions were used.
 
 
 ---
