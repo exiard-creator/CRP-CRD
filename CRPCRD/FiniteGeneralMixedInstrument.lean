@@ -1571,6 +1571,60 @@ theorem finiteGeneralPOVMLudersChannel_four_stage_compose_eq_product_kraus
     (A := A)
 
 
+
+/-- Five successive finite general-POVM Lüders channels with
+independent finite outcome spaces flatten to one finite Kraus-sum
+channel. The composite Kraus family is indexed by the nested product
+of all five outcome types and preserves chronological operator order.
+
+**Assumptions:** finite coordinate and five finite outcome types; five
+normalized finite POVMs with positive effects, encoded by
+`FiniteGeneralPOVM`; and an arbitrary complex input matrix. No
+positivity, Hermiticity, or trace-normalization assumption is imposed
+on the input. -/
+theorem finiteGeneralPOVMLudersChannel_five_stage_compose_eq_product_kraus
+    {lam nu xi omega : Type*}
+    [Fintype lam] [DecidableEq lam]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    [Fintype omega] [DecidableEq omega]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι nu)
+    (Q : FiniteGeneralPOVM ι xi)
+    (R : FiniteGeneralPOVM ι omega)
+    (A : Matrix ι ι ℂ) :
+    finiteGeneralPOVMLudersChannel M
+        (finiteGeneralPOVMLudersChannel N
+          (finiteGeneralPOVMLudersChannel P
+            (finiteGeneralPOVMLudersChannel Q
+              (finiteGeneralPOVMLudersChannel R A)))) =
+      finiteProjectiveLudersChannel
+        (fun k_lnop : κ × (lam × (nu × (xi × omega))) =>
+          finiteGeneralPOVMKraus M k_lnop.1 *
+            (finiteGeneralPOVMKraus N k_lnop.2.1 *
+              (finiteGeneralPOVMKraus P k_lnop.2.2.1 *
+                (finiteGeneralPOVMKraus Q k_lnop.2.2.2.1 *
+                  finiteGeneralPOVMKraus R k_lnop.2.2.2.2)))) A := by
+  change finiteProjectiveLudersChannel
+      (finiteGeneralPOVMKraus M)
+      (finiteProjectiveLudersChannel
+        (finiteGeneralPOVMKraus N)
+        (finiteProjectiveLudersChannel
+          (finiteGeneralPOVMKraus P)
+          (finiteProjectiveLudersChannel
+            (finiteGeneralPOVMKraus Q)
+            (finiteProjectiveLudersChannel
+              (finiteGeneralPOVMKraus R) A)))) = _
+  exact finiteProjectiveLudersChannel_five_stage_compose_eq_product_family
+    (P := finiteGeneralPOVMKraus M)
+    (Q := finiteGeneralPOVMKraus N)
+    (R := finiteGeneralPOVMKraus P)
+    (S := finiteGeneralPOVMKraus Q)
+    (T := finiteGeneralPOVMKraus R)
+    (A := A)
+
+
 theorem finiteGeneralPOVMLudersChannel_commute_of_kraus_commute
     {lam : Type*} [Fintype lam] [DecidableEq lam]
     (M : FiniteGeneralPOVM ι κ) (N : FiniteGeneralPOVM ι lam)
