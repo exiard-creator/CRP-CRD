@@ -1,3 +1,38 @@
+## 有限可逆確率核の後退 observable 作用における有限時間 L² 散逸恒等式 (2026-12-28)
+
+Added `finiteStochasticKernelDetailedBalance_backward_l2_iterate_dissipation_identity` to
+`CRPCRD/FiniteStochasticEvolution.lean`. The theorem states that the
+weighted L² energy loss over any finite number of backward steps is
+exactly the sum of the one-step conditional-variance dissipations
+along the entire observable trajectory. It strengthens the existing
+finite-iterate L² contraction bound by identifying the complete
+cumulative loss, not merely its nonnegativity.
+
+**Assumptions:** a finite nonnegative column-stochastic kernel on
+`Fin n`; a pointwise nonnegative reference weight π; detailed balance
+with respect to π; an arbitrary real observable; and a finite
+iteration horizon. The reference weight need not be normalized or
+strictly positive. No irreducibility or aperiodicity is assumed.
+
+**Duplicate check:** exact-name and semantic searches for
+`finiteStochasticKernelDetailedBalance_backward_l2_iterate_dissipation_identity`,
+`finiteStochasticKernelBackwardIterate_dirichlet_energy_sum`,
+`finiteStochasticKernel_backward_iterate_energy_telescoping`, and
+`finiteStochasticKernelDetailedBalance_backward_l2_cumulative_variance`
+returned no matches. The module contains a one-step variance
+dissipation identity and a finite-iterate L² contraction bound, but
+not the finite-horizon sum identity along the iterated observable.
+The theorem is appended inside `namespace CRPCRD.Omnidirectional`,
+after the backward-iterate definition and one-step variance identity,
+outside existing proof blocks. All finite types and assumptions are
+explicit. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source commit
+`28e068196f21a6f8590348bbee9cefc146ad74a7` is pushed to `main`.
+Muse Lean 4.19.0 target-module and full-repository builds are
+pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
 ## 有限可逆確率核の後退 observable 作用の有限反復 L² 収縮 (2026-12-28)
 
 Added `finiteStochasticKernelBackwardIterate` and
@@ -27,10 +62,11 @@ The declarations are appended inside
 theorem and all dependencies, outside existing proof blocks. No
 existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source commit
-`2e8155109b2afe16a4170b07fecd752a92398ce0` is pushed to `main`.
-Muse Lean 4.19.0 target-module and full-repository builds are
-pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit
+`19971aa0ebeb283b02d09489580462a87fc62c26` builds successfully:
+`CRPCRD.FiniteStochasticEvolution` exited 0 with zero errors, and the
+full-repository build succeeded. No `error/error.md` changes and no
+GitHub Actions were used.
 
 ---
 ## 有限定常確率状態における任意 observable の期待値保存 (2026-12-28)
