@@ -20991,3 +20991,19 @@ Added `finiteGeneralSelectiveMatrix_four_stage_finite_event_compose` to `CRPCRD/
 **Duplicate and placement check:** exact-name inspection found no previous declaration. The proof repeatedly distributes matrix multiplication over finite sums, applies the adjoint-of-product identity to each terminal branch, and reassociates matrix multiplication. It is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
 **VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `5e9c35d`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the four-stage finite-event Kraus composition theorem. No `error/error.md` changes and no GitHub Actions were used. No `error/error.md` changes and no GitHub Actions were used.
+
+
+
+---
+
+## 有限一般 POVM 六段階有限イベントの Kraus 合成則 (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_six_stage_finite_event_compose` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For six sequential finite general-POVM instruments, the sum over arbitrary finite outcome events of the ordered six-Kraus branches equals the nested composition of the six coarse-grained instrument maps. This extends the established finite-event composition identity from five stages to six while retaining the exact chronological operator order.
+
+**Assumptions:** finite coordinate type and six finite outcome types; six normalized finite POVMs with positive effects; arbitrary finite event subsets at all six stages; and an arbitrary complex input matrix. No positivity, Hermiticity, trace normalization, positive event probability, commutativity, invertibility, or full-rank assumption on the input is required.
+
+**Duplicate and placement check:** exact-name inspection found no previous declaration. The proof expands each of the six finite sums using matrix multiplication distributivity, then applies the adjoint-of-product identity to the terminal Kraus branch and reassociates multiplication. It is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after the referenced finite-POVM and five-stage composition declarations, outside all proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+**Prior verification update:** Muse's successful build at commit `8badd48` (target module exit 0, zero errors, full repository build success) verifies `finiteGeneralSelectiveMatrix_five_stage_finite_event_effect_trace_arbitrary_matrix`, which had been marked unverified pending that result.
