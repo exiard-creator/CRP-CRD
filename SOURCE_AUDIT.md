@@ -19682,4 +19682,16 @@ Added `finiteGeneralMixedOutcomeProbability_four_stage_last_outcome_marginal` to
 
 **Duplicate check:** exact-name GitHub code search and a related-name search for `four_stage_last_outcome_marginal` returned no matches. The module contained the four-stage matrix-valued last-outcome marginal and the three-stage scalar last-outcome marginal, but no four-stage scalar identity. The theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, immediately after the referenced four-stage matrix marginal and outside all existing proof blocks. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source commit `789a5b8ee526a5bd7a85b9224ca8ec45eb67d7d1` is pushed to `main`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `6760743`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies source commit `789a5b8ee526a5bd7a85b9224ca8ec45eb67d7d1` and the parentheses correction in `67607438b99116893c4a9634825074e336a17abe`. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
+## 有限一般 POVM 四段階逐次測定の第二結果行列周辺化 (2026-12-28)
+
+Added `finiteGeneralSelectiveMatrix_four_stage_second_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the four-stage unnormalized selective matrices over the second measurement's outcomes gives the first selected Kraus operator surrounding the second instrument's nonselective Kraus sum applied to the branch formed by the retained third and fourth operators. This is a genuine four-stage interior marginal: the unobserved second measurement's disturbance remains explicit, while the other three outcomes stay selected.
+
+**Assumptions:** finite coordinate and outcome types; four normalized finite POVMs with positive effects; and an arbitrary finite density input. No conditional-state positivity, commutation, invertibility, full-rank, or positive-probability assumption is imposed.
+
+**Duplicate check:** exact-name GitHub code searches for `finiteGeneralSelectiveMatrix_four_stage_second_outcome_marginal` and `four_stage_second_outcome_marginal` returned no matches. The module contained the three-stage middle-outcome matrix marginal and the four-stage last-outcome matrix marginal, but no four-stage second-outcome marginal retaining the other three outcomes. The theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced definitions and the four-stage marginal declarations, outside all existing proof blocks. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source commit `ecaba7241297f1b37355c6e478ba7d70c941051e` is pushed to `main`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
