@@ -1,3 +1,15 @@
+## 収縮減衰付き摂動誤差の非重み付き有限和上界 (2026-12-28)
+
+Added `finiteStochasticEvolutionNonautonomousWeightedPerturbationError_le_sum` to `CRPCRD/FiniteStochasticEvolution.lean`. It bounds the recursively accumulated contraction-damped error by the ordinary finite sum of the per-step error bounds. Unlike the uniform-ε estimate, the stepwise errors δ r may vary arbitrarily with time; later contraction can only reduce their total contribution.
+
+**Assumptions:** real sequences q and δ; for every step, 0 ≤ q r ≤ 1 and 0 ≤ δ r; and a finite horizon m. No uniform error bound, stochastic-kernel data, or time-homogeneity is required for this scalar estimate.
+
+**Duplicate check:** exact-name search returned no match. Semantic search found the underlying one-step perturbation inequality and the weighted recursive error, but no finite-horizon theorem bounding that weighted recurrence by the sum of arbitrary time-varying error bounds. The theorem is appended inside `namespace CRPCRD.Omnidirectional`, after the recurrence definition and the existing damped and split estimates. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source commit `9a158899e10a4fe90111128e877cbbf8b0754da5` is pushed to `main`. Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 収縮減衰付き摂動誤差の有限時間区間合成則 (2026-12-28)
 
 Added `finiteStochasticEvolutionNonautonomousWeightedPerturbationError_split` to `CRPCRD/FiniteStochasticEvolution.lean`. The theorem gives an exact two-segment composition identity for the recursively accumulated perturbation error: errors from the first segment are damped by the product of all contraction factors in the shifted second segment, while errors injected in the second segment are represented by the same recurrence on the shifted sequences.
@@ -6,7 +18,7 @@ Added `finiteStochasticEvolutionNonautonomousWeightedPerturbationError_split` to
 
 **Duplicate check:** exact-name search returned no declaration. The audit and source already contain the recursive weighted-error definition and the full-horizon damped perturbation estimate, but no exact finite-horizon split/composition identity for the accumulated error. The theorem is placed inside `namespace CRPCRD.Omnidirectional`, immediately after the referenced recursive definition and its existing finite-horizon bound, at the end of the module and outside all proof blocks. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source commit `3480121d99ea2f140efbaa27d70077c5f006d6ba` is pushed to `main`. Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `9907162`: target module `CRPCRD.FiniteStochasticEvolution` exited 0 with zero errors, and the full-repository build succeeded. This verifies source commit `3480121d99ea2f140efbaa27d70077c5f006d6ba`. No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
