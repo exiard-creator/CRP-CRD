@@ -1,3 +1,15 @@
+## 有限一般 POVM 五段階有限イベントの Kraus 合成則 (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_five_stage_finite_event_compose` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. The theorem identifies the five-stage selective Kraus sum over arbitrary finite events with the nested composition of the five coarse-grained instrument maps, preserving chronological operator order. This extends the verified four-stage finite-event composition law by one independent measurement stage.
+
+**Assumptions:** finite coordinate and five finite outcome types; five normalized finite POVMs with positive effects; arbitrary finite event subsets at all five stages; and an arbitrary complex input matrix. No positivity, Hermiticity, trace normalization, positive event probability, commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact declaration-name search found no prior implementation. The proof repeatedly distributes matrix multiplication over the finite outcome sums, applies the adjoint-of-product identity to each terminal branch, and reassociates matrix multiplication. It is placed after all referenced declarations, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限一般 POVM 十一段階逐次測定の第四結果選択行列周辺化 (2026-12-28)
 
 Added `finiteGeneralSelectiveMatrix_eleven_stage_fourth_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing over the fourth measurement outcome inserts the fourth POVM's nonselective Kraus channel between the retained three-stage prefix and selected seven-stage suffix. The identity is at the unnormalized matrix level and preserves the disturbance of the unobserved measurement.
@@ -20966,4 +20978,4 @@ Added `finiteGeneralSelectiveMatrix_four_stage_finite_event_compose` to `CRPCRD/
 
 **Duplicate and placement check:** exact-name inspection found no previous declaration. The proof repeatedly distributes matrix multiplication over finite sums, applies the adjoint-of-product identity to each terminal branch, and reassociates matrix multiplication. It is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `5e9c35d`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the four-stage finite-event Kraus composition theorem. No `error/error.md` changes and no GitHub Actions were used. No `error/error.md` changes and no GitHub Actions were used.
