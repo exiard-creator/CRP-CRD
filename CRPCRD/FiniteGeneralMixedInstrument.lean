@@ -1435,6 +1435,98 @@ theorem finiteGeneralPOVMLudersChannel_commute_of_kraus_commute
   rw [h, hstar]
 
 
+/-- The output of a finite general-POVM Lüders channel commutes with
+each square-root Kraus operator when the input commutes with the whole
+Kraus family and the family is pairwise commuting.
+
+**Assumptions:** finite coordinate and outcome types; a normalized
+finite POVM with positive effects, encoded by `FiniteGeneralPOVM`;
+an arbitrary complex input matrix commuting with every Kraus operator;
+and pairwise commutation of all Kraus operators. No positivity,
+Hermiticity, or trace-normalization assumption is imposed on the input.
+-/ 
+theorem finiteGeneralPOVMLudersChannel_output_commutes_with_kraus_of_commuting_input
+    (M : FiniteGeneralPOVM ι κ) (A : Matrix ι ι ℂ)
+    (hinput : ∀ i,
+      finiteGeneralPOVMKraus M i * A = A * finiteGeneralPOVMKraus M i)
+    (hcomm : ∀ i j,
+      finiteGeneralPOVMKraus M i * finiteGeneralPOVMKraus M j =
+        finiteGeneralPOVMKraus M j * finiteGeneralPOVMKraus M i) :
+    ∀ i,
+      finiteGeneralPOVMKraus M i *
+        finiteGeneralPOVMLudersChannel M A =
+      finiteGeneralPOVMLudersChannel M A *
+        finiteGeneralPOVMKraus M i := by
+  classical
+  intro i
+  have hself (j : κ) :
+      (finiteGeneralPOVMKraus M j)ᴴ =
+        finiteGeneralPOVMKraus M j := by
+    simp only [finiteGeneralPOVMKraus]
+    exact (M.effects_positive j).posSemidef_sqrt.isHermitian.eq
+  change
+    finiteGeneralPOVMKraus M i *
+        (∑ j, finiteGeneralPOVMKraus M j * A *
+          (finiteGeneralPOVMKraus M j)ᴴ) =
+      (∑ j, finiteGeneralPOVMKraus M j * A *
+        (finiteGeneralPOVMKraus M j)ᴴ) *
+          finiteGeneralPOVMKraus M i
+  calc
+    finiteGeneralPOVMKraus M i *
+        (∑ j, finiteGeneralPOVMKraus M j * A *
+          (finiteGeneralPOVMKraus M j)ᴴ) =
+      ∑ j, finiteGeneralPOVMKraus M i *
+        (finiteGeneralPOVMKraus M j * A *
+          (finiteGeneralPOVMKraus M j)ᴴ) := by
+            rw [Matrix.mul_sum]
+    _ = ∑ j,
+        (finiteGeneralPOVMKraus M j * A *
+          (finiteGeneralPOVMKraus M j)ᴴ) *
+            finiteGeneralPOVMKraus M i := by
+          apply Finset.sum_congr rfl
+          intro j hj
+          rw [hself j]
+          calc
+            finiteGeneralPOVMKraus M i *
+                (finiteGeneralPOVMKraus M j * A *
+                  finiteGeneralPOVMKraus M j) =
+              (finiteGeneralPOVMKraus M i *
+                finiteGeneralPOVMKraus M j) * A *
+                  finiteGeneralPOVMKraus M j := by
+                    simp [Matrix.mul_assoc]
+            _ = (finiteGeneralPOVMKraus M j *
+                finiteGeneralPOVMKraus M i) * A *
+                  finiteGeneralPOVMKraus M j := by
+                    rw [hcomm i j]
+            _ = finiteGeneralPOVMKraus M j *
+                (finiteGeneralPOVMKraus M i * A) *
+                  finiteGeneralPOVMKraus M j := by
+                    simp [Matrix.mul_assoc]
+            _ = finiteGeneralPOVMKraus M j *
+                (A * finiteGeneralPOVMKraus M i) *
+                  finiteGeneralPOVMKraus M j := by
+                    rw [hinput i]
+            _ = finiteGeneralPOVMKraus M j * A *
+                (finiteGeneralPOVMKraus M i *
+                  finiteGeneralPOVMKraus M j) := by
+                    simp [Matrix.mul_assoc]
+            _ = finiteGeneralPOVMKraus M j * A *
+                (finiteGeneralPOVMKraus M j *
+                  finiteGeneralPOVMKraus M i) := by
+                    rw [hcomm i j]
+            _ = (finiteGeneralPOVMKraus M j * A *
+                finiteGeneralPOVMKraus M j) *
+                  finiteGeneralPOVMKraus M i := by
+                    simp [Matrix.mul_assoc]
+    _ = (∑ j, finiteGeneralPOVMKraus M j * A *
+        (finiteGeneralPOVMKraus M j)ᴴ) *
+          finiteGeneralPOVMKraus M i := by
+            rw [Matrix.sum_mul]
+            congr 1
+            funext j
+            rw [hself j]
+
+
 
 end
 
