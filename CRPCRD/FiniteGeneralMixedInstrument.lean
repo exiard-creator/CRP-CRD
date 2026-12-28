@@ -10574,19 +10574,12 @@ theorem finiteGeneralSelectiveMatrix_eight_stage_finite_event_effect_trace_arbit
     {ι κ lam mu nu xi om pi rho : Type*}
     [Fintype ι] [DecidableEq ι]
     [Fintype κ] [DecidableEq κ]
-    {lam : Type*}
     [Fintype lam] [DecidableEq lam]
-    {mu : Type*}
     [Fintype mu] [DecidableEq mu]
-    {nu : Type*}
     [Fintype nu] [DecidableEq nu]
-    {xi : Type*}
     [Fintype xi] [DecidableEq xi]
-    {om : Type*}
     [Fintype om] [DecidableEq om]
-    {pi : Type*}
     [Fintype pi] [DecidableEq pi]
-    {rho : Type*}
     [Fintype rho] [DecidableEq rho]
     (M : FiniteGeneralPOVM ι κ)
     (N : FiniteGeneralPOVM ι lam)
