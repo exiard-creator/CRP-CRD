@@ -4528,4 +4528,38 @@ theorem finiteStochasticKernelNonautonomousDetailedBalance_backward_l2_dissipati
                 (finiteStochasticKernelNonautonomousBackwardIterate K (r + 1) f j) ^ 2) := by
                   rw [Finset.sum_range_succ]
 
+
+/-- Splitting a finite time-dependent backward evolution at an
+arbitrary intermediate horizon is exactly equivalent to composing
+the first segment with the shifted second segment.
+
+**Assumptions:** a sequence of finite nonnegative column-stochastic
+kernels on a fixed finite state space, an arbitrary real observable,
+and two finite natural-number horizons. No invariant state,
+reversibility, positivity beyond the kernel structure, or
+time-homogeneity is required. This is the finite-horizon
+concatenation law for nonautonomous observable evolution. -/
+theorem finiteStochasticKernelNonautonomousBackwardIterate_split
+    {n : ℕ} (K : ℕ → FiniteStochasticKernel n)
+    (m l : ℕ) (f : Fin n → ℝ) :
+    finiteStochasticKernelNonautonomousBackwardIterate K (m + l) f =
+      finiteStochasticKernelNonautonomousBackwardIterate
+        (fun r => K (m + r)) l
+        (finiteStochasticKernelNonautonomousBackwardIterate K m f) := by
+  induction l with
+  | zero =>
+      simp [finiteStochasticKernelNonautonomousBackwardIterate]
+  | succ l ih =>
+      rw [Nat.add_succ]
+      change
+        finiteStochasticKernelBackwardAction (K (m + l))
+          (finiteStochasticKernelNonautonomousBackwardIterate K (m + l) f) =
+        finiteStochasticKernelBackwardAction (K (m + l))
+          (finiteStochasticKernelNonautonomousBackwardIterate
+            (fun r => K (m + r)) l
+            (finiteStochasticKernelNonautonomousBackwardIterate K m f))
+      exact congrArg
+        (finiteStochasticKernelBackwardAction (K (m + l))) ih
+
+
 end CRPCRD.Omnidirectional
