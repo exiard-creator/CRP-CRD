@@ -20659,4 +20659,17 @@ Added `finiteGeneralMixedOutcomeProbability_nine_stage_first_two_outcomes_joint_
 
 **Duplicate and placement check:** exact-name inspection found no prior declaration. For each fixed first outcome, the proof applies the existing nine-stage second-outcome scalar marginal and then sums those equalities over the first outcome. The theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after the referenced scalar theorem and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation and this audit entry are pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `b5ae69a`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_nine_stage_first_two_outcomes_joint_marginal`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM の任意の結果事象に対する粗視化 Born 則 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_sum_eq_effectTrace` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For every finite subset of outcomes, the sum of the individual mixed-state Born probabilities equals the real trace of the input density matrix against the sum of the selected POVM effects. This is the finite coarse-graining law for combining mutually exclusive outcomes into one event.
+
+**Assumptions:** finite coordinate and outcome types; one normalized finite POVM with positive effects, encoded by `FiniteGeneralPOVM`; an arbitrary finite density input; and an arbitrary subset of outcomes. No commutation, invertibility, full-rank, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** exact declaration-name inspection found no implementation of this event-level coarse-graining identity. The proof uses the existing single-outcome effect-trace Born rule, finite trace linearity, real-part linearity, and distributivity of matrix multiplication over finite sums. It is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation is pushed to `main` in commit `bc570433c5f9ce88a6efa8fb89af2c6ae7be2f5a`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
