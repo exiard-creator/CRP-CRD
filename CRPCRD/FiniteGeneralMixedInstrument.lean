@@ -9102,6 +9102,32 @@ theorem finiteGeneralPOVM_finite_partition_effects_sum
   classical
   rw [← Finset.sum_biUnion hdisj, hcover, M.normalized]
 
+/-- Summing the effects of any selected subfamily of a finite
+pairwise-disjoint event family is exactly the effect of the union
+of those selected cells. This is the finite coarse-graining
+consistency law: restricting a partition to a subfamily and then
+coarse-graining gives the same effect as first taking the union.
+
+**Assumptions:** finite coordinate and outcome types; a normalized
+finite general POVM with positive effects; a finite family of
+pairwise-disjoint outcome events; and a selected subfamily contained
+in that family. No coverage of the full outcome space, input state,
+or positive-probability condition is required. -/
+theorem finiteGeneralPOVM_finite_subpartition_effect_sum
+    {α : Type*} [DecidableEq α]
+    (M : FiniteGeneralPOVM ι κ)
+    (F G : Finset α) (E : α → Finset κ)
+    (hdisj : ∀ a ∈ F, ∀ b ∈ F, a ≠ b → Disjoint (E a) (E b))
+    (hsubset : G ⊆ F) :
+    (∑ a in G, ∑ k in E a, M.effects k) =
+      ∑ k in G.biUnion E, M.effects k := by
+  classical
+  have hdisjG : ∀ a ∈ G, ∀ b ∈ G, a ≠ b → Disjoint (E a) (E b) := by
+    intro a ha b hb hab
+    exact hdisj a (hsubset ha) b (hsubset hb) hab
+  rw [← Finset.sum_biUnion hdisjG]
+
+
 
 
 
