@@ -1894,7 +1894,7 @@ theorem finiteGeneralSelectiveMatrix_two_stage_marginal
     _ = (finiteGeneralMixedOutcomeProbability N l ρ : ℂ) •
         finiteGeneralNonselectiveMatrix M
           (finiteGeneralConditionalDensity N l ρ hp) := by
-            rw [Finset.smul_sum]
+            rw [← Finset.smul_sum]
             rfl
 
 end
