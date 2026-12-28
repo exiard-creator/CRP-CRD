@@ -21375,7 +21375,7 @@ Added `finiteGeneralSelectiveMatrix_eleven_stage_finite_event_compose` to `CRPCR
 
 **Duplicate and placement check:** exact-name inspection found no existing declaration. The theorem is placed inside `namespace CRPCRD` and the existing `noncomputable section`, immediately after the ten-stage finite-event composition theorem and before that section closes, outside proof blocks and doc-comment gaps. The proof distributes each finite matrix sum stage by stage and uses the adjoint-of-product identity at the terminal branch. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `a5aa370`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralSelectiveMatrix_eleven_stage_finite_event_compose`. No `error/error.md` changes and no GitHub Actions were used. No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
