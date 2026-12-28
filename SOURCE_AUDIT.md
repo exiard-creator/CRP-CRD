@@ -21272,4 +21272,18 @@ Added `finiteGeneralPOVM_eventEffect_sdiff_eq` to `CRPCRD/FiniteGeneralMixedInst
 
 **Duplicate and placement check:** exact declaration-name search found no existing theorem. The proof decomposes `T` into the disjoint union `S ∪ (T \\ S)`, applies finite-sum union, and rearranges the matrix equality. It is placed inside `namespace CRPCRD` and the existing `noncomputable section`, immediately after the completed event-effect inclusion-exclusion theorem, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `9ecdf5b`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralPOVM_eventEffect_sdiff_eq`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+
+---
+
+## 有限一般POVMの7段階イベント選択出力とHeisenberg効果のトレース双対性 (2026-12-29)
+
+Added finiteGeneralSelectiveMatrix_seven_stage_finite_event_effect_trace_arbitrary_matrix to CRPCRD/FiniteGeneralMixedInstrument.lean. The theorem identifies the trace of the seven-stage selective Kraus output with the trace pairing of the arbitrary input matrix and the corresponding seven-stage Heisenberg-picture event effect. It extends the existing six-stage trace-duality theorem and complements the seven-stage Schrödinger-picture composition law.
+
+**Assumptions:** finite coordinate type and seven finite outcome types; seven normalized finite general POVMs with positive effects; arbitrary finite event subsets at all seven stages; and an arbitrary complex matrix input. No positivity, Hermiticity, trace normalization, positive event probability, commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact declaration-name search found no prior implementation. The proof expands the seven finite sums using matrix multiplication and trace linearity, then applies cyclicity of trace to each terminal branch. The theorem is placed inside namespace CRPCRD and the existing noncomputable section, after the completed seven-stage finite-event composition theorem and all referenced declarations, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** pushed to main; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No error/error.md changes and no GitHub Actions were used.
