@@ -19117,7 +19117,46 @@ section, after the channel and projective idempotence declarations.
 All finite types are inherited explicitly from the section variables.
 No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source commit
-`832a2ff3efa3edbbe7a0c8e5dd0c41e676bc71ae` is pushed to `main`.
-Muse Lean 4.19.0 target-module and full-repository builds are pending.
-No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit
+`5685040`: target module `CRPCRD.FiniteGeneralMixedInstrument`
+exited 0 with zero errors, and the full-repository build succeeded.
+This verifies source commit
+`832a2ff3efa3edbbe7a0c8e5dd0c41e676bc71ae`. No
+`error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM Lüders channel の不動点と Kraus 射影可換性の同値 (2026-12-28)
+
+Added
+`finiteGeneralPOVMLudersChannel_fixed_iff_commutes_of_orthogonal_projector_kraus`
+to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Under the
+orthogonal-projector hypotheses on the square-root Kraus family, the
+theorem characterizes every fixed matrix of the general-POVM Lüders
+channel exactly as a matrix commuting with each Kraus projector.
+
+**Assumptions:** finite coordinate and outcome types; a normalized
+finite POVM with positive effects, encoded by `FiniteGeneralPOVM`;
+idempotence of every square-root Kraus operator; and pairwise
+orthogonality of distinct Kraus operators. Self-adjointness follows
+from positivity, while completeness follows from the Kraus
+completeness identity and idempotence. The input is an arbitrary
+complex matrix; positivity, Hermiticity, and trace-one normalization
+are not assumed.
+
+**Duplicate check:** exact-name search for
+`finiteGeneralPOVMLudersChannel_fixed_iff_commutes_of_orthogonal_projector_kraus`
+returned no match. Semantic search found the corresponding
+fixed-point characterization for a general finite projective Kraus
+family, but no specialization to the square-root Kraus family of a
+finite general POVM. The theorem is placed inside `namespace CRPCRD`
+and the existing `noncomputable section`, after the referenced
+projective fixed-point theorem, the POVM Kraus completeness result,
+and the general-POVM channel definition. No existing definition or
+theorem statement was changed.
+
+**UNVERIFIED:** source commit `PENDING_SOURCE_COMMIT` is pushed to
+`main`. Muse Lean 4.19.0 target-module and full-repository builds
+are pending. No `error/error.md` changes and no GitHub Actions were
+used.
