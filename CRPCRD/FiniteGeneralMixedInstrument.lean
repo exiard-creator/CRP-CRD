@@ -5726,7 +5726,7 @@ theorem finiteGeneralMixedOutcomeProbability_eight_stage_second_outcome_marginal
       finiteGeneralPOVMKraus R o) *
       finiteGeneralPOVMKraus S p) *
       finiteGeneralPOVMKraus T q) *
-      finiteGeneralPOVMKraus U r);
+      finiteGeneralPOVMKraus U r)));
     (∑ l,
       (Matrix.trace
         (((A * finiteGeneralPOVMKraus N l) * B) *
