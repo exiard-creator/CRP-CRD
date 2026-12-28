@@ -4989,7 +4989,8 @@ theorem finiteStochasticEvolutionNonautonomousWeightedPerturbationError_le_sum
   | zero =>
       simp [finiteStochasticEvolutionNonautonomousWeightedPerturbationError]
   | succ k ih =>
-      change
+      rw [Finset.sum_range_succ]
+      show
         q k * finiteStochasticEvolutionNonautonomousWeightedPerturbationError
             q δ k + δ k ≤
           (∑ r ∈ Finset.range k, δ r) + δ k
@@ -5007,6 +5008,6 @@ theorem finiteStochasticEvolutionNonautonomousWeightedPerturbationError_le_sum
         _ ≤ finiteStochasticEvolutionNonautonomousWeightedPerturbationError
               q δ k + δ k :=
           add_le_add_right hmul _
-        _ = _ := by rw [ih, Finset.sum_range_succ]
+        _ ≤ _ := add_le_add_right ih _
 
 end CRPCRD.Omnidirectional
