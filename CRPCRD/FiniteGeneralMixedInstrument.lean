@@ -5176,7 +5176,7 @@ theorem finiteGeneralMixedOutcomeProbability_seven_stage_last_outcome_marginal
               finiteGeneralPOVMKraus R o) *
               finiteGeneralPOVMKraus S p)ᴴ))).re := by
   classical
-  let A := ((((((finiteGeneralPOVMKraus M k *
+  let A := (((((finiteGeneralPOVMKraus M k *
     finiteGeneralPOVMKraus N l) *
     finiteGeneralPOVMKraus P m) *
     finiteGeneralPOVMKraus Q n) *
