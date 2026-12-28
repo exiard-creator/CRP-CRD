@@ -21139,3 +21139,36 @@ theorem statement was changed.
 `7ed56d332c00427abd0ab3d3912ec98efaf7f8cd` is pushed to `main`.
 Muse's Lean 4.19.0 target-module and full-repository builds are pending.
 No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM の重複イベントに対する任意複素行列入力の選択出力包除則 (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_event_inclusion_exclusion_arbitrary_matrix`
+to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For arbitrary finite
+outcome events S and T, the sum of selective Kraus outputs over
+S ∪ T plus the sum over S ∩ T equals the sum of the outputs over S
+and over T. This is the operator-valued inclusion-exclusion law for
+coarse-grained instrument branches and applies to every complex
+matrix input, not only density states.
+
+**Assumptions:** finite coordinate and outcome types; one normalized
+finite general POVM with positive effects; arbitrary finite outcome
+events S and T; and an arbitrary complex input matrix. No positivity,
+Hermiticity, trace normalization, disjointness, commutativity,
+invertibility, full-rank, or positive-probability assumption is
+required.
+
+**Duplicate and placement check:** exact declaration-name inspection
+found no existing theorem. The proof applies the finite-sum
+union/intersection identity to the matrix-valued selective Kraus map.
+It is appended inside `namespace CRPCRD` and the existing
+`noncomputable section`, after all referenced declarations and
+outside proof blocks and doc-comment gaps. No existing definition or
+theorem statement was changed.
+
+**UNVERIFIED:** implementation source commit
+`2cbd3d1e8fe751f729305989935d80f42b0162ac` is pushed to `main`.
+Muse's Lean 4.19.0 target-module and full-repository builds are pending.
+No `error/error.md` changes and no GitHub Actions were used.
