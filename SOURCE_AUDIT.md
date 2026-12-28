@@ -20849,4 +20849,17 @@ Added `finiteGeneralEventSelectiveMatrix_compl_sum_eq_nonselective` to `CRPCRD/F
 
 **Duplicate and placement check:** exact-name inspection found no prior declaration. The proof partitions the full finite outcome type into the event and its complement, then applies finite-sum additivity to the selective output matrices. It is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced definitions and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source implementation is pushed to `main` in commit `0b288fec16c40f0383ee0fcaccc4c23ab95f7e86`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `049f726`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralEventSelectiveMatrix_compl_sum_eq_nonselective`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 二段階測定の有限イベント同時確率合成則 (2026-12-29)
+
+Added `finiteGeneralMixedOutcomeProbability_two_stage_finite_event_compose` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. The theorem states that the joint probability summed over arbitrary finite first- and second-stage events equals the trace of the first-event Kraus branches applied to the second-event coarse-grained output. It is the scalar probability counterpart of the operator-valued two-stage finite-event composition law.
+
+**Assumptions:** finite coordinate and outcome types; two normalized finite POVMs with positive effects; an arbitrary finite density input; and arbitrary finite outcome subsets at both stages. No positive-event-probability, commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection found no prior declaration. The proof applies the existing `finiteGeneralSelectiveMatrix_two_stage_finite_event_compose` to the input density matrix, then takes matrix trace and real part. The theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
