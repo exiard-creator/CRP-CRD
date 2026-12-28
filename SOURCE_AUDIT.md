@@ -1,3 +1,15 @@
+## 9段階有限一般 POVM Lüders channel の合成・Kraus 平坦化則 (2026-12-28)
+
+Added `finiteGeneralPOVMLudersChannel_nine_stage_compose_eq_product_kraus` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It flattens nine successive finite general-POVM Lüders channels into one finite Kraus-sum channel indexed by the nested product of nine independent outcome types, preserving chronological operator order.
+
+**Assumptions:** finite coordinate type and nine finite outcome types; nine normalized finite POVMs with positive effects, encoded by `FiniteGeneralPOVM`; and an arbitrary complex input matrix. No positivity, Hermiticity, trace-normalization, commutation, invertibility, or full-rank assumption is imposed on the input.
+
+**Duplicate and placement check:** exact-name GitHub code search returned no result, and source inspection found no nine-stage POVM composition declaration. The theorem is placed immediately after the eight-stage theorem it specializes, inside `namespace CRPCRD` and the existing `noncomputable section`, before the following six-stage marginal declaration and outside all proof blocks and doc-comment gaps. Its proof applies the eight-stage POVM flattening theorem to the inner eight instruments, then composes the outer instrument using the arbitrary-Kraus distinct-finite-index two-stage law. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 8段階有限一般 POVM Lüders channel の合成・Kraus 平坦化則 (2026-12-28)
 
 Added `finiteGeneralPOVMLudersChannel_eight_stage_compose_eq_product_kraus` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It flattens eight sequential finite general-POVM Lüders channels into one finite Kraus-sum channel indexed by the nested product of eight independent outcome types, preserving chronological operator order.
