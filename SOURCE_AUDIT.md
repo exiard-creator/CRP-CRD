@@ -19352,3 +19352,43 @@ was changed.
 `main`. Muse Lean 4.19.0 target-module and full-repository builds
 are pending. No `error/error.md` changes and no GitHub Actions were
 used.
+
+
+---
+
+## 有限一般 POVM の二段階選択枝に対する行列値周辺化則 (2026-12-28)
+
+Added
+`finiteGeneralSelectiveMatrix_two_stage_marginal` to
+`CRPCRD/FiniteGeneralMixedInstrument.lean`. It proves that summing
+the ordered two-stage selective output matrices over every outcome
+of the second measurement equals the first outcome's probability
+times the nonselective output of the second measurement on the
+normalized conditional state. This is a matrix-valued marginal law:
+it retains the state disturbance from the second measurement, rather
+than merely recovering the scalar first-outcome probability.
+
+**Assumptions:** finite coordinate and outcome types; two normalized
+finite POVMs with positive effects; a finite density input; and
+strict positivity of the selected first-stage outcome probability,
+needed to define the intermediate conditional state. No invertibility
+or full-rank assumption is imposed on either effect or the input
+state.
+
+**Duplicate check:** exact-name search for
+`finiteGeneralSelectiveMatrix_two_stage_marginal` returned no
+match. The source already contains the scalar two-stage marginal
+probability law and the fixed-outcome conditional branch
+reconstruction, but not the matrix identity obtained by summing all
+second-stage selective outputs and identifying the resulting
+probability-weighted nonselective state. The theorem is appended
+inside `namespace CRPCRD` and the existing `noncomputable section`,
+after the referenced conditional branch reconstruction theorem and
+outside all existing proof blocks. No existing definition or theorem
+statement was changed.
+
+**UNVERIFIED:** source commit
+`b9ef7ff63a93203547dccc13ef8657869d897625` is pushed to
+`main`. Muse Lean 4.19.0 target-module and full-repository builds
+are pending. No `error/error.md` changes and no GitHub Actions were
+used.
