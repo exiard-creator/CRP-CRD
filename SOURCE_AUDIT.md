@@ -20048,3 +20048,15 @@ Added `finiteGeneralMixedOutcomeProbability_five_stage_third_outcome_marginal` t
 **Duplicate check:** exact-name inspection of `FiniteGeneralMixedInstrument.lean` found no existing scalar five-stage third-outcome marginal. The corresponding five-stage selective-matrix marginal already existed. The scalar theorem is placed immediately after that referenced matrix theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, outside all existing proof blocks and doc-comment gaps. It uses the trace-sum identity and the matrix marginal theorem; no existing definition or theorem statement was changed.
 
 **UNVERIFIED:** implementation is pushed to `main` in source commit `f1417b328243705ca08e0c4c09480e5da159fbc7`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
+## 有限一般 POVM 六段階逐次測定の第四結果選択行列周辺化 (2026-12-28)
+
+Added `finiteGeneralSelectiveMatrix_six_stage_fourth_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing over the fourth outcome inserts the fourth measurement's nonselective Kraus operation between the retained three-stage prefix and two-stage suffix. The result preserves the unnormalized branch and the disturbance of the unobserved interior measurement.
+
+**Assumptions:** finite coordinate and six finite outcome types; six normalized finite POVMs with positive effects; and an arbitrary finite density input. No conditional-state normalization, positive-probability, commutation, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact-name and related-name searches found no six-stage fourth-outcome selective-matrix marginal. The module already contained six-stage first-, second-, third-, and last-outcome matrix marginals, but no fourth-outcome counterpart. The new theorem is placed after the six-stage third-outcome scalar theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. Its proof factors the six Kraus operators into a three-stage prefix, the summed fourth-stage Kraus operator, and a two-stage suffix, then distributes the finite sum through matrix multiplication. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation commit `c8d487aaa381c7ef9260af0db3e74eaaad4a5531` is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
