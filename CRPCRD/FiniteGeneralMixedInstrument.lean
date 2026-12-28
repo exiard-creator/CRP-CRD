@@ -2429,7 +2429,7 @@ theorem finiteGeneralSelectiveMatrix_four_stage_last_outcome_marginal
         (((((finiteGeneralPOVMKraus P m *
             finiteGeneralPOVMKraus N l) *
             finiteGeneralPOVMKraus M k) *
-            finiteGeneralPOVMKraus Q n)ᴴ))) =
+            finiteGeneralPOVMKraus Q n)ᴴ)))) =
       ((finiteGeneralPOVMKraus P m *
           finiteGeneralPOVMKraus N l) *
           finiteGeneralPOVMKraus M k) *
