@@ -4737,4 +4737,127 @@ theorem finiteStochasticEvolutionNonautonomousIterate_split
         (finiteStochasticEvolution (K (m + l))) (ih ρ)
 
 
+
+/-- Accumulated perturbation error for a nonautonomous sequence:
+each previous error is damped by the current contraction factor
+before the new one-step error is added. -/
+def finiteStochasticEvolutionNonautonomousWeightedPerturbationError
+    (q δ : ℕ → ℝ) : ℕ → ℝ
+  | 0 => 0
+  | m + 1 =>
+      q m * finiteStochasticEvolutionNonautonomousWeightedPerturbationError q δ m +
+        δ m
+
+/-- Finite-horizon stability with contraction-damped perturbation
+errors. An error introduced at an earlier time is damped by every
+subsequent reference-kernel contraction factor.
+
+**Assumptions:** a fixed finite state space; two sequences of finite
+nonnegative column-stochastic kernels K and L; coefficients q r in
+[0,1]; a pairwise L¹ contraction estimate with coefficient q r for
+every pair of finite probability states under K r; and nonnegative
+uniform columnwise L¹ discrepancy bounds δ r between K r and L r.
+No minorization, irreducibility, invariant state, reversibility, or
+time-homogeneity is required. -/
+theorem finiteStochasticEvolutionNonautonomousIterate_l1_contraction_damped_perturbation_bound
+    {n : ℕ} (K L : ℕ → FiniteStochasticKernel n)
+    (q δ : ℕ → ℝ)
+    (hq_nonneg : ∀ r, 0 ≤ q r)
+    (hq_le_one : ∀ r, q r ≤ 1)
+    (hδ : ∀ r, 0 ≤ δ r)
+    (hcontract : ∀ r (ρ σ : FiniteProbabilityState n),
+      (∑ i, |(finiteStochasticEvolution (K r) ρ).population i -
+          (finiteStochasticEvolution (K r) σ).population i|) ≤
+        q r * (∑ j, |ρ.population j - σ.population j|))
+    (hcolumn : ∀ r j,
+      (∑ i, |(K r).weight i j - (L r).weight i j|) ≤ δ r)
+    (ρ σ : FiniteProbabilityState n) (m : ℕ) :
+    (∑ i, |(finiteStochasticEvolutionNonautonomousIterate K m ρ).population i -
+        (finiteStochasticEvolutionNonautonomousIterate L m σ).population i|) ≤
+      (∏ r ∈ Finset.range m, q r) *
+          (∑ j, |ρ.population j - σ.population j|) +
+        finiteStochasticEvolutionNonautonomousWeightedPerturbationError q δ m := by
+  induction m with
+  | zero =>
+      simp [finiteStochasticEvolutionNonautonomousIterate,
+        finiteStochasticEvolutionNonautonomousWeightedPerturbationError]
+  | succ m ih =>
+      let τ := finiteStochasticEvolutionNonautonomousIterate K m ρ
+      let υ := finiteStochasticEvolutionNonautonomousIterate L m σ
+      have hweighted :
+          (∑ j, υ.population j *
+            (∑ i, |(K m).weight i j - (L m).weight i j|)) ≤ δ m := by
+        calc
+          (∑ j, υ.population j *
+              (∑ i, |(K m).weight i j - (L m).weight i j|)) ≤
+              ∑ j, υ.population j * δ m := by
+                apply Finset.sum_le_sum
+                intro j hj
+                exact mul_le_mul_of_nonneg_left (hcolumn m j) (υ.nonneg j)
+          _ = δ m := by
+                rw [← Finset.sum_mul, υ.total_one]
+                ring
+      have hperturb :=
+        finiteStochasticEvolution_l1_perturbation_bound (K m) (L m) υ υ
+      have hsecond :
+          (∑ i, |(finiteStochasticEvolution (K m) υ).population i -
+              (finiteStochasticEvolution (L m) υ).population i|) ≤ δ m := by
+        calc
+          (∑ i, |(finiteStochasticEvolution (K m) υ).population i -
+              (finiteStochasticEvolution (L m) υ).population i|) ≤
+              (∑ j, |υ.population j - υ.population j|) +
+                ∑ j, υ.population j *
+                  (∑ i, |(K m).weight i j - (L m).weight i j|) := hperturb
+          _ ≤ δ m := by simpa using hweighted
+      have hfirst :
+          (∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+              (finiteStochasticEvolution (K m) υ).population i|) ≤
+            q m * (∑ j, |τ.population j - υ.population j|) :=
+        hcontract m τ υ
+      have htriangle :
+          (∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+              (finiteStochasticEvolution (L m) υ).population i|) ≤
+            (∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+              (finiteStochasticEvolution (K m) υ).population i|) +
+            (∑ i, |(finiteStochasticEvolution (K m) υ).population i -
+              (finiteStochasticEvolution (L m) υ).population i|) := by
+        calc
+          _ ≤ ∑ i,
+              (|(finiteStochasticEvolution (K m) τ).population i -
+                  (finiteStochasticEvolution (K m) υ).population i| +
+                |(finiteStochasticEvolution (K m) υ).population i -
+                  (finiteStochasticEvolution (L m) υ).population i|) := by
+                apply Finset.sum_le_sum
+                intro i hi
+                exact abs_sub_le _ _ _
+          _ = _ := Finset.sum_add_distrib
+      have hscaled :
+          q m *
+              ((∏ r ∈ Finset.range m, q r) *
+                (∑ j, |ρ.population j - σ.population j|) +
+                finiteStochasticEvolutionNonautonomousWeightedPerturbationError q δ m) +
+              δ m =
+            (∏ r ∈ Finset.range (m + 1), q r) *
+                (∑ j, |ρ.population j - σ.population j|) +
+              finiteStochasticEvolutionNonautonomousWeightedPerturbationError q δ (m + 1) := by
+        simp [finiteStochasticEvolutionNonautonomousWeightedPerturbationError,
+          Finset.prod_range_succ]
+        ring
+      change
+        (∑ i, |(finiteStochasticEvolution (K m) τ).population i -
+            (finiteStochasticEvolution (L m) υ).population i|) ≤
+          (∏ r ∈ Finset.range (m + 1), q r) *
+              (∑ j, |ρ.population j - σ.population j|) +
+            finiteStochasticEvolutionNonautonomousWeightedPerturbationError q δ (m + 1)
+      calc
+        _ ≤ q m * (∑ j, |τ.population j - υ.population j|) + δ m := by
+              exact le_trans htriangle (add_le_add hfirst hsecond)
+        _ ≤ q m *
+              ((∏ r ∈ Finset.range m, q r) *
+                (∑ j, |ρ.population j - σ.population j|) +
+                finiteStochasticEvolutionNonautonomousWeightedPerturbationError q δ m) +
+              δ m := by
+              exact add_le_add_right (mul_le_mul_of_nonneg_left ih (hq_nonneg m)) _
+        _ = _ := hscaled
+
 end CRPCRD.Omnidirectional
