@@ -8870,6 +8870,53 @@ theorem finiteGeneralEventConditionalDensity_partition_reconstruct_nonselective
   rw [← hcover, Finset.sum_union hST]
 
 
+
+/-- A finite pairwise-disjoint partition of all outcomes reconstructs
+the nonselective post-measurement output as the probability-weighted
+sum of the conditional states of every cell. This is the finite
+multi-cell ensemble decomposition law.
+
+**Assumptions:** finite coordinate and outcome types; one normalized
+finite POVM with positive effects; an arbitrary finite density input;
+a finite index set of events that are pairwise disjoint and whose union
+is the full outcome type; strictly positive probability for each cell
+and for the union. No commutativity, invertibility, or full-rank
+assumption is imposed. -/
+theorem finiteGeneralEventConditionalDensity_finite_partition_reconstruct_nonselective
+    {α : Type*} [DecidableEq α]
+    (M : FiniteGeneralPOVM ι κ)
+    (F : Finset α) (E : α → Finset κ)
+    (ρ : FiniteGeneralDensityState ι)
+    (hdisj : ∀ a ∈ F, ∀ b ∈ F, a ≠ b → Disjoint (E a) (E b))
+    (hcover : F.biUnion E = Finset.univ)
+    (hp : ∀ a ∈ F,
+      0 < ∑ k in E a, finiteGeneralMixedOutcomeProbability M k ρ)
+    (hpUnion : 0 < ∑ k in F.biUnion E,
+      finiteGeneralMixedOutcomeProbability M k ρ) :
+    ∑ a in F.attach,
+      (∑ k in E a.1, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+        (finiteGeneralEventConditionalDensity M (E a.1) ρ (hp a.1 a.2)).matrix =
+      finiteGeneralNonselectiveMatrix M ρ := by
+  classical
+  have hmix :=
+    finiteGeneralEventConditionalDensity_finite_disjoint_union
+      M F E ρ hdisj hp hpUnion
+  calc
+    (∑ a in F.attach,
+        (∑ k in E a.1, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+          (finiteGeneralEventConditionalDensity M (E a.1) ρ
+            (hp a.1 a.2)).matrix) =
+        (∑ k in F.biUnion E,
+          finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+          (finiteGeneralEventConditionalDensity M (F.biUnion E) ρ
+            hpUnion).matrix := hmix.symm
+    _ = finiteGeneralEventSelectiveMatrix M (F.biUnion E) ρ :=
+      finiteGeneralEventConditionalDensity_scaled M (F.biUnion E) ρ hpUnion
+    _ = finiteGeneralNonselectiveMatrix M ρ := by
+      rw [hcover]
+      simp [finiteGeneralEventSelectiveMatrix, finiteGeneralNonselectiveMatrix]
+
+
 end
 
 
