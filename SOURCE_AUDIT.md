@@ -10,8 +10,20 @@ Added `finiteGeneralPOVMLudersChannel_six_stage_compose_eq_product_kraus` to `CR
 
 **Duplicate check:** exact-name and source searches found no six-stage POVM-specific composition theorem. The source contains the five-stage POVM specialization and five-stage arbitrary-Kraus flattening law. The new declaration is placed after those dependencies, inside `namespace CRPCRD` and the existing noncomputable section, outside all proof blocks. It composes the five-stage arbitrary-Kraus theorem with the distinct-index two-stage law; no existing declaration or theorem statement was changed.
 
-**UNVERIFIED:** implementation commit `9e40b932073d88081ad0638605f03759e6062df3` is pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `3701b42`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the six-stage composition implementation and its closing-parenthesis repair. No `error/error.md` changes and no GitHub Actions were used.
 
+
+---
+
+## 6段階有限一般 POVM 選択行列の最終結果周辺化則 (2026-12-28)
+
+Added `finiteGeneralSelectiveMatrix_six_stage_last_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing over the sixth outcome replaces the final selected Kraus operation with the sixth POVM's nonselective Lüders channel, while retaining the first five outcomes.
+
+**Assumptions:** finite coordinate and six finite outcome types; six normalized finite POVMs with positive effects; and an arbitrary finite density input. No conditional-state normalization, positive-probability, commutation, invertibility, or full-rank assumption is imposed.
+
+**Duplicate check:** exact-name GitHub search returned no match, and source inspection found no six-stage last-outcome marginal theorem. The theorem is placed inside `namespace CRPCRD`, after the six-stage POVM composition theorem and outside its proof, with all additional finite typeclasses explicit. Its proof uses finite-sum distributivity and the final POVM's nonselective-matrix definition; no existing declaration or theorem statement was changed.
+
+**UNVERIFIED:** implementation commit `af96f7e5ba4760d2247437191c36ab7d5d27d38c` is pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository builds are pending. No GitHub Actions were used.
 
 ---
 
