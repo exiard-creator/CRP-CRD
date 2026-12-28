@@ -1359,17 +1359,6 @@ theorem finiteGeneralPOVMLudersChannel_compose_eq_product_kraus
 
 
 
-/-- Two finite general-POVM Lüders channels commute whenever every
-square-root Kraus operator of the first POVM commutes with every
-square-root Kraus operator of the second. This gives an explicit
-sufficient condition for order-independence of sequential
-nonselective measurements, even when the two outcome spaces differ.
-
-**Assumptions:** finite coordinate and outcome types; two normalized
-finite POVMs with positive effects, encoded by
-`FiniteGeneralPOVM`; and pairwise commutation of their square-root
-Kraus operators. The input is an arbitrary complex matrix, with no
-positivity, Hermiticity, or trace-normalization requirement. -/
 /-- Three successive finite general-POVM Lüders channels with
 independent outcome spaces flatten to one finite Kraus-sum channel.
 The composite Kraus family is indexed by the nested product of all
