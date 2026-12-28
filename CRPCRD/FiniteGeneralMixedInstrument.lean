@@ -8688,7 +8688,7 @@ theorem finiteGeneralEventSelectiveMatrix_trace
   apply Complex.ext
   · simp [finiteGeneralEventSelectiveMatrix,
       finiteGeneralMixedOutcomeProbability, Matrix.trace_sum, Complex.re_sum]
-  · rw [finiteGeneralEventSelectiveMatrix, Matrix.trace_sum]
+  · rw [finiteGeneralEventSelectiveMatrix, Matrix.trace_sum, Complex.im_sum]
     apply Finset.sum_eq_zero
     intro k hk
     exact finiteGeneralTrace_im_eq_zero _
