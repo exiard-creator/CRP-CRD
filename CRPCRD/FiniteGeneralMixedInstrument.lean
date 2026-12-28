@@ -2132,6 +2132,56 @@ theorem finiteGeneralMixedOutcomeProbability_three_stage_chain_rule
           ((X * finiteGeneralPOVMKraus M i) * ρ.matrix *
             (X * finiteGeneralPOVMKraus M i)ᴴ)).re := hweighted
 
+
+/-- In a three-stage finite general-POVM experiment, forgetting the
+outcome of the first measurement while retaining the selected outcomes
+of the second and third measurements is equivalent to applying the
+first measurement's nonselective channel before those two selected
+Kraus operators. This is the first-outcome counterpart of the
+three-stage last-outcome marginal and preserves the disturbance of
+the unobserved first measurement.
+
+**Assumptions:** finite coordinate and outcome types; three normalized
+finite POVMs with positive effects; and an arbitrary finite density
+input. No conditional-state positivity, commutation, invertibility,
+full-rank, or positive-probability assumption is imposed.
+-/
+theorem finiteGeneralSelectiveMatrix_three_stage_first_outcome_marginal
+    {lam : Type*} [Fintype lam] [DecidableEq lam]
+    {mu : Type*} [Fintype mu] [DecidableEq mu]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι mu)
+    (l : lam) (m : mu) (ρ : FiniteGeneralDensityState ι) :
+    (∑ i,
+      ((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
+        finiteGeneralPOVMKraus M i) * ρ.matrix *
+        (((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
+          finiteGeneralPOVMKraus M i)ᴴ)) =
+      (finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
+        finiteGeneralNonselectiveMatrix M ρ *
+        (finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l)ᴴ := by
+  classical
+  let X := finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l
+  calc
+    (∑ i,
+        (X * finiteGeneralPOVMKraus M i) * ρ.matrix *
+          (X * finiteGeneralPOVMKraus M i)ᴴ) =
+        ∑ i, X *
+          (finiteGeneralPOVMKraus M i * ρ.matrix *
+            (finiteGeneralPOVMKraus M i)ᴴ) * Xᴴ := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          rw [Matrix.conjTranspose_mul]
+          simp [Matrix.mul_assoc]
+    _ = X *
+        (∑ i, finiteGeneralPOVMKraus M i * ρ.matrix *
+          (finiteGeneralPOVMKraus M i)ᴴ) * Xᴴ := by
+          rw [Matrix.mul_sum, Matrix.sum_mul]
+    _ = X * finiteGeneralNonselectiveMatrix M ρ * Xᴴ := by
+          rfl
+
+
 end
 
 
