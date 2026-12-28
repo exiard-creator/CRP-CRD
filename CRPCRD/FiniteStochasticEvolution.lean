@@ -282,34 +282,17 @@ theorem finiteStochasticEvolution_finiteKernelComposition
     (ks : List (FiniteStochasticKernel n))
     (ρ : FiniteProbabilityState n) :
     finiteStochasticEvolution (ks.foldl finiteStochasticKernelComp K) ρ =
-      ks.reverse.foldl
-        (fun state L => finiteStochasticEvolution L state) ρ
-        |> fun state => finiteStochasticEvolution K state := by
+      finiteStochasticEvolution K
+        (ks.reverse.foldl
+          (fun state L => finiteStochasticEvolution L state) ρ) := by
   induction ks generalizing K ρ with
   | nil =>
       rfl
   | cons L ks ih =>
-      change
-        finiteStochasticEvolution
-          (ks.foldl finiteStochasticKernelComp
-            (finiteStochasticKernelComp K L)) ρ =
-        finiteStochasticEvolution K
-          (finiteStochasticEvolution L
-            (ks.reverse.foldl
-              (fun state M => finiteStochasticEvolution M state) ρ))
-      calc
-        finiteStochasticEvolution
-            (ks.foldl finiteStochasticKernelComp
-              (finiteStochasticKernelComp K L)) ρ =
-            finiteStochasticEvolution (finiteStochasticKernelComp K L)
-              (ks.reverse.foldl
-                (fun state M => finiteStochasticEvolution M state) ρ) :=
-          ih (K := finiteStochasticKernelComp K L) (ρ := ρ)
-        _ = finiteStochasticEvolution K
-              (finiteStochasticEvolution L
-                (ks.reverse.foldl
-                  (fun state M => finiteStochasticEvolution M state) ρ)) :=
-          finiteStochasticEvolution_comp K L _
+      simp only [List.foldl_cons, List.reverse_cons,
+        List.foldl_append, List.foldl_cons, List.foldl_nil]
+      rw [ih]
+      exact finiteStochasticEvolution_comp K L _
 
 
 /-- Finite sequential compositions preserve a common invariant state.
