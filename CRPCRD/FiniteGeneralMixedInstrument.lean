@@ -10037,6 +10037,28 @@ theorem finiteGeneralMixedOutcomeProbability_event_inclusion_exclusion
     (Finset.sum_union_inter
       (f := fun k => finiteGeneralMixedOutcomeProbability M k ρ))
 
+
+/-- The mixed-state Born probability is monotone under inclusion
+of finite outcome events. Enlarging an event cannot decrease its
+probability, including when the added outcomes have zero probability.
+
+**Assumptions:** finite coordinate and outcome types; one normalized
+finite general POVM with positive effects; a finite density input; and
+finite events S and T with S contained in T. No strict positivity of
+either event probability, commutativity, invertibility, or full-rank
+assumption is required. -/
+theorem finiteGeneralMixedOutcomeProbability_mono
+    (M : FiniteGeneralPOVM ι κ)
+    (ρ : FiniteGeneralDensityState ι)
+    (S T : Finset κ) (hST : S ⊆ T) :
+    (∑ k in S, finiteGeneralMixedOutcomeProbability M k ρ) ≤
+      ∑ k in T, finiteGeneralMixedOutcomeProbability M k ρ := by
+  classical
+  exact Finset.sum_le_sum_of_subset_of_nonneg hST
+    (by
+      intro k hkS hkT
+      exact finiteGeneralMixedOutcomeProbability_nonneg M k ρ)
+
 end
 
 
