@@ -20303,7 +20303,7 @@ Added `finiteGeneralSelectiveMatrix_eight_stage_fifth_outcome_marginal` to `CRPC
 
 **Duplicate and placement check:** exact-name inspection found no eight-stage fifth-outcome selective-matrix marginal. The source had the eight-stage fourth-outcome matrix and scalar marginals, but no fifth-outcome matrix counterpart. The new theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. Its proof factors the Kraus product into a four-stage prefix, the fifth-stage Kraus operator, and a retained three-stage suffix, then distributes the finite sum through matrix multiplication. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main` in source commit `acfecfaa0c08abaf16ffebebf60f1abe9fa3f809`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `2ea3f04`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the eight-stage fifth-outcome selective-matrix marginal in source commit `acfecfaa0c08abaf16ffebebf60f1abe9fa3f809`. No `error/error.md` changes and no GitHub Actions were used.
 
 
 ---
