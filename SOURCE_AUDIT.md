@@ -19652,8 +19652,43 @@ inside `namespace CRPCRD` and the existing `noncomputable section`,
 after its referenced matrix marginal and outside existing proof
 blocks. No existing definition or theorem statement was changed.
 
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit
+`8a05d85`: target module `CRPCRD.FiniteGeneralMixedInstrument`
+exited 0 with zero errors, and the full-repository build succeeded.
+This verifies source commit
+`035b38a7231c4d1c76cf462ace1195d7c05a452b`. No
+`error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 四段階逐次測定の最終結果行列周辺化 (2026-12-28)
+
+Added
+`finiteGeneralSelectiveMatrix_four_stage_last_outcome_marginal`
+to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For four sequential
+finite general-POVM measurements, summing over the fourth outcome
+equals applying the fourth measurement's nonselective Kraus channel
+to the input of the selected three-stage branch. The first three
+outcomes remain selected, while the unobserved fourth measurement's
+state disturbance is retained.
+
+**Assumptions:** finite coordinate and outcome types; four normalized
+finite POVMs with positive effects; and an arbitrary finite density
+input. No conditional-state positivity, commutation, invertibility,
+full-rank, or positive-probability assumption is imposed.
+
+**Duplicate check:** exact-name search for
+`finiteGeneralSelectiveMatrix_four_stage_last_outcome_marginal`
+returned no match. The source contained the corresponding
+three-stage last-outcome matrix marginal, but no four-stage identity
+for the same marginal. The theorem is placed inside `namespace CRPCRD`
+and the existing `noncomputable section`, after the referenced
+nonselective-matrix definition, outside existing proof blocks. No
+existing definition or theorem statement was changed.
+
 **UNVERIFIED:** source commit
-`035b38a7231c4d1c76cf462ace1195d7c05a452b` is pushed to
+`bd2a49282789db7cdbc0fbd621c1000b8ff0bdba` is pushed to
 `main`. Muse's Lean 4.19.0 target-module and full-repository builds
 are pending. No `error/error.md` changes and no GitHub Actions were
 used.
