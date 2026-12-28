@@ -8987,17 +8987,6 @@ theorem finiteGeneralEventSelectiveMatrix_trace_eq_effect
           rw [Matrix.mul_sum]
 
 
-/-- The unnormalized selective outputs of any finite event and its
-complement add exactly to the nonselective measurement output. This is
-the operator-level completeness law for coarse-grained instrument
-branches; unlike a decomposition into normalized conditional states,
-it requires no positive-probability assumption for either branch.
-
-**Assumptions:** finite coordinate and outcome types; one normalized
-finite POVM with positive effects; an arbitrary finite density input;
-and an arbitrary finite event. No commutation, invertibility,
-full-rank, or nonzero-event-probability assumption is imposed.
--/
 /-- The finite-event Kraus map is trace-dual to its coarse-grained
 POVM effect for every complex input matrix, not only normalized density
 states. This is the finite-event Heisenberg-picture Born identity.
@@ -9019,7 +9008,7 @@ theorem finiteGeneralEventSelectiveMatrix_trace_eq_effect_arbitrary_matrix
           (finiteGeneralPOVMKraus M k)ᴴ) =
       Matrix.trace (A * (∑ k in S, M.effects k)) := by
   classical
-  rw [Matrix.trace_sum]
+  rw [Matrix.mul_sum, Matrix.trace_sum, Matrix.trace_sum]
   apply Finset.sum_congr rfl
   intro k hk
   calc
@@ -9037,6 +9026,17 @@ theorem finiteGeneralEventSelectiveMatrix_trace_eq_effect_arbitrary_matrix
             (M.effects_positive k).sqrt_mul_self]
 
 
+/-- The unnormalized selective outputs of any finite event and its
+complement add exactly to the nonselective measurement output. This is
+the operator-level completeness law for coarse-grained instrument
+branches; unlike a decomposition into normalized conditional states,
+it requires no positive-probability assumption for either branch.
+
+**Assumptions:** finite coordinate and outcome types; one normalized
+finite POVM with positive effects; an arbitrary finite density input;
+and an arbitrary finite event. No commutation, invertibility,
+full-rank, or nonzero-event-probability assumption is imposed.
+-/
 theorem finiteGeneralEventSelectiveMatrix_compl_sum_eq_nonselective
     (M : FiniteGeneralPOVM ι κ)
     (S : Finset κ)
