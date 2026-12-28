@@ -21030,4 +21030,17 @@ Added `finiteGeneralEventSelectiveMatrix_trace_eq_effect_arbitrary_matrix` to `C
 
 **Duplicate and placement check:** exact declaration-name inspection found no prior implementation. The proof uses linearity of matrix trace over the finite event sum, cyclicity of trace for each Kraus branch, and the positive square-root identities for each POVM effect. It is inserted inside `namespace CRPCRD` and the existing `noncomputable section`, immediately after the density-state finite-event trace/effect theorem and before the complement theorem, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source commit `cb06975314a095ab6a0b3d00aa9594344e301e6e` is pushed to `main`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `510d076`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralEventSelectiveMatrix_trace_eq_effect_arbitrary_matrix`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM の有限分割に対する任意複素行列入力の選択出力完全性 (2026-12-29)
+
+Added `finiteGeneralEventSelectiveMatrix_finite_partition_sum_eq_nonselective_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For any finite pairwise-disjoint family of outcome events whose union is the full outcome space, the sum of the unnormalized selective Kraus outputs over all cells equals the full nonselective instrument output. This extends the event/complement completeness law from two cells to an arbitrary finite partition and from density inputs to arbitrary complex matrices.
+
+**Assumptions:** finite coordinate and outcome types; one normalized finite general POVM with positive effects; a finite family of outcome events; pairwise disjointness; coverage of every outcome; and an arbitrary complex matrix input. No positivity, Hermiticity, trace normalization, commutativity, invertibility, full-rank, or nonzero-cell-probability assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection found no existing declaration. The proof uses only finite-sum reindexing over the disjoint union of the partition cells and the covering hypothesis. It is placed inside `namespace CRPCRD` and the existing `noncomputable section`, immediately after the existing event/complement completeness theorem, after all required declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source commit `90b55448f8194c9d40d840428c6c55d88ebc80a0` is pushed to `main`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
