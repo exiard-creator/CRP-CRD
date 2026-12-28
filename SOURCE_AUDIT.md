@@ -1,3 +1,15 @@
+## 有限一般POVMの11段階第1結果周辺化の任意複素行列版 (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_eleven_stage_first_outcome_marginal_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It generalizes the existing eleven-stage first-outcome selective-matrix marginal from finite density-state inputs to arbitrary complex matrices. Summing over the first outcome leaves the first POVM's nonselective Kraus action on the branch formed by the ten retained later Kraus operators.
+
+**Assumptions:** finite coordinate type and eleven finite outcome types; eleven normalized finite general POVMs with positive effects; fixed outcomes at the later ten stages; and an arbitrary complex input matrix. No positivity, Hermiticity, trace normalization, commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact declaration-name search found no prior implementation. The theorem is placed immediately after the density-state eleven-stage first-outcome marginal it generalizes and before the scalar probability counterpart, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. The proof uses associativity and the adjoint-of-product identity branchwise; no positivity argument or density-state property is needed. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限一般POVMの11段階目結果周辺化の任意複素行列版 (2026-12-29)
 
 Added `finiteGeneralSelectiveMatrix_eleven_stage_eleventh_outcome_marginal_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It generalizes the existing eleven-stage eleventh-outcome selective-matrix marginal from finite density-state inputs to arbitrary complex matrices. Summing over the eleventh outcome inserts the final POVM's nonselective Kraus channel after the retained ten-stage Kraus prefix.
@@ -6,7 +18,7 @@ Added `finiteGeneralSelectiveMatrix_eleven_stage_eleventh_outcome_marginal_arbit
 
 **Duplicate and placement check:** exact declaration-name search found no prior implementation. The theorem is placed immediately after the density-state eleven-stage eleventh-outcome marginal it generalizes and before the scalar probability counterpart, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. The proof factors each branch into the retained ten-stage prefix and final Kraus operator, then distributes the finite sum through matrix multiplication. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `f4f7582`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
