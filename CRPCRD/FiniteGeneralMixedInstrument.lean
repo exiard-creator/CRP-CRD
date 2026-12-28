@@ -1878,7 +1878,7 @@ theorem finiteGeneralPOVMLudersChannel_nine_stage_compose_eq_product_kraus
   exact finiteProjectiveLudersChannel_compose_eq_product_family_distinct_indices
     (P := finiteGeneralPOVMKraus M)
     (Q := fun l_nopqrstuv :
-        lam × (nu × (xi × (omega × (tau × (upsilon × (phi × chi))))) =>
+        lam × (nu × (xi × (omega × (tau × (upsilon × (phi × chi))))))) =>
       finiteGeneralPOVMKraus N l_nopqrstuv.1 *
         (finiteGeneralPOVMKraus P l_nopqrstuv.2.1 *
           (finiteGeneralPOVMKraus Q l_nopqrstuv.2.2.1 *
