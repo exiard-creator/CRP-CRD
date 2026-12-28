@@ -8646,6 +8646,40 @@ theorem finiteGeneralPOVM_eventEffect_posSemidef
         exact (M.effects_positive a).add ih
   exact hsumPos S
 
+/-- Every finite-event effect of a normalized finite POVM is bounded
+above by the identity in the positive-semidefinite order: the
+difference between the identity and the event effect is itself
+positive semidefinite. The proof identifies that difference with
+the effect of the complementary event.
+
+**Assumptions:** finite coordinate and outcome types; a normalized
+finite general POVM with positive effects; and an arbitrary finite
+outcome event. No input state, commutativity, invertibility,
+full-rank, or nonzero-event-probability assumption is required. -/
+theorem finiteGeneralPOVM_eventEffect_compl_posSemidef
+    (M : FiniteGeneralPOVM ι κ)
+    (S : Finset κ) :
+    Matrix.PosSemidef
+      (1 - ∑ k in S, M.effects k) := by
+  classical
+  have hdisj : Disjoint S Sᶜ := by
+    simp [Finset.disjoint_left]
+  have hunion : S ∪ Sᶜ = (Finset.univ : Finset κ) := by
+    ext k
+    simp
+  have hsum :
+      (∑ k in S, M.effects k) +
+        (∑ k in Sᶜ, M.effects k) = 1 := by
+    rw [← hunion, Finset.sum_union hdisj, M.normalized]
+  have hcompl :
+      1 - (∑ k in S, M.effects k) =
+        ∑ k in Sᶜ, M.effects k := by
+    rw [← hsum]
+    abel
+  rw [hcompl]
+  exact finiteGeneralPOVM_eventEffect_posSemidef M Sᶜ
+
+
 
 
 /-- The unnormalized mixed-state output associated with a finite event
