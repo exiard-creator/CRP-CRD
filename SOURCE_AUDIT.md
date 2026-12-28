@@ -20483,3 +20483,16 @@ Added `finiteGeneralSelectiveMatrix_eleven_stage_first_outcome_marginal` to `CRP
 **Duplicate and placement check:** exact declaration inspection found no eleven-stage first-outcome selective-matrix marginal. The proof uses finite-sum congruence and the conjugate-transpose product rule, following the established six-stage first-outcome pattern. The theorem is placed after the eleven-stage declarations, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 十一段階逐次測定の第一結果スカラー確率周辺化 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_eleven_stage_first_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the real trace probabilities over the first outcome equals the real trace of the sum of the first POVM's selective Kraus actions on the branch formed by the ten retained later outcomes. This is the scalar probability counterpart of `finiteGeneralSelectiveMatrix_eleven_stage_first_outcome_marginal`.
+
+**Assumptions:** finite coordinate type and eleven finite outcome types; eleven normalized finite POVMs with positive effects; and an arbitrary finite density input. No conditional-state normalization, positive-probability, commutation, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact declaration-name inspection found no eleven-stage first-outcome scalar marginal. The theorem is placed immediately after the referenced eleven-stage first-outcome matrix marginal, inside `namespace CRPCRD` and the existing `noncomputable section`, before the following six-stage theorem's doc comment. It uses the matrix marginal by applying the real trace, with finite trace and real-part linearity. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
