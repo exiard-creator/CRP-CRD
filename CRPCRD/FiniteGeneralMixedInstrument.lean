@@ -1620,6 +1620,57 @@ theorem finiteGeneralPOVMLudersChannel_idempotent_of_orthogonal_projector_kraus
     (P := finiteGeneralPOVMKraus M) (A := A)
     hself hidempotent horthogonal
 
+/-- Fixed points of a finite general-POVM Lüders channel whose
+square-root Kraus operators are orthogonal projections are exactly
+the matrices commuting with every such Kraus operator.
+
+This transfers the complete-family fixed-point characterization for
+projective Lüders channels to the square-root representation of a
+finite general POVM under the explicit projection and orthogonality
+hypotheses.
+
+**Assumptions:** finite coordinate and outcome types; a normalized
+finite POVM with positive effects, encoded by `FiniteGeneralPOVM`;
+idempotence of every square-root Kraus operator; and pairwise
+orthogonality of distinct Kraus operators. Self-adjointness follows
+from positivity, and completeness follows from the POVM Kraus
+completeness identity together with idempotence. The matrix input is
+arbitrary, with no positivity, Hermiticity, or trace-one assumption.
+-/
+theorem finiteGeneralPOVMLudersChannel_fixed_iff_commutes_of_orthogonal_projector_kraus
+    (M : FiniteGeneralPOVM ι κ) (A : Matrix ι ι ℂ)
+    (hidempotent : ∀ k,
+      finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus M k =
+        finiteGeneralPOVMKraus M k)
+    (horthogonal : ∀ k l, k ≠ l →
+      finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus M l = 0) :
+    finiteGeneralPOVMLudersChannel M A = A ↔
+      ∀ k, finiteGeneralPOVMKraus M k * A =
+        A * finiteGeneralPOVMKraus M k := by
+  have hself : ∀ k,
+      (finiteGeneralPOVMKraus M k)ᴴ =
+        finiteGeneralPOVMKraus M k := by
+    intro k
+    simp only [finiteGeneralPOVMKraus]
+    exact (M.effects_positive k).posSemidef_sqrt.isHermitian.eq
+  have hcomplete :
+      (∑ k, finiteGeneralPOVMKraus M k) = 1 := by
+    calc
+      (∑ k, finiteGeneralPOVMKraus M k) =
+          ∑ k, (finiteGeneralPOVMKraus M k)ᴴ *
+            finiteGeneralPOVMKraus M k := by
+              apply Finset.sum_congr rfl
+              intro k hk
+              rw [hself k, hidempotent k]
+      _ = 1 := finiteGeneralPOVMKraus_completeness M
+  change
+    finiteProjectiveLudersChannel (finiteGeneralPOVMKraus M) A = A ↔
+      ∀ k, finiteGeneralPOVMKraus M k * A =
+        A * finiteGeneralPOVMKraus M k
+  exact finiteProjectiveLudersChannel_fixed_iff_commutes
+    (P := finiteGeneralPOVMKraus M) (A := A)
+    hself hidempotent horthogonal hcomplete
+
 
 
 end
