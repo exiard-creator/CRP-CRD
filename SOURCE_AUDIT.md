@@ -18715,11 +18715,12 @@ referenced source-L∞ theorem and outside all proof blocks.
 All finite types and assumptions are explicit. No existing
 definition or theorem statement was changed.
 
-**UNVERIFIED:** source commit
-`3f5ea02e88deaddb440a3351c8098bf2d411f6c5` is pushed to
-`main`. Muse Lean 4.19.0 target-module and full-repository builds
-are pending. No `error/error.md` changes and no GitHub Actions
-were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed descendant
+commit `a6051aa`: target module
+`CRPCRD.FiniteGraphSchrodingerPropagation` exited 0 with zero
+errors, and the full-repository build succeeded. This verifies source
+commit `3f5ea02e88deaddb440a3351c8098bf2d411f6c5`. No
+`error/error.md` changes and no GitHub Actions were used.
 
 
 ---
@@ -18777,8 +18778,46 @@ and the existing noncomputable section, after the curvature and
 gauge-transform definitions. No existing definition or theorem
 statement was changed.
 
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed
+descendant commit `a6051aa`: the full-repository build succeeded.
+This verifies source commit
+`569b8bbbfe728fb30005b85912982120d951f7f2` and the theorem
+`finiteTriangleCurvature_eq_zero_iff_isPureGauge`. No
+`error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限 POVM Lüders channel の Hilbert--Schmidt 自己共役性と一般行列上の trace 保存 (2026-12-28)
+
+Added `finiteGeneralPOVMLudersChannel` and
+`finiteGeneralPOVMLudersChannel_hilbertSchmidt_selfAdjoint_trace`
+to `CRPCRD/FiniteGeneralMixedInstrument.lean`. The new channel
+extends the nonselective square-root-Kraus update from density states
+to arbitrary complex matrices. The theorem proves in one result that
+the channel is self-adjoint for the Hilbert--Schmidt trace pairing
+and preserves the matrix trace on every input, not merely on density
+matrices.
+
+**Assumptions:** finite outcome and coordinate types and a
+`FiniteGeneralPOVM`, whose effects are positive and sum to identity.
+The proof uses self-adjointness of each positive square-root Kraus
+operator and the Kraus completeness identity. No positivity,
+Hermiticity, or trace-one assumption is imposed on the input matrices.
+
+**Duplicate check:** exact-name search for
+`finiteGeneralPOVMLudersChannel` returned no match. Semantic search
+found the projective Lüders channel's Hilbert--Schmidt self-adjointness
+and the general POVM nonselective trace-preservation theorem restricted
+to density-state inputs, but no general-POVM channel theorem combining
+Hilbert--Schmidt self-adjointness with trace preservation for arbitrary
+complex matrices. The declarations are appended inside the existing
+`namespace CRPCRD` and `noncomputable section`, after all referenced
+Kraus, completeness, and projective-channel results. No existing
+definition or theorem statement was changed.
+
 **UNVERIFIED:** source commit
-`569b8bbbfe728fb30005b85912982120d951f7f2` is pushed to
+`29ff3e9de6095e3bcc406d179907fbde8a3a668c` is pushed to
 `main`. Muse Lean 4.19.0 target-module and full-repository builds
 are pending. No `error/error.md` changes and no GitHub Actions
 were used.
