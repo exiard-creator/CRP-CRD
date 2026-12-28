@@ -20212,4 +20212,17 @@ Added `finiteGeneralMixedOutcomeProbability_eight_stage_first_outcome_marginal` 
 
 **Duplicate and placement check:** the source had the eight-stage first-outcome matrix marginal but no corresponding scalar probability marginal. The theorem is appended inside `namespace CRPCRD` and the existing noncomputable section, immediately after all referenced declarations and outside existing proof blocks and doc-comment gaps. Its proof applies the trace-real-part map to the matrix marginal and uses finite trace linearity. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main` in source commit `d606ce45e229b3fcadef08517a3c2aae7884dca0`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `914d51d`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_eight_stage_first_outcome_marginal` in source commit `d606ce45e229b3fcadef08517a3c2aae7884dca0`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 八段階逐次測定の第二結果選択行列周辺化 (2026-12-28)
+
+Added `finiteGeneralSelectiveMatrix_eight_stage_second_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing over the second outcome inserts the second POVM's nonselective Kraus channel between the retained first-stage operation and the selected six-stage suffix, preserving the unnormalized state disturbance.
+
+**Assumptions:** finite coordinate type and eight finite outcome types; eight normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** exact declaration inspection found no eight-stage second-outcome selective-matrix marginal. The six-stage second-outcome theorem provides the established algebraic pattern. The new theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced definitions and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main` in source commit `38c2ba4e9054ab8fc5d4c1286ac0deca452ad8a4`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
