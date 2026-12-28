@@ -1,3 +1,15 @@
+## 有限一般 POVM 十段階逐次測定の第十結果選択行列周辺化 (2026-12-28)
+
+Added `finiteGeneralSelectiveMatrix_ten_stage_tenth_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the unnormalized ten-stage selective matrices over the tenth outcome inserts the tenth POVM's nonselective Kraus channel after the retained nine-stage selected Kraus prefix. The equality preserves the disturbance of the unobserved final measurement at matrix level.
+
+**Assumptions:** finite coordinate type and ten finite outcome types; ten normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** exact-name declaration inspection found no ten-stage tenth-outcome matrix marginal. The module contains the nine-stage ninth-outcome matrix marginal and the ten-stage general-POVM channel composition law. The new theorem is placed after the referenced nine-stage marginal and the scalar marginal that follows it, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. Its proof factors each ten-stage branch into a fixed nine-stage prefix and the tenth Kraus operator, distributes the finite sum through matrix multiplication, and uses conjugate-transpose multiplication. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限一般 POVM 八段階逐次測定の最終結果スカラー確率周辺化 (2026-12-28)
 
 Added `finiteGeneralMixedOutcomeProbability_eight_stage_last_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the eight-stage joint Born probabilities over the final outcome equals the real trace probability obtained by retaining the first seven selected outcomes and inserting the eighth measurement's nonselective Lüders channel.
@@ -20420,4 +20432,4 @@ Added `finiteGeneralMixedOutcomeProbability_nine_stage_ninth_outcome_marginal` t
 
 **Duplicate and placement check:** exact declaration inspection found no nine-stage ninth-outcome scalar marginal. The theorem is placed immediately after the referenced `finiteGeneralSelectiveMatrix_nine_stage_ninth_outcome_marginal`, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. Its proof applies matrix trace and the complex real-part finite-sum identity to the matrix marginal. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main` in source commit `e82bc7958350a70762329dceb3b661a33189d90c`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `a7578a9`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the theorem after the two requested syntax repairs in source commit `a7578a9fc8d1f23c669a0bd2664c343dc23e0c63`. No `error/error.md` changes and no GitHub Actions were used.
