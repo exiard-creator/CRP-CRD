@@ -2939,16 +2939,16 @@ theorem finiteGeneralSelectiveMatrix_five_stage_first_outcome_marginal
     (l : lam) (k : κ) (n : nu) (o : xi)
     (ρ : FiniteGeneralDensityState ι) :
     (∑ m,
-      (((((finiteGeneralPOVMKraus P m *
-          finiteGeneralPOVMKraus N l) *
-          finiteGeneralPOVMKraus M k) *
-          finiteGeneralPOVMKraus Q n) *
-          finiteGeneralPOVMKraus R o) * ρ.matrix *
-        (((((finiteGeneralPOVMKraus P m *
-            finiteGeneralPOVMKraus N l) *
-            finiteGeneralPOVMKraus M k) *
-            finiteGeneralPOVMKraus Q n) *
-            finiteGeneralPOVMKraus R o)ᴴ))) =
+      ((finiteGeneralPOVMKraus P m *
+          (((finiteGeneralPOVMKraus N l *
+              finiteGeneralPOVMKraus M k) *
+              finiteGeneralPOVMKraus Q n) *
+              finiteGeneralPOVMKraus R o)) * ρ.matrix *
+        (finiteGeneralPOVMKraus P m *
+          (((finiteGeneralPOVMKraus N l *
+              finiteGeneralPOVMKraus M k) *
+              finiteGeneralPOVMKraus Q n) *
+              finiteGeneralPOVMKraus R o))ᴴ)) =
       ∑ m,
         finiteGeneralPOVMKraus P m *
           ((((finiteGeneralPOVMKraus N l *
