@@ -8793,6 +8793,49 @@ theorem finiteGeneralEventConditionalDensity_disjoint_union
   rw [Finset.sum_union hST]
 
 
+/-- A finite pairwise-disjoint family of outcome events has a
+conditional state equal to the probability-weighted mixture of the
+conditional states of its members. The union event is understood as
+`F.biUnion E`; this is the finite-partition composition law extending
+the two-event mixture identity.
+
+**Assumptions:** finite coordinate and outcome types; a normalized
+finite POVM with positive effects; an arbitrary finite density input;
+a finite index set of events that are pairwise disjoint; positive
+probability for each indexed event and for their union. No
+commutativity, invertibility, or full-rank assumption is imposed. -/
+theorem finiteGeneralEventConditionalDensity_finite_disjoint_union
+    {α : Type*} [DecidableEq α]
+    (M : FiniteGeneralPOVM ι κ)
+    (F : Finset α) (E : α → Finset κ)
+    (ρ : FiniteGeneralDensityState ι)
+    (hdisj : ∀ a ∈ F, ∀ b ∈ F, a ≠ b → Disjoint (E a) (E b))
+    (hp : ∀ a ∈ F,
+      0 < ∑ k in E a, finiteGeneralMixedOutcomeProbability M k ρ)
+    (hpUnion : 0 < ∑ k in F.biUnion E,
+      finiteGeneralMixedOutcomeProbability M k ρ) :
+    (∑ k in F.biUnion E, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+        (finiteGeneralEventConditionalDensity M (F.biUnion E) ρ hpUnion).matrix =
+      ∑ a in F,
+        (∑ k in E a, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+          (finiteGeneralEventConditionalDensity M (E a) ρ (hp a (by assumption))).matrix := by
+  classical
+  rw [finiteGeneralEventConditionalDensity_scaled M (F.biUnion E) ρ hpUnion]
+  calc
+    finiteGeneralEventSelectiveMatrix M (F.biUnion E) ρ =
+        ∑ a in F, finiteGeneralEventSelectiveMatrix M (E a) ρ := by
+          change
+            (∑ k in F.biUnion E, finiteGeneralSelectiveMatrix M k ρ) =
+              ∑ a in F, ∑ k in E a, finiteGeneralSelectiveMatrix M k ρ
+          rw [Finset.sum_biUnion hdisj]
+    _ = ∑ a in F,
+        (∑ k in E a, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+          (finiteGeneralEventConditionalDensity M (E a) ρ (hp a (by assumption))).matrix := by
+          apply Finset.sum_congr rfl
+          intro a ha
+          exact (finiteGeneralEventConditionalDensity_scaled M (E a) ρ (hp a ha)).symm
+
+
 end
 
 
