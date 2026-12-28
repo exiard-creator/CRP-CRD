@@ -2871,7 +2871,7 @@ theorem finiteGeneralSelectiveMatrix_five_stage_last_outcome_marginal
             finiteGeneralPOVMKraus N l) *
             finiteGeneralPOVMKraus M k) *
             finiteGeneralPOVMKraus Q n) *
-            finiteGeneralPOVMKraus R o)ᴴ)) =
+            finiteGeneralPOVMKraus R o)ᴴ))) =
       (((finiteGeneralPOVMKraus P m *
           finiteGeneralPOVMKraus N l) *
           finiteGeneralPOVMKraus M k) *
