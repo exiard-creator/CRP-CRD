@@ -2347,6 +2347,58 @@ theorem finiteGeneralMixedOutcomeProbability_three_stage_middle_outcome_marginal
           rw [finiteGeneralSelectiveMatrix_three_stage_middle_outcome_marginal]
 
 
+/-- The scalar Born-probability marginal for a three-stage finite
+general-POVM experiment obtained by forgetting the last outcome.
+Summing the joint probabilities over all last-stage outcomes equals
+the Born probability of the retained first and middle outcomes after
+the last measurement's nonselective Kraus channel. This is the
+probability-level counterpart of
+`finiteGeneralSelectiveMatrix_three_stage_last_outcome_marginal`
+and retains the last measurement's state disturbance.
+
+**Assumptions:** finite coordinate and outcome types; three normalized
+finite POVMs with positive effects; and an arbitrary finite density
+input. No conditional-state positivity, commutation, invertibility,
+full-rank, or positive-probability assumption is imposed.
+-/
+theorem finiteGeneralMixedOutcomeProbability_three_stage_last_outcome_marginal
+    {lam : Type*} [Fintype lam] [DecidableEq lam]
+    {mu : Type*} [Fintype mu] [DecidableEq mu]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι mu)
+    (k : κ) (l : lam) (ρ : FiniteGeneralDensityState ι) :
+    (∑ m,
+      (Matrix.trace
+        (((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+          finiteGeneralPOVMKraus P m) * ρ.matrix *
+          (((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+            finiteGeneralPOVMKraus P m)ᴴ))).re) =
+      (Matrix.trace
+        ((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+          finiteGeneralNonselectiveMatrix P ρ *
+          (finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l)ᴴ)).re := by
+  calc
+    (∑ m,
+        (Matrix.trace
+          (((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+            finiteGeneralPOVMKraus P m) * ρ.matrix *
+            (((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+              finiteGeneralPOVMKraus P m)ᴴ))).re) =
+        (Matrix.trace
+          (∑ m,
+            ((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+              finiteGeneralPOVMKraus P m) * ρ.matrix *
+              (((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+                finiteGeneralPOVMKraus P m)ᴴ))).re := by
+          rw [Matrix.trace_sum, Complex.re_sum]
+    _ = (Matrix.trace
+          ((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+            finiteGeneralNonselectiveMatrix P ρ *
+            (finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l)ᴴ)).re := by
+          rw [finiteGeneralSelectiveMatrix_three_stage_last_outcome_marginal]
+
+
 end
 
 
