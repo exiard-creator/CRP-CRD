@@ -267,6 +267,51 @@ theorem finiteStochasticEvolution_comp
                 (∑ j, L.weight k j * ρ.population j) := by
                   rw [Finset.mul_sum]
 
+/-- Exact evolution law for a finite ordered list of stochastic
+kernels folded into one composed kernel. Since kernel composition
+`finiteStochasticKernelComp K L` means that K acts after L, the
+listed kernels act in reverse list order before the seed kernel K.
+
+**Assumptions:** one finite state space, a seed finite nonnegative
+column-stochastic kernel, a finite list of finite nonnegative
+column-stochastic kernels on that same space, and an arbitrary finite
+probability state. No invariant state, reversibility, irreducibility,
+or time-homogeneity assumption is required. -/
+theorem finiteStochasticEvolution_finiteKernelComposition
+    {n : ℕ} (K : FiniteStochasticKernel n)
+    (ks : List (FiniteStochasticKernel n))
+    (ρ : FiniteProbabilityState n) :
+    finiteStochasticEvolution (ks.foldl finiteStochasticKernelComp K) ρ =
+      ks.reverse.foldl
+        (fun state L => finiteStochasticEvolution L state) ρ
+        |> fun state => finiteStochasticEvolution K state := by
+  induction ks generalizing K ρ with
+  | nil =>
+      rfl
+  | cons L ks ih =>
+      change
+        finiteStochasticEvolution
+          (ks.foldl finiteStochasticKernelComp
+            (finiteStochasticKernelComp K L)) ρ =
+        finiteStochasticEvolution K
+          (finiteStochasticEvolution L
+            (ks.reverse.foldl
+              (fun state M => finiteStochasticEvolution M state) ρ))
+      calc
+        finiteStochasticEvolution
+            (ks.foldl finiteStochasticKernelComp
+              (finiteStochasticKernelComp K L)) ρ =
+            finiteStochasticEvolution (finiteStochasticKernelComp K L)
+              (ks.reverse.foldl
+                (fun state M => finiteStochasticEvolution M state) ρ) :=
+          ih (K := finiteStochasticKernelComp K L) (ρ := ρ)
+        _ = finiteStochasticEvolution K
+              (finiteStochasticEvolution L
+                (ks.reverse.foldl
+                  (fun state M => finiteStochasticEvolution M state) ρ)) :=
+          finiteStochasticEvolution_comp K L _
+
+
 /-- Finite sequential compositions preserve a common invariant state.
 For a seed kernel K and any finite list of further kernels, if the
 same probability state is invariant under every kernel in the list
