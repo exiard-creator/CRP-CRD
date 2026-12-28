@@ -21167,7 +21167,18 @@ It is appended inside `namespace CRPCRD` and the existing
 outside proof blocks and doc-comment gaps. No existing definition or
 theorem statement was changed.
 
-**UNVERIFIED:** implementation source commit
-`2cbd3d1e8fe751f729305989935d80f42b0162ac` is pushed to `main`.
-Muse's Lean 4.19.0 target-module and full-repository builds are pending.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `aca071a`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralSelectiveMatrix_event_inclusion_exclusion_arbitrary_matrix`.
 No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM の重複イベントに対する混合状態 Born 確率の包除則 (2026-12-29)
+
+Added `finiteGeneralMixedOutcomeProbability_event_inclusion_exclusion` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. The theorem gives the scalar Born-probability inclusion-exclusion identity for arbitrary, possibly overlapping finite outcome events: the probability sum over the union plus that over the intersection equals the sum of the two event probability sums.
+
+**Assumptions:** finite coordinate and outcome types; one normalized finite general POVM with positive effects, encoded by `FiniteGeneralPOVM`; a finite density input; and arbitrary finite outcome events S and T. No disjointness, positive-probability, commutativity, invertibility, or full-rank assumption is required.
+
+**Duplicate and placement check:** exact-name search found no existing declaration. The proof applies the finite-sum union/intersection identity to the scalar outcome-probability function. It is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation source commit `470840b3e5e2e45bc400bc3f360313e48cef4493` is pushed to `main`. Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
