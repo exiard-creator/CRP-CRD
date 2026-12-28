@@ -4860,4 +4860,66 @@ theorem finiteStochasticEvolutionNonautonomousIterate_l1_contraction_damped_pert
               exact add_le_add_right (mul_le_mul_of_nonneg_left ih (hq_nonneg m)) _
         _ = _ := hscaled
 
+
+/-- Uniform finite-horizon perturbation estimate obtained from the
+contraction-damped error bound. If every reference step contracts
+with a factor in [0,1] and every kernel discrepancy is bounded by
+the same ε, then the accumulated perturbation is at most m ε.
+
+**Assumptions:** a fixed finite state space; two sequences of finite
+nonnegative column-stochastic kernels K and L; stepwise pairwise L¹
+contraction estimates for K with coefficients q r in [0,1]; and a
+uniform nonnegative columnwise L¹ discrepancy bound ε for K r and
+L r at every time. No minorization, invariant state, reversibility,
+irreducibility, or time-homogeneity is assumed. -/
+theorem finiteStochasticEvolutionNonautonomousIterate_l1_uniform_contraction_perturbation_bound
+    {n : ℕ} (K L : ℕ → FiniteStochasticKernel n)
+    (q : ℕ → ℝ) (ε : ℝ)
+    (hq_nonneg : ∀ r, 0 ≤ q r)
+    (hq_le_one : ∀ r, q r ≤ 1)
+    (hε : 0 ≤ ε)
+    (hcontract : ∀ r (ρ σ : FiniteProbabilityState n),
+      (∑ i, |(finiteStochasticEvolution (K r) ρ).population i -
+          (finiteStochasticEvolution (K r) σ).population i|) ≤
+        q r * (∑ j, |ρ.population j - σ.population j|))
+    (hcolumn : ∀ r j,
+      (∑ i, |(K r).weight i j - (L r).weight i j|) ≤ ε)
+    (ρ σ : FiniteProbabilityState n) (m : ℕ) :
+    (∑ i, |(finiteStochasticEvolutionNonautonomousIterate K m ρ).population i -
+        (finiteStochasticEvolutionNonautonomousIterate L m σ).population i|) ≤
+      (∏ r ∈ Finset.range m, q r) *
+          (∑ j, |ρ.population j - σ.population j|) + (m : ℝ) * ε := by
+  have herror_nonneg (k : ℕ) :
+      0 ≤ finiteStochasticEvolutionNonautonomousWeightedPerturbationError
+        q (fun _ => ε) k := by
+    induction k with
+    | zero =>
+        simp [finiteStochasticEvolutionNonautonomousWeightedPerturbationError]
+    | succ k ih =>
+        simp [finiteStochasticEvolutionNonautonomousWeightedPerturbationError]
+        exact add_nonneg (mul_nonneg (hq_nonneg k) ih) hε
+  have herror_bound (k : ℕ) :
+      finiteStochasticEvolutionNonautonomousWeightedPerturbationError
+        q (fun _ => ε) k ≤ (k : ℝ) * ε := by
+    induction k with
+    | zero =>
+        simp [finiteStochasticEvolutionNonautonomousWeightedPerturbationError]
+    | succ k ih =>
+        change q k *
+            finiteStochasticEvolutionNonautonomousWeightedPerturbationError
+              q (fun _ => ε) k + ε ≤
+          ((k + 1 : ℕ) : ℝ) * ε
+        have hmul :
+            q k *
+                finiteStochasticEvolutionNonautonomousWeightedPerturbationError
+                  q (fun _ => ε) k ≤
+              1 * ((k : ℝ) * ε) :=
+          mul_le_mul (hq_le_one k) ih (herror_nonneg k) (by norm_num)
+        nlinarith
+  have hmain :=
+    finiteStochasticEvolutionNonautonomousIterate_l1_contraction_damped_perturbation_bound
+      K L q (fun _ => ε) hq_nonneg hq_le_one
+      (fun _ => hε) hcontract hcolumn ρ σ m
+  exact le_trans hmain (add_le_add_left (herror_bound m) _)
+
 end CRPCRD.Omnidirectional
