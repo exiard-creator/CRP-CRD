@@ -19190,8 +19190,45 @@ inside `namespace CRPCRD` and the existing `noncomputable section`,
 immediately after the general-POVM conditional-state trace theorem.
 No existing definition or theorem statement was changed.
 
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit
+`0aca625`: target module `CRPCRD.FiniteGeneralMixedInstrument`
+exited 0 with zero errors, and the full-repository build succeeded.
+This verifies source commit
+`ce4dfa1b45b9c1ca321125c9c22689db709942c6`. No
+`error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM の二段階選択的測定枝の合成則 (2026-12-28)
+
+Added
+`finiteGeneralSelectiveMatrix_two_stage_compose_eq_product_kraus`
+to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It identifies the
+unnormalized branch obtained by selecting outcome l of N and then
+outcome k of M with the single ordered Kraus operator
+`K_M(k) * K_N(l)`. This is the outcome-resolved selective
+counterpart of the existing nonselective product-Kraus composition
+law.
+
+**Assumptions:** finite coordinate and outcome types; two normalized
+finite POVMs with positive effects; and an arbitrary complex input
+matrix. No positivity, Hermiticity, trace normalization, commutation,
+or self-adjointness of the product Kraus operator is assumed.
+
+**Duplicate check:** exact-name search for
+`finiteGeneralSelectiveMatrix_two_stage_compose_eq_product_kraus`
+returned no match. Searches for selective-branch composition found
+the nonselective two- and three-stage channel composition laws, but
+no outcome-resolved identity for a fixed pair of outcomes from two
+independent finite general POVMs. The theorem is appended inside
+`namespace CRPCRD` and the existing noncomputable section, after
+the referenced Kraus and channel-composition declarations and outside
+all existing proof blocks. No existing definition or theorem
+statement was changed.
+
 **UNVERIFIED:** source commit
-`ce4dfa1b45b9c1ca321125c9c22689db709942c6` is pushed to
+`55086ec9441bf924849d96eb05412c38e52f1766` is pushed to
 `main`. Muse Lean 4.19.0 target-module and full-repository builds
 are pending. No `error/error.md` changes and no GitHub Actions were
 used.
