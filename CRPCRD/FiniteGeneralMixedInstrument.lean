@@ -3121,6 +3121,92 @@ theorem finiteGeneralSelectiveMatrix_eleven_stage_fourth_outcome_marginal
             rw [Matrix.mul_sum, Matrix.sum_mul]
 
 
+/-- The eleven-stage fourth-outcome marginal holds for every complex input
+matrix, not only density matrices. Summing over the fourth outcome
+inserts the fourth POVM's nonselective Kraus channel between the fixed
+three-stage prefix and seven-stage suffix.
+
+**Assumptions:** the eleven finite general POVMs and finite outcome
+instances already present in the surrounding section, fixed outcomes
+at stages 1--3 and 5--11, and an arbitrary matrix `A₀ : Matrix ι ι ℂ`.
+No positivity, Hermiticity, trace normalization, commutativity,
+invertibility, or full-rank assumption is imposed. -/
+theorem finiteGeneralSelectiveMatrix_eleven_stage_fourth_outcome_marginal_arbitrary_matrix
+    {lam nu xi omega tau upsilon phi chi psi rho : Type*}
+    [Fintype lam] [DecidableEq lam]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    [Fintype omega] [DecidableEq omega]
+    [Fintype tau] [DecidableEq tau]
+    [Fintype upsilon] [DecidableEq upsilon]
+    [Fintype phi] [DecidableEq phi]
+    [Fintype chi] [DecidableEq chi]
+    [Fintype psi] [DecidableEq psi]
+    [Fintype rho] [DecidableEq rho]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι nu)
+    (Q : FiniteGeneralPOVM ι xi)
+    (R : FiniteGeneralPOVM ι omega)
+    (S : FiniteGeneralPOVM ι tau)
+    (T : FiniteGeneralPOVM ι upsilon)
+    (U : FiniteGeneralPOVM ι phi)
+    (V : FiniteGeneralPOVM ι chi)
+    (W : FiniteGeneralPOVM ι psi)
+    (X : FiniteGeneralPOVM ι rho)
+    (k : κ) (l : lam) (m : nu) (o : omega)
+    (p : tau) (q : upsilon) (r : phi) (s : chi)
+    (t : psi) (u : rho)
+    (A₀ : Matrix ι ι ℂ) :
+    let A := (finiteGeneralPOVMKraus M k *
+      finiteGeneralPOVMKraus N l) *
+      finiteGeneralPOVMKraus P m;
+    let B := (((((((finiteGeneralPOVMKraus R o *
+      finiteGeneralPOVMKraus S p) *
+      finiteGeneralPOVMKraus T q) *
+      finiteGeneralPOVMKraus U r) *
+      finiteGeneralPOVMKraus V s) *
+      finiteGeneralPOVMKraus W t) *
+      finiteGeneralPOVMKraus X u));
+    (∑ n,
+      (((A * finiteGeneralPOVMKraus Q n) * B) *
+        A₀ * ((A * finiteGeneralPOVMKraus Q n) * B)ᴴ)) =
+      A *
+        (∑ n,
+          finiteGeneralPOVMKraus Q n *
+            (B * A₀ * Bᴴ) *
+            (finiteGeneralPOVMKraus Q n)ᴴ) *
+        Aᴴ := by
+  classical
+  let A := (finiteGeneralPOVMKraus M k *
+    finiteGeneralPOVMKraus N l) *
+    finiteGeneralPOVMKraus P m
+  let B := (((((((finiteGeneralPOVMKraus R o *
+    finiteGeneralPOVMKraus S p) *
+    finiteGeneralPOVMKraus T q) *
+    finiteGeneralPOVMKraus U r) *
+    finiteGeneralPOVMKraus V s) *
+    finiteGeneralPOVMKraus W t) *
+    finiteGeneralPOVMKraus X u))
+  calc
+    (∑ n,
+      (((A * finiteGeneralPOVMKraus Q n) * B) *
+        A₀ * ((A * finiteGeneralPOVMKraus Q n) * B)ᴴ)) =
+      ∑ n, A *
+        (finiteGeneralPOVMKraus Q n *
+          (B * A₀ * Bᴴ) *
+          (finiteGeneralPOVMKraus Q n)ᴴ) * Aᴴ := by
+            apply Finset.sum_congr rfl
+            intro n hn
+            rw [Matrix.conjTranspose_mul]
+            simp [A, B, Matrix.mul_assoc, Matrix.conjTranspose_mul]
+    _ = A *
+        (∑ n, finiteGeneralPOVMKraus Q n *
+          (B * A₀ * Bᴴ) *
+          (finiteGeneralPOVMKraus Q n)ᴴ) * Aᴴ := by
+            rw [Matrix.mul_sum, Matrix.sum_mul]
+
+
 /-- The scalar Born-probability marginal obtained by summing over
 the fourth outcome of an eleven-stage finite general-POVM experiment.
 The real trace probability retains the first three and fifth through
