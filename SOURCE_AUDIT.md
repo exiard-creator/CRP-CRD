@@ -20316,4 +20316,17 @@ Added `finiteGeneralMixedOutcomeProbability_eight_stage_fifth_outcome_marginal` 
 
 **Duplicate and placement check:** exact-name inspection found no eight-stage fifth-outcome scalar probability marginal. The corresponding selective-matrix marginal was verified by Muse at `2ea3f04` and is used in the proof by taking the real trace and applying finite trace linearity. The new theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, immediately after the referenced matrix theorem and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main` in source commit `e422497a0b6927e4e46838368b87c66ce922db90`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `8784fa5`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_eight_stage_fifth_outcome_marginal` in source commit `8784fa5141f823a96dffe5e723af60c81d6d18b9`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 八段階逐次測定の第六結果選択行列周辺化 (2026-12-28)
+
+Added `finiteGeneralSelectiveMatrix_eight_stage_sixth_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing over the sixth outcome inserts the sixth POVM's nonselective Kraus channel between the retained five-stage prefix and the selected two-stage suffix. The identity is at the unnormalized matrix level, so it retains the post-measurement disturbance rather than merely equating total probabilities.
+
+**Assumptions:** finite coordinate type and eight finite outcome types; eight normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection found no eight-stage sixth-outcome selective-matrix marginal. The theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. Its finite-sum factorization follows the verified fifth-outcome marginal with the retained prefix extended to five stages and the suffix reduced to two. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
