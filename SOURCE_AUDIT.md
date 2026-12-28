@@ -19431,4 +19431,42 @@ Added `finiteGeneralSelectiveMatrix_three_stage_last_outcome_marginal` to `CRPCR
 
 **Duplicate check:** exact-name searches for `finiteGeneralSelectiveMatrix_three_stage`, `finiteGeneralMixedOutcomeProbability_three_stage`, and `finiteGeneralSelectiveMatrix_three_stage_last_outcome_marginal` returned no matches. The module contained the two-stage last-outcome matrix marginal, but no three-stage counterpart. The declaration is inside `namespace CRPCRD` and the existing `noncomputable section`, after the two-stage marginal declarations it generalizes, and outside all existing proof blocks. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source commit `779d92087ec91efa244227224cdf77ab3d06f5e2` is pushed to `main`. Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `b71c1f0`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies source commit `779d92087ec91efa244227224cdf77ab3d06f5e2`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 三段階逐次 Born 確率の連鎖律 (2026-12-28)
+
+Added
+`finiteGeneralMixedOutcomeProbability_three_stage_chain_rule`
+to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It proves that the
+product of the first selected outcome probability and the next two
+successive conditional probabilities equals the joint Born
+probability of the ordered three-stage Kraus branch. The two
+intermediate states are normalized conditional density matrices;
+the identity reconstructs the unnormalized joint branch.
+
+**Assumptions:** finite coordinate and outcome types; three
+normalized finite POVMs with positive effects; a finite density
+input; strict positivity of the first selected outcome probability;
+and strict positivity of the second selected outcome probability
+evaluated on the first conditional state. No invertibility,
+full-rank, or commutation assumption is imposed.
+
+**Duplicate check:** exact-name search for
+`finiteGeneralMixedOutcomeProbability_three_stage_chain_rule`
+returned no match. Inspection found the two-stage scalar chain rule
+and the three-stage last-outcome matrix marginal, but no scalar
+three-stage chain rule combining two successive conditional updates
+with the joint ordered three-Kraus branch. The theorem is appended
+inside `namespace CRPCRD` and the existing `noncomputable section`,
+after the referenced two-stage chain-rule and conditional-state
+scaling declarations, outside all existing proof blocks. No existing
+definition or theorem statement was changed.
+
+**UNVERIFIED:** source commit
+`96f4b38e07fe32ce5532ba40a58c952a70d38895` is pushed to
+`main`. Muse's Lean 4.19.0 target-module and full-repository builds
+are pending. No `error/error.md` changes and no GitHub Actions were
+used.
