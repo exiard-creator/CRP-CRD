@@ -6,7 +6,7 @@ Added `finiteGeneralPOVMLudersChannel_eleven_stage_compose_eq_product_kraus` to 
 
 **Duplicate and placement check:** source declaration inspection found the existing ten-stage composition theorem and the arbitrary-Kraus distinct-finite-index composition law, but no eleven-stage finite general-POVM composition theorem. The theorem is placed immediately after the referenced ten-stage theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, before the following marginal declarations and outside proof blocks and doc-comment gaps. Its proof first flattens the inner ten POVM channels, then composes the outermost channel using the arbitrary-Kraus two-family law. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation source commits `1ce3f8b478963b54a8fcf9f4cf86f07477fe7fc0` and `63d7931c44f32f45e11db8bc192f664cad53532d` are pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**UNVERIFIED:** implementation source commits `1ce3f8b478963b54a8fcf9f4cf86f07477fe7fc0` `63d7931c44f32f45e11db8bc192f664cad53532d`, and `58342aa535bc65c5ee82692e62a7e5dd397d654f` are pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
