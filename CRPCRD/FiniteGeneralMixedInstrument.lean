@@ -9239,6 +9239,44 @@ theorem finiteGeneralSelectiveMatrix_two_stage_finite_event_effect_trace
   intro l hl
   rw [Matrix.trace_mul_cycle, Matrix.trace_mul_comm]
 
+
+/-- The two-stage finite-event Kraus map and its composed Heisenberg
+effect have equal trace pairings for every complex input matrix, not
+only normalized density matrices. Thus the duality is an algebraic
+identity independent of positivity, Hermiticity, and trace normalization.
+
+**Assumptions:** finite coordinate and outcome types; two normalized
+finite POVMs with positive effects; arbitrary finite event subsets at
+both stages; and an arbitrary complex input matrix. No positivity,
+Hermiticity, trace normalization, positive event probability,
+commutativity, invertibility, or full-rank assumption is imposed. -/
+theorem finiteGeneralSelectiveMatrix_two_stage_finite_event_effect_trace_arbitrary_matrix
+    {lam : Type*} [Fintype lam] [DecidableEq lam]
+    (M : FiniteGeneralPOVM ι κ) (N : FiniteGeneralPOVM ι lam)
+    (S : Finset κ) (T : Finset lam)
+    (A : Matrix ι ι ℂ) :
+    Matrix.trace
+      (∑ k in S, ∑ l in T,
+        (finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+          A *
+          ((finiteGeneralPOVMKraus M k *
+            finiteGeneralPOVMKraus N l)ᴴ)) =
+      Matrix.trace
+        (A *
+          (∑ k in S, ∑ l in T,
+            (finiteGeneralPOVMKraus M k *
+              finiteGeneralPOVMKraus N l)ᴴ *
+            (finiteGeneralPOVMKraus M k *
+              finiteGeneralPOVMKraus N l))) := by
+  classical
+  rw [Matrix.mul_sum, Matrix.trace_sum, Matrix.trace_sum]
+  apply Finset.sum_congr rfl
+  intro k hk
+  rw [Matrix.mul_sum, Matrix.trace_sum, Matrix.trace_sum]
+  apply Finset.sum_congr rfl
+  intro l hl
+  rw [Matrix.trace_mul_cycle, Matrix.trace_mul_comm]
+
 end
 
 
