@@ -6,7 +6,7 @@ Added `finiteGeneralSelectiveMatrix_eleven_stage_eleventh_outcome_marginal` to `
 
 **Duplicate and placement check:** exact declaration inspection found no eleven-stage eleventh-outcome selective-matrix marginal. The module already contains the eleven-stage finite general-POVM Kraus composition law and the ten-stage tenth-outcome selective-matrix marginal. The new theorem is placed immediately after the eleven-stage composition theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. Its proof factors each final branch into a fixed ten-stage prefix and the eleventh Kraus operator, then distributes the finite sum through matrix multiplication and conjugate-transpose multiplication. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `ca3a74d`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the eleven-stage eleventh-outcome selective-matrix marginal in source commit `ca3a74dd5c9779a59cd19e621865c366ad2ae7f2`. No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
@@ -20457,3 +20457,16 @@ Added `finiteGeneralMixedOutcomeProbability_nine_stage_ninth_outcome_marginal` t
 **Duplicate and placement check:** exact declaration inspection found no nine-stage ninth-outcome scalar marginal. The theorem is placed immediately after the referenced `finiteGeneralSelectiveMatrix_nine_stage_ninth_outcome_marginal`, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. Its proof applies matrix trace and the complex real-part finite-sum identity to the matrix marginal. No existing definition or theorem statement was changed.
 
 **VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `a7578a9`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the theorem after the two requested syntax repairs in source commit `a7578a9fc8d1f23c669a0bd2664c343dc23e0c63`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 十一段階逐次測定の第十一結果スカラー確率周辺化 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_eleven_stage_eleventh_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the eleven-stage joint Born probabilities over the eleventh outcome equals the real trace probability obtained by retaining the first ten selected outcomes and inserting the eleventh POVM's nonselective Kraus channel. This is the scalar-probability counterpart of the eleventh-outcome selective-matrix marginal.
+
+**Assumptions:** finite coordinate type and eleven finite outcome types; eleven normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** exact declaration inspection found no eleven-stage eleventh-outcome scalar marginal. The corresponding matrix marginal was verified by Muse at `ca3a74d` and is used by taking the real trace and applying finite trace linearity. The new theorem is placed immediately after the referenced matrix theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
