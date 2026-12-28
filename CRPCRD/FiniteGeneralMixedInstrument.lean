@@ -2870,6 +2870,94 @@ theorem finiteGeneralMixedOutcomeProbability_eleven_stage_third_outcome_marginal
                   M N P Q R S T U V W X k l n o p q r s t u ρ)
 
 
+/-- The eleven-stage selective-matrix marginal obtained by summing
+over the fourth measurement outcome while retaining the first three
+and the fifth through eleventh outcomes. The fourth POVM's
+nonselective Kraus channel is inserted between the retained
+three-stage prefix and the selected seven-stage suffix.
+
+**Assumptions:** finite coordinate type and eleven finite outcome
+types; eleven normalized finite POVMs with positive effects; and
+an arbitrary finite density input. No commutation, invertibility,
+full-rank, conditional-state normalization, or positive-probability
+assumption is imposed.
+-/
+theorem finiteGeneralSelectiveMatrix_eleven_stage_fourth_outcome_marginal
+    {lam nu xi omega tau upsilon phi chi psi rho : Type*}
+    [Fintype lam] [DecidableEq lam]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    [Fintype omega] [DecidableEq omega]
+    [Fintype tau] [DecidableEq tau]
+    [Fintype upsilon] [DecidableEq upsilon]
+    [Fintype phi] [DecidableEq phi]
+    [Fintype chi] [DecidableEq chi]
+    [Fintype psi] [DecidableEq psi]
+    [Fintype rho] [DecidableEq rho]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι nu)
+    (Q : FiniteGeneralPOVM ι xi)
+    (R : FiniteGeneralPOVM ι omega)
+    (S : FiniteGeneralPOVM ι tau)
+    (T : FiniteGeneralPOVM ι upsilon)
+    (U : FiniteGeneralPOVM ι phi)
+    (V : FiniteGeneralPOVM ι chi)
+    (W : FiniteGeneralPOVM ι psi)
+    (X : FiniteGeneralPOVM ι rho)
+    (k : κ) (l : lam) (m : nu) (o : omega)
+    (p : tau) (q : upsilon) (r : phi) (s : chi)
+    (t : psi) (u : rho)
+    (ρ : FiniteGeneralDensityState ι) :
+    let A := (finiteGeneralPOVMKraus M k *
+      finiteGeneralPOVMKraus N l) *
+      finiteGeneralPOVMKraus P m;
+    let B := (((((((finiteGeneralPOVMKraus R o *
+      finiteGeneralPOVMKraus S p) *
+      finiteGeneralPOVMKraus T q) *
+      finiteGeneralPOVMKraus U r) *
+      finiteGeneralPOVMKraus V s) *
+      finiteGeneralPOVMKraus W t) *
+      finiteGeneralPOVMKraus X u);
+    (∑ n,
+      (((A * finiteGeneralPOVMKraus Q n) * B) *
+        ρ.matrix * ((A * finiteGeneralPOVMKraus Q n) * B)ᴴ)) =
+      A *
+        (∑ n,
+          finiteGeneralPOVMKraus Q n *
+            (B * ρ.matrix * Bᴴ) *
+            (finiteGeneralPOVMKraus Q n)ᴴ) *
+        Aᴴ := by
+  classical
+  let A := (finiteGeneralPOVMKraus M k *
+    finiteGeneralPOVMKraus N l) *
+    finiteGeneralPOVMKraus P m
+  let B := (((((((finiteGeneralPOVMKraus R o *
+    finiteGeneralPOVMKraus S p) *
+    finiteGeneralPOVMKraus T q) *
+    finiteGeneralPOVMKraus U r) *
+    finiteGeneralPOVMKraus V s) *
+    finiteGeneralPOVMKraus W t) *
+    finiteGeneralPOVMKraus X u)
+  calc
+    (∑ n,
+      (((A * finiteGeneralPOVMKraus Q n) * B) *
+        ρ.matrix * ((A * finiteGeneralPOVMKraus Q n) * B)ᴴ)) =
+      ∑ n, A *
+        (finiteGeneralPOVMKraus Q n *
+          (B * ρ.matrix * Bᴴ) *
+          (finiteGeneralPOVMKraus Q n)ᴴ) * Aᴴ := by
+            apply Finset.sum_congr rfl
+            intro n hn
+            rw [Matrix.conjTranspose_mul]
+            simp [A, B, Matrix.mul_assoc, Matrix.conjTranspose_mul]
+    _ = A *
+        (∑ n, finiteGeneralPOVMKraus Q n *
+          (B * ρ.matrix * Bᴴ) *
+          (finiteGeneralPOVMKraus Q n)ᴴ) * Aᴴ := by
+            rw [Matrix.mul_sum, Matrix.sum_mul]
+
+
 /-- The scalar Born-probability marginal for a six-stage finite
 general-POVM experiment obtained by forgetting the final outcome.
 Summing the sixth-stage joint probabilities gives the probability
