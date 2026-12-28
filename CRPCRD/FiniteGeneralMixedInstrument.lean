@@ -9572,6 +9572,93 @@ theorem finiteGeneralSelectiveMatrix_five_stage_finite_event_effect_trace_arbitr
   intro o ho
   rw [Matrix.trace_mul_cycle, Matrix.trace_mul_comm]
 
+
+
+/-- The six-stage selective Kraus sum over arbitrary finite events
+equals the nested composition of the six coarse-grained instrument
+maps. The chronological product order is preserved, and the result
+extends the finite-event composition law to six sequential
+measurements.
+
+**Assumptions:** finite coordinate and six finite outcome types; six
+normalized finite POVMs with positive effects; arbitrary finite event
+subsets at all six stages; and an arbitrary complex input matrix. No
+positivity, Hermiticity, trace normalization, positive event
+probability, commutativity, invertibility, or full-rank assumption is
+imposed. -/
+theorem finiteGeneralSelectiveMatrix_six_stage_finite_event_compose
+    {lam mu nu xi om : Type*}
+    [Fintype lam] [DecidableEq lam]
+    [Fintype mu] [DecidableEq mu]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    [Fintype om] [DecidableEq om]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι mu)
+    (Q : FiniteGeneralPOVM ι nu)
+    (R : FiniteGeneralPOVM ι xi)
+    (L : FiniteGeneralPOVM ι om)
+    (S : Finset κ) (T : Finset lam)
+    (U : Finset mu) (V : Finset nu)
+    (W : Finset xi) (X : Finset om)
+    (A : Matrix ι ι ℂ) :
+    (∑ k in S, ∑ l in T, ∑ m in U, ∑ n in V, ∑ o in W, ∑ p in X,
+      ((((((finiteGeneralPOVMKraus M k *
+        finiteGeneralPOVMKraus N l) *
+          finiteGeneralPOVMKraus P m) *
+            finiteGeneralPOVMKraus Q n) *
+              finiteGeneralPOVMKraus R o) *
+                finiteGeneralPOVMKraus L p) * A *
+      ((((((finiteGeneralPOVMKraus M k *
+        finiteGeneralPOVMKraus N l) *
+          finiteGeneralPOVMKraus P m) *
+            finiteGeneralPOVMKraus Q n) *
+              finiteGeneralPOVMKraus R o) *
+                finiteGeneralPOVMKraus L p)ᴴ)) =
+      ∑ k in S,
+        finiteGeneralPOVMKraus M k *
+          (∑ l in T,
+            finiteGeneralPOVMKraus N l *
+              (∑ m in U,
+                finiteGeneralPOVMKraus P m *
+                  (∑ n in V,
+                    finiteGeneralPOVMKraus Q n *
+                      (∑ o in W,
+                        finiteGeneralPOVMKraus R o *
+                          (∑ p in X,
+                            finiteGeneralPOVMKraus L p * A *
+                              (finiteGeneralPOVMKraus L p)ᴴ) *
+                          (finiteGeneralPOVMKraus R o)ᴴ) *
+                      (finiteGeneralPOVMKraus Q n)ᴴ) *
+                  (finiteGeneralPOVMKraus P m)ᴴ) *
+              (finiteGeneralPOVMKraus N l)ᴴ) *
+          (finiteGeneralPOVMKraus M k)ᴴ := by
+  classical
+  apply Finset.sum_congr rfl
+  intro k hk
+  rw [Matrix.mul_sum, Matrix.sum_mul]
+  apply Finset.sum_congr rfl
+  intro l hl
+  rw [Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul]
+  apply Finset.sum_congr rfl
+  intro m hm
+  rw [Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul,
+    Matrix.mul_sum, Matrix.sum_mul]
+  apply Finset.sum_congr rfl
+  intro n hn
+  rw [Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul,
+    Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul]
+  apply Finset.sum_congr rfl
+  intro o ho
+  rw [Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul,
+    Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_sum, Matrix.sum_mul,
+    Matrix.mul_sum, Matrix.sum_mul]
+  apply Finset.sum_congr rfl
+  intro p hp
+  rw [Matrix.conjTranspose_mul]
+  simp [Matrix.mul_assoc]
+
 end
 
 
