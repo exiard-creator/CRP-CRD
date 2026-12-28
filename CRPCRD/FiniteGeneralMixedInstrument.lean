@@ -1205,6 +1205,69 @@ theorem finiteProjectiveLudersChannel_three_stage_compose_eq_product_family
     (Q := fun lm : lam × nu => Q lm.1 * R lm.2)
     (A := A)]
 
+/-- The nonselective Lüders channel of a finite POVM, extended from
+density matrices to every complex matrix. Its Kraus operators are the
+positive square roots of the POVM effects. -/
+def finiteGeneralPOVMLudersChannel
+    (M : FiniteGeneralPOVM ι κ) (A : Matrix ι ι ℂ) :
+    Matrix ι ι ℂ :=
+  finiteProjectiveLudersChannel (finiteGeneralPOVMKraus M) A
+
+/-- A finite POVM Lüders channel is simultaneously self-adjoint for
+the Hilbert--Schmidt trace pairing and trace-preserving on arbitrary
+complex matrices. This extends the density-state trace-preservation
+identity to all matrices and identifies the channel as its own
+Hilbert--Schmidt adjoint.
+
+**Assumptions:** finite outcome and coordinate types and a finite POVM
+whose effects are positive and sum to the identity, as encoded by
+`FiniteGeneralPOVM`. No input positivity, Hermiticity, or
+trace-normalization assumption is required. -/
+theorem finiteGeneralPOVMLudersChannel_hilbertSchmidt_selfAdjoint_trace
+    (M : FiniteGeneralPOVM ι κ) (A B : Matrix ι ι ℂ) :
+    Matrix.trace (Aᴴ * finiteGeneralPOVMLudersChannel M B) =
+        Matrix.trace ((finiteGeneralPOVMLudersChannel M A)ᴴ * B) ∧
+      Matrix.trace (finiteGeneralPOVMLudersChannel M A) =
+        Matrix.trace A := by
+  classical
+  have hself (k : κ) :
+      (finiteGeneralPOVMKraus M k)ᴴ =
+        finiteGeneralPOVMKraus M k := by
+    simp only [finiteGeneralPOVMKraus]
+    exact (M.effects_positive k).posSemidef_sqrt.isHermitian.eq
+  constructor
+  · change
+      Matrix.trace
+        (Aᴴ * finiteProjectiveLudersChannel
+          (finiteGeneralPOVMKraus M) B) =
+        Matrix.trace
+          ((finiteProjectiveLudersChannel
+            (finiteGeneralPOVMKraus M) A)ᴴ * B)
+    exact finiteProjectiveLudersChannel_hilbertSchmidt_selfAdjoint
+      (P := finiteGeneralPOVMKraus M) A B hself
+  · change
+      Matrix.trace
+        (finiteProjectiveLudersChannel
+          (finiteGeneralPOVMKraus M) A) = Matrix.trace A
+    unfold finiteProjectiveLudersChannel
+    calc
+      Matrix.trace
+          (∑ k, finiteGeneralPOVMKraus M k * A *
+            (finiteGeneralPOVMKraus M k)ᴴ) =
+        ∑ k, Matrix.trace
+          (A * ((finiteGeneralPOVMKraus M k)ᴴ *
+            finiteGeneralPOVMKraus M k)) := by
+              apply Finset.sum_congr rfl
+              intro k hk
+              rw [Matrix.trace_mul_cycle, Matrix.trace_mul_comm]
+      _ = Matrix.trace
+          (A * (∑ k, (finiteGeneralPOVMKraus M k)ᴴ *
+            finiteGeneralPOVMKraus M k)) := by
+              rw [Matrix.mul_sum, Matrix.trace_sum]
+      _ = Matrix.trace A := by
+            rw [finiteGeneralPOVMKraus_completeness, mul_one]
+
+
 
 end
 
