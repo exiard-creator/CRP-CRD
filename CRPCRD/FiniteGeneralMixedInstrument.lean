@@ -2918,7 +2918,7 @@ theorem finiteGeneralSelectiveMatrix_eleven_stage_fourth_outcome_marginal
       finiteGeneralPOVMKraus U r) *
       finiteGeneralPOVMKraus V s) *
       finiteGeneralPOVMKraus W t) *
-      finiteGeneralPOVMKraus X u);
+      finiteGeneralPOVMKraus X u));
     (∑ n,
       (((A * finiteGeneralPOVMKraus Q n) * B) *
         ρ.matrix * ((A * finiteGeneralPOVMKraus Q n) * B)ᴴ)) =
@@ -2938,7 +2938,7 @@ theorem finiteGeneralSelectiveMatrix_eleven_stage_fourth_outcome_marginal
     finiteGeneralPOVMKraus U r) *
     finiteGeneralPOVMKraus V s) *
     finiteGeneralPOVMKraus W t) *
-    finiteGeneralPOVMKraus X u)
+    finiteGeneralPOVMKraus X u))
   calc
     (∑ n,
       (((A * finiteGeneralPOVMKraus Q n) * B) *
