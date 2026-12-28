@@ -1705,6 +1705,33 @@ theorem finiteGeneralPOVMLudersChannel_fixed_iff_commutes_of_orthogonal_projecto
     hself hidempotent horthogonal hcomplete
 
 
+/-- The unnormalized branch obtained by first selecting outcome l of
+N and then outcome k of M is represented by the single ordered Kraus
+operator K_M(k) * K_N(l). This is the selective, outcome-resolved
+counterpart of the nonselective product-Kraus channel composition
+law; no commutation or self-adjointness of the product is assumed.
+
+**Assumptions:** finite coordinate and outcome types; two normalized
+finite POVMs M and N with positive effects; and an arbitrary complex
+input matrix. No positivity, Hermiticity, or trace normalization of
+the input is required.
+-/
+theorem finiteGeneralSelectiveMatrix_two_stage_compose_eq_product_kraus
+    {lam : Type*} [Fintype lam] [DecidableEq lam]
+    (M : FiniteGeneralPOVM ι κ) (N : FiniteGeneralPOVM ι lam)
+    (k : κ) (l : lam) (A : Matrix ι ι ℂ) :
+    finiteGeneralPOVMKraus M k *
+        (finiteGeneralPOVMKraus N l * A *
+          (finiteGeneralPOVMKraus N l)ᴴ) *
+        (finiteGeneralPOVMKraus M k)ᴴ =
+      (finiteGeneralPOVMKraus M k *
+        finiteGeneralPOVMKraus N l) * A *
+        ((finiteGeneralPOVMKraus M k *
+          finiteGeneralPOVMKraus N l)ᴴ) := by
+  rw [Matrix.conjTranspose_mul]
+  simp [Matrix.mul_assoc]
+
+
 
 end
 
