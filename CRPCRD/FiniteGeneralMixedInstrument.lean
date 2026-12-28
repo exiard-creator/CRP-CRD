@@ -5113,7 +5113,7 @@ theorem finiteGeneralSelectiveMatrix_seven_stage_last_outcome_marginal
             finiteGeneralPOVMKraus P m) *
             finiteGeneralPOVMKraus Q n) *
             finiteGeneralPOVMKraus R o) *
-            finiteGeneralPOVMKraus S p)ᴴ) := by
+            finiteGeneralPOVMKraus S p)ᴴ)) := by
           rfl
 
 end
