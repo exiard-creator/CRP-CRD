@@ -4397,7 +4397,7 @@ def finiteStochasticKernelNonautonomousBackwardIterate {n : ℕ}
     ℕ → (Fin n → ℝ) → Fin n → ℝ
   | 0, f => f
   | m + 1, f =>
-      finiteStochasticKernelBackwardAction K m
+      finiteStochasticKernelBackwardAction (K m)
         (finiteStochasticKernelNonautonomousBackwardIterate K m f)
 
 /-- The expectation of an observable is unchanged by any finite
