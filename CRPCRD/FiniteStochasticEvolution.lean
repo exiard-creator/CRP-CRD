@@ -4427,4 +4427,36 @@ theorem finiteStochasticKernel_nonautonomous_invariantProbability_observable_exp
                   (finiteStochasticKernelNonautonomousBackwardIterate K m f))
         _ = ∑ j, ρ.population j * f j := ih
 
+
+/-- A finite composition of time-dependent reversible stochastic kernels
+is contractive in the same weighted L² seminorm when every kernel
+satisfies detailed balance with respect to one common nonnegative
+reference weight.
+
+**Assumptions:** a sequence of finite nonnegative column-stochastic
+kernels on a fixed finite state space; a pointwise nonnegative weight
+π; detailed balance of every time-step kernel with respect to π; an
+arbitrary real observable; and a finite horizon. The weight need not
+be normalized or strictly positive. No irreducibility, aperiodicity,
+or time-homogeneity is assumed. -/
+theorem finiteStochasticKernelNonautonomousDetailedBalance_backward_l2_contraction
+    {n : ℕ} (K : ℕ → FiniteStochasticKernel n) (π f : Fin n → ℝ)
+    (hπ_nonneg : ∀ j, 0 ≤ π j)
+    (hbal : ∀ m, finiteStochasticKernelDetailedBalance (K m) π)
+    (m : ℕ) :
+    (∑ j, π j *
+      (finiteStochasticKernelNonautonomousBackwardIterate K m f j) ^ 2) ≤
+    ∑ j, π j * f j ^ 2 := by
+  induction m with
+  | zero =>
+      simp [finiteStochasticKernelNonautonomousBackwardIterate]
+  | succ m ih =>
+      have hstep :=
+        finiteStochasticKernelDetailedBalance_backward_l2_contraction
+          (K m) π
+          (finiteStochasticKernelNonautonomousBackwardIterate K m f)
+          hπ_nonneg (hbal m)
+      simpa [finiteStochasticKernelNonautonomousBackwardIterate] using
+        le_trans hstep ih
+
 end CRPCRD.Omnidirectional
