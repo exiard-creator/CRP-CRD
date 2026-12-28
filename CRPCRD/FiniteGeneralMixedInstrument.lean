@@ -2245,6 +2245,85 @@ finite density input. No conditional-state normalization,
 positive-probability, commutation, invertibility, or full-rank
 assumption is imposed.
 -/
+/-- The eleven-stage finite general-POVM selective-matrix marginal
+obtained by forgetting the first (leftmost) measurement outcome while
+retaining the other ten selected outcomes. Summing over the first
+Kraus operators leaves their nonselective action on the branch formed
+by the ten retained Kraus operators.
+
+**Assumptions:** finite coordinate type and eleven finite outcome types;
+eleven normalized finite POVMs with positive effects; and an arbitrary
+finite density input. No conditional-state normalization,
+positive-probability, commutation, invertibility, or full-rank
+assumption is imposed.
+-/
+theorem finiteGeneralSelectiveMatrix_eleven_stage_first_outcome_marginal
+    {lam nu xi omega tau upsilon phi chi psi rho : Type*}
+    [Fintype lam] [DecidableEq lam]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    [Fintype omega] [DecidableEq omega]
+    [Fintype tau] [DecidableEq tau]
+    [Fintype upsilon] [DecidableEq upsilon]
+    [Fintype phi] [DecidableEq phi]
+    [Fintype chi] [DecidableEq chi]
+    [Fintype psi] [DecidableEq psi]
+    [Fintype rho] [DecidableEq rho]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι nu)
+    (Q : FiniteGeneralPOVM ι xi)
+    (R : FiniteGeneralPOVM ι omega)
+    (S : FiniteGeneralPOVM ι tau)
+    (T : FiniteGeneralPOVM ι upsilon)
+    (U : FiniteGeneralPOVM ι phi)
+    (V : FiniteGeneralPOVM ι chi)
+    (W : FiniteGeneralPOVM ι psi)
+    (X : FiniteGeneralPOVM ι rho)
+    (l : lam) (m : nu) (n : xi) (o : omega)
+    (p : tau) (q : upsilon) (r : phi) (s : chi)
+    (t : psi) (u : rho)
+    (ρ : FiniteGeneralDensityState ι) :
+    let B := (((((((((finiteGeneralPOVMKraus N l *
+      finiteGeneralPOVMKraus P m) *
+      finiteGeneralPOVMKraus Q n) *
+      finiteGeneralPOVMKraus R o) *
+      finiteGeneralPOVMKraus S p) *
+      finiteGeneralPOVMKraus T q) *
+      finiteGeneralPOVMKraus U r) *
+      finiteGeneralPOVMKraus V s) *
+      finiteGeneralPOVMKraus W t) *
+      finiteGeneralPOVMKraus X u);
+    (∑ k,
+      ((finiteGeneralPOVMKraus M k * B) * ρ.matrix) *
+        (finiteGeneralPOVMKraus M k * B)ᴴ) =
+      ∑ k, finiteGeneralPOVMKraus M k *
+        (B * ρ.matrix * Bᴴ) *
+        (finiteGeneralPOVMKraus M k)ᴴ := by
+  classical
+  let B := (((((((((finiteGeneralPOVMKraus N l *
+    finiteGeneralPOVMKraus P m) *
+    finiteGeneralPOVMKraus Q n) *
+    finiteGeneralPOVMKraus R o) *
+    finiteGeneralPOVMKraus S p) *
+    finiteGeneralPOVMKraus T q) *
+    finiteGeneralPOVMKraus U r) *
+    finiteGeneralPOVMKraus V s) *
+    finiteGeneralPOVMKraus W t) *
+    finiteGeneralPOVMKraus X u
+  calc
+    (∑ k,
+      ((finiteGeneralPOVMKraus M k * B) * ρ.matrix) *
+        (finiteGeneralPOVMKraus M k * B)ᴴ) =
+      ∑ k, finiteGeneralPOVMKraus M k *
+        (B * ρ.matrix * Bᴴ) *
+        (finiteGeneralPOVMKraus M k)ᴴ := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          rw [Matrix.conjTranspose_mul]
+          simp [B, Matrix.mul_assoc, Matrix.conjTranspose_mul]
+
+
 theorem finiteGeneralSelectiveMatrix_six_stage_last_outcome_marginal
     {lam nu xi omega tau : Type*}
     [Fintype lam] [DecidableEq lam]
