@@ -19720,4 +19720,17 @@ Added `finiteGeneralSelectiveMatrix_four_stage_first_outcome_marginal` to `CRPCR
 
 **Duplicate check:** exact-name GitHub code search returned no match. The module contained the four-stage second-, third-, and last-outcome matrix marginals, but no first-outcome matrix marginal. The declaration is appended inside `namespace CRPCRD` and the existing noncomputable section, after the referenced finite POVM and four-stage marginal declarations, outside all existing proof blocks. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source commit `ed99a52bd1fe59565598e9c3a35079b7229cf27e` is pushed to `main`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `82461e0`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies source commit `ed99a52bd1fe59565598e9c3a35079b7229cf27e`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 四段階逐次測定の第一結果確率周辺化 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_four_stage_first_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the four-stage joint Born probabilities over the first measurement's outcomes gives the scalar probability of the retained final three outcomes after the first measurement is replaced by its nonselective Kraus channel. This records the probability-level effect of forgetting the initial outcome while preserving its state disturbance.
+
+**Assumptions:** finite coordinate and outcome types; four normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate check:** exact-name GitHub code search returned no match. The source contained the four-stage first-outcome selective-matrix marginal and the four-stage last-outcome scalar marginal, but no scalar first-outcome marginal. The declaration is appended inside `namespace CRPCRD` and the existing noncomputable section, immediately after the four-stage first-outcome matrix marginal and outside all existing proof blocks. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
