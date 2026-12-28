@@ -21043,4 +21043,17 @@ Added `finiteGeneralEventSelectiveMatrix_finite_partition_sum_eq_nonselective_ar
 
 **Duplicate and placement check:** exact-name inspection found no existing declaration. The proof uses only finite-sum reindexing over the disjoint union of the partition cells and the covering hypothesis. It is placed inside `namespace CRPCRD` and the existing `noncomputable section`, immediately after the existing event/complement completeness theorem, after all required declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source commit `90b55448f8194c9d40d840428c6c55d88ebc80a0` is pushed to `main`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `03d324f`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralEventSelectiveMatrix_finite_partition_sum_eq_nonselective_arbitrary_matrix`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM の有限分割に対する粗視化効果の正規化 (2026-12-29)
+
+Added `finiteGeneralPOVM_finite_partition_effects_sum` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For a finite pairwise-disjoint family of outcome events covering the entire outcome space, the sum of the coarse-grained effects over all cells is the identity. This gives the Heisenberg-effect completeness law for arbitrary finite partitions, dual to the partitioned selective-instrument completeness theorem.
+
+**Assumptions:** finite coordinate and outcome types; one normalized finite general POVM with positive effects; a finite family of outcome events; pairwise disjointness; and coverage of every outcome. No input-state or cell-probability condition is required.
+
+**Duplicate and placement check:** exact-name search found no existing declaration. The proof reindexes the disjoint union of the cells and applies the POVM normalization field. It is placed immediately after the finite-partition selective-output completeness theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source commit `b84c6e22402275446d056fb75c9f12ababd7a799` is pushed to `main`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
