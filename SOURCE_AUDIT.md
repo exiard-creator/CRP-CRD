@@ -20633,4 +20633,17 @@ Added `finiteGeneralMixedOutcomeProbability_nine_stage_third_outcome_marginal` t
 
 **Duplicate and placement check:** exact-name inspection found no prior scalar theorem with this name. It is placed immediately after the referenced third-outcome selective-matrix theorem and before the ninth-outcome theorem's doc comment, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation and this audit entry are pushed to `main` in source commit `06164eae844284e764e183ff0403eeeb80398c98`. Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `3cb7f32`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the repaired scalar marginal in the current source. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 九段階逐次測定の最初の二結果の同時周辺化・チャネル合成則 (2026-12-28)
+
+Added `finiteGeneralSelectiveMatrix_nine_stage_first_two_outcomes_joint_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Jointly summing over the first two outcomes composes their nonselective Kraus channels in chronological order, while retaining the selected seven-stage suffix. The equality is at the unnormalized matrix level and explicitly preserves the disturbance of both discarded measurements.
+
+**Assumptions:** finite coordinate type and nine finite outcome types; nine normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** exact-name source inspection found no declaration with this name. The proof applies the existing nine-stage second-outcome matrix marginal separately for each fixed first outcome, then sums the resulting identities over the first outcome. It is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation and this audit entry are pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
