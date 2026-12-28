@@ -2385,7 +2385,7 @@ theorem finiteGeneralMixedOutcomeProbability_eleven_stage_first_outcome_marginal
     (∑ k,
       (Matrix.trace
         ((finiteGeneralPOVMKraus M k * B) * ρ.matrix *
-          (finiteGeneralPOVMKraus M k)ᴴ)).re) =
+          (finiteGeneralPOVMKraus M k * B)ᴴ)).re) =
       (Matrix.trace
         (∑ k,
           (finiteGeneralPOVMKraus M k * B) * ρ.matrix *
