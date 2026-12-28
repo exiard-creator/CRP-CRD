@@ -1690,7 +1690,7 @@ theorem finiteGeneralPOVMLudersChannel_six_stage_compose_eq_product_kraus
         (finiteGeneralPOVMKraus P l_nopq.2.1 *
           (finiteGeneralPOVMKraus Q l_nopq.2.2.1 *
             (finiteGeneralPOVMKraus R l_nopq.2.2.2.1 *
-              finiteGeneralPOVMKraus S l_nopq.2.2.2.2)))
+              finiteGeneralPOVMKraus S l_nopq.2.2.2.2))))
     (A := A)
 
 
