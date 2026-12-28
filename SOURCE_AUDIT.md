@@ -20705,7 +20705,7 @@ Added `finiteGeneralPOVM_eventEffect_posSemidef` to `CRPCRD/FiniteGeneralMixedIn
 
 **Duplicate and placement check:** exact declaration-name inspection found no implementation. The proof is finite-set induction using positivity of each effect and closure of positive semidefinite matrices under addition. The theorem is placed inside `namespace CRPCRD` and the existing `noncomputable section`, after the existing finite-event probability results, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `d3aee4d`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_two_stage_second_marginal_finite_event`. No `error/error.md` changes and no GitHub Actions were used.
 
 
 ---
@@ -20902,3 +20902,16 @@ Added `finiteGeneralMixedOutcomeProbability_two_stage_second_marginal_finite_eve
 **Duplicate and placement check:** exact declaration-name inspection found no prior implementation. The proof specializes the established two-stage finite-event scalar composition law to the full second-stage outcome set, identifies its summed Kraus branch with the nonselective second-stage output, and applies the existing finite-event selective trace/probability identity. It is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** source implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 二段階有限イベントの合成 Heisenberg 効果トレース則 (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_two_stage_finite_event_effect_trace` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. The complex trace of the two-stage finite-event selective output equals the Born trace of the input state against the composed effect, formed by summing `(K_M(k) K_N(l))ᴴ (K_M(k) K_N(l))` over both selected outcome sets. This is the Heisenberg-picture dual of the ordered two-stage Kraus instrument and makes the effective observable explicit.
+
+**Assumptions:** finite coordinate and outcome types; two normalized finite POVMs with positive effects; an arbitrary finite density input; and arbitrary finite event subsets at both stages. No event probability needs to be positive; no commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection found no existing declaration. The proof applies cyclicity of matrix trace branchwise and then linearity over both finite event sums. It is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
