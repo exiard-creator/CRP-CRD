@@ -1,3 +1,15 @@
+## 6段階有限一般 POVM の第2結果選択行列周辺化則 (2026-12-28)
+
+Added `finiteGeneralSelectiveMatrix_six_stage_second_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing over the second-stage outcome inserts that POVM's nonselective Kraus operation between the retained first-stage Kraus operator and the retained four-stage suffix. This is a distinct interior-outcome marginal, preserving the unnormalized state update.
+
+**Assumptions:** finite coordinate and six finite outcome types; six normalized finite POVMs with positive effects; and an arbitrary finite density input. No conditional-state normalization, positive-probability, commutation, invertibility, or full-rank assumption is imposed.
+
+**Duplicate check:** exact-name GitHub code search returned no match. Inspection of the module found six-stage first-, third-, and last-outcome selective-matrix marginals, but no second-outcome marginal. The declaration is placed after the referenced POVM definitions and adjacent six-stage marginal results, inside `namespace CRPCRD` and the existing noncomputable section, outside proof blocks. Its proof factors the first-stage operator and final four-stage suffix, then distributes the finite sum through matrix multiplication. No existing theorem statement or definition was changed.
+
+**UNVERIFIED:** implementation commit `150acd62947b8d88ce97e107c6d1b114ffcd83b8` is pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 
 ## 6段階有限一般 POVM の第3結果選択行列周辺化則 (2026-12-28)
 
