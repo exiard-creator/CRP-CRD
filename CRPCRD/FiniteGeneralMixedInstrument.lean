@@ -1281,6 +1281,59 @@ theorem finiteProjectiveLudersChannel_four_stage_compose_eq_product_family
     (A := A)]
 
 
+/-- Flattening law for five successive finite Kraus-form Lüders
+channels with independent finite outcome types. The rightmost channel
+acts first; the combined channel is indexed by
+κ × (lam × (nu × (xi × omega))) and has ordered Kraus operators
+P k * (Q l * (R n * (S o * T p))).
+
+**Assumptions:** finite outcome types κ, lam, nu, xi, and omega,
+and the finite coordinate type ι; arbitrary complex operator families
+and an arbitrary complex input matrix. No self-adjointness, projection,
+orthogonality, completeness, positivity, or trace-normalization
+assumption is required. -/
+theorem finiteProjectiveLudersChannel_five_stage_compose_eq_product_family
+    {lam nu xi omega : Type*}
+    [Fintype lam] [DecidableEq lam]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    [Fintype omega] [DecidableEq omega]
+    (P : κ → Matrix ι ι ℂ)
+    (Q : lam → Matrix ι ι ℂ)
+    (R : nu → Matrix ι ι ℂ)
+    (S : xi → Matrix ι ι ℂ)
+    (T : omega → Matrix ι ι ℂ)
+    (A : Matrix ι ι ℂ) :
+    finiteProjectiveLudersChannel P
+        (finiteProjectiveLudersChannel Q
+          (finiteProjectiveLudersChannel R
+            (finiteProjectiveLudersChannel S
+              (finiteProjectiveLudersChannel T A)))) =
+      finiteProjectiveLudersChannel
+        (fun k_lnop : κ × (lam × (nu × (xi × omega)) =>
+          P k_ln.1 *
+            (Q k_ln.2.1 *
+              (R k_ln.2.2.1 *
+                (S k_ln.2.2.2.1 * T k_ln.2.2.2.2)))) A := by
+  rw [finiteProjectiveLudersChannel_compose_eq_product_family_distinct_indices
+    (P := S) (Q := T) (A := A)]
+  rw [finiteProjectiveLudersChannel_compose_eq_product_family_distinct_indices
+    (P := R)
+    (Q := fun op : xi × omega => S op.1 * T op.2)
+    (A := A)]
+  rw [finiteProjectiveLudersChannel_compose_eq_product_family_distinct_indices
+    (P := Q)
+    (Q := fun nop : nu × (xi × omega) =>
+      R nop.1 * (S nop.2.1 * T nop.2.2))
+    (A := A)]
+  rw [finiteProjectiveLudersChannel_compose_eq_product_family_distinct_indices
+    (P := P)
+    (Q := fun lnop : lam × (nu × (xi × omega)) =>
+      Q lnop.1 * (R lnop.2.1 *
+        (S lnop.2.2.1 * T lnop.2.2.2)))
+    (A := A)]
+
+
 /-- The nonselective Lüders channel of a finite POVM, extended from
 density matrices to every complex matrix. Its Kraus operators are the
 positive square roots of the POVM effects. -/
