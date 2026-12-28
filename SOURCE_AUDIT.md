@@ -18666,8 +18666,8 @@ after the referenced bilinear identity and resolvent results, and
 outside all existing proof blocks. No existing definition or
 theorem statement was changed.
 
-**UNVERIFIED:** source commit
-`60c225c5b3881fe27602619de2dd534c86f7b851` is pushed to
+**UNVERIFIED:** corrected source commit
+`01366c21e4bdc94419459b440802d7f940f34e81` is pushed to
 `main`. Muse Lean 4.19.0 target-module and full-repository builds
 are pending. No `error/error.md` changes and no GitHub Actions
 were used.
