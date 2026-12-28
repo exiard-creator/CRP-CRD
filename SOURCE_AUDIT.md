@@ -21287,3 +21287,16 @@ Added finiteGeneralSelectiveMatrix_seven_stage_finite_event_effect_trace_arbitra
 **Duplicate and placement check:** exact declaration-name search found no prior implementation. The proof expands the seven finite sums using matrix multiplication and trace linearity, then applies cyclicity of trace to each terminal branch. The theorem is placed inside namespace CRPCRD and the existing noncomputable section, after the completed seven-stage finite-event composition theorem and all referenced declarations, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** pushed to main; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No error/error.md changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般POVMの8段階イベント選択出力とHeisenberg効果のトレース双対性 (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_eight_stage_finite_event_effect_trace_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. The theorem extends the seven-stage arbitrary-matrix trace-duality identity to eight sequential finite general-POVM instruments: the trace of the eight-stage selective Kraus output equals the trace pairing of the input matrix with the eight-stage Heisenberg event effect.
+
+**Assumptions:** finite coordinate type and eight finite outcome types; eight normalized finite general POVMs with positive effects; arbitrary finite event subsets at all eight stages; and an arbitrary complex matrix input. No positivity, Hermiticity, trace normalization, positive event probability, commutativity, invertibility, or full-rank assumption is imposed. The declaration is outside the ambient section, so all coordinate and outcome finite-type instances are explicit.
+
+**Duplicate and placement check:** exact-name search found no prior declaration. The theorem is appended inside `namespace CRPCRD`, after the seven-stage trace-duality theorem it extends, and outside all proof blocks and doc-comment gaps. The proof expands the eight finite sums using matrix multiplication and trace linearity, then applies cyclicity of trace to each terminal branch. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
