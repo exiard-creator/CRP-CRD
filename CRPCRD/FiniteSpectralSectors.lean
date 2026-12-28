@@ -1946,39 +1946,6 @@ theorem finiteDiagonalSchrodingerEvolution_add
 
 
 
-/-- The finite mode-coupling operator is linear in its state vector. -/
-def finiteModeCouplingLinearMap {n : ℕ}
-    (V : Fin n → Fin n → ℝ) :
-    (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ) where
-  toFun := finiteModeCoupling V
-  map_add' x y := by
-    funext i
-    unfold finiteModeCoupling
-    rw [Finset.sum_add_distrib]
-    apply Finset.sum_congr rfl
-    intro j hj
-    ring
-  map_smul' a x := by
-    funext i
-    unfold finiteModeCoupling
-    calc
-      (∑ j, V i j * (a * x j)) =
-          ∑ j, a * (V i j * x j) := by
-            apply Finset.sum_congr rfl
-            intro j hj
-            ring
-      _ = a * ∑ j, V i j * x j := by
-            rw [Finset.mul_sum]
-
-/-- Linear resolvent map whose equation is equivalent to one
-implicit-midpoint step for the finite mode-coupling operator:
-(R_\tau y = x + (\tau/2)Vx), where
-(R_\tau = I - (\tau/2)V). -/
-def finiteModeCouplingImplicitMidpointResolventMap {n : ℕ}
-    (V : Fin n → Fin n → ℝ) (τ : ℝ) :
-    (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ) :=
-  LinearMap.id - (τ / 2) • finiteModeCouplingLinearMap V
-
 @[simp]
 theorem finiteModeCouplingImplicitMidpointResolventMap_apply
     {n : ℕ} (V : Fin n → Fin n → ℝ) (τ : ℝ)
@@ -2027,11 +1994,12 @@ theorem finiteModeCouplingImplicitMidpointResolventMap_injective
           (fun j => ((y j - z j) + 0) / 2) i := by
     intro i
     rw [sub_zero]
+    simp only [add_zero]
     rw [← hscale i]
     linarith [hcoord i]
   have hzeroStep : ∀ i,
       (0 : ℝ) - 0 =
-        τ * finiteModeCoupling V (fun _ => (0 : ℝ)) i := by
+        τ * finiteModeCoupling V (fun _ => ((0 : ℝ) + 0) / 2) i := by
     intro i
     simp [finiteModeCoupling]
   have hEq := finiteModeCoupling_implicitMidpoint_unique
@@ -2116,7 +2084,7 @@ theorem finiteModeCoupling_implicitMidpoint_existsUnique
     finiteModeCoupling_implicitMidpoint_exists x V τ hskew
   refine ⟨xNext, hxNext, ?_⟩
   intro y hy
-  exact finiteModeCoupling_implicitMidpoint_unique
-    x xNext y V τ hskew hxNext hy
+  exact (finiteModeCoupling_implicitMidpoint_unique
+    x xNext y V τ hskew hxNext hy).symm
 
 end CRPCRD.Omnidirectional
