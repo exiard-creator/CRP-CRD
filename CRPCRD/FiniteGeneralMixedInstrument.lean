@@ -7997,6 +7997,99 @@ theorem finiteGeneralSelectiveMatrix_nine_stage_third_outcome_marginal
             rw [Matrix.mul_sum, Matrix.sum_mul]
 
 
+/-- The scalar Born-probability marginal for the third outcome of a
+nine-stage finite general-POVM experiment. Summing the joint
+probabilities over the third-stage result gives the real trace of the
+retained two-stage Kraus prefix surrounding the third POVM's
+nonselective Kraus channel and the selected six-stage suffix. This is
+the scalar counterpart of the third-outcome selective-matrix marginal.
+
+**Assumptions:** finite coordinate type and nine finite outcome types;
+nine normalized finite POVMs with positive effects; and an arbitrary
+finite density input. No commutation, invertibility, full-rank,
+conditional-state normalization, or positive-probability assumption
+is imposed.
+-/
+theorem finiteGeneralMixedOutcomeProbability_nine_stage_third_outcome_marginal
+    {lam nu xi omega tau upsilon phi psi : Type*}
+    [Fintype lam] [DecidableEq lam]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    [Fintype omega] [DecidableEq omega]
+    [Fintype tau] [DecidableEq tau]
+    [Fintype upsilon] [DecidableEq upsilon]
+    [Fintype phi] [DecidableEq phi]
+    [Fintype psi] [DecidableEq psi]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι nu)
+    (Q : FiniteGeneralPOVM ι xi)
+    (R : FiniteGeneralPOVM ι omega)
+    (S : FiniteGeneralPOVM ι tau)
+    (T : FiniteGeneralPOVM ι upsilon)
+    (U : FiniteGeneralPOVM ι phi)
+    (V : FiniteGeneralPOVM ι psi)
+    (k : κ) (l : lam) (n : xi) (o : omega)
+    (p : tau) (q : upsilon) (r : phi) (s : psi)
+    (ρ : FiniteGeneralDensityState ι) :
+    let A := finiteGeneralPOVMKraus M k *
+      finiteGeneralPOVMKraus N l;
+    let B := ((((((
+      finiteGeneralPOVMKraus Q n *
+      finiteGeneralPOVMKraus R o) *
+      finiteGeneralPOVMKraus S p) *
+      finiteGeneralPOVMKraus T q) *
+      finiteGeneralPOVMKraus U r) *
+      finiteGeneralPOVMKraus V s));
+    (∑ m,
+      (Matrix.trace
+        (((A * finiteGeneralPOVMKraus P m) * B) *
+          ρ.matrix * ((A * finiteGeneralPOVMKraus P m) * B)ᴴ)).re) =
+      (Matrix.trace
+        (A *
+          (∑ m,
+            finiteGeneralPOVMKraus P m *
+              (B * ρ.matrix * Bᴴ) *
+              (finiteGeneralPOVMKraus P m)ᴴ) *
+          Aᴴ)).re := by
+  classical
+  let A := finiteGeneralPOVMKraus M k *
+    finiteGeneralPOVMKraus N l
+  let B := ((((((
+    finiteGeneralPOVMKraus Q n *
+    finiteGeneralPOVMKraus R o) *
+    finiteGeneralPOVMKraus S p) *
+    finiteGeneralPOVMKraus T q) *
+    finiteGeneralPOVMKraus U r) *
+    finiteGeneralPOVMKraus V s)
+  calc
+    (∑ m,
+      (Matrix.trace
+        (((A * finiteGeneralPOVMKraus P m) * B) *
+          ρ.matrix * ((A * finiteGeneralPOVMKraus P m) * B)ᴴ)).re) =
+      (Matrix.trace
+        (∑ m,
+          ((A * finiteGeneralPOVMKraus P m) * B) *
+            ρ.matrix * ((A * finiteGeneralPOVMKraus P m) * B)ᴴ)).re := by
+              rw [Matrix.trace_sum, Complex.re_sum]
+    _ = (Matrix.trace
+        (A *
+          (∑ m,
+            finiteGeneralPOVMKraus P m *
+              (B * ρ.matrix * Bᴴ) *
+              (finiteGeneralPOVMKraus P m)ᴴ) *
+          Aᴴ)).re := by
+          have h :=
+            finiteGeneralSelectiveMatrix_nine_stage_third_outcome_marginal
+              (M := M) (N := N) (P := P) (Q := Q) (R := R)
+              (S := S) (T := T) (U := U) (V := V)
+              (k := k) (l := l) (n := n) (o := o)
+              (p := p) (q := q) (r := r) (s := s) (ρ := ρ)
+          have htrace := congrArg
+            (fun X : Matrix ι ι ℂ => (Matrix.trace X).re) h
+          simpa [A, B] using htrace
+
+
 /-- Summing the unnormalized selective matrices over the ninth outcome
 of a nine-stage finite general-POVM experiment applies the final POVM's
 nonselective Kraus channel to the input, surrounded by the retained
