@@ -20225,4 +20225,17 @@ Added `finiteGeneralSelectiveMatrix_eight_stage_second_outcome_marginal` to `CRP
 
 **Duplicate and placement check:** exact declaration inspection found no eight-stage second-outcome selective-matrix marginal. The six-stage second-outcome theorem provides the established algebraic pattern. The new theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced definitions and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main` in source commit `38c2ba4e9054ab8fc5d4c1286ac0deca452ad8a4`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `f94dec8`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the corrected eight-stage second-outcome selective-matrix marginal in source commit `f94dec8bdd7e7310ae691c06644c0b493cd88777`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 八段階逐次測定の第二結果スカラー確率周辺化 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_eight_stage_second_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the eight-stage joint Born probabilities over the second outcome equals the real trace of the retained first-stage operation surrounding the second measurement's nonselective Kraus channel and the selected six-stage suffix. This is the scalar probability counterpart of the verified eight-stage second-outcome selective-matrix marginal.
+
+**Assumptions:** finite coordinate type and eight finite outcome types; eight normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection found no existing scalar eight-stage second-outcome marginal. The corresponding matrix marginal is already present and was verified by Muse at `f94dec8`. The scalar theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, immediately after the referenced matrix theorem and outside all proof blocks and doc-comment gaps. Its proof applies the real trace to the matrix marginal and uses finite trace linearity. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
