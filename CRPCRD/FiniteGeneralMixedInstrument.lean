@@ -9277,6 +9277,54 @@ theorem finiteGeneralSelectiveMatrix_two_stage_finite_event_effect_trace_arbitra
   intro l hl
   rw [Matrix.trace_mul_cycle, Matrix.trace_mul_comm]
 
+
+/-- The three-stage finite-event Kraus map is trace-dual to its
+composed Heisenberg effect for every complex input matrix. Each of the
+three measurements may be restricted to an arbitrary finite event,
+and the chronological product order is preserved.
+
+**Assumptions:** finite coordinate and outcome types; three normalized
+finite POVMs with positive effects; arbitrary finite event subsets at
+all three stages; and an arbitrary complex input matrix. No positivity,
+Hermiticity, trace normalization, positive event probability,
+commutativity, invertibility, or full-rank assumption is imposed. -/
+theorem finiteGeneralSelectiveMatrix_three_stage_finite_event_effect_trace_arbitrary_matrix
+    {lam mu : Type*} [Fintype lam] [DecidableEq lam]
+    [Fintype mu] [DecidableEq mu]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι mu)
+    (S : Finset κ) (T : Finset lam) (U : Finset mu)
+    (A : Matrix ι ι ℂ) :
+    Matrix.trace
+      (∑ k in S, ∑ l in T, ∑ m in U,
+        ((finiteGeneralPOVMKraus M k *
+          finiteGeneralPOVMKraus N l) *
+            finiteGeneralPOVMKraus P m) * A *
+        (((finiteGeneralPOVMKraus M k *
+          finiteGeneralPOVMKraus N l) *
+            finiteGeneralPOVMKraus P m)ᴴ)) =
+      Matrix.trace
+        (A *
+          (∑ k in S, ∑ l in T, ∑ m in U,
+            (((finiteGeneralPOVMKraus M k *
+              finiteGeneralPOVMKraus N l) *
+                finiteGeneralPOVMKraus P m)ᴴ) *
+            ((finiteGeneralPOVMKraus M k *
+              finiteGeneralPOVMKraus N l) *
+                finiteGeneralPOVMKraus P m))) := by
+  classical
+  rw [Matrix.mul_sum, Matrix.trace_sum, Matrix.trace_sum, Matrix.trace_sum]
+  apply Finset.sum_congr rfl
+  intro k hk
+  rw [Matrix.mul_sum, Matrix.trace_sum, Matrix.trace_sum]
+  apply Finset.sum_congr rfl
+  intro l hl
+  rw [Matrix.mul_sum, Matrix.trace_sum]
+  apply Finset.sum_congr rfl
+  intro m hm
+  rw [Matrix.trace_mul_cycle, Matrix.trace_mul_comm]
+
 end
 
 
