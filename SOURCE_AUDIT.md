@@ -6,7 +6,7 @@ Added `finiteGeneralSelectiveMatrix_eleven_stage_third_outcome_marginal` to `CRP
 
 **Duplicate and placement check:** exact-name inspection found no declaration or reference with this name. The theorem uses the existing finite POVM Kraus operators and finite-sum matrix factorization. It is placed immediately after the eleven-stage second-outcome scalar marginal, inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and before the next theorem's doc comment. No existing definition or theorem statement was changed.
 
-**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `e3ae3a6`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_eleven_stage_second_outcome_marginal`. No `error/error.md` changes and no GitHub Actions were used.
+**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
@@ -18,7 +18,7 @@ Added `finiteGeneralMixedOutcomeProbability_eleven_stage_second_outcome_marginal
 
 **Duplicate and placement check:** exact-name inspection found no eleven-stage second-outcome scalar marginal. The theorem is placed immediately after its referenced `finiteGeneralSelectiveMatrix_eleven_stage_second_outcome_marginal` theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. Its proof moves the finite sum through matrix trace and complex real part, then applies the matrix marginal via `congrArg`. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `e3ae3a6`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_eleven_stage_second_outcome_marginal`. No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
