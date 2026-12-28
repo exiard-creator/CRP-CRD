@@ -20594,7 +20594,7 @@ Added `finiteGeneralSelectiveMatrix_nine_stage_second_outcome_marginal` to `CRPC
 
 **Duplicate and placement check:** exact declaration-name inspection found no nine-stage second-outcome selective-matrix marginal. The proof follows the existing eleven-stage second-outcome factorization, shortened to the seven-stage suffix. It is placed after the existing nine-stage first-outcome matrix and scalar marginal theorems, inside `namespace CRPCRD` and the existing `noncomputable section`, before the ninth-outcome theorem's doc comment, and outside all proof blocks. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `498877f`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the two-cell partition reconstruction theorem after the rewrite-direction correction. No `error/error.md` changes and no GitHub Actions were used.
 
 
 ---
@@ -20798,3 +20798,16 @@ Added `finiteGeneralEventConditionalDensity_partition_reconstruct_nonselective` 
 **Duplicate and placement check:** exact declaration-name inspection found no implementation. The proof combines the existing finite-event conditional reconstruction identities with finite-sum additivity over the disjoint partition. It is placed after all referenced event and nonselective declarations, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM の任意有限分割に対する非選択出力の再構成則 (2026-12-28)
+
+Added `finiteGeneralEventConditionalDensity_finite_partition_reconstruct_nonselective` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For a finite pairwise-disjoint family of events covering every outcome, the nonselective post-measurement matrix is exactly the sum of the cell conditional density matrices weighted by their event probabilities. This extends the verified two-cell partition theorem to arbitrary finite partitions.
+
+**Assumptions:** finite coordinate and outcome types; one normalized finite POVM with positive effects; an arbitrary finite density input; a finite indexed family of pairwise-disjoint events whose union is `Finset.univ`; and strictly positive probabilities for every cell and the union. No commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection found no existing declaration. The proof composes the existing finite-family conditional-state mixture theorem with the event scaled-reconstruction theorem and the definition of the nonselective output. It is placed after all referenced declarations, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation is pushed to `main` in commit `a400ae392af6a71fd817a57d99df5230bf861480`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
