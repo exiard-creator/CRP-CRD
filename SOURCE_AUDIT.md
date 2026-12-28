@@ -19771,4 +19771,17 @@ Added `finiteGeneralSelectiveMatrix_five_stage_first_outcome_marginal` to `CRPCR
 
 **Duplicate check:** exact-name and five-stage declaration searches found no existing first-outcome selective-matrix marginal; the current source contained only `finiteGeneralSelectiveMatrix_five_stage_last_outcome_marginal`. The theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, immediately after the five-stage last-outcome theorem and outside all proof blocks. All outcome types and instances are explicit. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed code commit `5a003bc`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralSelectiveMatrix_five_stage_first_outcome_marginal` in source commit `5a003bc9cc47fcb2a132765b6939b413fbb8795b`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 五段階逐次測定の第二結果行列周辺化 (2026-12-28)
+
+Added `finiteGeneralSelectiveMatrix_five_stage_second_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing over the second measurement outcome, while retaining the first, third, fourth, and fifth outcomes, inserts the second measurement's nonselective Kraus channel between the retained first-stage operation and the branch formed by the final three selected operations. This extends the existing four-stage interior marginal to a genuine five-stage sequential instrument and retains the unnormalized state disturbance.
+
+**Assumptions:** finite coordinate and outcome types; five normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate check:** exact-name search and inspection of all declarations in `FiniteGeneralMixedInstrument.lean` found no five-stage second-outcome selective-matrix marginal. The module contained four-stage second-outcome and five-stage first-/last-outcome marginals, but no theorem combining five stages with an interior second-outcome sum. The declaration is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced finite-POVM definitions and existing marginal declarations, outside all proof blocks. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main` in source commit `24dbdcea831475254eaa0686dc087046c9545a36`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
