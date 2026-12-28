@@ -1760,9 +1760,20 @@ theorem finiteGeneralSelectiveMatrix_conditional_two_stage_scaled
     (finiteGeneralMixedOutcomeProbability N l ρ : ℂ) •
       (finiteGeneralPOVMKraus M k *
         (((1 / finiteGeneralMixedOutcomeProbability N l ρ : ℝ) : ℂ) •
-          (finiteGeneralPOVM M l * ρ.matrix *
-            (finiteGeneralPOVM M l)ᴴ)) *
+          (finiteGeneralPOVMKraus N l * ρ.matrix *
+            (finiteGeneralPOVMKraus N l)ᴴ)) *
         (finiteGeneralPOVMKraus M k)ᴴ) = _
+  rw [Matrix.mul_smul, Matrix.smul_mul, smul_smul]
+  have hp0 : finiteGeneralMixedOutcomeProbability N l ρ ≠ 0 :=
+    ne_of_gt hp
+  have hscalar :
+      (finiteGeneralMixedOutcomeProbability N l ρ : ℂ) *
+        ((1 / finiteGeneralMixedOutcomeProbability N l ρ : ℝ) : ℂ) = 1 := by
+    push_cast
+    field_simp [hp0]
+  rw [hscalar, one_smul]
+  exact finiteGeneralSelectiveMatrix_two_stage_compose_eq_product_kraus
+    (M := M) (N := N) (k := k) (l := l) (A := ρ.matrix)
 
 
 
