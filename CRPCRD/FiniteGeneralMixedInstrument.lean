@@ -2824,7 +2824,7 @@ theorem finiteGeneralMixedOutcomeProbability_eleven_stage_third_outcome_marginal
       finiteGeneralPOVMKraus U r) *
       finiteGeneralPOVMKraus V s) *
       finiteGeneralPOVMKraus W t) *
-      finiteGeneralPOVMKraus X u);
+      finiteGeneralPOVMKraus X u));
     (∑ m,
       (Matrix.trace
         (((A * finiteGeneralPOVMKraus P m) * B) *
@@ -2846,7 +2846,7 @@ theorem finiteGeneralMixedOutcomeProbability_eleven_stage_third_outcome_marginal
     finiteGeneralPOVMKraus U r) *
     finiteGeneralPOVMKraus V s) *
     finiteGeneralPOVMKraus W t) *
-    finiteGeneralPOVMKraus X u)
+    finiteGeneralPOVMKraus X u))
   calc
     (∑ m,
       (Matrix.trace
