@@ -19006,3 +19006,38 @@ definition or theorem statement was changed.
 `efcb3dcd606bbde4766fecef7ab73b299df4ddda` is pushed to `main`.
 Muse Lean 4.19.0 target-module and full-repository builds are pending.
 No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM Lüders channel の Kraus 可換性に基づく出力の可換性 (2026-12-28)
+
+Added
+`finiteGeneralPOVMLudersChannel_output_commutes_with_kraus_of_commuting_input`
+to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It proves that the
+channel output commutes with every square-root Kraus operator when
+the input matrix commutes with every Kraus operator and the Kraus
+family is pairwise commuting.
+
+**Assumptions:** finite coordinate and outcome types; a normalized
+finite POVM with positive effects, encoded by `FiniteGeneralPOVM`;
+an arbitrary complex input matrix commuting with every Kraus operator;
+and pairwise commutation of all Kraus operators. No positivity,
+Hermiticity, or trace-normalization assumption is imposed on the input.
+
+**Duplicate check:** exact-name search for
+`finiteGeneralPOVMLudersChannel_output_commutes_with_kraus_of_commuting_input`
+returned no match. The module contains an output-commutation theorem
+for orthogonal projectors, but that theorem depends on idempotence and
+orthogonality. The new result instead handles the positive square-root
+Kraus family of a general finite POVM under explicit pairwise
+commutation and input-commutation assumptions. It is placed inside
+`namespace CRPCRD` and the existing `noncomputable section`, after
+the channel definition and all referenced declarations, outside all
+existing proof blocks. No existing definition or theorem statement
+was changed.
+
+**UNVERIFIED:** source commit
+`43c8a996e917186840fd79ed1104b71accc363e8` is pushed to `main`.
+Muse Lean 4.19.0 target-module and full-repository builds are pending.
+No `error/error.md` changes and no GitHub Actions were used.
