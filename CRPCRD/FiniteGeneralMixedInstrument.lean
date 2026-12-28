@@ -1928,6 +1928,87 @@ theorem finiteGeneralSelectiveMatrix_six_stage_first_outcome_marginal
           rfl
 
 
+/-- The scalar Born-probability marginal for a six-stage finite
+general-POVM experiment obtained by forgetting the first outcome.
+Summing the joint probabilities over the first measurement's
+outcomes equals the trace probability of the retained five-stage
+branch after applying the first measurement's nonselective Kraus
+operation. This is the scalar counterpart of
+`finiteGeneralSelectiveMatrix_six_stage_first_outcome_marginal`.
+
+**Assumptions:** finite coordinate and six finite outcome types; six
+normalized finite POVMs with positive effects; and an arbitrary
+finite density input. No conditional-state normalization,
+positive-probability, commutation, invertibility, or full-rank
+assumption is imposed.
+-/
+theorem finiteGeneralMixedOutcomeProbability_six_stage_first_outcome_marginal
+    {lam nu xi omega tau : Type*}
+    [Fintype lam] [DecidableEq lam]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    [Fintype omega] [DecidableEq omega]
+    [Fintype tau] [DecidableEq tau]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι nu)
+    (Q : FiniteGeneralPOVM ι xi)
+    (R : FiniteGeneralPOVM ι omega)
+    (S : FiniteGeneralPOVM ι tau)
+    (l : lam) (m : nu) (n : xi) (o : omega) (p : tau)
+    (ρ : FiniteGeneralDensityState ι) :
+    (∑ k,
+      (Matrix.trace
+        ((finiteGeneralPOVMKraus M k *
+          ((((finiteGeneralPOVMKraus N l * finiteGeneralPOVMKraus P m) *
+              finiteGeneralPOVMKraus Q n) *
+              finiteGeneralPOVMKraus R o) *
+              finiteGeneralPOVMKraus S p)) * ρ.matrix *
+          (finiteGeneralPOVMKraus M k *
+            ((((finiteGeneralPOVMKraus N l * finiteGeneralPOVMKraus P m) *
+                finiteGeneralPOVMKraus Q n) *
+                finiteGeneralPOVMKraus R o) *
+                finiteGeneralPOVMKraus S p))ᴴ)).re) =
+      (Matrix.trace
+        (∑ k,
+          finiteGeneralPOVMKraus M k *
+            (((((finiteGeneralPOVMKraus N l * finiteGeneralPOVMKraus P m) *
+                finiteGeneralPOVMKraus Q n) *
+                finiteGeneralPOVMKraus R o) *
+                finiteGeneralPOVMKraus S p) * ρ.matrix *
+              ((((finiteGeneralPOVMKraus N l * finiteGeneralPOVMKraus P m) *
+                  finiteGeneralPOVMKraus Q n) *
+                  finiteGeneralPOVMKraus R o) *
+                  finiteGeneralPOVMKraus S p)ᴴ) *
+            (finiteGeneralPOVMKraus M k)ᴴ)).re := by
+  classical
+  let A := ((((finiteGeneralPOVMKraus N l *
+    finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) *
+    finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p)
+  calc
+    (∑ k,
+      (Matrix.trace
+        ((finiteGeneralPOVMKraus M k * A) * ρ.matrix *
+          (finiteGeneralPOVMKraus M k * A)ᴴ)).re) =
+      (Matrix.trace
+        (∑ k,
+          (finiteGeneralPOVMKraus M k * A) * ρ.matrix *
+            (finiteGeneralPOVMKraus M k * A)ᴴ)).re := by
+              rw [Matrix.trace_sum, Complex.re_sum]
+    _ = (Matrix.trace
+        (∑ k,
+          finiteGeneralPOVMKraus M k *
+            (A * ρ.matrix * Aᴴ) *
+            (finiteGeneralPOVMKraus M k)ᴴ)).re := by
+              have h :=
+                finiteGeneralSelectiveMatrix_six_stage_first_outcome_marginal
+                  (M := M) (N := N) (P := P) (Q := Q) (R := R) (S := S)
+                  (l := l) (m := m) (n := n) (o := o) (p := p) (ρ := ρ)
+              have htrace := congrArg
+                (fun X : Matrix ι ι ℂ => (Matrix.trace X).re) h
+              simpa [A] using htrace
+
+
 theorem finiteGeneralPOVMLudersChannel_commute_of_kraus_commute
     {lam : Type*} [Fintype lam] [DecidableEq lam]
     (M : FiniteGeneralPOVM ι κ) (N : FiniteGeneralPOVM ι lam)
