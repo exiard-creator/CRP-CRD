@@ -9051,6 +9051,30 @@ theorem finiteGeneralMixedOutcomeProbability_two_stage_finite_event_compose
   simpa only [Matrix.trace_sum, Complex.re_sum] using hreal
 
 
+/-- Finite additivity of the mixed-state Born probability over an
+arbitrary finite pairwise-disjoint family of outcome events. The
+probability of the union is the sum of the probabilities of its cells,
+including empty or zero-probability cells. This is the unconditional
+event-measure law underlying the conditional-state mixture theorem.
+
+**Assumptions:** finite coordinate and outcome types; one normalized
+finite general POVM with positive effects; an arbitrary finite density
+input; a finite index set of events; and pairwise disjointness of the
+events. No positive-probability, commutativity, invertibility, or
+full-rank assumption is required. -/
+theorem finiteGeneralMixedOutcomeProbability_finite_disjoint_union
+    {α : Type*} [DecidableEq α]
+    (M : FiniteGeneralPOVM ι κ)
+    (F : Finset α) (E : α → Finset κ)
+    (ρ : FiniteGeneralDensityState ι)
+    (hdisj : ∀ a ∈ F, ∀ b ∈ F, a ≠ b → Disjoint (E a) (E b)) :
+    (∑ k in F.biUnion E, finiteGeneralMixedOutcomeProbability M k ρ) =
+      ∑ a in F, ∑ k in E a,
+        finiteGeneralMixedOutcomeProbability M k ρ := by
+  classical
+  rw [Finset.sum_biUnion hdisj]
+
+
 end
 
 
