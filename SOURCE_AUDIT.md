@@ -20238,4 +20238,17 @@ Added `finiteGeneralMixedOutcomeProbability_eight_stage_second_outcome_marginal`
 
 **Duplicate and placement check:** exact-name inspection found no existing scalar eight-stage second-outcome marginal. The corresponding matrix marginal is already present and was verified by Muse at `f94dec8`. The scalar theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, immediately after the referenced matrix theorem and outside all proof blocks and doc-comment gaps. Its proof applies the real trace to the matrix marginal and uses finite trace linearity. No existing definition or theorem statement was changed.
 
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `9305549`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_eight_stage_second_outcome_marginal` in source commit `930554934e0cf22f5c0e49cca3d834ba04f8cabb`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 八段階逐次測定の第三結果選択行列周辺化 (2026-12-28)
+
+Added `finiteGeneralSelectiveMatrix_eight_stage_third_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing over the third outcome inserts the third POVM's nonselective Kraus channel between the retained two-stage prefix and the selected five-stage suffix, preserving the unnormalized branch and the disturbance of the unobserved measurement.
+
+**Assumptions:** finite coordinate type and eight finite outcome types; eight normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** exact declaration inspection found no eight-stage third-outcome selective-matrix marginal. The corresponding eight-stage second-outcome marginal supplies the algebraic pattern. The new theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
 **UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
