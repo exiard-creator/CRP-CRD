@@ -1,3 +1,15 @@
+## 5段階・異なる有限結果型を持つ任意 Kraus channel の合成・平坦化則 (2026-12-28)
+
+Added `finiteProjectiveLudersChannel_five_stage_compose_eq_product_family` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. The theorem flattens five successive finite Kraus-form Lüders channels into one channel indexed by `κ × (lam × (nu × (xi × omega)))`, preserving chronological operator order as `P k * (Q l * (R n * (S o * T p)))`.
+
+**Assumptions:** finite outcome types `κ`, `lam`, `nu`, `xi`, and `omega`, and the existing finite coordinate type `ι`; arbitrary complex Kraus families and an arbitrary complex input matrix. No self-adjointness, projection, orthogonality, completeness, positivity, trace normalization, or commutation assumptions are imposed.
+
+**Duplicate check:** exact-name search found no matching five-stage declaration. The current source contains two-stage arbitrary-index, three-stage, and four-stage flattening laws, but no five-stage version. The theorem is placed immediately after the four-stage theorem, inside `namespace CRPCRD` and its existing noncomputable section, after all referenced declarations and outside all proof blocks. It composes the existing distinct-finite-index two-stage identity four times. No existing declaration or theorem statement was changed.
+
+**UNVERIFIED:** implementation commit `354b59a43711d77487603430a52c0e1cccef2925` is pushed to `main`. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 4段階・異なる有限結果型を持つ任意 Kraus channel の合成・平坦化則 (2026-12-28)
 
 Added finiteProjectiveLudersChannel_four_stage_compose_eq_product_family to CRPCRD/FiniteGeneralMixedInstrument.lean. The theorem flattens four successive finite Kraus channels into one channel indexed by κ × (lam × (nu × xi)), preserving chronological operator order as P k * (Q l * (R n * S o)). It is a genuine four-stage extension of the existing two- and three-stage laws.
@@ -6,7 +18,7 @@ Added finiteProjectiveLudersChannel_four_stage_compose_eq_product_family to CRPC
 
 **Duplicate check:** inspected the complete current source and confirmed the exact four-stage declaration was absent before insertion. Existing two-stage arbitrary-index composition and three-stage flattening results did not provide the four-stage statement. The declaration is inside namespace CRPCRD and the existing noncomputable section, immediately after the three-stage composition theorem and before the general POVM channel definitions. It composes the existing fully polymorphic two-stage identity twice. No existing declaration or theorem statement was changed.
 
-**UNVERIFIED:** source commit 31cad4d00a93f76628cc72123600f7b6aabc68b0 is pushed to main. Muse's Lean 4.19.0 / Mathlib 4.19.0 target-module and full-repository builds are pending. No GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed source commit `dfbb2084455f32989ae78b31ea1abb8f529e8736`: `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. The proof-order correction is included in the verified source. No GitHub Actions were used.
 
 ---
 
