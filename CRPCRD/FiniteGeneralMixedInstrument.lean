@@ -2502,6 +2502,92 @@ theorem finiteGeneralMixedOutcomeProbability_six_stage_fourth_outcome_marginal
 
 
 /-- The six-stage finite general-POVM selective-matrix marginal
+obtained by forgetting the fifth measurement outcome while retaining
+the first four and the final selected outcome. Summing the fifth-stage
+Kraus operators inserts its nonselective operation between the
+four-stage prefix and the retained final operation. -/
+theorem finiteGeneralSelectiveMatrix_six_stage_fifth_outcome_marginal
+    {lam nu xi omega tau : Type*}
+    [Fintype lam] [DecidableEq lam]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    [Fintype omega] [DecidableEq omega]
+    [Fintype tau] [DecidableEq tau]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι nu)
+    (Q : FiniteGeneralPOVM ι xi)
+    (R : FiniteGeneralPOVM ι omega)
+    (S : FiniteGeneralPOVM ι tau)
+    (k : κ) (l : lam) (m : nu) (n : xi) (p : tau)
+    (ρ : FiniteGeneralDensityState ι) :
+    (∑ o,
+      (((((finiteGeneralPOVMKraus M k *
+          finiteGeneralPOVMKraus N l) *
+          finiteGeneralPOVMKraus P m) *
+          finiteGeneralPOVMKraus Q n) *
+          finiteGeneralPOVMKraus R o) *
+          finiteGeneralPOVMKraus S p) *
+        ρ.matrix *
+        ((((((finiteGeneralPOVMKraus M k *
+            finiteGeneralPOVMKraus N l) *
+            finiteGeneralPOVMKraus P m) *
+            finiteGeneralPOVMKraus Q n) *
+            finiteGeneralPOVMKraus R o) *
+            finiteGeneralPOVMKraus S p)ᴴ) =
+      (((((finiteGeneralPOVMKraus M k *
+          finiteGeneralPOVMKraus N l) *
+          finiteGeneralPOVMKraus P m) *
+          finiteGeneralPOVMKraus Q n) *
+        (∑ o,
+          finiteGeneralPOVMKraus R o *
+            (finiteGeneralPOVMKraus S p * ρ.matrix *
+              (finiteGeneralPOVMKraus S p)ᴴ) *
+            (finiteGeneralPOVMKraus R o)ᴴ)) *
+        (((((finiteGeneralPOVMKraus M k *
+            finiteGeneralPOVMKraus N l) *
+            finiteGeneralPOVMKraus P m) *
+            finiteGeneralPOVMKraus Q n)ᴴ)) := by
+  classical
+  let A := ((((finiteGeneralPOVMKraus M k *
+    finiteGeneralPOVMKraus N l) *
+    finiteGeneralPOVMKraus P m) *
+    finiteGeneralPOVMKraus Q n)
+  let B := finiteGeneralPOVMKraus S p
+  calc
+    (∑ o,
+        ((A * finiteGeneralPOVMKraus R o) * B) * ρ.matrix *
+          ((A * finiteGeneralPOVMKraus R o) * B)ᴴ) =
+      ∑ o, A *
+        (finiteGeneralPOVMKraus R o * (B * ρ.matrix * Bᴴ) *
+          (finiteGeneralPOVMKraus R o)ᴴ) * Aᴴ := by
+            apply Finset.sum_congr rfl
+            intro o ho
+            rw [Matrix.conjTranspose_mul]
+            simp [A, B, Matrix.mul_assoc, Matrix.conjTranspose_mul]
+    _ = A *
+        (∑ o,
+          finiteGeneralPOVMKraus R o *
+            (B * ρ.matrix * Bᴴ) *
+            (finiteGeneralPOVMKraus R o)ᴴ) * Aᴴ := by
+            rw [Matrix.mul_sum, Matrix.sum_mul]
+    _ = (((((finiteGeneralPOVMKraus M k *
+          finiteGeneralPOVMKraus N l) *
+          finiteGeneralPOVMKraus P m) *
+          finiteGeneralPOVMKraus Q n) *
+        (∑ o,
+          finiteGeneralPOVMKraus R o *
+            (finiteGeneralPOVMKraus S p * ρ.matrix *
+              (finiteGeneralPOVMKraus S p)ᴴ) *
+            (finiteGeneralPOVMKraus R o)ᴴ)) *
+        (((((finiteGeneralPOVMKraus M k *
+            finiteGeneralPOVMKraus N l) *
+            finiteGeneralPOVMKraus P m) *
+            finiteGeneralPOVMKraus Q n)ᴴ)) := by
+            rfl
+
+
+/-- The six-stage finite general-POVM selective-matrix marginal
 obtained by forgetting the second measurement outcome while retaining
 the first, third, fourth, fifth, and sixth selected outcomes. Summing
 the second-stage Kraus operators inserts that measurement's
