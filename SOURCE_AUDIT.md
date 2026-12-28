@@ -20394,4 +20394,17 @@ Added `finiteGeneralSelectiveMatrix_nine_stage_first_outcome_marginal` to `CRPCR
 
 **Duplicate and placement check:** exact-name inspection found no nine-stage first-outcome selective-matrix marginal. The proof factors each branch into the first-stage Kraus operator and the fixed eight-stage suffix, then uses conjugate-transpose multiplication and finite-sum distribution. The theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `f3e6ee1`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the theorem in source commit `f3e6ee1da5edbd3f9e76010e5f57788863ee0d95`. No `error/error.md` changes and no GitHub Actions were used. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 九段階逐次測定の第九結果選択行列周辺化 (2026-12-28)
+
+Added `finiteGeneralSelectiveMatrix_nine_stage_ninth_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the unnormalized nine-stage selective matrices over the ninth outcome inserts the ninth POVM's nonselective Kraus channel after the retained eight-stage Kraus prefix. The identity is at matrix level and preserves the disturbance of the unobserved final measurement.
+
+**Assumptions:** finite coordinate type and nine finite outcome types; nine normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection found no nine-stage ninth-outcome selective-matrix marginal. The proof factors each branch into the fixed eight-stage prefix and the final Kraus operator, then distributes finite sums through matrix multiplication. The theorem is placed immediately after the referenced nine-stage first-outcome matrix marginal, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
 **UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
