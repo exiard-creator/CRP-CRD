@@ -5160,7 +5160,7 @@ theorem finiteGeneralMixedOutcomeProbability_seven_stage_last_outcome_marginal
               finiteGeneralPOVMKraus Q n) *
               finiteGeneralPOVMKraus R o) *
               finiteGeneralPOVMKraus S p) *
-              finiteGeneralPOVMKraus T q)ᴴ))).re) =
+              finiteGeneralPOVMKraus T q)ᴴ).re) =
       (Matrix.trace
         ((((((finiteGeneralPOVMKraus M k *
             finiteGeneralPOVMKraus N l) *
