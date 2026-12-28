@@ -8647,6 +8647,47 @@ theorem finiteGeneralPOVM_eventEffect_posSemidef
   exact hsumPos S
 
 
+/-- The complement of the effect of any finite event in a normalized
+finite general POVM is positive semidefinite. Equivalently, the
+coarse-grained event effect is bounded above by the identity operator.
+This extends the single-outcome complement theorem to arbitrary finite
+events and gives the operator form of the event probability upper bound.
+
+**Assumptions:** finite coordinate and outcome types; a normalized
+finite POVM with positive semidefinite effects (encoded by
+`FiniteGeneralPOVM`); and an arbitrary finite subset of outcomes.
+No commutation, invertibility, full-rank, or positive-probability
+assumption is required.
+-/
+theorem finiteGeneralPOVM_eventEffect_complement_positive
+    (M : FiniteGeneralPOVM ι κ)
+    (S : Finset κ) :
+    Matrix.PosSemidef (1 - ∑ k in S, M.effects k) := by
+  classical
+  have hsumPos : ∀ s : Finset κ,
+      Matrix.PosSemidef (∑ k in s, M.effects k) := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty =>
+        simp
+        exact Matrix.PosSemidef.zero
+    | @insert a s ha ih =>
+        rw [Finset.sum_insert ha]
+        exact (M.effects_positive a).add ih
+  let T : Finset κ := Finset.univ \ S
+  have hsum :
+      (∑ k in T, M.effects k) + (∑ k in S, M.effects k) = 1 := by
+    have h := Finset.sum_sdiff (Finset.subset_univ S)
+      (f := fun k => M.effects k)
+    simpa [T, M.normalized] using h.symm
+  have hEq :
+      (∑ k in T, M.effects k) =
+        1 - ∑ k in S, M.effects k :=
+    (eq_sub_iff_add_eq).2 (by simpa [add_comm] using hsum)
+  rw [← hEq]
+  exact hsumPos T
+
+
 
 end
 
