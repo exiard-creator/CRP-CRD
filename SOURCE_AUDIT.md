@@ -6,7 +6,7 @@ Added `finiteGeneralSelectiveMatrix_eleven_stage_fourth_outcome_marginal` to `CR
 
 **Duplicate and placement check:** exact declaration inspection found no eleven-stage fourth-outcome selective-matrix marginal. The theorem is placed immediately after the third-outcome scalar marginal, inside `namespace CRPCRD` and the existing `noncomputable section`, after its referenced declarations and before the following theorem's doc comment. Its proof factors each branch into the retained three-stage prefix, fourth-stage Kraus operator, and selected seven-stage suffix, then distributes the finite sum through matrix multiplication. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source implementation commit `3c1f3d72fd515eacb07c7ea71cbae43b8a4ba183` is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `21a8541`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralSelectiveMatrix_eleven_stage_fourth_outcome_marginal` in source commit `3c1f3d72fd515eacb07c7ea71cbae43b8a4ba183`. No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
@@ -20554,5 +20554,18 @@ Added `finiteGeneralMixedOutcomeProbability_eleven_stage_first_outcome_marginal`
 **Assumptions:** finite coordinate type and eleven finite outcome types; eleven normalized finite POVMs with positive effects; and an arbitrary finite density input. No conditional-state normalization, positive-probability, commutation, invertibility, or full-rank assumption is imposed.
 
 **Duplicate and placement check:** exact declaration-name inspection found no eleven-stage first-outcome scalar marginal. The theorem is placed immediately after the referenced eleven-stage first-outcome matrix marginal, inside `namespace CRPCRD` and the existing `noncomputable section`, before the following six-stage theorem's doc comment. It uses the matrix marginal by applying the real trace, with finite trace and real-part linearity. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 十一段階逐次測定の第四結果スカラー確率周辺化 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_eleven_stage_fourth_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the real Born probabilities over the fourth outcome equals the real trace of the retained three-stage Kraus prefix surrounding the fourth POVM's nonselective Kraus channel and the selected seven-stage suffix. This is the scalar-probability counterpart of the fourth-outcome selective-matrix marginal.
+
+**Assumptions:** finite coordinate type and eleven finite outcome types; eleven normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** exact declaration-name inspection found no eleven-stage fourth-outcome scalar marginal. The corresponding selective-matrix marginal was verified by Muse at `21a8541` and is used by taking the real trace and applying finite trace linearity. The theorem is placed immediately after that matrix theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
