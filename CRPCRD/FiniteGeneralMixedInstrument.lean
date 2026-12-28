@@ -1890,17 +1890,7 @@ theorem finiteGeneralPOVMLudersChannel_nine_stage_compose_eq_product_kraus
     (A := A)
 
 
-/-- Eleven successive finite general-POVM Lüders channels with
-independent finite outcome spaces flatten to one finite Kraus-sum
-channel. The composite Kraus family is indexed by the nested product
-of all eleven outcome types, preserving chronological operator order.
 
-**Assumptions:** finite coordinate type and eleven finite outcome types;
-eleven normalized finite POVMs with positive effects, encoded by
-`FiniteGeneralPOVM`; and an arbitrary complex input matrix. No
-positivity, Hermiticity, or trace-normalization assumption is imposed
-on the input.
--/
 /-- Ten successive finite general-POVM Lüders channels with
 independent finite outcome spaces flatten to one finite Kraus-sum
 channel. The composite Kraus family is indexed by the nested product
@@ -1977,6 +1967,17 @@ theorem finiteGeneralPOVMLudersChannel_ten_stage_compose_eq_product_kraus
     (A := A)
 
 
+/-- Eleven successive finite general-POVM Lüders channels with
+independent finite outcome spaces flatten to one finite Kraus-sum
+channel. The composite Kraus family is indexed by the nested product
+of all eleven outcome types, preserving chronological operator order.
+
+**Assumptions:** finite coordinate type and eleven finite outcome types;
+eleven normalized finite POVMs with positive effects, encoded by
+`FiniteGeneralPOVM`; and an arbitrary complex input matrix. No
+positivity, Hermiticity, or trace-normalization assumption is imposed
+on the input.
+-/
 theorem finiteGeneralPOVMLudersChannel_eleven_stage_compose_eq_product_kraus
     {lam nu xi omega tau upsilon phi chi psi rho : Type*}
     [Fintype lam] [DecidableEq lam]
@@ -2025,7 +2026,7 @@ theorem finiteGeneralPOVMLudersChannel_eleven_stage_compose_eq_product_kraus
                         (finiteGeneralPOVMKraus U k_lnopqrstuvw.2.2.2.2.2.2.2.1 *
                           (finiteGeneralPOVMKraus V k_lnopqrstuvw.2.2.2.2.2.2.2.2.1 *
                             (finiteGeneralPOVMKraus W k_lnopqrstuvw.2.2.2.2.2.2.2.2.2.1 *
-                              finiteGeneralPOVMKraus X k_lnopqrstuvw.2.2.2.2.2.2.2.2.2.2))))))))))) A := by
+                              finiteGeneralPOVMKraus X k_lnopqrstuvw.2.2.2.2.2.2.2.2.2.2)))))))))) A := by
   rw [finiteGeneralPOVMLudersChannel_ten_stage_compose_eq_product_kraus
     (M := N) (N := P) (P := Q) (Q := R) (R := S) (S := T) (T := U)
     (U := V) (V := W) (W := X) (A := A)]
@@ -2043,7 +2044,7 @@ theorem finiteGeneralPOVMLudersChannel_eleven_stage_compose_eq_product_kraus
                   (finiteGeneralPOVMKraus U l_nopqrstuvw.2.2.2.2.2.2.1 *
                     (finiteGeneralPOVMKraus V l_nopqrstuvw.2.2.2.2.2.2.2.1 *
                       (finiteGeneralPOVMKraus W l_nopqrstuvw.2.2.2.2.2.2.2.2.1 *
-                        finiteGeneralPOVMKraus X l_nopqrstuvw.2.2.2.2.2.2.2.2.2))))))))))
+                        finiteGeneralPOVMKraus X l_nopqrstuvw.2.2.2.2.2.2.2.2.2)))))))))
     (A := A)
 
 
