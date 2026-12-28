@@ -9701,7 +9701,7 @@ theorem finiteGeneralSelectiveMatrix_six_stage_finite_event_effect_trace_arbitra
             finiteGeneralPOVMKraus P m) *
               finiteGeneralPOVMKraus Q n) *
                 finiteGeneralPOVMKraus R o) *
-                  finiteGeneralPOVMKraus L p)ᴴ)) =
+                  finiteGeneralPOVMKraus L p)ᴴ))) =
       Matrix.trace
         (A *
           (∑ k in S, ∑ l in T, ∑ m in U, ∑ n in V, ∑ o in W, ∑ p in X,
@@ -9716,7 +9716,7 @@ theorem finiteGeneralSelectiveMatrix_six_stage_finite_event_effect_trace_arbitra
                 finiteGeneralPOVMKraus P m) *
                   finiteGeneralPOVMKraus Q n) *
                     finiteGeneralPOVMKraus R o) *
-                      finiteGeneralPOVMKraus L p))) := by
+                      finiteGeneralPOVMKraus L p)))) := by
   classical
   rw [Matrix.mul_sum, Matrix.trace_sum, Matrix.trace_sum]
   apply Finset.sum_congr rfl
