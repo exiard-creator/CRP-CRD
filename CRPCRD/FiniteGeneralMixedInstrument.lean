@@ -9231,15 +9231,13 @@ theorem finiteGeneralSelectiveMatrix_two_stage_finite_event_effect_trace
             (finiteGeneralPOVMKraus M k *
               finiteGeneralPOVMKraus N l))) := by
   classical
-  rw [Matrix.trace_sum, Matrix.trace_sum]
+  rw [Matrix.mul_sum, Matrix.trace_sum, Matrix.trace_sum]
   apply Finset.sum_congr rfl
   intro k hk
-  rw [Matrix.trace_sum]
+  rw [Matrix.mul_sum, Matrix.trace_sum, Matrix.trace_sum]
   apply Finset.sum_congr rfl
   intro l hl
   rw [Matrix.trace_mul_cycle, Matrix.trace_mul_comm]
-  simp only [Matrix.mul_assoc]
-
 
 end
 
