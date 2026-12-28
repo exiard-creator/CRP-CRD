@@ -1851,6 +1851,52 @@ theorem finiteGeneralMixedOutcomeProbability_two_stage_marginal
           simp
 
 
+/-- Summing over every outcome of the second finite general-POVM
+measurement turns the sequential selective branches into the
+probability-weighted nonselective output of that second measurement
+on the normalized conditional state produced by the first outcome.
+This is the matrix-valued marginalization law: unlike scalar
+probability marginalization, it retains the post-measurement state
+change caused by the second measurement.
+
+**Assumptions:** finite coordinate and outcome types; two normalized
+finite POVMs with positive effects; a finite density input; and
+strict positivity of the selected first-stage outcome probability,
+needed to define its conditional state. No invertibility or
+full-rank assumption is imposed on either effect or the input state.
+-/
+theorem finiteGeneralSelectiveMatrix_two_stage_marginal
+    {lam : Type*} [Fintype lam] [DecidableEq lam]
+    (M : FiniteGeneralPOVM ι κ) (N : FiniteGeneralPOVM ι lam)
+    (l : lam) (ρ : FiniteGeneralDensityState ι)
+    (hp : 0 < finiteGeneralMixedOutcomeProbability N l ρ) :
+    (∑ k,
+      (finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+        ρ.matrix *
+        ((finiteGeneralPOVMKraus M k *
+          finiteGeneralPOVMKraus N l)ᴴ)) =
+      (finiteGeneralMixedOutcomeProbability N l ρ : ℂ) •
+        finiteGeneralNonselectiveMatrix M
+          (finiteGeneralConditionalDensity N l ρ hp) := by
+  calc
+    (∑ k,
+        (finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+          ρ.matrix *
+          ((finiteGeneralPOVMKraus M k *
+            finiteGeneralPOVMKraus N l)ᴴ)) =
+        ∑ k, (finiteGeneralMixedOutcomeProbability N l ρ : ℂ) •
+          finiteGeneralSelectiveMatrix M k
+            (finiteGeneralConditionalDensity N l ρ hp) := by
+              apply Finset.sum_congr rfl
+              intro k hk
+              exact (finiteGeneralSelectiveMatrix_conditional_two_stage_scaled
+                (M := M) (N := N) (k := k) (l := l) (ρ := ρ) hp).symm
+    _ = (finiteGeneralMixedOutcomeProbability N l ρ : ℂ) •
+        finiteGeneralNonselectiveMatrix M
+          (finiteGeneralConditionalDensity N l ρ hp) := by
+            rw [Finset.smul_sum]
+            rfl
+
 end
 
 
