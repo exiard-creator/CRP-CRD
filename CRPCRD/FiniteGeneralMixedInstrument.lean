@@ -9200,6 +9200,47 @@ theorem finiteGeneralMixedOutcomeProbability_two_stage_second_marginal_finite_ev
   simpa using hmatrix
 
 
+
+/-- The complex trace of a two-stage finite-event selective output is
+the Born trace against the corresponding composed Heisenberg effect.
+The effect is the finite sum of the adjoint products
+\((K_M(k)K_N(l))^*(K_M(k)K_N(l))\), so the theorem gives the
+operator-side dual of the ordered two-stage Kraus instrument.
+
+**Assumptions:** finite coordinate and outcome types; two normalized
+finite POVMs with positive effects; an arbitrary finite density input;
+and arbitrary finite event subsets at both stages. No event probability
+is required to be positive, and no commutativity, invertibility, or
+full-rank assumption is imposed. -/
+theorem finiteGeneralSelectiveMatrix_two_stage_finite_event_effect_trace
+    {lam : Type*} [Fintype lam] [DecidableEq lam]
+    (M : FiniteGeneralPOVM ι κ) (N : FiniteGeneralPOVM ι lam)
+    (S : Finset κ) (T : Finset lam)
+    (ρ : FiniteGeneralDensityState ι) :
+    Matrix.trace
+      (∑ k in S, ∑ l in T,
+        (finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+          ρ.matrix *
+          ((finiteGeneralPOVMKraus M k *
+            finiteGeneralPOVMKraus N l)ᴴ)) =
+      Matrix.trace
+        (ρ.matrix *
+          (∑ k in S, ∑ l in T,
+            (finiteGeneralPOVMKraus M k *
+              finiteGeneralPOVMKraus N l)ᴴ *
+            (finiteGeneralPOVMKraus M k *
+              finiteGeneralPOVMKraus N l))) := by
+  classical
+  rw [Matrix.trace_sum, Matrix.trace_sum]
+  apply Finset.sum_congr rfl
+  intro k hk
+  rw [Matrix.trace_sum]
+  apply Finset.sum_congr rfl
+  intro l hl
+  rw [Matrix.trace_mul_cycle, Matrix.trace_mul_comm]
+  simp only [Matrix.mul_assoc]
+
+
 end
 
 
