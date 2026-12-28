@@ -8864,8 +8864,8 @@ theorem finiteGeneralEventConditionalDensity_partition_reconstruct_nonselective
       (∑ k in T, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
         (finiteGeneralEventConditionalDensity M T ρ hpT).matrix =
       finiteGeneralNonselectiveMatrix M ρ := by
-  rw [← finiteGeneralEventConditionalDensity_scaled M S ρ hpS,
-    ← finiteGeneralEventConditionalDensity_scaled M T ρ hpT]
+  rw [finiteGeneralEventConditionalDensity_scaled M S ρ hpS,
+    finiteGeneralEventConditionalDensity_scaled M T ρ hpT]
   unfold finiteGeneralEventSelectiveMatrix finiteGeneralNonselectiveMatrix
   rw [← hcover, Finset.sum_union hST]
 
