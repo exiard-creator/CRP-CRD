@@ -1,3 +1,15 @@
+## 有限一般 POVM の有限部分分割に対する効果粗視化整合則 (2026-12-29)
+
+Added `finiteGeneralPOVM_finite_subpartition_effect_sum` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For a finite pairwise-disjoint family of outcome events, the sum of effects over any selected subfamily equals the effect of the union of exactly those selected cells. This proves consistency of coarse-graining under restriction to a subfamily; unlike the full-partition normalization theorem, it does not require the selected cells to cover all outcomes.
+
+**Assumptions:** finite coordinate and outcome types; a normalized finite general POVM with positive effects; a finite family of pairwise-disjoint outcome events; and a selected finite subfamily contained in that family. No full-space coverage, input state, or positive-probability assumption is required.
+
+**Duplicate and placement check:** exact declaration-name search found no existing implementation. The proof restricts the original pairwise-disjointness hypothesis to the selected subfamily and applies `Finset.sum_biUnion`. The theorem is placed immediately after `finiteGeneralPOVM_finite_partition_effects_sum`, inside `namespace CRPCRD` and the existing `noncomputable section`, after its referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限一般 POVM 五段階有限イベントの任意複素行列入力 Heisenberg トレース双対則 (2026-12-29)
 
 Added `finiteGeneralSelectiveMatrix_five_stage_finite_event_effect_trace_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. The trace of the five-stage finite-event selective Kraus output equals the trace pairing of the arbitrary complex input matrix with the composed Heisenberg effect, the finite sum of adjoint-products of the ordered five-stage Kraus branches. This extends the established two- and three-stage arbitrary-matrix trace-duality identities to five stages.
@@ -21056,4 +21068,4 @@ Added `finiteGeneralPOVM_finite_partition_effects_sum` to `CRPCRD/FiniteGeneralM
 
 **Duplicate and placement check:** exact-name search found no existing declaration. The proof reindexes the disjoint union of the cells and applies the POVM normalization field. It is placed immediately after the finite-partition selective-output completeness theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source commit `b84c6e22402275446d056fb75c9f12ababd7a799` is pushed to `main`. Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `1e2720f`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralPOVM_finite_partition_effects_sum`. No `error/error.md` changes and no GitHub Actions were used.
