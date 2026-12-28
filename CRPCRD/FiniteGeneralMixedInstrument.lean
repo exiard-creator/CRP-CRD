@@ -2210,7 +2210,7 @@ theorem finiteGeneralMixedOutcomeProbability_six_stage_second_outcome_marginal
                   finiteGeneralPOVMKraus S p) * ρ.matrix *
                 ((((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus Q n) *
                     finiteGeneralPOVMKraus R o) *
-                    finiteGeneralPOVMKraus S p)ᴴ)) *
+                    finiteGeneralPOVMKraus S p)ᴴ))) *
               (finiteGeneralPOVMKraus N l)ᴴ) *
           (finiteGeneralPOVMKraus M k)ᴴ)).re := by
   classical
