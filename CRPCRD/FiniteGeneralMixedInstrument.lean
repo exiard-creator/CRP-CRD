@@ -9075,6 +9075,84 @@ theorem finiteGeneralMixedOutcomeProbability_finite_disjoint_union
   rw [Finset.sum_biUnion hdisj]
 
 
+/-- Marginalizing every outcome of the first stage of a sequential
+finite general-POVM measurement recovers the Born probability of any
+finite event at the second stage. This is the event-level marginal
+law: it removes the positive-probability premise needed by the
+single-outcome conditional-state chain rule and remains valid for
+empty or zero-probability events.
+
+**Assumptions:** finite coordinate and outcome types; two normalized
+finite POVMs with positive effects; and an arbitrary finite density
+input. The second-stage event is any finite subset of outcomes. No
+positive-probability, commutation, invertibility, or full-rank
+assumption is required.
+-/
+theorem finiteGeneralMixedOutcomeProbability_two_stage_first_marginal_finite_event
+    {lam : Type*} [Fintype lam] [DecidableEq lam]
+    (M : FiniteGeneralPOVM ι κ) (N : FiniteGeneralPOVM ι lam)
+    (T : Finset lam) (ρ : FiniteGeneralDensityState ι) :
+    (∑ k, ∑ l in T,
+      (Matrix.trace
+        ((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+          ρ.matrix *
+          ((finiteGeneralPOVMKraus M k *
+            finiteGeneralPOVMKraus N l)ᴴ))).re) =
+      ∑ l in T, finiteGeneralMixedOutcomeProbability N l ρ := by
+  classical
+  let B : Matrix ι ι ℂ :=
+    ∑ l in T,
+      finiteGeneralPOVMKraus N l * ρ.matrix *
+        (finiteGeneralPOVMKraus N l)ᴴ
+  have htrace :
+      Matrix.trace
+        (∑ k,
+          finiteGeneralPOVMKraus M k * B *
+            (finiteGeneralPOVMKraus M k)ᴴ) =
+        Matrix.trace B := by
+    rw [Matrix.trace_sum]
+    calc
+      (∑ k, Matrix.trace
+          (finiteGeneralPOVMKraus M k * B *
+            (finiteGeneralPOVMKraus M k)ᴴ)) =
+          ∑ k, Matrix.trace
+            (B *
+              ((finiteGeneralPOVMKraus M k)ᴴ *
+                finiteGeneralPOVMKraus M k)) := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          rw [Matrix.trace_mul_cycle, Matrix.trace_mul_comm]
+      _ = Matrix.trace
+          (B *
+            (∑ k, (finiteGeneralPOVMKraus M k)ᴴ *
+              finiteGeneralPOVMKraus M k)) := by
+          rw [Matrix.mul_sum, Matrix.trace_sum]
+      _ = Matrix.trace B := by
+          rw [finiteGeneralPOVMKraus_completeness, mul_one]
+  have hjoint :=
+    finiteGeneralMixedOutcomeProbability_two_stage_finite_event_compose
+      (M := M) (N := N) (S := Finset.univ) (T := T) (ρ := ρ)
+  change
+      (∑ k, ∑ l in T,
+        (Matrix.trace
+          ((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+            ρ.matrix *
+            ((finiteGeneralPOVMKraus M k *
+              finiteGeneralPOVMKraus N l)ᴴ))).re) =
+      (Matrix.trace
+        (∑ k,
+          finiteGeneralPOVMKraus M k * B *
+            (finiteGeneralPOVMKraus M k)ᴴ)).re at hjoint
+  rw [htrace] at hjoint
+  have hB :
+      (Matrix.trace B).re =
+        ∑ l in T, finiteGeneralMixedOutcomeProbability N l ρ := by
+    simp [B, finiteGeneralMixedOutcomeProbability,
+      finiteGeneralSelectiveMatrix, Matrix.trace_sum, Complex.re_sum]
+  rw [hB] at hjoint
+  exact hjoint
+
+
 end
 
 
