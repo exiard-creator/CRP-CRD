@@ -20888,4 +20888,17 @@ Added `finiteGeneralMixedOutcomeProbability_two_stage_first_marginal_finite_even
 
 **Duplicate and placement check:** exact declaration-name inspection found no prior implementation. The proof applies the established two-stage finite-event composition law and proves trace preservation of the first-stage nonselective Kraus sum for the arbitrary event-selective input matrix using Kraus completeness. It is placed inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `a9c6958`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_two_stage_first_marginal_finite_event`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM 二段階測定の第2段階全結果周辺化則 (2026-12-29)
+
+Added `finiteGeneralMixedOutcomeProbability_two_stage_second_marginal_finite_event` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing over all second-stage outcomes while retaining an arbitrary finite first-stage event equals that event's Born probability on the second measurement's nonselective output state. The theorem explicitly retains the disturbance caused by the unobserved second measurement; it does not incorrectly equate the result with the first-stage event probability on the original input.
+
+**Assumptions:** finite coordinate and outcome types; two normalized finite POVMs with positive effects; an arbitrary finite density input; and an arbitrary finite subset of first-stage outcomes. No positive-probability, commutation, invertibility, or full-rank assumption is required.
+
+**Duplicate and placement check:** exact declaration-name inspection found no prior implementation. The proof specializes the established two-stage finite-event scalar composition law to the full second-stage outcome set, identifies its summed Kraus branch with the nonselective second-stage output, and applies the existing finite-event selective trace/probability identity. It is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
 **UNVERIFIED:** source implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
