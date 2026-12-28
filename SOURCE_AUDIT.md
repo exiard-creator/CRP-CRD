@@ -1,3 +1,15 @@
+## 有限一般 POVM 四段階逐次測定の第三結果スカラー確率周辺化 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_four_stage_third_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the four-stage joint Born probabilities over the third outcome equals the trace probability obtained by retaining the first, second, and fourth selected outcomes while inserting the third measurement's nonselective Kraus channel between the retained two-stage prefix and the final selected operation. This is the scalar-probability counterpart of the existing four-stage third-outcome selective-matrix marginal.
+
+**Assumptions:** finite coordinate type and four finite outcome types; four normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** complete target-module declaration inspection found the four-stage third-outcome selective-matrix marginal and the scalar first-, second-, and last-outcome marginals, but no scalar third-outcome marginal. The theorem is placed immediately before the four-stage last-outcome scalar marginal, inside `namespace CRPCRD` and the existing `noncomputable section`, after the referenced matrix theorem and outside proof blocks and doc-comment gaps. Its proof transfers the matrix marginal through matrix trace and complex real-part finite summation. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation commit `2e6e705858f439459eab79674207eb0693107be1` is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限一般 POVM 四段階逐次測定の条件付き Born 連鎖則 (2026-12-28)
 
 Added `finiteGeneralMixedOutcomeProbability_four_stage_chain_rule` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. The product of the four successive outcome probabilities, each evaluated on the normalized conditional state produced by the preceding selected outcome, equals the joint Born probability of the chronologically ordered four-Kraus branch.
