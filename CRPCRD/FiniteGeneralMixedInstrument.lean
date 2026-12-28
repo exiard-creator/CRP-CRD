@@ -10013,6 +10013,30 @@ theorem finiteGeneralSelectiveMatrix_event_inclusion_exclusion_arbitrary_matrix
         finiteGeneralPOVMKraus M k * A *
           (finiteGeneralPOVMKraus M k)ᴴ))
 
+
+/-- Mixed-state Born probabilities of arbitrary finite outcome events
+obey inclusion-exclusion, including when the events overlap. The
+probability assigned to their union plus that assigned to their
+intersection equals the sum of the two event probabilities.
+
+**Assumptions:** finite coordinate and outcome types; one normalized
+finite general POVM with positive effects, encoded by
+`FiniteGeneralPOVM`; a finite density input; and arbitrary finite
+outcome events S and T. No disjointness, positive-probability,
+commutativity, invertibility, or full-rank assumption is required. -/
+theorem finiteGeneralMixedOutcomeProbability_event_inclusion_exclusion
+    (M : FiniteGeneralPOVM ι κ)
+    (ρ : FiniteGeneralDensityState ι)
+    (S T : Finset κ) :
+    (∑ k in S ∪ T, finiteGeneralMixedOutcomeProbability M k ρ) +
+      (∑ k in S ∩ T, finiteGeneralMixedOutcomeProbability M k ρ) =
+    (∑ k in S, finiteGeneralMixedOutcomeProbability M k ρ) +
+      (∑ k in T, finiteGeneralMixedOutcomeProbability M k ρ) := by
+  classical
+  simpa using
+    (Finset.sum_union_inter
+      (f := fun k => finiteGeneralMixedOutcomeProbability M k ρ))
+
 end
 
 
