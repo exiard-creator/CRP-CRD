@@ -10556,4 +10556,85 @@ theorem finiteGeneralSelectiveMatrix_seven_stage_finite_event_effect_trace_arbit
   rw [Matrix.trace_mul_cycle, Matrix.trace_mul_comm]
 
 
+
+/-- The trace of an eight-stage finite-event selective Kraus output
+is the trace pairing of the arbitrary input matrix with the composed
+eight-stage Heisenberg-picture event effect. This extends the
+seven-stage trace-duality identity to eight sequential finite
+instruments.
+
+**Assumptions:** finite coordinate type and eight finite outcome
+types; eight normalized finite POVMs with positive effects; arbitrary
+finite event subsets at all eight stages; and an arbitrary complex
+matrix input. No positivity, Hermiticity, trace normalization,
+positive event probability, commutativity, invertibility, or full-rank
+assumption is imposed. Since this declaration is outside the ambient
+section, all finite-type instances are explicit. -/
+theorem finiteGeneralSelectiveMatrix_eight_stage_finite_event_effect_trace_arbitrary_matrix
+    {ι κ lam mu nu xi om pi rho : Type*}
+    [Fintype ι] [DecidableEq ι]
+    [Fintype κ] [DecidableEq κ]
+    {lam : Type*}
+    [Fintype lam] [DecidableEq lam]
+    {mu : Type*}
+    [Fintype mu] [DecidableEq mu]
+    {nu : Type*}
+    [Fintype nu] [DecidableEq nu]
+    {xi : Type*}
+    [Fintype xi] [DecidableEq xi]
+    {om : Type*}
+    [Fintype om] [DecidableEq om]
+    {pi : Type*}
+    [Fintype pi] [DecidableEq pi]
+    {rho : Type*}
+    [Fintype rho] [DecidableEq rho]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι mu)
+    (Q : FiniteGeneralPOVM ι nu)
+    (R : FiniteGeneralPOVM ι xi)
+    (L : FiniteGeneralPOVM ι om)
+    (O : FiniteGeneralPOVM ι pi)
+    (B : FiniteGeneralPOVM ι rho)
+    (S : Finset κ)
+    (T : Finset lam)
+    (U : Finset mu)
+    (V : Finset nu)
+    (W : Finset xi)
+    (X : Finset om)
+    (Y : Finset pi)
+    (Z : Finset rho)
+    (A : Matrix ι ι ℂ) :
+    Matrix.trace
+      (∑ k in S, ∑ l in T, ∑ m in U, ∑ n in V, ∑ o in W, ∑ p in X, ∑ q in Y, ∑ r in Z, (((((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus L p) * finiteGeneralPOVMKraus O q) * finiteGeneralPOVMKraus B r) * A * ((((((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus L p) * finiteGeneralPOVMKraus O q) * finiteGeneralPOVMKraus B r))ᴴ) =
+      Matrix.trace
+        (A * (∑ k in S, ∑ l in T, ∑ m in U, ∑ n in V, ∑ o in W, ∑ p in X, ∑ q in Y, ∑ r in Z, ((((((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus L p) * finiteGeneralPOVMKraus O q) * finiteGeneralPOVMKraus B r))ᴴ * (((((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus L p) * finiteGeneralPOVMKraus O q) * finiteGeneralPOVMKraus B r))) := by
+  classical
+  rw [Matrix.mul_sum, Matrix.trace_sum, Matrix.trace_sum]
+  apply Finset.sum_congr rfl
+  intro k hk
+  rw [Matrix.mul_sum, Matrix.trace_sum, Matrix.trace_sum]
+  apply Finset.sum_congr rfl
+  intro l hl
+  rw [Matrix.mul_sum, Matrix.trace_sum, Matrix.trace_sum]
+  apply Finset.sum_congr rfl
+  intro m hm
+  rw [Matrix.mul_sum, Matrix.trace_sum, Matrix.trace_sum]
+  apply Finset.sum_congr rfl
+  intro n hn
+  rw [Matrix.mul_sum, Matrix.trace_sum, Matrix.trace_sum]
+  apply Finset.sum_congr rfl
+  intro o ho
+  rw [Matrix.mul_sum, Matrix.trace_sum, Matrix.trace_sum]
+  apply Finset.sum_congr rfl
+  intro p hp
+  rw [Matrix.mul_sum, Matrix.trace_sum, Matrix.trace_sum]
+  apply Finset.sum_congr rfl
+  intro q hq
+  rw [Matrix.mul_sum, Matrix.trace_sum, Matrix.trace_sum]
+  apply Finset.sum_congr rfl
+  intro r hr
+  rw [Matrix.trace_mul_cycle, Matrix.trace_mul_comm]
+
+
 end CRPCRD
