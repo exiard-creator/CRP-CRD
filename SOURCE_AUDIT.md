@@ -1,3 +1,17 @@
+## 有限一般 POVM 六段階逐次測定の第五結果スカラー確率周辺化 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_six_stage_fifth_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the six-stage joint Born probabilities over the fifth outcome equals the trace probability obtained by retaining the first four and sixth selected outcomes while inserting the fifth measurement's nonselective Kraus operation between the four-stage prefix and the final selected operation. This is the scalar counterpart of the existing six-stage fifth-outcome selective-matrix marginal.
+
+**Assumptions:** finite coordinate type and six finite outcome types; six normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** complete target-module declaration inspection found the six-stage fifth-outcome selective-matrix marginal but no scalar fifth-outcome probability marginal. The theorem is placed immediately after the referenced matrix theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. Its proof transfers the matrix marginal through matrix trace and the finite real-part sum. No existing definition or theorem statement was changed.
+
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `a400bba`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verification applies to the existing fifth-outcome matrix marginal, not the new scalar theorem below.
+
+**UNVERIFIED:** new scalar theorem implementation commit `e04d118653f386bcc2bc0740360474ea9f678a77` is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限一般 POVM 四段階逐次測定の第三結果スカラー確率周辺化 (2026-12-28)
 
 Added `finiteGeneralMixedOutcomeProbability_four_stage_third_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the four-stage joint Born probabilities over the third outcome equals the trace probability obtained by retaining the first, second, and fourth selected outcomes while inserting the third measurement's nonselective Kraus channel between the retained two-stage prefix and the final selected operation. This is the scalar-probability counterpart of the existing four-stage third-outcome selective-matrix marginal.
