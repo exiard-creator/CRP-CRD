@@ -2135,6 +2135,104 @@ theorem finiteGeneralSelectiveMatrix_eleven_stage_eleventh_outcome_marginal
 
 
 
+/-- The scalar Born-probability marginal for the eleventh outcome of an
+eleven-stage finite general-POVM experiment. Summing the joint
+probabilities over all eleventh-stage results gives the real trace
+probability obtained by retaining the first ten selected outcomes and
+inserting the eleventh POVM's nonselective Kraus channel.
+
+**Assumptions:** finite coordinate type and eleven finite outcome types;
+eleven normalized finite POVMs with positive effects; and an arbitrary
+finite density input. No commutation, invertibility, full-rank,
+conditional-state normalization, or positive-probability assumption
+is imposed.
+-/
+theorem finiteGeneralMixedOutcomeProbability_eleven_stage_eleventh_outcome_marginal
+    {lam nu xi omega tau upsilon phi chi psi rho : Type*}
+    [Fintype lam] [DecidableEq lam]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    [Fintype omega] [DecidableEq omega]
+    [Fintype tau] [DecidableEq tau]
+    [Fintype upsilon] [DecidableEq upsilon]
+    [Fintype phi] [DecidableEq phi]
+    [Fintype chi] [DecidableEq chi]
+    [Fintype psi] [DecidableEq psi]
+    [Fintype rho] [DecidableEq rho]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι nu)
+    (Q : FiniteGeneralPOVM ι xi)
+    (R : FiniteGeneralPOVM ι omega)
+    (S : FiniteGeneralPOVM ι tau)
+    (T : FiniteGeneralPOVM ι upsilon)
+    (U : FiniteGeneralPOVM ι phi)
+    (V : FiniteGeneralPOVM ι chi)
+    (W : FiniteGeneralPOVM ι psi)
+    (X : FiniteGeneralPOVM ι rho)
+    (k : κ) (l : lam) (m : nu) (n : xi)
+    (o : omega) (p : tau) (q : upsilon) (r : phi)
+    (s : chi) (t : psi)
+    (ρ : FiniteGeneralDensityState ι) :
+    let A := ((((((((((finiteGeneralPOVMKraus M k *
+      finiteGeneralPOVMKraus N l) *
+      finiteGeneralPOVMKraus P m) *
+      finiteGeneralPOVMKraus Q n) *
+      finiteGeneralPOVMKraus R o) *
+      finiteGeneralPOVMKraus S p) *
+      finiteGeneralPOVMKraus T q) *
+      finiteGeneralPOVMKraus U r) *
+      finiteGeneralPOVMKraus V s) *
+      finiteGeneralPOVMKraus W t));
+    (∑ u,
+      (Matrix.trace
+        ((A * finiteGeneralPOVMKraus X u) * ρ.matrix *
+          (A * finiteGeneralPOVMKraus X u)ᴴ)).re) =
+      (Matrix.trace
+        (A *
+          (∑ u,
+            finiteGeneralPOVMKraus X u * ρ.matrix *
+              (finiteGeneralPOVMKraus X u)ᴴ) *
+          Aᴴ)).re := by
+  classical
+  let A := ((((((((((finiteGeneralPOVMKraus M k *
+    finiteGeneralPOVMKraus N l) *
+    finiteGeneralPOVMKraus P m) *
+    finiteGeneralPOVMKraus Q n) *
+    finiteGeneralPOVMKraus R o) *
+    finiteGeneralPOVMKraus S p) *
+    finiteGeneralPOVMKraus T q) *
+    finiteGeneralPOVMKraus U r) *
+    finiteGeneralPOVMKraus V s) *
+    finiteGeneralPOVMKraus W t)
+  calc
+    (∑ u,
+      (Matrix.trace
+        ((A * finiteGeneralPOVMKraus X u) * ρ.matrix *
+          (A * finiteGeneralPOVMKraus X u)ᴴ)).re) =
+      (Matrix.trace
+        (∑ u,
+          (A * finiteGeneralPOVMKraus X u) * ρ.matrix *
+            (A * finiteGeneralPOVMKraus X u)ᴴ)).re := by
+              rw [Matrix.trace_sum, Complex.re_sum]
+    _ = (Matrix.trace
+        (A *
+          (∑ u,
+            finiteGeneralPOVMKraus X u * ρ.matrix *
+              (finiteGeneralPOVMKraus X u)ᴴ) *
+          Aᴴ)).re := by
+          have h :=
+            finiteGeneralSelectiveMatrix_eleven_stage_eleventh_outcome_marginal
+              (M := M) (N := N) (P := P) (Q := Q) (R := R)
+              (S := S) (T := T) (U := U) (V := V) (W := W) (X := X)
+              (k := k) (l := l) (m := m) (n := n)
+              (o := o) (p := p) (q := q) (r := r)
+              (s := s) (t := t) (ρ := ρ)
+          have htrace := congrArg
+            (fun Y : Matrix ι ι ℂ => (Matrix.trace Y).re) h
+          simpa [A] using htrace
+
+
 /-- The six-stage finite general-POVM selective-matrix marginal
 obtained by forgetting the sixth (last) measurement outcome.
 Summing over the final Kraus operators replaces that selected
