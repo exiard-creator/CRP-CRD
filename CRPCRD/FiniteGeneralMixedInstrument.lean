@@ -422,7 +422,6 @@ theorem finiteGeneralLudersConditionalDensity_scaled
         ((1 / finiteGeneralLudersOutcomeProbability E hE ρ : ℝ) : ℂ) = 1 := by
     push_cast
     field_simp [hp0]
-    exact div_self (by exact_mod_cast hp0)
   rw [hscalar, one_smul]
 
 /-- Normalized conditional mixed state for a strictly positive
@@ -440,7 +439,6 @@ def finiteGeneralConditionalDensity
   trace_one := by
     rw [Matrix.trace_smul, finiteGeneralSelectiveMatrix_trace]
     field_simp [hp.ne']
-    exact div_self (by exact_mod_cast hp.ne')
 
 /-- The conditional mixed state has trace one, while its outcome
 probability remains a separate scalar readout. -/
@@ -8721,6 +8719,7 @@ def finiteGeneralEventConditionalDensity
     rw [Matrix.trace_smul, finiteGeneralEventSelectiveMatrix_trace]
     push_cast
     field_simp [hp.ne']
+    exact div_self (by exact_mod_cast hp.ne')
 
 /-- Weighting the normalized conditional state of a finite event by
 its total Born probability recovers the sum of its unnormalized
@@ -8754,6 +8753,7 @@ theorem finiteGeneralEventConditionalDensity_scaled
         ((1 / (∑ k in S, finiteGeneralMixedOutcomeProbability M k ρ) : ℝ) : ℂ) = 1 := by
     push_cast
     field_simp [hp0]
+    exact div_self (by exact_mod_cast hp0)
   rw [hscalar, one_smul]
 
 
