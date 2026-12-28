@@ -2109,7 +2109,7 @@ theorem finiteGeneralMixedOutcomeProbability_three_stage_chain_rule
       _ = (X * finiteGeneralPOVMKraus M i) * ρ.matrix *
             (X * finiteGeneralPOVMKraus M i)ᴴ := by
               rw [Matrix.conjTranspose_mul]
-              simp [Matrix.mul_assoc]
+              simp [X, finiteGeneralSelectiveMatrix, Matrix.mul_assoc, Matrix.conjTranspose_mul]
   have htrace := congrArg Matrix.trace hmatrix
   rw [Matrix.trace_smul] at htrace
   have hreal := congrArg Complex.re htrace
