@@ -1,3 +1,15 @@
+## 11段階有限一般 POVM Lüders channel の合成・Kraus 平坦化則 (2026-12-28)
+
+Added `finiteGeneralPOVMLudersChannel_eleven_stage_compose_eq_product_kraus` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It flattens eleven successive finite general-POVM Lüders channels with independent finite outcome types into one finite Kraus-sum channel indexed by the nested product of all eleven outcome types, preserving chronological operator order.
+
+**Assumptions:** finite coordinate type and eleven finite outcome types; eleven normalized finite POVMs with positive effects, encoded by `FiniteGeneralPOVM`; and an arbitrary complex input matrix. No positivity, Hermiticity, or trace-normalization assumption is imposed on the input.
+
+**Duplicate and placement check:** source declaration inspection found the existing ten-stage composition theorem and the arbitrary-Kraus distinct-finite-index composition law, but no eleven-stage finite general-POVM composition theorem. The theorem is placed immediately after the referenced ten-stage theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, before the following marginal declarations and outside proof blocks and doc-comment gaps. Its proof first flattens the inner ten POVM channels, then composes the outermost channel using the arbitrary-Kraus two-family law. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation source commits `1ce3f8b478963b54a8fcf9f4cf86f07477fe7fc0` and `63d7931c44f32f45e11db8bc192f664cad53532d` are pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 10段階有限一般 POVM Lüders channel の合成・Kraus 平坦化則 (2026-12-28)
 
 Added `finiteGeneralPOVMLudersChannel_ten_stage_compose_eq_product_kraus` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It flattens ten successive finite general-POVM Lüders channels into one finite Kraus-sum channel indexed by the nested product of ten independent outcome types, preserving chronological operator order.
@@ -6,7 +18,7 @@ Added `finiteGeneralPOVMLudersChannel_ten_stage_compose_eq_product_kraus` to `CR
 
 **Duplicate and placement check:** source declaration inspection found the nine-stage POVM composition theorem and the arbitrary-Kraus two-stage distinct-finite-index composition law, but no ten-stage POVM composition theorem. The new theorem is placed immediately after the referenced nine-stage theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, before the following marginal declarations and outside proof blocks and doc-comment gaps. Its proof first flattens the inner nine POVM channels, then composes the outermost channel using the arbitrary-Kraus two-stage law. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation source commit `d828f08cd67fa71eeb26f0ddef41a92d0a63bee3` is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `773dc0a`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the ten-stage composition theorem. No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
