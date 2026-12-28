@@ -18853,7 +18853,44 @@ the channel definition and its trace/self-adjointness theorem, and
 outside all existing proof blocks. No existing definition or theorem
 statement was changed.
 
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit
+`8e325ee`: target module `CRPCRD.FiniteGeneralMixedInstrument`
+exited 0 with zero errors, and the full-repository build succeeded.
+This verifies source commit
+`639ad73e1c1d33ef88152f98e477b373589d21f3`. No `error/error.md`
+changes and no GitHub Actions were used.
+
+
+---
+
+## 有限 POVM Lüders channel の正半定値性とトレース保存の同時保証 (2026-12-28)
+
+Added `finiteGeneralPOVMLudersChannel_posSemidef_trace` to
+`CRPCRD/FiniteGeneralMixedInstrument.lean`. For every positive
+semidefinite complex input matrix, the general finite-POVM
+square-root-Kraus channel produces a positive semidefinite output
+and preserves the matrix trace. Unlike a density-state-only result,
+the input need not have trace one.
+
+**Assumptions:** finite outcome and coordinate types; a normalized
+finite POVM with positive effects, encoded by `FiniteGeneralPOVM`;
+and an arbitrary positive-semidefinite input matrix. No trace-one
+normalization is assumed.
+
+**Duplicate check:** exact-name search for
+`finiteGeneralPOVMLudersChannel_posSemidef_trace` returned no match.
+The module already has positivity preservation for the abstract
+finite projective Kraus-sum channel and trace preservation for the
+general-POVM channel on arbitrary matrices, but no single general-POVM
+theorem recording both properties on the positive cone. The new result
+instantiates the abstract congruence-sum positivity theorem with the
+POVM square-root Kraus family and pairs it with the general channel's
+trace-preservation theorem. It is appended inside `namespace CRPCRD`
+and the existing `noncomputable section`, after all referenced
+declarations and outside existing proof blocks. No existing
+definition or theorem statement was changed.
+
 **UNVERIFIED:** source commit
-`639ad73e1c1d33ef88152f98e477b373589d21f3` is pushed to `main`.
+`091f988d5cfc1ebb0e428768664b3431afee3964` is pushed to `main`.
 Muse Lean 4.19.0 target-module and full-repository builds are pending.
 No `error/error.md` changes and no GitHub Actions were used.
