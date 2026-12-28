@@ -7003,7 +7003,7 @@ theorem finiteGeneralMixedOutcomeProbability_ten_stage_tenth_outcome_marginal
       finiteGeneralPOVMKraus S p) *
       finiteGeneralPOVMKraus T q) *
       finiteGeneralPOVMKraus U r) *
-      finiteGeneralPOVMKraus V s);
+      finiteGeneralPOVMKraus V s));
     (∑ t,
       (Matrix.trace
         ((A * finiteGeneralPOVMKraus W t) * ρ.matrix *
@@ -7015,7 +7015,7 @@ theorem finiteGeneralMixedOutcomeProbability_ten_stage_tenth_outcome_marginal
               (finiteGeneralPOVMKraus W t)ᴴ) *
           Aᴴ)).re := by
   classical
-  let A := (((((((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p) * finiteGeneralPOVMKraus T q) * finiteGeneralPOVMKraus U r) * finiteGeneralPOVMKraus V s)
+  let A := (((((((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus S p) * finiteGeneralPOVMKraus T q) * finiteGeneralPOVMKraus U r) * finiteGeneralPOVMKraus V s))
   calc
     (∑ t,
       (Matrix.trace
