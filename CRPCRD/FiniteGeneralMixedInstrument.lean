@@ -1324,6 +1324,40 @@ theorem finiteGeneralPOVMLudersChannel_posSemidef_trace
       M A A).2
 
 
+/-- Sequential composition law for two finite general-POVM Lüders
+channels with independent outcome spaces. The composite channel is
+the finite Kraus-sum channel whose ordered Kraus operators are the
+products of the two POVM square-root operators. The product operators
+need not themselves be positive or self-adjoint.
+
+**Assumptions:** finite coordinate and outcome types; two normalized
+finite POVMs with positive effects, encoded by
+`FiniteGeneralPOVM`; and an arbitrary complex input matrix. No
+positivity, Hermiticity, or trace-normalization assumption is imposed
+on the input. -/
+theorem finiteGeneralPOVMLudersChannel_compose_eq_product_kraus
+    {lam : Type*} [Fintype lam] [DecidableEq lam]
+    (M : FiniteGeneralPOVM ι κ) (N : FiniteGeneralPOVM ι lam)
+    (A : Matrix ι ι ℂ) :
+    finiteGeneralPOVMLudersChannel M
+        (finiteGeneralPOVMLudersChannel N A) =
+      finiteProjectiveLudersChannel
+        (fun kl : κ × lam =>
+          finiteGeneralPOVMKraus M kl.1 *
+            finiteGeneralPOVMKraus N kl.2) A := by
+  change finiteProjectiveLudersChannel
+      (finiteGeneralPOVMKraus M)
+      (finiteProjectiveLudersChannel
+        (finiteGeneralPOVMKraus N) A) =
+    finiteProjectiveLudersChannel
+      (fun kl : κ × lam =>
+        finiteGeneralPOVMKraus M kl.1 *
+          finiteGeneralPOVMKraus N kl.2) A
+  exact finiteProjectiveLudersChannel_compose_eq_product_family_distinct_indices
+    (P := finiteGeneralPOVMKraus M)
+    (Q := finiteGeneralPOVMKraus N) (A := A)
+
+
 
 end
 
