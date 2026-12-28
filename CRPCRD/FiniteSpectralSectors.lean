@@ -2015,12 +2015,12 @@ theorem finiteModeCouplingImplicitMidpointResolventMap_injective
       (τ / 2) * (∑ j, V i j * (y j - z j)) =
           ∑ j, (τ / 2) * (V i j * (y j - z j)) := by
             rw [Finset.mul_sum]
-      _ = τ * (∑ j, V i j * ((y j - z j) / 2)) := by
-            rw [Finset.mul_sum]
-            apply congrArg
+      _ = ∑ j, τ * (V i j * ((y j - z j) / 2)) := by
             apply Finset.sum_congr rfl
             intro j hj
             ring
+      _ = τ * (∑ j, V i j * ((y j - z j) / 2)) := by
+            rw [Finset.mul_sum]
   have hstep : ∀ i,
       (y i - z i) - (0 : ℝ) =
         τ * finiteModeCoupling V
