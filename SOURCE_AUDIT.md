@@ -18666,8 +18666,57 @@ after the referenced bilinear identity and resolvent results, and
 outside all existing proof blocks. No existing definition or
 theorem statement was changed.
 
-**UNVERIFIED:** corrected source commit
-`c4c5df9a421271d73885dec79d579ec3bf415ba9` is pushed to
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed source
+commit `ed790191fd16447e123cbab7c13e83cf3d63baf7`: target module
+`CRPCRD.FiniteGraphSchrodingerPropagation` exited 0 with zero
+errors, and the full-repository build succeeded. This verifies
+`finiteWeightedGraphP123Schrodinger_resolvent_two_graph_pairing`.
+No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限 weighted-graph Schrödinger resolvent の辺結合摂動を含む L∞ 安定性 (2026-12-28)
+
+Added
+`finiteWeightedGraphP123Schrodinger_resolvent_joint_edge_linf_stability`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. This extends
+the existing joint source/potential L∞ stability estimate to two
+independently varying weighted graphs. The residual now includes
+the action of the edge-Laplacian difference on the reference
+solution, so source, on-site potential, and edge-coupling
+perturbations are controlled simultaneously.
+
+**Assumptions:** explicit finite vertex type `Fin n`; two
+`FiniteWeightedGraphP123 n` structures with symmetric nonnegative
+edge couplings; a real shift c; `μ > 0` and
+`μ ≤ c + G.potential i` at every vertex for the first graph;
+candidate solutions x and y satisfying their respective
+coordinatewise resolvent equations; and a pointwise bound M on
+`|(f-g) + (W.potential-G.potential)*y +
+(L_W y-L_G y)|`. No equality of edge weights, connectedness, or
+positive lower bound on individual edge weights is required.
+The estimate is conditional on the supplied solutions and makes
+no existence or invertibility claim.
+
+**Duplicate check:** exact-name search for
+`finiteWeightedGraphP123Schrodinger_resolvent_joint_edge_linf_stability`
+returned no match. Semantic searches for edge-perturbation
+Schrödinger resolvent L∞ stability found no existing result.
+The existing
+`finiteWeightedGraphP123Schrodinger_resolvent_joint_linf_stability`
+requires identical edge weights; the new theorem removes that
+restriction by including the explicit Laplacian-difference
+residual. It reduces the result to the existing source L∞
+stability theorem for the first graph after rewriting the second
+solution as a first-graph resolvent with the full perturbation
+residual. It is placed inside `namespace CRPCRD`, after the
+referenced source-L∞ theorem and outside all proof blocks.
+All finite types and assumptions are explicit. No existing
+definition or theorem statement was changed.
+
+**UNVERIFIED:** source commit
+`3f5ea02e88deaddb440a3351c8098bf2d411f6c5` is pushed to
 `main`. Muse Lean 4.19.0 target-module and full-repository builds
 are pending. No `error/error.md` changes and no GitHub Actions
 were used.
