@@ -10066,6 +10066,18 @@ additivity, this law applies to arbitrary overlapping outcome events.
 finite general POVM with positive effects; and arbitrary finite events
 S and T. No disjointness, state, probability, commutativity,
 invertibility, or full-rank assumption is required. -/
+theorem finiteGeneralPOVM_eventEffect_inclusion_exclusion
+    (M : FiniteGeneralPOVM ι κ)
+    (S T : Finset κ) :
+    (∑ k in S ∪ T, M.effects k) +
+        (∑ k in S ∩ T, M.effects k) =
+      (∑ k in S, M.effects k) +
+        (∑ k in T, M.effects k) := by
+  classical
+  simpa using
+    (Finset.sum_union_inter (f := M.effects))
+
+
 /-- For nested finite outcome events, the difference of their
 coarse-grained effects is exactly the effect of the set-theoretic
 difference. This gives an operator identity underlying the
@@ -10100,18 +10112,6 @@ theorem finiteGeneralPOVM_eventEffect_sdiff_eq
       _ = ∑ k in T, M.effects k := by rw [hunion]
   rw [← hsum]
   abel
-
-
-theorem finiteGeneralPOVM_eventEffect_inclusion_exclusion
-    (M : FiniteGeneralPOVM ι κ)
-    (S T : Finset κ) :
-    (∑ k in S ∪ T, M.effects k) +
-        (∑ k in S ∩ T, M.effects k) =
-      (∑ k in S, M.effects k) +
-        (∑ k in T, M.effects k) := by
-  classical
-  simpa using
-    (Finset.sum_union_inter (f := M.effects))
 
 
 /-- The probabilities of a finite outcome event and its complement
