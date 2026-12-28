@@ -20758,7 +20758,17 @@ results, outside existing proof blocks and doc-comment gaps. The
 previous duplicate declaration and its doc comment were removed.
 No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source implementation is pushed to `main` in commit
-`aa190342e5db8fea03112c3260ead68b02810e0f`. Muse Lean 4.19.0
-target-module and full-repository builds are pending. No
-`error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `7b9606a`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the finite-event conditional-state reconstruction law. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM の互いに素な2イベントに対する条件付き状態の混合則 (2026-12-28)
+
+Added `finiteGeneralEventConditionalDensity_disjoint_union` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For disjoint finite outcome events S and T, the conditional state associated with their union, weighted by the union probability, equals the sum of the two event-conditional states weighted by their respective event probabilities. This is the finite coarse-grained conditional-ensemble composition law.
+
+**Assumptions:** finite coordinate and outcome types; one normalized finite POVM with positive effects; an arbitrary finite density input; disjoint finite events; and strictly positive probability for each event. No commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact-name search in `exiard-creator/CRP-CRD` found no declaration. The proof combines the already-defined finite-event conditional reconstruction theorem with finite-sum additivity over disjoint events. It is placed immediately after that referenced theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
