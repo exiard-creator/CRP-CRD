@@ -18546,4 +18546,17 @@ Added `finiteStochasticEvolutionNonautonomousIterate_l1_variable_contraction_per
 
 **Duplicate check:** exact-name search and semantic searches for a finite nonautonomous L¹ stability theorem with arbitrary time-dependent columnwise discrepancy bounds returned no match. The existing damped perturbation theorem yields the same estimate with a recursive weighted-error term; the newly verified finite-sum lemma bounds that term by the sum of the individual δ r. This theorem combines those results into an explicit variable-error finite-horizon bound, not a mere restatement of the uniform-ε corollary. It is appended inside `namespace CRPCRD.Omnidirectional`, after both referenced theorems and outside all proof blocks. All finite types and hypotheses are explicit. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source commit `6fdbd02f5f491341593ec8e253edc7e3532ac3a0` is pushed to `main`. Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed audit commit `e8df77120a91254f3b159b55e8c27ff1e095a1e9`: target module `CRPCRD.FiniteStochasticEvolution` exited 0 with zero errors, and the full-repository build succeeded. This verifies source commit `6fdbd02f5f491341593ec8e253edc7e3532ac3a0`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 非自律有限確率発展の区間分割に沿った forward/backward 随伴ペアリング (2026-12-28)
+
+Added `finiteStochasticEvolutionNonautonomousIterate_split_adjoint_pairing` to `CRPCRD/FiniteStochasticEvolution.lean`. It expresses the terminal-observable pairing after a concatenated horizon m + l directly as the pairing of the state at the intermediate time m with the backward adjoint propagated through the shifted second segment. This makes the order reversal of the adjoint explicit at the segment boundary.
+
+**Assumptions:** one fixed finite state space; a sequence of finite nonnegative column-stochastic kernels; an arbitrary initial finite probability state; an arbitrary real terminal observable; and finite horizons m and l. No invariant state, reversibility, irreducibility, or time-homogeneity is assumed.
+
+**Duplicate check:** exact-name search returned no match. The module contains the full-horizon forward/backward adjoint pairing and separate forward and backward-adjoint split laws, but no theorem stating their combined intermediate-time pairing identity. The result composes those two existing structural laws; it is not an additional estimate or a restatement of the unsplit pairing. It is appended inside `namespace CRPCRD.Omnidirectional`, after both referenced theorems and outside all proof blocks. All finite types and assumptions are explicit. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source commit `1a839e8e98f353f14c1e1b8cd5db212973e565c2` is pushed to `main`. Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
