@@ -10714,9 +10714,9 @@ is the trace pairing of an arbitrary input matrix with the composed
 ten-stage Heisenberg-picture event effect. This extends the
 corresponding nine-stage trace-duality identity.
 
-**Assumptions:** finite coordinate type and nine finite outcome
-types; nine normalized finite general POVMs with positive effects;
-arbitrary finite event subsets at all nine stages; and an arbitrary
+**Assumptions:** finite coordinate type and ten finite outcome
+types; ten normalized finite general POVMs with positive effects;
+arbitrary finite event subsets at all ten stages; and an arbitrary
 complex matrix input. No positivity, Hermiticity, trace normalization,
 positive event probability, commutativity, invertibility, or full-rank
 assumption is imposed. All finite-type instances are explicit because
