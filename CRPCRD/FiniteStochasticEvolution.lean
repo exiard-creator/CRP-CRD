@@ -4915,7 +4915,12 @@ theorem finiteStochasticEvolutionNonautonomousIterate_l1_uniform_contraction_per
                   q (fun _ => ε) k ≤
               1 * ((k : ℝ) * ε) :=
           mul_le_mul (hq_le_one k) ih (herror_nonneg k) (by norm_num)
-        nlinarith
+        calc
+          _ ≤ 1 * ((k : ℝ) * ε) + ε :=
+            add_le_add_right hmul ε
+          _ = ((k + 1 : ℕ) : ℝ) * ε := by
+            push_cast
+            ring
   have hmain :=
     finiteStochasticEvolutionNonautonomousIterate_l1_contraction_damped_perturbation_bound
       K L q (fun _ => ε) hq_nonneg hq_le_one
