@@ -21220,4 +21220,4 @@ Added `finiteGeneralSelectiveMatrix_eight_stage_finite_event_compose` to `CRPCRD
 
 **Duplicate and placement check:** exact-name inspection found no existing declaration. The theorem is appended inside `namespace CRPCRD` and the existing `noncomputable section`, after all referenced declarations and outside proof blocks and doc-comment gaps. The proof distributes each finite matrix sum stage by stage while preserving chronological Kraus-product order. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation source is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**UNVERIFIED:** implementation source is pushed to `main` in commit `b1944bec55f5307156ae878167e9ef108e576c87`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
