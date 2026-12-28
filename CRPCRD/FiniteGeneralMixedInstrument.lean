@@ -1524,6 +1524,65 @@ theorem finiteGeneralPOVMLudersChannel_output_commutes_with_kraus_of_commuting_i
             rw [Matrix.sum_mul]
 
 
+/-- The finite general-POVM Lüders channel is a bimodule map over
+the common commutant of its square-root Kraus family: left and right
+multiplication by operators commuting with every Kraus operator can
+be moved outside the channel.
+
+**Assumptions:** finite coordinate and outcome types; a normalized
+finite POVM with positive effects, encoded by `FiniteGeneralPOVM`;
+arbitrary complex matrices A, L, and R; and the explicit commutation
+relations of L and R with every square-root Kraus operator. No
+positivity, Hermiticity, invertibility, or unitarity assumption is
+imposed on A, L, or R.
+-/
+theorem finiteGeneralPOVMLudersChannel_bimodule_of_commuting_factors
+    (M : FiniteGeneralPOVM ι κ)
+    (A L R : Matrix ι ι ℂ)
+    (hleft : ∀ i,
+      finiteGeneralPOVMKraus M i * L =
+        L * finiteGeneralPOVMKraus M i)
+    (hright : ∀ i,
+      finiteGeneralPOVMKraus M i * R =
+        R * finiteGeneralPOVMKraus M i) :
+    finiteGeneralPOVMLudersChannel M (L * A * R) =
+      L * finiteGeneralPOVMLudersChannel M A * R := by
+  classical
+  have hself (i : κ) :
+      (finiteGeneralPOVMKraus M i)ᴴ =
+        finiteGeneralPOVMKraus M i := by
+    simp only [finiteGeneralPOVMKraus]
+    exact (M.effects_positive i).posSemidef_sqrt.isHermitian.eq
+  change
+    (∑ i, finiteGeneralPOVMKraus M i *
+      (L * A * R) * (finiteGeneralPOVMKraus M i)ᴴ) =
+    L * (∑ i, finiteGeneralPOVMKraus M i * A *
+      (finiteGeneralPOVMKraus M i)ᴴ) * R
+  simp_rw [hself]
+  calc
+    (∑ i, finiteGeneralPOVMKraus M i *
+      (L * A * R) * finiteGeneralPOVMKraus M i) =
+    ∑ i, L * (finiteGeneralPOVMKraus M i * A *
+      finiteGeneralPOVMKraus M i) * R := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        calc
+          finiteGeneralPOVMKraus M i *
+              (L * A * R) * finiteGeneralPOVMKraus M i =
+            (finiteGeneralPOVMKraus M i * L) * A *
+              (R * finiteGeneralPOVMKraus M i) := by
+                simp [Matrix.mul_assoc]
+          _ = (L * finiteGeneralPOVMKraus M i) * A *
+              (finiteGeneralPOVMKraus M i * R) := by
+                rw [hleft i, (hright i).symm]
+          _ = L * (finiteGeneralPOVMKraus M i * A *
+              finiteGeneralPOVMKraus M i) * R := by
+                simp [Matrix.mul_assoc]
+    _ = L * (∑ i, finiteGeneralPOVMKraus M i * A *
+        finiteGeneralPOVMKraus M i) * R := by
+          rw [Matrix.mul_sum, Matrix.sum_mul]
+
+
 
 end
 
