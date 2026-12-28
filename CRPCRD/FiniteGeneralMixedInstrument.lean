@@ -1706,6 +1706,79 @@ finite density input. No conditional-state normalization,
 positive-probability, commutation, invertibility, or full-rank
 assumption is imposed.
 -/
+/-- Seven successive finite general-POVM Lüders channels with
+independent finite outcome spaces flatten to one finite Kraus-sum
+channel. The composite Kraus family is indexed by the nested product
+of all seven outcome types, preserving chronological operator order.
+
+**Assumptions:** finite coordinate and seven finite outcome types;
+seven normalized finite POVMs with positive effects, encoded by
+`FiniteGeneralPOVM`; and an arbitrary complex input matrix. No
+positivity, Hermiticity, or trace-normalization assumption is imposed
+on the input. -/
+theorem finiteGeneralPOVMLudersChannel_seven_stage_compose_eq_product_kraus
+    {lam nu xi omega tau upsilon : Type*}
+    [Fintype lam] [DecidableEq lam]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    [Fintype omega] [DecidableEq omega]
+    [Fintype tau] [DecidableEq tau]
+    [Fintype upsilon] [DecidableEq upsilon]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι nu)
+    (Q : FiniteGeneralPOVM ι xi)
+    (R : FiniteGeneralPOVM ι omega)
+    (S : FiniteGeneralPOVM ι tau)
+    (T : FiniteGeneralPOVM ι upsilon)
+    (A : Matrix ι ι ℂ) :
+    finiteGeneralPOVMLudersChannel M
+        (finiteGeneralPOVMLudersChannel N
+          (finiteGeneralPOVMLudersChannel P
+            (finiteGeneralPOVMLudersChannel Q
+              (finiteGeneralPOVMLudersChannel R
+                (finiteGeneralPOVMLudersChannel S
+                  (finiteGeneralPOVMLudersChannel T A)))))) =
+      finiteProjectiveLudersChannel
+        (fun k_lnopqrs :
+            κ × (lam × (nu × (xi × (omega × (tau × upsilon)))) ) =>
+          finiteGeneralPOVMKraus M k_lnopqrs.1 *
+            (finiteGeneralPOVMKraus N k_lnopqrs.2.1 *
+              (finiteGeneralPOVMKraus P k_lnopqrs.2.2.1 *
+                (finiteGeneralPOVMKraus Q k_lnopqrs.2.2.2.1 *
+                  (finiteGeneralPOVMKraus R k_lnopqrs.2.2.2.2.1 *
+                    (finiteGeneralPOVMKraus S k_lnopqrs.2.2.2.2.2.1 *
+                      finiteGeneralPOVMKraus T k_lnopqrs.2.2.2.2.2.2))))) A := by
+  change finiteProjectiveLudersChannel
+      (finiteGeneralPOVMKraus M)
+      (finiteProjectiveLudersChannel
+        (finiteGeneralPOVMKraus N)
+        (finiteProjectiveLudersChannel
+          (finiteGeneralPOVMKraus P)
+          (finiteProjectiveLudersChannel
+            (finiteGeneralPOVMKraus Q)
+            (finiteProjectiveLudersChannel
+              (finiteGeneralPOVMKraus R)
+              (finiteProjectiveLudersChannel
+                (finiteGeneralPOVMKraus S)
+                (finiteProjectiveLudersChannel
+                  (finiteGeneralPOVMKraus T) A)))))) = _
+  rw [finiteGeneralPOVMLudersChannel_six_stage_compose_eq_product_kraus
+    (M := N) (N := P) (P := Q) (Q := R) (R := S) (S := T)
+    (A := A)]
+  exact finiteProjectiveLudersChannel_compose_eq_product_family_distinct_indices
+    (P := finiteGeneralPOVMKraus M)
+    (Q := fun l_nopqrs :
+        lam × (nu × (xi × (omega × (tau × upsilon)))) =>
+      finiteGeneralPOVMKraus N l_nopqrs.1 *
+        (finiteGeneralPOVMKraus P l_nopqrs.2.1 *
+          (finiteGeneralPOVMKraus Q l_nopqrs.2.2.1 *
+            (finiteGeneralPOVMKraus R l_nopqrs.2.2.2.1 *
+              (finiteGeneralPOVMKraus S l_nopqrs.2.2.2.2.1 *
+                finiteGeneralPOVMKraus T l_nopqrs.2.2.2.2.2))))
+    (A := A)
+
+
 theorem finiteGeneralSelectiveMatrix_six_stage_last_outcome_marginal
     {lam nu xi omega tau : Type*}
     [Fintype lam] [DecidableEq lam]
