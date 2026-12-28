@@ -246,4 +246,42 @@ theorem finiteTetrahedronBoundaryCurvature_eq_zero
     hA a d, hA d b, hA b d, hA d c]
 
 
+
+/-- Finite discrete Poincaré lemma for real link connections on the
+complete graph: an antisymmetric connection has zero triangular
+curvature on every triple exactly when it is a pure vertex-gauge
+difference.
+
+The forward direction fixes one base vertex and reconstructs the
+vertex potential from its outgoing links. The reverse direction is
+the telescoping of a potential difference around each triangle.
+
+**Assumptions:** a finite nonempty vertex type, an antisymmetric
+real link assignment, and vanishing oriented triangular curvature
+for every ordered triple. The result concerns the complete graph
+on the finite vertex set; it does not assert exactness on an
+arbitrary graph with nontrivial cycles. -/
+theorem finiteTriangleCurvature_eq_zero_iff_isPureGauge
+    {V : Type*} [Fintype V] [Nonempty V]
+    (A : V → V → ℝ)
+    (hanti : ∀ x y, A y x = - A x y) :
+    (∀ x y z, finiteTriangleCurvature A x y z = 0) ↔
+      ∃ θ : V → ℝ, ∀ x y, A x y = θ y - θ x := by
+  constructor
+  · intro hflat
+    classical
+    let o : V := Classical.choice (inferInstance : Nonempty V)
+    refine ⟨fun x => A o x, ?_⟩
+    intro x y
+    have h := hflat o x y
+    have hrev := hanti y o
+    unfold finiteTriangleCurvature at h
+    dsimp
+    linarith
+  · rintro ⟨θ, hθ⟩ x y z
+    unfold finiteTriangleCurvature
+    rw [hθ x y, hθ y z, hθ z x]
+    ring
+
+
 end CRPCRD
