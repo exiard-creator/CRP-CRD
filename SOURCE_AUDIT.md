@@ -21376,3 +21376,15 @@ Added `finiteGeneralSelectiveMatrix_eleven_stage_finite_event_compose` to `CRPCR
 **Duplicate and placement check:** exact-name inspection found no existing declaration. The theorem is placed inside `namespace CRPCRD` and the existing `noncomputable section`, immediately after the ten-stage finite-event composition theorem and before that section closes, outside proof blocks and doc-comment gaps. The proof distributes each finite matrix sum stage by stage and uses the adjoint-of-product identity at the terminal branch. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
+## 有限一般POVMの11段階イベント選択出力とHeisenberg効果のトレース双対性 (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_eleven_stage_finite_event_effect_trace_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It extends the ten-stage arbitrary-matrix trace-duality identity to eleven sequential finite general-POVM instruments: the trace of the eleven-stage finite-event selective Kraus output equals the trace pairing of the arbitrary input matrix with the eleven-stage Heisenberg event effect. This gives the trace-duality counterpart to the eleven-stage finite-event composition law.
+
+**Assumptions:** finite coordinate type and eleven finite outcome types; eleven normalized finite general POVMs with positive effects; arbitrary finite event subsets at all eleven stages; and an arbitrary complex matrix input. No positivity, Hermiticity, trace normalization, positive event probability, commutativity, invertibility, or full-rank assumption is imposed. All finite-type instances are explicit because the declaration is outside the ambient section.
+
+**Duplicate and placement check:** exact declaration-name inspection found no prior declaration. The theorem is placed inside `namespace CRPCRD`, after the ten-stage trace-duality theorem it extends and after all referenced declarations, outside proof blocks and doc-comment gaps. The proof distributes all eleven finite sums and applies cyclicity of trace to each terminal branch. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
