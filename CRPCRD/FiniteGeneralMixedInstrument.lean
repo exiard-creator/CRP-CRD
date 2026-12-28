@@ -8998,6 +8998,45 @@ finite POVM with positive effects; an arbitrary finite density input;
 and an arbitrary finite event. No commutation, invertibility,
 full-rank, or nonzero-event-probability assumption is imposed.
 -/
+/-- The finite-event Kraus map is trace-dual to its coarse-grained
+POVM effect for every complex input matrix, not only normalized density
+states. This is the finite-event Heisenberg-picture Born identity.
+
+**Assumptions:** finite coordinate and outcome types; one normalized
+finite POVM with positive effects, encoded by `FiniteGeneralPOVM`;
+an arbitrary finite event `S : Finset κ`; and an arbitrary complex
+matrix input. No positivity, Hermiticity, trace normalization,
+commutativity, invertibility, full-rank, or positive-event-probability
+assumption is imposed.
+-/
+theorem finiteGeneralEventSelectiveMatrix_trace_eq_effect_arbitrary_matrix
+    (M : FiniteGeneralPOVM ι κ)
+    (S : Finset κ)
+    (A : Matrix ι ι ℂ) :
+    Matrix.trace
+      (∑ k in S,
+        finiteGeneralPOVMKraus M k * A *
+          (finiteGeneralPOVMKraus M k)ᴴ) =
+      Matrix.trace (A * (∑ k in S, M.effects k)) := by
+  classical
+  rw [Matrix.trace_sum]
+  apply Finset.sum_congr rfl
+  intro k hk
+  calc
+    Matrix.trace
+        (finiteGeneralPOVMKraus M k * A *
+          (finiteGeneralPOVMKraus M k)ᴴ) =
+      Matrix.trace
+        (A *
+          ((finiteGeneralPOVMKraus M k)ᴴ *
+            finiteGeneralPOVMKraus M k)) := by
+              rw [Matrix.trace_mul_cycle, Matrix.trace_mul_comm]
+    _ = Matrix.trace (A * M.effects k) := by
+          simp only [finiteGeneralPOVMKraus]
+          rw [(M.effects_positive k).posSemidef_sqrt.isHermitian.eq,
+            (M.effects_positive k).sqrt_mul_self]
+
+
 theorem finiteGeneralEventSelectiveMatrix_compl_sum_eq_nonselective
     (M : FiniteGeneralPOVM ι κ)
     (S : Finset κ)
