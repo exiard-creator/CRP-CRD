@@ -4339,7 +4339,7 @@ theorem finiteStochasticKernelDetailedBalance_backward_l2_iterate_dissipation_id
           (finiteStochasticKernelBackwardIterate K (r + 1) f j) ^ 2) := by
   induction m with
   | zero =>
-      simp
+      simp [finiteStochasticKernelBackwardIterate]
   | succ m ih =>
       have hstep :
           (∑ i, π i *
