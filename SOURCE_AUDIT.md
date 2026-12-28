@@ -1,3 +1,15 @@
+## 有限一般 POVM 五段階逐次測定の第二結果スカラー確率周辺化 (2026-12-28)
+
+Added `finiteGeneralMixedOutcomeProbability_five_stage_second_outcome_marginal` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. Summing the five-stage joint Born probabilities over the second measurement outcome equals the trace probability obtained by retaining the first, third, fourth, and fifth selected outcomes while inserting the second measurement's nonselective Kraus channel between the surrounding selected operations. This is the scalar-probability counterpart of the existing five-stage second-outcome selective-matrix marginal.
+
+**Assumptions:** finite coordinate and outcome types; five normalized finite POVMs with positive effects; and an arbitrary finite density input. No commutation, invertibility, full-rank, conditional-state normalization, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** exact-name GitHub code search returned no result. The module already contained the five-stage second-outcome selective-matrix marginal and the four-stage scalar second-outcome marginal, but no five-stage scalar counterpart. The theorem is placed after the referenced five-stage matrix marginal, inside `namespace CRPCRD` and the existing `noncomputable section`, outside all proof blocks and doc-comment gaps. Its proof moves the finite sum through matrix trace and complex real part, then applies the matrix marginal theorem. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation source commit `cf71e4b6269c89f1934da6786c2b0c19448f9e52` is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 9段階有限一般 POVM Lüders channel の合成・Kraus 平坦化則 (2026-12-28)
 
 Added `finiteGeneralPOVMLudersChannel_nine_stage_compose_eq_product_kraus` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It flattens nine successive finite general-POVM Lüders channels into one finite Kraus-sum channel indexed by the nested product of nine independent outcome types, preserving chronological operator order.
