@@ -18613,7 +18613,61 @@ Added `finiteStochasticEvolutionNonautonomousIterate_l1_geometric_convergence_to
 連続時間発展や論文の一般・連続主張を証明したものではない。
 既存の定義・定理文は変更していない。
 
-**UNVERIFIED:** 最終ソース commit
-`174c5ae60fa7a775dd92b64e72a9a6eb756a0eb3` を `main` に push 済み。
-MuseによるLean 4.19.0対象モジュール・全体ビルド確認待ち。
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed that corrected source commit
+`b550c5a55775281c9f55a1f4dc118fcc8bfa6915` builds successfully:
+target module `CRPCRD.FiniteSpectralSectors` exited 0 with zero errors,
+and the full-repository build succeeded. This verifies
+`finiteModeCoupling_implicitMidpoint_existsUnique` and its supporting
+resolvent declarations. No `error/error.md` changes and no GitHub
+Actions were used.
 `error/error.md` は変更していない。GitHub Actionsも使用していない。
+
+
+---
+
+## 有限 weighted-graph Schrödinger resolvent の二グラフ摂動 Green pairing 恒等式 (2026-12-28)
+
+Added
+`finiteWeightedGraphP123Schrodinger_resolvent_two_graph_pairing`
+to `CRPCRD/FiniteGraphSchrodingerPropagation.lean`. This extends
+the existing resolvent cross-pairing identities from identical edge
+couplings to two independently varying finite weighted graphs. The
+difference between the source-solution pairings is exactly the sum
+of (i) the scalar-shift and on-site-potential discrepancy paired
+against the pointwise product of the two solutions, and (ii) the
+edge-coupling discrepancy paired against the product of the two
+endpoint differences. Thus it accounts for simultaneous diagonal
+and off-diagonal operator perturbations in one exact identity.
+
+**Assumptions:** an explicit finite vertex type `Fin n); two
+`FiniteWeightedGraphP123 n` structures, each carrying symmetric
+nonnegative edge couplings and a real on-site potential; arbitrary
+real shifts, sources, and candidate solution vectors; and the two
+coordinatewise resolvent equations displayed in the theorem.
+No equality of edge weights, equality of potentials, positivity of
+solutions or sources, connectedness, coercivity, invertibility, or
+existence premise is added beyond the candidate solutions.
+
+**Duplicate check:** exact-name search for
+`finiteWeightedGraphP123Schrodinger_resolvent_two_graph_pairing`
+returned no match. Semantic searches for different-edge-weight
+resolvent reciprocity and two-graph Laplacian bilinear polarization
+returned no theorem with the combined edge- and diagonal-perturbation
+identity. Existing declarations
+`finiteWeightedGraphP123Schrodinger_resolvent_two_potential_pairing`
+and
+`finiteWeightedGraphP123Schrodinger_resolvent_two_potential_shift_pairing`
+require identical edge weights; the new result removes that
+restriction and includes the explicit edge-difference correction.
+The proof combines the existing finite symmetric bilinear
+Dirichlet-form identity for each graph with the two displayed
+resolvent equations. It is appended inside `namespace CRPCRD`,
+after the referenced bilinear identity and resolvent results, and
+outside all existing proof blocks. No existing definition or
+theorem statement was changed.
+
+**UNVERIFIED:** source commit
+`60c225c5b3881fe27602619de2dd534c86f7b851` is pushed to
+`main`. Muse Lean 4.19.0 target-module and full-repository builds
+are pending. No `error/error.md` changes and no GitHub Actions
+were used.
