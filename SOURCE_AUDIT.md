@@ -20784,4 +20784,17 @@ Added `finiteGeneralEventConditionalDensity_finite_disjoint_union` to `CRPCRD/Fi
 
 **Duplicate and placement check:** exact-name inspection found no declaration in the target source, and source search found no corresponding finite-family conditional-state union theorem. The proof uses the finite disjoint-union sum identity and the already-established event conditional reconstruction theorem. It is placed after all referenced declarations, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
+**VERIFIED (Muse result, 2026-12-28):** Muse confirmed commit `77f8e46`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the finite pairwise-disjoint event-family conditional-state mixture law. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM の2分割イベントに対する非選択出力の条件付き状態再構成則 (2026-12-28)
+
+Added `finiteGeneralEventConditionalDensity_partition_reconstruct_nonselective` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. If two finite outcome events are disjoint and cover the full outcome type, the nonselective post-measurement matrix is the sum of their conditional density matrices weighted by their respective event probabilities. This gives a complete two-cell ensemble decomposition while retaining the disturbance of the measurement channel.
+
+**Assumptions:** finite coordinate and outcome types; one normalized finite POVM with positive effects; an arbitrary finite density input; disjoint events whose union is `Finset.univ`; and strictly positive probability for each event. No commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact declaration-name inspection found no implementation. The proof combines the existing finite-event conditional reconstruction identities with finite-sum additivity over the disjoint partition. It is placed after all referenced event and nonselective declarations, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
 **UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
