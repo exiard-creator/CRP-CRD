@@ -6364,10 +6364,20 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_two_graph_pairing
         (∑ i, y i * (c * x i + G.potential i * x i)) +
           ∑ i, y i *
             finiteWeightedGraphP123LaplacianAction G x i := by
-    rw [Finset.sum_add_distrib]
-    apply Finset.sum_congr rfl
-    intro i hi
-    ring
+    calc
+      (∑ i, y i *
+          (c * x i +
+            (G.potential i * x i +
+              finiteWeightedGraphP123LaplacianAction G x i))) =
+        ∑ i, (y i * (c * x i + G.potential i * x i) +
+          y i * finiteWeightedGraphP123LaplacianAction G x i) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+      _ = (∑ i, y i * (c * x i + G.potential i * x i)) +
+          ∑ i, y i *
+            finiteWeightedGraphP123LaplacianAction G x i := by
+              rw [Finset.sum_add_distrib]
   have hright :
       (∑ i, x i *
         (d * y i +
@@ -6376,10 +6386,20 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_two_graph_pairing
         (∑ i, x i * (d * y i + W.potential i * y i)) +
           ∑ i, x i *
             finiteWeightedGraphP123LaplacianAction W y i := by
-    rw [Finset.sum_add_distrib]
-    apply Finset.sum_congr rfl
-    intro i hi
-    ring
+    calc
+      (∑ i, x i *
+          (d * y i +
+            (W.potential i * y i +
+              finiteWeightedGraphP123LaplacianAction W y i))) =
+        ∑ i, (x i * (d * y i + W.potential i * y i) +
+          x i * finiteWeightedGraphP123LaplacianAction W y i) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+      _ = (∑ i, x i * (d * y i + W.potential i * y i)) +
+          ∑ i, x i *
+            finiteWeightedGraphP123LaplacianAction W y i := by
+              rw [Finset.sum_add_distrib]
   have hoperator :
       (∑ i, y i *
         (c * x i +
