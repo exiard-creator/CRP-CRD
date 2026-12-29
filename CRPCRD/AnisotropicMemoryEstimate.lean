@@ -92,6 +92,8 @@ finite-horizon estimate; it does not construct a propagator.
 theorem anisotropicMemoryKernel_finite_accumulation_bound
     {A : Type*} [NormedRing A]
     (K : ℕ → A) (ε M C q : ℝ) (n : ℕ)
+    (hM : 0 ≤ M) (hC : 0 ≤ C)
+    (hq0 : 0 ≤ q) (hq1 : q < 1)
     (hK : ∀ k, ‖K k‖ ≤ |ε| ^ 2 * M * C ^ 2 * q ^ k) :
     (∑ k ∈ Finset.range n, ‖K k‖) ≤
       |ε| ^ 2 * M * C ^ 2 / (1 - q) := by
@@ -198,6 +200,7 @@ theorem anisotropicMemoryResponse_finite_weighted_bound
         (|ε| ^ 2 * M * C ^ 2) * q ^ k * b (n - 1 - k) := by
           apply Finset.sum_le_sum
           intro k hk
+          have hklt : k < n := Finset.mem_range.mp hk
           have hindex : n - 1 - k < n := by omega
           calc
             ‖K k * f (n - 1 - k)‖ ≤
@@ -205,7 +208,7 @@ theorem anisotropicMemoryResponse_finite_weighted_bound
             _ ≤ (|ε| ^ 2 * M * C ^ 2 * q ^ k) *
                   b (n - 1 - k) := by
                 exact mul_le_mul (hK k) (hf _ hindex)
-                  (norm_nonneg _) (hb _ hindex)
+                  (norm_nonneg _) (le_trans (norm_nonneg _) (hK k))
             _ = (|ε| ^ 2 * M * C ^ 2) * q ^ k *
                   b (n - 1 - k) := by ring
 
