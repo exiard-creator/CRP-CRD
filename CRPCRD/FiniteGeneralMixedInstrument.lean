@@ -10258,7 +10258,7 @@ theorem finiteGeneralMixedOutcomeProbability_four_stage_finite_event_chain_rule
           finiteGeneralMixedOutcomeProbability Q n
             (finiteGeneralEventConditionalDensity P T
               (finiteGeneralEventConditionalDensity N S
-                (finiteGeneralEventConditionalDensity M R ρ hp₁) hp₂) hp₃) := by
+                (finiteGeneralEventConditionalDensity M R ρ hp₁) hp₂) hp₃)) := by
   classical
   let ρ₁ := finiteGeneralEventConditionalDensity M R ρ hp₁
   let p₁ := ∑ k in R, finiteGeneralMixedOutcomeProbability M k ρ
@@ -10444,8 +10444,30 @@ theorem finiteGeneralMixedOutcomeProbability_four_stage_finite_event_chain_rule
             (∑ n in U,
               finiteGeneralMixedOutcomeProbability Q n
                 (finiteGeneralEventConditionalDensity P T
-                  (finiteGeneralEventConditionalDensity N S ρ₁ hp₂) hp₃)) := by
-          rw [hcompose]
+                  (finiteGeneralEventConditionalDensity N S ρ₁ hp₂) hp₃))) := by
+          congr 1
+          calc
+            _ = ∑ m in T, ∑ n in U, ∑ l in S, (Matrix.trace
+              (((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+                  finiteGeneralPOVMKraus N l) * ρ₁.matrix *
+                ((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+                  finiteGeneralPOVMKraus N l)ᴴ)).re := by
+                  rw [Finset.sum_comm]
+            _ = ∑ m in T, ∑ l in S, ∑ n in U, (Matrix.trace
+              (((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+                  finiteGeneralPOVMKraus N l) * ρ₁.matrix *
+                ((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+                  finiteGeneralPOVMKraus N l)ᴴ)).re := by
+                  apply Finset.sum_congr rfl
+                  intro m hm
+                  rw [Finset.sum_comm]
+            _ = ∑ l in S, ∑ m in T, ∑ n in U, (Matrix.trace
+              (((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+                  finiteGeneralPOVMKraus N l) * ρ₁.matrix *
+                ((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+                  finiteGeneralPOVMKraus N l)ᴴ)).re := by
+                  rw [Finset.sum_comm]
+            _ = _ := hcompose
     _ = (∑ k in R, finiteGeneralMixedOutcomeProbability M k ρ) *
           (∑ l in S,
             finiteGeneralMixedOutcomeProbability N l ρ₁) *
