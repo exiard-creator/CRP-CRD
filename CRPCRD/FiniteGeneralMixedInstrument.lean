@@ -12993,4 +12993,35 @@ theorem finiteGeneralMixedOutcomeProbability_finite_family_intersection_upper_bo
   intro k hk
   exact (Finset.mem_filter.mp hk).2 a ha
 
+
+/-! UNVERIFIED: exact complement formula for a finite pairwise-disjoint
+family of events; Muse validation pending. -/
+
+/-- For a finite pairwise-disjoint family of outcome events, the
+probability that none of the events occurs is exactly one minus the
+sum of their probabilities. This strengthens the general finite-family
+complement lower bound to equality when the events are pairwise
+disjoint, by combining finite disjoint additivity with normalization.
+
+**Assumptions:** finite coordinate, outcome, and event-index types;
+a normalized finite general POVM with positive effects; a finite
+density input; and pairwise-disjoint finite outcome events. No
+nonzero-probability, commutativity, invertibility, or full-rank
+assumption is required. -/
+theorem finiteGeneralMixedOutcomeProbability_finite_disjoint_family_complement_eq_one_sub_sum
+    {ι κ α : Type*}
+    [Fintype ι] [DecidableEq ι]
+    [Fintype κ] [DecidableEq κ]
+    [DecidableEq α]
+    (M : FiniteGeneralPOVM ι κ)
+    (F : Finset α) (E : α → Finset κ)
+    (ρ : FiniteGeneralDensityState ι)
+    (hdisj : ∀ a ∈ F, ∀ b ∈ F, a ≠ b → Disjoint (E a) (E b)) :
+    (∑ k in (F.biUnion E)ᶜ, finiteGeneralMixedOutcomeProbability M k ρ) =
+      1 - (∑ a in F, ∑ k in E a,
+        finiteGeneralMixedOutcomeProbability M k ρ) := by
+  rw [finiteGeneralMixedOutcomeProbability_compl]
+  rw [finiteGeneralMixedOutcomeProbability_finite_disjoint_union
+    (M := M) (F := F) (E := E) (ρ := ρ) hdisj]
+
 end CRPCRD
