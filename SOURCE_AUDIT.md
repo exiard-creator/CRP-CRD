@@ -21661,3 +21661,16 @@ Added `finiteGeneralMixedOutcomeProbability_finite_family_subadditivity` to `CRP
 
 **UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
 
+
+
+---
+
+## 有限イベント族の非発生確率に対する合併界下界 (2026-12-29)
+
+Added `finiteGeneralMixedOutcomeProbability_finite_family_complement_lower_bound` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It proves that the probability that none of a finite family of outcome events occurs is at least one minus the sum of the individual event probabilities. This is the complement-side finite union bound and allows arbitrary overlap among the events.
+
+**Assumptions:** finite coordinate, outcome, and event-index types; a normalized finite general POVM with positive effects; a finite density input; and an arbitrary finite family of finite outcome events. No pairwise-disjointness, positive-probability, commutativity, invertibility, or full-rank assumption is required.
+
+**Duplicate and placement check:** exact-name inspection found no prior declaration. The theorem is placed inside `namespace CRPCRD`, after `finiteGeneralMixedOutcomeProbability_finite_family_subadditivity` and `finiteGeneralMixedOutcomeProbability_compl`, both of which it uses, immediately before the namespace closes. It is outside proof blocks and doc-comment gaps. All finite type and decidable-equality instances are explicit. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
