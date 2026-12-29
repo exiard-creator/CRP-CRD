@@ -331,6 +331,20 @@ theorem finiteComplexRelationalDirichlet_commonScalar_scale
     _ = Complex.normSq θ *
           ((γ / 2) *
             (∑ i, ∑ j, W i j * Complex.normSq (ψ i - ψ j))) := by
+              have hsum :
+                  (∑ i, ∑ j,
+                      W i j * (Complex.normSq θ *
+                        Complex.normSq (ψ i - ψ j))) =
+                    Complex.normSq θ *
+                      ∑ i, ∑ j, W i j * Complex.normSq (ψ i - ψ j) := by
+                rw [Finset.mul_sum]
+                apply Finset.sum_congr rfl
+                intro i hi
+                rw [Finset.mul_sum]
+                apply Finset.sum_congr rfl
+                intro j hj
+                ring
+              rw [hsum]
               ring
 
 
