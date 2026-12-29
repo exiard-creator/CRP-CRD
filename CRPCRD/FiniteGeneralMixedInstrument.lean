@@ -10167,12 +10167,27 @@ theorem finiteGeneralMixedOutcomeProbability_three_stage_finite_event_chain_rule
               finiteGeneralPOVMKraus M k) * ρ.matrix *
             (((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
               finiteGeneralPOVMKraus M k)ᴴ))).re) =
-        p₁ * (∑ m in T, ∑ l in S,
+        (∑ l in S, ∑ m in T, ∑ k in R,
+          (Matrix.trace
+            (((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
+                finiteGeneralPOVMKraus M k) * ρ.matrix *
+              (((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
+                finiteGeneralPOVMKraus M k)ᴴ))).re) := by
+            apply Finset.sum_congr rfl
+            intro l hl
+            rw [Finset.sum_comm]
+    _ = ∑ m in T, ∑ l in S, ∑ k in R,
+          (Matrix.trace
+            (((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
+                finiteGeneralPOVMKraus M k) * ρ.matrix *
+              (((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
+                finiteGeneralPOVMKraus M k)ᴴ))).re := by
+            rw [Finset.sum_comm]
+    _ = p₁ * (∑ m in T, ∑ l in S,
           (Matrix.trace
             ((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
               ρ₁.matrix *
               (finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l)ᴴ)).re) := by
-            rw [Finset.sum_comm]
             exact hweighted.symm
     _ = p₁ * (p₂ *
           (∑ m in T,
