@@ -1810,6 +1810,53 @@ theorem finiteModeRetainedEnergy_heat_eq_iff_no_active_positive_mode
     · simpa [finiteModeCutoff, hi] using hzero i hi
     · simp [finiteModeCutoff, hi]
 
+/-- Strict decay of the retained finite spectral heat energy is
+equivalent to the presence of at least one initially active
+positive-eigenvalue mode inside the selected cutoff.
+
+**Assumptions:** a finite coordinate type, a decidable cutoff,
+strictly positive damping, strictly ordered times, and nonnegative
+spectral values. No condition is imposed on discarded modes. -/
+theorem finiteModeRetainedEnergy_heat_strict_iff_exists_active_positive_mode
+    {n : ℕ} (κ t₁ t₂ : ℝ) (eigenvalue f : Fin n → ℝ)
+    (P : Fin n → Prop) [DecidablePred P]
+    (hκ : 0 < κ) (ht : t₁ < t₂)
+    (heigenvalue : ∀ i, 0 ≤ eigenvalue i) :
+    finiteModeRetainedEnergy eigenvalue
+        (finiteModeHeatEvolution κ t₂ eigenvalue f) P <
+      finiteModeRetainedEnergy eigenvalue
+        (finiteModeHeatEvolution κ t₁ eigenvalue f) P ↔
+      ∃ i, P i ∧ 0 < eigenvalue i ∧ f i ≠ 0 := by
+  have hle :=
+    finiteModeRetainedEnergy_heat_antitone
+      κ t₁ t₂ eigenvalue f P (le_of_lt hκ) heigenvalue (le_of_lt ht)
+  have heq :=
+    finiteModeRetainedEnergy_heat_eq_iff_no_active_positive_mode
+      κ t₁ t₂ eigenvalue f P hκ ht heigenvalue
+  constructor
+  · intro hstrict
+    by_contra hnot
+    have hzero : ∀ i, P i → eigenvalue i = 0 ∨ f i = 0 := by
+      intro i hi
+      by_cases he : eigenvalue i = 0
+      · exact Or.inl he
+      · right
+        have hpos : 0 < eigenvalue i :=
+          lt_of_le_of_ne (heigenvalue i) (Ne.symm he)
+        by_contra hf
+        exact hnot ⟨i, hi, hpos, hf⟩
+    have hequal := heq.mpr hzero
+    linarith
+  · intro hactive
+    apply lt_of_le_of_ne hle
+    intro hequal
+    have hzero := heq.mp hequal
+    obtain ⟨i, hi, hpos, hf⟩ := hactive
+    rcases hzero i hi with hz | hfzero
+    · linarith
+    · exact hf hfzero
+
+
 /-- A two-sided exponential estimate for finite heat energy when the
 spectral values lie in a prescribed interval. The lower spectral bound
 controls the slowest possible decay from above, while the upper
