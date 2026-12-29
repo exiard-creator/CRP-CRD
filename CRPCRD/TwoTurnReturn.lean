@@ -100,8 +100,6 @@ theorem halfAngleLift_zero (J : SpinorComplexStructure)
     halfAngleLift J 0 ψ = ψ := by
   simp [halfAngleLift]
 
-/-- A 2π physical frame turn changes the lifted spinor's sign. -/
-
 /-- Every half-angle spinor action is invertible, with the action at
 negative physical angle giving both a left and a right inverse.
 The only structural assumption is the declared real-linear complex
@@ -113,11 +111,12 @@ theorem halfAngleLift_inverse (J : SpinorComplexStructure)
   constructor
   · have h := halfAngleLift_add J (-θ) θ ψ
     rw [show -θ + θ = 0 by ring, halfAngleLift_zero] at h
-    exact h.symm
+    exact h
   · have h := halfAngleLift_add J θ (-θ) ψ
     rw [show θ + -θ = 0 by ring, halfAngleLift_zero] at h
-    exact h.symm
+    exact h
 
+/-- A 2π physical frame turn changes the lifted spinor's sign. -/
 theorem halfAngleLift_two_pi (J : SpinorComplexStructure)
     (ψ : Spinor2) :
     halfAngleLift J (2 * Real.pi) ψ = -ψ := by
