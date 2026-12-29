@@ -191,6 +191,30 @@ theorem finiteAffineHolonomy_evolution
   rw [hcomplex, Complex.exp_add]
   ring
 
+/-- Exact closed-loop U(1) evolution under finite holonomy feedback.
+For a closed path, the temporal-gauge differential cancels from the
+loop integral, so the affine-time holonomy is governed only by the
+damping and returned-source circulations. The formula combines the
+finite affine evolution law with the closed-loop feedback identity. -/
+theorem finiteHolonomyFeedback_closed_holonomy_evolution
+    {V : Type*} (A₀ damping returned : DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V) (τ η coupling : ℝ)
+    (hclosed : discretePathEndpoint start vertices = start) :
+    discretePathHolonomy
+        (finiteAffineConnection A₀
+          (finiteHolonomyFeedbackVelocity η coupling damping returned Φ) τ)
+        start vertices =
+      Complex.exp
+        (Complex.I *
+          ((τ *
+            (-η * discretePathIntegral damping start vertices +
+              coupling * discretePathIntegral returned start vertices) : ℝ) : ℂ)) *
+        discretePathHolonomy A₀ start vertices := by
+  rw [finiteAffineHolonomy_evolution]
+  rw [finiteHolonomyFeedback_closed_rate η coupling damping returned Φ
+    start vertices hclosed]
+
 /-- In the affine finite model, the closed-loop phase increment is
 independent of the damping coefficient when the initial discrete
 curvature is zero only if the chosen damping cochain itself vanishes.
