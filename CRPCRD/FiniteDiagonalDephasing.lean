@@ -198,6 +198,36 @@ theorem finiteDiagonalReduction_trace_eq
   exact finiteDiagonalReduction_diagonal K i
 
 
+/-- The quadratic form after complete diagonal reduction is exactly
+the finite sum of diagonal populations weighted by coordinate norm-squares.
+This gives an explicit formula, not merely nonnegativity, and shows that
+all off-diagonal entries of the original positive kernel are irrelevant
+to every reduced quadratic evaluation. -/
+theorem finiteDiagonalReduction_quadratic_eq_diagonal_sum
+    {N : ℕ} (K : FiniteComplexPositiveKernel N) (c : Fin N → ℂ) :
+    finiteComplexKernelQuadratic
+        (finiteDiagonalReduction K.kernel) c =
+      (∑ i, Complex.normSq (c i) * (K.kernel i i).re : ℝ) := by
+  have hdiag (i : Fin N) :
+      K.kernel i i = (K.kernel i i).re := by
+    apply Complex.ext
+    · simp
+    · exact (finiteComplexPositiveKernel_diagonal_nonneg K i).2
+  unfold finiteComplexKernelQuadratic finiteDiagonalReduction
+  rw [Complex.ofReal_sum]
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [Finset.sum_eq_single i]
+  · rw [if_pos rfl, hdiag i]
+    simp only [Complex.ofReal_re, Complex.ofReal_mul,
+      Complex.normSq_eq_conj_mul_self, Complex.star_def]
+    ring
+  · intro j hj hji
+    rw [if_neg (Ne.symm hji)]
+    simp
+  · intro hi'
+    exact absurd (Finset.mem_univ i) hi'
+
 /-- Complete diagonal reduction preserves positive semidefiniteness
 of every finite Hermitian positive kernel. The resulting quadratic
 form is the sum of the original diagonal populations weighted by
@@ -210,35 +240,12 @@ theorem finiteDiagonalReduction_positive
         (finiteDiagonalReduction K.kernel) c).re ∧
       (finiteComplexKernelQuadratic
         (finiteDiagonalReduction K.kernel) c).im = 0 := by
-  have hdiag (i : Fin N) :
-      K.kernel i i = (K.kernel i i).re := by
-    apply Complex.ext
-    · simp
-    · exact (finiteComplexPositiveKernel_diagonal_nonneg K i).2
-  have hquad :
-      finiteComplexKernelQuadratic
-          (finiteDiagonalReduction K.kernel) c =
-        (∑ i, Complex.normSq (c i) * (K.kernel i i).re : ℝ) := by
-    unfold finiteComplexKernelQuadratic finiteDiagonalReduction
-    rw [Complex.ofReal_sum]
-    apply Finset.sum_congr rfl
-    intro i hi
-    rw [Finset.sum_eq_single i]
-    · rw [if_pos rfl, hdiag i]
-      simp only [Complex.ofReal_re, Complex.ofReal_mul,
-        Complex.normSq_eq_conj_mul_self, Complex.star_def]
-      ring
-    · intro j hj hji
-      rw [if_neg (Ne.symm hji)]
-      simp
-    · intro hi'
-      exact absurd (Finset.mem_univ i) hi'
-  rw [hquad]
+  rw [finiteDiagonalReduction_quadratic_eq_diagonal_sum]
   constructor
   · simp only [Complex.ofReal_re]
     apply Finset.sum_nonneg
     intro i hi
-    exact mul_nonneg (Complex.normSq_nonneg _) 
+    exact mul_nonneg (Complex.normSq_nonneg _)
       (finiteComplexPositiveKernel_diagonal_nonneg K i).1
   · simp
 
