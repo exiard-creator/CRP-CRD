@@ -343,4 +343,38 @@ theorem finiteWeightedSampleKernel_strictlyPositive_iff {N : ℕ}
     exact hkernel _ hcoeff
 
 
+
+/-- Two successive nonnegative diagonal samplings compose at the
+level of the Hermitian quadratic form: the second sampling rescales
+the coefficients first, and the first sampling then rescales them
+again. No strict-positivity assumption on either weight family is
+needed, so zero-weight coordinates are covered as well. -/
+theorem finiteWeightedSampleKernel_two_step_quadratic_eq {N : ℕ}
+    (K : FiniteComplexPositiveKernel N)
+    (w v : FiniteNonnegativeWeights N) (c : Fin N → ℂ) :
+    finiteComplexKernelQuadratic
+        (finiteWeightedSampleKernel
+          (finiteWeightedSampleKernel K.kernel w) v) c =
+      finiteComplexKernelQuadratic K.kernel
+        (fun i =>
+          (Real.sqrt (w.value i) : ℂ) *
+            ((Real.sqrt (v.value i) : ℂ) * c i)) := by
+  calc
+    finiteComplexKernelQuadratic
+        (finiteWeightedSampleKernel
+          (finiteWeightedSampleKernel K.kernel w) v) c =
+      finiteComplexKernelQuadratic
+        (finiteWeightedSampleKernel K.kernel w)
+        (fun i => (Real.sqrt (v.value i) : ℂ) * c i) := by
+          simpa [finiteWeightedSamplePositiveKernel] using
+            (finiteWeightedSampleKernel_quadratic_eq
+              (finiteWeightedSamplePositiveKernel K w) v c)
+    _ = finiteComplexKernelQuadratic K.kernel
+        (fun i =>
+          (Real.sqrt (w.value i) : ℂ) *
+            ((Real.sqrt (v.value i) : ℂ) * c i)) := by
+          exact finiteWeightedSampleKernel_quadratic_eq K w
+            (fun i => (Real.sqrt (v.value i) : ℂ) * c i)
+
+
 end CRPCRD.Omnidirectional
