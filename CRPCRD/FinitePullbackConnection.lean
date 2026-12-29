@@ -1017,6 +1017,53 @@ theorem discretePathHolonomy_pullback_affine_connection
       rw [discretePathIntegral_pullback, discretePathHolonomy_pullback]
 
 
+/-- Pullback, exact gauge transformation, and affine combination of
+finite discrete connections obey one joint U(1) holonomy law. The
+endpoint gauge phase factors from the scaled path-integral phase,
+while the unscaled connection contributes its own holonomy. No
+antisymmetry, injectivity, surjectivity, or closed-path assumption is
+required. -/
+theorem discretePathHolonomy_pullback_gauge_affine_connection
+    {M Q : Type*} (q : M → Q) (r : ℝ)
+    (A B : DiscreteConnection Q) (χ : DiscreteGaugeParameter Q)
+    (start : M) (vertices : List M) :
+    discretePathHolonomy
+        (discretePullbackConnection q
+          (discreteGaugeTransform (fun x y => r * A x y + B x y) χ))
+        start vertices =
+      Complex.exp
+        (Complex.I *
+          ((χ (q (discretePathEndpoint start vertices)) : ℂ) -
+            (χ (q start) : ℂ))) *
+        (Complex.exp
+          (Complex.I *
+            ((r * discretePathIntegral A (q start) (vertices.map q) : ℝ) : ℂ)) *
+          discretePathHolonomy B (q start) (vertices.map q)) := by
+  calc
+    discretePathHolonomy
+        (discretePullbackConnection q
+          (discreteGaugeTransform (fun x y => r * A x y + B x y) χ))
+        start vertices =
+      Complex.exp
+        (Complex.I *
+          ((χ (q (discretePathEndpoint start vertices)) : ℂ) -
+            (χ (q start) : ℂ))) *
+        discretePathHolonomy (fun x y => r * A x y + B x y)
+          (q start) (vertices.map q) :=
+      discretePathHolonomy_pullback_gauge_covariant q
+        (fun x y => r * A x y + B x y) χ start vertices
+    _ =
+      Complex.exp
+        (Complex.I *
+          ((χ (q (discretePathEndpoint start vertices)) : ℂ) -
+            (χ (q start) : ℂ))) *
+        (Complex.exp
+          (Complex.I *
+            ((r * discretePathIntegral A (q start) (vertices.map q) : ℝ) : ℂ)) *
+          discretePathHolonomy B (q start) (vertices.map q)) := by
+      rw [discretePathHolonomy_affine_connection]
+
+
 /-- The oriented four-face U(1) boundary product of a tetrahedron
 is invariant under an arbitrary exact vertex gauge transformation.
 Each face path is closed, so no antisymmetry assumption on the
