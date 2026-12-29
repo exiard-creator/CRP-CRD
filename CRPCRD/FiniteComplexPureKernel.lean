@@ -358,6 +358,22 @@ theorem finiteComplexPureKernel_trace_eq_normSq_sum {N : ℕ}
       ∑ i, Complex.normSq (ψ i) from rfl)
 
 
+/-- Scaling every feature coordinate by a common complex scalar scales
+the finite pure-kernel trace by the scalar's squared magnitude. -/
+theorem finiteComplexPureKernel_commonScalar_trace_scale {N : ℕ}
+    (ψ : Fin N → ℂ) (θ : ℂ) :
+    (∑ i, finiteComplexPureKernel (fun k => θ * ψ k) i i) =
+      Complex.normSq θ * (∑ i, finiteComplexPureKernel ψ i i) := by
+  calc
+    (∑ i, finiteComplexPureKernel (fun k => θ * ψ k) i i) =
+        ∑ i, Complex.normSq θ * finiteComplexPureKernel ψ i i := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          exact finiteComplexPureKernel_commonScalar_scale ψ θ i i
+    _ = Complex.normSq θ * (∑ i, finiteComplexPureKernel ψ i i) := by
+          rw [Finset.mul_sum]
+
+
 /-- Weighted sampling of a pure kernel remains a pure kernel, with
 the state vector multiplied pointwise by the square root of the
 sampling weight. -/
