@@ -6,7 +6,7 @@ Added `finiteGeneralSelectiveMatrix_fourteen_stage_finite_event_effect_trace_arb
 
 **Duplicate and placement check:** exact declaration-name inspection found no prior implementation. The theorem is placed after the thirteen-stage trace-duality theorem, inside `namespace CRPCRD`, before the twelve-stage composition theorem, and outside proof blocks and doc-comment gaps. Its proof distributes the fourteenth finite sum through matrix multiplication and trace, then applies trace cyclicity branchwise. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source implementation is pushed to `main` in commit `f701c39d67fae67c09f2d56d3d62dcd316d7bd25`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `d44484d`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralSelectiveMatrix_fourteen_stage_finite_event_effect_trace_arbitrary_matrix`. No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
