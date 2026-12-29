@@ -189,4 +189,31 @@ theorem finiteMultiBranch_all_offDiagonal_zero_iff_populated_records_pairwise_or
             c A k l hck hcl).mpr (h k l hkl hck hcl)
 
 
+/--
+The diagonal entry of the reduced branch kernel is the branch
+amplitude population multiplied by the squared norm of that
+branch's apparatus record. This identity does not assume normalized
+apparatus vectors, so it also quantifies trace loss or gain when the
+apparatus records are not normalized.
+-/
+theorem finiteMultiBranchReducedEntry_diagonal_eq_amplitudeNormSq_mul_apparatusNormSq
+    {K E : Type*} [Fintype E]
+    (c : K → ℂ) (A : K → E → ℂ) (k : K) :
+    finiteMultiBranchReducedEntry c A k k =
+      (Complex.normSq (c k) : ℂ) *
+        ∑ x, (Complex.normSq (A k x) : ℂ) := by
+  rw [finiteMultiBranchReducedEntry_factor]
+  simp only [finiteMultiBranchApparatusOverlap,
+    Complex.normSq_eq_conj_mul_self]
+  calc
+    c k * star (c k) * (∑ x, A k x * star (A k x)) =
+        (star (c k) * c k) *
+          (∑ x, star (A k x) * A k x) := by
+            congr 1
+            · ring
+            · apply Finset.sum_congr rfl
+              intro x hx
+              ring
+
+
 end CRPCRD
