@@ -204,6 +204,43 @@ theorem finiteComplexRelationalDirichlet_eq_zero_iff_positive_edge_agreement
     simp [hterm]
 
 
+
+/-- On a strongly connected positive-weight support graph, zero
+relational Dirichlet energy is equivalent to global constancy of the
+complex amplitude field. Connectivity is expressed by reachability
+through directed edges whose weights are strictly positive; symmetry
+of the weights is not required.
+
+**Assumptions:** finite vertex type, positive coupling, nonnegative
+edge weights, and directed reachability between every ordered pair. -/
+theorem finiteComplexRelationalDirichlet_eq_zero_iff_connected_constant
+    {n : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ) (ψ : Fin n → ℂ)
+    (hγ : 0 < γ) (hW : ∀ i j, 0 ≤ W i j)
+    (hconn : ∀ i j,
+      Relation.ReflTransGen (fun a b : Fin n => 0 < W a b) i j) :
+    finiteComplexRelationalDirichlet γ W ψ = 0 ↔
+      ∀ i j, ψ i = ψ j := by
+  have hedge :
+      ∀ i j, 0 < W i j → ψ i = ψ j := by
+    intro i j hij
+    exact
+      (finiteComplexRelationalDirichlet_eq_zero_iff_positive_edge_agreement
+        γ W ψ hγ hW).mp (by assumption) i j hij
+  constructor
+  · intro hzero i j
+    have hpath := hconn i j
+    induction hpath with
+    | refl => rfl
+    | tail hab hbc ih =>
+        exact (hedge _ _ hab).trans ih
+  · intro hconstant
+    apply
+      (finiteComplexRelationalDirichlet_eq_zero_iff_positive_edge_agreement
+        γ W ψ hγ hW).2
+    intro i j hij
+    exact hconstant i j
+
+
 /-- A common unit-modulus phase applied to the entire amplitude
 field leaves the finite relational Dirichlet energy unchanged. -/
 theorem finiteComplexRelationalDirichlet_globalPhase_invariant
