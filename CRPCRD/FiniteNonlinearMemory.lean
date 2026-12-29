@@ -873,4 +873,25 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_mono_of_coefficients
       exact add_le_add hfeedback hinput
 
 
+
+/-- Exact homogeneity of the finite nonlinear-memory error envelope
+under a common scaling of the initial error bound and every input
+error bound.
+
+**Assumptions:** arbitrary real coefficient sequences r and c, an
+arbitrary real input-error sequence δ, initial bound D₀, and common
+real scale q. No sign, contraction, or stationarity assumptions are
+needed. -/
+theorem finiteNonlinearUnresolvedErrorEnvelope_scale_sources
+    (r c δ : ℕ → ℝ) (D₀ q : ℝ) (n : ℕ) :
+    finiteNonlinearUnresolvedErrorEnvelope r c (fun k => q * δ k)
+        (q * D₀) n =
+      q * finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ n := by
+  induction n with
+  | zero =>
+      simp [finiteNonlinearUnresolvedErrorEnvelope]
+  | succ n ih =>
+      simp only [finiteNonlinearUnresolvedErrorEnvelope, ih]
+      ring
+
 end CRPCRD.Omnidirectional
