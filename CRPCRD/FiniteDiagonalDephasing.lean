@@ -58,6 +58,20 @@ theorem finiteDiagonalReduction_eq_of_diagonal_eq
     simp [finiteDiagonalReduction, hdiag]
   · simp [finiteDiagonalReduction, h]
 
+/-- Two finite complex kernels have the same complete diagonal
+reduction if and only if all of their diagonal populations agree.
+Thus the reduced kernel retains exactly the diagonal data and no
+additional information about off-diagonal entries. -/
+theorem finiteDiagonalReduction_eq_iff_diagonal_eq
+    {N : ℕ} (K L : Fin N → Fin N → ℂ) :
+    finiteDiagonalReduction K = finiteDiagonalReduction L ↔
+      ∀ i, K i i = L i i := by
+  constructor
+  · intro h i
+    have hdiag := congrFun (congrFun h i) i
+    simpa [finiteDiagonalReduction] using hdiag
+  · exact finiteDiagonalReduction_eq_of_diagonal_eq K L
+
 /-- A two-component state with equal positive amplitudes. -/
 def diagonalLossStateA : Fin 2 → ℂ := fun _ => 1
 
