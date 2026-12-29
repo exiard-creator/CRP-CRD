@@ -366,4 +366,27 @@ theorem finiteBroadcastReducedCoherence_totalNorm_le_amplitudeNorm_sum_sq
       rw [Finset.sum_mul]
     _ = (∑ k, ‖c k‖) ^ 2 := by ring
 
+
+
+/--
+Composition law for two independent finite record-overlap channels:
+when the overlap contributed by each fragment is the product of two
+channel overlaps, the total fragment overlap is the product of the
+two channel totals.
+
+**Assumptions:** a finite fragment family, arbitrary branch labels,
+and two complex-valued overlap functions. No normalization,
+orthogonality, nonvanishing, or contraction assumption is required.
+-/
+theorem finiteFragmentOverlapProduct_mul
+    {K R : ℕ}
+    (overlap₁ overlap₂ : Fin R → Fin K → Fin K → ℂ)
+    (k l : Fin K) :
+    finiteFragmentOverlapProduct
+        (fun r a b => overlap₁ r a b * overlap₂ r a b) k l =
+      finiteFragmentOverlapProduct overlap₁ k l *
+        finiteFragmentOverlapProduct overlap₂ k l := by
+  unfold finiteFragmentOverlapProduct
+  exact Finset.prod_mul_distrib
+
 end CRPCRD
