@@ -785,7 +785,8 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_split_at_horizon
                   (N + j + 1) ((L + 1) - 1 - j) := by
         apply Finset.sum_congr rfl
         intro j hj
-        congr 2
+        have hexp : L - j = (L + 1) - 1 - j := by omega
+        rw [hexp]
       rw [hsum2]
       ring
 
