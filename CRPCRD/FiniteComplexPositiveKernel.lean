@@ -532,6 +532,42 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_eq
       ring
 
 
+/-- A finite sequence of strictly positive diagonal samplings preserves
+and reflects strict positive definiteness of a finite Hermitian kernel.
+Thus no direction is lost by any finite chain precisely when every
+sampling profile is positive at every coordinate.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel and
+a finite list of nonnegative sampling profiles, each strictly positive
+coordinatewise. The list may be empty; no uniform positive lower
+bound is required. -/
+theorem finiteWeightedSamplePositiveKernelChain_strictlyPositive_iff
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights : List (FiniteNonnegativeWeights N))
+    (hweight : ∀ w ∈ weights, ∀ i, 0 < w.value i) :
+    finiteComplexKernelStrictlyPositive
+        (finiteWeightedSamplePositiveKernelChain K weights).kernel ↔
+      finiteComplexKernelStrictlyPositive K.kernel := by
+  induction weights generalizing K with
+  | nil =>
+      rfl
+  | cons w ws ih =>
+      have htail : ∀ v ∈ ws, ∀ i, 0 < v.value i := by
+        intro v hv i
+        exact hweight v (by simp [hv]) i
+      calc
+        finiteComplexKernelStrictlyPositive
+            (finiteWeightedSamplePositiveKernelChain
+              (finiteWeightedSamplePositiveKernel K w) ws).kernel ↔
+          finiteComplexKernelStrictlyPositive
+            (finiteWeightedSamplePositiveKernel K w).kernel :=
+          ih (K := finiteWeightedSamplePositiveKernel K w) htail
+        _ ↔ finiteComplexKernelStrictlyPositive K.kernel := by
+          simpa [finiteWeightedSamplePositiveKernel] using
+            (finiteWeightedSampleKernel_strictlyPositive_iff K w
+              (hweight w (by simp)))
+
+
 /-- A finite chain of coordinate samplings whose every weight is at
 most one cannot increase the trace of a finite positive kernel.
 
