@@ -185,8 +185,6 @@ is required. No uniform bound on the input history is required.
 theorem anisotropicMemoryResponse_finite_weighted_bound
     (K f : ℕ → A) (b : ℕ → ℝ)
     (ε M C q : ℝ) (n : ℕ)
-    (hM : 0 ≤ M) (hC : 0 ≤ C)
-    (hq0 : 0 ≤ q) (hq1 : q < 1)
     (hK : ∀ k, ‖K k‖ ≤ |ε| ^ 2 * M * C ^ 2 * q ^ k)
     (hb : ∀ j, j < n → 0 ≤ b j)
     (hf : ∀ j, j < n → ‖f j‖ ≤ b j) :
