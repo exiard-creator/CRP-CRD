@@ -14441,4 +14441,81 @@ theorem finiteGeneralMixedOutcomeWeight_seven_stage_finite_event_nonneg_arbitrar
   simpa [B, Matrix.mul_assoc] using
     finiteGeneralTrace_re_nonneg (B * A * Bᴴ) hB
 
+/-- Enlarging only the final event in a seven-stage finite general-POVM
+experiment cannot decrease the joint Born weight. The statement is
+valid on the entire positive-semidefinite cone, not only for normalized
+density states. The proof applies the preceding seven-stage
+nonnegativity theorem to each fixed final outcome and then uses
+monotonicity of finite sums over nested event sets.
+
+**Assumptions:** finite coordinate type and seven finite outcome types;
+seven normalized finite general POVMs with positive effects; arbitrary
+finite events at the first six stages; two finite final events with
+inclusion; and an arbitrary positive-semidefinite complex input matrix.
+No trace-one normalization, positive-event-probability, commutativity,
+invertibility, or full-rank assumption is required. -/
+theorem finiteGeneralMixedOutcomeWeight_seven_stage_last_event_mono_arbitrary_posSemidef
+    {ι κ lam mu nu xi om pi : Type*}
+    [Fintype ι] [DecidableEq ι]
+    [Fintype κ] [DecidableEq κ]
+    [Fintype lam] [DecidableEq lam]
+    [Fintype mu] [DecidableEq mu]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    [Fintype om] [DecidableEq om]
+    [Fintype pi] [DecidableEq pi]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι mu)
+    (Q : FiniteGeneralPOVM ι nu)
+    (R : FiniteGeneralPOVM ι xi)
+    (L : FiniteGeneralPOVM ι om)
+    (O : FiniteGeneralPOVM ι pi)
+    (S : Finset κ) (T : Finset lam)
+    (U : Finset mu) (V : Finset nu)
+    (W : Finset xi) (X : Finset om)
+    (Y Z : Finset pi) (hYZ : Y ⊆ Z)
+    (A : Matrix ι ι ℂ) (hA : Matrix.PosSemidef A) :
+    (∑ q in Y, ∑ k in S, ∑ l in T, ∑ m in U, ∑ n in V,
+      ∑ o in W, ∑ p in X,
+        (Matrix.trace
+          (((((((finiteGeneralPOVMKraus M k *
+            finiteGeneralPOVMKraus N l) *
+              finiteGeneralPOVMKraus P m) *
+                finiteGeneralPOVMKraus Q n) *
+                  finiteGeneralPOVMKraus R o) *
+                    finiteGeneralPOVMKraus L p) *
+                      finiteGeneralPOVMKraus O q) * A *
+          (((((((finiteGeneralPOVMKraus M k *
+            finiteGeneralPOVMKraus N l) *
+              finiteGeneralPOVMKraus P m) *
+                finiteGeneralPOVMKraus Q n) *
+                  finiteGeneralPOVMKraus R o) *
+                    finiteGeneralPOVMKraus L p) *
+                      finiteGeneralPOVMKraus O q)ᴴ))).re) ≤
+    ∑ q in Z, ∑ k in S, ∑ l in T, ∑ m in U, ∑ n in V,
+      ∑ o in W, ∑ p in X,
+        (Matrix.trace
+          (((((((finiteGeneralPOVMKraus M k *
+            finiteGeneralPOVMKraus N l) *
+              finiteGeneralPOVMKraus P m) *
+                finiteGeneralPOVMKraus Q n) *
+                  finiteGeneralPOVMKraus R o) *
+                    finiteGeneralPOVMKraus L p) *
+                      finiteGeneralPOVMKraus O q) * A *
+          (((((((finiteGeneralPOVMKraus M k *
+            finiteGeneralPOVMKraus N l) *
+              finiteGeneralPOVMKraus P m) *
+                finiteGeneralPOVMKraus Q n) *
+                  finiteGeneralPOVMKraus R o) *
+                    finiteGeneralPOVMKraus L p) *
+                      finiteGeneralPOVMKraus O q)ᴴ))).re := by
+  classical
+  apply Finset.sum_le_sum_of_subset_of_nonneg hYZ
+  intro q hqY hqZ
+  have hq :=
+    finiteGeneralMixedOutcomeWeight_seven_stage_finite_event_nonneg_arbitrary_posSemidef
+      M N P Q R L O S T U V W X {q} A hA
+  simpa using hq
+
 end CRPCRD
