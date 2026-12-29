@@ -2211,21 +2211,27 @@ theorem finiteDiagonalSchrodingerEvolution_bijective
     Function.Bijective
       (fun f : Fin n → ℂ =>
         finiteDiagonalSchrodingerEvolution z eigenvalue f) := by
+  have hzero : ∀ u : Fin n → ℂ,
+      finiteDiagonalSchrodingerEvolution 0 eigenvalue u = u := by
+    intro u
+    funext i
+    simp [finiteDiagonalSchrodingerEvolution]
   constructor
   · intro f g hfg
     have hcancel :=
       congrArg
         (fun u : Fin n → ℂ =>
           finiteDiagonalSchrodingerEvolution (-z) eigenvalue u) hfg
-    rw [finiteDiagonalSchrodingerEvolution_add] at hcancel
-    simpa [finiteDiagonalSchrodingerEvolution] using hcancel
+    simp only [] at hcancel
+    rw [finiteDiagonalSchrodingerEvolution_add,
+      finiteDiagonalSchrodingerEvolution_add] at hcancel
+    simpa [hzero] using hcancel
   · intro g
     refine ⟨finiteDiagonalSchrodingerEvolution (-z) eigenvalue g, ?_⟩
+    show finiteDiagonalSchrodingerEvolution z eigenvalue
+        (finiteDiagonalSchrodingerEvolution (-z) eigenvalue g) = g
     rw [finiteDiagonalSchrodingerEvolution_add]
-    simpa [finiteDiagonalSchrodingerEvolution]
-
-
-
+    simpa [hzero]
 @[simp]
 theorem finiteModeCouplingImplicitMidpointResolventMap_apply
     {n : ℕ} (V : Fin n → Fin n → ℝ) (τ : ℝ)
