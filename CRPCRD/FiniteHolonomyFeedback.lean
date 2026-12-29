@@ -253,7 +253,7 @@ theorem finiteHolonomyFeedback_source_pair_product
   have hphase :
       Complex.I * (((τ * (-η * d + coupling * r) : ℝ) : ℂ)) +
         Complex.I * (((τ * (-η * d + -coupling * r) : ℝ) : ℂ)) =
-      Complex.I * (((τ * (-2 * η * d) : ℝ) : ℂ) := by
+      Complex.I * (((τ * (-2 * η * d) : ℝ) : ℂ)) := by
     push_cast
     ring
   calc
@@ -264,11 +264,16 @@ theorem finiteHolonomyFeedback_source_pair_product
           (Complex.I * (((τ * (-η * d + -coupling * r) : ℝ) : ℂ))) *
         discretePathHolonomy A₀ start vertices) =
       (Complex.exp
+          (Complex.I * (((τ * (-η * d + coupling * r) : ℝ) : ℂ))) *
+        Complex.exp
+          (Complex.I * (((τ * (-η * d + -coupling * r) : ℝ) : ℂ)))) *
+        (discretePathHolonomy A₀ start vertices) ^ 2 := by
+          ring
+    _ = (Complex.exp
           (Complex.I * (((τ * (-η * d + coupling * r) : ℝ) : ℂ)) +
             Complex.I * (((τ * (-η * d + -coupling * r) : ℝ) : ℂ)))) *
         (discretePathHolonomy A₀ start vertices) ^ 2 := by
           rw [← Complex.exp_add]
-          ring
     _ = Complex.exp
           (Complex.I * (((τ * (-2 * η * d) : ℝ) : ℂ))) *
         (discretePathHolonomy A₀ start vertices) ^ 2 := by
