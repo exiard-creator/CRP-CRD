@@ -571,4 +571,55 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_le_original
                   (hweight w (by simp) ))
 
 
+/-- A finite chain of nonnegative diagonal samplings with a common
+coordinatewise upper bound B has an explicit exponential trace bound.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel, a
+finite list of nonnegative sampling profiles, and a common scalar
+bound B ≥ 0 for every coordinate of every profile. The resulting
+trace is at most B raised to the number of sampling stages times the
+original trace. Empty chains and zero weights are allowed. -/
+theorem finiteWeightedSamplePositiveKernelChain_trace_le_pow
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights : List (FiniteNonnegativeWeights N)) (B : ℝ)
+    (hB : 0 ≤ B)
+    (hweight : ∀ w ∈ weights, ∀ i, w.value i ≤ B) :
+    finiteComplexPositiveKernelTrace
+        (finiteWeightedSamplePositiveKernelChain K weights) ≤
+      B ^ weights.length * finiteComplexPositiveKernelTrace K := by
+  induction weights generalizing K with
+  | nil =>
+      simp [finiteWeightedSamplePositiveKernelChain]
+  | cons w ws ih =>
+      have htail : ∀ v ∈ ws, ∀ i, v.value i ≤ B := by
+        intro v hv i
+        exact hweight v (by simp [hv]) i
+      have hstep :
+          finiteComplexPositiveKernelTrace
+              (finiteWeightedSamplePositiveKernel K w) ≤
+            B * finiteComplexPositiveKernelTrace K := by
+        simpa [finiteWeightedSamplePositiveKernel,
+          finiteComplexPositiveKernelTrace,
+          finiteWeightedSampleKernelTrace,
+          finiteWeightedPositiveKernelTrace] using
+          (finiteWeightedSampleKernelTrace_le K w B
+            (hweight w (by simp)))
+      calc
+        finiteComplexPositiveKernelTrace
+            (finiteWeightedSamplePositiveKernelChain K (w :: ws)) =
+          finiteComplexPositiveKernelTrace
+            (finiteWeightedSamplePositiveKernelChain
+              (finiteWeightedSamplePositiveKernel K w) ws) := rfl
+        _ ≤ B ^ ws.length *
+              finiteComplexPositiveKernelTrace
+                (finiteWeightedSamplePositiveKernel K w) :=
+          ih (K := finiteWeightedSamplePositiveKernel K w) htail
+        _ ≤ B ^ ws.length * (B * finiteComplexPositiveKernelTrace K) :=
+          mul_le_mul_of_nonneg_left hstep (pow_nonneg hB _)
+        _ = B ^ (w :: ws).length *
+              finiteComplexPositiveKernelTrace K := by
+          simp [List.length_cons, pow_succ]
+          ring
+
+
 end CRPCRD.Omnidirectional
