@@ -509,6 +509,20 @@ theorem discreteTriangleHolonomy_eq_curvature
   rw [hA i k]
   ring
 
+/-- For an antisymmetric discrete connection, the U(1) holonomy
+around an oriented triangle is the exponential of its discrete
+triangle curvature. This identifies the multiplicative loop observable
+with the additive simplicial curvature without choosing a branch of
+the complex logarithm. -/
+theorem discreteTriangleHolonomy_eq_exp_curvature
+    {V : Type*} (A : DiscreteConnection V)
+    (hA : ∀ x y, A y x = -A x y) (i j k : V) :
+    discretePathHolonomy A i [j, k, i] =
+      Complex.exp
+        (Complex.I * (discreteTriangleCurvature A i j k : ℂ)) := by
+  unfold discretePathHolonomy
+  rw [discreteTriangleHolonomy_eq_curvature A hA i j k]
+
 /-- The oriented triangular loop is closed and its holonomy is the
 gauge-invariant discrete curvature. -/
 theorem discreteTriangleHolonomy_gauge_invariant
