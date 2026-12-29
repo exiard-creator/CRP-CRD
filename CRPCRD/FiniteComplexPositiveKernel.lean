@@ -377,4 +377,45 @@ theorem finiteWeightedSampleKernel_two_step_quadratic_eq {N : ℕ}
             (fun i => (Real.sqrt (v.value i) : ℂ) * c i)
 
 
+
+/-- Three successive nonnegative diagonal samplings compose at the
+Hermitian quadratic-form level. The coefficient vector is rescaled
+by the three square-root weight profiles in reverse application
+order. No weight is required to be strictly positive, so zero-weight
+coordinates are included.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel and
+three families of nonnegative diagonal sampling weights. -/
+theorem finiteWeightedSampleKernel_three_step_quadratic_eq {N : ℕ}
+    (K : FiniteComplexPositiveKernel N)
+    (w v u : FiniteNonnegativeWeights N) (c : Fin N → ℂ) :
+    finiteComplexKernelQuadratic
+        (finiteWeightedSampleKernel
+          (finiteWeightedSampleKernel
+            (finiteWeightedSampleKernel K.kernel w) v) u) c =
+      finiteComplexKernelQuadratic K.kernel
+        (fun i =>
+          (Real.sqrt (w.value i) : ℂ) *
+            ((Real.sqrt (v.value i) : ℂ) *
+              ((Real.sqrt (u.value i) : ℂ) * c i))) := by
+  let K₂ := finiteWeightedSamplePositiveKernel
+    (finiteWeightedSamplePositiveKernel K w) v
+  calc
+    finiteComplexKernelQuadratic
+        (finiteWeightedSampleKernel K₂.kernel u) c =
+      finiteComplexKernelQuadratic K₂.kernel
+        (fun i => (Real.sqrt (u.value i) : ℂ) * c i) := by
+          exact finiteWeightedSampleKernel_quadratic_eq K₂ u c
+    _ =
+      finiteComplexKernelQuadratic K.kernel
+        (fun i =>
+          (Real.sqrt (w.value i) : ℂ) *
+            ((Real.sqrt (v.value i) : ℂ) *
+              ((Real.sqrt (u.value i) : ℂ) * c i))) := by
+          simpa [K₂, finiteWeightedSamplePositiveKernel] using
+            (finiteWeightedSampleKernel_two_step_quadratic_eq
+              K w v
+              (fun i => (Real.sqrt (u.value i) : ℂ) * c i))
+
+
 end CRPCRD.Omnidirectional
