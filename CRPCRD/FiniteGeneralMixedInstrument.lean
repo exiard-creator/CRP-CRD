@@ -12959,7 +12959,7 @@ theorem finiteGeneralMixedOutcomeProbability_finite_family_intersection_lower_bo
     finiteGeneralMixedOutcomeProbability_compl
       M ρ (F.biInter E)
   rw [hComplementSum] at hUnion
-  rw [hIntersectionComplement]
+  rw [hIntersectionComplement] at hUnion
   linarith
 
 end CRPCRD
