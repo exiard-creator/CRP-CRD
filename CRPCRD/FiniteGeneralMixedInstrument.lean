@@ -14678,7 +14678,7 @@ theorem finiteGeneralMixedOutcomeWeight_eight_stage_finite_event_nonneg_arbitrar
 /-- For eight sequential finite general-POVM measurements, enlarging
 the eighth-stage event from `Z` to `H` decomposes the joint Born
 weight exactly into the contribution from `Z` and that from
-`Z \\ Y`. The identity holds for arbitrary complex input matrices,
+`H \ Z`. The identity holds for arbitrary complex input matrices,
 not only positive or normalized states.
 
 **Assumptions:** finite coordinate type and eight finite outcome types;
