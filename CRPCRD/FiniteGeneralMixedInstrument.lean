@@ -9297,7 +9297,7 @@ into the contained event and its set difference.
 
 **Assumptions:** finite coordinate and outcome types; a normalized
 finite POVM with positive effects; a finite density input; finite
-events S ⊆ T; and strictly positive probabilities for S and T \\ S.
+events S ⊆ T; and strictly positive probabilities for S and T \ S.
 The probability of T is then positive by disjoint additivity. No
 commutativity, invertibility, or full-rank assumption is imposed. -/
 theorem finiteGeneralEventConditionalDensity_nested_event_mixture
@@ -9306,7 +9306,7 @@ theorem finiteGeneralEventConditionalDensity_nested_event_mixture
     (ρ : FiniteGeneralDensityState ι)
     (hST : S ⊆ T)
     (hpS : 0 < ∑ k in S, finiteGeneralMixedOutcomeProbability M k ρ)
-    (hpDiff : 0 < ∑ k in T \\ S, finiteGeneralMixedOutcomeProbability M k ρ) :
+    (hpDiff : 0 < ∑ k in T \ S, finiteGeneralMixedOutcomeProbability M k ρ) :
     (∑ k in T, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
         (finiteGeneralEventConditionalDensity M T ρ (by
           rw [← Finset.union_sdiff_of_subset hST, Finset.sum_union
@@ -9314,15 +9314,15 @@ theorem finiteGeneralEventConditionalDensity_nested_event_mixture
           exact add_pos hpS hpDiff)).matrix =
       (∑ k in S, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
           (finiteGeneralEventConditionalDensity M S ρ hpS).matrix +
-        (∑ k in T \\ S, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
-          (finiteGeneralEventConditionalDensity M (T \\ S) ρ hpDiff).matrix := by
+        (∑ k in T \ S, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+          (finiteGeneralEventConditionalDensity M (T \ S) ρ hpDiff).matrix := by
   classical
-  have hdisj : Disjoint S (T \\ S) := Finset.disjoint_sdiff_right
-  have hunion : S ∪ (T \\ S) = T :=
+  have hdisj : Disjoint S (T \ S) := Finset.disjoint_sdiff_right
+  have hunion : S ∪ (T \ S) = T :=
     Finset.union_sdiff_of_subset hST
   have hmix :=
     finiteGeneralEventConditionalDensity_disjoint_union
-      M S (T \\ S) ρ hdisj hpS hpDiff
+      M S (T \ S) ρ hdisj hpS hpDiff
   rw [hunion] at hmix
   exact hmix
 
