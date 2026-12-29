@@ -507,8 +507,8 @@ theorem finiteHolonomyFeedback_finite_coupling_product
           Complex.exp
             (Complex.I *
               (((τ *
-                (-((s.card + 1 : ℕ) : ℝ) * η *
-                    discretePathIntegral damping start vertices +
+                (-(((s.card + 1 : ℕ) : ℝ) * η *
+                    discretePathIntegral damping start vertices) +
                   (coupling a + ∑ k ∈ s, coupling k) *
                     discretePathIntegral returned start vertices) : ℝ) : ℂ))) *
             (discretePathHolonomy A₀ start vertices) ^ (s.card + 1) := by
