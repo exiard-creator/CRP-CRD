@@ -9706,7 +9706,56 @@ theorem finiteGeneralEventSelectiveMatrix_finite_partition_sum_eq_nonselective_a
       ∑ k, finiteGeneralPOVMKraus M k * A *
         (finiteGeneralPOVMKraus M k)ᴴ := by
   classical
-  rw [← Finset.sum_biUnion hdisj, hcover]/-- Coarse-graining a finite POVM along any finite partition of
+  rw [← Finset.sum_biUnion hdisj, hcover]
+ 
+
+/-- The complex trace of a finite partition's selectively retained
+outputs, summed over all cells, equals the input trace. This is the
+scalar trace-conservation law for arbitrary finite outcome partitions,
+obtained without normalizing any individual branch.
+
+**Assumptions:** finite coordinate and outcome types; a normalized
+finite general POVM with positive effects; a finite index family of
+pairwise-disjoint outcome events covering the full outcome space; and
+an arbitrary complex input matrix. No positivity, Hermiticity,
+trace-one normalization, commutativity, invertibility, full-rank,
+or nonzero-cell-probability assumption is imposed. -/
+theorem finiteGeneralEventSelectiveMatrix_finite_partition_trace_conservation_arbitrary_matrix
+    {α : Type*} [DecidableEq α]
+    (M : FiniteGeneralPOVM ι κ)
+    (F : Finset α) (E : α → Finset κ)
+    (A : Matrix ι ι ℂ)
+    (hdisj : ∀ a ∈ F, ∀ b ∈ F, a ≠ b → Disjoint (E a) (E b))
+    (hcover : F.biUnion E = Finset.univ) :
+    (∑ a in F, Matrix.trace
+      (∑ k in E a,
+        finiteGeneralPOVMKraus M k * A *
+          (finiteGeneralPOVMKraus M k)ᴴ)) =
+      Matrix.trace A := by
+  classical
+  have hpartition :=
+    finiteGeneralEventSelectiveMatrix_finite_partition_sum_eq_nonselective_arbitrary_matrix
+      (M := M) (F := F) (E := E) (A := A) hdisj hcover
+  calc
+    (∑ a in F, Matrix.trace
+      (∑ k in E a,
+        finiteGeneralPOVMKraus M k * A *
+          (finiteGeneralPOVMKraus M k)ᴴ)) =
+        Matrix.trace
+          (∑ a in F, ∑ k in E a,
+            finiteGeneralPOVMKraus M k * A *
+              (finiteGeneralPOVMKraus M k)ᴴ) := by
+          rw [Matrix.trace_sum]
+    _ = Matrix.trace
+        (∑ k, finiteGeneralPOVMKraus M k * A *
+          (finiteGeneralPOVMKraus M k)ᴴ) :=
+          congrArg Matrix.trace hpartition
+    _ = Matrix.trace A := by
+          rw [finiteGeneralEventSelectiveMatrix_trace_eq_effect_arbitrary_matrix
+                (M := M) (S := Finset.univ) (A := A),
+              M.normalized, Matrix.mul_one]
+
+/-- Coarse-graining a finite POVM along any finite partition of
 its outcome space produces a normalized finite family of event
 effects: the sum of the effects of all partition cells is the
 identity. This is the Heisenberg-effect completeness law dual to
