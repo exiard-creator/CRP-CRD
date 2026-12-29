@@ -12183,6 +12183,79 @@ theorem finiteGeneralSelectiveMatrix_seven_stage_finite_event_effect_trace_arbit
   rw [Matrix.trace_mul_cycle, Matrix.trace_mul_comm]
 
 
+/-- The seven-stage finite-event Born probability of a density input
+is the real trace pairing of that input with the composed
+Heisenberg-picture event effect. This is the density-state
+specialization of the arbitrary-matrix seven-stage trace-duality law.
+
+**Assumptions:** finite coordinate type and seven finite outcome
+types; seven normalized finite general POVMs with positive effects;
+arbitrary finite event subsets at all seven stages; and a finite
+density state (positive semidefinite with trace one). No
+positive-event-probability, commutativity, invertibility, or
+full-rank assumption is imposed. -/
+theorem finiteGeneralMixedOutcomeProbability_seven_stage_finite_event_effect_trace
+    {ι κ lam mu nu xi om pi : Type*}
+    [Fintype ι] [DecidableEq ι]
+    [Fintype κ] [DecidableEq κ]
+    [Fintype lam] [DecidableEq lam]
+    [Fintype mu] [DecidableEq mu]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    [Fintype om] [DecidableEq om]
+    [Fintype pi] [DecidableEq pi]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι mu)
+    (Q : FiniteGeneralPOVM ι nu)
+    (R : FiniteGeneralPOVM ι xi)
+    (L : FiniteGeneralPOVM ι om)
+    (O : FiniteGeneralPOVM ι pi)
+    (S : Finset κ) (T : Finset lam)
+    (U : Finset mu) (V : Finset nu)
+    (W : Finset xi) (X : Finset om) (Y : Finset pi)
+    (ρ : FiniteGeneralDensityState ι) :
+    (Matrix.trace
+      (∑ k in S, ∑ l in T, ∑ m in U, ∑ n in V,
+        ∑ o in W, ∑ p in X, ∑ q in Y,
+          ((((((finiteGeneralPOVMKraus M k *
+            finiteGeneralPOVMKraus N l) *
+              finiteGeneralPOVMKraus P m) *
+                finiteGeneralPOVMKraus Q n) *
+                  finiteGeneralPOVMKraus R o) *
+                    finiteGeneralPOVMKraus L p) *
+                      finiteGeneralPOVMKraus O q) * ρ.matrix *
+          (((((((finiteGeneralPOVMKraus M k *
+            finiteGeneralPOVMKraus N l) *
+              finiteGeneralPOVMKraus P m) *
+                finiteGeneralPOVMKraus Q n) *
+                  finiteGeneralPOVMKraus R o) *
+                    finiteGeneralPOVMKraus L p) *
+                      finiteGeneralPOVMKraus O q)ᴴ))).re =
+    (Matrix.trace
+      (ρ.matrix *
+        (∑ k in S, ∑ l in T, ∑ m in U, ∑ n in V,
+          ∑ o in W, ∑ p in X, ∑ q in Y,
+            (((((((finiteGeneralPOVMKraus M k *
+              finiteGeneralPOVMKraus N l) *
+                finiteGeneralPOVMKraus P m) *
+                  finiteGeneralPOVMKraus Q n) *
+                    finiteGeneralPOVMKraus R o) *
+                      finiteGeneralPOVMKraus L p) *
+                        finiteGeneralPOVMKraus O q)ᴴ) *
+            ((((((finiteGeneralPOVMKraus M k *
+              finiteGeneralPOVMKraus N l) *
+                finiteGeneralPOVMKraus P m) *
+                  finiteGeneralPOVMKraus Q n) *
+                    finiteGeneralPOVMKraus R o) *
+                      finiteGeneralPOVMKraus L p) *
+                        finiteGeneralPOVMKraus O q)))).re := by
+  have htrace :=
+    finiteGeneralSelectiveMatrix_seven_stage_finite_event_effect_trace_arbitrary_matrix
+      M N P Q R L O S T U V W X Y ρ.matrix
+  exact congrArg Complex.re htrace
+
+
 
 /-- The trace of an eight-stage finite-event selective Kraus output
 is the trace pairing of the arbitrary input matrix with the composed
