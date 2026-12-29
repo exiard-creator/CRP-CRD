@@ -10934,6 +10934,79 @@ theorem finiteGeneralSelectiveMatrix_five_stage_finite_event_compose
   simp [Matrix.mul_assoc]
 
 
+/-- Five successive finite-event selective instruments preserve the
+positive cone for every positive-semidefinite input matrix. This is
+complete positivity of the composed finite-event branch map at the
+level of positive inputs, extending the one-stage arbitrary-matrix
+positivity theorem to five chronological measurement stages.
+
+**Assumptions:** finite coordinate and five finite outcome types; five
+normalized finite general POVMs with positive effects; arbitrary finite
+event subsets at all five stages; and an arbitrary complex input matrix
+assumed positive semidefinite. No trace-one normalization, positive
+event probability, commutativity, invertibility, or full-rank
+assumption is imposed. -/
+theorem finiteGeneralSelectiveMatrix_five_stage_finite_event_posSemidef_arbitrary_matrix
+    {lam mu nu xi : Type*}
+    [Fintype lam] [DecidableEq lam]
+    [Fintype mu] [DecidableEq mu]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι mu)
+    (Q : FiniteGeneralPOVM ι nu)
+    (R : FiniteGeneralPOVM ι xi)
+    (S : Finset κ) (T : Finset lam)
+    (U : Finset mu) (V : Finset nu) (W : Finset xi)
+    (A : Matrix ι ι ℂ)
+    (hA : Matrix.PosSemidef A) :
+    Matrix.PosSemidef
+      (∑ k in S, ∑ l in T, ∑ m in U, ∑ n in V, ∑ o in W,
+        ((((finiteGeneralPOVMKraus M k *
+          finiteGeneralPOVMKraus N l) *
+            finiteGeneralPOVMKraus P m) *
+              finiteGeneralPOVMKraus Q n) *
+                finiteGeneralPOVMKraus R o) * A *
+        (((((finiteGeneralPOVMKraus M k *
+          finiteGeneralPOVMKraus N l) *
+            finiteGeneralPOVMKraus P m) *
+              finiteGeneralPOVMKraus Q n) *
+                finiteGeneralPOVMKraus R o)ᴴ)) := by
+  classical
+  let A₁ : Matrix ι ι ℂ :=
+    ∑ o in W, finiteGeneralPOVMKraus R o * A *
+      (finiteGeneralPOVMKraus R o)ᴴ
+  let A₂ : Matrix ι ι ℂ :=
+    ∑ n in V, finiteGeneralPOVMKraus Q n * A₁ *
+      (finiteGeneralPOVMKraus Q n)ᴴ
+  let A₃ : Matrix ι ι ℂ :=
+    ∑ m in U, finiteGeneralPOVMKraus P m * A₂ *
+      (finiteGeneralPOVMKraus P m)ᴴ
+  let A₄ : Matrix ι ι ℂ :=
+    ∑ l in T, finiteGeneralPOVMKraus N l * A₃ *
+      (finiteGeneralPOVMKraus N l)ᴴ
+  have h₁ : Matrix.PosSemidef A₁ := by
+    exact finiteGeneralEventSelectiveMatrix_posSemidef_arbitrary_matrix
+      R W A hA
+  have h₂ : Matrix.PosSemidef A₂ := by
+    exact finiteGeneralEventSelectiveMatrix_posSemidef_arbitrary_matrix
+      Q V A₁ h₁
+  have h₃ : Matrix.PosSemidef A₃ := by
+    exact finiteGeneralEventSelectiveMatrix_posSemidef_arbitrary_matrix
+      P U A₂ h₂
+  have h₄ : Matrix.PosSemidef A₄ := by
+    exact finiteGeneralEventSelectiveMatrix_posSemidef_arbitrary_matrix
+      N T A₃ h₃
+  have h₅ : Matrix.PosSemidef
+      (∑ k in S, finiteGeneralPOVMKraus M k * A₄ *
+        (finiteGeneralPOVMKraus M k)ᴴ) := by
+    exact finiteGeneralEventSelectiveMatrix_posSemidef_arbitrary_matrix
+      M S A₄ h₄
+  rw [finiteGeneralSelectiveMatrix_five_stage_finite_event_compose]
+  simpa [A₁, A₂, A₃, A₄] using h₅
+
+
 /-- The five-stage finite-event selective Kraus map is trace-dual to
 its composed Heisenberg effect for every complex input matrix. The
 effect is the finite sum of adjoint-products of the ordered five-Kraus
