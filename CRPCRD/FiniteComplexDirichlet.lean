@@ -301,6 +301,33 @@ theorem finiteComplexRelationalDirichlet_globalPhase_invariant
   rw [← mul_sub, Complex.normSq_mul, hθ, one_mul]
 
 
+/-- Multiplying every amplitude by an arbitrary complex scalar scales
+the finite relational Dirichlet energy by the squared modulus of that
+scalar. This extends unit-phase invariance to contractions, amplifications,
+and the zero scalar.
+
+**Assumptions:** a finite complex amplitude field, arbitrary real
+coupling and edge-weight data, and an arbitrary complex scalar. No
+positivity, symmetry, or normalization assumption is required. -/
+theorem finiteComplexRelationalDirichlet_commonScalar_scale
+    {n : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ)
+    (ψ : Fin n → ℂ) (θ : ℂ) :
+    finiteComplexRelationalDirichlet γ W
+        (fun i => θ * ψ i) =
+      Complex.normSq θ * finiteComplexRelationalDirichlet γ W ψ := by
+  unfold finiteComplexRelationalDirichlet
+  rw [Finset.mul_sum]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  rw [← mul_sub, Complex.normSq_mul]
+  ring
+
+
+
+
 
 
 /-- Zero relational Dirichlet energy is characterized by constancy
