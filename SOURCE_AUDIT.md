@@ -21946,3 +21946,16 @@ Added `finiteGeneralMixedOutcomeWeight_seven_stage_last_event_mono_arbitrary_pos
 **Duplicate and placement check:** exact declaration-name inspection found no prior declaration. The theorem is appended inside `namespace CRPCRD`, after the seven-stage arbitrary-positive-semidefinite nonnegativity theorem it uses, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** source implementation is pushed to `main` in commit `644aea71408eaee77bfb30717ca346d161b1f7a6`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 七段階逐次測定の最終イベント差分に対するBorn重み加法則 (2026-12-29)
+
+Added `finiteGeneralMixedOutcomeWeight_seven_stage_sdiff_additivity_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For seven sequential finite general-POVM measurements, the joint weight of a larger final event is exactly the sum of the weight of a contained final event and the weight of the set difference. This is an exact decomposition law, not merely a monotonicity inequality.
+
+**Assumptions:** finite coordinate type and seven finite outcome types; seven normalized finite general POVMs with positive effects; arbitrary finite events at the first six stages; nested final events `Y ⊆ Z`; and an arbitrary complex input matrix. No positivity, Hermiticity, trace-one normalization, positive-event-probability, commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection found no previous declaration. The theorem is appended inside `namespace CRPCRD`, immediately after the seven-stage final-event monotonicity theorem, and outside proof blocks/doc-comment gaps. It uses finite disjoint-union decomposition of the final outcome sum. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
