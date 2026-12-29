@@ -14675,19 +14675,20 @@ theorem finiteGeneralMixedOutcomeWeight_eight_stage_finite_event_nonneg_arbitrar
     finiteGeneralTrace_re_nonneg (C * A * Cᴴ) hC
 
 
-/-- For eight sequential finite general-POVM measurements, enlarging
-the eighth-stage event from `Z` to `H` decomposes the joint Born
-weight exactly into the contribution from `Z` and that from
-`H \ Z`. The identity holds for arbitrary complex input matrices,
-not only positive or normalized states.
+/-- For eight sequential finite general-POVM measurements, enlarging the
+eighth-stage event from `Z` to `H` cannot decrease the joint Born
+weight. The result holds for every positive-semidefinite input matrix,
+including unnormalized inputs, and follows by summing the nonnegative
+contributions of the newly included outcomes.
 
 **Assumptions:** finite coordinate type and eight finite outcome types;
-eight normalized finite general POVMs with positive effects;
-arbitrary finite events at the first seven stages; nested final events
-`Z ⊆ H`; and an arbitrary complex input matrix. No positivity,
-Hermiticity, trace-one normalization, positive-event-probability,
-commutativity, invertibility, or full-rank assumption is imposed. -/
-theorem finiteGeneralMixedOutcomeWeight_eight_stage_sdiff_additivity_arbitrary_matrix
+eight normalized finite general POVMs with positive effects; arbitrary
+finite events at the first seven stages; nested final events
+`Z ⊆ H`; and an arbitrary complex input matrix satisfying
+`Matrix.PosSemidef A`. No trace-one normalization, positive-event-
+probability, commutativity, invertibility, or full-rank assumption is
+required. -/
+theorem finiteGeneralMixedOutcomeWeight_eight_stage_last_event_mono_arbitrary_posSemidef
     {ι κ lam mu nu xi om pi rho : Type*}
     [Fintype ι] [DecidableEq ι]
     [Fintype κ] [DecidableEq κ]
@@ -14731,21 +14732,16 @@ theorem finiteGeneralMixedOutcomeWeight_eight_stage_sdiff_additivity_arbitrary_m
                       finiteGeneralPOVMKraus L p) *
                         finiteGeneralPOVMKraus O q) *
                           finiteGeneralPOVMKraus B r)ᴴ))).re
-    (∑ r in H, branchWeight r) =
-      (∑ r in Z, branchWeight r) +
-        (∑ r in H \ Z, branchWeight r) := by
+    (∑ r in Z, branchWeight r) ≤
+      ∑ r in H, branchWeight r := by
   intro branchWeight
   classical
-  have hdisj : Disjoint Z (H \ Z) := by
-    apply Finset.disjoint_left.mpr
-    intro r hrZ hrDiff
-    exact (Finset.mem_sdiff.mp hrDiff).2 hrZ
-  have hunion : Z ∪ (H \ Z) = H :=
-    Finset.union_sdiff_of_subset hZH
-  have hsum := Finset.sum_union (f := branchWeight) hdisj
-  rw [hunion] at hsum
-  exact hsum
-
+  apply Finset.sum_le_sum_of_subset_of_nonneg hZH
+  intro r hrZ hrH
+  have hr :=
+    finiteGeneralMixedOutcomeWeight_eight_stage_finite_event_nonneg_arbitrary_posSemidef
+      M N P Q R L O B S T U V W X Y {r} A hA
+  simpa [branchWeight] using hr
 
 
 /-- For nine sequential finite general-POVM measurements, enlarging
