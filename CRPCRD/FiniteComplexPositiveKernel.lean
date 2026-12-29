@@ -429,6 +429,17 @@ noncomputable def finiteWeightedSamplePositiveKernelChain
       finiteWeightedSamplePositiveKernelChain
         (finiteWeightedSamplePositiveKernel K w) ws
 
+/-- The coefficient vector induced by a finite sequence of samplings.
+Each new sampling multiplies the current coefficients by its
+coordinatewise square-root weight. -/
+noncomputable def finiteWeightedSampleCoefficientChain
+    {N : ℕ} :
+    List (FiniteNonnegativeWeights N) → (Fin N → ℂ) → (Fin N → ℂ)
+  | [], c => c
+  | w :: ws, c =>
+      finiteWeightedSampleCoefficientChain ws
+        (fun i => (Real.sqrt (w.value i) : ℂ) * c i)
+
 /-- Arbitrarily many successive nonnegative diagonal samplings
 compose exactly at the Hermitian quadratic-form level. The list may
 be empty, and zero weights are allowed at every stage. The resulting
