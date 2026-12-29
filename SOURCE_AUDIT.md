@@ -21739,3 +21739,16 @@ Added `finiteGeneralEventConditionalDensity_finite_disjoint_union_of_nonempty` t
 **Duplicate and placement check:** exact declaration-name inspection found no prior declaration. The theorem is placed inside `namespace CRPCRD`, immediately after the existing finite-disjoint-family conditional-state mixture theorem it generalizes and before the next theorem's doc comment. The proof derives union positivity from one member's positive probability, nonnegativity of all other event probabilities, and finite disjoint additivity. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限イベント部分分割と残余イベントによる条件付き状態の再構成 (2026-12-29)
+
+Added `finiteGeneralEventConditionalDensity_finite_subpartition_reconstruct_nonselective` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It proves that a finite pairwise-disjoint selected family, together with the complementary residual event, reconstructs the nonselective post-measurement output as the probability-weighted sum of the conditional density states of each selected cell and the residual branch. The selected family need not cover the outcome space.
+
+**Assumptions:** finite coordinate, outcome, and event-index types; a normalized finite POVM with positive effects; a finite density input; pairwise-disjoint finite outcome events; and strictly positive probabilities for every selected cell, the selected union, and its complement. No coverage, commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact declaration-name inspection found no existing declaration. The theorem is placed inside `namespace CRPCRD`, after all referenced selective-output decomposition and conditional-state scaling/mixture declarations, immediately before the namespace terminator, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
