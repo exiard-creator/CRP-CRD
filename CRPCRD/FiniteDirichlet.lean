@@ -175,5 +175,44 @@ theorem finiteDirectionalDirichletForm_relabel_invariant
             (fun i => ∑ j, w i j * (f i - f j) ^ 2)
 
 
+/-- A common real affine transformation of a finite profile scales its
+weighted Dirichlet energy by the square of the linear coefficient.
+The translation cancels from every edge difference. This holds for
+arbitrary directed real edge weights, without positivity, symmetry,
+connectivity, or normalization assumptions.
+
+**Assumptions:** a finite vertex set, an arbitrary real profile, real
+directed edge weights, and arbitrary real affine coefficients. -/
+theorem finiteDirectionalDirichletForm_affine_covariant
+    {n : ℕ} (w : Fin n → Fin n → ℝ) (f : Fin n → ℝ)
+    (a b : ℝ) :
+    finiteDirectionalDirichletForm
+        (w) (fun i => a * f i + b) =
+      a ^ 2 * finiteDirectionalDirichletForm w f := by
+  unfold finiteDirectionalDirichletForm
+  have hsum :
+      (∑ i, ∑ j,
+          w i j * (a ^ 2 * (f i - f j) ^ 2)) =
+        a ^ 2 * ∑ i, ∑ j, w i j * (f i - f j) ^ 2 := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  calc
+    (∑ i, ∑ j,
+        w i j * ((a * f i + b) - (a * f j + b)) ^ 2) =
+      ∑ i, ∑ j, w i j * (a ^ 2 * (f i - f j) ^ 2) := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        apply Finset.sum_congr rfl
+        intro j hj
+        congr 1
+        ring
+    _ = a ^ 2 * ∑ i, ∑ j, w i j * (f i - f j) ^ 2 := hsum
+
+
 
 end CRPCRD.Omnidirectional
