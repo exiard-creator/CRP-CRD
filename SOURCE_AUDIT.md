@@ -21985,3 +21985,16 @@ Added `finiteGeneralMixedOutcomeWeight_eight_stage_sdiff_additivity_arbitrary_ma
 **Duplicate and placement check:** exact-name search found no prior declaration. The theorem is placed inside `namespace CRPCRD`, after the eight-stage arbitrary-positive-semidefinite nonnegativity theorem, outside proof blocks and doc-comment gaps. All finite outcome types and instances are explicit. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 九段階逐次測定の最終イベント差分に対するBorn重み加法則 (2026-12-29)
+
+Added `finiteGeneralMixedOutcomeWeight_nine_stage_sdiff_additivity_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For nine sequential finite general-POVM measurements, the joint Born weight of a larger ninth-stage event is exactly the sum of the weight for a contained event and the weight for its set difference. The identity holds for arbitrary complex input matrices, without positivity or normalization assumptions.
+
+**Assumptions:** finite coordinate type and nine finite outcome types; nine normalized finite general POVMs with positive effects; arbitrary finite events at the first eight stages; nested ninth-stage events `U ⊆ V`; and an arbitrary complex input matrix. No positivity, Hermiticity, trace-one normalization, positive-event-probability, commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection found no prior declaration. The theorem is appended inside `namespace CRPCRD`, after the eight-stage exact difference-additivity theorem, and outside proof blocks/doc-comment gaps. All finite outcome types and instances are explicit. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
