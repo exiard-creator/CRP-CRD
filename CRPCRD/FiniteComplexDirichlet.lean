@@ -242,6 +242,48 @@ theorem finiteComplexRelationalDirichlet_eq_zero_iff_connected_constant
     exact hconstant i j
 
 
+/-- Zero relational Dirichlet energy is equivalent to the
+amplitude being constant along every connected component of the
+undirected positive-weight support graph. Unlike the global
+connectedness characterization, this statement permits multiple
+components and imposes no relation between their amplitudes.
+
+**Assumptions:** finite vertex type, positive coupling, nonnegative
+directed edge weights. An undirected support edge is present when
+either orientation has strictly positive weight; symmetry of the
+weight matrix and global connectedness are not assumed. -/
+theorem finiteComplexRelationalDirichlet_eq_zero_iff_componentwise_constant
+    {n : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ) (ψ : Fin n → ℂ)
+    (hγ : 0 < γ) (hW : ∀ i j, 0 ≤ W i j) :
+    finiteComplexRelationalDirichlet γ W ψ = 0 ↔
+      ∀ i j,
+        Relation.ReflTransGen
+          (fun a b : Fin n => 0 < W a b ∨ 0 < W b a) i j →
+          ψ i = ψ j := by
+  constructor
+  · intro hzero i j hpath
+    have hedge :
+        ∀ a b, 0 < W a b → ψ a = ψ b := by
+      intro a b hab
+      exact
+        (finiteComplexRelationalDirichlet_eq_zero_iff_positive_edge_agreement
+          γ W ψ hγ hW).mp hzero a b hab
+    induction hpath with
+    | refl => rfl
+    | tail hab hbc ih =>
+        rcases hbc with hforward | hbackward
+        · exact ih.trans (hedge _ _ hforward)
+        · exact ih.trans (hedge _ _ hbackward).symm
+  · intro hcomponent
+    apply
+      (finiteComplexRelationalDirichlet_eq_zero_iff_positive_edge_agreement
+        γ W ψ hγ hW).2
+    intro i j hij
+    exact hcomponent i j
+      (Relation.ReflTransGen.tail
+        (Relation.ReflTransGen.refl i) (Or.inl hij))
+
+
 /-- A common unit-modulus phase applied to the entire amplitude
 field leaves the finite relational Dirichlet energy unchanged. -/
 theorem finiteComplexRelationalDirichlet_globalPhase_invariant
