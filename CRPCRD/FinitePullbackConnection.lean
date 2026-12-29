@@ -627,6 +627,42 @@ theorem discreteTetrahedronBoundaryHolonomy_eq_zero
     discreteTriangleHolonomy_eq_curvature A hA i j k]
   exact discreteTetrahedronBoundaryCurvature_eq_zero A i j k l
 
+/-- The oriented U(1) holonomies of the four faces of a finite
+tetrahedron satisfy the multiplicative boundary identity: the product
+with alternating inverse orientations is one. This is the exponentiated
+simplicial boundary relation, assuming an antisymmetric edge connection. -/
+theorem discreteTetrahedronBoundaryU1Holonomy_eq_one
+    {V : Type*} (A : DiscreteConnection V)
+    (hA : ∀ x y, A y x = -A x y) (i j k l : V) :
+    discretePathHolonomy A j [k, l, j] *
+      (discretePathHolonomy A i [k, l, i])⁻¹ *
+      discretePathHolonomy A i [j, l, i] *
+      (discretePathHolonomy A i [j, k, i])⁻¹ = 1 := by
+  unfold discretePathHolonomy
+  rw [← Complex.exp_neg, ← Complex.exp_neg]
+  rw [← Complex.exp_add, ← Complex.exp_add, ← Complex.exp_add]
+  have hboundary := discreteTetrahedronBoundaryHolonomy_eq_zero A hA i j k l
+  have hboundaryC :
+      (discretePathIntegral A j [k, l, j] : ℂ) -
+        (discretePathIntegral A i [k, l, i] : ℂ) +
+        (discretePathIntegral A i [j, l, i] : ℂ) -
+        (discretePathIntegral A i [j, k, i] : ℂ) = 0 := by
+    exact_mod_cast hboundary
+  have hphase :
+      Complex.I * (discretePathIntegral A j [k, l, j] : ℂ) +
+        Complex.I * (-(discretePathIntegral A i [k, l, i] : ℂ)) +
+        Complex.I * (discretePathIntegral A i [j, l, i] : ℂ) +
+        Complex.I * (-(discretePathIntegral A i [j, k, i] : ℂ)) = 0 := by
+    calc
+      _ = Complex.I *
+          ((discretePathIntegral A j [k, l, j] : ℂ) -
+            (discretePathIntegral A i [k, l, i] : ℂ) +
+            (discretePathIntegral A i [j, l, i] : ℂ) -
+            (discretePathIntegral A i [j, k, i] : ℂ)) := by ring
+      _ = 0 := by rw [hboundaryC]; simp
+  rw [hphase]
+  simp
+
 
 
 /-- Additive transport is linear in the edge connection. -/
