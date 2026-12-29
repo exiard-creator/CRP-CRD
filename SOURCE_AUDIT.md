@@ -21559,3 +21559,16 @@ Added `finiteGeneralSelectiveMatrix_thirteen_stage_finite_event_effect_trace_arb
 **Duplicate and placement check:** exact declaration-name search found no prior declaration. The theorem is placed after the twelve-stage trace-duality theorem, inside `namespace CRPCRD`, before the twelve-stage composition theorem and outside proof blocks and doc-comment gaps. The proof distributes the thirteenth finite sum through matrix multiplication and trace, then applies cyclicity of trace branchwise. No existing definition or theorem statement was changed.
 
 **VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `b069d80`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralSelectiveMatrix_thirteen_stage_finite_event_effect_trace_arbitrary_matrix`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM のイベント・補イベント間の任意行列トレース保存則 (2026-12-29)
+
+Added `finiteGeneralEventSelectiveMatrix_trace_compl_conservation_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. The theorem proves that the complex traces of the selective Kraus outputs for an arbitrary finite event and its complement sum exactly to the input trace. Unlike the trace-nonincreasing inequality, this is an exact conservation identity and holds for arbitrary complex matrices, without positivity or Hermiticity assumptions.
+
+**Assumptions:** finite coordinate and outcome types from the enclosing section; a normalized finite general POVM with positive effects; an arbitrary finite event; and an arbitrary complex input matrix. No positivity, Hermiticity, trace-one normalization, commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection found no prior declaration. The theorem is placed inside `namespace CRPCRD` and the existing `noncomputable section`, immediately after `finiteGeneralEventSelectiveMatrix_trace_le_input_trace`, after the referenced arbitrary-matrix event trace identity, and before the next theorem's doc comment. Its proof combines the event/complement partition of the finite outcome set with POVM normalization and trace linearity. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation commit `f24493f13b6eb918c94a729e3f5b1f5b7fc2a398` is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
