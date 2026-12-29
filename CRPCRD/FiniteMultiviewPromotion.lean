@@ -282,4 +282,42 @@ theorem finiteMultiviewObjective_two_sided_quadratic_growth
   exact ⟨hcoercive (x - xstar), hbounded (x - xstar)⟩
 
 
+/-- The two-sided objective-gap estimate around a normal-equation
+solution is equivalent to the corresponding two-sided quadratic-form
+bounds on the information operator.
+
+**Assumptions:** the finite three-dimensional real coordinate space,
+a self-adjoint linear information operator, constants m > 0 and M > 0,
+and a normal-equation solution H xstar = b. The equivalence quantifies
+over every candidate reconstruction and every error vector; it needs
+no eigenbasis or diagonalization. -/
+theorem finiteMultiviewObjective_two_sided_quadratic_growth_iff_operator_bounds
+    (H : Vec3 →ₗ[ℝ] Vec3) (b xstar : Vec3)
+    (m M : ℝ) (hm : 0 < m) (hM : 0 < M)
+    (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
+    (hnormal : H xstar = b) :
+    (∀ x : Vec3,
+      m * normSq3 (x - xstar) ≤
+          finiteMultiviewObjective H b x -
+            finiteMultiviewObjective H b xstar ∧
+        finiteMultiviewObjective H b x -
+            finiteMultiviewObjective H b xstar ≤
+          M * normSq3 (x - xstar)) ↔
+    (∀ e : Vec3,
+      m * normSq3 e ≤ dot3 (H e) e ∧
+        dot3 (H e) e ≤ M * normSq3 e) := by
+  constructor
+  · intro hobjective e
+    have hgap := hobjective (e + xstar)
+    have hdiff := finiteMultiviewObjective_difference
+      H b xstar (e + xstar) hself hnormal
+    have hcancel : (e + xstar) - xstar = e := by
+      abel
+    rw [hdiff, hcancel] at hgap
+    exact hgap
+  · intro hquadratic x
+    rw [finiteMultiviewObjective_difference H b xstar x hself hnormal]
+    exact hquadratic (x - xstar)
+
+
 end CRPCRD.Omnidirectional
