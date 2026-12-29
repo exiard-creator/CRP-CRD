@@ -21763,5 +21763,5 @@ Added `finiteGeneralEventConditionalDensity_finite_subpartition_reconstruct_nons
 
 **Duplicate and placement check:** exact-name inspection found no existing declaration. The theorem is placed inside `namespace CRPCRD`, immediately after the finite subpartition reconstruction theorem it composes and before the namespace terminator. All type and instance parameters are explicit. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `08efdde`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. No `error/error.md` changes and no GitHub Actions were used.
 
