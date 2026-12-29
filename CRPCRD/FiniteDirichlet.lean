@@ -98,4 +98,52 @@ theorem finiteDirectionalDirichletForm_eq_zero_iff_constant_of_positive_weights
   · intro hconst
     exact finiteDirectionalDirichletForm_eq_zero_of_constant w f hconst
 
+
+/-- For arbitrary nonnegative finite directed edge weights, the
+Dirichlet energy vanishes exactly when the profile agrees across every
+edge whose weight is strictly positive. Edges of zero weight impose no
+constraint, so no completeness, symmetry, or connectivity assumption
+is needed.
+
+**Assumptions:** a finite vertex set, a real profile, and pointwise
+nonnegative directed edge weights. -/
+theorem finiteDirectionalDirichletForm_eq_zero_iff_positive_support_agreement
+    {n : ℕ} (w : Fin n → Fin n → ℝ) (f : Fin n → ℝ)
+    (hw : ∀ i j, 0 ≤ w i j) :
+    finiteDirectionalDirichletForm w f = 0 ↔
+      ∀ i j, 0 < w i j → f i = f j := by
+  constructor
+  · intro h i j hij
+    unfold finiteDirectionalDirichletForm at h
+    have houter :
+        ∀ i, (∑ j, w i j * (f i - f j) ^ 2) = 0 := by
+      have hzero := (Finset.sum_eq_zero_iff_of_nonneg
+        (fun i hi =>
+          Finset.sum_nonneg (fun j hj =>
+            mul_nonneg (hw i j) (sq_nonneg (f i - f j))))).mp h
+      intro i
+      exact hzero i (Finset.mem_univ i)
+    have hinner := (Finset.sum_eq_zero_iff_of_nonneg
+      (fun k hk =>
+        mul_nonneg (hw i k) (sq_nonneg (f i - f k)))).mp
+          (houter i)
+    have hterm := hinner j (Finset.mem_univ j)
+    have hsq : (f i - f j) ^ 2 = 0 :=
+      (mul_eq_zero.mp hterm).resolve_left (ne_of_gt hij)
+    exact sub_eq_zero.mp (sq_eq_zero_iff.mp hsq)
+  · intro hsupport
+    unfold finiteDirectionalDirichletForm
+    apply Finset.sum_eq_zero
+    intro i hi
+    apply Finset.sum_eq_zero
+    intro j hj
+    by_cases hzero : w i j = 0
+    · simp [hzero]
+    · have hpos : 0 < w i j :=
+        lt_of_le_of_ne (hw i j) (Ne.symm hzero)
+      rw [sub_eq_zero.mpr (hsupport i j hpos)]
+      simp
+
+
+
 end CRPCRD.Omnidirectional
