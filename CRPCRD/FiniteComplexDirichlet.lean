@@ -622,4 +622,37 @@ theorem finiteComplexRelationalDirichlet_cross_term_expansion
   simp only [Complex.star_def]
 
 
+/-- Reversing every directed edge weight leaves the finite complex
+relational Dirichlet energy unchanged. Thus the energy depends only
+on the symmetric part of an arbitrary signed directed weight matrix;
+its antisymmetric part contributes zero.
+
+**Assumptions:** a finite vertex type, an arbitrary complex amplitude
+field, arbitrary real coupling, and arbitrary real directed edge
+weights. No positivity or symmetry assumption is required. -/
+theorem finiteComplexRelationalDirichlet_transpose_invariant
+    {n : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ)
+    (ψ : Fin n → ℂ) :
+    finiteComplexRelationalDirichlet γ (fun i j => W j i) ψ =
+      finiteComplexRelationalDirichlet γ W ψ := by
+  unfold finiteComplexRelationalDirichlet
+  congr 1
+  calc
+    (∑ i, ∑ j,
+        W j i * Complex.normSq (ψ i - ψ j)) =
+      ∑ j, ∑ i,
+        W i j * Complex.normSq (ψ j - ψ i) := by
+          rw [Finset.sum_comm]
+    _ = ∑ i, ∑ j,
+        W i j * Complex.normSq (ψ i - ψ j) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          apply Finset.sum_congr rfl
+          intro j hj
+          congr 1
+          have hneg : ψ j - ψ i = -(ψ i - ψ j) := by ring
+          rw [hneg]
+          simp [Complex.normSq]
+
+
 end CRPCRD.Omnidirectional
