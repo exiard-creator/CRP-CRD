@@ -150,6 +150,36 @@ theorem finiteCurvatureEnergy_explicitEuler_increment
     inner_smul_right, real_inner_comm]
   <;> ring
 
+
+/-- Exact forced explicit-Euler curvature-energy balance with the
+adjoint damping and source terms made explicit. This separates the
+linear dissipation, source correlation, and discrete quadratic
+correction without replacing any of them by an estimate.
+
+**Assumptions:** real inner-product spaces, a curvature map with its
+specified adjoint codifferential, arbitrary real step/damping/source
+coupling, and arbitrary curvature and source vectors. No positivity,
+small-step, or orthogonality condition is required. -/
+theorem finiteCurvatureEnergy_explicitEuler_exact_dissipation_balance
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (τ η coupling : ℝ) (curvature : F) (source : A) :
+    ‖curvature + τ •
+        D.d (finiteConnectionVelocity D η coupling curvature source)‖ ^ 2 =
+      ‖curvature‖ ^ 2 +
+        2 * τ *
+          (-η * ‖D.codifferential curvature‖ ^ 2 +
+            coupling * (inner (D.codifferential curvature) source : ℝ)) +
+        τ ^ 2 *
+          ‖D.d (finiteConnectionVelocity D η coupling curvature source)‖ ^ 2 := by
+  rw [finiteCurvatureEnergy_explicitEuler_increment,
+    finiteCurvatureEnergyPairing]
+  rw [real_inner_self_eq_norm_sq]
+  rw [real_inner_self_eq_norm_sq]
+  ring
+
 /-- Finite explicit-Euler curvature-energy estimate. Under positive
 damping and a nonnegative step, the instantaneous source/dissipation
 bound controls the linear energy increment; the final quadratic term
