@@ -197,4 +197,38 @@ theorem finiteDiagonalReduction_trace_eq
   intro i hi
   exact finiteDiagonalReduction_diagonal K i
 
+
+/-- Complete diagonal reduction preserves positive semidefiniteness
+of every finite Hermitian positive kernel. The resulting quadratic
+form is the sum of the original diagonal populations weighted by
+coordinate norm-squares; no rank, normalization, or strict-positivity
+assumption is needed. -/
+theorem finiteDiagonalReduction_positive
+    {N : ℕ} (K : FiniteComplexPositiveKernel N) (c : Fin N → ℂ) :
+    0 ≤
+      (finiteComplexKernelQuadratic
+        (finiteDiagonalReduction K.kernel) c).re ∧
+      (finiteComplexKernelQuadratic
+        (finiteDiagonalReduction K.kernel) c).im = 0 := by
+  have hdiag (i : Fin N) :
+      K.kernel i i = (K.kernel i i).re := by
+    apply Complex.ext
+    · simp
+    · exact (finiteComplexPositiveKernel_diagonal_nonneg K i).2
+  have hquad :
+      finiteComplexKernelQuadratic
+          (finiteDiagonalReduction K.kernel) c =
+        (∑ i, Complex.normSq (c i) * (K.kernel i i).re : ℝ) := by
+    simp [finiteComplexKernelQuadratic, finiteDiagonalReduction,
+      hdiag, Complex.normSq_eq_conj_mul_self,
+      mul_comm, mul_left_comm, mul_assoc]
+  rw [hquad]
+  constructor
+  · simp only [Complex.ofReal_re]
+    apply Finset.sum_nonneg
+    intro i hi
+    exact mul_nonneg (Complex.normSq_nonneg _) 
+      (finiteComplexPositiveKernel_diagonal_nonneg K i).1
+  · simp
+
 end CRPCRD.Omnidirectional
