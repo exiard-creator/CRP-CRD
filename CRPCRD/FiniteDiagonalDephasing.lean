@@ -207,7 +207,7 @@ theorem finiteDiagonalReduction_hilbertSchmidt_selfAdjoint
     · intro j hj hji
       simp [finiteDiagonalReduction, Ne.symm hji]
     · intro hi
-      exact (Finset.mem_univ i) hi
+      exact absurd (Finset.mem_univ i) hi
   have hright (i : Fin N) :
       (∑ j, star (K i j) * finiteDiagonalReduction L i j) =
         star (K i i) * L i i := by
@@ -216,7 +216,7 @@ theorem finiteDiagonalReduction_hilbertSchmidt_selfAdjoint
     · intro j hj hji
       simp [finiteDiagonalReduction, Ne.symm hji]
     · intro hi
-      exact (Finset.mem_univ i) hi
+      exact absurd (Finset.mem_univ i) hi
   calc
     (∑ i, ∑ j,
         star (finiteDiagonalReduction K i j) * L i j) =
