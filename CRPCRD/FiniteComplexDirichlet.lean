@@ -619,6 +619,7 @@ theorem finiteComplexRelationalDirichlet_cross_term_expansion
   rw [show (ψ i + φ i) - (ψ j + φ j) =
       (ψ i - ψ j) + (φ i - φ j) by ring]
   rw [Complex.normSq_add]
+  simp only [Complex.star_def]
 
 
 end CRPCRD.Omnidirectional
