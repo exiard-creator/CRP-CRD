@@ -589,10 +589,10 @@ theorem finiteWeightedSampleComplexPureKernel_trace_eq_upper_bound_iff_supported
         (Complex.normSq_nonneg _)
   constructor
   · intro h i
-    have hall := hzero.mp (by rw [hgap, h])
+    have hall := hzero.mp (by rw [hgap, h]); simp
     have hi := hall i
     rcases mul_eq_zero.mp hi with hweight_eq | hnorm_eq
-    · exact Or.inl (sub_eq_zero.mp hweight_eq)
+    · exact Or.inl (sub_eq_zero.mp hweight_eq).symm
     · exact Or.inr (Complex.normSq_eq_zero.mp hnorm_eq)
   · intro h
     have hall :
