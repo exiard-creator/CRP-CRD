@@ -6723,4 +6723,111 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_solution_energy_bound
     _ = ∑ i, x i * f i := hdecomp.symm
 
 
+/-- Equality characterization for the finite weighted-graph
+Schrödinger resolvent energy estimate. Equality in the lower-bound
+estimate holds exactly when both nonnegative remainder terms vanish:
+the excess of the shifted on-site quadratic form over its uniform
+lower bound, and the graph Dirichlet energy.
+
+**Assumptions:** a finite undirected weighted graph with symmetric
+nonnegative edge weights, an arbitrary real potential and shift, a
+uniform lower bound on the shifted on-site coefficients, and a real
+solution of the coordinatewise inhomogeneous resolvent equation.
+No connectedness, strict edge positivity, or positivity of the lower
+bound is assumed. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_energy_bound_eq_iff_remainders_zero
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (c δ : ℝ)
+    (hdiag : ∀ i : Fin n, δ ≤ c + G.potential i)
+    (f x : Fin n → ℝ)
+    (hsolve : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i) :
+    δ * (∑ i, (x i) ^ 2) = ∑ i, x i * f i ↔
+      (∑ i, (c + G.potential i - δ) * (x i) ^ 2) = 0 ∧
+        (1 / 2 : ℝ) *
+          ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 = 0 := by
+  have hdecomp :
+      (∑ i, x i * f i) =
+        (∑ i, (c + G.potential i) * (x i) ^ 2) +
+          (1 / 2 : ℝ) *
+            ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+    calc
+      (∑ i, x i * f i) =
+          ∑ i, x i *
+            (c * x i +
+              (G.potential i * x i +
+                finiteWeightedGraphP123LaplacianAction G x i)) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              rw [hsolve i]
+      _ = ∑ i,
+          ((c + G.potential i) * (x i) ^ 2 +
+            x i * finiteWeightedGraphP123LaplacianAction G x i) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              ring
+      _ = (∑ i, (c + G.potential i) * (x i) ^ 2) +
+          ∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i :=
+            Finset.sum_add_distrib
+      _ = (∑ i, (c + G.potential i) * (x i) ^ 2) +
+          (1 / 2 : ℝ) *
+            ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+              rw [finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy]
+  have hdiag_split :
+      (∑ i, (c + G.potential i) * (x i) ^ 2) =
+        δ * (∑ i, (x i) ^ 2) +
+          ∑ i, (c + G.potential i - δ) * (x i) ^ 2 := by
+    calc
+      (∑ i, (c + G.potential i) * (x i) ^ 2) =
+          ∑ i, (δ * (x i) ^ 2 +
+            (c + G.potential i - δ) * (x i) ^ 2) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              ring
+      _ = (∑ i, δ * (x i) ^ 2) +
+          ∑ i, (c + G.potential i - δ) * (x i) ^ 2 :=
+            Finset.sum_add_distrib
+      _ = δ * (∑ i, (x i) ^ 2) +
+          ∑ i, (c + G.potential i - δ) * (x i) ^ 2 := by
+            rw [Finset.mul_sum]
+  have hgap :
+      (∑ i, x i * f i) - δ * (∑ i, (x i) ^ 2) =
+        (∑ i, (c + G.potential i - δ) * (x i) ^ 2) +
+          (1 / 2 : ℝ) *
+            ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+    rw [hdecomp, hdiag_split]
+    ring
+  have hdiag_nonneg :
+      0 ≤ ∑ i, (c + G.potential i - δ) * (x i) ^ 2 := by
+    apply Finset.sum_nonneg
+    intro i hi
+    exact mul_nonneg (sub_nonneg.mpr (hdiag i)) (sq_nonneg (x i))
+  have hedge_nonneg :
+      0 ≤ (1 / 2 : ℝ) *
+        ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+    apply mul_nonneg
+    · norm_num
+    · apply Finset.sum_nonneg
+      intro i hi
+      apply Finset.sum_nonneg
+      intro j hj
+      exact mul_nonneg (G.kappa_nonneg i j) (sq_nonneg (x i - x j))
+  constructor
+  · intro heq
+    have hzero :
+        (∑ i, (c + G.potential i - δ) * (x i) ^ 2) +
+          (1 / 2 : ℝ) *
+            ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 = 0 := by
+      rw [← hgap]
+      linarith
+    constructor <;> linarith
+  · rintro ⟨hdiag_zero, hedge_zero⟩
+    have hzero :
+        (∑ i, x i * f i) - δ * (∑ i, (x i) ^ 2) = 0 := by
+      rw [hgap, hdiag_zero, hedge_zero]
+      ring
+    linarith
+
+
 end CRPCRD
