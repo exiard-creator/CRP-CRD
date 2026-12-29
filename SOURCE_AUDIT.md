@@ -21647,4 +21647,17 @@ Added `finiteGeneralMixedOutcomeProbability_sdiff_additivity` to `CRPCRD/FiniteG
 
 **Duplicate and placement check:** exact declaration-name inspection found no existing declaration. The theorem is placed inside `namespace CRPCRD`, after the previously added nested-event operator and trace-difference laws, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `7f80386`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_sdiff_additivity`. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
+## 有限一般 POVM の任意有限イベント族に対するBorn確率劣加法性 (2026-12-29)
+
+Added `finiteGeneralMixedOutcomeProbability_finite_family_subadditivity` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. The theorem proves that the Born probability of the union of any finite family of outcome events is at most the sum of the individual event probabilities. Unlike the existing finite disjoint-union equality, this bound permits arbitrary overlap and counts repeated outcomes with multiplicity only on the upper-bound side.
+
+**Assumptions:** finite coordinate and outcome types; a normalized finite general POVM with positive effects; a finite index set and an arbitrary finite outcome event for each index; and a finite density input. No pairwise-disjointness, positive-probability, commutativity, invertibility, or full-rank assumption is required.
+
+**Duplicate and placement check:** exact-name grep found no existing declaration. The theorem is placed inside `namespace CRPCRD`, after the existing event inclusion-exclusion and monotonicity results it uses, at the end of the namespace and outside proof blocks/doc-comment gaps. All finite type and decidable-equality instances are explicit because the declaration is outside the ambient section. No existing definition or theorem statement was changed.
+
 **UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
