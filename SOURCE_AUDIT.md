@@ -31,7 +31,7 @@
 | 全方向 8.7 | — / — | 未形式化 | — | 未着手 | 対応するLean定理なし |
 | 全方向 9.1 | FiniteObservationFiberClosure.lean / observationFiber_iff_exactReducedEvolution, observationFiber_iff_exactReducedEvolutionFamily | 一般 | 任意の状態型・読出し写像・進化写像、ファイバー不変性 | 証明済み | 集合論的同値。連続性・線形性は仮定しない |
 | 全方向 9.2 | FiniteObservationFiberClosure.lean, ObservationKernel.lean / twoState_prediction_error_lower_bound, twoStatePredictionErrorLowerBound | 一般 | ノルム空間、同一読出しの2状態、任意の決定論的予測器 | 証明済み | 2状態に対する一般ノルム下界 |
-| 全方向 9.3 | FiniteDirichlet.lean, FiniteComplexDirichlet.lean / finiteDirectionalDirichletForm_nonneg, finiteComplexRelationalDirichlet_nonneg, equal_intensity_different_relational_dissipation | 有限版 | 有限グラフ、非負辺重み、複素振幅 | 一部 | 有限グラフDirichlet形式。球面連続作用素は未形式化 |
+| 全方向 9.3 | FiniteDirichlet.lean, FiniteComplexDirichlet.lean / finiteDirectionalDirichletForm_nonneg, finiteComplexRelationalDirichlet_nonneg, equal_intensity_different_relational_dissipation, finiteComplexRelationalDirichlet_eq_zero_iff_positive_edge_agreement（未検証） | 有限版 | 有限グラフ、非負辺重み、複素振幅、正結合係数 | 一部 | 有限グラフDirichlet形式。球面連続作用素は未形式化 |
 | 全方向 9.4 | FiniteSpectralSectors.lean / finiteModeDirichletEnergy_eq_retained_add_tail, finiteModeDiscardedTailEnergy_nonneg, finiteModeCoupling_preserves_spectral_sector | 有限版 | 有限モード、対角固有値、有限選択モード | 一部 | 球面調和関数・Funk–Hecke作用素・連続スペクトル定理は未構成 |
 | 全方向 9.5 | FiniteSpectralSectors.lean / finiteModeCoupling_commutes_cutoff_iff_no_cross_terms, finiteModeHeatEvolution_commutes_cutoff | 有限版 | 有限モード、ブロック対角結合 | 一部 | 有限モード切断の自律性。連続角度進化は未形式化 |
 | 全方向 9.6 | AnisotropicMemoryEstimate.lean / anisotropicMemoryKernel_norm_bound, anisotropicInitialForcing_norm_bound, anisotropicMemoryResponse_finite_bound | 一般 | ノルム上界、結合ブロック・未解決伝播の有界性 | 一部 | 有限離散累積評価。連続時間の積分核ではない |
