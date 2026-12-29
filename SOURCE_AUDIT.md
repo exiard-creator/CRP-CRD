@@ -21894,3 +21894,16 @@ Added `finiteGeneralSelectiveMatrix_seven_stage_finite_event_posSemidef_arbitrar
 **Duplicate and placement check:** exact declaration-name inspection found no prior declaration. The theorem is placed inside `namespace CRPCRD`, immediately after the seven-stage finite-event composition theorem it uses and before the subsequent six-stage trace-duality theorem. It is outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 七段階有限イベント測定の密度状態Born確率・Heisenberg効果トレース公式 (2026-12-29)
+
+Added `finiteGeneralMixedOutcomeProbability_seven_stage_finite_event_effect_trace` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It specializes the existing seven-stage arbitrary-matrix trace-duality theorem to a finite density state and identifies the joint coarse-grained Born weight with the real trace pairing of the input state and the composed Heisenberg-picture event effect.
+
+**Assumptions:** finite coordinate type and seven finite outcome types; seven normalized finite general POVMs with positive effects; arbitrary finite event subsets at all seven stages; and a finite density state (positive semidefinite with trace one). No positive-event-probability, commutativity, invertibility, or full-rank assumption is imposed. All finite-type parameters and instances are explicit.
+
+**Duplicate and placement check:** exact declaration-name inspection found no prior declaration. The theorem is placed immediately after the seven-stage arbitrary-matrix trace-duality theorem it specializes and before the eight-stage theorem, inside `namespace CRPCRD`, outside proof blocks and doc-comment gaps. Its proof applies `congrArg Complex.re` to the existing trace-duality identity. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
