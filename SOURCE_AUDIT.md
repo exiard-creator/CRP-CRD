@@ -6,7 +6,7 @@ Added `finiteGeneralSelectiveMatrix_finite_disjoint_subpartition_sum_arbitrary_m
 
 **Duplicate and placement check:** exact-name search found no existing declaration. The theorem is appended inside `namespace CRPCRD`, after all referenced definitions and existing arbitrary-matrix event identities, outside the earlier `noncomputable section`, proof blocks, and doc-comment gaps. All finite-type assumptions are explicit. Its proof is the finite `biUnion` sum decomposition. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `4048605`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralSelectiveMatrix_finite_disjoint_subpartition_sum_arbitrary_matrix`. No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
