@@ -345,6 +345,19 @@ theorem finiteComplexPureKernel_trace_eq_one {N : ℕ}
   exact_mod_cast hnorm
 
 
+/-- The finite trace of an arbitrary pure kernel is exactly
+the squared norm of its feature vector. Unlike the normalized trace
+identity, this formula imposes no normalization or nonzero assumption. -/
+theorem finiteComplexPureKernel_trace_eq_normSq_sum {N : ℕ}
+    (ψ : Fin N → ℂ) :
+    (∑ i, finiteComplexPureKernel ψ i i) =
+      (∑ i, Complex.normSq (ψ i) : ℝ) := by
+  simp_rw [finiteComplexPureKernel_diagonal]
+  exact_mod_cast
+    (show (∑ i, Complex.normSq (ψ i)) =
+      ∑ i, Complex.normSq (ψ i) from rfl)
+
+
 /-- Weighted sampling of a pure kernel remains a pure kernel, with
 the state vector multiplied pointwise by the square root of the
 sampling weight. -/
