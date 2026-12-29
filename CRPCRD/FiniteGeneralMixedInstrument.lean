@@ -9588,6 +9588,70 @@ theorem finiteGeneralEventSelectiveMatrix_trace_le_input_trace
     _ = (Matrix.trace A).re := congrArg Complex.re htotal
 
 
+/-- The traces of the selective outputs for a finite event and its
+complement conserve the input trace exactly, even for an arbitrary
+complex input matrix. This is stronger than a trace-nonincreasing
+bound: the trace deficit of either branch is exactly accounted for
+by the complementary branch.
+
+**Assumptions:** finite coordinate and outcome types (from the enclosing
+section); a normalized finite general POVM with positive effects; an
+arbitrary finite event; and an arbitrary complex input matrix. No
+positivity, Hermiticity, trace-one normalization, commutativity,
+invertibility, or full-rank assumption is imposed. -/
+theorem finiteGeneralEventSelectiveMatrix_trace_compl_conservation_arbitrary_matrix
+    (M : FiniteGeneralPOVM ι κ)
+    (S : Finset κ)
+    (A : Matrix ι ι ℂ) :
+    Matrix.trace
+        (∑ k in S,
+          finiteGeneralPOVMKraus M k * A *
+            (finiteGeneralPOVMKraus M k)ᴴ) +
+      Matrix.trace
+        (∑ k in Sᶜ,
+          finiteGeneralPOVMKraus M k * A *
+            (finiteGeneralPOVMKraus M k)ᴴ) =
+      Matrix.trace A := by
+  classical
+  have heffects :
+      (∑ k in S, M.effects k) +
+        (∑ k in Sᶜ, M.effects k) =
+          ∑ k, M.effects k := by
+    have hdisj : Disjoint S Sᶜ := by
+      simp
+    have hunion : S ∪ Sᶜ = (Finset.univ : Finset κ) := by
+      ext k
+      simp
+    calc
+      (∑ k in S, M.effects k) +
+          (∑ k in Sᶜ, M.effects k) =
+        ∑ k in S ∪ Sᶜ, M.effects k := by
+          rw [Finset.sum_union hdisj]
+      _ = ∑ k, M.effects k := by
+          rw [hunion]
+  calc
+    Matrix.trace
+        (∑ k in S,
+          finiteGeneralPOVMKraus M k * A *
+            (finiteGeneralPOVMKraus M k)ᴴ) +
+      Matrix.trace
+        (∑ k in Sᶜ,
+          finiteGeneralPOVMKraus M k * A *
+            (finiteGeneralPOVMKraus M k)ᴴ) =
+      Matrix.trace (A * (∑ k in S, M.effects k)) +
+        Matrix.trace (A * (∑ k in Sᶜ, M.effects k)) := by
+          rw [finiteGeneralEventSelectiveMatrix_trace_eq_effect_arbitrary_matrix,
+            finiteGeneralEventSelectiveMatrix_trace_eq_effect_arbitrary_matrix]
+    _ = Matrix.trace
+        (A * ((∑ k in S, M.effects k) +
+          (∑ k in Sᶜ, M.effects k))) := by
+          rw [← Matrix.trace_add, ← Matrix.mul_add]
+    _ = Matrix.trace (A * (∑ k, M.effects k)) := by
+          rw [heffects]
+    _ = Matrix.trace A := by
+          rw [M.normalized, Matrix.mul_one]
+
+
 /-- The unnormalized selective outputs of any finite event and its
 complement add exactly to the nonselective measurement output. This is
 the operator-level completeness law for coarse-grained instrument
