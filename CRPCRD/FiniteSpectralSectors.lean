@@ -2617,4 +2617,36 @@ theorem finiteModeCoupling_implicitMidpoint_retained_energy_eq
   rw [hfluxsum] at hretained
   linarith
 
+
+/-- The decrease of finite spectral energy over any heat-evolution
+interval splits exactly into the decrease of the retained sector and
+the decrease of the discarded tail. This is an interval form of the
+spectral energy ledger, so it applies after an arbitrary earlier
+evolution time, not only from the initial state.
+
+**Assumptions:** a finite coordinate set, arbitrary real spectral
+values and amplitudes, arbitrary real damping and interval endpoints,
+and a decidable mode-selection predicate. No positivity or time-order
+assumption is required for the exact identity. -/
+theorem finiteModeHeatEnergy_interval_loss_eq_retained_add_discarded
+    {n : ℕ} (κ s t : ℝ) (eigenvalue f : Fin n → ℝ)
+    (P : Fin n → Prop) [DecidablePred P] :
+    finiteModeDirichletEnergy eigenvalue
+        (finiteModeHeatEvolution κ s eigenvalue f) -
+      finiteModeDirichletEnergy eigenvalue
+        (finiteModeHeatEvolution κ (s + t) eigenvalue f) =
+      (finiteModeRetainedEnergy eigenvalue
+          (finiteModeHeatEvolution κ s eigenvalue f) P -
+        finiteModeRetainedEnergy eigenvalue
+          (finiteModeHeatEvolution κ (s + t) eigenvalue f) P) +
+      (finiteModeDiscardedTailEnergy eigenvalue
+          (finiteModeHeatEvolution κ s eigenvalue f) P -
+        finiteModeDiscardedTailEnergy eigenvalue
+          (finiteModeHeatEvolution κ (s + t) eigenvalue f) P) := by
+  rw [finiteModeDirichletEnergy_eq_retained_add_tail
+        eigenvalue (finiteModeHeatEvolution κ s eigenvalue f) P,
+      finiteModeDirichletEnergy_eq_retained_add_tail
+        eigenvalue (finiteModeHeatEvolution κ (s + t) eigenvalue f) P]
+  ring
+
 end CRPCRD.Omnidirectional
