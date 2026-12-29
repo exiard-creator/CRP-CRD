@@ -12812,9 +12812,11 @@ theorem finiteGeneralMixedOutcomeProbability_finite_family_subadditivity
       have hinc :=
         finiteGeneralMixedOutcomeProbability_event_inclusion_exclusion
           M ρ (F.biUnion E) (E a)
-      have hmono :=
-        finiteGeneralMixedOutcomeProbability_mono
-          M ρ ((F.biUnion E) ∩ E a) (E a) Finset.inter_subset_right
+      have hnonneg :
+          0 ≤ ∑ k in (F.biUnion E) ∩ E a,
+            finiteGeneralMixedOutcomeProbability M k ρ :=
+        Finset.sum_nonneg
+          (fun k _ => finiteGeneralMixedOutcomeProbability_nonneg M k ρ)
       calc
         (∑ k in (F.biUnion E) ∪ E a,
             finiteGeneralMixedOutcomeProbability M k ρ) ≤
@@ -12822,7 +12824,7 @@ theorem finiteGeneralMixedOutcomeProbability_finite_family_subadditivity
               finiteGeneralMixedOutcomeProbability M k ρ) +
               (∑ k in E a,
                 finiteGeneralMixedOutcomeProbability M k ρ) := by
-          linarith
+          linarith [hinc, hnonneg]
         _ ≤
             (∑ b in F, ∑ k in E b,
               finiteGeneralMixedOutcomeProbability M k ρ) +
