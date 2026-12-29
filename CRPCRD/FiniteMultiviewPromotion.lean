@@ -229,4 +229,29 @@ theorem finiteMultiview_normal_equation_is_unique_minimizer
   · intro y hy
     exact hunique y hy.1
 
+
+/--
+Coercivity gives a quantitative quadratic-growth bound for the
+finite multiview objective around its normal-equation solution.
+Unlike uniqueness alone, this estimates the objective gap for every
+candidate reconstruction by the squared reconstruction error.
+
+**Assumptions:** the finite three-dimensional real coordinate space,
+a self-adjoint linear information operator H, a coercivity constant
+m > 0, and a normal-equation solution H xstar = b. No spectral
+decomposition or condition-number estimate is required.
+-/
+theorem finiteMultiviewObjective_coercive_quadratic_growth
+    (H : Vec3 →ₗ[ℝ] Vec3) (b xstar x : Vec3)
+    (m : ℝ) (hm : 0 < m)
+    (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
+    (hcoercive : ∀ e, m * normSq3 e ≤ dot3 (H e) e)
+    (hnormal : H xstar = b) :
+    m * normSq3 (x - xstar) ≤
+      finiteMultiviewObjective H b x -
+        finiteMultiviewObjective H b xstar := by
+  rw [finiteMultiviewObjective_difference H b xstar x hself hnormal]
+  exact hcoercive (x - xstar)
+
+
 end CRPCRD.Omnidirectional
