@@ -21450,3 +21450,16 @@ Added `finiteGeneralSelectiveMatrix_thirteen_stage_finite_event_compose` to `CRP
 **Duplicate and placement check:** exact declaration-name inspection found no prior implementation. The theorem is placed immediately after the twelve-stage finite-event composition theorem, inside `namespace CRPCRD`, outside proof blocks and doc-comment gaps. Its proof extends the finite-sum distribution argument by one additional outcome sum and uses the adjoint-of-product identity for the final Kraus branch. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** source implementation commit `5580b55fe571978442e2ab800bd2b29d2bbf468f` is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM の13段階有限イベント選択出力と Heisenberg 効果のトレース双対性 (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_thirteen_stage_finite_event_effect_trace_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It extends the twelve-stage arbitrary-matrix finite-event trace-duality identity to thirteen sequential finite general-POVM instruments. The trace of the thirteen-stage selective Kraus output equals the trace pairing of the arbitrary input matrix with the thirteen-stage Heisenberg event effect.
+
+**Assumptions:** a finite coordinate type and thirteen finite outcome types; thirteen normalized finite general POVMs with positive effects; arbitrary finite event subsets at all thirteen stages; and an arbitrary complex matrix input. No positivity, Hermiticity, trace normalization, positive event probability, commutativity, invertibility, or full-rank assumption is imposed. All finite-type instances are explicit in the declaration.
+
+**Duplicate and placement check:** exact declaration-name search found no prior declaration. The theorem is placed after the twelve-stage trace-duality theorem, inside `namespace CRPCRD`, before the twelve-stage composition theorem and outside proof blocks and doc-comment gaps. The proof distributes the thirteenth finite sum through matrix multiplication and trace, then applies cyclicity of trace branchwise. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation pushed to `main` at `193b680ce397cf09cbb44ffbe585943a4e4b0e02`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
