@@ -6530,4 +6530,82 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_two_graph_pairing
                   rw [hsum]
 
 
+/-- A finite weighted-graph Schrödinger resolvent with strictly
+positive shifted on-site coefficient has trivial homogeneous kernel.
+
+**Assumptions:** a finite vertex type, the existing symmetric
+nonnegative weighted graph, a real shift (c), and
+(0 < c + V_i) at every vertex. The field is a real-valued solution
+of the homogeneous coordinatewise resolvent equation. No graph
+connectedness or strict positivity of individual edge weights is
+required. This is the finite-dimensional coercivity/injectivity
+statement for the shifted graph Schrödinger operator. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_kernel_trivial
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (c : ℝ)
+    (hdiag : ∀ i : Fin n, 0 < c + G.potential i)
+    (x : Fin n → ℝ)
+    (hsolve : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = 0) :
+    x = 0 := by
+  classical
+  have hsum :
+      (∑ i, x i *
+        (c * x i +
+          (G.potential i * x i +
+            finiteWeightedGraphP123LaplacianAction G x i))) = 0 := by
+    apply Finset.sum_eq_zero
+    intro i hi
+    rw [hsolve i]
+    simp
+  have hsplit :
+      (∑ i, x i *
+        (c * x i +
+          (G.potential i * x i +
+            finiteWeightedGraphP123LaplacianAction G x i))) =
+        (∑ i, (c + G.potential i) * (x i) ^ 2) +
+          ∑ i, x i *
+            finiteWeightedGraphP123LaplacianAction G x i := by
+    rw [Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro i hi
+    ring
+  have henergy :=
+    finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy G x
+  have hdiag_nonneg :
+      0 ≤ ∑ i, (c + G.potential i) * (x i) ^ 2 := by
+    apply Finset.sum_nonneg
+    intro i hi
+    exact mul_nonneg (le_of_lt (hdiag i)) (sq_nonneg (x i))
+  have hedge_nonneg :
+      0 ≤ (1 / 2 : ℝ) *
+        ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+    apply mul_nonneg
+    · norm_num
+    · apply Finset.sum_nonneg
+      intro i hi
+      apply Finset.sum_nonneg
+      intro j hj
+      exact mul_nonneg (G.kappa_nonneg i j) (sq_nonneg (x i - x j))
+  have hdiag_sum_zero :
+      (∑ i, (c + G.potential i) * (x i) ^ 2) = 0 := by
+    rw [hsplit, henergy] at hsum
+    linarith
+  have hterm_zero (i : Fin n) :
+      (c + G.potential i) * (x i) ^ 2 = 0 := by
+    have hterms_nonneg : ∀ j ∈ (Finset.univ : Finset (Fin n)),
+        0 ≤ (c + G.potential j) * (x j) ^ 2 := by
+      intro j hj
+      exact mul_nonneg (le_of_lt (hdiag j)) (sq_nonneg (x j))
+    exact (Finset.sum_eq_zero_iff_of_nonneg hterms_nonneg).mp
+      hdiag_sum_zero i (Finset.mem_univ i)
+  funext i
+  have hx2 : (x i) ^ 2 = 0 := by
+    rcases mul_eq_zero.mp (hterm_zero i) with hcoef | hsq
+    · linarith [hdiag i]
+    · exact hsq
+  nlinarith
+
+
 end CRPCRD
