@@ -236,11 +236,6 @@ theorem finiteDirectionalDirichletForm_eq_symmetrized_weights
       (∑ i, ∑ j, w j i * (f i - f j) ^ 2) =
           ∑ i, ∑ j, w i j * (f j - f i) ^ 2 := by
             rw [Finset.sum_comm]
-            apply Finset.sum_congr rfl
-            intro i hi
-            apply Finset.sum_congr rfl
-            intro j hj
-            rfl
       _ = ∑ i, ∑ j, w i j * (f i - f j) ^ 2 := by
             apply Finset.sum_congr rfl
             intro i hi
@@ -261,7 +256,7 @@ theorem finiteDirectionalDirichletForm_eq_symmetrized_weights
             ∑ j, w j i * (f i - f j) ^ 2) := by
               apply Finset.sum_congr rfl
               intro i hi
-              rw [Finset.sum_add_distrib]
+              rw [← Finset.sum_add_distrib]
               apply Finset.sum_congr rfl
               intro j hj
               ring
