@@ -262,4 +262,45 @@ theorem finiteBroadcast_allOffDiagonal_zero_iff_each_populated_pair_separated
           (finiteBroadcastReducedCoherence_eq_zero_iff_some_fragment_orthogonal
             c overlap k l hck hcl).mpr (h k l hkl hck hcl)
 
+/--
+Quantitative finite-fragment decoherence bound: if every fragment's
+record overlap for two branches has norm at most one, then tracing
+out all fragments cannot increase the magnitude of their branch
+coherence beyond the product of the two branch-amplitude magnitudes.
+
+**Assumptions:** a finite family of environment fragments and the
+per-fragment contraction bounds ‖overlap r l k‖ ≤ 1. No orthogonality
+or nonzero-amplitude assumption is required; orthogonal records give
+the zero-coherence special case above.
+-/
+theorem finiteBroadcastReducedCoherence_norm_le_amplitude_product
+    {K R : ℕ} (c : Fin K → ℂ)
+    (overlap : Fin R → Fin K → Fin K → ℂ)
+    (k l : Fin K)
+    (hcontract : ∀ r, ‖overlap r l k‖ ≤ 1) :
+    ‖finiteBroadcastReducedCoherence c overlap k l‖ ≤
+      ‖c k‖ * ‖c l‖ := by
+  have hproduct :
+      ‖finiteFragmentOverlapProduct overlap k l‖ ≤ 1 := by
+    unfold finiteFragmentOverlapProduct
+    calc
+      ‖∏ r : Fin R, overlap r l k‖ =
+          ∏ r : Fin R, ‖overlap r l k‖ := by simp
+      _ ≤ 1 := by
+        apply Finset.prod_le_one
+        · intro r hr
+          exact norm_nonneg _
+        · intro r hr
+          exact hcontract r
+  rw [finiteBroadcastReducedCoherence]
+  calc
+    ‖c k * star (c l) *
+        finiteFragmentOverlapProduct overlap k l‖ =
+      (‖c k‖ * ‖c l‖) *
+        ‖finiteFragmentOverlapProduct overlap k l‖ := by
+          simp [norm_mul]
+    _ ≤ ‖c k‖ * ‖c l‖ := by
+      exact mul_le_mul_of_nonneg_left hproduct
+        (mul_nonneg (norm_nonneg _) (norm_nonneg _))
+
 end CRPCRD
