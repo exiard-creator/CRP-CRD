@@ -179,6 +179,19 @@ theorem discretePathIntegral_pullback
   | cons next rest ih =>
       simp [discretePathIntegral, discretePullbackConnection, ih]
 
+/-- U(1) holonomy is natural under pullback of a finite vertex path:
+exponentiating the pulled-back connection transport agrees with
+mapping the path first and then computing holonomy in the original
+vertex set. No injectivity or surjectivity assumption on the vertex
+map is required. -/
+theorem discretePathHolonomy_pullback
+    {M Q : Type*} (q : M → Q)
+    (A : DiscreteConnection Q) (start : M) (vertices : List M) :
+    discretePathHolonomy (discretePullbackConnection q A) start vertices =
+      discretePathHolonomy A (q start) (vertices.map q) := by
+  unfold discretePathHolonomy
+  rw [discretePathIntegral_pullback]
+
 /-- Additive holonomy around a closed discrete path is gauge invariant. -/
 theorem discretePathIntegral_closed_gauge_invariant
     {V : Type*} (A : DiscreteConnection V)
