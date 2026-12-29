@@ -497,6 +497,21 @@ theorem discretePathIntegral_roundtrip
   · rw [discretePathIntegral_append, discretePathIntegral_reverse A hA]
     ring
 
+/-- A finite path followed immediately by its reverse has trivial
+U(1) holonomy. Thus every backtracking roundtrip is the identity
+parallel transport, provided the edge connection is antisymmetric. -/
+theorem discretePathHolonomy_roundtrip_eq_one
+    {V : Type*} (A : DiscreteConnection V)
+    (hA : ∀ x y, A y x = -A x y)
+    (start : V) (vertices : List V) :
+    discretePathHolonomy A start
+      (vertices ++ discretePathReverseVertices start vertices) = 1 := by
+  unfold discretePathHolonomy
+  have hroundtrip :=
+    discretePathIntegral_roundtrip A hA start vertices
+  rw [hroundtrip.2]
+  simp
+
 /-- The additive transport around an oriented discrete triangle is
 exactly its coboundary curvature. -/
 theorem discreteTriangleHolonomy_eq_curvature
