@@ -772,6 +772,33 @@ of the displayed shapes; two arbitrary unresolved input histories
 y and y'; and pointwise agreement of A, B, and y at every index
 k < N. No symmetry, positivity, invertibility, stationarity, or
 regularity assumption is imposed. -/
+/-- Impulse-response formula for the nonautonomous finite memory.
+If the unresolved history is supported at a single time j, then its
+entire contribution at a later horizon N is exactly the coupling at j
+transported by the ordered resolved propagator from j through N-1.
+
+**Assumptions:** finite resolved and unresolved dimensions r and s;
+arbitrary time-dependent real resolved and coupling matrices; an
+arbitrary impulse vector; and an impulse time j strictly before the
+observation horizon N. No symmetry, positivity, invertibility,
+commutativity, stationarity, or contraction assumption is imposed. -/
+theorem finiteNonautonomousVectorResolvedMemory_impulse_response
+    (A : ℕ → Matrix (Fin r) (Fin r) ℝ)
+    (B : ℕ → Matrix (Fin r) (Fin s) ℝ)
+    (j N : ℕ) (v : Fin s → ℝ) (hN : j < N) :
+    finiteNonautonomousVectorResolvedMemory A B
+        (fun k => if k = j then v else 0) N =
+      (finiteNonautonomousResolvedPropagator A j (N - 1 - j)).mulVec
+        ((B j).mulVec v) := by
+  rw [finiteNonautonomousVectorResolvedMemory_eq_finite_convolution]
+  rw [Finset.sum_eq_single j]
+  · simp
+  · intro k hk hkj
+    simp [hkj]
+  · intro hj
+    exact False.elim (hj (Finset.mem_range.mpr hN))
+
+
 theorem finiteNonautonomousVectorResolvedMemory_prefix_ext
     (A A' : ℕ → Matrix (Fin r) (Fin r) ℝ)
     (B B' : ℕ → Matrix (Fin r) (Fin s) ℝ)
