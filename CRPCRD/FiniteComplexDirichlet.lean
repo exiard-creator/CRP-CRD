@@ -155,6 +155,55 @@ theorem finiteComplexRelationalDirichlet_eq_zero_iff_constant
     simp [hzero]
 
 
+/-- For a finite complex relational Dirichlet form with positive
+coupling and nonnegative edge weights, zero energy is equivalent
+to equality of amplitudes across every edge of strictly positive
+weight. Edges of zero weight impose no constraint. -/
+theorem finiteComplexRelationalDirichlet_eq_zero_iff_positive_edge_agreement
+    {n : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ) (ψ : Fin n → ℂ)
+    (hγ : 0 < γ) (hW : ∀ i j, 0 ≤ W i j) :
+    finiteComplexRelationalDirichlet γ W ψ = 0 ↔
+      ∀ i j, 0 < W i j → ψ i = ψ j := by
+  have hscale : γ / 2 ≠ 0 := by positivity
+  constructor
+  · intro h i j hij
+    unfold finiteComplexRelationalDirichlet at h
+    have hsum :
+        (∑ a, ∑ b, W a b * Complex.normSq (ψ a - ψ b)) = 0 := by
+      exact (mul_eq_zero.mp h).resolve_left hscale
+    have houter :
+        ∀ a, (∑ b, W a b * Complex.normSq (ψ a - ψ b)) = 0 := by
+      have hzero := (Finset.sum_eq_zero_iff_of_nonneg
+        (fun a ha =>
+          Finset.sum_nonneg (fun b hb =>
+            mul_nonneg (hW a b)
+              (Complex.normSq_nonneg (ψ a - ψ b))))).mp hsum
+      intro a
+      exact hzero a (Finset.mem_univ a)
+    have hinner := (Finset.sum_eq_zero_iff_of_nonneg
+      (fun b hb =>
+        mul_nonneg (hW i b)
+          (Complex.normSq_nonneg (ψ i - ψ b)))).mp (houter i)
+    have hterm := hinner j (Finset.mem_univ j)
+    have hnorm : Complex.normSq (ψ i - ψ j) = 0 :=
+      (mul_eq_zero.mp hterm).resolve_left (ne_of_gt hij)
+    have hdiff : ψ i - ψ j = 0 :=
+      Complex.normSq_eq_zero.mp hnorm
+    exact sub_eq_zero.mp hdiff
+  · intro hedge
+    unfold finiteComplexRelationalDirichlet
+    have hterm : ∀ i j,
+        W i j * Complex.normSq (ψ i - ψ j) = 0 := by
+      intro i j
+      by_cases hij : 0 < W i j
+      · rw [hedge i j hij]
+        simp
+      · have hzero : W i j = 0 :=
+          le_antisymm (le_of_not_gt hij) (hW i j)
+        simp [hzero]
+    simp [hterm]
+
+
 /-- A common unit-modulus phase applied to the entire amplitude
 field leaves the finite relational Dirichlet energy unchanged. -/
 theorem finiteComplexRelationalDirichlet_globalPhase_invariant
