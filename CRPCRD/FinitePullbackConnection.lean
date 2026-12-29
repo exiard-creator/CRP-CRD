@@ -632,6 +632,24 @@ theorem discreteTriangleHolonomy_gauge_invariant
   exact discreteTriangleHolonomy_eq_curvature A hA i j k
 
 
+/-- The U(1) holonomy of an oriented triangular loop is invariant
+under every exact vertex gauge transformation. The statement is an
+exponentiated closed-loop law and does not require antisymmetry of the
+underlying discrete connection.
+
+**Assumptions:** an arbitrary vertex type, real discrete connection,
+real vertex gauge parameter, and three triangle vertices. -/
+theorem discreteTriangleU1Holonomy_gauge_invariant
+    {V : Type*} (A : DiscreteConnection V)
+    (χ : DiscreteGaugeParameter V) (i j k : V) :
+    discretePathHolonomy (discreteGaugeTransform A χ) i [j, k, i] =
+      discretePathHolonomy A i [j, k, i] := by
+  have hclosed : discretePathEndpoint i [j, k, i] = i := by
+    simp [discretePathEndpoint]
+  exact discreteClosedPathHolonomy_gauge_invariant
+    A χ i [j, k, i] hclosed
+
+
 /-- The oriented sum of the four face curvatures on the boundary of
 a tetrahedron vanishes. This is the finite simplicial identity
 \partial² = 0 (a discrete Stokes/Bianchi identity). -/
