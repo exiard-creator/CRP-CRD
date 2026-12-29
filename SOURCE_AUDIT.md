@@ -13,7 +13,7 @@
 | 定理番号 | Leanファイル名・定理名 | 有限版／一般 | 仮定 | 状態 | 論文との差異 |
 |---|---|---|---|---|---|
 | 全方向 2.2 | FiniteAngularHodgeDegree.lean / indexed_two_form_same_type_iff_three | 有限版 | n≥2、方向添字付き2形式、物理次元 | 一部 | Hodge作用素の構成ではなく次数計算 |
-| 全方向 3.1 | PairExchange.lean / pairExchange_square, pairExchange_normSq, pairRotation_compose | 有限版 | 実2成分、交換作用素 | 一部 | ℝ²の座標モデル。半角リフトの選択までは含まない |
+| 全方向 3.1 | PairExchange.lean / pairExchange_square, pairExchange_normSq, pairRotation_compose, pairExchangeFlow_inverse（未検証） | 有限版 | 実2成分、交換作用素、実時間パラメータ | 一部 | ℝ²の座標モデルにおける回転合成・一パラメータ発展に加え、任意の実角速度・時刻・初期値について負時間発展が正時間発展の左右両側逆写像となる有限群則を形式化。半角リフトの選択までは含まない |
 | 全方向 3.2 | TwoTurnReturn.lean / halfAngleLift_two_pi, halfAngleLift_four_pi, ordinary_and_frame_two_turn_distinction | 有限版 | 2成分複素スピノル、半角作用 | 一部 | SU(2)→SO(3)の位相的二重被覆・束構成は未形式化 |
 | 全方向 3.3 | TwoTurnReturn.lean / halfAngleLift_four_pi | 有限版 | 2成分複素スピノル、半角作用 | 一部 | spin束からの導出・基本群の持ち上げは未形式化 |
 | 全方向 3.4 | TwoTurnReturn.lean / spinorReferenceIntensityAt_two_pi_ne_four_pi_iff_pairing_ne_zero, spinorReferenceIntensityAt_two_turn_return | 有限版 | 参照スピノルと交差項 | 証明済み | 有限スピノル強度モデルに限定 |
