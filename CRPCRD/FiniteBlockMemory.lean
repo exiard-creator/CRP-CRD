@@ -1111,14 +1111,14 @@ theorem finiteNonautonomousVectorResolvedMemory_finset_superposition
             ∑ a in S, q a •
               (A N).mulVec
                 (finiteNonautonomousVectorResolvedMemory A B (y a) N) := by
-        exact map_sum (Matrix.mulVecLin (A N)) _ _
+        simp only [← Matrix.mulVecLin_apply, map_sum, map_smul]
       have hB :
           (B N).mulVec (∑ a in S, q a • y a N) =
             ∑ a in S, q a • (B N).mulVec (y a N) := by
-        exact map_sum (Matrix.mulVecLin (B N)) _ _
+        simp only [← Matrix.mulVecLin_apply, map_sum, map_smul]
       rw [hA, hB, ← Finset.sum_add_distrib]
       apply Finset.sum_congr rfl
       intro a ha
-      rw [map_smul, map_smul, ← smul_add]
+      rw [← smul_add]
 
 end CRPCRD.Omnidirectional
