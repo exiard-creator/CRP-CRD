@@ -146,6 +146,51 @@ theorem finiteAffineHolonomy_increment
   simp [hz]
 
 
+/-- Exact finite-time U(1) holonomy evolution for an affine
+connection: along any finite path, the holonomy at time τ is the
+initial holonomy multiplied by the exponential of τ times the
+velocity's path integral. No closed-loop or antisymmetry assumption
+is needed. -/
+theorem finiteAffineHolonomy_evolution
+    {V : Type*} (A₀ velocity : DiscreteConnection V)
+    (start : V) (vertices : List V) (τ : ℝ) :
+    discretePathHolonomy (finiteAffineConnection A₀ velocity τ)
+        start vertices =
+      Complex.exp
+        (Complex.I *
+          ((τ * discretePathIntegral velocity start vertices : ℝ) : ℂ)) *
+        discretePathHolonomy A₀ start vertices := by
+  have hbase :
+      discretePathIntegral (finiteAffineConnection A₀ velocity 0)
+        start vertices =
+      discretePathIntegral A₀ start vertices := by
+    congr 1
+    funext i j
+    simp [finiteAffineConnection]
+  have hinc := finiteAffineHolonomy_increment A₀ velocity
+    start vertices τ
+  rw [hbase] at hinc
+  have hreal :
+      discretePathIntegral (finiteAffineConnection A₀ velocity τ)
+          start vertices =
+        discretePathIntegral A₀ start vertices +
+          τ * discretePathIntegral velocity start vertices := by
+    linarith
+  unfold discretePathHolonomy
+  have hcomplex :
+      Complex.I *
+          ((discretePathIntegral
+            (finiteAffineConnection A₀ velocity τ) start vertices : ℝ) : ℂ) =
+        Complex.I *
+            (discretePathIntegral A₀ start vertices : ℂ) +
+          Complex.I *
+            ((τ * discretePathIntegral velocity start vertices : ℝ) : ℂ) := by
+    rw [hreal]
+    push_cast
+    ring
+  rw [hcomplex, Complex.exp_add]
+  ring
+
 /-- In the affine finite model, the closed-loop phase increment is
 independent of the damping coefficient when the initial discrete
 curvature is zero only if the chosen damping cochain itself vanishes.
