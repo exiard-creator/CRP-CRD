@@ -2649,4 +2649,28 @@ theorem finiteModeHeatEnergy_interval_loss_eq_retained_add_discarded
         eigenvalue (finiteModeHeatEvolution κ (s + t) eigenvalue f) P]
   ring
 
+
+/-- Over a strictly positive heat interval, the total finite spectral
+energy loss is strict exactly when at least one initially nonzero
+mode has positive spectral value. This interval formulation identifies
+the precise modes responsible for dissipation after any starting time.
+
+**Assumptions:** a finite coordinate type, strictly positive damping
+and interval length, and nonnegative spectral values. No spectral-gap
+or cutoff assumption is required. -/
+theorem finiteModeHeatEnergy_interval_loss_strict_iff_exists_active_positive_mode
+    {n : ℕ} (κ s t : ℝ) (eigenvalue f : Fin n → ℝ)
+    (hκ : 0 < κ) (ht : 0 < t)
+    (heigenvalue : ∀ i, 0 ≤ eigenvalue i) :
+    0 <
+      finiteModeDirichletEnergy eigenvalue
+          (finiteModeHeatEvolution κ s eigenvalue f) -
+        finiteModeDirichletEnergy eigenvalue
+          (finiteModeHeatEvolution κ (s + t) eigenvalue f) ↔
+      ∃ i, 0 < eigenvalue i ∧ f i ≠ 0 := by
+  have hstrict :=
+    finiteModeDirichletEnergy_heat_strict_iff_exists_active_positive_mode
+      κ s (s + t) eigenvalue f hκ (by linarith) heigenvalue
+  simpa only [sub_pos] using hstrict
+
 end CRPCRD.Omnidirectional
