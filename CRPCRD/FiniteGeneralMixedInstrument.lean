@@ -12554,7 +12554,10 @@ matrix. No coverage, positivity, Hermiticity, trace-one normalization,
 commutativity, invertibility, full-rank, or nonzero-cell-probability
 assumption is imposed. -/
 theorem finiteGeneralSelectiveMatrix_finite_disjoint_subpartition_trace_conservation_arbitrary_matrix
-    {α : Type*} [DecidableEq α]
+    {ι κ α : Type*}
+    [Fintype ι] [DecidableEq ι]
+    [Fintype κ] [DecidableEq κ]
+    [DecidableEq α]
     (M : FiniteGeneralPOVM ι κ)
     (F : Finset α) (E : α → Finset κ)
     (A : Matrix ι ι ℂ)
@@ -12588,7 +12591,7 @@ theorem finiteGeneralSelectiveMatrix_finite_disjoint_subpartition_trace_conserva
             (∑ k in (F.biUnion E)ᶜ,
               finiteGeneralPOVMKraus M k * A *
                 (finiteGeneralPOVMKraus M k)ᴴ)) := by
-          rw [Matrix.trace_add, Matrix.trace_sum]
+          rw [Matrix.trace_add, Matrix.trace_sum, Matrix.trace_sum]
     _ = Matrix.trace
         (∑ k, finiteGeneralPOVMKraus M k * A *
           (finiteGeneralPOVMKraus M k)ᴴ) :=
