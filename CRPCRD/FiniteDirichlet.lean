@@ -267,5 +267,66 @@ theorem finiteDirectionalDirichletForm_eq_symmetrized_weights
   ring
 
 
+/-- The finite directed Dirichlet energy obeys the parallelogram
+identity: the sum of the energies of the pointwise sum and difference
+of two profiles equals twice the sum of their individual energies.
+This is the quadratic-form law underlying polarization and does not
+require nonnegative, symmetric, connected, or normalized edge weights.
+
+**Assumptions:** a finite vertex set, two real-valued profiles, and
+arbitrary real directed edge weights. -/
+theorem finiteDirectionalDirichletForm_parallelogram_identity
+    {n : ℕ} (w : Fin n → Fin n → ℝ)
+    (f g : Fin n → ℝ) :
+    finiteDirectionalDirichletForm w (fun i => f i + g i) +
+      finiteDirectionalDirichletForm w (fun i => f i - g i) =
+    2 * finiteDirectionalDirichletForm w f +
+      2 * finiteDirectionalDirichletForm w g := by
+  unfold finiteDirectionalDirichletForm
+  calc
+    (∑ i, ∑ j, w i j *
+        ((f i + g i) - (f j + g j)) ^ 2) +
+      ∑ i, ∑ j, w i j *
+        ((f i - g i) - (f j - g j)) ^ 2 =
+      ∑ i, ∑ j,
+        (w i j * ((f i - f j) + (g i - g j)) ^ 2 +
+          w i j * ((f i - f j) - (g i - g j)) ^ 2) := by
+            rw [← Finset.sum_add_distrib]
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [← Finset.sum_add_distrib]
+            apply Finset.sum_congr rfl
+            intro j hj
+            congr 1 <;> ring
+    _ = ∑ i, ∑ j,
+          (2 * (w i j * (f i - f j) ^ 2) +
+            2 * (w i j * (g i - g j) ^ 2)) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          apply Finset.sum_congr rfl
+          intro j hj
+          ring
+    _ = (∑ i, ∑ j, 2 * (w i j * (f i - f j) ^ 2)) +
+        ∑ i, ∑ j, 2 * (w i j * (g i - g j) ^ 2) := by
+          calc
+            (∑ i, ∑ j,
+                (2 * (w i j * (f i - f j) ^ 2) +
+                  2 * (w i j * (g i - g j) ^ 2))) =
+              ∑ i,
+                ((∑ j, 2 * (w i j * (f i - f j) ^ 2)) +
+                  ∑ j, 2 * (w i j * (g i - g j) ^ 2)) := by
+                    apply Finset.sum_congr rfl
+                    intro i hi
+                    rw [Finset.sum_add_distrib]
+                    apply Finset.sum_congr rfl
+                    intro j hj
+                    ring
+            _ = _ := Finset.sum_add_distrib
+    _ = 2 * (∑ i, ∑ j, w i j * (f i - f j) ^ 2) +
+        2 * (∑ i, ∑ j, w i j * (g i - g j) ^ 2) := by
+          rw [Finset.mul_sum, Finset.mul_sum,
+            Finset.mul_sum, Finset.mul_sum]
+
+
 
 end CRPCRD.Omnidirectional
