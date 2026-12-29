@@ -9374,8 +9374,7 @@ theorem finiteGeneralEventConditionalDensity_finite_disjoint_union_of_nonempty
               0 < ∑ b in F, ∑ k in E b,
                 finiteGeneralMixedOutcomeProbability M k ρ :=
             lt_of_lt_of_le (hp a ha) hle
-          rw [finiteGeneralMixedOutcomeProbability_finite_disjoint_union
-            (M := M) (F := F) (E := E) (ρ := ρ) hdisj]
+          rw [Finset.sum_biUnion hdisj]
           exact hsum)).matrix =
       ∑ a in F.attach,
         (∑ k in E a.1, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
@@ -9398,8 +9397,7 @@ theorem finiteGeneralEventConditionalDensity_finite_disjoint_union_of_nonempty
   have hpUnion :
       0 < ∑ k in F.biUnion E,
         finiteGeneralMixedOutcomeProbability M k ρ := by
-    rw [finiteGeneralMixedOutcomeProbability_finite_disjoint_union
-      (M := M) (F := F) (E := E) (ρ := ρ) hdisj]
+    rw [Finset.sum_biUnion hdisj]
     exact hsum
   exact finiteGeneralEventConditionalDensity_finite_disjoint_union
     M F E ρ hdisj hp hpUnion
