@@ -145,5 +145,35 @@ theorem finiteDirectionalDirichletForm_eq_zero_iff_positive_support_agreement
       simp
 
 
+/-- Relabeling the vertices of a finite weighted directed graph by
+any permutation leaves its Dirichlet energy unchanged, provided both
+the edge weights and the profile are transported by that same
+permutation. This is an exact coordinate-independence law and does
+not require symmetry, positivity, or connectivity of the weights.
+
+**Assumptions:** a finite vertex set, arbitrary real directed edge
+weights and profile, and a bijective relabeling of the vertices. -/
+theorem finiteDirectionalDirichletForm_relabel_invariant
+    {n : ℕ} (w : Fin n → Fin n → ℝ) (f : Fin n → ℝ)
+    (σ : Equiv.Perm (Fin n)) :
+    finiteDirectionalDirichletForm
+        (fun i j => w (σ i) (σ j))
+        (fun i => f (σ i)) =
+      finiteDirectionalDirichletForm w f := by
+  unfold finiteDirectionalDirichletForm
+  calc
+    (∑ i, ∑ j,
+        w (σ i) (σ j) * (f (σ i) - f (σ j)) ^ 2) =
+      ∑ i, ∑ j,
+        w (σ i) j * (f (σ i) - f j) ^ 2 := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          exact Equiv.sum_comp σ
+            (fun j => w (σ i) j * (f (σ i) - f j) ^ 2) |>.symm
+    _ = ∑ i, ∑ j, w i j * (f i - f j) ^ 2 := by
+          exact Equiv.sum_comp σ
+            (fun i => ∑ j, w i j * (f i - f j) ^ 2)
+
+
 
 end CRPCRD.Omnidirectional
