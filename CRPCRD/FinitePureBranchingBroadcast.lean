@@ -777,7 +777,7 @@ index types; each component has normalized branch amplitudes and
 retained records, together with orthonormal discarded records; and
 the classical mixture weights are nonnegative and sum to one. No
 common retained-record family across mixture components is required. -/
-theorem finiteUnrestrictedMixedBranchingGlobalMatrix_densityState
+def finiteUnrestrictedMixedBranchingGlobalMatrix_densityState
     {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
     (M : FiniteUnrestrictedMixedBranchingData
       (K := K) (H := H) (D := D) Λ) :
