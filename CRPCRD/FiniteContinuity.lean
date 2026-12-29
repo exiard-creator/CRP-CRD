@@ -224,7 +224,7 @@ theorem finiteCutFlux_disjoint_union
           · exact ht ht')
     · intro hx hs
       rcases hx with ht | hu
-      · exact hdisj.notMem_of_mem_right ht hs
+      · exact (Finset.disjoint_left.mp hdisj) hs ht
       · exact hu (Or.inl hs)
   have hT : Tᶜ = S ∪ U := by
     ext x
@@ -240,7 +240,7 @@ theorem finiteCutFlux_disjoint_union
           · exact hx ht)
     · intro hx ht
       rcases hx with hs | hu
-      · exact hdisj.notMem_of_mem_left hs ht
+      · exact (Finset.disjoint_left.mp hdisj) hs ht
       · exact hu (Or.inr ht)
   have hTU : Disjoint T U := by
     apply Finset.disjoint_left.mpr
@@ -286,7 +286,6 @@ theorem finiteCutFlux_disjoint_union
   rw [Finset.sum_union hdisj]
   rw [hinnerS, hinnerT]
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
-  rw [hcross]
-  ring
+  linear_combination hcross
 
 end CRPCRD
