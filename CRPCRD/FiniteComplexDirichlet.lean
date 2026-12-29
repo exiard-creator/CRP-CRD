@@ -374,6 +374,34 @@ theorem finiteComplexRelationalDirichlet_commonTranslation_invariant
   congr 1
   ring
 
+
+/-- A common complex affine transformation of the amplitude field
+scales its finite relational Dirichlet energy by the squared modulus
+of the linear coefficient. The common offset cancels from every edge
+difference, while the scalar controls the energy scale.
+
+**Assumptions:** a finite complex amplitude field, arbitrary real
+coupling and edge-weight data, and arbitrary complex affine
+coefficients. No positivity, symmetry, or normalization condition
+is required. -/
+theorem finiteComplexRelationalDirichlet_affine_covariant
+    {n : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ)
+    (ψ : Fin n → ℂ) (θ z : ℂ) :
+    finiteComplexRelationalDirichlet γ W
+        (fun i => θ * ψ i + z) =
+      Complex.normSq θ * finiteComplexRelationalDirichlet γ W ψ := by
+  calc
+    finiteComplexRelationalDirichlet γ W
+        (fun i => θ * ψ i + z) =
+      finiteComplexRelationalDirichlet γ W
+        (fun i => θ * ψ i) :=
+      finiteComplexRelationalDirichlet_commonTranslation_invariant
+        γ W (fun i => θ * ψ i) z
+    _ = Complex.normSq θ * finiteComplexRelationalDirichlet γ W ψ :=
+      finiteComplexRelationalDirichlet_commonScalar_scale
+        γ W ψ θ
+
+
 /-- Zero relational Dirichlet energy is characterized by constancy
 on each connected component of the undirected support graph, even
 when the edge weights are not symmetric. An undirected support edge
