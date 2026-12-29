@@ -207,6 +207,48 @@ theorem finiteResolvedReturnWork_nonpos_iff_unresolved_energy_change
   constructor <;> intro h <;> nlinarith
 
 
+/-- Exact sign criterion for return work with finitely many
+orthogonal unresolved channels. The unresolved energy is the sum of
+the squared norms of all channel states, so energy transfer among
+unresolved channels does not affect the criterion: only their total
+endpoint energy enters.
+
+**Assumptions:** finite resolved coordinates, finitely many unresolved
+channels with finite real coordinate states, real viscosity and
+dissipation, and the stated full energy balance. No sign restriction
+on viscosity, dissipation, or individual channel energy is required. -/
+def finiteLedgerFamilyNormSq {r n : ℕ}
+    (y : Fin r → Fin n → ℝ) : ℝ :=
+  ∑ j, finiteLedgerNormSq (y j)
+
+/-- Under the full orthogonal energy balance, return work is
+nonpositive exactly when the total decrease across all unresolved
+channels is at most twice the viscosity-weighted unresolved
+dissipation. -/
+theorem finiteResolvedReturnWork_family_nonpos_iff_unresolved_energy_change
+    {n r : ℕ} (x₀ x₁ : Fin n → ℝ)
+    (y₀ y₁ : Fin r → Fin n → ℝ)
+    (ν Dₓ Dᵧ : ℝ)
+    (hfull :
+      (1 / 2 : ℝ) *
+        (finiteLedgerNormSq x₁ + finiteLedgerFamilyNormSq y₁ -
+          finiteLedgerNormSq x₀ - finiteLedgerFamilyNormSq y₀) =
+        -ν * (Dₓ + Dᵧ)) :
+    finiteResolvedReturnWork x₀ x₁ ν Dₓ ≤ 0 ↔
+      finiteLedgerFamilyNormSq y₀ -
+        finiteLedgerFamilyNormSq y₁ ≤ 2 * ν * Dᵧ := by
+  have hledger :
+      finiteResolvedReturnWork x₀ x₁ ν Dₓ =
+        (1 / 2 : ℝ) *
+          (finiteLedgerFamilyNormSq y₀ -
+            finiteLedgerFamilyNormSq y₁) - ν * Dᵧ := by
+    unfold finiteResolvedReturnWork finiteLedgerFamilyNormSq
+      finiteLedgerNormSq at *
+    nlinarith [hfull]
+  rw [hledger]
+  constructor <;> intro h <;> nlinarith
+
+
 end
 
 end CRPCRD.Omnidirectional
