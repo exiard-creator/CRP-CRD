@@ -21699,4 +21699,17 @@ Added `finiteGeneralMixedOutcomeProbability_finite_family_intersection_lower_bou
 
 **Duplicate and placement check:** exact declaration-name search found no prior declaration. The theorem is appended inside `namespace CRPCRD`, after the finite-family union bound, complement law, and two-event Bonferroni theorem used by its proof, outside proof blocks and doc-comment gaps. The proof applies the finite union bound to the complementary events, then uses the finite-event complement identity and finite-sum algebra. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `7c049c8`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_finite_family_intersection_lower_bound`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限イベント族の共通部分確率に対する各イベント上界 (2026-12-29)
+
+Added `finiteGeneralMixedOutcomeProbability_finite_family_intersection_upper_bound` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. The probability of the common intersection of any finite family of outcome events is bounded above by the probability of each constituent event. This gives the upper-bound counterpart to the finite-family Bonferroni lower bound and remains valid for an empty family (vacuously) and for zero-probability events.
+
+**Assumptions:** finite coordinate, outcome, and event-index types; a normalized finite general POVM with positive effects; a finite density input; and an arbitrary finite family of finite outcome events. No nonemptiness, pairwise-disjointness, positive-probability, commutativity, invertibility, or full-rank assumption is required. All finite-type instances are explicit.
+
+**Duplicate and placement check:** exact declaration-name search found no prior declaration. The theorem is placed inside `namespace CRPCRD`, immediately after the finite-family intersection lower-bound theorem and before the namespace terminator. It uses the previously defined event-probability monotonicity theorem; the common-intersection filter is explicitly shown to be a subset of each member event. It is outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation commit `d504235e4a8c4874d866419b0cb0c72f387bc71d` is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
