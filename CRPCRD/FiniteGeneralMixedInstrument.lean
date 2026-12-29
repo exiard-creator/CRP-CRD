@@ -10205,6 +10205,261 @@ theorem finiteGeneralMixedOutcomeProbability_three_stage_finite_event_chain_rule
             ring
 
 
+
+/-- Four-stage sequential Born chain rule for arbitrary finite
+coarse-grained events. The joint probability of the four ordered
+finite-event outcomes factors into the first event probability and
+the successive event probabilities evaluated on the normalized
+conditional states produced by the preceding events.
+
+**Assumptions:** finite coordinate and four finite outcome types;
+four normalized finite general POVMs with positive effects; a finite
+density input; and strictly positive probabilities for the first,
+second (on the first conditional state), and third (on the twice
+conditioned state) events. The fourth event may have zero probability.
+No commutativity, invertibility, or full-rank assumption is imposed. -/
+theorem finiteGeneralMixedOutcomeProbability_four_stage_finite_event_chain_rule
+    {lam mu nu : Type*}
+    [Fintype lam] [DecidableEq lam]
+    [Fintype mu] [DecidableEq mu]
+    [Fintype nu] [DecidableEq nu]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι mu)
+    (Q : FiniteGeneralPOVM ι nu)
+    (R : Finset κ) (S : Finset lam)
+    (T : Finset mu) (U : Finset nu)
+    (ρ : FiniteGeneralDensityState ι)
+    (hp₁ : 0 < ∑ k in R, finiteGeneralMixedOutcomeProbability M k ρ)
+    (hp₂ : 0 < ∑ l in S,
+      finiteGeneralMixedOutcomeProbability N l
+        (finiteGeneralEventConditionalDensity M R ρ hp₁))
+    (hp₃ : 0 < ∑ m in T,
+      finiteGeneralMixedOutcomeProbability P m
+        (finiteGeneralEventConditionalDensity N S
+          (finiteGeneralEventConditionalDensity M R ρ hp₁) hp₂)) :
+    (∑ k in R, ∑ l in S, ∑ m in T, ∑ n in U,
+      (Matrix.trace
+        (((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+            finiteGeneralPOVMKraus N l) *
+            finiteGeneralPOVMKraus M k * ρ.matrix *
+          ((((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+              finiteGeneralPOVMKraus N l) *
+              finiteGeneralPOVMKraus M k)ᴴ))).re) =
+      (∑ k in R, finiteGeneralMixedOutcomeProbability M k ρ) *
+        (∑ l in S,
+          finiteGeneralMixedOutcomeProbability N l
+            (finiteGeneralEventConditionalDensity M R ρ hp₁)) *
+        (∑ m in T,
+          finiteGeneralMixedOutcomeProbability P m
+            (finiteGeneralEventConditionalDensity N S
+              (finiteGeneralEventConditionalDensity M R ρ hp₁) hp₂)) *
+        (∑ n in U,
+          finiteGeneralMixedOutcomeProbability Q n
+            (finiteGeneralEventConditionalDensity P T
+              (finiteGeneralEventConditionalDensity N S
+                (finiteGeneralEventConditionalDensity M R ρ hp₁) hp₂) hp₃) := by
+  classical
+  let ρ₁ := finiteGeneralEventConditionalDensity M R ρ hp₁
+  let p₁ := ∑ k in R, finiteGeneralMixedOutcomeProbability M k ρ
+  have hscale :
+      (p₁ : ℂ) • ρ₁.matrix =
+        finiteGeneralEventSelectiveMatrix M R ρ := by
+    simpa [ρ₁, p₁] using
+      (finiteGeneralEventConditionalDensity_scaled M R ρ hp₁)
+  have hmatrix :
+      (p₁ : ℂ) •
+        (∑ n in U, ∑ m in T, ∑ l in S,
+          ((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+              finiteGeneralPOVMKraus N l) * ρ₁.matrix *
+            ((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+              finiteGeneralPOVMKraus N l)ᴴ) =
+      ∑ n in U, ∑ m in T, ∑ l in S, ∑ k in R,
+        ((((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+              finiteGeneralPOVMKraus N l) *
+              finiteGeneralPOVMKraus M k) * ρ.matrix *
+          ((((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+              finiteGeneralPOVMKraus N l) *
+              finiteGeneralPOVMKraus M k)ᴴ)) := by
+    rw [Finset.smul_sum]
+    apply Finset.sum_congr rfl
+    intro n hn
+    rw [Finset.smul_sum]
+    apply Finset.sum_congr rfl
+    intro m hm
+    rw [Finset.smul_sum]
+    apply Finset.sum_congr rfl
+    intro l hl
+    let X :=
+      (finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+        finiteGeneralPOVMKraus N l
+    calc
+      (p₁ : ℂ) • (X * ρ₁.matrix * Xᴴ) =
+          X * ((p₁ : ℂ) • ρ₁.matrix) * Xᴴ := by
+            simp [Matrix.mul_smul, Matrix.smul_mul]
+      _ = X * finiteGeneralEventSelectiveMatrix M R ρ * Xᴴ := by
+            rw [hscale]
+      _ = ∑ k in R,
+          (X * finiteGeneralPOVMKraus M k) * ρ.matrix *
+            (X * finiteGeneralPOVMKraus M k)ᴴ := by
+            change X * (∑ k in R,
+                finiteGeneralPOVMKraus M k * ρ.matrix *
+                  (finiteGeneralPOVMKraus M k)ᴴ) * Xᴴ = _
+            rw [Matrix.mul_sum, Matrix.sum_mul]
+            apply Finset.sum_congr rfl
+            intro k hk
+            rw [Matrix.conjTranspose_mul]
+            simp [X, Matrix.mul_assoc]
+  have hreal := congrArg (fun A => (Matrix.trace A).re) hmatrix
+  have hweighted :
+      p₁ * (∑ n in U, ∑ m in T, ∑ l in S,
+        (Matrix.trace
+          (((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+              finiteGeneralPOVMKraus N l) * ρ₁.matrix *
+            ((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+              finiteGeneralPOVMKraus N l)ᴴ)).re) =
+      ∑ n in U, ∑ m in T, ∑ l in S, ∑ k in R,
+        (Matrix.trace
+          ((((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+              finiteGeneralPOVMKraus N l) *
+              finiteGeneralPOVMKraus M k) * ρ.matrix *
+            ((((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+                finiteGeneralPOVMKraus N l) *
+                finiteGeneralPOVMKraus M k)ᴴ))).re := by
+    simpa [Matrix.trace_smul, Matrix.trace_sum, Complex.re_sum, Complex.mul_re,
+      Finset.mul_sum] using hreal
+  have hcompose :=
+    finiteGeneralMixedOutcomeProbability_three_stage_finite_event_chain_rule
+      (M := N) (N := P) (P := Q)
+      (R := S) (S := T) (T := U) (ρ := ρ₁) hp₂ hp₃
+  have horder :
+      (∑ k in R, ∑ l in S, ∑ m in T, ∑ n in U,
+        (Matrix.trace
+          ((((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+              finiteGeneralPOVMKraus N l) *
+              finiteGeneralPOVMKraus M k) * ρ.matrix *
+            ((((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+                finiteGeneralPOVMKraus N l) *
+                finiteGeneralPOVMKraus M k)ᴴ))).re) =
+      ∑ n in U, ∑ m in T, ∑ l in S, ∑ k in R,
+        (Matrix.trace
+          ((((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+              finiteGeneralPOVMKraus N l) *
+              finiteGeneralPOVMKraus M k) * ρ.matrix *
+            ((((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+                finiteGeneralPOVMKraus N l) *
+                finiteGeneralPOVMKraus M k)ᴴ))).re := by
+    calc
+      _ = ∑ l in S, ∑ k in R, ∑ m in T, ∑ n in U,
+          (Matrix.trace
+            ((((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+                finiteGeneralPOVMKraus N l) *
+                finiteGeneralPOVMKraus M k) * ρ.matrix *
+              ((((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+                  finiteGeneralPOVMKraus N l) *
+                  finiteGeneralPOVMKraus M k)ᴴ))).re := by
+            rw [Finset.sum_comm]
+      _ = ∑ l in S, ∑ m in T, ∑ k in R, ∑ n in U,
+          (Matrix.trace
+            ((((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+                finiteGeneralPOVMKraus N l) *
+                finiteGeneralPOVMKraus M k) * ρ.matrix *
+              ((((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+                  finiteGeneralPOVMKraus N l) *
+                  finiteGeneralPOVMKraus M k)ᴴ))).re := by
+            apply Finset.sum_congr rfl
+            intro l hl
+            rw [Finset.sum_comm]
+      _ = ∑ l in S, ∑ m in T, ∑ n in U, ∑ k in R,
+          (Matrix.trace
+            ((((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+                finiteGeneralPOVMKraus N l) *
+                finiteGeneralPOVMKraus M k) * ρ.matrix *
+              ((((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+                  finiteGeneralPOVMKraus N l) *
+                  finiteGeneralPOVMKraus M k)ᴴ))).re := by
+            apply Finset.sum_congr rfl
+            intro l hl
+            apply Finset.sum_congr rfl
+            intro m hm
+            rw [Finset.sum_comm]
+      _ = ∑ m in T, ∑ l in S, ∑ n in U, ∑ k in R,
+          (Matrix.trace
+            ((((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+                finiteGeneralPOVMKraus N l) *
+                finiteGeneralPOVMKraus M k) * ρ.matrix *
+              ((((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+                  finiteGeneralPOVMKraus N l) *
+                  finiteGeneralPOVMKraus M k)ᴴ))).re := by
+            rw [Finset.sum_comm]
+      _ = ∑ m in T, ∑ n in U, ∑ l in S, ∑ k in R,
+          (Matrix.trace
+            ((((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+                finiteGeneralPOVMKraus N l) *
+                finiteGeneralPOVMKraus M k) * ρ.matrix *
+              ((((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+                  finiteGeneralPOVMKraus N l) *
+                  finiteGeneralPOVMKraus M k)ᴴ))).re := by
+            apply Finset.sum_congr rfl
+            intro m hm
+            rw [Finset.sum_comm]
+      _ = ∑ n in U, ∑ m in T, ∑ l in S, ∑ k in R,
+          (Matrix.trace
+            ((((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+                finiteGeneralPOVMKraus N l) *
+                finiteGeneralPOVMKraus M k) * ρ.matrix *
+              ((((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+                  finiteGeneralPOVMKraus N l) *
+                  finiteGeneralPOVMKraus M k)ᴴ))).re := by
+            rw [Finset.sum_comm]
+  calc
+    (∑ k in R, ∑ l in S, ∑ m in T, ∑ n in U,
+        (Matrix.trace
+          ((((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+              finiteGeneralPOVMKraus N l) *
+              finiteGeneralPOVMKraus M k) * ρ.matrix *
+            ((((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+                finiteGeneralPOVMKraus N l) *
+                finiteGeneralPOVMKraus M k)ᴴ))).re) =
+        (∑ n in U, ∑ m in T, ∑ l in S, ∑ k in R,
+          (Matrix.trace
+            ((((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+                finiteGeneralPOVMKraus N l) *
+                finiteGeneralPOVMKraus M k) * ρ.matrix *
+              ((((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+                  finiteGeneralPOVMKraus N l) *
+                  finiteGeneralPOVMKraus M k)ᴴ))).re) := horder
+    _ = p₁ * (∑ n in U, ∑ m in T, ∑ l in S,
+          (Matrix.trace
+            (((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+                finiteGeneralPOVMKraus N l) * ρ₁.matrix *
+              ((finiteGeneralPOVMKraus Q n * finiteGeneralPOVMKraus P m) *
+                finiteGeneralPOVMKraus N l)ᴴ)).re) := by
+          exact hweighted.symm
+    _ = p₁ *
+          ((∑ l in S, finiteGeneralMixedOutcomeProbability N l ρ₁) *
+            (∑ m in T,
+              finiteGeneralMixedOutcomeProbability P m
+                (finiteGeneralEventConditionalDensity N S ρ₁ hp₂)) *
+            (∑ n in U,
+              finiteGeneralMixedOutcomeProbability Q n
+                (finiteGeneralEventConditionalDensity P T
+                  (finiteGeneralEventConditionalDensity N S ρ₁ hp₂) hp₃)) := by
+          rw [hcompose]
+    _ = (∑ k in R, finiteGeneralMixedOutcomeProbability M k ρ) *
+          (∑ l in S,
+            finiteGeneralMixedOutcomeProbability N l ρ₁) *
+          (∑ m in T,
+            finiteGeneralMixedOutcomeProbability P m
+              (finiteGeneralEventConditionalDensity N S ρ₁ hp₂)) *
+          (∑ n in U,
+            finiteGeneralMixedOutcomeProbability Q n
+              (finiteGeneralEventConditionalDensity P T
+                (finiteGeneralEventConditionalDensity N S ρ₁ hp₂) hp₃)) := by
+          simp only [p₁]
+          ring
+
+
 /-- Finite additivity of the mixed-state Born probability over an
 arbitrary finite pairwise-disjoint family of outcome events. The
 probability of the union is the sum of the probabilities of its cells,
