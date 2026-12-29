@@ -214,5 +214,56 @@ theorem finiteDirectionalDirichletForm_affine_covariant
     _ = a ^ 2 * ∑ i, ∑ j, w i j * (f i - f j) ^ 2 := hsum
 
 
+/-- The finite directed Dirichlet form depends only on the symmetric
+part of its edge weights. Replacing each directed weight by the average
+of the two orientations leaves the energy unchanged, even when the
+original weights are signed or asymmetric.
+
+**Assumptions:** a finite vertex set, an arbitrary real profile, and
+arbitrary real directed edge weights. No positivity, symmetry,
+connectivity, or normalization assumption is imposed. -/
+theorem finiteDirectionalDirichletForm_eq_symmetrized_weights
+    {n : ℕ} (w : Fin n → Fin n → ℝ) (f : Fin n → ℝ) :
+    finiteDirectionalDirichletForm w f =
+      (1 / 2 : ℝ) *
+        ∑ i, ∑ j,
+          (w i j + w j i) * (f i - f j) ^ 2 := by
+  unfold finiteDirectionalDirichletForm
+  have hswap :
+      (∑ i, ∑ j, w j i * (f i - f j) ^ 2) =
+        ∑ i, ∑ j, w i j * (f i - f j) ^ 2 := by
+    calc
+      (∑ i, ∑ j, w j i * (f i - f j) ^ 2) =
+          ∑ i, ∑ j, w i j * (f j - f i) ^ 2 := by
+            rw [Finset.sum_comm]
+            apply Finset.sum_congr rfl
+            intro i hi
+            apply Finset.sum_congr rfl
+            intro j hj
+            rfl
+      _ = ∑ i, ∑ j, w i j * (f i - f j) ^ 2 := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            apply Finset.sum_congr rfl
+            intro j hj
+            congr 1
+            ring
+  have hsplit :
+      (∑ i, ∑ j,
+          (w i j + w j i) * (f i - f j) ^ 2) =
+        (∑ i, ∑ j, w i j * (f i - f j) ^ 2) +
+          (∑ i, ∑ j, w j i * (f i - f j) ^ 2) := by
+    rw [Finset.sum_add_distrib]
+    apply congrArg
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  rw [hsplit, hswap]
+  ring
+
+
 
 end CRPCRD.Omnidirectional
