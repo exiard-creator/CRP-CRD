@@ -1038,4 +1038,39 @@ theorem finiteNonautonomousVectorResolvedMemory_bilinear_channel_input_expansion
             finiteNonautonomousVectorResolvedMemory_add]
     _ = _ := by abel
 
+
+/-- Homogeneity of nonautonomous finite resolved memory in the
+unresolved input: multiplying the entire input history by one real
+scalar multiplies the resulting memory by that same scalar.
+
+**Assumptions:** finite resolved and unresolved coordinate dimensions
+r and s; arbitrary time-dependent real resolved and coupling matrices;
+an arbitrary unresolved vector history; a real scalar; and a finite
+horizon. No symmetry, positivity, invertibility, stationarity, or
+contraction assumption is imposed. -/
+theorem finiteNonautonomousVectorResolvedMemory_smul
+    (A : ℕ → Matrix (Fin r) (Fin r) ℝ)
+    (B : ℕ → Matrix (Fin r) (Fin s) ℝ)
+    (y : ℕ → Fin s → ℝ) (q : ℝ) (N : ℕ) :
+    finiteNonautonomousVectorResolvedMemory A B
+        (fun k => q • y k) N =
+      q • finiteNonautonomousVectorResolvedMemory A B y N := by
+  induction N with
+  | zero =>
+      simp [finiteNonautonomousVectorResolvedMemory]
+  | succ N ih =>
+      simp only [finiteNonautonomousVectorResolvedMemory]
+      rw [ih]
+      have hA :
+          (A N).mulVec
+              (q • finiteNonautonomousVectorResolvedMemory A B y N) =
+            q • (A N).mulVec
+              (finiteNonautonomousVectorResolvedMemory A B y N) := by
+        exact map_smul (Matrix.mulVecLin (A N)) q _
+      have hB :
+          (B N).mulVec (q • y N) =
+            q • (B N).mulVec (y N) := by
+        exact map_smul (Matrix.mulVecLin (B N)) q _
+      rw [hA, hB, smul_add]
+
 end CRPCRD.Omnidirectional
