@@ -316,14 +316,22 @@ theorem finiteComplexRelationalDirichlet_commonScalar_scale
         (fun i => θ * ψ i) =
       Complex.normSq θ * finiteComplexRelationalDirichlet γ W ψ := by
   unfold finiteComplexRelationalDirichlet
-  rw [Finset.mul_sum]
-  congr 1
-  apply Finset.sum_congr rfl
-  intro i hi
-  apply Finset.sum_congr rfl
-  intro j hj
-  rw [← mul_sub, Complex.normSq_mul]
-  ring
+  calc
+    (γ / 2) *
+        (∑ i, ∑ j, W i j * Complex.normSq (θ * ψ i - θ * ψ j)) =
+      (γ / 2) *
+        (∑ i, ∑ j,
+          W i j * (Complex.normSq θ * Complex.normSq (ψ i - ψ j))) := by
+            congr 1
+            apply Finset.sum_congr rfl
+            intro i hi
+            apply Finset.sum_congr rfl
+            intro j hj
+            rw [← mul_sub, Complex.normSq_mul]
+    _ = Complex.normSq θ *
+          ((γ / 2) *
+            (∑ i, ∑ j, W i j * Complex.normSq (ψ i - ψ j))) := by
+              ring
 
 
 
