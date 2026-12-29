@@ -14751,7 +14751,7 @@ theorem finiteGeneralMixedOutcomeWeight_eight_stage_sdiff_additivity_arbitrary_m
 /-- For nine sequential finite general-POVM measurements, enlarging
 the ninth-stage event from `U` to `V` decomposes the joint Born
 weight exactly into the contribution from `U` and that from
-`V \\ U`. The identity holds for arbitrary complex input matrices,
+`V \ U`. The identity holds for arbitrary complex input matrices,
 without positivity or normalization assumptions.
 
 **Assumptions:** finite coordinate type and nine finite outcome types;
@@ -14811,14 +14811,14 @@ theorem finiteGeneralMixedOutcomeWeight_nine_stage_sdiff_additivity_arbitrary_ma
                             finiteGeneralPOVMKraus C t)ᴴ))).re
     (∑ t in V, branchWeight t) =
       (∑ t in U, branchWeight t) +
-        (∑ t in V \\ U, branchWeight t) := by
+        (∑ t in V \ U, branchWeight t) := by
   intro branchWeight
   classical
-  have hdisj : Disjoint U (V \\ U) := by
+  have hdisj : Disjoint U (V \ U) := by
     apply Finset.disjoint_left.mpr
     intro t htU htDiff
     exact (Finset.mem_sdiff.mp htDiff).2 htU
-  have hunion : U ∪ (V \\ U) = V :=
+  have hunion : U ∪ (V \ U) = V :=
     Finset.union_sdiff_of_subset hUV
   have hsum := Finset.sum_union (f := branchWeight) hdisj
   rw [hunion] at hsum
