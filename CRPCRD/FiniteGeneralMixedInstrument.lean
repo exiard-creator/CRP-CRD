@@ -10134,16 +10134,15 @@ theorem finiteGeneralMixedOutcomeProbability_three_stage_finite_event_chain_rule
       _ = ∑ k in R,
           (X * finiteGeneralPOVMKraus M k) * ρ.matrix *
             (X * finiteGeneralPOVMKraus M k)ᴴ := by
-            rw [finiteGeneralEventSelectiveMatrix, finiteGeneralSelectiveMatrix,
-              Matrix.mul_sum, Matrix.sum_mul]
+            change X * (∑ k in R,
+                finiteGeneralPOVMKraus M k * ρ.matrix *
+                  (finiteGeneralPOVMKraus M k)ᴴ) * Xᴴ = _
+            rw [Matrix.mul_sum, Matrix.sum_mul]
             apply Finset.sum_congr rfl
             intro k hk
             rw [Matrix.conjTranspose_mul]
             simp [X, Matrix.mul_assoc]
-  have htrace := congrArg Matrix.trace hmatrix
-  rw [Matrix.trace_sum, Matrix.trace_sum] at htrace
-  rw [Matrix.trace_smul] at htrace
-  have hreal := congrArg Complex.re htrace
+  have hreal := congrArg (fun A => (Matrix.trace A).re) hmatrix
   have hweighted :
       p₁ * (∑ m in T, ∑ l in S,
         (Matrix.trace
@@ -10156,7 +10155,8 @@ theorem finiteGeneralMixedOutcomeProbability_three_stage_finite_event_chain_rule
               finiteGeneralPOVMKraus M k) * ρ.matrix *
             (((finiteGeneralPOVMKraus P m * finiteGeneralPOVMKraus N l) *
               finiteGeneralPOVMKraus M k)ᴴ))).re := by
-    simpa [Matrix.trace_sum, Complex.re_sum, Complex.mul_re] using hreal
+    simpa [Matrix.trace_smul, Matrix.trace_sum, Complex.re_sum, Complex.mul_re,
+      Finset.mul_sum] using hreal
   have hcompose :=
     finiteGeneralMixedOutcomeProbability_two_stage_finite_event_chain_rule
       (M := P) (N := N) (S := S) (T := T) (ρ := ρ₁) hp₂
@@ -10200,7 +10200,6 @@ theorem finiteGeneralMixedOutcomeProbability_three_stage_finite_event_chain_rule
           (∑ m in T,
             finiteGeneralMixedOutcomeProbability P m ρ₂)) := by
             rw [hcompose]
-            rfl
     _ = p₁ * p₂ *
           (∑ m in T, finiteGeneralMixedOutcomeProbability P m ρ₂) := by
             ring
