@@ -660,6 +660,7 @@ theorem discreteTetrahedronBoundaryU1Holonomy_eq_one
             (discretePathIntegral A i [j, l, i] : ℂ) -
             (discretePathIntegral A i [j, k, i] : ℂ)) := by ring
       _ = 0 := by rw [hboundaryC]; simp
+  simp only [mul_neg, add_assoc] at hphase ⊢
   rw [hphase]
   simp
 
