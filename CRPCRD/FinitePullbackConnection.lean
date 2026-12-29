@@ -844,4 +844,33 @@ theorem discretePathHolonomy_add_connection
     ring
   rw [hsplit, Complex.exp_add]
 
+
+/-- The oriented four-face U(1) boundary product of a tetrahedron
+is invariant under an arbitrary exact vertex gauge transformation.
+Each face path is closed, so no antisymmetry assumption on the
+connection is needed for this gauge-invariance statement. -/
+theorem discreteTetrahedronBoundaryU1Holonomy_gauge_invariant
+    {V : Type*} (A : DiscreteConnection V)
+    (χ : DiscreteGaugeParameter V) (i j k l : V) :
+    discretePathHolonomy (discreteGaugeTransform A χ) j [k, l, j] *
+      (discretePathHolonomy (discreteGaugeTransform A χ) i [k, l, i])⁻¹ *
+      discretePathHolonomy (discreteGaugeTransform A χ) i [j, l, i] *
+      (discretePathHolonomy (discreteGaugeTransform A χ) i [j, k, i])⁻¹ =
+    discretePathHolonomy A j [k, l, j] *
+      (discretePathHolonomy A i [k, l, i])⁻¹ *
+      discretePathHolonomy A i [j, l, i] *
+      (discretePathHolonomy A i [j, k, i])⁻¹ := by
+  have h₁ : discretePathEndpoint j [k, l, j] = j := by
+    simp [discretePathEndpoint]
+  have h₂ : discretePathEndpoint i [k, l, i] = i := by
+    simp [discretePathEndpoint]
+  have h₃ : discretePathEndpoint i [j, l, i] = i := by
+    simp [discretePathEndpoint]
+  have h₄ : discretePathEndpoint i [j, k, i] = i := by
+    simp [discretePathEndpoint]
+  rw [discreteClosedPathHolonomy_gauge_invariant A χ j [k, l, j] h₁,
+    discreteClosedPathHolonomy_gauge_invariant A χ i [k, l, i] h₂,
+    discreteClosedPathHolonomy_gauge_invariant A χ i [j, l, i] h₃,
+    discreteClosedPathHolonomy_gauge_invariant A χ i [j, k, i] h₄]
+
 end CRPCRD.Omnidirectional
