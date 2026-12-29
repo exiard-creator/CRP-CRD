@@ -764,6 +764,28 @@ theorem finiteUnrestrictedMixedBranchingGlobalMatrix_positive
   simpa [finiteUnrestrictedMixedBranchingGlobalMatrix] using
     hsum Finset.univ
 
+
+/-- The full pre-trace state of an arbitrary finite classical mixture
+of pure branching components is itself a normalized density state.
+The retained record vectors may vary between mixture components:
+normalization follows from the componentwise normalized amplitudes
+and record vectors, while positivity follows from the nonnegative
+mixture weights.
+
+**Assumptions:** finite pointer, retained, discarded, and mixture
+index types; each component has normalized branch amplitudes and
+retained records, together with orthonormal discarded records; and
+the classical mixture weights are nonnegative and sum to one. No
+common retained-record family across mixture components is required. -/
+theorem finiteUnrestrictedMixedBranchingGlobalMatrix_densityState
+    {Λ : Type*} [Fintype Λ] [DecidableEq Λ]
+    (M : FiniteUnrestrictedMixedBranchingData
+      (K := K) (H := H) (D := D) Λ) :
+    FiniteGeneralDensityState (((K × H) × D)) where
+  matrix := finiteUnrestrictedMixedBranchingGlobalMatrix M
+  positive := finiteUnrestrictedMixedBranchingGlobalMatrix_positive M
+  trace_one := finiteUnrestrictedMixedBranchingGlobalMatrix_trace_one M
+
 end
 
 end CRPCRD
