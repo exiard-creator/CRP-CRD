@@ -12256,4 +12256,34 @@ theorem finiteGeneralSelectiveMatrix_fourteen_stage_finite_event_compose
   rw [Matrix.conjTranspose_mul]
   simp [Matrix.mul_assoc]
 
+
+/-- A finite pairwise-disjoint family of selected outcome events can be
+coarse-grained either before or after summing its selective Kraus outputs.
+The identity holds for arbitrary complex input matrices and does not
+require the family to cover the full outcome space.
+
+**Assumptions:** finite coordinate and outcome types, a finite index type
+with decidable equality, a finite general POVM, a finite family of events,
+and pairwise disjointness of distinct indexed events. The input matrix is
+arbitrary; no positivity, Hermiticity, trace normalization, coverage,
+commutativity, invertibility, or full-rank assumption is imposed. -/
+theorem finiteGeneralSelectiveMatrix_finite_disjoint_subpartition_sum_arbitrary_matrix
+    {ι κ α : Type*}
+    [Fintype ι] [DecidableEq ι]
+    [Fintype κ] [DecidableEq κ]
+    [DecidableEq α]
+    (M : FiniteGeneralPOVM ι κ)
+    (F : Finset α)
+    (E : α → Finset κ)
+    (A : Matrix ι ι ℂ)
+    (hdisj : ∀ a ∈ F, ∀ b ∈ F, a ≠ b → Disjoint (E a) (E b)) :
+    (∑ k in F.biUnion E,
+      finiteGeneralPOVMKraus M k * A *
+        (finiteGeneralPOVMKraus M k)ᴴ) =
+      ∑ a in F, ∑ k in E a,
+        finiteGeneralPOVMKraus M k * A *
+          (finiteGeneralPOVMKraus M k)ᴴ := by
+  classical
+  rw [Finset.sum_biUnion hdisj]
+
 end CRPCRD
