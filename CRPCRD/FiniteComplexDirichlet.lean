@@ -641,7 +641,7 @@ theorem finiteComplexRelationalDirichlet_transpose_invariant
     (∑ i, ∑ j,
         W j i * Complex.normSq (ψ i - ψ j)) =
       ∑ j, ∑ i,
-        W i j * Complex.normSq (ψ j - ψ i) := by
+        W j i * Complex.normSq (ψ i - ψ j) := by
           rw [Finset.sum_comm]
     _ = ∑ i, ∑ j,
         W i j * Complex.normSq (ψ i - ψ j) := by
@@ -651,8 +651,7 @@ theorem finiteComplexRelationalDirichlet_transpose_invariant
           intro j hj
           congr 1
           have hneg : ψ j - ψ i = -(ψ i - ψ j) := by ring
-          rw [hneg]
-          simp [Complex.normSq]
+          rw [hneg, Complex.normSq_neg]
 
 
 end CRPCRD.Omnidirectional
