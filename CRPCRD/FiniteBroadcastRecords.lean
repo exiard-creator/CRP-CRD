@@ -231,4 +231,35 @@ theorem finiteBroadcastReducedCoherence_eq_zero_iff_some_fragment_orthogonal
     exact finiteBroadcastReducedCoherence_eq_zero_of_fragment_orthogonal
       c overlap k l r horth
 
+
+/--
+Simultaneous finite-fragment decoherence criterion: every
+off-diagonal reduced coherence vanishes exactly when each pair of
+distinct populated branches is distinguished by at least one
+orthogonal environment fragment. The separating fragment may depend
+on the branch pair; zero-amplitude branches impose no condition.
+-/
+theorem finiteBroadcast_allOffDiagonal_zero_iff_each_populated_pair_separated
+    {K R : ℕ} (c : Fin K → ℂ)
+    (overlap : Fin R → Fin K → Fin K → ℂ) :
+    (∀ k l, k ≠ l →
+      finiteBroadcastReducedCoherence c overlap k l = 0) ↔
+    (∀ k l, k ≠ l → c k ≠ 0 → c l ≠ 0 →
+      ∃ r, overlap r l k = 0) := by
+  constructor
+  · intro h k l hkl hck hcl
+    exact
+      (finiteBroadcastReducedCoherence_eq_zero_iff_some_fragment_orthogonal
+        c overlap k l hck hcl).mp (h k l hkl)
+  · intro h k l hkl
+    by_cases hck : c k = 0
+    · rw [finiteBroadcastReducedCoherence]
+      simp [hck]
+    · by_cases hcl : c l = 0
+      · rw [finiteBroadcastReducedCoherence]
+        simp [hcl]
+      · exact
+          (finiteBroadcastReducedCoherence_eq_zero_iff_some_fragment_orthogonal
+            c overlap k l hck hcl).mpr (h k l hkl hck hcl)
+
 end CRPCRD
