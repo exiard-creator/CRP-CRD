@@ -232,6 +232,58 @@ theorem finiteDiagonalReduction_hilbertSchmidt_selfAdjoint
           exact hright i
 
 
+/-- The Hilbert--Schmidt norm square splits orthogonally into
+the diagonal part retained by complete dephasing and the
+off-diagonal part erased by it.
+
+**Assumptions:** an arbitrary finite complex kernel. No positivity,
+Hermiticity, or normalization assumption is required. -/
+theorem finiteDiagonalReduction_hilbertSchmidt_pythagorean
+    {N : ℕ} (K : Fin N → Fin N → ℂ) :
+    (∑ i, ∑ j, Complex.normSq (K i j)) =
+      (∑ i, Complex.normSq (K i i)) +
+        (∑ i, ∑ j,
+          Complex.normSq (K i j - finiteDiagonalReduction K i j)) := by
+  have hentry (i j : Fin N) :
+      Complex.normSq (K i j) =
+        Complex.normSq (finiteDiagonalReduction K i j) +
+          Complex.normSq (K i j - finiteDiagonalReduction K i j) := by
+    by_cases hij : i = j
+    · subst j
+      simp [finiteDiagonalReduction]
+    · simp [finiteDiagonalReduction, hij]
+  have hrow (i : Fin N) :
+      (∑ j, Complex.normSq (finiteDiagonalReduction K i j)) =
+        Complex.normSq (K i i) := by
+    rw [Finset.sum_eq_single i]
+    · simp [finiteDiagonalReduction]
+    · intro j hj hji
+      simp [finiteDiagonalReduction, Ne.symm hji]
+    · intro hi
+      exact absurd (Finset.mem_univ i) hi
+  calc
+    (∑ i, ∑ j, Complex.normSq (K i j)) =
+        ∑ i, ∑ j,
+          (Complex.normSq (finiteDiagonalReduction K i j) +
+            Complex.normSq (K i j - finiteDiagonalReduction K i j)) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          apply Finset.sum_congr rfl
+          intro j hj
+          exact hentry i j
+    _ = (∑ i, ∑ j, Complex.normSq (finiteDiagonalReduction K i j)) +
+          (∑ i, ∑ j,
+            Complex.normSq (K i j - finiteDiagonalReduction K i j)) := by
+          simp_rw [Finset.sum_add_distrib]
+    _ = (∑ i, Complex.normSq (K i i)) +
+          (∑ i, ∑ j,
+            Complex.normSq (K i j - finiteDiagonalReduction K i j)) := by
+          congr 1
+          apply Finset.sum_congr rfl
+          intro i hi
+          exact hrow i
+
+
 /-- Complete diagonal reduction preserves the finite trace of an
 arbitrary complex kernel, since it leaves every diagonal entry
 unchanged. No positivity, Hermiticity, or normalization assumption
