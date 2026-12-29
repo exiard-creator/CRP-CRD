@@ -11801,7 +11801,7 @@ theorem finiteGeneralSelectiveMatrix_fifteen_stage_finite_event_effect_trace_arb
 /-- The trace of a sixteen-stage finite-event selective Kraus output
 is the trace pairing of an arbitrary input matrix with the composed
 sixteen-stage Heisenberg-picture event effect. This extends the
-corresponding fourteen-stage trace-duality identity.
+corresponding fifteen-stage trace-duality identity.
 
 **Assumptions:** finite coordinate type and sixteen finite outcome
 types; sixteen normalized finite general POVMs with positive effects;
