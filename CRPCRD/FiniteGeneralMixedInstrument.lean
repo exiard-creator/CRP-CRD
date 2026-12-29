@@ -11474,16 +11474,7 @@ theorem finiteGeneralSelectiveMatrix_twelve_stage_finite_event_effect_trace_arbi
 
 
 
-/-- The twelve-stage selective Kraus sum over arbitrary finite events
-is equal to the nested composition of the twelve coarse-grained finite
-instrument maps, preserving chronological Kraus-product order.
 
-**Assumptions:** a finite coordinate type and twelve finite outcome types;
-twelve normalized finite general POVMs with positive effects; arbitrary
-finite event subsets at all twelve stages; and an arbitrary complex input
-matrix. No positivity, Hermiticity, trace normalization, positive event
-probability, commutativity, invertibility, or full-rank assumption is
-imposed. -/
 /-- The trace of a thirteen-stage finite-event selective Kraus output
 is the trace pairing of an arbitrary input matrix with the composed
 thirteen-stage Heisenberg-picture event effect. This extends the
