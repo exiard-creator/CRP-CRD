@@ -11004,16 +11004,6 @@ theorem finiteGeneralSelectiveMatrix_five_stage_finite_event_effect_trace_arbitr
   rw [Matrix.trace_mul_cycle, Matrix.trace_mul_comm]
 
 
-/-- The joint Born weight of five sequential finite-event measurements
-is nonnegative. Each ordered five-Kraus branch is a congruence of the
-input density matrix, hence positive semidefinite; taking its trace and
-summing over arbitrary finite event sets preserves nonnegativity.
-
-**Assumptions:** finite coordinate and five finite outcome types; five
-normalized finite general POVMs with positive effects; a finite density
-input; and arbitrary finite event subsets at all five stages. No
-positive-probability, disjointness, commutativity, invertibility, or
-full-rank assumption is required. -/
 /-- The five-stage finite-event Born probability is the trace pairing
 of the input density matrix with the composed Heisenberg-picture event
 effect. This gives the state-specific probability formula from the
@@ -11072,6 +11062,16 @@ theorem finiteGeneralMixedOutcomeProbability_five_stage_finite_event_effect_trac
   simpa [Matrix.trace_sum, Complex.re_sum] using hreal
 
 
+/-- The joint Born weight of five sequential finite-event measurements
+is nonnegative. Each ordered five-Kraus branch is a congruence of the
+input density matrix, hence positive semidefinite; taking its trace and
+summing over arbitrary finite event sets preserves nonnegativity.
+
+**Assumptions:** finite coordinate and five finite outcome types; five
+normalized finite general POVMs with positive effects; a finite density
+input; and arbitrary finite event subsets at all five stages. No
+positive-probability, disjointness, commutativity, invertibility, or
+full-rank assumption is required. -/
 theorem finiteGeneralMixedOutcomeProbability_five_stage_finite_event_nonneg
     {lam mu nu xi : Type*}
     [Fintype lam] [DecidableEq lam]
