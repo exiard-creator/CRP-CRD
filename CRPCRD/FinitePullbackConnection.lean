@@ -584,6 +584,40 @@ theorem discreteTriangleHolonomy_eq_exp_curvature
   unfold discretePathHolonomy
   rw [discreteTriangleHolonomy_eq_curvature A hA i j k]
 
+/-- For an antisymmetric connection, the holonomy of a triangle
+computed after pulling back the connection is the exponential of the
+pulled-back triangle curvature. This combines path-holonomy naturality
+with simplicial-curvature naturality, without requiring the vertex map
+to be injective or surjective. -/
+theorem discreteTriangleHolonomy_pullback_eq_exp_curvature
+    {M Q : Type*} (q : M → Q) (A : DiscreteConnection Q)
+    (hA : ∀ x y, A y x = -A x y) (i j k : M) :
+    discretePathHolonomy (discretePullbackConnection q A) i [j, k, i] =
+      Complex.exp
+        (Complex.I *
+          (discreteTriangleCurvature
+            (discretePullbackConnection q A) i j k : ℂ)) := by
+  have hpull : ∀ x y,
+      (discretePullbackConnection q A) y x =
+        -(discretePullbackConnection q A) x y := by
+    intro x y
+    exact hA (q x) (q y)
+  calc
+    discretePathHolonomy (discretePullbackConnection q A) i [j, k, i] =
+      discretePathHolonomy A (q i) [q j, q k, q i] := by
+        rw [discretePathHolonomy_pullback]
+        rfl
+    _ = Complex.exp
+        (Complex.I *
+          (discreteTriangleCurvature A (q i) (q j) (q k) : ℂ)) :=
+      discreteTriangleHolonomy_eq_exp_curvature A hA (q i) (q j) (q k)
+    _ = Complex.exp
+        (Complex.I *
+          (discreteTriangleCurvature
+            (discretePullbackConnection q A) i j k : ℂ)) := by
+      rw [discretePullbackCurvature]
+
+
 /-- The oriented triangular loop is closed and its holonomy is the
 gauge-invariant discrete curvature. -/
 theorem discreteTriangleHolonomy_gauge_invariant
