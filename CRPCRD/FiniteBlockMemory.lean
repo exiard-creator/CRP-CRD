@@ -760,18 +760,7 @@ theorem finiteNonautonomousVectorResolvedMemory_eq_finite_convolution
       simp [hindex, Finset.sum_range_succ]
 
 
-/-- Finite-horizon causality of the nonautonomous resolved memory:
-the state at horizon N depends only on the coefficient matrices and
-unresolved inputs at indices strictly smaller than N. In particular,
-changing any later coefficients or inputs cannot affect the state
-already produced at time N.
 
-**Assumptions:** finite coordinate dimensions r and s; two arbitrary
-time-indexed real resolved matrices A, A' and coupling matrices B, B'
-of the displayed shapes; two arbitrary unresolved input histories
-y and y'; and pointwise agreement of A, B, and y at every index
-k < N. No symmetry, positivity, invertibility, stationarity, or
-regularity assumption is imposed. -/
 /-- Impulse-response formula for the nonautonomous finite memory.
 If the unresolved history is supported at a single time j, then its
 entire contribution at a later horizon N is exactly the coupling at j
@@ -799,6 +788,18 @@ theorem finiteNonautonomousVectorResolvedMemory_impulse_response
     exact False.elim (hj (Finset.mem_range.mpr hN))
 
 
+/-- Finite-horizon causality of the nonautonomous resolved memory:
+the state at horizon N depends only on the coefficient matrices and
+unresolved inputs at indices strictly smaller than N. In particular,
+changing any later coefficients or inputs cannot affect the state
+already produced at time N.
+
+**Assumptions:** finite coordinate dimensions r and s; two arbitrary
+time-indexed real resolved matrices A, A' and coupling matrices B, B'
+of the displayed shapes; two arbitrary unresolved input histories
+y and y'; and pointwise agreement of A, B, and y at every index
+k < N. No symmetry, positivity, invertibility, stationarity, or
+regularity assumption is imposed. -/
 theorem finiteNonautonomousVectorResolvedMemory_prefix_ext
     (A A' : ℕ → Matrix (Fin r) (Fin r) ℝ)
     (B B' : ℕ → Matrix (Fin r) (Fin s) ℝ)
