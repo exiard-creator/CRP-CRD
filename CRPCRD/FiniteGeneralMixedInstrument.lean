@@ -9337,6 +9337,74 @@ theorem finiteGeneralEventConditionalDensity_finite_disjoint_union
             (hp a.1 a.2)).symm
 
 
+/-- A finite nonempty pairwise-disjoint family of outcome events has
+a conditional state equal to the probability-weighted mixture of the
+conditional states of its members. Strict positivity of every cell
+already implies strict positivity of the union, so no separate
+positive-union-probability premise is needed.
+
+**Assumptions:** finite coordinate and outcome types; a normalized
+finite POVM with positive effects; a finite density input; a finite
+nonempty index set of pairwise-disjoint events; and strictly positive
+probability for each indexed event. No separate union-positivity,
+commutativity, invertibility, or full-rank assumption is imposed. -/
+theorem finiteGeneralEventConditionalDensity_finite_disjoint_union_of_nonempty
+    {α : Type*} [DecidableEq α]
+    (M : FiniteGeneralPOVM ι κ)
+    (F : Finset α) (E : α → Finset κ)
+    (ρ : FiniteGeneralDensityState ι)
+    (hdisj : ∀ a ∈ F, ∀ b ∈ F, a ≠ b → Disjoint (E a) (E b))
+    (hF : F.Nonempty)
+    (hp : ∀ a ∈ F,
+      0 < ∑ k in E a, finiteGeneralMixedOutcomeProbability M k ρ) :
+    (∑ k in F.biUnion E, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+        (finiteGeneralEventConditionalDensity M (F.biUnion E) ρ (by
+          classical
+          obtain ⟨a, ha⟩ := hF
+          have hle :
+              (∑ k in E a, finiteGeneralMixedOutcomeProbability M k ρ) ≤
+                ∑ b in F, ∑ k in E b,
+                  finiteGeneralMixedOutcomeProbability M k ρ :=
+            Finset.single_le_sum
+              (fun b hb =>
+                Finset.sum_nonneg
+                  (fun k hk => finiteGeneralMixedOutcomeProbability_nonneg M k ρ))
+              ha
+          have hsum :
+              0 < ∑ b in F, ∑ k in E b,
+                finiteGeneralMixedOutcomeProbability M k ρ :=
+            lt_of_lt_of_le (hp a ha) hle
+          rw [finiteGeneralMixedOutcomeProbability_finite_disjoint_union
+            (M := M) (F := F) (E := E) (ρ := ρ) hdisj]
+          exact hsum)).matrix =
+      ∑ a in F.attach,
+        (∑ k in E a.1, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+          (finiteGeneralEventConditionalDensity M (E a.1) ρ (hp a.1 a.2)).matrix := by
+  classical
+  obtain ⟨a, ha⟩ := hF
+  have hle :
+      (∑ k in E a, finiteGeneralMixedOutcomeProbability M k ρ) ≤
+        ∑ b in F, ∑ k in E b,
+          finiteGeneralMixedOutcomeProbability M k ρ :=
+    Finset.single_le_sum
+      (fun b hb =>
+        Finset.sum_nonneg
+          (fun k hk => finiteGeneralMixedOutcomeProbability_nonneg M k ρ))
+      ha
+  have hsum :
+      0 < ∑ b in F, ∑ k in E b,
+        finiteGeneralMixedOutcomeProbability M k ρ :=
+    lt_of_lt_of_le (hp a ha) hle
+  have hpUnion :
+      0 < ∑ k in F.biUnion E,
+        finiteGeneralMixedOutcomeProbability M k ρ := by
+    rw [finiteGeneralMixedOutcomeProbability_finite_disjoint_union
+      (M := M) (F := F) (E := E) (ρ := ρ) hdisj]
+    exact hsum
+  exact finiteGeneralEventConditionalDensity_finite_disjoint_union
+    M F E ρ hdisj hp hpUnion
+
+
 /-- A partition of all measurement outcomes into two disjoint finite
 events decomposes the nonselective post-measurement output into the
 probability-weighted conditional states of the two events. This is the
