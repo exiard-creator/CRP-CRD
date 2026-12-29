@@ -159,4 +159,34 @@ theorem finiteMultiBranchReducedEntry_eq_zero_iff_overlap_eq_zero
     rw [h]
     ring
 
+
+/-- Simultaneous finite-branch decoherence criterion: every
+off-diagonal reduced entry vanishes exactly when all apparatus
+records belonging to populated, distinct branches are pairwise
+orthogonal. Branches with zero amplitude impose no orthogonality
+condition. -/
+theorem finiteMultiBranch_all_offDiagonal_zero_iff_populated_records_pairwise_orthogonal
+    {K E : Type*} [Fintype E]
+    (c : K → ℂ) (A : K → E → ℂ) :
+    (∀ k l, k ≠ l →
+      finiteMultiBranchReducedEntry c A k l = 0) ↔
+    (∀ k l, k ≠ l → c k ≠ 0 → c l ≠ 0 →
+      finiteMultiBranchApparatusOverlap A k l = 0) := by
+  constructor
+  · intro h k l hkl hck hcl
+    exact
+      (finiteMultiBranchReducedEntry_eq_zero_iff_overlap_eq_zero
+        c A k l hck hcl).mp (h k l hkl)
+  · intro h k l hkl
+    by_cases hck : c k = 0
+    · rw [finiteMultiBranchReducedEntry_factor, hck]
+      simp
+    · by_cases hcl : c l = 0
+      · rw [finiteMultiBranchReducedEntry_factor, hcl]
+        simp
+      · exact
+          (finiteMultiBranchReducedEntry_eq_zero_iff_overlap_eq_zero
+            c A k l hck hcl).mpr (h k l hkl hck hcl)
+
+
 end CRPCRD
