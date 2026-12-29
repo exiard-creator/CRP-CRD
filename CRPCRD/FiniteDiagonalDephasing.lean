@@ -125,4 +125,40 @@ theorem diagonalLossStates_not_common_scalar :
   have hcontra : (1 : ℂ) = -1 := h0.trans h1.symm
   norm_num at hcontra
 
+
+/-- Complete diagonal reduction of a finite pure kernel remains
+positive semidefinite: it is the Gram kernel of the coordinate
+features supported on their matching basis indices. No normalization
+assumption on the state is required. -/
+theorem finiteDiagonalReduction_pureKernel_positive {N : ℕ}
+    (ψ c : Fin N → ℂ) :
+    0 ≤
+      (finiteComplexKernelQuadratic
+        (finiteDiagonalReduction (finiteComplexPureKernel ψ)) c).re ∧
+      (finiteComplexKernelQuadratic
+        (finiteDiagonalReduction (finiteComplexPureKernel ψ)) c).im = 0 := by
+  classical
+  let φ : Fin N → Fin N → ℂ :=
+    fun i k => if i = k then ψ i else 0
+  have hkernel :
+      finiteDiagonalReduction (finiteComplexPureKernel ψ) =
+        finiteComplexGramKernel φ := by
+    funext i j
+    by_cases hij : i = j
+    · subst j
+      simp [finiteDiagonalReduction, finiteComplexPureKernel,
+        finiteComplexGramKernel, φ]
+    · rw [finiteDiagonalReduction, if_neg hij]
+      change (0 : ℂ) = ∑ k, star (φ i k) * φ j k
+      apply (Finset.sum_eq_zero).2
+      intro k hk
+      by_cases hik : i = k
+      · have hjk : j ≠ k := by
+          intro hjk
+          exact hij (hik.trans hjk.symm)
+        simp [φ, hik, hjk]
+      · simp [φ, hik]
+  rw [hkernel]
+  exact finiteComplexGramKernel_positive φ c
+
 end CRPCRD.Omnidirectional
