@@ -21789,4 +21789,17 @@ Added `finiteGeneralMixedOutcomeProbability_two_stage_finite_event_chain_rule` t
 
 **Duplicate and placement check:** exact-name inspection found no prior declaration. The theorem is placed inside `namespace CRPCRD`, immediately after `finiteGeneralMixedOutcomeProbability_two_stage_finite_event_compose`, which it uses, and outside proof blocks and doc-comment gaps. Its proof combines the arbitrary finite-event two-stage Kraus composition identity with the scaled conditional-state reconstruction law and trace duality. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `143ef76`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_two_stage_finite_event_chain_rule`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 三段階の有限イベント逐次測定に対するBorn連鎖則 (2026-12-29)
+
+Added `finiteGeneralMixedOutcomeProbability_three_stage_finite_event_chain_rule` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It proves that the joint probability summed over arbitrary finite events at all three stages equals the first-event probability, multiplied by the second-event probability on the first event's conditional state, multiplied by the third-event probability on the twice-conditioned state. This extends the existing three-stage single-outcome chain rule and the two-stage finite-event chain rule to coarse-grained events at every stage.
+
+**Assumptions:** finite coordinate and outcome types; three normalized finite POVMs with positive effects; a finite density input; strictly positive probability for the first event; and strictly positive probability for the second event evaluated on the first event's conditional state. The third event may have zero probability. No commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection found no prior declaration. The theorem is placed inside `namespace CRPCRD`, immediately after `finiteGeneralMixedOutcomeProbability_two_stage_finite_event_chain_rule`, which it uses, and before the following finite additivity theorem. It is outside proof blocks and doc-comment gaps. The proof combines event-state scaling with the two-stage finite-event chain rule and finite-sum reindexing. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
