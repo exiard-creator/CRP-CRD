@@ -21920,3 +21920,16 @@ Added `finiteGeneralMixedOutcomeProbability_seven_stage_finite_event_nonneg` to 
 **Duplicate and placement check:** exact declaration-name search found no prior implementation. The theorem is placed inside `namespace CRPCRD`, after the seven-stage positive-semidefinite preservation theorem and the six-stage nonnegativity theorem, immediately before `end CRPCRD`. It is outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 七段階有限イベントBorn重みの正錐一般化 (2026-12-29)
+
+Added `finiteGeneralMixedOutcomeWeight_seven_stage_finite_event_nonneg_arbitrary_posSemidef` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It generalizes the seven-stage density-state nonnegativity theorem to every positive-semidefinite input matrix, removing the trace-one normalization. For each ordered seven-Kraus branch, congruence preserves positive semidefiniteness and the real trace is nonnegative; iterated finite sums preserve nonnegativity.
+
+**Assumptions:** finite coordinate type and seven finite outcome types; seven normalized finite general POVMs with positive effects; arbitrary finite event subsets at all seven stages; and an arbitrary complex input matrix `A` with `Matrix.PosSemidef A`. No trace normalization, positive-event-probability, disjointness, commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact declaration-name inspection found no prior declaration. The theorem is appended inside `namespace CRPCRD`, after the seven-stage density-state nonnegativity theorem and the arbitrary-matrix seven-stage positivity results it extends. It is outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation is pushed to `main` in commit `108a14ab261d0cde7dc532dbdffecce64d76466e`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
