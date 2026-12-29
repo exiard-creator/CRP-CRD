@@ -21572,3 +21572,16 @@ Added `finiteGeneralEventSelectiveMatrix_trace_compl_conservation_arbitrary_matr
 **Duplicate and placement check:** exact-name inspection found no prior declaration. The theorem is placed inside `namespace CRPCRD` and the existing `noncomputable section`, immediately after `finiteGeneralEventSelectiveMatrix_trace_le_input_trace`, after the referenced arbitrary-matrix event trace identity, and before the next theorem's doc comment. Its proof combines the event/complement partition of the finite outcome set with POVM normalization and trace linearity. No existing definition or theorem statement was changed.
 
 **VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `fb7e30e`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the event/complement exact trace-conservation identity for arbitrary complex matrices. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM の有限分割に対する任意行列トレース保存則 (2026-12-29)
+
+Added `finiteGeneralEventSelectiveMatrix_finite_partition_trace_conservation_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It states that the complex traces of the selective outputs for all cells of a finite partition sum exactly to the input trace. This is the scalar trace-conservation law for arbitrary finite partitions, not merely the two-cell event/complement case; individual branch states need not be normalized.
+
+**Assumptions:** finite coordinate and outcome types; one normalized finite general POVM with positive effects; a finite index family of pairwise-disjoint outcome events whose union is the full outcome space; and an arbitrary complex input matrix. No positivity, Hermiticity, trace-one normalization, commutativity, invertibility, full-rank, or nonzero-cell-probability assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection found exactly one declaration. The theorem is placed inside `namespace CRPCRD`, immediately after the arbitrary-matrix finite-partition selective-output completeness theorem it uses and before the finite-partition effect-completeness theorem. It is outside proof blocks and doc-comment gaps. The proof applies trace linearity to the partitioned operator identity and then the normalized-POVM trace identity. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main` in source commit `3936a100584288683dbc06b3f1a87a29d6c9e3c1`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
