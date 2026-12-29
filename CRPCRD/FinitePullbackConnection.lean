@@ -216,6 +216,34 @@ theorem discretePathHolonomy_pullback_comp
           ((vertices.map p).map q) :=
       discretePathHolonomy_pullback q A (p start) (vertices.map p)
 
+
+/-- Gauge covariance and pullback naturality are compatible on every
+finite path: pulling back a gauge-transformed connection produces the
+same endpoint phase as transforming the original connection and then
+mapping the path. This is the commuting compatibility law between
+vertex pullback and the open-path Wilson-line gauge phase.
+
+**Assumptions:** arbitrary vertex types, an arbitrary vertex map,
+a real discrete connection, a real vertex gauge parameter, and a
+finite path. No injectivity, surjectivity, antisymmetry, or closure
+assumption is required. -/
+theorem discretePathHolonomy_pullback_gauge_covariant
+    {M Q : Type*} (q : M → Q)
+    (A : DiscreteConnection Q) (χ : DiscreteGaugeParameter Q)
+    (start : M) (vertices : List M) :
+    discretePathHolonomy
+        (discretePullbackConnection q (discreteGaugeTransform A χ))
+        start vertices =
+      Complex.exp
+        (Complex.I *
+          ((χ (q (discretePathEndpoint start vertices)) : ℂ) -
+            (χ (q start) : ℂ))) *
+        discretePathHolonomy A (q start) (vertices.map q) := by
+  rw [discretePullbackConnection_gauge]
+  rw [discretePathHolonomy_gauge_covariant]
+  simp only [discretePullbackScalar, discretePathEndpoint_map]
+  rw [discretePathHolonomy_pullback]
+
 /-- Additive holonomy around a closed discrete path is gauge invariant. -/
 theorem discretePathIntegral_closed_gauge_invariant
     {V : Type*} (A : DiscreteConnection V)
