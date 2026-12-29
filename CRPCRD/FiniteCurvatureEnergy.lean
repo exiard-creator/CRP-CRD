@@ -174,11 +174,11 @@ theorem finiteCurvatureEnergy_explicitEuler_exact_dissipation_balance
             coupling * (inner (D.codifferential curvature) source : ℝ)) +
         τ ^ 2 *
           ‖D.d (finiteConnectionVelocity D η coupling curvature source)‖ ^ 2 := by
-  rw [finiteCurvatureEnergy_explicitEuler_increment,
+  rw [← real_inner_self_eq_norm_sq,
+    finiteCurvatureEnergy_explicitEuler_increment,
     finiteCurvatureEnergyPairing]
   rw [real_inner_self_eq_norm_sq]
   rw [real_inner_self_eq_norm_sq]
-  ring
 
 /-- Finite explicit-Euler curvature-energy estimate. Under positive
 damping and a nonnegative step, the instantaneous source/dissipation
