@@ -6608,9 +6608,15 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_kernel_trivial
   funext i
   have hx2 : (x i) ^ 2 = 0 := by
     rcases mul_eq_zero.mp (hterm_zero i) with hcoef | hsq
-    · linarith [hdiag i]
+    · have hdiag_nonneg :
+        0 ≤ ∑ i, (c + G.potential i) * (x i) ^ 2 := by
+      apply Finset.sum_nonneg
+      intro i hi
+      exact mul_nonneg (le_of_lt (hdiag i)) (sq_nonneg (x i))
+    linarith
     · exact hsq
-  nlinarith
+  simp only [Pi.zero_apply]
+  exact pow_eq_zero hx2
 
 
 end CRPCRD
