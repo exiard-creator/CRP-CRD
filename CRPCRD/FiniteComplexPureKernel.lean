@@ -503,7 +503,6 @@ theorem finiteWeightedSampleComplexPureKernel_trace_ge
     (hnorm : ∑ i, Complex.normSq (ψ i) = 1)
     (hweight : ∀ i, m ≤ w.value i) :
     m ≤ ∑ i, w.value i * Complex.normSq (ψ i) := by
-  rw [finiteWeightedSampleComplexPureKernel_trace]
   calc
     m = ∑ i, m * Complex.normSq (ψ i) := by
       rw [← Finset.mul_sum, hnorm]
