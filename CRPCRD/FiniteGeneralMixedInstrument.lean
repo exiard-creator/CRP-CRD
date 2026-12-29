@@ -14733,14 +14733,14 @@ theorem finiteGeneralMixedOutcomeWeight_eight_stage_sdiff_additivity_arbitrary_m
                           finiteGeneralPOVMKraus B r)ᴴ))).re
     (∑ r in H, branchWeight r) =
       (∑ r in Z, branchWeight r) +
-        (∑ r in H \\ Z, branchWeight r) := by
+        (∑ r in H \ Z, branchWeight r) := by
   intro branchWeight
   classical
-  have hdisj : Disjoint Z (H \\ Z) := by
+  have hdisj : Disjoint Z (H \ Z) := by
     apply Finset.disjoint_left.mpr
     intro r hrZ hrDiff
     exact (Finset.mem_sdiff.mp hrDiff).2 hrZ
-  have hunion : Z ∪ (H \\ Z) = H :=
+  have hunion : Z ∪ (H \ Z) = H :=
     Finset.union_sdiff_of_subset hZH
   have hsum := Finset.sum_union (f := branchWeight) hdisj
   rw [hunion] at hsum
