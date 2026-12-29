@@ -832,4 +832,109 @@ theorem finiteNonautonomousResolvedPropagator_compose_horizons
         rw [hindex]
       rw [hstep2, Matrix.mul_assoc]
 
+
+/-- Finite-horizon composition law for nonautonomous resolved memory.
+At a split time N, the memory accumulated before N is propagated
+through the subsequent time-dependent resolved updates, while each
+unresolved input arriving in the interval [N, N + L) contributes its
+own time-ordered propagated coupling term.
+
+**Assumptions:** finite resolved and unresolved coordinate dimensions
+r and s; arbitrary time-dependent real matrices A and B of the
+displayed shapes; an arbitrary unresolved input history; and natural
+split and interval lengths N and L. No symmetry, positivity,
+invertibility, commutativity, stationarity, or contraction assumption
+is imposed. -/
+theorem finiteNonautonomousVectorResolvedMemory_split_at_horizon
+    (A : ℕ → Matrix (Fin r) (Fin r) ℝ)
+    (B : ℕ → Matrix (Fin r) (Fin s) ℝ)
+    (y : ℕ → Fin s → ℝ) (N L : ℕ) :
+    finiteNonautonomousVectorResolvedMemory A B y (N + L) =
+      (finiteNonautonomousResolvedPropagator A N L).mulVec
+          (finiteNonautonomousVectorResolvedMemory A B y N) +
+        ∑ j ∈ Finset.range L,
+          (finiteNonautonomousResolvedPropagator A (N + j)
+            (L - 1 - j)).mulVec ((B (N + j)).mulVec (y (N + j))) := by
+  induction L with
+  | zero =>
+      simp [finiteNonautonomousVectorResolvedMemory,
+        finiteNonautonomousResolvedPropagator]
+  | succ L ih =>
+      have hindex : N + (L + 1) = (N + L) + 1 := by omega
+      rw [hindex, finiteNonautonomousVectorResolvedMemory, ih,
+        Matrix.mulVec_add]
+      have hdist :
+          (A (N + L)).mulVec
+              (∑ j ∈ Finset.range L,
+                (finiteNonautonomousResolvedPropagator A (N + j)
+                  (L - 1 - j)).mulVec
+                    ((B (N + j)).mulVec (y (N + j)))) =
+            ∑ j ∈ Finset.range L,
+              (A (N + L)).mulVec
+                ((finiteNonautonomousResolvedPropagator A (N + j)
+                  (L - 1 - j)).mulVec
+                    ((B (N + j)).mulVec (y (N + j)))) := by
+        exact map_sum (Matrix.mulVecLin (A (N + L))) _ _
+      rw [hdist]
+      have hsum :
+          (∑ j ∈ Finset.range L,
+              (A (N + L)).mulVec
+                ((finiteNonautonomousResolvedPropagator A (N + j)
+                  (L - 1 - j)).mulVec
+                    ((B (N + j)).mulVec (y (N + j))))) =
+            ∑ j ∈ Finset.range L,
+              (finiteNonautonomousResolvedPropagator A (N + j)
+                (L - j)).mulVec
+                  ((B (N + j)).mulVec (y (N + j))) := by
+        apply Finset.sum_congr rfl
+        intro j hj
+        have hjlt : j < L := Finset.mem_range.mp hj
+        have hexp : L - j = (L - 1 - j) + 1 := by omega
+        have hprop :
+            finiteNonautonomousResolvedPropagator A (N + j) (L - j) =
+              A (N + L) *
+                finiteNonautonomousResolvedPropagator A (N + j)
+                  (L - 1 - j) := by
+          rw [hexp]
+          change A (N + j + (L - 1 - j) + 1) *
+              finiteNonautonomousResolvedPropagator A (N + j)
+                (L - 1 - j) = _
+          have htime : N + j + (L - 1 - j) + 1 = N + L := by omega
+          rw [htime]
+        rw [Matrix.mulVec_mulVec, hprop]
+      rw [hsum, Finset.sum_range_succ]
+      have hpropOld :
+          (A (N + L)).mulVec
+              ((finiteNonautonomousResolvedPropagator A N L).mulVec
+                (finiteNonautonomousVectorResolvedMemory A B y N)) =
+            (finiteNonautonomousResolvedPropagator A N (L + 1)).mulVec
+              (finiteNonautonomousVectorResolvedMemory A B y N) := by
+        rw [Matrix.mulVec_mulVec]
+        change (A (N + L) *
+            finiteNonautonomousResolvedPropagator A N L).mulVec _ = _
+        have htime : N + L = N + L := rfl
+        rw [← htime]
+        simp only [finiteNonautonomousResolvedPropagator]
+      rw [hpropOld]
+      have hlast :
+          (finiteNonautonomousResolvedPropagator A (N + L)
+              ((L + 1) - 1 - L)).mulVec
+                ((B (N + L)).mulVec (y (N + L))) =
+            (B (N + L)).mulVec (y (N + L)) := by
+        simp [finiteNonautonomousResolvedPropagator]
+      rw [hlast]
+      have hsum2 :
+          (∑ j ∈ Finset.range L,
+              (finiteNonautonomousResolvedPropagator A (N + j)
+                (L - j)).mulVec
+                  ((B (N + j)).mulVec (y (N + j)))) =
+            ∑ j ∈ Finset.range L,
+              (finiteNonautonomousResolvedPropagator A (N + j)
+                (L + 1 - 1 - j)).mulVec
+                  ((B (N + j)).mulVec (y (N + j))) := by
+        apply Finset.sum_congr rfl
+        intro j hj
+        congr 2
+      rw [hsum2, add_assoc]
+
 end CRPCRD.Omnidirectional
