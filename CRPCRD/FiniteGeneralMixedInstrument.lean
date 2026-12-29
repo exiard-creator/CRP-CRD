@@ -13167,4 +13167,65 @@ theorem finiteGeneralEventConditionalDensity_finite_subpartition_reconstruct_non
           simpa [finiteGeneralEventSelectiveMatrix,
             finiteGeneralNonselectiveMatrix, finiteGeneralSelectiveMatrix] using hcomplete
 
+
+/-- A nonempty finite pairwise-disjoint subpartition, together with its
+residual complement, reconstructs the nonselective post-measurement
+output from the probability-weighted conditional states of every cell
+and the residual branch. Unlike the general subpartition reconstruction
+law, positivity of the selected union is derived from nonemptiness and
+strict positivity of each cell probability, rather than assumed
+separately.
+
+**Assumptions:** finite coordinate, outcome, and event-index types;
+a normalized finite POVM with positive effects; a finite density input;
+a nonempty finite index set; pairwise-disjoint finite outcome events;
+strictly positive probability for each selected cell and for the
+residual complement. No separate selected-union positivity, coverage,
+commutativity, invertibility, or full-rank assumption is imposed. -/
+theorem finiteGeneralEventConditionalDensity_finite_subpartition_reconstruct_nonselective_of_nonempty
+    {ι κ α : Type*}
+    [Fintype ι] [DecidableEq ι]
+    [Fintype κ] [DecidableEq κ]
+    [DecidableEq α]
+    (M : FiniteGeneralPOVM ι κ)
+    (F : Finset α) (E : α → Finset κ)
+    (ρ : FiniteGeneralDensityState ι)
+    (hdisj : ∀ a ∈ F, ∀ b ∈ F, a ≠ b → Disjoint (E a) (E b))
+    (hF : F.Nonempty)
+    (hp : ∀ a ∈ F,
+      0 < ∑ k in E a, finiteGeneralMixedOutcomeProbability M k ρ)
+    (hpComplement : 0 < ∑ k in (F.biUnion E)ᶜ,
+      finiteGeneralMixedOutcomeProbability M k ρ) :
+    (∑ a in F.attach,
+      (∑ k in E a.1, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+        (finiteGeneralEventConditionalDensity M (E a.1) ρ
+          (hp a.1 a.2)).matrix) +
+      (∑ k in (F.biUnion E)ᶜ,
+        finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+        (finiteGeneralEventConditionalDensity M (F.biUnion E)ᶜ ρ
+          hpComplement).matrix =
+      finiteGeneralNonselectiveMatrix M ρ := by
+  classical
+  obtain ⟨a, ha⟩ := hF
+  have hle :
+      (∑ k in E a, finiteGeneralMixedOutcomeProbability M k ρ) ≤
+        ∑ b in F, ∑ k in E b,
+          finiteGeneralMixedOutcomeProbability M k ρ :=
+    Finset.single_le_sum
+      (fun b hb =>
+        Finset.sum_nonneg
+          (fun k hk => finiteGeneralMixedOutcomeProbability_nonneg M k ρ))
+      ha
+  have hsum :
+      0 < ∑ b in F, ∑ k in E b,
+        finiteGeneralMixedOutcomeProbability M k ρ :=
+    lt_of_lt_of_le (hp a ha) hle
+  have hpUnion :
+      0 < ∑ k in F.biUnion E,
+        finiteGeneralMixedOutcomeProbability M k ρ := by
+    rw [Finset.sum_biUnion hdisj]
+    exact hsum
+  exact finiteGeneralEventConditionalDensity_finite_subpartition_reconstruct_nonselective
+    M F E ρ hdisj hp hpUnion hpComplement
+
 end CRPCRD
