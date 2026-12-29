@@ -2563,4 +2563,58 @@ theorem finiteModeCoupling_commutes_heatEvolution_at_nonzero_time_iff_block_diag
     · simp [hblock i j heq]
 
 
+
+/-- An implicit-midpoint coupling that is skew and block diagonal
+across distinct spectral values conserves the energy of any cutoff
+that is a union of complete spectral eigenspaces. The cutoff need not
+be a single eigenspace, and no positivity or step-size restriction is
+required.
+
+**Assumptions:** finite coordinates, a skew-symmetric coupling matrix,
+vanishing coupling entries between unequal spectral values, a cutoff
+predicate constant on equal-eigenvalue classes, and the stated
+implicit-midpoint update equation. -/
+theorem finiteModeCoupling_implicitMidpoint_retained_energy_eq
+    {n : ℕ} (eigenvalue x xNext : Fin n → ℝ)
+    (V : Fin n → Fin n → ℝ) (τ : ℝ)
+    (P : Fin n → Prop) [DecidablePred P]
+    (hskew : ∀ i j, V i j = -V j i)
+    (hblock : ∀ i j, eigenvalue i ≠ eigenvalue j → V i j = 0)
+    (hsaturated : ∀ i j, eigenvalue i = eigenvalue j → (P i ↔ P j))
+    (hstep : ∀ i,
+      xNext i - x i =
+        τ * finiteModeCoupling V (fun j => (xNext j + x j) / 2) i) :
+    finiteModeRetainedEnergy eigenvalue xNext P =
+      finiteModeRetainedEnergy eigenvalue x P := by
+  classical
+  have hflux : ∀ i, P i →
+      finiteModeCoupling V
+        (fun j => if P j then 0 else (xNext j + x j) / 2) i = 0 := by
+    intro i hi
+    unfold finiteModeCoupling
+    apply Finset.sum_eq_zero
+    intro j hj
+    by_cases hpj : P j
+    · simp [hpj]
+    · have hne : eigenvalue i ≠ eigenvalue j := by
+        intro heq
+        exact hpj ((hsaturated i j heq).mp hi)
+      simp [hpj, hblock i j hne]
+  obtain ⟨hretained, _⟩ :=
+    finiteModeCoupling_implicitMidpoint_cutoff_energy_exchange
+      eigenvalue x xNext V τ P hskew hblock hstep
+  have hfluxsum :
+      (∑ i, if P i then
+        eigenvalue i * ((xNext i + x i) / 2) *
+          finiteModeCoupling V
+            (fun j => if P j then 0 else (xNext j + x j) / 2) i
+        else 0) = 0 := by
+    apply Finset.sum_eq_zero
+    intro i hi
+    by_cases hpi : P i
+    · simp [hpi, hflux i hpi]
+    · simp [hpi]
+  rw [hfluxsum] at hretained
+  linarith
+
 end CRPCRD.Omnidirectional
