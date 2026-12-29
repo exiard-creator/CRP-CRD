@@ -245,11 +245,11 @@ theorem finiteCutFlux_disjoint_union
   have hTU : Disjoint T U := by
     apply Finset.disjoint_left.mpr
     intro x hxT hxU
-    exact hxU (Or.inr hxT)
+    exact (Finset.mem_compl.mp hxU) (Finset.mem_union.mpr (Or.inr hxT))
   have hSU : Disjoint S U := by
     apply Finset.disjoint_left.mpr
     intro x hxS hxU
-    exact hxU (Or.inl hxS)
+    exact (Finset.mem_compl.mp hxU) (Finset.mem_union.mpr (Or.inl hxS))
   have hcross :
       (∑ i ∈ S, ∑ j ∈ T, J i j) +
         (∑ i ∈ T, ∑ j ∈ S, J i j) = 0 := by
@@ -284,8 +284,8 @@ theorem finiteCutFlux_disjoint_union
     (∑ i ∈ S, ∑ j ∈ Sᶜ, J i j) +
       (∑ i ∈ T, ∑ j ∈ Tᶜ, J i j)
   rw [Finset.sum_union hdisj]
-  rw [hinnerS, hinnerT]
+  simp_rw [hinnerS, hinnerT]
   simp_rw [Finset.sum_add_distrib]
-  linear_combination hcross
+  linear_combination -hcross
 
 end CRPCRD
