@@ -6830,4 +6830,99 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_energy_bound_eq_iff_remaind
     linarith
 
 
+/-- Pointwise saturation criterion for equality in the finite
+weighted-graph Schrödinger resolvent energy estimate. Equality holds
+exactly when the solution vanishes at every vertex whose shifted
+on-site coefficient is strictly above the chosen lower bound, and is
+constant across every edge of strictly positive weight.
+
+**Assumptions:** a finite undirected weighted graph with symmetric
+nonnegative edge weights, an arbitrary real potential and shift, a
+uniform lower bound on the shifted on-site coefficients, and a real
+solution of the coordinatewise inhomogeneous resolvent equation.
+No connectedness or strict positivity of all edge weights is assumed. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_energy_bound_eq_iff_pointwise_saturation
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (c δ : ℝ)
+    (hdiag : ∀ i : Fin n, δ ≤ c + G.potential i)
+    (f x : Fin n → ℝ)
+    (hsolve : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i) :
+    δ * (∑ i, (x i) ^ 2) = ∑ i, x i * f i ↔
+      (∀ i, c + G.potential i > δ → x i = 0) ∧
+        (∀ i j, 0 < G.kappa i j → x i = x j) := by
+  have hrem :=
+    finiteWeightedGraphP123Schrodinger_resolvent_energy_bound_eq_iff_remainders_zero
+      G c δ hdiag f x hsolve
+  have hdiag_nonneg (i : Fin n) :
+      0 ≤ (c + G.potential i - δ) * (x i) ^ 2 :=
+    mul_nonneg (sub_nonneg.mpr (hdiag i)) (sq_nonneg (x i))
+  have hedge_nonneg (i j : Fin n) :
+      0 ≤ G.kappa i j * (x i - x j) ^ 2 :=
+    mul_nonneg (G.kappa_nonneg i j) (sq_nonneg (x i - x j))
+  constructor
+  · intro heq
+    obtain ⟨hdiag_zero, hedge_zero⟩ := hrem.mp heq
+    have hdiag_term (i : Fin n) :
+        (c + G.potential i - δ) * (x i) ^ 2 = 0 :=
+      (Finset.sum_eq_zero_iff_of_nonneg
+        (fun j hj => hdiag_nonneg j)).mp hdiag_zero i (Finset.mem_univ i)
+    have hrows (i : Fin n) :
+        (∑ j, G.kappa i j * (x i - x j) ^ 2) = 0 := by
+      have houter :
+          (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) = 0 := by
+        have : (1 / 2 : ℝ) *
+            (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) = 0 := hedge_zero
+        linarith
+      exact (Finset.sum_eq_zero_iff_of_nonneg
+        (fun k hk => Finset.sum_nonneg fun j hj => hedge_nonneg k j)).mp
+          houter i (Finset.mem_univ i)
+    have hedge_term (i j : Fin n) :
+        G.kappa i j * (x i - x j) ^ 2 = 0 :=
+      (Finset.sum_eq_zero_iff_of_nonneg
+        (fun k hk => hedge_nonneg i k)).mp
+          (hrows i) j (Finset.mem_univ j)
+    constructor
+    · intro i hstrict
+      have hcoef : 0 < c + G.potential i - δ := by linarith
+      have hx2 : (x i) ^ 2 = 0 := by
+        rcases mul_eq_zero.mp (hdiag_term i) with hzero | hzero
+        · linarith
+        · exact hzero
+      nlinarith
+    · intro i j hedge
+      have hdiff2 : (x i - x j) ^ 2 = 0 := by
+        rcases mul_eq_zero.mp (hedge_term i j) with hzero | hzero
+        · linarith [G.kappa_nonneg i j]
+        · exact hzero
+      nlinarith
+  · rintro ⟨hvertex, hedge⟩
+    apply hrem.mpr
+    constructor
+    · apply Finset.sum_eq_zero
+      intro i hi
+      by_cases hstrict : c + G.potential i > δ
+      · simp [hvertex i hstrict]
+      · have hcoef : c + G.potential i - δ = 0 := by
+          linarith [hdiag i]
+        simp [hcoef]
+    · have hsum :
+          (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) = 0 := by
+        apply Finset.sum_eq_zero
+        intro i hi
+        apply Finset.sum_eq_zero
+        intro j hj
+        by_cases hedgepos : 0 < G.kappa i j
+        · simp [hedge i j hedgepos]
+        · have hweight : G.kappa i j = 0 :=
+            le_antisymm (le_of_not_gt hedgepos) (G.kappa_nonneg i j)
+          simp [hweight]
+      have : (1 / 2 : ℝ) *
+          (∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2) = 0 := by
+        rw [hsum]
+        ring
+      exact this
+
+
 end CRPCRD
