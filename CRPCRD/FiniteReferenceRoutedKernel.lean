@@ -355,6 +355,37 @@ theorem finiteWeightedReferenceRoutedKernel_isometricEmbedding_quadratic_eq_sum_
   ring
 
 
+/-- The weighted reference-routed quadratic form admits an explicit
+sum-of-squares factorization for every finite rectangular complex feature
+map, without requiring its rows to be orthonormal.
+
+**Assumptions:** finite endpoint, source-feature, and target-feature
+sets; arbitrary complex feature and route factors; and nonnegative
+endpoint weights. No isometry or unit-modulus condition is required. -/
+theorem finiteWeightedReferenceRoutedKernel_quadratic_eq_sum_normSq
+    {N M L : ℕ} (φ : Fin N → Fin M → ℂ) (τ : Fin N → ℂ)
+    (U : Fin M → Fin L → ℂ)
+    (w : FiniteNonnegativeWeights N) (c : Fin N → ℂ) :
+    finiteComplexKernelQuadratic
+      (finiteWeightedSampleKernel
+        (finiteReferenceRoutedKernel
+          (finiteIsometricFeatureEmbedding φ U) τ) w) c =
+      (∑ l, Complex.normSq
+        (∑ i, c i * (Real.sqrt (w.value i) : ℂ) * τ i *
+          (∑ k, φ i k * U k l)) : ℝ) := by
+  rw [finiteWeightedReferenceRoutedKernel_eq_gram]
+  rw [finiteComplexGramQuadratic_eq_factorized]
+  unfold finiteComplexGramFactorized
+  apply congrArg
+  apply Finset.sum_congr rfl
+  intro l hl
+  apply congrArg
+  apply Finset.sum_congr rfl
+  intro i hi
+  unfold finiteIsometricFeatureEmbedding
+  ring
+
+
 /-- A finite endpoint gauge transformation of a complex field. -/
 def finiteGaugeTransformField {N : ℕ}
     (g ψ : Fin N → ℂ) : Fin N → ℂ :=
