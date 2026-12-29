@@ -256,11 +256,14 @@ theorem finiteModeHeatEvolution_bijective
       congrArg
         (fun u : Fin n → ℝ =>
           finiteModeHeatEvolution κ (-t) eigenvalue u) hfg
+    simp only [] at hcancel
     rw [finiteModeHeatEvolution_semigroup,
       finiteModeHeatEvolution_semigroup] at hcancel
     simpa [hzero] using hcancel
   · intro g
     refine ⟨finiteModeHeatEvolution κ (-t) eigenvalue g, ?_⟩
+    show finiteModeHeatEvolution κ t eigenvalue
+        (finiteModeHeatEvolution κ (-t) eigenvalue g) = g
     rw [finiteModeHeatEvolution_semigroup]
     simpa [hzero]
 
