@@ -1191,4 +1191,18 @@ theorem discretePullbackCurvature_affine
       discreteTriangleCurvature (discretePullbackConnection q B) x y z = _
   rw [discretePullbackCurvature, discretePullbackCurvature]
 
+
+/-- Curvature naturality is compatible with two successive finite
+vertex pullbacks: evaluating after both pullbacks is the same as
+evaluating the original curvature on the twice-mapped triangle.
+No injectivity, surjectivity, or antisymmetry assumption is required. -/
+theorem discretePullbackCurvature_comp
+    {N M Q : Type*} (p : N → M) (q : M → Q)
+    (A : DiscreteConnection Q) (x y z : N) :
+    discreteTriangleCurvature
+        (discretePullbackConnection p (discretePullbackConnection q A))
+        x y z =
+      discreteTriangleCurvature A (q (p x)) (q (p y)) (q (p z)) := by
+  rw [discretePullbackCurvature, discretePullbackCurvature]
+
 end CRPCRD.Omnidirectional
