@@ -12286,4 +12286,46 @@ theorem finiteGeneralSelectiveMatrix_finite_disjoint_subpartition_sum_arbitrary_
   classical
   rw [Finset.sum_biUnion hdisj]
 
+
+/-- The selective outputs of a finite pairwise-disjoint family of
+outcome events, together with the selective output of the residual
+complement event, reconstruct the full nonselective instrument output.
+This gives an arbitrary-matrix completeness decomposition even when
+the selected family itself does not cover all outcomes.
+
+**Assumptions:** finite coordinate and outcome types; a finite index
+type with decidable equality; a finite general POVM; a finite family
+of pairwise-disjoint outcome events; and an arbitrary complex input
+matrix. No coverage assumption on the selected family, positivity,
+Hermiticity, trace normalization, commutativity, invertibility, or
+full-rank assumption is imposed. -/
+theorem finiteGeneralSelectiveMatrix_finite_disjoint_subpartition_with_complement_arbitrary_matrix
+    {ι κ α : Type*}
+    [Fintype ι] [DecidableEq ι]
+    [Fintype κ] [DecidableEq κ]
+    [DecidableEq α]
+    (M : FiniteGeneralPOVM ι κ)
+    (F : Finset α)
+    (E : α → Finset κ)
+    (A : Matrix ι ι ℂ)
+    (hdisj : ∀ a ∈ F, ∀ b ∈ F, a ≠ b → Disjoint (E a) (E b)) :
+    (∑ a in F, ∑ k in E a,
+      finiteGeneralPOVMKraus M k * A *
+        (finiteGeneralPOVMKraus M k)ᴴ) +
+      (∑ k in (F.biUnion E)ᶜ,
+        finiteGeneralPOVMKraus M k * A *
+          (finiteGeneralPOVMKraus M k)ᴴ) =
+      ∑ k, finiteGeneralPOVMKraus M k * A *
+        (finiteGeneralPOVMKraus M k)ᴴ := by
+  classical
+  rw [← finiteGeneralSelectiveMatrix_finite_disjoint_subpartition_sum_arbitrary_matrix
+    M F E A hdisj]
+  unfold finiteGeneralSelectiveMatrix
+  have hdisjUnion : Disjoint (F.biUnion E) (F.biUnion E)ᶜ := by
+    simp
+  have hunion : F.biUnion E ∪ (F.biUnion E)ᶜ = (Finset.univ : Finset κ) := by
+    ext k
+    simp
+  rw [← Finset.sum_union hdisjUnion, hunion]
+
 end CRPCRD
