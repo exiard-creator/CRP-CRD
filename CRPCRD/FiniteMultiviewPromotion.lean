@@ -371,11 +371,13 @@ theorem finiteMultiview_normal_equation_global_minimizer_iff_positive_semidefini
       H b xstar (e + xstar) hself hnormal
     have hcancel : (e + xstar) - xstar = e := by
       abel
-    rw [hdiff, hcancel] at hgap
-    exact hgap
+    rw [hcancel] at hdiff
+    linarith
   · intro hpositive x
-    rw [finiteMultiviewObjective_difference H b xstar x hself hnormal]
-    exact hpositive (x - xstar)
+    have hdiff := finiteMultiviewObjective_difference
+      H b xstar x hself hnormal
+    have hpos := hpositive (x - xstar)
+    linarith
 
 
 end CRPCRD.Omnidirectional
