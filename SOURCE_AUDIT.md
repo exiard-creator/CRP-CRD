@@ -69,7 +69,7 @@
 | 三次元閉包 8.23 | FiniteProductPointerCoupling.lean, FiniteControlledInteractionExponential.lean / finiteProductPointer_idempotent_commutant_coordinate_classification, finiteControlledInteraction_exponential_eq_blockPropagator | 有限版 | 有限積結合、対角ポインター、有限次元Hamiltonian | 一部 | 有限次元制御発展のみ。一般の相互作用スペクトル分類は未完 |
 | 三次元閉包 8.24 | FinitePointerCommutant.lean, FiniteDecoherence.lean / finitePointerProjector_complete_commuting_family_block_decomposition, finiteReducedOffDiagonal_eq_zero_of_orthogonal | 有限版 | 有限射影族、直交性・可換性 | 一部 | 有限ブロック分解と直交時のコヒーレンス消失 |
 | 三次元閉包 8.26 | FiniteRepeatableRecords.lean / finiteRepeatableRecord_orthogonal_general | 有限版 | 有限純状態・ユニタリ相互作用・識別可能記録 | 証明済み | 有限次元記録モデル |
-| 三次元閉包 8.28 | FiniteBroadcastRecords.lean / finiteBroadcastReducedCoherence_eq_zero_of_fragment_orthogonal, finiteBroadcastPointerProjector_complete | 有限版 | 有限断片、直交記録状態、積重なり | 一部 | 有限スペクトラム放送モデル。操作的客観性の連続一般論は未形式化 |
+| 三次元閉包 8.28 | FiniteBroadcastRecords.lean / finiteBroadcastReducedCoherence_eq_zero_of_fragment_orthogonal, finiteBroadcastPointerProjector_complete, finiteBroadcastReducedCoherence_eq_zero_iff_some_fragment_orthogonal（未検証） | 有限版 | 有限枝・有限断片、非零枝振幅、複素記録重なり積 | 一部 | いずれか1断片の直交記録がコヒーレンス消失の必要十分条件。操作的客観性の連続一般論は未形式化 |
 | 三次元閉包 8.29 | FinitePureBranchingBroadcast.lean / finitePureBranching_partialTrace_eq_spectrumBroadcast, finiteMixedBranching_partialTrace_eq_spectrumBroadcast | 有限版 | 有限枝・有限環境・部分トレース | 一部 | 有限枝分岐・冗長記録の構成 |
 | 三次元閉包 8.33 | — / — | 未形式化 | — | 未着手 | 対応するLean定理なし |
 | 三次元閉包 9.3 | FiniteComplexPureKernel.lean, FiniteDiagonalDephasing.lean / finiteComplexPureKernel_pairwise_eq_support, finiteDiagonalReduction_offDiagonal, finiteDiagonalReduction_idempotent | 有限版 | 有限複素振幅・完全dephasing写像 | 一部 | 有限関係行列の保存・対角化。一般の量子チャネル分類ではない |
