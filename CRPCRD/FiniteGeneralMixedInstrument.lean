@@ -13976,7 +13976,7 @@ theorem finiteGeneralMixedOutcomeProbability_six_stage_finite_event_effect_trace
                 finiteGeneralPOVMKraus P m) *
                   finiteGeneralPOVMKraus Q n) *
                     finiteGeneralPOVMKraus R o) *
-                      finiteGeneralPOVMKraus L p))))).re := by
+                      finiteGeneralPOVMKraus L p)))))).re := by
   have htrace :=
     finiteGeneralSelectiveMatrix_six_stage_finite_event_effect_trace_arbitrary_matrix
       M N P Q R L S T U V W X ρ.matrix
