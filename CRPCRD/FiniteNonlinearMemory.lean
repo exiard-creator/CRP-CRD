@@ -983,16 +983,16 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_positive_iff_active_source
                 (mul_nonneg (hr0 n) (hnonneg n)))
       rw [hadd, hfirst, hsecond, ih]
       constructor
-      · rintro (hD | ⟨k, hk, hck, hδk⟩ | ⟨hcn, hδn⟩)
+      · rintro ((hD | ⟨k, hk, hck, hδk⟩) | ⟨hcn, hδn⟩)
         · exact Or.inl hD
         · exact Or.inr ⟨k, by omega, hck, hδk⟩
         · exact Or.inr ⟨n, by omega, hcn, hδn⟩
       · rintro (hD | ⟨k, hk, hck, hδk⟩)
-        · exact Or.inl hD
+        · exact Or.inl (Or.inl hD)
         · by_cases hkn : k < n
-          · exact Or.inr (Or.inl ⟨k, hkn, hck, hδk⟩)
+          · exact Or.inl (Or.inr ⟨k, hkn, hck, hδk⟩)
           · have hkeq : k = n := by omega
             subst k
-            exact Or.inr (Or.inr ⟨hck, hδk⟩)
+            exact Or.inr ⟨hck, hδk⟩
 
 end CRPCRD.Omnidirectional
