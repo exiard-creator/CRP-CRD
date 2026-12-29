@@ -446,7 +446,7 @@ Added `finiteGeneralPOVMLudersChannel_eight_stage_compose_eq_product_kraus` to `
 
 **Duplicate check:** exact-name source search and full module declaration inspection found no eight-stage POVM-specific composition theorem. The source already contains the verified seven-stage POVM composition law and the distinct-finite-index two-stage arbitrary-Kraus composition law. The new declaration is placed immediately after the seven-stage theorem, inside `namespace CRPCRD` and the existing `noncomputable section`, before the six-stage marginal declarations and outside all proof blocks. Its proof first flattens the inner seven POVM channels, then applies the distinct-index two-stage composition law to the outer channel. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `21a8dc3`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_finite_family_complement_lower_bound`. No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
@@ -21672,5 +21672,18 @@ Added `finiteGeneralMixedOutcomeProbability_finite_family_complement_lower_bound
 **Assumptions:** finite coordinate, outcome, and event-index types; a normalized finite general POVM with positive effects; a finite density input; and an arbitrary finite family of finite outcome events. No pairwise-disjointness, positive-probability, commutativity, invertibility, or full-rank assumption is required.
 
 **Duplicate and placement check:** exact-name inspection found no prior declaration. The theorem is placed inside `namespace CRPCRD`, after `finiteGeneralMixedOutcomeProbability_finite_family_subadditivity` and `finiteGeneralMixedOutcomeProbability_compl`, both of which it uses, immediately before the namespace closes. It is outside proof blocks and doc-comment gaps. All finite type and decidable-equality instances are explicit. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限イベントの交差確率に対するBonferroni下界 (2026-12-29)
+
+Added `finiteGeneralMixedOutcomeProbability_intersection_bonferroni_lower_bound` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It proves that the probability of the intersection of two arbitrary finite outcome events is at least the sum of their probabilities minus one. This is the two-event Bonferroni lower bound and captures a guaranteed overlap without requiring disjointness.
+
+**Assumptions:** finite coordinate and outcome types; a normalized finite general POVM with positive effects; a finite density input; and two arbitrary finite outcome events. No disjointness, positive-probability, commutativity, invertibility, or full-rank assumption is required.
+
+**Duplicate and placement check:** exact-name inspection found no prior declaration. The theorem is placed inside `namespace CRPCRD`, after the existing event inclusion-exclusion and event-probability upper-bound theorems it uses, at the end of the namespace and outside proof blocks/doc-comment gaps. Finite type and decidable-equality instances are explicit because it is outside the ambient section. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
