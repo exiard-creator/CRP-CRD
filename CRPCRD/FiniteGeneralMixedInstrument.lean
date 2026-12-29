@@ -12662,6 +12662,9 @@ T; and an arbitrary complex input matrix. No positivity,
 Hermiticity, trace normalization, commutativity, invertibility,
 full-rank, or positive-probability assumption is imposed. -/
 theorem finiteGeneralEventSelectiveMatrix_sdiff_decomposition_arbitrary_matrix
+    {ι κ : Type*}
+    [Fintype ι] [DecidableEq ι]
+    [Fintype κ] [DecidableEq κ]
     (M : FiniteGeneralPOVM ι κ)
     (S T : Finset κ) (A : Matrix ι ι ℂ)
     (hST : S ⊆ T) :
@@ -12671,21 +12674,21 @@ theorem finiteGeneralEventSelectiveMatrix_sdiff_decomposition_arbitrary_matrix
       (∑ k in S,
         finiteGeneralPOVMKraus M k * A *
           (finiteGeneralPOVMKraus M k)ᴴ) +
-      (∑ k in T \\ S,
+      (∑ k in T \ S,
         finiteGeneralPOVMKraus M k * A *
           (finiteGeneralPOVMKraus M k)ᴴ) := by
   classical
-  have hdisj : Disjoint S (T \\ S) := by
+  have hdisj : Disjoint S (T \ S) := by
     apply Finset.disjoint_left.mpr
     intro k hkS hkDiff
     exact (Finset.mem_sdiff.mp hkDiff).2 hkS
-  have hunion : S ∪ (T \\ S) = T :=
+  have hunion : S ∪ (T \ S) = T :=
     Finset.union_sdiff_of_subset hST
   have hsum :
       (∑ k in S,
         finiteGeneralPOVMKraus M k * A *
           (finiteGeneralPOVMKraus M k)ᴴ) +
-      (∑ k in T \\ S,
+      (∑ k in T \ S,
         finiteGeneralPOVMKraus M k * A *
           (finiteGeneralPOVMKraus M k)ᴴ) =
         ∑ k in T,
@@ -12695,10 +12698,10 @@ theorem finiteGeneralEventSelectiveMatrix_sdiff_decomposition_arbitrary_matrix
       (∑ k in S,
         finiteGeneralPOVMKraus M k * A *
           (finiteGeneralPOVMKraus M k)ᴴ) +
-      (∑ k in T \\ S,
+      (∑ k in T \ S,
         finiteGeneralPOVMKraus M k * A *
           (finiteGeneralPOVMKraus M k)ᴴ) =
-        ∑ k in S ∪ (T \\ S),
+        ∑ k in S ∪ (T \ S),
           finiteGeneralPOVMKraus M k * A *
             (finiteGeneralPOVMKraus M k)ᴴ := by
               rw [Finset.sum_union hdisj]
