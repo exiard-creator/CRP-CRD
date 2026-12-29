@@ -12899,4 +12899,67 @@ theorem finiteGeneralMixedOutcomeProbability_intersection_bonferroni_lower_bound
       M ρ S T
   linarith
 
+
+/-- The Born probability of the intersection of an arbitrary finite
+family of outcome events is bounded below by the sum of their
+individual probabilities minus the number of excess events. This is
+the finite-family Bonferroni lower bound; unlike the two-event version,
+it applies to any finite number of possibly overlapping events.
+
+**Assumptions:** finite coordinate, outcome, and event-index types;
+a normalized finite general POVM with positive effects; a finite
+density input; and an arbitrary finite family of finite outcome
+events. No pairwise-disjointness, positive-probability,
+commutativity, invertibility, or full-rank assumption is required. -/
+theorem finiteGeneralMixedOutcomeProbability_finite_family_intersection_lower_bound
+    {ι κ α : Type*}
+    [Fintype ι] [DecidableEq ι]
+    [Fintype κ] [DecidableEq κ]
+    [Fintype α] [DecidableEq α]
+    (M : FiniteGeneralPOVM ι κ)
+    (ρ : FiniteGeneralDensityState ι)
+    (F : Finset α) (E : α → Finset κ) :
+    (∑ a in F, ∑ k in E a,
+      finiteGeneralMixedOutcomeProbability M k ρ) -
+        ((F.card : ℝ) - 1) ≤
+      ∑ k in F.biInter E, finiteGeneralMixedOutcomeProbability M k ρ := by
+  classical
+  have hDeMorgan :
+      (F.biInter E)ᶜ = F.biUnion (fun a => (E a)ᶜ) := by
+    ext k
+    simp [Finset.mem_biInter]
+  have hUnion :=
+    finiteGeneralMixedOutcomeProbability_finite_family_subadditivity
+      (M := M) (ρ := ρ) (F := F) (E := fun a => (E a)ᶜ)
+  rw [← hDeMorgan] at hUnion
+  have hComplementSum :
+      (∑ a in F, ∑ k in (E a)ᶜ,
+        finiteGeneralMixedOutcomeProbability M k ρ) =
+      (F.card : ℝ) -
+        ∑ a in F, ∑ k in E a,
+          finiteGeneralMixedOutcomeProbability M k ρ := by
+    calc
+      (∑ a in F, ∑ k in (E a)ᶜ,
+          finiteGeneralMixedOutcomeProbability M k ρ) =
+        ∑ a in F,
+          (1 - ∑ k in E a,
+            finiteGeneralMixedOutcomeProbability M k ρ) := by
+              apply Finset.sum_congr rfl
+              intro a ha
+              exact finiteGeneralMixedOutcomeProbability_compl M ρ (E a)
+      _ = (∑ a in F, (1 : ℝ)) -
+          ∑ a in F, ∑ k in E a,
+            finiteGeneralMixedOutcomeProbability M k ρ := by
+              rw [Finset.sum_sub_distrib]
+      _ = (F.card : ℝ) -
+          ∑ a in F, ∑ k in E a,
+            finiteGeneralMixedOutcomeProbability M k ρ := by
+              simp
+  have hIntersectionComplement :=
+    finiteGeneralMixedOutcomeProbability_compl
+      M ρ (F.biInter E)
+  rw [hComplementSum] at hUnion
+  rw [hIntersectionComplement]
+  linarith
+
 end CRPCRD
