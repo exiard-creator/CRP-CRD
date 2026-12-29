@@ -204,7 +204,7 @@ theorem finiteMultiBranchReducedEntry_diagonal_eq_amplitudeNormSq_mul_apparatusN
         ∑ x, (Complex.normSq (A k x) : ℂ) := by
   rw [finiteMultiBranchReducedEntry_factor]
   simp only [finiteMultiBranchApparatusOverlap,
-    Complex.normSq_eq_conj_mul_self]
+    Complex.normSq_eq_conj_mul_self, RCLike.star_def]
   calc
     c k * star (c k) * (∑ x, A k x * star (A k x)) =
         (star (c k) * c k) *
