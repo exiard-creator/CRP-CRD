@@ -418,4 +418,59 @@ theorem finiteWeightedSampleKernel_three_step_quadratic_eq {N : ℕ}
               (fun i => (Real.sqrt (u.value i) : ℂ) * c i))
 
 
+/-- Apply an arbitrary finite list of nonnegative diagonal samplings
+to a finite positive kernel, preserving the positive-kernel structure.
+The list order is the order in which the samplings are applied. -/
+noncomputable def finiteWeightedSamplePositiveKernelChain
+    {N : ℕ} (K : FiniteComplexPositiveKernel N) :
+    List (FiniteNonnegativeWeights N) → FiniteComplexPositiveKernel N
+  | [] => K
+  | w :: ws =>
+      finiteWeightedSamplePositiveKernelChain
+        (finiteWeightedSamplePositiveKernel K w) ws
+
+/-- The coefficient vector induced by a finite sequence of samplings.
+Each new sampling multiplies the current coefficients by its
+coordinatewise square-root weight. -/
+noncomputable def finiteWeightedSampleCoefficientChain
+    {N : ℕ} :
+    List (FiniteNonnegativeWeights N) → (Fin N → ℂ) → (Fin N → ℂ)
+  | [], c => c
+  | w :: ws, c =>
+      finiteWeightedSampleCoefficientChain ws
+        (fun i => (Real.sqrt (w.value i) : ℂ) * c i)
+
+/-- Arbitrarily many successive nonnegative diagonal samplings
+compose exactly at the Hermitian quadratic-form level. The list may
+be empty, and zero weights are allowed at every stage. The resulting
+coefficient profile is obtained by applying the square-root weights
+in the same order as the kernel samplings.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel and
+a finite list of nonnegative diagonal sampling profiles. No strict
+positivity or nonempty-list assumption is needed. -/
+theorem finiteWeightedSampleKernel_list_quadratic_eq
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights : List (FiniteNonnegativeWeights N))
+    (c : Fin N → ℂ) :
+    finiteComplexKernelQuadratic
+        (finiteWeightedSamplePositiveKernelChain K weights).kernel c =
+      finiteComplexKernelQuadratic K.kernel
+        (finiteWeightedSampleCoefficientChain weights c) := by
+  induction weights generalizing K c with
+  | nil =>
+      rfl
+  | cons w ws ih =>
+      change finiteComplexKernelQuadratic
+          (finiteWeightedSamplePositiveKernelChain
+            (finiteWeightedSamplePositiveKernel K w) ws).kernel c =
+        finiteComplexKernelQuadratic K.kernel
+          (finiteWeightedSampleCoefficientChain (w :: ws) c)
+      rw [ih]
+      simpa [finiteWeightedSampleCoefficientChain] using
+        (finiteWeightedSampleKernel_quadratic_eq K w
+          (finiteWeightedSampleCoefficientChain ws
+            (fun i => (Real.sqrt (w.value i) : ℂ) * c i)))
+
+
 end CRPCRD.Omnidirectional
