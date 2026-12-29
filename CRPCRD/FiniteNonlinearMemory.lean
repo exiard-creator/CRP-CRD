@@ -894,4 +894,105 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_scale_sources
       simp only [finiteNonlinearUnresolvedErrorEnvelope, ih]
       ring
 
+
+/-- Strict positivity criterion for the nonautonomous nonlinear-memory
+error envelope. With strictly positive feedback at every step, the
+envelope is positive exactly when the initial error or at least one
+input-error contribution is positive.
+
+**Assumptions:** strictly positive feedback coefficients, nonnegative
+input gains and input-error bounds, and a nonnegative initial error
+bound. No uniformity or contraction condition is required. -/
+theorem finiteNonlinearUnresolvedErrorEnvelope_positive_iff_active_source
+    (r c δ : ℕ → ℝ) (D₀ : ℝ)
+    (hr : ∀ k, 0 < r k)
+    (hc : ∀ k, 0 ≤ c k)
+    (hδ : ∀ k, 0 ≤ δ k)
+    (hD₀ : 0 ≤ D₀) :
+    ∀ n,
+      0 < finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ n ↔
+        0 < D₀ ∨ ∃ k, k < n ∧ 0 < c k ∧ 0 < δ k := by
+  have hr0 : ∀ k, 0 ≤ r k := fun k => le_of_lt (hr k)
+  have hnonneg : ∀ n,
+      0 ≤ finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ n := by
+    intro n
+    induction n with
+    | zero =>
+        simpa [finiteNonlinearUnresolvedErrorEnvelope] using hD₀
+    | succ n ih =>
+        simp only [finiteNonlinearUnresolvedErrorEnvelope]
+        exact add_nonneg
+          (mul_nonneg (hr0 n) ih)
+          (mul_nonneg (hc n) (hδ n))
+  intro n
+  induction n with
+  | zero =>
+      simp [finiteNonlinearUnresolvedErrorEnvelope, hD₀]
+  | succ n ih =>
+      simp only [finiteNonlinearUnresolvedErrorEnvelope]
+      have hfirst :
+          0 < r n * finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ n
+            ↔ 0 < finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ n := by
+        constructor
+        · intro hp
+          by_contra hnot
+          have hz : finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ n = 0 :=
+            le_antisymm (le_of_not_gt hnot) (hnonneg n)
+          simp [hz] at hp
+        · intro hp
+          exact mul_pos (hr n) hp
+      have hsecond : 0 < c n * δ n ↔ 0 < c n ∧ 0 < δ n := by
+        constructor
+        · intro hp
+          constructor
+          · by_contra hnot
+            have hz : c n = 0 :=
+              le_antisymm (le_of_not_gt hnot) (hc n)
+            simp [hz] at hp
+          · by_contra hnot
+            have hz : δ n = 0 :=
+              le_antisymm (le_of_not_gt hnot) (hδ n)
+            simp [hz] at hp
+        · rintro ⟨hcpos, hδpos⟩
+          exact mul_pos hcpos hδpos
+      have hadd :
+          0 <
+              r n * finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ n +
+                c n * δ n
+            ↔
+              0 < r n * finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ n
+                ∨ 0 < c n * δ n := by
+        constructor
+        · intro hp
+          by_cases hleft :
+              0 < r n * finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ n
+          · exact Or.inl hleft
+          · right
+            have hleft0 :
+                r n * finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ n ≤ 0 :=
+              le_of_not_gt hleft
+            have hright0 : 0 ≤ c n * δ n :=
+              mul_nonneg (hc n) (hδ n)
+            linarith
+        · rintro (hleft | hright)
+          · exact lt_of_lt_of_le hleft
+              (le_add_of_nonneg_right
+                (mul_nonneg (hc n) (hδ n)))
+          · exact lt_of_lt_of_le hright
+              (le_add_of_nonneg_left
+                (mul_nonneg (hr0 n) (hnonneg n)))
+      rw [hadd, hfirst, hsecond, ih]
+      constructor
+      · rintro (hD | ⟨k, hk, hck, hδk⟩ | ⟨hcn, hδn⟩)
+        · exact Or.inl hD
+        · exact Or.inr ⟨k, by omega, hck, hδk⟩
+        · exact Or.inr ⟨n, by omega, hcn, hδn⟩
+      · rintro (hD | ⟨k, hk, hck, hδk⟩)
+        · exact Or.inl hD
+        · by_cases hkn : k < n
+          · exact Or.inr (Or.inl ⟨k, hkn, hck, hδk⟩)
+          · have hkeq : k = n := by omega
+            subst k
+            exact Or.inr (Or.inr ⟨hck, hδk⟩)
+
 end CRPCRD.Omnidirectional
