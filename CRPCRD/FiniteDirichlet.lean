@@ -317,15 +317,13 @@ theorem finiteDirectionalDirichletForm_parallelogram_identity
                   ∑ j, 2 * (w i j * (g i - g j) ^ 2)) := by
                     apply Finset.sum_congr rfl
                     intro i hi
-                    rw [Finset.sum_add_distrib]
                     apply Finset.sum_congr rfl
-                    intro j hj
-                    ring
+                    intro i hi
+                    exact Finset.sum_add_distrib
             _ = _ := Finset.sum_add_distrib
     _ = 2 * (∑ i, ∑ j, w i j * (f i - f j) ^ 2) +
         2 * (∑ i, ∑ j, w i j * (g i - g j) ^ 2) := by
-          rw [Finset.mul_sum, Finset.mul_sum,
-            Finset.mul_sum, Finset.mul_sum]
+          simp only [Finset.mul_sum]
 
 
 
