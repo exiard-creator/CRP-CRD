@@ -654,4 +654,49 @@ theorem finiteComplexRelationalDirichlet_transpose_invariant
           rw [hneg, Complex.normSq_neg]
 
 
+/-- Additivity of the finite complex relational Dirichlet energy
+under superposition is equivalent to vanishing of the weighted real
+interference cross term. This is an exact orthogonality criterion,
+not merely an estimate.
+
+**Assumptions:** a finite vertex type, two complex amplitude fields,
+arbitrary real directed edge weights, and a nonzero real coupling.
+No positivity, symmetry, or connectivity condition is required. -/
+theorem finiteComplexRelationalDirichlet_additive_orthogonality_iff_zero_cross_term
+    {n : ℕ} (γ : ℝ) (hγ : γ ≠ 0)
+    (W : Fin n → Fin n → ℝ) (ψ φ : Fin n → ℂ) :
+    finiteComplexRelationalDirichlet γ W
+        (fun i => ψ i + φ i) =
+      finiteComplexRelationalDirichlet γ W ψ +
+        finiteComplexRelationalDirichlet γ W φ ↔
+      ∑ i, ∑ j,
+        W i j *
+          (2 * ((ψ i - ψ j) * star (φ i - φ j)).re) = 0 := by
+  have hdecomp :
+      finiteComplexRelationalDirichlet γ W
+          (fun i => ψ i + φ i) =
+        finiteComplexRelationalDirichlet γ W ψ +
+          finiteComplexRelationalDirichlet γ W φ +
+          (γ / 2) * ∑ i, ∑ j,
+            W i j *
+              (2 * ((ψ i - ψ j) * star (φ i - φ j)).re) := by
+    rw [finiteComplexRelationalDirichlet_cross_term_expansion]
+    unfold finiteComplexRelationalDirichlet
+    simp only [mul_add, Finset.sum_add_distrib]
+    ring
+  rw [hdecomp]
+  constructor
+  · intro h
+    have hzero :
+        (γ / 2) * ∑ i, ∑ j,
+          W i j *
+            (2 * ((ψ i - ψ j) * star (φ i - φ j)).re) = 0 := by
+      linarith
+    exact (mul_eq_zero.mp hzero).resolve_left
+      (div_ne_zero hγ (by norm_num))
+  · intro hzero
+    simp [hzero]
+
+
+
 end CRPCRD.Omnidirectional
