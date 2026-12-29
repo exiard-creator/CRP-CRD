@@ -320,4 +320,29 @@ theorem finiteMultiviewObjective_two_sided_quadratic_growth_iff_operator_bounds
     exact hquadratic (x - xstar)
 
 
+/-- A certified objective-gap tolerance gives an explicit squared-error
+bound for finite multiview reconstruction. Thus an approximate minimizer
+with gap at most ε is guaranteed to lie within squared distance ε/m of
+the exact normal-equation solution.
+
+**Assumptions:** the finite three-dimensional real coordinate space,
+a self-adjoint information operator with coercivity constant m > 0,
+a normal-equation solution H xstar = b, and a nonnegative objective-gap
+tolerance ε. No spectral decomposition is required. -/
+theorem finiteMultiviewObjective_gap_controls_reconstruction_error
+    (H : Vec3 →ₗ[ℝ] Vec3) (b xstar x : Vec3)
+    (m ε : ℝ) (hm : 0 < m) (hε : 0 ≤ ε)
+    (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
+    (hcoercive : ∀ e, m * normSq3 e ≤ dot3 (H e) e)
+    (hnormal : H xstar = b)
+    (hgap : finiteMultiviewObjective H b x -
+      finiteMultiviewObjective H b xstar ≤ ε) :
+    normSq3 (x - xstar) ≤ ε / m := by
+  have hlower :=
+    finiteMultiviewObjective_coercive_quadratic_growth
+      H b xstar x m hm hself hcoercive hnormal
+  have hbound : m * normSq3 (x - xstar) ≤ ε := le_trans hlower hgap
+  exact (le_div_iff₀ hm).2 (by nlinarith)
+
+
 end CRPCRD.Omnidirectional
