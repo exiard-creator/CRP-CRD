@@ -185,6 +185,53 @@ theorem finiteDiagonalReduction_eq_self_iff_diagonal
     · rw [finiteDiagonalReduction, if_neg hij, h i j hij]
 
 
+/-- Complete diagonal reduction is self-adjoint for the
+finite Hilbert--Schmidt pairing: projecting either argument onto
+the diagonal gives the same pairing. Equivalently, the diagonal
+subspace and the off-diagonal subspace are orthogonal.
+
+**Assumptions:** arbitrary finite complex kernels of the same
+dimension. No positivity, Hermiticity, or normalization assumption
+is required. -/
+theorem finiteDiagonalReduction_hilbertSchmidt_selfAdjoint
+    {N : ℕ} (K L : Fin N → Fin N → ℂ) :
+    (∑ i, ∑ j,
+      star (finiteDiagonalReduction K i j) * L i j) =
+    (∑ i, ∑ j,
+      star (K i j) * finiteDiagonalReduction L i j) := by
+  have hleft (i : Fin N) :
+      (∑ j, star (finiteDiagonalReduction K i j) * L i j) =
+        star (K i i) * L i i := by
+    rw [Finset.sum_eq_single i]
+    · simp [finiteDiagonalReduction]
+    · intro j hj hji
+      simp [finiteDiagonalReduction, Ne.symm hji]
+    · intro hi
+      exact (Finset.mem_univ i) hi
+  have hright (i : Fin N) :
+      (∑ j, star (K i j) * finiteDiagonalReduction L i j) =
+        star (K i i) * L i i := by
+    rw [Finset.sum_eq_single i]
+    · simp [finiteDiagonalReduction]
+    · intro j hj hji
+      simp [finiteDiagonalReduction, Ne.symm hji]
+    · intro hi
+      exact (Finset.mem_univ i) hi
+  calc
+    (∑ i, ∑ j,
+        star (finiteDiagonalReduction K i j) * L i j) =
+        ∑ i, star (K i i) * L i i := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          exact hleft i
+    _ = (∑ i, ∑ j,
+        star (K i j) * finiteDiagonalReduction L i j) := by
+          symm
+          apply Finset.sum_congr rfl
+          intro i hi
+          exact hright i
+
+
 /-- Complete diagonal reduction preserves the finite trace of an
 arbitrary complex kernel, since it leaves every diagonal entry
 unchanged. No positivity, Hermiticity, or normalization assumption
