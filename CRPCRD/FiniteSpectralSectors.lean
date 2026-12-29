@@ -1750,6 +1750,44 @@ theorem finiteModeDirichletEnergy_heat_eq_iff_no_active_positive_mode
     · simp [finiteModeHeatEvolution, hf]
 
 
+/-- Strict decay of the total finite spectral heat energy between
+two strictly ordered times is equivalent to the presence of at least
+one initially active mode with positive spectral value.
+
+**Assumptions:** a finite coordinate type, strictly positive damping,
+strictly ordered times, and nonnegative spectral values on every mode.
+No cutoff or spectral-gap assumption is needed. -/
+theorem finiteModeDirichletEnergy_heat_strict_iff_exists_active_positive_mode
+    {n : ℕ} (κ t₁ t₂ : ℝ) (eigenvalue f : Fin n → ℝ)
+    (hκ : 0 < κ) (ht : t₁ < t₂)
+    (heigenvalue : ∀ i, 0 ≤ eigenvalue i) :
+    finiteModeDirichletEnergy eigenvalue
+        (finiteModeHeatEvolution κ t₂ eigenvalue f) <
+      finiteModeDirichletEnergy eigenvalue
+        (finiteModeHeatEvolution κ t₁ eigenvalue f) ↔
+      ∃ i, 0 < eigenvalue i ∧ f i ≠ 0 := by
+  constructor
+  · intro hstrict
+    by_contra hactive
+    have hzero : ∀ i, eigenvalue i = 0 ∨ f i = 0 := by
+      intro i
+      by_cases he : eigenvalue i = 0
+      · exact Or.inl he
+      · right
+        have hpos : 0 < eigenvalue i :=
+          lt_of_le_of_ne (heigenvalue i) (Ne.symm he)
+        by_contra hf
+        exact hactive ⟨i, hpos, hf⟩
+    have heq :=
+      (finiteModeDirichletEnergy_heat_eq_iff_no_active_positive_mode
+        κ t₁ t₂ eigenvalue f hκ ht heigenvalue).mpr hzero
+    linarith
+  · rintro ⟨i, hpos, hf⟩
+    exact finiteModeDirichletEnergy_heat_strict
+      κ t₁ t₂ eigenvalue f hκ ht heigenvalue
+      ⟨i, hpos, hf⟩
+
+
 /-- Equality in the retained finite spectral heat energy between
 two strictly ordered times is characterized by the absence of any
 initially active positive-eigenvalue mode inside the selected cutoff.
