@@ -941,6 +941,40 @@ theorem discretePathHolonomy_affine_connection
   rw [hphase, Complex.exp_add]
 
 
+/-- Pullback of a sum of discrete connections acts on finite-path
+U(1) holonomy as the product of the two mapped holonomies. This
+compatibility law combines naturality under arbitrary vertex maps
+with the additive-connection character law; no antisymmetry,
+injectivity, surjectivity, or closed-path assumption is required. -/
+theorem discretePathHolonomy_pullback_add_connection
+    {M Q : Type*} (q : M → Q)
+    (A B : DiscreteConnection Q) (start : M) (vertices : List M) :
+    discretePathHolonomy
+        (discretePullbackConnection q (fun x y => A x y + B x y))
+        start vertices =
+      discretePathHolonomy A (q start) (vertices.map q) *
+        discretePathHolonomy B (q start) (vertices.map q) := by
+  calc
+    discretePathHolonomy
+        (discretePullbackConnection q (fun x y => A x y + B x y))
+        start vertices =
+      discretePathHolonomy
+        (fun x y =>
+          discretePullbackConnection q A x y +
+            discretePullbackConnection q B x y)
+        start vertices := by rfl
+    _ =
+      discretePathHolonomy (discretePullbackConnection q A) start vertices *
+        discretePathHolonomy (discretePullbackConnection q B) start vertices :=
+      discretePathHolonomy_add_connection
+        (discretePullbackConnection q A)
+        (discretePullbackConnection q B) start vertices
+    _ =
+      discretePathHolonomy A (q start) (vertices.map q) *
+        discretePathHolonomy B (q start) (vertices.map q) := by
+      rw [discretePathHolonomy_pullback, discretePathHolonomy_pullback]
+
+
 /-- The oriented four-face U(1) boundary product of a tetrahedron
 is invariant under an arbitrary exact vertex gauge transformation.
 Each face path is closed, so no antisymmetry assumption on the
