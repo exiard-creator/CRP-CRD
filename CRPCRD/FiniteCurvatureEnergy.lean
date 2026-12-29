@@ -180,6 +180,34 @@ theorem finiteCurvatureEnergy_explicitEuler_exact_dissipation_balance
   rw [real_inner_self_eq_norm_sq]
   rw [real_inner_self_eq_norm_sq]
 
+/-- Exact necessary-and-sufficient criterion for one-step
+nonincrease of the finite explicit-Euler curvature energy. The
+criterion retains the signed source correlation and the full
+quadratic update correction, so it applies without a positivity,
+small-step, or source-orthogonality assumption.
+
+**Assumptions:** real inner-product spaces, the specified curvature
+map/codifferential adjunction, arbitrary real step, damping and
+source-coupling parameters, and arbitrary curvature/source vectors. -/
+theorem finiteCurvatureEnergy_explicitEuler_nonincreasing_iff_exact_balance_condition
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (τ η coupling : ℝ) (curvature : F) (source : A) :
+    ‖curvature + τ •
+        D.d (finiteConnectionVelocity D η coupling curvature source)‖ ^ 2 ≤
+      ‖curvature‖ ^ 2 ↔
+      2 * τ *
+          (-η * ‖D.codifferential curvature‖ ^ 2 +
+            coupling * (inner (D.codifferential curvature) source : ℝ)) +
+        τ ^ 2 *
+          ‖D.d (finiteConnectionVelocity D η coupling curvature source)‖ ^ 2 ≤
+        0 := by
+  rw [finiteCurvatureEnergy_explicitEuler_exact_dissipation_balance]
+  constructor <;> intro h <;> linarith
+
+
 /-- Finite explicit-Euler curvature-energy estimate. Under positive
 damping and a nonnegative step, the instantaneous source/dissipation
 bound controls the linear energy increment; the final quadratic term
