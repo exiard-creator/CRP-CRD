@@ -1701,6 +1701,63 @@ theorem finiteModeDirichletEnergy_heat_eq_iff_no_active_positive_mode
     · simp [finiteModeHeatEvolution, hf]
 
 
+/-- Equality in the retained finite spectral heat energy between
+two strictly ordered times is characterized by the absence of any
+initially active positive-eigenvalue mode inside the selected cutoff.
+Modes outside the cutoff are irrelevant, even if they carry positive
+spectral energy.
+
+**Assumptions:** a finite coordinate type, a decidable selected-mode
+predicate, strictly positive damping, strictly ordered times, and
+nonnegative spectral values. No condition is imposed on discarded
+modes or on amplitudes in the retained zero-eigenvalue sector.
+-/
+theorem finiteModeRetainedEnergy_heat_eq_iff_no_active_positive_mode
+    {n : ℕ} (κ t₁ t₂ : ℝ) (eigenvalue f : Fin n → ℝ)
+    (P : Fin n → Prop) [DecidablePred P]
+    (hκ : 0 < κ) (ht : t₁ < t₂)
+    (heigenvalue : ∀ i, 0 ≤ eigenvalue i) :
+    finiteModeRetainedEnergy eigenvalue
+        (finiteModeHeatEvolution κ t₂ eigenvalue f) P =
+      finiteModeRetainedEnergy eigenvalue
+        (finiteModeHeatEvolution κ t₁ eigenvalue f) P ↔
+      ∀ i, P i → eigenvalue i = 0 ∨ f i = 0 := by
+  have hretained (g : Fin n → ℝ) :
+      finiteModeRetainedEnergy eigenvalue g P =
+        finiteModeDirichletEnergy eigenvalue
+          (finiteModeCutoff P g) := by
+    classical
+    simp [finiteModeRetainedEnergy, finiteModeDirichletEnergy,
+      finiteModeCutoff]
+  have hbase :=
+    finiteModeDirichletEnergy_heat_eq_iff_no_active_positive_mode
+      κ t₁ t₂ eigenvalue (finiteModeCutoff P f) hκ ht heigenvalue
+  constructor
+  · intro heq
+    have heq' :
+        finiteModeDirichletEnergy eigenvalue
+            (finiteModeHeatEvolution κ t₂ eigenvalue
+              (finiteModeCutoff P f)) =
+          finiteModeDirichletEnergy eigenvalue
+            (finiteModeHeatEvolution κ t₁ eigenvalue
+              (finiteModeCutoff P f)) := by
+      rw [← finiteModeHeatEvolution_commutes_cutoff
+        κ t₂ eigenvalue f P,
+        ← finiteModeHeatEvolution_commutes_cutoff
+        κ t₁ eigenvalue f P]
+      exact (hretained _).trans
+        (heq.trans (hretained _).symm)
+    have hzero := hbase.mp heq'
+    intro i hi
+    have h := hzero i
+    simpa [finiteModeCutoff, hi] using h
+  · intro hzero
+    apply hbase.mpr
+    intro i
+    by_cases hi : P i
+    · simpa [finiteModeCutoff, hi] using hzero i hi
+    · simp [finiteModeCutoff, hi]
+
 /-- A two-sided exponential estimate for finite heat energy when the
 spectral values lie in a prescribed interval. The lower spectral bound
 controls the slowest possible decay from above, while the upper
