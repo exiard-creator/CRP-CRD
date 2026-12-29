@@ -217,13 +217,15 @@ theorem finiteCutFlux_disjoint_union
     · intro hx
       by_cases ht : x ∈ T
       · exact Or.inl ht
-      · exact Or.inr ⟨fun hs => hx hs, by
-          intro hu
-          exact hu (Or.inr ht)⟩
+      · exact Or.inr (by
+          intro h
+          rcases h with hs | ht'
+          · exact hx hs
+          · exact ht ht')
     · intro hx hs
       rcases hx with ht | hu
       · exact hdisj.notMem_of_mem_right ht hs
-      · exact hu.1 (Or.inl hs)
+      · exact hu (Or.inl hs)
   have hT : Tᶜ = S ∪ U := by
     ext x
     simp only [Finset.mem_compl, Finset.mem_union, U]
@@ -231,25 +233,30 @@ theorem finiteCutFlux_disjoint_union
     · intro hx
       by_cases hs : x ∈ S
       · exact Or.inl hs
-      · exact Or.inr ⟨fun ht => hx ht, by
-          intro hu
-          exact hu (Or.inl hs)⟩
+      · exact Or.inr (by
+          intro h
+          rcases h with hs' | ht
+          · exact hs hs'
+          · exact hx ht)
     · intro hx ht
       rcases hx with hs | hu
       · exact hdisj.notMem_of_mem_left hs ht
-      · exact hu.1 (Or.inr ht)
+      · exact hu (Or.inr ht)
   have hTU : Disjoint T U := by
     apply Finset.disjoint_left.mpr
     intro x hxT hxU
-    exact hxU.1 (Or.inr hxT)
+    exact hxU (Or.inr hxT)
   have hSU : Disjoint S U := by
     apply Finset.disjoint_left.mpr
     intro x hxS hxU
-    exact hxU.1 (Or.inl hxS)
+    exact hxU (Or.inl hxS)
   have hcross :
       (∑ i ∈ S, ∑ j ∈ T, J i j) +
         (∑ i ∈ T, ∑ j ∈ S, J i j) = 0 := by
-    rw [Finset.sum_comm]
+    have hswap :
+        (∑ i ∈ T, ∑ j ∈ S, J i j) =
+          ∑ i ∈ S, ∑ j ∈ T, J j i := by
+      rw [Finset.sum_comm]
     have hneg :
         (∑ i ∈ S, ∑ j ∈ T, J j i) =
           -∑ i ∈ S, ∑ j ∈ T, J i j := by
@@ -263,9 +270,8 @@ theorem finiteCutFlux_disjoint_union
               rw [hanti i j]
         _ = -∑ i ∈ S, ∑ j ∈ T, J i j := by
               simp [Finset.sum_neg_distrib]
-    linarith
-  unfold finiteCutFlux
-  rw [Finset.sum_union hdisj]
+    rw [hswap, hneg]
+    ring
   have hinnerS (i : Fin n) :
       (∑ j ∈ Sᶜ, J i j) =
         (∑ j ∈ T, J i j) + (∑ j ∈ U, J i j) := by
@@ -274,11 +280,13 @@ theorem finiteCutFlux_disjoint_union
       (∑ j ∈ Tᶜ, J i j) =
         (∑ j ∈ S, J i j) + (∑ j ∈ U, J i j) := by
     rw [hT, Finset.sum_union hSU]
-  rw [Finset.sum_add_distrib]
-  simp_rw [hinnerS, hinnerT]
+  change (∑ i ∈ S ∪ T, ∑ j ∈ U, J i j) =
+    (∑ i ∈ S, ∑ j ∈ Sᶜ, J i j) +
+      (∑ i ∈ T, ∑ j ∈ Tᶜ, J i j)
+  rw [Finset.sum_union hdisj]
+  rw [hinnerS, hinnerT]
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
-  rw [← Finset.sum_add_distrib]
   rw [hcross]
-  simp [U]
+  ring
 
 end CRPCRD
