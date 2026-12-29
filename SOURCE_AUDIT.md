@@ -21601,13 +21601,12 @@ Added `finiteGeneralSelectiveMatrix_finite_disjoint_subpartition_trace_conservat
 
 ---
 
-## 有限一般 POVM の有限非交差イベント族に対するBorn確率の有限加法性 (2026-12-29)
+## 有限一般 POVM の有限部分分割Born確率と効果トレース双対性 (2026-12-29)
 
-Added `finiteGeneralMixedOutcomeProbability_finite_disjoint_subpartition_additivity` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It proves that the sum of the Born probabilities of a finite pairwise-disjoint family of selected outcome events equals the Born probability of their union. The selected family need not cover the outcome space, so the theorem covers arbitrary finite subpartitions rather than only complete partitions.
+Added `finiteGeneralMixedOutcomeProbability_finite_subpartition_effect_trace` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It identifies the sum of Born probabilities over a selected finite subfamily of pairwise-disjoint outcome events with the trace pairing of the input density matrix and the sum of the corresponding event effects. The selected subfamily need not cover the full outcome space. This gives an explicit scalar/Heisenberg-effect duality for arbitrary finite subpartitions.
 
-**Assumptions:** finite coordinate and outcome types; a normalized finite general POVM with positive effects; a finite density input; a finite index family of outcome events; and pairwise disjointness of distinct indexed events. No coverage, commutativity, invertibility, full-rank, or positive-cell-probability assumption is imposed.
+**Assumptions:** finite coordinate and outcome types; a normalized finite general POVM with positive effects; a finite density input; finite index sets G and F with G contained in F; and pairwise disjointness of distinct events indexed by F. No coverage, commutativity, invertibility, full-rank, or positive-probability assumption is imposed.
 
-**Duplicate and placement check:** exact declaration-name inspection found no prior declaration. The theorem is appended inside `namespace CRPCRD`, after the finite disjoint-subpartition matrix reconstruction and trace-conservation theorems, and outside proof blocks and doc-comment gaps. Its proof applies the finite disjoint-union sum identity directly to the Born probability function. No existing definition or theorem statement was changed.
+**Duplicate and placement check:** exact declaration-name inspection found no prior declaration. The theorem is placed at the end of `namespace CRPCRD`, after the finite-subpartition effect-sum and Born-probability identities it references, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `2e97ccd`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_finite_disjoint_subpartition_additivity`. No `error/error.md` changes and no GitHub Actions were used.
-
+**UNVERIFIED:** source implementation is pushed to `main` in commit `8d383915ce037ee771945e03d3cefd353f1f634b`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
