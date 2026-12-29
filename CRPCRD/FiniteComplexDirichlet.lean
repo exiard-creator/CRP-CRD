@@ -280,8 +280,7 @@ theorem finiteComplexRelationalDirichlet_eq_zero_iff_componentwise_constant
         γ W ψ hγ hW).2
     intro i j hij
     exact hcomponent i j
-      (Relation.ReflTransGen.tail
-        (Relation.ReflTransGen.refl i) (Or.inl hij))
+      (Relation.ReflTransGen.single (Or.inl hij))
 
 
 /-- A common unit-modulus phase applied to the entire amplitude
