@@ -1,3 +1,15 @@
+## 有限一般 POVM の有限イベント選択写像に対するトレース非増加則 (2026-12-29)
+
+Added `finiteGeneralEventSelectiveMatrix_trace_le_input_trace` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. The theorem proves that the trace of a finite-event selective Kraus output is no greater than the input trace for every positive-semidefinite input matrix. It is the trace-nonincreasing property of a selected finite instrument branch, generalized beyond normalized density matrices.
+
+**Assumptions:** finite coordinate and outcome types (from the enclosing section); a normalized finite general POVM with positive effects; an arbitrary finite event; and an arbitrary complex input matrix satisfying positive semidefiniteness. No trace-one normalization, commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact-name search found no existing declaration. The theorem is inside `namespace CRPCRD` and the existing `noncomputable section`, immediately after `finiteGeneralEventSelectiveMatrix_trace_eq_effect_arbitrary_matrix` and before the next theorem's doc comment. The proof uses the arbitrary-matrix Heisenberg trace identity for the full outcome set, POVM normalization, and nonnegativity of each positive Kraus branch. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation commit `2d9499b8e705cde2596b2417206c0cead3a836b3` is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限一般 POVM の有限イベント選択写像による正半定値錐の保存 (2026-12-29)
 
 Added `finiteGeneralEventSelectiveMatrix_posSemidef_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It extends finite-event selective-output positivity from normalized density inputs to every positive-semidefinite complex input matrix. Thus each coarse-grained selective Kraus map preserves the entire positive cone, without requiring the input to have unit trace.
