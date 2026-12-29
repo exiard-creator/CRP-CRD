@@ -12320,9 +12320,8 @@ theorem finiteGeneralSelectiveMatrix_finite_disjoint_subpartition_with_complemen
   classical
   rw [← finiteGeneralSelectiveMatrix_finite_disjoint_subpartition_sum_arbitrary_matrix
     M F E A hdisj]
-  unfold finiteGeneralSelectiveMatrix
-  have hdisjUnion : Disjoint (F.biUnion E) (F.biUnion E)ᶜ := by
-    simp
+  have hdisjUnion : Disjoint (F.biUnion E) (F.biUnion E)ᶜ :=
+    disjoint_compl_right
   have hunion : F.biUnion E ∪ (F.biUnion E)ᶜ = (Finset.univ : Finset κ) := by
     ext k
     simp
