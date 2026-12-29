@@ -320,4 +320,32 @@ theorem finiteCoupledVectorKernelConnectionEvolution_diagonal_observable_bound
         (finiteDiagonalObservableVectorReadout c₁ c₂) initial n).1 i)
     (hcoeff i)
 
+
+/-- Exact restart/composition law for the autonomous finite
+non-diagonal kernel–connection dynamics: evolving for n steps and
+then restarting the same update for k steps agrees with one run
+for n + k steps.
+
+**Assumptions:** fixed finite-dimensional phase coefficients, coupling
+matrix, feedback gain, readout map, and initial density/connection
+state. No contraction, positivity of the coupling matrix, or
+bounded-readout hypothesis is needed for this algebraic flow law. -/
+theorem finiteCoupledVectorKernelConnectionEvolution_compose_horizons
+    {m : ℕ} (h : Fin m → ℝ) (A : Fin m → Fin m → ℝ)
+    (lam : ℝ) (readout : FiniteHermitianDensity2 → Fin m → ℝ)
+    (initial : FiniteHermitianDensity2 × (Fin m → ℝ))
+    (n k : ℕ) :
+    finiteCoupledVectorKernelConnectionEvolution h A lam readout
+        initial (n + k) =
+      finiteCoupledVectorKernelConnectionEvolution h A lam readout
+        (finiteCoupledVectorKernelConnectionEvolution
+          h A lam readout initial n) k := by
+  induction k with
+  | zero =>
+      simp [finiteCoupledVectorKernelConnectionEvolution]
+  | succ k ih =>
+      rw [Nat.add_succ]
+      simp only [finiteCoupledVectorKernelConnectionEvolution]
+      rw [ih]
+
 end CRPCRD.Omnidirectional
