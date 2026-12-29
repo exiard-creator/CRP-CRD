@@ -351,6 +351,7 @@ theorem finiteWeightedReferenceRoutedKernel_isometricEmbedding_quadratic_eq_sum_
   apply congrArg
   apply Finset.sum_congr rfl
   intro i hi
+  unfold finiteIsometricFeatureEmbedding
   ring
 
 
