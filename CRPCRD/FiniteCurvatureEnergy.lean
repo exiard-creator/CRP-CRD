@@ -428,4 +428,60 @@ theorem finiteCurvatureEnergy_explicitEuler_forced_iterated_dissipation
       nlinarith [ih, h]
 
 
+/-- Finite-horizon forced curvature dissipation with time-varying
+step sizes and source couplings. The damping, spectral-gap, and
+dissipation-margin parameters remain fixed, while each step may use
+its own nonnegative time step and source coupling.
+
+**Assumptions:** the finite curvature/codifferential adjunction,
+positive damping, gap and dissipation margin, a finite sequence of
+nonnegative step sizes, arbitrary source couplings, the explicit
+Euler recurrence, and the pointwise gap and quadratic-correction
+bounds at every step. -/
+theorem finiteCurvatureEnergy_explicitEuler_forced_varying_step_iterated_dissipation
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (η μ ν : ℝ) (hη : 0 < η) (hμ : 0 < μ) (hν : 0 < ν)
+    (N : ℕ) (τ coupling : ℕ → ℝ)
+    (curvature : ℕ → F) (source : ℕ → A)
+    (hτ : ∀ k, 0 ≤ τ k)
+    (hupdate : ∀ k,
+      curvature (k + 1) =
+        curvature k + τ k •
+          D.d (finiteConnectionVelocity D η (coupling k)
+            (curvature k) (source k)))
+    (hgap : ∀ k,
+      μ * ‖curvature k‖ ≤ ‖D.codifferential (curvature k)‖)
+    (hstep : ∀ k,
+      (τ k) ^ 2 *
+          ‖D.d (finiteConnectionVelocity D η (coupling k)
+            (curvature k) (source k))‖ ^ 2 ≤
+        τ k * (η * μ ^ 2 - ν) * ‖curvature k‖ ^ 2) :
+    ‖curvature N‖ ^ 2 +
+        (∑ k in Finset.range N, τ k * ν * ‖curvature k‖ ^ 2) ≤
+      ‖curvature 0‖ ^ 2 +
+        (∑ k in Finset.range N,
+          τ k * ((coupling k) ^ 2 / η) * ‖source k‖ ^ 2) := by
+  have hone : ∀ k,
+      ‖curvature (k + 1)‖ ^ 2 +
+          τ k * ν * ‖curvature k‖ ^ 2 ≤
+        ‖curvature k‖ ^ 2 +
+          τ k * ((coupling k) ^ 2 / η) * ‖source k‖ ^ 2 := by
+    intro k
+    have h := finiteCurvatureEnergy_explicitEuler_forced_quantitative_dissipation
+      D (τ k) η (coupling k) μ ν (hτ k) hη hμ hν
+      (curvature k) (source k) (hgap k) (hstep k)
+    rw [← hupdate k] at h
+    exact h
+  induction N with
+  | zero =>
+      simp
+  | succ N ih =>
+      rw [Finset.sum_range_succ, Finset.sum_range_succ]
+      have h := hone N
+      nlinarith [ih, h]
+
+
 end CRPCRD
