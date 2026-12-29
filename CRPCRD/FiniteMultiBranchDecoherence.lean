@@ -216,4 +216,21 @@ theorem finiteMultiBranchReducedEntry_diagonal_eq_amplitudeNormSq_mul_apparatusN
               ring
 
 
+/--
+The trace of the finite reduced branch kernel is the total
+amplitude-weighted apparatus norm. In particular, normalization of
+the reduced state is equivalent to the corresponding total weighted
+apparatus norm being one; no branchwise normalization is assumed.
+-/
+theorem finiteMultiBranchReducedKernel_trace_eq_totalAmplitudeWeightedApparatusNormSq
+    {K E : Type*} [Fintype K] [Fintype E]
+    (c : K → ℂ) (A : K → E → ℂ) :
+    Matrix.trace (fun k l => finiteMultiBranchReducedEntry c A k l) =
+      ∑ k, (Complex.normSq (c k) : ℂ) *
+        ∑ x, (Complex.normSq (A k x) : ℂ) := by
+  classical
+  simp [Matrix.trace,
+    finiteMultiBranchReducedEntry_diagonal_eq_amplitudeNormSq_mul_apparatusNormSq]
+
+
 end CRPCRD
