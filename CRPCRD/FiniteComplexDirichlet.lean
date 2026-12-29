@@ -233,7 +233,7 @@ theorem finiteComplexRelationalDirichlet_eq_zero_iff_connected_constant
     induction hpath with
     | refl => rfl
     | tail hab hbc ih =>
-        exact (hedge _ _ hab).trans ih
+        exact ih.trans (hedge _ _ hbc)
   · intro hconstant
     apply
       (finiteComplexRelationalDirichlet_eq_zero_iff_positive_edge_agreement
