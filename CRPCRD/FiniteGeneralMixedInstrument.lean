@@ -12922,12 +12922,12 @@ theorem finiteGeneralMixedOutcomeProbability_finite_family_intersection_lower_bo
     (∑ a in F, ∑ k in E a,
       finiteGeneralMixedOutcomeProbability M k ρ) -
         ((F.card : ℝ) - 1) ≤
-      ∑ k in F.biInter E, finiteGeneralMixedOutcomeProbability M k ρ := by
+      ∑ k in (Finset.univ.filter (fun k => ∀ a ∈ F, k ∈ E a)), finiteGeneralMixedOutcomeProbability M k ρ := by
   classical
   have hDeMorgan :
-      (F.biInter E)ᶜ = F.biUnion (fun a => (E a)ᶜ) := by
+      ((Finset.univ.filter (fun k => ∀ a ∈ F, k ∈ E a)))ᶜ = F.biUnion (fun a => (E a)ᶜ) := by
     ext k
-    simp [Finset.mem_biInter]
+    simp
   have hUnion :=
     finiteGeneralMixedOutcomeProbability_finite_family_subadditivity
       (M := M) (ρ := ρ) (F := F) (E := fun a => (E a)ᶜ)
@@ -12957,7 +12957,7 @@ theorem finiteGeneralMixedOutcomeProbability_finite_family_intersection_lower_bo
               simp
   have hIntersectionComplement :=
     finiteGeneralMixedOutcomeProbability_compl
-      M ρ (F.biInter E)
+      M ρ ((Finset.univ.filter (fun k => ∀ a ∈ F, k ∈ E a)))
   rw [hComplementSum] at hUnion
   rw [hIntersectionComplement] at hUnion
   linarith
