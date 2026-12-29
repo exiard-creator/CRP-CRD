@@ -1205,4 +1205,35 @@ theorem discretePullbackCurvature_comp
       discreteTriangleCurvature A (q (p x)) (q (p y)) (q (p z)) := by
   rw [discretePullbackCurvature, discretePullbackCurvature]
 
+
+/-- Cyclically shifting the basepoint of a closed finite path does
+not change its U(1) holonomy. The path is split at an arbitrary
+intermediate vertex and the two segments are concatenated in the
+opposite cyclic order. No antisymmetry, injectivity, or nonzero-edge
+assumption is needed.
+
+**Assumptions:** an arbitrary vertex type, a real discrete connection,
+two finite path segments, and closure of their concatenation. -/
+theorem discretePathHolonomy_closed_cyclic_shift
+    {V : Type*} (A : DiscreteConnection V)
+    (start : V) (first second : List V)
+    (hclosed : discretePathEndpoint start (first ++ second) = start) :
+    discretePathHolonomy A start (first ++ second) =
+      discretePathHolonomy A
+        (discretePathEndpoint start first) (second ++ first) := by
+  have htail :
+      discretePathEndpoint (discretePathEndpoint start first) second =
+        start := by
+    rw [← discretePathEndpoint_append]
+    exact hclosed
+  have htransport :
+      discretePathIntegral A start (first ++ second) =
+        discretePathIntegral A
+          (discretePathEndpoint start first) (second ++ first) := by
+    rw [discretePathIntegral_append, discretePathIntegral_append, htail]
+    ring
+  unfold discretePathHolonomy
+  rw [htransport]
+
+
 end CRPCRD.Omnidirectional
