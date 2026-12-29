@@ -1073,4 +1073,52 @@ theorem finiteNonautonomousVectorResolvedMemory_smul
         exact map_smul (Matrix.mulVecLin (B N)) q _
       rw [hA, hB, smul_add]
 
+
+/-- Finite superposition of nonautonomous resolved-memory responses.
+For an arbitrary finite family of unresolved histories, each with its
+own real coefficient, the response to their pointwise weighted sum
+equals the same weighted sum of their individual responses. This
+allows finite channel mixtures without iterating the binary addition
+law by hand.
+
+**Assumptions:** finite resolved and unresolved coordinate dimensions,
+an arbitrary finite index type with decidable equality, arbitrary
+time-dependent real resolved and coupling matrices, a family of
+unresolved histories, real channel coefficients, and a finite horizon.
+No symmetry, positivity, invertibility, stationarity, or contraction
+assumption is imposed. -/
+theorem finiteNonautonomousVectorResolvedMemory_finset_superposition
+    {ι : Type*} [DecidableEq ι]
+    (A : ℕ → Matrix (Fin r) (Fin r) ℝ)
+    (B : ℕ → Matrix (Fin r) (Fin s) ℝ)
+    (S : Finset ι) (q : ι → ℝ)
+    (y : ι → ℕ → Fin s → ℝ) (N : ℕ) :
+    finiteNonautonomousVectorResolvedMemory A B
+        (fun k => ∑ a in S, q a • y a k) N =
+      ∑ a in S, q a •
+        finiteNonautonomousVectorResolvedMemory A B (y a) N := by
+  classical
+  induction N with
+  | zero =>
+      simp [finiteNonautonomousVectorResolvedMemory]
+  | succ N ih =>
+      simp only [finiteNonautonomousVectorResolvedMemory]
+      rw [ih]
+      have hA :
+          (A N).mulVec
+              (∑ a in S, q a •
+                finiteNonautonomousVectorResolvedMemory A B (y a) N) =
+            ∑ a in S, q a •
+              (A N).mulVec
+                (finiteNonautonomousVectorResolvedMemory A B (y a) N) := by
+        exact map_sum (Matrix.mulVecLin (A N)) _ _
+      have hB :
+          (B N).mulVec (∑ a in S, q a • y a N) =
+            ∑ a in S, q a • (B N).mulVec (y a N) := by
+        exact map_sum (Matrix.mulVecLin (B N)) _ _
+      rw [hA, hB, ← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro a ha
+      rw [map_smul, map_smul, ← smul_add]
+
 end CRPCRD.Omnidirectional
