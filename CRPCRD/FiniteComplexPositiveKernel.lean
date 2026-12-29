@@ -532,6 +532,52 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_eq
       ring
 
 
+
+/-- Exact trace law for a finite chain of spatially uniform samplings.
+If every stage multiplies every coordinate by the same nonnegative
+factor q, then the trace is multiplied by q to the number of stages.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel, a
+finite list of nonnegative sampling profiles, and pointwise equality
+of every profile with one common real factor q. -/
+theorem finiteWeightedSamplePositiveKernelChain_trace_eq_const_power
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights : List (FiniteNonnegativeWeights N)) (q : ℝ)
+    (hconstant : ∀ w ∈ weights, ∀ i, w.value i = q) :
+    finiteComplexPositiveKernelTrace
+        (finiteWeightedSamplePositiveKernelChain K weights) =
+      q ^ weights.length * finiteComplexPositiveKernelTrace K := by
+  have hprod :
+      ∀ ws : List (FiniteNonnegativeWeights N),
+        (∀ w ∈ ws, ∀ i, w.value i = q) →
+        ∀ i, (ws.map (fun w => w.value i)).prod = q ^ ws.length := by
+    intro ws
+    induction ws with
+    | nil =>
+        intro h i
+        simp
+    | cons w ws ih =>
+        intro h i
+        have hw : w.value i = q := h w (by simp) i
+        have htail : ∀ v ∈ ws, ∀ j, v.value j = q := by
+          intro v hv j
+          exact h v (by simp [hv]) j
+        simp only [List.map_cons, List.prod_cons, List.length_cons]
+        rw [hw, ih htail i, pow_succ]
+  rw [finiteWeightedSamplePositiveKernelChain_trace_eq]
+  calc
+    (∑ i, (weights.map (fun w => w.value i)).prod *
+        (K.kernel i i).re) =
+      ∑ i, q ^ weights.length * (K.kernel i i).re := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        rw [hprod weights hconstant i]
+    _ = q ^ weights.length *
+        finiteComplexPositiveKernelTrace K := by
+      rw [finiteComplexPositiveKernelTrace]
+      rw [Finset.mul_sum]
+
+
 /-- A finite sequence of strictly positive diagonal samplings preserves
 and reflects strict positive definiteness of a finite Hermitian kernel.
 Thus no direction is lost by any finite chain precisely when every
