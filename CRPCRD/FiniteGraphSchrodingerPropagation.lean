@@ -6583,11 +6583,6 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_kernel_trivial
               rw [Finset.sum_add_distrib]
   have henergy :=
     finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy G x
-  have hdiag_nonneg :
-      0 ≤ ∑ i, (c + G.potential i) * (x i) ^ 2 := by
-    apply Finset.sum_nonneg
-    intro i hi
-    exact mul_nonneg (le_of_lt (hdiag i)) (sq_nonneg (x i))
   have hedge_nonneg :
       0 ≤ (1 / 2 : ℝ) *
         ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
