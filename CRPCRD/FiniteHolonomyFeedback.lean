@@ -215,6 +215,65 @@ theorem finiteHolonomyFeedback_closed_holonomy_evolution
   rw [finiteHolonomyFeedback_closed_rate η coupling damping returned Φ
     start vertices hclosed]
 
+/-- Pairing the closed-loop affine holonomies with opposite
+returned-source couplings cancels the source contribution exactly.
+The product isolates twice the damping circulation and is independent
+of the temporal-gauge potential and of the sign of the source coupling.
+This is a finite source-parity identity, not a continuum evolution law. -/
+theorem finiteHolonomyFeedback_source_pair_product
+    {V : Type*} (A₀ damping returned : DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V) (τ η coupling : ℝ)
+    (hclosed : discretePathEndpoint start vertices = start) :
+    discretePathHolonomy
+        (finiteAffineConnection A₀
+          (finiteHolonomyFeedbackVelocity η coupling damping returned Φ) τ)
+        start vertices *
+      discretePathHolonomy
+        (finiteAffineConnection A₀
+          (finiteHolonomyFeedbackVelocity η (-coupling) damping returned Φ) τ)
+        start vertices =
+      Complex.exp
+        (Complex.I *
+          ((τ * (-2 * η * discretePathIntegral damping start vertices) : ℝ) : ℂ)) *
+        (discretePathHolonomy A₀ start vertices) ^ 2 := by
+  have hplus := finiteAffineHolonomy_evolution A₀
+    (finiteHolonomyFeedbackVelocity η coupling damping returned Φ)
+    start vertices τ
+  have hminus := finiteAffineHolonomy_evolution A₀
+    (finiteHolonomyFeedbackVelocity η (-coupling) damping returned Φ)
+    start vertices τ
+  rw [finiteHolonomyFeedback_closed_rate η coupling damping returned Φ
+    start vertices hclosed] at hplus
+  rw [finiteHolonomyFeedback_closed_rate η (-coupling) damping returned Φ
+    start vertices hclosed] at hminus
+  rw [hplus, hminus]
+  let d := discretePathIntegral damping start vertices
+  let r := discretePathIntegral returned start vertices
+  have hphase :
+      Complex.I * (((τ * (-η * d + coupling * r) : ℝ) : ℂ)) +
+        Complex.I * (((τ * (-η * d + -coupling * r) : ℝ) : ℂ)) =
+      Complex.I * (((τ * (-2 * η * d) : ℝ) : ℂ) := by
+    push_cast
+    ring
+  calc
+    (Complex.exp
+          (Complex.I * (((τ * (-η * d + coupling * r) : ℝ) : ℂ))) *
+        discretePathHolonomy A₀ start vertices) *
+      (Complex.exp
+          (Complex.I * (((τ * (-η * d + -coupling * r) : ℝ) : ℂ))) *
+        discretePathHolonomy A₀ start vertices) =
+      (Complex.exp
+          (Complex.I * (((τ * (-η * d + coupling * r) : ℝ) : ℂ)) +
+            Complex.I * (((τ * (-η * d + -coupling * r) : ℝ) : ℂ)))) *
+        (discretePathHolonomy A₀ start vertices) ^ 2 := by
+          rw [← Complex.exp_add]
+          ring
+    _ = Complex.exp
+          (Complex.I * (((τ * (-2 * η * d) : ℝ) : ℂ))) *
+        (discretePathHolonomy A₀ start vertices) ^ 2 := by
+          rw [hphase]
+
 /-- In the affine finite model, the closed-loop phase increment is
 independent of the damping coefficient when the initial discrete
 curvature is zero only if the chosen damping cochain itself vanishes.
