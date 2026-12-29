@@ -21752,3 +21752,16 @@ Added `finiteGeneralEventConditionalDensity_finite_subpartition_reconstruct_nons
 **Duplicate and placement check:** exact declaration-name inspection found no existing declaration. The theorem is placed inside `namespace CRPCRD`, after all referenced selective-output decomposition and conditional-state scaling/mixture declarations, immediately before the namespace terminator, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** source implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
+## 非空有限部分分割の条件付き状態による非選択的出力再構成（合併確率仮定の導出） (2026-12-29)
+
+Added `finiteGeneralEventConditionalDensity_finite_subpartition_reconstruct_nonselective_of_nonempty` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It removes the separate positivity assumption for the selected union from the finite subpartition reconstruction theorem. Nonemptiness of the index set and strict positivity of every selected cell imply positivity of the union, after which the existing operator-valued reconstruction law applies.
+
+**Assumptions:** finite coordinate, outcome, and event-index types; a normalized finite POVM with positive effects; a finite density input; a nonempty finite index set; pairwise-disjoint finite outcome events; strictly positive probability for every selected cell and for the residual complement. No separate selected-union positivity, coverage, commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection found no existing declaration. The theorem is placed inside `namespace CRPCRD`, immediately after the finite subpartition reconstruction theorem it composes and before the namespace terminator. All type and instance parameters are explicit. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
