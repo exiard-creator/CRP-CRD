@@ -1,3 +1,15 @@
+## 有限一般 POVM の16段階有限イベント選択出力と Heisenberg 効果のトレース双対性 (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_sixteen_stage_finite_event_effect_trace_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It extends the fifteen-stage arbitrary-matrix finite-event trace-duality identity to sixteen sequential finite general-POVM instruments: the trace of the sixteen-stage selective Kraus output equals the trace pairing of the arbitrary input matrix with the composed sixteen-stage Heisenberg-picture event effect.
+
+**Assumptions:** a finite coordinate type and sixteen finite outcome types; sixteen normalized finite general POVMs with positive effects; arbitrary finite event subsets at all sixteen stages; and an arbitrary complex input matrix. No positivity, Hermiticity, trace normalization, positive event probability, commutativity, invertibility, or full-rank assumption is imposed. All finite-type instances are explicit in the declaration.
+
+**Duplicate and placement check:** exact declaration-name inspection found no prior implementation. The theorem is placed immediately after the fifteen-stage trace-duality theorem, inside `namespace CRPCRD`, after all referenced declarations and outside proof blocks and doc-comment gaps. The proof distributes the sixteenth finite sum through matrix multiplication and trace, then applies trace cyclicity branchwise. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限一般 POVM の15段階有限イベント選択出力と Heisenberg 効果のトレース双対性 (2026-12-29)
 
 Added `finiteGeneralSelectiveMatrix_fifteen_stage_finite_event_effect_trace_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It extends the fourteen-stage arbitrary-matrix finite-event trace-duality identity to fifteen sequential finite general-POVM instruments: the trace of the fifteen-stage selective Kraus output equals the trace pairing of the arbitrary input matrix with the composed fifteen-stage Heisenberg-picture event effect.
