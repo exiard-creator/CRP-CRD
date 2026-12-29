@@ -13090,4 +13090,81 @@ theorem finiteGeneralMixedOutcomeProbability_finite_disjoint_family_complement_e
   rw [finiteGeneralMixedOutcomeProbability_finite_disjoint_union
     (M := M) (F := F) (E := E) (ρ := ρ) hdisj]
 
+
+/-- A finite pairwise-disjoint family of outcome events, together with
+its residual complement event, reconstructs the nonselective
+post-measurement output as the probability-weighted sum of all
+conditional density states. The selected family need not cover the
+outcome space: its omitted outcomes are retained as one final
+conditional branch.
+
+**Assumptions:** finite coordinate, outcome, and event-index types;
+a normalized finite POVM with positive effects; a finite density
+input; pairwise-disjoint finite outcome events; and strictly positive
+probability for the selected union, every selected cell, and the
+residual complement. No coverage, commutativity, invertibility, or
+full-rank assumption is imposed. -/
+theorem finiteGeneralEventConditionalDensity_finite_subpartition_reconstruct_nonselective
+    {ι κ α : Type*}
+    [Fintype ι] [DecidableEq ι]
+    [Fintype κ] [DecidableEq κ]
+    [DecidableEq α]
+    (M : FiniteGeneralPOVM ι κ)
+    (F : Finset α) (E : α → Finset κ)
+    (ρ : FiniteGeneralDensityState ι)
+    (hdisj : ∀ a ∈ F, ∀ b ∈ F, a ≠ b → Disjoint (E a) (E b))
+    (hp : ∀ a ∈ F,
+      0 < ∑ k in E a, finiteGeneralMixedOutcomeProbability M k ρ)
+    (hpUnion : 0 < ∑ k in F.biUnion E,
+      finiteGeneralMixedOutcomeProbability M k ρ)
+    (hpComplement : 0 < ∑ k in (F.biUnion E)ᶜ,
+      finiteGeneralMixedOutcomeProbability M k ρ) :
+    (∑ a in F.attach,
+      (∑ k in E a.1, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+        (finiteGeneralEventConditionalDensity M (E a.1) ρ
+          (hp a.1 a.2)).matrix) +
+      (∑ k in (F.biUnion E)ᶜ,
+        finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+        (finiteGeneralEventConditionalDensity M (F.biUnion E)ᶜ ρ
+          hpComplement).matrix =
+      finiteGeneralNonselectiveMatrix M ρ := by
+  classical
+  have hcells :
+      (∑ a in F.attach,
+        (∑ k in E a.1, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+          (finiteGeneralEventConditionalDensity M (E a.1) ρ
+            (hp a.1 a.2)).matrix) =
+      ∑ a in F, finiteGeneralEventSelectiveMatrix M (E a) ρ := by
+    calc
+      (∑ a in F.attach,
+        (∑ k in E a.1, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+          (finiteGeneralEventConditionalDensity M (E a.1) ρ
+            (hp a.1 a.2)).matrix) =
+        ∑ a in F.attach, finiteGeneralEventSelectiveMatrix M (E a.1) ρ := by
+          apply Finset.sum_congr rfl
+          intro a ha
+          exact finiteGeneralEventConditionalDensity_scaled M (E a.1) ρ
+            (hp a.1 a.2)
+      _ = ∑ a in F, finiteGeneralEventSelectiveMatrix M (E a) ρ := by
+          exact (Finset.sum_attach F
+            (fun a => finiteGeneralEventSelectiveMatrix M (E a) ρ)).symm
+  have hcomplete :=
+    finiteGeneralSelectiveMatrix_finite_disjoint_subpartition_with_complement_arbitrary_matrix
+      M F E ρ.matrix hdisj
+  calc
+    (∑ a in F.attach,
+        (∑ k in E a.1, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+          (finiteGeneralEventConditionalDensity M (E a.1) ρ
+            (hp a.1 a.2)).matrix) +
+      (∑ k in (F.biUnion E)ᶜ,
+        finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+        (finiteGeneralEventConditionalDensity M (F.biUnion E)ᶜ ρ
+          hpComplement).matrix =
+      (∑ a in F, finiteGeneralEventSelectiveMatrix M (E a) ρ) +
+        finiteGeneralEventSelectiveMatrix M (F.biUnion E)ᶜ ρ := by
+          rw [hcells, finiteGeneralEventConditionalDensity_scaled]
+    _ = finiteGeneralNonselectiveMatrix M ρ := by
+          simpa [finiteGeneralEventSelectiveMatrix,
+            finiteGeneralNonselectiveMatrix, finiteGeneralSelectiveMatrix] using hcomplete
+
 end CRPCRD
