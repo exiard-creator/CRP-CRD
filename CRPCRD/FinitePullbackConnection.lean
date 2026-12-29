@@ -683,6 +683,7 @@ theorem discreteTetrahedronBoundaryU1Holonomy_pullback
     discretePathHolonomy_pullback q A i [k, l, i],
     discretePathHolonomy_pullback q A i [j, l, i],
     discretePathHolonomy_pullback q A i [j, k, i]]
+  rfl
 
 
 
