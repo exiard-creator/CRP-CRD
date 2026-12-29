@@ -563,7 +563,7 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_eq_const_power
           intro v hv j
           exact h v (by simp [hv]) j
         simp only [List.map_cons, List.prod_cons, List.length_cons]
-        rw [hw, ih htail i, pow_succ]
+        rw [hw, ih htail i, pow_succ']
   rw [finiteWeightedSamplePositiveKernelChain_trace_eq]
   calc
     (∑ i, (weights.map (fun w => w.value i)).prod *
