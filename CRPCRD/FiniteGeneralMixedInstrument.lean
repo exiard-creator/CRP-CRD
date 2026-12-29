@@ -11578,20 +11578,20 @@ theorem finiteGeneralSelectiveMatrix_thirteen_stage_finite_event_effect_trace_ar
 
 
 
-/-- The trace of a fourteen-stage finite-event selective Kraus output
+/-- The trace of a fifteen-stage finite-event selective Kraus output
 is the trace pairing of an arbitrary input matrix with the composed
-fourteen-stage Heisenberg-picture event effect. This extends the
+fifteen-stage Heisenberg-picture event effect. This extends the
 corresponding thirteen-stage trace-duality identity.
 
-**Assumptions:** finite coordinate type and fourteen finite outcome
-types; fourteen normalized finite general POVMs with positive effects;
-arbitrary finite event subsets at all fourteen stages; and an arbitrary
+**Assumptions:** finite coordinate type and fifteen finite outcome
+types; fifteen normalized finite general POVMs with positive effects;
+arbitrary finite event subsets at all fifteen stages; and an arbitrary
 complex matrix input. No positivity, Hermiticity, trace normalization,
 positive event probability, commutativity, invertibility, or full-rank
 assumption is imposed. All finite-type instances are explicit because
 the declaration is outside the ambient section. -/
-theorem finiteGeneralSelectiveMatrix_fourteen_stage_finite_event_effect_trace_arbitrary_matrix
-    {ι κ lam mu nu xi om pi rho sigma tau upsilon chi psi omegaType : Type*}
+theorem finiteGeneralSelectiveMatrix_fifteen_stage_finite_event_effect_trace_arbitrary_matrix
+    {ι κ lam mu nu xi om pi rho sigma tau upsilon chi psi omegaType zetaType : Type*}
     [Fintype ι] [DecidableEq ι]
     [Fintype κ] [DecidableEq κ]
     [Fintype lam] [DecidableEq lam]
@@ -11607,6 +11607,7 @@ theorem finiteGeneralSelectiveMatrix_fourteen_stage_finite_event_effect_trace_ar
     [Fintype chi] [DecidableEq chi]
     [Fintype psi] [DecidableEq psi]
     [Fintype omegaType] [DecidableEq omegaType]
+    [Fintype zetaType] [DecidableEq zetaType]
     (M : FiniteGeneralPOVM ι κ)
     (N : FiniteGeneralPOVM ι lam)
     (P : FiniteGeneralPOVM ι mu)
@@ -11621,6 +11622,7 @@ theorem finiteGeneralSelectiveMatrix_fourteen_stage_finite_event_effect_trace_ar
     (F : FiniteGeneralPOVM ι chi)
     (G : FiniteGeneralPOVM ι psi)
     (H14 : FiniteGeneralPOVM ι omegaType)
+    (I15 : FiniteGeneralPOVM ι zetaType)
     (S : Finset κ)
     (T : Finset lam)
     (U : Finset mu)
@@ -11635,11 +11637,12 @@ theorem finiteGeneralSelectiveMatrix_fourteen_stage_finite_event_effect_trace_ar
     (J : Finset chi)
     (J13 : Finset psi)
     (J14 : Finset omegaType)
+    (J15 : Finset zetaType)
     (A : Matrix ι ι ℂ) :
     Matrix.trace
-      (∑ k in S, ∑ l in T, ∑ m in U, ∑ n in V, ∑ o in W, ∑ p in X, ∑ q in Y, ∑ r in Z, ∑ s in H, ∑ t in I, ∑ u in K, ∑ v in J, ∑ w in J13, ∑ x in J14, ((((((((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus L p) * finiteGeneralPOVMKraus O q) * finiteGeneralPOVMKraus B r) * finiteGeneralPOVMKraus C s) * finiteGeneralPOVMKraus D t) * finiteGeneralPOVMKraus E u * finiteGeneralPOVMKraus F v * finiteGeneralPOVMKraus G w * finiteGeneralPOVMKraus H14 x) * A * (((((((((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus L p) * finiteGeneralPOVMKraus O q) * finiteGeneralPOVMKraus B r) * finiteGeneralPOVMKraus C s) * finiteGeneralPOVMKraus D t) * finiteGeneralPOVMKraus E u * finiteGeneralPOVMKraus F v * finiteGeneralPOVMKraus G w * finiteGeneralPOVMKraus H14 x))ᴴ) =
+      (∑ k in S, ∑ l in T, ∑ m in U, ∑ n in V, ∑ o in W, ∑ p in X, ∑ q in Y, ∑ r in Z, ∑ s in H, ∑ t in I, ∑ u in K, ∑ v in J, ∑ w in J13, ∑ x in J14, ∑ y in J15, ((((((((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus L p) * finiteGeneralPOVMKraus O q) * finiteGeneralPOVMKraus B r) * finiteGeneralPOVMKraus C s) * finiteGeneralPOVMKraus D t) * finiteGeneralPOVMKraus E u * finiteGeneralPOVMKraus F v * finiteGeneralPOVMKraus G w * finiteGeneralPOVMKraus H14 x * finiteGeneralPOVMKraus I15 y) * A * (((((((((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus L p) * finiteGeneralPOVMKraus O q) * finiteGeneralPOVMKraus B r) * finiteGeneralPOVMKraus C s) * finiteGeneralPOVMKraus D t) * finiteGeneralPOVMKraus E u * finiteGeneralPOVMKraus F v * finiteGeneralPOVMKraus G w * finiteGeneralPOVMKraus H14 x * finiteGeneralPOVMKraus I15 y))ᴴ) =
       Matrix.trace
-        (A * (∑ k in S, ∑ l in T, ∑ m in U, ∑ n in V, ∑ o in W, ∑ p in X, ∑ q in Y, ∑ r in Z, ∑ s in H, ∑ t in I, ∑ u in K, ∑ v in J, ∑ w in J13, ∑ x in J14, (((((((((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus L p) * finiteGeneralPOVMKraus O q) * finiteGeneralPOVMKraus B r) * finiteGeneralPOVMKraus C s) * finiteGeneralPOVMKraus D t) * finiteGeneralPOVMKraus E u * finiteGeneralPOVMKraus F v * finiteGeneralPOVMKraus G w * finiteGeneralPOVMKraus H14 x))ᴴ * ((((((((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus L p) * finiteGeneralPOVMKraus O q) * finiteGeneralPOVMKraus B r) * finiteGeneralPOVMKraus C s) * finiteGeneralPOVMKraus D t) * finiteGeneralPOVMKraus E u * finiteGeneralPOVMKraus F v * finiteGeneralPOVMKraus G w * finiteGeneralPOVMKraus H14 x))) := by
+        (A * (∑ k in S, ∑ l in T, ∑ m in U, ∑ n in V, ∑ o in W, ∑ p in X, ∑ q in Y, ∑ r in Z, ∑ s in H, ∑ t in I, ∑ u in K, ∑ v in J, ∑ w in J13, ∑ x in J14, ∑ y in J15, (((((((((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus L p) * finiteGeneralPOVMKraus O q) * finiteGeneralPOVMKraus B r) * finiteGeneralPOVMKraus C s) * finiteGeneralPOVMKraus D t) * finiteGeneralPOVMKraus E u * finiteGeneralPOVMKraus F v * finiteGeneralPOVMKraus G w * finiteGeneralPOVMKraus H14 x * finiteGeneralPOVMKraus I15 y))ᴴ * ((((((((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) * finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) * finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus L p) * finiteGeneralPOVMKraus O q) * finiteGeneralPOVMKraus B r) * finiteGeneralPOVMKraus C s) * finiteGeneralPOVMKraus D t) * finiteGeneralPOVMKraus E u * finiteGeneralPOVMKraus F v * finiteGeneralPOVMKraus G w * finiteGeneralPOVMKraus H14 x * finiteGeneralPOVMKraus I15 y))) := by
   classical
   rw [Matrix.mul_sum, Matrix.trace_sum, Matrix.trace_sum]
   apply Finset.sum_congr rfl
@@ -11683,6 +11686,9 @@ theorem finiteGeneralSelectiveMatrix_fourteen_stage_finite_event_effect_trace_ar
   rw [Matrix.mul_sum, Matrix.trace_sum, Matrix.trace_sum]
   apply Finset.sum_congr rfl
   intro x hx
+  rw [Matrix.mul_sum, Matrix.trace_sum, Matrix.trace_sum]
+  apply Finset.sum_congr rfl
+  intro y hy
   rw [Matrix.trace_mul_cycle, Matrix.trace_mul_comm]
 
 /-- The twelve-stage selective Kraus sum over arbitrary finite events
