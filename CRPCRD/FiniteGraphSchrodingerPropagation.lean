@@ -6530,6 +6530,33 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_two_graph_pairing
                   rw [hsum]
 
 
+/-- Green reciprocity for two finite weighted-graph Schrödinger
+resolvents with the same operator. Pairing the solution of either
+source equation against the other source gives the same scalar.
+
+**Assumptions:** a finite vertex type, one symmetric nonnegative
+weighted graph, one real shift, arbitrary real source fields, and
+candidate real solutions satisfying the two displayed coordinatewise
+resolvent equations. No positivity, connectedness, or invertibility
+assumption is required; the statement applies to any such solutions. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_green_reciprocity
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (c : ℝ)
+    (f g x y : Fin n → ℝ)
+    (hx : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i)
+    (hy : ∀ i,
+      c * y i +
+        (G.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction G y i) = g i) :
+    (∑ i, y i * f i) = ∑ i, x i * g i := by
+  have hpair :=
+    finiteWeightedGraphP123Schrodinger_resolvent_two_graph_pairing
+      G G c c f g x y hx hy
+  simpa using hpair
+
+
 /-- A finite weighted-graph Schrödinger resolvent with strictly
 positive shifted on-site coefficient has trivial homogeneous kernel.
 
