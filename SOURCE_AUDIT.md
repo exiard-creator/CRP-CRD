@@ -21842,3 +21842,16 @@ Added `finiteGeneralMixedOutcomeProbability_five_stage_finite_event_effect_trace
 **Duplicate and placement check:** exact-name inspection found no existing declaration. The theorem is placed inside `namespace CRPCRD`, immediately after the five-stage arbitrary-matrix trace-duality theorem it invokes and before the five-stage nonnegativity theorem. It is outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** source implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
+## 六段階有限イベント測定のHeisenberg表示によるBorn確率公式 (2026-12-29)
+
+Added `finiteGeneralMixedOutcomeProbability_six_stage_finite_event_effect_trace` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It identifies the joint Born weight of six sequential coarse-grained finite outcomes with the real trace pairing of the input density matrix and the composed six-stage Heisenberg-picture event effect. This supplies the state-specific six-stage Born formula, not merely the arbitrary-matrix trace-duality statement.
+
+**Assumptions:** finite coordinate type and six finite outcome types; six normalized finite general POVMs with positive effects; a finite density input; and arbitrary finite event subsets at all six stages. No positive-probability, disjointness, commutativity, invertibility, or full-rank assumption is required. All finite-type instances are explicit.
+
+**Duplicate and placement check:** exact declaration-name search found no prior declaration. The theorem is appended inside `namespace CRPCRD`, after the six-stage arbitrary-matrix trace-duality theorem and all declarations it references, outside proof blocks and doc-comment gaps. Its proof specializes the six-stage trace-duality identity to the density matrix and takes real parts. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
