@@ -11378,6 +11378,101 @@ theorem finiteGeneralSelectiveMatrix_seven_stage_finite_event_compose
   simp [Matrix.mul_assoc]
 
 
+/-- Seven successive finite-event selective instruments preserve the
+positive cone for every positive-semidefinite input matrix. The result
+extends the finite-event positive-cone preservation law from five
+chronological stages to seven, using the seven-stage Kraus composition
+identity.
+
+**Assumptions:** finite coordinate and seven finite outcome types; seven
+normalized finite general POVMs with positive effects; arbitrary finite
+event subsets at all seven stages; and an arbitrary complex input matrix
+assumed positive semidefinite. No trace-one normalization, positive
+event probability, commutativity, invertibility, or full-rank
+assumption is imposed. -/
+theorem finiteGeneralSelectiveMatrix_seven_stage_finite_event_posSemidef_arbitrary_matrix
+    {lam mu nu xi om pi : Type*}
+    [Fintype lam] [DecidableEq lam]
+    [Fintype mu] [DecidableEq mu]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    [Fintype om] [DecidableEq om]
+    [Fintype pi] [DecidableEq pi]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι mu)
+    (Q : FiniteGeneralPOVM ι nu)
+    (R : FiniteGeneralPOVM ι xi)
+    (L : FiniteGeneralPOVM ι om)
+    (O : FiniteGeneralPOVM ι pi)
+    (S : Finset κ) (T : Finset lam)
+    (U : Finset mu) (V : Finset nu)
+    (W : Finset xi) (X : Finset om) (Y : Finset pi)
+    (A : Matrix ι ι ℂ)
+    (hA : Matrix.PosSemidef A) :
+    Matrix.PosSemidef
+      (∑ k in S, ∑ l in T, ∑ m in U, ∑ n in V,
+        ∑ o in W, ∑ p in X, ∑ q in Y,
+          ((((((finiteGeneralPOVMKraus M k *
+            finiteGeneralPOVMKraus N l) *
+              finiteGeneralPOVMKraus P m) *
+                finiteGeneralPOVMKraus Q n) *
+                  finiteGeneralPOVMKraus R o) *
+                    finiteGeneralPOVMKraus L p) *
+                      finiteGeneralPOVMKraus O q) * A *
+          (((((((finiteGeneralPOVMKraus M k *
+            finiteGeneralPOVMKraus N l) *
+              finiteGeneralPOVMKraus P m) *
+                finiteGeneralPOVMKraus Q n) *
+                  finiteGeneralPOVMKraus R o) *
+                    finiteGeneralPOVMKraus L p) *
+                      finiteGeneralPOVMKraus O q)ᴴ)) := by
+  classical
+  let A₁ : Matrix ι ι ℂ :=
+    ∑ q in Y, finiteGeneralPOVMKraus O q * A *
+      (finiteGeneralPOVMKraus O q)ᴴ
+  let A₂ : Matrix ι ι ℂ :=
+    ∑ p in X, finiteGeneralPOVMKraus L p * A₁ *
+      (finiteGeneralPOVMKraus L p)ᴴ
+  let A₃ : Matrix ι ι ℂ :=
+    ∑ o in W, finiteGeneralPOVMKraus R o * A₂ *
+      (finiteGeneralPOVMKraus R o)ᴴ
+  let A₄ : Matrix ι ι ℂ :=
+    ∑ n in V, finiteGeneralPOVMKraus Q n * A₃ *
+      (finiteGeneralPOVMKraus Q n)ᴴ
+  let A₅ : Matrix ι ι ℂ :=
+    ∑ m in U, finiteGeneralPOVMKraus P m * A₄ *
+      (finiteGeneralPOVMKraus P m)ᴴ
+  let A₆ : Matrix ι ι ℂ :=
+    ∑ l in T, finiteGeneralPOVMKraus N l * A₅ *
+      (finiteGeneralPOVMKraus N l)ᴴ
+  have h₁ : Matrix.PosSemidef A₁ := by
+    exact finiteGeneralEventSelectiveMatrix_posSemidef_arbitrary_matrix
+      O Y A hA
+  have h₂ : Matrix.PosSemidef A₂ := by
+    exact finiteGeneralEventSelectiveMatrix_posSemidef_arbitrary_matrix
+      L X A₁ h₁
+  have h₃ : Matrix.PosSemidef A₃ := by
+    exact finiteGeneralEventSelectiveMatrix_posSemidef_arbitrary_matrix
+      R W A₂ h₂
+  have h₄ : Matrix.PosSemidef A₄ := by
+    exact finiteGeneralEventSelectiveMatrix_posSemidef_arbitrary_matrix
+      Q V A₃ h₃
+  have h₅ : Matrix.PosSemidef A₅ := by
+    exact finiteGeneralEventSelectiveMatrix_posSemidef_arbitrary_matrix
+      P U A₄ h₄
+  have h₆ : Matrix.PosSemidef A₆ := by
+    exact finiteGeneralEventSelectiveMatrix_posSemidef_arbitrary_matrix
+      N T A₅ h₅
+  have h₇ : Matrix.PosSemidef
+      (∑ k in S, finiteGeneralPOVMKraus M k * A₆ *
+        (finiteGeneralPOVMKraus M k)ᴴ) := by
+    exact finiteGeneralEventSelectiveMatrix_posSemidef_arbitrary_matrix
+      M S A₆ h₆
+  rw [finiteGeneralSelectiveMatrix_seven_stage_finite_event_compose]
+  simpa [A₁, A₂, A₃, A₄, A₅, A₆] using h₇
+
+
 
 /-- The trace of a six-stage finite-event selective Kraus output equals
 the trace pairing of the arbitrary input matrix with the composed
