@@ -21725,4 +21725,4 @@ Added `finiteGeneralMixedOutcomeProbability_finite_disjoint_family_complement_eq
 
 **Duplicate and placement check:** exact declaration-name search found no prior declaration. The theorem is placed inside `namespace CRPCRD`, after all referenced complement and finite disjoint-union probability laws, outside proof blocks and doc-comment gaps. Its proof composes the complement identity with finite disjoint additivity. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation commit `ad858d1785af67f388710743bedc118bea24e640` is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `2e09913`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the exact complement formula for finite pairwise-disjoint event families. No `error/error.md` changes and no GitHub Actions were used. No `error/error.md` changes and no GitHub Actions were used.
