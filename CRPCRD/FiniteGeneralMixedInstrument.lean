@@ -10134,7 +10134,7 @@ theorem finiteGeneralMixedOutcomeProbability_three_stage_finite_event_chain_rule
       _ = ∑ k in R,
           (X * finiteGeneralPOVMKraus M k) * ρ.matrix *
             (X * finiteGeneralPOVMKraus M k)ᴴ := by
-            rw [finiteGeneralEventSelectiveMatrix,
+            rw [finiteGeneralEventSelectiveMatrix, finiteGeneralSelectiveMatrix,
               Matrix.mul_sum, Matrix.sum_mul]
             apply Finset.sum_congr rfl
             intro k hk
