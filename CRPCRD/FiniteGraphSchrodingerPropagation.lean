@@ -6646,4 +6646,81 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_kernel_trivial
   exact pow_eq_zero hx2
 
 
+/-- A finite weighted-graph Schrödinger resolvent solution satisfies
+an a priori quadratic energy bound: a uniform lower bound on the
+shifted on-site coefficient controls the squared Euclidean norm of the
+solution by its source pairing. The nonnegative graph Dirichlet energy
+provides the remaining coercive contribution.
+
+**Assumptions:** a finite undirected weighted graph with symmetric
+nonnegative edge weights, an arbitrary real potential and shift, a
+uniform real lower bound on the shifted on-site coefficients, and a
+real solution of the coordinatewise inhomogeneous resolvent equation.
+No connectedness or strict positivity of individual edge weights is
+required; the lower bound itself need not be positive. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_solution_energy_bound
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (c δ : ℝ)
+    (hdiag : ∀ i : Fin n, δ ≤ c + G.potential i)
+    (f x : Fin n → ℝ)
+    (hsolve : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i) :
+    δ * (∑ i, (x i) ^ 2) ≤ ∑ i, x i * f i := by
+  have hdecomp :
+      (∑ i, x i * f i) =
+        (∑ i, (c + G.potential i) * (x i) ^ 2) +
+          (1 / 2 : ℝ) *
+            ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+    calc
+      (∑ i, x i * f i) =
+          ∑ i, x i *
+            (c * x i +
+              (G.potential i * x i +
+                finiteWeightedGraphP123LaplacianAction G x i)) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              rw [hsolve i]
+      _ = ∑ i,
+          ((c + G.potential i) * (x i) ^ 2 +
+            x i * finiteWeightedGraphP123LaplacianAction G x i) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              ring
+      _ = (∑ i, (c + G.potential i) * (x i) ^ 2) +
+          ∑ i, x i * finiteWeightedGraphP123LaplacianAction G x i :=
+            Finset.sum_add_distrib
+      _ = (∑ i, (c + G.potential i) * (x i) ^ 2) +
+          (1 / 2 : ℝ) *
+            ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+              rw [finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy]
+  have hdiag_bound :
+      δ * (∑ i, (x i) ^ 2) ≤
+        ∑ i, (c + G.potential i) * (x i) ^ 2 := by
+    calc
+      δ * (∑ i, (x i) ^ 2) =
+          ∑ i, δ * (x i) ^ 2 := by rw [Finset.mul_sum]
+      _ ≤ ∑ i, (c + G.potential i) * (x i) ^ 2 :=
+        Finset.sum_le_sum (fun i hi =>
+          mul_le_mul_of_nonneg_right (hdiag i) (sq_nonneg (x i)))
+  have hedge_nonneg :
+      0 ≤ (1 / 2 : ℝ) *
+        ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+    apply mul_nonneg
+    · norm_num
+    · apply Finset.sum_nonneg
+      intro i hi
+      apply Finset.sum_nonneg
+      intro j hj
+      exact mul_nonneg (G.kappa_nonneg i j) (sq_nonneg (x i - x j))
+  calc
+    δ * (∑ i, (x i) ^ 2) ≤
+        ∑ i, (c + G.potential i) * (x i) ^ 2 := hdiag_bound
+    _ ≤ (∑ i, (c + G.potential i) * (x i) ^ 2) +
+          (1 / 2 : ℝ) *
+            ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 :=
+      le_add_of_nonneg_right hedge_nonneg
+    _ = ∑ i, x i * f i := hdecomp.symm
+
+
 end CRPCRD
