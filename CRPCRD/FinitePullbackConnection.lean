@@ -1169,4 +1169,24 @@ theorem discreteTriangleHolonomy_reverse_eq_inv
     _ = (discretePathHolonomy A i [j, k, i])⁻¹ :=
       discretePathHolonomy_reverse_eq_inv A hA i [j, k, i]
 
+
+/-- The triangle curvature of a pulled-back affine connection splits
+into the same affine combination of the two original curvatures on
+the mapped triangle. This combines curvature linearity with pullback
+naturality; no antisymmetry or injectivity/surjectivity assumption on
+the vertex map is required. -/
+theorem discretePullbackCurvature_affine
+    {M Q : Type*} (q : M → Q) (r : ℝ)
+    (A B : DiscreteConnection Q) (x y z : M) :
+    discreteTriangleCurvature
+        (discretePullbackConnection q (fun u v => r * A u v + B u v))
+        x y z =
+      r * discreteTriangleCurvature A (q x) (q y) (q z) +
+        discreteTriangleCurvature B (q x) (q y) (q z) := by
+  change discreteTriangleCurvature
+      (fun u v => r * A (q u) (q v) + B (q u) (q v)) x y z = _
+  rw [discreteTriangleCurvature_add]
+  rw [discreteTriangleCurvature_smul]
+  rw [discretePullbackCurvature, discretePullbackCurvature]
+
 end CRPCRD.Omnidirectional
