@@ -546,4 +546,64 @@ theorem finiteWeightedSampleComplexPureKernel_trace_eq_zero_iff_supported_on_zer
   · intro i hi
     exact mul_nonneg (w.nonneg i) (Complex.normSq_nonneg _)
 
+/--
+For a normalized finite pure state and sampling weights bounded above
+by B, the retained trace reaches the upper bound B exactly when every
+occupied coordinate has sampling weight B. Thus equality in the
+retained-mass estimate has a precise support characterization.
+
+**Assumptions:** a finite complex state of unit squared norm, finite
+nonnegative sampling weights, and a uniform upper bound B on those
+weights. No strict positivity or lower bound on B is required.
+-/
+theorem finiteWeightedSampleComplexPureKernel_trace_eq_upper_bound_iff_supported_on_saturating_weights
+    {N : ℕ} (ψ : Fin N → ℂ)
+    (w : FiniteNonnegativeWeights N) (B : ℝ)
+    (hnorm : ∑ i, Complex.normSq (ψ i) = 1)
+    (hweight : ∀ i, w.value i ≤ B) :
+    (∑ i, w.value i * Complex.normSq (ψ i) = B) ↔
+      ∀ i, w.value i = B ∨ ψ i = 0 := by
+  have hgap :
+      (∑ i, (B - w.value i) * Complex.normSq (ψ i)) =
+        B - ∑ i, w.value i * Complex.normSq (ψ i) := by
+    calc
+      (∑ i, (B - w.value i) * Complex.normSq (ψ i)) =
+          ∑ i, (B * Complex.normSq (ψ i) -
+            w.value i * Complex.normSq (ψ i)) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              ring
+      _ = (∑ i, B * Complex.normSq (ψ i)) -
+            ∑ i, w.value i * Complex.normSq (ψ i) := by
+              rw [Finset.sum_sub_distrib]
+      _ = B - ∑ i, w.value i * Complex.normSq (ψ i) := by
+              rw [← Finset.mul_sum, hnorm]
+              ring
+  have hzero :
+      (∑ i, (B - w.value i) * Complex.normSq (ψ i) = 0) ↔
+        ∀ i, (B - w.value i) * Complex.normSq (ψ i) = 0 := by
+    rw [Finset.sum_eq_zero_iff_of_nonneg]
+    · simp
+    · intro i hi
+      exact mul_nonneg (sub_nonneg.mpr (hweight i))
+        (Complex.normSq_nonneg _)
+  constructor
+  · intro h i
+    have hall := hzero.mp (by rw [hgap, h])
+    have hi := hall i
+    rcases mul_eq_zero.mp hi with hweight_eq | hnorm_eq
+    · exact Or.inl (sub_eq_zero.mp hweight_eq)
+    · exact Or.inr (Complex.normSq_eq_zero.mp hnorm_eq)
+  · intro h
+    have hall :
+        ∀ i, (B - w.value i) * Complex.normSq (ψ i) = 0 := by
+      intro i
+      rcases h i with hw | hψ
+      · simp [hw]
+      · simp [hψ]
+    have hsum := hzero.mpr hall
+    rw [hgap] at hsum
+    linarith
+
+
 end CRPCRD.Omnidirectional
