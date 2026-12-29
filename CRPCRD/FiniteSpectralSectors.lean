@@ -2749,4 +2749,45 @@ theorem finiteModeCoupling_implicitMidpoint_retained_energy_iterate_eq
         ih (fun k hk => hstep k (Nat.lt_trans hk (Nat.lt_succ_self N)))
       exact hlast.trans hprev
 
+
+/-- A finite sequence of skew, spectrally block-diagonal implicit-midpoint
+updates preserves every saturated retained energy even when the coupling
+matrix and step size vary from one update to the next.
+
+**Assumptions:** a finite coordinate set, a fixed real spectral-value map,
+a finite trajectory, and at every step a skew-symmetric coupling matrix
+with no entries between distinct spectral values; the retained predicate
+is constant on each equal-eigenvalue class. Each step satisfies its own
+implicit-midpoint equation. -/
+theorem finiteModeCoupling_implicitMidpoint_retained_energy_varying_iterate_eq
+    {n : ℕ} (N : ℕ) (eigenvalue : Fin n → ℝ)
+    (x : ℕ → Fin n → ℝ)
+    (V : ℕ → Fin n → Fin n → ℝ) (τ : ℕ → ℝ)
+    (P : Fin n → Prop) [DecidablePred P]
+    (hskew : ∀ k i j, V k i j = -V k j i)
+    (hblock : ∀ k i j, eigenvalue i ≠ eigenvalue j → V k i j = 0)
+    (hsaturated : ∀ i j, eigenvalue i = eigenvalue j → (P i ↔ P j))
+    (hstep : ∀ k, k < N → ∀ i,
+      x (k + 1) i - x k i =
+        τ k * finiteModeCoupling (V k)
+          (fun j => (x (k + 1) j + x k j) / 2) i) :
+    finiteModeRetainedEnergy eigenvalue (x N) P =
+      finiteModeRetainedEnergy eigenvalue (x 0) P := by
+  induction N with
+  | zero =>
+      rfl
+  | succ N ih =>
+      have hlast :
+          finiteModeRetainedEnergy eigenvalue (x (N + 1)) P =
+            finiteModeRetainedEnergy eigenvalue (x N) P :=
+        finiteModeCoupling_implicitMidpoint_retained_energy_eq
+          eigenvalue (x N) (x (N + 1)) (V N) (τ N) P
+          (hskew N) (hblock N) hsaturated
+          (hstep N (Nat.lt_succ_self N))
+      have hprev :
+          finiteModeRetainedEnergy eigenvalue (x N) P =
+            finiteModeRetainedEnergy eigenvalue (x 0) P :=
+        ih (fun k hk => hstep k (Nat.lt_trans hk (Nat.lt_succ_self N)))
+      exact hlast.trans hprev
+
 end CRPCRD.Omnidirectional
