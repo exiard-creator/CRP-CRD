@@ -157,4 +157,20 @@ theorem pairExchangeFlow_normSq (ω t : ℝ) (x : RealPair) :
 
 end
 
+
+/-- The negative-time pair-exchange flow is a two-sided inverse of the
+positive-time flow. -/
+theorem pairExchangeFlow_inverse (ω t : ℝ) (x : RealPair) :
+    pairExchangeFlow ω (-t) (pairExchangeFlow ω t x) = x ∧
+      pairExchangeFlow ω t (pairExchangeFlow ω (-t) x) = x := by
+  have hz : pairExchangeFlow ω 0 x = x := by
+    simp [pairExchangeFlow, pairRotation]
+  constructor
+  · have h := pairExchangeFlow_add ω (-t) t x
+    rw [show -t + t = 0 by ring, hz] at h
+    exact h.symm
+  · have h := pairExchangeFlow_add ω t (-t) x
+    rw [show t + -t = 0 by ring, hz] at h
+    exact h.symm
+
 end CRPCRD
