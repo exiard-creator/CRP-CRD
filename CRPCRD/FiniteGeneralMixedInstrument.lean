@@ -14711,7 +14711,8 @@ theorem finiteGeneralMixedOutcomeWeight_eight_stage_last_event_mono_arbitrary_po
     (U : Finset mu) (V : Finset nu)
     (W : Finset xi) (X : Finset om)
     (Y : Finset pi) (Z H : Finset rho) (hZH : Z ⊆ H)
-    (A : Matrix ι ι ℂ) :
+    (A : Matrix ι ι ℂ)
+    (hA : Matrix.PosSemidef A) :
     let branchWeight : rho → ℝ := fun r =>
       ∑ k in S, ∑ l in T, ∑ m in U, ∑ n in V,
         ∑ o in W, ∑ p in X, ∑ q in Y,
