@@ -435,4 +435,86 @@ theorem finiteHolonomyFeedback_null_control
     start vertices hclosed, hnull]
   ring
 
+
+/-- Product law for an arbitrary finite family of returned-source
+couplings on one closed finite loop. The damping circulation is
+accumulated once per member, while the independently chosen source
+couplings add in the total phase. Thus the two-coupling product law
+extends to a genuinely finite ensemble without imposing a sign or
+nonvanishing condition on any coupling.
+
+**Assumptions:** a finite index set, a finite closed path, and real
+damping and source couplings. -/
+theorem finiteHolonomyFeedback_finite_coupling_product
+    {V ι : Type*} [DecidableEq ι]
+    (A₀ damping returned : DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V) (τ η : ℝ)
+    (s : Finset ι) (coupling : ι → ℝ)
+    (hclosed : discretePathEndpoint start vertices = start) :
+    (∏ k ∈ s,
+      discretePathHolonomy
+        (finiteAffineConnection A₀
+          (finiteHolonomyFeedbackVelocity η (coupling k) damping returned Φ) τ)
+        start vertices) =
+      Complex.exp
+        (Complex.I *
+          (((τ *
+            (-((s.card : ℝ) * η *
+                discretePathIntegral damping start vertices) +
+              (∑ k ∈ s, coupling k) *
+                discretePathIntegral returned start vertices) : ℝ) : ℂ))) *
+        (discretePathHolonomy A₀ start vertices) ^ s.card := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+      simp
+  | @insert a s ha ih =>
+      rw [Finset.prod_insert ha, Finset.sum_insert ha,
+        Finset.card_insert_of_not_mem ha, ih]
+      have hnew := finiteHolonomyFeedback_closed_holonomy_evolution
+        A₀ damping returned Φ start vertices τ η (coupling a) hclosed
+      calc
+        (discretePathHolonomy
+            (finiteAffineConnection A₀
+              (finiteHolonomyFeedbackVelocity η (coupling a) damping returned Φ) τ)
+            start vertices) *
+          (Complex.exp
+              (Complex.I *
+                (((τ *
+                  (-((s.card : ℝ) * η *
+                      discretePathIntegral damping start vertices) +
+                    (∑ k ∈ s, coupling k) *
+                      discretePathIntegral returned start vertices) : ℝ) : ℂ))) *
+            (discretePathHolonomy A₀ start vertices) ^ s.card) =
+          (Complex.exp
+              (Complex.I *
+                (((τ *
+                  (-η * discretePathIntegral damping start vertices +
+                    coupling a * discretePathIntegral returned start vertices) : ℝ) : ℂ))) *
+            Complex.exp
+              (Complex.I *
+                (((τ *
+                  (-((s.card : ℝ) * η *
+                      discretePathIntegral damping start vertices) +
+                    (∑ k ∈ s, coupling k) *
+                      discretePathIntegral returned start vertices) : ℝ) : ℂ)))) *
+            (discretePathHolonomy A₀ start vertices *
+              (discretePathHolonomy A₀ start vertices) ^ s.card) := by
+                rw [hnew]
+                ring
+        _ =
+          Complex.exp
+            (Complex.I *
+              (((τ *
+                (-((s.card + 1 : ℕ) : ℝ) * η *
+                    discretePathIntegral damping start vertices +
+                  (coupling a + ∑ k ∈ s, coupling k) *
+                    discretePathIntegral returned start vertices) : ℝ) : ℂ))) *
+            (discretePathHolonomy A₀ start vertices) ^ (s.card + 1) := by
+              rw [← Complex.exp_add, ← pow_succ']
+              congr 1
+              push_cast
+              ring
+
 end CRPCRD.Omnidirectional
