@@ -260,6 +260,48 @@ theorem finiteComplexRelationalDirichlet_globalPhase_invariant
   rw [← mul_sub, Complex.normSq_mul, hθ, one_mul]
 
 
+
+
+/-- Zero relational Dirichlet energy is characterized by constancy
+on each connected component of the undirected support graph, even
+when the edge weights are not symmetric. An undirected support edge
+exists when either orientation has strictly positive weight.
+
+**Assumptions:** finite vertex type, positive coupling, nonnegative
+directed edge weights, and undirected connectivity of the support
+graph. No symmetry of the weight matrix is assumed. -/
+theorem finiteComplexRelationalDirichlet_eq_zero_iff_undirected_connected_constant
+    {n : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ) (ψ : Fin n → ℂ)
+    (hγ : 0 < γ) (hW : ∀ i j, 0 ≤ W i j)
+    (hconn : ∀ i j,
+      Relation.ReflTransGen
+        (fun a b : Fin n => 0 < W a b ∨ 0 < W b a) i j) :
+    finiteComplexRelationalDirichlet γ W ψ = 0 ↔
+      ∀ i j, ψ i = ψ j := by
+  constructor
+  · intro hzero
+    have hedge :
+        ∀ i j, 0 < W i j → ψ i = ψ j := by
+      intro i j hij
+      exact
+        (finiteComplexRelationalDirichlet_eq_zero_iff_positive_edge_agreement
+          γ W ψ hγ hW).mp hzero i j hij
+    intro i j
+    have hpath := hconn i j
+    induction hpath with
+    | refl => rfl
+    | tail hab hbc ih =>
+        rcases hbc with hforward | hbackward
+        · exact ih.trans (hedge _ _ hforward)
+        · exact ih.trans (hedge _ _ hbackward).symm
+  · intro hconstant
+    apply
+      (finiteComplexRelationalDirichlet_eq_zero_iff_positive_edge_agreement
+        γ W ψ hγ hW).2
+    intro i j hij
+    exact hconstant i j
+
+
 /-- Constant unit amplitude on a two-point direction set. -/
 def twoPointUnitAmplitude : Fin 2 → ℂ := fun _ => 1
 
