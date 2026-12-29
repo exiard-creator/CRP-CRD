@@ -21868,3 +21868,16 @@ Added `finiteGeneralMixedOutcomeProbability_six_stage_finite_event_nonneg` to `C
 **Duplicate and placement check:** exact declaration-name inspection found no prior declaration. The theorem is placed inside `namespace CRPCRD`, after the six-stage finite-event Born trace formula and all declarations it uses, immediately before the namespace terminator. It is outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** implementation is pushed to `main` in source commit `8da8a6a5495cd1ff99ccff2a8d5e4806121745c2`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 五段階有限イベント選択的測定の正半定値性（任意入力行列） (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_five_stage_finite_event_posSemidef_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It proves that five successive finite-event selective instruments preserve positive semidefiniteness for every positive-semidefinite input matrix. The proof composes the existing one-stage arbitrary-matrix positive-cone preservation theorem five times and identifies the nested map with the five-stage chronological Kraus sum.
+
+**Assumptions:** finite coordinate and five finite outcome types; five normalized finite general POVMs with positive effects; arbitrary finite event subsets at all five stages; and an arbitrary complex input matrix assumed positive semidefinite. No trace-one normalization, positive event probability, commutativity, invertibility, or full-rank assumption is imposed. Additional finite outcome types and instances are explicit.
+
+**Duplicate and placement check:** exact declaration-name inspection found no prior declaration. The theorem is placed inside `namespace CRPCRD`, immediately after the five-stage finite-event composition theorem and before the five-stage trace-duality theorem. It uses the existing arbitrary-matrix one-stage positivity theorem and five-stage composition identity. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
