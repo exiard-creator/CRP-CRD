@@ -192,6 +192,30 @@ theorem discretePathHolonomy_pullback
   unfold discretePathHolonomy
   rw [discretePathIntegral_pullback]
 
+/-- Two successive vertex pullbacks act on finite-path U(1)
+holonomy exactly as the composite vertex map. This is the
+composition/coherence law for holonomy naturality; no injectivity,
+surjectivity, or finiteness assumption on the vertex types is needed. -/
+theorem discretePathHolonomy_pullback_comp
+    {N M Q : Type*} (p : N → M) (q : M → Q)
+    (A : DiscreteConnection Q) (start : N) (vertices : List N) :
+    discretePathHolonomy
+        (discretePullbackConnection p (discretePullbackConnection q A))
+        start vertices =
+      discretePathHolonomy A (q (p start))
+        ((vertices.map p).map q) := by
+  calc
+    discretePathHolonomy
+        (discretePullbackConnection p (discretePullbackConnection q A))
+        start vertices =
+        discretePathHolonomy (discretePullbackConnection q A)
+          (p start) (vertices.map p) :=
+      discretePathHolonomy_pullback p
+        (discretePullbackConnection q A) start vertices
+    _ = discretePathHolonomy A (q (p start))
+          ((vertices.map p).map q) :=
+      discretePathHolonomy_pullback q A (p start) (vertices.map p)
+
 /-- Additive holonomy around a closed discrete path is gauge invariant. -/
 theorem discretePathIntegral_closed_gauge_invariant
     {V : Type*} (A : DiscreteConnection V)
