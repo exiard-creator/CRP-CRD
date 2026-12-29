@@ -821,4 +821,56 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_mono_of_input_bound
         (mul_le_mul_of_nonneg_left ih (hr n))
         (mul_le_mul_of_nonneg_left (hδ n) (hc n))
 
+
+/-- Comparison principle for the nonautonomous nonlinear-memory
+error envelope with respect to all of its nonnegative coefficients.
+Increasing the feedback factors, input gains, initial error bound,
+or input-error envelope can only increase the propagated bound.
+
+**Assumptions:** pointwise nonnegative sequences r, r', c, c', and
+δ; pointwise coefficient order r ≤ r' and c ≤ c'; ordered
+nonnegative initial bounds D₀ ≤ D₀'. No contraction or
+time-independence assumption is required. -/
+theorem finiteNonlinearUnresolvedErrorEnvelope_mono_of_coefficients
+    (r r' c c' δ : ℕ → ℝ) (D₀ D₀' : ℝ)
+    (hr : ∀ n, 0 ≤ r n) (hr' : ∀ n, 0 ≤ r' n)
+    (hc : ∀ n, 0 ≤ c n) (hc' : ∀ n, 0 ≤ c' n)
+    (hδ : ∀ n, 0 ≤ δ n)
+    (hrr' : ∀ n, r n ≤ r' n)
+    (hcc' : ∀ n, c n ≤ c' n)
+    (hD₀ : 0 ≤ D₀) (hD₀' : D₀ ≤ D₀') :
+    ∀ n,
+      finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ n ≤
+        finiteNonlinearUnresolvedErrorEnvelope r' c' δ D₀' n := by
+  have hnonneg : ∀ n,
+      0 ≤ finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ n := by
+    intro n
+    induction n with
+    | zero =>
+        simpa [finiteNonlinearUnresolvedErrorEnvelope] using hD₀
+    | succ n ih =>
+        simp only [finiteNonlinearUnresolvedErrorEnvelope]
+        exact add_nonneg (mul_nonneg (hr n) ih)
+          (mul_nonneg (hc n) (hδ n))
+  intro n
+  induction n with
+  | zero =>
+      simpa [finiteNonlinearUnresolvedErrorEnvelope] using hD₀'
+  | succ n ih =>
+      simp only [finiteNonlinearUnresolvedErrorEnvelope]
+      have hfeedback :
+          r n * finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ n ≤
+            r' n * finiteNonlinearUnresolvedErrorEnvelope r' c' δ D₀' n :=
+        calc
+          r n * finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ n ≤
+              r' n * finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ n :=
+            mul_le_mul_of_nonneg_right (hrr' n) (hnonneg n)
+          _ ≤ r' n * finiteNonlinearUnresolvedErrorEnvelope r' c' δ D₀' n :=
+            mul_le_mul_of_nonneg_left ih (hr' n)
+      have hinput :
+          c n * δ n ≤ c' n * δ n :=
+        mul_le_mul_of_nonneg_right (hcc' n) (hδ n)
+      exact add_le_add hfeedback hinput
+
+
 end CRPCRD.Omnidirectional
