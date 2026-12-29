@@ -1954,9 +1954,13 @@ theorem finiteModeRetainedEnergy_heat_spectral_band_bound
           have hsquare :
               (Real.exp (-κ * t * eigenvalue i)) ^ 2 ≤
                 (Real.exp (-κ * t * μ)) ^ 2 := by
-            nlinarith [sq_nonneg
-              (Real.exp (-κ * t * μ) -
-                Real.exp (-κ * t * eigenvalue i))]
+            have hnonneg₁ :
+                0 ≤ Real.exp (-κ * t * eigenvalue i) := by positivity
+            have hnonneg₂ :
+                0 ≤ Real.exp (-κ * t * μ) := by positivity
+            nlinarith [mul_nonneg
+              (sub_nonneg.mpr hexp)
+              (add_nonneg hnonneg₁ hnonneg₂)]
           have hweighted := mul_le_mul_of_nonneg_left
             hsquare (heigenvalue i)
           have hfield := mul_le_mul_of_nonneg_right
