@@ -233,4 +233,30 @@ theorem finiteMultiBranchReducedKernel_trace_eq_totalAmplitudeWeightedApparatusN
     finiteMultiBranchReducedEntry_diagonal_eq_amplitudeNormSq_mul_apparatusNormSq]
 
 
+/-- Trace preservation for a finite branch decomposition with normalized
+apparatus records. If every branch record has squared norm one, then
+tracing out the apparatus leaves the total branch-amplitude population
+unchanged. No normalization of the branch amplitudes themselves is
+assumed.
+
+**Assumptions:** finite branch and apparatus coordinate types, arbitrary
+complex branch amplitudes and apparatus records, and unit squared norm
+for each apparatus record. -/
+theorem finiteMultiBranchReducedKernel_trace_eq_branchAmplitudeNormSq_sum_of_normalized_records
+    {K E : Type*} [Fintype K] [Fintype E]
+    (c : K → ℂ) (A : K → E → ℂ)
+    (hA : ∀ k, ∑ x, (Complex.normSq (A k x) : ℂ) = 1) :
+    Matrix.trace (fun k l => finiteMultiBranchReducedEntry c A k l) =
+      ∑ k, (Complex.normSq (c k) : ℂ) := by
+  rw [finiteMultiBranchReducedKernel_trace_eq_totalAmplitudeWeightedApparatusNormSq]
+  calc
+    (∑ k, (Complex.normSq (c k) : ℂ) *
+        ∑ x, (Complex.normSq (A k x) : ℂ)) =
+      ∑ k, (Complex.normSq (c k) : ℂ) * 1 := by
+        apply Finset.sum_congr rfl
+        intro k hk
+        rw [hA k]
+    _ = ∑ k, (Complex.normSq (c k) : ℂ) := by simp
+
+
 end CRPCRD
