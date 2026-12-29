@@ -21622,3 +21622,16 @@ Added `finiteGeneralEventSelectiveMatrix_sdiff_decomposition_arbitrary_matrix` t
 **Duplicate and placement check:** exact-name inspection found no prior declaration. The theorem is placed at the end of `namespace CRPCRD`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
+## 有限一般 POVM の入れ子イベント差分に対する任意行列トレース双対性 (2026-12-29)
+
+Added `finiteGeneralEventSelectiveMatrix_trace_sdiff_effect_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For nested finite events S ⊆ T, it identifies the difference between the traces of the two selective outputs with the trace pairing of the arbitrary input matrix and the POVM effect summed over T \\ S. This is the trace-duality form of the operator-valued event-difference decomposition.
+
+**Assumptions:** finite coordinate and outcome types; a finite general POVM with positive effects; finite events S ⊆ T; and an arbitrary complex input matrix. No positivity, Hermiticity, trace normalization, commutativity, invertibility, full-rank, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** exact declaration-name inspection found no existing declaration. The theorem is placed inside `namespace CRPCRD`, immediately after `finiteGeneralEventSelectiveMatrix_sdiff_decomposition_arbitrary_matrix` and all referenced trace-duality/effect-difference declarations, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
