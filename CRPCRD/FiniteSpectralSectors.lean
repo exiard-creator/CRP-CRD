@@ -2339,4 +2339,53 @@ theorem finiteModeCoupling_implicitMidpoint_existsUnique
   exact (finiteModeCoupling_implicitMidpoint_unique
     x xNext y V τ hskew hxNext hy).symm
 
+
+/--
+A finite mode coupling commutes with the diagonal heat evolution
+for every damping coefficient and time if and only if it has no
+matrix entries between modes with distinct spectral values. Coupling
+inside a degenerate eigenspace is unrestricted.
+
+**Assumptions:** a finite coordinate type, arbitrary real spectral
+values, and an arbitrary real coupling matrix. No symmetry,
+positivity, or nondegeneracy assumption is required.
+-/
+theorem finiteModeCoupling_commutes_heatEvolution_iff_block_diagonal
+    {n : ℕ} (eigenvalue : Fin n → ℝ)
+    (V : Fin n → Fin n → ℝ) :
+    (∀ κ t (x : Fin n → ℝ),
+      finiteModeHeatEvolution κ t eigenvalue
+          (finiteModeCoupling V x) =
+        finiteModeCoupling V
+          (finiteModeHeatEvolution κ t eigenvalue x)) ↔
+    (∀ i j, eigenvalue i ≠ eigenvalue j → V i j = 0) := by
+  constructor
+  · intro hcomm i j hij
+    let e : Fin n → ℝ := fun k => if k = j then 1 else 0
+    have hcoord := congrFun (hcomm 1 1 e) i
+    simp [finiteModeHeatEvolution, finiteModeCoupling, e] at hcoord
+    have hexp : Real.exp (-eigenvalue i) ≠
+        Real.exp (-eigenvalue j) := by
+      intro he
+      apply hij
+      have harg := Real.exp_injective he
+      linarith
+    have hmul :
+        (Real.exp (-eigenvalue i) -
+          Real.exp (-eigenvalue j)) * V i j = 0 := by
+      nlinarith [hcoord]
+    exact (mul_eq_zero.mp hmul).resolve_left
+      (sub_ne_zero.mpr hexp)
+  · intro hblock κ t x
+    funext i
+    simp only [finiteModeHeatEvolution, finiteModeCoupling]
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j hj
+    by_cases heq : eigenvalue i = eigenvalue j
+    · rw [heq]
+      ring
+    · simp [hblock i j heq]
+
+
 end CRPCRD.Omnidirectional
