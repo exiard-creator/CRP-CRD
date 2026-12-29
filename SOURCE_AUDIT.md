@@ -21609,4 +21609,4 @@ Added `finiteGeneralMixedOutcomeProbability_finite_subpartition_effect_trace` to
 
 **Duplicate and placement check:** exact declaration-name inspection found no prior declaration. The theorem is placed at the end of `namespace CRPCRD`, after the finite-subpartition effect-sum and Born-probability identities it references, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source implementation is pushed to `main` in commit `8d383915ce037ee771945e03d3cefd353f1f634b`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `d8c5ddb`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_finite_subpartition_effect_trace`. No `error/error.md` changes and no GitHub Actions were used.
