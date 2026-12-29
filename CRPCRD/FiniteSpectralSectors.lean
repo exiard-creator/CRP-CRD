@@ -1752,6 +1752,9 @@ theorem finiteModeRetainedEnergy_heat_eq_iff_no_active_positive_mode
     have h := hzero i
     simpa [finiteModeCutoff, hi] using h
   · intro hzero
+    rw [hretained, hretained,
+      finiteModeHeatEvolution_commutes_cutoff κ t₂ eigenvalue f P,
+      finiteModeHeatEvolution_commutes_cutoff κ t₁ eigenvalue f P]
     apply hbase.mpr
     intro i
     by_cases hi : P i
