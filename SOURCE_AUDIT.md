@@ -21775,5 +21775,18 @@ Added `finiteGeneralEventConditionalDensity_nested_event_mixture` to `CRPCRD/Fin
 
 **Duplicate and placement check:** exact-name inspection found no prior declaration. The theorem is placed immediately after `finiteGeneralEventConditionalDensity_disjoint_union`, which it uses, inside `namespace CRPCRD` and the existing section. It is outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `fd361f6`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralEventConditionalDensity_nested_event_mixture`. No `error/error.md` changes and no GitHub Actions were used.
 
+
+
+---
+
+## 有限イベント逐次測定に対する二段階Born連鎖則 (2026-12-29)
+
+Added `finiteGeneralMixedOutcomeProbability_two_stage_finite_event_chain_rule` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For arbitrary finite events at both stages, the joint probability of the ordered two-stage Kraus experiment equals the first-event probability times the probability of the second event evaluated on the normalized conditional state after the first event. This generalizes the existing single-outcome sequential Born chain rule to coarse-grained finite events.
+
+**Assumptions:** finite coordinate and outcome types; two normalized finite POVMs with positive effects; a finite density input; arbitrary finite events at both stages; and strictly positive probability of the first-stage event so that its conditional state is defined. The second-stage event may have zero probability. No commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection found no prior declaration. The theorem is placed inside `namespace CRPCRD`, immediately after `finiteGeneralMixedOutcomeProbability_two_stage_finite_event_compose`, which it uses, and outside proof blocks and doc-comment gaps. Its proof combines the arbitrary finite-event two-stage Kraus composition identity with the scaled conditional-state reconstruction law and trace duality. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
