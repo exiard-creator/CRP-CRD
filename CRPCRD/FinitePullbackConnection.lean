@@ -821,4 +821,27 @@ theorem discretePathHolonomy_cancel_internal_spur
   rw [discretePathIntegral_cancel_internal_spur A hA
     start pathPrefix suffix next]
 
+
+/-- U(1) holonomy sends addition of discrete connections to
+multiplication of holonomies along every finite path. This is the
+character law for the additive real path transport after exponentiation;
+no antisymmetry or closed-path assumption is required. -/
+theorem discretePathHolonomy_add_connection
+    {V : Type*} (A B : DiscreteConnection V)
+    (start : V) (vertices : List V) :
+    discretePathHolonomy (fun x y => A x y + B x y) start vertices =
+      discretePathHolonomy A start vertices *
+        discretePathHolonomy B start vertices := by
+  unfold discretePathHolonomy
+  rw [discretePathIntegral_add_connection]
+  have hsplit :
+      Complex.I *
+          ((discretePathIntegral A start vertices +
+            discretePathIntegral B start vertices : ℝ) : ℂ) =
+        Complex.I * (discretePathIntegral A start vertices : ℂ) +
+          Complex.I * (discretePathIntegral B start vertices : ℂ) := by
+    push_cast
+    ring
+  rw [hsplit, Complex.exp_add]
+
 end CRPCRD.Omnidirectional
