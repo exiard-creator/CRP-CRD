@@ -1,3 +1,15 @@
+## 有限一般 POVM の有限イベント選択写像による正半定値錐の保存 (2026-12-29)
+
+Added `finiteGeneralEventSelectiveMatrix_posSemidef_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It extends finite-event selective-output positivity from normalized density inputs to every positive-semidefinite complex input matrix. Thus each coarse-grained selective Kraus map preserves the entire positive cone, without requiring the input to have unit trace.
+
+**Assumptions:** finite coordinate and outcome types (provided by the enclosing section); a finite general POVM with positive effects; an arbitrary finite outcome event; and an arbitrary complex input matrix satisfying positive semidefiniteness. No trace-one normalization, strict positivity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact-name search found no existing declaration. The theorem is placed inside `namespace CRPCRD` and the existing `noncomputable section`, immediately after `finiteGeneralEventSelectiveMatrix_posSemidef` and before the next theorem's doc comment. Its proof establishes positivity by finite induction, using closure of positive-semidefinite matrices under Kraus congruence and addition. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation commit `f06d3f629f350334a9d1372a17254cc7146e7eb4` is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限一般 POVM の任意有限部分分割と残余イベントによる任意行列完全性分解 (2026-12-29)
 
 Added `finiteGeneralSelectiveMatrix_finite_disjoint_subpartition_with_complement_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. The theorem states that the outputs from a finite pairwise-disjoint family of selected outcome events, together with the output from the complement of their union, sum to the full nonselective instrument output. It therefore gives a complete arbitrary-matrix decomposition without requiring the selected family itself to cover the outcome space.
@@ -6,7 +18,7 @@ Added `finiteGeneralSelectiveMatrix_finite_disjoint_subpartition_with_complement
 
 **Duplicate and placement check:** exact-name search found no existing declaration. The theorem is placed inside `namespace CRPCRD`, immediately after and using the finite disjoint-subpartition sum identity, outside proof blocks and doc-comment gaps. All finite-type assumptions are explicit. Its proof combines finite `biUnion` decomposition with complement partition completeness. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `0bf098f`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralSelectiveMatrix_finite_disjoint_subpartition_with_complement_arbitrary_matrix`. No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
