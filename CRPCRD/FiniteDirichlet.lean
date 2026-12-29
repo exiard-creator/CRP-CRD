@@ -169,7 +169,7 @@ theorem finiteDirectionalDirichletForm_relabel_invariant
           apply Finset.sum_congr rfl
           intro i hi
           exact Equiv.sum_comp σ
-            (fun j => w (σ i) j * (f (σ i) - f j) ^ 2) |>.symm
+            (fun j => w (σ i) j * (f (σ i) - f j) ^ 2)
     _ = ∑ i, ∑ j, w i j * (f i - f j) ^ 2 := by
           exact Equiv.sum_comp σ
             (fun i => ∑ j, w i j * (f i - f j) ^ 2)
