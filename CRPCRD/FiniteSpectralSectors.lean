@@ -2673,4 +2673,44 @@ theorem finiteModeHeatEnergy_interval_loss_strict_iff_exists_active_positive_mod
       κ s (s + t) eigenvalue f hκ (by linarith) heigenvalue
   simpa only [sub_pos] using hstrict
 
+
+/-- A finite sequence of skew, spectrally block-diagonal
+implicit-midpoint updates preserves the energy of every cutoff that
+is a union of complete eigenspaces. This extends the one-step
+conservation law to an arbitrary finite horizon, without requiring
+the intermediate states to be defined by a particular solver.
+
+**Assumptions:** a finite coordinate set, a skew-symmetric coupling
+matrix, vanishing coupling between unequal spectral values, a cutoff
+predicate constant on equal-eigenvalue classes, and the midpoint
+equation at every step of the finite trajectory. -/
+theorem finiteModeCoupling_implicitMidpoint_retained_energy_iterate_eq
+    {n : ℕ} (N : ℕ) (eigenvalue : Fin n → ℝ)
+    (x : ℕ → Fin n → ℝ) (V : Fin n → Fin n → ℝ) (τ : ℝ)
+    (P : Fin n → Prop) [DecidablePred P]
+    (hskew : ∀ i j, V i j = -V j i)
+    (hblock : ∀ i j, eigenvalue i ≠ eigenvalue j → V i j = 0)
+    (hsaturated : ∀ i j, eigenvalue i = eigenvalue j → (P i ↔ P j))
+    (hstep : ∀ k, k < N → ∀ i,
+      x (k + 1) i - x k i =
+        τ * finiteModeCoupling V
+          (fun j => (x (k + 1) j + x k j) / 2) i) :
+    finiteModeRetainedEnergy eigenvalue (x N) P =
+      finiteModeRetainedEnergy eigenvalue (x 0) P := by
+  induction N with
+  | zero =>
+      rfl
+  | succ N ih =>
+      have hlast :
+          finiteModeRetainedEnergy eigenvalue (x (N + 1)) P =
+            finiteModeRetainedEnergy eigenvalue (x N) P :=
+        finiteModeCoupling_implicitMidpoint_retained_energy_eq
+          eigenvalue (x N) (x (N + 1)) V τ P
+          hskew hblock hsaturated (hstep N (Nat.lt_succ_self N))
+      have hprev :
+          finiteModeRetainedEnergy eigenvalue (x N) P =
+            finiteModeRetainedEnergy eigenvalue (x 0) P :=
+        ih (fun k hk => hstep k (Nat.lt_trans hk (Nat.lt_succ_self N)))
+      exact hlast.trans hprev
+
 end CRPCRD.Omnidirectional
