@@ -12962,4 +12962,35 @@ theorem finiteGeneralMixedOutcomeProbability_finite_family_intersection_lower_bo
   rw [hIntersectionComplement] at hUnion
   linarith
 
+
+/-! UNVERIFIED: finite-family intersection upper bound; Muse validation pending. -/
+
+/-- The probability of the common intersection of a finite family of
+outcome events is bounded above by the probability of every member
+event. This is the finite-family counterpart to the intersection
+lower bound: the common event is contained in each constituent event.
+
+**Assumptions:** finite coordinate, outcome, and event-index types;
+a normalized finite general POVM with positive effects; a finite
+density input; and an arbitrary finite family of finite outcome
+events. No nonemptiness, pairwise-disjointness, positive-probability,
+commutativity, invertibility, or full-rank assumption is required. -/
+theorem finiteGeneralMixedOutcomeProbability_finite_family_intersection_upper_bound
+    {ι κ α : Type*}
+    [Fintype ι] [DecidableEq ι]
+    [Fintype κ] [DecidableEq κ]
+    [Fintype α] [DecidableEq α]
+    (M : FiniteGeneralPOVM ι κ)
+    (ρ : FiniteGeneralDensityState ι)
+    (F : Finset α) (E : α → Finset κ) :
+    ∀ a ∈ F,
+      (∑ k in (Finset.univ.filter (fun k => ∀ b ∈ F, k ∈ E b)),
+        finiteGeneralMixedOutcomeProbability M k ρ) ≤
+      ∑ k in E a, finiteGeneralMixedOutcomeProbability M k ρ := by
+  classical
+  intro a ha
+  apply finiteGeneralMixedOutcomeProbability_mono M ρ _ (E a)
+  intro k hk
+  exact (Finset.mem_filter.mp hk).2 a ha
+
 end CRPCRD
