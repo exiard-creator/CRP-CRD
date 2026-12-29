@@ -532,4 +532,43 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_eq
       ring
 
 
+/-- A finite chain of coordinate samplings whose every weight is at
+most one cannot increase the trace of a finite positive kernel.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel, a
+finite list of nonnegative sampling profiles, and a pointwise upper
+bound of one on every profile. Zero weights and the empty chain are
+allowed. -/
+theorem finiteWeightedSamplePositiveKernelChain_trace_le_original
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights : List (FiniteNonnegativeWeights N))
+    (hweight : ∀ w ∈ weights, ∀ i, w.value i ≤ 1) :
+    finiteComplexPositiveKernelTrace
+        (finiteWeightedSamplePositiveKernelChain K weights) ≤
+      finiteComplexPositiveKernelTrace K := by
+  induction weights generalizing K with
+  | nil =>
+      simp [finiteWeightedSamplePositiveKernelChain]
+  | cons w ws ih =>
+      have htail : ∀ v ∈ ws, ∀ i, v.value i ≤ 1 := by
+        intro v hv i
+        exact hweight v (by simp [hv]) i
+      calc
+        finiteComplexPositiveKernelTrace
+            (finiteWeightedSamplePositiveKernelChain K (w :: ws)) =
+          finiteComplexPositiveKernelTrace
+            (finiteWeightedSamplePositiveKernelChain
+              (finiteWeightedSamplePositiveKernel K w) ws) := rfl
+        _ ≤ finiteComplexPositiveKernelTrace
+            (finiteWeightedSamplePositiveKernel K w) :=
+              ih (K := finiteWeightedSamplePositiveKernel K w) htail
+        _ ≤ finiteComplexPositiveKernelTrace K := by
+              simpa [finiteWeightedSamplePositiveKernel,
+                finiteComplexPositiveKernelTrace,
+                finiteWeightedSampleKernelTrace,
+                finiteWeightedPositiveKernelTrace] using
+                (finiteWeightedSampleKernelTrace_le_original K w
+                  (hweight w (by simp) ))
+
+
 end CRPCRD.Omnidirectional
