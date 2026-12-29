@@ -568,4 +568,26 @@ theorem finiteComplexRelationalDirichlet_parallelogram_identity
           ring
 
 
+/-- Complex conjugation of every amplitude leaves the finite
+relational Dirichlet energy unchanged. This holds for arbitrary real
+coupling and directed edge weights, including signed and asymmetric
+weights.
+
+**Assumptions:** a finite vertex type, a complex amplitude field,
+arbitrary real coupling, and arbitrary real directed edge weights. -/
+theorem finiteComplexRelationalDirichlet_conjugation_invariant
+    {n : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ)
+    (ψ : Fin n → ℂ) :
+    finiteComplexRelationalDirichlet γ W
+        (fun i => star (ψ i)) =
+      finiteComplexRelationalDirichlet γ W ψ := by
+  unfold finiteComplexRelationalDirichlet
+  congr 1
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  simp [Complex.normSq]
+
+
 end CRPCRD.Omnidirectional
