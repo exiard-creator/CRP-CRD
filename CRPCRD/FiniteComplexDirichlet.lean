@@ -220,14 +220,15 @@ theorem finiteComplexRelationalDirichlet_eq_zero_iff_connected_constant
       Relation.ReflTransGen (fun a b : Fin n => 0 < W a b) i j) :
     finiteComplexRelationalDirichlet γ W ψ = 0 ↔
       ∀ i j, ψ i = ψ j := by
-  have hedge :
-      ∀ i j, 0 < W i j → ψ i = ψ j := by
-    intro i j hij
-    exact
-      (finiteComplexRelationalDirichlet_eq_zero_iff_positive_edge_agreement
-        γ W ψ hγ hW).mp (by assumption) i j hij
   constructor
-  · intro hzero i j
+  · intro hzero
+    have hedge :
+        ∀ i j, 0 < W i j → ψ i = ψ j := by
+      intro i j hij
+      exact
+        (finiteComplexRelationalDirichlet_eq_zero_iff_positive_edge_agreement
+          γ W ψ hγ hW).mp hzero i j hij
+    intro i j
     have hpath := hconn i j
     induction hpath with
     | refl => rfl
