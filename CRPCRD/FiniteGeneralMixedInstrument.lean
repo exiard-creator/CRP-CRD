@@ -12759,7 +12759,10 @@ and finite events S and T with S contained in T. No strict
 positivity of event probabilities, commutativity, invertibility,
 or full-rank assumption is required. -/
 theorem finiteGeneralMixedOutcomeProbability_sdiff_additivity
-    (M : FiniteGeneralPOVM ι κ)
+        {ι κ : Type*}
+    [Fintype ι] [DecidableEq ι]
+    [Fintype κ] [DecidableEq κ]
+(M : FiniteGeneralPOVM ι κ)
     (ρ : FiniteGeneralDensityState ι)
     (S T : Finset κ) (hST : S ⊆ T) :
     (∑ k in T, finiteGeneralMixedOutcomeProbability M k ρ) =
