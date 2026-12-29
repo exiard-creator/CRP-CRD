@@ -13917,4 +13917,70 @@ theorem finiteGeneralEventConditionalDensity_finite_subpartition_reconstruct_non
   exact finiteGeneralEventConditionalDensity_finite_subpartition_reconstruct_nonselective
     M F E ρ hdisj hp hpUnion hpComplement
 
+
+/-- The joint Born weight of six sequential finite-event measurements
+is the real trace pairing of the input density matrix with the composed
+six-stage Heisenberg-picture event effect. This is the six-stage
+state-specific Born formula corresponding to the arbitrary-matrix
+six-stage trace-duality theorem.
+
+**Assumptions:** finite coordinate type and six finite outcome types;
+six normalized finite general POVMs with positive effects; a finite
+density input; and arbitrary finite event subsets at all six stages.
+No positive-probability, disjointness, commutativity, invertibility, or
+full-rank assumption is required. All finite-type instances are explicit. -/
+theorem finiteGeneralMixedOutcomeProbability_six_stage_finite_event_effect_trace
+    {ι κ lam mu nu xi om : Type*}
+    [Fintype ι] [DecidableEq ι]
+    [Fintype κ] [DecidableEq κ]
+    [Fintype lam] [DecidableEq lam]
+    [Fintype mu] [DecidableEq mu]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    [Fintype om] [DecidableEq om]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι mu)
+    (Q : FiniteGeneralPOVM ι nu)
+    (R : FiniteGeneralPOVM ι xi)
+    (L : FiniteGeneralPOVM ι om)
+    (S : Finset κ) (T : Finset lam)
+    (U : Finset mu) (V : Finset nu)
+    (W : Finset xi) (X : Finset om)
+    (ρ : FiniteGeneralDensityState ι) :
+    (∑ k in S, ∑ l in T, ∑ m in U, ∑ n in V, ∑ o in W, ∑ p in X,
+      (Matrix.trace
+        ((((((finiteGeneralPOVMKraus M k *
+          finiteGeneralPOVMKraus N l) *
+            finiteGeneralPOVMKraus P m) *
+              finiteGeneralPOVMKraus Q n) *
+                finiteGeneralPOVMKraus R o) *
+                  finiteGeneralPOVMKraus L p) * ρ.matrix *
+        ((((((finiteGeneralPOVMKraus M k *
+          finiteGeneralPOVMKraus N l) *
+            finiteGeneralPOVMKraus P m) *
+              finiteGeneralPOVMKraus Q n) *
+                finiteGeneralPOVMKraus R o) *
+                  finiteGeneralPOVMKraus L p)ᴴ))).re) =
+      (Matrix.trace
+        (ρ.matrix *
+          (∑ k in S, ∑ l in T, ∑ m in U, ∑ n in V, ∑ o in W, ∑ p in X,
+            ((((((finiteGeneralPOVMKraus M k *
+              finiteGeneralPOVMKraus N l) *
+                finiteGeneralPOVMKraus P m) *
+                  finiteGeneralPOVMKraus Q n) *
+                    finiteGeneralPOVMKraus R o) *
+                      finiteGeneralPOVMKraus L p)ᴴ *
+            ((((((finiteGeneralPOVMKraus M k *
+              finiteGeneralPOVMKraus N l) *
+                finiteGeneralPOVMKraus P m) *
+                  finiteGeneralPOVMKraus Q n) *
+                    finiteGeneralPOVMKraus R o) *
+                      finiteGeneralPOVMKraus L p))))).re := by
+  have htrace :=
+    finiteGeneralSelectiveMatrix_six_stage_finite_event_effect_trace_arbitrary_matrix
+      M N P Q R L S T U V W X ρ.matrix
+  have hreal := congrArg Complex.re htrace
+  simpa [Matrix.trace_sum, Complex.re_sum] using hreal
+
 end CRPCRD
