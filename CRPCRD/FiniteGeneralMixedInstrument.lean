@@ -14746,4 +14746,82 @@ theorem finiteGeneralMixedOutcomeWeight_eight_stage_sdiff_additivity_arbitrary_m
   rw [hunion] at hsum
   exact hsum
 
+
+
+/-- For nine sequential finite general-POVM measurements, enlarging
+the ninth-stage event from `U` to `V` decomposes the joint Born
+weight exactly into the contribution from `U` and that from
+`V \\ U`. The identity holds for arbitrary complex input matrices,
+without positivity or normalization assumptions.
+
+**Assumptions:** finite coordinate type and nine finite outcome types;
+nine normalized finite general POVMs with positive effects; arbitrary
+finite events at the first eight stages; nested final events
+`U ⊆ V`; and an arbitrary complex input matrix. No positivity,
+Hermiticity, trace-one normalization, positive-event-probability,
+commutativity, invertibility, or full-rank assumption is imposed. -/
+theorem finiteGeneralMixedOutcomeWeight_nine_stage_sdiff_additivity_arbitrary_matrix
+    {ι κ lam mu nu xi om pi rho sigma : Type*}
+    [Fintype ι] [DecidableEq ι]
+    [Fintype κ] [DecidableEq κ]
+    [Fintype lam] [DecidableEq lam]
+    [Fintype mu] [DecidableEq mu]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    [Fintype om] [DecidableEq om]
+    [Fintype pi] [DecidableEq pi]
+    [Fintype rho] [DecidableEq rho]
+    [Fintype sigma] [DecidableEq sigma]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι mu)
+    (Q : FiniteGeneralPOVM ι nu)
+    (R : FiniteGeneralPOVM ι xi)
+    (L : FiniteGeneralPOVM ι om)
+    (O : FiniteGeneralPOVM ι pi)
+    (B : FiniteGeneralPOVM ι rho)
+    (C : FiniteGeneralPOVM ι sigma)
+    (S : Finset κ) (T : Finset lam)
+    (U₁ : Finset mu) (V₁ : Finset nu)
+    (W : Finset xi) (X : Finset om)
+    (Y : Finset pi) (Z : Finset rho)
+    (U V : Finset sigma) (hUV : U ⊆ V)
+    (A : Matrix ι ι ℂ) :
+    let branchWeight : sigma → ℝ := fun t =>
+      ∑ k in S, ∑ l in T, ∑ m in U₁, ∑ n in V₁,
+        ∑ o in W, ∑ p in X, ∑ q in Y, ∑ r in Z,
+          (Matrix.trace
+            (((((((((finiteGeneralPOVMKraus M k *
+              finiteGeneralPOVMKraus N l) *
+                finiteGeneralPOVMKraus P m) *
+                  finiteGeneralPOVMKraus Q n) *
+                    finiteGeneralPOVMKraus R o) *
+                      finiteGeneralPOVMKraus L p) *
+                        finiteGeneralPOVMKraus O q) *
+                          finiteGeneralPOVMKraus B r) *
+                            finiteGeneralPOVMKraus C t) * A *
+            (((((((((finiteGeneralPOVMKraus M k *
+              finiteGeneralPOVMKraus N l) *
+                finiteGeneralPOVMKraus P m) *
+                  finiteGeneralPOVMKraus Q n) *
+                    finiteGeneralPOVMKraus R o) *
+                      finiteGeneralPOVMKraus L p) *
+                        finiteGeneralPOVMKraus O q) *
+                          finiteGeneralPOVMKraus B r) *
+                            finiteGeneralPOVMKraus C t)ᴴ))).re
+    (∑ t in V, branchWeight t) =
+      (∑ t in U, branchWeight t) +
+        (∑ t in V \\ U, branchWeight t) := by
+  intro branchWeight
+  classical
+  have hdisj : Disjoint U (V \\ U) := by
+    apply Finset.disjoint_left.mpr
+    intro t htU htDiff
+    exact (Finset.mem_sdiff.mp htDiff).2 htU
+  have hunion : U ∪ (V \\ U) = V :=
+    Finset.union_sdiff_of_subset hUV
+  have hsum := Finset.sum_union (f := branchWeight) hdisj
+  rw [hunion] at hsum
+  exact hsum
+
 end CRPCRD
