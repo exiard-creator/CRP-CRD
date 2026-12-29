@@ -92,8 +92,6 @@ finite-horizon estimate; it does not construct a propagator.
 theorem anisotropicMemoryKernel_finite_accumulation_bound
     {A : Type*} [NormedRing A]
     (K : ℕ → A) (ε M C q : ℝ) (n : ℕ)
-    (hM : 0 ≤ M) (hC : 0 ≤ C)
-    (hq0 : 0 ≤ q) (hq1 : q < 1)
     (hK : ∀ k, ‖K k‖ ≤ |ε| ^ 2 * M * C ^ 2 * q ^ k) :
     (∑ k ∈ Finset.range n, ‖K k‖) ≤
       |ε| ^ 2 * M * C ^ 2 / (1 - q) := by
@@ -179,10 +177,10 @@ Unlike the uniform-input estimate above, each past input sample may
 have its own nonnegative bound. The response is controlled by the
 geometrically weighted history of those bounds.
 
-**Assumptions:** a finite horizon, a pointwise geometric bound on the
-kernel with nonnegative prefactor, a decay ratio in [0,1), and
-nonnegative samplewise input bounds. No uniform bound on the input
-history is required.
+**Assumptions:** a finite horizon, the stated pointwise geometric
+kernel bound, and nonnegative samplewise input bounds. Since the
+horizon is finite, no contraction condition on the geometric ratio
+is required. No uniform bound on the input history is required.
 -/
 theorem anisotropicMemoryResponse_finite_weighted_bound
     (K f : ℕ → A) (b : ℕ → ℝ)
@@ -203,8 +201,6 @@ theorem anisotropicMemoryResponse_finite_weighted_bound
           apply Finset.sum_le_sum
           intro k hk
           have hindex : n - 1 - k < n := by omega
-          have hpref : 0 ≤ |ε| ^ 2 * M * C ^ 2 := by positivity
-          have hqpow : 0 ≤ q ^ k := pow_nonneg hq0 k
           calc
             ‖K k * f (n - 1 - k)‖ ≤
                 ‖K k‖ * ‖f (n - 1 - k)‖ := norm_mul_le _ _
