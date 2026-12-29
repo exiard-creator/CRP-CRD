@@ -6567,10 +6567,20 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_kernel_trivial
         (∑ i, (c + G.potential i) * (x i) ^ 2) +
           ∑ i, x i *
             finiteWeightedGraphP123LaplacianAction G x i := by
-    rw [Finset.sum_add_distrib]
-    apply Finset.sum_congr rfl
-    intro i hi
-    ring
+    calc
+      (∑ i, x i *
+          (c * x i +
+            (G.potential i * x i +
+              finiteWeightedGraphP123LaplacianAction G x i))) =
+          ∑ i, ((c + G.potential i) * (x i) ^ 2 +
+            x i * finiteWeightedGraphP123LaplacianAction G x i) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              ring
+      _ = (∑ i, (c + G.potential i) * (x i) ^ 2) +
+          ∑ i, x i *
+            finiteWeightedGraphP123LaplacianAction G x i := by
+              rw [Finset.sum_add_distrib]
   have henergy :=
     finiteWeightedGraphP123Laplacian_energy_eq_half_edge_energy G x
   have hdiag_nonneg :
