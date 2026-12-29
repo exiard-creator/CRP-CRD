@@ -2790,4 +2790,30 @@ theorem finiteModeCoupling_implicitMidpoint_retained_energy_varying_iterate_eq
         ih (fun k hk => hstep k (Nat.lt_trans hk (Nat.lt_succ_self N)))
       exact hlast.trans hprev
 
+
+/-- Exact modal decomposition of the finite heat-energy loss.
+The energy dissipated between two arbitrary times is the sum of the
+individual spectral-mode losses, with each term written explicitly
+using the squared exponential multiplier.
+
+**Assumptions:** a finite coordinate type and arbitrary real damping,
+times, spectral values, and initial amplitudes. The identity is
+algebraic and requires no positivity or time-order assumptions. -/
+theorem finiteModeDirichletEnergy_heat_loss_eq_modal_sum
+    {n : ℕ} (κ s t : ℝ) (eigenvalue f : Fin n → ℝ) :
+    finiteModeDirichletEnergy eigenvalue
+        (finiteModeHeatEvolution κ s eigenvalue f) -
+      finiteModeDirichletEnergy eigenvalue
+        (finiteModeHeatEvolution κ t eigenvalue f) =
+      ∑ i, eigenvalue i *
+        ((Real.exp (-κ * s * eigenvalue i)) ^ 2 -
+          (Real.exp (-κ * t * eigenvalue i)) ^ 2) *
+        (f i) ^ 2 := by
+  unfold finiteModeDirichletEnergy
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro i hi
+  simp only [finiteModeHeatEvolution, mul_pow]
+  ring
+
 end CRPCRD.Omnidirectional
