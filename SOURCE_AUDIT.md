@@ -1,3 +1,15 @@
+## 有限一般 POVM 十一段階逐次測定の第三結果周辺化・任意複素行列版 (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_eleven_stage_third_outcome_marginal_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It extends the existing eleven-stage third-outcome selective-matrix marginal from finite density-state inputs to arbitrary complex matrices. Summing over the third outcome inserts the third POVM's nonselective Kraus channel between the fixed two-stage prefix and eight-stage suffix.
+
+**Assumptions:** the eleven finite general POVMs with finite outcome instances, fixed outcomes at stages 1--2 and 4--11, and an arbitrary complex matrix input. No positivity, Hermiticity, trace normalization, commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact theorem-name search found no prior declaration. The theorem is placed immediately after the density-state third-outcome marginal it generalizes and before the scalar probability counterpart, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. Its proof applies branchwise associativity and the adjoint-of-product identity, then distributes the finite sum through matrix multiplication. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限一般 POVM 十一段階逐次測定の第四結果周辺化・任意複素行列版 (2026-12-29)
 
 Added `finiteGeneralSelectiveMatrix_eleven_stage_fourth_outcome_marginal_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. This extends the existing eleven-stage fourth-outcome selective-matrix marginal from finite density-state inputs to arbitrary complex matrices. Summing over the fourth outcome inserts the fourth POVM's nonselective Kraus channel between the fixed three-stage prefix and seven-stage suffix.
@@ -6,7 +18,7 @@ Added `finiteGeneralSelectiveMatrix_eleven_stage_fourth_outcome_marginal_arbitra
 
 **Duplicate and placement check:** exact theorem-name search found no prior declaration. The theorem is placed immediately after the density-state fourth-outcome marginal it generalizes and before the scalar probability counterpart, inside `namespace CRPCRD` and the existing `noncomputable section`, outside proof blocks and doc-comment gaps. Its proof is the same branchwise associativity and conjugate-transpose factorization, with the density matrix replaced by an unrestricted matrix. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `5c60671`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
