@@ -9951,6 +9951,111 @@ theorem finiteGeneralMixedOutcomeProbability_two_stage_finite_event_compose
   simpa only [Matrix.trace_sum, Complex.re_sum] using hreal
 
 
+/-- The sequential Born rule for two arbitrary finite coarse-grained
+events: the probability of the first-stage event, multiplied by the
+conditional probability of the second-stage event after the first
+event's normalized state update, equals the joint two-stage probability.
+This extends the single-outcome chain rule to finite events at both
+stages without requiring positivity of the second-stage event.
+
+**Assumptions:** finite coordinate and outcome types; two normalized
+finite POVMs with positive effects; a finite density input; arbitrary
+finite first- and second-stage events; and strictly positive
+probability of the first-stage event so its conditional state exists.
+No positive-probability assumption on the second-stage event,
+commutativity, invertibility, or full-rank assumption is imposed. -/
+theorem finiteGeneralMixedOutcomeProbability_two_stage_finite_event_chain_rule
+    {lam : Type*} [Fintype lam] [DecidableEq lam]
+    (M : FiniteGeneralPOVM ι κ) (N : FiniteGeneralPOVM ι lam)
+    (S : Finset lam) (T : Finset κ)
+    (ρ : FiniteGeneralDensityState ι)
+    (hpS : 0 < ∑ l in S, finiteGeneralMixedOutcomeProbability N l ρ) :
+    (∑ k in T, ∑ l in S,
+      (Matrix.trace
+        ((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+          ρ.matrix *
+          ((finiteGeneralPOVMKraus M k *
+            finiteGeneralPOVMKraus N l)ᴴ))).re) =
+      (∑ l in S, finiteGeneralMixedOutcomeProbability N l ρ) *
+        (∑ k in T,
+          finiteGeneralMixedOutcomeProbability M k
+            (finiteGeneralEventConditionalDensity N S ρ hpS)) := by
+  classical
+  let ρS := finiteGeneralEventConditionalDensity N S ρ hpS
+  let pS := ∑ l in S, finiteGeneralMixedOutcomeProbability N l ρ
+  let B : Matrix ι ι ℂ :=
+    ∑ l in S,
+      finiteGeneralPOVMKraus N l * ρ.matrix *
+        (finiteGeneralPOVMKraus N l)ᴴ
+  have hscale :
+      (pS : ℂ) • ρS.matrix = B := by
+    simpa [ρS, pS, B, finiteGeneralEventSelectiveMatrix] using
+      (finiteGeneralEventConditionalDensity_scaled N S ρ hpS)
+  have hmatrix :
+      (pS : ℂ) • finiteGeneralEventSelectiveMatrix M T ρS =
+        ∑ k in T,
+          finiteGeneralPOVMKraus M k * B *
+            (finiteGeneralPOVMKraus M k)ᴴ := by
+    change (pS : ℂ) •
+        (∑ k in T,
+          finiteGeneralPOVMKraus M k * ρS.matrix *
+            (finiteGeneralPOVMKraus M k)ᴴ) = _
+    calc
+      (pS : ℂ) •
+          (∑ k in T,
+            finiteGeneralPOVMKraus M k * ρS.matrix *
+              (finiteGeneralPOVMKraus M k)ᴴ) =
+        ∑ k in T, (pS : ℂ) •
+          (finiteGeneralPOVMKraus M k * ρS.matrix *
+            (finiteGeneralPOVMKraus M k)ᴴ) := by
+              rw [← Finset.smul_sum]
+      _ = ∑ k in T,
+          finiteGeneralPOVMKraus M k *
+            ((pS : ℂ) • ρS.matrix) *
+            (finiteGeneralPOVMKraus M k)ᴴ := by
+              apply Finset.sum_congr rfl
+              intro k hk
+              simp [Matrix.mul_smul, Matrix.smul_mul]
+      _ = ∑ k in T,
+          finiteGeneralPOVMKraus M k * B *
+            (finiteGeneralPOVMKraus M k)ᴴ := by
+              rw [hscale]
+  have htrace := congrArg Matrix.trace hmatrix
+  rw [Matrix.trace_smul, finiteGeneralEventSelectiveMatrix_trace] at htrace
+  have hweighted :
+      pS * (∑ k in T,
+        finiteGeneralMixedOutcomeProbability M k ρS) =
+        (Matrix.trace
+          (∑ k in T,
+            finiteGeneralPOVMKraus M k * B *
+              (finiteGeneralPOVMKraus M k)ᴴ)).re := by
+    have hreal := congrArg Complex.re htrace
+    simpa [Matrix.trace_sum, Complex.re_sum, Complex.mul_re] using hreal
+  have hcompose :=
+    finiteGeneralMixedOutcomeProbability_two_stage_finite_event_compose
+      (M := M) (N := N) (S := T) (T := S) (ρ := ρ)
+  calc
+    (∑ k in T, ∑ l in S,
+        (Matrix.trace
+          ((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+            ρ.matrix *
+            ((finiteGeneralPOVMKraus M k *
+              finiteGeneralPOVMKraus N l)ᴴ))).re) =
+        (Matrix.trace
+          (∑ k in T,
+            finiteGeneralPOVMKraus M k * B *
+              (finiteGeneralPOVMKraus M k)ᴴ)).re := by
+                simpa [B] using hcompose
+    _ = pS * (∑ k in T,
+          finiteGeneralMixedOutcomeProbability M k ρS) :=
+            hweighted.symm
+    _ = (∑ l in S, finiteGeneralMixedOutcomeProbability N l ρ) *
+          (∑ k in T,
+            finiteGeneralMixedOutcomeProbability M k
+              (finiteGeneralEventConditionalDensity N S ρ hpS)) := by
+                rfl
+
+
 /-- Finite additivity of the mixed-state Born probability over an
 arbitrary finite pairwise-disjoint family of outcome events. The
 probability of the union is the sum of the probabilities of its cells,
