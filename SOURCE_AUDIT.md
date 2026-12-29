@@ -21855,3 +21855,16 @@ Added `finiteGeneralMixedOutcomeProbability_six_stage_finite_event_effect_trace`
 
 **UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
 
+
+
+---
+
+## 六段階有限イベント逐次測定のBorn重み非負性 (2026-12-29)
+
+Added `finiteGeneralMixedOutcomeProbability_six_stage_finite_event_nonneg` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It proves nonnegativity of the joint Born weight summed over arbitrary finite event subsets at six sequential measurement stages. For each ordered six-Kraus branch, congruence preserves positive semidefiniteness of the input density matrix; the branch trace is therefore nonnegative, and iterated finite sums preserve the bound.
+
+**Assumptions:** finite coordinate type and six finite outcome types; six normalized finite general POVMs with positive effects; a finite density input; and arbitrary finite event subsets at all six stages. No positive-probability, disjointness, commutativity, invertibility, or full-rank assumption is required. All additional finite-type instances are explicit.
+
+**Duplicate and placement check:** exact declaration-name inspection found no prior declaration. The theorem is placed inside `namespace CRPCRD`, after the six-stage finite-event Born trace formula and all declarations it uses, immediately before the namespace terminator. It is outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main` in source commit `8da8a6a5495cd1ff99ccff2a8d5e4806121745c2`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
