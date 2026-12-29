@@ -1745,8 +1745,8 @@ theorem finiteModeRetainedEnergy_heat_eq_iff_no_active_positive_mode
         κ t₂ eigenvalue f P,
         ← finiteModeHeatEvolution_commutes_cutoff
         κ t₁ eigenvalue f P]
-      exact (hretained _).trans
-        (heq.trans (hretained _).symm)
+      exact (hretained _).symm.trans
+        (heq.trans (hretained _))
     have hzero := hbase.mp heq'
     intro i hi
     have h := hzero i
