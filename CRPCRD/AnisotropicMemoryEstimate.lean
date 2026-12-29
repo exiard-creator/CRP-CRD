@@ -172,4 +172,47 @@ theorem anisotropicMemoryResponse_finite_bound
     _ ≤ B * (|ε| ^ 2 * M * C ^ 2 / (1 - q)) :=
           mul_le_mul_of_nonneg_left hkernel hB
 
+
+/--
+Finite causal response bound for a time-dependent input envelope.
+Unlike the uniform-input estimate above, each past input sample may
+have its own nonnegative bound. The response is controlled by the
+geometrically weighted history of those bounds.
+
+**Assumptions:** a finite horizon, a pointwise geometric bound on the
+kernel with nonnegative prefactor, a decay ratio in [0,1), and
+nonnegative samplewise input bounds. No uniform bound on the input
+history is required.
+-/
+theorem anisotropicMemoryResponse_finite_weighted_bound
+    (K f : ℕ → A) (b : ℕ → ℝ)
+    (ε M C q : ℝ) (n : ℕ)
+    (hM : 0 ≤ M) (hC : 0 ≤ C)
+    (hq0 : 0 ≤ q) (hq1 : q < 1)
+    (hK : ∀ k, ‖K k‖ ≤ |ε| ^ 2 * M * C ^ 2 * q ^ k)
+    (hb : ∀ j, j < n → 0 ≤ b j)
+    (hf : ∀ j, j < n → ‖f j‖ ≤ b j) :
+    ‖∑ k ∈ Finset.range n, K k * f (n - 1 - k)‖ ≤
+      ∑ k ∈ Finset.range n,
+        (|ε| ^ 2 * M * C ^ 2) * q ^ k * b (n - 1 - k) := by
+  calc
+    ‖∑ k ∈ Finset.range n, K k * f (n - 1 - k)‖ ≤
+        ∑ k ∈ Finset.range n, ‖K k * f (n - 1 - k)‖ := norm_sum_le _ _
+    _ ≤ ∑ k ∈ Finset.range n,
+        (|ε| ^ 2 * M * C ^ 2) * q ^ k * b (n - 1 - k) := by
+          apply Finset.sum_le_sum
+          intro k hk
+          have hindex : n - 1 - k < n := by omega
+          have hpref : 0 ≤ |ε| ^ 2 * M * C ^ 2 := by positivity
+          have hqpow : 0 ≤ q ^ k := pow_nonneg hq0 k
+          calc
+            ‖K k * f (n - 1 - k)‖ ≤
+                ‖K k‖ * ‖f (n - 1 - k)‖ := norm_mul_le _ _
+            _ ≤ (|ε| ^ 2 * M * C ^ 2 * q ^ k) *
+                  b (n - 1 - k) := by
+                exact mul_le_mul (hK k) (hf _ hindex)
+                  (norm_nonneg _) (hb _ hindex)
+            _ = (|ε| ^ 2 * M * C ^ 2) * q ^ k *
+                  b (n - 1 - k) := by ring
+
 end CRPCRD.Omnidirectional
