@@ -460,6 +460,28 @@ theorem discretePathHolonomy_reverse_mul
   rw [hsum]
   simp
 
+/-- For an antisymmetric discrete connection, reversing a finite
+path gives exactly the multiplicative inverse of its U(1) holonomy.
+The antisymmetry assumption ensures that each reversed edge carries
+the negative of the forward edge transport. -/
+theorem discretePathHolonomy_reverse_eq_inv
+    {V : Type*} (A : DiscreteConnection V)
+    (hA : ∀ x y, A y x = -A x y)
+    (start : V) (vertices : List V) :
+    discretePathHolonomy A
+        (discretePathEndpoint start vertices)
+        (discretePathReverseVertices start vertices) =
+      (discretePathHolonomy A start vertices)⁻¹ := by
+  unfold discretePathHolonomy
+  rw [discretePathIntegral_reverse A hA]
+  have hneg :
+      Complex.I *
+          ((-discretePathIntegral A start vertices : ℝ) : ℂ) =
+        -(Complex.I * (discretePathIntegral A start vertices : ℂ)) := by
+    push_cast
+    ring
+  rw [hneg, Complex.exp_neg]
+
 /-- A path followed by its reverse is a closed path with zero
 additive transport for an antisymmetric edge connection. -/
 theorem discretePathIntegral_roundtrip
