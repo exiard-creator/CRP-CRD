@@ -345,4 +345,37 @@ theorem finiteMultiviewObjective_gap_controls_reconstruction_error
   exact (le_div_iff₀ hm).2 (by nlinarith)
 
 
+/--
+A normal-equation solution is a global minimizer of the finite
+multiview objective exactly when the self-adjoint information operator
+is positive semidefinite. This characterizes global minimality even
+when the operator has flat directions, distinguishing it from the
+positive-definite criterion for a unique minimizer.
+
+**Assumptions:** the finite three-dimensional real coordinate space,
+a self-adjoint linear information operator H, and a normal-equation
+solution H xstar = b. No strict positivity or coercivity is assumed.
+-/
+theorem finiteMultiview_normal_equation_global_minimizer_iff_positive_semidefinite
+    (H : Vec3 →ₗ[ℝ] Vec3) (b xstar : Vec3)
+    (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
+    (hnormal : H xstar = b) :
+    (∀ x : Vec3,
+      finiteMultiviewObjective H b xstar ≤
+        finiteMultiviewObjective H b x) ↔
+      ∀ e : Vec3, 0 ≤ dot3 (H e) e := by
+  constructor
+  · intro hmin e
+    have hgap := hmin (e + xstar)
+    have hdiff := finiteMultiviewObjective_difference
+      H b xstar (e + xstar) hself hnormal
+    have hcancel : (e + xstar) - xstar = e := by
+      abel
+    rw [hdiff, hcancel] at hgap
+    exact hgap
+  · intro hpositive x
+    rw [finiteMultiviewObjective_difference H b xstar x hself hnormal]
+    exact hpositive (x - xstar)
+
+
 end CRPCRD.Omnidirectional
