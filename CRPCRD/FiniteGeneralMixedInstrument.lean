@@ -12539,4 +12539,63 @@ theorem finiteGeneralSelectiveMatrix_finite_disjoint_subpartition_with_complemen
     simp
   rw [← Finset.sum_union hdisjUnion, hunion]
 
+
+/-- The traces of the selectively retained outputs for a finite
+pairwise-disjoint family of outcome events, together with the trace of
+the residual complement output, sum exactly to the input trace. Unlike
+the finite-partition trace law, the selected family need not cover the
+outcome space: the omitted outcomes are represented by one residual
+branch.
+
+**Assumptions:** finite coordinate and outcome types; a normalized
+finite general POVM with positive effects; a finite index family of
+pairwise-disjoint outcome events; and an arbitrary complex input
+matrix. No coverage, positivity, Hermiticity, trace-one normalization,
+commutativity, invertibility, full-rank, or nonzero-cell-probability
+assumption is imposed. -/
+theorem finiteGeneralSelectiveMatrix_finite_disjoint_subpartition_trace_conservation_arbitrary_matrix
+    {α : Type*} [DecidableEq α]
+    (M : FiniteGeneralPOVM ι κ)
+    (F : Finset α) (E : α → Finset κ)
+    (A : Matrix ι ι ℂ)
+    (hdisj : ∀ a ∈ F, ∀ b ∈ F, a ≠ b → Disjoint (E a) (E b)) :
+    (∑ a in F, Matrix.trace
+      (∑ k in E a,
+        finiteGeneralPOVMKraus M k * A *
+          (finiteGeneralPOVMKraus M k)ᴴ)) +
+      Matrix.trace
+        (∑ k in (F.biUnion E)ᶜ,
+          finiteGeneralPOVMKraus M k * A *
+            (finiteGeneralPOVMKraus M k)ᴴ) =
+      Matrix.trace A := by
+  classical
+  have hcomplete :=
+    finiteGeneralSelectiveMatrix_finite_disjoint_subpartition_with_complement_arbitrary_matrix
+      M F E A hdisj
+  calc
+    (∑ a in F, Matrix.trace
+      (∑ k in E a,
+        finiteGeneralPOVMKraus M k * A *
+          (finiteGeneralPOVMKraus M k)ᴴ)) +
+        Matrix.trace
+          (∑ k in (F.biUnion E)ᶜ,
+            finiteGeneralPOVMKraus M k * A *
+              (finiteGeneralPOVMKraus M k)ᴴ) =
+        Matrix.trace
+          ((∑ a in F, ∑ k in E a,
+              finiteGeneralPOVMKraus M k * A *
+                (finiteGeneralPOVMKraus M k)ᴴ) +
+            (∑ k in (F.biUnion E)ᶜ,
+              finiteGeneralPOVMKraus M k * A *
+                (finiteGeneralPOVMKraus M k)ᴴ)) := by
+          rw [Matrix.trace_add, Matrix.trace_sum]
+    _ = Matrix.trace
+        (∑ k, finiteGeneralPOVMKraus M k * A *
+          (finiteGeneralPOVMKraus M k)ᴴ) :=
+          congrArg Matrix.trace hcomplete
+    _ = Matrix.trace A := by
+          rw [finiteGeneralEventSelectiveMatrix_trace_eq_effect_arbitrary_matrix
+                (M := M) (S := Finset.univ) (A := A),
+              M.normalized, Matrix.mul_one]
+
 end CRPCRD
