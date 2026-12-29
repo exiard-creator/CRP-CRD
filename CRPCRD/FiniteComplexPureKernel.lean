@@ -515,4 +515,35 @@ theorem finiteWeightedSampleComplexPureKernel_trace_ge
 
 end
 
+
+
+/--
+The weighted trace of a sampled pure kernel vanishes exactly when
+the original state is supported on coordinates whose sampling weight
+is zero. Thus a nonzero state can have zero retained trace only if
+every coordinate in its support is completely discarded.
+
+**Assumptions:** a finite complex state and a finite family of
+nonnegative sampling weights. No state normalization or strict
+positivity assumption on the weights is required.
+-/
+theorem finiteWeightedSampleComplexPureKernel_trace_eq_zero_iff_supported_on_zero_weights
+    {N : ℕ} (ψ : Fin N → ℂ)
+    (w : FiniteNonnegativeWeights N) :
+    (∑ i, w.value i * Complex.normSq (ψ i) = 0) ↔
+      ∀ i, w.value i = 0 ∨ ψ i = 0 := by
+  rw [Finset.sum_eq_zero_iff_of_nonneg]
+  · constructor
+    · intro h i
+      have hi := h i (Finset.mem_univ i)
+      rcases mul_eq_zero.mp hi with hw | hψ
+      · exact Or.inl hw
+      · exact Or.inr (Complex.normSq_eq_zero.mp hψ)
+    · intro h i hi
+      rcases h i with hw | hψ
+      · simp [hw]
+      · simp [hψ]
+  · intro i hi
+    exact mul_nonneg (w.nonneg i) (Complex.normSq_nonneg _)
+
 end CRPCRD.Omnidirectional
