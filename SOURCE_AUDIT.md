@@ -21712,4 +21712,17 @@ Added `finiteGeneralMixedOutcomeProbability_finite_family_intersection_upper_bou
 
 **Duplicate and placement check:** exact declaration-name search found no prior declaration. The theorem is placed inside `namespace CRPCRD`, immediately after the finite-family intersection lower-bound theorem and before the namespace terminator. It uses the previously defined event-probability monotonicity theorem; the common-intersection filter is explicitly shown to be a subset of each member event. It is outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation commit `d504235e4a8c4874d866419b0cb0c72f387bc71d` is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `7c9f425`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_finite_family_intersection_upper_bound`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限互いに素イベント族の補イベント確率の等式 (2026-12-29)
+
+Added `finiteGeneralMixedOutcomeProbability_finite_disjoint_family_complement_eq_one_sub_sum` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For a finite pairwise-disjoint family of outcome events, the probability that none occurs is exactly one minus the sum of the event probabilities. This strengthens the general finite-family complement lower bound to equality under pairwise disjointness.
+
+**Assumptions:** finite coordinate, outcome, and event-index types; a normalized finite general POVM with positive effects; a finite density input; and pairwise-disjoint finite outcome events. Zero-probability events are allowed; no commutativity, invertibility, or full-rank assumption is imposed. Required finite-type instances are explicit.
+
+**Duplicate and placement check:** exact declaration-name search found no prior declaration. The theorem is placed inside `namespace CRPCRD`, after all referenced complement and finite disjoint-union probability laws, outside proof blocks and doc-comment gaps. Its proof composes the complement identity with finite disjoint additivity. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation commit `ad858d1785af67f388710743bedc118bea24e640` is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
