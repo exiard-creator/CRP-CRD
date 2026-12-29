@@ -162,4 +162,26 @@ theorem finiteDiagonalReduction_pureKernel_positive {N : ℕ}
   rw [hkernel]
   exact finiteComplexGramKernel_positive φ c
 
+
+/-- A finite kernel is fixed by complete diagonal reduction exactly
+when all of its off-diagonal entries vanish. This characterizes the
+fixed-point space of the dephasing projection without assumptions on
+positivity, Hermiticity, or normalization. -/
+theorem finiteDiagonalReduction_eq_self_iff_diagonal
+    {N : ℕ} (K : Fin N → Fin N → ℂ) :
+    finiteDiagonalReduction K = K ↔
+      ∀ i j, i ≠ j → K i j = 0 := by
+  constructor
+  · intro h i j hij
+    have hentry := congrFun (congrFun h i) j
+    have hzero : (0 : ℂ) = K i j := by
+      simpa [finiteDiagonalReduction, hij] using hentry
+    exact hzero.symm
+  · intro h
+    funext i j
+    by_cases hij : i = j
+    · subst j
+      simp [finiteDiagonalReduction]
+    · rw [finiteDiagonalReduction, if_neg hij, h i j hij]
+
 end CRPCRD.Omnidirectional
