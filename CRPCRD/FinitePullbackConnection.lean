@@ -1144,4 +1144,29 @@ theorem discreteTetrahedronBoundaryU1Holonomy_gauge_invariant
     discreteClosedPathHolonomy_gauge_invariant A χ i [j, l, i] h₃,
     discreteClosedPathHolonomy_gauge_invariant A χ i [j, k, i] h₄]
 
+
+/-- Reversing the orientation of an antisymmetric discrete triangular
+loop inverts its U(1) holonomy.
+
+**Assumptions:** an arbitrary vertex type, an antisymmetric real
+discrete connection, and three triangle vertices. -/
+theorem discreteTriangleHolonomy_reverse_eq_inv
+    {V : Type*} (A : DiscreteConnection V)
+    (hA : ∀ x y, A y x = -A x y) (i j k : V) :
+    discretePathHolonomy A i [k, j, i] =
+      (discretePathHolonomy A i [j, k, i])⁻¹ := by
+  have hend : discretePathEndpoint i [j, k, i] = i := by
+    simp [discretePathEndpoint]
+  have hrev :
+      discretePathReverseVertices i [j, k, i] = [k, j, i] := by
+    simp [discretePathReverseVertices]
+  calc
+    discretePathHolonomy A i [k, j, i] =
+        discretePathHolonomy A
+          (discretePathEndpoint i [j, k, i])
+          (discretePathReverseVertices i [j, k, i]) := by
+            rw [hend, hrev]
+    _ = (discretePathHolonomy A i [j, k, i])⁻¹ :=
+      discretePathHolonomy_reverse_eq_inv A hA i [j, k, i]
+
 end CRPCRD.Omnidirectional
