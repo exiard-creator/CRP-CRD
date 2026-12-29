@@ -2422,4 +2422,60 @@ theorem finiteModeCoupling_commutes_heatEvolution_iff_block_diagonal
     · simp [hblock i j heq]
 
 
+/--
+For any fixed heat-evolution parameter with nonzero product of
+-damping and time, commutation with that single diagonal heat map
+already characterizes block diagonality of a finite mode coupling.
+Thus the all-parameter commutation criterion can be tested at one
+nontrivial evolution step.
+
+**Assumptions:** a finite coordinate type, arbitrary real spectral
+values and coupling matrix, and a fixed pair of real parameters whose
+product is nonzero. No symmetry, positivity, or spectral
+nondegeneracy assumption is required.
+-/
+theorem finiteModeCoupling_commutes_heatEvolution_at_nonzero_time_iff_block_diagonal
+    {n : ℕ} (κ t : ℝ) (eigenvalue : Fin n → ℝ)
+    (V : Fin n → Fin n → ℝ) (hκt : κ * t ≠ 0) :
+    (∀ x : Fin n → ℝ,
+      finiteModeHeatEvolution κ t eigenvalue
+          (finiteModeCoupling V x) =
+        finiteModeCoupling V
+          (finiteModeHeatEvolution κ t eigenvalue x)) ↔
+    (∀ i j, eigenvalue i ≠ eigenvalue j → V i j = 0) := by
+  constructor
+  · intro hcomm i j hij
+    let e : Fin n → ℝ := fun k => if k = j then 1 else 0
+    have hcoord := congrFun (hcomm e) i
+    simp [finiteModeHeatEvolution, finiteModeCoupling, e] at hcoord
+    have hexp :
+        Real.exp (-κ * t * eigenvalue i) ≠
+          Real.exp (-κ * t * eigenvalue j) := by
+      intro he
+      have hargs := Real.exp_injective he
+      have hscalar :
+          κ * t * (eigenvalue i - eigenvalue j) = 0 := by
+        nlinarith [hargs]
+      have heq : eigenvalue i = eigenvalue j := by
+        have hdiff := (mul_eq_zero.mp hscalar).resolve_left hκt
+        linarith
+      exact hij heq
+    have hmul :
+        (Real.exp (-κ * t * eigenvalue i) -
+          Real.exp (-κ * t * eigenvalue j)) * V i j = 0 := by
+      nlinarith [hcoord]
+    exact (mul_eq_zero.mp hmul).resolve_left
+      (sub_ne_zero.mpr hexp)
+  · intro hblock x
+    funext i
+    simp only [finiteModeHeatEvolution, finiteModeCoupling]
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j hj
+    by_cases heq : eigenvalue i = eigenvalue j
+    · rw [heq]
+      ring
+    · simp [hblock i j heq]
+
+
 end CRPCRD.Omnidirectional
