@@ -352,6 +352,28 @@ theorem finiteComplexRelationalDirichlet_commonScalar_scale
 
 
 
+/-- Adding the same complex offset to every vertex leaves the
+finite relational Dirichlet energy unchanged. This is the translation
+symmetry of the finite difference energy and requires no sign,
+symmetry, or normalization assumptions on the coupling or weights.
+
+**Assumptions:** a finite complex amplitude field, arbitrary real
+coupling and edge-weight data, and one common complex offset. -/
+theorem finiteComplexRelationalDirichlet_commonTranslation_invariant
+    {n : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ)
+    (ψ : Fin n → ℂ) (z : ℂ) :
+    finiteComplexRelationalDirichlet γ W
+        (fun i => ψ i + z) =
+      finiteComplexRelationalDirichlet γ W ψ := by
+  unfold finiteComplexRelationalDirichlet
+  congr 1
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  congr 1
+  ring
+
 /-- Zero relational Dirichlet energy is characterized by constancy
 on each connected component of the undirected support graph, even
 when the edge weights are not symmetric. An undirected support edge
