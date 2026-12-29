@@ -386,7 +386,7 @@ Added `finiteGeneralMixedOutcomeProbability_four_stage_chain_rule` to `CRPCRD/Fi
 
 **Duplicate and placement check:** complete target-module declaration inspection found no four-stage conditional Born chain-rule theorem; the module had the corresponding two- and three-stage chain rules. The theorem is placed immediately after the referenced three-stage chain rule, inside `namespace CRPCRD` and the existing `noncomputable section`, before the following doc comment, outside all proof blocks. Its proof combines two successive conditional-density rescaling identities with the existing two-stage chain rule for the final pair. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `0d791b6`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the nested-event trace difference/effect duality theorem. No `error/error.md` changes and no GitHub Actions were used. No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
@@ -21635,3 +21635,16 @@ Added `finiteGeneralEventSelectiveMatrix_trace_sdiff_effect_arbitrary_matrix` to
 
 **UNVERIFIED:** source implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
 
+
+
+---
+
+## 有限一般 POVM の入れ子イベントに対するBorn確率差分加法性 (2026-12-29)
+
+Added `finiteGeneralMixedOutcomeProbability_sdiff_additivity` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For finite events S ⊆ T, the Born probability of T is the sum of the probability of S and the probability of the newly added outcomes T \\ S. The identity is exact even when one or more branches have zero probability.
+
+**Assumptions:** finite coordinate and outcome types; a normalized finite general POVM with positive effects; a finite density input; and finite events S ⊆ T. No strict positivity of event probabilities, commutativity, invertibility, or full-rank assumption is required.
+
+**Duplicate and placement check:** exact declaration-name inspection found no existing declaration. The theorem is placed inside `namespace CRPCRD`, after the previously added nested-event operator and trace-difference laws, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
