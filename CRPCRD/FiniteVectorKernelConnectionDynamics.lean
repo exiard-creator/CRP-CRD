@@ -348,4 +348,39 @@ theorem finiteCoupledVectorKernelConnectionEvolution_compose_horizons
       simp only [finiteCoupledVectorKernelConnectionEvolution]
       rw [ih]
 
+
+/-- Exact finite phase accumulation for the density component of the
+non-diagonal coupled kernel–connection evolution. The density state
+after n updates is the initial density conjugated by the sum of all
+connection-generated phases encountered before those updates.
+
+**Assumptions:** a fixed finite set of real phase coefficients, an
+arbitrary real coupling matrix and feedback gain, an arbitrary readout
+map, and an arbitrary initial density/connection state. No symmetry,
+positivity, contraction, or boundedness assumption is needed. -/
+theorem finiteCoupledVectorKernelConnectionEvolution_density_phase_sum
+    {m : ℕ} (h : Fin m → ℝ) (A : Fin m → Fin m → ℝ)
+    (lam : ℝ) (readout : FiniteHermitianDensity2 → Fin m → ℝ)
+    (initial : FiniteHermitianDensity2 × (Fin m → ℝ)) :
+    ∀ n,
+      (finiteCoupledVectorKernelConnectionEvolution h A lam
+        readout initial n).1 =
+      finiteUnitaryPhaseConjugation
+        (∑ k ∈ Finset.range n,
+          ∑ i : Fin m, h i *
+            (finiteCoupledVectorKernelConnectionEvolution h A lam
+              readout initial k).2 i)
+        initial.1 := by
+  intro n
+  induction n with
+  | zero =>
+      simp [finiteCoupledVectorKernelConnectionEvolution,
+        finiteUnitaryPhaseConjugation]
+  | succ n ih =>
+      simp only [finiteCoupledVectorKernelConnectionEvolution]
+      rw [ih, finiteUnitaryPhaseConjugation_comp]
+      congr 1
+      simp only [Finset.sum_range_succ]
+      ring
+
 end CRPCRD.Omnidirectional
