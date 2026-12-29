@@ -300,7 +300,7 @@ theorem finiteBroadcastReducedCoherence_norm_le_amplitude_product
         ‖finiteFragmentOverlapProduct overlap k l‖ := by
           simp [norm_mul]
     _ ≤ ‖c k‖ * ‖c l‖ := by
-      exact mul_le_mul_of_nonneg_left hproduct
-        (mul_nonneg (norm_nonneg _) (norm_nonneg _))
+      exact mul_le_of_le_one_right
+        (mul_nonneg (norm_nonneg _) (norm_nonneg _)) hproduct
 
 end CRPCRD
