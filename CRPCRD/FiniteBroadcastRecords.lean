@@ -358,9 +358,11 @@ theorem finiteBroadcastReducedCoherence_totalNorm_le_amplitudeNorm_sum_sq
         intro l hl
         exact finiteBroadcastReducedCoherence_norm_le_amplitude_product
           c overlap k l (fun r => hcontract r k l)
+    _ = ∑ k, ‖c k‖ * (∑ l, ‖c l‖) := by
+      apply Finset.sum_congr rfl
+      intro k hk
+      rw [Finset.mul_sum]
     _ = (∑ k, ‖c k‖) * (∑ l, ‖c l‖) := by
-      rw [Finset.sum_comm]
-      simp_rw [Finset.mul_sum]
       rw [Finset.sum_mul]
     _ = (∑ k, ‖c k‖) ^ 2 := by ring
 
