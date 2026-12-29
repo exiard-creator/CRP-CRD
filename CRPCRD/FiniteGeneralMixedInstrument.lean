@@ -11014,6 +11014,64 @@ normalized finite general POVMs with positive effects; a finite density
 input; and arbitrary finite event subsets at all five stages. No
 positive-probability, disjointness, commutativity, invertibility, or
 full-rank assumption is required. -/
+/-- The five-stage finite-event Born probability is the trace pairing
+of the input density matrix with the composed Heisenberg-picture event
+effect. This gives the state-specific probability formula from the
+arbitrary-matrix five-stage trace-duality identity.
+
+**Assumptions:** finite coordinate type and five finite outcome types;
+five normalized finite general POVMs with positive effects; a finite
+density input; and arbitrary finite event subsets at all five stages.
+No positive-probability, disjointness, commutativity, invertibility, or
+full-rank assumption is required. -/
+theorem finiteGeneralMixedOutcomeProbability_five_stage_finite_event_effect_trace
+    {ι κ lam mu nu xi : Type*}
+    [Fintype ι] [DecidableEq ι]
+    [Fintype κ] [DecidableEq κ]
+    [Fintype lam] [DecidableEq lam]
+    [Fintype mu] [DecidableEq mu]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι mu)
+    (Q : FiniteGeneralPOVM ι nu)
+    (R : FiniteGeneralPOVM ι xi)
+    (S : Finset κ) (T : Finset lam)
+    (U : Finset mu) (V : Finset nu) (W : Finset xi)
+    (ρ : FiniteGeneralDensityState ι) :
+    (∑ k in S, ∑ l in T, ∑ m in U, ∑ n in V, ∑ o in W,
+      (Matrix.trace
+        (((((finiteGeneralPOVMKraus M k *
+              finiteGeneralPOVMKraus N l) *
+                finiteGeneralPOVMKraus P m) *
+                  finiteGeneralPOVMKraus Q n) *
+                    finiteGeneralPOVMKraus R o) * ρ.matrix *
+          (((((finiteGeneralPOVMKraus M k *
+                finiteGeneralPOVMKraus N l) *
+                  finiteGeneralPOVMKraus P m) *
+                    finiteGeneralPOVMKraus Q n) *
+                      finiteGeneralPOVMKraus R o)ᴴ))).re) =
+      (Matrix.trace
+        (ρ.matrix *
+          (∑ k in S, ∑ l in T, ∑ m in U, ∑ n in V, ∑ o in W,
+            (((((finiteGeneralPOVMKraus M k *
+                  finiteGeneralPOVMKraus N l) *
+                    finiteGeneralPOVMKraus P m) *
+                      finiteGeneralPOVMKraus Q n) *
+                        finiteGeneralPOVMKraus R o)ᴴ *
+              ((((finiteGeneralPOVMKraus M k *
+                  finiteGeneralPOVMKraus N l) *
+                    finiteGeneralPOVMKraus P m) *
+                      finiteGeneralPOVMKraus Q n) *
+                        finiteGeneralPOVMKraus R o))))).re := by
+  have htrace :=
+    finiteGeneralSelectiveMatrix_five_stage_finite_event_effect_trace_arbitrary_matrix
+      M N P Q R S T U V W ρ.matrix
+  have hreal := congrArg Complex.re htrace
+  simpa [Matrix.trace_sum, Complex.re_sum] using hreal
+
+
 theorem finiteGeneralMixedOutcomeProbability_five_stage_finite_event_nonneg
     {lam mu nu xi : Type*}
     [Fintype lam] [DecidableEq lam]
