@@ -330,4 +330,38 @@ theorem finiteBroadcastReducedCoherence_norm_le_amplitude_product
       exact mul_le_of_le_one_right
         (mul_nonneg (norm_nonneg _) (norm_nonneg _)) hproduct
 
+
+
+/--
+Aggregate coherence bound for a finite family of broadcast branches:
+the sum of the magnitudes of all reduced matrix entries is bounded
+by the square of the sum of branch-amplitude magnitudes.
+
+**Assumptions:** finite branch and fragment types, and every
+fragment's pairwise record overlap is contractive in complex norm.
+No orthogonality or normalization of the branch amplitudes is needed.
+-/
+theorem finiteBroadcastReducedCoherence_totalNorm_le_amplitudeNorm_sum_sq
+    {K R : ℕ} (c : Fin K → ℂ)
+    (overlap : Fin R → Fin K → Fin K → ℂ)
+    (hcontract : ∀ r k l, ‖overlap r l k‖ ≤ 1) :
+    (∑ k, ∑ l,
+      ‖finiteBroadcastReducedCoherence c overlap k l‖) ≤
+      (∑ k, ‖c k‖) ^ 2 := by
+  calc
+    (∑ k, ∑ l,
+        ‖finiteBroadcastReducedCoherence c overlap k l‖) ≤
+      ∑ k, ∑ l, ‖c k‖ * ‖c l‖ := by
+        apply Finset.sum_le_sum
+        intro k hk
+        apply Finset.sum_le_sum
+        intro l hl
+        exact finiteBroadcastReducedCoherence_norm_le_amplitude_product
+          c overlap k l (fun r => hcontract r k l)
+    _ = (∑ k, ‖c k‖) * (∑ l, ‖c l‖) := by
+      rw [Finset.sum_comm]
+      simp_rw [Finset.mul_sum]
+      rw [Finset.sum_mul]
+    _ = (∑ k, ‖c k‖) ^ 2 := by ring
+
 end CRPCRD
