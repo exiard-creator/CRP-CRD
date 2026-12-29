@@ -12710,4 +12710,40 @@ theorem finiteGeneralEventSelectiveMatrix_sdiff_decomposition_arbitrary_matrix
             (finiteGeneralPOVMKraus M k)ᴴ := by rw [hunion]
   exact hsum.symm
 
+
+/-- For nested finite outcome events, the trace lost by removing the
+smaller event from the larger selective output is exactly the trace
+pairing with the POVM effect of the set difference. This is the
+increment form of finite-event trace duality and holds for arbitrary
+complex input matrices, not only density states.
+
+**Assumptions:** finite coordinate and outcome types; a finite general
+POVM with positive effects; finite events S and T with S contained in
+T; and an arbitrary complex input matrix. No positivity,
+Hermiticity, trace normalization, commutativity, invertibility,
+full-rank, or positive-probability assumption is imposed. -/
+theorem finiteGeneralEventSelectiveMatrix_trace_sdiff_effect_arbitrary_matrix
+    {ι κ : Type*}
+    [Fintype ι] [DecidableEq ι]
+    [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ)
+    (S T : Finset κ) (A : Matrix ι ι ℂ)
+    (hST : S ⊆ T) :
+    Matrix.trace
+        (∑ k in T,
+          finiteGeneralPOVMKraus M k * A *
+            (finiteGeneralPOVMKraus M k)ᴴ) -
+      Matrix.trace
+        (∑ k in S,
+          finiteGeneralPOVMKraus M k * A *
+            (finiteGeneralPOVMKraus M k)ᴴ) =
+      Matrix.trace
+        (A * (∑ k in T \ S, M.effects k)) := by
+  rw [finiteGeneralEventSelectiveMatrix_trace_eq_effect_arbitrary_matrix
+      (M := M) (S := T) (A := A)]
+  rw [finiteGeneralEventSelectiveMatrix_trace_eq_effect_arbitrary_matrix
+      (M := M) (S := S) (A := A)]
+  rw [← Matrix.trace_sub, ← Matrix.mul_sub,
+    finiteGeneralPOVM_eventEffect_sdiff_eq M S T hST]
+
 end CRPCRD
