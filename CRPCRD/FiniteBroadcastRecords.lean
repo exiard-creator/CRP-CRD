@@ -385,8 +385,8 @@ theorem finiteBroadcastReducedCoherence_norm_eq_amplitude_product_iff
             (norm_ne_zero_iff.mpr hcl)
         exact (mul_left_cancel₀ hcoeff) (by simpa using heq)
   · rintro (hck | hcl | hproduct_eq)
-    · simp [hck]
-    · simp [hcl]
+    · simp [finiteBroadcastReducedCoherence, hck]
+    · simp [finiteBroadcastReducedCoherence, hcl]
     · rw [hnorm, hproduct_eq]
       simp
 
