@@ -1,3 +1,15 @@
+## 有限一般POVMの12段階イベント選択出力とHeisenberg効果のトレース双対性 (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_twelve_stage_finite_event_effect_trace_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It extends the eleven-stage arbitrary-matrix finite-event trace-duality identity to twelve sequential finite general-POVM instruments. The Schrödinger-picture trace of the twelve-stage selective Kraus output equals the trace pairing of the arbitrary input matrix with the composed twelve-stage Heisenberg event effect.
+
+**Assumptions:** finite coordinate type and twelve finite outcome types; twelve normalized finite general POVMs with positive effects; arbitrary finite event subsets at all twelve stages; and an arbitrary complex matrix input. No positivity, Hermiticity, trace normalization, positive event probability, commutativity, invertibility, or full-rank assumption is imposed. All finite-type instances are explicit because the declaration is outside the ambient section.
+
+**Duplicate and placement check:** exact declaration-name search found no prior declaration. The proof extends the verified eleven-stage identity by distributing the twelfth finite sum through matrix multiplication and trace, then applying cyclicity of trace branchwise. The theorem is placed after the eleven-stage trace-duality theorem, inside `namespace CRPCRD`, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限一般 POVM 十一段階逐次測定の第三結果周辺化・任意複素行列版 (2026-12-29)
 
 Added `finiteGeneralSelectiveMatrix_eleven_stage_third_outcome_marginal_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It extends the existing eleven-stage third-outcome selective-matrix marginal from finite density-state inputs to arbitrary complex matrices. Summing over the third outcome inserts the third POVM's nonselective Kraus channel between the fixed two-stage prefix and eight-stage suffix.
