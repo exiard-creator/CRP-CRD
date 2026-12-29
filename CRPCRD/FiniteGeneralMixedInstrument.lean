@@ -9139,6 +9139,40 @@ theorem finiteGeneralEventSelectiveMatrix_posSemidef
         exact (finiteGeneralSelectiveMatrix_posSemidef M a ρ).add ih
   exact hsumPos S
 
+/-- A finite-event selective map of a finite general POVM preserves
+positive semidefiniteness for every positive-semidefinite input matrix,
+not only for trace-one density matrices. This is positivity on the full
+positive cone for each coarse-grained outcome event.
+
+**Assumptions:** finite coordinate and outcome types; a finite general
+POVM with positive effects; an arbitrary finite outcome event; and an
+arbitrary complex input matrix assumed positive semidefinite. No
+trace-one normalization, strict positivity, invertibility, or
+full-rank assumption is imposed. -/
+theorem finiteGeneralEventSelectiveMatrix_posSemidef_arbitrary_matrix
+    (M : FiniteGeneralPOVM ι κ)
+    (S : Finset κ)
+    (A : Matrix ι ι ℂ)
+    (hA : Matrix.PosSemidef A) :
+    Matrix.PosSemidef
+      (∑ k in S, finiteGeneralPOVMKraus M k * A *
+        (finiteGeneralPOVMKraus M k)ᴴ) := by
+  classical
+  have hsumPos : ∀ s : Finset κ,
+      Matrix.PosSemidef
+        (∑ k in s, finiteGeneralPOVMKraus M k * A *
+          (finiteGeneralPOVMKraus M k)ᴴ) := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty =>
+        simp
+        exact Matrix.PosSemidef.zero
+    | @insert a s ha ih =>
+        rw [Finset.sum_insert ha]
+        exact (hA.mul_mul_conjTranspose_same
+          (finiteGeneralPOVMKraus M a)).add ih
+  exact hsumPos S
+
 /-- The trace of the coarse-grained selective output is the event
 probability, embedded as a real scalar in ℂ. -/
 theorem finiteGeneralEventSelectiveMatrix_trace
