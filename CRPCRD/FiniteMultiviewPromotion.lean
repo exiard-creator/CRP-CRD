@@ -254,4 +254,32 @@ theorem finiteMultiviewObjective_coercive_quadratic_growth
   exact hcoercive (x - xstar)
 
 
+
+/-- Two-sided quadratic equivalence between objective suboptimality
+and squared reconstruction error for a finite multiview normal
+equation. The lower information bound prevents flat directions; the
+upper bound controls the largest curvature.
+
+**Assumptions:** the finite three-dimensional real coordinate space,
+a self-adjoint linear information operator, constants 0 < m ≤ M,
+the pointwise quadratic-form bounds
+m‖e‖² ≤ ⟨He,e⟩ ≤ M‖e‖² for every error vector, and a solution
+H xstar = b. No diagonalization or eigenbasis is required. -/
+theorem finiteMultiviewObjective_two_sided_quadratic_growth
+    (H : Vec3 →ₗ[ℝ] Vec3) (b xstar x : Vec3)
+    (m M : ℝ) (hm : 0 < m) (hM : 0 < M)
+    (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
+    (hcoercive : ∀ e, m * normSq3 e ≤ dot3 (H e) e)
+    (hbounded : ∀ e, dot3 (H e) e ≤ M * normSq3 e)
+    (hnormal : H xstar = b) :
+    m * normSq3 (x - xstar) ≤
+        finiteMultiviewObjective H b x -
+          finiteMultiviewObjective H b xstar ∧
+      finiteMultiviewObjective H b x -
+          finiteMultiviewObjective H b xstar ≤
+        M * normSq3 (x - xstar) := by
+  rw [finiteMultiviewObjective_difference H b xstar x hself hnormal]
+  exact ⟨hcoercive (x - xstar), hbounded (x - xstar)⟩
+
+
 end CRPCRD.Omnidirectional
