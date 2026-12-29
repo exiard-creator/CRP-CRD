@@ -9617,8 +9617,7 @@ theorem finiteGeneralEventSelectiveMatrix_trace_compl_conservation_arbitrary_mat
       (∑ k in S, M.effects k) +
         (∑ k in Sᶜ, M.effects k) =
           ∑ k, M.effects k := by
-    have hdisj : Disjoint S Sᶜ := by
-      simp
+    have hdisj : Disjoint S Sᶜ := disjoint_compl_right
     have hunion : S ∪ Sᶜ = (Finset.univ : Finset κ) := by
       ext k
       simp
