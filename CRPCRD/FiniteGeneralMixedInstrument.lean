@@ -13146,8 +13146,8 @@ theorem finiteGeneralEventConditionalDensity_finite_subpartition_reconstruct_non
           exact finiteGeneralEventConditionalDensity_scaled M (E a.1) ρ
             (hp a.1 a.2)
       _ = ∑ a in F, finiteGeneralEventSelectiveMatrix M (E a) ρ := by
-          exact (Finset.sum_attach F
-            (fun a => finiteGeneralEventSelectiveMatrix M (E a) ρ)).symm
+          exact Finset.sum_attach F
+            (fun a => finiteGeneralEventSelectiveMatrix M (E a) ρ)
   have hcomplete :=
     finiteGeneralSelectiveMatrix_finite_disjoint_subpartition_with_complement_arbitrary_matrix
       M F E ρ.matrix hdisj
