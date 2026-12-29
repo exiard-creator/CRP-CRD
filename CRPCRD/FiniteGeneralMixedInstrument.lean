@@ -12602,32 +12602,51 @@ theorem finiteGeneralSelectiveMatrix_finite_disjoint_subpartition_trace_conserva
               M.normalized, Matrix.mul_one]
 
 
-/-- Born probabilities are finitely additive over a finite family of
-pairwise-disjoint selected outcome events: summing the probabilities
-of the indexed cells equals the probability of their union. The
-selected family need not cover the outcome space.
+/-- The total Born probability of a selected finite subfamily of
+pairwise-disjoint outcome events is the trace pairing of the input
+density matrix with the sum of the selected event effects. This
+connects the scalar probability measure directly to its Heisenberg
+effect representation, and the selected subfamily need not cover the
+full outcome space.
 
 **Assumptions:** finite coordinate and outcome types; a normalized
 finite general POVM with positive effects; a finite density input;
-a finite index family of outcome events; and pairwise disjointness
-of distinct indexed events. No coverage, commutativity, invertibility,
-full-rank, or positive-cell-probability assumption is imposed. -/
-theorem finiteGeneralMixedOutcomeProbability_finite_disjoint_subpartition_additivity
+finite event-index sets G and F with G contained in F; and pairwise
+disjointness of distinct events indexed by F. No coverage,
+commutativity, invertibility, full-rank, or positive-probability
+assumption is imposed. -/
+theorem finiteGeneralMixedOutcomeProbability_finite_subpartition_effect_trace
     {ι κ α : Type*}
     [Fintype ι] [DecidableEq ι]
     [Fintype κ] [DecidableEq κ]
     [DecidableEq α]
     (M : FiniteGeneralPOVM ι κ)
     (ρ : FiniteGeneralDensityState ι)
-    (F : Finset α)
+    (F G : Finset α)
     (E : α → Finset κ)
-    (hdisj : ∀ a ∈ F, ∀ b ∈ F, a ≠ b → Disjoint (E a) (E b)) :
-    (∑ a in F, ∑ k in E a,
+    (hdisj : ∀ a ∈ F, ∀ b ∈ F, a ≠ b → Disjoint (E a) (E b))
+    (hsubset : G ⊆ F) :
+    (∑ a in G, ∑ k in E a,
       finiteGeneralMixedOutcomeProbability M k ρ) =
-      ∑ k in F.biUnion E,
-        finiteGeneralMixedOutcomeProbability M k ρ := by
+      (Matrix.trace
+        (ρ.matrix * (∑ a in G, ∑ k in E a, M.effects k))).re := by
   classical
-  rw [Finset.sum_biUnion hdisj]
-
+  have hdisjG : ∀ a ∈ G, ∀ b ∈ G, a ≠ b → Disjoint (E a) (E b) := by
+    intro a ha b hb hab
+    exact hdisj a (hsubset ha) b (hsubset hb) hab
+  calc
+    (∑ a in G, ∑ k in E a,
+        finiteGeneralMixedOutcomeProbability M k ρ) =
+        ∑ k in G.biUnion E, finiteGeneralMixedOutcomeProbability M k ρ := by
+          exact (finiteGeneralMixedOutcomeProbability_finite_disjoint_union
+            M G E ρ hdisjG).symm
+    _ = (Matrix.trace
+        (ρ.matrix * (∑ k in G.biUnion E, M.effects k))).re :=
+          finiteGeneralMixedOutcomeProbability_sum_eq_effectTrace M ρ
+            (G.biUnion E)
+    _ = (Matrix.trace
+        (ρ.matrix * (∑ a in G, ∑ k in E a, M.effects k))).re := by
+          rw [← finiteGeneralPOVM_finite_subpartition_effect_sum
+            M F G E hdisj hsubset]
 
 end CRPCRD
