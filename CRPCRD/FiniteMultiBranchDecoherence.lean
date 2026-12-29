@@ -136,4 +136,27 @@ theorem finiteMultiBranchReducedEntry_conj_symm
     finiteMultiBranchCorrelatedAmplitude, star_sum, star_mul,
     mul_comm]
 
+
+
+/-- Exact finite decoherence criterion for two populated branches:
+their reduced off-diagonal entry vanishes exactly when the apparatus
+records are orthogonal. The nonzero branch-amplitude assumptions are
+necessary, since an empty branch has no coherence regardless of the
+apparatus overlap. -/
+theorem finiteMultiBranchReducedEntry_eq_zero_iff_overlap_eq_zero
+    {K E : Type*} [Fintype E]
+    (c : K → ℂ) (A : K → E → ℂ) (k l : K)
+    (hck : c k ≠ 0) (hcl : c l ≠ 0) :
+    finiteMultiBranchReducedEntry c A k l = 0 ↔
+      finiteMultiBranchApparatusOverlap A k l = 0 := by
+  rw [finiteMultiBranchReducedEntry_factor]
+  constructor
+  · intro h
+    have hcoef : c k * star (c l) ≠ 0 :=
+      mul_ne_zero hck (star_ne_zero.mpr hcl)
+    exact (mul_eq_zero.mp h).resolve_left hcoef
+  · intro h
+    rw [h]
+    ring
+
 end CRPCRD
