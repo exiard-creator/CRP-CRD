@@ -231,6 +231,39 @@ theorem finiteModeHeatEvolution_semigroup
       congr 1
       ring
 
+/--
+The finite diagonal heat-evolution map is bijective for every real
+time, including negative time. Its inverse is the evolution at the
+opposite time, by the additive-time semigroup law.
+
+**Assumptions:** a finite coordinate type, arbitrary real damping,
+arbitrary real spectral values, and arbitrary real time. No
+nonnegativity, nonzero-mode, or normalization assumption is required.
+-/
+theorem finiteModeHeatEvolution_bijective
+    {n : ℕ} (κ t : ℝ) (eigenvalue : Fin n → ℝ) :
+    Function.Bijective
+      (fun f : Fin n → ℝ =>
+        finiteModeHeatEvolution κ t eigenvalue f) := by
+  have hzero : ∀ u : Fin n → ℝ,
+      finiteModeHeatEvolution κ 0 eigenvalue u = u := by
+    intro u
+    funext i
+    simp [finiteModeHeatEvolution]
+  constructor
+  · intro f g hfg
+    have hcancel :=
+      congrArg
+        (fun u : Fin n → ℝ =>
+          finiteModeHeatEvolution κ (-t) eigenvalue u) hfg
+    rw [finiteModeHeatEvolution_semigroup,
+      finiteModeHeatEvolution_semigroup] at hcancel
+    simpa [hzero] using hcancel
+  · intro g
+    refine ⟨finiteModeHeatEvolution κ (-t) eigenvalue g, ?_⟩
+    rw [finiteModeHeatEvolution_semigroup]
+    simpa [hzero]
+
 /-- A selected finite spectral sector, represented by a coordinate
 projection. -/
 def finiteModeCutoff {n : ℕ}
