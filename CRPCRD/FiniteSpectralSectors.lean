@@ -2449,8 +2449,8 @@ theorem finiteModeCoupling_commutes_heatEvolution_at_nonzero_time_iff_block_diag
     have hcoord := congrFun (hcomm e) i
     simp [finiteModeHeatEvolution, finiteModeCoupling, e] at hcoord
     have hexp :
-        Real.exp (-κ * t * eigenvalue i) ≠
-          Real.exp (-κ * t * eigenvalue j) := by
+        Real.exp (-(κ * t * eigenvalue i)) ≠
+          Real.exp (-(κ * t * eigenvalue j)) := by
       intro he
       have hargs := Real.exp_injective he
       have hscalar :
@@ -2461,8 +2461,8 @@ theorem finiteModeCoupling_commutes_heatEvolution_at_nonzero_time_iff_block_diag
         linarith
       exact hij heq
     have hmul :
-        (Real.exp (-κ * t * eigenvalue i) -
-          Real.exp (-κ * t * eigenvalue j)) * V i j = 0 := by
+        (Real.exp (-(κ * t * eigenvalue i)) -
+          Real.exp (-(κ * t * eigenvalue j))) * V i j = 0 := by
       nlinarith [hcoord]
     exact (mul_eq_zero.mp hmul).resolve_left
       (sub_ne_zero.mpr hexp)
