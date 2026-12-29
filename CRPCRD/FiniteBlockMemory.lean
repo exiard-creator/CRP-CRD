@@ -850,7 +850,7 @@ theorem finiteNonautonomousVectorResolvedMemory_split_at_horizon
     (B : ℕ → Matrix (Fin r) (Fin s) ℝ)
     (y : ℕ → Fin s → ℝ) (N L : ℕ) :
     finiteNonautonomousVectorResolvedMemory A B y (N + L) =
-      (finiteNonautonomousResolvedPropagator A N L).mulVec
+      (finiteNonautonomousResolvedPropagator A (N - 1) L).mulVec
           (finiteNonautonomousVectorResolvedMemory A B y N) +
         ∑ j ∈ Finset.range L,
           (finiteNonautonomousResolvedPropagator A (N + j)
@@ -905,16 +905,16 @@ theorem finiteNonautonomousVectorResolvedMemory_split_at_horizon
       rw [hsum, Finset.sum_range_succ]
       have hpropOld :
           (A (N + L)).mulVec
-              ((finiteNonautonomousResolvedPropagator A N L).mulVec
+              ((finiteNonautonomousResolvedPropagator A (N - 1) L).mulVec
                 (finiteNonautonomousVectorResolvedMemory A B y N)) =
-            (finiteNonautonomousResolvedPropagator A N (L + 1)).mulVec
+            (finiteNonautonomousResolvedPropagator A (N - 1) (L + 1)).mulVec
               (finiteNonautonomousVectorResolvedMemory A B y N) := by
         rw [Matrix.mulVec_mulVec]
-        change (A (N + L) *
-            finiteNonautonomousResolvedPropagator A N L).mulVec _ = _
-        have htime : N + L = N + L := rfl
-        rw [← htime]
-        simp only [finiteNonautonomousResolvedPropagator]
+        by_cases hN : N = 0
+        · subst N
+          simp [finiteNonautonomousVectorResolvedMemory]
+        · have htime : (N - 1) + L + 1 = N + L := by omega
+          rw [finiteNonautonomousResolvedPropagator, htime]
       rw [hpropOld]
       have hlast :
           (finiteNonautonomousResolvedPropagator A (N + L)
