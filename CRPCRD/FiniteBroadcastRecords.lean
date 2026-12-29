@@ -200,4 +200,35 @@ theorem finiteBroadcastReducedCoherence_diagonal_eq
   simp [finiteBroadcastReducedCoherence,
     finiteFragmentOverlapProduct_self_eq_one overlap k hnorm]
 
+
+/--
+Exact finite-fragment decoherence criterion for two populated
+branches: their reduced coherence vanishes if and only if at least
+one discarded fragment has orthogonal records for those branches.
+The nonzero-amplitude assumptions exclude the trivial vanishing caused
+by an unpopulated branch; no orthogonality is required of the other
+fragments.
+-/
+theorem finiteBroadcastReducedCoherence_eq_zero_iff_some_fragment_orthogonal
+    {K R : ℕ} (c : Fin K → ℂ)
+    (overlap : Fin R → Fin K → Fin K → ℂ)
+    (k l : Fin K) (hck : c k ≠ 0) (hcl : c l ≠ 0) :
+    finiteBroadcastReducedCoherence c overlap k l = 0 ↔
+      ∃ r, overlap r l k = 0 := by
+  rw [finiteBroadcastReducedCoherence]
+  constructor
+  · intro h
+    have hcoef : c k * star (c l) ≠ 0 :=
+      mul_ne_zero hck (star_ne_zero.mpr hcl)
+    have hprod : finiteFragmentOverlapProduct overlap k l = 0 :=
+      (mul_eq_zero.mp h).resolve_left hcoef
+    have hex : ∃ r ∈ (Finset.univ : Finset (Fin R)),
+        overlap r l k = 0 := by
+      exact (Finset.prod_eq_zero_iff).mp hprod
+    rcases hex with ⟨r, hr, horth⟩
+    exact ⟨r, horth⟩
+  · rintro ⟨r, horth⟩
+    exact finiteBroadcastReducedCoherence_eq_zero_of_fragment_orthogonal
+      c overlap k l r horth
+
 end CRPCRD
