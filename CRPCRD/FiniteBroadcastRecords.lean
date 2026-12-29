@@ -202,6 +202,33 @@ theorem finiteBroadcastReducedCoherence_diagonal_eq
 
 
 /--
+The total diagonal trace of the reduced finite-branch coherence
+matrix remains one after discarding any finite family of normalized
+record fragments, provided the initial branch amplitudes are
+normalized.
+
+**Assumptions:** finite branch and fragment types, unit self-overlap
+for every branch in every fragment, and unit total squared amplitude.
+No orthogonality between distinct branch records is required.
+-/
+theorem finiteBroadcastReducedCoherence_totalDiagonalTrace_eq_one
+    {K R : ℕ} (c : Fin K → ℂ)
+    (overlap : Fin R → Fin K → Fin K → ℂ)
+    (hnorm : ∑ k, Complex.normSq (c k) = 1)
+    (hself : ∀ r k, overlap r k k = 1) :
+    ∑ k, (finiteBroadcastReducedCoherence c overlap k k).re = 1 := by
+  calc
+    ∑ k, (finiteBroadcastReducedCoherence c overlap k k).re =
+        ∑ k, finiteBroadcastBranchPopulation c k := by
+      apply Finset.sum_congr rfl
+      intro k hk
+      rw [finiteBroadcastReducedCoherence_diagonal_eq
+        c overlap k (fun r => hself r k)]
+      simp [finiteBroadcastBranchPopulation, Complex.mul_conj]
+    _ = 1 := finiteBroadcastBranchPopulation_sum c hnorm
+
+
+/--
 Exact finite-fragment decoherence criterion for two populated
 branches: their reduced coherence vanishes if and only if at least
 one discarded fragment has orthogonal records for those branches.
