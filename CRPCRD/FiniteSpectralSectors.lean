@@ -517,6 +517,55 @@ theorem finiteModeRetainedEnergy_heat_antitone
   · simp [hP]
 
 
+
+/--
+The decrease of the total finite spectral heat energy splits exactly
+into the decreases of the retained and discarded spectral sectors.
+Under nonnegative damping, nonnegative spectral values, and forward
+time ordering, both sector losses are nonnegative.
+
+**Assumptions:** finite coordinate type, a decidable spectral cutoff,
+nonnegative damping and eigenvalues, and t₁ ≤ t₂. No spectral gap,
+symmetry, or nonzero-mode assumption is required.
+-/
+theorem finiteModeHeatEnergy_loss_eq_retained_add_discarded
+    {n : ℕ} (κ t₁ t₂ : ℝ) (eigenvalue f : Fin n → ℝ)
+    (P : Fin n → Prop) [DecidablePred P]
+    (hκ : 0 ≤ κ) (heigenvalue : ∀ i, 0 ≤ eigenvalue i)
+    (ht : t₁ ≤ t₂) :
+    finiteModeDirichletEnergy eigenvalue
+        (finiteModeHeatEvolution κ t₁ eigenvalue f) -
+      finiteModeDirichletEnergy eigenvalue
+        (finiteModeHeatEvolution κ t₂ eigenvalue f) =
+      (finiteModeRetainedEnergy eigenvalue
+          (finiteModeHeatEvolution κ t₁ eigenvalue f) P -
+        finiteModeRetainedEnergy eigenvalue
+          (finiteModeHeatEvolution κ t₂ eigenvalue f) P) +
+      (finiteModeDiscardedTailEnergy eigenvalue
+          (finiteModeHeatEvolution κ t₁ eigenvalue f) P -
+        finiteModeDiscardedTailEnergy eigenvalue
+          (finiteModeHeatEvolution κ t₂ eigenvalue f) P) ∧
+    0 ≤ finiteModeRetainedEnergy eigenvalue
+          (finiteModeHeatEvolution κ t₁ eigenvalue f) P -
+        finiteModeRetainedEnergy eigenvalue
+          (finiteModeHeatEvolution κ t₂ eigenvalue f) P ∧
+    0 ≤ finiteModeDiscardedTailEnergy eigenvalue
+          (finiteModeHeatEvolution κ t₁ eigenvalue f) P -
+        finiteModeDiscardedTailEnergy eigenvalue
+          (finiteModeHeatEvolution κ t₂ eigenvalue f) P := by
+  have hsplit₁ := finiteModeDirichletEnergy_eq_retained_add_tail
+    eigenvalue (finiteModeHeatEvolution κ t₁ eigenvalue f) P
+  have hsplit₂ := finiteModeDirichletEnergy_eq_retained_add_tail
+    eigenvalue (finiteModeHeatEvolution κ t₂ eigenvalue f) P
+  have hretained := finiteModeRetainedEnergy_heat_antitone
+    κ t₁ t₂ eigenvalue f P hκ heigenvalue ht
+  have hdiscarded := finiteModeDiscardedTailEnergy_heat_antitone
+    κ t₁ t₂ eigenvalue f P hκ heigenvalue ht
+  refine ⟨?_, sub_nonneg.mpr hretained, sub_nonneg.mpr hdiscarded⟩
+  linarith
+
+
+
 /-- A uniform spectral gap on the discarded modes gives an
 exponential bound on the entire discarded energy tail. The estimate
 is finite-dimensional and assumes nonnegative time, damping, and
