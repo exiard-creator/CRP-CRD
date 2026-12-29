@@ -326,7 +326,7 @@ theorem finiteHolonomyFeedback_two_coupling_product
       Complex.I * (((τ * (-η * d + coupling₁ * r) : ℝ) : ℂ)) +
         Complex.I * (((τ * (-η * d + coupling₂ * r) : ℝ) : ℂ)) =
       Complex.I *
-        (((τ * (-2 * η * d + (coupling₁ + coupling₂) * r) : ℝ) : ℂ) := by
+        (((τ * (-2 * η * d + (coupling₁ + coupling₂) * r) : ℝ) : ℂ)) := by
     push_cast
     ring
   calc
