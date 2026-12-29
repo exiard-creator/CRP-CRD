@@ -332,6 +332,66 @@ theorem finiteBroadcastReducedCoherence_norm_le_amplitude_product
 
 
 
+
+/--
+Exact saturation criterion for the finite-fragment coherence
+contraction bound. Equality holds precisely when one of the two
+branches is unpopulated, or the product of all record overlaps has
+unit magnitude. Under the per-fragment contraction assumptions, this
+identifies exactly when discarding the fragments causes no reduction
+in the magnitude of that branch coherence.
+
+**Assumptions:** finite branch and fragment types, nonzero or zero
+branch amplitudes as allowed by the stated alternatives, and
+per-fragment overlap norm at most one.
+-/
+theorem finiteBroadcastReducedCoherence_norm_eq_amplitude_product_iff
+    {K R : ℕ} (c : Fin K → ℂ)
+    (overlap : Fin R → Fin K → Fin K → ℂ)
+    (k l : Fin K)
+    (hcontract : ∀ r, ‖overlap r l k‖ ≤ 1) :
+    ‖finiteBroadcastReducedCoherence c overlap k l‖ =
+        ‖c k‖ * ‖c l‖ ↔
+      c k = 0 ∨ c l = 0 ∨
+        ‖finiteFragmentOverlapProduct overlap k l‖ = 1 := by
+  have hnorm :
+      ‖finiteBroadcastReducedCoherence c overlap k l‖ =
+        (‖c k‖ * ‖c l‖) *
+          ‖finiteFragmentOverlapProduct overlap k l‖ := by
+    simp [finiteBroadcastReducedCoherence, norm_mul, mul_assoc]
+  have hproduct :
+      ‖finiteFragmentOverlapProduct overlap k l‖ ≤ 1 := by
+    unfold finiteFragmentOverlapProduct
+    calc
+      ‖∏ r : Fin R, overlap r l k‖ =
+          ∏ r : Fin R, ‖overlap r l k‖ := by simp
+      _ ≤ 1 := by
+        apply Finset.prod_le_one
+        · intro r hr
+          exact norm_nonneg _
+        · intro r hr
+          exact hcontract r
+  constructor
+  · intro heq
+    rw [hnorm] at heq
+    by_cases hck : c k = 0
+    · exact Or.inl hck
+    · by_cases hcl : c l = 0
+      · exact Or.inr (Or.inl hcl)
+      · right
+        right
+        have hcoeff : ‖c k‖ * ‖c l‖ ≠ 0 :=
+          mul_ne_zero (norm_ne_zero_iff.mpr hck)
+            (norm_ne_zero_iff.mpr hcl)
+        exact (mul_left_cancel₀ hcoeff) (by simpa using heq)
+  · rintro (hck | hcl | hproduct_eq)
+    · simp [hck]
+    · simp [hcl]
+    · rw [hnorm, hproduct_eq]
+      simp
+
+
+
 /--
 Aggregate coherence bound for a finite family of broadcast branches:
 the sum of the magnitudes of all reduced matrix entries is bounded
