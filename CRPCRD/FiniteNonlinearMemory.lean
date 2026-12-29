@@ -766,6 +766,7 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_split_at_horizon
             finiteNonlinearUnresolvedPropagator r N (L + 1) *
               finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ N := by
         rw [finiteNonlinearUnresolvedPropagator_succ]
+        ring
       rw [hmain]
       have hlast :
           finiteNonlinearUnresolvedPropagator r
