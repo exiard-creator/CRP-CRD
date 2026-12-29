@@ -21584,4 +21584,17 @@ Added `finiteGeneralEventSelectiveMatrix_finite_partition_trace_conservation_arb
 
 **Duplicate and placement check:** exact-name inspection found exactly one declaration. The theorem is placed inside `namespace CRPCRD`, immediately after the arbitrary-matrix finite-partition selective-output completeness theorem it uses and before the finite-partition effect-completeness theorem. It is outside proof blocks and doc-comment gaps. The proof applies trace linearity to the partitioned operator identity and then the normalized-POVM trace identity. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main` in source commit `3936a100584288683dbc06b3f1a87a29d6c9e3c1`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `0971362`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the finite-partition trace-conservation identity. No `error/error.md` changes and no GitHub Actions were used. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般 POVM の有限非交差部分分割と残余イベントに対する任意行列トレース保存則 (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_finite_disjoint_subpartition_trace_conservation_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It proves exact trace conservation when a finite pairwise-disjoint family of selected outcome events is not required to cover the outcome space: the traces of all selected cell outputs plus the residual complement output equal the input trace.
+
+**Assumptions:** finite coordinate and outcome types; a normalized finite general POVM with positive effects; a finite index family of pairwise-disjoint outcome events; and an arbitrary complex input matrix. No coverage, positivity, Hermiticity, trace-one normalization, commutativity, invertibility, full-rank, or nonzero-cell-probability assumption is imposed.
+
+**Duplicate and placement check:** exact-name search found no prior declaration. The theorem is placed inside `namespace CRPCRD`, immediately after the existing finite disjoint-subpartition reconstruction theorem it uses, before the namespace closes, and outside proof blocks and doc-comment gaps. Its proof takes traces of the arbitrary-matrix reconstruction identity, then applies the normalized-POVM trace identity. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
