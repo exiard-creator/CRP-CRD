@@ -9989,7 +9989,8 @@ theorem finiteGeneralMixedOutcomeProbability_two_stage_finite_event_chain_rule
         (finiteGeneralPOVMKraus N l)ᴴ
   have hscale :
       (pS : ℂ) • ρS.matrix = B := by
-    simpa [ρS, pS, B, finiteGeneralEventSelectiveMatrix] using
+    simpa [ρS, pS, B, finiteGeneralEventSelectiveMatrix,
+      finiteGeneralSelectiveMatrix] using
       (finiteGeneralEventConditionalDensity_scaled N S ρ hpS)
   have hmatrix :
       (pS : ℂ) • finiteGeneralEventSelectiveMatrix M T ρS =
