@@ -1,3 +1,15 @@
+## 有限一般 POVM の14段階有限イベント選択出力と Heisenberg 効果のトレース双対性 (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_fourteen_stage_finite_event_effect_trace_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It extends the thirteen-stage arbitrary-matrix finite-event trace-duality identity to fourteen sequential finite general-POVM instruments. The trace of the fourteen-stage selective Kraus output equals the trace pairing of the arbitrary input matrix with the composed fourteen-stage Heisenberg-picture event effect.
+
+**Assumptions:** a finite coordinate type and fourteen finite outcome types; fourteen normalized finite general POVMs with positive effects; arbitrary finite event subsets at all fourteen stages; and an arbitrary complex input matrix. No positivity, Hermiticity, trace normalization, positive event probability, commutativity, invertibility, or full-rank assumption is imposed. All finite-type instances are explicit because the declaration is outside the ambient section.
+
+**Duplicate and placement check:** exact declaration-name inspection found no prior implementation. The theorem is placed after the thirteen-stage trace-duality theorem, inside `namespace CRPCRD`, before the twelve-stage composition theorem, and outside proof blocks and doc-comment gaps. Its proof distributes the fourteenth finite sum through matrix multiplication and trace, then applies trace cyclicity branchwise. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation is pushed to `main` in commit `f701c39d67fae67c09f2d56d3d62dcd316d7bd25`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限一般 POVM の14段階有限イベント Kraus 合成則 (2026-12-29)
 
 Added `finiteGeneralSelectiveMatrix_fourteen_stage_finite_event_compose` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It extends the thirteen-stage finite-event selective Kraus composition identity to fourteen sequential finite general-POVM instruments. The ordered fourteen-stage Kraus sum over arbitrary finite event subsets equals the nested composition of the fourteen coarse-grained selective instrument maps, preserving chronological operator order.
@@ -6,7 +18,7 @@ Added `finiteGeneralSelectiveMatrix_fourteen_stage_finite_event_compose` to `CRP
 
 **Duplicate and placement check:** exact declaration-name inspection found no prior implementation. The theorem is placed immediately after the thirteen-stage finite-event composition theorem, inside `namespace CRPCRD`, before `end CRPCRD`, and outside proof blocks and doc-comment gaps. The proof extends the finite-sum distribution argument by one additional outcome sum and uses the adjoint-of-product identity for the final Kraus branch. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source implementation pushed to `main` in commit `83a51f1a855f2907aeea2c2f1d718f00fdf80716`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `bb09484`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralSelectiveMatrix_fourteen_stage_finite_event_compose`. No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
