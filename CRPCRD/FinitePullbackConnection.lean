@@ -845,6 +845,32 @@ theorem discretePathHolonomy_add_connection
   rw [hsplit, Complex.exp_add]
 
 
+/-- Along every finite path, an affine combination of two real
+edge connections is represented by the product of the scaled phase
+from the first connection and the holonomy of the second. This is the
+finite-path affine character law; no antisymmetry or closedness is needed. -/
+theorem discretePathHolonomy_affine_connection
+    {V : Type*} (r : ℝ) (A B : DiscreteConnection V)
+    (start : V) (vertices : List V) :
+    discretePathHolonomy (fun x y => r * A x y + B x y) start vertices =
+      Complex.exp
+        (Complex.I * ((r * discretePathIntegral A start vertices : ℝ) : ℂ)) *
+        discretePathHolonomy B start vertices := by
+  unfold discretePathHolonomy
+  rw [discretePathIntegral_add_connection,
+    discretePathIntegral_smul_connection]
+  have hphase :
+      Complex.I *
+          ((r * discretePathIntegral A start vertices +
+            discretePathIntegral B start vertices : ℝ) : ℂ) =
+        Complex.I *
+            ((r * discretePathIntegral A start vertices : ℝ) : ℂ) +
+          Complex.I * (discretePathIntegral B start vertices : ℂ) := by
+    push_cast
+    ring
+  rw [hphase, Complex.exp_add]
+
+
 /-- The oriented four-face U(1) boundary product of a tetrahedron
 is invariant under an arbitrary exact vertex gauge transformation.
 Each face path is closed, so no antisymmetry assumption on the
