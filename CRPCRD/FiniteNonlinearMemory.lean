@@ -689,4 +689,104 @@ theorem finiteNonlinearUnresolved_varying_coefficients_error_bound_explicit
   simpa using hbound.trans_eq hexplicit
 
 
+
+/-- Horizon-splitting law for the nonautonomous finite nonlinear
+error envelope. The discrepancy accumulated before the split is
+transported by the full suffix propagator; each later input error is
+weighted only by the propagator from its own arrival step to the
+horizon. This is an exact composition law, not merely an upper bound.
+
+**Assumptions:** arbitrary real coefficient, gain, and nonnegative
+input-envelope sequences r, c, and δ; an arbitrary real initial
+error bound D₀; and natural split time N and interval length L.
+No contraction or time-independence assumption is imposed. -/
+theorem finiteNonlinearUnresolvedErrorEnvelope_split_at_horizon
+    (r c δ : ℕ → ℝ) (D₀ : ℝ) (N L : ℕ) :
+    finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ (N + L) =
+      finiteNonlinearUnresolvedPropagator r N L *
+          finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ N +
+        ∑ j ∈ Finset.range L,
+          c (N + j) * δ (N + j) *
+            finiteNonlinearUnresolvedPropagator r (N + j + 1)
+              (L - 1 - j) := by
+  induction L with
+  | zero =>
+      simp [finiteNonlinearUnresolvedErrorEnvelope,
+        finiteNonlinearUnresolvedPropagator]
+  | succ L ih =>
+      have htime : N + (L + 1) = (N + L) + 1 := by omega
+      rw [htime, finiteNonlinearUnresolvedErrorEnvelope, ih, mul_add]
+      have hdist :
+          r (N + L) *
+              (∑ j ∈ Finset.range L,
+                c (N + j) * δ (N + j) *
+                  finiteNonlinearUnresolvedPropagator r
+                    (N + j + 1) (L - 1 - j)) =
+            ∑ j ∈ Finset.range L,
+              r (N + L) *
+                (c (N + j) * δ (N + j) *
+                  finiteNonlinearUnresolvedPropagator r
+                    (N + j + 1) (L - 1 - j)) := by
+        rw [Finset.mul_sum]
+      rw [hdist]
+      have hsum :
+          (∑ j ∈ Finset.range L,
+              r (N + L) *
+                (c (N + j) * δ (N + j) *
+                  finiteNonlinearUnresolvedPropagator r
+                    (N + j + 1) (L - 1 - j))) =
+            ∑ j ∈ Finset.range L,
+              c (N + j) * δ (N + j) *
+                finiteNonlinearUnresolvedPropagator r
+                  (N + j + 1) (L - j) := by
+        apply Finset.sum_congr rfl
+        intro j hj
+        have hjlt : j < L := Finset.mem_range.mp hj
+        have hexp : L - j = (L - 1 - j) + 1 := by omega
+        have htime' : N + j + 1 + (L - 1 - j) = N + L := by omega
+        calc
+          r (N + L) *
+              (c (N + j) * δ (N + j) *
+                finiteNonlinearUnresolvedPropagator r
+                  (N + j + 1) (L - 1 - j)) =
+            c (N + j) * δ (N + j) *
+              (r (N + L) *
+                finiteNonlinearUnresolvedPropagator r
+                  (N + j + 1) (L - 1 - j)) := by ring
+          _ = c (N + j) * δ (N + j) *
+                finiteNonlinearUnresolvedPropagator r
+                  (N + j + 1) (L - j) := by
+            rw [hexp, finiteNonlinearUnresolvedPropagator_succ,
+              htime']
+      rw [hsum, Finset.sum_range_succ]
+      have hmain :
+          r (N + L) *
+              (finiteNonlinearUnresolvedPropagator r N L *
+                finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ N) =
+            finiteNonlinearUnresolvedPropagator r N (L + 1) *
+              finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ N := by
+        rw [finiteNonlinearUnresolvedPropagator_succ]
+      rw [hmain]
+      have hlast :
+          finiteNonlinearUnresolvedPropagator r
+              (N + L + 1) ((L + 1) - 1 - L) = 1 := by
+        have hzero : (L + 1) - 1 - L = 0 := by omega
+        rw [hzero]
+        rfl
+      rw [hlast]
+      have hsum2 :
+          (∑ j ∈ Finset.range L,
+              c (N + j) * δ (N + j) *
+                finiteNonlinearUnresolvedPropagator r
+                  (N + j + 1) (L - j)) =
+            ∑ j ∈ Finset.range L,
+              c (N + j) * δ (N + j) *
+                finiteNonlinearUnresolvedPropagator r
+                  (N + j + 1) ((L + 1) - 1 - j) := by
+        apply Finset.sum_congr rfl
+        intro j hj
+        congr 2
+      rw [hsum2]
+      ring
+
 end CRPCRD.Omnidirectional
