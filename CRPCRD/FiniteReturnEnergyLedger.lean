@@ -182,6 +182,31 @@ theorem finiteLedger_rotation_unweighted_rate_zero (z : ℝ × ℝ) :
   ring
 
 
+/-- Exact finite criterion for nonpositive resolved return work.
+Under the full orthogonal energy balance, the return work is
+nonpositive exactly when the decrease in unresolved energy is no
+larger than twice the unresolved dissipation weighted by viscosity.
+
+**Assumptions:** finite real resolved and unresolved endpoint states,
+real viscosity and unresolved dissipation, and the stated full-energy
+balance. No sign restriction on viscosity, dissipation, or either
+unresolved energy is required. -/
+theorem finiteResolvedReturnWork_nonpos_iff_unresolved_energy_change
+    {n : ℕ} (x₀ x₁ y₀ y₁ : Fin n → ℝ)
+    (ν Dₓ Dᵧ : ℝ)
+    (hfull :
+      (1 / 2 : ℝ) *
+        (finiteLedgerNormSq x₁ + finiteLedgerNormSq y₁ -
+          finiteLedgerNormSq x₀ - finiteLedgerNormSq y₀) =
+        -ν * (Dₓ + Dᵧ)) :
+    finiteResolvedReturnWork x₀ x₁ ν Dₓ ≤ 0 ↔
+      finiteLedgerNormSq y₀ - finiteLedgerNormSq y₁ ≤
+        2 * ν * Dᵧ := by
+  rw [finiteResolvedReturnWork_eq_unresolved_energy_change
+    x₀ x₁ y₀ y₁ ν Dₓ Dᵧ hfull]
+  constructor <;> intro h <;> nlinarith
+
+
 end
 
 end CRPCRD.Omnidirectional
