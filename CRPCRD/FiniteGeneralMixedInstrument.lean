@@ -12889,9 +12889,9 @@ theorem finiteGeneralMixedOutcomeProbability_intersection_bonferroni_lower_bound
     (M : FiniteGeneralPOVM ι κ)
     (ρ : FiniteGeneralDensityState ι)
     (S T : Finset κ) :
-    1 - (∑ k in S, finiteGeneralMixedOutcomeProbability M k ρ) -
-        (∑ k in T, finiteGeneralMixedOutcomeProbability M k ρ) ≤
-      -(∑ k in S ∩ T, finiteGeneralMixedOutcomeProbability M k ρ) := by
+    (∑ k in S, finiteGeneralMixedOutcomeProbability M k ρ) +
+        (∑ k in T, finiteGeneralMixedOutcomeProbability M k ρ) - 1 ≤
+      ∑ k in S ∩ T, finiteGeneralMixedOutcomeProbability M k ρ := by
   have hUnion :=
     finiteGeneralMixedOutcomeProbability_event_le_one M ρ (S ∪ T)
   have hIE :=
