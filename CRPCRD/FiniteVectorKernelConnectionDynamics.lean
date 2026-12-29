@@ -377,7 +377,8 @@ theorem finiteCoupledVectorKernelConnectionEvolution_density_phase_sum
       simp [finiteCoupledVectorKernelConnectionEvolution,
         finiteUnitaryPhaseConjugation]
   | succ n ih =>
-      simp only [finiteCoupledVectorKernelConnectionEvolution]
+      simp only [finiteCoupledVectorKernelConnectionEvolution,
+        finiteCoupledVectorKernelConnectionStep]
       rw [ih, finiteUnitaryPhaseConjugation_comp]
       congr 1
       simp only [Finset.sum_range_succ]
