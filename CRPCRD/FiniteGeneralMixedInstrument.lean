@@ -12777,4 +12777,63 @@ theorem finiteGeneralMixedOutcomeProbability_sdiff_additivity
     Finset.union_sdiff_of_subset hST
   rw [← Finset.sum_union hdisj, hunion]
 
+
+/-- The Born probability of the union of an arbitrary finite family of
+outcome events is bounded by the sum of the probabilities of the
+individual events. Unlike finite additivity for disjoint subfamilies,
+this union bound permits arbitrary overlaps; outcomes appearing in
+several events are counted only once on the left and with their
+multiplicity on the right.
+
+**Assumptions:** finite coordinate and outcome types; a normalized
+finite general POVM with positive effects; a finite index set and an
+arbitrary event assigned to each index; and a finite density input.
+No pairwise-disjointness, strict positivity of branch probabilities,
+commutativity, invertibility, or full-rank assumption is required. -/
+theorem finiteGeneralMixedOutcomeProbability_finite_family_subadditivity
+    {ι κ α : Type*}
+    [Fintype ι] [DecidableEq ι]
+    [Fintype κ] [DecidableEq κ]
+    [DecidableEq α]
+    (M : FiniteGeneralPOVM ι κ)
+    (ρ : FiniteGeneralDensityState ι)
+    (F : Finset α) (E : α → Finset κ) :
+    (∑ k in F.biUnion E, finiteGeneralMixedOutcomeProbability M k ρ) ≤
+      ∑ a in F, ∑ k in E a,
+        finiteGeneralMixedOutcomeProbability M k ρ := by
+  classical
+  induction F using Finset.induction_on with
+  | empty =>
+      simp
+  | @insert a F ha ih =>
+      have hUnion : (insert a F).biUnion E = (F.biUnion E) ∪ E a := by
+        simp [Finset.biUnion_insert, Finset.union_comm]
+      rw [hUnion, Finset.sum_insert ha]
+      have hinc :=
+        finiteGeneralMixedOutcomeProbability_event_inclusion_exclusion
+          M ρ (F.biUnion E) (E a)
+      have hmono :=
+        finiteGeneralMixedOutcomeProbability_mono
+          M ρ ((F.biUnion E) ∩ E a) (E a) Finset.inter_subset_right
+      calc
+        (∑ k in (F.biUnion E) ∪ E a,
+            finiteGeneralMixedOutcomeProbability M k ρ) ≤
+            (∑ k in F.biUnion E,
+              finiteGeneralMixedOutcomeProbability M k ρ) +
+              (∑ k in E a,
+                finiteGeneralMixedOutcomeProbability M k ρ) := by
+          linarith
+        _ ≤
+            (∑ b in F, ∑ k in E b,
+              finiteGeneralMixedOutcomeProbability M k ρ) +
+              (∑ k in E a,
+                finiteGeneralMixedOutcomeProbability M k ρ) := by
+          exact add_le_add_right ih _
+        _ =
+            (∑ k in E a,
+              finiteGeneralMixedOutcomeProbability M k ρ) +
+              (∑ b in F, ∑ k in E b,
+                finiteGeneralMixedOutcomeProbability M k ρ) := by
+          ac_rfl
+
 end CRPCRD
