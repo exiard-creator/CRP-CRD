@@ -12649,4 +12649,62 @@ theorem finiteGeneralMixedOutcomeProbability_finite_subpartition_effect_trace
           rw [← finiteGeneralPOVM_finite_subpartition_effect_sum
             M F G E hdisj hsubset]
 
+
+/-- For nested finite outcome events, the selective Kraus output of the
+larger event decomposes as the sum of the output for the smaller event
+and the output for the set-theoretic difference. This is the
+operator-valued difference law for coarse-grained instruments and
+holds for arbitrary complex input matrices.
+
+**Assumptions:** finite coordinate and outcome types; a finite general
+POVM with positive effects; finite events S and T with S contained in
+T; and an arbitrary complex input matrix. No positivity,
+Hermiticity, trace normalization, commutativity, invertibility,
+full-rank, or positive-probability assumption is imposed. -/
+theorem finiteGeneralEventSelectiveMatrix_sdiff_decomposition_arbitrary_matrix
+    (M : FiniteGeneralPOVM ι κ)
+    (S T : Finset κ) (A : Matrix ι ι ℂ)
+    (hST : S ⊆ T) :
+    (∑ k in T,
+      finiteGeneralPOVMKraus M k * A *
+        (finiteGeneralPOVMKraus M k)ᴴ) =
+      (∑ k in S,
+        finiteGeneralPOVMKraus M k * A *
+          (finiteGeneralPOVMKraus M k)ᴴ) +
+      (∑ k in T \\ S,
+        finiteGeneralPOVMKraus M k * A *
+          (finiteGeneralPOVMKraus M k)ᴴ) := by
+  classical
+  have hdisj : Disjoint S (T \\ S) := by
+    apply Finset.disjoint_left.mpr
+    intro k hkS hkDiff
+    exact (Finset.mem_sdiff.mp hkDiff).2 hkS
+  have hunion : S ∪ (T \\ S) = T :=
+    Finset.union_sdiff_of_subset hST
+  have hsum :
+      (∑ k in S,
+        finiteGeneralPOVMKraus M k * A *
+          (finiteGeneralPOVMKraus M k)ᴴ) +
+      (∑ k in T \\ S,
+        finiteGeneralPOVMKraus M k * A *
+          (finiteGeneralPOVMKraus M k)ᴴ) =
+        ∑ k in T,
+          finiteGeneralPOVMKraus M k * A *
+            (finiteGeneralPOVMKraus M k)ᴴ := by
+    calc
+      (∑ k in S,
+        finiteGeneralPOVMKraus M k * A *
+          (finiteGeneralPOVMKraus M k)ᴴ) +
+      (∑ k in T \\ S,
+        finiteGeneralPOVMKraus M k * A *
+          (finiteGeneralPOVMKraus M k)ᴴ) =
+        ∑ k in S ∪ (T \\ S),
+          finiteGeneralPOVMKraus M k * A *
+            (finiteGeneralPOVMKraus M k)ᴴ := by
+              rw [Finset.sum_union hdisj]
+      _ = ∑ k in T,
+          finiteGeneralPOVMKraus M k * A *
+            (finiteGeneralPOVMKraus M k)ᴴ := by rw [hunion]
+  exact hsum.symm
+
 end CRPCRD
