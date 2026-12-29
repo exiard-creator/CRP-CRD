@@ -279,6 +279,82 @@ theorem finiteHolonomyFeedback_source_pair_product
         (discretePathHolonomy A₀ start vertices) ^ 2 := by
           rw [hphase]
 
+/-- Product law for two independently chosen returned-source
+couplings on the same closed finite loop. Their source circulations add
+in the exponent, while the common initial holonomy is squared. This
+extends the opposite-coupling cancellation identity without requiring
+the two couplings to be negatives of one another.
+
+**Assumptions:** an arbitrary finite vertex type, discrete connection
+cochains, a finite closed path, real damping and two real source
+couplings. No curvature, positivity, or nonvanishing assumption is
+required. -/
+theorem finiteHolonomyFeedback_two_coupling_product
+    {V : Type*} (A₀ damping returned : DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V) (τ η coupling₁ coupling₂ : ℝ)
+    (hclosed : discretePathEndpoint start vertices = start) :
+    discretePathHolonomy
+        (finiteAffineConnection A₀
+          (finiteHolonomyFeedbackVelocity η coupling₁ damping returned Φ) τ)
+        start vertices *
+      discretePathHolonomy
+        (finiteAffineConnection A₀
+          (finiteHolonomyFeedbackVelocity η coupling₂ damping returned Φ) τ)
+        start vertices =
+      Complex.exp
+        (Complex.I *
+          ((τ *
+            (-2 * η * discretePathIntegral damping start vertices +
+              (coupling₁ + coupling₂) *
+                discretePathIntegral returned start vertices) : ℝ) : ℂ)) *
+        (discretePathHolonomy A₀ start vertices) ^ 2 := by
+  have h₁ := finiteAffineHolonomy_evolution A₀
+    (finiteHolonomyFeedbackVelocity η coupling₁ damping returned Φ)
+    start vertices τ
+  have h₂ := finiteAffineHolonomy_evolution A₀
+    (finiteHolonomyFeedbackVelocity η coupling₂ damping returned Φ)
+    start vertices τ
+  rw [finiteHolonomyFeedback_closed_rate η coupling₁ damping returned Φ
+    start vertices hclosed] at h₁
+  rw [finiteHolonomyFeedback_closed_rate η coupling₂ damping returned Φ
+    start vertices hclosed] at h₂
+  rw [h₁, h₂]
+  let d := discretePathIntegral damping start vertices
+  let r := discretePathIntegral returned start vertices
+  have hphase :
+      Complex.I * (((τ * (-η * d + coupling₁ * r) : ℝ) : ℂ)) +
+        Complex.I * (((τ * (-η * d + coupling₂ * r) : ℝ) : ℂ)) =
+      Complex.I *
+        (((τ * (-2 * η * d + (coupling₁ + coupling₂) * r) : ℝ) : ℂ) := by
+    push_cast
+    ring
+  calc
+    (Complex.exp
+          (Complex.I * (((τ * (-η * d + coupling₁ * r) : ℝ) : ℂ))) *
+        discretePathHolonomy A₀ start vertices) *
+      (Complex.exp
+          (Complex.I * (((τ * (-η * d + coupling₂ * r) : ℝ) : ℂ))) *
+        discretePathHolonomy A₀ start vertices) =
+      (Complex.exp
+          (Complex.I * (((τ * (-η * d + coupling₁ * r) : ℝ) : ℂ))) *
+        Complex.exp
+          (Complex.I * (((τ * (-η * d + coupling₂ * r) : ℝ) : ℂ)))) *
+        (discretePathHolonomy A₀ start vertices) ^ 2 := by
+          ring
+    _ =
+      Complex.exp
+        (Complex.I * (((τ * (-η * d + coupling₁ * r) : ℝ) : ℂ)) +
+          Complex.I * (((τ * (-η * d + coupling₂ * r) : ℝ) : ℂ))) *
+        (discretePathHolonomy A₀ start vertices) ^ 2 := by
+          rw [← Complex.exp_add]
+    _ =
+      Complex.exp
+        (Complex.I *
+          (((τ * (-2 * η * d + (coupling₁ + coupling₂) * r) : ℝ) : ℂ))) *
+        (discretePathHolonomy A₀ start vertices) ^ 2 := by
+          rw [hphase]
+
 /-- In the affine finite model, the closed-loop phase increment is
 independent of the damping coefficient when the initial discrete
 curvature is zero only if the chosen damping cochain itself vanishes.
