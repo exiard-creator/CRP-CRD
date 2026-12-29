@@ -21687,3 +21687,16 @@ Added `finiteGeneralMixedOutcomeProbability_intersection_bonferroni_lower_bound`
 **Duplicate and placement check:** exact-name inspection found no prior declaration. The theorem is placed inside `namespace CRPCRD`, after the existing event inclusion-exclusion and event-probability upper-bound theorems it uses, at the end of the namespace and outside proof blocks/doc-comment gaps. Finite type and decidable-equality instances are explicit because it is outside the ambient section. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限イベント族の共通部分に対するBonferroni下界 (2026-12-29)
+
+Added `finiteGeneralMixedOutcomeProbability_finite_family_intersection_lower_bound` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For any finite family of possibly overlapping outcome events, the probability of their common intersection is at least the sum of the individual event probabilities minus `|F| - 1`. This extends the existing two-event Bonferroni inequality to arbitrary finite families.
+
+**Assumptions:** finite coordinate, outcome, and event-index types; a normalized finite general POVM with positive effects; a finite density input; and an arbitrary finite family of finite outcome events. No pairwise-disjointness, positive-probability, commutativity, invertibility, or full-rank assumption is required. All finite-type instances are explicit.
+
+**Duplicate and placement check:** exact declaration-name search found no prior declaration. The theorem is appended inside `namespace CRPCRD`, after the finite-family union bound, complement law, and two-event Bonferroni theorem used by its proof, outside proof blocks and doc-comment gaps. The proof applies the finite union bound to the complementary events, then uses the finite-event complement identity and finite-sum algebra. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
