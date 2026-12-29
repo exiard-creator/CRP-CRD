@@ -14676,15 +14676,15 @@ theorem finiteGeneralMixedOutcomeWeight_eight_stage_finite_event_nonneg_arbitrar
 
 
 /-- For eight sequential finite general-POVM measurements, enlarging
-the eighth-stage event from `Y` to `Z` decomposes the joint Born
-weight exactly into the contribution from `Y` and that from
+the eighth-stage event from `Z` to `H` decomposes the joint Born
+weight exactly into the contribution from `Z` and that from
 `Z \\ Y`. The identity holds for arbitrary complex input matrices,
 not only positive or normalized states.
 
 **Assumptions:** finite coordinate type and eight finite outcome types;
 eight normalized finite general POVMs with positive effects;
 arbitrary finite events at the first seven stages; nested final events
-`Y ⊆ Z`; and an arbitrary complex input matrix. No positivity,
+`Z ⊆ H`; and an arbitrary complex input matrix. No positivity,
 Hermiticity, trace-one normalization, positive-event-probability,
 commutativity, invertibility, or full-rank assumption is imposed. -/
 theorem finiteGeneralMixedOutcomeWeight_eight_stage_sdiff_additivity_arbitrary_matrix
