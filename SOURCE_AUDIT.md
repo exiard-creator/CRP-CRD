@@ -21437,3 +21437,16 @@ Added `finiteGeneralSelectiveMatrix_twelve_stage_finite_event_compose` to `CRPCR
 **Duplicate and placement check:** exact declaration-name inspection found no prior declaration. The theorem is placed inside `namespace CRPCRD`, after the existing twelve-stage trace-duality theorem and all referenced declarations, outside proof blocks and doc-comment gaps. Its proof distributes the twelve finite matrix sums stage by stage and uses the adjoint-of-product identity at the terminal branch. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** implementation is pushed to `main` at `3b1b4e32a18a29a12ac1673c2836aa6a72c39c8a`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般POVMの13段階有限イベント選択的計測合成則 (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_thirteen_stage_finite_event_compose` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It extends the twelve-stage finite-event selective Kraus composition identity to thirteen sequential finite general-POVM instruments. The ordered thirteen-stage Kraus sum over arbitrary finite event subsets equals the nested composition of the thirteen coarse-grained selective instrument maps, preserving chronological operator order.
+
+**Assumptions:** a finite coordinate type and thirteen finite outcome types; thirteen normalized finite general POVMs with positive effects; arbitrary finite event subsets at all thirteen stages; and an arbitrary complex input matrix. No positivity, Hermiticity, trace normalization, positive event probability, commutativity, invertibility, or full-rank assumption is imposed. All finite-type instances are explicit in the declaration.
+
+**Duplicate and placement check:** exact declaration-name inspection found no prior implementation. The theorem is placed immediately after the twelve-stage finite-event composition theorem, inside `namespace CRPCRD`, outside proof blocks and doc-comment gaps. Its proof extends the finite-sum distribution argument by one additional outcome sum and uses the adjoint-of-product identity for the final Kraus branch. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation commit `5580b55fe571978442e2ab800bd2b29d2bbf468f` is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
