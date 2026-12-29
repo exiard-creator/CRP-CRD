@@ -6,7 +6,7 @@ Added `finiteGeneralSelectiveMatrix_twelve_stage_finite_event_effect_trace_arbit
 
 **Duplicate and placement check:** exact declaration-name search found no prior declaration. The proof extends the verified eleven-stage identity by distributing the twelfth finite sum through matrix multiplication and trace, then applying cyclicity of trace branchwise. The theorem is placed after the eleven-stage trace-duality theorem, inside `namespace CRPCRD`, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `d840647`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralSelectiveMatrix_twelve_stage_finite_event_effect_trace_arbitrary_matrix`. No `error/error.md` changes and no GitHub Actions were used.
 
 ---
 
@@ -21424,3 +21424,16 @@ Added `finiteGeneralSelectiveMatrix_eleven_stage_finite_event_effect_trace_arbit
 **Duplicate and placement check:** exact declaration-name inspection found no prior declaration. The theorem is placed inside `namespace CRPCRD`, after the ten-stage trace-duality theorem it extends and after all referenced declarations, outside proof blocks and doc-comment gaps. The proof distributes all eleven finite sums and applies cyclicity of trace to each terminal branch. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 有限一般POVMの12段階有限イベント選択的計測合成則 (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_twelve_stage_finite_event_compose` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It extends the eleven-stage finite-event composition identity to twelve sequential finite general-POVM instruments. Summing the ordered twelve-stage Kraus branches over arbitrary finite event subsets equals the nested composition of the twelve coarse-grained selective instrument maps, preserving chronological operator order.
+
+**Assumptions:** a finite coordinate type and twelve finite outcome types; twelve normalized finite general POVMs with positive effects; arbitrary finite event subsets at all twelve stages; and an arbitrary complex input matrix. No positivity, Hermiticity, trace normalization, positive event probability, commutativity, invertibility, or full-rank assumption is imposed. All finite-type instances are explicit because the theorem is outside the ambient section.
+
+**Duplicate and placement check:** exact declaration-name inspection found no prior declaration. The theorem is placed inside `namespace CRPCRD`, after the existing twelve-stage trace-duality theorem and all referenced declarations, outside proof blocks and doc-comment gaps. Its proof distributes the twelve finite matrix sums stage by stage and uses the adjoint-of-product identity at the terminal branch. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main` at `3b1b4e32a18a29a12ac1673c2836aa6a72c39c8a`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
