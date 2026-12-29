@@ -12601,4 +12601,33 @@ theorem finiteGeneralSelectiveMatrix_finite_disjoint_subpartition_trace_conserva
                 (M := M) (S := Finset.univ) (A := A),
               M.normalized, Matrix.mul_one]
 
+
+/-- Born probabilities are finitely additive over a finite family of
+pairwise-disjoint selected outcome events: summing the probabilities
+of the indexed cells equals the probability of their union. The
+selected family need not cover the outcome space.
+
+**Assumptions:** finite coordinate and outcome types; a normalized
+finite general POVM with positive effects; a finite density input;
+a finite index family of outcome events; and pairwise disjointness
+of distinct indexed events. No coverage, commutativity, invertibility,
+full-rank, or positive-cell-probability assumption is imposed. -/
+theorem finiteGeneralMixedOutcomeProbability_finite_disjoint_subpartition_additivity
+    {ι κ α : Type*}
+    [Fintype ι] [DecidableEq ι]
+    [Fintype κ] [DecidableEq κ]
+    [DecidableEq α]
+    (M : FiniteGeneralPOVM ι κ)
+    (ρ : FiniteGeneralDensityState ι)
+    (F : Finset α)
+    (E : α → Finset κ)
+    (hdisj : ∀ a ∈ F, ∀ b ∈ F, a ≠ b → Disjoint (E a) (E b)) :
+    (∑ a in F, ∑ k in E a,
+      finiteGeneralMixedOutcomeProbability M k ρ) =
+      ∑ k in F.biUnion E,
+        finiteGeneralMixedOutcomeProbability M k ρ := by
+  classical
+  rw [Finset.sum_biUnion hdisj]
+
+
 end CRPCRD
