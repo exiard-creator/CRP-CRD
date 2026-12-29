@@ -14,7 +14,7 @@
 |---|---|---|---|---|---|
 | 全方向 2.2 | FiniteAngularHodgeDegree.lean / indexed_two_form_same_type_iff_three | 有限版 | n≥2、方向添字付き2形式、物理次元 | 一部 | Hodge作用素の構成ではなく次数計算 |
 | 全方向 3.1 | PairExchange.lean / pairExchange_square, pairExchange_normSq, pairRotation_compose, pairExchangeFlow_inverse（未検証） | 有限版 | 実2成分、交換作用素、実時間パラメータ | 一部 | ℝ²の座標モデルにおける回転合成・一パラメータ発展に加え、任意の実角速度・時刻・初期値について負時間発展が正時間発展の左右両側逆写像となる有限群則を形式化。半角リフトの選択までは含まない |
-| 全方向 3.2 | TwoTurnReturn.lean / halfAngleLift_two_pi, halfAngleLift_four_pi, ordinary_and_frame_two_turn_distinction | 有限版 | 2成分複素スピノル、半角作用 | 一部 | SU(2)→SO(3)の位相的二重被覆・束構成は未形式化 |
+| 全方向 3.2 | TwoTurnReturn.lean / halfAngleLift_two_pi, halfAngleLift_four_pi, ordinary_and_frame_two_turn_distinction, halfAngleLift_inverse（未検証） | 有限版 | 2成分複素スピノル、半角作用、実線形複素構造 | 一部 | SU(2)→SO(3)の位相的二重被覆・束構成は未形式化。有限スピノル上では、J²＝−Iを満たす実線形複素構造のもとで、任意の実物理角に対する負角作用が正角作用の左右両側逆写像となることを形式化 |
 | 全方向 3.3 | TwoTurnReturn.lean / halfAngleLift_four_pi | 有限版 | 2成分複素スピノル、半角作用 | 一部 | spin束からの導出・基本群の持ち上げは未形式化 |
 | 全方向 3.4 | TwoTurnReturn.lean / spinorReferenceIntensityAt_two_pi_ne_four_pi_iff_pairing_ne_zero, spinorReferenceIntensityAt_two_turn_return | 有限版 | 参照スピノルと交差項 | 証明済み | 有限スピノル強度モデルに限定 |
 | 全方向 4.2 | FiniteComplexPureKernel.lean / finiteComplexPureKernel_positive, finiteComplexPureKernel_quadratic_eq_normSq, finiteComplexPureKernel_trace_eq_normSq_sum（未検証）, finiteComplexPureKernel_commonScalar_trace_scale（未検証） | 有限版 | 有限添字、複素特徴ベクトル | 一部 | rank-one pure kernelの正値性・二次形式表示に加え、無正規化の任意有限複素特徴ベクトルについて有限トレースが特徴ベクトルの二乗ノルム総和に一致する厳密公式を形式化。共通複素スカラー倍によるトレースの二乗絶対値スケーリング則も形式化。一般正値核・連続積分作用素は別 |
