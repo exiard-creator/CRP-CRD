@@ -12838,4 +12838,37 @@ theorem finiteGeneralMixedOutcomeProbability_finite_family_subadditivity
                 finiteGeneralMixedOutcomeProbability M k ρ) := by
           ac_rfl
 
+
+
+/-- The probability that none of a finite family of outcome events
+occurs is bounded below by one minus the sum of the individual event
+probabilities. This is the finite union-bound guarantee for the
+complement event and remains valid when the events overlap.
+
+**Assumptions:** finite coordinate, outcome, and event-index types;
+a normalized finite general POVM with positive effects; a finite
+density input; and an arbitrary finite family of finite outcome
+events. No pairwise-disjointness, positive-probability,
+commutativity, invertibility, or full-rank assumption is required. -/
+theorem finiteGeneralMixedOutcomeProbability_finite_family_complement_lower_bound
+    {ι κ α : Type*}
+    [Fintype ι] [DecidableEq ι]
+    [Fintype κ] [DecidableEq κ]
+    [DecidableEq α]
+    (M : FiniteGeneralPOVM ι κ)
+    (ρ : FiniteGeneralDensityState ι)
+    (F : Finset α) (E : α → Finset κ) :
+    1 - (∑ a in F, ∑ k in E a,
+      finiteGeneralMixedOutcomeProbability M k ρ) ≤
+      ∑ k in (F.biUnion E)ᶜ,
+        finiteGeneralMixedOutcomeProbability M k ρ := by
+  have hsub :=
+    finiteGeneralMixedOutcomeProbability_finite_family_subadditivity
+      (M := M) (ρ := ρ) (F := F) (E := E)
+  have hcompl :=
+    finiteGeneralMixedOutcomeProbability_compl
+      (M := M) (ρ := ρ) (S := F.biUnion E)
+  rw [hcompl]
+  linarith
+
 end CRPCRD
