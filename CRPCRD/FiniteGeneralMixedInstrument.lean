@@ -14326,7 +14326,7 @@ theorem finiteGeneralMixedOutcomeProbability_seven_stage_finite_event_nonneg
     0 ≤ ∑ k in S, ∑ l in T, ∑ m in U, ∑ n in V,
       ∑ o in W, ∑ p in X, ∑ q in Y,
         (Matrix.trace
-          ((((((finiteGeneralPOVMKraus M k *
+          (((((((finiteGeneralPOVMKraus M k *
             finiteGeneralPOVMKraus N l) *
               finiteGeneralPOVMKraus P m) *
                 finiteGeneralPOVMKraus Q n) *
