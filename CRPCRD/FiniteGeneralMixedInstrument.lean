@@ -2938,6 +2938,92 @@ theorem finiteGeneralSelectiveMatrix_eleven_stage_third_outcome_marginal
             rw [Matrix.mul_sum, Matrix.sum_mul]
 
 
+/-- The eleven-stage third-outcome selective-matrix marginal holds
+for every complex input matrix. Summing over the third outcome inserts
+the third POVM's nonselective Kraus channel between the fixed two-stage
+prefix and eight-stage suffix.
+
+**Assumptions:** the eleven finite general POVMs and their finite
+outcome instances in the surrounding section, fixed outcomes at stages
+1--2 and 4--11, and an arbitrary matrix `A₀ : Matrix ι ι ℂ`.
+No positivity, Hermiticity, trace normalization, commutativity,
+invertibility, or full-rank assumption is imposed. -/
+theorem finiteGeneralSelectiveMatrix_eleven_stage_third_outcome_marginal_arbitrary_matrix
+    {lam nu xi omega tau upsilon phi chi psi rho : Type*}
+    [Fintype lam] [DecidableEq lam]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    [Fintype omega] [DecidableEq omega]
+    [Fintype tau] [DecidableEq tau]
+    [Fintype upsilon] [DecidableEq upsilon]
+    [Fintype phi] [DecidableEq phi]
+    [Fintype chi] [DecidableEq chi]
+    [Fintype psi] [DecidableEq psi]
+    [Fintype rho] [DecidableEq rho]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι nu)
+    (Q : FiniteGeneralPOVM ι xi)
+    (R : FiniteGeneralPOVM ι omega)
+    (S : FiniteGeneralPOVM ι tau)
+    (T : FiniteGeneralPOVM ι upsilon)
+    (U : FiniteGeneralPOVM ι phi)
+    (V : FiniteGeneralPOVM ι chi)
+    (W : FiniteGeneralPOVM ι psi)
+    (X : FiniteGeneralPOVM ι rho)
+    (k : κ) (l : lam) (n : xi) (o : omega)
+    (p : tau) (q : upsilon) (r : phi) (s : chi)
+    (t : psi) (u : rho)
+    (A₀ : Matrix ι ι ℂ) :
+    let A := finiteGeneralPOVMKraus M k *
+      finiteGeneralPOVMKraus N l;
+    let B := ((((((((finiteGeneralPOVMKraus Q n *
+      finiteGeneralPOVMKraus R o) *
+      finiteGeneralPOVMKraus S p) *
+      finiteGeneralPOVMKraus T q) *
+      finiteGeneralPOVMKraus U r) *
+      finiteGeneralPOVMKraus V s) *
+      finiteGeneralPOVMKraus W t) *
+      finiteGeneralPOVMKraus X u));
+    (∑ m,
+      (((A * finiteGeneralPOVMKraus P m) * B) *
+        A₀ * ((A * finiteGeneralPOVMKraus P m) * B)ᴴ)) =
+      A *
+        (∑ m,
+          finiteGeneralPOVMKraus P m *
+            (B * A₀ * Bᴴ) *
+            (finiteGeneralPOVMKraus P m)ᴴ) *
+        Aᴴ := by
+  classical
+  let A := finiteGeneralPOVMKraus M k *
+    finiteGeneralPOVMKraus N l
+  let B := ((((((((finiteGeneralPOVMKraus Q n *
+    finiteGeneralPOVMKraus R o) *
+    finiteGeneralPOVMKraus S p) *
+    finiteGeneralPOVMKraus T q) *
+    finiteGeneralPOVMKraus U r) *
+    finiteGeneralPOVMKraus V s) *
+    finiteGeneralPOVMKraus W t) *
+    finiteGeneralPOVMKraus X u))
+  calc
+    (∑ m,
+      (((A * finiteGeneralPOVMKraus P m) * B) *
+        A₀ * ((A * finiteGeneralPOVMKraus P m) * B)ᴴ)) =
+      ∑ m, A *
+        (finiteGeneralPOVMKraus P m *
+          (B * A₀ * Bᴴ) *
+          (finiteGeneralPOVMKraus P m)ᴴ) * Aᴴ := by
+            apply Finset.sum_congr rfl
+            intro m hm
+            rw [Matrix.conjTranspose_mul]
+            simp [A, B, Matrix.mul_assoc, Matrix.conjTranspose_mul]
+    _ = A *
+        (∑ m, finiteGeneralPOVMKraus P m *
+          (B * A₀ * Bᴴ) *
+          (finiteGeneralPOVMKraus P m)ᴴ) * Aᴴ := by
+            rw [Matrix.mul_sum, Matrix.sum_mul]
+
+
 /-- The eleven-stage scalar Born-probability marginal obtained by
 summing over the third measurement outcome while retaining the first,
 second, and fourth through eleventh outcomes. The sum of joint branch
