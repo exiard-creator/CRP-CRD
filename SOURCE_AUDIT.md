@@ -21959,3 +21959,16 @@ Added `finiteGeneralMixedOutcomeWeight_seven_stage_sdiff_additivity_arbitrary_ma
 **Duplicate and placement check:** exact-name inspection found no previous declaration. The theorem is appended inside `namespace CRPCRD`, immediately after the seven-stage final-event monotonicity theorem, and outside proof blocks/doc-comment gaps. It uses finite disjoint-union decomposition of the final outcome sum. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** source implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 八段階有限イベントBorn重みの正錐上での非負性 (2026-12-29)
+
+Added `finiteGeneralMixedOutcomeWeight_eight_stage_finite_event_nonneg_arbitrary_posSemidef` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It proves nonnegativity of the eight-stage joint selective Born weight for arbitrary finite event subsets and every positive-semidefinite input matrix. Each ordered eight-Kraus branch is a congruence of the input matrix, and the finite nested sums preserve nonnegativity.
+
+**Assumptions:** finite coordinate type and eight finite outcome types; eight normalized finite general POVMs with positive effects; arbitrary finite event subsets at all eight stages; and an arbitrary complex input matrix `A` satisfying `Matrix.PosSemidef A`. No trace-one normalization, positive-event-probability, disjointness, commutativity, invertibility, or full-rank assumption is required.
+
+**Duplicate and placement check:** exact-name inspection found no prior declaration. The theorem is placed inside `namespace CRPCRD`, after the seven-stage finite-event positivity, monotonicity, and exact difference-additivity results. It is outside proof blocks and doc-comment gaps. All eight finite outcome types and their instances are explicit. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
