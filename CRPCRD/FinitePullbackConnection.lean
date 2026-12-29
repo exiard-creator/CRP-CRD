@@ -301,6 +301,24 @@ theorem discretePathIntegral_closed_append
   · rw [discretePathEndpoint_append, hfirst, hsecond]
   · rw [discretePathIntegral_append, hfirst]
 
+/-- Concatenating two closed finite paths based at the same vertex
+again gives a closed path, and its U(1) holonomy is the product of
+the two loop holonomies. The second loop is based at the endpoint
+of the first segment, which agrees with the common basepoint by
+the first closure hypothesis. -/
+theorem discretePathHolonomy_closed_append
+    {V : Type*} (A : DiscreteConnection V)
+    (start : V) (first second : List V)
+    (hfirst : discretePathEndpoint start first = start)
+    (hsecond : discretePathEndpoint start second = start) :
+    discretePathEndpoint start (first ++ second) = start ∧
+      discretePathHolonomy A start (first ++ second) =
+        discretePathHolonomy A start first *
+          discretePathHolonomy A start second := by
+  constructor
+  · rw [discretePathEndpoint_append, hfirst, hsecond]
+  · rw [discretePathHolonomy_append, hfirst]
+
 /-- The discrete triangle curvature (the coboundary of an edge cochain). -/
 def discreteTriangleCurvature
     {V : Type*} (A : DiscreteConnection V) (i j k : V) : ℝ :=
