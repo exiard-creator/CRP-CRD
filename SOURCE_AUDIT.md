@@ -21597,4 +21597,17 @@ Added `finiteGeneralSelectiveMatrix_finite_disjoint_subpartition_trace_conservat
 
 **Duplicate and placement check:** exact-name search found no prior declaration. The theorem is placed inside `namespace CRPCRD`, immediately after the existing finite disjoint-subpartition reconstruction theorem it uses, before the namespace closes, and outside proof blocks and doc-comment gaps. Its proof takes traces of the arbitrary-matrix reconstruction identity, then applies the normalized-POVM trace identity. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `1c61303`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralSelectiveMatrix_finite_disjoint_subpartition_trace_conservation_arbitrary_matrix`. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
+## 有限一般 POVM の有限非交差イベント族に対するBorn確率の有限加法性 (2026-12-29)
+
+Added `finiteGeneralMixedOutcomeProbability_finite_disjoint_subpartition_additivity` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It proves that the sum of the Born probabilities of a finite pairwise-disjoint family of selected outcome events equals the Born probability of their union. The selected family need not cover the outcome space, so the theorem covers arbitrary finite subpartitions rather than only complete partitions.
+
+**Assumptions:** finite coordinate and outcome types; a normalized finite general POVM with positive effects; a finite density input; a finite index family of outcome events; and pairwise disjointness of distinct indexed events. No coverage, commutativity, invertibility, full-rank, or positive-cell-probability assumption is imposed.
+
+**Duplicate and placement check:** exact declaration-name inspection found no prior declaration. The theorem is appended inside `namespace CRPCRD`, after the finite disjoint-subpartition matrix reconstruction and trace-conservation theorems, and outside proof blocks and doc-comment gaps. Its proof applies the finite disjoint-union sum identity directly to the Born probability function. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation is pushed to `main` in commit `5967237061473b7716721b4eb7d52d54a373cbd3`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
