@@ -683,7 +683,6 @@ theorem finiteComplexRelationalDirichlet_additive_orthogonality_iff_zero_cross_t
     rw [finiteComplexRelationalDirichlet_cross_term_expansion]
     unfold finiteComplexRelationalDirichlet
     simp only [mul_add, Finset.sum_add_distrib]
-    ring
   rw [hdecomp]
   constructor
   · intro h
@@ -695,7 +694,7 @@ theorem finiteComplexRelationalDirichlet_additive_orthogonality_iff_zero_cross_t
     exact (mul_eq_zero.mp hzero).resolve_left
       (div_ne_zero hγ (by norm_num))
   · intro hzero
-    simp [hzero]
+    simp only [hzero, mul_zero, add_zero]
 
 
 
