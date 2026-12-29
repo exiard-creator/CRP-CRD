@@ -664,6 +664,27 @@ theorem discreteTetrahedronBoundaryU1Holonomy_eq_one
   rw [hphase]
   simp
 
+/-- The oriented U(1) boundary product of a tetrahedron is
+natural under arbitrary pullback of its vertex set: computing the
+four face holonomies after pulling back the connection agrees with
+mapping all four oriented face paths first. -/
+theorem discreteTetrahedronBoundaryU1Holonomy_pullback
+    {M Q : Type*} (q : M → Q) (A : DiscreteConnection Q)
+    (i j k l : M) :
+    discretePathHolonomy (discretePullbackConnection q A) j [k, l, j] *
+      (discretePathHolonomy (discretePullbackConnection q A) i [k, l, i])⁻¹ *
+      discretePathHolonomy (discretePullbackConnection q A) i [j, l, i] *
+      (discretePathHolonomy (discretePullbackConnection q A) i [j, k, i])⁻¹ =
+    discretePathHolonomy A (q j) [q k, q l, q j] *
+      (discretePathHolonomy A (q i) [q k, q l, q i])⁻¹ *
+      discretePathHolonomy A (q i) [q j, q l, q i] *
+      (discretePathHolonomy A (q i) [q j, q k, q i])⁻¹ := by
+  rw [discretePathHolonomy_pullback q A j [k, l, j],
+    discretePathHolonomy_pullback q A i [k, l, i],
+    discretePathHolonomy_pullback q A i [j, l, i],
+    discretePathHolonomy_pullback q A i [j, k, i]]
+
+
 
 
 /-- Additive transport is linear in the edge connection. -/
