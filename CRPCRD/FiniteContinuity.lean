@@ -194,4 +194,91 @@ theorem finiteDensityDerivative_region_complement
     finiteCutFlux_complement J hanti S]
   ring
 
+
+/-- The outward flux through the boundary of a disjoint union is the
+sum of the outward fluxes of its pieces. The currents crossing between
+the two pieces cancel in opposite orientations, so only flux to the
+complement of the union remains.
+
+**Assumptions:** a finite vertex type, an antisymmetric real edge
+current, and two disjoint finite vertex regions. -/
+theorem finiteCutFlux_disjoint_union
+    {n : ℕ} (J : Fin n → Fin n → ℝ)
+    (hanti : ∀ i j, J j i = -J i j)
+    (S T : Finset (Fin n)) (hdisj : Disjoint S T) :
+    finiteCutFlux J (S ∪ T) =
+      finiteCutFlux J S + finiteCutFlux J T := by
+  classical
+  let U := (S ∪ T)ᶜ
+  have hS : Sᶜ = T ∪ U := by
+    ext x
+    simp only [Finset.mem_compl, Finset.mem_union, U]
+    constructor
+    · intro hx
+      by_cases ht : x ∈ T
+      · exact Or.inl ht
+      · exact Or.inr ⟨fun hs => hx hs, by
+          intro hu
+          exact hu (Or.inr ht)⟩
+    · intro hx hs
+      rcases hx with ht | hu
+      · exact hdisj.notMem_of_mem_right ht hs
+      · exact hu.1 (Or.inl hs)
+  have hT : Tᶜ = S ∪ U := by
+    ext x
+    simp only [Finset.mem_compl, Finset.mem_union, U]
+    constructor
+    · intro hx
+      by_cases hs : x ∈ S
+      · exact Or.inl hs
+      · exact Or.inr ⟨fun ht => hx ht, by
+          intro hu
+          exact hu (Or.inl hs)⟩
+    · intro hx ht
+      rcases hx with hs | hu
+      · exact hdisj.notMem_of_mem_left hs ht
+      · exact hu.1 (Or.inr ht)
+  have hTU : Disjoint T U := by
+    apply Finset.disjoint_left.mpr
+    intro x hxT hxU
+    exact hxU.1 (Or.inr hxT)
+  have hSU : Disjoint S U := by
+    apply Finset.disjoint_left.mpr
+    intro x hxS hxU
+    exact hxU.1 (Or.inl hxS)
+  have hcross :
+      (∑ i ∈ S, ∑ j ∈ T, J i j) +
+        (∑ i ∈ T, ∑ j ∈ S, J i j) = 0 := by
+    rw [Finset.sum_comm]
+    have hneg :
+        (∑ i ∈ S, ∑ j ∈ T, J j i) =
+          -∑ i ∈ S, ∑ j ∈ T, J i j := by
+      calc
+        (∑ i ∈ S, ∑ j ∈ T, J j i) =
+            ∑ i ∈ S, ∑ j ∈ T, -J i j := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              apply Finset.sum_congr rfl
+              intro j hj
+              rw [hanti i j]
+        _ = -∑ i ∈ S, ∑ j ∈ T, J i j := by
+              simp [Finset.sum_neg_distrib]
+    linarith
+  unfold finiteCutFlux
+  rw [Finset.sum_union hdisj]
+  have hinnerS (i : Fin n) :
+      (∑ j ∈ Sᶜ, J i j) =
+        (∑ j ∈ T, J i j) + (∑ j ∈ U, J i j) := by
+    rw [hS, Finset.sum_union hTU]
+  have hinnerT (i : Fin n) :
+      (∑ j ∈ Tᶜ, J i j) =
+        (∑ j ∈ S, J i j) + (∑ j ∈ U, J i j) := by
+    rw [hT, Finset.sum_union hSU]
+  rw [Finset.sum_add_distrib]
+  simp_rw [hinnerS, hinnerT]
+  rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
+  rw [← Finset.sum_add_distrib]
+  rw [hcross]
+  simp [U]
+
 end CRPCRD
