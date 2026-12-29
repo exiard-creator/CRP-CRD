@@ -219,9 +219,20 @@ theorem finiteDiagonalReduction_positive
       finiteComplexKernelQuadratic
           (finiteDiagonalReduction K.kernel) c =
         (∑ i, Complex.normSq (c i) * (K.kernel i i).re : ℝ) := by
-    simp [finiteComplexKernelQuadratic, finiteDiagonalReduction,
-      hdiag, Complex.normSq_eq_conj_mul_self,
-      mul_comm, mul_left_comm, mul_assoc]
+    unfold finiteComplexKernelQuadratic finiteDiagonalReduction
+    rw [Complex.ofReal_sum]
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [Finset.sum_eq_single i]
+    · rw [if_pos rfl, hdiag i]
+      simp only [Complex.ofReal_re, Complex.ofReal_mul,
+        Complex.normSq_eq_conj_mul_self, Complex.star_def]
+      ring
+    · intro j hj hji
+      rw [if_neg (Ne.symm hji)]
+      simp
+    · intro hi'
+      exact absurd (Finset.mem_univ i) hi'
   rw [hquad]
   constructor
   · simp only [Complex.ofReal_re]
