@@ -14290,4 +14290,80 @@ theorem finiteGeneralMixedOutcomeProbability_six_stage_finite_event_nonneg
   simpa [B, Matrix.mul_assoc] using
     finiteGeneralTrace_re_nonneg (B * ρ.matrix * Bᴴ) hB
 
+
+
+/-- The joint Born weight of seven sequential finite-event measurements
+is nonnegative. Every ordered seven-Kraus branch is a congruence of
+the positive-semidefinite input density matrix, so its trace is
+nonnegative; iterated finite sums preserve the bound.
+
+**Assumptions:** finite coordinate type and seven finite outcome types;
+seven normalized finite general POVMs with positive effects; a finite
+density input; and arbitrary finite event subsets at all seven stages.
+No positive-event-probability, disjointness, commutativity,
+invertibility, or full-rank assumption is required. -/
+theorem finiteGeneralMixedOutcomeProbability_seven_stage_finite_event_nonneg
+    {ι κ lam mu nu xi om pi : Type*}
+    [Fintype ι] [DecidableEq ι]
+    [Fintype κ] [DecidableEq κ]
+    [Fintype lam] [DecidableEq lam]
+    [Fintype mu] [DecidableEq mu]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    [Fintype om] [DecidableEq om]
+    [Fintype pi] [DecidableEq pi]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι mu)
+    (Q : FiniteGeneralPOVM ι nu)
+    (R : FiniteGeneralPOVM ι xi)
+    (L : FiniteGeneralPOVM ι om)
+    (O : FiniteGeneralPOVM ι pi)
+    (S : Finset κ) (T : Finset lam)
+    (U : Finset mu) (V : Finset nu)
+    (W : Finset xi) (X : Finset om) (Y : Finset pi)
+    (ρ : FiniteGeneralDensityState ι) :
+    0 ≤ ∑ k in S, ∑ l in T, ∑ m in U, ∑ n in V,
+      ∑ o in W, ∑ p in X, ∑ q in Y,
+        (Matrix.trace
+          ((((((finiteGeneralPOVMKraus M k *
+            finiteGeneralPOVMKraus N l) *
+              finiteGeneralPOVMKraus P m) *
+                finiteGeneralPOVMKraus Q n) *
+                  finiteGeneralPOVMKraus R o) *
+                    finiteGeneralPOVMKraus L p) *
+                      finiteGeneralPOVMKraus O q) * ρ.matrix *
+          (((((((finiteGeneralPOVMKraus M k *
+            finiteGeneralPOVMKraus N l) *
+              finiteGeneralPOVMKraus P m) *
+                finiteGeneralPOVMKraus Q n) *
+                  finiteGeneralPOVMKraus R o) *
+                    finiteGeneralPOVMKraus L p) *
+                      finiteGeneralPOVMKraus O q)ᴴ))).re := by
+  classical
+  apply Finset.sum_nonneg
+  intro k hk
+  apply Finset.sum_nonneg
+  intro l hl
+  apply Finset.sum_nonneg
+  intro m hm
+  apply Finset.sum_nonneg
+  intro n hn
+  apply Finset.sum_nonneg
+  intro o ho
+  apply Finset.sum_nonneg
+  intro p hp
+  apply Finset.sum_nonneg
+  intro q hq
+  let B :=
+    ((((((finiteGeneralPOVMKraus M k * finiteGeneralPOVMKraus N l) *
+        finiteGeneralPOVMKraus P m) * finiteGeneralPOVMKraus Q n) *
+          finiteGeneralPOVMKraus R o) * finiteGeneralPOVMKraus L p) *
+            finiteGeneralPOVMKraus O q)
+  have hB : Matrix.PosSemidef (B * ρ.matrix * Bᴴ) :=
+    ρ.positive.mul_mul_conjTranspose_same B
+  simpa [B, Matrix.mul_assoc] using
+    finiteGeneralTrace_re_nonneg (B * ρ.matrix * Bᴴ) hB
+
+
 end CRPCRD
