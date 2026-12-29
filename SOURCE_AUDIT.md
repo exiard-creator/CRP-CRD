@@ -21906,4 +21906,17 @@ Added `finiteGeneralMixedOutcomeProbability_seven_stage_finite_event_effect_trac
 
 **Duplicate and placement check:** exact declaration-name inspection found no prior declaration. The theorem is placed immediately after the seven-stage arbitrary-matrix trace-duality theorem it specializes and before the eight-stage theorem, inside `namespace CRPCRD`, outside proof blocks and doc-comment gaps. Its proof applies `congrArg Complex.re` to the existing trace-duality identity. No existing definition or theorem statement was changed.
 
-**UNVERIFIED:** source implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `b9d7fa4`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_seven_stage_finite_event_effect_trace`. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 七段階有限イベント逐次測定のBorn重み非負性 (2026-12-29)
+
+Added `finiteGeneralMixedOutcomeProbability_seven_stage_finite_event_nonneg` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It extends the six-stage finite-event Born-weight nonnegativity result to seven sequential finite general-POVM measurements. Each seven-Kraus branch is a congruence of the input density matrix, so its trace is nonnegative, and iterated finite sums preserve nonnegativity.
+
+**Assumptions:** finite coordinate type and seven finite outcome types; seven normalized finite general POVMs with positive effects; a finite density input; and arbitrary finite event subsets at all seven stages. No positive-event-probability, disjointness, commutativity, invertibility, or full-rank assumption is required. All finite-type parameters and instances are explicit.
+
+**Duplicate and placement check:** exact declaration-name search found no prior implementation. The theorem is placed inside `namespace CRPCRD`, after the seven-stage positive-semidefinite preservation theorem and the six-stage nonnegativity theorem, immediately before `end CRPCRD`. It is outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
