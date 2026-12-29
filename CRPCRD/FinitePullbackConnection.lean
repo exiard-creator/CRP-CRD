@@ -975,6 +975,48 @@ theorem discretePathHolonomy_pullback_add_connection
       rw [discretePathHolonomy_pullback, discretePathHolonomy_pullback]
 
 
+/-- The finite-path affine holonomy law is natural under arbitrary
+vertex pullback: scaling one connection by a real coefficient and
+adding a second connection before pullback gives the same phase and
+holonomy product as first mapping the path and then evaluating both
+connections. No antisymmetry, injectivity, surjectivity, or closed-path
+assumption is required. -/
+theorem discretePathHolonomy_pullback_affine_connection
+    {M Q : Type*} (q : M → Q) (r : ℝ)
+    (A B : DiscreteConnection Q) (start : M) (vertices : List M) :
+    discretePathHolonomy
+        (discretePullbackConnection q (fun x y => r * A x y + B x y))
+        start vertices =
+      Complex.exp
+        (Complex.I *
+          ((r * discretePathIntegral A (q start) (vertices.map q) : ℝ) : ℂ)) *
+        discretePathHolonomy B (q start) (vertices.map q) := by
+  calc
+    discretePathHolonomy
+        (discretePullbackConnection q (fun x y => r * A x y + B x y))
+        start vertices =
+      discretePathHolonomy
+        (fun x y =>
+          r * discretePullbackConnection q A x y +
+            discretePullbackConnection q B x y)
+        start vertices := by rfl
+    _ =
+      Complex.exp
+        (Complex.I *
+          ((r * discretePathIntegral
+            (discretePullbackConnection q A) start vertices : ℝ) : ℂ)) *
+        discretePathHolonomy (discretePullbackConnection q B) start vertices :=
+      discretePathHolonomy_affine_connection r
+        (discretePullbackConnection q A)
+        (discretePullbackConnection q B) start vertices
+    _ =
+      Complex.exp
+        (Complex.I *
+          ((r * discretePathIntegral A (q start) (vertices.map q) : ℝ) : ℂ)) *
+        discretePathHolonomy B (q start) (vertices.map q) := by
+      rw [discretePathIntegral_pullback, discretePathHolonomy_pullback]
+
+
 /-- The oriented four-face U(1) boundary product of a tetrahedron
 is invariant under an arbitrary exact vertex gauge transformation.
 Each face path is closed, so no antisymmetry assumption on the
