@@ -184,4 +184,17 @@ theorem finiteDiagonalReduction_eq_self_iff_diagonal
       simp [finiteDiagonalReduction]
     · rw [finiteDiagonalReduction, if_neg hij, h i j hij]
 
+
+/-- Complete diagonal reduction preserves the finite trace of an
+arbitrary complex kernel, since it leaves every diagonal entry
+unchanged. No positivity, Hermiticity, or normalization assumption
+is required. -/
+theorem finiteDiagonalReduction_trace_eq
+    {N : ℕ} (K : Fin N → Fin N → ℂ) :
+    (∑ i, finiteDiagonalReduction K i i) =
+      ∑ i, K i i := by
+  apply Finset.sum_congr rfl
+  intro i hi
+  exact finiteDiagonalReduction_diagonal K i
+
 end CRPCRD.Omnidirectional
