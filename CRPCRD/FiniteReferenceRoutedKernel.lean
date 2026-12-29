@@ -273,6 +273,53 @@ theorem finiteWeightedReferenceRoutedKernel_readout_gauge_invariant
             ring
 
 
+/-- Coherent reference routing and nonnegative sampling are
+compatible with rectangular isometric changes of the finite feature
+space. Thus a route-dependent reference fiber does not obstruct
+feature-space embeddings that preserve the Gram inner product.
+
+**Assumptions:** finite endpoint and feature sets; arbitrary complex
+feature and route data; a rectangular feature map whose rows are
+orthonormal; and nonnegative sampling weights. No unit-modulus
+condition on the route factors is required. -/
+theorem finiteWeightedReferenceRoutedKernel_isometricFeatureEmbedding_invariant
+    {N M L : ℕ} (φ : Fin N → Fin M → ℂ) (τ : Fin N → ℂ)
+    (U : Fin M → Fin L → ℂ)
+    (hU : ∀ k m, ∑ l, star (U k l) * U m l =
+      if k = m then 1 else 0)
+    (w : FiniteNonnegativeWeights N) :
+    finiteWeightedSampleKernel
+      (finiteReferenceRoutedKernel
+        (finiteIsometricFeatureEmbedding φ U) τ) w =
+    finiteWeightedSampleKernel
+      (finiteReferenceRoutedKernel φ τ) w := by
+  have hroute :
+      finiteReferenceRoutedFeatures
+          (finiteIsometricFeatureEmbedding φ U) τ =
+        finiteIsometricFeatureEmbedding
+          (finiteReferenceRoutedFeatures φ τ) U := by
+    funext i l
+    change
+      τ i * (∑ k, φ i k * U k l) =
+        ∑ k, (τ i * φ i k) * U k l
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro k hk
+    ring
+  have hkernel :
+      finiteReferenceRoutedKernel
+          (finiteIsometricFeatureEmbedding φ U) τ =
+        finiteReferenceRoutedKernel φ τ := by
+    funext i j
+    unfold finiteReferenceRoutedKernel
+    rw [hroute]
+    exact finiteComplexGramKernel_isometricFeatureEmbedding_invariant
+      (finiteReferenceRoutedFeatures φ τ) U hU i j
+  funext i j
+  simp only [finiteWeightedSampleKernel]
+  rw [hkernel]
+
+
 /-- A finite endpoint gauge transformation of a complex field. -/
 def finiteGaugeTransformField {N : ℕ}
     (g ψ : Fin N → ℂ) : Fin N → ℂ :=
