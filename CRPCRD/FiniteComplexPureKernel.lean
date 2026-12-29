@@ -487,6 +487,33 @@ theorem finiteWeightedSampleComplexPureKernel_trace_le_one
   ⟨finiteWeightedSampleComplexPureKernel_trace_nonneg ψ w,
     finiteWeightedSampleComplexPureKernel_trace_le ψ w 1 hnorm hweight⟩
 
+
+/-- If every sampling weight is bounded below by m and the state is
+normalized, the weighted sampled pure-kernel trace is at least m.
+This complements the upper trace estimate and gives a two-sided
+retained-mass bound whenever the sampling weights lie in an interval.
+
+**Assumptions:** a finite complex state with unit squared norm, a
+finite nonnegative sampling-weight family, and a uniform real lower
+bound on every sampling weight. No strict positivity or upper bound
+on the weights is required. -/
+theorem finiteWeightedSampleComplexPureKernel_trace_ge
+    {N : ℕ} (ψ : Fin N → ℂ)
+    (w : FiniteNonnegativeWeights N) (m : ℝ)
+    (hnorm : ∑ i, Complex.normSq (ψ i) = 1)
+    (hweight : ∀ i, m ≤ w.value i) :
+    m ≤ ∑ i, w.value i * Complex.normSq (ψ i) := by
+  rw [finiteWeightedSampleComplexPureKernel_trace]
+  calc
+    m = ∑ i, m * Complex.normSq (ψ i) := by
+      rw [← Finset.mul_sum, hnorm]
+      ring
+    _ ≤ ∑ i, w.value i * Complex.normSq (ψ i) := by
+      apply Finset.sum_le_sum
+      intro i hi
+      exact mul_le_mul_of_nonneg_right (hweight i)
+        (Complex.normSq_nonneg _)
+
 end
 
 end CRPCRD.Omnidirectional
