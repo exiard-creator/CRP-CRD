@@ -285,7 +285,7 @@ theorem finiteCutFlux_disjoint_union
       (∑ i ∈ T, ∑ j ∈ Tᶜ, J i j)
   rw [Finset.sum_union hdisj]
   rw [hinnerS, hinnerT]
-  rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
+  simp_rw [Finset.sum_add_distrib]
   linear_combination hcross
 
 end CRPCRD
