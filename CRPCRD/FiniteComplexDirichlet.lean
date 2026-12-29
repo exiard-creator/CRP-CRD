@@ -542,8 +542,8 @@ theorem finiteComplexRelationalDirichlet_parallelogram_identity
           intro i hi
           apply Finset.sum_congr rfl
           intro j hj
-          rw [hpoint]
-          ring
+          linear_combination
+            (W i j) * hpoint (ψ i - ψ j) (φ i - φ j)
     _ = (γ / 2) *
           ((∑ i, ∑ j, 2 * (W i j * Complex.normSq (ψ i - ψ j))) +
             ∑ i, ∑ j, 2 * (W i j * Complex.normSq (φ i - φ j))) := by
@@ -551,15 +551,20 @@ theorem finiteComplexRelationalDirichlet_parallelogram_identity
           rw [← Finset.sum_add_distrib]
           apply Finset.sum_congr rfl
           intro i hi
-          rw [← Finset.sum_add_distrib]
-          apply Finset.sum_congr rfl
-          intro j hj
-          rfl
+          exact Finset.sum_add_distrib
     _ = 2 * ((γ / 2) * ∑ i, ∑ j,
             W i j * Complex.normSq (ψ i - ψ j)) +
           2 * ((γ / 2) * ∑ i, ∑ j,
             W i j * Complex.normSq (φ i - φ j)) := by
-          simp only [Finset.mul_sum]
+          have h1 :
+              (∑ i, ∑ j, 2 * (W i j * Complex.normSq (ψ i - ψ j))) =
+                2 * ∑ i, ∑ j, W i j * Complex.normSq (ψ i - ψ j) := by
+            simp only [Finset.mul_sum]
+          have h2 :
+              (∑ i, ∑ j, 2 * (W i j * Complex.normSq (φ i - φ j))) =
+                2 * ∑ i, ∑ j, W i j * Complex.normSq (φ i - φ j) := by
+            simp only [Finset.mul_sum]
+          rw [h1, h2]
           ring
 
 
