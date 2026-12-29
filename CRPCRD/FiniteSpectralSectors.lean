@@ -1959,34 +1959,17 @@ theorem finiteModeRetainedEnergy_heat_spectral_band_bound
                 Real.exp (-κ * t * eigenvalue i))]
           have hweighted := mul_le_mul_of_nonneg_left
             hsquare (heigenvalue i)
-          exact mul_le_mul_of_nonneg_right
-            (by
-              calc
-                eigenvalue i *
-                    (Real.exp (-κ * t * eigenvalue i)) ^ 2 ≤
-                  eigenvalue i *
-                    (Real.exp (-κ * t * μ)) ^ 2 := hweighted
-                _ = Real.exp (-2 * κ * t * μ) *
-                    (eigenvalue i * (f i) ^ 2) /
-                      ((f i) ^ 2) * ((f i) ^ 2) := by
-                        rw [← hfactor]
-                        ring)
-            (sq_nonneg (f i))
-          -- Reassociate the squared amplitude after applying the
-          -- nonnegative multiplier.
+          have hfield := mul_le_mul_of_nonneg_right
+            hweighted (sq_nonneg (f i))
           calc
             eigenvalue i *
-                (Real.exp (-κ * t * eigenvalue i) * f i) ^ 2 ≤
-              eigenvalue i *
-                (Real.exp (-κ * t * μ) * f i) ^ 2 := by
-                  exact mul_le_mul_of_nonneg_left
-                    (mul_le_mul_of_nonneg_right
-                      (by
-                        nlinarith [sq_nonneg
-                          (Real.exp (-κ * t * μ) -
-                            Real.exp (-κ * t * eigenvalue i))])
-                      (sq_nonneg (f i)))
-                    (heigenvalue i)
+                (Real.exp (-κ * t * eigenvalue i) * f i) ^ 2 =
+              (eigenvalue i *
+                (Real.exp (-κ * t * eigenvalue i)) ^ 2) *
+                (f i) ^ 2 := by ring
+            _ ≤ (eigenvalue i *
+                (Real.exp (-κ * t * μ)) ^ 2) *
+                (f i) ^ 2 := hfield
             _ = Real.exp (-2 * κ * t * μ) *
                 (eigenvalue i * (f i) ^ 2) := by
                   rw [← hfactor]
