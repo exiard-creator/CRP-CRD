@@ -13995,7 +13995,9 @@ density input; and arbitrary finite event subsets at all six stages.
 No positive-probability, disjointness, commutativity, invertibility, or
 full-rank assumption is required. -/
 theorem finiteGeneralMixedOutcomeProbability_six_stage_finite_event_nonneg
-    {lam mu nu xi om : Type*}
+    {ι κ lam mu nu xi om : Type*}
+    [Fintype ι] [DecidableEq ι]
+    [Fintype κ] [DecidableEq κ]
     [Fintype lam] [DecidableEq lam]
     [Fintype mu] [DecidableEq mu]
     [Fintype nu] [DecidableEq nu]
