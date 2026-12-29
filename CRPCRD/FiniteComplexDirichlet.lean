@@ -593,4 +593,32 @@ theorem finiteComplexRelationalDirichlet_conjugation_invariant
   exact Complex.normSq_conj _
 
 
+/-- The finite complex relational Dirichlet energy of a sum splits
+into the two individual energies and an explicit real interference
+cross term. No symmetry, sign, or connectivity assumption on the
+directed edge weights is needed.
+
+**Assumptions:** a finite vertex type, two complex amplitude fields,
+arbitrary real directed edge weights, and an arbitrary real coupling. -/
+theorem finiteComplexRelationalDirichlet_cross_term_expansion
+    {n : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ)
+    (ψ φ : Fin n → ℂ) :
+    finiteComplexRelationalDirichlet γ W
+        (fun i => ψ i + φ i) =
+      (γ / 2) * ∑ i, ∑ j,
+        W i j *
+          (Complex.normSq (ψ i - ψ j) +
+            Complex.normSq (φ i - φ j) +
+            2 * ((ψ i - ψ j) * star (φ i - φ j)).re) := by
+  unfold finiteComplexRelationalDirichlet
+  congr 1
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  rw [show (ψ i + φ i) - (ψ j + φ j) =
+      (ψ i - ψ j) + (φ i - φ j) by ring]
+  rw [Complex.normSq_add]
+
+
 end CRPCRD.Omnidirectional
