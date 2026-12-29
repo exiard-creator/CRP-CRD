@@ -14821,4 +14821,103 @@ theorem finiteGeneralMixedOutcomeWeight_nine_stage_sdiff_additivity_arbitrary_ma
   rw [hunion] at hsum
   exact hsum
 
+
+/-- Enlarging the ninth-stage event in a nine-stage finite general-POVM
+experiment cannot decrease its joint Born weight on the positive
+semidefinite cone. Each fixed nine-outcome branch is a congruence of
+the input matrix; summing these nonnegative branch weights proves
+monotonicity for arbitrary nested final events.
+
+**Assumptions:** finite coordinate and nine finite outcome types;
+nine normalized finite general POVMs with positive effects; arbitrary
+finite events at the first eight stages; nested ninth-stage events
+U ⊆ V; and an arbitrary positive-semidefinite complex input matrix.
+No trace-one normalization, positive-event-probability, commutativity,
+invertibility, or full-rank assumption is required. -/
+theorem finiteGeneralMixedOutcomeWeight_nine_stage_last_event_mono_arbitrary_posSemidef
+    {ι κ lam mu nu xi om pi rho sigma : Type*}
+    [Fintype ι] [DecidableEq ι]
+    [Fintype κ] [DecidableEq κ]
+    [Fintype lam] [DecidableEq lam]
+    [Fintype mu] [DecidableEq mu]
+    [Fintype nu] [DecidableEq nu]
+    [Fintype xi] [DecidableEq xi]
+    [Fintype om] [DecidableEq om]
+    [Fintype pi] [DecidableEq pi]
+    [Fintype rho] [DecidableEq rho]
+    [Fintype sigma] [DecidableEq sigma]
+    (M : FiniteGeneralPOVM ι κ)
+    (N : FiniteGeneralPOVM ι lam)
+    (P : FiniteGeneralPOVM ι mu)
+    (Q : FiniteGeneralPOVM ι nu)
+    (R : FiniteGeneralPOVM ι xi)
+    (L : FiniteGeneralPOVM ι om)
+    (O : FiniteGeneralPOVM ι pi)
+    (B : FiniteGeneralPOVM ι rho)
+    (C : FiniteGeneralPOVM ι sigma)
+    (S : Finset κ) (T : Finset lam)
+    (U₁ : Finset mu) (V₁ : Finset nu)
+    (W : Finset xi) (X : Finset om)
+    (Y : Finset pi) (Z : Finset rho)
+    (U V : Finset sigma) (hUV : U ⊆ V)
+    (A : Matrix ι ι ℂ) (hA : Matrix.PosSemidef A) :
+    let branchWeight : sigma → ℝ := fun t =>
+      ∑ k in S, ∑ l in T, ∑ m in U₁, ∑ n in V₁,
+        ∑ o in W, ∑ p in X, ∑ q in Y, ∑ r in Z,
+          (Matrix.trace
+            (((((((((finiteGeneralPOVMKraus M k *
+              finiteGeneralPOVMKraus N l) *
+                finiteGeneralPOVMKraus P m) *
+                  finiteGeneralPOVMKraus Q n) *
+                    finiteGeneralPOVMKraus R o) *
+                      finiteGeneralPOVMKraus L p) *
+                        finiteGeneralPOVMKraus O q) *
+                          finiteGeneralPOVMKraus B r) *
+                            finiteGeneralPOVMKraus C t) * A *
+            (((((((((finiteGeneralPOVMKraus M k *
+              finiteGeneralPOVMKraus N l) *
+                finiteGeneralPOVMKraus P m) *
+                  finiteGeneralPOVMKraus Q n) *
+                    finiteGeneralPOVMKraus R o) *
+                      finiteGeneralPOVMKraus L p) *
+                        finiteGeneralPOVMKraus O q) *
+                          finiteGeneralPOVMKraus B r) *
+                            finiteGeneralPOVMKraus C t)ᴴ))).re
+    (∑ t in U, branchWeight t) ≤
+      ∑ t in V, branchWeight t := by
+  intro branchWeight
+  classical
+  apply Finset.sum_le_sum_of_subset_of_nonneg hUV
+  intro t htU htV
+  apply Finset.sum_nonneg
+  intro k hk
+  apply Finset.sum_nonneg
+  intro l hl
+  apply Finset.sum_nonneg
+  intro m hm
+  apply Finset.sum_nonneg
+  intro n hn
+  apply Finset.sum_nonneg
+  intro o ho
+  apply Finset.sum_nonneg
+  intro p hp
+  apply Finset.sum_nonneg
+  intro q hq
+  apply Finset.sum_nonneg
+  intro r hr
+  let D :=
+    ((((((((finiteGeneralPOVMKraus M k *
+      finiteGeneralPOVMKraus N l) *
+        finiteGeneralPOVMKraus P m) *
+          finiteGeneralPOVMKraus Q n) *
+            finiteGeneralPOVMKraus R o) *
+              finiteGeneralPOVMKraus L p) *
+                finiteGeneralPOVMKraus O q) *
+                  finiteGeneralPOVMKraus B r) *
+                    finiteGeneralPOVMKraus C t)
+  have hD : Matrix.PosSemidef (D * A * Dᴴ) :=
+    hA.mul_mul_conjTranspose_same D
+  simpa [D, Matrix.mul_assoc, branchWeight] using
+    finiteGeneralTrace_re_nonneg (D * A * Dᴴ) hD
+
 end CRPCRD
