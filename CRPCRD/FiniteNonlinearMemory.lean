@@ -791,4 +791,34 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_split_at_horizon
       rw [hsum2]
       ring
 
+
+
+/-- Monotonicity of the finite nonautonomous nonlinear-memory error
+envelope with respect to its initial and input-error bounds. Increasing
+either source of uncertainty cannot decrease the propagated envelope
+when the feedback and input-gain coefficients are nonnegative.
+
+**Assumptions:** pointwise nonnegative real sequences r and c,
+an ordered pair of initial bounds D₀ ≤ D₀', and pointwise ordered
+input-error envelopes δ ≤ δ'. No contraction or stationarity
+assumption is required. -/
+theorem finiteNonlinearUnresolvedErrorEnvelope_mono_of_input_bound
+    (r c δ δ' : ℕ → ℝ) (D₀ D₀' : ℝ)
+    (hr : ∀ n, 0 ≤ r n)
+    (hc : ∀ n, 0 ≤ c n)
+    (hD₀ : D₀ ≤ D₀')
+    (hδ : ∀ n, δ n ≤ δ' n) :
+    ∀ n,
+      finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ n ≤
+        finiteNonlinearUnresolvedErrorEnvelope r c δ' D₀' n := by
+  intro n
+  induction n with
+  | zero =>
+      simpa [finiteNonlinearUnresolvedErrorEnvelope] using hD₀
+  | succ n ih =>
+      simp only [finiteNonlinearUnresolvedErrorEnvelope]
+      exact add_le_add
+        (mul_le_mul_of_nonneg_left ih (hr n))
+        (mul_le_mul_of_nonneg_left (hδ n) (hc n))
+
 end CRPCRD.Omnidirectional
