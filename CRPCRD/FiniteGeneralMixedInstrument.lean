@@ -9309,22 +9309,27 @@ theorem finiteGeneralEventConditionalDensity_nested_event_mixture
     (hpDiff : 0 < ∑ k in T \ S, finiteGeneralMixedOutcomeProbability M k ρ) :
     (∑ k in T, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
         (finiteGeneralEventConditionalDensity M T ρ (by
-          rw [← Finset.union_sdiff_of_subset hST, Finset.sum_union
-            (Finset.disjoint_sdiff_right)]
+          have hdisj : Disjoint S (T \ S) := by
+            rw [Finset.disjoint_left]
+            intro a haS haDiff
+            exact (Finset.mem_sdiff.mp haDiff).2 haS
+          rw [← Finset.union_sdiff_of_subset hST, Finset.sum_union hdisj]
           exact add_pos hpS hpDiff)).matrix =
       (∑ k in S, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
           (finiteGeneralEventConditionalDensity M S ρ hpS).matrix +
         (∑ k in T \ S, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
           (finiteGeneralEventConditionalDensity M (T \ S) ρ hpDiff).matrix := by
   classical
-  have hdisj : Disjoint S (T \ S) := Finset.disjoint_sdiff_right
+  have hdisj : Disjoint S (T \ S) := by
+    rw [Finset.disjoint_left]
+    intro a haS haDiff
+    exact (Finset.mem_sdiff.mp haDiff).2 haS
   have hunion : S ∪ (T \ S) = T :=
     Finset.union_sdiff_of_subset hST
   have hmix :=
     finiteGeneralEventConditionalDensity_disjoint_union
       M S (T \ S) ρ hdisj hpS hpDiff
-  rw [hunion] at hmix
-  exact hmix
+  simpa [hunion] using hmix
 
 
 /-- A finite pairwise-disjoint family of outcome events has a
