@@ -970,4 +970,32 @@ theorem finiteNonautonomousVectorResolvedMemory_add
       rw [ih, Matrix.mulVec_add, Matrix.mulVec_add]
       abel
 
+
+/-- Additivity of nonautonomous finite resolved memory in the coupling
+matrix sequence: splitting the coupling into two time-dependent
+channels splits the resulting memory into the sum of their separate
+contributions.
+
+**Assumptions:** finite resolved and unresolved coordinate dimensions
+r and s; an arbitrary time-dependent real resolved matrix sequence A,
+two arbitrary time-dependent real coupling matrix sequences B and C,
+an arbitrary unresolved input history, and a finite horizon N. No
+symmetry, positivity, invertibility, commutativity, stationarity, or
+contraction assumption is imposed. -/
+theorem finiteNonautonomousVectorResolvedMemory_add_coupling
+    (A : ℕ → Matrix (Fin r) (Fin r) ℝ)
+    (B C : ℕ → Matrix (Fin r) (Fin s) ℝ)
+    (y : ℕ → Fin s → ℝ) (N : ℕ) :
+    finiteNonautonomousVectorResolvedMemory A
+        (fun k => B k + C k) y N =
+      finiteNonautonomousVectorResolvedMemory A B y N +
+        finiteNonautonomousVectorResolvedMemory A C y N := by
+  induction N with
+  | zero =>
+      simp [finiteNonautonomousVectorResolvedMemory]
+  | succ N ih =>
+      simp only [finiteNonautonomousVectorResolvedMemory]
+      rw [ih, Matrix.mulVec_add, Matrix.add_mulVec]
+      abel
+
 end CRPCRD.Omnidirectional
