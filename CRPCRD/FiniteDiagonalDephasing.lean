@@ -150,7 +150,8 @@ theorem finiteDiagonalReduction_pureKernel_positive {N : ℕ}
         finiteComplexGramKernel, φ]
     · rw [finiteDiagonalReduction, if_neg hij]
       change (0 : ℂ) = ∑ k, star (φ i k) * φ j k
-      apply (Finset.sum_eq_zero).2
+      apply Eq.symm
+      apply Finset.sum_eq_zero
       intro k hk
       by_cases hik : i = k
       · have hjk : j ≠ k := by
