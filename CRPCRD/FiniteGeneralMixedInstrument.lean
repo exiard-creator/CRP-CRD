@@ -12746,4 +12746,32 @@ theorem finiteGeneralEventSelectiveMatrix_trace_sdiff_effect_arbitrary_matrix
   rw [← Matrix.trace_sub, ← Matrix.mul_sub,
     finiteGeneralPOVM_eventEffect_sdiff_eq M S T hST]
 
+
+/-- Born probabilities are additive across the difference of nested
+finite outcome events: the probability of the larger event is the
+probability of the smaller event plus the probability of the newly
+added outcomes. This is an exact finite-event increment law, including
+zero-probability branches.
+
+**Assumptions:** finite coordinate and outcome types; a normalized
+finite general POVM with positive effects; a finite density input;
+and finite events S and T with S contained in T. No strict
+positivity of event probabilities, commutativity, invertibility,
+or full-rank assumption is required. -/
+theorem finiteGeneralMixedOutcomeProbability_sdiff_additivity
+    (M : FiniteGeneralPOVM ι κ)
+    (ρ : FiniteGeneralDensityState ι)
+    (S T : Finset κ) (hST : S ⊆ T) :
+    (∑ k in T, finiteGeneralMixedOutcomeProbability M k ρ) =
+      (∑ k in S, finiteGeneralMixedOutcomeProbability M k ρ) +
+      (∑ k in T \ S, finiteGeneralMixedOutcomeProbability M k ρ) := by
+  classical
+  have hdisj : Disjoint S (T \ S) := by
+    apply Finset.disjoint_left.mpr
+    intro k hkS hkDiff
+    exact (Finset.mem_sdiff.mp hkDiff).2 hkS
+  have hunion : S ∪ (T \ S) = T :=
+    Finset.union_sdiff_of_subset hST
+  rw [← Finset.sum_union hdisj, hunion]
+
 end CRPCRD
