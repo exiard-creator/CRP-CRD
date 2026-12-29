@@ -795,6 +795,48 @@ theorem discretePathIntegral_cancel_internal_spur
             rw [discretePathIntegral_append]
 
 
+/-- Inserting an arbitrary finite excursion followed by its
+reverse at an internal vertex leaves U(1) holonomy unchanged. This
+generalizes cancellation of a single reversed edge pair to a complete
+finite backtracking segment; antisymmetry of the connection is assumed. -/
+theorem discretePathHolonomy_cancel_internal_roundtrip
+    {V : Type*} (A : DiscreteConnection V)
+    (hA : ∀ x y, A y x = -A x y)
+    (start : V) (pathPrefix excursion suffix : List V) :
+    discretePathHolonomy A start
+      (pathPrefix ++
+        ((excursion ++ discretePathReverseVertices
+          (discretePathEndpoint start pathPrefix) excursion) ++ suffix)) =
+    discretePathHolonomy A start (pathPrefix ++ suffix) := by
+  let pivot := discretePathEndpoint start pathPrefix
+  have hroundtrip := discretePathIntegral_roundtrip A hA pivot excursion
+  have htransport :
+      discretePathIntegral A start
+        (pathPrefix ++
+          ((excursion ++ discretePathReverseVertices pivot excursion) ++ suffix)) =
+        discretePathIntegral A start (pathPrefix ++ suffix) := by
+    calc
+      _ = discretePathIntegral A start pathPrefix +
+          discretePathIntegral A pivot
+            ((excursion ++ discretePathReverseVertices pivot excursion) ++ suffix) := by
+              rw [discretePathIntegral_append]
+      _ = discretePathIntegral A start pathPrefix +
+          (discretePathIntegral A pivot
+              (excursion ++ discretePathReverseVertices pivot excursion) +
+            discretePathIntegral A
+              (discretePathEndpoint pivot
+                (excursion ++ discretePathReverseVertices pivot excursion)) suffix) := by
+              rw [discretePathIntegral_append]
+      _ = discretePathIntegral A start pathPrefix +
+          discretePathIntegral A pivot suffix := by
+              rw [hroundtrip.1, hroundtrip.2]
+              simp
+      _ = discretePathIntegral A start (pathPrefix ++ suffix) := by
+              rw [discretePathIntegral_append]
+  unfold discretePathHolonomy
+  rw [htransport]
+
+
 /-- Inserting a reversed edge pair internally does not change the
 endpoint of a finite path. -/
 theorem discretePathEndpoint_cancel_internal_spur
