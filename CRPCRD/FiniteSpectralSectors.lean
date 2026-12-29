@@ -2198,6 +2198,34 @@ theorem finiteDiagonalSchrodingerEvolution_add
 
 
 
+
+/-- The finite diagonal Schrödinger evolution is bijective for every
+complex time. Its inverse is the evolution at the opposite time,
+by the additive-time composition law.
+
+**Assumptions:** a finite coordinate type, arbitrary real diagonal
+spectral values, and an arbitrary complex time. No spectral
+nondegeneracy, positivity, or normalization condition is required. -/
+theorem finiteDiagonalSchrodingerEvolution_bijective
+    {n : ℕ} (z : ℂ) (eigenvalue : Fin n → ℝ) :
+    Function.Bijective
+      (fun f : Fin n → ℂ =>
+        finiteDiagonalSchrodingerEvolution z eigenvalue f) := by
+  constructor
+  · intro f g hfg
+    have hcancel :=
+      congrArg
+        (fun u : Fin n → ℂ =>
+          finiteDiagonalSchrodingerEvolution (-z) eigenvalue u) hfg
+    rw [finiteDiagonalSchrodingerEvolution_add] at hcancel
+    simpa [finiteDiagonalSchrodingerEvolution] using hcancel
+  · intro g
+    refine ⟨finiteDiagonalSchrodingerEvolution (-z) eigenvalue g, ?_⟩
+    rw [finiteDiagonalSchrodingerEvolution_add]
+    simpa [finiteDiagonalSchrodingerEvolution]
+
+
+
 @[simp]
 theorem finiteModeCouplingImplicitMidpointResolventMap_apply
     {n : ℕ} (V : Fin n → Fin n → ℝ) (τ : ℝ)
