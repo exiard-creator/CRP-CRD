@@ -12871,4 +12871,32 @@ theorem finiteGeneralMixedOutcomeProbability_finite_family_complement_lower_boun
   rw [hcompl]
   linarith
 
+
+/-- The probability of the intersection of two finite outcome events
+is bounded below by the sum of their probabilities minus one. This is
+the two-event Bonferroni lower bound and quantifies the unavoidable
+overlap even when the events are not disjoint.
+
+**Assumptions:** finite coordinate and outcome types; a normalized
+finite general POVM with positive effects; a finite density input; and
+two arbitrary finite outcome events. No disjointness, positive-
+probability, commutativity, invertibility, or full-rank assumption is
+required. -/
+theorem finiteGeneralMixedOutcomeProbability_intersection_bonferroni_lower_bound
+    {ι κ : Type*}
+    [Fintype ι] [DecidableEq ι]
+    [Fintype κ] [DecidableEq κ]
+    (M : FiniteGeneralPOVM ι κ)
+    (ρ : FiniteGeneralDensityState ι)
+    (S T : Finset κ) :
+    1 - (∑ k in S, finiteGeneralMixedOutcomeProbability M k ρ) -
+        (∑ k in T, finiteGeneralMixedOutcomeProbability M k ρ) ≤
+      -(∑ k in S ∩ T, finiteGeneralMixedOutcomeProbability M k ρ) := by
+  have hUnion :=
+    finiteGeneralMixedOutcomeProbability_event_le_one M ρ (S ∪ T)
+  have hIE :=
+    finiteGeneralMixedOutcomeProbability_event_inclusion_exclusion
+      M ρ S T
+  linarith
+
 end CRPCRD
