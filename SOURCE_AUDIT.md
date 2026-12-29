@@ -21880,4 +21880,17 @@ Added `finiteGeneralSelectiveMatrix_five_stage_finite_event_posSemidef_arbitrary
 
 **Duplicate and placement check:** exact declaration-name inspection found no prior declaration. The theorem is placed inside `namespace CRPCRD`, immediately after the five-stage finite-event composition theorem and before the five-stage trace-duality theorem. It uses the existing arbitrary-matrix one-stage positivity theorem and five-stage composition identity. No existing definition or theorem statement was changed.
 
+**VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `21bc2d3`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the five-stage positive-cone preservation theorem. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 七段階有限イベント選択的測定の正半定値性（任意入力行列） (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_seven_stage_finite_event_posSemidef_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It proves that seven successive finite-event selective instruments preserve positive semidefiniteness for every positive-semidefinite input matrix. The proof applies the existing one-stage arbitrary-matrix positive-cone preservation theorem successively and rewrites the nested maps using the seven-stage chronological Kraus composition identity.
+
+**Assumptions:** finite coordinate and seven finite outcome types; seven normalized finite general POVMs with positive effects; arbitrary finite event subsets at all seven stages; and an arbitrary complex input matrix assumed positive semidefinite. No trace-one normalization, positive event probability, commutativity, invertibility, or full-rank assumption is imposed. All additional finite outcome types and instances are explicit.
+
+**Duplicate and placement check:** exact declaration-name inspection found no prior declaration. The theorem is placed inside `namespace CRPCRD`, immediately after the seven-stage finite-event composition theorem it uses and before the subsequent six-stage trace-duality theorem. It is outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
 **UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
