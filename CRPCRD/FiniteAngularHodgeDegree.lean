@@ -58,6 +58,27 @@ theorem indexed_two_form_same_type_iff_three
     subst n
     rfl
 
+/-- General same-type Hodge-degree criterion for finite angularly
+indexed families: a k-form has Hodge output of the same degree at
+every angular parameter exactly in physical dimension 2k.
+
+**Assumptions:** natural physical dimension and form degree, with
+the form degree bounded by the physical dimension. The angular domain
+is finite and nonempty; no smoothness or geometric structure on the
+parameter family is assumed. -/
+theorem indexed_general_form_same_type_iff_dimension_eq_twice_degree
+    (n k : ℕ) (hk : k ≤ n) :
+    (∀ q : AngularDomain, indexedHodgeDegree n k q = k) ↔
+      n = 2 * k := by
+  constructor
+  · intro h
+    have hdegree := h .circle
+    simp [indexedHodgeDegree, physicalHodgeDegree] at hdegree
+    omega
+  · intro hn q
+    simp [indexedHodgeDegree, physicalHodgeDegree, hn]
+    omega
+
 /-- The same-type return criterion is unchanged if the angular
 domain is the circle. -/
 theorem circle_indexed_two_form_same_type_iff_three
