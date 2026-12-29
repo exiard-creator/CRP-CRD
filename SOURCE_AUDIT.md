@@ -1,3 +1,15 @@
+## 有限一般 POVM の任意有限部分分割と残余イベントによる任意行列完全性分解 (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_finite_disjoint_subpartition_with_complement_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. The theorem states that the outputs from a finite pairwise-disjoint family of selected outcome events, together with the output from the complement of their union, sum to the full nonselective instrument output. It therefore gives a complete arbitrary-matrix decomposition without requiring the selected family itself to cover the outcome space.
+
+**Assumptions:** finite coordinate and outcome types; a finite index type with decidable equality; a finite general POVM; a finite family of pairwise-disjoint outcome events; and an arbitrary complex input matrix. No coverage assumption, positivity, Hermiticity, trace normalization, commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact-name search found no existing declaration. The theorem is placed inside `namespace CRPCRD`, immediately after and using the finite disjoint-subpartition sum identity, outside proof blocks and doc-comment gaps. All finite-type assumptions are explicit. Its proof combines finite `biUnion` decomposition with complement partition completeness. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限一般 POVM の任意有限部分分割に対する任意行列選択出力の粗視化整合則 (2026-12-29)
 
 Added `finiteGeneralSelectiveMatrix_finite_disjoint_subpartition_sum_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. The theorem states that summing arbitrary-matrix selective Kraus outputs over the union of a finite pairwise-disjoint family of selected outcome events is exactly the same as summing the coarse-grained outputs of each cell. Unlike a full-partition reconstruction law, the selected family need not cover the outcome space.
