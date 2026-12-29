@@ -587,7 +587,10 @@ theorem finiteComplexRelationalDirichlet_conjugation_invariant
   intro i hi
   apply Finset.sum_congr rfl
   intro j hj
-  simp [Complex.normSq]
+  congr 1
+  rw [show star (ψ i) - star (ψ j) = star (ψ i - ψ j) by
+    simp [star_sub]]
+  exact Complex.normSq_conj _
 
 
 end CRPCRD.Omnidirectional
