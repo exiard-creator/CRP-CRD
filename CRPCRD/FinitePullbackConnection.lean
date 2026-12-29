@@ -1187,6 +1187,8 @@ theorem discretePullbackCurvature_affine
       (fun u v => r * A (q u) (q v) + B (q u) (q v)) x y z = _
   rw [discreteTriangleCurvature_add]
   rw [discreteTriangleCurvature_smul]
+  show r * discreteTriangleCurvature (discretePullbackConnection q A) x y z +
+      discreteTriangleCurvature (discretePullbackConnection q B) x y z = _
   rw [discretePullbackCurvature, discretePullbackCurvature]
 
 end CRPCRD.Omnidirectional
