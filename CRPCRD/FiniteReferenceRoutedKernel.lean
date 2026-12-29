@@ -320,6 +320,40 @@ theorem finiteWeightedReferenceRoutedKernel_isometricFeatureEmbedding_invariant
   rw [hkernel]
 
 
+/-- The quadratic form of a weighted, reference-routed Gram kernel
+after a rectangular isometric feature embedding is an explicit finite
+sum of squared magnitudes. This gives a constructive positivity
+certificate with all three operations visible in the feature
+coordinates.
+
+**Assumptions:** finite endpoint, source-feature, and target-feature
+sets; arbitrary complex feature and route factors; row-orthonormality
+of the rectangular embedding; and nonnegative endpoint weights. -/
+theorem finiteWeightedReferenceRoutedKernel_isometricEmbedding_quadratic_eq_sum_normSq
+    {N M L : ℕ} (φ : Fin N → Fin M → ℂ) (τ : Fin N → ℂ)
+    (U : Fin M → Fin L → ℂ)
+    (hU : ∀ k m, ∑ l, star (U k l) * U m l =
+      if k = m then 1 else 0)
+    (w : FiniteNonnegativeWeights N) (c : Fin N → ℂ) :
+    finiteComplexKernelQuadratic
+      (finiteWeightedSampleKernel
+        (finiteReferenceRoutedKernel
+          (finiteIsometricFeatureEmbedding φ U) τ) w) c =
+      (∑ l, Complex.normSq
+        (∑ i, c i * (Real.sqrt (w.value i) : ℂ) * τ i *
+          (∑ k, φ i k * U k l)) : ℝ) := by
+  rw [finiteWeightedReferenceRoutedKernel_eq_gram]
+  rw [finiteComplexGramQuadratic_eq_factorized]
+  unfold finiteComplexGramFactorized
+  apply congrArg
+  apply Finset.sum_congr rfl
+  intro l hl
+  apply congrArg
+  apply Finset.sum_congr rfl
+  intro i hi
+  ring
+
+
 /-- A finite endpoint gauge transformation of a complex field. -/
 def finiteGaugeTransformField {N : ℕ}
     (g ψ : Fin N → ℂ) : Fin N → ℂ :=
