@@ -21803,3 +21803,16 @@ Added `finiteGeneralMixedOutcomeProbability_three_stage_finite_event_chain_rule`
 **Duplicate and placement check:** exact-name inspection found no prior declaration. The theorem is placed inside `namespace CRPCRD`, immediately after `finiteGeneralMixedOutcomeProbability_two_stage_finite_event_chain_rule`, which it uses, and before the following finite additivity theorem. It is outside proof blocks and doc-comment gaps. The proof combines event-state scaling with the two-stage finite-event chain rule and finite-sum reindexing. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** source implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 四段階の有限イベント逐次測定に対するBorn連鎖則 (2026-12-29)
+
+Added `finiteGeneralMixedOutcomeProbability_four_stage_finite_event_chain_rule` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It extends the three-stage finite-event Born chain rule to four sequential finite general-POVM measurements. The joint probability summed over arbitrary finite events at all four stages factors into the first-event probability and the successive event probabilities evaluated on the normalized conditional states after each preceding event.
+
+**Assumptions:** finite coordinate and four finite outcome types; four normalized finite general POVMs with positive effects; a finite density input; and strictly positive probabilities for the first event, the second event on the first conditional state, and the third event on the twice-conditioned state. The fourth event may have zero probability. No commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact declaration-name search found no prior declaration. The theorem is placed inside `namespace CRPCRD`, immediately after the three-stage finite-event chain rule it uses, before the following finite-additivity theorem, and outside proof blocks and doc-comment gaps. All additional finite outcome types and instances are explicit. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
