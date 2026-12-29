@@ -21816,3 +21816,16 @@ Added `finiteGeneralMixedOutcomeProbability_four_stage_finite_event_chain_rule` 
 **Duplicate and placement check:** exact declaration-name search found no prior declaration. The theorem is placed inside `namespace CRPCRD`, immediately after the three-stage finite-event chain rule it uses, before the following finite-additivity theorem, and outside proof blocks and doc-comment gaps. All additional finite outcome types and instances are explicit. No existing definition or theorem statement was changed.
 
 **UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 五段階有限イベント逐次測定のBorn重み非負性 (2026-12-29)
+
+Added `finiteGeneralMixedOutcomeProbability_five_stage_finite_event_nonneg` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It proves that the joint Born weight summed over arbitrary finite event subsets at five sequential measurement stages is nonnegative. Each ordered five-Kraus branch is a congruence of the input density matrix, so its trace is nonnegative; finite sums preserve the bound.
+
+**Assumptions:** finite coordinate and five finite outcome types; five normalized finite general POVMs with positive effects; a finite density input; and arbitrary finite event subsets at all five stages. No positive-probability, disjointness, commutativity, invertibility, or full-rank assumption is required.
+
+**Duplicate and placement check:** exact-name inspection found no prior declaration. The theorem is placed inside `namespace CRPCRD`, after the five-stage finite-event trace-duality theorem and outside proof blocks/doc-comment gaps. All additional finite outcome types and instances are explicit. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
