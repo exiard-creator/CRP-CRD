@@ -1841,6 +1841,162 @@ theorem finiteModeDirichletEnergy_heat_spectral_band_bound
       using hupperBound
 
 
+/-- A two-sided exponential estimate for the heat energy retained
+by an arbitrary selected finite set of spectral modes. Only the
+eigenvalues inside the selected set need to lie in the prescribed
+spectral interval; discarded modes may have arbitrary spectral values.
+
+**Assumptions:** a finite coordinate type, a decidable selected-mode
+predicate, nonnegative damping and time, nonnegative eigenvalues on
+all modes, and lower and upper spectral bounds on selected modes.
+No restriction is imposed on discarded-mode eigenvalues beyond
+nonnegativity. -/
+theorem finiteModeRetainedEnergy_heat_spectral_band_bound
+    {n : ℕ} (κ t μ Λ : ℝ) (eigenvalue f : Fin n → ℝ)
+    (P : Fin n → Prop) [DecidablePred P]
+    (hκ : 0 ≤ κ) (ht : 0 ≤ t)
+    (heigenvalue : ∀ i, 0 ≤ eigenvalue i)
+    (hlower : ∀ i, P i → μ ≤ eigenvalue i)
+    (hupper : ∀ i, P i → eigenvalue i ≤ Λ) :
+    Real.exp (-2 * κ * t * Λ) *
+        finiteModeRetainedEnergy eigenvalue f P ≤
+      finiteModeRetainedEnergy eigenvalue
+        (finiteModeHeatEvolution κ t eigenvalue f) P ∧
+      finiteModeRetainedEnergy eigenvalue
+        (finiteModeHeatEvolution κ t eigenvalue f) P ≤
+      Real.exp (-2 * κ * t * μ) *
+        finiteModeRetainedEnergy eigenvalue f P := by
+  classical
+  constructor
+  · have hfactor :
+        Real.exp (-κ * t * Λ) ^ 2 =
+          Real.exp (-2 * κ * t * Λ) := by
+      rw [pow_two, ← Real.exp_add]
+      congr 1
+      ring
+    unfold finiteModeRetainedEnergy
+    calc
+      Real.exp (-2 * κ * t * Λ) *
+          (∑ i, if P i then eigenvalue i * (f i) ^ 2 else 0) =
+        ∑ i, Real.exp (-2 * κ * t * Λ) *
+          (if P i then eigenvalue i * (f i) ^ 2 else 0) := by
+            rw [Finset.mul_sum]
+      _ ≤ ∑ i, if P i then
+          eigenvalue i *
+            (Real.exp (-κ * t * eigenvalue i) * f i) ^ 2
+          else 0 := by
+        apply Finset.sum_le_sum
+        intro i hi
+        by_cases hP : P i
+        · simp only [if_pos hP]
+          have harg : -κ * t * Λ ≤ -κ * t * eigenvalue i := by
+            have hmul := mul_le_mul_of_nonneg_left
+              (hupper i hP) (mul_nonneg hκ ht)
+            nlinarith [hmul]
+          have hexp :
+              Real.exp (-κ * t * Λ) ≤
+                Real.exp (-κ * t * eigenvalue i) :=
+            Real.exp_le_exp.mpr harg
+          have hnonneg₁ :
+              0 ≤ Real.exp (-κ * t * Λ) := by positivity
+          have hnonneg₂ :
+              0 ≤ Real.exp (-κ * t * eigenvalue i) := by positivity
+          have hsquare :
+              (Real.exp (-κ * t * Λ)) ^ 2 ≤
+                (Real.exp (-κ * t * eigenvalue i)) ^ 2 := by
+            nlinarith [mul_nonneg
+              (sub_nonneg.mpr hexp)
+              (add_nonneg hnonneg₁ hnonneg₂)]
+          have hweighted := mul_le_mul_of_nonneg_left
+            hsquare (heigenvalue i)
+          have hfield := mul_le_mul_of_nonneg_right
+            hweighted (sq_nonneg (f i))
+          calc
+            Real.exp (-2 * κ * t * Λ) *
+                (eigenvalue i * (f i) ^ 2) =
+              (eigenvalue i *
+                (Real.exp (-κ * t * Λ)) ^ 2) * (f i) ^ 2 := by
+                  rw [← hfactor]
+                  ring
+            _ ≤ (eigenvalue i *
+                (Real.exp (-κ * t * eigenvalue i)) ^ 2) *
+                (f i) ^ 2 := hfield
+            _ = eigenvalue i *
+                (Real.exp (-κ * t * eigenvalue i) * f i) ^ 2 := by
+                  ring
+        · simp [hP]
+  · have hfactor :
+        Real.exp (-κ * t * μ) ^ 2 =
+          Real.exp (-2 * κ * t * μ) := by
+      rw [pow_two, ← Real.exp_add]
+      congr 1
+      ring
+    unfold finiteModeRetainedEnergy
+    calc
+      (∑ i, if P i then
+          eigenvalue i *
+            (Real.exp (-κ * t * eigenvalue i) * f i) ^ 2
+          else 0) ≤
+        ∑ i, Real.exp (-2 * κ * t * μ) *
+          (if P i then eigenvalue i * (f i) ^ 2 else 0) := by
+        apply Finset.sum_le_sum
+        intro i hi
+        by_cases hP : P i
+        · simp only [if_pos hP]
+          have harg : -κ * t * eigenvalue i ≤ -κ * t * μ := by
+            have hmul := mul_le_mul_of_nonneg_left
+              (hlower i hP) (mul_nonneg hκ ht)
+            nlinarith [hmul]
+          have hexp :
+              Real.exp (-κ * t * eigenvalue i) ≤
+                Real.exp (-κ * t * μ) :=
+            Real.exp_le_exp.mpr harg
+          have hsquare :
+              (Real.exp (-κ * t * eigenvalue i)) ^ 2 ≤
+                (Real.exp (-κ * t * μ)) ^ 2 := by
+            nlinarith [sq_nonneg
+              (Real.exp (-κ * t * μ) -
+                Real.exp (-κ * t * eigenvalue i))]
+          have hweighted := mul_le_mul_of_nonneg_left
+            hsquare (heigenvalue i)
+          exact mul_le_mul_of_nonneg_right
+            (by
+              calc
+                eigenvalue i *
+                    (Real.exp (-κ * t * eigenvalue i)) ^ 2 ≤
+                  eigenvalue i *
+                    (Real.exp (-κ * t * μ)) ^ 2 := hweighted
+                _ = Real.exp (-2 * κ * t * μ) *
+                    (eigenvalue i * (f i) ^ 2) /
+                      ((f i) ^ 2) * ((f i) ^ 2) := by
+                        rw [← hfactor]
+                        ring)
+            (sq_nonneg (f i))
+          -- Reassociate the squared amplitude after applying the
+          -- nonnegative multiplier.
+          calc
+            eigenvalue i *
+                (Real.exp (-κ * t * eigenvalue i) * f i) ^ 2 ≤
+              eigenvalue i *
+                (Real.exp (-κ * t * μ) * f i) ^ 2 := by
+                  exact mul_le_mul_of_nonneg_left
+                    (mul_le_mul_of_nonneg_right
+                      (by
+                        nlinarith [sq_nonneg
+                          (Real.exp (-κ * t * μ) -
+                            Real.exp (-κ * t * eigenvalue i))])
+                      (sq_nonneg (f i)))
+                    (heigenvalue i)
+            _ = Real.exp (-2 * κ * t * μ) *
+                (eigenvalue i * (f i) ^ 2) := by
+                  rw [← hfactor]
+                  ring
+        · simp [hP]
+      _ = Real.exp (-2 * κ * t * μ) *
+          (∑ i, if P i then eigenvalue i * (f i) ^ 2 else 0) := by
+            rw [Finset.mul_sum]
+
+
 /-- The forcing-stability estimate for the finite skew-coupling
 implicit-midpoint resolvent is an equality exactly when the step is
 zero or the coupling annihilates the difference of the two solution
