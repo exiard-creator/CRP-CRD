@@ -21765,3 +21765,15 @@ Added `finiteGeneralEventConditionalDensity_finite_subpartition_reconstruct_nons
 
 **VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `08efdde`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. No `error/error.md` changes and no GitHub Actions were used.
 
+---
+
+## 入れ子有限イベントの条件付き状態に対する全確率混合則 (2026-12-29)
+
+Added `finiteGeneralEventConditionalDensity_nested_event_mixture` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For finite events S ⊆ T, it expresses the conditional state of T as the probability-weighted mixture of the conditional state on S and the conditional state on the newly added outcomes T \\ S. This is the nested-event law of total conditional state: the difference branch is disjoint from S by construction, so the original events need not be disjoint.
+
+**Assumptions:** finite coordinate and outcome types; a normalized finite POVM with positive effects; a finite density input; finite events S ⊆ T; and strictly positive probabilities for S and T \\ S. Disjoint additivity derives positivity of T. No commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection found no prior declaration. The theorem is placed immediately after `finiteGeneralEventConditionalDensity_disjoint_union`, which it uses, inside `namespace CRPCRD` and the existing section. It is outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
