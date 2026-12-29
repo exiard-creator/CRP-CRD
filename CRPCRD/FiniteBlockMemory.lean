@@ -998,4 +998,44 @@ theorem finiteNonautonomousVectorResolvedMemory_add_coupling
       rw [ih, Matrix.mulVec_add, Matrix.add_mulVec]
       abel
 
+
+/-- Joint bilinear expansion of finite nonautonomous resolved memory
+in both the time-dependent coupling channel and the unresolved input.
+Splitting each into two channels produces exactly the four pairwise
+responses, including the cross-channel contributions.
+
+**Assumptions:** finite resolved and unresolved coordinate dimensions,
+an arbitrary time-dependent real resolved matrix sequence, two
+arbitrary time-dependent rectangular coupling sequences, two
+arbitrary unresolved input histories, and a finite horizon. No
+symmetry, positivity, invertibility, stationarity, or contraction
+assumption is imposed. -/
+theorem finiteNonautonomousVectorResolvedMemory_bilinear_channel_input_expansion
+    (A : ℕ → Matrix (Fin r) (Fin r) ℝ)
+    (B C : ℕ → Matrix (Fin r) (Fin s) ℝ)
+    (u v : ℕ → Fin s → ℝ) (N : ℕ) :
+    finiteNonautonomousVectorResolvedMemory A
+        (fun k => B k + C k) (fun k => u k + v k) N =
+      finiteNonautonomousVectorResolvedMemory A B u N +
+        finiteNonautonomousVectorResolvedMemory A B v N +
+        finiteNonautonomousVectorResolvedMemory A C u N +
+        finiteNonautonomousVectorResolvedMemory A C v N := by
+  calc
+    finiteNonautonomousVectorResolvedMemory A
+        (fun k => B k + C k) (fun k => u k + v k) N =
+      finiteNonautonomousVectorResolvedMemory A B
+          (fun k => u k + v k) N +
+        finiteNonautonomousVectorResolvedMemory A C
+          (fun k => u k + v k) N := by
+            exact finiteNonautonomousVectorResolvedMemory_add_coupling
+              A B C (fun k => u k + v k) N
+    _ =
+      (finiteNonautonomousVectorResolvedMemory A B u N +
+        finiteNonautonomousVectorResolvedMemory A B v N) +
+      (finiteNonautonomousVectorResolvedMemory A C u N +
+        finiteNonautonomousVectorResolvedMemory A C v N) := by
+          rw [finiteNonautonomousVectorResolvedMemory_add,
+            finiteNonautonomousVectorResolvedMemory_add]
+    _ = _ := by abel
+
 end CRPCRD.Omnidirectional
