@@ -125,7 +125,7 @@
 | 三次元閉包 22.18 | FiniteHermitianCurrent.lean, FiniteContinuity.lean / finiteQuantumDensityRate_eq_neg_boundaryFlux, finiteHermitianCurrent_total_divergence_zero | 有限版 | 有限グラフ、Hermitian Hamiltonian、有限頂点領域 | 一部 | 局所保存則の有限グラフ版 |
 | 三次元閉包 22.21 | FiniteUnitaryFeedback.lean, FiniteVectorConnectionFeedback.lean, FiniteVectorKernelConnectionDynamics.lean / finiteKernelConnectionEvolution_preserves_positivity, finiteVectorKernelConnectionEvolution_uniform_bound | 有限版 | 有限次元密度行列、離散フィードバック更新、減衰条件 | 一部 | 連続PDE・ゲージ同変閉系の大域解は未形式化 |
 | 三次元閉包 22.22 | FiniteCurvatureEnergy.lean / finiteCurvatureEnergy_explicitEuler_nonincreasing, finiteCurvatureEnergy_explicitEuler_forced_quantitative_dissipation | 有限版 | 有限内積空間、曲率写像と随伴関係、Euler刻み条件 | 一部 | 有限次元離散エネルギー評価。多様体PDEは未形式化 |
-| 三次元閉包 22.23 | FiniteHolonomyFeedback.lean / finiteHolonomyFeedback_closed_rate, finiteHolonomyFeedback_source_reversal, finiteAffineHolonomy_evolution（未検証） | 有限版 | 有限経路、離散接続、時間アフィン更新 | 一部 | 有限経路の閉路率と、任意の有限経路に沿うアフィン接続の有限時間U(1)ホロノミー厳密発展則を形式化。連続ホロノミーの微分公式ではない |
+| 三次元閉包 22.23 | FiniteHolonomyFeedback.lean / finiteHolonomyFeedback_closed_rate, finiteHolonomyFeedback_source_reversal, finiteAffineHolonomy_evolution（未検証）, finiteHolonomyFeedback_closed_holonomy_evolution（未検証） | 有限版 | 有限経路、離散接続、時間アフィン更新 | 一部 | 有限経路の閉路率と、任意の有限経路に沿うアフィン接続の有限時間U(1)ホロノミー厳密発展則と、閉路で時間ゲージ項が消去されたフィードバック下の厳密発展則を形式化。連続ホロノミーの微分公式ではない |
 | 三次元閉包 24.1 | FiniteVectorCalculus.lean, FiniteWinding.lean / finiteCurl_finiteGradient_eq_zero, finiteVectorDivergence_finiteCurl_eq_zero, finitePhaseIncrementSum_eq_endpoint_difference | 有限版 | 有限差分作用素の可換性、有限位相列 | 一部 | 条件付き三次元閉包定理全体ではなく、離散恒等式の部分形式化 |
 | 三次元閉包 24.3 | — / — | 未形式化 | — | 未着手 | 波動・量子拡張の一般系は未形式化 |
 | 三次元閉包 24.4 | — / — | 未形式化 | — | 未着手 | 定理の論理的境界に対応するLean定理なし |
