@@ -9289,6 +9289,44 @@ theorem finiteGeneralEventConditionalDensity_disjoint_union
   rw [Finset.sum_union hST]
 
 
+/-- Conditioning on a larger finite event is the probability-weighted
+mixture of conditioning on a contained event and on the outcomes newly
+added by the larger event. This is the nested-event form of the
+law of total conditional state, obtained by splitting the larger event
+into the contained event and its set difference.
+
+**Assumptions:** finite coordinate and outcome types; a normalized
+finite POVM with positive effects; a finite density input; finite
+events S ⊆ T; and strictly positive probabilities for S and T \\ S.
+The probability of T is then positive by disjoint additivity. No
+commutativity, invertibility, or full-rank assumption is imposed. -/
+theorem finiteGeneralEventConditionalDensity_nested_event_mixture
+    (M : FiniteGeneralPOVM ι κ)
+    (S T : Finset κ)
+    (ρ : FiniteGeneralDensityState ι)
+    (hST : S ⊆ T)
+    (hpS : 0 < ∑ k in S, finiteGeneralMixedOutcomeProbability M k ρ)
+    (hpDiff : 0 < ∑ k in T \\ S, finiteGeneralMixedOutcomeProbability M k ρ) :
+    (∑ k in T, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+        (finiteGeneralEventConditionalDensity M T ρ (by
+          rw [← Finset.union_sdiff_of_subset hST, Finset.sum_union
+            (Finset.disjoint_sdiff_right)]
+          exact add_pos hpS hpDiff)).matrix =
+      (∑ k in S, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+          (finiteGeneralEventConditionalDensity M S ρ hpS).matrix +
+        (∑ k in T \\ S, finiteGeneralMixedOutcomeProbability M k ρ : ℂ) •
+          (finiteGeneralEventConditionalDensity M (T \\ S) ρ hpDiff).matrix := by
+  classical
+  have hdisj : Disjoint S (T \\ S) := Finset.disjoint_sdiff_right
+  have hunion : S ∪ (T \\ S) = T :=
+    Finset.union_sdiff_of_subset hST
+  have hmix :=
+    finiteGeneralEventConditionalDensity_disjoint_union
+      M S (T \\ S) ρ hdisj hpS hpDiff
+  rw [hunion] at hmix
+  exact hmix
+
+
 /-- A finite pairwise-disjoint family of outcome events has a
 conditional state equal to the probability-weighted mixture of the
 conditional states of its members. The union event is understood as
