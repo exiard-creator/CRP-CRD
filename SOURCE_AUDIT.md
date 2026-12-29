@@ -21726,3 +21726,16 @@ Added `finiteGeneralMixedOutcomeProbability_finite_disjoint_family_complement_eq
 **Duplicate and placement check:** exact declaration-name search found no prior declaration. The theorem is placed inside `namespace CRPCRD`, after all referenced complement and finite disjoint-union probability laws, outside proof blocks and doc-comment gaps. Its proof composes the complement identity with finite disjoint additivity. No existing definition or theorem statement was changed.
 
 **VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `2e09913`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies the exact complement formula for finite pairwise-disjoint event families. No `error/error.md` changes and no GitHub Actions were used. No `error/error.md` changes and no GitHub Actions were used.
+
+
+---
+
+## 非空な有限非交差イベント族の条件付き状態混合則（合併確率仮定の除去） (2026-12-29)
+
+Added `finiteGeneralEventConditionalDensity_finite_disjoint_union_of_nonempty` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It proves the finite disjoint-family conditional-state mixture law without separately assuming that the union event has positive probability: nonemptiness of the index family and strict positivity of each cell probability imply positivity of the union probability.
+
+**Assumptions:** finite coordinate and outcome types; a normalized finite POVM with positive effects; a finite density input; a nonempty finite event-index set; pairwise-disjoint outcome events; and strictly positive probability for each indexed event. No separate union-positivity, commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact declaration-name inspection found no prior declaration. The theorem is placed inside `namespace CRPCRD`, immediately after the existing finite-disjoint-family conditional-state mixture theorem it generalizes and before the next theorem's doc comment. The proof derives union positivity from one member's positive probability, nonnegativity of all other event probabilities, and finite disjoint additivity. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
