@@ -1,3 +1,15 @@
+## 有限一般 POVM の任意有限部分分割に対する任意行列選択出力の粗視化整合則 (2026-12-29)
+
+Added `finiteGeneralSelectiveMatrix_finite_disjoint_subpartition_sum_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. The theorem states that summing arbitrary-matrix selective Kraus outputs over the union of a finite pairwise-disjoint family of selected outcome events is exactly the same as summing the coarse-grained outputs of each cell. Unlike a full-partition reconstruction law, the selected family need not cover the outcome space.
+
+**Assumptions:** finite coordinate and outcome types; a finite index type with decidable equality; a finite general POVM; a finite family of outcome events that are pairwise disjoint on the selected index set; and an arbitrary complex input matrix. No positivity, Hermiticity, trace normalization, full-space coverage, commutativity, invertibility, or full-rank assumption is imposed.
+
+**Duplicate and placement check:** exact-name search found no existing declaration. The theorem is appended inside `namespace CRPCRD`, after all referenced definitions and existing arbitrary-matrix event identities, outside the earlier `noncomputable section`, proof blocks, and doc-comment gaps. All finite-type assumptions are explicit. Its proof is the finite `biUnion` sum decomposition. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** source implementation is pushed to `main`; Muse Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
 ## 有限一般 POVM の16段階有限イベント選択出力と Heisenberg 効果のトレース双対性 (2026-12-29)
 
 Added `finiteGeneralSelectiveMatrix_sixteen_stage_finite_event_effect_trace_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. It extends the fifteen-stage arbitrary-matrix finite-event trace-duality identity to sixteen sequential finite general-POVM instruments: the trace of the sixteen-stage selective Kraus output equals the trace pairing of the arbitrary input matrix with the composed sixteen-stage Heisenberg-picture event effect.
