@@ -9522,6 +9522,72 @@ theorem finiteGeneralEventSelectiveMatrix_trace_eq_effect_arbitrary_matrix
             (M.effects_positive k).sqrt_mul_self]
 
 
+/-- The selective map associated with any finite event is trace
+non-increasing on the positive-semidefinite cone. Its output trace
+cannot exceed the input trace, even when the input is not normalized
+to trace one. This is the finite-dimensional instrument form of
+probabilistic trace decrease for a selected measurement event.
+
+**Assumptions:** finite coordinate and outcome types (from the enclosing
+section); a normalized finite general POVM with positive effects; an
+arbitrary finite event; and an arbitrary complex input matrix assumed
+positive semidefinite. No trace-one normalization, commutativity,
+invertibility, or full-rank assumption is imposed. -/
+theorem finiteGeneralEventSelectiveMatrix_trace_le_input_trace
+    (M : FiniteGeneralPOVM ι κ)
+    (S : Finset κ)
+    (A : Matrix ι ι ℂ)
+    (hA : Matrix.PosSemidef A) :
+    (Matrix.trace
+      (∑ k in S,
+        finiteGeneralPOVMKraus M k * A *
+          (finiteGeneralPOVMKraus M k)ᴴ)).re ≤
+      (Matrix.trace A).re := by
+  classical
+  have htotal :
+      Matrix.trace
+        (∑ k,
+          finiteGeneralPOVMKraus M k * A *
+            (finiteGeneralPOVMKraus M k)ᴴ) =
+        Matrix.trace A := by
+    calc
+      Matrix.trace
+          (∑ k,
+            finiteGeneralPOVMKraus M k * A *
+              (finiteGeneralPOVMKraus M k)ᴴ) =
+          Matrix.trace (A * (∑ k, M.effects k)) :=
+        finiteGeneralEventSelectiveMatrix_trace_eq_effect_arbitrary_matrix
+          M Finset.univ A
+      _ = Matrix.trace A := by
+        rw [M.normalized, Matrix.mul_one]
+  calc
+    (Matrix.trace
+        (∑ k in S,
+          finiteGeneralPOVMKraus M k * A *
+            (finiteGeneralPOVMKraus M k)ᴴ)).re =
+        ∑ k in S,
+          (Matrix.trace
+            (finiteGeneralPOVMKraus M k * A *
+              (finiteGeneralPOVMKraus M k)ᴴ)).re := by
+          rw [Matrix.trace_sum, Complex.re_sum]
+    _ ≤
+        ∑ k,
+          (Matrix.trace
+            (finiteGeneralPOVMKraus M k * A *
+              (finiteGeneralPOVMKraus M k)ᴴ)).re := by
+          apply Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ S)
+          intro k hk hnot
+          exact finiteGeneralTrace_re_nonneg _
+            (hA.mul_mul_conjTranspose_same (finiteGeneralPOVMKraus M k))
+    _ =
+        (Matrix.trace
+          (∑ k,
+            finiteGeneralPOVMKraus M k * A *
+              (finiteGeneralPOVMKraus M k)ᴴ)).re := by
+          rw [Matrix.trace_sum, Complex.re_sum]
+    _ = (Matrix.trace A).re := congrArg Complex.re htotal
+
+
 /-- The unnormalized selective outputs of any finite event and its
 complement add exactly to the nonselective measurement output. This is
 the operator-level completeness law for coarse-grained instrument
