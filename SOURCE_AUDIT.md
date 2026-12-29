@@ -21610,3 +21610,15 @@ Added `finiteGeneralMixedOutcomeProbability_finite_subpartition_effect_trace` to
 **Duplicate and placement check:** exact declaration-name inspection found no prior declaration. The theorem is placed at the end of `namespace CRPCRD`, after the finite-subpartition effect-sum and Born-probability identities it references, outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
 
 **VERIFIED (Muse result, 2026-12-29):** Muse confirmed commit `d8c5ddb`: target module `CRPCRD.FiniteGeneralMixedInstrument` exited 0 with zero errors, and the full-repository build succeeded. This verifies `finiteGeneralMixedOutcomeProbability_finite_subpartition_effect_trace`. No `error/error.md` changes and no GitHub Actions were used.
+
+---
+
+## 有限一般 POVM の入れ子イベントに対する選択的出力の差集合分解 (2026-12-29)
+
+Added `finiteGeneralEventSelectiveMatrix_sdiff_decomposition_arbitrary_matrix` to `CRPCRD/FiniteGeneralMixedInstrument.lean`. For finite events S ⊆ T, the selective Kraus output of T is the sum of the selective output of S and that of T \\ S. This is an operator-valued decomposition law, not merely a scalar probability inequality.
+
+**Assumptions:** finite coordinate and outcome types; a finite general POVM with positive effects; finite events S ⊆ T; and an arbitrary complex input matrix. No positivity, Hermiticity, trace normalization, commutativity, invertibility, full-rank, or positive-probability assumption is imposed.
+
+**Duplicate and placement check:** exact-name inspection found no prior declaration. The theorem is placed at the end of `namespace CRPCRD`, after all referenced declarations and outside proof blocks and doc-comment gaps. No existing definition or theorem statement was changed.
+
+**UNVERIFIED:** implementation is pushed to `main`; Muse's Lean 4.19.0 target-module and full-repository builds are pending. No `error/error.md` changes and no GitHub Actions were used.
