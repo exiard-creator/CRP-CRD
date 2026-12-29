@@ -6596,6 +6596,11 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_kernel_trivial
   have hdiag_sum_zero :
       (∑ i, (c + G.potential i) * (x i) ^ 2) = 0 := by
     rw [hsplit, henergy] at hsum
+    have hdiag_nonneg :
+        0 ≤ ∑ i, (c + G.potential i) * (x i) ^ 2 := by
+      apply Finset.sum_nonneg
+      intro i hi
+      exact mul_nonneg (le_of_lt (hdiag i)) (sq_nonneg (x i))
     linarith
   have hterm_zero (i : Fin n) :
       (c + G.potential i) * (x i) ^ 2 = 0 := by
@@ -6608,12 +6613,7 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_kernel_trivial
   funext i
   have hx2 : (x i) ^ 2 = 0 := by
     rcases mul_eq_zero.mp (hterm_zero i) with hcoef | hsq
-    · have hdiag_nonneg :
-        0 ≤ ∑ i, (c + G.potential i) * (x i) ^ 2 := by
-      apply Finset.sum_nonneg
-      intro i hi
-      exact mul_nonneg (le_of_lt (hdiag i)) (sq_nonneg (x i))
-    linarith
+    · linarith [hdiag i]
     · exact hsq
   simp only [Pi.zero_apply]
   exact pow_eq_zero hx2
