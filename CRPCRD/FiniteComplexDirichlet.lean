@@ -497,4 +497,70 @@ theorem equal_intensity_different_relational_dissipation :
 
 end
 
+/-- The complex finite relational Dirichlet energy satisfies the
+parallelogram identity for arbitrary pairs of amplitude fields.
+The identity is valid for signed, directed edge weights and any real
+coupling coefficient; positivity, symmetry, and connectivity are
+not required.
+
+**Assumptions:** a finite vertex type, two complex-valued fields,
+arbitrary real directed edge weights, and an arbitrary real coupling. -/
+theorem finiteComplexRelationalDirichlet_parallelogram_identity
+    {n : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ)
+    (ψ φ : Fin n → ℂ) :
+    finiteComplexRelationalDirichlet γ W (fun i => ψ i + φ i) +
+      finiteComplexRelationalDirichlet γ W (fun i => ψ i - φ i) =
+    2 * finiteComplexRelationalDirichlet γ W ψ +
+      2 * finiteComplexRelationalDirichlet γ W φ := by
+  have hpoint (z w : ℂ) :
+      Complex.normSq (z + w) + Complex.normSq (z - w) =
+        2 * Complex.normSq z + 2 * Complex.normSq w := by
+    simp [Complex.normSq]
+    ring
+  unfold finiteComplexRelationalDirichlet
+  calc
+    (γ / 2) * ∑ i, ∑ j,
+        W i j * Complex.normSq ((ψ i + φ i) - (ψ j + φ j)) +
+      (γ / 2) * ∑ i, ∑ j,
+        W i j * Complex.normSq ((ψ i - φ i) - (ψ j - φ j)) =
+      (γ / 2) * ∑ i, ∑ j,
+        (W i j * Complex.normSq ((ψ i - ψ j) + (φ i - φ j)) +
+          W i j * Complex.normSq ((ψ i - ψ j) - (φ i - φ j))) := by
+        rw [← mul_add, ← Finset.sum_add_distrib]
+        congr 1
+        apply Finset.sum_congr rfl
+        intro i hi
+        rw [← Finset.sum_add_distrib]
+        apply Finset.sum_congr rfl
+        intro j hj
+        congr 1 <;> congr 1 <;> ring
+    _ = (γ / 2) * ∑ i, ∑ j,
+          (2 * (W i j * Complex.normSq (ψ i - ψ j)) +
+            2 * (W i j * Complex.normSq (φ i - φ j))) := by
+          congr 1
+          apply Finset.sum_congr rfl
+          intro i hi
+          apply Finset.sum_congr rfl
+          intro j hj
+          rw [hpoint]
+          ring
+    _ = (γ / 2) *
+          ((∑ i, ∑ j, 2 * (W i j * Complex.normSq (ψ i - ψ j))) +
+            ∑ i, ∑ j, 2 * (W i j * Complex.normSq (φ i - φ j))) := by
+          congr 1
+          rw [← Finset.sum_add_distrib]
+          apply Finset.sum_congr rfl
+          intro i hi
+          rw [← Finset.sum_add_distrib]
+          apply Finset.sum_congr rfl
+          intro j hj
+          rfl
+    _ = 2 * ((γ / 2) * ∑ i, ∑ j,
+            W i j * Complex.normSq (ψ i - ψ j)) +
+          2 * ((γ / 2) * ∑ i, ∑ j,
+            W i j * Complex.normSq (φ i - φ j)) := by
+          simp only [Finset.mul_sum]
+          ring
+
+
 end CRPCRD.Omnidirectional
