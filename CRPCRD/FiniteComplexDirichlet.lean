@@ -831,7 +831,8 @@ theorem finiteComplexRelationalDirichlet_imaginary_polarization_identity
       γ W ψ (fun i => Complex.I * φ i)
   have hpoint (z w : ℂ) :
       (z * star (Complex.I * w)).re = (z * star w).im := by
-    simp [Complex.star_mul, Complex.mul_re, Complex.mul_im]
+    simp [star_mul, Complex.mul_re, Complex.mul_im]
+    ring
   calc
     finiteComplexRelationalDirichlet γ W
         (fun i => ψ i + Complex.I * φ i) -
@@ -840,17 +841,17 @@ theorem finiteComplexRelationalDirichlet_imaginary_polarization_identity
       2 * γ * ∑ i, ∑ j, W i j *
         ((ψ i - ψ j) * star
           (Complex.I * φ i - Complex.I * φ j)).re := by
-            simpa [sub_mul, Complex.mul_sub] using hreal
+            simpa [mul_sub] using hreal
     _ = 2 * γ * ∑ i, ∑ j, W i j *
           ((ψ i - ψ j) * star (φ i - φ j)).im := by
-            congr 2
+            congr 1
             apply Finset.sum_congr rfl
             intro i hi
             apply Finset.sum_congr rfl
             intro j hj
             rw [show Complex.I * φ i - Complex.I * φ j =
               Complex.I * (φ i - φ j) by ring]
-            exact hpoint (ψ i - ψ j) (φ i - φ j)
+            rw [hpoint (ψ i - ψ j) (φ i - φ j)]
 
 
 end CRPCRD.Omnidirectional
