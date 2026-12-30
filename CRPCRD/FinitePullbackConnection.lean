@@ -1293,4 +1293,23 @@ theorem discreteGaugeTransform_comp
 
 
 
+/-- Pullback along two successive vertex maps commutes with an exact
+gauge transformation: the transformed connection can be pulled back
+in either stage, and the resulting gauge parameter is the pullback
+along the composite map. This is the joint functoriality law for the
+finite discrete connection and its vertex gauge action.
+
+**Assumptions:** arbitrary vertex types, maps between them, a real
+discrete connection, and a real-valued vertex gauge parameter. -/
+theorem discretePullbackConnection_comp_gauge
+    {N M Q : Type*} (p : N → M) (q : M → Q)
+    (A : DiscreteConnection Q) (χ : DiscreteGaugeParameter Q) :
+    discretePullbackConnection p
+        (discretePullbackConnection q (discreteGaugeTransform A χ)) =
+      discreteGaugeTransform
+        (discretePullbackConnection (q ∘ p) A)
+        (discretePullbackScalar (q ∘ p) χ) := by
+  rw [discretePullbackConnection_gauge,
+    discretePullbackConnection_comp, discretePullbackScalar_comp]
+
 end CRPCRD.Omnidirectional
