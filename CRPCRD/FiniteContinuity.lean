@@ -399,7 +399,6 @@ theorem finiteWeightedDensityDerivative_region_internal_edge_boundary_split
             apply Finset.sum_congr rfl
             intro i hi
             simp [finiteDensityDerivative, finiteDivergence]
-            ring
       _ = ∑ i ∈ S,
             -(φ i *
               ((∑ j ∈ S, J i j) + (∑ j ∈ Sᶜ, J i j))) := by
