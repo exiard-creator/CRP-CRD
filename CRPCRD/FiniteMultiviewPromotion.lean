@@ -397,6 +397,56 @@ theorem finiteMultiviewObjective_gap_controls_reconstruction_error
   have hbound : m * normSq3 (x - xstar) ≤ ε := le_trans hlower hgap
   exact (le_div_iff₀ hm).2 (by nlinarith)
 
+/-- A finite multiview objective gap is bounded above by the squared
+normal-equation residual divided by the coercivity constant. This is
+a complementary residual certificate: together with the usual
+coercive lower bound, it controls the objective error directly from
+the computable residual without first estimating the reconstruction
+error.
+
+**Assumptions:** a self-adjoint real-linear information operator on
+the finite three-dimensional coordinate space, a coercivity bound
+m > 0 on every error direction, and a normal-equation solution
+H xstar = b. No spectral decomposition or upper operator bound is
+required. -/
+theorem finiteMultiviewObjective_gap_le_residual_normSq_div_coercivity
+    (H : Vec3 →ₗ[ℝ] Vec3) (b xstar x : Vec3)
+    (m : ℝ) (hm : 0 < m)
+    (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
+    (hcoercive : ∀ e, m * normSq3 e ≤ dot3 (H e) e)
+    (hnormal : H xstar = b) :
+    finiteMultiviewObjective H b x -
+        finiteMultiviewObjective H b xstar ≤
+      normSq3 (H (x - xstar)) / m := by
+  let e := x - xstar
+  have hcoer := hcoercive e
+  have hnorme := multiview_normSq3_nonneg e
+  have hq_nonneg : 0 ≤ dot3 (H e) e :=
+    le_trans (mul_nonneg (le_of_lt hm) hnorme) hcoer
+  have hres_nonneg := multiview_normSq3_nonneg (H e)
+  have hcs := multiview_dot3_cauchy (H e) e
+  have hmul :
+      m * (dot3 (H e) e) ^ 2 ≤
+        normSq3 (H e) * dot3 (H e) e := by
+    calc
+      m * (dot3 (H e) e) ^ 2 ≤
+          m * (normSq3 (H e) * normSq3 e) :=
+        mul_le_mul_of_nonneg_left hcs (le_of_lt hm)
+      _ = normSq3 (H e) * (m * normSq3 e) := by ring
+      _ ≤ normSq3 (H e) * dot3 (H e) e :=
+        mul_le_mul_of_nonneg_left hcoer hres_nonneg
+  have hbound :
+      dot3 (H e) e ≤ normSq3 (H e) / m := by
+    apply (le_div_iff₀ hm).2
+    by_cases hq : dot3 (H e) e = 0
+    · simp [hq]
+    · have hqpos : 0 < dot3 (H e) e :=
+        lt_of_le_of_ne hq_nonneg (Ne.symm hq)
+      nlinarith [hmul]
+  rw [finiteMultiviewObjective_difference H b xstar x hself hnormal]
+  simpa [e] using hbound
+
+
 
 /--
 A normal-equation solution is a global minimizer of the finite
