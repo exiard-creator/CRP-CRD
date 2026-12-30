@@ -126,7 +126,6 @@ theorem pairRotation_normSq
   simp [pairNormSq, pairRotation]
   nlinarith
 
-/-- Composition law for two real planar rotations. -/
 /-- A planar pair rotation preserves the squared Euclidean norm
 for every vector if and only if its determinant factor is one. Thus
 the unit-circle condition on the coefficients is not merely sufficient
@@ -147,6 +146,7 @@ theorem pairRotation_normSq_iff_unit_determinant
   · intro h x
     exact pairRotation_normSq c s h x
 
+/-- Composition law for two real planar rotations. -/
 theorem pairRotation_compose
     (c₁ s₁ c₂ s₂ : ℝ) (x : RealPair) :
     pairRotation c₁ s₁ (pairRotation c₂ s₂ x) =
