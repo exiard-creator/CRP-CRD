@@ -238,4 +238,30 @@ theorem discreteFanCurvature_reverse
       simpa [List.reverse_cons] using hreverse ys x
 
 
+/-- The curvature of a finite fan is natural under an arbitrary
+vertex pullback: pulling back the edge connection and then summing
+the fan triangles agrees with mapping every boundary vertex first
+and evaluating the original fan curvature.
+
+**Assumptions:** arbitrary vertex types, an arbitrary vertex map,
+a real edge connection, an anchor, and a finite boundary list.
+No injectivity, surjectivity, antisymmetry, or nondegeneracy
+assumption is required. -/
+theorem discreteFanCurvature_pullback
+    {M Q : Type*} (q : M → Q)
+    (A : DiscreteConnection Q) (anchor : M) (xs : List M) :
+    discreteFanCurvature (discretePullbackConnection q A) anchor xs =
+      discreteFanCurvature A (q anchor) (xs.map q) := by
+  induction xs with
+  | nil =>
+      simp [discreteFanCurvature]
+  | cons x xs ih =>
+      cases xs with
+      | nil =>
+          simp [discreteFanCurvature]
+      | cons y rest =>
+          simp [discreteFanCurvature, discreteTriangleCurvature,
+            discretePullbackConnection, ih]
+
+
 end CRPCRD.Omnidirectional
