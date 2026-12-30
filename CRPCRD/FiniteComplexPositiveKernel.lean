@@ -1118,6 +1118,102 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_lt_original_iff_active_coo
     exact lt_of_le_of_ne hle hne
 
 
+/-- Under coordinatewise contractions, strict loss of total trace is
+equivalent to at least one sampling stage strictly damping a coordinate
+that initially carries positive diagonal mass. This localizes the
+cumulative-product criterion to an actual stage of the chain.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel, a
+finite list of nonnegative sampling profiles, and every profile bounded
+above by one at every coordinate. Empty chains are allowed. -/
+theorem finiteWeightedSamplePositiveKernelChain_trace_lt_original_iff_some_stage_strictly_damps_active_coordinate
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights : List (FiniteNonnegativeWeights N))
+    (hweight : ∀ w ∈ weights, ∀ i, w.value i ≤ 1) :
+    finiteComplexPositiveKernelTrace
+        (finiteWeightedSamplePositiveKernelChain K weights) <
+      finiteComplexPositiveKernelTrace K ↔
+    ∃ i, 0 < (K.kernel i i).re ∧
+      ∃ w ∈ weights, w.value i < 1 := by
+  have hprod_le :
+      ∀ ws : List (FiniteNonnegativeWeights N),
+        (∀ w ∈ ws, ∀ j, w.value j ≤ 1) →
+        ∀ j, (ws.map (fun w => w.value j)).prod ≤ 1 := by
+    intro ws
+    induction ws with
+    | nil =>
+        intro h j
+        simp
+    | cons w ws ih =>
+        intro h j
+        have hw : w.value j ≤ 1 := h w (by simp) j
+        have ht : (ws.map (fun v => v.value j)).prod ≤ 1 :=
+          ih (by
+            intro v hv k
+            exact h v (by simp [hv]) k) j
+        have hw0 : 0 ≤ w.value j := w.nonneg j
+        simp only [List.map_cons, List.prod_cons]
+        nlinarith [mul_nonneg hw0 (sub_nonneg.mpr ht)]
+  have hprod_lt_iff :
+      ∀ ws : List (FiniteNonnegativeWeights N),
+        (∀ v ∈ ws, ∀ j, v.value j ≤ 1) →
+        ∀ j, (ws.map (fun v => v.value j)).prod < 1 ↔
+          ∃ v ∈ ws, v.value j < 1 := by
+    intro ws
+    induction ws with
+    | nil =>
+        intro h j
+        simp
+    | cons v vs ih =>
+        intro h j
+        have hv0 : 0 ≤ v.value j := v.nonneg j
+        have hv1 : v.value j ≤ 1 := h v (by simp) j
+        have htail : ∀ u ∈ vs, ∀ k, u.value k ≤ 1 := by
+          intro u hu k
+          exact h u (by simp [hu]) k
+        have htail_le : (vs.map (fun u => u.value j)).prod ≤ 1 :=
+          hprod_le vs htail j
+        have htail_iff :=
+          ih htail j
+        simp only [List.map_cons, List.prod_cons]
+        constructor
+        · intro hprod
+          by_cases hvl : v.value j < 1
+          · exact Or.inl ⟨by simp, hvl⟩
+          · right
+            have hveq : v.value j = 1 :=
+              le_antisymm hv1 (le_of_not_gt hvl)
+            have htail_lt : (vs.map (fun u => u.value j)).prod < 1 := by
+              simpa [hveq] using hprod
+            exact htail_iff.mp htail_lt
+        · rintro (⟨hv_mem, hvl⟩ | hvs)
+          · have hmul : v.value j *
+                (vs.map (fun u => u.value j)).prod ≤ v.value j :=
+              mul_le_of_le_one_right hv0 htail_le
+            exact lt_of_le_of_lt hmul hvl
+          · have htail_lt :=
+              htail_iff.mpr hvs
+            have hmul : v.value j *
+                (vs.map (fun u => u.value j)).prod ≤
+                  (vs.map (fun u => u.value j)).prod := by
+              nlinarith [mul_nonneg
+                (1 - v.value j)
+                (vs.map (fun u => u.value j)).prod]
+            exact lt_of_le_of_lt hmul htail_lt
+  have hstrict :=
+    finiteWeightedSamplePositiveKernelChain_trace_lt_original_iff_active_coordinate
+      K weights hweight
+  rw [hstrict]
+  constructor
+  · rintro ⟨i, hdiag, hprod⟩
+    obtain ⟨w, hwmem, hwlt⟩ :=
+      (hprod_lt_iff weights hweight i).mp hprod
+    exact ⟨i, hdiag, w, hwmem, hwlt⟩
+  · rintro ⟨i, hdiag, w, hwmem, hwlt⟩
+    exact ⟨i, hdiag,
+      (hprod_lt_iff weights hweight i).mpr ⟨w, hwmem, hwlt⟩⟩
+
+
 /-- A finite chain of nonnegative diagonal samplings with a common
 coordinatewise upper bound B has an explicit exponential trace bound.
 
