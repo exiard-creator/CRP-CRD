@@ -1194,7 +1194,7 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_ge_coordinatewise_product
       finiteComplexPositiveKernelTrace
         (finiteWeightedSamplePositiveKernelChain K weights) := by
   have hlower_prod_nonneg :
-      ∀ ws : List (FiniteNonnegativeWeights N) (i : Fin N),
+      ∀ (ws : List (FiniteNonnegativeWeights N)) (i : Fin N),
         0 ≤ (ws.map (fun _ => lower.value i)).prod := by
     intro ws
     induction ws with
