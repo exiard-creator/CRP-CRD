@@ -68,4 +68,25 @@ theorem finiteCross3_firstVariation_split
       cross3 dGradρ phase + cross3 gradρ dPhase := by
   rfl
 
+/-- Exact two-parameter increment formula for the cross-product
+shear state. The mixed quadratic coefficient records both orders
+in which the two independent perturbations can enter the bilinear
+cross product. -/
+theorem finiteCross3_two_parameter_increment
+    (gradρ dGradρ₁ dGradρ₂ phase dPhase₁ dPhase₂ : Vec3)
+    (s t : ℝ) :
+    cross3 (gradρ + s • dGradρ₁ + t • dGradρ₂)
+      (phase + s • dPhase₁ + t • dPhase₂) =
+        cross3 gradρ phase
+          + s • finiteCross3FirstVariation gradρ dGradρ₁ phase dPhase₁
+          + t • finiteCross3FirstVariation gradρ dGradρ₂ phase dPhase₂
+          + s ^ 2 • cross3 dGradρ₁ dPhase₁
+          + (s * t) •
+              (cross3 dGradρ₁ dPhase₂ + cross3 dGradρ₂ dPhase₁)
+          + t ^ 2 • cross3 dGradρ₂ dPhase₂ := by
+  ext i
+  fin_cases i <;>
+    simp [cross3, finiteCross3FirstVariation, Pi.smul_apply] <;>
+    ring
+
 end CRPCRD.SpatialClosure
