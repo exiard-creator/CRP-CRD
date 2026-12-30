@@ -264,6 +264,39 @@ theorem discreteFanCurvature_pullback
             discretePullbackConnection, ih]
 
 
+/-- Fan curvature is natural under a vertex pullback even when
+the pulled-back connection is simultaneously changed by a gauge
+potential pulled back from the target. This combines pullback
+naturality with gauge cancellation, without an antisymmetry
+assumption on the edge connection.
+
+**Assumptions:** arbitrary source and target vertex types, a map
+between them, a real edge connection on the target, a real gauge
+potential on the target, an anchor, and a finite boundary list.
+-/
+theorem discreteFanCurvature_pullback_gauge_covariant
+    {M Q : Type*} (q : M → Q)
+    (A : DiscreteConnection Q) (χ : Q → ℝ)
+    (anchor : M) (xs : List M) :
+    discreteFanCurvature
+        (fun x y =>
+          discretePullbackConnection q A x y + χ (q y) - χ (q x))
+        anchor xs =
+      discreteFanCurvature A (q anchor) (xs.map q) := by
+  calc
+    discreteFanCurvature
+        (fun x y =>
+          discretePullbackConnection q A x y + χ (q y) - χ (q x))
+        anchor xs =
+      discreteFanCurvature (discretePullbackConnection q A)
+        anchor xs := by
+          exact discreteFanCurvature_gauge_invariant
+            (discretePullbackConnection q A)
+            (fun x => χ (q x)) anchor xs
+    _ = discreteFanCurvature A (q anchor) (xs.map q) :=
+      discreteFanCurvature_pullback q A anchor xs
+
+
 /-- Subdividing one boundary edge of a finite fan changes its fan
 curvature by exactly the curvature of the inserted triangle. This is
 the finite subdivision-defect formula: all fan triangles away from the
