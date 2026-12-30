@@ -431,4 +431,42 @@ theorem pairExchangeFlow_orientedArea_invariant
   ring
 
 
+/-- The pair-exchange flow preserves the Euclidean inner product
+of every two real balance--contrast vectors. This follows by
+polarization from norm preservation and the linearity of the
+coordinate rotation.
+
+**Assumptions:** arbitrary real angular rate and elapsed time,
+and two arbitrary vectors in the finite real pair plane. -/
+theorem pairExchangeFlow_innerProduct_invariant
+    (ω t : ℝ) (x y : RealPair) :
+    (pairExchangeFlow ω t x).1 * (pairExchangeFlow ω t y).1 +
+        (pairExchangeFlow ω t x).2 * (pairExchangeFlow ω t y).2 =
+      x.1 * y.1 + x.2 * y.2 := by
+  have hxy : pairExchangeFlow ω t (x + y) =
+      pairExchangeFlow ω t x + pairExchangeFlow ω t y := by
+    unfold pairExchangeFlow pairRotation
+    rcases x with ⟨a, b⟩
+    rcases y with ⟨c, d⟩
+    simp
+    constructor <;> ring
+  have hx := pairExchangeFlow_normSq ω t x
+  have hy := pairExchangeFlow_normSq ω t y
+  have hsum := pairExchangeFlow_normSq ω t (x + y)
+  rw [hxy] at hsum
+  change
+    (pairExchangeFlow ω t x).1 ^ 2 +
+      (pairExchangeFlow ω t x).2 ^ 2 =
+        x.1 ^ 2 + x.2 ^ 2 at hx
+  change
+    (pairExchangeFlow ω t y).1 ^ 2 +
+      (pairExchangeFlow ω t y).2 ^ 2 =
+        y.1 ^ 2 + y.2 ^ 2 at hy
+  change
+    ((pairExchangeFlow ω t x).1 + (pairExchangeFlow ω t y).1) ^ 2 +
+      ((pairExchangeFlow ω t x).2 + (pairExchangeFlow ω t y).2) ^ 2 =
+        (x.1 + y.1) ^ 2 + (x.2 + y.2) ^ 2 at hsum
+  nlinarith
+
+
 end CRPCRD
