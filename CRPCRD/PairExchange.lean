@@ -410,7 +410,7 @@ theorem pairExchangeFlow_compose_as_single_phase
       pairExchangeFlow 1 (ω * t + ν * s) x := by
   unfold pairExchangeFlow
   rw [pairRotation_compose]
-  have hangle : ω * t + ν * s = 1 * (ω * t + ν * s) := by ring
+  have hangle : 1 * (ω * t + ν * s) = ω * t + ν * s := by ring
   rw [hangle, Real.cos_add, Real.sin_add]
   congr 1 <;> ring
 
