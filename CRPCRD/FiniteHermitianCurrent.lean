@@ -763,4 +763,36 @@ theorem finiteQuantumDensityDerivative_region_weak_zero_iff_pointwise_zero
     intro i hi
     simp [h i hi]
 
+
+/-- A regional density-rate pairing is invariant under adding an
+arbitrary constant to every test-function value if and only if the
+total density rate inside that region vanishes. This is the exact
+finite local criterion for eliminating the constant test mode; it
+does not assume Hermiticity of the coupling matrix.
+
+**Assumptions:** a finite vertex set, an arbitrary complex coupling
+matrix and amplitude, and an arbitrary finite vertex region. -/
+theorem finiteQuantumDensityDerivative_region_constant_shift_invariant_iff_zero_total
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (S : Finset (Fin n)) :
+    (∀ (φ : Fin n → ℝ) (c : ℝ),
+      (∑ i ∈ S,
+        (φ i + c) * finiteQuantumDensityDerivative H ψ i) =
+        ∑ i ∈ S, φ i * finiteQuantumDensityDerivative H ψ i) ↔
+      ∑ i ∈ S, finiteQuantumDensityDerivative H ψ i = 0 := by
+  constructor
+  · intro h
+    have hzero := h (fun _ => 0) 1
+    simpa using hzero
+  · intro hzero φ c
+    calc
+      (∑ i ∈ S,
+          (φ i + c) * finiteQuantumDensityDerivative H ψ i) =
+        (∑ i ∈ S, φ i * finiteQuantumDensityDerivative H ψ i) +
+          c * (∑ i ∈ S, finiteQuantumDensityDerivative H ψ i) := by
+            simp [add_mul, Finset.sum_add_distrib, ← Finset.mul_sum]
+      _ = ∑ i ∈ S, φ i * finiteQuantumDensityDerivative H ψ i := by
+            rw [hzero]
+            simp
+
 end CRPCRD
