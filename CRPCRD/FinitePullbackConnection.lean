@@ -1311,5 +1311,6 @@ theorem discretePullbackConnection_comp_gauge
         (discretePullbackScalar (q ∘ p) χ) := by
   rw [discretePullbackConnection_gauge,
     discretePullbackConnection_comp, discretePullbackScalar_comp]
+  rw [discretePullbackConnection_gauge]
 
 end CRPCRD.Omnidirectional
