@@ -646,6 +646,7 @@ theorem finiteDirectionalDirichletForm_affine_mixture_identity
               w i j * ((f i - g i) - (f j - g j)) ^ 2) := by
         simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib]
         rw [← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum]
+        ring
 
 
 end CRPCRD.Omnidirectional
