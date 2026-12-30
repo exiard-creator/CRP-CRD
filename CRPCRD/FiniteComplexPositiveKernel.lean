@@ -849,6 +849,97 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_le_original
                   (hweight w (by simp) ))
 
 
+/-- Under coordinatewise contractions, the finite sampling chain
+preserves the original trace exactly if and only if every coordinate
+with positive original diagonal mass has total sampling weight one.
+This is the sharp equality case of trace monotonicity; coordinates
+with zero diagonal mass impose no saturation condition.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel, a
+finite list of coordinatewise nonnegative sampling profiles, and every
+profile bounded above by one at every coordinate. -/
+theorem finiteWeightedSamplePositiveKernelChain_trace_eq_original_iff_saturation
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights : List (FiniteNonnegativeWeights N))
+    (hweight : ∀ w ∈ weights, ∀ i, w.value i ≤ 1) :
+    finiteComplexPositiveKernelTrace
+        (finiteWeightedSamplePositiveKernelChain K weights) =
+      finiteComplexPositiveKernelTrace K ↔
+    ∀ i, (K.kernel i i).re = 0 ∨
+      (weights.map (fun w => w.value i)).prod = 1 := by
+  have hprod_bounds :
+      ∀ ws : List (FiniteNonnegativeWeights N),
+        (∀ w ∈ ws, ∀ i, w.value i ≤ 1) →
+        ∀ i, 0 ≤ (ws.map (fun w => w.value i)).prod ∧
+          (ws.map (fun w => w.value i)).prod ≤ 1 := by
+    intro ws
+    induction ws with
+    | nil =>
+        intro h i
+        simp
+    | cons w ws ih =>
+        intro h i
+        have hw0 : 0 ≤ w.value i := w.nonneg i
+        have hw1 : w.value i ≤ 1 := h w (by simp) i
+        have htail : ∀ v ∈ ws, ∀ j, v.value j ≤ 1 := by
+          intro v hv j
+          exact h v (by simp [hv]) j
+        have ht := ih htail i
+        simp only [List.map_cons, List.prod_cons]
+        constructor
+        · exact mul_nonneg hw0 ht.1
+        · nlinarith [mul_nonneg (1 - w.value i)
+            (1 - (ws.map (fun v => v.value i)).prod)]
+  have hprod_nonneg (i : Fin N) :
+      0 ≤ (weights.map (fun w => w.value i)).prod :=
+    (hprod_bounds weights hweight i).1
+  have hprod_le (i : Fin N) :
+      (weights.map (fun w => w.value i)).prod ≤ 1 :=
+    (hprod_bounds weights hweight i).2
+  have hdiag_nonneg (i : Fin N) : 0 ≤ (K.kernel i i).re :=
+    (finiteComplexPositiveKernel_diagonal_nonneg K i).1
+  have hgap :
+      finiteComplexPositiveKernelTrace K -
+        finiteComplexPositiveKernelTrace
+          (finiteWeightedSamplePositiveKernelChain K weights) =
+      ∑ i, (1 - (weights.map (fun w => w.value i)).prod) *
+        (K.kernel i i).re := by
+    rw [finiteComplexPositiveKernelTrace,
+      finiteWeightedSamplePositiveKernelChain_trace_eq]
+    rw [Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro i hi
+    ring
+  constructor
+  · intro heq
+    have hsum :
+        (∑ i, (1 - (weights.map (fun w => w.value i)).prod) *
+          (K.kernel i i).re) = 0 := by
+      rw [← hgap, sub_eq_zero.mpr heq]
+    have hterms := (Finset.sum_eq_zero_iff_of_nonneg
+      (fun i hi => mul_nonneg
+        (sub_nonneg.mpr (hprod_le i)) (hdiag_nonneg i))).mp hsum
+    intro i
+    have hterm := hterms i (Finset.mem_univ i)
+    rcases mul_eq_zero.mp hterm with hweightzero | hdiagzero
+    · exact Or.inr (sub_eq_zero.mp hweightzero)
+    · exact Or.inl hdiagzero
+  · intro hsat
+    have hsum :
+        (∑ i, (1 - (weights.map (fun w => w.value i)).prod) *
+          (K.kernel i i).re) = 0 := by
+      apply Finset.sum_eq_zero
+      intro i hi
+      rcases hsat i with hdiag | hweightone
+      · rw [hdiag]
+        simp
+      · rw [hweightone]
+        simp
+    have hdiff := hgap
+    rw [hsum] at hdiff
+    exact sub_eq_zero.mp hdiff
+
+
 /-- A finite chain of nonnegative diagonal samplings with a common
 coordinatewise upper bound B has an explicit exponential trace bound.
 
