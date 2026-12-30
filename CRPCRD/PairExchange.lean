@@ -123,7 +123,7 @@ theorem skew2_generator_existsUnique_iff_skew
     obtain ⟨ω, hω⟩ := skew2_generator_is_pair_exchange G hskew
     refine ⟨ω, hω, ?_⟩
     intro ω' hω'
-    exact skew2_generator_parameter_unique G ω ω' hω hω'
+    exact (skew2_generator_parameter_unique G ω ω' hω hω').symm
 
 /-- The complex number corresponding to a real pair. -/
 def pairToComplex (x : RealPair) : ℂ :=
