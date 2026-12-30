@@ -3247,7 +3247,18 @@ theorem finiteModeRetainedEnergy_heat_interval_loss_strict_iff_exists_active_pos
     finiteModeRetainedEnergy_heat_strict_iff_exists_active_positive_mode
       κ 0 t eigenvalue (finiteModeHeatEvolution κ s eigenvalue f) P
       hκ (by linarith) heigenvalue
-  simpa [finiteModeHeatEvolution, Real.exp_ne_zero] using hstrict
+  have hcomp :
+      finiteModeHeatEvolution κ t eigenvalue
+          (finiteModeHeatEvolution κ s eigenvalue f) =
+        finiteModeHeatEvolution κ (s + t) eigenvalue f := by
+    rw [finiteModeHeatEvolution_semigroup, add_comm t s]
+  have hzero_time :
+      finiteModeHeatEvolution κ 0 eigenvalue
+          (finiteModeHeatEvolution κ s eigenvalue f) =
+        finiteModeHeatEvolution κ s eigenvalue f := by
+    funext i
+    simp [finiteModeHeatEvolution]
+  simpa [sub_pos, hcomp, hzero_time, finiteModeHeatEvolution] using hstrict
 
 
 
