@@ -270,8 +270,7 @@ theorem finiteReferenceRoutedKernel_diagonal_invariant_iff_unit_or_inactive
             (Complex.normSq (ρ i) : ℂ) *
               finiteReferenceRoutedKernel φ τ i i := hscale
         _ = finiteReferenceRoutedKernel φ τ i i := by
-              rw [hunit]
-              ring
+              simp [hunit]
     · have hscale :=
         finiteReferenceRoutedKernel_diagonal_scale φ τ ρ i
       rw [hinactive] at hscale
