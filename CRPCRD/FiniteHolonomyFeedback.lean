@@ -820,4 +820,45 @@ theorem finiteHolonomyFeedback_fullyVarying_channel_product_disjoint_union
   rw [Finset.sum_union hdisj, Finset.card_union_of_disjoint hdisj]
 
 
+
+/-- The fully heterogeneous finite-channel holonomy product is
+compatible with an arbitrary finite partition of the channel set.
+The total phase is the sum of the block phases, and the multiplicity
+of the common initial holonomy is the sum of the block cardinalities.
+
+**Assumptions:** a finite channel type, a finite family of pairwise
+disjoint finite channel blocks, a common closed finite path, a common
+initial connection and temporal-gauge potential, and arbitrary real
+channel parameters and edge cochains. No positivity or nonvanishing
+assumption is required. -/
+theorem finiteHolonomyFeedback_fullyVarying_channel_product_partition
+    {V ι : Type*} [DecidableEq ι]
+    (A₀ : DiscreteConnection V)
+    (damping returned : ι → DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V)
+    (τ η coupling : ι → ℝ)
+    (blocks : Finset (Finset ι))
+    (hdisj : blocks.PairwiseDisjoint id)
+    (hclosed : discretePathEndpoint start vertices = start) :
+    (∏ k ∈ blocks.biUnion id,
+      discretePathHolonomy
+        (finiteAffineConnection A₀
+          (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+            (damping k) (returned k) Φ) (τ k))
+        start vertices) =
+      Complex.exp
+        (Complex.I *
+          (((∑ b ∈ blocks, ∑ k ∈ b,
+              τ k *
+                (-η k * discretePathIntegral (damping k) start vertices +
+                  coupling k * discretePathIntegral (returned k) start vertices)) : ℝ) : ℂ)) *
+        (discretePathHolonomy A₀ start vertices) ^
+          (∑ b ∈ blocks, b.card) := by
+  rw [finiteHolonomyFeedback_fullyVarying_channel_product
+    A₀ damping returned Φ start vertices τ η coupling
+    (blocks.biUnion id) hclosed]
+  rw [Finset.sum_biUnion hdisj, Finset.card_biUnion hdisj]
+
+
 end CRPCRD.Omnidirectional
