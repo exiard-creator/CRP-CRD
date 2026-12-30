@@ -542,4 +542,51 @@ theorem finiteCurvatureEnergy_explicitEuler_forced_varying_step_iterated_dissipa
       nlinarith [ih, h]
 
 
+/-- Exact finite-horizon energy ledger for forced explicit-Euler
+curvature updates with independently varying step sizes and source
+couplings. The terminal energy change is the sum of the signed
+codifferential dissipation, source correlation, and quadratic
+discrete-step correction at every update. Unlike the quantitative
+iterated estimate above, this identity needs no spectral-gap or
+small-step inequalities.
+
+**Assumptions:** real inner-product spaces with the specified
+curvature/codifferential adjunction; a fixed damping parameter;
+arbitrary finite sequences of real step sizes and source couplings;
+an arbitrary curvature trajectory and source sequence satisfying
+the explicit-Euler recurrence. -/
+theorem finiteCurvatureEnergy_explicitEuler_varying_step_exact_iterated_balance
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (η : ℝ) (N : ℕ) (τ coupling : ℕ → ℝ)
+    (curvature : ℕ → F) (source : ℕ → A)
+    (hupdate : ∀ k,
+      curvature (k + 1) =
+        curvature k + τ k •
+          D.d (finiteConnectionVelocity D η (coupling k)
+            (curvature k) (source k))) :
+    ‖curvature N‖ ^ 2 =
+      ‖curvature 0‖ ^ 2 +
+        ∑ k in Finset.range N,
+          (2 * τ k *
+              (-η * ‖D.codifferential (curvature k)‖ ^ 2 +
+                coupling k *
+                  (inner (D.codifferential (curvature k)) (source k) : ℝ)) +
+            (τ k) ^ 2 *
+              ‖D.d (finiteConnectionVelocity D η (coupling k)
+                (curvature k) (source k))‖ ^ 2) := by
+  induction N with
+  | zero =>
+      simp
+  | succ N ih =>
+      rw [Finset.sum_range_succ]
+      have hlocal :=
+        finiteCurvatureEnergy_explicitEuler_exact_dissipation_balance
+          D (τ N) η (coupling N) (curvature N) (source N)
+      rw [← hupdate N] at hlocal
+      nlinarith [ih, hlocal]
+
+
 end CRPCRD
