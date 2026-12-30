@@ -384,4 +384,39 @@ theorem finiteCoupledVectorKernelConnectionEvolution_density_phase_sum
       simp only [Finset.sum_range_succ]
       ring
 
+
+/-- The accumulated phase of the autonomous finite coupled
+kernel–connection dynamics satisfies an exact interval cocycle law:
+the phase over n+k updates is the phase over the first n updates plus
+the phase accumulated by restarting at the state reached at time n.
+
+**Assumptions:** fixed finite phase coefficients, an arbitrary real
+coupling matrix, feedback gain, readout map, and initial state. No
+symmetry, positivity, contraction, or bounded-readout hypothesis is
+required. -/
+theorem finiteCoupledVectorKernelConnectionEvolution_phase_sum_compose_horizons
+    {m : ℕ} (h : Fin m → ℝ) (A : Fin m → Fin m → ℝ)
+    (lam : ℝ) (readout : FiniteHermitianDensity2 → Fin m → ℝ)
+    (initial : FiniteHermitianDensity2 × (Fin m → ℝ))
+    (n k : ℕ) :
+    (∑ q ∈ Finset.range (n + k),
+      ∑ i : Fin m, h i *
+        (finiteCoupledVectorKernelConnectionEvolution h A lam
+          readout initial q).2 i) =
+      (∑ q ∈ Finset.range n,
+        ∑ i : Fin m, h i *
+          (finiteCoupledVectorKernelConnectionEvolution h A lam
+            readout initial q).2 i) +
+      (∑ q ∈ Finset.range k,
+        ∑ i : Fin m, h i *
+          (finiteCoupledVectorKernelConnectionEvolution h A lam
+            (finiteCoupledVectorKernelConnectionEvolution
+              h A lam readout initial n) q).2 i) := by
+  rw [Finset.sum_range_add]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro q hq
+  rw [finiteCoupledVectorKernelConnectionEvolution_compose_horizons
+    h A lam readout initial n q]
+
 end CRPCRD.Omnidirectional
