@@ -556,4 +556,28 @@ theorem pairExchangeFlow_finite_phase_schedule_orientedArea_invariant
 
 
 
+
+/-- Every finite schedule of pair-exchange phases preserves the
+Euclidean inner product of every ordered pair of balance--contrast
+vectors. Thus the finite schedule acts as an orthogonal transformation,
+not merely as a norm-preserving map on individual states.
+
+**Assumptions:** an arbitrary finite list of real phases and two
+arbitrary real vectors in the finite pair plane. No restriction on
+phase values or schedule length is required. -/
+theorem pairExchangeFlow_finite_phase_schedule_innerProduct_invariant
+    (phases : List ℝ) (x y : RealPair) :
+    (phases.foldr
+        (fun θ state => pairExchangeFlow 1 θ state) x).1 *
+        (phases.foldr
+          (fun θ state => pairExchangeFlow 1 θ state) y).1 +
+      (phases.foldr
+        (fun θ state => pairExchangeFlow 1 θ state) x).2 *
+        (phases.foldr
+          (fun θ state => pairExchangeFlow 1 θ state) y).2 =
+      x.1 * y.1 + x.2 * y.2 := by
+  rw [pairExchangeFlow_finite_phase_schedule,
+    pairExchangeFlow_finite_phase_schedule]
+  exact pairExchangeFlow_innerProduct_invariant 1 phases.sum x y
+
 end CRPCRD
