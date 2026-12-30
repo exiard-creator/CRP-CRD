@@ -324,6 +324,6 @@ theorem finiteTransitionCocycle_nonzero_groupoid_normalization
           (g i 0)⁻¹ := by ring
       _ = 1 := by
         rw [inv_mul_cancel₀ (hnonzero j)]
-        exact mul_inv_cancel₀ (hnonzero i)
+        simpa using mul_inv_cancel₀ (hnonzero i)
 
 end CRPCRD.Omnidirectional
