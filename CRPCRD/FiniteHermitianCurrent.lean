@@ -398,6 +398,39 @@ theorem finiteQuantumDensityRate_weighted_test_function_constant_shift_invariant
           ring
 
 
+/-- A vertex-dependent unitary phase change, applied covariantly to
+both the Hermitian coupling and the amplitude, leaves every oriented
+edge current unchanged. This is the finite local gauge-invariance
+law for the current observable.
+
+**Assumptions:** a finite vertex set, an arbitrary complex coupling
+matrix and amplitude, and a unit-modulus phase at each vertex
+expressed by the identity `star (g i) * g i = 1`. -/
+theorem finiteHermitianEdgeCurrent_localPhaseGauge_invariant
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ g : Fin n → ℂ)
+    (hg : ∀ i, star (g i) * g i = 1) (i j : Fin n) :
+    finiteHermitianEdgeCurrent
+        (fun i j => g i * H i j * star (g j))
+        (fun i => g i * ψ i) i j =
+      finiteHermitianEdgeCurrent H ψ i j := by
+  have hterm :
+      star (g i * ψ i) *
+          ((g i * H i j * star (g j)) * (g j * ψ j)) =
+        star (ψ i) * (H i j * ψ j) := by
+    calc
+      star (g i * ψ i) *
+          ((g i * H i j * star (g j)) * (g j * ψ j)) =
+        (star (g i) * g i) *
+          (star (ψ i) * (H i j * (star (g j) * g j) * ψ j)) := by
+            simp only [map_mul]
+            ring
+      _ = star (ψ i) * (H i j * ψ j) := by
+            rw [hg i, hg j]
+            ring
+  unfold finiteHermitianEdgeCurrent
+  exact congrArg (fun z : ℂ => (-2 : ℝ) * z.im) hterm
+
+
 end
 
 end CRPCRD
