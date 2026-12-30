@@ -191,6 +191,50 @@ theorem finiteQuantumTotalDensityDerivative_zero
   simpa using hlocal
 
 
+/-- For an arbitrary complex coupling matrix, total instantaneous
+density conservation in a fixed state is equivalent to the vanishing
+of the imaginary part of its full quadratic amplitude pairing. This
+is a statewise criterion and does not assume that the coupling is
+Hermitian; non-Hermitian couplings may still conserve total density
+for particular states.
+
+**Assumptions:** a finite vertex set, an arbitrary complex coupling
+matrix, and an arbitrary complex amplitude. -/
+theorem finiteQuantumTotalDensityDerivative_zero_iff_imaginary_quadratic_form
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ) :
+    (∑ i, finiteQuantumDensityDerivative H ψ i = 0) ↔
+      (∑ i, ∑ j,
+        (star (ψ i) * (H i j * ψ j)).im) = 0 := by
+  have hlocal (i : Fin n) :
+      finiteQuantumDensityDerivative H ψ i =
+        2 * (∑ j, (star (ψ i) * (H i j * ψ j)).im) := by
+    have h := finiteQuantumContinuityEquation H ψ i
+    change finiteQuantumDensityDerivative H ψ i +
+      (∑ j, -2 * (star (ψ i) * (H i j * ψ j)).im) = 0 at h
+    rw [← Finset.mul_sum] at h
+    linarith
+  have htotal :
+      (∑ i, finiteQuantumDensityDerivative H ψ i) =
+        2 * (∑ i, ∑ j,
+          (star (ψ i) * (H i j * ψ j)).im) := by
+    calc
+      (∑ i, finiteQuantumDensityDerivative H ψ i) =
+          ∑ i, 2 * (∑ j,
+            (star (ψ i) * (H i j * ψ j)).im) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              exact hlocal i
+      _ = 2 * (∑ i, ∑ j,
+            (star (ψ i) * (H i j * ψ j)).im) := by
+              rw [← Finset.mul_sum]
+  rw [htotal]
+  constructor
+  · intro h
+    exact (mul_eq_zero.mp h).resolve_left (by norm_num)
+  · intro h
+    simp [h]
+
+
 
 /-- In a finite region, the Hermitian quantum density rate equals
 the negative outward flux of the induced edge current. This is the
