@@ -95,4 +95,48 @@ theorem finiteTransitionCocycle_reverse
         (g j 0 * star (g j 0)) := by ring
     _ = 1 := by rw [hunit i, hunit j]; norm_num
 
+
+/-- Uniqueness of normalized finite cocycle trivializations up to a
+single global phase. If two unitary families both factor the same
+transition system, their patchwise factors differ by one common
+unit-modulus scalar, rather than by patch-dependent phases.
+
+**Assumptions:** a finite nonempty patch index, a transition system,
+and two pointwise unitary factor families that both reconstruct every
+transition as a factor times the conjugate of the target factor. -/
+theorem finiteTransitionCocycle_reference_factorization_unique_up_to_global_phase
+    {N : ℕ} [NeZero N] (g : FiniteTransitionSystem N)
+    (f h : Fin N → ℂ)
+    (hf : ∀ i j, g i j = f i * star (f j))
+    (hh : ∀ i j, g i j = h i * star (h j))
+    (hunit : ∀ i, f i * star (f i) = 1)
+    (hhunit : ∀ i, h i * star (h i) = 1) :
+    ∃ c : ℂ, c * star c = 1 ∧ ∀ i, h i = f i * c := by
+  refine ⟨star (f 0) * h 0, ?_, ?_⟩
+  · have hf0 := hunit 0
+    have hh0 := hhunit 0
+    have hf0' : star (f 0) * f 0 = 1 := by
+      simpa [mul_comm] using hf0
+    have hh0' : star (h 0) * h 0 = 1 := by
+      simpa [mul_comm] using hh0
+    calc
+      (star (f 0) * h 0) * star (star (f 0) * h 0) =
+          (star (f 0) * f 0) * (h 0 * star (h 0)) := by
+            simp [map_mul, mul_assoc, mul_comm]
+      _ = 1 := by rw [hf0', hh0]; norm_num
+  · intro i
+    have hf0' : star (f 0) * f 0 = 1 := by
+      simpa [mul_comm] using hunit 0
+    have hfactor := hh i 0
+    have ffactor := hf i 0
+    calc
+      h i = (star (f 0) * f 0) * h i := by rw [hf0']; ring
+      _ = star (f 0) * (f 0 * h i) := by ring
+      _ = star (f 0) * (star (f 0) * (f i * star (f 0)) * h i) := by
+        rw [ffactor]
+        simp [mul_assoc, hf0']
+      _ = f i * (star (f 0) * h 0) := by
+        rw [hfactor]
+        simp [mul_assoc, mul_comm, mul_left_comm]
+
 end CRPCRD.Omnidirectional
