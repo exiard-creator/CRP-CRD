@@ -175,10 +175,7 @@ to every transition.
 system, two unit-modulus frame families, and exact factorization of
 the transitions by each family. -/
 theorem finiteTransitionCocycle_same_factorization_iff_global_phase
-    {N : ℕ} [NeZero N] (g : FiniteTransitionSystem N)
-    (f h : Fin N → ℂ)
-    (hf : ∀ i j, g i j = f i * star (f j))
-    (hh : ∀ i j, g i j = h i * star (h j))
+    {N : ℕ} [NeZero N] (f h : Fin N → ℂ)
     (hunit : ∀ i, f i * star (f i) = 1)
     (hhunit : ∀ i, h i * star (h i) = 1) :
     (∀ i j, f i * star (f j) = h i * star (h j)) ↔
@@ -186,9 +183,8 @@ theorem finiteTransitionCocycle_same_factorization_iff_global_phase
   constructor
   · intro hsame
     exact finiteTransitionCocycle_reference_factorization_unique_up_to_global_phase
-      g f h
-      (fun i j => (hsame i j).symm.trans (hf i j))
-      hh hunit hhunit
+      (fun i j => f i * star (f j)) f h
+      (fun i j => rfl) hsame hunit hhunit
   · rintro ⟨c, hc, hrel⟩ i j
     calc
       f i * star (f j) =
