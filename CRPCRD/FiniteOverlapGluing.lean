@@ -326,4 +326,39 @@ theorem finiteTransitionCocycle_nonzero_groupoid_normalization
         rw [inv_mul_cancel₀ (hnonzero j)]
         simpa using mul_inv_cancel₀ (hnonzero i)
 
+
+/-- The finite multiplicative cocycle law is equivalent to
+factorization through any chosen reference patch, not only the
+distinguished patch `0`. The reference patch may be arbitrary,
+provided every transition into it is nonzero. This makes the
+reference-frame reconstruction independent of the choice of anchor.
+
+**Assumptions:** a finite nonempty patch index, a complex transition
+system, an arbitrary reference patch, and nonzero transitions from
+every patch to that reference. -/
+theorem finiteTransitionCocycle_composition_iff_arbitrary_reference_factorization
+    {N : ℕ} [NeZero N] (g : FiniteTransitionSystem N)
+    (r : Fin N) (hnonzero : ∀ j, g j r ≠ 0) :
+    (∀ i j k, g i j * g j k = g i k) ↔
+      ∀ i j, g i j = g i r * (g j r)⁻¹ := by
+  constructor
+  · intro hcompose i j
+    calc
+      g i j = g i j * (g j r * (g j r)⁻¹) := by
+        rw [mul_inv_cancel₀ (hnonzero j)]
+        ring
+      _ = (g i j * g j r) * (g j r)⁻¹ := by ring
+      _ = g i r * (g j r)⁻¹ := by rw [hcompose i j r]
+  · intro hfactor i j k
+    rw [hfactor i j, hfactor j k]
+    calc
+      (g i r * (g j r)⁻¹) *
+          (g j r * (g k r)⁻¹) =
+        g i r * ((g j r)⁻¹ * g j r) *
+          (g k r)⁻¹ := by ring
+      _ = g i r * (g k r)⁻¹ := by
+        rw [inv_mul_cancel₀ (hnonzero j)]
+        ring
+      _ = g i k := by rw [← hfactor i k]
+
 end CRPCRD.Omnidirectional
