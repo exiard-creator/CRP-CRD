@@ -43,6 +43,26 @@ theorem quadraticNode_negative_branch_speed_constraint
   field_simp
   <;> ring
 
+/-- On each regular branch, the signed transverse Jacobian times
+the corresponding signed branch speed is exactly one. Thus the
+orientation reversal of the negative branch is compensated by its
+opposite velocity, giving the same unit local branch flux on both
+sides of the creation event.
+
+**Assumptions:** a positive control parameter in the finite
+quadratic-node normal form. -/
+theorem quadraticNode_branch_jacobian_speed_product
+    (t : ℝ) (ht : 0 < t) :
+    quadraticNodeJacobian (Real.sqrt t) *
+        quadraticNodePositiveBranchSpeed t = 1 ∧
+      quadraticNodeJacobian (-Real.sqrt t) *
+        quadraticNodeNegativeBranchSpeed t = 1 := by
+  constructor
+  · simpa [quadraticNodeJacobian] using
+      quadraticNode_positive_branch_speed_constraint t ht
+  · simpa [quadraticNodeJacobian] using
+      quadraticNode_negative_branch_speed_constraint t ht
+
 /-- Both regular branches have the same speed magnitude. -/
 theorem quadraticNode_branch_speed_abs_equal
     (t : ℝ) (ht : 0 < t) :
