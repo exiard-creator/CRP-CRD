@@ -729,6 +729,68 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_eq_zero_iff_coordinatewise
       simp
 
 
+/-- The final trace after a finite nonnegative sampling chain is
+strictly positive exactly when at least one coordinate has both
+positive original diagonal population and a positive cumulative
+sampling-weight product. This distinguishes surviving population
+from coordinates erased by any sampling stage.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel and
+a finite list of coordinatewise nonnegative sampling profiles. The
+criterion includes empty chains and permits zero weights. -/
+theorem finiteWeightedSamplePositiveKernelChain_trace_pos_iff_active_coordinate
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights : List (FiniteNonnegativeWeights N)) :
+    0 < finiteComplexPositiveKernelTrace
+        (finiteWeightedSamplePositiveKernelChain K weights) ↔
+      ∃ i, 0 < (weights.map (fun w => w.value i)).prod ∧
+        0 < (K.kernel i i).re := by
+  have hprod_nonneg (i : Fin N) :
+      0 ≤ (weights.map (fun w => w.value i)).prod := by
+    induction weights with
+    | nil =>
+        simp
+    | cons w ws ih =>
+        simp only [List.map_cons, List.prod_cons]
+        exact mul_nonneg (w.nonneg i) ih
+  have hdiag_nonneg (i : Fin N) :
+      0 ≤ (K.kernel i i).re :=
+    (finiteComplexPositiveKernel_diagonal_nonneg K i).1
+  have hformula := finiteWeightedSamplePositiveKernelChain_trace_eq
+    K weights
+  constructor
+  · intro htrace
+    have hnot :
+        ¬ (∀ i, (weights.map (fun w => w.value i)).prod = 0 ∨
+          (K.kernel i i).re = 0) := by
+      intro hall
+      have hzero :=
+        (finiteWeightedSamplePositiveKernelChain_trace_eq_zero_iff_coordinatewise_annihilation
+          K weights).2 hall
+      exact (ne_of_gt htrace) hzero
+    push_neg at hnot
+    obtain ⟨i, hi⟩ := hnot
+    have hp : (weights.map (fun w => w.value i)).prod ≠ 0 := by
+      intro hz
+      exact hi (Or.inl hz)
+    have hd : (K.kernel i i).re ≠ 0 := by
+      intro hz
+      exact hi (Or.inr hz)
+    exact ⟨i, lt_of_le_of_ne (hprod_nonneg i) (Ne.symm hp),
+      lt_of_le_of_ne (hdiag_nonneg i) (Ne.symm hd)⟩
+  · rintro ⟨i, hp, hd⟩
+    have hterm :
+        (weights.map (fun w => w.value i)).prod *
+            (K.kernel i i).re ≤
+          ∑ j, (weights.map (fun w => w.value j)).prod *
+            (K.kernel j j).re := by
+      exact Finset.single_le_sum
+        (fun j hj => mul_nonneg (hprod_nonneg j) (hdiag_nonneg j))
+        (Finset.mem_univ i)
+    rw [← hformula] at hterm
+    exact lt_of_lt_of_le (mul_pos hp hd) hterm
+
+
 /-- Exact trace law for a finite chain of spatially uniform samplings.
 If every stage multiplies every coordinate by the same nonnegative
 factor q, then the trace is multiplied by q to the number of stages.
