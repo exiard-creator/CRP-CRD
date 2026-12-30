@@ -1346,4 +1346,18 @@ theorem discretePathHolonomy_conjugate_loop_eq
     _ = (p * p⁻¹) * l := by rw [← mul_assoc]
     _ = l := by rw [mul_inv_cancel₀ hp, one_mul]
 
+
+/-- The holonomy of every finite path defined by a real discrete
+connection lies on the unit circle. This U(1)-valuedness statement
+does not require antisymmetry, path closure, or any condition on the
+vertex type.
+
+**Assumptions:** an arbitrary vertex type, a real-valued edge
+connection, a starting vertex, and a finite vertex list. -/
+theorem discretePathHolonomy_norm_eq_one
+    {V : Type*} (A : DiscreteConnection V)
+    (start : V) (vertices : List V) :
+    ‖discretePathHolonomy A start vertices‖ = 1 := by
+  simp [discretePathHolonomy]
+
 end CRPCRD.Omnidirectional
