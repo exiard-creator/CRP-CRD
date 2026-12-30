@@ -164,6 +164,41 @@ theorem finiteTransitionCocycle_reference_factorization_unique_up_to_global_phas
       _ = f i * (star (f 0) * h 0) := by ring
 
 
+/-- Two unitary finite frame factorizations describe the same
+transition system exactly when their local frame factors differ by
+one common unit phase. This is the complete gauge-uniqueness criterion:
+the forward implication is rigidity of normalized trivializations,
+and the reverse implication shows that a global phase is invisible
+to every transition.
+
+**Assumptions:** a finite nonempty patch index, a complex transition
+system, two unit-modulus frame families, and exact factorization of
+the transitions by each family. -/
+theorem finiteTransitionCocycle_same_factorization_iff_global_phase
+    {N : ℕ} [NeZero N] (g : FiniteTransitionSystem N)
+    (f h : Fin N → ℂ)
+    (hf : ∀ i j, g i j = f i * star (f j))
+    (hh : ∀ i j, g i j = h i * star (h j))
+    (hunit : ∀ i, f i * star (f i) = 1)
+    (hhunit : ∀ i, h i * star (h i) = 1) :
+    (∀ i j, f i * star (f j) = h i * star (h j)) ↔
+      ∃ c : ℂ, c * star c = 1 ∧ ∀ i, h i = f i * c := by
+  constructor
+  · intro hsame
+    exact finiteTransitionCocycle_reference_factorization_unique_up_to_global_phase
+      g f h
+      (fun i j => (hsame i j).symm.trans (hf i j))
+      hh hunit hhunit
+  · rintro ⟨c, hc, hrel⟩ i j
+    calc
+      f i * star (f j) =
+          (f i * c) * star (f j * c) := by
+            rw [star_mul]
+            rw [hc]
+            ring
+      _ = h i * star (h j) := by rw [← hrel i, ← hrel j]
+
+
 /-- Pointwise multiplication of two normalized finite transition
 cocycles is again a reference-factorized cocycle, with local frame
 factors given by the pointwise products of the original factors.
