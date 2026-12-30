@@ -658,10 +658,13 @@ theorem finiteCovariantCirculationFrom_perturbation_strict_iff_exists_negative_l
         (∑ i ∈ Finset.range length,
           ((hbar / mass) *
             (δ (start + i + 1) - δ (start + i)) - B (start + i))) < 0 := by
-      apply Finset.sum_lt_sum
-      · intro i hi
-        exact hlocal i hi
-      · exact ⟨j, hj, hjneg⟩
+      have hlt := Finset.sum_lt_sum
+        (s := Finset.range length)
+        (f := fun i => (hbar / mass) *
+          (δ (start + i + 1) - δ (start + i)) - B (start + i))
+        (g := fun _ => (0 : ℝ))
+        (fun i hi => hlocal i hi) ⟨j, hj, hjneg⟩
+      simpa using hlt
     linarith
 
 
