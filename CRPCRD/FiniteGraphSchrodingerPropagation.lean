@@ -7009,8 +7009,12 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_positive_pairing_iff_nonzer
         intro j hj
         exact mul_nonneg (G.kappa_nonneg i j) (sq_nonneg (x i - x j))
       rw [hzero] at henergy
-      have hpairzero : (∑ i, f i * x i) = 0 := by simp [hzero]
-      rw [hpairzero] at henergy
+      simp only [Pi.zero_apply, zero_mul, Finset.sum_const_zero] at henergy
+      have hdiag_nonneg :
+          0 ≤ ∑ i, (c + G.potential i) * (x i) ^ 2 := by
+        apply Finset.sum_nonneg
+        intro i hi
+        exact mul_nonneg (le_of_lt (hdiag i)) (sq_nonneg (x i))
       linarith
     have hxzero : x = 0 := by
       funext i
@@ -7032,8 +7036,8 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_positive_pairing_iff_nonzer
       have hsq : (x i) ^ 2 = 0 :=
         (mul_eq_zero.mp hprod).resolve_left (ne_of_gt (hdiag i))
       exact (sq_eq_zero_iff).mp hsq
-    rw [hxzero]
-    simp
+    rw [hzero] at hpair
+    simp at hpair
   · intro hf
     exact finiteWeightedGraphP123Schrodinger_resolvent_strict_positive_pairing_of_nonzero_source
       G c hdiag x f hf hsolve
