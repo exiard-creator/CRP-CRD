@@ -406,6 +406,39 @@ theorem finiteComplexRelationalDirichlet_supportTranslation_invariant
       ring]
 
 
+/-- Under strictly positive coupling and nonnegative directed weights,
+invariance of the Dirichlet energy under adding a fixed vertex-offset
+field for every amplitude field is equivalent to that offset being
+constant across every edge of nonzero weight. The converse is the
+support-translation symmetry; the forward direction follows by testing
+the zero field and using positivity to rule out cancellation.
+
+**Assumptions:** a finite vertex type, positive real coupling,
+nonnegative real directed edge weights, and a complex vertex-offset
+field. No symmetry or connectivity assumption is required. -/
+theorem finiteComplexRelationalDirichlet_translation_invariant_forall_iff
+    {n : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ)
+    (z : Fin n → ℂ)
+    (hγ : 0 < γ) (hW : ∀ i j, 0 ≤ W i j) :
+    (∀ ψ : Fin n → ℂ,
+      finiteComplexRelationalDirichlet γ W
+        (fun i => ψ i + z i) =
+      finiteComplexRelationalDirichlet γ W ψ) ↔
+    ∀ i j, W i j ≠ 0 → z i = z j := by
+  constructor
+  · intro hinv i j hij
+    have hzero :
+        finiteComplexRelationalDirichlet γ W z = 0 := by
+      simpa [finiteComplexRelationalDirichlet] using
+        hinv (fun _ => 0)
+    exact
+      (finiteComplexRelationalDirichlet_eq_zero_iff_positive_edge_agreement
+        γ W z hγ hW).mp hzero i j (lt_of_le_of_ne (hW i j) (Ne.symm hij))
+  · intro hedge ψ
+    exact finiteComplexRelationalDirichlet_supportTranslation_invariant
+      γ W ψ z hedge
+
+
 /-- A common complex affine transformation of the amplitude field
 scales its finite relational Dirichlet energy by the squared modulus
 of the linear coefficient. The common offset cancels from every edge
