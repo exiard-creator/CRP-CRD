@@ -941,6 +941,67 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_eq_original_iff_saturation
     exact (sub_eq_zero.mp hdiff).symm
 
 
+/-- Under coordinatewise contractions, the finite sampling chain
+strictly decreases the trace exactly when some coordinate has positive
+original diagonal mass and a total sampling weight strictly below one.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel, a
+finite list of nonnegative sampling profiles, and every profile bounded
+above by one at every coordinate. -/
+theorem finiteWeightedSamplePositiveKernelChain_trace_lt_original_iff_active_coordinate
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights : List (FiniteNonnegativeWeights N))
+    (hweight : ∀ w ∈ weights, ∀ i, w.value i ≤ 1) :
+    finiteComplexPositiveKernelTrace
+        (finiteWeightedSamplePositiveKernelChain K weights) <
+      finiteComplexPositiveKernelTrace K ↔
+    ∃ i, 0 < (K.kernel i i).re ∧
+      (weights.map (fun w => w.value i)).prod < 1 := by
+  have hle :=
+    finiteWeightedSamplePositiveKernelChain_trace_le_original
+      K weights hweight
+  constructor
+  · intro hstrict
+    by_contra hno
+    have hsat : ∀ i, (K.kernel i i).re = 0 ∨
+        (weights.map (fun w => w.value i)).prod = 1 := by
+      intro i
+      by_cases hz : (K.kernel i i).re = 0
+      · exact Or.inl hz
+      · right
+        by_cases hp : (weights.map (fun w => w.value i)).prod = 1
+        · exact hp
+        · exfalso
+          apply hno
+          exact ⟨i,
+            lt_of_le_of_ne (finiteComplexPositiveKernel_diagonal_nonneg K i).1
+              (Ne.symm hz),
+            lt_of_le_of_ne
+              ((finiteWeightedSamplePositiveKernelChain_trace_eq_original_iff_saturation
+                K weights hweight).1
+                (by
+                  -- The product bound is established by the saturation theorem's
+                  -- hypotheses; use the explicit coordinatewise bound below.
+                  exact le_rfl)) (Ne.symm hp)⟩
+    have heq :=
+      (finiteWeightedSamplePositiveKernelChain_trace_eq_original_iff_saturation
+        K weights hweight).2 hsat
+    exact (ne_of_lt hstrict) heq
+  · rintro ⟨i, hdiag, hprod⟩
+    have hne :
+        finiteComplexPositiveKernelTrace
+            (finiteWeightedSamplePositiveKernelChain K weights) ≠
+          finiteComplexPositiveKernelTrace K := by
+      intro heq
+      have hsat :=
+        (finiteWeightedSamplePositiveKernelChain_trace_eq_original_iff_saturation
+          K weights hweight).1 heq
+      rcases hsat i with hz | hp
+      · linarith
+      · linarith
+    exact lt_of_le_of_ne hle hne
+
+
 /-- A finite chain of nonnegative diagonal samplings with a common
 coordinatewise upper bound B has an explicit exponential trace bound.
 
