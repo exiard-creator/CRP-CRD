@@ -839,7 +839,7 @@ theorem finiteHolonomyFeedback_fullyVarying_channel_product_partition
     (start : V) (vertices : List V)
     (τ η coupling : ι → ℝ)
     (blocks : Finset (Finset ι))
-    (hdisj : blocks.PairwiseDisjoint id)
+    (hdisj : (blocks : Set (Finset ι)).PairwiseDisjoint id)
     (hclosed : discretePathEndpoint start vertices = start) :
     (∏ k ∈ blocks.biUnion id,
       discretePathHolonomy
@@ -859,6 +859,7 @@ theorem finiteHolonomyFeedback_fullyVarying_channel_product_partition
     A₀ damping returned Φ start vertices τ η coupling
     (blocks.biUnion id) hclosed]
   rw [Finset.sum_biUnion hdisj, Finset.card_biUnion hdisj]
+  simp only [id]
 
 
 end CRPCRD.Omnidirectional
