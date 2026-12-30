@@ -159,4 +159,41 @@ theorem groupTransportedKernel_cancel_internal_spur
     groupTransportedKernel_cancel_endpoint_spur g hinv ψ start pre next,
     ← groupTransportedKernel_append]
 
+
+/-- Inserting any finite loop with identity group transport and the
+same base vertex at an arbitrary interior position leaves the
+transported relational kernel unchanged. This extends cancellation
+from a single edge-reversal spur to an arbitrary algebraically
+null-transported finite loop.
+
+**Assumptions:** a group-valued edge transport, a group-valued vertex
+field, arbitrary finite prefix, loop, and suffix, and the exact
+identity-transport condition for the inserted loop at the prefix
+endpoint. No inverse-edge law is required separately; it may be used
+to establish the loop condition. -/
+theorem groupTransportedKernel_cancel_null_loop
+    (g : V → V → G) (ψ : V → G)
+    (start : V) (pre loop suffix : List V)
+    (hloop :
+      pathTransport g (pathTransport g start pre).2 loop =
+        (1, (pathTransport g start pre).2)) :
+    groupTransportedKernel g ψ start
+      ((pre ++ loop) ++ suffix) =
+    groupTransportedKernel g ψ start (pre ++ suffix) := by
+  have hend :
+      (pathTransport g start (pre ++ loop)).2 =
+        (pathTransport g start pre).2 := by
+    rw [pathTransport_append]
+    simp [hloop]
+  have hmiddle :
+      groupTransportedKernel g ψ
+        (pathTransport g start pre).2 loop = 1 := by
+    unfold groupTransportedKernel
+    rw [hloop]
+    simp
+  rw [groupTransportedKernel_append]
+  rw [groupTransportedKernel_append]
+  rw [hend, hmiddle, one_mul]
+  rw [← groupTransportedKernel_append]
+
 end CRPCRD.Omnidirectional
