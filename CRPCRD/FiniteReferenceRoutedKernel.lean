@@ -631,7 +631,7 @@ theorem finiteWeightedReferenceRoutedKernel_trace_eq_weighted_routed_feature_nor
   intro i hi
   simp only [finiteWeightedSampleKernel, finiteReferenceRoutedKernel,
     finiteComplexGramKernel, finiteReferenceRoutedFeatures]
-  rw [Finset.mul_sum, Finset.sum_mul]
+  simp only [Finset.mul_sum, Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro k hk
   rw [← routedStarMul_eq_normSq]
