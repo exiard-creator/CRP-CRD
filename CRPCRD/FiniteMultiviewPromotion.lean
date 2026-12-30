@@ -91,6 +91,32 @@ theorem finiteMultiviewObjective_difference
 
 /-- Positive definiteness of H makes the normal-equation solution
 the unique minimizer of the finite multiview quadratic objective. -/
+/-- The objective gap is invariant under simultaneous translation
+of the candidate and normal-equation solution, provided the right-hand
+side is translated by the corresponding information-operator image.
+This expresses that reconstruction error depends only on the displacement,
+not on the chosen affine origin.
+
+**Assumptions:** a self-adjoint finite-dimensional information operator,
+a normal-equation solution H x₀ = b, and an arbitrary translation c.
+No positivity or coercivity is needed. -/
+theorem finiteMultiviewObjective_simultaneous_translation_invariant_gap
+    (H : Vec3 →ₗ[ℝ] Vec3) (b x₀ x c : Vec3)
+    (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
+    (hnormal : H x₀ = b) :
+    finiteMultiviewObjective H (b + H c) (x + c) -
+        finiteMultiviewObjective H (b + H c) (x₀ + c) =
+      finiteMultiviewObjective H b x -
+        finiteMultiviewObjective H b x₀ := by
+  have hnormal' : H (x₀ + c) = b + H c := by
+    rw [map_add, hnormal]
+  rw [finiteMultiviewObjective_difference
+      H (b + H c) (x₀ + c) (x + c) hself hnormal',
+    finiteMultiviewObjective_difference H b x₀ x hself hnormal]
+  have herror : (x + c) - (x₀ + c) = x - x₀ := by
+    abel
+  rw [herror]
+
 theorem finiteMultiview_normal_equation_unique_minimizer
     (H : Vec3 →ₗ[ℝ] Vec3) (b x₀ : Vec3)
     (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
