@@ -886,6 +886,78 @@ theorem finiteModeCoupling_implicitMidpoint_spectralEnergy_eq
   exact sub_eq_zero.mp hdiff
 
 
+/--
+Exact criterion for conservation of a diagonal weighted quadratic
+energy in one implicit-midpoint step. Without a skew-adjointness
+assumption, conservation holds precisely when the weighted midpoint
+power supplied by the coupling vanishes.
+
+**Assumptions:** finite coordinates, arbitrary real diagonal weights,
+an arbitrary real coupling matrix, a nonzero step size, and the
+implicit-midpoint update equation.
+-/
+theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_conserved_iff_zero_power
+    {n : ℕ} (w : Fin n → ℝ) (x xNext : Fin n → ℝ)
+    (V : Fin n → Fin n → ℝ) (τ : ℝ)
+    (hstep : ∀ i,
+      xNext i - x i =
+        τ * finiteModeCoupling V (fun j => (xNext j + x j) / 2) i)
+    (hτ : τ ≠ 0) :
+    (∑ i : Fin n, w i * xNext i ^ 2) =
+        ∑ i : Fin n, w i * x i ^ 2 ↔
+      (∑ i : Fin n, w i * ((xNext i + x i) / 2) *
+        finiteModeCoupling V (fun j => (xNext j + x j) / 2) i) = 0 := by
+  classical
+  let mid : Fin n → ℝ := fun i => (xNext i + x i) / 2
+  have hbalance :
+      (∑ i : Fin n, w i * xNext i ^ 2) -
+          ∑ i : Fin n, w i * x i ^ 2 =
+        2 * τ *
+          (∑ i : Fin n, w i * mid i *
+            finiteModeCoupling V mid i) := by
+    calc
+      (∑ i : Fin n, w i * xNext i ^ 2) -
+          ∑ i : Fin n, w i * x i ^ 2 =
+        ∑ i : Fin n, w i * (xNext i - x i) *
+          (xNext i + x i) := by
+            rw [← Finset.sum_sub_distrib]
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+      _ = ∑ i : Fin n, w i *
+          (τ * finiteModeCoupling V mid i) * (2 * mid i) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [hstep i]
+            dsimp [mid]
+            ring
+      _ = 2 * τ *
+          (∑ i : Fin n, w i * mid i *
+            finiteModeCoupling V mid i) := by
+            rw [Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+  constructor
+  · intro henergy
+    have hzero :
+        2 * τ *
+          (∑ i : Fin n, w i * mid i *
+            finiteModeCoupling V mid i) = 0 := by
+      rw [← hbalance, henergy]
+      ring
+    rcases mul_eq_zero.mp hzero with htwo | hpower
+    · exact absurd
+        ((mul_eq_zero.mp htwo).resolve_left (by norm_num)) hτ
+    · exact hpower
+  · intro hpower
+    have hdiff :
+        (∑ i : Fin n, w i * xNext i ^ 2) -
+          ∑ i : Fin n, w i * x i ^ 2 = 0 := by
+      rw [hbalance, hpower]
+      ring
+    exact sub_eq_zero.mp hdiff
+
 
 /-- Exact finite cutoff energy exchange under a skew, spectrally
 block-diagonal implicit-midpoint coupling. The change in energy retained
