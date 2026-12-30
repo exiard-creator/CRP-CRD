@@ -99,12 +99,12 @@ theorem finiteQubitDiagonalSU2Matrix_trace_eq_pow (n : Nat)
     Matrix.trace (finiteQubitDiagonalSU2Matrix n U) =
       (Matrix.trace (U : Matrix (Fin 2) (Fin 2) ℂ)) ^ n := by
   classical
-  simp only [Matrix.trace, finiteQubitDiagonalSU2Matrix]
+  simp only [Matrix.trace, Matrix.diag, finiteQubitDiagonalSU2Matrix]
   rw [show
       (∑ b : Fin 2, (U : Matrix (Fin 2) (Fin 2) ℂ) b b) ^ n =
         ∏ i : Fin n,
           ∑ b : Fin 2, (U : Matrix (Fin 2) (Fin 2) ℂ) b b by simp]
-  rw [← Finset.prod_univ_sum, Fintype.piFinset_univ]
+  rw [Finset.prod_univ_sum, Fintype.piFinset_univ]
 
 /-- The componentwise diagonal SU(2) action on any finite
 number of qubits has an explicit two-sided inverse: the action matrix
