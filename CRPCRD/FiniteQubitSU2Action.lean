@@ -331,8 +331,7 @@ theorem finiteTwoQubitTensorState_symmetric_singlet_pythagorean
         Complex.normSq ((ψ x + ψ (x.2, x.1)) / 2)) +
         2 * Complex.normSq ((ψ (0, 1) - ψ (1, 0)) / 2) := by
   classical
-  rw [Fintype.sum_prod_type]
-  simp [Complex.normSq, Fin.sum_univ_succ]
-  <;> ring
+  simp [Complex.normSq, Fintype.sum_prod_type, Fin.sum_univ_succ]
+  ring
 
 end CRPCRD
