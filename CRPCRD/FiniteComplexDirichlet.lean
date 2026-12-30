@@ -473,6 +473,56 @@ theorem finiteComplexRelationalDirichlet_eq_zero_iff_undirected_connected_consta
     exact hconstant i j
 
 
+/-- Adding an antisymmetric real perturbation to the directed edge
+weights leaves the finite complex relational Dirichlet energy unchanged.
+Thus the energy depends only on the symmetric part of the weight matrix,
+even before replacing the weights by their explicit symmetrization.
+
+**Assumptions:** a finite vertex type, arbitrary complex amplitudes,
+arbitrary real coupling and directed weights, and an antisymmetric
+real perturbation. No positivity or symmetry of the original weights
+is required. -/
+theorem finiteComplexRelationalDirichlet_antisymmetricWeight_perturbation_invariant
+    {n : ℕ} (γ : ℝ) (W A : Fin n → Fin n → ℝ)
+    (ψ : Fin n → ℂ)
+    (hA : ∀ i j, A j i = -A i j) :
+    finiteComplexRelationalDirichlet γ
+        (fun i j => W i j + A i j) ψ =
+      finiteComplexRelationalDirichlet γ W ψ := by
+  have hantisym :
+      ∑ i, ∑ j, A i j * Complex.normSq (ψ i - ψ j) = 0 := by
+    have hswap :
+        (∑ i, ∑ j, A i j * Complex.normSq (ψ i - ψ j)) =
+          ∑ i, ∑ j, A j i * Complex.normSq (ψ j - ψ i) := by
+      rw [Finset.sum_comm]
+    have hneg :
+        (∑ i, ∑ j, A j i * Complex.normSq (ψ j - ψ i)) =
+          - ∑ i, ∑ j, A i j * Complex.normSq (ψ i - ψ j) := by
+      calc
+        (∑ i, ∑ j, A j i * Complex.normSq (ψ j - ψ i)) =
+            ∑ i, ∑ j, -(A i j * Complex.normSq (ψ i - ψ j)) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              apply Finset.sum_congr rfl
+              intro j hj
+              rw [hA j i]
+              rw [show ψ j - ψ i = -(ψ i - ψ j) by ring,
+                Complex.normSq_neg]
+        _ = - ∑ i, ∑ j, A i j * Complex.normSq (ψ i - ψ j) := by
+              simp only [Finset.sum_neg_distrib]
+    rw [hswap] at hneg
+    linarith
+  unfold finiteComplexRelationalDirichlet
+  rw [Finset.sum_add_distrib]
+  simp only [mul_add]
+  rw [Finset.sum_add_distrib]
+  have hinner :
+      (∑ i, ∑ j, A i j * Complex.normSq (ψ i - ψ j)) = 0 :=
+    hantisym
+  rw [hinner]
+  ring
+
+
 /-- Constant unit amplitude on a two-point direction set. -/
 def twoPointUnitAmplitude : Fin 2 → ℂ := fun _ => 1
 
