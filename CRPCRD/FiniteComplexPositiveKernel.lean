@@ -447,8 +447,7 @@ theorem finiteWeightedSampleKernel_three_step_quadratic_eq {N : ℕ}
 to a finite positive kernel, preserving the positive-kernel structure.
 The list order is the order in which the samplings are applied. -/
 noncomputable def finiteWeightedSamplePositiveKernelChain
-    {N : ℕ} (K : FiniteComplexPositiveKernel N) :    List (FiniteNonnegativeWeights N) → FiniteComplexPositiveKernel N
-  | [] => K
+    {N : ℕ} (K : FiniteComplexPositiveKernel N) :    List (FiniteNonnegativeWeights N) → FiniteComplexPositiveKernel N  | [] => K
   | w :: ws =>
       finiteWeightedSamplePositiveKernelChain
         (finiteWeightedSamplePositiveKernel K w) ws
@@ -897,8 +896,7 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_le_original
         _ ≤ finiteComplexPositiveKernelTrace
             (finiteWeightedSamplePositiveKernel K w) :=
               ih (K := finiteWeightedSamplePositiveKernel K w) htail        _ ≤ finiteComplexPositiveKernelTrace K := by
-              simpa [finiteWeightedSamplePositiveKernel,
-                finiteComplexPositiveKernelTrace,
+              simpa [finiteWeightedSamplePositiveKernel,                finiteComplexPositiveKernelTrace,
                 finiteWeightedSampleKernelTrace,
                 finiteWeightedPositiveKernelTrace] using
                 (finiteWeightedSampleKernelTrace_le_original K w
@@ -1187,14 +1185,6 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_loss_eq_weighted_diagonal_
   ring
 
  
-/-- The trace loss of a concatenated finite sampling schedule is the
-sum of the loss over its first segment and the loss over its second
-segment, measured from the kernel produced by the first segment.
-This is an exact interval-composition law, not merely a bound.
-
-**Assumptions:** a finite Hermitian positive-semidefinite kernel and
-two finite lists of coordinatewise nonnegative sampling profiles.
-No contraction or strict-positivity assumption is required. -/
 /-- Finite sampling schedules compose exactly by list concatenation:
 applying the first schedule and then the second is the same positive
 kernel as applying their concatenated schedule.
@@ -1221,6 +1211,14 @@ theorem finiteWeightedSamplePositiveKernelChain_append
       exact ih (K := finiteWeightedSamplePositiveKernel K w)
 
 
+/-- The trace loss of a concatenated finite sampling schedule is the
+sum of the loss over its first segment and the loss over its second
+segment, measured from the kernel produced by the first segment.
+This is an exact interval-composition law, not merely a bound.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel and
+two finite lists of coordinatewise nonnegative sampling profiles.
+No contraction or strict-positivity assumption is required. -/
 theorem finiteWeightedSamplePositiveKernelChain_trace_loss_append_additive
     {N : ℕ} (K : FiniteComplexPositiveKernel N)
     (weights later : List (FiniteNonnegativeWeights N)) :
