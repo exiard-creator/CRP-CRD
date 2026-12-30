@@ -237,7 +237,7 @@ theorem finiteTwoQubitTensorState_symmetric_singlet_decomposition_unique
     have h01 := congrFun hqdecomp (0, 1)
     have h10 := congrFun hqdecomp (1, 0)
     have hsym := ht 0 1
-  change t (0, 1) = t (1, 0) at hsym
+    change t (0, 1) = t (1, 0) at hsym
     simp [finiteTwoQubitSU2Singlet] at h01 h10
     dsimp [c]
     linear_combination (-h01 + h10 - hsym) / 2
