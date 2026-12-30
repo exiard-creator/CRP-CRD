@@ -375,8 +375,7 @@ theorem discreteFanCurvature_reanchor_invariant
             discretePathIntegral A anchor [first] := by ring
       _ = discretePathIntegral A first
             ((rest ++ [anchor]) ++ [first]) := by
-              rw [discretePathIntegral_append, hendpoint]
-              simp [discretePathIntegral, add_comm]
+              conv_rhs => rw [discretePathIntegral_append, hendpoint]
   calc
     discreteFanCurvature A anchor (first :: rest) =
         discreteFanBoundaryCirculation A anchor (first :: rest) :=
