@@ -162,4 +162,27 @@ theorem discreteFanCurvature_append_triangle
           ring
 
 
+/-- Splitting a finite fan at a shared boundary vertex separates its
+curvature into the fan up to that vertex and the fan of the remaining
+boundary segment. The identity holds for arbitrary lists and does not
+require antisymmetry of the edge cochain. -/
+theorem discreteFanCurvature_concat_split
+    {V : Type*} (A : DiscreteConnection V) (anchor : V)
+    (xs : List V) (y : V) (ys : List V) :
+    discreteFanCurvature A anchor (xs ++ y :: ys) =
+      discreteFanCurvature A anchor (xs ++ [y]) +
+        discreteFanCurvature A anchor (y :: ys) := by
+  induction xs with
+  | nil =>
+      simp [discreteFanCurvature]
+  | cons x xs ih =>
+      cases xs with
+      | nil =>
+          simp [discreteFanCurvature]
+      | cons z rest =>
+          simp only [List.cons_append, discreteFanCurvature]
+          rw [ih]
+          ring
+
+
 end CRPCRD.Omnidirectional
