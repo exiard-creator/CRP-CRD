@@ -308,6 +308,6 @@ theorem finiteCutFlux_union_intersection
     ← finiteDivergence_sum_eq_cutFlux J hanti (S ∩ T),
     ← finiteDivergence_sum_eq_cutFlux J hanti S,
     ← finiteDivergence_sum_eq_cutFlux J hanti T]
-  exact Finset.sum_union_inter (fun i => finiteDivergence J i) S T
+  exact Finset.sum_union_inter
 
 end CRPCRD
