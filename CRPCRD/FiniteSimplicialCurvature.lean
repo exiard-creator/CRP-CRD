@@ -461,4 +461,36 @@ theorem discreteFanCurvature_reanchor_invariant
         (rest ++ [anchor])).symm
 
 
+
+/-- Fan-curvature pullback is coherent under composition of vertex
+maps: two successive pullbacks give the same result as evaluating
+the original fan after mapping its anchor and boundary list through
+both maps. This is the finite simplicial composition law for fan
+curvature.
+
+**Assumptions:** arbitrary source, intermediate, and target vertex
+types, two vertex maps, a real edge connection, an anchor, and a
+finite boundary list. No injectivity, surjectivity, antisymmetry, or
+nondegeneracy assumption is required. -/
+theorem discreteFanCurvature_pullback_comp
+    {N M Q : Type*} (p : N → M) (q : M → Q)
+    (A : DiscreteConnection Q) (anchor : N) (xs : List N) :
+    discreteFanCurvature
+        (discretePullbackConnection p
+          (discretePullbackConnection q A)) anchor xs =
+      discreteFanCurvature A (q (p anchor))
+        ((xs.map p).map q) := by
+  calc
+    discreteFanCurvature
+        (discretePullbackConnection p
+          (discretePullbackConnection q A)) anchor xs =
+      discreteFanCurvature (discretePullbackConnection q A)
+        (p anchor) (xs.map p) :=
+      discreteFanCurvature_pullback p
+        (discretePullbackConnection q A) anchor xs
+    _ = discreteFanCurvature A (q (p anchor))
+          ((xs.map p).map q) :=
+      discreteFanCurvature_pullback q A (p anchor) (xs.map p)
+
+
 end CRPCRD.Omnidirectional
