@@ -233,13 +233,10 @@ theorem anisotropicMemoryResponse_split_at_horizon
         K (m + j) * f (n - 1 - j)) := by
   rw [Finset.sum_range_add]
   congr 1
-  · apply Finset.sum_congr rfl
-    intro k hk
-    rfl
-  · apply Finset.sum_congr rfl
-    intro j hj
-    congr 1
-    · rfl
-    · congr 1 <;> omega
+  apply Finset.sum_congr rfl
+  intro j hj
+  have hjlt : j < n := Finset.mem_range.mp hj
+  have hindex : m + n - 1 - (m + j) = n - 1 - j := by omega
+  rw [hindex]
 
 end CRPCRD.Omnidirectional
