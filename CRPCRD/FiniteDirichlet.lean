@@ -688,4 +688,59 @@ theorem finiteDirectionalDirichletForm_affine_mixture_strict
   nlinarith
 
 
+/-- The finite directional Dirichlet energy of an interior affine mixture
+is strictly below the corresponding weighted mean exactly when the
+profile difference changes across at least one positively weighted
+directed edge. This criterion applies to arbitrary nonnegative sparse
+directed weights; completeness, symmetry, and connectivity are not
+required.
+
+**Assumptions:** a finite vertex type, nonnegative directed edge
+weights, two real profiles, and a mixing parameter strictly between
+zero and one. -/
+theorem finiteDirectionalDirichletForm_affine_mixture_strict_iff_positive_edge_difference
+    {n : ℕ} (w : Fin n → Fin n → ℝ)
+    (f g : Fin n → ℝ) (t : ℝ)
+    (hw : ∀ i j, 0 ≤ w i j)
+    (ht₀ : 0 < t) (ht₁ : t < 1) :
+    finiteDirectionalDirichletForm w
+        (fun i => t * f i + (1 - t) * g i) <
+      t * finiteDirectionalDirichletForm w f +
+        (1 - t) * finiteDirectionalDirichletForm w g ↔
+      ∃ i j, 0 < w i j ∧
+        f i - g i ≠ f j - g j := by
+  have hdiff_nonneg :=
+    finiteDirectionalDirichletForm_nonneg w
+      (fun i => f i - g i) hw
+  have htpos : 0 < t * (1 - t) :=
+    mul_pos ht₀ (by linarith)
+  have hidentity :=
+    finiteDirectionalDirichletForm_affine_mixture_identity w f g t
+  constructor
+  · intro hstrict
+    have hdiff_ne :
+        finiteDirectionalDirichletForm w (fun i => f i - g i) ≠ 0 := by
+      intro hzero
+      rw [hzero] at hidentity
+      linarith
+    by_contra hnone
+    push_neg at hnone
+    have hzero :=
+      (finiteDirectionalDirichletForm_eq_zero_iff_positive_support_agreement
+        w (fun i => f i - g i) hw).mpr hnone
+    exact hdiff_ne hzero
+  · rintro ⟨i, j, hwij, hneq⟩
+    have hdiff_ne :
+        finiteDirectionalDirichletForm w (fun k => f k - g k) ≠ 0 := by
+      intro hzero
+      have hagree :=
+        (finiteDirectionalDirichletForm_eq_zero_iff_positive_support_agreement
+          w (fun k => f k - g k) hw).mp hzero
+      exact hneq (hagree i j hwij)
+    have hdiff_pos :
+        0 < finiteDirectionalDirichletForm w (fun k => f k - g k) :=
+      lt_of_le_of_ne hdiff_nonneg (Ne.symm hdiff_ne)
+    nlinarith
+
+
 end CRPCRD.Omnidirectional
