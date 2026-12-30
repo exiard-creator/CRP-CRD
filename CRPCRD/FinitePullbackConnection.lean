@@ -1338,10 +1338,12 @@ theorem discretePathHolonomy_conjugate_loop_eq
   let p := discretePathHolonomy A start path
   let l := discretePathHolonomy A
     (discretePathEndpoint start path) loop
+  have hp : p ≠ 0 := by
+    simp [p, discretePathHolonomy]
   change p * (l * p⁻¹) = l
   calc
     p * (l * p⁻¹) = p * (p⁻¹ * l) := by rw [mul_comm l p⁻¹]
     _ = (p * p⁻¹) * l := by rw [← mul_assoc]
-    _ = l := by rw [mul_inv_cancel, one_mul]
+    _ = l := by rw [mul_inv_cancel₀ hp, one_mul]
 
 end CRPCRD.Omnidirectional
