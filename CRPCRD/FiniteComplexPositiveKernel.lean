@@ -587,7 +587,7 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_ge_pow
         have htail : ∀ v ∈ ws, ∀ j, m ≤ v.value j := by
           intro v hv j
           exact h v (by simp [hv]) j
-        simp only [List.map_cons, List.prod_cons, List.length_cons]
+        simp only [List.map_cons, List.prod_cons, List.length_cons, pow_succ']
         exact mul_le_mul hw (ih htail i) (pow_nonneg hm _) (w.nonneg i)
   rw [finiteWeightedSamplePositiveKernelChain_trace_eq]
   calc
