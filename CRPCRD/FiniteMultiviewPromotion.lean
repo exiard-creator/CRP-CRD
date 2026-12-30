@@ -708,4 +708,31 @@ theorem finiteMultiview_operator_pairwise_lower_bound
   simpa [map_sub] using hbound
 
 
+/-- A finite multiview information operator satisfying a uniform
+coercivity lower bound and a squared operator-norm upper bound is
+quantitatively bi-Lipschitz on pairs of reconstructions. The lower
+estimate prevents distinct states from collapsing under observation,
+while the upper estimate controls observation sensitivity.
+
+**Assumptions:** a linear operator on the finite three-dimensional
+real coordinate space; constants m > 0 and L ≥ 0; the coercivity
+inequality m‖e‖² ≤ ⟨He,e⟩ for every error vector; and the squared
+operator bound ‖He‖² ≤ L‖e‖² for every error vector. No
+self-adjointness, surjectivity, or normal-equation solution is required. -/
+theorem finiteMultiview_operator_pairwise_two_sided_bounds
+    (H : Vec3 →ₗ[ℝ] Vec3) (x y : Vec3)
+    (m L : ℝ) (hm : 0 < m) (hL : 0 ≤ L)
+    (hcoercive : ∀ e, m * normSq3 e ≤ dot3 (H e) e)
+    (hoperator : ∀ e, normSq3 (H e) ≤ L * normSq3 e) :
+    m ^ 2 * normSq3 (x - y) ≤ normSq3 (H x - H y) ∧
+      normSq3 (H x - H y) ≤ L * normSq3 (x - y) := by
+  have hlower :=
+    finiteMultiview_operator_pairwise_lower_bound
+      H x y m hm hcoercive
+  have hupper := hoperator (x - y)
+  constructor
+  · exact hlower
+  · simpa [map_sub] using hupper
+
+
 end CRPCRD.Omnidirectional
