@@ -397,8 +397,8 @@ theorem finiteWeightedSampleKernel_compose {N : ℕ}
           FiniteNonnegativeWeights N) := by
   funext i j
   simp only [finiteWeightedSampleKernel]
-  rw [Real.sqrt_mul (w.nonneg i) (v.nonneg i),
-      Real.sqrt_mul (w.nonneg j) (v.nonneg j)]
+  rw [Real.sqrt_mul (w.nonneg i) (v.value i),
+      Real.sqrt_mul (w.nonneg j) (v.value j)]
   push_cast
   ring
 
