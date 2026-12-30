@@ -568,4 +568,30 @@ theorem finiteHermitianEdgeCurrent_commonScalar_scale
   simp only [Complex.mul_im, him, zero_mul, add_zero]
   ring
 
+
+/-- The instantaneous finite Schrödinger density rate is homogeneous
+of degree two under a common complex rescaling of the amplitude. The
+factor is the squared modulus of the scalar, independently of any
+Hermiticity assumption on the coupling matrix.
+
+**Assumptions:** a finite vertex set, an arbitrary complex coupling
+matrix and amplitude, and an arbitrary complex scalar. -/
+theorem finiteQuantumDensityDerivative_commonScalar_scale
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (c : ℂ) (i : Fin n) :
+    finiteQuantumDensityDerivative H (fun k => c * ψ k) i =
+      (star c * c).re * finiteQuantumDensityDerivative H ψ i := by
+  have hlocal (χ : Fin n → ℂ) :
+      finiteQuantumDensityDerivative H χ i =
+        -finiteHermitianCurrentDivergence H χ i := by
+    have h := finiteQuantumContinuityEquation H χ i
+    change finiteQuantumDensityDerivative H χ i +
+      finiteHermitianCurrentDivergence H χ i = 0 at h
+    linarith
+  rw [hlocal (fun k => c * ψ k), hlocal ψ]
+  unfold finiteHermitianCurrentDivergence
+  simp_rw [finiteHermitianEdgeCurrent_commonScalar_scale]
+  rw [← Finset.mul_sum]
+  ring
+
 end CRPCRD
