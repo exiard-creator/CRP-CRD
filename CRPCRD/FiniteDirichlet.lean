@@ -960,7 +960,10 @@ theorem finiteDirectionalDirichletForm_unnormalized_weighted_ensemble_variance_d
           (∑ a, α a * (f a i - f a j)) -
             (∑ a, α a) * (mean i - mean j) := by
               simp_rw [mul_sub]
-              rw [Finset.sum_sub_distrib, ← Finset.sum_mul]
+              rw [Finset.sum_sub_distrib]
+              congr 1
+              rw [Finset.sum_sub_distrib, ← Finset.sum_mul,
+                ← Finset.sum_mul]
       _ = 0 := by
             rw [← hmass, hmean_diff]
             field_simp [ne_of_gt hmass_pos]
