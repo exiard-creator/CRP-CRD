@@ -298,6 +298,47 @@ theorem finiteResolvedReturnWork_weighted_family_nonpos_iff_unresolved_energy_ch
   constructor <;> intro h <;> nlinarith
 
 
+/-- Sharp strict-sign criterion for weighted finite-channel return work.
+Under the weighted orthogonal energy balance, return work is strictly
+negative exactly when the total weighted unresolved-energy decrease
+is strictly smaller than twice the viscosity-weighted sum of the
+channel-specific unresolved dissipations.
+
+**Assumptions:** finite resolved and unresolved coordinate types;
+strictly positive real weights on every unresolved channel; arbitrary
+finite real endpoint states; real viscosity and resolved dissipation;
+a real dissipation value for each unresolved channel; and the stated
+weighted full-energy balance. No sign restriction is imposed on the
+viscosity or individual dissipation values. -/
+theorem finiteResolvedReturnWork_weighted_family_neg_iff_unresolved_energy_change
+    {n r : ℕ} (x₀ x₁ : Fin n → ℝ)
+    (w : Fin r → ℝ) (y₀ y₁ : Fin r → Fin n → ℝ)
+    (Dᵧ : Fin r → ℝ) (ν Dₓ : ℝ)
+    (hw : ∀ j, 0 < w j)
+    (hfull :
+      (1 / 2 : ℝ) *
+        (finiteLedgerNormSq x₁ +
+          finiteLedgerWeightedFamilyNormSq w y₁ -
+          finiteLedgerNormSq x₀ -
+          finiteLedgerWeightedFamilyNormSq w y₀) =
+        -ν * (Dₓ + ∑ j, Dᵧ j)) :
+    finiteResolvedReturnWork x₀ x₁ ν Dₓ < 0 ↔
+      finiteLedgerWeightedFamilyNormSq w y₀ -
+        finiteLedgerWeightedFamilyNormSq w y₁ <
+          2 * ν * ∑ j, Dᵧ j := by
+  have hledger :
+      finiteResolvedReturnWork x₀ x₁ ν Dₓ =
+        (1 / 2 : ℝ) *
+          (finiteLedgerWeightedFamilyNormSq w y₀ -
+            finiteLedgerWeightedFamilyNormSq w y₁) -
+          ν * ∑ j, Dᵧ j := by
+    unfold finiteResolvedReturnWork finiteLedgerWeightedFamilyNormSq
+      finiteLedgerNormSq at *
+    nlinarith [hfull]
+  rw [hledger]
+  constructor <;> intro h <;> nlinarith
+
+
 end
 
 end CRPCRD.Omnidirectional
