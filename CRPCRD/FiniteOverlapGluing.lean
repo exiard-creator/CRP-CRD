@@ -255,7 +255,7 @@ theorem finiteTransitionCocycle_same_factorization_iff_nonzero_global_scalar
     rw [← hf i 0, ← hh i 0]
   have hcross : f i * h 0 = h i * f 0 := by
     field_simp [hf0 0, hh0 0] at hratio
-    nlinarith [hratio]
+    exact hratio
   dsimp [c]
   calc
     h i = h i * (f 0 * (f 0)⁻¹) := by
