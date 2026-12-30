@@ -3516,7 +3516,7 @@ theorem finiteModeDirichletEnergy_heat_strict_iff_exists_active_nonzero_mode
       · simp [finiteModeHeatEvolution, hf]
     exact (ne_of_lt hdec) (hleft.trans hright.symm)
   · rintro ⟨i, heig, hf⟩
-    have hfactor_pos (j : Fin n) (hλ : eigenvalue j ≠ 0) :
+    have hfactor_pos (j : Fin n) (heigj : eigenvalue j ≠ 0) :
         0 < eigenvalue j *
           ((Real.exp (-κ * t₁ * eigenvalue j)) ^ 2 -
             (Real.exp (-κ * t₂ * eigenvalue j)) ^ 2) := by
@@ -3544,7 +3544,7 @@ theorem finiteModeDirichletEnergy_heat_strict_iff_exists_active_nonzero_mode
           nlinarith [hprod']
         exact mul_pos hpos (sub_pos.mpr hsquare)
       · have hneg : eigenvalue j < 0 :=
-          lt_of_le_of_ne (le_of_not_gt hpos) hλ
+          lt_of_le_of_ne (le_of_not_gt hpos) heigj
         have hcoeff : κ * eigenvalue j < 0 :=
           mul_neg_of_pos_of_neg hκ hneg
         have hprod :
@@ -3574,12 +3574,12 @@ theorem finiteModeDirichletEnergy_heat_strict_iff_exists_active_nonzero_mode
           ((Real.exp (-κ * t₁ * eigenvalue j)) ^ 2 -
             (Real.exp (-κ * t₂ * eigenvalue j)) ^ 2) *
           (f j) ^ 2 := by
-      by_cases hλ : eigenvalue j = 0
-      · simp [hλ]
+      by_cases heigj : eigenvalue j = 0
+      · simp [heigj]
       · by_cases hfj : f j = 0
         · simp [hfj]
         · exact le_of_lt
-            (mul_pos (hfactor_pos j hλ) (sq_pos_of_ne_zero hfj))
+            (mul_pos (hfactor_pos j heigj) (sq_pos_of_ne_zero hfj))
     have hsum :
         0 < ∑ j : Fin n,
           eigenvalue j *
