@@ -965,7 +965,7 @@ theorem finiteModeCoupling_implicitMidpoint_cutoff_energy_conserved_iff_zero_cro
           (∑ i, if P i then
             eigenvalue i * ((xNext i + x i) / 2) *
               finiteModeCoupling V
-                (fun j => if P j then 0 else (xNext j + x i) / 2) i
+                (fun j => if P j then 0 else (xNext j + x j) / 2) i
             else 0) = 0 := by
       rw [← hexchange.1]
       rw [henergy]
