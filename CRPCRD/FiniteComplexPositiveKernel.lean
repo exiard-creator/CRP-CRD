@@ -447,7 +447,9 @@ theorem finiteWeightedSampleKernel_three_step_quadratic_eq {N : ℕ}
 to a finite positive kernel, preserving the positive-kernel structure.
 The list order is the order in which the samplings are applied. -/
 noncomputable def finiteWeightedSamplePositiveKernelChain
-    {N : ℕ} (K : FiniteComplexPositiveKernel N) :    List (FiniteNonnegativeWeights N) → FiniteComplexPositiveKernel N  | [] => K
+    {N : ℕ} (K : FiniteComplexPositiveKernel N) :
+    List (FiniteNonnegativeWeights N) → FiniteComplexPositiveKernel N
+  | [] => K
   | w :: ws =>
       finiteWeightedSamplePositiveKernelChain
         (finiteWeightedSamplePositiveKernel K w) ws
@@ -895,8 +897,10 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_le_original
               (finiteWeightedSamplePositiveKernel K w) ws) := rfl
         _ ≤ finiteComplexPositiveKernelTrace
             (finiteWeightedSamplePositiveKernel K w) :=
-              ih (K := finiteWeightedSamplePositiveKernel K w) htail        _ ≤ finiteComplexPositiveKernelTrace K := by
-              simpa [finiteWeightedSamplePositiveKernel,                finiteComplexPositiveKernelTrace,
+              ih (K := finiteWeightedSamplePositiveKernel K w) htail
+        _ ≤ finiteComplexPositiveKernelTrace K := by
+              simpa [finiteWeightedSamplePositiveKernel,
+                finiteComplexPositiveKernelTrace,
                 finiteWeightedSampleKernelTrace,
                 finiteWeightedPositiveKernelTrace] using
                 (finiteWeightedSampleKernelTrace_le_original K w
