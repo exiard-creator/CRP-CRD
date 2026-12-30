@@ -114,6 +114,35 @@ theorem quadraticNode_branch_secant_sum_zero
     quadraticNode_negative_branch_secant hs ht hst]
   ring
 
+/-- The finite secant response of either square-root branch speed
+is an exact negative reciprocal cubic-scale expression. It quantifies
+the decrease of the branch speed across any two distinct positive
+control parameters, without taking a derivative.
+
+**Assumptions:** distinct positive parameters in the finite
+quadratic-node normal form. -/
+theorem quadraticNode_branch_speed_secant_response
+    {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : s ≠ t) :
+    (quadraticNodePositiveBranchSpeed t -
+      quadraticNodePositiveBranchSpeed s) / (t - s) =
+        -(1 / (2 * Real.sqrt s * Real.sqrt t *
+          (Real.sqrt t + Real.sqrt s))) := by
+  have hs0 : Real.sqrt s ≠ 0 := ne_of_gt (Real.sqrt_pos.2 hs)
+  have ht0 : Real.sqrt t ≠ 0 := ne_of_gt (Real.sqrt_pos.2 ht)
+  have hts : t - s ≠ 0 := sub_ne_zero.mpr (Ne.symm hst)
+  calc
+    (quadraticNodePositiveBranchSpeed t -
+      quadraticNodePositiveBranchSpeed s) / (t - s) =
+        -((1 / (2 * Real.sqrt s * Real.sqrt t)) *
+          ((Real.sqrt t - Real.sqrt s) / (t - s))) := by
+      simp only [quadraticNodePositiveBranchSpeed]
+      field_simp [hs0, ht0, hts]
+      <;> ring
+    _ = -(1 / (2 * Real.sqrt s * Real.sqrt t *
+          (Real.sqrt t + Real.sqrt s))) := by
+      rw [quadraticNode_positive_branch_secant hs ht hst]
+      ring
+
 end
 
 end CRPCRD.SpatialClosure
