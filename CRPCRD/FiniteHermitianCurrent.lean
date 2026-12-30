@@ -1354,4 +1354,33 @@ theorem finiteQuantumDensityRate_region_complex_test_function_integration_by_par
   · simpa [Complex.mul_re, apply_ite Complex.re] using hre
   · simpa [Complex.mul_im, apply_ite Complex.im] using him
 
+
+
+/-- The localized weak density-rate identity extends to arbitrary
+complex test functions: the region-restricted pairing is represented
+by the edge-current pairing of the complex test function extended by
+zero outside the region. This combines localization and
+complexification in one exact finite control-volume formula.
+
+**Assumptions:** a finite vertex type, a Hermitian complex coupling
+matrix, an arbitrary complex amplitude and complex test function,
+and an arbitrary finite vertex region. -/
+theorem finiteQuantumDensityRate_region_complex_weighted_test_function_integration_by_parts
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (hH : ∀ i j, H j i = star (H i j))
+    (φ : Fin n → ℂ) (S : Finset (Fin n)) :
+    (∑ i ∈ S, φ i *
+        (finiteQuantumDensityDerivative H ψ i : ℂ)) =
+      -((1 / 2 : ℝ) : ℂ) *
+        (∑ i, ∑ j,
+          ((if i ∈ S then φ i else 0) -
+            (if j ∈ S then φ j else 0)) *
+              (finiteHermitianEdgeCurrent H ψ i j : ℂ)) := by
+  classical
+  let φS : Fin n → ℂ := fun i => if i ∈ S then φ i else 0
+  have hglobal :=
+    finiteQuantumDensityRate_complex_test_function_integration_by_parts
+      H ψ hH φS
+  simpa [φS, Finset.sum_ite_mem] using hglobal
+
 end CRPCRD
