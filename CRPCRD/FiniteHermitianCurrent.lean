@@ -406,6 +406,45 @@ theorem finiteQuantumDensityRate_eq_neg_boundaryFlux
 
 /-- The Hermitian edge current crossing a region boundary changes
 sign when the region and its complement are exchanged. -/
+/-- A Hermitian finite region is pointwise stationary exactly when
+every subregion has zero boundary flux. The forward direction sums
+the vanishing density rates and applies the finite continuity balance;
+the reverse direction tests each vertex with its singleton region.
+
+**Assumptions:** a finite vertex type, a Hermitian complex coupling
+matrix, an arbitrary complex amplitude, and a finite region. -/
+theorem finiteQuantumDensityDerivative_region_pointwise_zero_iff_all_subregion_flux_zero
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (hH : ∀ i j, H j i = star (H i j))
+    (S : Finset (Fin n)) :
+    (∀ T : Finset (Fin n), T ⊆ S →
+      finiteCutFlux (finiteHermitianEdgeCurrent H ψ) T = 0) ↔
+      ∀ i ∈ S, finiteQuantumDensityDerivative H ψ i = 0 := by
+  constructor
+  · intro h i hi
+    have hflux :=
+      h ({i} : Finset (Fin n)) (Finset.singleton_subset_iff.mpr hi)
+    have hbalance :=
+      finiteQuantumDensityRate_eq_neg_boundaryFlux H ψ hH
+        ({i} : Finset (Fin n))
+    have hrate :
+        finiteQuantumDensityDerivative H ψ i =
+          -finiteCutFlux (finiteHermitianEdgeCurrent H ψ) ({i} : Finset (Fin n)) := by
+      simpa using hbalance
+    rw [hrate, hflux]
+    simp
+  · intro h T hTS
+    have hsum :
+        (∑ i ∈ T, finiteQuantumDensityDerivative H ψ i) = 0 := by
+      apply Finset.sum_eq_zero
+      intro i hi
+      exact h i (hTS hi)
+    have hbalance :=
+      finiteQuantumDensityRate_eq_neg_boundaryFlux H ψ hH T
+    rw [hsum] at hbalance
+    linarith
+
+
 theorem finiteHermitianCurrent_cutFlux_complement
     {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
     (hH : ∀ i j, H j i = star (H i j))
