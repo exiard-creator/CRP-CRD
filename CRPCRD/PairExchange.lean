@@ -177,6 +177,28 @@ require either rotation to preserve the Euclidean norm.
 
 **Assumptions:** arbitrary real coefficients for both rotations and
 two arbitrary real balance–contrast vectors. -/
+/-- A planar pair rotation preserves every oriented two-vector area
+if and only if its determinant factor is one. Unlike the scaling identity,
+this characterizes area preservation from its action on all pairs.
+
+**Assumptions:** arbitrary real coefficients and all pairs of vectors
+in the finite real pair plane; no normalization is assumed. -/
+theorem pairRotation_orientedArea_iff_unit_determinant
+    (c s : ℝ) :
+    (∀ x y : RealPair,
+      (pairRotation c s x).1 * (pairRotation c s y).2 -
+          (pairRotation c s x).2 * (pairRotation c s y).1 =
+        x.1 * y.2 - x.2 * y.1) ↔
+      c ^ 2 + s ^ 2 = 1 := by
+  constructor
+  · intro h
+    have hxy := h (1, 0) (0, 1)
+    rw [pairRotation_determinant_scaling] at hxy
+    norm_num at hxy
+  · intro h x y
+    rw [pairRotation_determinant_scaling, h]
+    ring
+
 theorem pairRotation_compose_area_scaling
     (c₁ s₁ c₂ s₂ : ℝ) (x y : RealPair) :
     (pairRotation c₁ s₁ (pairRotation c₂ s₂ x)).1 *
