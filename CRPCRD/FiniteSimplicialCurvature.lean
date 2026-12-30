@@ -186,4 +186,52 @@ theorem discreteFanCurvature_concat_split
           ring
 
 
+/-- Reversing the boundary order of a finite fan reverses its
+oriented curvature sum. This is the finite orientation-reversal law
+for fan triangulations.
+
+**Assumptions:** a real edge cochain on an arbitrary vertex type whose
+edge values are antisymmetric under orientation reversal. -/
+theorem discreteFanCurvature_reverse
+    {V : Type*} (A : DiscreteConnection V)
+    (hA : ∀ x y, A y x = -A x y) (anchor : V) (xs : List V) :
+    discreteFanCurvature A anchor xs.reverse =
+      - discreteFanCurvature A anchor xs := by
+  have hreverse : ∀ (ys : List V) (y : V),
+      discreteFanCurvature A anchor (ys.reverse ++ [y]) =
+        - discreteFanCurvature A anchor (y :: ys) := by
+    intro ys
+    induction ys with
+    | nil =>
+        intro y
+        simp [discreteFanCurvature]
+    | cons z zs ih =>
+        intro y
+        have htri :
+            discreteTriangleCurvature A anchor z y =
+              - discreteTriangleCurvature A anchor y z := by
+          simp [discreteTriangleCurvature, hA]
+        calc
+          discreteFanCurvature A anchor ((z :: zs).reverse ++ [y]) =
+              discreteFanCurvature A anchor (zs.reverse ++ [z, y]) := by
+                simp [List.reverse_cons, List.append_assoc]
+          _ = discreteFanCurvature A anchor (zs.reverse ++ [z]) +
+                discreteTriangleCurvature A anchor z y := by
+                  simpa using
+                    discreteFanCurvature_append_triangle
+                      A anchor zs.reverse z y
+          _ = - discreteFanCurvature A anchor (z :: zs) +
+                discreteTriangleCurvature A anchor z y := by
+                  rw [ih z]
+          _ = - (discreteTriangleCurvature A anchor y z +
+                discreteFanCurvature A anchor (z :: zs)) := by
+                  rw [htri]
+                  ring
+  cases xs with
+  | nil =>
+      simp [discreteFanCurvature]
+  | cons x ys =>
+      simpa [List.reverse_cons] using hreverse ys x
+
+
 end CRPCRD.Omnidirectional
