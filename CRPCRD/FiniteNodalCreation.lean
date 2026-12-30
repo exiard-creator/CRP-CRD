@@ -322,6 +322,7 @@ theorem quadraticNode_branch_separation_secant
         2 * ((Real.sqrt t - Real.sqrt s) / (t - s)) := by ring
     _ = 2 / (Real.sqrt t + Real.sqrt s) := by
       rw [quadraticNode_positive_branch_secant hs ht hst]
+      ring
 
 
 /-- The product of the absolute transverse Jacobians on the two
