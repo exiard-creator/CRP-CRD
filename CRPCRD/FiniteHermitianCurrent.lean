@@ -543,6 +543,35 @@ theorem finiteQuantumDensityRate_weighted_test_function_integration_by_parts
             rw [hpair]
             ring
 
+/-- Complexification of the finite weak continuity identity:
+the density-rate pairing against an arbitrary complex test function
+is exactly the edge-current pairing against its endpoint difference.
+The statement follows by applying the real identity separately to
+the real and imaginary parts.
+
+**Assumptions:** a finite vertex set, a Hermitian complex coupling
+matrix, an arbitrary complex amplitude, and an arbitrary complex
+test function. -/
+theorem finiteQuantumDensityRate_complex_test_function_integration_by_parts
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (hH : ∀ i j, H j i = star (H i j))
+    (φ : Fin n → ℂ) :
+    (∑ i, φ i *
+        (finiteQuantumDensityDerivative H ψ i : ℂ)) =
+      -((1 / 2 : ℝ) : ℂ) *
+        (∑ i, ∑ j,
+          (φ i - φ j) *
+            (finiteHermitianEdgeCurrent H ψ i j : ℂ)) := by
+  have hre :=
+    finiteQuantumDensityRate_weighted_test_function_integration_by_parts
+      H ψ hH (fun i => (φ i).re)
+  have him :=
+    finiteQuantumDensityRate_weighted_test_function_integration_by_parts
+      H ψ hH (fun i => (φ i).im)
+  apply Complex.ext
+  · simpa [Complex.mul_re] using hre
+  · simpa [Complex.mul_im] using him
+
 
 /-- Localized discrete integration by parts on an arbitrary finite
 region. The test function is extended by zero outside the region,
