@@ -523,6 +523,21 @@ theorem finiteQuantumDensityDerivative_localPhaseGauge_invariant
   exact congrArg (fun z : ℂ => 2 * z.re) hterm
 
 
+/-- The pointwise quadratic amplitude density is invariant under a
+vertexwise unit-modulus phase transformation.
+
+**Assumptions:** a finite vertex set, a complex amplitude, and a
+unit-modulus complex factor at each vertex. -/
+theorem finiteQuantumAmplitudeDensity_localPhaseGauge_invariant
+    {n : ℕ} (ψ g : Fin n → ℂ)
+    (hg : ∀ i, star (g i) * g i = 1) (i : Fin n) :
+    star (g i * ψ i) * (g i * ψ i) =
+      star (ψ i) * ψ i := by
+  simp only [star_mul]
+  rw [hg i]
+  ring
+
+
 end
 
 end CRPCRD
