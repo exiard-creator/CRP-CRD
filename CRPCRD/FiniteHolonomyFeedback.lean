@@ -862,4 +862,48 @@ theorem finiteHolonomyFeedback_fullyVarying_channel_product_partition
   simp only [id]
 
 
+
+/-- The fully varying channel holonomy over a disjoint finite union
+factors exactly into the product of the block holonomies, with each
+block represented by its own accumulated phase and base-holonomy
+multiplicity. This is a multiplicative block-composition law: it
+retains the channelwise time, damping, source, and cochain variation
+inside each block rather than only summing a global phase.
+
+**Assumptions:** a finite channel type, a finite family of pairwise
+disjoint finite channel blocks, a common closed finite path, a common
+initial connection and temporal-gauge potential, and arbitrary real
+channel parameters and edge cochains. -/
+theorem finiteHolonomyFeedback_fullyVarying_channel_product_block_factorization
+    {V ι : Type*} [DecidableEq ι]
+    (A₀ : DiscreteConnection V)
+    (damping returned : ι → DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V)
+    (τ η coupling : ι → ℝ)
+    (blocks : Finset (Finset ι))
+    (hdisj : (blocks : Set (Finset ι)).PairwiseDisjoint id)
+    (hclosed : discretePathEndpoint start vertices = start) :
+    (∏ k ∈ blocks.biUnion id,
+      discretePathHolonomy
+        (finiteAffineConnection A₀
+          (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+            (damping k) (returned k) Φ) (τ k))
+        start vertices) =
+    ∏ b ∈ blocks,
+      (Complex.exp
+        (Complex.I *
+          (((∑ k ∈ b,
+              τ k *
+                (-η k * discretePathIntegral (damping k) start vertices +
+                  coupling k * discretePathIntegral (returned k) start vertices)) : ℝ) : ℂ)) *
+        (discretePathHolonomy A₀ start vertices) ^ b.card) := by
+  classical
+  rw [Finset.prod_biUnion hdisj]
+  apply Finset.prod_congr rfl
+  intro b hb
+  exact finiteHolonomyFeedback_fullyVarying_channel_product
+    A₀ damping returned Φ start vertices τ η coupling b hclosed
+
+
 end CRPCRD.Omnidirectional
