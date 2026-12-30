@@ -232,7 +232,8 @@ theorem finiteQuantumTotalDensityDerivative_zero_iff_imaginary_quadratic_form
   · intro h
     exact (mul_eq_zero.mp h).resolve_left (by norm_num)
   · intro h
-    simp [h]
+    rw [h]
+    norm_num
 
 
 
