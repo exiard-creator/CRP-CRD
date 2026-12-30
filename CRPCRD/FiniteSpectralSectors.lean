@@ -1199,14 +1199,26 @@ theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_eq
           w i * mid i * V i j * mid j) +
         (∑ i : Fin n, ∑ j : Fin n,
           w j * mid j * V j i * mid i) := by
-      rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
+      simp only [Finset.sum_add_distrib]
     rw [hsplit, hswap] at hdouble
     have hS :
         (∑ i : Fin n, ∑ j : Fin n,
           w i * mid i * V i j * mid j) = 0 := by
       linarith
-    simpa [finiteModeCoupling, mul_assoc, mul_left_comm,
-      mul_comm] using hS
+    have hconv :
+        (∑ i : Fin n, mid i * w i *
+          finiteModeCoupling V mid i) =
+        ∑ i : Fin n, ∑ j : Fin n,
+          w i * mid i * V i j * mid j := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      dsimp only [finiteModeCoupling]
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro j hj
+      ring
+    rw [hconv]
+    exact hS
   have hdiff :
       (∑ i : Fin n, w i * xNext i ^ 2) -
         ∑ i : Fin n, w i * x i ^ 2 = 0 := by
