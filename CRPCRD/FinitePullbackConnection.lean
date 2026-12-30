@@ -1358,6 +1358,6 @@ theorem discretePathHolonomy_norm_eq_one
     {V : Type*} (A : DiscreteConnection V)
     (start : V) (vertices : List V) :
     ‖discretePathHolonomy A start vertices‖ = 1 := by
-  simp [discretePathHolonomy]
+  simp [discretePathHolonomy, mul_comm Complex.I]
 
 end CRPCRD.Omnidirectional
