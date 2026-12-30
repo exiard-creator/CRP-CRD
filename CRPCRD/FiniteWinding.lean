@@ -607,8 +607,11 @@ theorem finiteCovariantCirculationFrom_perturbation_response_nonincreasing_of_lo
         (fun i => θ i + δ i)
         (fun i => A i + B i) start length ≤
       finiteCovariantCirculationFrom hbar mass θ A start length := by
-  rw [finiteCovariantCirculationFrom_perturbation_response_eq_sum_local_defect]
-  exact Finset.sum_nonpos hlocal
+  have hresponse :=
+    finiteCovariantCirculationFrom_perturbation_response_eq_sum_local_defect
+      hbar mass θ A δ B start length
+  have hsum := Finset.sum_nonpos hlocal
+  linarith
 
 
 end CRPCRD
