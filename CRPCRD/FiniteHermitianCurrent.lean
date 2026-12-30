@@ -310,9 +310,46 @@ theorem finiteQuantumTotalDensityDerivative_universal_zero_iff_hermitian
       have hplus :=
         (finiteQuantumTotalDensityDerivative_zero_iff_imaginary_quadratic_form
           H e).mp (hzero e)
+      have hdiag_i :=
+        finiteQuantumTotalDensityDerivative_universal_zero_implies_real_diagonal
+          H hzero i
+      have hdiag_j :=
+        finiteQuantumTotalDensityDerivative_universal_zero_implies_real_diagonal
+          H hzero j
+      have hreduce (ψ : Fin n → ℂ)
+          (hψ : ∀ k, k ≠ i → k ≠ j → ψ k = 0) :
+          (∑ x, ∑ y, (star (ψ x) * (H x y * ψ y)).im) =
+            (star (ψ i) * (H i i * ψ i)).im +
+              (star (ψ i) * (H i j * ψ j)).im +
+              ((star (ψ j) * (H j i * ψ i)).im +
+                (star (ψ j) * (H j j * ψ j)).im) := by
+        have hsub : ∀ x ∈ Finset.univ, x ∉ ({i, j} : Finset (Fin n)) →
+            (∑ y, (star (ψ x) * (H x y * ψ y)).im) = 0 := by
+          intro x _ hx
+          simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hx
+          simp [hψ x hx.1 hx.2]
+        rw [← Finset.sum_subset (Finset.subset_univ {i, j}) hsub,
+          Finset.sum_pair hij]
+        have hinner : ∀ x : Fin n,
+            (∑ y, (star (ψ x) * (H x y * ψ y)).im) =
+              (star (ψ x) * (H x i * ψ i)).im +
+                (star (ψ x) * (H x j * ψ j)).im := by
+          intro x
+          have hsub' : ∀ y ∈ Finset.univ, y ∉ ({i, j} : Finset (Fin n)) →
+              (star (ψ x) * (H x y * ψ y)).im = 0 := by
+            intro y _ hy
+            simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hy
+            simp [hψ y hy.1 hy.2]
+          rw [← Finset.sum_subset (Finset.subset_univ {i, j}) hsub',
+            Finset.sum_pair hij]
+        rw [hinner i, hinner j]
       have hplus' :
           (H i j).im + (H j i).im = 0 := by
-        simpa [e, hij, Ne.symm hij] using hplus
+        rw [hreduce e (by
+          intro k hki hkj
+          simp [e, hki, hkj])] at hplus
+        simp [e, hij, Ne.symm hij, hdiag_i, hdiag_j] at hplus
+        linarith
       let f : Fin n → ℂ :=
         fun k => if k = i then 1 else if k = j then Complex.I else 0
       have himag :=
@@ -320,7 +357,12 @@ theorem finiteQuantumTotalDensityDerivative_universal_zero_iff_hermitian
           H f).mp (hzero f)
       have himag' :
           (H i j).re - (H j i).re = 0 := by
-        simpa [f, hij, Ne.symm hij, Complex.mul_im, Complex.mul_re] using himag
+        rw [hreduce f (by
+          intro k hki hkj
+          simp [f, hki, hkj])] at himag
+        simp [f, hij, Ne.symm hij, hdiag_i, hdiag_j,
+          Complex.mul_im, Complex.mul_re] at himag
+        linarith
       apply Complex.ext
       · simp [Complex.star_def]
         linarith
