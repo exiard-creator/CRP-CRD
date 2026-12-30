@@ -886,6 +886,46 @@ theorem finiteComplexRelationalDirichlet_componentwisePhase_invariant
     rw [Complex.normSq_mul, hθ i, one_mul]
 
 
+/-- A vertexwise complex multiplier preserves every supported edge
+difference norm, for all endpoint amplitudes, exactly when it is a
+unit phase that is constant across each supported directed edge.
+This is a rigidity criterion for local phase transformations: the
+edgewise isometry property itself forces both unit modulus and phase
+agreement, rather than merely assuming them as sufficient conditions.
+
+**Assumptions:** a finite vertex type, arbitrary real directed edge
+weights, and a complex multiplier at each vertex. The condition is
+imposed only on edges with nonzero weight; no positivity, symmetry,
+or connectivity assumption is required. -/
+theorem finiteComplexRelationalDirichlet_edgewisePhase_isometry_iff
+    {n : ℕ} (W : Fin n → Fin n → ℝ) (θ : Fin n → ℂ) :
+    (∀ i j, W i j ≠ 0 →
+      ∀ z w : ℂ,
+        Complex.normSq (θ i * z - θ j * w) =
+          Complex.normSq (z - w)) ↔
+      ∀ i j, W i j ≠ 0 →
+        Complex.normSq (θ i) = 1 ∧ θ i = θ j := by
+  constructor
+  · intro h i j hij
+    have hedge := h i j hij
+    have hi : Complex.normSq (θ i) = 1 := by
+      simpa using hedge 1 0
+    have hj : Complex.normSq (θ j) = 1 := by
+      simpa [Complex.normSq_neg] using hedge 0 1
+    have hdiff : Complex.normSq (θ i - θ j) = 0 := by
+      simpa using hedge 1 1
+    have heq : θ i = θ j := by
+      have hz : θ i - θ j = 0 :=
+        Complex.normSq_eq_zero.mp hdiff
+      exact sub_eq_zero.mp hz
+    exact ⟨hi, heq⟩
+  · intro h i j hij z w
+    rcases h i j hij with ⟨hunit, hphase⟩
+    rw [hphase]
+    rw [show θ i * z - θ i * w = θ i * (z - w) by ring]
+    rw [Complex.normSq_mul, hunit, one_mul]
+
+
 /-- The imaginary part of the weighted complex interference pairing is
 recovered by comparing the Dirichlet energies of the superpositions
 with opposite quarter-turns of the second amplitude field. Together
