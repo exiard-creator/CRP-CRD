@@ -615,4 +615,26 @@ theorem finiteHermitianCurrent_cutFlux_commonScalar_scale
   simp_rw [finiteHermitianEdgeCurrent_commonScalar_scale]
   simp only [← Finset.mul_sum]
 
+
+/-- Vanishing of the finite density-rate pairing against every real
+test function is equivalent to pointwise vanishing of the density rate.
+This is the finite-dimensional separation principle for weak
+continuity equations: singleton-supported tests detect every vertex.
+
+**Assumptions:** a finite vertex type, an arbitrary complex coupling
+matrix, and an arbitrary complex amplitude. -/
+theorem finiteQuantumDensityDerivative_weak_zero_iff_pointwise_zero
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ) :
+    (∀ φ : Fin n → ℝ,
+      (∑ i, φ i * finiteQuantumDensityDerivative H ψ i) = 0) ↔
+      ∀ i, finiteQuantumDensityDerivative H ψ i = 0 := by
+  constructor
+  · intro h i
+    have hi := h (fun j => if j = i then 1 else 0)
+    simpa using hi
+  · intro h φ
+    apply Finset.sum_eq_zero
+    intro i hi
+    simp [h i]
+
 end CRPCRD
