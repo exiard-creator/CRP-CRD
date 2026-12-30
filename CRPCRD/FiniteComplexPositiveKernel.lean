@@ -1174,41 +1174,38 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_lt_original_iff_some_stage
         have htail_le : (vs.map (fun u => u.value j)).prod ≤ 1 :=
           hprod_le vs htail j
         have htail_nonneg :
-            0 ≤ (vs.map (fun u => u.value j)).prod := by
-          induction vs with
-          | nil =>
-              simp
-          | cons u us ihus =>
-              simp only [List.map_cons, List.prod_cons]
-              exact mul_nonneg (u.nonneg j) ihus
+            0 ≤ (vs.map (fun u => u.value j)).prod :=
+          List.prod_nonneg (by
+            intro x hx
+            simp only [List.mem_map] at hx
+            obtain ⟨u, hu, rfl⟩ := hx
+            exact u.nonneg j)
         have htail_iff :=
           ih htail j
         simp only [List.map_cons, List.prod_cons]
         constructor
         · intro hprod
           by_cases hvl : v.value j < 1
-          · exact Or.inl ⟨by simp, hvl⟩
-          · right
-            have hveq : v.value j = 1 :=
+          · exact ⟨v, by simp, hvl⟩
+          · have hveq : v.value j = 1 :=
               le_antisymm hv1 (le_of_not_gt hvl)
             have htail_lt : (vs.map (fun u => u.value j)).prod < 1 := by
               simpa [hveq] using hprod
-            exact htail_iff.mp htail_lt
-        · rintro (⟨hv_mem, hvl⟩ | hvs)
-          · have hmul : v.value j *
-                (vs.map (fun u => u.value j)).prod ≤ v.value j := by
-              nlinarith [mul_nonneg hv0
-                (1 - (vs.map (fun u => u.value j)).prod)]
-            exact lt_of_le_of_lt hmul hvl
+            obtain ⟨w, hwmem, hwlt⟩ := htail_iff.mp htail_lt
+            exact ⟨w, by simp [hwmem], hwlt⟩
+        · rintro ⟨w, hwmem, hwlt⟩
+          simp only [List.mem_cons] at hwmem
+          rcases hwmem with rfl | hwmem
+          · have hmul : w.value j *
+                (vs.map (fun u => u.value j)).prod ≤ w.value j := by
+              nlinarith [mul_nonneg hv0 (sub_nonneg.mpr htail_le)]
+            exact lt_of_le_of_lt hmul hwlt
           · have htail_lt :=
-              htail_iff.mpr hvs
+              htail_iff.mpr ⟨w, hwmem, hwlt⟩
             have hmul : v.value j *
                 (vs.map (fun u => u.value j)).prod ≤
                   (vs.map (fun u => u.value j)).prod := by
-              nlinarith [mul_nonneg
-                (1 - v.value j)
-                (vs.map (fun u => u.value j)).prod,
-                htail_nonneg]
+              nlinarith [mul_nonneg (sub_nonneg.mpr hv1) htail_nonneg]
             exact lt_of_le_of_lt hmul htail_lt
   have hstrict :=
     finiteWeightedSamplePositiveKernelChain_trace_lt_original_iff_active_coordinate
