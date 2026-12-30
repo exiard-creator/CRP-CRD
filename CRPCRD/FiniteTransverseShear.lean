@@ -133,6 +133,25 @@ theorem finiteTransverseShear_eq_zero_of_parallel
     finiteTransverseShear m ℏ gradρ (c • gradρ) = 0 := by
   simp [finiteTransverseShear, cross3_smul_right, cross3_self]
 
+/-- Exact squared-magnitude formula for the transverse shear. The
+shear magnitude is the Gram determinant of the density-gradient and
+phase-velocity pair, multiplied by the square of the physical prefactor.
+No nonzero or normalization assumptions on the inputs or parameters
+are needed. -/
+theorem finiteTransverseShear_normSq_lagrange
+    (m ℏ : ℝ) (gradρ v : Vec3) :
+    normSq3 (finiteTransverseShear m ℏ gradρ v) =
+      (m / (2 * ℏ)) ^ 2 *
+        (normSq3 gradρ * normSq3 v - (dot3 gradρ v) ^ 2) := by
+  change normSq3 ((m / (2 * ℏ)) • cross3 gradρ v) = _
+  have hscale :
+      normSq3 ((m / (2 * ℏ)) • cross3 gradρ v) =
+        (m / (2 * ℏ)) ^ 2 * normSq3 (cross3 gradρ v) := by
+    simp [normSq3, dot3]
+    ring
+  rw [hscale, normSq3_cross3]
+  ring
+
 end
 
 end CRPCRD
