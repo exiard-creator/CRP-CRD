@@ -427,7 +427,8 @@ theorem pairExchangeFlow_orientedArea_invariant
       x.1 * y.2 - x.2 * y.1 := by
   unfold pairExchangeFlow
   rw [pairRotation_determinant_scaling]
-  nlinarith [Real.sin_sq_add_cos_sq (ω * t)]
+  rw [Real.cos_sq_add_sin_sq (ω * t)]
+  ring
 
 
 end CRPCRD
