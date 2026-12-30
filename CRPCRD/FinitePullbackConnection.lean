@@ -1275,4 +1275,22 @@ theorem discretePathHolonomy_stutter_invariant
   rw [htransport]
 
 
+/-- Successive exact discrete gauge transformations compose by adding
+their vertex gauge parameters. In particular, the additive group of
+vertex functions acts on the space of real edge connections; no
+antisymmetry, finiteness, or nondegeneracy assumption is required.
+
+**Assumptions:** an arbitrary vertex type, a real discrete connection,
+and two real-valued vertex gauge parameters. -/
+theorem discreteGaugeTransform_comp
+    {V : Type*} (A : DiscreteConnection V)
+    (χ ψ : DiscreteGaugeParameter V) :
+    discreteGaugeTransform (discreteGaugeTransform A χ) ψ =
+      discreteGaugeTransform A (fun x => χ x + ψ x) := by
+  funext i j
+  simp [discreteGaugeTransform, discreteGaugeDifferential]
+  ring
+
+
+
 end CRPCRD.Omnidirectional
