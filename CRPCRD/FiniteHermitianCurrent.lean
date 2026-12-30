@@ -323,6 +323,30 @@ theorem finiteQuantumDensityRate_weighted_test_function_integration_by_parts
             rw [hpair]
             ring
 
+
+/-- Localized discrete integration by parts on an arbitrary finite
+region. The test function is extended by zero outside the region,
+so the edge pairing includes both internal edges and the boundary
+interaction with the complement.
+
+**Assumptions:** a finite vertex set, a Hermitian coupling matrix,
+an arbitrary complex amplitude, an arbitrary real test function,
+and an arbitrary region. -/
+theorem finiteQuantumDensityRate_region_weighted_test_function_integration_by_parts
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (hH : ∀ i j, H j i = star (H i j))
+    (φ : Fin n → ℝ) (S : Finset (Fin n)) :
+    (∑ i ∈ S, φ i * finiteQuantumDensityDerivative H ψ i) =
+      -(1 / 2 : ℝ) *
+        (∑ i, ∑ j,
+          ((if i ∈ S then φ i else 0) -
+            (if j ∈ S then φ j else 0)) *
+              finiteHermitianEdgeCurrent H ψ i j) := by
+  classical
+  have h := finiteQuantumDensityRate_weighted_test_function_integration_by_parts
+    H ψ hH (fun i => if i ∈ S then φ i else 0)
+  simpa [Finset.sum_ite_mem] using h
+
 end
 
 end CRPCRD
