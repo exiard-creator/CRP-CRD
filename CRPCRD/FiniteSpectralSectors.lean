@@ -3954,4 +3954,38 @@ theorem finiteModeDiscardedTailEnergy_heat_interval_loss_factorization
   by_cases hP : P i <;> simp [hP]
 
 
+
+/-- Strict decay of the discarded finite spectral-tail heat energy is
+equivalent to the presence of at least one initially active
+positive-eigenvalue mode outside the selected cutoff. Retained modes
+are irrelevant, even if they carry positive spectral energy.
+
+**Assumptions:** a finite coordinate type, a decidable selected-mode
+predicate, strictly positive damping, strictly ordered times, and
+nonnegative spectral values. No condition is imposed on retained modes. -/
+theorem finiteModeDiscardedTailEnergy_heat_strict_iff_exists_active_positive_mode
+    {n : ℕ} (κ t₁ t₂ : ℝ) (eigenvalue f : Fin n → ℝ)
+    (P : Fin n → Prop) [DecidablePred P]
+    (hκ : 0 < κ) (ht : t₁ < t₂)
+    (heigenvalue : ∀ i, 0 ≤ eigenvalue i) :
+    finiteModeDiscardedTailEnergy eigenvalue
+        (finiteModeHeatEvolution κ t₂ eigenvalue f) P <
+      finiteModeDiscardedTailEnergy eigenvalue
+        (finiteModeHeatEvolution κ t₁ eigenvalue f) P ↔
+      ∃ i, ¬ P i ∧ 0 < eigenvalue i ∧ f i ≠ 0 := by
+  classical
+  have htail (u : ℝ) :
+      finiteModeDiscardedTailEnergy eigenvalue
+          (finiteModeHeatEvolution κ u eigenvalue f) P =
+        finiteModeRetainedEnergy eigenvalue
+          (finiteModeHeatEvolution κ u eigenvalue f) (fun i => ¬ P i) := by
+    unfold finiteModeDiscardedTailEnergy finiteModeRetainedEnergy
+    apply Finset.sum_congr rfl
+    intro i hi
+    by_cases hP : P i <;> simp [hP]
+  rw [htail t₂, htail t₁]
+  exact finiteModeRetainedEnergy_heat_strict_iff_exists_active_positive_mode
+    κ t₁ t₂ eigenvalue f (fun i => ¬ P i) hκ ht heigenvalue
+
+
 end CRPCRD.Omnidirectional
