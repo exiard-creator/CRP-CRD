@@ -49,7 +49,7 @@
 | 三次元閉包 6.2 | ObservationKernel.lean, FiniteObservationFiberClosure.lean / futureReadout_test, invariantKernel_iff_futureReadouts_zero, observationFiber_iff_exactReducedEvolution | 一般 | 状態写像・読出し写像・時間進化、ファイバー条件 | 証明済み | 集合論的必要十分条件。物理的進化の存在は仮定 |
 | 三次元閉包 6.3 | ObservationKernel.lean / invariantKernel_hides_future_readout, sameFiber_future_separation | 一般 | 線形写像、核の不変性、将来読出し | 証明済み | 線形写像モデルの核条件 |
 | 三次元閉包 7.2 | PairExchange.lean / pairExchange_square, pairExchange_normSq | 有限版 | 実2成分、交換作用素 | 証明済み | ℝ²の座標モデル |
-| 三次元閉包 7.3 | PairExchange.lean / skew2_generator_is_pair_exchange, skew2_generator_parameter_unique, skew2_generator_existsUnique_iff_skew（未検証） | 有限版 | 実2×2反対称生成子、ノルム保存 | 一部 | 有限2×2行列の分類。一般Hilbert空間上の連続生成子は未形式化 |
+| 三次元閉包 7.3 | PairExchange.lean / skew2_generator_is_pair_exchange, skew2_generator_parameter_unique, skew2_generator_existsUnique_iff_skew（修正後・未検証） | 有限版 | 実2×2反対称生成子、ノルム保存 | 一部 | 有限2×2行列の分類。一般Hilbert空間上の連続生成子は未形式化 |
 | 三次元閉包 7.4 | PairExchange.lean / pairExchangeFlow_add, pairExchangeFlow_normSq | 有限版 | 実2成分、三角関数による連続パラメータ流 | 証明済み | ℝ²の交換流モデル |
 | 三次元閉包 8.2 | FiniteGeneratorFactorization.lean / finiteSpatialGenerator_factorization, finiteSpatialGenerator_unique | 有限版 | 有限実行列、直交複素構造・反対称性・交換条件 | 一部 | 有界作用素の定義域不変性・一般Hilbert空間は未形式化 |
 | 三次元閉包 8.3 | — / — | 未形式化 | — | 未着手 | 複素一次場方程式の一般導出に対応するLean定理なし |
