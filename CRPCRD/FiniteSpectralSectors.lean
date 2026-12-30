@@ -3727,14 +3727,14 @@ theorem finiteModeRetainedEnergy_heat_monotone_all_profiles_iff
       · have harg : 0 < -κ * eigenvalue i :=
           mul_pos (neg_pos.mpr hκneg) heigpos
         have hexp : 1 < Real.exp (-κ * eigenvalue i) := by
-          exact (Real.lt_exp_iff).2 harg
+          simpa using (Real.exp_lt_exp.mpr harg)
         have hsquare : 1 < (Real.exp (-κ * eigenvalue i)) ^ 2 := by
           have hpos : 0 < Real.exp (-κ * eigenvalue i) := Real.exp_pos _
           nlinarith
         have hgain :
             eigenvalue i <
               eigenvalue i * (Real.exp (-κ * eigenvalue i)) ^ 2 := by
-          exact (mul_lt_mul_of_pos_left hsquare heigpos)
+          simpa using (mul_lt_mul_of_pos_left hsquare heigpos)
         linarith
       · have heigle : eigenvalue i ≤ 0 := le_of_not_gt heigpos
         have heigneg : eigenvalue i < 0 :=
@@ -3742,7 +3742,7 @@ theorem finiteModeRetainedEnergy_heat_monotone_all_profiles_iff
         have harg : -κ * eigenvalue i < 0 :=
           mul_neg_of_pos_of_neg (neg_pos.mpr hκneg) heigneg
         have hexp : Real.exp (-κ * eigenvalue i) < 1 := by
-          exact (Real.exp_lt_one_iff).2 harg
+          simpa using (Real.exp_lt_exp.mpr harg)
         have hsquare :
             (Real.exp (-κ * eigenvalue i)) ^ 2 < 1 := by
           have hpos : 0 < Real.exp (-κ * eigenvalue i) := Real.exp_pos _
