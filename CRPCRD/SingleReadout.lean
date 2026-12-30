@@ -653,7 +653,7 @@ theorem realScalarLinearMap_visibleProjection_finite_fold_absorption
       B (realScalarLinearMap_visibleProjection B e.1 e.2 w) = B w := by
     simp only [realScalarLinearMap_visibleProjection, map_smul, smul_eq_mul]
     exact div_mul_cancel₀ (B w) e.2
-  induction ds with
+  induction ds generalizing v with
   | nil =>
       simp [realScalarLinearMap_visibleProjection]
   | cons e es ih =>
