@@ -606,6 +606,64 @@ theorem finiteWeightedSampleComplexPureKernel_trace_eq_upper_bound_iff_supported
     linarith
 
 
+/-- The weighted trace attains a uniform lower sampling bound
+exactly when every coordinate occupied by the state has weight equal
+to that lower bound.
+
+**Assumptions:** a normalized finite complex state, nonnegative
+sampling weights, and a uniform lower bound on every weight. No
+strict positivity of the weights or of the lower bound is required. -/
+theorem finiteWeightedSampleComplexPureKernel_trace_eq_lower_bound_iff_supported_on_saturating_weights
+    {N : ℕ} (ψ : Fin N → ℂ)
+    (w : FiniteNonnegativeWeights N) (m : ℝ)
+    (hnorm : ∑ i, Complex.normSq (ψ i) = 1)
+    (hweight : ∀ i, m ≤ w.value i) :
+    (∑ i, w.value i * Complex.normSq (ψ i) = m) ↔
+      ∀ i, w.value i = m ∨ ψ i = 0 := by
+  have hgap :
+      (∑ i, (w.value i - m) * Complex.normSq (ψ i)) =
+        (∑ i, w.value i * Complex.normSq (ψ i)) - m := by
+    calc
+      (∑ i, (w.value i - m) * Complex.normSq (ψ i)) =
+          ∑ i, (w.value i * Complex.normSq (ψ i) -
+            m * Complex.normSq (ψ i)) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              ring
+      _ = (∑ i, w.value i * Complex.normSq (ψ i)) -
+            ∑ i, m * Complex.normSq (ψ i) := by
+              rw [Finset.sum_sub_distrib]
+      _ = (∑ i, w.value i * Complex.normSq (ψ i)) - m := by
+              rw [← Finset.mul_sum, hnorm]
+              ring
+  have hzero :
+      (∑ i, (w.value i - m) * Complex.normSq (ψ i) = 0) ↔
+        ∀ i, (w.value i - m) * Complex.normSq (ψ i) = 0 := by
+    rw [Finset.sum_eq_zero_iff_of_nonneg]
+    · simp
+    · intro i hi
+      exact mul_nonneg (sub_nonneg.mpr (hweight i))
+        (Complex.normSq_nonneg _)
+  constructor
+  · intro h
+    have hall := hzero.mp (by rw [hgap, h]; simp)
+    intro i
+    have hi := hall i
+    rcases mul_eq_zero.mp hi with hweight_eq | hnorm_eq
+    · exact Or.inl (sub_eq_zero.mp hweight_eq)
+    · exact Or.inr (Complex.normSq_eq_zero.mp hnorm_eq)
+  · intro h
+    have hall :
+        ∀ i, (w.value i - m) * Complex.normSq (ψ i) = 0 := by
+      intro i
+      rcases h i with hw | hψ
+      · simp [hw]
+      · simp [hψ]
+    have hsum := hzero.mpr hall
+    rw [hgap] at hsum
+    linarith
+
+
 /-- The weighted trace is strictly above a uniform lower sampling
 bound exactly when the state occupies at least one coordinate whose
 weight is strictly above that bound.
