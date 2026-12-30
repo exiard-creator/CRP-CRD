@@ -1246,7 +1246,9 @@ theorem finiteQuantumDensityRate_region_nonHermitian_control_volume_balance
             (∑ i ∈ S, ∑ j ∈ S,
               (finiteHermitianEdgeCurrent H ψ i j +
                 finiteHermitianEdgeCurrent H ψ j i)) -
-          finiteCutFlux (finiteHermitianEdgeCurrent H ψ) S := hregional'
+          finiteCutFlux (finiteHermitianEdgeCurrent H ψ) S := by
+            rw [hregional']
+            ring
     _ = -finiteCutFlux (finiteHermitianEdgeCurrent H ψ) S -
           (1 / 2 : ℝ) *
             (∑ i ∈ S, ∑ j ∈ S,
