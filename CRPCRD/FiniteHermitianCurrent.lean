@@ -594,4 +594,25 @@ theorem finiteQuantumDensityDerivative_commonScalar_scale
   rw [← Finset.mul_sum]
   ring
 
+
+/-- A common complex rescaling of the amplitude scales the net
+Hermitian-current flux through every finite region boundary by the
+squared modulus of the scalar. This is the control-volume covariance
+law corresponding to the edge-current intensity scaling.
+
+**Assumptions:** a finite vertex type, an arbitrary complex coupling
+matrix and amplitude, an arbitrary complex scalar, and a finite
+vertex region. No Hermiticity assumption is needed for this scaling
+identity. -/
+theorem finiteHermitianCurrent_cutFlux_commonScalar_scale
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (c : ℂ) (S : Finset (Fin n)) :
+    finiteCutFlux
+        (finiteHermitianEdgeCurrent H (fun k => c * ψ k)) S =
+      (star c * c).re *
+        finiteCutFlux (finiteHermitianEdgeCurrent H ψ) S := by
+  unfold finiteCutFlux
+  simp_rw [finiteHermitianEdgeCurrent_commonScalar_scale]
+  simp only [← Finset.mul_sum]
+
 end CRPCRD
