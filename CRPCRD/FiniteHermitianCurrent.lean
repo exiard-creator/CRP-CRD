@@ -544,4 +544,28 @@ theorem finiteQuantumAmplitudeDensity_localPhaseGauge_invariant
 
 end
 
+
+/-- A common complex rescaling of the vertex amplitude scales every
+Hermitian edge current by the squared modulus of that scalar. This is
+the finite-graph intensity covariance of the current observable.
+
+**Assumptions:** a finite vertex set, an arbitrary complex coupling
+matrix and amplitude, and an arbitrary complex scalar. -/
+theorem finiteHermitianEdgeCurrent_commonScalar_scale
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (c : ℂ) (i j : Fin n) :
+    finiteHermitianEdgeCurrent H (fun k => c * ψ k) i j =
+      (star c * c).re * finiteHermitianEdgeCurrent H ψ i j := by
+  have hfactor :
+      star (c * ψ i) * (H i j * (c * ψ j)) =
+        (star c * c) * (star (ψ i) * (H i j * ψ j)) := by
+    simp only [star_mul]
+    ring
+  have him : (star c * c).im = 0 := by
+    simp [Complex.mul_im, Complex.star_def]
+  unfold finiteHermitianEdgeCurrent
+  rw [hfactor]
+  simp only [Complex.mul_im, him, zero_mul, add_zero]
+  ring
+
 end CRPCRD
