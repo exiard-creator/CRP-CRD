@@ -483,5 +483,66 @@ theorem finiteDirectionalDirichletForm_two_profile_quadratic_expansion
           simp only [Finset.sum_add_distrib, Finset.mul_sum]
 
 
+/--
+The bilinear cross-difference pairing associated with the finite
+Dirichlet form is unchanged by adding an antisymmetric component to
+the directed edge weights. Thus the part of the weights invisible to
+the quadratic energy is also invisible to every polarized interaction
+between two distinct profiles.
+
+**Assumptions:** a finite vertex set, two arbitrary real profiles,
+arbitrary directed real weights, and an antisymmetric real
+perturbation. No positivity or symmetry assumption is required.
+-/
+theorem finiteDirectionalDirichletCrossTerm_antisymmetric_weight_perturbation_invariant
+    {n : ℕ} (w d : Fin n → Fin n → ℝ)
+    (f g : Fin n → ℝ)
+    (hd : ∀ i j, d j i = -d i j) :
+    (∑ i, ∑ j,
+      (w i j + d i j) * (f i - f j) * (g i - g j)) =
+    ∑ i, ∑ j, w i j * (f i - f j) * (g i - g j) := by
+  have hzero :
+      (∑ i, ∑ j, d i j * (f i - f j) * (g i - g j)) = 0 := by
+    have hneg :
+        (∑ i, ∑ j, d i j * (f i - f j) * (g i - g j)) =
+          -(∑ i, ∑ j, d i j * (f i - f j) * (g i - g j)) := by
+      calc
+        (∑ i, ∑ j, d i j * (f i - f j) * (g i - g j)) =
+            ∑ j, ∑ i, d i j * (f i - f j) * (g i - g j) := by
+              rw [Finset.sum_comm]
+        _ = ∑ j, ∑ i,
+              -(d j i * (f j - f i) * (g j - g i)) := by
+              apply Finset.sum_congr rfl
+              intro j hj
+              apply Finset.sum_congr rfl
+              intro i hi
+              rw [hd j i]
+              ring
+        _ = -(∑ j, ∑ i,
+              d j i * (f j - f i) * (g j - g i)) := by
+              simp [Finset.sum_neg_distrib]
+        _ = -(∑ i, ∑ j,
+              d i j * (f i - f j) * (g i - g j)) := by
+              rw [Finset.sum_comm]
+    linarith
+  calc
+    (∑ i, ∑ j,
+        (w i j + d i j) * (f i - f j) * (g i - g j)) =
+      (∑ i, ∑ j,
+        (w i j * (f i - f j) * (g i - g j) +
+          d i j * (f i - f j) * (g i - g j))) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            apply Finset.sum_congr rfl
+            intro j hj
+            ring
+    _ = (∑ i, ∑ j, w i j * (f i - f j) * (g i - g j)) +
+        (∑ i, ∑ j, d i j * (f i - f j) * (g i - g j)) := by
+          simp only [Finset.sum_add_distrib]
+    _ = ∑ i, ∑ j, w i j * (f i - f j) * (g i - g j) := by
+          rw [hzero]
+          ring
+
+
 
 end CRPCRD.Omnidirectional
