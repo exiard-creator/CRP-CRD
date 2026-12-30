@@ -14,6 +14,8 @@ This result does not assume a global canonical commutation relation
 
 namespace CRPCRD
 
+open scoped InnerProductSpace
+
 /-- If two finite-dimensional linear observables have a common
 eigenvector, their commutator annihilates that vector. -/
 theorem finiteCommonEigenvector_commutator_eq_zero
@@ -58,7 +60,7 @@ unbounded observables or continuum domains have been constructed.
 coordinate vectors. -/
 theorem finiteComplexGram_determinant_nonneg
     {ι : Type*} [Fintype ι]
-    (u v : ι → ℂ) :
+    (u v : EuclideanSpace ℂ ι) :
     0 ≤ ‖u‖ ^ 2 * ‖v‖ ^ 2 - ‖⟪u, v⟫_ℂ‖ ^ 2 := by
   have hcs : ‖⟪u, v⟫_ℂ‖ ≤ ‖u‖ * ‖v‖ :=
     norm_inner_le_norm u v
