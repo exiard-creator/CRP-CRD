@@ -281,12 +281,12 @@ theorem finiteResolvedReturnWork_weighted_family_nonpos_iff_unresolved_energy_ch
           finiteLedgerNormSq x₀ -
           finiteLedgerWeightedFamilyNormSq w y₀) =
         -ν * (Dₓ + ∑ j, Dᵧ j)) :
-    finiteResolvedReturnWork x₀ x₁ ν (∑ j, Dᵧ j) ≤ 0 ↔
+    finiteResolvedReturnWork x₀ x₁ ν Dₓ ≤ 0 ↔
       finiteLedgerWeightedFamilyNormSq w y₀ -
         finiteLedgerWeightedFamilyNormSq w y₁ ≤
           2 * ν * ∑ j, Dᵧ j := by
   have hledger :
-      finiteResolvedReturnWork x₀ x₁ ν (∑ j, Dᵧ j) =
+      finiteResolvedReturnWork x₀ x₁ ν Dₓ =
         (1 / 2 : ℝ) *
           (finiteLedgerWeightedFamilyNormSq w y₀ -
             finiteLedgerWeightedFamilyNormSq w y₁) -
