@@ -412,6 +412,5 @@ theorem pairExchangeFlow_compose_as_single_phase
   rw [pairRotation_compose]
   have hangle : 1 * (ω * t + ν * s) = ω * t + ν * s := by ring
   rw [hangle, Real.cos_add, Real.sin_add]
-  congr 1 <;> ring
 
 end CRPCRD
