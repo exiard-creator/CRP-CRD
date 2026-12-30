@@ -464,6 +464,36 @@ theorem finiteCovariantCirculationFrom_perturbation_invariant_iff_balance
   rw [finiteCovariantCirculationFrom_perturbation_response]
   constructor <;> intro h <;> linarith
 
+
+/-- The exact response of covariant circulation to independent
+phase and connection perturbations is additive across adjacent
+finite intervals. The phase endpoint contribution at the shared
+intermediate sample cancels, while the connection perturbation sums
+split into the two subinterval sums.
+
+**Assumptions:** arbitrary real constants and phase/connection
+profiles, and arbitrary natural-number interval lengths. No
+nonzero-mass, sign, periodicity, or endpoint-balance assumption
+is required. -/
+theorem finiteCovariantCirculationFrom_perturbation_response_split
+    (hbar mass : ℝ) (θ A δ B : ℕ → ℝ)
+    (start firstLength secondLength : ℕ) :
+    (hbar / mass) *
+        (δ (start + (firstLength + secondLength)) - δ start) -
+      finiteConnectionIncrementSumFrom B start
+        (firstLength + secondLength) =
+    ((hbar / mass) *
+        (δ (start + firstLength) - δ start) -
+      finiteConnectionIncrementSumFrom B start firstLength) +
+    ((hbar / mass) *
+        (δ (start + firstLength + secondLength) -
+          δ (start + firstLength)) -
+      finiteConnectionIncrementSumFrom B
+        (start + firstLength) secondLength) := by
+  rw [finiteConnectionIncrementSumFrom_split]
+  simp only [Nat.add_assoc]
+  ring
+
 end
 
 end CRPCRD
