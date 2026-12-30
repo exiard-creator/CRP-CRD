@@ -921,7 +921,7 @@ theorem finiteComplexRelationalDirichlet_edgewisePhase_isometry_iff
     exact ⟨hi, heq⟩
   · intro h i j hij z w
     rcases h i j hij with ⟨hunit, hphase⟩
-    rw [hphase]
+    rw [← hphase]
     rw [show θ i * z - θ i * w = θ i * (z - w) by ring]
     rw [Complex.normSq_mul, hunit, one_mul]
 
