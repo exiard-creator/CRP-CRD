@@ -447,8 +447,7 @@ theorem finiteWeightedSampleKernel_three_step_quadratic_eq {N : ℕ}
 to a finite positive kernel, preserving the positive-kernel structure.
 The list order is the order in which the samplings are applied. -/
 noncomputable def finiteWeightedSamplePositiveKernelChain
-    {N : ℕ} (K : FiniteComplexPositiveKernel N) :
-    List (FiniteNonnegativeWeights N) → FiniteComplexPositiveKernel N
+    {N : ℕ} (K : FiniteComplexPositiveKernel N) :    List (FiniteNonnegativeWeights N) → FiniteComplexPositiveKernel N
   | [] => K
   | w :: ws =>
       finiteWeightedSamplePositiveKernelChain
@@ -897,8 +896,7 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_le_original
               (finiteWeightedSamplePositiveKernel K w) ws) := rfl
         _ ≤ finiteComplexPositiveKernelTrace
             (finiteWeightedSamplePositiveKernel K w) :=
-              ih (K := finiteWeightedSamplePositiveKernel K w) htail
-        _ ≤ finiteComplexPositiveKernelTrace K := by
+              ih (K := finiteWeightedSamplePositiveKernel K w) htail        _ ≤ finiteComplexPositiveKernelTrace K := by
               simpa [finiteWeightedSamplePositiveKernel,
                 finiteComplexPositiveKernelTrace,
                 finiteWeightedSampleKernelTrace,
@@ -1197,6 +1195,32 @@ This is an exact interval-composition law, not merely a bound.
 **Assumptions:** a finite Hermitian positive-semidefinite kernel and
 two finite lists of coordinatewise nonnegative sampling profiles.
 No contraction or strict-positivity assumption is required. -/
+/-- Finite sampling schedules compose exactly by list concatenation:
+applying the first schedule and then the second is the same positive
+kernel as applying their concatenated schedule.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel and
+two finite lists of coordinatewise nonnegative sampling profiles.
+No contraction, strict-positivity, or nonempty-schedule assumption
+is required. -/
+theorem finiteWeightedSamplePositiveKernelChain_append
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights later : List (FiniteNonnegativeWeights N)) :
+    finiteWeightedSamplePositiveKernelChain K (weights ++ later) =
+      finiteWeightedSamplePositiveKernelChain
+        (finiteWeightedSamplePositiveKernelChain K weights) later := by
+  induction weights generalizing K with
+  | nil =>
+      rfl
+  | cons w ws ih =>
+      change finiteWeightedSamplePositiveKernelChain
+          (finiteWeightedSamplePositiveKernel K w) (ws ++ later) =
+        finiteWeightedSamplePositiveKernelChain
+          (finiteWeightedSamplePositiveKernelChain
+            (finiteWeightedSamplePositiveKernel K w) ws) later
+      exact ih (K := finiteWeightedSamplePositiveKernel K w)
+
+
 theorem finiteWeightedSamplePositiveKernelChain_trace_loss_append_additive
     {N : ℕ} (K : FiniteComplexPositiveKernel N)
     (weights later : List (FiniteNonnegativeWeights N)) :
