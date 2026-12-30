@@ -1084,22 +1084,22 @@ theorem finiteWeightedSamplePositiveKernelChain_kernel_permutation_invariant
       ({ value := fun i => (weights.map (fun w => w.value i)).prod
          nonneg := by
            intro i
-           induction weights with
-           | nil => simp
-           | cons w ws ih =>
-               simp only [List.map_cons, List.prod_cons]
-               exact mul_nonneg (w.nonneg i) ih } :
+           apply List.prod_nonneg
+           intro x hx
+           simp only [List.mem_map] at hx
+           obtain ⟨w, -, rfl⟩ := hx
+           exact w.nonneg i } :
         FiniteNonnegativeWeights N) =
       ({ value := fun i => (weights'.map (fun w => w.value i)).prod
          nonneg := by
            intro i
-           induction weights' with
-           | nil => simp
-           | cons w ws ih =>
-               simp only [List.map_cons, List.prod_cons]
-               exact mul_nonneg (w.nonneg i) ih } :
+           apply List.prod_nonneg
+           intro x hx
+           simp only [List.mem_map] at hx
+           obtain ⟨w, -, rfl⟩ := hx
+           exact w.nonneg i } :
         FiniteNonnegativeWeights N) := by
-    apply FiniteNonnegativeWeights.ext
+    congr 1
     funext i
     exact (hperm.map (fun w => w.value i)).prod_eq
   rw [finiteWeightedSamplePositiveKernelChain_kernel_eq_product_sample,
