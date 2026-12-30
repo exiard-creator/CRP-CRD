@@ -528,4 +528,32 @@ theorem pairExchangeFlow_finite_phase_schedule_inverse
   exact hcancel
 
 
+ 
+/--
+Every finite schedule of pair-exchange phases preserves the oriented
+area of every ordered pair of balance--contrast vectors. Thus the
+finite composition acts as an orientation-preserving isometry on the
+entire pair plane, not merely as a map preserving each vector's norm.
+
+**Assumptions:** an arbitrary finite list of real phases and two
+arbitrary real vectors in the finite pair plane. No restriction on
+phase values or schedule length is required.
+-/
+theorem pairExchangeFlow_finite_phase_schedule_orientedArea_invariant
+    (phases : List ℝ) (x y : RealPair) :
+    (phases.foldr
+        (fun θ state => pairExchangeFlow 1 θ state) x).1 *
+        (phases.foldr
+          (fun θ state => pairExchangeFlow 1 θ state) y).2 -
+      (phases.foldr
+        (fun θ state => pairExchangeFlow 1 θ state) x).2 *
+        (phases.foldr
+          (fun θ state => pairExchangeFlow 1 θ state) y).1 =
+      x.1 * y.2 - x.2 * y.1 := by
+  rw [pairExchangeFlow_finite_phase_schedule,
+    pairExchangeFlow_finite_phase_schedule]
+  exact pairExchangeFlow_orientedArea_invariant 1 phases.sum x y
+
+
+
 end CRPCRD
