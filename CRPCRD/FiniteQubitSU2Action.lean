@@ -228,7 +228,7 @@ theorem finiteTwoQubitTensorState_symmetric_singlet_decomposition_unique
     funext x
     rcases x with ⟨i, j⟩
     fin_cases i <;> fin_cases j <;>
-      simp [s, c, finiteTwoQubitSU2Singlet] <;> ring
+      simp [s, c, finiteTwoQubitSU2Singlet, Prod.ext_iff] <;> ring
   refine ⟨(s, c), ⟨hsymmetric, hdecomp⟩, ?_⟩
   intro q hq
   rcases q with ⟨t, d⟩
@@ -237,9 +237,10 @@ theorem finiteTwoQubitTensorState_symmetric_singlet_decomposition_unique
     have h01 := congrFun hqdecomp (0, 1)
     have h10 := congrFun hqdecomp (1, 0)
     have hsym := ht 0 1
+  change t (0, 1) = t (1, 0) at hsym
     simp [finiteTwoQubitSU2Singlet] at h01 h10
     dsimp [c]
-    linear_combination h01 - h10 + hsym
+    linear_combination (-h01 + h10 - hsym) / 2
   have ht_eq : t = s := by
     funext x
     have hq := congrFun hqdecomp x
