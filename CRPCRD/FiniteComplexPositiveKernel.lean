@@ -1107,4 +1107,28 @@ theorem finiteWeightedSamplePositiveKernelChain_kernel_permutation_invariant
     hprofile]
 
 
+/-- Exact trace-loss decomposition for an arbitrary finite chain of
+nonnegative diagonal samplings. The loss is the sum of each original
+diagonal population multiplied by one minus its total sampling weight.
+No upper bound on the sampling profiles is needed; when profiles are
+contractions, every summand is nonnegative.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel and
+a finite list of coordinatewise nonnegative sampling profiles. -/
+theorem finiteWeightedSamplePositiveKernelChain_trace_loss_eq_weighted_diagonal_deficit
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights : List (FiniteNonnegativeWeights N)) :
+    finiteComplexPositiveKernelTrace K -
+        finiteComplexPositiveKernelTrace
+          (finiteWeightedSamplePositiveKernelChain K weights) =
+      ∑ i, (1 - (weights.map (fun w => w.value i)).prod) *
+        (K.kernel i i).re := by
+  rw [finiteComplexPositiveKernelTrace,
+    finiteWeightedSamplePositiveKernelChain_trace_eq]
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro i hi
+  ring
+
+
 end CRPCRD.Omnidirectional
