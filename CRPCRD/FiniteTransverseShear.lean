@@ -150,7 +150,6 @@ theorem finiteTransverseShear_normSq_lagrange
     simp [normSq3, dot3]
     ring
   rw [hscale, normSq3_cross3]
-  ring
 
 end
 
