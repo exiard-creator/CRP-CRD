@@ -975,7 +975,7 @@ theorem finiteQuantumDensityRate_region_weighted_internal_boundary_decomposition
           (∑ j ∈ Sᶜ, finiteHermitianEdgeCurrent H ψ i j) := by
     simpa using
       (Finset.sum_add_sum_compl
-        (s := S) (f := fun j => finiteHermitianEdgeCurrent H ψ i j))
+        (s := S) (f := fun j => finiteHermitianEdgeCurrent H ψ i j)).symm
   calc
     (∑ i ∈ S, φ i * finiteQuantumDensityDerivative H ψ i) =
         ∑ i ∈ S,
@@ -1002,7 +1002,8 @@ theorem finiteQuantumDensityRate_region_weighted_internal_boundary_decomposition
             (∑ j ∈ S, finiteHermitianEdgeCurrent H ψ i j)) -
           (∑ i ∈ S, φ i *
             (∑ j ∈ Sᶜ, finiteHermitianEdgeCurrent H ψ i j)) := by
-            simp only [mul_add, Finset.sum_add_distrib]
+            simp only [mul_add, neg_add, Finset.sum_add_distrib,
+              Finset.sum_neg_distrib]
             ring
 
 
