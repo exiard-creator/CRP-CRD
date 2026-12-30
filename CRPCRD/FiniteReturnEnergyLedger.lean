@@ -249,6 +249,55 @@ theorem finiteResolvedReturnWork_family_nonpos_iff_unresolved_energy_change
   constructor <;> intro h <;> nlinarith
 
 
+
+/-- Weighted finite-channel return-work criterion with channel-specific
+unresolved dissipation. Each unresolved channel is measured in its own
+strictly positive scalar metric, and the full balance uses the sum of
+the individual channel dissipation terms.
+
+**Assumptions:** finite resolved and unresolved coordinate types;
+strictly positive real weights on every unresolved channel; arbitrary
+finite real endpoint states; real viscosity and resolved dissipation;
+a real dissipation value for each unresolved channel; and the stated
+weighted full-energy balance. No sign restriction is imposed on the
+viscosity or individual dissipation values. -/
+def finiteLedgerWeightedFamilyNormSq {r n : ℕ}
+    (w : Fin r → ℝ) (y : Fin r → Fin n → ℝ) : ℝ :=
+  ∑ j, w j * finiteLedgerNormSq (y j)
+
+/-- Under a weighted orthogonal finite-channel energy balance, the
+resolved return work is nonpositive exactly when the total weighted
+unresolved-energy decrease is bounded by twice the viscosity-weighted
+sum of the channel-specific unresolved dissipations. -/
+theorem finiteResolvedReturnWork_weighted_family_nonpos_iff_unresolved_energy_change
+    {n r : ℕ} (x₀ x₁ : Fin n → ℝ)
+    (w : Fin r → ℝ) (y₀ y₁ : Fin r → Fin n → ℝ)
+    (Dᵧ : Fin r → ℝ) (ν Dₓ : ℝ)
+    (hw : ∀ j, 0 < w j)
+    (hfull :
+      (1 / 2 : ℝ) *
+        (finiteLedgerNormSq x₁ +
+          finiteLedgerWeightedFamilyNormSq w y₁ -
+          finiteLedgerNormSq x₀ -
+          finiteLedgerWeightedFamilyNormSq w y₀) =
+        -ν * (Dₓ + ∑ j, Dᵧ j)) :
+    finiteResolvedReturnWork x₀ x₁ ν (∑ j, Dᵧ j) ≤ 0 ↔
+      finiteLedgerWeightedFamilyNormSq w y₀ -
+        finiteLedgerWeightedFamilyNormSq w y₁ ≤
+          2 * ν * ∑ j, Dᵧ j := by
+  have hledger :
+      finiteResolvedReturnWork x₀ x₁ ν (∑ j, Dᵧ j) =
+        (1 / 2 : ℝ) *
+          (finiteLedgerWeightedFamilyNormSq w y₀ -
+            finiteLedgerWeightedFamilyNormSq w y₁) -
+          ν * ∑ j, Dᵧ j := by
+    unfold finiteResolvedReturnWork finiteLedgerWeightedFamilyNormSq
+      finiteLedgerNormSq at *
+    nlinarith [hfull]
+  rw [hledger]
+  constructor <;> intro h <;> nlinarith
+
+
 end
 
 end CRPCRD.Omnidirectional
